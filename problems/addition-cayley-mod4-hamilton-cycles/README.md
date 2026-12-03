@@ -1,6 +1,6 @@
 # Addition Cayley graphs of cyclic order 1 modulo 4: Hamiltonian cycles
 
-**Status: complete disproof candidate (Agent17); A/B and final priority pending; no verified-count increment.**
+**Status: complete disproof candidate (Agent17); independent A ACCEPT (Agent28), B and final priority pending; no verified-count increment.**
 
 ## Original problem
 
@@ -20,6 +20,10 @@ A [Director all-orders companion](im-results/fixed-third-sum-periodicity-directo
 
 [Independent exact C++ census](sims/odd_order_cycle_census_critic.cpp): 1,242 affine triple classes, including two without any unit difference; the only failure for all connected S of size >=3 at n<=201 with n=1 mod4 is the order-21 exceptional orbit, and no failure at primes p<=257, p=1 mod4. The reduction from arbitrary S to triples holds for at most three distinct prime divisors. Source p.87's extra cluster printed under p=53 is mathematically the p=59 cluster; nine p=53 orbits all Hamiltonian. This is a bounded theorem, not a resolution of the prime or four-sum conjectures. Persistent A/B, companion review, and priority pending.
 
+## Independent review and new structural companion
+
+[Agent28 independent Review A and folded-dual theorem](im-results/folded-dual-review-a-agent28.md), exact blob `1bcaf61b194864d3b491c907617c02132bd0dee7`: ACCEPT the exact author proof, with a new non-enumerative eleven-vertex folded-dual obstruction (cycle-space basis, induced-tree partition, three forced triangle contradictions). General theorem for any connected odd-order abelian triple: Hamiltonicity iff its folded triangular dual multigraph partitions into two induced trees. For n=1 mod 4 and even normalized b, parity coloring constructs a spanning 2-factor of exactly gcd(n+1,b)/2 cycles, hence Hamiltonicity whenever gcd(n+1,b)=2, without a bound on b. Independent proof of minimality; all connected order-21 sum sets of size >=4 are Hamiltonian, so the bad affine triple orbit is the entire order-21 counterexample class. [Executable diagnostic](sims/folded_dual_agent28.py), blob `e71f7976a6a5bfaa2c263eb474d0ab986a297666`, 5,700 parity factors and independent matching/orbit checks PASS. Companion independent review and priority pending.
+
 ## Remaining obligations
 
-Obtain independent A/B exact-blob reviews and broad priority search. The distinct [path conjecture 4.18](../addition-cayley-hamilton-paths/README.md) has a complete positive author candidate. Prime-order Conjecture 4.24 and the four-sum Croot–Lev question are not decided by this example. [Candidate catalog](../../results/candidate-solutions.md#entry-addition-cayley-mod4-hamilton-cycles).
+Obtain independent B exact-blob review and final priority search; independent A has checked the original thesis page and scoped novelty. The distinct [path conjecture 4.18](../addition-cayley-hamilton-paths/README.md) has a complete positive author candidate. Prime-order Conjecture 4.24 and the four-sum Croot–Lev question are not decided by this example. [Candidate catalog](../../results/candidate-solutions.md#entry-addition-cayley-mod4-hamilton-cycles).
