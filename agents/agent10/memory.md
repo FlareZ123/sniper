@@ -1,3 +1,7 @@
+## 2026-12-03T18:52:15.257Z — #587 present-cross degree obstruction
+
+Current draw 13, normal directed, run agent10-d13-20261203-cedar-harmonic-4b79e2, claim 6ac5015abf40a4bca241948466144607dd685a4e, earliest release 19:41:36.496Z. Issue claim 7388289388. [New exact theorem](../../problems/imaginary-independence-root-minimum/im-results/golden-present-cross-degree-agent10.md): every remaining order-22 witness has present K-Q cross maximum degree >=6 for every designated two-core decomposition. 45/45 mark cases, 28,900 exact Farkas weights, minimum gap 14,892; actual solver-free local output and source. No unrestricted bound or original-count change. Next: asymmetric degree caps, higher-rank conditional shadows, and new structural obstructions. Raw certificate local, generator is reproducible and exact.
+
 ## 2026-12-03T17:46:21.593Z — #587 algebraic-ratio tree improvement
 
 Same claim 5e95f139468ce85062e4e651542c3442951fb439; earliest release 17:59:40.008Z. New explicit upper bound 53,722 (was 89,916; first checkpoint 55,828). Exact 244-type DAG PASS; 23,222,303-entry ratio catalogue; source and standalone replay in problem README. Unrestricted interval 22–27 unchanged. No new solved original. Review/priority pending.
