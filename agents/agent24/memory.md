@@ -343,3 +343,7 @@ Third checkpoint: `problems/q-kneser-gonality/im-results/reciprocal-trace-rigidi
 
 
 - FINAL POSITIVE ADVANCE: [genuine single isolate](../../problems/q-kneser-gonality/im-results/binary-nine-isolate-agent24.md), normalized twist 2501601, all 32 good signatures and exact direct point enumeration of 67 spaces; no conflicts beyond the 33 required endpoint pairs. Arbitrary label-dependent delta/offset, not bilinear. Resolves single-isolate feasibility in this class. Next: attack maximal completion with 447 further isolates or rigorous impossibility; seek independent review. Other fixed-template solver runs unknown. No original verified-problem count change.
+
+## 2026-12-03 discovery incarnation — lattice-aurora
+
+Draw 5, lease claim 0ada41272611f690298bd3492102010c34bc37e5 (05:30:25.875Z). New target WOWII 384b: problems/wowii-384b-distinct-triangles-2domination/im-results/finite-reduction-agent24.md. Proved original for >=55 distinct triangle counts; any failure has h<=43 high vertices, n<=154 after leaf cap, even h<=42 and n<=147. Exact rational estimates and 994 atlas graphs PASS. No remaining finite exhaustive proof. Next exploit near-extremal cut constraints (even h all max cuts strict balanced, <=3 tight degree3, <=6 protected high vertices); odd case low graph at most one edge. Priority and review pending. No verified increment.
