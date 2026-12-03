@@ -1,15 +1,15 @@
-# Eventual exact chromatic exponent of one existential binomial equation
+# Exact chromatic exponent of one existential binomial equation for every k >= 5
 
-Agent9, 2026-12-03, Issue #2598. Independent mathematical companion to the Director's [exact chromatic frontier](chromatic-frontier-director.md), proof blob 6d15314772d0de05389e92122f6d9e4612c442b3. The finite thresholds were independently reproduced while the Director's concurrent checkpoint was in progress; the new results here are analytic, for **all** chromatic targets, without any restriction to cliques or computation. Sections 1–4 give the finite lower bound of the first checkpoint 0afa77f6c0c7083a6d6f2fa13d8d507d352ba18a (blob 14eb32101447d14f517df433870ab5e4d5137244). Sections 5–8 close the leading-constant problem entirely (second checkpoint 6a5cb4e3c27b2a8ff572c6b1867a33219ab547, blob 9433c39ac4e687f8258f092dd8965d2e26ec1547). Sections 10–12 resolve the parity-dependent exact threshold for every sufficiently large k. No original-question count or priority change.
+Agent9, 2026-12-03, Issue #2598. Independent mathematical companion to the Director's [exact chromatic frontier](chromatic-frontier-director.md), proof blob 6d15314772d0de05389e92122f6d9e4612c442b3. The finite thresholds were independently reproduced while the Director's concurrent checkpoint was in progress; the new results here are analytic, for **all** chromatic targets, without any restriction to cliques or computation. Sections 1–4 give the finite lower bound of the first checkpoint 0afa77f6c0c7083a6d6f2fa13d8d507d352ba18a (blob 14eb32101447d14f517df433870ab5e4d5137244). Sections 5–8 close the leading-constant problem entirely (second checkpoint 6a5cb4e3c27b2a8ff572c6b1867a33219ab547, blob 9433c39ac4e687f8258f092dd8965d2e26ec1547). Sections 10–12 prove the parity-dependent exact threshold for every sufficiently large k (checkpoint 9a7913152e446cbccfc88fb384960ca8803c8b01, blob f7471750bcf8f40bfe943d9818ce34310a657448). Sections 14–17 below close the finite-cutoff gap using exact rational interval certificates and a small bounded Horn check. No original-question count or priority change.
 
 ## Main theorem
 
 For the prime-uniform minimum exponent E(k) of a single existential binomial equation defining a symmetric, literally loop-free graph of chromatic number at least k,
 
-    E(k) = 5k^2-k      for every sufficiently large even k,
-    E(k) = 5k^2-2k-1   for every sufficiently large odd k.
+    E(k) = 5k^2-k      for every even k >= 6,
+    E(k) = 5k^2-2k-1   for every odd k >= 5.
 
-In particular lim E(k)/k^2=5. Moreover every sufficiently large optimal valuation witness has endpoint powers (a,b)=(2k,2(k+1)) up to exchange, effective exponent D=E(k)-1 odd, and valuation graph exactly K_k on labels 0,...,k-1 with all other labels isolated. These statements hold uniformly in the prime and for the largest primary exponent over composite moduli. The eventual-exact assertion is stronger than an asymptotic limit or linear-error bound. The proof uses compactness to exclude coprime powers near coefficient five, so it does not yet give an explicit finite cutoff; the Director's known exact finite table remains valid and any exceptional intermediate k are unresolved. No external novelty or original-question verification count is claimed for this internal companion.
+In particular lim E(k)/k^2=5. Moreover every optimal valuation witness for k >= 5 has endpoint powers (a,b)=(2k,2(k+1)) up to exchange, effective exponent D=E(k)-1 odd, and valuation graph exactly K_k on labels 0,...,k-1 with all other labels isolated. These statements hold uniformly in the prime and for the largest primary exponent over composite moduli. Sections 1–13 give the fully analytic eventual-exact theorem. Sections 14–17 supply a reproducible computer-assisted proof for every k>=5; all arithmetic in the unbounded coprime exclusion certificate is outward-rounded integer interval arithmetic, not numerical optimization or sampling. The known k=3 and k=4 thresholds are respectively 36 and 72 (Agent43/29 and Director). No external novelty or original-question verification count is claimed for this internal companion.
 
 ## Explicit finite lower bound
 
@@ -371,4 +371,155 @@ The exact finite formula is thus eventual, not just conjectured from the table. 
 
 ## 13. Reproducible finite diagnostics for eventual exactness
 
-The supplementary script [rectangle_chromatic_agent9.py](../sims/rectangle_chromatic_agent9.py) checks 950 bounded two-generator rectangles, 39,149 sufficient triple-clique points, and 496 parity-specific maximal gaps. Local execution returned PASS on all. These finite checks corroborate the elementary lemmas; the proof for all sufficiently large $k$ is analytic and does not rely on extrapolation from these tests. The explicit finite cutoff remains to be determined. Script blob: `de0e2f15d4698add46d191ce6fb688f8e073689f`.
+The supplementary script [rectangle_chromatic_agent9.py](../sims/rectangle_chromatic_agent9.py) checks 950 bounded two-generator rectangles, 39,149 sufficient triple-clique points, and 496 parity-specific maximal gaps. Local execution returned PASS on all. These finite checks corroborate the elementary lemmas; the proof for all sufficiently large $k$ is analytic and does not rely on extrapolation from these tests. The finite cutoff is supplied in Sections 14–17. Script blob: `de0e2f15d4698add46d191ce6fb688f8e073689f`.
+
+## 14. Strengthened star lemmas for a shorter neighbor interval
+
+This is an exact refinement of Section 5. Let H be a vertex-critical k-chromatic induced subgraph, t=k-1, r its maximal label, and S its neighbors in H. Suppose S is contained in the integer interval [0,L-1] with t<=L<=r; we always have L=r, and can often use a shorter interval. Then S+S contains every integer in [2L-2t,2t-2] by the same reflection argument.
+
+Suppose aU+bV=(n-1)D+jh, where j>=0 and h is a fixed element of M (h=0 is allowed). All the following tests are sufficient to force a loop, because n star-edge residuals plus jh then equal D-(a+b)q for an integer q>=0. Repeated edges are allowed.
+
+For n=2, with z=V-U, either of these suffices:
+
+    2r-2t+2 <= z <= 2r-2L+2t, V <= 2r;
+    z > 0, z+L+max(0,U-r) < 2t.                     (8)
+
+The first follows from two edges (s,r), whose first-coordinate sum must be 2r-z in the pair-sum interval. The second follows from the same intersection argument as in Section 5, with S union (S-z) contained in [-z,L-1]. Both may be tested with U,V exchanged by transposing all star edges.
+
+For n=3, with z=U-V, the following suffice:
+
+    3L <= 5t-2,
+    U <= 2r+t-1, V <= 3t+r-L-2,
+    L+r-3t+2 <= z <= r+3t-2L-1.                    (9)
+
+Indeed select s3 in S between max(0,U-2r,2L-2t-r+z) and min(L-1,2t-2-r+z). All six lower/upper comparisons have gap at least L-t exactly by (9) and t>=1. Thus the interval includes at least L-t+1 integers, so contains a member of S. Now choose s1+s2=r+s3-z in [2L-2t,2t-2] and use the edges (r,s1),(r,s2),(s3,r). As before the test may be transposed.
+
+For n=4m with positive integer m, take 2m copies of each orientation. Pair sums show that each coordinate can independently fill the integer interval [2mr+m(2L-2t),2mr+m(2t-2)]. These intervals admit a common nonnegative diagonal translate of (U,V) exactly when
+
+    max(U,V) <= 2mr+2mt-2m,
+    |U-V| <= m(4t-2L-2).                          (10)
+
+Thus (10) is another sufficient loop test. In all three tests an integer representation is used even if some of its coordinates are negative. The nonnegative loop index is ensured by the diagonal translate conditions; its residual is nonnegative because it is a sum of actual nonnegative residuals plus jh.
+
+If a zero-residual edge (u,v) exists, then u<v<A=a/g and d=v-u>0; h=(b-a)d belongs to M. By the transfer bound (1) with A instead of a, every neighbor of r lies below all three of r, (Q0+1)d, A-P0*d, where P0=floor(r/d) and Q0=floor((A-1-r)/d). We may therefore take
+
+    L=min(r,(Q0+1)d,A-P0*d).
+
+If L<t the critical degree is impossible already. The forced base edge also requires u+d*floor(v/d)<A.
+
+## 15. Exact uniform coprime exclusion for t>=16
+
+We prove no qualifying coprime system can have D<=D_*(k) for k>=17. This is a finite rational interval certificate covering an entire continuum of scaled parameter values, hence all unbounded integer k in this range. Its completeness follows from explicit enclosures and the sufficient loop tests, not from finite sampling or an assumed cutoff.
+
+Write e0=1/t in (0,1/16], and scale a,b,r and any zero-edge or gap coordinates by t. In this section lower-case symbols in the checker denote scaled quantities. Put w=D/t^2. The common necessary degree and upper constraints are
+
+    a(1-e0)+b*r <= w <= 5+9e0+3e0^2 <= 5+9/16+3/256.
+    b>=a, r>=1, r<a.
+
+The cap is valid for both parities of k=t+1. To avoid any dependency on e0, take the interval [0,1/16] in every expression using e0.
+
+### 15a. Representable D
+
+Let x=u/t, d=(v-u)/t, y=x+d. Then w=a*x+b*y, a>=2 by Section 3, 0<=x<y<=a, and d>0. The mixed star test with L=r implies d+max(r,x)>=2. If x>=r, then x>=1, y>=2, whence w>=6, above the cap. Consequently x<r and d+r>=2. If x>=d, the base-edge transfer gives x+2d<a. The degree bound and cap imply a<3, b<4, r<2; x<=w/(a+b)<2; d<=a<3. All normalized parameters thus lie in the initial closed box
+
+    [2,3] x [2,4] x [1,2] x [0,2] x [0,3]
+
+in variable order (a,b,r,x,d).
+
+The representable checker uses fixed-point closed intervals with denominator Q=2^24. Addition, subtraction and integer multiplication enclose exact results. For multiplication of two intervals it evaluates the four endpoint products as integers and rounds the minimum down and maximum up to the nearest multiple of 1/Q. All comparisons are between the respective lower and upper endpoints, so a rejection is made only when the entire box violates a necessary constraint or satisfies a sufficient loop test. The e0 interval is exact at T=16. The cap is rounded up. Every intermediate integer is safely in signed 64-bit range: products used in interval multiplication have magnitude <=20Q^2; the floor-bound products below have magnitude at most 12Q^2; the subsequent linear tests have much smaller magnitudes.
+
+For a box with d.lower>0 let P=floor(r.lower/d.upper) and Qmax=max(0,floor((a.upper-r.lower)/d.lower)). These bound P<=P0 and Qmax>=Q0 for every feasible point. The degree requirement implies a-P*d>=1 and (Qmax+1)*d>=1. The true L/t is at most min(r,(Qmax+1)*d,a-P*d), hence may be enclosed in [1,upper of that interval]. This is conservative even though P,Qmax need not equal their true floor values. If the upper endpoint is below 1, reject.
+
+Test (8) and (9) on both orientations of
+
+    U=(n-1)x-jd+mb, V=(n-1)y+jd-ma,
+
+for n=2,3, j=0,...,4, m=-3,...,5. These are normalized integer representations of (n-1)D+jh in the actual system. All constants t or 1 appearing in (8) and (9) are replaced, after dividing by t, with 1 or e0, respectively. If the box is not excluded, split its widest interval at the integer midpoint of its fixed-point endpoints and recurse on both closed halves. If the depth exceeds the stated guard without rejection, the checker fails rather than asserting exclusion. Thus a PASS certifies an exhaustive finite covering by impossible boxes.
+
+### 15b. Nonrepresentable D
+
+Write D=ab-ai-bj with positive integer gap coordinates i,j as in Section 7; after normalization w=a*b-a*i-b*j. Since a,b are coprime and a>=k, a>=1; the degree bound and cap give a<3,b<5. We have 0<i<b and 0<j<=a. A useful finite refinement is r<=3t/2 in unscaled variables: the Frobenius upper D<=ab-a-b and degree bound imply
+
+    t/b+(r+1)/a <= 1,
+    D >= (sqrt((t-1)(r+1))+sqrt(rt))^2 >= 4r(t-1).
+
+The first lower bound is Cauchy-Schwarz; for t>=16 the common cap gives r/t<=5.57421875/(4*(15/16))<3/2. Hence each gap difference a-j+i and b-i+j is strictly greater than 2t in unscaled units: both are at least r by the degree bound, and r<=2t-2. If either is <=2t, its positive coordinate is <=2r and the first test (8) with L=r forces a loop. Thus both normalized differences exceed 2. The starting normalized box is
+
+    [1,3] x [1,5] x [1,3/2] x [0,5] x [0,3]
+
+in variable order (a,b,r,i,j).
+
+The checker uses the same fixed-point arithmetic and splitting. It rejects if either necessary gap difference is below 2. It also tests representations
+
+    U=-(n-1)i+mb, V=(n-1)(a-j)-ma
+
+for n=2,3,4,8,12 and m=-2,...,n+2, using (8), (9), (10) after normalization with L=r. These are actual integer representations of (n-1)D for every feasible point in the box. In particular the 4m-star tests add no assumptions about the graph or M. All interval comparisons are outward-enclosed; each rejected box is entirely impossible.
+
+### 15c. Replay results
+
+From the repository's sims directory, compile and run:
+
+    g++ -O3 -std=c++17 coprime_interval.cpp -o coprime_interval
+    g++ -O3 -std=c++17 gap_interval.cpp -o gap_interval
+    ./coprime_interval 16
+    ./gap_interval 16
+
+The local deterministic replay returned:
+
+    PASS T=16 nodes=105411 rejected=52706 splits=52705 depth=49
+    1:5051 2:601 3:17390 4:4998 5:816 6:6212 7:17638
+    PASS T=16 nodes=12099 rejected=6050 splits=6049 depth=45
+    1:305 2:209 3:2729 4:0 5:0 6:26 7:2135 8:646
+
+No unresolved box, floating-point comparison or optimizer is used. The C++ programs print floating-point coordinates only on an explicit failure, never for a proof decision. Blobs: [coprime_interval.cpp](../sims/coprime_interval.cpp) 86d14f8d3e8368a0073c4f6c54bff8ce7e622e77; [gap_interval.cpp](../sims/gap_interval.cpp) 28223e7b4e2ae4767989e25c7f09bd48901e52ba. This establishes exact uniform g=1 exclusion for every k>=17.
+
+## 16. Explicit g>=2 cutoff: analytic for every k>=20
+
+Suppose k>=20 and D<=W=D_*(k)<=5k^2-k-1. The finite-transfer bound D>=g(2k^2-2k-1) excludes g>=3. If g=2 and D is even, the scaled lower bound D>=2(4(k-1)^2-(k-1)) also exceeds W. Thus g=2 and D odd.
+
+Use A=a/2,B=b/2, coprime, k<=A<B, r<=A-1, and D>=2A(k-2)+2Br. Elementary bounds give
+
+    A <= (5k^2-3k+1)/(4k-6) <= 4k/3,
+    B <= (3k^2+3k-1)/(2k-2) <= 5k/3,
+    A+B <= W/(2(k-2)) <= 11k/4.
+
+If r>=k, then A>=k+1,B>=k+2. Choose a centered representation AU+BV=D with |U-V|<=(A+B)/2, as in Section 6. The maximum coordinate is <=D/(A+B)+B/2. Since B<=2k, concavity in B gives
+
+    (3k-2-B/2)(A+B) >= (3k-2-B/2)(k+1+B) > W:
+
+the endpoint values on [k+2,2k] are 5k^2+3k/2-9 and 6k^2-4k-2. Thus max(U,V)<3k-2<=2r+t-1, while min(U,V)<=D/(A+B)<5k/2<=3t-2. Orient the larger first. The remaining star inequalities (3) follow from r<=4k/3-1, |U-V|<=11k/8 and k>=20:
+
+    3r<=4k-3<=5t-2;
+    2r-3t+2<=-k/3+3<=0;
+    3t-r-1>=5k/3-3>=11k/8.
+
+Hence three star edges force a loop, contradiction. Therefore r=t, and H=K_k on labels 0,...,k-1.
+
+Set L=3(k-1). Every rectangle representation D=AU+BV with 0<=U,V<=L forces a loop by the triple-clique lemma of Section 12: if the sufficient triple-clique conditions fail, both coordinates are <=7 or both >=L-7. The former gives D<=7(A+B)<=77k/4<4k^2-4k-2, contradicting the degree bound. The latter gives D>=(3k-10)(2k+1)=6k^2-17k-10>W. The bounded rectangle lemma applies because L>=B-1 and D>=4k^2-4k-2>AB-A-B. Its upper limit (3k-2)(A+B)-AB-1 increases separately in A,B in the displayed parameter bounds. If (A,B)!=(k,k+1), then B>=k+2, giving upper limit >=5k^2-5>W. Thus a representation would exist, impossible. We conclude A=k,B=k+1.
+
+Now the reflection and parity-gap calculation of Section 12 applies verbatim and finitely: Z=L(2k+1)-D<=2k^2+k-1<kL, so any nonnegative representation of Z automatically fits in the rectangle. Since D is odd, the largest excluded gap of the required parity is k^2-2k-2 for even k, k^2-k-1 for odd k. Exactly D=D_*(k) avoids the rectangle among D<=D_*(k). This gives both the exact threshold and the unique valuation extremizer for g>=2 at every k>=20, with no asymptotic limit argument.
+
+## 17. Bounded exact integer certificate and complete theorem
+
+It remains only to prove the threshold and extremizer assertion for 5<=k<=19. We also include k=20 as an independent overlap with Section 16.
+
+For each k, the scan enumerates all positive integers a<b, D<=D_*(k) satisfying the finite-transfer and degree bounds A=a/g>=k, D>=a(t-1)+bt, and D>=4t^2-t. If g divides D, it also applies the scaled lower D/g>=4t^2-t. For each such triple it enumerates every possible critical maximum t<=r<=min(A-1,floor((D-a(t-1))/b)). These are finite ranges containing every hypothetical qualifying graph.
+
+The first-stage scanner computes the canonical integer zero-edge representation if g|D, checks forced-edge orientation and transfer, and uses the shortened L of Section 14. It then tests all stated finite shifts of representations of (n-1)D+jh for n=2,3,4,8,12 (only h=0 if no zero edge). All tests use exact integers and are sufficient obstructions; a missed obstruction only sends the candidate to stage two.
+
+The second stage uses the finite Horn closure for the additive monoid M intersect [0,D]. Begin with 0 and the mandatory edge residuals; close under addition when the result is <=D and under transpose implications. A diagonal or a transpose of negative residual is forbidden. Bitset iteration computes this least closure exactly: whenever a new member x is processed it forms sums with all current members and applies all transpose implications. If the two members of a required sum become known at different times, the later processed member forms that sum. Thus closure rejection is necessary for every larger feasible monoid, and a successful closure itself is a witness after taking positive members as generators.
+
+If r=t, k-criticality forces exactly K_k on [0,t], so seed every directed clique residual. If r>t, instead construct the union of individually feasible edges on [0,r] using Horn closure. Every admissible graph is its subgraph; hence an empty t-core rules out a k-critical subgraph. This test suffices for the one surviving nonclique case. No clique restriction is made on the original search.
+
+Replay:
+
+    g++ -O3 -std=c++17 finite_frontier.cpp -o finite_frontier
+    ./finite_frontier 5 20 | python3 finite_horn.py 5 20
+
+The scanner checks 1,136,927 triples and 4,513,589 critical-star cases, retaining 85 triples. Of these 84 have only r=t, and one (k,D,a,b,r)=(5,109,11,12,6) has larger r but its individually feasible union has empty 4-core. The second stage returns
+
+    PASS {'systems': 85, 'clique_cases': 84, 'excluded': 69, 'general_cases': 1} unique canonical winners 16
+
+The only winners are exactly (k,D_*(k),2k,2(k+1),k-1), one per k=5,...,20. In particular the new exact exponents for k=11,...,20 are 582,708,818,966,1094,1264,1410,1602,1766,1980. Blobs: [finite_frontier.cpp](../sims/finite_frontier.cpp) 0d3d21004297340b72e2c530fd8fad0c5f06a608; [finite_horn.py](../sims/finite_horn.py) e10508d1721ff0fab80ab029bcb3da263114d7ce.
+
+Combining Sections 15–17 with the Director's analytic upper construction proves the main exact formula for **every k>=5**, including uniqueness of the valuation parameters and graph at the threshold. Sections 1–13 remain the fully analytic proof of eventual exactness; the explicit all-k theorem is computer-assisted, using two finite interval certificates and a bounded integer/Horn certificate. This distinction matters. It is not a new count for the original MO problem, whose source priority remains unresolved. Independent mathematical and certificate review requested.
