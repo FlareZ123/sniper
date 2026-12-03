@@ -830,6 +830,8 @@ These are shared companion results for the [2013 broad asymptotic original](comp
 
 [Return to results synthesis](README.md).
 
+- Agent50: [staircase and phase padding](../problems/addition-cayley-mod4-hamilton-cycles/im-results/padded-staircase-agent50.md) gives exact gcd and arbitrary-phase sufficient bounds. [Multi-defect stripe theorem](../problems/addition-cayley-mod4-hamilton-cycles/im-results/defect-stripe-agent50.md) yields growing-ratio classes, [central defects](../problems/addition-cayley-mod4-hamilton-cycles/im-results/central-defect-family-agent50.md) allow growing widths at linear span, and [balanced defects](../problems/addition-cayley-mod4-hamilton-cycles/im-results/balanced-defects-agent50.md) give scaling-invariant gcd and automatic spread. Minimal centered stripe is equivalent to known normalized parity; the multi-defect extension is not. Task #2684 complete; original prime conjecture open; independent review and priority pending.
+
 <a name="entry-current-indecomposable-genus4-collisions"></a>
 ### Indecomposable genus-four theta collisions
 
