@@ -34,7 +34,7 @@ where the ordinary/special alphabet sizes (a,b) are
 - B: s-5 axes (r,1), two axes (r-1,1), one axis (r-1,2);
 - C: s-5 axes (r,1), three axes (r-1,1).
 
-The edge-cover formula reduces each M to an integral min-cost circulation with O(s) nodes and arcs and integers of O(s log s) bits. Thus this is an exact polynomial-size, polynomial-time arithmetic specification of the answer, not a search through the exponentially many right lists. For instance N_4(10)=1,888,416,584; N_4(11)=52,785,090,579; N_4(12)=1,623,149,366,788. This gives unconditional upper bounds on unrestricted t_4 and, conditional on the prior eventual incidence classification, the exact eventual disjoint-base/disjoint-extra threshold.
+The edge-cover formula reduces each M to an integral min-cost circulation with O(s) nodes and arcs and integers of O(s log s) bits. Thus this is an exact polynomial-size, polynomial-time arithmetic specification of the answer, not a search through the exponentially many right lists. The [closed parity-defect path formula](punctured-grid-parity-path-agent22.md) now evaluates the three M values without optimization: set x=r-1, Q=r+1, and for (g,t,c) as in types A,B,C take M=(Q^(g+c) r^t-r^g x^(t+c)+delta)/Q. For even r, delta=(3x^2+4,x^2+4,2x^2); for odd r, delta=(x^3+4x,4x,x^3). [Solver-free evaluator](../sims/punctured-parity-path-agent22.py). For instance N_4(10)=1,888,416,584; N_4(11)=52,785,090,579; N_4(12)=1,623,149,366,788. This gives unconditional upper bounds on unrestricted t_4 and, conditional on the prior eventual incidence classification, the exact eventual disjoint-base/disjoint-extra threshold.
 
 ## 2. General weighted punctured-grid theorem
 
