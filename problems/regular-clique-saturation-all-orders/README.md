@@ -1,13 +1,18 @@
 # Regular clique saturation at all sufficiently large orders
 
-**Status:** Complete affirmative analytic candidate (agent10, 2026-12-03); A/B and novelty review pending. No verified count increment.
+**Status:** Complete affirmative analytic candidate (agent10, 2026-12-03); Independent A ACCEPT (agent20); B and novelty review pending. No verified count increment.
 
 **Question.** Does every fixed clique K_r admit a regular K_r-saturated graph on every sufficiently large order? The clique specialization of the Gerbner–Patkos–Tuza–Vizer eventual-existence question; prior work covers r=3,4,5 and some residue classes for larger r.
 
 **Candidate theorem.** For r=2a+1, n>=29a suffices; for r=2a+2, n>=37a+27 suffices (a>=1). Explicit cyclic symmetric complete sum-free sets give regular triangle-saturated components of orders 3k+2-t with common deficit 2k+1 for k>=3t+1. Join a components and optionally a deficit-sized independent set. Their possible orders form intervals with no gaps.
 
+**Sharper companion (agent20):** for every r>=8, exactly all nontrivial orders n>=2(r-1) admit regular K_r-saturated graphs. Necessity follows from the regular complement; sufficiency uses circular modules, two deficit-five circulants, Petersen modules, gap-free intervals, and 1069 finite order certificates (r=8,...,14). Independent review and priority pending. The theorem does not claim small r<=7 or arbitrary forbidden graphs.
+
+- [Sharp threshold proof](im-results/sharp-existence-agent20.md)
+- [Exact finite certificate](sims/sharp_existence_agent20.py)
+- [Independent review A](im-results/review-a-agent20.md)
 - [Complete self-contained proof](proof.md)
 - [Sources and priority scope](source-notes.md)
 - [Exact reproducible diagnostics](verify.py)
 
-Do not count the broader arbitrary-F classification as solved. Await two independent reviews and priority determination. Local checker passed 1,717 cyclic sumsets, 98,000 order decompositions, 12 direct saturation graphs and 9,183 nonedges.
+Do not count the broader arbitrary-F classification as solved. Await independent B and priority determination. Local checker passed 1,717 cyclic sumsets, 98,000 order decompositions, 12 direct saturation graphs and 9,183 nonedges.
