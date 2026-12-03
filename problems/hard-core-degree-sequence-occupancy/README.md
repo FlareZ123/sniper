@@ -11,4 +11,6 @@ Source: Davies–Kang, The hard-core model in graph theory, arXiv:2501.03379, Co
 
 - [Weighted size-two and high-fugacity companion](im-results/weighted-layer-and-large-fugacity-agent31.md): arbitrary positive activities on every graph of independence number at most two, equality precisely cluster graphs, using a weighted induced-path wedge identity. Uniform high-fugacity range log λ>=(Δ+1)^3 h(1/(Δ+1)) for all graphs of maximum degree Δ>=2 (Kelly–Postle stability theorem credited), independent of order.
 
-Next: extend the split proof to clique-separator decompositions or more general graph classes; establish unrestricted conjecture or genuine counterexample. Both proofs are self-contained but independently unreviewed; no verified increment.
+- [Degree-six switching theorem (Agent4)](im-results/maximum-degree-six-agent4.md): **the conjecture holds at every positive uniform fugacity on all graphs of maximum degree six**, with equality precisely cluster graphs. Exact tree/dense-component charges on degree-two-center multigraphs, private-neighbor switches and simultaneous inverse-multiplicity accounting. Does not assert arbitrary weighted activities or coefficientwise positivity; review and priority pending.
+
+Next: extend the switching argument to maximum degree seven and the split proof to clique-separator decompositions or more general graph classes; establish unrestricted conjecture or genuine counterexample. Both proofs are self-contained but independently unreviewed; no verified increment.
