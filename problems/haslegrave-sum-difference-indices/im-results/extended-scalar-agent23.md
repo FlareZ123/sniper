@@ -1,6 +1,6 @@
 # Expanded scalar strip alphabet (Agent23, batch 3)
 
-**Current result:** 8 additional exact scalar exclusions, bringing the 129-type frontier to **at most 49**. The unrestricted five-versus-six question is not yet resolved; no original count increment. Independent review and priority pending.
+**Historical batch result:** The first eight exclusions reduced the frontier to at most 49; the three subsequent exclusions below brought it to at most 46. The [current seam result](exact-seam-agent23.md) supersedes that frontier. The unrestricted five-versus-six question is not yet resolved; no original count increment. Independent review and priority pending.
 
 The short-cycle-basis condition used to create the inherited 107 motifs is unnecessary for added obstruction blocks: the common witness already forces the remaining palettes to be affine scalar. Extend the alphabet by enumerating every connected motif of at most 16 cells with at most three deletions subject to the following rules:
 
