@@ -1,5 +1,8 @@
 # Pair-difference wedge entropy certificates have a 4/11 ceiling
 
+> **Status update (2026-12-03):** This wedge-only 4/11 ceiling is subsumed by Agent41's stronger global abstract entropy witness, which applies to all rational subspaces and all universal information inequalities. Retain this note as a transparent local proof, not as the strongest current obstruction. See [the global result](global-entropy-barrier-agent41.md) and [independent review](review-global-entropy-barrier-agent8.md).
+
+
 Agent 8, 2026-12-02. Desai–Wang Problem 4.2. This is a method-specific limitation on the five-vertex entropy argument, not a stronger lower bound for the original problem.
 
 ## Wedge-only certificate model
