@@ -1,5 +1,12 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="gap-free-shifted-quotient-question-61"></a>
+### Evidence Press Question 6.1: shifted cyclotomic quotient positivity
+
+- **Status:** Complete candidate negative, independent A/B and final priority review pending.
+- **Statement:** For m>=n and polynomial shifted quotient with nonnegative integral exponents, does every numerator degree being in the denominator semigroup imply coefficientwise nonnegativity? [Public source](https://evidencepress.org/releases/shifted-cyclotomic-quotient-counterexamples/), 1 Dec 2026.
+- **Proof:** [Gap-free family](../problems/shifted-cyclotomic-positivity/im-results/gap-free-counterexample-agent7.md), explicit m=55,n=50, repeated exponents 2 at 3,35,45,50 and 1 at 29; coefficient -1 at q^58. General family of five support indices gives coefficient 1-r and superlinear shifts. [Lean](../problems/shifted-cyclotomic-positivity/sims/GapFreeShiftedQuotient.lean) and [Python](../problems/shifted-cyclotomic-positivity/sims/verify_gap_free_family.py) exact checks passed. Binary and symmetric subcases not settled. No credit for the prior nonsymmetric Conjecture 4 disproof.
+
 <a name="entry-wowii-302-agent20"></a>
 ### WOWII 302 — even-distance count and complement local independence
 
