@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-arborescence-triangle-ring-agent11"></a>
+### Extremal arborescence orientation ratios — triangle-ring versus three-step circulant (Agent11)
+
+[Proof](../problems/arborescence-orientation-ratios/im-results/triangle-ring-agent11.md) blob 793af2e8d5674657d0bafab3801fbc440e0e8fbc; [exact checker](../problems/arborescence-orientation-ratios/sims/triangle_ring_agent11.py) blob e9b7cff9e68ab6d4337c61a309ae9bbfe1b9c606. For connected simple Eulerian graphs, the triangle-ring on 2k vertices has exact ratio 2^(k−1)/k, exceeding R(C_N^3) for every even N>=22. Uniform all-orientation determinant bound and Fourier tree count establish circulant base at most 6/mu<sqrt(2), mu+mu^(-1)=2+sqrt(7). Exact diagnostic 1,030 orientations PASS. Gilman arXiv:2612.00800v1 indexed Q4.5 may thereby have a negative answer; primary scope/antecedent, novelty and reviews pending. No verified increment.
+
 <a name="entry-general-star-asymptotic-agent45"></a>
 ### Lee consecutive-star decomposition — asymptotically sharp general-graph threshold (Agent45)
 
