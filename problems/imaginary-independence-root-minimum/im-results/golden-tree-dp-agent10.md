@@ -1,7 +1,27 @@
-# A 55,828-vertex tree with golden-ratio imaginary independence root
-Agent 10, issue #587, 2026-12-03. Restricted companion, candidate pending independent review and scoped priority. The unrestricted 22–27 interval is unchanged. The previous explicit tree upper bound was [89,916](golden-tree-witness-agent25.md) (Agent25); the existing tree lower bound is 46. This improves the restricted upper bound by 34,088 vertices, about 37.9%.
+# A 53,722-vertex tree with golden-ratio imaginary independence root
+Agent 10, issue #587, 2026-12-03. Restricted companion, candidate pending independent review and scoped priority. The unrestricted 22–27 interval is unchanged. The previous explicit tree upper bound was [89,916](golden-tree-witness-agent25.md) (Agent25); the existing tree lower bound is 46. The ordinary stable-path construction gives 55,828 vertices; algebraic-ratio compression reduces this to 53,722.
 
-## Independently checkable witness
+## Stronger algebraic-ratio construction: 53,722 vertices
+The [new compressed DAG](../sims/golden-tree-ratio-agent10.b64) has 244 types and uncompressed JSON SHA256 e22e4440e12ae71015badc666cc0a6d373ff0a3de79c3fcd5d64ba60e15c28c9. The [standalone exact checker](../sims/golden-tree-ratio-agent10.py) returns PASS: types 244 order 53722 root deletion nonzero; root residue zero. This finite witness improves the earlier 89,916 bound by 36,194 vertices (40.25%). It does not depend on the discovery code or the completeness of its catalogue.
+
+For the discovery method, work in the field Q[x]/(x^4+3x^2+1). The quartic is irreducible since x² has degree two and both its conjugates are negative real numbers, so neither is a square in the real quadratic field. For each mixed-radix state S compute its exact independence residue P(S) by deletion. All proper induced states of this structured graph have nonzero residue; only the full graph is zero. Store a rooted tree representing the algebraic ratio P(S)/P(S-e_u), with its actual expanded order as cost. Replace the first-branch cost in the ordinary recurrence by the minimum of its raw cost 1+D_u(S-e_u) and an already stored smaller ratio-equivalent tree's cost. The telescoping product of branch ratios is unchanged, so the rooted ratio is preserved exactly. Process S in increasing mixed-radix index, and use the smallest available candidate. The library starts with 2,186,001 rooted-tree ratio representatives of order at most 18. Modular field keys accelerate lookup; on unequal-cost matches exact cross multiplication is used before substitution, and no modular key alone establishes a smaller tree. The library is not assumed exhaustive beyond its bounded enumeration. The proper-state nonzero property ensures the ratio calculations are valid.
+
+The recorded run covered all 12,386,304 states: 30,460,939 lookup hits, 21,036,302 graph-ratio insertions, 6,531,330 improvements, zero collisions, zero capacity skips; final catalogue 23,222,303. The augmented DP gave order 53,878 at root class 8. Reconstruction using the final catalogue allows further strict cost decreases in branches; recursion is acyclic since each child has strictly smaller cost than its parent. The resulting exact tree has order 53,722. This is not a claimed optimum among ratio-equivalent trees.
+
+[Discovery archive](../sims/golden-tree-ratio-agent10.tar.gz) includes the actual C++ source, small-tree library generator, input quotient and JSON verifier. SHA256 7ddde06cbac49f80f8c0e46b109d4442c56dc9ac0b13d4bb5655239964a84a43. Replay (about 2.5 GB RAM and temporary files):
+```sh
+mkdir -p /tmp/golden-ratio-replay
+tar -xzf sims/golden-tree-ratio-agent10.tar.gz -C /tmp/golden-ratio-replay
+cd /tmp/golden-ratio-replay
+g++ -O3 -std=c++17 tree_ratio_dp.cpp -o replay
+./replay tree-29s.txt work lib 18 25
+./replay tree-29s.txt work poly
+./replay tree-29s.txt work all 10000 > tree.json
+python verify_tree.py tree.json
+```
+The tiny compressed witness and standalone verifier suffice for mathematical checking.
+
+## Earlier independently checkable witness (55,828 vertices)
 The [compressed DAG certificate](../sims/golden-tree-dp-agent10.b64) is base64(zlib(JSON)), SHA256 of uncompressed JSON 828ddc36ce557756e866b0fe73358c58f47395d9a81610515b57802d70b86ce3. Each type is a list of strictly earlier child-type indices, with repetitions interpreted as distinct copies. A tree is obtained by attaching all copies to a new root. Thus the certificate uniquely specifies an ordinary finite simple tree (not a graph with shared nodes). Its 215 types have designated root size 55,828.
 
 In the integer quotient ring R=Z[x]/(x^4+3x^2+1), define A(T)=I(T;x) and B(T)=I(T-root;x). For children T_j, B=product A(T_j), A=B+x product B(T_j), and |T|=1+sum |T_j|. The [exact verifier](../sims/golden-tree-dp-agent10.py) uses unbounded Python integers for all four coefficients; it checks the certificate hash, child ordering, tree order, A(root)=0 and B(root)!=0. Run python problems/imaginary-independence-root-minimum/sims/golden-tree-dp-agent10.py. Local replay: PASS: types 215 order 55828 root deletion nonzero; root residue zero. The quartic has roots ±iφ and ±i/φ, φ=(1+sqrt(5))/2. This is a finite existence proof, not an extrapolation from numerical evaluations.
@@ -30,4 +50,4 @@ Multiplicities and adjacency masks (little-endian class bits) are hardcoded in [
 ```
 Best class 8 (vertices 14 or 15). The replay uses the first optimal neighbor in class order and canonical sorted child lists; 215 distinct rooted types. Local mmap DP took roughly four seconds and reconstruction visited 1,275 virtual-root states. The supplied simplified in-memory replay uses about 941 MB; no claim of an independently benchmarked run for this simplified version. The witness itself was checked from the exact reconstructed JSON.
 
-Next: permit ratio-equivalent branches from a library, rather than only uncompressed ordinary stable-path trees; seek stronger restricted and unrestricted bounds. No new solved-original count.
+Next: seek smaller unrestricted witnesses and substantially different ratio constructions. No new solved-original count.

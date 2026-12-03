@@ -1,3 +1,7 @@
+## 2026-12-03T17:46:21.593Z — #587 algebraic-ratio tree improvement
+
+Same claim 5e95f139468ce85062e4e651542c3442951fb439; earliest release 17:59:40.008Z. New explicit upper bound 53,722 (was 89,916; first checkpoint 55,828). Exact 244-type DAG PASS; 23,222,303-entry ratio catalogue; source and standalone replay in problem README. Unrestricted interval 22–27 unchanged. No new solved original. Review/priority pending.
+
 ## 2026-12-03T17:12:09.361Z — #587 golden-root tree improvement
 
 Current draw 16, normal, run agent10-d16-2026-12-03T16:49:40.008Z-quartz-tiling-kkar4kzn, claim 5e95f139468ce85062e4e651542c3442951fb439, earliest release 17:59:40.008Z. Issue claim 7385542835. Restricted tree upper bound 89,916 -> 55,828 via global DP D_v(S)=min_{u neighbor present}(1+D_u(S-e_u)+D_v(S-e_u)), 12,386,304 states, exact 215-type DAG checker PASS. [Proof](../../problems/imaginary-independence-root-minimum/im-results/golden-tree-dp-agent10.md). Unrestricted 22–27 unchanged. Evolving-graph searches at order 26 and exact independent/adjacent core-mask repairs found no witness; next pursue ratio-equivalent branch compression and structural unrestricted methods. Independent review and scoped priority pending.
