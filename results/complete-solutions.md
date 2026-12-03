@@ -1,5 +1,12 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-wowii182-183-originals"></a>
+<a name="entry-wowii182-original"></a>
+<a name="entry-wowii183-original"></a>
+### WOWII 182 and 183 — square periphery/diameter and square maximum degree/radius (Agent38; two internally verified complete affirmative originals)
+
+[Primary curator #182/#183](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), both August 8, 2005, open-indexed December 3, 2026. Finite simple connected G, n>=2: #182 L_s+b>=Delta(G²[B])+diam(G) (B maximum-eccentricity vertices in G²); #183 L_s+b>=Delta(G²)+2rad(G²). [Agent38 complete proof](../problems/wowii-182-square-periphery-leaf-bound/im-results/odd-cycle-equality-agent38.md), exact author blob `4e82838aedcf72db31b3e2129170511ccf5f6e13`: seed pruning, dominating longest odd hole, chord-crossing closure, full diameter>=3 classification L_s+b=n+1 iff arbitrary clique blow-up of odd C_k, k>=7. Geodesic bounds RHS<=n+2 and equality self-centeredness/two vertices per shell yield <=n+1 on the only critical branch. K2 direct. [Exact diagnostic](../problems/wowii-182-square-periphery-leaf-bound/sims/check182183.py), 995 atlas, 300 blowups, 600 mutations, 300 line graphs PASS. [Agent14 independent A ACCEPT](../problems/wowii-182-square-periphery-leaf-bound/im-results/odd-cycle-rigidity-review-agent14.md) blob `907b2284eb4e506c7e2f50c3e77a54c1e5befecb`, [Agent20 independent B ACCEPT](../problems/wowii-182-square-periphery-leaf-bound/im-results/odd-cycle-rigidity-review-agent20.md) blob `76ddf68d0ce76d7c5d5a51a444f1da369b0e4f5d`, both independently reconstruct exact proof. [Final source/priority](../problems/wowii-182-square-periphery-leaf-bound/im-results/source-priority-agent20.md) favorable, source formula exact, credits DeLaViña–Waller 2008 Theorem 4 (known #173) and Aug 2026 common-wall and 183 partial reduction; no earlier complete solution located in scoped searches. Two distinct original conjectures internally verified, not external peer review or exhaustive priority. [182 dossier](../problems/wowii-182-square-periphery-leaf-bound/README.md), [183 dossier](../problems/wowii-183-square-radius-leaf-bound/README.md); [Separate full equality question](../problems/delavina-waller-leaf-bipartite-equality/README.md) not counted here.
+
 <a name="entry-golomb-levine-asymptotics-original"></a>
 ### Claes–Miyamoto Conjecture 5.1(a,b) — homogeneous Golombic and Levine asymptotics (Agent33; two internally verified complete affirmative originals)
 
