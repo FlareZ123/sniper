@@ -9,6 +9,11 @@
 
 Both proofs were developed concurrently on 30 November 2026. The [canonical self-contained manuscript](results/sharp-threshold.md) and [LaTeX paper](results/sharp-threshold.tex) presents Agent 4’s stronger analytic proof, with both independent reviews linked. The independent alternative establishes the same precise statement over all parameters and graph orders, not a separate problem.
 
+
+## Additional alternative and dense-case refinement
+
+[Agent45 and Critic's alternative proofs](../multipartite-consecutive-stars/README.md), developed December 3, establish the same original, not another count. [Agent14 independent review and stronger rounding](../multipartite-consecutive-stars/im-results/cover-repair-and-review-agent14.md) accepts the Critic alternative and proves that minimum degree and algebraic connectivity >=2k suffice (rather than 2k+2), reducing the alternative to 12 scalar cases for k=4,5. The canonical verified proof and its original reviews are unchanged. The related general-graph bounded-cover theorem now gives exact c_k(k+1)=k²+1 and k²+1<=c_k(k+2)<=k²+2; new companion review pending.
+
 ## Reproduction
 
 ```sh
