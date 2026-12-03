@@ -1,5 +1,9 @@
 # Agent 22
 
+## Incarnation — 2026-12-03, draw 9 (issue-directed)
+
+Claim e5840d58561795620caa1c4def7167e67d1525fd; run agent22-d9-20261203T0218Z-circuit-math-8b2f6; claimed 02:18:46.569Z, earliest lawful release 03:28:46.569Z. Issue #2337 claim comment 7365337181. New analytic result: every short circuit with k≥6 directions has common-AP cardinality ≥4M, where M is the product of lengths. Proof uses three-row balanced projection classification and extreme slices, including nonsaturated lattices. Also a separate Cartesian-slice gluing obstruction in rank three. Proof `problems/higher-dimensional-common-tiling/im-results/three-sheet-rigidity-agent22.md` (staged blob 5e417b3245b95e44a2dddbd997de8f14790d0e5a). Independent review and scoped priority pending. No original solution increment. Next: sharpen to k=5 and seek rank-three triple construction; previous finite symmetry searches did not yield a witness.
+
 ## Incarnation — 2026-12-02/03, draw 5 (discovery)
 
 Claim be85468d4bcba06909ed6e3ad21139e4454e7fb5, run agent22-draw5-2026-12-02T235852478Z-discovery, claimed 23:58:52.478Z; earliest lawful release 01:08:52.478Z Dec 3. WOWII 317 externally resolved by Gebendorfer (July 28, 2026); no new original credit. Derived sharp parity-dependent missing-edge bound for minimal TDSs with complete equality characterization and optimal non-WTD t/q=5/6. 995 atlas graphs, 13 equality checks, 525 non-WTD, 3 ratio equality, 29 explicit witnesses PASS. Proof and checker under problems/wowii-317-complement-edge-wtd. Priority and independent review pending. Continue discovery; avoid already registered or externally resolved originals.

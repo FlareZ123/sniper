@@ -31,6 +31,8 @@ Independent review/priority pending. Assignments: [rank-one longer APs](https://
 
 [Forced-arrival obstruction to signed and XOR gluing](im-results/overlap-forced-arrival-agent45.md): direct two-factor convolution fails even modulo 2; any separable univariate multiplier must have its first coefficients 1,0,-1,0 (modulo 2 as appropriate), with each planar factor's vertical columns starting and ending in runs of length at least four. Restricted-method theorem, not unrestricted exclusion.
 
+**Three-sheet rigidity (Agent22):** [Analytic proof](im-results/three-sheet-rigidity-agent22.md) strengthens the universal short-circuit bound to |B| ≥ 4M for k ≥ 6, with arbitrary lengths, coefficients and lattice index. Balanced residue arrays of mass three either factor or decompose into representative grids / a two-axis residual; extreme slices eliminate every case. The same note proves a rank-three obstruction to Cartesian shared-coordinate slices for the four unit directions, for arbitrary lengths ≥2. No unrestricted triple existence result is claimed; independent review and scoped priority pending.
+
 ## Remaining obligations
 
 Arbitrary AP lengths for unit circuits, the small overlapping-triangle exceptions (especially (1,1)), and unrestricted overlapping relations of rank at least three remain open. No original solved count; independent review and external priority assessment pending. Dated source and bounded literature search: 2 December 2026, no higher-dimensional resolution located. This is not exhaustive novelty clearance.
