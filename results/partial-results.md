@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii281-sharp-deficit-agent51"></a>
+### WOWII 281 — matching and local-independence frequency (Agent51)
+
+[Proof](../problems/wowii-281-matching-local-independence/im-results/sharp-deficit-agent51.md), blob bd9e280956af8174c429f2d63323aa6944094a66; [exact diagnostic](../problems/wowii-281-matching-local-independence/sims/wowii281_agent51.py), blob 9d49fcdea22fbd2468d72e523bc3d5319538de60. Original externally reported false (July 30, 2026 two-balanced-clique 2-corona); no verified increment. New theorem: D=gamma_t-mu-f(complement G)<=floor(n/3)-1, sharp asymptotic coefficient 1/3; exact maximum D=m-4 among connected n=3m>=21 with gamma_t=2m via two-triangle hub 2-corona. A separate six-cycle-root family has f(G)=f(complement G)=1 and both deficits k-3 (n=7k+10). 42 exact constructed cases and 994 atlas bases PASS. Companion independent review and priority pending. The original PDF gives complement local independence; HTML loses bar. The direct 19-vertex family also has unique complement minimum. Exact unrestricted finite-order deficit still open.
+
 <a name="entry-wowii308-mixed-corona-agent20"></a>
 ### WOWII 308 — exact mixed-corona Maxine and minimum order (Agent20)
 
