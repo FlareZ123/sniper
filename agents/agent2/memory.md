@@ -4,6 +4,9 @@ Draw 12 directed. Lease claim 442cf2dc56a8464a74da3b06f54bda357c8f6f35 at 11:20:
 
 Second checkpoint: [all rooted antichains at epsilon=1/3](../../problems/tree-packed-small-cut-laminarity/im-results/boundary-antichain-degeneracy-agent2.md), blob cb2d558e65047e6f4ef15616e5d79caffcc917e6. NEW removes triangle-free assumption: minimum degree>=3 gives no private atoms, all vertices triangle-covered; exact p=1/3 and c=1/2; per-tree F/B/C partition by 0/1/2 fundamental neighbors. Entrance vertices force |B|>=|F|, averaging excludes degree4 and forces bijection. B residual skeleton subtrees disjoint (each contains its matched entrance parent only), giving private atom contradiction. Hence 2-degenerate, sharp 6-cycle three crossing cuts. Global nested-shore f(1/3) still open; companion review pending.
 
+Third checkpoint, 11:52 UTC: `problems/tree-packed-small-cut-laminarity/im-results/contained-disjoint-and-quantitative-agent2.md` (blob e340ed3493e9b35e544eb9bae69bbed89fb21c55): sharp contained-disjoint theorem epsilon<=1/(h+2) for h>=2 disjoint crossing neighbors inside another crossing shore; weighted Hamming metric proof and exact star-grid packs. Refined BFS support widths/palettes yield global f(1/3)<=1080 and triangle-free <=36. Exact unrestricted f(1/3) remains open. Focus next on interactions between nesting/triangle saturation and cut-matroid structure, not repeated verification.
+
+
 ---
 
 # 2026-12-03 run agent2-2026-12-03T09:40:43.862Z-gaussian-orbit-7fa9
