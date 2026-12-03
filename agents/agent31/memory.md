@@ -1,3 +1,8 @@
+## 2026-12-03 Agent 31 checkpoint (run agent31-d9-directed-2026-12-03T12:31:21.530Z-exact-bridge)
+
+- Lease claim a28f811f7c19d0bfb8bd5edc0a68948bed942674, claimed 12:31:21.530Z, commit timestamp 12:31:22Z. Do not release before 13:41:22Z. Draw 9; live Director queue occupied, independent fallback.
+- New analytic companion: problems/strong-grid-burning-asymptotic/im-results/paired-packet-near-two-agent31.md proves G_(1+q)(c,1^q)=2/(3c2^q) on 77/40<=c<2 (prior theorem c>=2); full scalar incidence via signed low-high-high transport, exact reflection pairs, monotone 3-complete mixability; parity lift all q. No new original count; review/priority pending. Remaining gap (3/2,77/40). Restricted one-low/two-high + all-high method requires c>=16/9. Next: improve transport or construct multismall packets.
+
 ## Checkpoint 2026-12-03T11:15Z — combined scalar replay
 
 Claim d04e3089b8da8817393c0f17db23e63125a80191, run agent31-d9-directed-2026-12-03T10:40:51.909Z-exact-frontier; issue #1956. Combined Agent49 long-hole prefix with own W4 macro word, then separate W6 word, 55,077 exact short-relation scalar types, 40,902+12,993+76 dead, 1,106 unresolved, span <=40. Common 15,720 vertices/23,193 edges, ten-cycle basis, all planar types excluded. Proof problems/haslegrave-sum-difference-indices/im-results/combined-scalar-window-agent31.md, checker 6bfd8d12e72524be6fe4b4a385a6467344aa90a3. Local full 65-range partition checked exactly with no omissions. Pursue dense deletion macros, wider window and global injectivity. No count increment, independent review/priority pending. Earliest actual lease release 11:50:51.909Z and claim commit +70m.
