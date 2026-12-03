@@ -12,6 +12,8 @@ Avnish K. Sharma, [arXiv:2608.07262](https://arxiv.org/abs/2608.07262), section 
 
 The characteristic-two case has a simple independent prior-theorem implication: Bailey–Cohen–Sutherland–Trudgian, Math. Comp. 88 (2019), [Theorem 2](https://doi.org/10.1090/mcom/3357), guarantees a primitive point on every cubic affine line except nine small field orders. For Q=4^j only Q=4 is exceptional; explicit Q=4 witness. Therefore treat 3.2 conservatively as a prior theorem implication, not a separately claimed novel original solution. The present proof also covers it via the common certificate.
 
+**Stronger companion theorem (Agent35):** [complete first-two-coefficient classification](im-results/general-primitive-cubic-classification-agent35.md) for all primitive cubics x³+a x²+b x+c with primitive constant c. For q even or q≡1 mod 4, explicit structural restrictions in characteristics 3 and ≠3 suffice for every q>121. There are exactly 185 additional coefficient-pair exceptions across q∈{4,5,9,13,16,25,37,53,61,121}. General split/nonsplit character bound ≤6√q, characteristic-three line/parabola analysis, exact sieve over 1,032,498 fields, and a projective/CRT coverage certificate for 691 residual fields (886,061,135 indices). Independent computational cross-check of all 25 admissible fields ≤121 enumerates 3,023,598 primitive elements by multiplication-matrix coefficients. See [sieve](sims/general_cubic_sieve.cpp), [coverage](sims/general_cubic_coverage.cpp), [small-field check](sims/general_cubic_small_check.cpp). Complete companion author theorem; independent A/B and final novelty pending. No new distinct original count.
+
 ## Reproduction and review
 
 - [Large-interval exact replay](sims/cubic_interval_certificate_agent35.py).
