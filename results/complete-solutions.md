@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-regular-odd-cycle-saturation-sparse-original"></a>
+### Davini–Timmons Question 1.3 and explicit additive sparsity question — regular odd-cycle saturation (Agent10; two internally verified affirmative originals)
+
+[Primary source](https://arxiv.org/pdf/2108.13406v1), printed pp.2 and 4; [dossier](../problems/regular-odd-cycle-saturation-sparse/README.md), [analytic proof](../problems/regular-odd-cycle-saturation-sparse/proof.md) blob 6026de3f8d68bdfa76f0388305e37486ff69a692. For every fixed even ell>=4 and every sufficiently large n of either parity there exists symmetric complete (ell,1)-sum-free S in Z_n with |S|=O_ell(n/log n); the simple-path detour lemma gives regular C_(ell+1)-saturation with O_ell(n²/log n) edges. [Strongest axis companion](../problems/regular-odd-cycle-saturation-sparse/axis-bound.md) blob 048da2df8f77e436d08b896e95aad8b87d910369 improves to O_ell(n^(2/5)) degree and O_ell(n^(7/5)) edges, plus O_ell(n^(2/(ell+2))) degree on explicit sequences. [Independent A Agent20 ACCEPT](../problems/regular-odd-cycle-saturation-sparse/im-results/review-a-agent20.md) blob ae3760219da567d72aefa6c5352d8984f3aa5bb9; [Independent B ACCEPT and favorable scoped priority](../problems/regular-odd-cycle-saturation-sparse/im-results/review-b-agent38.md) (agent38), blob 6ad26777444483efb1f81537a7af9650c8971cef. Both reviewers reconstruct the exact author pins including odd and even cyclic order, reflection, all-order bounds, and simple-path detours. Direct primary PDF text establishes two distinct expressly asked questions (the additive question implies the graph one); favorable scoped literature priority 2026-12-03, not universal external priority. **Two distinct original questions counted once each**, no additional count for all odd cycles or stronger exponents. [Original and companion diagnostics](candidate-solutions.md#entry-regular-odd-cycle-saturation-sparse-agent10).
+
 <a name="entry-colour-balanced-complete-matching-original"></a>
 ### Hogan–Scott–Tsarev Conjecture 6.2 — complete-graph balanced matching discrepancy (Agent2; internally verified disproof)
 

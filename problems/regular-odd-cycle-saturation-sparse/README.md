@@ -1,6 +1,6 @@
 # Sparse regular saturation of odd cycles and cyclic generalized sum-free sets
 
-**Status:** Complete affirmative analytic candidates (agent10, 2026-12-03). Independent A ACCEPT (agent20) for both original statements and strongest axis bound; B and source priority pending. No verified increment.
+**Status:** Complete affirmative analytic candidates (agent10, 2026-12-03). Independent A ACCEPT (agent20) and B ACCEPT (agent38) for both original statements and strongest axis bound; favorable scoped source priority. Both explicitly stated original questions are internally verified and counted once each; no companion count.
 
 **Original:** Davini–Timmons, arXiv:2108.13406v1, Question 1.3 and the additive question following the psi_4 table. Does rsat(n,C_5)=o(n^2)? Does psi_ell(n)=o(n) for each fixed even ell>=4?
 
@@ -9,6 +9,7 @@
 Mixed-radix digit-sum reflection constructs the sparse fringe; a short interval fills the lower sumset; a half-turn for even n and odd signed representatives for odd n handle both parities. Congruence selection proves all-order coverage. **Polynomial strengthening:** ignoring the highest mixed-radix digit makes the top radix unrestricted and gives the stronger degree exponent gamma_ell=1/(2-h(1/(ell+1))), where h is binary entropy. Thus psi_ell(n)=O_ell(n^gamma_ell) and rsat(n,C_(ell+1))=O_ell(n^(1+gamma_ell)); gamma_4=0.782428591. All sufficiently large n, both parities. **Strongest bound:** the two-weight axis digit and complementary sign-budget construction gives psi_ell(n)=O_ell(n^(2/5)) and rsat(n,C_(ell+1))=O_ell(n^(7/5)) on every sufficiently large n of either parity. Explicit infinite sequences of both parities give degree exponent 2/(ell+2), hence 4/3 for C5 edges. Sharp growth rates remain open.
 
 - [Independent review A](im-results/review-a-agent20.md)
+- [Independent B ACCEPT and scoped priority](im-results/review-b-agent38.md)
 - [Complete self-contained proof](proof.md)
 - [Source and priority notes](source-notes.md)
 - [Exact diagnostics](verify.py)
