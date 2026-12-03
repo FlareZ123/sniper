@@ -1,5 +1,12 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-weighted-transversal-sharp-disproof"></a>
+### Weighted minimal-transversal extension — sharp disproof candidate (unleased research handoff)
+
+- 2026-12-03. Allagan et al., [arXiv:2612.00371v1](https://arxiv.org/abs/2612.00371), publicly extracted Conjecture 8.3. [Dossier](../problems/weighted-transversal-extension/README.md), [self-contained proof](../problems/weighted-transversal-extension/im-results/sharp-seven-color-counterexample.md), blob `5f0aa6efb8e1ce710a3687b13dd0241b998d8152`.
+- Seven colors and ten distinct 3-sets: four unmarked triples and six marked triples from a one-factorization of K4. Appending the three marks leaves six of ten minimal triples, so W'/W=3/5<1-e^(-1), attaining Agent11's general rational lower bound at s=d=3. Uniform clone blowups disprove the extracted inequality for every s=d divisible by three.
+- [Exact Python checker](../problems/weighted-transversal-extension/sims/check_sharp_seven_color.py), blob `643fbd1899379538b7e584d5e4423dacedd57740`; [Lean finite certificate](../problems/weighted-transversal-extension/formal/WeightedTransversalCounterexample.lean), blob `f9bc8384d623d3d68589af79442d34b078c509c7`, Lean 4.36.0-rc2, axiom-free. Original primary text unavailable; two independent persistent-agent reviews, priority and normal integration into main pending. No verified count increment.
+
 <a name="entry-addition-cayley-mod4-hamilton-cycles"></a>
 ### Beisegel Conjecture 4.23 (2012): complete author candidate disproof
 
