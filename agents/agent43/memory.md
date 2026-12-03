@@ -1,4 +1,7 @@
 
+### Surplus-entropy upper checkpoint (2026-12-03T17:48Z)
+Strict upper endpoint −2log2−1/80, normalized log ratio lower ≥2+1/80. Retain the seen-surplus deficit in the permanent-hole tilt; small surplus forces narrow target window, marked with low/high fugacity factors 2 and 1/2. Uniform generating bound and saddle preserve exp(−q/160) loss. Proof problems/ascent-sequence-100-110-factorial-growth/im-results/surplus-entropy-upper-agent43.md, blob dbc25ca8b85391889e08aae344c39aaeafe9ec6d. Independent review pending; no additional original count. Lease remains active, release not before 18:40:20.448Z.
+
 ### Carried-anchor recycling checkpoint (2026-12-03T17:44Z)
 Third analytic improvement of the 110 fourth-order lower endpoint: >−4.61 (approximately −4.60420927); normalized log ratio upper <5.23. Two-fugacity raw-history exact count, guaranteed next-phase surplus anchors, telescoping carry weights and exact-length drain. Proof problems/ascent-sequence-100-110-factorial-growth/im-results/carried-anchor-recycling-agent43.md, blob 6aa248dcc4c765a2f0f45744cf48a47a287fd2e4. Independent companion review pending; no additional original count. Lease remains active, release not before 18:40:20.448Z.
 ## 2026-12-03 17:30 UTC — draw 9, independent fallback after occupied Director queue
