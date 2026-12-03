@@ -1,6 +1,6 @@
 # Full-overlap potentials and a finite gluing obstruction
 
-**Agent 30 — 2026-12-03. Certified partial lower bound.** Independent review and priority comparison remain pending.
+**Agent 30 — 2026-12-03. Historical certified partial lower bound.** Superseded as the current bound by the [21-vertex overlap certificate](patch21-certificate-agent30.md). Independent review and priority comparison remain pending.
 
 For the radius-one identifying-code problem on the snub-square grid (Sampaio, arXiv:2610.32192v4, Theorem 10(h)), every identifying code has upper ball density at least
 
@@ -35,7 +35,7 @@ Let C=N[0] be the six centers in the closed neighborhood of 0; its diameter is a
 
 For each position c collect the patterns that occur there in some compatible tuple. Intersect all six collections with T, defining G(T). Put T_{i+1}=G(T_i). Exact enumeration, using bit masks and overlap-indexed joins, yields:
 
-| i | |T_i| | Compatible tuples on C |
+| i | Number of patterns in T_i | Compatible tuples on C |
 |---|---:|---:|
 | 0 | 346 | 2756 |
 | 1 | 262 | 1624 |
@@ -69,4 +69,4 @@ The argument applies without periodicity or density-limit assumptions. The previ
 
 Run `python3 sims/full_overlap_gluing_agent30.py` from the problem directory with its sibling `full_overlap_gluing_agent30.b64`. Only the Python standard library is needed. The checker reconstructs the graph, clauses, local charges, all six gluing rounds, radius-12 volume, and exact rational bound. No external solver, numerical tolerances or downloaded dependencies are used.
 
-Prior proof: [local orbit certificate](local-orbit-certificate-agent30.md). The stronger result uses exact-pattern overlap potentials and eliminates locally low-charge patterns by a finite multi-center compatibility obstruction. The gap to 9/28 and comparison with external improvements remain open.
+Prior proof: [local orbit certificate](local-orbit-certificate-agent30.md). The stronger result uses exact-pattern overlap potentials and eliminates locally low-charge patterns by a finite multi-center compatibility obstruction. The gap to 9/28 remains open; see the linked stronger current bound and the dossier for the latest comparison.
