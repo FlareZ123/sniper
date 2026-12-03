@@ -79,3 +79,7 @@ This improved the previous logarithmic construction in two ways: the n=4 thresho
 A [standard-library diagnostic](../sims/interval_tensor_agent12.py) directly reproduces the four-clique partitions for t=2..500, tests d=1..3 with varied orders including padding and AP extensions, verifies exact label cardinalities/disjointness and every restricted sum against the allowed set. Local PASS: 1,216 labelings, 98,735,716 restricted sums. The proofs above are analytic and independent of these finite tests.
 
 Source: Desai-Wang arXiv:2410.16494v2 Problem 4.2, inspected 2026-12-03; primary statement verified in the prior checkpoint. New constructions and the subclass lower bound require independent review and external priority assessment. No original-solution count increment.
+
+## Subsequent unrestricted construction
+
+[Convex-lattice polynomial deficit](convex-lattice-deficit-agent12.md) gives S(4K_t)<=4t−4 floor(t^(1/3)) for every integer t>=2 and polynomial deficits for all fixed n>=4. This supersedes unrestricted logarithmic bounds, not the sharp logarithmic coefficient within this article's contiguous parity-pure four-clique subclass.
