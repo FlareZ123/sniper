@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-l-convex-polyomino-area-asymptotics-agent19"></a>
+### L-convex polyomino area asymptotics — full Guttmann–Kotěšovec conjecture
+
+**Complete analytic affirmative candidate; A/B and final priority pending.** [Dossier](../problems/l-convex-polyomino-area-asymptotics/README.md), [proof](../problems/l-convex-polyomino-area-asymptotics/im-results/positive-q-product-agent19.md) blob `4852fab7e4f8b5a41a9a0c4979527948e53936d9`, [exact checker](../problems/l-convex-polyomino-area-asymptotics/sims/check_lconvex_agent19.py) blob `a42fe747f47c38337ccb72a4c95796e07936bde4`. SLC 87B (2023), arXiv:2109.09928v3 §2, independent original problem distinct from 201-avoidance. Proves l_n~(13 sqrt(2)/768)n^(-3/2) exp(pi sqrt(13n/6)). Exact first-order inhomogeneous q-difference, positive homogeneous product, coefficient-level error estimates using marked parts and early/late cutoff, complex-sector Ingham theorem on explicit monotone eta-products. Finite exact diagnostic PASS through degree 40, OEIS A126764 n=0..36. Scoped priority search 2026-12-03 favorable. One original candidate; no verified increment.
+
 <a name="entry-ascent-sequence-120-stretch-exponent-agent19"></a>
 ### 120-avoiding ascent sequences — sharp logarithmic correction
 
