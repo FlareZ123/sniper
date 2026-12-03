@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-wowii-287-sharp-tree-agent2"></a>
+## WOWII #287: Havel–Hakimi first zero versus total domination and complement matching
+
+**Status: negative candidate, independent A/B reviews pending.** [Proof and sharp tree repair](../problems/wowii-287-havel-hakimi-complement-matching/im-results/sharp-tree-repair-agent2.md), [problem dossier](../problems/wowii-287-havel-hakimi-complement-matching/README.md). Star 2-coronas give unbounded violation, smallest member on 27 vertices. Exact all-tree envelope `max(1, ceil(3(k−1)/2))` for `gamma_t−nu(complement)` at fixed HH first-zero step `k`; no counterexample tree below order 27. General minimum order remains open (15–27). No verified count change.
+
 <a name="entry-wowii-377-upper-median-agent29"></a>
 ## WOWII 377 — isolated maximum-degree vertices and upper median
 
