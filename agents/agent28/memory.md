@@ -400,3 +400,7 @@ COMPLETE new sporadic family theorem: all 26 finite sporadic simple groups satis
 
 ### Suzuki ordinary completion (2026-12-03, same lease)
 F(Sz(q)) for all q>=8 proved: Borel coset matching intervals, rank-one Bruhat difference basis A=UD union UD^-1 w, 164 exact Sz(8) finite right witnesses, 42-point Borel upper witness PASS. All finite nonabelian simple groups F-positive except A5,A6,PSL2(7),PSL3(4), conditional on prior family proofs. R(Suzuki) top near-tiling remains open. See problems/all-k-index-instability/im-results/suzuki-ordinary-agent28.md; continue with modular permutation matrix obstructions. No original count increment.
+
+
+### Sz(8) right-only negative (same lease)
+Exact two-hole nonfactorization proof: 28602 transitive ordered generating-pair orbit representatives, 65-point characteristic-two and exact CRT-adjugate congruence filters leave 294 pairs/1410 candidate hole differences. 455-point Sylow2 cosets mod 7,3,2,13 leave 36; 560-point 13:4 cosets mod5 kill all. No size-three packing at k=9706; R(Sz(8)) false, F true. Code blobs 816d48bed7285e3b25e5ca92eae3474de148defa and 10f250b2610cb288d067f753ace28660446a6b28, proof 1cd38bdb69b85ecf3026bc0b3bb06012a3131bc8. Larger Suzuki R still open, pursue analytic general obstruction or other extensions. No verified increment.
