@@ -60,3 +60,5 @@ The new theorem proves the asymptotic target as a consequence but is materially 
 ## General weighted extension (Conjecture 8.3): disproof candidate
 
 [Seven-color counterexample](im-results/weighted-extension-counterexample-agent18.md): Conjecture 8.3 (quoted general weighted extension) is false: s=d=3, ten old triples on seven colors, W_new/W_old=3/5<1-e^(-1); all multiples of 3 by cloning. Distinct from Conj. 8.2; exact primary scope/priority and independent A/B pending. [Exact replay](sims/weighted-extension-counterexample-agent18.py). No verified increment.
+
+[All-size disproof and corrected factor](im-results/weighted-extension-all-s-agent18.md): Further theorem: full-list extension fails at every s>=3; exact ratios 43/70 (s4), 61/105 (s5), 1145/2002 (s7); analytic large-s bound (5s^3+7s-6)/(8s^3-2s) for s>=12; partial mass a>=13/20 by cloning s7. General corrected d/(s+d-1) bound, sharp at s=d<=3, validates d<=2. Subset-coloring exact optima at s4,5. Independent review pending. [Python checker](sims/weighted-extension-all-s-agent18.py), [C++ s11 checker](sims/weighted-extension-all-s-agent18.cpp).
