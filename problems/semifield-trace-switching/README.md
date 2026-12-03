@@ -20,6 +20,8 @@ X.-D. Hou, F. Ozbudak and Y. Zhou, *Switchings of semifield multiplications*, De
 
 - [Cubic-label nonlinear extension](../q-kneser-gonality/im-results/cubic-label-rank-one-agent40.md): For every q=p^h with p>=5 and k>=5, a common-image/kernel rank-one or rank-diameter-one field-spread perturbation whose labels have F_q-coordinate degree <=3 is Desarguesian. New symmetric rank-one matrix interval-polynomial lemma for all q>=4, k>=5; cubic polarization forces a single-functional cubic, then the complete trace-linearized theorem eliminates even arbitrary single-functional labels modulo affine maps. No finite computation. Arbitrary higher-degree labels and higher-rank switches remain open. This is a distinct restricted companion of the q-Kneser construction program.
 
+- [Lean symbolic arithmetic certificates](sims/TraceIntervalArithmetic.lean) (blob `76b0471f91ca2603a2a19527675e061d70953d79`): Lean 4.36.0-rc2 kernel checked 35 symbolic integer lemmas for the overlap, middle and singleton witnesses, endpoint saturation, base-q carry thresholds and degree-five terminal transition, with no finite bound on m. No native_decide or sorry; printed dependencies only standard propext, Classical.choice, Quot.sound. This is partial arithmetic formalization, not a Lean proof of the complete finite-field theorem.
+
 ## Next mathematical obligation
 
 Independent A has accepted the exact manuscript and verified source statement fidelity. Obtain independent B, final journal/priority assessment, and separate review of the quantitative subfield and joint-image companions before promotion or any verified-count increment. Study small extension degrees and stronger nonlinear-label results as distinct companions, not additional answers to Q3.7.
