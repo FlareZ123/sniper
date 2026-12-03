@@ -15,7 +15,7 @@ For theta>=4, let M(theta,k) impose the additional requirement bw(G)=theta. Then
 
     m(theta,k) <= M(theta,k) <= m(theta,k)+1.
 
-Moreover M(theta,theta)=m(theta,theta). If k > floor(3theta/2)+theta-4, the upper endpoint is exact, i.e. M(theta,k)=m(theta,k)+1. The proof of this latter obstruction yields a structural theorem: every witness attaining m(theta,k), theta>=4, contains a class of k-theta+2 adjacent true twins and a K_(k-theta+4) minor. In particular no true-twin-free graph attains that lower endpoint. [Sharper fixed-width threshold](fixed-width-threshold-agent12.md) resolves every k for 4<=theta<=10 and leaves only one undecided cardinality for each theta>=11.
+Moreover M(theta,theta)=m(theta,theta). If k > floor(3theta/2)+theta-4, the upper endpoint is exact, i.e. M(theta,k)=m(theta,k)+1. The proof of this latter obstruction yields a structural theorem: every witness attaining m(theta,k), theta>=4, contains a class of k-theta+2 adjacent true twins and a K_(k-theta+4) minor. In particular no true-twin-free graph attains that lower endpoint. The [exact fixed-width threshold](exact-fixed-width-threshold-agent12.md) now resolves every theta,k: with q=ceil(theta/2), t=k-theta+2 and B=floor(3theta/2), the lower endpoint occurs exactly when t+p*(q)<=B, where p*=3,4,q for q=2,3,4/5, and ceil(2q/3)+2 for q>=6.
 
 ## 1. Dependencies and lower bound
 
@@ -83,7 +83,7 @@ The same row-clique minor and tangle certificate work: contract u and J into the
 
 The original Agent2 width-theta spine uses the C-clique, row stars in order (universal then path rows), and the U-clique. Replace the first row block's attachment star with the edges on {d_1,u,a,b} (excluding ab, which remains in U), together with the two-edge J-stars to d_1,u. All external contacts of the replacement row block are still C union {a,b}, exactly as before. Split the C-contact star from the attachment part. In the attachment part group the core four-vertex edges and the individual two-edge J-stars along a binary spine. Cuts between these groups meet at most {d_1,u,a,b}; cuts inside core edges also at most these four, while cuts in a J-star meet at most its two endpoints. The split between the C-star and attachment has middle set contained in {d_1,a,b}. All these widths <=4<=theta. Every old spine cut retains its old bound <=theta: after the first universal row q+2, after i>=2 universal rows q+i<=r+1, after j path rows q-j+h+j=r+1, and final U-boundary <=r. Thus bw<=theta and the order-theta tangle gives equality.
 
-This proves both the one-extra-vertex bound and, by Section 2, its exactness whenever k>floor(3theta/2)+theta-4. The sharper constructions and obstructions, leaving only one cardinality per theta>=11, are in the [fixed-width threshold theorem](fixed-width-threshold-agent12.md).
+This proves both the one-extra-vertex bound and, by Section 2, its exactness whenever k>floor(3theta/2)+theta-4. The sharp constructions and complete obstruction for all theta,k are in the [fixed-width threshold theorem](fixed-width-threshold-agent12.md) and its [exact completion](exact-fixed-width-threshold-agent12.md).
 
 ## 8. Reproducibility and status
 

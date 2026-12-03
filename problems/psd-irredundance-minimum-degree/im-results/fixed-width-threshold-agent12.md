@@ -17,7 +17,7 @@ Then
     M(theta,k)=n0     if t<=B-U,
     M(theta,k)=n0+1   if t>B-L.
 
-For q<=5 (4<=theta<=10) this resolves the exact threshold for every k. For every larger theta the only unresolved cardinality is t=B-L; either n0 or n0+1 occurs there. The n0 constructions have PSD closure equal to the tangle flat. For all theta>=4 and t, the n0+1 upper bound is the padding family of the first manuscript. At theta=3 the preceding exact formula n=k+4 with bw=3 is unchanged.
+For q<=5 (4<=theta<=10) this resolves the exact threshold for every k. For larger theta the sole boundary t=B-L was subsequently excluded by the [exact completion](exact-fixed-width-threshold-agent12.md): n0+1 occurs there. Thus for every theta>=4, M(theta,k)=n0 if and only if t<=B-U; otherwise M=n0+1. The n0 constructions have PSD closure equal to the tangle flat. For all theta>=4 and t, the n0+1 upper bound is the padding family of the first manuscript. At theta=3 the preceding exact formula n=k+4 with bw=3 is unchanged.
 
 ## 1. Minimal witness structure and a universal Hall inequality
 
