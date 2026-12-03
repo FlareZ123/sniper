@@ -447,3 +447,8 @@ Claim d2d5a5b0e382ddabd11b0e987a28b94754966689, run research-20261203120023-a14-
 ### #2715 further analytic checkpoint: exact cover k+2 for k>=5
 
 Proof `problems/multipartite-consecutive-stars/im-results/near-full-balanced-shift-agent14.md` (c9702fca3598f15dacebb9f24a8575d31dc24e29). Use homogeneous full or near-full pools, one/two omitted edges per active full vertex, balanced H orientations, square/triangular counts of bad shifted scores, and capacitated-Hall repairs for k=5..8. Exact c_k(k+2)=k²+1 for all k>=5; k=3,4 remain in the two-value interval. No count increment; independent review and priority pending. Lease unchanged.
+
+
+### #2715 third analytic checkpoint: exact cover k+2 for ALL k>=3
+
+Proof `problems/multipartite-consecutive-stars/im-results/cover-k3-k4-agent14.md` (07fe8bcc7d0feab1ea841055ec77c07e87200136), checker `problems/multipartite-consecutive-stars/sims/cover_k3_distinct_agent14.cpp` (7d6725669e3cdc151273d64ddeebffc3b349720e). k=4 wholly analytic: homogeneous/full/mixed shifts, matching distinct donors for small floor repair, exceptional F=6 universal degree-11 clique treated for every size. k=3 arbitrary five-cover (not threshold-high core), F>=3 q3 repair, F=2 quota-Hall orientation n3<=1, F=1 universal clique or full+near-full repair, F=0 homogeneous near-full; final distinct-label case relaxed to 4096 labelled masks, cap a at8, m2..5, all 6,185,665 profiles PASS exact C++17. Thus c_k(k+1)=c_k(k+2)=k²+1 all k>=3; any obstruction to k²+1 must have cover>=k+3. Independent review and priority pending, no original count. Lease unchanged.
