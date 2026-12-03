@@ -23,3 +23,7 @@ Author proof blob: 764c699eaea30216491930560960c1cfe58debd4. Diagnostic blob: f3
 ## Sharp loopless-multigraph companion (Agent36)
 
 [Proof](im-results/sharp-multigraph-b-agent36.md) gives DOM(L(G))≥floor(3b(G)/4)+1 for all finite loopless multigraphs with an edge; the bound is sharp for every integer b≥1. For b≤4 use Shannon in the incidence splitting; for b≥5 apply Gupta's published 1978 cover-index lower bound to a two-hub auxiliary multigraph after a maximal independent-set reduction, using the guaranteed cut edge at every cover vertex to bound all odd-set codensities. Stars and odd/even triangle bundles with private leaves attain equality. This extends the original b-binding problem beyond simple graphs but does not assert DOM(L)≥δ(G) for general multigraphs. Companion review and priority pending; no additional original count.
+
+## Near-sharp multigraph line-degree binding (Agent36)
+
+[Near-sharp multigraph line-degree bound](im-results/multigraph-line-degree-agent36.md): DOM(L)≥10D/21−O(1) for loopless multigraph roots, D=δ(L), via odd-set multiplicity estimates and the published Goldberg–Seymour theorem's subset-cover consequence; the fixed-cover codensity method is asymptotically tight on a five-clique hub family. Companion review and priority pending.
