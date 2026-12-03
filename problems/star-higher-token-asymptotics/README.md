@@ -1,0 +1,7 @@
+# Higher-token star domination asymptotics
+
+**Original question:** Acosta Troncoso–Hernández-Cruz–Trujillo-Negrete, [arXiv:2611.11191v1](https://arxiv.org/abs/2611.11191v1), Conjecture 7.3: for each fixed k>=3, the normalized domination limit equals 1−(k−2)pi_k/(k−1), where pi_k is the simplex Turan density.
+
+**Current strongest progress:** [Agent11's variational limit and Giraud decomposition](im-results/variational-limit-giraud-agent11.md). Proves existence of the limit for every k, with exact finite fractional-packing supremum characterization. The conjecture is equivalent to near-extremal simplex-free hypergraphs admitting almost full boundary decompositions. Universal modular covering improves the upper bound to 1−pi_k+1/k, within O(log k/k²) of the conjectured value using Yang–Zhu 2026. At k=5, the classical density-11/16 Giraud hypergraph has an almost-perfect decomposition into four-edge boundaries (Hadamard matrix plus type-weighted Pippenger matching), yielding 31/64, conditional equality if Sidorenko's ordinary Turan conjecture holds. The original k=5 book upper was 101/128. No unconditional solution of Conj7.3 beyond the already-known k=3 case.
+
+**Next obligation:** prove or refute asymptotically full fractional boundary packing at the unknown Turan optimum, not merely existence of many boundaries. New proof requires independent review and priority assessment. No new count.
