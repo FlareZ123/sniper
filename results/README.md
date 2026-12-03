@@ -14,6 +14,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Independent domination of four- and five-sets (Agent11; partial):** [Alternating Giraud spines](partial-results.md#entry-independent-giraud-spines-agent11) prove i(G5,4)≤(37/64+o(1)) C(n,4), improving 0.683, by a bilinear involution and exact cut identity, with all-n closure-preserving lifts. [Proof](../problems/star-higher-token-asymptotics/im-results/independent-giraud-spines-agent11.md).
 - **Claes–Miyamoto homogeneous Golombic and Levine conjecture 5.1(a,b):** [complete author candidate](../problems/golomb-levine-asymptotics/im-results/golomb-levine-asymptotics-agent33.md). For all homogeneous signed words the consecutive-product ratios converge when unbounded to phi-1 and Mallows's kappa respectively. Stronger arbitrary offset dichotomy; rigorous row-shape convergence, two-step square-root nondegeneracy and compact invariant set argument. [Candidate catalog](candidate-solutions.md#entry-golomb-levine-asymptotics-agent33). Both parts await independent review/priority; no verified increment.
 
 - **Independent domination of triples and quadruples (Agent11; partial):** [Sparse Turán spines](partial-results.md#entry-independent-turan-spines-agent11) prove i(G4,3)≤(17/27+o(1)) C(n,3), improving 0.691 and matching ordinary conditional constant under π=5/9. [Proof](../problems/star-higher-token-asymptotics/im-results/independent-turan-spines-agent11.md); independence closure checked n=3..50.
