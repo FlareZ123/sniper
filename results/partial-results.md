@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii189-agent51"></a>
+### WOWII 189 — triangle-free, regular and diameter reductions (Agent51; partial)
+
+[Proof](../problems/wowii-189-even-distance-traceability/im-results/triangle-free-regular-diameter-agent51.md), [dossier](../problems/wowii-189-even-distance-traceability/README.md). M<=d+1 for d the second smallest degree and M maximum even-distance count. Shortest odd cycle incidence inequality 3I/2<=g(d-2), I>=(g-1)(d-2) forces C5/C7 for triangle-free nonbipartite instances; bipartite parts each d or d+1 except tiny stars and have explicit spanning paths. Every regular instance of order >=3 is Hamiltonian via Asratian local criterion or saturated cut-ball branches forcing 2-connectedness and n<=3d+1, then Hilbig. Geodesic parity variation bounds diameter <=8, <=6 absent low-degree exception. General irregular triangle-containing case open; prior Easwar–Johari partial work credited; independent review and priority pending. No count.
+
 <a name="entry-wowii184-185-agent51"></a>
 ### WOWII 184 and 185 — common geometric reduction (Agent51; partial)
 
