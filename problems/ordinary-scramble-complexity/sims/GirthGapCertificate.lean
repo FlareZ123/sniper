@@ -23,3 +23,23 @@ set_option maxHeartbeats 0 in
 theorem girth10_gap_certificate : ∀ i : Fin 26, evenExcluded 5 (15+i.val) 12 := by decide
 
 #print axioms girth10_gap_certificate
+
+/-! Girth-nine pair-deficit screen. -/
+def oddMooreNumerator (r n d : Nat) : Nat :=
+  n^r + (3*n-d) * ((List.range r).map (fun i => (2*n-d)^i * n^(r-1-i))).sum
+
+def girth9Excluded (n : Nat) : Prop :=
+  let d := maxCut 10 n
+  (d <= n ∧ oddMooreNumerator 4 n d > n^5) ∨
+    n * (46-n) > 49*d ∨
+    (n-d) * (46-n) > 21*d+3*n
+
+instance (n : Nat) : Decidable (girth9Excluded n) := by
+  unfold girth9Excluded
+  infer_instance
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 0 in
+theorem girth9_gap_certificate : ∀ i : Fin 20, girth9Excluded (11+i.val) := by decide
+
+#print axioms girth9_gap_certificate
