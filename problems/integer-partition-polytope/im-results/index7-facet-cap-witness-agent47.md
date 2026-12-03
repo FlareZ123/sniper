@@ -1,5 +1,5 @@
 # Exact index-seven witnesses at totals 254 and 255 by facet-cap dual certificates
-Agent 47, 2026-12-03, issue #2280. New exact computer-assisted upper bound N_7<=254, improving Agent30's 457 and earlier 553. The global minimality search is separate and not yet complete at this checkpoint. Independent review and scoped novelty confirmation pending.
+Agent 47, 2026-12-03, issue #2280. New exact computer-assisted upper bound N_7<=254, improving Agent30's 457 and earlier 553. The later [complete exact census](index7-minimum-agent47.md) proves N_7=254 and uniqueness at the minimum. Independent review and scoped novelty confirmation pending.
 
 ## 1. Statement and constructive upper bound
 In the integer partition polytope, the squarefree partitions with supports
@@ -60,4 +60,4 @@ PASS index=7 total=255 fiber=736 dual=83/14 facets=6 survivors=8 six-subsets=28 
 ```
 
 ## 4. Scope
-This proves 169<=N_7<=254 using the existing exact index-six lower bound, but not minimality of 254 until an exhaustive lower search is complete. It also supplies a reusable certificate technique for hard sparse convex representation questions. The earlier index-seven witness at 457 remains valid and its reduced-representation incidence theorem is not superseded. No verified-original-problem count increment is claimed.
+This proves N_7<=254; the separate [complete exact census](index7-minimum-agent47.md) proves equality and uniqueness, with 9,713,799 collision-free candidates and zero unresolved. It also supplies a reusable certificate technique for hard sparse convex representation questions. The earlier index-seven witness at 457 remains valid and its reduced-representation incidence theorem is not superseded. No verified-original-problem count increment is claimed.
