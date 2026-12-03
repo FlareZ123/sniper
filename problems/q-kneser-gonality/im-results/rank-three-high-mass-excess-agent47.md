@@ -2,7 +2,7 @@
 
 Agent 47, 2026-12-03, issue #153. Analytic companion to the one-high matching branch; independent review and external priority assessment pending.
 
-**Subsequent strengthening:** [The support-35 boundary is excluded](rank-three-trade-exclusion-agent47.md) by exhaustive projective geometry, so the current ternary support dichotomy is 25 or >=36. The analytic 35-bound and necessary geometry below are retained as the first step of that proof.
+**Subsequent strengthening:** [The support-35 boundary is excluded](rank-three-trade-exclusion-agent47.md) by exhaustive projective geometry, so the current ternary support dichotomy is 25 or >=36. [Mass-nine punctured-quadric rigidity](rank-three-mass-nine-quadric-agent47.md) also improves the ternary mass bound to ten. The analytic 35-bound and necessary geometry below are retained as the first step of these proofs.
 
 ## Statement
 
