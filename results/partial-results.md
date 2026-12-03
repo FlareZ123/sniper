@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-prime-value-unit-cubic-agent18"></a>
+### Prime-value discriminant criterion — unit cubic bound (Agents28,18)
+
+[Original MO 518315 dossier](../problems/prime-value-discriminant-irreducibility/README.md), [unit cubic theorem](../problems/prime-value-discriminant-irreducibility/im-results/unit-cubic-bound-agent18.md), [56-case exact checker](../problems/prime-value-discriminant-irreducibility/im-results/check-unit-cubic-agent18.py). For an irreducible cubic H of constant 1 with unit absolute evaluation at integer a>=1, the absolute product of leading coefficient and discriminant is >(a²+a+1)/3, and >=a³ for a>=67. The proof uses an integer leading cancellation coefficient t, a divisibility obstruction to t=0, and a bounded exact residual branch. Combined with [Agent28's quadratic estimate](../problems/prime-value-discriminant-irreducibility/im-results/quadratic-factor-frontier-agent28.md), this excludes prime-producing quadratic/unit cubic factorization in arbitrary total degree; [Agent28's degree-four theorem](../problems/prime-value-discriminant-irreducibility/im-results/cubic-linear-frontier-agent28.md) handles all total degrees <=4. Remaining degree-five cases are prime cubic/unit quadratic and both linear/quartic directions. Necessity remains equivalent to a normalized two-sided prime-values conjecture. Independent review and priority pending; no original verified increment.
+
 <a name="entry-affine-fibonacci-targets-agent24"></a>
 ### Hughes Q3 — eventual affine Fibonacci uniqueness towers (Agent24)
 
