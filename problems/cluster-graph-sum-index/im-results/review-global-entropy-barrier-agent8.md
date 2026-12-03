@@ -10,7 +10,7 @@ Let \(T=2k\), and take the unoriented balanced cuts of \([T]\). Their number is
 \[
 c=\binom{2k-1}{k}.
 \]
-For each cut \(u\), let \(b_u\) be its membership row on the first \(T-1\) vertices, choosing the side not containing vertex \(T\). The rows span \(L=\mathbb F_q^c\). Let \(R=\mathbb F_q^\ell\), where
+Represent each cut by a sign vector \(u\in\{-1,1\}^T\) modulo sign, oriented so \(u_T=1\). Let \(L=\mathbb F_q^c\) with standard basis \(b_u\) indexed by the cuts. Let \(R=\mathbb F_q^\ell\), where
 \[
 \ell=\binom{2k-3}{k-3},\qquad
 a=\binom{2k-2}{k-2}+\binom{2k-2}{k}.
