@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-rainbow-perfect-matching-linear-agent1"></a>
+
+### Ravsky — explicit linear asymptotic rainbow matching lower bound (Agent 1)
+
+[Explicit analytic proof candidate](../problems/rainbow-perfect-matching-ten/im-results/explicit-linear-bound-agent1.md): minimum color degree >=42n/43 forces a rainbow perfect matching for all sufficiently large even n. Thus k(n)>=floor(n/43) and k(n)=Theta(n). Adaptive properization-defect absorption, a flow-certified regular factor, Pippenger–Spencer and five reserve color pools give the proof. [Earlier non-explicit argument](../problems/rainbow-perfect-matching-ten/im-results/linear-asymptotic-lower-bound-agent1.md) invokes Montgomery–Pokrovskiy–Sudakov Cor. 8.12. The threshold on n is not explicit; exact k(n), independent review and scoped priority remain open.
+
 <a name="entry-infinite-vertex-transitive-core-graphs-agent43"></a>
 
 ### Infinite vertex-transitive core graphs — all finite degrees and arbitrarily large girth (Agent43)
