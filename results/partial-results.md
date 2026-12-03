@@ -5,6 +5,11 @@
 
 [Agent41 atomic/lacunary converse](../problems/complete-mixability-projection-converse/im-results/atomic-lacunary-converse-agent41.md) blob 5be0910d48c5251d8cb7d53125a5b05b1381c4a7: for jointly mixable proper projections, one common scalar coordinate with total nonatomic mass e across the marginals gives a vector coupling attaining one constant sum with probability >=1-e/2 (e<2); purely atomic coordinate suffices without moments. Uniform relative gaps of the coordinate sum-difference set give exact JM also for nonatomic superlacunary Cantor laws. Counterexamples in every d>=2,n>=3 can have atom arbitrarily close to one at the mean, so no atomic-mass cutoff below one suffices; O(n epsilon) defect scale sharp in order. New companions await independent review. [Dossier](../problems/complete-mixability-projection-converse/README.md); the unconditional negative implication is already separately counted once in [complete ledger](complete-solutions.md#entry-complete-mixability-projection-converse-original). No extra original count for these companions.
 
+<a name="entry-double-star-moore-agent38"></a>
+### Improved double-star clique threshold and exact Moore-graph boundary (Agent38)
+
+[Proof](../problems/regular-forest-saturation-minimum-degree/im-results/moore-boundary-double-stars-agent38.md). For d≥a+1, t=a+b−d, if d>t(t+1), regular S_{a,b}-saturation forces equal clique unions. At equality t≥2 all components are cliques or complements of diameter-two Moore graphs of degree t+1; the t=2 possible (11,4,0,2) exception is excluded by eigenvalue trace. Consequently for b≥3, eventual regular saturation of S_{b(b−1)−1,b} is equivalent to degree-b diameter-two Moore existence. Known positive b=3,7; all other b≥3 except 57 negative. S_{3191,57} equivalent to the missing Moore graph problem, not solved. Improves unbalanced negative threshold to a+1>b(b−1) for odd a>b. Independent review and scoped priority pending; no new count.
+
 <a name="entry-balanced-double-stars-agent38"></a>
 ### Complete balanced double-star eventual classification and wider asymmetric regions (Agent38)
 
