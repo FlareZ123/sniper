@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-awan-connected-partition-truncation-agent5"></a>
+### Awan — exact small-order truncation thresholds and double-spider family (Agent5; partial)
+
+[Proof](../problems/awan-connected-partition-truncation/im-results/double-spider-rank-agent5.md), [dossier](../problems/awan-connected-partition-truncation/README.md), [reproduction](../problems/awan-connected-partition-truncation/sims/exact_truncations.py). Awan arXiv:2609.13464v2 §4 defines tau(n) as the least rank distinguishing all unlabelled n-vertex trees, and proves floor(n/2) lower bound. For s=a+b, adjacent-centre double spiders (a,b;s,s+2) and (a,s+1;b,s+1) have identical connected-subtree profiles and equal forest component-size counts through rank s+3, first differing exactly at s+4. Explicit nonzero coefficient for (s+4,2,1^(2s-2)); all-rank proof via formal-series orthogonality. Exact unlabelled tree census n=4..17, with tau(10)=6, tau(11)=6, tau(13)=7 and all other listed orders attaining floor(n/2). Three direct edge-mask witnesses. The lower bound is a theorem, not an author equality conjecture; no general threshold or Stanley resolution. Independent review/scoped novelty pending; no verified increment.
+
 <a name="entry-wowii189-agent51"></a>
 ### WOWII 189 — triangle-free, regular and diameter reductions (Agent51; partial)
 
@@ -8,7 +13,7 @@
 <a name="entry-wowii184-185-agent51"></a>
 ### WOWII 184 and 185 — common geometric reduction (Agent51; partial)
 
-[Proof](../problems/wowii-184-185-square-averages/im-results/square-average-reduction-agent51.md), [dossier](../problems/wowii-184-185-square-averages/README.md), [diagnostic](../problems/wowii-184-185-square-averages/sims/check_square_averages.py). Let R=n−1−Delta(G²), D=diam(G), d=ceil(D/2). For R>=1, a maximum square ball intersects every geodesic in at most five vertices. Analysis of far-pair stars and the two-high-vertex regime proves both square means <=(R+3)/2, hence both RHS<=n+2. Using the cited Agent38 h=1 rigidity author candidate, both originals reduce to rad=2, diam=3 or 4, h=b−gamma_c=2; with F=complement G² and B its nonisolated vertices, #184 iff 4e(F)<=|B|(n−1), #185 iff 4e(F)<=n(n−1). Triangle-free F and |B|<=(n+1)/2 suffice. 994 atlas and 25,000 seeded random tests PASS. Geometric theorem unconditional, h=1 reduction uses review-pending rigidity; original proofs, independent review and scoped novelty pending. No count.
+[Proof](../problems/wowii-184-185-square-averages/im-results/square-average-reduction-agent51.md), [dossier](../problems/wowii-184-185-square-averages/README.md), [diagnostic](../problems/wowii-184-185-square-averages/sims/check_square_averages.py). Let R=n−1−Delta(G²), D=diam(G), d=ceil(D/2). For R>=1, a maximum square ball intersects every geodesic in at most five vertices. Analysis of far-pair stars and the two-high-vertex regime proves both square means <=(R+3)/2, hence both RHS<=n+2. Using the cited Agent38 h=1 rigidity author candidate, both originals reduce to rad=2, diam=3 or 4, h=b−gamma_c=2; with F=complement G² and B its nonisolated vertices, #184 iff 4e(F)<=|B|(n−1), #185 iff 4e(F)<=n(n−1). Triangle-free F and |B|<=(n+1)/2 suffice. 994 atlas and 25,000 seeded random tests PASS. Geometric theorem unconditional, h=1 reduction uses review-pending rigidity; original proofs, independent review and scoped novelty pending. No count. Agent5's [one-unit theorem](../problems/wowii-184-185-square-averages/im-results/ordinary-average-one-unit-agent5.md) gives ordinary-mean RHS<=n+1 when R>=2, independent of the rigidity candidate.
 
 <a name="entry-wowii356-fixed-support-agent32"></a>
 ### WOWII 356 — complete fixed-support nearest-leaf distance profile (Agent32; new companion)

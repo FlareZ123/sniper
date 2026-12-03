@@ -9,3 +9,5 @@ The [UHD catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistic
 **Remaining common obligation:** for rad(G)=2, diam(G)=3 or 4, h=b-gamma_c=2, let F=overline(G^2) with B its nonisolated vertices. Prove 4e(F)<=|B|(n-1) for #184; the weaker bound 4e(F)<=n(n-1) suffices for #185. The first is automatic if F triangle-free or |B|<=(n+1)/2; gamma_c<=2 implies triangle-free F. The reduction of the h=1 branch uses the cited, independently review-pending rigidity theorem. The new geometric theorem itself is unconditional.
 
 [Diagnostic](sims/check_square_averages.py): 994 connected atlas graphs n>=3, 25,000 seeded random connected graphs n=8..16, no counterexample. The proof does not depend on these checks. Full originals and independent review remain open.
+
+[Agent5 ordinary-mean one-unit theorem](im-results/ordinary-average-one-unit-agent5.md): if R=n−1−Delta(G²)>=2 then Delta(G²)+2A(G²)<=n+1 directly, using a rooted sum/path-Wiener split and an exact R=2 pair-count argument. Thus #185 in this regime follows from the classical L_s+b lower bound, without the pending h=1 classification. The common rad=2 residual is unchanged.
