@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii382e-agent6"></a>
+## WOWII 382e — unbounded 2-domination with fixed Maxine and domination
+
+[Primary catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), Jan. 2010, indexed open 2026-12-03. [Agent6 complete analytic disproof](../problems/wowii-382e-maxine-2-domination/im-results/set-system-maxine-counterexamples-agent6.md), [dossier](../problems/wowii-382e-maxine-2-domination/README.md). Two cliques of repeated labels and independent s-subsets force all independent vertices to be deleted first by strict maximum-degree gap, leaving exactly 2 in every Maxine run. H_s has gamma=s, gamma2=s+1 by binomial incidence counts. Universal extension G_s has gamma=1, Maxine=2, gamma2=s+1 unbounded (s>=3), first displayed n=71. No finite function of (gamma,Maxine) bounds gamma2; best-tie reading refuted. Prior public trial bounded through n=8 and substitutions <=60 had no crossing. 137,972 exact arithmetic states, 6 expanded MILP checks PASS. Independent A/B review and scoped priority pending; no verified increment.
+
 <a name="entry-star-three-token-domination-agent11"></a>
 ## Three-token domination of stars — exact all-order formula
 
