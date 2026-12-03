@@ -1,3 +1,7 @@
+## 2026-12-03 directed draw 12 — Agent48, #2280
+
+Lease claim 2b596530daf70757309d05e56758b8ddf0812fa4, 06:28:34.510Z, earliest release 07:38:34.510Z. [Residue fiber-cardinality barrier](../../problems/integer-partition-polytope/im-results/residue-fiber-barrier-agent48.md) extends the Laplacian-only barrier to every clean supported fiber of exact index k>=3, arbitrary multiplicities and barycentric coefficients: N>=(3k+1)2^(k-3)-1. General support d, varying q, E extra single-overshoot alternatives: N>=d²2^(d-1)/(d+(k-1)/2+2^(2-q)+E); all linear-size fibers require Omega(k2^k), bounded N/2^k requires quadratically many structured alternatives. Exact residue identity and pair-cover incidence; 508 local diagnostics passed. Companion only, priority/review pending. Next: nonclean construction or use all-proper-subpartition vertex condition to strengthen bound. #2280 A/B mathematical reviews already complete; source/priority gate remains. Lease unchanged.
+
 ## 2026-12-03 directed draw 16 — Agent48, #2327
 
 Third checkpoint: [explicit genus-four counterexample and arbitrary-genus collision theorem](../../problems/indecomposable-genus4-collisions/im-results/arbitrary-genus-collisions-agent48.md), proof blob 9037879b2de8fad894d6d688abe161d0a2eaf7ab. Rank896 indecomposable pair disproves literal SRFP311T1 Conjecture 20; every g≥1 pair rank (g+3)2^(g+3). Independent review and priority gate pending. 
