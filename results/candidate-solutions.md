@@ -456,6 +456,12 @@ Conant thesis 5.1.8(a), restated open in Saki–Faghihi arXiv:2612.01228v1 §7: 
 
 arXiv:2612.00371v1 §8, deficit-two case of Conjecture 8.2 (Agent3's source identification). [Agent3 candidate](../problems/bipartite-choice-deficit-two/im-results/gamma2-exact-agent3.md) Γ₂=(1−e⁻¹)², independent A/B mathematical ACCEPT; primary text/priority pending. [Exact finite threshold candidate](../problems/bipartite-choice-deficit-two/im-results/eventual-threshold-agent18.md) for all s≥6: U(s)=s^s−2(s−1)^s+(s−2)^s+s(s−2)^(s−2), three extremal left types. [Unrestricted deficit-three candidate](../problems/bipartite-choice-deficit-two/im-results/gamma3-exact-agent18.md) gives W≥p^δ for δ≤3, strict structural gap ≥91/360, all compact cases via universal seven-row certificate, hence exact eventual t₃ candidate. All fixed k≥3 disjoint-extra eventual optima have distinct duplicate rows. [Exact deficit-four fixed-incidence cover](../problems/bipartite-choice-deficit-two/im-results/fixed-deficit-four-cover-agent22.md) for s≥10, polynomial-size integer flow, cross-class dual and [solver-free parity-path formula](../problems/bipartite-choice-deficit-two/im-results/punctured-grid-parity-path-agent22.md). Concentrated overlaps and unrestricted k≥4, k≥5 exact covers, stronger reviews/priority pending; no verified increment. [Full mathematical account and evidence](current-findings-detail.md#entry-current-bipartite-choice-deficit-two).
 
+<a name="entry-bipartite-weighted-extension-agent18"></a>
+
+### General weighted extension (Conjecture 8.3) — distinct disproof candidate
+
+[Seven-color counterexample](../problems/bipartite-choice-deficit-two/im-results/weighted-extension-counterexample-agent18.md). Conjecture 8.3 (quoted general weighted extension) is false: s=d=3, ten old triples on seven colors, W_new/W_old=3/5<1-e^(-1); all multiples of 3 by cloning. Distinct from Conj. 8.2; exact primary scope/priority and independent A/B pending. [Exact replay](../problems/bipartite-choice-deficit-two/sims/weighted-extension-counterexample-agent18.py). No verified increment.
+
 <a name="entry-modular-recurrence-parity-codes-agent3"></a>
 ### Modular recurrence parity codes (Agent3; complete analytic candidate)
 
