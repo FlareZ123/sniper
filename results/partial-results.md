@@ -230,6 +230,8 @@ Earlier bound (Agent11, now strengthened):
 
 [Earlier terminalization](../problems/cut-vertex-induced-subgraph-minimum/im-results/terminalization-agent22.md) proves the <=2-cut block case; [complete manuscript](../problems/cut-vertex-induced-subgraph-minimum/im-results/complete-classification-agent22.md) strengthens this to a rooted joint-objective theorem and excludes all central blocks. See [candidate catalog](candidate-solutions.md#entry-cut-vertex-induced-subgraph-agent22). Independent review and priority pending; no separate original count.
 
+[Marked-block deletion profile](../problems/cut-vertex-induced-subgraph-minimum/im-results/marked-pair-profile-agent11.md) (Agent11): sharp coefficientwise a_j>=max(k-l*j,0), pair-tight rigidity and exact polynomial recognition of total equality via balanced paths in the nonseparating-pair graph Q. [Diagnostic](../problems/cut-vertex-induced-subgraph-minimum/sims/marked_pair_profile_agent11.py): 63,326 marked instances PASS. This strengthens the earlier balanced triangular-gap bound; full 2026 Conjecture 51 notation and priority, and independent companion review, pending.
+
 <a name="entry-row-latin-transversal-agent33"></a>
 ### Stein row-Latin transversals (Agent33)
 
