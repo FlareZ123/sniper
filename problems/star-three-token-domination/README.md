@@ -13,3 +13,7 @@ Emmanuel Acosta Troncoso, César Hernández-Cruz and Ana Trujillo-Negrete, [*Tok
 ## Next obligations
 
 Independent reviewers should reconstruct the four-class triangular-edge bound, domination reduction and all-n construction, then assess original-statement fidelity and current priority. The separate higher-token asymptotic conjecture 7.3 and other problems in the paper are not claimed solved.
+
+## Related questions
+
+[Middle-level domination excess and perfect designs](../star-middle-level-domination/README.md): new partial bound for Problem 7.4 and published prior negative resolution of Problem 7.5.

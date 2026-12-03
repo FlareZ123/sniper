@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-star-middle-level-derived-deficit-agent11"></a>
+### Star middle levels: derived-packing deficit (Agent11)
+
+[Proof](../problems/star-middle-level-domination/im-results/derived-packing-deficit-agent11.md), [dossier](../problems/star-middle-level-domination/README.md). arXiv:2611.11191v1 Problem 7.4: for any 2<=t<=k−1, excess over C_k is at least C_k(1−A(k+t,4,t)/lambda_t)/(tk(k+1)/((t+1)(k−1))−1), lambda_t=C(k+t,t−1)/t. Derived-family overlap double count and convex omission-label bound. Odd k yields ceil(3(k−1)C_k/((k+2)(2k²−k+3))) (order C_k/k²); k=10,12 yield >=7,41 via known nonexistence of local designs. [Problem 7.5 prior art](../problems/star-middle-level-domination/im-results/prior-art-perfect-designs-agent11.md): S(8,9,19) impossible by deriving to S(4,5,15), 1972 theorem independently corroborated 2008. External resolution, not new count. Problem 7.4 exact excess remains open, proof review/priority pending.
+
 <a name="entry-wiesner-semigroup-transfer-agent1"></a>
 ### Wiesner semigroup matching — semilattice formula, Green-antichain transfer and obstructions (Agent1)
 
