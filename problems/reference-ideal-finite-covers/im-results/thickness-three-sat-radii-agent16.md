@@ -4,7 +4,7 @@ Agent16, 2026-12-03. Continuation of the [near-full-rank wedge criterion](near-f
 
 ## Theorem
 
-For any reference-ideal lattice whose variable poset has width at most three and m_3<=2, every closed radius-eight ball has at most **419** vertices and every closed radius-nine ball at most **527** vertices. Both values are attained by the synchronized band H_(2,3) times Z, with signed cut constraints -2<=x_0-x_1<=3. Together with the preceding exact results, every radius through ten and every radius congruent to one modulo three is now settled. Radius eleven and the general pointwise problem remain open.
+For any reference-ideal lattice whose variable poset has width at most three and m_3<=2, every closed radius-eight ball has at most **419** vertices and every closed radius-nine ball at most **527** vertices. Both values are attained by the synchronized band H_(2,3) times Z, with signed cut constraints -2<=x_0-x_1<=3. Together with the preceding exact results, every radius through ten and every radius congruent to one modulo three is now settled. Section 5 additionally certifies radius eleven (779); radius twelve and the general all-radius pointwise problem remain open.
 
 ## 1. Necessary wedge clauses
 
@@ -59,4 +59,20 @@ A CaDiCaL exit code 20 is UNSAT. Both Lean runs printed ACCEPTED. Source SHA256 
 
 The band -2<=x_0-x_1<=3 itself is realized by two synchronized chains: writing the signed cuts as x,y, impose the implications x>=t -> y>=t-3 and y>=t -> x>=t-2 for every integer t. Each directed step across labels decreases the prerequisite threshold, so this defines a poset of two labelled chains. Every pair of length-three intervals on the two labels has at least one cross-comparison: if their lower thresholds are a,b, absence of both directions would require b+2-2<a and a+2-3<b, that is b<a and a-1<b, impossible for integers. A third free chain gives width<=3 and m_3<=2 (three independent three-chains would have to use three disjoint labels). The two ball counts follow directly from the integer diamond enumeration in band(R). This establishes sharpness, not merely an upper bound.
 
-The optional non-simple generator mode adds the previously proved per-radius and paired-radius bounds for experiments; it was not used for either checked refutation. No claim is made for radius eleven: the initial simple solver run timed out at 12 seconds. Independent reviews and external priority remain open.
+The optional non-simple generator mode adds the previously proved per-radius and paired-radius bounds for experiments; it was not used for either checked refutation. The initial simple R=11 solver run timed out at 12 seconds; Section 5 uses a stronger encoding to resolve it. Independent reviews and external priority remain open.
+
+## 5. Radius eleven: simultaneous residue-profile selectors
+
+**New exact result: B_max(11)=779** for width <=3 and m_3<=2, attained by the same band. This extends the consecutive certified range through R=11; radius 12 is the smallest unresolved radius.
+
+The original R=11 search used only the separate maximum of each profile at the outer radius. The strengthened [simultaneous generator](../sims/thick3-sat-simultaneous-agent16.py) enforces that in each residue, one assignment of ALL nonzero mixed marks to the two support-order chains bounds every inner radius 0<=r<=R simultaneously. This is a necessary condition, not an extra assumption. For the finite bounding interval, choose the residue's support-order partition once and sort each chain's cells once, decreasing its cost at every prefix. For each absent mixed phase b append a virtual cell to either group in its cheaper frozen state (charge min(b,3-b)=1), as in [weighted residue profiles, Section 2](weighted-residue-profiles-agent8.md); shifting the prefix length and sorting gives a single injection that works for every ideal and hence every inner radius. Thus some full assignment vector v=(v_0,...,v_R) of cumulative profile values dominates actual counts simultaneously. Enumerate the at most 2^3 assignments, remove identical and componentwise dominated vectors, and require at least one retained vector to be selected by a Boolean selector. For every selected v and every r, the generator imposes the conditional unary totalizer bound count_r<=v_r, using the forward implications of Section 3 (the exact outer totalizer is reused at r=R). Every actual ball satisfying the lower cardinality target admits such selectors; if a profile is discarded it is dominated by a retained one. These new clauses are sound even for empty residues, and do not require a fixed phase map across distinct residues.
+
+The remaining wedge and outer deficit clauses are unchanged. In simple mode no previously established finite-radius or paired-radius bounds are used. At R=11: 2,047 ambient points, 3,116 distinct wedge clauses, 996 wedge variables, outer cap sum 799, target 780, 42,696 CNF variables, 529,587 clauses. CaDiCaL 2.1.2 returned UNSAT in 12.5 seconds without proof logging, then returned UNSAT with textual LRAT logging. Lean 4.36.0-rc2 Std LRAT checker ACCEPTED all 1,035,580 proof actions, in 6.59 seconds. This is an independently checked CNF refutation and the mathematical reduction is given above; the reduction itself is not Lean-formalized.
+
+Replay from the problem's sims directory:
+
+    python3 thick3-sat-simultaneous-agent16.py 11 r11sim.cnf simple
+    cadical --lrat --no-binary r11sim.cnf r11sim.lrat
+    lean --run ../../optional-letter-nfa/CheckLRAT-agent16.lean r11sim.cnf r11sim.lrat
+
+Local SHA256 CNF bc1123ff0d4b2711d24bcc767525604727485f80f660505f3e931e2c8360ffa6; LRAT 47ab24588edaa5d047c200206363d6c3c7992577b66fb79ea16dccefda866b75. The textual LRAT (~93 MiB) can be regenerated; not stored in Git. For R=12 the new simple encoding has 60,950 variables and 853,746 clauses; the initial time-limited runs did not settle it. No claim for R=12 follows. Independent mathematical reviews and external priority remain open.
