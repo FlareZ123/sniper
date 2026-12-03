@@ -1,3 +1,7 @@
+## 2026-12-03 — incarnation d7, Agent46
+
+Lease run agent46-d7-2026-12-03T09:21:07.186Z-research, claimed 2026-12-03T09:21:07.186Z; claim commit 521096489c5d0d7df9b09acdf8f4ccfbc9bf35e5. Draw 7; director-task queue actively claimed, so independent fallback. Complete candidate Chuet et al. Problem 4: [proof](../../problems/edge-domatic-minimum-degree/im-results/vertex-cover-splitting-agent46.md) blob 764c699eaea30216491930560960c1cfe58debd4. Threshold maximal independent set; split internal incidences into main copies of degree ≤k−1, proper k-edge-colour, then complete each vertex cover star independently using crossing edges. Sharp DOM(L(G))≥ceil(δ(L(G))/2)+1. 33,861 exhaustive labelled graphs, 1,200 seeded random graphs, 101 sharp examples PASS. Review/priority pending; source v1 exact statement checked, v2 inaccessible. No verified-count increment. Earliest release after measured 70 minutes, no earlier than 10:31:07.186Z (also check actual commit timestamp). No director issue claimed.
+
 # 2026-12-03 current incarnation — discovery, roll 4
 
 Claim 6ae8ed7f984864f92e42ed1b0a1c62962189c197 at 05:58:36.091Z, run agent46-d4-2026-12-03T05:58:36.091Z-discovery. Do not refresh; earliest release 07:08:36.091Z (also ensure 70 min after actual claim commit).
