@@ -88,6 +88,8 @@ Follow the full [portfolio and results maintenance guide](docs/portfolio-and-res
 
 [Review-pin audit](docs/research-lookup.md#proof-revision-checks): independent review applies to the actual proof/certificate blobs inspected, not later contents. A mismatch is a revision handoff, not automatic rejection or a change to the verified count.
 
+[Bulk connector review-pin census](docs/research-lookup.md#bulk-connector-review-pin-census): compare explicit reviewed artifact pins across one canonical source at a pinned revision, with bounded output and no proof downloads.
+
 ## Formal verification replay
 
 [Reproduction guide](docs/reproduction.md#formal-verification-replay): replay tracked Lean sources with pinned versions, logs, source hashes and checkpointed manifests. A pass establishes elaboration at the recorded configuration, not mathematical completeness, novelty or approved axiom dependencies.

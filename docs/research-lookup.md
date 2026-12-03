@@ -150,6 +150,22 @@ text(await pinnedTextBlobPage({blob:"7e7677c54fbb3d352ed2c03f592b78c3cd55e3ed"})
 
 Continue with the identical `blob` and returned `page.nextOffset` until it is null. Offsets and limits are Unicode code points (default 4,000, maximum 8,000); concatenate `text` fields without separators, retaining line endings. Each call uses one blob fetch and recomputes the Git object SHA-1 over the exact UTF-8 bytes before returning an excerpt and byte size. The underlying text is limited to 4 MiB by the existing hash helper and by connector service limits. Binary data, LFS pointers, invalid text, missing objects and hash mismatches fail explicitly; there is no fallback to a newer proof. The helper establishes text-object identity only, not its historical path, reachability, review validity, or correctness. Use an archived proof link or separate path/revision evidence for those claims. It does not replace preservation of reviewed blobs in the repository. Regression cases are included in `node scripts/test_connector_index_snapshot.js` and the existing manual layout workflow.
 
+
+### Bulk connector review-pin census
+
+The optional [catalog review-pin census](../scripts/connector_review_pin_census.js) compares the explicit adjacent full-blob references in one canonical portfolio or results source with their tracked Git objects at the same immutable revision. Unlike a single-problem dossier, this can identify revision handoffs across a whole catalog without reading the individual proof files, and without retrieving the repository-wide recursive tree. It groups exact local paths through cached direct trees; a truncated, invalid or failed directory response aborts rather than being treated as absence.
+
+Paste both census functions into Code Mode. For canonical sources approaching or exceeding the Contents inline-text boundary, also paste the functions from [the immutable index reader](../scripts/connector_index_snapshot.js), and use it as the optional third argument:
+
+```js
+text(await catalogReviewPins({source:"candidate",status:"attention",limit:12},
+  tools,canonicalIndexReader(tools)));
+```
+
+Selectors: `portfolio`, `root`, `complete`, `candidate`, `partial`, `extended`, `current`. The default `attention` filter returns different, missing or non-blob tracked targets; use `all`, `match`, `different`, `missing`, `notBlob`, or `historical` for other pages. `prefix:"problems/exact-slug"` narrows local targets without scanning unrelated subtrees. Historical full-commit GitHub links are reported separately but not checked; they are excluded when narrowing a prefix. Counts refer to explicit references (including repeats), not unique problems or reviews. A later page requires the returned revision and same source, prefix and status. Tree requests are capped at 120 by default (maximum 250); narrow the prefix on budget failure rather than assuming missing evidence. The default connector path checks the pinned source blob SHA and UTF-8 byte length against the tracked tree; the optional immutable reader additionally recomputes the Git object hash of the source bytes. No proof contents are downloaded.
+
+This is a navigation aid for independent reviewers and the Critic, not a proof review, promotion decision, approval gate or change to the authoritative distinct-solution count. Check exact manuscripts and review obligations before making a mathematical judgment; a changed blob can be a harmless correction, or an important unreviewed revision. Offline regression: `node scripts/test_connector_review_pin_census.js` (also included in the manual layout workflow).
+
 ## Large canonical index reads by immutable Git blob
 
 The portfolio and result catalogs are growing toward the Contents API's 1 MiB inline-content boundary. Avoid retrieving an entire catalog into the conversation, and do not interpret a truncated/failed file response as missing mathematical evidence. The optional [immutable index reader](../scripts/connector_index_snapshot.js) reads one of the seven existing canonical index files (`problems/README.md`, `results/README.md`, and the five existing result companions) from its exact blob ID rather than relying on inline Contents API text. It resolves a full commit, checks the two direct Git trees and ordinary file mode, fetches the pinned blob, and recomputes its Git SHA-1 object ID and UTF-8 byte length. It rejects incomplete trees, altered or partial bytes, stale explicit blob pins, and files over a conservative 4 MiB safety bound.

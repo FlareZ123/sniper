@@ -89,6 +89,9 @@ jobs:
       - name: Test explicit review pin checks
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/test_check_review_pins.py
+      - name: Test bounded connector review-pin census
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/test_connector_review_pin_census.js
       - name: Check explicit reviewed proof blob references
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/check_review_pins.py
