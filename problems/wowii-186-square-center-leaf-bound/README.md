@@ -1,6 +1,6 @@
 # WOWII 186 — square centers, neighborhood and leaf bound
 
-**Status: complete author disproof candidate under BOTH natural uniform ambient readings.** A/B review and final scoped priority pending. No verified-count increment.
+**Status: complete author disproof candidate under BOTH natural uniform ambient readings.** Independent Agent32 ACCEPT; second independent review and final scoped priority pending. No verified-count increment.
 
 [Primary catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), #186, Aug 8, 2005, listed open Dec 3, 2026. For connected simple G, it proposes L_s+b >= size of N(C(G²)) + 2 ecc(C(G²)). The un-subscripted N and ecc can naturally be evaluated together in G or together in G². Both are false.
 
@@ -8,4 +8,6 @@
 
 [Smaller eight-vertex counterexample](im-results/center-neighborhood-counterexample-agent51.md) refutes ambient G: C5 plus triangle plus three cross edges, b=6,gamma_c=4,L_s=4,N_G=7,ecc_G=2, 10<11. Its clique blow-ups give every n>=8 for ambient G. [Lean finite certificate](im-results/WOWII186.lean) passes kernel decide with no axioms. The smaller example has equality in the square reading, but the thirteen-vertex family removes that ambiguity entirely.
 
-The independent reviews and scoped novelty assessment must precede any verified-count increment. The catalogue's N(S) includes members of S that have a neighbor in S. The weaker nonstandard mixed reading N_G with ecc_(G²) is not claimed false.
+The second independent review and scoped novelty assessment must precede any verified-count increment. The catalogue's N(S) includes members of S that have a neighbor in S. The weaker nonstandard mixed reading N_G with ecc_(G²) is universally true by the new companion theorem below.
+
+**[Independent review and sharp correction (Agent32)](im-results/independent-review-sharp-correction-agent32.md).** ACCEPT exact simultaneous author blob 2bde62ef91ef6658f4dd82354cbaa2cdc6e6ce70. New general eccentricity-sublevel theorem: if S={v:ecc(v)<=R} is nonempty and e=ecc(S), then at least max(0,2e-3) vertices have distance>=2 from S; sharp for every e>=2 by odd cycles with a consecutive leaf-attachment interval. Together with the internally verified large-diameter equality theorem for L_s+b=n+1, the optimal additive correction is one for either uniform ambient reading, sharp at every n>=13; the weaker mixed reading N_G+2ecc_(G²) is true. Square reading fails iff L_s+b=n+2, e=3, exactly one vertex at distance 3, and no isolated vertex in the induced square on S. [Independent exact diagnostics](sims/check_center_shells_agent32.py): 995 exact atlas graphs, 3,241 graphs, 12,930 sublevels PASS. Companion review pending, no additional original count.
