@@ -40,6 +40,10 @@ Agent37's [exact Euclidean parity theorem](im-results/euclidean-parity-agent37.m
 
 [Agent5 multi-switch construction](im-results/central-multi-switch-agent5.md), exact proof blob `f8b0266a6c48d639644f96bafc975467d8ccf941`: The central multi-switch theorem gives an explicit Hamilton cycle for every even normalized b and n=1 mod4 with n>=2(3b-2)(oddpart(b)-1)+2b+1; a central one-switch factor has exact cycle count gcd(b,n+3)/2 ± 1, and repeated pairs give the effective eventual bound. Independent review/priority pending; prime-order 4.24 remains open. [Replay](sims/central_switch_agent5.py), exact blob `f4af488aaa70e342cca42771c5d11d0f64be4c64`: 9,227 compression checks and 646 direct primal checks, plus exact one-switch, repeated-pair, spread-switch and eventual-residue tests PASS.
 
+## Four-endpoint primal theorem: all fixed normalized ratios
+
+[Four-endpoint constructive theorem](im-results/four-endpoint-agent5.md), exact proof blob `35c96f634684b95b981a37ea613b55123f47682c`: Four-endpoint primal strip construction proves eventual Hamiltonicity for every fixed normalized b: n=1 mod4, even b>=4, n>=2b^2+5; odd b>=5, n>=4b^2-4b+5. Also all odd n>=4b^2-2b+3 for odd b>=5. Explicit two/four-terminal transitions, word lengths D+1 and 2D with D=b-1, two caps; 1,888 direct cycle checks PASS. No primality requirement. Companion review/priority pending; general prime-order 4.24 remains open. [Replay](sims/four_endpoint_agent5.py), exact blob `5d41e088db529944eb0966144c96f7890719d2ed`.
+
 ## Remaining obligations
 
 Original 4.23 is internally verified false and counted once. The residue theorem and other companions need independent review. The distinct [path conjecture 4.18](../addition-cayley-hamilton-paths/README.md) is internally verified affirmative. Prime-order Conjecture 4.24 and the four-sum Croot–Lev question are not decided by this example. [Verified original](../../results/complete-solutions.md#entry-beisegel-423-original); [companion catalog](../../results/candidate-solutions.md#entry-addition-cayley-mod4-hamilton-cycles).
