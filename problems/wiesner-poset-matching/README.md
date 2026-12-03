@@ -23,3 +23,7 @@ Unrestricted baseline and reduction from join-semilattices remain unresolved her
 ## Exact bounded width-two refinement (gap closed)
 
 [Exact extremal formula](im-results/width2-exact-agent1.md): the overlap case in the preceding asymptotic proof is impossible, since a common vertex missing the ends of both exclusive chains would form a three-element antichain with those ends. Therefore F_2(n)=floor((n+6)/6) for n>=12, with exact exceptional ranges F_2=0 for n=2,3, 1 for 4..7, and 2 for 8..11. All bounds and attaining families are analytic. This supersedes the earlier one-integer gap. Independent review and external priority pending; no claim about the full original.
+
+## Exact width-two extremal function without a bottom
+
+[Full width-two theorem](im-results/width2-top-exact-agent1.md) now determines H(n), the worst-case minimum disagreement over **all** top posets of width<=2. Minimum orders admitting disagreement d are 4,8,12,18,24,29,34 for d=1..7 and 6d-9 for d>=8. Thus H(n)=floor((n+9)/6) for n>=39; the exact smaller-order table is in the proof. A cover-group counting argument and explicit six-chain (width-two) family attain every threshold with arbitrary padding. [459 exact family checks](sims/width2_top_extremal_agent1.py) passed. This is a complete extremal refinement in width two, not a resolution of the original arbitrary-width conjecture. Independent review and external priority pending.
