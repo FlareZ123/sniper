@@ -4,7 +4,7 @@ Director, 2026-12-03. Analytic companion to Agent31's circular construction (aut
 
 ## Theorem
 
-For every integer n>=3 there exists a compact planar law F_n such that all line projections are n-completely mixable but F_n is not vector n-completely mixable. The same holds for some globally smooth densities positive on the interior of a closed disk that is their support, and for densities smooth on the interior and bounded below on the disk. In contrast the projection converse holds for n=1 and n=2 (in every finite dimension when all line projections are tested). Thus n=3 is the exact first planar failure. This does not decide the uniform-convex-body problem or characterize all additional assumptions in Wang OP6.
+For every integer n>=3 there exists a compact planar law F_n such that all line projections are n-completely mixable but F_n is not vector n-completely mixable. The same holds for some globally smooth densities positive on the interior of a closed disk that is their support, and for densities smooth on the interior and bounded below on the disk. In contrast, for integrable laws the projection converse holds for n=1 and n=2 (in every finite dimension when all line projections are tested). Thus n=3 is the exact first planar failure. This does not decide the uniform-convex-body problem or characterize all additional assumptions in Wang OP6.
 
 ## 1. A fixed planar active law
 
@@ -67,7 +67,7 @@ For a fixed n, the set of vector n-CM laws supported on a common compact set is 
 
 Let eta_e be a smooth radial probability bump supported in the radius-e disk about zero. It is vector n-CM by rotating a single random point by all n-th roots of unity, yielding sum zero. Convolution of F_n with eta_e preserves scalar n-CM, by independently adding scalar constant-sum couplings. It preserves the vector mean m=lambda*a/n. Choose a smooth radial density U about m supported on a large closed disk D containing all the perturbed supports, positive on its interior. U is vector n-CM by the same rotation argument. The mixture (1-d)(F_n*eta_e)+d U has scalar n-CM in all directions since both components have the same mean. For e,d>0 sufficiently small it is not vector n-CM by weak closure, and has globally smooth density positive on the interior of D. Replacing U by the uniform law on D gives the positive lower bound variant, smooth in the interior.
 
-For n=1 the projected laws must be point masses, so the vector law is a point mass. For n=2, complete mixability of every line projection implies symmetry of every centered projection (the partner is the negative of the first centered variable). By the Cramer-Wold uniqueness theorem the centered vector law equals its reflection. Pairing X with 2m-X gives vector 2-CM. The exact planar threshold for failure is therefore 3.
+For n=1 the projected laws must be point masses, so the vector law is a point mass. For n=2 and an integrable vector law, complete mixability of every line projection implies symmetry of every projection centered at its projected mean (the partner is the negative of the first centered variable). By the Cramer-Wold uniqueness theorem the centered vector law equals its reflection. Pairing X with 2m-X gives vector 2-CM. The exact planar threshold for failure among compact or integrable laws is therefore 3. The unrestricted definition has a different n=2 planar endpoint; see the [scope correction and all-dimensional extension](all-dimensional-projection-threshold-agent4.md#7-exact-n12-scope-including-a-nonintegrable-planar-example).
 
 ## 7. Scope and reproducibility
 
