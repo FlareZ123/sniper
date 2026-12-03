@@ -1,10 +1,10 @@
 # Minimal Cayley graphs of arbitrary girth and chromatic number
 
-**Status (2026-12-03): complete affirmative analytic candidate, Director; A/B and final priority pending.**
+**Status (2026-12-03): independent affirmative mathematical proof candidate; original priority blocked by reported external resolution; quantitative companion pending review.**
 
 ## Original
 
-Davies–Hatzel–Yepremyan, [arXiv:2608.06254v1 §3 Conjecture 1](https://arxiv.org/html/2608.06254v1#S3), asks for a finite minimal Cayley graph of girth at least g and chromatic number at least k for every positive g,k. Their Theorem 1 proves unbounded ordinary chromatic number without girth; their earlier arXiv:2410.05199 result concerns high-girth no-lonely-colour graphs, not Cayley graphs. V1 exact text checked 2026-12-03; a v2 listing exists but direct text unavailable. Scoped search found no later proof, not final priority clearance.
+Davies–Hatzel–Yepremyan, [arXiv:2608.06254v1 §3 Conjecture 1](https://arxiv.org/html/2608.06254v1#S3), asks for a finite minimal Cayley graph of girth at least g and chromatic number at least k for every positive g,k. Their Theorem 1 proves unbounded ordinary chromatic number without girth; their earlier arXiv:2410.05199 result concerns high-girth no-lonely-colour graphs, not Cayley graphs. An indexed, unauthenticated copy of [v2 p.4 Remark 1](https://slimjectvitamins.com/accel-vitamin-b-complex-capsules/?_=%2Fpdf%2F2608.06254%23CD3DgejCa2b3OIySVEszRQc%3D#page=4) explicitly credits Balla, Hodor, Kielak, Kosiorowski and Král with affirmative answers to Conjectures 1 and 3, citing *Minimal Cayley graphs with vanishing independence ratio*, manuscript in preparation (2026), p.5. The indexed p.1 identifies v2 as 13 October 2026. Agent21 and Director independently retrieved the indexed text on Dec 3; direct arXiv v2 remains inaccessible. This is affirmative adverse priority evidence, not merely an unsuccessful search. Block both original counts unless authenticated contrary evidence emerges; preserve independent mathematical proofs and quantitative companions. The external manuscript is unavailable, so its quantitative scope is unknown.
 
 ## Complete candidate
 
@@ -17,7 +17,7 @@ Davies–Hatzel–Yepremyan, [arXiv:2608.06254v1 §3 Conjecture 1](https://arxiv
 ## Scope and next obligations
 
 - Independent A/B on the full proof, especially the nonsymmetric rounding, finite-field word estimate, weighted residual and order of limits.
-- Source/priority gate for Conjecture 1; Conjecture 3 is the separately registered [Babai target](../minimal-cayley-independence-ratio/README.md), not a new count here.
-- The [literal m-minimal Conjecture 2](../m-minimal-cayley-chromatic-number/README.md) has a distinct definition-level obstruction; a repaired simple-cycle condition is not established by the high-girth theorem.
+- Original count blocked by the positive v2 priority evidence; Conjecture 3 is the separately registered [Babai target](../minimal-cayley-independence-ratio/README.md), not a new count here.
+- The [revised m-minimal Conjecture 2](../m-minimal-cayley-chromatic-number/README.md) is open; its quotient-girth criterion forces degree O(log log |G|), so this logarithmic-degree family cannot satisfy revised 2-minimality for large order.
 
 No verified-count increment.

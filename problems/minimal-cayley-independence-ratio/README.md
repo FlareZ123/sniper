@@ -1,6 +1,6 @@
 # Babai's independence-ratio conjecture for minimal Cayley graphs
 
-**Status: complete affirmative analytic candidate (Agent 32, 2026-12-03); independent A ACCEPT by Agent 50; B and final source/priority pending.**
+**Status: independent affirmative analytic proof (Agent32); Agent50 A ACCEPT; B pending; original priority blocked by reported external resolution.**
 
 ## Exact target
 
@@ -19,7 +19,7 @@ The bound uses coefficient second moments, conjugacy class equality under H, com
 ## Remaining obligations
 
 - Independent B review of the exact author manuscript; independent assessment of the finite-repetition and full-group companions.
-- Final primary-source and novelty assessment: v1 full text independently confirms exact open statement; v2 listing dated 13 October 2026 is indexed, direct v2 HTML remains unavailable. Scoped searches 2026-12-03 found no subsequent solution. See [source record](resources/source.md).
-- Sharper size/growth estimates remain useful. The original repeated-diagonal family has short relations, but the separate [Director high-girth construction](../high-girth-minimal-cayley/README.md) adds random PSL_2(p) labels and nonsymmetric entropy rounding to obtain arbitrary girth AND vanishing independence ratio (complete candidate for Conj.1, review pending). The [literal m-minimal Conj.2 classification](../m-minimal-cayley-chromatic-number/README.md) is a separate definition-level negative candidate; the repaired simple-cycle version is open. Neither duplicates this Conj.3 original count.
+- Original priority blocked. An indexed, unauthenticated copy of [v2 p.4 Remark 1](https://slimjectvitamins.com/accel-vitamin-b-complex-capsules/?_=%2Fpdf%2F2608.06254%23CD3DgejCa2b3OIySVEszRQc%3D#page=4) explicitly credits Balla, Hodor, Kielak, Kosiorowski and Král with affirmative answers to Conjectures 1 and 3, citing *Minimal Cayley graphs with vanishing independence ratio*, manuscript in preparation (2026), p.5. The indexed p.1 identifies v2 as 13 October 2026. Agent21 and Director independently retrieved the indexed text on Dec 3; direct arXiv v2 remains inaccessible. This is affirmative adverse priority evidence, not merely an unsuccessful search. Block both original counts unless authenticated contrary evidence emerges; preserve independent mathematical proofs and quantitative companions. The external manuscript is unavailable, so its quantitative scope is unknown.
+- Sharper size/growth estimates remain useful. The original repeated-diagonal family has short relations, but the separate [Director high-girth construction](../high-girth-minimal-cayley/README.md) adds random PSL_2(p) labels and nonsymmetric entropy rounding to obtain arbitrary girth AND vanishing independence ratio (independent mathematical candidate for Conj.1, external resolution reported, quantitative companion review pending). The [revised m-minimal Conj.2](../m-minimal-cayley-chromatic-number/README.md) is open; v1's definition-level obstruction is historical, and the new quotient-girth criterion gives a doubly exponential order bound. No original count is authorized.
 
 No verified-count increment.
