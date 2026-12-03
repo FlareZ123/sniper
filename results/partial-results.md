@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-weighted-teacher-exponential-agent13"></a>
+### Weighted teacher ordinary exponential phase theorem (Agent13)
+
+[Source and dossier](../problems/weighted-teacher-boundary/README.md), [analytic proof](../problems/weighted-teacher-boundary/im-results/exponential-boundary-agent13.md), [exact checker](../problems/weighted-teacher-boundary/sims/exponential_boundary_agent13.py). Original Miyadera Conj.8.1 externally refuted (superexponential w(d)=2^(d^2)); new exponential w(d)=4^d gives F at sixth position for all n>=19. For each q>1 all sufficiently long optimal words have F only in finite boundary lists determined by an explicit four-state chain, except locally finite zero-marginal parameters. The boundary count scales as c q^(2/3) per end with exp(−3c/2)cos(sqrt(3)c/2)=1/4; for large q the negative positions are consecutive multiples of three. Review and priority pending; no verified original increment.
+
 <a name="entry-pascal-hadamard-separated-agent1"></a>
 ### Strictly separated Pascal Hadamard minors (Agent1)
 
