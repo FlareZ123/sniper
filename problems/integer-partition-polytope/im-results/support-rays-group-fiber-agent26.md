@@ -1,6 +1,6 @@
 # Support-vertex rays: only the largest part can grow
 
-Agent26, 2026-12-03. Analytic refinement of the [finite forbidden-pattern characterization](finite-forbidden-characterization-agent26.md), for Shlyk's support-vertex structural question (arXiv:2611.24835v1, Sec. 4 p.15). No numerical hull computations required. The theorem below replaces the unrestricted coordinate-ray description by an exact cyclic-group parametrization and an explicit quadratic stabilization threshold. Independent review and priority pending; no verified-count increment.
+Agent26, 2026-12-03. Analytic refinement of the [finite forbidden-pattern characterization](finite-forbidden-characterization-agent26.md), for Shlyk's support-vertex structural question (arXiv:2611.24835v1, Sec. 4 p.15). No numerical hull computations required. The theorem below replaces the unrestricted coordinate-ray description by an exact cyclic-group parametrization and the sharp quadratic stabilization threshold and a high-total arithmetic correction. Independent review and priority pending; no verified-count increment.
 
 ## 1. Coordinate-specific stability
 
@@ -46,14 +46,57 @@ If S<a, group vertexhood of z agrees with ordinary vertexhood on the tail: every
 
 The universal threshold m0 cannot be lowered: the pure power a^m is support exactly for m>=m0 (and all powers of 1 are support). For m=1, split into a ones; for 2<=m<a-1, split all copies into m ones and m copies of a-1, which is an ordinary vertex by the two-weight fiber (the primitive relation requires a-1 ones in one direction). For m>=m0 the above theorem uses the zero group vertex.
 
-## 4. Explicit quadratic stabilization
+## 4. Sharp quadratic stabilization
 
-For a fixed largest part a, R_a is finite: the distinct bounded-submultiset residues imply prod(z_i+1)<=a and hence sum z_i<=a-1, S<= (a-1)^2. Define
-  H_a(r) = #{z in R_a : sum i z_i = r mod a}.
-For every n>=2a^2-3a+2 and a>=2, the number of support vertices of total n with largest part exactly a equals H_a(n mod a). The same statement with fixed support W holds by restricting H_a to tails with that support. For a=1 the count is identically one for n>=1.
+Fix the largest part a. The set R_a is finite: the distinct bounded-submultiset residues imply prod(z_i+1)<=a, hence sum z_i<=a-1 and S<=(a-1)^2. Define H_a(r)=#{z in R_a : sum i z_i = r mod a}, and let s_a(n) be the number of support vertices of total n with largest part exactly a.
 
-For a>=3, a matching tail lifts with m=(n-S)/a>=a-1. Conversely suppose the largest multiplicity m<a-1. By (S), all multiplicities x_i<=a-1. Let T=sum x_i. The bounded-submultiset sums in an ordinary vertex are distinct, so prod(x_i+1)<=n+1<=aT+1. Subject to cap a-1 and sum T, the product is minimized by packing counts into as many full a-1 coordinates as possible plus one remainder (moving one unit from a smaller positive count to a not-smaller nonfull count decreases the product). At T=2a-1 the minimal product is 2a^2>aT+1. Beyond this T, each increment increases the minimum product by a factor at least a/(a-1), while aT+1 grows by a strictly smaller factor. Thus T<=2a-2. At most a-1 of these terms have size a; the rest have size <=a-1. Consequently n<=a(a-1)+(a-1)^2=2a^2-3a+1, contradiction. For a=2, (S) gives at most one 1, so at n>=4 the 2-count is >=2; the two tails 0,1 are both group support rays and exactly one matches each parity. This completes the threshold proof.
+**Sharp threshold theorem.** For a>=3, the least N such that s_a(n)=H_a(n mod a) for every n>=N is
+
+    N=2a^2-4a+2.
+
+At N-1 there is an exact deficit of one. For a=2 the least N is 3, and for a=1 it is 1. Restricting H_a to any fixed tail support gives the same upper threshold for that support.
+
+Proof for a>=3: if m<a-1 is the positive largest multiplicity of a support vertex, all counts are <=a-1 by (S). Put T=sum x_i. Vertexhood gives prod(x_i+1)<=n+1, because the bounded submultiset sums are distinct. If at most two counts are positive, T<=2a-3 since m<=a-2. Otherwise at T=2a-2 the product with at least three positive counts and cap a-1 is minimized by (a-1,a-2,1), and is 2a(a-1)=aT. This is impossible since n<=aT-3 (at least two distinct smaller weights). For T>=2a-1 the unrestricted cap-product minimum at T=2a-1 is 2a^2, already greater than aT+1. At every further increment this minimum increases by a factor at least a/(a-1), strictly greater than the growth factor of aT+1. These minimizers follow by moving one unit from a smaller positive count to a not-smaller unsaturated count (while retaining the required three positives at the first threshold). Thus T<=2a-3 in all cases. It follows that
+
+    n <= (a-1)T+m <= (a-1)(2a-3)+(a-2)=2a^2-4a+1.
+
+Likewise an R_a tail lifted with 1<=m<=a-2 has n=S+am<=(a-1)^2+a(a-2)=2a^2-4a+1. At all larger totals every matching tail has m>=a-1, and every support vertex has m>=a-1. Section 3 gives the bijection.
+
+Let n*=2a^2-4a+1. Equality in the preceding upper bounds forces the unique possible low-multiplicity partition x=(a-1)^(a-1) a^(a-2). Its tail belongs to R_a: a-1 generates the cyclic group and its count a-1 is the least nonnegative representative of its congruence, hence a group vertex. Every eligible smaller-weight inverse splits it into two distinct positive weights with a-1 copies each, yielding a midpoint collision (the pairwise zero relation fits); equal-copy inverses are ineligible because its multiplicity is >1. But x is NOT an ordinary support vertex: split all a-2 copies of a into 1 and a-1. The resulting two-size predecessor has a-2 ones and 2a-3 copies of a-1. It is an ordinary vertex, since the two-weight primitive step is (a-1,-1) and the ones count is <a-1. This inverse is legal and establishes the unique deficit of one at n*. All high-multiplicity terms match by Sec. 3. For a=2, the tails 0,1 are group support tails and (S) bounds the ones count by one. At n=2 the single part 2 has a vertex predecessor (1,1); at n=3 the partition (1,2) has no eligible predecessor. At n>=4 Sec. 3 applies. The a=1 case is immediate.
+
+## 5. Exact high-total boundary correction
+
+For a>=5 write h=floor((a-1)/2) and N_hi=a(a+h). For all n>=N_hi there is an explicit arithmetic formula
+
+    s_a(n) = H_a(n mod a) - D_a(n),
+
+where D_a(n) counts the integers 1<=b<a coprime to a for which
+
+    p = (n*b^{-1}) mod a,   1<=p<=a-1,
+    m = (n-bp)/a,           1<=m<b.
+
+In particular no transient support vertices add to the histogram in this range. The correction identifies each missing tail, not merely the aggregate count.
+
+### 5.1 Two large multiplicities force a collision if a third weight is present
+
+Suppose weights b>c>=1, both <=a, have counts at least ceil(a/2), and a third distinct weight d<=a is present. If gcd(b,c)>=2, the opposite two-weight primitive moves fit, so there is a bounded-submultiset collision. Otherwise choose integer j with jc=d mod b and |j|<=b/2, and put i=(d-jc)/b. Then |i|<=a/b+c/2<=a/b+(b-1)/2<=(a+1)/2; the last inequality follows by multiplying by 2b and using (b-2)(b-a)<=0. Hence both |i| and |j| are <=ceil(a/2). The nonzero relation ib+jc=d has absolute counts within the multiplicities, again a collision. Thus any collision-free partition with at least three weights has at most one count >h.
+
+### 5.2 Eliminate three or more weights at high total and small largest count
+
+For a support vertex with m<=a-2, (S) caps all counts at a-1. If at least three are positive, the preceding lemma caps all but at most one at h. At T0=a+h+1 the minimum product is attained by (a-1,h,2) since h>=2: the same unit-transfer argument first packs the exceptional coordinate and then fills the ordinary h-capped coordinates. The product is 3a(h+1). For odd a=2h+1 this is a(T0+1); for even a=2h+2 it is aT0. In both cases it exceeds n+1<=aT0-2. At every T>T0 the unrestricted minimum under these caps increases per added unit by at least a/(a-1), while aT grows by a strictly smaller factor. Thus prod(x_i+1)>aT>=n+1 also at T>T0. Consequently T<=a+h and n<=aT-3<N_hi. So above N_hi all small-largest-count support vertices have at most two sizes.
+
+For a matching group tail with m<=a-2, if two or more tail counts are positive, prod(z_i+1)<=a gives sum z_i<=floor(a/2): for a fixed sum with at least two positives the product is minimized by one count equal to one and all remaining units in a single count. Hence S<=(a-1)floor(a/2) and n<=a(a-2)+(a-1)floor(a/2)<N_hi. The zero tail is also impossible in this range. Thus every relevant low-multiplicity tail is a single size b with count p.
+
+### 5.3 Exact two-size boundary
+
+Both for a possible support vertex and for a possible group support tail lifted with m<=a-2, we now have p<=a-1 and b<=a-1. The high-total inequality yields bp>=a(h+2), hence p,b>=h+3; and m>=h+2 by bp<=(a-1)^2. In particular p,m>=ceil(a/2), and b>a/2. If gcd(a,b)>1, these two counts permit the two-weight collision, and p also exceeds the order of b in the cyclic group. Such a partition is neither a vertex nor a group vertex. For gcd(a,b)=1, p<a makes the ordinary partition a vertex and its tail a group vertex. The tail is in R_a: every distinct smaller split of b creates p copies of two residues, with (p+1)^2>a bounded submultisets, so some residues coincide; equal splits are ineligible.
+
+The ordinary support condition is exactly m>=b. Necessity follows from the inverse split a=b+(a-b), yielding counts p+m of b and m of a-b. Here b>a/2, the split sizes differ and are coprime. If m<b, this predecessor is a two-weight vertex. For sufficiency suppose m>=b. The same canonical split gives a nonvertex because p+m>=a-b and m>=b. Any other distinct split of a leaves the third weight b and two counts m>=ceil(a/2), so Sec. 5.1 gives a collision. Every distinct split of b leaves a third weight a and two counts p>=ceil(a/2), giving the same conclusion. Both multiplicities exceed one, so equal-copy inverses are ineligible. Thus there are no vertex predecessors. Combining the stable m>=a-1 terms and these low-m cases proves the formula. For each coprime b the residue p is uniquely determined by n, and a matching tail automatically has positive m since n>(a-1)^2. Conversely every pair counted by D_a(n) has m<b<=a-1, so lies in the proved low-m range and is exactly one missing group tail.
+
+### Exact diagnostic
+
+The accompanying [integer-only hull checker](../sims/shlyk_high_boundary_agent26.py) independently enumerates every collision-free capped partition at or above the checked boundary, and every modularly collision-free tail that could lift there with an unstable largest count. It uses exact projected two-dimensional convex hulls for all predecessor tests. Local replay with --max-a 16: 143 ordinary capped candidates, 66 modular candidates, 363 high-window comparisons; sharp boundaries 2 through 16 all PASS. The all-order theorem is analytic, not inferred from these checks.
 
 ## Context and scope
 
-The cyclic master-corner viewpoint itself is classical (see Shlyk, Vertex Structure of Master Corner Polyhedra, arXiv:1104.4569). The refinements proved here are the coordinate-specific stabilization, exclusion of every nonmaximum support ray by inverse-merge lifting, the exact non-wrapping group support histogram, and its quadratic threshold. They are unconditional for the two merge operations defined in Shlyk's 2014/2026 partition-polytope work. They do not determine the global leading constant in log s(n) as the maximum part grows with n. Independent mathematical review and scoped prior-art adjudication remain needed.
+The cyclic master-corner viewpoint itself is classical (Shlyk, Vertex Structure of Master Corner Polyhedra, arXiv:1104.4569; EJOR 226 (2013), 203–210). The refinements proved here are the coordinate-specific stabilization, exclusion of every nonmaximum support ray by inverse-merge lifting, the exact non-wrapping group support histogram, the sharp quadratic threshold and the high-total arithmetic correction. They are unconditional for the two merge operations defined in Shlyk's 2014/2026 partition-polytope work (see also OEIS A203899). A scoped literature search on 3 December 2026 located those earlier group-vertex and partition-vertex references but no fixed-largest-part sharp boundary theorem. The global leading constant in log s(n) as the maximum grows with n remains open. Independent mathematical reviews and comprehensive priority adjudication remain needed.
