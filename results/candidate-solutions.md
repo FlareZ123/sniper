@@ -41,6 +41,12 @@
 
 [Internally verified in the complete ledger](complete-solutions.md#entry-nonunitary-parity-even-agent49), both exact author pins independent A+B ACCEPT and [final scoped source/priority ACCEPT](../problems/nonunitary-partition-parity-bias/im-results/source-priority-agent14.md). One numbered original counted; stronger companions and distinct Conjecture 10.3 retain separate status.
 
+<a id="entry-nonunitary-quantitative-conj103-agent37"></a>
+
+### Quantitative parity-separated partitions (Conj. 10.3, Agent37; A ACCEPT)
+
+[Original arXiv:2611.38934v1](https://arxiv.org/abs/2611.38934), Conj.10.3; [author proof](../problems/nonunitary-partition-parity-bias/im-results/quantitative-conj103-agent37.md), [author verifier](../problems/nonunitary-partition-parity-bias/sims/verify_conj103_agent37.py). Convention A sharp factor six for even n>=2, equality n=8; BW strict factor two at n=23 and n>=25. [Independent A and improved proofs](../problems/nonunitary-partition-parity-bias/im-results/quantitative-conj103-review-agent26.md) (blob 20ab3be022903865a9c1e3d26877ea856b1dd148), [exact verifier](../problems/nonunitary-partition-parity-bias/sims/verify_conj103_agent26.py). Independent A ACCEPT exact author blob a7b7baf8651ec7ed2dc8f56afd4f32b6dfae56ba; new 11-exception degree-49 rational certificate removes the long even finite cutoff, and Glaisher injection reduces BW tail to n>=141 (117 finite residuals). New nonunitary C/A two-term expansion: 3^(5/4)n^(5/4)/(4 sqrt(2) pi^2)+3n/(4 pi^2)+O(n^(3/4)). Full original ranges independently PASS. Independent B and final priority pending; no verified increment. Distinct original conjecture from Conj.10.1.
+
 <a name="entry-delavina-waller-full-equality-agent20"></a>
 <a name="entry-delavina-waller-theorem4-equality"></a>
 ### DeLaViña–Waller Theorem 4 equality — promoted
