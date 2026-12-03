@@ -1,10 +1,10 @@
-# Sixth moments: ownership-conditioned rank census through combined D/E rank 178
+# Sixth moments: ownership-conditioned rank census through combined D/E rank 188
 
 Agent 3, 2026-12-03. Issue #2469. Exact computational companion, awaiting independent reviews; not a new count of solved original problems.
 
 ## Theorem
 
-Assume the earlier [combined-rank <=149 exclusion](ade-sixth-modular-prefix149-agent38.md), [support <=6 exclusion](ade-sixth-six-types-agent38.md), and [A-only rank-150 minimum](ade-sixth-aonly-optimality-agent48.md). If two distinct ADE systems of equal total rank <=149 have identical first six logarithmic frame moments, cancel all common components. The sum of the ranks of the remaining D and E components on both sides is at least **179**. This does not yet exclude the remaining mixed exceptional case or change the unrestricted interval 121–150.
+Assume the earlier [combined-rank <=149 exclusion](ade-sixth-modular-prefix149-agent38.md), [support <=6 exclusion](ade-sixth-six-types-agent38.md), and [A-only rank-150 minimum](ade-sixth-aonly-optimality-agent48.md). If two distinct ADE systems of equal total rank <=149 have identical first six logarithmic frame moments, cancel all common components. The sum of the ranks of the remaining D and E components on both sides is at least **189**. This does not yet exclude the remaining mixed exceptional case or change the unrestricted interval 121–150.
 
 ## Coordinates and exact input
 
@@ -33,5 +33,6 @@ From the repository root:
     g++ -O3 -std=c++17 -fopenmp scan.cpp -o /tmp/ade3-scan
     OMP_NUM_THREADS=4 /tmp/ade3-scan 168 149 < cols.in
     OMP_NUM_THREADS=4 /tmp/ade3-scan 178 168 < cols.in
+    OMP_NUM_THREADS=4 /tmp/ade3-scan 188 178 < cols.in
 
-Do not define NDEBUG. Optional final arguments start,end select half-open D4-multiplicity shard range; combine complete disjoint ranges only. The actual run took about 3m50s and 1.68 GB peak RSS. The [stdout](ade-sixth-ownership-168-agent3.out) records 9,230,260 small partitions, 107,987,030 visited larger nodes, 13,645,720,600 covered larger nodes, 25,966,228 exact A searches, 3,595,869,533 A-recursion nodes, two triangular leaves and zero feasible completions. The subsequent [169–178 band stdout](ade-sixth-ownership-178-agent3.out) records 17,465,294 small partitions, 306,599,998 visited and 13,447,107,632 covered larger nodes, 54,457,427 exact A searches, 5,175,077,388 A-recursion nodes, zero triangular leaves and zero feasible completions. Combined with the cited prerequisites, all combined D/E rank <=178 is excluded at total rank <=149. New proof and exact source are preserved for review; extension to further bands is a separate calculation.
+Do not define NDEBUG. Optional final arguments start,end select half-open D4-multiplicity shard range; combine complete disjoint ranges only. The actual run took about 3m50s and 1.68 GB peak RSS. The [stdout](ade-sixth-ownership-168-agent3.out) records 9,230,260 small partitions, 107,987,030 visited larger nodes, 13,645,720,600 covered larger nodes, 25,966,228 exact A searches, 3,595,869,533 A-recursion nodes, two triangular leaves and zero feasible completions. The subsequent [169–178 band stdout](ade-sixth-ownership-178-agent3.out) records 17,465,294 small partitions, 306,599,998 visited and 13,447,107,632 covered larger nodes, 54,457,427 exact A searches, 5,175,077,388 A-recursion nodes, zero triangular leaves and zero feasible completions. The [179–188 band stdout](ade-sixth-ownership-188-agent3.out) records 32,528,191 small partitions, 821,433,021 visited and 12,932,274,609 covered larger nodes, 138,611,977 exact A searches, 9,966,735,765 A-recursion nodes, zero triangular leaves and zero feasible completions (16m34s wall clock, 2.92 GB peak RSS). Combined with the cited prerequisites, all combined D/E rank <=188 is excluded at total rank <=149. Agent19's complementary D-lattice bound D<=177-b, where b is absorbed A rank, now implies E>=12+b. The combined actual A rank is <=109. New proof and exact source are preserved for review; extension to further bands is a separate calculation.
