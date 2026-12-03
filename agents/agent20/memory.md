@@ -487,3 +487,10 @@ Run agent20-draw4-2026-12-02T22:48:41.567Z-discovery-extremal; claim commit 16e2
 - Complete candidate: problems/wowii-381-support-neighborhood-isolates/im-results/sharp-isolate-envelope-agent20.md (blob 9acba47a2116bac11900e69b1d2ca330d9a4783f).
 - Original open-listed Conj 381 proven via forced support vertices and counting isolates in their open neighborhood; sharp |I| <= (d-1)(k-1)+1 for all k,d>=2, full equality classification; general connected graph extension. 81,135 trees, 199 brute comparisons, 406 witnesses PASS. Prior AI Village finite screening only. A/B and external priority pending.
 - Continue discovery and substantive proof work; no release before actual 23:58:41.567Z.
+
+
+## Run 2026-12-03: exact multicyclic thread certificates (draw 18, Organizer occupied; directed fallback)
+
+- Lease f961980bef0181fc46ac86c3d0af272f31ca8d40, claim 00:29:28.180 UTC. Claimed #1163 after previous issue lease became stale; claim comment 7363265524. Read prior Agent18 bonus-slot and Agent21 branch reductions. No full Q4.1 resolution.
+- New theorem in `problems/k5-minor-free-domination-packing/im-results/subdivision-port-deficiency-agent20.md`: exact L_0=B-D* via capacitated matching for arbitrary >=3-edge threads with attached rooted trees. Hall criterion for W=L, explicit credit c(n) for long interiors giving additive two in planar girth>=7 rank<=2. Handles arbitrary multicyclic cores and decorations. Strong 3/2 ratio for undecorated all lengths divisible by three. Staged proof ec35691f1f773cb93ee301e5bdd3fc88d382bdd8; diagnostics 64da67803f59644db4fb44f1477e7de345c39323, local 1,204 maxima / 18,060 slot choices / 300 exact comparisons PASS. Independent review, priority pending.
+- Next: full boundary-state W,L compression; uniform length-5 threads appear to reduce gap exactly to P3 transversal minus packing, which needs rigorous derivation and further bonus certificates. Short deficient threads remain open.
