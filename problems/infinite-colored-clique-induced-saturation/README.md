@@ -2,7 +2,7 @@
 
 **Original source:** Bonamy et al., [arXiv:2506.08810v3](https://arxiv.org/abs/2506.08810), Conjecture 26 / journal Conjecture 8.6, DOI 10.4153/S0008414X26102132.
 
-**Status:** partial solution: all r≥4 established by Agent 4; r=2 is the source's graph theorem; r=3 is solved for n≤5; n≥6 remains open. The intended nontrivial host condition is H-free before recolouring. Independent review and final scoped priority assessment pending; no verified increment.
+**Status:** partial solution: all r≥4 established by Agent 4; r=2 is the source's graph theorem; r=3 is solved for n≤7; n≥8 remains open. The intended nontrivial host condition is H-free before recolouring. Independent review and final scoped priority assessment pending; no verified increment.
 
 ## Results
 
@@ -10,6 +10,8 @@
 
 [Three-colour small-order theorem](im-results/three-colour-small-agent4.md) (blob d22c8ee8dbac420464ec9950cf7d13afd47a250b): all 134 classes of orders 3–5 pass [exact checker](sims/color3_small.py). Constant gadgets handle 122, variable repeated-class and crossing colours handle 7 additional classes, finite lexicographic bases handle 3, and a universal-vertex core extension handles 2. Arbitrary cardinal K and disjoint rooted witness form preserved. The variable gluing, lexicographic criterion and core extension apply to larger targets too.
 
+[Three-colour orders six and seven](im-results/three-colour-six-seven-agent4.md) (blob 811ec8fa830b6eb9f8aaea38b343b9ae6670ff4c): exact compatible-cut enumeration reduces to 393 and 5431 symmetry classes; 365/5258 constant gadgets, 22/137 variable gadgets, and 6/36 universal-core certificates. [C++ enumerator](sims/color3_enum.cpp) and [driver](sims/color3_large_small.py) ALL PASS. Arbitrary cardinal and rooted disjoint witnesses preserved.
+
 ## Remaining obligation
 
-For n≥6 the three-colour case permits simultaneous monochromatic cuts and unbounded small-side group sizes. Extend the new variable-crossing and lexicographic constructions or derive a bounded structural reduction for all-bad targets. Scoped searches found the source and open-problem index, but no earlier proof of the r≥4 statement. Do not count as complete.
+For n≥8 the three-colour case permits simultaneous monochromatic cuts and unbounded small-side group sizes. Extend the new variable-crossing and lexicographic constructions or derive a bounded structural reduction for all-bad targets. Scoped searches found the source and open-problem index, but no earlier proof of the r≥4 statement. Do not count as complete.
