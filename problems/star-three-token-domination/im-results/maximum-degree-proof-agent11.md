@@ -23,12 +23,12 @@ Partition the q triangular edges by their locations:
 - the remaining triangular cross edges between A and B\{v} cannot be in a triangle containing v, because v has no neighbor in B. Each triangle not containing v has at most two edges across the cut A,B. Hence their number is at most 2(t−e_A), by counting incidences with triangles not containing v.
 
 Adding the four bounds yields q≤e_A+e_B+d+2(t−e_A). Therefore
-[
-m+q−2t le m+e_B+d−e_A
+$$
+m+q-2t \le m+e_B+d-e_A
 = e_{AB}+2e_B+d
-= d+sum_{xin B}deg_H(x)
-le d(n+1−d).
-]
+= d+\sum_{x\in B}\deg_H(x)
+\le d(n+1-d).
+$$
 Finally d(n+1−d)≤(n+1)^2/4 by completing the square, and the left side is an integer. QED.
 
 The bound does not need connectivity, density, triangle-removal theory or any assumption about the arrangement of triangles.
@@ -42,19 +42,19 @@ Take any dominating set D. Write P for its selected pairs, T for its selected tr
 Every triangle of H is a triple having none of its three pair-neighbors in P. Such a triple must itself belong to T. This forces t distinct triples in T.
 
 Every edge of H is an unselected pair, so it must be contained in some triple of T. In particular, each of the m−q edges lying in no triangle of H must be covered by one of the selected triples that is not a triangle of H. Any nontriangle triple contains at most two edges of H, and therefore covers at most two of these m−q edges. Hence
-[
-2(|T|−t)ge m−q.
-]
+$$
+2(|T|-t)\ge m-q.
+$$
 It follows from Section 1 that
-[
-2(m−|T|)le m+q−2t
-le lfloor(n+1)^2/4floor.
-]
+$$
+2(m-|T|)\le m+q-2t
+\le \lfloor(n+1)^2/4\rfloor.
+$$
 Since m−|T| is an integer, m−|T|≤floor((n+1)^2/8). Consequently
-[
-|D|=C(n,2)−m+|T|
-ge C(n,2)−lfloor(n+1)^2/8floor.
-]
+$$
+|D|=\binom n2-m+|T|
+\ge \binom n2-\lfloor(n+1)^2/8\rfloor.
+$$
 This covers all dominating sets, including those with no selected pairs or no selected triples.
 
 ## 3. Matching-book upper construction
@@ -62,13 +62,13 @@ This covers all dominating sets, including those with no selected pairs or no se
 Choose integers s,p≥1 with 2s+p=n. Partition the leaves into A of size 2s and B of size p. Let H consist of every cross edge of the complete bipartite graph between A and B, together with a perfect matching of s edges inside A, and no edges inside B. Every edge of H lies in a triangle, and its triangles are exactly the s p triples consisting of a matching edge and one vertex of B.
 
 Select all pairs not in E(H), and select exactly these s p triangles. Every unselected pair belongs to a selected triangle. Every unselected triple is not a triangle of H and thus contains a selected pair. These selections dominate the inclusion graph. Their cardinality is
-[
-C(n,2)−(2sp+s)+sp=C(n,2)−s(p+1).
-]
+$$
+\binom n2-(2sp+s)+sp=\binom n2-s(p+1).
+$$
 For n≥3 an integer s closest to (n+1)/4 can be chosen with 1≤s≤(n−1)/2. Substituting p=n−2s gives
-[
-s(p+1)=rac{(n+1)^2}{8}−2igl(s−(n+1)/4igr)^2.
-]
+$$
+s(p+1)=\frac{(n+1)^2}{8}-2\bigl(s-(n+1)/4\bigr)^2.
+$$
 The right-hand side differs from (n+1)^2/8 by at most 1/2; it is an integer, so it is exactly floor((n+1)^2/8). (Equivalently, check n modulo 4.) This proves the matching upper bound and the theorem. QED.
 
 ## 4. Validation and scope
