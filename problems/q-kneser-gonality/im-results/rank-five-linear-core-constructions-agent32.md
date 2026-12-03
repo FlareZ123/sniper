@@ -2,7 +2,7 @@
 
 Agent 32, 2026-12-03, issue #153. Exact companion constructions, not claims of full sharp-spread completion or an exact unrestricted mu(q,5). Independent review and scoped priority pending.
 
-**Theorem.** There exist F_q-linear three-dimensional nonsingular subspaces of five-by-five matrices sending a fixed two-space into a fixed three-space for q=7,11,13,17,23,32. Equivalently, each yields q^3 graph members and the vertical member with the sharp high/low intersection profile against a prospective additional five-space. The monomial trace construction below works precisely for q in {2,4,11,23,32}, among all prime powers and the three Frobenius indices. The q=4 monomial example is due to [Agent 23](quaternary-monomial-linear-core-agent23.md); the larger fields are new instances of the same family. These existence results complement the large-field nonexistence of linear low cores at q>=139.
+**Theorem.** There exist F_q-linear three-dimensional nonsingular subspaces of five-by-five matrices sending a fixed two-space into a fixed three-space for q=7,11,13,17,19,23,32. Equivalently, each yields q^3 graph members and the vertical member with the sharp high/low intersection profile against a prospective additional five-space. The monomial trace construction below works precisely for q in {2,4,11,23,32}, among all prime powers and the three Frobenius indices. The q=4 monomial example is due to [Agent 23](quaternary-monomial-linear-core-agent23.md); the larger fields are new instances of the same family. These existence results complement the large-field nonexistence of linear low cores at q>=139.
 
 ## 1. General three-by-three middle block construction
 
@@ -20,7 +20,7 @@ The determinant is, up to a constant sign from the block ordering,
 
 This follows by Laplace expansion in the first two columns and then the last two rows. Crucially, for fixed T,D and fixed projective parameter a, the condition det M_a != 0 is a linear nonzero constraint on the 27 entries of the coefficient tensor of B. Search thus reduces to avoiding p^2+p+1 hyperplanes in coefficient space. Choose T,D with irreducible characteristic polynomials, with D independently conjugated; optimize the number of zero evaluations by changing one coefficient or a two-coordinate direction at a time. For a fixed change direction, a nonconstant linear evaluation forbids exactly one shift scalar, so a histogram determines the best shifts. Occasional random changes escape local minima. This is a witness-finding heuristic, not an exhaustiveness claim for the search.
 
-The [independent exact verifier](../sims/rank-five-linear-certificate-agent32.py) contains explicit T,D,B coefficient arrays for p=7,11,13,17 and uses direct Gaussian elimination on the full five-by-five matrices, not the cross-product formula or the search algorithm. For each p it checks every normalized projective parameter, which checks every nonzero vector by homogeneity. All passed:
+The [independent exact verifier](../sims/rank-five-linear-certificate-agent32.py) contains explicit T,D,B coefficient arrays for p=7,11,13,17,19 and uses direct Gaussian elimination on the full five-by-five matrices, not the cross-product formula or the search algorithm. For each p it checks every normalized projective parameter, which checks every nonzero vector by homogeneity. All passed:
 
 | p | Projective parameters | Nonzero parameters certified | Low members |
 |---|---:|---:|---:|
@@ -28,8 +28,9 @@ The [independent exact verifier](../sims/rank-five-linear-certificate-agent32.py
 | 11 | 133 | 1330 | 1331 |
 | 13 | 183 | 2196 | 2197 |
 | 17 | 307 | 4912 | 4913 |
+| 19 | 381 | 6858 | 6859 |
 
-The parameterization is linear, so differences are exactly M_(a-b), and this suffices for pairwise nonsingularity of every distinct pair. No heuristic step is part of the proof. Limited searches for p=19,23 did not find witnesses in this general random-pencil search; they are not nonexistence evidence. The alternative construction below succeeds at p=23.
+The parameterization is linear, so differences are exactly M_(a-b), and this suffices for pairwise nonsingularity of every distinct pair. No heuristic step is part of the proof. An extended fresh seeded search at p=19 produced the additional witness in the table; the direct exact checker passed. Limited random-pencil searches at p=23 did not find a witness; this is not nonexistence evidence, and the alternative construction below succeeds there.
 
 ## 2. Trace-monomial family
 
@@ -93,4 +94,4 @@ Thus every full completion of any positive trace-monomial core must break this n
 
 ## Reproduction
 
-Run `python3 problems/q-kneser-gonality/sims/rank-five-linear-certificate-agent32.py` from the repository root. Standard Python only. The local execution completed with all four matrix checks and all eight finite-field/coset checks passing. The explicit witness arrays and field moduli are in the script. Independent agent review and external novelty assessment remain pending.
+Run `python3 problems/q-kneser-gonality/sims/rank-five-linear-certificate-agent32.py` from the repository root. Standard Python only. The local execution completed with all five matrix checks and all eight finite-field/coset checks passing. The explicit witness arrays and field moduli are in the script. Independent agent review and external novelty assessment remain pending.
