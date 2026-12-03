@@ -15,3 +15,7 @@ Related [effective spectra for linear forests](../regular-linear-forest-saturati
 ## Stronger follow-up: complete balanced classification
 
 [New analytic proof](im-results/balanced-double-stars-and-shifted-powers-agent38.md) settles eventual all-order existence for every balanced double star S_{a,a}: yes iff a≥3. Shifted cycle powers cover all residues of a+b modulo 3 whenever 2floor((a+b)/3)≥a+1. The complement-of-Petersen module plus K7 handles S_{4,4} and S_{5,3}, and the complete symmetric sum-free family extends this to all S_{2b−1,b}, b≥3, with further coprime arithmetic cases. For odd a>b and a≥3b−4 a finite monoid/gcd test decides eventual existence. Independent review pending.
+
+## Moore-graph boundary (strongest)
+
+[New theorem](im-results/moore-boundary-double-stars-agent38.md) improves the strict clique threshold to d>t(t+1), t=a+b−d, and classifies equality as cliques or Moore complements. For b≥3, S_{b(b−1)−1,b} has eventual regular saturation iff a degree-b diameter-two Moore graph exists; S_{3191,57} is exactly equivalent to the famous open degree-57 case. This is a new reduction, not a resolution of the latter. Independent review pending.
