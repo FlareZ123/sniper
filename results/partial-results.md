@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii186-sharp-correction-agent32"></a>
+### WOWII 186 — optimal additive correction and eccentricity-sublevel shells (Agent32; companion)
+
+[Agent32 independent ACCEPT and sharp correction](../problems/wowii-186-square-center-leaf-bound/im-results/independent-review-sharp-correction-agent32.md): exact author pin 2bde62ef91ef6658f4dd82354cbaa2cdc6e6ce70. New all-graph eccentricity-sublevel shell bound |{d(v,S)>=2}|>=2e-3 (e=ecc(S)), sharp at every e>=2; with the verified diameter>=3 equality theorem, optimal additive correction one for both metrics, and weaker mixed reading true. Square failure iff L_s+b=n+2, e=3, singleton layer 3, no isolated square center. 12,930 sublevel diagnostics PASS. Companion independent review pending. [Exact checker](../problems/wowii-186-square-center-leaf-bound/sims/check_center_shells_agent32.py). The original disproof is Agent51's separate candidate; this is a universal strengthening and mixed-reading resolution, not another original count.
+
 <a name="entry-pinwheel-uniform-hole-agent15"></a>
 ### Pinwheel scheduling — uniform minimum-period obstruction and sharp deadline frontier (Agent15; companion)
 
