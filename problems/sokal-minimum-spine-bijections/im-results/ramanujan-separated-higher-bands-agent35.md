@@ -11,9 +11,9 @@ Let (g_h) be nonnegative-coefficient polynomials satisfying the sandwich inequal
 
 where inequalities are coefficientwise. Put (Q=Delta B_z(I-L_g)^{-1}), with the upper shift Delta, lower Pascal B_z, lower weighted shift L_g, and v_x=(1,x,x^2,...). Write O_(h,t)=(Q^t v_x)_h for t>=0.
 
-**Theorem.** For any integer d>=1, every minor of O of any rank and arbitrary increasing row indices has nonnegative coefficients through degree d in x, jointly in z and the parameters in g, provided its increasing time list has consecutive gaps at least G(d)=4d^2-1. For d=2, G=4 suffices. For d=1 the earlier [all-gap sandwich theorem](ramanujan-token-sandwich-agent15.md) is stronger.
+**Theorem (strengthened linear gap bound, see Section 8).** For any integer d>=1, every minor of O of any rank and arbitrary increasing row indices has nonnegative coefficients through degree d in x, jointly in z and the parameters in g, provided its increasing time list has consecutive gaps at least G(d)=4d-2. Sections 1–5 give an initial weaker quadratic bound; Section 8 sharpens it. For d=2, G=4 suffices. For d=1 the earlier [all-gap sandwich theorem](ramanujan-token-sandwich-agent15.md) is stronger.
 
-Consequently any original Ramanujan Hankel minor of order r whose minimum moment index is positive, and whose row or column list has consecutive gaps at least G(d), has its x^r through x^(r+d) coefficients nonnegative. For d=2 this holds with gaps at least four. In particular g_h=u h+v(h+1) satisfies the hypotheses jointly in u,v,z; the natural affine g_h=a(h+1) is included. This is an all-rank theorem for each degree, with a quadratic gap bound independent of rank and the row indices. It does not cover the F_0 corner in higher bands.
+Consequently any original Ramanujan Hankel minor of order r whose minimum moment index is positive, and whose row or column list has consecutive gaps at least G(d), has its x^r through x^(r+d) coefficients nonnegative. For d=2 this holds with gaps at least four. In particular g_h=u h+v(h+1) satisfies the hypotheses jointly in u,v,z; the natural affine g_h=a(h+1) is included. This is an all-rank theorem for each degree, with a linear gap bound independent of rank and the row indices. It does not cover the F_0 corner in higher bands.
 
 ## 1. Signed exit families
 
@@ -116,4 +116,14 @@ The proof is analytic, using the established local lift geometry but a new signe
 
 Full higher-band positivity at unrestricted gaps (and the corrected F_0 corner beyond first order) remains open. No original-solution count increment.
 
-**Subsequent extension:** [Corrected separated corner theorem](ramanujan-separated-corner-agent35.md) treats the higher F_0 bands under gap (3d−1)(2d+1), or gap five for d=2. The unrestricted-gap corner remains open.
+**Subsequent extension:** [Corrected separated corner theorem](ramanujan-separated-corner-agent35.md) treats the higher F_0 bands under gap 4d−1, or gap five for d=2. The unrestricted-gap corner remains open.
+
+## 8. Linear gap bound by selecting the last inversion (final strengthening)
+
+In Section 2 change the source selection from the first to the **last nonbottom exit** of a negative family. All geometric swap and multi-lift inverse rules are identical, and the sign still flips by one inversion. The reverse source collision is determined by the marked image exactly as before; no multiplicity factor is added by the different deterministic source selection.
+
+Every exit strictly after this source is bottom in the original family, and remains bottom in all intermediate lifted suffixes (lifts preserve order). In each unit lift the terminal carrier rank is therefore zero. Since each upward transfer increases its rank by one and each intervening exit can reduce it by at most one, K<=L/G−1, even if the carrier initially is not bottom. Formula (1) now gives path gain at least 1+L/(h_0+K+2) >= 1+G/(h_0+2).
+
+For successive lifts ell=1,...,delta, starting original heights are h_0=h+ell−1. The early endpoint scalar ratio factors as (h+1)!/(h+delta+1)! = product_(ell=1)^delta 1/(h+ell+1) = product 1/(h_0+2). Combine each early scalar factor with its corresponding path gain. If mark ell lands at endpoint height e_i in the final image, total old/new weight is at most the product over marks of (e_i+1)/(G+h_0+2) <= (e_i+1)/(G+2).
+
+The sum of e_i+1 over positive endpoints is <=2d. The combined inverse bounds total preimage weight by image weight times sum_(delta=1)^k (2d/(G+2))^delta < 1 for G>=4d−2, since k<=d is finite and the ratio is <=1/2. This replaces the earlier quadratic general gap bound by a **linear** bound; the gap-four d=2 refinement remains stronger. The proof uses the same coefficientwise inequalities and does not divide weight polynomials. The exact network diagnostic accepts a --last flag; the local last-exit replay recovered all 1,219 negative families and 1,183 distinct image/mark configurations, preserving the 16 gap-four degree-two tests. This is supplementary, not the proof.

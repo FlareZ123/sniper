@@ -6,6 +6,8 @@ from collections import Counter
 from fractions import Fraction
 from math import factorial
 from random import Random
+import sys
+LAST = '--last' in sys.argv
 
 rng = Random(3501247)
 
@@ -100,7 +102,7 @@ def bound_weight(layers,times,n,g):
 
 def sort_one(layers,times,n,gs):
     m=n+2
-    for j,t in enumerate(times):
+    for j,t in (reversed(list(enumerate(times))) if LAST else enumerate(times)):
         p=t*m; js=order(layers[p]); i=js.index(j)
         if i: break
     else: raise AssertionError('no inversion')

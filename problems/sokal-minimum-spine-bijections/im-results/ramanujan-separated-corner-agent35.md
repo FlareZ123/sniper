@@ -8,7 +8,7 @@ Retain the polynomial sandwich hypotheses g_(h+1)/(h+2)>=g_h/(h+1) and g_h/h>=g_
 
     W_t=O_t-x v_x f_(t-1),       t>=1.
 
-For every d>=1, put G_c(d)=(3d-1)(2d+1). For arbitrary increasing heights and positive times t_1<...<t_s, every corresponding minor of W is nonnegative coefficientwise through x^d, provided
+For every d>=1, put G_c(d)=4d-1 (linear strengthening in Section 6; Sections 1–3 give the earlier weaker quadratic estimate). For arbitrary increasing heights and positive times t_1<...<t_s, every corresponding minor of W is nonnegative coefficientwise through x^d, provided
 
     t_1 >= G_c(d),     t_(i+1)-t_i >= G_c(d).
 
@@ -89,3 +89,13 @@ For a rank-r original Hankel minor with both index lists beginning at zero, use 
 By symmetry take the separated original index list on the right, and remove its first zero. Its remaining times meet the initial and consecutive gap conditions. The constant left output is coefficientwise TN and has finite relevant support. Cauchy-Binet with the corrected-output theorem proves nonnegative coefficients x^(r-1),...,x^(r-1+d). The r=1 corner is trivial. All conclusions apply to polynomial sandwich weights, not just fixed numerical c.
 
 This extends the earlier separated-index theorem's scope; its gap-four uncorrected quadratic bound remains stronger away from the F_0 corner. Full coefficientwise HTP, unrestricted higher bands, and independent verification remain open.
+
+## 6. Linear gap bound by the last nonbottom exit (final strengthening)
+
+Use the last rather than the first nonbottom exit as source, as in [Section 8 of the uncorrected theorem](ramanujan-separated-higher-bands-agent35.md). If this exit occurs at positive time, apply the regular swap regardless of whether the ghost exited immediately or remains delayed. In the latter type the ghost has already entered at time one, since the positive times are separated from zero. If the last nonbottom exit occurs at time zero, use case (B) or (C) exactly as above. The marked inverse is unchanged, except that a delayed-ghost image can now have a regular source collision at positive time as well as time zero; the first reverse output collision distinguishes these automatically. The immediate-ghost image still distinguishes regular positive-time swaps from the special conceptual first-step insertion by the presence or absence of that collision. Thus ordered marks still determine at most one preimage.
+
+All exits after the selected source are bottom in every intermediate suffix, so K<=L/G−1. In case (B) ghost entrance below the carrier only increases its rank, and the same inequality holds. For a regular lift path gain is therefore >=1+G/(h_0+2). Combine with early factorial ratio per unit 1/(h_0+2), exactly as in the uncorrected strengthening. Its old/new weight multiplier is at most (e_i+1)/(G+2) for the mark at final height e_i.
+
+For the special ghost insertion, the initial carrier starts just after the first up phase. Section 4's stronger gain 1+G/(h_0+1) now applies in every degree, since the last-exit choice makes terminal rank zero. Here h_0=ell−1 at lift ell; early scalar factor 1/delta! is the product of 1/(h_0+1). Thus corresponding old/new multiplier is at most (e_i+1)/(G+1).
+
+Use worse denominator G+1 for all cases. With the same marked inverse and sum of e_i+1 <=2d, all negative preimages of an image consume at most finite geometric multiplier sum_(delta=1)^k (2d/(G+1))^delta < 1 for G>=4d−1. This proves the claimed **linear** general bound, preserving the sharper gap-five quadratic result. All hypotheses and the Hankel consequence of Section 5 are unchanged.
