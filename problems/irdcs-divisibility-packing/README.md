@@ -6,6 +6,8 @@ An incongruent restricted disjoint covering system (IRDCS) of length N partition
 
 The strongest general necessary bound is **log(N_q/q) >= 2q - (4/3+o(1)) (log q)^2/log log q** along feasible q tending to infinity, from the published de la Breteche–Ford–Vandehey global nonintersection theorem. Using Ho's sharper estimate changes 4/3 to 1. The exact finite CRT/nonintersection transfer and improved elementary tent bound N_q >= (2 exp(-2 gamma)-o(1)) q exp(q) are in the [new proof](im-results/nonintersection-exponential-bound-agent14.md). General existence and optimal growth remain unresolved; companion review and priority pending.
 
+[Asymptotically full bounded-hit packing theorem](im-results/asymptotically-full-packing-agent14.md): for fixed q,K,H with log(H/K)>q, there exist disjoint full classes of distinct q-divisible moduli covering N-o(N) points at every sufficiently large N, all hit counts in [K,H] and heft <=1+o(1). Proof by a harmonic fractional reservoir and Kahn's bounded-rank hypergraph coloring theorem. The exact uncovered set remains uncontrolled; not an exact existence result.
+
 - [Exact minimum proof and replay instructions](im-results/exact-four-minimum-agent14.md).
 - [257-point checker](sims/verify_257.py), [complete replay](sims/replay_exact.py), [palette enumerator](sims/palette_enum.cpp), [packing solver](sims/exact_pack.cpp).
 - [Earlier length-265 construction and general tent-weight theorem](im-results/shorter-four-lane-agent14.md), [earlier positive checker](sims/verify_265.py), [earlier lower replay](sims/replay_lower.py).
