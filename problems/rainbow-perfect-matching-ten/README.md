@@ -17,3 +17,7 @@ Two independent reviews are requested. The general-n question is not resolved, a
 ## Linear asymptotic lower bound
 
 [Analytic candidate theorem](im-results/linear-asymptotic-lower-bound-agent1.md): there is an absolute c>0 such that for every sufficiently large even n, minimum color degree at least (1-c)n forces a rainbow perfect matching. In particular k(n)>=floor(cn), so k(n)=Theta(n). Proof: properize by retaining edges marked at both endpoints, greedily cover exceptional vertices, randomly split the remaining dense proper graph, and invoke Montgomery–Pokrovskiy–Sudakov Corollary 8.12. This is a partial result on exact k(n), and priority confirmation is pending.
+
+## Explicit improvement: n/43
+
+[Explicit linear bound candidate](im-results/explicit-linear-bound-agent1.md) gives k(n)>=floor(n/43) for all sufficiently large even n; in fact minimum color degree >=42n/43 suffices. Adaptive greedy absorption with moving deficiency threshold doubles the allowed defect. The remaining proper graph is randomly split; a flow-certified 0.501r-regular factor provides an almost-perfect rainbow matching through Pippenger–Spencer; five reserve color pools and length-nine augmenting paths make it perfect. Uses Glock–Munhá Correia–Sudakov (2022) Lemma 3.4 and Theorem 3.1. Independent reviews and scoped priority pending.
