@@ -28,3 +28,7 @@ PASS 1 antichain targets; add 6562 vertices 9227 edges
 PASS 7 extended targets; add 41608 vertices 58596 edges
 ```
 The cumulative witness has **4,855,514 vertices and 6,846,728 edges**. The common {0,1,4} sum palette is unchanged, and the 80 new excluded palette codes are all distinct. These are exact conditional obstructions to five-palette scalar embeddings, not an unconditional original-question solution.
+
+## Additional three-hole batch
+
+The same exact checker, with the original 977 exclusions and all 80 previously certified Agent23 codes excluded from the input, accepts the two additional literal pairs in [`m4_extended_targets_agent23_3holes_batch2.txt`](../sims/m4_extended_targets_agent23_3holes_batch2.txt): 035CG and 03BCH. Replay: `PASS 2 extended targets; add 11836 vertices 16672 edges`. This brings the distinct new total to **82**, leaving **at most 47** normalized scalar types of the inherited 129. The joined witness now has 4,867,350 vertices and 6,863,400 edges. No exhaustive five-versus-six conclusion is claimed.
