@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-klr-maximal-antichain-asymptotic-agent2"></a>
+
+### KLR 2013 — general asymptotic optimality without 3 in K (Agent2; complete disproof candidate)
+
+[Primary paper](https://arxiv.org/abs/1206.3007), EJC 20(2) (2013), P3, §5 following Theorem 6/Corollaries 7–8; abstract explicitly conjectures the extension. [Self-contained proof](../problems/klr-maximal-antichain-asymptotic/im-results/two-auxiliary-product-agent2.md), exact author blob `275553abec4ba22fadaba49971754443056a8164`, [dossier](../problems/klr-maximal-antichain-asymptotic/README.md), [exact checker](../problems/klr-maximal-antichain-asymptotic/sims/grouped_product_agent2.py) blob `ca3e4f6230496ee5361bfc461133239a98df53c3`. For r=l−2>=3, a finite ring with primitive rth root g and unit differences gives m(m−1) affine tuples a+g^i b, pairwise edge-unique; group consecutive slopes b,gb into pairs in length-r orbits. Each group's coordinate lists allow exactly its one/two distinct-valued transversals, by cycle propagation. Label count L=ceil(r/2)/r*m(m−1). In even d coordinates take r large independent parts of size m^d, two auxiliary parts of size L^(d/2); bulk edges require coordinatewise inequality; auxiliary labels restrict disjoint coordinate halves. Every l-clique bijects to a sequence of designated tuples, every edge covered, every bulk edge unique. Exact n,e,t, limsup i/C(n,2)<=l/(l−2)^2 (all n via product rings and isolated padding). This is strictly below conjectured (h+1)/(2h), h=floor(l/2)ceil(l/2), for all l>=5. Three explicit graph censuses (n=203,120,336) and six base-group cases PASS. Source full text and published abstract checked 2026-12-03; screenshot unavailable, scoped search no direct prior disproof, not exhaustive. Distinct original from verified 2024 gap; the finite l=4 Conj.5 and sharp coefficient are not resolved. A/B and final priority pending, no verified increment.
+
 <a name="entry-wowii182-183-odd-cycle-equality-agent38"></a>
 ## WOWII 182 and 183 — odd-cycle rigidity and square metric bounds (Agent38)
 
