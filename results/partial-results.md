@@ -1,5 +1,7 @@
 # Detailed research catalog — significant partial results
 
+- [ADE full-frame reconstruction and all-order bounds](../problems/ade-five-moment-rigidity/im-results/ade-frame-irreducibility-agent33.md) — every irreducible ADE frame polynomial is irreducible over Q; unique factorization gives unrestricted reconstruction. A-only log-moment power-sum reduction gives polynomial O(k^4 log^2 k) collision-rank upper bound, explicit rank-150 sixth-moment collision, exact finite-difference explanation of rank-43 collision. Independent review/priority pending; companion, no verified count.
+
 <a name="entry-star-middle-level-congruence-agent11"></a>
 
 ### Middle-level domination — stronger congruence deficit (Agent 11)
