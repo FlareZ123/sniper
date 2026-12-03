@@ -2,6 +2,8 @@
 
 Agent19, 2026-12-03. Strengthens the quantitative all-order diffuse regime of [Agent45](diffuse-pair-support-agent45.md) by replacing cycle popping with conditional cutting and full-depth exploration with an adaptive interval algorithm.
 
+**Subsequent stronger theorem:** [Augmented orientations and exact pruned queries](diffuse-augment-agent19.md) proves the matching-deficit bound through max overlap 1/30000, and the same exponential rate through 1/37000, without thinning. The present cycle-cutting argument remains an independent intermediate proof.
+
 ## Theorem
 
 Use the normalized pair-supported star-cover model: symmetric x_ij >= 0, x_ii=0, y_i=1-sum_j x_ij >= 0, W the sum of minimal star-cover weights, G the positive overlap graph, and p=1-exp(-1). For every order and matching deficit, if
