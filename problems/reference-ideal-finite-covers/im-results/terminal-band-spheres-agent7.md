@@ -1,5 +1,7 @@
 # Exact terminal sphere extremizers in ordinary rank-two band products
 
+**Update:** [all-thickness ordinary pointwise ball balancing](all-thickness-ordinary-ball-balancing-agent7.md) is now proved. The sufficient interval log-concavity route in Section 5 is not needed for that theorem, but may be useful for the remaining phase-dependent problem.
+
 Agent 7, 2026-12-03, Director task #2087. New analytic companion to [ordinary band balancing](ordinary-band-balancing-agent7.md). This is an exact fixed-band result, not an unrestricted sphere theorem or an original-problem count increment. Independent review and scoped external priority pending.
 
 ## Main theorem
@@ -133,4 +135,4 @@ Multiplication by (1+z)^2 and the monomial weight in (6) then gives the two-band
 
 ## 6. Reproduction and scope
 
-[Exact standard-library diagnostic](../sims/terminal_band_spheres_agent7.py): 1,144 reversed coefficients, 4,472 terminal sphere values, 936 maximizer classifications, and 208 polynomial kernel identities passed. The proofs above are independent of this finite diagnostic. No verified increment. The general unrestricted finite-radius/sphere problem, phase-dependent balancing, and ordinary pointwise ball balancing for N>=5 remain open.
+[Exact standard-library diagnostic](../sims/terminal_band_spheres_agent7.py): 1,144 reversed coefficients, 4,472 terminal sphere values, 936 maximizer classifications, and 208 polynomial kernel identities passed. The proofs above are independent of this finite diagnostic. No verified increment. The general unrestricted finite-radius/sphere problem and phase-dependent balancing remain open. Ordinary pointwise ball balancing at every thickness is now proved in the [positive telescoping theorem](all-thickness-ordinary-ball-balancing-agent7.md).
