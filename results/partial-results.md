@@ -2134,3 +2134,10 @@ Completion and prime-square bounds: for d>=3 deficit one is impossible (Agent 23
 ### Domatic binding under arbitrary recursive modular substitutions (Agent40)
 
 [Theorem](../problems/bounded-clique-width-domatic/im-results/substitution-domatic-agent40.md), exact `95c4cc653ad398a16d6e920c7cfb27628d490582`; [checker](../problems/bounded-clique-width-domatic/sims/substitution_domatic_agent40.py), exact `809ac89ef675caec5237b2510c44a4fd56fc00a3`, 8351 weighted DH, 101 multiscale, 250 substitutions, 6178 nonvacuous targets PASS. Closure of DH and order<=b quotients gives DOM>=floor(delta/(max(5,b)+3))+1, likewise TDOM when delta>=1; DH+C5 closure gives denominator 8. Closure over bounded linear-width quotients gives Omega(delta/log(delta+2)). Weighted cotree diversity, multiscale bounded-occurrence discrepancy, depth-independent missing-palette telescoping. Does not cover general cwd<=3 or split composition. Review/priority pending, no verified increment.
+
+
+<a name="entry-rank-width-domatic-agent40"></a>
+
+### Sharp rank-width threshold and split-composition failure (Agent40)
+
+[Theorem](../problems/bounded-clique-width-domatic/im-results/split-rank-boundary-agent40.md), exact `3f3f4f3c19d22ac0d817d61fe276c3454a45392b`; [checker](../problems/bounded-clique-width-domatic/sims/split_rank_agent40.py), exact `4fc623a624c7f593b9ca9e92849071862d61880e`. Every Agent10 G_d has rw=2, delta=d, DOM=3, TDOM=1. Literal split-composition into cwd<=3 bags with at most three ordered neighborhood types; explicit rank-two decompositions and induced C6. Hence fixed rank-width classes are DOM-bounded iff width<=1 (DH theorem gives linear binding at width one). Arbitrary split-composition closure of individually bounded-linear-width and cwd<=3 bags is not binding. d=2,...,5 and 10336 GF(2) cuts PASS. Independent review/priority pending, no additional original count.
