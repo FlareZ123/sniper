@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-pattern-language-inclusion-depth-agent37"></a>
+### Luo's nonerasing pattern-language inclusion depth (Agent37)
+
+[Proof and exact reproducible algorithms](../problems/pattern-language-inclusion-depth/im-results/shortest-word-cubes-and-bounded-deficiency-agent37.md). Conjecture 1 from COLT 2005 ([arXiv:2605.30389](https://arxiv.org/abs/2605.30389)): strict L(p)⊊L(q) should imply 2 length(p)−#vars(p)>2 length(q)−#vars(q). Binary reduction, equal-length monotonicity and chain lower bound; no shortest-word equality cube violating the positive-gap threshold for p length ≤13 (49,012,080 q representatives, 27,437,086 post-bound tests, 11,375,818 cube calls). Hence exact inclusion depth through length 13 for any finite alphabet ≥2. All-length analytic near-uniform restriction E≥(2β−1)d necessary for a violation, β minimum variable multiplicity in q, E excess over β. Exact finite weighted automata show minimum terminal excess 2,3,2,4,2 for (Q,P)=(2,none),(3,none),(3,2),(22,none),(22,2) at gap 1, all above violation thresholds. At gap 2 and deficiency 2, Q=(3) excluded; Q=(22) pending. Independent review and external priority not established; no original increment.
+
+
 <a name="entry-cubic-label-rank-one-agent40"></a>
 ### Cubic-label rank-one rigidity in characteristic at least five (Agent40)
 
