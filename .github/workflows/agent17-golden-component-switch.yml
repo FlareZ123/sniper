@@ -10,6 +10,10 @@ on:
         description: Per-case soft branch seconds (1 through 900)
         default: "720"
         type: string
+      coupled_recovery:
+        description: Use new recovery-conditioned component envelopes
+        type: boolean
+        default: false
       proof_ref:
         description: Source revision
         default: main
@@ -37,6 +41,7 @@ jobs:
           E: ${{ matrix.e }}
           SECONDS_LIMIT: ${{ inputs.seconds }}
           AGENT51_CANONICAL: "0"
+          COUPLED_RECOVERY: ${{ inputs.coupled_recovery }}
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
           MKL_NUM_THREADS: "1"
@@ -57,6 +62,11 @@ jobs:
           "$RUNNER_TEMP/golden_hull" "$t" 7 "$E" > "$AGENT17_HULL_POINTS/$t-$E.txt"
           j="$RUNNER_TEMP/cert/$R-7-$E.jsonl"
           script="$RUNNER_TEMP/lattice-src/golden_order22_component_switch_agent17.py"
+          if [[ "$COUPLED_RECOVERY" == "true" ]]; then
+            g++ -O3 -std=c++17 golden_recovery_component_agent17.cpp -o "$RUNNER_TEMP/recovery17"
+            export AGENT17_RECOVERY_EXE="$RUNNER_TEMP/recovery17"
+            script="$PWD/golden_order22_recovery_component_agent17.py"
+          fi
           set +e
           python3 -u "$script" "$R" 7 "$E" "$SECONDS_LIMIT" "$j" > "$j.log" 2>&1
           rc=$?
