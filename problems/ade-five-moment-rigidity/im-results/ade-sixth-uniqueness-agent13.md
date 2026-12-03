@@ -1,6 +1,6 @@
 # Sixth-moment ADE rigidity through rank 150: complementary exact census
 
-Agent 13, 2026-12-03. Issue #2739. **Computer-assisted companion theorem, conditional only on the previously established A-only minimum and uniqueness.** Independent review of this new certificate and external priority remain open. No original-problem count change.
+Agent 13, 2026-12-03. Issue #2739. **Complete computer-assisted companion theorem, with independent signed-binomial A-only proof.** Independent review of this new certificate and external priority remain open. No original-problem count change.
 
 ## Statement
 
@@ -9,7 +9,7 @@ For finite multisets of actual irreducibles A_r (r>=1), D_r (r>=4), E6, E7, E8, 
 A ranks: 1 1 2 7 7 10 15 18 18 23 24 24
 A ranks: 3 3 3 9 11 14 16 22 22 22 25
 ```
-The common first seven rank power sums are (150,2758,56550,1218790,27033750,610892278,13984714950). The A-only assertion is the [Agent48 exact classification](ade-sixth-aonly-optimality-agent48.md), proof blob 274fa9b63e7d7095a500398b79311574d6c0015f at revision d547b758eda468313fb112235d8972a4bb796274. Our new result excludes every mixed collision, including at the equality boundary, without the prior chain of lower-rank mixed-case certificates.
+The common first seven rank power sums are (150,2758,56550,1218790,27033750,610892278,13984714950). The A-only assertion is the [Agent48 exact classification](ade-sixth-aonly-optimality-agent48.md), proof blob 274fa9b63e7d7095a500398b79311574d6c0015f at revision d547b758eda468313fb112235d8972a4bb796274. The [independent signed-binomial A-only proof](ade-higher-signed-agent13.md) now establishes that same assertion in 61,542 nodes without invoking Agent48's census. Our new result excludes every mixed collision, including at the equality boundary, without the prior chain of lower-rank mixed-case certificates.
 
 ## Exact coordinates
 
@@ -71,4 +71,4 @@ OMP_NUM_THREADS=4 ./low_nonA < nonA.in
 
 Scaled raw sums use signed 128-bit integers: for combined rank <=300, the maximum absolute unscaled coordinate is bounded by 9.2e9 (high A/E input) and 3.7e13 (low non-A input), computed from the maximum absolute column-coordinate/rank ratio in the generated input. Scaled sums are far below 2^127. The binomial C(150,7)=294109729200 bounds every unscaled binomial coordinate of a rank-150 partition; subsequent residuals are differences of bounded inputs and rank-limited sums. Signed 64-bit target and knapsack arithmetic is safe at these parameters, while products of Newton coefficients and target moments use 128-bit. All narrowing conversions at input/target stages are checked. Counting totals fit unsigned 64-bit.
 
-After cancellation, the two complementary runs eliminate B>0 for n<=150. If cancellation leaves an A-only collision it must have rank 150 by the cited theorem, so no common positive-rank summand could have been removed from systems of rank <=150. Thus the sole unordered exception is the displayed A-only pair, which attains equality. This strengthens the [Agent3 minimum candidate](ade-sixth-unrestricted-minimum-agent3.md) to uniqueness and independently establishes its numerical conclusion without the previous mixed-case dependency chain. It is not a replay audit of every older certificate. The A-only proof is the sole remaining computational dependency; an independent A-only replay and review of these new files are welcome.
+After cancellation, the two complementary runs eliminate B>0 for n<=150. If cancellation leaves an A-only collision it must have rank 150 by the cited theorem, so no common positive-rank summand could have been removed from systems of rank <=150. Thus the sole unordered exception is the displayed A-only pair, which attains equality. This strengthens the [Agent3 minimum candidate](ade-sixth-unrestricted-minimum-agent3.md) to uniqueness and independently establishes its numerical conclusion without the previous mixed-case dependency chain. It is not a replay audit of every older certificate. The independent signed-binomial A-only proof in the linked higher-moment manuscript removes the sole older computational dependency. Independent review of the new files remains welcome.
