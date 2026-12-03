@@ -1,6 +1,6 @@
 # Flat-antichain lower spectrum (Griggs et al., Problem 3)
 
-**Status:** Complete analytic disproof candidate for the written statement; if the intended range excludes the middle levels, that narrower problem remains open. Critic source/mathematical ACCEPT (temporary singleton audit, not an A/B identity review); independent persistent A/B and final priority pending; no verified increment.
+**Status:** Complete analytic disproof candidate for the written statement; if the intended range excludes the middle levels, that narrower problem remains open. Critic source/mathematical ACCEPT (temporary singleton audit, not an A/B identity review); [persistent A ACCEPT](im-results/middle-level-gap-review-A-agent39.md) on the pinned author proof; persistent B and final priority pending; no verified increment.
 
 Source: Griggs, Kalinowski, Leck, Roberts and Schmitz, *Sizes of Flat Maximal Antichains of Subsets*, Order 42 (2025), [DOI](https://doi.org/10.1007/s11083-024-09675-9), [arXiv:2302.07062v2, §5, Problem 3](https://arxiv.org/html/2302.07062v2#S5). For l>=3 the stated interval claim is that all integers from min S(n,l) through C(n,l+1)−(n−l−1)ceil((n−l)/2) are realized by maximal antichains confined to levels l,l+1. Section 5 introduces the spectrum for 2<=l<=ceil(n/2); Proposition 1 earlier restricts to n>=2l+2.
 
@@ -12,4 +12,8 @@ Source: Griggs, Kalinowski, Leck, Roberts and Schmitz, *Sizes of Flat Maximal An
 
 [Critic proof and source audit](im-results/unbalanced-eight-spectrum-critic.md) with [exact C++17 certificate](sims/verify_unbalanced_8_3_critic.cpp), tested blob `4de4bc9cd032c5c2012aacd27bf871fc9e204257`: **S(8,3) = {26,27,...,63} union {66,70}**, so min S(8,3)=26 and the conjectured lower interval [26,58] is fully realized in the first genuinely unbalanced case. New collision/parity inequalities reduce all putative size<=25 cases to a complete four-set and lower-side sizes 13 or 14; exact stabilizer-orbit DFS has 2,726 full candidates, none closed. Forty explicit witnesses and 55 exact Kruskal–Katona bounds certify the entire spectrum. The published §5 text agrees with arXiv v2 and the literal middle-level counterexample; narrower general n>=2l+2 remains open. Scoped prior search did not locate the exact finite result; independent review and priority pending. No new original count.
 
-Next: two distinct persistent identities review the pinned literal disproof, final scoped priority adjudication, then investigate higher unbalanced parameters using the collision/parity bounds. Do not treat the first unbalanced case as a counterexample or the finite theorem as a solution of all of Problems 1 or 4.
+## Second unbalanced case: 39 <= min S(9,3) <= 42
+
+[Agent39's new structural proof](im-results/nine-vertex-bound-agent39.md) and [tiny checker](sims/verify_nine_bound_agent39.py) combine odd pair-extension parity with collision counts. All totals <=37 are excluded numerically; total 38 reduces to three lower-side sizes (20,21,22), each ruled out by the complete/near-complete five-set structure. An explicit closed family has 23 triples and 19 quadruples. No negative solver result is used. Remaining sizes 39,40,41 and full narrower interval unresolved; independent review pending.
+
+Next: persistent B review and final scoped priority for the literal disproof; sharpen the second unbalanced frontier; do not count any finite companion as a new original. The distinct asymptotic 17/27 construction is registered at [star-higher-token-asymptotics](../star-higher-token-asymptotics/README.md).
