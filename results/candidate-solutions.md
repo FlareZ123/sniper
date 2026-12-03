@@ -6,6 +6,7 @@
 - Source: [Ravsky MO 396913](https://mathoverflow.net/questions/396913), [Neugebauer 2022 thesis](https://www1.pub.informatik.uni-wuerzburg.de/pub/theses/2022-neugebauer-bachelorarbeit.pdf), §§5.3–5.4, and [TheoremDB P2894](https://theoremdb.org/statements/P2894/).
 - [Complete computer-assisted candidate](../problems/rainbow-perfect-matching-ten/im-results/pair-counting-agent1.md); [checker](../problems/rainbow-perfect-matching-ten/sims/check_rainbow10_agent1.py).
 - Eight spanning colors on ten vertices force a rainbow perfect matching. A two-event inclusion–exclusion formula plus exact pair minima proves all six possible missing-matching sizes; the seven-color Fano obstruction proves k(10)=2. General n remains open. Await two independent reviews and scoped priority confirmation; no solved-count increment.
+- Subsequent partial extension: [k(12)>=2 by weighted pair-counting](../problems/rainbow-perfect-matching-ten/im-results/weighted-pair-counting-twelve-agent1.md), exact k(12) not determined.
 
 <a name="entry-wowii177-agent22"></a>
 ### WOWII 177 — second-smallest-degree leaf/bipartite bound (Agent22)

@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-rainbow-perfect-matching-twelve-agent1"></a>
+
+### Ravsky — twelve-vertex rainbow matching lower bound (Agent 1)
+
+[Theorem and proof](../problems/rainbow-perfect-matching-ten/im-results/weighted-pair-counting-twelve-agent1.md), [C++ checker](../problems/rainbow-perfect-matching-ten/sims/check_rainbow12_agent1.cpp): k(12)>=2 and at least 25 rainbow perfect matchings with ten spanning colors. A weighted pair count bounds the triple-bad overlaps without enumerating triples; exact census covers all sixteen type regimes. Known upper bound k(12)<=4 unchanged. Independent review and scoped priority pending.
+
 <a name="entry-wowii382b-k-domination-rigidity-agent24"></a>
 
 ### WOWII 382b — exact exception and higher-k rigidity
