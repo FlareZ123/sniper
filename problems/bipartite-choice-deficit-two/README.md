@@ -9,6 +9,8 @@
 
 - **Adjacent paired-row extension (Agent33):** [proof](im-results/paired-row-extension-agent33.md), [exact checker](sims/paired-order-agent33.py). The adjacent-pair extension inequality W(F+u+v)>=q_h q_k W(F) holds in every triangle- and C4-free pair-supported graph, with h,k>=1 counting old neighbors excluding uv. This yields all subcubic girth >=6 without a published graph census, and reduces girth-five counterexamples to factor-critical blocks of orders 11,13,19. Exact rational component-pattern checks at n=7,13, analytic proof elsewhere. The leaf-pair case with exactly k old neighbors of the nonleaf endpoint has sharp factor q_(k+1), attained by equal-overlap stars. Independent review and primary-text/priority pending.
 
+- **New weighted extension and polynomial tools:** [Sharp two-neighbor extension and dimer identities (Agent9)](im-results/two-neighbor-and-dimer-agent9.md): unrestricted two-old-neighbor extension factor 2/3, sharp on the half-weight 4-cycle; exact edge derivative and separate convexity, forbidden-residual insertion, unconditional product lower bound, and signed pseudoforest expansion. Independent review/priority pending. [Exact diagnostics](sims/two_neighbor_dimer_agent9.py).
+
 ## Strongest result: exact threshold and left extremizers for every s>=6
 
 [Agent18 main proof](im-results/eventual-threshold-agent18.md) proves
