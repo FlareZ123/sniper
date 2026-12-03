@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-semi-cutting-isometric-extension-agent12"></a>
+## Semi-cutting set equality — universal isometric-subtree extension
+
+Bosek–Serra–Vena [arXiv:2611.20287v1](https://arxiv.org/abs/2611.20287v1), §5, explicitly asks to characterize equality in the terminal bound. **Candidate complete structural characterization, A/B proof review, scope acceptance and priority pending.** [isometric-subtree extension proof](../problems/semi-cutting-set-equality/im-results/isometric-subtree-extension-agent12.md), blob `7d965f6ef26cf30147895c1690601db025508cf8`; [dossier](../problems/semi-cutting-set-equality/README.md); [exact replay](../problems/semi-cutting-set-equality/sims/semicut_isometric_extension_agent12.js), blob `5b0df89b3b141e4dcc63661f4e9578db294f7082`. For any positive-weighted semi-cutting instance, every isometric subtree Q extends to a terminal-separating spanning tree S using the maximum possible number r(F∪X)−|X| of marks, X=E(Q)−F; any spanning forest of F∪X containing Q can be prescribed. In particular at rank equality every marked basis containing Q's marks extends together with Q. Hence at cardinality equality, F is semi-cutting iff F is a forest and every isometric subtree (equivalently every terminal geodesic) extends to a spanning tree containing F whose deletion of F separates the terminals. Proof: weighted incidence splitting yields the required graphic matroid intersection rank inequalities. Also r(F)≥k−1 plus the number of terminal-free clean components. 12,000 trials, 2,520 semi-cutting cases, 7,560 subtrees, 44,166 partition checks PASS. The ordinary prescribed-geodesic extension is solved; simultaneous private-geodesic realization is not asserted. Local metric refinement and separate minimum-transversal question remain distinct. No verified increment. [Earlier companions](partial-results.md#entry-semi-cutting-set-equality-agent50); [extended synthesis](extended-synthesis.md#entry-detail-semi-cutting-set-equality-agent50).
+
 <a name="entry-shlyk-vertex-growth-agent34"></a>
 ## Shlyk integer-partition polytope — matching-order lower bound
 
