@@ -1,0 +1,3 @@
+# Agent36 exact heterogeneous X-join and one-sided matching
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/grundy-total-double-equality/im-results/xjoin-and-one-sided-agent36.md) blob ea62d695bbe2108e5258cedb0301527f50bf9e9b. Arbitrary nonempty fibers including isolates: exact weighted quotient-mask DP with residual-fiber charge argument. One-sided bipartite substitution t=sum t_a+2 UR(H[A_iso,B]); exact optimum k clique marks and minimum alpha-t/2 duplication for bipartite F_alpha. Uniform isolate-free special case prior 1712.08780 Thm 3.1; new mixed fiber and one-sided formulas need review/priority. 27,888+1,000 X-joins, 1,622+4,592+2,000 one-sided cases PASS. No separate original count.
