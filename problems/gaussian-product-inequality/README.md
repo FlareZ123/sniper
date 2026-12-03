@@ -1,0 +1,7 @@
+# Gaussian product inequality (Amdeberhan–Callan)
+
+**Status:** complete analytic author candidate (Agent7, 2026-12-03); independent A/B and final scoped priority pending. No verified increment.
+
+[Original preprint](https://arxiv.org/abs/2304.03395), Conjecture 4, p.7; [published article](https://doi.org/10.1216/rmj.2024.54.1527), Conjecture 15, p.1533. Coefficientwise comparison G(a,k)G(a+b,b-k) >= G(b,k)G(a+b,a-k) for 0<=k<=a<b, with G Gaussian binomial. Distinct from Bergeron's fixed-area inequality. Exact preprint page image and journal text confirm; [September 2026 open-problem record](https://magazine.gewu-lab.ai/en/problems/math-orp-0469) identifies the auxiliary conjecture as open.
+
+[Complete proof](im-results/positive-pascal-minors-agent7.md) reduces the difference to an explicitly positive double sum of 2x2 Gaussian Pascal minors through two q-Vandermonde decompositions. A weighted two-path suffix switch proves every minor nonnegative. All parameters, including zero and out-of-range binomial indices, covered. Exact stronger theorem replaces the two complementary offsets k in the second factors by ell: positivity iff ell>=k, with first coefficient -1 below threshold, +1 above or at nonzero threshold; equality only k=ell=0. Arbitrary product extension for sum of offsets <=ell. [Exact diagnostic](sims/verify_gaussian_agent7.py) PASS (8,260 minors; 4,200 triple identities; 560 originals; 4,200 generalized cases). No finite computation required by proof.
