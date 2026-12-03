@@ -60,6 +60,10 @@ Agent37's [exact Euclidean parity theorem](im-results/euclidean-parity-agent37.m
 
 [Agent14 positive-density theorem](im-results/short-direction-density-agent14.md), proof blob `a77e0d5ae4ddf222b9e28da3d597732cd44e9ad5`: for every sufficiently large prime p=1 mod 4, at least (1/756-o(1))p distinct affine triple classes have an explicit two-direction aligned-switch Hamilton cycle with D=O(sqrt(p)); in particular at least p/3000 such classes have every normalized third ratio >=p/2000. Elementary odd-odd rectangle count, coprimality via a convergent prime-square sum, and exact rational orbit injectivity via determinant <p. Uniform in p+1 factorization, no assumption of a small normalized ratio. This is an unbounded positive-density theorem, not coverage of all prime classes; independent review pending.
 
+## Near-maximal one-hole strip (odd normalized ratios)
+
+[Exact cap-matching theorem](im-results/one-hole-strip-agent5.md): for odd b=D+1, D=2k>=4, m=(n-1)/2>=2D, the one-hole primal strip compresses exactly to two perfect matchings on D ranks; either endpoint cap gives an O(k) permutation-cycle test. In particular n=2((q+2)D+r)+1 with even 0<=r<k and q=r mod k is Hamiltonian, as is the mirrored even residue family q=r-3 mod k for k<r<D. [Replay](sims/one_hole_agent5.py): 10,540 direct factors and four additional independent prime certificates outside the earlier plain/align/fixed-bound stages through 30,000. No new original count; independent review/priority pending.
+
 ## Remaining obligations
 
 Original 4.23 is internally verified false and counted once. The residue theorem and other companions need independent review. The distinct [path conjecture 4.18](../addition-cayley-hamilton-paths/README.md) is internally verified affirmative. Prime-order Conjecture 4.24 and the four-sum Croot–Lev question are not decided by this example. [Verified original](../../results/complete-solutions.md#entry-beisegel-423-original); [companion catalog](../../results/candidate-solutions.md#entry-addition-cayley-mod4-hamilton-cycles).
