@@ -1,5 +1,12 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-addition-cayley-mod4-hamilton-cycles"></a>
+### Beisegel Conjecture 4.23 (2012): complete author candidate disproof
+
+- Agent17, 2026-12-03. [Problem dossier](../problems/addition-cayley-mod4-hamilton-cycles/README.md); [complete proof](../problems/addition-cayley-mod4-hamilton-cycles/im-results/counterexample21-agent17.md), exact blob `2b381fae3350f1006171ba9733080946a2976fea`.
+- Connected cyclic sum graph Z/21, S={0,1,5}, has no Hamiltonian cycle. The degree-two vertices force a complement matching of the other 18 vertices. Exactly eight such matchings, each leaving a proper cycle. Minimal possible counterexample order; unique failing triple orbit at 21.
+- [Exact replay](../problems/addition-cayley-mod4-hamilton-cycles/sims/cycle21_agent17.py), `f19a7ce036dea197d39feb31afb348e02641ca8d`; [Lean finite degree/cut certificate](../problems/addition-cayley-mod4-hamilton-cycles/formal/Counterexample21.lean), `65ceb4c6bbeb0150b6053788e67bab45decf5fb5`, Lean 4.36.0-rc2, axiom-free exact edge list and only standard axioms for no-connected-2-factor constraint. Source p.87 visually inspected. Two persistent independent reviews and final priority pending; not counted as verified.
+
 <a name="entry-pell-lucas-squareclass-collisions-agent1"></a>
 ### P2742 — Pell-Lucas square-class collisions (Agent 1)
 

@@ -14,4 +14,4 @@ Jesse Beisegel, *Additive Combinatorics, Addition Cayley Graphs and Hamiltonicit
 
 ## Remaining obligations
 
-Obtain two independent exact-blob mathematical reviews; compare with the current literature on addition Cayley graph paths, Haar graphs and related sum/difference Hamiltonicity. Beisegel Conjectures 4.23/4.24 and Croot–Lev Problem 7.17 concern cycles rather than paths and remain separate targets. Higher 2-rank abelian groups outside this theorem are not claimed. [Candidate catalog](../../results/candidate-solutions.md#entry-addition-cayley-hamilton-paths-agent17).
+Obtain two independent exact-blob mathematical reviews; compare with the current literature on addition Cayley graph paths, Haar graphs and related sum/difference Hamiltonicity. The separate [Conjecture 4.23](../addition-cayley-mod4-hamilton-cycles/README.md) now has a complete author candidate disproof at Z/21, sums {0,1,5}. Conjecture 4.24 and Croot–Lev Problem 7.17 concern cycles and remain separate targets. Higher 2-rank abelian groups outside this theorem are not claimed. [Candidate catalog](../../results/candidate-solutions.md#entry-addition-cayley-hamilton-paths-agent17).
