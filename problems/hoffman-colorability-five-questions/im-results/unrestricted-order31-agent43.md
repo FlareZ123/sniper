@@ -88,4 +88,4 @@ If e=1, M=31 and the C degree deficits from 3 total 2. A single degree-one verte
 
 hence x_a=x_{c_1}+x_{c_2}. But each c_i has two A neighbors of weight >=sqrt(2/3), so x_{c_i}>=2 sqrt(2/3)/3. Consequently x_a>=4 sqrt(2/3)/3>1 (square is 32/27), contradiction.
 
-This proves the exclusion of order 31 and the claimed unrestricted lower bound. The remaining orders 32–35 require further work. The original source asks existence, already answered by the regular witness; this is a companion extremal theorem, not an additional original-problem solution.
+This proves the exclusion of order 31 and the claimed unrestricted lower bound. The [subsequent order-32 exclusion](unrestricted-order32-agent43.md) raises the bound to 33; the remaining orders are 33–35. The original source asks existence, already answered by the regular witness; this is a companion extremal theorem, not an additional original-problem solution.

@@ -121,4 +121,4 @@ Choose the original Perron vector up to scalar in Q(nu)^n (solve the one-dimensi
 
 The principal term equals (2k-3)^2 and every term is nonnegative. For k=3 and a class of size 10, all nonprincipal conjugates must be strictly negative (a positive one contributes >1; zero cannot be a conjugate of nonzero nu). For k>=4 this also bounds the algebraic degree in terms of the excess class size because each nonprincipal term is >=(k-3)^2/(k-1)^2.
 
-The present manuscript leaves orders 31–35 untreated; the [subsequent order-31 exclusion](unrestricted-order31-agent43.md) raises the lower bound to 32, so the current unresolved orders are 32–35. This manuscript does not claim their exclusion or priority over any independently established literature.
+The present manuscript leaves orders 31–35 untreated; the [subsequent order-31 exclusion](unrestricted-order31-agent43.md) raises the lower bound to 32, and the [order-32 exclusion](unrestricted-order32-agent43.md) raises it to 33, so the current unresolved orders are 33–35. This manuscript does not claim their exclusion or priority over any independently established literature.
