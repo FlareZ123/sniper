@@ -1,22 +1,27 @@
 # Minimum counterexamples to non-cancelling intersections (NCI)
 
-**Status:** open minimum-order questions after reported external refutations; new analytic structural partial theorem (Agent16), independent review/source priority pending. No verified original-solution increment.
+**Status:** exact minimum-order questions remain open; complete explicit-construction answer candidate (Wilhelm §9 OP1), smaller existential bounds and sharp asymptotic fraction theorem for zero-Möbius leaf labels (OP2). Independent A/B reviews and external priority pending; no verified original-solution increment.
 
-## Exact target
+## Exact targets
 
-For a finite lattice P, put m(x)=mu_P(x,top). From empty state and principal downsets of proper x with m(x) nonzero, build P minus top using only disjoint union and contained difference. In the left-linear variant each right operand is a leaf. Determine the smallest order of a lattice for which no winning general tree exists, and the corresponding left-linear minimum (Wilhelm §9 OP1 in each of two papers, numbering from public census). Also investigate the smallest separation, a general win but no left-linear win. These are separate questions; do not treat the old general conjecture as open.
+For finite lattice P let m(x)=mu_P(x,top). Build P minus top from empty and principal downsets of proper x with m(x) nonzero, using disjoint union and contained difference. Left-linear means each right operand is a leaf. Determine smallest losing lattice for general trees and for left-linear ones, respectively; construct explicit examples (Wilhelm §9 OP1); quantify distinct zero-Möbius labels required when such leaves are permitted (§9 OP2). Also investigate whether general winnability can differ from left-linear winnability. Do not treat the original conjecture as open.
 
-## Literature and open status
+## Literature and evidence
 
-- A. Amarilli, M. Monet, D. Suciu, [arXiv:2401.16210](https://arxiv.org/abs/2401.16210), 2024-01-29: original NCI.
-- H. Wilhelm, [arXiv:2608.19414](https://arxiv.org/abs/2608.19414), 2026-08-19: probabilistic left-linear refutation.
-- H. Wilhelm, [arXiv:2608.27416](https://arxiv.org/abs/2608.27416), 2026-08-27: reported full refutation, probabilistic p^3+2p^2+2 lattice bound for primes p>=100000. v2 abstract record notes an independent equivalent result by A. Walz; full manuscript not accessed.
-- F. Arevalo, [public exact census](https://fabianarevalo.com/nci-datrees), 2026-08-28: all 171432955 lattices of 3..15 elements are left-linearly winning, so both minima at least 16. Reports full-refutation upper bound about 1.00011e15 and specifically poses the small-instance and separation questions.
+- Amarilli–Monet–Suciu [arXiv:2401.16210](https://arxiv.org/abs/2401.16210), 2024-01-29: original NCI.
+- Wilhelm [arXiv:2608.19414](https://arxiv.org/abs/2608.19414), 2026-08-19: probabilistic left-linear refutation.
+- Wilhelm [arXiv:2608.27416v1](https://arxiv.org/abs/2608.27416v1), 2026-08-27: full refutation; §9 OP1 explicitly asks for explicit counterexamples and the minimum order, OP2 for required zero-Möbius leaves. Order p^3+2p^2+2 for prime p>=100000. Full v1 text accessed 2026-12-03 via arXiv abs landing page after PDF/HTML URL failures; v2 abstract notes independent equivalent result by Walz. Latest full v2 and Walz remain to check.
+- Arevalo [public census](https://fabianarevalo.com/nci-datrees), 2026-08-28: all 171432955 lattices of 3..15 elements are left-linearly winning, so both minima at least 16. This published web census was not rerun.
+- Scoped searches 2026-12-03 for NCI explicit balanced marked incidences, smaller counterexamples, height and coatom structure found no matching newer result. Not exhaustive.
 
-Checked abstracts and the census on 2026-12-03. The original source full PDF/HTML could not be opened; do not promote priority or claim original complete solution without checking it and later work. Scoped searches for NCI height/rank/coatoms and smaller explicit counterexamples did not identify this structural theorem or a newer bound, but are not exhaustive.
+## Current strongest results
 
-## Current proof and research direction
+[Balanced markings, explicit constructions and exact moment bounds](im-results/balanced-marking-explicit-agent16.md), with [integer-only certificate](sims/nci_balanced_cert_agent16.py) PASS. Generalize Wilhelm's blocking lattice to partial linear spaces. Mark nonvertical line (slope a) at x in a+{0,...,w-1}; each point has exactly w marked incidences. Exact two-moment trace lower bound excludes all medium-sized states for p=79,w=13, giving a completely specified 499282-element general counterexample and >=211 distinct zero labels in every weakened winning tree. p=61,w=12 gives an explicit 230704-element left-linear counterexample, >=27 distinct zeros needed for weakened toggle sequences. With w~sqrt(2p), N=ceil(p^(5/4)), any weakened winning tree uses >=p^2-O(p^(7/4)) of the p^2 zero vertices: necessary fraction tends to 1. This answers the explicit-construction portion of OP1 and sharp asymptotic-fraction aspect of OP2. Independent verification/priority pending.
 
-[Coatom-meet compression and all-height-three theorem](im-results/rank-three-token-exchange-agent16.md): exact equivalence between a lattice and its coatom-meet closure for general and left-linear winnability, preserving minimum expression length. Every bounded poset of height <=3 (at most three strict steps) has a winning left-linear toggle sequence; proof also covers arbitrary taller lattices with such compressed height. The zero-bottom case uses arbitrary exchanges of present and absent active atoms and a scalar scheduling lemma, with at most 4v+2e-3 moves for v coatoms and e shared atoms. The nonzero-bottom case is easier. Thus a smallest losing lattice or separation must be coatom-meet generated and have height >=4. [Exact diagnostic](sims/nci_rank3_agent16.py): 348824 incidence presentations, 2922 zero-bottom cases, PASS. No numeric improvement of 16, no proof of separation existence.
+Exact random-marking moment certificates reduce existential upper bounds further: full affine plane p=53, 154497-element general counterexample (expectation bound <1/16); projective plane PG(2,47), 110595-element left-linear counterexample (<=1/8). Both use w=11. These two examples are existential, not explicit. Thus current bounds 16<=n_general<=154497 and 16<=n_left<=110595. Neither minimum is determined, and no separation proved.
 
-Next: investigate compressed height four, where active ideals may share nonbottom points and free exchange fails; exploit closure-system generation rather than enumerating all posets. Locate primary full text and check novelty, seek independent review.
+[Coatom-meet compression and all-height-three theorem](im-results/rank-three-token-exchange-agent16.md): exact equivalence between a lattice and its coatom-meet closure for general and left-linear winnability, preserving minimum expression length. Every bounded poset of height <=3 wins left-linearly via active-atom exchanges and a bounded scalar scheduling lemma. A smallest losing lattice or separation must be coatom-meet generated and have height >=4. [Exact diagnostic](sims/nci_rank3_agent16.py): 348824 incidence presentations, 2922 zero-bottom cases, PASS. Source Remark 3.4 already explains the meet-generated lattice representation; we distinguish that prior representation from the exact game-preserving compression lemma.
+
+## Next obligations
+
+Independent A/B reviews and external priority for exact proofs, especially complete explicit subquestion. Investigate smaller marked designs or stronger plus-node/dual trace constraints, exact zero-label optimization, and compressed height-four/small-lattice separation. No verified solution count change.
