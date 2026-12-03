@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-matching-joined-clique-reconstruction-agent27"></a>
+### McMullen–Radziszowski — exact matching-joined clique reconstruction numbers
+
+**Complete candidate; A/B and final priority pending.** JCMCC 62 (2007), §2.2.4 and §5. For c>=3, 2<=b<=c-1 and d=c-b, rn=min(b+2,d+3) for d>=2, rn=min(b+2,max(b,4)+1) for d=1; arn=c+2. Exact ambiguous multiplicity boxes (2d+2,0), (0,2b+2), (b,d+1). [Proof](../problems/matching-joined-clique-reconstruction/im-results/exact-reconstruction-agent27.md), [dossier](../problems/matching-joined-clique-reconstruction/README.md), [checker](../problems/matching-joined-clique-reconstruction/sims/check_matching_join.js). Arbitrary rivals with >=3 common cards become bipartite after complementing; >=4 forces a missing matching (c>=4). c=3 exhaustive 64 labeled extensions. Agrees with all 2009 Table 5 entries. Scoped priority provisional; no verified increment.
+
 <a id="entry-vector-matching-arbitrary-norm-order-agent12"></a>
 
 ### Arbitrary-target vector-matching discrepancy in other norms
