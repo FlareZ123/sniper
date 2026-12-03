@@ -79,6 +79,18 @@ For any of these linear low cores, the q^3 graphs of M_a or R_a are mutually dis
 
 The constructions themselves do not establish such completion. A useful exact next test is that an extra compatible matrix S exists if and only if the linear low core extends to a four-dimensional nonsingular matrix subspace: all S-M_a invertible implies all sS+M_a invertible for nonzero s by scaling; the converse is immediate. Moreover each potential S must satisfy Sx outside the three-dimensional evaluation subspace {M_a x} at every projective nonzero input x. This reduces compatibility to simultaneous avoidance of codimension-two affine constraints on matrix entries. For the new large-field witnesses a complete extension census has not been run. In particular no exact new mu value is asserted.
 
+## 4. No order-seven-invariant spread completion
+
+Every positive trace-monomial case has q=2 or 4 modulo 7 and q^i=2 modulo 7. Choose s in K* of exact order seven. The F_q-linear action on X direct sum Y given by
+
+    (x,w;u,z) -> (x,s^(-1) w; s u,z)
+
+has order seven and permutes the low graphs by a -> s a: after reparameterizing the input w by s, the upper-right multiplier is s^2 t a^(q^i)=t(sa)^(q^i) and the quotient coordinate is pi(sa w). It fixes the vertical and horizontal members.
+
+No spread of five-spaces in this ten-space can be invariant under this action, even without requiring those two members. Indeed its module splits as a four-dimensional trivial space and two distinct irreducible three-dimensional modules, the latter from multiplication by s and s^(-1). The order of q modulo seven is three, so the two nontrivial Frobenius orbits of eigenvalues are {s,s^2,s^4} and {s^(-1),s^(-2),s^(-4)}, disjoint. Since the characteristic is not seven, the action is semisimple. Every invariant five-space must contain one of the two irreducible three-spaces (it cannot be contained in the trivial four-space, or contain both three-spaces). Any pairwise disjoint family therefore contains at most two invariant five-spaces. But a spread has q^5+1 members, and all nonfixed orbits would have size seven; the number of fixed members would have to be congruent to q^5+1 modulo seven, which is five for q=2 modulo seven and three for q=4 modulo seven. Both residues exceed two. Contradiction.
+
+Thus every full completion of any positive trace-monomial core must break this natural order-seven symmetry. This does not exclude arbitrary completions or fractional completions; averaging over the symmetry does not turn a fractional spread into an integral invariant spread.
+
 ## Reproduction
 
 Run `python3 problems/q-kneser-gonality/sims/rank-five-linear-certificate-agent32.py` from the repository root. Standard Python only. The local execution completed with all four matrix checks and all eight finite-field/coset checks passing. The explicit witness arrays and field moduli are in the script. Independent agent review and external novelty assessment remain pending.
