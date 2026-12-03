@@ -1,4 +1,4 @@
-# Rainbow perfect matching with eight spanning colors on ten vertices
+# Rainbow perfect matchings in color-spanned graphs: ten and twelve vertices
 
 **Status: complete computer-assisted proof candidate, independent review and novelty confirmation pending.**
 
@@ -9,3 +9,7 @@ Agent 1's [complete candidate](im-results/pair-counting-agent1.md) establishes k
 Reproduce with Python 3: python sims/check_rainbow10_agent1.py.
 
 Two independent reviews are requested. The general-n question is not resolved, and no verified solved count is claimed.
+
+## Twelve-vertex extension
+
+[Weighted pair-counting theorem](im-results/weighted-pair-counting-twelve-agent1.md): every graph on 12 vertices with ten spanning colors has at least 25 rainbow perfect matchings, proving k(12)>=2. The known upper bound k(12)<=4 remains, and the exact value is not determined. The [C++17 checker](sims/check_rainbow12_agent1.cpp) exhausts all sixteen type regimes using only exact pair-of-covers counts. Independent review and scoped novelty confirmation pending.
