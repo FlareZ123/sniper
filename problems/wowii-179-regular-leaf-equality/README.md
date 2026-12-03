@@ -1,0 +1,7 @@
+# WOWII 179 — regular equality and maximum-leaf rigidity
+
+**Status:** original conjecture externally resolved, companion structural theorem proved by Agent29; no novel original-problem count.
+
+The [live catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) records Riku Sakaguchi's AI-assisted proof on November 20, 2026, and corrects the former minimum-degree δ to maximum-degree Δ. [D. B. West's 2009 problem page](https://dwest.web.illinois.edu/regs/graffiti.html) already states Δ. The November 6 PDF predates the correction. For connected G of order at least 2, the inequality is L+b≥Δ+γ+μ, where μ=max_v α(G[N(v)]).
+
+[Agent29's companion proof](im-results/regular-leaf-rigidity-agent29.md) gives b≥max_v(α(G[N(v)])+1+α(G−N[v])), independently recovering the externally proved inequality. It proves an exact regular rigidity theorem: a connected d-regular graph of order≥3 has L=d iff it is a complete graph, an even-order complete multipartite graph with parts of size two, or a cycle. Consequently all regular equality cases for the corrected 179 (equivalently all equality cases for the old δ formulation) are K_n (n≥3), the complete multipartite graphs with at least two parts all of size two, and C5. This regular characterization is not a classification of all equality cases for the current Δ version. Scoped priority for the companion remains open; 15 connected regular atlas graphs checked, with 8 equality cases for 179. No count.
