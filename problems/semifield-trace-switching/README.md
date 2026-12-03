@@ -26,6 +26,8 @@ X.-D. Hou, F. Ozbudak and Y. Zhou, *Switchings of semifield multiplications*, De
 
 - [Quartic boundary rigidity](im-results/quartic-boundary-rigidity-agent40.md): Quartic companion: odd q, n=4 nonvanishing support J is empty, {2}, or full {1,2,3}. Full support forces a root of R_m and a norm equation, excluding every q=3^h; absolute irreducibility of the norm-trace quartic and Cafure–Matera Theorem 5.4 exclude every odd q>512. Exact polynomial sieve excludes 22/108 odd prime powers <=512; 86 residual field sizes not decided. Twelve symbolic Lean carry-row lemmas PASS. Also hyperplane-sharing rigidity for arbitrary spreads in n>=5 (depends on main theorem). Independent companion review/priority pending.
 
+- [Normalized exact census](im-results/quartic-small-field-census-agent40.md): Normalized exact census: 820,960 representatives across all 12 root-sieve survivors q<=49, all trace images full. Complete quartic classification for every q<=49 as well as q>512 and q=3^h; 74 odd prime powers between 50 and 512 remain after sieve. Companion review pending.
+
 ## Next mathematical obligation
 
 Independent A has accepted the exact manuscript and verified source statement fidelity. Obtain independent B, final journal/priority assessment, and separate review of the quantitative subfield, joint-image and uniform Fourier companions before promotion or any verified-count increment. Study small extension degrees and stronger nonlinear-label results as distinct companions, not additional answers to Q3.7.
