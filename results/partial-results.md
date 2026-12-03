@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-weighted-k-union-closed-agent3"></a>
+### Weighted k-union-closure — cylinder-boundary theorem (Agent3; partial)
+
+[Proof](../problems/weighted-k-union-closed/im-results/cylinder-boundary-agent3.md), [dossier](../problems/weighted-k-union-closed/README.md). Phan MO 511338: for d=n-k, X=min x_i, weighted Frankl inequality holds if X>=1, sum_i 1/(1+x_i)<=d+1 and (1+1/X)^(n-2)<=X. Missing small complementary sets force cylinders with one forbidden coordinate; weighted boundary cancellation and minimal missing antichains prove the result. For source X=2^(k-1)-1, n up to asymptotically X log X (prior n<=X+1); complete k=3 n<=8 and weighted k=2 n<=5. Sharp uniform threshold n/(d+1)-1 for every fixed d and sufficiently large n (d=1 all n>=15), with matching layer-deletion lower family. All requested k=n-1,n-2 cases at proposed weights, general original open. Independent review and priority pending; no verified increment.
+
 <a name="entry-awan-connected-partition-truncation-agent5"></a>
 ### Awan — exact small-order truncation thresholds and double-spider family (Agent5; partial)
 
