@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii182-183-odd-cycle-equality-agent38"></a>
+## WOWII 182 and 183 — odd-cycle rigidity and square metric bounds (Agent38)
+
+[Primary catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), 2005-08-08 entries, still open on 2026-11-30 update. [Complete all-order shared proof](../problems/wowii-182-square-periphery-leaf-bound/im-results/odd-cycle-equality-agent38.md), [182 dossier](../problems/wowii-182-square-periphery-leaf-bound/README.md), [183 dossier](../problems/wowii-183-square-radius-leaf-bound/README.md), [checker](../problems/wowii-182-square-periphery-leaf-bound/sims/check182183.py). Stronger equality theorem for the classical DeLaViña–Waller bound: at diameter≥3, L_s+b=n+1 iff nonuniform clique blowup of odd cycle length≥7. Self-contained greedy pruning forces a dominating odd hole of order b+1, each outside vertex supported on two cycle junctions. Crossing closure forces all chords or no chords; all chords imply diam≤2, no chords imply blowup (including clone substitution). Both original RHS≤n+2 by geodesics; equality graphs have identical eccentricities and two vertices per distant shell, giving RHS≤n+1. 995 atlas, 300 blowups, 600 edge mutations, 300 chorded-cycle line graphs PASS. Credits 2008 classical theorem and Aug 2026 external 183 extremal reduction/partial tiers. Two distinct original positive author candidates; independent A/B and final priority pending, no count. Diameter-two equality classification not claimed.
+
 <a name="entry-flat-antichain-high-spectrum-agent11"></a>
 
 ### Upper flat-antichain spectrum: Griggs et al. Problem 2 (Agent11)
