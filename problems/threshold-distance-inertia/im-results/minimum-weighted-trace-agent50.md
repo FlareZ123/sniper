@@ -66,3 +66,17 @@ and every minimizing word is coordinate-minimal PD. For PSD singular odd n the l
 ## 3. Scope and next directions
 
 The lower extrema here are analytic for unbounded lengths and arbitrary specified weight sequences in section 1. The separate maximum fixed-sequence trace formula remains conjectural beyond the cases already proved. The half-integer family proves exact PD minima at all lengths, and PSD minima at all even proper-pivot counts; the odd proper-pivot-count singular problem for the other weights remains open. Novelty/independent review pending; no new original-problem count.
+
+## 4. Explicit universal lower-bound computation
+
+The rounded bound m(w) itself has a closed form: if s=floor(sqrt(w)), then m(w)=2s for w<s(s+1), and 2s+1 otherwise. Indeed the real function k+w/k decreases up to sqrt(w) and increases thereafter, so its integer minimum is at s or s+1; compare their values and take the floor.
+
+For neighboring unequal edge products a,b, the same pair argument gives a useful exact lower envelope. Let f_i(x)=x+w_i/x. If u=x_i,v=a/x_(i-1), then u+v=d_i is a positive integer and
+
+    f_(i-1)(x_(i-1))+f_i(x_i)
+       >= d_i + (sqrt(a)+sqrt(b))^2/d_i
+       >= nu(a,b),
+
+where nu is the minimum over positive integer d, computed at one of floor(sqrt(a)+sqrt(b)) and its successor by unimodality. Thus any partition into adjacent pairs and single pivots gives an unrounded sum lower bound (singles use 2sqrt(w)), optimized by a linear-size matching DP on the pivot positions. Its ceiling gives a singular trace bound, and its floor plus one a PD bound.
+
+There is also a compatible rounded version, allowing the stronger single-site m(w) values. In an adjacent pair A_(i-1)+A_i = d_i+ceil(x_(i-1))+floor(b/x_i) >= floor(nu(a,b)), since ceil(u)+floor(v)>=floor(u+v); the same reasoning with exchanged roundings works for B. Hence choose each pair's integer value max(floor(nu(a,b)),m(a)+m(b)) and each single's m(w); maximize the sum over disjoint adjacent pairs by the usual two-term recurrence. The resulting integer lower bound is valid for PSD singular paths, and adding one is valid for PD paths by the first rounded trace identity. This is an analytic universal certificate even outside the exactly solved weight families.
