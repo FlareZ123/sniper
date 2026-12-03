@@ -15,18 +15,23 @@ async function runTests(problemDossier) {
     "problems/demo/README.md":`[p](proof.md) at pinned blob ${actual}\n[p](bad%ZZ.md) blob ${actual}`
   };
   const entry=(path,type,sha)=>({path,type,sha,size:type==="blob"?12:undefined});
+  const evidenceTree=sha("f");
   const trees={
     [rev]:[entry("problems","tree",group)],
     [group]:[entry("demo","tree",sub)],
-    [sub+"?recursive=1"]:[entry("README.md","blob",other),entry("proof.md","blob",actual),entry("a b.md","blob",actual),entry("evidence","tree",other),entry("unlinked.md","blob",other)]
+    [sub+"?recursive=1"]:[entry("README.md","blob",other),entry("proof.md","blob",actual),entry("a b.md","blob",actual),entry("evidence","tree",evidenceTree),entry("unlinked.md","blob",other)]
   };
-  let reads=0;
+  trees[sub]=trees[sub+"?recursive=1"].slice();
+  trees[evidenceTree]=[];
+  let reads=0, recursiveTruncated=false, directTruncated=false, wrongDirectSha=false;
   const mock={
     async mcp__GitHub__fetch({url}) {
       reads++;
       if(url.endsWith("/git/refs/heads/main")) return {result:{content:JSON.stringify({object:{sha:rev}})}};
       const key=url.split("/git/trees/")[1];assert(key in trees,"unexpected tree read "+key);
-      return {result:{content:JSON.stringify({truncated:false,tree:trees[key]})}};
+      const recursive=key.endsWith("?recursive=1"), id=key.split("?")[0];
+      const truncated=(recursive&&recursiveTruncated)||(!recursive&&key===evidenceTree&&directTruncated);
+      return {result:{content:JSON.stringify({sha:wrongDirectSha&&key===evidenceTree?other:id,truncated,tree:truncated?[]:trees[key]})}};
     },
     async mcp__GitHub__fetch_file({path,ref}) {
       reads++;assert(ref===rev&&path in docs,"unexpected or unpinned document "+path);
@@ -91,7 +96,33 @@ async function runTests(problemDossier) {
   let rejected=false; const prior=reads;
   try {await problemDossier({slug:"demo",scope:"unknown"},mock)} catch(e) {rejected=/scope/.test(String(e))}
   assert(rejected&&reads===prior,"invalid scope must fail before any repository reads");
-  return "connector dossier: full scan and source partition fixture assertions passed";
+  const reject=async (fn,pattern)=>{let error;try{await fn()}catch(e){error=e}assert(error&&pattern.test(String(error)),"expected rejection "+pattern+": "+error)};
+  const beforePaging=reads;
+  await reject(()=>problemDossier({slug:"demo",offset:1},mock),/immutable revision/);
+  await reject(()=>problemDossier({slug:"demo",treeMode:"unknown"},mock),/treeMode/);
+  assert(reads===beforePaging,"invalid paging or mode performed repository reads");
+  await reject(()=>problemDossier({slug:"demo",revision:rev,offset:999},mock),/Offset exceeds/);
+  const nested=entry("certificate.txt","blob",actual);
+  trees[evidenceTree]=[nested];
+  trees[sub+"?recursive=1"]=[...old,{...nested,path:"evidence/certificate.txt"}];
+  const baseline=await problemDossier({slug:"demo",revision:rev,includeUnlinked:true},mock);
+  assert(baseline.treeTraversal==="recursive","default recursive fast path changed");
+  recursiveTruncated=true;
+  const fallback=await problemDossier({slug:"demo",revision:rev,includeUnlinked:true},mock);
+  assert(fallback.treeTraversal==="direct","truncated recursive tree did not fall back");
+  assert(JSON.stringify(fallback.rows)===JSON.stringify(baseline.rows),"fallback changed evidence rows");
+  assert(JSON.stringify(fallback.summary)===JSON.stringify(baseline.summary),"fallback changed evidence summary");
+  const directStart=reads;
+  const direct=await problemDossier({slug:"demo",revision:rev,includeUnlinked:true,treeMode:"direct"},mock);
+  assert(direct.treeTraversal==="direct"&&reads===directStart+12,"explicit direct traversal should skip the recursive request");
+  assert(JSON.stringify(direct.rows)===JSON.stringify(baseline.rows),"direct traversal changed evidence rows");
+  directTruncated=true;
+  await reject(()=>problemDossier({slug:"demo",revision:rev,treeMode:"direct"},mock),/Incomplete tree/);
+  directTruncated=false;wrongDirectSha=true;
+  await reject(()=>problemDossier({slug:"demo",revision:rev,treeMode:"direct"},mock),/Inconsistent tree identity/);
+  wrongDirectSha=false;trees[evidenceTree]=[nested,nested];
+  await reject(()=>problemDossier({slug:"demo",revision:rev,treeMode:"direct"},mock),/duplicate direct tree entry/);
+  return "connector dossier: full scan, partition, pagination and complete-tree fallback assertions passed";
 }
 
 runTests(problemDossier).then(console.log).catch(e=>{console.error(e);process.exitCode=1;});

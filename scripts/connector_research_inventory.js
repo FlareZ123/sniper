@@ -4,13 +4,15 @@
 // scope:"synthesis" and scope:"catalogs" partition the full scan; individual source scopes are also available.
 // This is an evidence locator, not a proof review or task assignment. No writes or CI runs.
 
-async function problemDossier({slug, revision = null, offset = 0, limit = 30, includeUnlinked = false, scope = "all"} = {}, client = tools) {
+async function problemDossier({slug, revision = null, offset = 0, limit = 30, includeUnlinked = false, scope = "all", treeMode = "auto"} = {}, client = tools) {
   const repository = "FlareZ123/sniper";
   const api = "https://api.github.com/repos/" + repository;
   const root = "problems/" + slug;
   if (typeof slug !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(slug)) throw new Error("Use an exact problem directory name.");
   if (revision !== null && (typeof revision !== "string" || !/^[0-9a-f]{40}$/i.test(revision))) throw new Error("revision must be a full commit SHA.");
   if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 50 || typeof includeUnlinked !== "boolean") throw new Error("Use offset >= 0, limit 1..50, and a boolean includeUnlinked.");
+  if (offset > 0 && revision === null) throw new Error("Pagination requires the original immutable revision.");
+  if (!["auto","direct"].includes(treeMode)) throw new Error("treeMode must be auto or direct.");
   const singleSources = {
     portfolio:"problems/README.md",root:"results/README.md",
     complete:"results/complete-solutions.md",candidate:"results/candidate-solutions.md",
@@ -23,10 +25,39 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
     const value = await client.mcp__GitHub__fetch({url:api+path});
     return JSON.parse(value.result.content);
   }
-  async function getTree(sha, recursive = false) {
+  async function getTree(sha, recursive = false, allowTruncated = false, exactSha = true) {
     const tree = await getJSON("/git/trees/" + sha + (recursive ? "?recursive=1" : ""));
+    if (exactSha && tree.sha !== sha) throw new Error("Inconsistent tree identity for " + sha);
+    if (allowTruncated && tree.truncated === true) return null;
     if (tree.truncated !== false || !Array.isArray(tree.tree)) throw new Error("Incomplete tree response for " + sha);
     return tree.tree;
+  }
+  // Discard any truncated recursive listing. Direct mode also avoids a
+  // recursive response rejected by the connector before its flag is visible.
+  async function problemSubtree(sha) {
+    if (treeMode === "auto") {
+      const recursive = await getTree(sha, true, true);
+      if (recursive !== null) return {entries:recursive,traversal:"recursive"};
+    }
+    const pending = [{sha,prefix:""}], entries = [];
+    let expanded = 0;
+    while (pending.length) {
+      if (++expanded > 100) throw new Error("Direct subtree exceeds 100 directories; use narrower directory navigation.");
+      const next = pending.pop();
+      const names = new Set();
+      for (const e of await getTree(next.sha)) {
+        if (!e || typeof e.path !== "string" || !e.path || e.path === "." || e.path === ".." ||
+            e.path.includes("/") || e.path.includes("\0") || names.has(e.path) ||
+            !/^[0-9a-f]{40}$/.test(e.sha ?? "") || !["tree","blob","commit"].includes(e.type))
+          throw new Error("Invalid or duplicate direct tree entry for " + next.sha);
+        names.add(e.path);
+        const path = next.prefix + e.path;
+        entries.push({...e,path});
+        if (entries.length > 100000) throw new Error("Direct subtree exceeds 100,000 entries; use narrower directory navigation.");
+        if (e.type === "tree") pending.push({sha:e.sha,prefix:path+"/"});
+      }
+    }
+    return {entries,traversal:"direct"};
   }
   async function getDocument(path, rev) {
     const value = await client.mcp__GitHub__fetch_file({repository_full_name:repository,path,ref:rev});
@@ -41,7 +72,7 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
   const sources = scope === "all" ? [...synthesisSources, ...catalogSources] :
     scope === "synthesis" ? synthesisSources : scope === "catalogs" ? catalogSources :
     scope === "local" ? [] : [singleSources[scope]];
-  const [rootTree, documents] = await Promise.all([getTree(rev), Promise.all(sources.map(p=>getDocument(p,rev)))]);
+  const [rootTree, documents] = await Promise.all([getTree(rev,false,false,false), Promise.all(sources.map(p=>getDocument(p,rev)))]);
   // The root link is present from the split revision onward; older revisions lack it.
   for (const name of ["extended-synthesis.md", "current-findings-detail.md"]) {
     if (!scanSynthesis || !documents[1].includes("]("+name)) continue;
@@ -53,7 +84,7 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
   if (!problemsTree) throw new Error("No problems directory at " + rev);
   const problem = (await getTree(problemsTree.sha)).find(e=>e.path===slug && e.type==="tree");
   if (!problem) throw new Error("No exact tracked problem directory " + root + " at " + rev);
-  const subtree = await getTree(problem.sha,true);
+  const {entries:subtree,traversal:treeTraversal} = await problemSubtree(problem.sha);
   const entries = new Map([[root,{type:"tree",sha:problem.sha}]]);
   for (const e of subtree) entries.set(root+"/"+e.path,e);
   const readme = root+"/README.md";
@@ -128,8 +159,9 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
     if (pins.has(path)) row.reviewPins = pins.get(path);
     return row;
   }).sort((a,b)=>Number(b.kind==="missing")-Number(a.kind==="missing") || (a.path<b.path?-1:a.path>b.path?1:0));
+  if (offset > rows.length) throw new Error("Offset exceeds matching evidence row count.");
   return {
-    revision:rev,root,
+    revision:rev,root,treeMode,treeTraversal,
     browserBase:"https://github.com/"+repository,
     scope,problemReadmeTracked,readmeIncluded,sources,
     summary:{trackedNonDirectories:subtree.filter(e=>e.type!=="tree").length,linkedTargets:linked.size,missingLinkedTargets:[...linked.keys()].filter(p=>!entries.has(p)).length,matchingLinesBySource:matchingLines.map(s=>s.size),malformedPercentEncodedLinksSkipped:malformedEncoding,explicitLocalReviewPins:pinCounts},
