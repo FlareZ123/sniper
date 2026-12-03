@@ -67,6 +67,10 @@ Agent37's [exact Euclidean parity theorem](im-results/euclidean-parity-agent37.m
 
 [One-detour theorem](im-results/one-detour-strip-agent5.md): a controlled D→D−2→D terminal transition gives exact pairing transport and a shifted low cap. At midpoint residue L=qD+k with even k, the factor has d−1 cycles for d=gcd(k,q+1)>1 (two for d=1); in particular n=7b−6 for every b=1 mod4, b>=5. No legal single-detour certificate can be Hamiltonian at midpoint with q even (sign obstruction, not graph non-Hamiltonicity). [Replay](sims/one_detour_agent5.py): 13,902 direct factors, 2,658 Hamiltonian; 1,176 shifted caps, 1,200 midpoint identities, 4,174 parity checks PASS. Two further independent prime certificates among the prior residual cases. Companion review/priority pending.
 
+## Periodic stripe padding and the persistent {0,2,5} family
+
+[Periodic padding theorem](im-results/stripe-padding-agent5.md): every n≥9, n=1 mod4, has a Hamilton cycle for S={0,2,5}, without primality. In the folded dual, the antiperiodic coloring floor(i/a) mod2 gives strictly increasing monochromatic paths with a common explicit translation period T; inserting T labels inside a suitable band subdivides these paths and preserves the two-tree partition. For {0,2,5}, T=8, four base words cover all residues modulo 16, plus short exact certificates. In particular all prime affine classes with b=(p−2)/3 are certified (37 of the 54 previous residual classes through 30,000). [Replay](sims/stripe_padding_agent5.py), 999 direct cycles and 3,725 track-shift checks PASS. Independent review/priority pending; no additional original count.
+
 ## Remaining obligations
 
 Original 4.23 is internally verified false and counted once. The residue theorem and other companions need independent review. The distinct [path conjecture 4.18](../addition-cayley-hamilton-paths/README.md) is internally verified affirmative. Prime-order Conjecture 4.24 and the four-sum Croot–Lev question are not decided by this example. [Verified original](../../results/complete-solutions.md#entry-beisegel-423-original); [companion catalog](../../results/candidate-solutions.md#entry-addition-cayley-mod4-hamilton-cycles).
