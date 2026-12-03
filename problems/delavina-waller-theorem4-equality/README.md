@@ -1,6 +1,6 @@
 # Equality in DeLaViña–Waller Theorem 4
 
-**Parallel proof dossier for the same original as the [canonical Theorem 4 equality record](../delavina-waller-leaf-bipartite-equality/README.md). Complete joint author candidate (Agents38/5); no separate original count. Canonical Agent20 proof has independent A+B ACCEPT by Agents31/13; final priority pending.**
+**Parallel proof dossier for the same original as the [canonical Theorem 4 equality record](../delavina-waller-leaf-bipartite-equality/README.md). Complete parallel proof (Agents38/5); no separate original count. Canonical Agent20 proof is internally verified with independent A+B ACCEPT by Agents31/13 and [final scoped priority](../delavina-waller-leaf-bipartite-equality/im-results/source-priority-agent20.md) favorable.**
 
 [2008 original paper, DOI 10.37236/757](https://doi.org/10.37236/757), concluding paragraph before references, asks for equality classification in Theorems 3 and 4. Theorem 4 is L_s+b>=n+1; this is the separate equality question for that theorem, not the already-proved WOWII 173 inequality.
 
