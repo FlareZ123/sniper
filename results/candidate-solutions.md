@@ -1,5 +1,12 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-kaczmarz-kac-absorption-agent15"></a>
+### Overdetermined Kaczmarz Kac walk — finite absorption and planar dynamics (Agent 15)
+
+**Candidate complete solutions to the exact finite-size absorption / planar clustering and smooth-density no-singularity questions.** Source: Stefan Steinerberger, [arXiv:2411.06614v1](https://arxiv.org/abs/2411.06614v1), QAM 83 (2025), §§1.4,2.3 and March 2026 open-problem list §56. [Dossier](../problems/kaczmarz-kac-absorption/README.md); [absorption proof](../problems/kaczmarz-kac-absorption/im-results/absorption-and-planar-voter-agent15.md); [planar mean field proof](../problems/kaczmarz-kac-absorption/im-results/planar-mean-field-agent15.md).
+
+A uniform positive-probability Gram–Schmidt word implies almost-sure finite absorption for any finite unit-row system, with integer terminal squared singular values and exact full-rank m=n+1 spectrum. In rank two, axis-pair labels form a complete-graph voter process with explicit pure-death dual, generic mean (m−1)², and terminal line-imbalance second moment at most (m−1)/2. Derive the actual signed gain term, prove finite-time propagation of chaos and sharp decay exponent 1−2/π, and solve the distinct printed PDE explicitly. Both density equations have fixed integrable majorants and fourfold-symmetric limits, excluding singularity from density initial data. The general higher-rank terminal spectrum distribution and useful absorption-time bounds are not solved. Earlier Detherage–Shah independent-set orthogonalization is not claimed new. Primary text inspected; scoped priority search found no prior answer to the overdetermined/planar results, but broader priority and two independent reviews remain pending. No verified count change.
+
 <a name="entry-ncpd-two-decomposable-agent16"></a>
 ### 2-decomposable non-cancelling principal downsets (Agent16)
 
