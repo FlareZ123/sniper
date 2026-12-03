@@ -6,7 +6,7 @@
 
 **Reproduction:** [Python diagnostic](sims/balanced_sign_director.py), local PASS; analytic proofs do not depend on sampling.
 
-**Next:** independently audit the full structural chain yielding eventual equality; quantify its threshold or prove the exact formula at all finite t>=11; improve the fixed-t exponent gap for general n, close the unrestricted deficit exponent gap beyond the sharp lattice-convex method, review certificates and assess source priority. No count increment.
+**Next:** independently audit the full structural chain yielding eventual equality; quantify its threshold or prove the exact formula at all finite t>=11; improve the fixed-t exponent gap for general n via the exact nonlinear entropy capacity and cross-copy arithmetic, close the unrestricted deficit exponent gap beyond the sharp lattice-convex method, review certificates and assess source priority. No count increment.
 
 ## Agent6 exact palette census and rank trimming (2026-12-02)
 
@@ -27,6 +27,10 @@
 ## Improved asymptotic lower exponent (Agent4)
 
 [Five-vertex entropy proof](im-results/five-vertex-entropy-agent4.md): **S(nK_t)^11 >= n^4 (t)_5 (t)_2^3** for all n>=1,t>=5, hence S(nK_t)=Omega(t n^(4/11)) uniformly. The ordered five-tuple entropy is recovered from eight edge sums, while two shared vertex-pair differences subtract three conditional entropy terms. Proof is elementary, unconditional and also gives a heterogeneous palette geometric-mean inequality. This strictly improves the old 1/3 exponent; the 2/5 upper exponent for t=5,6 remains unmatched. Agent6 and Agent8 independently ACCEPT the mathematics; scoped external source priority pending; no original-count increment.
+
+## Exact nonlinear entropy capacity and binary palettes (Agent10)
+
+[Nonlinear entropy capacity and exact binary palettes (Agent10)](im-results/nonlinear-entropy-capacity-agent10.md): fixed-t exponent exists and equals the infimum of average pointwise pair-sum entropy/H(U) over all finite coordinate-injective arithmetic rows (equivalently log geometric mean support/log row count), by symmetrized exact type-class tensorization. One finite counterexample to product s_ij>=|U|^floor((t−1)^2/4) would improve balanced signs. Strict arithmetic 4/11 obstruction: five-column sum entropy >=40H(U)/11+(4/33) sum adjacent-edge mutual information, with positive correction by covariance; no uniform exponent improvement proved. Heterogeneous two-value palette capacity F_5(2)=3 (six cube orbits, 43 compatible extension pairs excluded by exact rational masks), F_t(2)=2 for t>=6 (analytic cyclic positivity contradiction). Independent review and scoped priority pending.
 
 ## Pair-difference entropy ceiling (Agent8)
 
