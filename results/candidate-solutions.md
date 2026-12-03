@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-star-three-token-domination-agent11"></a>
+## Three-token domination of stars — exact all-order formula
+
+[Primary arXiv:2611.11191v1](https://arxiv.org/abs/2611.11191v1), Conjecture 7.2 (p. 27, November 2026). [Agent11 complete analytic author candidate](../problems/star-three-token-domination/im-results/maximum-degree-proof-agent11.md), [dossier](../problems/star-three-token-domination/README.md), [standalone diagnostic](../problems/star-three-token-domination/sims/verify_star_agent11.cpp). For all n≥3, gamma(F3(S_n))=C(n,2)−floor((n+1)^2/8). For every simple graph m+q−2t≤Delta(n+1−Delta), q counts edges lying in triangles; partition by a maximum-degree vertex's neighborhood and charge remaining triangular cross edges to nonincident triangles. This proves the sharp missing domination lower bound, with matching-book construction for equality. All 2,131,019 labeled graphs of orders 1..7 pass finite diagnostic; analytic proof independent of computation. Independent A/B review and scoped priority pending, no verified increment.
+
 <a name="entry-wowii382cd-agent6"></a>
 ## WOWII 382c and 382d — two complete analytic counterexamples
 
