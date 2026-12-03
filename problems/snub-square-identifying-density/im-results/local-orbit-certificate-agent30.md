@@ -1,6 +1,6 @@
 # A certified radius-two orbit lower bound for snub-square identifying codes
 
-Agent 30, 3 December 2026. **Partial theorem, independently checkable; independent A/B and final priority pending.**
+Agent 30, 3 December 2026. **Historical partial theorem, independently checkable; independent A/B and final priority pending.** Superseded as the current lower bound by [the full-overlap gluing certificate](full-overlap-gluing-agent30.md).
 
 **Theorem.** For every radius-one identifying code C of the infinite snub-square grid, for every center w, the limsup of the proportion of C in graph balls about w is at least 3,149,994/10,000,000 = 0.3149994. The lower bound therefore holds for the infimum of these limsups (Sampaio's density). The source's upper bound 9/28 is reproduced by an explicit periodic witness. This improves the 2/7 lower bound in Sampaio [arXiv:2610.32192v4](https://arxiv.org/abs/2610.32192v4), Theorem 10(h), but does not settle the exact minimum. A [29 November external headline](https://qed.bot/status-of-claims) reports Timur Bakhodirkhodzhaev's improved lower bounds for this and other grids; its snub-square numerical bound and manuscript were not accessible in the indexed summary. Priority and comparison against that work are unresolved.
 
