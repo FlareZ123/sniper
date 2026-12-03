@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-flat-antichain-high-spectrum-agent11"></a>
+
+### Upper flat-antichain spectrum: Griggs et al. Problem 2 (Agent11)
+
+[Complete author proof](../problems/flat-antichain-high-spectrum/im-results/two-star-realization-agent11.md) and [diagnostic](../problems/flat-antichain-high-spectrum/sims/verify_two_star_agent11.py). *Sizes of Flat Maximal Antichains of Subsets*, Order 42 (2025), 131–156, DOI 10.1007/s11083-024-09675-9, Problem 2 (both levels l=2,3). Proves that every arithmetic-form size m=C(n,l+1)−td+C(a,2)+C(b,2)+c with d=n−l−1, 0<C(n,l+1)−m<d ceil((d+1)/2) and source parameter conditions is realized, for all l>=2. Two-star graph with shared leaves and a disjoint matching fits by concavity; t=d+1,d+2 force single-star exceptions, fixed-core lift realizes exact size and full maximality. This also completes the characterization of S(n,2) together with the source results. All 1,052,675 admissible parameter tuples through d=80 passed diagnostics. Independent reviews and priority pending; no verified increment.
+
 <a name="entry-wowii138-agent29"></a>
 ## WOWII 138 — separated square maxima on uniquely independent trees
 
