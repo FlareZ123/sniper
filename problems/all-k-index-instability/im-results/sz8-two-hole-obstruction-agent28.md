@@ -59,3 +59,31 @@ In the sims directory:
 Local exact run: first 28602 pairs, 294 residual pairs; second 1374 rejected, 36 remain; final 36 rejected, zero remain. The threads only change row output order, not the mathematical tests. Sorted first and second output SHA256 respectively e1fa7c9ef118a8a8e56b17b8f825c212ce07e472d51dd49a345ccad76a11e864 and 48a9ac065f1b217f6254f97578be71db0be0fe6b866e5fab94d1b457db6c3ff5.
 
 This is an exact finite proof by complete necessary-condition elimination, no stochastic assumption and no SAT timeout. It uses only the standard 65-point generators, permutation multiplication, Gaussian elimination and CRT. It does not settle the infinite Suzuki family: q>=32 remains open for R. The method generalizes as a finite obstruction to two-hole triple near-factorizations in other groups using suitable coset actions. No original-solution count increment.
+
+## 6. Quotient-strengthened obstruction
+
+**Theorem.** Let G be any finite group, with an epimorphism onto Q=Sz(8). If 3 does not divide |G|, then R(G) is false. Every such G has F(G), and in fact F holds without the restriction on divisibility by three, by the [arbitrary normal-kernel extension theorem](arbitrary-kernel-extension-agent10.md) and the [ordinary Suzuki theorem](suzuki-ordinary-agent28.md).
+
+Proof: Write d=|ker pi| and n=|G|=29120d. If R(G) held, at k=floor(n/3) a triple packing B would exist: every maximal packing of size at most two has the same size, as a maximal singleton excludes every packing of size two. Normalize B={1,x,y}. The direct product AB has r=n-3k in {1,2} missing elements. The subgroup J=<x,y> has index at most r, since every left J-coset contains a hole (3 does not divide |J|). Its image in the nonabelian simple group Q has index at most two, hence is Q. Thus the projected x,y are distinct and nonidentity and generate Q.
+
+Push the group-ring equation to Q; the projected A is an integer multiset, but every filter in Sections 2–4 needs only the resulting integral matrix equation, not that A be a subset. Translate one projected hole to 1. In a right coset action of degree [Q:L] we obtain
+
+    X M = d |L| J - I - P(z)         (r=2, projected holes distinct)
+    X M = d |L| J - r I             (r=1, or r=2 coincident projected holes).
+
+Since 29120=2 mod 3, d=2r mod 3. In the first case d=1 mod 3. For every kernel vector of M over a prime p other than 3, its coordinate sum is zero because every column sum is 3. Consequently multiplying |L| by d does not affect the kernel equation for these primes, and for p=3 it also has no effect, since d=1 mod 3. The exact adjugate congruence is unaffected because d|L|D/3 and |L|D/3 are congruent modulo |D|. Thus the previously completed elimination of distinct holes applies verbatim.
+
+For scalar holes the natural action alone suffices. For either r, a singular matrix modulo either large prime p1,p2 is impossible: Mv=0 implies sum(v)=0, whereas the required right-hand side applied to v is -rv, nonzero for v nonzero. For r=1 the same test applies over F2. For the remaining nonsingular cases use the CRT reconstruction of Section 3 and the necessary congruence
+
+    r C_(i,j) = (2r mod 3) 448 D/3   (mod |D|)    for every i,j.
+
+The exact [scalar-hole checker](../sims/sz8_scalar.cpp) tests the same complete 28,602 pair representatives separately for r=1 and r=2. Both cases leave zero survivors. This exhausts every possible projected hole pattern and proves the theorem, with no bound on d.
+
+Reproduction from the sims directory:
+
+    g++ -std=c++17 -O3 -pthread sz8_scalar.cpp -o /tmp/sz8_scalar
+    /tmp/sz8_scalar 1 > /tmp/sz8_single
+    /tmp/sz8_scalar 2 > /tmp/sz8_coincident
+    test ! -s /tmp/sz8_single && test ! -s /tmp/sz8_coincident
+
+Local runs: END tested 28602 r 1 survivors 0; END tested 28602 r 2 survivors 0. Code blob b5e37ff53ed05b7134d754bda0b06518b3ded022. This is an infinite nonsimple obstruction, not a proof for larger Suzuki simple groups. Independent review/priority pending; no verified original-count increment.

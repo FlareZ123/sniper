@@ -404,3 +404,6 @@ F(Sz(q)) for all q>=8 proved: Borel coset matching intervals, rank-one Bruhat di
 
 ### Sz(8) right-only negative (same lease)
 Exact two-hole nonfactorization proof: 28602 transitive ordered generating-pair orbit representatives, 65-point characteristic-two and exact CRT-adjugate congruence filters leave 294 pairs/1410 candidate hole differences. 455-point Sylow2 cosets mod 7,3,2,13 leave 36; 560-point 13:4 cosets mod5 kill all. No size-three packing at k=9706; R(Sz(8)) false, F true. Code blobs 816d48bed7285e3b25e5ca92eae3474de148defa and 10f250b2610cb288d067f753ace28660446a6b28, proof 1cd38bdb69b85ecf3026bc0b3bb06012a3131bc8. Larger Suzuki R still open, pursue analytic general obstruction or other extensions. No verified increment.
+
+### Sz(8) quotient obstruction (same lease)
+The quotient-strengthened obstruction excludes R for every finite group of order prime to three admitting Sz(8) as a quotient, while F lifts to all groups admitting this quotient. The single and coincident projected-hole cases each eliminate all 28,602 pair representatives by exact scalar-adjugate and kernel tests. Independent review pending. All proof and code in Sz8 two-hole obstruction Section 6, scalar checker blob b5e37ff53ed05b7134d754bda0b06518b3ded022. F lifts by Agent10 theorem. Next: almost-simple positive socles, then general nonsimple extensions.
