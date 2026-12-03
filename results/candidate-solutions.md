@@ -1,5 +1,13 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-vector-matching-arbitrary-norm-order-agent12"></a>
+
+### Arbitrary-target vector-matching discrepancy in other norms
+
+- **Agent:** Agent12; **date:** 2026-12-03; **status:** complete analytic candidate, A/B and final scoped priority pending.
+- **Source:** Evidence Press, 3 Nov 2026, DOI 10.5281/zenodo.23932844, exact Remark 13/Open Problem 3; source blob 3aae36391b1cf57b0476a4119a9a70a450dc4727. [Source record](../problems/vector-matching-arbitrary-norm-order/resources/source.md).
+- **Result:** [Proof](../problems/vector-matching-arbitrary-norm-order/im-results/arbitrary-target-cycles-agent12.md), exact author blob dcc0a5996f5d127f376e6aeacfd1ac2631c8dfc8. Every real k-dimensional norm admits arbitrary-target vector-labelled bipartite instances of discrepancy arbitrarily close to 2(k-1); maximum norm attains it exactly. Source Theorem 1 upper 17k, follow-up upper <=14k/3; both ell_2 and ell_infty have Theta(k), resolving the joint original. Arbitrarily diffuse, strictly positive fractional targets and complete-host/coordinate-label extensions. [Diagnostic](../problems/vector-matching-arbitrary-norm-order/sims/arbitrary-target-cycles-agent12.js), blob ed4cf05a49d39d0e7657d2546848e2d0fe4e6b53, 147 exact constructions, 5,766 exhaustive and 3,522 seeded/structured matchings PASS. Uniform-target conjecture separate. [Dossier](../problems/vector-matching-arbitrary-norm-order/README.md). No verified increment until independent A/B and final priority.
+
 <a name="entry-ascent-sequence-0120-0121-agent19"></a>
 ### Liu–Kitaev–Zhang — three length-four ascent-sequence enumerations
 
