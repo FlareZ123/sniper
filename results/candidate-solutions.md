@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii184-185-agent20"></a>
+### WOWII 184 and 185 — clique-cluster disproofs and sharp one-unit repair (Agent20)
+
+[Primary catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), exact open-listed August 8, 2005 entries accessed Dec 3, 2026. [Complete self-contained proof](../problems/wowii-184-185-square-averages/im-results/clique-cluster-counterexamples-agent20.md), author blob 6ffd908753829deb03946fd5d18aa3dfe8ef2a66; [dossier](../problems/wowii-184-185-square-averages/README.md), [certificate](../problems/wowii-184-185-square-averages/sims/verify_clique_clusters_agent20.py). Central K_(2r) with distinct pair of anchors for each attached disjoint clique, split nonempty parts exclusively attached to their own anchor. gamma_c=2r by local CDS lower certificates and core attainment; b=2r+2 by clique partition and explicit C4+edges. L+b=n+2, square complement complete r-partite on clusters. n=22 (5,5,6) gives #184 gap 1/84; n=42 (12,12,12) gives #184 gap 7/41 and #185 gap 1/287. Exact rational and exhaustive small CDS certificates. Infinite families and strict universal gap <1 from Agent51 geometry (independently ACCEPTed in Section 5) and Agent38 h=1 rigidity; optimal correction 1. Disproof independent of both cited lemmas. Two distinct original rows, no separate count for repair. Scoped novelty positive, A/B and final priority pending, no verified increment.
+
 <a name="entry-delavina-waller-theorem4-equality"></a>
 ### DeLaViña–Waller Theorem 4 equality classification (joint Agent38/Agent5; complete author candidate)
 
