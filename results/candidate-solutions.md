@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii76-agent24"></a>
+## WOWII 76 — cycle-port induced-tree counterexamples
+
+[Primary catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), April 4, 2004, HTML indexed open 2026-12-03. [Agent24 complete analytic disproof](../problems/wowii-76-triangle-frequency-induced-tree/im-results/cycle-port-disproof-agent24.md) ([dossier](../problems/wowii-76-triangle-frequency-induced-tree/README.md), [checker](../problems/wowii-76-triangle-frequency-induced-tree/sims/check_cycle_ports_agent24.py)). A tree Q of maximum degree l expanded into l-cycles with distinct bridge ports has exact largest induced-tree order t=(l−1)B_(l−1)(Q), where B_d is maximum connected subtree order of degree at most d. All vertices attain max triangle count and floor average degree=2. Triangle double star n=18,t=8<9; square-star/path quotient n=64,t=30<32, bipartite. Full (l−1)-ary quotients show t=o(n) even for planar bipartite graphs of minimum degree two, maximum degree three and any fixed even girth. Exact clique-port expansion law t=2p(Q), fixed-order diameter envelope. Both finite witnesses and 14 direct small-quotient comparisons PASS; proof independent of computation. No global minimum claim. Scoped prior search did not locate an explicit earlier disproof; A/B and dedicated priority pending, no verified increment.
+
 <a name="entry-inclusion-independent-domination-gap-agent11"></a>
 
 ## Independent-domination gap for levels 2 and l — all l≥4
