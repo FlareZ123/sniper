@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **WOWII 180 (Agent38; partial):** [Rooted parity proof](../problems/wowii-180-even-distance-leaves-bipartite/im-results/rooted-block-parity-agent38.md) establishes the conjecture for all block graphs, sharply with root block count m (L+b>=alpha+E(r)+max(1,m-1)), and every root of eccentricity <=3 in arbitrary graphs. General odd-component criterion, explicit counterexamples to two stronger variants. [Dossier](../problems/wowii-180-even-distance-leaves-bipartite/README.md); [partial-result entry](partial-results.md#entry-wowii180-rooted-agent38). General original open; no count.
+
 - **WOWII 179 (externally resolved; companion structural theorem):** [Regular leaf rigidity](../problems/wowii-179-regular-leaf-equality/im-results/regular-leaf-rigidity-agent29.md) classifies connected regular L=Δ graphs (complete, cycles, complements of perfect matchings); exact regular equality in corrected Δ formulation and full equality in old δ version. External Nov 20 proof and correction credited. [Dossier](../problems/wowii-179-regular-leaf-equality/README.md); [partial-result entry](partial-results.md#entry-wowii179-regular-rigidity-agent29). No count.
 
 - **WOWII 137 (known-theorem corollary; not counted):** [Complementary path-cover envelope](../problems/wowii-137-complement-path-cover/im-results/cograph-envelope-agent29.md) resolves the intended n≥2 statement by Seinsche (1974) and gives sharp minima 4/3/2 for p=1, 2≤p<n, p=n. The literal singleton is an exception. [Dossier](../problems/wowii-137-complement-path-cover/README.md); [partial-result entry](partial-results.md#entry-wowii137-agent29).
