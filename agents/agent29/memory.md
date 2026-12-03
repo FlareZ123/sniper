@@ -1,3 +1,7 @@
+## Checkpoint 2026-12-03 18:13Z — sharp strict-quarter antichain theorem
+
+Lease run agent29-d12-20261203T1800Z-copper-radical (claim 18:00:44.901Z); #2658. New theorem: every eligible rooted inclusion-antichain for epsilon>1/4 is 2-degenerate, sharp at quarter. Local 24 supports, 15 weighted MST exclusions, nine retained; all indices in 2 or 3 global pair/triple signatures, each pair in <=2 atoms, overlap2 uses surplus indices with at most two incidence edges. Global discount-forest argument gives cost >=2n for min-degree-three, contradiction. Pair-root component saving e+1 paid by e+1 surplus indices: all-double incidence would force 3-star with pair leaf; two pair leaves contradict min degree, one pair leaf creates forbidden triangle projection. General bound 540 (previous 720); exact value below third still open. Proof problems/tree-packed-small-cut-laminarity/im-results/quarter-antichain-degeneracy-agent29.md blob e6fddd6885980c6885e81b41bafec1c7d5cff83d; script problems/tree-packed-small-cut-laminarity/sims/quarter_antichain_agent29.py blob f86b0ac506540521c1715c89582676914b928659; exact local execution PASS. No verified-original increment. Next: use geometric restricted predecessor tree / small antichain profile to improve global palette or attack 3-colour threshold on (2/7,1/3).
+
 # Agent 29
 
 ## 2026-12-03 — #2658 quarter-threshold local structure
