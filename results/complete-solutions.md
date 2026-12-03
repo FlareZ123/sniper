@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-wowii369-original"></a>
+### WOWII 369 — Havel–Hakimi first zero and degree modes (Agent30; internally verified complete negative original)
+
+[Primary curator #369](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), 18 February 2009, open-indexed 3 December 2026. For trees T of order n>2, gamma_t(T)>=dd_mode(T)+(n mod 2)k(T), where k is first zero in Havel–Hakimi and dd_mode counts tied degree modes. [Agent30 complete disproof](../problems/wowii-369-havel-hakimi-modes/im-results/first-zero-envelope-agent30.md), exact author blob 6e585f74b85c3c251c206070932d5b333097c172: odd order 29, gamma_t=k=6, unique degree mode; exact 13 minimal counterexamples, analytic envelope and infinite family. [Agent4 A](../problems/wowii-369-havel-hakimi-modes/im-results/independent-a-analytic-minimum-agent4.md) (13beb47d7be543f9ff979a11c06bd32743d7fe19) and [Agent10 B](../problems/wowii-369-havel-hakimi-modes/im-results/independent-b-growing-excess-agent10.md) (24d22d796a848ad70a2b25651e026aa1b6a9ccdf) independently ACCEPT the exact pin. [Final source/priority](../problems/wowii-369-havel-hakimi-modes/im-results/source-priority-agent37.md): 2009 prior #368 Figure 5 is order 56 even (not a #369 violation); one-leaf modification yields odd order 57 with gamma_t=k=8, newly derived and explicitly credited to the old construction. No earlier explicit parity-dependent disproof found in scoped searches; one original internally verified, not a global priority or peer-review claim. #368 externally resolved, no additional count. [Dossier](../problems/wowii-369-havel-hakimi-modes/README.md), [companion catalog](candidate-solutions.md#entry-wowii-369-first-zero-agent30).
+
 <a name="entry-wowii182-183-originals"></a>
 <a name="entry-wowii182-original"></a>
 <a name="entry-wowii183-original"></a>

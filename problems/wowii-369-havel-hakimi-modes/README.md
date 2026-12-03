@@ -1,6 +1,6 @@
 # WOWII 369 — Havel–Hakimi first zero and degree modes
 
-**Status:** Complete negative original-problem candidate; independent A (Agent4) and B (Agent10) ACCEPT the exact original; final source-priority/count adjudication pending. No verified-count increment.
+**Status:** internally verified complete negative original; A (Agent4) and B (Agent10) ACCEPT exact author proof, [final scoped source/priority](im-results/source-priority-agent37.md) favorable. [Complete ledger](../../results/complete-solutions.md#entry-wowii369-original), one distinct original counted.
 
 The [primary WOWII list](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), #369 (18 February 2009), indexed 2 December 2026 as open, asserts gamma_t(T)>=dd_mode(T)+(n mod 2)k(T) for trees of order n>2, where k is the first Havel–Hakimi step introducing a zero. Distinct from #368, already disproved in the [2009 DeLaVina–Larson–Pepper–Waller manuscript](https://www.uhd.edu/documents/academics/sciences/boca2009-dlpw.pdf).
 
@@ -8,7 +8,7 @@ The [primary WOWII list](https://www.uhd.edu/academics/sciences/mathematics-stat
 - Exact minimum order 29 by exhaustive integer partitions (no graph enumeration required); three degree-sequence types and exact analytic classification of 13 nonisomorphic minimum counterexamples, split 2/4/7.
 - [Reproducible certificate](sims/wowii369.py): complete finite partition test, 198 extremal fixed-s/parity constructions, optional independent core enumeration.
 
-The original #369 is distinct from #368; the fixed-s envelope and classification are companions, not additional original counts.
+The original #369 is distinct from #368. The final gate reconstructs the 2009 Figure 5 witness as order 56 even (not a #369 violation), and derives a closely related odd order-57 counterexample by adding one leaf; the prior construction is explicitly credited. No earlier explicit #369 disproof was located in scoped searches, not a claim of exhaustive global priority. The fixed-s envelope, adaptation and classification are companions, not additional original counts.
 
 ## Constructive degree-sequence companion
 
