@@ -20,6 +20,6 @@ The bound uses coefficient second moments, conjugacy class equality under H, com
 
 - Independent B review of the exact author manuscript; independent assessment of the finite-repetition and full-group companions.
 - Final primary-source and novelty assessment: v1 full text independently confirms exact open statement; v2 listing dated 13 October 2026 is indexed, direct v2 HTML remains unavailable. Scoped searches 2026-12-03 found no subsequent solution. See [source record](resources/source.md).
-- Sharper size/growth estimates and prescribed-girth/higher-minimality extensions are separate research questions. Repeated diagonal labels create short relations, so the present family does not settle the large-girth conjecture.
+- Sharper size/growth estimates remain useful. The original repeated-diagonal family has short relations, but the separate [Director high-girth construction](../high-girth-minimal-cayley/README.md) adds random PSL_2(p) labels and nonsymmetric entropy rounding to obtain arbitrary girth AND vanishing independence ratio (complete candidate for Conj.1, review pending). The [literal m-minimal Conj.2 classification](../m-minimal-cayley-chromatic-number/README.md) is a separate definition-level negative candidate; the repaired simple-cycle version is open. Neither duplicates this Conj.3 original count.
 
 No verified-count increment.

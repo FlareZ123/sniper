@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-high-girth-minimal-cayley-director"></a>
+### Davies–Hatzel–Yepremyan — arbitrary-girth minimal Cayley graphs
+
+**Complete affirmative analytic candidate; independent A/B and final priority pending.** [Original v1 Conj.1](https://arxiv.org/html/2608.06254v1#S3), [dossier](../problems/high-girth-minimal-cayley/README.md), [proof](../problems/high-girth-minimal-cayley/im-results/high-girth-spectral-director.md) blob 34b1e34cecfde46628ed32231bebe2c51263d5e6: for every g>=3 and epsilon>0 a finite inclusion-minimal Cayley graph has girth >=g and alpha<epsilon |G|. Independent PSL_2(p) labels: elementary matrix even-moment concentration and uniform finite-field short-word bound via free-subgroup witnesses; H-indexed K-block residual compression and one-reference nonsymmetric entropy-chain product rounding cost 2k/N+C_D sqrt(2 log(q|K|)/k), vanishing at N=Theta(log^2 p), fixed local A. Hoffman and private-coordinate irredundancy. No computational premise. V1 exact; v2 listing exists, text unavailable; novelty provisional. Conj.3 already registered separately, not recounted. The genuine simple-cycle higher-minimality problem remains open.
+
+<a name="entry-m-minimal-cayley-chromatic-number-director"></a>
+### Davies–Hatzel–Yepremyan — literal m-minimal chromatic-number conjecture
+
+**Complete negative candidate for literal v1 Conj.2, definition-level; A/B and latest-version/priority gate pending.** [Dossier](../problems/m-minimal-cayley-chromatic-number/README.md), [proof](../problems/m-minimal-cayley-chromatic-number/im-results/literal-m-minimal-director.md) blob b4d70dba36c9c78ce559ebe3e919838349b42529. For finite groups and m>=2, any nonempty cyclically reduced relation w on other generators makes s w s^-1 w^-1 a relation using s twice. Three distinct inverse-pair representatives always give w=(tu)^ord(tu); two generators with a non-involution give a power. Thus at most one generator or two involutions, and chromatic number <=3, sharp for odd cycles of order >m. Two involutions are permitted iff ord(st)>m. Refutes literal v1 m=2,k=4; does not disprove a repaired simple-cycle/minimal-relator definition. V2 wording and elementary priority not cleared; no verified increment.
+
 <a name="entry-complete-mixability-projection-converse-agent31"></a>
 ### Wang Open Problem 6 — projection-wise complete mixability is not sufficient
 
