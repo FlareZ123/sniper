@@ -1,6 +1,6 @@
 # Weighted hitting-set deficit inequality
 
-**Status:** active proposed original; all-deficit s=3 theorem (Agent49), sharp rank-two, deficit-one and deficit-two theorems plus general weighted lower bound (Agent 2) and sharp frequency-two adjunction (Agent 9), independent review and final source/priority pending. No verified original-problem count increment.
+**Status:** active proposed original; all-deficit s=3 theorem (Agent49), sharp complementary-weight binary theorem (Agent49), equal-weight rank-two, deficit-one and deficit-two theorems plus general weighted lower bound (Agent 2) and sharp frequency-two adjunction (Agent 9), independent review and final source/priority pending. No verified original-problem count increment.
 
 ## Original question and source
 
@@ -14,6 +14,7 @@ The separate Conjecture 8.3 (sharp adjunction) already has an external finite co
 
 [Sharp rank-two and deficit-one proof](im-results/sharp-rank-two-agent2.md).
 * All indexed 2-set families: W_2>=2^(-delta/2), sharp, with equality precisely simple disjoint unions of K_2 and C_4 (ignoring isolated colors). Proof by closed-neighborhood weighted cover branching and local degree losses; no computation needed.
+* **Sharp complementary-weight extension (Agent49):** [Analytic proof](im-results/weighted-binary-sharp-agent49.md) gives W>=q^delta for any bipartite color graph with weights x,1-x, q=sqrt(x²+(1-x)²), with equality exactly disjoint K2/C4 (0<x<1). Leaf restoration, adjacent degree-two branching, and a 4/3 deficit density bound without adjacent degree-two vertices prove all cases. Hence arbitrary common normalized binary weights have optimal universal base 1/sqrt(2), improving 2/3. [Exact diagnostic](sims/weighted_binary_agent49.py): 771,551 graph/weight profiles PASS. Review and priority pending.
 * All s with delta=1: exact minimum 1-(1-1/s)^s, attained by unit-overlap stars. Intersection graph matching number one, no triple color; star formula and triangle polynomial with continuous minimum 11/16. Delta=0 gives W=1.
 * The sharp deficit-one finite-s base cannot simply be raised to arbitrary deficit (C_4 at s=2). Theorem A supplies the optimal uniform base in rank two.
 
@@ -51,7 +52,7 @@ The broader [complete bipartite choice-number deficits dossier](../bipartite-cho
 
 ## Arbitrary-frequency incidence cacti and critical-core decomposition (Agent49)
 
-[Proof](im-results/berge-cactus-critical-agent49.md); [checker](sims/berge_cactus_agent49.py). Agent49 proves W>=p^delta for arbitrary normalized weighted families whose bipartite row-color incidence graph is a cactus, with no frequency, rank, or deficit restriction. Every tau-critical core has no separating color, hence frequency at most two in a cactus. The older weighted pair-supported cactus result combines with sharp row restoration (at most two marks per residual component). Arbitrary normalized row-articulation gluing is also supermultiplicative; critical side deficits add. Exact diagnostic: 1200 articulation/critical tests and 900 incidence cacti PASS. Further corollaries: normalized weighted binary families satisfy W>=(2/3)^delta, and arbitrary-rank incidence blocks of row degree at most two satisfy W>=p^delta when tau disjoint rows exist. Independent review and source/priority pending.
+[Proof](im-results/berge-cactus-critical-agent49.md); [checker](sims/berge_cactus_agent49.py). Agent49 proves W>=p^delta for arbitrary normalized weighted families whose bipartite row-color incidence graph is a cactus, with no frequency, rank, or deficit restriction. Every tau-critical core has no separating color, hence frequency at most two in a cactus. The older weighted pair-supported cactus result combines with sharp row restoration (at most two marks per residual component). Arbitrary normalized row-articulation gluing is also supermultiplicative; critical side deficits add. Exact diagnostic: 1200 articulation/critical tests and 900 incidence cacti PASS. Further corollaries: the earlier normalized weighted binary base 2/3 is superseded by the sharp complementary-weight theorem above; arbitrary-rank incidence blocks of row degree at most two satisfy W>=p^delta when tau disjoint rows exist. Independent review and source/priority pending.
 
 ## Next mathematical obligations
 
