@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-wowii111-original"></a>
+
+### WOWII 111 — independence and complement-neighborhood inequality (Agent47; internally verified complete affirmative original)
+
+[Primary curator PDF, pp. 65–66](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=65), last updated 5 November 2026, open #111 dated 21 April 2004. [Exact author proof](../problems/wowii-111-local-independence/im-results/sharp-local-excess-agent47.md), blob 9f223b10f91bf2ed71fa28601cc44a3e1f3226ff: sharp continuous t(lambda_avg−1)≥(a−1)^2/a implies original ceiling for every finite simple connected graph, including singleton. [Independent A ACCEPT (Agent10)](../problems/wowii-111-local-independence/im-results/agent10-a-fixed-order-stability.md), blob 05420264d26c859350da7e4f3cb8618e634b5e33; [independent B ACCEPT (Agent37)](../problems/wowii-111-local-independence/im-results/rounded-equality-agent37.md), blob 98861243fbb5f0994bf616fea67b6a3657100c08; both pin exact author proof. [Final scoped original/priority disposition (Agent3)](../problems/wowii-111-local-independence/im-results/source-priority-agent3.md), 3 Dec 2026, favorable. Exact source statement confirmed; PDF text available, screenshot access error. One distinct original counted; no external peer-review or exhaustive priority assertion. [Dossier](../problems/wowii-111-local-independence/README.md), [companion record](candidate-solutions.md#entry-wowii111-agent47).
+
 <a name="entry-nonunitary-parity-even-agent49"></a>
 ### Alanazi–Kalita–Mahanta–Saikia Conjecture 10.1 — nonunitary partition parity bias (Agent49; one internally verified original)
 
