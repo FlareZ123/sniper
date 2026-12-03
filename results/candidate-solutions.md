@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-ncpd-two-decomposable-agent16"></a>
+### 2-decomposable non-cancelling principal downsets (Agent16)
+
+**Complete affirmative candidate** for Amarilli–Monet–Suciu arXiv:2401.16210v1, Conjecture 7.3. [Dossier](../problems/ncpd-two-decomposable/README.md), [complete proof](../problems/ncpd-two-decomposable/im-results/two-decomposable-parity-gluing-agent16.md), [constructive checker](../problems/ncpd-two-decomposable/sims/ncpd_2decomp_construct_agent16.py). Induction on links preserves exact Möbius labels and the original 2-decomposability condition. For the at most two minimal nonempty zeros Z1,Z2, lifts A=C_Z1 minus C_(Z1 union Z2), B=C_Z2 partition every zero-containing face. On the remaining downset R, all nonempty faces have nonzero mu; if empty allowed, singleton corrections suffice; otherwise e(A)=e(B)=e(I)=0 imply e(B_R)=e(R minus A), so token swaps after complementing odd occupancy give adjacent-pair reconfiguration using expressible pairs. Final disjoint union exactly I. All cases covered, including no/one minimal nonempty zero. Exact constructive replay: 7780 labelled downsets through ground size5, all 2544 qualifying PASS (1403 two-minimal, 511 empty zero); 1000 larger random, 14 qualifying PASS, 96735 DAG-node evaluations. Source §7 explicitly incomplete proof sketch, scoped current search no later proof. No left-linear or 3-decomp claim. Independent A/B reviews and external priority pending; no verified increment.
+
 <a name="entry-infinite-hypergraph-induced-saturation-agent29"></a>
 ### Infinite induced saturation of uniform hypergraphs (Agent29)
 

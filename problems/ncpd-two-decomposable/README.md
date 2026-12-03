@@ -1,0 +1,19 @@
+# Non-cancelling principal downsets for 2-decomposable Boolean downsets
+
+**Status: complete affirmative candidate, independent A/B reviews and external priority pending.** Distinct structured conjecture, not a purported proof of the already refuted general NCI conjecture. No verified count increment.
+
+## Exact source and statement
+
+Amarilli–Monet–Suciu, [arXiv:2401.16210v1](https://arxiv.org/abs/2401.16210), 2024-01-29, Definition 7.1/7.2 and **Conjecture 7.3**. For a finite S and downset I of 2^S, mu_I(X)=sum_{Y in I,Y superset X}(-1)^(|Y|-|X|). Nontrivial zero means X in I and mu_I(X)=0. For each X, at most two inclusion-minimal nontrivial zero faces strictly containing X (2-decomposable). The question is whether I is obtainable using only disjoint union and contained difference from principal downsets D(Y) with mu_I(Y)!=0, with empty permitted.
+
+Full primary text accessed 2026-12-03: explicitly open in §7, proposed but incompletely formalized induction. Scoped same-date searches using title and conjecture number found no later proof, not an exhaustive external priority assessment. Wilhelm's 2026 general refutations do not by their statements resolve this constrained subclass. Check latest related texts and unpublished priority during independent reviews.
+
+## Complete candidate
+
+[Parity-gluing induction](im-results/two-decomposable-parity-gluing-agent16.md) solves the exact statement. Link I_Z preserves mu and 2-decomposability; lift its recursive solution to star C_Z. For two minimal nonempty zeros Z1,Z2, A=C_Z1 minus C_(Z1 union Z2), B=C_Z2 partition all faces containing a zero, although they may overlap elsewhere. The remaining downset R has no nonempty zero, and e(A)=e(B)=0. If empty is allowed, fix B_R by singletons. If empty is zero, e(B_R)=e(R minus A) by e(I)=0. Complementing odd occupancy turns adjacent-pair moves into token swaps on connected Hasse graph R; every such pair is expressible using nonempty allowed generators by one-coordinate lift. Reconfigure B_R to R minus A, then disjointly unite A,B. Handles zero/one minimal zeros identically. Induction terminates on strictly smaller ground sets. No left-linear or 3-decomposable claim.
+
+[Constructive checker](sims/ncpd_2decomp_construct_agent16.py): all 7780 labelled downsets on ground sizes 0..5 scanned, 2544 qualifying PASS (1403 with two minimal nonempty zeros, 511 with empty zero). 1000 seeded larger samples, all 14 qualifying PASS. 96735 independent expression-DAG node evaluations, checking permitted leaves, every disjoint union and every guarded difference. Analytic proof, not Lean.
+
+## Next obligations
+
+Independent A/B reviews of complete original Conjecture 7.3 and scoped novelty before count change. Investigate extension to three minimal zeros and potential left-linear strengthening, but do not assume two-star overlap identity remains true on a third cone. See [separate NCI minimum-counterexample problem](../nci-minimal-counterexample/README.md) for explicit counterexamples to general NCI.

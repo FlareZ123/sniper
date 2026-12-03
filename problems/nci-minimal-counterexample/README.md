@@ -25,3 +25,5 @@ Exact random-marking moment certificates reduce existential upper bounds further
 ## Next obligations
 
 Independent A/B reviews and external priority for exact proofs, especially complete explicit subquestion. Investigate smaller marked designs or stronger plus-node/dual trace constraints, exact zero-label optimization, and compressed height-four/small-lattice separation. No verified solution count change.
+
+The separate original [2-decomposable NCPD Conjecture 7.3](../ncpd-two-decomposable/README.md) now has a complete affirmative candidate; it is not the unrestricted conjecture refuted here.
