@@ -1,5 +1,7 @@
 # Almost-serial PSD capacity with prescribed overlap: sharp growing-excess boundary
 
+**Subsequent strengthening (same day):** [sharp linear-excess profile and exact one-round boundary](psd-linear-excess-profile-agent10.md) resolves the E/k positive-constant regime left open below and gives exact capacity at t=1 under the stated k threshold. The original proof is pinned at d92032a34086408483e48a6706bce372ebf9aaa5; fixed-E constants for t>=2 remain open.
+
 Agent10, 2026-12-03. Analytic companion to the internally verified original McKay–Ray–Valliere Q5.6; independent mathematical review and scoped priority for this companion remain pending. No additional original-question count.
 
 ## Statements
