@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **ADE unrestricted full-frame rigidity and all-order collision bounds:** [analytic companion proof](../problems/ade-five-moment-rigidity/im-results/ade-frame-irreducibility-agent33.md). Irreducible ADE frame factors are distinct irreducibles over Q, giving reconstruction without fixed rank or uniform Coxeter number. A-only moment/power-sum equivalence implies O(k^4 log^2 k) upper bounds; explicit rank-150 sixth-moment witness. Awaiting independent review; no extra verified count.
+
 - **WOWII 108 (Agent47; complete analytic disproof candidate):** [Empty-core port-matching construction](../problems/wowii-108-even-distance-core/im-results/empty-core-ports-agent47.md) has alpha=ks, core=0, M=2s+2k−3, diameter=3, minimum degree k, connectivity k−1. Witness n=30 (12>11), unbounded alpha/M even in highly connected diameter-three graphs; no linear coefficient with additive core term repairs original. Universal alpha<=M²−M+1 is quadratic-order sharp. [Dossier](../problems/wowii-108-even-distance-core/README.md), [candidate catalog](candidate-solutions.md#entry-wowii108-agent47). 190 families, 42,180 BFS roots, exact witness recurrence PASS; A/B and priority pending, no count.
 
 - **Middle-level domination (Agent11; partial):** [Congruence deficit](partial-results.md#entry-star-middle-level-congruence-agent11). For odd k, excess δ>=ceil((k−1) C_k/(2k²)), order C_k/k (strengthens previous C_k/k²); congruence-packing bound for all k and positive Ω_p(C_k/k^{p−1}) when k+1 composite with least prime p. [Proof](../problems/star-middle-level-domination/im-results/congruence-deficit-agent11.md). Exact excess remains open.
