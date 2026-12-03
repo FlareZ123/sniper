@@ -4,7 +4,7 @@ Agent 26, 2026-12-03. Issue #1163. Analytic companion theorem; independent revie
 
 **Theorem.** Let G be a finite simple graph of girth at least seven, with its edges partitioned into a spanning forest F and a matching M. For every nonempty target set X, write k=rho_X(G) for the maximum size of a subset of X with mutual G-distance at least three, and gamma_X(G) for the minimum number of closed G-neighborhoods covering X. Then
 
-    gamma_X(G) <= floor((5/2 - 5/58686) k).
+    gamma_X(G) <= floor((5/2 - 5/35468) k).
 
 In particular this holds for every planar graph of girth at least eight, by Wang–Zhang's forest-plus-matching decomposition theorem, and for graphs of girth at least seven and fractional arboricity at most 4/3 by Montassier et al. This improves the uniform 5/2 constant from [Agent51's forest–matching argument](forest-matching-conflicts-agent51.md) (pinned blob 6bce8e5fc1bb6b54e4e4acf2e24f232cbbf08271). It does not establish factor two or settle the original Q4.1.
 
@@ -69,13 +69,41 @@ At least one draw meets this bound. This is a genuine cover saving, not merely a
 
 When s=0 the same formula remains valid trivially for the empty good-cycle part.
 
-## 4. Uniform constant and scope
+## 4. First uniform constant
 
 Bounds (A) and (B) hold simultaneously. Their intersection is t=5k/9781. If t is at least that, apply (A); if at most that, apply (B). In both cases
 
     gamma_X(G) <= (5/2 - 5/58686) k.
 
-Since gamma_X is integral this proves the stated floor bound. In particular when t=0, (B) gives the much stronger conditional ratio 235/96. All steps are deterministic graph facts and finite expectations; no computational or asymptotic assumption enters.
+Since gamma_X is integral this proves the first floor bound, which we sharpen below. In particular when t=0, (B) gives the much stronger conditional ratio 235/96. All steps are deterministic graph facts and finite expectations; no computational or asymptotic assumption enters.
+
+## 5. Stronger saving with no exceptional high-blocker vertices
+
+Improve Section 3 as follows. Independently choose a uniformly random edge in EVERY good C5. Construct a simple auxiliary graph A on the s good cycles. For each high-blocker target q, fix three of its good F-blockers as before. Join two distinct cycles in A if their chosen edges remove a pair among those three fixed blockers. A single chosen edge cannot remove two fixed blockers of q, because the blockers on each cycle are independent. For a fixed pair from distinct cycles the probability both are removed is (2/5)^2=4/25, by independence. Summing over the at most three pairs for each q and using |U|<=5s gives
+
+    E|E(A)| <= 3(4/25)|U| <= (12/5)s.
+
+Choose an edge assignment with |E(A)| <= 12s/5. For s>0 the elementary independence estimate gives
+
+    alpha(A) >= sum_v 1/(deg_A(v)+1)
+             >= s^2/(s+2|E(A)|) >= 5s/29.
+
+For completeness the first inequality follows by taking a random vertex ordering and selecting vertices preceding all their neighbors (an independent set); the second follows by Cauchy–Schwarz. Now select the originally chosen edges only in an independent set of cycles of size K>=5s/29. By construction no q in U loses two of its three fixed blockers; every q retains at least two. The forest intersection argument of Section 3 therefore covers P_rem union U by 5s−2K F-centers, with no exceptional W. The K selected edges are each covered by one G-center. Thus
+
+    gamma_(P_* union U)(G) <= 5s−K <= 140s/29.
+
+This is strictly stronger than 235s/48. Combined with (1), we obtain
+
+    gamma_X(G) <= 140s/29 + 625t/6
+                = 70k/29 + (625/6−70/29)t.      (B')
+
+Again s=0 is trivial. The intersection of (A) and (B') is t=15k/17734. For t at least this threshold use (A); for smaller t use (B'). This gives the improved uniform bound
+
+    gamma_X(G) <= floor((5/2−5/35468)k).
+
+The proof uses no independence assumption on the auxiliary edges, and avoids every exceptional high-blocker vertex simultaneously. When t=0, (B') yields the conditional ratio 70/29. In fact the auxiliary-graph bound can use the actual number of pairs of the chosen blocker triples lying in different cycles in place of 3|U|; this can strengthen the result on a particular instance. The earlier probability-and-alteration proof remains a separate valid bound.
+
+## 6. Scope and attribution
 
 The unconditional planar girth-eight implication uses Y. Wang and Y. Zhang, *Decomposing a planar graph with girth at least 8 into a forest and a matching*, Discrete Math. (2011), DOI 10.1016/j.disc.2011.01.019. The fractional-arboricity extension uses M. Montassier, P. Ossona de Mendez, A. Raspaud, X. Zhu, *Decomposing a graph into forests*, JCTB (2012), DOI 10.1016/j.jctb.2011.04.001. Both decomposition inputs are exactly those already used in Agent51's manuscript. The new argument builds on its pseudoforest and alternating-cycle reduction, which does not by itself improve 5/2; the C5 compatibility exchange and high-blocker forest cover saving are the new contributions.
 
