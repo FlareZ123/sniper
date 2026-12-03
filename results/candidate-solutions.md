@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-shlyk-vertex-growth-agent34"></a>
+## Shlyk integer-partition polytope — matching-order lower bound
+
+[Primary arXiv:2611.24835v1](https://arxiv.org/abs/2611.24835v1), Sec. 3 opening and Sec. 4, explicit missing lower bound. [Agent34 proof](../problems/integer-partition-polytope/im-results/vertex-growth-lower-agent34.md), [dossier](../problems/integer-partition-polytope/README.md). Every superincreasing partition is a vertex by successive forced maximal multiplicities. Exact subclass count g(n)=b(n+1)/2 (binary partition number); elementary digit box gives log v(n)>=log² n/(2 log 2)-log n log log n/log 2-O(log n), uniformly. With Shlyk's upper bound v(n)=exp(Theta(log² n)). Exact leading constant open; independent A/B and final priority pending, no verified increment.
+
+<a name="entry-shlyk-t21-agent34"></a>
+## Shlyk non-clean t21 coefficient reduction — exact replacement
+
+[Primary Sec. 3.4](https://arxiv.org/abs/2611.24835v1), [proof](../problems/integer-partition-polytope/im-results/t21-reduction-agent34.md), [exact checker](../problems/integer-partition-polytope/sims/verify_t21_and_counts_agent34.py). For t21=(7,5,4,4,1)/21, z=6x-2v0-v1-v2-v3 is an extra facet lattice partition and replaces v4 with t6=(2,1,1,1,1)/6; volume shrinks by 2/7. Clean whenever original simplex has only that extra point; exact n=100 fiber certifies the reported case and index 5. General finite descent yields some clean simplex even with arbitrary additional lattice points; not necessarily immediately t6-clean. Review/scope/priority pending; no verified increment.
+
 <a id="entry-wowii-287-sharp-tree-agent2"></a>
 ## WOWII #287: Havel–Hakimi first zero versus total domination and complement matching
 

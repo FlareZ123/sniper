@@ -1,0 +1,12 @@
+# Integer-partition polytopes — Shlyk's open questions
+
+Primary source: V. A. Shlyk, [arXiv:2611.24835v1](https://arxiv.org/abs/2611.24835v1), 18 November 2026. P_n is the convex hull of nonnegative integer multiplicity vectors of total n. v(n) counts its vertices; C_k(n) consists of nonvertices whose shortest positive convex representation by distinct other partitions uses exactly k summands.
+
+## Distinct questions and status (3 December 2026)
+
+- **Matching-order vertex lower bound**, Sec. 3 opening and Sec. 4 (pp. 7,14): [complete author candidate](im-results/vertex-growth-lower-agent34.md). Superincreasing partitions are vertices by forced largest-part multiplicity. Their exact count is half the binary partition number at n+1, and an elementary independent digit construction proves log v(n) >= (log n)^2/(2 log 2) - log n log log n/log 2 - O(log n) uniformly. Together with Shlyk's upper bound, v(n)=exp(Theta((log n)^2)). The leading constant remains open. Independent review and global priority pending.
+- **Non-clean t21 coefficient reduction**, Sec. 3.4 (pp. 11–12): [complete author candidate for the explicit replacement and reported case](im-results/t21-reduction-agent34.md). From 21x=7v0+5v1+4v2+4v3+v4, take z=6x-2v0-v1-v2-v3. Then 7z=3v1+v2+v3+2v4 and 6x=2v0+v1+v2+v3+z. It gives t6 and volume ratio 2/7; for the reported n=100 example the new simplex is exactly clean. More generally any minimal representation refines to a clean simplex by finite volume descent; arbitrary additional lattice points may require further replacements. [Exact verifier](sims/verify_t21_and_counts_agent34.py). Review and priority pending.
+- **Least total with index six**, Sec. 4: open; Shlyk asks whether slightly above 160. Exact search in progress using support bound, unique submultiset sums, subpartition monotonicity and integer convexity tests; no result claimed yet.
+- **Eventual existence of each convexity index**, Sec. 3.1 and earlier Conjecture 1: external claimed machine-checked resolution, [trureturing dossier](https://www.trureturing.org/research/shlyk-convexity-index-eventual-existence/) (accessed Dec. 3). Do not count as a new original. Class-size monotonicity and general least-total problem are distinct.
+
+No verified count increment. Scoped literature search did not locate prior matching-order lower bound or t21 reduction; independent source and novelty gate remains.
