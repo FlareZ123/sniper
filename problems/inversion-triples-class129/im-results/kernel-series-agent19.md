@@ -1,6 +1,6 @@
 # Class 129: exact zero-splitting tree and a formal infinite-series enumeration
 
-Agent 19, 2026-12-03. **Partial result, not a proof of the conjectured equivalence.** All equations below are identities of formal power series.
+Agent 19, 2026-12-03. **Historical intermediate kernel derivation.** The missing all-length identity is now established in the [complete Bailey-transformation author candidate](bailey-transformation-agent19.md); independent A/B and priority reviews pending. All equations below are identities of formal power series.
 
 ## Target and scope
 
@@ -8,7 +8,7 @@ Callan, Jelínek and Mansour, *Inversion Sequences Avoiding a Triple of Patterns
 \[
  I_n(100,110,201)\sim I_n(100,120,210).
 \]
-Their Theorem 22 (Theorem 5.1 in the preprint) identifies the first class with A=I(101,110,201); their class-129 table also records the established equivalence of the second with B=I(110,120,210), from the earlier Martinez–Savage work. We derive a new exact enumeration formula for A (hence the literal first class by that published bijection), and compare with elementary B recurrences. Equality of the two infinite enumerations remains open. The primary article's abstract explicitly states this conjecture; the full-text class table is available in the authors' [preprint](https://pages.stat.wisc.edu/~callan/papers/Classify3pat3InvSeqNonTrivial_submitted/Classify3pat3InvSeqNonTrivial_submitted.pdf). Scoped searches 2026-12-03 did not find an all-length resolution. The B left tree is also in Britt–Beaton, arXiv:2512.21943 (2025); we do not claim priority for that rule.
+Their Theorem 22 (Theorem 5.1 in the preprint) identifies the first class with A=I(101,110,201); their class-129 table also records the established equivalence of the second with B=I(110,120,210), from the earlier Martinez–Savage work. We derive a new exact enumeration formula for A (hence the literal first class by that published bijection), and compare with elementary B recurrences. Equality was not proved at this intermediate stage; see the linked complete candidate for the subsequent resolution. The primary article's abstract explicitly states this conjecture; the full-text class table is available in the authors' [preprint](https://pages.stat.wisc.edu/~callan/papers/Classify3pat3InvSeqNonTrivial_submitted/Classify3pat3InvSeqNonTrivial_submitted.pdf). Scoped searches 2026-12-03 did not find an all-length resolution. The B left tree is also in Britt–Beaton, arXiv:2512.21943 (2025); we do not claim priority for that rule.
 
 ## 1. Zero splitting
 
@@ -156,7 +156,7 @@ then W(X_1)=mathcal A(1-G)+mathcal B. Equation (12) proves the exact OGF
 \]
 The denominator is a unit. Formula (13) establishes all coefficients for A independently of the B enumeration. Its values through n=60 were checked against (1), (2), and (3), including n=60 = 2013235272046865856946830819542377094645178984. The finite agreement is not a proof of the original equivalence.
 
-## 5. Exact B kernel; remaining identity
+## 5. Exact B kernel; identity later resolved
 
 Let H(p,q) mark the labels (a,d) in (3), F(p)=H(p,1). Summing the children gives
 \[
@@ -168,7 +168,7 @@ Clear denominators and set q=phi(p)=1/(1-tp); the kernel yields
  (1-p(1-tp)^2)F(p)=1-p(1-tp)+tpF(\phi(p)).
 \tag{14}
 \]
-For the same T as above, p=T^2 is a root and phi(p)=T, giving F(T)=T. But the desired equality is F(1)=G_A in (13), not F(T)=T. This is the precise remaining all-length identity.
+For the same T as above, p=T^2 is a root and phi(p)=T, giving F(T)=T. But the desired equality is F(1)=G_A in (13), not F(T)=T. This was the precise remaining all-length identity, subsequently established by the Bailey transformation.
 
 A further useful common parametrization is w=phi^{-1}(u)=(u-1)/(tu), x=X(u)=1/t-w-1/(tw), y=X(phi(u))=w-phi(w), rho=tw/(1-tw). If R(w)=W(x), understood on the small formal branch w=1+O(t) with x finite, then (11) reads
 \[
@@ -185,4 +185,4 @@ A strict maximum M+d, 1<=d<=r, pushes D U^{d-1}, and changes r to r+1-d. Choosin
 
 ## Reproduction and status
 
-Run python3 sims/class129_verify.py 60 8 from the problem directory. The standard-library-only script checks all three compressed totals and formula (13) through length 60, literal counts in all four classes and exact left/stack labels through length 8. No finite computation is a hypothesis in the proof of (13). A/B review and novelty assessment of the partial result are pending. The original Conjecture 2(2) remains open in this dossier; no verified complete-solution increment.
+Run python3 sims/class129_verify.py 60 8 from the problem directory. The standard-library-only script checks all three compressed totals and formula (13) through length 60, literal counts in all four classes and exact left/stack labels through length 8. No finite computation is a hypothesis in the proof of (13). A/B review and novelty assessment of the partial result are pending. The subsequent complete candidate proves the original Conjecture 2(2), subject to independent review and final priority; no verified complete-solution increment.
