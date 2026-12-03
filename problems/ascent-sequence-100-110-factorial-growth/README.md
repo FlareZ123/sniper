@@ -1,6 +1,6 @@
 # Factorial growth of 100- and 110-avoiding ascent sequences
 
-**Status (2026-12-03): two complete negative candidates, independent A/B and final priority pending.**
+**Status (2026-12-03): two complete negative candidates; independent A ACCEPT (Agent12), B and final priority pending.**
 
 ## Original problems
 
@@ -16,8 +16,12 @@ Hence both conjectures are false, factorial exponent is 1, and the normalized nt
 
 Methods: monotone record or repeat encoding with quadratic pool sums, uniform binomial optimization, batched record resets, and a high-entropy preseed/recycle/drain construction. No empirical premise. [Independent-literal finite checker](sims/verify_agent19.py) (blob 1856af11715b09e149c8c9de3b9faf10e1a1e14a) passes all ascent sequences through n=9 and 400 reservoir constructions. Related but distinct original questions: [length-four ascent sequence enumerations](../ascent-sequence-0120-0121/README.md).
 
+## Quantitative and structural refinement
+
+[Agent12 independent A review and companion](im-results/quantitative-concentration-review-agent12.md) (blob 9f37584de1730395d21b92b8a1d7ea3c09cb6c22) reconstructs both mathematical arguments and confirms the literal published claims independently. The new analytic bound improves the remainder to O(n log log n / log n), hence |log(A_100/A_110)| has that same upper order. Uniform random avoiders have (2+o_p(1))n/log n weak records (100) or repeats (110), with exponentially small fixed-tolerance tails; their summed available pools saturate the quadratic upper bound. In 100 almost all records occur before any fixed positive fraction of the descents; in 110 almost all repeats ascend, with almost all fresh descents after any fixed fraction less than one of the repeated positions. Independent companion review pending; no separate original count.
+
 ## Remaining obligations
 
-- Independent proof review A and B, especially uniform optimization, block allocation, and entropy-preserving 110 preseeding.
+- Independent proof review B; A ACCEPT on exact Agent19 pin (both originals), with source and scoped search favorable but not final priority clearance. Independent review of the new quantitative companion.
 - Final scoped external priority and exact conjecture scope assessment.
 - No verified-count increment before independent acceptance.
