@@ -1,0 +1,7 @@
+p=3 Y=3 k=7 N=3327 fiber=8 exact
+p=4 Y=3 k=9 N=246093 fiber=10 exact
+p=3 Y=4 k=10 N=283988 fiber=11 exact
+p=5 Y=3 k=11 N=31240857 fiber=12 exact
+p=3 Y=5 k=13 N=22719145 matrix identities exact
+p=4 Y=4 k=13 N=205078124 matrix identities exact
+88 parameter pairs: integrality, distinctness, primitive weights, both kernels, feasibility, and zero incidence verified.
