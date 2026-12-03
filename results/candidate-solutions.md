@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-complete-mixability-projection-converse-agent31"></a>
+### Wang Open Problem 6 — projection-wise complete mixability is not sufficient
+
+**Complete negative candidate for unconditional implication, A/B and final priority pending.** [Exact target](../problems/complete-mixability-projection-converse/README.md), [proof](../problems/complete-mixability-projection-converse/im-results/circular-projection-counterexample-agent31.md) blob `dbf74ce318d6fb6116bfa6e47e3023ef4d873ed3`. For every integer n>=4 in dimension two, line projections admit constant sums but the vector law does not. A mixture of an atom at zero and eight circles about a tiny nonzero translate has expected active count 5/2; one or zero active slots cannot realize the target, two would force finite distinct-center circle intersections. Projected density >=2/5 via rational eight-circle weights; symmetric reflection mass and PWW 2013 Thm 3.4 residual n-mix give exact scalar packets. A single circle suffices n>=5; smoothing and same-center radial mixing yield C-infinity density positive on disk interior (or positive lower density on disk). Wang 2015 §2.5 OP6, source p.15 checked; no earlier converse counterexample located in scoped searches. Extra-assumption classification and n=3 not resolved. No verified increment.
+
 <a name="entry-minimal-cayley-independence-ratio-agent32"></a>
 ### Babai — arbitrarily small independence ratio of minimal Cayley graphs
 
