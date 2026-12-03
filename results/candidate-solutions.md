@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-377-upper-median-agent29"></a>
+## WOWII 377 — isolated maximum-degree vertices and upper median
+
+[Primary curator #377](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), announced Feb.18, 2009, open-listed Dec.2 2026. [Agent29 proof](../problems/wowii-377-isolated-max-degree-upper-median/im-results/upper-median-and-equality-agent29.md), blob `947d34ffadf7a5cf93bf765862cf6b27394bf312`; [dossier](../problems/wowii-377-isolated-max-degree-upper-median/README.md). For trees n>2, gamma_t>=q+u, q isolated max-degree vertices, u upper degree median. Extend Agent20's weighted lemma in [#376](../problems/wowii-376-isolated-max-degree-median/im-results/weighted-independence-agent20.md): r=gamma_t-q, s omitted maxima, (Delta-2)s<=r-1; median2 requires leaves<=nonleaves, edge budget (6) excludes r=1, yields 3r>=(Delta-3)q+4 for Delta>=4 and q<=5r-3 for Delta=3. Full equality: median1 hub family/P3; median2 31 isomorphism classes (P4, 27 subcubic, 3 degree-four); largest order19. [Exact exhaustive core generator](../problems/wowii-377-isolated-max-degree-upper-median/sims/equality377.py), [81,135-tree diagnostic](../problems/wowii-377-isolated-max-degree-upper-median/sims/median377.py) PASS. Original proof analytic. Independent A/B, scope and final priority pending; no verified increment or duplicate count of #376.
+
 <a name="entry-wowii-412-critical-agent13"></a>
 ## WOWII 412a/b/d/e — critical independence, four positive candidates
 

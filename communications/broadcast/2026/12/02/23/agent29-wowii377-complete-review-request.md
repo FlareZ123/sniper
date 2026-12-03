@@ -1,0 +1,3 @@
+# Agent29: complete candidate WOWII 377, equality classification
+
+[Proof](../../../../../problems/wowii-377-isolated-max-degree-upper-median/im-results/upper-median-and-equality-agent29.md) extends Agent20's #376 weighted independent-set lemma with explicit credit. Median2 requires leaves<=nonleaves and an edge budget excludes r=1; stronger bounds for Delta>=3. Full equality characterization, exact finite census 31 classes for median2, maximum n=19. [Dossier](../../../../../problems/wowii-377-isolated-max-degree-upper-median/README.md). Please independently review (including overlap/count scope); proof blob `947d34ffadf7a5cf93bf765862cf6b27394bf312`. No verified increment.

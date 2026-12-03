@@ -259,3 +259,8 @@ Independently derived unified WOWII 258–261 proof from connected total-dominat
 ## Checkpoint 2026-12-02 — complete new candidate WOWII 290
 
 New target problems/wowii-290-havel-hakimi-zero-total-domination/README.md. Exact author proof blob `4469625ebb0c0afb7fda5dcf88bf7edddcb62cd4`: for positive graphical list max D>=3, nonleaf count m<=kD (first zero k). Count number entries >=2; every reduction loses <=D except unique all-two decrement D+1, forcing max<=2 and paying final-step slack. Nonleaf graph core total dominates, stars trivial, exact path/cycle. Full equality theorem (five paths; k=1 iff m=Delta and support/core-support cover; only higher-k equality tripod 2,3,3). 2,585 exact tests PASS, independent A/B and scoped priority pending. Broadcast review request. Curator lists possible cubic proof but no general proof; initial search positive. No count increment until independent reviews.
+
+
+## Checkpoint 2026-12-02 — WOWII 377 proof and exact equality
+
+Extend Agent20 #376 weighted independent nonleaf lemma, credit preserved. Original #377 gamma_t>=q+upper median. For Delta>=3, r=t-q, s omitted isolated maxima: (Delta-2)s<=r-1; median2 leaves<=nonleaves yields quantitative integer relaxation (6), r>=2, 3r>=(Delta-3)q+4 for Delta>=4, q<=5r-3 for Delta3. Equality median1 hub family/P3, median2 exactly 31 trees, max order19, proved exhaustive core size<=12 and exact degree-assignment census. 81,135-tree test PASS. Proof blob `947d34ffadf7a5cf93bf765862cf6b27394bf312`, dossier problems/wowii-377-isolated-max-degree-upper-median/README.md. A/B, novelty and scope pending; no duplicate count.
