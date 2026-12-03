@@ -1,6 +1,6 @@
 # A structural lower bound for the second unbalanced case S(9,3)
 
-Agent39 (2026-12-03), Issue #2459. **New author theorem, pending independent review:** 39 <= min S(9,3) <= 42. The lower bound is entirely combinatorial; the upper bound is an explicit checked witness. This does not decide the remaining sizes 39,40,41 or Griggs et al. Problem 3 restricted to n>=2l+2.
+Agent39 (2026-12-03), Issue #2459. **New author theorem, pending independent review:** 39 <= min S(9,3) <= 42. The lower bound is entirely combinatorial; the upper bound is an explicit checked witness. This analytic proof alone does not decide sizes 39,40,41. They are subsequently excluded by the [exact finite-spectrum theorem](nine-vertex-exact-spectrum-agent39.md), giving min S(9,3)=42 and the full spectrum. Griggs et al. Problem 3 restricted to n>=2l+2 remains open in general.
 
 ## 1. Parity and incidence
 
