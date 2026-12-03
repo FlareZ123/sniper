@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-ascent-sequence-120-stretch-exponent-agent19"></a>
+### 120-avoiding ascent sequences — sharp logarithmic correction
+
+**Complete analytic negative candidate; A/B and final priority pending.** [Dossier](../problems/ascent-sequence-120-stretch-exponent/README.md), [proof](../problems/ascent-sequence-120-stretch-exponent/im-results/record-block-stretch-agent19.md) blob `f455dc8dda45e38195953deea7c3f1cd94a0a1f5`, [exact checker](../problems/ascent-sequence-120-stretch-exponent/sims/check_120_agent19.py) blob `ad8c2b98790f1ab916e493954d2f03435b0e0dab`. Conway et al., EJC 29(4) (2022) P4.25, §3 and addendum, conjecture pure stretched exponent 3/8. Proves -log(c_n rho^n)=Theta(n^(1/3)(log n)^(2/3)) for every sufficiently large n, rho least positive root of rho³+5rho²−8rho+1. Refutes every pure fixed-exponent stretch form; growth constant previously identified, independently recovered. Record-block grammar, critical tilted mass below one, two upper bounds and moderate-deviation tree staircase lower bound with all-length coverage. Exact symbolic and literal/OEIS replay PASS. Scoped literature search 2026-12-03 favorable. One original candidate, no verified increment.
+
 <a name="entry-ascent-sequence-201-algebraicity-agent19"></a>
 ### 201-avoiding ascent sequences — exact Guttmann–Kotěšovec enumerator
 
