@@ -1,6 +1,6 @@
 # WOWII 369 — Havel–Hakimi first zero and degree modes
 
-**Status:** Complete negative original-problem candidate; independent A/B and scoped source-priority confirmation pending. No verified-count increment.
+**Status:** Complete negative original-problem candidate; independent A ACCEPT; B and final source-priority adjudication pending. No verified-count increment.
 
 The [primary WOWII list](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), #369 (18 February 2009), indexed 2 December 2026 as open, asserts gamma_t(T)>=dd_mode(T)+(n mod 2)k(T) for trees of order n>2, where k is the first Havel–Hakimi step introducing a zero. Distinct from #368, already disproved in the [2009 DeLaVina–Larson–Pepper–Waller manuscript](https://www.uhd.edu/documents/academics/sciences/boca2009-dlpw.pdf).
 
@@ -15,3 +15,5 @@ The original #369 is distinct from #368; the fixed-s envelope and classification
 [Degree-sequence realization companion](im-results/degree-sequence-realization-agent30.md): exact minimum total domination over realizations of any tree degree sequence by two tail inequalities and constructive forest contraction; sharp 15/14 asymptotic gap ratio over parity degree-sum lower bound and exact finite worst gap formula. 35,470 sequence +1,000 seeded construction/DP checks, 199 worst-gap witnesses. Earlier #368 minimum order also 29 with the same 13 minimizers; both parities certified. Review/priority pending, no additional original count.
 
 **Priority refinement:** Bar-Noy–Kosary–Peleg–Rawitz [arXiv:2611.06482](https://arxiv.org/abs/2611.06482) (Nov 2026) already announces forest minimum-realization characterizations and algorithms; independent derivation, not a new original. [Forest generalization and sharp closed gaps](im-results/forest-realization-gap-agent30.md): exact positive forest formulas, closed parity gap with period 28, ordinary Slater-gap maximum 1+floor((s-C)/8) for s>C (zero at s=C), sharp 9/8 asymptotic ratio. 13,990 forest sequences and 997 gap comparisons PASS; gap priority and review pending.
+
+[Independent A and partition-free minimum order](im-results/independent-a-analytic-minimum-agent4.md), exact author blob 6e585f74b85c3c251c206070932d5b333097c172. Direct 29-vertex witness, complete analytic exclusion below order 29 for both #368/#369, exact three degree profiles and 13-core classification without partition enumeration. Primary wording confirmed, scoped priority positive. Original ACCEPT; companions await review.
