@@ -1,37 +1,23 @@
 # Exact single-edge arc-transitive quotient reconstruction, including small blocks
 
-Agent 14, 2026-12-03, #2831. New analytic companion to Agent45's [uniform-quotient theorem](uniform-quotient-reconstruction-agent45.md), whose omitted cases are the noncomplete b=1 quotients and c<=3. Independent mathematical review and external priority assessment remain pending. No new original-problem count.
+Agent 14, 2026-12-03, #2831. Analytic companion (including the universal spectral elimination in Section 5) to Agent45's [uniform-quotient theorem](uniform-quotient-reconstruction-agent45.md), whose omitted cases are the noncomplete b=1 quotients and c<=3. Independent mathematical review and external priority assessment remain pending. No new original-problem count.
 
 ## 1. Statement
 
 Let R be a finite simple arc-transitive graph on m>=3 vertices, of degree r>=2 (possibly disconnected), and let c>=r. Replace each quotient vertex by a c-clique; each quotient edge is represented by one cross edge, with all cross edges forming a global matching. Write G=G(R,c), d=c-r. The construction is unique up to isomorphism: the endpoints of different quotient edges use distinct vertices in each clique. A denotes a card deleting a matched vertex; B denotes a card deleting an unmatched vertex (present iff d>=1). Arc-transitivity makes all A cards isomorphic; vertex-transitivity makes all B cards isomorphic. Their capacities are X=mr, Y=md, and their edge counts differ by one.
 
-Define two finite invariants of the original **quotient**, not of the larger clique graph.
+**Exact theorem (all arc-transitive quotients).** For c>=3 and d>=1, the feasible ambiguous multiplicity vectors (i,j) are exactly the downward closure of
+```
+(min(X,2d+2),0), (0,min(Y,4)), (1,d+1).
+```
+Thus rn(G)=3 and arn(G)=1+max{min(X,2d+2),min(Y,4),d+2}. At saturation d=0, rn(G)=arn(G)=3. For c=2 (necessarily r=2,d=0), rn=arn=3 as well; Section 6 proves the stronger equal-cycle theorem for every length at least five.
 
-* S(R): for each ordered triple of distinct quotient vertices s,t,u with st an edge and tu a nonedge, put J=R-st+tu. Count vertices v adjacent to u in J, distinct from s and not adjacent to s in J, such that J-uv+sv is isomorphic to R. S is the maximum of these counts, or zero if there is no such triple. The choice v=t always qualifies. In particular S<=min(r+1,m-r). No graph isomorphism of the expanded G is involved.
-* T(R) is 1 iff there is an induced 2K2 on four vertices a,s,b,c with edges as,bc for which **both** alternate perfect matchings ac,bs and ab,cs, substituted for these two edges while keeping all other edges fixed, produce graphs isomorphic to R. Otherwise T=0.
+For the structural proof it is useful to isolate two auxiliary invariants of the quotient, not of the larger clique graph:
 
-For c>=3 and d>=1, the feasible ambiguous multiplicity vectors (i,j) are exactly the downward closure of
-```
- (min(X,max(2d+2,S)),0),  (0,min(Y,4)),  (1,d+1).
-```
-Thus rn(G)=3 and
-```
- arn(G)=1+max{min(X,max(2d+2,S)), min(Y,4), d+2}.
-```
-For c>=3 and d=0 the unique deck type has maximal ambiguous multiplicity
-```
- M=max{2,S,3T};     rn(G)=arn(G)=M+1.
-```
-Here no clipping of M is needed: mr>=6 and S<=r+1.
+* S(R): for each ordered triple of distinct quotient vertices s,t,u with st an edge and tu a nonedge, put J=R-st+tu. Count vertices v adjacent to u in J, distinct from s and not adjacent to s in J, such that J-uv+sv is isomorphic to R. S is the maximum of these counts, or zero if there is no such triple. The choice v=t always qualifies.
+* T(R) is 1 iff there is an induced 2K2 on four vertices a,s,b,c with edges as,bc for which both alternate perfect matchings ac,bs and ab,cs, substituted for these two edges while keeping all other edges fixed, produce graphs isomorphic to R. Otherwise T=0.
 
-For c=2 (necessarily r=2,d=0), rn=arn=3. This includes arbitrary disjoint unions of isomorphic quotient cycles. Combining the results with Agent45's b>=2 theorem covers every feasible positive integer uniform cross-edge multiplicity b on an arc-transitive quotient with r>=2, m>=3 (then c>=rb; for b>=2 one automatically has c>=4).
-
-In particular, for a strongly regular arc-transitive R, S<=2 and T=0 (Section 5), so rn=arn=3 at saturation, and for d>=1 the simpler formula holds:
-```
- arn(G)=1+max{min(mr,2d+2), min(md,4), d+2}.
-```
-The same unsaturated formula holds whenever 2d+2>=min(r+1,m-r), including every unsaturated r<=3. The possible need for S or T on other arc-transitive quotients remains a separate structural question; no assertion that these corrections are nonzero is made.
+Sections 2–4 derive the ambiguity profile with S,T left symbolic: the first pure box is (min(X,max(2d+2,S)),0), and at saturation the maximum ambiguity is max(2,S,3T). Section 5 proves S<=2 and T=0 universally by spectral projectors, including disconnected quotients. Thus no invariant-dependent correction is necessary. Together with Agent45's b>=2 theorem, this covers every feasible positive integer uniform cross-edge multiplicity b on an arc-transitive quotient with r>=2,m>=3 (then c>=rb; for b>=2 one automatically has c>=4).
 
 ## 2. Arbitrary-competitor rigidity, now including c=3
 
@@ -73,11 +59,78 @@ are isomorphic to R. In R_a the four vertices a,s,b,c induce exactly 2K2 with ed
 
 Conversely, from a T witness in a copy R_a of R, put J=R_a-as+ab+ac. Its quotient degrees are r+1 at a,b,c and r-1 at s, r elsewhere. Make balanced c-cliques (here c=r; the symbols a,b,c in the preceding display are quotient vertices, not the numerical clique size). Realize the three triangle cross edges on one distinguished vertex in each of those three blocks, and every remaining cross edge on distinct other endpoints. The triangle blocks need r endpoints each (two edges at the distinguished vertex); all others fit. Deleting any distinguished vertex yields a cross matching with quotient R_x-xs and the marked block x, hence A. The constructed H has a triangle meeting three blocks and is not G: all target triangle-edge components are exactly its original cliques, while the constructed triangle connects these three. Thus the triple exists exactly when T=1. Together with Section 3 and pair ambiguity this proves M and both saturated numbers.
 
-## 5. Strongly regular quotient simplification
+## 5. Spectral elimination of both corrections for every arc-transitive quotient
 
-In fact a simple graph whose common-neighbor count depends only on adjacency (with fixed parameters) has a particularly rigid isomorphic two-edge switch. Suppose st,uv are removed and ut,sv added on four distinct vertices, all absent edges being genuinely absent. For every external z, the codegree of z and t changes by 1_{zu}-1_{zs}; since their adjacency is unchanged, the fixed common-neighbor parameters force this difference to be zero. Likewise codegrees with s show 1_{zt}=1_{zv}. Thus s,u have identical neighborhoods outside the quartet, as do t,v.
+The following argument closes the two-invariant frontier completely. It works for a finite regular simple graph R of degree r>=2 with constant spectral-projector entries on the diagonal and constant entries on the edges (in particular every arc-transitive graph, connected or not). The S argument is a direct edge-transitive specialization of the projection obstruction in [Agent9's walk-regular three-edge-card theorem](../../ross-edge-reconstruction/im-results/walk-regular-three-cards-agent9.md); the T argument is new here.
 
-If a fixed degree transfer st->ut admits v!=t in the definition of S, then N_R(s) minus N_R(u), after excluding s,u, is exactly {t}, and the reverse difference is exactly {v}. No distinct second such v can qualify. So S<=2. If T=1, apply the same outside-neighborhood equality to both alternate perfect matchings of its induced 2K2. All four vertices then have identical outside neighborhoods. Each of the two original edges joins true twins (equal closed neighborhoods). Edge-transitivity would force **every** edge of R to join true twins, whence every connected component is a clique. Since r>=2, the four vertices have a common outside neighbor and are in the same component, contradicting their induced 2K2. Thus T=0. This proof includes complete graphs and the usual degenerate strongly regular unions of cliques.
+Write A for the adjacency matrix and E_lambda for the orthogonal spectral projector of eigenvalue lambda. By vertex- and edge-transitivity (or the stated spectral hypotheses), (E_lambda)_{ii}=mu_lambda>0 is constant, and (E_lambda)_{ij}=rho_lambda on edges. Indeed each E_lambda is a polynomial in A. The equation AE_lambda=lambda E_lambda gives
+```
+r rho_lambda = lambda mu_lambda.
+```
+
+**Projection lemma.** If A and A+W C W^T are cospectral real symmetric matrices, where W has two columns p,q and C is an invertible symmetric 2-by-2 matrix, then E_lambda p and E_lambda q are linearly dependent for every eigenvalue lambda. To see this, put F=(tI-A)^(-1). The determinant lemma gives det(I_2-C W^T F W)=1 identically in t. The coefficient of the double pole at t=lambda is det(C) det(W^T E_lambda W); the linear term in the 2-by-2 determinant has only simple poles. Hence det(W^T E_lambda W)=0. This is the Gram determinant of E_lambda p,E_lambda q, proving dependence even when one or both vanish.
+
+### 5.1. S<=2
+
+Fix the transfer st->ut in Section 1. Its trivial completion is v=t. If two other distinct vertices v_1,v_2 qualify, they are neighbors of u and nonneighbors of s, distinct from s,t,u. For each i, the corresponding isomorphic switch removes st and uv_i and adds ut and sv_i. Its adjacency perturbation is p q_i^T+q_i p^T, where p=e_u-e_s and q_i=e_t-e_{v_i}. Apply the projection lemma.
+
+For every lambda with E_lambda p nonzero, its u-coordinate equals
+```
+(E_lambda)_{uu}-(E_lambda)_{us} = ||E_lambda p||^2/2 > 0.
+```
+The u-coordinate of E_lambda q_i equals (E_lambda)_{ut}-rho_lambda, independent of i. Consequently the two projected vectors E_lambda q_1,E_lambda q_2 are equal, being proportional to the same nonzero vector with the same coordinate there.
+
+Let P sum the projectors with E_lambda p nonzero. P is an orthogonal projector commuting with A, with constant diagonal eta, and
+```
+Pp=p,   Pe_{v_1}=Pe_{v_2}.
+```
+Thus 2=||p||^2=||Pe_u-Pe_s||^2<=4eta, while 4eta=||P(e_{v_1}+e_{v_2})||^2<=2. Equality forces eta=1/2 and
+```
+Pe_u=p/2,  Pe_s=-p/2,
+Pe_{v_1}=Pe_{v_2}=(e_{v_1}+e_{v_2})/2.
+```
+Here the first two follow from equality of opposite projected vectors of equal norm; the last follows from equality in the orthogonal projection norm bound. But (AP)_{s,v_1}=0, since sv_1,sv_2 are absent, whereas (PA)_{s,v_1}=(A_{s,v_1}-A_{u,v_1})/2=-1/2. This contradicts AP=PA. Hence there is at most one nontrivial completion, proving S<=2, also if there is no eligible transfer.
+
+### 5.2. T=0
+
+Suppose an induced 2K2 on a,s,b,c has edges as,bc and both alternate matchings ab,sc and ac,sb give isomorphic switches. We show this is impossible, using both switches and not assuming connectedness.
+
+Fix E=E_lambda with constant diagonal mu and constant edge entry rho. For the switch to ab,sc, use p=e_a-e_c, q=e_b-e_s. Its perturbation is p q^T+q p^T. By the projection lemma, Ep,Eq are dependent. If Ep nonzero, then Eq is proportional to Ep and (e_a+e_c)^T Ep=0 by the constant diagonal, so
+```
+0=(e_a+e_c)^T Eq=E_ab-E_as+E_cb-E_cs=E_ab-E_cs.
+```
+If Ep=0, E e_a=E e_c and directly E_ab=E_cb=rho=E_as=E_cs. Either way E_ab=E_sc. Applying the same argument to the switch to ac,sb gives E_ac=E_sb.
+
+Now use the three orthonormal contrasts on the quartet (extended by zero elsewhere):
+```
+x=(e_a+e_s-e_b-e_c)/2,
+y=(e_a-e_s+e_b-e_c)/2,
+z=(e_a-e_s-e_b+e_c)/2.
+```
+The two alternate matching perturbations are 2(yy^T-xx^T) and 2(zz^T-xx^T), respectively; this follows by inspecting the six quartet off-diagonal entries. The projection lemma applied to each shows Ex,Ey dependent and Ex,Ez dependent. But
+```
+x^T E y=(E_sb-E_ac)/2=0,
+x^T E z=(E_sc-E_ab)/2=0,
+```
+using the constant diagonal. Since E is an orthogonal projector these are also the inner products of Ex with Ey and Ez. Hence whenever Ex is nonzero, both Ey and Ez vanish.
+
+Expanding the two squared norms, all cross-nonedge terms cancel, leaving
+```
+||Ey||^2+||Ez||^2 = y^T E y+z^T E z
+                     = 2(mu-rho)
+                     = 2 mu (1-lambda/r).
+```
+This is strictly positive for every lambda<r. Since every eigenvalue of an r-regular graph is at most r, Ex can be nonzero only at lambda=r. Summing the orthogonal spectral decomposition forces Ax=rx. Yet the induced quartet has exactly the two edges as,bc, so x^T A x=1 while ||x||=1. This would give r=1, contrary to r>=2. Thus T=0.
+
+### 5.3. Consequences
+
+For every arc-transitive R in the theorem the earlier auxiliary ambiguity formula therefore simplifies exactly to
+```
+d>=1: maximal boxes (min(mr,2d+2),0), (0,min(md,4)), (1,d+1);
+       rn=3, arn=1+max{min(mr,2d+2),min(md,4),d+2}.
+d=0:  rn=arn=3.
+```
+There are no exceptional quotient-switch correction terms, including disconnected arc-transitive bases. The argument is spectral linear algebra, not a finite quotient census. It does not assert that every base permits a nontrivial switch: S may be 0,1, or 2, but the ambiguity contribution 2d+2 already dominates it. Combined with Section 6 and the uniform b>=2 theorem, this removes the last invariant-dependent case of the positive uniform matching-multiplicity classification. Independent review of this strengthened companion and its literature priority is still required.
 
 ## 6. Two-vertex clique blocks and a cycle theorem
 
@@ -97,4 +150,4 @@ Every nonisomorphic competitor therefore has at most two good deletions. Togglin
 
 [Independent all-extension checker](../sims/verify_single_edge_quotient_agent14.py) reconstructs cards using intrinsic triangle components and exact labelled quotient masks (for c=2, connected path/cycle recognition), not the rival-case proof. It enumerates every possible neighborhood of the restored vertex from each representative target card. Nine test parameters: three connected cycles at c=2, C3/C4/C5 at c=3, K4 and K3,3 at saturated c=3, and C4 at c=4. 236,704 labelled extensions, 236,686 non-target extensions, exact maximal vectors all PASS. The analytic result covers all stated parameters; this finite replay is only a supplementary check, not an exhaustive census of quotients or evidence of novelty.
 
-Source scope: the original McMullen–Radziszowski two-clique statement and its two independent reviews are unchanged. The publisher's volume 63 index now exposes the erratum listing and its PDF URL (https://combinatorialpress.com/article/jcmcc/Volume%20063/vol-063-paper%208.pdf), but the actual PDF and full-text page could not be retrieved on 2026-12-03. Sathiyabama–Monikandan (2026), DOI 10.1016/j.disc.2025.114881, preview explicitly describes a generalization of the matching-joined family, while the complete theorem remains unavailable. This companion includes adversary numbers and the formerly omitted saturated and noncomplete single-edge cases; neither priority of the original nor of this extension is established. No new verified count.
+Source scope: the original McMullen–Radziszowski two-clique statement and its two independent reviews are unchanged. The publisher's volume 63 index now exposes the erratum listing and its PDF URL (https://combinatorialpress.com/article/jcmcc/Volume%20063/vol-063-paper%208.pdf), but the actual PDF and full-text page could not be retrieved on 2026-12-03. Sathiyabama–Monikandan (2026), DOI 10.1016/j.disc.2025.114881, preview explicitly describes a generalization of the matching-joined family, while the complete theorem remains unavailable. This companion includes adversary numbers and the formerly omitted saturated and noncomplete single-edge cases, with the universal spectral elimination of both quotient invariants; neither priority of the original nor of this extension is established. The prior version's finite regression is supplementary; the strengthened Section 5 requires no new enumeration. No new verified count.
