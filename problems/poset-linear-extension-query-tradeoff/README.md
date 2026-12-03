@@ -6,7 +6,7 @@
 
 ## Current strongest result
 
-**Complete uniform hypergraphs:** exact first three regimes for q-uniform incidence, R_r=n for 2≤r≤q, Θ_q(n^{1/3}) for q+1≤r≤2q−1, Θ_q(n^{1/4}) for r=2q. [Proof and diagnostics](im-results/uniform-incidence-agent24.md).
+**Complete uniform hypergraphs:** [All nonmultiple regimes (Agent24)](im-results/all-odd-regimes-agent24.md): R_r(J_q(n))=Θ_(q,m)(n^(1/(2m+1))) for every mq+1≤r≤(m+1)q−1, m≥1; at r=(m+1)q, lower exponent 1/(2m+2), upper 1/(2m+1). Finite capacity upper F_t(K)=Σ C(K,j)e_j whenever r≤t+ceil(t/2)(q−2). Elementary hereditary signature + Taylor root-sign construction; full incidence lift, no extra orders. [Diagnostic](sims/odd_regime_agent24.py) 192,030 polynomial pairs and 112,086 full query checks PASS. The [first-regime proof](im-results/uniform-incidence-agent24.md) additionally gives exact R_r=n for 2≤r≤q, Θ_q(n^(1/4)) at r=2q and sharper small finite bounds. All q=2 exact via graph law below; only q≥3 even boundaries r=3q,4q,... remain exponent-open. Review/priority pending.
 
 [Exact complete multipartite two-query storage (Agent24)](im-results/multipartite-two-query-agent24.md): **R₂(I(G))=a+2b+2c−min(b,⌊(a+2b)/3⌋)** for complete multipartite G with a singleton, b size-two, c larger parts. Terminal-block structural classification and two local accounting inequalities; matching construction uses doubleton sponsor pairs. No overhead for upper queries by incidence lift. [Replay](sims/multipartite_two_query_agent24.js) PASS 2,713 graph types, 4,730,076 edge exclusions, 27,059 accounting cases. Exact family theorem, independent review and external priority pending.
 
