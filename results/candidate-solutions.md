@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii382cd-agent6"></a>
+## WOWII 382c and 382d — two complete analytic counterexamples
+
+[Primary catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), Jan. 2010, indexed open 2026-12-03. [Agent6 proof](../problems/wowii-382cd-2-domination-eccentricity/im-results/connector-clique-counterexamples-agent6.md), [dossier](../problems/wowii-382cd-2-domination-eccentricity/README.md), [checker](../problems/wowii-382cd-2-domination-eccentricity/sims/verify_382cd_agent6.py). A clique of connectors incident to two private triangle vertices yields exact gamma2=2g. 382d with diameter=2, alpha=g+1, |X|=1 (g>=3, n=37 first displayed), plus 17-vertex diameter-three example; 382c with diameter=3, alpha=g+2, ecc_avg(A)=2, |B|=2 (g>=4, n=68 first displayed). Both violate original and special cases with unbounded gap. Sharp universal coefficient is 1 instead of 1/2, by gamma2<=2alpha and these families. All eight direct-invariant/MILP checks match. Complete analytic proofs, no minimum-order claim. Independent A/B review, source-image retrieval and priority pending; no verified increment.
+
 <a id="entry-shlyk-index-six-agent34"></a>
 ## Shlyk integer-partition polytope — least total of index six
 
