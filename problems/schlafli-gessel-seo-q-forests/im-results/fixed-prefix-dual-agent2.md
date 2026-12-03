@@ -1,6 +1,6 @@
 # Common-prefix coefficients for arbitrary fixed-total dual ranks
 
-Agent 2, 2026-12-03, #1303. This is a new explicit all-index polynomial formula, and an all-order leading-coefficient TN theorem for a fixed-total block with arbitrary preceding unmarked columns. Section 9 proves full numerical TN of the coefficient matrix for all real q>=1, with exact rational complementary-path certificates. Full q-polynomial TN and original divided Newton positivity remain open.
+Agent 2, 2026-12-03, #1303. This is a new explicit all-index polynomial formula, and an all-order leading-coefficient TN theorem for a fixed-total block with arbitrary preceding unmarked columns. Sections 9–10 prove full numerical TN for all real q>=1, termwise q-factorial absorption, and a growing coefficientwise low-r band for every minor. Full q-polynomial TN and original divided Newton positivity remain open.
 
 ## 1. Definitions and statement
 
@@ -216,8 +216,85 @@ Here det B>0 by its explicit diagonal formula in (2). Thus every minor is nonneg
       / ( prod_{j in B}[j]!_q
           prod_{missing linear diagonal (a,i)}(1+q^(1-a+i)) ),
 
-for an explicitly determined integer v. This is a finite subtraction-free expression, with no negative powers of r. The only possible denominators are q-factorials of missing sinks and the indicated linear factors; reciprocal path denominators have all cancelled. In particular multiplying by prod_{j=1}^n[j]!_q prod_{d=1}^n(1+q^d)^{n-d+1} and a sufficiently large q monomial gives a polynomial in q and r with nonnegative coefficients for every minor. The unweighted coefficientwise conjecture is not proved by that multiplier. The next precise obligation is cancellation of these two denominator types without destroying r-coefficient signs (or grouping terms to achieve it). The earlier exact bottom-two-row polynomial result still applies.
+for an explicitly determined integer v. This is a finite subtraction-free expression, with no negative powers of r. The only possible denominators are q-factorials of missing sinks and the indicated linear factors; reciprocal path denominators have all cancelled. In particular multiplying by prod_{j=1}^n[j]!_q prod_{d=1}^n(1+q^d)^{n-d+1} and a sufficiently large q monomial gives a polynomial in q and r with nonnegative coefficients for every minor. The unweighted coefficientwise conjecture is not proved by that multiplier. Section 10 removes the q-factorial denominators term by term using the direct inverse network; the remaining precise obligation is grouped cancellation of the linear factors without destroying r-coefficient signs. The earlier exact bottom-two-row polynomial result still applies.
 
 **Application.** In the common-prefix argument of section 5, use the full numerical TN of B(q), rather than B(1), together with (1), the common-prefix H/W network, and the two-Pascal factorization. All minors of arbitrary earlier unmarked H columns of increasing distinct ranks <=n followed by any increasing selection of fixed-total R_{u,n,l} columns are nonnegative for every q>=1. Products of such minors in their individual dual Gram terms are likewise nonnegative numerically for C>=0, subject to the existing Gram weight conventions. This is stronger than the previously established homogeneous lowest-r sign, but it does not settle the polynomial sign or general overlapping total-rank case, and the full original A=0 divided Newton problem remains open.
 
 [Exact replay](../sims/inverse_prefix_agent2.py): 1,540 inverse entries at four rational q values and n<=10, two-sided matrix inverses, and 1,380 complementary minors through n=5 PASS. Independent review and external priority pending; no new original-problem count.
+
+
+## 10. Direct inverse-path cancellation and a growing all-order low-r band
+
+**Theorem.** For every n and every feasible minor B[A,Bcols] on positive indices, let H=max(A), M=sum_{h in A}h^2. The coefficients at r^0 and r^1 (q=1+r) are strictly positive. If H>=100, then every coefficient through degree floor(M/(50H)) is strictly positive, at arbitrary minor order and arbitrary selected columns. Infeasible minors are zero. Thus in particular the uniform low band max(1,floor(H/50)) is proved for all H, not just numerical positivity. The only possible denominators in the path terms are products of 1+q^d: the missing-sink q-factorials of section 9 cancel term by term in a different direct network.
+
+### 10.1 Direct network and exact path weight
+
+Let S=diag((-1)^i). Equations (8)-(9) give the transpose factorization
+
+    B^T=diag(R^-1) V_1 ... V_n diag(C^-1),  V_a=S T_a^-1 S.
+
+On indices <a, V_a is identity; on indices i>=a it is a product of two upper bidiagonals D_b followed by a positive upper triangular transfer W_a:
+
+    D_b(i,i)=1-p^(b+i), D_b(i,i+1)=p^b,
+    b=n-2a+2 followed by b=n-2a+1;
+    W_a(i,k)=p^((1-a)(k-i))/prod_{x=i}^k(1+p^(1-a+x)).
+
+This follows by inverting the three divided-difference factors, conjugating by S, and commuting them within the common active block. All weights are strictly positive at q>1. Each W_a is again a vertical column with reciprocal vertex weights and a rise weight. Each block extension has a planar realization, so LGV gives any minor of B as a sum over vertex-disjoint families of paths in this direct network, with the displayed source/sink scalars.
+
+For a path from source j to sink h, it is active at precisely the layers a=1,...,h: states weakly increase, and once state<a the path remains fixed forever. Let i_a be its initial state in layer a; let u_a,v_a in {0,1} be its rises in the two bidiagonals, and s_a>=0 the number of rises in W_a. Then i_1=j, i_{h+1}=h, i_a>=a, sum_a(u_a+v_a+s_a)=h-j. Put s=sum_a s_a. Each no-rise bidiagonal supplies a factor 1-p^m; let D be the multiset of its integer labels m. The W_a vertex factors supply a multiset L of d=1-a+x, for x=i_a+u_a+v_a,...,i_a+u_a+v_a+s_a. In particular 1<=d<=h. Converting p=1/q, the exact single-path weight including the R_j^-1 and C_h^-1 scalars is
+
+    r^s q^E prod_{m in D}[m]_q / ([j]!_q prod_{d in L}(1+q^d)),
+    E=j^2+h^2-sum_a i_a+binom(h,2)-binom(j,2)+sum_a(v_a+s_a).       (11)
+
+For clarity, the initial p exponent from the two scalars is -j^2-2hn+binom(h,2). Each layer contributes (2n-3a+2) plus the sum of indices at no-rise bidiagonals minus the sum of W_a visited indices. The latter difference is i_a-[binom(i_{a+1},2)-binom(i_a,2)]-v_a-s_a. Summing yields the negative of E in (11). The r exponent is (2h-sum(u_a+v_a))-(h+j)=s. Useful bounds are
+
+    binom(j+1,2)+binom(h,2)<=E<=3h^2,
+    sum_{d in L} d <= h(h+1)/2+sh,
+    sum_{d in L} d^2 <= h^3+sh^2.                                 (12)
+
+The first follows from i_a<=h and nonnegative rises; the others by taking one visit per layer at d<=h-a+1 and bounding the s extra visits by h.
+
+### 10.2 Complete q-factorial absorption
+
+Track the auxiliary integer budget b_2+i=n-2a+2+i immediately before the first bidiagonal. Passing either bidiagonal lowers the base b by one: a no-rise therefore decreases the budget by one and supplies [m] at its old budget m, whereas a rise leaves the budget fixed. After the second bidiagonal its base is n-2a; each W_a rise increases the budget by one. This is the next layer's first base. Initially the budget is n+j and finally n-h, so for every integer level m its downward crossings minus upward crossings equal the indicator n-h<m<=n+j. If U records the new budget at every W_a rise, then, as multisets,
+
+    D={n-h+1,...,n+j} union U.
+
+Consequently
+
+    prod_{m in D}[m]_q/[j]!_q
+      ={n+j choose j}_q prod_{m=n-h+1}^n[m]_q prod_{m in U}[m]_q,
+
+an ordinary polynomial in q with nonnegative integer coefficients. This removes every q-factorial denominator, uniformly for each path and hence each disjoint path family. It is not true that each remaining term is polynomial: already n=2,j=1,h=2, one W rise in layer 1 and no other rises gives r q^4 [3]_q/(1+q^2), not a polynomial. Grouped cancellation of the remaining linear factors is genuinely necessary.
+
+### 10.3 Uniform lower-band positivity by logarithmic coefficients
+
+For a path family, multiply (11) and absorb its q-factorials as above. Write s for total W rises, E for total exponents, L for the union of linear-vertex labels. The weight is a positive-q polynomial times r^s times
+
+    F(r)=(1+r)^E prod_{d in L} 2/(1+(1+r)^d),
+
+up to a positive constant. Its logarithmic first coefficient is mu=E-(1/2)sum_{d in L}d. For s=0, (12) gives per path mu>=h(h-3)/4+j(j+1)/2>=1/2 for all integers h>=j>=1. This proves positivity of coefficients through degree one for every family with s=0; families with s=1 contribute positive constants at degree one. Feasible minors have positive constant by section 7, so some s=0 family occurs and both coefficients are strict.
+
+For H>=100, put K=floor(M/(50H)) and only consider families with s<=K, since others cannot affect the requested band. There are at most H paths and M>=H^2, so sum h<=sqrt(H M)<=M/10. By (12),
+
+    mu>=M/4-3 sum(h)/4-Hs/2>=33M/200, E<=3M,
+    sum_{d in L}d^2/4 <= (51/200) H M=:Smax.
+
+(The symbol Smax is unrelated to the checkerboard matrix S.) Write log F(r)=sum_{l>=1} a_l r^l. For any root zeta of 1+q^d, |1-zeta|>=2/d. Also sum_{zeta^d=-1}|1-zeta|^(-2)=d^2/4: using |1-zeta|^(-2)=1/(1-zeta)-1/(1-zeta)^2 and the first two logarithmic derivatives of 1+q^d at 1 proves this directly. Factoring these linear roots in the r-series gives a_1=mu and
+
+    l |a_l| <= E+Smax (H/2)^(l-2),   l>=2.
+
+Let f_t=[r^t]F, f_0=1. We prove f_t>=(mu/(2t)) f_{t-1}>0 for 1<=t<=K-s. The base follows from f_1=mu. For t>=2 the exact exponential-series recurrence is
+
+    t f_t=mu f_{t-1}+sum_{l=2}^t l a_l f_{t-l}.
+
+By induction f_{t-l}/f_{t-1}<=(2t/mu)^(l-1). Put x=2t/mu<=8/(33H), so x<=2/825 and Hx/2<=4/33. The sum of the absolute possible negative terms, divided by f_{t-1}, is at most
+
+    E x/(1-x)+Smax x/(1-Hx/2)
+      <= (6/823+102/1450) M < (33/400) M <= mu/2.
+
+This proves the induction. Multiplication by the absorbed positive polynomial preserves the band, and r^s gives the desired indices. Summing over the finite nonintersecting families proves the theorem, with strictness again from an s=0 family. This analytic argument is uniform in n, order and all gaps; no finite-minor extrapolation.
+
+In the common-prefix application of section 5, the H/W and Gaussian-Pascal factors already have polynomial nonnegative minors, with the common homogeneous r-power removed. Thus Cauchy-Binet now proves **both** the lowest and next homogeneous r coefficients nonnegative in every arbitrary earlier-H plus fixed-total mixed-mark determinant, and in the corresponding individual dual Gram terms. For selected B minors with sufficiently large row indices the displayed growing band also applies. No claim is made for all higher coefficients of a general Cauchy-Binet sum, since small B row indices may occur. Full unweighted polynomial TN and original A=0 remain open.
+
+[Exact direct-path replay](../sims/prefix_lowband_agent2.py): 76,998 rational path weights at n<=7, exact budget multisets and exponent bounds, plus the exact constant inequality PASS. Independent review and priority pending; no original count increment.
