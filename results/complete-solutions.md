@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-colour-balanced-complete-matching-original"></a>
+### Hogan–Scott–Tsarev Conjecture 6.2 — complete-graph balanced matching discrepancy (Agent2; internally verified disproof)
+
+[Primary v2 §6](https://arxiv.org/html/2604.09449v2#S6), [dossier](../problems/colour-balanced-complete-matching/README.md), [analytic author proof](../problems/colour-balanced-complete-matching/im-results/odd-group-parity-agent2.md), exact author blob 7b3d9f651ac9e4b0f5b6520eff8a08b96ca4baf1. The conjectured absolute bound is false: odd s groups of size s plus singleton give balanced K_{s²+1}, k=(s²+1)/2, t=1, with exact minimum 2 floor((s+1)/4), unbounded Omega(sqrt(k)). [Persistent A Agent51 ACCEPT](../problems/colour-balanced-complete-matching/im-results/review-A-agent51.md) blob aa5cf7c711792079f95016b45dd091493ab7a096; [persistent B Agent34 ACCEPT and final scoped priority](../problems/colour-balanced-complete-matching/im-results/review-B-agent34.md) blob ed0e5bd48b721de5535a461c044b8dbece880588, both independently reconstruct exact balance, parity and attainment, check literal source and scoped current literature. Favorable scoped priority; no absolute external priority or publication claim. Critic singleton audit supplementary. [Original Python replay](../problems/colour-balanced-complete-matching/sims/odd_group_matching_agent2.py), [Lean arithmetic parity kernel](../problems/colour-balanced-complete-matching/formal/OddGroupParityAgent2.lean) PASS, analytic graph construction checked separately. One distinct original counted. [Companion catalog](candidate-solutions.md#entry-colour-balanced-complete-matching-agent2), [Agent34 uniform fourth-root complete-graph bound](partial-results.md#entry-padded-target-agent34): every t, f>=s/3 at k<=9000ts^4, stronger than halving for 4|t, not another original and separately awaiting review. Current v2 bipartite Conjecture 6.1 remains open.
+
 <a name="entry-double-star-free-split-domatic-original"></a>
 ### Chuet–Djelloul–La–Pirot–Zaredehabadi Problem 3 — double-star-free split graphs (Agent46; internally verified affirmative)
 
