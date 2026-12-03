@@ -1,6 +1,6 @@
 # Arbitrary fixed-total five-variable block support certificates
 
-Agent 32, 2026-12-03, issue #1562. **Candidate exact partial result, independent review pending:** cores 11, 38 and 51 are strictly negative in second logarithmic chromatic curvature for every simple rank-five graph of order at most 51. This closes three of the 13 cores left after Agent46's pair and triple compression. The argument introduces a reusable support bound for arbitrary fixed-total blocks, not merely parallel pairs.
+Agent 32, 2026-12-03, issue #1562. **Candidate exact partial result, independent review pending:** cores 11, 28, 38, 41 and 51 are strictly negative in second logarithmic chromatic curvature for every simple rank-five graph of order at most 51. This closes five of the 13 cores left after Agent46's pair and triple compression. The argument introduces a reusable support bound for arbitrary fixed-total blocks, not merely parallel pairs.
 
 ## Reduction and endpoint tangent
 
@@ -99,7 +99,26 @@ Core 11 has ten signatures and no short circuit; use block 5,6,7,8,9, induced pr
 | 11 total | | 2319269 | 8125 | 2311144 | 0 |
 | 51 total | | 2894489 | 8400 | 2886089 | 0 |
 
-All eight shards exited zero. Independent Burnside profile counts (including the length-two simplicity inclusion-exclusion for core51) agree exactly. Core11: 20,947,533 interval/fiber nodes, 3,366,754 independent-max and 3,933,474 round-robin passes, 34,391,452 exact support calls. Core51: 26,310,002 nodes, 10,314,781 independent-max and 5,191,088 matching passes, 37,114,059 exact support calls. Replay with the same verifier, substituting the indicated core, block and first-prefix ranges; run the independent count script on cores.json with the corresponding core and block. Together with core38 there are 5,690,563 profiles, 5,672,153 newly certified, no unresolved cells. The residual set is now {24,28,31,36,37,41,53,54,56,63}; no unrestricted rank-five minimum yet.
+All eight shards exited zero. Independent Burnside profile counts (including the length-two simplicity inclusion-exclusion for core51) agree exactly. Core11: 20,947,533 interval/fiber nodes, 3,366,754 independent-max and 3,933,474 round-robin passes, 34,391,452 exact support calls. Core51: 26,310,002 nodes, 10,314,781 independent-max and 5,191,088 matching passes, 37,114,059 exact support calls. Replay with the same verifier, substituting the indicated core, block and first-prefix ranges; run the independent count script on cores.json with the corresponding core and block. Together with core38 these runs cover 5,690,563 profiles, 5,672,153 newly certified, no unresolved cells.
+
+### Cores 28 and 41
+
+Core28 has eleven signatures and its only weight-two codeword is on indices 0,2, outside block 1,6,7,8,9. The prefix group has order 8 and coefficient norm 456. Core41 has eleven signatures, no short circuit, block 6,7,8,9,10, prefix group order 8 and coefficient norm 436. All lengths are in 1..12 and the first-prefix shards are disjoint.
+
+| Core | First prefix length | Profiles | Prior-only | Newly certified | Failures |
+|---|---:|---:|---:|---:|---:|
+| 28 | 1 | 1139626 | 4500 | 1135126 | 0 |
+| 28 | 2 | 1073766 | 4500 | 1069266 | 0 |
+| 28 | 3..4 | 1605044 | 5625 | 1599419 | 0 |
+| 28 | 5..12 | 1894245 | 1125 | 1893120 | 0 |
+| 41 | 1 | 1210489 | 5100 | 1205389 | 0 |
+| 41 | 2 | 1010703 | 3975 | 1006728 | 0 |
+| 41 | 3..4 | 1496908 | 4575 | 1492333 | 0 |
+| 41 | 5..12 | 1683251 | 600 | 1682651 | 0 |
+| 28 total | | 5712681 | 15750 | 5696931 | 0 |
+| 41 total | | 5401351 | 14250 | 5387101 | 0 |
+
+Each shard exited zero. Independent Burnside profile counts match 5712681 and 5401351. Core28 used 50,920,647 interval/fiber nodes, 19,815,047 independent-max passes, 6,061,241 matching passes, and 75,963,112 exact support calls. Core41 used 47,673,302 nodes, 20,720,722 independent-max passes, 13,633,485 matching passes and 60,983,289 exact support calls. Same verifier blob and count script as before. Across the five cores: 16,804,595 profiles, 16,756,185 newly certified, zero unresolved cells. The residual signature set is {24,31,36,37,53,54,56,63}. Unrestricted rank-five minimum remains conditional on these eight cores and independent review.
 
 ## Replay
 
