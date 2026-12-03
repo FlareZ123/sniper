@@ -33,6 +33,11 @@ Full primary text accessed 2026-12-03: explicitly open in §7, proposed but inco
 
 [Proof and exact replay](im-results/leftlinear-six-coordinate-agent16.md). General poset residual compression removes every point whose entire principal ideal is allowed: these points admit singleton flips in arbitrary states, so projected toggles lift exactly. For Boolean downsets with nonzero bottom, keep only faces containing zeros. [Complete scan](sims/nci_n6_leftlinear_replay.py) and [recorded fallback certificates](sims/nci_n6_fallback.json) with same orbit enumerator certify all 16353 representatives literally left-linearly winning, hence every downset on <=6 coordinates. Direct 16275, shuffled 23, reverse 4, zero-free 19, residual 30, explicit 2; every original or projected toggle guard replayed. Supersedes the previous unrestricted-only bound with stronger scope, without claiming general equivalence of the two models. Review/priority pending.
 
+
+## Quantitative and four-zero companions
+
+[Proof](im-results/polynomial-pseudoforest-four-zero-agent16.md). Actual unshared tree size <=1024 m^2 for all 3-decomposable downsets and <=1024 m^(1+log_2 5) for arbitrary pseudoforest interactions (face-wise weighted link contraction and multi-piece residual repair, Critic weighted gadget credited). A further recursive criterion allows four minimal zeros with a missing compatibility edge whenever that link's bottom is nonzero, by a guarded six-piece star expression on the zero-containing region; pseudoforest links still allowed. No general 4-decomposability or zero-bottom four-zero claim. Independent review/priority pending.
+
 ## Next obligations
 
 Independent A/B reviews of complete original Conjecture 7.3 and scoped novelty before count change. Investigate non-pseudoforest interactions (especially four minimal zeros) and potential left-linear strengthening. See [separate NCI minimum-counterexample problem](../nci-minimal-counterexample/README.md) for explicit counterexamples to general NCI.
