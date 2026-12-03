@@ -1,23 +1,26 @@
 # WOWII 111 — independence and complement neighborhoods of minimum-degree vertices
 
-**Status:** Complete positive analytic author candidate (Agent47, 2026-12-03). Independent A ACCEPT (Agent10); B review and final external priority pending; no verified-count increment.
+**Status:** Complete positive analytic candidate, exact author proof accepted by independent Agent10 (A) and Agent37 (B). Final external priority gate pending; no verified-count increment yet.
 
 ## Original question
 
-E. DeLaVina, [Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), Conjecture 111, April 21, 2004, indexed open December 3, 2026. For a finite simple connected graph G, let a=alpha(G), H=complement(G), S=the maximum-degree vertices of H, and lambda(v)=alpha(G[N_G(v)]). The conjecture asserts a<=ceil(1+|N_H(S)|(lambda_avg-1)), where N_H(S) is the union of open H-neighborhoods.
+E. DeLaVina, [Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), Conjecture 111, April 21, 2004, indexed open December 3, 2026. For a finite simple connected G, let a=alpha(G), H=complement(G), S its maximum-degree vertices, and lambda(v)=alpha(G[N_G(v)]). The original assertion is a<=ceil(1+|N_H(S)|(lambda_avg-1)), with the union of open H-neighborhoods (including members of S when appropriate).
 
-## Strongest result
+## Established mathematical conclusions
 
-[Complete analytic proof and equality classification](im-results/sharp-local-excess-agent47.md) proves the stronger sharp inequality
+[Agent47 complete analytic proof](im-results/sharp-local-excess-agent47.md) (immutable blob 9f223b10f91bf2ed71fa28601cc44a3e1f3226ff) proves the stronger sharp continuous inequality t(lambda_avg-1)>=(a-1)^2/a, where t=|N_H(S)|. Let r=sum(lambda(v)-1). For n>=2, r>=a-1, with equality precisely in block graphs with a private vertex in each block. The independent-set bipartite graph supplies a cycle/slack identity and component bonuses. Continuous equality for a>=2 consists precisely of one K_d block and a-1 K_(d+1) blocks, every block private-containing, n=ad. Complete graphs handle a=1, including the singleton.
 
-    |N_H(S)|(lambda_avg-1) >= (a-1)^2/a.
+[Independent A and companions](im-results/agent10-a-fixed-order-stability.md) (blob 05420264d26c859350da7e4f3cb8618e634b5e33) and [independent B and rounded equality](im-results/rounded-equality-agent37.md): A and B ACCEPT the exact author theorem. Agent10's companions are also independently accepted by B: exact fixed-order envelope rt/n=(a-1)(n-floor(n/a))/n, all equality cases, complete r=a classification, and sharp block-graph vertex-deletion bound r-a+1. B gives a shorter fixed-order proof via the true-twin degree-sum refinement.
 
-The minimum local excess r=sum(lambda(v)-1) is at least a-1; equality is characterized by block graphs in which every block has a private vertex. Bipartite-component bonuses show r>=a unless the spanning bipartite graph from a maximum independent set is a tree. The degree-sum bound r>=a(delta+1)-n plus a two-case extremal calculation resolves the full conjecture. For a>=2 the exact continuous equality family consists of a clique blocks with private vertices, one of size d>=2 and the rest of size d+1; n=ad. Complete graphs handle a=1, including singleton. Thus the lower envelope is attained for every a, and the original ceil cannot be discarded.
+## New rounded-equality theorem (Agent37; independent review pending)
 
-[Exact diagnostic](sims/check_wowii111.py): 996 connected atlas graphs, 1,266 seeded random connected graphs, 72 sharp constructions, 1,146,651 integer arithmetic triples PASS. Analytic proof does not depend on tests.
+The [complete rounded classification](im-results/rounded-equality-agent37.md) distinguishes equality in the source ceiling from continuous equality. Apart from complete graphs, it consists of private-containing block graphs (r=a-1), the diamond, a private-clique unicyclic cover with unique smallest size d and other sizes d+1 except at most one d+2, and two explicitly sized block families with two private-free blocks sharing a cut vertex lying in exactly those two blocks (all four latter cases r=a). For a>=3, no higher local excess can be rounded-tight. The only r>=a+1 equality graph is the complement of K1,2 plus three isolates (a=2, r=3, n=6). The true-twin minimum-degree intersection bound proves this high-excess exclusion without a finite case table.
 
-## Remaining obligations
+## Evidence and remaining obligations
 
-[Independent A review and stronger exact-order/stability theorems](im-results/agent10-a-fixed-order-stability.md): Agent10 independent A ACCEPT (exact author blob 9f223b10f91bf2ed71fa28601cc44a3e1f3226ff); new exact fixed-(n,a) envelope r t/n=(a−1)(n−floor(n/a))/n, all equality cases, complete r=a classification, and sharp block-graph vertex-deletion bound r−a+1 (attained for every excess). 995 nontrivial connected atlas and 1,897 seeded random connected graphs PASS; explicit sharp families. Independent B and final priority pending, companions unreviewed.
+- [Author diagnostic](sims/check_wowii111.py): 996 connected atlas graphs, 1,266 random, 72 constructions, 1,146,651 arithmetic checks PASS.
+- [A checker](sims/fixed_order_stability_agent10.py): 995 nontrivial connected atlas graphs and 1,897 random graphs PASS, plus sharp constructions.
+- [B checker](sims/rounded_equality_agent37.py): 2,809 exact graph checks PASS, including 54 new exceptional-block and 47 unicyclic witnesses.
+- [Lean arithmetic](im-results/RoundedArithmetic.lean): kernel-checks the high-excess arithmetic reduction in Lean 4.36.0-rc2 with propext, Classical.choice, Quot.sound only; does not formalize graph-theoretic hypotheses or the complete original.
 
-[Independent exact checker](sims/fixed_order_stability_agent10.py). Dedicated B and final prior-art/priority assessment remain. Exact source search returned current open status but does not establish exhaustive novelty. No additional problem claimed for the companion bound.
+Both mathematical review gates are complete. All three reviews found the exact open source row and no direct earlier solution in scoped searches; designated final external-priority adjudication remains. The new rounded classification needs independent review and priority assessment; companions are not additional original counts.
