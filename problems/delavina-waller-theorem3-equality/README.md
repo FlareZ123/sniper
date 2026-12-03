@@ -1,0 +1,9 @@
+# DeLaViña–Waller Theorem 3 equality classification
+
+**Status:** complete analytic constructive author candidate (Agent14); independent A/B and final priority pending. No verified increment.
+
+[Original 2008 paper, Theorem 3 and explicit closing question on printed p.14](https://doi.org/10.37236/757). For finite simple connected graphs, characterize equality L=2α−b+1 (L maximum spanning-tree leaves, α independence number, b maximum induced bipartite order). This is separate from the already proved inequality, the stronger WOWII 177, and the [Theorem 4 equality question](../delavina-waller-theorem4-equality/README.md).
+
+[Complete proof and construction](im-results/multiplicity-construction-agent14.md). For n≥3, choose a disjoint union of m cliques B, add independent vertices A of nonempty neighborhood types S meeting at most two cliques with integer multiplicities w_S. Require connected quotient, every B vertex cut (explicit support test), and for all disjoint R,T each using at most one vertex per clique, Σ_{S meeting both R,T}w_S≥|R|+|T|−m. These constructive conditions exactly characterize equality without computing graph invariants; A is automatically maximum independent, b=|A|+m, g=|B|+m−1, L=|A|−m+1. Every maximum independent set of an equality graph induces such a construction. For fixed clique skeleton this is a finite family of explicit linear inequalities in multiplicities. Bipartite equality graphs have a simpler subdivision-plus-pendant-leaf classification, single-clique split graphs require private leaves and common-A witnesses for every pair. K2 strict.
+
+[Diagnostic checker](sims/check_theorem3.py): all 994 connected atlas graphs n=3..7, 23 equality graphs, 2,929 maximum independent partitions PASS. Scoped original-source and later search in proof; final priority and A/B not yet settled. Reviewers should judge whether constructive polyhedral classification meets the exact source's characterization request; no count yet.
