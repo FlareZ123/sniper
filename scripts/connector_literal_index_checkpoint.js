@@ -1,7 +1,7 @@
 // Optional exact-line index edits with bounded, guarded checkpoint retry.
 // Paste with commitResearchFiles and, for portfolio row edits, editPortfolioRow.
 // For new distinct-slug registrations, the same checkpoint must create each problem README.
-// For indexReadMode:"blob", also paste connector_index_snapshot.js.
+// Paste connector_index_snapshot.js for automatic hash-checked index reads.
 // The existing checkpoint remains the sole writer; no locks or approvals.
 
 function applyLiteralIndexPatches(source, {patches, guards = []} = {}) {
@@ -88,7 +88,7 @@ function insertNewProblemRow(source, {slug,newRow}, editor) {
 
 async function commitLiteralIndexCheckpoint({
   revision,message,indexPatches,changes=[],readDependencies=null,maxRebases=0,
-  branch="main",onPrepared=null,indexReadMode="contents",blobMode="auto"
+  branch="main",onPrepared=null,indexReadMode="auto",blobMode="auto"
 }={}, client=tools, checkpoint=commitResearchFiles,
 portfolioEditor=typeof editPortfolioRow==="function"?editPortfolioRow:null,
 indexReaderFactory=typeof canonicalIndexReader==="function"?canonicalIndexReader:null) {
@@ -142,13 +142,16 @@ indexReaderFactory=typeof canonicalIndexReader==="function"?canonicalIndexReader
   }
   for(const c of changes) if(!c||paths.has(c.path))throw Error("Index paths may not also be whole-file changes");
   for(const d of readDependencies??[]) if(!d||paths.has(d.path))throw Error("Use an in-index guard, not a duplicate whole-file dependency");
-  if(!["contents","blob"].includes(indexReadMode))throw Error("indexReadMode must be contents or blob");
+  if(!["auto","contents","blob"].includes(indexReadMode))throw Error("indexReadMode must be auto, contents or blob");
   if(!["auto","inline","staged"].includes(blobMode))throw Error("blobMode must be auto, inline or staged");
   if(indexReadMode==="blob"&&typeof indexReaderFactory!=="function")
     throw Error("Blob mode requires canonicalIndexReader from connector_index_snapshot.js");
   // Reuse immutable metadata across files and retries, but never give the
   // read-only adapter to the checkpoint writer or ancestry comparison.
-  const indexClient=indexReadMode==="blob"?indexReaderFactory(client):client;
+  // Legacy pasted snippets without the companion reader retain their old
+  // Contents-only behavior; current snippets should include the reader.
+  const indexClient=typeof indexReaderFactory==="function"?
+    indexReaderFactory(client,{transport:indexReadMode}):client;
   revision=revision.toLowerCase();
   let base=revision, rebases=0;
   for(;;){

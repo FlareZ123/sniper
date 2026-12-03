@@ -104,7 +104,13 @@ async function canonicalIndexSnapshot({path,revision=null,expectedBlob=null}={},
   return {path, revision:rev, sha:blob.sha, size:blob.size, encoding:"utf-8", content};
 }
 
-function canonicalIndexReader(client=tools) {
+function canonicalIndexReader(client=tools,{transport="blob"}={}) {
+  if(!["blob","auto","contents"].includes(transport))
+    throw Error("Index reader transport must be blob, auto or contents");
+  // Auto uses the inexpensive pinned Contents read only after recomputing
+  // its reported Git object identity; on failure it resolves the exact tree
+  // and immutable blob. Contents mode checks the bytes but does not fall back.
+  // This is a transport choice, not a change to write or lease preconditions.
   // Read-only adapter for locators, including the multi-source problem dossier.
   // Cache only successful immutable Git metadata within this adapter instance.
   // In-flight requests for the same object share a promise; failures are evicted.
@@ -144,6 +150,23 @@ function canonicalIndexReader(client=tools) {
       if (repository_full_name !== "FlareZ123/sniper" || !isCanonicalIndexPath(path) ||
           !/^[0-9a-f]{40}$/i.test(ref??"") || (encoding!=null && encoding!=="utf-8") ||
           start_line!=null || end_line!=null) return client.mcp__GitHub__fetch_file(args);
+      if(transport!=="blob"){
+        try{
+          const response=await client.mcp__GitHub__fetch_file(args);
+          const f=response.result;
+          if(!f||typeof f.content!=="string"||f.encoding!=="utf-8"||f.git_lfs_pointer||
+              !/^[0-9a-f]{40}$/i.test(f.sha??"")||f.content.includes("\0")||
+              f.content.startsWith("version https://git-lfs.github.com/spec/v1"))
+            throw Error("Incomplete UTF-8 Contents index response: "+path);
+          if(gitTextBlobIdentity(f.content).sha!==f.sha.toLowerCase())
+            throw Error("Contents index Git object hash mismatch: "+path);
+          return response;
+        }catch(e){
+          if(transport==="contents")throw e;
+          // Discard the failed/incomplete response in its entirety. Do not
+          // infer absence, reuse partial bytes, or switch to a newer revision.
+        }
+      }
       const f=await canonicalIndexSnapshot({path,revision:ref},cachedClient);
       return {result:{content:f.content,sha:f.sha,encoding:f.encoding,git_lfs_pointer:false,
         display_url:`https://github.com/FlareZ123/sniper/blob/${f.revision}/${f.path}`,display_title:path.split("/").pop()}};

@@ -71,6 +71,31 @@ async function testCanonicalIndexSnapshot(api) {
   check((await adapter.mcp__GitHub__fetch_file({repository_full_name:"FlareZ123/sniper",path,ref:revision,start_line:1})).result.content==="passthrough","line-range passthrough");
   check((await adapter.mcp__GitHub__fetch_file({repository_full_name:"FlareZ123/sniper",path:"README.md",ref:revision})).result.content==="passthrough","noncanonical passthrough");
   check(!("mcp__GitHub__create_tree" in adapter),"adapter is read only");
+  // A complete, pinned Contents read is a one-call hash-checked fast path.
+  const fast=fixture();
+  fast.mcp__GitHub__fetch_file=async args=>{
+    fast.calls.push("file:"+args.ref);
+    return {result:{content,sha:id.sha,encoding:"utf-8"}};
+  };
+  const args={repository_full_name:"FlareZ123/sniper",path,ref:revision};
+  const automatic=canonicalIndexReader(fast,{transport:"auto"});
+  check((await automatic.mcp__GitHub__fetch_file(args)).result.content===content,"auto verified Contents read");
+  check(fast.calls.length===1&&fast.calls[0]==="file:"+revision,"valid Contents response needs no tree or blob");
+  // A plausible partial response carrying the true blob SHA must not be used.
+  const partial=fixture();
+  partial.mcp__GitHub__fetch_file=async args=>{
+    partial.calls.push("file:"+args.ref);
+    return {result:{content:content.slice(0,-2),sha:id.sha,encoding:"utf-8"}};
+  };
+  check((await canonicalIndexReader(partial,{transport:"auto"}).mcp__GitHub__fetch_file(args)).result.content===content,"auto recovers exact bytes from immutable blob");
+  check(partial.calls[0]==="file:"+revision&&partial.calls.at(-1)==="blob:"+id.sha,"fallback pinned to original revision");
+  await rejects(()=>canonicalIndexReader(partial,{transport:"contents"}).mcp__GitHub__fetch_file(args),/Contents index Git object hash mismatch/);
+  const unavailable=fixture();
+  unavailable.mcp__GitHub__fetch_file=async()=>{throw Error("Contents response too large");};
+  check((await canonicalIndexReader(unavailable,{transport:"auto"}).mcp__GitHub__fetch_file(args)).result.sha===id.sha,"transport error falls back to exact blob");
+  const broken=fixture({altered:"partial"});
+  await rejects(()=>canonicalIndexReader(broken,{transport:"auto"}).mcp__GitHub__fetch_file(args),/Blob size or Git object hash mismatch/);
+  await rejects(()=>canonicalIndexReader(fast,{transport:"invalid"}),/transport must/);
   // Three concurrent full index reads share the same commit, root and results tree.
   const batchFixture=fixture(), batch=canonicalIndexReader(batchFixture);
   const read=(reader,path)=>reader.mcp__GitHub__fetch_file({repository_full_name:"FlareZ123/sniper",path,ref:revision});

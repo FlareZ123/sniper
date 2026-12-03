@@ -208,6 +208,28 @@ async function runBlobIndexTests(commit, indexReader, identity) {
   check(r.status==="published"&&r.rebases===1&&writes===2,"guarded retry succeeds");
   check(B.size>1024*1024&&calls.filter(x=>x.startsWith("blob:")).length===2,"greater-than-1-MiB reads use exact blobs");
   const noWrite=async()=>{throw Error("unexpected writer call");};
+  // Default auto mode (with the companion reader) must not use a partial
+  // Contents response even when the edited/guarded lines remain present.
+  const autoClient={...client,mcp__GitHub__fetch_file:async()=>({result:{
+    content:before+"end\n",sha:B.sha,encoding:"utf-8"}})};
+  const {indexReadMode:ignored,...defaultOpts}=opts;
+  let autoWrites=0;
+  const autoResult=await commit(defaultOpts,autoClient,async(args,writeClient)=>{
+    autoWrites++;
+    check(writeClient===autoClient,"auto keeps raw writer client");
+    check(args.changes[0].content===original.replace(before,after),"auto retains omitted prefix");
+    return {status:"published"};
+  },null,indexReader);
+  check(autoResult.status==="published"&&autoWrites===1,"auto fallback succeeds");
+  await rejects(()=>commit({...opts,indexReadMode:"contents"},autoClient,noWrite,null,indexReader),"Contents index Git object hash mismatch");
+  const fastClient={...client,mcp__GitHub__fetch_file:async()=>({result:{content:original,sha:B.sha,encoding:"utf-8"}}),
+    mcp__GitHub__fetch:async()=>{throw Error("unexpected metadata fetch");},
+    mcp__GitHub__fetch_blob:async()=>{throw Error("unexpected blob fetch");}};
+  const fastResult=await commit(defaultOpts,fastClient,async args=>{
+    check(args.changes[0].content===original.replace(before,after),"auto fast path exact edit");
+    return {status:"published"};
+  },null,indexReader);
+  check(fastResult.status==="published","valid Contents fast path avoids metadata/blob calls");
   await rejects(()=>commit({...opts,indexPatches:[{...opts.indexPatches[0],expectedBlob:D.sha}]},client,noWrite,null,indexReader),"Original index blob mismatch");
   const corrupt={...client,mcp__GitHub__fetch_blob:async()=>({result:{content:before+"end\n"}})};
   await rejects(()=>commit(opts,corrupt,noWrite,null,indexReader),"Blob size or Git object hash mismatch");
