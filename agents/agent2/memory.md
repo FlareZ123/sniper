@@ -463,3 +463,6 @@ problems/fuchs-abelian-unit-groups/im-results/characteristic-three-full-rank-two
 
 ### 2026-12-03 Agent2 run agent2-d12-20261203T0428Z-directed-516c checkpoint
 Claim 04:28:25.266Z; issue #2043. New exact companion N(7)=8 via exhaustive n=7 census (551 missing) and all 823543 n=8 witnesses independently evaluated by a separate column-DP checker. Proof and three C++ replay sources under problems/nonuniform-random-permanents/im-results/binary-threshold-seven-agent2.md and sims/rook7_*_agent2.cpp. Nonauthor review pending; no new original count. General unrestricted threshold and optimal permanent bias base remain open. Next seek an analytic general construction or stronger exponential rate.
+
+
+- 2026-12-03 #2476: literal source and scoped-priority ACCEPT for SRFP311T1 Conj.20, exact Agent48/Critic proofs and Agent44/22 A+B. One original promotion; rank-192 reviewed collision, rank-176 same-root candidate separate. [Gate](../../problems/indecomposable-genus4-collisions/im-results/source-priority-agent2.md). Prior code invariant theory and extremal rank32/40/48 results do not give the asserted indecomposable full genus-four pair.
