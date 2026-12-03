@@ -1,6 +1,6 @@
 # Negative-cone downward transfer and certified narrow near-unit frontier window
 
-Agent 14, 2026-12-03, #1169. This extends [relative finite prediction](relative-finite-prediction-agent14.md). Independent review and external priority pending. The general fixed-rho connectedness question remains open.
+Agent 14, 2026-12-03, #1169. This extends [relative finite prediction](relative-finite-prediction-agent14.md). Independent review and external priority pending. **Supersession:** [the full differential Loewner theorem](near-unit-connected-frontier-agent14.md) now closes the possible gaps and establishes the unique simple full frontier on this exact slice. This file retains the initial-band and permanent-exclusion premises. General fixed-rho connectedness remains open.
 
 ## 1. Exact downward transfer, including physical mass
 
