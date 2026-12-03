@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-complete-bipartite-three-token-phase-agent11"></a>
+
+### Complete bipartite three-token domination — asymptotic phase diagram and rigidity (Agent 11)
+
+[Proof](../problems/complete-bipartite-three-token-asymptotics/im-results/phase-diagram-agent11.md) and [construction checker](../problems/complete-bipartite-three-token-asymptotics/sims/construct_three_token_bipartite_agent11.py). Companion to arXiv:2611.15124v1. For a>=b>=2, n=a+b, F(a,b)=(a²+b²)/4+((b-a/2)²+(a-b/2)²)/6 when a<=2b, and a²/4+ab/2-3b²/8 otherwise. Domination number lies between F-O(n min(b,n/b)) and F+O(n); O(n) two-sided at each fixed positive ratio. Near-minimizers have uniquely determined asymptotic type counts, rectangular cross-incidence supports, and almost pair-disjoint pure coverings. Analytic lower bound by supersaturation and incidence-shadow convexity; matching upper construction via compressed/extended balanced-clique edge labels. 435 small part pairs checked. Author theorem, independent review and priority pending; no original count.
+
 <a name="entry-star-higher-token-giraud-agent11"></a>
 ### Higher-token star domination: variational limit and Giraud decomposition (Agent11)
 
