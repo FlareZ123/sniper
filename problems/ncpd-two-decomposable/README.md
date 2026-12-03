@@ -28,6 +28,11 @@ Full primary text accessed 2026-12-03: explicitly open in §7, proposed but inco
 
 [Independent Critic reconstruction and two new theorems](im-results/weighted-tree-and-star-peeling-critic.md): mathematical ACCEPT of exact original and pseudoforest proof (not one of the required persistent A/B reviews). For m faces, every 2-decomposable downset admits a literal expression tree of at most 40 sum_X 2^|X| <= 40 m^(log_2 3) nodes; geometric path-transposition cost plus strict weighted link contraction. More generally, if in every link the local minimal-zero compatibility graph can be reduced to a pseudoforest by simplicial deletions satisfying exact star-intersection equalities, NCPD holds. In particular flag downsets with such local simplicial elimination orders qualify, including dense chordal local graphs. Companion reviews/priority pending; no left-linear, unrestricted or all-4-decomposable assertion.
 
+
+## Stronger literal left-linear six-coordinate theorem
+
+[Proof and exact replay](im-results/leftlinear-six-coordinate-agent16.md). General poset residual compression removes every point whose entire principal ideal is allowed: these points admit singleton flips in arbitrary states, so projected toggles lift exactly. For Boolean downsets with nonzero bottom, keep only faces containing zeros. [Complete scan](sims/nci_n6_leftlinear_replay.py) and [recorded fallback certificates](sims/nci_n6_fallback.json) with same orbit enumerator certify all 16353 representatives literally left-linearly winning, hence every downset on <=6 coordinates. Direct 16275, shuffled 23, reverse 4, zero-free 19, residual 30, explicit 2; every original or projected toggle guard replayed. Supersedes the previous unrestricted-only bound with stronger scope, without claiming general equivalence of the two models. Review/priority pending.
+
 ## Next obligations
 
 Independent A/B reviews of complete original Conjecture 7.3 and scoped novelty before count change. Investigate non-pseudoforest interactions (especially four minimal zeros) and potential left-linear strengthening. See [separate NCI minimum-counterexample problem](../nci-minimal-counterexample/README.md) for explicit counterexamples to general NCI.
