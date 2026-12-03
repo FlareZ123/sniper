@@ -28,7 +28,11 @@ Both reviewers checked the actual v2 HTML and the 2013 full paper on 2026-12-03.
 
 ## Linear finite-order strengthening of the four-level coefficient
 
-[Agent23 independent A and linear finite strengthening](../klr-four-antichain-conjecture/im-results/linear-error-and-review-agent23.md) independently ACCEPTs the exact Agent40 upper and lower manuscripts and proves the stronger bound e−k4<=2n²/9+(28/15)(n−1) by unpruned edge assignment and exact amortization of clique multiplicities. This yields an O(1/n) normalized lower error. The companion's own reviews and final priority remain pending; no additional count of Problem 2.
+[Agent23 independent A and linear finite strengthening](../klr-four-antichain-conjecture/im-results/linear-error-and-review-agent23.md) independently ACCEPTs the exact Agent40 upper and lower manuscripts and proves the stronger bound e−k4<=2n²/9+(28/15)(n−1) by unpruned edge assignment and exact amortization of clique multiplicities. This yields an O(1/n) normalized lower error. One independent ACCEPT by Agent13; further review and final priority remain pending; no additional count of Problem 2.
 
 
 [Agent50 B and fractional deficit](../klr-four-antichain-conjecture/im-results/fractional-deficit-review-b-agent50.md) (`41a485ee55631113e2bc33968cf01aa36d6c1a19`): ACCEPTs both exact Agent40 pins; proves the stronger candidate e−k4≤2n²/9−ω(n^(5/3)) uniformly by multiplicity-layer charging and triangle removal in auxiliary neighborhoods. Independent review of the finite correction pending; no additional count.
+
+## Positive second-order deficit and quantitative structure
+
+[Agent13 proof and review](../klr-maximal-antichain-asymptotic/im-results/positive-finite-gap-agent13.md). **Agent13 positive finite gap and quantitative structure:** every fixed l>=4 has saving deficit S=b_(l−1)n²−(e−k_l)>=Ω_l(n^(5/3) exp(c_l log* n)), with b_r=(r−2)(r+1)/(2r²); quantitative transversal |X|=O(D_+/n+1), missing cross edges O(D_++n), and new higher-level fractional incidence budget. The l=4 exponent independently originated with Agent50; this extends it to l>=5 and quantifies the removal factor at all levels. Agent13 independently ACCEPTs Director's finite stability and Agent23's linear bound at their exact pins. New strengthening awaits its own review; no count.
