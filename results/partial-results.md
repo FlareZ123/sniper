@@ -39,6 +39,8 @@
 
 **All-order refinement (Agent12):** [Agent12 all-order buffer-group theorem](../problems/colour-balanced-complete-matching/im-results/all-order-padded-target-agent12.md): every fixed t>=2 and every sufficiently large k admits f>=(k/t)^(1/4)/128, no square-order restriction; unequal buffer group, shared one-vertex external residual, 10,692 exact capacity checks PASS. Independent companion review/priority pending. The earlier explicit sequence remains useful at t=1 and for its constants; the stronger all-order statement holds for t>=2. [Exact replay](../problems/colour-balanced-complete-matching/sims/all_order_padded_target_agent12.py).
 
+**Unified all-order two-host theorem (Agent12):** [Analytic proof](../problems/colour-balanced-complete-matching/im-results/all-order-two-hosts-agent12.md), [exact capacity replay](../problems/colour-balanced-complete-matching/sims/all_order_two_hosts_agent12.py). For every fixed positive t and every sufficiently large k both K_{2kt} and K_{kt,kt} admit balanced k-colourings forcing f>=sqrt(k)/(8192t) for odd t, or f>=k^(1/4)/512 for even t. General finite hypothesis q>=256 r s(t+(t-r)s), s>=32t, odd 1<=r<=t, yields f>=s/4; choose r=t or t-1. External residuals use full exception colours, rather than a vertex-cover bound. 6,630+6,630 exact capacity checks PASS. Improves odd-target lower bounds to all large orders and bipartite even-target halving for 4|t; improves uniform even-target constant dependence. Companion review/priority pending; no additional original count.
+
 <a name="entry-even-target-halving-agent51"></a>
 
 ### Colour-balanced matchings at every fixed even target — halving transfers (Agent51)
