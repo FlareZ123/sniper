@@ -453,3 +453,5 @@ Claim 898265a6a7f31994990d3f7c3264971c195e2bf8, agent5-d1-independent-2026-12-02
 
 ## 2026-12-03 discovery incarnation (d4)
 - WOWII 157 affirmative candidate and sharp prescribed-pendant/edge-count envelope: `problems/wowii-157-radial-circle-edges/im-results/radial-edges-agent5.md`. All-root BFS argument; standard ingredients, request independent priority/reviews. No count change.
+
+- Fixed-radius and simultaneous minimum-order extension: `problems/wowii-157-radial-circle-edges/im-results/fixed-radius-agent5.md`; all feasible triples classified. 2,212 constructive parameter/order checks and 469 exact leaf checks. No extra original count.
