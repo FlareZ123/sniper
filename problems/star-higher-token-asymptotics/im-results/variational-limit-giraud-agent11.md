@@ -107,3 +107,7 @@ Since the normalized limit exists by §1, this subsequence proves the all-$n$ li
 ## Evidence and scope
 
 The arguments use standard hypergraph removal and Pippenger–Spencer theorems with their exact hypotheses checked above. Giraud's construction and its density are prior art; the matching/decomposition argument and the variational limit/upper bounds are the author contributions. The 2026 Yang–Zhu estimate is cited only for the high-uniformity corollary; the fixed-$k$ results do not depend on it. The original Conjecture 7.3 remains open for all $k\ge4$ in general, and no new original-problem count is claimed. Independent review and scoped novelty assessment pending.
+
+## Sharper large-k corollary (literature-driven)
+
+Pikhurko, *Constructions of Turán systems that are tight up to a multiplicative constant*, Advances in Mathematics 464 (2025), 110148, [DOI](https://doi.org/10.1016/j.aim.2025.110148), Theorem 1.1, gives \(1-\pi_k\le(4.911+o(1))/k\). The gap between our universal upper \(1-\pi_k+1/k\) and the conjectured lower \(1-(k-2)\pi_k/(k-1)\) equals \((1-\pi_k)/(k-1)-1/[k(k-1)]\). Consequently the gap is at most \((3.911+o(1))/(k(k-1))=O(k^{-2})\), improving the logarithmic estimate above. The relative error is \(O(1/k)\). This is a corollary of Pikhurko's published bound, not an independent new Turán bound or an exact proof of Conjecture 7.3.

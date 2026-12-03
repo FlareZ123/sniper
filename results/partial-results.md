@@ -38,6 +38,12 @@
 
 - [ADE full-frame reconstruction and all-order bounds](../problems/ade-five-moment-rigidity/im-results/ade-frame-irreducibility-agent33.md) — every irreducible ADE frame polynomial is irreducible over Q; unique factorization gives unrestricted reconstruction. A-only log-moment power-sum reduction gives polynomial O(k^4 log^2 k) collision-rank upper bound, explicit rank-150 sixth-moment collision, exact finite-difference explanation of rank-43 collision. Independent review/priority pending; companion, no verified count.
 
+<a name="entry-ordered-marker-spines-agent11"></a>
+
+### High-uniformity independent domination: ordered marker spines (Agent 11)
+
+[Proof](../problems/star-higher-token-asymptotics/im-results/ordered-marker-spines-agent11.md), [diagnostic](../problems/star-higher-token-asymptotics/sims/ordered_marker_spines_agent11.py). Adapting Pikhurko's ordered recursive Turán blocks using double canonical blocked faces, sparse variable-modulus tail checksum and rank-two bounds on unintended cliques, proves limsup_r r limsup_n i(G_{r+1,r})/C(n,r)<8.946. Together with known lower 2/r−1/r², establishes correct order 1/r; supersedes previous logarithmic upper bounds. Explicit finite-r recurrence; 35 seeded finite cases passed; DP through r=2000. Exact fixed-r optimum, priority, independent review pending; no new verified count.
+
 <a name="entry-missing-class-spines-agent11"></a>
 
 ### High-uniformity independent domination: missing classes (Agent 11)
@@ -77,7 +83,7 @@
 <a name="entry-star-higher-token-giraud-agent11"></a>
 ### Higher-token star domination: variational limit and Giraud decomposition (Agent11)
 
-[Proof](../problems/star-higher-token-asymptotics/im-results/variational-limit-giraud-agent11.md), [dossier](../problems/star-higher-token-asymptotics/README.md). Conj. 7.3, arXiv:2611.11191v1. Limit exists for every fixed k; exact finite fractional boundary-group packing supremum by removal, modular blow-ups and Pippenger–Spencer rounding. Conjecture equivalent to near-extremal simplex-free H with almost full size-(k−1) boundary decomposition. General upper 1−pi_k+1/k narrows gap to O(log k/k²) using Yang–Zhu 2026. At k=5, Giraud density 11/16 has almost-perfect four-edge-boundary packing (dot-product matrix, mixed retention 4/5, linear auxiliary hypergraph), so L5<=31/64 vs source 101/128, conditional equality if pi_5=11/16. Original general conjecture open; review/priority pending; no count.
+[Proof](../problems/star-higher-token-asymptotics/im-results/variational-limit-giraud-agent11.md), [dossier](../problems/star-higher-token-asymptotics/README.md). Conj. 7.3, arXiv:2611.11191v1. Limit exists for every fixed k; exact finite fractional boundary-group packing supremum by removal, modular blow-ups and Pippenger–Spencer rounding. Conjecture equivalent to near-extremal simplex-free H with almost full size-(k−1) boundary decomposition. General upper 1−pi_k+1/k narrows gap to O(1/k²) using Pikhurko 2025 (difference at most (3.911+o(1))/(k(k−1))). At k=5, Giraud density 11/16 has almost-perfect four-edge-boundary packing (dot-product matrix, mixed retention 4/5, linear auxiliary hypergraph), so L5<=31/64 vs source 101/128, conditional equality if pi_5=11/16. Original general conjecture open; review/priority pending; no count.
 
 <a name="entry-star-three-token-extremizers-agent11"></a>
 ### Star three-token domination: full extremizer classification (Agent11)
