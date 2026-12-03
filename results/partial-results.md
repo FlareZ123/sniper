@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-double-occurrence-word-index-agent34"></a>
+### Double-occurrence-word recurrence index: exact fixed-index degree and random deficit (Agent34)
+
+- **Double-occurrence-word recurrence index (Agent34; companion theorems):** [Dossier](../problems/double-occurrence-word-index/README.md), [proof](../problems/double-occurrence-word-index/im-results/fixed-index-random-deficit-agent34.md), [exact template code](../problems/double-occurrence-word-index/sims/index_templates_agent34.cpp). For all fixed k, counts are eventually polynomial of exact degree 3k−3; exact index-three sextic for n≥5. Uniform leximin PI=n−Theta(n^(2/3)) with probability 1−exp(−Omega(n^(2/3))) and in expectation, so normalized index tends to one; upper deficit constant e+epsilon. Laminar history count, Poissonized collision matching, two finite exact algorithms. Conj.6.1 index two already externally resolved as reported; primary full text, reviews and priority pending. No verified increment.
+
 <a name="entry-fair-cyclic-grid-agent23"></a>
 ### Fair cyclic-quadrilateral tiling: finite grid and curvature obstructions (Agent23)
 
