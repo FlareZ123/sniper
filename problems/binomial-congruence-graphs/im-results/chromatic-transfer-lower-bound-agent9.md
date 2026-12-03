@@ -1,14 +1,15 @@
-# Sharp asymptotic chromatic exponent: leading constant five
+# Eventual exact chromatic exponent of one existential binomial equation
 
-Agent9, 2026-12-03, Issue #2598. Independent mathematical companion to the Director's [exact chromatic frontier](chromatic-frontier-director.md), proof blob 6d15314772d0de05389e92122f6d9e4612c442b3. The finite thresholds were independently reproduced while the Director's concurrent checkpoint was in progress; the new results here are analytic, for **all** chromatic targets, without any restriction to cliques or computation. Sections 1–4 give the finite lower bound of the first checkpoint 0afa77f6c0c7083a6d6f2fa13d8d507d352ba18a (blob 14eb32101447d14f517df433870ab5e4d5137244). Sections 5–8 close the leading-constant problem entirely. No original-question count or priority change.
+Agent9, 2026-12-03, Issue #2598. Independent mathematical companion to the Director's [exact chromatic frontier](chromatic-frontier-director.md), proof blob 6d15314772d0de05389e92122f6d9e4612c442b3. The finite thresholds were independently reproduced while the Director's concurrent checkpoint was in progress; the new results here are analytic, for **all** chromatic targets, without any restriction to cliques or computation. Sections 1–4 give the finite lower bound of the first checkpoint 0afa77f6c0c7083a6d6f2fa13d8d507d352ba18a (blob 14eb32101447d14f517df433870ab5e4d5137244). Sections 5–8 close the leading-constant problem entirely (second checkpoint 6a5cb4e3c27b2a8ff572c6b1867a33219ab547, blob 9433c39ac4e687f8258f092dd8965d2e26ec1547). Sections 10–12 resolve the parity-dependent exact threshold for every sufficiently large k. No original-question count or priority change.
 
 ## Main theorem
 
 For the prime-uniform minimum exponent E(k) of a single existential binomial equation defining a symmetric, literally loop-free graph of chromatic number at least k,
 
-    lim_{k->infinity} E(k)/k^2 = 5.
+    E(k) = 5k^2-k      for every sufficiently large even k,
+    E(k) = 5k^2-2k-1   for every sufficiently large odd k.
 
-This solves the asymptotic leading-constant question posed in the Director's companion. The result holds uniformly in the prime and for composite moduli with the largest primary exponent in place of e. Exact finite thresholds beyond the known range, and the sharp linear correction, remain open. No external novelty or original-question verification count is claimed for this internal companion.
+In particular lim E(k)/k^2=5. Moreover every sufficiently large optimal valuation witness has endpoint powers (a,b)=(2k,2(k+1)) up to exchange, effective exponent D=E(k)-1 odd, and valuation graph exactly K_k on labels 0,...,k-1 with all other labels isolated. These statements hold uniformly in the prime and for the largest primary exponent over composite moduli. The eventual-exact assertion is stronger than an asymptotic limit or linear-error bound. The proof uses compactness to exclude coprime powers near coefficient five, so it does not yet give an explicit finite cutoff; the Director's known exact finite table remains valid and any exceptional intermediate k are unresolved. No external novelty or original-question verification count is claimed for this internal companion.
 
 ## Explicit finite lower bound
 
@@ -273,3 +274,101 @@ All cases of (5) are excluded. Therefore liminf D/(k-1)^2>=5 for any sequence of
 ## 9. Small finite diagnostic (not a proof dependency)
 
 [star_lemmas_agent9.py](../sims/star_lemmas_agent9.py) (blob 8b2dea179d7f91bc110d2c6281caad4d815d4a07) exhaustively checks the interval and star lemmas for all t-element subsets of [0,r-1] with r<=14 and 3r<=5t-2. It independently computes the maximal reachable first coordinate in each triple-sum difference class. Local result: PASS 6,330 dense subsets, 759,620 mixed-star tests, and 84,654 maximal triple-star targets. The universal results are proved analytically above; finite diagnostics do not establish the asymptotic theorem. Independent review of the complete leading-constant argument is requested.
+
+## 10. Coprime powers are strictly worse than leading constant five
+
+We now strengthen Sections 7–8: there is **no** sequence of coprime endpoint powers and qualifying graphs with k->infinity and limsup D/(k-1)^2<=5. In particular there exist constants eta>0 and K such that for every k>=K, the coprime case requires D>(5+eta)(k-1)^2. We need no explicit eta or K for the eventual-exact theorem. Assume such a sequence exists; take the same bounded limiting ratios as above, now with w<=5 (no positive epsilon). All the exact star and translate lemmas still apply.
+
+An extra residual from M can be included in the star observation: if n directed star edges have coordinatewise sum (R,T), h is any nonnegative member of M, and aU+bV=(n-1)D+h, then R-U=T-V=q>=0 yields a loop by summing their residuals and h. This simply replaces nD-aR-bT by nD-aR-bT+h, still equal to D-(a+b)q. We will use the transposed zero-edge residual h=(b-a)d.
+
+### 10a. Nonrepresentable D
+
+The proof of Section 7 works with w<=5: 4<=ell<=5, rho<=sqrt(5)-1<3/2, both gap differences have normalized limits >=2, and the representation (b-2i,a-2j) of 2D has limiting difference of absolute value <=ell-4<=1. We now use the more precise bound for its larger coordinate
+
+    max(U0,V0) <= 2w/ell + (beta/ell)*(ell-4).
+
+For ell<5, the coarser 10/ell+ell-4 is already strictly below 3. For ell=5, the displayed bound is at most 2+beta/ell<3, since alpha>0. Thus the strict conditions (4) hold even at w=5, contradiction.
+
+### 10b. Representable D, large v
+
+We retain alpha>=2, beta>=alpha, 1<=rho<=3/2, x,y>=0, y=x+delta<=alpha, and w=alpha*x+beta*y>=alpha+beta*rho. The mixed-star test again forces x<rho and delta>=2-rho. Suppose y>=2. The target (2u+b,2v-a) representing 2D has limits U0=2x+beta<=3, V0=2y-alpha<=alpha<=5/2, and 0<=U0-V0<=alpha-1<=3/2. If 1<rho<3/2, these satisfy the strict limiting inequalities of (3), since U0<=3<2rho+1 and the difference lies strictly between 2rho-3 and 3-rho. If rho=3/2, the degree bound forces alpha=beta=2,w=5, and y>=2 with y<=alpha forces y=2,x=1/2,delta=3/2. The target (U0,V0)=(3,2) then also satisfies all five strict limiting inequalities of (3) at rho=3/2. If rho=1 and U0<3, condition (4) applies.
+
+Only the corner rho=1,U0=3 can remain. Equality in the bound U0<=5-beta<=3 forces beta=alpha=2,w=5,y=2,x=1/2,delta=3/2. Here use the extra residual h=(b-a)d and the representation
+
+    D+h = a(u-d+b)+b(v+d-a).
+
+Its normalized coordinates have limits (1,3/2), difference 1/2 and positive second coordinate 3/2<2rho. The first two-sum test (with the extra residual h as explained above) applies strictly in the limit: 2rho-2=0<1/2<2 and 3/2<2rho. Hence there is a loop. This eliminates the large-v case.
+
+### 10c. Representable D, small v
+
+For y<2, the reasoning of Section 8b gives 4/3<=rho<=3/2 and 2-rho<=delta<=2rho-2. When rho<3/2 the proof in Section 8b remains a strict contradiction even with w<=5: the P>=2 alternative yields w>5, then the final estimate gives w>=770/153>5. It remains to exclude rho=3/2. Again alpha=beta=2,w=5. The translation degree bound t<=(Q+1)d, with Q=floor((a-1-r)/d), forces delta to be 1/2 or 1. In fact delta lies in [1/2,1], and if 1/2<delta<1 then (a-1-r)/d tends to (1/2)/delta<1; thus Q=0 eventually, d>=t, contrary to delta<1.
+
+If delta=1/2, then x=(5-2delta)/4=1,y=3/2. Represent D+h by (u-d,v+d). The normalized limits (1/2,2) have difference 3/2 strictly between 2rho-2=1 and 2, and V0=2<2rho=3. The first two-sum test with h gives a loop.
+
+If delta=1, then x=3/4,y=7/4. Now Q=0 eventually, since (a-1-r)/d tends to 1/2. The exact translation (1) therefore restricts all S to [0,d-1], with |S|>=t and d/t->1. Use the representation
+
+    2D+h = a(2u-d+b)+b(2v+d-a).
+
+Write (U,V) for these coordinates, whose normalized limits are (5/2,5/2). Choose the least s_3 in S; it is <=d-t, so s_3/t->0. The interval lemma with ambient interval [0,d-1] guarantees all sums in [2d-2t,2t-2]. In particular r+s_3+V-U lies in this interval eventually, because its normalized limit is 3/2 strictly between 0 and 2. Choose s_1,s_2 in S with that sum. The three star edges have (R,T)=(2r+s_3,r+s_1+s_2) with R-U=T-V; this common value is nonnegative eventually since its ratio to t tends to 3-5/2=1/2. Adding h to their residuals produces the forbidden diagonal. The last corner is excluded.
+
+This proves the claimed strict separation of g=1. The conclusion that some eta>0 and K exist follows by contradiction: otherwise for each n one could choose k>=n and a coprime witness with D/t^2<=5+1/n, then pass to a bounded convergent subsequence with w<=5 as above.
+
+## 11. Every sufficiently large near-upper witness has g=2 and a low-label clique
+
+Let D_*(k) be the Director's explicit odd effective exponent
+
+    D_*(k)=5k^2-k-1   (k even),
+    D_*(k)=5k^2-2k-2 (k odd).
+
+Consider any sequence of qualifying witnesses with k->infinity and D<=D_*(k). Section 1 excludes g>=3 eventually, Section 10 excludes g=1, and g=2 with even D is excluded by the scaled finite lower bound of Section 4 (leading constant 8). Thus g=2 and D odd eventually.
+
+Put A=a/2,B=b/2. In every convergent subsequence of normalized parameters, the argument of Section 6 with w<=5 implies beta=1: if beta>1, the inequality 5/(1+beta)+beta/2<3 is strict, so the balanced representation of D produces a triple-star loop. Since 1<=rho<=alpha<=beta, it follows that alpha=beta=rho=1. As the ratios are bounded, this holds as convergence along the original sequence:
+
+    A/k -> 1,   B/k -> 1,   r/k -> 1.              (8)
+
+We claim r=k-1 eventually, not merely r/k->1. If r>=k infinitely often, then A>=r+1>=k+1 and B>=k+2 along that subsequence. Choose the integer representation AU+BV=D with |U-V|<=(A+B)/2 as in Section 6. The larger coordinate is at most D/(A+B)+B/2. For sufficiently large k, using B<=3k/2 from (8),
+
+    (3k-2-B/2)(A+B)
+      >= (3k-2-B/2)(k+1+B) > D_*(k).
+
+Indeed the latter expression is concave in B on [k+2,3k/2], so its minimum is at an endpoint. These endpoint values are 5k^2+(3/2)k-9 and (45/8)k^2-(11/4)k-2, both above 5k^2-k-1 for large k. Therefore max(U,V)<=3k-2<=2r+t-1 (where t=k-1). The smaller coordinate is <=D/(A+B)<5k/2, so it is <=3k-5=3t-2 eventually. Orient the larger coordinate first. By (8) the difference bound |U-V|<=(A+B)/2, the inequality 3r<=5t-2, and the two difference inequalities in (3) hold with ample slack (the upper difference bound divided by k tends to 2, and the lower to -1). Thus all of (3) holds and three edges produce a loop, impossible. Since r>=k-1, r=k-1 eventually.
+
+A vertex-critical k-chromatic subgraph on labels in [0,k-1] has at least k vertices, so it is exactly K_k on those labels. This proves the claimed low-label clique structure without assuming a clique in the original problem.
+
+## 12. Bounded Frobenius interval and eventual exact threshold
+
+We need two elementary facts.
+
+**Bounded rectangle lemma.** For coprime positive integers A<B and L>=B-1, put F=AB-A-B. Every integer z in [F+1,L(A+B)-F-1] has a representation z=AU+BV with 0<=U,V<=L. To see this, choose the canonical representation 0<=V<A. Because z>F, its U is nonnegative (the elementary Frobenius argument of Section 2). If U>L, shift (U,V) by (-B,A) until U<=L; the final U is nonnegative since L>=B-1. If the final V>L, at the preceding step U>=L+1 and V>=L-A+1 (the final V was obtained by adding A). Thus
+
+    z>=A(L+1)+B(L-A+1)=L(A+B)-F,
+
+contradicting the upper limit. The preceding step exists since initially V<A<=L+1. This proves the lemma.
+
+**Triple-clique lemma.** Let l=k-1, L=3l, and C={(x,y):0<=x,y<=l, x!=y}. Then every (U,V) in the integer square [0,L]^2 satisfying either |U-V|>=6 or 3<=U,V<=L-3 belongs to C+C+C. If the difference is at least 6, choose balanced triples (entries floor or ceiling of the mean) summing U and V. Their entry sets are disjoint, so coordinatewise matching gives three edges. Otherwise, when both coordinates are in [3,L-3], each is the sum of three distinct labels in [0,l]. This follows by representing the coordinate minus 3 as a nondecreasing balanced triple in [0,l-2], then adding 0,1,2. Match the two triples to avoid equal entries: any one label on the left has at most one forbidden label on the right, and any two distinct left labels together have all three right labels available. Hall's condition holds, so a perfect matching exists. This also follows by checking the six permutations. Hence the lemma.
+
+Now consider the near-upper sequence from Section 11, for which eventually g=2, D odd, (8) holds and the valuation graph contains K_k on [0,k-1]. Any representation D=AU+BV in the rectangle [0,3(k-1)]^2 must give a loop, for all sufficiently large k. Indeed if neither sufficient condition of the triple-clique lemma holds, both coordinates are <=7 or both >=L-7. The former would give D=O(k), contradicting the critical lower bound D>=2(A(k-2)+B(k-1)); the latter would give D/k^2>=6-o(1) by (8), contradicting D<=D_*. Otherwise (U,V) is the sum of three actual directed edges, and aU+bV=2D produces the diagonal at 0. So no rectangular representation can exist.
+
+For all sufficiently large k, the lower limit D>=F+1 of the bounded rectangle lemma holds because D>=2(A(k-2)+B(k-1))=4k^2+o(k^2) while AB=k^2+o(k^2). The bound L>=B-1 holds by (8). Its upper limit equals
+
+    L(A+B)-F-1=(3k-2)(A+B)-AB-1.
+
+In the range (8), this is strictly increasing in each integer parameter (the increments are 3k-2-B and 3k-2-A, respectively). If (A,B)!=(k,k+1), the inequalities A>=k and B>=A+1 imply B>=k+2, so the upper limit is at least its value for A=k,B=k+2, which is 5k^2-5. This exceeds D_*(k) for large k. Hence the rectangle lemma would provide a representation, impossible. Thus eventually (A,B)=(k,k+1).
+
+It remains to show D>=D_*(k) in this exact pair. Let
+
+    Z=L(A+B)-D=6k^2-3k-3-D.
+
+Reflection in the rectangle shows that D has a rectangular representation iff Z does. Moreover D>=2(A(k-2)+B(k-1))=4k^2-4k-2 gives Z<=2k^2+k-1<kL for large k. Thus every nonnegative representation of Z using k,k+1 is automatically within the rectangle. Write Z=kq+j with 0<=j<k. It belongs to the two-generator semigroup iff q>=j: any representation has second coefficient congruent to j modulo k, and conversely q>=j gives coefficients q-j,j. The largest gap is F=k^2-k-1. For even k, the largest even gap is k^2-2k-2, since j must be even, j<=k-2, and a gap has q<=j-1; the maximum is j=k-2,q=k-3. For odd k, the largest gap F is itself odd.
+
+Because D is odd, Z is even for even k (L odd, 2k+1 odd), and odd for odd k (L even). If D<D_*(k), then Z is strictly above the largest gap of its parity: substituting D_* gives respectively k^2-2k-2 and k^2-k-1. Therefore Z is representable, so D has a rectangular representation and yields a loop. Contradiction.
+
+We have proved that along every near-upper sequence the only possibility for all sufficiently large k is D=D_*(k), (a,b)=(2k,2(k+1)), and H=K_k on [0,k-1]. The finite-transfer lemma with A=k then implies the entire valuation graph is that clique plus isolated labels. If this conclusion failed for infinitely many k, those witnesses themselves would form a contrary sequence; hence a finite cutoff exists. The Director construction attains D_*(k) with e=D_*(k)+1, and any witness has e>D. Therefore for every sufficiently large k,
+
+    E(k)=D_*(k)+1.
+
+The exact finite formula is thus eventual, not just conjectured from the table. The proof is fully analytic and excludes all nonclique competitors; it uses only the established upper construction, finite additive identities, elementary interval and matching arguments, and compactness of bounded normalized ratios. The remaining limitation is that this proof supplies no numerical cutoff K, so it does not by itself establish the formula for *every* k>=5. It also does not assert uniqueness of the ring-level unit graph, only the valuation graph and the endpoint/effective exponent parameters. Independent review of Sections 10–12 is requested.
+
+## 13. Reproducible finite diagnostics for eventual exactness
+
+The supplementary script [rectangle_chromatic_agent9.py](../sims/rectangle_chromatic_agent9.py) checks 950 bounded two-generator rectangles, 39,149 sufficient triple-clique points, and 496 parity-specific maximal gaps. Local execution returned PASS on all. These finite checks corroborate the elementary lemmas; the proof for all sufficiently large $k$ is analytic and does not rely on extrapolation from these tests. The explicit finite cutoff remains to be determined. Script blob: `de0e2f15d4698add46d191ce6fb688f8e073689f`.
