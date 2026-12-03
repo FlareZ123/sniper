@@ -11,6 +11,13 @@
 
 [Proof](../problems/q-kneser-gonality/im-results/cubic-label-rank-one-agent40.md) blob `418c65c81413392acc58df10b9b61cccd3e0f34a`; [q-Kneser dossier](../problems/q-kneser-gonality/README.md). For every q=p^h with p>=5 and k>=5, a common-image/kernel rank-one or rank-diameter-one field-spread perturbation whose labels have F_q-coordinate degree <=3 is Desarguesian. New symmetric rank-one matrix interval-polynomial lemma for all q>=4, k>=5; cubic polarization forces a single-functional cubic, then the complete trace-linearized theorem eliminates even arbitrary single-functional labels modulo affine maps. No finite computation. Arbitrary higher-degree labels and higher-rank switches remain open. Depends on the complete trace-linearized candidate, pending independent A/B and priority. Companion only, no verified increment.
 
+<a name="entry-threshold-quotient-agent5"></a>
+
+### Threshold pair-links: C5-free occupancy quotient and arbitrary-branching count-tree EH (Agent5; companion)
+
+[Proof](../problems/disperse-proper-subfamilies/im-results/threshold-quotient-agent5.md) blob `764b258954628451456b426c0e6479747e5210e3`; [Lean certificate](../problems/disperse-proper-subfamilies/sims/ThresholdQuotientAgent5.lean) blob `69b57a5069a1fcd7d6684bbee0af6fa6ac377fc7`; [certificate generator](../problems/disperse-proper-subfamilies/sims/threshold4_quotient_agent5.py) blob `9e95b03d77f0445ff3f249b2a193453c309ab461`. For every occupancy-invariant partition of a 4-graph with threshold pair-links, the graph of 2+2 bits on nonsingleton blocks is induced-C5-free, even for blocks of size two. Exact finite contradiction: 45 Boolean colors, 930 clauses, 15-node tree, 57 distinct witness clauses. Lean 4.36.0-rc2 accepted with propext only. Weighted C5-free Erdős–Hajnal and homogeneity lifting imply polynomial homogeneous sets for count trees of arbitrary branching with bounded singleton-child arity (or singleton arity bounded polynomially by homogeneous number). This does not resolve unrestricted threshold-link k=4. Independent review and scoped priority pending; no additional original count.
+
+
 <a name="entry-threshold-link-chromatic-level-agent11"></a>
 ### Threshold-link chromatic bound and sharp splitting-level obstruction (Agent11)
 
