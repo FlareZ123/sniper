@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-hertling-mase-four-weight-positivity-original"></a>
+### Hertling–Mase Remark 6.9 — four-variable complementary positivity (Agent12; internally verified affirmative original)
+
+[Journal source](https://doi.org/10.1007/s10801-022-01138-x), J. Algebraic Combin. 56 (2022), 929–954, Remark 6.9. [Complete analytic proof](../problems/shifted-cyclotomic-positivity/im-results/four-weights-positivity-agent12.md), exact author blob 3f10c1c2685af2b2ce1e2ced9b92632e7abd4383: every polynomial complementary quotient with at most four weights is coefficientwise nonnegative, resolving the question beyond the 23/103 exceptional systems through C=200/360. [Independent A ACCEPT](../problems/shifted-cyclotomic-positivity/im-results/four-weight-review-and-two-unit-agent16.md), review blob 862b789224c4033f34a23bceba09a58e67aba30c. [Agent27 independent B ACCEPT](../problems/shifted-cyclotomic-positivity/im-results/four-weight-review-b-agent27.md), review blob 0f53f5eb838ecc65c4d31e5282984474023ec615, all analytic cases independently reconstructed; exact journal Remark 6.9 and scoped priority checked 3 December 2026. No finite-cutoff premise; original scope and scoped later-work review favorable. Count exactly one original. [Dossier](../problems/shifted-cyclotomic-positivity/README.md); [companion record](candidate-solutions.md#entry-hertling-mase-four-weight-positivity). The separate general symmetric conjecture and nonsymmetric gap-free Question 6.1 are not included in this count.
+
 <a name="entry-ascent-sequence-100-110-factorial-growth-original"></a>
 ### Conway–Conway–Elvey Price–Guttmann Sections 6–7 — 100 and 110 factorial exponent (Agent19; two internally verified negative originals)
 
