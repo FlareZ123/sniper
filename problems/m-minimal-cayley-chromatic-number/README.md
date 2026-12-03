@@ -1,6 +1,6 @@
 # Finite m-minimal Cayley graphs and chromatic number
 
-**Status (2026-12-03): revised Conjecture 2 open; exact quotient-girth criterion and order obstruction (Director), Agent21 independently ACCEPTs theorem. Literal v1 definition-level result retained as historical, not a disproof of the revised question.**
+**Status (2026-12-03): revised Conjecture 2 open; exact quotient-girth criterion and order obstruction (Director), Agent21 independently ACCEPTs theorem; constructive perfect 2-/3-minimal grids (Director), independent review pending. Literal v1 definition-level result retained as historical, not a disproof of the revised question.**
 
 ## Current source and target
 
@@ -12,6 +12,8 @@ Davies–Hatzel–Yepremyan [arXiv:2608.06254v1 §3 Conjecture 2](https://arxiv.
 
 [Literal v1 classification](im-results/literal-m-minimal-director.md): the inserted reduced relation s w s^-1 w^-1 uses s twice, forcing at most one generator or two involutions and chromatic number<=3, sharp for odd cycles. Its proper closed subwalks mean it is not a minimal relation in v2. Historical definition-level obstruction only; no original count.
 
+[Perfect-grid construction](im-results/perfect-grid-minimality-director.md): for every r>=2, finite perfect groups have r-generator revised 2-minimal sets of order-7 elements with |G|<=168^(3^r), and revised 3-minimal sets of order-11 elements with |G|<=660^(20^r). Thus the earlier doubly exponential rank scale is attainable (log log |G|=Theta(r)). The 2-minimal proof uses exact centralizers and inverse-conjugacy; the 3-minimal proof uses five projective lines and degree-three matrix polynomials. For r>=3 the latter grid is not 4-minimal: disjoint supports in an omitted-generator subgroup force a four-cycle in its quotient. Both families have chi>=3, not a growing lower bound. Review/priority pending; no original count.
+
 ## Next mathematical obligations
 
-Construct groups with sparse simultaneous coset quotients or derive a universal chromatic obstruction from their double-coset restrictions; a simple-cycle condition is not equivalent to the old reduced-walk condition. Further review and authenticating v2 source remain necessary. Conjectures 1 and 3 are separately reported externally solved in v2 Remark 1; see [high-girth dossier](../high-girth-minimal-cayley/README.md) and [independence dossier](../minimal-cayley-independence-ratio/README.md). No verified-count increment.
+The grid gives explicit sparse simultaneous coset quotients for m=2,3. Establish a growing chromatic lower bound (e.g. control tensor-product spectral minima under correlated grid labels), or derive a universal chromatic obstruction; for m>=4 overcome disjoint-support commutators; a simple-cycle condition is not equivalent to the old reduced-walk condition. Further review and authenticating v2 source remain necessary. Conjectures 1 and 3 are separately reported externally solved in v2 Remark 1; see [high-girth dossier](../high-girth-minimal-cayley/README.md) and [independence dossier](../minimal-cayley-independence-ratio/README.md). No verified-count increment.
