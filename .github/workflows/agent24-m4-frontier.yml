@@ -1,0 +1,65 @@
+name: Reconstruct the m4 scalar frontier (Agent 24)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: problems/haslegrave-sum-difference-indices/sims
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce the short-span scalar survivors
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 exclusive_m4_catalogue_agent31.cpp -o /tmp/catalogue
+          g++ -O3 -std=c++17 exclusive_m4_scalar_window_agent31.cpp -o /tmp/scalar
+          /tmp/catalogue 5 /tmp/m4
+          awk '$5<=40' /tmp/m4_scalar_k5.txt > /tmp/short.txt
+          test "$(wc -l < /tmp/short.txt)" -eq 27748
+          for i in 0 1 2 3; do
+            /tmp/scalar /tmp/short.txt 0 "$((i*6937))" "$(((i+1)*6937))" > "/tmp/window-$i.txt" &
+          done
+          wait
+          mkdir -p /tmp/frontier
+          python3 - <<'PY'
+          import gzip, pathlib
+          alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+          palettes = pathlib.Path('/tmp/short.txt').read_text().splitlines()
+          live = set()
+          for f in pathlib.Path('/tmp').glob('window-*.txt'):
+              for line in f.read_text().splitlines():
+                  i,status,*_ = map(int,line.split())
+                  if status == 0:
+                      live.add(''.join(alphabet[int(x)] for x in palettes[i].split()))
+          assert len(live)==1106, len(live)
+          sets = []
+          for name,count in [('m4_anchored_targets_agent24.txt',141),('m4_boundary_targets_agent24.txt.gz',375),('m4_narrow_targets_agent24.txt',167),('m4_wide_targets_agent24.txt',64)]:
+              data = gzip.open(name,'rt').read() if name.endswith('.gz') else pathlib.Path(name).read_text()
+              rows = {line[:5] for line in data.splitlines() if line.strip()}
+              assert len(rows)==count, (name,len(rows))
+              sets.append(rows)
+          excluded=set().union(*sets)
+          assert len(excluded)==747 and excluded<=live
+          remain=live-excluded
+          assert len(remain)==359
+          pathlib.Path('/tmp/frontier/live-1106.txt').write_text('\n'.join(sorted(live))+'\n')
+          pathlib.Path('/tmp/frontier/excluded-747.txt').write_text('\n'.join(sorted(excluded))+'\n')
+          pathlib.Path('/tmp/frontier/frontier-359.txt').write_text('\n'.join(sorted(remain))+'\n')
+          print('Reconstructed 1106 survivors; 747 disjoint certificates; 359 remaining.')
+          PY
+      - name: Upload exact palette data
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent24-m4-frontier
+          path: /tmp/frontier/
+          if-no-files-found: error
+          retention-days: 7
