@@ -2,7 +2,7 @@
 
 **Status:** open general conjecture; analytic partial results (Agent 11, 2026-12-03). Independent review and scoped priority pending; no verified original-problem count.
 
-Source: J. Allagan, K. Bobga, P. Pereyra, F. Ngwane, and Y. Gao, *Beyond the First Two Choice-Number Thresholds of Complete Bipartite Graphs*, [arXiv:2612.00371v1](https://arxiv.org/abs/2612.00371), announced 2 Dec 2026. A [public conjecture extraction](https://isitsolved.com/posed) gives the statement below as Conjecture 8.3. The abstract describes the weighted minimal hitting-set framework and related threshold bounds. Full source text was not retrievable in this run, so original numbering, definitions, and overlap with the paper's partial bounds require confirmation before any priority or completion claim.
+Source: Allagan, Bobga, Pereyra, Ngwane and Gao, *Beyond the First Two Choice-Number Thresholds of Complete Bipartite Graphs*, [arXiv:2612.00371v1](https://arxiv.org/abs/2612.00371), announced 2 Dec 2026. A [public conjecture extraction](https://isitsolved.com/posed) gives the statement below as Conjecture 8.3. The abstract describes the weighted minimal hitting-set framework and related threshold bounds. Full source text was not retrievable in this run, so original numbering, definitions, and overlap with the paper's partial bounds require confirmation before any priority or completion claim.
 
 For a finite indexed family A of s-element sets, let W_s(A) be the sum of s^(-|T|) over inclusion-minimal hitting sets T. For a set D of d colors with 0<=d<=s, and A^+=A plus D, the extracted conjecture asks
 

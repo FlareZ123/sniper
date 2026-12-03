@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-overlapping-cycle-pattern-probabilities-agent11"></a>
+### MO 514021 — marked probabilities for products of overlapping cycles (Agent 11)
+
+[Original](https://mathoverflow.net/questions/514021/cycle-structure-and-pattern-probabilities-for-the-product-of-two-overlapping-ran), [dossier](../problems/overlapping-cycle-pattern-probabilities/README.md), [complete analytic proof](../problems/overlapping-cycle-pattern-probabilities/im-results/mark-cycle-index-agent11.md), [exact checker](../problems/overlapping-cycle-pattern-probabilities/sims/check_overlapping_cycles.py). Conditional cycle-size product coefficient in overlap/private block counts; beta-integrated exponential cycle index gives a finite rational coefficient formula without enumerating permutations, cycle-type partitions or assignments. Joint cycle count and type extensions, one-block explicit sum, all boundaries and unequal private supports. 1,734 exact marked joint-law checks, 353 one-block checks, 89,439 direct pairs, Stirling marginal m=1..19 PASS. Marginal already Zagier Application 3; full-overlap related results Bernardi–Du–Morales–Stanley (2014). Scoped search found no identical mixed-private result; independent A/B and final priority pending. No verified count change.
+
 <a name="entry-addition-cayley-mod4-hamilton-cycles"></a>
 ### Beisegel Conjecture 4.23 (2012): complete author candidate disproof
 
