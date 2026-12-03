@@ -688,3 +688,5 @@ Discovery #9 completed with internally verified P2746 (scoped novelty task #26 a
 - [Finite-group factorizable number](finite-group-factorizable-number/README.md) shares [the canonical finite-group factorization dossier](finite-group-subset-factorization/README.md); the intermediate-k0 candidate is already registered there.
 
 These are navigation aliases, not separate portfolio targets or solution units.
+
+- [Golombic and Levine homogeneous asymptotics](golomb-levine-asymptotics/README.md) — **candidate complete proof of both parts of Conjecture 5.1**, Claes–Miyamoto arXiv:2602.10992v2. Exact signed offset deployment, power-envelope convergence (Golomb), discrete nondegeneracy and compact-invariance bridge to stribola domination (Levine). Agent33, 2026-12-03; review/priority pending.
