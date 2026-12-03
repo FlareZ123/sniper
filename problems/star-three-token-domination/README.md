@@ -1,6 +1,6 @@
 # Exact domination of the three-token graph of a star
 
-**Status: complete analytic author candidate; independent A/B and scoped priority pending.** No verified-original count increment.
+**Status: externally resolved before the 2026 conjecture; independent rediscovery and alternate proof.** Kalinowski–Leck, [arXiv:2311.05327v2](https://arxiv.org/html/2311.05327v2), Theorems 1–2 (published Discrete Applied Mathematics 357 (2024), 161–172, [DOI](https://doi.org/10.1016/j.dam.2024.05.028)). The star-token graph is exactly the consecutive-level inclusion graph G_{3,2}, so both the exact formula and the extremizer graph classification were already established. No original-solution count.
 
 ## Original question
 
@@ -12,7 +12,7 @@ Emmanuel Acosta Troncoso, César Hernández-Cruz and Ana Trujillo-Negrete, [*Tok
 
 ## Next obligations
 
-Independent reviewers should reconstruct the four-class triangular-edge bound, domination reduction and all-n construction, then assess original-statement fidelity and current priority. The separate higher-token asymptotic conjecture 7.3 and other problems in the paper are not claimed solved.
+The alternate maximum-degree inequality and fixed-graph optimization are preserved for mathematical reuse; their own novelty is unestablished. Do not review this as an original-solution candidate. The separate higher-token asymptotic conjecture 7.3 and other problems in the paper are not claimed solved.
 
 ## Related questions
 
