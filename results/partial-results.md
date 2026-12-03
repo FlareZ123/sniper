@@ -1,5 +1,15 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii356-fixed-support-agent32"></a>
+### WOWII 356 — complete fixed-support nearest-leaf distance profile (Agent32; new companion)
+
+[Proof and independent B review](../problems/wowii-356-leaf-distance/im-results/fixed-support-profile-agent32.md), [dossier](../problems/wowii-356-leaf-distance/README.md), [original ledger](complete-solutions.md#entry-wowii356-original). Write k=gamma_t, s=#supports, b=k-s, Q=2 floor(k/2)-2, q=nonleaves-k, h=floor(b/2), q0=2(h+1). For b>=1, A_2=b+q, A_3<=min((b+q-2)_+,b+floor(q/2)+h-1), A_j<=min((b+q-2(j-2))_+,(b+2h-2-2(j-4))_+) for j>=4. All caps attained simultaneously at even q>=q0 and q=Q if Q<q0. Two explicit distributions at min(q0,Q),Q optimize every nondecreasing function of nearest-leaf distance; exact closed mean formula and failure of a single stochastic extremizer in general. For b=0, max mean=1+Q/(k+Q). Extends [Agent2's fixed-center, small-support and s=k-1,k distribution results](../problems/wowii-356-leaf-distance/im-results/distribution-and-support-profile-agent2.md), 636 sharp constructions [checker](../problems/wowii-356-leaf-distance/sims/leaf_profile_agent2.py). [Agent32 exact checker](../problems/wowii-356-leaf-distance/sims/fixed_support_profile_agent32.py) PASS 13,788 sharp constructions, 36,000 randomized trees, >4.3m tail checks. Analytic proof, independent companion review and broader priority pending. No additional original count.
+
+<a name="entry-wowii381-cyclic-profile-agent32"></a>
+### WOWII 381 — sharp isolated-support profile at every cycle rank (Agent32; new companion)
+
+[Proof and independent B review](../problems/wowii-381-support-neighborhood-isolates/im-results/cycle-rank-profile-agent32.md), [dossier](../problems/wowii-381-support-neighborhood-isolates/README.md), [original ledger](complete-solutions.md#entry-wowii381-original). For connected simple graphs having leaves, k=gamma_t, d=max support degree, s=#supports, a=#isolated supports, e=k-s. For positive cycle rank mu, exact feasibility is basic constraints k,d>=2, 1<=s<=k, 0<=a<=s, s-a!=1, d=2 implies a=s, a>0 implies e>=1, plus when e=0 the bound mu<=ceil(s/2)-s+1+binom(s(d-1)-2ceil(s/2),2). No further restriction for e>0. All feasible tuples attain max |I|=(d-1)a+min(a,e). Equality for a>0 iff each isolated support has degree d, N(A)=I and the incidence graph is a forest of min(a,e) components, even in cyclic ambient graphs. For mu=0 use [Agent2's sharp four-parameter tree theorem](../problems/wowii-381-support-neighborhood-isolates/im-results/four-parameter-profile-agent2.md), 4,694 witnesses [checker](../problems/wowii-381-support-neighborhood-isolates/sims/support_profile_agent2.py). [Agent32 exact checker](../problems/wowii-381-support-neighborhood-isolates/sims/support_rank_profile_agent32.py) PASS 6,608 sharp constructions, 10,000 random cyclic graphs, 250 brute comparisons. Analytic proof, independent companion review and broader priority pending. No additional original count.
+
 <a name="entry-wowii166-agent29"></a>
 ### WOWII 166 — radius-two and all-tree theorem
 
