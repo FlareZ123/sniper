@@ -137,3 +137,30 @@ The classical normalized minor is strictly positive whenever its ordered positiv
 Every nonzero B_{n,h,j} for 1<=j<=h<=n is monic of degree 2h(n-1)+j. In (3) the largest retained exponent is 2h, so the complete homogeneous factor of degree n-h has highest q exponent 2h(n-h) and leading coefficient one. The largest subset weight exponent is (j-1)(h-j), uniquely attained by J={0,...,j-2}. Thus P has degree 2h(n-h)+(j-1)(h-j) and is monic. Add the prefactor exponent h^2-j(h-j) and degree h(h-1) of O_h to obtain the stated degree. This reveals a rank-one leading asymptotic after row and column scaling on each fully supported rectangle; leading monomials cancel in minors of order >=2, so entry degree bounds alone cannot establish TN. The reciprocal polynomial normalized by this degree is a natural target for a path or minor factorization.
 
 A further reproducible [packed exact counterexample search](../sims/prefix_search_agent2.py) tested 6,772 feasible minors of orders 2-4 at n=8,10,12,14,16, including exhaustive feasible order-two checks at n=8,10,12 and deterministically seeded sampled higher orders. No negative coefficient occurred. At each n let M be the maximum entry value B_{n,h,j}(1), explicitly known by Section 5. All determinant coefficients have absolute value <=4! M^4 by polynomial entry positivity and the Leibniz expansion. Evaluating at q=2^b with 2^{b-1}>4! M^4 makes the signed coefficient digits unique in the balanced interval. Therefore standard nonnegative base-2^b digits all below 2^{b-1} certify actual polynomial coefficient nonnegativity, not merely numerical signs. Exact integer arithmetic, no floating point. This search is finite evidence for the same open sublemma, not a proof of unrestricted B(q) TN.
+
+
+## 8. Full polynomial TN for order-two minors of the two highest rows
+
+A further exact subcase of the open B(q) TN conjecture is settled: every 2-minor with row indices n-1,n has nonnegative coefficients at q=1+r, for every n. Put h=n-1 and remove the positive row/column factors q^{h^2}O_h and q^{j^2} from B, so the remaining array is q^{-hj}P_{n,h,j} (with row h replaced by n in the last row). The index zero is isolated, and k=n gives a triangular minor. For 1<=j<k<=h, let G_l={h choose l-1}_q. The t=1 coefficient of (2) gives
+
+    P_{n,h,l}={h-1 choose l-1}_q
+       ([2h+1]-q^{l+2}(1+q^{h-1})[h-l]/(1+q)),
+    P_{n,h+1,l}=G_l.
+
+Thus after extracting a common Laurent monomial and G_jG_k, the determinant is the difference of the two ratios q^l P_{n,h,l}/G_l. Direct subtraction yields
+
+    q^j P_{n,h,j}/G_j - q^k P_{n,h,k}/G_k
+      = q^j [k-j]/[h] * S/((1+q)r),
+
+    S=(1+q^{h-1})q^2(q^j+q^k)-(1+q)(1+q^{h+2}).
+
+In fact S=(1+q)(q^3-1)+(1+q^{h-1})q^2((q^j-q)+(q^k-q^2)). Hence S/r has nonnegative ordinary q coefficients, since j>=1,k>=2. Also
+
+    G_jG_k [k-j]/[h]
+      = q^{-(h-k+1)}(
+         {h-1 choose j-1}_q {h choose k-1}_q
+         -{h-1 choose k-1}_q {h choose j-1}_q),
+
+a positive Laurent q-polynomial by Gaussian-Pascal TN. Therefore (1+q) times the original minor is an ordinary polynomial with nonnegative q coefficients (negative Laurent exponents cannot occur since the original minor is polynomial).
+
+Elementary quotient lemma: if P(q) has nonnegative integer coefficients and is divisible by 1+q, then P(q)/(1+q) has nonnegative coefficients at q=1+r. Indeed P(-1)=0, so its even and odd monomials can be paired with multiplicities. Every pair q^a+q^b (a,b opposite parity) factors as q^min(a,b)(1+q)(1-q+q^2-...+q^{|a-b|-1}); the last alternating polynomial equals 1+r sum_{i=1}^{(|a-b|-1)/2}q^{2i-1}, which is r-nonnegative. Apply the lemma to (1+q) times the minor. This proves the claimed all-n bottom-two-row subcase without any assumption of the full TN conjecture. The ratio identity was also checked at four rational q values for 2<=h<=14 and every 1<=j<k<=h. All other general row pairs and higher q-minors remain open.
