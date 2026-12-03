@@ -45,10 +45,15 @@ def inside(x,B):
 
 
 def predicted(a):
-    if a>=5 and a%2:return a*(a-2)
-    if a>=8 and a%6==2:return a*(2*a-1)//3
-    if a>=10 and a%6==4:return (2*a*a-2*a-3)//3
-    return None
+    if a in (1,2,3,4,6):return 0
+    if a%2:return a*(a-2)
+    if a%6==2:return a*(2*a-1)//3
+    if a%6==4:return (2*a*a-2*a-3)//3
+    if a%12==6:return a*a//2+a-1
+    if a%24==12:return a*a//2+a//2-1
+    if a==24:return 312
+    if a%24==0:return a*a//2+3*a//4-3
+    raise AssertionError(a)
 
 
 def replay(exact_max,extremal_max):
@@ -75,10 +80,10 @@ def replay(exact_max,extremal_max):
         formula=predicted(a)
         if formula is not None:
             assert best==formula,(a,best,formula)
-            if a%2:assert ext==[((a-2,a-1,a),((a-1)//2,1,(a-3)//2))],(a,ext)
+            if a%2 and a>=5:assert ext==[((a-2,a-1,a),((a-1)//2,1,(a-3)//2))],(a,ext)
         print(f'a={a}: max={best}; extremizers={ext[:2]}',flush=True)
     print(f'PASS: {tested} independent integer hull comparisons; {positive} C3; {boxes} nonempty boxes through a={extremal_max}')
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--exact-max',type=int,default=18);ap.add_argument('--extremal-max',type=int,default=80)
+    ap=argparse.ArgumentParser();ap.add_argument('--exact-max',type=int,default=18);ap.add_argument('--extremal-max',type=int,default=132)
     args=ap.parse_args();replay(args.exact_max,args.extremal_max)
