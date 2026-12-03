@@ -170,12 +170,12 @@ Substitute the last identity into (1) and cancel b_A+f_A. This gives (14) with n
 
     2H_A >= 3d-9a+10+Z+q+f.                           (15)
 
-The weaker independent-target bound (4) is superseded numerically by this more precise all-blocker gate. Write epsilon=n-4a. For independent X and high rank at most three, H_A=|O_A|, and C is exactly the number of A targets with two private neighbors. Consequently
+The weaker independent-target bound (4) is superseded numerically by this more precise all-blocker gate. Write epsilon=n-4a. For independent X, if every high center met by A has rank three (no restriction on ranks of centers not met by A), H_A=|O_A|, and C is exactly the number of A targets with two private neighbors. Consequently
 
     |O_A| + |{x in A: |P_x|=2}| >= 3epsilon+10+Z+q,
     |O_A| >= ceil((3epsilon+10+Z+q)/2).                 (16)
 
-Since epsilon>=0 in the presence of a rank-three center, at least five such centers are met by every maximum packing; if the independently established stronger independent-residual order n>=4a+4 is used, at least eleven are met. For general rank, (15) requires at least ceil((3omega+1)/(2omega-4)) high centers when omega>=3, plus the nonnegative correction Z+q+f. More importantly the exact (14) penalizes targets with no private neighbors and every blocker beyond two, and only allows private-clique excess at one center per A target, even if it meets many high centers. This makes the criterion usable in mixed S/O exchange arguments without counting every O neighborhood as a private source. No unrestricted solution or count change follows.
+Since epsilon>=0 in the presence of a rank-three center, at least five such centers are met by every maximum packing; if the independently established stronger independent-residual order n>=4a+4 is used, at least eleven are met. This applies when the graph also contains higher-rank centers not met by A; the globally rank-three case is already excluded by the prior order and planar independence bounds. For general rank, (15) requires at least ceil((3omega+1)/(2omega-4)) high centers when omega>=3, plus the nonnegative correction Z+q+f. More importantly the exact (14) penalizes targets with no private neighbors and every blocker beyond two, and only allows private-clique excess at one center per A target, even if it meets many high centers. This makes the criterion usable in mixed S/O exchange arguments without counting every O neighborhood as a private source. No unrestricted solution or count change follows.
 
 ## 7. Scope
 
