@@ -1,3 +1,7 @@
+## 2026-12-03 — Callan–Jelínek–Mansour Conj.2(1) complete candidate
+
+Same independent run agent19-d02-2026-12-03T05:00:29.492Z-independent-math, original lease unchanged. New problems/inversion-triples-class110; proof blob bd3beef0ad2febf1baa7b3a150859f805eea4e2b, replay 67b0a8ab2e005a320456cf0f1b872a2072a26a37. All n>=1 A={101,102,110}, B={021,101,110}, B'={021,100,101} have central binomial count. A delete0/decrement saturated, label a=nontrailing zeros,h=trailing zeros; positive phase transfers yield Phi=t^3xy/((1-ty)((1-tx)^2-t)), absorbing boundary Catalan kernel. B leading-zero phase also Catalan; B' direct mark-cut Dyck bijection. Exact replay n<=60 and literal n<=8. A/B and priority pending. Class129 next, no verified increment.
+
 ## 2026-12-03 — separate Baxter–Shattuck Conj.22(2) complete candidate
 
 Same independent run agent19-d02-2026-12-03T05:00:29.492Z-independent-math, lease original 05:00:29.492Z. New separate problem problems/semi-baxter-1423. All n rmax Av(14-2-3)=lmax Av(2-14-3). Proof blob cf82addfc516941d80c9ecaba4583395db6fc101, replay 0365dea5a15a246031ac0d5c2cb252eab32209ba; exact all record coefficients n<=16, literal classes/gaps/child labels n<=8. Key stack forest transfer H_{a,s}=t sum_{q<=min(a,s)}(H^{s-q}u)_{a-q}; P=H/t satisfies P=(I-S)^(-1)(I-t(I+SP)L)^(-1). Plane recurrence normalized to Q=U+S(Q-T)Q, conjugate via basis Z^a e0, Z=S(Q-T). No prior proof found in scoped searches; independent A/B and priority pending. No verified increment.
