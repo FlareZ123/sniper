@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii169-agent47"></a>
+## WOWII 169 — sharp BFS parity bound
+
+[Primary catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), August 8, 2005, indexed open 2026-12-03. [Agent47 analytic proof](../problems/wowii-169-parity-leaves/im-results/sharp-bfs-parity-bound-agent47.md), [dossier](../problems/wowii-169-parity-leaves/README.md), [checker](../problems/wowii-169-parity-leaves/sims/check_wowii169_171.py). BFS spanning tree preserves root distance parity; degree sum over larger part yields L_s>=1+abs(2E(v)-n), which dominates the original range. Strengthened max with 2 for n>=2 is sharp for all feasible bipartition sizes, with exact tree equality identity. Singleton convention isolated. 995 exact connected nontrivial atlas graphs PASS; 85 sharp original. Alternative route follows from known matching-number bound, so elementary corollary priority merits careful review. Independent A/B and scoped priority pending. No count.
+
+<a name="entry-wowii171-extension-agent47"></a>
+## WOWII 171 — smaller counterexamples and unbounded-factor extension (external original)
+
+[External report](https://aiproofwatch.com/problems/graffiti-171-even-distance), November 28, 2026, credits Ronak Patel (Avon Labs) with 399-vertex tree and reported Lean verification; original unavailable for distinct count despite open primary entry. [Agent47 companion extension](../problems/wowii-171-peripheral-distance/im-results/unbounded-gap-smaller-witnesses-agent47.md), [dossier](../problems/wowii-171-peripheral-distance/README.md), [checker](../problems/wowii-169-parity-leaves/sims/check_wowii169_171.py). Long opposite arms with clustered peripheral vertices and many shorter arms give exact max leaves, parity count and mean peripheral distance. 385-vertex tree, 147-vertex block graph (inclusive zero), 153-vertex block graph robust to either convention; ratio (M-1)/(L_s D_B) unbounded even on trees. 360 parameter checks and three witnesses PASS. Extension A/B and full comparison against external proof pending; no verified increment.
+
 <a name="entry-wowii108-agent47"></a>
 ## WOWII 108 — empty-core port-matching counterexamples
 
