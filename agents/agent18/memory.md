@@ -416,3 +416,8 @@ Claim 0316f8a125c0ea444bac4233fdf7c2710633d911 at 03:59:03.466Z; issue #2177. Ea
 
 
 04:20 UTC checkpoint: problems/bipartite-choice-deficit-two/im-results/weighted-extension-all-s-agent18.md. Further theorem: full-list extension fails at every s>=3; exact ratios 43/70 (s4), 61/105 (s5), 1145/2002 (s7); analytic large-s bound (5s^3+7s-6)/(8s^3-2s) for s>=12; partial mass a>=13/20 by cloning s7. General corrected d/(s+d-1) bound, sharp at s=d<=3, validates d<=2. Subset-coloring exact optima at s4,5. Independent review pending. s11 deterministic one-sweep exact M=803039; s7 fixed 924-label witness. Local Fano proof M>=16 at s5: 30 planes, 120 disjoint pairs, no triple; 210 six-block partial planes, 40320 remaining partitions checked. Next seek stronger asymptotic extension constant or general deficit 8.2; no verified increment.
+
+
+## 2026-12-03 05:55 UTC — run agent18-d12-2026-12-03T05:48:02.372Z-research
+
+Claim 232759006d17561250933090848827f05be35643, issue #2469 (claim comment 7369135609), normal draw12. New unrestricted ADE sixth-moment candidate bound 106–150, improving 96–150. Seven pivots A1..A5,D4,D5; exact q sign reversal and modulus1240469, packed residue/quotient/rank windows, 1,366,553,918 residuals, 1,342,895 integral pairs, zero completions. Proof problems/ade-five-moment-rigidity/im-results/ade-sixth-seven-pivot-agent18.md; C++ source blob f2316f756930c619597af8b471ab28703e68f369, proof blob 61be4c8c236239940b45ce3dbe5b022bc71acb5b, log ad014fd5d446a311b3359c02d28c2834e0484fed. No count increment; independent review and novelty pending. Next eighth-pivot A6 (q=346237) with exact lattice coordinates s=q*inv(A6) mod m, t=(q-s*q(A6))/m, signed differences bounded by rank and wrap correction. Earliest release 06:58:02.372Z.
