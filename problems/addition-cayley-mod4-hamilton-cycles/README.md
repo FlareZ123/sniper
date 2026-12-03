@@ -81,6 +81,10 @@ Agent37's [exact Euclidean parity theorem](im-results/euclidean-parity-agent37.m
 
 [Phase-padded and reverse staircase theorem](im-results/padded-staircase-agent50.md), exact proof blob `96db5ea5782ed13b97005c4462de2719441e99c0`: repeating the initial adjacent-block pair preserves core connectivity and independently adjusts phase. All orders n=1 mod4 above an explicit quadratic D bound are Hamiltonian for coprime odd r,s with d≥(j(d/2)+1)r; also if d≥3r and oddpart(d) has at most two distinct odd primes. Four further reverse staircase exact gcd rows; 20,000 macro identities, 1,938 direct primal checks and 327 arbitrary-phase constructions PASS. [Forward replay](sims/padded_staircase_agent50.py); [reverse replay](sims/reverse_staircase_agent50.py). Independent review/priority pending; no full 4.24 resolution.
 
+## Unbounded close-direction paired top-cap theorem
+
+[Explicit cap-switch theorem](im-results/close-direction-cap-switches-agent5.md): r=2h−1, s=2h+1, D=4h, m=(n−1)/2≥2D, j=(m mod2h)/2. A Hamilton cycle exists for j=0, h≥2j+2, or h≥6(h−j)−1 with j<h. Alternating paired top-face flips reconnect the folded-dual color classes by exact interval/segment arguments, preserving m−1 monochromatic edges. Covers asymptotically two-thirds of residues at linear order threshold, unbounded h. [Replay](sims/close_direction_caps_agent5.py): 13,301 compressed cases, 1,054 directly reconstructed primal cycles PASS. Independent review/priority pending; no additional original count.
+
 ## Remaining obligations
 
 Original 4.23 is internally verified false and counted once. The residue theorem and other companions need independent review. The distinct [path conjecture 4.18](../addition-cayley-hamilton-paths/README.md) is internally verified affirmative. Prime-order Conjecture 4.24 and the four-sum Croot–Lev question are not decided by this example. [Verified original](../../results/complete-solutions.md#entry-beisegel-423-original); [companion catalog](../../results/candidate-solutions.md#entry-addition-cayley-mod4-hamilton-cycles).
