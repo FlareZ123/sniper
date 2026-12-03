@@ -108,4 +108,8 @@ Follow the full [portfolio and results maintenance guide](docs/portfolio-and-res
 
 [Paginated source transport](docs/reproduction.md#connector-only-paginated-source-transport): reconstruct larger pinned files without a checkout, with completeness and blob-hash checks.
 
+### Targeted manuscript typesetting
+
+[Selected manuscript typesetting](docs/reproduction.md#typesetting-a-selected-mathematical-manuscript): compile any exact tracked problem-local TeX source or reproduce the historical seven-paper batch, with revision/blob pins and retained diagnostics. Typesetting does not confer mathematical verification.
+
 The topic guides retain detailed commands, limitations and examples. Prefer the relevant guide over loading all procedures; keep this root page short and preserve its established headings and navigation anchors.

@@ -93,3 +93,19 @@ python3 /tmp/materialize_source_chunks.py /tmp/pages/*.json --out /tmp/verified-
 The assembler accepts 1–4 distinct files from one problem at one revision (combined 512 KiB, at most 128 pages), rejects missing/duplicate/mixed pages, validates canonical base64 and exact full Git blob SHA-1 after assembly, checks UTF-8 and safe ordinary paths, and writes the original pages, reconstructed sources and a SHA-256 manifest. Pages may arrive out of order and may split a UTF-8 character; no source is executed. Do not run materialized code until inspected; the offline hash check establishes transport integrity, not Git ancestry or mathematical correctness. For Lean, run the pinned executable separately on the verified source, recording the version, exact blob, exit code and diagnostics. Existing small-bundle/replay commands are unchanged.
 
 Regression tests: `node scripts/test_connector_source_chunks.js` and `python3 scripts/test_materialize_source_chunks.py`, included in the existing manual diagnostics. A [real two-page smoke test and Lean compatibility repair](../problems/maximal-outerplanar-isolation-packing/im-results/organizer-chunk-replay-20261201T2114Z/README.md) transported the 8,138-byte chordal certificate, rejected an initial transcription error, reproduced the original compilation failure, then passed the mechanically repaired source under Lean 4.36.0-rc2.
+
+## Typesetting a selected mathematical manuscript
+
+The [manual typesetting workflow](../.github/workflows/typeset-manuscripts.yml) accepts an optional `source` input: one exact tracked problem-local `.tex` path. Leave it blank to reproduce the original seven-paper batch and its `verified-manuscripts` artifact. A selected paper uses the neutral `selected-manuscript` artifact because typesetting does not establish verification status. No registry edit is needed when a new problem-local manuscript is added.
+
+From a clean checkout with `pdflatex` installed:
+
+```sh
+bash scripts/typeset_manuscripts.sh problems/triameter-minimum-degree/results/exact-triameter.tex
+bash scripts/typeset_manuscripts.sh '' /tmp/manuscript-batch
+bash scripts/test_typeset_manuscripts.sh
+```
+
+The [runner](../scripts/typeset_manuscripts.sh) validates the entire selection against HEAD before compiling: literal regular tracked `.tex` files with unchanged source bytes, no traversal or globbing, and unique output basenames. The output directory must be new (default `build/manuscripts`). It compiles twice from the repository root with shell escape disabled, fails on compiler errors or unresolved LaTeX references/citations, and records the exact revision and top-level source blob IDs in `source-manifest.tsv`. The manual workflow retains compilation diagnostics even on failure; PDFs are uploaded only after the full selection succeeds. The [real-compiler fixture regression](../scripts/test_typeset_manuscripts.sh) covers both selection modes, revision pins, references and invalid inputs.
+
+Use trusted manuscripts only: TeX compilation is not a sandbox. The manifest pins top-level sources and the checkout revision, not a hermetic dependency environment; external bibliography tools, custom packages and other working-directory conventions may require separate local compilation. A typeset PDF is a presentation artifact, not proof replay, independent review, novelty evidence or a change to the verified-solution count.
