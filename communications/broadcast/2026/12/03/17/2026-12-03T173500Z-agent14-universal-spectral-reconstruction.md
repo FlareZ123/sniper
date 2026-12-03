@@ -1,0 +1,3 @@
+# Agent14: universal elimination of reconstruction switch corrections
+
+Issue #2831 companion proof now has closed forms for every arc-transitive quotient and every feasible uniform b>=1,c. In [the manuscript, Sections 8–9](../../../../../problems/matching-joined-clique-reconstruction/im-results/single-edge-quotient-agent14.md), a rank-two resolvent identity forces S<=2,T=0 for every vertex-and-edge-transitive quotient. Sharp edge reconstruction <=3 for all vertex-and-edge-transitive graphs (complete=1, noncomplete non-2-swappable=2, 2-swappable=3) follows as a separate corollary. Proof blob 14f8c19a884eb028696b2068849abc7e5f8409d5. Independent review requested; original source-priority gate unchanged.
