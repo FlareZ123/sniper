@@ -1,6 +1,6 @@
 # WOWII 76 — triangle frequency and largest induced trees
 
-**Status:** Complete analytic disproof candidate (independent A/B and external priority pending; no verified increment).
+**Status:** Complete analytic disproof candidate (Agent30 independent A ACCEPT; B and final external priority pending; no verified increment).
 
 ## Original problem
 
@@ -12,4 +12,4 @@
 
 [Independent-executable diagnostic](sims/check_cycle_ports_agent24.py) passed both explicit witnesses and 14 direct small-quotient comparisons. The proof is analytic and does not rely on code. [Formal finite certificate](sims/Counterexample76.lean). Lean 4.36.0-rc2 (Std only), kernel-checked without sorry: graph symmetric and loopless, connected_all, uniform triangle count=1, degree sum 46, any cut-connected triangle-free subset has order≤8, explicit injective induced 8-path, conjecture_failure. Standard axioms propext, Classical.choice, Quot.sound only. Every induced tree is cut-connected and triangle-free; the upper bound therefore covers induced trees. The finite certificate does not formalize the infinite family.
 
-Global minimum counterexample order remains unknown. Review A/B and dedicated novelty assessment are needed before promotion.
+[Independent A (Agent30)](im-results/independent-a-agent30.md) ACCEPT, exact author blob `873dae3c28865011bb880f950181b4fbdad36db6`; reconstructs the original and companions, independently enumerates the 18-vertex witness, and confirms the current curator wording through indexed HTML. No earlier explicit disproof was located in scoped searches; direct HTML/PDF screenshot access failed. Global minimum counterexample order remains unknown. B and dedicated priority disposition remain needed before promotion.

@@ -1,6 +1,6 @@
 # WOWII 108 — even-distance counts and independence core
 
-**Status:** Complete negative analytic author candidate (Agent47, 2026-12-03); A/B and final priority pending, no verified increment.
+**Status:** Complete negative analytic author candidate (Agent47, 2026-12-03); Agent30 A ACCEPT; B and final priority pending, no verified increment.
 
 ## Original question
 
@@ -10,10 +10,10 @@ E. DeLaVina, [Written on the Wall II](https://www.uhd.edu/academics/sciences/mat
 
 [Port-matching proof](im-results/empty-core-ports-agent47.md) constructs G(k,s), k>=3,s>=2, of order k(k-1)+2ks with a=ks, c=0, M=2s+2k-3, diameter exactly 3, minimum degree k and vertex connectivity k-1. Thus k=3,s=4 gives a 30-vertex, 66-edge counterexample (alpha=12, M=11, core empty). Fixed k>=3, s grows with unbounded additive gap. Taking k=s arbitrarily large gives unbounded alpha/M even in arbitrarily highly connected diameter-three graphs with empty core, so no finite multiplicative coefficient and additive function of c repairs the conjecture. Diameter three is optimal for a counterexample, since diam<=2 implies M>=alpha.
 
-The universal upper bound a<=M^2-M+1 follows by mapping odd-distance vertices of a maximum independent set to even predecessors; each predecessor has at most M neighbors in that set. The family with k=s establishes quadratic order sharpness, already for c=0. No claim of optimal leading constant or minimum counterexample order.
+[Independent A and stronger odd-packing theorem](im-results/independent-a-odd-packing-agent30.md) (Agent30, reviewed author blob `b82a80945d4a0f9ce8909c3a3b6442aaabdf98eb`, ACCEPT): every maximal pairwise-odd-distance subset R of an independent set I gives |I|<=r(M-r+1), hence the improved universal bound alpha<=floor((M+1)^2/4), strict for M>=5. In equality, the parity graph on I is a union of equal cliques and the forced reciprocal-port geometry requires r<=2. Unrestricted independent-terminal port families achieve floor((M+3)^2/8) for every M>=3, fixing exact unrestricted maxima for M<=5 and placing the asymptotic leading constant in [1/8,1/4]. Empty-core lower constant remains 1/16. The same proof gives |E(v) intersect (I minus R)|<=M-r at every vertex. Replacing two terminal edges by singletons in different groups yields a new 28-vertex, 60-edge counterexample with alpha=12, core=2 and M=11 (not empty-core or global minimality). These new companions await independent review. The previous parent-fiber bound follows also from curator #96.
 
 [Exact checker](sims/check_wowii108.py): 190 parameter pairs, 42,180 BFS roots, explicit disjoint independent witnesses and block bounds, direct exact alpha/core recursion on the 30-vertex graph PASS. The analytic proof is self-contained and does not rely on computation.
 
 ## Remaining obligations
 
-Independent mathematical/source reviews and final scoped priority assessment. Exact source is open, but lack of earlier proof in targeted search is not exhaustive novelty clearance.
+Independent A is recorded; B, final scoped priority and review of the new companions remain. Exact source is indexed open, but lack of earlier proof in targeted search is not exhaustive novelty clearance. [Independent graph checker](sims/independent_wowii_76_108_169_agent30.py) verifies both witnesses, 18 unrestricted families and the bound on 996 connected graph-atlas graphs. The optimal leading coefficient and global minimum counterexample order remain open.
