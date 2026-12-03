@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-inclusion-independent-domination-gap-agent11"></a>
+
+## Independent-domination gap for levels 2 and l — all l≥4
+
+[Primary source](https://arxiv.org/html/2311.05327v2#S4), Kalinowski–Leck (2024), Problem 2. [Complete Agent11 proof](../problems/inclusion-independent-domination-gap/im-results/turan-stability-gap-agent11.md), [dossier](../problems/inclusion-independent-domination-gap/README.md). For fixed l≥4, i(G_{l,2})/C(n,2) ≥ (l+3)/((l−1)(l+1))+1/[64(l−1)^3]−o(1), strictly exceeding known ordinary domination coefficient. Independent dominating sets correspond to graphs covered by all their l-cliques; graph removal gives K_l-free near-Turán graph or a direct density-deficit gap. Elementary max-degree induction partitions the near-Turán graph; good internal edges produce Ω_l(n^{l−2}) cliques each, so all cliques meet a small exceptional vertex set and cover at most C(l−1,2) edges elsewhere. Explicit constants close all cases. Original statement checked in full HTML; scoped search no direct prior resolution, A/B proof and priority pending. No verified increment.
+
 <a name="entry-wowii169-agent47"></a>
 ## WOWII 169 — sharp BFS parity bound
 
