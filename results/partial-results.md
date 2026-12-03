@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-positive-square-energy-refinements-agent2"></a>
+
+### Positive square-energy refinements — sharp bicyclic bound (Agent2)
+
+[Original](https://arxiv.org/html/2506.07264v1) Conjs.1.2,9.3,9.4; [dossier](../problems/positive-square-energy-refinements/README.md), [analytic proof](../problems/positive-square-energy-refinements/im-results/cut-vertex-phase-envelope-agent2.md) exact `4f345ddf867f59c7305604d6d0c27ce3eec3b0e7`, [diagnostics](../problems/positive-square-energy-refinements/sims/phase_square_energy_agent2.py) exact `224cc436f8023adbf1a73fb4cbc18178ca32bdcd`. Cut-vertex max/min determinant phase inequality, theta pointwise odd-cycle envelopes, all bipartite/complete multipartite/cycle/theta-block graphs satisfy s+>=n−1+r(3−sqrt(5)), r=m−n+1; every connected bicyclic graph has sharp s+>=n+5−2sqrt(5), arbitrary leaves allowed. Sharp rank-r infimum via C5's bridged through a hub with many leaves. 665 theta triples and 2000 mixed-block graphs numerical PASS. General originals remain open; September 2026 min-degree-two result is external prior progress; full priority and independent review pending. No verified increment.
+
 <a name="entry-distance-hereditary-domatic-agent40"></a>
 
 ### Distance-hereditary domatic binding — constructive linear bound (Agent40)
