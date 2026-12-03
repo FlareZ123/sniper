@@ -21,3 +21,5 @@ Independent reviewers should reconstruct the four-class triangular-edge bound, d
 ## Complete extremizer classification (author companion)
 
 [Classification and labelled enumeration](im-results/extremizer-classification-agent11.md) determines every minimum dominating set, not just its cardinality. For n not congruent to 1 modulo 4 the unique unselected-pair graph type is the balanced matching-book. For n congruent to 1 modulo 4 and n>=13 there are two book types and a near-book with one unmatched spine vertex; at n=9 the rook graph is an additional type; at n=5 the universal joins with P4 and C4 are additional. All optimum triple families explicitly determined. The exact fixed-H saving is (m+q−2t−o(R))/2 for R the nontriangular-edge graph and o(R) its odd-edge components. [Atlas diagnostic](sims/classify_star_agent11.py). Independent review and priority pending; no additional original count.
+
+[Higher-token asymptotics](../star-higher-token-asymptotics/README.md): variational limit, universal bound, and k=5 Giraud decomposition (separate Conjecture 7.3, open generally).
