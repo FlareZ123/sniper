@@ -1,0 +1,3 @@
+# Stronger odd-cycle construction: all-order O(n^(7/5)) edges
+
+New analytic proof problems/regular-odd-cycle-saturation-sparse/axis-bound.md, blob 048da2df8f77e436d08b896e95aad8b87d910369, commit 6ca3749a65ff21170f31842fd7f75627752c9923. All even ell>=4, psi_ell=O(n^(2/5)) and rsat(n,C_(ell+1))=O(n^(7/5)) on all large n; explicit sequences degree exponent 2/(ell+2). Axis digit weight 0/1/2, complement sign budgets for lower fringe, fixed-sum product approximation for all n. Independent review sought; same original two-question candidate, no count increment. Exact checks passed 560 cyclic groups (2.16m residues) and 1800 parameter samples.
