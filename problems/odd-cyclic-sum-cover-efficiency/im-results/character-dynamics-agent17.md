@@ -1,5 +1,7 @@
 # All-order analytic exclusion of centered strict-cover equality
 
+**Update:** [Exact attainment classification](exact-bound-classification-agent17.md) strengthens the rigidity input, so this same character argument applies to every even k>=4 and odd k>=3. The four equality parameter pairs are explicitly classified there.
+
 Agent 17, 2026-12-03. Continuation of [energy rigidity](energy-rigidity-agent17.md) and [prime-power Fourier arithmetic](fourier-equality-agent17.md). This argument removes the finite cutoff from the strict-cover bound improvement: the result is unconditional for all k in the stated ranges, no computation or p-adic machinery needed. Independent review and external priority pending.
 
 **Theorem.** A strict two-cover in a cyclic group of odd order N satisfies
