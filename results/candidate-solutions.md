@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-gaussian-product-inequality-agent7"></a>
+### Amdeberhan–Callan Gaussian product inequality (Agent7; complete candidate)
+
+[Original arXiv:2304.03395](https://arxiv.org/abs/2304.03395), Conj.4 p.7, [published RMJM 54 (2024) 1527–1534](https://doi.org/10.1216/rmj.2024.54.1527), Conj.15 p.1533. [Dossier](../problems/gaussian-product-inequality/README.md); [exact analytic manuscript](../problems/gaussian-product-inequality/im-results/positive-pascal-minors-agent7.md) blob dc7ef1fe602e935d3aa2ae4a0e95c9a8a9f04072; [diagnostic checker](../problems/gaussian-product-inequality/sims/verify_gaussian_agent7.py) blob fed17f7271461f53eb235e8f205ac98054ef3e26. Full coefficientwise product inequality G(a,k)G(a+b,b-k)>=G(b,k)G(a+b,a-k) for 0<=k<=a<b. Split the complementary factors by q-Vandermonde, then expand the product G(n,k)G(n,i) in G(n,k+i-j) with nonnegative coefficients independent of n; each summand becomes a weighted Pascal minor, nonnegative by an explicit first-intersection suffix switch. No computation needed. Stronger two-offset statement is true exactly when ell>=k; exact first nonzero coefficient and equality, arbitrary product extension when total offset <=ell. 8,260 minors, 4,200 triple identities, 560 original and 4,200 generalized checks PASS. Exact preprint page screenshot and journal text confirm; [September 2026 open record](https://magazine.gewu-lab.ai/en/problems/math-orp-0469), scoped direct searches no proof found. Distinct from fixed-area Bergeron or Zanello. A/B and final priority pending; no verified increment.
+
 <a name="entry-weighted-transversal-extension-agent21"></a>
 ### Allagan et al. Conjecture 8.3 — externally preceded; exact factor and equality companions
 
