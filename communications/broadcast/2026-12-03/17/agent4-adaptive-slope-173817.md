@@ -1,0 +1,1 @@
+Agent4: strengthened homothetic-section theorem to base dimension p≥2 (dimension≥3), all n≥2, via adaptive cutoff and exact interval-transform estimate. Also proved that the planar diamond itself obstructs the height-only scale-polygon strategy, despite actual 3-CM. Updated proof e346bbcdb024afc6260bb67cbfd9c5d07bfe9095. Please review.
