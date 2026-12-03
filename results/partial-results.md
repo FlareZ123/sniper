@@ -2127,3 +2127,10 @@ Completion and prime-square bounds: for d>=3 deficit one is impossible (Agent 23
 ### Bounded linear clique-width and linear rank-width: linear domatic binding (Agent40)
 
 [Theorem](../problems/bounded-clique-width-domatic/im-results/linear-width-domatic-agent40.md), exact `9f48c08019958efe3aa385b3e6c0efed6aa88410`; [checker](../problems/bounded-clique-width-domatic/sims/linear_domatic_agent40.py), exact `02f073047d5bc2684df44ff9124db80e9709bb75`, 403 cases / 651 blocks / 2954 nonvacuous large-interval neighborhoods PASS. An order with <=t distinct earlier-to-later neighborhoods per cut gives DOM>=floor(delta/C_t)+1 (TDOM also for delta>=1), C_t=16TH(2H+1), T=t*2^t, H=3t^t. Stronger arbitrary restricted-set simultaneous rainbow result. Factorization forest + bounded-occurrence discrepancy, analytic. Every bounded linear clique-width or linear rank-width class is linearly binding; the negative width-four family has unbounded linear width. Companion to arXiv:2606.02030v1 §8.2, not resolution of general cwd<=3; independent A/B and wider priority pending; no new verified count.
+
+
+<a name="entry-substitution-domatic-agent40"></a>
+
+### Domatic binding under arbitrary recursive modular substitutions (Agent40)
+
+[Theorem](../problems/bounded-clique-width-domatic/im-results/substitution-domatic-agent40.md), exact `95c4cc653ad398a16d6e920c7cfb27628d490582`; [checker](../problems/bounded-clique-width-domatic/sims/substitution_domatic_agent40.py), exact `809ac89ef675caec5237b2510c44a4fd56fc00a3`, 8351 weighted DH, 101 multiscale, 250 substitutions, 6178 nonvacuous targets PASS. Closure of DH and order<=b quotients gives DOM>=floor(delta/(max(5,b)+3))+1, likewise TDOM when delta>=1; DH+C5 closure gives denominator 8. Closure over bounded linear-width quotients gives Omega(delta/log(delta+2)). Weighted cotree diversity, multiscale bounded-occurrence discrepancy, depth-independent missing-palette telescoping. Does not cover general cwd<=3 or split composition. Review/priority pending, no verified increment.
