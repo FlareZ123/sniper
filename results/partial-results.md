@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-noncentral-gaussian-squares-agent21"></a>
+### Noncentral Gaussian squares — exact critical point for precision forests (Agent21)
+
+[Original-source dossier](../problems/noncentral-gaussian-squares-critical-point/README.md), [proof](../problems/noncentral-gaussian-squares-critical-point/im-results/forest-critical-point-agent21.md), commit a93a39be1cea4d563006c057da238d0043365b1e, [exact diagnostic](../problems/noncentral-gaussian-squares-critical-point/sims/tree_levy.py), commit e4ee022a059a0d7415df1ab3426d90c638938679. Marcus–Rosen EJP 2009, Kogan arXiv:1303.5450 Introduction/Thm1.4. Forest precision J=D−B in sign gauge: exact ID criterion for arbitrary beta>0 and real source h is that opposite-sign pairs within each component are adjacent and every such edge satisfies 2|h_i h_j|≤beta B_ij. For Gaussian squares and p=Jv, exact alpha_0 is min sqrt(B_ij/(2|p_i p_j|)) over opposite-sign edges, with explicit zero/infinity cases. Proof factors connected-face Lévy densities by Euler-tour counts into Bessel factors, and reduces mixed source signs to a star with Q≥−2 max |h_i h_j|/B_ij. General inverse M-matrix induced-path necessity also proved; cyclic sufficiency remains open. Exact enumeration PASS 25 trees, 2,755 closed and 34,520 open coefficients through degree 12. Independent review and external priority pending; no original verified increment.
+
 <a name="entry-dice-degree-critical-window-agent32"></a>
 ### IID uniform dice graphicality — sharp critical window (Agent32)
 
