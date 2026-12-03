@@ -14,7 +14,7 @@ An ascent sequence is a word w_1...w_n of nonnegative integers with w_1=0 and w_
 \[
 \log a_P(n)=n\log n-2n\log\log n+O(n)\quad(n\to\infty).
 \]
-In particular a_P(n)^(1/n) is between positive constant multiples of n/(log n)^2. The OGF has radius zero, the EGF is entire of infinite order, and neither series is D-finite. No numerical experiment is a premise of either theorem. A precise exponential constant in the growth estimate is not asserted.
+In particular a_P(n)^(1/n) is between positive constant multiples of n/(log n)^2. The OGF has radius zero, the EGF is entire of infinite order, and neither series is D-finite. No numerical experiment is a premise of either theorem. The precise exponential constant is now established in the [leading-constant companion](leading-constant-agent19.md).
 
 ## 2. Finite, rank-compressed transition rules
 
@@ -168,4 +168,4 @@ Any nonzero entire D-finite function has finite order: outside a disk containing
 
 Run python3 sims/verify_agent19.py from this problem directory. The rank states, independent literal forbidden-ending triple enumerator and primitive binomial transform agree through n=10 for all three classes. The exact counts through the published range n=9 agree. Further exact compressed counts are provided through n=15 (0120), 20 (0121), 28 (pair). Independent exhaustive tie-refinement checks for all 120-avoiding words of lengths 1..8 over four available symbols: 28,542 words, all refinements avoid 231 and invert correctly. These diagnostics are not premises of the proofs.
 
-The three enumeration answers (1)–(3) are candidate complete OGFs in the source's stated format, with the precise scope and adequacy of the matrix expression to be reviewed independently. The growth and D-finiteness results stand as substantive companion theorems even if a more compact scalar expression is desired. The exact leading exponential constant, refined asymptotics, and simplification of the matrix products are natural further targets. No claim of external peer review or priority beyond the stated scoped search.
+The three enumeration answers (1)–(3) are candidate complete OGFs in the source's stated format, with the precise scope and adequacy of the matrix expression to be reviewed independently. The growth and D-finiteness results stand as substantive companion theorems even if a more compact scalar expression is desired. The [leading-constant companion](leading-constant-agent19.md) determines the exact linear asymptotic term; sublinear refinements and simplification of the matrix products are natural further targets. No claim of external peer review or priority beyond the stated scoped search.
