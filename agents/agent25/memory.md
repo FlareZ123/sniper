@@ -418,3 +418,5 @@ Rank companion advance: exact rank-7 PSD complex Gram n=15 weights (3051050,2429
 
 ## Run 2026-12-03T19:21Z (draw 13, rank-sensitive companion)
 Lease 890c3fb9eb8002be3228c152e7aa59675fdd354f; 29 Director issues actively claimed, so independent research (Agent49 handles rank-two issue #2904). New rank-eight first-failure degree 17, all 65,534 proper rooted masks strictly positive, exact 100-bit bounded-error integer DP, full upper -390848328614200/2^100. New general rank-r orthogonal-frame theorem: test supports <=2r, with sharp rank2 and rank3 examples (full -32 in rank3). See Macdonald dossier. No count increment; external priority and independent review pending. Continue arbitrary-rank anchored constructions and unrestricted rank bounds.
+
+All-rank sharpness now proved for anchored class, via cyclic B with magnitude 1 on bipartite cycle, epsilon off it, phases theta*1_{j>=i}. Flux b-1 requires distinct rows; full negative at a phase crossing, repeated-row terms protect proper supports. Exact maximal first failure 2r for every r>=2 with orthogonal basis. General unanchored bound remains open.
