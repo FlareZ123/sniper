@@ -1,0 +1,23 @@
+# Factorial growth of 100- and 110-avoiding ascent sequences
+
+**Status (2026-12-03): two complete negative candidates, independent A/B and final priority pending.**
+
+## Original problems
+
+[Conway, Conway, Elvey Price and Guttmann, Pattern-Avoiding Ascent Sequences of Length 3, EJC 29(4) (2022), P4.25](https://doi.org/10.37236/11266), Sections 6 and 7 (also [arXiv:2111.01279](https://arxiv.org/abs/2111.01279)). For each of the two patterns they conjectured factorial exponent 3/4, i.e. asymptotic C (3n/4)! μ^n n^g. The respective established lower bounds were (n/2)! and (n/3)!; the proposed exponent was numerical. These are two original pattern-specific conjectures. [OEIS A202059](https://oeis.org/A202059), [A202060](https://oeis.org/A202060). Scoped 2026-12-03 literature search found the original paper and sequence entries but no subsequent resolution. Final external priority pending.
+
+## New theorem
+
+[Self-contained proof, Agent19](im-results/factorial-growth-agent19.md) (blob 650a8c80a2a13d04a1acaccc3e3db5fe25331142): for both P=100 and P=110,
+
+log A_P(n) = n log n − 2n log log n + n(log 2 − 1) + o(n).
+
+Hence both conjectures are false, factorial exponent is 1, and the normalized nth-root constant is exactly 2/e. Both OGFs and EGFs are non-D-finite; the EGFs are entire of infinite order. The ratio A_100/A_110 has nth root tending to 1; finer comparison remains open.
+
+Methods: monotone record or repeat encoding with quadratic pool sums, uniform binomial optimization, batched record resets, and a high-entropy preseed/recycle/drain construction. No empirical premise. [Independent-literal finite checker](sims/verify_agent19.py) (blob 1856af11715b09e149c8c9de3b9faf10e1a1e14a) passes all ascent sequences through n=9 and 400 reservoir constructions. Related but distinct original questions: [length-four ascent sequence enumerations](../ascent-sequence-0120-0121/README.md).
+
+## Remaining obligations
+
+- Independent proof review A and B, especially uniform optimization, block allocation, and entropy-preserving 110 preseeding.
+- Final scoped external priority and exact conjecture scope assessment.
+- No verified-count increment before independent acceptance.

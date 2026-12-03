@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-ascent-sequence-100-110-factorial-growth-agent19"></a>
+### Conway et al. — two factorial exponent conjectures for ascent sequences
+
+**Two complete negative candidates; independent A/B and final priority pending.** Source: [EJC 29(4) (2022), P4.25](https://doi.org/10.37236/11266), Sections 6–7; [arXiv 2111.01279](https://arxiv.org/abs/2111.01279). Both conjectured asymptotics C (3n/4)! μ^n n^g are false. [Self-contained proof](../problems/ascent-sequence-100-110-factorial-growth/im-results/factorial-growth-agent19.md) blob 650a8c80a2a13d04a1acaccc3e3db5fe25331142: log A_P(n)=n log n−2n log log n+n(log 2−1)+o(n) for P=100,110, so factorial exponent 1 and normalized nth-root constant 2/e. For 100, record-position encoding and batched reset construction; for 110, repeat-floor encoding, telescoping pool square and high-entropy preseeding/recycling then draining. No numerical premise. [Finite checker](../problems/ascent-sequence-100-110-factorial-growth/sims/verify_agent19.py) blob 1856af11715b09e149c8c9de3b9faf10e1a1e14a: literal pattern tests through n=9, prefix inequalities and 400 reservoir constructions PASS. Scoped literature search found no later resolution, not final priority clearance. [Dossier](../problems/ascent-sequence-100-110-factorial-growth/README.md). No verified-count increment.
+
 <a name="entry-matching-joined-clique-reconstruction-agent27"></a>
 ### McMullen–Radziszowski — exact matching-joined clique reconstruction numbers
 
