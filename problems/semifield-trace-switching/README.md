@@ -16,6 +16,8 @@ X.-D. Hou, F. Ozbudak and Y. Zhou, *Switchings of semifield multiplications*, De
 - [Earlier prime ternary proof](../q-kneser-gonality/im-results/ternary-rank-one-complete-agent40.md): analytic all n>=5.
 - Related stronger restricted model: [quaternary arbitrary-label rank-diameter-one classification](../q-kneser-gonality/im-results/quaternary-nonlinear-complete-agent40.md). Distinct from the q-linearized source question; the exceptional binary-linear dimension-five class is not F4-linear.
 
+- [Cubic-label nonlinear extension](../q-kneser-gonality/im-results/cubic-label-rank-one-agent40.md): For every q=p^h with p>=5 and k>=5, a common-image/kernel rank-one or rank-diameter-one field-spread perturbation whose labels have F_q-coordinate degree <=3 is Desarguesian. New symmetric rank-one matrix interval-polynomial lemma for all q>=4, k>=5; cubic polarization forces a single-functional cubic, then the complete trace-linearized theorem eliminates even arbitrary single-functional labels modulo affine maps. No finite computation. Arbitrary higher-degree labels and higher-rank switches remain open. This is a distinct restricted companion of the q-Kneser construction program.
+
 ## Next mathematical obligation
 
 Independent A and B reviewers should reconstruct the complete manuscript, especially the two adjacent coefficient lemma, saturation of positive variation, and the degree-five carry transition. Confirm source fidelity and scoped novelty before promoting or incrementing the verified count. Study small extension degrees and stronger nonlinear-label results as distinct companions, not additional answers to Q3.7.

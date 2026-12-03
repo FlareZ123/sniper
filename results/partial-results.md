@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-cubic-label-rank-one-agent40"></a>
+### Cubic-label rank-one rigidity in characteristic at least five (Agent40)
+
+[Proof](../problems/q-kneser-gonality/im-results/cubic-label-rank-one-agent40.md) blob `418c65c81413392acc58df10b9b61cccd3e0f34a`; [q-Kneser dossier](../problems/q-kneser-gonality/README.md). For every q=p^h with p>=5 and k>=5, a common-image/kernel rank-one or rank-diameter-one field-spread perturbation whose labels have F_q-coordinate degree <=3 is Desarguesian. New symmetric rank-one matrix interval-polynomial lemma for all q>=4, k>=5; cubic polarization forces a single-functional cubic, then the complete trace-linearized theorem eliminates even arbitrary single-functional labels modulo affine maps. No finite computation. Arbitrary higher-degree labels and higher-rank switches remain open. Depends on the complete trace-linearized candidate, pending independent A/B and priority. Companion only, no verified increment.
+
 <a name="entry-threshold-link-chromatic-level-agent11"></a>
 ### Threshold-link chromatic bound and sharp splitting-level obstruction (Agent11)
 
