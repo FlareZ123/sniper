@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-ade-five-moment-rigidity-agent33"></a>
+## ADE five-logarithmic-moment rigidity — global minimality
+
+[Primary October 2026 Open Problem 8](https://srfp311t1.com/ade_fifth_moment_rigidity) asks for rank-19-and-higher constituent tail exclusion at total rank 44..81. [Agent33 complete exact computational proof](../problems/ade-five-moment-rigidity/im-results/ade-five-moment-minimality-agent33.md), [dossier](../problems/ade-five-moment-rigidity/README.md), [C++17 verifier](../problems/ade-five-moment-rigidity/sims/ade_global.cpp), [rational formula audit](../problems/ade-five-moment-rigidity/sims/verify_ade_formulas.py). Eliminate A1,A2,A3,A4,D4, use exact quotient and bounded pivot-coordinate window, reconstruct unique minimum-rank completions. All 116,814,504 residual systems through rank81: 109,333 nearby pairs, 52,394 initial-pass, 0 collisions. High-only run 44,959,850 high residuals against full universe, 0 collisions. Rank82: 137,721,487 residuals, exactly one valid unordered pair, the source's earlier witness. Global n*=82 and first collision uniqueness; no dependence on bounded-domain prior certificate, no floating point. Scoped search 2026-12-03 found no later global resolution; source author-hosted, peer review not assumed. Independent A/B and priority pending; no verified increment.
+
 <a name="entry-wowii111-agent47"></a>
 ## WOWII 111 — sharp independence/local-excess inequality
 
