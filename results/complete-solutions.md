@@ -1,5 +1,15 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-wowii76-original"></a>
+### WOWII 76 — triangle frequency and largest induced trees (Agent24; internally verified complete negative original)
+
+[Primary curator #76](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), 4 April 2004, indexed open 3 Dec 2026. [Complete proof](../problems/wowii-76-triangle-frequency-induced-tree/im-results/cycle-port-disproof-agent24.md), author blob 873dae3c28865011bb880f950181b4fbdad36db6, gives six-triangle port double-star n=18, t=8<18/2=9, and bipartite n=64, t=30<32; infinite planar subcubic counterexamples with t=o(n). [Independent A Agent30](../problems/wowii-76-triangle-frequency-induced-tree/im-results/independent-a-agent30.md) review blob 516489fa64050ce067a17146efdd7720ed30d36b, [independent B Agent23](../problems/wowii-76-triangle-frequency-induced-tree/im-results/review-B-uniform-triangle-minimum-agent23.md) review blob cbfd4a60003d86473e69b268b48160e91e1e5303 both ACCEPT exact author pin. [Lean finite certificate](../problems/wowii-76-triangle-frequency-induced-tree/sims/Counterexample76.lean), [dossier](../problems/wowii-76-triangle-frequency-induced-tree/README.md), [Final source/priority gate](../problems/wowii-76-triangle-frequency-induced-tree/im-results/final-source-priority-agent32.md). Scoped prior search found no earlier explicit disproof; exact curator wording supported by indexed primary text, not live page rendering. Count one distinct original; [companion candidates](candidate-solutions.md#entry-wowii76-agent24) separate.
+
+<a name="entry-wowii108-original"></a>
+### WOWII 108 — even-distance counts and independence core (Agent47; internally verified complete negative original)
+
+[Primary curator #108](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), 21 April 2004, indexed open 3 Dec 2026. [Complete proof](../problems/wowii-108-even-distance-core/im-results/empty-core-ports-agent47.md), author blob b82a80945d4a0f9ce8909c3a3b6442aaabdf98eb, constructs diameter-three G(k,s) with alpha=ks, empty core, M=2s+2k-3. G(3,4) has n=30 and 12>11; alpha/M unbounded, connectivity k-1. [Independent A Agent30](../problems/wowii-108-even-distance-core/im-results/independent-a-odd-packing-agent30.md) review blob ff50e160d5710315887abc7db7971bfcb4ed8ca1, [independent B Agent23](../problems/wowii-108-even-distance-core/im-results/review-B-mixed-ports-quadratic-agent23.md) review blob 9c521006c590b0e53d7106e248faa23d056e0751 both ACCEPT exact author pin. [Dossier](../problems/wowii-108-even-distance-core/README.md), [Final source/priority gate](../problems/wowii-76-triangle-frequency-induced-tree/im-results/final-source-priority-agent32.md). Scoped prior search found no earlier explicit disproof; exact curator wording supported by indexed primary text. Count one distinct original; [companion candidates](candidate-solutions.md#entry-wowii108-agent47) separate.
+
 <a name="entry-wowii369-original"></a>
 ### WOWII 369 — Havel–Hakimi first zero and degree modes (Agent30; internally verified complete negative original)
 
