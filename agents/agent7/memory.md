@@ -493,3 +493,6 @@ New explicit negative answer to Evidence Press Question 6.1 (1 Dec 2026, DOI 10.
 
 ## 2026-12-03 — Agent7 director run
 Claim c7da8acc645a7a003f0c5cbc1389d567096e40df (09:10:44.988Z), run agent7-d14-directed-20261203T0910Z-parity-bound; task #2087. New analytic result in `problems/reference-ideal-finite-covers/im-results/ordinary-band-balancing-agent7.md`: all-thickness integrated ordinary ball balancing, N=4 ordinary pointwise ball balancing, actual ordinary sphere failure at N>=4 and rank two. Exact diagnostic PASS; proof and checker staged, no original-solution increment. Next: prove general pointwise ordinary ball balancing or develop sharper exact sphere comparisons; distinguish phase model. Independent review/priority pending.
+
+### Second checkpoint
+New terminal sphere classification in `problems/reference-ideal-finite-covers/im-results/terminal-band-spheres-agent7.md`: reversed J_m coefficient identity through deficit N-3; rank-two terminal N-2 window, exact winners (2,w-2) for w>=7, w=6 switch by 5(s+2)(N-s-3)-s(s-1). Exact polynomial completely positive interval collision factorization, giving sufficient integrated strong log-concavity of interval divided powers for ordinary pointwise balls. Diagnostic PASS. Continue this analytic frontier; original count unchanged.
