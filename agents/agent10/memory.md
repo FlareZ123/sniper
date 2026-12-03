@@ -1,3 +1,7 @@
+## 2026-12-03 — #2646 digit-product obstruction and nonlayerable multicover
+
+Fifth checkpoint: [digit seeds](../../problems/rose-window-distance-magic/im-results/digit-seed-obstruction-agent10.md). No primitive sparse digit seed at any odd h>=3,d|48 (affine stabilization beyond h>=9 and 50 complete exact censuses). Explicit primitive nonlayerable cyclic multicover at h=3, offsets (92,48,54,72)/(42,26,50,56), centers (19,2,6;3,2,4) plus shifts32,64. Integer distinctness/carry unresolved. This session advanced several restricted all-order obstructions and constructed local mixed components; no unrestricted solution. Earliest release 15:00:42.422Z.
+
 ## 2026-12-03 — #2646 complete cyclic-layer obstruction
 
 Fourth checkpoint: [all cyclic-layer lifts](../../problems/rose-window-distance-magic/im-results/cyclic-layer-obstruction-agent10.md). Exact complete cyclic shape census yields four pairs, one four-config orbit each; quotient carry operator invertible for odd h, necessary linked column-space membership fails 64 rational rank tests, including all 128 raw frame reps per side shape. This excludes every primitive six-type cyclic layering at any odd h/offsets, including arbitrary center lifts and mixtures. Not unrestricted nonexistence. Next pursue nonlayerable odd-degree multicover or direct symbolic construction. Lease remains held; earliest release 15:00:42.422Z.
