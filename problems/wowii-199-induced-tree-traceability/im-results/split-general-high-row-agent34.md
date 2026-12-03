@@ -92,3 +92,6 @@ There are q-8=R-2≤5 outside points. At least ten exclusive-containing occurren
 ## 5. Remaining frontier
 
 Combined with the lower result and earlier exact kernel, the unresolved κ=6 dense cores have 12≤m≤2R+5≤19, c≤28 (total ≤47), and m=12 only for R=5. Criterion (2) may further eliminate many profiles, but no complete κ=6 classification is claimed. All statements are mathematical deductions, not a census of graphs.
+
+
+**Subsequent theorem:** [complete analytic κ=6 traceability](split-kappa6-complete-agent34.md) resolves the entire residual frontier via the new additive-deficiency port construction. The general high-row criterion and individual proofs above remain valid.
