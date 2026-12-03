@@ -5,15 +5,15 @@ async function sourceChunk({path, revision = null, expectedBlob = null, index = 
   const repository = "FlareZ123/sniper", api = "https://api.github.com/repos/" + repository;
   const chunkBytes = 4500, maxBytes = 524288;
   const sha = x => typeof x === "string" && /^[0-9a-f]{40}$/.test(x) && x.length === 40;
-  const validPath = typeof path === "string" && path.length <= 1024 && /^problems\/[A-Za-z0-9][A-Za-z0-9_.-]*\/(?:[A-Za-z0-9][A-Za-z0-9_.-]*\/)*[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\s\S])/.test(path);
+  const validPath = typeof path === "string" && path.length <= 1024 && path.split("/").length <= 20 && /^problems\/[A-Za-z0-9][A-Za-z0-9_.-]*\/(?:[A-Za-z0-9][A-Za-z0-9_.-]*\/)*[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\s\S])/.test(path);
   if (!validPath) throw Error("Use an exact ordinary problem-local path.");
   if ((revision !== null && !sha(revision)) || (expectedBlob !== null && !sha(expectedBlob))) throw Error("Use full lowercase commit and blob SHAs.");
   if (!Number.isSafeInteger(index) || index < 0 || index >= Math.ceil(maxBytes/chunkBytes)) throw Error("Invalid chunk index.");
   if (index > 0 && (!revision || !expectedBlob)) throw Error("Continuation requires the original revision and expectedBlob.");
   const get = async p => JSON.parse((await client.mcp__GitHub__fetch({url:api+p})).result.content);
-  const tree = async (id, recursive = false) => {
+  const tree = async id => {
     if (!sha(id)) throw Error("Invalid tree SHA.");
-    const t = await get("/git/trees/" + id + (recursive ? "?recursive=1" : ""));
+    const t = await get("/git/trees/" + id);
     if (t.sha !== id || t.truncated !== false || !Array.isArray(t.tree)) throw Error("Incomplete or inconsistent tree at " + id);
     return t.tree;
   };
@@ -26,12 +26,15 @@ async function sourceChunk({path, revision = null, expectedBlob = null, index = 
   if (!sha(rev)) throw Error("Invalid branch head.");
   const c = await get("/git/commits/" + rev);
   if (c.sha !== rev || !sha(c.tree?.sha)) throw Error("Invalid commit response.");
-  const [, slug, ...relative] = path.split("/");
-  const problems = one(await tree(c.tree.sha), "problems");
-  if (problems.type !== "tree") throw Error("No problems directory.");
-  const problem = one(await tree(problems.sha), slug);
-  if (problem.type !== "tree") throw Error("No exact problem directory.");
-  const e = one(await tree(problem.sha, true), relative.join("/"));
+  // Exact direct-tree descent avoids huge or truncated recursive problem inventories.
+  const parts=path.split("/");
+  let dir=c.tree.sha;
+  for(const name of parts.slice(0,-1)) {
+    const parent=one(await tree(dir),name);
+    if(parent.type!=="tree" || parent.mode!=="040000" || !sha(parent.sha)) throw Error("Not a tracked directory: "+name);
+    dir=parent.sha;
+  }
+  const e=one(await tree(dir),parts[parts.length-1]);
   if (e.type !== "blob" || !["100644", "100755"].includes(e.mode) || !sha(e.sha) || !Number.isSafeInteger(e.size) || e.size < 0) throw Error("Not an ordinary tracked source.");
   if (expectedBlob !== null && expectedBlob !== e.sha) throw Error("Review pin differs: " + e.sha);
   if (e.size > maxBytes) throw Error("Source exceeds 512 KiB; use a checkout or CI.");
@@ -43,6 +46,8 @@ async function sourceChunk({path, revision = null, expectedBlob = null, index = 
   // Avoid a potentially deep repeated-group regex on a large base64 string.
   const pad = b.endsWith("==") ? 2 : b.endsWith("=") ? 1 : 0;
   if (b.length % 4 || /[^A-Za-z0-9+/]/.test(b.slice(0,b.length-pad)) || b.length/4*3-pad !== e.size) throw Error("Invalid or truncated base64.");
+  const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  if((pad===2&&(alphabet.indexOf(b[b.length-3])&15)!==0)||(pad===1&&(alphabet.indexOf(b[b.length-2])&3)!==0)) throw Error("Noncanonical base64 padding.");
   const start = index*chunkBytes/3*4;
   return {schema:"sniper-problem-source-chunk-v1",repository,revision:rev,path,blob_sha:e.sha,size:e.size,chunk_bytes:chunkBytes,index,total_chunks:total,content_base64:b.slice(start,start+chunkBytes/3*4)};
 }
@@ -51,7 +56,7 @@ async function sourceChunkContinuation({firstPage,index,allowEquivalentHead=fals
   const repository="FlareZ123/sniper",schema="sniper-problem-source-chunk-v1",chunk=4500,max=524288;
   const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
   const p=firstPage;
-  const validPath=x=>typeof x==="string"&&x.length<=1024&&/^problems\/[A-Za-z0-9][A-Za-z0-9_.-]*\/(?:[A-Za-z0-9][A-Za-z0-9_.-]*\/)*[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\s\S])/.test(x);
+  const validPath=x=>typeof x==="string"&&x.length<=1024&&x.split("/").length<=20&&/^problems\/[A-Za-z0-9][A-Za-z0-9_.-]*\/(?:[A-Za-z0-9][A-Za-z0-9_.-]*\/)*[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\s\S])/.test(x);
   if(!p||p.schema!==schema||p.repository!==repository||!validPath(p.path)||!sha(p.revision)||!sha(p.blob_sha)||p.index!==0||p.chunk_bytes!==chunk||!Number.isSafeInteger(p.size)||p.size<=chunk||p.size>max||p.total_chunks!==Math.ceil(p.size/chunk)||typeof p.content_base64!=="string"||p.content_base64.length!==chunk/3*4||/[^A-Za-z0-9+/]/.test(p.content_base64))throw Error("Supply the original complete index-0 sourceChunk page for a multipage source.");
   if(!Number.isSafeInteger(index)||index<1||index>=p.total_chunks||typeof allowEquivalentHead!=="boolean")throw Error("Invalid continuation index or fallback option.");
   const fetchAt=async ref=>(await client.mcp__GitHub__fetch_file({repository_full_name:repository,path:p.path,ref,encoding:"base64"})).result;
