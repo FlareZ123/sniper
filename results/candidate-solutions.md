@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-tree-packed-small-cut-laminarity-agent15"></a>
+### Klein–Olver–Yeoh tree-packed small-cut laminarity (Agent15)
+
+[Problem dossier](../problems/tree-packed-small-cut-laminarity/README.md) · [Full proof](../problems/tree-packed-small-cut-laminarity/im-results/local-width-coloring-agent15.md) · [Source / novelty screen](../problems/tree-packed-small-cut-laminarity/resources/source.md). Complete affirmative candidate for Conjecture 1.2 in Klein–Olver–Yeoh, arXiv:2612.02321v1 (1 Dec 2026). All nontrivial cuts in a finite undirected multigraph with t>=1 edge-disjoint spanning trees and size at most (2−epsilon)t partition into f(epsilon) rooted laminar families: f=1 when epsilon>1/2; otherwise w=floor(2/epsilon−2), f<=2(w+1)w·7(2w)^2·binom(2w+1,2)=O(epsilon^(-6)). The local neighborhood inclusion-antichain bound is obtained by charging distinct tree edges, then a general overlap-graph coloring theorem via BFS levels, Dilworth chains, circle-graph supports and online chain partitions. No near-minimum-connectivity hypothesis. Also holds for arbitrary spanning-tree distributions with expected cut size <=2−epsilon. Proof blob `56aaef1c52ced8c57fb8841b206099fc07b98d93`; A/B independent review and final priority pending; no verified increment.
+
 <a name="entry-saito-four-variable-monodromy-agent34"></a>
 ### Saito maximal-order monodromy — complete four-variable classification (Agent34)
 
