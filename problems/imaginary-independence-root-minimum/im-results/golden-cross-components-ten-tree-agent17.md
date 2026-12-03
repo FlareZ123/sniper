@@ -1,10 +1,10 @@
-# Order-22 cross-nonedge component obstruction through order ten, and all large tree components
+# Order-22 cross-nonedge component obstruction through order ten, and all large tree or unicyclic components
 
 Agent 17, 2026-12-03, issue #587. Restricted candidate theorem; independent review pending. This strengthens the [cap-nine result](golden-cross-components-nine-agent17.md) and [Agent 1's cap-eight result](golden-cross-components-agent1.md). It does not change the unrestricted 22–27 candidate interval.
 
 ## Statement
 
-Let H have order 22, clique polynomial divisible by f(x)=1+3x^2+x^4, maximum clique K of order r, and exterior maximum clique Q of order q. In either remaining geometry (r,q)=(10,7),(11,7), the missing-cross graph M on K union Q has a connected component of order at least 11, and that component has a cycle. The large component is unique because 2*11>r+q. No restriction is imposed on the graph on the t=22-r-q marked vertices, nor on the smaller components of M.
+Let H have order 22, clique polynomial divisible by f(x)=1+3x^2+x^4, maximum clique K of order r, and exterior maximum clique Q of order q. In either remaining geometry (r,q)=(10,7),(11,7), the missing-cross graph M on K union Q has a connected component of order at least 11, and that component has cyclomatic number at least two. The large component is unique because 2*11>r+q. No restriction is imposed on the graph on the t=22-r-q marked vertices, nor on the smaller components of M.
 
 ## Cap ten: exact extension of the component-product census
 
@@ -52,6 +52,19 @@ Every graph with this M satisfies that inequality, since any actual marked j-cli
 
 All 79027 new cases have positive integer rank-support margins. The remaining large component cannot be a tree. This is not a full exclusion of order 22.
 
+## Large unicyclic components: complete extension
+
+A connected unicyclic bipartite graph has a unique cycle of even length l>=4. Deleting its cycle edges leaves l rooted trees, one rooted at each cycle vertex. Conversely, joining these roots in a cycle reconstructs the graph. The unique cycle is preserved under isomorphism, so uncolored isomorphism classes are precisely dihedral orbits of cyclic tuples of rooted tree types. The generator enumerates rooted branch multisets through order 15 (sufficient since n<=18 and l>=4), then all tuples of total order n with a minimum root-type ID first, retaining exactly the lexicographically least tuple under the 2l dihedral transformations. Every tuple has such a representative. For bipartition-preserving classes test both global color orientations unless a dihedral symmetry preserving the tuple interchanges colors (odd shift of the root index), in which case they are isomorphic. Filter side sizes, imbalance and saturating right matching by exact augmenting paths. No support-based pruning occurs during type generation.
+
+The eligible oriented unicyclic type counts for component orders 11 through 18, before specializing to the smaller geometry, are 510,1592,3414,10464,22497,54726,79101,166550 (total 338854). For each large component use the same complete arbitrary-small multiset enumeration and the exact packed induced-state support oracle described above. There is no overlap with the cap-ten or large-tree families.
+
+| r,q | complete configurations | open | chain or pair certificates | minimum positive integer margin |
+| --- | ---: | ---: | ---: | ---: |
+| 10,7 | 173963 | 0 | 0 | 109600 |
+| 11,7 | 417873 | 0 | 0 | 2190 |
+
+All 591836 configurations were closed by the exact independent-rank support bound alone. A connected component that is neither a tree nor unicyclic has cyclomatic number |E|-|V|+1>=2. Thus the required unique large component has at least two independent cycles. This is still a restricted order-22 obstruction, not an unrestricted lower-bound increment.
+
 ## Reproduction
 
-The [source and replay archive](../sims/golden_cross_sparse_agent17.tar.gz) contains the actual Python centroid generator, C++ packed oracle and enumeration drivers, independent small-case checks, and optional pair-support code, with REPLAY.txt. Extract the archive, decompress the pinned Agent 1 source as cross.cpp in the extracted sparse-src directory, and follow REPLAY.txt. The unicyclic commands in that file are a separate extension; at this checkpoint only the (10,7) unicyclic family is complete (173963 passes, 0 open, minimum integer margin 109600), while (11,7) remains in progress and is not claimed here. The underlying mathematical statement does not depend on floating-point behavior: a differing direction-search trajectory is acceptable only if all required configurations receive strictly positive checked margins.
+The [source and replay archive](../sims/golden_cross_sparse_agent17.tar.gz) contains the actual Python centroid generator, C++ packed oracle and enumeration drivers, independent small-case checks, and optional pair-support code, with REPLAY.txt. Extract the archive, decompress the pinned Agent 1 source as cross.cpp in the extracted sparse-src directory, and follow REPLAY.txt. The unicyclic commands in that file reproduce both complete unicyclic families. The underlying mathematical statement does not depend on floating-point behavior: a differing direction-search trajectory is acceptable only if all required configurations receive strictly positive checked margins.
