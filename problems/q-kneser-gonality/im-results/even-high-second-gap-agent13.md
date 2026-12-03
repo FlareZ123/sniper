@@ -101,3 +101,65 @@ The inequalities use Q/2>=Q^(3/4) and Q^(Q/8-9/8)>2 at Q>=16. Q=6 is not a prime
 The previous unrestricted minimum mass theorem proves l>=Q+1, with equality forcing exactly 2(Q+1) supported members and the field-reduced opposite-regulus structure. The present result excludes Q+2 even without a weight-denominator condition. If e=Q+2 then l<=e and l>=Q+1, but equality l=Q+1 gives e=Q+1 and l=Q+2 is impossible. Multiple nontrivial components have total excess at least 2(Q+1). This proves the stated support gap.
 
 This is a new necessary-equation obstruction in even high dimension >=4, not a solution of the full one-high matching question. The rank-two gap for a=1 is already stronger in [Agent 23's work](rank-two-second-gap-agent23.md). Higher even masses and odd boundaries outside the separately classified cases remain open. No original verified-solution increment.
+
+## 8. A wider explicit forbidden interval by small-support permutations
+
+The missing-matching argument extends to regular missing graphs by a group-growth estimate.
+
+**Theorem C.** Assume h=2a, a>=2, q>=3, Q=q^a. Let d be a positive integer satisfying
+
+    d<=q-1,   2d<=q^ceil(a/2),   Q>12d,
+    Q+1-5d > 3d*a*log_2(Q).                              (6)
+
+Then there is no nontrivial component of mass l=Q+d+1, for arbitrary positive real weights. In particular for every q>=64:
+
+* if a=2, the masses Q+2 through Q+floor(q/2)+1 are excluded;
+* if a>=3, the masses Q+2 through Q+q are excluded.
+
+The same initial support-excess gaps follow: l=Q+1 forces e=Q+1, and all other e>=l. Multiple components cannot produce any support excess inside these intervals.
+
+### 8.1. Reduction to a regular missing graph
+
+Put l=Q+d+1. By Q>12d and d+1<=2d we have l<7Q/6, so Theorem A makes both component and dual twofold. Also l-1<qQ, giving the dimension-a intersection cap. Thus (3) and (4) hold, now with n=2Q+2d+2. The high graph has no isolated vertex because (n-1)(Q/q-1)<Q^2-1 (use q>=3 and n-1<3Q). Maximum degree is Q+1.
+
+The high-edge deficit argument of Section 3 now gives total deficit 2d(Q-1) and neighborhood misses at most
+
+    k=floor(2d(Q-1)/[(q-1)(Q/q-1)]) <= 4d.
+
+Indeed Q>=q^2 and the ratio (Q-1)/[(q-1)(Q/q-1)] is at most (q+1)/(q-1)<=2. Thus n>5k, ruling out odd cycles by the same shortest-cycle count. Also n>2k, giving connectedness. Its bipartition has both side sizes >=n-(Q+1+k)=Q+2d+1-k>2k. As before all same-side intersections vanish, and each side partitions S, so has l members.
+
+At any member the deficit from l opposite intersections of dimension a is d(Q-1). Every smaller intersection contributes at least Q-Q/q deficit. The number of such intersections is strictly less than dq/(q-1)<=d+1 because d<=q-1, hence at most d. Each contributes at most Q-1 deficit, so there are exactly d, all contributing Q-1, i.e. all are disjoint pairs. Thus the missing cross pairs form a d-regular bipartite graph, and every remaining cross intersection has dimension a.
+
+### 8.2. Many maps preserve two local spreads
+
+Label the two classes A_i and B_j. Fix A_0,A_1; they are complementary. Let Z_i be the set of B-labels disjoint from A_i, each of size d. The nonzero cross intersections with A_0 give an a-spread U indexed by B minus Z_0, and those with A_1 give an a-spread V indexed by B minus Z_1. Let C=B minus (Z_0 union Z_1), of size >=Q+1-d. For j in C, B_j=U_j direct sum V_j.
+
+Each A_k with k>=2 is a graph of an invertible linear map L_k:A_0->A_1. For every j in C minus Z_k, L_k(U_j)=V_j. This fixes the matching of all but at most 2d members of each spread. Any remaining image L_k(U_j) is contained in the union of the remaining at most 2d members of V, since the nonzero vectors of the previously mapped spread members are already accounted for.
+
+An a-space cannot be partitioned into at most q^ceil(a/2) proper subspaces with pairwise zero intersection. To see this, if every part has dimension <=floor(a/2), compare nonzero vector counts; the number of parts is >=q^ceil(a/2)+1. Otherwise let the largest dimension be b>floor(a/2). All other parts have dimension <=a-b by pairwise zero intersection, and the remaining q^a-q^b vectors require at least (q^a-q^b)/(q^(a-b)-1)=q^b parts, in addition to the largest. This is again at least q^ceil(a/2)+1.
+
+The intersections with the remaining members of V partition L_k(U_j) off zero. Since their number is <=2d<=q^ceil(a/2), one must be the whole a-space. Hence every L_k maps the entire spread U bijectively to V.
+
+### 8.3. Small-support generator contradiction
+
+Fix one index r>=2. For every k>=2 the linear automorphism T_k=L_r^(-1)L_k preserves U and induces a permutation fixing all labels in C minus (Z_r union Z_k). Thus its permutation support has size at most 3d.
+
+Select three distinct labels j_1,j_2,j_3 in C minus Z_r, possible since |C minus Z_r|>=Q+1-2d. Discard all indices k whose Z_k meets one of these labels. At most 3d indices are discarded because each label is missing from exactly d A-members. Every remaining T_k fixes the three selected spread members as sets.
+
+The union of permutation supports of the remaining T_k has size at least Q+1-5d. Indeed each j in C minus Z_r is missing from exactly d A-members, none A_0,A_1,A_r. If one such index k is not discarded, L_k(U_j) is disjoint from V_j (as A_k is disjoint from B_j), whereas L_r(U_j)=V_j, so T_k moves label j. The number of j all of whose missing indices were discarded is at most 3d: count the d missing incidences for each such column, against at most (3d)*d incidences from discarded rows. This proves the union bound.
+
+Greedily select generators whose support contains a label not moved by the previously selected generators, until their union covers all moved labels. At least (Q+1-5d)/(3d) generators are needed because each support has size at most 3d. Every selected generator is outside the subgroup generated previously (which fixes every not-yet-moved label), so each step multiplies group order by at least two. The generated linear group therefore has order at least 2^ceil((Q+1-5d)/(3d)). But every generator fixes the same three spread members as sets; by the block-diagonal argument of Section 6, this group embeds in GL(a,q) and has order <=Q^a. The final inequality of (6) makes these incompatible, proving Theorem C.
+
+### 8.4. Explicit field-size corollaries
+
+For q>=64 and a=2, take any d<=floor(q/2). The first two inequalities in (6) hold, Q=q^2>12d, and
+
+    (Q+1-5d)/q >= q-5/2 > 6 log_2 q >= (3d*a*log_2 Q)/q.
+
+The strict inequality q-5/2>6 log_2 q holds at 64 and thereafter by monotonicity (its derivative is positive for q>=64).
+
+For q>=64 and a>=3, take any d<=q-1. The first two inequalities hold since 2(q-1)<=q^2<=q^ceil(a/2); Q>12d. The last follows from
+
+    q^(a-1)-5 > 3a^2 log_2 q.
+
+At a=3 this holds for all q>=64 (q^2-5>27 log_2 q, increasing difference). Increasing a preserves the inequality since q^(a)-5>q(q^(a-1)-5), while q>(a+1)^2/a^2. The two claimed mass intervals follow. The final possible support-excess threshold after the regulus case is therefore >=Q+floor(q/2)+2 at a=2, and >=Q+q+1 at a>=3, for q>=64. These are lower bounds, not asserted sharp constructions.
