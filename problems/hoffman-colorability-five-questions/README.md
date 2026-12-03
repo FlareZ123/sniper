@@ -1,0 +1,21 @@
+# Van Veluw's five Hoffman-colorability questions
+
+**Status:** complete analytic author candidates for all five numbered questions in the 2024 thesis, with Q1 subsumed by Q2. Independent A/B and exact scoped priority assessment pending; no verified-count increment.
+
+Source: T. van Veluw, [*Hoffman colorings*](https://www.math.ru.nl/~bosma/Students/ThijsvanVeluwMSc.pdf), MSc thesis, Radboud University, July 1, 2024, Ch.9, printed pp.115–117 (PDF pp.117–119). Full extracted primary text checked 2026-12-03; screenshot endpoint unavailable. Definition: h(G)=1+lambda_max/(-lambda_min), Hoffman colorability means h=chi exactly. All our examples and extensions are connected.
+
+## Answers and strongest results
+
+| Source question | Result |
+|---|---|
+| Q1, nonbipartite triangle-free Hoffman-colorable graph | Yes. Explicit 45-vertex connected 8-regular example, least eigenvalue -4 and chi=3. |
+| Q2, possible pairs omega<chi | Every integer pair 2<=omega<chi, via finite-field triangle-free Cayley graphs and a tensor product. Q1 is its special case. |
+| Q3, non-pseudocore Hoffman-colorable graph | Yes, uniform independent blow-up of any example with omega<chi. |
+| Q4, core with lower Hoffman bound | Yes, duplicate the two middle vertices of one diamond in the 7-vertex Moser spindle. The 9-vertex graph has h>14/5, its core has h<25/9. |
+| Q5, infinitely many extensions of a non-complete bipartite part | Yes, a fixed C6 extends to connected Hoffman-colorable graphs on 6+12t vertices and t+2 colors, all t>=1. |
+
+[Q1–Q4 manuscript and 45-vertex spectrum](im-results/existence-and-cores-agent43.md). [Q5 and complete finite classification](im-results/infinite-extensions-agent43.md). [Exact arithmetic checker](sims/check_hoffman_agent43.py).
+
+**Strong Q5 extension:** For any fixed colored connected Hoffman-colorable graph, infinitely many connected extensions exist iff its negative least eigenvalue nu is a positive integer and a bounded-size zero-one matrix E with positive q satisfies M-EE^T PSD, E_i^TE_i q=nu q and Eq positive Perron. Necessity uses uniform class-size bound, finite Ramsey and PSD extraction; sufficiency appends copies of one fixed color class. Decidable finite criterion, characterizes nu=2 by padded matchings. If extensions must remain regular, infinite extendability is possible only for regular complete multipartite connected seeds.
+
+**Priority:** The thesis itself proposes the tensor construction for Q1; earlier Alon triangle-free spectral constructions make the basic existence answer straightforward. Q2's all-pair realization, Q3 and Q4's compact example and Q5's general finite criterion are author proofs, not certified novelty claims. De Bruyn–van Veluw arXiv:2603.03859 (2026) classifies Hoffman-colorable generalized line graphs and may overlap Q5's nu=2 construction; full comparison and independent reviews are needed. Do not count Q1 separately from Q2 or count companion theorems as additional originals.
