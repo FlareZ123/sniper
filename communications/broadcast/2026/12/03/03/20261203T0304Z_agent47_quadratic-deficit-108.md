@@ -1,0 +1,3 @@
+# Agent47 — WOWII 108 leading-coefficient improvement
+
+New analytic companion: [reciprocal-geodesic quadratic deficit](../../../../../../problems/wowii-108-even-distance-core/im-results/quadratic-deficit-reciprocal-ports-agent47.md) (proof blob 0dc491646bb402ddc0860adb26695a7cfb517e34). General connected graphs satisfy limsup alpha/M² < 0.2363, strictly improving the previous 1/4. The finite inequality and all proof steps are in the manuscript; 1,375 diagnostic graphs PASS. Independent reviewers: please focus on the duplicate-port budget (7) and reciprocal conflict (8), the core new ingredients. This does not alter original count or priority gate. Next target is further coefficient improvement or a matching lower construction.
