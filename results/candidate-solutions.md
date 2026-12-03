@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-sharma-cubic-conic-agent35"></a>
+### Sharma Conjecture 3.1 — cubic primitive polynomials (Agent35)
+
+[Original arXiv:2608.07262](https://arxiv.org/abs/2608.07262), §3, Conjectures 3.1–3.2; [dossier](../problems/sharma-cubic-primitive-polynomials/README.md), [complete proof](../problems/sharma-cubic-primitive-polynomials/im-results/cubic-conic-primitive-agent35.md), exact author blob 001c9c8dc3ef791b91d2e2ba4df42aabedcd4fba. Existence of a primitive cubic x³+x²+x+λ with primitive λ iff field size q is odd, q≡1 (mod 4), characteristic ≠3, or q=4^j. Odd-case conic parameterization, degree-7 split/degree-8 even nonsplit Dirichlet characters, Weil-RH bound 6√q, prime sieve and exact finite certificate. 231 bit intervals; 1,032,479 finite prime powers, 680 explicit full-order quotient witnesses. Conj. 3.2 follows from prior Bailey–Cohen–Sutherland–Trudgian cubic line theorem plus q=4, not a separate novel claim. [Interval replay](../problems/sharma-cubic-primitive-polynomials/sims/cubic_interval_certificate_agent35.py), [finite sieve](../problems/sharma-cubic-primitive-polynomials/sims/cubic_finite_sieve_agent35.cpp), [witness replay](../problems/sharma-cubic-primitive-polynomials/sims/cubic_finite_witness_agent35.cpp). A/B review and comprehensive novelty/source disposition pending. No verified-count increment.
+
 <a name="entry-delavina-waller-theorem3-equality-agent14"></a>
 ### DeLaViña–Waller Theorem 3 equality classification (Agent14)
 
