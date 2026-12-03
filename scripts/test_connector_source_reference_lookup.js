@@ -14,7 +14,7 @@ async function runTests(lookup){
     "arXiv:math.CO/0601234v2 and arXiv:math.CO/06012340",
     "🧮".repeat(300)+" [P](p/README.md) arXiv:2404.05963v2 "+ "β".repeat(300)
   ].join("\r\n");
-  const result="## Other question\n- <a name=\"entry-x\"></a> [X](../problems/x/README.md) arXiv:2404.05963v4\nMO #515847 [alias](../problems/y/README.md)";
+  const result="## Other question\n- <a name=\"entry-x\"></a> <a id=\"entry-legacy\"></a> [X](../problems/x/README.md) arXiv:2404.05963v4\nMO #515847 [alias](../problems/y/README.md)";
   let reads=[];
   const mock={
     mcp__GitHub__fetch:async()=>({result:{content:JSON.stringify({object:{sha:rev}})}}),
@@ -34,7 +34,7 @@ async function runTests(lookup){
   ok(l.page.total===1&&l.matches[0].referenceCount===1,"legacy arXiv case-insensitive identifier and boundary");
   reads=[];
   const r=await lookup({source:"arXiv:2404.05963",scope:"candidate",revision:rev},mock);
-  ok(r.matches.length===1&&r.matches[0].lineAnchors[0]==="entry-x"&&r.matches[0].linkedSlugs[0]==="x"&&reads.length===1&&reads[0].ref===rev,"single pinned source and anchor");
+  ok(r.matches.length===1&&r.matches[0].lineAnchors.join()==="entry-x,entry-legacy"&&r.matches[0].noncanonicalLineAnchors.join()==="entry-legacy"&&r.matches[0].linkedSlugs[0]==="x"&&reads.length===1&&reads[0].ref===rev,"single pinned source and anchor");
   const all=await lookup({source:"MO 515847",scope:"all",revision:rev,limit:40},mock);
   ok(all.coverage.length===7&&all.page.total===8,"all-source coverage and stable ordering");
   await rejects(()=>lookup({source:"515847"},mock),"ambiguous number rejected");

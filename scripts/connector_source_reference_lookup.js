@@ -64,9 +64,11 @@ async function sourceReferenceLookup({source,scope="portfolio",revision=null,off
       matched++;occurrences+=hits.length;
       const slugs=linkedSlugs(s,path),chars=Array.from(s);
       const start=Math.max(0,Array.from(s.slice(0,hits[0].index)).length-65),end=Math.min(chars.length,start+240);
-      const anchors=[...new Set([...s.matchAll(/<a name="(entry-[A-Za-z0-9._-]+)"><\/a>/g)].map(m=>m[1]))];
+      const markers=[...s.matchAll(/<a (name|id)="(entry-[A-Za-z0-9._-]+)"><\/a>/g)];
+      const anchors=[...new Set(markers.map(m=>m[2]))];
+      const legacy=[...new Set(markers.filter(m=>m[1]==="id").map(m=>m[2]))];
       rows.push({document:key,path,blob:f.sha,line:i+1,referenceCount:hits.length,references:[...new Set(hits.map(m=>m[0]))].slice(0,8),
-        linkedSlugCount:slugs.length,linkedSlugs:slugs.slice(0,20),lineAnchors:anchors.slice(0,8),
+        linkedSlugCount:slugs.length,linkedSlugs:slugs.slice(0,20),lineAnchors:anchors.slice(0,8),noncanonicalLineAnchors:legacy.slice(0,8),
         preview:(start?"…":"")+chars.slice(start,end).join("")+(end<chars.length?"…":""),
         url:`https://github.com/${repository}/blob/${rev}/${path}#L${i+1}`,raw:s});
     }

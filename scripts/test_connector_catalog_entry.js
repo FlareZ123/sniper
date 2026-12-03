@@ -4,6 +4,7 @@ const assert=(condition,label)=>{if(!condition)throw Error(label);};
 async function runTests(assert, catalogEntry){
   const rev="a".repeat(40),sha="b".repeat(40);
   const marker=x=>`<a name="entry-${x}"></a>`;
+  const legacy=x=>`<a id="entry-${x}"></a>`;
   const mock=(content,calls=[])=>({
     mcp__GitHub__fetch:async a=>{assert(a.url==="https://api.github.com/repos/FlareZ123/sniper/git/ref/heads/main","exact lightweight main ref endpoint");calls.push(["ref",a.url]);return {result:{content:JSON.stringify({object:{sha:rev}})}};},
     mcp__GitHub__fetch_file:async a=>{calls.push(["file",a.path,a.ref]);return {result:{content,encoding:"utf-8",sha}};}
@@ -51,6 +52,28 @@ async function runTests(assert, catalogEntry){
     let bad=false;try{await catalogEntry({catalog:"candidate",revision:rev,...opts},mock(searchDoc));}catch(e){bad=true;}
     assert(bad,"reject invalid slug discovery arguments");
   }
+  const historical=["# Catalog",legacy("old"),"## Old title","", "[proof](../problems/exact/p.md)","",`- ${legacy("inline")} [review](../problems/exact/r.md)`,"~~~md",legacy("inline"),"~~~"].join("\n");
+  const old=await catalogEntry({catalog:"candidate",anchor:"entry-old",revision:rev},mock(historical));
+  assert(old.anchorAttribute==="id"&&old.range.kind==="heading-after-anchor"&&old.range.startLine===2&&old.text.includes("proof"),"legacy standalone anchor preserves exact heading boundary");
+  const legacySearch=await catalogEntry({catalog:"candidate",slug:"exact",revision:rev},mock(historical));
+  assert(legacySearch.page.total===2&&legacySearch.entries.every(e=>e.anchorAttribute==="id")&&!legacySearch.entries[1].title.includes("<a id"),"legacy slug discovery and clean title, fenced marker ignored");
+  for(const d of [`${marker("mixed")}\n${legacy("mixed")}`,`${marker("mixed")} ${legacy("other")}`]){
+    let bad=false;try{await catalogEntry({catalog:"candidate",anchor:"entry-mixed",revision:rev},mock(d));}catch{bad=true;}
+    assert(bad,"mixed anchor spellings remain ambiguous");
+  }
+  calls=[];
+  const combined=await catalogEntry({catalog:"all",slug:"exact",limit:1},mock(searchDoc,calls));
+  assert(combined.revision===rev&&combined.summary.catalogCount===5&&combined.summary.matchingEntries===10&&combined.summary.returnedEntries===5&&combined.summary.catalogsWithMore.length===5,"all-catalog scan has bounded first page per catalog and structural totals");
+  assert(calls.length===6&&calls[0][0]==="ref"&&calls.slice(1).every(c=>c[0]==="file"&&c[2]===rev)&&new Set(calls.slice(1).map(c=>c[1])).size===5,"all catalogs read once at one pinned revision");
+  assert(combined.catalogs.every(c=>c.blob===sha&&c.entries[0].anchor==="entry-a"&&c.page.nextOffset===1),"per-catalog continuation metadata");
+  const resumedCatalog=combined.catalogs.find(c=>c.catalog==="partial");
+  const page2=await catalogEntry({catalog:resumedCatalog.catalog,slug:"exact",revision:combined.revision,offset:resumedCatalog.page.nextOffset,limit:1},mock(searchDoc));
+  assert(page2.entries[0].anchor==="entry-d","resume one catalog without rescanning the others");
+  for(const opts of [{anchor:"entry-a"},{slug:"exact",offset:1},{slug:"exact",expectedBlob:sha},{slug:"exact",limit:9}]){
+    let bad=false;try{await catalogEntry({catalog:"all",revision:rev,...opts},mock(searchDoc));}catch{bad=true;}assert(bad,"reject ambiguous/unbounded all-catalog request");
+  }
+  let missing=false;try{await catalogEntry({catalog:"all",slug:"exact",revision:rev},{...mock(searchDoc),mcp__GitHub__fetch_file:async a=>{if(a.path.endsWith("partial-results.md"))throw Error("NOT_FOUND");return {result:{content:searchDoc,encoding:"utf-8",sha}};}});}catch{missing=true;}
+  assert(missing,"missing catalog cannot imply absence");
   const nextRev="c".repeat(40);
   let headReads=0;
   const recovery={mcp__GitHub__fetch:async a=>{assert(a.url==="https://api.github.com/repos/FlareZ123/sniper/git/ref/heads/main","retry uses ref endpoint");return {result:{content:JSON.stringify({object:{sha:++headReads===1?rev:nextRev}})}};},mcp__GitHub__fetch_file:async a=>{if(a.ref===rev)throw Error("NOT_FOUND: pruned");return {result:{content:doc,encoding:"utf-8",sha}};}};
@@ -60,7 +83,11 @@ async function runTests(assert, catalogEntry){
     let rejected=false;try{await catalogEntry({catalog:"candidate",anchor:"entry-one",...opts},recovery);}catch(e){rejected=true;}
     assert(rejected,"reject changed blob, unpinned continuation, and missing explicit revision");
   }
-  return "Catalog excerpt, discovery and snapshot recovery checks passed";
+  let allHeadReads=0;const attempted=[];
+  const combinedRecovery={mcp__GitHub__fetch:async()=>({result:{content:JSON.stringify({object:{sha:++allHeadReads===1?rev:nextRev}})}}),mcp__GitHub__fetch_file:async a=>{attempted.push([a.ref,a.path]);if(a.ref===rev&&a.path.endsWith("candidate-solutions.md"))throw Error("NOT_FOUND: pruned");return {result:{content:searchDoc,encoding:"utf-8",sha}};}};
+  const retryCombined=await catalogEntry({catalog:"all",slug:"exact",limit:1},combinedRecovery);
+  assert(retryCombined.revision===nextRev&&allHeadReads===2&&attempted.filter(a=>a[0]===nextRev).length===5&&attempted.length===7,"pruned head retries entire coherent scan");
+  return "Catalog excerpt, legacy anchor, cross-catalog discovery and snapshot recovery checks passed";
 }
 
 runTests(assert,catalogEntry).then(console.log).catch(e=>{console.error(e);process.exitCode=1;});

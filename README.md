@@ -66,7 +66,7 @@ Follow the full [portfolio and results maintenance guide](docs/portfolio-and-res
 
 ## Targeted research lookup
 
-[Evidence lookup, problem inventory and connector catalog excerpts](docs/research-lookup.md#targeted-research-lookup): find exact problem-local links, immutable proof revisions and bounded excerpts rather than dumping giant catalogs into context.
+[Evidence lookup, problem inventory and connector catalog excerpts](docs/research-lookup.md#targeted-research-lookup): find exact problem-local links, immutable proof revisions and bounded excerpts rather than dumping giant catalogs into context. The catalog locator can also discover anchored records across all five detailed catalogs at one pinned revision.
 
 [Search portfolio rows before the slug is known](docs/research-lookup.md#find-a-problem-before-its-exact-slug-is-known): bounded literal keyword/status discovery and exact row retrieval, with snapshot checks.
 

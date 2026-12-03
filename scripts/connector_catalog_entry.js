@@ -1,19 +1,47 @@
 // Read-only connector helper: paste catalogEntry into Code Mode.
 // text(await catalogEntry({catalog:"candidate",anchor:"entry-short-spider-agent31"}));
 // Or discover anchors: text(await catalogEntry({catalog:"candidate",slug:"square-pi-extremal"}));
+// Search all five catalogs at one revision: text(await catalogEntry({catalog:"all",slug:"square-pi-extremal"}));
 // Pin revision and use nextOffset for paging. Structural excerpts, not proof reviews.
 
 async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null,offset=0,limit=null}={}, api=tools){
   const paths={complete:"results/complete-solutions.md",candidate:"results/candidate-solutions.md",partial:"results/partial-results.md",extended:"results/extended-synthesis.md",current:"results/current-findings-detail.md"};
   const repository="FlareZ123/sniper";
-  if(!Object.prototype.hasOwnProperty.call(paths,catalog))throw new Error("Choose complete, candidate, partial, extended or current.");
+  const all=catalog==="all";
+  if(!all&&!Object.prototype.hasOwnProperty.call(paths,catalog))throw new Error("Choose complete, candidate, partial, extended, current or all (slug discovery only).");
   const search=slug!==undefined;
   if(search?(anchor!==undefined||typeof slug!=="string"||!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(slug)):(typeof anchor!=="string"||!/^entry-[A-Za-z0-9._-]+$/.test(anchor)))throw new Error("Supply exactly one exact entry-* anchor or problem slug.");
   const hash=s=>typeof s==="string"&&/^[a-f0-9]{40}$/i.test(s);
   if(revision!==null&&!hash(revision)||expectedBlob!==null&&!hash(expectedBlob))throw new Error("Use full SHA values for revision and expectedBlob.");
   if(offset>0&&revision===null&&expectedBlob===null)throw new Error("A later page requires the previous revision or expectedBlob.");
-  limit=limit??(search?20:4000);
-  if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>(search?40:8000))throw new Error(search?"Use offset >= 0 and limit 1..40 entries.":"Use offset >= 0 and limit 1..8000 code points.");
+  if(all&&(!search||offset!==0||expectedBlob!==null))throw new Error("All-catalog discovery requires a slug, offset 0 and no expectedBlob; continue an individual catalog at the returned revision.");
+  limit=limit??(all?4:search?20:4000);
+  if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>(all?8:search?40:8000))throw new Error(all?"Use limit 1..8 entries per catalog.":search?"Use offset >= 0 and limit 1..40 entries.":"Use offset >= 0 and limit 1..8000 code points.");
+  if(all){
+    // A single immutable revision for the whole scan. A disappearing fresh head
+    // retries the entire scan, never a mixture of revisions. Each catalog is
+    // read once and only its bounded first page enters the combined result.
+    for(let attempt=0;attempt<(revision===null?3:1);attempt++){
+      const rev=revision??JSON.parse((await api.mcp__GitHub__fetch({url:`https://api.github.com/repos/${repository}/git/ref/heads/main`})).result.content).object?.sha;
+      if(!hash(rev))throw new Error("Invalid resolved revision.");
+      const catalogs=[];
+      try{
+        for(const key of Object.keys(paths)){
+          const {revision:used,slug:ignored,...result}=await catalogEntry({catalog:key,slug,revision:rev,limit},api);
+          if(used!==rev)throw Error("Catalog revision mismatch.");
+          catalogs.push({catalog:key,...result});
+        }
+      }catch(e){if(revision!==null||attempt===2||!/404|NOT_FOUND|No commit found/i.test(String(e)))throw e;continue;}
+      return {revision:rev,slug,catalogs,summary:{
+        catalogCount:catalogs.length,matchingEntries:catalogs.reduce((n,c)=>n+c.page.total,0),
+        returnedEntries:catalogs.reduce((n,c)=>n+c.entries.length,0),
+        catalogsWithMore:catalogs.filter(c=>c.page.nextOffset!==null).map(c=>c.catalog),
+        unassignedMatchingLineCount:catalogs.reduce((n,c)=>n+c.unassignedMatchingLineCount,0),
+        ambiguousMatchingAnchorCount:catalogs.reduce((n,c)=>n+c.ambiguousMatchingAnchorCount,0)},
+        note:"Bounded first pages at one revision; entry totals are navigation records, not distinct problems or verified solutions. Continue each catalog using its own nextOffset, catalog, slug and this revision (or identical expectedBlob). Missing catalogs fail the scan."};
+    }
+    throw Error("Unable to read one coherent catalog revision.");
+  }
   const path=paths[catalog];
   let rev,file;
   for(let attempt=0;attempt<(revision===null?3:1);attempt++){
@@ -31,7 +59,7 @@ async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null
     const m=lines[i].match(/^ {0,3}(`{3,}|~{3,})/);
     if(m){if(!fence)fence=m[1];else if(m[1][0]===fence[0]&&m[1].length>=fence.length&&lines[i].slice(m[0].length).trim()==="")fence=null;visible[i]=false;continue;}
     if(fence){visible[i]=false;continue;}
-    for(const a of lines[i].matchAll(/<a name="(entry-[A-Za-z0-9._-]+)"><\/a>/g))markers.push({anchor:a[1],line:i});
+    for(const a of lines[i].matchAll(/<a (name|id)="(entry-[A-Za-z0-9._-]+)"><\/a>/g))markers.push({anchor:a[2],attribute:a[1],line:i});
   }
   const names=new Map(),positions=new Map();
   for(const m of markers){names.set(m.anchor,(names.get(m.anchor)||0)+1);positions.set(m.line,(positions.get(m.line)||0)+1);}
@@ -42,7 +70,7 @@ async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null
     let before=m.line-1,after=m.line+1;
     while(before>=0&&!lines[before].trim())before--;
     while(after<lines.length&&!lines[after].trim())after++;
-    const standalone=lines[m.line].trim()===`<a name="${m.anchor}"></a>`;
+    const standalone=lines[m.line].trim()===`<a ${m.attribute}="${m.anchor}"></a>`;
     if(standalone&&heading(after))return {start:m.line,head:after,level:heading(after),kind:"heading-after-anchor"};
     if(standalone&&heading(before))return {start:before,head:before,level:heading(before),kind:"heading-before-anchor"};
     if(heading(m.line))return {start:m.line,head:m.line,level:heading(m.line),kind:"inline-heading"};
@@ -60,7 +88,7 @@ async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null
     return {b,end};
   }
   function record(marker,b,end){
-    return {anchor:marker.anchor,anchorLine:marker.line+1,
+    return {anchor:marker.anchor,anchorAttribute:marker.attribute,anchorLine:marker.line+1,
       url:`https://github.com/${repository}/blob/${rev}/${path}#L${marker.line+1}`,
       range:{startLine:b.start+1,endLine:end,kind:b.kind,scope:"structural excerpt, not a proof or completeness assertion"}};
   }
@@ -93,7 +121,7 @@ async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null
       if(!hits.length)continue;
       if(!unique(marker)){ambiguous.add(marker.anchor);continue;}
       hits.forEach(i=>assigned.add(i));
-      const title=Array.from(lines[b.head].replace(/<a name="entry-[A-Za-z0-9._-]+"><\/a>/g,"").trim()).slice(0,160).join("");
+      const title=Array.from(lines[b.head].replace(/<a (?:name|id)="entry-[A-Za-z0-9._-]+"><\/a>/g,"").trim()).slice(0,160).join("");
       rows.push({...record(marker,b,end),title,matchingLineCount:hits.length,matchingLines:hits.slice(0,8).map(i=>i+1)});
     }
     if(offset>rows.length)throw new Error("Offset exceeds entry count.");
