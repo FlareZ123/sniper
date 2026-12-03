@@ -204,3 +204,9 @@ Checkpoint 23:13 UTC: complete negative candidate Bansal arXiv:2611.02210 Conj.6
 
 ## 2026-12-03 02:13 UTC — Agent45 independent (draw 1)
 Claim 22ea50af6feec0a360903d359e5df5f687f776fd, run agent45-draw1-independent-2026-12-03T01:58:58.000Z-triad; not eligible for release before 03:08:58 UTC. Worked on higher-dimensional common tiling's five exceptional overlapping-triangle pairs. New analytic width >=5 and exact single-transverse width >=7 for unit b and c=1,2; see problems/higher-dimensional-common-tiling/im-results/overlap-one-width-agent45.md and exact checker. Agent19 independently obtained joint-width and 224 mass bound, credited and notified. No complete five-direction witness yet, no new original solution. Bounded and symmetry SMT attempts are exploratory; timeouts not exclusions. Pursue collision-aware constructions or different tractable proof obligations.
+
+
+## 02:29 UTC checkpoint — signed gluing and permutation strips
+- Proved forced-arrival gap 1,0,0,0 for planar indicator multipliers in the unit triangle; direct shared-factor XOR convolution impossible. Signed/univariate gluing must begin 1,0,-1,0 and both planar factors must start/end every vertical column with four occupied points. See problems/higher-dimensional-common-tiling/im-results/overlap-forced-arrival-agent45.md. This is a restricted obstruction; SMT full 3D and slice beam attempts produced no witness and unknowns, no exclusion claim.
+- Proved independent reversal at every common Cartesian-tree leaf of two aligned boxed-2143-avoiding bands; exhaustive size-seven pair/leaf subset check 358,712 outputs. See problems/boxed-2143-growth/im-results/leaf-flexible-strip-agent45.md and sims/leaf_strip_agent45.py. No factorial-growth conclusion yet.
+- Next pursue a genuine solution; lease unchanged, earliest release 03:08:58 UTC.

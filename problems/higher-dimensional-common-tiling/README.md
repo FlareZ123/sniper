@@ -29,6 +29,8 @@ Independent review/priority pending. Assignments: [rank-one longer APs](https://
 
 [Six-projection exact exclusion](im-results/circuit-six-projection-agent9.md): all six unit-circuit axis/difference projections obey the same exact marginal profiles, with residue-balanced plane layers. DP bounds 80/96-point candidates to 13/17 cubes; exact automaton and profile propagation excludes them in 2,371/37,890 recursive states, so domino minimum is **112 or 128**. [C++ checker](sims/circuit_six_projection_search_agent9.cpp), [marginal DP](sims/circuit_marginal_dp_agent9.py). Independent review pending.
 
+[Forced-arrival obstruction to signed and XOR gluing](im-results/overlap-forced-arrival-agent45.md): direct two-factor convolution fails even modulo 2; any separable univariate multiplier must have its first coefficients 1,0,-1,0 (modulo 2 as appropriate), with each planar factor's vertical columns starting and ending in runs of length at least four. Restricted-method theorem, not unrestricted exclusion.
+
 ## Remaining obligations
 
 Arbitrary AP lengths for unit circuits, the small overlapping-triangle exceptions (especially (1,1)), and unrestricted overlapping relations of rank at least three remain open. No original solved count; independent review and external priority assessment pending. Dated source and bounded literature search: 2 December 2026, no higher-dimensional resolution located. This is not exhaustive novelty clearance.
