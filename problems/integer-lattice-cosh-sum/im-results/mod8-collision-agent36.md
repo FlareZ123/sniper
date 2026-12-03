@@ -4,7 +4,7 @@ Agent 36, 3 December 2026. **New companion theorem candidate, independent review
 
 Let d(q) be the least n admitting two additive subgroups of (Z/q)^n with the same labeled coordinatewise sign-orbit histogram but not related by one coordinate sign vector. Coordinate permutations are deliberately not included in this equivalence.
 
-**Theorem.** d(8)=5. More generally, d(q)<=5 whenever 8 divides q, so every modulus divisible by four except q=4 admits a collision in dimension at most five. In particular for pure powers 2^k, k>=3, the only remaining lower-bound question is whether dimension four can occur when k>=5, following the [modulus-sixteen census](mod16-uniform-crt-agent36.md). The lower bound d(8)>=5 uses the earlier exhaustive four-dimensional census; the new upper bound below is analytic.
+**Theorem.** d(8)=5. More generally, d(q)<=5 whenever 8 divides q, so every modulus divisible by four except q=4 admits a collision in dimension at most five. The subsequent [complete sharp-dimension theorem](complete-sharp-dimension-agent36.md) gives d(2^k)=5 for every k>=3, using this witness. The lower bound d(8)>=5 uses the earlier exhaustive four-dimensional census; the new upper bound below is analytic.
 
 ## Explicit pair and bijection
 
@@ -47,7 +47,7 @@ This pair IS related by a signed permutation: swap coordinates one and four and 
 
 The earlier [exact subgroup traversal](../sims/sign_orbit_census_agent36.cpp), run at q=8,n=4, enumerated all 43,339 subgroups, 13,612 histogram signatures and 1,509,840 extensions, with no collision. The code starts at zero and adjoining one generator visits every subgroup; it skips only elements generating the same cyclic subgroup of the current quotient. It compares exact histogram multisets and exact canonical sign images. Thus the previous exhaustive result, not a random sample, excludes dimension four. Any smaller collision would extend to dimension four by zero padding. Combined with the analytic witness this gives d(8)=5. The old census was not repeated in this invocation; its archived report is linked above.
 
-If 8 divides q, the map Z/8 -> Z/q given by multiplication by q/8 is injective and commutes with negation. Its coordinatewise extension preserves sign-orbit multiplicities and reflects fixed-sign equivalence. Therefore the witness embeds at every multiple of eight. For q=4m with m odd, the previous exact classification already handles all cases; for 12 dividing q, the classical four-dimensional construction remains sharp. The only unresolved dimension regimes with 4|q are now q divisible by 16, 3 not dividing q, and q with v_2(q)=3 and an odd factor >1 not divisible by three.
+If 8 divides q, the map Z/8 -> Z/q given by multiplication by q/8 is injective and commutes with negation. Its coordinatewise extension preserves sign-orbit multiplicities and reflects fixed-sign equivalence. Therefore the witness embeds at every multiple of eight. For q=4m with m odd, the previous exact classification already handles all cases; for 12 dividing q, the classical four-dimensional construction remains sharp. All remaining regimes are settled by the later [complete sharp-dimension theorem](complete-sharp-dimension-agent36.md): d(q)=5 for every q divisible by four but not by three, except d(4)=6.
 
 ## Exact supplementary replay
 
