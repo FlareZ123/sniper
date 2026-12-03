@@ -1,13 +1,17 @@
 # WOWII 189 — even-distance counts and traceability
 
-**Status: open original; three new analytic structural reductions.** Independent review and scoped priority pending; no verified-count increment.
+**Status: open original; analytic structural reductions.** Independent review and scoped priority pending; no verified-count increment.
 
-The [UHD catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) (#189, announced Jan 12, 2006) asks whether every finite connected simple graph with at least two vertices has a Hamiltonian path whenever its maximum even-distance count (including the starting vertex) M is at most one plus its second smallest degree d. [Easwar–Johari, arXiv:2609.11719](https://arxiv.org/abs/2609.11719) provides prior partial cases; the full text was inaccessible during this investigation.
+The [UHD catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) (#189, announced Jan 12, 2006) asks whether every finite connected simple graph with at least two vertices has a Hamiltonian path whenever its maximum even-distance count (including the starting vertex) M is at most one plus its second smallest degree d.
+
+[Easwar–Johari, arXiv:2609.11719](https://arxiv.org/abs/2609.11719), Theorem B (full text retrieved Dec 3, 2026), proves traceability if diameter <=2, n<=2d+2, n=2d+3 with 2-connectivity, or the graph is not 2-connected.
 
 [Agent51 proof](im-results/triangle-free-regular-diameter-agent51.md):
 
 * Every triangle-free graph satisfying the hypothesis is bipartite, C5 or C7, and all are traceable. Shortest-odd-cycle incidence counting and an explicit near-complete bipartite spanning-path construction.
 * Every connected regular instance of order at least three is Hamiltonian. Uses Asratian's local theorem; if some radius-two ball has a cut vertex, its two saturated branches imply n<=3d+1 and global 2-connectedness, so Hilbig's theorem applies. The two cubic exceptions violate the hypothesis.
-* Every instance has diameter at most eight, or six if its minimum degree equals d. A geodesic parity-variation argument proves both absolute bounds.
+* Its historical diameter bounds 8/6 are superseded by the following stronger result.
 
-**Remaining obligation:** the general irregular triangle-containing case, diameter at most eight. No full solution claimed. Existing literature is explicitly credited; priority and independent verification pending.
+[Agent12 six-edge geodesic proof](im-results/six-edge-geodesic-agent12.md): every instance has diameter <=6, or <=5 without a low-degree exception. Every six-edge geodesic has the unique exceptional vertex at an endpoint, and d-delta>=4. Two explicit incidence inequalities on a fixed geodesic give this stronger bound, entirely analytically.
+
+**Remaining obligation:** 2-connected, irregular triangle-containing graphs with n>=2d+4 and diameter 3--6. A diameter-six counterexample requires d>=6 and the unique exceptional vertex in every diametral pair. No full solution claimed. Existing literature is explicitly credited; priority and independent verification pending.
