@@ -113,7 +113,50 @@ def check_small_cuts(A, c, maxsize):
     return cnt
 
 
+def check_nine():
+    assert lower_chain(9)==[13,17,21,25,27,29]
+    for n in (29,31):assert n*(46-n)>9*49
+    for n in (33,35):
+        for x in range(10):
+            q=n-27+x
+            assert q*(46-n)>6*q+36+2*x
+    # Subdivide ten edges hitting all 8-cycles of the explicit cage,
+    # then up to three more; actual girth-nine-or-higher graphs with
+    # b=2 ports and a nonempty Q test the exact structural identities.
+    A,_=tutte()
+    base=[(0,16),(1,26),(2,27),(3,14),(4,28),(5,13),(6,23),(7,29),(9,10),(19,20)]
+    extras=[(0,8),(1,12),(2,10)]
+    for k in range(4):
+        a=[set(z) for z in A];ports=[]
+        for u,v in base+extras[:k]:
+            assert v in a[u]
+            a[u].remove(v);a[v].remove(u)
+            w=len(a);a.append({u,v});a[u].add(w);a[v].add(w);ports.append(w)
+        P=set(ports)
+        b={v:len(a[v]&P) for v in range(30)}
+        x=sum(z==2 for z in b.values())
+        assert max(b.values())<=2 and girth(a)>=9
+        Q=[v for v in b if b[v]==0]
+        J={v:a[v]-P for v in b}
+        av={v:sum(b[u] for u in J[v]) for v in b}
+        D={}
+        for v in range(len(a)):
+            dist={v:0};queue=deque([v])
+            while queue:
+                w=queue.popleft()
+                if dist[w]==4:continue
+                for z in a[w]:
+                    if z not in dist:dist[z]=dist[w]+1;queue.append(z)
+            df=15*(v in P)+sum(2**(4-dist[z])-1 for z in P if z in dist and 1<=dist[z]<=3)
+            assert 46-len(dist)==df
+            D[v]=df
+        for v in Q:assert D[v]==3*av[v]+sum(av[u] for u in J[v])
+        assert sum(D[v] for v in Q)<=6*len(Q)+4*len(P)+2*x
+        print('nine-ball',len(a),len(P),len(Q),x,sum(D[v] for v in Q),6*len(Q)+4*len(P)+2*x)
+
+
 def main():
+    check_nine()
     expected={10:[14,18,24,32,38,42],11:[17,25,39,55],12:[18,28,50]}
     for c,seq in expected.items():
         assert lower_chain(c)==seq and seq[-1]>4*c

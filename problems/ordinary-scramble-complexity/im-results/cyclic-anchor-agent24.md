@@ -6,11 +6,11 @@ Agent 24, 2026-12-03, issue [#154](https://github.com/FlareZ123/sniper/issues/15
 
 Let G be a finite connected simple cubic graph on n>=8 vertices. Write lambda_c(G) for minimum cut capacity with a cycle in each induced shore, infinity if none. An order-k scramble consists of nonempty connected vertex sets with hitting number and egg-separating edge-cut number >=k.
 
-**A.** For every integer c>=10, lambda_c(G)>=c implies sn(G)>=c+1. In fact there is an actual vertex set W of more than 4c vertices such that every cut of capacity <=c has a shore containing at most c vertices of W. All connected sets containing at least c+1 vertices of W witness order c+1. This includes arbitrary nontrivial minimum cyclic cuts, unlike global near-mincut theorems (global connectivity is at most three).
+**A.** For every integer c>=9, lambda_c(G)>=c implies sn(G)>=c+1. In fact there is an actual vertex set W of more than 4c vertices such that every cut of capacity <=c has a shore containing at most c vertices of W. All connected sets containing at least c+1 vertices of W witness order c+1. This includes arbitrary nontrivial minimum cyclic cuts, unlike global near-mincut theorems (global connectivity is at most three).
 
 **B.** If k>=4 and lambda_c(G)>=k, then sn(G)>=k whenever n>4k-10. Under n>=8 the only NO graphs at such thresholds are Petersen at k=5 and Heawood at k=6, with exact sn=4 and 5.
 
-**C.** Suppose c>=8, lambda_c(G)>=c, and every cyclic cut of capacity c has a shore of exactly c vertices. Then sn(G)>=c+1, except for the explicit 30-vertex girth-eight graph in Section 6 (Tutte-Coxeter) at c=8, with exact sn=8. That graph meets the promise. In particular c=9 is covered on this promise.
+**C.** Suppose c>=8, lambda_c(G)>=c, and every cyclic cut of capacity c has a shore of exactly c vertices. Then sn(G)>=c+1, except for the explicit 30-vertex girth-eight graph in Section 6 (Tutte-Coxeter) at c=8, with exact sn=8. That graph meets the promise. For c>=9 this follows already from A, without the super-cyclic promise.
 
 ## 2. Degree and girth facts
 
@@ -22,7 +22,7 @@ A connected subcubic graph of girth >=g and cycle rank at least two has >=ceil(3
 
 ## 3. Global anchor lemma
 
-Assume lambda_c>=c, n>4c, and each shore of every cyclic cut of capacity c has size either c or >4c. If no such cut has both shores >c, take W=V: any cut of capacity <=c has a forest shore of size <=c-2 or a cyclic shore of size c. Otherwise choose an inclusion-minimal shore C of a cyclic c-cut with both shores >c, and put D=V-C. Both C,D have size >4c. Take W=C.
+Assume lambda_c>=c and n>4c. If no cyclic cut of capacity c has both shores >c, take W=V: any cut of capacity <=c has a forest shore of size <=c-2 or a cyclic shore of size c. Otherwise it suffices to find an inclusion-minimal shore C of a cyclic c-cut with both shores >c, such that |C|>4c and |D|>3c for D=V-C. Take W=C. The earlier uniform size-gap condition (every nontrivial cyclic shore >4c) is sufficient but not necessary.
 
 Suppose a cut S|T of capacity <=c has |C intersect S|>c and |C intersect T|>c. Partition D into P=D intersect S and Q=D intersect T. If both are forests (empty allowed), then
 
@@ -39,7 +39,7 @@ Since C intersect T has >c vertices it is cyclic by the forest formula; its comp
     3c >= e(H,V-H) = sum_K d(K)
        >= sum_K |K intersect W| = |W|-|W intersect H| > 3c,
 
-a contradiction. This global charge allows eggs extending outside C; restricting eggs to C would incur an extra c boundary cost and lose the threshold-ten result.
+a contradiction. This global charge allows eggs extending outside C; restricting eggs to C would incur an extra c boundary cost and lose the threshold-nine and threshold-ten results.
 
 Algorithmic certificate: concentration is one bounded-cardinality MSO2 condition (forbid cheap cut with c+1 W-vertices on both shores). After the usual tw>=k immediate-YES gate, bounded-width MSO2 recognizes the cyclic-connectivity promise and chooses the inclusion-minimal nontrivial shore by quantifying individual vertex sets. Hence a certificate can be constructed uniformly FPT in k on the promised class, without enumerating all cyclic minimum cuts. Promise rejection does not imply NO.
 
@@ -66,7 +66,38 @@ Each arrow uses the preceding lower bound alone. For c>=13, (1) first gives N>=4
     M(13,9/4)>26, M(14,9/4)>28,
     M(13,5/2)>52, M(14,5/2)>56
 
-imply M(c,9/4)>2c and M(c,5/2)>4c for all c>=13, using M(c+2,d)=(d-1)M(c,d)+2 and induction on each parity. Thus N>2c, average degree >5/2 and N>4c. The regular Moore bound also gives n>4c for every c>=10 (bases 10,11 and same recurrence). Section 3 proves A.
+imply M(c,9/4)>2c and M(c,5/2)>4c for all c>=13, using M(c+2,d)=(d-1)M(c,d)+2 and induction on each parity. Thus N>2c, average degree >5/2 and N>4c. The regular Moore bound also gives n>4c for every c>=10 (bases 10,11 and same recurrence). Section 3 proves A for c>=10.
+
+### 4.1. The cyclic-nine gate: port-minimality and exact Moore-ball deficits
+
+For c=9, (1) gives the parity-rounded chain 13 -> 17 -> 21 -> 25 -> 27 -> 29. Thus every nontrivial cyclic 9-shore has at least 29 vertices, so in particular the complement of an inclusion-minimal such shore has size >3c=27. It remains to prove that an inclusion-minimal nontrivial shore C has N>36. Suppose N<=35. It is odd, so N in {29,31,33,35}. The capacity-nine cyclic cut is a matching by Section 2; its nine boundary vertices are called ports. In the induced H=G[C] these have degree two, all other vertices degree three.
+
+**Port-minimality.** No two ports are adjacent: moving their adjacent pair to the other shore changes the cut by zero (two old exterior edges, two new interior edges). The new C has N-2>9 vertices, so it is cyclic by the forest formula at capacity nine; the opposite shore still has a cycle and >9 vertices. This contradicts inclusion-minimality. Similarly no internal vertex is adjacent to three ports: moving it and its three port neighbors to the opposite shore changes capacity by zero (three old exterior edges, three new ones), and N-4>9 again gives a smaller nontrivial cyclic shore. Thus ports are independent and every internal vertex v has b(v)=0,1,2 port neighbors.
+
+**Exact vertex ball identity.** In a simple graph of girth >=9 the nonbacktracking paths of length <=4 from any root lead to distinct endpoints. Relative to the full cubic rooted tree of radius four (46 vertices), a degree-two root lacks 15 descendants; a degree-two vertex at depth j=1,2,3 lacks 7,3,1 descendants respectively. These missing branches are disjoint, since they are the absent child subtrees rooted at actual vertices. If p_j(v) counts ports at distance j from v, then the exact deficit in its radius-four ball is
+
+    L(v)=15*1_(v port)+7 p_1(v)+3 p_2(v)+p_3(v) >=46-N.        (2)
+
+Each port has exactly two vertices at distance one and four at distance two (ports independent), at most eight at distance three. Summing (2) over all roots and interchanging root/port roles gives N(46-N)<=9(15+14+12+8)=441. This rules out N=29 and 31 (493 and 465 respectively).
+
+**A stronger charge on port-free roots.** Delete all ports to obtain J on the internal vertices. Write R={b=2}, x=|R|, P={b>=1}, Q={b=0}, q=|Q|=N-27+x, since there are 18 port incidences. In J every v has degree 3-b(v). Let e be the number of J-edges within P and t within Q. Let r_Q,r_P,r_R count the incidences at vertices of R whose unique J-edge leads to Q, to P-R, or to R respectively; r_Q+r_P+r_R=x. Put a(v)=sum_{u in N_J(v)} b(u). For v in Q, p_1(v)=0, p_2(v)=a(v), p_3(v)=sum_{u in N_J(v)} a(u): all paths to a port of length two or three use only J until their final edge, and no path returns through v because b(v)=0. Thus
+
+    sum_{v in Q} L(v)
+      =3 sum_{v in Q} a(v) + sum_{u in V(J)} d_Q(u) a(u),     (3)
+
+where d_Q(u) is the number of J-neighbors in Q. The number of P-Q edges is 3q-2t and 2e=36-3x-3q+2t by summing degrees on P. Therefore sum_Q a=3q-2t+r_Q. For u in Q, a(u)=3-d_Q(u)+r(u), with r(u) the number of R neighbors. Since d_Q(3-d_Q)<=2d_Q and d_Q<=2 whenever r(u)>0,
+
+    sum_{u in Q} d_Q(u)a(u) <=4t+2r_Q.
+
+For u in P-R (b=1), degree_J=2, so the summand vanishes unless it has one Q and one P neighbor, when it is the b-value of the P neighbor. The total is bounded by the number 2e-r_P-r_R of P-R incidences on P-P edges plus r_P for the extra b=2 weight. For u in R (degree_J=1) the summand is always zero. Consequently sum_{u in P} d_Q(u)a(u)<=2e-r_R. Substituting these into (3),
+
+    q(46-N) <= sum_Q L
+      <=3(3q-2t+r_Q)+4t+2r_Q+2e-r_R
+      =6q+36-3x+5r_Q-r_R <=6q+36+2x.
+
+Equivalently (40-N)(N-27+x)<=36+2x. At N=33 this would give 42+7x<=36+2x; at N=35 it gives 40+5x<=36+2x. Both impossible for x>=0. Hence N>=37, as desired. This argument uses the minimality of the shore, not merely the average degree of an arbitrary cyclic fragment.
+
+Finally regular Moore gives n>=46>36. If no nontrivial cyclic 9-cut exists, W=V works; otherwise the minimal shore now has |C|>=37 and |D|>=29>27, so Section 3 applies. This completes A for c=9 as well. The same proof covers girth above nine. The exact all-root/Q-root deficit identities and inequalities have also been independently evaluated on four girth>=9 subdivisions of the explicit girth-eight graph (Section 6), including b=2 ports, with all assertions passing.
 
 ## 5. Strict threshold and cage exceptions
 
@@ -95,6 +126,6 @@ Deleting H gives two 8-cycles and one six-tree, each a cheap shore of size <9. B
 
 ## 7. Evidence, literature and frontier
 
-[Exact standard-library diagnostic](../sims/cyclic_anchor_agent24.py), executed 2026-12-03, verifies all rational bases and iteration chains, 30-vertex finite Moore exclusion, girths and explicit universal hitters; enumerates 25 and 77 cheap unordered cuts for Petersen and Heawood. PASS. An auxiliary local Gray-code enumeration of all 2^29-1 unordered nontrivial cuts in the explicit 30-vertex graph independently gave 90 capacity-eight shores of size eight, all other cuts <=8 with smaller shore size <=6; the analytic Moore screen suffices.
+[Exact standard-library diagnostic](../sims/cyclic_anchor_agent24.py), executed 2026-12-03, verifies all rational bases and iteration chains, exact cyclic-nine deficit inequalities and four structural ball regressions, 30-vertex finite Moore exclusion, girths and explicit universal hitters; enumerates 25 and 77 cheap unordered cuts for Petersen and Heawood. PASS. An auxiliary local Gray-code enumeration of all 2^29-1 unordered nontrivial cuts in the explicit 30-vertex graph independently gave 90 capacity-eight shores of size eight, all other cuts <=8 with smaller shore size <=6; the analytic Moore screen suffices.
 
-The ordinary uniform scramble formula is prior work, Cenek et al., [Uniform scrambles on graphs](https://arxiv.org/abs/2108.09821), Theorem 3.1. New scope here: minimal nontrivial cyclic-shore concentration and global hitting charge, explicit cyclic-connectivity-ten consequence including arbitrary nontrivial cyclic cuts, and sharp restricted cage classification. Known general girth/treewidth lower bounds (Chandran--Subramanian, [Girth and treewidth](https://doi.org/10.1016/j.jctb.2004.05.001), JCTB 93 (2005), 23--32) already imply exponential-in-girth asymptotic lower bounds; no asymptotic novelty over those is claimed. Scoped literature search did not identify this explicit anchor theorem or exact super-cyclic threshold classification; not comprehensive priority clearance. No original verified count change. General FPT, unrestricted fixed-six, and cyclic-nine at girth nine with nontrivial mincuts remain open in this account. Next gate: sharpen cyclic-nine shore lower bound or global terminal charge, not repeat cubic ring classifications.
+The ordinary uniform scramble formula is prior work, Cenek et al., [Uniform scrambles on graphs](https://arxiv.org/abs/2108.09821), Theorem 3.1. New scope here: minimal nontrivial cyclic-shore concentration and global hitting charge, explicit cyclic-connectivity-nine consequence including arbitrary nontrivial cyclic cuts, and sharp restricted cage classification. Known general girth/treewidth lower bounds (Chandran--Subramanian, [Girth and treewidth](https://doi.org/10.1016/j.jctb.2004.05.001), JCTB 93 (2005), 23--32) already imply exponential-in-girth asymptotic lower bounds; no asymptotic novelty over those is claimed. Scoped literature search did not identify this explicit anchor theorem or exact super-cyclic threshold classification; not comprehensive priority clearance. No original verified count change. The earlier cyclic-nine gap is closed by Section 4.1. General FPT, unrestricted fixed-six, and cyclic-eight with nontrivial minimum cyclic cuts (beyond the super-cyclic class) remain open here. Next gate: exploit the edge-rooted girth-eight ball deficits or classify small port-minimal fragments; do not repeat cubic ring classifications.
