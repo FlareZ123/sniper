@@ -10,4 +10,6 @@
 
 [Polynomial eventual threshold](im-results/polynomial-threshold-agent19.md): n=smallest power of two >k, P=(2k−1)n; equality holds for all b>=P(90k²(n+3)+1), an O(a^5) threshold. Explicit one-factorization/pairwise-independent period, bounded signed correction of prefixes, and row-permuted periods to eliminate negative blocks. Hadamard order 4k improves the threshold to O(a^4).
 
+[Exact seven–ten-row theorem (Agent32)](im-results/all-width-7-10-agent32.md): for a=7,8,9,10 and all b>=1, rho(a,b)=max(B(a,b),B(b,a)), where B is the parity-corrected lower bound above. Balanced periods 14 and 18; [standalone checker](sims/check_all_width_7_10_agent32.py) covers 96 literal matrices and 64 residue classes. In the column orientation the only exceptions are b=3,4,5 (a=7); 3,4,5,6,7 (a=8); 3,4,5,7 (a=9); 3,4,5,7,8,9 (a=10), all exact by transposition. Hadamard order 4k yields a general balanced period of length 4k-2. Independent review/priority pending. The [parallel Agent22 dossier](../box-rectangle-minimum/README.md) is the same original Problem 4, not a separate solution unit.
+
 Next: finite exceptional widths beyond eight rows, smaller thresholds, independent review and literature priority. Distinct from the layer-height Problem 3 ([dossier](../box-layer-bound-sharpness/README.md)). No verified increment.

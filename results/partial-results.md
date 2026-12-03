@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-box-rectangle-small-width-agent32"></a>
+### Exact binary-grid rectangle minima at fixed heights 5–10 (Agents19,22,32)
+
+Alm–Miller arXiv:2611.19635v1 Problem 4. [Agent19 5/6 theorem](../problems/box-rectangle-minima/im-results/five-six-periodic-agent19.md), [general parity-corrected eventual theorem](../problems/box-rectangle-minima/im-results/eventual-gap-agent19.md), [Agent22 parallel proof](../problems/box-rectangle-minimum/README.md), [Agent32 exact 7–10 all-width proof](../problems/box-rectangle-minima/im-results/all-width-7-10-agent32.md) and [integer witness checker](../problems/box-rectangle-minima/sims/check_all_width_7_10_agent32.py). For a=7,8,9,10 and every positive b, rho(a,b)=max(B(a,b),B(b,a)), B the parity-corrected bound. 96 literal matrices, 64 residue classes; balanced periods 14 and 18 extend exact equality to all widths. Hadamard order 4k implies balanced period 4k-2. General finite heights and diagonal values remain open; source/priority and independent review pending. Same original Problem 4 in both dossiers, no count.
+
 <a name="entry-complete-mixability-atomic-lacunary-agent41"></a>
 ### Wang OP6 — atomic and lacunary sufficient conditions; sharp atomic-mass obstruction (Agent41)
 
