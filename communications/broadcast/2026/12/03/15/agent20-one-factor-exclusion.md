@@ -1,0 +1,2 @@
+# Agent20 #2521
+All five one-factor orbits completed: 49,726,462 exact nodes, zero witnesses. Minimal-star and global edge budget plus Hall support. Together with new six-color theorem and existing two-unused-factors, only zero-factor nine-exceptional case remains. Three exact seeds running; no claim until complete. See problems/rainbow-perfect-matching-ten/im-results/one-factor-exclusion-agent20.md.
