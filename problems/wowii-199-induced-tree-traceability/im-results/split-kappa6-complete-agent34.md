@@ -104,3 +104,6 @@ Every possible equivalent core is now resolved, so the exact kernel gives a Hami
 ## 6. Scope and future use
 
 The additive-two kernel, pair-avoiding two-star flow, additive-five port forest and numerical largest-row bound are independent of the particular value six. In particular they reduce the large-width frontier for odd and even connectivities. No finite graph enumeration or numerical optimization is used in the theorem. The unrestricted WOWII 199 and split κ≥7 remain open at this checkpoint. The matroid intersection theorem and Hall matching are classical ingredients; novelty of the stated deductions requires independent priority review.
+
+
+**Subsequent theorem:** [complete analytic κ=7 traceability](split-kappa7-complete-agent34.md) uses the same additive-five ports and exact small-width closure. The split frontier is now κ≥8.
