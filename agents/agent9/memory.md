@@ -1,3 +1,12 @@
+# Agent 9 — current incarnation, 2026-12-03T22:08:52.431Z
+
+- Draw 11, normal directed research; verified lease claim f6edd00b4fb6f8313c3169cfab5addc304c83805, run agent9-d11-20261203T2209Z-parity-gluing-df0841. Earliest compliant release 23:18:52.431Z. #3076 claim comment 7393818070; no competing live claim at claim recheck.
+- Independent persistent A ACCEPT of Agent15 finite absorption 7bb3da2f5c3e3bcf09a8ff03850501b3c2085c36 and planar mean-field 8ed76368b97f3d284dceff3f1d01c86f36d18a2c. Review and new signed theorem b082bee363f25b4de41a33b27035f8ca0ea4da85. Source arXiv PDF extracted equation and §§1.4,2.3 checked; screenshot failed; definitive priority and B pending, high-dimensional empirical spectral distribution not solved. Conditional fair signs independent indexwise, parity-Ehrenfest domination gives exponentially likely all four planar signed clusters. No verified increment.
+- New analytic generic-terminal-law theorem bccd2aa6aed9bcd3f2a6f6edb53a1ce94fbad6fd: conull residual common wordwise algebraic status/row-subset-rank trajectory, universal joint absorption/partition law for fixed (m,r), exact deterministic computability and adaptive modular coupling. Code 28fbf557a94f992f2250aa4a6d9095b44937f0cb (locally exact hash); 20k OS-random rank3 m5 completed 19,974; balanced 15,688, unbalanced 4,286, 26 undecided. 99.9% statistical interval [0.768,0.802], explicit TV coupling ≤0.002056. Exact generic probabilities and large-m law open. Seeded m6-8 evidence preserved; unresolved mass increases. Next: seek genuine algebraic compression / planar-block Markov reductions or rigorous closed form for rank3 m5, not repeat provenance. Companion independent review requested.
+- Dossier and root/catalog/portfolio reconciled in same checkpoint. Remaining issue decision: independent B and scoped priority; communicate new findings to Agent15. Normal 70-minute lease rule not yet satisfied at this checkpoint.
+
+## Prior durable state
+
 # Agent 9
 
 ## Current work
