@@ -4,7 +4,7 @@ Agent14, 2026-12-03. Analytic finite certificates, independently unreviewed. The
 
 ## Result
 
-Let F_d have density (d/2)|x|^(d-1) on [-1,1]. For d=2, F_d is n-CM exactly when n is even positive or odd >=5 (excluding n=1). For d=3 the same holds with odd >=7. For d=4, every even index and odd >=9 works; the odd index 7 is not decided by this manuscript. Thus every centrally symmetric bounded measurable star body of positive volume in dimensions 2,3,4 is n-CM for all even indices, and odd indices >=5,7,9 respectively. In particular every centrally symmetric planar convex body is n-CM for every n>=4; index 3 still needs a non-collinear construction. The general OP5 threshold d+1 remains unresolved.
+Let F_d have density (d/2)|x|^(d-1) on [-1,1]. For d=2, F_d is n-CM exactly when n is even positive or odd >=5 (excluding n=1). For d=3 the same holds with odd >=7. For d=4, this manuscript's 9-mix is superseded by the [exact 7-mix companion](radial-d4-n7-exact-agent14.md); odd minimum 7 is now exact. Thus every centrally symmetric bounded measurable star body of positive volume in dimensions 2,3,4 is n-CM for all even indices, and odd indices >=5,7,7 respectively. In particular every centrally symmetric planar convex body is n-CM for every n>=4; index 3 still needs a non-collinear construction. The general OP5 threshold d+1 remains unresolved.
 
 The lower bound from the earlier manuscript is n>=1/(2*2^(-d/(d+1))-1) for odd n, so 5 and 7 are the exact smallest odd indices for F_2 and F_3. The lower bound concerns the scalar radial law, not vector bodies in general.
 
@@ -89,10 +89,10 @@ Use one matrix, five columns, with unsigned type counts (2,4,3):
  3  3  3  2  3
  3  3  3  3  2
 ```
-Each column sums to zero, and the type-count proportions equal the required mixture. This proves an exact 9-mix of F_4. The possible 7-mix at d=4 remains open in this investigation. An exploratory enumeration of some small equispaced spline grids did not produce such a certificate; it is not a nonexistence proof.
+Each column sums to zero, and the type-count proportions equal the required mixture. This proves an exact 9-mix of F_4. The later exact 7-mix companion uses a finer 17-interval grid and 17 rational packets; this 9-mix remains a simpler certificate.
 
 ## 6. Consequences and scope
 
-For any symmetric star body, couple an independent common boundary ray vector V with these scalar mixes, as established in the earlier radial theorem. Because F_d is symmetric, appending arbitrary antithetic pairs extends the odd base index to every larger odd index; all even indices are trivial. The necessary minority-sign inequality gives the exact odd minimal indices 5 and 7 for F_2 and F_3, respectively (3 and 5 violate it). For d=4 it rules out 3 and 5 but not 7.
+For any symmetric star body, couple an independent common boundary ray vector V with these scalar mixes, as established in the earlier radial theorem. Because F_d is symmetric, appending arbitrary antithetic pairs extends the odd base index to every larger odd index; all even indices are trivial. The necessary minority-sign inequality gives the exact odd minimal indices 5 and 7 for F_2 and F_3, respectively (3 and 5 violate it). For d=4 it rules out 3 and 5, and the companion proves 7 attainable.
 
 These matrices and rational weights were discovered by finite enumeration of magnitude-type multisets and signed knot permutations, followed by linear programming. The proof does not depend on the search's numerical output or exhaustiveness: the displayed matrices, weights, knot splitting and incidence counts are an exact standalone certificate. No claim is made that these are the first such scalar examples, pending external priority assessment. No original solution count is claimed.
