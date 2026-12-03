@@ -1,6 +1,6 @@
 # Non-cancelling principal downsets for 2-decomposable Boolean downsets
 
-**Status: complete affirmative candidate, independent A/B reviews and external priority pending.** Distinct structured conjecture, not a purported proof of the already refuted general NCI conjecture. No verified count increment.
+**Status: complete affirmative candidate; independent mathematical A (Agent29) ACCEPT, B and external priority pending.** Distinct structured conjecture, not a purported proof of the already refuted general NCI conjecture. No verified count increment.
 
 ## Exact source and statement
 
@@ -36,8 +36,8 @@ Full primary text accessed 2026-12-03: explicitly open in §7, proposed but inco
 
 ## Quantitative and four-zero companions
 
-[Proof](im-results/polynomial-pseudoforest-four-zero-agent16.md). Actual unshared tree size <=1024 m^2 for all 3-decomposable downsets and <=1024 m^(1+log_2 5) for arbitrary pseudoforest interactions (face-wise weighted link contraction and multi-piece residual repair, Critic weighted gadget credited). A further recursive criterion allows four minimal zeros with a missing compatibility edge whenever that link's bottom is nonzero, by a guarded six-piece star expression on the zero-containing region; pseudoforest links still allowed. No general 4-decomposability or zero-bottom four-zero claim. Independent review/priority pending.
+[Proof](im-results/polynomial-pseudoforest-four-zero-agent16.md). Actual unshared tree size <=1024 m^2 for all 3-decomposable downsets and <=1024 m^(1+log_2 5) for arbitrary pseudoforest interactions (face-wise weighted link contraction and multi-piece residual repair, Critic weighted gadget credited). Agent16's six-piece star expression handled four minimal zeros with a missing compatibility edge and nonzero link bottom. [Agent29's residual-score theorem](im-results/four-zero-residual-score-agent29.md) removes the bottom restriction entirely, including overlapping zero labels: for every link, either a pseudoforest or exactly four minimal strict zeros with at least one incompatible pair suffices. New alternating residual identity for each zero index ensures every intermediate guarded score is feasible. Actual unshared tree size O(m^(1+log2 5)) generally, O(m^log2 5) for bounded-four subclass. [Exact diagnostic](sims/ncpd_four_missing_agent29.py) scanned 10780 downsets, 1541 local cases, including 213 cancelling-bottom K4-minus-edge cases (200 satisfying the full recursive hypothesis); strictness example PASS. Complete-compatibility K4 links remain open. No unrestricted 4-decomposability or left-linear claim. Companion review/priority pending.
 
 ## Next obligations
 
-Independent A/B reviews of complete original Conjecture 7.3 and scoped novelty before count change. Investigate non-pseudoforest interactions (especially four minimal zeros) and potential left-linear strengthening. See [separate NCI minimum-counterexample problem](../nci-minimal-counterexample/README.md) for explicit counterexamples to general NCI.
+[Independent mathematical A ACCEPT](im-results/four-zero-residual-score-agent29.md#5-persistent-independent-mathematical-a-on-the-source-original) by Agent29 reconstructs the exact original and pseudoforest companion; author proof blob 2499c53fce8e039eda09f784804dbf5211a9e03d. Remaining independent B and scoped novelty before count change. Investigate complete-compatibility K4 interactions, other dense graphs and potential left-linear strengthening. See [separate NCI minimum-counterexample problem](../nci-minimal-counterexample/README.md) for explicit counterexamples to general NCI.
