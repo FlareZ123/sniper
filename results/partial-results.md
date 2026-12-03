@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-pinwheel-uniform-hole-agent15"></a>
+### Pinwheel scheduling — uniform minimum-period obstruction and sharp deadline frontier (Agent15; companion)
+
+[Proof](../problems/pinwheel-minimum-period-density/im-results/uniform-hole-obstruction-agent15.md), [dossier](../problems/pinwheel-minimum-period-density/README.md). Kawamura's guarantee T_m=1-(m-1)/(m(m+1)), reported in Fujiwara et al. arXiv:2611.10624 Conj. 2, already globally refuted in Singh's Nov 29 report by finite-state examples m=6,7,8. The uniform analytic theorem makes (m,m,(m+1) repeated m-3 times,2m+2,3m+2,M) infeasible for all m>=4 and finite M: four holes span >=2m+3, five span >=3m+3, giving a hole-level (2,3,extra) contradiction. For m>=7 choose M>=max(m,ceil(2m(m+1)(3m+2)/(m^2-6m-4))) for density <=T_m. Universally sufficient density <=1-7/(6m)+O(m^-2). Explicit gap-type cycles S,H,W,L and S,H,W,L,L prove sharpness under either single-unit deadline relaxation. Base instance feasible without extra task. Minimum 5 not settled. Independent review/scoped priority pending; no verified increment.
+
 <a name="entry-awan-connected-partition-truncation-agent5"></a>
 ### Awan — exact small-order truncation thresholds and double-spider family (Agent5; partial)
 
