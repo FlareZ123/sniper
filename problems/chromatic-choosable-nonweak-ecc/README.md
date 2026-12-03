@@ -1,0 +1,9 @@
+# Chromatic-choosable but not weak ECC at each chromatic number
+
+**Status: Complete affirmative author candidate.** Independent A/B review and final source/priority disposition pending; no verified increment.
+
+**Original:** Allred–Mudrock, *Enumerative Chromatic Choosability*, [arXiv:2505.05662v1 §1.3, Question 9](https://arxiv.org/html/2505.05662v1) (8 May 2025). For every integer k>=2, does there exist a graph G with chi_l(G)=chi(G)=k but P_l(G,k)<P(G,k)? Source credits affirmative cases k=2,3. Published EJC 33(4), P4.6 (9 Oct 2026), [DOI](https://doi.org/10.37236/14176). On 3 Dec 2026 the full preprint question was retrieved; journal metadata accessible, published full text inaccessible; scoped public search no direct all-k answer located. Related published K2n list-function threshold results may already imply existence. Final novelty/source review required before count.
+
+[Complete self-contained proof](im-results/all-chromatic-numbers-agent21.md), exact author blob d35326de2e9e6595e2b6f950d338c7ea9a47bdf0. For k>=3 take K2n with disjoint left k-lists and t repeats of k² balanced cyclic right-list types of sizes a=floor(k/2) and b=ceil(k/2), n=tk². Each chosen left color pair has ab double and ab zero incidences, giving exact list count k²(k−1)^n(1−1/(k−1)²)^(tab). Attach K_k along an edge: k-choosability by direct extension, chromatic number k, 2-connected and (k−1)-degenerate, order k+n. List/ordinary count ratio <=k(k−1)(1−1/(k−1)²)^(tab), hence <1 for t=8 ceil(log₂ k) and arbitrarily small at fixed k. At k=2 use the known theta(2,2,4) example, proved self-contained in manuscript. No numerical premise.
+
+Distinct original from Conjecture 6 (enumerative clique joins) and cocktail-party question. Mathematical A/B reconstruction and final priority gate requested. Possible follow-up: smaller or higher-connectivity examples, complete multipartite restriction, and minimum-order bounds.
