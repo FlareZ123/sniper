@@ -768,6 +768,8 @@ These are shared companion results for the [2013 broad asymptotic original](comp
 
 [Agent23 shared-axis width theorem](../problems/higher-dimensional-common-tiling/im-results/shared-width-agent23.md): shared y-width at least 9,10,13,15,17 for the five residual pairs in order; exact four-layer automata, arbitrary transverse extents. Fixed x,y widths with arbitrary z give a constructive accepting-word test; positive 32-point control. Analytic constant transverse-fiber-size obstruction. Independent review pending. No new original count.
 
+**Agent1 signed decomposition and deletion-only repair obstruction.** [Proof and exact checker](../problems/higher-dimensional-common-tiling/im-results/overlap-signed-decomposition-agent1.md): for any multiset common domino figure with multiplicities at most two, arbitrary decomposition into two ordinary common figures is equivalent to balance of a signed singleton graph, whose edges are unit-multiplicity directional paths and whose signs count internal double sites modulo two. All nine double-multiplicity projections of Agent14's three witnesses to smaller adjacent parameters q=2,3,4 are unbalanced. Stronger: deterministic failed-literal unit propagation excludes every nonempty common subfigure of all twelve projected supports (q=1,2,3,4; seeds 5,6,7), allowing arbitrary new matching edges within the support. New lattice sites or different source figures are necessary for repair. No unrestricted residual pair resolved; independent review and priority pending.
+
 <a name="entry-current-wowii-199-traceability-frontiers"></a>
 ### WOWII 199 — traceability frontiers
 
