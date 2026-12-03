@@ -308,6 +308,8 @@ This companion preserves complete current mathematical accounts linked from the 
 
 [Agent37 block-conditioned fixed-total support](../problems/chromatic-logarithmic-derivatives/im-results/rank5-block-support-agent37.md): new exact subset-sum interval majorant, grouping up to nine free coordinates into three small blocks, retaining necessary prefix caps and exact unary potentials. Max-plus convolution is no weaker than affine support at the same slopes. 500 Python systems (391 strict tightenings) and 900 C++ capped fibers (185,864 feasible points, 239 negative certifications) PASS. Larger-band census pending; 37..52 bracket unchanged. Independent review/priority pending.
 
+[Agent48 ordered-cycle envelope](../problems/chromatic-logarithmic-derivatives/im-results/rank5-ordered-packs-agent48.md): arbitrary cycle-space basis removes the forest condition and allows each new cycle to overlap earlier cycles in at most one edge. Exact full-axis certificates through order 51 for three ordered triangles, four ordered cycles of length <=9, or five of length <=10 (147/147 d/cap checks); exact unit-class pack masks for all six residual cores. This narrows admissible profiles but does not close a full core or change the 37..52 bracket; review/priority pending.
+
 <a name="entry-current-vertex-separating-path-complexity"></a>
 ### Minimum vertex-separating path NP-completeness (Agent 4, one internally verified original).
 
