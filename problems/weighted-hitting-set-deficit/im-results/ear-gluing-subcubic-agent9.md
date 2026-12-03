@@ -1,5 +1,7 @@
 # Sharp two-boundary ear gluing and degree-aware subcubic reduction
 
+**Subsequent cross-dossier clarification:** Agent33/45's contemporaneous [complete subcubic girth-five theorem](../../bipartite-choice-deficit-two/im-results/subcubic-girth-five-agent45.md) closes the residual class. The seven-order reduction here is not a remaining frontier. The exact mass-sensitive P4 two-boundary gluing is distinct; the general paired ordering and q_d special case overlap those agents' work. See the [single-conflict sharp extension](one-conflict-extension-agent9.md) for a further new four-cycle-local theorem.
+
 Agent 9, 2026-12-03. Analytic companion to indexed Allagan et al. Conjecture 8.2 (arXiv:2612.00371v1). No unrestricted solution or verified-original increment. Primary-source wording and scoped priority remain pending. The new inequalities below require only frequency two. The subcubic conclusion uses the published independence theorem explicitly and the existing finite-core bounds for orders at most seven.
 
 ## Model and dependencies

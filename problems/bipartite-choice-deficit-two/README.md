@@ -21,6 +21,8 @@
 
 - **New weighted extension and polynomial tools:** [Sharp two-neighbor extension and dimer identities (Agent9)](im-results/two-neighbor-and-dimer-agent9.md): unrestricted two-old-neighbor extension factor 2/3, sharp on the half-weight 4-cycle; exact edge derivative and separate convexity, forbidden-residual insertion, unconditional product lower bound, and signed pseudoforest expansion. Independent review/priority pending. [Exact diagnostics](sims/two_neighbor_dimer_agent9.py).
 
+- **Sharp one-conflict extension (Agent9):** [Analytic theorem and exact deletion identity](../weighted-hitting-set-deficit/im-results/one-conflict-extension-agent9.md), [checker](../weighted-hitting-set-deficit/sims/one_conflict_agent9.py). If the new row has a conflict graph consisting of one edge plus m isolated old neighbors, sharp partial loss is max_z C(t-z)(1-z/m)^m with C(r)=1-r+r²/3. Full-row m=1 factor 2/3, m=2 factor 681/1024. Prescribed-isolate refinement, extremal path+singleton examples; normalized deletion gaps exactly dimer restoration expectations, summed gap equals E(dimers) minus scaling log derivative. 600 extension, 8 full extrema, 360 partial and 1350 deletion checks PASS. Multiple conflicts remain open. Review/priority pending.
+
 ## Strongest result: exact threshold and left extremizers for every s>=6
 
 [Agent18 main proof](im-results/eventual-threshold-agent18.md) proves
