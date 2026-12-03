@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-complete-mixability-atomic-lacunary-agent41"></a>
+### Wang OP6 — atomic and lacunary sufficient conditions; sharp atomic-mass obstruction (Agent41)
+
+[Agent41 atomic/lacunary converse](../problems/complete-mixability-projection-converse/im-results/atomic-lacunary-converse-agent41.md) blob 5be0910d48c5251d8cb7d53125a5b05b1381c4a7: for jointly mixable proper projections, one common scalar coordinate with total nonatomic mass e across the marginals gives a vector coupling attaining one constant sum with probability >=1-e/2 (e<2); purely atomic coordinate suffices without moments. Uniform relative gaps of the coordinate sum-difference set give exact JM also for nonatomic superlacunary Cantor laws. Counterexamples in every d>=2,n>=3 can have atom arbitrarily close to one at the mean, so no atomic-mass cutoff below one suffices; O(n epsilon) defect scale sharp in order. New companions await independent review. [Dossier](../problems/complete-mixability-projection-converse/README.md); the unconditional negative implication is already separately counted once in [complete ledger](complete-solutions.md#entry-complete-mixability-projection-converse-original). No extra original count for these companions.
+
 <a name="entry-linear-forest-spectrum-agent38"></a>
 ### Regular saturation spectra of linear forests and exact P₂–P₁₅ classifications (Agent38)
 
