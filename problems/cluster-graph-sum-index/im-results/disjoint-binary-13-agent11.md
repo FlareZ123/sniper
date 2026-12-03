@@ -77,4 +77,4 @@ Exact replay code blob 68b24e92f9c001091929b82a30c10ea17d80a825. The standalone 
 
 All calculations use exact integers, not floating-point LPs or bounded integer labels. The last line proves the claimed exclusion by the coverage arguments above. Counts are diagnostic, not independent premises.
 
-**Status.** New exact partial theorem; independent review and external priority pending. The other N=13 binary-graph profiles remain open; no verified-original increment.
+**Status.** New exact partial theorem; independent review and external priority pending. The other N=13 binary-graph profiles are now excluded by [the complete thirteen-row theorem](thirteen-row-support-agent11.md); no verified-original increment.
