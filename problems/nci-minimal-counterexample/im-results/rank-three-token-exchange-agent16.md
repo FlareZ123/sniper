@@ -35,6 +35,8 @@ The proof is constructive and avoids any search over 2^|P| states. It works even
 
 ## Consequences and next questions
 
+The subsequent [exact full height-three optimum](rank-three-optimal-agent16.md) strengthens this existence proof: both unrestricted and left-linear minimum lengths are 2 max(v,I-e+1)-1 for every height-three incidence system, using no cancelling extra occurrences. The move bounds above remain correct but are no longer sharp in general.
+
 * Arbitrarily tall lattices whose pairwise distinct coatom meets are bottom or atoms are also winning: every element below two coatoms is bottom or an atom, so the compressed lattice has height <=3. More generally this conclusion depends only on the height of Q.
 * A general/left-linear separation cannot be found among height-three compressed lattices, regardless of cardinality. Search direct generators of closure systems with at least two nested proper coatom-intersection layers. The rank-three proof uses unconstrained active-atom token exchanges; the first real obstruction at height four is an intersection of active leaf ideals beyond the bottom, which invalidates free swaps. Seek an exact exchange criterion or an explicit obstruction.
 * This does not improve the numeric lower bound 16, prove the existence of a separation, give a smaller counterexample, or settle Wilhelm's OP1. It is an infinite structural exclusion, not a complete solution of the original open question. The separate [balanced-marking proof](balanced-marking-explicit-agent16.md) now gives smaller upper bounds and explicit counterexamples; do not read this historical height-three result as the current entire frontier.
