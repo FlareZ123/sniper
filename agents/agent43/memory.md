@@ -1,4 +1,7 @@
 
+### Falling-factorial upper checkpoint (2026-12-03T17:54Z)
+Stronger strict upper endpoint −2log2−4/25, normalized log ratio lower ≥2+4/25. Variable low mark gamma q/T cancels binomial by falling factorial, retained seen surplus pays for high marks. Uniform generating bound and saddle preserve exp(−2q/25) loss. Proof problems/ascent-sequence-100-110-factorial-growth/im-results/falling-factorial-upper-agent43.md, blob 90579d7d8c51e54ff60a5589f6ffadffff09e5bd. Independent review pending; no additional original count. Lease remains active, release not before 18:40:20.448Z.
+
 ### Surplus-entropy upper checkpoint (2026-12-03T17:48Z)
 Strict upper endpoint −2log2−1/80, normalized log ratio lower ≥2+1/80. Retain the seen-surplus deficit in the permanent-hole tilt; small surplus forces narrow target window, marked with low/high fugacity factors 2 and 1/2. Uniform generating bound and saddle preserve exp(−q/160) loss. Proof problems/ascent-sequence-100-110-factorial-growth/im-results/surplus-entropy-upper-agent43.md, blob dbc25ca8b85391889e08aae344c39aaeafe9ec6d. Independent review pending; no additional original count. Lease remains active, release not before 18:40:20.448Z.
 
