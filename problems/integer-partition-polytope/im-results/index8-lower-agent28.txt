@@ -1,0 +1,5 @@
+COMPLETE 299 1 511 minN 272 en 16812 gcd 0 side 16423 del 179 vertex 89 shortcert 107 walk 14 shortsum 0 deferred 0 vertex_calls 3449 memo 1376 lp 704 pivots 14984 walkpivots 14
+COMPLETE 350 1 511 minN 300 en 819972 gcd 0 side 750580 del 45647 vertex 14399 shortcert 7782 walk 1564 shortsum 0 deferred 0 vertex_calls 263743 memo 195549 lp 97748 pivots 2094267 walkpivots 1564
+COMPLETE 380 1 4 minN 351 en 2927034 gcd 0 side 2539257 del 268552 vertex 76186 shortcert 34685 walk 8354 shortsum 0 deferred 0 vertex_calls 1173507 memo 1023887 lp 542496 pivots 11792417 walkpivots 8482
+COMPLETE 380 5 511 minN 351 en 776038 gcd 0 side 670402 del 76833 vertex 18041 shortcert 8738 walk 2024 shortsum 0 deferred 0 vertex_calls 384069 memo 247195 lp 123128 pivots 2152869 walkpivots 2030
+ALL EXIT 0
