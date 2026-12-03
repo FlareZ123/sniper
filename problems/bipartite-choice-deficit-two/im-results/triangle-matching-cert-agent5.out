@@ -1,0 +1,3 @@
+p upper and C^2>p^3, C^3>p^4 PASS
+target 100 nodes 1021236 direct 25117 monotone 431721 taylor 269641 maxdepth 32 threshold 1157383 PASS
+target 120 nodes 727684 direct 21653 monotone 307405 taylor 188487 maxdepth 27 threshold 1157383 PASS
