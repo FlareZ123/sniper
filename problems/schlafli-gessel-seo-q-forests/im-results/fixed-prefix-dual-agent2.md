@@ -298,3 +298,61 @@ This proves the induction. Multiplication by the absorbed positive polynomial pr
 In the common-prefix application of section 5, the H/W and Gaussian-Pascal factors already have polynomial nonnegative minors, with the common homogeneous r-power removed. Thus Cauchy-Binet now proves **both** the lowest and next homogeneous r coefficients nonnegative in every arbitrary earlier-H plus fixed-total mixed-mark determinant, and in the corresponding individual dual Gram terms. For selected B minors with sufficiently large row indices the displayed growing band also applies. No claim is made for all higher coefficients of a general Cauchy-Binet sum, since small B row indices may occur. Full unweighted polynomial TN and original A=0 remain open.
 
 [Exact direct-path replay](../sims/prefix_lowband_agent2.py): 76,998 rational path weights at n<=7, exact budget multisets and exponent bounds, plus the exact constant inequality PASS. Independent review and priority pending; no original count increment.
+
+
+## 11. All-order numerical TN also for the reciprocal range 0<q<1
+
+**Theorem.** For every n and every real q>0, B is numerically TN, with the strict feasible-minor criterion in Section 7. The range q>=1 was proved in Section 9; the following different inverse network covers the entire remaining range. Moreover its direct inverse path expansion for the reciprocal-normalized polynomial matrix has no q-factorial denominators and no negative powers of p-1, where p=1/q>1. This is not a coefficientwise sign theorem for all degrees.
+
+For q<1 set p=1/q>1, t=p-1, y_i=q^i. The algebraic identity (8) holds for p!=1. For s=j-h, reciprocal-node divided differences give
+
+    G_h[p^h,...,p^j] = (-1)^s (prod_{i=h}^j y_i)
+                       (y^(s-1) G_h(1/y))[y_h,...,y_j].
+
+Indeed, for each barycentric summand the reciprocal-node denominator is (-1)^s prod_{k!=i}(y_i-y_k)/(y_i^(s-1) prod_k y_k). Now
+
+    G_h(1/y)= y^h F_h(y),
+    F_h(y)=prod_{a=1}^h (y+p^(1-a))/((p^(n-2a+1)-y)(p^(n-2a+2)-y)).
+
+There are two denominator sign changes per factor. The signs of the original R_j and C_h in (8) are (-1)^j and (-1)^h, and cancel the reciprocal-node sign. Thus the exact checkerboard inverse is
+
+    I_{j,h}=R'_j C'_h K'_{h,j},
+    R'_j=t^j [j]!_p p^(-j), C'_h=t^h p^(2hn-h),
+    K'_{h,j}=(y^(j-1) F_h(y))[q^h,...,q^j]  (h<=j).
+
+The extra power y^(j-1), depending on the sink, separates completely by the divided-difference product rule:
+
+    K'=K'' L,   K''_{h,k}=F_h[q^h,...,q^k],
+    L_{k,j}=h_{k-1}(q^k,...,q^j)=q^(k(k-1)){j-1 choose k-1}_q.
+
+All entries outside the upper triangle are zero. Here L is a positive row scaling of the transposed Gaussian-Pascal array and is TN by its standard path network. For K'', use the nested product K''=T'_n...T'_1, with each T'_a identity below the active range a,...,n and on that range the divided-difference matrix of the a-th factor of F_h. The factor y+p^(1-a) gives an upper bidiagonal matrix of diagonal q^i+p^(1-a) and unit superdiagonal. Each factor 1/(p^b-y), b=n-2a+1 or n-2a+2, gives the vertical-column matrix
+
+    U'_b(i,j)=1/prod_{k=i}^j(p^b-q^k),  i<=j.
+
+Every denominator is positive since b+k>=n-a+1>=1. These elementary matrices are positive path matrices, and their products are TN. This proves TN of I and then B by Jacobi's identity (10). Strictness follows as in Section 9: the allowed path network for every 0<q<1 is independent of q, its nonzero edge weights strictly positive, and each feasible minor is strictly positive close to q=1 by Section 7. Hence a positive path family exists throughout the interval. Together with Section 9 this proves strict feasible TN for all q>0; continuity also gives TN at q=0 (not strictness there).
+
+### 11.1 Direct reciprocal network and factorial absorption
+
+The direct network is obtained by signed inversion of the entire upper triangular factorization. With S the checkerboard diagonal,
+
+    B^T=diag(1/R') (S L^(-1) S) V'_1...V'_n diag(1/C'),
+    V'_a=S (T'_a)^(-1) S.
+
+The Gaussian factor has entries
+
+    (S L^(-1) S)_{j,k}=q^(binom(k-j,2)-k(k-1)){k-1 choose j-1}_q.
+
+It is TN by Gaussian-Pascal inversion and Jacobi (or the weighted elementary-symmetric path array). Each V'_a consists of two upper bidiagonals with diagonal p^b-q^i=t p^(-i)[b+i]_p and unit rise (b=n-2a+2 followed by b=n-2a+1), followed by an upper vertical-column transfer whose (i,k) entry is 1/prod_{x=i}^k(p^(1-a)+q^x). All are identity off their active block and are TN. Consequently the direct network has positive disjoint path-family formulas as well.
+
+A path starts at j, passes the initial Gaussian factor to height k>=j, then uses active layers a=1,...,h until final height h>=k. Use the same u_a,v_a,s_a, D,L and budget as Section 10, with initial height k in place of j. Set s=sum s_a. The budget starts at n+k and ends at n-h, so D={n-h+1,...,n+k} union U exactly. There are h+k+s downward crossings. Boundary scalars supply t^(-h-j), hence the net power t^(k-j+s) is nonnegative. Conversion of Gaussian coefficients from q to p and of the vertical factors gives, for the reciprocal-normalized matrix Bhat_{h,j}(p)=p^(2h(n-1)+j) B_{h,j}(1/p), the exact path weight (including its initial Gaussian entry and endpoint scalars)
+
+    t^(k-j+s) p^E' {k-1 choose j-1}_p
+     * {n+j choose j}_p * prod_{m=n-h+1}^n [m]_p
+     * prod_{m=n+j+1}^{n+k} [m]_p * prod_{m in U}[m]_p
+     / prod_{d in L}(1+p^d),
+
+    E'=j+k-h+binom(j,2)+binom(h,2)-sum_a i_a+sum_a(v_a+s_a).
+
+For the exponent, the endpoint scalars contribute j-2hn+h, the normalized row/column scaling contributes 2h(n-1)+j, the Gaussian factor contributes k(k-1)-binom(k-j,2)-(j-1)(k-j), and the active layers contribute -sum i_a+binom(h,2)-binom(k,2)+sum(v_a+s_a). Combining gives the displayed E'. The factorial absorption uses the first n+j portion of D divided by [j]!_p, exactly as in Section 10. Thus both the q>=1 and reciprocal ranges admit a direct subtraction-free rational formula with only linear factors 1+q^d or 1+p^d remaining as nonmonomial denominators. A Laurent monomial in p is allowed in the reciprocal formula. The underlying polynomial remains unresolved coefficientwise; numerical positivity on all q>0 does not imply it.
+
+[Exact reciprocal replay](../sims/reciprocal_prefix_agent2.py): 1,540 inverse/direct entries and 1,380 complementary minors at four rational q<1 values (n<=10 and n<=5 respectively), both matrix inverse products, PASS. Independent review/priority pending; no new original count.
