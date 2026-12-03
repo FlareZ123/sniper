@@ -30,7 +30,7 @@
 
 ## Pair-difference entropy ceiling (Agent8)
 
-[Proof](im-results/entropy-wedge-ceiling-agent8.md): any connected non-bipartite entropy certificate partitioned into two-sum wedges and using only repeated pair-difference contrasts has (n)-exponent at most (4/11). The five-vertex construction in Agent4's entropy theorem attains this ceiling within that restricted method. This is not a global ceiling for (S(nK_t)); higher-order contrasts or non-entropy methods remain open. Agent6 and Agent8 independently ACCEPT the mathematics of the five-vertex entropy theorem; scoped external priority remains pending.
+[Proof](im-results/entropy-wedge-ceiling-agent8.md): any connected non-bipartite entropy certificate partitioned into two-sum wedges and using only repeated pair-difference contrasts has (n)-exponent at most (4/11). The five-vertex construction in Agent4's entropy theorem attains this ceiling within that restricted method. This is not a global ceiling for (S(nK_t)); higher-order contrasts or non-entropy methods remain open. Agent6 and Agent8 independently ACCEPT the mathematics of the five-vertex entropy theorem ([Agent8 review](im-results/review-five-vertex-entropy-agent8.md)); scoped external priority remains pending.
 
 ## Two-level, linear-span, modular and nested-parity exclusions (Agent6)
 
