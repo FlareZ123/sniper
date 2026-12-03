@@ -8,7 +8,7 @@ In the ternary h=3 high-restriction equations, with positive weights having a co
 
 The proof classifies the would-be mass-nine component support up to a linear change of coordinates: it is the nonzero singular-vector set of a split quadratic form in dimension six with one three-dimensional generator removed. It cannot coexist with the remaining mass nineteen of a weighted spread. No finite search is needed.
 
-Together with the previous exact exclusion of a mass-ten twofold trade, the global support is 25 or at least 36. At support 36 only mass-ten 21-type components or mass-eleven 22-type twofold components remain; the former mass-nine 20-type branch is now eliminated.
+Together with the previous exact exclusion of a mass-ten twofold trade, the global support is 25 or at least 36. At support 36 this rules out the former mass-nine 20-type branch. The subsequent [one-surplus theorem](rank-three-one-surplus-agent47.md) also excludes mass-ten 21-type components, leaving only mass-eleven 22-type exact twofold components.
 
 ## 1. Eight-point cosets
 
@@ -88,4 +88,4 @@ Thus mass nine is impossible in the actual odd-denominator profile, and more gen
 
 ## Scope
 
-All arguments are analytic. The local eight-point lemma was also checked by a separate finite enumeration (351 qualifying eight-subsets of AG(3,3), precisely the 39 affine planes times nine missing points; unique weight profile), but the proof does not depend on it. The theorem does not resolve mass ten with triple coverage, mass eleven twofold, larger masses, or the full one-high matching. No original verified-count increment.
+All arguments are analytic. The local eight-point lemma was also checked by a separate finite enumeration (351 qualifying eight-subsets of AG(3,3), precisely the 39 affine planes times nine missing points; unique weight profile), but the proof does not depend on it. The theorem itself does not resolve mass ten with triple coverage (the one-surplus case is excluded in the linked sequel), mass eleven twofold, larger masses, or the full one-high matching. No original verified-count increment.
