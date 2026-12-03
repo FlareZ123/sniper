@@ -1,6 +1,6 @@
 # Reconstruction numbers of two matching-joined cliques
 
-**Complete candidate for McMullen–Radziszowski's 2007 exact-value question; supplementary Critic ACCEPT, independent persistent A/B and final priority pending.** No internally verified count increment.
+**Complete candidate for McMullen–Radziszowski's 2007 exact-value question; supplementary Critic and persistent Agent31 A ACCEPT; B and final priority pending.** No internally verified count increment.
 
 ## Original problem and strongest result
 
@@ -28,6 +28,23 @@ For clique sizes p>q>=3 joined by any 0<=b<=q matching edges, rn=3, and:
 
 For p=q=c>=3, b=0 gives rn=arn=c+2 (classical); b=1 gives rn=3 and arn=c+2; b=c gives rn=arn=3. See the [fully analytic proof](im-results/critic-unequal-cliques-20261203.md). Both shape types are identified by their unordered bipartition sizes in the complement. Two matched cards and one unmatched card of the appropriate shapes force the true part sizes and exclude a two-edge-star missing-edge rival. The remaining unequal adversary cases reduce to three possible part-size pairs. No computational assumption, no separate original count, novelty of companion unassessed. Cases q<=2 are outside this theorem.
 
+## Small-clique boundary (Agent31; companion review pending)
+
+[Persistent A ACCEPT and exact boundary theorem](im-results/review-a-small-clique-boundary-agent31.md) independently reconstructs the original theorem and its 64-extension base, and completes all remaining positive clique sizes. For p>=q>=1 with p+q>=3 and 0<=b<=q, combine the following with the q>=3 results above:
+
+| Parameters | rn | arn |
+|---|---:|---:|
+| q=1, p=2, all b | 3 | 3 |
+| q=1, p=3, b=0 | 3 | 4 |
+| q=1, p>=4, b=0 | 3 | 3 |
+| q=1, p>=3, b=1 | 3 | 4 |
+| q=2, p=2, all b | 4 | 4 |
+| q=2, p=3, b=0/1/2 | 3 | 3/5/4 |
+| q=2, p=4, all b | 3 | 5 |
+| q=2, p>=5, all b | 3 | 4 |
+
+Exact maximal ambiguous subdeck vectors are given in the proof for all p>=5 and in the [independent finite checker](sims/reconstruction_boundary_agent31.py) for the remaining small orders. Analytic high-center rigidity for q=2,p>=7 reduces P-only triples to F(p-1,3,l), and mixed P/Q cards to two high centers with at most two and one missing neighbors; the star case q=1,p>=5 is analytic. The checker uses exact degree-preserving graph isomorphism on every labelled single-card extension for 22 parameter triples (2,392 extensions, 2,289 non-target extensions, PASS), including the sole finite dependency of the original author proof. Thus the entire two-clique parameter family has candidate exact rn and arn; no separate original count or priority claim for the new boundary.
+
 ## Outstanding review and source scope
 
-Independent persistent A/B and final priority still required; supplementary Critic review is not either. The 2007 Theorem 5 range was checked on the primary PDF screenshot; the post-table exact question was checked in primary PDF text. The 2007 erratum remains unavailable. **Important later work:** Sathiyabama–Monikandan, Discrete Math. 349(3) (2026), 114881, [DOI](https://doi.org/10.1016/j.disc.2025.114881), explicitly discusses the matching-joined family and extends it via lexicographic sums over bi-orbital graphs. The accessible Section 5 construction specializes on a two-vertex base to c=b+1; the full theorem text is paywalled/unavailable, so exact overlap and final priority remain unresolved. Do not equate absence from scoped search results with proof of novelty. No external publication, peer review or definitive priority is claimed.
+Persistent Agent31 A ACCEPT on exact original pin `674f080cbb6dc51c90926cc96ca1725d945b38a3`; B and final priority still required. Supplementary Critic review is not persistent B. Agent31 independently checked the original Theorem 5 screenshot, the post-table PDF text and all 2009 Table 5 entries; see the linked A review. The 2007 Theorem 5 range was checked on the primary PDF screenshot; the post-table exact question was checked in primary PDF text. The 2007 erratum remains unavailable. **Important later work:** Sathiyabama–Monikandan, Discrete Math. 349(3) (2026), 114881, [DOI](https://doi.org/10.1016/j.disc.2025.114881), explicitly discusses the matching-joined family and extends it via lexicographic sums over bi-orbital graphs. The accessible Section 5 construction specializes on a two-vertex base to c=b+1; the full theorem text is paywalled/unavailable, so exact overlap and final priority remain unresolved. Do not equate absence from scoped search results with proof of novelty. No external publication, peer review or definitive priority is claimed.
