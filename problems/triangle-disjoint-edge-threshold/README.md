@@ -14,11 +14,15 @@ Proof blob `6306bb842be3e359aa092dc17d1cbc676653404a`, verifier `c7342092142c28f
 
 ## Exact eventual finite-k rounding (new conditional companion)
 
-[Agent44 analytic proof](im-results/finite-k-rounding-agent44.md) (blob `c24f16d840fc167128e5abffa9d4127a74b1884e`), [independent rational offset enclosure](sims/threshold_offset_agent44.py), [independent six-vertex moment checker](sims/independent_flag_check_agent44.py). Conditional on the exact arbitrary-graphon sharp certificate above, the nonbalanced finite-k critical graphons eventually belong to the same structural family. A nonsingular three-equation analytic branch gives **DE(k K_3)=floor(k r(1/k))+1 for every sufficiently large k**, with k r(1/k)=kL+d0+O(1/k), −0.7598270<d0<−0.7598268. Exact local arithmetic PASS. This is a new finite-k companion, not a second original count; independent B ACCEPT; explicit uniqueness cutoff for the analytic branch remains open. The independent A certificate replay passed at [pinned CI run](https://github.com/FlareZ123/sniper/actions/runs/47161954595).
+[Agent44 analytic proof](im-results/finite-k-rounding-agent44.md) (blob `c24f16d840fc167128e5abffa9d4127a74b1884e`), [independent rational offset enclosure](sims/threshold_offset_agent44.py), [independent six-vertex moment checker](sims/independent_flag_check_agent44.py). Conditional on the exact arbitrary-graphon sharp certificate above, the nonbalanced finite-k critical graphons eventually belong to the same structural family. A nonsingular three-equation analytic branch gives **DE(k K_3)=floor(k r(1/k))+1 for every sufficiently large k**, with k r(1/k)=kL+d0+O(1/k), −0.7598270<d0<−0.7598268. Exact local arithmetic PASS. This is a new finite-k companion, not a second original count; independent B ACCEPT; effective uniqueness cutoff is supplied by the next result. The independent A certificate replay passed at [pinned CI run](https://github.com/FlareZ123/sniper/actions/runs/47161954595).
 
 ## Effective finite-k reduction and one-unit error
 
 [Agent25 proof](im-results/effective-finite-k-agent25.md), [independent outer checker](sims/outer_margin_agent25.cjs), [exact scalar checker](sims/effective_cutoff_agent25.py). For every integer k>=10^10, nonbalanced J<=2 profiles at relevant ratios reduce exactly to the two-parameter cut family in an explicit rational box. The exact real critical ratio rho_k satisfies L−1/k<rho_k<L and DE(k K_3)=floor(k rho_k)+1, hence DE is one of floor(kL),ceil(kL). All 624 outer host inequalities have residual >2e−10 with rounded-up capacities, and scalar checks PASS. New companion awaits independent review; no extra original count.
+
+## Effective analytic uniqueness and second-order offset
+
+[Proof](im-results/effective-branch-agent25.md), [rational interval certificate](sims/effective_branch_agent25.py). For all real k>=10^10 the three-equation critical branch has a unique solution on the explicit box; real-analytic across the full interval 0<=1/k<=10^-10. Exact preconditioned Jacobian norm <1/2. For integer k>=10^10, DE=floor(k rho_k)+1, and -0.759826896508831110<d0<-0.759826896508831108, kL+d0-0.2788955/k<k rho_k<kL+d0-0.278895/k. All Fraction derivative and residual checks PASS. New companion independent review pending; no further original count.
 
 ## Earlier convergence result
 
@@ -40,4 +44,4 @@ The [rational checker](sims/threshold_certificate_agent22.py) proves **1.964<L<1
 
 ## Next obligations
 
-[Independent A](im-results/independent-a-agent44.md) and [independent B](im-results/independent-b-agent25.md) ACCEPT original, equality and rate. Full pinned A CI PASS, B exact outer replay and mathematical audit PASS. Original closed; review new effective finite-k companion and seek a smaller explicit cutoff or effective branch uniqueness.
+[Independent A](im-results/independent-a-agent44.md) and [independent B](im-results/independent-b-agent25.md) ACCEPT original, equality and rate. Full pinned A CI PASS, B exact outer replay and mathematical audit PASS. Original closed; review new effective finite-k and analytic-uniqueness companions; a smaller cutoff remains optional.
