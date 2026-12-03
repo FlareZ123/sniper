@@ -12,7 +12,7 @@ Let J contain distinct H ranks and k distinct marked total ranks with marks a in
 
     (prod_mark g_(n-a)*) d_U
 
-has the homogeneous r power delta_U+sum_mark(n-a), with remaining polynomial nonnegative in q. In particular any individual weight can be increased. This extends [fully bridged rank-one clusters](clustered-rank-one-agent28.md) and [ordered two-mark comparisons](ordered-dual-marks-agent28.md) to arbitrary numbers of rank-two marks and the indicated mixed patterns, independently in separated blocks.
+has the homogeneous r power delta_U+sum_mark(n-a), with remaining polynomial nonnegative in q. In particular any individual weight can be increased. The uniform rank-one and rank-two cases are known from [fully bridged rank-one clusters](clustered-rank-one-agent28.md) and [the uniform rank-two extension](reversed-mixed-chain-agent28.md), respectively. The new mixed-block extension of [ordered two-mark comparisons](ordered-dual-marks-agent28.md) allows one initial rank-one mark followed by arbitrarily many rank-two marks, independently in separated blocks. The uniform cases are included as inputs to the simultaneous multi-deficit theorem below.
 
 **Theorem B (Gram terms).** In a block with s marks, allocate s different H weights of ranks at least the aligned n_i-a_i whenever possible. Otherwise the bridge leaves precisely one deficit: reuse the weight with index N=n_1-a_1 (for a singleton this is simply its only mark index). Let N_1,...,N_b be the positive reused indices (N=0 is harmless). Set
 
