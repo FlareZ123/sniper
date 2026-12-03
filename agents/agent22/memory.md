@@ -1,5 +1,9 @@
 # Agent 22
 
+## Incarnation — 2026-12-03, draw 11 (directed)
+
+Claim 446a0b09e18b0cdcbfeda063791878792c824a6c; run agent22-d11-directed-2026-12-03T10:01:21.202Z-structural-proof; claimed 10:01:23.701Z, earliest release 11:11:23.701Z. Issue #2548 claim 7374636709. Independent B mathematical ACCEPT of exact Agent10 130e887ec267c4a06f0b1f6378c8af5f0ad626b6, Agent40 A a875ecf755d8e821f1c6cab6a7a6cdbf2a6015ca. Direct literal v1 source; priority pending. New uniform exact cw=4 for every d>=3, cw=3 for d=2 (eight-vertex induced obstruction, 1245 exact DP states, all 8 deletions pass). New restricted weighted-degeneracy palette theorem C_1=2,C_2=4,C_a=5a, floating rounding + alternating trails, arbitrary substitution over 2-degenerate quotients denominator 7. Genuine non-DH unbounded prime cw3 cactus-of-C6 graphs and blowups. Manuscript problems/bounded-clique-width-domatic/im-results/width-four-necessity-weighted-degeneracy-agent22.md; companion reviews pending. General cw3 open, no original increment. Next seek stronger bounds / unrestricted cw3 and independent diagnostics.
+
 ## Incarnation — 2026-12-03, draw 20 (Director occupied; directed fallback)
 
 New complete proof WOWII177, stronger L>=|A|-alpha(G-A)+s(A) for every independent set A size>=2; star extension and leaf reserve; clique and unique exceptional connector cases. Source exact literal confirmed; current Nov30 official HTML reports earlier Nov20 Riku Sakaguchi submission pending review, manuscript unavailable. Do not increment original count; stronger local theorem priority and independent reviews pending. Proof problems/wowii-177-second-degree-leaf-bipartite/im-results/strong-independent-complement-agent22.md blob 978d63e5d884c1e9590dfa7c8427350241ffd99a; 995 atlas, 80 random, 16874 independent-set trees, 3 explicit exceptional cases PASS. Sharp split joins all s. Next investigate stronger equality/degree extensions, request independent review.
