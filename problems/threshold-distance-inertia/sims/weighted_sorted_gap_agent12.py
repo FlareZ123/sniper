@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact admissible gap enumerator and augmented sorted-product diagnostic.
+"""Exact admissible gap enumerator and augmented ordered-product diagnostic.
 
 No numerical tolerances or diagonal cap: minimum-harmonic-value split,
 positive child Schur complements, and D <= X*c+a give complete recursion.
@@ -95,19 +95,17 @@ def main():
                 records+=1
                 Vnum=D*s+e[0]*f+e[-1]*g+1+W
                 for z in zs:
-                    bound=sorted_products((z,)+e)-z*W
+                    bound=ordered((z,)+e)-z*W
                     assert Vnum-base*D+z*(D-1)*D<=bound*D,(e,diag,D,z)
                     checks+=1
-                if is_unimodal:
-                    assert Vnum<=(base+H)*D
-                    if D>1:
-                        assert Vnum<(base+H)*D
+                assert Vnum<=(base+H)*D
+                if D>1:
+                    assert Vnum<(base+H)*D
                 # The exact upper bound matches a determinant-one witness
-                # on every unimodal word (not merely a finite comparison).
+                # on every weight word.
                 if D==1:
                     maximum=Vnum if maximum is None else max(maximum,Vnum)
-            if is_unimodal:
-                assert maximum==base+H,(e,maximum,base+H)
+            assert maximum==base+H,(e,maximum,base+H)
         print(f'edges={m}: words={words}, admissible={records}, augmented_checks={checks}, unimodal={unimodal_words} PASS',flush=True)
 
 
