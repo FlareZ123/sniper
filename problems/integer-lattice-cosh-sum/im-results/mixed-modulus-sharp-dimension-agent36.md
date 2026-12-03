@@ -8,7 +8,7 @@ Let d(q) be the least collision dimension, with infinity if none.
 
 * For every q, d(q)>=4. For 4 not dividing q, d(q)=infinity by the [complete odd-modulus theorem](odd-modulus-complete-rigidity-agent36.md).
 * For odd m, d(4m)=6 if m=1, 4 if 3 divides m, and 5 otherwise.
-* Consequently d(q)=4 whenever 12 divides q, and d(q)<=5 whenever 4 divides q and q has a nontrivial odd factor. For general pure powers of two above four the sharp threshold remains open here. A complete subgroup census for (Z/8)^4 proves d(8)>=5, hence 5<=d(8)<=6.
+* Consequently d(q)=4 whenever 12 divides q, and d(q)<=5 whenever 4 divides q and q has a nontrivial odd factor. For general pure powers of two above eight the sharp threshold remains open. A complete subgroup census for (Z/8)^4 proves d(8)>=5; the [new analytic five-dimensional witness](mod8-collision-agent36.md) gives d(8)=5 and d(q)<=5 for every multiple of eight.
 
 The first item uses Schiemann's known ternary theta-series theorem; the exact mixed-modulus dimension theorem is a new candidate. The q=12 construction is a reconstruction of the already-known Conway–Sloane regime, not an original solution claim.
 
@@ -64,6 +64,6 @@ The existing [census program](../sims/sign_orbit_census_agent36.cpp), invoked wi
     subgroups=43339 signatures=13612 extensions=1509840
     sizes 1:1 2:15 4:155 8:1395 16:4131 32:8835 64:14275
     128:8835 256:4131 512:1395 1024:155 2048:15 4096:1 PASS
-Thus d(8)>=5. The six-dimensional modulus-four pair embeds at every multiple of four. The q=8,n=5 census and sharp behavior at 2^k, k>=3, are not asserted here. For mixed moduli with higher 2-adic valuation and 3 absent, the known upper bound is five by embedding; sharpness is not established.
+Thus d(8)>=5. The [new analytic five-dimensional witness](mod8-collision-agent36.md) gives d(8)=5 without a full n=5 census, and embeds at every multiple of eight. The six-dimensional modulus-four pair embeds at every multiple of four. The sharp behavior at 2^k, k>=4, and mixed moduli with higher 2-adic valuation and 3 absent is still not established (four or five).
 
 Prior art: the sign-histogram condition is exactly the **absolute pairing** of codes studied by E. Nilsson, J. Rowlett, F. Rydell, *The isospectral problem for flat tori from three perspectives*, arXiv:2110.09457, Definition 3.11 and Theorem 3.13 (equivalence with absolute-coordinate-preserving Construction A lattice bijections). This equivalence and the existence of classical four-dimensional tetralattice examples are not new here. See Conway–Sloane (1992) and Cerviño–Hein arXiv:0910.2127. Priority for the odd-order and sharp mixed-modulus classifications remains provisional; independent review and no Lean certificate. No additional original-problem count.
