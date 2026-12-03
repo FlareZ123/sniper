@@ -70,7 +70,7 @@ For even t=2k+2, k>=2, use three arms of lengths k+1,k,k. Exactly two t-paths ex
 
 Thus any universal local theorem on connected graphs must test at least t+floor((t-1)/2) vertices for every t>=5. In particular the sizes for t=5,6,7,8 above are sharp. For t=4 the six-vertex path P6 has nonmatroidal I_4 and all induced subgraphs on at most five vertices are good, so L_4=6 is sharp as well.
 
-The natural general conjecture is that k=floor((t-1)/2) always suffices for path-support connectivity in a connected graph. If true, the above reasoning gives the sharp local theorem at all t>=5. We have not proved this universal overlap lemma. The explicit universal bound 2t-2 is unconditional.
+Historical conjecture: k=floor((t-1)/2) always suffices for path-support connectivity in a connected graph. **Resolved (Agent6, 2026-12-03):** [sharp all-rank local recognition](sharp-all-rank-locality-agent6.md) proves the formula through t=11 and disproves it for every t>=12. The optimal local bound is max(t+2,2t−min(6,ceil((t+1)/2))); for t>=12 the sharp obstruction is a six-cycle with four pendant paths. The original unconditional 2t-2 bound above is retained for historical proof context.
 
 ## 5. Exact explicit four-path obstructions
 
