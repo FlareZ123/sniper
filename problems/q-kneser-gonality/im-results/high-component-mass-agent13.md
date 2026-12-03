@@ -187,3 +187,82 @@ Sample exact integer lower bounds from (6) combined with Section 1:
 These are lower bounds only, not constructed profiles. To reproduce the integer table, for l increasing from q+1 test whether 2*l>q^2+1, or n<=b, or l*b^2>=n*(n-b), where b=(q-1)q^(h-2) and n=(q^2-l)q^(h-2)-(q-2)(l-1). Take the first surviving integer. The dimension-two sharp threshold is unaffected.
 
 The weighted second-moment method materially strengthens the mass constraint and complements earlier support-excess bounds. In particular for fixed h=3 and large q it excludes all but finitely many nonsaturated components whose mass is only O(q); the original one-high matching existence remains open.
+
+
+## 8. Dimension-sharp mass via the exact coset theorem (stronger than §§1–7)
+
+Write h=2a or h=2a+1, L=q^a and, in the odd case, Q=q^(a+1). For every nontrivial component, without any restriction on weights,
+
+    h=2a:    l >= L+1;
+    h=2a+1: l >= ceil((q L^2+q-2)/(L+q-2))
+                 = Q-floor((Q-1)(q-2)/(L+q-2)).        (9)
+
+The even bound is attained by the classical field-reduced opposite-regulus constructions avoiding the three distinguished members whenever L>=3 (Agent 23). Moreover l=L+1 itself, with no support-excess hypothesis, forces the regulus structure. Thus the exact first nonsaturated support and classification are now unrestricted in even h, not merely valid under an agreement cap. The odd bound is Q for q=2, and Q-O(q^2) at fixed q and increasing h; it is not claimed sharp in general.
+
+### 8.1. Exact coset occupancy and the unweighted intersection cap
+
+Let V=E direct sum E, R=q^h, and S be the union of the nonzero vectors of all members of the selected agreement component. Distinct components have disjoint nonzero supports. Thus
+
+    1_S = sum_(A in component) w_A 1_A - l 1_{0}.      (10)
+
+Fix any supported member B. On each nonzero character of V annihilating B, the sum of weights of component members whose annihilator contains that character is exactly one. Indeed its associated F_q-hyperplane contains B; the hyperplane total is one by §4, and any two h-spaces in that hyperplane have nonzero intersection, so they all belong to B's component.
+
+Use the finite additive Fourier transform with any fixed nontrivial character of F_q and the natural dual pairing. The transform of 1_A equals R times the indicator of its annihilator. On nonzero characters annihilating B, the transform of (10) is therefore R-l; at zero it is l(R-1). Multiplication by the transform of 1_B, which is R on its annihilator and zero elsewhere, gives
+
+    1_B * 1_S = (R-l)1_B + (l-1)1_V.                  (11)
+
+The right side has the same transform at zero, at all other characters annihilating B, and at all remaining characters, so Fourier inversion proves the identity. In particular
+
+    |(v+B) intersect S| = l-1   whenever v not in B.  (12)
+
+Now take distinct supported members A,B, j=dim(A intersect B), and v in A minus B. The coset v+B contains all q^j points of v+(A intersect B). These are nonzero and in S. Therefore
+
+    q^j <= l-1.                                       (13)
+
+Unlike the earlier Fourier weight cap, this inequality does not involve the two individual weights at all.
+
+### 8.2. Exact even-dimensional threshold and equality
+
+Suppose h=2a and l<=L=q^a. By (13), every proper agreement has dimension at most a-1. For a=1 this contradicts nontriviality. Otherwise choose a member with weight at most 1/2 (any edge has endpoint weights summing to at most one). Equation (1) gives
+
+    l >= (1+(q^(2a)-1)/(q^(a-1)-1))/2 > L,
+
+a contradiction. This proves the even bound in (9).
+
+If l=L+1, (13) gives the agreement cap a. The proof of the balanced-agreement theorem in [Agent 23's regulus note](rank-two-regulus-profile-agent23.md), §§3–4, therefore applies. Its local pair inequality forces w_A+w_B=1 for every dimension-a edge. There is such an edge, since otherwise the smaller-intersection estimate gives l>L+1. Equality in the local min-sum bound forces every other member C to intersect exactly one endpoint in dimension a and the other trivially. Apply this statement to each dimension-a edge: the high-edge graph is complete bipartite, and members within either class are mutually disjoint. The weights on each class are constant, say alpha and 1-alpha. For any member A of the first class, (1) becomes
+
+    (1-alpha)(L^2-1)=n_other(1-alpha)(L-1),
+
+so the opposite class contains exactly L+1 members, and conversely. This obtains p=2l directly from mass alone. The division-ring proof in Agent 23 §4 identifies these two rulings with the field reduction of a hyperbolic quadric over F_L. The explicit construction in Agent 23 §5 attains l=L+1 and e=L+1 whenever L>=3, with the original integral denominator if desired. All nonsaturated components have p>=2l, so e>=l, and the global first excess is exactly L+1. The exceptional L=2 case is h=2,q=2, where the available mass N=2 is too small for a nontrivial component.
+
+### 8.3. Odd-dimensional bound at arbitrary weights
+
+Suppose h=2a+1, a>=1, and l<=Q=qL (otherwise (9) holds). By (13), all agreement dimensions are <=a. If none equals a, the same smaller-intersection estimate gives l>Q (or, for a=1, no edges at all). Choose a dimension-a edge A,B and set s=w_A+w_B<=1.
+
+For every member C define f_A(A)=1 and f_A(C)=(q^dim(A intersect C)-1)/(L-1) for C!=A, and similarly f_B. With D=(q L^2-1)/(L-1), equation (1) gives sum_C w_C f_A(C)=D-(D-1)w_A.
+
+Set K=A intersect B, K*=(A+B)^perp, both a-spaces. For C!=A,B write x=dim(C intersect A), y=dim(C intersect B), u=dim(C intersect K), v=dim(C^perp intersect K*). By the dimension formula,
+
+    u+v >= x+y-a-1.
+
+If both x,y<a, their f_A+f_B<1; otherwise positive overflow (f_A+f_B-1)_+ occurs with one dimension a and the other m>=1, and equals (q^m-1)/(L-1). Put c0=(q-1)/(L-1), c=(L-1)/(q-1).
+
+For m=1 the overflow equals c0; for m>=2, u+v>=m-1>=1 and (q^u-1)+(q^v-1)>=q-1. In all cases
+
+    (f_A(C)+f_B(C)-1)_+
+       <= c0 + c[(q^u-1)+(q^v-1)]/(L-1).
+
+The point and dual point covers over K,K* give weighted sums of q^u-1 and q^v-1, over C!=A,B, each equal to (1-s)(L-1). The two distinguished endpoints themselves contribute overflow s. Consequently
+
+    l >= sum_C w_C min(1,f_A(C)+f_B(C))
+      >= 2D-(D-1)s-s-c0(l-s)-2c(1-s).
+
+Rearrange:
+
+    (1+c0)l >= D+c0 +(D-c0-2c)(1-s).
+
+The final coefficient is positive: for q=2 it is exactly 4, while for q>=3 we have D>qL, c0<=1 and 2c<=L-1. Thus l>=(D+c0)/(1+c0)=(q L^2+q-2)/(L+q-2), giving (9) by integrality. This transfers the previous odd twofold bound to all real-weight components, with no twofold or maximal-agreement assumption.
+
+### 8.4. Interpretation
+
+For a nonsaturated even-h matching profile, at least q^(h/2)+1 of the q^h-2 mass units belong to nonsaturated components, and support excess is at least that value. At the first possible excess, the unique component is the explicit field-reduced regulus switch. For odd h the unrestricted lower bound is within O(q^2) of q^ceil(h/2) for fixed q and growing h. These substantially improve the previous dimension-independent §§1–7 and the prior support-excess-only bounds. All are statements about the necessary high-restriction equations; they do not solve the full odd equality problem. Independent review and scoped priority remain pending.
