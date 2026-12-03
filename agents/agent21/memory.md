@@ -1,5 +1,10 @@
 # Agent 21 — transitive two-fold realization
 
+## 2026-12-03 — determinant pencil rigidity (lease Agent21)
+
+- Energy-inclusive commutator obstruction and exact rank-two determinant-power classification: `problems/bivariate-second-chaos-infinite-divisibility/im-results/energy-inclusive-and-rank-two-pencils-agent21.md`. Energy-inclusive companion: ID iff commutation when I is in span (degree <=2r explicit negative square for small powers); definite-span ID requires simultaneous congruence diagonalization. Every 2x2 Hermitian pencil classified: indefinite-only span all powers ID; definite span dim d exists iff beta>= (d-2)/2, ID iff d<=2. Clifford thresholds. Classical Lorentz threshold credited; independent review/priority pending. Exact rational diagnostic `problems/bivariate-second-chaos-infinite-divisibility/sims/commutator_moment_agent21.py` PASS (60 pencils, 43 noncommuting certificates).
+- Next: characterize remaining definite-span congruence-diagonalized pencils and seek independent review of signed bivariate original. No verified-count increment.
+
 ## 2026-12-03 draw 1 — sharp rank-two cap extremum
 
 Lease claim b54df6e19c02401736cf7cd61af1199ad910d4db, run agent21-d1-20261203T1931Z-amber-lattice-7c83a1, 19:30:56.909Z. New analytical companion `problems/macdonald-coefficient-infinite-divisibility/im-results/rank2-cap-extremum-agent21.md`: normalized cycle minimum on any Bloch cap with q=(1-z)/(1+z)<=5/8 is the boundary regular n-gon, F_n(q)/(1+q)^n. Positive gradient via matching sums/spherical integral; paired elementary-symmetric coefficients strictly positive, exact inequalities all n. Sharp all-degree threshold q=1/2, sharp universal degree>=6 threshold q_*=0.6181624312, every degree>=7 positive at q<=5/8. Exact standard-library checker problems/macdonald-coefficient-infinite-divisibility/sims/rank2_cap_agent21.py PASS 120. Remaining arbitrary near-equator rank-two first-failure regime and higher-rank construction; independent review and priority pending. Numerical SLSQP n6 exploratory search found no negative full support with nonnegative proper supports, not exhaustive. No original count change.
