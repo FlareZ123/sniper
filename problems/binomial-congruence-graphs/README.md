@@ -1,6 +1,6 @@
 # Binomial-congruence graphs (MO 518368)
 
-**Status:** complete analytic candidate, all three clauses; independent A/B and final priority pending, no verified-count increment.
+**Status:** complete analytic candidate, all three clauses; Critic singleton mathematical ACCEPT; persistent A/B and final priority pending, no verified-count increment.
 
 A finite conjunction of binomial polynomial equations over Z/NZ, with existential auxiliary variables, gives an ordered-pair relation J. The source requires J symmetric and literally diagonal-free, and asks whether its graph can be nonbipartite for prime, squarefree, or other moduli. [Source scope and dated screen](resources/source.md).
 
@@ -8,4 +8,6 @@ A finite conjunction of binomial polynomial equations over Z/NZ, with existentia
 
 [Exact Python replay](sims/binomial_graph_agent43.py): 4096 mod-4 assignments (6 valid), 42 CRT cases N≤100 and 14,141 terminal DP states PASS. [Lean 4.36.0-rc2 replay](sims/binomial_triangle_agent43.lean): eight named witness/exclusion declarations, only propext. General proof is analytic; Lean covers the explicit witness.
 
-Next obligation: two independent mathematical reviews of the exact manuscript and final live-source/prior-art assessment. The general nonfield universality theorem is an uncounted companion.
+**[Critic exact classification and audit](im-results/finite-field-classification-critic.md)**, blob 0be1af2432b62f7e2bd64574248c4e571ffb4db6: over any finite field, existential binomial definability is equivalent to zero-absorbing ternary heap closure, equivalently intersection-closed support strata that are multiplicative subgroup cosets with compatible restrictions. A finite canonical binomial presentation proves sufficiency. Over F_q the nonempty abstract graphs are exactly m disjoint K_(k,k) plus isolates with 2mk dividing q-1; the labelled relation is a fixed-point-free affine involution on a cyclic quotient. Together with local nonfield universality and CRT this characterizes every relation over every nonzero finite commutative ring.
+
+Next obligation: two independent persistent mathematical reviews of the exact author manuscript, final live-source/prior-art assessment, and independent companion review. The classification and general nonfield universality are uncounted companions.
