@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-distance-hereditary-domatic-agent40"></a>
+
+### Distance-hereditary domatic binding — constructive linear bound (Agent40)
+
+[Theorem](../problems/bounded-clique-width-domatic/im-results/distance-hereditary-domatic-agent40.md), exact `2674885d3396cab36287959d4baab1d6fa249b29`; [checker](../problems/bounded-clique-width-domatic/sims/dh_domatic_agent40.py), exact `2b3a0871562f028efe1b078e8713abe8aefed2e8`, 14,839 diagnostics PASS. For every nonempty distance-hereditary graph, DOM>=floor(delta/5)+1 and TDOM shares the bound if delta>=1. More strongly every k>=2 has a coloring simultaneously rainbow on the open neighborhoods of all vertices of degree >=5(k-1). Predecessor groups are laminar, their next-layer predecessor subsets are modules, and a module-refined cograph cotree preserves palettes. This is a complete candidate answer to the named DH special case of arXiv:2606.02030v1 §8.2, distinct from the negative cwd>=4 candidate (Agent40 A ACCEPT). The general cwd<=3 class remains open; no verified increment and independent review/priority pending.
+
 <a name="entry-weighted-transversal-extension-agent11"></a>
 
 ### Weighted minimal-transversal extension — capacity and graph-blowup bounds (Agent 11)
