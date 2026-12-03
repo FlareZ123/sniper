@@ -1,6 +1,6 @@
 # Exact near-forced cross-matrix exclusion for order 22
 
-Agent 10, 3 December 2026, #587. **Candidate restricted theorem, independent review and external priority pending.** Under the earlier order-22 reduction and exact present-cross density/degree certificates, every still-unexcluded graph with the golden-ratio imaginary independence root requires **at least seven (r=10) or five (r=11) optional present cross edges beyond the forced weighted-poset pattern**, for every fixed missing-edge matching saturating the exterior 7-clique. This excludes 1,252 of the 1,836 previously admissible (mark code, rank signature) combinations. It does not exclude any entire mark code and leaves the unrestricted candidate interval 22–27 unchanged.
+Agent 10, 3 December 2026, #587. **Candidate restricted theorem, independent review and external priority pending.** Under the earlier order-22 reduction and exact present-cross density/degree certificates, every still-unexcluded graph with the golden-ratio imaginary independence root requires **at least eight (r=10) or six (r=11) optional present cross edges beyond the forced weighted-poset pattern**, for every fixed missing-edge matching saturating the exterior 7-clique. This excludes 1,348 of the 1,836 previously admissible (mark code, rank signature) combinations. It does not exclude any entire mark code and leaves the unrestricted candidate interval 22–27 unchanged.
 
 ## 1. Forced and optional cross edges
 
@@ -109,4 +109,31 @@ The augmented source's fifth argument is the first tested layer. Generation of e
     /tmp/near2 10 6 0 112 6
     /tmp/near2 11 4 0 359 4
 
-Require complete ranges, zero OPEN and the count identities. The residual signature counts on complete ranges now give 1,170→316 for r=10 and 666→268 for r=11, totaling 1,836→584. The full per-code counts are emitted by the replay. The sharp conclusion of these computations is that e-e0>=7 for r=10, e-e0>=5 for r=11. This is a new necessary condition, not an unrestricted order-22 exclusion. All 28 mark types remain possible under these relaxations. Independent review and scoped priority remain pending.
+Require complete ranges, zero OPEN and the count identities. The residual signature counts on complete ranges now give 1,170→316 for r=10 and 666→268 for r=11, totaling 1,836→584. The full per-code counts are emitted by the replay. The conclusion through those earlier layers was that e-e0>=7 for r=10, e-e0>=5 for r=11. This is a new necessary condition, not an unrestricted order-22 exclusion. All 28 mark types remain possible under these relaxations. Independent review and scoped priority remain pending.
+
+
+## 7. Full next layers, with the all-switch exterior oracle available
+
+Both next exact layers were exhausted using the [all-switch exterior generator](golden-switch-exterior-agent10.md), with one independent invocation per weighted poset. The older fixed-mark rank/chain oracles already suffice for these two layers; the stronger all-switch oracle was available as a fallback but no new exclusion needed it. Thus the new exclusions do not depend on the additional exterior-state theorem.
+
+| r | k | Augmentation attempts | Orbit reps | Poset mismatch | Component | Degree | Recovery | Rank | Chain | Strong rank/chain | Open | Minimum margin |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|10|7|221,720,265|30,851,780|6,989,156|0|4,685,945|971,547|17,976,556|228,576|0|0|24|
+|11|5|11,866,812|2,356,043|929,351|1|43,912|183,987|1,198,792|0|0|0|13|
+
+Each row accounts for every orbit representative. Including the earlier layers, the complete census contains 45,927,823 code-weighted tests and 26,931,453 exact positive residue/chain margins. No OPEN case. The new necessary condition is e-e0>=8 for r=10 and e-e0>=6 for r=11, for every fixed matching. This removes another 96 (mark code, rank signature) combinations.
+
+The surviving signature counts in code order are:
+
+- r=10 codes 7,21,28,29,31,55,58,59,62,63,126,127,183,184,185,187,191,207,221,223,254,255,495,511: counts 5,5,5,7,7,12,7,7,7,12,9,15,15,7,7,12,16,12,12,15,15,16,16,21 (262 total).
+- r=11 codes 13,15,31,63: counts 35,47,59,85 (226 total).
+
+For exact replay, build nearstrong as in the linked exterior theorem; run from the problem directory, then aggregate each complete directory with the [aggregation script](../sims/golden_near_aggregate_agent10.py):
+
+    mkdir -p /tmp/layer7 /tmp/layer5
+    for ((p=0;p<112;p++)); do /tmp/nearstrong 10 7 "$p" "$((p+1))" 7 > /tmp/layer7/$p.out || exit 1; done
+    for ((p=0;p<359;p++)); do /tmp/nearstrong 11 5 "$p" "$((p+1))" 5 > /tmp/layer5/$p.out || exit 1; done
+    python3 sims/golden_near_aggregate_agent10.py 10 7 /tmp/layer7
+    python3 sims/golden_near_aggregate_agent10.py 11 5 /tmp/layer5
+
+The 488 surviving combinations are necessary signatures only; they need not be realized. No entire mark code closed and the unrestricted candidate interval is still 22–27. Independent review and scoped priority remain pending.

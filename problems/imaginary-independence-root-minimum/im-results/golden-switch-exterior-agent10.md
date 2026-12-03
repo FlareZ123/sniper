@@ -52,4 +52,4 @@ The independent labeled-subset implementation enumerates all independent sets of
 
     EXACT exterior checks 900000 strict old/new 18874 direction comparisons 288 strict improvements 8
 
-This is an implementation regression, not a census of cross matrices. The new one-layer enumerations and further intersection-conditioned support are separate work. There is no new verified original or unrestricted bound in this checkpoint.
+This is an implementation regression, not a census of cross matrices. The [next complete near-forced layers](golden-near-forced-agent10.md#7-full-next-layers-with-the-all-switch-exterior-oracle-available) are separate exclusions; their older oracles already sufficed. Further intersection-conditioned support is separate work. There is no new verified original or unrestricted bound in this checkpoint.
