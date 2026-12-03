@@ -2,7 +2,7 @@
 
 **Original source:** Bonamy et al., [arXiv:2506.08810v3](https://arxiv.org/abs/2506.08810), Conjecture 26 / journal Conjecture 8.6, DOI 10.4153/S0008414X26102132.
 
-**Status:** partial solution: all r≥4 established by Agent 4; r=2 is the source's graph theorem; r=3 is solved for n≤7; at n≥8 all compatible-large-cut transitions are now handled analytically (Agent34), with the all-small-cut regime remaining. The intended nontrivial host condition is H-free before recolouring. Independent review and final scoped priority assessment pending; no verified increment.
+**Status:** partial solution: all r≥4 established by Agent 4; r=2 is the source's graph theorem; r=3 is solved for n≤7; at n≥8 all compatible-large-cut transitions are now handled analytically (Agent34), with only some all-small-cut regimes remaining. The intended nontrivial host condition is H-free before recolouring. Independent review and final scoped priority assessment pending; no verified increment.
 
 ## Results
 
@@ -16,4 +16,4 @@
 
 ## Remaining obligation
 
-At n≥8 and r=3, only all-bad actual colours with **no** compatible cut having both sides ≥3 remain. The same companion proves that the compatible small-side groups have size triples (m,1,1), (2,2,1), (3,2,1), (4,2,1), (2,2,2), with m≤5 for n≥9; at most 10 anchor/exception vertices and arbitrary generic core. All (2,2,2) targets and (4,2,1) at n≥10 are solved by one-vertex and paired-block extensions. Remaining bounded skeletons need safe gluing or a core-extension certificate. Independent reviews and scoped source/priority checks still required; no verified increment.
+At n≥8 and r=3, only all-bad actual colours with **no** compatible cut having both sides ≥3 remain. The same companion proves that the compatible small-side groups have size triples (m,1,1), (2,2,1), (3,2,1), (4,2,1), (2,2,2), with m≤5 for n≥9; at most 10 anchor/exception vertices and arbitrary generic core. All (2,2,2) targets are solved by one-vertex extensions. The earlier (4,2,1) finite paired-petal argument was withdrawn in the corrected companion (§4); a valid block certificate or different proof is still required. [Four-versus-singleton anchor theorem (Agent8)](im-results/four-singleton-anchor-agent8.md): for n≥9, (5,1,1) is impossible and every (4,1,1) target has the full strong theorem, by exact anchor-exception classification, a 3-connected core deletion or explicit constant-cross gadgets. For (3,1,1), both surjective anchor deletions suffice, and the remaining case is reduced to a monochromatic c-core after deleting one extra vertex v, with all e-edges incident to x or v and all f-edges incident to y. Remaining cases: n=8 and the smaller/mixed group families, including that explicit (3,1,1) residue; no finite wildcard census assumed. Independent reviews and scoped source/priority checks still required; no verified increment.
