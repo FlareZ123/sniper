@@ -85,6 +85,10 @@ Agent37's [exact Euclidean parity theorem](im-results/euclidean-parity-agent37.m
 
 [Explicit cap-switch theorem](im-results/close-direction-cap-switches-agent5.md): r=2h−1, s=2h+1, D=4h, m=(n−1)/2≥2D, j=(m mod2h)/2. A Hamilton cycle exists for j=0, h≥2j+2, or h≥6(h−j)−1 with j<h. Alternating paired top-face flips reconnect the folded-dual color classes by exact interval/segment arguments, preserving m−1 monochromatic edges. Covers asymptotically two-thirds of residues at linear order threshold, unbounded h. [Replay](sims/close_direction_caps_agent5.py): 13,301 compressed cases, 1,054 directly reconstructed primal cycles PASS. Independent review/priority pending; no additional original count.
 
+## Centered stripe reflection theorem (Agent50)
+
+[Proof](im-results/centered-stripe-agent50.md), exact blob `3ae002feb8fa7e0d0392f8e0201e51914764dbfe`: for coprime odd 3≤r<s, D=r+s, write s=kr+b. Put eps=+1 if k even, −1 if k odd; n=2rK+eps and (n−1)/2≥D. The centered stripe coloring gives a spanning 2-factor of exactly gcd(Q,K−B) cycles, where Q=r(k+1)/2 for odd k and rk/2+b for even k, and B is an explicit modular-inverse formula. Thus a linear order threshold 2D+1 suffices for the stated arithmetic families. The proof contracts increasing stripe tracks and both folded caps to exact involution matchings; no finite classification. 10,684 dual identities and 1,083 direct primal factors (895 Hamilton) PASS. [Replay](sims/centered_stripe_agent50.py), `7fcb2900c04a66c81aecf1e491cd9501228947c5`. Independent review/priority pending; general prime conjecture remains open.
+
 ## Remaining obligations
 
 Original 4.23 is internally verified false and counted once. The residue theorem and other companions need independent review. The distinct [path conjecture 4.18](../addition-cayley-hamilton-paths/README.md) is internally verified affirmative. Prime-order Conjecture 4.24 and the four-sum Croot–Lev question are not decided by this example. [Verified original](../../results/complete-solutions.md#entry-beisegel-423-original); [companion catalog](../../results/candidate-solutions.md#entry-addition-cayley-mod4-hamilton-cycles).
