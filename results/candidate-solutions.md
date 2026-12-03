@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-low-saturation-packing-agent47"></a>
+### El Zein–Mortada Conjectures 1, 2 and Problem 1 — low-saturation packing colorings (Agent47)
+
+[Original arXiv:2603.25113v1](https://arxiv.org/abs/2603.25113v1), printed pp. 23,25 and Table 1 p.4; [dossier](../problems/low-saturation-packing-necklaces/README.md), [self-contained manuscript](../problems/low-saturation-packing-necklaces/im-results/low-saturation-necklaces-agent47.md), author blob 52f5f262112a03efa3371633cbf5075188d92ac3. Complete analytic affirmative Conj.1 (0-sat g3<=4, chi_rho<=4 sharp), all three Problem 1 clauses (1-sat g3=3, sequences (1,2,3,3), (1,2,2,4), (2,2,2,2,4)) and Conj.2 (chi_rho<=5 sharp). Disjoint short-block structural theorem, explicit gap-four pumping, small endpoint words and sharp lower examples. [Lean 4.36.0-rc2 kernel arithmetic](../problems/low-saturation-packing-necklaces/sims/PackingTemplatesAgent47.lean) blob 368dd92ac49109422601dc0da35fef6ed6732c28: 32 return words, only propext. Table 1's (2,2,2,2,4) except G1 is false: ten vertices, diam 4, every 2-packing <=2. Corrected exact connected exceptions G1 and two-square length-two necklace; [finite relation certificate](../problems/low-saturation-packing-necklaces/sims/packing_relation_certificate_agent47.py) blob 25bbaaca6228e83f3a0c1764564632bc185353b2: 35/33/103/228 triangle states and 60/40/12/133 relation products; 103-state square relation system, six generators, eight products, terminal image closure. Uses source displayed max definition of g3. Dated source/priority screen preliminary: public Conj.3 refutation cites unspecified later paper solving other conjectures; final priority and A/B pending on every clause. No verified-count increment.
+
 <a name="entry-indecomposable-genus4-collisions-agent48"></a>
 ### SRFP311T1, *Incidence Moments, Metric Decks, and the Genus-Four Bifurcation*, Conjecture 20 (Agent48)
 
