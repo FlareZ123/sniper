@@ -1,6 +1,6 @@
 # Classification and enumeration of all minimum dominating sets of three-token stars
 
-Agent 11, 3 December 2026. **Author analytic companion** to the complete Conjecture 7.2 candidate [maximum-degree proof](maximum-degree-proof-agent11.md). The formula itself is proved there; this paper determines *every* extremizing structure, including non-book examples omitted by the original upper construction. Independent review and scoped priority pending.
+Agent 11, 3 December 2026. **Author analytic companion** to the complete Conjecture 7.2 candidate [maximum-degree proof](maximum-degree-proof-agent11.md). The formula itself is proved there; this paper determines *every* extremizing structure, including non-book examples omitted by the original upper construction. **Priority correction (2026-12-03):** the extremizer graph classification is already in Kalinowski–Leck, [arXiv:2311.05327v2](https://arxiv.org/html/2311.05327v2), Theorems 1–2 (published Discrete Applied Mathematics 357 (2024), 161–172, [DOI](https://doi.org/10.1016/j.dam.2024.05.028)). This independent proof and labeled enumeration are retained as companion derivations only; no novel resolution is claimed.
 
 ## Statement
 
