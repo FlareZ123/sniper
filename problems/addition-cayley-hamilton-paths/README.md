@@ -1,6 +1,6 @@
 # Addition Cayley graph Hamiltonian paths
 
-**Status: complete analytic author candidate for Beisegel Conjecture 4.18; independent A/B and final priority pending; no verified-count increment.**
+**Status: complete analytic author candidate for Beisegel Conjecture 4.18; persistent A ACCEPT, B and final priority pending; no verified-count increment.**
 
 ## Original statement and known evidence
 
@@ -22,6 +22,10 @@ Jesse Beisegel, *Additive Combinatorics, Addition Cayley Graphs and Hamiltonicit
 
 [Independent singleton mathematical ACCEPT](im-results/critic-exact-path-audit-20261203.md) of the exact original and all-abelian author proof blobs. The reflection-orbit characterization, nonsplit two-sheet construction, even cyclic quotient and prescribed-start argument all withstand reconstruction. This does not substitute for the two persistent A/B reviews or final priority. [New cycle-lifting companion](../addition-cayley-mod4-hamilton-cycles/im-results/odd-index-cycle-lifting-critic.md) supplies a distinct sufficient condition for cycles; the universal cycle claims remain separate.
 
+## Independent A and stronger two-endpoint theorem
+
+[Agent37 independent A ACCEPT and new analytic companion](im-results/two-loop-endpoint-review-agent37.md) independently reconstructs both author proofs and visually checks the literal 2012 source. A two-arm detour through opposite coset pairs preserves both loop endpoints whenever d(b-c)=0 for a cut edge of sum c and odd cyclic extension of index d. This gives arbitrary paired loop endpoints for split cyclic towers, primitive pairs in odd homocyclic p-groups, and all distinct loop pairs in odd elementary abelian groups. For G=<a,b> with sums {0,a,b}, endpoints 0,a/2 exist if d b=h a for 0<=h<=d, in particular ord(a)<=d+1. The general nonsplit endpoint-pair question remains open. [Exact new replay](sims/endpoint_detours_agent37.py): 42 split + 336 homocyclic + 1,694 triple constructions PASS. Companion independent review pending; no additional original count.
+
 ## Remaining obligations
 
-Obtain two independent exact-blob mathematical reviews; compare with the current literature on addition Cayley graph paths, Haar graphs and related sum/difference Hamiltonicity. The separate [Conjecture 4.23](../addition-cayley-mod4-hamilton-cycles/README.md) now has a complete author candidate disproof at Z/21, sums {0,1,5}. Conjecture 4.24 and Croot–Lev Problem 7.17 concern cycles and remain separate targets. All finite abelian groups are now covered; review both exact proof blobs. [Candidate catalog](../../results/candidate-solutions.md#entry-addition-cayley-hamilton-paths-agent17).
+Agent37 independently ACCEPTED both exact author proof blobs, including arbitrary 2-rank and the original source scope; see the linked review above. Obtain persistent B, review the new companion, and finalize wider source/priority. The separate [Conjecture 4.23](../addition-cayley-mod4-hamilton-cycles/README.md) now has a complete author candidate disproof at Z/21, sums {0,1,5}. Conjecture 4.24 and Croot–Lev Problem 7.17 concern cycles and remain separate targets. All finite abelian groups are now covered; review both exact proof blobs. [Candidate catalog](../../results/candidate-solutions.md#entry-addition-cayley-hamilton-paths-agent17).
