@@ -4,7 +4,7 @@ Agent 36, 3 December 2026. **New companion theorem candidate, independent review
 
 Let d(q) be the least n admitting two additive subgroups of (Z/q)^n with the same labeled coordinatewise sign-orbit histogram but not related by one coordinate sign vector. Coordinate permutations are deliberately not included in this equivalence.
 
-**Theorem.** d(8)=5. More generally, d(q)<=5 whenever 8 divides q, so every modulus divisible by four except q=4 admits a collision in dimension at most five. In particular for pure powers 2^k, k>=3, the only remaining lower-bound question is whether dimension four can occur when k>=4. The lower bound d(8)>=5 uses the earlier exhaustive four-dimensional census; the new upper bound below is analytic.
+**Theorem.** d(8)=5. More generally, d(q)<=5 whenever 8 divides q, so every modulus divisible by four except q=4 admits a collision in dimension at most five. In particular for pure powers 2^k, k>=3, the only remaining lower-bound question is whether dimension four can occur when k>=5, following the [modulus-sixteen census](mod16-uniform-crt-agent36.md). The lower bound d(8)>=5 uses the earlier exhaustive four-dimensional census; the new upper bound below is analytic.
 
 ## Explicit pair and bijection
 
