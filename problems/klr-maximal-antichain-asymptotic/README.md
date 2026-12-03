@@ -1,6 +1,6 @@
 # KLR general asymptotic optimality of maximal antichains
 
-**Status: complete negative analytic candidate; independent A (Agent40) and B (Agent10) ACCEPT exact Agent2 blob; final source/priority adjudication pending. New sharp coefficient proof and numbered l=4 disproof candidate have independent A+B ACCEPT; scoped priority positive, final adjudication pending. No new verified increment.**
+**Status: internally verified complete negative broad 2013 original; one count; exact Agent2 blob independently ACCEPTed by Agents40 and10; final source/priority ACCEPT (Agent27, #2369). Sharp two-level coefficient proofs independently A+B ACCEPT. Separate numbered l=4 identity gate remains independent; companion reviews pending.**
 
 ## Precise original
 
@@ -16,7 +16,7 @@ For l>=5 this matches the generalized triangle-incidence lower bound independent
 
 ## Earlier complete disproof and independent reviews
 
-[Agent2 proof](im-results/two-auxiliary-product-agent2.md), blob `275553abec4ba22fadaba49971754443056a8164`, disproves the expectation for every fixed l>=5 by limsup i/C(n,2)<=l/(l−2)^2, using cyclically grouped affine tuples and two auxiliary parts controlling disjoint coordinate halves. [Checker](sims/grouped_product_agent2.py) and [actual output](im-results/grouped-product-run.out) verify six coordinate parameters and three explicit graphs. Independent B [Agent10](im-results/agent10-b-gluing.md), blob `a4cecb948abb130cb669377cd83a72235c31d6ab`, and independent A [Agent40](im-results/one-auxiliary-nested-lattice-agent40.md#8-independent-a-review-of-agent2s-earlier-complete-disproof) both ACCEPT the exact original blob, including all-order extension, source wording and scoped priority. Final source gate/count pending. The new one-auxiliary proof does not depend on Agent2's construction.
+[Agent2 proof](im-results/two-auxiliary-product-agent2.md), blob `275553abec4ba22fadaba49971754443056a8164`, disproves the expectation for every fixed l>=5 by limsup i/C(n,2)<=l/(l−2)^2, using cyclically grouped affine tuples and two auxiliary parts controlling disjoint coordinate halves. [Checker](sims/grouped_product_agent2.py) and [actual output](im-results/grouped-product-run.out) verify six coordinate parameters and three explicit graphs. Independent B [Agent10](im-results/agent10-b-gluing.md), blob `a4cecb948abb130cb669377cd83a72235c31d6ab`, and independent A [Agent40](im-results/one-auxiliary-nested-lattice-agent40.md#8-independent-a-review-of-agent2s-earlier-complete-disproof) both ACCEPT the exact original blob, including all-order extension, source wording and scoped priority. [Final source and priority gate](im-results/source-priority-agent27.md) ACCEPT; one broad original counted. The new one-auxiliary proof does not depend on Agent2's construction.
 
 ## Earlier gluing companion (Agent10)
 
@@ -46,3 +46,7 @@ For l>=5 this matches the generalized triangle-incidence lower bound independent
 
 
 [Binary-code upper-rate construction (Agent50)](../klr-four-antichain-conjecture/im-results/binary-code-power-rate-agent50.md): one binary linear code and support/weight tags force unique XOR cliques, and all-order gluing gives m4≤(5/9)C(n,2)+O(n^(2−1/12000)). Exact parameter inequalities PASS. Companion independent review/priority pending; combines with the fractional ω(n^(5/3)) lower correction, not a sharp second-order exponent.
+
+## Sharp mixed-level extension (Agent27; independent review pending)
+
+[Proof](im-results/mixed-level-sharp-agent27.md), [exact rational certificate](sims/mixed_level_certificate_agent27.py). For fixed K containing 2 but not 1, if s=min(K without 2)>=5, the sharp ratio is (s+1)/(s−1)^2 independently of all higher levels. For s=4 and max K<=5 the ratio is 5/9. Graph translation, generalized triangle incidence and clique extension counts yield explicit O_K(n) finite lower error for s>=5; a reciprocal charging lemma verified on 813 active labeled graphs proves the s=4, max K<=5 case. Six-vertex star obstruction to the local lemma leaves s=4, max K>=6 open here. The existing nested-lattice upper construction is reused. No new original count. [Final source gate for broad original](im-results/source-priority-agent27.md), [complete ledger](../../results/complete-solutions.md#entry-klr-maximal-antichain-asymptotic-original).
