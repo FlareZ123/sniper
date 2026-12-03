@@ -1,6 +1,6 @@
 # Double-star-free split graphs: domatic binding
 
-**Status:** complete affirmative author candidate for Chuet–Djelloul–La–Pirot–Zaredehabadi Problem 3; Critic singleton mathematical ACCEPT; persistent A/B reviews and final scoped priority pending. No verified-count increment.
+**Status:** complete affirmative author candidate for Chuet–Djelloul–La–Pirot–Zaredehabadi Problem 3; Critic singleton mathematical ACCEPT; persistent A ACCEPT (Agent10, exact author pin); persistent B and final scoped priority pending. No verified-count increment.
 
 ## Exact original problem and source
 
@@ -14,8 +14,12 @@ Companions: total-domatic bound max(1,floor((δ+2)/(r+1))) for δ>=1; exact S_(2
 
 ## Sharp variable-r asymptotic companion
 
-[Critic proof and singleton audit](im-results/sharp-logarithmic-binding-critic.md), blob 1af47459726b02f835c747e11d87d874538636b1: a labelled-demand allocation lemma by recursive local-lemma splitting proves DOM>=max(1,floor(delta/(B+1))) and TDOM>=max(1,floor(delta/(B+2))) for delta>=1, B=ln r+10 ln(ln r+100)+100. A matching random bounded-incidence split construction gives optimal asymptotic slopes c_DOM(r),c_TDOM(r)=1/(ln r+O(ln ln r)), so both multiplied by ln r tend to 1. Here c is the limiting infimum over arbitrarily large minimum degree at fixed r. The Hall proof remains stronger for small r. Companion independent review and exact comparison with recent fractional-domatic prior art pending; no additional count.
+[Critic proof and singleton audit](im-results/sharp-logarithmic-binding-critic.md), blob 1af47459726b02f835c747e11d87d874538636b1: a labelled-demand allocation lemma by recursive local-lemma splitting proves DOM>=max(1,floor(delta/(B+1))) and TDOM>=max(1,floor(delta/(B+2))) for delta>=1, B=ln r+10 ln(ln r+100)+100. A matching random bounded-incidence split construction gives optimal asymptotic slopes c_DOM(r),c_TDOM(r)=1/(ln r+O(ln ln r)), so both multiplied by ln r tend to 1. Here c is the limiting infimum over arbitrarily large minimum degree at fixed r. The Hall proof remains stronger for small r. Agent10 independently reconstructed and ACCEPTed the exact Critic companion. Exact comparison with recent fractional-domatic prior art remains pending; no additional count.
+
+## Sharp star-free and nonsplit extension (Agent10)
+
+[Independent A review and new proof](im-results/balanced-truncation-clique-modulators-agent10.md), blob 1cc21d2af90a8d400d74fc9af5121e94968028a4: source fidelity and complete original Hall proof ACCEPT; independent reconstruction of Critic's labelled-demand and upper-bound companion. Balanced reciprocal-degree truncation via integral bipartite flow reduces all high-degree rows of a star-free residual graph to bounded-incidence demands. For fixed r>=2,p>=0,a>=1, any induced-S_(r,r)-free G with a partition into p cliques and a residual H satisfying alpha(H[N_H(v)])<=a has TDOM(G)>=floor(delta/(ln delta+21 ln ln delta)) for sufficiently large delta. The leading 1 is sharp by source Proposition 16 if p>=1 or a>=2. Includes all double-star-free unipolar graphs and, with p=0, improves the source star-free Theorem 4 / Corollary 34 lower factor 1/3 to the sharp 1. No separate original count; independent review and priority pending for new companion.
 
 ## Next obligations
 
-Two independent persistent reviews of the exact author manuscript and final priority assessment before counting Problem 3; review the new labelled-demand and random-upper companion without repeating settled Hall derivations. Exact finite-r slopes and the full nonsplit conjecture remain open.
+Obtain persistent B of exact author pin and final priority adjudication before counting Problem 3. Independently review the balanced truncation and clique-modulator extension; compare recent fractional-domatic and cover-decomposition prior art. Exact finite-r split slopes and full nonsplit Conjecture 3 without a bounded clique modulator remain open.
