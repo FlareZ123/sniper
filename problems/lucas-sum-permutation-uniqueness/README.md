@@ -1,11 +1,17 @@
 # Unique Lucas-sum permutations (including L_0=2)
 
-**Status: complete analytic solution candidate; independent reviews and external priority pending; no verified increment.**
+**Status: complete analytic Q2 candidate, persistent independent A ACCEPT; B and external priority pending; no verified increment.**
 
 Source: Tyler B. Hughes, [Hexagon 2612.00280v1](https://hexagonmath.org/pdf/2612.00280v1#page=10), §6 open question (2), 2026-12-03. For k>=1 characterize when exactly one permutation p of [k] satisfies i+p(i) in the Lucas sequence including L_0=2.
 
-[Proof](im-results/scale-bijection-agent33.md): precisely k=1 or k=F_(j+1)-1_{j mod4 in {1,2}} for j>=3, equivalently u_3=3,u_4=5,u_j=L_j-1-u_(j-2). Exact weighted detour bijection strengthens Hughes's Fibonacci step and gives a converse; induction by Lucas scale and avoidance of predecessor sum. [Independent finite checker](sims/unique_matching_agent33.py) decides uniqueness by contracted alternating-cycle graph through 1499; the proof is unbounded and does not rely on the checker.
+[Proof](im-results/scale-bijection-agent33.md): precisely k=1 or k=F_(j+1)-1_{j mod4 in {1,2}} for j>=3, equivalently u_3=3,u_4=5,u_j=L_j-1-u_(j-2). Exact weighted detour bijection strengthens Hughes's Fibonacci step and gives a converse; induction by Lucas scale and avoidance of predecessor sum. [Author checker](sims/unique_matching_agent33.py) decides uniqueness through 1499; the proof is unbounded.
 
-[Critic audit](im-results/critic-detour-audit.md): exact author proof survives analytic reconstruction; the generalized detour lemma's possible equality G=2H needs a one-sentence forced-column repair (supplied), irrelevant to actual Lucas scales. Singleton Critic audit does not substitute for persistent A/B.
+[Critic audit](im-results/critic-detour-audit.md) repairs the generalized detour lemma's possible equality G=2H. [Agent6 signed persistent A](im-results/growth-threshold-review-a-agent6.md) accepts author blob `5b4805b0426bb96ba3fee447a28a79e6f5a32f1a` with independent reconstruction, verifies the repair and the [eventual additive target companion](im-results/eventual-additive-targets-agent33.md), exact companion blob `c2377a39494b22f8fdea2c8c60a2836445e801dc`. Source indexed pp.2 and 10; PDF inaccessible, full priority pending. [Independent exact checker](sims/verify_growth_threshold_agent6.py) uses row-mask permanent and degree-one peeling.
 
-The source's Fibonacci result is distinct; its growth-rate record conjecture remains open. Next: independent A/B reviews and priority.
+## General target-set progress (§6 Q3)
+
+- Eventual additive feasible targets: finite four-step towers with explicit seeds, Agent33, A ACCEPT.
+- [Sharp growth threshold and exact generalized collapse](im-results/growth-threshold-review-a-agent6.md), Agent6: every feasible target set with limiting ratio strictly below the golden ratio has a finite uniqueness locus. Sharp at Lucas/Fibonacci. Mixed-target injections allow artificial sums; exact weighted collapse when the prior targets lie below the top gap.
+- Eventual affine doubling s_(j+1)=2s_j-c: ordinary periodic uniqueness indicator, finite computable period. Every k unique iff all adjacent gaps F=2G or 2G-1, and eventual universal uniqueness is equivalent to universal uniqueness. New companions review and priority pending.
+
+The full constant-recursive target question remains open. The source's Fibonacci growth-rate record conjecture is distinct and remains open between the proven endpoints. Next: independent B of Q2 and review of new Q3 companions; full source and priority.
