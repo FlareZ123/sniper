@@ -48,3 +48,15 @@ The [optional generation script](../sims/right_regular_band_q4_generate_agent1.p
 
 This is a complete proof of the q<=4 subclass, not a bounded-order census. It advances the arbitrary-fiber result from q<=3 to q<=4 and leaves q>=5 open. The disjunctive system can also be used for other fixed support families, with more constraints if necessary (for example essential-signature injection, actual rank products, joint projection injectivity). It provides a tractable pathway to larger support ranks. No new verified-original count: the original unrestricted problem remains open and independent review and external priority are pending.
 
+
+## 4. A rank-five obstruction to pairwise relaxation, and a stronger necessary inequality
+
+The four-label linear system does not extend unchanged to five labels. Take the full Boolean family on five labels, give each singleton weight 16 and each other support weight 1. Then n=107, every coordinate weight is 31, and the union of any two singleton upsets has weight 54. For any incomparable supports C,D choose distinct i in C and j in D; their upset union is contained in the union of those two singleton upsets. Thus every pair disjunction is satisfied on its light branch (2*54-107=1). This is an exact feasible point of the relaxation, NOT a band counterexample.
+
+A stronger necessary condition follows from joint projections. For a fixed support C and any nonempty list of supports D_1,...,D_k, let U be the weight of the union of the principal upsets of C,D_1,...,D_k. If U >= floor((n-1)/2)+2, the map from the C-fiber sending x to (x e_{D_1},...,x e_{D_k}) must be injective in a counterexample. Otherwise two distinct elements agree on every right support in that union (agreement is upward closed, and all same-C elements agree on the C-upset). They retain at least floor((n-1)/2) matches after both endpoints are omitted. Hence
+
+    w_C <= product_j r(C,D_j) <= product_j w_(C join D_j).
+
+For the rank-five feasible point, choose C and two D_j to be distinct singletons. Their upset union weighs 73, exceeding the heavy threshold 55, while both join fibers have weight one. The inequality would force 16<=1. Thus the putative weights cannot occur in a counterexample, although all pairwise disjunctions accept them.
+
+A further symmetric-weight consequence: on the full Boolean-five support suppose all singleton fibers have size a and all pair fibers size b, with arbitrary positive weights on higher supports. If every triple of singleton upsets is heavy, write r_ij=r({i},{j}). Joint injectivity yields r_ij*r_ik>=a for all distinct i,j,k. Multiplying over all six pairs of j,k for each i gives product_(j!=i) r_ij>=a^2. Multiplying over i and using the ten rank-product inequalities r_ij*r_ji<=b gives a^10<=b^10, so a<=b. The pairwise light construction above fails this necessary condition. In the fully level-symmetric case every triple of singleton upsets is indeed heavy: with level weights (1,a,b,c,d,e), twice its union weight minus n equals -1+a+8b+10c+5d+e>=24. This supplies a simple analytic constraint for the next rank-five investigation; no general rank-five theorem is claimed.
