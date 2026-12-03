@@ -65,3 +65,6 @@ Run [atomic-consistency-agent29.py](../sims/atomic-consistency-agent29.py) besid
 The script independently checks the tree-cut certificate, atomic minimality, matching conditions and biconnectivity of the explicit family for m=1,2,4,8,16,32, with 17 to 141 vertices. The analytic construction proves the infinite result.
 
 Status: two new partial results, no original-question count increment. General ordinary scramble FPT and the sufficiency of propagation remain unresolved. The refined residual packing/constraint problem replaces the false unrefined packing bound.
+
+
+**Subsequent result (2026-12-03).** The completeness hope mentioned above is false: [sharp propagation barriers](propagation-barrier-agent29.md) gives a linear-depth anchored simple-cycle obstruction, an exact infinite family of NO star-bag rings with nonrejecting unrooted fixed points, and an 18-vertex anchored admissible-Q counterexample surviving even unbounded pair consistency. The soundness and adaptive FPT statements are unaffected. See the new proof and exact 3,060-deletion certificate before attempting to strengthen the bounded-depth hypothesis.
