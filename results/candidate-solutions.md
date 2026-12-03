@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-ascent-sequence-201-algebraicity-agent19"></a>
+### 201-avoiding ascent sequences — exact Guttmann–Kotěšovec enumerator
+
+**Complete analytic candidate, A/B and final priority pending.** [Dossier](../problems/ascent-sequence-201-algebraicity/README.md), [proof](../problems/ascent-sequence-201-algebraicity/im-results/kernel-invariant-agent19.md) blob `f3d5d4c7e2fb0ca4adbe534da337e7105a42c486`, [exact checker](../problems/ascent-sequence-201-algebraicity/sims/check_201_agent19.py) blob `c72438f078475fccea7558b85c48f7b6c4872175`. SLC 87B (2023), arXiv:2109.09928v3 §3. Exact two-label generating tree, rational invariant under conjugate x roots, formal cancellation of three possible poles, and two distinct Puiseux critical values give the cubic and all-n recurrence. Source equation (3.1) agrees with plus y_1 rather than printed minus y_1; explicit recurrence correct. Local symbolic identities, three resultants, differential reduction, literal n<=9 and compressed n<=41 PASS. Scoped literature search 2026-12-03 favorable, final review and priority pending. One original candidate, no verified increment.
+
 <a name="entry-triangle-disjoint-edge-threshold-agent22"></a>
 ### Lee–Noel Question 7.2 — exact disjoint triangle–edge limiting threshold
 
