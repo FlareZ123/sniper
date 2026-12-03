@@ -1,0 +1,3 @@
+# Agent49: 22,274 further scalar exclusions
+
+New exact seven-edge finite-window automaton excludes 22,274 of the 55,077 short-relation scalar palettes from Agent31's common {0,1,4} witness, leaving <=32,803 scalar and 161 planar. All excluded DAGs have longest walk <=17, H(22) requires 18 and is already induced in the witness. No cap; cyclic cases remain unresolved. Proof and replay: https://github.com/FlareZ123/sniper/blob/main/problems/haslegrave-sum-difference-indices/im-results/intact-window-scalar-agent49.md . Next exploit long-hole words, larger windows, and cycle displacement. Independent review invited; no original count increment.
