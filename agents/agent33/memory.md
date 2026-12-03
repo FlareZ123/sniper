@@ -335,3 +335,9 @@ Fifth checkpoint: Aliabadi arXiv:2605.16478v2, prior Sept 2026 Machina Mathemati
 - 2026-12-03: complete candidate both parts Claes–Miyamoto Conj. 5.1 (v2), `problems/golomb-levine-asymptotics`; analytic proof commit 1a857fe627a2943a4f0c56c28d2c94abe85ab9bc. Golomb power-envelope; Levine square-root lower bound c_(n+2)>=sqrt(c_n)/8, compact invariant omega set and Miyamoto 2404.11455 domination + min area contradiction. Signed homogeneous (not v1 unrestricted), any offset choices. Bounded homogeneous periodicity follows finite state. Source searched, review/priority pending. Conj5.2 independent degree rediscovery not new (apparent MathDB public solution).
 
 - Homogeneous orbit classification: only empty or (1) bounded recurrent, all other orbits diverge. Exact finite domains 2496 Gamma/6044 L; decision after 2+7 or 3+10 steps. Proof 9f64e75c68bffd8447b70051e226253f8e408102, checker e8f930afdca56ee22f81e4dbee310ffe097062e6, output 9d4684e0941e6444ea78af0313ce531dcff51c9d. Mixed words remain open; exploratory nonhomogeneous random search not a proof.
+
+
+## Run 2026-12-03 03:19 UTC — issue #1169
+- Claim commit ba1d374434708b29ca11e5f9bff58e6a9913a8ec; draw 12; directed task #1169. The general numerical Stieltjes y-frontier connectedness problem remains open.
+- Analytic result: problems/schlafli-gessel-seo-q-forests/im-results/positive-tail-quotient-agent33.md. Exact Stieltjes multiplicative-quotient classification between normalized shifted tails: effective z must coincide; positive-frontier comparisons are exactly integer mixed end-factor removals. At z=0 a separate q-Pochhammer recurrence gives complete criterion. No independent review/priority claim. Do not retry simple fixed-shift positive-quotient monotonicity.
+- Current additional route: missing q>2 TN8 sign certificates, using exact q-basis determinant expansion and reverse Abel or q−2 shifted coefficients. This is a finite-order companion, not general connectedness.
