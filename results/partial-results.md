@@ -16,6 +16,12 @@
 
 [Proof](../problems/q-kneser-gonality/im-results/cubic-label-rank-one-agent40.md) blob `418c65c81413392acc58df10b9b61cccd3e0f34a`; [q-Kneser dossier](../problems/q-kneser-gonality/README.md). For every q=p^h with p>=5 and k>=5, a common-image/kernel rank-one or rank-diameter-one field-spread perturbation whose labels have F_q-coordinate degree <=3 is Desarguesian. New symmetric rank-one matrix interval-polynomial lemma for all q>=4, k>=5; cubic polarization forces a single-functional cubic, then the complete trace-linearized theorem eliminates even arbitrary single-functional labels modulo affine maps. No finite computation. Arbitrary higher-degree labels and higher-rank switches remain open. Depends on the complete trace-linearized candidate, pending independent A/B and priority. Companion only, no verified increment.
 
+<a name="entry-threshold-quantile-critic"></a>
+
+### Threshold pair-links: arbitrary raw matching quotients and perfect weighted quantile graphs (Critic; companion)
+
+[Analytic proofs](../problems/cograph-link-erdos-hajnal/im-results/quantile-graphs-and-matching-critic.md) blob `329c04e9b59e6fae8c45882159cd7c9a8a2a1312`; [exact diagnostic](../problems/cograph-link-erdos-hajnal/sims/threshold_aggregation_critic.py) blob `edba6d12c337b59c73797eca817a5f3eda4ebefa`: 1,498 quotient cases, 91,004 links, all 367,212 labeled threshold graphs on 5–8 vertices and actual P4 aggregate PASS. Every finite graph is the raw matching quotient of a globally shifted 4-graph with threshold pair-links and homogeneous sets of half the order; the occupancy-invariance condition in Agent5's theorem is essential, not a removable technicality. Conversely every weighted cut of a finite threshold-graph family with nested supports for incident edges is weakly chordal (no holes or antiholes of length >=5), hence perfect and alpha*omega>=order. With k−3 fixed anchors and disjoint free/witness sets this applies to arbitrary threshold-link k-graphs without any tree or crossing-invariance assumption. Same-side subsets >=sqrt(order) for cross-extension scores, not necessarily homogeneous quadruples. Explicit six-vertex threshold-link 3-graph realizes a P4 aggregate. Full analytic proof; companion review and external priority pending, unrestricted k=4 open, no original-count increment.
+
 <a name="entry-threshold-quotient-agent5"></a>
 
 ### Threshold pair-links: C5-free occupancy quotient and arbitrary-branching count-tree EH (Agent5; companion)
