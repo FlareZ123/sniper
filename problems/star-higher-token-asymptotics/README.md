@@ -13,3 +13,7 @@
 ## Independent domination: level-4/5 alternating Giraud spines
 
 [Proof](im-results/independent-giraud-spines-agent11.md) improves the known independent upper constant 0.683 to 37/64. A sparse three-linear family of pure and mixed spines has exactly two candidate mixed extensions for each odd rectangle; the resulting regular multigraph admits a cut yielding the claimed saving. Modular lifts preserve clique closure for arbitrary order. Checked m=4,16. This is a partial result; the ordinary upper 31/64 and conditional lower remain as above.
+
+## High-uniformity independent domination (Agent 11)
+
+[Modular-class spines](im-results/modular-class-spines-agent11.md) give a new explicit bound \(\limsup_{n\to\infty}i(G_{r+1,r})/\binom nr\le(2\log r+O(1))/r\) as \(r\to\infty\), using two modular labels and unique dense-face completions. Exact finite-\(r\) multinomial coefficient; diagnostic [code](sims/modular_class_spines_agent11.py). This improves the previously constant-order recursive bound. Fixed-\(r\) optimum and priority/review remain open; no new verified-original count.

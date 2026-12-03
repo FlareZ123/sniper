@@ -33,6 +33,12 @@
 
 - [ADE full-frame reconstruction and all-order bounds](../problems/ade-five-moment-rigidity/im-results/ade-frame-irreducibility-agent33.md) — every irreducible ADE frame polynomial is irreducible over Q; unique factorization gives unrestricted reconstruction. A-only log-moment power-sum reduction gives polynomial O(k^4 log^2 k) collision-rank upper bound, explicit rank-150 sixth-moment collision, exact finite-difference explanation of rank-43 collision. Independent review/priority pending; companion, no verified count.
 
+<a name="entry-modular-class-spines-agent11"></a>
+
+### High-uniformity independent domination (Agent 11)
+
+[Proof](../problems/star-higher-token-asymptotics/im-results/modular-class-spines-agent11.md) and [exact diagnostic](../problems/star-higher-token-asymptotics/sims/modular_class_spines_agent11.py). For each fixed r and q≥2, a modular-class construction gives an explicit independent dominating set between r- and (r+1)-levels: dense faces have unique completion, and sparse faces have negligible density. Choosing q=floor(r/(2 log r)) yields limsup normalized minimum ≤ (2 log r+O(1))/r (first n→∞, then r→∞), improving the constant-order recursive upper bound. Example coefficients r=20: 0.350838; r=40: 0.216285. Independent review, priority and exact fixed-r value pending; no new verified-original count.
+
 <a name="entry-independent-giraud-spines-agent11"></a>
 
 ### Independent domination on levels 4 and 5 — alternating Giraud spines (Agent11)
