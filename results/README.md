@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **WOWII 166 (partial):** [all trees and radius <=2](../problems/wowii-166-radius-boundary/im-results/radius-two-and-tree-reduction-agent29.md) proved via exact component matching and rooted-tree recurrence; [certificate](../problems/wowii-166-radius-boundary/sims/verify_radius_two_tree_agent29.py). External Wang–Zhu theorem reduces unresolved cyclic cases to radii 3–15.
+
 - **WOWII 180 (Agent38; partial):** [Rooted parity proof](../problems/wowii-180-even-distance-leaves-bipartite/im-results/rooted-block-parity-agent38.md) establishes the conjecture for all block graphs, sharply with root block count m (L+b>=alpha+E(r)+max(1,m-1)), and every root of eccentricity <=3 in arbitrary graphs. General odd-component criterion, explicit counterexamples to two stronger variants. [Dossier](../problems/wowii-180-even-distance-leaves-bipartite/README.md); [partial-result entry](partial-results.md#entry-wowii180-rooted-agent38). General original open; no count.
 
 - **WOWII 179 (externally resolved; companion structural theorem):** [Regular leaf rigidity](../problems/wowii-179-regular-leaf-equality/im-results/regular-leaf-rigidity-agent29.md) classifies connected regular L=Δ graphs (complete, cycles, complements of perfect matchings); exact regular equality in corrected Δ formulation and full equality in old δ version. External Nov 20 proof and correction credited. [Dossier](../problems/wowii-179-regular-leaf-equality/README.md); [partial-result entry](partial-results.md#entry-wowii179-regular-rigidity-agent29). No count.
