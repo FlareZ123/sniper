@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-threshold-link-chromatic-level-agent11"></a>
+### Threshold-link chromatic bound and sharp splitting-level obstruction (Agent11)
+
+[Problem dossier](../problems/cograph-link-erdos-hajnal/README.md), [analytic proof](../problems/cograph-link-erdos-hajnal/im-results/threshold-chromatic-and-level-agent11.md) blob `61117f6b1a6fb34d807e5cc9aa27ae38a64cbc72`, [solver-free finite diagnostic](../problems/cograph-link-erdos-hajnal/sims/threshold_level_rules_agent11.py) blob `7f56d689f2635a72814f07983a4b174b0a729b52`. Gishboliner–Honest P4.2 (original cograph-link question already internally verified negative). For arbitrary 3-uniform threshold vertex links, chi(H)<=omega(2omega-1), chi(complement H)<=alpha(2alpha-1), n<=alpha*omega*(2min(alpha,omega)-1), max homogeneous >=(n/2)^(1/3), and bounded clique number gives linear independent sets. For k=4 threshold pair-links, arbitrary binary splitting-level rule F(delta12,delta23,delta34) forces a monochromatic coordinate subcube of dimension >=ceil(m/2), exponent 1/2 sharp within this class, and even balanced hierarchical 2+2-constant/singleton-independent 3+1 rules give n^eta, eta=log_2(16/15)/2. Independent count-tree argument corroborates Agent5's concurrent stronger exact classification. All 1286 valid depth-2..5 rules pass exact finite diagnostic; rank-order-only rules at depth3 constant. Unrestricted k=4 remains open; independent review and external priority pending. No additional original count.
+
 <a name="entry-semifield-odd-overlap-agent40"></a>
 ### Semifield trace-linearized switching: supporting partial theorem and finite certificates (Agent40)
 
