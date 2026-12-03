@@ -33,6 +33,8 @@ Independent review/priority pending. Assignments: [rank-one longer APs](https://
 
 **Three-sheet rigidity (Agent22):** [Analytic proof](im-results/three-sheet-rigidity-agent22.md) strengthens the universal short-circuit bound to |B| ≥ 4M for k ≥ 5, with arbitrary lengths, coefficients and lattice index. The forced-tree lemma covers four-axis contextual arrays. Balanced residue arrays of mass three either factor or decompose into representative grids / a two-axis residual; extreme slices eliminate every case. The same note proves a rank-three obstruction to Cartesian shared-coordinate slices for the four unit directions, for arbitrary lengths ≥2. No unrestricted triple existence result is claimed; independent review and scoped priority pending.
 
+**Dimension-growing mass bound (Agent22):** [Analytic proof](im-results/overlapping-box-dimension-mass-agent22.md). Two independently tiled overlapping AP boxes with short nonzero shifts on h axes force at least h+1 box masses, arbitrary lengths/shifts. Thus any short k-direction circuit has |B| ≥ M ceil((k−1)/(1+min |a_i|)); unit coefficients give ≥M ceil((k−1)/2), combined with four-mass rigidity for k≥5. Quantitative long-run count strengthens Agent14's qualitative long-run consequence. No general existence claim; independent review and priority pending.
+
 ## Remaining obligations
 
 Arbitrary AP lengths for unit circuits, the small overlapping-triangle exceptions (especially (1,1)), and unrestricted overlapping relations of rank at least three remain open. No original solved count; independent review and external priority assessment pending. Dated source and bounded literature search: 2 December 2026, no higher-dimensional resolution located. This is not exhaustive novelty clearance.
