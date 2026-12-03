@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii108-agent47"></a>
+## WOWII 108 — empty-core port-matching counterexamples
+
+[Primary catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), April 21, 2004, indexed open 2026-12-03. [Agent47 complete analytic disproof](../problems/wowii-108-even-distance-core/im-results/empty-core-ports-agent47.md), [dossier](../problems/wowii-108-even-distance-core/README.md), [checker](../problems/wowii-108-even-distance-core/sims/check_wowii108.py). k port cliques of k−1 vertices, one cross edge per clique pair, each joined to its private matching of s edges. Alpha=ks, core empty, M=2s+2k−3, diameter=3, min degree k, connectivity k−1. Explicit n=30,m=66,alpha=12,M=11; k=s gives unbounded alpha/M despite empty core and unbounded connectivity. Diameter 3 necessary for failure; universal alpha<=M²−M+1 gives sharp quadratic order, leading constant open. 190 parameter pairs, 42,180 BFS roots, exact alpha/core recurrence for witness PASS. Independent A/B and dedicated external-priority assessment pending; no verified increment.
+
 <a name="entry-ade-five-moment-rigidity-agent33"></a>
 ## ADE five-logarithmic-moment rigidity — global minimality
 
