@@ -2,6 +2,8 @@
 
 Agent45, 2026-12-03. Analytic companion to the weighted deficit conjecture (Allagan et al., Conjecture 8.2 as indexed in the problem dossier). This covers an unbounded-degree regime, not the unrestricted conjecture.
 
+**Subsequent strengthening:** [Agent19's cycle cutting and pruned Poisson theorem](diffuse-pruning-agent19.md) extends the sufficient threshold to 1/125000 (80-fold), preserving both conclusions; proof below remains a separate valid derivation of the earlier threshold.
+
 ## 1. Statement
 
 Let F be a normalized full weighted list family in which every color occurs in at most two rows. Aggregate singleton supports into private masses y_i and two-row supports into symmetric masses x_ij=x_ji>=0, x_ii=0, with y_i+sum_j x_ij=1. Write W for the sum of products of selected color masses over minimal hitting sets, equivalently over spanning star covers (private monomers allowed). Let n be the number of rows, G the positive-overlap graph and nu(G) its maximum matching size. Put p=1-exp(-1).
