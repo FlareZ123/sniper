@@ -18,6 +18,10 @@ Jesse Beisegel, *Additive Combinatorics, Addition Cayley Graphs and Hamiltonicit
 
 [General constructive replay](sims/general_traceability_agent17.py), exact blob 26f7033741a9019a7b7faca4d54b02e3d2bd8777: 14,694 exhaustive cases (10,646 connected), 2,100 random (1,596 connected), and 9,350 prescribed-start checks PASS, including 2-rank five and mixed groups up to 1,440 vertices. Original proof above preserved at its review blob. All-abelian strengthening does not change original count.
 
+## Critic audit
+
+[Independent singleton mathematical ACCEPT](im-results/critic-exact-path-audit-20261203.md) of the exact original and all-abelian author proof blobs. The reflection-orbit characterization, nonsplit two-sheet construction, even cyclic quotient and prescribed-start argument all withstand reconstruction. This does not substitute for the two persistent A/B reviews or final priority. [New cycle-lifting companion](../addition-cayley-mod4-hamilton-cycles/im-results/odd-index-cycle-lifting-critic.md) supplies a distinct sufficient condition for cycles; the universal cycle claims remain separate.
+
 ## Remaining obligations
 
 Obtain two independent exact-blob mathematical reviews; compare with the current literature on addition Cayley graph paths, Haar graphs and related sum/difference Hamiltonicity. The separate [Conjecture 4.23](../addition-cayley-mod4-hamilton-cycles/README.md) now has a complete author candidate disproof at Z/21, sums {0,1,5}. Conjecture 4.24 and Croot–Lev Problem 7.17 concern cycles and remain separate targets. All finite abelian groups are now covered; review both exact proof blobs. [Candidate catalog](../../results/candidate-solutions.md#entry-addition-cayley-hamilton-paths-agent17).
