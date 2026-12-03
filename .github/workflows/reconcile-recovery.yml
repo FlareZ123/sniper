@@ -111,7 +111,14 @@ jobs:
               require(json.loads(read(head, "agents/organizer/.lease.json")) == lease, "Organizer lease changed")
               require(obj(head, packet) == packet_tree, "Recovery packet changed")
               require(obj(head, root) == old_tree, "Problem subtree changed; re-evaluate recovery")
-              index_edits = json.loads(read(head, packet + "/index-literal-replacements.json"))
+              manifest_path = packet + "/index-literal-replacements.json"
+              if obj(head, manifest_path) is None:
+                  require("index_edits" in plan, "Packet has no manifest; provide guarded inline index edits")
+                  index_edits = plan["index_edits"]
+              else:
+                  require("index_edits" not in plan, "Cannot override tracked packet manifest")
+                  require(mode(head, manifest_path) == "100644", "Manifest must be an ordinary file")
+                  index_edits = json.loads(read(head, manifest_path))
               require(isinstance(index_edits, list) and 1 <= len(index_edits) <= 7, "Expected bounded index edits")
               touched = set()
               git("read-tree", head)
@@ -142,8 +149,15 @@ jobs:
               require(mode(head, path) == "100644", "Not ordinary inventory")
               marker = "\n## Reconciliation convention"
               old = read(head, path)
-              require(row not in old and old.count(marker) == 1, "Inventory changed or row already present")
-              new = old.replace(marker, "\n" + row + "\n" + marker, 1)
+              header = "\n| Packet | Canonical evidence | Current disposition |\n|---|---|---|\n"
+              require(old.count(marker) == 1 and old.count(header) == 1, "Inventory layout changed")
+              before, after = old.split(marker)
+              require(header in before, "Inventory header misplaced")
+              prefix, body = before.split(header)
+              rows = [line for line in body.splitlines() if line.strip()]
+              require(all(line.startswith("| ") and line.endswith(" |") for line in rows), "Unexpected inventory body")
+              require(all(packet.removeprefix("recovery/") + "/" not in line for line in rows), "Packet already indexed")
+              new = prefix + header + "\n".join(rows + [row]) + "\n" + marker + after
               blob = git("hash-object", "-w", "--stdin", data=new.encode()).stdout.decode().strip()
               git("update-index", "--cacheinfo", "100644," + blob + "," + path)
               touched.add(path)
