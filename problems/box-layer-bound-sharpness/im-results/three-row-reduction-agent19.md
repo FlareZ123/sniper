@@ -28,7 +28,7 @@ The counting and finite-geometry obstructions for multicolor rectangle-free grid
 
 ## Theorem 3 (exact attainable early widths and tail)
 
-N(3,b)=N(4,b)=B(b) for b=7,8,9,10,11,12,14, with values respectively 126,84,72,67,66,66,54. Consequently, by symmetry and monotonicity,
+N(3,b)=N(4,b)=B(b) for b=7,8,9,10,11,12,13,14, with values respectively 126,84,72,67,66,66,58,54. Width 13 is proved by the [later involution certificate](early-width-orbit-agent19.md). Consequently, by symmetry and monotonicity,
 ```
 b              N(3,b)=N(4,b)
 53..54         14
@@ -39,7 +39,7 @@ b              N(3,b)=N(4,b)
 85..126         7
 127 and above   6
 ```
-Widths 13,15,16 still require construction or obstruction for smallest failure under lexicographic order (among a<=b and positive rho). No assertion about minimum area or sum.
+Widths 15,16 still require construction or obstruction for smallest failure under lexicographic order (among a<=b and positive rho). No assertion about minimum area or sum.
 
 **Proof for b<=12.** Partition the edges of K_b into one-factors for even b, near-one-factors for odd b. Explicitly for even b use Z_(b-1) plus infinity, factor t contains (infinity,t) and (t+i,t-i) for i=1,..,(b-2)/2. For odd b use Z_b, factor t has (t+i,t-i), i=1,..,(b-1)/2. A factor with m disjoint physical edges has 6m colored slots, identified with edges of the bipartite graph K_(m,6). A matching of size s=b-6 in this bipartite graph selects s disjoint physical edges of distinct colors; assign the 6-s remaining vertices one each of the unused colors. It is a row of length b with minimum s colored pairs. A bipartite graph of maximum degree <=k admits a proper k-edge-coloring by the standard matching decomposition; such a coloring can be made equitable by swapping an alternating-path component between two color classes whose sizes differ by at least two. The sum of squares of class sizes strictly decreases, so if the edge count is ks all k matchings have size s. For b=7,8,9,11,12 take k=6m/s in each factor (respectively 18,12,8,6,6), giving exactly the bound.
 
@@ -63,4 +63,4 @@ For the tail, transpose the constructions and restrict. The upper bounds at b=7,
 
 ## Next step
 
-Find exact six-color 13×58, 15×52, and 16×51 witnesses, or prove an earlier strict obstruction; determine what smallest means in the source. Independently review and assess priority. No complete original-problem count increment.
+Find exact six-color 15×52 and 16×51 witnesses, or prove an earlier strict obstruction; determine what smallest means in the source. Independently review and assess priority. No complete original-problem count increment.

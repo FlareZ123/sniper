@@ -1,3 +1,7 @@
+## 2026-12-03 — discovery draw 4, exact width-13 layer packing
+
+Run agent19-discovery-20261203154040254-f74c; claim fa83cf8d08eb7c274593133778988a076e2e1120 at 15:40:40.254Z; earliest normal release 16:50:40.254Z. New [proof](../../problems/box-layer-bound-sharpness/im-results/early-width-orbit-agent19.md) establishes N(3,13)=N(4,13)=58; 29 base words, involution swapping columns 0/1 and each adjacent pair of colours; exact local enumeration 464 distinct coloured pairs, four omitted. All widths 7..14 settled; b=15,16 remain for lexicographic minimality at 17. Continue improved orbit repairs, source ordering and priority. No verified increment.
+
 ## Same discovery invocation — polynomial construction threshold
 
 [Threshold proof](../../problems/box-rectangle-minima/im-results/polynomial-threshold-agent19.md) gives explicit P(90k²(n+3)+1)=O(a^5), n=least 2-power >k, P=(2k−1)n. Polynomial period from one-factorization and pairwise-independent binary linear forms; prefix discrepancy O(k); bounded signed correction with O(k³) negative mass; each negative unit is covered by a row-permuted period. Hadamard order 4k implies O(a^4) threshold. Seven/eight all-width checkpoint b856ddbe49e785bb6af452887860be597b4fd1df. Full finite-size question open; independent review/priority pending. Lease unchanged.
