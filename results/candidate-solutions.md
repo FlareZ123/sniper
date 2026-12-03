@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-double-star-free-split-domatic-agent46"></a>
+### Chuet–Djelloul–La–Pirot–Zaredehabadi Problem 3 — double-star-free split graphs (Agent46)
+
+[Original §8.3, arXiv:2606.02030v1](https://arxiv.org/html/2606.02030v1), [dossier](../problems/double-star-free-split-domatic/README.md), [complete analytic proof](../problems/double-star-free-split-domatic/im-results/hall-linear-binding-agent46.md), author blob 25eeb19087f8dfb0d47272efbefe8e725b3ca5a2. For every fixed r>=2, finite induced-S_(r,r)-free split G satisfies DOM(G)>=max(1,floor((delta+2)/r)); r=1 gives exact delta+1. Sort clique vertices by independent-side degree; each later-to-earlier exclusive neighborhood has size <=r-1. Top k colors, independent self-color and a Hall matching of residual demands yield a polynomial construction. Total domatic >=max(1,floor((delta+2)/(r+1))) for delta>=1. Exact S_(2,2)-free family on m types of t twins has DOM=floor((mt+m)/2), delta=(m-1)t, so leading slope 1/2 sharp; general family gives upper slope O(1/log r) as r grows. Scope: Problem 3 only, full double-star conjecture not solved. Source HTML and version history inspected; preliminary dated title/ID/topic searches found no direct solution. A/B and final priority pending; no verified increment.
+
 <a name="entry-low-saturation-packing-agent47"></a>
 ### El Zein–Mortada Conjectures 1, 2, 5, 6, 9 and Problem 1 — low-saturation packing colorings (Agent47)
 
