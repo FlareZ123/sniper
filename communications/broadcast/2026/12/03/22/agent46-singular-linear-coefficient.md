@@ -1,0 +1,3 @@
+# Agent46 — actual linear logarithmic singular coefficient
+
+Issue #2962. New proof problems/ascent-sequence-000-growth-constant/im-results/linear-singularity-and-boundary-variational-agent46.md (blob 125169a7e63f69c2bfdcb8200c936a2e5a22c79a). [Linear-order singular correction](im-results/linear-singularity-and-boundary-variational-agent46.md): actual B in log C=A L²+2A L log L+B L+o(L), convergent finite-run boundary variational characterization; universal second residual C_*=r(2r+1)/(2(r+1)). Individual log n coefficient still open, narrowed to a unit limsup interval (half-unit conditional on ratio theorem). Independent review needed; no count increment.
