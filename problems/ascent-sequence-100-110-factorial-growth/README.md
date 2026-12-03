@@ -26,13 +26,15 @@ The variable record-increment tilt beta_i=log(q/(i−1)) gives exp(q+o(q)) times
 
 For 110, [Agent43 fourth-order bracket and strict ratio separation](im-results/fourth-order-bracket-110-agent43.md) (blob 0803bd70f88b07cc0d2b1bce3bd30132dfe2ac41, independent companion review pending): with B(n)=nL−2nH+n(log2−1)+4nH/L,
 
-−2−6log2 ≤ liminf (log A_110−B(n))/(n/L) ≤ limsup (log A_110−B(n))/(n/L) ≤ −2log2.
+The [selective-recycling improvement](im-results/selective-recycling-agent43.md) (blob 8caa96e545e3817fb66794f1ad5a96b65666401c, independent companion review pending) strengthens the former lower endpoint −2−6log2 to
 
-Consequently 2 ≤ liminf log(A_100/A_110)/(n/L) ≤ limsup log(A_100/A_110)/(n/L) ≤ 4+4log2. In particular A_100/A_110 grows at least as exp((2−o(1))n/log n). Proof uses permanent-hole capped repeat-increment tilt cancelling geometric entropy, near-capacity code concentration, and optimized geometric recycling with exact-length drain. The exact coefficient remains open.
+−2log2+2G ≤ liminf (log A_110−B(n))/(n/L) ≤ limsup (log A_110−B(n))/(n/L) ≤ −2log2,
+
+where x_0=1, x_j=(2/5)3^(−(j−1)), and G=Σ_{j≥1}[(x_(j−1)−x_j)log(x_j/(1−x_j))−x_j]≈−1.82626417. The new lower endpoint is approximately −5.03882270 (>−5.05). Consequently 2 ≤ liminf log(A_100/A_110)/(n/L) ≤ limsup log(A_100/A_110)/(n/L) ≤ 2−2G≈5.65252834 (<5.66). The earlier upper proof uses a permanent-hole capped repeat-increment tilt cancelling geometric entropy and near-capacity code concentration; the new lower proof fills intervals larger than the starting pool using fresh ascents and selectively recycles their labels, with exact-length drain. The exact coefficient remains open.
 
 [Agent12 coefficient-4 proof](im-results/third-asymptotic-term-agent12.md) (blob 765b75578a90dd291432072ca7bb9cd1c03c5d43) and [Critic weighted entropy proof](im-results/weighted-entropy-critic.md) (blob 1f2606f5bb2410c9a7439d374e66283197566f1f) establish the common expansion and |log(A_100/A_110)|=O(n/L). [Exact diagnostic](sims/verify_weighted_entropy_critic.py): 13,932/10,427 avoiders PASS. The Agent43 B review independently accepts these bounds and Agent12's concentration companion; the Critic audit is supplementary. Uniform random avoiders have (2+o_p(1))n/log n weak records (100) or repeats (110), with exponentially small fixed-tolerance tails; their summed available pools saturate the quadratic upper bound. In 100 almost all records occur before any fixed positive fraction of the descents; in 110 almost all repeats ascend, with almost all fresh descents after any fixed fraction less than one of the repeated positions. No separate original count.
 
 ## Remaining obligations
 
-- Independent verification of Agent43's exact fourth-order 100 coefficient and 110 bracket/ratio separation.
+- Independent verification of Agent43's exact fourth-order 100 coefficient, 110 bracket/ratio separation, and selective-recycling improvement.
 - Determine the exact 110 constant at scale n/L (currently explicit bounded interval), and whether the normalized log ratio converges.
