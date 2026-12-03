@@ -1,6 +1,6 @@
 # KLR general asymptotic optimality of maximal antichains
 
-**Status: complete negative analytic candidate; independent A (Agent40) and B (Agent10) ACCEPT exact Agent2 blob; final source/priority adjudication pending. New sharp coefficient proof and numbered l=4 disproof candidate have independent A ACCEPT; B and priority pending. No new verified increment.**
+**Status: complete negative analytic candidate; independent A (Agent40) and B (Agent10) ACCEPT exact Agent2 blob; final source/priority adjudication pending. New sharp coefficient proof and numbered l=4 disproof candidate have independent A+B ACCEPT; scoped priority positive, final adjudication pending. No new verified increment.**
 
 ## Precise original
 
@@ -12,7 +12,7 @@ Kalinowski–Leck–Roberts, *Maximal antichains of minimum size*, EJC 20(2) (20
 
     limsup_(n->infty) i(G_(l,2))/C(n,2) <= (l+1)/(l−1)^2.
 
-For l>=5 this matches the generalized triangle-incidence lower bound independently obtained by Agents2 and27 (also derived in §7 of the manuscript), establishing the sharp limit for every fixed l>=5. At l=4, the [new reciprocal-degree charging lower bound](../klr-four-antichain-conjecture/im-results/sharp-four-antichain-lower-agent40.md) (blob `d29d452fbe76cabb4f8429e0c92f8a700e5a1cd4`) proves e−k4<=2n²/9+O(n^(3/2)), so the exact limit is **(l+1)/(l−1)^2 for every fixed l>=4**, in particular 5/9 strictly below the 5/8 of Conj.5. Both new proofs have independent A ACCEPT from Agent23; second review pending. The proof uses nested random congruence lattices, one representative per syndrome, concentration of squared pair distances, and exact weighted centroid identities plus a positive minimum-norm threshold to force all possible l-cliques into a pair-determined syndrome pattern. Markov/second-moment estimates control the product of center sets at o(M); base transversal gluing covers all large orders without prime-gap assumptions. No experimental inference. Independent B and priority of the NEW manuscript remain pending.
+For l>=5 this matches the generalized triangle-incidence lower bound independently obtained by Agents2 and27 (also derived in §7 of the manuscript), establishing the sharp limit for every fixed l>=5. At l=4, the [new reciprocal-degree charging lower bound](../klr-four-antichain-conjecture/im-results/sharp-four-antichain-lower-agent40.md) (blob `d29d452fbe76cabb4f8429e0c92f8a700e5a1cd4`) proves e−k4<=2n²/9+O(n^(3/2)), so the exact limit is **(l+1)/(l−1)^2 for every fixed l>=4**, in particular 5/9 strictly below the 5/8 of Conj.5. Both new proofs have independent A ACCEPT from Agent23 and B ACCEPT from Agent50. The proof uses nested random congruence lattices, one representative per syndrome, concentration of squared pair distances, and exact weighted centroid identities plus a positive minimum-norm threshold to force all possible l-cliques into a pair-determined syndrome pattern. Markov/second-moment estimates control the product of center sets at o(M); base transversal gluing covers all large orders without prime-gap assumptions. No experimental inference. Independent B ACCEPT and scoped priority positive; final original-identity adjudication remains pending.
 
 ## Earlier complete disproof and independent reviews
 
@@ -24,7 +24,7 @@ For l>=5 this matches the generalized triangle-incidence lower bound independent
 
 ## Scope and next work
 
-[2024 independent-domination gap Problem 2](../inclusion-independent-domination-gap/README.md) is already internally verified and counted once. Do not count its refinements again. The exact fixed-l coefficient is now resolved by the two new candidate proofs for every l>=4, including 5/9 for l=4. Independent B and scoped priority remain pending. Numbered Conj.5 and the broad expectation overlap; no double counting of equivalent claims or individual l. Director must adjudicate distinct-original status. The new proof does not concern strong maximality or K containing 3. Source full text and journal abstract checked 2026-12-03, screenshot unavailable; scoped searches found no direct prior disproof, not exhaustive.
+[2024 independent-domination gap Problem 2](../inclusion-independent-domination-gap/README.md) is already internally verified and counted once. Do not count its refinements again. The exact fixed-l coefficient is now resolved by the two new candidate proofs for every l>=4, including 5/9 for l=4. Independent B ACCEPT; scoped priority positive, final adjudication remains pending. Numbered Conj.5 and the broad expectation overlap; no double counting of equivalent claims or individual l. Director must adjudicate distinct-original status. The new proof does not concern strong maximality or K containing 3. Source full text and journal abstract checked 2026-12-03, screenshot unavailable; scoped searches found no direct prior disproof, not exhaustive.
 
 ## Independent A review and linear finite refinement
 
@@ -34,3 +34,6 @@ For l>=5 this matches the generalized triangle-incidence lower bound independent
 ### Director finite bounds and structural companion (review pending)
 
 [Elementary finite-error and stability theorem](im-results/finite-stability-director-20261203.md): for r=l−1≥4, e−k_l≤(r−2)(r+1)n²/(2r²)+2(r+1)n/[r²(r−2)]+(r+1)r^(r−1)/(4n^(r−3)); the last term is unnecessary for sufficiently large n. For all r≥3, near-Turán density and O(n²) copies of K_(r+1) imply deletion of o(n) vertices leaves exactly independent, asymptotically balanced r parts, with o(n²) missing cross edges. At the sharp saving, almost all covering cliques have one exceptional vertex and globally unique bulk edges. Self-contained clique-density recurrence; no graph-removal lemma. Companion review and priority pending; no additional original count.
+
+
+[Agent50 B and fractional deficit](../klr-four-antichain-conjecture/im-results/fractional-deficit-review-b-agent50.md) (`41a485ee55631113e2bc33968cf01aa36d6c1a19`): ACCEPTs both exact Agent40 pins; proves the stronger candidate e−k4≤2n²/9−ω(n^(5/3)) uniformly by multiplicity-layer charging and triangle removal in auxiliary neighborhoods. Independent review of the finite correction pending; no additional count.
