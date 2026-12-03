@@ -141,6 +141,46 @@ def check(portfolio: str, paths: list[str]) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
+RECOVERY_HEADER = "| Packet | Canonical evidence | Current disposition |"
+RECOVERY_DIVIDER = "|---|---|---|"
+RECOVERY_END = "## Reconciliation convention"
+RECOVERY_PACKET = re.compile(r"^recovery/([A-Za-z0-9_.-]+/[0-9]+-[0-9]+)/.+$")
+RECOVERY_ROW_LINK = re.compile(r"^\|\s*\[[^\]]+\]\(([A-Za-z0-9_.-]+/[0-9]+-[0-9]+)/[^()\s]+\)")
+
+
+def recovery_inventory_check(inventory: str, paths: list[str]) -> tuple[list[str], list[str]]:
+    """Audit packet discoverability; an unindexed packet is not a proof status."""
+    errors, warnings = [], []
+    tracked = set(paths)
+    expected = {m.group(1) for path in tracked if (m := RECOVERY_PACKET.fullmatch(path))}
+    lines = inventory.splitlines()
+    headers = [i for i, line in enumerate(lines) if line == RECOVERY_HEADER]
+    ends = [i for i, line in enumerate(lines) if line == RECOVERY_END]
+    if len(headers) != 1 or len(ends) != 1 or ends[0] <= headers[0] + 1:
+        return ["recovery inventory: expected one canonical table before reconciliation convention"], warnings
+    h, end = headers[0], ends[0]
+    if lines[h + 1] != RECOVERY_DIVIDER:
+        errors.append("recovery inventory: separator must immediately follow header")
+    body = lines[h + 2:end]
+    while body and not body[-1].strip():
+        body.pop()
+    indexed = set()
+    for i, line in enumerate(body, h + 3):
+        match = RECOVERY_ROW_LINK.match(line)
+        if not match or not line.endswith("|") or pipe_count(line) != 4:
+            errors.append(f"recovery/README.md:{i}: expected contiguous three-column packet row")
+            continue
+        packet = match.group(1)
+        if packet in indexed:
+            errors.append(f"recovery/README.md:{i}: duplicate packet {packet}")
+        indexed.add(packet)
+        if packet not in expected:
+            errors.append(f"recovery/README.md:{i}: no tracked packet {packet}")
+    for packet in sorted(expected - indexed):
+        warnings.append(f"recovery/{packet}: absent from recovery inventory; assess and index, not a proof status")
+    return errors, warnings
+
+
 def main() -> int:
     paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8", "surrogateescape").split("\0")
     paths = [p for p in paths if p]
@@ -151,6 +191,9 @@ def main() -> int:
         if (ROOT / path).is_file()
     }
     warnings.extend(index_capacity_warnings(documents))
+    recovery_errors, recovery_warnings = recovery_inventory_check((ROOT / "recovery/README.md").read_text(encoding="utf-8"), paths)
+    errors.extend(recovery_errors)
+    warnings.extend(recovery_warnings)
     for warning in warnings:
         print(f"WARNING: {warning}", file=sys.stderr)
     for error in errors:

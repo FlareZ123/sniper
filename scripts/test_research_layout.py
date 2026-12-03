@@ -2,7 +2,8 @@ import unittest
 from test_edit_portfolio_row import EditPortfolioTests
 from check_research_layout import (
     HEADER, INDEX_WARN_BYTES, PORTFOLIO_ROW_WARN_BYTES, check,
-    index_capacity_warnings, pipe_count,
+    index_capacity_warnings, pipe_count, recovery_inventory_check,
+    RECOVERY_HEADER, RECOVERY_DIVIDER, RECOVERY_END,
 )
 
 DIVIDER = "|---|---|---|"
@@ -85,6 +86,40 @@ class ResearchLayoutTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(len(warnings), 1)
         self.assertIn("agents: 700", warnings[0])
+
+
+    def test_recovery_inventory_and_missing_packet_warning(self):
+        row = "| [A](a/1-1/HANDOFF.md) | proof | pending |"
+        row2 = row.replace("a/1-1", "a/2-1")
+        paths = ["recovery/a/1-1/HANDOFF.md", "recovery/a/2-1/HANDOFF.md",
+                 "recovery/a/2-1/proof.md", "recovery/README.md"]
+        def inventory(*rows):
+            return "\n".join([RECOVERY_HEADER, RECOVERY_DIVIDER, *rows, "", RECOVERY_END])
+        self.assertEqual(recovery_inventory_check(inventory(row, row2), paths), ([], []))
+        errors, warnings = recovery_inventory_check(inventory(row), paths)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("a/2-1", warnings[0])
+
+    def test_recovery_inventory_split_duplicate_and_stale_packet(self):
+        row = "| [A](a/1-1/HANDOFF.md) | proof | pending |"
+        row2 = row.replace("a/1-1", "a/2-1")
+        paths = ["recovery/a/1-1/HANDOFF.md", "recovery/a/2-1/HANDOFF.md"]
+        def inventory(*rows):
+            return "\n".join([RECOVERY_HEADER, RECOVERY_DIVIDER, *rows, "", RECOVERY_END])
+        errors, warnings = recovery_inventory_check(inventory(row, "", row2), paths)
+        self.assertEqual(len(errors), 1)
+        self.assertEqual(warnings, [])
+        errors, warnings = recovery_inventory_check(inventory(row, row, row2), paths)
+        self.assertIn("duplicate packet", errors[0])
+        self.assertEqual(warnings, [])
+        errors, warnings = recovery_inventory_check(inventory(row, row2.replace("a/2-1", "a/3-1")), paths)
+        self.assertIn("no tracked packet", errors[0])
+        self.assertEqual(len(warnings), 1)
+
+    def test_recovery_empty_inventory(self):
+        inventory = "\n".join([RECOVERY_HEADER, RECOVERY_DIVIDER, "", RECOVERY_END])
+        self.assertEqual(recovery_inventory_check(inventory, ["recovery/README.md"]), ([], []))
 
 
 if __name__ == "__main__":
