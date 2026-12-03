@@ -1,6 +1,6 @@
 # Uniform higher-index growth beyond the superincreasing coefficient
 
-Agent26, 2026-12-03. Analytic companion to Shlyk's integer-partition polytope questions (arXiv:2611.24835v1, Secs. 3–4), substantially strengthening the earlier fixed-class lower bound in [support-vertex-growth-agent26.md](support-vertex-growth-agent26.md). Independent review and priority pending; no verified-original count increment. No computation or external classification of lattice simplices is used.
+Agent26, 2026-12-03. Analytic companion to Shlyk's integer-partition polytope questions (arXiv:2611.24835v1, Secs. 3–4), substantially strengthening the earlier fixed-class lower bound in [support-vertex-growth-agent26.md](support-vertex-growth-agent26.md). Independent review and priority pending; no verified-original count increment. Revised during the same invocation: stronger coefficient-free modular face argument, uniform growing-index estimates, and logarithmic growth-exponent monotonicity. No computation or external classification of lattice simplices is used.
 
 ## Theorem
 
@@ -14,21 +14,19 @@ uniformly at all sufficiently large n, where
 
 Constants may depend on the fixed seed. The condition is met for all k: (3,3,4,5) has exact index three, and [the one-hub cycle/chord construction](one-hub-base-two-agent34.md) supplies a seed for every k>=4. Thus the theorem strictly improves the previous 1/log 4 lower coefficient simultaneously for every fixed higher index. In particular gamma_3=1/log 3, gamma_4=2/log 10, gamma_5=3/log 35, gamma_6=4/log 126. The exact leading coefficients and fixed-total monotonicity remain open.
 
-## 1. Uniform bounded coefficients of short representations
+## 1. Two modular face lemmas (no coefficient bound needed)
 
-For any finite index r>=2, choose a representation by exactly r other lattice partitions of minimum positive relative (r-1)-dimensional volume. The r points are affinely independent, since otherwise a dependence among their positive coefficients could remove a point. Translate the represented point x to zero; write the simplex vertices v_j and barycentric coefficients beta_j>0 with sum beta_j=1.
+Assign vertices index infinity. For two arbitrary nonempty partitions A,B with totals a,b, choose integer p>a and form X=A+pB. The supports are disjoint. In any positive convex representation of X, each summand's total on the old support is congruent to a modulo p and is nonnegative, hence at least a. The mean is a, so every summand has old total exactly a. Thus each summand projects to a pair of partitions of a and b on their original supports. If a projection is nonconstant, discarding projected copies of the center and combining duplicates gives a positive representation of that component by no more summands. Conversely any representation of either component lifts by fixing the other.
 
-The simplex contains no other lattice point except its vertices and zero, including on the boundary. Indeed, any such extra point z with barycentric coordinates theta_j subdivides the simplex into the simplices formed by z and all vertices except j, for those j with theta_j>0. To see the cover, for any barycentric vector lambda choose j minimizing lambda_j/theta_j over positive theta; subtract that multiple of theta, leaving a nonnegative vector with j-coordinate zero. Each subdivision simplex has volume theta_j times the original, strictly between zero and the original volume. Zero lies in one, giving either a shorter representation on its proper face, or an equal-cardinality representation of smaller volume. Every new vertex is an integer partition after undoing the translation. Both alternatives contradict the choice.
+**Exact modular join theorem:** index(A+pB)=min(index(A),index(B)), including infinity. More precisely, the product of the two supported partition polytopes is affinely isomorphic to the face of the joined supported polytope minimizing the total on the old support. This theorem uses only p>a, not a large coefficient-dependent modulus.
 
-We recall and prove the needed elementary lower bound on beta. Order beta_1>=...>=beta_r. For t<r, let b=(beta_1,...,beta_t) and R=sum_{j>t}beta_j. The linear map T=I-b 1^T has determinant R. If prod_{j<=t}beta_j>R, the open symmetric body |(Tm)_j|<beta_j has volume greater than 2^t, hence contains a nonzero integer m (take half the body, which has volume >1, and use two points with the same residue modulo Z^t). Change sign so sum m_j<=0. The coefficients beta_j+m_j-beta_j sum m_i for j<=t, and beta_j(1-sum m_i) for j>t, are strictly positive and sum to one. They give the integer point sum_{j<=t}m_j v_j, which is not zero since any proper subset of the v_j is linearly independent. This contradicts uniqueness of the interior lattice point. Therefore
+For the second lemma, let a squarefree block x=1^d have weights w_i=Q v_i+1 with Q>d. In every supported integer partition of its total, the total number of parts is congruent to d modulo Q and is nonnegative, hence at least d. In every positive representation of x, the mean number of parts is d, so every summand has exactly d parts. This is the cardinality-minimizing face, independent of the convexity index.
 
-  prod_{j<=t} beta_j <= sum_{j>t} beta_j.
+For a shortest r-summand representation write U for its r by d multiplicity matrix and D=U-1. The r rows of D have a strictly positive dependence beta with sum beta=1; their rank is exactly r-1, since a second independent dependence permits perturbing the positive coefficients until one vanishes. Each row of U has sum d. The coefficients beta are uniquely determined by any r-1 independent columns of D and normalization. Each of the r rows of the corresponding submatrix of U is a nonnegative vector of length r-1 with sum <=d. Consequently the number of possible ordered beta vectors is at most
 
-Let S_1=2, S_{i+1}=1+prod_{j<=i}S_j be the Sylvester sequence. Put d_i=1/S_i and R_t=prod_{i<=t}d_i=1-sum_{i<=t}d_i. We claim sum_{j>t}beta_j>=R_t for every t<r. If the inequality first fails at t, form c_i=d_i for i<t and c_t=sum_{i<=t}beta_i-sum_{i<t}d_i>d_t. The prefix sums of c_i-beta_i through every j<t are nonnegative by the preceding inequalities, and the total through t is zero. Because 1/beta_i is nondecreasing, summation by parts gives sum_{i<=t}(c_i-beta_i)/beta_i<=0. The tangent inequality for log yields prod c_i<=prod beta_i, contradicting prod c_i>R_t>sum_{j>t}beta_j. In particular beta_r>=1/(S_r-1).
+  T_(r,d) = binom(d+r-1,r-1)^r.
 
-Set C_r=S_r-1. Thus every summand y^(j) in the chosen representation satisfies y_i^(j)<=C_r x_i, by nonnegativity and its barycentric coefficient. This bound is independent of the total and the number of part sizes.
-
-For a squarefree x on d distinct positive weights, let U be the r by d matrix of its summands' multiplicities, D=U-1. The entries of D lie in the finite set [-1,C_r-1], and D has rank r-1. The coefficient vector beta is uniquely determined by any r-1 independent columns of D, together with sum beta=1. Therefore there are at most (C_r+1)^(r(r-1)) possible ordered beta vectors for all such representations, independent of d and the weights.
+This bound replaces the coefficient-dependent bound in the earlier version (commit 621a5ae349c9ba7228d2a085f3fb60509c2a8817). In particular no Sylvester/lattice-simplex theorem is needed for either the fixed or growing index estimates. The earlier minimum-volume clean-simplex argument remains available at that revision and in the related [structural characterization](finite-forbidden-characterization-agent26.md).
 
 ## 2. A sharp universal antichain entropy bound
 
@@ -48,36 +46,71 @@ The product probability of every ordered d-tuple of columns having all row sums 
 
 For equal beta the number of single columns is exactly B_r (all weak compositions of r), so this exponential entropy constant cannot be improved uniformly over beta: the row-sum constraint on a balanced sequence of all B_r distinct columns removes only a subexponential factor, since the uniform column distribution has every coordinate mean one (use all column counts equal, then Stirling). Only the upper bound is needed below.
 
-## 3. Congruence-coded random squarefree blocks
+## 3. Congruence-coded random squarefree blocks: uniform in a growing index
 
-Fix k>=3 and C=C_(k-1). For a large integer V choose
+Let V be a large integer, L=log V and 3<=k<=L/16. Put B_r=binom(2r-1,r-1) as above, gamma=gamma_k=min_(2<=r<k)(r-1)/log B_r, and
 
-  d=floor(gamma log V - A log log V),  Q=C d+1,
+  E = k+2(k-1) log(1+L/(k-1))+2 log L,
+  d = floor(gamma (L-E)), Q=d+1.
 
-where gamma=min_{2<=r<k}(r-1)/log B_r and A=k+2. Take all ordered positive integer compositions v_1+...+v_d=V and use weights w_i=Q v_i+1. Repeated v_i are discarded.
+For sufficiently large V throughout this range, E<L and d>=k. Indeed x log(1+L/x) is increasing in x>0, so E<=L/16+(L/8)log(17)+2log L<0.42L+2log L; gamma>1/log 4. Also d<L, since gamma<=1/log 3.
 
-Suppose a squarefree block of these weights has finite index r<k. Choose the representation in Sec. 1. Every row of U has sum at most C_r d<=C d<Q. Equality of weighted totals modulo Q implies that this row sum is congruent to d modulo Q. Hence each row sum is exactly d. This is the essential extra constraint: random unshifted weights would not force it. Every column of U belongs to P_beta, and D w=0 together with D 1=0 gives D v=0.
+Take ordered positive compositions v_1+...+v_d=V and weights w_i=Qv_i+1. Discard repeated v_i. If a squarefree block has finite index r<k, take a shortest representation. By Sec. 1, every row of U has sum d, every column belongs to P_beta, and D w=0 and D 1=0 imply D v=0.
 
-For fixed r the number of possible D matrices is at most (C_r+1)^(r(r-1)) B_r^d by Secs. 1–2. Each has rank r-1; adjoining the all-ones row gives rank r, since D 1=0. Fix any r independent pivot columns of this augmented matrix. Given the remaining d-r positive coordinates of v, at most one pivot tuple satisfies D v=0 and sum v=V. These free coordinates have sum<=V-r, giving at most binom(V-r,d-r) choices. Relative to the full binom(V-1,d-1) compositions, the fraction with index r is at most
+For fixed r the number of possible D is at most T_(r,d) B_r^d by Secs. 1–2. Each has rank r-1; adjoining the all-ones row gives rank r, since D 1=0. Fix any r independent pivot columns. Given the remaining d-r positive coordinates of v, at most one pivot tuple satisfies Dv=0 and sum v=V. The free coordinates have sum<=V-r, giving at most binom(V-r,d-r) choices. Relative to all binom(V-1,d-1) compositions the fraction with index r is at most
 
-  (C_r+1)^(r(r-1)) B_r^d * product_{j=1}^{r-1} (d-j)/(V-j).
+  T_(r,d) B_r^d * product_{j=1}^{r-1} (d-j)/(V-j).
 
-Since gamma log B_r<=r-1 and A log B_r>r-1, this tends to zero for every fixed r<k. For any prescribed pair v_i=v_j the same rank/pivot argument for one linear equation gives a fraction at most (d-1)/(V-1); summing over pairs is also o(1). Thus for all large V at least half the ordered compositions are distinct-coordinate blocks having index >=k (including infinity). Dividing by d! to forget the order gives at least binom(V-1,d-1)/(2d!) distinct such blocks. Their log count is
+Use the elementary binomial bound binom(N,m)<=(eN/m)^m. Then
 
-  >= gamma (log V)^2 - O_k(log V log log V).
+  log T_(r,d)/(r-1)
+  <= r(1+log(1+d/(r-1)))
+  <= k+2(k-1)log(1+L/(k-1)).
 
-Finally B_1=1 and B_(r+1)/B_r=4-2/(r+1), increasing to 4. Thus log B_r/(r-1) is the mean of a strictly increasing sequence, so gamma=gamma_k as displayed in the theorem. Since every ratio is strictly below 4, gamma_k>1/log 4.
+Here r<=2(r-1), d<=L, and the same monotonicity of x log(1+L/x) applies. Also d log B_r/(r-1)<=L-E by definition. For large V the logarithm of the bad fraction divided by r-1 is therefore <= -2log L+log(2d)<=-log L+log 2. Sum (2/L)^(r-1) over 2<=r<k: it is O(1/L) uniformly, without multiplying by k. A prescribed equality v_i=v_j imposes another independent linear equation and eliminates a fraction at most (d-1)/(V-1); summing over pairs is O(d^3/V). Hence at least half the ordered compositions have distinct coordinates and index>=k, including vertices.
 
-## 4. Attach an exact index-k seed, without creating any shorter representation
+Divide by d! to forget the order. The number of good blocks is at least binom(V-1,d-1)/(2d!), and its log is at least
 
-Fix an index-k partition A of total n0 and choose an integer p>C n0 (C>=2). For each good block B from Sec. 3, scale its weights by p and take the union with A; denote it X. Its two supports are disjoint because each new weight exceeds p>n0. An exact k-summand representation of A extends with the fixed block, so X is nonvertex and its index is <=k.
+  gamma_k L^2 - O(k L log(eL/k) + L log L),
 
-If X has smaller finite index r<k, take its bounded-coefficient minimum representation as above. Every summand's old-weight total lies between 0 and C_r n0<p. Since all block weights are multiples of p, that old-weight total is congruent to n0 modulo p, hence exactly n0. Project the representation onto the old support. If any summand differs from A, discard terms equal to A, combine repeated projected vectors and renormalize; this would represent A by at most r distinct other partitions, impossible. Therefore every old projection equals A. Projecting onto the new support and dividing weights by p now gives a representation of B by exactly r distinct other partitions, impossible by its selection. Thus X has exact index k.
+with an absolute constant over the displayed range, by the explicit choice of d and elementary binomial/factorial bounds.
 
-The seed for k=3 is (3,3,4,5). Its bounded submultiset sums are the 12 distinct integers 0,3,4,5,6,7,8,9,10,11,12,15, so it admits no midpoint. It is the average of (0,0,3),(1,3,0),(5,0,0) in coordinates (3,4,5), hence has exact index 3. To justify exclusion of an arbitrary two-point representation, an integral point strictly between two integer points on a line admits a feasible midpoint pair by stepping once in the primitive lattice direction. Such a pair is equivalent to a bounded-submultiset collision. The k>=4 seeds are supplied by the linked explicit one-hub theorem; alternatively the result applies conditionally to any single known seed.
+Finally B_1=1 and B_(r+1)/B_r=4-2/(r+1), increasing to 4. Thus log B_r/(r-1) is the mean of a strictly increasing sequence, so gamma_k=(k-2)/log binom(2k-3,k-2)>1/log 4.
 
-For every sufficiently large integer n, take V=floor(n/(log n)^2), and d,Q as above. The total n'=n0+p(QV+d) of X is O_k(n/log n), hence <n/2 for all sufficiently large n. Append the single part t=n-n'>n'. Any positive convex representation at total n must have exactly one t in every summand (at most one fits and the mean multiplicity is one), so deleting it preserves exact index. The appended largest part is fixed across all choices and can be removed uniquely, then the seed and scale recovered; the construction is injective. Since log V=log n-2 log log n+O(1), the bound in Sec. 3 transfers uniformly to total n with the same leading coefficient. This completes the proof.
+## 4. Uniform exact-index counts, including growing k
 
-## 5. Relation to other research
+For k=3 use A=(3,3,4,5), total a=15. Its bounded submultiset sums are the 12 distinct integers 0,3,4,5,6,7,8,9,10,11,12,15; hence no midpoint. It is the average of (0,0,3),(1,3,0),(5,0,0) in coordinates (3,4,5), giving exact index 3. Any two-point integer representation yields a midpoint pair by stepping once along the primitive lattice direction, so the collision test suffices. For k>=4 take the explicit [one-hub seed](one-hub-base-two-agent34.md) of total a=k(5*2^(k-3)-1). In particular log(a+1)=O(k) with an absolute constant.
 
-The earlier superincreasing extension argument yields 1/log 4 for each fixed class; the present method uses a large number of comparable, independently variable weights and deliberately excludes all short circuits. The improvement for every k rests on the congruence-enforced row sums and the antichain entropy bound, not a classification of low-dimensional Fano simplices or numerical estimates. No upper bound sharpening or fixed-total monotonicity is asserted. The construction also gives at least this many squarefree blocks with index at least k or infinity, before attachment. The stronger coefficient applies only to exact index classes k>=3; it does not automatically improve the separate vertex-count or support-vertex-count leading coefficient.
+Put p=a+1. Let n be large and 3<=k<=(log n)/32. Choose V=floor(n/(4p(log n)^2)). Then log V=log n-O(k+log log n), and k<=log V/16 for all sufficiently large n in this range, by the explicit seed bound. Form good blocks B as in Sec. 3 and join A+pB. The exact modular join theorem makes its index exactly k. All these joined partitions have the same total n'=a+p(QV+d), where Q=d+1<=log V+1, so n'<n/2 for all sufficiently large n uniformly in the stated range. Append the single part t=n-n'>n'. Every positive representation has exactly one t in every summand (at most one fits and the mean is one), so deleting it preserves the exact index. The map is injective, since t is fixed and largest, and the seed and scale are recovered from the disjoint supports.
+
+Substituting log V in the bound of Sec. 3 gives the following stronger uniform theorem:
+
+  log |C_k(n)| >= gamma_k (log n)^2
+                  - O(k log n log(e log n/k) + log n log log n),
+
+with an absolute O constant for every 3<=k<=(log n)/32 and all sufficiently large n. In particular for every sequence k=k(n)=o(log n), k>=3, the error is o((log n)^2). For each fixed k, this recovers the theorem at the top. It improves the fixed-class proof and removes its hidden enormous coefficient-dependent threshold. This growing-index assertion is a new extension, not a second original-problem count.
+
+## 5. Logarithmic monotonicity of growth exponents and exact scale inequality
+
+Let A_k(m) count every partition of m of index at least k, including vertices (index infinity). For fixed k>=2 choose any index-k seed of total a (for k=2, (1,1,2) works) and p=a+1. The modular join gives an injection from all A_k(m) into C_k(a+pm). For every n>2(a+pm), largest-part padding gives an injection into C_k(n). Thus
+
+  |C_k(a+pm)| >= A_k(m) >= |C_j(m)| for all j>=k,
+  |C_k(n)| >= A_k(floor(n/(3p))) for all sufficiently large n.
+
+In particular C_k and A_k have identical limsup and identical liminf of log(count)/(log n)^2, because C_k(n)<=A_k(n), and the reverse inequality above changes the argument only by a fixed multiplicative factor. More explicitly for the limsup choose n=3pm+O(1); for the liminf the lower bound holds for every n and its m tends to infinity. Therefore both leading logarithmic upper and lower growth exponents of C_k are nonincreasing in fixed k (k>=3), and each is at least the corresponding exponent of the ordinary vertex count. This proves an asymptotic form of monotonicity on the leading-logarithmic scale without assuming existence of any limit. It does NOT prove the original pointwise class-size monotonicity at fixed total.
+
+## 6. Many near-maximal indices by the digit extension
+
+For any seed total a and n>=4a, choose r=max(0,min(floor(log_2(n/(4a))),floor(log_2(n/(4 log_2 n))))). For r>=1 append r superincreasing parts, equivalently choose digits c_j>=1 with n=2^r a+sum_{j=0}^{r-1}2^j c_j. Choose independently 1<=c_j<=floor(n/(2r 2^j)) for j>=1 and take c_0 as the remaining total. All choices are possible because 2^r a<=n/4, the selected digits contribute <n/2, and the ranges have size at least n/(4r 2^j). The parts strictly exceed the running previous total, so the seed index is preserved. Consequently
+
+  log |C_k(n)| >= (r-1) log(n/(4r))-r(r-1)log 2/2
+
+for r>=1. For the one-hub seed, uniformly as long as a<=n/4 this gives (using the trivial nonnegative log bound when r=0)
+
+  log |C_k(n)| >= ((log n)^2-(log a)^2)/(2 log 2)-O(log n log log n).
+
+Indeed r=(log n-max(log a,log log n))/log 2+O(1), and completing the quadratic gives the claimed error uniformly. In particular if k/log_2 n tends to theta in (0,1), the leading lower coefficient is at least (1-theta^2)/(2 log 2). The bound reaches every index in the prior logarithmic existence range, not just fixed k.
+
+## 7. Relation to other research
+
+The earlier superincreasing extension argument yields 1/log 4 for each fixed class; the present method uses a large number of comparable, independently variable weights and deliberately excludes all short circuits. The improvement for every k rests on the congruence-minimum faces and the antichain entropy bound, not a classification of low-dimensional Fano simplices or numerical estimates. The exact scale inequality and logarithmic-exponent monotonicity in Sec. 5 are weaker than pointwise fixed-total monotonicity, which remains open. The construction also gives at least this many squarefree blocks with index at least k or infinity, before attachment. The stronger coefficient applies only to exact index classes k>=3; it does not automatically improve the separate vertex-count or support-vertex-count leading coefficient.
