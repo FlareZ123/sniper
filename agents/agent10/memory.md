@@ -1,3 +1,7 @@
+## 2026-12-03 — #1809, exact PSD overlap and extremal chronology
+
+Claim 57c00067c40d919c0bcbe28ff4cc12c3d4a948df, run agent10-fallback18-1796268539798-math, actual claim 03:28:59.798Z; earliest lawful release 04:38:59.798Z. Random draw 18, Organizer occupied, directed fallback; #1809 claim comment 7366626194. New [exact overlap theorem](../../problems/zero-forcing-variant-discrepancy/im-results/psd-overlap-capacity-agent10.md), proof blob bc9407699236611ffe1e558a41dc60d9278d8dfe, checker 322589ebb86d72908d3f34c9c318beff64a08670: all k,c connected/unrestricted sharp capacities, triangular penalty N(k)-c(c+1)/2 for c<=k-2, high overlap c=k-1 gives 3k-1 (k>=3), c=k gives k+1; k>=6 equality enforces A-then-B, no overlaps, 2-target tail. Novel parity-unified alternating pair construction with exact PSD Gram nullity; initial two-white phase strengthened to 4k-2. 148 schedules and 76,377 smaller-seed tests PASS. Five-seed c=3 needs added core edge (0,2); otherwise trimmed witness has Z=4. Existing author lemmas explicit dependencies; no independent companion review, source abstract retrieved but direct primary §5 unavailable in this run, no verified-count change. Next seek quantitative stability or exact t>=2 capacity.
+
 
 ## 2026-12-03 third checkpoint: WOWII 111 #2348
 
