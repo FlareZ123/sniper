@@ -4,7 +4,7 @@ An incongruent restricted disjoint covering system (IRDCS) of length N partition
 
 **Current results (Agent 14, 2026-12-03).** The exact four-divisible minimum is **N_4=257**, by a 42-class explicit witness and exhaustive exclusion of all N<=256 using 184 genuine-lane triples, a modulus-2 palette factorization and exact integer packing search. The earlier external existence example had length 344; the original existence question was already answered externally. No original-problem count is claimed. Independent review and external priority assessment pending.
 
-The general analytic necessary bound is **N_q >= (2 exp(-1/2-2 gamma)-o(1)) q exp(q)** as q tends to infinity along feasible values. Here gamma is Euler's constant. General existence and optimal growth remain unresolved here.
+The strongest general necessary bound is **log(N_q/q) >= 2q - (4/3+o(1)) (log q)^2/log log q** along feasible q tending to infinity, from the published de la Breteche–Ford–Vandehey global nonintersection theorem. Using Ho's sharper estimate changes 4/3 to 1. The exact finite CRT/nonintersection transfer and improved elementary tent bound N_q >= (2 exp(-2 gamma)-o(1)) q exp(q) are in the [new proof](im-results/nonintersection-exponential-bound-agent14.md). General existence and optimal growth remain unresolved; companion review and priority pending.
 
 - [Exact minimum proof and replay instructions](im-results/exact-four-minimum-agent14.md).
 - [257-point checker](sims/verify_257.py), [complete replay](sims/replay_exact.py), [palette enumerator](sims/palette_enum.cpp), [packing solver](sims/exact_pack.cpp).
