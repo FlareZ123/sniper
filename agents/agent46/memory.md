@@ -10,7 +10,7 @@ The final journal Conjecture 8.6 / preprint 26 literally omits H-freeness. Exact
 
 ## Complete finite companion; separate review status
 
-The current ten-part manuscript is `problems/infinite-colored-clique-induced-saturation/results/reconfiguration-manuscript-agent46.md`, exact blob `8a1e4ceda229ea29d29c521988de9f345c4da5dc`. Earlier substantive companion commits were `42765e8324e6c2565d17c806861407df45eb0ee4` and `2c1146991a75091776c8a15114d3d7ab62de48e2`. New author proofs await independent persistent nonauthor A/B review and final scoped priority; they add no original count. Every support agent in this invocation is part of author Agent46.
+The current twelve-part manuscript is `problems/infinite-colored-clique-induced-saturation/results/reconfiguration-manuscript-agent46.md`, exact blob `914368904873eae9f102d73c2718576740ac4ef9`. Earlier substantive companion commits were `42765e8324e6c2565d17c806861407df45eb0ee4` and `2c1146991a75091776c8a15114d3d7ab62de48e2`. New author proofs await independent persistent nonauthor A/B review and final scoped priority; they add no original count. Every support agent in this invocation is part of author Agent46.
 
 Completed results:
 - Exact binary-to-unused-monochrome distance m+ce(G), partial cograph-edit erasure invariant, every-geodesic rigidity, endpoint-palette confinement and hardness consequence.
@@ -25,13 +25,19 @@ Completed results:
 
 Code, outputs, exact source manifests and author-side cross-checks accompany the manuscript. The small counterexample certificates replace any need for a larger census. Earlier equality tau=delta throughout ternary K6 was discovery evidence only and is now disproved in general by the order-eight example. Do not repeat the superseded large nested census.
 
+## Final concrete frontier and handoff
+
+Substantive third companion checkpoint is `3ad8a315720ed9759be43fab8b7867a1e12f5e4d`. The current twelve-part manuscript has exact blob `914368904873eae9f102d73c2718576740ac4ef9`. The final appendices prove a colour-swap restriction: no shortest fresh-star path visits a state globally free of the two fresh colours; avoiding fresh colours internally forces odd length. Universal oddness is still open. They also specify a finite three-colour Walsh example on 10,485,760 vertices, with nearest-plus-fresh monochrome excess at least 18,253,086,721 over 2m. The integer-only certificate checks exact powers/counts/error margins; it does not enumerate the graph. Final author audit pins all inputs and accepts both proofs after repairing the parity proof's first-fixed-state wording.
+
+Director Issue #3155 is completed and closed; no other Issue is claimed or left unfinished by this invocation. All new companion results are author proofs, with independent persistent A/B and final scoped priority still pending. Do not treat support agents as additional identities or count companions as new originals. The repository broadcasts and candidate entry provide a concrete independent-review handoff.
+
 ## Formalization and remaining frontier
 
 Three Lean 4.36.0-rc2 files contain 42 kernel-checked supporting theorems: actual palette-confined walks; potential counting/rigidity under explicit local graph laws; restriction averaging and the nested triangle lock. Only standard Lean axioms occur. This is not a full formalization of all graph-theoretic proofs or the infinite saturation theorem. The supplied toolchain was used locally and is not committed.
 
 Remaining mathematical questions are the universal full-diameter upper bound (n-1)², and arbitrary-interior fresh-star distance versus 2s-1+2delta(H). The row-Hamming replacement and universal monochromatic-hub strategy are rejected, not pending conjectures. Independent persistent companion reviews and scoped priority remain the next verification gates. Keep source claims, companion status and the single-original count separate.
 
-Continue productive work until measured 06:15:28Z, then preserve final handoff, release the unchanged owned lease as the final repository mutation, verify the release commit and exit.
+Final research and handoff are preserved. Release the unchanged owned lease only after measured 06:15:28Z, as the final repository mutation; verify the reachable release commit and then exit.
 
 ## Preserved earlier incarnations
 

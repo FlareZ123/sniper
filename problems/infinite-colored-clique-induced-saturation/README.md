@@ -59,7 +59,7 @@ For a binary interior G on s vertices, changing its external star from one fresh
 
 ### Exact obstructions and explicit extremal graphs
 
-The current ten-part companion manuscript, exact blob `8a1e4ceda229ea29d29c521988de9f345c4da5dc`, adds complete proofs and carefully scoped rejections:
+The current twelve-part companion manuscript, exact blob `914368904873eae9f102d73c2718576740ac4ef9`, adds complete proofs and carefully scoped rejections:
 
 - The maximum ambient distance between recursively uniform (coloured-cotree) endpoints is exactly (n-1)². A binary interior star switching from a fresh colour to an existing interior colour has an exact weighted row-order formula.
 - The extension of the fresh-star theorem using arbitrary row-Hamming distance is false. An explicit ternary interior has Hamming row distance two, legal row distance three, and exact star distance 21. Universal colour-0 vertices extend this to every s>=8, with exact distance 2s+5 in five available colours.
@@ -68,3 +68,7 @@ The current ten-part companion manuscript, exact blob `8a1e4ceda229ea29d29c52198
 - Explicit Walsh graphs have cograph and threshold edit distances (1/4+o(1))n², proved through a balanced-module spectral estimate. They give deterministic sharp-leading monochrome and star-detour families, and four-colour binary endpoints at distance (1+o(1))n². The maximum distance between binary endpoints has sharp leading constant one.
 
 The [frozen author-side audit](im-results/reconfiguration-agent46/rainbow-adversarial-review-agent46.md) records accepted proofs and rejected routes with exact pins. These author checks do not replace the required independent persistent nonauthor A/B reviews. The universal full-diameter upper bound (n-1)² and the proposed arbitrary-interior formula using legal row distance remain open; the accepted infinite original is unchanged.
+
+### Final finite certificate and parity frontier
+
+Parts XI–XII provide two further complete companion results. Colour-swap reflection excludes any globally fresh-colour-free state from a shortest fresh-star switch; a geodesic whose interior avoids both fresh colours has odd length. The explicit three-colour Walsh construction on 10,485,760 vertices has nearest-plus-fresh monochrome distance exceeding 2C(n,2) by at least 18,253,086,721. A tiny integer-only certificate checks the concrete parameters and error margin; the graph is not enumerated. The [final author audit](im-results/reconfiguration-agent46/final-frontier-audit-agent46.md) records the exact accepted notes, code and output. Independent persistent nonauthor reviews remain pending for all newly authored companions.

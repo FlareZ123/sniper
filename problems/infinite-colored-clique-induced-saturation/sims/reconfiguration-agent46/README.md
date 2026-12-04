@@ -74,3 +74,13 @@ The existing-colour star formula in Part VI is proved by an ordering objective a
 ## Explicit extremal families and monochromatic-hub obstructions
 
 Parts IX and X supply complete analytical proofs. The Walsh graph on binary vectors x,y has its first colour exactly when x dot y=0. Walsh orthogonality and balanced cotree modules give an explicit cograph-edit lower bound with error O(n^(3/2) log n). This supplies deterministic sharp-leading monochrome, binary-endpoint and star-detour families. The hub obstruction uses exact uniform-cross additivity and shows that three initial colours are the minimum for failure of the proposed nearest-plus-fresh bound. Neither result requires an additional finite census. Their frozen source notes and author-side cross-checks are included in the manifest.
+
+## A concrete finite hub certificate
+
+```sh
+python3 rainbow-finite-hub-certificate.py > rainbow-finite-hub-certificate.json
+```
+
+This integer-only certificate checks the explicit Walsh block parameters 8S,S,S with S=2^20. The resulting three-colour graph has 10,485,760 vertices and its nearest-plus-fresh monochrome distance exceeds 2C(n,2) by at least 18,253,086,721. The program checks exact powers, pair counts and error arithmetic; it does not enumerate the graph or replace the analytical Walsh/additivity proofs. Part XII supplies the complete implication. The separate final-frontier audit pins and accepts the code, output and mathematical derivation.
+
+Part XI proves a colour-swap restriction for arbitrary fresh-star geodesics: a shortest path never becomes globally free of the two fresh colours, and any geodesic whose interior avoids both has odd length. Universal oddness and the general legal-row-distance formula remain open.
