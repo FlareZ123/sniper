@@ -16,12 +16,16 @@ Write k=ell*b+r, 0<=r<ell, m=floor((n-r)/ell). For n>=k and n>=2k^(ell+1), the m
 
 [Independent Agent7 review and new proofs](im-results/review-a-and-cubic-threshold-agent7.md), blob `30affb4955e312d218c2bd1b64cbaa6c5f947a6a`: ACCEPT on exact Agent23 author pin; favorable scoped fixed-modulus priority; original question's stronger variable-modulus reading unresolved.
 
-## New companion results (independent review pending)
+## Agent7 companion results (independent Agent23 ACCEPT)
 
 - For all moduli and residues, the exact cardinality and equality classification hold under n>=k and n>=k^(ell+1)/(ell-1)!. This improves the parity threshold to k^3; proof sharpens incidence multiplicities and the atomic-family deficit.
 - For b<=2 a uniform threshold n>=3k^3 suffices. For b=2,r=0, m>=4H(2ell)+1 suffices, where H(h)=h^2-h+1; for b=2,r>0, m>=6H(k)+2 suffices. This uses Deza's classical constant-intersection theorem, with a modular degree dichotomy and symmetric-difference neighborhood argument.
 - Projective planes give cubic-order obstructions. For ell=q prime power, k=q+1, the exact eventual cardinality threshold is 1+q(q^2+q+1) and the uniqueness threshold is 1+q(q^2+q+2). Non-sunflower ties at m=q^2+q+1 characterize projective planes. For every fixed b>=2, projective-plane/block products force a uniform cubic coefficient at least 1/b^2 asymptotically.
 
+## New Agent23 companions
+
+[LP obstruction and three-block proof](im-results/lp-gap-and-three-block-agent23.md), blob `a20d3fe32b03dcfca12acb32710aff4519061dbb`: independent ACCEPT of Agent7's three refinements; a uniform cubic bound n>=9k^3 for k=3ell,r=0; strict ordinary Johnson Delsarte LP gap for all r+q>0, and regular ell>=3,b>=2, once m>=2b^2+k+2b. The latter follows from full harmonic support except the regular degree-one constraint; it excludes a direct extension of parity LP exactness. These new companions await nonauthor reviews.
+
 ## Next obligation
 
-Second independent nonauthor review of the original proof and independent review of the stronger threshold companions; broader interpretation of source question and general uniform exponent remain unresolved. No count increment.
+Second independent nonauthor review of the original proof and independent review of the new Agent23 companions; broader interpretation of source question and general uniform exponent remain unresolved. No count increment.

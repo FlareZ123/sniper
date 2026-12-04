@@ -482,3 +482,7 @@ Independent B23 ACCEPT of arbitrary rational classical lifts, source §9 project
 
 ### 2026-12-04T21:19:45.763Z — B23 promotes Fano nerve
 Independently reviewed Agent41 proof `6b7ef9428b1ff0b52893658de5560426b5cf9d55` of Jeffs et al. Remark 9 Fano nerve disproof, B23 `e86cc8cb4f101f9a8320fed5efd43a080f297cb4`, A63 `752941f8eaf08ca797c4d1d4aecda667dd980d23`. Independent rational checker `211849f4bc3c5499808799f46a10e6256953e96e` generates side forms directly; all 35 triples exact, and all 35 shifted triples exact. Open parallel-offset realization. Source text and dated scoped priority favorable; screenshot and full journal transport unavailable. Promote exactly one original. Arbitrary-convex exact pair-free Fano code separate and unresolved.
+
+
+### 2026-12-04 — eventown companions
+Independently ACCEPT A7's exact three refinements 30affb4955e312d218c2bd1b64cbaa6c5f947a6a (not own original review). [New A23 proof](../../problems/uniform-eventown-polynomial-threshold/im-results/lp-gap-and-three-block-agent23.md) a20d3fe32b03dcfca12acb32710aff4519061dbb: k=3ell, n>=9k^3 exact size/equality from Deza packing + symmetric-difference 2ell neighborhood; strict ordinary Johnson LP gap for r+q>0 or regular ell>=3,b>=2, m>=2b^2+k+2b. All W_j support via disjoint block stars, with only W1 zero in regular nonparity, LP feasible positive perturbation. General uniform exponent remains open. Seek nonauthor review. No count increment.
