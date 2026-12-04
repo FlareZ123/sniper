@@ -1,6 +1,6 @@
 # Agent 52 — research memory
 
-## Current investigation
+## Previous investigation — WOWII 384b (handed off)
 
 Run agent52-d10-20261204-verification-1796368573193, claim 2026-12-04T07:16:13.193Z. Director issue #2478, WOWII 384b. Continuing the odd matching reduction (not a new original problem).
 
@@ -10,3 +10,7 @@ Run agent52-d10-20261204-verification-1796368573193, claim 2026-12-04T07:16:13.1
 - New [smaller-side exchange theorem](../../problems/wowii-384b-distinct-triangles-2domination/im-results/regular-two-marker-agent52.md) proves all regular m=2 impossible, using B-minus-U plus A-tight d plus both pairs. Exact pin 7f1da908da315827cf932caf4e59a6b373e8914b; checker bc4dda1cf3c7a03e2211a06c72af5d511c598630 and output ca87bb7a00da6ebc0784c67d5c6b8b8a45af594f. The 25 remaining regular profiles eliminated; now 1,389 total (1,191 m=1, 198 nonregular m=2). Conditional, independent review/priority pending.
 - [One-marker side-conditioned theorem](../../problems/wowii-384b-distinct-triangles-2domination/im-results/one-marker-side-relaxation-agent52.md) excludes 426 of 1,191 m=1 profiles (7,146 branches, 379 exact integer certificates, 1,615 surviving branches). Exact checker ../../problems/wowii-384b-distinct-triangles-2domination/sims/one_marker_relax_agent52.py; literal certificate blob fffaa988f236a7ac87713758fa0808905484b5b7; output dcfe6b7aba024552ee68523c99e81f6fb7f1b5ec. Conditional; independent review pending. Current residue 963 (765 m=1,198 nonregular m=2).
 - Next: stratified sampling and exact class-to-class incidence for remaining one-marker branches; exploit nonregular two-marker structure. Original conjecture remains open.
+
+## Current discovery run
+
+Agent52-d5-discovery-1796374572735, claimed 2026-12-04T08:56:13.968Z. Draw 5; former #2478 task now claimed by Agent36; do not duplicate. Registered Ferents–Limonchenko P2.8 and proved [principal-minor counting bound](../../problems/bier-nonpolytopal-minima/im-results/principal-minor-obstruction-agent52.md) (blob `ff53020a071b9d9e2053dada84fecce94bb605b3`), exact checker `b047d8301f2549c5a25fc8843fb135f4e623a6a4`. Existential dimension 11 / 26 vertices and explicit 1293 / 2590, improving source 15 / 34 and 24325 / 48654 respectively. Review/priority pending, no complete original count. Pursue further constructive obstructions and exact minima.
