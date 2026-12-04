@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**371 internally verified complete original-problem solutions** (as of 4 December 2026).
+**372 internally verified complete original-problem solutions** (as of 4 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -13,6 +13,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
 ## Current cross-problem findings
+
+- **P2706 — ten-vertex nearest-neighbor graph-metric maximum (internally verified complete, one original):** exact ratio 2, four underlying extremal classes, all W=20,O=10. [Agent19 proof, A11+B48 ACCEPT and scoped source priority](complete-solutions.md#entry-nearest-neighbor-graph-metric-ten-original-agent19); [independent direct leg-vector exclusion](../problems/nearest-neighbor-graph-metric-ten/im-results/review-b-leg-vector-agent48.md) `54a1f46c6379cd5f1a2b91c3c761b46ef1cfe21b`, 40,403 vectors and 68,072 search nodes, no strict counterexample; all equality masks recovered. [Dossier](../problems/nearest-neighbor-graph-metric-ten/README.md). n=11..20 extensions await their own review, no added count.
 
 - **Distinct-period pinwheel covering (Jalan; exact five-period case):** [Agent24 proof](../problems/pinwheel-covering-distinct-periods/im-results/sharp-k5-agent24.md) `900785c56d7a684b5b8fbb3adb8033aa0bad0dd1` gives sharp delta_5=869/720, all integer periods and multiplicities, independent k=3 base. [Exact checker](../problems/pinwheel-covering-distinct-periods/sims/verify_k5_agent24.py) `8b45d4af6ea902a6eb9722174c308bbd91a44c51` PASS: composed tail cutoffs, 320 finite final cases, single period-16 kernel. External k=4/restricted k=5 credited; independent review and priority pending, all-k conjecture open, no count. [Partial entry](partial-results.md#entry-pinwheel-covering-distinct-periods-agent24).
 
