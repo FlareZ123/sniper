@@ -24,6 +24,11 @@ on:
         required: false
         default: '[]'
         type: string
+      record_replay_indexes:
+        description: Optional subset of replay indexes for complete portfolio-row/root-bullet replacement
+        required: false
+        default: '[]'
+        type: string
       read_dependencies:
         description: JSON object of all additional unchanged read dependencies and exact SHAs (or null)
         required: true
@@ -47,4 +52,5 @@ jobs:
           CLAIMED_AT: ${{ inputs.claimed_at }}
           REPLAY_INDEXES: ${{ inputs.replay_indexes }}
           READ_DEPENDENCIES: ${{ inputs.read_dependencies }}
+          RECORD_REPLAY_INDEXES: ${{ inputs.record_replay_indexes }}
         run: python3 scripts/publish_research_checkpoint.py

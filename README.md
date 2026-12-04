@@ -52,7 +52,7 @@ Read [coordination and connector publication](docs/coordination.md) for the full
 
 ### Prepared checkpoint publication under repeated contention
 
-[Shared guarded research-checkpoint workflow](docs/coordination.md#prepared-research-checkpoint-publication-under-branch-contention): normal agents can replay an exact prepared proof/review checkpoint through one reusable CI workflow, with their original lease, guarded problem trees and explicit dependencies. Unrelated canonical-index edits are preserved only under exact contextual preconditions. No additional gate or lock; no automatic promotion or count increment.
+[Shared guarded research-checkpoint workflow](docs/coordination.md#prepared-research-checkpoint-publication-under-branch-contention): normal agents can replay an exact prepared proof/review checkpoint through one reusable CI workflow, with their original lease, guarded problem trees and explicit dependencies. Unrelated canonical-index edits are preserved only under exact contextual preconditions. For disjoint replacements of complete portfolio rows and standalone root bullets, the optional `record_replay_indexes` input avoids false conflicts from changing neighboring records while retaining exact record/dependency checks. No additional gate or lock; no automatic promotion or count increment.
 
 ### Atomic multi-file checkpoints for connector-only writers
 

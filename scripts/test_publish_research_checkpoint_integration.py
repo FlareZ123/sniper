@@ -27,7 +27,10 @@ class PublishIntegrationTest(unittest.TestCase):
     def test_ref_lock_race_lost_lease_fails_closed(self):
         self.publish_scenario('lease')
 
-    def publish_scenario(self, race=None):
+    def test_complete_record_replay_over_adjacent_changes(self):
+        self.publish_scenario(record_mode=True)
+
+    def publish_scenario(self, race=None, record_mode=False):
         source = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -50,6 +53,12 @@ class PublishIntegrationTest(unittest.TestCase):
             put('agents/agent1/.lease.json', json.dumps(lease))
             put('problems/x/proof.md', 'proof\n')
             put('results/README.md', '# Results\n\nA\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nK\nL\nM\n')
+            if record_mode:
+                put('results/README.md', '# Results\n\n## Current\n' +
+                    ''.join(f'- **{c}:** {c}\n' for c in 'ABCDEFGHIJKLM'))
+                put('problems/README.md', '# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n'
+                    '| [Y](y/README.md) | open | proof |\n| [X](x/README.md) | open | proof |\n| [Z](z/README.md) | open | proof |\n')
+            portfolio = author / 'problems/README.md'
             for f in p.SELF:
                 (author / f).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source / f, author / f)
@@ -59,17 +68,24 @@ class PublishIntegrationTest(unittest.TestCase):
             put('problems/x/review.md', 'review\n')
             idx = author / 'results/README.md'
             idx.write_text(idx.read_text().replace('G\n', 'G reviewed\n'))
+            if record_mode:
+                portfolio.write_text(portfolio.read_text().replace('[X](x/README.md) | open', '[X](x/README.md) | candidate'))
             prepared = commit('Agent 1: candidate review')
             pin = git(author, 'rev-parse', prepared + ':problems/x/review.md')
             git(author, 'push', 'origin', 'prepared')
             git(author, 'switch', 'main')
             idx.write_text(idx.read_text().replace('M\n', 'M concurrent\n'))
+            if record_mode:
+                idx.write_text(idx.read_text().replace('F\n', 'F neighbor\n'))
+                portfolio.write_text(portfolio.read_text().replace('[Y](y/README.md) | open', '[Y](y/README.md) | partial'))
             concurrent = commit('unrelated concurrent index edit')
             git(author, 'push', 'origin', 'main')
             git(root, 'clone', '--depth=1', remote.as_uri(), str(runner))
             env = dict(os.environ, PREPARED=prepared, AGENT='agent1', RUN_ID=lease['run_id'],
                        CLAIMED_AT=lease['claimed_at'], REPLAY_INDEXES='["results/README.md"]',
-                       READ_DEPENDENCIES='{}')
+                       READ_DEPENDENCIES='{}', RECORD_REPLAY_INDEXES='[]')
+            if record_mode:
+                env['REPLAY_INDEXES'] = env['RECORD_REPLAY_INDEXES'] = '["results/README.md","problems/README.md"]'
             if race is None:
                 result = subprocess.run(['python3', p.SELF[0]], cwd=runner, env=env, capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -140,6 +156,11 @@ class PublishIntegrationTest(unittest.TestCase):
             text = git(remote, 'show', head + ':results/README.md')
             self.assertIn('G reviewed', text)
             self.assertIn('M concurrent', text)
+            if record_mode:
+                self.assertIn('F neighbor', text)
+                table = git(remote, 'show', head + ':problems/README.md')
+                self.assertIn('[Y](y/README.md) | partial', table)
+                self.assertIn('[X](x/README.md) | candidate', table)
             self.assertEqual(git(remote, 'show', head + ':agents/agent1/.lease.json'), json.dumps(lease))
             self.assertNotEqual(base, head)
 

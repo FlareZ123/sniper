@@ -3,6 +3,7 @@
 Optional publication fallback. No mathematical review or new lease is implied.
 """
 import collections
+from dataclasses import dataclass
 import datetime as dt
 import difflib
 import json
@@ -15,6 +16,7 @@ INDEXES = frozenset({"problems/README.md", "results/README.md",
     "results/complete-solutions.md", "results/candidate-solutions.md",
     "results/partial-results.md", "results/extended-synthesis.md",
     "results/current-findings-detail.md"})
+RECORD_INDEXES = frozenset({"problems/README.md", "results/README.md"})
 SELF = ("scripts/publish_research_checkpoint.py",
         ".github/workflows/publish-research-checkpoint.yml")
 SHA = re.compile(r"[0-9a-f]{40}")
@@ -133,6 +135,112 @@ def make_hunks(old, new, path):
     return hunks
 
 
+
+@dataclass(frozen=True)
+class RecordReplay:
+    edits: tuple
+
+
+def record_lines(data, path):
+    """Return complete eligible record identities, keyed by line position."""
+    data.decode("utf-8")
+    lines = data.splitlines(keepends=True)
+    plain = [line.rstrip(b"\r\n") for line in lines]
+    records = {}
+    if path == "problems/README.md":
+        header = b"| Problem | Status | Current result / next obligation |"
+        headers = [i for i, line in enumerate(plain) if line == header]
+        require(len(headers) == 1, "Expected one portfolio table header")
+        h = headers[0]
+        require(h + 1 < len(plain) and re.fullmatch(rb"\|(?:\s*:?-{3,}:?\s*\|){3}\s*", plain[h+1]),
+                "Missing portfolio table separator")
+        i = h + 2
+        while i < len(plain) and plain[i].startswith(b"|"):
+            row = plain[i]
+            first = re.match(rb"^\|\s*\[[^\]]+\]\(([^()\s]+)\)", row)
+            require(row.endswith(b"|") and sum(len(s) % 2 == 0 for s in re.findall(rb"(\\*)\|", row)) == 4
+                    and first is not None, "Malformed portfolio row")
+            target = first.group(1).split(b"#", 1)[0].split(b"?", 1)[0]
+            require(re.fullmatch(rb"[a-z0-9][a-z0-9-]*/[^\s]+", target)
+                    and all(p not in {b"", b".", b".."} for p in target.split(b"/")),
+                    "Noncanonical portfolio problem link")
+            records[i] = first.group(0)
+            i += 1
+        require(records and not any(line.startswith(b"|") for line in plain[i:]),
+                "Empty or detached portfolio table")
+    elif path == "results/README.md":
+        # Only standalone top-level bold-led bullets, never a partial paragraph,
+        # a count line, a multi-line block or a heading. A section move fails.
+        require(not any(line.lstrip().startswith((bytes([96])*3, b"~~~")) for line in plain),
+                "Fenced index content not supported by complete-record replay")
+        heading = re.compile(rb"^#{1,6} ")
+        bullet = re.compile(rb"^- \*\*(.+?)\*\*")
+        next_nonblank = None
+        ends = set()
+        for i in range(len(plain) - 1, -1, -1):
+            if next_nonblank is None or next_nonblank.startswith(b"- ") or heading.match(next_nonblank):
+                ends.add(i)
+            if plain[i].strip():
+                next_nonblank = plain[i]
+        section = None
+        for i, line in enumerate(plain):
+            if heading.match(line):
+                section = line
+            m = bullet.match(line)
+            if m and section is not None and i in ends:
+                records[i] = (section, m.group(0))
+    else:
+        raise ValueError("Unsupported complete-record replay index: " + path)
+    return lines, records
+
+
+def replay_records(data, plan, path):
+    lines, records = record_lines(data, path)
+    positions = collections.defaultdict(list)
+    for pos, key in records.items():
+        positions[key].append(pos)
+    last = -1
+    for key, old, new in plan.edits:
+        matches = positions[key]
+        require(len(matches) == 1 and matches[0] > last and lines[matches[0]] == old,
+                "Changed, moved or ambiguous complete index record: " + path)
+        last = matches[0]
+        lines[last] = new
+    result = b"".join(lines)
+    after_lines, after_records = record_lines(result, path)
+    require(after_records == records and len(after_lines) == len(lines),
+            "Complete-record replay changed index structure: " + path)
+    before, after = anchor_counts(data), anchor_counts(result)
+    require(all(n <= max(1, before[a]) for a, n in after.items()),
+            "Duplicate explicit catalog anchor introduced: " + path)
+    return result
+
+
+def make_record_replay(old, new, path):
+    """Select only pure same-identity complete-record replacements."""
+    try:
+        a, ak = record_lines(old, path)
+        b, bk = record_lines(new, path)
+    except (ValueError, UnicodeError):
+        return None
+    if len(a) != len(b) or ak != bk:
+        return None
+    counts = collections.Counter(ak.values())
+    edits = []
+    for i, (left, right) in enumerate(zip(a, b)):
+        if left == right:
+            continue
+        if i not in ak or counts[ak[i]] != 1:
+            return None
+        edits.append((ak[i], left, right))
+    if not edits:
+        return None
+    plan = RecordReplay(tuple(edits))
+    require(replay_records(old, plan, path) == new,
+            "Prepared complete-record replay cannot be reconstructed: " + path)
+    return plan
+
+
 def check_lease(ref, agent, lease):
     path = f"agents/{agent}/.lease.json"
     require(mode(ref, path) == "100644" and json.loads(read(ref, path)) == lease,
@@ -143,7 +251,9 @@ def check_lease(ref, agent, lease):
     require(0 <= age < 6000, "Lease is future-dated or at least 100 minutes old")
 
 
-def prepare(parent, prepared, agent, replay, guards):
+def prepare(parent, prepared, agent, replay, guards, record_replay=()):
+    require(set(record_replay) <= (set(replay) & RECORD_INDEXES),
+            "Record replay must be a supported subset of replay indexes")
     changes = diff_paths(parent, prepared)
     require(1 <= len(changes) <= 100, "Expected 1-100 prepared file changes")
     require(len({p for _, p in changes}) == len(changes), "Duplicate prepared paths")
@@ -162,7 +272,12 @@ def prepare(parent, prepared, agent, replay, guards):
         hunks = None
         if path in replay:
             require(m0 == m1 == "100644", "Canonical replay requires ordinary text index")
-            hunks = make_hunks(read(parent, path), read(prepared, path), path)
+            original, revised = read(parent, path), read(prepared, path)
+            if path in record_replay:
+                hunks = make_record_replay(original, revised, path)
+                print("Index replay mode:", path, "complete-record" if hunks else "strict-context fallback", flush=True)
+            if hunks is None:
+                hunks = make_hunks(original, revised, path)
         specs[path] = (old, new, m0, m1, hunks)
         if path.startswith("problems/") and path != "problems/README.md":
             root = "/".join(path.split("/")[:2])
@@ -187,7 +302,9 @@ def build_tree(head, specs, guards):
         if hunks is None:
             require(obj(head, path) == old, "Related file changed: " + path)
         else:
-            new = git("hash-object", "-w", "--stdin", data=replay_hunks(read(head, path), hunks, path)).stdout.decode().strip()
+            current = read(head, path)
+            revised = replay_records(current, hunks, path) if isinstance(hunks, RecordReplay) else replay_hunks(current, hunks, path)
+            new = git("hash-object", "-w", "--stdin", data=revised).stdout.decode().strip()
         if new is None:
             git("update-index", "--force-remove", "--", path)
         else:
@@ -228,10 +345,14 @@ def main():
     lease = {"run_id": os.environ["RUN_ID"], "claimed_at": os.environ["CLAIMED_AT"]}
     require(bool(lease["run_id"]), "Empty run ID")
     replay = json.loads(os.environ["REPLAY_INDEXES"])
+    record_replay = json.loads(os.environ.get("RECORD_REPLAY_INDEXES", "[]"))
     guards = json.loads(os.environ["READ_DEPENDENCIES"])
     require(isinstance(replay, list) and all(isinstance(p, str) and p in INDEXES for p in replay)
             and len(set(replay)) == len(replay) and isinstance(guards, dict) and len(guards) <= 100,
             "Invalid replay indexes or read dependencies")
+    require(isinstance(record_replay, list) and all(isinstance(p, str) and p in RECORD_INDEXES for p in record_replay)
+            and len(set(record_replay)) == len(record_replay) and set(record_replay) <= set(replay),
+            "Invalid record replay indexes")
     trusted = out("rev-parse", "HEAD")
     trusted_blobs = {p: obj(trusted, p) for p in SELF}
     require(all(trusted_blobs.values()), "Missing trusted publication infrastructure")
@@ -243,7 +364,7 @@ def main():
     check_lease(parent, agent, lease)
     message = out("show", "-s", "--format=%s", prepared)
     require(message.startswith(f"Agent {agent[5:]}: "), "Prepared title must use claimed agent prefix")
-    specs, guards = prepare(parent, prepared, agent, replay, guards)
+    specs, guards = prepare(parent, prepared, agent, replay, guards, record_replay=record_replay)
     git("config", "user.name", "github-actions[bot]")
     git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
     for attempt in range(1, 21):

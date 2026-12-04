@@ -126,6 +126,76 @@ class ExactReplayTest(unittest.TestCase):
             p.make_hunks(old, new, self.index)
 
 
+    def test_complete_portfolio_rows_preserve_adjacent_edits(self):
+        path = 'problems/README.md'
+        prefix = b'# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n'
+        a = b'| [A](a/README.md) | open | a |\n'
+        b = b'| [B](b/README.md) | open | b |\n'
+        c = b'| [C](c/README.md) | open | c |\n'
+        old = prefix + a + b + c + b'\nfooter\n'
+        replacement = b.replace(b'open', b'candidate')
+        new = old.replace(b, replacement)
+        current = old.replace(a, a.replace(b'open', b'partial')).replace(c, c.replace(b'open', b'complete'))
+        with self.assertRaisesRegex(ValueError, 'index context'):
+            p.replay_hunks(current, p.make_hunks(old, new, path), path)
+        plan = p.make_record_replay(old, new, path)
+        self.assertIsInstance(plan, p.RecordReplay)
+        self.assertEqual(p.replay_records(current, plan, path), current.replace(b, replacement))
+        for bad in (current.replace(b, b.replace(b'open', b'changed')),
+                    current.replace(b, b+b), current.replace(b, b'\n'+b),
+                    current.replace(b, b.replace(b'[B]', b'[Other]')),
+                    current.replace(b, b.replace(b'b |', b'b | extra |'))):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                p.replay_records(bad, plan, path)
+        self.assertIsNone(p.make_record_replay(old, new.replace(b'[B]', b'[Other]'), path))
+        self.assertIsNone(p.make_record_replay(old, new.replace(c, c+c), path))
+
+    def test_complete_root_bullet_preserves_neighbors_and_unrelated_count(self):
+        path = 'results/README.md'
+        old = b'# Results\n\n**10 complete**\n\n## Current\n- **A:** a\n- **B:** b\n- **C:** c\n'
+        new = old.replace(b'B:** b', b'B:** reviewed')
+        current = old.replace(b'A:** a', b'A:** proof').replace(b'**10', b'**11')
+        plan = p.make_record_replay(old, new, path)
+        self.assertIsInstance(plan, p.RecordReplay)
+        self.assertEqual(p.replay_records(current, plan, path), current.replace(b'B:** b', b'B:** reviewed'))
+        for bad in (current.replace(b'- **C', b'  continuation\n- **C'),
+                    current.replace(b'- **B', b'## Different\n- **B'),
+                    current.replace(b'- **C', b'- **B:** duplicate\n- **C'),
+                    current.replace(b'B:** b', b'B:** changed')):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                p.replay_records(bad, plan, path)
+        self.assertIsNone(p.make_record_replay(old, new.replace(b'**10', b'**11'), path))
+        self.assertIsNone(p.make_record_replay(old, new.replace(b'**B:', b'**Other:'), path))
+        self.assertIsNone(p.make_record_replay(old, new + b'  continuation\n', path))
+        self.assertIsNone(p.make_record_replay(old, new, 'results/candidate-solutions.md'))
+
+    def test_record_replay_opt_in_and_problem_guard(self):
+        path = 'problems/README.md'
+        self.put(path, '# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n'
+                       '| [X](x/README.md) | open | proof |\n| [Y](y/README.md) | open | proof |\n')
+        base = self.commit('portfolio fixture')
+        self.put(path, Path(path).read_text().replace('| open | proof |', '| candidate | proof |', 1))
+        self.put('problems/x/review.md', 'exact review bytes\n')
+        prepared = self.commit('Agent 1: candidate review')
+        specs, guards = p.prepare(base, prepared, 'agent1', [path], {}, record_replay=[path])
+        strict, strict_guards = p.prepare(base, prepared, 'agent1', [path], {})
+        with self.assertRaisesRegex(ValueError, 'Record replay'):
+            p.prepare(base, prepared, 'agent1', [], {}, record_replay=[path])
+        self.git('reset', '--hard', base)
+        self.put(path, Path(path).read_text().replace('[Y](y/README.md) | open', '[Y](y/README.md) | partial'))
+        head = self.commit('neighbor changed')
+        tree = p.build_tree(head, specs, guards)
+        self.assertIn(b'[Y](y/README.md) | partial', p.read(tree, path))
+        self.assertIn(b'[X](x/README.md) | candidate', p.read(tree, path))
+        self.assertEqual(p.obj(tree, 'problems/x/review.md'), p.obj(prepared, 'problems/x/review.md'))
+        with self.assertRaisesRegex(ValueError, 'index context'):
+            p.build_tree(head, strict, strict_guards)
+        self.put('problems/x/proof.md', 'changed proof\n')
+        head = self.commit('same problem changed')
+        with self.assertRaisesRegex(ValueError, 'Read dependency changed'):
+            p.build_tree(head, specs, guards)
+
+
 
 class PushRejectionTest(unittest.TestCase):
     def test_exact_ref_lock_and_non_fast_forward_rejections(self):
