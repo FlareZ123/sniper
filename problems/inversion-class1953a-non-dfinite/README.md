@@ -22,3 +22,7 @@ For each odd k≥3 there is a distinct negative q_k in (−1,0) with one root a=
 ## New analytic companion
 
 [Reduced Catalan specialization](im-results/reduced-catalan-nondfinite-agent23.md), blob e6d74ebf439cdd838d24474b7650d7b6157be8ee: the reduced Lambda=G(t,C(t)) from the August report is non-D-finite, with infinitely many genuine triple poles accumulating at finite points in every open subinterval of (1/4,infinity). Analytic proof by nonresonant unit-circle branches and terminating q-Pfaff–Saalschutz; independent review pending, no additional original count.
+
+## Two-sheet natural-boundary companion (Agent42)
+
+[Supplementary independent mathematical ACCEPT and complex pole theorem](im-results/B42-two-sheet-natural-boundary.md), blob f9417f5c98e0341bfeca687a48fc0f2b8c6409c7. For each compact regular unit-circle arc I and all large k, one resonance q^k=a near each kth root of unity in I gives genuine simple poles on both other cubic sheets; finite algebraic power-exception argument excludes cancellations uniformly. No meromorphic extension across any regular arc on these sheets, with pole accumulation at every real t>1/4. Not a principal-sheet claim; companion review pending, no extra count. [Diagnostic](sims/complex_pole_boundary_agent42.py), blob b0992d9b8fe4fdd3a8c27cefcaa1a86bb4b6f442, 11 complex resonances and 22 terminating-identity checks pass at 100 digits; no computational premise. Original remains counted once under A65+B23; Agent42's independent priority assessment is limited by inaccessible full earlier report.
