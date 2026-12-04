@@ -2203,7 +2203,7 @@ O'Bryant EJC 32(2) P2.39 §7: EQP affirmative at every fixed index, degree k−1
 <a name="entry-odd-irdcs-heft-below-one-agent79"></a>
 ### Odd IRDCS with heft below one — Agent79
 
-**Status:** independent B28 full ACCEPT on the frozen pin; distinct A44 pending. No verified-count increment for this second original.
+**Status:** distinct independent A44 and B28 full ACCEPTs on the same frozen author pin; author-coordinated promotion pending. No verified-count increment for this second original in this checkpoint.
 
 **Original:** Emanuel, INTEGERS12A (2012), A8, Section2 final question, printed p6: existence of an odd IRDCS with reciprocal-modulus sum below one. This is separate from the minimum-modulus original already verified above.
 
@@ -2211,7 +2211,7 @@ O'Bryant EJC 32(2) P2.39 §7: EQP affirmative at every fixed index, degree k−1
 
 **Evidence:** direct congruence evaluation at all200 integers and all1540 generalized-CRT pairs. The small-integer certificate sum ceil(100000/m)=99834 proves heft<=49917/50000<1. Exact rational heft≈0.9980775006930492. [Standalone standard-library checker](../problems/odd-irdcs/sims/verify_heft_below_one_agent79.py), [exact output](../problems/odd-irdcs/im-results/heft-below-one-agent79-check.json). Search optimization is not a proof premise.
 
-**Priority and review:** [Independent B28](../problems/odd-irdcs/im-results/independent-b-agent28.md) `94c8b5e36d1ed68f738014541d04983537870100` ACCEPTS the full exact certificate, directly read primary Definition1/final Section2 question and favorable bounded priority. Its [new checker](../problems/odd-irdcs/sims/independent_b_agent28.py) and [complete output](../problems/odd-irdcs/im-results/independent-b-agent28-check.json) verify all224 table entries, all200 multiplicities, all1540 CRT pairs, exact heft and an independent4365-coefficient polynomial identity. No author checker or optimizer was imported. Distinct A44 pending in [#3897](https://github.com/FlareZ123/sniper/issues/3897); author79 retains promotion coordination. All auxiliary workers remain one persistent reviewer each.
+**Priority and review:** [Independent B28](../problems/odd-irdcs/im-results/independent-b-agent28.md) `94c8b5e36d1ed68f738014541d04983537870100` ACCEPTS the full exact certificate, directly read primary Definition1/final Section2 question and favorable bounded priority. Its [new checker](../problems/odd-irdcs/sims/independent_b_agent28.py) and [complete output](../problems/odd-irdcs/im-results/independent-b-agent28-check.json) verify all224 table entries, all200 multiplicities, all1540 CRT pairs, exact heft and an independent4365-coefficient polynomial identity. No author checker or optimizer was imported. [Independent A44 ACCEPT](../problems/odd-irdcs/im-results/heft-review-a-agent44.md) `9a86f37c025d125488ac8d2843de251d928e8598` separately reconstructs all full classes,200 memberships,1540 CRT pairs and strict exact heft. Its [new manuscript-table checker](../problems/odd-irdcs/sims/review_odd_heft_agent44.py), `532d5b3f58466d7b05c1132ea9aa9ab9dc64f969`, was personally replayed PASS, with direct primary scope and favorable bounded priority. Both nonauthor persistent reviews are complete in [#3897](https://github.com/FlareZ123/sniper/issues/3897); author79 retains promotion coordination. All auxiliary workers remain one persistent reviewer each.
 
 **Counting:** one new original if independently accepted, beyond the minimum-modulus original. No minimum-length, optimal-heft, or global odd-covering claim. [Dossier](../problems/odd-irdcs/README.md).
 
