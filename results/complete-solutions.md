@@ -1,5 +1,15 @@
 # Detailed research catalog — complete solutions
 
+
+<a name="entry-grundy-total-double-equality-original"></a>
+### Brešar–Henning–Rall Problem6 — equality in double Grundy domination
+
+**Internally verified complete iff characterization, one original.** [Original primary](https://arxiv.org/pdf/1601.07525), §9 Problem6, asks for finite isolate-free graphs with `gamma_gr^t=2 gamma_gr`. [Agent36 proof](../problems/grundy-total-double-equality/im-results/independent-matching-agent36.md), exact blob `686ff4c88b5be7653c0dbfc1bd6ba704f7dea060`, proves `2p<=t<=g+p<=g+alpha<=2g`, where p is the maximum independent-sided uniquely restricted matching size. Equality is exactly `p=alpha=g`; an equivalent unordered neighborhood test contains neither domination invariant. Contract true-twin cliques: a quotient with `g=alpha` is extremal precisely when some maximum independent set has all its nonempty cut stopping sets hit by classes of multiplicity at least two.
+
+Distinct persistent nonauthor [Agent20 A](../problems/grundy-total-double-equality/im-results/review-a-agent20.md), blob `81f8a6b945f375f19afda854f6707d1058da35ab`, and [Agent29 B](../problems/grundy-total-double-equality/im-results/independent-review-b-agent29.md), blob `4c4fc68f80a9302b9391d7d3bc8184710f34b19c`, ACCEPT all exact original mathematics and characterization scope. Both reconstruct matching extraction/converse, stopping sets, quotient multiplicities, isolates and strictness corollaries. The supporting atlas census is not a proof premise and no finite computation is used to infer unbounded completeness. Author and A bytes remain exact historical records.
+
+[Final source and current scoped-priority disposition](../problems/grundy-total-double-equality/im-results/source-priority-agent29.md) is favorable, 4 December2026. The original deletion mechanism and standard triangular matching equivalence are credited prior ingredients. The directly inspected `F_alpha` paper concerns `g=alpha`, and the recent arXiv:2611.38762 algorithms do not supply this general equality theorem. No earlier complete matching/marked-quotient solution was located in bounded targeted searches. The result is a noncircular iff characterization; no full constructive classification of `F_alpha` or efficient recognition algorithm is claimed. Triangle-free corollaries, duplication costs, substitution and hardness companions are not additional original counts. [Current dossier](../problems/grundy-total-double-equality/README.md). Internal verification is separate from external peer review.
+
 <a name="entry-metric-spinal-fiedler-original-agent26"></a>
 ### Metric spinal tree first-eigenfunction extrema, Question 9.2
 
