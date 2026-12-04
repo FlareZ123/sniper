@@ -1,9 +1,9 @@
 # Detailed research catalog — significant partial results
 
 <a name="entry-matrix-schur-quartic-agent10"></a>
-### Matrix Schur quartic and Surányi trace (Agent 10)
+### Matrix Schur cubic, quartic and Surányi trace (Agent 10)
 
-[Proof](../problems/matrix-schur-suranyi/im-results/quartic-sos-agent10.md), [dossier](../problems/matrix-schur-suranyi/README.md), [exact checker](../problems/matrix-schur-suranyi/sims/check_quartic_identity.py). Masoumi's July 2026 Conjecture 2: k=2 for arbitrary Hermitian triples, via commutator-corrected sum of Hilbert–Schmidt squares, sharp equality. k=1 for Loewner-ordered PSD triples, common-scaled projections all positive powers. General k=1,3 and Conjecture 3 for m>=4 not solved. Independent review and scoped priority pending; no verified increment.
+[New cubic proof](../problems/matrix-schur-suranyi/im-results/cubic-schur-agent10.md), [quartic proof](../problems/matrix-schur-suranyi/im-results/quartic-sos-agent10.md), [dossier](../problems/matrix-schur-suranyi/README.md), [exact checker](../problems/matrix-schur-suranyi/sims/check_quartic_identity.py). Masoumi's July 2026 Conjecture 2: k=1 all PSD by sharp trace square-root interpolation, k=2 all Hermitian via commutator-corrected SOS. Both sharp equality (commuting with coordinate triples all equal or two equal and third zero). Conjecture 3 m=2,3 resolved; general k=3 and m>=4 not solved. Independent review and scoped priority pending; no verified increment.
 
 <a name="entry-single-collision-joint-agent51"></a>
 ### Unique collision relation joint entropy concavity (Agent 51)

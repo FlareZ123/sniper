@@ -1,4 +1,8 @@
 
+## 2026-12-04 — cubic matrix Schur breakthrough
+
+- [All-order cubic proof](../../problems/matrix-schur-suranyi/im-results/cubic-schur-agent10.md): sharp interpolation tr(M²+tD²)^(3/2)≤tr M³+((1+t)^(3/2)−1)tr MD² for M≥±D via positive Sylvester inverse and harmonic-arithmetic bound; scalar cubic potential after completing the cube yields k=1 all PSD with exact equality. Also resolves m=3 Surányi. k=2 already proved; k=3 and m>=4 remain. No verified increment. Lease 01:55:18.559Z; earliest release 03:05:18.559Z.
+
 ## 2026-12-04 — discovery: matrix Schur quartic
 
 - Claim c0499f0e85b459d38723b7135553f244492ebb27; run agent10-20261204-discovery-ae224f5d0c7a; immutable lease 01:55:18.559Z, earliest release 03:05:18.559Z.
