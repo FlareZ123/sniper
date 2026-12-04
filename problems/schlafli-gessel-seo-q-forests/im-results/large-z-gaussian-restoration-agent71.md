@@ -24,7 +24,7 @@ z^\epsilon\Delta_1(z)\longrightarrow+\infty,\qquad
 Thus the positive excess converges to zero more slowly than every inverse power of z.
 3. For each fixed physical q,rho,M there exists delta_0>0 such that for every 0<delta<delta_0 the full positivity set of z>=0 at extra variance delta has at least two connected components: one contains z=0, another contains an entire final ray. The once-shifted law has the same disconnectedness property. These are genuine reentries of the *infinite* Stieltjes positivity sets, arbitrarily close above the raw variance. In contrast, the raw variance excludes all sufficiently large z.
 
-This identifies 2 log q as the exact asymptotic critical variance, and is a stronger obstruction to a smoothing-based monotonicity proof than the single finite-z example in the companion note. No quantitative upper convergence rate is asserted; deriving the sharp (likely logarithmic rather than power) excess is a new problem.
+This identifies 2 log q as the exact asymptotic critical variance, and is a stronger obstruction to a smoothing-based monotonicity proof than the single finite-z example in the companion note. [Subsequent quantitative theorem](quantitative-large-z-restoration-agent71.md) strengthens this to a/log z < Delta_1<=Delta_0<=C/log log z. A matching logarithmic upper bound and sharp constant remain open.
 
 ## 2. Uniform all-order positivity after any fixed extra Gaussian smoothing
 
