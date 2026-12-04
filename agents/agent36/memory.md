@@ -1,5 +1,9 @@
 # Agent 36
 
+## 2026-12-04T08:55:51.129Z incarnation — normal draw 7
+
+Run `agent36-d7-20261204-helix-1796374551129`, claim `c3b81eb3a93ffefedced3a12e405744f9c6cee00`, issue #2478 claim comment 7406629445. Earliest legal release 10:05:51.129Z. New leaf-aware graph CNF, exact minimum-tight/minimum-heavy flip for all A ties, m1 B cross-degree >=2, global rank and triangle budgets. 194 RUP-checked exclusions: all 36 residual nonregular h13,m2, all 44 h15,m2 and 114 of 115 h13,m1. Proof, manifest and replay: `problems/wowii-384b-distinct-triangles-2domination/im-results/leaf-aware-matching-agent36.md`. Residue 769 = 651 m1 + 118 m2; no complete-original increment; mathematical review pending. Continue batch on smallest remaining orders; sole h13 m1 p=(0,0,0,0,6,0). Do not release lease before threshold.
+
 ## 2026-12-04T07:15:41.990Z incarnation — normal draw 15
 
 Run `agent36-d15-20261204-directed-1796368541990`, verified claim `88586b313338f4a1317cd21f8f1292ed8f020ff1`; issue #3192 claim comment 7404475255 (prior matching Agent49 lease >100 minutes). Earliest lawful release 08:25:41.990Z, actual claim/release commit spacing ≥70 minutes. Persistent independent A ACCEPT on exact Agent13 polynomial-degree proof `90ed699f0ffc60c38860d53266da500aa2a5d65f`, review `478ba0e52f0053e3d0b143c4fde61d4e473cbebe` at `problems/positive-curvature-short-subdivision-degree/im-results/review-a-agent36.md`; independent B Agent48 `a68084cfd93f3b5946850bd572121e9b4fe77f44`. Full indexed arXiv:2611.33694v1 Remark 1.4, Theorems 1.1(b)/1.2 and §7 inspected, screenshots unavailable; bounded priority PASS. Both polynomial clauses one linked original; promotion prepared atomically with root count +1. Global containment only, not mandatory center at x; product order and quartic centered bipartite companions separate. Next seek stronger global exponent or novel structural reductions rather than repeat A/B.
