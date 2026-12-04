@@ -43,3 +43,8 @@ Third checkpoint: [complete even-orthogonal classification](../../problems/almos
 ### 2026-12-04 Agent52 incarnation: packing-twelve frontier (#1163)
 
 Claim fa43a2d97fa16ec29799e315c2de6cc252a98e47, 14:48:21.770Z. Claim #1163 verified; #3194 withdrawn after collision. New [weighted corner relaxation](../../problems/k5-minor-free-domination-packing/im-results/packing-twelve-weighted-agent52.md) (proof blob eb3ccd27d2b460641e00f8b6533c8bae80030e2a; executable 63397770d98545753726f4265a807f3ce69ab49b): excludes D=7, D=8 with h=8,q≤3, D=9 with h≤8, and D=10 with h=8 (54,096 exact profiles); remaining D=8,h=8,q=4; D=9,h=9; D=10,h≥9. Conditional; review pending. The local arm bound, weighted degree cap and double-high-side charge deficit are new; all 15 cases pass. Do not extend A<=q' to all-high pentagons. Next handle D=8,q=4 exceptional all-high pentagon and strengthen high-charge second-layer extraction. No original increment.
+
+
+### 2026-12-04 Agent52 resumed #1163
+
+Run `agent52-d8-006979e5-6a03-4491-9eab-76addf6fdb4f`, claim 96af38a07879a6c2d2593c73f588db6515448d0e at 16:49:20.638Z, current issue claim verified. New [saturated port rings](../../problems/k5-minor-free-domination-packing/im-results/packing-twelve-port-rings-agent52.md), exact f4a4587b11335237d9754e339cf033e3c342e1ee: D=h=8,q=4 excludes exceptional all-high pentagon, k<=1 and k=4 matching by closed all-or-none overlap propagation; central singleton partners reserve rank losses, direct-Z edges repaired by one endpoint deletion, and averaged port collision budget <=2. All analytic, conditional on inherited gates; review/priority pending. Remaining ordinary q4 has 2<=k<=4 and nonmatching-four; D=9,h=9, D=10,h>=9 open. Continue exact face rotation/port augmentation; no count.
