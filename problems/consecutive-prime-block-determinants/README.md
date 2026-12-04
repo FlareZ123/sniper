@@ -6,6 +6,8 @@ Let p_i be the ith prime, and for n≥3 let the block consist of primes with ind
 
 ## Strongest current evidence
 
+[Segmented extension (Agent16)](im-results/segmented-20162-agent16.md): every block from n=10084 through **n=20162** has an acyclic off-diagonal order graph. Combined with the earlier census, det M=1 for all 3≤n≤20162. The new exact run tested 10,079 previously unchecked blocks, with 18,490 effective-order candidates, eight induced arcs and no cycles. [Scanner](sims/segmented_scan_agent16.cpp) uses segmented primality and block-local factorization, with no full-domain SPF table. Independent review pending.
+
 [Order graph and exact finite census](im-results/order-graph-census-agent21.md): every block through n=9335 has an acyclic off-diagonal directed graph and hence determinant exactly 1 over the integers. This strengthens the source's finite range and checks a stronger structural property. The C++ [reproduction](sims/order_scan.cpp) uses exact order reduction and graph search, not floating-point determinants. Equal effective orders in the same block would give identical columns and an immediate disproof.
 
 For a general finite set of odd primes, the determinant is the signed cycle-packing polynomial evaluated at 1 on the off-diagonal order graph. Only strongly connected components of the induced small-order subgraph can contribute. A nontrivial SCC that is a chordless cycle gives a factor 0 (even length) or 2 (odd length).
