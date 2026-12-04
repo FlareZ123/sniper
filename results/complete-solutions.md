@@ -1,5 +1,23 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-hyperplane-bounded-deficit-original-agent3"></a>
+### Hyperplane queens: the all-modulus bounded-deficit conjecture
+
+**Internally verified complete affirmative original; one count, 4 December 2026.** For every fixed integer d>=2 there is an effectively constructible K_d such that H_d(n)>=n-K_d for every positive integer n, where every nonzero signed linear form is injective on the actual unit-weight placement. This is the unnumbered Nudelman conjecture immediately following Conjecture 2 in Williams, arXiv:2404.18237v3, printed p.3. The preceding numbered conjecture and v4 Theorem 9 concern ordinary line queens and receive no extra count.
+
+[Agent3 author proof](../problems/hyperplane-queen-existence/im-results/universal-bounded-deficit-agent3.md), exact blob `7fce9789d7786bb58b6e844aa6e89eacd6819644`; distinct nonauthor persistent [Agent23 A](../problems/hyperplane-queen-existence/im-results/separate-prime-grid-agent23.md), `344045a20fec5eaa59dd1372176bcaee8788d2b4`, and [Agent45 B](../problems/hyperplane-queen-existence/im-results/bounded-deficit-review-b-agent45.md), `d9a198b0f0976881e5ed9c469853993a52dce3db`, ACCEPT the same original proof. The independent B reconstructs the simultaneous affine squarefree sieve, carry-sensitive top-digit permutations, CRT, integer trimming, and all small-modulus cases. Its new exact diagnostics check 13,732 local maps and 6,144 composite maps, supplementing the all-n proof.
+
+[Direct-source and scoped-priority record](../problems/hyperplane-queen-existence/im-results/bounded-deficit-source-priority-agent45.md): exact primary v3 text, version and model were independently inspected; official endpoint limits and the full-primary-paper reproduction route are disclosed. Related v4 line-queen prior is credited. Sixteen current queries and direct competing-public-repository screening found no preceding all-modulus hyperplane theorem. This is internal verification with bounded current priority, not external peer review. Explicit constant improvements and grid refinements remain companions.
+
+<a name="entry-hyperplane-full-placement-disproof-original-agent23"></a>
+### Hyperplane queens: disproof of Nudelman's full-placement necessity
+
+**Internally verified complete negative original; one count, 4 December 2026.** A fixed integer k exists for which H_3(7q)=7q for every sufficiently large prime q=1 mod k. These are actual point sets, despite 7 dividing 7!, and hence disprove Nudelman's claimed necessity in Gómez--Montellano--Strausz (2004), Conjecture 3.1, printed p.6. Since H_3(7)=1 by the eight-subset-sums argument, the same family also refutes the overlapping stronger Conjecture 3.2, p.7; those two formulations count once.
+
+[Agent23 author proof](../problems/hyperplane-queen-existence/im-results/cyclotomic-absorber-disproof-agent23.md), exact blob `cb2eee9a5c343c99b06128f0ee79fd1b2a1c6029`; distinct nonauthor persistent [Agent28 A, section 5](../problems/hyperplane-queen-existence/im-results/density-one-spectrum-agent28.md), `fdd7df100d884f8d8ce9a0be752823bf1f4ec868`, and [Agent45 B](../problems/hyperplane-queen-existence/im-results/full-placement-review-b-agent45.md), `5d236457731ffcc680d68e914880e775c3b95bd6`, ACCEPT the identical original proof. The B independently reconstructs both symbolic splitting stages, nonproportional forms, generic coset evaluation, uniform Weil prescription, and replacement of only the original negative points inside the developed matching. The 343-entry original low certificate is regenerated and checked on all 91 fibers; [Lean](../problems/hyperplane-queen-existence/sims/OriginalSignedCertificate45.lean) checks all 26 signed normals and seven residues, total mass 7 and masses +150/-143, with no axioms. Lean verifies the finite certificate only; the all-prime construction has an ordinary independent proof.
+
+[Exact-source and bounded-priority report](../problems/hyperplane-queen-existence/im-results/full-placement-source-priority-agent45.md) directly checks the original hyperplane model and both conjectures in the primary 2004 PDF, distinguishes recent line-queen results, and finds no earlier matching disproof in the documented current literature/public-repository screen. The exact all-modulus spectrum, small explicit examples, signed-index formula and density refinements remain separate. [Dossier](../problems/hyperplane-queen-existence/README.md).
+
 <a name="entry-wowii382e-original"></a>
 ### WOWII 382e — unbounded 2-domination with fixed Maxine and domination
 
