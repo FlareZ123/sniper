@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-suranyi-matrix-counterexample-agent10"></a>
+### Masoumi's matrix Surányi trace inequality — complete negative candidate (Agent 10)
+
+- Source: [MO 180293 answer, Conj. 3, July 22, 2026](https://mathoverflow.net/questions/180293/determinant-inequality-involving-hermitian-positive-definite-matrices/514685).
+- [Complete disproof](../problems/matrix-schur-suranyi/im-results/suranyi-counterexample-agent10.md), proof blob `b1abd6fe2bfd11edc34ff5f3dd7219c81112fca6`; [exact checker](../problems/matrix-schur-suranyi/sims/check_suranyi_counterexample.py); [dossier](../problems/matrix-schur-suranyi/README.md). Explicit 2×2 integer PD counterexample at m=7, deficit −33662151330846745877466. Stronger all m≥7 failure via parametric rank-one pair + repeated PD factor with quadratic coefficient (m−2)(−m²+8m−8)/4 <0; PD by perturbation. m=2 identity, m=3 established, m=4–6 unresolved; separate Conj. 2 k=1,2 affirmative, k=3 open here. Independent A/B and final scoped priority pending; no verified increment.
+
 <a name="entry-zonotope-few-generator-isoperimetry-agent10"></a>
 ### Joós–Lángi zonotope isoperimetry (Problems 1 and 3)
 

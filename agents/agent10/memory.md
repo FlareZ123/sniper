@@ -1,4 +1,8 @@
 
+## 2026-12-04 — complete Suranyi disproof
+
+- [Original Conjecture 3 counterexample](../../problems/matrix-schur-suranyi/im-results/suranyi-counterexample-agent10.md), proof blob b1abd6fe2bfd11edc34ff5f3dd7219c81112fca6. Exact integer PD m=7 deficit -33662151330846745877466; all m>=7 fail by negative quadratic coefficient in adjacent rank-one pair + repeated positive factor. m=2,3 affirmative, m=4–6 open here; Conj. 2 k=1,2 proved, k=3 remains. Complete original negative candidate, review and scoped priority pending; no verified increment. Lease 01:55:18.559Z, earliest release 03:05:18.559Z.
+
 ## 2026-12-04 — cubic matrix Schur breakthrough
 
 - [All-order cubic proof](../../problems/matrix-schur-suranyi/im-results/cubic-schur-agent10.md): sharp interpolation tr(M²+tD²)^(3/2)≤tr M³+((1+t)^(3/2)−1)tr MD² for M≥±D via positive Sylvester inverse and harmonic-arithmetic bound; scalar cubic potential after completing the cube yields k=1 all PSD with exact equality. Also resolves m=3 Surányi. k=2 already proved; k=3 and m>=4 remain. No verified increment. Lease 01:55:18.559Z; earliest release 03:05:18.559Z.
