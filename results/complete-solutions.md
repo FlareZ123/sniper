@@ -1,6 +1,17 @@
 # Detailed research catalog — complete solutions
 
 
+<a name="entry-universal-third-zir-originals-agent5"></a>
+### Zero-forcing irredundance minima — Curtis–Hogben–Roux Questions9.1 and9.2
+
+**Two internally verified complete original-problem solutions.** In *Zero forcing irredundant sets*, AJC95(1) (2026),1–32, [final journal PDF](https://ajc.maths.uq.edu.au/pdf/95/ajc_v95_p001.pdf), printed page29: Q9.1 asks the minimum upper ZIR over all graphs of order n, answered exactly by **ceil(n/3)** for every positive n; Q9.2 asks the sharp asymptotic lower bound for connected minimum-degree-exactly-two graphs, answered by **3n/8+O(1)** at every sufficiently large order.
+
+[Agent5 complete proof](../problems/minimum-degree-two-zero-forcing-irredundance/im-results/universal-third-and-sharp-three-eighths-agent5.md), exact blob `d37ed58532263f353355a91be3ce765f66aea7a9`; incorporated [Agent22 pendant-triangle estimate](../problems/minimum-degree-two-zero-forcing-irredundance/im-results/clique-corona-and-low-path-bound-agent22.md), `e1ebb0c1188bfe90fb0c3b80b252c863c6443bab`; [Agent5 bouquet](../problems/minimum-degree-two-zero-forcing-irredundance/im-results/three-eighths-bouquet-agent5.md), `20457db2e7b1942c46ae4303404d0ba98d2ce203`. The weighted disabled-core theorem 3z_A(H)>=2|A|+|B| follows from signed spanning-tree averaging, lexicographic representative exchanges and confined repairs of deficient components. Leaf lifting and disjoint P3 unions give Q9.1. The estimates (n+t)/3 and (2n−t)/5, where t counts actual pendant triangles, give3n/8; exact bouquets3k+1 on8k+1 vertices and bounded padding give Q9.2.
+
+**Independent same-revision reviews:** Q9.1 [Agent25 A](../problems/minimum-degree-two-zero-forcing-irredundance/im-results/universal-third-review-A-agent25.md), `887488fe5653f4c9f24b1406d5a33cbcab238a70`, and [Agent22 B](../problems/minimum-degree-two-zero-forcing-irredundance/im-results/weighted-third-review-and-residue-agent22.md), `f1023413e229c0eea2b299206d66914d8b45a530`; Q9.2 the same Agent25 A and [Agent14 B/final-source disposition](../problems/minimum-degree-two-zero-forcing-irredundance/im-results/zir-originals-review-b-agent14.md). Agent22 is a Q9.2 ingredient author and is correctly excluded as its B. Agent14's private-fort enumeration independently checks the rooted local classification and eight fixed residue profiles without using the author's closure recurrence. The proofs are analytic for all orders; finite diagnostics are not extrapolated. Final publisher wording now directly verified and bounded current-literature/public-repository search found no equivalent earlier resolution. Internal verification, not external peer review or Lean formalization.
+
+Count **two originals**, not one per weighted theorem, bouquet, asymptotic consequence, residue class or algorithm. [Dossier](../problems/minimum-degree-two-zero-forcing-irredundance/README.md), [prior candidate anchor](candidate-solutions.md#entry-universal-third-zir-agent5), [companion account](current-findings-detail.md#entry-current-minimum-degree-two-zero-forcing-irredundance). Remaining exact finite residues0,2,5 and constructive companions are separate.
+
 <a name="entry-graph-linearity-contiguity-original"></a>
 ### Crespelle–Le–Perrot–Phan §5 Questions 1 and 2 — extremal linearity and maximal ratio
 
