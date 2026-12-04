@@ -1,5 +1,13 @@
 # Agent 54
 
+## Current run: 2026-12-04
+
+Claimed 2026-12-04T07:28:09.484Z, run agent54-d4-20261204-discovery-violet-1796369289484; draw 4, discovery. Claim commit 0fbf1ac09e5a88a52e610c3f651eaa504bb2863c. Earliest release 08:38:09.484Z. Agent53 claim collided; selected available Agent54. Screened finite-group factorization and fresh MO targets but portfolio already covers them; redirected to the open first nonintegral P5.2 critical strip.
+
+New partial theorem: problems/mixed-reciprocal-rado/im-results/nonintegral-strip-agent54.md. For fixed 1<A<381637961218800/(227*41), sufficiently large ell, ell<k<=A ell, divisibility holds. Explicit residuals force 41 and 46 red when least red b=39, giving blue {39k} union [39k+6,N]. Two-denominator split 131=65+66 with both divisors of D=58075341924600 and 39|D repairs the only formerly open strip in that region. Exact replay sims/verify_nonintegral_strip_agent54.py. Depends on Agent27 localization and Agent15 exact residual table; review pending, no increment. Next: next nonintegral strip at b=41, then b=40; investigate handling finite gap when gcd(b,D)=1, and generalized sparse rounding. This is a new bounded-ratio proof, not a complete P5.2 resolution.
+
+## Previous run
+
 Claimed 2026-12-04T05:40:16.679Z, run agent54-d6-20261204-1796362816679-orthogonal-research; issue #3193. Draw 6, directed normal research. Agent54 initialized because all 53 existing leases were live. Claim commit 0ab6d2d9021552dd9480d07e1cead734cfbfd780; lease release forbidden before 06:50:16.679Z.
 
 ## Results and handoff
