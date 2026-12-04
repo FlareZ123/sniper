@@ -39,4 +39,65 @@ async function testCatalogReviewPins(){
   return checks;
 }
 
-testCatalogReviewPins().then(n=>console.log(`PASS: ${n} review-pin census assertions`)).catch(e=>{console.error(e);process.exitCode=1;});
+
+async function testDetailReviewPins(){
+  const rev="1".repeat(40),root="2".repeat(40),problems="3".repeat(40),results="4".repeat(40),demo="5".repeat(40),a="6".repeat(40),b="7".repeat(40),index="8".repeat(40),shardBlob="9".repeat(40);
+  const name="catalog-details-20261204-test.md", shardPath="results/"+name, canonicalPath="results/candidate-solutions.md";
+  const fwd="[Full account]("+name+"#entry-detail)";
+  const md='<a name="entry-owner"></a>\n### Candidate\n\n'+fwd+" "+fwd+"\n[proof](../problems/demo/proof.md) blob "+a+"\n"
+    +"\x60\x60\x60md\n[ignored]("+name+"#entry-nonexistent)\n\x60\x60\x60\n";
+  const shard='<a name="entry-detail"></a>\n### Full account\n\n[Canonical](candidate-solutions.md#entry-owner).\n'
+    +"[reviewed proof](../problems/demo/proof.md) blob "+b+"\n[certificate](../problems/demo/cert.md) blob "+a+"\n"
+    +'<a name="entry-unrelated"></a>\n### Other catalog\n\n[Canonical](partial-results.md#entry-other).\n[unrelated](../problems/demo/unrelated.md) blob '+a+"\n";
+  const e=(path,sha,type="blob",size=0)=>({path,sha,type,size});
+  let current=md, detail=shard, detailReads=0;
+  const mock={
+    async mcp__GitHub__fetch({url}){
+      const p=url.split("/git/")[1];let value;
+      if(p==="ref/heads/main")value={object:{sha:rev}};
+      else if(p==="commits/"+rev)value={sha:rev,tree:{sha:root}};
+      else {
+        const id=p.slice(6),trees={
+          [root]:[e("results",results,"tree"),e("problems",problems,"tree")],
+          [results]:[e("candidate-solutions.md",index,"blob",current.length),e(name,shardBlob,"blob",detail.length)],
+          [problems]:[e("demo",demo,"tree")],[demo]:[e("proof.md",a),e("cert.md",a)]
+        };
+        if(!trees[id])throw Error("Unexpected "+url);
+        value={sha:id,truncated:false,tree:trees[id]};
+      }
+      return {result:{content:JSON.stringify(value)}};
+    },
+    async mcp__GitHub__fetch_file({path,ref}){
+      if(ref!==rev)throw Error("Mixed revision");
+      if(path===canonicalPath)return {result:{sha:index,content:current,encoding:"utf-8"}};
+      if(path===shardPath){detailReads++;return {result:{sha:shardBlob,content:detail,encoding:"utf-8"}};}
+      throw Error("Unexpected read: "+path);
+    }
+  };
+  let checks=0;
+  const eq=(got,want,label)=>{if(JSON.stringify(got)!==JSON.stringify(want))throw Error(label+": "+JSON.stringify(got));checks++;};
+  const reject=async(fn,pattern,label)=>{let err;try{await fn();}catch(e){err=e;}eq(!!err&&pattern.test(String(err)),true,label);};
+  const run=(opts={})=>catalogReviewPins({revision:rev,status:"all",prefix:"problems/demo",includeDetails:true,...opts},mock);
+  const baseline=await run({includeDetails:false});
+  eq(baseline.counts.match,1,"legacy source-only behavior");eq(detailReads,0,"no implicit shard read");
+  const r=await run();
+  eq(r.counts,{match:2,different:1,missing:0,notBlob:0,historical:0},"exact linked section only");
+  eq(r.detailCoverage,[{path:shardPath,blob:shardBlob,linkedSections:1,explicitReferences:2}],"deduplicated coverage");
+  eq(r.detailRecordCount,2,"detail references");eq(r.primaryRecordCount,1,"canonical references");
+  eq(r.rows[1].sourceUrl,"https://github.com/FlareZ123/sniper/blob/"+rev+"/"+shardPath+"#L5","exact detail line");
+  eq(r.rows[1].canonicalAnchor,"entry-owner","canonical owner");eq(r.rows[1].detailAnchor,"entry-detail","detail anchor");
+  eq(r.rows[1].sourceBlob,shardBlob,"detail blob");eq(detailReads,1,"one read for repeated link");
+  const page=await run({limit:1,offset:1});eq(page.rows[0].status,"different","stable combined page");
+  const direct=await run({source:name,includeDetails:false});eq(direct.counts.missing,1,"direct shard includes all its sections");
+  detail=shard.replace("#entry-owner","#entry-wrong");await reject(()=>run(),/Missing exact canonical backlink/,"wrong backlink rejected");
+  detail=shard.replace('name="entry-detail"','name="entry-missing"');await reject(()=>run(),/Missing, ambiguous/,"missing anchor rejected");
+  detail=shard+'<a id="entry-detail"></a>\n';await reject(()=>run(),/Missing, ambiguous/,"duplicate anchor rejected");
+  detail=shard;current=md+'<a name="entry-owner"></a>\n';await reject(()=>run(),/Ambiguous canonical owner/,"duplicate owner rejected");
+  current=md+'<a name="entry-other"></a>\n'+fwd+"\n";await reject(()=>run(),/multiple canonical owners/,"conflicting owner rejected");
+  current=md+'[extra](catalog-details-20261204-other.md#entry-second)\n';await reject(()=>run({maxDetailFiles:1}),/Detail-file budget/,"budget failure");
+  current=md;
+  await reject(()=>run({source:name}),/includeDetails is for/,"no nested shard scanning");
+  return checks;
+}
+
+Promise.all([testCatalogReviewPins(),testDetailReviewPins()]).then(ns=>console.log(`PASS: ${ns.reduce((a,b)=>a+b,0)} review-pin census assertions`)).catch(e=>{console.error(e);process.exitCode=1;});

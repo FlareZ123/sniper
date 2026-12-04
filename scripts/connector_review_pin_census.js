@@ -29,11 +29,65 @@ function reviewPinRecords(source, markdown) {
   return {records,malformed};
 }
 
-async function catalogReviewPins({source="candidate",revision=null,prefix="problems",status="attention",offset=0,limit=20,maxTreeRequests=120}={},client=tools,indexClient=client){
+// Visible direct shard links, mapped to the unique canonical anchor owning each link.
+// A shard may contain records belonging to multiple catalogs. Follow only the
+// exact linked sections; never treat every record in the file as this source.
+function reviewPinVisibleLines(markdown) {
+  let fence=null;
+  return markdown.split(/\r\n|\n|\r/).map(line=>{
+    const mark=line.match(/^ {0,3}(?:(\x60{3,})|(~{3,}))/);
+    const token=mark&&(mark[1]||mark[2]);
+    if(fence){if(token&&token[0]===fence[0]&&token.length>=fence.length&&!line.slice(mark[0].length).trim())fence=null;return "";}
+    if(token){fence=token;return "";}
+    return line;
+  });
+}
+function reviewPinDetailLinks(markdown) {
+  const links=new Map(), owners=new Map();let owner=null;
+  for(const line of reviewPinVisibleLines(markdown)){
+    const anchors=[...line.matchAll(/<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"><\/a>/g)].map(m=>m[1]);
+    for(const a of anchors)owners.set(a,(owners.get(a)||0)+1);
+    if(anchors.length)owner=anchors.length===1?anchors[0]:null;
+    for(const m of line.matchAll(/\]\((catalog-details-[0-9]{8}-[a-z0-9-]+\.md)#(entry-[A-Za-z0-9._-]+)\)/g)){
+      if(!owner)throw Error("Detail link has no unique canonical owner: "+m[1]+"#"+m[2]);
+      if(!links.has(m[1]))links.set(m[1],new Map());
+      const set=links.get(m[1]);
+      if(set.has(m[2])&&set.get(m[2])!==owner)throw Error("Detail link has multiple canonical owners: "+m[1]+"#"+m[2]);
+      set.set(m[2],owner);
+    }
+  }
+  for(const [file,set] of links)for(const [anchor,owner] of set)
+    if(owners.get(owner)!==1)throw Error("Ambiguous canonical owner: "+file+"#"+anchor);
+  return links;
+}
+function reviewPinDetailRecords(source, markdown, canonicalPath, linkedAnchors) {
+  const lines=markdown.split(/\r\n|\n|\r/), visible=reviewPinVisibleLines(markdown), markers=[];
+  for(let i=0;i<visible.length;i++)for(const m of visible[i].matchAll(/<a (name|id)="(entry-[A-Za-z0-9._-]+)"><\/a>/g))
+    markers.push({anchor:m[2],marker:m[0],line:i});
+  const records=[];let malformed=0;
+  for(const [anchor,owner] of linkedAnchors){
+    const hits=markers.filter(m=>m.anchor===anchor);
+    if(hits.length!==1||visible[hits[0].line].trim()!==hits[0].marker)
+      throw Error("Missing, ambiguous, or non-standalone detail anchor: "+source+"#"+anchor);
+    const hit=hits[0], next=markers.find(m=>m.line>hit.line), end=next?.line??lines.length;
+    const canonicalName=canonicalPath.split("/").pop(), target=canonicalName+"#"+owner;
+    const backlink=visible.slice(hit.line,end).some(line=>[...line.matchAll(/\]\(([^()\s]+)\)/g)].some(m=>m[1]===target));
+    if(!backlink)throw Error("Missing exact canonical backlink: "+source+"#"+anchor+" -> "+target);
+    const parsed=reviewPinRecords(source,lines.slice(hit.line,end).join("\n"));
+    malformed+=parsed.malformed;
+    for(const r of parsed.records)records.push({...r,line:r.line+hit.line,detailAnchor:anchor,canonicalAnchor:owner});
+  }
+  return {records,malformed};
+}
+
+async function catalogReviewPins({source="candidate",revision=null,prefix="problems",status="attention",offset=0,limit=20,maxTreeRequests=120,includeDetails=false,maxDetailFiles=24}={},client=tools,indexClient=client){
   const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository;
   const sources={portfolio:"problems/README.md",root:"results/README.md",complete:"results/complete-solutions.md",candidate:"results/candidate-solutions.md",partial:"results/partial-results.md",extended:"results/extended-synthesis.md",current:"results/current-findings-detail.md"};
   const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
-  if(!Object.prototype.hasOwnProperty.call(sources,source)||revision!==null&&!sha(revision))throw Error("Choose a canonical source and optional full lowercase revision");
+  const directDetail=typeof source==="string"&&/^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(source);
+  if((!Object.prototype.hasOwnProperty.call(sources,source)&&!directDetail)||revision!==null&&!sha(revision))throw Error("Choose a canonical source or exact detail shard filename and optional full lowercase revision");
+  if(typeof includeDetails!=="boolean"||includeDetails&&!["candidate","partial","current"].includes(source)||!Number.isSafeInteger(maxDetailFiles)||maxDetailFiles<1||maxDetailFiles>64)
+    throw Error("includeDetails is for candidate, partial or current; maxDetailFiles must be 1..64");
   if(typeof prefix!=="string"||!/^problems(?:\/[A-Za-z0-9_.-]+)*$/.test(prefix)||prefix.split("/").some(x=>x==="."||x===".."))throw Error("Use problems or an exact problem-relative path prefix");
   if(!["attention","all","match","different","missing","notBlob","historical"].includes(status)||!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>50||!Number.isSafeInteger(maxTreeRequests)||maxTreeRequests<1||maxTreeRequests>250)throw Error("Invalid status, page or tree request budget");
   if(offset>0&&revision===null)throw Error("Pagination requires the original immutable revision");
@@ -72,16 +126,32 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
     }
     return null;
   }
-  const path=sources[source], sourceEntry=await lookup(path);
-  if(sourceEntry?.type!=="blob")throw Error("Canonical source is not a tracked blob");
-  const file=(await indexClient.mcp__GitHub__fetch_file({repository_full_name:repository,path,ref:rev})).result;
-  if(!file||file.sha!==sourceEntry.sha||typeof file.content!=="string"||file.encoding!=="utf-8"||file.git_lfs_pointer||file.content.includes("\0")||file.content.startsWith("version https://git-lfs.github.com/spec/v1"))throw Error("Incomplete or inconsistent canonical source response");
-  // For the default connector path also reject obvious text truncation. For
-  // byte-level identity and large blobs pass canonicalIndexReader as indexClient.
-  let bytes=0;
-  for(const ch of file.content){const cp=ch.codePointAt(0);if(cp>=0xd800&&cp<=0xdfff)throw Error("Unpaired surrogate in source");bytes+=cp<128?1:cp<2048?2:cp<65536?3:4;}
-  if(!Number.isSafeInteger(sourceEntry.size)||bytes!==sourceEntry.size)throw Error("Canonical source byte length mismatch; use the immutable index reader");
-  const parsed=reviewPinRecords(path,file.content);
+  const path=directDetail?"results/"+source:sources[source];
+  async function readSource(p){
+    const entry=await lookup(p);
+    if(entry?.type!=="blob")throw Error("Census source is not a tracked blob: "+p);
+    const f=(await indexClient.mcp__GitHub__fetch_file({repository_full_name:repository,path:p,ref:rev})).result;
+    if(!f||f.sha!==entry.sha||typeof f.content!=="string"||f.encoding!=="utf-8"||f.git_lfs_pointer||f.content.includes("\0")||f.content.startsWith("version https://git-lfs.github.com/spec/v1"))throw Error("Incomplete or inconsistent canonical/source response: "+p);
+    // Compare pinned blob metadata and exact UTF-8 byte length. The optional
+    // immutable index reader also hash-checks canonical source text.
+    let bytes=0;
+    for(const ch of f.content){const cp=ch.codePointAt(0);if(cp>=0xd800&&cp<=0xdfff)throw Error("Unpaired surrogate in source");bytes+=cp<128?1:cp<2048?2:cp<65536?3:4;}
+    if(!Number.isSafeInteger(entry.size)||bytes!==entry.size)throw Error("Canonical/source byte length mismatch; use the immutable index reader for large canonical files: "+p);
+    return f;
+  }
+  const file=await readSource(path);
+  const parsed=reviewPinRecords(path,file.content), detailCoverage=[];
+  const primaryRecordCount=parsed.records.length;
+  if(includeDetails){
+    const links=reviewPinDetailLinks(file.content);
+    if(links.size>maxDetailFiles)throw Error("Detail-file budget exhausted; increase maxDetailFiles or audit exact detail filenames at this revision");
+    for(const [name,anchors] of links){
+      const p="results/"+name, f=await readSource(p), detail=reviewPinDetailRecords(p,f.content,path,anchors);
+      parsed.malformed+=detail.malformed;
+      for(const r of detail.records)parsed.records.push({...r,sourcePath:p,sourceBlob:f.sha});
+      detailCoverage.push({path:p,blob:f.sha,linkedSections:anchors.size,explicitReferences:detail.records.length});
+    }
+  }
   const inScope=p=>p===prefix||p.startsWith(prefix+"/");
   const selected=parsed.records.filter(r=>r.kind==="local"?inScope(r.target):prefix==="problems");
   const targets=[...new Set(selected.filter(r=>r.kind==="local").map(r=>r.target))];
@@ -97,14 +167,14 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
     const state=r.kind==="historical"?"historical":!e?"missing":e.type!=="blob"?"notBlob":e.sha===r.expected?"match":"different";
     counts[state]++;
     return {...r,status:state,actual:e?.sha??null,actualType:e?.type??null,
-      sourceUrl:`https://github.com/${repository}/blob/${rev}/${path}#L${r.line}`};
+      sourceUrl:`https://github.com/${repository}/blob/${rev}/${r.sourcePath??path}#L${r.line}`};
   });
   const filtered=rows.filter(r=>status==="all"||status===r.status||status==="attention"&&["different","missing","notBlob"].includes(r.status));
   if(offset>filtered.length)throw Error("Offset exceeds filtered pin count");
-  return {revision:rev,source,path,sourceBlob:file.sha,prefix,status,treeRequests:requests,uniqueLocalTargets:targets.length,counts,
+  return {revision:rev,source,path,sourceBlob:file.sha,prefix,status,includeDetails,detailCoverage,primaryRecordCount,detailRecordCount:parsed.records.length-primaryRecordCount,treeRequests:requests,uniqueLocalTargets:targets.length,counts,
     historicalExcludedByPrefix:prefix==="problems"?0:parsed.records.filter(r=>r.kind==="historical").length,malformedLocalPinPathsSkipped:parsed.malformed,
     page:{offset,limit,total:filtered.length,nextOffset:offset+limit<filtered.length?offset+limit:null},rows:filtered.slice(offset,offset+limit),
-    note:"Explicit adjacent full blob pins only. Historical links are unverified and counted separately (whole problems scope only). Different/missing/notBlob are revision handoffs, not mathematical verdicts. No inference about unpaired hashes, review independence or verified solution counts."};
+    note:"Explicit adjacent full blob pin occurrences only, including repeats across sources. Optional one-hop detail coverage is limited to exact forward-linked sections with matching canonical backlinks. Historical links are unverified and counted separately (whole problems scope only). Different/missing/notBlob are revision handoffs, not mathematical verdicts. No inference about unpaired hashes, review independence or verified solution counts."};
 }
 
-if (typeof module !== "undefined") module.exports={reviewPinRecords,catalogReviewPins};
+if (typeof module !== "undefined") module.exports={reviewPinRecords,reviewPinVisibleLines,reviewPinDetailLinks,reviewPinDetailRecords,catalogReviewPins};

@@ -98,7 +98,7 @@ For human browsing without GitHub's large-Markdown rendering limits, [run the re
 
 [Review-pin audit](docs/research-lookup.md#proof-revision-checks): independent review applies to the actual proof/certificate blobs inspected, not later contents. A mismatch is a revision handoff, not automatic rejection or a change to the verified count.
 
-[Bulk connector review-pin census](docs/research-lookup.md#bulk-connector-review-pin-census): compare explicit reviewed artifact pins across one canonical source at a pinned revision, with bounded output and no proof downloads.
+[Bulk connector review-pin census](docs/research-lookup.md#bulk-connector-review-pin-census): compare explicit reviewed artifact pins across one canonical source at a pinned revision, optionally following its exact linked detail-shard records; bounded output and no proof downloads.
 
 ## Formal verification replay
 
