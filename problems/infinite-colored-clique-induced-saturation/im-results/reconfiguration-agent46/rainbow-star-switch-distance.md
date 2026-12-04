@@ -118,7 +118,9 @@ More generally, for arbitrary Gallai H let ell(H) be the minimum Hamming distanc
 
     dist(star_c(H),star_d(H)) >= 2s-1 + 2ell(H).                  (5)
 
-Indeed, for each nonempty row the best original colour has frequency at least one, so assigning d costs 2t-1, strictly more than twice the minimum row mismatches. The binary upper bound uses the fact that editing any binary interior to a chosen binary target is automatically legal. This fact does not automatically extend to interiors using more colours; equality in (5) is a separate question.
+Indeed, for each nonempty row the best original colour has frequency at least one, so assigning d costs 2t-1, strictly more than twice the minimum row mismatches. The binary upper bound uses the fact that editing any binary interior to a chosen binary target is automatically legal.
+
+Equality in (5) is false for general interiors. The companion `rainbow-row-editing-obstruction.md` gives a completely explicit ternary interior H on eight vertices with ell(H)=2, legal distance 3 to the row class, and exact star-switch distance 21, exceeding the Hamming lower bound 19. Two necessary Hamming edits are frozen until a third internal edge changes. Adding colour-0 universal interior vertices gives the same obstruction for every s>=8: ell=2, legal row distance 3, and exact star distance 2s+5, all in a fixed palette of five colours including the two fresh star colours. Its proof excludes even a path of length 2s+4 by analyzing the single unit of possible slack in the first-departure bound. The report proves these assertions without a large reconfiguration census.
 
 ## 7. Quadratic detours for linearly different endpoints
 
@@ -188,6 +190,23 @@ Reproduce with:
     ./rainbow-star-switch-check > rainbow-star-switch-check.txt
 
 The diagnostic is supplementary evidence; the all-order theorem follows from Sections 2–4 without a finite computation.
+
+## 10. Exact formula when the final star uses an interior colour
+
+There is a second exact ordering formula when the final star colour is one of the two allowed interior colours. Let the unchanged binary interior use colours a,b, let the initial star colour c be distinct from both, and prescribe the final uniform star colour a. The colour a is permitted to occur on zero interior edges as well.
+
+For an ordering v_1,...,v_s, let p_i and q_i be the numbers of original a- and b-coloured pairs from v_i to later vertices. Then
+
+    dist(star_c(G),star_a(G))
+      = s + min over vertex orders of sum_(i=1)^(s-1) min(2q_i, 2p_i+1).   (7)
+
+The source-priority reviewer derived this extension, and the symbolic reviewer independently checked it. It holds in any larger ambient palette.
+
+**Upper bound.** For a chosen ordering, assign each nonempty target row either colour a, at cost 2q_i, or colour b, at cost 2p_i+1, choosing the smaller expression. Let F be the resulting binary row colouring and let E be its Hamming edit distance from the given interior. Edit the interior to F while the star is uniformly c, at cost E. Park every spoke in increasing row order at its row colour, with the final spoke changing directly c to a. This takes s moves. Every spoke parked in a is already final; change the b-spokes to a in reverse row order. These moves are legal by exactly the same triangle argument as Section 3: an earlier parked spoke agrees with its internal row, while later unparked spokes already agree in a. Finally restore the original interior at cost E. The total is s+2E plus the number of b-rows, which is the expression in (7).
+
+**Lower bound.** Again order vertices by their first departures from c, and call the first new spoke colour x_i. If x_i=a, that spoke requires at least one move and every original b-pair in its later row must have changed and must be restored, giving a contribution at least 1+2q_i. If x_i=b, the spoke requires at least two moves and every original a-pair must change and be restored, giving at least 2+2p_i. Any other first-departure colour requires at least two spoke moves and all t_i=p_i+q_i internal pairs to change and be restored, giving 2+2t_i, which cannot improve either minimum. Each internal pair is counted only in its earlier row. The last, empty row requires at least one spoke move. Summing and minimizing over the first-departure order gives (7).
+
+Thus the reduction is to a threshold-row editing objective with an additional unit charged for every row parked in b. It is not simply twice the unweighted threshold edit distance. For example, an all-a interior permits the s direct spoke changes, while an all-b interior gives 2s-1, agreeing with the fresh-target formula when a does not occur inside. No additional complexity claim is needed for this extension.
 
 ## Primary reference
 

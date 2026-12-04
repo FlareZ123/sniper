@@ -119,3 +119,17 @@ The lower bound follows by induction and palette convexity. Deleting any one ver
 and L ≥ (n−1)²−1. Equality would make every vertex-deleted restriction a shortest path. Such a restriction cannot use a colour outside its endpoint palette. Intersecting these palette constraints for the last three vertices i=n−2,j=n−1,k=n forces edges ij and ik to use only {a_i,b_i}, and edge jk to use only the disjoint pair {a_j,b_j}. The first two edges must therefore be equal in every state, although they must both change from a_i to b_i. Single-edge moves cannot accomplish this. Equality is impossible, proving L ≥ (n−1)².
 
 Consequently the unrestricted-palette diameter satisfies D_n ≥ (n−1)² for every n≥2. The full enumerations show equality for n=3,4,5. The universal upper bound D_n ≤ (n−1)² has not been established here; it remains a separate question. The monochromatic eccentricity theorem has sharp leading constant 3/4 and supplies a different bound, without settling that full-diameter question.
+
+## 7. A matching upper bound for recursively uniform endpoints
+
+Consider the following subclass of Gallai colourings. A singleton belongs to the class. Recursively, partition the vertex set into at least two blocks, use one common colour on every pair crossing between blocks, and use a colouring from the same class inside each block. Equivalently, a rooted decomposition tree assigns a colour to each internal node, and an edge receives the colour of the lowest common ancestor of its two leaves. Internal-node colours may repeat. Binary cographs and the nested family belong to this class.
+
+For any endpoint C in this class and any prescribed colour c, there is a legal path to the monochromatic c colouring which changes every non-c edge exactly once and changes no c-edge. Process the decomposition tree from the leaves upwards. When processing a node of colour a, its child blocks are already monochromatic c. Recolour the a-edges between those children to c one at a time. Every triangle inside the node uses only a and c during this phase; a third vertex outside the node sees both ends of a changed edge in the same ancestor colour. Thus each move is legal, and the total cost is m-e_c(C), where e_c(C) is the original number of c-edges.
+
+Now take two endpoints A,B in this recursively uniform class. Choose c to be the root colour in a decomposition of A. The crossing c-edges form a connected spanning complete multipartite graph, so e_c(A)≥n−1. Going from A to monochromatic c and reversing the corresponding path from B gives
+
+    dist(A,B) ≤ (m-e_c(A))+(m-e_c(B)) ≤ 2m-(n−1) = (n−1)².
+
+The exact nested family attains this bound. Hence the maximum ambient Gallai reconfiguration distance between two recursively uniform endpoints is exactly (n−1)² when at least 2n−2 colours are available. Intermediate colourings need only be Gallai; this statement does not assert that every intermediate state stays in the recursively uniform subclass.
+
+This isolates the unresolved part of the universal upper bound: a general Gallai partition permits an arbitrary binary reduced graph, and such reduced graphs need not admit a recursively uniform decomposition. Those irreducible binary pieces are absent from the endpoint class covered here.

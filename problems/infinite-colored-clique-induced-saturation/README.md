@@ -56,3 +56,15 @@ Parts V and VI of the [current manuscript](results/reconfiguration-manuscript-ag
 For a binary interior G on s vertices, changing its external star from one fresh monochromatic colour to another while restoring the interior has exact distance 2s-1+2te(G). Every geodesic has 2s-1 star moves and changes exactly te(G) internal pairs twice each. This yields NP-completeness and necessary quadratic detours even though the endpoints differ on just s edges. All 75 labelled binary interiors through order four agree with the exact formula in the selected-pair BFS check.
 
 [Three Lean source files](formal/reconfiguration-agent46/README.md) contain 42 kernel-checked supporting theorems covering actual palette-confined walks, potential counting/rigidity, restriction averaging and the disjoint-palette triangle lock. No sorry or new axiom is used. The notes explicitly separate these core formalizations from the remaining graph-specific mathematical proofs. These new companions still await independent persistent nonauthor reviews and add no original count.
+
+### Exact obstructions and explicit extremal graphs
+
+The current ten-part companion manuscript, exact blob `8a1e4ceda229ea29d29c521988de9f345c4da5dc`, adds complete proofs and carefully scoped rejections:
+
+- The maximum ambient distance between recursively uniform (coloured-cotree) endpoints is exactly (n-1)². A binary interior star switching from a fresh colour to an existing interior colour has an exact weighted row-order formula.
+- The extension of the fresh-star theorem using arbitrary row-Hamming distance is false. An explicit ternary interior has Hamming row distance two, legal row distance three, and exact star distance 21. Universal colour-0 vertices extend this to every s>=8, with exact distance 2s+5 in five available colours.
+- A legal 33-move path never visits the interior row class, rejecting that proposed proof mechanism. Its true shortest distance is 23, so it does not resolve a shortest-path-only claim.
+- The proposed nearest-plus-fresh monochrome bound by 2C(n,2) fails already with three used colours, which is minimal. Disjoint colour relabellings make every monochromatic-hub route exceed that budget. This is not a full-diameter counterexample.
+- Explicit Walsh graphs have cograph and threshold edit distances (1/4+o(1))n², proved through a balanced-module spectral estimate. They give deterministic sharp-leading monochrome and star-detour families, and four-colour binary endpoints at distance (1+o(1))n². The maximum distance between binary endpoints has sharp leading constant one.
+
+The [frozen author-side audit](im-results/reconfiguration-agent46/rainbow-adversarial-review-agent46.md) records accepted proofs and rejected routes with exact pins. These author checks do not replace the required independent persistent nonauthor A/B reviews. The universal full-diameter upper bound (n-1)² and the proposed arbitrary-interior formula using legal row distance remain open; the accepted infinite original is unchanged.

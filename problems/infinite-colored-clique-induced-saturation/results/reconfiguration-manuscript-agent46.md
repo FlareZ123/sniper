@@ -16,7 +16,7 @@ where $\operatorname{ce}$ is cograph edge-edit distance. A partial cograph-editi
 \left\lfloor\frac{(n-1)(3n-2)}4\right\rfloor
 \]
 
-for distance to any prescribed monochrome. Together these establish the sharp leading monochromatic eccentricity $(3/4+o(1))n^2$ for every palette of at least three colours. Already-target-coloured edges can require temporary deletion; we determine an exact four-parameter family and give general weighted activation bounds. We characterize erasure-only geodesics by a polynomial cograph-completion test. Explicit disjointly relabelled nested colourings have exact distance $(n-1)^2$ for every order. Switching a fresh monochromatic star while restoring a binary interior $G$ on $s$ vertices has exact distance $2s-1+2\operatorname{te}(G)$, where $\operatorname{te}$ is threshold-edit distance. This yields quadratic detours for endpoints differing on only one star. Exhaustive orbit-reduced breadth-first searches establish unrestricted-palette diameters $4,9,16$ for orders $3,4,5$, and the three-colour order-six diameter $19$. A matching all-order upper bound for the full diameter remains open here.
+for distance to any prescribed monochrome. Together these establish the sharp leading monochromatic eccentricity $(3/4+o(1))n^2$ for every palette of at least three colours. Already-target-coloured edges can require temporary deletion; we determine an exact four-parameter family and give general weighted activation bounds. We characterize erasure-only geodesics by a polynomial cograph-completion test. Explicit disjointly relabelled nested colourings have exact distance $(n-1)^2$ for every order. Switching a fresh monochromatic star while restoring a binary interior $G$ on $s$ vertices has exact distance $2s-1+2\operatorname{te}(G)$, where $\operatorname{te}$ is threshold-edit distance. This yields quadratic detours for endpoints differing on only one star. Exhaustive orbit-reduced breadth-first searches establish unrestricted-palette diameters $4,9,16$ for orders $3,4,5$, and the three-colour order-six diameter $19$. For recursively uniform endpoints, the exact maximum ambient distance is $(n-1)^2$ in every order. A matching upper bound for all Gallai endpoint pairs remains open here. We also reject the tempting extension of the star formula to arbitrary interior row-Hamming distance: an explicit family on every $s\ge8$ interior vertices has row-Hamming distance two, legal row distance three and exact fresh-star distance $2s+5$, using a fixed palette of five colours. A separate verified path disproves the assertion that every star switch must visit an interior row-colouring snapshot. Three used colours already suffice to violate a proposed nearest-plus-fresh monochrome bound, and disjoint relabellings force every monochromatic-hub route above $2\binom n2$; this does not refute the unrestricted diameter conjecture. Explicit Walsh graphs replace probabilistic existence in the sharp-leading monochrome and star-detour families. They also establish a sharp leading constant of one for maximum distance between binary endpoints, using only four colours.
 
 ## Scope, definitions and evidence
 
@@ -535,7 +535,7 @@ and, for every cograph F,
 
 Singleton blocks have zero activation weight and may always be included in the double-transversal set for free. Equality follows whenever one weighted-optimal cograph edit has endpoint activation weight tau_{2,h}(Q). The four-block theorem is exactly this equality case: both minima are attained by the two smallest blocks.
 
-## IV. Exact small diameters and the remaining diameter question
+## IV. Exact small diameters and the recursively uniform endpoint theorem
 
 ### 1. Exact results
 
@@ -654,6 +654,20 @@ The lower bound follows by induction and palette convexity. Deleting any one ver
 and L ≥ (n−1)²−1. Equality would make every vertex-deleted restriction a shortest path. Such a restriction cannot use a colour outside its endpoint palette. Intersecting these palette constraints for the last three vertices i=n−2,j=n−1,k=n forces edges ij and ik to use only {a_i,b_i}, and edge jk to use only the disjoint pair {a_j,b_j}. The first two edges must therefore be equal in every state, although they must both change from a_i to b_i. Single-edge moves cannot accomplish this. Equality is impossible, proving L ≥ (n−1)².
 
 Consequently the unrestricted-palette diameter satisfies D_n ≥ (n−1)² for every n≥2. The full enumerations show equality for n=3,4,5. The universal upper bound D_n ≤ (n−1)² has not been established here; it remains a separate question. The monochromatic eccentricity theorem has sharp leading constant 3/4 and supplies a different bound, without settling that full-diameter question.
+
+### 7. A matching upper bound for recursively uniform endpoints
+
+Consider the following subclass of Gallai colourings. A singleton belongs to the class. Recursively, partition the vertex set into at least two blocks, use one common colour on every pair crossing between blocks, and use a colouring from the same class inside each block. Equivalently, a rooted decomposition tree assigns a colour to each internal node, and an edge receives the colour of the lowest common ancestor of its two leaves. Internal-node colours may repeat. Binary cographs and the nested family belong to this class.
+
+For any endpoint C in this class and any prescribed colour c, there is a legal path to the monochromatic c colouring which changes every non-c edge exactly once and changes no c-edge. Process the decomposition tree from the leaves upwards. When processing a node of colour a, its child blocks are already monochromatic c. Recolour the a-edges between those children to c one at a time. Every triangle inside the node uses only a and c during this phase; a third vertex outside the node sees both ends of a changed edge in the same ancestor colour. Thus each move is legal, and the total cost is m-e_c(C), where e_c(C) is the original number of c-edges.
+
+Now take two endpoints A,B in this recursively uniform class. Choose c to be the root colour in a decomposition of A. The crossing c-edges form a connected spanning complete multipartite graph, so e_c(A)≥n−1. Going from A to monochromatic c and reversing the corresponding path from B gives
+
+    dist(A,B) ≤ (m-e_c(A))+(m-e_c(B)) ≤ 2m-(n−1) = (n−1)².
+
+The exact nested family attains this bound. Hence the maximum ambient Gallai reconfiguration distance between two recursively uniform endpoints is exactly (n−1)² when at least 2n−2 colours are available. Intermediate colourings need only be Gallai; this statement does not assert that every intermediate state stays in the recursively uniform subclass.
+
+This isolates the unresolved part of the universal upper bound: a general Gallai partition permits an arbitrary binary reduced graph, and such reduced graphs need not admit a recursively uniform decomposition. Those irreducible binary pieces are absent from the endpoint class covered here.
 
 ## V. Exact all-order distance for nested colourings
 
@@ -865,7 +879,9 @@ More generally, for arbitrary Gallai H let ell(H) be the minimum Hamming distanc
 
     dist(star_c(H),star_d(H)) >= 2s-1 + 2ell(H).                  (5)
 
-Indeed, for each nonempty row the best original colour has frequency at least one, so assigning d costs 2t-1, strictly more than twice the minimum row mismatches. The binary upper bound uses the fact that editing any binary interior to a chosen binary target is automatically legal. This fact does not automatically extend to interiors using more colours; equality in (5) is a separate question.
+Indeed, for each nonempty row the best original colour has frequency at least one, so assigning d costs 2t-1, strictly more than twice the minimum row mismatches. The binary upper bound uses the fact that editing any binary interior to a chosen binary target is automatically legal.
+
+Equality in (5) is false for general interiors. The companion Part VII of this manuscript gives a completely explicit ternary interior H on eight vertices with ell(H)=2, legal distance 3 to the row class, and exact star-switch distance 21, exceeding the Hamming lower bound 19. Two necessary Hamming edits are frozen until a third internal edge changes. Adding colour-0 universal interior vertices gives the same obstruction for every s>=8: ell=2, legal row distance 3, and exact star distance 2s+5, all in a fixed palette of five colours including the two fresh star colours. Its proof excludes even a path of length 2s+4 by analyzing the single unit of possible slack in the first-departure bound. The report proves these assertions without a large reconfiguration census.
 
 ### 7. Quadratic detours for linearly different endpoints
 
@@ -936,9 +952,671 @@ Reproduce with:
 
 The diagnostic is supplementary evidence; the all-order theorem follows from Sections 2–4 without a finite computation.
 
+### 10. Exact formula when the final star uses an interior colour
+
+There is a second exact ordering formula when the final star colour is one of the two allowed interior colours. Let the unchanged binary interior use colours a,b, let the initial star colour c be distinct from both, and prescribe the final uniform star colour a. The colour a is permitted to occur on zero interior edges as well.
+
+For an ordering v_1,...,v_s, let p_i and q_i be the numbers of original a- and b-coloured pairs from v_i to later vertices. Then
+
+    dist(star_c(G),star_a(G))
+      = s + min over vertex orders of sum_(i=1)^(s-1) min(2q_i, 2p_i+1).   (7)
+
+The source-priority reviewer derived this extension, and the symbolic reviewer independently checked it. It holds in any larger ambient palette.
+
+**Upper bound.** For a chosen ordering, assign each nonempty target row either colour a, at cost 2q_i, or colour b, at cost 2p_i+1, choosing the smaller expression. Let F be the resulting binary row colouring and let E be its Hamming edit distance from the given interior. Edit the interior to F while the star is uniformly c, at cost E. Park every spoke in increasing row order at its row colour, with the final spoke changing directly c to a. This takes s moves. Every spoke parked in a is already final; change the b-spokes to a in reverse row order. These moves are legal by exactly the same triangle argument as Section 3: an earlier parked spoke agrees with its internal row, while later unparked spokes already agree in a. Finally restore the original interior at cost E. The total is s+2E plus the number of b-rows, which is the expression in (7).
+
+**Lower bound.** Again order vertices by their first departures from c, and call the first new spoke colour x_i. If x_i=a, that spoke requires at least one move and every original b-pair in its later row must have changed and must be restored, giving a contribution at least 1+2q_i. If x_i=b, the spoke requires at least two moves and every original a-pair must change and be restored, giving at least 2+2p_i. Any other first-departure colour requires at least two spoke moves and all t_i=p_i+q_i internal pairs to change and be restored, giving 2+2t_i, which cannot improve either minimum. Each internal pair is counted only in its earlier row. The last, empty row requires at least one spoke move. Summing and minimizing over the first-departure order gives (7).
+
+Thus the reduction is to a threshold-row editing objective with an additional unit charged for every row parked in b. It is not simply twice the unweighted threshold edit distance. For example, an all-a interior permits the s direct spoke changes, while an all-b interior gives 2s-1, agreeing with the fresh-target formula when a does not occur inside. No additional complexity claim is needed for this extension.
+
 ### Primary reference
 
 Pål Grønås Drange, Markus Fanebust Dregi, Daniel Lokshtanov and Blair D. Sullivan, *On the Threshold of Intractability*, Journal of Computer and System Sciences 124 (2022), 1–25. DOI: [10.1016/j.jcss.2021.09.003](https://doi.org/10.1016/j.jcss.2021.09.003). [Full author manuscript](https://sites.cs.ucsb.edu/~daniello/papers/thresholdIntractJournal.pdf), page 2 for the recursive threshold definition and Theorem 1 (Threshold Editing NP-complete even on split graphs); page 4, Proposition 2.2, for the forbidden-induced-subgraph characterization.
+
+## VII. A sharp obstruction to the general row-editing extension
+
+### 1. Statement
+
+Call a complete edge colouring a **row colouring** if its vertices admit an order in which every vertex has one common colour to all later vertices. Every row colouring is Gallai. The class is hereditary: deleting vertices from a row order gives a row order of the induced colouring.
+
+For a Gallai colouring \(H\), let \(\tau(H)\) be its minimum Hamming distance to a row colouring, and let \(\delta(H)\) be its minimum legal single-edge recolouring distance to that class. The available palette may contain colours absent from \(H\).
+
+**Theorem.** There is an explicit ternary Gallai colouring \(H\) on eight vertices for which
+
+\[
+\tau(H)=2,\qquad \delta(H)=3.
+\]
+
+Add a new vertex whose eight incident edges are initially all in a fresh colour \(c\). Keep \(H\) as the final interior colouring, and prescribe the fresh final star colour \(d\ne c\). The exact distance between these two nine-vertex states is
+
+\[
+\boxed{21.}
+\]
+
+Both assertions remain true with arbitrary extra ambient colours. In particular, the binary-interior star-switch formula \(2s-1+2\tau(H)\) does not extend unchanged to arbitrary Gallai interiors: here it gives \(19\). The example attains the upper bound \(2s-1+2\delta(H)=21\), but does not prove that replacement formula for other interiors.
+
+The obstruction extends to every interior order \(s\ge8\), using the same three interior colours: there are colourings \(H_s\) with \(\tau(H_s)=2\), \(\delta(H_s)=3\), and exact fresh-star distance \(2s+5\). Thus a fixed palette of five colours suffices for the entire family; see Section 8.
+
+### 2. The eight-vertex colouring
+
+Use vertices \(0,\ldots,7\) and colours \(0,1,2\). The symmetric colour matrix is:
+
+| Vertex | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | — | 2 | 1 | 1 | 0 | 0 | 1 | 1 |
+| 1 | 2 | — | 1 | 1 | 0 | 0 | 1 | 1 |
+| 2 | 1 | 1 | — | 1 | 1 | 1 | 1 | 0 |
+| 3 | 1 | 1 | 1 | — | 1 | 1 | 1 | 0 |
+| 4 | 0 | 0 | 1 | 1 | — | 0 | 0 | 0 |
+| 5 | 0 | 0 | 1 | 1 | 0 | — | 0 | 0 |
+| 6 | 1 | 1 | 1 | 1 | 0 | 0 | — | 0 |
+| 7 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | — |
+
+The only edge of colour 2 is \(01\), whose endpoints have identical colours to every other vertex. Thus every triangle containing \(01\) has its two other edges equal. All other triangles use only colours 0 and 1. This proves that \(H\) is Gallai.
+
+Let \(T\) be obtained by changing \(07\) and \(17\) from 1 to 0. It is a row colouring. Its possible elimination orders have the successive layers
+
+\[
+[7],\quad \{2,3\},\quad \{4,5\},\quad [6],\quad \{0,1\},
+\]
+
+where either order is possible inside each two-vertex layer. Its nonempty row colours are respectively \(0,1,1,0,0,1,2\).
+
+### 3. The nearest row colouring is uniquely \(T\)
+
+For a vertex to be first in a row order, its incident colours must be made uniform. The minimum numbers of incident changes required in \(H\) are:
+
+| First vertex | 0 or 1 | 2 or 3 | 4 or 5 | 6 | 7 |
+|---|---:|---:|---:|---:|---:|
+| Minimum row changes | 3 | 1 | 2 | 3 | 2 |
+
+These are simply seven minus the largest colour frequency in the corresponding row. Colours absent from that row cannot improve the count.
+
+The induced colouring on
+
+\[
+Q=\{0,1,6,7\}
+\]
+
+is not a row colouring: \(01\) has colour 2, \(67\) has colour 0, and all four crossing edges have colour 1. It has no monochromatic vertex.
+
+Suppose a row colouring differs from \(H\) on at most two edges. Vertices 0,1,6 cannot be first. If vertex 4 or 5 is first, its two necessary row changes consume the entire budget and leave \(H[Q]\) unchanged, contradicting heredity of the row class.
+
+Consider first vertex 2; vertex 3 is symmetric. Its unique one-edit uniform row changes \(27\) from 0 to 1. At most one edit remains on \(H-2\), and that edit must affect an edge of \(Q\), since otherwise the non-row induced colouring on \(Q\) survives. But in \(H-2\), only vertices 3,4,5 can be made monochromatic by one incident edit: they require, respectively, changes on \(37,34,35\). None of these edges lies inside \(Q\). The other vertices require at least two incident changes. Therefore a single edit inside \(Q\) leaves \(H-2\) without any monochromatic vertex, also impossible.
+
+The first vertex must therefore be 7. Its two required changes are exactly \(07,17:1\to0\), and they exhaust the budget. The remaining induced colouring is already a row colouring. Hence
+
+\[
+\tau(H)=2,
+\]
+
+and \(T\) is the unique nearest row colouring. This argument allows arbitrary target colours, not just the original three.
+
+The stated elimination layers of \(T\) can be read directly from the matrix: only 7 is initially monochromatic; after its deletion only 2 and 3 are monochromatic; after both are deleted only 4 and 5 are monochromatic; then 6 precedes the final pair 0,1.
+
+### 4. Legal row distance is three
+
+A two-move path to the row class would have to end at the unique nearest target \(T\), changing \(07\) and \(17\) once each. The first such change creates a rainbow on triangle \(017\), whose colours would be 2,0,1. Thus two moves are impossible.
+
+Three suffice:
+
+\[
+01:2\to0,\qquad 07:1\to0,\qquad 17:1\to0.
+\]
+
+The first move is legal because 0 and 1 have identical exterior rows. The resulting colouring is binary, so the two subsequent changes are legal. The endpoint is a row colouring with order \(7,2,3,4,5,6,0,1\). Therefore \(\delta(H)=3\).
+
+We will also use a stronger fact: both \(07\) and \(17\) are completely frozen in the initial interior. For \(07\), a change to 0 is blocked by vertex 1; a change to 2 is blocked by vertex 2; a change to any other colour is blocked by both kinds of triangle. The same holds for \(17\), exchanging 0 and 1. This statement concerns every alternative colour, including the fresh star colours.
+
+### 5. A 21-move star switch
+
+First perform the three interior changes of Section 4, producing the row colouring \(T'\) whose row order is \(7,2,3,4,5,6,0,1\).
+
+With the star initially all \(c\), change its spokes in that order, except the final one, to the corresponding row colours
+
+\[
+0,1,1,0,0,1,0.
+\]
+
+Change the final spoke, at vertex 1, directly from \(c\) to \(d\), then change the seven parked spokes to \(d\) in reverse order. The unchanged interior row order makes every move legal: when an earlier spoke is parked, it agrees with its interior edges to all later vertices; when it is unparked, later spokes already agree in \(d\).
+
+This costs \(2\cdot8-1=15\) star moves. Finally reverse the three interior changes. Since the star is now uniform \(d\), the reverse interior path is legal in the full graph. The total is
+
+\[
+3+15+3=21.
+\]
+
+### 6. Why twenty moves are impossible
+
+Consider any candidate star-switch path of length \(L\le20\). Order its interior vertices \(v_1,\ldots,v_8\) by the first time their spokes leave \(c\). Let \(x_i\ne c\) be the colour of the spoke after that first departure. Every later spoke is still \(c\) at that time, so the interior pair \(v_i v_j\), \(j>i\), must then have colour \(x_i\) or \(c\). If its original colour is not \(x_i\), it must have changed, and must change again to recover the final interior \(H\).
+
+For each nonempty row \(i<8\), let \(t_i=8-i\), let \(f_i\ge1\) be the largest original colour frequency in that later row, and put
+
+\[
+e_\pi=\sum_{i<8}(t_i-f_i),\qquad
+\Delta_i=f_i-\#\{j>i:H(v_iv_j)=x_i\}.
+\]
+
+The quantity \(e_\pi\) is the Hamming cost of a best row colouring in this order, hence \(e_\pi\ge\tau(H)=2\). At least
+
+\[
+M=e_\pi+\sum_{i<8}\Delta_i
+\]
+
+interior pairs change, costing at least \(2M\) moves. A spoke whose first new colour is \(d\) needs at least one move; every other spoke needs at least two. Let \(b\) be 1 if \(x_8=d\), and 0 otherwise. Combining these counts gives
+
+\[
+L\ge16-b+2e_\pi+
+\sum_{i<8}\left(2\Delta_i-\mathbf1_{x_i=d}\right).
+\tag{1}
+\]
+
+Every summand is nonnegative. For \(x_i=d\), freshness of \(d\) gives \(\Delta_i=f_i\ge1\), so its summand is \(2f_i-1\ge1\). For any other colour, a nonzero \(\Delta_i\) costs at least two units.
+
+Since \(L\le20\), equation (1) forces \(e_\pi=2\). Therefore its majority row colouring must be the unique nearest target \(T\), and its first-departure order has the layers in Section 3. In particular, the nonempty majority frequencies, in order, are
+
+\[
+5,6,5,4,3,2,1.
+\]
+
+All ordinary first-departure colours must be their row majority colours: a deviation would cost two extra units in (1). There can be at most one nonempty row departing directly to \(d\), and if there is one, its frequency must be one. This can only be the penultimate row, on the final pair \(\{0,1\}\).
+
+#### Case 1: no nonempty row first departs to \(d\)
+
+There are at least 15 star moves. The two interior pairs \(07,17\) must both be changed. Since both are completely frozen initially, some other interior pair must change before the first change of either one. That additional pair must also be restored. Thus at least six interior moves are necessary, giving \(L\ge21\), a contradiction.
+
+This includes the possibility that the final empty row does not depart directly to \(d\), which only increases the star cost.
+
+#### Case 2: the penultimate row first departs to \(d\)
+
+Equation (1) leaves no slack: the final row must also depart directly to \(d\); there are exactly 14 star moves and six interior moves. The only interior pairs that change are
+
+\[
+07,\quad17,\quad01,
+\]
+
+and each changes exactly twice. Each therefore has one intermediate colour. When the penultimate spoke first changes to \(d\), the final spoke is still \(c\); triangle \(r01\), where \(r\) is the added root, forces the intermediate colour of \(01\) to belong to \(\{c,d\}\).
+
+All other interior pairs remain fixed. Triangle \(027\) has fixed colours \(H(02)=1\), \(H(27)=0\), so the only possible nonoriginal colour on \(07\) is 0. Triangle \(127\) gives the same conclusion for \(17\). Immediately after the first of those two edges changes from 1 to 0, the other still has colour 1; triangle \(017\) therefore forces \(01\) to have colour 0 or 1.
+
+This is impossible: \(01\) has only one intermediate colour, but that colour would have to lie in the disjoint sets \(\{0,1\}\) and \(\{c,d\}\). The contradiction excludes this case too.
+
+Thus \(L\ge21\). Section 5 supplies equality, completing the proof.
+
+### 7. Independent certificate and discovery record
+
+`rainbow-row-counterexample.py` is a small standalone certificate using no subset-DP or BFS code from the discovery program. It checks the matrix, enumerates all 56 one-edit and 1,512 two-edit candidates over the three original colours, recognizes row colourings by deleting monochromatic vertices, lists explicit blocking triangles, and checks every move of the three-move row path and the 21-move star path. The current run completed in about 0.005 seconds. Its complete output is `rainbow-row-counterexample.json`.
+
+The certificate finds no one-edit row target and exactly one two-edit row target, agreeing with the analytical proof of Section 3. The 21-move output is an explicitly verified **upper path**; the lower bound is the argument of Section 6, not an unperformed large state-space search.
+
+The example was discovered after a multi-source BFS on all 210,987 ternary Gallai colourings of \(K_6\) found equality \(\delta=\tau\) throughout that finite set. The exact search had 37,779 row-colouring sources, checked 2,627,910 directed legal moves, and finished in 0.464 seconds. Its source and output are `rainbow-row-distance.cpp` and `rainbow-row-distance-n6.txt`. A subsequent targeted search for a positive local minimum of \(\tau\), recorded in `rainbow-row-descent.cpp` and `rainbow-row-descent.txt`, found the eight-vertex state above. These experiments explain discovery and guard against incorrect extrapolation; the present theorem has a complete finite mathematical proof.
+
+### 8. An all-order obstruction with the same five colours
+
+For \(s=8+t\), add a set \(P\) of \(t\) new vertices to \(H\), giving colour 0 to every edge incident with a new vertex. Denote the resulting interior colouring by \(H_s\). It is Gallai, since every new vertex has a uniform colour to the whole graph.
+
+Restriction to the original eight vertices gives \(\tau(H_s)\ge2\) and \(\delta(H_s)\ge3\): every restricted row colouring is still a row colouring, and every restricted legal path remains legal after no-operations are removed. The same two Hamming edits and three legal edits as before attain those bounds, with the new vertices placed first in the resulting row order. Thus
+
+\[
+\tau(H_s)=2,\qquad\delta(H_s)=3.
+\]
+
+The nearest row colouring \(T_s\) is unique. Its restriction to the old vertices already needs two edits, so a nearest target spends its entire budget on the unique old target \(T\) and changes no edge incident with \(P\). Its elimination layers are
+
+\[
+P\cup\{7\},\qquad\{2,3\},\qquad\{4,5\},\qquad[6],\qquad\{0,1\}.
+\]
+
+Every order inside the first layer is possible; all its target rows have colour 0. No later-layer vertex becomes monochromatic before the earlier layers have been deleted. In an optimal row order of the original \(H_s\), a new vertex has original majority frequency at least seven, and vertex 7 has frequency at least five. The later frequencies remain \(6,5,4,3,2,1\). Hence the only nonempty row with majority frequency one is again the penultimate row on \(\{0,1\}\).
+
+The three-edit row path, the fixed-interior row-star switch, and its reverse give an upper path of
+
+\[
+3+(2s-1)+3=2s+5.
+\]
+
+For the lower bound, replace 16 by \(2s\) in equation (1). A path of at most \(2s+4\) moves again has an optimal row order, and any nonempty direct departure to \(d\) can occur only at the penultimate row. If there is no such departure, at least \(2s-1\) star moves and six interior moves are needed, since the two required old edges are initially frozen. If there is such a departure, equality in the counting bound leaves exactly the same three edited interior pairs \(07,17,01\), each changed twice; the unchanged old triangles \(027,127,017\) yield exactly the contradiction of Section 6. Consequently
+
+\[
+\boxed{\operatorname{dist}_{\rm star}(H_s;c,d)=2s+5\qquad(s\ge8).}
+\]
+
+Only colours \(0,1,2,c,d\) are required. Additional available colours do not evade the counting or triangle arguments.
+
+## VIII. Failure of an interior-snapshot proof mechanism
+
+### Statement
+
+There is a binary Gallai interior H on eight vertices and a legal fresh-colour star-switch path of length 33 such that the interior is never a row colouring at any point of the path. In fact, it always contains an unchanged induced binary P4.
+
+Thus the assertion that **every** fresh-star-switch path must visit an interior row-class snapshot is false, already for binary interiors. A shortest-path-only version is not resolved by this example.
+
+### Construction
+
+Let A={0,1,2,3} and B={4,5,6,7}. Use binary colours a,b. Inside each block, give colour a to the three consecutive edges of its displayed four-vertex path, and b to its other three pairs. Give every A–B edge colour a.
+
+Add a root r=8 whose eight incident edges initially all have colour c. The final interior is the same H and the final root star is uniformly d, where a,b,c,d are distinct.
+
+Every row colouring is hereditary. A binary P4 is not a row colouring, because all four vertices see both colours and therefore none can start a monochromatic deletion order. Consequently, retaining the original P4 in either A or B certifies that the whole interior is outside the row class.
+
+Perform the following three stages.
+
+#### Stage 1: park the A-star in a
+
+Change the three b-edges inside A to a. Change all four root–A edges from c to a. Restore those three internal A-edges to b.
+
+This costs 3+4+3=10 moves. Block B remains an unchanged P4. Internal changes are binary and occur inside a block with uniform exterior colours. During the root–A changes, A is monochromatic a, all A–B edges are a, and the root–B star remains c. Each affected triangle has at most the two colours a,c.
+
+#### Stage 2: switch the B-star from c to d
+
+Change the three b-edges inside B to a. Park the root spokes at vertices 4,5,6 in a, then change the spoke at vertex 7 directly from c to d, and unpark the spokes at 6,5,4 to d in that order. Restore the three internal B-edges to b.
+
+This costs 3+7+3=13 moves. Block A remains an unchanged P4. The interior of B is monochromatic a during its seven star moves, which are the elementary row-star construction. Every triangle involving the root, a vertex of A and a vertex of B has its A-spoke and its cross edge both in a, so the current B-spoke colour causes no rainbow.
+
+#### Stage 3: switch the A-star from a to d
+
+Change the three b-edges inside A to a. Change the four root–A spokes from a to d. Restore the three internal A-edges to b.
+
+This costs 3+4+3=10 moves. Block B remains an unchanged P4. During the star moves, the A-interior and all cross edges are a while the B-spokes are d. All affected triangles use at most a,d.
+
+The total is 10+13+10=33 moves. The interior ends exactly as it began, and the root star ends uniformly d. At every state at least one original P4 survives unchanged, so there is no interior row-class snapshot anywhere on the path.
+
+### Exact certificate and limitation
+
+`star-switch-avoids-row.py` constructs the path and checks every triangle after every move. It also checks the unchanged-P4 witness and independently runs monochromatic-vertex deletion to reject row-class membership at all 34 states. Its output, `star-switch-avoids-row.json`, contains the entire initial matrix and all 33 moves. The execution passed all checks.
+
+An independent subset recurrence in the same small certificate gives te(H)=4. The already proved binary star-switch theorem therefore gives the actual shortest distance as 2*8-1+2*4=23. The displayed 33-move path is deliberately used only to refute the universal snapshot assertion; it is not claimed to be shortest, and it does not refute the formula 2s-1+2 delta(H).
+
+The failed four-block proposal considered during this investigation should not be used: independent local switches through a/b do not lift when another block still has star colour c and their cross edges have a third colour q. That produces a rainbow c,q,a/b triangle. The present construction avoids that failure explicitly because the cross colour a is the colour in which the already parked star is held during the second stage.
+
+## IX. Monochromatic-hub obstructions and the minimum palette
+
+### 1. Statement and precise palette threshold
+
+Let H be a Gallai colouring of K_n, let m=binom(n,2), and write
+
+    mu(H) = minimum distance from H to any monochromatic colouring,
+    R(H)  = distance from H to a monochrome in a fresh colour.
+
+The fresh colour is absent from H. All distances allow arbitrary larger ambient palettes and single-edge moves preserving the absence of rainbow triangles; intermediate surjectivity is not required. Different choices of fresh colour have the same distance by relabelling. Additional colours cannot reduce a fixed-endpoint distance, by palette convexity.
+
+**Theorem.**
+
+1. If H uses at most two colours, then mu(H)+R(H)<=2m.
+2. There are Gallai colourings H using exactly three colours for which mu(H)+R(H)>2m. One family has n=7S and
+
+       R(H)=(125/4+o(1))S^2,
+       mu(H)=(73/4+o(1))S^2,
+       mu(H)+R(H)=(99/2+o(1))S^2,
+
+   while 2m=(49+o(1))S^2.
+
+Thus three is the minimum number of **used interior colours** for failure of this spread bound. The fresh monochrome itself requires one additional available colour.
+
+A separate two-block family gives the larger normalized value mu(H)+R(H)=(19/18+o(1))n^2, using five initial colours; see Section 8. Both constructions can be made fully explicit with Walsh-Hadamard graphs as described in Section 9.
+
+The statement rejects a proposed proof strategy for a diameter bound. It does not show that the full reconfiguration diameter exceeds 2m or (n-1)^2: paths need not pass through a monochromatic state.
+
+### 2. Two used colours cannot violate the bound
+
+For a binary colouring, let G be one colour class, let e=|E(G)|, and let ce(G) denote cograph edge-edit distance. The established binary distance theorem gives
+
+    R(H)=m+ce(G).
+
+The distance to either of its two own monochromes is just the number of opposite-coloured edges. Consequently
+
+    mu(H)=min(e,m-e).
+
+The empty and complete graphs are cographs, so ce(G)<=min(e,m-e). Hence
+
+    mu(H)+R(H)
+      = m+ce(G)+min(e,m-e)
+      <= m+2min(e,m-e)
+      <= 2m.
+
+A colouring using only one colour has mu=0 and R=m, so it also satisfies the bound. Fresh colours cannot improve the nearest-monochrome choice, because their distance is at least m, while an existing binary colour gives distance at most m/2.
+
+### 3. Exact additivity for a uniform crossing colour
+
+Suppose H has disjoint vertex blocks V_1,...,V_k, and every edge between different blocks has one common colour q. Let H_i=H[V_i], let X be the number of crossing pairs, and fix any target colour z. Then
+
+    dist(H,mono_z) = sum_i dist(H_i,mono_z) + X*1[z!=q].       (1)
+
+The crossing colour is allowed to occur inside any of the blocks.
+
+For the lower bound, restrict a path to each block, deleting no-operations. The moves on distinct blocks are disjoint, and the restricted paths cost at least their respective distances. If z!=q, each of the X crossing edges needs at least one move as well.
+
+For equality, transform the blocks to monochromatic z one at a time along shortest internal paths. Every exterior vertex sees the active block uniformly in q, so no internal legal move creates a crossing rainbow triangle. Afterward the whole graph uses only q and z. Change every crossing edge to z once when necessary. This proves (1), including the case z=q and the case where q already appears inside a block.
+
+### 4. The three-colour construction
+
+Use three blocks A,B,C of sizes 5S,S,S. Their binary palettes are
+
+    A: {1,2},   B: {1,3},   C: {2,3}.
+
+Every edge joining different blocks has colour 3. The construction is Gallai: a triangle wholly within a block is binary, and a triangle meeting two or three blocks has at least two crossing edges in colour 3.
+
+Let
+
+    m_A=binom(5S,2),
+    m_B=m_C=binom(S,2),
+    M=m_A+m_B+m_C,
+    X=11S^2,
+    m=M+X=binom(7S,2).
+
+Choose binary graphs in the three blocks with cograph-edit distances E_A,E_B,E_C satisfying
+
+    E_i >= m_i/2 - epsilon_i,
+    epsilon_A+epsilon_B+epsilon_C=o(S^2).                    (2)
+
+Such choices exist, as proved in Section 6. Write E=E_A+E_B+E_C. For each block i and one of its two colours z, let N_i(z) count the edges of that colour.
+
+The binary distance identity and (1) give the exact fresh-colour distance
+
+    R=m+E.
+
+For existing colours define their savings relative to R by
+
+    S_1 = E_A+N_A(1) + E_B+N_B(1),
+    S_2 = E_A+N_A(2) + E_C+N_C(2),
+    S_3 = X + E_B+N_B(3) + E_C+N_C(3).
+
+The X term in S_3 is essential: targeting colour 3 saves all crossing moves, as well as the savings inside both small blocks. Formula (1) gives
+
+    dist(H,mono_z)=R-S_z  for z=1,2,3,
+    mu(H)=R-max(S_1,S_2,S_3).
+
+Therefore
+
+    R+mu(H)-2m = 2E-max(S_1,S_2,S_3).                       (3)
+
+### 5. A positive exact margin for sufficiently large S
+
+Because ce(G_i)<=min(N_i(z),m_i-N_i(z)), hypothesis (2) also forces balance:
+
+    m_i/2-epsilon_i <= N_i(z) <= m_i/2+epsilon_i.
+
+Put epsilon=epsilon_A+epsilon_B+epsilon_C. The elementary inequality E_i+N_i(z)<=m_i follows because editing to the monochrome of colour z costs m_i-N_i(z). Combining this with 2E>=M-2epsilon and the exact savings gives
+
+    2E-S_1 >= m_C-2epsilon,
+    2E-S_2 >= m_B-2epsilon,
+    2E-S_3 >= m_A-X-2epsilon.
+
+Here
+
+    m_A-X=(3S^2-5S)/2,
+    m_B=m_C=(S^2-S)/2.
+
+For S>=2, the smaller of these three main terms is m_B. Equation (3) consequently gives the explicit bound
+
+    R+mu(H)-2m >= S(S-1)/2 - 2epsilon.                      (4)
+
+Since epsilon=o(S^2), the right-hand side is positive for all sufficiently large S.
+
+The same calculation gives the displayed asymptotic constants. Namely,
+
+    M=(27/2+o(1))S^2,
+    E=(27/4+o(1))S^2,
+    m=(49/2+o(1))S^2,
+    R=(125/4+o(1))S^2.
+
+The savings S_1,S_2 are each (13+o(1))S^2, while S_3=(12+o(1))S^2. Hence mu=(73/4+o(1))S^2, and the excess over 2m is (1/2+o(1))S^2. For sufficiently large blocks every binary palette is genuinely used, so H uses exactly the three stated colours.
+
+### 6. Existence of balanced cograph-hard binary blocks
+
+For t vertices, let b=binom(t,2). There are at most
+
+    N_t=t! * 8^(t-1)
+
+labelled cographs. To see this, represent a cograph by an ordered full binary cotree: at most 4^(t-1) tree shapes, 2^(t-1) union/join labels and t! leaf labellings suffice. Overcounting is harmless.
+
+For a uniformly random labelled graph G and any fixed cograph F, their edge Hamming distance has distribution Binomial(b,1/2). The elementary Hoeffding tail bound and a union bound show existence of G with
+
+    ce(G) >= b/2 - sqrt((b/2)*log(2N_t)).
+
+Indeed, for the displayed deviation the probability of being too close to any one cograph is at most 1/(2N_t), and summing over all cographs gives at most 1/2.
+
+The error term is O(t^(3/2)*sqrt(log t)), hence o(t^2). Apply this independently at orders 5S,S,S to obtain (2). The balance assertion in Section 5 then follows automatically from the trivial upper bound ce(G)<=min(e,b-e); a separate concentration or independence assumption is unnecessary.
+
+This is an existence construction of the three internal binary graphs. The external block structure and palette assignment are explicit. No particular finite block instance is claimed without supplying its cograph-distance certificate.
+
+### 7. Why a common monochromatic hub can be too expensive
+
+Take a copy H' of H with the same vertex/block structure but with three entirely new colour labels. For a hub colour used by H, it is fresh for H', so the route through that monochrome has length dist(H,mono_z)+R(H). The symmetric statement holds for a colour used by H'. A colour outside both used palettes gives length 2R(H).
+
+The shortest route through any monochromatic hub therefore has length
+
+    mu(H)+R(H)>2m.
+
+Both endpoints use only three colours, with disjoint used palettes; six available colours suffice for this pair. This demonstrates that a proof of a universal 2m diameter bound must permit more general intermediates. It does not lower-bound the unrestricted distance between H and H' by mu(H)+R(H).
+
+
+### 8. A sharper quantitative gap from two blocks
+
+For a larger normalized gap, take two blocks A,B of sizes 2S,S. Give A a balanced cograph-hard binary colouring in colours {1,2}, give B one in disjoint colours {4,5}, and colour every crossing edge 3. This uses five colours initially.
+
+Write m_A=binom(2S,2), m_B=binom(S,2), X=2S^2, and let E_A,E_B be the cograph-edit distances. Formula (1) gives **every** monochromatic distance exactly:
+
+| Target colour | Exact distance |
+|---|---|
+| z in {1,2} | X + m_A-N_A(z) + m_B+E_B |
+| z in {4,5} | X + m_A+E_A + m_B-N_B(z) |
+| 3 | m_A+m_B+E_A+E_B |
+| Any fresh colour | X+m_A+m_B+E_A+E_B |
+
+The cograph-hardness condition gives E_A=m_A/2+o(S^2), E_B=m_B/2+o(S^2), and the same balance for each of the two colour orientations. The four target categories therefore have respective asymptotic distances
+
+    (15/4+o(1))S^2,
+    (21/4+o(1))S^2,
+    (15/4+o(1))S^2,
+    (23/4+o(1))S^2.
+
+In particular, with n=3S,
+
+    mu(H)+R(H)=(19/2+o(1))S^2
+               =(19/18+o(1))n^2,
+
+whereas 2m=n(n-1)=(1+o(1))n^2. The excess is (1/18+o(1))n^2.
+
+There is also a finite error estimate. If E_A>=m_A/2-epsilon_A and E_B>=m_B/2-epsilon_B, put epsilon=epsilon_A+epsilon_B. Balance and the exact table give
+
+    mu(H)>=3(m_A+m_B)/2-epsilon,
+    R(H)>=X+3(m_A+m_B)/2-epsilon.
+
+Thus
+
+    mu(H)+R(H)-2m >= S(S-3)/2-2epsilon,
+
+which is positive for all sufficiently large S.
+
+Within this particular two-block construction, the ratio 2:1 maximizes the normalized asymptotic excess. For sizes xS,S with x>=1, the coefficient of S^2 in mu+R-2m is (x-1)^2/2 for 1<=x<=2, and 1/2 for x>=2. Dividing by n^2=(x+1)^2S^2 gives its maximum 1/18 at x=2. This optimization is only over the stated family, not over all Gallai colourings.
+
+### 9. Fully explicit versions
+
+The companion Part X of this manuscript supplies deterministic balanced cograph-hard graphs, so the probabilistic choices in Section 6 can be replaced when explicit adjacency rules are desired.
+
+For N=2^k with k>=1, use the vertex set F_2^k and give an off-diagonal pair xy the first binary colour exactly when x dot y=0 in F_2. The corresponding Walsh matrix has operator norm sqrt(N). The companion proves
+
+    ce(G_N) >= binom(N,2)/2
+               - (N^(3/2)/4)*ceil(log_(3/2) N),
+
+and the two colour classes have sizes N^2/4 and N(N-2)/4. Its proof splits a cograph repeatedly at a balanced cotree module, bounds the rank-one cut correlation by the Walsh operator norm, and sums over logarithmically many recursion levels. The module-balance and spectral arguments were independently checked for this application.
+
+Taking S through powers of two makes the 2S,S construction of Section 8 entirely explicit. The error remains o(S^2), so its normalized 19/18 conclusion is unchanged.
+
+An explicit **three-used-colour** family can instead use sizes 8S,S,S, retaining palettes {1,2}, {1,3}, {2,3} and crossing colour 3. All three block orders are powers of two. In this case,
+
+    m=(50+o(1))S^2,
+    R=(133/2+o(1))S^2,
+    mu=(34+o(1))S^2,
+    mu+R=(201/2+o(1))S^2 > 2m=(100+o(1))S^2.
+
+This gives a deterministic adjacency description for a palette-minimal counterexample for every sufficiently large power-of-two S. Its gap is smaller after normalization than the two-block example, but it uses only three initial colours and one fresh target colour.
+
+### Dependencies and disposition
+
+The only non-elementary metric input is the already proved binary identity dist(binary G, fresh monochrome)=m+ce(G), recorded in Part I of this manuscript. Uniform-cross additivity, the palette calculation, the minimality of three used colours, and the counting existence argument are proved above. No new literature search or independent-original claim is needed for this companion corollary.
+
+
+## X. Explicit Walsh extremal families
+
+### 1. Explicit construction and theorem
+
+For k>=1, put N=2^k and identify the vertices with the binary vectors x in F_2^k. For distinct x,y, put an edge in G_N exactly when
+
+    x dot y = 0 in F_2.
+
+Let M_N=binom(N,2), and define
+
+    D_N = ceil(log_(3/2) N),
+    B_N = (N^(3/2)/2) D_N.
+
+Write ce(G_N) for cograph edit distance and te(G_N) for threshold edit distance. Then
+
+    |E(G_N)| = N^2/4,
+    |E(complement G_N)| = N(N-2)/4,
+
+and
+
+    max(0,(M_N-B_N)/2) <= ce(G_N) <= te(G_N) <= N(N-2)/4.       (1)
+
+Consequently both edit distances satisfy
+
+    ce(G_N) = (1/4+o(1))N^2,
+    te(G_N) = (1/4+o(1))N^2
+
+along the powers of two. The error in the lower bound is explicitly O(N^(3/2) log N). There is no random choice or search in the graph definition.
+
+### 2. Walsh orthogonality and the exact edge count
+
+Define the full symmetric N-by-N matrix
+
+    W_xy = (-1)^(x dot y),
+
+including its diagonal. For x,x' in F_2^k,
+
+    sum_y W_xy W_x'y = sum_y (-1)^((x+x') dot y).
+
+This sum is N when x=x'. When x differs from x', choose a coordinate where they differ and pair each y with the vector obtained by flipping that coordinate. The summands cancel in pairs. Hence
+
+    W W^T = N I,
+
+so the Euclidean operator norm of W is exactly sqrt(N).
+
+Only the zero row has a nonzero row sum: its sum is N, while every other row sum is zero by the same pairing. Therefore the sum of all matrix entries is N. The diagonal sum is
+
+    sum_x (-1)^(x dot x) = sum_x (-1)^(x_1+...+x_k) = 0,
+
+because k>=1. Thus the sum over unordered off-diagonal pairs is N/2. If R and Q count the positive and negative off-diagonal unordered entries, then
+
+    R+Q=M_N,  R-Q=N/2.
+
+Solving gives R=N^2/4 and Q=N(N-2)/4, as claimed.
+
+### 3. A balanced module in every cograph
+
+A cograph is obtained recursively from single vertices by disjoint unions and complete joins. It therefore has a binary cotree: each internal node combines its two child graphs by one of those two operations. Every subtree leaf set is a module, meaning that each outside vertex is adjacent either to every vertex in that set or to none of them.
+
+**Balanced-module lemma.** Every cograph on a vertex set S of size s>=2 has a module A such that
+
+    s/3 < |A| <= 2s/3.
+
+**Proof.** Start at the root of a binary cotree. Descend into a child whenever that child has more than 2s/3 leaves. Every visited node has more than 2s/3 leaves. At the final visited node, neither child has more than 2s/3 leaves. Its larger child has more than s/3 leaves and at most 2s/3 leaves. The leaf set of this child is the required module. ∎
+
+The complement S\A has size at least s/3 and less than 2s/3. Both induced subgraphs are cographs. Thus the lemma can be applied recursively to both sides, producing a partition tree whose child sets always have size at most two thirds of the parent. Its depth is at most D_N. At each depth, the current sets are disjoint, and the sum of their sizes is at most N.
+
+No assertion that S\A is itself a module is needed; its induced graph being a cograph suffices for the next recursive application.
+
+### 4. Correlation with an arbitrary cograph
+
+Fix any cograph F on the same labelled vertex set, and write
+
+    sigma_F(x,y) = +1 if xy is an edge of F, and -1 otherwise.
+
+The difference between agreement and disagreement counts of F and G_N is
+
+    S(F) = sum_(x<y) W_xy sigma_F(x,y),
+
+so their edit distance is
+
+    distance(G_N,F) = (M_N-S(F))/2.                             (2)
+
+Use the balanced recursive partition of F from Section 3. At a node with set S, choose its module A and put B=S\A. Since A is a module of F[S], for each y in B the value sigma_F(x,y) is independent of x in A. Let this common value be epsilon_y in {-1,+1}. The contribution of pairs crossing this split is exactly
+
+    sum_(x in A,y in B) W_xy epsilon_y = 1_A^T W z_B,
+
+where z_B is epsilon_y on B and zero elsewhere. By the operator norm bound,
+
+    |1_A^T W z_B|
+      <= sqrt(N) sqrt(|A||B|)
+      <= (sqrt(N)/2)|S|.                                       (3)
+
+Each unordered vertex pair occurs at exactly one split of the partition tree, where its endpoints first fall on opposite sides. Summing (3) over all nodes at one depth gives at most N^(3/2)/2. There are at most D_N nonempty depths of splitting nodes. Hence
+
+    |S(F)| <= (N^(3/2)/2)D_N = B_N.
+
+Applying (2) proves ce(G_N)>=(M_N-B_N)/2. Threshold graphs are cographs: their successive isolated or universal vertex additions are disjoint unions or joins with a singleton. Therefore te(G_N)>=ce(G_N). Finally the complete graph is threshold, so adding every absent pair costs N(N-2)/4 and gives the upper bound in (1). This completes the proof.
+
+### 5. Explicit reconfiguration consequences
+
+The previously proved exact metric identities turn (1) into three deterministic families. All statements below use labelled complete-graph colourings, legal single-edge moves, and no requirement that every palette colour remain present.
+
+#### A prescribed fresh monochromatic target
+
+Colour G_N red and its complement blue, and prescribe a third, initially absent colour. The exact binary-to-monochrome theorem gives
+
+    distance = M_N + ce(G_N) = (3/4+o(1))N^2.
+
+This explicitly attains the sharp leading monochromatic eccentricity established by the general upper bound. The earlier probabilistic existence proof is no longer needed to obtain an explicit sequence attaining that leading constant.
+
+#### Two disjoint binary palettes
+
+Use the same graph G_N at both endpoints, but encode the initial edges in colours a,b and the final edges in two disjoint colours c,d. The disjoint-binary-palette lower bound gives
+
+    distance >= M_N + 2ce(G_N) >= 2M_N-B_N.
+
+By endpoint-palette confinement it suffices to count a geodesic using {a,b,c,d}; changes within the initial palette, within the final palette, and between the two palettes then exhaust its moves. For completeness, the lower bound counts at least M_N changes between the two palette groups, at least ce(G_N) changes within the initial binary palette, and at least ce(G_N) within the final palette. The latter two counts follow by merging the opposite palette to the fresh target in the binary partial-cograph potential. These move categories are disjoint.
+
+A monochromatic hub also gives distance at most 2M_N for any pair of binary endpoints: choose a majority colour of the first endpoint, reach its monochromatic state in at most M_N/2 moves, and reach that state from the other binary endpoint in at most M_N+ce(other)<=3M_N/2 moves. If the chosen colour already occurs in that endpoint, its distance is smaller. Therefore this explicit four-colour family has distance
+
+    (1+o(1))N^2.
+
+This proves the sharp leading constant 1 for the maximum distance between binary endpoints, while leaving the universal upper bound for arbitrary Gallai endpoints open.
+
+#### A fresh-to-fresh star switch
+
+Use the binary G_N as the unchanged interior, add one vertex whose incident edges switch from a fresh colour c to another fresh colour d, and allow arbitrary internal detours. The exact threshold-editing formula gives
+
+    distance = 2N-1 + 2te(G_N) = (1/2+o(1))N^2.
+
+The two endpoint colourings differ on exactly N edges. This is an explicit fixed-four-colour family with a quadratic required path despite a linear endpoint Hamming distance.
+
+### 6. Explicit two-block obstruction to a monochromatic-hub inequality
+
+The construction also removes randomness from the two-block counterexample to the proposed inequality
+
+    nearest monochromatic distance + fresh monochromatic distance <= 2m.
+
+Take blocks of sizes 2S and S, where S is a power of two. Inside the large block use G_(2S) in binary colours 1,2. Inside the small block use G_S in disjoint binary colours 4,5. Give every crossing pair colour 3. There are n=3S vertices and m=binom(3S,2) pairs.
+
+Distances to a fixed monochromatic target are additive over the two interiors, plus the 2S^2 crossing pairs when their colour must change. The lower bound follows by restricting any path to each block and counting necessary crossing changes. For the upper bound, transform the two interiors independently to the target, while their exterior crossing colour is uniform, and then recolour the crossing pairs once. Every affected crossing triangle then uses only colour 3 and the target. Thus these are exact distance decompositions, not only upper estimates.
+
+By (1), a fresh target outside all five original colours has distance
+
+    R = (23/4+o(1))S^2.
+
+The crossing colour 3 has distance (15/4+o(1))S^2. A target colour from the large interior also has distance (15/4+o(1))S^2, while a target colour from the small interior has distance (21/4+o(1))S^2. Hence the nearest monochromatic distance is
+
+    mu = (15/4+o(1))S^2.
+
+It follows that
+
+    R+mu = (19/2+o(1))S^2 = (19/18+o(1))n^2,
+    2m = (9+o(1))S^2 = (1+o(1))n^2.
+
+The proposed inequality fails by a positive quadratic amount for all sufficiently large powers of two. Every edge colour in the family is specified by a binary dot product or the fixed crossing colour. The explicit error bound (1) can be substituted into the exact decompositions to obtain a numerical finite-order threshold if desired; no random existence claim is involved.
+
+This obstructs that monochromatic-hub proof strategy. It is not a counterexample to the conjectured universal full-diameter bound (n-1)^2, because paths are free to avoid monochromatic intermediate states. The companion hub-obstruction reports distinguish these statements explicitly.
 
 ## Formalized supporting arguments
 
@@ -955,6 +1633,6 @@ These are supporting formalizations. The graph-theoretic cograph erasure-invaria
 
 ## Review and priority disposition
 
-The original infinite saturation result and its existing signed reviews are separate from this newly authored companion. Same-invocation adversarial support reconstructed the partial-module proof, legal-erasure invariant, majority construction and its exact slack algebra; it also rejected an overstrong informal assertion about binary flips inside green components. The final proofs do not use that assertion. These checks are recorded as author-side validation, not as the required two independent persistent identities.
+The original infinite saturation result and its existing signed reviews are separate from this newly authored companion. Same-invocation adversarial support reconstructed the partial-module proof, legal-erasure invariant, majority construction and its exact slack algebra; it also rejected an overstrong informal assertion about binary flips inside green components. The final proofs do not use that assertion. Subsequent author-side analytical audits accepted the exact general-interior obstruction and its all-order family, the recursively uniform endpoint diameter theorem, and the ordering formula when a binary interior star switches to one of its existing colours. The eight-vertex obstruction rejects a generalization suggested by all 210,987 ternary order-six states; no extrapolation from that census is used. The final exact block-additivity and balanced-cograph-module spectral arguments also passed cross-checks within this same author invocation, including the minimum three-used-colour obstruction and explicit Walsh editing lower bounds. A proposed four-block path was rejected because its local moves create cross-block rainbow triangles, and the valid snapshot counterexample is explicitly distinguished from the still-open shortest-path question. These checks are recorded as author-side validation, not as the required two independent persistent identities.
 
 A bounded two-engine search for Gallai recolouring/reconfiguration, cograph editing and monochromatic distance did not identify this precise distance identity or majority eccentricity theorem. This is a limited search disposition, not a proof of absolute priority. The classical Gallai decomposition, cograph machinery, hardness input and elementary palette-projection observation receive their appropriate attribution. No finite example, strengthened companion, or reformulation is counted as another original open problem.

@@ -47,7 +47,7 @@ The complete proof is in `rainbow-majority-bound.md`. It gives
 \le \left\lfloor\frac{(n-1)(3n-2)}4\right\rfloor.
 \]
 
-Together with the binary exact theorem and its random-graph lower bound, this proves **sharp leading monochromatic eccentricity `(3/4+o(1)) n^2` for every ambient palette of size at least three**. The sharp leading constant of the full diameter remains unresolved; the current interval is from `3/4` to `3/2`.
+Together with the binary exact theorem and its random-graph lower bound, this proves **sharp leading monochromatic eccentricity `(3/4+o(1)) n^2` for every ambient palette of size at least three**. The sharp leading constant of the full unrestricted-palette diameter remains unresolved. The subsequent exact nested-family theorem raises its proved lower leading constant to `1`; the current upper leading constant is `3/2`. The original exact input pins above record the earlier checkpoint and are retained as historical inputs.
 
 ## 4. Targeted diagnostic, without repeating the old campaigns
 
@@ -63,3 +63,64 @@ python3 gallai_reconfigure_majority_agent46.py > gallai-reconfigure-majority-che
 ```
 
 The run completed in 6.68 seconds: **26,120 paths, 342,603 actual moves checked and separately replayed, PASS**. Exhaustive inputs were every ternary Gallai state through five vertices, each tested with four target colours. Generated palettes had sizes 3,4,7 and orders through 64; balanced and highly unbalanced four-/five-block examples were also included. The exact 32-move witness was checked separately from these totals. These tests resolve implementation and boundary-case risks; the theorem rests on the complete induction, not the sample size.
+
+## 5. Final author checks for the third companion checkpoint
+
+These are **Agent 46 author-side checks** carried out by the cooperating agents within the same invocation. They are not persistent nonauthor reviews, do not supply an additional reviewer identity, and do not increment the original-problem count. The following dispositions concern the final companion manuscripts named here.
+
+### Accepted: the ternary row-editing obstruction and its all-order family
+
+The complete argument in `rainbow-row-editing-obstruction.md` is sound. The eight-vertex matrix is Gallai because its only colour-2 edge has identical exterior endpoint profiles. The analytical first-row count and the surviving four-vertex non-row core prove that the two-edit nearest row target is unique: precisely edges 07 and 17 change from 1 to 0. Both edges are completely frozen initially, including against arbitrary fresh colours. Thus the legal row distance is three, attained by first changing 01 from 2 to 0.
+
+The first-departure inequality excludes a 19-move fresh-star switch and constrains any hypothetical 20-move switch to a single unit of slack. A nonempty direct departure to the final star colour can then occur only on the penultimate row, whose final pair is 01. This forces exactly three changed internal pairs, 07,17,01, each changing twice. The fixed triangles 027 and 127 force the sole intermediate values on 07 and 17 to be 0; their first change consequently requires 01 to be 0 or 1. But the penultimate direct star departure requires the sole intermediate value on 01 to be one of the two fresh star colours. These requirements are disjoint. The explicit 21-move upper path therefore proves the exact distance, rather than merely furnishing a computational witness.
+
+Adding colour-0 universal interior vertices preserves the unique two-edit target and the same final pair. The enlarged first elimination layer consists of those vertices together with vertex 7; its original row-majority frequencies are at least seven and five respectively. Only the penultimate old row still has frequency one. The identical slack and triangle argument proves the exact family value **2s+5 for every interior order s>=8**, using five colours in total. Extra ambient colours do not evade either count. **Disposition: ACCEPT.**
+
+### Accepted: the diameter bound for recursively uniform endpoints
+
+Section 7 of `rainbow-diameter-note.md` correctly proves an ambient distance bound of **(n-1)^2** for any two endpoints represented by a decomposition tree with one uniform crossing colour at each internal node. Bottom-up conversion to an arbitrary monochromatic target changes every non-target edge exactly once: inside the current node only its old crossing colour and the target colour occur, while any exterior vertex sees both endpoints uniformly. The root colour of one endpoint occupies a connected spanning complete multipartite graph and hence at least n-1 edges. The two monochromatic paths therefore have combined length at most 2 binom(n,2)-(n-1).
+
+The exact nested family supplies equality. The scope restriction is correctly stated: intermediate states are required to be Gallai but are not asserted to remain in the recursively uniform subclass. A general Gallai partition can have an irreducible binary reduced graph, so this does not prove the full universal upper bound. **Disposition: ACCEPT.**
+
+### Accepted: a binary interior with an existing-colour star target
+
+Section 10 of `rainbow-star-switch-distance.md` has also passed a separate analytical author check by the foundations reviewer. For an interior using a,b, an initial star colour c distinct from both, and final star colour a, the exact expression is
+
+    s + min over vertex orders of sum_i min(2q_i, 2p_i+1),
+
+where p_i,q_i count the original a,b pairs in the later part of row i. A first departure to a requires one spoke move and twice the q_i pair mismatches; departure to b requires two spoke moves and twice the p_i mismatches. Other colours cannot improve either choice. Pair restorations are counted once at their earlier endpoint, even if a temporary interior value is c.
+
+The upper path edits the binary interior to the selected row target, parks all spokes in increasing order, leaves a-spokes final, unparks only b-spokes in reverse order, and restores the original interior. The final empty row costs exactly one spoke move. The hypothesis that c is absent from the binary interior is essential and is explicitly present. The formula allows a to occur on zero original interior edges and remains valid with additional palette colours. **Disposition: ACCEPT.**
+
+### Rejected: a compulsory row-class snapshot
+
+The proposed statement that every fresh-star-switch path must visit an interior row colouring is false. `star-switch-avoids-row.md` gives a legal 33-move path on two binary P4 blocks with all crossing edges in colour a. The three stages process the first block, the second block, and the first block again; at every state the other block retains an unchanged induced P4. Uniform crossing and parked-star colours make the local moves legal in the full graph. The interior therefore never enters the hereditary row class.
+
+This is a counterexample to that proof mechanism only. The exhibited path is not a geodesic; the exact binary theorem gives distance 23 for its endpoints. A shortest-path-only snapshot assertion and the proposed arbitrary-interior formula using legal row distance are not settled by this example. **Disposition for the universal snapshot claim: REJECT.**
+
+### Rejected: the proposed 72-move local-path lift
+
+The withdrawn four-block construction had binary a,b P4 interiors, a third crossing colour q, and fresh star colours c,d. It attempted to concatenate local c-to-q and q-to-d switches independently in each block. During the first local switch, a parked spoke takes a or b while another block still has spoke colour c; the internal crossing edge is q. The root triangle then has three distinct colours c,q,a or c,q,b. Thus the local legal path does not lift to the full colouring. No valid global 72-move path or diameter counterexample follows. The valid 33-move construction explicitly satisfies the missing exterior-colour condition. **Disposition: REJECT.**
+
+### Current boundary of the results
+
+The all-order exact nested distance (n-1)^2 supersedes the earlier checkpoint's full-diameter lower leading constant in Section 3: the unrestricted-palette full diameter now has proved lower leading constant 1, while the two-monochromatic-path upper bound gives leading constant 3/2. The universal upper bound (n-1)^2 remains unproved here. The exact binary star formulas, the five-colour obstruction family, and the restricted endpoint diameter theorem do not silently assume it.
+
+## 6. Final accepted explicit families and hub obstruction
+
+The following are final exact inputs to these additional **Agent 46 author-side checks**, not new persistent nonauthor reviews. Earlier input pins remain historical.
+
+| Local file | Git blob SHA-1 | SHA-256 |
+|---|---|---|
+| `rainbow-explicit-editing-hardness.md` | `b58cd53c01e728446a97dab6a363d11b5a0b64ea` | `54647c5dc13082d20dd865dd51ea31c267d71ce28bb8b8e5060b2bb1bfb17706` |
+| `rainbow-monochrome-hub-obstruction.md` | `a8593d3e243c926fd6e4f7dff4b1b60315b97a24` | `4606262a67e545daef914e813bd1362a09503c0bcad3c760b88d820a9fd50bce` |
+
+**Explicit Walsh family: ACCEPT.** For N=2^k, the matrix W_xy=(-1)^(x dot y) has operator norm sqrt(N), total entry sum N and diagonal sum zero. Its graph therefore has exactly N^2/4 edges and N(N-2)/4 nonedges. A binary cotree contains a module between one third and two thirds of the current vertex set: descend through any oversized child, then select the larger child at the stopping node. Applying this independently to the two induced cographs gives a balanced recursion of logarithmic depth. Across each split, the cograph sign pattern is constant on the module side and thus has rank one; its correlation with the full Walsh matrix is bounded by sqrt(N) times the geometric mean of the two part sizes. The full matrix norm is used throughout, so no unproved assertion about norms of recursively selected Walsh submatrices is needed. Every pair belongs to exactly one split, and the node sizes at a fixed depth sum to at most N. The claimed correlation and edit-distance bounds follow.
+
+The cograph and threshold lower bounds, the explicit sharp-leading monochromatic and star-switch consequences, and the fixed-four-colour binary-endpoint distance consequence all follow from already accepted exact metric identities. For the disjoint binary palette count, the final text explicitly invokes endpoint-palette confinement before separating within-initial, within-final and between-palette moves. The arbitrary ambient palette statement is therefore fully covered. The foundations reviewer independently accepted the complete proof and consequences; the final added palette sentence only makes that existing justification explicit.
+
+**Monochromatic-hub spread obstruction: ACCEPT.** Uniform-cross additivity is exact: restrictions give the sum of internal lower bounds plus necessary crossing changes, and independent internal paths followed by the crossing recolourings attain it. The crossing colour may occur inside some blocks, as used in the three-colour example. The exact savings expressions correctly include the full crossing-edge saving for that colour. The elementary inequality ce(G_i)+N_i(z)<=m_i validates every finite-error savings estimate without an extra balance assumption.
+
+The three-used-colour 5:1:1 construction disproves the proposed nearest-plus-fresh monochromatic bound by a positive quadratic margin; two used colours always satisfy it, so the palette minimum is proved. The two-block 2:1 construction has normalized sum (19/18+o(1))n^2 and gives the largest normalized gap within that stated family. The explicit Walsh replacements work at power-of-two block orders; the 8:1:1 variant retains three used colours and has sum (201/2+o(1))S^2 compared with 2m=(100+o(1))S^2. The exact counts, finite-error estimate and asymptotic constants were checked independently.
+
+For two disjointly renamed copies, every route through a monochromatic hub costs more than 2m. This rejects the proposed hub strategy, not the conjectured universal diameter bound: a general path may avoid monochromatic states. The manuscript makes this limitation explicit. All files above are frozen at the recorded final pins for publication.

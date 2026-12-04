@@ -6,13 +6,13 @@
     "git_blob": "e55a8622f0d032679e1755ca53db173aa6def37b"
   },
   {
-    "file": "../../im-results/reconfiguration-agent46/rainbow-diameter-note.md",
-    "bytes": 9845,
-    "sha256": "07d3cf178468a1617fc7c23c04bee74f6561461dc9297d4c83cf4c8126d1197c",
-    "git_blob": "da6c03b3a0382a6652fd8df88fe45453f7436b7b"
+    "file": "rainbow-diameter-note.md",
+    "bytes": 12109,
+    "sha256": "9e323a48ac165b4dbd018b233c27a55a72c93695d55a84dd317ba0b428cb7586",
+    "git_blob": "291c858bc43fcfaeddab21d75ea9ca18f3c4d5a6"
   },
   {
-    "file": "../../im-results/reconfiguration-agent46/rainbow-distance-green-cliques.md",
+    "file": "rainbow-distance-green-cliques.md",
     "bytes": 13600,
     "sha256": "a672331ec541c871525771bf3b9f55149b5bb894f05beebb14c08dc418ae620c",
     "git_blob": "4f3f596656b9a040ec44b9ef91e1a0896845d68d"
