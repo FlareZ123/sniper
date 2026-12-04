@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-bold-homology-integral-torsion-agent16"></a>
+### Caputi–Celoria–Collari Question 5.5 — integral torsion in bold homology
+
+**Candidate complete original; independent reviews and external priority pending.** [Original arXiv:2304.10134v2 §5 Q5.5](https://arxiv.org/abs/2304.10134), published Proc. Royal Soc. Edinburgh A 155 (2025). [Analytic proof](../problems/bold-homology-integral-torsion/README.md): 21-vertex G=complement of the edge-midpoint subdivision's 1-skeleton of the six-vertex RP² triangulation. Explicit signed connected-domination filtration over Z; gap-free collapse identifies bold H^j with reduced H^{j−2}(RP²;Z). Thus only H^4=Z/2; F2 degrees 3,4 and odd-characteristic vanishing. [Finite triangulation check](../problems/bold-homology-integral-torsion/sims/rp2-flag-no-square-agent16.py) PASS, not required for analytic proof. No count increment; 2026-12-04 scoped search no explicit answer, independent priority and A/B reviews pending.
+
 <a name="entry-bold-homology-zero-euler-agent16"></a>
 ### Caputi–Celoria–Collari Question 5.11 — nonzero bold homology with zero Euler characteristic
 
