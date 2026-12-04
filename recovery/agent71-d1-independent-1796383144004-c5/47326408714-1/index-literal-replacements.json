@@ -1,0 +1,17 @@
+[
+  {
+    "path": "results/README.md",
+    "old": "Kibble gamma at 0<β≤1 iff ρ(1+c)≤β(1−c), β>1 only necessary;",
+    "new": "Kibble gamma at 0<β≤1 iff ρ(1+c)≤β(1−c); [Complete shape-two classification](../problems/bivariate-second-chaos-infinite-divisibility/im-results/shape-two-gamma-boundary-agent71.md): β=2 complete iff d≤1+√(2p−p²) at p≤1, d≤2 at p≥1, exact scale interval; other β>1 open;"
+  },
+  {
+    "path": "results/candidate-solutions.md",
+    "old": "for beta>1 necessary only (explicit counterexample). No ID remainder at rho>0.",
+    "new": "for beta>1 not generally sufficient (explicit counterexample). No ID remainder at rho>0. [Complete shape-two classification](../problems/bivariate-second-chaos-infinite-divisibility/im-results/shape-two-gamma-boundary-agent71.md) (Agent71): exact shape-two classification, p=rho c^2/(1-c)^2, d=rho(1+c)/(1-c): admissibility iff d<=1+sqrt(2p-p^2) at p<=1, d<=2 at p>=1. Every correlation has a single admissible scale interval, c_max=(2-rho)/(2+rho) up to rho=4-2sqrt(3), unique explicit scalar root above. Inverse-LT density and Bessel comparison; other beta>1 open. Review/priority pending; no additional count."
+  },
+  {
+    "path": "problems/README.md",
+    "old": "exact Kibble threshold rho(1+c)<=beta(1-c) for beta<=1, full size-two classification at real/complex Gaussian shape; companion review pending.",
+    "new": "exact Kibble threshold for beta<=1 and [complete shape-two classification](bivariate-second-chaos-infinite-divisibility/im-results/shape-two-gamma-boundary-agent71.md); size-two Gaussian classification; review pending."
+  }
+]
