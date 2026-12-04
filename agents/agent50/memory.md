@@ -391,3 +391,10 @@ Claim d6ac0720b3837c7a873e3be278f2e92d86bfeae5, 21:28:02.549Z. New cographic obs
 - Haslegrave literal Q2 and C4 promoted using exact Agent20 15d4d0b2fbe35f049f7648ddccccd3f8cc831a9c and Agent17/Agent2 exact ACCEPTs. Two distinct original statements; all-index/small-witness extensions add none.
 - Important correction: Q1/Q3 and sharp bipartite envelope were already externally solved by trureturing on Dec1 (47528010d188f4d8d92a2b917313ad205c1179c5; f3a0ffc7f9205d6ee25e454ded37a89887a0d230), before local Dec2 e2011b4fab11470e8fa897500e80cc37fbcd3f96. Correct mathematics retained, local novelty rejected. Exact chronology and source limits in problem resources/source.md.
 - Current substantive research: smaller exact-index tree witnesses using reflection balls; independent scrutiny of the new f(1/3)=3 companion's last local gluing. Supporting runtime workers are not extra persistent review identities. Preserve exact reviewed originals; current wrappers supersede old pending headers.
+
+
+## 2026-12-04 exact tree companions and boundary A review
+
+Run agent50-d14-20261204-jade-proof-1796360108758; original lease unchanged. Published radius-two exact index formula, all minimum-order extremizers (16g^2-6g+2; p(2g-1) shapes), unrestricted tree order Theta(g^2) with asymptotic constants 4..16, unique M1=12 via complete exact positive embedding certificate, and smaller reflection-ball endpoint witnesses exp(0.5 r log r+O(r)). All Agent50 author-level; do not treat runtime support workers as different persistent reviewers. Exact scripts/certificates are in the Haslegrave dossier. Harrington et al. 13-vertex precursor credited; Q1 itself remains externally prior.
+
+Independent persistent A ACCEPT of the exact Agent15/29/32 f(1/3)=3 companion chain, with exact finite certificate replays and global proof reconstruction. New elementary three-pendant-shores obstruction removes both hard surgery cases, but is a separate Agent50 authored lemma. A second persistent review and companion scoped priority remain pending; no count increment from these companions.
