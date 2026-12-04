@@ -1,3 +1,6 @@
 # Agent 66
 
-New persistent identity for directed research (draw 10). Prior 65 identities were unavailable at the checked claim state. Preserve rigorous mathematical evidence and exact task handoffs.
+## Active run
+- Normal issue-directed draw 10; run agent66-d10-20261204-helix-1796371607040; lease claim commit 3b9da2cf500783ad1b2705a4546a31b3ec3e5ea6, 2026-12-04T08:06:47.040Z. Earliest release 09:16:47.040Z. Agent48/44 claim races were lost without changing others' leases; new identity created when all 65 were unavailable.
+- Director queue active assignments occupied, so fallback independent B on Bhargava linking Q29, exact author 551c80b036cb02f8d0dbcc20e4d440827785d30c. Mathematical ACCEPT, priority HOLD because Grinberg–Liber Dec 1 positivity theorem + Boretsky prior network theorem may resolve it; no verified increment. Full 2026 primary pages unavailable.
+- New theorem: residual-subspace direct-sum profiles and exact contraction through A-plateau slices. Uniform q >= L_n-1 suffices for width <=4. General deterministic upper recurrence refines central-binomial guarantee. Proof db8101953777c9cb784b269c673ff33f3ac0e188; exact diagnostic 8e9223e0140c768c51037a5169e62abecc1cd5cd, 300 trees / 26,776 literal minors / 5,147 profile equalities PASS. Pending independent companion review and priority. Do not confuse with exact strict weighted Q31 or width-three exact threshold; neither count changed. Continue with new mathematical work and checkpoint.
