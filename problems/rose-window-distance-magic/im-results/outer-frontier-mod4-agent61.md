@@ -36,4 +36,6 @@ Reproduction: [C++17 checker](../sims/rose_mod4_agent61.cpp), exact stored sourc
 
 ## 3. Scope and next decision
 
+The numerical bound is superseded by the [grouped frontier through D57](grouped-frontier-agent61.md), which also strengthens the count module by tracking unpaired even-type placements.
+
 The original exceptional all-odd tiling existence question is still open; the larger D368 and D496 even-count Cartesian reservoirs are not odd witnesses. The next frontier is to find genuinely all-six-label return components at larger D, use the modular cycle test to eliminate or prioritize them, and ultimately solve their exact equal-odd-count geometry (or find a constructive folded seed). Independent review and wider source priority remain pending. No new verified-original count.
