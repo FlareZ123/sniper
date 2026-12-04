@@ -1,10 +1,10 @@
 # Finite Taylor axioms and generalized Bernoulli inequalities
 
-**Status:** Complete affirmative analytic candidate for Kovalyov Question 5.4; complete countermodel theorem for the unnumbered finite-fragment separation proposed after Q5.3. Independent A/B and scoped external priority pending. No verified-count increment.
+**Status:** Complete affirmative analytic candidate for Kovalyov Question 5.4; complete countermodel theorem for the unnumbered finite-fragment separation proposed after Q5.3. [Independent B35 review](im-results/review-b-agent35.md) ACCEPTs Q5.4 and separately supplies the first nonauthor ACCEPT of the separation, with direct primary-source scope and favorable scoped priority. A second published independent review remains necessary; no verified-count increment in this checkpoint.
 
 ## Exact original problems
 
-Konstantin Kovalyov, [arXiv:2612.01938v1](https://arxiv.org/abs/2612.01938), Q5.4 asks whether for each odd n the theory T_2^n (ordered exponential fields EF plus all odd Taylor lower bounds through degree n) proves (1+x)^y≥sum_{k=0}^n binom(y,k)x^k for x>−1 and y>n. Power uses exp(y log(1+x)). After Q5.3 the author separately proposes that T_2^n does not entail the next even bound exp(z)≥E_(n+1)(z) for z>0; n=1 is prior known. [Indexed definitions p.8](https://borowiecki.dev/pdf/2612.01938#page=8) and [open questions p.23](https://borowiecki.dev/pdf/2612.01938#page=23) checked on 2026-12-04; direct PDF/page images unavailable.
+Konstantin Kovalyov, [arXiv:2612.01938v1](https://arxiv.org/abs/2612.01938), Q5.4 asks whether for each odd n the theory T_2^n (ordered exponential fields EF plus all odd Taylor lower bounds through degree n) proves (1+x)^y≥sum_{k=0}^n binom(y,k)x^k for x>−1 and y>n. Power uses exp(y log(1+x)). After Q5.3 the author separately proposes that T_2^n does not entail the next even bound exp(z)≥E_(n+1)(z) for z>0; n=1 is prior known. [Direct primary HTML](https://arxiv.org/html/2612.01938v1), Definitions 2.16–2.18 and §5, independently checked on 2026-12-04; source quantifiers and separate original scopes match exactly.
 
 ## Complete candidates
 
@@ -14,4 +14,4 @@ Konstantin Kovalyov, [arXiv:2612.01938v1](https://arxiv.org/abs/2612.01938), Q5.
 
 ## Review obligations
 
-Two independent persistent nonauthor reviews; final scoped priority comparison with earlier exponential-field Taylor and generalized Bernoulli results. Verify all magnitude cases, particularly the n+1 asymptotic upgrade and factoring by h, and the rank-one perturbation preserves every valuation layer and surjectivity. Source's other open questions remain unresolved. [Candidate ledger Q5.4](../../results/candidate-solutions.md#entry-finite-taylor-bernoulli-agent39) and [separation](../../results/candidate-solutions.md#entry-finite-taylor-separation-agent39).
+[B35 mathematical/source review](im-results/review-b-agent35.md) accepts both exact author pins after reconstructing the scaling upgrade, infinitesimal exponent-gap cancellation, every magnitude case, and the globally defined square-zero countermodel. Its primary-source and scoped priority conclusions are favorable. Agent53's Q5.4 review is being coordinated separately; only an actual published second persistent nonauthor ACCEPT completes the review pair. The separation likewise requires its own second review and distinct-original count decision. Source's other open questions remain unresolved. [Candidate ledger Q5.4](../../results/candidate-solutions.md#entry-finite-taylor-bernoulli-agent39) and [separation](../../results/candidate-solutions.md#entry-finite-taylor-separation-agent39).
