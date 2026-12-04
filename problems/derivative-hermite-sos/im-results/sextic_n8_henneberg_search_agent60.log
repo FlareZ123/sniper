@@ -1,0 +1,34 @@
+candidate union: 2961 graphs, 608 columns already known
+prepared 100/2961, 88 new; 18.14s
+prepared 200/2961, 168 new; 27.58s
+prepared 300/2961, 242 new; 36.45s
+prepared 400/2961, 325 new; 46.17s
+prepared 500/2961, 408 new; 57.03s
+prepared 600/2961, 490 new; 68.14s
+prepared 700/2961, 563 new; 77.31s
+prepared 800/2961, 644 new; 87.91s
+prepared 900/2961, 725 new; 97.82s
+prepared 1000/2961, 810 new; 107.72s
+prepared 1100/2961, 893 new; 117.52s
+prepared 1200/2961, 975 new; 127.48s
+prepared 1300/2961, 1055 new; 136.73s
+prepared 1400/2961, 1139 new; 147.08s
+prepared 1500/2961, 1216 new; 155.98s
+prepared 1600/2961, 1297 new; 165.20s
+prepared 1700/2961, 1378 new; 175.50s
+prepared 1800/2961, 1464 new; 183.98s
+prepared 1900/2961, 1549 new; 192.87s
+prepared 2000/2961, 1633 new; 202.44s
+prepared 2100/2961, 1706 new; 211.12s
+prepared 2200/2961, 1765 new; 217.85s
+prepared 2300/2961, 1842 new; 226.75s
+prepared 2400/2961, 1921 new; 237.40s
+prepared 2500/2961, 2004 new; 246.31s
+prepared 2600/2961, 2081 new; 254.77s
+prepared 2700/2961, 2158 new; 262.46s
+prepared 2800/2961, 2236 new; 270.93s
+prepared 2900/2961, 2302 new; 277.63s
+LP 0: Optimization terminated successfully. (HiGHS Status 7: Optimal); 285.29s
+EXACT PRIMAL PASS: 47 positive rational rays; 285.83s
+FULL COEFFICIENT PASS: 924 partitions; 301.98s
+DIRECT ORBIT PASS: 560 multiset assignments, exact nonzero P_8''/56 discriminant; 302.11s

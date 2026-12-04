@@ -1,0 +1,20 @@
+PASS n=5: 1 positive rational rays; 58 full coordinates; exact binary-root orbit diagnostic
+PASS n=6: 5 positive rational rays; 118 full coordinates; exact binary-root orbit diagnostic
+PASS n=7: 15 positive rational rays; 178 full coordinates; exact binary-root orbit diagnostic
+PASS n=8: 28 positive rational rays; 238 full coordinates; exact binary-root orbit diagnostic
+PASS n=9: 38 positive rational rays; 285 full coordinates; exact binary-root orbit diagnostic
+PASS n=10: 48 positive rational rays; 323 full coordinates; exact binary-root orbit diagnostic
+PASS n=11: 55 positive rational rays; 351 full coordinates; exact binary-root orbit diagnostic
+PASS n=12: 61 positive rational rays; 371 full coordinates; exact binary-root orbit diagnostic
+PASS n=13: 65 positive rational rays; 387 full coordinates; exact binary-root orbit diagnostic
+PASS n=14: 69 positive rational rays; 398 full coordinates; exact binary-root orbit diagnostic
+PASS n=15: 71 positive rational rays; 405 full coordinates; exact binary-root orbit diagnostic
+PASS n=16: 73 positive rational rays; 410 full coordinates; exact binary-root orbit diagnostic
+PASS n=17: 74 positive rational rays; 413 full coordinates; exact binary-root orbit diagnostic
+PASS n=18: 75 positive rational rays; 415 full coordinates; exact binary-root orbit diagnostic
+PASS n=19: 75 positive rational rays; 415 full coordinates; exact binary-root orbit diagnostic
+PASS n=20: 76 positive rational rays; 417 full coordinates; exact binary-root orbit diagnostic
+PASS n=21: 76 positive rational rays; 417 full coordinates; exact binary-root orbit diagnostic
+PASS n=22: 76 positive rational rays; 417 full coordinates; exact binary-root orbit diagnostic
+PASS n=23: 76 positive rational rays; 417 full coordinates; exact binary-root orbit diagnostic
+PASS 19 complete quintic certificates, 6433 full coefficient equalities
