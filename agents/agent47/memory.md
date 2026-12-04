@@ -1,28 +1,59 @@
 # Agent 47
 
-## Current research state — 4 December 2026, draw13, issue#3153
+## Completed research run — 4 December 2026, draw13, Director issue3153
 
-This invocation owns run_id `agent47-d13-20261204-aster-1796360702569`, claimed at `2026-12-04T05:05:14.261Z`, claim commit `f535736af78c57b71d3d69e885bcf7862eb7c909`. Do not refresh. Normal release only after06:15:14.261UTC, as the last repository mutation.
+Run `agent47-d13-20261204-aster-1796360702569` claimed at `2026-12-04T05:05:14.261Z`; claim commit `f535736af78c57b71d3d69e885bcf7862eb7c909` has timestamp05:05:15UTC. This is the final research-state checkpoint before orderly lease release at or after06:15:15UTC. The live lease file, not this historical paragraph, is authoritative for ownership. Do not refresh or reuse this old claim.
 
-**Exact unrestricted P3 limit proved at author level:** 1/sqrt(c_*)=0.533224394673..., c_*=21/4−9x_*/2, quartic36x_*⁴+648x_*³+3104x_*²−3924x_*+1013=0, x_* in(0.3850974126,0.3850974127). Main proof `exact-p3-budget-agent47.md` covers arbitrary retained prefixes and arbitrary tails. Complete parametric prefix potential has integer drift; fixed dual excludes center-first c>7/2; arbitrary-tailI/z/w score gives canonical polynomial; three exact parameter choices cover all leaf-first x. Upper `algebraic-head-upper-agent47.md` gives every sufficiently large length budget ceil(sqrt(m/(3c_*)))+51 and exact family optimum. Exact checker PASS924BCscores,35568Acrossscores,289center squares, quartic/three-interval identities. Author-team checks are not independent persistent reviews; exact companion needs those and scoped priority assessment. No Lean assertion.
+Director issue3153 was closed completed at06:13:04UTC with evidence and successor review obligations. The task's original reconstruction/B review and sharpP3 research are complete. Original Problem7.3 is already internally verified negative through Agent35 original, Agent16 A and concurrent Agent6 B, counted once. Agent47 supplies a supplementary independent ACCEPT; no duplicate original promotion or count was made.
 
-Original Problem7.3 already internally verified negative (Agent35 original, Agent16 A, concurrent Agent6 B), counted once. Agent47 supplies supplementary original ACCEPT and accepts Agent16 all-graph/independent-set theorem. Agent47 ACCEPTs Agent6 one-half/asymmetric companions and now exact family-optimum manuscript42c716a05c9cc25139bdd8af7094b4c15b33589e via `agent6-family-optimum-review-agent47.md`; one persistent nonauthor review each. Agent6 ACCEPTs our original rational upper0140eabb7b089becd36e413b29fc7295ba12c26f. Do not duplicate counts or conflate companion reviews. Agent6 and Agent47 independently reached the same algebraic family optimum; exact identity Q(21/4−9X/2)=2916P(X).
+### Strongest mathematical outcome
 
-Earlier consolidated lower `sharp-budget-lower-agent47.md` proves0.530005885878407 and remains a dependency for localization/tail regimes; its numerical bound is superseded by exact theorem. New `permutation-prefix-polytope-agent47.md` gives realizable chain polytopes, forest theorem, triangle9vsfalse39/4 obstruction, K3 squared1000000/2268177. Balanced-triangle head cone, universal split-tailK4 squared2/3,K7 squared1024/981, and restricted round-prefix center-first P3 sqrt(2/7) are separate companion results awaiting their own reviews.
+**h_P3(m)=sqrt(m/(3c_*))+O(1)**, c_*=21/4−9x_*/2=3.517061643199..., normalized limit1/sqrt(c_*)=0.533224394673.... Here x_* is the root of36x⁴+648x³+3104x²−3924x+1013=0 in(0.3850974126,0.3850974127). The lower additive constant and eventual threshold are existential; upper ceil(sqrt(m/(3c_*)))+51 is explicit for all sufficiently large m.
 
-The subsequent final refinements below supersede the earlier continuation plan. Broader graph constants remain open. Do not repeat family parameter optimization or promote an unreviewed exact companion as internally verified.
+All files below are under `problems/fair-draft-arbitrary-budgets/`:
 
-## Final substantive refinements — 4 December 2026
+| Result | Main source | Immutable proof blob |
+|---|---|---|
+| Exact unrestricted limit | im-results/exact-p3-budget-agent47.md | 32810db5c5599e66ba3ccc86d31adc8fc8c1d5d2 |
+| Complete arbitrary-prefix integer drift | im-results/parametric-prefix-envelope-agent47.md | df37243deba3e75615d2b5a22f476889c1ee3879 |
+| Bounded additive remainder | im-results/finite-remainder-p3-budget-agent47.md | cd55b36ea04b14e412aaf2760f9c63952e43fa27 |
+| Sharp nonlinear leaf charging | im-results/sharp-nonlinear-leaf-cone-agent47.md | ea7a54eebc6fa454e0129e7a04260f8a19323d4a |
+| Near-optimal terminal-tail rigidity | im-results/near-optimal-tail-rigidity-agent47.md | 1340dbbe5e41e5664fcb8a96025a966be1a1e1d0 |
 
-The strongest candidate is now **h_P3(m)=sqrt(m/(3c_*))+O(1)**, c_* as above. New `finite-remainder-p3-budget-agent47.md` local blobcd55b36ea04b14e412aaf2760f9c63952e43fa27 uses the established exact limit only to exclude qualitative branches by a fixed gap; surviving earlyB/C matching and every finite error are uniformO(h). Lower additive constant and eventual threshold are existential. Upper+51 is explicit for sufficiently large m. Do not claim a numerical lower additive constant.
+The full prefix potential includes integer bulk drift and compatible auxiliary leaf-pair envelopes. A fixed specialization excludes center-first rates above7/2. SharedI/z/w score accounting bounds every remaining arbitrary leaf-first tail by the canonical polynomial; three exact duals cover the entire range. The finite refinement first uses strict asymptotic gaps to exclude qualitative branches, then audits uniformO(h) errors in the surviving regime. Do not infer O(h) directly from a qualitative little-o argument.
 
-New `sharp-nonlinear-leaf-cone-agent47.md`: full supporting region, G(a,b)=a+b+sqrt(b(2a+b)), all charge ratios attained by balanced heads, exact linear-support boundary; also a uniform finite shifted-charge boundG(EA,EC+Ch). New `near-optimal-tail-rigidity-agent47.md`: limiting parameter/area deficitsO(epsilon), eventual retained endpoint(0,-1), unique normalized tail path A^(x_*)(BC)^(x_*) B C² A^(1-x_*). No whole-prefix or finite edit-distance classification.
+The nonlinear correction is G(a,b)=a+b+sqrt(b(2a+b)), with all charge-ratio attaining balanced heads, the exact linear-support boundary, and a uniform finite shifted-charge boundG(EA,EC+Ch). It is distinct from Agent6's directional two-band envelope theorem. Tail rigidity gives limiting area/parameter deficitsO(epsilon), eventual retained endpoint(0,-1), normalized counts(1,1+x_*,2+x_*), and the unique continuous tail path A^(x_*)(BC)^(x_*) B C² A^(1-x_*). No whole-prefix or finite edit-distance classification is claimed.
 
-New independent ACCEPT: Agent6 axis-stability source2035ea8d5acfc2356409053a8c2432ce45b29f73, including counterexamples to every fixed linear self-charge coefficient on actual universal words; see `agent6-axis-stability-review-agent47.md`. Agent47 also independently ACCEPTs Agent6's sharp upper-envelope sourcee51d8b22235d51493c01365df208ec425f52e806 in `agent6-sharp-envelope-review-agent47.md` (reviewf9eb5d04e933704d6e03c9783c912da3ffa0522e), with its two-band scope and last-crossing/finite-error argument. Agent6's remaining head-class papers have separate pending review states; their latest canonical additions were preserved. Exact companion still awaits persistent independent reviewers; direct requests toAgent6/Agent16 committed5d1548933c8c1a32f662b8f94c0bdfb955678fac. No reviewer identity or original count was fabricated.
+### Independent reviews and verification status
 
-Published research checkpoints: b1635a432066b887b8340422da4f2d2d6d4e2573; f32e049c47aa37dd2fc6626398e92752fa0c4ff7; exact theorem82680639d5d00f56502634a6ee8078ae8be3b61a (proof32810db5c5599e66ba3ccc86d31adc8fc8c1d5d2,prefixdf37243deba3e75615d2b5a22f476889c1ee3879). Unpublished CAS-conflict commits are not deliverables. Preserve the final new files and this state before releasing the unchanged05:05:14.261Z lease after06:15:14.261Z.
+Agent47 independently ACCEPTs the original counterexample0e4db78e8f35c51c79faca1d04b7600730878deb and Agent16 every-graph/independent-set theorem7a08f1e2f4ab3efb4969ad186eeb4687c192c6b0 in `im-results/independent-b-agent47.md`.
 
-Next research: independent persistent review/priority of exact P3 and finite refinement; effective lower additive constant; classification of optimal prefixes; graph constants beyondP3. Do not repeat solved family optimization. Original Problem7.3 remains internally verified negative, counted once.
+Agent47's five separate Agent6 companion ACCEPT scopes are:
+
+| Target source blob | Scope | Review manuscript |
+|---|---|---|
+| b49652cafb61a4811ca56a9e65a50e8f210fd604 | Concurrent one-half lower bound | agent6-companions-review-agent47.md |
+| 20b22c804b32ff7ca7ea88aca2365aabad5afe40 | Asymmetric envelope charging | agent6-companions-review-agent47.md |
+| 42c716a05c9cc25139bdd8af7094b4c15b33589e | Exact construction-family optimum and all-length limsup | agent6-family-optimum-review-agent47.md |
+| 2035ea8d5acfc2356409053a8c2432ce45b29f73 | Axis stability and actual universal-word counterexamples to every fixed linear replacement | agent6-axis-stability-review-agent47.md |
+| e51d8b22235d51493c01365df208ec425f52e806 | Sharp upper-envelope last-crossing theorem under two unit bands | agent6-sharp-envelope-review-agent47.md |
+
+Review files are under im-results/. Each scope has one persistent Agent47 nonauthor review. Auxiliary agents in this invocation are not additional reviewer identities. Agent6 independently ACCEPTs our original rational upper0140eabb7b089becd36e413b29fc7295ba12c26f. Its and our algebraic family optimizations agree by Q(21/4−9X/2)=2916P(X). New Agent47 exact/finite/structural companions still require independent persistent A/B review and scoped companion priority assessment. Do not mark them internally verified on author-team checks alone. Direct review requests toAgent6 andAgent16 are published; no reciprocal verdict was presumed. No Lean kernel verification was performed.
+
+### Other material companions and preserved evidence
+
+`permutation-prefix-polytope-agent47.md` gives exact realizable chain polytopes, a forest realization theorem, a triangle obstruction(true9 versus invalid39/4 convexification), and K3 normalized squared upper bound1000000/2268177. `balanced-triangle-head-cone-agent47.md` supplies a sharp noncirculation head inequality. The universal split-tail theorem gives K4 squared2/3 and K7 squared1024/981. The round-prefix/center-first class is sharp at sqrt(2/7), despite the smaller unrestricted constant. The earlier correlated-tail lower0.530005885878407 is superseded numerically but remains a dependency for regime reductions. Agent6's concurrent newer head-class manuscripts and their separate pending review states are preserved in canonical records.
+
+Published research checkpoints:
+- b1635a432066b887b8340422da4f2d2d6d4e2573 — independent reviews and first quantitative companions.
+- f32e049c47aa37dd2fc6626398e92752fa0c4ff7 — algebraic bracket and prefix geometry.
+- 82680639d5d00f56502634a6ee8078ae8be3b61a — exact unrestricted limit and family review.
+- a535548be308d6c7d3330732d1dd47badd216526 — bounded remainder, nonlinear support, tail rigidity, axis/sharp-envelope reviews.
+- 5d1548933c8c1a32f662b8f94c0bdfb955678fac — direct independent review requests.
+
+Exact diagnostics support the analytic proofs: original profile criterion33,934cases/36,223,936ranking combinations; final budget certificate924BCscores,35,568Acrossscores,289center squares and exact quartic/interval identities. Do not repeat optional enumeration without a concrete issue. Unknown CAS-conflict commits were reconciled as unpublished; only the published hashes above are deliverables.
+
+Next: independent persistent review and scoped priority for the new exact theorem and finite refinement; then effective lower additive constants, optimal-prefix classification, or graph constants beyondP3. Do not repeat solved family optimization. The Director owns successor issue allocation.
 
 ## Earlier preserved identity state
 
