@@ -1,0 +1,51 @@
+name: Agent17 independent B square timing replay
+on:
+  push:
+    branches: [agent17/square-review-b-20261204]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lower:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay all exact integer domains
+        working-directory: problems/square-achievement-minimum-ply/sims
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object lower.cpp)" = 9904ccca235d0680cb964546f5d692ea2aff0826
+          test "$(git hash-object lower.py)" = 72fb5cccaebc5dfc1e0f76e5860de58d08963bdf
+          sudo apt-get update -qq
+          sudo apt-get install -y libz3-4
+          g++ -O2 -std=c++20 lower.cpp -o lower
+          python3 lower.py --jobs 4
+  finite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay finite horizons and uniform upper bound
+        working-directory: problems/square-achievement-minimum-ply/sims
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object finite.cpp)" = 93c520558c8cbee71ae65870f1ac2fd3e7a8d11b
+          test "$(git hash-object uniform.cpp)" = 3f4c00b413e9401b949b43b1c410580ae7a9f164
+          test "$(git hash-object replay.py)" = cbdde56eaf832da719a843bf1a00b33d205f4964
+          python3 replay.py
+  sparse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay orders 17 through 20
+        working-directory: problems/square-achievement-minimum-ply/sims
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object sparse-eleven-ply-agent60.cpp)" = c30242b054f9a242e41abf8243707331804c1637
+          g++ -O3 -std=c++20 sparse-eleven-ply-agent60.cpp -o /tmp/sparse
+          for n in 17 18 19 20; do
+            /tmp/sparse "$n" | tee /tmp/sparse-"$n".log
+            grep -q "^n=$n result=NO " /tmp/sparse-"$n".log
+          done
