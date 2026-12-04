@@ -33,7 +33,10 @@ class PublishIntegrationTest(unittest.TestCase):
     def test_complete_record_replay_after_repairing_unrelated_legacy_row(self):
         self.publish_scenario(record_mode=True, legacy_portfolio=True)
 
-    def publish_scenario(self, race=None, record_mode=False, legacy_portfolio=False):
+    def test_explicit_promotion_replay_over_independent_promotion(self):
+        self.publish_scenario(record_mode=True, promotion=True)
+
+    def publish_scenario(self, race=None, record_mode=False, legacy_portfolio=False, promotion=False):
         source = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -61,6 +64,10 @@ class PublishIntegrationTest(unittest.TestCase):
                     ''.join(f'- **{c}:** {c}\n' for c in 'ABCDEFGHIJKLM'))
                 put('problems/README.md', '# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n'
                     '| [Y](y/README.md) | open | proof |\n| [X](x/README.md) | open | proof |\n| [Z](z/README.md) | open | proof |\n')
+            if promotion:
+                idx = author / 'results/README.md'
+                idx.write_text(idx.read_text().replace('# Results\n\n', '# Results\n\n**10 internally verified complete original-problem solutions**\n\n'))
+                put('results/complete-solutions.md', p.LEDGER_HEADER.decode() + '<a name="entry-old"></a>\n### Old\n\nOld evidence.\n\n')
             portfolio = author / 'problems/README.md'
             if legacy_portfolio:
                 portfolio.write_text(portfolio.read_text().replace('[Y](y/README.md) | open | proof',
@@ -76,6 +83,11 @@ class PublishIntegrationTest(unittest.TestCase):
             idx.write_text(idx.read_text().replace('G\n', 'G reviewed\n'))
             if record_mode:
                 portfolio.write_text(portfolio.read_text().replace('[X](x/README.md) | open', '[X](x/README.md) | candidate'))
+            if promotion:
+                idx.write_text(idx.read_text().replace('**10 ', '**11 '))
+                ledger = author / 'results/complete-solutions.md'
+                ledger.write_text(ledger.read_text().replace(p.LEDGER_HEADER.decode(),
+                    p.LEDGER_HEADER.decode() + '<a name="entry-new"></a>\n### New\n\nNew evidence.\n\n'))
             prepared = commit('Agent 1: candidate review')
             pin = git(author, 'rev-parse', prepared + ':problems/x/review.md')
             git(author, 'push', 'origin', 'prepared')
@@ -86,6 +98,11 @@ class PublishIntegrationTest(unittest.TestCase):
                 portfolio.write_text(portfolio.read_text().replace('[Y](y/README.md) | open', '[Y](y/README.md) | partial'))
             if legacy_portfolio:
                 portfolio.write_text(portfolio.read_text().replace('|C|', r'\|C\|'))
+            if promotion:
+                idx.write_text(idx.read_text().replace('**10 ', '**12 '))
+                ledger = author / 'results/complete-solutions.md'
+                ledger.write_text(ledger.read_text().replace(p.LEDGER_HEADER.decode(),
+                    p.LEDGER_HEADER.decode() + '<a id="entry-other"></a>\n### Other\n\nOther evidence.\n\n'))
             concurrent = commit('unrelated concurrent index edit')
             git(author, 'push', 'origin', 'main')
             git(root, 'clone', '--depth=1', remote.as_uri(), str(runner))
@@ -94,6 +111,9 @@ class PublishIntegrationTest(unittest.TestCase):
                        READ_DEPENDENCIES='{}', RECORD_REPLAY_INDEXES='[]')
             if record_mode:
                 env['REPLAY_INDEXES'] = env['RECORD_REPLAY_INDEXES'] = '["results/README.md","problems/README.md"]'
+            if promotion:
+                env['REPLAY_INDEXES'] = '["results/README.md","problems/README.md","results/complete-solutions.md"]'
+                env['PROMOTION_REPLAY'] = '{"count_delta":1,"ledger_anchors":["entry-new"]}'
             if race is None:
                 result = subprocess.run(['python3', p.SELF[0]], cwd=runner, env=env, capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -172,6 +192,12 @@ class PublishIntegrationTest(unittest.TestCase):
                 if legacy_portfolio:
                     self.assertIn(r'slack \|C\|+2s', table)
                     self.assertNotIn('slack |C|+2s', table)
+            if promotion:
+                self.assertIn('**13 internally verified complete original-problem solutions**', text)
+                ledger = git(remote, 'show', head + ':results/complete-solutions.md')
+                self.assertLess(ledger.index('entry-new'), ledger.index('entry-other'))
+                self.assertLess(ledger.index('entry-other'), ledger.index('entry-old'))
+                self.assertEqual(ledger.count('entry-new'), 1)
             self.assertEqual(git(remote, 'show', head + ':agents/agent1/.lease.json'), json.dumps(lease))
             self.assertNotEqual(base, head)
 

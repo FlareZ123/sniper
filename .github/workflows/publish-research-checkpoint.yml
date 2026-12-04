@@ -29,6 +29,11 @@ on:
         required: false
         default: '[]'
         type: string
+      promotion_replay:
+        description: Optional explicit prepared count delta and new ledger anchors (JSON, default null)
+        required: false
+        default: 'null'
+        type: string
       read_dependencies:
         description: JSON object of all additional unchanged read dependencies and exact SHAs (or null)
         required: true
@@ -53,4 +58,5 @@ jobs:
           REPLAY_INDEXES: ${{ inputs.replay_indexes }}
           READ_DEPENDENCIES: ${{ inputs.read_dependencies }}
           RECORD_REPLAY_INDEXES: ${{ inputs.record_replay_indexes }}
+          PROMOTION_REPLAY: ${{ inputs.promotion_replay }}
         run: python3 scripts/publish_research_checkpoint.py

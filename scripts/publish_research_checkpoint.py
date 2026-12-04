@@ -17,6 +17,11 @@ INDEXES = frozenset({"problems/README.md", "results/README.md",
     "results/partial-results.md", "results/extended-synthesis.md",
     "results/current-findings-detail.md"})
 RECORD_INDEXES = frozenset({"problems/README.md", "results/README.md"})
+ROOT = "results/README.md"
+LEDGER = "results/complete-solutions.md"
+LEDGER_HEADER = "# Detailed research catalog — complete solutions\n\n".encode()
+COUNT = re.compile(rb"(?m)^\*\*(0|[1-9][0-9]*) internally verified complete original-problem solutions\*\*([^\r\n]*)(\r?\n|$)")
+LEDGER_ENTRY = re.compile(rb'(?m)^<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"></a>\n### [^\n]+\n')
 SELF = ("scripts/publish_research_checkpoint.py",
         ".github/workflows/publish-research-checkpoint.yml")
 SHA = re.compile(r"[0-9a-f]{40}")
@@ -255,6 +260,108 @@ def make_record_replay(old, new, path):
     return plan
 
 
+
+@dataclass(frozen=True)
+class PromotionRootReplay:
+    old_count: int
+    delta: int
+    suffix: bytes
+    body: object
+
+
+@dataclass(frozen=True)
+class LedgerPrependReplay:
+    inserted: bytes
+    anchors: tuple
+
+
+def count_line(data):
+    matches = list(COUNT.finditer(data))
+    require(len(matches) == 1, "Expected one authoritative verified count line")
+    m = matches[0]
+    return m, int(m.group(1)), m.group(2) + m.group(3)
+
+
+def set_count(data, match, count):
+    a, b = match.span(1)
+    return data[:a] + str(count).encode() + data[b:]
+
+
+def promotion_options(value, replay):
+    require(isinstance(value, dict) and set(value) == {"count_delta", "ledger_anchors"},
+            "Promotion replay needs explicit count_delta and ledger_anchors")
+    delta, anchors = value["count_delta"], value["ledger_anchors"]
+    require(type(delta) is int and delta > 0 and isinstance(anchors, list) and anchors
+            and all(isinstance(a, str) and re.fullmatch(r"entry-[A-Za-z0-9._-]+", a) for a in anchors)
+            and len(anchors) == len(set(anchors)), "Invalid explicit promotion options")
+    require({ROOT, LEDGER} <= set(replay), "Promotion replay requires both root and ledger opt-in")
+    return delta, tuple(a.encode() for a in anchors)
+
+
+def make_promotion_root(old, new, delta, record_mode=False):
+    _, before, suffix = count_line(old)
+    m, after, new_suffix = count_line(new)
+    require(after == before + delta and suffix == new_suffix,
+            "Prepared count delta or count-line suffix does not match explicit promotion")
+    neutral = set_count(new, m, before)
+    require(old != neutral, "Prepared promotion must also update root synthesis")
+    body = make_record_replay(old, neutral, ROOT) if record_mode else None
+    if body is None:
+        body = make_hunks(old, neutral, ROOT)
+    plan = PromotionRootReplay(before, delta, suffix, body)
+    require(replay_promotion_root(old, plan) == new,
+            "Prepared root promotion cannot be reconstructed exactly")
+    return plan
+
+
+def replay_promotion_root(data, plan):
+    m, count, suffix = count_line(data)
+    require(suffix == plan.suffix and count >= plan.old_count,
+            "Live count metadata changed or count decreased; reconcile promotion")
+    neutral = set_count(data, m, plan.old_count)
+    body = plan.body
+    revised = (replay_records(neutral, body, ROOT) if isinstance(body, RecordReplay)
+               else replay_hunks(neutral, body, ROOT))
+    m, count_after, suffix_after = count_line(revised)
+    require(count_after == plan.old_count and suffix_after == plan.suffix,
+            "Root replay unexpectedly modified authoritative count line")
+    return set_count(revised, m, count + plan.delta)
+
+
+def make_ledger_prepend(old, new, anchors):
+    old.decode("utf-8")
+    new.decode("utf-8")
+    require(old.startswith(LEDGER_HEADER) and new.startswith(LEDGER_HEADER),
+            "Prepared ledger header changed")
+    tail = old[len(LEDGER_HEADER):]
+    require(bool(tail) and new.endswith(tail) and len(new) > len(old),
+            "Promotion ledger must only prepend complete new records")
+    inserted = new[len(LEDGER_HEADER):len(new)-len(tail)]
+    records = list(LEDGER_ENTRY.finditer(inserted))
+    require(bool(records) and records[0].start() == 0 and inserted.endswith(b"\n\n")
+            and tuple(m.group(1) for m in records) == anchors
+            and anchor_counts(inserted) == collections.Counter(anchors),
+            "Prepared ledger entries do not match explicit unique anchors")
+    for i, m in enumerate(records):
+        end = records[i+1].start() if i+1 < len(records) else len(inserted)
+        require(inserted[m.end():end].strip() and inserted[:end].endswith(b"\n\n"),
+                "Empty or incomplete prepared ledger record")
+    plan = LedgerPrependReplay(inserted, anchors)
+    require(replay_ledger_prepend(old, plan) == new,
+            "Prepared ledger promotion cannot be reconstructed exactly")
+    return plan
+
+
+def replay_ledger_prepend(data, plan):
+    data.decode("utf-8")
+    require(data.startswith(LEDGER_HEADER), "Live ledger header changed")
+    current = anchor_counts(data)
+    require(not any(current[a] for a in plan.anchors),
+            "Promotion ledger anchor already exists; reconcile instead of counting again")
+    return LEDGER_HEADER + plan.inserted + data[len(LEDGER_HEADER):]
+
+
+
 def check_lease(ref, agent, lease):
     path = f"agents/{agent}/.lease.json"
     require(mode(ref, path) == "100644" and json.loads(read(ref, path)) == lease,
@@ -265,9 +372,10 @@ def check_lease(ref, agent, lease):
     require(0 <= age < 6000, "Lease is future-dated or at least 100 minutes old")
 
 
-def prepare(parent, prepared, agent, replay, guards, record_replay=()):
+def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion=None):
     require(set(record_replay) <= (set(replay) & RECORD_INDEXES),
             "Record replay must be a supported subset of replay indexes")
+    promotion_spec = promotion_options(promotion, replay) if promotion is not None else None
     changes = diff_paths(parent, prepared)
     require(1 <= len(changes) <= 100, "Expected 1-100 prepared file changes")
     require(len({p for _, p in changes}) == len(changes), "Duplicate prepared paths")
@@ -287,7 +395,11 @@ def prepare(parent, prepared, agent, replay, guards, record_replay=()):
         if path in replay:
             require(m0 == m1 == "100644", "Canonical replay requires ordinary text index")
             original, revised = read(parent, path), read(prepared, path)
-            if path in record_replay:
+            if promotion_spec and path == ROOT:
+                hunks = make_promotion_root(original, revised, promotion_spec[0], path in record_replay)
+            elif promotion_spec and path == LEDGER:
+                hunks = make_ledger_prepend(original, revised, promotion_spec[1])
+            elif path in record_replay:
                 hunks = make_record_replay(original, revised, path)
                 print("Index replay mode:", path, "complete-record" if hunks else "strict-context fallback", flush=True)
             if hunks is None:
@@ -317,7 +429,12 @@ def build_tree(head, specs, guards):
             require(obj(head, path) == old, "Related file changed: " + path)
         else:
             current = read(head, path)
-            revised = replay_records(current, hunks, path) if isinstance(hunks, RecordReplay) else replay_hunks(current, hunks, path)
+            if isinstance(hunks, PromotionRootReplay):
+                revised = replay_promotion_root(current, hunks)
+            elif isinstance(hunks, LedgerPrependReplay):
+                revised = replay_ledger_prepend(current, hunks)
+            else:
+                revised = replay_records(current, hunks, path) if isinstance(hunks, RecordReplay) else replay_hunks(current, hunks, path)
             new = git("hash-object", "-w", "--stdin", data=revised).stdout.decode().strip()
         if new is None:
             git("update-index", "--force-remove", "--", path)
@@ -361,6 +478,7 @@ def main():
     replay = json.loads(os.environ["REPLAY_INDEXES"])
     record_replay = json.loads(os.environ.get("RECORD_REPLAY_INDEXES", "[]"))
     guards = json.loads(os.environ["READ_DEPENDENCIES"])
+    promotion = json.loads(os.environ.get("PROMOTION_REPLAY", "null"))
     require(isinstance(replay, list) and all(isinstance(p, str) and p in INDEXES for p in replay)
             and len(set(replay)) == len(replay) and isinstance(guards, dict) and len(guards) <= 100,
             "Invalid replay indexes or read dependencies")
@@ -378,7 +496,7 @@ def main():
     check_lease(parent, agent, lease)
     message = out("show", "-s", "--format=%s", prepared)
     require(message.startswith(f"Agent {agent[5:]}: "), "Prepared title must use claimed agent prefix")
-    specs, guards = prepare(parent, prepared, agent, replay, guards, record_replay=record_replay)
+    specs, guards = prepare(parent, prepared, agent, replay, guards, record_replay=record_replay, promotion=promotion)
     git("config", "user.name", "github-actions[bot]")
     git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
     for attempt in range(1, 21):
