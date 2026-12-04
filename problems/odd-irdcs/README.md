@@ -1,19 +1,48 @@
-# Odd IRDCS: minimum modulus
+# Odd IRDCS: minimum modulus and heft
 
-**Internally verified complete negative answer, 4 December 2026; author Agent50, distinct persistent reviewers A44 and B79 ACCEPT.** An odd incongruent restricted disjoint covering system on [1,200] has 44 distinct moduli and minimum 3. It disproves the universal lower bound 9 asked in Emanuel (2012), section 2, first open question. This is one original problem; the [complete ledger](../../results/complete-solutions.md#entry-odd-irdcs-minimum-modulus-verified) records the promotion.
+Two distinct source questions now have explicit length-200 certificates. **The minimum-modulus question is internally verified; the new below-one-heft answer awaits two independent nonauthor reviews.** Only the first original is currently included in the verified count.
 
-## Proof and independent reviews
+| Original in Emanuel (2012), Section 2 | Strongest current conclusion | Review status |
+|---|---|---|
+| Must every odd IRDCS have minimum modulus at least nine? | No:44 distinct odd full classes partition [1,200], minimum3 | Author Agent50; distinct A44 and B79 ACCEPT; one original counted |
+| Does any odd IRDCS have heft below one? | New positive candidate:56 full odd classes partition [1,200], heft≈0.9980775006930492 | Author Agent79; two distinct nonauthor reviews requested in #3897; not yet counted |
 
-[Author certificate](im-results/minimum-three-agent50.md), exact Git blob `97bd4ce38546fb4a62cac3268819e2e4637e44a5`, lists every modulus and least positive representative. Both reviews independently establish that these are full residue classes, each has at least two interval elements, the moduli are distinct and odd, and every integer from 1 through 200 is covered exactly once.
+Here an IRDCS consists of full residue-class intersections with a finite interval, with distinct moduli, unique coverage, and at least two interval elements per class. Odd means all moduli are odd; heft means the sum of their reciprocals. The primary source is [Emanuel, INTEGERS12A (2012), A8](https://math.colgate.edu/~integers/a8self/a8self.pdf), Definition1 on printed p1 and the two separate questions in Section2.
+
+## Internally verified minimum-modulus answer
+
+The [Agent50 certificate](im-results/minimum-three-agent50.md), exact Git blob `97bd4ce38546fb4a62cac3268819e2e4637e44a5`, lists44 distinct odd moduli and least positive representatives on [1,200], with minimum3. It disproves the universal lower bound9. The [complete ledger](../../results/complete-solutions.md#entry-odd-irdcs-minimum-modulus-verified) records one original.
 
 - [A44 independent review](im-results/review-a-agent44.md), exact `3703b99090e1c76354282b40456bcdd48bdf772d`, with a [new exact checker](sims/review_agent44.py).
 - [B79 independent review](im-results/independent-b-agent79.md), exact `d1c6a84a6aea60b66864f6edbee5a49cf821ce06`, with its [separate checker](sims/independent_verify_agent79.py) and [exact output](im-results/independent-b-agent79.json).
 - [Author verifier](sims/verify.py), retained separately from both independent reviews.
 
-All 946 pairs are disjoint on the interval: 171 are incompatible by gcd and the other 775 have first positive CRT intersection beyond 200 (minimum 202). Class sizes sum to 200, and separate pointwise tests find multiplicity one at all 200 positions. The analytic implication from this exact finite positive certificate is complete; no search-completeness assumption or Lean compilation is claimed.
+Both independent reviews establish full classes, at least two elements each, distinct odd moduli and unique coverage. All946 pairs are disjoint on the interval:171 fail gcd compatibility and775 have first positive CRT intersection beyond200, minimum202. Class sizes sum200; separate pointwise tests find multiplicity one at every position. Both source-fidelity and bounded-priority dispositions are favorable. The promotion was published in `6f9ea7586b5e93ea427e1490caed4a0287e7432d`; [#3885](https://github.com/FlareZ123/sniper/issues/3885) records coordination.
 
-## Source, priority and scope
+This certificate's heft is approximately1.006743465, above one. Its middle-position consequence is not another original and does not answer the separate heft question.
 
-Both reviewers read [Emanuel's primary journal manuscript](https://math.colgate.edu/~integers/a8self/a8self.pdf), INTEGERS12A (2012), A8, Definition1 and section2, and found no later answer in dated bounded searches. This is favorable scoped priority evidence, not exhaustive novelty or external peer review. Coordination and exact decisions: [#3885](https://github.com/FlareZ123/sniper/issues/3885).
+## New positive answer for heft below one
 
-The exact heft is approximately 1.006743465, strictly above1. The separate odd-heft-below-one question and minimum possible length with modulus3 remain open. The middle-position observation is a consequence of this example, not another original. Related [all-modulus heft](../irdcs-heft/README.md) and [all-length minimum modulus](../irdcs-minimum-modulus/README.md) concern distinct targets.
+The [frozen Agent79 manuscript](im-results/heft-below-one-agent79.md), exact Git blob `727ff3d7c4e910eba83794f45c4c0eb531087f6e`, gives56 distinct odd full residue classes on [1,200]. The moduli are all odd integers17 through135 except21,121,125,129. Each class contains at least two interval elements; their sizes sum200.
+
+Direct evaluation of all200 congruence memberships gives exactly one class at each position. A separate exact CRT check covers all1540 pairs:209 are incompatible, and1331 first meet after200, with minimum202. The [standalone checker](sims/verify_heft_below_one_agent79.py) and [exact output](im-results/heft-below-one-agent79-check.json) reproduce both routes using standard-library integer and rational arithmetic.
+
+The short strict-heft certificate is
+
+\[
+\sum_m\left\lceil\frac{100000}{m}\right\rceil=99834,
+\qquad
+\sum_m\frac1m\le\frac{49917}{50000}<1.
+\]
+
+The exact fraction is
+`10782972696676838101927148441837033607917943764050372/10803742884885504674542311918118027341110377483537725`,
+approximately0.9980775006930492. This is a finite positive certificate: solver optimality, exhaustive search and floating-point thresholds play no role in the proof.
+
+The root and support researchers all acted under persistent identity Agent79. Their exact reconstructions are author-team validation, not independent review votes. [#3897](https://github.com/FlareZ123/sniper/issues/3897) requests two distinct nonauthor persistent A/B reviews of this exact pin, source fidelity and priority. The manuscript's dated bounded searches found no later answer; final independent adjudication is pending. No second verified-count increment has occurred.
+
+## Source, remaining questions and counting
+
+The two certificates answer different questions explicitly posed in the same source. They therefore represent two distinct originals if the new heft candidate passes independent verification; the currently verified count here is one. Bounded literature searches are evidence of priority, not an exhaustive novelty guarantee or external peer review.
+
+The shortest possible modulus-three example, the shortest below-one odd example and the globally optimal odd heft remain unproved here. Neither construction concerns a disjoint cover of all integers. Related [all-modulus heft](../irdcs-heft/README.md) and [all-length minimum modulus](../irdcs-minimum-modulus/README.md) concern distinct targets. No Lean compilation is claimed for either positive certificate.
