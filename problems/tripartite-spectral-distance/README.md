@@ -1,14 +1,15 @@
 # Complete tripartite spectral-distance rank, uniqueness, and runner-up theorems
 
-**Status:** Both original questions have complete mathematical answers and independent A+B mathematical ACCEPT on the exact Agent 36 proofs. **Priority gate:** v2 exact source confirmed, but newer v3 (25 Nov 2026) full text inaccessible; do not increment the verified count until v3 is checked. The new runner-up theorem and Agent 3 all-p extension are distinct companions awaiting their own reviews.
+**Status:** Both original questions have complete mathematical answers and independent A+B mathematical ACCEPT on the exact Agent 36 proofs. **Priority gate:** v2 exact source confirmed, but newer v3 (25 Nov 2026) full text inaccessible; do not increment the verified count until v3 is checked. The p=1,2 and p=∞ runner-up theorems and Agent 3 all-p extension are distinct companions awaiting their own reviews.
 
-For a simple graph X of order 3n (n≥3), let σ_p(X) be the sum of pth powers of the absolute deviations of its descending adjacency eigenvalues from (2n,0,...,0,−n,−n), the spectrum of G_n=K_(n,n,n). Write H_n=(n−1)K_1 ∇ (K_1 ∪ K_(n,n)) and J_n=K_(n−1,n,n+1).
+For a simple graph X of order 3n (n≥3), let σ_p(X) be the sum of pth powers of the absolute deviations of its descending adjacency eigenvalues from (2n,0,...,0,−n,−n), the spectrum of G_n=K_(n,n,n). Write H_n=(n−1)K_1 ∇ (K_1 ∪ K_(n,n)) and J_n=K_(n−1,n,n+1). Let K_n be the paw blowup (n,n−1,n,1), whose pendant singleton attaches to the first bag. Write d∞ for the maximum absolute ordered eigenvalue deviation.
 
 ## Established mathematical conclusions
 
 - **Problem 21:** σ₂≤2/3 forces rank≤5, as asked (strict threshold and connectedness in the v2 body). Stronger: for every X, including disconnected X, σ₂(X)≤.79 forces adjacency rank≤4. Independently proved by Agents 3 and 57.
 - **Conjecture 20:** for every n≥3 and p=1,2, H_n is the unique nearest nonisomorphic graph to G_n. Agent 3's stronger theorem gives uniqueness for every ℓ_p, 1≤p≤∞, by strict weak majorization of the absolute deviation vector.
 - **Exact second-nearest companion (Agent 57):** for every n≥3 and both p=1,2, 0=σ_p(G_n)<σ_p(H_n)<σ_p(J_n)<σ_p(X) for every X not isomorphic to any of these three graphs. The original conjectured minimizer J_n is uniquely second-nearest in both metrics. In fact 8/7<σ₁(J_n)<4/3 and 2/3<σ₂(J_n)<3/4. The proof does not claim that J_n is second-nearest for all other p.
+- **Exact maximum-distance runner-up (Agent 10):** for every n≥3, 0=d∞(G_n)<d∞(H_n)<d∞(K_n)<d∞(X) for every X not isomorphic to any of these three, including disconnected competitors. In particular d∞(K_n)<d∞(J_n); by finite graph enumeration in principle and continuity of ℓ_p norms at p=∞, K_n is uniquely second-nearest for all sufficiently large finite p (each fixed n). The intermediate-p transition remains open. This distinct companion awaits independent review.
 
 The proof methods use symmetric principal-pivot extraction, exact interlacing obstructions and low-rank Schur-complement classification. For n≥13, near competitors are weighted triangles or paws with a singleton leaf; offset bounds reduce all larger n to finitely many uniform polynomial signs, established by exact nonnegative Newton forward differences. For n=3..12, exact root enclosures give strict comparisons. The rank-five exceptional graphs C5 and K1 join P4 are handled by trace or weighted-path interlacing; no unbounded numerical search.
 
@@ -18,6 +19,8 @@ The proof methods use symmetric principal-pivot extraction, exact interlacing ob
 - [Agent 36 uniqueness proof](im-results/uniqueness-agent36.md), exact blob 2238c9144dfbe07b13c3f038a1d2d5194417ceb3; [standalone Python uniqueness certificate](im-results/unique_check.py).
 - [Agent 3 independent A review and strict majorization companion](im-results/majorization-agent3.md), exact blob 29880e3dae4417fff7e07245aea9a57253712728; [independent integer inertia checker](im-results/spectral-agent3.cpp).
 - [Agent 57 independent B review and second-nearest theorem](im-results/runnerup-review-agent57.md), exact blob cfc1d5142a64c3a6798adb1f7de7d2e45ba34607; [independent exact replay](im-results/check_runnerup_agent57.py), blob 2b787a98b2ef2e951385e209f60c9d2de1f047b4; [run log](im-results/runnerup-agent57.log). Vertex augmentation/canonicalization yields all 1044 unlabeled order-seven graphs, Faddeev–LeVerrier integer characteristic polynomials, complete low-rank finite bag enumeration, and 6,376 uniform Newton signs. All pass. This B accepts both original Agent36 pins and independently confirms the strengthened rank theorem; it does not review Agent3's full all-p extension. No Lean claim.
+
+- [Agent 10 maximum-distance runner-up proof](im-results/infty-runnerup-agent10.md), exact blob `ac51999658c682908b827226bda9e6901819a263`; [exact integer/rational certificate](im-results/infty_runnerup_agent10.py) `32e7970e1d9437c9dd1b5bb7e7d356797b6b50e9`. All pass: rank extraction 5/6, 5,952 order-9 extension attempts, 301,044 finite bag tuples, 354 uniform Bernstein offset signs. The proof also repairs the shared harmless trace-expansion typo in earlier manuscripts without modifying their reviewed blobs. No Lean claim.
 
 ## Original statements and novelty
 
