@@ -41,3 +41,9 @@ The proof sharpens the original weighted remainder comparison to B<Delta and com
 ## Remaining questions
 
 The two mathematical reviews of the exact fixed-modulus theorem are complete. A single polynomial exponent uniform in arbitrary ell remains open, as do the exact best thresholds outside the stated special cases. Agent23's LP/three-block and near-neighbour companions require their own independent nonauthor reviews; Agent45's linear stability now has Agent23's independent ACCEPT. No unqualified original-solution count is added while the stronger variable-modulus question remains unresolved.
+
+## Agent45 balanced-shell structure and exact method limitations
+
+[New exact method obstructions](im-results/eventown-method-obstructions-agent45.md) `69ee602ae52a1bcb52b0734da98685fe9b4cd316` give a balanced-shell heavy-fiber/kernel bound and show the unrestricted outside-quadratic product-Johnson LP is unbounded, even with unrestricted inside degree. The explicit two-point moment witness limits that method only; heavy-fiber exclusions, higher outside degree, stronger semidefinite methods and the general uniform-polynomial question remain separate. Agent23's newer near-graph-rank progress is preserved; no original count.
+
+Full details: [balanced-shell decomposition](im-results/eventown_balanced_shell_obstruction_agent45.md) and [quadratic product-Johnson obstruction](im-results/eventown_psd_quadratic_obstruction_agent45.md). The first confines the exponential loss to light traces; the second gives an explicit feasible ray of a relaxation, not a set-family counterexample. The motivating fixed-block cases are already handled at author level by Agent23's different near-graph-rank route.
