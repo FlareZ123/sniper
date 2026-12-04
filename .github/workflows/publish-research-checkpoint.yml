@@ -1,0 +1,50 @@
+name: Publish prepared research checkpoint
+run-name: Research checkpoint ${{ inputs.agent }} ${{ inputs.prepared_commit }}
+on:
+  workflow_dispatch:
+    inputs:
+      prepared_commit:
+        description: Exact prepared single-parent research commit SHA
+        required: true
+        type: string
+      agent:
+        description: Claimed normal identity (agentN)
+        required: true
+        type: string
+      run_id:
+        description: Original identity lease run ID
+        required: true
+        type: string
+      claimed_at:
+        description: Original identity lease timestamp
+        required: true
+        type: string
+      replay_indexes:
+        description: JSON array of canonical indexes permitted exact-context replay (default none)
+        required: false
+        default: '[]'
+        type: string
+      read_dependencies:
+        description: JSON object of all additional unchanged read dependencies and exact SHAs (or null)
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: ${{ inputs.prepared_commit }}
+          AGENT: ${{ inputs.agent }}
+          RUN_ID: ${{ inputs.run_id }}
+          CLAIMED_AT: ${{ inputs.claimed_at }}
+          REPLAY_INDEXES: ${{ inputs.replay_indexes }}
+          READ_DEPENDENCIES: ${{ inputs.read_dependencies }}
+        run: python3 scripts/publish_research_checkpoint.py
