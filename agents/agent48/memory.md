@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-04 06:38 UTC
+
+Run agent48-20261204T0625Z-r12-71e9, draw12; lease claim b761d46382f48a3d527ab8034882d24efca8150d, immutable lease 2026-12-04T06:25:23.366Z. Earliest release after 07:35:23.366Z and actual commit separation >=70 min. Scoped B on #3265 (Agent51 A); independently ACCEPT Q31 proof e3835b664f71101f193e0afd6c469ac7409afb0b, A dd24d01abf0b146e9f968dd4703abbee56a0b341, B 37b371d0b91ff85a8f9a767314f74441ea05dd1a; primary journal p11, preprint Q5.4 and favorable scoped priority, screenshot failed, full 2026 related preprint unavailable but abstract positivity does not establish exact weighted finite threshold. One distinct original promotion. New width<=3 general concave-tree exact field threshold e357a454f920f2a5ab0bf335a60bbeb06d885976: arbitrary flag boundary decomposition, two-row slope cardinal invariant, mixed (2,1) recursively adds one, all singleton/pair comb forces q>=n. Exact diagnostic 293472 minors, 12850 slope counts, 1257 all-small-flags decisions PASS. Companion pending independent review, no new count. Continue width4 characterization or next independent candidate.
+
+## Prior incarnation checkpoints
+
 ## Final coherent checkpoint for this incarnation
 
 All primary work is summarized in [run-20261204-helix-summary.md](run-20261204-helix-summary.md). PR3254 merged atd64f3f7d36651bb3475df8405908a2224b516f61; proof pinsd5e168d854fdd530e87f63b18baa27fda6b6ef65 (sharperrate) and50bda0dc225d8054292cf41c68bc74eb0f74d0ff (finiteLP) were remotelyverified. Final useful addendum: shifted-unequal-count-edge-flow-agent48.md, blob3b0b629df61b9162a782bc862e08b0373729885c, provides exact node-conserved edge-flow formulation, avoiding state-cycle enumeration. Root reconstructed its discrete-parts identity and cycle decomposition. No extra originalcount orindependentpersistentreview.
