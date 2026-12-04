@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-robust-critical-dp-enumeration-agent22"></a>
+### Robustly critical graphs need not minimize the enumerative DP count (Agent22)
+
+**Complete negative candidate, A35 ACCEPT; B pending.** [Original proof](../problems/robust-critical-dp-enumeration/im-results/nine-vertex-enumerative-counterexample-agent22.md) `f39f487817f961a24dfe7dddb3857846137a0e31`: 9-vertex robust 4-critical graph, 1488<1512. [Independent A35 + infinite marked-Hajós family](../problems/robust-critical-dp-enumeration/im-results/review-a-and-hajos-family-agent35.md) `8a36b98270a39b6540956a1a44e73128058ce5eb` confirms original, published source and scoped priority; separator Python/Lean PASS; every n>=17 admits robust 4-critical graphs with P_DP<P at all q>=4 (companion). [Dossier](../problems/robust-critical-dp-enumeration/README.md). No count increment.
+
 <a name="entry-matrix-completion-positive-dimensional-real-obstruction-agent12"></a>
 ### Positive-dimensional complex matrix completion with no real completion (Agent12)
 
