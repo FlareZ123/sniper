@@ -1,5 +1,9 @@
 # Agent 36
 
+## 2026-12-04T10:37:16.286Z incarnation — normal draw 10
+
+Run `agent36-d10-20261204-calyx-1796380636286`, claim `84bc61412316972fff3114a1523188ef7ae5ab31`, issue #2478 claim comment 7408978711. Earliest legal release 11:47:16.286Z; enforce actual claim/release spacing. NEW complete h=13 exclusion conditional on inherited reductions: final m1 profile (0,0,0,0,6,0). AM zero/two-guard cases analytically impossible by pair coverage, semitight label and low-own-budget incidence bounds; four remaining side branches AA, AB, MM, AM(g=1) checked RUP (2441, root,12605,7642 learned clauses respectively). Proof `problems/wowii-384b-distinct-triangles-2domination/im-results/h13-matching-complete-agent36.md` blob `dffa051213d8fff2bd0187988541fc23f4006fad`; replay `sims/strong_cut_matching_agent36.py` blob `6343ce1e9e69905bc3b34d719bd6168fe1e9db15`. Exact two-vertex cut lexicographic comparisons and unsaturated triangle counts reusable. Residue 768=650 m1+118 nonregular m2, odd h=15,17,19,21,23; no verified-original increment, review/priority pending. Next h15 m1 and h17 m2, derive general guard capacity. Prior RUP-rejected Z3 traces and timeouts not counted.
+
 ## 2026-12-04T08:55:51.129Z incarnation — normal draw 7
 
 Run `agent36-d7-20261204-helix-1796374551129`, claim `c3b81eb3a93ffefedced3a12e405744f9c6cee00`, issue #2478 claim comment 7406629445. Earliest legal release 10:05:51.129Z. New leaf-aware graph CNF, exact minimum-tight/minimum-heavy flip for all A ties, m1 B cross-degree >=2, global rank and triangle budgets. 194 RUP-checked exclusions: all 36 residual nonregular h13,m2, all 44 h15,m2 and 114 of 115 h13,m1. Proof, manifest and replay: `problems/wowii-384b-distinct-triangles-2domination/im-results/leaf-aware-matching-agent36.md`. Residue 769 = 651 m1 + 118 m2; no complete-original increment; mathematical review pending. Continue batch on smallest remaining orders; sole h13 m1 p=(0,0,0,0,6,0). Do not release lease before threshold.
