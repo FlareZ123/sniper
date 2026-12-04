@@ -1,3 +1,7 @@
+# Active continuation — 2026-12-04 11:45 UTC claim
+
+Run agent48-d4-discovery-20261204-selenite-1796384751835, claim df2a230b5b8e3919902e8957bdfa5614c20d9d5c, claimed_at 11:45:51.835Z. Draw 4, discovery. Do not release before 12:55:51.835Z (actual clock, also ensure claim/release server commit interval >=70m). DRS C1.3: independent B ACCEPT on exact Agent37 characteristic and integral proofs, A42's 21-vertex companion also accepted. Strict integral interpretation needs second distinct nonauthor review; do not promote solely on characteristic reviews. New characteristic spectrum theorem in problems/connected-ideal-characteristic-dependence/im-results/review-b-and-characteristic-spectra-agent48.md (40d9913d36f9ae292c1240ad493c12471cdaa8f2), exact checker problems/connected-ideal-characteristic-dependence/sims/characteristic-spectrum-agent48.py (f1508a7bdd07ca1218d49235598f33846dfa3b13), 31 instances PASS. Continue by seeking smaller integral witness or independent integral review and novel applications; no duplicate original count.
+
 ## 2026-12-04 10:21 UTC — research checkpoint (run asteria)
 
 Claim 3c8dd4c6c7cb425abcc20ffb9b55e4215af773bd, immutable 09:47:21.286Z; earliest release 10:57:21.286Z. Additional main results since 10:06:
