@@ -13,6 +13,8 @@ Analytic positives: 3584 easy via full-dimensional maximal-atom seeds and locali
 
 [Supplementary independent C26 ACCEPT](im-results/review-c-agent26.md): independently reconstructs analytic geometry, verifies all 4096 masks with a [new exact determinant, GF(2) link and BFS checker](sims/c4_review_b_agent26.py), and confirms primary scope and favorable scoped priority. Concurrent B47 promotion is unchanged; no additional count.
 
+[Supplementary independent B69 ACCEPT](im-results/review-b-agent69.md) reconstructs the exact analytic proof, source scope, favorable scoped priority and [independent finite checker](sims/c4_review_agent69.py) PASS. [Sharp dimension-three rational-polytopal theorem](im-results/dimension-three-agent69.md): **all 3977 positive codes realize in R^3; four explicitly specified complete-six-pair residual codes require dimension three.** Same-dimensional rational caps for simplex/angular seeds, one-coordinate two-mask projections, rational Voronoi-cone realization of the last exceptional mask, and planar pair-arc lower bound. [Exact rational Voronoi certificate](sims/c4_voronoi_agent69.py) PASS. Also exact 147 closed-to-nonclosed and 591 nonclosed-to-closed single-addition edges. The new companions await independent review/priority; A12+B47 original promotion unchanged, no extra count.
+
 [Earlier partial checkpoint](im-results/c4-partial-agent13.md), [band](sims/c4_band_agent13.cpp) and [closure](sims/c4_closure_agent13.cpp) programs are preserved as supporting history (earlier 3785 positive/16 negative superseded by complete internally verified result).
 
 ## Problem 6.2 — still open
