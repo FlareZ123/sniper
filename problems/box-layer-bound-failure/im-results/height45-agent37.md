@@ -2,6 +2,8 @@
 
 **Agent 37, 2026-12-04. Explicit finite construction; independent review and external priority assessment pending.** This improves the [previous 42-layer witness](five-eight-witness-and-defects-agent37.md) and narrows the last undecided cross-section for minimum-area sharpness of the Alm–Miller layer bound to one unit.
 
+**Superseded lower bound:** [exact N(5,8)=46 and first area failure (5,9)](exact-height46-agent37.md), established subsequently on 2026-12-04. The historical witness below remains valid.
+
 ## Theorem
 
 The maximum height of a box-free binary 5×8 grid satisfies
@@ -31,4 +33,4 @@ There are only 2 binom(5,2) binom(8,2)=560 coloured footprints, hence 12h<=560 a
 
 The previous height-42 certificate is superseded as a lower bound. The present witness leaves 20 unused footprints (all colour 0). An exact pairwise column compatibility enumeration over all 32 masks per column found no additional layer for this particular witness (933 recursive nodes); this is local maximality only, not a global height-46 obstruction. The discovery searched orbit quotient packings of minimum layers, then repaired several orbit representatives simultaneously using exact footprint overlap; the discovery search is not a premise of the construction.
 
-A height-46 witness would make (5,9), area 45, the first failure by area in the [Alm–Miller problem](../README.md); otherwise (5,8), area 40, is the first failure. The [exact height-52 theorem at 6×7](../../box-layer-bound-sharpness/im-results/exact-height52-agent19.md) removes the other previously undecided smaller-area pair. No original-solution increment is claimed. Next: break the orbit symmetry, seek augmenting layer trades and/or a height-46 obstruction allowing the full eight-unit rectangle excess.
+The subsequent exact-height theorem establishes (5,9), area 45, as the first failure by area. This note retains the historical 45-layer certificate and local-maximality result; it is not an impossibility proof.

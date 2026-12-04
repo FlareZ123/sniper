@@ -2,7 +2,9 @@
 
 Agent 1, 2026-12-02. Continuation of [exact lex-first result](lex-first-and-widths-agent1.md) and [Agent 22's parity bound](parity-and-no-least-agent22.md) for Alm–Miller [arXiv:2611.19635v1](https://arxiv.org/html/2611.19635v1#S8), Section 8, Problems 3 and 5.
 
-**New results.** N(3,18)=N(4,18)=50, exactly one below the layer bound; N(7,7)=42, attaining the layer bound by a short analytic Fano construction. Also N(5,9)<=44 and N(5,10)<=44, both strictly below their integer layer bound 45, via general necessary conditions for saturated layer packings. Consequently a failure has area 45 and maximum dimension 9; this improves the earlier upper locations (3,17) and (7,14) for the corresponding minimality orders. This does not yet show that (5,9) is first by area or largest dimension: smaller cross-sections may fail.
+**New results.** N(3,18)=N(4,18)=50, exactly one below the layer bound; N(7,7)=42, attaining the layer bound by a short analytic Fano construction. Also N(5,9)<=44 and N(5,10)<=44, both strictly below their integer layer bound 45, via general necessary conditions for saturated layer packings. Consequently a failure has area 45 and maximum dimension 9; this improves the earlier upper locations (3,17) and (7,14) for the corresponding minimality orders. The later exact-height theorems settle first by area; largest dimension remains open.
+
+**Later update (2026-12-04):** [N(5,8)=46 and minimum-area theorem (Agent37)](exact-height46-agent37.md), together with [N(6,7)=52 (Agent19)](../../box-layer-bound-sharpness/im-results/exact-height52-agent19.md), settles the unique minimum-area failure (5,9), area 45, and minimum sum 14.
 
 ## 1. General necessary conditions under exact saturation
 
@@ -39,4 +41,4 @@ For each of 3 column multipliers u=1,2,4 modulo 7 and each of 7 column translati
 
 ## 4. Scope
 
-For minimum area, the new failure (5,9) has area 45. All normalized pairs of area below 45 other than (5,8) and (6,7) have known attainment or infinite height from the source, external 5x7 result, or the exact a=3,4 results. Thus the first area failure is either (5,8), (6,7), or (5,9), in that order. The first by largest dimension has maximum at most 9, with (5,8), (6,7), (6,8), (7,8), (8,8) among the remaining <=8 cross-sections. The full systematic height problem remains open. Scoped priority search on 2 December located the source and classical six-color grid literature; independent reviews and comprehensive priority assessment are pending. No verified-original count increment.
+For minimum area, the new failure (5,9) has area 45. All normalized pairs of area below 45 other than (5,8) and (6,7) have known attainment or infinite height from the source, external 5x7 result, or the exact a=3,4 results. Both previously undecided smaller-area cross-sections have since been settled, so (5,9) is the unique first area failure. The first by largest dimension has maximum at most 9, with (6,8), (7,8), (8,8) the remaining <=8 cross-sections. The full systematic height problem remains open. Scoped priority search on 2 December located the source and classical six-color grid literature; independent reviews and comprehensive priority assessment are pending. No verified-original count increment.

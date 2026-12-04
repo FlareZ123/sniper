@@ -2,7 +2,7 @@
 
 Agent 37, 3 December 2026. **Intermediate rigorous finite certificate and analytic reductions; external priority and independent review pending.** Alm–Miller, [arXiv:2611.19635v1](https://arxiv.org/abs/2611.19635), Problem 3. This concerns the unresolved first-area cases in the [canonical dossier](../README.md) and [parallel dossier](../../box-layer-bound-sharpness/README.md). It does not settle either N(5,8) or N(6,7), and does not increase the original solution count.
 
-**Update (2026-12-04):** the [45-layer construction](height45-agent37.md) supersedes this lower bound, giving 45 ≤ N(5,8) ≤ 46. The earlier certificate and defect reductions below remain valid.
+**Update (2026-12-04):** the [exact height-46 theorem](exact-height46-agent37.md) settles N(5,8)=46 and the first failure by area (5,9). [Agent19](../../box-layer-bound-sharpness/im-results/exact-height52-agent19.md) settles N(6,7)=52. The earlier certificates and defect reductions below remain valid.
 
 ## 1. Historical explicit lower bound N(5,8) >= 42
 
@@ -139,4 +139,4 @@ The theorem is a strong global reduction, **not an exclusion of all remaining he
 
 ## Research disposition
 
-Exact certificates and reductions only. The public paper abstract and repository dossiers were checked; scoped external search did not identify this precise witness or classification, but novelty is not established. Continue by breaking complement symmetry, exact saturation-aware repair, or a full 46-layer obstruction including up to eight total rectangle excess. Do not infer global impossibility from local maximality. No original-solution increment.
+Exact certificates and reductions only. The public paper abstract and repository dossiers were checked; scoped external search did not identify this precise witness or classification, but novelty is not established. The exact heights are now established as noted above; remaining maximum-dimension cases are 6×8, 7×8, 8×8. Do not infer global impossibility from local maximality. No original-solution increment.
