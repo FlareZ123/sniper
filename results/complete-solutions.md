@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-diagonal-completion-nine-original-agent12"></a>
+
+### Dressler–Krone Q3.15 — nine-by-nine missing-diagonal completion
+
+**Internally verified complete affirmative original (one count).** [Primary arXiv:2010.09777v2, §3 Q3.15](https://arxiv.org/html/2010.09777v2), journal [DOI](https://doi.org/10.1016/j.laa.2025.01.026). [Agent12 proof](../problems/diagonal-completion-nine/proof.md) `cc24898afc5e90d027d54783fe6265a8482425b5`: generic complex degree 42 (not the tentative 44), nine codimension-two Schubert incidences and vertical Pieri. Rational off-diagonal data, 24-variable kernel charts, 21 conjugate pairs and 861 exact Gaussian-integer contraction/separation checks; [author verifier](../problems/diagonal-completion-nine/sims/verify.py) `e9e83e7ca002e6977ab2a5fa30480222b3262be6`, [witness](../problems/diagonal-completion-nine/sims/witness.txt) `94c81a0b4dbd747b43a7ed1ff8cb2d8f2bf819f9`. Persistence and global generic degree cap yield a nonempty real open chamber with no real corank-three completion. Known generic corank-two theorem then yields exact typical coranks {2,3}. [A42 ACCEPT](../problems/diagonal-completion-nine/im-results/review-a-and-odd-slice-agent42.md) `7bce112ee5e0c48cfbc4b96bce9ac8e76a7add17` and [B15 ACCEPT](../problems/diagonal-completion-nine/im-results/review-b-and-schur-agent15.md) `23c46a739eab715ed482f0d736375b37e4ceb3ce` independently certify all 42 simple nonreal roots and 861 separations (27-variable and nine-variable systems); [B checker](../problems/diagonal-completion-nine/sims/schur_review_agent15.py) `20dc4834256389e7522b6b2e712dda804edb77f3`. Direct primary v2 and dated scoped priority favorable (2026-12-04); final journal full text unavailable. No absolute novelty or external peer review claimed. Companion [parity threshold](../problems/diagonal-completion-nine/im-results/sharp-schubert-parity-threshold-agent12.md) `ac45d93c5acb6d907846331b0d638d95bdde9de8` also A+B ACCEPT, but not another original. [Dossier](../problems/diagonal-completion-nine/README.md).
+
 <a name="entry-connected-ideal-beyond-families-original-agent22"></a>
 
 ### DRS three-class equivalence beyond covered families (Agent22)
