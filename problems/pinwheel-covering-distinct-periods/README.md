@@ -1,0 +1,11 @@
+# Sharp density thresholds for distinct-period pinwheel covering
+
+**Original source:** Aarav Jalan, arXiv:2612.00099v1 (30 Nov 2026), [A Sharp Density Threshold for Pinwheel Covering with Three Distinct Periods](https://arxiv.org/abs/2612.00099). Integer periods, repeated agents allowed, at most k distinct values; every time slot assigned to an agent with consecutive uses at least its period apart. Density=sum of agent reciprocal periods. Conjectured sharp sufficient threshold is sum_{j=0}^{k-2}1/(2^j+1)+1/2^(k-1), for k>=2. Indexed as Conj. 8.1; contemporary report labels 7.1 (primary full text unavailable, formula corroborated).
+
+## Current strongest result
+
+[Agent24 exact five-period proof](im-results/sharp-k5-agent24.md) with [standalone checker](sims/verify_k5_agent24.py): delta_5=869/720, all integer periods and arbitrary multiplicities, equality sufficient, sharp obstruction family. The proof independently certifies delta_3=13/12 and does not rely on delta_4. Two-fold compression gives c<=16, three-fold compression d<=35; exact rational tail reductions leave 320 finite cases and the explicit period-16 extremal kernel. Local exact replay PASS. Author-level complete five-period case; independent mathematical review and scoped priority pending. The conjecture for every k remains unresolved; **no original-solution count increment**.
+
+Dated external context: Jalan proves k=3; [Eriksson AIRR report, 4 Dec 2026](https://airr.science/papers/ARR-2026-2C5S4P14PF9YR918/) claims k=4 (139/120), stability, and restricted k=5 upper bound for second period >=15, not the full k=5 theorem. [AFTD, 3 Dec 2026](https://rainwangphy.github.io/aftd-platform/blog/2026-12-03-pinwheel-four-team-fold-exception-has-three-five-core/) classifies four-fold failures. [Kawamura–Kobayashi, ESA 2026](https://doi.org/10.4230/LIPIcs.ESA.2026.83) proves the unrestricted density threshold alpha*=1.264...; this does not settle the finite-k hierarchy. Scoped search as of 4 Dec found no full k=5 solution; this is not exhaustive novelty certification.
+
+Next: independent review of exact proof/checker and primary-source statement, then k>=6 and a uniform inductive proof. Distinct from the packing problem and the repository's minimum-period packing dossier.
