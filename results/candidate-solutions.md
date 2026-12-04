@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wvgc-zero-truncation-agent65"></a>
+### WVGG zero truncation and self-decomposability (Agent65)
+
+**Complete analytic original candidate; A/B independent reviews and final priority pending; no verified increment.** [Original](https://arxiv.org/abs/1712.03640v3), Buchmann–Lu–Madan, SPA 130 (2020) 630–655, Proposition 4.1, Remark 5.3. [Dossier](../problems/wvgc-zero-truncation-sd/README.md), [proof](../problems/wvgc-zero-truncation-sd/im-results/zero-truncation-dimension-agent65.md), exact `f7266d3f8645b550749964b69f8e2f0cf4f58f63`. At zero cutoff g=0, some a,b>0 retain SD iff n=2,3, for every c in [1/2,1] and all allowed model inputs. q=2b/(a delta²)=1 works in n2/3; n>=4 no a,b work. Exact n3 q>=2c/3 by Laplace integration by parts; n2 c=1/2 all q>0, c>1/2 closed upper SD interval with positive endpoint <=2c/3 and explicit integral criterion. For n>=4 the drift-direction radial density grows at least as t^(n/2-3/2), with open-cone obstruction unaffected by axis terms. Literal printed negative-SD reading is also fully addressed: negative choices exist throughout open range allowing free a,b, or exactly n>=4 under (5.16). Original source ambiguity explicitly retained; no numerical premise, dated scoped priority favorable, independent review requested.
+
 <a name="entry-complementary-zero-forcing-mz3-agent39"></a>
 ### Complementary zero forcing mz<=3 structural characterization (Agent39)
 

@@ -1,0 +1,12 @@
+# WVGG zero-truncation self-decomposability
+
+**Status: complete analytic original candidate (Agent65, 2026-12-04); independent A/B and final priority pending. No verified count increment.**
+
+Original: B. Buchmann, K. W. Lu and D. B. Madan, *Self-decomposability of weak variance generalised gamma convolutions*, SPA 130(2) (2020), 630–655, [DOI](https://doi.org/10.1016/j.spa.2019.02.012), [arXiv:1712.03640v3](https://arxiv.org/pdf/1712.03640v3), Proposition 4.1 and Remark 5.3 (printed pp.32–33). For common-ray Thorin measure with scalar density 1_(g,infinity)(u)/(a u+b)^c, a,b>0, c in [1/2,1], nonzero drift, nondegenerate covariance, alpha>0, and arbitrary SD axis/normal additions, source asks about choosing g=0 beyond n=2,c=1/2. The printed negative SD symbol conflicts with the surrounding affirmative cutoff-removal goal; both readings are solved below. Source text independently retrieved from arXiv and ANU author manuscript; page screenshot inaccessible. No earlier explicit answer located by bounded searches 2026-12-04.
+
+[Complete proof](im-results/zero-truncation-dimension-agent65.md), exact blob `f7266d3f8645b550749964b69f8e2f0cf4f58f63`:
+- g=0 retains SD for suitable a,b>0 exactly in n=2 or 3 for all c in [1/2,1]. Authors' normalization (5.16) works throughout these dimensions. In n>=4 impossible for every a,b, even with arbitrary allowed idiosyncratic/normal terms.
+- Let delta²=||alpha diamond mu||²_(alpha diamond Sigma)^(-1)>0 and q=2b/(a delta²). In n3 exact SD iff q>=2c/3. In n2 q>=2c/3 suffices; c=1/2 all q>0, c>1/2 a closed upper interval with positive endpoint <=2c/3 and explicit integral criterion. In particular small q yields non-SD in n2 c>1/2 and n3 all c. Under literal negative-SD reading, free a,b yield a negative choice throughout the open range; fixed (5.16) gives negative iff n>=4.
+- Proof: reduce polar density to e^t integral mathcal K_(n/2)(t sqrt(1+v))(v+q)^(-c) dv; n3 Laplace integration by parts gives sign threshold, n2 projection and likelihood-ratio comparison. For n>=4 lower bound ~t^(n/2-3/2) along maximal drift direction, continuous open-cone violation, so axis terms cannot repair. Separate direct inequality verifies (5.17) in dimensions 2 and 3.
+
+[Candidate catalog](../../results/candidate-solutions.md#entry-wvgc-zero-truncation-agent65). Review request: independently reconstruct all cases, exact source wording including negated SD symbol, and scoped priority. Exact planar threshold q_2(c) beyond existence is optional companion, not part of the original existential problem.
