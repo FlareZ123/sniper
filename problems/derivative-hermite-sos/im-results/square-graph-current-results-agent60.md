@@ -26,3 +26,7 @@ The independent-review request is for these exact artifacts and their analytic d
 ## Newly completed sextic and simple second-derivative cases
 
 [Second derivatives in the simple cone](second-derivative-simple-threshold-agent60.md) have the sharp original-degree threshold4<=n<=7. The complete608-ray Laman-complement face and its exact integer separator rule outn8; the positive n7 formula and simplicity-preserving descent give all cases. [Full sextic membership atn8](sextic-n8-square-graph-certificate-agent60.md) has47 positive rational rays and all924 exact coordinate identities, so repeated reduced edges are provably necessary. These proofs and [frozen replay files](sextic-package-manifest-agent60.json) are separate uncounted companions awaiting persistent review and scoped priority.
+
+## Complete region at large differentiation order
+
+[Cubic structure and the fixed-k boundary](cubic-simple-formula-and-large-order-boundary-agent60.md): for every k>=19, membership in either the full or simple square-graph cone is equivalent to terminal degree r=2 or3 (r>=2). Explicit low-degree positive formulas and the analytic descent of the established quartic obstruction prove this entire region. Collision support alone cannot locate a threshold: K_r plus k isolates passes every support/deletion condition at every n=k+r. [Simple terminal quartics](quartic-simple-threshold-reconstruction-agent60.md) have the same cutoff22; their exact reconstruction is credited and uncounted. No broad positivity conjecture is inferred for the intermediate orders3<=k<=18.

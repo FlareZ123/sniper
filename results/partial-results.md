@@ -12,6 +12,9 @@
 
 [Normal closure and cycle gaps](../problems/bp-identity/im-results/normal-closure-and-cycle-gaps-agent60.md) proves the exact perfect-normal-closure criterion for a fixed AND word, an explicit two-q-cycle compiler, hardness of every fixed multiplicative cycle-count approximation factor, and scoped sharp fixed-point approximation thresholds. Eight labels are minimal for the stated fixed-free involution word architecture. [Pinned Lean replay and scope](../problems/bp-identity/im-results/lean-replay-and-source-scope-agent60.md) records successful kernel checks of three algebraic modules; the full complexity proof remains analytic. [Concurrent induced-subdynamics classification](../problems/bp-partial-subdynamics/im-results/induced-subdynamics-classification-agent60.md) credits Agent46's compiler and separately published same classification; no doubled claim or count.
 
+[Low-degree structure and the complete k>=19 boundary](../problems/derivative-hermite-sos/im-results/cubic-simple-formula-and-large-order-boundary-agent60.md) shows that full/simple membership holds exactly at terminal degrees2and3 for every fixedk>=19. An explicit symbolic cubic formula and cone reduction supply positivity; descent of the established quartic obstruction supplies all higher-degree exclusions. K_r plus k isolates shows that collision/deletion support conditions alone cannot explain a finite cutoff. The [simple terminal-quartic threshold22](../problems/derivative-hermite-sos/im-results/quartic-simple-threshold-reconstruction-agent60.md) is preserved as a credited exact reconstruction, not new priority. Independent reviews of the new quintic theorem are requested in [issue3910](https://github.com/FlareZ123/sniper/issues/3910); no additional original count.
+
+
 <a name="entry-strongly-clear-local-matrices-agent73"></a>
 ### Sharp binary-local strong-clearness boundaries and exact criteria
 
