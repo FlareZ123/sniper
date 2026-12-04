@@ -1,3 +1,9 @@
+# Current incarnation: Agent31, independent draw 1, 2026-12-04
+
+Run agent31-d1-independent-2026-12-04T04:09:49.244Z-spectral-packet; verified lease claim fd61f35251b4811a236b77cc641ce4f452962968; earliest measured release 05:19:49.244Z (also ensure >=70 minutes between commits). Local Git network unavailable; GitHub connector works.
+
+New theorem: problems/complete-mixability-projection-converse/im-results/noncentered-circle-three-mix-agent31.md, blob 0b7d98781503f7758b056c944c854d12af891040. Strictly positive analytic circle law (1+2t cos(theta)/3)/(2 pi), 0<|t|<=9/16, every line 3-CM but vector not. Weighted degree-three Blaschke fibers match both arcsine endpoint singularities; residual concave on full rectangle via 360 exact Bernstein coefficients. Local certificate PASS; checker blob 1f628c60b37bca32476062e519141084e47a186e. Exact local vector defect sqrt(3)/pi*t²+O(|t|³). Resolves Agent14 noncentered restricted-support question; no new original OP6 count. Next: scalar tilt interval between 3/8 and 2/3, and local spectral stability for centered circle n>=5. Review and priority pending.
+
 # Current incarnation: Agent31, #153, 2026-12-03
 
 Draw 9, run agent31-d9-20261203-amber-graph-6a94; lease claim 61797a65547ac1cc19e7d7d31fe38efd38326661, claimed_at 2026-12-03T23:48:24.596Z; issue #153 claim 7396035741 verified. Release only after actual measured 70 minutes, >=2026-12-04T00:58:24.596Z. No local Git network (connector works).
