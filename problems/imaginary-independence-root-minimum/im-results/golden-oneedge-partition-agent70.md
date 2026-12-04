@@ -6,7 +6,7 @@
 
 Let G be an isolate-free simple graph with a vertex cover C of size eight, inducing exactly one edge uv, and independent outside set O of size N. Write R=C minus {u,v}, of size six. Assume the strict Hall inequalities |N_O(S)| >= |S|+1 for every nonempty independent S contained in C and at most 86 cross edges between C and O. These are the hypotheses of the [earlier one-edge census](golden-oneedge-order25-26-agent17.md).
 
-Partition O into four categories (neither endpoint, u only, v only, both). For N=17 and capacity T=(12,0,0,5), the independence polynomial cannot vanish at i*phi, where phi=(1+sqrt(5))/2. This excludes the entire previously unresolved capacity, not just some fixed empty-support vectors. The six cases have exact standalone certificates. Combined with the preceding census, the conditional order-25 one-edge frontier has 32 unresolved capacities out of 564 (532 excluded); the order-26 frontier remains 139 out of 661. Neither the unrestricted interval 22–27 nor the conditional one-edge order interval 25–44 changes.
+Partition O into four categories (neither endpoint, u only, v only, both). For N=17 and capacity T=(12,0,0,5), the independence polynomial cannot vanish at i*phi, where phi=(1+sqrt(5))/2. This excludes the entire previously unresolved capacity, not just some fixed empty-support vectors. The six cases have exact standalone certificates. The same theorem now closes every adjacent-twin endpoint capacity left by the preceding census at orders 25 and 26: (11,0,0,6), (12,0,0,5), (11,0,0,7), (12,0,0,6), and (13,0,0,5). The combined conditional frontier is 31 unresolved of 564 at order 25 (533 excluded) and 136 unresolved of 661 at order 26 (525 excluded). In particular the cover edge cannot have adjacent true-twin endpoints through order 26 under the stated assumptions and the preceding census. Neither the unrestricted interval 22–27 nor the conditional one-edge order interval 25–44 changes.
 
 ## Necessary marginal laws
 
@@ -66,3 +66,24 @@ Numerical LP was used only to discover candidate row weights; the proof is the i
     python3 golden-oneedge-partition-agent70.py certs.json
 
 The checker requires only Python's standard library. The local replay gave six PASS and CAPACITY (12,0,0,5) 6 6 COMPLETE. Checker Git blob 6205f40d7cdacee3de5bd036cafd147bc1d580dc; certificate Git blob e7435379a974343f88400be976895fa7793b32be. The earlier finite Hall/degree reduction remains a separate hypothesis; the unrestricted problem and publication priority remain open.
+
+## Complete residual adjacent-twin endpoint exclusion (second checkpoint)
+
+For adjacent true twins the two one-endpoint categories are empty. The previous census leaves precisely the five capacities in the table below at N=17,18. Each has d=(0,0,0,h), h=0,...,D; these values all satisfy the fixed-empty-support Hall bounds. The same full-vector disjoint-omission model yields positive exact integer gaps for every h. The first six certificates above plus 28 new certificates give all 34 cases, with no numerical or timed-out case counted.
+
+| N | T | Complete h range | Minimum exact gap | Certificate |
+|---:|---|---|---:|---|
+|17|(11,0,0,6)|0–6|4657|[11-6](../sims/golden-oneedge-twins-11-6-agent70.bin.xz)|
+|17|(12,0,0,5)|0–5|12251|[12-5](../sims/golden-oneedge-partition-12-agent70.json.gz)|
+|18|(11,0,0,7)|0–7|57122|[11-7](../sims/golden-oneedge-twins-11-7-agent70.bin.xz)|
+|18|(12,0,0,6)|0–6|957217|[12-6](../sims/golden-oneedge-twins-12-6-agent70.bin.xz)|
+|18|(13,0,0,5)|0–5|1181|[13-5](../sims/golden-oneedge-twins-13-5-agent70.bin.xz)|
+
+The 28 new certificates contain 6530 nonzero integer multipliers. Each certificate is encoded losslessly by delta-coded row indices and unsigned base-128 variable-length integers for negative weights and positive gaps, compressed with XZ. The [standard-library decoder](../sims/golden-oneedge-pack-agent70.py) restores the original JSON. From sims, for each of the four .bin.xz files above, run:
+
+    python3 golden-oneedge-pack-agent70.py unpack FILE certs.json
+    python3 golden-oneedge-partition-agent70.py certs.json
+
+The full local solver-free replay gave 28 PASS and four COMPLETE capacity results; the earlier six also passed. Exact Git blob pins of the new binary data: 103a8793206f70f0a3290ef246604cf1e3b3dc80, 1bba261c184c338a849ecf07433c0fac21162688, d4f6593298a08ae9be0a568cda4e630abb6e8bce, 434ed50e359f99b061f7c61ef2b85ab712a5b879, respectively in the order 11-6,11-7,12-6,13-5. Decoder blob a39d5b7a53cb9c499bd221a2630de0ae873c703d.
+
+This completes the residual true-twin class at orders 25 and 26, but does not close either full order. The remaining endpoint categories have B+C'>0. Both the unrestricted 22–27 interval and the conditional one-edge 25–44 interval remain unchanged. The earlier order-25/26 exclusions and strict-Hall/cross-incidence reductions remain separate proof dependencies; independent review and external priority are pending.
