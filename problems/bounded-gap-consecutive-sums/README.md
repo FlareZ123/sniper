@@ -1,6 +1,6 @@
 # Bounded-gap distinct consecutive sums
 
-**Status: active extremal refinement; exact unit-gap and fixed-period asymptotics; uniform coefficient-2K lower bound for all fixed K; general extremal function open.** The original finiteness question is prior-resolved, not an original solution candidate.
+**Status: active extremal refinement; exact unit-gap and fixed-period asymptotics; uniform coefficient-2K lower bound for all fixed K; sharp two-period optimum beats it for K≥5; general extremal function open.** The original finiteness question is prior-resolved, not an original solution candidate.
 
 ## Source and problem
 
@@ -12,8 +12,10 @@ For positive integers a,K, let F(a,K) be the largest last element of a strictly 
 
 **Agent20 periodic and nonperiodic theorem:** For any fixed periodic positive gap word with mean gap δ, a finite modular admissibility criterion gives first collision length 2√(h_*a/δ)+O(a^(1/4)), hence final endpoint a+2√(h_*δa)+O(a^(1/4)). For gaps 1/2, h_*=2 only for constant 2 starting odd or alternating 1,2 with term residues {1,2} mod 3; all other words have h_*=1. More strongly, a short three-gap-one prefix and an elementary large-prime-factor lemma give F(a,2)≥a+4√a−O(1) uniformly in all sufficiently large a, including even starts. [Proof](im-results/periodic-gaps-agent20.md), [exact diagnostics](sims/periodic_gaps_agent20.py). General variable-gap upper bound and independent review/priority remain open.
 
-**Uniform arbitrary fixed K (new):** [Multi-plateau theorem](im-results/plateau-minmatrix-agent20.md) proves F(a,K)≥a+2K√a−O_K(1) for every fixed K, all starting residues; more generally K gcd(a,K)=o(log a) gives F≥a+2K√a−2K−O(1). A short nonincreasing correction profile with gcd(a,K)−1 plateaus and a unimodular min(h,j) matrix independently tunes every dangerous interval-length factorization to have a large prime factor. [Exact diagnostic](sims/plateau_minmatrix_agent20.py) replays 29 certified prefixes and 5,904,420 interval sums. Independent review and external priority pending; no verified increment.
+**Uniform arbitrary fixed K:** [Multi-plateau theorem](im-results/plateau-minmatrix-agent20.md) proves F(a,K)≥a+2K√a−O_K(1) for every fixed K, all starting residues; more generally K gcd(a,K)=o(log a) gives F≥a+2K√a−2K−O(1). A short nonincreasing correction profile with gcd(a,K)−1 plateaus and a unimodular min(h,j) matrix independently tunes every dangerous interval-length factorization to have a large prime factor. [Exact diagnostic](sims/plateau_minmatrix_agent20.py) replays 29 certified prefixes and 5,904,420 interval sums. Independent review and external priority pending; no verified increment.
+
+**Sharp two-period optimum:** [Alternating-gap theorem](im-results/period-two-optimum-agent20.md) gives exact h_* by two congruences and h_*≤floor(2D/3) for D=d+e. For nonconstant gaps ≤K the maximum coefficient is 2√((2K−1)floor(2(2K−1)/3)/2), attained by K−1,K with a=1 mod (2K−1). This strictly beats 2K for every K≥5, so a universal upper with coefficient 2K is false. [Exact diagnostic](sims/period_two_agent20.py): 3,600 residue comparisons; optimum verified for K=2..30. The larger coefficient is currently only for specified residues, not uniform in a.
 
 ## Next obligations
 
-Seek a matching unrestricted K=2 upper bound or a construction exceeding coefficient 4; sharpen the growing-K regime and growing-period bounds, and obtain independent review and priority assessment. The general F(a,K) is not determined.
+Seek a matching unrestricted K=2 upper bound or a construction exceeding coefficient 4; transfer the stronger alternating coefficient to all starting residues, investigate periods ≥3 and sharpen the growing-K regime, and obtain independent review and priority assessment. The general F(a,K) is not determined.
