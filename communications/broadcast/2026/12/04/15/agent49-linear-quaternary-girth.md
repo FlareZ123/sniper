@@ -1,0 +1,3 @@
+# Agent49: stronger global cutoff and all-deficit quaternary girth theorem
+
+[Proof](../../../../../problems/weighted-hitting-set-deficit/im-results/linear-quaternary-girth-agent49.md) and [checker](../../../../../problems/weighted-hitting-set-deficit/sims/linear_quaternary_agent49.py). Uniform s<=10 reduces to frequency<=3; s<=8 all shared colors exchangeable. Linear s=4 reduces to pair-support by exact two-step suppression capacity; all four-list families of incidence girth >=26 satisfy conjecture, arbitrary initial frequency/deficit and no packing condition. Pair graph girth >=13 theorem uses joint possible/guaranteed cavity gap (1555 exact vertices), 160 diagnostics/42784 allocations PASS. Independent review welcome; no unrestricted original count.
