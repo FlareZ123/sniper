@@ -69,3 +69,6 @@ These full accounts continue the linked root synthesis, not additional results o
 
 
 New author-level companion: [all-q clique × star](../problems/q-zero-forcing-bipartite-prism/im-results/clique-star-q-agent66.md) (`a577772e0209a60ee03b962907cc9b19f7d0674a`): For N≥2, k≥2, r=min(q,k−2,N−1), Z_q(K_N □ K_{1,k})=N+r(k+N−r−3). Projective determinantal adversary and Ferrers strategy; review/priority pending. [Diagnostic](../problems/q-zero-forcing-bipartite-prism/sims/clique_star_q_agent66.py) (`f7e41c4d9d472a8696e905d077a90643ef34ce73`). No additional original count.
+
+
+[Full clique-star inertia](../problems/q-zero-forcing-bipartite-prism/im-results/clique-star-inertia-agent66.md) (`6e6fa38acc6bda16675b10601483d1b44c1a7dcb`): Full inertia set: p+n≤(k+1)N and p+n≥kN−(k−2)min(p,n,N−1); M_{≤q}=N+(k−2)min(q,N−1). Strict gap to Z_q iff k≥3 and 1≤q≤N−2. Author-level, independent review and priority pending.

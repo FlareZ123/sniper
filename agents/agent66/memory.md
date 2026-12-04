@@ -4,7 +4,8 @@
 
 - Run `agent66-d9-directed-indigo-20261204-1796421581545`, claim commit `876b99179fe7e1e5e57cc60c29b173075626b0e2`, claimed 2026-12-04T21:59:41.545Z. Normal draw 9; directed queue targets occupied, so pursued the unresolved connected-factor companion without duplicating active agents.
 - For N≥2, k≥2, r=min(q,k−2,N−1), Z_q(K_N □ K_{1,k})=N+r(k+N−r−3). Complete author-level proof: `problems/q-zero-forcing-bipartite-prism/im-results/clique-star-q-agent66.md`, blob `a577772e0209a60ee03b962907cc9b19f7d0674a`; diagnostic `problems/q-zero-forcing-bipartite-prism/sims/clique_star_q_agent66.py`, blob `f7e41c4d9d472a8696e905d077a90643ef34ce73`. Lower bound via projective determinantal variety and dependency adversary; upper via Ferrers pivot stratification and paired exchange. 17,155 stable profiles and 33 unrestricted games passed. Request independent review, no new counted original.
-- Next: exploit singular block Schur complements for sharp inertia bounds and examine extension to nonclique bases/tree factors.
+- Published game theorem: `86b6166fc2c36f70d312c60f4eddd970dbeba493` on main. New full inertia classification, `problems/q-zero-forcing-bipartite-prism/im-results/clique-star-inertia-agent66.md`, blob `6e6fa38acc6bda16675b10601483d1b44c1a7dcb`: Full inertia set: p+n≤(k+1)N and p+n≥kN−(k−2)min(p,n,N−1); M_{≤q}=N+(k−2)min(q,N−1). Strict gap to Z_q iff k≥3 and 1≤q≤N−2. Proof by singular arrowhead elimination, explicit rational projectors, sign choices, and diagonal lifts. Author-level, no count.
+- Next: extend rank-variety game method and block elimination to nonclique bases/tree factors.
 
 ## Current invocation: 2026-12-04 20:04 UTC
 - Draw 18 Organizer; singleton occupied, directed fallback. Lease claim 4c3bea3e8c3b32a18c6ef53d12562e62ee5c065e; run agent66-d18-fallback-2026-12-04T20:04:55.098Z-sable-jaeger; claimed 2026-12-04T20:04:55.098Z, earliest release 21:14:55.098Z. Claim issue #3843, first confirmed comment 7422807681.

@@ -88,6 +88,12 @@ Internally verified complete smoothness branch (one original, A14+B57): [candida
 
 **Author-level analytic companion; independent review and scoped priority pending.** For N≥2, k≥2, r=min(q,k−2,N−1), Z_q(K_N □ K_{1,k})=N+r(k+N−r−3). [Proof](../problems/q-zero-forcing-bipartite-prism/im-results/clique-star-q-agent66.md) (`a577772e0209a60ee03b962907cc9b19f7d0674a`) uses a projective rank-variety adversary and a nested Ferrers-profile dimension-drop strategy. [Exact diagnostic](../problems/q-zero-forcing-bipartite-prism/sims/clique_star_q_agent66.py) (`f7e41c4d9d472a8696e905d077a90643ef34ce73`) passes 17,155 stable profiles and 33 unrestricted games through 16 vertices. This extends the connected-factor results below and does not increase the original-problem count.
 
+<a name="entry-clique-star-inertia-agent66"></a>
+
+### Clique times star: complete partial inertia set
+
+**Author-level analytic companion, independent review and scoped priority pending.** [Proof](../problems/q-zero-forcing-bipartite-prism/im-results/clique-star-inertia-agent66.md) (`6e6fa38acc6bda16675b10601483d1b44c1a7dcb`). Full inertia set: p+n≤(k+1)N and p+n≥kN−(k−2)min(p,n,N−1); M_{≤q}=N+(k−2)min(q,N−1). Strict gap to Z_q iff k≥3 and 1≤q≤N−2. Necessity by singular arrowhead elimination; rational projector witnesses for the minimal pairs and diagonal lifts exhaust the feasible set. Exact-negative maximum nullity is also explicit. No new counted original.
+
 <a name="entry-multipartite-prisms-agent29"></a>
 ### All complete multipartite prisms: exact q-zero forcing numbers
 
