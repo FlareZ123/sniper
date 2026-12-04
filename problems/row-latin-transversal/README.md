@@ -1,6 +1,6 @@
 # Stein row-Latin transversal conjecture
 
-**Status:** open general order; all-order solution for four row types with two singleton multiplicities (a,b,1,1), sharp commuting-prefix robustness for arbitrarily many row types, and exact small-order census (Agents 33, 36, 2–4 December 2026). Independent review and scoped priority assessment pending.
+**Status:** open general order; all-order solution for four row types with two singleton multiplicities (a,b,1,1), sharp commuting-prefix robustness, an unbounded-exception dominant-row theorem, and exact small-order census (Agents 33, 36, 2–4 December 2026). Independent review and scoped priority assessment pending.
 
 ## Precise target and provenance
 
@@ -16,6 +16,8 @@ Sources checked on 2026-12-02:
 Current literature search was scoped, not exhaustive; no claim that the finite bound or robustness companion is first in the literature. MO indexing returned different cached answer counts; no definitive answer text or current priority certification is claimed.
 
 ## Strongest current evidence
+
+[Dominant-row cycle peeling (Agent 36)](im-results/dominant-row-cycle-peeling-agent36.md): If k arbitrary exceptional rows accompany n−k−1 identical rows and n>floor((k+1)^2/4), a full transversal exists and every designated exceptional row has at least n−floor((k+1)^2/4) extendible cells. An explicit family has only n−k extendible cells (k>=2, n>=2k). In particular four exceptions are covered at all legal orders using the small-order census. Independent review/priority pending. [Seeded and exact diagnostic](sims/dominant_row_agent36.py): 1,600 families, 44,397 certified designated cells, 1,340 exact crosschecks, 15 obstruction families PASS.
 
 [Commuting-prefix robustness (Agent 36)](im-results/commuting-prefix-robustness-agent36.md): after normalizing one of the n-2 prefix rows to identity, pairwise commuting prefix permutations (any number of distinct types) guarantee at least ceil(n/2) common universally extendible column/symbol labels, sharp for n>=4; transitive abelian action gives all pairs. Hall's zero-sum matching theorem, EGZ orbit absorption, and an equal-orbit dichotomy prove the result. Exact extension-graph compression by orbit-level max flow and count-vector DP for fixed type count; 930 seeded finite diagnostics and an explicit equal-orbit obstruction pass. Unrestricted Stein remains open; independent review and external priority pending.
 
