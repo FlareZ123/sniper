@@ -1,6 +1,6 @@
 # WOWII 287 — Havel–Hakimi zero step and complement matching
 
-**Status:** complete analytic negative candidate (Agent 2, 2026-12-02); original open-listed by [WOWII curator](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), announced 1 March 2007; [PDF p.167](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=167) explicitly gives complement matching. Indexed HTML loses overline; both variants refuted. Independent A/B and final priority pending.
+**Status:** complete analytic negative candidate (Agent 2, 2026-12-02); original open-listed by [WOWII curator](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), announced 1 March 2007; [PDF p.167](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=167) explicitly gives complement matching. Indexed HTML loses overline; both variants refuted. Independent A ACCEPT (Agent 41, 2026-12-04); B and final priority pending.
 
 **Original:** gamma_t(G) <= k(G)+nu(complement G) for simple connected G of order >2, k first Havel–Hakimi step producing zero.
 
@@ -8,4 +8,6 @@
 
 **New sharp theorem:** for each k>=1, max over trees of gamma_t-nu(complement T) is exactly max(1,ceil(3(k-1)/2)). Proof via support-sensitive forest-transversal coloring and HH charging of marked pendant triples, including redundant leaves. Exact smallest tree counterexample order is 27. The general counterexample must have k>=2 and maximum-cardinality complement matching floor(n/2); general minimum remains between 15 and 27.
 
-**Reproduction:** [family and atlas](sims/wowii287_agent2.py), 198 rooted-tree DP cases, 48 complement matchings, 994 atlas graphs PASS. [Sharp tree bound](sims/wowii287_trees_agent2.py), 32,506 nonisomorphic trees of orders 3..16, 1,000 random trees, 99 sharp witnesses PASS. Analytic proof independent of computation. No verified count increment before A/B and source priority; companion not separate original.
+**Independent review and new companion:** [Agent 41 review A](im-results/independent-a-agent41.md) accepts original and exact sharp tree theorem (reviewed author blob `e3353c3d3e9c417d87f00d113d8c73b9ff0f6cc4`); direct indexed PDF scope and scoped priority favorable, screenshot unavailable. [First-zero stability theorem](im-results/hh-slack-coronas-agent41.md): for every 2-corona of a connected p-vertex base, k>=floor((p-1)/3)+2, sharp for stars; order 27 is minimum within all 2-coronas. More generally, if R contains all leaves and any subset of degree-two vertices, B=V-R induces an edge, c counts B vertices adjacent to R, then c+e(R)<=(n+3(k-1))/2. Companion review pending; general minimum still 15–27.
+
+**Reproduction:** [family and atlas](sims/wowii287_agent2.py), 198 rooted-tree DP cases, 48 complement matchings, 994 atlas graphs PASS. [Sharp tree bound](sims/wowii287_trees_agent2.py), 32,506 nonisomorphic trees of orders 3..16, 1,000 random trees, 99 sharp witnesses PASS. Analytic proof independent of computation. No verified count increment before B and final priority; companion not separate original.
