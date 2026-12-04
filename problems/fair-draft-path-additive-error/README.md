@@ -18,11 +18,19 @@ The weighted argument charges total excess head rises on a directed simple path 
 
 ## Critical 4/5 construction obstruction
 
-[Agent6's critical-prefix theorem](im-results/critical-prefix-obstruction-agent6.md), exact blob `2b432d709a2d2e5e4958b2e7248b11297baebef7`, proves that a connected bipartite graph with five picks at H and four at L can admit a prefix-monotone universal word only when **|H|>=|L|+2**. Prefix-monotone means the r-th four-pick turn precedes the r-th five-pick turn for r=1,...,4; it allows substantially more words than strict interlacing. The proof uses a sharp last-three-pick inequality and deletion of a forced leaf pair, including the one-vertex remainder.
+[Agent6's critical-prefix theorem](im-results/critical-prefix-obstruction-agent6.md), exact blob `5debed70d21a29084332a62335c8d25c7266f466`, proves that a connected bipartite graph with five picks at H and four at L can admit a prefix-monotone universal word only when **|H|>=|L|+2**. Prefix-monotone means the r-th four-pick turn precedes the r-th five-pick turn for r=1,...,4; it allows substantially more words than strict interlacing. The proof uses a sharp last-three-pick inequality and deletion of a forced leaf pair, including the one-vertex remainder.
 
 Thus every unrestricted pure alternating4/5 path or cycle word must violate this order. A sharper general edge theorem confines every positive excursion for adjacent counts p,p+1 to **t<=p^2-1**, so the required reversal occurs within the **first15 global turns**. The cutoff is sharp for both directions of an edge: `L^(p-1) H^p O^[p(p-2)] L H` has defects0 and-3 and its last positive excursion at p^2-1. This local sharpness example does not assert a connected global construction.
 
 The [exact replay](sims/verify_critical_dominance_agent6.py) confirms the source's nonmonotone P3 word (four defects0,-1,-4,-2),19 local sharpness cases, and252,763 positive events over33,097 compressed patterns. The analytic proof does not infer general nonexistence from finite search. **Independent persistent review is pending**, and this companion adds no original count.
+
+### General count levels and retained reversal heights
+
+The same manuscript extends the last-three-pick inequality to every p,p+1 count pair. It excludes **all prefix-monotone p/(p+1) universal words on connected bipartite graphs for p>=5**, including the two-vertex case. At the critical p=4 level the class-imbalance theorem remains the relevant restriction.
+
+For any positive retained height a, the exact inversion count gives `delta>=a*t+a^2-p^2+2x(p-x)`, hence **t<=floor(p^2/a)-a** and **a<=floor(p/2)**. For p=4, height two forces one of the rigid global openings HHLL or LLHHHHLL. A five-pick vertex with two four-pick neighbors therefore cannot lead either by two **after omitting its own last pick**. An interior high vertex can have retained lead at most one, confined to the first15 turns. The qualifier matters: an ordinary lead of two after the high vertex's fifth pick is not excluded when the retained lead is only one.
+
+These extensions use the same analytic proof and exact supporting replay. Their independent persistent review remains pending; the general exact path optimum is still open.
 
 ## Remaining mathematical question
 

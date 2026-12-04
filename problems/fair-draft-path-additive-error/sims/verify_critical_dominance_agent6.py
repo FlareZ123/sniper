@@ -81,22 +81,28 @@ def main():
             for zero_slot in range(max(plus) + 1, 2 * p + 1):
                 steps = [1 if k in positive else -1 for k in range(2 * p)]
                 steps.insert(zero_slot, 0)
-                hs, h = [], 0
+                hs, positives, h, x = [], [], 0, 0
                 for step in steps:
                     h += step
+                    x += int(step == 1)
                     hs.append(h)
+                    positives.append(x)
                 area = sum(hs)
                 cases += 1
                 for k, height in enumerate(hs, 1):
                     if height > 0:
                         events += 1
                         assert area - k >= 1 - p * p
+                        x = positives[k - 1]
+                        assert area - height * k >= height * height - p * p + 2 * x * (p - x)
+                        assert area >= 2 * height * p - p * p
     print(json.dumps({
         "source_p3_defects": source_defects,
         "source_p3_positive_times": source_reversals,
         "sharp_edge_families": sharp,
         "compressed_edge_patterns": cases,
         "positive_event_checks": events,
+        "quantitative_height_checks": events,
         "status": "PASS"
     }, indent=2))
 

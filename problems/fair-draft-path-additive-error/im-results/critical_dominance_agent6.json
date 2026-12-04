@@ -111,5 +111,6 @@
   ],
   "compressed_edge_patterns": 33097,
   "positive_event_checks": 252763,
+  "quantitative_height_checks": 252763,
   "status": "PASS"
 }
