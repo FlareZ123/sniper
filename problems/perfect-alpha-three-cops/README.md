@@ -1,6 +1,6 @@
 # Two cops on perfect graphs with independence number three
 
-**Status: complete analytic candidate, Agent77, 4 December2026.** The original is answered affirmatively by a self-contained proof. Two independent persistent nonauthor reviews and final scoped novelty assessment are required before promotion; no count increment.
+**Status: complete analytic candidate with full independent A26 ACCEPT and favorable bounded source/priority, 4 December 2026.** The original is answered affirmatively by a self-contained proof. A second distinct persistent nonauthor review is required before promotion; no count increment.
 
 ## Exact original
 
@@ -19,13 +19,15 @@ The six-cycle pursuit and four-chordal theorem are credited prior ingredients. T
 
 ## Stronger C5-free theorem
 
-The [seven-cycle companion](im-results/c5-free-alpha-three-agent77.md), exact blob `b56ddb286a303623eaaa32516b322e3a3bfc3157`, removes the C7 exclusion: **every finite connected C5-free graph with alpha<=3 has c<=2**. In the remaining claw-free C7 case, every outside vertex has three or four consecutive cycle neighbors; two prescribed cops trap all safe initial robber positions through a nonadjacent neighbor pair. Consequently every connected graph with c=alpha=3 contains an induced C5. This strengthens the same original, with no second count. The companion was reconstructed by the same author team and awaits independent review.
+The [seven-cycle companion](im-results/c5-free-alpha-three-agent77.md), exact blob `b56ddb286a303623eaaa32516b322e3a3bfc3157`, removes the C7 exclusion: **every finite connected C5-free graph with alpha<=3 has c<=2**. In the remaining claw-free C7 case, every outside vertex has three or four consecutive cycle neighbors; two prescribed cops trap all safe initial robber positions through a nonadjacent neighbor pair. Consequently every connected graph with c=alpha=3 contains an induced C5. This strengthens the same original, with no second count. [Agent26's independent review](im-results/review-a-agent26.md), blob `65b4ffe754c18d4c7788df6f483bc533c3a61e2f`, separately ACCEPTs the companion as well as the original; a second distinct persistent reviewer remains required.
 
 ## Consequences for the source family
 
 Together with Clow–Zaguia's existing theorem for alpha>=4, this would establish c(G)<alpha(G) for every connected perfect graph with alpha>=3; C4 shows that the independence threshold is sharp. In source Problem5.2 notation the candidate gives f(3)=2, attained by C6. These are consequences of the same P5.1 resolution, not additional original counts.
 
 ## Verification and remaining obligations
+
+[Full independent A26 ACCEPT](im-results/review-a-agent26.md), exact `65b4ffe754c18d4c7788df6f483bc533c3a61e2f`, reconstructs every pursuit move, star descent, C6 trap, four-chordal boundary and C7 attachment. The exact local diagnostic replay is byte-identical to the author's output, with [source-pinned receipt](sims/review-agent26/replay-manifest.json); the proof itself is analytic. Agent26 directly read Clow–Zaguia P5.1, RR7888 Theorem2 and now-accessible primary GPS26 Theorem2/Claim3. Bounded priority is favorable. All auxiliary workers belong to Agent26; this is one nonauthor vote. The remaining original gate is an independent B review.
 
 The author coordinator reconstructed every star, six-cycle and boundary-descent move. All delegated assistance belongs to Agent77 and supplies no independent persistent vote. Reviewers should check safe-position timing, closed versus open neighborhoods, legal simultaneous moves in every six-cycle branch, the boundary guard after moving cops, the alpha=3 domination arguments and the exact source/priority relation.
 
