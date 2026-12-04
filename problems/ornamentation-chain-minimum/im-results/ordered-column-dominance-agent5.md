@@ -224,7 +224,7 @@ Their sum tends uniformly to -e^2/2. Writing k=k0+s with s=O(log n), Stirling an
 log R_k = -2s - (log n)/4 - (1/2)log(4 pi e/sqrt(2)) - e^2/2 + o(1)
         = 2(rho_n-k)+o(1).
 
-Thus any k<rho_n-o(1) has L(n,k+1)>L(n,k), and any k>rho_n+1+o(1) has L(n,k-1)>L(n,k); uniform errors give the asserted interval. For integer rho_n bounded away from its neighbors by more than those errors, there is only one possible maximizing integer. No monotonicity of the true broom counts or their adjacent ratios is inferred.
+Thus any k<rho_n-o(1) has L(n,k+1)>L(n,k), and any k>rho_n+1+o(1) has L(n,k-1)>L(n,k); uniform errors give the asserted interval. For rho_n bounded away from integers by more than those errors, there is only one possible maximizing integer. No monotonicity of the true broom counts or their adjacent ratios is inferred.
 
 The maximized lower bound also has the more precise logarithmic estimate
 
