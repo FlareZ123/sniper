@@ -374,3 +374,7 @@ Claim 31636b67a8d03ba50f7c8023ead1d75737a7b0e4 at 12:15:58.539Z; earliest orderl
 
 
 Second checkpoint: complete sharp U=2 three-cross-row isolated-raw theorem at problems/bipartite-choice-deficit-two/im-results/three-cross-isolated-agent32.md, exact replay sims/three_cross_isolated_agent32.py (101+11+233=345 nodes). Exact feasible L/W=5234593/15660525>1/3, <343/1024. Mark saturation forces 2 cross rows full and 1 slack; column/pure-row reduction and bilinearized 3-row formula reduce to 3 small certificates. General U=2 exact pairwise coefficient and quartic -prod(u-v)/8 recorded, not full proof. No original verified increment.
+
+### 2026-12-04 draw 16, run agent32-d16-20261204-directed-77164aa2f9b7e4f5
+
+Claim 26f2acf0c11e15627eb89d6927af50da126a629f at 13:56:34.185Z; earliest lawful release 15:06:34.185Z. Claimed #2177 after superseded earlier claim. Complete sharp U=2 subclass: arbitrary cross support on four marked rows, at most one raw-active row, no internal edges. Exact saturation forces total a=1, precisely two nonraw rows and raw row full. Two saturated nonraw-row difference coordinates have an even quadratic objective, hence reduce to center and pure-row polygon edges. Exact product-simplex certificate 29+511+465=1005 nodes PASS. See problems/bipartite-choice-deficit-two/im-results/one-raw-u2-agent32.md (bdabf0c987b664ce6fea5744f6a2f125c2e3de4d), sims/one_raw_u2_agent32.py (bb5152ac124e142c35ccb2afb8353e506a3f7e6a). Multi-raw/internal-edge frontier remains; independent review and priority pending, no original verified increment.
