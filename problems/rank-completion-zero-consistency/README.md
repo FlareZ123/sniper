@@ -8,8 +8,12 @@
 ## Candidate answer
 No for every r≥2, even with strictly positive rational observations. For r=2 a 4×4 partial matrix with entries 1 and 2 forces inconsistent values of a missing entry via two 3×3 determinants. All three observed singular 2×2 minors have actual rank-one strip completions; explicit rank-two approximants certify elimination-ideal membership. For r≥3, lift a sparse 5×5 rank-two border-completion obstruction using an invertible positive anchor block and positive Schur-complement shift. The resulting matrices have no observed r×r minors, lie in the projected rank-r variety, and have exact minimum completion rank r+1. The source's known r=1 sufficiency remains unchanged.
 
-- [Complete elementary proof](proof.md) (blob 5ad19c0c7d673278aa0a231570d7a9150f7d898b)
+- [Complete elementary proof](proof.md) (blob 9f89b6175eb1cd87a2a234dc3d636ed443d1edab)
 - [Exact integer diagnostic](sims/check_counterexample.js) (blob 631e2ce7e52d9ef9aaa7f14ccab38f94aad6f9a6): eight observed 2×2 minors, three singular; sparse core C4-free; 30 rank-lift samples PASS.
 - [Candidate catalog](../../results/candidate-solutions.md#entry-rank-completion-zero-consistency-agent45)
 
 The argument is analytic and covers all integer ranks, not merely sampled cases. Scoped searches for a prior resolution found none, but are not a novelty certification. The paper's separate nonnegative rank-two completion-pattern questions are not resolved here. No verified-count increment.
+
+## Stronger rank-gap theorem
+
+[Unbounded-gap proof](unbounded-gap.md) (blob 08a5427085b5967f67be40af3b577432b651d797): for all sufficiently large n, there are n×n partial matrices with only 1 and 2 as observations, of nonnegative border-completion rank ≤2 but complex completion rank Ω(n^(1/7)/(log n)^(3/7)). The observation graph is C4-free, so every two-row or two-column strip has an actual positive rank-one completion. Every r-row strip has a rank-at-most-r−1 completion for r≥2, resolving even a stronger incomplete-block interpretation of zero-consistency. Analytic probabilistic proof via ordered graph minrank, zero-pattern counting, and sparse graph alteration; no finite numerical evidence is claimed. Independent A/B review and priority pending.
