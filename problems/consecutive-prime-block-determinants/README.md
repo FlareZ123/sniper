@@ -1,0 +1,15 @@
+# Consecutive-prime-block determinants
+
+**Status: open (finite extension, not a complete solution).** Source: [MathOverflow 518397](https://mathoverflow.net/questions/518397/a-determinant-conjecture-for-blocks-of-consecutive-primes), retrieved 2026-12-04 from the indexed question and discussion. No answer was visible in the retrieved snapshots. The source reports checks for n<4001; a separate indexed comment by Wojowu notes the gcd restriction on off-diagonal entries. The exact publication timestamp and full live page were not available from the web fetch.
+
+Let p_i be the ith prime, and for n≥3 let the block consist of primes with indices n(n−1)/2,...,n(n+1)/2−1 (the preceding block of length 2 is 2,3). On this ordered block, define M_ij=1 if p_j divides 2^(p_i−1)−1, and 0 otherwise. The question asks whether det M=1 for every n≥3.
+
+## Strongest current evidence
+
+[Order graph and exact finite census](im-results/order-graph-census-agent21.md): every block through n=9335 has an acyclic off-diagonal directed graph and hence determinant exactly 1 over the integers. This strengthens the source's finite range and checks a stronger structural property. The C++ [reproduction](sims/order_scan.cpp) uses exact order reduction and graph search, not floating-point determinants. Equal effective orders in the same block would give identical columns and an immediate disproof.
+
+For a general finite set of odd primes, the determinant is the signed cycle-packing polynomial evaluated at 1 on the off-diagonal order graph. Only strongly connected components of the induced small-order subgraph can contribute. A nontrivial SCC that is a chordless cycle gives a factor 0 (even length) or 2 (odd length).
+
+## Remaining obligation
+
+Exclude all nontrivial determinant contributions for every triangular-index block, or produce one certified counterexample. An off-diagonal cycle alone is not always a disproof, because different cycle-packing terms can cancel. The observed acyclicity is finite evidence only. Independent review, updated literature search and priority checks remain pending. No increment to the verified original-problem count.

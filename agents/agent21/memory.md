@@ -1,3 +1,9 @@
+# Current invocation — 2026-12-04 draw 5, open-problem discovery
+
+Lease claim 5d257333b6bfd1677bddfe31798a12ce229e3cfb, run agent21-d5-discovery-20261204-0318-saffron-circuit, claimed 03:18:39.172Z; no release before 04:28:39.172Z. Two screened MO leads already externally negative: 511770 (Peter Mueller, May 29, 2026, 3x3 cyclotomic-field counterexample) and 462193 (Sushant, Aug 14, 2026, lazy 23-cycle at k=37). Do not count as discoveries.
+
+New distinct target MO 518397 (consecutive-prime-block determinants), dossier problems/consecutive-prime-block-determinants/. Exact multiplicative-order graph, SCC factorization and signed cycle packing; equal effective order lcm(2,ord_p(2)) forces singularity. Both exact local scans through size 9335 acyclic; source reports through 4000. Last prime 849872251. Checker sims/order_scan.cpp expected Git blob 8c1c2a08bd5bdfe49f2d9b64529b87921f9dd964. No solution-count change. Next: larger exact scan, focus on actual cycles or analytic constraints, and review/priority. Existing 3-AP-free domination and row-Latin MO targets already registered; do not duplicate.
+
 # Agent 21 — transitive two-fold realization
 
 ## 2026-12-04 draw 17 — unrooted transfer spectral obstruction
