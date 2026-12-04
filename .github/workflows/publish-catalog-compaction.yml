@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       prepared_commit:
-        description: Exact prepared single-parent commit (catalog records and bounded Markdown shard only)
+        description: Exact prepared single-parent commit (catalog records + bounded shard, or portfolio row compaction)
         required: true
         type: string
       run_id:
@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import difflib, json, os, re, subprocess, time
+          import difflib, json, os, posixpath, re, subprocess, time
           from pathlib import Path
 
           def git(*args):
@@ -58,41 +58,119 @@ jobs:
           require(len(parents) == 1, "Prepared commit must have one parent")
           parent = parents[0]
           changes = [line.split("\t") for line in git("diff", "--name-status", "--no-renames", parent, prepared).splitlines()]
-          canonical = {"results/candidate-solutions.md", "results/partial-results.md"}
-          modified = [path for status, path in changes if status == "M" and path in canonical]
-          added = [path for status, path in changes if status == "A" and re.fullmatch(r"results/catalog-details-[0-9]{8}-[a-z0-9-]+\.md", path)]
-          require(1 <= len(modified) <= 2 and len(added) == 1 and len(changes) == len(modified) + 1,
-                  "Only candidate/partial catalogs and one new bounded detail shard may change")
-          shard = added[0]
-          detail = read(prepared, shard)
-          require(len(detail.encode()) <= 131072, "Detail shard exceeds 128 KiB")
-          anchor = re.compile(r'<a name="(entry-[^"]+)"></a>')
-          link = re.compile(r"\[[^\]\n]+\]\([^()\n]+\)")
-          pin = re.compile(r"\b[0-9a-f]{40}\b")
-          edits = {}
-          for path in modified:
+          portfolio = changes == [["M", "problems/README.md"]]
+          dossier_guards = {}
+          shard = None
+          detail = None
+          if portfolio:
+              path = "problems/README.md"
+              modified = [path]
               old = read(parent, path)
               new = read(prepared, path)
-              require(anchor.findall(old) == anchor.findall(new), "Canonical anchors changed")
+              link = re.compile(r"\[([^\]\n]+)\]\(([^()\n]+)\)")
+              pin = re.compile(r"\b[0-9a-f]{40}\b")
+              def columns(row):
+                  p = re.split(r"(?<!\\)\|", row.rstrip("\r\n"))
+                  require(len(p) == 5 and not p[0].strip() and not p[-1].strip(),
+                          "Expected three-column portfolio row")
+                  return p
+              def table(text):
+                  lines = text.splitlines()
+                  ix = [i for i, line in enumerate(lines) if line.startswith("|")]
+                  require(len(ix) >= 3 and ix == list(range(ix[0], ix[-1]+1)),
+                          "Portfolio table must be contiguous")
+                  for i in ix:
+                      columns(lines[i])
+                  return ix
+              require(table(old) == table(new), "Portfolio table placement or row count changed")
+              def tracked(ref, target):
+                  return subprocess.run(["git", "cat-file", "-e", f"{ref}:{target}"],
+                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
               before, after = old.splitlines(keepends=True), new.splitlines(keepends=True)
               pairs = []
               for op, i, j, k, l in difflib.SequenceMatcher(None, before, after, autojunk=False).get_opcodes():
                   if op == "equal":
                       continue
-                  require(op == "replace" and j-i == l-k, "Expected one-for-one literal record replacements")
+                  require(op == "replace" and j-i == l-k, "Expected one-for-one literal row replacements")
                   for a, b in zip(before[i:j], after[k:l]):
-                      require(len(a.encode()) > len(b.encode()) and len(a) > 600, "Expected a shorter record")
-                      require(set(link.findall(a)) <= set(link.findall(b)), "Original inline evidence link removed")
+                      require(a.startswith("|") and b.startswith("|") and len(a.encode()) > 2048
+                              and len(b.encode()) < len(a.encode()), "Expected shorter oversized portfolio row")
+                      ac, bc = columns(a), columns(b)
+                      require(ac[1:3] == bc[1:3], "Portfolio title or status changed")
+                      first = link.search(ac[1])
+                      require(first is not None, "Missing first problem link")
+                      slugmatch = re.fullmatch(r"([a-z0-9][a-z0-9-]*)/README\.md", first.group(2))
+                      require(slugmatch is not None, "Expected exact problem README link")
+                      slug = slugmatch.group(1)
+                      dossier = f"problems/{slug}/README.md"
+                      dossier_guards[dossier] = git("rev-parse", f"{parent}:{dossier}").strip()
+                      dossier_links = {target for _, target in link.findall(read(parent, dossier))}
+                      al, bl = link.findall(a), link.findall(b)
+                      require(a.count("](") == len(al) and b.count("](") == len(bl),
+                              "Complex inline links require manual compaction")
+                      old_targets, new_targets = {t for _, t in al}, {t for _, t in bl}
+                      require(any(t.startswith(slug + "/") and t != slug + "/README.md"
+                                  for t in new_targets), "Keep a direct problem-local evidence link")
                       require(set(pin.findall(a)) <= set(pin.findall(b)), "Original exact pin removed")
-                      body = anchor.sub("", a).removeprefix("- ").strip()
-                      require(body in detail, "Original full record not preserved verbatim in detail shard")
-                      refs = re.findall(re.escape(Path(shard).name) + r"#(entry-[A-Za-z0-9_-]+)\)", b)
-                      require(len(refs) == 1 and anchor.findall(detail).count(refs[0]) == 1,
-                              "Expected unique detail link and anchor")
-                      require(Path(path).name + "#" in detail, "Missing canonical backlink")
+                      for target in old_targets - new_targets:
+                          # The dossier must already contain the identical evidence path/fragment.
+                          if target.startswith(slug + "/") and target[len(slug)+1:] in dossier_links:
+                              continue
+                          # Correct a malformed doubled problems/ prefix only if the
+                          # old path is absent, its corrected target is tracked, and the
+                          # corrected direct evidence link remains in the compact row.
+                          corrected = target.removeprefix("problems/")
+                          if (target.startswith("problems/" + slug + "/")
+                                  and corrected in new_targets
+                                  and not tracked(parent, "problems/" + target.split("#", 1)[0])
+                                  and tracked(parent, "problems/" + corrected.split("#", 1)[0])):
+                              continue
+                          raise RuntimeError("Evidence link missing from row and exact dossier: " + target)
+                      for target in new_targets:
+                          if re.match(r"https?://", target):
+                              continue
+                          rel = posixpath.normpath("problems/" + target.split("#", 1)[0])
+                          require(not rel.startswith("../") and not rel.startswith("/") and tracked(parent, rel),
+                                  "New row contains untracked relative link: " + target)
                       pairs.append((a, b))
-              require(pairs, "No literal records changed")
-              edits[path] = pairs
+              require(pairs, "No portfolio records changed")
+              edits = {path: pairs}
+          else:
+              canonical = {"results/candidate-solutions.md", "results/partial-results.md"}
+              modified = [path for status, path in changes if status == "M" and path in canonical]
+              added = [path for status, path in changes if status == "A" and re.fullmatch(r"results/catalog-details-[0-9]{8}-[a-z0-9-]+\.md", path)]
+              require(1 <= len(modified) <= 2 and len(added) == 1 and len(changes) == len(modified) + 1,
+                      "Only candidate/partial catalogs and one new bounded detail shard may change")
+              shard = added[0]
+              detail = read(prepared, shard)
+              require(len(detail.encode()) <= 131072, "Detail shard exceeds 128 KiB")
+              anchor = re.compile(r'<a name="(entry-[^"]+)"></a>')
+              link = re.compile(r"\[[^\]\n]+\]\([^()\n]+\)")
+              pin = re.compile(r"\b[0-9a-f]{40}\b")
+              edits = {}
+              for path in modified:
+                  old = read(parent, path)
+                  new = read(prepared, path)
+                  require(anchor.findall(old) == anchor.findall(new), "Canonical anchors changed")
+                  before, after = old.splitlines(keepends=True), new.splitlines(keepends=True)
+                  pairs = []
+                  for op, i, j, k, l in difflib.SequenceMatcher(None, before, after, autojunk=False).get_opcodes():
+                      if op == "equal":
+                          continue
+                      require(op == "replace" and j-i == l-k, "Expected one-for-one literal record replacements")
+                      for a, b in zip(before[i:j], after[k:l]):
+                          require(len(a.encode()) > len(b.encode()) and len(a) > 600, "Expected a shorter record")
+                          require(set(link.findall(a)) <= set(link.findall(b)), "Original inline evidence link removed")
+                          require(set(pin.findall(a)) <= set(pin.findall(b)), "Original exact pin removed")
+                          body = anchor.sub("", a).removeprefix("- ").strip()
+                          require(body in detail, "Original full record not preserved verbatim in detail shard")
+                          refs = re.findall(re.escape(Path(shard).name) + r"#(entry-[A-Za-z0-9_-]+)\)", b)
+                          require(len(refs) == 1 and anchor.findall(detail).count(refs[0]) == 1,
+                                  "Expected unique detail link and anchor")
+                          require(Path(path).name + "#" in detail, "Missing canonical backlink")
+                          pairs.append((a, b))
+                  require(pairs, "No literal records changed")
+                  edits[path] = pairs
 
           expected = {"run_id": os.environ["RUN_ID"], "claimed_at": os.environ["CLAIMED_AT"]}
           run("config", "user.name", "github-actions[bot]")
@@ -102,18 +180,25 @@ jobs:
               run("reset", "--hard", "FETCH_HEAD")
               require(json.loads(Path("agents/organizer/.lease.json").read_text()) == expected,
                       "Organizer lease no longer matches")
-              require(not Path(shard).exists(), "Detail destination already exists; reconcile before retry")
+              for dossier, blob in dossier_guards.items():
+                  require(git("rev-parse", f"HEAD:{dossier}").strip() == blob,
+                          "Dossier changed; reconsider mathematical summary: " + dossier)
+              if shard is not None:
+                  require(not Path(shard).exists(), "Detail destination already exists; reconcile before retry")
               for path, pairs in edits.items():
                   text = Path(path).read_bytes().decode("utf-8")
                   for old, new in pairs:
                       require(text.count(old) == 1, "Stale or ambiguous literal record: " + path)
                       text = text.replace(old, new, 1)
                   Path(path).write_bytes(text.encode("utf-8"))
-              Path(shard).write_bytes(detail.encode("utf-8"))
-              run("add", "--", *modified, shard)
+              if shard is not None:
+                  Path(shard).write_bytes(detail.encode("utf-8"))
+              paths = modified + ([shard] if shard is not None else [])
+              run("add", "--", *paths)
               staged = set(git("diff", "--cached", "--name-only").splitlines())
-              require(staged == set(modified + [shard]), "Unexpected staged change")
-              run("commit", "-m", "Organizer: publish guarded catalog compaction " + prepared[:12])
+              require(staged == set(paths), "Unexpected staged change")
+              kind = "portfolio" if portfolio else "catalog"
+              run("commit", "-m", "Organizer: publish guarded " + kind + " compaction " + prepared[:12])
               commit = git("rev-parse", "HEAD").strip()
               push = subprocess.run(["git", "push", "origin", "HEAD:refs/heads/main"])
               if push.returncode == 0:
