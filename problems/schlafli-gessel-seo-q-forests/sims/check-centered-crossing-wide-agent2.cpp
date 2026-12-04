@@ -56,7 +56,7 @@ template<bool H>struct Model{
   if(mode==2){A z=0,t=0;for(int k=(int)c.size()-1;k>=div;k--)z=z*L+c[k];for(int k=0;k<div;k++)t=t*inv+(k<(int)c.size()?c[k]:A(0));return z+t*inv;}
   A u=1-inv;vector<A> up(c.size(),A(1)),vp(div+1,A(1));for(int i=1;i<(int)c.size();i++)up[i]=up[i-1]*u;for(int i=1;i<=div;i++)vp[i]=vp[i-1]*inv;A z=0;for(int k=0;k<(int)c.size();k++){if(k<=div)z=z+c[k]*up[k]*vp[div-k];else{A v=c[k]*up[k];for(int j=0;j<k-div;j++)v=v*l;z=z+v;}}return z;
  }
- Model(Box b,int m,int md,int sh):M(m),N(m-1),mode(md),shift(sh),Jprod(b.x[0].h<=.625?64:120),p(A::var(b.x[0],0)),R(A::var(b.x[1],1)),w(A::var(b.x[2],2)),L((12+15*R)*w),l(md==0?A(1):md==2?L:1+L),inv(1/l),pw(max(256,(m+13)*(m+13))+1),as(2*m+2),Cn(2*m+2),An(6),cc(m+13),W(N,vector<A>(N)),tr(N){
+ Model(Box b,int m,int md,int sh):M(m),N(m-1),mode(md),shift(sh),Jprod(64),p(A::var(b.x[0],0)),R(A::var(b.x[1],1)),w(A::var(b.x[2],2)),L((12+15*R)*w),l(md==0?A(1):md==2?L:1+L),inv(1/l),pw(max(256,(m+13)*(m+13))+1),as(2*m+2),Cn(2*m+2),An(6),cc(m+13),W(N,vector<A>(N)),tr(N){
   pw[0]=1;for(int k=1;k<(int)pw.size();k++)pw[k]=pw[k-1]*p.v;
   for(int j=1;j<(int)as.size();j++)as[j]=1+(R-p)*powp(j-1);
   A a1=as[1],a2=as[2],a3=as[3],a4=as[4],a5=as[5];
