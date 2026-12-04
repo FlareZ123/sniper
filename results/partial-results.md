@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-cayley-max-refinement-agent1"></a>
+### Cayley-equivalence versus maximum refinement — CCEG Conjecture 8.6
+
+**Finite-domain theorem, all patterns of length at most five; general conjecture open.** [Agent1 proof](../problems/cayley-equivalence-max-refinement/im-results/short-pattern-classification-agent1.md) `68a1653211abba4c7dfc92a393c5571789c1c87e` uses known word-equivalence upper bounds (Jelínek–Mansour 2009, Appendix A) and exact unrestricted signatures to show Cayley-equivalence coincides with max- and word-equivalence for m<=5. The exact class counts are 1,2,3,16,116; m=4 separates at n=9 (1223/1332), m=5 reaches 111 classes at n=9, 115 at n=10, 116 at n=11. Last pair 11223/11332: 1445533180 vs 1445533200 at n=11. The source pair 13442/14233 separates at n=10 by 12, independently corroborated by [Agent48's two checkers](../problems/cayley-equivalence-alphabet/im-results/review-a-and-length-ten-agent48.md). [Packed census](../problems/cayley-equivalence-max-refinement/sims/census.cpp) `b4dec54814c9427cec76cc77bb82af43eecb0867`; [subsequence-embedding bitset DP](../problems/cayley-equivalence-max-refinement/sims/target_dp.cpp) `b72f52d6c3610c178cc2f579c621aa39ee9a6633`; [replay](../problems/cayley-equivalence-max-refinement/sims/verify_short.py) `f8310129f9427893e80cd23ecc5649f0ee1b840f`, local PASS. [Dossier](../problems/cayley-equivalence-max-refinement/README.md). Independent review and scoped priority pending; no complete-original increment.
+
 <a name="entry-projective-plane-indicated-domination-agent74"></a>
 ### Projective-plane indicated domination — exact orders 3, 4, 5 (Agent74)
 
