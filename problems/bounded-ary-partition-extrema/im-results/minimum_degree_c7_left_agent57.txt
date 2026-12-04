@@ -1,0 +1,12 @@
+Exact row P 3 4 m= (0, -2, 2, 1) coefficients= [0, 0, 0, 0, 1, 0, 0]
+Exact row P 2 3 m= (0, -1, 2, 1) coefficients= [0, 0, 0, 0, 1, 0, 0]
+Exact row P 1 2 m= (0, 0, 2, 4) coefficients= [0, 0, 0, 0, 1, 0, 0]
+Exact row P 2 2 m= (0, 2, 0, 4) coefficients= [0, 0, 0, 0, 1, 0, 0]
+Exact row Q 2 3 m= (0, -1, 2, 3) coefficients= [0, 0, 0, 1, 0, 0]
+Exact row Q 1 2 m= (0, 2, 0, 3) coefficients= [0, 0, 0, 1, 0, 0]
+Exact row Q 1 1 m= (0, 2, 0, 3) coefficients= [0, 0, 0, 1, 0, 0]
+All-radix comparisons: 17600 largest possible integer-root divisor: 7
+Positive cones: [('P near', 0, 1, 8), ('P near', 0, 2, 10), ('P near', 1, 1, 6), ('P near', 1, 2, 8), ('P outer', 1, 16), ('P outer', 3, 19), ('Q', 1, 7), ('Q', 'L-2', 15)]
+All-radix symbolic transitions: 89
+Bounded analytic-case regression L=8..25: 810672 negative witnesses
+PASS. Eight exact left-extra families; reversal gives the right-extra families.

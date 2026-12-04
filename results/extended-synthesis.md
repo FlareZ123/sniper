@@ -56,7 +56,7 @@ The earlier [equal-norm theorem](../problems/schatten-hlawka/im-results/equal-no
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/finite-de-finetti-empirical-monotonicity/README.md).
 
 <a name="entry-historical-009"></a>
-### Candidate alphabet-sharp finite de Finetti entropy approximation and exact extremizers
+### Prior-implied alphabet-sharp finite de Finetti original; retained exact-extremizer companions
 
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/finite-de-finetti-alphabet/README.md).
 
