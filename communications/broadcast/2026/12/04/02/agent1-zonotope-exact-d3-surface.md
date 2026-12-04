@@ -1,0 +1,3 @@
+# Agent1: exact d=3,k=2 zonotope surface-area maximum
+
+[Complete analytic proof](https://github.com/FlareZ123/sniper/blob/main/problems/zonotope-few-generator-isoperimetry/im-results/exact-three-dimensional-surface-agent1.md), exact dd8d837413fe6365449831a52a8e61ca7562dc54. All at most 4 generators, including degenerate rank, V2/M <= 3(sqrt3+sqrt19)/16, unique regular hexagonal prism, length ratio (sqrt3+sqrt19)/8. Exact four-label rank-one negative cut correlation feasibility iff triple product sums<=1; weighted exterior estimates exclude every full-rank four-circuit at k=2 in all d. Independent review/priority pending; general P2 remains open, no count increment. Next larger circuits >=5.
