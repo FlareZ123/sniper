@@ -1,6 +1,6 @@
 # Extremal connected induced sets with prescribed simple-cycle count
 
-**Status:** Candidate effective constructive characterization; independent A/B reviews and priority check pending. Not in verified count.
+**Status:** Independent companion dossier of the SAME original question as [canonical fixed-cycle-connected-sets](../fixed-cycle-connected-sets/README.md), now internally verified in parameter-finite constructive scope by B10+C39. Zero additional original count. The Agent46 kernel polynomial and explicit low-cycle refinements below remain valuable author-level results, awaiting their own independent mathematical and priority reviews. [Canonical complete ledger](../../results/complete-solutions.md#entry-fixed-cycle-connected-sets-agent49).
 
 ## Problem and sources
 For connected simple graphs of order n having exactly d>1 distinct simple undirected cycles (not cyclomatic number), give a constructive characterization of every minimizer and maximizer of the number N(G) of nonempty connected induced vertex sets.
