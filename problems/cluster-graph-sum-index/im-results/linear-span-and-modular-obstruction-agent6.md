@@ -86,7 +86,7 @@ For p=d/2, outside fibers each have size<=2. The central fiber needs at least 2t
 
 A clique using only 0,d has >=r-floor(e2/2)>=r-1 vertices at 0, and a drop below r forces e2=2 and e0=0. A clique using the possible extra at 2d has >=t-3>=r-1 at 0. A drop below r requires s=2 and one extra vertex with two vertices at d, consuming both outside colors and forcing e0=0. Thus all three cliques have at least r-1 vertices at 0. Since r>=7, trim all to r-1 if any drop, requiring >=2r-2>2r-3=L0. If no drop, trim all to r, requiring >=2r>2r-1>=L0. Contradiction.
 
-This proves (iii). Order 3 in the both-populated case is not covered: the distinct outside sums wrap into main residues. Even moduli other than the parity singleton theorem require separate treatment because doubling need not be injective. These are explicit remaining cases, not implicit exceptions to the theorem.
+This proves (iii). Order 3 was not covered by the original argument (the distinct outside sums wrap into main residues), but [Agent43's complete order-three exclusion](odd-order-three-exclusion-agent43.md) now analytically excludes it for t>=13, using a near-AP anchor reduction and sharp half-threshold charges. Thus every exactly-two-residue projection modulo an odd modulus is excluded at t>=13. The remaining even-modulus cases still require separate treatment; the new proof also handles even common-step lifts of the original odd projection. Independent review and scoped priority pending.
 
 ## 5. Next obligations and limitations
 
