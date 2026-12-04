@@ -50,3 +50,26 @@ For prime k, color [1,5k ell-1] red exactly on ([5,Q-1] minus {6}) union {A}. A 
 Thus the only possible obstruction is n large blue denominators summing reciprocally to 1/12. At least one must equal Q (otherwise they are all >=Q+2>A), but not all equal Q. If m copies of Q occur, 1<=m<n<k. Since k prime, the reduced denominator of 1/12-m/(5k) is divisible by k. At least one of the other denominators must be divisible by k; as it exceeds Q it is at least 6k. The total large reciprocal sum is then at most (n-1)/(5k)+1/(6k)=1/12-1/(60k)<1/12. Contradiction. This proves f>=5k ell, and section 2 proves the matching upper bound.
 
 The resulting prime/composite classification is an exact infinite critical-strip theorem. It leaves the general Problem 5.2 divisibility assertion open. The proof does not depend on finite numerical calculations; an exact arithmetic diagnostic over all 5,923 composite k<100000 in the progression verified the divisor witnesses and identities.
+
+## 5. Stronger exact finite-ratio band (new)
+
+**Theorem.** For ell>=9, n=ell-1 and integers k satisfying 3n/2<k<=20n/7 (hence k>ell), set q=12n-5k. Then
+
+- f(L_k,U_ell)=5k ell if q<0, or if q=1 and k is prime.
+- f(L_k,U_ell)=4k ell otherwise.
+
+Thus the only exceptional parameter line within this entire ratio band is exactly the prime line of the main theorem, with no unspecified asymptotic threshold.
+
+Proof. The canonical lower bound with red [4,4k-1] on [1,4k ell-1] works throughout the band. The only possible blue targets are small y<=3. With at least one small input the positive residual has denominator dividing 6 and the remaining at most n large inputs have harmonic mean at most 6n; with no small input the mean is ell*y<=3ell<=6n. But 6n<4k. All-small input tuples are impossible since ell>=9. Thus f>=4k ell. Likewise the red interval [5,5k-1] gives f>=5k ell when q<0: with at least one small input, the residual denominator divides 12 and the remaining mean is at most 12n; with no small input, the mean is at most 4ell<=12n. Since 12n<5k, there is no blue solution.
+
+The least-red b>=6 elimination in section 2 applies throughout the band because 7k<=20n, so n(b-2)(b-1)>=k(b+1)>H. Therefore f<=5k ell always, and at N=4k ell only b=5 needs consideration.
+
+Assume q>=0. From red [k,4k] and least red 5, use the same interval amplification as section 1: a red [P,4k] makes [5k+P-5,N] blue, then [ceil((5k+P-5)/ell),4k] red. Whenever P>=13, the new left endpoint is <=P-1 because 5k<=12n and 12n+P-5<=(n+1)(P-1). It is >=5 since k>ell. Iterate until P<=12, so [Q+7,N] is blue, where Q=5k. Also Q itself is blue.
+
+If q>=7 then M=12n lies in [Q+7,N] (N>=4k(n+1)>6n(n+1)>12n); if q=0 then M=Q. In either case 1/3=1/4+n/M is blue, contradiction.
+
+If 2<=q<=6, the same identity forces M=Q+q red. This red target forces 6 blue: q copies of 6 plus k-q copies of 5 give M if 6 were red. For q=2,3,4,5, x=5+q is also blue since one x and k-1 copies of 5 give M. For q=6, x=7 is blue since three 7's and k-3 copies of 5 give M. Thus in every case x lies in {7,8,9,10} and is blue along with 6. Put Y=6xn/(x-6); according to x this equals 42n,24n,18n,15n. These integers all satisfy Y>=15n>=Q+7 and Y<=42n<N (n>=8, k>=13). Hence 1/6=1/x+n/Y is a blue U_ell solution, contradiction.
+
+If q=1, then k=7 mod 12, k>=19, and sections 3–4 give the exact prime/composite classification. This exhausts the band. QED.
+
+The band theorem is a finite-parameter refinement of Agent27's asymptotic plateau theorem and Agent56's minimum-red upper criterion. It is not a solution of all of Problem 5.2. Independent review requested.
