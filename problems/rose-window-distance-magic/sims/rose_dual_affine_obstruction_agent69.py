@@ -1,4 +1,4 @@
-"""All-q affine obstruction to the fixed Agent50 paired completion.
+"""All-q affine obstruction to arbitrary extension of the fixed Agent50 seed.
 Every collision rejection is an identity of affine integer forms; no q scan.
 """
 from dataclasses import dataclass
@@ -42,9 +42,9 @@ labels = [(C if i<2 else -C)+s*a for ff,cc in zip(f,cs)
 assert len(labels)==len(set(labels))==400 and set(labels)=={-x for x in labels}
 S = {x.canonical() for x in labels}
 assert len(S)==200 and A(47,16) in S
-# Prove holes never equal a signed seed label on the entire q>=43 ray.
+# Prove holes never equal a signed seed label on the entire q>=35 ray.
 def no_zero_on_ray(z):
-    v=z.value(43)
+    v=z.value(35)
     return (v>0 and z.k>=0) or (v<0 and z.k<=0)
 def candidates(x):
     assert all(no_zero_on_ray(x-z) for z in labels)
@@ -73,6 +73,46 @@ for key,P in (a|b).items():
     assert bounds[key] in P
     if key[0]!=3:
         z=bounds[key]-A(54,5)
-        assert z.k>=0 and z.value(43)>=0
+        assert z.k>=0 and z.value(35)>=0
 assert {A(14,21),A(30,21)} <= a[(3,A(20,21))] & b[(3,A(24,21))]
-print("PASS: 96 affine center cases, 91 seed collisions, five survivors; forced V0 overlap on the whole ray")
+# A positive hole forces the negative-center orientation, not merely |C|.
+def signed_tile(t,C):
+    return {(C if i<2 else -C)+s*a for i,a in enumerate(f[t]) for s in (-1,1)}
+CX,CY=A(20,21),A(24,21)
+assert X in signed_tile(3,-CX) and Y in signed_tile(3,-CY)
+assert all(no_zero_on_ray(X-z) for z in signed_tile(3,CX))
+assert all(no_zero_on_ray(Y-z) for z in signed_tile(3,CY))
+assert {A(-14,-21),A(-30,-21)} <= signed_tile(3,-CX) & signed_tile(3,-CY)
+print("PASS: 96 affine center cases, 91 seed collisions, forced signed V0 overlap on q>=35")
+
+# Agent63's exact weights, now tested against ALL individual signed tiles.
+from rose_dual_pair_obstruction_agent63 import WEIGHTS35, WEIGHTS39, seed
+
+def tiles_through(f,S,z):
+    for t,ff in enumerate(f):
+        centers={(z-s*a) if i<2 else -(z-s*a)
+                 for i,a in enumerate(ff) for s in (-1,1)}
+        for C in centers:
+            if (C+ff[0])%2 != 1:
+                continue
+            T=frozenset((C if i<2 else -C)+s*a
+                        for i,a in enumerate(ff) for s in (-1,1))
+            if len(T)!=8 or any(abs(x) in S for x in T):
+                continue
+            assert z in T
+            yield t,C,T
+
+def check_signed(q,w,expected):
+    f,S=seed(q)
+    assert all(x>0 and x%2==1 and x<=max(S) and x not in S for x in w)
+    assert sum(w.values())<0
+    candidates={p for x in w for z in (x,-x) for p in tiles_through(f,S,z)}
+    scores=[sum(w.get(abs(x),0) for x in T) for _,_,T in candidates]
+    repeated=sum(len(set(map(abs,T)))<8 for _,_,T in candidates)
+    result=(len(candidates),min(scores),repeated)
+    assert result==expected and min(scores)>=0
+    print(q, "signed tiles, min weight, repeated magnitude:", result)
+
+check_signed(35,WEIGHTS35,(1684,1,0))
+check_signed(39,WEIGHTS39,(68,0,0))
+print("PASS: arbitrary signed extensions excluded at every length for q=35,39")
