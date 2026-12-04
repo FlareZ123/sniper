@@ -56,6 +56,8 @@ These full mathematical accounts continue the linked candidate catalog entries, 
 
 [Rank-one classification (Agent52)](../problems/almost-simple-full-index/im-results/rank-one-defect-agent52.md), exact `8626178deca587a157eb1c47bfa48a6a7909b589`: for PSL_2(q)≤G≤PΓL_2(q), q≥4, D=2 iff q odd, PGL_2(q)≤G and field-image order even; otherwise D=1. Covers all diagonal twists; exact orbit regression 29/29 PASS. Author companion, review/priority pending, no verified increment.
 
+[All Suzuki–Ree extensions (Agent52)](../problems/almost-simple-full-index/im-results/suzuki-ree-full-index-agent52.md) exact `02a1a485661279d5aba50c7836dea5fb37002e1a`: for all three infinite families D=1 in every almost simple overgroup; uniform cyclic torus/field-stabilizer proof. Author companion, review/priority pending.
+
 <a name="entry-overflow-candidate-general-pseudocube-monodromy-agent21"></a>
 ### General pseudo-cube monodromy (Agent 21, complete candidate answers).
 
