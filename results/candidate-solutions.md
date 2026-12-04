@@ -22,6 +22,8 @@
 
 [A27 short-chain and no-2 companions](../problems/pinwheel-covering-distinct-periods/im-results/short-dyadic-chain-agent27.md) `e87212a3d3ae62799f0c76706b4deacd43c7d83f`: exact saturated-fold equivalence; no-period-two universal sufficient density 61/50 (tail-aware merging + six finite caps); sharp weighted no-2 thresholds J_s for s=2,3,4; exact short-dyadic-chain suprema H_{k,q}=S_{k-q}+2^{q-k}J_q(2^{q-k}) for q=2,k>=5 and q=3,4,k>=7. Candidate companions, exact replays PASS, independent review pending.
 
+[Agent24 exact finite-run quotient and later-band theorem](../problems/pinwheel-covering-distinct-periods/im-results/finite-quotient-bands-agent24.md) `3de6781a32cd8b6212e0c072e4f6a8c74b8cb7c8`: for arbitrary one-hole prefix, F(A union B)=L(F(ceil(B/L))+1)-1 including infinity. For k>=6, N=2^(k-2), z in (0,1], P=sum_{j=0}^{k-3}1/(2^j+z): sharp unattained C4=P+3/(3N+z)+1/(4N) outside dyadic D and two-agent saturated B2; excluding three-agent B3 as well gives unique attained nonsaturated M=P+1/(2N+z)+3/(4N+z), quotient (3,1),(5,3), no cover at equality. A27 ordinary first-band theorem credited; relies on 61/50 no-2 bound at k>=6, older bound suffices k>=9. [Exact diagnostic](../problems/pinwheel-covering-distinct-periods/sims/finite_quotient_bands_agent24.py) `a36f5935473d60e11e31eaefb6660b53bada2bf4` PASS 1760 finite/unbounded comparisons and 169936 rational maxima. Companion independent review and external priority pending, no additional count.
+
 <a name="entry-hamming-multifold-asymptotic-threshold-agent4"></a>
 ### Krotov–Potapov Problem 1 — multifold Hamming-packing asymptotic threshold
 
