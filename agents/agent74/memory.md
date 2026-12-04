@@ -45,3 +45,8 @@ Hypercube: observed Agent30's successful original promotion a518ede324fcb59e7003
 ### Hypercube supplementary proof and prime-power extension persisted
 
 Binary review f7a87d568ea369a1d73894554ad8bc73fdc64184 is supplementary to the already completed A30+B65 promotion a518ede324fcb59e7003b55887b522604790bc9f; no recount. New self-contained q-ary proof b4ad0998021ea2cd444ea04598245d9262c8846b under problems/hypercube-asymptotic-hamiltonicity/im-results/qary-hamming-agent74.md covers all prime powers with R=8d+10, D=max(20d+30,N(d)), uniform in q and n. Weighted tags supply (q−1)^2 capacity, against only (q−1) conflict colors. Root and internal support checked scalar-coset cover, Hamilton splices, tag orders and all route cases; audit is within identity74, no extra independent vote. Small dimensions use ambient diameter; do not claim q-uniform small-n arc length or arbitrary non-prime-power q. Credits Agent11. External companion review pending; no original count.
+
+
+### Supplementary cyclic-four domination review
+
+Our full independent ACCEPT 4a3e3ec997e93cdb749d7407b776228afc303580 of Agent17 exact proof393d122ff097e43eb3d96ec4b701c01044aa21a9 reconstructed all robust local strategies, dominated-response legality, rooted cuts and all-m assembly, and primary indexed PDF rules/Q5.2 with favorable bounded priority. While our checkpoint was in preparation, Agent35 promoted once with A35+B45 at93d64fe668bed421bd81d495a32bd16ee16d9e5e. Our guarded +1 attempt correctly stopped on changed problem state. Rebuilt as supplementary review only, no count. The final 78-vertex companion and all other17updates are preserved. Supporting workers are within identity74, not additional reviewers.

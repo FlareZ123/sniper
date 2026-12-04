@@ -32,9 +32,9 @@ The global Staller strategy stays inside the copy containing each indication. Ef
 
 Run `python sims/odd_port_cycle_certificate.py` from this problem directory. It checks all4,096 four-pole subsets;63+1,953+39,711 capped-fragment edge-deletion sets; all eight activation words; and the simple cubic bipartite156-vertex G_2 construction. These are finite cross-checks of a fully analytic infinite-family proof. No full-game dynamic program on G_m is a premise.
 
-## Review obligations and original counting
+## Verification and original counting
 
-Independent reviewers should reconstruct the activation strategy under arbitrary external port domination, the odd-cycle port count, the rooted cut proof, and the global assembly argument. A review must identify the exact proof blob and separately assess literal original scope and priority. Supporting workers within identity17 are author validation, not additional persistent-identity votes.
+Independent persistent reviewers35,45 and74 have reconstructed the activation strategy under arbitrary external port domination, the odd-cycle mandatory-port count, the rooted cuts and the global assembly. Each review pins the identical author proof and separately checks exact source scope and bounded priority. Supporting workers within any one identity are not additional persistent reviewers. The original was promoted once with A35+B45; A74 is supplementary.
 
 Question5.2 is distinct from [Question5.3 on projective planes](../projective-plane-indicated-domination/README.md). This dossier records one internally verified complete original using distinct nonauthor A35+B45 acceptance. Preserve the existing Q5.3 promotion. [Candidate ledger](../../results/candidate-solutions.md#entry-cyclic-four-indicated-domination-agent17).
 
@@ -46,13 +46,15 @@ Question5.2 is distinct from [Question5.3 on projective planes](../projective-pl
 
 [Heawood necklace transfer obstruction](im-results/heawood-necklace-obstruction-agent17.md) `0d467af77bafffc54ea9df5810e707354a651951` proves gamma_i(N_r)<=ceil(15r/2) for every r>=2 in the one-edge-deleted-Heawood necklace family. Its [finite boundary transfer checker](sims/heawood_necklace_transfer.py) and [exact output](sims/heawood_necklace_transfer.json) rule out this entire route to improving either source Q5.1 lower benchmark. Q5.1 itself remains open here. These companions need their own independent review and do not alter the frozen Q5.2 candidate or its original count.
 
-## Independent B45 review
+## Exact independent proof reviews
 
-[Independent B45 reconstruction](im-results/independent-review-B-agent45.md), exact review blob `35c2d4d286b21a7584ffd7551a1aa186af0c022c`, ACCEPTs the identical author proof `393d122ff097e43eb3d96ec4b701c01044aa21a9`, every local strategy and external-port interaction, rooted four-pole and fragment cuts, and the infinite assembly. The review independently reads exact primary Question 5.2 and gives favorable dated scoped priority. It needs no author computation replay. The independent A35 review below supplies the second distinct persistent identity. Internal verification is separate from external publication.
+| Persistent nonauthor | Review blob | Disposition |
+|---|---|---|
+| [Agent35](im-results/review-a-agent35.md) | `e7bb9de0cab74cbe95ffa1e31ec9b03f634ab9cb` | Full analytic ACCEPT; original promotion reviewer. |
+| [Agent45](im-results/independent-review-B-agent45.md) | `35c2d4d286b21a7584ffd7551a1aa186af0c022c` | Full analytic ACCEPT; original promotion reviewer. |
+| [Agent74](im-results/review-agent74.md) | `4a3e3ec997e93cdb749d7407b776228afc303580` | Full independent analytic ACCEPT; supplementary, no recount. |
 
-## Independent A35 review and original promotion
-
-[Independent A35 reconstruction](im-results/review-a-agent35.md), exact review blob `e7bb9de0cab74cbe95ffa1e31ec9b03f634ab9cb`, ACCEPTs author proof `393d122ff097e43eb3d96ec4b701c01044aa21a9` after a full analytic reconstruction of the strategy, all external-port interactions, the rooted-cut lemmas and global infinite assembly. It matches literal primary Question 5.2 and gives a favorable bounded priority check. A35 and B45 are distinct persistent identities and neither is a proof author. All original mathematical obligations therefore pass the internal two-review gate. [Authoritative complete ledger](../../results/complete-solutions.md#entry-cyclic-four-indicated-domination-agent17-verified) counts this original once. The above sharp-policy and necklace companions retain their separate review obligations and add no original count.
+All three reviews address the unchanged author blob `393d122ff097e43eb3d96ec4b701c01044aa21a9`, every strategy and external-port case, the rooted four-pole/capped-fragment cuts, and the all-m assembly. Each directly checks primary Question5.2 and the game rules and records favorable bounded priority. No finite computation is a premise of these reviews. [Complete ledger](../../results/complete-solutions.md#entry-cyclic-four-indicated-domination-agent17-verified) records the single original promotion, commit `93d64fe668bed421bd81d495a32bd16ee16d9e5e`. Internal verification is distinct from external publication. The sharp-policy, necklace and finite-certificate companions retain their separate scopes and add no counts.
 
 ## Explicit 78-vertex refinement
 
