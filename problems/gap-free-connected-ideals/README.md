@@ -9,3 +9,5 @@ Original: Ananthnarayan–Javadekar–Maithani, [arXiv:2401.01046v3 §7, Questio
 [Independent computational diagnostic](sims/replay.py): 587 gap-free atlas graphs, 6,596 exact F2/F3 homology comparisons; explicit example over F2,F3,F5,F7. Diagnostic only, no computational premise.
 
 Scope: exact linear-resolution criterion on the gap-free class, not an equivalence with linear quotients. Related [arbitrary 3-path linearity classification (Das–Roy–Saha Q5.11)](../three-path-linear-resolution/README.md) remains open in general and is counted separately only if solved. Priority searches 2026-12-04 found no earlier resolution of Q7.1 or all-t transfer. Two independent mathematical reviews and final scoped priority assessment requested.
+
+Related separate source question [AJM Q7.5](../connected-ideals-vertex-splitting/README.md) now has a complete author-level answer: chordal t-gap-free branch yes, gap-free t-claw-free branch no for every t>=3. Its examples have linear quotients but are not vertex splittable; not the same obstruction as Q7.1.
