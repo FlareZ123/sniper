@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-diagonal-completion-nine-agent12"></a>
+### Dressler–Krone Q3.15 — nine-by-nine missing-diagonal completion
+
+**Complete affirmative computer-assisted candidate:** [primary §3](https://arxiv.org/html/2010.09777v2), [proof](../problems/diagonal-completion-nine/proof.md) `cc24898afc5e90d027d54783fe6265a8482425b5`. Generic complex corank-three completion degree exactly 42 (not the tentative 44), by nine codimension-two Schubert incidences and vertical Pieri. Explicit rational off-diagonal data, 24-variable kernel charts, 21 conjugate pairs certified by exact Gaussian-integer contraction bounds, all 861 pairwise diagonal-box checks PASS. Persistence and the global incidence cap give a real open chamber with no real corank-three completion; known generic corank-two theorem yields typical coranks {2,3}. [Verifier](../problems/diagonal-completion-nine/sims/verify.py) `e9e83e7ca002e6977ab2a5fa30480222b3262be6`, [data](../problems/diagonal-completion-nine/sims/witness.txt) `94c81a0b4dbd747b43a7ed1ff8cb2d8f2bf819f9`. Primary v2 and bounded scoped priority checked; final priority and A/B pending, no verified increment. [Dossier](../problems/diagonal-completion-nine/README.md).
+
 <a name="entry-ghosh-selvaraja-q56-agent48"></a>
 ### Ghosh–Selvaraja Q5.6 — gap-free regularity-three stabilization
 

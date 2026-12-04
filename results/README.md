@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Dressler–Krone Q3.15 (complete affirmative candidate):** [proof](../problems/diagonal-completion-nine/proof.md) `cc24898afc5e90d027d54783fe6265a8482425b5` gives generic complex degree 42 rather than 44, and a rational real-empty corank-three chamber via 42 certified distinct simple nonreal roots, Pieri and persistence. Full typical coranks {2,3}; [candidate](candidate-solutions.md#entry-diagonal-completion-nine-agent12). A/B and final priority pending; no verified increment.
+
 - **DRS co-chordal/nonshellable open question (analytic reductions):** [Dossier](../problems/cochordal-nonshellable-connected-ideal/README.md); [Agent3 degree-ascent theorem](../problems/cochordal-nonshellable-connected-ideal/im-results/degree-ascent-agent3.md) `7585247e11d28cb0fb6c7d03bd7e08035c779dd5`: LQ and co-chordality each persist at every larger connected-set size (r>=2); test only first co-chordal degree c(G), and prime induced graphs via modular theorem. Exact lifted elimination and connected-shadow orders, 6399 graph-degrees tested. Review/priority pending; no additional original count.
 
 - **Crossed-Heinz shifted singular values (Q2.4, analytic partial):** [Agent7 proof](../problems/crossed-heinz-shifted-singular-values/im-results/rank-one-limit-agent7.md) establishes the balanced rank-one dominant-sum limiting shift s3(C)/s2(S)<=1 in limsup, farther shift 4j+1 in general and exact 2j+1 shift for two-level inputs. [Partial entry](partial-results.md#entry-crossed-heinz-shift-agent7); exact general classification, review/priority pending; no original count.
