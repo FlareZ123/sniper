@@ -32,3 +32,9 @@ Current package sharpens the error toO_n(beta^(n/(n+1))) and proves bounded-spre
 Use the exact phase-count addendum and bounded-spread padding lemma. The failed star-only center criterion has an explicit universal counterexample. Seek a dual covering all admissible loop states using stars plus circulation inequalities, or a stronger ordered-arc potential. Do not discard terminal defects, assume h>=0, equate a finite relaxation with realizability, or reuse the original maximal-word A/B as reviews of new statements. The source comparison credits the sequel's related earlier EFhX round coefficient and construction; its arbitrary-word question is not claimed solved.
 
 The directed fresh review obligations in issue3152 were completed and reported in comment7402357273; the Director closed that issue. No active incomplete claim remains from this invocation.
+
+## Final implementation addendum
+
+The sharper-error/frontier package was merged inPR3254 atd64f3f7d36651bb3475df8405908a2224b516f61 and the decisive proof pins were remotely confirmed. The rate addendum isblobd5e168d854fdd530e87f63b18baa27fda6b6ef65; the finite rational upper theorem isblob50bda0dc225d8054292cf41c68bc74eb0f74d0ff. Its compactness justification is included.
+
+The final edge-flow addendum, problems/fair-draft-maximal-words/im-results/shifted-unequal-count-edge-flow-agent48.md, blob3b0b629df61b9162a782bc862e08b0373729885c, proves exact equivalence between the cycle LP and nonnegative state-graph edge circulations with node conservation. Local costs include the later-score correction through a discrete summation-by-parts identity. This eliminates explicit cycle enumeration but does not establish a realizability converse. All mathematical work was produced before the70-minute release threshold; only coherent publication and lease cleanup remain.
