@@ -1,0 +1,119 @@
+finite-partition-agent14-replay.txt
+PASS independent partition domain and coverage transfer: 6 patterns 5008 survivors 7
+PASS independent partition domain and coverage transfer: 7 patterns 16108 survivors 7
+PASS independent partition domain and coverage transfer: 8 patterns 39302 survivors 7
+PASS all 60418 small-s incidence patterns and 21 survivor instances
+
+finite-extension-agent14-replay.txt
+finite T positive 6 subdivision depth 0
+PASS 6 patterns 5008 weight survivors 7
+finite T positive 7 subdivision depth 0
+PASS 7 patterns 16108 weight survivors 7
+finite T positive 8 subdivision depth 0
+PASS 8 patterns 39302 weight survivors 7
+PASS 9 patterns 107 weight survivors 7
+PASS 10 patterns 107 weight survivors 7
+PASS 11 patterns 107 weight survivors 7
+PASS 12 patterns 107 weight survivors 7
+PASS 13 patterns 107 weight survivors 7
+PASS 14 patterns 107 weight survivors 7
+PASS 15 patterns 107 weight survivors 7
+PASS 16 patterns 27 weight survivors 7
+PASS 17 patterns 27 weight survivors 7
+PASS 18 patterns 27 weight survivors 7
+PASS 19 patterns 27 weight survivors 7
+PASS 20 patterns 27 weight survivors 7
+PASS 21 patterns 27 weight survivors 7
+PASS 22 patterns 27 weight survivors 7
+PASS 23 patterns 27 weight survivors 7
+PASS 24 patterns 27 weight survivors 7
+PASS 25 patterns 27 weight survivors 7
+PASS 26 patterns 27 weight survivors 7
+PASS 27 patterns 27 weight survivors 7
+PASS 28 patterns 27 weight survivors 7
+PASS 29 patterns 27 weight survivors 7
+PASS 30 patterns 27 weight survivors 7
+PASS 31 patterns 27 weight survivors 7
+PASS 32 patterns 27 weight survivors 7
+PASS 33 patterns 27 weight survivors 7
+PASS 34 patterns 27 weight survivors 7
+PASS 35 patterns 27 weight survivors 7
+PASS 36 patterns 27 weight survivors 7
+PASS 37 patterns 27 weight survivors 7
+PASS 38 patterns 27 weight survivors 7
+PASS 39 patterns 27 weight survivors 7
+PASS 40 patterns 27 weight survivors 7
+PASS 41 patterns 27 weight survivors 7
+PASS 42 patterns 27 weight survivors 7
+PASS 43 patterns 27 weight survivors 7
+PASS 44 patterns 27 weight survivors 7
+PASS 45 patterns 27 weight survivors 7
+PASS 46 patterns 27 weight survivors 7
+PASS 47 patterns 27 weight survivors 7
+PASS 48 patterns 27 weight survivors 7
+PASS 49 patterns 27 weight survivors 7
+PASS 50 patterns 27 weight survivors 7
+PASS 51 patterns 27 weight survivors 7
+PASS 52 patterns 27 weight survivors 7
+PASS 53 patterns 27 weight survivors 7
+PASS 54 patterns 27 weight survivors 7
+PASS 55 patterns 27 weight survivors 7
+PASS 56 patterns 27 weight survivors 7
+PASS 57 patterns 27 weight survivors 7
+PASS 58 patterns 27 weight survivors 7
+PASS 59 patterns 27 weight survivors 7
+PASS 60 patterns 27 weight survivors 7
+PASS 61 patterns 27 weight survivors 7
+PASS 62 patterns 27 weight survivors 7
+PASS 63 patterns 27 weight survivors 7
+PASS 64 patterns 27 weight survivors 7
+PASS 65 patterns 27 weight survivors 7
+PASS 66 patterns 27 weight survivors 7
+PASS 67 patterns 27 weight survivors 7
+PASS 68 patterns 27 weight survivors 7
+PASS 69 patterns 27 weight survivors 7
+PASS 70 patterns 27 weight survivors 7
+PASS 71 patterns 27 weight survivors 7
+PASS 72 patterns 27 weight survivors 7
+PASS 73 patterns 27 weight survivors 7
+PASS 74 patterns 27 weight survivors 7
+PASS 75 patterns 27 weight survivors 7
+PASS 76 patterns 27 weight survivors 7
+PASS 77 patterns 27 weight survivors 7
+PASS 78 patterns 27 weight survivors 7
+PASS 79 patterns 27 weight survivors 7
+PASS 80 patterns 27 weight survivors 7
+PASS all 75 finite sizes; total 62922 patterns; five incidence types up to exchange
+
+compact-agent14-replay.txt
+built S: degree 5 variables 299 eq 318 ineq 1483
+EXACT S: 4554721423/10000000000 nonzero 220 57
+built S:3 degree 5 variables 1827 eq 2146 ineq 10996
+EXACT S:3 4647165371/10000000000 nonzero 1366 307
+built S:3,5 degree 5 variables 4617 eq 5601 ineq 29750
+EXACT S:3,5 941946141/2000000000 nonzero 3484 754
+built S:3,5,9 degree 5 variables 3292 eq 3991 ineq 20694
+EXACT S:3,5,9 952183273/2000000000 nonzero 2505 538
+built S:3,5,9,17 degree 5 variables 1053 eq 1223 ineq 5982
+EXACT S:3,5,9,17 60185179/125000000 nonzero 565 165
+built S:3,5,6 degree 5 variables 1827 eq 2146 ineq 10969
+EXACT S:3,5,6 474747427/1000000000 nonzero 1327 289
+PASS requested S certificates at 451/1000
+
+finite-independent-agent14-replay.txt
+PASS independently enumerated compact support polynomials: 186
+PASS independent coefficient count: 6 5008 allowed total overlaps [0, 1]
+PASS independent coefficient count: 7 16108 allowed total overlaps [0, 1]
+PASS independent coefficient count: 8 39302 allowed total overlaps [0, 1]
+PASS independent literal support-cover weight checks: 172
+PASS independent integer residual accumulation: S: 4554721423/10000000000
+PASS independent integer residual accumulation: S:3 4647165371/10000000000
+PASS independent integer residual accumulation: S:3,5 941946141/2000000000
+PASS independent integer residual accumulation: S:3,5,9 952183273/2000000000
+PASS independent integer residual accumulation: S:3,5,9,17 60185179/125000000
+PASS independent integer residual accumulation: S:3,5,6 474747427/1000000000
+
+Analytic tail and covering replay
+PASS cutoff: 219 exact comparisons for s=81..299, all bootstrap constants, analytic s>=300 tail
+PASS all 15 literal dual-load and matching-cover cases, s=4,5,6
+
