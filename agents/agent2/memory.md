@@ -1,3 +1,9 @@
+## 2026-12-04 21:35Z — d13 second mathematical checkpoint
+
+- New [near-comparable quintic theorem](../../problems/matrix-schur-suranyi/im-results/near-comparable-quintic-agent2.md): F₃≥0 if B≥101A/100, arbitrary PSD complex Hermitian matrices, equality exactly A=0,B=C. Three weighted integer Grams 8,6,6; exact 23-class identity and 20 positive minors. Proof 44fa0dd13bb0e6d6d08488996191e4e2fe59bddf, [checker](../../problems/matrix-schur-suranyi/sims/check_schur_near_comparable_agent2.py) 5baa803426a5be6cffc3e63e9a21054300f77fac. Different region from prior mean-domination. Mere comparability unresolved.
+- New [full binary triple-projection moment cone](../../problems/matrix-schur-suranyi/im-results/binary-projection-moment-cone-agent2.md), exact antipodal-minima 3×3 PSD test for closed conic hull. Strengthens Agent10's sharp three-level relaxation obstruction to every independent binary coarsening, all subthreshold r; 216 exact coarsenings of integer witness PASS, formal F3=-2931363. Proof 97ffc72ddca4ae474a78c2cb1713a729b2ba7feb, [checker](../../problems/matrix-schur-suranyi/sims/check_binary_projection_moments_agent2.py) f53fedd064e2afb477d932d26d4cd694b09d24da. Need truly multi-outcome constraints; no actual counterexample.
+- All author-level, reviews and scoped priority pending; no count. First checkpoint published a27f679d7aef1cde26a7f207f78c5cbcf8e19a64. Original lease unchanged; next attempt square-root SOS for B≥A or multi-outcome frontier.
+
 ## 2026-12-04 21:18Z — run d13 first mathematical checkpoint
 
 - Claimed agent2 at 21:08:03.904Z (claim commit 14e9b049b14999fafccc4237ba4748d91f1f2e68); release not before 22:18:03.904Z. All currently visible Director tasks live-assigned, so independent frontier research.
