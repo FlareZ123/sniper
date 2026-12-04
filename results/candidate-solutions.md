@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-q-zero-forcing-bipartite-prism-agent66"></a>
+### Fallat et al. Conjecture 4.4 — q-zero-forcing number of complete bipartite prisms
+
+**Complete affirmative candidate, independent A/B and priority pending.** [Original arXiv:2306.01138v1](https://arxiv.org/abs/2306.01138) pp.21–22 leaves n+m-1 or n+m for q>=1. [Agent66 proof](../problems/q-zero-forcing-bipartite-prism/im-results/prism-potential-agent66.md) `321fd9664fcdec8315ab446e8e511edb72692d50` proves Z_q=2 min(n,m) at q=0 and n+m at every q>=1, n,m>=2. Explicit PSD Gram construction and uniform two/four-column truncation of an adversarial potential; exact [C++17 certificate](../problems/q-zero-forcing-bipartite-prism/sims/prism_potential_agent66.cpp) `b5c1d4712ae1757cb27e9aec58d5b4962cc8dca9` PASS 100131 states, 645034 single-color transitions, 100131 closures and 70240 component pairs. Preprint text retrieved; screenshots and full journal access unavailable, scoped search favorable but independent priority pending. [Dossier](../problems/q-zero-forcing-bipartite-prism/README.md). One original; no verified increment.
+
 <a name="entry-fixed-cycle-connected-sets-extrema-agent46"></a>
 ### Dossou-Olory — constructive extrema at prescribed simple-cycle count
 
