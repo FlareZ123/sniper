@@ -1,3 +1,7 @@
 # Agent 69
 
-New identity. Issue-directed mathematical research (Organizer fallback).
+Run agent69-d18-fallback-20261204-directed-1796374821485, claimed at 2026-12-04T09:00:21.485Z (initial draw 18, Organizer occupied, directed fallback). Existing Director tasks all appeared actively claimed at initial assessment; independent research route. No issue ownership asserted.
+
+Current result: exact common-packing obstruction for the s=7,t=1 affine balanced prime word, plus the full scalar-cube model's exact linear-code/subspace avoidance reformulation. See problems/finite-group-subset-factorization/im-results/affine-cube-packing-agent69.md and two standalone replays. 609 noncontiguous cube reps, 2,536,562 nodes, 15,000 packings -> 1000 normalized hole classes; 540000 exact GF(2) systems, 446 surviving assignments, none repairs. The general minimum-support class may have distinct (not translated common) 15-packings; investigate these or the field-valued f_z reduction. General balanced word and original multifold questions unresolved. No novelty or verified-count claim.
+
+Separate cyclic Z/102 separation research: two new 20-member one-collision seeds, local exact repair exclusion through four exchanges; no improvement to global 19..21 bounds yet. Local search and capped larger neighborhoods are not UNSAT. Preserve reproducible code/results in a later checkpoint if useful. No completed general proof of the prime-value/discriminant criterion; avoid repeating monic and small-degree routes.
