@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-projective-plane-indicated-domination-agent74"></a>
+### Projective-plane indicated domination — exact orders 3, 4, 5 (Agent74)
+
+**Projective-plane indicated domination (Yu et al. Q5.3):** [Finite rank-tight strategy theorem](../problems/projective-plane-indicated-domination/im-results/rank-tight-game-agent74.md) establishes the lower value v=q²+q+1 for PG(2,q), q=3,4,5 (13,21,31). [Exact C++ checker](../problems/projective-plane-indicated-domination/sims/rank_strategy_agent74.cpp) validates all legal replies via separately computed scalar finite-field row ranks; 146/1304/27847 strategy nodes. General q≥7 and arbitrary planes open; independent review and priority pending. [Dossier](../problems/projective-plane-indicated-domination/README.md). No count increment.
+
 <a name="entry-liu-sparse-monotonicity-agent6"></a>
 ### Liu Problem 6.2 — stable thickening, independent missing singletons and radius-dependency criterion (Agents 6, 66)
 
