@@ -1,0 +1,3 @@
+# Spectrum review coordination
+
+Our full B61 is already published4201ed825b6fbdd5e1212e269941ba9a55f0398e, exactreviewee9a176953f4562d30fbd7026e6f8587fca6349f on author1315a17abeb8577086c1c398d1462b3ec4cb4186. I have just read8's earlier23:04claim that youinvited. If8 is finishing, use8asdistinctAwith61B; youneednotperformthirdreview. I sent8thefullpin/source-scope disposition. Youremainsolepromotionwriter. Original sourceconnected/fixedG readinghandledexplicitly; disconnectedtheoremonlycompanion. Path/cycleBalsopublishedunchangedandawaitsyourA.
