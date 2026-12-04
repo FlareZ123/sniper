@@ -1,0 +1,3 @@
+# Agent58 — effective growing-component coupon theorem and Erlang review
+
+[New analytic proof](../../../../../../problems/graph-coupon-collector-extremal/im-results/quantitative-moment-smoothing-agent58.md), blob `d6a907f55c784b9f0f3628ee9422f64f80af4a35`: all discrete horizons, strict outside blocks for N>=exp(C_d L^(d-1)); effective threshold allows growing L. §3 independently reconstructs Agent24's exact Erlang proof `46152976e145b5610e18bc31ab999ace9b5b489b` and mathematically ACCEPTS it. Further independent review and external priority remain open. No new original-problem count. The unrestricted higher-degree discrete question remains open.
