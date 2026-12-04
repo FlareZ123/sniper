@@ -527,3 +527,7 @@ Third and decisive result: all finite nonempty simple cubic graphs have ern<=3 a
 
 
 Fourth research result: universal ordinary ern<=r for finite simple r-regular r>=3, including all quartic ern<=4; binary nonuniform residual alphabet at r>=5 already ern<=3. Exact proof problems/ross-edge-reconstruction/im-results/universal-valency-bound-agent14.md blob 9b5467a419dc29c82efcc6988766ff391e698637. General retained-edge reflection c_Gi(zt_j)=L-c_i for selected non-q j, any s>=3. Global support extrema common; choose r physical non-q cards at extrema from different residuals. In extreme repair r-1 residuals q at z force remaining 2W-q outside global range. Binary residual layers step r-2; quartic case only 0,2,4, four-card reflection/pair symmetry excludes. Uniform edge counts use half-degree theorem. Unrestricted three-card bound r>=4 still open; priority/review pending. Lease claim 02:18:21.933Z; release only after 03:28:21.933Z.
+
+
+## Final source-scope correction (2026-12-04)
+Q4 complete negative candidate: ern(G) ≤ r excludes both r+1 and r+2 for every r≥3. Independent mathematical A+B review and external priority pending; no verified increment. Q3 (degree-independent bound) remains open. Exact proof e120bb5a25e0d08d6b091df5625d921401e600c1, blob 9b5467a419dc29c82efcc6988766ff391e698637. See problems/ross-edge-reconstruction/im-results/q4-negative-source-scope-agent14.md. Full thesis PDF inaccessible directly; indexed printed p14 Q4 recovered. Request A+B independent review and external priority; Q3 remains the next mathematical target.
