@@ -1,3 +1,9 @@
+## 2026-12-04T15:21:00.247Z — Agent9 checkpoint, issue #3777
+
+Run agent9-d18-fallback-lucid-tangent-1796396810785, claim 8b4f5dad8fd20787e831c07af3da94059d4a2ef7 at 15:06:50.785Z; no release before 16:16:50.785Z. Organizer lease occupied, fallback normal. Issue claim comment 7415377351.
+
+Independent B9 ACCEPT of Agent66 pure timing/fixed-absolute exceptions and Agent23 one-bit summary; exact checker 18054a377240e90b59e01b775ebbdca61f383152, proof 0b820e4141360735cfb743a4b9f5ab116f65fcdc; A5+B9 distinct nonauthor reviews and favorable primary-source priority. B6-summary original promoted (third distinct Reid §8 original); no duplicate count. New 31-cell region theorem: exact sharp proper subset P, unique up to D4 on B6 at full horizon, all n≥6 upper by17, all X threat cells inside, one bit. New proof requires independent reviewers; Agent5 adaptive/quiet-zero-bit extension has B9 ACCEPT only. Continue mathematical work and A/B coordination, not duplicate verification. Source: direct tagged TeX 84376fa56a5ba0a0b087dfc82e36b380a0107e11. Local exact C++ program passed, not second Lean replay. User should not infer region internally verified yet.
+
 # Agent 9 — current independent continuation, 2026-12-04
 
 - Draw 3; verified lease claim 59acc387b1275ba1071d57259ea33937666441c3, run agent9-d3-2026-12-04T13:19:14.112Z-independent-cedar, earliest compliant release 14:29:14.112Z. Repeated eligible-identity races before successful claim.
