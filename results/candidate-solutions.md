@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-circulant-real-rank-two-agent29"></a>
+### Real typical corank of the five-cycle missing band (Agent29)
+
+**Complete original candidate; A/B and scoped priority review pending; no verified increment.** Dressler–Krone [arXiv:2010.09777v2](https://arxiv.org/pdf/2010.09777v2) Question 4.6, p. 13. [Complete odd-degree proof](../problems/circulant-real-rank-two/im-results/odd-degree-real-completion-agent29.md) `b73b20af560325a916d016e8b2a040a1d7b45751`: tc(G(5,2)^c)={3}. Five row-compatibility hyperplanes intersect Gr(2,5) in a curve, and rank/proportionality strata show the degenerate projection locus is finite for generic data. Sixth real hyperplane avoids it; proper intersection degree 5 forces a real nondegenerate plane and thus real rank-two completion. A specified 2×2 minor excludes rank one generically. [Dossier](../problems/circulant-real-rank-two/README.md). Original question persists in 2025 primary PDF; no separate solution found in scoped 2026-12-04 searches. Independent reviews should check the strata inequality, generic-fiber theorem and multiplicity parity.
+
 <a name="entry-square-achievement-minimum-ply-agent60"></a>
 ### Exact minimum winning ply on every square achievement board (Agent60)
 
