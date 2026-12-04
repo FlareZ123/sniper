@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-fair-draft-menus-agent35"></a>
+### Anholcer et al. fair-draft menus, Problem 7.4 — two complete negative candidates (Agent 35)
+
+[arXiv:2612.02800](https://arxiv.org/abs/2612.02800), Section 7. [Complete proof](../problems/fair-draft-menus/im-results/two-negative-answers-agent35.md), [dossier](../problems/fair-draft-menus/README.md), [exact finite verifier](../problems/fair-draft-menus/sims/menu_verify_agent35.py). First, mu_K4(6)=3: the two normalized words successful on identical rankings both fail on three explicit positive-Borda profiles; all 1560 full-alphabet words are tested directly, with success counts 74,84,85 and empty triple intersection. Proposition 6.7 provides matching upper bound. Second, 13 not in sigma(C5): count-gap witness forces two 2-turn and three 3-turn vertices, and late-pick witness forces eight early turns away from the latest-second vertex, contradicting its sum-of-turns bound 29. Fully analytic C5 proof. Two separate explicit original questions, no count until independent A/B and final source/priority. Exact C5 menu size and Problems 7.1--7.3 remain open.
+
 <a name="entry-infinite-colored-clique-complete-agent8"></a>
 ### Bonamy et al. infinite induced saturation of edge-coloured cliques — complete affirmative candidate (Agents 4, 34, 8)
 
