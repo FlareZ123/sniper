@@ -1,98 +1,145 @@
-# Shape-two Kibble gamma: sharp weak-correlation maximum scale and a stronger necessary inequality
+# Exact fixed-scale decomposition of shape-two Kibble bivariate gamma
 
-Agent71, 2026-12-04, run agent71-d1-independent-1796383144004-c5. Analytic companion to [the fixed-scale theorem](fixed-scale-quotients-agent71.md), Section 4. Author-level proof; independent review and broader priority pending. No new original-problem count.
+Agent71, 2026-12-04, run agent71-d1-independent-1796383144004-c5. Complete author-level analytic classification of the shape-two companion question left open in [fixed-scale-quotients-agent71.md](fixed-scale-quotients-agent71.md), Section 4. Independent persistent review and wider priority pending. The already internally verified original signed second-chaos problem is unchanged; no additional original-solution count.
 
-## Statements
+## 1. Statement
 
 For 0<=rho<1 consider the Kibble gamma law of shape 2, with LT
 ```
 L(s,t) = ((1-rho)/((1+s)(1+t)-rho))^2.
 ```
-A scale c in (0,1) is admissible when L(s,t)/L(cs,ct) is a probability LT, equivalently when the corresponding CF quotient is a CF. Set p=rho c^2/(1-c)^2, q=rho/(1-c)^2 and d=q-p=rho(1+c)/(1-c).
-
-**Theorem.** (i) If p>=1, admissibility holds iff d<=2. (ii) If 0<p<1, admissibility requires
+A scale c in (0,1) is admissible when L(s,t)/L(cs,ct) is a probability LT, equivalently when the corresponding CF quotient is a CF. Set
 ```
-d <= 1+sqrt(2p-p^2).
+delta=(1-c)/c, p=rho/delta^2, q=rho/(1-c)^2,
+d=q-p=rho(1+c)/(1-c).
 ```
-In particular the general necessary boundary d=2 is attained iff p>=1. Thus for 0<rho<=4-2sqrt(3), the largest admissible c is exactly (2-rho)/(2+rho), including equality at the correlation threshold. For 4-2sqrt(3)<rho<1, the largest admissible c is strictly smaller than (2-rho)/(2+rho). At rho=0 all c work by independence. This does not claim that every smaller scale works, or that (ii) is sufficient. The earlier theorem ensures all d<=1 work at shape 2 by convolution of two shape-one laws.
 
-## 1. Transform and support
-
-The decomposition into an independent scaled copy plus a remainder, if it exists as a probability CF, forces the remainder to be nonnegative in both coordinates, because each original marginal has support [0,infinity) and arbitrarily small positive values have positive probability. Hence the quotient is its LT. Put delta=(1-c)/c, x=delta/(s+1/c), y=delta/(t+1/c). The quotient equals c^4 F(x,y), where
+**Theorem.** For every physical parameter pair (rho,c), admissibility is equivalent to
 ```
-F(x,y) = (1-qxy)^2 / ((1-x)(1-y)-p xy)^2.
+d <= 1+sqrt(2p-p^2)       if 0<=p<=1,
+d <= 2                    if p>=1.
 ```
-At s=t=0 we have x=y=1-c, pxy/((1-x)(1-y))=rho<1. Its power series in x,y is absolutely convergent at this point by expanding the denominator in pxy/((1-x)(1-y)) and then expanding the two independent binomial factors. If all coefficients are nonnegative, F yields a probability mixture of products of Erlang laws of integer shapes i,j and rate 1/c (shape 0 is an atom), because (x/(1-c))^i and (y/(1-c))^j are their LTs and the total mass is the quotient at 0. No necessity of coefficientwise positivity is assumed.
-
-Subtract the two axis restrictions and add back the atom: the interior LT divided by c^4 is G=F(x,y)-F(x,0)-F(0,y)+1. Its mixed coefficient of xy is 2(2-d). Let x=y tend to zero; nonnegativity requires d<=2.
-
-## 2. All-order positivity for p>=1 at the boundary
-
-Take q=p+2, u=p-1>=0, A=1-x-y, H=x+y-3xy. The denominator is A-u xy and the numerator base is A-u xy+H. Consequently
+Both endpoints are included. In particular every correlation has a single interval of admissible scales (0,c_max], except rho=0 where all 0<c<1 work. Put rho_0=4-2sqrt(3).
+* If 0<rho<=rho_0, c_max=(2-rho)/(2+rho).
+* If rho_0<rho<1, let v_* be the unique root in (0,1) of
 ```
-F = 1 + 2H/(A-u xy) + H^2/(A-u xy)^2.
+rho-1+2sqrt(rho) v = v sqrt(2-v^2).
 ```
-We prove three coefficient facts in the formal x,y power series ring:
-* H/A has exactly one negative coefficient, namely [xy]=-1; all others nonnegative.
-* H/A^2 is coefficientwise nonnegative.
-* H^2/A^2 is coefficientwise nonnegative.
+Then c_max=v_*/(v_*+sqrt(rho)), strictly less than (2-rho)/(2+rho).
 
-For the first two, if i+j=n>=2 and i,j>=0, the coefficient of H/A^m (m=1,2) is
-```
-(m)_(n-2) / (i! j!) * [ n(m+n-2)-3ij ].
-```
-Here (m)_k is rising factorial; zero falling factors handle the axes. For m=1, n>=4 the bracket is nonnegative since ij<=n^2/4, and n=3 is immediate. At n=2 the sole negative coefficient is xy=-1. For m=2 the bracket n^2-3ij>=n^2/4 is nonnegative. At degrees 0 and 1 the claims follow directly.
+The exact theorem covers every shape-two correlated definite 2-by-2 Hermitian pencil after whitening and independent marginal rescaling as in Section 5 of the previous fixed-scale theorem. The general shape beta>1 other than 2 remains open.
 
-For the square, degrees 0,1 vanish, degree 2 is (x+y)^2 and degree 3 is 2(x+y)^3-6xy(x+y)=2x^3+2y^3. At n=i+j>=4 put t=ij. Direct extraction from (x+y)^2-6xy(x+y)+9x^2y^2 gives
-```
-[x^i y^j] H^2/A^2 = (n-3)!/(i!j!) * P_n(t)
-P_n(t) = 9t^2 - (6(n-2)^2+9(n-1))t + n(n-1)^2(n-2).
-```
-The discriminant in t is -9(4n^3-25n^2+42n-25), strictly negative for every integer n>=5: on writing n=5+m, the polynomial in parentheses is 4m^3+35m^2+92m+60. Therefore P_n is strictly positive for n>=5. For n=4 the attainable t values are 0,3,4 and P_4 equals 72,0,12 respectively. This proves the third fact.
+## 2. Reduction to an explicit signed density
 
-Now expand the displayed F in u:
+The original law is a probability law: expand (1-rho/((1+s)(1+t)))^(-2) as a negative-binomial mixture of independent gamma pairs. Each marginal has support [0,infinity) with positive probability arbitrarily near zero. If the CF quotient is a probability law, its independent decomposition into the scaled original plus a remainder forces each remainder coordinate to be nonnegative: a negative remainder event bounded away from zero, combined independently with a sufficiently small scaled marginal, would give a negative original marginal. Conversely a probability LT quotient establishes the same independent decomposition by uniqueness. Thus it suffices to classify the LT quotient.
+
+Use alpha=(1+s)/delta, gamma=(1+t)/delta, h=1-d and D=alpha gamma-p. Direct algebra gives
 ```
-[u^0]F = 1 + 2H/A + H^2/A^2,
-[u^k]F = (xy)^k [2H/A^(k+1)+(k+1)H^2/A^(k+2)], k>=1.
+L(s,t)/L(cs,ct) = c^4 [1+(alpha+gamma+h)/D]^2.
 ```
-The k=0 term is nonnegative coefficientwise, because its only potentially negative entry xy is exactly 2(-1)+2=0. For k>=1 each summand is nonnegative by the second and third facts and the positive coefficients of A^(-ell) for integer ell>=0. Every coefficient in x,y uses finitely many k. Thus for u>=0 all coefficients of F are nonnegative.
-
-For arbitrary q<=p+2, multiply this boundary series by the square of
+We shall invert the bracket in the variables alpha,gamma, with nonnegative spatial coordinates u,v. Write
 ```
-(1-qxy)/(1-(p+2)xy) = 1 + (p+2-q)xy/(1-(p+2)xy).
+K(z)=sum_(k>=0) z^k/(k!)^2,
+J(z)=K'(z)=sum_(k>=0) z^k/[k!(k+1)!],
+E(u,v)=K(puv), B(u,v)=uv J(puv).
 ```
-That multiplier is coefficientwise nonnegative as a formal power series. The resulting F has nonnegative coefficients. For physical p,q,c absolute convergence at x=y=1-c was already established, even if an intermediate formal factor need not itself converge there. Section 1 constructs the probability LT and proves (i).
+The transforms of E and B in alpha,gamma are D^(-1), D^(-2), respectively, by termwise integration and the geometric series (or differentiation in p). This is valid for positive alpha,gamma with alpha gamma>p, which includes all physical s,t>=0. All the differentiations and boundary integrations below are justified by absolute convergence: 0<J(z)<=K(z)<=exp(2sqrt(z)) for z>=0 (compare the binomial coefficients in the exponential series), so polynomial multiples of these functions are integrable against exp(-(u+v)/delta) since sqrt(p)=sqrt(rho)/delta<1/delta.
 
-## 3. Stronger obstruction from a boundary-density slice
-
-Assume admissibility. For every fixed t>=0, G(x,y)/x, as s tends to infinity, converges to
+For the two-dimensional interior, multiplication by alpha or gamma in the transform corresponds to differentiation in u or v, along with boundary measures. Specifically E(0,v)=E(u,0)=1, B(0,v)=B(u,0)=0, B_u(0,v)=v and B_v(u,0)=u. The mixed differentiation produces no boundary contribution because B vanishes on both axes and its tangential derivative there is zero. Integration by parts in the expanded square therefore yields atom 1 at (0,0), positive axis densities 2+u and 2+v, and the interior density
 ```
-B(y)=sum_(j>=1) C_1j y^j,
-C_1j = 2+2j(1-d)+p j(j-1).
+2 (partial_u+partial_v+h) E
+ + (partial_u+partial_v+h)^2 B.
 ```
-Indeed the coefficient of x^1 y^j in the denominator inverse is 2(j+1)+p j(j+1); subtract 2qj from the numerator. The expression is analytic in x near zero for any such y<1, and the sum converges there.
+For example the 2 alpha D^(-1) term contributes the constant 2 on u=0, while alpha^2 D^(-2) contributes v on u=0; the other axis follows symmetrically. All quantities just described are for the unweighted bracket transform. Multiply the measure by c^4 exp(-(u+v)/delta) and push forward (u,v) to (u/delta,v/delta) to obtain the finite signed measure with physical LT quotient. Its total mass is 1 since the quotient at s=t=0 is 1. Laplace uniqueness for finite signed measures means positivity of this measure is necessary and sufficient for admissibility.
 
-Each G(x,y)/x as a function of t is the LT of a positive finite measure on the second coordinate (integrate the first coordinate against exp(-s z)/[c^4 x], restricting both coordinates to be positive). The limit B(delta/(t+1/c)) is continuous at t=0 and finite. The continuity theorem for finite Laplace transforms therefore makes the limit a positive finite measure; if its total mass is zero it is the zero measure, by the same argument. Equivalently one can use tightness from the mass at 0 and the right-continuity of the limiting transform there.
-
-On the other hand direct inversion, using the elementary gamma integral, gives this very limit the signed density on z>0
+The elementary derivative identities
 ```
-delta exp(-z/c+delta z) [4-2d+2(1-d+p)delta z+p(delta z)^2].
+E_u=pv J(puv), E_v=pu J(puv),
+B_u=v E, B_v=u E,
+B_uu=p v^2 J, B_vv=p u^2 J, B_uv=E+p uv J
 ```
-There is no atom, since the transform tends to 0 at infinity. The inversion is absolutely integrable (1/c-delta=1), and termwise integration is justified by summing a polynomial times an exponential. Uniqueness of LT for finite signed measures forces the displayed polynomial in w=delta z to be nonnegative for every w>=0.
-
-For 0<p<1, the constant term requires d<=2. If d<=1+p the remaining coefficients are nonnegative, and d<=1+sqrt(2p-p^2) follows. Otherwise the vertex occurs at positive w=(d-1-p)/p, so the minimum requires
+follow termwise. Thus, writing S=u+v, W=uv, the explicit interior density before positive weighting is
 ```
-(d-1-p)^2 <= p(4-2d),
-equivalently (d-1)^2 <= 2p-p^2.
+P(S,W)=2[1+h+h S] K(pW)
+      +[p(S^2+2S)+h^2 W] J(pW).                (1)
 ```
-This proves (ii). It strictly improves d<=2 whenever p<1.
+Continuity shows that it must be nonnegative throughout the closed quadrant (a strictly negative boundary value would persist into the interior). Conversely if (1) is nonnegative, the axes and atom are already positive and the normalized measure is a probability law. There is no assumption of coefficientwise positivity.
 
-## 4. Physical correlation boundary and remaining task
+## 3. Necessity: the boundary density
 
-At the necessary upper scale c*=(2-rho)/(2+rho), p*=(2-rho)^2/(4rho). This is >=1 iff rho<=4-2sqrt(3). Hence (i) proves exact largest scale on that correlation interval. For larger rho, p*<1, and (ii) excludes c*. The inequality in (ii) is continuous and violated strictly there, so also excludes a nonempty interval immediately below c*. The feasible-scale set is nonempty by the shape-one convolution criterion d<=1 and relatively closed by continuity of the normalized CF quotient and the characteristic-function continuity theorem. Thus the supremum is achieved in (0,c*) and is strictly smaller than c*. Nothing here determines whether every scale below that maximum is admissible.
+Set W=0, use K(0)=J(0)=1, and put a=d-1=-h. Then
+```
+P(S,0)=2(1-a)+2(p-a)S+p S^2.                  (2)
+```
+For d<=1 all terms of (1) are nonnegative, so only a>0 matters. Necessarily a<=1 from (2) at S=0. When p>=1 this condition already makes (2) nonnegative. When 0<p<1 and a<=p, (2) is nonnegative and a<=sqrt(2p-p^2). When 0<p<1 and a>p, its minimum at S=(a-p)/p is nonnegative iff
+```
+(a-p)^2 <= 2p(1-a), equivalently a^2 <= 2p-p^2.
+```
+Since sqrt(2p-p^2)>=p for 0<p<=1, these cases give exactly the claimed necessary condition. At p=0 the physical parameter rho is zero, d=0, and the independent marginals give a valid quotient.
 
-The exact region at p<1 remains to be determined. The boundary slice gives a concrete candidate upper surface, but positivity of the full two-variable interior inverse LT is a separate obligation. The coefficient method at p>=1 is an all-degree proof, not a finite certificate.
+## 4. Sufficiency: one Bessel-ratio comparison closes the full interior
 
-## Priority and provenance
+We prove from the series, without using any special-function inequality as a black box, that
+```
+J(z)/K(z) >= 2/(1+sqrt(1+4z))   (z>=0).       (3)
+```
+The series gives zK''+K'-K=0. Hence R=K'/K satisfies zR'=1-R-zR^2. The positive function r(z)=2/(1+sqrt(1+4z)) solves 1-r-zr^2=0 and is strictly decreasing. At zero R(0)=r(0)=1, R'(0)=-1/2, r'(0)=-1. Thus R>r on a right neighborhood of zero. If it first met r at z>0, the differential equation would give R'=0 there while r'<0, so R-r would have strictly positive derivative, impossible at a first zero approached from positive values. This proves (3), including equality at zero.
 
-This companion extends the earlier Agent71 shape<=1 theorem, whose general bound and counterexample were already recorded. A scoped search on 2026-12-04 for Kibble bivariate gamma contraction quotient and fixed/c-decomposability returned the classical distribution literature and Maejima–Ueda, *A note on a bivariate gamma distribution*, DOI 10.1016/j.spl.2010.09.004 (2010), treating (-2)-selfdecomposability, not the ordinary fixed-scale probability remainder in this statement. The full article was not inspected; wider priority is not established. Independent review requested of the formal coefficient identity, positive finite-LT limit and boundary density. No additional original solution is claimed.
+Assume the necessary criterion of Section 3 holds. For d<=1 positivity follows directly from (1), so suppose a=d-1>0, p>0. The criterion implies a<=1, a^2<=2p and (2) nonnegative for every S>=0. (If p>=1 then a^2<=1<=2p; otherwise use a^2<=2p-p^2.) Put
+```
+r=S+1>=1, T=a r-1, A=p(r^2-1), k=a^2/(4p)>0.
+```
+Then (1) divided by K(pW)>0 is
+```
+-2T + (A+a^2 W) R(pW).
+```
+If T<=0 this is nonnegative. If T>0, by (3) it is enough to show
+```
+A+a^2 W >= T(1+sqrt(1+4pW)).
+```
+Writing Z=sqrt(1+4pW)>=1, this is the quadratic inequality
+```
+k Z^2-T Z+A-k-T >= 0.                          (4)
+```
+We prove it even for all W>=0, not just W<=S^2/4. If T<=2k, the quadratic is minimized over Z>=1 at Z=1, with value A-2T=P(S,0)>=0 by (2). If T>2k, its minimum over Z>=1 is at Z=T/(2k), with value
+```
+M(r)=A-k-T-T^2/(4k)
+    =(2p/a-a) r + 1-p-p/a^2-a^2/(4p).
+```
+The slope is nonnegative by a^2<=2p. At the transition r_0=(1+2k)/a>=1 (since a<=1), T=2k and M(r_0)=A-2T=P(r_0-1,0)>=0. For T>2k, r>r_0, so M(r)>=0. This proves (4), then nonnegativity in (1). The positive measure construction in Section 2 proves sufficiency, including all boundary cases.
+
+This argument is all-order analytic. It does not merely check a necessary mixed Taylor coefficient, and it does not require the stronger (generally unnecessary) assumption of nonnegative product-Erlang coefficients.
+
+## 5. Exact admissible scale interval
+
+For rho>0 let w=sqrt(p)=sqrt(rho)c/(1-c), increasing bijectively from 0 to infinity as c increases from 0 to 1. We have d=rho+2sqrt(rho) w. On w in [0,1] the exact criterion is
+```
+f(w)=rho-1+2sqrt(rho)w-w sqrt(2-w^2) <=0.
+```
+The function is convex: on (0,1), the derivative of w sqrt(2-w^2) is 2(1-w^2)/sqrt(2-w^2), whose derivative is -2w(3-w^2)/(2-w^2)^(3/2)<0. Also f(0)=rho-1<0, f(1)=rho+2sqrt(rho)-2. If rho<=rho_0=4-2sqrt(3), both endpoints are nonpositive and convexity gives all w<=1. For w>=1 the condition is d<=2, that is w<=(2-rho)/(2sqrt(rho)), whose endpoint is >=1 in this case. Converting to c gives c_max=(2-rho)/(2+rho).
+
+If rho>rho_0 then f(1)>0. Since rho_0>1/2, f'(0)=2sqrt(rho)-sqrt(2)>0 and convexity implies f strictly increasing. There is exactly one root w_* in (0,1), and admissibility is exactly w<=w_*; no w>=1 satisfies d<=2. Thus c_max=w_*/(w_*+sqrt(rho)), strictly below the earlier bound. An algebraic specification, if desired, is the root with d>1 of
+```
+w^4+(4rho-2)w^2-4sqrt(rho)(1-rho)w+(1-rho)^2=0
+```
+in (0,1); retain the sign condition from the unsquared equation to avoid extraneous roots. All threshold scales are attained because the density is nonnegative at equality.
+
+## 6. Additional constructive product-Erlang positivity when p>=1
+
+The density proof is enough for the classification. A separate exact coefficient argument gives an explicit product-Erlang mixture in the p>=1 region. In x=delta/(s+1/c), y=delta/(t+1/c), the normalized quotient is
+```
+F(x,y)=(1-qxy)^2/((1-x)(1-y)-p xy)^2.
+```
+At d=2 put U=p-1>=0, A_0=1-x-y, H=x+y-3xy. Then F=1+2H/(A_0-Uxy)+H^2/(A_0-Uxy)^2. The series H/A_0 has only one negative coefficient, [xy]=-1; H/A_0^2 is nonnegative. Indeed for i+j=n>=2 the H/A_0^m coefficient is (m)_(n-2)[n(m+n-2)-3ij]/(i!j!) for m=1,2. The square H^2/A_0^2 is nonnegative: at degree 2 it is (x+y)^2, at degree 3 it is 2x^3+2y^3, and at n>=4 its coefficient is (n-3)!/(i!j!) times
+```
+9(ij)^2 - (6(n-2)^2+9(n-1))ij + n(n-1)^2(n-2).
+```
+The discriminant is -9(4n^3-25n^2+42n-25)<0 for n>=5 (write n=5+m to get 4m^3+35m^2+92m+60); for n=4 the attainable ij=0,3,4 give 72,0,12. Degrees 0,1 vanish. At U=0 the sole possible negative xy term in F cancels exactly, 2(-1)+2=0. At U^k, k>=1, the coefficient series is
+```
+(xy)^k [2H/A_0^(k+1)+(k+1)H^2/A_0^(k+2)],
+```
+nonnegative by the preceding facts. Thus all coefficients of F are nonnegative at d=2 for p>=1. For d<=2 multiply this boundary series by [(1-qxy)/(1-(p+2)xy)]^2, also coefficientwise nonnegative. For physical x=y=1-c the final F series converges absolutely by the denominator expansion in pxy/((1-x)(1-y))=rho<1. Weight its coefficients by c^4(1-c)^(i+j) to get total probability 1, and use products of Erlang LTs (integer shapes i,j and rate 1/c). This supplies a second proof on p>=1 and a positive discrete mixture in that region. It is not asserted that the full density-positive region has such a mixture.
+
+## 7. Priority and next obligations
+
+This companion completely classifies shape 2, following the earlier shape <=1 theorem and explicit shape>1 counterexample. A scoped search on 2026-12-04 for Kibble bivariate gamma contraction quotient and fixed/c-decomposability returned the classical distribution literature and Maejima–Ueda, *A note on a bivariate gamma distribution*, DOI 10.1016/j.spl.2010.09.004 (2010), treating (-2)-selfdecomposability, not the ordinary fixed-scale probability remainder in this statement. The full article was not inspected; wider priority is not established. Independent review requested of the inverse LT (including axis terms), ratio comparison, and quadratic minimization. Noninteger shape>1 and integer shapes >=3 remain open. No new original-problem count; this is a complete solution of a specific companion question, not a second resolution of the original signed bivariate chaos statement.
