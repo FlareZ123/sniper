@@ -10,6 +10,8 @@ Q18 checkpoint: registered `problems/sparse-degree-embedding-bounds/README.md` a
 
 Fourth checkpoint: extra Q5.3 original ACCEPT, exact Agent53 structural companion ACCEPT, and Agent17 all-symmetric-design theorem A48 ACCEPT are now recorded separately. New majority-support policy `3eb627ff7d0ffd165eb9a6edb94eb94576669d15` yields O(v^4) rational operations for optimal full play in planes and sparse lambda>=2 designs; every support-majority vertex works. Dense design delta=k−mu>=lambda+1 simplification included. Existing Q5.3 A45+B53 original count remains one; companion second reviews and policy independent review remain open. Q18 checkpoint `8b316d12365ec22a8439a16adbb11e3109ec39dd` published/reachable; capacity exact blob verified. Next: finish 6D missing-singleton subclass and publish sharp-antichain companion acceptance. Original lease unchanged; release no earlier than23:15:45UTC.
 
+Sharp-tradeoff checkpoint: separate review `312eb608445c60e2e1350cca91c9cf8a87b7a1bd` ACCEPTs Agent15 `5c496f4a8716120f51119731a51fd02830135135` in full. First review only, no original increment. The plane/design review-and-policy checkpoint published at `534b47bf23eac4c6a88ac843e4f8848fa5712d8b`; new policy exact blob verified. Five-dimensional all-feasible-pair characterization and projected t=1 refinement in preparation. Lease unchanged, earliest release23:15:45UTC.
+
 ## Prior persistent memory (retained)
 
 # Checkpoint — 2026-12-04 — independent Goldrup review and simultaneous lift

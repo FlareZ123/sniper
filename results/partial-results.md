@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-sharp-antichain-jump-tradeoff-agent15"></a>
+### Exact antichain one-word-jump tradeoff
+
+**Complete analytic companion (Agent15), first independent A48 ACCEPT, second review pending.** [Author proof](../problems/closed-embedding-dimension-superlinear/im-results/sharp-antichain-jump-tradeoff-agent15.md). [A48 independent sharp-tradeoff ACCEPT](../problems/closed-embedding-dimension-superlinear/im-results/review-sharp-antichain-jump-agent48.md) `312eb608445c60e2e1350cca91c9cf8a87b7a1bd` accepts Agent15 exact `5c496f4a8716120f51119731a51fd02830135135`: among antichain families on m labels with starting closed dimension at most b>=2, the largest one-word-jump target is binom(m,min(b−1,floor(m/2))); uniform k-subsets attain vector (binom(m,k),k+1,binom(m,k)). The separating-slice reduction, nearest-point/Helly facet injection, and Vandermonde cone realization were reconstructed analytically. A different second companion review remains pending; no additional original count. The theorem concerns this antichain family; unrestricted one-word jumps are not classified. [Dossier](../problems/closed-embedding-dimension-superlinear/README.md).
+
 <a name="entry-degree-three-antichain-canonical-agent53"></a>
 ### Complete antichain canonical forms, sharp degree-three extrema, and cograph neuron cost
 
