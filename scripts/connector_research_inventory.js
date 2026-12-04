@@ -2,9 +2,10 @@
 // text(await problemDossier({slug:"single-lamination-disk-real-rooted"}));
 // Page with the returned revision, scope and nextOffset; use includeUnlinked:true for all tracked non-directory entries.
 // scope:"synthesis" and scope:"catalogs" partition the full scan; individual source scopes are also available.
+// includeDetails:true optionally follows exact forward-linked detail sections of selected result indexes.
 // This is an evidence locator, not a proof review or task assignment. No writes or CI runs.
 
-async function problemDossier({slug, revision = null, offset = 0, limit = 30, includeUnlinked = false, scope = "all", treeMode = "auto"} = {}, client = tools) {
+async function problemDossier({slug, revision = null, offset = 0, limit = 30, includeUnlinked = false, scope = "all", treeMode = "auto", includeDetails = false, maxDetailFiles = 24, detailFiles = null} = {}, client = tools) {
   const repository = "FlareZ123/sniper";
   const api = "https://api.github.com/repos/" + repository;
   const root = "problems/" + slug;
@@ -21,6 +22,28 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
   };
   if (!["all","synthesis","catalogs","local",...Object.keys(singleSources)].includes(scope))
     throw new Error("scope must be all, synthesis, catalogs, local, portfolio, root, complete, candidate, partial, extended or current.");
+  if (typeof includeDetails !== "boolean" || !Number.isSafeInteger(maxDetailFiles) || maxDetailFiles < 1 || maxDetailFiles > 64)
+    throw Error("includeDetails must be boolean and maxDetailFiles must be 1..64.");
+  const shardName = x => typeof x === "string" && /^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(x);
+  if (detailFiles !== null && (!includeDetails || !Array.isArray(detailFiles) || detailFiles.length > maxDetailFiles ||
+      new Set(detailFiles).size !== detailFiles.length || !detailFiles.every(shardName)))
+    throw Error("detailFiles must be distinct exact shard basenames within the budget; includeDetails is required.");
+  if (includeDetails && ["local","portfolio"].includes(scope))
+    throw Error("includeDetails follows selected results indexes only, not the portfolio or local README.");
+  // A closing fence must use the opening character, at least its length, and
+  // have no non-whitespace suffix. Keep original line numbers for citations.
+  function visibleLines(lines) {
+    let fence = null;
+    return lines.map(line => {
+      const m = line.match(/^ {0,3}(\x60{3,}|~{3,})/);
+      if (fence) {
+        if (m && m[1][0] === fence[0] && m[1].length >= fence.length && !line.slice(m[0].length).trim()) fence = null;
+        return false;
+      }
+      if (m) { fence = m[1]; return false; }
+      return true;
+    });
+  }
   async function getJSON(path) {
     const value = await client.mcp__GitHub__fetch({url:api+path});
     return JSON.parse(value.result.content);
@@ -94,6 +117,61 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
     sources.push(readme);
     documents.push(await getDocument(readme,rev));
   }
+  // A shard may mix records from different canonical sources. Scan only the
+  // visible sections explicitly linked from this invocation's selected result
+  // indexes; a direct link is navigation evidence, not proof of record ownership.
+  const linkedDetails = [], detailCoverage = [];
+  if (includeDetails) {
+    const linked = new Map();
+    const canonicalPaths = new Set(Object.values(singleSources).filter(p => p.startsWith("results/")));
+    for (let i=0; i<sources.length; i++) {
+      if (!canonicalPaths.has(sources[i])) continue;
+      const lines = documents[i].split(/\r\n|\n|\r/), visible = visibleLines(lines);
+      for (let j=0; j<lines.length; j++) {
+        if (!visible[j]) continue;
+        for (const m of lines[j].matchAll(/\]\((?:\.\/)?(catalog-details-[0-9]{8}-[a-z0-9-]+\.md)#(entry-[A-Za-z0-9._-]+)\)/g)) {
+          if (!linked.has(m[1])) linked.set(m[1], {anchors:new Set(), from:new Set()});
+          const e = linked.get(m[1]); e.anchors.add(m[2]); e.from.add(sources[i]);
+        }
+      }
+    }
+    for (const [name,e] of linked) linkedDetails.push({name,linkedSections:e.anchors.size,linkedFrom:[...e.from]});
+    if (detailFiles !== null) for (const name of detailFiles)
+      if (!linked.has(name)) throw Error("Detail file is not linked from selected results indexes: "+name);
+    const selected = [...linked].filter(([name]) => detailFiles === null || detailFiles.includes(name));
+    if (selected.length > maxDetailFiles)
+      throw Error("Detail-file budget exhausted; use detailFiles:[] to discover exact linked names, then select files or narrow scope at this revision.");
+    // Read each selected file once, never recursively follow links inside it.
+    for (const [name,e] of selected) {
+      const path = "results/"+name;
+      const f = (await client.mcp__GitHub__fetch_file({repository_full_name:repository,path,ref:rev})).result;
+      if (!f || typeof f.content !== "string" || f.encoding !== "utf-8" || f.git_lfs_pointer ||
+          !/^[0-9a-f]{40}$/.test(f.sha ?? "") || f.content.includes("\0") ||
+          f.content.startsWith("version https://git-lfs.github.com/spec/v1"))
+        throw Error("Incomplete pinned detail document: "+path);
+      // The optional immutable index helper can also independently hash the
+      // shard text, when pasted alongside this function.
+      if (typeof gitTextBlobIdentity === "function" && gitTextBlobIdentity(f.content).sha !== f.sha)
+        throw Error("Detail blob identity mismatch: "+path);
+      const lines = f.content.split(/\r\n|\n|\r/), visible = visibleLines(lines), markers = [];
+      for (let j=0; j<lines.length; j++) if (visible[j])
+        for (const m of lines[j].matchAll(/<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"><\/a>/g))
+          markers.push({anchor:m[1],literal:m[0],line:j});
+      const keep = new Uint8Array(lines.length);
+      for (const anchor of e.anchors) {
+        const hits = markers.filter(m => m.anchor === anchor);
+        if (hits.length !== 1 || lines[hits[0].line].trim() !== hits[0].literal)
+          throw Error("Missing, ambiguous or non-standalone detail anchor: "+path+"#"+anchor);
+        const hit = hits[0], next = markers.find(m => m.line > hit.line);
+        keep.fill(1, hit.line, next?.line ?? lines.length);
+      }
+      // Blank unrelated sections, including their links and pins, rather than
+      // deleting lines; source references still point to the original file.
+      documents.push(lines.map((line,j) => keep[j] && visible[j] ? line : "").join("\n"));
+      sources.push(path);
+      detailCoverage.push({path,blob:f.sha,scannedSections:e.anchors.size,linkedFrom:[...e.from]});
+    }
+  }
   function normalize(path) {
     const out = [];
     for (const part of path.split("/")) {
@@ -112,19 +190,11 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
   let malformedEncoding = 0;
   const matchingLines = sources.map(()=>new Set());
   for (let i=0;i<documents.length;i++) {
-    let fence = null;
     const directory = sources[i].slice(0,sources[i].lastIndexOf("/"));
-    const lines = documents[i].split(/\r\n|\n|\r/);
+    const lines = documents[i].split(/\r\n|\n|\r/), visible = visibleLines(lines);
     for (let j=0;j<lines.length;j++) {
       const line = lines[j];
-      const marker = line.match(/^\s*(`{3,}|~{3,})/);
-      if (marker) {
-        const token = marker[1];
-        if (!fence) fence = token;
-        else if (token[0]===fence[0] && token.length>=fence.length) fence=null;
-        continue;
-      }
-      if (fence) continue;
+      if (!visible[j]) continue;
       const pinByIndex = new Map(Array.from(line.matchAll(PIN), m=>[m.index,m[2].toLowerCase()]));
       for (const match of line.matchAll(/\]\(([^()\s]+)\)/g)) {
         const raw = match[1];
@@ -164,6 +234,7 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
     revision:rev,root,treeMode,treeTraversal,
     browserBase:"https://github.com/"+repository,
     scope,problemReadmeTracked,readmeIncluded,sources,
+    includeDetails,linkedDetails,detailCoverage,detailComplete:includeDetails&&detailCoverage.length===linkedDetails.length,
     summary:{trackedNonDirectories:subtree.filter(e=>e.type!=="tree").length,linkedTargets:linked.size,missingLinkedTargets:[...linked.keys()].filter(p=>!entries.has(p)).length,matchingLinesBySource:matchingLines.map(s=>s.size),malformedPercentEncodedLinksSkipped:malformedEncoding,explicitLocalReviewPins:pinCounts},
     page:{includeUnlinked,offset,limit,total:rows.length,nextOffset:offset+limit<rows.length?offset+limit:null},
     rows:rows.slice(offset,offset+limit)

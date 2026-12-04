@@ -35,7 +35,7 @@ async function runTests(problemDossier) {
     },
     async mcp__GitHub__fetch_file({path,ref}) {
       reads++;assert(ref===rev&&path in docs,"unexpected or unpinned document "+path);
-      return {result:{content:docs[path],encoding:"utf-8"}};
+      return {result:{content:docs[path],encoding:"utf-8",sha:actual}};
     }
   };
   const result=await problemDossier({slug:"demo",includeUnlinked:true},mock);
@@ -122,7 +122,74 @@ async function runTests(problemDossier) {
   await reject(()=>problemDossier({slug:"demo",revision:rev,treeMode:"direct"},mock),/Inconsistent tree identity/);
   wrongDirectSha=false;trees[evidenceTree]=[nested,nested];
   await reject(()=>problemDossier({slug:"demo",revision:rev,treeMode:"direct"},mock),/duplicate direct tree entry/);
-  return "connector dossier: full scan, partition, pagination and complete-tree fallback assertions passed";
+  // A mixed shard contains multiple records for the same problem. Only the
+  // exact linked sections enter a selected scope, not every record in the file.
+  const shard="catalog-details-20261204-test.md", second="catalog-details-20261204-second.md";
+  const shardPath="results/"+shard, secondPath="results/"+second;
+  docs["results/candidate-solutions.md"]=[
+    "[forward]("+shard+"#entry-candidate)",
+    "[repeat](./"+shard+"#entry-candidate)",
+    "~~~md",
+    "~~~ not a closing fence",
+    "[fenced]("+shard+"#entry-unrelated)",
+    "~~~",
+    "[second]("+second+"#entry-second)"
+  ].join("\n");
+  docs["results/partial-results.md"]="[partial]("+shard+"#entry-partial)";
+  docs["results/README.md"]+="\n[root cross-reference]("+shard+"#entry-candidate)";
+  docs[shardPath]=[
+    "# Shard",
+    '<a name="entry-candidate"></a>',
+    "### Candidate",
+    "[certificate](../problems/demo/hidden.md) blob "+actual,
+    "~~~",
+    "~~~ invalid closing suffix",
+    "[fenced evidence](../problems/demo/false.md) blob "+other,
+    '<a name="entry-candidate"></a>',
+    "~~~",
+    '<a name="entry-partial"></a>',
+    "### Partial",
+    "[partial only](../problems/demo/partial.md) blob "+other,
+    '<a name="entry-unrelated"></a>',
+    "[unrelated](../problems/demo/unrelated.md) blob "+actual
+  ].join("\r\n");
+  docs[secondPath]=['<a id="entry-second"></a>',"[second](../problems/demo/second.md) blob "+actual].join("\n");
+  // Restore a complete fixture after earlier deliberately malformed tree tests.
+  trees[evidenceTree]=[nested];
+  recursiveTruncated=false;
+  const baselineDetails=await problemDossier({slug:"demo",revision:rev,scope:"candidate"},mock);
+  assert(!baselineDetails.includeDetails&&!baselineDetails.rows.length&&!baselineDetails.detailComplete,"default scope unexpectedly follows shards");
+  const opts={slug:"demo",revision:rev,scope:"candidate",includeDetails:true};
+  const discover=await problemDossier({...opts,detailFiles:[]},mock);
+  assert(discover.linkedDetails.length===2&&!discover.detailComplete&&discover.detailCoverage.length===0,"discovery-only coverage wrong");
+  const selected=await problemDossier({...opts,detailFiles:[shard]},mock);
+  assert(!selected.detailComplete&&selected.detailCoverage.length===1&&selected.detailCoverage[0].blob===actual,"selected detail coverage wrong");
+  const hidden=selected.rows.find(r=>r.path==="hidden.md");
+  assert(hidden&&hidden.kind==="missing"&&hidden.refs.length===1&&hidden.refs[0][1][0]===4,"original detail line location lost");
+  assert(selected.sources[hidden.reviewPins[0].source]===shardPath&&hidden.reviewPins[0].line===4&&hidden.reviewPins[0].expected===actual,"detail pin association lost");
+  assert(selected.rows.length===1&&selected.detailCoverage[0].scannedSections===1,"unselected or fenced detail leaked");
+  const complete=await problemDossier(opts,mock);
+  assert(complete.detailComplete&&complete.rows.length===2&&complete.summary.explicitLocalReviewPins.missing===2,"complete detail scope omitted linked record");
+  const paged=await problemDossier({...opts,offset:1,limit:1},mock);
+  assert(paged.rows.length===1&&paged.page.total===2&&paged.page.nextOffset===null,"detail pagination failed");
+  const combined=await problemDossier({slug:"demo",revision:rev,includeDetails:true},mock);
+  assert(combined.detailComplete&&combined.detailCoverage.find(x=>x.path===shardPath).scannedSections===2,"combined scope failed to deduplicate shared link or include partial");
+  assert(combined.rows.find(x=>x.path==="hidden.md").refs.length===1&&combined.rows.some(x=>x.path==="partial.md")&&!combined.rows.some(x=>x.path==="unrelated.md"||x.path==="false.md"),"mixed shard scope leakage or duplicate evidence");
+  const partial=await problemDossier({slug:"demo",revision:rev,scope:"partial",includeDetails:true},mock);
+  assert(partial.rows.length===1&&partial.rows[0].path==="partial.md","partial scope included candidate record");
+  await reject(()=>problemDossier({...opts,maxDetailFiles:1},mock),/budget exhausted/);
+  await reject(()=>problemDossier({...opts,detailFiles:["catalog-details-20261204-unlinked.md"]},mock),/not linked/);
+  await reject(()=>problemDossier({...opts,includeDetails:false,detailFiles:[shard]},mock),/includeDetails is required/);
+  await reject(()=>problemDossier({...opts,scope:"local"},mock),/selected results indexes/);
+  const original=docs[shardPath];
+  docs[shardPath]=original.replace('<a name="entry-candidate"></a>','<a name="entry-removed"></a>');
+  await reject(()=>problemDossier(opts,mock),/Missing, ambiguous/);
+  docs[shardPath]=original+'\n<a id="entry-candidate"></a>\n';
+  await reject(()=>problemDossier(opts,mock),/Missing, ambiguous/);
+  docs[shardPath]=original.replace('<a name="entry-candidate"></a>','- <a name="entry-candidate"></a> inline');
+  await reject(()=>problemDossier(opts,mock),/non-standalone/);
+  docs[shardPath]=original;
+  return "connector dossier: full scan, partition, pagination, complete-tree fallback and exact scoped detail-section assertions passed";
 }
 
 runTests(problemDossier).then(console.log).catch(e=>{console.error(e);process.exitCode=1;});
