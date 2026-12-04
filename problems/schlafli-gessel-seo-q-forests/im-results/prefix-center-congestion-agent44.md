@@ -144,3 +144,25 @@ Exact rational values and convenient upward roundings of C are:
 In particular for displacement at most d every possible counterexample with H>=100 has n+binom(m,2)<2.479d, whereas H<=9 is impossible by the [displacement-20 theorem](prefix-displacement20-agent10.md), and 10<=H<100 requires n<68H/25+13<283 by the [conjugate-pole theorem](prefix-conjugate-poles-agent10.md). Thus n<max(283,2.479d) universally, and d>=115 gives n<2.479d. For comparison the earlier uniform cutoff for d>=27 was n<(272/45)d+13. This corollary does not assert existence of a counterexample, nor prove all displacement d; it is an exact smaller region for exhaustive proofs, and (7) includes a useful quadratic order penalty.
 
 [Exact rational replay](../sims/prefix_center_congestion_agent44.py) additionally checks all eight constants and their upward roundings.
+
+## 5. Moderate-row extension and stronger global cutoff
+
+The only elementary comparison requiring the displayed lower limit H>=100 in section 1 was (h+4)^p/h <= (H+4)^p/H. It already holds for H>=16 and all 1<=h<=H: for p=2 the ratio h+8+16/h is convex and its value at H>=16 is at least its value 25 at h=1; for p>=6 the derivative is nonnegative for h>=1. All other arguments of sections 1--3 apply verbatim, including the original moment envelopes. The following EXACT terminating rationals give further rank and diagonal certificates (lambda_R for (5), lambda_D for (6)):
+
+| H0 | N0 | lambda_R | a | lambda_D | gamma | upward bound C |
+|---:|---:|---:|---:|---:|---:|---:|
+|16|3.650|.765|.308|.517|2.717|4.232|
+|20|3.320|.799|.342|.562|2.428|3.782|
+|30|2.890|.860|.397|.632|2.070|3.214|
+|40|2.680|.880|.430|.673|1.924|2.955|
+|50|2.550|.890|.452|.701|1.836|2.798|
+|60|2.460|.900|.468|.721|1.778|2.692|
+|70|2.400|.910|.480|.736|1.735|2.618|
+|80|2.350|.915|.489|.748|1.703|2.561|
+|90|2.310|.920|.497|.757|1.678|2.514|
+
+These 18 scalar positivity comparisons and nine rational cutoff comparisons are checked by the appended exact replay. The tradeoff (1) and necessary counterexample bound (7) hold for each row as well. In particular H>=30 implies n+binom(m,2)<3.214 Delta, whereas H<30 either has no counterexample (H<=9) or n<68*29/25+13=91.88. H>=20 implies n+binom(m,2)<3.782 Delta, whereas H<20 requires n<68*19/25+13=64.68 or has no counterexample. Together with displacement<=20 already proved, for every d>=21 the global counterexample cutoff improves to
+
+    n < min(3.782 d, max(92,3.214 d), max(283,2.479 d)).
+
+For example at d=21 it is n<79.422, and at d=31 it is n<99.634. This is a new exact analytic restriction rather than an exhaustive computation for displacement 21 or above. Earlier sufficient conditions remain independently applicable.

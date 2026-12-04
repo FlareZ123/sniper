@@ -313,3 +313,5 @@ Direct moment proof c421684a387fb3d571707ce4c2d3a438a9e8d655, im-results/prefix-
 
 
 Finite-to-infinite corollary in prefix-center-congestion-agent44.md section 4: combine rank N0 and near-diagonal tradeoff at x*= (2(N0-1)+2gamma a)/(N0-1+2gamma), concavity of quadratic after dividing by x=Delta/S. Necessary counterexample bound n+binom(m,2)<C Delta, C<=2.479 for H>=100, 2.140 for H>=1000, 2.082 for H>=100000. Universal n<max(283,2.479d) for displacement <=d (previous n<272d/45+13); H<10 covered by displacement20, 10<=H<100 by conjugate-pole cutoff. Exact replay appended. No new displacement census.
+
+Moderate-row extension (section 5): row-size elementary comparison holds H>=16, not just 100; exact extra 18 scalar comparisons plus 9 cutoff constants cover H0=16,20,30,40,50,60,70,80,90. For all d>=21 a possible counterexample has n<min(3.782d,max(92,3.214d),max(283,2.479d)), e.g. d=21 n<=79, d=31 n<=99. No new displacement scan; independent review pending.

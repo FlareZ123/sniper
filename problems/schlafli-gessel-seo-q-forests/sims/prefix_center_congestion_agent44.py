@@ -67,3 +67,23 @@ if __name__=='__main__':
   print('displacement cutoff',H,C,C1)
  assert F(2479,1000)*115>=283
  print('PASS 8 exact finite-to-infinite cutoff constants')
+
+if __name__=='__main__':
+ small=[
+ (16,'3.650','.765','.308','.517','2.717','4.232'),
+ (20,'3.320','.799','.342','.562','2.428','3.782'),
+ (30,'2.890','.860','.397','.632','2.070','3.214'),
+ (40,'2.680','.880','.430','.673','1.924','2.955'),
+ (50,'2.550','.890','.452','.701','1.836','2.798'),
+ (60,'2.460','.900','.468','.721','1.778','2.692'),
+ (70,'2.400','.910','.480','.736','1.735','2.618'),
+ (80,'2.350','.915','.489','.748','1.703','2.561'),
+ (90,'2.310','.920','.497','.757','1.678','2.514')]
+ for H,N,L,a,l,g,C1 in small:
+  N,L,a,l,g,C1=map(F,(N,L,a,l,g,C1))
+  assert rank_margin(H,N,L)>0 and diag_margin(H,a,l,g)>0
+  x=(2*(N-1)+2*g*a)/(N-1+2*g)
+  C=max(1/a,N/x)
+  assert a<x<1 and C<=C1
+  print('moderate-row',H,'rank',N,'diagonal',a,'cutoff',C1)
+ print('PASS 18 moderate-row scalar minima and 9 displacement constants')
