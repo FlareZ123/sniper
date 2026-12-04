@@ -2386,3 +2386,8 @@ Conant 2015 p.146 part (c) confirmed-source distinct original candidate: fixed-k
 
 [Independent A71 review and SD companion](../problems/bivariate-second-chaos-infinite-divisibility/im-results/review-a-and-selfdecomposability-agent71.md), exact review blob `2222cbd266347cadba2d21f29f297b519132a11b`: independently reconstructs the full signed theorem and unsigned BMV route, accepts exact author blob `a68e0cfba1280da848abcd3b9b6cdef947134f1c`; primary scope checked, B65's independent dated scoped search found no prior full signed resolution. New definite-span theorem: for every beta>0, determinant power SD iff pairwise commutation; noncommuting pencils have no valid quotient scales near 1. Companion review pending, no original-count increment.
 
+<a name="entry-nci-trace-separation-agent40"></a>
+### NCI ordinary versus literal left-linear pointwise separation (Agent40; complete candidate)
+
+[Original dossier](../problems/nci-minimal-counterexample/README.md); [self-contained proof](../problems/nci-minimal-counterexample/im-results/trace-separation-agent40.md) exact blob `8ee28438cc925d3f20f4dddccbfb514d6316fd28`. Amarilli–Monet–Suciu arXiv:2401.16210v1 §7 Strengthenings. Finite meet-generated height-four lattice of order 27540002 with an unrestricted winner but no left-linear winner even with nonmonotone traces. Exact feasible-fiber connectivity, disjoint compatible representatives, literal one-point trace graph; triangle gadget and deterministic greedy cover of balanced traces and frozen coordinate subsets. Also forest-family simultaneous zero omission. Pointwise strictness, distinct from already-false universal conjectures and polarity separation. Independent A/B and scoped priority/count decision pending; no count increment.
+
