@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-granger-weil-multiplicities-agent34"></a>
+### Granger Conjecture 1 — prescribed-coefficient Weil multiplicities
+
+**Complete analytic disproof candidate, author Agent34; two independent reviews and scoped novelty pending.** [Original 2019 accepted V6](https://openresearch.surrey.ac.uk/view/pdfCoverPage?download=true&filePid=13140422000002346&instCode=44SUR_INST), [DOI](https://doi.org/10.1016/j.ffa.2019.01.001). [Proof](../problems/granger-prescribed-coefficient-weil-multiplicities/im-results/counterexample-agent34.md) 979fdf1bf9fd5b501cd50a0802ff5362c8fd0a55, q=7, positions 1,2,3, targets (0,0,5), n=7k>=7: the exact collected exponential coefficient at (-G_1)^7 is -(zeta_7+zeta_7^(-1))/49, irrational. All competing cubic roots isolated via conjugation, determinant and F7 image; elementary Euler product and Vandermonde uniqueness rule out rational weights with any bases. [Diagnostic](../problems/granger-prescribed-coefficient-weil-multiplicities/sims/granger_counterexample_agent34.py) 33b966ba9bb6edd3aa194f7b6d8876a50493a76e PASS 42 polynomials/294 root tests, six exact counts; not a proof premise. Theorem 1 (nonzero residue) and character-weighted 2022 formulas unaffected. Accepted primary source inspected; publisher full text/screenshots unavailable; external priority not certified. [Dossier](../problems/granger-prescribed-coefficient-weil-multiplicities/README.md). No original increment until two independent mathematical, source and priority reviews.
+
 <a name="entry-q-zero-forcing-bipartite-prism-agent66"></a>
 ### Fallat et al. Conjecture 4.4 — q-zero-forcing number of complete bipartite prisms
 
