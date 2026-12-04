@@ -1,0 +1,20 @@
+[
+  {
+    "file": "../../im-results/reconfiguration-agent46/rainbow-star-switch-distance.md",
+    "bytes": 14429,
+    "sha256": "a201a250594ef08a2fc0f9e860e540c002054f7646df47722130944e6cfc5c65",
+    "git_blob": "af5e2adfaf63b86347fefa35ae815a6b0a808365"
+  },
+  {
+    "file": "rainbow-star-switch-check.cpp",
+    "bytes": 4005,
+    "sha256": "b8a103604ad0bc245f377144e6f4d7a4d51dab906c69db58404aa92fb9b30624",
+    "git_blob": "be4a940939d99a502c431f01f53ba52ee6ed8851"
+  },
+  {
+    "file": "rainbow-star-switch-check.txt",
+    "bytes": 665,
+    "sha256": "b9f8882b316a4a362f08fc1c5e86942b7c4596d31778b5772441e9368b534d6d",
+    "git_blob": "8116c06165905f344563a90dba06ce5a129fa28b"
+  }
+]

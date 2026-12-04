@@ -16,7 +16,7 @@ where $\operatorname{ce}$ is cograph edge-edit distance. A partial cograph-editi
 \left\lfloor\frac{(n-1)(3n-2)}4\right\rfloor
 \]
 
-for distance to any prescribed monochrome. Together these establish the sharp leading monochromatic eccentricity $(3/4+o(1))n^2$ for every palette of at least three colours. Already-target-coloured edges can require temporary deletion; we determine an exact four-parameter family and give general weighted activation bounds. We characterize erasure-only geodesics by a polynomial cograph-completion test. Finally, exhaustive orbit-reduced breadth-first searches establish unrestricted-palette diameters $4,9,16$ for orders $3,4,5$, and the three-colour order-six diameter $19$. The all-order full-diameter problem remains open here.
+for distance to any prescribed monochrome. Together these establish the sharp leading monochromatic eccentricity $(3/4+o(1))n^2$ for every palette of at least three colours. Already-target-coloured edges can require temporary deletion; we determine an exact four-parameter family and give general weighted activation bounds. We characterize erasure-only geodesics by a polynomial cograph-completion test. Explicit disjointly relabelled nested colourings have exact distance $(n-1)^2$ for every order. Switching a fresh monochromatic star while restoring a binary interior $G$ on $s$ vertices has exact distance $2s-1+2\operatorname{te}(G)$, where $\operatorname{te}$ is threshold-edit distance. This yields quadratic detours for endpoints differing on only one star. Exhaustive orbit-reduced breadth-first searches establish unrestricted-palette diameters $4,9,16$ for orders $3,4,5$, and the three-colour order-six diameter $19$. A matching all-order upper bound for the full diameter remains open here.
 
 ## Scope, definitions and evidence
 
@@ -631,11 +631,11 @@ The source enforces its supported ranges and does not attempt an unrestricted-pa
 
 The diagnostic files named above are the exact captured outputs. Their state, edge and orbit counts are part of the certificate of coverage. The independent all-state backtracking is essential: connectivity is observed during BFS and is not assumed to establish coverage.
 
-### 6. An all-order path for the nested family
+### 6. Exact all-order distance for the nested family
 
 For ordered vertices 1,...,n, give edge ij with i<j the initial colour a_i, where a_1,...,a_{n−1} are distinct. Give it the final colour b_i, where the b_i are distinct and disjoint from the initial palette. Both colourings are Gallai: in a triangle i<j<l the two edges from i have the same colour.
 
-There is an explicit path of length (n−1)². First change the star of vertex 1 from a_1 to b_1, leaving all other edges unchanged:
+The exact distance is (n−1)², even if intermediate states may use arbitrarily many additional colours. The complete proof appears in Part V of this manuscript. Here is the explicit path attaining that length. First change the star of vertex 1 from a_1 to b_1, leaving all other edges unchanged:
 
 1. For j=2,...,n−1 in increasing order, recolour edge 1j to a_j.
 2. Recolour edge 1n to b_1.
@@ -647,13 +647,311 @@ This costs 2n−3 moves. The interior nested colouring is unchanged and remains 
 
     sum_{r=2}^n (2r−3) = (n−1)².
 
-The full enumerations show that these nested endpoints attain the unrestricted diameter for n=3,4,5. At this checkpoint, neither the matching lower bound for all n nor the universal diameter upper bound (n−1)² has been established here. They are explicit research questions, not consequences of the finite data. The separate monochromatic eccentricity theorem has sharp leading constant 3/4; it does not settle this full-diameter question.
+The lower bound follows by induction and palette convexity. Deleting any one vertex from a path of length L yields a nested path on n−1 vertices. Every global move occurs in n−2 of those restrictions, so
+
+    (n−2)L ≥ n(n−2)²,
+
+and L ≥ (n−1)²−1. Equality would make every vertex-deleted restriction a shortest path. Such a restriction cannot use a colour outside its endpoint palette. Intersecting these palette constraints for the last three vertices i=n−2,j=n−1,k=n forces edges ij and ik to use only {a_i,b_i}, and edge jk to use only the disjoint pair {a_j,b_j}. The first two edges must therefore be equal in every state, although they must both change from a_i to b_i. Single-edge moves cannot accomplish this. Equality is impossible, proving L ≥ (n−1)².
+
+Consequently the unrestricted-palette diameter satisfies D_n ≥ (n−1)² for every n≥2. The full enumerations show equality for n=3,4,5. The universal upper bound D_n ≤ (n−1)² has not been established here; it remains a separate question. The monochromatic eccentricity theorem has sharp leading constant 3/4 and supplies a different bound, without settling that full-diameter question.
+
+## V. Exact all-order distance for nested colourings
+
+### Theorem
+
+Let the vertices of a complete graph be ordered 1,...,n, with n>=2. Let
+
+    a_1,...,a_(n-1), b_1,...,b_(n-1)
+
+be 2n-2 pairwise distinct colours. Define two edge colourings, for i<j, by
+
+    A(ij)=a_i,   B(ij)=b_i.
+
+Both are Gallai colourings: in a triangle i<j<k the two edges incident with i have the same colour. A legal move changes one edge while preserving the absence of rainbow triangles. Intermediate states need not use every palette colour.
+
+**The exact distance from A to B is (n-1)^2.** This remains true in any larger ambient palette, including an infinite palette.
+
+In particular, for a palette with at least 2n-2 colours, the full reconfiguration diameter is at least (n-1)^2. This theorem establishes the exact distance of the stated pair; it does not assert the matching upper bound for the full reconfiguration graph.
+
+### 1. Palette convexity
+
+**Lemma.** Let two Gallai colourings use colours only from a nonempty set S. Every shortest single-edge path between them uses colours only from S.
+
+**Proof.** Suppose a shortest path first introduces a colour x outside S, changing an edge from a colour s in S to x. Apply a map of palettes fixing S pointwise and sending x to s; send any other outside colour to any member of S. Merging colours preserves the Gallai property, because it cannot increase the number of colours in any triangle. Every move projects to a single-edge move or a no-operation. The endpoints are unchanged and the first x-introduction becomes a no-operation. Deleting projected no-operations gives a strictly shorter path between the same endpoints, a contradiction. ∎
+
+This elementary lemma applies to any vertex restriction that is itself a shortest path. It does not require the original full-vertex path to use a prescribed number of colours.
+
+### 2. Constructive upper bound
+
+We first change every edge incident with vertex 1 to b_1 while keeping the colouring of vertices 2,...,n unchanged. This costs 2n-3 moves:
+
+1. For j=2,...,n-1 in increasing order, change colour(1j) from a_1 to a_j.
+2. Change colour(1n) from a_1 to b_1.
+3. For j=n-1,...,2 in decreasing order, change colour(1j) from a_j to b_1.
+
+To check the first phase, consider a triangle 1<j<k. Its internal edge jk has colour a_j. If 1j has already changed, it also has colour a_j. If 1j has not changed, neither has 1k, so both root edges still have colour a_1. Thus the triangle has two equal edge colours throughout that phase.
+
+The middle move is safe because, for every j<n, both 1j and jn have colour a_j. During the final decreasing-order phase, a triangle 1<j<k either has both root edges already in b_1, or its two edges at the smaller unprocessed vertex have the same a-colour. Again no rainbow triangle occurs.
+
+Now vertex 1 sees every other vertex in colour b_1. Recursively transform the induced nested colouring on vertices 2,...,n to its target. The uniform exterior colour b_1 means every internal legal move remains legal in the full graph. The recurrence is
+
+    U(2)=1,   U(n)=2n-3+U(n-1),
+
+and hence U(n)=(n-1)^2. Every move uses an endpoint-palette colour.
+
+### 3. Lower bound by vertex deletion
+
+We prove the lower bound by induction on n, allowing any ambient palette. The case n=2 requires one edge change and is immediate.
+
+Suppose n>=3 and the theorem has been established on n-1 vertices. Let a legal path from A to B have length L. For each vertex v, let d_v be the number of path moves on edges incident with v. Delete vertex v from every state and discard the resulting no-operations. This yields a path of length L-d_v between disjointly relabelled nested colourings on n-1 vertices. By induction,
+
+    L-d_v >= (n-2)^2.
+
+Every move is incident with exactly two vertices, so sum_v d_v=2L. Summing the n inequalities gives
+
+    (n-2)L >= n(n-2)^2,
+
+and therefore
+
+    L >= n(n-2) = (n-1)^2-1.
+
+It remains to exclude equality. If L=n(n-2), every vertex-deleted restriction has length exactly (n-2)^2, and is therefore a shortest path between its endpoints. Palette convexity applies to every such restriction.
+
+For r<n, deleting vertex r removes both colours a_r,b_r from the endpoint palettes of that restriction: in either endpoint colouring they occur only on edges whose smaller endpoint is r. Deleting vertex n instead removes a_(n-1),b_(n-1), because each occurs only on the last edge (n-1)n.
+
+Consider the last three vertices
+
+    i=n-2,   j=n-1,   k=n.
+
+The restrictions force the following palette constraints at every time of the purported equality path:
+
+- Edge ij can use only a_i or b_i. Deleting k excludes the row-j pair; deleting every vertex r outside {i,j,k} excludes its row-r pair. These are all the other endpoint-palette colours. Any ambient colour outside all endpoint palettes is also excluded by these shortest restrictions.
+- Edge ik can likewise use only a_i or b_i. Here deleting j excludes the row-j pair, while the other vertex deletions exclude their respective pairs.
+- Edge jk can use only a_j or b_j. Deleting each r outside {j,k} excludes its row-r pair.
+
+The pairs {a_i,b_i} and {a_j,b_j} are disjoint. Since triangle ijk must remain non-rainbow, its first two edges must always have equal colours:
+
+    colour(ij)=colour(ik).
+
+They start both equal to a_i and finish both equal to b_i. No single-edge move can change that common value while maintaining the equality. This contradiction rules out L=n(n-2).
+
+Because L is integral, L>=(n-1)^2. Together with the construction this proves the theorem. ∎
+
+### 4. Scope and consequences
+
+The pair is completely explicit; no random-graph existence argument is needed. Its distance is n^2-2n+1, so it supplies an explicit family with distance asymptotic to n^2 as the available palette grows with n.
+
+The previously established binary cograph-editing construction gives a separate asymptotic lower bound with a fixed four-colour palette. The present theorem is stronger in its exact finite distance and explicit construction, but has a different palette requirement. Neither statement alone proves the full diameter upper bound (n-1)^2.
+
+Small exact diameter diagnostics n=3,4,5 are consistent with equality of the full unrestricted-palette diameter and (n-1)^2. They are unnecessary for the proof above. The induction resolves the nested family's unlimited-order statement directly and removes the need for a larger finite census of that family.
+
+The argument assumes single-edge moves and allows colours to disappear from intermediate states. Mandatory surjectivity throughout would define a different reconfiguration problem.
+
+## VI. Exact star switching and threshold editing
+
+### 1. Statement
+
+Let G be a simple graph on a labelled set V of s>=1 vertices. On the complete graph with vertex set V together with one new vertex z, define two edge colourings A and B as follows:
+
+- Both colour an internal pair uv red if uv is an edge of G, and blue otherwise.
+- In A every edge zv has colour c.
+- In B every edge zv has colour d.
+
+Here red, blue, c and d are pairwise distinct. Both endpoint colourings have no rainbow triangle. A legal move changes one edge and preserves the absence of rainbow triangles. Intermediate states may change internal edges, may use arbitrary additional colours, and need not use every colour in the palette.
+
+Write te(G) for the minimum number of edge additions and deletions needed to make G a threshold graph. Then
+
+    dist(A,B) = 2s-1 + 2 te(G).
+
+The endpoint Hamming distance is only s. The formula therefore measures a necessary detour through internal edges which are identical at the two endpoints.
+
+The proof gives more than the distance: every shortest path uses exactly 2s-1 star moves and exactly 2te(G) internal moves. The internal pairs it changes form an optimum threshold-editing set, and every such pair changes exactly twice.
+
+### 2. Threshold editing as an ordering problem
+
+A graph is threshold if it can be built by adding one isolated or universal vertex at a time. Equivalently, it has an ordering v_1,...,v_s in which, for every i<s, all pairs v_i v_j with j>i have the same red-blue colour. This equivalence follows by reversing the construction order.
+
+For a fixed ordering, let a_i and b_i count the original red and blue pairs from v_i to later vertices. Turning row i into one colour costs min(a_i,b_i) edits. Different rows are disjoint sets of pairs, so their costs add independently. Therefore
+
+    te(G) = min over vertex orders of sum_(i=1)^(s-1) min(a_i,b_i).       (1)
+
+This also gives the subset recurrence used in the diagnostic:
+
+    T(empty)=0,
+    T(S)=min_(v in S) [T(S\{v}) + min(deg_(G[S])(v), |S|-1-deg_(G[S])(v))].
+
+The definition and the classical threshold-graph terminology agree with Drange, Dregi, Lokshtanov and Sullivan, *On the Threshold of Intractability*, introductory definition on page 2. Their Proposition 2.2 also characterizes threshold graphs by excluding induced P4, C4 and 2K2; that characterization is not needed for the proof here. See the primary references below.
+
+### 3. Upper bound
+
+Choose a threshold graph F differing from G on exactly te(G) pairs. While every star edge has colour c, recolour precisely those internal pairs from red to blue or vice versa, in any order. Every internal triangle continues to use only red and blue; every triangle containing z has two c-edges. Thus this phase is legal and costs te(G).
+
+Choose a threshold elimination order v_1,...,v_s of F. Let x_i be the common red or blue colour on pairs from v_i to later vertices, for i<s. Keep the entire interior fixed as F and perform:
+
+1. For i=1,...,s-1 in increasing order, change zv_i from c to x_i.
+2. Change zv_s from c to d.
+3. For i=s-1,...,1 in decreasing order, change zv_i from x_i to d.
+
+During the increasing phase, for a triangle z,v_i,v_j with i<j, either both star edges are still c, or the edge zv_i already has the same colour x_i as v_i v_j. During the middle move, each third vertex v_i has both edges to z and v_s in x_i. During the decreasing phase, either both star edges are d, or zv_i still agrees with the internal pair v_i v_j in colour x_i. Every move is therefore legal. The star phase costs 2s-1.
+
+Finally, with the entire star now d, undo the te(G) internal red-blue edits. This is legal for the same reason as the initial editing phase and restores exactly the required endpoint B. Hence
+
+    dist(A,B) <= te(G) + (2s-1) + te(G).
+
+### 4. Lower bound: first departures from c
+
+Consider any legal path from A to B, in any ambient palette. Order the vertices as v_1,...,v_s by the first time their star edge leaves colour c. Each star edge must leave c because its final colour is d, and these first-departure times are distinct because moves change one edge.
+
+Let x_i != c be the colour to which zv_i changes at that first departure. Let r be the number of indices with x_i=d. A star edge whose first departure is to any other colour must change at least twice before ending in d. Thus the number of star moves is at least
+
+    2s-r.                                                        (2)
+
+At the first departure of zv_i, all later star edges zv_j, j>i, still have colour c. Immediately after that move, triangle z,v_i,v_j has star colours x_i and c, which are distinct. Its internal pair must consequently have colour in {x_i,c}.
+
+The original internal pair has colour red or blue, never c. If its original colour differs from x_i, it must already have been changed by that time. Since its final colour is again its original colour, it must change at least twice during the full path.
+
+Let e_i be the number of original pairs from v_i to later vertices whose colours differ from x_i. Assigning each internal pair to its earlier endpoint avoids double counting. The number of internal moves is at least
+
+    2 sum_i e_i.                                                 (3)
+
+This argument explicitly allows an internal pair to have temporary colour c rather than x_i: either possibility differs from its original colour whenever that pair is counted. No assumption that the interior stays binary is made.
+
+Combining (2) and (3), a path of length L satisfies
+
+    L >= 2s + sum_i (2e_i - indicator[x_i=d]).                    (4)
+
+For each nonempty row i<s, put t_i=a_i+b_i=s-i. There are three cases:
+
+- If x_i is red or blue, then e_i is b_i or a_i, respectively, and the row contribution is at least 2min(a_i,b_i).
+- If x_i=d, then e_i=t_i, so the contribution is 2t_i-1. Since t_i>=1, this is strictly greater than 2min(a_i,b_i).
+- If x_i is any other colour, then e_i=t_i and the contribution is 2t_i, again at least 2min(a_i,b_i).
+
+The last row is empty; its contribution is at least -1. Therefore (4) and (1) imply
+
+    L >= 2s-1 + 2 sum_(i<s) min(a_i,b_i)
+      >= 2s-1 + 2te(G).
+
+Together with the explicit path, this proves the exact formula. The lower bound already permits arbitrarily many additional colours, so no palette reduction assumption is needed. ∎
+
+### 5. Structure of every shortest path
+
+All inequalities in the lower-bound proof must be equalities for a shortest path. Consequently:
+
+1. The first-departure order minimizes the ordering expression (1).
+2. For every nonempty row, x_i is a red-blue majority colour for that row; either choice is allowed when the counts tie.
+3. Only the last vertex in this order first departs directly from c to d.
+4. Every other star edge changes exactly twice, first from c to its row-majority colour and finally to d. The last star edge changes exactly once.
+5. Exactly te(G) internal pairs change. They are precisely the pairs disagreeing with the chosen optimum threshold colouring, and each changes exactly twice.
+
+These are assertions about move counts, the first-departure ordering and the set of edited pairs. They do not assert that every geodesic contains a single intermediate snapshot equal to the corresponding optimum threshold graph. Different edits and star moves may be interleaved.
+
+In particular, the shortest-path length is always odd. Its decomposition into star moves and internal moves is fixed, even though its detailed schedule need not be unique.
+
+### 6. Fixed-interior star switching, for arbitrary Gallai interiors
+
+The obstruction that led to the formula has a separate exact characterization. Let H be any Gallai colouring on s vertices, with no restriction on the number of colours it uses. Let c,d be distinct colours absent from H. Keep every internal edge of H fixed throughout.
+
+**Fixed-interior theorem.** A legal star-only path from the uniform c-star to the uniform d-star exists if and only if H admits a vertex order v_1,...,v_s such that, for each i<s, the edges from v_i to all later vertices have one common colour. If such a path exists, its minimum length is exactly 2s-1.
+
+**Necessity.** Order vertices by the first departure of their star edges from c. At departure i to x_i, every later star edge is still c. Because the fixed internal edges never have colour c, every internal edge v_i v_j, j>i, must have colour x_i. Thus the required order exists.
+
+**Sufficiency.** The parking and reverse-unparking construction from Section 3 works verbatim with arbitrary row colours x_i.
+
+**Exact length.** A c-star edge and a d-star edge cannot coexist: their triangle with z would have an internal colour different from both. Before the first star edge becomes d, all other s-1 star edges must therefore have left c through intermediate colours. They each need at least two moves, while the remaining star edge needs at least one. This gives 2s-1, attained by the construction. ∎
+
+For a binary interior, the condition is precisely that G is threshold. Thus a binary P4, C4 or 2K2 interior makes the uniform c-star and uniform d-star disconnected if the interior is frozen. Internal editing reconnects them, and the exact theorem gives its necessary cost.
+
+More generally, for arbitrary Gallai H let ell(H) be the minimum Hamming distance to a colouring whose rows are monochromatic in some vertex order. The first-departure argument gives
+
+    dist(star_c(H),star_d(H)) >= 2s-1 + 2ell(H).                  (5)
+
+Indeed, for each nonempty row the best original colour has frequency at least one, so assigning d costs 2t-1, strictly more than twice the minimum row mismatches. The binary upper bound uses the fact that editing any binary interior to a chosen binary target is automatically legal. This fact does not automatically extend to interiors using more colours; equality in (5) is a separate question.
+
+### 7. Quadratic detours for linearly different endpoints
+
+Let M=binom(s,2). Any fixed ordering gives
+
+    te(G) <= sum_(t=1)^(s-1) floor(t/2)
+          = floor((s-1)^2/4).
+
+Hence every star-switch instance on n=s+1 vertices satisfies
+
+    dist(A,B) <= 2s-1 + 2floor((s-1)^2/4)
+              = floor(n^2/2)-1.                                (6)
+
+The leading constant is best possible within this family. There are at most
+
+    N_s = s! 2^(s-1)
+
+labelled threshold graphs: choose an elimination ordering and one binary colour per nonempty row. Different choices can represent the same graph, which only strengthens this upper bound.
+
+Choose G by independently including each of its M pairs with probability 1/2. For each fixed threshold graph F, its edit distance from G has distribution Bin(M,1/2). The elementary binomial lower-tail bound gives
+
+    Pr[distance(G,F) <= M/2-u] <= exp(-2u^2/M).
+
+Taking a union bound over the at most N_s threshold graphs and choosing
+
+    u = sqrt((M/2) log(2N_s))
+
+shows that some G satisfies
+
+    te(G) >= M/2 - sqrt((M/2) log(2s!2^(s-1))).
+
+Consequently the maximum star-switch distance on n=s+1 vertices is
+
+    (1/2+o(1))s^2 = (1/2+o(1))n^2.
+
+This is attained asymptotically within a fixed palette of four colours, although the two endpoints differ on exactly n-1 edges. Thus no universal path-length bound linear in endpoint Hamming distance can hold with a constant independent of n. This family does not violate the proposed full-diameter bound (n-1)^2.
+
+### 8. Complexity consequence
+
+The decision version of Threshold Editing is NP-complete, even for split input graphs, by Theorem 1 of Drange, Dregi, Lokshtanov and Sullivan. The exact reduction here is
+
+    te(G) <= k  if and only if  dist(star_c(G),star_d(G)) <= 2s-1+2k.
+
+It follows that shortest-distance decision is NP-complete already for these four-colour star-switch instances, even when the binary interior graph is split. Membership in NP follows from the quadratic path bound (6), or directly from a threshold-editing witness and the explicit construction. The endpoints have identical interiors and differ on only one complete star.
+
+This uses the verified primary hardness theorem; it does not assert that the metric connection itself has established bibliographic priority.
+
+### 9. Exact diagnostic
+
+`rainbow-star-switch-check.cpp` uses the independently generated Gallai reconfiguration graphs already underlying the finite diameter study, but performs selected-pair BFS queries instead of another diameter census. For each interior order s=1,2,3,4 it tests every labelled binary interior. Threshold edit distance is computed separately by the subset recurrence in Section 2.
+
+The exact results are:
+
+| Interior order s | Binary interiors | Threshold edits | Exact star-switch distance | Interiors in this row |
+|---|---:|---:|---:|---:|
+| 1 | 1 | 0 | 1 | 1 |
+| 2 | 2 | 0 | 3 | 2 |
+| 3 | 8 | 0 | 5 | 8 |
+| 4 | 64 | 0 | 7 | 46 |
+| 4 | 64 | 1 | 9 | 18 |
+
+All 75 distances agree with the theorem. The order-five, palette-four graph used for the last two rows has exactly 20,896 valid states and 198,720 directed legal moves, agreeing with the earlier census. The 18 nonthreshold labelled interiors are the twelve P4, three C4 and three 2K2 graphs.
+
+Reproduce with:
+
+    g++ -O3 -std=c++17 rainbow-star-switch-check.cpp -o rainbow-star-switch-check
+    ./rainbow-star-switch-check > rainbow-star-switch-check.txt
+
+The diagnostic is supplementary evidence; the all-order theorem follows from Sections 2–4 without a finite computation.
+
+### Primary reference
+
+Pål Grønås Drange, Markus Fanebust Dregi, Daniel Lokshtanov and Blair D. Sullivan, *On the Threshold of Intractability*, Journal of Computer and System Sciences 124 (2022), 1–25. DOI: [10.1016/j.jcss.2021.09.003](https://doi.org/10.1016/j.jcss.2021.09.003). [Full author manuscript](https://sites.cs.ucsb.edu/~daniello/papers/thresholdIntractJournal.pdf), page 2 for the recursive threshold definition and Theorem 1 (Threshold Editing NP-complete even on split graphs); page 4, Proposition 2.2, for the forbidden-induced-subgraph characterization.
+
+## Formalized supporting arguments
+
+Three Lean 4.36.0-rc2 files contain **42 kernel-checked supporting theorems**, with complete axiom reports and reproducible scripts in [the formalization directory](../formal/reconfiguration-agent46/README.md). The palette file directly defines colourings, no-rainbow states, single-edge moves and actual walks, and proves that every shortest walk remains within its endpoint palette. The potential file proves counting, lower bounds and equality rigidity under explicit local editing laws. The nested core proves restriction averaging/equality, indexed palette intersections and the lock on actual walks used in Part V.
+
+These are supporting formalizations. The graph-theoretic cograph erasure-invariance lemma, the majority construction, concrete complete-graph restriction construction, exact threshold first-departure argument and infinite saturation construction have not been claimed as fully formalized. All 42 printed axiom reports contain only standard Lean axioms; there is no `sorryAx`, newly declared axiom or unchecked native computation. The [scope and reproduction notes](../formal/reconfiguration-agent46/README.md) identify each explicit hypothesis and remaining mathematical step.
 
 ## References
 
 1. A. Gyárfás and G. Simonyi, *Edge colorings of complete graphs without tricolored triangles*, Journal of Graph Theory 46 (2004), 211–216. [DOI](https://doi.org/10.1002/jgt.20001); [primary full text](https://www.math.u-szeged.hu/~hajnal/seminars/kombszem/cikkek/szemi_gallai_color.pdf). Theorem A supplies the decomposition; Proposition B records the $n-1$ colour bound also proved in Part IV.
 2. A. Fritz, M. Hellmuth, P. F. Stadler and N. Wieseke, *Cograph editing: Merging modules is equivalent to editing P4s*, The Art of Discrete and Applied Mathematics 3 (2020), #P2.01. [DOI](https://doi.org/10.26493/2590-9770.1252.e71). Proposition 3.7 concerns ordinary module-preserving editing. Our free-pair partial-specification version is independently proved in Part I.
 3. P. G. Drange and M. Pilipczuk, *A Polynomial Kernel for Trivially Perfect Editing*, Algorithmica 80 (2018), 3481–3524. [Primary full text and DOI](https://link.springer.com/article/10.1007/s00453-017-0401-6). Section 6.1, Theorem 9 supplies Cograph Editing NP-completeness, including maximum degree four.
+4. P. G. Drange, M. F. Dregi, D. Lokshtanov and B. D. Sullivan, *On the Threshold of Intractability*, Journal of Computer and System Sciences 124 (2022), 1–25. [DOI](https://doi.org/10.1016/j.jcss.2021.09.003); [full author manuscript](https://sites.cs.ucsb.edu/~daniello/papers/thresholdIntractJournal.pdf). Theorem 1 supplies Threshold Editing NP-completeness, even for split graphs.
 
 ## Review and priority disposition
 
