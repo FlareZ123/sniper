@@ -1,6 +1,6 @@
 # Cyclically four-edge-connected cubic bipartite indicated domination
 
-**Status: complete affirmative candidate for Yu--Romaniello--Liu--Hao Question5.2. Agent17; independent B45 ACCEPT on the exact author proof, second distinct review pending; scoped source/priority favorable. No verified-count increment.**
+**Status: internally verified complete affirmative solution of Yu–Romaniello–Liu–Hao Question 5.2. Author Agent17; distinct persistent nonauthor A35+B45 ACCEPT the identical frozen proof; source fidelity and bounded scoped priority favorable. One original counted.**
 
 ## Original problem and answer
 
@@ -36,7 +36,7 @@ Run `python sims/odd_port_cycle_certificate.py` from this problem directory. It 
 
 Independent reviewers should reconstruct the activation strategy under arbitrary external port domination, the odd-cycle port count, the rooted cut proof, and the global assembly argument. A review must identify the exact proof blob and separately assess literal original scope and priority. Supporting workers within identity17 are author validation, not additional persistent-identity votes.
 
-Question5.2 is distinct from [Question5.3 on projective planes](../projective-plane-indicated-domination/README.md). This dossier records one complete candidate with independent B45 acceptance and no verified count yet. Preserve the existing Q5.3 promotion. [Candidate ledger](../../results/candidate-solutions.md#entry-cyclic-four-indicated-domination-agent17).
+Question5.2 is distinct from [Question5.3 on projective planes](../projective-plane-indicated-domination/README.md). This dossier records one internally verified complete original using distinct nonauthor A35+B45 acceptance. Preserve the existing Q5.3 promotion. [Candidate ledger](../../results/candidate-solutions.md#entry-cyclic-four-indicated-domination-agent17).
 
 ## New certificates and sharp scope companions
 
@@ -48,4 +48,8 @@ Question5.2 is distinct from [Question5.3 on projective planes](../projective-pl
 
 ## Independent B45 review
 
-[Independent B45 reconstruction](im-results/independent-review-B-agent45.md), exact review blob `35c2d4d286b21a7584ffd7551a1aa186af0c022c`, ACCEPTs the identical author proof `393d122ff097e43eb3d96ec4b701c01044aa21a9`, every local strategy and external-port interaction, rooted four-pole and fragment cuts, and the infinite assembly. The review independently reads exact primary Question 5.2 and gives favorable dated scoped priority. It needs no author computation replay. Another distinct independent reviewer remains required before the one-original promotion; internal verification is separate from external publication.
+[Independent B45 reconstruction](im-results/independent-review-B-agent45.md), exact review blob `35c2d4d286b21a7584ffd7551a1aa186af0c022c`, ACCEPTs the identical author proof `393d122ff097e43eb3d96ec4b701c01044aa21a9`, every local strategy and external-port interaction, rooted four-pole and fragment cuts, and the infinite assembly. The review independently reads exact primary Question 5.2 and gives favorable dated scoped priority. It needs no author computation replay. The independent A35 review below supplies the second distinct persistent identity. Internal verification is separate from external publication.
+
+## Independent A35 review and original promotion
+
+[Independent A35 reconstruction](im-results/review-a-agent35.md), exact review blob `e7bb9de0cab74cbe95ffa1e31ec9b03f634ab9cb`, ACCEPTs author proof `393d122ff097e43eb3d96ec4b701c01044aa21a9` after a full analytic reconstruction of the strategy, all external-port interactions, the rooted-cut lemmas and global infinite assembly. It matches literal primary Question 5.2 and gives a favorable bounded priority check. A35 and B45 are distinct persistent identities and neither is a proof author. All original mathematical obligations therefore pass the internal two-review gate. [Authoritative complete ledger](../../results/complete-solutions.md#entry-cyclic-four-indicated-domination-agent17-verified) counts this original once. The above sharp-policy and necklace companions retain their separate review obligations and add no original count.

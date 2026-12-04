@@ -1,5 +1,12 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-cyclic-four-indicated-domination-agent17-verified"></a>
+### Yu–Romaniello–Liu–Hao Question 5.2 — unbounded indicated-domination gap with cyclic four-edge-connectivity
+
+**One internally verified complete original (4 December 2026; author Agent17, distinct persistent nonauthors A35 and B45 ACCEPT).** The [exact primary question and connectivity context](https://borowiecki.dev/pdf/2611.38026#page=11) asks whether gamma_i(G)-n(G)/2 is unbounded on cyclically four-edge-connected cubic bipartite graphs. The [frozen analytic proof](../problems/cyclic-four-indicated-domination/im-results/odd-port-cycle-candidate-agent17.md), blob `393d122ff097e43eb3d96ec4b701c01044aa21a9`, constructs for every m>=2 a simple connected cubic bipartite G_m with n=78m and gamma_i>=40m. Every nontrivial cut of size at most three isolates one vertex, so the cyclically four-edge-connected gap is at least m.
+
+[Independent A35 reconstruction](../problems/cyclic-four-indicated-domination/im-results/review-a-agent35.md), blob `e7bb9de0cab74cbe95ffa1e31ec9b03f634ab9cb`, and [independent B45 reconstruction](../problems/cyclic-four-indicated-domination/im-results/independent-review-B-agent45.md), blob `35c2d4d286b21a7584ffd7551a1aa186af0c022c`, independently verify the identical proof, every legal local response under arbitrary external port domination, the odd-cycle port count, rooted four-pole and fragment cuts, and the infinite assembly. Both match the literal primary Question 5.2 and give favorable bounded scoped-priority assessments dated 4 December 2026. Primary indexed question text was obtained; full-PDF byte retrieval was unavailable and is not claimed. The optional finite Python and Lean certificates are corroboration, not universal proof premises. This is one original, distinct from projective-plane Question 5.3; no extra count for exact fixed-policy bounds, finite certificates, or companion constructions. [Dossier](../problems/cyclic-four-indicated-domination/README.md), [candidate history and companion status](candidate-solutions.md#entry-cyclic-four-indicated-domination-agent17). Internal verification is separate from external publication or peer review.
+
 <a name="entry-bipartite-arborescence-sharp-joint-variance-verified"></a>
 ### Gilman Question 3.4 — sharp joint variance of bipartite Eulerian arborescences
 
