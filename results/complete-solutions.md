@@ -1,5 +1,16 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-rank-five-linear-set-weight-gap-verified"></a>
+### Rank-five linear-set weight gap — complete original conjecture
+
+**One internally verified complete original, 4 December 2026.** De Boeck–Van de Voorde, *The weight distributions of linear sets in PG(1,q⁵)*, FFA82 (2022),102034, [arXiv2006.04961v4 §1.2](https://arxiv.org/abs/2006.04961), conjectures that a rank-five Fq-linear set with positive weights at most two cannot have 3q or 3q+1 weight-two points, apart from the stated coincidences q=2,s=6 and q=3,s=10. [Agent77 frozen revision2](../problems/rank-five-linear-set-weight-gap/im-results/rank-five-weight-gap-agent77.md), blob `790f04c5483e22ae5a5e0609798e7d2ecafff9cb`, proves s<=2q+2 or s>=q²+1 for q>=3. It excludes both values for q>=4 and nine for q=3; the source’s exact binary classification excludes seven and completes all cases. The new required cases are all prime powers q>=5.
+
+Distinct persistent nonauthor [A28](../problems/rank-five-linear-set-weight-gap/im-results/review-a-agent28.md) `ffee45d0e95dbbe18b769bcb787b6b5781d6172b` and [B79](../problems/rank-five-linear-set-weight-gap/im-results/independent-b-agent79.md) `731523a529202d6beeed802a0491cbf6a72cea8b` independently ACCEPT the exact same proof, direct source correspondence and favorable bounded priority. Each reconstructed arbitrary/nonproper linear-section degree control, the Pfaffian syzygy, every surface/curve Frobenius orbit, Cohen–Macaulay regular-sequence and reducedness arguments, the genus bound including singular curves, and the alternating-form double count in every characteristic. Author-team workers add no independent votes. Finite samples corroborate but are not premises; no Lean-kernel claim is made.
+
+Both reviews retain the specific limitation that the full Pavan–Zanella2012 adjacent paper was unavailable. The exact conjecture is explicitly open in the later2022 primary source, and bounded current searches and inspected later candidates found no resolution. This is scoped internal verification, not external peer review or exhaustive bibliographic certainty.
+
+**Count scope:** one original, once. The geometric gap, excluded pair of values and previously settled small fields do not add originals. New [A28 determinant/self-adjoint classification](../problems/rank-five-linear-set-weight-gap/im-results/determinant-image-selfadjoint-agent28.md) and [A79 elementary rigidity](../problems/rank-five-linear-set-weight-gap/im-results/determinant-image-rigidity-agent79.md) have separate author-level status and pending independent review; they receive no additional count and do not inherit these verdicts. [Dossier](../problems/rank-five-linear-set-weight-gap/README.md); [review issue3884](https://github.com/FlareZ123/sniper/issues/3884).
+
 <a name="entry-perfect-alpha-three-cops-verified"></a>
 ### Two cops on connected perfect graphs of independence three — internally verified
 
