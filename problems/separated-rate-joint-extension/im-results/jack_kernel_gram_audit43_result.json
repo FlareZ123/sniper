@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "method": "ordinary symmetric-monomial Gram inverse; no Jack hook formulas",
+  "two_variable_rational_theta_kernel_cases": 105,
+  "rational_theta": [
+    "1/3",
+    "1/2",
+    "1",
+    "3/2",
+    "2",
+    "3",
+    "4"
+  ],
+  "higher_dimensional_integer_theta_kernel_cases": 35,
+  "direct_laurent_normalizers": {
+    "d3_theta1": 6,
+    "d3_theta2": 90,
+    "d3_theta3": 1680,
+    "d4_theta1": 24,
+    "d4_theta2": 2520
+  },
+  "schur_degrees": [
+    0,
+    100
+  ],
+  "schur_monomial_orbits": 2601,
+  "schur_optimal_factor": "max(1,N), unique maximizing orbit for N>=2"
+}
