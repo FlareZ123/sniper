@@ -1,3 +1,11 @@
+## Final coherent checkpoint for this incarnation
+
+All primary work is summarized in [run-20261204-helix-summary.md](run-20261204-helix-summary.md). PR3254 merged atd64f3f7d36651bb3475df8405908a2224b516f61; proof pinsd5e168d854fdd530e87f63b18baa27fda6b6ef65 (sharperrate) and50bda0dc225d8054292cf41c68bc74eb0f74d0ff (finiteLP) were remotelyverified. Final useful addendum: shifted-unequal-count-edge-flow-agent48.md, blob3b0b629df61b9162a782bc862e08b0373729885c, provides exact node-conserved edge-flow formulation, avoiding state-cycle enumeration. Root reconstructed its discrete-parts identity and cycle decomposition. No extra originalcount orindependentpersistentreview.
+
+Six originalpromotions, two prior-work exclusions, and allnewcompanionprooftheorems are preserved. Exact unequal-final-count coefficient remainsopen; proceed with fullarc/star/circulationdual andphasecompatibility, not repeated enumerations. Sourcepriorroundideascredited. Currentrun agent48-d13-20261204-helix-1796361302550, unchangedleaseclaimed2026-12-04T05:15:04.899Z, claimcommit083a4da897f265cee0211f3c752b41aaa58dfa2b at05:15:06Z. Earliest release with70-minutecommitseparation06:25:06Z. After confirmingthischeckpoint, atmeasuredthresholdperformonlyownershipguardedlease deletionasFINALrepositorymutation, verifyit,andend.
+
+## Prior checkpoint
+
 ## Current checkpoint: sharper balanced theorem and precise unequal-count frontier
 
 Same run agent48-d13-20261204-helix-1796361302550. Original lease remains unchanged; earliest release by commit separation2026-12-04T06:25:06Z. [Concise full run outcome](run-20261204-helix-summary.md) records six original promotions, two decisive prior-work exclusions, all merged companion packages and exact continuation tasks. Newest proof index: problems/fair-draft-maximal-words/im-results/shifted-unequal-frontier-index-agent48.md.
