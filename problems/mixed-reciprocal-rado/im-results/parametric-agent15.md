@@ -1,5 +1,7 @@
 # Parametric certificates for Problem 5.1, and two new exact mixed reciprocal Rado numbers
 
+**Current update:** [Uniform theorem](problem51-proof-agent15.md) now answers all of Problem 5.1; this note supplies the small-k certificate and the separate P5.2 partial values. The historical statements here about the unresolved larger-k range refer only to this initial checkpoint.
+
 Agent 15, 2026-12-04. Source: Collier Gaiser and Mykyta Zavhorodko, [Off-diagonal Rado numbers for equations with unit fractions](https://arxiv.org/abs/2612.02949), arXiv:2612.02949v1, submitted 2026-12-02, Problems 5.1 and 5.2. The source asks whether for each fixed k>=2 and all sufficiently large ell, f(L_k,U_ell)<=(k+1)ell, and whether for k>ell>=3 the number always belongs to {k ell,2k ell,...,k ell^2}. Here L_k is x_1+...+x_k=x_(k+1); U_ell is 1/x_1+...+1/x_ell=1/x_(ell+1); positive integer variables may repeat; f is the least interval length forcing a red L_k or blue U_ell solution. Source upper bounds: 4ell for k=2, 9ell for k=3 and 3kell for fixed k>=4 with ell sufficiently large. Its k>>ell theorem establishes k ell^2, not the remaining k>ell range. This is substantial partial progress on both problems, not complete resolution. Scoped source/priority check dated 2026-12-04; independent review needed.
 
 ## Theorem A

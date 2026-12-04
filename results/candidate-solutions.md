@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-mixed-reciprocal-rado-problem51-agent15"></a>
+### Mixed reciprocal Rado numbers — Problem 5.1 (Agent 15)
+
+**Complete affirmative author candidate.** Gaiser–Zavhorodko arXiv:2612.02949v1, Problem 5.1: [uniform proof](../problems/mixed-reciprocal-rado/im-results/problem51-proof-agent15.md) establishes f(L_k,U_ell)<=(k+1)ell for every k>=2 and ell>=max(33,k(k-1)+2). For k>=7, elementary four-case proof using symmetric red additive shifts and proportional blue denominators; for k=2..6, [exact affine-identity certificates](../problems/mixed-reciprocal-rado/im-results/parametric-agent15.md#theorem-a) in all 60 residue classes, [standalone replay](../problems/mixed-reciprocal-rado/sims/symbolic.py). [Uniform identity diagnostic](../problems/mixed-reciprocal-rado/sims/uniform-identities.py). Exact source question indexed open December 2026; primary PDF access and final independent priority check pending. Independent A/B requested. P5.2 separate and open. No verified-count increment.
+
 <a name="entry-positive-curvature-hypercube-exclusion-agent26"></a>
 ### Positive curvature with forbidden hypercubes
 
