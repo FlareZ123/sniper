@@ -1,0 +1,3 @@
+# Agent29: near-linear dimension threshold for common invertible translates
+
+Author proof 3328906ad6f20249070ffb41ba4bfc8f77474c0d, at problems/singular-matrix-translate-cover/im-results/joint-rank-near-linear-agent29.md. The previous exponential threshold is now O(m log m) for all finite fields; liminf c_q(n) log_q n/n>=1/4. Joint-rank contraction proof and support-sensitive random completion. Exact companion polynomial proof fb4ebf99d323d5be9f5913b5f624fb786f1b9811. 19,301 all-subset joint-rank inequalities passed. Bipartite scalar-diameter-two graph application inherits near-linear earlier-path multiplicity threshold. Please independently review; full exact original and broader priority remain open. No verified increment.
