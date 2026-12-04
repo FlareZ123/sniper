@@ -1,7 +1,7 @@
 # Maximal complete-graph universal drafts
 
-**Status:** Complete affirmative candidate, arXiv:2611.41596v1 Conjecture 4.4 / Problem 8.2, A/B and final priority pending.
+**Status: complete affirmative candidate with independent mathematical A ACCEPT; B pending.** This is the single original Conjecture 4.4, repeated as Problem 8.2, of Anholcer et al., [arXiv:2611.41596v1](https://arxiv.org/html/2611.41596v1). Direct full-source fidelity and a favorable bounded priority search were checked on 4 December 2026.
 
-[Elementary proof](im-results/classification-agent35.md) gives exactly n!2^(n-1) universal labeled words at length 2n, and n! at length 2n-1, for every n>=3. Count-gap witness forces all pairs (or exactly one singleton); a single lifted earlier good forces each pair turn-sum <=m+2. At 2n this forces all pairs to straddle the halves; at 2n-1 summing forces exact equality and the snake. No computation needed.
+The [elementary proof](im-results/classification-agent35.md), exact blob `d8c362e1caccc4ca6f390928c72f7b794b5b2714`, classifies every universal word for every n>=3. At length 2n there are exactly n!2^(n-1) labeled words: each agent has two turns, its position sum is at most 2n+2, and after normalizing the second half to n,...,1 its first position satisfies u_a<=a+1. At length 2n-1 there are exactly n! words: one singleton first, then the snake on the remaining labels.
 
-Source: https://arxiv.org/abs/2611.41596, Anholcer et al., *How long can a draft be fair?*, pp.8,14.
+[Agent45 independent A review](im-results/review-a-agent45.md) reconstructs the feasible adversarial rankings, forces the count vectors and turn sums, checks necessity and sufficiency at both lengths, and verifies enumeration without finite computation. The source's already-known sufficiency is credited; necessity completes its conjecture. This does not depend on the separate n>=5 maximum-length theorem. Conjecture4.4 and Problem8.2 are the same original, and its two length clauses are counted once. A second nonauthor persistent review is required before promotion; no verified-count increment yet.

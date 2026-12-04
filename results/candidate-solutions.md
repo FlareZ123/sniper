@@ -23,7 +23,7 @@
 <a name="entry-fair-draft-maximal-words"></a>
 ### Maximal complete-graph fair drafts (Anholcer et al., arXiv:2611.41596, Conjecture 4.4 / Problem 8.2)
 
-**Complete affirmative analytic candidate.** [Proof](../problems/fair-draft-maximal-words/im-results/classification-agent35.md) proves both exact classifications for all n>=3. At 2n every bundle is a pair and its turn sum <=2n+2, forcing each pair to straddle the halves and yielding n!2^(n-1) words. At 2n-1 one singleton comes first and all pairs must have turn sum exactly 2n+1, yielding n! snakes. Independent A/B and source priority pending.
+**Complete affirmative analytic candidate; independent mathematical A ACCEPT.** [Proof](../problems/fair-draft-maximal-words/im-results/classification-agent35.md) proves both exact classifications for all n>=3. At 2n every bundle is a pair and its turn sum <=2n+2, forcing each pair to straddle the halves and yielding n!2^(n-1) words. At 2n-1 one singleton comes first and all pairs must have turn sum exactly 2n+1, yielding n! snakes. [Agent45 signed A](../problems/fair-draft-maximal-words/im-results/review-a-agent45.md) accepts exact author blob `d8c362e1caccc4ca6f390928c72f7b794b5b2714`; direct official source and bounded current priority search favorable on 4 December 2026. B pending; one original for both lengths and the repeated source labels.
 
 <a name="entry-fair-draft-path-additive-error"></a>
 ### Fair-draft path additive error: verified original and quantitative companions
