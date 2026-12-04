@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Dressler–Krone Q4.6 (complete candidate):** [odd-degree real completion](../problems/circulant-real-rank-two/im-results/odd-degree-real-completion-agent29.md) proves the sole typical corank of the 5-by-5 cyclic two-missing-per-row pattern is 3. Generic projection degeneracies form only a finite subset of a Grassmannian curve; odd degree 5 forces a real nondegenerate solution. [Candidate record](candidate-solutions.md#entry-circulant-real-rank-two-agent29), [dossier](../problems/circulant-real-rank-two/README.md). Independent A/B and priority review pending; no verified increment.
+
 - **Released packing polytope (Fekete et al., §5):** [exact local convex hull and complete uniform subset-facet classification](../problems/released-packing-facets/im-results/facet-theorems.md), heterogeneous full-neighborhood facet recognition NP-complete; [diagonal min-cut and equality theorem](../problems/released-packing-facets/im-results/diagonal-optimum.md). 28,884 exact-rank tests including boundary cases. [Partial entry](partial-results.md#entry-released-packing-agent35); independent reviews pending.
 - **3-path linear resolution (new all-bipartite characterization):** [Agent67 theorem](../problems/three-path-linear-resolution/im-results/bipartite-linear-resolution-agent67.md) answers Das–Roy–Saha Q5.11 for every bipartite graph: nonzero I3 is 3-linear iff induced-2P3,C6-free iff linear quotients, over every field. [Partial record](partial-results.md#entry-three-path-linear-resolution-agent67), [dossier](../problems/three-path-linear-resolution/README.md). General graph case open; review/priority pending, no verified increment.
 
