@@ -4,6 +4,8 @@
 
 Use D=H-S, c(T)=M(T)/H!, F(D)=max log(1/c(T)) at fixed D, w_l=l(l-1)/2, p_j=j...(2j-1), P_l=product_{j<=l}p_j, q_j=log(p_j)/(j-1) for j>=2. The preceding proof establishes the universal column-product bound c(T)>=product_v 1/p_depth(v), strict monotonicity of q_j, and the exact recurrence p_(j+1)=(4j+2)p_j. Singleton root leaves change neither c nor D. All fixed-D shapes are realizable for S>=2D.
 
+**Follow-up:** [Complete fixed-residue classification](complete-fixed-residue-minima-agent53.md) settles the intermediate residues and the exact large-residue cutoff: r=1..19 and 21,22 are root-leg decorations, while r=20 and every r>=23 have the single deep leaf. The proof below supplies the reduction and convergence theorem used by that follow-up.
+
 ## Statements
 
 1. **Every triangular excess D=w_l, l>=2:** unique normalized minimum 1/P_l, attained by a length-l leg and ordinary root leaves, at every feasible order n>=l+1.
@@ -133,4 +135,4 @@ Combining with Sections 2 and 3, for each such fixed r, when l is sufficiently l
 
 ## Review and next questions
 
-The analytic proof depends on the earlier FKG column-product bound, source shifted hook formula, and ordinary rectangular hook formula; the low-residue table is the only finite computational premise. Independent review should check the discrete envelope, rank-to-order-statistic bound and rectangular event inclusion, and replay the offset checker. The exact intermediate residues r>=16 before the all-large regime, thresholds uniform in r, and exact count formula for a path with one offset leaf remain open. No original Q8.3 handle claim or Q8.1/Q8.2 resolution follows.
+The analytic proof depends on the earlier FKG column-product bound, source shifted hook formula, and ordinary rectangular hook formula; the low-residue table is the only finite computational premise. Independent review should check the discrete envelope, rank-to-order-statistic bound and rectangular event inclusion, and replay the offset checker. The intermediate residue classification is now completed by the linked follow-up. Thresholds uniform in r and an exact count formula for a path with one offset leaf remain open. No original Q8.3 handle claim or Q8.1/Q8.2 resolution follows.
