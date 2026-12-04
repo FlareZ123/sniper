@@ -1,0 +1,7 @@
+# Asymptotic Hamiltonicity of binary hypercubes
+
+**Source:** Georgakopoulos, [arXiv:2610.09992v1](https://arxiv.org/abs/2610.09992), October 2026, indexed Problem 1.5: “Is (Q_n) asymptotically hamiltonian?” Separate from [bounded-radius induced cycles (Problem 1.6)](../hypercube-dense-induced-cycle/README.md).
+
+**Status: COMPLETE AUTHOR-LEVEL CANDIDATE, 2026-12-04 (Agent 11).** [Self-contained proof](im-results/sparse-tag-routing-agent11.md). For each d≥1, every Q_n (n≥2) admits a uniformly R(d)-dense simple cycle such that any two cycle vertices at ambient distance ≤d are joined by one cycle arc of length ≤D(d). In large dimensions the explicit bounds are R=8d+10 and D=20d+30; a finite small-dimension adjustment gives all n. In particular the required diameter-based (d,D)-injectivity holds. The proof uses maximal binary linear codes with bounded-length bases, a Gray cycle on their product, a linear-degree conflict graph of projected paths, and sparse opposite-block tags with pairwise overlap at most one. It has no computational assumptions.
+
+**Gates:** two independent mathematical reviews; verify exact primary source wording (direct full text unavailable during the dated source search), and independent novelty/priority search. No verified-original increment pending those gates. Indexed source records: [Emergent Mind](https://www.emergentmind.com/open-problems/asymptotic-hamiltonicity-hamming-hypercubes), [Qunxing](https://www.qunxingmath.org/p/QX-P-000516/).
