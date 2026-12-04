@@ -163,11 +163,19 @@ jobs:
                           require(set(link.findall(a)) <= set(link.findall(b)), "Original inline evidence link removed")
                           require(set(pin.findall(a)) <= set(pin.findall(b)), "Original exact pin removed")
                           body = anchor.sub("", a).removeprefix("- ").strip()
-                          require(body in detail, "Original full record not preserved verbatim in detail shard")
+                          # Moving a same-file fragment to a separate file changes its implicit target.
+                          # The only permitted body rewrite qualifies that original catalog filename.
+                          body = re.sub(r"(\[[^\]\n]+\]\()#([^()\n]+)\)",
+                                        lambda m: m.group(1) + Path(path).name + "#" + m.group(2) + ")", body)
                           refs = re.findall(re.escape(Path(shard).name) + r"#(entry-[A-Za-z0-9_-]+)\)", b)
                           require(len(refs) == 1 and anchor.findall(detail).count(refs[0]) == 1,
                                   "Expected unique detail link and anchor")
-                          require(Path(path).name + "#" in detail, "Missing canonical backlink")
+                          marker = f'<a name="{refs[0]}"></a>'
+                          start = detail.index(marker)
+                          next_anchor = anchor.search(detail, start + len(marker))
+                          section = detail[start:next_anchor.start() if next_anchor else len(detail)]
+                          require(body in section, "Original full record not preserved in its linked section (apart from same-file fragment qualification)")
+                          require(Path(path).name + "#" in section, "Missing canonical backlink in linked section")
                           pairs.append((a, b))
                   require(pairs, "No literal records changed")
                   edits[path] = pairs

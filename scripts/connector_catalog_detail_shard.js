@@ -59,9 +59,12 @@ function planCatalogDetailShard({catalogs,edits,shardName,maxShardBytes=131072})
     if((oldLine.match(/\]\(/g)||[]).length!==oldLinks.length||
        !oldLinks.some(x=>x.includes("](../problems/")))throw Error("Unsupported or missing direct evidence links: "+key);
     const current=catalog==="current-findings-detail.md";
-    // Current companion records have a standalone anchor: preserve the entire original body line byte-for-byte, including its bullet marker.
+    // Current companion records have a standalone anchor: retain the entire body and bullet marker; rebase same-file fragment links for their new location.
     if(current&&oldLine.includes(marker))throw Error("Current companion forwarding requires a standalone heading anchor: "+key);
-    const body=current?oldLine:oldLine.replace(marker,"").replace(/^- /,"").trim();
+    const originalBody=current?oldLine:oldLine.replace(marker,"").replace(/^- /,"").trim();
+    // A same-file fragment referred to the canonical catalog before the move.
+    // Preserve the canonical link itself in the summary, but qualify its file in the shard.
+    const body=originalBody.replace(/(\[[^\]\n]+\]\()#([^()\n]+)\)/g,(_,p,f)=>p+catalog+"#"+f+")");
     const detailAnchor="entry-overflow-"+(current?"companion-":catalog.startsWith("candidate")?"candidate-":"partial-")+anchor.slice(6);
     const tokenList=tokens(oldLine);
     const replacement=prefix+summary.trim()+" Evidence and exact pins (original order; full associations in linked account): "+tokenList.join("; ")+". [Full mathematical account and evidence]("+shardName+"#"+detailAnchor+").";
@@ -98,6 +101,14 @@ function testPlanCatalogDetailShard(){
   const currentOpts={catalogs:{[currentName]:currentText},edits:[{catalog:currentName,anchor:currentAnchor,oldLine:currentLine,summary:"Current theorem; independent review pending."}],shardName:opts.shardName};
   const cur=planCatalogDetailShard(currentOpts);
   if(cur.changed[0].detailAnchor!=="entry-overflow-companion-current-example"||!cur.files["results/"+currentName].includes(currentMarker)||!cur.files["results/"+currentName].endsWith("[Return to results synthesis](README.md).\n")||!cur.files["results/"+opts.shardName].includes("\n"+currentLine+"\n")||!cur.files["results/"+opts.shardName].includes(currentName+"#"+currentAnchor)||!cur.files["results/"+currentName].includes(pin))throw Error("Current companion forwarding regression");
+  // Same-file fragment links must continue to resolve to the original canonical file.
+  const fragmentLine=oldLine+" [Related result](#entry-second)";
+  const fragmentOpts={...opts,catalogs:{"candidate-solutions.md":c.replace(oldLine,fragmentLine)},edits:[{...opts.edits[0],oldLine:fragmentLine}]};
+  const fragment=planCatalogDetailShard(fragmentOpts);
+  if(!fragment.files["results/candidate-solutions.md"].includes("[Related result](#entry-second)")||!fragment.files["results/"+opts.shardName].includes("[Related result](candidate-solutions.md#entry-second)")||fragment.files["results/"+opts.shardName].includes("[Related result](#entry-second)"))throw Error("Same-file fragment relocation regression");
+  const currentFragmentLine=currentLine+" [Related](#entry-other)";
+  const currentFragment=planCatalogDetailShard({...currentOpts,catalogs:{[currentName]:currentText.replace(currentLine,currentFragmentLine)},edits:[{...currentOpts.edits[0],oldLine:currentFragmentLine}]});
+  if(!currentFragment.files["results/"+opts.shardName].includes("[Related](current-findings-detail.md#entry-other)")||!currentFragment.files["results/"+currentName].includes("[Related](#entry-other)"))throw Error("Companion fragment relocation regression");
   const rejects=[
     {...opts,catalogs:{"candidate-solutions.md":c.replace(oldLine,oldLine+" concurrent")}},
     {...opts,catalogs:{"candidate-solutions.md":c+marker}},
@@ -114,7 +125,7 @@ function testPlanCatalogDetailShard(){
     {...opts,catalogs:{"candidate-solutions.md":c.replace(oldLine,oldLine+" [Complex](https://example.org/a(b))")},edits:[{...opts.edits[0],oldLine:oldLine+" [Complex](https://example.org/a(b))"}]}
   ];
   for(const [i,bad] of rejects.entries()){let rejected=false;try{planCatalogDetailShard(bad)}catch(e){rejected=true}if(!rejected)throw Error("Unsafe plan accepted: "+i)}
-  return "PASS: exact scoped lines, inline and heading anchors, current companion forwarding, UTF-8 bytes, CRLF, evidence links/pins, unrelated text, stale/ambiguous/overlapping/nested/complex/oversize/fenced/alternate-anchor rejection";
+  return "PASS: exact scoped lines, inline and heading anchors, current companion forwarding, same-file fragment relocation, UTF-8 bytes, CRLF, evidence links/pins, unrelated text, stale/ambiguous/overlapping/nested/complex/oversize/fenced/alternate-anchor rejection";
 }
 
 if(typeof module!=="undefined"){module.exports={planCatalogDetailShard,testPlanCatalogDetailShard};if(require.main===module)console.log(testPlanCatalogDetailShard());}
