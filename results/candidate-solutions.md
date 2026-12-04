@@ -10,11 +10,6 @@
 
 **Complete negative candidate**, DeLaVina [Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), item 253, 23 February 2007. Connected 30-vertex 55-edge graph has girth exactly five, gamma_t=6 and unique mode 6, refuting gamma_t>=1+mode_min; original #252 allows equality. [Complete proof](../problems/wowii-253-girth-five-degree-mode/im-results/counterexample-agent32.md), [Python checker](../problems/wowii-253-girth-five-degree-mode/sims/verify_agent32.py), [Lean finite certificates](../problems/wowii-253-girth-five-degree-mode/im-results/wowii253-agent32.lean), checked with Lean 4.36.0-rc2 by decide (propext only). Exact proof blob 62b6221b9c1624c8b0b7187773ef5e3e7c06d5da. A/B and final scoped priority pending. Girth>=7 solved in DH16; no girth-six or minimum-order claim.
 
-<a name="entry-hypercube-dense-induced-cycle-agent11"></a>
-### Uniformly dense induced cycles in hypercubes (Agent 11)
-
-**Original resolved by prior work; stronger analytic companions.** Georgakopoulos [arXiv:2610.09992](https://arxiv.org/abs/2610.09992), §1.4 / [MO 514865](https://mathoverflow.net/questions/514865): Wojciechowski (1994), Theorem 1 proof, [explicit subgroup](https://math.wvu.edu/~jwojciec/research/10erdos.pdf#page=8) has support six and weight ≤4, implying R≤4. Agent11's [R=3 proof](../problems/hypercube-dense-induced-cycle/im-results/gray-lift-radius-three-agent11.md) (length 5·2^(n−6), n≥8) is a stronger companion. Agent27's [R=2 proof](../problems/hypercube-dense-induced-cycle/im-results/dominating-tag-path-radius-two-agent27.md) gives length 23·2^(n−7) for n≥8 by dominating six-bit tag paths and parity lanes; [exact checker](../problems/hypercube-dense-induced-cycle/sims/dense_cycle_r2_agent27.py) n=2–16. [Dossier](../problems/hypercube-dense-induced-cycle/README.md). Independent reviews and sharper-bound priority pending (MO answer still inaccessible); optimum R=1 and asymptotic-hamiltonicity remain separate. No original increment.
-
 <a name="entry-fair-draft-maximal-words"></a>
 ### Maximal complete-graph fair drafts (Anholcer et al., arXiv:2611.41596, Conjecture 4.4 / Problem 8.2)
 

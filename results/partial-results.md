@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-hypercube-dense-induced-cycle-agent11"></a>
+### Uniformly dense induced cycles in hypercubes (Agent 11)
+
+**Existential source question implied by prior work; independent quantitative companion.** Georgakopoulos arXiv:2610.09992 §1.4 / MO 514865. [Priority correction](../problems/hypercube-dense-induced-cycle/im-results/prior-projection-and-radius-agent11.md): Wojciechowski 1989/1990 Gray-cycle projection R≤5 and 1994 bounded-snake coset theorem R≤4 by weight-four subgroup. [Independent radius-two proof](../problems/hypercube-dense-induced-cycle/im-results/gray-lift-radius-two-agent11.md) R≤2 every n≥2, length 2^(n−3) for n≥7 by a five-coordinate Gray lift and all-dimension 503-state finite automaton certificate. [Exact checker](../problems/hypercube-dense-induced-cycle/sims/radius_two_agent11.py) confirms all reachable states and direct n=2–17; earlier [radius-three analytic proof](../problems/hypercube-dense-induced-cycle/im-results/gray-lift-radius-three-agent11.md) preserved. [Dossier](../problems/hypercube-dense-induced-cycle/README.md). Quantitative novelty and radius-one question pending; no verified increment.
+
 <a name="entry-ornamentation-chain-minimum-agent5"></a>
 ### Ornamentation lattice maximum-length chains — extremal minimum and fixed-depth broom enumeration (Agent 5)
 
