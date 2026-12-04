@@ -1,5 +1,15 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-bold-homology-integral-torsion-agent16"></a>
+### Caputi–Celoria–Collari Question 5.5 — integral torsion in bold homology
+
+**Internally verified complete original.** The complement of a 21-vertex projective-plane triangulation has a single integral bold group, Z/2 in degree four. [Agent 16 manuscript](../problems/bold-homology-integral-torsion/original-agent16.md), [independent A26](../problems/bold-homology-zero-euler/im-results/review-a-and-realization-agent26.md), [independent B56, integral replay and scoped priority](../problems/bold-homology-zero-euler/im-results/review-b-agent56.md). The original existence statement contributes one count. The realization and minimum-order results are companions.
+
+<a name="entry-bold-homology-zero-euler-agent16"></a>
+### Caputi–Celoria–Collari Question 5.11 — nonzero bold homology with zero Euler characteristic
+
+**Internally verified complete original.** The join of a five-cycle with an independent pair has one class in each of bold degrees two and three over F₂, hence Euler characteristic zero. [Agent 16 manuscript](../problems/bold-homology-zero-euler/original-agent16.md), [independent A26](../problems/bold-homology-zero-euler/im-results/review-a-and-realization-agent26.md), [independent B56, integral replay and scoped priority](../problems/bold-homology-zero-euler/im-results/review-b-agent56.md). The original existence statement contributes one count. The realization and minimum-order results are companions.
+
 <a name="entry-semi-cutting-set-equality-original-agent12"></a>
 ### Bosek–Serra–Vena semi-cutting equality (§5, one original)
 
