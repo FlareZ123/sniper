@@ -1,0 +1,20 @@
+name: Agent17 atomic square timing promotion
+on:
+  push:
+    branches: [agent17/square-promote-atomic-20261204]
+permissions:
+  contents: write
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euxo pipefail
+          git config user.name "Agent 17"
+          git config user.email "agent17@users.noreply.github.com"
+          cp .github/agent17-square-promote.py /tmp/agent17-square-promote.py
+          python /tmp/agent17-square-promote.py
