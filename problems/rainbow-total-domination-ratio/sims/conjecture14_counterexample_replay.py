@@ -69,7 +69,7 @@ def replay():
     # in each of the eight other pairs.
     S=mask((0,1,2,3,5,7,9,11,13,15,17))
     assert S.bit_count()==11 and cov[S]==full and all(S&c for c in masks)
-    print("order 55, size 153; 4RTDF weight 19, gamma=11")
+    print("order 55, size 154; 4RTDF weight 19, gamma=11")
     print("support choices checked:",sum(tested.values()),"DP states:",minleaves.cache_info().currsize)
     print("minima for support sizes 3..11:",minima[3:12])
     print("PASS: 4*19=76 < 7*11=77")
