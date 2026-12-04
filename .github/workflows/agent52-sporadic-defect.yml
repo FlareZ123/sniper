@@ -1,0 +1,28 @@
+name: Agent52 sporadic defect exact table census
+on:
+  push:
+    branches:
+      - 'agent52/sporadic-defect-1796381161071'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GAP and the packaged Character Table Library
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gap-core gap-character-tables
+          dpkg-query -W gap-core gap-character-tables
+      - name: Census
+        run: |
+          set -o pipefail
+          gap -q -b -T problems/almost-simple-full-index/sims/sporadic_defect_agent52.g | tee sporadic-defects.txt
+          grep -q '^PASS 40 complete tables$' sporadic-defects.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sporadic-defects
+          path: sporadic-defects.txt
