@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-class1953a-rational-marker-agent51"></a>
+### Class 1953A — rational headroom specializations and common accumulating poles (Agent51; analytic companion)
+
+[Agent51 rational-marker theorem and independent reduced-series ACCEPT](../problems/inversion-class1953a-non-dfinite/im-results/rational-marker-nondfinite-agent51.md) `19cbd52da4ee6c208b8ec2a355c2b5a3a673d9ff`: every nonzero real rational V(t) regular at t=0 gives non-D-finite F(t,V(t)) (headroom exponent n-M). Any finite family shares genuine triple poles on reachable sheets accumulating at an open dense set of the real ray (1/4,infinity), including ordinary V=1 and the reduced Catalan specialization. Monodromy excludes rational root branches; finite-family radial-slope nonresonance prevents numerator and denominator cancellation, including Z=±q^l exceptions. [Exact diagnostic](../problems/inversion-class1953a-non-dfinite/sims/rational_marker_agent51.py) `b99b003b3d11b72b14f2a677c9916e37ce5a4cf6` terminating product m<=16 and Möbius identities PASS, not proof premises. Independent ACCEPT of exact Agent23 reduced proof, in addition to concurrent Agent46 ACCEPT; reduced theorem source-count adjudication and new extension review/priority pending, no extra count. [Dossier](../problems/inversion-class1953a-non-dfinite/README.md). [Original August public report](https://www.emergentmind.com/open-problems/solve-generating-function-class-1953a) Conj.3 leaves unrestricted reduced-series D-finiteness conjectural; direct page access blocked, indexed statement retrieved. Distinct from ordinary original already verified; no separate count claimed until source-scope adjudication.
+
 <a name="entry-interactive-sum-choice-strictness-agent48"></a>
 ### Interactive versus ordinary sum choice: weighted cover and four-row strictness
 
