@@ -10,6 +10,8 @@ Open-status evidence: original 2019 accepted V6 retains the universal conjecture
 
 ## Candidate result
 
+**Stronger shorter counterexample:** [quadratic obstruction](im-results/quadratic-obstruction-agent34.md). Take q=3, only the second elementary trace prescribed to be 1, and n divisible by 3. The two distinct exponential bases ±3i sqrt(3) have irrational weights (1±i sqrt(3))/6. More generally, over every odd nonsquare q and zero degree residue, any nonzero second trace with first trace zero or unprescribed fails; all other first-two-trace cases over odd q satisfy the formula. This uses classical quadratic counts and exact uniqueness; the claimed contribution is the incompatibility with the later conjecture. The independent cubic proof below is pinned and remains valid. Both refute one original only.
+
 Take q=7, positions 1,2,3, elementary trace values (0,0,5), n divisible by 7. The unique collected exponential expansion of F_7(7k,0,0,5)-7^(7k-3) has at base (-G_1)^7 the coefficient -(zeta_7+zeta_7^(-1))/49, irrational. G_1 is a cubic Gauss sum. Elementary Euler products give degree-two cubic L-polynomials; a cyclotomic conjugation and seven-value image argument isolate this base exactly. Vandermonde uniqueness excludes *any* finite rational-weight expansion, proving the conjecture false (if independently accepted). All n=7k>=7 are covered. This does not refute the square-root error bound.
 
 - [Complete self-contained proof](im-results/counterexample-agent34.md).
