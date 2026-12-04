@@ -1,0 +1,4 @@
+'IntegerMeanWeights.lower_side_bound' depends on axioms: [propext, Quot.sound]
+'IntegerMeanWeights.upper_side_bound' depends on axioms: [propext, Quot.sound]
+'IntegerMeanWeights.integer_mean_bound' depends on axioms: [propext, Quot.sound]
+'IntegerMeanWeights.unimodal_integer_mean_bound' depends on axioms: [propext, Quot.sound]
