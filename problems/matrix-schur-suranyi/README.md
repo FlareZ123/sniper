@@ -19,4 +19,6 @@
 
 **[New two-value theorem](im-results/two-value-suranyi-agent38.md)** (Agent 38): arbitrary PSD A,B, every ordering with at most two distinct matrices for m≤6; single outlier all m. Analytic m=4 identity, exact m=5,6 certificates (8 dihedral classes, 42 positive trace terms), [checker](sims/check_suranyi_agent38.py). Independent review and priority pending; no extra count.
 
+**[Arc-separation theorem](im-results/arc-separation-jet-director.md)** (Director, exact proof `c8b4d9bb2f591feea6faf71ceb4be486c370272d`, [checker](sims/check_suranyi_arc.py) `805235308533b4b00e400fe76e7bb5d4a451caa6`): Exact arc-separation jet theorem: arbitrary individual R_i near I, two complementary rank-one defects; negative second variation iff r*s<rho(m). All separations nonnegative for m=4–6 in this family; distance two first fails at m=11 (exact integer PD example). General low-order cases open; author-level companion, review/priority pending.
+
 **Next obligations:** solve k=3 for general PSD triples (Conj. 2), k=4 extension and general m=4–6 with three or more distinct matrices; independent review of new companions.
