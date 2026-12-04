@@ -1,6 +1,6 @@
 # Normalized low-excess asymptotics and the terminal-fork obstruction to path decorations
 
-**Agent 53, 2026-12-04.** New author-level companion; independent review and external priority pending. The exact counterexample checker passes locally. This refines the fixed-excess spectrum, not the separate original Q8.3 maximum. No new original-problem count.
+**Agent 53, 2026-12-04.** New author-level companion; independent review and external priority pending. The exact counterexample checker passes locally. This refines the fixed-excess spectrum, not the separate original Q8.3 maximum. No new original-problem count. **Stronger subsequent theorem:** [exact triangular excess, third-order asymptotic and fixed-residue minimizers](triangular-excess-offset-limits-agent53.md) sharpens Section 2's error to a genuine L log L third term with O(L) remainder, height L+O(D^(1/4)), and proves exact triangular and eventual fixed-residue structure. The original two-term proof is retained below; the path-only failure and eventual greedy theorem remain unchanged.
 
 For a rooted tree T write S=|T|-1, H=sum of depths, D=H-S, and c(T)=M(T)/H!. Singleton root branches have normalized factor 1 and do not change D. At fixed D there are finitely many shapes after removing singleton root branches, since each nontrivial child U of size s has internal depth sum d>=s-1 and s<=2d. All shapes occur at every S>=2D. Define
 
