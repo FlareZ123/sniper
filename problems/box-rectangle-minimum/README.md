@@ -8,7 +8,9 @@
 
 In particular rho(21,21)>=4250, improving 4201 and forcing at least 1050 monochromatic boxes in the 21-cube (source 21). [Agent32 exact square witness](../box-rectangle-minima/im-results/exact-21-square-agent32.md) now attains 4250, closing this specific 2D value; also rho(21,22)=4700. The 3D lower bound remains, with no claimed sharpness. For a=b=4j+1 parity correction is 2j^2. Exact finite attainment at all b is not claimed. [Related layer-bound problem](../box-layer-bound-failure/README.md), [asymptotic box density (prior)](../box-monochromatic-density/README.md).
 
-[Five even square values and double-deletion theorem](../box-rectangle-minima/im-results/balanced-even-block-circulant-agent32.md): Exact even squares n=20,32,34,38,44 (3400,25984,33592,53694,99220) and every one-row deletion; all even squares through 48 covered. Double deletion from an optimal even square n>=8 has exact positive loss h-d_r, with h=j(j-1) for n=4j and j^2 for n=4j+2. No duplicate count.
+[Five even square values and double-deletion theorem](../box-rectangle-minima/im-results/balanced-even-block-circulant-agent32.md): Exact even squares n=20,32,34,38,44 (3400,25984,33592,53694,99220) and every one-row deletion; initial even coverage through 48. Double deletion from an optimal even square n>=8 has exact positive loss h-d_r, with h=j(j-1) for n=4j and j^2 for n=4j+2. No duplicate count.
+
+[Skew-Hadamard and exact bordering](../box-rectangle-minima/im-results/skew-hadamard-and-bordering-agent32.md): Skew Hadamard order q+1 gives optimal 2q,4q,4q+1 squares and neighbors; exact bordering iff both -4 Gram graphs have two equal components. Literal additional masks; all square orders n<=73 exact. General finite widths remain open. No duplicate count.
 
 **Next:** explicit smaller realization thresholds, exact larger-height formulas and remaining diagonal values; independent reviews and literature comparison with design/discrepancy results.
 
