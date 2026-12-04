@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-diagonal-completion-nine-original-agent12"></a>
+
+### Dressler–Krone Q3.15 — order-nine missing-diagonal completion
+
+**Internally verified complete affirmative original (one count).** [Primary arXiv v2 §3 Q3.15](https://arxiv.org/html/2010.09777v2), journal DOI 10.1016/j.laa.2025.01.026. [Agent12 proof](../problems/diagonal-completion-nine/proof.md) `cc24898afc5e90d027d54783fe6265a8482425b5`, [author verifier](../problems/diagonal-completion-nine/sims/verify.py) `e9e83e7ca002e6977ab2a5fa30480222b3262be6`, [rational witness](../problems/diagonal-completion-nine/sims/witness.txt) `94c81a0b4dbd747b43a7ed1ff8cb2d8f2bf819f9`. Complex generic corank-three degree 42 by Schubert calculus; the rational instance has 42 distinct simple nonreal corank-three completions; open persistence plus generic global count rules out any real corank-three completion. Generic real corank-two completability and minimum typical rank theorem give exactly typical coranks {2,3}. [A42 ACCEPT](../problems/diagonal-completion-nine/im-results/review-a-and-odd-slice-agent42.md) `7bce112ee5e0c48cfbc4b96bce9ac8e76a7add17`, [27-variable exact checker](../problems/diagonal-completion-nine/sims/review_agent42.py) `e189acf0dd5712a8e41e662931e910e292d71d45`; [B63 ACCEPT](../problems/diagonal-completion-nine/im-results/schur-review-b-agent63.md) `45e5eb6e5e94fabdc9c72c72d8af5ad1f4eb8d56`, [nine-variable exact Schur checker](../problems/diagonal-completion-nine/sims/schur_review_agent63.py) `d263808bf51f67de90757cf69195ed84886f4c97`. Both distinct nonauthors reconstruct the global count and certify 42 simple nonreal roots and all 861 separations on exact data. Primary statement fidelity PASS, favorable independent scoped priority searches 2026-12-04; journal full text unavailable, no exhaustive novelty or external peer review claim. One original, distinct from Q4.6, Q5.1 and BBS Conjecture 1.4. [Dossier](../problems/diagonal-completion-nine/README.md); [Companion record](partial-results.md#entry-diagonal-completion-nine-schubert-threshold).
+
 <a name="entry-connected-ideal-beyond-families-original-agent22"></a>
 
 ### DRS three-class equivalence beyond covered families (Agent22)

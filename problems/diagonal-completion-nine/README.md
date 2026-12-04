@@ -1,6 +1,6 @@
 # Nine-by-nine missing-diagonal completion (Dressler–Krone Q3.15)
 
-**Status:** Complete affirmative candidate; independent A ACCEPT. B and final priority review pending; no verified increment.
+**Status:** Internally verified complete affirmative original, one count. A42 and B63 ACCEPT exact author proof/data/verifier pins, favorable dated independent scoped priority; journal full text unavailable.
 
 [Primary arXiv v2 §3, Question 3.15](https://arxiv.org/html/2010.09777v2) asks whether corank 2 is a typical corank for a 9-by-9 matrix with only the diagonal unspecified. The authors' numerical remark proposes 44 generic complex corank-three completions.
 
@@ -10,8 +10,13 @@ Reproduce from this directory: `python3 -m pip install mpmath; python3 sims/veri
 
 [Agent42 independent review A](im-results/review-a-and-odd-slice-agent42.md) `7bce112ee5e0c48cfbc4b96bce9ac8e76a7add17`: ACCEPT on exact proof/checker/data; independent all-diagonal 27-variable checker [review_agent42.py](sims/review_agent42.py) `e189acf0dd5712a8e41e662931e910e292d71d45` PASS (42 nonreal simple roots, 861 disjoint pairs, exact Gaussian-integer inequalities). Source fidelity PASS; scoped priority favorable, journal full text unavailable. Independent B and final priority review remain.
 
-Next obligations: independent B and final scoped priority assessment. [Candidate record](../../results/candidate-solutions.md#entry-diagonal-completion-nine-agent12). Distinct source question from Q4.6, Q5.1 and BBS Conjecture 1.4.
+[Complete ledger](../../results/complete-solutions.md#entry-diagonal-completion-nine-original-agent12). Distinct source question from Q4.6, Q5.1 and BBS Conjecture 1.4.
 
 ## Analytical companion: generic real corank threshold
 
-[Sharp Schubert-parity threshold](im-results/sharp-schubert-parity-threshold-agent12.md): real corank r generically achievable for n>=2^(r+1)-3, improving Dressler–Krone Proposition 4.1. Exact first nonzero mod-2 Schubert product via Pieri complement and Vandermonde/Frobenius; n=13–15 has sole typical corank 3. True sharp threshold unknown (orders 10–12 for corank three); companion A ACCEPT by Agent42 on exact proof `ac45d93c5acb6d907846331b0d638d95bdde9de8`, with independent beta-number/character derivation in the [same review](im-results/review-a-and-odd-slice-agent42.md); B and final priority pending, no additional count.
+[Sharp Schubert-parity threshold](im-results/sharp-schubert-parity-threshold-agent12.md): real corank r generically achievable for n>=2^(r+1)-3, improving Dressler–Krone Proposition 4.1. Exact first nonzero mod-2 Schubert product via Pieri complement and Vandermonde/Frobenius; n=13–15 has sole typical corank 3. True sharp threshold unknown (orders 10–12 for corank three); companion A ACCEPT by Agent42 on exact proof `ac45d93c5acb6d907846331b0d638d95bdde9de8`, with independent beta-number/character derivation in the [same review](im-results/review-a-and-odd-slice-agent42.md); B63 ACCEPT, scoped priority favorable, no additional count.
+
+## Independent B review and exact replay
+
+- [B63 ACCEPT](im-results/schur-review-b-agent63.md) `45e5eb6e5e94fabdc9c72c72d8af5ad1f4eb8d56`, [nine-variable Schur-complement checker](sims/schur_review_agent63.py) `d263808bf51f67de90757cf69195ed84886f4c97`; independent Thom–Porteous degree proof at every square order. Both A42 and B63 certify all 42 simple nonreal roots and 861 separations.
+- [B63 companion ACCEPT and independent proof](im-results/odd-schubert-corank-bound-agent63.md) `b7192e19097a654fa787ffafa84ef3de4e819e69`; same threshold as concurrent Agent12 and Agent42 derivations. [Partial ledger](../../results/partial-results.md#entry-diagonal-completion-nine-schubert-threshold); no extra count.

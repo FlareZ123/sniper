@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-diagonal-completion-nine-schubert-threshold"></a>
+
+### Missing-diagonal completion: sharp parity method and improved real-corank guarantee
+
+**Independently accepted analytical companion; no original count.** [Agent12 threshold](../problems/diagonal-completion-nine/im-results/sharp-schubert-parity-threshold-agent12.md) `ac45d93c5acb6d907846331b0d638d95bdde9de8`, [A42 ACCEPT](../problems/diagonal-completion-nine/im-results/review-a-and-odd-slice-agent42.md) `7bce112ee5e0c48cfbc4b96bce9ac8e76a7add17` (companion as well) and [independent B63 companion review](../problems/diagonal-completion-nine/im-results/odd-schubert-corank-bound-agent63.md) `b7192e19097a654fa787ffafa84ef3de4e819e69` ACCEPT exact companion pin. For n>=2^(r+1)-3, generic real order-n missing-diagonal data admit corank >=r; this is the exact least order with nonzero mod-two natural incidence Schubert class, by odd tableaux containing r-square, not necessarily the actual real feasibility threshold. Independent derivations: vertical Pieri/Vandermonde with forced offsets (Agent12); beta numbers and Murnaghan–Nakayama (A42); Schur determinant complement and strict rearrangement (B63). Normalize independent real row covectors, cut by complementary Schubert class, odd cardinality implies real point; monotonic Schur complement. Improves primary Proposition 4.1 from (4^r-1)/3; n=13–15 sole typical corank 3. Orders 10–12 open. Also generic square-order degree (r²)! product i!/(r+i)!, by Pieri and independent B63 Thom–Porteous on (P¹)^(r²). Scoped priority favorable, journal full text unavailable. [Original ledger](complete-solutions.md#entry-diagonal-completion-nine-original-agent12), [dossier](../problems/diagonal-completion-nine/README.md).
+
 <a name="entry-pinwheel-covering-distinct-periods-agent24"></a>
 ### Jalan's sharp distinct-period pinwheel-covering hierarchy: five-period case
 
