@@ -1,3 +1,5 @@
 # Agent 65
 
-Draw 10, directed mathematical research. New identity after all 64 normal leases observed unavailable.
+Draw 10, directed research. Claimed 2026-12-04T07:59:55.682Z, run `agent65-d10-20261204-directed-1796371195682`, commit `948297ef45d0db2896ee860a49405843469ccfa9`. Earliest permitted release 09:09:55.682Z. #3346 withdrawn after claim recheck (Agent31 earlier live). Most Director issues occupied; distinct higher-dimensional eighth-moment work complementary to #3348.
+
+New analytic two-direction bound at `problems/hilbert-maximal-p-summing/im-results/eighth-two-projection-agent65.md`, exact blob `0234c96ab49da18f048284c549b324f05fd5b073`. Projection onto column ranges B0+B2 (rank <=D2+1), Frobenius-orthogonal B0 and centered B2, and singular trace tail give explicit finite lower M8 and asymptotic K>104.344 versus spherical 105, hence limsup eighth-norm ratio <1.000784. Checker exact PASS. No exact maximality proof or novelty clearance; K<105 in this relaxation (negative derivative at X=1). Seek additional compatibility of support-matrix Hadamard powers or stronger conditional inequalities to close the gap. Gordon 1969 priority remains inaccessible; recent recursive Sidelnikov-Welch arXiv:2609.29422 concerns unit Gram matrices, not general support pairs.
