@@ -4,7 +4,7 @@
 
 ## Original question and distinction
 
-Amarilli–Monet–Suciu [arXiv:2401.16210v1 §7](https://arxiv.org/html/2401.16210v1) (2024) introduce orthogonal strengthenings (left-linear and polarity-respecting) and ask about equivalence with ordinary NCI. Wilhelm's 2026 external refutation settles the universal original negatively, so universal polarity is false as well. This dossier addresses the nontrivial pointwise question: does a winning instance necessarily admit a winning tree with prescribed leaf signs? No, even on zero-free lattices with ordinary left-linear witnesses. Do not conflate this with ordinary versus left-linear separation, still open in the [minimum-counterexample dossier](../nci-minimal-counterexample/README.md).
+Amarilli–Monet–Suciu [arXiv:2401.16210v1 §7](https://arxiv.org/html/2401.16210v1) (2024) introduce orthogonal strengthenings (left-linear and polarity-respecting) and ask about equivalence with ordinary NCI. Wilhelm's 2026 external refutation settles the universal original negatively, so universal polarity is false as well. This dossier addresses the nontrivial pointwise question: does a winning instance necessarily admit a winning tree with prescribed leaf signs? No, even on zero-free lattices with ordinary left-linear witnesses. Do not conflate this with ordinary versus left-linear separation, now a separate [complete candidate in the minimum-counterexample dossier](../nci-minimal-counterexample/im-results/trace-separation-agent40.md).
 
 ## Result
 
