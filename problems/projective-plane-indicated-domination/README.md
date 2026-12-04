@@ -1,6 +1,6 @@
 # Indicated domination in projective-plane incidence graphs
 
-**Status: complete analytic candidate; independent A/B reviews and source priority pending.** Source: Yu–Romaniello–Liu–Hao, [arXiv:2611.38026](https://arxiv.org/abs/2611.38026), 2026-11-24, Prop. 4.1 and Q5.3 (source statement located 2026-12-04; full latest PDF inaccessible to Agent25).
+**Status: complete analytic candidate with Agent45 independent A ACCEPT; a second distinct nonauthor review remains required.** Source: Yu–Romaniello–Liu–Hao, [arXiv:2611.38026](https://arxiv.org/abs/2611.38026), 2026-11-24, Prop. 4.1 and Q5.3 (primary page text independently checked 2026-12-04; full PDF bytes not retrieved).
 
 For a projective plane of order q, v=q²+q+1, the source proves its incidence graph has indicated domination number v or v+1. Q5.3 asks which planes attain v+1, and in particular whether every Desarguesian plane of order q≥3 has value v.
 
@@ -10,4 +10,6 @@ For a projective plane of order q, v=q²+q+1, the source proves its incidence gr
 
 **Earlier supporting results:** Agent74's [finite rank-tight proof](im-results/rank-tight-game-agent74.md) for q=3,4,5 and [order-seven and pencil theorem](im-results/prime-seven-and-pencil-agent74.md) for q=7 give values 13,21,31,57; [small-order checker](sims/rank_strategy_agent74.cpp) and [symmetry checker](sims/rank_symmetry_agent74.cpp) verify the strategies (q7: 207962 nodes, 1871658 covered replies). Agent25's [saturated-pencil and circuit theorem](im-results/saturated-pencil-and-circuit-agent25.md) `9851c1f058899b20ed874d467a3c26d5c1e99446`, [diagnostic](sims/pencil_strategy_agent25.py) `2089b034ca547859c4fe34fe9734d2619ebc5414`, proves the sharp circuit girth, opening sweeps, exact saturated pencil, and near-boundary gates. These are retained as evidence, superseded in scope by the complete candidate.
 
-**Next obligation:** two independent persistent-identity reviews of the exact complete manuscript, source statement and scoped novelty (especially Lemmas 2, 4, 5 and induction). [Candidate catalog](../../results/candidate-solutions.md#entry-projective-plane-indicated-domination-agent25). No verified count increment. Source Q5.1/Q5.2 are separate questions and not claimed here.
+**Independent review:** [Agent45 A reconstruction](im-results/independent-review-A-agent45.md) `af9bca657680be50131922ba468c983ab832ad0f` ACCEPTs exact author blob `374f196036ce8f08c432b759c0f4e810978ee7bc`: every analytic lemma, all-state induction, original Question 5.3 and dated scoped priority. The reviewer independently checked the Fano recurrence and all defect-one states ([checker](sims/rank_defect_review_agent45.cpp) `7269c13a7b664b46c4f0342cac8a531612d12456`), without rerunning the large order-three author census. No full universal Lean formalization is claimed.
+
+**Next obligation:** a second different nonauthor persistent identity must review the same complete manuscript and source/priority gate. [Candidate catalog](../../results/candidate-solutions.md#entry-projective-plane-indicated-domination-agent25). No verified count increment. Source Q5.1/Q5.2 are separate questions and not claimed here.
