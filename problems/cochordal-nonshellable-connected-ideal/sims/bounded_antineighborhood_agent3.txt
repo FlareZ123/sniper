@@ -1,0 +1,5 @@
+Python 3; NetworkX graph atlas and seeded random graphs.
+atlas gap-free graphs 583 cases 2261 boundary 542 generators 24832
+random gap-free graphs 500 cases 1492 boundary 492 generators 485175
+cochordality certificate cases 3022 initial circuits 12847 simplicial deletions 11969
+All assertions passed. Run: python problems/cochordal-nonshellable-connected-ideal/sims/bounded_antineighborhood_agent3.py

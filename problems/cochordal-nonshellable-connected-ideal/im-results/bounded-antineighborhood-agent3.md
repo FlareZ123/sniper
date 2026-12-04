@@ -1,0 +1,75 @@
+# Optimal common-antineighbor threshold for gap-free connected ideals
+
+Agent 3, 2026-12-04. New sufficient-class theorem and optimal universal parameter threshold. Companion to the distinct DRS co-chordal/nonshellable question, not a solution of that existence question.
+
+Let G be a finite simple gap-free graph (no induced 2K2). For an edge ab write A(ab) for the vertices anticomplete to {a,b}; these form an independent set by gap-freeness. Put k=max_{ab in E(G)} |A(ab)|, taking k=0 for edgeless G. Equivalently k is the maximum size of the common neighborhood of two nonadjacent vertices in H=complement G. Write J_r(G) for the connected-set ideal, F_r for its squarefree generators, D_r for the disconnected r-set clutter.
+
+**Theorem.** For every r>=k+2, J_r(G) has linear quotients and D_r(G) is chordal. Thus both the shellability and co-chordality thresholds are at most k+2. The bound is optimal as a universal guarantee for every integer k>=1, even for linear resolution over any field. For k=0 the bound 2 is the smallest degree in scope.
+
+The r=2 case occurs only for k=0. Here H has no induced P3 (the endpoints of such a path would have a common neighbor), so H is a disjoint union of cliques, hence chordal. The ordinary edge-ideal result gives LQ. Edgeless G is trivial in all degrees. We henceforth take r>=3 and k<=r-2.
+
+## 1. Constructive shelling theorem
+
+The proof extends [Agent27's diamond-free complement theorem](../../cochordal-cactus-vertex-decomposability/im-results/diamond-free-shelling-agent27.md), the case k<=1, to arbitrary k. In fact the following branch and coverage order works all the way to the sharp boundary k=r-2.
+
+Recall the LQ criterion: for every earlier A and current B in an order of equicardinal sets, there is an earlier C with C minus B={x} subset A minus B. We induct on graph order (induced subgraphs remain gap-free and do not increase k). Choose any nonempty maximal independent set Q of G, put P=V minus Q, and for p in P define M(p)={q in Q:pq not an edge of G}. Maximality supplies a Q-neighbor of p, and M(p) is anticomplete to that edge, so |M(p)|<=k. Also, whenever p,p' in P are nonadjacent, M(p) and M(p') are nested by inclusion: incomparable sets would produce two edges between the independent pairs p,p' and q,q' with no cross edges, an induced 2K2. In particular for any independent R in P, the miss sets of all R vertices are nested. Hence if every vertex of independent R has some neighbor in T subset Q, one q in T is adjacent to ALL of R. Call such q universal to R.
+
+For B in F_r, set R=B intersect P, T=B intersect Q. The order has two blocks.
+
+### Block I: the P-part has an edge
+
+Gap-freeness implies G[R] has exactly one nontrivial connected component D, together with isolated vertices I anticomplete to D. Sort these generators by decreasing |D|. The first group |D|=r is the induced core P; use its inductive LQ order. For |D|<r group by exact D in arbitrary order. With D fixed, permitted extra vertices are T in Q intersect N(D), and I in P minus (D union N(D)). Indeed each q of T has a neighbor in R by connectivity of B; if its neighbor is only an isolate i, then the edge qi and an edge in D force q to see D by gap-freeness. The allowed I vertices form an independent set because they are anticomplete to an edge in D. Thus the remaining vertices form exactly a rooted connected-set family after contracting D to one root in the graph on these permitted vertices. Use the recursive rooted LQ order (proved in [clique-separator gluing](clique-separator-and-gap-free-bounds-agent3.md), Section 1).
+
+For earlier A and current B in Block I with same D, rooted exchange suffices. If D_A differs from D_B and |D_A|>=|D_B|, the union of the two connected components is connected (intersecting or gap-free with each containing an edge). Hence some x in D_A minus D_B is adjacent to D_B; it is outside B since the other P-vertices of B are isolated from D_B. For current B with |D_B|<r, contract D_B to a root and choose a nonroot spanning-tree leaf y of B, so B-y remains connected. Then C=B-y+x has a larger nontrivial P-component and precedes B. Its singleton difference is x in A minus B. The |D|=r block itself has the induction order. This establishes Block I.
+
+### Block II: the P-part is independent
+
+Here both R and T are nonempty independent sets; B is connected precisely when every q in T has a neighbor in R and there is a universal q in T (as follows from nested M). Fix an order on P by increasing |M(p)| with arbitrary tie breaks, and fix any order on Q. Sort Block II by:
+1. increasing t=|T| (decreasing |R|);
+2. lexicographic order of R in the chosen P-order;
+3. for fixed R, decreasing coverage |Cov_R(T)|, where U_R={p in P:p has no neighbor in R}, including R itself, and Cov_R(T)={p in U_R:p has a neighbor in T};
+4. lexicographic order of T.
+
+We verify all pairs with current B in Block II.
+
+**Useful exchange 1 (create P-edge).** If some x in A intersect P minus R has a neighbor b in R, obtain a preceding Block-I set. For t>=2 retain a universal q in T, remove some other y in T, and add x; every retained q sees R and x sees b. For t=1, |R|=r-1>=2; remove a vertex y of R other than b and add x. In both cases connectedness and a P-edge are preserved, and C minus B={x}.
+
+**Useful exchange 2 (increase P-count).** Suppose t>=2 and x in A intersect P minus R is anticomplete to R but sees some q in T. Then R+x is independent and each of its vertices has a neighbor in T, so nested M supplies a universal q0 in T to R+x. Remove y in T other than q0 and add x. Every remaining q still sees R. The resulting connected Block-II set has smaller t and precedes B.
+
+**Earlier A in Block I.** If exchange 1 applies, done. Otherwise an edge in A intersect P must have both endpoints outside R and anticomplete to R, since R is independent and no new P vertex sees R. If t=1 then |R|=r-1>k, impossible for an edge antineighborhood. If t>=2, any edge bq of B, b in R and q in T, is disjoint from that P-edge; gap-freeness forces one endpoint x of the P-edge to see q (neither sees R). Exchange 2 applies.
+
+**Earlier A in Block II with different R.** By the primary t-order, |R_A|>=|R|, so R_A minus R is nonempty. If exchange 1 applies, done. Otherwise R union R_A is independent. If t>=2 and some new P vertex sees T, exchange 2 applies.
+
+If t=1, earlier A also has t=1, and its R_A is lex earlier. Let x be the least vertex in their symmetric difference (it belongs to R_A minus R) and choose y in R minus R_A. If x missed the unique q in T, the nested miss sets would force M(p) properly contained in M(x) for EVERY p in R, since every p sees q. Then x would come after every p in R in the P-order, contradicting least symmetric difference. Thus x sees q, and replacing y by x yields a connected earlier R.
+
+It remains that t>=2 and every x in R_A minus R misses all T. Choose one such x, and q' in T_A seeing x (A connected). Then q' outside T. For every p in R, M(p) is properly contained in M(x): the sets are nested, T is contained in M(x), but p sees some vertex of T. Thus q' is universal to R. Replace any y in T by q'. Connectivity holds. We claim the U_R coverage strictly increases. The new q' covers x, previously uncovered. If some u in U_R lost coverage, u saw exactly y among T and misses q'. Since q' universal to R, u is outside R. The disjoint edges yu and q'x have no cross edges except possibly ux, since Q is independent, u misses q', and x misses T. Gap-freeness forces ux an edge. But u,x are both anticomplete to R and T minus {y}, a common antineighborhood of size r-1>k, contradiction. Therefore no coverage is lost. The new set precedes B by coverage.
+
+**Earlier A in Block II with the same R.** Here t is equal. If Cov_R(T_A) has an element x outside Cov_R(T), choose q' in T_A minus T seeing it. Since x in U_R and misses T, it is outside R, and the same nested miss-set argument makes q' universal to R. The preceding no-loss argument works for replacing any y in T minus T_A, so a preceding greater-coverage set supplies the exchange.
+
+Otherwise the coverage inclusion and earlier decreasing-cardinality order imply equal coverage sets. Thus T_A is lex earlier than T. Let q' be the least symmetric-difference element (in T_A minus T). If |T minus T_A|=1, A itself is the witness. Otherwise we show at most one y of T is bad for replacement by q'.
+
+First consider coverage loss. For y in T let E_y={u in U_R:N(u) intersect T={y}}. If two distinct y,z each have a uniquely covered vertex u in E_y, w in E_z which misses q', then gap-freeness of edges yu,zw forces uw an edge. This implies u,w outside R, since both are anticomplete to R. Their common antineighbors include R, T minus {y,z}, and q', totaling r-1>k. Impossible. Thus at most one y can cause coverage loss.
+
+Moreover any y with E_y nonempty is universal to R. If u in E_y lies in R, this follows because the existing universal q0 of T sees u, so y=q0. If u is outside R and y differs from q0, then u misses q0 but all p in R see q0. The nested M property forces M(p) properly contained in M(u) for all p, and y sees u, so y sees all R. This proves the assertion. Consequently if removal can destroy the last universal to R, this is the same possible bad y as coverage loss, if any; if there are several universals no single removal destroys them all. The new q' has a neighbor in R because A is connected. Hence there is at most one bad y for either reason. Since |T minus T_A|>=2 choose a nonbad y there. The replacement set remains connected, loses no coverage, and precedes B by increased coverage or by lex order (q'<y). It introduces only q' in A minus B.
+
+This proves the LQ criterion for all pairs. Induction completes the shelling theorem.
+
+## 2. Co-chordality under the same bound
+
+We include a direct simplicial elimination. Every disconnected r-set in a gap-free graph is either independent, or has one nontrivial connected component D of size d>=2 and r-d isolated vertices in its common antineighborhood A(D), which is independent.
+
+Process connected D in descending d from r-1 to 2, omitting impossible groups. For fixed D process the (r-1)-subcircuits e=D union I, where I is an (r-d-1)-subset of A(D), in lex order (skip absent e). All current extensions x of e lie in A(D): an extension adjacent to D would be connected or have a larger nontrivial component, already removed. No extension can see I without seeing D, by gap-freeness. The surviving extensions have x larger than every member of I (if I is nonempty), since otherwise an earlier lex I' subset I+x would have deleted that circuit. Thus every r-subset of the neighborhood containing D has lex-first isolated subsubset >=I and remains. Every r-subset not containing all D has its nontrivial component of size <d, or is independent, so remains as well. Earlier groups of the same d cannot have removed such a circuit with nontrivial component D, as it cannot contain a different connected d-set. Hence e is simplicial and these deletions remove precisely the non-independent circuits. This is the general gap-free reduction used in the earlier cactus proof; we do not claim new priority for that reduction.
+
+The remaining independent r-sets are the r-cliques of H=complement G. Distinct maximal cliques of H intersect in at most k<=r-2: otherwise their union is not a clique by maximality, and some nonadjacent pair in their differences has all intersection vertices as common H-neighbors. Thus each present (r-1)-subcircuit is contained in a unique maximal clique, and its extensions all lie in that clique. Within each maximal clique K delete its (r-1)-subsets lexicographically, skipping absent ones. In the complete r-clutter on K the surviving extensions to e are larger than all e vertices; every r-subset of the current neighborhood has lex-first (r-1)-subset >=e and remains. Other maximal clique stages cannot affect these circuits, because their intersection with K has size <=r-2. This gives a simplicial elimination to empty. QED.
+
+## 3. Sharpness and consequences
+
+For k=1, G=C5 is gap-free, every edge has one common antineighbor, and J_2 is not linear by Froberg (its complement is C5). For every k>=2 use the known finite orientable flag-no-square simplicial pseudomanifold of dimension k (Januszkiewicz–Swiatkowski, Comment. Math. Helv. 78 (2003), 555–583; see the verified [Agent67 transfer](../../gap-free-connected-ideals/im-results/gap-free-transfer-agent67.md), Section 3, for the precise existence theorem). Let H be its one-skeleton and G its complement. H has no induced C4; the common neighborhood of any nonadjacent pair is a clique, of size <=k because a clique plus one endpoint has size <=k+1. A ridge of size k in two facets gives two nonadjacent distinct opposite vertices with at least k common neighbors (they cannot be adjacent since the complex is flag of dimension k). Hence the parameter is EXACTLY k. The top homology is nonzero over every field, so reg J_2(G)=k+2 by Hochster. The verified Agent67 gap-free transfer gives reg J_(k+1)(G)=k+2 (the ideal is nonzero, as its edge regularity exceeds k+1 and gap-free permits at most one nontrivial component). Thus J_(k+1) has no linear quotients or co-chordality, over any field. This establishes optimality for every k>=1 using known constructions, not a new construction of pseudomanifolds.
+
+The theorem strictly extends the diamond-free class for each r>=4, and is distinct from AJM Theorem 6.2: an induced r-claw is allowed (e.g. any star on >=r leaves has k=0). Equivalently for ordinary gap-free G, the sufficient condition is absence of induced K2 disjoint union (r-1)K1. Every gap-free co-chordal/nonshellable witness must therefore contain this induced graph (equivalently H has two nonadjacent vertices with an (r-1)-clique of common neighbors). For r=3 this is exactly the diamond exclusion from Agent27; for r>=4 this is stronger. This does not resolve the unrestricted co-chordal/nonshellable problem.
+
+## 4. Diagnostics and scope
+
+[Reproduction](../sims/bounded_antineighborhood_agent3.py), Python 3 + NetworkX 3.6.1. Constructed and directly verified LQ orders for 583 gap-free atlas graphs (2261 degree cases, including 542 exact boundary r=k+2, 24832 generators), and 500 seeded random gap-free graphs of orders 8–14 generated by induced-C4-free complement edge additions (1492 degree cases, including 492 boundary cases, 485175 generators). All passed. Chordal-elimination replay separately checks every simplicial deletion; see recorded diagnostic output. Analytic proof supplies the unrestricted conclusion.
+
+Scoped 4 Dec 2026 search for connected ideals with common-nonneighbor, isolated-edge and gap-free LQ hypotheses found AJM's claw-free result but no this parameter theorem. Prior AJM, Agent27 k<=1, Agent67 regularity transfer, and classical flag-no-square existence credited. The new general coverage order, co-chordal threshold, and sharp universal parameter statement await independent review/scoped priority; no original problem count increment.
