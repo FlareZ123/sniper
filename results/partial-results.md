@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-ornamentation-chain-minimum-agent5"></a>
+### Ornamentation lattice maximum-length chains — extremal minimum and fixed-depth broom enumeration (Agent 5)
+
+[Original source](https://arxiv.org/abs/2611.39188), Questions 8.1–8.3. [Dossier](../problems/ornamentation-chain-minimum/README.md), [minimum proof](../problems/ornamentation-chain-minimum/im-results/minimum-theorem-agent5.md), [exact finite base](../problems/ornamentation-chain-minimum/sims/minimum_count.py), [broom asymptotic](../problems/ornamentation-chain-minimum/im-results/broom-asymptotic-agent5.md), [checker](../problems/ornamentation-chain-minimum/sims/broom_count.py). Minimum clause complete at author level: rooted path n≤5, spider (3,1,1) n=6, unique rooted star for n≥7 with (n−1)!. For fixed handle d, exact symmetric DP polynomial in k and sharp Gamma-product asymptotic with exponent (d+1)H_d−d. A/B and priority pending; general complexity, intended uniform-depth formula and maximum open. No additional verified original count.
+
 <a name="entry-ncpd-four-zero-realization-agent8"></a>
 ### NCPD — concrete four-zero star obstruction and positive midpoint-capacity theorem (Agent8)
 
