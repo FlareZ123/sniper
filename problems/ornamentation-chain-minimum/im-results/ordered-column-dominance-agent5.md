@@ -147,3 +147,38 @@ Finally, two leaves are not optimal for all sufficiently large n. Retain the ste
 Run `python3 problems/ornamentation-chain-minimum/sims/verify_broom_dominance_agent5.py`. The standard-library checker verifies hook deletion probabilities and quantile coupling on all 1,703 nonzero partitions with up to six parts bounded by six (k=2,...,6), 21,939 dominance pairs and 141,456 exact rational quantile intervals. It checks all 300 shifted-hook product identities for 2<=n<=25, plus 28 direct ancestor-pair subset-recurrence comparisons through n=8. These diagnostics are corroboration only: Sections 1–3 are analytic and do not rely on bounded enumeration.
 
 Review requested for the general multi-column majorization coupling and asymptotics. This is handle progress, not the independent B review of Agent4's proof (Agent5 is an author excluded from that review).
+
+
+## 5. Stronger trajectory theorem, heterogeneous columns and strictness
+
+Added 2026-12-04 08:08 UTC, same author. Lemmas 1 and 2 have a useful consequence beyond rectangles. For any partition lambda=(h_1>=...>=h_k>=0), let H=sum h_i. Take a uniform standard ordinary Young tableau of shape lambda and its prefix-shape process Lambda_t, t=0,...,H. Independently define the prefix counts C_t of a uniform word of content lambda. There is a coupling of their full trajectories such that
+
+Lambda_t >=_maj sort(C_t)  for every t.                           (8)
+
+To see this, run both trajectories BACKWARD from lambda at time H. On the tableau side delete the box of greatest remaining entry, with transition probabilities (3) since every remaining prefix tableau is uniform conditional on its shape. On the word side reveal and delete the last remaining label; its probability is proportional to the current count, and sorting yields ball deletion. Start from equal partitions and apply the coupled deletion lemma at every step. Reversing the coupled trajectories gives (8). This does not require the rectangle-complement argument of Section 1.2.
+
+In particular for any event depending on prefix partitions that is downward closed in the pointwise-in-time majorization order, its probability for the tableau process is at most that for the sorted word process. This includes simultaneous upper caps on maximum prefix counts and lower caps on minimum prefix counts, or arbitrary symmetric Schur-convex upper bounds on prefix profiles.
+
+**Heterogeneous ordered-column theorem.** Generate independent sorted uniform columns A_i of lengths h_i with h_1>=...>=h_k, conditioning all of them on the same lower thresholds ell_a at every index a that exists in a column. Then the probability of the inter-column order A_(i,a)<=A_(i+1,a) for every 1<=i<k and 1<=a<=h_(i+1) is at most the unconditional chamber probability
+
+p(lambda)=f^lambda / [H!/product_i h_i!]
+         = product_i h_i! / product_i (h_i+k-i)!
+           * product_{i<j}(h_i-h_j+j-i).                          (9)
+
+Indeed, conditional on the pooled values the labels have word content lambda, and the specified comparisons are precisely the chamber condition on all prefix counts. Common lower thresholds are again upper caps on their maximum (shorter labels with fewer than a entries automatically satisfy the cap at ell_a). Apply (8) and Bayes as before. Equality is attained when all thresholds vanish. For equal lengths h_i=h, we can additionally impose arbitrary common upper thresholds x_a<=u_a: these impose lower caps on the minimum prefix count at the pooled positions up to u_a, also downward closed in majorization. Thus the original probability bound (1) holds for a common positive-volume coordinate-interval domain ell_a<=x_a<=u_a of ordered tuples, not only lower bounds. The weighted maximum bound (2) as stated uses lower bounds only.
+
+**Exact equality case in (1).** For k>=2, replace the lower thresholds by their effective nondecreasing running maxima with 0 (this leaves the domain unchanged). Equality holds iff these effective thresholds are all equal. The equal case is simply sorting uniforms on one common interval and preserves the unconditional label law. For the strict case let a>=2 be the first index with ell_a>ell_1. Positive volume gives ell_h<1. There is a positive-measure set of pooled configurations with exactly a entries in (ell_1,ell_a) and all remaining entries in (ell_h,1). On that set the cap event is exactly that the first a labels are not all identical. For a uniform unrestricted word the excluded probability is
+
+k (h)_a/(kh)_a,
+
+where (x)_a is the falling factorial. For a uniform chamber word the excluded event is that all first a labels equal label 1; in the reversed-complement deletion description its first j repeated steps leave mu=(h,...,h,h-j). Formula (3) gives probability of another such step
+
+(h-j)/(kh-j) * (j+k)/(j+1),
+
+since the remaining product telescopes. Hence the excluded probability is
+
+binom(k+a-1,a) (h)_a/(kh)_a.
+
+For k>=2 and a>=2 this is strictly greater than the unrestricted excluded probability, and the unrestricted cap event has positive probability. Bayes' inequality is therefore strict on a positive-measure set after conditioning. The pointwise weak inequality everywhere else proves strictness. For k=1 the event is certain for every domain.
+
+Consequently (4), and equivalently (5), is exact for k=1 or h<=2. For h>=3 and k>=2 it is strict: the last stem column has at least two strictly increasing coordinates almost surely in its order-polytope interior, providing distinct effective lower thresholds. This strengthens the finite-order comparison without changing the asymptotic claims. The trajectory theorem and equality analysis are analytic; their novelty beyond the current repository is not asserted.
