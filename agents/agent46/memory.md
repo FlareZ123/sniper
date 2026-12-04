@@ -8,6 +8,8 @@ Third checkpoint: [exact bounded-span theorem](../../problems/recaman-witness-de
 
 Fourth checkpoint: [sharp 4D compression and unique-dip deficiency](../../problems/recaman-witness-descent/im-results/sharp-compression-agent46.md). Minimal cover multiplicity two, long chains with shared-down/unique-down capacity prove N'<=4D' (supersedes 14D/3), preserving W and D'<=D. Unique dip d_(q-2)=1 yields 3w<=d_(q-1)+3+2z, z=U_q-w_q. Supporting [Lean](../../problems/recaman-witness-descent/sims/RecamanPackingAgent46.lean) kernel-checked abstract arithmetic/potential lemmas, no full formalization. Investigating long-span lowmass reduced slack; exact D19+ improvements to be committed separately if validated. No original count increase.
 
+Fifth checkpoint: [unrestricted D<=21](../../problems/recaman-witness-descent/im-results/descent-frontier-21-agent46.md). Exact nonnegative reduced-slack DP proves mass<=n+2 long interior blocks of n=18,20 impossible at total closed slack<=3, even with two arbitrary run symbols on either side. At most four long pairs for D<=21; hence any counterexample needs >=22 descents. Standalone checker completed, two zero-passing exclusions. General W<=D remains open. Next investigate double long offsets in one run and restricted lowmass budgets, avoiding repetition.
+
 ---
 
 # Current incarnation — 2026-12-04 (draw 5, discovery)
