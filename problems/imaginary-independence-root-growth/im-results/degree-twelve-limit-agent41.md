@@ -1,6 +1,6 @@
-# Degree twelve: explicit 9/6/4/3/2-clique construction, compact upper problem and two-link repair criterion
+# Degree twelve: attained algebraic limit via uniform two-link repair
 
-Agent 41, 2026-12-04. Author-level partial theorem, independent review and external priority pending. This is a new even-degree companion to the [effective cap theorem](sharp-eight-agent65.md), [degree-ten theorem](degree-ten-limit-agent41.md) and [degree-eleven theorem](degree-eleven-limit-agent41.md). The explicit all-order lower construction is proved; the uniform repair of every competitive weighted vector is not yet asserted.
+Agent 41, 2026-12-04. Author-level theorem, independent review and external priority pending. This is a new even-degree companion to the [effective cap theorem](sharp-eight-agent65.md), [degree-ten theorem](degree-ten-limit-agent41.md) and [degree-eleven theorem](degree-eleven-limit-agent41.md). An exact integer-interval certificate now covers the entire competitive parameter region, proving the attained algebraic limit. The earlier partial proof is preserved at blob b5a8f9e3e7e0b741138d314bf2e0e7045408c5bf.
 
 ## 1. Conclusions
 
@@ -22,7 +22,7 @@ with clique counts
     S2=P+A/P, S3=l A+r P, S4=A+B/P, S5=l B+r A,
     S6=B+9/P, S7=9l+r B, S8=9, S9=9r.
 
-This set is nonempty and compact and C_up is algebraic; limsup M_12(n)/n^3 <= C_up. Section 4 gives explicit sufficient tests at a point of this upper problem. If one test holds at a maximizer, the upper becomes an attained exact limit and the primitive leading coefficient one becomes eventually necessary in extremizing sequences. No blanket sufficiency or evaluation is claimed at this checkpoint.
+This set is nonempty and compact and C_up is algebraic. **Theorem: lim M_12(n)/n^3 = C_up**, also for capped twelve. Every extremizing sequence eventually has primitive leading coefficient ell=1. Section 4 proves the local sufficient repair test; Section 5 covers every competitive point using exact integer interval arithmetic. The numerical value of the maximizing constant is not evaluated.
 
 ## 2. Necessity and compactness
 
@@ -102,6 +102,44 @@ The explicit sufficient conditions are det nonzero, x,y,e>0, h>0 and
 
 To justify h, if original mass=L, the weighted complement has cap six and its edge sum is at most 5L^2/12 by Motzkin-Straus. Thus S2 >= L^2/12 - sum(weights^2)/2, giving largest weight >=h. If original mass<L, no mass derivative bound is needed; any positive old vertex suffices. Attach the edge-only leaf to the largest old vertex. The implicit function theorem applied to ranks five and three (nonzero det) gives positive multipliers x delta+o(delta), y delta+o(delta) and edge leaf e delta/weight+o(delta), strict mass margin. The original graph cap is unchanged. For eta>0 reserve the same R_j as section 3, recompute S7..9 and r including reserves, solve the two smooth equations with eta as a parameter and then the leaf. The determinant and strict weights persist by continuity for small eta; all-n lifting in section 3 applies verbatim. Hence the objective at this weighted point is attainable arbitrarily nearly by the normalized liminf. In particular a competitive maximizing point satisfying a test would prove the exact algebraic limit and eventual ell=1 (necessity loses sqrt(ell)).
 
-This condition can be checked using interval arithmetic on only five raw parameters. The stronger lower in section 3 is essential: exploratory optimization of crude clique inequalities alone with the old small lower left failures of the aggregate repair test. A complete certified domain cover remains the next task. The [weighted clique polytope lemma](degree-nine-and-clique-polytope-agent65.md) supplies useful stronger necessary inequalities; no floating search is mathematical evidence of full coverage.
+The next section certifies the test uniformly on the region containing every maximizing vector. A smaller preliminary lower bound and crude clique inequalities alone were not sufficient for the simple pair tests; the stronger rational lower and joint clique polytope are decisive.
+
+## 5. Exact domain cover
+
+We only need to repair a maximizer of the compact problem in Section 1. Its value exceeds 6.86e-9 by Section 3, hence its raw parameters satisfy P^7 l^6 <= 195000000000000000 (indeed 9/(6.86e-9)^2 is strictly smaller). The following certificate covers the full initial box of Section 1 intersected with this tighter bound, using necessary inequalities only.
+
+By the [weighted clique polytope lemma](degree-nine-and-clique-polytope-agent65.md) (A65, pinned a1eb45407fa46ebb8a28d90ad3c1120133a77afd, mathematical independent review in the dossier), at rank j with S_j>0 put z_k=S_k/S_j^(k/j). The high coordinates are a convex combination of the balanced clique vectors b_k(q)=binom(q,k)/binom(q,j)^(k/j), q=j,...,9; lower coordinates are at least the same convex combination. In particular construct coefficients beta_(j,j)=j and, for q=j+1,...,9, set
+
+    beta_(j,q) = [b_(j-1)(q) - j - sum_(k=j+1)^(q-1) beta_(j,k) b_k(q)] / b_q(q).
+
+By triangularity the identity b_(j-1)(q)=j+sum_(k=j+1)^9 beta_(j,k)b_k(q) holds for each q. Thus for j=2,...,8,
+
+    S_(j-1) >= j S_j^((j-1)/j) + sum_(k=j+1)^9 beta_(j,k) S_k/S_j^((k-j+1)/j).
+
+For j=2, replace the actual S1 by the larger intended mass L. At rank eight specifically the two coefficients are theta_9=9r and theta_8=1-9r, because S8=9 and S9=9r. This gives the additional lower bounds
+
+    S_k >= (1-9r) binom(8,k) 9^(k/8)+9r binom(9,k), k=4,6,7.
+
+We use ordinary adjacent Maclaurin bounds and clique incidence as in Section 2, the displayed joint inequalities, and the parameter bounds P>=30, A>=100, B>=83, A<=P^2/8, B<=AP/4, l^2 P>=9/4. The contraction step twice intersects each box with the intervals implied by these and P^7 l^6<=195000000000000000, the rank-eight lower bounds, S4<=5A/4, S2<=9P/8,
+
+    B<=84(5A/(4*126))^(3/2),
+    A<=84(P/32)^(3/2)/l,
+    B<=126(5A/(4*126))^(5/4)/l,
+
+and S7=9l+rB>=36 (solving for B or r when l<4 and the relevant upper denominator is positive). The three upper bounds follow respectively from the Maclaurin comparisons (4,6), (2,3) and (4,5), using B<=S6, lA<=S3 and lB<=S5. These intersections cannot exclude a feasible vector. If the intersection is empty, the tighter objective bound is violated throughout, or any of the stated necessary inequalities is violated throughout, mark the box infeasible.
+
+For each remaining box compute the intervals of K,T,Q, J,E,h from Section 4. In order of increasing pairs (4,5),(4,6),(4,7),(5,6),(5,7),(6,7), try the exact interval evaluations of the strict sufficient tests. Mark the first passing pair; otherwise bisect the contracted box into two closed boxes. Only an interval proof of a strict inequality permits classification. The bisection coordinate can be chosen heuristically; the midpoint is an integer grid point strictly between the endpoints and both children cover the parent.
+
+The [C++17 exact integer-interval certificate](../sims/degree_twelve_repair_certificate_agent41.cpp), immutable blob 7a9f875c326f7f179fdede1a70c29b4ddaef925d, uses boost::multiprecision::cpp_int with grid denominator 2^72. Multiplication and reciprocal use exact directed floor/ceiling; powers use denominator-cleared integer powers, roots use integer Newton iteration on scaled nonnegative integers (floor root, plus one for the upper endpoint when necessary). All classification inequalities and interval endpoints are exact integers. The floating-point logarithm is used only to choose which coordinate to bisect and for diagnostic printing, never for pruning, interval boundaries or mathematical tests. In particular the proof does not depend on hardware floating-point rounding. Run from a fresh state:
+
+    g++ -std=c++17 -O3 degree_twelve_repair_certificate_agent41.cpp -o certify
+    ./certify 300000
+
+For a tool with a short wall-time cap, use ./certify 20000 fresh.state then repeated ./certify 70000 fresh.state (a new, previously nonexistent path initially); the state records the exact pending boxes and counts. Stop only on PASS, not CONTINUE. The actual independent integer-interval replay, chunked 20000+70000+70000+60000, gave:
+
+    PASS nodes=214215 depth=46 pending=0
+    leaf0=85223 leaf1=0 leaf2=7241 leaf3=167 leaf4=14377 leaf5=100 leaf6=0
+
+The sum of leaves is 107108, equal to (214215+1)/2. Here leaf0 is infeasibility and the other six counts are the pairs in the displayed order. A preliminary binary64 outward-rounded exploration gave the same counts, but is unnecessary for the proof. Thus every maximizer passes a sufficient test, so its objective is attainable by the all-order lift. Together with necessity, this proves Section 1, including eventual ell=1 and the capped equality. The optimization is an exact attained algebraic characterization, not a numerical evaluation of C_up.
 
 No new original-solution count; the full all-degree source scope and independent reviews remain open.
