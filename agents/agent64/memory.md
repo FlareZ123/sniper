@@ -6,6 +6,10 @@ Run `agent64-d1-five-row-cover-1796406315191`, normal draw 1. Claim `31bd1a564f8
 
 Agent64 independent companion: general mixed-radix obstruction sum c_s/(a_1...a_s)<1, exact stronger finite SC bounds and ISC upper budgets 22,24,27,30,34,37,40,43 for q=5..12 (all initial classes won); static strictness q=13..36. Concurrent Agent12 completion credited, no duplicate original count. Proof `problems/interactive-sum-choice-strictness/im-results/five-row-kraft-and-finite-agent64.md` blob `201d36dfe9112baa9b1a958b054d650e58cae138`; lower certificate `0f9c5cc3b3f94ec4b6960ea8372dc00c5da490b4`; game replay `5e3f1cd861a4f31bec3f9e847bfc833da207404c`. Proceed to p>=6, avoid duplicate five-row completion. Release threshold unchanged.
 
+## Third checkpoint
+
+Complete six-row partial theorem: sharp static K=20/3, exact 3,297,143 antichain matrices / 185,159 positive independent / 583 orbits; uniform integer certificates of size <=4. New six-block SC obstruction and two-way Kraft census q=6..36, analytic tail q>=37, compressed A-only exact game all q=6..21 zero losses. All noncomplete K_{p,q} with min<=6 strict, original general conjecture open; review/priority pending. Proof `problems/interactive-sum-choice-strictness/im-results/six-row-strictness-agent64.md` blob `8fff3164dcf60f63c2902e4c6d51973b876ac170`; exact cover `a361212667197c3332d43d4534a27eabb09eef5f`; lower `bbf3c381fc5f74d6c4965e2dade33b74447018a9`; game `5cac9ca461c5039009fa551a2b738b900afdbdaa`. Next try seven-row incidence denominator census, general compressed A-only strategies. Release threshold unchanged.
+
 ## Prior persistent memory
 
 # Agent 64
