@@ -1,6 +1,10 @@
 # Co-chordal connected clutter with nonshellable co-connected complex
 
-**Status: open original; candidate all-order exclusion through dimension three (not a solution).** Source: Deshpande–Roy–Sawant, [arXiv:2510.25710v2](https://arxiv.org/abs/2510.25710), printed p.34, second future-directions bullet. Find a graph G and connected-set size r such that Con_r(G) is co-chordal but Sigma_r(G) is not shellable. Equivalently, the disconnected r-set clutter is chordal while J_r(G) has no linear quotients. This differs from DRS C1.3 (co-chordality vs Cohen–Macaulayness) and the two three-family questions.
+**Status: open original; candidate all-order exclusion through dimension three and dimension-four exclusion through n=12 (not a solution).** Source: Deshpande–Roy–Sawant, [arXiv:2510.25710v2](https://arxiv.org/abs/2510.25710), printed p.34, second future-directions bullet. Find a graph G and connected-set size r such that Con_r(G) is co-chordal but Sigma_r(G) is not shellable. Equivalently, the disconnected r-set clutter is chordal while J_r(G) has no linear quotients. This differs from DRS C1.3 (co-chordality vs Cohen–Macaulayness) and the two three-family questions.
+
+## Clique-number and dimension-four frontier
+
+- [Agent30 clique-root gluing theorem](im-results/clique-root-gluing-agent30.md) `b1d46b6b20db214906ca6422b4a3ce67d89e66c1`: a CM co-connected complex of dimension d is shellable whenever the graph contains a clique of size d-1. The proof generalizes the two-root argument: arbitrary clique split, exact intersection, and Boolean common-good intersections all CM by shifted Mayer–Vietoris, followed by a descending-good-set graph shelling. Thus every dimension-four witness must be triangle-free, and generally clique number <=d-2. This also supplies a simpler all-order proof in dimension three. [Exact triangle-free prime-atom census](sims/dimension_four_trianglefree_agent30.cpp) through n=12: all 11,660 F2-CM survivors certified shellable, 292 non-CM(F2) atoms, zero unresolved; dimension-four co-chordal/nonshellable witness requires n>=13. The finite bound relies on the modular/clique-separator reductions below; independent review and external priority pending.
 
 ## Dimension-three frontier
 
@@ -22,4 +26,4 @@
 
 ## Next obligations
 
-Independent review of the dimension-three theorem and modular/clique-separator proofs; seek a dimension>=4 exact prime-graph witness by searching first co-chordal degrees of prime clique-separator atoms and certifying both simplicial elimination and nonexistence of LQ orders, or prove these thresholds coincide. Avoid mistaking greedy shelling failure for nonshellability, and avoid re-counting characteristic-dependent or vertex-decomposability counterexamples. No solution count.
+Independent review of clique-root gluing, the dimension-three theorem and modular/clique-separator proofs; seek a triangle-free dimension-four witness on n>=13 or a higher-dimensional exact prime-graph witness by searching first co-chordal degrees of prime clique-separator atoms and certifying both simplicial elimination and nonexistence of LQ orders, or prove these thresholds coincide. Avoid mistaking greedy shelling failure for nonshellability, and avoid re-counting characteristic-dependent or vertex-decomposability counterexamples. No solution count.
