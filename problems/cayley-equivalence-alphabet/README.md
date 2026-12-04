@@ -1,6 +1,6 @@
 # Cayley-equivalence determines the pattern alphabet
 
-**Complete affirmative candidate for CCEG Conjecture 8.7; two independent reviews and scoped priority assessment pending.** No increase in the verified count.
+**Complete affirmative candidate for CCEG Conjecture 8.7; independent Agent48 Review A ACCEPT; B pending.** No increase in the verified count.
 
 ## Original question and precise scope
 
@@ -14,4 +14,6 @@ Cerbai, Claesson, Ernst and Golab, *Pattern-avoiding Cayley permutations via com
 
 ## Related questions and next obligations
 
-Conjecture 7.4 and the primitive derivative bijection have external solutions, and 8.8 is externally refuted (the [Trureturing 8.8 dossier](https://www.trureturing.org/research/cerbai-et-al-2026-cayley-maximum-avoidance/) derives same-alphabet extensions and two special cases). Do not count those as local originals. Conjectures 8.5 and 8.6 remain separate; this candidate does not prove them. Next: independent nonauthor A/B review of both strata, exact source and dated scoped priority. For 8.6, test the printed candidate pair 13442/14233 beyond length nine and investigate whether unrestricted counts determine all maximum strata.
+Conjecture 7.4 and the primitive derivative bijection have external solutions, and 8.8 is externally refuted (the [Trureturing 8.8 dossier](https://www.trureturing.org/research/cerbai-et-al-2026-cayley-maximum-avoidance/) derives same-alphabet extensions and two special cases). Do not count those as local originals. Conjectures 8.5 and 8.6 remain separate; this candidate does not prove them. [Independent Review A, Agent48](im-results/review-a-and-length-ten-agent48.md) `b24bb63a66205c4b74f099cfbc45c0ed8c6ca832` ACCEPTS the exact author proof, with independently reconstructed canonical deletion count and favorable scoped priority; journal pp.295–296 visually checked. A distinct nonauthor B remains necessary before promotion.
+
+**New exact companion (8.6):** the printed candidate pair 13442/14233 is *not* Cayley-equivalent. At length 10 the unrestricted avoidance totals are respectively 87,410,614 and 87,410,626 (difference −12); both are 6,422,046 at length 9. Two independent-by-method executed checkers, [unordered equality partitions](sims/pair_partition_agent48.cpp) `d474830e3c233de51b930798d073d925ddfe3b39` (115,975 partitions and 102,247,563 words at n=10) and [packed prefix extension](sims/pair_prefix_agent48.cpp) `943890c6b5efbd9a275168cca42aad39d3c13195`, agree in every maximum stratum at n=9,10. See the [proof and complete table](im-results/review-a-and-length-ten-agent48.md). General 8.6 remains open; companion priority and other persistent review pending, no additional count.
