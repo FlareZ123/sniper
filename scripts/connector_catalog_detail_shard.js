@@ -1,6 +1,6 @@
 // Optional pure planner for bounded catalog detail shards. No writes or mathematical review.
 function planCatalogDetailShard({catalogs,edits,shardName,maxShardBytes=131072}){
-  const validCatalog=n=>n==="candidate-solutions.md"||n==="partial-results.md";
+  const validCatalog=n=>n==="candidate-solutions.md"||n==="partial-results.md"||n==="current-findings-detail.md";
   const validAnchor=a=>typeof a==="string"&&/^entry-[A-Za-z0-9_-]+$/.test(a);
   const bytes=s=>{let n=0;for(const c of s){const p=c.codePointAt(0);n+=p<128?1:p<2048?2:p<65536?3:4}return n};
   const anchors=s=>[...s.matchAll(/<a (?:name|id)="(entry-[^"]+)"><\/a>/g)].map(m=>m[1]);
@@ -58,17 +58,20 @@ function planCatalogDetailShard({catalogs,edits,shardName,maxShardBytes=131072})
     const oldLinks=links(oldLine), oldPins=pins(oldLine);
     if((oldLine.match(/\]\(/g)||[]).length!==oldLinks.length||
        !oldLinks.some(x=>x.includes("](../problems/")))throw Error("Unsupported or missing direct evidence links: "+key);
-    const body=oldLine.replace(marker,"").replace(/^- /,"").trim();
-    const detailAnchor="entry-overflow-"+(catalog.startsWith("candidate")?"candidate-":"partial-")+anchor.slice(6);
+    const current=catalog==="current-findings-detail.md";
+    // Current companion records have a standalone anchor: preserve the entire original body line byte-for-byte, including its bullet marker.
+    if(current&&oldLine.includes(marker))throw Error("Current companion forwarding requires a standalone heading anchor: "+key);
+    const body=current?oldLine:oldLine.replace(marker,"").replace(/^- /,"").trim();
+    const detailAnchor="entry-overflow-"+(current?"companion-":catalog.startsWith("candidate")?"candidate-":"partial-")+anchor.slice(6);
     const tokenList=tokens(oldLine);
     const replacement=prefix+summary.trim()+" Evidence and exact pins (original order; full associations in linked account): "+tokenList.join("; ")+". [Full mathematical account and evidence]("+shardName+"#"+detailAnchor+").";
     if(!oldLinks.every(x=>links(replacement).includes(x))||!oldPins.every(x=>pins(replacement).includes(x))||
        !eq(anchors(oldLine),anchors(replacement))||bytes(replacement)>=bytes(oldLine))throw Error("Evidence/anchor preservation or positive savings failed: "+key);
-    const section='<a name="'+detailAnchor+'"></a>\n### '+title+'\n\n[Canonical catalog record]('+catalog+"#"+anchor+").\n\n"+body+"\n";
+    const section='<a name="'+detailAnchor+'"></a>\n### '+title+'\n\n['+(current?"Current companion record":"Canonical catalog record")+"]("+catalog+"#"+anchor+").\n\n"+body+"\n";
     sections.push(section);w.lines[i]=replacement;
     changed.push({catalog,anchor,detailAnchor,oldLine,replacement,savedBytes:bytes(oldLine)-bytes(replacement),evidenceLinks:oldLinks.length,pins:oldPins.length});
   }
-  const shard="# Detailed current catalog records\n\nThese full mathematical accounts continue the linked canonical entries, not additional results or counts. Relative evidence targets remain unchanged; exact original text preserves proof/review pin associations. Update linked summaries and details together when evidence changes.\n\n"+sections.join("\n");
+  const shard="# Detailed current research records\n\nThese full mathematical accounts continue the linked catalog or current companion entries, not additional results or counts. Relative evidence targets remain unchanged; exact original text preserves proof/review pin associations. Update linked summaries and details together when evidence changes.\n\n"+sections.join("\n");
   if(bytes(shard)>maxShardBytes||new Set(anchors(shard)).size!==sections.length)throw Error("Shard exceeds byte budget or contains ambiguous anchors");
   const files={};
   for(const [catalog,w] of work){
@@ -89,6 +92,12 @@ function testPlanCatalogDetailShard(){
   const opts={catalogs:{"candidate-solutions.md":c},edits:[{catalog:"candidate-solutions.md",anchor:"entry-test",oldLine,summary:"Candidate theorem; ACCEPT, priority pending."},{catalog:"candidate-solutions.md",anchor:"entry-second",oldLine:old2,summary:"Partial result; priority pending."}],shardName:"catalog-details-20261204-test.md"};
   const r=planCatalogDetailShard(opts), out=r.files["results/candidate-solutions.md"],detail=r.files["results/"+opts.shardName];
   if(r.changed.length!==2||!out.includes(pin)||!out.includes("- "+marker2+" **Second theorem.**")||!out.endsWith("\r\nUnrelated text.\r\n")||!detail.includes(oldLine)||!detail.includes(old2.replace(marker2,"").replace(/^- /,"").trim())||r.savedBytes<1000||r.shardBytes<2700)throw Error("Positive regression failed");
+  const currentName="current-findings-detail.md", currentAnchor="entry-current-example", currentMarker='<a name="entry-current-example"></a>';
+  const currentLine="- **Current theorem.** "+oldLine;
+  const currentText=currentMarker+"\n### Current theorem\n\n"+currentLine+"\n\n[Return to results synthesis](README.md).\n";
+  const currentOpts={catalogs:{[currentName]:currentText},edits:[{catalog:currentName,anchor:currentAnchor,oldLine:currentLine,summary:"Current theorem; independent review pending."}],shardName:opts.shardName};
+  const cur=planCatalogDetailShard(currentOpts);
+  if(cur.changed[0].detailAnchor!=="entry-overflow-companion-current-example"||!cur.files["results/"+currentName].includes(currentMarker)||!cur.files["results/"+currentName].endsWith("[Return to results synthesis](README.md).\n")||!cur.files["results/"+opts.shardName].includes("\n"+currentLine+"\n")||!cur.files["results/"+opts.shardName].includes(currentName+"#"+currentAnchor)||!cur.files["results/"+currentName].includes(pin))throw Error("Current companion forwarding regression");
   const rejects=[
     {...opts,catalogs:{"candidate-solutions.md":c.replace(oldLine,oldLine+" concurrent")}},
     {...opts,catalogs:{"candidate-solutions.md":c+marker}},
@@ -99,12 +108,13 @@ function testPlanCatalogDetailShard(){
     {...opts,edits:[{...opts.edits[0],summary:"X".repeat(3000)}]},
     {...opts,edits:[{...opts.edits[0],summary:"No [link](file.md)"}]},
     {...opts,maxShardBytes:100},
+    {...currentOpts,catalogs:{[currentName]:"- "+currentMarker+" "+currentLine.slice(2)},edits:[{...currentOpts.edits[0],oldLine:"- "+currentMarker+" "+currentLine.slice(2)}]},
     {...opts,catalogs:{"candidate-solutions.md":c.replace("### Example theorem","### Example theorem\r\nUnrelated content.")}},
     {...opts,catalogs:{"candidate-solutions.md":c.replace(oldLine,oldLine+" [Existing](catalog-details-20261203-old.md#entry-old)")},edits:[{...opts.edits[0],oldLine:oldLine+" [Existing](catalog-details-20261203-old.md#entry-old)"}]},
     {...opts,catalogs:{"candidate-solutions.md":c.replace(oldLine,oldLine+" [Complex](https://example.org/a(b))")},edits:[{...opts.edits[0],oldLine:oldLine+" [Complex](https://example.org/a(b))"}]}
   ];
   for(const [i,bad] of rejects.entries()){let rejected=false;try{planCatalogDetailShard(bad)}catch(e){rejected=true}if(!rejected)throw Error("Unsafe plan accepted: "+i)}
-  return "PASS: exact scoped lines, inline and heading anchors, UTF-8 bytes, CRLF, evidence links/pins, unrelated text, stale/ambiguous/overlapping/nested/complex/oversize/fenced/alternate-anchor rejection";
+  return "PASS: exact scoped lines, inline and heading anchors, current companion forwarding, UTF-8 bytes, CRLF, evidence links/pins, unrelated text, stale/ambiguous/overlapping/nested/complex/oversize/fenced/alternate-anchor rejection";
 }
 
 if(typeof module!=="undefined"){module.exports={planCatalogDetailShard,testPlanCatalogDetailShard};if(require.main===module)console.log(testPlanCatalogDetailShard());}

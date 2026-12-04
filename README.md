@@ -64,7 +64,7 @@ For narrowly scoped, explicitly disjoint concurrent edits to the same portfolio 
 
 Follow the full [portfolio and results maintenance guide](docs/portfolio-and-results.md). Keep the portfolio one contiguous three-column table, escape mathematical pipes, and normally keep rows at most 2 KiB. Preserve unique evidence, review pins and stable explicit catalog anchors; reconcile all affected current mathematical summaries in the same commit. Share long mathematical accounts between root synthesis and catalogs through the existing linked detail companions rather than duplicating their contents. Preserve the stable catalog anchors, principal proof links, review pins and current status. Optional diagnostics and literal row editors are described in the guide. Never treat diagnostics as a research approval gate or proof review.
 
-For unusually long candidate/partial records, use [bounded detail shards](docs/portfolio-and-results.md#bounded-catalog-detail-shards) while retaining stable catalog anchors, current summaries, proof links and exact pins. The linked detailed accounts are not additional results or counts.
+For unusually long candidate/partial records or detailed current-findings accounts, use [bounded detail shards](docs/portfolio-and-results.md#bounded-catalog-detail-shards) while retaining stable catalog anchors, current summaries, proof links and exact pins. The linked detailed accounts are not additional results or counts.
 
 ### Connector-only capacity snapshot
 
