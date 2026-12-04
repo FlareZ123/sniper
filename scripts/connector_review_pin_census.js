@@ -1,7 +1,13 @@
 // Optional read-only bulk explicit review-pin census; see docs/research-lookup.md.
 // Paste both functions; for large source text pass canonicalIndexReader(tools) as the third argument.
-function reviewPinRecords(source, markdown) {
-  const pattern=/\]\(([^()\s]+)\)[ \t]*(?:[,;][ \t]*|\([ \t]*)?`?(?:at[ \t]+)?(?:(?:exact|pinned)[ \t]+)?blob[ \t]+`?([0-9a-f]{40})(?![0-9a-f])`?/gi;
+function reviewPinRecords(source, markdown, hashSyntax="explicit") {
+  if(!["explicit","adjacent-code"].includes(hashSyntax))throw Error("hashSyntax must be explicit or adjacent-code");
+  const explicitPattern=/\]\(([^()\s]+)\)[ \t]*(?:[,;][ \t]*|\([ \t]*)?`?(?:at[ \t]+)?(?:(?:exact|pinned)[ \t]+)?blob[ \t]+`?([0-9a-f]{40})(?![0-9a-f])`?/gi;
+  // This is a separate literal lead syntax, not an assertion that the hash is a blob pin.
+  // Deliberately require a single backtick code span, a full SHA, and intervening
+  // horizontal whitespace. Do not infer associations from detached or grouped hashes.
+  const pattern=hashSyntax==="explicit"?explicitPattern:/\]\(([^()\s]+)\)[ \t]+\x60([0-9a-f]{40})\x60(?!\x60)/gi;
+  const annotation=hashSyntax==="adjacent-code"?{hashSyntax}:{};
   const historical=/^https:\/\/github\.com\/FlareZ123\/sniper\/blob\/[0-9a-f]{40}\/problems\/[^#?]+(?:[?#].*)?$/i;
   const records=[]; let fence=null,malformed=0;
   for(const [i,line] of markdown.split(/\r\n|\n|\r/).entries()){
@@ -10,7 +16,7 @@ function reviewPinRecords(source, markdown) {
     if(mark){fence=mark[1];continue;}
     for(const m of line.matchAll(pattern)){
       const raw=m[1],expected=m[2].toLowerCase();
-      if(historical.test(raw)){records.push({line:i+1,target:raw,expected,kind:"historical"});continue;}
+      if(historical.test(raw)){records.push({line:i+1,target:raw,expected,kind:"historical",...annotation});continue;}
       if(/^(#|\/|[A-Za-z][A-Za-z0-9+.-]*:)/.test(raw))continue;
       let path;
       try{path=decodeURIComponent(raw.split("#",1)[0].split("?",1)[0]);}catch{malformed++;continue;}
@@ -23,7 +29,7 @@ function reviewPinRecords(source, markdown) {
         else parts.push(p);
       }
       if(escaped){malformed++;continue;}
-      if(parts[0]==="problems"&&parts.length>1)records.push({line:i+1,target:parts.join("/"),expected,kind:"local"});
+      if(parts[0]==="problems"&&parts.length>1)records.push({line:i+1,target:parts.join("/"),expected,kind:"local",...annotation});
     }
   }
   return {records,malformed};
@@ -94,7 +100,7 @@ function reviewPinRootDetailLinks(markdown) {
     if(counts.get(owner.canonicalAnchor)!==1)throw Error("Ambiguous root section: "+file+"#"+anchor);
   return {links,otherDetailLinks};
 }
-function reviewPinDetailRecords(source, markdown, canonicalPath, linkedAnchors) {
+function reviewPinDetailRecords(source, markdown, canonicalPath, linkedAnchors, hashSyntax="explicit") {
   const lines=markdown.split(/\r\n|\n|\r/), visible=reviewPinVisibleLines(markdown), markers=[];
   for(let i=0;i<visible.length;i++)for(const m of visible[i].matchAll(/<a (name|id)="(entry-[A-Za-z0-9._-]+)"><\/a>/g))
     markers.push({anchor:m[2],marker:m[0],line:i});
@@ -110,7 +116,7 @@ function reviewPinDetailRecords(source, markdown, canonicalPath, linkedAnchors) 
     const target=canonicalName+"#"+canonicalAnchor;
     const backlink=visible.slice(hit.line,end).some(line=>[...line.matchAll(/\]\(([^()\s]+)\)/g)].some(m=>m[1]===target));
     if(!backlink)throw Error("Missing exact canonical backlink: "+source+"#"+anchor+" -> "+target);
-    const parsed=reviewPinRecords(source,lines.slice(hit.line,end).join("\n"));
+    const parsed=reviewPinRecords(source,lines.slice(hit.line,end).join("\n"),hashSyntax);
     malformed+=parsed.malformed;
     for(const r of parsed.records)records.push({...r,line:r.line+hit.line,detailAnchor:anchor,canonicalAnchor,
       ...(rootOwner?{canonicalLine:owner.canonicalLine}:{})});
@@ -118,12 +124,13 @@ function reviewPinDetailRecords(source, markdown, canonicalPath, linkedAnchors) 
   return {records,malformed};
 }
 
-async function catalogReviewPins({source="candidate",revision=null,prefix="problems",status="attention",offset=0,limit=20,maxTreeRequests=120,includeDetails=false,maxDetailFiles=24,detailFiles=null}={},client=tools,indexClient=client){
+async function catalogReviewPins({source="candidate",revision=null,prefix="problems",status="attention",offset=0,limit=20,maxTreeRequests=120,includeDetails=false,maxDetailFiles=24,detailFiles=null,hashSyntax="explicit"}={},client=tools,indexClient=client){
   const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository;
   const sources={portfolio:"problems/README.md",root:"results/README.md",complete:"results/complete-solutions.md",candidate:"results/candidate-solutions.md",partial:"results/partial-results.md",extended:"results/extended-synthesis.md",current:"results/current-findings-detail.md"};
   const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
   const directDetail=typeof source==="string"&&/^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(source);
   if((!Object.prototype.hasOwnProperty.call(sources,source)&&!directDetail)||revision!==null&&!sha(revision))throw Error("Choose a canonical source or exact detail shard filename and optional full lowercase revision");
+  if(!["explicit","adjacent-code"].includes(hashSyntax))throw Error("hashSyntax must be explicit or adjacent-code");
   if(typeof includeDetails!=="boolean"||includeDetails&&!["candidate","partial","current","root"].includes(source)||!Number.isSafeInteger(maxDetailFiles)||maxDetailFiles<1||maxDetailFiles>64)
     throw Error("includeDetails is for candidate, partial, current or root; maxDetailFiles must be 1..64");
   if(detailFiles!==null&&(!includeDetails||!Array.isArray(detailFiles)||detailFiles.length>maxDetailFiles||new Set(detailFiles).size!==detailFiles.length||detailFiles.some(n=>typeof n!=="string"||!/^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(n))))throw Error("detailFiles must be a unique array of exact linked shard filenames (includeDetails required) within the detail-file budget");
@@ -190,7 +197,7 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
     return f;
   }
   const file=await readSource(path);
-  const parsed=reviewPinRecords(path,file.content), detailCoverage=[], linkedDetailFiles=[];
+  const parsed=reviewPinRecords(path,file.content,hashSyntax), detailCoverage=[], linkedDetailFiles=[];
   const primaryRecordCount=parsed.records.length;
   let otherDetailLinks=[];
   if(includeDetails){
@@ -202,10 +209,10 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
     const selectedLinks=detailFiles===null?[...links]:[...links].filter(([name])=>detailFiles.includes(name));
     if(selectedLinks.length>maxDetailFiles)throw Error("Detail-file budget exhausted; select a bounded detailFiles array or audit exact detail filenames at this revision");
     for(const [name,anchors] of selectedLinks){
-      const p="results/"+name, f=await readSource(p), detail=reviewPinDetailRecords(p,f.content,path,anchors);
+      const p="results/"+name, f=await readSource(p), detail=reviewPinDetailRecords(p,f.content,path,anchors,hashSyntax);
       parsed.malformed+=detail.malformed;
       for(const r of detail.records)parsed.records.push({...r,sourcePath:p,sourceBlob:f.sha});
-      detailCoverage.push({path:p,blob:f.sha,linkedSections:anchors.size,explicitReferences:detail.records.length});
+      detailCoverage.push({path:p,blob:f.sha,linkedSections:anchors.size,...(hashSyntax==="explicit"?{explicitReferences:detail.records.length}:{adjacentCodeReferences:detail.records.length})});
     }
   }
   const inScope=p=>p===prefix||p.startsWith(prefix+"/");
@@ -227,10 +234,10 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
   });
   const filtered=rows.filter(r=>status==="all"||status===r.status||status==="attention"&&["different","missing","notBlob"].includes(r.status));
   if(offset>filtered.length)throw Error("Offset exceeds filtered pin count");
-  return {revision:rev,source,path,sourceBlob:file.sha,prefix,status,includeDetails,detailCoverage,linkedDetailFiles,detailComplete:includeDetails&&detailCoverage.length===linkedDetailFiles.length,primaryRecordCount,detailRecordCount:parsed.records.length-primaryRecordCount,...(source==="root"&&includeDetails?{otherDetailLinks}:{}),treeRequests:requests,uniqueLocalTargets:targets.length,counts,
+  return {revision:rev,source,path,sourceBlob:file.sha,prefix,status,hashSyntax,includeDetails,detailCoverage,linkedDetailFiles,detailComplete:includeDetails&&detailCoverage.length===linkedDetailFiles.length,primaryRecordCount,detailRecordCount:parsed.records.length-primaryRecordCount,...(source==="root"&&includeDetails?{otherDetailLinks}:{}),treeRequests:requests,uniqueLocalTargets:targets.length,counts,
     historicalExcludedByPrefix:prefix==="problems"?0:parsed.records.filter(r=>r.kind==="historical").length,malformedLocalPinPathsSkipped:parsed.malformed,
     page:{offset,limit,total:filtered.length,nextOffset:offset+limit<filtered.length?offset+limit:null},rows:filtered.slice(offset,offset+limit),
-    note:"Explicit adjacent full blob pin occurrences only, including repeats across sources. Optional one-hop detail coverage is limited to exact forward-linked sections with matching canonical backlinks; detailComplete is false when linked files were not selected or detail following was disabled. For root, detailComplete covers only root-owned entry-root-* sections; otherDetailLinks lists cross-catalog direct links for separate audit. Historical links are unverified and counted separately (whole problems scope only). Different/missing/notBlob are revision handoffs, not mathematical verdicts. No inference about unpaired hashes, review independence or verified solution counts."};
+    note:(hashSyntax==="explicit"?"Explicit adjacent full blob pin occurrences only. Different/missing/notBlob are revision handoffs, not mathematical verdicts. ":"Unlabeled adjacent code-span hash leads only. A match establishes literal equality to the tracked blob; a different/missing/notBlob result does not establish a stale review, because the hash may designate a commit, other object, or unrelated reference. Inspect the original context before classifying. ")+"Occurrences may repeat across sources. Optional one-hop detail coverage is limited to exact forward-linked sections with matching canonical backlinks; detailComplete is false when linked files were not selected or detail following was disabled. For root, detailComplete covers only root-owned entry-root-* sections; otherDetailLinks lists cross-catalog direct links for separate audit. Historical links are unverified and counted separately (whole problems scope only). No inference about detached hashes, review independence or verified solution counts."};
 }
 
 if (typeof module !== "undefined") module.exports={reviewPinRecords,reviewPinVisibleLines,reviewPinDetailLinks,reviewPinRootDetailLinks,reviewPinDetailRecords,catalogReviewPins};

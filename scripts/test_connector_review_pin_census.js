@@ -165,4 +165,67 @@ async function testRootDetailReviewPins(){
   return checks;
 }
 
-Promise.all([testCatalogReviewPins(),testDetailReviewPins(),testRootDetailReviewPins()]).then(ns=>console.log(`PASS: ${ns.reduce((a,b)=>a+b,0)} review-pin census assertions`)).catch(e=>{console.error(e);process.exitCode=1;});
+
+async function testAdjacentCodeHashLeads(){
+  const rev="1".repeat(40),root="2".repeat(40),problems="3".repeat(40),results="4".repeat(40),demo="5".repeat(40),a="6".repeat(40),b="7".repeat(40),index="8".repeat(40),shardBlob="9".repeat(40);
+  const name="catalog-details-20261204-adjacent-test.md",path="results/candidate-solutions.md",shardPath="results/"+name;
+  const q=s=>"\x60"+s+"\x60", link=(p,h)=>"[evidence](../problems/demo/"+p+") "+q(h);
+  const md=[
+    '<a name="entry-owner"></a>',"### Candidate","[Full]("+name+"#entry-detail)",
+    link("proof.md",a),link("proof.md",b),link("no.md",a),
+    "[explicit](../problems/demo/proof.md) blob "+a,
+    "[detached](../problems/demo/proof.md); other text "+q(a),
+    "[short](../problems/demo/proof.md) "+q(a.slice(1)),
+    "[double](../problems/demo/proof.md) \x60\x60"+a+"\x60\x60",
+    "[long](../problems/demo/proof.md) "+q(a+"a"),
+    "[external](https://example.org/x) "+q(a),
+    "[historical](https://github.com/FlareZ123/sniper/blob/"+rev+"/problems/demo/proof.md) "+q(a),
+    link("%ZZ",a),link("proof.md",a),
+    "\x60\x60\x60md",link("no.md",b),"\x60\x60\x60",""
+  ].join("\r\n");
+  const uppercase=reviewPinRecords(path,link("proof.md","ABCDEF".repeat(6)+"ABCD"),"adjacent-code");
+  const shard=['<a name="entry-detail"></a>',"### Full","[Return](candidate-solutions.md#entry-owner)",link("proof.md",b),
+    '<a name="entry-unlinked"></a>',"### Other",link("no.md",b),""].join("\n");
+  const e=(path,sha,type="blob",size=0)=>({path,sha,type,size});
+  const trees={[root]:[e("problems",problems,"tree"),e("results",results,"tree")],[problems]:[e("demo",demo,"tree")],
+    [results]:[e("candidate-solutions.md",index,"blob",md.length),e(name,shardBlob,"blob",shard.length)],[demo]:[e("proof.md",a)]};
+  const mock={async mcp__GitHub__fetch({url}){
+    const p=url.split("/git/")[1];let value;
+    if(p==="ref/heads/main")value={object:{sha:rev}};
+    else if(p==="commits/"+rev)value={sha:rev,tree:{sha:root}};
+    else if(p.startsWith("trees/")&&trees[p.slice(6)])value={sha:p.slice(6),truncated:false,tree:trees[p.slice(6)]};
+    else throw Error("Unexpected "+url);
+    return {result:{content:JSON.stringify(value)}};
+  },async mcp__GitHub__fetch_file({path:p,ref}){
+    if(ref!==rev)throw Error("Mixed revision");
+    if(p===path)return {result:{sha:index,content:md,encoding:"utf-8"}};
+    if(p===shardPath)return {result:{sha:shardBlob,content:shard,encoding:"utf-8"}};
+    throw Error("Unexpected source "+p);
+  }};
+  let checks=0;
+  const eq=(got,want,label)=>{if(JSON.stringify(got)!==JSON.stringify(want))throw Error(label+": "+JSON.stringify(got));checks++;};
+  const run=opts=>catalogReviewPins({revision:rev,status:"all",...opts},mock);
+  eq(uppercase.records[0].expected,"abcdef".repeat(6)+"abcd","uppercase full hash normalized");
+  const literal=reviewPinRecords(path,md,"adjacent-code");
+  eq(literal.records.map(r=>r.line),[4,5,6,13,15],"strict adjacency excludes detached, malformed, fenced and external text");
+  eq(literal.malformed,1,"malformed local path");
+  eq(literal.records.every(r=>r.hashSyntax==="adjacent-code"),true,"lead rows tagged");
+  const original=await run({});
+  eq(original.hashSyntax,"explicit","default syntax unchanged");
+  eq(original.counts,{match:1,different:0,missing:0,notBlob:0,historical:0},"legacy explicit scan excludes leads");
+  const leads=await run({hashSyntax:"adjacent-code",includeDetails:true});
+  eq(leads.hashSyntax,"adjacent-code","separate syntax result");
+  eq(leads.counts,{match:2,different:2,missing:1,notBlob:0,historical:1},"primary and exact detail lead comparisons");
+  eq(leads.primaryRecordCount,5,"primary lead count");
+  eq(leads.detailRecordCount,1,"unlinked detail section excluded");
+  eq(leads.detailCoverage,[{path:shardPath,blob:shardBlob,linkedSections:1,adjacentCodeReferences:1}],"coverage does not label leads explicit pins");
+  eq(leads.rows[5].detailAnchor,"entry-detail","detail owner retained");
+  eq(leads.rows[5].line,4,"exact shard line");
+  eq(leads.note.includes("does not establish a stale review"),true,"nonverdict warning");
+  const attention=await run({hashSyntax:"adjacent-code",status:"attention",prefix:"problems/demo",includeDetails:true});
+  eq(attention.rows.map(r=>r.status),["different","missing","different"],"scoped attention leads only");
+  let refused=false;try{await run({hashSyntax:"guess"});}catch(e){refused=/hashSyntax/.test(String(e));}eq(refused,true,"unsupported syntax rejected");
+  return checks;
+}
+
+Promise.all([testCatalogReviewPins(),testDetailReviewPins(),testRootDetailReviewPins(),testAdjacentCodeHashLeads()]).then(ns=>console.log(`PASS: ${ns.reduce((a,b)=>a+b,0)} review-pin census assertions`)).catch(e=>{console.error(e);process.exitCode=1;});

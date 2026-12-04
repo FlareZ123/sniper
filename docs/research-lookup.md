@@ -231,6 +231,15 @@ text(await catalogReviewPins({source:"candidate",status:"attention",limit:12},
 
 Selectors: `portfolio`, `root`, `complete`, `candidate`, `partial`, `extended`, `current`. An exact `catalog-details-YYYYMMDD-suffix.md` filename is also a source selector; that mode scans the whole shard, which may contain records from multiple canonical catalogs. The default `attention` filter returns different, missing or non-blob tracked targets; use `all`, `match`, `different`, `missing`, `notBlob`, or `historical` for other pages. `prefix:"problems/exact-slug"` narrows local targets without scanning unrelated subtrees. Historical full-commit GitHub links are reported separately but not checked; they are excluded when narrowing a prefix. Counts refer to explicit references (including repeats), not unique problems or reviews. A later page requires the returned revision and same source, prefix, status and detail options. Tree requests are capped at 120 by default (maximum 250); narrow the prefix on budget failure rather than assuming missing evidence. The default connector path checks the pinned source blob SHA and UTF-8 byte length against the tracked tree; the optional immutable reader additionally recomputes the Git object hash of the source bytes. No proof contents are downloaded.
 
+Many ledgers also use a simpler **unlabeled adjacent hash** convention: a simple problem-file link immediately followed by horizontal whitespace and a single backticked full 40-hex hash. These are deliberately excluded from the default explicit-pin audit. To inspect them separately, use:
+
+```js
+text(await catalogReviewPins({source:"complete",prefix:"problems/diagonal-completion-nine",
+  hashSyntax:"adjacent-code",status:"all",limit:20},tools,canonicalIndexReader(tools)));
+```
+
+The `hashSyntax:"adjacent-code"` mode compares literal adjacent code-span hashes with the tracked objects using the same immutable snapshot, tree lookup, filtering, pagination and optional exact linked-detail traversal. It does not merge them with explicit pins. Rows and the response identify the syntax; linked detail coverage reports `adjacentCodeReferences`, rather than `explicitReferences`. A `match` establishes equality to the tracked blob ID only; a `different`, `missing` or `notBlob` lead **does not establish a stale review or even that the cited hash designated a blob**. It may refer to a commit or another object; inspect the exact source line and reviewed artifact before proceeding. Historical URLs remain unverified. Detached hashes, grouped lists, other inline prose formats, abbreviated hashes, fenced examples, and complex links are outside this narrow syntax. Use the same hashSyntax when paging; never add these occurrence counts to review counts or interpret a lack of leads as proof of adequate verification.
+
 Compacted catalog records may list proof links and hashes separately, while their full link-to-blob associations remain in a bounded detail shard. The default census remains canonical-source-only for backward compatibility. For an exact one-hop review of linked detail records, use:
 
 ```js
