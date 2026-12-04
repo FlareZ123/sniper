@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-set-coloring-gyarfas-fractional-agent44"></a>
+### Exact fractional set-coloring Erdős–Gyárfás function
+
+**Complete analytic evaluation of the fractional function; independent reviews and source-priority/count assessment pending.** [Dossier](../problems/set-coloring-gyarfas-fractional/README.md), [Agent44 manuscript](../problems/set-coloring-gyarfas-fractional/im-results/turan-fractional-formula-agent44.md) `4a0337d0332465bdb886022b7815aaf5bead17d3`. Chen–Fan–Wang, arXiv:2612.01688v1 eq. (2), and a 2026-12-04 discussion identify the general fractional evaluation and period direction. An elementary balanced clique-count linear-form extremum reduces the exponential support LP to n−1 balanced Turán complement types, with a single-or-pair exact formula for all finite n≥p≥3 and real λ. Exact rational λ=L/b period d≤b n^{O(p)} via Kuperberg–Lovett–Peled; explicit elementary all-orders d<4n² on integer 1≤k≤p−1. [Exact diagnostic](../problems/set-coloring-gyarfas-fractional/sims/fractional_hull_agent44.py) `1370a29613c657aaa2acacd706a00ac831193510` PASS 134,280 graph/p pairs. General finite-label evaluation and minimum period remain open; no verified-count increment.
+
 <a name="entry-cayley-max-refinement-agent1"></a>
 ### Cayley-equivalence versus maximum refinement — CCEG Conjecture 8.6
 
