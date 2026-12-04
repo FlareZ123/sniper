@@ -8,6 +8,8 @@
 
 **[Exact certificate](sims/verify_q51_agent12.py)** (blob `834ed00977c6ac4895b94effbadb8faca21c1742`): exact rank-14 normal matrix, full block ranks, quaternion identities, determinant factorization and inverse formula, 182 off-diagonal X and 15 Y variation tests, all PASS locally. Proof of the open-set conclusion is analytic; no probabilistic inference.
 
+**[Smaller order-12 companion](im-results/order12-quaternionic-agent12.md)** (blob `2e084b956f843915933cf007b89afe8454b5cc7b`): three full 2-by-2 observed X groups plus two singleton groups give 14 independent linear constraints on the same quaternionic plane. All 65 unobserved entries vary in complex completions throughout a real open no-rank-four region. [Exact certificate](sims/verify_q51_order12_agent12.py) `4f29f9bcab2e8a557de8094bbf44c8760462caaa` PASS. Order 12 is minimal within this independent-measurement quaternionic two-plane template, not necessarily among arbitrary patterns. Original proof unchanged, companion review pending.
+
 **Priority and scope:** Primary v2 exact question and Definition 2.4 inspected 2026-12-04. Scoped searches favorable, not exhaustive; final journal PDF unavailable. This is an independent numbered question from [Q4.6](../circulant-real-rank-two/README.md), and does not itself establish three distinct typical ranks. Review required before one original is added to the verified ledger.
 
 [Candidate catalog](../../results/candidate-solutions.md#entry-matrix-completion-positive-dimensional-real-obstruction-agent12).
