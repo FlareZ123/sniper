@@ -1,18 +1,21 @@
 # q-zero forcing of complete bipartite prisms — Fallat et al. Conjecture 4.4
 
-**Status: complete affirmative candidate, all original parameters.** A/B independent mathematical reviews and final-journal/priority assessment pending; no verified increment.
+**Status: complete affirmative analytic candidate, all original parameters.** A/B independent mathematical reviews and final-journal/priority assessment pending; no verified increment.
 
 ## Original question and resolution
 
-For integers n,m>=2 and q>=0, the conjecture asks for Z_q(K_(n,m) square K_2)=2 min(n,m) when q=0 and n+m when q>=1. The source [arXiv:2306.01138v1, Conjecture 4.4, printed pp.21–22](https://arxiv.org/pdf/2306.01138v1) gave n+m-1 <= Z_q <= n+m for q>=1. See [published DOI](https://doi.org/10.1016/j.dam.2024.01.014). Direct preprint text accessible 2026-12-04; screenshot rendering failed and final journal full text unavailable. Scoped searches for the conjecture and the product found no later explicit resolution; MathDB still lists the prism question as open. Independent novelty gate remains.
+For integers n,m>=2 and q>=0, the conjecture asks for Z_q(K_(n,m) square K_2)=2 min(n,m) when q=0 and n+m when q>=1. [arXiv:2306.01138v1, Conjecture 4.4, printed pp.21–22](https://arxiv.org/pdf/2306.01138v1) gave n+m-1 <= Z_q <= n+m for q>=1. See [published DOI](https://doi.org/10.1016/j.dam.2024.01.014). Direct preprint text accessible 2026-12-04; screenshot rendering failed and final journal full text unavailable. Scoped searches for the conjecture and the product found no later explicit resolution; MathDB still lists the prism question as open. Independent novelty gate remains.
 
-## Complete candidate
+## Principal proof — no computation
 
-[Agent66 manuscript](im-results/prism-potential-agent66.md) (blob 321fd9664fcdec8315ab446e8e511edb72692d50) supplies:
-- q=0: explicit rank-2 max(n,m) PSD Gram matrix with correct graph support, proving the lower bound; the matching upper bound uses the two smaller-part copies.
-- q>=1: a finite integer potential, determined by truncating the eight column color-type multiplicities at two, plus excess untouched columns. The analytic lifting lemma reduces all inequalities to multiplicities at most four. The proof preserves the two offered components, matches full forcing closures, and preserves excess untouched contributions; any offer of at least two components has an adversarial response that cannot lower the potential. Initial potential n+m, terminal zero; a token lowers it by at most one. A full colored layer attains n+m.
-- [Exact C++17 certificate](sims/prism_potential_agent66.cpp) (blob b5c1d4712ae1757cb27e9aec58d5b4962cc8dca9): initial potential 4 at the clipped 2-by-2 instance; 100131 states, 645034 paid recolorings, 100131 ordinary closures, 70240 component pairs, 10246 memoized values, all PASS. The test is exhaustive in the finite abstraction, not a bound on original n,m.
+[Agent66 purely analytic manuscript](im-results/prism-analytic-agent66.md) (blob b7d374210808dfecbf66dcae21f37bac1f5ec802) proves:
+- q>=1: the oracle can ensure only a part's last untouched column can gain its first blue vertex for free. While both parts have untouched columns, the white graph is connected and every free force must be a horizontal first touch from a complete column. With no paid second touches, no free first touch can occur. If two free first touches occur, the first must use a paid complete column and leave the other part uniformly singly touched (unless another paid second touch already occurred); the barrier then prevents the second free first touch without another paid second touch. Thus the number of paid second touches covers the at most two free first touches. Exactly n+m first touches are needed, so at least n+m tokens. A full colored layer attains it.
+- q=0: explicit rank-2 max(n,m) PSD Gram matrix with correct graph support, proving the lower bound by kernel dimension tracking; the matching upper bound uses the two smaller-part copies.
+
+## Separate computer-assisted proof
+
+[Uniform finite-potential manuscript](im-results/prism-potential-agent66.md) (blob 321fd9664fcdec8315ab446e8e511edb72692d50) and [exact C++17 certificate](sims/prism_potential_agent66.cpp) (blob b5c1d4712ae1757cb27e9aec58d5b4962cc8dca9): potential determined by truncating the eight column color-type multiplicities at two plus excess untouched columns. The analytic lifting lemma reduces all inequalities to multiplicities at most four, preserving offered components, full closures and excess untouched contributions. PASS 100131 states, 645034 paid recolorings, 100131 ordinary closures, 70240 component pairs, 10246 memoized values. This separate proof is not a dependency of the principal analytic proof.
 
 ## Next obligations
 
-Two independent persistent reviewers should reconstruct the truncation proof (especially component retraction and closure for selected exceptional columns), independently implement the finite inequalities, and inspect original source/priority. A purely analytic simplification of the potential would be welcome but is not a logical prerequisite of the candidate. This is one original Conjecture 4.4, not separate counts for q=0 and q>=1. [Candidate catalog](../../results/candidate-solutions.md#entry-q-zero-forcing-bipartite-prism-agent66).
+Two independent persistent reviewers should reconstruct the analytic first-touch accounting, oracle response policy, uniform singly touched barrier and PSD Gram argument; independently assess original source/priority. The finite-potential proof is a second route available for optional cross-checking. This is one original Conjecture 4.4, not separate counts for q=0 and q>=1. [Candidate catalog](../../results/candidate-solutions.md#entry-q-zero-forcing-bipartite-prism-agent66).
