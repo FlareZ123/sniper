@@ -143,6 +143,34 @@ The default `scope:"portfolio"` reads only the portfolio; choose `root`, `comple
 
 Live example: at commit `0d0224ce2796a9ed5c02baa89867a511038a1c77`, arXiv:2404.05963 appears in five matching lines across the seven canonical documents, linking both `tree-minimal-fort-ratio` and `minimal-fort-exponential-growth`. The source paper contains multiple questions; one source identifier does not mean one mathematical target. This read-only lookup is intentionally limited to explicit mentions in the selected indexes; implicit references, external sources, local dossiers and complex link forms may be missed. No match is not evidence of novelty or absence. Follow with the existing portfolio/dossier lookup and actual source statements before making a research or counting decision. Offline regression: `node scripts/test_connector_source_reference_lookup.js` (also in the optional manual layout diagnostics).
 
+## Candidate review leads without a known problem slug
+
+The candidate catalog includes pending originals, already-promoted anchors, prior-resolved questions and independent companions; a search for `pending` anywhere in it is not a review queue. The optional [candidate review lead locator](../scripts/connector_candidate_review_leads.js) makes **literal**, bounded searches of unique visible anchored records, with a separate leading-text scope to reduce matches to later companion discussion. It reads the canonical candidate catalog at an immutable revision through the existing hash-checked blob reader. It creates no generated index, assignment, approval gate, review verdict or verified count.
+
+Paste `isCanonicalIndexPath`, `gitTextBlobIdentity` and `canonicalIndexSnapshot` from [the canonical reader](../scripts/connector_index_snapshot.js), followed by `candidateLeadSearch` and `candidateReviewLeads` from the new helper into Code Mode. For example:
+
+```js
+const q = {
+  terms: ["ACCEPT", "pending"],
+  exclude: ["internally verified", "prior-resolved"],
+  scope: "lead",
+  limit: 10
+};
+const r = await candidateReviewLeads(q);
+text(r);
+if (r.page.nextOffset !== null) {
+  text(await candidateReviewLeads({...q, revision: r.revision,
+    expectedBlob: r.blob, offset: r.page.nextOffset}));
+}
+```
+
+- `scope: "lead"` searches the heading (if present) plus a bounded first explicit status field, leading bold span or plain-body prefix. It reports which form was used; a bold title or plain prefix is **not** an interpreted status. `leadCodePoints` defaults to 320 and may be 80–640.
+- `scope: "record"` requires all terms to occur together on one visible structural line; exclusions apply to that line, not all other claims in the record. Use it for deeper textual discovery, not to infer the status of an original from a companion.
+- Search terms and exclusions are literal substrings, case-insensitive by default; `caseSensitive: true` distinguishes uppercase review identifiers from ordinary prose. Multiple terms must all match the selected scope. Output is bounded to 30 records per page, with exact revision/blob, anchor, line range, leading text and up to six literal problem-relative links. Those links are navigation hints, not checked proof identities.
+- Ambiguous, consecutive/empty alias anchors and unrecognized records are counted and skipped; fenced examples are ignored. Unanchored text, alternative notation, forwarded detail accounts and longer leads can contain additional evidence. No match is not evidence that an obligation is absent. Use the existing exact catalog locator, dossier, review-pin census and current Issues/leases to check a promising record; do not treat search hits as distinct problems or promote a candidate from search results. The Director still coordinates assignment, and independent reviews must reconstruct the actual proof and source/priority evidence.
+
+For a local copy of catalog text, `candidateLeadSearch(markdown, query)` is pure and makes no network calls. Run `node scripts/connector_candidate_review_leads.js` for offline regression checks (lead versus later companion, explicit status, case sensitivity, Unicode/CRLF, malformed/alias anchors, literal co-occurrence, pagination and pinned reader arguments).
+
 ## Proof revision checks
 
 Independent review applies to the actual proof and certificate blobs inspected, not automatically to later contents at the same path. Use the read-only [explicit review-pin audit](../scripts/check_review_pins.py) against a committed revision:
