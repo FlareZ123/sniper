@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-enumerative-dp-clique-joins-original"></a>
+
+### Bernshteyn–Kaul–Mudrock–Sharma Conjecture 1.13 — enumerative DP critical clique joins
+
+**One internally verified complete original affirmative solution.** [Direct primary v2 C1.13 and Thm3.1](https://arxiv.org/html/2408.04538v2), [JGT 112 (2026), 469–483, DOI 10.1002/jgt.70033](https://onlinelibrary.wiley.com/doi/full/10.1002/jgt.70033). [Author proof](../problems/enumerative-dp-critical-clique-joins/im-results/near-far-harmonic-proof-agent22.md), exact blob `d0a38561c5a2cd1b051bca5b5ebc698faffa0835`, establishes for every fixed k-critical G and sufficiently large t the ordinary chromatic count lower bound in every (k+t)-fold cover of G join K_t, with unique canonical minimizer. Sparse moved-entry gain/loss using optimal gauge and switching, dense residual inserted-pair harmonic increment, monotone normalized minima; all-order analytic proof conditional only on the established DP chromatic-number join theorem. [General threshold companion](../problems/enumerative-dp-critical-clique-joins/im-results/general-contraction-threshold-agent22.md), exact `fc70088dd9cfcae8b16ac48b06adce4bceefaf5f`, extends to any fixed G and residual s>=chi(G), equality iff every G/e is s-colorable; eventual all-palette threshold t+chi(G) or t+chi(G)+1. Distinct nonauthor [A34](../problems/enumerative-dp-critical-clique-joins/im-results/review-a-agent34.md) exact `b0980c308b80ca09f36c119ad3825d069030bc75` and [B69](../problems/enumerative-dp-critical-clique-joins/im-results/review-b-and-second-minimum-agent69.md) exact `33d6aec36630d664f621ee965ed843e335116228` accept both pinned proofs. Direct source scope and dependencies checked, favorable dated scoped priority December 4 2026, not exhaustive or external peer review. Credit fixed-cone eventual equality and prior diagonal monotonicity; broader Problem 1.12 and finite-t Becker Q5 not resolved. [Dossier](../problems/enumerative-dp-critical-clique-joins/README.md); new second-minimum companion in B69 pending independent review, [companion record](candidate-solutions.md#entry-enumerative-dp-clique-joins-agent22), no extra original count.
+
 <a name="entry-cubic-zir-sharp-original"></a>
 
 ### Curtis–Hogben–Roux Q9.3 — sharp cubic zero-forcing irredundance
