@@ -159,4 +159,4 @@ Replay: g++ -std=c++17 -O3 -Wall -Wextra -pedantic second_gap_dp_agent63.cpp -o 
 
 ## Status
 
-This establishes the unrestricted sharp second-extremal value, using a finite certificate for n<=60 and analytic proof thereafter, and classifies all maximizers in the analytic range. The finite equality classification for k>=3 is a further task (the value certificate need not enumerate optimum shapes). Independent mathematical and computational review pending. Original path extremality was already verified and counted; this companion adds no original count.
+This establishes the unrestricted sharp second-extremal value, using a finite certificate for n<=60 and analytic proof thereafter, and classifies all maximizers in the analytic range. The finite equality classification for k>=3 is now supplied in [the exact equality supplement](second-gap-equality-agent63.md), which excludes all nonspider ties and lists four small exceptional pairs. Independent mathematical and computational review pending. Original path extremality was already verified and counted; this companion adds no original count.
