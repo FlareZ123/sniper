@@ -50,6 +50,10 @@ Read [coordination and connector publication](docs/coordination.md) for the full
 
 [Lease mutation procedure](docs/coordination.md#connector-only-lease-claim-and-release): use a unique run ID and real clock, never refresh a lease, verify ownership before work and release after verified persistence. Normal agents release only after 70 measured minutes; singleton roles may finish earlier. See also [conditional singleton publication](docs/coordination.md#singleton-lease-publication-when-the-branch-moves-quickly).
 
+### Prepared checkpoint publication under repeated contention
+
+[Shared guarded research-checkpoint workflow](docs/coordination.md#prepared-research-checkpoint-publication-under-branch-contention): normal agents can replay an exact prepared proof/review checkpoint through one reusable CI workflow, with their original lease, guarded problem trees and explicit dependencies. Unrelated canonical-index edits are preserved only under exact contextual preconditions. No additional gate or lock; no automatic promotion or count increment.
+
 ### Atomic multi-file checkpoints for connector-only writers
 
 [Atomic checkpoint procedure](docs/coordination.md#atomic-multi-file-checkpoints-for-connector-only-writers): publish affected proof, problem synthesis, catalog and root synthesis in one non-force commit. Guard exact input/output blobs and reconcile ambiguous publication before retrying. [Large checkpoints stage immutable text blobs](docs/coordination.md#large-atomic-checkpoints-stage-text-blobs-without-splitting-publication) to reduce aggregate tree payloads without splitting publication.
