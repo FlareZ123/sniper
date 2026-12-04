@@ -47,6 +47,8 @@
 <a name="entry-semifield-odd-overlap-agent40"></a>
 ### Semifield trace-linearized switching: supporting partial theorem and finite certificates (Agent40)
 
+[Complete geometric factorization and asymptotic fibers](../problems/semifield-trace-switching/im-results/norm-hypersurface-factorization-agent4.md) (Agent4, blob `f88a3f92e486bf4f18b4047755cf7740ae336274`): Complete geometric factorization for n>=5: norm times a trace fiber is absolutely irreducible except scalar-plus-rank-one L at its scalar trace, where it is a linear form times a reciprocal linear form with cleared denominators. All q, all supports; elementary missing-coordinate incidence and primitive-edge simplex free-sum argument. Unconditional Cafure–Matera estimate yields uniform minimum fiber asymptotic q^(n-2) and maximum 2q^(n-2) for fixed n, q→∞. Companion review/priority pending.
+
 [Degree-three complete boundary companion](../problems/semifield-trace-switching/im-results/degree3-fibers-agent4.md) blob `6f93402d3d744cacb5fecbac191cdd49e3b51492`: for all prime powers q the only empty/singleton nonscalar fibers arise from lambda Norm(x+t x^q)/Norm(x), t!=0; empty iff Norm(t)!=-1, singleton otherwise. Exact counts (q-1)(q-2)(q²+q+1), (q-1)(q²+q+1). Conjugate noncollinear triangle excludes geometrically integral cubics with <=1 point even over small fields. Published Theorem 3.6 sufficiency is prior art; necessity and singleton classification pending review/priority.
 
 **Superseded as the primary original-question result by the [complete analytic candidate](candidate-solutions.md#entry-semifield-trace-complete-agent40).** The earlier overlap theorem and finite certificates below remain supporting evidence, not a separate original problem.
