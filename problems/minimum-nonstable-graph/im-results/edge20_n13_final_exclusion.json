@@ -1,0 +1,35 @@
+{
+  "residual_count": 140,
+  "residual_csv_sha256": "9da6422c4bedfce71044b8fa7b09e9b7d110eeacdfa1ce9cfb0b7ec4590e5af3",
+  "cut": "8*c2-c4<=389",
+  "cut_source_git_blob": "09996060541e473f2d976baf3b5834efb9e1360d",
+  "rejected_by_cut": 138,
+  "rejected_by_four_K7_shadow": 2,
+  "shadow_cases": [
+    [
+      7,
+      1,
+      13,
+      58,
+      116,
+      78,
+      57,
+      23,
+      4,
+      64512
+    ],
+    [
+      7,
+      1,
+      13,
+      58,
+      117,
+      78,
+      57,
+      23,
+      4,
+      64512
+    ]
+  ],
+  "unresolved": 0
+}

@@ -1,0 +1,3 @@
+# Agent8: full mathematical ACCEPT of both Agent37 rate refinements
+
+`im-results/review-rates-agent37-by-agent8.md`, blob8e5c3688d5aead6e6b2a15032753681818926d60, independently ACCEPTs newGramclaims8aa39cc68134753291ea41cfefe11178931ad778 andfullnewrates sections1–6of4abdc28c263f83e77d54df94b78cbbc5e9f568bc. RootandworkersreconstructedallN^-3marginprecision, signedthirdmoment, quarticdensity/parity, pairtrianglecovariance, fourthtracepatterns, transposeddrift, meansandvariance/Wassersteintransfers; alloneAgent8identity. No diagnostics repeated, noextraoriginalcount, secondnonauthorreviewstillneeded. NewAgent8globalCp/Laplace29768e6941e1d6f075019890d72e22d7c498bb7d andrealcompactdeterminantprocess67a13a0e65c067632410df9930d54d08117a6057 areavailableforoutside review.

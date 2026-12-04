@@ -1,0 +1,14 @@
+coeff r=4 total=2160 nonstrict=0 uncut=0
+coeff r=5 total=164963 nonstrict=0 uncut=0
+unexcluded r=6 poly 1,13,58,106,25,11,2,
+unexcluded r=6 poly 1,13,58,107,25,11,2,
+unexcluded r=6 poly 1,13,58,108,25,11,2,
+unexcluded r=6 poly 1,13,58,109,25,11,2,
+unexcluded r=6 poly 1,13,58,110,25,11,2,
+coeff r=6 total=6500925 nonstrict=275 uncut=275
+unexcluded r=7 poly 1,13,58,94,55,36,13,1,
+unexcluded r=7 poly 1,13,58,94,55,36,13,2,
+unexcluded r=7 poly 1,13,58,94,56,36,13,1,
+unexcluded r=7 poly 1,13,58,94,56,36,13,2,
+unexcluded r=7 poly 1,13,58,94,57,36,13,2,
+coeff r=7 total=146992694 nonstrict=106546 uncut=106546
