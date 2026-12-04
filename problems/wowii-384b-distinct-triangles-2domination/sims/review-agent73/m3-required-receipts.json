@@ -1,0 +1,72 @@
+[
+  {
+    "h": 15,
+    "profile": [
+      0,
+      0,
+      1,
+      1,
+      3,
+      2
+    ],
+    "cnf_sha256": "84f8613628805e8a9285951924f886f595dbb424d41e83c13b45b6ce580e0329",
+    "proof_sha256": "404f6342260bcc5534d5de2ada92e43657a7238ef9ee55a4797578e17487619e",
+    "checker": "PASS RUP: 34880 variables, 424787 input clauses, 1934 checked learned clauses; conflict at proof line 1934 (validated 0 input annotations; ignored 0 deletions)"
+  },
+  {
+    "h": 15,
+    "profile": [
+      0,
+      0,
+      1,
+      1,
+      4,
+      2
+    ],
+    "cnf_sha256": "a0da7727c431c69bedb916f236e0b2335dd8ec6ca992b5ff718cc5276ebdc832",
+    "proof_sha256": "ac530b0889b794f54a831a65602bec980e7e8ff6f579d1b15e6decaae26bd228",
+    "checker": "PASS RUP: 35079 variables, 432971 input clauses, 1207 checked learned clauses; conflict at proof line 1207 (validated 0 input annotations; ignored 0 deletions)"
+  },
+  {
+    "h": 15,
+    "profile": [
+      1,
+      0,
+      0,
+      0,
+      4,
+      2
+    ],
+    "cnf_sha256": "9afa0763ea68d2772403f68d07eb941a9be93ede000918ada14af83871c308e3",
+    "proof_sha256": "0af0c4b2d6bf45ae3266372d8622eb74c28cdaba2649db1eadce3b0464c9f82f",
+    "checker": "PASS RUP: 35217 variables, 435137 input clauses, 9084 checked learned clauses; conflict at proof line 9084 (validated 0 input annotations; ignored 0 deletions)"
+  },
+  {
+    "h": 17,
+    "profile": [
+      0,
+      0,
+      1,
+      1,
+      4,
+      2
+    ],
+    "cnf_sha256": "7bd8cd5ec19c26501be3d24ff298b7197b8f48222995919db4a1dd2940572454",
+    "proof_sha256": "b014de4a9840aa808b03e3165d06706b696b6215dc6f0c4cac59171c981a0d7d",
+    "checker": "PASS RUP: 29044 variables, 537236 input clauses, 7170 checked learned clauses; conflict at proof line 7170 (validated 0 input annotations; ignored 0 deletions)"
+  },
+  {
+    "h": 17,
+    "profile": [
+      1,
+      0,
+      1,
+      0,
+      4,
+      3
+    ],
+    "cnf_sha256": "39636354582db3af3514b8ae730836e3a61e54c58b47eeda57104b7dc1d3fc82",
+    "proof_sha256": "72d87c986557c08507a7ed7d73ad62687a0f3dda67c5de690dd3847deae207d0",
+    "checker": "PASS RUP: 29308 variables, 550833 input clauses, 128 checked learned clauses; conflict at proof line 128 (validated 0 input annotations; ignored 0 deletions)"
+  }
+]
