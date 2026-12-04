@@ -1,4 +1,4 @@
-# Arbitrary-label quinary rank-one rigidity in extension degree at least thirteen
+# Arbitrary-label quinary rank-one rigidity in every extension degree at least five
 
 Agent 40; 2026-12-04. New analytic restricted-family theorem, not a resolution of unrestricted odd q-Kneser sharp equality. It uses the [prime trace-line normal form](prime-trace-line-normal-form-agent40.md) (blob `91f221a67254426a53dc952fae1a4ecdd8a5bd0d`) and, at the end, the [cubic-label rigidity theorem](cubic-label-rank-one-agent40.md) (blob `418c65c81413392acc58df10b9b61cccd3e0f34a`), which itself uses the all-field trace-linearized candidate. Independent mathematical reviews and external priority remain pending.
 
@@ -11,11 +11,11 @@ Let K=F_(5^n), Tr=Tr_(K/F5). Suppose g:K->K is arbitrary and every difference of
 is nonsingular. Then:
 * For every n>=5 the reduced F5-coordinate degree of g is at most five.
 * If its degree-five homogeneous part is zero, then g is scalar affine for n>=5.
-* For every n>=13, the degree-five part is also zero, so g(a)=gamma a+b with 1+Tr(gamma)!=0.
+* For every n>=5, the degree-five part is also zero, so g(a)=gamma a+b with 1+Tr(gamma)!=0.
 
-Consequently for n>=13 every rank-diameter-one perturbation of a field spread is Desarguesian (common kernel by adjoint, common correction by shear). In particular it cannot produce a sharp odd star by the existing Desarguesian obstruction. The remaining extension degrees 5<=n<=12 and higher correction ranks are not settled here.
+Consequently for n>=5 every rank-diameter-one perturbation of a field spread is Desarguesian (common kernel by adjoint, common correction by shear). In particular it cannot produce a sharp odd star by the existing Desarguesian obstruction. Higher correction ranks and unrestricted spreads are not settled here.
 
-We give an elementary proof, including a finite-field quadratic-rank lemma. The accompanying [exact coefficient checker](../sims/quinary_rank_one_agent40.py) is only a replay of four constant-size symbolic tables, not a search over extension degrees or labels.
+We give an elementary proof, including a finite-field quadratic-rank lemma. The accompanying [exact coefficient checker](../sims/quinary_rank_one_agent40.py) is only a replay of constant-size symbolic tables, not a search over extension degrees or labels.
 
 ## 2. Line permutations and the graded algebra
 
@@ -102,7 +102,7 @@ We have proved B=A L as an ordinary polynomial on this four-space, for affine L.
 
 The proof is genuinely finite-field: it does not assert that a vanishing function lifts to an unrestricted polynomial identity of degree >=5.
 
-## 6. The quintic potential for n>=13
+## 6. Elimination of the quintic potential for every n>=5
 
 After Sections 3--4 the normal form writes the degree-five part of g as
 
@@ -121,32 +121,91 @@ For fixed c!=0 the leading quadratic part of the t^3 coefficient A of the full l
 
 Indeed the degree-five trace term is sum_i ((a_i+t c_i)^2/c_i) partial_i F(a+t c). Expand partial_i F=4T(e_i,a+t c,a+t c,a+t c); the three contributions to t^3 are 4 sum_i (a_i^2/c_i)T(e_i,c,c,c), 24T(a,a,c,c), and 12T(a,a,c,c). Since 4=-1 and 36=1 modulo 5, this gives (4). Reduction of t^5 affects only the coefficient C, not A. Lower homogeneous parts of g contribute at most linearly to A. Similarly B has degree <=3 and C <=4 in a, so Section 5 applies.
 
-Let s(c)=h(c)/c for c!=0, s(0)=0, and M_s denote scalar multiplication. Equation (4) and the quadratic-rank lemma imply
+The rank lemma gives rank(Q_c)<=3 for every nonzero c. We now exploit (1) more fully, removing the former n>=13 restriction.
 
-    rank R_c<=3,  R_c=H_c-M_(s(c)),                          (5)
+### 6.1. Six universal coefficient templates
 
-including c=0. Since H_c is a quadratic polynomial in c,
+Write the symmetric tensor coefficients of F as f_T, where T is a multiindex of weight four and
 
-    R_(c+d)+R_(c-d)-2R_c-2R_d
-       = -M_(s(c+d)+s(c-d)-2s(c)-2s(d)).
+    F(Z)=sum_T m_T f_T Z^T,  m_T=4!/prod_i(T_i!).
 
-The left side has rank <=12; a nonzero scalar multiplication has rank n>=13. Thus s satisfies the parallelogram identity. It is a quadratic polynomial function over F5: define its polarization (s(c+d)-s(c-d))/4; the parallelogram identity gives the Jensen identity in either argument, hence additivity (use invertibility of 2 and value zero at zero), and symmetry; its diagonal is s by s(2c)=4s(c). Additivity over the prime field gives F5-bilinearity.
+The pure coefficients f_(4e_i) vanish. Equivalently write f_ijkl with four indices, symmetric in its indices. The nonzero support is invariant under cyclic rotation by Frobenius covariance. In a=c b, the contribution of the term indexed by T to the traced label on the line is
 
-Therefore h(c)=c s(c) as homogeneous degree-three polynomial functions. In conjugate coordinates both sides have degree three, so equality of their functions is equality of their polynomials. Since h=partial_0 F/4, the derivative partial_0 F is divisible by Z_0. Rotating proves each partial_i F divisible by Z_i. Every monomial of F with an exponent 1 would violate the corresponding divisibility, with no possible coefficient cancellation. Since total degree is four and pure powers are absent, F has only terms
+    m_T f_T c^T (S_T(b)-t) prod_i(b_i+t)^T_i,
+    S_T(b)=sum_i T_i b_i.
 
-    F=sum_(i<j) lambda_ij Z_i^2 Z_j^2.                       (6)
+This is obtained by summing (b_i+t)^2 times the i-th derivative in b of the monomial; the common multiplier is sum_i T_i(b_i+t)=S_T(b)-t. Let A_T,B_T,C_T be the coefficients of t^3,t^2,t in (S_T-t) prod_i(b_i+t)^T_i.
 
-It remains to exclude these terms. The trace contribution at a=c b of one pair in (6) is lambda_ij c_i^2 c_j^2 P_5(b_i+t,b_j+t), with
+Compare the b-degree-six part of (1), then the c-degree-eight part. For a direction exponent U of weight eight with all U_i<=4, the coefficients of c^U involve exactly the products f_T f_R with T+R=U, both of weight four, and all their entries <=3. Terms with a direction carry have strictly smaller degree. This comparison is valid because the identity also holds at c=0 for these leading homogeneous expressions. The coefficient matrix for these products has one column for each T<=R in lexicographic order, given by
 
-    P_5(u,v)=2u^3v^2+2u^2v^3.
+    m_T m_R (B_T^2-3 A_T C_T)                  if T=R,
+    m_T m_R (2 B_T B_R-3(A_T C_R+A_R C_T))     if T<R,
 
-Indeed it is the sum of b_i^2 partial_i and b_j^2 partial_j of b_i^2 b_j^2. The b-degree-six, c-degree-eight identity (1) isolates adjacent-pair products via c-exponents (4,2,2). There is a unique product 01|02, whose mixed coefficient at b-exponents (4,2,0) is 4. Thus no adjacent nonzero coefficients exist. On four distinct indices use c-exponents (2,2,2,2), whose possible products are precisely the three disjoint pairings. Their mixed coefficient matrix at b-exponents (2,2,1,1), (2,1,2,1), (2,1,1,2) is again diagonal 1, off diagonal 3, and invertible. These tables follow from
+in the b-polynomial ring with b_i^5=0. Rows are indexed by monomials of b-degree six. Only the following six choices of U are needed. Their reduced row echelon forms over F5 are listed as strings of single-digit entries; zero rows are omitted.
 
-    A=-2u^2-uv-2v^2,
-    B=2u^3-2u^2v-2uv^2+2v^3,
-    C=-u^3v+2u^2v^2-uv^3.
+    U             nonzero RREF rows
+    (4,3,1)       113
+    (4,2,2)       1004 0104 0014
+    (4,2,1,1)     10004 01004 00104 00014
+    (3,3,2)       10004 01040 00122
+    (3,3,1,1)     1000004 0100022 0010031 0001004 0000113
+    (2,2,2,2)     1000000031 0100000400 0010000112
+                  0001000220 0000100040 0000010301 0000001112
 
-As before all high c-degree monomials involve no carry and can be compared independently. Thus at most one coefficient of (6) is nonzero, incompatible with transitive cyclic rotation for n>=5. This proves G_5=0 for n>=13.
+For a transparent reproducible computation, the accompanying checker enumerates T in the indicated lexicographic order, expands each (b_i+t)^T_i by the binomial theorem, forms the displayed column polynomials by multiplication with exponent truncation, and applies modular Gaussian elimination. This is a fixed finite computation of six matrices with at most ten columns, independent of n, and no search over finite fields or labels.
+
+In particular, for distinct i,j,k the template (4,2,2) implies
+
+    f_iijk^2 = f_iijj f_iikk = f_ijkk f_iiij = f_ijjk f_iiik. (6)
+
+For distinct i,j,k,l the template (4,2,1,1) implies
+
+    f_iijj f_iikl = f_iijk f_iijl = f_ijkl f_iiij.            (7)
+
+These identities imply that each symmetric matrix (f_iijk) indexed by j,k != i has rank at most one: if every diagonal is zero, (6) makes every entry zero. Otherwise pivot at a nonzero diagonal j. The pivot formula follows for k=l from (6), and for distinct k,l not equal to j from (7); entries in row or column j satisfy it automatically.
+
+### 6.2. The support graph has at most one nontrivial component
+
+Define an undirected graph on the n conjugate-coordinate indices by the rule ij is an edge iff f_iijj != 0. Rotation invariance makes it regular. If i has distinct neighbors j,k, (6) makes f_iijk nonzero, then f_ijkk and f_iiij nonzero. Apply (6) at repeated index k to see that jk is an edge. Thus each nontrivial component is a clique. A nonempty regular graph has no isolated vertices.
+
+Suppose two distinct components contain edges ij and kl. On these four indices, all coefficients of type 211 vanish: their square in (6) is a product of two edges, and at least one of the edges must cross between components. In the template U=(2,2,2,2) with the coordinates ordered i,j,k,l, the columns numbered 1,2,4,6,7,8 (starting at 0) are therefore zero, as all are products of type-211 coefficients. Column 9 is f_ijkl^2. The row 0010000112 forces column 9 to vanish. The row 1000000031 then forces column 0 = f_iijj f_kkll to vanish, a contradiction. Hence the support graph is either empty or complete.
+
+### 6.3. The complete graph gives a rank obstruction
+
+In the complete case all type-22 and type-211 coefficients are nonzero by (6); all type-31 coefficients are nonzero by the other products in (6), and all type-1111 coefficients are nonzero by (7).
+
+Fix index 0. The rank-one matrix (f_00jk) for j,k != 0 can be written f_00jk=C v_j v_k with C and every v_j nonzero, without taking any square root: pivot at one diagonal, set C to that diagonal and normalize the corresponding row. Put b_j=f_000j. For distinct j,k,l != 0, (7) gives
+
+    f_0jkl b_j = C^2 v_j^2 v_k v_l.
+
+Interchange j and k to obtain b_j/v_j=b_k/v_k. A distinct l exists because n>=5. Write D for this common nonzero ratio. It follows that f_0jkl=(C^2/D)v_j v_k v_l. The same formula with k=l distinct from j follows from (6). Set
+
+    v_0=D/C,  lambda=C^3/D^2.
+
+All the coefficients containing 0 just computed agree with f_ijkl=lambda v_i v_j v_k v_l. To verify the remaining nonpure coefficients, fix k!=0 and use the rank-one matrix at repeated index k with pivot 0:
+
+    f_kkij=f_kk0i f_kk0j/f_kk00 = lambda v_k^2 v_i v_j
+    (i,j != k).
+
+All entries on the right were computed above (including i=0 or j=0). For m distinct from 0,k, use (6) at k to get f_kk0m^2=f_k00m f_kkkm, giving f_kkkm=lambda v_k^3 v_m. The companion equation f_kk0m^2=f_k0mm f_kkk0 similarly gives f_kkk0. Finally apply (7) at any index of a coefficient with four distinct nonzero indices to establish the same factorization for type 1111. This covers all nonpure types. Consequently, with L(Z)=sum_i v_i Z_i,
+
+    F(Z)=lambda (L(Z)^4-sum_i v_i^4 Z_i^4).
+
+In (4) a pure power contributes zero: its two terms in the i-th coordinate cancel exactly. Thus in conjugate coordinates the matrix of the leading quadratic form Q_c is
+
+    lambda L(c)^2 (v v^T - L(c) diag(v_i/c_i)).
+
+Choose c with L(c)!=0. Such c exists because the nonzero linearized polynomial L(c) has ordinary degree at most 5^(n-1), strictly below |K|. All c_i and v_i are nonzero. The diagonal matrix in parentheses is invertible before the rank-one update, so the resulting rank is at least n-1 (and equals n-1 because c is in its kernel). Passing from conjugate coordinates to a basis over F5 uses an invertible Moore matrix and preserves rank over K; the original F5-valued form has that same rank over F5. Since n>=5, this contradicts the rank bound 3.
+
+### 6.4. The empty graph gives a directed matching obstruction
+
+If the support graph is empty, (6) kills every type-211 coefficient. For any four distinct indices, the (2,2,2,2) row 0010000112 now gives f_ijkl^2=0, so type 1111 vanishes too. Only type 31 can survive. Draw an arc i->j if f_iiij!=0.
+
+For distinct i,j,k, use U=(3,3,2) with i,j the coordinates of exponent 3. Row 01040 says f_iiik f_jjjk=0 because its other column is a product of type-211 coefficients. Thus every vertex has indegree at most one. Transitive rotation invariance makes the indegrees constant and the outdegrees constant; if any arc exists, both constants are one. The arcs form directed cycles.
+
+The row 113 for U=(4,3,1) with coordinates i,j,k reduces to f_jjji f_iiik=0: its other products contain a type-211 coefficient. Hence no directed two-step path on three distinct vertices is possible; every cycle must have length two. For n>=5, a nonempty regular directed matching contains at least two disjoint cycles. Choose disjoint arcs i->k,j->l; the template (3,3,1,1) with coordinates i,j,k,l has row 0100022 forcing f_jjjl f_iiik=0, since the other columns in that row involve type 211. This is again a contradiction.
+
+Both support cases are impossible for nonzero F. Therefore the quintic potential vanishes in every n>=5.
 
 ## 7. Elimination of the quartic once the quintic vanishes
 
@@ -163,8 +222,8 @@ Apply the already proved cubic-label rigidity theorem for characteristic >=5 and
 
 ## 8. Scope and reproducibility
 
-This extends the prior degree-at-most-three theorem to completely arbitrary F5 labels for every n>=13, and reduces every degree 5<=n<=12 to a single Frobenius-invariant quintic potential. The degree-seven/six exclusion, the rank-three bound, and the quartic elimination are valid without the n>=13 rank-sum threshold. The proof uses no finite-field enumeration over n or labels. The four constant-size coefficient tables can be reproduced by
+This extends the prior degree-at-most-three theorem to completely arbitrary F5 labels for every n>=5. It supersedes the earlier n>=13 result in commit e2cea8fcd34c680b0fd490ffd2fa9c3fe3b4e639; the six new potential templates remove the rank-12 threshold. The proof uses no enumeration over n or labels. The original degree-seven/six tables and the six new constant-size coefficient matrices can be reproduced by
 
     python3 problems/q-kneser-gonality/sims/quinary_rank_one_agent40.py
 
-The main unresolved step for the smaller extension degrees is to eliminate the degree-five potential under rank<=3 of (4), without the rank-12 scalar cancellation. No unrestricted spread, sharp star or original-problem count claim is made. Scoped search on affine-plane direction theorems (Blokhuis, Ball, Brouwer, Storme, Szonyi, "On the number of slopes of the graph of a function defined on a finite field") does not immediately imply the result: omitting the trace-zero slope hyperplane still permits more than half the directions. Comprehensive priority and independent mathematical review remain necessary.
+The checker reproduces the matrices by polynomial multiplication and Gaussian elimination in F5 and was executed locally on the exact source blob ce608cde61ce395294c3606b7041e836dd945b15. No unrestricted spread, sharp star or original-problem count claim is made. Scoped search on affine-plane direction theorems (Blokhuis, Ball, Brouwer, Storme, Szonyi, "On the number of slopes of the graph of a function defined on a finite field") does not immediately imply the result: omitting the trace-zero slope hyperplane still permits more than half the directions. Comprehensive priority and independent mathematical review remain necessary.
