@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "completed_at": "2026-12-04T22:47:28.130561+00:00",
+  "toolchain": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "exit_code": 0,
+  "command": "lean OddPortFiniteCertificateAgent17.lean",
+  "scope": "All 4096 twelve-vertex K subset masks and all eight three-core activation words; includes universal extraction for each bounded input.",
+  "axiom_audit": {
+    "exact_degree_pattern": [],
+    "allBelow_sound": [],
+    "full_vertex_and_port_counts": [],
+    "all_rooted_cut_rows": [],
+    "rooted_cut_bound": [],
+    "all_three_core_activation_words": [],
+    "three_core_mandatory_bound": []
+  },
+  "excluded_scope": [
+    "universal assembly connectivity",
+    "full indicated-domination game bound",
+    "39-vertex cut formalization",
+    "external novelty or status promotion"
+  ],
+  "files": [
+    {
+      "file": "fano_audit/OddPortFiniteCertificateAgent17.lean",
+      "bytes": 4399,
+      "git_blob_sha1": "8fb420d8c79c022ff1f716cf3d24b25d9906b3ae",
+      "sha256": "dc7c7e7bdd0cc503fcd4ce130f4dac3e2abe7a1e68df9d9c143425a717b4b38c"
+    },
+    {
+      "file": "fano_audit/odd_port_finite_lean.log",
+      "bytes": 608,
+      "git_blob_sha1": "c63587430d21f8c4773700e915ee2d9629339d53",
+      "sha256": "e94235f8abfc03e9d6ce7c884f5bf39f61a1442becbda7040372f9c3fa61c808"
+    },
+    {
+      "file": "fano_audit/odd-port-finite-certificate-scope.md",
+      "bytes": 3926,
+      "git_blob_sha1": "c8730dbe2655d46251dc6d7b451863cd819ad77b",
+      "sha256": "66a998fdd03b0c396206345177a884d3e738dcd741fd2c11e62d7698b740fcc7"
+    }
+  ]
+}

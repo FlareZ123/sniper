@@ -1,0 +1,18 @@
+complementary Fano {'v': 7, 'k': 4, 'lam': 2, 's': 2, 'states': 16384, 'full': 7, 'dependent_nonsaving': 63}
+profiles Counter({(6, 5, 4): 21, (6, 5, 2): 21, (8, 6, 4): 21})
+first_exception {'mask': 414, 'points': [2, 3, 4, 5], 'lines': [1, 2], 'rank': 5, 'value': 5}
+indicate 1 maximizing_replies [1, 12, 13] residuals [156, 396, 404]
+indicate 2 maximizing_replies [2, 10, 11] residuals [154, 394, 402]
+indicate 3 maximizing_replies [3, 11, 13] residuals [278, 402, 404]
+indicate 4 maximizing_replies [4, 10, 12] residuals [270, 394, 396]
+indicate 7 maximizing_replies [3, 4, 5, 6] residuals [278, 270, 30, 30]
+indicate 8 maximizing_replies [1, 2, 5, 6] residuals [156, 154, 30, 30]
+complementary Fano complete 42+21-family equality PASS
+crown4 {'v': 4, 'k': 3, 'lam': 2, 's': 1, 'states': 256, 'full': 4, 'dependent_nonsaving': 10}
+profiles Counter({(4, 3, 2): 6, (6, 4, 3): 4})
+first_exception {'mask': 51, 'points': [1, 2], 'lines': [1, 2], 'rank': 3, 'value': 3}
+indicate 0 maximizing_replies [0, 5, 6, 7] residuals [18, 18, 48, 48]
+indicate 1 maximizing_replies [1, 4, 6, 7] residuals [33, 33, 48, 48]
+indicate 4 maximizing_replies [1, 2, 3, 4] residuals [33, 3, 3, 33]
+indicate 5 maximizing_replies [0, 2, 3, 5] residuals [18, 3, 3, 18]
+crown4 proper matched-set classification PASS

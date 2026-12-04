@@ -1,0 +1,138 @@
+{
+  "K4_edge_pair_correlations": {
+    "adjacent": 12,
+    "opposite": 3
+  },
+  "cycles": [
+    {
+      "length": 2,
+      "maximum_free": 1
+    },
+    {
+      "length": 3,
+      "maximum_free": 1
+    },
+    {
+      "length": 4,
+      "maximum_free": 2
+    },
+    {
+      "length": 5,
+      "maximum_free": 2
+    },
+    {
+      "length": 6,
+      "maximum_free": 3
+    },
+    {
+      "length": 7,
+      "maximum_free": 3
+    },
+    {
+      "length": 8,
+      "maximum_free": 4
+    },
+    {
+      "length": 9,
+      "maximum_free": 4
+    },
+    {
+      "length": 10,
+      "maximum_free": 5
+    },
+    {
+      "length": 11,
+      "maximum_free": 5
+    },
+    {
+      "length": 12,
+      "maximum_free": 6
+    }
+  ],
+  "not_claimed": "unrestricted indicated-domination game upper bound",
+  "path_availability_cases": 40,
+  "paths": [
+    {
+      "expectations": {
+        "distinct_B_cores": "3/4",
+        "same_B_adjacent": "3/4",
+        "same_B_opposite": "1"
+      },
+      "length": 1
+    },
+    {
+      "expectations": {
+        "distinct_B_cores": "5/4",
+        "same_B_adjacent": "5/4",
+        "same_B_opposite": "1"
+      },
+      "length": 2
+    },
+    {
+      "expectations": {
+        "distinct_B_cores": "7/4",
+        "same_B_adjacent": "7/4",
+        "same_B_opposite": "2"
+      },
+      "length": 3
+    },
+    {
+      "expectations": {
+        "distinct_B_cores": "9/4",
+        "same_B_adjacent": "9/4",
+        "same_B_opposite": "2"
+      },
+      "length": 4
+    },
+    {
+      "expectations": {
+        "distinct_B_cores": "11/4",
+        "same_B_adjacent": "11/4",
+        "same_B_opposite": "3"
+      },
+      "length": 5
+    },
+    {
+      "expectations": {
+        "distinct_B_cores": "13/4",
+        "same_B_adjacent": "13/4",
+        "same_B_opposite": "3"
+      },
+      "length": 6
+    },
+    {
+      "expectations": {
+        "distinct_B_cores": "15/4",
+        "same_B_adjacent": "15/4",
+        "same_B_opposite": "4"
+      },
+      "length": 7
+    },
+    {
+      "expectations": {
+        "distinct_B_cores": "17/4",
+        "same_B_adjacent": "17/4",
+        "same_B_opposite": "4"
+      },
+      "length": 8
+    },
+    {
+      "expectations": {
+        "distinct_B_cores": "19/4",
+        "same_B_adjacent": "19/4",
+        "same_B_opposite": "5"
+      },
+      "length": 9
+    },
+    {
+      "expectations": {
+        "distinct_B_cores": "21/4",
+        "same_B_adjacent": "21/4",
+        "same_B_opposite": "5"
+      },
+      "length": 10
+    }
+  ],
+  "scope": "finite local ingredients of the analytic activation-policy theorem",
+  "status": "PASS"
+}

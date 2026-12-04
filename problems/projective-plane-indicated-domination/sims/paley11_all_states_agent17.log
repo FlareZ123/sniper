@@ -1,0 +1,6 @@
+Command: g++ -O3 -std=c++17 paley11_all_states_agent17.cpp -o check && ./check
+Paley(11,5,2) complete exact census: states=4194304 dependent=1363000 dependent_nonsaving=0 independent=2831304 independent_nonsaving=65475 full_rank=12 full_game=11 rank_insertions=3041120 reply_checks=84319580 PASS
+
+Rank modulus: 1000000007.
+Minor bound: every point column has norm one and every block column has norm sqrt(6); at most eleven block columns occur in a minor, so |det| <= 6^(11/2) < 20000 < modulus.
+Scope: every abstract undominated subset, not merely states reachable under a selected strategy.
