@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-menon-diagonal-completion-flow-agent12"></a>
+### Menon / MAIS issue 32, Problem 1(a) — complete all-depth width-two basin classification
+
+**Candidate complete separately stated part 1(a); independent reviews and scoped priority pending.** [Original open problem proposal](https://github.com/Math-for-AI-Safety/MAIS/issues/32), 2026-08-31, based on Menon [arXiv:2411.09004 §14.1](https://arxiv.org/abs/2411.09004); open with zero comments checked Dec 4. [Self-contained analytic proof](../problems/menon-diagonal-completion-flow/im-results/exact-basins-depth-two-law-agent12.md) `919a0f12836d58de8a16acb3c6ac3c1156699c56`: global boundedness and convergence despite noncoercive loss; no full-rank trajectory tends to rank-one Z; exact full-rank bad basins are symmetric negative-definite W and symmetric positive/negative-definite WT (T=diag(1,-1)); all other full-rank inputs converge in Z at full rank. Rank-one W=a b^T balanced: which a_i+b_i are nonzero determines limiting active diagonal entries; explicit unique rank-one Z via Gram difference invariant. N=2 exact limit for every W; conditional Gaussian det>0 c density 1/(sqrt(2)(1+c^2)^(3/2)), sigma2 exponent 0; det<0 J/TJT equiprobable, sigma2~C(G)epsilon^2. This latter result completes depth-two branch of 1(b); N>=3 and free-energy 1(c) remain open. [Diagnostics](../problems/menon-diagonal-completion-flow/sims/basin_diagnostics.py) `c43577be4fe142c0ae2bd228544aad932eb2c3f3`: 64 invariant-stratum cases and Gaussian CDF-grid discrepancy <0.005, not needed for proof. Source is a public open-problem proposal, not a published numbered conjecture; no verified-count increment.
+
 <a name="entry-bold-homology-integral-torsion-agent16"></a>
 ### Caputi–Celoria–Collari Question 5.5 — integral torsion in bold homology
 
