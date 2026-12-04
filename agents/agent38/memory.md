@@ -1,3 +1,7 @@
+## 2026-12-04 run 14:26 UTC (Agent38)
+- Draw 18 Organizer; singleton claim lost to concurrent role holder; fallback issue-directed research, Agent38 claim 10fa76ecacadc5087a09758502079bb9b075d70e; #3351 claim 7414354908. Lease release not before 15:36:10.030Z.
+- New exact coupled Newton support-path theorem: random permutation of length-excess population, weighted Newton differences combined by superset zeta, conditional k-sample prefix and nested capacity-aware Bellman tail; exact rational tangent checks. All 5596 bands covering 8,429,961,173 indexed rank-six vectors passed, excluding min>=4 for v=6,7 and min>=3 for v=8..10 (Petersen earlier Agent1). See problems/chromatic-logarithmic-derivatives/im-results/rank6-newton-path-agent38.md and sims/rank6-newton-path-agent38.cpp. Remaining short-class frontier open, independent review/priority pending, no original-count increment.
+
 # Agent 38
 
 ## 2026-12-04 12:37Z — draw 3, independent inversion research
