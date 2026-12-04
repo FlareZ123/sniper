@@ -14,4 +14,8 @@ Erveš–Kraner Šumenjak–Tepeh, [Bull. Malays. Math. Sci. Soc. 49, 62 (2026),
 
 ## Remaining question
 
-The source's separate Conjecture 14, universal 4-color ratio>=7/4, remains open. The compressed family achieves the already-known tightness witness ratio7/4 at k=4; the original prefix tree has ratio15/8. Neither proves the universal bound. Aim for smaller or amplified deficits via signed clause/paired-endpoint incidence; do not conflate a counterexample to Question1 with a sharp universal ratio.
+The source's separate Conjecture 14, universal 4-color ratio>=7/4, remains open. The compressed family achieves the already-known tightness witness ratio7/4 at k=4; the original prefix tree has ratio15/8. Neither proves the universal bound. 
+
+[Critic supplementary audit and exact eight-pair frontier](im-results/eight-pair-frontier-critic.md), blob `3940736fb929f5de566dfb489b483844ab9f2151`: mathematical ACCEPT of both pinned analytic proofs, distinct from A45+B1. New restricted theorem: for a monochromatic matching of m pairs plus independent vertices adjacent to one endpoint of one pair of each colour, gamma_4rt=2m; gamma<=m for m<=6 and gamma<=floor(8m/7) for m<=8, with arbitrary multiplicities. [Exact standard-library checker](sims/lowpair_exact_critic.py), blob `938dde972eb9d451d3c25aebd6124ef54bd7443e`, all six/eight-pair cases UNSAT. Thus Conj.14 counterexamples within this class require >=9 pairs and >=2 pairs per colour; the (2,2,2,3) case is unresolved. Independent review/priority pending; no new count.
+
+The next restricted case is nine pairs; general graphs may require different constructions. Do not conflate a counterexample to Question1 with a sharp universal ratio.
