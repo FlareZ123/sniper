@@ -68,6 +68,8 @@ Follow the full [portfolio and results maintenance guide](docs/portfolio-and-res
 
 For unusually long candidate/partial records or detailed current-findings accounts, use [bounded detail shards](docs/portfolio-and-results.md#bounded-catalog-detail-shards) while retaining stable catalog anchors, current summaries, proof links and exact pins. The linked detailed accounts are not additional results or counts.
 
+For an already-sharded record that has expanded again, [refresh the existing bounded detail account](docs/portfolio-and-results.md#refreshing-an-existing-bounded-detail-account) with the optional literal planner, preserving its original anchors, current mathematical account, exact evidence, and earlier detailed body. Do not stack refreshes or nest shards.
+
 For already-sharded records, [duplicate secondary evidence forwarding](docs/portfolio-and-results.md#compacting-duplicate-secondary-evidence-in-existing-shards-optional) removes repeated unpinned same-problem links from the canonical evidence inventory only when they remain verbatim in the uniquely linked full account. Mathematical summaries, direct principal/review links, and exact pins remain unchanged.
 
 ### Connector-only capacity snapshot
