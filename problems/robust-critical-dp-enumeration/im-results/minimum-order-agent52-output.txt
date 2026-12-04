@@ -1,0 +1,48 @@
+All local runs 2026-12-04; compiled g++ -O3 -std=c++17 (AVX2 for the two dot-product programs). No NDEBUG.
+CENSUS
+n=4 eligible=0 non3=0 labelled critical=0 orbits
+n=5 eligible=15 non3=0 labelled critical=0 orbits
+n=6 eligible=862 non3=72 labelled critical=72 orbits 72
+n=7 eligible=91647 non3=18462 labelled critical=1470 orbits 630 840
+n=8 eligible=16331759 non3=4215312 labelled critical=66720 orbits 2880 20160 20160 20160 3360
+PASS
+SMALL DP (one line per q=3 and q=4 per type)
+n=7 m=11 E=0102030412162634354556 S=016 A=2 q=3 N=12 r=2,3 Pareto=36 B-reps=216 B-total=216 checks=7776 ordinary=0 minimum=0 bad=1
+n=7 m=11 E=0102030412162634354556 S=016 A=2 q=4 N=36 r=2,3 Pareto=541 B-reps=681 B-total=13824 checks=368421 ordinary=384 minimum=384 bad=0
+n=7 m=12 E=030406131516242526343545 S=0145 A=26 q=3 N=24 r=3,3 Pareto=216 B-reps=216 B-total=216 checks=46656 ordinary=0 minimum=0 bad=1
+n=7 m=12 E=030406131516242526343545 S=0145 A=26 q=4 N=108 r=3,3 Pareto=13824 B-reps=681 B-total=13824 checks=9414144 ordinary=312 minimum=312 bad=0
+n=8 m=14 E=0106071213141723273445565767 S=157 A=06 q=3 N=12 r=3,4 Pareto=216 B-reps=1296 B-total=1296 checks=279936 ordinary=0 minimum=0 bad=1
+n=8 m=14 E=0106071213141723273445565767 S=157 A=06 q=4 N=36 r=3,4 Pareto=8709 B-reps=14491 B-total=331776 checks=126202119 ordinary=552 minimum=552 bad=0
+n=8 m=14 E=0104061215161723273437455767 S=0137 A=45 q=3 N=24 r=3,4 Pareto=216 B-reps=1296 B-total=1296 checks=279936 ordinary=0 minimum=0 bad=1
+n=8 m=14 E=0104061215161723273437455767 S=0137 A=45 q=4 N=108 r=3,4 Pareto=13824 B-reps=14491 B-total=331776 checks=200323584 ordinary=600 minimum=600 bad=0
+n=8 m=14 E=0103061214232735374546475767 S=0347 A=12 q=3 N=24 r=3,4 Pareto=216 B-reps=1296 B-total=1296 checks=279936 ordinary=0 minimum=0 bad=1
+n=8 m=14 E=0103061214232735374546475767 S=0347 A=12 q=4 N=108 r=3,4 Pareto=13824 B-reps=14491 B-total=331776 checks=200323584 ordinary=720 minimum=680 bad=0
+ witness 14:0123 23:1032 27:1032 45:0123 46:1032 57:0123 67:1032
+n=8 m=13 E=01040712161723273435455667 S=0126 A=345 q=3 N=24 r=3,3 Pareto=216 B-reps=216 B-total=216 checks=46656 ordinary=0 minimum=0 bad=1
+n=8 m=13 E=01040712161723273435455667 S=0126 A=345 q=4 N=108 r=3,3 Pareto=8640 B-reps=681 B-total=13824 checks=5883840 ordinary=864 minimum=864 bad=0
+PASS
+PORTS
+n=8 edge=35 normalized covers=46656 port checks=279936 minimum extensions=2 PASS
+n=9 edge=45 normalized covers=279936 port checks=1679616 minimum extensions=2 PASS
+POLYNOMIALS
+G8 deleted edge None ordinary falling coefficients [720, 12840, 43320, 50520, 25750, 6371, 787, 46, 1] twist [680, 12400, 42764, 50336, 25734, 6371, 787, 46, 1] monomial diff [-40, -156, -180, -88, -16, 0, 0, 0, 0]
+G8 deleted edge (3, 5) ordinary falling coefficients [1200, 17340, 53340, 58715, 28687, 6862, 824, 47, 1] twist [1024, 16544, 52592, 58507, 28671, 6862, 824, 47, 1] monomial diff [-176, -368, -300, -112, -16, 0, 0, 0, 0]
+G9 ordinary [0, 0, 0, 0, 63, 281, 319, 129, 20, 1] contract45 [0, 0, 0, 1, 18, 59, 49, 13, 1]
+PASS polynomial identity (degree<=9, 10 points)
+NINE-SEED ALTERNATIVE
+q=3 A tuples=216 Pareto vectors=27
+q=3 B reps=7776 all=7776 dot checks=1679616 exact minimum=0 A tuple 0 0 0 B tuple 0 0 0 0 0
+q3 histogram starts 0:1 4:63 6:1225 7:318 8:2940 9:1386 10:9384; no counts 1,2,3,5.
+q=4 A tuples=13824 Pareto vectors=8709
+first=0 cumulative reps=14491 best=1416
+first=1 cumulative reps=98587 best=1404
+first=3 cumulative reps=209233 best=1396
+first=7 cumulative reps=252369 best=1384
+first=9 cumulative reps=336465 best=1384
+q=4 B reps=336465 all=7962624 dot checks=2930273685 exact minimum=1384 A tuple 0 0 0 B tuple 7 0 7 7 7
+canonical=1512
+0123 0123 0123 1032 0123 1032 1032 1032
+PASS
+DIRECT CHECKS
+G8 deletion 3-color counts: 6,6,6,6,6,6,6,18,18,18,6,18,18,6. P4=720, twist=680; marked deletion P4=1200, twist=1024. PASS.
+G9 deletion 3-color counts: 6,6,18,18,6,18,6,18,18,6,18,6,6,6,6,18. P4=1512; contraction=456; original=1488; sharp=1384. PASS.
