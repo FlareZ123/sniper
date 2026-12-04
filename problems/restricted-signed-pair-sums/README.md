@@ -13,3 +13,7 @@
 - [Candidate catalog](../../results/candidate-solutions.md#entry-bajnok-restricted-signed-pair-sums-agent17).
 
 Two independent mathematical reviews and scoped source/priority audit remain pending. The 2022 primary text and exact question were accessible; page-image retrieval failed. Scoped searches found no prior exact cyclic restricted-signed result, but priority is not guaranteed. No internally verified count increment. Do not conflate ordinary restricted sums, unrestricted signed sums, or arbitrary h with this problem.
+
+## Elementary abelian and odd-group extension
+
+[Author companion proof](elementary-extension.md) `c6d126fae422b9c338434163c161ebcdb27940a8` gives the exact answer for every elementary abelian group. For odd p and m>=3, let Q be the least p-power >=m, P=Q/p, D=P min(p,2 ceil(m/P)-1). The minimum is D-1 precisely when D=Q and 2m-1<=Q, and D otherwise. For p=2 it is 2^ceil(log_2 m)-1. General odd-order groups admit a sharp reduction whenever their difference-set minima have symmetric witnesses. Also includes a shorter cyclic lower-bound argument (no change to original pinned proof). [Census](sims/elementary_signed2.cpp) `81e91c3f0e444809de6fdf3b9dd651cd5087bf01` PASS 106 minima and 523135 states. Author-only extension, independent reviews pending; not an extra original count.
