@@ -1,0 +1,55 @@
+name: WOWII 384b Agent73 remaining independent review
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        task: [even, leaf-0, leaf-1, leaf-2, leaf-3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: runner
+          persist-credentials: false
+          sparse-checkout: problems/wowii-384b-distinct-triangles-2domination/sims
+      - uses: actions/checkout@v4
+        with:
+          path: proof
+          persist-credentials: false
+          ref: 8883fb33ca3d2ff52fc665580740c79bbd230541
+          sparse-checkout: problems/wowii-384b-distinct-triangles-2domination
+      - name: Install untrusted proof producer
+        run: |
+          python -m pip install --no-cache-dir z3-solver==4.13.3.0
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import z3
+          lib = Path(z3.__file__).parent / 'lib'
+          target = lib / 'libz3.so.4'
+          if not target.exists():
+              target.symlink_to('libz3.so')
+          with open(os.environ['GITHUB_ENV'], 'a') as f:
+              f.write('LD_LIBRARY_PATH=' + str(lib) + '\n')
+          PY
+      - name: Independently check remaining refutations
+        env:
+          TASK: ${{ matrix.task }}
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          python -u runner/problems/wowii-384b-distinct-triangles-2domination/sims/review_pending_agent73.py --proof-root proof --plan runner/problems/wowii-384b-distinct-triangles-2domination/sims/review_pending_agent73.json --out evidence --task "$TASK" 2>&1 | tee evidence/replay.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wowii-agent73-${{ matrix.task }}
+          path: |
+            evidence/*.json
+            evidence/*.txt
+            evidence/*.log
