@@ -103,6 +103,15 @@ async function testDetailReviewPins(){
   const selected=await run({detailFiles:[name]});
   eq(selected.detailComplete,true,"selected complete coverage");
   eq(selected.counts,r.counts,"selected exact file agrees with full scan");
+  const detailBatch0=await run({targetLimit:1,detailFiles:[name]});
+  const detailBatch1=await run({targetLimit:1,targetOffset:detailBatch0.targetPage.nextOffset,detailFiles:[name]});
+  eq(detailBatch0.rows.map(x=>x.target),["problems/demo/cert.md"],"first detail target page");
+  eq(detailBatch1.rows.map(x=>x.target),["problems/demo/proof.md","problems/demo/proof.md"],"canonical and detail occurrences of same target stay together");
+  eq(detailBatch1.rows[1].detailAnchor,"entry-detail","detail anchor survives target paging");
+  eq(detailBatch1.counts,{match:1,different:1,missing:0,notBlob:0,historical:0},"batch counts include both linked evidence occurrences");
+  eq(detailBatch0.detailComplete,true,"detail-source coverage independent of target coverage");
+  eq(detailBatch0.targetPage.complete,false,"source-complete batch may have partial target coverage");
+  eq(detailBatch1.targetPage.nextOffset,null,"detail target traversal terminates");
   await reject(()=>run({detailFiles:[name,name]}),/unique array/,"duplicate selected filename");
   await reject(()=>run({detailFiles:["catalog-details-20261204-missing.md"]}),/not linked/,"unlinked file selection");
   await reject(()=>run({includeDetails:false,detailFiles:[]}),/includeDetails required/,"selection requires detail following");
@@ -228,4 +237,81 @@ async function testAdjacentCodeHashLeads(){
   return checks;
 }
 
-Promise.all([testCatalogReviewPins(),testDetailReviewPins(),testRootDetailReviewPins(),testAdjacentCodeHashLeads()]).then(ns=>console.log(`PASS: ${ns.reduce((a,b)=>a+b,0)} review-pin census assertions`)).catch(e=>{console.error(e);process.exitCode=1;});
+
+async function testTargetPagination(){
+  const rev="1".repeat(40),root="2".repeat(40),results="3".repeat(40),problems="4".repeat(40),a="5".repeat(40),b="6".repeat(40),c="7".repeat(40),proof="8".repeat(40),index="9".repeat(40),other="a".repeat(40);
+  const md=[
+    "[C](../problems/c/proof.md) blob "+proof,
+    "[A](../problems/a/proof.md) blob "+proof,
+    "[A changed](../problems/a/proof.md) blob "+other,
+    "[history](https://github.com/FlareZ123/sniper/blob/"+rev+"/problems/a/proof.md) blob "+proof,
+    "[B missing](../problems/b/no.md) blob "+proof,
+    "[C duplicate](../problems/c/proof.md) blob "+proof,
+    ""
+  ].join("\n");
+  const e=(path,sha,type="blob",size=0)=>({path,sha,type,size});
+  const trees={[root]:[e("results",results,"tree"),e("problems",problems,"tree")],
+    [results]:[e("complete-solutions.md",index,"blob",md.length)],
+    [problems]:[e("c",c,"tree"),e("a",a,"tree"),e("b",b,"tree")],
+    [a]:[e("proof.md",proof)],[b]:[],[c]:[e("proof.md",proof)]};
+  let queried=[];
+  const mock={async mcp__GitHub__fetch({url}){
+    const p=url.split("/git/")[1];let value;
+    if(p==="ref/heads/main")value={object:{sha:rev}};
+    else if(p==="commits/"+rev)value={sha:rev,tree:{sha:root}};
+    else if(p.startsWith("trees/")&&trees[p.slice(6)]){const id=p.slice(6);queried.push(id);value={sha:id,truncated:false,tree:trees[id]};}
+    else throw Error("Unexpected "+url);
+    return {result:{content:JSON.stringify(value)}};
+  },async mcp__GitHub__fetch_file({path,ref}){
+    if(path!=="results/complete-solutions.md"||ref!==rev)throw Error("Wrong file or revision");
+    return {result:{sha:index,content:md,encoding:"utf-8"}};
+  }};
+  let checks=0;
+  const eq=(got,want,label)=>{if(JSON.stringify(got)!==JSON.stringify(want))throw Error(label+": "+JSON.stringify(got));checks++;};
+  const reject=async(fn,pattern,label)=>{let err;try{await fn();}catch(e){err=e;}eq(!!err&&pattern.test(String(err)),true,label);};
+  const run=opts=>catalogReviewPins({source:"complete",revision:rev,status:"all",...opts},mock);
+  const full=await run({});
+  eq(full.uniqueLocalTargets,3,"legacy whole scope");
+  eq("targetPage" in full,false,"legacy schema unchanged");
+  await reject(()=>run({maxTreeRequests:4}),/budget exhausted/,"whole scope exceeds small tree budget");
+  const parts=[];
+  for(let i=0;i<3;i++){
+    queried=[];
+    const p=await run({targetLimit:1,targetOffset:i,maxTreeRequests:4});
+    parts.push(p);
+    eq(p.treeRequests,4,"only one selected target directory");
+    eq(queried.filter(x=>[a,b,c].includes(x)),[[a,b,c][i]],"other target subtrees untouched");
+    eq(p.uniqueLocalTargets,1,"batch local target count");
+    eq(p.targetPage.total,3,"scope unique count");
+    eq(p.targetPage.nextOffset,i===2?null:i+1,"next target page");
+    eq(p.targetPage.scopeLocalReferences,5,"scope local occurrences");
+    eq(p.targetPage.scopeHistoricalReferences,1,"scope historical occurrences");
+    eq(p.targetPage.includedHistoricalReferences,i===0?1:0,"history only on first target page");
+    eq(p.targetPage.complete,false,"partial target coverage");
+  }
+  const keys=Object.keys(full.counts);
+  const summed=Object.fromEntries(keys.map(k=>[k,parts.reduce((s,p)=>s+p.counts[k],0)]));
+  eq(summed,full.counts,"disjoint target pages partition every occurrence");
+  eq(parts.flatMap(p=>p.rows.map(r=>r.line)).sort((x,y)=>x-y),full.rows.map(r=>r.line),"no omitted or duplicate source lines");
+  eq(parts[0].rows.map(r=>r.status),["match","different","historical"],"same target duplicates retained in source order");
+  eq(parts[2].rows.map(r=>r.line),[1,6],"source order inside last target page");
+  const row=await run({targetLimit:1,targetOffset:0,limit:1,offset:1,maxTreeRequests:4});
+  eq(row.rows.map(r=>r.status),["different"],"independent row pagination");
+  eq(row.page.nextOffset,2,"next row offset");
+  eq(row.targetPage.nextOffset,1,"next target offset unaffected by row limit");
+  const attention=await run({targetLimit:1,targetOffset:1,status:"attention",maxTreeRequests:4});
+  eq(attention.rows.map(r=>r.status),["missing"],"status filter inside target page");
+  const single=await run({targetLimit:10});
+  eq(single.targetPage.complete,true,"one page covers all targets");
+  eq(single.counts,full.counts,"single target page agrees with legacy");
+  const empty=await run({targetLimit:1,prefix:"problems/absent",maxTreeRequests:2});
+  eq(empty.targetPage.complete,true,"empty target scope complete");
+  eq(empty.targetPage.total,0,"empty scope");
+  await reject(()=>run({targetOffset:1}),/targetOffset requires/,"offset without target limit");
+  await reject(()=>run({targetLimit:51}),/targetOffset requires/,"target cap");
+  await reject(()=>run({targetLimit:1,targetOffset:4}),/Target offset exceeds/,"out of range target offset");
+  await reject(()=>catalogReviewPins({source:"complete",targetLimit:1,targetOffset:1},mock),/Pagination/,"target continuation needs revision");
+  return checks;
+}
+
+Promise.all([testCatalogReviewPins(),testDetailReviewPins(),testRootDetailReviewPins(),testAdjacentCodeHashLeads(),testTargetPagination()]).then(ns=>console.log(`PASS: ${ns.reduce((a,b)=>a+b,0)} review-pin census assertions`)).catch(e=>{console.error(e);process.exitCode=1;});

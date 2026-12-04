@@ -124,7 +124,7 @@ function reviewPinDetailRecords(source, markdown, canonicalPath, linkedAnchors, 
   return {records,malformed};
 }
 
-async function catalogReviewPins({source="candidate",revision=null,prefix="problems",status="attention",offset=0,limit=20,maxTreeRequests=120,includeDetails=false,maxDetailFiles=24,detailFiles=null,hashSyntax="explicit"}={},client=tools,indexClient=client){
+async function catalogReviewPins({source="candidate",revision=null,prefix="problems",status="attention",offset=0,limit=20,maxTreeRequests=120,includeDetails=false,maxDetailFiles=24,detailFiles=null,hashSyntax="explicit",targetOffset=0,targetLimit=null}={},client=tools,indexClient=client){
   const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository;
   const sources={portfolio:"problems/README.md",root:"results/README.md",complete:"results/complete-solutions.md",candidate:"results/candidate-solutions.md",partial:"results/partial-results.md",extended:"results/extended-synthesis.md",current:"results/current-findings-detail.md"};
   const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
@@ -136,7 +136,8 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
   if(detailFiles!==null&&(!includeDetails||!Array.isArray(detailFiles)||detailFiles.length>maxDetailFiles||new Set(detailFiles).size!==detailFiles.length||detailFiles.some(n=>typeof n!=="string"||!/^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(n))))throw Error("detailFiles must be a unique array of exact linked shard filenames (includeDetails required) within the detail-file budget");
   if(typeof prefix!=="string"||!/^problems(?:\/[A-Za-z0-9_.-]+)*$/.test(prefix)||prefix.split("/").some(x=>x==="."||x===".."))throw Error("Use problems or an exact problem-relative path prefix");
   if(!["attention","all","match","different","missing","notBlob","historical"].includes(status)||!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>50||!Number.isSafeInteger(maxTreeRequests)||maxTreeRequests<1||maxTreeRequests>250)throw Error("Invalid status, page or tree request budget");
-  if(offset>0&&revision===null)throw Error("Pagination requires the original immutable revision");
+  if(!Number.isSafeInteger(targetOffset)||targetOffset<0||targetLimit!==null&&(!Number.isSafeInteger(targetLimit)||targetLimit<1||targetLimit>50)||targetLimit===null&&targetOffset!==0)throw Error("targetOffset requires targetLimit 1..50; offsets must be nonnegative integers");
+  if((offset>0||targetOffset>0)&&revision===null)throw Error("Pagination requires the original immutable revision");
   const get=async p=>JSON.parse((await client.mcp__GitHub__fetch({url:api+p})).result.content);
   const rev=revision??(await get("/git/ref/heads/main")).object?.sha;
   if(!sha(rev))throw Error("Invalid resolved revision");
@@ -145,7 +146,7 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
   const cache=new Map();let requests=0;
   async function tree(id){
     if(cache.has(id))return cache.get(id);
-    if(requests>=maxTreeRequests)throw Error("Tree request budget exhausted; narrow prefix and rerun at the same revision");
+    if(requests>=maxTreeRequests)throw Error("Tree request budget exhausted; use a smaller targetLimit or narrow prefix and rerun at the same revision");
     requests++;
     const pending=(async()=>{
       const t=await get("/git/trees/"+id);
@@ -216,8 +217,28 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
     }
   }
   const inScope=p=>p===prefix||p.startsWith(prefix+"/");
-  const selected=parsed.records.filter(r=>r.kind==="local"?inScope(r.target):prefix==="problems");
-  const targets=[...new Set(selected.filter(r=>r.kind==="local").map(r=>r.target))];
+  const scoped=parsed.records.filter(r=>r.kind==="local"?inScope(r.target):prefix==="problems");
+  const allTargets=[...new Set(scoped.filter(r=>r.kind==="local").map(r=>r.target))];
+  let targets=allTargets, selected=scoped, targetPage=null;
+  if(targetLimit!==null){
+    // Page unique target paths BEFORE resolving their trees. Sort paths to
+    // cluster sibling directories; keep occurrence order in the returned rows.
+    allTargets.sort();
+    if(targetOffset>allTargets.length)throw Error("Target offset exceeds scoped unique local target count");
+    targets=allTargets.slice(targetOffset,targetOffset+targetLimit);
+    const chosen=new Set(targets);
+    // Historical references require no tree lookup. Include them only on
+    // the first target page, so disjoint pages partition all occurrences.
+    selected=scoped.filter(r=>r.kind==="local"?chosen.has(r.target):targetOffset===0);
+    const historical=scoped.filter(r=>r.kind==="historical").length;
+    const end=targetOffset+targets.length;
+    targetPage={offset:targetOffset,limit:targetLimit,total:allTargets.length,
+      nextOffset:end<allTargets.length?end:null,selectedTargets:targets.length,
+      firstTarget:targets[0]??null,lastTarget:targets[targets.length-1]??null,
+      scopeLocalReferences:scoped.length-historical,scopeHistoricalReferences:historical,
+      includedHistoricalReferences:targetOffset===0?historical:0,
+      selectedReferences:selected.length,complete:targetOffset===0&&end===allTargets.length};
+  }
   const found=new Map();
   // Bounded parallel lookup; shared immutable directory requests coalesce.
   for(let i=0;i<targets.length;i+=8){
@@ -234,10 +255,10 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
   });
   const filtered=rows.filter(r=>status==="all"||status===r.status||status==="attention"&&["different","missing","notBlob"].includes(r.status));
   if(offset>filtered.length)throw Error("Offset exceeds filtered pin count");
-  return {revision:rev,source,path,sourceBlob:file.sha,prefix,status,hashSyntax,includeDetails,detailCoverage,linkedDetailFiles,detailComplete:includeDetails&&detailCoverage.length===linkedDetailFiles.length,primaryRecordCount,detailRecordCount:parsed.records.length-primaryRecordCount,...(source==="root"&&includeDetails?{otherDetailLinks}:{}),treeRequests:requests,uniqueLocalTargets:targets.length,counts,
+  return {revision:rev,source,path,sourceBlob:file.sha,prefix,status,hashSyntax,includeDetails,detailCoverage,linkedDetailFiles,detailComplete:includeDetails&&detailCoverage.length===linkedDetailFiles.length,primaryRecordCount,detailRecordCount:parsed.records.length-primaryRecordCount,...(source==="root"&&includeDetails?{otherDetailLinks}:{}),treeRequests:requests,uniqueLocalTargets:targets.length,...(targetPage?{targetPage}:{}),counts,
     historicalExcludedByPrefix:prefix==="problems"?0:parsed.records.filter(r=>r.kind==="historical").length,malformedLocalPinPathsSkipped:parsed.malformed,
     page:{offset,limit,total:filtered.length,nextOffset:offset+limit<filtered.length?offset+limit:null},rows:filtered.slice(offset,offset+limit),
-    note:(hashSyntax==="explicit"?"Explicit adjacent full blob pin occurrences only. Different/missing/notBlob are revision handoffs, not mathematical verdicts. ":"Unlabeled adjacent code-span hash leads only. A match establishes literal equality to the tracked blob; a different/missing/notBlob result does not establish a stale review, because the hash may designate a commit, other object, or unrelated reference. Inspect the original context before classifying. ")+"Occurrences may repeat across sources. Optional one-hop detail coverage is limited to exact forward-linked sections with matching canonical backlinks; detailComplete is false when linked files were not selected or detail following was disabled. For root, detailComplete covers only root-owned entry-root-* sections; otherDetailLinks lists cross-catalog direct links for separate audit. Historical links are unverified and counted separately (whole problems scope only). No inference about detached hashes, review independence or verified solution counts."};
+    note:(hashSyntax==="explicit"?"Explicit adjacent full blob pin occurrences only. Different/missing/notBlob are revision handoffs, not mathematical verdicts. ":"Unlabeled adjacent code-span hash leads only. A match establishes literal equality to the tracked blob; a different/missing/notBlob result does not establish a stale review, because the hash may designate a commit, other object, or unrelated reference. Inspect the original context before classifying. ")+(targetPage?"Counts and row pagination refer only to this target page; scope totals and the next unique-target offset are in targetPage. Keep the revision, source, prefix, hash syntax and detail selection fixed across target pages; historical references occur only on targetOffset 0. ":"")+"Occurrences may repeat across sources. Optional one-hop detail coverage is limited to exact forward-linked sections with matching canonical backlinks; detailComplete is false when linked files were not selected or detail following was disabled. For root, detailComplete covers only root-owned entry-root-* sections; otherDetailLinks lists cross-catalog direct links for separate audit. Historical links are unverified and counted separately (whole problems scope only). No inference about detached hashes, review independence or verified solution counts."};
 }
 
 if (typeof module !== "undefined") module.exports={reviewPinRecords,reviewPinVisibleLines,reviewPinDetailLinks,reviewPinRootDetailLinks,reviewPinDetailRecords,catalogReviewPins};
