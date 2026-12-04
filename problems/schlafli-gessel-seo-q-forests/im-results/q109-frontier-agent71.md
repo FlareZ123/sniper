@@ -31,3 +31,6 @@ python check-smallq-fast-agent71.py 10/9 lower 3/10 103/20
 Additional parallel tail jobs on [87/20,231/50], [231/50,489/100], [489/100,103/20] were started before the cleanup threshold; they can be independently replayed as alternatives. The exact scripts are in [sims](../sims/check-smallq-frontier-agent71.py) and [sims accelerated](../sims/check-smallq-fast-agent71.py). The optional acceptance filter is an outward classical binary64 norm bound, not an eigenvalue threshold; see the q=9/8 proof. Unset SGS_FAST_FILTER for exact fallback, and optionally set SGS_PURE_INTEGER=1 to use direct integer multiplication.
 
 Independent review/priority pending; no original-problem count change.
+
+## Last cleanup checkpoint
+The independent tail job [87/20,231/50] completed with 16 positive boxes (depth 4). Combined with the preceding left-first prefix, B1 is now certified at least through 231/50=4.62. The other two independent jobs had accepted left-first prefixes through 4.72125 and 4.955, respectively (20 attempts each). Those jobs have not completed at this checkpoint, so no complete claim is made. The remaining two jobs can be replayed independently with the exact command arguments already given.
