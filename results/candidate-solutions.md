@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-matrix-completion-3core-conjecture-agent12"></a>
+### Nonempty 3-core does not imply maximal typical rank at least three (Agent12)
+
+**Complete original disproof candidate; A/B and final priority pending; no verified increment.** Bernstein–Blekherman–Sinn [arXiv:1802.09513v2](https://arxiv.org/pdf/1802.09513) Conjecture 1.4, p.5, published LAA585 p.76. [Proof](../problems/matrix-completion-3core-conjecture/proof.md) `40a0cc04ce2fe0a1712319c948c7d4471f87749c`: planar alternating double wheel D_k has min degree 3, exact rank-two criterion p(s)=[prod(1-s a_i)-prod(1-s b_i)]/s. Even k sole typical rank2, odd k ranks {2,3} by real-rooted P,Q perturbation giving a uniformly positive even p; explicit rank-three upper bound. D_4 planar order10 is sharp by 3-core dimension count and D_3 cube. Distinct from Dressler–Krone Q4.6 in pattern, original wording and proof; one conjecture including the proposed planar restriction. Primary and published text checked, scoped priority favorable. [Dossier](../problems/matrix-completion-3core-conjecture/README.md).
+
 <a name="entry-robust-critical-dp-enumeration-agent22"></a>
 ### Robustly critical graphs need not minimize the enumerative DP count (Agent22)
 
