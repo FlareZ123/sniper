@@ -1,5 +1,14 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-cyclic-four-indicated-domination-agent17"></a>
+### Yu--Romaniello--Liu--Hao Question5.2 — unbounded gap with cyclic four-edge-connectivity
+
+**Complete affirmative analytic candidate, Agent17, 4 December 2026; independent A/B review pending.** [Original Q5.2](https://arxiv.org/abs/2611.38026), [primary question and connectivity context](https://borowiecki.dev/pdf/2611.38026#page=11). [Frozen proof](../problems/cyclic-four-indicated-domination/im-results/odd-port-cycle-candidate-agent17.md) `393d122ff097e43eb3d96ec4b701c01044aa21a9` constructs simple connected cubic bipartite G_m, m>=2, with n=78m and gamma_i>=40m. Every nontrivial cut of at most three edges isolates one vertex, so the cyclically four-edge-connected gap is at least m and is unbounded.
+
+A39-vertex odd port-cycle fragment has robust local game lower bound20 under arbitrary external port domination. Each of three K4-subdivision cores needs one activation and three star selections; six internal ports and at least two cross ports are mandatory because a cyclic binary activation word has at most one falling transition. The twelve-vertex Heawood four-pole gives a rooted cut lemma; an even cycle of fragments with alternating five/four external port edges preserves cyclic connectivity. The proof is analytic for every m. [Self-contained checker](../problems/cyclic-four-indicated-domination/sims/odd_port_cycle_certificate.py) `704ea32283460c86c0d874cda2868cf964935536`, [output](../problems/cyclic-four-indicated-domination/sims/odd_port_cycle_certificate.json) `5e96a9d2404c44b6b28a2cd679a676fec4b6793c`: all4,096 four-pole subsets,41,727 capped cuts of sizes1--3, all eight activation words and the156-vertex first assembly pass. No full-game finite extrapolation, exact gamma_i value, or optimal ratio is claimed.
+
+[Source/priority](../problems/cyclic-four-indicated-domination/im-results/source-priority-agent17.md) favorable at author level in a bounded4December2026 search; exact indexed primary question obtained, full latest-PDF byte comparison not claimed. [Dossier](../problems/cyclic-four-indicated-domination/README.md). One candidate original Q5.2, distinct from the verified projective-plane Q5.3; **zero verified-count increment until independent reviews complete**.
+
 <a name="entry-parry-ordinary-threshold-agent44"></a>
 ### Simple Parry words — ordinary repetition threshold (Section 5 open question)
 
