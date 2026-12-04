@@ -58,3 +58,19 @@ END tested=6126840 passed=246358 zero=4774152 large=356334 nokernel=996354 kerne
 Here passed/kernels count compatible kernels tested by the full offset solver (not successes); nokernel is the number of cases that reached kernel enumeration and had no successful offset assignment, possibly after testing one or more kernels. All four completed runs produced no WITNESS. In the first two cases this excludes every support of size 1 or 2, including complements. Constant central bits were already ruled out by the analytic degree theorem. Hence with arbitrary right offsets and pure translation left, every solution must have at least three positions of each central bit. The two higher-dimensional runs exclude the specified additive three- and seven-point supports and their complements. They do not exclude arbitrary supports of these sizes.
 
 The replay sources reuse the existing field and impulse-response routines through a local include. No time/node cap is used in the reported completed runs. The full offset-mask solver is also a constructive algorithm for searching further supports. Independent review and external priority pending; no claim about mixed left scalar architectures or complete original resolution.
+
+## Additional completed affine-subspace support censuses
+
+The same exact full-offset program exhausts nonzero affine cosets of dimension two (four-point supports), dimension-four and dimension-five subspaces minus zero, and nonzero affine cosets of dimension five. The orbit counts for dimensions 4 and 5 are respectively 93 and 21 by the Gaussian binomial count divided by 127 (nontrivial scalar stabilizers are impossible as the multiplicative group has prime order). Every nonzero coset is enumerated for each representative subspace.
+
+```
+/tmp/osup 0 610 2 4
+END tested=42887880 passed=58132126 zero=30990010 large=2514216 nokernel=9383654 kernels=58132126
+/tmp/osup 0 610 4 15
+END tested=6126840 passed=248 zero=5130995 large=356699 nokernel=639146 kernels=248
+/tmp/osup 0 610 5 31
+END tested=1383480 passed=0 zero=1212148 large=120606 nokernel=50726 kernels=0
+/tmp/osup 0 610 5 32
+END tested=4150440 passed=0 zero=3639314 large=367784 nokernel=143342 kernels=0
+```
+All four runs completed without witness or cap. Thus the corresponding 4-, 15-, 31- and 32-element supports and their complements are excluded even with arbitrary offsets. These are structured support classes, not all supports of these cardinalities. In particular the 31/32 cases eliminate Boolean supports coming from dimension-five affine subspaces, but not every rank-two quadratic function plus an independent linear term.
