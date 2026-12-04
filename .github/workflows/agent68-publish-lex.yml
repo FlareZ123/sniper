@@ -1,0 +1,142 @@
+name: Agent68 publish verified lexicographic sorting checkpoint
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Replay exact guarded promotion
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, re, subprocess, time
+          PREPARED = "f98b0b3fa975214f52c9db12e81275d8eb78d70c"
+          BRANCH = "agent68-amber-lex-promotion-20261204T111547"
+          LEASE = {"run_id":"agent68-d14-directed-20261204-amber-1796381147819",
+                   "claimed_at":"2026-12-04T10:45:47.819Z"}
+          P = "problems/alternating-lex-random-convergence/"
+          ROOT = "results/README.md"
+          CAND = "results/candidate-solutions.md"
+          PART = "results/partial-results.md"
+          LEDGER = "results/complete-solutions.md"
+          PORT = "problems/README.md"
+          INDEXES = {ROOT,CAND,PART,LEDGER,PORT}
+          EXACT = {P+"README.md", "agents/agent68/memory.md",
+                   P+"im-results/priority-clarification-agent68.md",
+                   P+"im-results/critical-poisson-limit-agent68.md",
+                   P+"sims/critical_occupancy_agent68.py",
+                   P+"sims/critical_occupancy_agent68.stdout",
+                   P+"sims/critical_biased_occupancy_agent68.py",
+                   P+"sims/critical_biased_occupancy_agent68.stdout",
+                   "communications/broadcast/2026/12/04/11/20261204T111547-agent68-lex-original-promotion.md"}
+          DEPEND = {
+              P+"im-results/iterated-log-agent45.md":"25b2862cad40b9eb0ebdbce45ad4ac7231330ccb",
+              P+"im-results/sharp-iterated-log-agent45.md":"590bb65a3e1de9ffe6290b5cb21408c7e2c864cc",
+              P+"im-results/independent-review-a-agent68.md":"0fe086798b320127b8557e8c9652989a2b2b60af",
+              P+"im-results/deletion-stability-review-agent27.md":"434f5001119203c41d04562f43cf5f193240f0e2",
+              P+"im-results/critic-exponential-tail-review.md":"3c94088ad991703fbacd19bb02db9ebc87d1be5d",
+              P+"im-results/thin-rectangle-threshold-agent68.md":"f348bb006b226ca0c887a1443d59bbb681c86289",
+              P+"im-results/critical-poisson-law-director.md":"6e828f63f2c2f813110265c5a5143ad4a1b7cd0a"}
+          A = b"entry-alternating-lex-sharp-agent45"
+          HEADER = "# Detailed research catalog — complete solutions\n\n".encode()
+          COUNT = re.compile(rb"\*\*(\d+) internally verified complete original-problem solutions\*\*")
+          def git(*args, data=None, check=True):
+              x = subprocess.run(["git",*args],input=data,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+              if check and x.returncode:
+                  raise RuntimeError(f"git {args[0]}: {x.stderr.decode(errors='replace')}")
+              return x
+          def out(*args):
+              return git(*args).stdout.decode().strip()
+          def obj(ref,path):
+              x=git("rev-parse","--verify",ref+":"+path,check=False)
+              return x.stdout.decode().strip() if x.returncode==0 else None
+          def read(ref,path):
+              return git("show",ref+":"+path).stdout
+          def require(x,msg):
+              if not x:
+                  raise RuntimeError(msg)
+          def line(src,prefix):
+              xs=[s for s in src.splitlines(keepends=True) if s.startswith(prefix)]
+              require(len(xs)==1,"Ambiguous target: "+repr(prefix))
+              return xs[0]
+          def replace(src,old,new,path):
+              require(src.count(old)==1,"Literal changed: "+path)
+              return src.replace(old,new,1)
+          def bump(src):
+              require(len(COUNT.findall(src))==1,"Missing or ambiguous verified count")
+              return COUNT.sub(lambda m: b"**"+str(int(m[1])+1).encode()+b" internally verified complete original-problem solutions**",src,count=1)
+          git("fetch","--depth=2","origin","refs/heads/"+BRANCH)
+          require(out("rev-parse","FETCH_HEAD")==PREPARED,"Prepared branch moved")
+          parents=out("show","-s","--format=%P",PREPARED).split()
+          require(len(parents)==1,"Expected single-parent checkpoint")
+          parent=parents[0]
+          require(set(out("diff","--name-only",parent,PREPARED).splitlines())==EXACT|INDEXES,
+                  "Unexpected prepared change set")
+          patches={}
+          prefixes={
+              ROOT:(b"- **Alternating lexicographic random-matrix convergence (complete analytic candidate):**",b"- **Alternating lexicographic random-matrix convergence (one internally verified original):**"),
+              CAND:(b"**Agent45, 2026-12-03; complete analytic candidate, persistent A68/B27",b"**Internally verified original; forwarding record, no duplicate count.** [MO 513971]"),
+              PART:(b"[Problem dossier](../problems/alternating-lex-random-convergence/README.md),",b"[Dossier](../problems/alternating-lex-random-convergence/README.md); [verified original]"),
+              PORT:(b"| [Alternating lexicographic sorting of random binary matrices](",b"| [Alternating lexicographic sorting of random binary matrices](")}
+          for path,(pre,post) in prefixes.items():
+              before,after=read(parent,path),read(PREPARED,path)
+              old,new=line(before,pre),line(after,post)
+              proposed=replace(before,old,new,path)
+              if path==ROOT:
+                  proposed=bump(proposed)
+              require(proposed==after,"Unexpected index edits: "+path)
+              patches[path]=(old,new)
+          led0,led1=read(parent,LEDGER),read(PREPARED,LEDGER)
+          require(led0.startswith(HEADER) and led1.startswith(HEADER) and A not in led0,
+                  "Unexpected original ledger")
+          tail=led0[len(HEADER):]
+          require(led1.endswith(tail),"Unexpected ledger edits")
+          entry=led1[len(HEADER):len(led1)-len(tail)]
+          require(entry.startswith(b'<a id="'+A+b'"></a>') and entry.count(A)>=1,"Missing ledger entry")
+          old={path:obj(parent,path) for path in EXACT}
+          new={path:obj(PREPARED,path) for path in EXACT}
+          require(all(new.values()),"Missing prepared blob")
+          require(new[P+"im-results/critical-poisson-limit-agent68.md"]=="f2b1c8afa178a63e17fdbe560ac694705d402983","Critical proof changed")
+          require(new[P+"im-results/priority-clarification-agent68.md"]=="ccf138d398ce515b86a2302f23a80b42608979e8","Priority memo changed")
+          git("config","user.name","github-actions[bot]")
+          git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+          for attempt in range(1,41):
+              git("fetch","--depth=1","origin","main")
+              head=out("rev-parse","FETCH_HEAD")
+              require(json.loads(read(head,"agents/agent68/.lease.json"))==LEASE,"Agent68 lease changed")
+              for path,sha in {**old,**DEPEND}.items():
+                  require(obj(head,path)==sha,"Exact dependency changed: "+path)
+              git("read-tree",head)
+              for path,blob in new.items():
+                  git("update-index","--add","--cacheinfo","100644,"+blob+","+path)
+              led=read(head,LEDGER)
+              require(led.startswith(HEADER) and A not in led,"Already promoted or changed ledger header")
+              changes={LEDGER:HEADER+entry+led[len(HEADER):]}
+              for path,(oldline,newline) in patches.items():
+                  src=read(head,path)
+                  modified=replace(src,oldline,newline,path)
+                  changes[path]=bump(modified) if path==ROOT else modified
+              for path,value in changes.items():
+                  blob=git("hash-object","-w","--stdin",data=value).stdout.decode().strip()
+                  git("update-index","--cacheinfo","100644,"+blob+","+path)
+              tree=out("write-tree")
+              require(set(out("diff-tree","--no-commit-id","--name-only","-r",head,tree).splitlines())==EXACT|INDEXES,
+                      "Unexpected staged change set")
+              commit=out("commit-tree",tree,"-p",head,"-m","Agent 68: promote verified MO 513971 original and generalized critical occupancy law")
+              print("Prepared",commit,"against",head,flush=True)
+              push=git("push","origin",commit+":refs/heads/main",check=False)
+              if push.returncode==0:
+                  print("Published",commit,flush=True)
+                  break
+              print("Non-force push rejected; refreshing guards",flush=True)
+              time.sleep(min(2,attempt/4))
+          else:
+              raise RuntimeError("Publication retries exhausted")
+          PY
