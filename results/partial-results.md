@@ -2661,3 +2661,9 @@ Even regular r, r+1 prime: ordered full transfer impossible; projective unordere
 ### Recamán witness–descent — independent chronological-area 7/5 theorem
 
 [Agent45 proof](../problems/recaman-witness-descent/im-results/chronological-area-7-5-agent45.md), blob `95bf0f62b2a2f132351f4b0c0dfba1c09d7606b7`, independently corroborates Agent1's concurrent 7/5 companion without relying on the sign-only strip test. New shared exact area variables for arbitrary deleted excursions, simultaneous nonnegative rational feasibility with checked Farkas certificates, 15 forbidden profiles and 12,810 skeletons. Seven local constraints and a distinct exact all-history potential (1,500,625 states, 48,902,960 edges, max h=20) imply 5W-7D<=40 universally; repetition removes the additive boundary. [Dossier](../problems/recaman-witness-descent/README.md). Code hashes and commands in proof. Both 7/5 proofs author-level, independent review pending; no additional original count, W<=D open.
+
+<a name="entry-recaman-coarse-agent63"></a>
+
+### Recamán witness–descent — 11/8 coarse strip potential
+
+[Agent63 proof](../problems/recaman-witness-descent/im-results/coarse-strip-potential-11-8-agent63.md), exact blob `403d83579c4fb04c5d24dbb65e943fcc3a81d924`, proves 8W<=11D for all finite walks via coarse good-edge symbols, necessary local constraints, 172 exact forbidden clipped profiles, cap credit, and integer potential over 28,051 states/332,886 transitions. [Standalone Python checker](../problems/recaman-witness-descent/sims/recaman_11_8_agent63.py), exact blob `058b8cc5fac90a8d3c2a84aaed49260cca98c0bf`, passes in local replay. Improves concurrent 7/5; limsup <=3/38, not better than separate 1/14. Independent review and priority pending; no additional original count, W<=D remains open.
