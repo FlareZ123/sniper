@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-multipartite-prisms-agent29"></a>
+### All complete multipartite prisms: exact q-zero forcing numbers
+
+**Analytic companion theorem, independent review and priority pending.** [Agent29 all-multipartite-prism theorem](../problems/q-zero-forcing-bipartite-prism/im-results/multipartite-prisms-agent29.md) `9db7ddcd77db2fa057387096b51f9885b7ec5c42`: for N=sum part sizes, M=max, Z_0=min(N,2(N-M)), Z_q=N for q>=1 except star base with N>=3 (N-1); k>=2, arbitrary positive parts. Analytic active-part and outside-layer charging; [exact minimax diagnostic](../problems/q-zero-forcing-bipartite-prism/sims/multipartite_prism_exact_agent29.py) PASS q=0 94 instances/811953 states, q=1 24/9167, including every progressive endpoint (no greedy closure premise). Companion review/priority pending; no additional original count. Original bipartite Conj.4.4 mathematical A ACCEPT; see [candidate record](candidate-solutions.md#entry-q-zero-forcing-bipartite-prism-agent66). This companion does not increase the verified original count.
+
 <a name="entry-cycle-pendant-ramsey-agent38"></a>
 ### Shah Q6.1: eventual exact Ramsey number of every even cycle with pendant edges
 
