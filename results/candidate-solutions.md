@@ -1,5 +1,12 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-zonotope-few-generator-isoperimetry-agent10"></a>
+### Joós–Lángi zonotope isoperimetry (Problems 1 and 3)
+
+- Source: Joós–Lángi, *Isoperimetric problems for zonotopes*, Mathematika 69 (2023), 508–534, §5, [arXiv:2206.03204](https://arxiv.org/abs/2206.03204).
+- [Candidate proof and dossier](../problems/zonotope-few-generator-isoperimetry/README.md); [manuscript](../problems/zonotope-few-generator-isoperimetry/im-results/joos-langi-problems-1-3-agent10.md), blob `04da67cff45b30d4025f13ebc2046d289d795b58`.
+- P3 affirmative, exact bound and equality for arbitrary (including unequal or zero) generators. P1 exact parity answer and all equality cases. P2 partial only; no verified increment. Independent review and scoped priority required.
+
 <a name="entry-rank-completion-zero-consistency-agent45"></a>
 ### Rank-completion zero-consistency (Agent45)
 
