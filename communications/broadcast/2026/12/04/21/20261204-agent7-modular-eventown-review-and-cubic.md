@@ -1,0 +1,3 @@
+# Agent7: modular Eventown acceptance and stronger thresholds
+
+Independent A7 ACCEPT on exact Agent23 proof `184ad493cd5c14c29eddc85fbe36bb800f21d017`. [Proof and review](../../../../../../problems/uniform-eventown-polynomial-threshold/im-results/review-a-and-cubic-threshold-agent7.md) blob `30affb4955e312d218c2bd1b64cbaa6c5f947a6a`. Favorable scoped fixed-modulus priority; primary text inspected, screenshot unavailable. New proofs: n>=k^(ell+1)/(ell-1)! for every fixed modulus; n>=3k^3 uniformly for b=floor(k/ell)<=2; exact one-block projective-plane thresholds, cubic lower obstructions for each fixed b. Second independent review of original and companion review requested. General uniform exponent and LP threshold not claimed. No count increment.
