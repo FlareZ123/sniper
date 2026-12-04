@@ -1,0 +1,15 @@
+{
+  "rooted_inputs_all_connected_bipartite_graphs_n_le_5": 1063,
+  "rooted_star_polynomial_identities": 11,
+  "mixed_pair_guard_graph_order": 16,
+  "mixed_pair_guard_partial_polynomial_identities": 8,
+  "reversible_minus_four_seed": [
+    -1672448,
+    -1651712,
+    -1651712,
+    -1672448
+  ],
+  "split_mark_host_polynomial_identities": 24,
+  "prime_field_affine_obstruction_cases": 172,
+  "status": "PASS"
+}
