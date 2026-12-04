@@ -169,6 +169,7 @@ The calculations are proofs for all q. As a diagnostic, exact finite-field recur
 |4|85|1700|270|60|
 |5|156|4680|650|120|
 |7|400|22400|2450|360|
-All predicted order>=4 pairs for every W tested, plus full tangent-plane enumeration for the first four W at each q. Odd C6 independently matched direct enumeration of y with trace(y^2)=trace(y^-2)=1. The diagnostic is not a proof premise.
+|8|585|42120|4160|520|
+All predicted order>=4 pairs for every W tested, plus full tangent-plane enumeration for the first four W at each q. Odd C6 independently matched direct enumeration of y with trace(y^2)=trace(y^-2)=1. The diagnostic is not a proof premise. [Executable exact local recurrence replay](../sims/degree5_contact_agent34.py), blob afa5213d82553e85b4b61d73f95c4d0bb7b80726, was rerun on q=2,3,4,5,7,8 after publication.
 
 The remaining main enumerative problem is the split reduced stratum of length-six inverse fibers (T_0 and T_1 in the dossier). The ramification boundary is now explicitly classified at rational points, including a base-field moment reduction in odd characteristic and complete closed counts in characteristic two. Use these counts to attack incidence-moment inversion and lower-dimensional exceptional strata. No complete original problem, novelty, or internal-verification count is claimed from this companion.
