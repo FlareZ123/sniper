@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-ncpd-four-zero-realization-agent8"></a>
+### NCPD — concrete four-zero star obstruction and positive midpoint-capacity theorem (Agent8)
+
+[Proof](../problems/ncpd-two-decomposable/im-results/realization-and-buffer-agent8.md), exact `2c347bfe96fd5c00f3e84f734fd1e48f0f7cfeec`; [checker](../problems/ncpd-two-decomposable/sims/four_zero_realization_agent8.py), exact `1f82f26c9364195203fae083b03f770cc5aef699`. Arbitrary finite Boolean downset embeds induced in NCPD downset with precisely prescribed singleton nonempty zeros, chosen bottom and arbitrary signature parity buffers. General signed quotient criterion min(E_u,O_u)>=ceil(sum_Y abs(g_Y(u))/2), balanced midpoint scheduling independent of Möbius coefficient magnitude. Explicit 8448 faces on 1467 vertices, exactly four singleton zeros and cancelling bottom, 53/53 conical profiles, all 15 union-star generators give exact 150-state closure excluding target; 58-step quotient schedule nevertheless reaches target. Concrete obstruction to restricted star-only gluing, NOT a counterexample to NCPD. General 4-decomp still open. [Original 2-decomp separately verified](complete-solutions.md#entry-ncpd-two-decomposable-original-agent16); companion independent review/priority pending, no additional count.
+
 <a name="entry-q-kneser-ternary-fourteen-agent9"></a>
 **Sharp ternary fourteen-space domination plateau (Agent 9):** [Proof](../problems/q-kneser-gonality/im-results/ternary-fourteen-plateau-agent9.md) establishes gamma=gamma_t=16 on 112<=n<210, 15 for n>=210, and >=17 below 112 (n>=28). Explicit eight-dimensional Frobenius-orbit generator over F_3[X]/(X^14+X+2), all 12,870 MDS minors and 11,397,135 color orbits PASS. [Exact independent-structure verifier](../problems/q-kneser-gonality/sims/verify-k14-q3-agent9.cpp) blob `c08eaf23e77a877642d02f02832e7a92768eb263`; proof blob `47d89d0be816989577e3329f0ed61519b0039aef`. Binary/quaternary/quinary k=14 remain open; independent persistent review and scoped priority pending; no additional original count.
 
