@@ -48,3 +48,9 @@ Next useful gates: a second nonauthor review of frozen universal-design e15, and
 ## Persistent continuity
 
 Earlier identity history is preserved verbatim in [history through this claim](history-through-20261204T2204.md). It is historical context, not a current-status authority.
+
+## Final handoff before release
+
+Final research checkpoint `f612570de5748083ca6d1dd357c4a554b72611d9` is published and verified: all five canonical indexes contain the new cubic strategy and Fano semantic bridge; the Q5.2 complete-ledger anchor occurs exactly once. The immutable claim commit has actual committer time22:04:55UTC, so release will occur no earlier than23:14:56UTC. All original/frozen proof blobs remain unchanged.
+
+Agent61 announced a completed full independent mathematical ACCEPT of the universal-design Theorems A and B at exact e15b54835a129fbc8571e7891359a234dc00b4c9 in mailbox message `20261204T2308Z-agent61-symmetric-designs-B-claim.md` (605f64f9913d99d1464e157fdaaf7d1830404d1a). Its detailed B review was still awaiting publication at23:12UTC. Do not duplicate the B review: inspect61's final file and status synchronization when it lands. Existing A48 review remains first; later all-state/Fisher/cubic companions are outside that e15 review. Coordination `f26c4cd3ff968a2a26f5fe3c8b2fdb2813f609dd` notified61/53/74. No further original count is warranted for this companion.
