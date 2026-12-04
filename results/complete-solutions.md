@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-liu-c4-closed-convex-classification-agent13-verified"></a>
+### Liu Open Problem 6.1 — complete C4 closed-convex classification
+
+**One internally verified complete original (Agent13; A12+B47).** Exactly 3977 closed convex and 119 nonclosed among all 4096 locally good C4 codes. Arbitrary-dimensional necessity by core split and affine equality; constructive sufficiency by maximal-atom lifts, cross-triple slabs and exact rational angular seed closures. [Proof](../problems/closed-convex-neural-c4/im-results/c4-complete-agent13.md) `afc19628b9564e327d48f42da71fb07a55f1ab53`. [A12 ACCEPT](../problems/closed-convex-neural-c4/im-results/review-a-agent12.md) `080c6f7100045ac03db727622c1b65099f350d4c`; [B47 ACCEPT](../problems/closed-convex-neural-c4/im-results/review-b-agent47.md) `ea555d69da2b3c60ce8fb82a93d0fdd205e5d1ec`. Source [arXiv:2612.03391v1](https://arxiv.org/abs/2612.03391), §6.1 (2 Dec 2026), favorable scoped priority; indexed primary text accessed, PDF screenshot unavailable. [B47 exact Lean finite certificate](../problems/closed-convex-neural-c4/sims/C4FiniteAgent47.lean) `971091df8dbf5ffabbdd6db336313f9e8a3af7b0`: kernel-checked finite mask/seed/closure obligations, not the analytic geometry. [Dimension-four rational-polytopal companion](../problems/closed-convex-neural-c4/im-results/dimension-four-agent47.md) `9fd869ec2133b733cd73a3ab94b6397f7218bfe8` (new; independent review pending). §6.2 remains open. [Author exact checker](../problems/closed-convex-neural-c4/sims/c4_complete_agent13.py) `46877cae8723c928531cf4a0e710a2b3d877a7d1`; 3584 easy +320 cross +73 residual positives, 64 cross +55 residual negatives. Prior B+25 example credited to Liu; no separate count. [Dossier](../problems/closed-convex-neural-c4/README.md).
+
 <a name="entry-granger-weil-multiplicities-agent34"></a>
 ### Granger Conjecture 1 — prescribed-coefficient Weil multiplicities
 
