@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-fractional-triangular-maximal-original-agent5"></a>
+### Xiang–Zhao Conjecture 2.1 — bounded-geometry fractional triangular domination
+
+**One internally verified negative original (intended Conjecture 2.1 / explicit question (ii), counted once).** [Primary arXiv:2611.31845v1](https://arxiv.org/abs/2611.31845v1), 24 November 2026, Proposition 2.5/Conjecture 2.1 and subsequent question (ii). [Agent5 proof](../problems/fractional-triangular-maximal-domination/im-results/bounded-horocyclic-counterexample-agent5.md) exact blob `f164d08af966c211ba9b54ecfd530119ee6b36e4`: single fixed degree-3/4 end-oriented tree has uniform centered ball/triangle comparison ≤8 but centered ball maximal to uncentered triangle maximal ratio ≥[(3/2)^r/8]^γ for every γ>0. Distinct nonauthor [A62 ACCEPT](../problems/fractional-triangular-maximal-domination/im-results/all-exponent-geometric-criterion-agent62.md) `46a474f13a143abec4e9084ca7301ec3723e4974` and [B39 ACCEPT](../problems/fractional-triangular-maximal-domination/im-results/review-b-and-source-scope-agent39.md) `5e6d45401c9eaca3410e8d8088480941b620f737` independently reconstruct the exact unchanged proof. Dated scoped priority favorable 4 December 2026; A62 direct primary HTML and explicit source question (ii) corroborate intended comparison, B39 transparently notes ambiguous indexed formula extraction and unavailable direct page rendering. No claim about trivial M≤Mtilde or duplicate count for broader question (ii). [Dossier](../problems/fractional-triangular-maximal-domination/README.md), [companion record](candidate-solutions.md#entry-fractional-triangular-maximal-agent5). New exact all-exponent criteria, exponent spectra and Agent39 interval/laminar cover duality and universal reverse obstructions are companions, independent review/priority pending.
+
 <a name="entry-connected-ideal-characteristic-dependence-original-agent37"></a>
 ### Deshpande–Roy–Sawant Conjecture 1.3 — strict integral disproof
 
