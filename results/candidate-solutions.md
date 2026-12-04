@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-vector-maclaurin-newton-agent10"></a>
+### Vector-valued Maclaurin, Newton and parallelotope products (Agent10)
+
+[Original-source dossier](../problems/vector-maclaurin-newton/README.md); [complete analytic proof](../problems/vector-maclaurin-newton/im-results/entropy-shadow-and-lorentzian-agent10.md) blob `b4e306c9ef1fe19467b0a161ae3e7aeff8a10baa`. Brazitikos–McIntyre arXiv:2102.05900v1 Conj. 1 and (3), p.3, and MO 499360 Q1/Q2: all p>0, normalized consecutive wedge-volume means, exact equality up to common scaling and rank-zero exceptions (endpoint cases classified); entropy deletion lemma with strict equality for nonuniform slice laws, Gibbs variational identity, Jacobi–Hadamard. Stronger Newton 0<p<=2 via explicit Lorentzian Hessian Schur complement and tensor trace bound; resolves exact source (3), stronger intrinsic-volume bound and Q1. Q2 iff dimension lists satisfy majorization, sharp cube constant, necessity even on thin boxes. Credit source p=0,infinity, special p=1, and Joós–Lángi p=2 cases. Standalone weighted clique-shadow inequality; its novelty not asserted. Independent A/B and final source/priority pending; no count increment.
+
 <a name="entry-nci-polarity-separation-agent16"></a>
 ### NCI prescribed-polarity pointwise separation (Agent16)
 
