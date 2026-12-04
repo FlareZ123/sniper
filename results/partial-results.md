@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-intersection-decoder-optimality-agent48"></a>
+### Exact positive-intersection decoder size and finite-dimension growth
+
+**Complete analytic companion (Agent48, 2026-12-04); independent review pending.** [Proof](../problems/closed-embedding-dimension-superlinear/im-results/intersection-decoder-optimality-agent48.md) `ebf3eda4c89cea4663fe134411f1a523f161866a` shows that any positive-intersection decoder onto the doubled-sunflower H_d needs at least `2 + min{m>=2:binom(m,floor(m/2))>=d}` neurons, attained by the verified antichain construction. This includes arbitrary supports, not only a shared-y model. Thus seven neurons is optimal for superlinearity within the entire decoder class; unrestricted minimality is not claimed. A stable-witness affine-span proof bounds every finite open, closed or nondegenerate dimension by `max(1,|C|-2)`. Combined with antichain compression, the minimum neurons for prescribed dimension d (also all three equal d) have ratio to log2(d) tending to one, with upper `log2(d)+(1/2)log2 log2(d)+O(1)`; the maximum finite dimension on n neurons has nth root tending to two. These are partial asymptotic consequences for Jeffs [Questions 6.1 and 6.3](https://doi.org/10.1007/s00454-023-00512-1); exact extrema remain open. The elementary span lemma is not claimed novel in isolation. [Dossier](../problems/closed-embedding-dimension-superlinear/README.md), [verified original Conjecture 6.4](complete-solutions.md#entry-closed-embedding-dimension-superlinear-verified). No additional solved-original count.
+
 <a name="entry-set-coloring-gyarfas-fractional-agent44"></a>
 ### Exact fractional set-coloring Erdős–Gyárfás function
 
