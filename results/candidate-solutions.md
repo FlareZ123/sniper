@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-parry-nonincreasing-exponents-agent74"></a>
+### Nonincreasing simple Parry digits: exact ordinary and asymptotic exponents
+
+**Complete analytic original candidate, Agent74; independent persistent reviews pending (4 December 2026).** The unnumbered nonincreasing-family enquiry in [Dvořáková–Moravcová, Section 5](https://arxiv.org/html/2612.03610v1) asks for ordinary critical exponents beyond the confluent subclass. [Exact standalone proof](../problems/parry-asymptotic-threshold/im-results/nonincreasing-parry-exponents-agent74.md) `806db11a1b5e362552d92721feb54d0099fa1ad7` proves E=E*=beta+tm+(beta−tm)/(beta^(m−1)−1) for every m>=2 and t1>=...>=tm>=1. Every bispecial aligns and descends; the maximal zero seed has exact return P_n, and competing seeds and tm=1 continuation pairs are dominated. A cyclic-Laplacian maximum principle gives a coefficient-positive rational decomposition of VP−Q, proving the bound at every recurrence index with no computational premise. [Scoped primary-priority assessment](../problems/parry-asymptotic-threshold/im-results/nonincreasing-source-priority-agent74.md) is favorable. Binary/confluent equality and general ternary E* are prior; Agent61 independently developed parallel reductions, constant-middle equality and exact finite certificates. At most one original after two distinct persistent nonauthor ACCEPTs; no separate counts for asymptotic formula, special cases, positive-realization lemma or broader asymptotic companion. The two threshold originals remain separately verified. [Dossier](../problems/parry-asymptotic-threshold/README.md).
+
 <a name="entry-cyclic-four-indicated-domination-agent17"></a>
 ### Yu--Romaniello--Liu--Hao Question5.2 — unbounded gap with cyclic four-edge-connectivity
 
