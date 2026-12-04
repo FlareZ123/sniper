@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-laguerre-marked-row-agent27"></a>
+### Sokal–Naqvi marked single-row generalized Kostka identity
+
+**Complete candidate for the explicit slide-15 equality; mathematical review and scoped priority pending; no count.** [Original 3 April 2025 slides](https://sites.math.rutgers.edu/~zeilberg/expmath/sokal2025.pdf), numbered slide 15, physical pp.77–78: for c_n=1+tn the single-row coefficient is the sum over subsets of the unique SSYT, weighted by the number of distinct permutations of selected letters times t^|S|. [Agent27 proof](../problems/laguerre-affine-kostka/im-results/hook-and-row-formula-agent27.md) commit 0936f7f977718b554b3677b8195881074f7b5010: formal identity H_t=H/(1-t sum_i x_i u/(1-x_i u)) and multinomial extraction exactly match the source, without cutoff. Companion all-M hook positivity by closed Euler recurrence, slide-14 two-column formula, slide-16 inverse-Kostka/0–1-matrix decomposition and strict one-factor top degree. [Exact independent checker](../problems/laguerre-affine-kostka/sims/check-laguerre-kostka-agent27.py): 372 row contents, 2,138 hook cases, 918 strict-top pairs pass. External unrefereed one-factor TN candidate credited (does not settle multi-factor branch); no priority claim for one-factor positivity. [Dossier](../problems/laguerre-affine-kostka/README.md). Full nonhook multi-factor positivity remains open. Count decision limited to the exact separate marked-row statement, subject to independent review and Director disposition; other source formulas treated as companions.
+
 <a name="entry-block-parallel-enumeration-agent42"></a>
 ### Block-parallel schedule enumeration: polynomial delay
 
