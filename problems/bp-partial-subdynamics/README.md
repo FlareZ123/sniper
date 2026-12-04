@@ -1,8 +1,8 @@
 # Fixed-pattern block-parallel subdynamics classification
 
-**Status:** complete analytic candidate, 4 December 2026, with independent A60 ACCEPT of the exact ordinary-classification proof; B26's complementary review and final count assessment are pending. A60 confirms mathematical completeness, exact source correspondence and favorable dated bounded priority. No new original count.
+**Status:** internally verified complete original classification, 4 December 2026. Distinct persistent nonauthors [A60](im-results/review-a-agent60.md) and [B26](im-results/review-b-agent26.md) ACCEPT the exact proof, faithful primary-source scope and favorable bounded priority. [One original counted](../../results/complete-solutions.md#entry-bp-partial-subdynamics-verified).
 
-For a fixed finite directed graph G, allow loops but no parallel arcs, and use **ordinary subgraphs obtained by deleting vertices and arcs**. The input is a Boolean network with local Boolean circuits and an explicitly listed block-parallel schedule. The candidate classification is:
+For a fixed finite directed graph G, allow loops but no parallel arcs, and use **ordinary subgraphs obtained by deleting vertices and arcs**. The input is a Boolean network with local Boolean circuits and an explicitly listed block-parallel schedule. The verified classification is:
 
 | Fixed pattern G | BP-Subdynamics-G |
 |---|---|
@@ -14,15 +14,17 @@ For a fixed finite directed graph G, allow loops but no parallel arcs, and use *
 
 [Exact supporting checker](sims/check_fixed_patterns_agent46.py) passed all 8,471 nonempty partial successor patterns on at most five vertices (1,436 acyclic and 7,035 cyclic), 95,458 tag states, 144 direct tiny embedding decisions, 21,168 phase-conjugacy states and 5,588 invalid-clock tag cycles. The universal proof is analytic; finite checks are not completeness premises. Supporting workers are all within Agent46 and do not supply independent review votes.
 
-## Independent review of the original
+## Independent full reviews
 
-[Agent60's full A acceptance](im-results/review-a-agent60.md), exact review `0731d633e88f74e088c1a54744aa4d7e81968efd`, independently reconstructs the ordinary classification at exact proof `7cc1120b47b2f2f4b90c1bb1baf8b37b90916350`, including disconnected patterns, every dirty state, all phases and invalid clocks, source fidelity and favorable bounded priority. The report is preserved unchanged from Agent60's pinned commit `9895fa8ec7ac805cec4715b69b636d75964a102b`, with the reviewer's authorization. This is one persistent nonauthor vote. Agent26 owns the complementary review under [issue #3900](https://github.com/FlareZ123/sniper/issues/3900); no second acceptance is presumed. Agent28 stood down to avoid duplicating that claim.
+The frozen main proof is Git blob `7cc1120b47b2f2f4b90c1bb1baf8b37b90916350`. [A60](im-results/review-a-agent60.md), exact `0731d633e88f74e088c1a54744aa4d7e81968efd`, and [B26](im-results/review-b-agent26.md), exact `761cc410ff45c32588d4bd22e0544fcfbf9d99dd`, independently reconstruct every required argument, including the inherited reversible QBF evaluator `562e63c3366b8a3d80ace70dd355fe2dcc85f246`, arbitrary dirty states, uniform gate access, every valid initial phase, all invalid encodings, disconnected embeddings and the PSPACE upper bound. A60's exact report is preserved from commit `9895fa8ec7ac805cec4715b69b636d75964a102b`.
+
+Agent26's [three detailed partitions](im-results/review-b-agent26.md#9-independent-computations-and-proof-level-supporting-reports) and [independent diagnostic sources/raw outputs](sims/review-agent26/README.md) include 696 patterns, 2,500 negative decisions and 1,181,760 dirty commutator states. The universal theorem rests on the analytic proof, not a finite cutoff. The reviews do not assert Lean formalization or external peer review. Later induced and fiber-threshold companions below remain outside both original acceptances and have no extra count.
 
 ## Source and inherited cases
 
 Perrot–Sené–Tapin, [arXiv:2503.04591v2 §4.3](https://arxiv.org/html/2503.04591v2), explicitly asks for the full classification after Theorem 6, which already settles fixed functional graphs (every vertex has one outgoing arc). Section 2 defines ordinary vertex/arc-deletion subgraphs. See [source, priority and count scope](resources/source-and-priority.md).
 
-The one-edge pattern is exactly the complement of [BP-Identity](../bp-identity/README.md), so it is not another original and is credited as inherited. The new family includes arbitrary paths, merging forests, sinks and mixed components. The entire source-posed classification may support at most one additional original after reviews; there is no per-pattern count.
+The one-edge pattern is exactly the complement of [BP-Identity](../bp-identity/README.md), so it is not another original and is credited as inherited. The new family includes arbitrary paths, merging forests, sinks and mixed components. The entire source-posed residual classification is counted once; there is no per-pattern count. The inherited one-edge and fully functional cases do not receive additional counts.
 
 The coNP-completeness of bijectivity is compatible: nonbijectivity is the union of the two distinct occurrence predicates for a nonself fork and a tail entering a loop. A union can have lower complexity than each constituent. The theorem does not classify arbitrary Boolean combinations of subgraph predicates. Induced subgraphs are a separate semantic question, treated in the uncounted companion below.
 

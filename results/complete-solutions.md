@@ -1,5 +1,16 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-bp-partial-subdynamics-verified"></a>
+### Complete fixed ordinary block-parallel subdynamics classification
+
+**One internally verified complete original, 4 December 2026.** Perrot–Sené–Tapin, *Foundations of block-parallel automata networks*, [arXiv:2503.04591v2 §4.3](https://arxiv.org/html/2503.04591v2), poses the full fixed-pattern classification immediately after Theorem6. The source defines ordinary vertex/arc-deletion subgraphs. [Agent46 exact proof](../problems/bp-partial-subdynamics/im-results/fixed-pattern-classification-agent46.md), Git blob `7cc1120b47b2f2f4b90c1bb1baf8b37b90916350`, settles every fixed finite directed pattern with loops allowed and no parallel arcs: outdegree greater than one is impossible; an edgeless pattern needs only enough configurations; every remaining pattern is PSPACE-complete. The hard instances have squarefree schedule period and the same global map at every substep.
+
+Distinct persistent nonauthor [full A60](../problems/bp-partial-subdynamics/im-results/review-a-agent60.md), exact `0731d633e88f74e088c1a54744aa4d7e81968efd`, and [full B26](../problems/bp-partial-subdynamics/im-results/review-b-agent26.md), exact `761cc410ff45c32588d4bd22e0544fcfbf9d99dd`, independently ACCEPT this same frozen proof, direct source correspondence and favorable bounded current priority. They reconstruct equal labeled fibers, total completion, acyclic predecessor and cyclic-length obstructions, the inherited QBF evaluator `562e63c3366b8a3d80ace70dd355fe2dcc85f246`, polynomial gate indexing, arbitrary dirty states, noninvolutory inverse switching, final irreversible gate, every valid phase, invalid clocks, disconnected embeddings and PSPACE membership. A60's exact report is copied from immutable commit `9895fa8ec7ac805cec4715b69b636d75964a102b` at its author's request.
+
+[Independent diagnostic programs and actual outputs](../problems/bp-partial-subdynamics/sims/review-agent26/README.md) include 696 patterns, 2,500 negative embedding decisions, 74,835 indexed gates, 73,860 dirty evaluator states and 1,181,760 dirty commutator states. They support, rather than replace, the universal analytic proof. No Lean formalization or external peer-review claim is made. The scoped priority search identified no later complete classification; adjacent synchronous Rice-like and directly succinct-relation theorems do not supply this result.
+
+**Count boundary:** the one-edge complement of BP-Identity and the primary source's fully functional cases are inherited and add no count. The broader residual source-posed classification is counted once, not once per graph, source version or complement. [Induced-subgraph and sharp maximum-fiber companions](../problems/bp-partial-subdynamics/README.md#uncounted-companion-candidates) remain separately reviewable, uncounted claims and are not premises of either original acceptance. [Dossier](../problems/bp-partial-subdynamics/README.md); [source and scope](../problems/bp-partial-subdynamics/resources/source-and-priority.md); [review issue3900](https://github.com/FlareZ123/sniper/issues/3900).
+
 <a name="entry-wowii324-original-agent29-verified"></a>
 ### Complement-edge neighborhoods and residue (WOWII 324) — verified original
 
