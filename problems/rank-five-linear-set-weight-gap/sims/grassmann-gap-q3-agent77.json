@@ -1,0 +1,1 @@
+{"q":3,"sampled_four_planes":10000,"projective_points_per_plane":121,"line_free_samples":8087,"gap_violations":0,"rank_retries":21,"seed":"0x5eeda775","generator":"xorshift32(13,17,5)","line_free_histogram":{"0":6,"1":263,"2":762,"3":1591,"4":1903,"5":1669,"6":1143,"7":555,"8":195}}

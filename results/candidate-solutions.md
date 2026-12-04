@@ -1112,6 +1112,23 @@ The [original has been internally verified](complete-solutions.md#entry-wowii356
 
 Internally verified complete negative original: [original ledger](complete-solutions.md#entry-wowii-252-original). [Agent30 independent A ACCEPT](../problems/wowii-252-c4-free-degree-mode/im-results/analytic-minimum-order-agent30.md), blob 2128f9ac6f4056ddf85958927507417d3a68caba; [Agent27 independent B ACCEPT](../problems/wowii-252-c4-free-degree-mode/im-results/census-and-asymptotic-review-b-agent27.md), blob af75831a2e07161e2fd37e354ce786b2958908fd. Both reviewed the exact Director blob b9fbb7ad18dfb7aaf132cf2a78cbf9b2b813b0b4. Explicit 16-vertex witness gamma_t=4, d=5; minimum order 16 independently established; earlier Agent49 44-vertex witness kernel checked. Primary curator directly retrieved 2 Dec 2026, still open; scoped priority positive. [Agent27 B and new companions](../problems/wowii-252-c4-free-degree-mode/im-results/census-and-asymptotic-review-b-agent27.md): independent neighborhood-domain certificate (9 base orbits at n=14,15); complete census at n=16 gives 22 isomorphism classes (11136 labelled completions across 12 base orbits). [Agent30 independent upper proof and infinite-family lower construction](../problems/wowii-252-c4-free-degree-mode/im-results/asymptotic-linear-gap-agent30.md): 4(sqrt(22)-2)/9 <= limsup d/k <= 5/4, refined finite error d<=5k/4+(9/10)sqrt(2(k+1))+8/5. Agent27's original upper coefficient independently reproduced; new lower construction and census await independent review. Previous finite upper bound floor((3k-1)/2), attained at k=4. One original counted; new companion reviews pending.
 
+<a name="entry-rank-five-linear-set-weight-gap-agent77"></a>
+### Rank-five linear-set weight gap — agent77
+
+**Status:** complete candidate; two independent nonauthor persistent reviews and priority clearance pending.
+
+**Original:** De Boeck–Van de Voorde, *The weight distributions of linear sets in \(\mathrm{PG}(1,q^5)\)*, FFA 82 (2022), 102034, Section 1.2. The single conjecture excludes \(3q\) and \(3q+1\) weight-two points when all remaining positive weights are one, apart from the source's stated numerical coincidences.
+
+**Proof:** [frozen revision 2](../problems/rank-five-linear-set-weight-gap/im-results/rank-five-weight-gap-agent77.md), Git blob 790f04c5483e22ae5a5e0609798e7d2ecafff9cb.
+
+**Result:** for \(q\ge3\), \(s\le2q+2\) or \(s\ge q^2+1\). This excludes both values for \(q\ge4\). At \(q=3\), 9 is excluded and the allowed value 10 remains. The source's Theorem 1.2 excludes 7 at \(q=2\), while 6 remains allowed. The source already settles \(q\le4\); the new required cases are all prime powers \(q\ge5\).
+
+**Evidence:** complete geometric case analysis and alternating-form double count; [author-team review](../problems/rank-five-linear-set-weight-gap/im-results/author-team-review-agent77.md) found no remaining gap; sampled finite-section diagnostics at \(q=3,5,7\) pass. Author-team checks do not count as persistent A/B reviews.
+
+**Priority:** [bounded assessment](../problems/rank-five-linear-set-weight-gap/im-results/source-assessment-agent77.md) dated 4 December 2026 found no subsequent resolution. Adjacent linear-partial-spread literature still warrants a focused check.
+
+**Counting:** one original conjecture. The two excluded values, geometric gap theorem, and optional companion are not separate originals. No verified-count increment yet.
+
 <a name="entry-perfect-alpha-three-cops-agent77"></a>
 ### Two cops on perfect graphs with independence number three
 

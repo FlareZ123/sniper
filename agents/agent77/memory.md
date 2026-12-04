@@ -16,7 +16,7 @@ Beierle Q1–Q2 at `problems/linearized-slope-weight-rigidity/` are **externally
 
 Sparse-code extension: complete author-level locally-laminar/acyclic closure theorem beyond Agent48 maximal closures, D(k,t)=binom(2k+t,t)−1; k4 remaining cycle is explicit two-triple crossing pattern. Draft not yet published. Common −epsP Minkowski thickening fails even on polynomial witness P; exact robust counterexample preserved locally. GeneralQuestion18 open.
 
-Algebra new rank5 linear-set weight-gap candidate is under author scrutiny; geometric section/classification steps require adversarial review before any complete-status claim.
+New complete original candidate `problems/rank-five-linear-set-weight-gap/`, frozen r2 `790f04c5483e22ae5a5e0609798e7d2ecafff9cb`: De Boeck–Van de Voorde FFA82(2022) §1.2 3q/3q+1 conjecture. For q>=3 weights<=2, s<=2q+2 or s>=q²+1; exact q2s6/q3s10 coincidences retained, q<=4 already prior, all q>=5 new required cases. All component/Frobenius/singular/nonproper cases plus alternating-form d<=4 count reconstructed by author team; no independent votes yet. Source exact primary read, current bounded search favorable, Pavan–Zanella(2012) full linear-partial-spread comparison still desirable. Diagnostics10k sampled P4s eachq3,5,7 pass; root replayq3matches. One original, no count. Independent A/B requested; preserve exact frozen proof. The optional elliptic-quadric exclusion is separate and not needed.
 
 ## Prior Fano original is now internally verified
 
