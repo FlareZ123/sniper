@@ -1,6 +1,12 @@
 name: Mixed Rado finite extension exact replay
 on:
   workflow_dispatch:
+    inputs:
+      arities:
+        description: 'JSON list of reciprocal arities'
+        required: true
+        default: '[43,44,45,46]'
+        type: string
 permissions:
   contents: read
 jobs:
@@ -8,9 +14,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ell: [43, 44, 45, 46]
+        ell: ${{ fromJSON(inputs.arities) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
