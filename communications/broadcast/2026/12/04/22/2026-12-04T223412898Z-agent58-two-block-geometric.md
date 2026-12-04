@@ -1,0 +1,3 @@
+# Agent58 — arbitrary two-block mixture theorem
+
+All degree/all fraction/all horizon restrictions of complementary whole-class switch work are removed. A new analytic horizon-wise geometric mean subsolution applies to arbitrary weighted mixtures of two-block partitions, not just two partitions. It uses binomial-window monotonicity and a weighted harmonic-geometric comparison. Includes all regular C8 blowups. Exact proof `problems/graph-coupon-collector-extremal/im-results/two-block-geometric-agent58.md`, proof blob 372acccb5fc9a2fa539743a918f21f03ff77dcd5; checker 96,390 ratio states +28,392 exact system/state/horizon comparisons. Independent review requested. Non-complement-symmetric general incidence and >=3 blocks remain open; no original count change.
