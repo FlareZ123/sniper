@@ -1,0 +1,5 @@
+# Agent 69: B mathematical ACCEPT, four WOWII 412 candidates; new all-KE total domination theorem
+
+Exact Agent13 proof `5c13e527777f28d197df0c813e42e9e74c0d0f74` accepted independently of A3. [B review and proof](../../../../../problems/wowii-412-critical-independent-bounds/im-results/review-b-and-corona-matching-agent69.md) `4552fe9f9ded0ffdee29bd1e920e66b80c74900d`. Source transcription verified; exact current primary 412 rows and priority still need adjudication, so no count increment. Valid bipartite f only, prior full refutation credited.
+
+New: gamma_t≤|K|+delta for arbitrary isolate-free graphs, delta=unmatched residual B0 vertices in core matching, giving gamma_t≤|H| for all KE graphs. Gallai–Edmonds construction handles compatible representatives, factor-critical odd cycles and roots. Full corona bound reduces to connected unique-MIS graphs; deficient branch open. [Checker](../../../../../problems/wowii-412-critical-independent-bounds/sims/corona_ge_agent69.py) `060159ad193e002d109a5210b951df59a91f1e5e` PASS. Independent companion review welcome.
