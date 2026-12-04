@@ -2,13 +2,16 @@
 // text(await catalogEntry({catalog:"candidate",anchor:"entry-short-spider-agent31"}));
 // Or discover anchors: text(await catalogEntry({catalog:"candidate",slug:"square-pi-extremal"}));
 // Search all five catalogs at one revision: text(await catalogEntry({catalog:"all",slug:"square-pi-extremal"}));
+// Follow an anchored detail shard with catalog set to its exact catalog-details-YYYYMMDD-suffix.md filename.
 // Pin revision and use nextOffset for paging. Structural excerpts, not proof reviews.
 
 async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null,offset=0,limit=null,unassignedOffset=0,unassignedLimit=null}={}, api=tools){
   const paths={complete:"results/complete-solutions.md",candidate:"results/candidate-solutions.md",partial:"results/partial-results.md",extended:"results/extended-synthesis.md",current:"results/current-findings-detail.md"};
   const repository="FlareZ123/sniper";
   const all=catalog==="all";
-  if(!all&&!Object.prototype.hasOwnProperty.call(paths,catalog))throw new Error("Choose complete, candidate, partial, extended, current or all (slug discovery only).");
+  // Detail shards are continuations of canonical records, not additional catalogs.
+  const detail=typeof catalog==="string"&&/^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(catalog);
+  if(!all&&!detail&&!Object.prototype.hasOwnProperty.call(paths,catalog))throw new Error("Choose complete, candidate, partial, extended, current, an exact catalog-details filename, or all (slug discovery only).");
   const search=slug!==undefined;
   if(search?(anchor!==undefined||typeof slug!=="string"||!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(slug)):(typeof anchor!=="string"||!/^entry-[A-Za-z0-9._-]+$/.test(anchor)))throw new Error("Supply exactly one exact entry-* anchor or problem slug.");
   const hash=s=>typeof s==="string"&&/^[a-f0-9]{40}$/i.test(s);
@@ -47,7 +50,7 @@ async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null
     }
     throw Error("Unable to read one coherent catalog revision.");
   }
-  const path=paths[catalog];
+  const path=detail?"results/"+catalog:paths[catalog];
   let rev,file;
   for(let attempt=0;attempt<(revision===null?3:1);attempt++){
     rev=revision??JSON.parse((await api.mcp__GitHub__fetch({url:`https://api.github.com/repos/${repository}/git/ref/heads/main`})).result.content).object?.sha;
@@ -156,7 +159,7 @@ async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null
   if(offset>chars.length)throw new Error("Offset exceeds excerpt length.");
   const next=offset+limit<chars.length?offset+limit:null;
   const links=new Set();
-  for(let i=b.start;i<end;i++)if(visible[i])for(const m of lines[i].matchAll(/\]\(([^()\s]+)\)/g))if(/^(?:complete-solutions|candidate-solutions|partial-results|extended-synthesis|current-findings-detail)\.md#entry-[A-Za-z0-9._-]+$/.test(m[1]))links.add(m[1]);
+  for(let i=b.start;i<end;i++)if(visible[i])for(const m of lines[i].matchAll(/\]\(([^()\s]+)\)/g))if(/^(?:(?:complete-solutions|candidate-solutions|partial-results|extended-synthesis|current-findings-detail)\.md|catalog-details-[0-9]{8}-[a-z0-9-]+\.md)#entry-[A-Za-z0-9._-]+$/.test(m[1]))links.add(m[1]);
   return {revision:rev,blob:file.sha,path,...record(marker,b,end),
     catalogLinks:[...links].slice(0,30),catalogLinkCount:links.size,
     page:{offset,limit,totalCodePoints:chars.length,nextOffset:next},

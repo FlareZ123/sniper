@@ -98,7 +98,8 @@ async function navigationLinkedTree({treeSha,prefix,targets,maxTreeRequests=80},
 async function canonicalNavigationAudit({source="portfolio",revision=null,prefix=".",offset=0,limit=30,checkAnchors=true,treeMode="auto",maxTreeRequests=80}={},client=tools) {
   const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository, sources=navigationSources();
   const shaOK=s=>typeof s==="string"&&/^[0-9a-f]{40}$/.test(s);
-  if(!Object.prototype.hasOwnProperty.call(sources,source))throw Error("Choose portfolio, root, complete, candidate, partial, extended or current");
+  const detail=typeof source==="string"&&/^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(source);
+  if(!detail&&!Object.prototype.hasOwnProperty.call(sources,source))throw Error("Choose portfolio, root, complete, candidate, partial, extended, current, or an exact catalog-details filename");
   if(revision!==null&&!shaOK(revision))throw Error("Use a full immutable commit SHA");
   if(typeof prefix!=="string"||(prefix!=="."&&!/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(prefix))||prefix.split("/").some(p=>p===".."||(p==="."&&prefix!==".")))throw Error("Use a canonical directory prefix or '.' for the whole tree");
   if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>50||typeof checkAnchors!=="boolean")throw Error("Use offset >= 0, limit 1..50, boolean checkAnchors");
@@ -124,7 +125,10 @@ async function canonicalNavigationAudit({source="portfolio",revision=null,prefix
     if(typeof f.content!=="string"||f.encoding!=="utf-8"||f.git_lfs_pointer||!shaOK(f.sha))throw Error("Cannot read ordinary UTF-8 document: "+path);
     return {parsed:parseCanonicalNavigation(path,f.content),sha:f.sha};
   };
-  const path=sources[source], main=await read(path), catalogPaths=new Set(Object.values(sources).slice(2));
+  const path=detail?"results/"+source:sources[source], main=await read(path), catalogPaths=new Set(Object.values(sources).slice(2));
+  // Explicit entry-* fragments in bounded detail shards have the same navigation
+  // semantics as the canonical catalog anchors; do not treat shards as new counts.
+  const isCatalogPath=p=>catalogPaths.has(p)||/^results\/catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(p);
   // Descend without listing unrelated problem trees when prefix is specified.
   let subtree=commit.tree.sha, prefixExists=true;
   if(prefix!=="."){
@@ -179,16 +183,16 @@ async function canonicalNavigationAudit({source="portfolio",revision=null,prefix
     }
     maps.set(p,names);catalogBlobs[p]=doc.sha;
   }
-  if(checkAnchors&&catalogPaths.has(path))recordDefinitions(path,main,true);
+  if(checkAnchors&&isCatalogPath(path))recordDefinitions(path,main,true);
   if(checkAnchors){
-    const needed=[...new Set(selected.filter(l=>catalogPaths.has(l.target)&&tracked.has(l.target)&&/^entry-[A-Za-z0-9._-]+$/.test(l.fragment??"")).map(l=>l.target))].filter(p=>!maps.has(p));
+    const needed=[...new Set(selected.filter(l=>isCatalogPath(l.target)&&tracked.has(l.target)&&/^entry-[A-Za-z0-9._-]+$/.test(l.fragment??"")).map(l=>l.target))].filter(p=>!maps.has(p));
     for(const p of needed)recordDefinitions(p,await read(p),false);
   }
   for(const l of selected){
     if(l.hasPath&&!tracked.has(l.target)){
       counts.missingPath++;issues.push({line:l.line,kind:"missing-path",raw:l.raw,target:l.target});continue;
     }
-    if(checkAnchors&&catalogPaths.has(l.target)&&/^entry-[A-Za-z0-9._-]+$/.test(l.fragment??"")&&maps.has(l.target)&&!maps.get(l.target).has(l.fragment)){
+    if(checkAnchors&&isCatalogPath(l.target)&&/^entry-[A-Za-z0-9._-]+$/.test(l.fragment??"")&&maps.has(l.target)&&!maps.get(l.target).has(l.fragment)){
       counts.missingAnchor++;issues.push({line:l.line,kind:"missing-anchor",raw:l.raw,target:l.target+"#"+l.fragment});
     }
   }

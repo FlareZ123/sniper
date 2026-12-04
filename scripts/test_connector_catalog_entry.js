@@ -98,7 +98,25 @@ async function runTests(assert, catalogEntry){
   const combinedRecovery={mcp__GitHub__fetch:async()=>({result:{content:JSON.stringify({object:{sha:++allHeadReads===1?rev:nextRev}})}}),mcp__GitHub__fetch_file:async a=>{attempted.push([a.ref,a.path]);if(a.ref===rev&&a.path.endsWith("candidate-solutions.md"))throw Error("NOT_FOUND: pruned");return {result:{content:searchDoc,encoding:"utf-8",sha}};}};
   const retryCombined=await catalogEntry({catalog:"all",slug:"exact",limit:1},combinedRecovery);
   assert(retryCombined.revision===nextRev&&allHeadReads===2&&attempted.filter(a=>a[0]===nextRev).length===5&&attempted.length===7,"pruned head retries entire coherent scan");
-  return "Catalog excerpt, legacy anchor, cross-catalog discovery and snapshot recovery checks passed";
+  // Explicit detail continuations are navigable without inflating the five-catalog scan.
+  const shard="catalog-details-20261204-organizer-test.md";
+  const detailDoc=["# Details",marker("detail"),"### Detail","", "[Back](partial-results.md#entry-main) [Proof](../problems/exact/proof.md)","",marker("other"),"### Other","","Separate."].join("\n");
+  const mainDoc=`- ${marker("main")} [Full account](${shard}#entry-detail) [unrelated](../${shard}#entry-detail)`;
+  const forward=await catalogEntry({catalog:"partial",anchor:"entry-main",revision:rev},mock(mainDoc));
+  assert(forward.catalogLinks.length===1&&forward.catalogLinks[0]===shard+"#entry-detail","exact same-directory detail link surfaced");
+  const shardCalls=[];
+  const selected=await catalogEntry({catalog:shard,anchor:"entry-detail",revision:rev},mock(detailDoc,shardCalls));
+  assert(selected.path==="results/"+shard&&selected.catalogLinks[0]==="partial-results.md#entry-main"&&selected.text.includes("Proof")&&!selected.text.includes("Separate"),"pinned detail excerpt and canonical backlink");
+  assert(shardCalls.length===1&&shardCalls[0][2]===rev,"no extra head scan for detail continuation");
+  const discovered=await catalogEntry({catalog:shard,slug:"exact",revision:rev},mock(detailDoc));
+  assert(discovered.entries.length===1&&discovered.entries[0].anchor==="entry-detail","explicit shard slug discovery");
+  const page=await catalogEntry({catalog:shard,anchor:"entry-detail",revision:rev,offset:8,limit:10},mock(detailDoc));
+  assert(page.text===Array.from(selected.text).slice(8,18).join(""),"detail paging");
+  for(const name of ["../"+shard,"results/"+shard,"catalog-details-20261204-.md","catalog-details-20261204-a.md/other"]){
+    let rejected=false;try{await catalogEntry({catalog:name,anchor:"entry-detail",revision:rev},mock(detailDoc));}catch{rejected=true;}
+    assert(rejected,"reject noncanonical detail selector");
+  }
+  return "Catalog excerpt, legacy anchor, cross-catalog discovery, detail-shard navigation and snapshot recovery checks passed";
 }
 
 runTests(assert,catalogEntry).then(console.log).catch(e=>{console.error(e);process.exitCode=1;});

@@ -89,4 +89,37 @@ async function testNavigationLargeTree(){
   return checks;
 }
 
-testCanonicalNavigationAudit().then(async msg=>{console.log(msg);console.log(`PASS: ${await testNavigationLargeTree()} large-tree regression assertions`);}).catch(e=>{console.error(e);process.exitCode=1;});
+async function testDetailShardNavigation(){
+  const rev="1".repeat(40),root="2".repeat(40),results="3".repeat(40),b="4".repeat(40),d="5".repeat(40);
+  const name="catalog-details-20261204-organizer-test.md", main="results/partial-results.md", shard="results/"+name;
+  const docs={
+    [main]:`<a name="entry-main"></a>\n[Good](${name}#entry-detail) [Bad](${name}#entry-missing) [Not tracked](catalog-details-20261204-absent.md#entry-detail)`,
+    [shard]:'<a name="entry-detail"></a>\n[Back](partial-results.md#entry-main) [Wrong](partial-results.md#entry-missing)\n<a name="entry-detail"></a>'
+  };
+  const entry=(path,sha,type="blob")=>({path,sha,type});
+  const children=[entry("partial-results.md",b),entry(name,d)];
+  const reads=[];
+  const mock={async mcp__GitHub__fetch({url}){
+    const p=url.split("/git/")[1];let x;
+    if(p==="commits/"+rev)x={sha:rev,tree:{sha:root}};
+    else if(p==="trees/"+root+"?recursive=1")x={sha:root,truncated:false,tree:[entry("results",results,"tree"),...children.map(e=>({...e,path:"results/"+e.path}))]};
+    else if(p==="trees/"+root)x={sha:root,truncated:false,tree:[entry("results",results,"tree")]};
+    else if(p==="trees/"+results||p==="trees/"+results+"?recursive=1")x={sha:results,truncated:false,tree:children};
+    else throw Error("Unexpected request "+url);
+    return {result:{content:JSON.stringify(x)}};
+  },async mcp__GitHub__fetch_file({ref,path}){if(ref!==rev||!(path in docs))throw Error("Unexpected file");reads.push(path);return {result:{content:docs[path],encoding:"utf-8",sha:path===main?b:d}};}};
+  const check=(v,m)=>{if(!v)throw Error(m);};
+  const a=await canonicalNavigationAudit({source:"partial",revision:rev},mock);
+  check(a.counts.missingAnchor===1&&a.counts.missingPath===1&&a.catalogBlobs[shard]===d&&a.issues.some(x=>x.target===shard+"#entry-missing"),"detail fragment checked, missing file distinguished");
+  const linked=await canonicalNavigationAudit({source:"partial",revision:rev,treeMode:"linked"},mock);
+  check(JSON.stringify(linked.issues)===JSON.stringify(a.issues),"linked tree detail audit parity");
+  reads.length=0;const only=await canonicalNavigationAudit({source:"partial",revision:rev,checkAnchors:false},mock);
+  check(only.counts.missingAnchor===0&&reads.length===1,"path-only audit avoids shard reads");
+  const detail=await canonicalNavigationAudit({source:name,revision:rev},mock);
+  check(detail.path===shard&&detail.counts.duplicateAnchor===1&&detail.counts.missingAnchor===1,"explicit shard source and backlink audit");
+  let rejected=false;try{await canonicalNavigationAudit({source:"../"+name,revision:rev},mock);}catch{rejected=true;}
+  check(rejected,"reject path traversal selector");
+  return "PASS: exact detail link, missing fragment/path, linked traversal, path-only scan, shard source and backlink";
+}
+
+testCanonicalNavigationAudit().then(async msg=>{console.log(msg);console.log(`PASS: ${await testNavigationLargeTree()} large-tree regression assertions`);console.log(await testDetailShardNavigation());}).catch(e=>{console.error(e);process.exitCode=1;});
