@@ -37,14 +37,14 @@ def diagnostic(name,r,p,b,c,ell,a):
             n>>=1; x=mul(x,x)
         return z
     table=[[mul(x,y) for y in range(Q)] for x in range(Q)]
-    exps=[2*ell+b+c,ell+b,ell+c,0,ell+b+c,ell]
+    exps=[2*ell+b+c,ell+b,ell+c,0,ell+b+c,ell,b,c,ell+b,ell+c,ell+b+c]
     wanted=set(exps); vals={}
     v=[1]+[0]*(d-1)
     for i in range(max(exps)+1):
         if i in wanted:vals[i]=v[:]
         k=v[-1];v=[0]+v[:-1]
         if k:v=[x^y for x,y in zip(v,[table[k][z] for z in p[:-1]])]
-    V=[vals[i] for i in exps]
+    V=[vals[i] for i in exps[:6]]
     def rank(rows):
         piv={}
         for row in rows:
@@ -66,6 +66,9 @@ def diagnostic(name,r,p,b,c,ell,a):
     rv,piv=rank(V)
     rc,pivc=rank([V[i] for i in (0,3,4,5)])
     assert (rv,rc)==(5,4), (name,rv,rc)
+    rm,pivm=rank([vals[i] for i in [0,b,c,ell+b,ell+c,ell+b+c]])
+    assert rm==6,(name,rm)
+    print('Mobius rank',rm,'pivot columns',pivm)
     print(name, 'relative degree',d,'full rank',rv,'compressed rank',rc,
           'pivot columns',piv,'compressed pivots',pivc)
 

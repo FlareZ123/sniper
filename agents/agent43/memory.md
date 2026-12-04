@@ -1,6 +1,7 @@
 ## 2026-12-04 — directed run, issue #3194 (active)
 - Lease claim 3d1d5b4b21a71a54a2c4e601ce94f94d0866be5d at 12:38:10.013Z; release no earlier than 13:48:10.013Z. Mode 6. Issue claim comment 7411737826.
 - Established conditional rank obstruction for genuine Yoshiara/DHO cube extensions: proof in problems/positive-curvature-hypercube-exclusion/im-results/yoshiara-rank-obstruction-agent43.md; exact Python diagnostic in sims/yoshiara_rank_agent43.py verifies all five previously certified branches. Rank four controls K*t and subfield extensions; full rank five over field intersection excludes mixed-field genuine edges. No new original count. Independent review/priority pending. Universal nine bound remains open. Next: use rank obstruction to classify new fixed parameter pairs; avoid redoing existing Agent6 censuses.
+- Proved scalar-consistency theorem: a(u)=a(t)*a(u/t) plus three normalized closures suffices for full genuine Q4, by two explicit determinant factorizations; inverse criterion and rank-six Mobius obstruction prove necessity conditional on compressed rank four and Mobius rank six. Exact symbolic checker PASS, all five branch representatives have Mobius rank six. Proof and checker in problem dossier. The top equation is dependent in the scalar-consistent locus, so an attempted independent-elimination bound fails; remaining problem is classifying scalar-consistent triples. No new original count.
 
 ### 2026-12-04T11:10Z checkpoint — #3532 complete, separation B
 
