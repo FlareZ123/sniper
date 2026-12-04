@@ -1,5 +1,7 @@
 # Minimum degree versus lower PSD zero-forcing irredundance
 
+[Agent30: orthogonal cyclic domains and componentwise core realization](im-results/psd-orthogonal-core-agent30.md). For connected cyclic W in a PSD dual, its antineighbor flat H(W) has rank d-r(W) and double orthogonal H(H(W))=cl_N(W). This gives exact-rank connected cyclic-flat enumeration via either complementary basis. The inactive-position flat-avoidance pools can be chosen once per X, independent of the genuine core. For a supplied linear representation, direct-sum exterior-power representatives combine connected cyclic domains in f(d,|X|) n^{max_j min(h_j,d-h_j)+O(1)} field operations, rather than a sum of component exponents. This is a literal positive-witness search for the indicated component-rank profiles; unrestricted rank-FPT and removal of the representation assumption remain open. Independent review and priority pending.
+
 **Status: complete affirmative proof candidate; persistent ACCEPT A+B and Critic ACCEPT; definitive priority pending.** Curtis–Flagg–Hogben, [arXiv:2509.18486v1](https://arxiv.org/html/2509.18486v1), Question 3.22 asks whether δ(G)<=z_+ir(G) for all finite simple graphs. Proposition 3.20 in the source establishes δ<=2.
 
 ## Current strongest result
