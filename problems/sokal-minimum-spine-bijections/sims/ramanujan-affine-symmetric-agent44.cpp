@@ -40,11 +40,16 @@ struct SymCheck{
  P detsub(int mask,Id cols,const vector<vector<P>>&M,map<pair<int,Id>,P>&cache){if(!mask)return P(1);auto key=make_pair(mask,cols);auto it=cache.find(key);if(it!=cache.end())return it->second;int j=cols.front();cols.erase(cols.begin());P d;int n=0;for(int i:bits(mask)){if(!M[j][i].empty()){auto p=M[j][i]*detsub(mask^(1<<i),cols,M,cache);if(n&1)d-=p;else d+=p;}n++;}return cache[key]=move(d);}
  P hidet(int mask,const Id&cols){return detsub(mask,cols,H,hidets);}
  P lodet(int mask,const Id&cols){return detsub(mask,cols,L,lodets);}
- vector<P> det(const Id&ids){vector<P> out(powers.size());for(int i=0;i<(int)powers.size();i++){P d;for(auto&[mask,p]:parts[i])d+=lodet(mask,ids)*p;if(d.empty())continue;for(auto&[j,a]:to_mono[i]){if(a==1)out[j]+=d;else for(auto&[e,v]:d.t)out[j].add(e,a*v);}}return out;}
+ vector<P> det_wedge(const vector<P>&w){vector<P> out(powers.size());for(int i=0;i<(int)powers.size();i++){P d;for(auto&[mask,p]:parts[i])d+=w[mask]*p;if(d.empty())continue;for(auto&[j,a]:to_mono[i]){if(a==1)out[j]+=d;else for(auto&[e,v]:d.t)out[j].add(e,a*v);}}return out;}
+ vector<P> wedge(const vector<P>&w,int col){vector<P> v(1<<r);for(int mask=0;mask<(1<<r);mask++){if(w[mask].empty())continue;for(int i=0;i<r;i++){if((mask>>i)&1||L[col][i].empty())continue;P p=w[mask]*L[col][i];if(popcount((unsigned)mask>>(i+1))&1)v[mask|(1<<i)]-=p;else v[mask|(1<<i)]+=p;}}return v;}
+ vector<P> det(const Id&ids){vector<P> w(1<<r);w[0]=P(1);for(int i:ids)w=wedge(w,i);return det_wedge(w);}
 };
 pair<long long,long long> symsigns(const vector<P>&v){long long pos=0,neg=0;for(auto&p:v){auto[a,b]=signs(p);pos+=a;neg+=b;}return {pos,neg};}
 vector<int> symdeficits(const vector<P>&v){int d=-1;for(auto&p:v)d=max(d,p.deg(0));set<int> out;for(auto&p:v)for(int e=0;e<=p.deg(0);e++)if(signs(p.band(0,e)).second)out.insert(d-e);return vector<int>(out.begin(),out.end());}
-Bad symbase(int m,bool cor,int K,int J,int k){SymCheck chk(m,K,cor,k,J);vector<Id> all;Id v;combos(K,k,0,v,all);long long np=0,nn=0;Bad bad;for(auto&I:all){auto d=chk.det(I);auto[pos,neg]=symsigns(d);np+=pos;nn+=neg;if(!pos)throw 23;if(neg){bad[I]=symdeficits(d);cout<<"BAD ";printids(I);cout<<" deficits ";printids(bad[I]);cout<<'\n'<<flush;}}cout<<"SYMBASE "<<cor<<" K="<<K<<" J="<<J<<" k="<<k<<" cases="<<all.size()<<" positive="<<np<<" negative="<<nn<<" bad="<<bad.size()<<'\n'<<flush;return bad;}
+Bad symbase(int m,bool cor,int K,int J,int k){SymCheck chk(m,K,cor,k,J);Id I;long long np=0,nn=0,ncase=0;Bad bad;vector<P>w(1<<chk.r);w[0]=P(1);
+ auto rec=[&](auto&&self,int first,const vector<P>&a)->void{int rem=k-I.size();if(!rem){auto d=chk.det_wedge(a);auto[pos,neg]=symsigns(d);np+=pos;nn+=neg;ncase++;if(!pos)throw 23;if(neg){bad[I]=symdeficits(d);cout<<"BAD ";printids(I);cout<<" deficits ";printids(bad[I]);cout<<'\n'<<flush;}return;}for(int i=first;i<=K-rem+1;i++){I.push_back(i);auto b=chk.wedge(a,i);self(self,i+1,b);I.pop_back();}};rec(rec,0,w);
+ cout<<"SYMBASE "<<cor<<" K="<<K<<" J="<<J<<" k="<<k<<" cases="<<ncase<<" positive="<<np<<" negative="<<nn<<" bad="<<bad.size()<<'\n'<<flush;return bad;}
+
 Bad symwiden(int m,bool cor,int K,int J,Bad bad){auto cand=next_candidates(bad,K-1,m,J);Bad next;map<int,unique_ptr<SymCheck>> chks;long long np=0,nn=0;for(auto&I:cand){int k=I.size();if(k>m+!cor)continue;if(!chks[k])chks[k]=make_unique<SymCheck>(m,K,cor,k,J);auto d=chks[k]->det(I);auto[pos,neg]=symsigns(d);np+=pos;nn+=neg;if(!pos)throw 24;if(neg)next[I]=symdeficits(d);}cout<<"SYMWIDEN "<<cor<<" K="<<K<<" checked="<<cand.size()<<" positive="<<np<<" negative="<<nn<<" bad=";for(auto&[I,ds]:next){cout<<'[';printids(I);cout<<':';printids(ds);cout<<']';}cout<<'\n'<<flush;return next;}
 
 using SP=map<Id,P>;
