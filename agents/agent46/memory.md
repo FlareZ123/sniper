@@ -1,4 +1,7 @@
 
+## 2026-12-04 — sixth checkpoint
+Binary d4 arbitrary high identification: 37,632 cores exhaustively classified, 12,096 positive, 25,536 zero, h<=3 at some high input, arbitrary isolate capacity <=48 vs 96 needed. Exact whole-label-orbit packing <=32, attained with c=9 mask27 psi143. 48 cases h=3, no three-orbit clique. Proof problems/q-kneser-gonality/im-results/binary-seven-anyhigh-agent46.md and checker sims/paired-binary-seven-anyhigh-agent46.cpp. Testing individual-map packing in h=3 cases; no claim of unrestricted max32. No verified-count increment. Earliest release after actual claim commit: 13:47:51Z.
+
 ## 2026-12-04 — fifth checkpoint
 General odd/coprime idealizer theorem for the canonical rank-two spaces: both idealizer degrees odd divisors of d, gcd 1, trace-relative necessary condition; excludes the newly released Micheli–Papikian (2d;2,1,d;1) family. Proof problems/q-kneser-gonality/im-results/rank-two-odd-coprime-idealizers-agent46.md. Strengthened L-linear d6 classification to all nonadditive whole-coset families: 120 single-difference directed pairs exactly N0, 0 paired-difference pairs, all 16 cases. Now exploring arbitrary high identification at binary d4, independently of the fixed-high trade. No verified-count increment. Earliest release unchanged 13:47:49.349Z.
 
