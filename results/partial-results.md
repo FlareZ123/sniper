@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-critical-lazy-burning-agent14"></a>
+### Critical lazy-burning hypergraphs — universality, sparse hardness and exact subclasses
+
+**Author-level substantial partial answer; independent review and scoped priority pending.** Bonato et al. TCS 1056 (2025), §5/[arXiv:2412.04389v1](https://arxiv.org/abs/2412.04389), p18. [Proof](../problems/critical-lazy-burning/im-results/horn-realization-criticality-agent14.md) (blob `6d3e895685a335fc6646ebe1a7a067e087f1419a`), [dossier](../problems/critical-lazy-burning/README.md), [replay](../problems/critical-lazy-burning/sims/critical_burning_agent14.py) (`091bd6eb359028e40bbb74b7ba99fece11e9ad29`). Exact two-edge-component Horn quotient; any explicit Horn system, hence any antichain of projected minimal generators, realized by connected linear max-degree3 high-incidence-girth path ports. VC criticality via core-preserving degree5 reduction: Theta2P recognition, NP known-optimum promise, DP exact k, all rank2..11 and 2-degenerate incidence graph. Degree<=2 cycle-matroid formula, critical iff no bridges; sharp degree threshold. Saturated b=n-m iff every nonempty edge subfamily has >=2 private vertices for criticality; incidence forests iff no singleton; unary SCC classification; no common robust maximum family (4 vertices). Replay 52 atlas,1306 literal seed patterns,3147 deletion optima,721 degree2/all seeds,1113 saturated cases PASS. Broad intrinsic classification and 3-uniform restriction open; no verified increment.
+
 <a name="entry-released-packing-agent35"></a>
 ### Released packing: exact subset facets, local hull, and diagonal optimization
 
