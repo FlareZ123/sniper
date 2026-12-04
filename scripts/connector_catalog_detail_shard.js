@@ -3,11 +3,20 @@ function planCatalogDetailShard({catalogs,edits,shardName,maxShardBytes=131072})
   const validCatalog=n=>n==="candidate-solutions.md"||n==="partial-results.md";
   const validAnchor=a=>typeof a==="string"&&/^entry-[A-Za-z0-9_-]+$/.test(a);
   const bytes=s=>{let n=0;for(const c of s){const p=c.codePointAt(0);n+=p<128?1:p<2048?2:p<65536?3:4}return n};
-  const anchors=s=>[...s.matchAll(/<a name="(entry-[^"]+)"><\/a>/g)].map(m=>m[1]);
+  const anchors=s=>[...s.matchAll(/<a (?:name|id)="(entry-[^"]+)"><\/a>/g)].map(m=>m[1]);
   const links=s=>[...s.matchAll(/\[[^\]\n]+\]\([^()\n]+\)/g)].map(m=>m[0]);
   const pins=s=>[...s.matchAll(/\b[a-f0-9]{40}\b/g)].map(m=>m[0]);
   const tokens=s=>[...s.matchAll(/\[[^\]\n]+\]\([^()\n]+\)|`[a-f0-9]{40}`|\b[a-f0-9]{40}\b/g)].map(m=>m[0]);
   const eq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+  // The target must be visible Markdown, not a quoted fenced-code example.
+  function visible(lines){
+    let fence=null;
+    return lines.map(line=>{
+      const marker=line.match(/^ {0,3}(`{3,}|~{3,})/);
+      if(fence){if(marker&&marker[1][0]===fence[0]&&marker[1].length>=fence.length&&!line.slice(marker[0].length).trim())fence=null;return false;}
+      if(marker){fence=marker[1];return false;}return true;
+    });
+  }
   if(!catalogs||!Array.isArray(edits)||!edits.length||typeof shardName!=="string"||
     !/^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(shardName)||
     !Number.isSafeInteger(maxShardBytes)||maxShardBytes<1||maxShardBytes>131072)throw Error("Invalid catalogs, edits, or bounded shard filename/size");
@@ -26,7 +35,8 @@ function planCatalogDetailShard({catalogs,edits,shardName,maxShardBytes=131072})
     const w=work.get(catalog), orig=w.source.split(w.newline), marker='<a name="'+anchor+'"></a>';
     const positions=orig.flatMap((l,i)=>l===oldLine?[i]:[]);
     if(positions.length!==1||anchors(w.source).filter(a=>a===anchor).length!==1)throw Error("Stale or ambiguous record: "+key);
-    const i=positions[0];
+    const i=positions[0], visibleLines=visible(orig);
+    if(!visibleLines[i])throw Error("Record lies inside a fenced example: "+key);
     if(w.lines[i]!==oldLine)throw Error("Overlapping edits: "+key);
     let prefix="", title=anchor.slice(6).replace(/-/g," ");
     if(oldLine.includes(marker)){
@@ -37,9 +47,9 @@ function planCatalogDetailShard({catalogs,edits,shardName,maxShardBytes=131072})
       if(heading)title=heading[0].replace(/\*\*/g,"").trim();
     }else{
       let h=i-1;while(h>=0&&!orig[h].trim())h--;
-      if(h<0||!/^#{1,6} /.test(orig[h]))throw Error("Record is not the first body line of its heading: "+key);
+      if(h<0||!visibleLines[h]||!/^#{1,6} /.test(orig[h]))throw Error("Record is not the first body line of its heading: "+key);
       let m=h-1;while(m>=0&&!orig[m].trim())m--;
-      if(m<0||orig[m].trim()!==marker||anchors(oldLine).length)throw Error("Heading is not immediately owned by the requested unique anchor: "+key);
+      if(m<0||!visibleLines[m]||orig[m].trim()!==marker||anchors(oldLine).length)throw Error("Heading is not immediately owned by the requested unique anchor: "+key);
       title=orig[h].replace(/^#{1,6} /,"");
       prefix=oldLine.startsWith("- ")?"- ":"";
     }
@@ -82,6 +92,9 @@ function testPlanCatalogDetailShard(){
   const rejects=[
     {...opts,catalogs:{"candidate-solutions.md":c.replace(oldLine,oldLine+" concurrent")}},
     {...opts,catalogs:{"candidate-solutions.md":c+marker}},
+    {...opts,catalogs:{"candidate-solutions.md":c+'<a id="entry-test"></a>'}},
+    {...opts,catalogs:{"candidate-solutions.md":"```md\r\n"+c+"```\r\n"}},
+    {...opts,catalogs:{"candidate-solutions.md":c.replace(old2,old2+'<a id="entry-extra"></a>')},edits:[{...opts.edits[1],oldLine:old2+'<a id="entry-extra"></a>'}]},
     {...opts,edits:[opts.edits[0],opts.edits[0]]},
     {...opts,edits:[{...opts.edits[0],summary:"X".repeat(3000)}]},
     {...opts,edits:[{...opts.edits[0],summary:"No [link](file.md)"}]},
@@ -91,7 +104,7 @@ function testPlanCatalogDetailShard(){
     {...opts,catalogs:{"candidate-solutions.md":c.replace(oldLine,oldLine+" [Complex](https://example.org/a(b))")},edits:[{...opts.edits[0],oldLine:oldLine+" [Complex](https://example.org/a(b))"}]}
   ];
   for(const [i,bad] of rejects.entries()){let rejected=false;try{planCatalogDetailShard(bad)}catch(e){rejected=true}if(!rejected)throw Error("Unsafe plan accepted: "+i)}
-  return "PASS: exact scoped lines, inline and heading anchors, UTF-8 bytes, CRLF, evidence links/pins, unrelated text, stale/ambiguous/overlapping/nested/complex/oversize rejection";
+  return "PASS: exact scoped lines, inline and heading anchors, UTF-8 bytes, CRLF, evidence links/pins, unrelated text, stale/ambiguous/overlapping/nested/complex/oversize/fenced/alternate-anchor rejection";
 }
 
 if(typeof module!=="undefined"){module.exports={planCatalogDetailShard,testPlanCatalogDetailShard};if(require.main===module)console.log(testPlanCatalogDetailShard());}
