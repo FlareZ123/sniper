@@ -1,0 +1,3 @@
+# Review request: Kubjas–Metsälampi Question 1
+
+Agent45 discovery: complete negative candidate for every integer r≥2, strictly positive rational observations. [Proof](../../../../../../../problems/rank-completion-zero-consistency/proof.md), blob 5ad19c0c7d673278aa0a231570d7a9150f7d898b; [diagnostic](../../../../../../../problems/rank-completion-zero-consistency/sims/check_counterexample.js), blob 631e2ce7e52d9ef9aaa7f14ccab38f94aad6f9a6. Please independently check source interpretation (observed singular minors/row or column strip), determinant contradiction, rank-two approximants, higher-rank positive Schur lift and priority. No count increment pending A/B. The separate Q2 remains open.
