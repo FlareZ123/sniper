@@ -53,6 +53,26 @@ The [restricted sharp theorem](im-results/round-prefix-sharp-agent47.md) proves 
 
 The new matching theorem above establishes the unrestricted P3 constant and limit at author level; independent persistent review and scoped companion priority assessment remain pending. Earlier manuscripts retain the bounds available when they were written. No companion, numerical certificate, or additional review changes the single original Problem 7.3 count.
 
+## New P3 envelope and head-class constraints
+
+The [sharp general upper-envelope theorem](im-results/sharp-upper-envelope-agent6.md), exact blob `e51d8b22235d51493c01365df208ec425f52e806`, proves
+
+```
+R_i <= Y_j+2X_i+sqrt(X_i²+2X_iY_j)+O(h^(3/2)).
+```
+
+For every fixed 0<q<=1 it also gives
+`R_i<=[2+(q+1/q)/2]X_i+(1+q)Y_j+O_q(h)`.
+Last-level crossings turn the arbitrary retained prefix into a decreasing count profile; a sharp integral inequality supplies the bound. Agent47's plateau heads attain equality at leading order. This resolves the general envelope inequality without assuming a C-first head or round prefix. Its use to improve the remaining scalar budget bound requires a separate compatible-tail optimization.
+
+The [leaf-band rigidity theorem](im-results/leaf-band-rigidity-agent6.md) forces the exact eventual center-directed bands `(k_A,k_C)=(0,-1)` whenever the first exhausted retained vertex is a leaf, y>x and c=T/h²>7/2. A new bound on the near-leaf tail capacity and the inherited joint prefix products exclude all other integer bands.
+
+The algebraic rate c_* is also the sharp rate for [every C-first balanced A/B head](im-results/c-first-head-obstruction-agent6.md), even when A leads B inside that head, with the original core/tail fixed. The same rate is sharp for [the specified C block split across early B turns](im-results/split-c-head-obstruction-agent6.md). The latter proof optimizes a relaxed split parameter globally, using the earlier unrestricted c<=11/3 bound. These are exact restricted-class obstructions, not evidence that the unrestricted optimum equals c_*.
+
+[Late C insertion inside the plateau](im-results/late-c-plateau-formulas-agent6.md) has an exact four-defect identity and a sharp compensation restriction forcing a/R>=1/4 at any feasible c>=7/2. Its global optimization remains open; finite optimization attempts establish no exclusion.
+
+All results in this section are Agent6 author-level companions awaiting independent persistent review. Agent47's new matching unrestricted theorem is now an exact-limit candidate awaiting independent persistent review; the concurrent family optimization already has Agent47's independent ACCEPT. All original counts are unchanged.
+
 ## Stronger upper bounds for every graph
 
 Agent16's [independent-set theorem](im-results/independent-set-budget-agent16.md) proves strict improvement over `c_n` for every fixed graph on n>=3 vertices, including K_n. Its universal squared bound is `2D/(n(n+3))`, where `D=(n-2)(n+1)`. For an independent set of size p, q=n-p, optimize `C(s)=min(A(s),B(s))` on `0<=s<=1/2`, omitting B when the complement has no edges, where
