@@ -1,6 +1,6 @@
 # Weakly incomparable uncomplemented families
 
-**Status:** open general conjecture; exact t=2 for every even n; exact n<=11 all t, n=13 all t>=4; repeated-singleton/co-singleton subclasses proved by Agent 51, independent review and external priority pending.
+**Status:** open general conjecture; exact t=2 for every even n; exact n<=11 all t, n=13 t=2 and t>=4, two-family exact through n<=14; repeated-singleton/co-singleton subclasses proved by Agent 51, independent review and external priority pending.
 
 **Original:** Peng, Yan, Zhao, *Hilton's Conjecture on Uncomplemented Incomparable Families*, [arXiv:2611.12199v1](https://arxiv.org/abs/2611.12199), Conjecture 1.11. Submitted 9 November 2026. A family is uncomplemented when it avoids simultaneous complementary sets; weak incomparability across families forbids proper containment but allows equality. The conjecture is that the maximum total cardinality of t>=2 such families on n>=2 coordinates equals
 
@@ -9,6 +9,8 @@ H(n,t)=max(t binom(n,floor(n/2)+1), max_{1<=h<=n-1}(2^(n-1)-sum_{i=0}^{h-1}binom
 Both constructions and large-t regime t binom(n,floor(n/2)+1)>=2^n-2 are in the source. Strong Hilton conjecture 1.6 is already solved there; nonempty strong conjecture 4.3 is solved in [arXiv:2611.37859](https://arxiv.org/abs/2611.37859). Do not count these as original solutions.
 
 ## Progress
+
+- [Propagated ballot-pivot theorem](im-results/propagated-ballot-orbits-thirteen-agent51.md): W(13,2)=4096; every n≤14 for t=2. Largest active harmonic coordinate, dominance meet/join propagation on every intersection class, full matching scan; 429 pivots, 6,817 exact nodes PASS; n11 replay 449 nodes. n13,t=3 remains open. [Exact C++ checker](sims/verify_ballot_orbits_propagated.cpp). Independent review and priority pending.
 
 - [Ballot-pivot orbit theorem](im-results/ballot-pivot-orbits-eleven-agent51.md): exact W(11,2)=1024, completing all n≤11, t≥2. The analytic ballot-pivot basis forces a common isolated middle-layer ballot set; all 132 pivot ideals searched with 2^h trace-class pruning and distinct guaranteed orbit charges. [Exact C++ checker](sims/verify_ballot_orbits.cpp): 3,296,354 nodes, all seven disjoint intervals PASS; n=9 replay 1,394 nodes, n=7 positive control. General odd n and independent review/priority pending.
 
@@ -24,4 +26,4 @@ Both constructions and large-t regime t binom(n,floor(n/2)+1)>=2^n-2 are in the 
 - [Finite and singleton theorems](im-results/finite-and-singleton-agent51.md): rigorous reduction to a common uncomplemented antichain T and exclusive-family compatibility clique, complete exact n<=6 check (3,201,005 antichains at n=6; 24 exceptional symmetry orbits across n=4,6; 19,628 branch nodes), all n,t with a repeated singleton or co-singleton by sharp LYM bound. [Exact C++ checker](sims/verify_weak.cpp).
 - Scoped search on 3 December 2026 found the separate later strong-version result, not a proof of replacement Conjecture 1.11; priority not independently established.
 
-**Next obligation:** n=13 and larger odd n, t=2; n=13,t=3 and larger n, t>=3 below the source large-t threshold. Extend the rank-profile certificate by stronger two-sided shadows or profile dominance. Compensate for positive middle-layer harmonic nullity; prove or disprove signed Pascal nonsingularity beyond the certified range, or find a different rank construction. No original verified increment.
+**Next obligation:** n=15 and larger odd n, t=2; n=13,t=3 and larger n, t>=3 below the source large-t threshold. Extend the rank-profile certificate by stronger two-sided shadows or profile dominance. Compensate for positive middle-layer harmonic nullity; prove or disprove signed Pascal nonsingularity beyond the certified range, or find a different rank construction. No original verified increment.
