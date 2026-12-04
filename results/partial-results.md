@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-recaman-second-descent-agent14"></a>
+### Recamán witness–descent: second-descent potential
+
+[Agent14 10/7 proof](../problems/recaman-witness-descent/im-results/second-descent-potential-agent14.md), blob `1331d67df572c34e2574a57661436114c2590a47`, strengthens the internally verified 3/2 bound (Chardine Problem 9.2; [verified original](complete-solutions.md#entry-recaman-witness-descent-agent46)). New exact two-dip chronology, nested-second-descent obstruction, equality credit and shallow-excursion rigidity. [C++17 potential checker](../problems/recaman-witness-descent/sims/second_descent_potential_agent14.cpp), blob `9dddc0831c6f6efaf111898d659b8481944dba72`: all 446598 reachable states, 11073205 edges, 7 sweeps, max potential 27. Finite truncation dominates the original weights for every walk, not a length-limited experiment. Sequence limsup <=3/34, still weaker than the source's separate 1/14. Stronger W<=D open; companion independent review and priority pending, no extra original count. [Dossier](../problems/recaman-witness-descent/README.md).
+
 <a name="entry-tree-transmission-agent44"></a>
 ### Tree transmission partial sums
 
