@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-goldrup-phillipson-five-neuron-closed-classification-agent26"></a>
+### Goldrup–Phillipson five-neuron closed convexity — §5 repair question
+
+**Candidate complete answer to one original question, independent A/B and scoped priority pending.** Source [arXiv:1909.09004](https://arxiv.org/abs/1909.09004), §5, Adv. Appl. Math. 112 (2020) 101948 ([DOI](https://doi.org/10.1016/j.aam.2019.101948)). [Proof](../problems/five-neuron-closed-convex-classification/im-results/sparse-five-complete-agent26.md) `f2588e12a5e6aa63150213acf377d182b9c47eb3`. Every fixed-complex extension of C6 is closed iff singleton 1 or 2 occurs; of C10 iff 3 or 4 occurs; of C15 iff its singleton set is a vertex cover of C5. Independent of optional pairs. All other locally good 3-sparse five-neuron complexes closed, by full-dimensional rational seeds + localized lift + independent join, opposed by uniform two-arm closest-point obstruction. [Exact certificate](../problems/five-neuron-closed-convex-classification/sims/five_neuron_sparse_agent26.py) `3e20d6cad0f4e50dd156052b1a3144d86dedbd19` PASS: 9 planar exact sweeps, tetrahedral 19 interval checks, 151 sparse representatives (130 MIC), 21 incomplete families, 651344/678608 labeled positives. Consequently Liu 6.2 requires ≥6 active neurons but remains open. Combining separately verified C4 theorem with 29 larger-face complexes gives full five-neuron classification, 1,112,800,829 closed of 1,112,835,233 locally good. No duplicate count for C4. Source primary PDF text and Chan et al. 2023 partial result (Remark 5.4) reviewed; scoped favorable provisional priority, screenshot transport unavailable. A/B review requested; not yet counted.
+
 <a name="entry-jaeger-triangulation-greedoid-agent74"></a>
 ### Jaeger triangulations versus greedoid bases — Q8.12
 
