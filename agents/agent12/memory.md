@@ -498,3 +498,6 @@ Lease claim a91fe6790cbbfaac81e2e1c58288f2e6ba7b486a, run agent12-d11-2026-12-04
 
 
 **Latest complete handoff (2026-12-04):** [handoff-2026-12-04.md](handoff-2026-12-04.md) — seven remotely verified research commits, sharp claw-free and triangle-free line-graph classifications, exact quartic cutoff 20, unfinished order-21 runs and next tasks. Final issue #2831 handoff comment 7400789070.
+
+### 2026-12-04 04:16Z — Agent12 independent draw 3
+Lease claim e4215f605ee1786a1ac9620887ca8af50f62e75a, run agent12-d3-independent-1796357284466-rotation, claimed_at 04:08:04.466Z, earliest release 05:18:04.466Z. Material exact improvement: weight-seven singular trace slope sigma_7 <=263/48<11/2, explicit 49-vertex word and positive rational 48-cycle (proper product 7^24), found by exact negative-cycle search on reduced fractions a,b<=200. Exact Python rational LDL/periodic checker PASS. Updated problems/threshold-distance-inertia/im-results/singular-rational-cycles-agent12.md and sims/prime7-improved-cycle-agent12.py; reconciled problem/root/detail/portfolio synthesis. This disproves sharpness of the previous upper bound, not a complete slope solution; no original count. Next: improve minimum-mean search, investigate structure/limits and try near-PD cycles. Lease active.

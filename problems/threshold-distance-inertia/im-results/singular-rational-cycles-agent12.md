@@ -24,13 +24,38 @@ For the transfer statement, M_i(x_(i-1),1)^T=x_(i-1)(x_i,1)^T, so the positive r
 
 The denominator allocation proof from the singular arithmetic theorem applies cyclically: h_i=gcd(numerator(x_i),p) is 1 or p, and if b_i is the reduced denominator then x_i=h_i b_(i+1)/b_i with cyclic indices. If all h_i equal 1 or all p, the geometric-mean bound forces mean >=p+1. Otherwise a 1-to-p transition forces the corresponding d_i to be a positive multiple of p (local gcd conditions as before). Thus a prime cycle with mean <p+1 has at least one d_i>=p, and one may rotate so that the first digit is a maximum >=p.
 
-For p=7 there is a two-cycle of mean 11/2, from the singular path (2,7,2); equivalently pivots 2 and 7/2, digits 4 and 7. Hence sigma_7<=11/2. The exact [integer C++ checker](../sims/prime7-rational-cycles-agent12.cpp) excludes every positive rational cycle of period q<=16 and mean strictly below 11/2. Period 1 has integer divisor pivot and mean >=8. For q>=2 the checker enumerates all necessary maximum-first words of integer sum <=floor((11q-1)/2). It prunes only by exact necessary positivity and trace bounds. Each adjacent product (including wrap) must exceed 7. Every integer-started prefix has positive pivots D_j/D_(j-1), by monotonicity of the pivot update compared with the given cyclic orbit (first digit > first actual pivot). If r=q-j digits remain, their sum is strictly larger than
+For p=7 there is a two-cycle of mean 11/2, from the singular path (2,7,2); equivalently pivots 2 and 7/2, digits 4 and 7. This gives the historical bound sigma_7<=11/2, strictly improved below. The exact [integer C++ checker](../sims/prime7-rational-cycles-agent12.cpp) excludes every positive rational cycle of period q<=16 and mean strictly below 11/2. Period 1 has integer divisor pivot and mean >=8. For q>=2 the checker enumerates all necessary maximum-first words of integer sum <=floor((11q-1)/2). It prunes only by exact necessary positivity and trace bounds. Each adjacent product (including wrap) must exceed 7. Every integer-started prefix has positive pivots D_j/D_(j-1), by monotonicity of the pivot update compared with the given cyclic orbit (first digit > first actual pivot). If r=q-j digits remain, their sum is strictly larger than
 
     7 D_(j-1)/D_j + (r-1)*529/100,
 
 because 529/100<2 sqrt(7) and the true cyclic pivot is no larger than the integer-started one. This follows by expanding the sum into the initial reciprocal, internal x+7/x terms, and positive last pivot. The checker uses this exact rational inequality. At every complete word with the wrap pair positive, it tests the transfer trace against all 7^k+7^(q-k). For q=2,...,16, 274,250,203 recursive states and 70,572,117 full candidate words were visited, with **zero** transfer trace matches. All computations use signed 128-bit integer arithmetic; q<=16 and trace<=87 bound intermediate product matrices by product(d_i+8) <= (87/16+8)^16 < 2^61 via AM-GM (or the same bound at shorter lengths), continuants likewise, and the pruning products fit 128 bits. The implementation is capped at q=16.
 
-This is a finite period exclusion, NOT a proof of sigma_7=11/2: a longer rational cycle might improve the mean. It supplies a sharper exact arithmetic frontier and a criterion for obtaining such a strict improvement, which by the theorem would imply a genuine asymptotic singular-slope improvement. General equality or strict separation of sigma_w and rho_w remains open. Independent review and scoped priority pending; no additional original count.
+This finite period exclusion does not extend to all periods: the explicit 48-cycle in the next section proves a strict improvement. General equality or strict separation of sigma_w and rho_w remains open. Independent review and scoped priority pending; no additional original count.
+
+## Strict improvement at weight seven: a 48-cycle
+
+**Theorem (2026-12-04).** The bound `sigma_7 <= 11/2` is not sharp. In fact
+
+    sigma_7 <= 263/48 = 5.479166666... < 11/2.
+
+Here is an explicit 49-vertex positive-integer singular PSD diagonal word (the squared edge weights are all 7):
+
+    3, 5, 5, 5, 7, 4, 7, 4, 7, 4, 7, 4, 7, 4, 6, 7, 4, 7, 4, 7, 4, 5, 7, 5, 5
+    5, 6, 7, 4, 5, 6, 4, 7, 6, 5, 5, 7, 4, 7, 4, 7, 4, 7, 4, 7, 4, 6, 5, 3
+
+The proper Schur pivots, starting at 3 and applying x -> d-7/x, are
+
+    3, 8/3, 19/8, 39/19, 140/39, 41/20, 147/41, 43/21,
+    154/43, 45/22, 161/45, 47/23, 168/47, 49/24, 18/7,
+    77/18, 26/11, 105/26, 34/15, 133/34, 42/19, 11/6,
+    35/11, 14/5, 5/2, 11/5, 31/11, 140/31, 49/20,
+    15/7, 41/15, 59/41, 126/59, 49/18, 17/7, 36/17,
+    133/36, 40/19, 147/40, 44/21, 161/44, 48/23,
+    175/48, 52/25, 189/52, 56/27, 21/8, 7/3.
+
+All are strictly positive. The final diagonal 3 gives terminal pivot zero. The trace is 263. This is a self-contained rational LDL certificate, and gluing copies at their endpoints yields singular paths of 48k edges and trace 263k. Equivalently replace the two endpoint 3s by their sum 6 as the closing digit of the positive rational 48-cycle. The proper pivot product is 7^24. The exact [standard-library certificate](../sims/prime7-improved-cycle-agent12.py) independently recomputes every pivot and the periodic return.
+
+**Discovery method.** Use a finite directed graph of reduced positive rational pivots a/b with a,b<=B and each digit d in a bounded positive range. An edge x->y exists when y=d-7/x>0 and y is retained; give it integer cost 2d-11. A negative directed cycle gives a strict improvement, with no numerical approximation. At B=200 and digits at most 14, exact integer relaxations found the above cycle. The witness uses only digits 4–7 in the cyclic word (the path endpoints are 3) and numerator/denominator at most 189. The proof does not depend on the search completeness. No sharp lower bound for arbitrary periods is claimed, and the general singular/PD slope equality question remains unresolved. The earlier finite period exclusion below 11/2 is consistent: the new witness has period 48.
 
 ## Quantitative period obstruction near the PD slope (analytic corollary)
 
