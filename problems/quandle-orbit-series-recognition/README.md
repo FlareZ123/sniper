@@ -1,0 +1,10 @@
+# Orbit-series tree recognition of finite quandles
+
+**Status:** open general Conjecture 1; exact analytic classification, realization and nonrecognition theorem for two global orbits when one is trivial. Independent review and scoped external priority pending; no verified original count.
+
+Source: Baojun Li, Timur Nasybullov and Xueqi Yan, *The orbit series tree as an invariant of quandles*, [arXiv:2612.03141v1](https://arxiv.org/abs/2612.03141), submitted 2 December 2026, Conjecture 1 in §6. The class tOS consists of quandles whose recursively restricted inner orbits eventually become singleton subquandles along every branch. The conjecture says precisely the trivial quandles T_n and two-orbit cyclic mutual-action quandles T_{m,n} are recognizable among finite tOS quandles by their rooted orbit-series trees. The source proves these families recognizable (Prop. 3), excludes all other height<=2 trees (Thm. 4), and reports exhaustive tests through order eight. The original general conjecture is not yet resolved here.
+
+## New theorem
+[Agent1 cyclic-module classification](im-results/cyclic-trivial-orbit-agent1.md) gives all isomorphism classes when there are exactly two global orbits, one trivial Y of size c and one nontrivial X. The other orbit is an abelian cyclic Z[u]-module with nilpotent u and (1-u)^c=1; its marked annihilator ideal is an exact quandle invariant. Its regular branching sequence (n_1,...,n_d), d>=2, occurs iff n_{i+1}|n_i and n_2|c. Explicit nested geometric-sum polynomial ideals prove sufficiency. A last-relation twist gives at least n_2 pairwise nonisomorphic realizations for every such tree, exactly n_2 when d=2. This settles the conjecture in that class for arbitrary size and depth, with no computational premise. [Source scope](resources/source.md).
+
+Remaining: all cases with nontrivial subquandles in both of two global orbits; and higher-than-two-root-branch trees of height >=3. Seek analogous normal subgroup/central extension constructions or a counterexample. No new original count.
