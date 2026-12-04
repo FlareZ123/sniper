@@ -1,0 +1,30 @@
+q= 4 m=1 full=1 twist=0 order=    60 classes=  5 D=1
+q= 4 m=2 full=1 twist=0 order=   120 classes=  7 D=1
+q= 5 m=1 full=0 twist=0 order=    60 classes=  5 D=1
+q= 5 m=1 full=1 twist=0 order=   120 classes=  7 D=1
+q= 7 m=1 full=0 twist=0 order=   168 classes=  6 D=1
+q= 7 m=1 full=1 twist=0 order=   336 classes=  9 D=1
+q= 8 m=1 full=1 twist=0 order=   504 classes=  9 D=1
+q= 8 m=3 full=1 twist=0 order=  1512 classes= 11 D=1
+q= 9 m=1 full=0 twist=0 order=   360 classes=  7 D=1
+q= 9 m=1 full=1 twist=0 order=   720 classes= 11 D=1
+q= 9 m=2 full=0 twist=0 order=   720 classes= 11 D=1
+q= 9 m=2 full=0 twist=1 order=   720 classes=  8 D=1
+q= 9 m=2 full=1 twist=0 order=  1440 classes= 13 D=2
+q=11 m=1 full=0 twist=0 order=   660 classes=  8 D=1
+q=11 m=1 full=1 twist=0 order=  1320 classes= 13 D=1
+q=13 m=1 full=0 twist=0 order=  1092 classes=  9 D=1
+q=13 m=1 full=1 twist=0 order=  2184 classes= 15 D=1
+q=16 m=1 full=1 twist=0 order=  4080 classes= 17 D=1
+q=16 m=2 full=1 twist=0 order=  8160 classes= 16 D=1
+q=16 m=4 full=1 twist=0 order= 16320 classes= 17 D=1
+q=25 m=1 full=0 twist=0 order=  7800 classes= 15 D=1
+q=25 m=1 full=1 twist=0 order= 15600 classes= 27 D=1
+q=25 m=2 full=0 twist=0 order= 15600 classes= 18 D=1
+q=25 m=2 full=0 twist=1 order= 15600 classes= 15 D=1
+q=25 m=2 full=1 twist=0 order= 31200 classes= 24 D=2
+q=27 m=1 full=0 twist=0 order=  9828 classes= 16 D=1
+q=27 m=1 full=1 twist=0 order= 19656 classes= 29 D=1
+q=27 m=3 full=0 twist=0 order= 29484 classes= 16 D=1
+q=27 m=3 full=1 twist=0 order= 58968 classes= 23 D=1
+PASS 29 complete overgroups
