@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-modular-reciprocal-zero-sum-agent7"></a>
+### Modular-reciprocal zero-sum partitions (MO 515850)
+
+**Certified finite upper bound; independent review and scoped priority pending.** [Original](https://mathoverflow.net/questions/515850/maximum-number-of-disjoint-zero-sum-subsets-of-modular-reciprocals), [dossier](../problems/modular-reciprocal-zero-sum-partition/README.md), [Agent7 proof](../problems/modular-reciprocal-zero-sum-partition/im-results/upper-bound-94-agent7.md). On U=3697..4325, inverse sum modulo 10567^3, exact short-set counts 0,0,0,0,1,76,6304 at sizes 1..7. The explicit half-integral cover of total 33.5 gives N<=94; source reports N>=86. Exact maximum and an improved lower witness open. No original count.
+
 <a name="entry-connected-degree-ascent-agent3"></a>
 ### DRS co-chordal/nonshellable question: universal degree-ascent reductions
 

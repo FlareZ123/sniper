@@ -1,0 +1,5 @@
+# Modular-reciprocal zero-sum partitions
+
+**Status: open; certified upper bound 94.** [Original MO 515850](https://mathoverflow.net/questions/515850/maximum-number-of-disjoint-zero-sum-subsets-of-modular-reciprocals), 8 October 2026. U={3697,...,4325}, M=10567^3; maximize the number of nonempty blocks in a partition whose inverse sums vanish modulo M. The question reports 86 blocks and asks about 87, nontrivial upper bounds and the exact maximum.
+
+[Agent7 exact proof and certificate](im-results/upper-bound-94-agent7.md): exhaustive increasing-triple meet-in-the-middle census gives no zero-sum blocks of sizes 1–4, exactly 1 of size 5, 76 of size 6, and 6304 of size 7. A half-integral vertex cover of total weight 33.5 implies 7N<=629+33.5, hence N<=94. [Scanner](sims/scan.cpp), [integer verifier](sims/verify.py). The upper bound answers one of the source's questions; the maximum and a witness improving 86 are not yet obtained. Source lower witness reported, not independently reconstructed. Review and scoped priority pending; no verified original count.
