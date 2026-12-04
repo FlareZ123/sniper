@@ -6,7 +6,7 @@
 
 Yu, Romaniello, Liu and Hao, [The Heawood graph and the indicated domination game](https://arxiv.org/abs/2611.38026), posted 2026-11-24, Proposition 4.1 and Question 5.3 (consulted 2026-12-04): for a projective plane of order q with v=q²+q+1 points, its incidence graph has indicated domination number in {v,v+1}. Which planes attain the larger value? In particular, is the value v for all Desarguesian planes of prime-power order q≥3? The paper establishes the larger value for q=2. No solution of Q5.3 was identified in the repository portfolio at discovery; this is not exhaustive novelty verification.
 
-**Finite theorem.** For PG(2,q) with q=3,4,5, the indicated domination number equals v, namely 13,21,31. The result is established by exhaustive exact strategy search followed by a separate scalar finite-field rank verifier of all legal responses to the resulting strategy. The general plane question and q≥7 remain open here.
+**Finite theorem.** For PG(2,q) with q=3,4,5, the indicated domination number equals v, namely 13,21,31. The result is established by exhaustive exact strategy search followed by a separate scalar finite-field rank verifier of all legal responses to the resulting strategy. This file proves only orders 3,4,5. The [subsequent order-seven theorem](prime-seven-and-pencil-agent74.md) establishes order 7; the general question and q≥8 remain open.
 
 ## Game and rank lemma
 
@@ -33,7 +33,7 @@ Local execution (2026-12-04, GNU C++17, exact integer arithmetic):
 |4|22|true|28667|1314|1304|7824|
 |5|32|true|765124|27859|27847|194929|
 
-All assertions passed. The order-3 value was also independently computed locally by literal minimax on undominated masks, obtaining 13 (165608 cached states; not needed by this proof). This is same-author cross-checking, not independent identity review. An exploratory 128-bit q=7 run exceeded a 25-second local trial; no mathematical inference from that timeout.
+All assertions passed. The order-3 value was also independently computed locally by literal minimax on undominated masks, obtaining 13 (165608 cached states; not needed by this proof). This is same-author cross-checking, not independent identity review. An initial q=7 trial timed out; the subsequent symmetry-reduced certificate succeeded (see linked theorem).
 
 ## Remaining questions
 
