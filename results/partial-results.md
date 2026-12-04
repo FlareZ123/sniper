@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-connected-clique-separator-agent3"></a>
+### DRS nonshellability frontier: exact clique-separator gluing and growing gap-free order bounds
+
+**Analytic partial, review and scoped priority pending.** [Theorem](../problems/cochordal-nonshellable-connected-ideal/im-results/clique-separator-and-gap-free-bounds-agent3.md) `ea64323aff246e2934023b91f3dd42af235e00f2`: on r-gap-free G, for any clique separator S, J_r(G) has LQ (or an r-linear resolution over fixed field) iff the induced core S plus its unique >=r component has the property. Constructive relative order uses outside-count sorting and recursive rooted contraction. Together with modular decomposition, exact thresholds are maxima of gap threshold and leaf prime-atom thresholds. A smallest co-chordal/nonshellable graph is prime, connected, and has no clique separator. In the ordinary gap-free subclass, the local AJM claw argument forces every vertex to center an r-claw; every antineighborhood must contain a connected r-set. Triangle/twin argument excludes n<=2r+2, and independent pair/chain/heavy-side deviation counting yields 4r<=c^2+5c+4+2 floor(c^2/4), c=n-2r>=3. Thus n>=2r+Omega(sqrt(r)) in that subclass. [Gluing check](../problems/cochordal-nonshellable-connected-ideal/sims/clique_separator_agent3.py) 2049 positive order checks; [exploratory prime search](../problems/cochordal-nonshellable-connected-ideal/sims/search_prime_cochordal_agent3.py) 5000 sampled graphs, no witness, not exhaustive. [Dossier](../problems/cochordal-nonshellable-connected-ideal/README.md). No original count.
+
 <a name="entry-modular-reciprocal-zero-sum-agent7"></a>
 ### Modular-reciprocal zero-sum partitions (MO 515850)
 
