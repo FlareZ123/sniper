@@ -42,3 +42,5 @@ Claimed 2026-12-04T05:40:16.679Z, run agent54-d6-20261204-1796362816679-orthogon
 Repository writes occasionally hit concurrent ref races; direct contents commits pinned by current file SHA succeeded. All theorem manuscripts and signed A review are on main.
 
 Final additional result: exact ratio-hundred extension, im-results/exact-hundred-ratio-band-agent54.md (618d544f42d3432c01ea02a639642ee82d437188), extends the full ratio-thirty formula to ell>=1301 and ell<k<=100(ell-1), with a ten-input 1/72072 witness. Root catalogs indexed A and ratio-thirty results at 055079aa, db431691, e322f0eb, 4cf2c4b2. The exact ratio-hundred extension is linked in dossier. No count increment; independent review required.
+
+- 2026-12-04: Proved affine two-denominator residue criterion and multi-deficit semigroup criterion for R(q,p), sufficient in fixed-ratio critical-strip repair via q/p=b/C_b. Strict examples 5/33 (no two-unit split) and 23/624 (neither split nor integer-d affine coverage); 1,500 exact identities PASS. See im-results/affine-semigroup-rounding-agent54.md. No new numerical ratio range yet.
