@@ -1,0 +1,610 @@
+{
+  "status": "PASS",
+  "scope": "exact conditional-binomial identities and zero-atom polynomial identity",
+  "parameters": 6,
+  "maximum_total": 160,
+  "binomial_rows": 966,
+  "partition_checks": 38400,
+  "exact_zero_ties": 147,
+  "records": [
+    {
+      "binomial_parameter": [
+        1,
+        10
+      ],
+      "selected_rows": [
+        {
+          "total": 0,
+          "mode": 0,
+          "top": 0,
+          "mass_numerator": 0,
+          "mass_denominator": 1,
+          "exact_zero_ties": 0,
+          "partition_checks": 0
+        },
+        {
+          "total": 1,
+          "mode": 0,
+          "top": 0,
+          "mass_numerator": 0,
+          "mass_denominator": 10,
+          "exact_zero_ties": 0,
+          "partition_checks": 0
+        },
+        {
+          "total": 2,
+          "mode": 0,
+          "top": 1,
+          "mass_numerator": 63,
+          "mass_denominator": 100,
+          "exact_zero_ties": 0,
+          "partition_checks": 1
+        },
+        {
+          "total": 3,
+          "mode": 0,
+          "top": 1,
+          "mass_numerator": 972,
+          "mass_denominator": 1000,
+          "exact_zero_ties": 0,
+          "partition_checks": 1
+        },
+        {
+          "total": 5,
+          "mode": 0,
+          "top": 2,
+          "mass_numerator": 156006,
+          "mass_denominator": 100000,
+          "exact_zero_ties": 0,
+          "partition_checks": 2
+        },
+        {
+          "total": 10,
+          "mode": 1,
+          "top": 5,
+          "mass_numerator": 21859231212,
+          "mass_denominator": 10000000000,
+          "exact_zero_ties": 0,
+          "partition_checks": 5
+        },
+        {
+          "total": 25,
+          "mode": 2,
+          "top": 12,
+          "mass_numerator": 43919512960602158275969260,
+          "mass_denominator": 10000000000000000000000000,
+          "exact_zero_ties": 0,
+          "partition_checks": 12
+        },
+        {
+          "total": 50,
+          "mode": 5,
+          "top": 25,
+          "mass_numerator": 644430545036306968760708896558134599182919139953592,
+          "mass_denominator": 100000000000000000000000000000000000000000000000000,
+          "exact_zero_ties": 0,
+          "partition_checks": 25
+        },
+        {
+          "total": 100,
+          "mode": 10,
+          "top": 50,
+          "mass_numerator": 95836734236675527190586953514016387692234766640174546893065889600119357352443007706246382760624172352,
+          "mass_denominator": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "exact_zero_ties": 0,
+          "partition_checks": 50
+        },
+        {
+          "total": 160,
+          "mode": 16,
+          "top": 80,
+          "mass_numerator": 124135664118246698572579131350409568387092958366542499948243228618985504379991980655467500750988431998839713554219533633807831570151777186531679097118591499953560,
+          "mass_denominator": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "exact_zero_ties": 0,
+          "partition_checks": 80
+        }
+      ]
+    },
+    {
+      "binomial_parameter": [
+        1,
+        4
+      ],
+      "selected_rows": [
+        {
+          "total": 0,
+          "mode": 0,
+          "top": 0,
+          "mass_numerator": 0,
+          "mass_denominator": 1,
+          "exact_zero_ties": 0,
+          "partition_checks": 0
+        },
+        {
+          "total": 1,
+          "mode": 0,
+          "top": 0,
+          "mass_numerator": 0,
+          "mass_denominator": 4,
+          "exact_zero_ties": 0,
+          "partition_checks": 0
+        },
+        {
+          "total": 2,
+          "mode": 0,
+          "top": 1,
+          "mass_numerator": 3,
+          "mass_denominator": 16,
+          "exact_zero_ties": 0,
+          "partition_checks": 1
+        },
+        {
+          "total": 3,
+          "mode": 1,
+          "top": 1,
+          "mass_numerator": 0,
+          "mass_denominator": 64,
+          "exact_zero_ties": 1,
+          "partition_checks": 1
+        },
+        {
+          "total": 5,
+          "mode": 1,
+          "top": 2,
+          "mass_numerator": 270,
+          "mass_denominator": 1024,
+          "exact_zero_ties": 0,
+          "partition_checks": 2
+        },
+        {
+          "total": 10,
+          "mode": 2,
+          "top": 5,
+          "mass_numerator": 583929,
+          "mass_denominator": 1048576,
+          "exact_zero_ties": 0,
+          "partition_checks": 5
+        },
+        {
+          "total": 25,
+          "mode": 6,
+          "top": 12,
+          "mass_numerator": 1489308323954760,
+          "mass_denominator": 1125899906842624,
+          "exact_zero_ties": 0,
+          "partition_checks": 12
+        },
+        {
+          "total": 50,
+          "mode": 12,
+          "top": 25,
+          "mass_numerator": 2860229341640579888699500064004,
+          "mass_denominator": 1267650600228229401496703205376,
+          "exact_zero_ties": 0,
+          "partition_checks": 25
+        },
+        {
+          "total": 100,
+          "mode": 25,
+          "top": 50,
+          "mass_numerator": 5793215139281365544356267229263398887545111786200764047619448,
+          "mass_denominator": 1606938044258990275541962092341162602522202993782792835301376,
+          "exact_zero_ties": 0,
+          "partition_checks": 50
+        },
+        {
+          "total": 160,
+          "mode": 40,
+          "top": 80,
+          "mass_numerator": 10307894867563701320414524556314200317483422181404102326107591381344090425888435736465613051687160,
+          "mass_denominator": 2135987035920910082395021706169552114602704522356652769947041607822219725780640550022962086936576,
+          "exact_zero_ties": 0,
+          "partition_checks": 80
+        }
+      ]
+    },
+    {
+      "binomial_parameter": [
+        1,
+        3
+      ],
+      "selected_rows": [
+        {
+          "total": 0,
+          "mode": 0,
+          "top": 0,
+          "mass_numerator": 0,
+          "mass_denominator": 1,
+          "exact_zero_ties": 0,
+          "partition_checks": 0
+        },
+        {
+          "total": 1,
+          "mode": 0,
+          "top": 0,
+          "mass_numerator": 0,
+          "mass_denominator": 3,
+          "exact_zero_ties": 0,
+          "partition_checks": 0
+        },
+        {
+          "total": 2,
+          "mode": 1,
+          "top": 1,
+          "mass_numerator": 0,
+          "mass_denominator": 9,
+          "exact_zero_ties": 1,
+          "partition_checks": 1
+        },
+        {
+          "total": 3,
+          "mode": 1,
+          "top": 1,
+          "mass_numerator": 0,
+          "mass_denominator": 27,
+          "exact_zero_ties": 0,
+          "partition_checks": 1
+        },
+        {
+          "total": 5,
+          "mode": 2,
+          "top": 2,
+          "mass_numerator": 0,
+          "mass_denominator": 243,
+          "exact_zero_ties": 1,
+          "partition_checks": 2
+        },
+        {
+          "total": 10,
+          "mode": 3,
+          "top": 5,
+          "mass_numerator": 11136,
+          "mass_denominator": 59049,
+          "exact_zero_ties": 0,
+          "partition_checks": 5
+        },
+        {
+          "total": 25,
+          "mode": 8,
+          "top": 12,
+          "mass_numerator": 420853514240,
+          "mass_denominator": 847288609443,
+          "exact_zero_ties": 0,
+          "partition_checks": 12
+        },
+        {
+          "total": 50,
+          "mode": 17,
+          "top": 25,
+          "mass_numerator": 712447045674603072454656,
+          "mass_denominator": 717897987691852588770249,
+          "exact_zero_ties": 1,
+          "partition_checks": 25
+        },
+        {
+          "total": 100,
+          "mode": 33,
+          "top": 50,
+          "mass_numerator": 939457291170958964463773790425406812492006424576,
+          "mass_denominator": 515377520732011331036461129765621272702107522001,
+          "exact_zero_ties": 0,
+          "partition_checks": 50
+        },
+        {
+          "total": 160,
+          "mode": 53,
+          "top": 80,
+          "mass_numerator": 56131500744312861401587348069753693425302126184130529951399458306470791086080,
+          "mass_denominator": 21847450052839212624230656502990235142567050104912751880812823948662932355201,
+          "exact_zero_ties": 0,
+          "partition_checks": 80
+        }
+      ]
+    },
+    {
+      "binomial_parameter": [
+        3,
+        8
+      ],
+      "selected_rows": [
+        {
+          "total": 0,
+          "mode": 0,
+          "top": 0,
+          "mass_numerator": 0,
+          "mass_denominator": 1,
+          "exact_zero_ties": 0,
+          "partition_checks": 0
+        },
+        {
+          "total": 1,
+          "mode": 0,
+          "top": 0,
+          "mass_numerator": 0,
+          "mass_denominator": 8,
+          "exact_zero_ties": 0,
+          "partition_checks": 0
+        },
+        {
+          "total": 2,
+          "mode": 1,
+          "top": 1,
+          "mass_numerator": 0,
+          "mass_denominator": 64,
+          "exact_zero_ties": 0,
+          "partition_checks": 1
+        },
+        {
+          "total": 3,
+          "mode": 1,
+          "top": 1,
+          "mass_numerator": 0,
+          "mass_denominator": 512,
+          "exact_zero_ties": 0,
+          "partition_checks": 1
+        },
+        {
+          "total": 5,
+          "mode": 2,
+          "top": 2,
+          "mass_numerator": 0,
+          "mass_denominator": 32768,
+          "exact_zero_ties": 0,
+          "partition_checks": 2
+        },
+        {
+          "total": 10,
+          "mode": 4,
+          "top": 5,
+          "mass_numerator": 74418750,
+          "mass_denominator": 1073741824,
+          "exact_zero_ties": 0,
+          "partition_checks": 5
+        },
+        {
+          "total": 25,
+          "mode": 9,
+          "top": 12,
+          "mass_numerator": 8648195299255371093750,
+          "mass_denominator": 37778931862957161709568,
+          "exact_zero_ties": 0,
+          "partition_checks": 12
+        },
+        {
+          "total": 50,
+          "mode": 19,
+          "top": 25,
+          "mass_numerator": 748446712083295093699647445678710937500000000,
+          "mass_denominator": 1427247692705959881058285969449495136382746624,
+          "exact_zero_ties": 0,
+          "partition_checks": 25
+        },
+        {
+          "total": 100,
+          "mode": 37,
+          "top": 50,
+          "mass_numerator": 2174117566348128418226798748362481381850732084261189336871211708057671785354614257812500000,
+          "mass_denominator": 2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376,
+          "exact_zero_ties": 0,
+          "partition_checks": 50
+        },
+        {
+          "total": 160,
+          "mode": 60,
+          "top": 80,
+          "mass_numerator": 5020320615758878931833872764221999682585693789176205964574973120371071760872724278495987672980792044900855142230966521310620009899139404296875000,
+          "mass_denominator": 3121748550315992231381597229793166305748598142664971150859156959625371738819765620120306103063491971159826931121406622895447975679288285306290176,
+          "exact_zero_ties": 0,
+          "partition_checks": 80
+        }
+      ]
+    },
+    {
+      "binomial_parameter": [
+        5,
+        11
+      ],
+      "selected_rows": [
+        {
+          "total": 0,
+          "mode": 0,
+          "top": 0,
+          "mass_numerator": 0,
+          "mass_denominator": 1,
+          "exact_zero_ties": 0,
+          "partition_checks": 0
+        },
+        {
+          "total": 1,
+          "mode": 0,
+          "top": 0,
+          "mass_numerator": 0,
+          "mass_denominator": 11,
+          "exact_zero_ties": 0,
+          "partition_checks": 0
+        },
+        {
+          "total": 2,
+          "mode": 1,
+          "top": 1,
+          "mass_numerator": 0,
+          "mass_denominator": 121,
+          "exact_zero_ties": 0,
+          "partition_checks": 1
+        },
+        {
+          "total": 3,
+          "mode": 1,
+          "top": 1,
+          "mass_numerator": 0,
+          "mass_denominator": 1331,
+          "exact_zero_ties": 0,
+          "partition_checks": 1
+        },
+        {
+          "total": 5,
+          "mode": 2,
+          "top": 2,
+          "mass_numerator": 0,
+          "mass_denominator": 161051,
+          "exact_zero_ties": 0,
+          "partition_checks": 2
+        },
+        {
+          "total": 10,
+          "mode": 5,
+          "top": 5,
+          "mass_numerator": 0,
+          "mass_denominator": 25937424601,
+          "exact_zero_ties": 1,
+          "partition_checks": 5
+        },
+        {
+          "total": 25,
+          "mode": 11,
+          "top": 12,
+          "mass_numerator": 947538045360000000000000,
+          "mass_denominator": 108347059433883722041830251,
+          "exact_zero_ties": 0,
+          "partition_checks": 12
+        },
+        {
+          "total": 50,
+          "mode": 23,
+          "top": 25,
+          "mass_numerator": 411947180567266291611123600000000000000000000000000,
+          "mass_denominator": 11739085287969531650666649599035831993898213898723001,
+          "exact_zero_ties": 0,
+          "partition_checks": 25
+        },
+        {
+          "total": 100,
+          "mode": 45,
+          "top": 50,
+          "mass_numerator": 12418312118333822565476727237426247125316489624006464971520000000000000000000000000000000000000000000000,
+          "mass_denominator": 137806123398222701841183371720896367762643312000384664331464775521549852095523076769401159497458526446001,
+          "exact_zero_ties": 0,
+          "partition_checks": 50
+        },
+        {
+          "total": 160,
+          "mode": 73,
+          "top": 80,
+          "mass_numerator": 7154811246791675044686866449563668792935779315332432793052347003081346283084038319746131840000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "mass_denominator": 41959434391137827383599616413062734234385253952307713759192486076840633894747383171680769040812663479969046479448282296393018400636585431393468057723398066173377993601,
+          "exact_zero_ties": 0,
+          "partition_checks": 80
+        }
+      ]
+    },
+    {
+      "binomial_parameter": [
+        19,
+        40
+      ],
+      "selected_rows": [
+        {
+          "total": 0,
+          "mode": 0,
+          "top": 0,
+          "mass_numerator": 0,
+          "mass_denominator": 1,
+          "exact_zero_ties": 0,
+          "partition_checks": 0
+        },
+        {
+          "total": 1,
+          "mode": 0,
+          "top": 0,
+          "mass_numerator": 0,
+          "mass_denominator": 40,
+          "exact_zero_ties": 0,
+          "partition_checks": 0
+        },
+        {
+          "total": 2,
+          "mode": 1,
+          "top": 1,
+          "mass_numerator": 0,
+          "mass_denominator": 1600,
+          "exact_zero_ties": 0,
+          "partition_checks": 1
+        },
+        {
+          "total": 3,
+          "mode": 1,
+          "top": 1,
+          "mass_numerator": 0,
+          "mass_denominator": 64000,
+          "exact_zero_ties": 0,
+          "partition_checks": 1
+        },
+        {
+          "total": 5,
+          "mode": 2,
+          "top": 2,
+          "mass_numerator": 0,
+          "mass_denominator": 102400000,
+          "exact_zero_ties": 0,
+          "partition_checks": 2
+        },
+        {
+          "total": 10,
+          "mode": 5,
+          "top": 5,
+          "mass_numerator": 0,
+          "mass_denominator": 10485760000000000,
+          "exact_zero_ties": 0,
+          "partition_checks": 5
+        },
+        {
+          "total": 25,
+          "mode": 12,
+          "top": 12,
+          "mass_numerator": 0,
+          "mass_denominator": 11258999068426240000000000000000000000000,
+          "exact_zero_ties": 0,
+          "partition_checks": 12
+        },
+        {
+          "total": 50,
+          "mode": 24,
+          "top": 25,
+          "mass_numerator": 838958834917111853929951178291106533888797387191749039699791545823231049246052,
+          "mass_denominator": 126765060022822940149670320537600000000000000000000000000000000000000000000000000,
+          "exact_zero_ties": 0,
+          "partition_checks": 25
+        },
+        {
+          "total": 100,
+          "mode": 47,
+          "top": 50,
+          "mass_numerator": 252890030332176598059738255256887105881521272994601615420593368933185997564035482641768754430218933170789165397679213542585767369143259096217517110356399546144,
+          "mass_denominator": 16069380442589902755419620923411626025222029937827928353013760000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "exact_zero_ties": 0,
+          "partition_checks": 50
+        },
+        {
+          "total": 160,
+          "mode": 76,
+          "top": 80,
+          "mass_numerator": 704636075102594732904871852556244814017603671229395372389678211016599689257732330961053542280019607930656911593577780270634434101464900053805615132336870394023020555445339318473586854590315120990176365656337856141365757956513820239908870197314072716493660,
+          "mass_denominator": 21359870359209100823950217061695521146027045223566527699470416078222197257806405500229620869365760000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "exact_zero_ties": 0,
+          "partition_checks": 80
+        }
+      ]
+    }
+  ],
+  "asymptotic_claims": "proved analytically in the manuscript; not inferred here",
+  "zero_atom_symbolic": {
+    "verified": true,
+    "variables": [
+      "p",
+      "theta",
+      "exp(-lambda)"
+    ],
+    "normalized_bracket": "theta*p*exp(-lambda)-(1-theta)",
+    "method": "formal integer polynomial identity"
+  }
+}
