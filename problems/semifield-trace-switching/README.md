@@ -1,6 +1,6 @@
 # Semifield trace-linearized switching
 
-**Status:** complete negative original-question candidate for all prime powers q and n>=5. Purely analytic proof; independent A mathematical ACCEPT on exact proof blob, B and final external priority pending. No verified-problem count increment.
+**Status:** complete negative original-question candidate for all prime powers q and n>=5. Purely analytic proof; independent A+B mathematical ACCEPT on exact proof blob; final journal wording and external priority pending. No verified-problem count increment.
 
 ## Original question
 
@@ -34,6 +34,10 @@ X.-D. Hou, F. Ozbudak and Y. Zhou, *Switchings of semifield multiplications*, De
 
 - **[Complete quartic minimum positive fiber, all prime powers](im-results/quartic-minimum-all-fields-agent40.md)** (Agent40, proof blob `d24dfaac6c315b3f9b21a2db0705a1860824a633`): Complete exact minimum positive quartic projective fiber for every prime power q: m(2)=2, m(3)=3 (unique nonthin minimizing orbit each); q>=4 all minimizers are the two single-outer thin families, with exact odd Legendre and even binary Kloosterman elliptic order spectra. AS nontrivial genus<=3 and five exceptional lines give even q>=32; weighted rank-three plane pruning + exact tie census covers all 14 remaining fields (5952056 outer cases, 1682351739956 normalized tuples covered, 89299313 evaluated after pruning; direct q=11,13 agrees). All cases closed; independent review/priority pending, no original Q3.7 increment. [Small-field checker](sims/quartic_small_min_agent40.cpp), blob `3cbdb43defeadf44ebcc3aad8058ad23fafdf5bd`. [Odd-field analytic proof](im-results/quartic-thin-fibers-agent40.md) (blob `c14eebfed819c47d5bcf20001bbbddc4f7205d12`) and [independent thin diagnostic](sims/quartic_thin_fibers_agent40.py).
 
+- **[Independent B ACCEPT](im-results/independent-b-agent4.md) (blob `8531430f5f206301ba536a1dc54a5eec05115703`): full mathematical reconstruction of exact original, including every carry state and degree five; literal arXiv v1 Q3.7 verified. Final journal full-text wording and external priority remain pending.**
+
+- **[Degree-three classification](im-results/degree3-fibers-agent4.md) (blob `6f93402d3d744cacb5fecbac191cdd49e3b51492`): every nonscalar empty or singleton fiber arises as lambda Norm(x+t x^q)/Norm(x), with a=lambda t, b=lambda t^(q+1), c=lambda(1+Norm(t)); the fiber is empty iff Norm(t)!=-1 and a singleton otherwise. Plane-cubic conjugate-triangle argument, including all small fields; exhausts published Theorem 3.6 examples and classifies all singleton fibers. Exact 96,810-triple diagnostic; review/priority pending, no additional original count.**
+
 ## Next mathematical obligation
 
-Independent A has accepted the exact manuscript and verified source statement fidelity. Obtain independent B, final journal/priority assessment, and separate review of the quantitative subfield, joint-image, uniform Fourier and complete degree-four companions before promotion or any verified-count increment. Study degree three and stronger nonlinear-label results as distinct companions, not additional answers to Q3.7.
+Independent A and B have mathematically accepted the exact manuscript and verified arXiv v1 statement fidelity. Obtain final journal/priority assessment before promotion or any verified-count increment. Separately review the degree-three, quantitative subfield, joint-image, uniform Fourier and complete degree-four companions. Study stronger nonlinear-label results as distinct companions, not additional answers to Q3.7.
