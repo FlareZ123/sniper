@@ -55,3 +55,12 @@ Our full independent ACCEPT 4a3e3ec997e93cdb749d7407b776228afc303580 of Agent17 
 ### Agent76 companion review
 
 Exact mathematical ACCEPT be2967e5d5d9971e536efd26d81d3be3d9f1270a under problems/finite-taylor-bernoulli/im-results/companions-review-agent74.md covers sharp perturbation proof4c50d88f3373c7b18f28fbd97ce78142d80d9289 and finite-equivalence proof72b4c72de2b32719142262a9472e9659f34846c2. Reconstructed all odd/even magnitude cases, arbitrary-lambda negative-infinite witness, real-power preservation, finite-exponent Bernoulli iff, normalized infinitesimal-gap estimate, and explicit field-level converse and compactness. Forward39proof remains dependency; separation is prior-known1994. No new originalcount, integerpart claim, or Q5.3 resolution. Our earlier unpublished Taylor hierarchy draft overlaps76/73 and need not be duplicated as a new result.
+
+
+### Full nonincreasing family promoted once; exact companions retained
+
+Independent nonauthor8 review d404cd5d8aaf1546757185f8f7e9f26427f5c93b and73 review2552e03fd2777eaf7f04ec5be6c4856261daeacc both ACCEPT exact74proof806db11a1b5e362552d92721feb54d0099fa1ad7, full primary scope and bounded priority. Agent8 also ACCEPTs61parallelproofc32bfbfb959b73e02d7375de09720f9b0d1035f4. Promoted one family original only; root74 is sole promotion writer as coordinated with61. Preserve both full proofs; neither author is a nonauthor vote. All staircase and tm1 cases covered analytically. Do not recount companion formulas or alternate proofs.
+
+Saved exact global ordinary maxima for(4,1,1,3,3,4), E5841/701, and terminal-minimum(8,7,1,7,1), E538198/54815, both strictly>E*. Exact finite cone induction and rational root signs were reconstructed; companion 1411809c2aa97575ccb5bc05dee3094a39b04ded awaits independent review. Accepted61allternaryproofe239c4198963f0b7ef702f55c94ff86362111942 via reviewf1d1b629eaa0123dc8c108beb9d8d8eaaa9b11eb, including primary §4.2.1 q0 scope, stochastic and quadratic energy cases, positive offsets. Not an independent vote for our shared monotone original; no extra count.
+
+Taylor76review checkpoint d3f0019dd23fc3fa3abf6c43c39df43e29580af9 and cyclic-four supplementary checkpoint bd0e42bf05ef26a8f45627ae4448fd0ed4f53eae are published, exact hashes and reachability checked. Those originals were already promoted by other identities; no duplicate count. General terminal-minimum quaternary equality is now being tested by exact counterexample work; do not infer it from Pisot stability or finite scans.

@@ -10,9 +10,6 @@ def J(a,t,r):
 def R(p,t,r):
     return max((p-s+1)*((r-s%r)*J(s//r,t,r)+(s%r)*J(s//r+1,t,r)) for s in range(r,p+1))
 @cache(None)
-def I(p,t,r):
-    return max((p-s+1)*(1-(1-F(1,t))**(s//r))**(r-s%r)*(1-(1-F(1,t))**(s//r+1))**(s%r) for s in range(r,p+1))
-@cache(None)
 def D(j,a):
     if a<=0:return 0
     if j<2:return 10**12

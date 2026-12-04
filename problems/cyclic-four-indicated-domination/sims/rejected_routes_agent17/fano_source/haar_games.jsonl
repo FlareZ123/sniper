@@ -1,0 +1,39 @@
+{"first_selected": 0, "active_vertices": 2, "states": 4, "remaining_game_value": 2, "seconds": 2.3e-07, "n_per_side": 3, "k": 2, "gamma_i": 3, "gap": 0, "normalized_k_class": [2]}
+{"first_selected": 0, "active_vertices": 4, "states": 16, "remaining_game_value": 3, "seconds": 4.61e-07, "n_per_side": 4, "k": 2, "gamma_i": 4, "gap": 0, "normalized_k_class": [2, 3]}
+{"first_selected": 0, "active_vertices": 6, "states": 64, "remaining_game_value": 4, "seconds": 1.473e-06, "n_per_side": 5, "k": 2, "gamma_i": 5, "gap": 0, "normalized_k_class": [2, 3, 4]}
+{"first_selected": 0, "active_vertices": 8, "states": 256, "remaining_game_value": 5, "seconds": 5.561e-06, "n_per_side": 6, "k": 2, "gamma_i": 6, "gap": 0, "normalized_k_class": [2, 5]}
+{"first_selected": 0, "active_vertices": 8, "states": 256, "remaining_game_value": 5, "seconds": 5.601e-06, "n_per_side": 6, "k": 3, "gamma_i": 6, "gap": 0, "normalized_k_class": [3, 4]}
+{"first_selected": 0, "active_vertices": 10, "states": 1024, "remaining_game_value": 6, "seconds": 2.5127e-05, "n_per_side": 7, "k": 2, "gamma_i": 7, "gap": 0, "normalized_k_class": [2, 4, 6]}
+{"first_selected": 0, "active_vertices": 10, "states": 1024, "remaining_game_value": 7, "seconds": 2.5237e-05, "n_per_side": 7, "k": 3, "gamma_i": 8, "gap": 1, "normalized_k_class": [3, 5]}
+{"first_selected": 0, "active_vertices": 12, "states": 4096, "remaining_game_value": 7, "seconds": 0.000217178, "n_per_side": 8, "k": 2, "gamma_i": 8, "gap": 0, "normalized_k_class": [2, 7]}
+{"first_selected": 0, "active_vertices": 12, "states": 4096, "remaining_game_value": 7, "seconds": 0.000116749, "n_per_side": 8, "k": 3, "gamma_i": 8, "gap": 0, "normalized_k_class": [3, 6]}
+{"first_selected": 0, "active_vertices": 12, "states": 4096, "remaining_game_value": 7, "seconds": 0.000212369, "n_per_side": 8, "k": 4, "gamma_i": 8, "gap": 0, "normalized_k_class": [4, 5]}
+{"first_selected": 0, "active_vertices": 14, "states": 16384, "remaining_game_value": 8, "seconds": 0.000609285, "n_per_side": 9, "k": 2, "gamma_i": 9, "gap": 0, "normalized_k_class": [2, 5, 8]}
+{"first_selected": 0, "active_vertices": 14, "states": 16384, "remaining_game_value": 8, "seconds": 0.000539083, "n_per_side": 9, "k": 3, "gamma_i": 9, "gap": 0, "normalized_k_class": [3, 4, 6, 7]}
+{"first_selected": 0, "active_vertices": 16, "states": 65536, "remaining_game_value": 9, "seconds": 0.00259516, "n_per_side": 10, "k": 2, "gamma_i": 10, "gap": 0, "normalized_k_class": [2, 9]}
+{"first_selected": 0, "active_vertices": 16, "states": 65536, "remaining_game_value": 9, "seconds": 0.0026073, "n_per_side": 10, "k": 3, "gamma_i": 10, "gap": 0, "normalized_k_class": [3, 4, 7, 8]}
+{"first_selected": 0, "active_vertices": 16, "states": 65536, "remaining_game_value": 9, "seconds": 0.00258745, "n_per_side": 10, "k": 5, "gamma_i": 10, "gap": 0, "normalized_k_class": [5, 6]}
+{"first_selected": 0, "active_vertices": 18, "states": 262144, "remaining_game_value": 10, "seconds": 0.0207892, "n_per_side": 11, "k": 2, "gamma_i": 11, "gap": 0, "normalized_k_class": [2, 6, 10]}
+{"first_selected": 0, "active_vertices": 18, "states": 262144, "remaining_game_value": 10, "seconds": 0.0128348, "n_per_side": 11, "k": 3, "gamma_i": 11, "gap": 0, "normalized_k_class": [3, 4, 5, 7, 8, 9]}
+{"first_selected": 0, "active_vertices": 20, "states": 1048576, "remaining_game_value": 11, "seconds": 0.074931, "n_per_side": 12, "k": 2, "gamma_i": 12, "gap": 0, "normalized_k_class": [2, 11]}
+{"first_selected": 0, "active_vertices": 20, "states": 1048576, "remaining_game_value": 11, "seconds": 0.0508327, "n_per_side": 12, "k": 3, "gamma_i": 12, "gap": 0, "normalized_k_class": [3, 10]}
+{"first_selected": 0, "active_vertices": 20, "states": 1048576, "remaining_game_value": 11, "seconds": 0.0540695, "n_per_side": 12, "k": 4, "gamma_i": 12, "gap": 0, "normalized_k_class": [4, 9]}
+{"first_selected": 0, "active_vertices": 20, "states": 1048576, "remaining_game_value": 11, "seconds": 0.0549807, "n_per_side": 12, "k": 5, "gamma_i": 12, "gap": 0, "normalized_k_class": [5, 8]}
+{"first_selected": 0, "active_vertices": 20, "states": 1048576, "remaining_game_value": 11, "seconds": 0.0514436, "n_per_side": 12, "k": 6, "gamma_i": 12, "gap": 0, "normalized_k_class": [6, 7]}
+{"first_selected": 0, "active_vertices": 22, "states": 4194304, "remaining_game_value": 12, "seconds": 0.239941, "n_per_side": 13, "k": 2, "gamma_i": 13, "gap": 0, "normalized_k_class": [2, 7, 12]}
+{"first_selected": 0, "active_vertices": 22, "states": 4194304, "remaining_game_value": 12, "seconds": 0.244159, "n_per_side": 13, "k": 3, "gamma_i": 13, "gap": 0, "normalized_k_class": [3, 5, 6, 8, 9, 11]}
+{"first_selected": 0, "active_vertices": 22, "states": 4194304, "remaining_game_value": 12, "seconds": 0.234606, "n_per_side": 13, "k": 4, "gamma_i": 13, "gap": 0, "normalized_k_class": [4, 10]}
+{"first_selected": 0, "active_vertices": 24, "states": 16777216, "remaining_game_value": 13, "seconds": 1.00282, "n_per_side": 14, "k": 2, "gamma_i": 14, "gap": 0, "normalized_k_class": [2, 13]}
+{"first_selected": 0, "active_vertices": 24, "states": 16777216, "remaining_game_value": 13, "seconds": 1.04352, "n_per_side": 14, "k": 3, "gamma_i": 14, "gap": 0, "normalized_k_class": [3, 5, 10, 12]}
+{"first_selected": 0, "active_vertices": 24, "states": 16777216, "remaining_game_value": 13, "seconds": 1.02532, "n_per_side": 14, "k": 4, "gamma_i": 14, "gap": 0, "normalized_k_class": [4, 6, 9, 11]}
+{"first_selected": 0, "active_vertices": 24, "states": 16777216, "remaining_game_value": 13, "seconds": 1.02145, "n_per_side": 14, "k": 7, "gamma_i": 14, "gap": 0, "normalized_k_class": [7, 8]}
+{"first_selected": 0, "active_vertices": 26, "states": 67108864, "remaining_game_value": 14, "seconds": 4.40826, "n_per_side": 15, "k": 2, "gamma_i": 15, "gap": 0, "normalized_k_class": [2, 8, 14]}
+{"first_selected": 0, "active_vertices": 26, "states": 67108864, "remaining_game_value": 14, "seconds": 4.91114, "n_per_side": 15, "k": 3, "gamma_i": 15, "gap": 0, "normalized_k_class": [3, 7, 9, 13]}
+{"first_selected": 0, "active_vertices": 26, "states": 67108864, "remaining_game_value": 14, "seconds": 4.94225, "n_per_side": 15, "k": 4, "gamma_i": 15, "gap": 0, "normalized_k_class": [4, 12]}
+{"first_selected": 0, "active_vertices": 26, "states": 67108864, "remaining_game_value": 14, "seconds": 4.75615, "n_per_side": 15, "k": 5, "gamma_i": 15, "gap": 0, "normalized_k_class": [5, 11]}
+{"first_selected": 0, "active_vertices": 26, "states": 67108864, "remaining_game_value": 14, "seconds": 4.62398, "n_per_side": 15, "k": 6, "gamma_i": 15, "gap": 0, "normalized_k_class": [6, 10]}
+{"first_selected": 0, "active_vertices": 28, "states": 268435456, "remaining_game_value": 15, "seconds": 20.8956, "n_per_side": 16, "k": 2, "gamma_i": 16, "gap": 0, "normalized_k_class": [2, 15]}
+{"first_selected": 0, "active_vertices": 28, "states": 268435456, "remaining_game_value": 15, "seconds": 20.9537, "n_per_side": 16, "k": 3, "gamma_i": 16, "gap": 0, "normalized_k_class": [3, 6, 11, 14]}
+{"first_selected": 0, "active_vertices": 28, "states": 268435456, "remaining_game_value": 15, "seconds": 21.7556, "n_per_side": 16, "k": 4, "gamma_i": 16, "gap": 0, "normalized_k_class": [4, 5, 12, 13]}
+{"first_selected": 0, "active_vertices": 28, "states": 268435456, "remaining_game_value": 15, "seconds": 20.9535, "n_per_side": 16, "k": 7, "gamma_i": 16, "gap": 0, "normalized_k_class": [7, 10]}
+{"first_selected": 0, "active_vertices": 28, "states": 268435456, "remaining_game_value": 15, "seconds": 20.5994, "n_per_side": 16, "k": 8, "gamma_i": 16, "gap": 0, "normalized_k_class": [8, 9]}

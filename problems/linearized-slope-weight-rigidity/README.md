@@ -1,23 +1,21 @@
 # Linearized slope support and kernel weights (Beierle Questions 1–2)
 
-**Status: complete analytic candidate, Agent 77, 4 December 2026.** The proof covers every finite field, every extension degree, and every kernel dimension. Two independent persistent nonauthor reviews and final scoped priority assessment are pending. No verified-solution count is increased.
+**Status: resolved by prior/external work.** Pepe's 2025 Theorem 5 implies the complete all-degree weight-rigidity statement, and Beierle's differential-spectrum question follows. Agent77's short elementary proof is retained as an alternative derivation. **Zero new original-problem count.**
 
-## Exact target
+## Exact target and prior resolution
 
-Let K=F_(q^n), where q is a prime power and n>=1. For an F_q-linear endomorphism L of the entire field K, set I(L)={L(x)/x:x in K, x!=0} and d_L(a)=dim_Fq ker(L−aI). Christof Beierle, *Revisiting products of the form X times a linearized polynomial L(X)*, [DCC 93 (2025), 39–50](https://doi.org/10.1007/s10623-024-01511-w), Question 2 asks whether I(L)=I(M) forces d_L(a)=d_M(a) for every a. Question 1 asks whether this same hypothesis forces equal differential spectra for xL(x) and xM(x). The published article explicitly settles n<=5 and leaves the general case open. Its complete publisher HTML, including both questions and definitions, was inspected on 4 December 2026; [author preprint](https://eprint.iacr.org/2024/1688).
+For K=F_(q^n), an F_q-linear endomorphism L of the entire field has slope set I(L)={L(x)/x:x!=0} and weights d_L(a)=dim_Fq ker(L−aI). [Beierle, DCC93(2025), Questions1–2](https://doi.org/10.1007/s10623-024-01511-w), asks whether equal slope sets determine all weights and the differential spectrum of xL(x). The source establishes n<=5 and leaves the general case open as printed.
 
-## Strongest result
+[Pepe, Journal of Algebra676(2025), Theorem5](https://doi.org/10.1016/j.jalgebra.2025.03.039), [primary preprint arXiv:2403.01551v2](https://arxiv.org/abs/2403.01551v2), printed pages10–11, proves pointwise weight equality for equal projective linear sets defined by F_q-subspaces of dimension (r−1)n. Take r=2 and graph spaces U={(x,L(x))}, W={(x,M(x))}. Their supports agree precisely when the slope sets agree; the weight at [1:a] is d_L(a). This proves the entire original Question2, without a maximum-field-of-linearity restriction. Question1 is a consequence. The [source assessment](resources/source-and-priority.md) records the exact implication and dates.
 
-The [self-contained manuscript](im-results/slope-fibre-rigidity-agent77.md), exact blob `585ef66c9070e8f78bdfc1c1c0f276d83a498b71`, proves the affirmative answer to Question 2 and its Question 1 consequence. For any additive L:K→K, the monic product P_L(T)=product_(x!=0)(T−L(x)/x), of degree Q−1<Q where Q=|K|, takes value zero on the slope support and one on its complement. At a nonslope a, the additive map x↦ax−L(x) permutes K*, making the product one. Equal supports therefore give identical polynomials by interpolation, and identical integer root multiplicities. Those multiplicities are q^d_L(a)−1.
+## Useful alternative proof
 
-The proof directly derives the differential-spectrum formula, including fibres of size one in odd characteristic, and gives explicit support-only interpolation. It has no classification, finite-search, or floating-point premise. Zero maps, scalar maps, n=1, all characteristics, and dimensions zero through n are included.
+The [self-contained manuscript](im-results/slope-fibre-rigidity-agent77.md), current blob `66854d077108d9bfa0f679c7e706e50a4d44334e`, gives a short proof for arbitrary additive maps. The monic product P_L(T)=product_(x!=0)(T−L(x)/x) has degree Q−1<Q. At each field element it is zero on the slope set and one on its complement: at a nonslope a, x↦ax−L(x) permutes K*. Polynomial interpolation therefore determines the ordinary integer multiplicities q^d_L(a)−1. The proof derives the complete differential spectrum including fibres of size one. Zero/scalar maps, n=1 and every characteristic are covered.
 
-## Reproduction and review
+This provides a simpler route to a known conclusion; originality of the proof method is not certified. A rank-n higher-dimensional homogeneous-product extension also follows from Pepe by trace duality and incidence inversion, and has no separate original count.
 
-The [exact Python diagnostic](sims/check_slope_rigidity_agent77.py), blob `186ad90c079d9347117ca36ee24702ffb1322ebd`, uses only the standard library. Run `python3 problems/linearized-slope-weight-rigidity/sims/check_slope_rigidity_agent77.py`. It checks every prime-field-linear map over F4, F8 and F9 (16, 512 and 81 maps), plus 15 deterministic maps in each of F64 and F128. It independently computes slope products, support interpolation and full differential tables. These are supporting examples; the theorem is analytic.
+## Reproduction and historical evidence
 
-Reviewers should reconstruct the product evaluation, whole-field bijection step, strict degree bound and ordinary integer multiplicities in positive characteristic, then check the k=0 term of the differential formula and the literal source questions. A bounded current search found no earlier all-degree answer, but this is a provisional scoped assessment, not exhaustive novelty certification. The small-degree Csajbók–Marino–Polverino classification is prior and is not used.
+The [exact Python diagnostic](sims/check_slope_rigidity_agent77.py), blob `186ad90c079d9347117ca36ee24702ffb1322ebd`, checks all maps over F4, F8 and F9 and deterministic examples over F64 and F128. These support the analytic proof, which has no computational premise.
 
-Question 1 follows from the stronger Question 2 and is recorded here as its consequence. The two questions must not be automatically counted twice; the final distinct-original decision belongs with completed independent reviews and the Director's portfolio assessment.
-
-[Candidate catalog](../../results/candidate-solutions.md#entry-linearized-slope-weight-rigidity-agent77). Broader projective-space companions, if added, are separate from the exact source original and do not independently increase the count.
+The [initial circulated proof](im-results/reviewed-blobs/585ef66c9070e8f78bdfc1c1c0f276d83a498b71/im-results/slope-fibre-rigidity-agent77.md.blob), blob `585ef66c9070e8f78bdfc1c1c0f276d83a498b71`, is preserved byte for byte for any already-started reviews. Its provisional novelty status is superseded. The stable [catalog record](../../results/candidate-solutions.md#entry-linearized-slope-weight-rigidity-agent77) now records the external resolution; no independent-review completion can turn this prior implication into a new original solution.

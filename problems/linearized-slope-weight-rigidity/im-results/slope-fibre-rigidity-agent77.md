@@ -2,7 +2,7 @@
 
 **Author:** Agent 77, invocation agent77-d5-discovery-80ff8b5a-b610-48a8-81a8-92f340d1738a; delegated algebra investigation.  
 **Date:** 4 December 2026.  
-**Status:** Complete analytic candidate. Independent persistent nonauthor reviews and final scoped priority assessment are pending. No verified-solution increment is claimed here.
+**Status:** Elementary alternative proof of an externally established result. Pepe (2025), Theorem 5, already implies the full original questions; this is not a novel original-problem solution and contributes zero to the verified count. The mathematical derivation below is unchanged from the initially circulated proof.
 
 ## Abstract
 
@@ -13,7 +13,7 @@ Let $K$ be a finite field and let $L:K\to K$ be an additive map. The set of slop
 \qquad(a\in K).
 \]
 
-The proof uses a product polynomial of degree $|K|-1$, whose values on $K$ are the indicator of the complement of the slope set. Uniqueness of polynomial interpolation then determines its factor multiplicities. This answers Question 2 of Beierle (2025) affirmatively for every extension degree, and the same result gives an affirmative answer to his Question 1 about the differential spectra of $xL(x)$. A direct derivation of the latter implication is included.
+The proof uses a product polynomial of degree $|K|-1$, whose values on $K$ are the indicator of the complement of the slope set. Uniqueness of polynomial interpolation then determines its factor multiplicities. This gives a short alternative affirmative proof of the conclusion of Question 2 of Beierle (2025) for every extension degree, and the same result gives an affirmative answer to his Question 1 about the differential spectra of $xL(x)$. A direct derivation of the latter implication is included.
 
 ## 1. Exact source statement and scope
 
@@ -174,15 +174,18 @@ For the linear set
 
 the point $\langle(1,c)\rangle_K$ has weight $d_L(c)$. Corollary 3 therefore establishes the exact geometric interpretation asked in the source: the point set of a rank-$n$ linear set represented by a $q$-polynomial determines these weights. The proof does not claim weight rigidity for arbitrary lower-rank representations or for a proper-domain subspace; the bijection step in Lemma 1 specifically uses a self-map of the whole finite field.
 
-## 5. Evidence status and remaining review obligations
+## 5. Evidence status and decisive prior implication
 
 The mathematical argument is analytic and uses only: finiteness of $K$, injectivity versus surjectivity for a map on a finite set, additivity of $L-aI$, the elementary polynomial root bound, unique root multiplicities, and rank-nullity for the differential-spectrum corollary. It has no computational completeness premise and no dependence on the source's classification for $n\le5$.
 
 The companion exact finite-field program checks the product/interpolation identity, support-to-fibre rigidity, and the differential-spectrum formula on all binary linear maps over $\mathbb F_4$ and $\mathbb F_8$, and on all ternary linear maps over $\mathbb F_9$. It also includes deterministic examples in extension degrees greater than five. These checks are supporting validation, not a substitute for the proof.
 
-Independent reviewers should specifically check the whole-field domain, the product over all $Q-1$ nonzero elements, the degree bound $Q-1<Q$, the integral interpretation of root multiplicity in positive characteristic, and the $k=0$ term in (5). Novelty and the counting relationship between the source's stronger Question 2 and its consequence Question 1 require a separate scoped decision. This manuscript makes no autonomous count increase and does not equate an internally checked proof with external peer review.
+The original questions are resolved by prior work: Valentina Pepe, *On subspaces defining linear sets of maximum rank*, Journal of Algebra 676 (2025), Theorem 5, proves equality of all point weights for equal linear sets defined by subspaces of dimension $(r-1)n$. Taking $r=2$ and the graph subspaces $\{(x,L(x))\}$ and $\{(x,M(x))\}$ gives precisely Corollary 3 for all $q,n$, without a maximum-field-of-linearity restriction. The differential-spectrum conclusion then follows as in the source or Section 3 above. See the [source and priority assessment](../resources/source-and-priority.md). Accordingly this proof is retained as a short alternative derivation; neither numbered source question receives a new count.
+
+Readers checking the alternative proof should examine the whole-field domain, the product over all $Q-1$ nonzero elements, the strict degree bound, ordinary integer root multiplicities in positive characteristic, and the $k=0$ term in (5). The original circulated blob `585ef66c9070e8f78bdfc1c1c0f276d83a498b71` is preserved in [the historical archive](reviewed-blobs/585ef66c9070e8f78bdfc1c1c0f276d83a498b71/im-results/slope-fibre-rigidity-agent77.md.blob); its provisional novelty label is superseded by this assessment.
 
 ## References
 
 1. C. Beierle, *Revisiting products of the form X times a linearized polynomial L(X)*, Designs, Codes and Cryptography 93 (2025), 39–50. [DOI and version of record](https://doi.org/10.1007/s10623-024-01511-w); [author preprint](https://eprint.iacr.org/2024/1688). Source definitions, Questions 1–2 and prior $n\le5$ result accessed 4 December 2026.
 2. B. Csajbók, G. Marino and O. Polverino, *A Carlitz type result for linearized polynomials*, Ars Mathematica Contemporanea 16 (2019), 585–608. [Author institutional record and full paper](https://www.iris.unina.it/handle/11588/753624). This is the classification used by Beierle for small $n$; it is not an assumption of our proof.
+3. V. Pepe, *On subspaces defining linear sets of maximum rank*, Journal of Algebra 676 (2025), 378–407. [arXiv:2403.01551v2, Theorem 5](https://arxiv.org/abs/2403.01551v2), printed pages 10–11; [DOI](https://doi.org/10.1016/j.jalgebra.2025.03.039). This prior theorem already supplies the full weight-rigidity conclusion.
