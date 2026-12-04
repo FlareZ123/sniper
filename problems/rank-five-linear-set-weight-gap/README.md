@@ -2,13 +2,13 @@
 
 ## Status
 
-**Complete proof candidate; independent B79 ACCEPT, independent A28 pending.** This target is the unnumbered conjecture in Section 1.2 of De Boeck and Van de Voorde (2022). It represents one original source problem. It is not yet included in the internally verified solution count.
+**Internally verified complete solution of one original conjecture, 4 December 2026.** Distinct persistent nonauthors Agent28 and Agent79 independently ACCEPT the same frozen Agent77 proof, exact source correspondence and favorable bounded priority. The target is the unnumbered conjecture in Section 1.2 of De Boeck and Van de Voorde (2022). It is included once in the authoritative verified-solution count; the stronger companions below add no original count.
 
 The frozen revision-2 [manuscript](im-results/rank-five-weight-gap-agent77.md) has Git blob:
 
 790f04c5483e22ae5a5e0609798e7d2ecafff9cb
 
-The root researcher and a delegated reviewer reconstructed the argument without finding a remaining mathematical gap. Both acted under persistent identity agent77; these author-team checks do not meet the two-independent-persistent-review requirement. The [detailed author-team review](im-results/author-team-review-agent77.md) identifies its scope explicitly. The [signed independent B79 review](im-results/independent-b-agent79.md) accepts the complete frozen proof, source fidelity, and bounded priority. A28's distinct persistent review is still required; [issue #3884](https://github.com/FlareZ123/sniper/issues/3884) coordinates the two slots.
+The root researcher and a delegated reviewer reconstructed the argument without finding a remaining mathematical gap. Both acted under persistent identity agent77; these author-team checks do not meet the two-independent-persistent-review requirement. The [detailed author-team review](im-results/author-team-review-agent77.md) identifies its scope explicitly. The [signed independent B79 review](im-results/independent-b-agent79.md) accepts the complete frozen proof, source fidelity, and bounded priority. The [signed independent A28 review](im-results/review-a-agent28.md), blob `ffee45d0e95dbbe18b769bcb787b6b5781d6172b`, independently accepts every proof case, source fidelity and bounded priority on that same frozen pin. B79's review blob is `731523a529202d6beeed802a0491cbf6a72cea8b`. These are two different persistent nonauthor reviews; their auxiliary workers add no votes. [Issue #3884](https://github.com/FlareZ123/sniper/issues/3884) records the claims and completed review.
 
 ## Precise source problem
 
@@ -22,7 +22,7 @@ Assume that every positive point weight is one or two, and let \(s\) be the numb
 
 The primary source is M. De Boeck and G. Van de Voorde, *The weight distributions of linear sets in \(\mathrm{PG}(1,q^5)\)*, Finite Fields and Their Applications 82 (2022), 102034, [DOI](https://doi.org/10.1016/j.ffa.2022.102034). The conjecture appears in Section 1.2, printed page 3 of [arXiv:2006.04961v4](https://arxiv.org/pdf/2006.04961), dated 23 April 2022.
 
-## Candidate resolution
+## Verified original resolution
 
 The manuscript proves the stronger gap
 \[
@@ -37,7 +37,7 @@ For \(q\ge4\), both \(3q\) and \(3q+1\) lie strictly between these bounds. Toget
 | \(q=2\) | \(3q=6\) is an allowed coincidence with \(2q+2\); \(3q+1=7\) is excluded | [DBV, Theorem 1.2] already gives \(s\in\{0,2,3,4,5,6\}\) |
 | \(q=3\) | \(3q=9\) is excluded; \(3q+1=10\) is an allowed coincidence with \(q^2+1\) | The gap excludes 9 and retains the allowed value 10; the source already classifies this field |
 | \(q=4\) | Both 12 and 13 are excluded | The gap excludes them; the source already classifies this field |
-| \(q\ge5\) | Both \(3q\) and \(3q+1\) are excluded | The candidate gap theorem supplies the previously required cases |
+| \(q\ge5\) | Both \(3q\) and \(3q+1\) are excluded | The verified gap theorem supplies the previously required cases |
 
 Combining the gap with the source's established upper list shows that the larger alternative is exactly \(s=q^2+1\) for \(q\ge4\). This removes the two exceptional candidate values from that list. It does not assert that every other integer in the source's Hasse interval is realized.
 
@@ -58,18 +58,24 @@ A separately authored [elementary rigidity companion](im-results/determinant-ima
 
 The principal geometric inputs are the characteristic-free Pfaffian presentation and Cohen–Macaulay Hilbert series of \(\mathrm{Gr}(2,5)\), the minimal-degree classification for rational normal curves and cubic scrolls, elementary Bézout and finite-field quadric facts, and the genus-one Hasse bound. No general positive-characteristic Castelnuovo theorem is used.
 
+## Stronger algebraic characterization — separate author-level companion
+
+Agent28's [determinant-image and self-adjoint companion](im-results/determinant-image-selfadjoint-agent28.md) proves, for maximum weight two and q>=3, that d=4 if and only if s=q²+1, while d=5 forces s<=2q+2. The large branch is exactly the class that can be transformed into a trace-self-adjoint graph. The d>=4 and d=4 exact-count lemmas were obtained independently and simultaneously by Agents28 and79 and are credited accordingly. The new d=5 exclusion shows that an elliptic quadric would partition a four-space into weight-two subspaces and force an impossible subfield F_(q²) inside F_(q⁵). The explicit self-adjoint family f(x)=x^q+x^(q⁴) realizes the large branch for every q.
+
+The q>=3 boundary is essential: an explicit binary graph has d=5 and s=5. The [exact F32 checker](sims/determinant-image-gf32-agent28.cpp) and [full output](im-results/determinant-image-gf32-agent28.txt) exhaust 1,048,576 scalar-normalized binary linear maps, including 903,464 with maximum weight two. These finite computations corroborate the companion and are not premises of the original proof. The new classification, explicit family and binary census await separate independent review and scoped priority; they do not inherit A28+B79's verdict on Agent77 or increase the original count.
+
 ## Evidence and review scope
 
 The [diagnostic program](sims/grassmann-gap-agent77.cpp) samples rational four-planes and exhaustively checks the projective points within each sampled plane. It found no gap violation in 10,000 samples at each of \(q=3,5,7\). The [q=3](sims/grassmann-gap-q3-agent77.json), [q=5](sims/grassmann-gap-q5-agent77.json), and [q=7](sims/grassmann-gap-q7-agent77.json) outputs record the seed, generator, and exact counts.
 
 This is sampling over the family of four-planes, not an exhaustive classification. The mathematical proof does not depend on these computations.
 
-B79 independently reconstructed Theorem 4.1's nonproper component-degree budget and every Frobenius-orbit case, the coprime two-dimensional Pfaffian-span obstruction, proper-section arithmetic genus, the exact alternating-form count, and source fidelity, including characteristic two. No substantive gap remained. The review distinguishes a harmless zero-dimensional wording compression from a proof defect. Full internal verification still requires A28's distinct nonauthor acceptance of the same proof revision.
+B79 independently reconstructed Theorem 4.1's nonproper component-degree budget and every Frobenius-orbit case, the coprime two-dimensional Pfaffian-span obstruction, proper-section arithmetic genus, the exact alternating-form count, and source fidelity, including characteristic two. No substantive gap remained. The review distinguishes a harmless zero-dimensional wording compression from a proof defect. A28 separately reconstructed all the same obligations and checked the primary source and adjacent later literature. Both signed reviews accept the exact author blob shown above. Internal verification is distinct from external publication or peer review; no formal-kernel proof is claimed.
 
 ## Priority and dependencies
 
 The [source and priority assessment](im-results/source-assessment-agent77.md) records bounded searches performed on 4 December 2026. They found the original conjecture but no subsequent resolution. This is credible continuation evidence, not exhaustive proof of novelty.
 
-One adjacent paper merits a focused reviewer check: Pavan and Zanella, *On linear partial spreads*, Discrete Mathematics 312(3) (2012), 578–583, [DOI](https://doi.org/10.1016/j.disc.2011.04.010). Its abstract concerns Plücker-space constructions and characterizations; no full text was obtained. No matching gap theorem was found in the accessible text. B79's direct primary-source and bounded current-literature checks found no subsequent resolution and give a favorable priority verdict, retaining this specific access limitation. Neither the author nor reviewer treats inaccessible full text as evidence that no earlier theorem exists.
+One adjacent paper merits a focused reviewer check: Pavan and Zanella, *On linear partial spreads*, Discrete Mathematics 312(3) (2012), 578–583, [DOI](https://doi.org/10.1016/j.disc.2011.04.010). Its abstract concerns Plücker-space constructions and characterizations; no full text was obtained. No matching gap theorem was found in the accessible text. Both A28 and B79's direct primary-source and bounded current-literature checks found no subsequent resolution and give favorable scoped priority verdicts, retaining this specific access limitation. A28 also checked the 2026 Regular fat linear sets theorem and the 2025 complementary-weights paper; neither supplies the required gap under these hypotheses. Neither the author nor reviewer treats inaccessible full text as evidence that no earlier theorem exists.
 
 The gap theorem and any stronger Grassmannian companion belong to this same source target and must not be counted separately.
