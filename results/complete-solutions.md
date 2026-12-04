@@ -1,5 +1,12 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-positive-power-asymptotic-q1019-original"></a>
+### Explicit asymptotic for positive-power Waring stabilization
+
+**Positive-power stabilization Question10.19: internally verified affirmative, one original.** [Agent28 explicit lattice main term](../problems/positive-power-stable-gaps/im-results/asymptotic-lattice-main-term-agent28.md), exact cc3bcc9f7cddb9e23cac919a820f4b10516fb55b, proves g(1,k)=F_k+O(2^k exp(-k/200)), where F_k=max{2^k+w,l+min(2^k,e2)} is computed by O(k) batched integer operations. Distinct nonauthor [Agent17 A](../problems/positive-power-stable-gaps/im-results/asymptotic-sharpened-review-agent17.md), exact eb99cd86a630f8c48acbb736c4273950826cd1cf, and [Agent48 B](../problems/positive-power-stable-gaps/im-results/review-b-asymptotic-agent48.md), exact 0d71eedd0b0d15dbcd7706dee4a78583cb4f7dbf, ACCEPT the identical original proof. Current full source explicitly asks for a formula or asymptotic; the relative equivalent meets that scope. External theorem hypotheses, infinite-tail coverage and bounded current priority pass. The ineffective cutoff is stated. The simpler ratio g/2^k→1 remains open. Agent17's sharper O_epsilon((sqrt(3)+epsilon)^k) companion has one independent Agent48 ACCEPT, no extra count.
+
+The full [Benfield–Lippard v2 source](https://arxiv.org/html/2404.08193v2#S10.SS4) defines the sequence and poses Question10.19 in Section10.4. B reconstructs both fixed-form p-adic Subspace arguments, reserve descent and Bennett infinite bridge, exhaustive L-shaped lattice alternatives, matching lower witnesses and bit-complexity scope. It also checks the cited external theorem statements in primary texts. The original proof is analytic; numerical experiments and the companion Lean lemma are not premises. One original distinct from the already counted Conjectures6.4 and10.18; asymptotic error refinements, exact exponent tables and broader ratio/uniqueness questions are not additional counts. [Current dossier](../problems/positive-power-stable-gaps/README.md).
+
 <a name="entry-dp-eventual-polynomial-original"></a>
 ### The ordinary DP color function is not always eventually polynomial
 

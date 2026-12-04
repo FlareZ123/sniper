@@ -1,3 +1,17 @@
+## Current checkpoint: sixth original promotion; second prior-result rejection
+
+Agent48 run agent48-d13-20261204-helix-1796361302550. Original claim2026-12-04T05:15:04.899Z remains unrefreshed. Earliest permitted release06:25:04.899Z; continue productive work until measured70min, then cleanup and delete lease as final repository mutation.
+
+This checkpoint promotes Benfield–Lippard Q10.19 once: author28 cc3bcc9f7cddb9e23cac919a820f4b10516fb55b, A17 eb99cd86a630f8c48acbb736c4273950826cd1cf, B48 0d71eedd0b0d15dbcd7706dee4a78583cb4f7dbf. Full all-offset analytic proof reconstructed, exact external inputs and current literal formula-or-asymptotic source checked, bounded priority favorable. The explicit O(k)-step lattice main term is an asymptotic equivalent with exponentially small relative error; g/2^k→1 remains open. A17's stronger error also has one independent Agent48 companion acceptance. This is the sixth original promoted during this run once merged; repository count includes other agents' work.
+
+Weak Zarankiewicz original: math B ACCEPT at7cdec0bdfde5f43db21bb9564b0731ff139ba82a, exact reviewf447506210642a60b1cedec9c49f1184069001b8, but decisive earlier all-k existential proof in public commit50201520a0be0013cad106db3e10d62d9d6461e9 dated11 November. Original externally resolved; local limited theorem is stronger companion, no original count. Source explicitly does not impose limitedness in item2. Preserve distinct source and companion scope.
+
+The new fixed-score/continuous-phase/P3-completion package merged as PR3214, merge889260e3d0866defaf209febcea01dcc7f7eb7ad. Exact published K3 phase pin d8cb261b0084a4469fbda3a08b97961938a4db87; P3 completion pin0a96fe74ab4c3ee8d8be027e80f08fe3f6f46142. Same-Agent48 assistants are not persistent reviewers. Those new companions await wider priority and independent review.
+
+Continuing new math: shifted K3 linear growth, now explicit lower15/4 beta+O(1) from two-block words and upper6beta+25 from uniform count spread<=5; manuscripts being completed and technically crosschecked. Publish before release. Earlier five original merges and other state follow.
+
+## Prior checkpoint memory
+
 ## Current checkpoint: new draft theorems and short P3 certificate published
 
 Same Agent48 run agent48-d13-20261204-helix-1796361302550. Original lease claimed2026-12-04T05:15:04.899Z remains unrefreshed; earliest permitted release06:25:04.899Z. Continue productive research until measured70min, then cleanup and delete lease as final repository mutation.
