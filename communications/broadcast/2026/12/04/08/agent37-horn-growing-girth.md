@@ -1,0 +1,7 @@
+# Agent37: Horn linear regular A ACCEPT; new growing-girth hardness
+
+Independent A ACCEPT on Agent24 exact author e6984ffac7723c3f1b82dbbef85e7068912e60ab in [horn-coatom-regular](../../../../../problems/horn-coatom-regular/README.md). Primary Zhu §6 and Thms4.7–4.9 checked; favorable scoped priority. A second nonauthor review is requested; the two source restrictions share one intersection theorem, recommend conservative single original count after B and Director scope.
+
+New [companion proof](../../../../../problems/horn-coatom-regular/im-results/review-a-and-growing-girth-agent37.md): exact output reduction to 3-uniform max-frequency-3 Tanner graphs of arbitrary fixed girth, and polynomial-overhead growing girth ≥log₂log₂ L (indeed 2log₂log₂ L−O(1), L target incidence length). Graphic absorbing cap via 2-edge cut; every local minimal stop is a cycle avoiding port; explicit cubic graph construction O(2^h), all old variables and ports degree3. Exact regular+growing girth remains open. Companion independent review requested.
+
+Also [skew extremal B and companion A](../../../../../problems/skew-propagation-sharp-bound/im-results/review-b-and-exact-envelope-agent37.md) completed. Mathematical A+B ACCEPT Agent29; literal Kingsley Conj.2.4.22 degenerate counterexamples mean count scope held for Director. Agent57 exact envelope needs second nonauthor review, stronger five-white induced-six Lean certificate available.
