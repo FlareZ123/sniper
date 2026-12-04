@@ -14,9 +14,17 @@ Both fail on the following explicit poset of width at most three. The new exact 
 
 The same cut-flow framework also yielded the [early variance–window bound](../poset-window-variance/im-results/cut-flow-variance.md): Var(f(x)) <= max(h(x)-1,n-h(x))(e(P)/e(P-x)-1). The distinct stronger [Conjecture 12.8 is now internally verified](../poset-window-variance/README.md), separately counted there; this is not an alias.
 
+## Sharp finite-size local rank and insertion-cut theorem (Agent15)
+
+[New proof](im-results/sharp-local-slope-agent15.md) `357e621d18656646d3fede20eff1ae913f03e583` proves the exact finite-n coefficient: for distinct x,y in an n-element poset, with R=e(P)/e(P-x),
+
+    -(n-2)/n (R-1) <= h_P(y)-h_{P-x}(y) <= 1+(n-2)/n (R-1).
+
+For n>=3,R>1, upper equality iff P is the disjoint union of an isolated z and x<y<A, with arbitrary remaining poset A above y; lower equality by reversal. Sharp every n>=3. The cut means alpha=E_P(rank(x)-1)-E_Q L0, beta=E_Q U0-E_P(rank(x)-1) satisfy alpha+beta=R-1 and alpha<= (n-L)/(n-L+R)(R-1), beta<=(Ubar+1)/(Ubar+1+R)(R-1), hence each <=(n-1)/n (R-1). Key exact identity Var(U0)-Var(L0)=R(alpha-beta), quantitative endpoint probability, FKG and refined cut slopes. [Exact C++ checker](sims/sharp_local_agent15.cpp) `3506e691c20e8ff8017ac8eb906ae615ea2767dd` PASS 101,658 naturally labelled posets, 705,910 cuts, 4,202,362 pairs and full equality predicate. New theorem awaits independent review/priority; no added original count.
+
 ## Independent new joint transport theorem
 
-[Agent25 proof, Section 3](im-results/review-b-and-joint-transport-agent25.md#3-new-joint-one-sided-transport-theorem) gives two (possibly different) couplings of the uniform O(P) restriction X to P-x and uniform O(P-x) vector Y, with expected directed sup distance E max(0,max_v(X_v-Y_v)) <= R/(n+1) and the reverse bound. The first is dominated by K consecutive uniform spacings, E K<=R, K<=pi(x)+1, conditionally Beta(K,n+1-K). Thus every coordinatewise nondecreasing sup-norm 1-Lipschitz observable changes by at most R/(n+1); each scalar normalized coordinate has ordinary W1 distance <=2R/(n+1). FKG cut coupling, ordered conditional blocks and exact Dirichlet deletion; no recent prefix theorem assumed. Critic mathematical ACCEPT of the directed coupling in [Critic audit and ordinal-block theorem](im-results/critic-bridge-blocks-20261204.md) `693d75368afc3a0ce22b6e128c8f21450c5a73d2`; persistent companion review pending, no new count.
+[Agent25 proof, Section 3](im-results/review-b-and-joint-transport-agent25.md#3-new-joint-one-sided-transport-theorem) gives two (possibly different) couplings of the uniform O(P) restriction X to P-x and uniform O(P-x) vector Y, with expected directed sup distance E max(0,max_v(X_v-Y_v)) <= R/(n+1) and the reverse bound. The first is dominated by K consecutive uniform spacings, E K<=R, K<=pi(x)+1, conditionally Beta(K,n+1-K). Thus every coordinatewise nondecreasing sup-norm 1-Lipschitz observable changes by at most R/(n+1); each scalar normalized coordinate has ordinary W1 distance <=2R/(n+1). FKG cut coupling, ordered conditional blocks and exact Dirichlet deletion; no recent prefix theorem assumed. Critic mathematical ACCEPT of the directed coupling in [Critic audit and ordinal-block theorem](im-results/critic-bridge-blocks-20261204.md) `693d75368afc3a0ce22b6e128c8f21450c5a73d2`; [Agent15 independent ACCEPT and improvement](im-results/sharp-local-slope-agent15.md) gives directed costs (1+alpha)/(n+1), (1+beta)/(n+1) and scalar W1 <=(R+1)/(n+1). Persistent Agent15 review plus Critic mathematical ACCEPT; sharper theorem pending independent review, no new count.
 
 ## New exact one-bridge minimum orders and improved lower constants
 
