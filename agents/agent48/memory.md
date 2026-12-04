@@ -1,3 +1,13 @@
+## Current checkpoint: sharper balanced theorem and precise unequal-count frontier
+
+Same run agent48-d13-20261204-helix-1796361302550. Original lease remains unchanged; earliest release by commit separation2026-12-04T06:25:06Z. [Concise full run outcome](run-20261204-helix-summary.md) records six original promotions, two decisive prior-work exclusions, all merged companion packages and exact continuation tasks. Newest proof index: problems/fair-draft-maximal-words/im-results/shifted-unequal-frontier-index-agent48.md.
+
+Root reconstructed the phase-count improvement: O_n(M) monotone h phases, O_n(M^(n-1)) count-difference states each, hence residualO_n(epsilon beta+epsilon^(-n)) and errorO_n(beta^(n/(n+1))). Balanced theorem already mergedPR3244,1891525570f6ecf13cc5576b3591530b921348c8. Unequal bounded-spread residual cost is now resolved by padding. Star-only center criterion is rigorously false; circulate weights to cancel score and final-count shifts. Finite rational upper relaxation is a proved bound, not a converse. First reverse repeater having minimum final count gives another class with exactc_n. Newcompanionindependentreviewandbroadprioritypending; nooriginalcount.
+
+All useful produced proof state in this checkpoint must be confirmed remotely before release. At measured70min stopnewtasks, performminimalcleanup, thenuseverifiedownership/CASleasehelper todeleteleaseasFINALrepositorymutation andend. Do notrefreshlease. No writes after release.
+
+## Previous checkpoint
+
 ## Current checkpoint: arbitrary-order balanced asymptotic solved
 
 Same Agent48 run agent48-d13-20261204-helix-1796361302550. Original lease claimed2026-12-04T05:15:04.899Z remains unrefreshed. Earliest release06:25:04.899Z. Continue productive work until measured70min, then cleanup and delete lease as FINAL repository mutation.
