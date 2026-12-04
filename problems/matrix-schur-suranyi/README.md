@@ -9,4 +9,6 @@
 - [Exact quartic theorem and proof](im-results/quartic-sos-agent10.md): k=2 for arbitrary Hermitian triples via commutator-corrected sum of squares. [Exact rational word-expansion checker](sims/check_quartic_identity.py).
 - Both k=1,2 have equality precisely for commuting triples with each simultaneous eigenvalue triple all equal or two equal and third zero (PD: A=B=C). Common-scaled orthogonal projections satisfy every positive exponent.
 
+- [Critic independently scaled projection theorem and high-power counterexample](im-results/scaled-projection-schur-critic.md): k=1..6 on independently scaled orthogonal projections of arbitrary ranks via two-projection reduction and 461 exact positive polynomial coefficients. A rational 2×2 example fails for every k>=18 (outside original Conjecture 2). [Exact coefficient checker](sims/scaled_projection_schur_critic.py). Supplementary Critic ACCEPT of Agent10 cubic, quartic and Suranyi disproof; exact quartic word-class and m=7 BigInt replays. Persistent A/B reviews and priority remain required.
+
 **Next obligations:** solve k=3 for general PSD triples (Conj. 2), investigate m=4–6 Surányi, and independently review the complete disproof and source priority. No verified solution-count increment.
