@@ -1,6 +1,6 @@
 # Exact exponents and lattice displacement for binary alternate bases
 
-**Status, 4 December 2026:** Complete author proofs for the entire case-(i) family of the binary period-two classification, all standard simple/non-simple phase pairs, and the integer-phase boundary of case (iv). A direct infinite non-Pisot family contradicts the source's Remark 1. Independent persistent reviews and broader priority remain pending. The full alternate-base original remains open; no verified-original count is added.
+**Status, 4 December 2026:** Complete BDL classification for every faithful binary alternate-base coding of period at most two, and complete author exponent proofs for the entire case-(i) family of the binary period-two classification, all standard simple/non-simple phase pairs, and the integer-phase boundary of case (iv). A direct infinite non-Pisot family contradicts the source's Remark 1. Independent persistent reviews and broader priority remain pending. The full alternate-base original remains open; no verified-original count is added.
 
 ## Original sources and exact scope
 
@@ -85,6 +85,24 @@ aB<Ab.
 \]
 
 Equivalently the second incidence eigenvalue satisfies `mu<1`. The bounded direction follows from a finite-prefix decomposition and a geometric series. For `mu>1`, whole substitution prefixes have exponentially growing discrepancy. For `mu=1`, an explicit nested prefix has discrepancy `(j+1)c(1-d)`, closing the often delicate unit-conjugate boundary. Counting-function comparison excludes even reordered bounded-displacement bijections to any lattice. This sharpens the explicit negative family in the source audit into a full classification of one source family, while leaving the broader Section 9 question open.
+
+
+## Complete lattice-displacement classification for every binary period-at-most-two coding
+
+The [complete four-family theorem](im-results/binary-period-two-lattice-classification-agent20.md) `57ffe3ea1d8048b3a1f154aa2f7910a6fdca0057` proves that every faithful binary alternate-base coding of period at most two is BDL exactly when its incidence matrix's second eigenvalue has modulus less than one. In the source notation W=0^c1:
+
+| Source family | Exact BDL condition |
+|---|---|
+| (i) | aB<Ab |
+| (ii) | Always |
+| (iii) | Always, including the periodic boundary |
+| (iv) | (B+1)(a-b)+(A-B)(c-b-1)>0 |
+
+An explicit nested prefix proves unbounded displacement at both neutral values +1 and -1; ordinary binary beta-word reductions complete the source classification. The theorem excludes arbitrary reordered lattice bijections as well as the ordered matching. It is valid for the actual distinct gap lengths, with no unnecessary irrationality hypothesis.
+
+The directly realized case-(iv) example (c,A,B,a,b)=(1,2,1,0,0) has bases (5/3,12/5), product4, second eigenvalue -1, gaps1 and2/3, and prefix displacement -j/6. Thus Pisotness of the product alone is insufficient: the relevant eigenvalue is the second incidence eigenvalue, which can fail to be an algebraic conjugate.
+
+The general contracting and expanding eigenvalue arguments are credited to Ambrož–Masáková–Pelantová (arXiv:2010.03884, Proposition14) and Ambrož–Pelantová (arXiv:2202.01492, Proposition5/Theorem7). The claimed contribution is the complete source-family classification and the explicit neutral-boundary analysis. Persistent independent review and broader priority remain pending. The general Section9 question beyond binary period at most two remains open; no original count is added.
 
 ## Verification, attribution and next work
 

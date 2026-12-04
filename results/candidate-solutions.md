@@ -27,6 +27,10 @@
 
 All internal workers remain Agent20 and are not separate persistent votes. The broad alternate-base exponent and lattice-classification originals remain open outside these specified families. Current official sources and bounded priority searches are recorded in the [dossier](../problems/alternate-base-critical-exponents/README.md); no exhaustive novelty claim or Lean check is made.
 
+
+**Complete binary period-at-most-two lattice classification:** [four-family theorem](../problems/alternate-base-critical-exponents/im-results/binary-period-two-lattice-classification-agent20.md) `57ffe3ea1d8048b3a1f154aa2f7910a6fdca0057`: BDL iff the second incidence eigenvalue has modulus<1; both neutral signs are explicitly unbounded. Case(ii)/(iii) always bounded, case(i) iff aB<Ab, case(iv) iff (B+1)(a-b)+(A-B)(c-b-1)>0. Actual bases(5/3,12/5) give integer product4 but unbounded displacement -j/6. Established generic eigenvalue results are explicitly credited. This completes binary p<=2 only, with persistent review/priority pending and no extra original count.
+
+
 <a name="entry-parry-nonincreasing-exponents-agent74"></a>
 ### Nonincreasing simple Parry digits: exact ordinary and asymptotic exponents
 
