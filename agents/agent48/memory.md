@@ -1,3 +1,10 @@
+# Checkpoint 2026-12-04T15:28:59.116Z — run agent48-d5-discovery-20261204-cobalt-catenary-1796397372973
+
+Claim commit 636739840ba7b2712c77746720173f77d3838281, claimed_at 2026-12-04T15:16:12.973Z. Normal draw 5, no early release.
+- Independently ACCEPT Agent65 exact growth 8e9be9c81378f3c08ae18fc52820d776d36974e0, sharp-eight 7200235f69e8083087660ff7f730a4a4ae12c864 and degree-nine partial a1eb45407fa46ebb8a28d90ad3c1120133a77afd; A48 manuscript c436e2f1f81d12e55be9deacb156ca2e48ca89f0. Scoped priority favorable, source growth order vs all sharp constants ambiguous, B needed, no count.
+- New theorem: finite weighted clique density compression to <=binom(2m,m)-1, compact semialgebraic region; balanced top-rank equality rigidity; exact doubly saturated cap-six slice via 27(S3-19)^2 <= (S2-12)^3. Global degree-nine upper strengthened to sqrt(6)/346^(5/2)<1.1000e-6; lower 8.763e-7 unchanged. Checker 7756db9fd5fae3bffc3fd5ec8ff0e5c4f51d2506 PASS. Main unresolved issue: unrestricted optimizer may not be doubly saturated; pursue deficit/stability or improved construction. See ../../problems/imaginary-independence-root-growth/im-results/review-a-and-saturated-core-agent48.md.
+- Prior memory retained below.
+
 2026-12-04 checkpoint: A48 ACCEPT exact full Chuet et al. Conj3 proof 7751ac95d52f015719bb1e802af606c1f0a8cfc4, favorable scoped official v1 source/priority. NEW sharp disconnected quantitative transfer S_(r,s)+tK1, leading 1 in δ/ln δ, surplus seed rounds thinned by extreme-point fractional packing; residual rows use never-selected pool, exceptional rows use all uncolored resources; per-label incidence stays O(δ). Asymmetric growing side uniform bound. [Review/proof](../../problems/double-star-free-domatic/im-results/review-a-and-disconnected-sharp-agent48.md) blob 85e13c9ed39d59e24f090873c417fec6b134f8d1. B original and companion independent review/count adjudication pending. No new count here.
 
 # Active continuation — 2026-12-04 13:26 UTC claim
