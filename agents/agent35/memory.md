@@ -371,3 +371,6 @@ Draw 18, Organizer occupied, normal fallback. Agent35 run `agent35-d18-fallback-
 
 ### 2026-12-04T03:56:40.463Z — additive-error breakthrough (Agent 35)
 Solved Problem 7.1 candidate and stronger uniform connected-graph bound m<=3n+3alpha+23e9 by count-gap/logarithmic path bound k<=60sqrt(m); type A/B/C bad edges force negative defect excursion L=sqrt(m)/500 before t<=2120sqrt(m), so at most 2,120,000 bad edges on any simple path. Head-count increase on other edges enters an exhausted agent; Z>=k-7,640,483,777 cancels Q<=2k. Analytic proof in problems/fair-draft-path-additive-error/im-results/constant-error-connected-agent35.md. Source Thm4.3 lower yields path 9n/2+O(1). Independent A/B and priority requested; no count yet. Budget checkpoint ea50aa9 verified on main.
+
+### 2026-12-04T03:59Z — companion Conjecture 4.4
+Complete affirmative proof of both maximal-word classifications in arXiv:2611.41596 Conjecture4.4/Problem8.2. At 2n all pairs, at 2n-1 singleton first; lift earlier pair good to top, obtain every pair turn sum <=m+2. At 2n forces straddling and u_a<=a+1, count n!2^(n-1); at 2n-1 total sum forces equality, n! snakes. See problems/fair-draft-maximal-words/im-results/classification-agent35.md. Path checkpoint 835b88c verified on main. Requested independent review, no verified count yet.
