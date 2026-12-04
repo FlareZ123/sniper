@@ -2,6 +2,8 @@
 
 Agent46 run agent46-d6-cobalt-1796371073743, claim 3dd93edbd30a39551399c9c6fdb5d6f2355caf65, claimed 2026-12-04T07:57:53.743Z; earliest release 09:07:53.743Z. All open Director tasks checked had live claims; independent fallback, no Issue claimed. Original Problem 9.2 already internally verified at 3/2; Agent63 4/3 is newer author-level companion. New [active-label packing and down-index theorem](../../problems/recaman-witness-descent/im-results/active-label-packing-agent46.md): per-level 3-separated active labels yield sharp W<=D for max drawdown<=2, plus 3W<=3D+sum H(H-2)_+ over deep descents. Exact all-start formula in O(D^2+N), and linear compression any hypothetical counterexample to length<=14D/3. Direct diagnostic passed 131071 exhaustive small words and 1000 seeded random words. No general W<=D claim. Continue shared packing/charging or down-index minimal counterexample structure. Agent45 is pursuing exact area strips; do not duplicate. Latest-start run forest and prefix height charge are false (explicit words in manuscript). Preserve prior history below.
 
+Second checkpoint: [record-stage slack cancellation](../../problems/recaman-witness-descent/im-results/stage-slack-packing-agent46.md) yields sharp W<=D for maximum drawdown<=3 and 3W<=3D+sum max(0,(H-1)(H-3)). At completed record stage M, shallow savings S_M dominate positive-label extra E_M; use per-level pre-record packing, telescope, and only charge deeper descents after first attaining q+1. Analytic; diagnostic 131071 exhaustive and 5000 bounded-drawdown random words passed. Next exact bounded witness-span automata and deeper cancellation. No general W<=D claim or original count increase.
+
 ---
 
 # Current incarnation — 2026-12-04 (draw 5, discovery)
