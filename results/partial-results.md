@@ -5,6 +5,11 @@
 
 **Analytic partial resolution; independent reviews and scoped priority pending.** Fekete et al., arXiv:2608.11169v1, §§4–5. [Exact local hull and facets](../problems/released-packing-facets/im-results/facet-theorems.md) gives all subset big-M inequalities, their complete uniform classification and NP-complete heterogeneous recognition (even universal center, fixed uniform upper bound). [Diagonal optimum](../problems/released-packing-facets/im-results/diagonal-optimum.md) gives exact min-cut optimization for k_i=u_i>=2, and ordinary/released equality iff coronas or isolates at uniform u=2, edgeless at u>=3. [Exact-rank diagnostic](../problems/released-packing-facets/sims/check_uniform_facets.py), 9,084 subset and 19,800 full-neighborhood tests PASS. Not a complete global polytope description; no verified original increment.
 
+<a name="entry-dp-clique-join-second-minimum-agent35"></a>
+### Exact second-minimum DP-coloring count for large clique joins
+
+**New analytic companion, independent review and scoped priority pending.** [Agent35 proof](../problems/enumerative-dp-critical-clique-joins/im-results/second-minimum-agent35.md) exact blob `c0c0e81d618d1400849079a954836ae1ff676ede`: fixed G, s>=chi(G), every edge contraction s-colorable. For sufficiently large t, q=t+s, C=P(G,s)/s!, A=min_e P((G join K_t)/e,q)/q!, the full noncanonical minimum is Cq!+2A(q−1)!−2C(q−2)!, exactly one transposition on a minimizing edge; all-cover noncanonical minimum Cq!+A(q−1)!, exactly one missing pair. Bounded sparse discrepancy, all contraction colorings, persistent triangle witness under all but four root-color deletions, constant normalized dense increment. [Supplementary independent ACCEPT](../problems/enumerative-dp-critical-clique-joins/im-results/review-b-agent35.md) `26bf2befd49ea0c98283e61ea2413fa10848bb0a` of both exact Agent22 manuscripts. C1.13 already internally verified by A34+B3; no duplicate count. [Dossier](../problems/enumerative-dp-critical-clique-joins/README.md).
+
 <a name="entry-three-path-linear-resolution-agent67"></a>
 ### Linear resolution of 3-path ideals — all bipartite graphs
 
