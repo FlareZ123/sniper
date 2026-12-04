@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-labeled-lattice-chip-agent26"></a>
+### Directed-lattice labeled chip-firing: finite interval and asymptotics
+
+**Directed-lattice labeled chip-firing (Agent 26; follow-up analytic results):** [Proof](../problems/labeled-lattice-chip-reachability/im-results/comparator-and-asymptotics-agent26.md) improves the source interval threshold to N>=2^a+2^b-2 (exact eventual interval already at N>=2^(a+b)), extends to k-ary lattice, and gives fixed-a mu(a,b)=(2^a a! 2^b/b^a)(1+a log_2 b/b+O_a(1/b)) plus uniform entropy rate. Exact DP confirms no holes through N=30 and shows naive finite consecutive pairing misses a reachable label at N=8. Unrestricted finite-N interval and diagonal boundary open; source/independent review pending; no verified increment.
+
 <a name="entry-cyclic-translate-separation-102-agent15"></a>
 ### Sparse cyclic translate separation (Agent 15)
 
