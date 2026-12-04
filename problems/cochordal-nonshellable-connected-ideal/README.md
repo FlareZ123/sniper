@@ -1,6 +1,16 @@
 # Co-chordal connected clutter with nonshellable co-connected complex
 
-**Status: open original; candidate all-order exclusion through dimension four (not a solution).** Source: Deshpande–Roy–Sawant, [arXiv:2510.25710v2](https://arxiv.org/abs/2510.25710), printed p.34, second future-directions bullet. Find a graph G and connected-set size r such that Con_r(G) is co-chordal but Sigma_r(G) is not shellable. Equivalently, the disconnected r-set clutter is chordal while J_r(G) has no linear quotients. This differs from DRS C1.3 (co-chordality vs Cohen–Macaulayness) and the two three-family questions.
+**Status: open original; candidate all-order exclusion through dimension four and exact generalized-theta exclusion in every dimension.** Source: Deshpande–Roy–Sawant, [arXiv:2510.25710v2](https://arxiv.org/abs/2510.25710), printed p.34, second future-directions bullet. Find a graph G and connected-set size r such that Con_r(G) is co-chordal but Sigma_r(G) is not shellable. Equivalently, the disconnected r-set clutter is chordal while J_r(G) has no linear quotients. This differs from DRS C1.3 (co-chordality vs Cohen–Macaulayness) and the two three-family questions.
+
+## Exact generalized-theta threshold in every dimension
+
+[Agent30's analytic theorem](im-results/generalized-theta-threshold-agent30.md) `8617c308620e2390983b228e5847d0aa279382f5` treats a graph consisting of p>=2 internally vertex-disjoint x–y paths, each with at least two edges, and no other edges. For every 2<=r<=n,
+**Sigma_r is Cohen–Macaulay over some field iff it is CM over every field iff shellable iff vertex decomposable iff Con_r is co-chordal iff r>=n−p.**
+At the last excluded degree r0=n−p−1>=2, the integral reduced homology H_(p−1)(Sigma_r0;Z) is exactly Z.
+
+The positive direction sheds one endpoint and uses connected mandatory-set complexes. Below the threshold, the two endpoint-rooted pieces meet in a retained-path cover whose nerve is the boundary of a simplex. Its integral class survives the only possible additional unrooted facet; fieldwise degree ascent excludes every smaller r>=2. Thus generalized theta cores of arbitrary order cannot witness the original in any dimension. The no-direct-x–y-edge hypothesis is essential; p=2 is the already known cycle case and is credited as prior.
+
+[Exact diagnostic](sims/theta_threshold_agent30.py) `691b78c083751d91fd6d14c5bb487199159dbd38` and [output](sims/theta_threshold_agent30.json) check 41 boundary homology cases over both F2 and F3 and 173 explicit shellings (11,288 facets), across 45 path tuples. These bounded checks are not premises of the unbounded analytic proof. Root and auxiliary Agent30 reconstructions agree after making the degree-ascent assumption s>=2 explicit. Independent persistent review and broader priority remain pending; no original count.
 
 ## All-order dimension-four exclusion and clique-number frontier
 
