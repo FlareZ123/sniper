@@ -1,0 +1,341 @@
+{
+  "arithmetic": "exact integer and fractions.Fraction",
+  "beta": "29/146",
+  "cases": [
+    {
+      "C": "13/30",
+      "all_column_weights": "1",
+      "all_individual_loads_at_least_m": true,
+      "allocated_lattice_edges": 904,
+      "column_types": {
+        "distinct:PPQ": 16,
+        "distinct:PPX": 8,
+        "distinct:PPY": 8,
+        "distinct:PPZ": 16,
+        "distinct:PQQ": 16,
+        "distinct:PQX": 32,
+        "distinct:PQY": 32,
+        "distinct:PQZ": 64,
+        "distinct:PXY": 16,
+        "distinct:PXZ": 32,
+        "distinct:PYZ": 32,
+        "distinct:PZZ": 16,
+        "distinct:QQX": 8,
+        "distinct:QQY": 8,
+        "distinct:QQZ": 16,
+        "distinct:QXY": 16,
+        "distinct:QXZ": 32,
+        "distinct:QYZ": 32,
+        "distinct:QZZ": 16,
+        "repeated:PPP": 8,
+        "repeated:PPQ": 16,
+        "repeated:PPX": 8,
+        "repeated:PPY": 8,
+        "repeated:PPZ": 16,
+        "repeated:QQP": 16,
+        "repeated:QQQ": 8,
+        "repeated:QQX": 8,
+        "repeated:QQY": 8,
+        "repeated:QQZ": 16,
+        "repeated:XXQ": 8,
+        "repeated:YYP": 8,
+        "repeated:ZZP": 16,
+        "repeated:ZZQ": 16,
+        "triple:P": 4,
+        "triple:Q": 4
+      },
+      "dimension": 8,
+      "individual_loads_match_formula": true,
+      "internal_indegrees": {
+        "P": {
+          "max": 1,
+          "min": 1
+        },
+        "Q": {
+          "max": 1,
+          "min": 1
+        }
+      },
+      "loads_by_orbit": {
+        "PP": {
+          "load": "1999/219",
+          "margin": "247/219",
+          "seconds": 4
+        },
+        "PY": {
+          "load": "662/73",
+          "margin": "78/73",
+          "seconds": 8
+        },
+        "PZ": {
+          "load": "662/73",
+          "margin": "78/73",
+          "seconds": 16
+        },
+        "QQ": {
+          "load": "1999/219",
+          "margin": "247/219",
+          "seconds": 4
+        },
+        "QX": {
+          "load": "662/73",
+          "margin": "78/73",
+          "seconds": 8
+        },
+        "QZ": {
+          "load": "662/73",
+          "margin": "78/73",
+          "seconds": 16
+        },
+        "double": {
+          "load": "2072/219",
+          "margin": "320/219",
+          "seconds": 8
+        }
+      },
+      "m": 8,
+      "minimum_load": "662/73",
+      "norm_three_columns": 584,
+      "required_total_load": 512,
+      "root_vertices": 8,
+      "second_children_per_root": 8,
+      "second_vertices": 64,
+      "signed_group_sizes": {
+        "P": 4,
+        "Q": 4,
+        "X": 2,
+        "Y": 2,
+        "Z": 4
+      },
+      "total_fractional_load": "584",
+      "unused_norm_one_columns": 8
+    },
+    {
+      "C": "13/15",
+      "all_column_weights": "1",
+      "all_individual_loads_at_least_m": true,
+      "allocated_lattice_edges": 7696,
+      "column_types": {
+        "distinct:PPP": 32,
+        "distinct:PPQ": 192,
+        "distinct:PPX": 96,
+        "distinct:PPY": 96,
+        "distinct:PPZ": 192,
+        "distinct:PQQ": 192,
+        "distinct:PQX": 256,
+        "distinct:PQY": 256,
+        "distinct:PQZ": 512,
+        "distinct:PXY": 128,
+        "distinct:PXZ": 256,
+        "distinct:PYY": 32,
+        "distinct:PYZ": 256,
+        "distinct:PZZ": 192,
+        "distinct:QQQ": 32,
+        "distinct:QQX": 96,
+        "distinct:QQY": 96,
+        "distinct:QQZ": 192,
+        "distinct:QXX": 32,
+        "distinct:QXY": 128,
+        "distinct:QXZ": 256,
+        "distinct:QYZ": 256,
+        "distinct:QZZ": 192,
+        "repeated:PPP": 48,
+        "repeated:PPQ": 64,
+        "repeated:PPX": 32,
+        "repeated:PPY": 32,
+        "repeated:PPZ": 64,
+        "repeated:QQP": 64,
+        "repeated:QQQ": 48,
+        "repeated:QQX": 32,
+        "repeated:QQY": 32,
+        "repeated:QQZ": 64,
+        "repeated:XXQ": 32,
+        "repeated:YYP": 32,
+        "repeated:ZZP": 64,
+        "repeated:ZZQ": 64,
+        "triple:P": 8,
+        "triple:Q": 8
+      },
+      "dimension": 16,
+      "individual_loads_match_formula": true,
+      "internal_indegrees": {
+        "P": {
+          "max": 3,
+          "min": 3
+        },
+        "Q": {
+          "max": 3,
+          "min": 3
+        }
+      },
+      "loads_by_orbit": {
+        "PP": {
+          "load": "3998/219",
+          "margin": "494/219",
+          "seconds": 24
+        },
+        "PY": {
+          "load": "1324/73",
+          "margin": "156/73",
+          "seconds": 32
+        },
+        "PZ": {
+          "load": "1324/73",
+          "margin": "156/73",
+          "seconds": 64
+        },
+        "QQ": {
+          "load": "3998/219",
+          "margin": "494/219",
+          "seconds": 24
+        },
+        "QX": {
+          "load": "1324/73",
+          "margin": "156/73",
+          "seconds": 32
+        },
+        "QZ": {
+          "load": "1324/73",
+          "margin": "156/73",
+          "seconds": 64
+        },
+        "double": {
+          "load": "1357/73",
+          "margin": "189/73",
+          "seconds": 16
+        }
+      },
+      "m": 16,
+      "minimum_load": "1324/73",
+      "norm_three_columns": 4656,
+      "required_total_load": 4096,
+      "root_vertices": 16,
+      "second_children_per_root": 16,
+      "second_vertices": 256,
+      "signed_group_sizes": {
+        "P": 8,
+        "Q": 8,
+        "X": 4,
+        "Y": 4,
+        "Z": 8
+      },
+      "total_fractional_load": "4656",
+      "unused_norm_one_columns": 16
+    },
+    {
+      "C": "3/10",
+      "all_column_weights": "1",
+      "all_individual_loads_at_least_m": true,
+      "allocated_lattice_edges": 25368,
+      "column_types": {
+        "distinct:PPP": 160,
+        "distinct:PPQ": 720,
+        "distinct:PPX": 240,
+        "distinct:PPY": 240,
+        "distinct:PPZ": 840,
+        "distinct:PQQ": 720,
+        "distinct:PQX": 576,
+        "distinct:PQY": 576,
+        "distinct:PQZ": 2016,
+        "distinct:PXY": 192,
+        "distinct:PXZ": 672,
+        "distinct:PYY": 48,
+        "distinct:PYZ": 672,
+        "distinct:PZZ": 1008,
+        "distinct:QQQ": 160,
+        "distinct:QQX": 240,
+        "distinct:QQY": 240,
+        "distinct:QQZ": 840,
+        "distinct:QXX": 48,
+        "distinct:QXY": 192,
+        "distinct:QXZ": 672,
+        "distinct:QYZ": 672,
+        "distinct:QZZ": 1008,
+        "repeated:PPP": 120,
+        "repeated:PPQ": 144,
+        "repeated:PPX": 48,
+        "repeated:PPY": 48,
+        "repeated:PPZ": 168,
+        "repeated:QQP": 144,
+        "repeated:QQQ": 120,
+        "repeated:QQX": 48,
+        "repeated:QQY": 48,
+        "repeated:QQZ": 168,
+        "repeated:XXQ": 48,
+        "repeated:YYP": 48,
+        "repeated:ZZP": 168,
+        "repeated:ZZQ": 168,
+        "triple:P": 12,
+        "triple:Q": 12
+      },
+      "dimension": 23,
+      "individual_loads_match_formula": true,
+      "internal_indegrees": {
+        "P": {
+          "max": 5,
+          "min": 5
+        },
+        "Q": {
+          "max": 5,
+          "min": 5
+        }
+      },
+      "loads_by_orbit": {
+        "PP": {
+          "load": "1809/73",
+          "margin": "57/73",
+          "seconds": 60
+        },
+        "PY": {
+          "load": "1806/73",
+          "margin": "54/73",
+          "seconds": 48
+        },
+        "PZ": {
+          "load": "1806/73",
+          "margin": "54/73",
+          "seconds": 168
+        },
+        "QQ": {
+          "load": "1809/73",
+          "margin": "57/73",
+          "seconds": 60
+        },
+        "QX": {
+          "load": "1806/73",
+          "margin": "54/73",
+          "seconds": 48
+        },
+        "QZ": {
+          "load": "1806/73",
+          "margin": "54/73",
+          "seconds": 168
+        },
+        "double": {
+          "load": "5500/219",
+          "margin": "244/219",
+          "seconds": 24
+        }
+      },
+      "m": 24,
+      "minimum_load": "1806/73",
+      "norm_three_columns": 14264,
+      "required_total_load": 13824,
+      "root_vertices": 24,
+      "second_children_per_root": 24,
+      "second_vertices": 576,
+      "signed_group_sizes": {
+        "P": 12,
+        "Q": 12,
+        "X": 4,
+        "Y": 4,
+        "Z": 14
+      },
+      "total_fractional_load": "14264",
+      "unused_norm_one_columns": 22
+    }
+  ],
+  "gamma": "39/146",
+  "scope": "prescribed fractional table on actual lattice columns; no search",
+  "status": "PASS"
+}

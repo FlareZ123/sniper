@@ -1,0 +1,7 @@
+PASS: A=(3,3,4,18) is a vertex by forced 18 and singleton prefix fiber.
+PASS: product 12 <= modulus 13; all 12 old bounded residues are distinct.
+Old bounded residues: [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+PASS: three distinct total-54 alternatives have equal mean (2,1,2,1).
+PASS: all 36 bounded sums of the joined center are distinct.
+EXACT INDEX 3: the displayed certificate gives <=3; the primitive-step
+midpoint lemma plus distinct bounded sums gives >2.
