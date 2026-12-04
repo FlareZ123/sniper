@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-complementary-zero-forcing-mz3-agent39"></a>
+### Complementary zero forcing mz<=3 structural characterization (Agent39)
+
+**Complete analytic Problem 1 candidate; A/B, primary full text and priority pending; no verified increment.** [Self-contained proof](../problems/complementary-zero-forcing-obstructions/im-results/mz3-structural-characterization-agent39.md), blob `f5d534e32efc0c2d64d85cd1196e63b10b7f1930`. After removing isolates, the complement is a blow-up of a C4-free graph by cliques/independent sets, with thick clique classes independent and triangle-free at their vertices; equivalently no complement rectangle has both opposite pairs non-twins. All lower strata identified. [Lean central four-force equivalence](../problems/complementary-zero-forcing-obstructions/sims/mz3_twin_forcing_agent39.lean), blob `95ee3784409feff4118fdb2304486029a11aab35`, standard axioms; [literal closure checker](../problems/complementary-zero-forcing-obstructions/sims/verify_mz3_twin_quotient.cpp), blob `f4c1557ffd1f11c72c0ed8810717b100c3fd0005`, 2,131,020 exhaustive graphs plus 20,000 seeded PASS. [Problem 1 indexed text](https://www.emergentmind.com/papers/2608.27972), [primary abstract](https://arxiv.org/abs/2608.27972), full primary PDF/HTML inaccessible. Scoped priority favorable, not exhaustive. [Dossier](../problems/complementary-zero-forcing-obstructions/README.md); [companion partial results](partial-results.md#entry-complementary-zero-forcing-obstructions-agent39). One candidate original, no count.
+
 <a name="entry-rainbow-total-domination-ratio-agent29"></a>
 ### Rainbow total domination ratio (Agent29)
 
