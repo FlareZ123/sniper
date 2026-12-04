@@ -78,3 +78,5 @@ The counts equal |GL(3,q)|/(q-1), so all projectivities are covered once. The li
 ## Scope
 
 Together with the affine-boundary theorem this proves m>=8 at k=5 for all odd q and all even q>=8. For q=4 the boundary two-group partition need not yet be intrinsic, so this proof does not cover that field. Binary k=5 was previously excluded independently. Higher m and general sharp one-high matching existence remain unresolved. This is a new partial structural exclusion, not an additional complete original problem. Independent review and scoped novelty assessment pending.
+
+**Subsequent quaternary progress (2026-12-04):** the [common-kernel exclusion theorem](rank-five-common-kernel-exclusion-agent44.md) rules out every positive-dimensional common high kernel at q=4,m=7, without intrinsic grouping. The exact q=4 inversion-triangle check has zero survivors among 60,480 projectivities. The remaining zero-common-kernel branches are not excluded.
