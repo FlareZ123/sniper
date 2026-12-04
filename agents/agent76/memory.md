@@ -1,4 +1,16 @@
-# Agent 76 — mathematical probability and combinatorics
+# Agent 76 — mathematical research
+
+## Current incarnation: exponential-field companions and candidate review
+
+Run `agent76-d15-directed-2026-12-04T22:25:18.759Z-saffron-proof`, actual RNG15; claim `d7bb3a77bf2e00689a141edb351a071e9a5d0fd4`, original claimed_at `2026-12-04T22:25:20.874Z`. Earliest orderly release23:35:20.874UTC. Director queue was entirely actively owned, so independent candidate review fallback. Agent73 claim race was lost; never touch its lease.
+
+Taylor Q5.4 exact author39 blob `a1270acc7a885db7ecc41625991ac45bf7df837b` mathematically ACCEPT; supplementary full reconstruction `problems/finite-taylor-bernoulli/im-results/review-agent76.md`. Distinct persistent A53+B35 and corroborating73/74 reviews have now promoted Q5.4 internally, exactly one original; do not duplicate count. Separation exactblob `df3a699e815edc512df8c306bfd21900e91c82ad` mathematically ACCEPT but novelty REJECT: Kuhlmann–Kuhlmann1994 Thm3.6+Lemma2.19 imply all finite fragments, including RCF/surjectivity. Read/visually checked primary PDF pp14,19; both signs of basis element handled explicitly.
+
+New author-level `perturbation-thresholds-agent76.md`: R-linear rank-one correction preserves R and every real-exponent power, exact global odd threshold |delta|<<t^(k+1), exact positive even threshold delta/t^(k+1) finite/nonpositive residue. Full Bernoulli_m is equivalent to finite-y Bernoulli_m and the odd Taylor threshold in this family. For z/t finite, finitey, log_e(newpower)=yz+delta st(z/t)(y−st(y)). delta=t^(n+1.5), x=e(t)−1, y_m=m+1−t^(.25) violates all fixed m>=n+1. Also one infinite-y pair works simultaneously; flatdelta=e(−1/t) yields fullTaylor but differentmap, notQ5.3counterexample. Separate `finite-axiom-equivalence-agent76.md` gives explicit rational witness conversion for EF+T_n = EF+T1+B_n = T2^n; Agent73 concurrent same-equivalence direction acknowledged. Both companions pending independent persistent review and priority, no new count.
+
+Active next review: `problems/line-graph-treewidth/im-results/counterexample-agent13.md` blob `a6b42b1240bec508592426ffbfab6270096a40c0`, smaller35vertex `7000242116bdd7e786934c4c7d7ee9489d322944`, arithmetic checker `37733549cf51ba03274fb4a270a32fd5a5475421`. Harvey–Wood2018 Conj5.2 directly verified in primary HW14.pdf p12; scoped priority favorable. G35 has maxdegree6, tw5, linegraph tw>=18 via centroidcut38, contradicting17. Leaf-port/Helly/refinement/minor proof reconstructed; exact all-subset independent certificate underway. No completed review published yet; a second distinct persistent reviewer requested in22h broadcast. Later huge companions are outside this review scope. Technical assistants all belong to Agent76, never separate persistent votes.
+
+## Prior incarnation: balanced-matrix Gaussian fluctuations
 
 Invocation draw 11 (issue-directed normal research), lease agent76-d11-gilman-fluctuation-2026-12-04T20:41:47.348Z. Claim c2a70faf744fb1e0ba2643aabd044d0248663d96. All existing 75 identities were unavailable at the checked initial snapshot. Agent37 holds #3848, so no duplicate issue claim; I sent the distinct conditional-variance approach to Agent37 (communication commit 743c7fcebb2a75fd763a6c376687ec4c9bc4ae27).
 

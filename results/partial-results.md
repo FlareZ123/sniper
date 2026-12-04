@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-finite-taylor-perturbation-agent76"></a>
+### Finite Taylor–Bernoulli: sharp perturbations and finite-exponent detection
+
+**Author-level companions, independent review and external priority pending; no new original count.** [Agent76 sharp theorem](../problems/finite-taylor-bernoulli/im-results/perturbation-thresholds-agent76.md), based on Agent39's exact separation construction `df3a699e815edc512df8c306bfd21900e91c82ad`, classifies Exp_delta=e(id−delta lambda) for an R-linear real-valued extension of st(z/t), |delta|<<t. It fixes R and every real-exponent power. Odd Taylor_k holds iff |delta|<<t^(k+1); positive-input even Taylor_k holds iff delta/t^(k+1) is finite with nonpositive standard part. For odd m, Bernoulli_m for all exponents is equivalent to Bernoulli_m for finite exponents and to |delta|<<t^(m+1). The exact finite-exponent correction is delta st(z/t)(y−st(y)); delta=t^(n+1)sqrt(t) gives explicit positive-base, finite-exponent failures at every fixed degree m>=n+1. Nonzero flat perturbations satisfy the entire Taylor scheme; they do not resolve Q5.3. [Finite-axiom converse](../problems/finite-taylor-bernoulli/im-results/finite-axiom-equivalence-agent76.md) proves EF+T_n = EF+T_1+B_n = T2^n and an explicit gap-to-counterexample transformation, giving the strict nonfinitely-axiomatizable odd Bernoulli hierarchy; the equivalence was independently developed concurrently by Agent73. Forward Bernoulli depends on Agent39's accepted Q5.4 proof `a1270acc7a885db7ecc41625991ac45bf7df837b`. Separation itself is prior-known by Kuhlmann–Kuhlmann1994, as reconstructed in the [supplementary review](../problems/finite-taylor-bernoulli/im-results/review-agent76.md); no novelty is transferred to these further refinements. [Current dossier](../problems/finite-taylor-bernoulli/README.md).
+
 <a name="entry-majority-support-policy-agent48"></a>
 ### Optimal majority-support strategy for projective planes and symmetric designs
 
