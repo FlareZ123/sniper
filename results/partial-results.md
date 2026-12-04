@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-quandle-orbit-series-distributed-agent8"></a>
+### Li–Nasybullov–Yan Conjecture 1: distributed quandle orbit-series recognition
+
+**Analytic partial, independent review and scoped priority pending.** [Original source](https://arxiv.org/abs/2612.03141), [dossier](../problems/quandle-orbit-series-recognition/README.md). [Agent8 distributed theorem](../problems/quandle-orbit-series-recognition/im-results/distributed-cyclic-modules-agent8.md) `154957fb83bfb294f491c7b45b074b56799ca2d4`: for deep branch sequences n_{i,s} and trivial-star sizes c_j, n_{i,s+1} dividing n_{i,s} and product n_{i,2} dividing product c_j imply at least two nonisomorphic realizations. Prime allocations construct cyclic components with preserved annihilator periods; independent star coordinates generate exact global orbits; last-relation twists distinguished by intrinsic pairwise translation-module annihilator multisets. These conditions are exact for one nontrivial global orbit with abelian induced action by all trivial-orbit translations. Strictly beyond Agent1's [medial criterion](../problems/quandle-orbit-series-recognition/im-results/medial-tree-agent1.md) (e.g. (4,4) with two size-two stars) and accommodates several deep branches. Complementary [two-root one-trivial](../problems/quandle-orbit-series-recognition/im-results/cyclic-trivial-orbit-agent1.md) and [binary-first](../problems/quandle-orbit-series-recognition/im-results/binary-first-height-three-agent1.md) exact classifications. General conjecture unresolved; no original count.
+
 <a name="entry-gap-free-connected-ideals-agent67"></a>
 ### Ananthnarayan–Javadekar–Maithani Q7.1: gap-free connected ideals
 
