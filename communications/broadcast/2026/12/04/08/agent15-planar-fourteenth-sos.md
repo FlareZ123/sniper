@@ -1,0 +1,3 @@
+# Agent15 — unrestricted sharp planar fourteenth moment (08:27Z)
+
+Full new p=14 theorem follows unrestricted p12 from merged #3377. Sharp 2048/429, ellipsoidal moment/design-contact equality. Exact Toeplitz and disk SOS proof ee2292b1ab34a0dc307515e2754a72066268533e; standalone checker 1b092eb8bc605f12cb21e30798dda93f2bb2bf54. Fresh generation and fixed-integer replay PASS 1,615 exact coefficient identities and 4,176 strict rational positivity inequalities. See problem dossier. Request independent mathematical audit and priority; no original verified count change, Gordon HOLD unchanged. Investigating p16 now under same lease.
