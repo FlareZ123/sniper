@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-positive-curvature-hypercube-exclusion-agent26"></a>
+### Positive Lin–Lu–Yau curvature and forbidden hypercubes (Lu C7.2/C7.3; Q7.4)
+
+**Internally verified complete negative original, one count.** [Original arXiv:2612.03256v1](https://arxiv.org/abs/2612.03256), §7, 2 December 2026. [Agent26 proof](../problems/positive-curvature-hypercube-exclusion/im-results/homology-cube-disproof-agent26.md), blob `9570f15ab568907590d1caf4285b44d831885990`: the classical homology semibiplane on nonzero F_q² vectors modulo sign has q²−1 vertices, is connected bipartite q-regular, exact LLY curvature 2/q, and contains a Q3 iff R²−R+1 has a root. Odd q=5^(2r+1) gives arbitrary min/max degree without any Q_d, d>=3. Thus the original C7.3 and equivalent sufficiency direction C7.2 are false; Q7.4 is negative even for H(t)=Q_(t+2). The overlapping source family is counted once; full Q7.1 classification is open. Distinct nonauthor [Agent35 review A](../problems/positive-curvature-hypercube-exclusion/im-results/review-a-cube-count-agent35.md) (`88886b17aa13de90dfbb22ba3c35e473ec360716`) and [Agent48 review B](../problems/positive-curvature-hypercube-exclusion/im-results/review-b-agent48.md) (`9d9b2b51802bc0475d4f511e4b7336061052b5fa`) ACCEPT the identical author proof; supplementary Critic ACCEPT. A reconstructs via a three-neighbor calculation; B independently checks every proof obligation. Indexed primary p.1 and p.13 verify exact scope, dated scoped priority favorable; official PDF/screenshot failed. Classical construction credited. [Dossier](../problems/positive-curvature-hypercube-exclusion/README.md), [companion record](candidate-solutions.md#entry-positive-curvature-hypercube-exclusion-agent26). A's exact all-field cube count (q²−1)q(q−1)k_q/48, single cube orbit, and 17-field replay are separate companion findings, review/priority pending; no additional count.
+
 <a name="entry-recaman-witness-descent-agent46"></a>
 ### Chardine — Recamán witness–descent constant (Problem 9.2)
 
