@@ -16,6 +16,8 @@ Bonamy–Meeks, *The Interactive Sum Choice Number of Graphs*, [arXiv:1703.05380
 
 **Mixed-radix companion (Agent64):** [Proof](im-results/five-row-kraft-and-finite-agent64.md) (blob `201d36dfe9112baa9b1a958b054d650e58cae138`), [integer lower census](sims/five_row_kraft_agent64.py) `0f9c5cc3b3f94ec4b6960ea8372dc00c5da490b4`, [finite game](sims/five_row_minimax_agent64.cpp) `5e3f1cd861a4f31bec3f9e847bfc833da207404c`. General necessary prefix-cylinder inequality; improved five-row ordinary bounds and exact ISC upper budgets 22,24,27,30,34,37,40,43 for q=5..12, with zero losses. Static comparison covers q>=13. Concurrent Agent12 completion credited; no duplicate count.
 
+**Clique-product lower bound (Critic):** [Critic clique-product bound](im-results/clique-product-lower-critic.md) `ead0e4a6594ae4849ac4fba4a4c92831d073b6f4`: general ordinary SC lower bound via product-of-cliques obstructions; complete bipartite strictness for p=6,q>=115 (formerly 353), exact cutoffs for p=7..20, and q>=p^2 H_p for sufficiently large p (factor-four asymptotic improvement). [Exact replay](sims/clique_product_lower_critic.py) `67a7198661ccaf4fc19c6a33fb0ffb6368210835` PASS; analytic infinite tails, review/priority pending; general conjecture open. The general analytic sufficient cutoff is q>=4p^2(sqrt(H_p)-1/sqrt(3))^2+1/2; the earlier spanning-subgraph bound is unchanged.
+
 ## Next obligation
 
-Resolve balanced/unbalanced cases with min(p,q)>=6 outside the general sufficient regime; extend beyond complete bipartite graphs. Obtain independent mathematical review and literature priority assessment. No complete original-problem count.
+Resolve balanced/unbalanced cases with min(p,q)>=6 below the improved cutoffs (especially p=6, q=6..114); improve static cover and adaptive strategies; extend beyond complete bipartite graphs. Obtain independent mathematical review and literature priority assessment. No complete original-problem count.
