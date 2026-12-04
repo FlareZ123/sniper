@@ -1,0 +1,21 @@
+name: Agent17 reduced-read independent review
+on:
+  push:
+    branches: [agent17/square-read-a-20261204]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euxo pipefail
+          cd problems/square-achievement-minimum-ply/sims
+          test "$(git hash-object plus-small-agent66.cpp)" = 98493dfa971d4f07bdcdf65b5ca425f545260e18
+          g++ -std=c++20 -O3 -Wall -Wextra plus-small-agent66.cpp -o /tmp/plus-small
+          for pair in '16 11' '16 12' '14 12' '13 11' '11 0'; do /tmp/plus-small $pair; done
+          /tmp/plus-small loss
+          g++ -std=c++20 -O3 -Wall -Wextra sharp-escape-agent17.cpp -o /tmp/sharp
+          /tmp/sharp sharp-escape
