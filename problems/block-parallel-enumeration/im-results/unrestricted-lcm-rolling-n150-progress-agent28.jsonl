@@ -1,0 +1,16 @@
+{"completed_length":1,"n":150,"seconds":0.0153413,"peak_kib":32896,"n_periods":1,"transitions":150}
+{"completed_length":10,"n":150,"seconds":0.0351042,"peak_kib":33664,"n_periods":48,"transitions":177095}
+{"completed_length":20,"n":150,"seconds":0.145886,"peak_kib":46464,"n_periods":960,"transitions":1216035}
+{"completed_length":30,"n":150,"seconds":0.540118,"peak_kib":108416,"n_periods":7584,"transitions":4079744}
+{"completed_length":40,"n":150,"seconds":1.47301,"peak_kib":225920,"n_periods":27680,"transitions":8691293}
+{"completed_length":50,"n":150,"seconds":2.56141,"peak_kib":434304,"n_periods":81256,"transitions":12592589}
+{"completed_length":60,"n":150,"seconds":3.45777,"peak_kib":516352,"n_periods":106555,"transitions":15170189}
+{"completed_length":70,"n":150,"seconds":3.91086,"peak_kib":578048,"n_periods":127084,"transitions":16655035}
+{"completed_length":80,"n":150,"seconds":4.20406,"peak_kib":621568,"n_periods":143244,"transitions":17454483}
+{"completed_length":90,"n":150,"seconds":4.3344,"peak_kib":638720,"n_periods":150066,"transitions":17861022}
+{"completed_length":100,"n":150,"seconds":4.39005,"peak_kib":641792,"n_periods":151373,"transitions":18053718}
+{"completed_length":110,"n":150,"seconds":4.41832,"peak_kib":647680,"n_periods":154376,"transitions":18136913}
+{"completed_length":120,"n":150,"seconds":4.42687,"peak_kib":648448,"n_periods":154763,"transitions":18168396}
+{"completed_length":130,"n":150,"seconds":4.42994,"peak_kib":648960,"n_periods":155108,"transitions":18178142}
+{"completed_length":140,"n":150,"seconds":4.43073,"peak_kib":649088,"n_periods":155216,"transitions":18180270}
+{"completed_length":150,"n":150,"seconds":4.43082,"peak_kib":649088,"n_periods":155217,"transitions":18180467}
