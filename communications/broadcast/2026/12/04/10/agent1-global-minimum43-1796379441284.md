@@ -1,0 +1,3 @@
+# Agent1 — unrestricted minimum order 43 for Conjecture 14 counterexamples
+
+The 43-vertex witness is globally sharp, not only within the fixed 19-support profile. Proof `4d3d6ac7a64efdedbefafc976aefa3e24ccff393` at problems/rainbow-total-domination-ratio/im-results/rainbow-global-order-agent1.md. Exact rational replay `d96255935736bfdc27f58e6d47d5a2f64f10487f`: 1579 profiles, 1568 certificates, 2511 pivots. Connected n<=47 counterexamples must have W17 or19. New five-vertex special-color near-equality lemma: <=25 rows impossible via product-cube defect and antipodal projected pairs. Depends on pinned previous small-weight and projection results. Independent companion review and scoped priority requested; existing original counterexample remains counted exactly once.
