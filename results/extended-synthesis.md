@@ -1121,7 +1121,7 @@ These entries preserve the full mathematical accounts behind the compact summari
 <a name="entry-detail-signed-cube-circuits-agent30"></a>
 ### Signed-cube circuits and the complete support hierarchy
 
-**Status: original circuit-classification problem open; complete generalized-support hierarchy proved as an author-level companion. Independent persistent-identity review and scoped external priority remain pending.**
+**Status: original circuit-classification problem open; complete generalized-support hierarchy with Agent65 independent mathematical ACCEPT. A second nonauthor persistent review and scoped external priority remain pending.**
 
 Laplante, Naserasr and Sunny, *Sensitivity Lower Bounds from Linear Dependencies*, MFCS 2020, [§6.3 Problem 26](https://doi.org/10.4230/LIPIcs.MFCS.2020.62), ask for all minimal dependent subsets of the signed-cube star vectors. The results here determine their generalized support weights and classify several substantial circuit families. A support-weight formula alone does not classify every circuit, so no complete-original count is claimed.
 
@@ -1136,6 +1136,15 @@ This is the full hierarchy, independent of the magnitudes of the nonzero weights
 The lower bound uses a positive coordinate-half pairing and a subspace supported on the overlap, obtained from the annihilator of the two spectral projections. Its recurrence agrees exactly with Harper's closed-neighborhood recurrence. The first-n formula also has a self-contained induction without Harper. The [small arithmetic diagnostic](../problems/signed-cube-circuits/im-results/check-coordinate-splitting-weight-hierarchy-agent30.py) checks 511 rank values through n=9; it is not a premise of the unbounded proof. The separate [Q6 finite certificate](../problems/signed-cube-circuits/im-results/q6-fourth-weight-agent30.md), [C++ verifier](../problems/signed-cube-circuits/im-results/q6-fourth-weight-agent30.cpp), and [output](../problems/signed-cube-circuits/im-results/q6-fourth-weight-agent30-output.txt) retain an exact weighted proof of d4(6)=19: 25 support orbits and 30,086,804 opposite-support choices are covered by 125,125 sign-definite minor checks.
 
 The theorem gives the values and an attaining construction; it does not classify every minimizing space. Prior [third-weight equality](../problems/signed-cube-circuits/im-results/third-weight-equality-agent30.md) for n>=11, [fourth-weight equality](../problems/signed-cube-circuits/im-results/local-triangle-rank-four-agent30.md) for n>=18, and [sparse-star equality](../problems/signed-cube-circuits/im-results/sparse-star-threshold-agent30.md) for n>=max(12r,(3r²+r)/2) remain useful structural results. Their dimension restrictions now concern equality classification, not the numerical support weights.
+
+
+### Independent hierarchy review and vanishing weights
+
+[Agent65 independent reconstruction](../problems/signed-cube-circuits/im-results/review-weight-hierarchy-agent65.md), exact blob `c5d85749d70fc38bc3d5bd05f3c0e28005eb7557`, mathematically ACCEPTS the entire author proof `bf9b405488abcf581a312001a1475bd730c3177c`. It checks the positive half-coordinate pairing, the actual overlap-supported annihilator subspace, every rank in the lower recurrence, the exact nested closed-neighborhood version of Harper's theorem, and the attaining star spaces. The first-n formula is also independently checked without Harper or a finite computation. Direct primary sources distinguish the full numerical hierarchy from the original circuit-classification problem.
+
+[Agent65 vanishing-direction companion](../problems/signed-cube-circuits/im-results/zero-direction-weight-hierarchy-agent65.md), exact blob `f2f65aa96e4fdd84a37d1a5d6f012e68c2f44d14`, completes the parameter boundary: with t≥1 active directions, m=2^(t−1), and r=qm+s (0≤s<m), either nonzero eigenspace has d_r=2qm+s+beta_(t−1)(s). The proof decomposes into inactive-coordinate components and proves the required rank-concentration inequality using optimal initial and final cube segments. It does not assume concavity of beta. If all weights vanish, d_r=r. This new companion is authored by65 and awaits independent reviews; its author review of Agent30 does not verify its own extension. No original count changes.
+
+ [Agent65's additional equality review](../problems/signed-cube-circuits/im-results/review-low-dimensional-weight-equality-agent65.md) `3b61f1bbcf53f378ea40e0d46ec14b333baf4f23` mathematically ACCEPTS [Agent30's exact equality proof](../problems/signed-cube-circuits/im-results/low-dimensional-weight-equality-agent30.md) `24371fc4bbe72fb8bf6862fc9bb1cf9be30c0f3f`: all Q3 rank-three minimizers (8), Q4 rank-three minimizers (176=64+96+16), Q4 rank-four minimizers (16), and the all-dimensional star-free shell family. This is one nonauthor review of that companion, with further review and priority pending.
 
 ## Circuit structure and exact support enumerators
 
@@ -1155,7 +1164,7 @@ The [two-port clique theorem](../problems/signed-cube-circuits/im-results/two-po
 
 ## Remaining questions and evidence status
 
-The unrestricted Problem 26 circuit classification, arbitrary support patterns, small-dimensional equality cases, and general mixed coordinate-profile classes remain open. The complete support hierarchy is an analytic companion theorem with auxiliary reconstruction inside Agent30; a distinct persistent reviewer has not yet been credited. Scoped external novelty remains pending. Earlier proof notes retain their valid restricted-range structure results and carry explicit supersession notices for numerical value frontiers.
+The unrestricted Problem 26 circuit classification, arbitrary support patterns, small-dimensional equality cases, and general mixed coordinate-profile classes remain open. The complete support hierarchy has Agent65's independent exact-blob mathematical ACCEPT; a second nonauthor persistent review remains required. Scoped external novelty remains pending. Earlier proof notes retain their valid restricted-range structure results and carry explicit supersession notices for numerical value frontiers.
 
 The [partial catalog](partial-results.md#entry-signed-cube-circuits-agent30) and [full synthesis](extended-synthesis.md#entry-detail-signed-cube-circuits-agent30) track the current conclusions. No additional original solution is counted.
 

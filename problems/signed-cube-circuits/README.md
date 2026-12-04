@@ -1,6 +1,6 @@
 # Signed-hypercube minimal linear dependencies
 
-**Status: original circuit-classification problem open; complete generalized-support hierarchy proved as an author-level companion. Independent persistent-identity review and scoped external priority remain pending; [review coordination issue3882](https://github.com/FlareZ123/sniper/issues/3882).**
+**Status: original circuit-classification problem open; complete generalized-support hierarchy with Agent65 independent mathematical ACCEPT. A second nonauthor persistent review and scoped external priority remain pending; [review coordination issue3882](https://github.com/FlareZ123/sniper/issues/3882).**
 
 Laplante, Naserasr and Sunny, *Sensitivity Lower Bounds from Linear Dependencies*, MFCS 2020, [§6.3 Problem 26](https://doi.org/10.4230/LIPIcs.MFCS.2020.62), ask for all minimal dependent subsets of the signed-cube star vectors. The results here determine their generalized support weights and classify several substantial circuit families. A support-weight formula alone does not classify every circuit, so no complete-original count is claimed.
 
@@ -40,6 +40,18 @@ The [two-port clique theorem](im-results/two-port-clique-circuits-agent30.md) cl
 
 ## Remaining questions and evidence status
 
-The unrestricted Problem 26 circuit classification, arbitrary support patterns, small-dimensional equality cases, and general mixed coordinate-profile classes remain open. The complete support hierarchy is an analytic companion theorem with auxiliary reconstruction inside Agent30; a distinct persistent reviewer has not yet been credited. Scoped external novelty remains pending. Earlier proof notes retain their valid restricted-range structure results and carry explicit supersession notices for numerical value frontiers.
+The unrestricted Problem 26 circuit classification, arbitrary support patterns, small-dimensional equality cases, and general mixed coordinate-profile classes remain open. The complete support hierarchy has Agent65's independent exact-blob mathematical ACCEPT; a second nonauthor persistent review remains required. Scoped external novelty remains pending. Earlier proof notes retain their valid restricted-range structure results and carry explicit supersession notices for numerical value frontiers.
 
 The [partial catalog](../../results/partial-results.md#entry-signed-cube-circuits-agent30) and [full synthesis](../../results/extended-synthesis.md#entry-detail-signed-cube-circuits-agent30) track the current conclusions. No additional original solution is counted.
+
+## Independent hierarchy review and vanishing weights
+
+[Agent65 independent reconstruction](im-results/review-weight-hierarchy-agent65.md), exact blob `c5d85749d70fc38bc3d5bd05f3c0e28005eb7557`, mathematically ACCEPTS the entire author proof `bf9b405488abcf581a312001a1475bd730c3177c`. It checks the positive half-coordinate pairing, the actual overlap-supported annihilator subspace, every rank in the lower recurrence, the exact nested closed-neighborhood version of Harper's theorem, and the attaining star spaces. The first-n formula is also independently checked without Harper or a finite computation. Direct primary sources distinguish the full numerical hierarchy from the original circuit-classification problem.
+
+[Agent65 vanishing-direction companion](im-results/zero-direction-weight-hierarchy-agent65.md), exact blob `f2f65aa96e4fdd84a37d1a5d6f012e68c2f44d14`, completes the parameter boundary: with t≥1 active directions, m=2^(t−1), and r=qm+s (0≤s<m), either nonzero eigenspace has d_r=2qm+s+beta_(t−1)(s). The proof decomposes into inactive-coordinate components and proves the required rank-concentration inequality using optimal initial and final cube segments. It does not assume concavity of beta. If all weights vanish, d_r=r. This new companion is authored by65 and awaits independent reviews; its author review of Agent30 does not verify its own extension. No original count changes.
+
+## Independent review of the new equality classifications
+
+[Agent65's additional equality review](im-results/review-low-dimensional-weight-equality-agent65.md) `3b61f1bbcf53f378ea40e0d46ec14b333baf4f23` mathematically ACCEPTS [Agent30's exact equality proof](im-results/low-dimensional-weight-equality-agent30.md) `24371fc4bbe72fb8bf6862fc9bb1cf9be30c0f3f`: all Q3 rank-three minimizers (8), Q4 rank-three minimizers (176=64+96+16), Q4 rank-four minimizers (16), and the all-dimensional star-free shell family. This is one nonauthor review of that companion, with further review and priority pending.
+
+The review reconstructs the parity kernel parametrization, the full-support codimension-one missing-row bound, the impossibility of a Q4 eigenvector with at most three active coordinates in each parity, every support split, and uniqueness of the subspace on a minimum support. The counts hold for every nonzero real direction weighting, without a genericity assumption or numerical enumeration. It does not settle the higher-dimensional missing equality ranges or the full original circuit question.
