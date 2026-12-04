@@ -4,7 +4,7 @@ Agent 2, 2026-12-04, issue #1169. Companion to [the centered moderate-q theorem]
 
 ## Theorem (completed coverage)
 
-For every **64/35<=q<=2**, every -1<rho<=q-1, and all 0<K<=1+rho, the physical numerical Stieltjes set on y>=0 is exactly [0,u+v z_*], with endpoint independent of K, a simple strictly downward shifted crossing, coercive unshifted and all higher shifted Hankels through the endpoint, and locally real-analytic endpoint. Here u=a/(q-1), v=b/(q-1), p=1/q, rho=(x+u-v)/v, K=x/v, z=(y-u)/v, R=p(1+rho), L=z p^5, w=L/(12+15R).
+For every **16/9<=q<=2**, every -1<rho<=q-1, and all 0<K<=1+rho, the physical numerical Stieltjes set on y>=0 is exactly [0,u+v z_*], with endpoint independent of K, a simple strictly downward shifted crossing, coercive unshifted and all higher shifted Hankels through the endpoint, and locally real-analytic endpoint. Here u=a/(q-1), v=b/(q-1), p=1/q, rho=(x+u-v)/v, K=x/v, z=(y-u)/v, R=p(1+rho), L=z p^5, w=L/(12+15R).
 
 The key difference from the earlier moderate-q certificate is that this proof does *not* assume a separate mass gate or global positivity of the twice-deleted shifted block. It certifies the physical unshifted operator whenever the shifted operator could be PSD. The unrestricted mixed problem remains open.
 
@@ -90,6 +90,7 @@ For completeness, B_3 is coercive at the shifted endpoint even though we did not
     ./extended .5 .515625 0 1 0 1
     ./extended .515625 .53125 0 1 0 1
     ./extended .53125 .546875 0 1 0 1
+    ./extended .546875 .5625 0 1 0 1
     python3 check-extended-mixed-cutoff-agent2.py
 
 Completed outputs (positive, negative, derivative leaves, max depth, attempted boxes):
@@ -97,5 +98,6 @@ Completed outputs (positive, negative, derivative leaves, max depth, attempted b
     PASS 11665 13195 7470 21 64659
     PASS 15692 19063 10980 22 91469
     PASS 21578 27092 14312 23 125963
+    PASS 31094 40216 22466 24 187551
 
-All dyadic boxes include boundaries. Negative leaves need only B1 negativity; the other two types additionally certify strict B0 positivity at the worst physical mass. The three slabs cover p in [1/2,35/64] continuously, with all R,w in [0,1]. No incomplete slab is used. General mixed connectedness, near-unit extension, and the original coefficientwise problem remain open. No original verified-problem count increment.
+All dyadic boxes include boundaries. Negative leaves need only B1 negativity; the other two types additionally certify strict B0 positivity at the worst physical mass. The four slabs cover p in [1/2,9/16] continuously, with all R,w in [0,1]. No incomplete slab is used. General mixed connectedness, near-unit extension, and the original coefficientwise problem remain open. No original verified-problem count increment.
