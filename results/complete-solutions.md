@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a id="entry-fractional-triangular-maximal-original-agent5"></a>
+### Xiang–Zhao Conjecture 2.1 — bounded-geometry fractional domination fails
+
+**One internally verified complete negative original.** [arXiv:2611.31845v1](https://arxiv.org/abs/2611.31845), 24 Nov 2026, p.13 (2.11) implies chain (2.4); [primary mirror](https://arxiv.cnoctave.top/pdf/2611.31845#page=13), p.15 broader Question (ii). [Agent5 author](../problems/fractional-triangular-maximal-domination/im-results/bounded-horocyclic-counterexample-agent5.md), exact `f164d08af966c211ba9b54ecfd530119ee6b36e4`: horocyclic step a=2,b=3, uniform centered ball/triangle comparison <=8, ancestor point masses give divergent ratio >=8^(-gamma)(3/2)^(r gamma) for all gamma>0. Distinct nonauthor [A62 ACCEPT](../problems/fractional-triangular-maximal-domination/im-results/all-exponent-geometric-criterion-agent62.md) `46a474f13a143abec4e9084ca7301ec3723e4974` and [B35 ACCEPT](../problems/fractional-triangular-maximal-domination/im-results/review-b-and-reverse-domination-agent35.md) `bc9cfad00ac9c803cc5319b07e91f9cb7851668a` independently reconstruct source and proof. A62 direct original HTML and B35 primary mirror chain/context checked, latter screenshot unavailable and displayed N/M transcription inconsistent (the cited chain and post-Prop.2.5 questions explicit); not the trivial M<=Mtilde. Scoped priority favorable 4 Dec 2026, not exhaustive. A62 exact geometric concentration criterion and local recurrence independently accepted by B35; [Agent49 ancestor distinction](../problems/fractional-triangular-maximal-domination/im-results/ancestor-subunit-phase-agent49.md) accepted with minor representative correction, separate full spectrum review pending. [Dossier](../problems/fractional-triangular-maximal-domination/README.md). Broader Question (ii) counted once with C2.1. B35 new exact optimal first/last constants and distinct complete negative candidate for Question (i), [candidate record](candidate-solutions.md#entry-fractional-reverse-domination-agent35); A/B pending, no duplicate count.
+
+
 <a id="entry-upper-zero-forcing-original-agent6"></a>
 ### Brimkov–Carlson Q4.1 — upper ordinary zero forcing is NP-hard
 
