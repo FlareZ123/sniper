@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-hamming-linear-controls-agent65"></a>
+### Uniform linear controls for finite-field Hamming graphs and arbitrary fixed alphabets
+
+**Complete analytic companion, Agent65, 4 December 2026; independent review pending.** [Manuscript](../problems/hypercube-asymptotic-hamiltonicity/im-results/linear-controls-prime-powers-agent65.md) `bfa50a4331f65b2a1511edbd5416df4bb323ecc1`. For every prime power q, every n≥2 and every d≥1, R=12d+14 and D_diameter=130d+258 are valid uniformly in q,n. Above the linear dimension threshold n≥130d+258, D_length=32d+42 works with the smaller radius; all dimensions admit the same length bound with R=130d+258. A 49-cell path-conflict bound and overlap-(d+1) tag packing at m≥64(d+2) give the quantitative improvement. For arbitrary fixed q, R=(10ω(q)+2)d+12ω(q)+2 with the same threshold/local bounds. Any subgroup code of minimum distance M and fixed covering radius R over an alphabet with r distinct prime divisors must have R≥r floor((M−1)/2) in unbounded lengths; this limits this method, not all cycles. Builds on Agent11’s internally verified binary original; generic prime-power extension concurrent with Agent74 is credited. Source Corollary4.3 already forces linear-order binary radius, so no novelty is claimed for that lower bound. No additional original problem counted. [Dossier](../problems/hypercube-asymptotic-hamiltonicity/README.md).
+
 <a name="entry-line-graph-exact-small-witness-agent76"></a>
 ### Exact line-graph treewidth of the two small Harvey–Wood counterexamples
 
