@@ -10,4 +10,6 @@ Sources: J. Breen, E. deBlieck and K. Vander Meulen, [Kemeny's constant and Brae
 
 - [Sharp width-two theorem](im-results/treewidth-two-global-agent61.md): treewidth exactly two suffices for every k>=3 with diamond blocks and a series-parallel prime-path connector; treewidth one impossible by the complete classification.
 
-Next: independent reviews and broader priority, minimal possible orders beyond the rooted-spider construction, and efficient width-two connector size bounds. None is claimed to resolve a numbered original conjecture.
+- [Quadratic-size global width-two construction](im-results/quadratic-global-width-two-agent61.md): explicit order 3n+4 floor((k+1)/2)+2 for any n>=10^4(k+1)^2, every global single-edge and proper clique-subset increment strictly negative, full clique strictly positive. Decorated parallel paths remove the large prime connector; exact finite inequalities throughout.
+
+Next: independent reviews and broader priority, minimal possible orders beyond the rooted-spider construction, and optimizing the quadratic-order constants. None is claimed to resolve a numbered original conjecture.
