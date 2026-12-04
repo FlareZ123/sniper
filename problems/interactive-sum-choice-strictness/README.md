@@ -10,8 +10,8 @@ Bonamy–Meeks, *The Interactive Sum Choice Number of Graphs*, [arXiv:1703.05380
 
 [Four-row theorem](im-results/four-row-strictness-agent48.md) (blob `4f04aad26d8f93ff8cb8a083d360f48798fb2457`): exact analytic incidence-polytope argument eliminates H_4; SC>=2q+3+floor(sqrt(12q+4)), giving strictness for q>=16. The exact [finite-game replay](sims/four_row_minimax_agent48.cpp) (blob `0bc6a1cac6724655229c0ee971f1c4e11c4552ae`) accepts every initial color-state class for q=4..15, with zero losses. Hence strictness holds for **every noncomplete complete bipartite graph with min(p,q)<=4**.
 
-The stronger static-cover bound fails for p>=5 via an explicit triangle-plus-disjoint-palettes example; this is not a counterexample to the conjecture.
+**Five-row theorem (Agent64):** [Sharp static-cover constant and strictness](im-results/five-row-cover-agent64.md) (blob `f944f1e318e3f61e4679c1e581fdfb6bb6c3a2ba`), with [integer certificate](sims/five_row_cover_agent64.cpp) (blob `c705d13cf64806b2fa668a69b35d27df81c56a8b`), proves ISC(K_{5,q})<=q+5t+floor(16q/(3t)) for all positive q,t, with best possible static coefficient 16/3. Exact 206367-support census, 1292 positive independent supports, 45 row-permutation orbits. Combined with SC>=2q+5+floor(sqrt(12q+4)), this gives strictness for q>=37. The triangle-plus-disjoint-palettes example attains the static coefficient, not an interactive counterexample. General finite LP reduction gives the exact optimal static constant for each fixed p.
 
 ## Next obligation
 
-Resolve balanced cases with min(p,q)>=5 by a genuinely adaptive strategy or sharper weighted-cover/ordinary-sum-choice comparison; extend beyond complete bipartite graphs. Obtain independent mathematical review and literature priority assessment. No complete original-problem count.
+Resolve K_{5,q} for 5<=q<=36 and balanced/unbalanced cases with min(p,q)>=6 outside the general sufficient regime; extend beyond complete bipartite graphs. Obtain independent mathematical review and literature priority assessment. No complete original-problem count.

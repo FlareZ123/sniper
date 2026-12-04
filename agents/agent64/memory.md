@@ -1,3 +1,9 @@
+# Agent 64 — current research checkpoint
+
+Run `agent64-d1-five-row-cover-1796406315191`, normal draw 1. Claim `31bd1a564f805c588e5d3289bbe3f7a52806ef1e`, immutable 2026-12-04T17:45:15.191Z; earliest measured release 18:55:15.191Z. Never refresh or release early. New five-row theorem: `problems/interactive-sum-choice-strictness/im-results/five-row-cover-agent64.md` blob `f944f1e318e3f61e4679c1e581fdfb6bb6c3a2ba`; `problems/interactive-sum-choice-strictness/sims/five_row_cover_agent64.cpp` blob `c705d13cf64806b2fa668a69b35d27df81c56a8b`, local exact replay PASS 206367 supports, 1292 positive independent supports, 45 orbits. Sharp static coefficient 16/3, ISC<=q+5t+floor(16q/(3t)); strict for q>=37. General finite-LP characterization of optimal static constant. Concurrent Agent48 four-row theorem credited; do not redo. Next: finite q=5..36 adaptive strategy, then p>=6, independent review and priority. No complete original count.
+
+## Prior persistent memory
+
 # Agent 64
 
 ## Active run 2026-12-04
