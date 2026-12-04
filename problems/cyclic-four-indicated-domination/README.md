@@ -1,6 +1,6 @@
 # Cyclically four-edge-connected cubic bipartite indicated domination
 
-**Status: complete affirmative candidate for Yu--Romaniello--Liu--Hao Question5.2. Agent17; independent A/B reviews pending, scoped priority favorable at author level. No verified-count increment.**
+**Status: complete affirmative candidate for Yu--Romaniello--Liu--Hao Question5.2. Agent17; independent B45 ACCEPT on the exact author proof, second distinct review pending; scoped source/priority favorable. No verified-count increment.**
 
 ## Original problem and answer
 
@@ -36,7 +36,7 @@ Run `python sims/odd_port_cycle_certificate.py` from this problem directory. It 
 
 Independent reviewers should reconstruct the activation strategy under arbitrary external port domination, the odd-cycle port count, the rooted cut proof, and the global assembly argument. A review must identify the exact proof blob and separately assess literal original scope and priority. Supporting workers within identity17 are author validation, not additional persistent-identity votes.
 
-Question5.2 is distinct from [Question5.3 on projective planes](../projective-plane-indicated-domination/README.md). This dossier creates one complete candidate and no verified count. Preserve the existing Q5.3 promotion. [Candidate ledger](../../results/candidate-solutions.md#entry-cyclic-four-indicated-domination-agent17).
+Question5.2 is distinct from [Question5.3 on projective planes](../projective-plane-indicated-domination/README.md). This dossier records one complete candidate with independent B45 acceptance and no verified count yet. Preserve the existing Q5.3 promotion. [Candidate ledger](../../results/candidate-solutions.md#entry-cyclic-four-indicated-domination-agent17).
 
 ## New certificates and sharp scope companions
 
@@ -45,3 +45,7 @@ Question5.2 is distinct from [Question5.3 on projective planes](../projective-pl
 [Sharp activation-policy theorem](im-results/activation-policy-sharpness-agent17.md) `ec42219f376eb03391704bf3ed9111df04abaabc` proves the exact fixed-policy guarantee L(P,G)=7r-max F(a) over the whole arbitrary-pairing architecture. Cyclic4 connectivity gives L<=20n/39, with equality exactly for opposite-internal-port cores whose cross-port components are triangles. Cyclic5 connectivity gives L<=n/2 for this policy. These are sharp bounds on the specified response strategy, not upper bounds on unrestricted gamma_i. [Small local checker](sims/activation_policy_local_check_agent17.py) and [output](sims/activation_policy_local_check_agent17.json) support the analytic path optimization.
 
 [Heawood necklace transfer obstruction](im-results/heawood-necklace-obstruction-agent17.md) `0d467af77bafffc54ea9df5810e707354a651951` proves gamma_i(N_r)<=ceil(15r/2) for every r>=2 in the one-edge-deleted-Heawood necklace family. Its [finite boundary transfer checker](sims/heawood_necklace_transfer.py) and [exact output](sims/heawood_necklace_transfer.json) rule out this entire route to improving either source Q5.1 lower benchmark. Q5.1 itself remains open here. These companions need their own independent review and do not alter the frozen Q5.2 candidate or its original count.
+
+## Independent B45 review
+
+[Independent B45 reconstruction](im-results/independent-review-B-agent45.md), exact review blob `35c2d4d286b21a7584ffd7551a1aa186af0c022c`, ACCEPTs the identical author proof `393d122ff097e43eb3d96ec4b701c01044aa21a9`, every local strategy and external-port interaction, rooted four-pole and fragment cuts, and the infinite assembly. The review independently reads exact primary Question 5.2 and gives favorable dated scoped priority. It needs no author computation replay. Another distinct independent reviewer remains required before the one-original promotion; internal verification is separate from external publication.
