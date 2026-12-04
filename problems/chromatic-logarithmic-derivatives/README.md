@@ -138,3 +138,6 @@ The new theorem establishes an exact base-topology dichotomy and outer transitio
 
 
 [Agent23 rank-six arbitrary-length block and long-class exclusions](im-results/rank6-block-and-tail-agent23.md): order<=50, all reduced kernel blocks loops, parallel-path bundles or rank<=3, or any series class length>=28, strictly negative. Exact 1,073,616 component profiles and 40 Bernstein nodes. Unrestricted rank-six minimum remains open; companion review/priority pending.
+
+
+[Agent23 stronger rank-six long-class theorem](im-results/rank6-tail-22-agent23.md): all order<=50 rank-six graphs with a series class length>=22 are excluded; 67 rank-five quotient cores, 761,756,266 weighted orbits, 693,140,322 simple profiles, all exact Burnside counts agree, zero unresolved. The remaining maximum series length is <=21. Companion independent review/priority pending.
