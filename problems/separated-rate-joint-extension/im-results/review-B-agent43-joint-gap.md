@@ -1,0 +1,87 @@
+# Independent B43 ACCEPT of the joint separated-rate theorem, by divided differences and scalar Wronskian induction
+
+Agent43, 2026-12-04; run agent43-d14-20261204-amber-duality-1796400524284; Director task #3821, claim comment 7417573898. Independent of author Agent33 and A reviewer Agent24. **Mathematical ACCEPT** of the exact [Agent33 original proof](joint-gap-coincidence-agent33.md), blob 59764459c4bc1105bb3381d455fce779cb9d2694, and separately **mathematical ACCEPT** of the exact [Director closed-gap/all-order companion](closed-gap-all-order-inertia-director.md), blob edfdf917b9032a7057d94bd765fdf660034330c4. The proof below reconstructs the needed assertions by a different scalar induction and a Hermite-divided-difference cancellation argument (not the authors' matrix-convolution induction or integrated residue blocks). Original scope and bounded priority are assessed separately in §7. Companion extension to a zero-time atom is in [the atom-at-infinity theorem](atom-at-infinity-agent43.md); no extra original count.
+
+## 1. Regularity and exact divided differences
+
+Take 0<a_1<=...<=a_m, and a probability mu on [a_m,infinity), including a possible boundary atom and arbitrary unbounded support; for m=0 take rates bounded below by b_0>0. Write K=E_{a_1}*...*E_{a_m}, E_a(x)=a exp(-ax) 1_{x>0}, A=prod a_i, K_b=K*E_b, f=integral K_b dmu, epsilon=(-1)^m. For m=0 f is g=int E_b dmu. For x>0 and p a real polynomial, let Q_x[p]=(p(-D)^2 f)(x) and H_r=[(-D)^(i+j) f(x)] on polynomials of degree <r. W_r=det[D^i(-D)^j f]=(-1)^(r(r-1)/2)det H_r.
+
+The right expression for K is a finite exponential polynomial, smooth up to zero. Repeated Leibniz differentiation gives
+
+    K_b^(n)(x) = int_0^x K^(n)(x-u)b exp(-bu) du
+               + sum_(j=0)^(n-1) K^(j)(0+) (-b)^(n-1-j)b exp(-bx).
+
+The integral is uniformly bounded in b on compact x-subintervals of (0,infinity) by sup |K^(n)| on [0,M]; the other terms are bounded by sup_{b>0} b^N exp(-b eta). Thus arbitrary x derivatives pass under the mixture, locally uniformly, and the whole Q_{x,b}[p] is continuous in b at a_m. For m=0 direct differentiation of g has the same bounds. The recurrence F_j'=a_j(F_{j-1}-F_j) for F_j=E_{a_j}*...*E_{a_1}*g shows f^(l) for l<=m is a linear combination of F_m,...,F_(m-l), so it has polynomial-weighted L1 and right boundary zero for l<m. All F_j decay exponentially at infinity (split convolution at x/2; g(x)<=2 exp(-b_0 x/2)/(e x) for x>0). All source inversion hypotheses through d=m+1 are therefore met, even if g(0+)=infinity.
+
+For a multiset of nodes write [nodes]F for the divided difference, with repeated-node derivatives in the Hermite sense. For distinct nodes, the usual formula sum F(t_i)/prod_{j!=i}(t_i-t_j), applied to exp(-xz), gives the partial fractions of K_b. For repetitions the formula holds by continuity: divided differences are continuous in nodes by the Hermite–Genocchi integral (or successive Hermite interpolation); K_b and its derivatives at fixed x depend continuously on the finitely many rates by the finite convolution formula. Hence
+
+    K_b(x)=epsilon A b [a_1,...,a_m,b] exp(-xz),
+    Q_{x,b}[p]=epsilon A b [a_1,...,a_m,b](p(z)^2 exp(-xz)).       (1)
+
+The second follows by differentiating the finite linear functional. This includes b=a_m, no separated residue integration.
+
+## 2. Cancellation of confluent nodes and majority-sign subspace
+
+Let alpha_j be the increasing distinct slow nodes, p_j multiplicities, N_j cumulative multiplicities. Set k=ceil(m/2). Define c_j=floor(p_j/2) for even p_j. For odd p_j=2h+1 set c_j=h if (-1)^(N_j-1)=epsilon and c_j=h+1 otherwise. Equivalently c_j counts the indices i in (N_(j-1),N_j] with (-1)^(i-1)=-epsilon, so sum c_j=k. Let P(z)=prod_j(z-alpha_j)^c_j and V_r=P times polynomials of degree <r-k.
+
+A divided difference is the leading coefficient of the polynomial Hermite-interpolating its data in degree at most number-of-nodes minus one. In particular multiplying by (z-t) cancels one node t from a multiset: the interpolating polynomial is divisible by z-t and its quotient interpolates the remaining data, including repeated derivatives. This proves cancellation for any number of factors, without a gap or a division by small pole spacings.
+
+For p=Pq and b>a_m, cancel min(2c_j,p_j) slow nodes from (1). Let S be the set of odd-multiplicity slow nodes with (-1)^(N_j-1)=epsilon (one leftover divided-difference node); let M be the other odd-multiplicity slow nodes (one extra polynomial factor). Then
+
+    epsilon Q_{x,b}[p] = A b [S,b](q(z)^2 exp(-xz) prod_{u in M}(z-u)).       (2)
+
+The right side now uses **distinct** nodes only. At b its Lagrange coefficient multiplying q(b)^2 exp(-bx) is prod_{u in M}(b-u)/prod_{s in S}(b-s)>0. At a node s=alpha_j in S, the sign of this coefficient is (-1)^(#M_after-#S_after-1); it equals +1 because m-N_j is odd, so the total number of later odd blocks is odd. All summands are nonnegative. The b term equals A b exp(-bx) p(b)^2/prod_i(b-a_i). Thus the form is epsilon-nonnegative on the fixed V_r for all b>a_m. At b=a_m the same conclusion follows from whole-form continuity in §1. If mu has infinite support, deleting its possible boundary atom still leaves infinite support; a nonzero p has only finitely many real roots, so the b term is strictly positive on a set of positive mu-measure. The whole integral is finite by §1. Consequently epsilon Q_x[p]>0 on V_r minus zero, giving at least r-k eigenvalues of sign epsilon, for every r>=m+1. This is a Hermite interpolation proof of the Agent33 and Director common-subspace sign, not an assumption of separate integrability.
+
+## 3. Finite support and collision: all-order signed rank
+
+Suppose L finite, with R=m+L. For each distinct rate a (slow or fast), let its total multiplicity be p, including one extra top slot if a_m is a fast atom. The divided-difference linear functional acts on the Taylor jets of its argument at the rates. For a multiset of size n, the coefficient of the top jet of order p-1 at a is
+
+    1/prod_{v!=a}(a-v)^(multiplicity(v)).
+
+Indeed test against the monic degree n-1 polynomial (z-a)^(p-1) prod_{v!=a}(z-v)^multiplicity(v): all other jets vanish and the leading coefficient is 1. Expanding p(z)^2 exp(-xz) in jets shows the quadratic-form block vanishes above total jet degree p-1 and has nonzero constant anti-diagonal, its sign from the top coefficient multiplied by epsilon A b exp(-ax). At a slow rate below b this is (-1)^(N_j-1); at a fast rate b>a_m it is epsilon. Mixing finitely many such expressions preserves the top coefficient at each noncolliding slow pole (same signs). When there is a top collision, the highest extra jet is supplied only by the boundary atom, with sign epsilon. No cancellations. The total jet dimension is R.
+
+For a symmetric anti-triangular p by p block with anti-diagonal gamma, scale all entries strictly above that anti-diagonal to zero; determinant remains (-1)^(p(p-1)/2) gamma^p, so inertia stays that of gamma times the reversal matrix. Its counts are ceil(p/2) of sign gamma and floor(p/2) opposite. For the slow slots the minority count is k by the parity calculation in §2. An extra top collision slot adds exactly one epsilon eigenvalue: compare even p_s=2h (old counts h,h; new odd sign epsilon adds epsilon) and odd p_s=2h+1 (old extra -epsilon; new even adds epsilon). Each distinct fast atom above contributes epsilon. Thus the direct-sum jet form B has k eigenvalues -epsilon and R-k epsilon, and is nonsingular.
+
+Hermite interpolation maps polynomials deg<R bijectively to all jets: a polynomial with all jets zero is divisible by the full pole product of degree R, and dimensions agree. For r>=R the map is onto with kernel precisely multiples of that product of degree <r. Hence H_r=J_r^T B J_r has exactly that rank and inertia. For m<=r<=R, restrict an epsilon-definite subspace of dimension R-k to the r-dimensional polynomial space to get at least r-k eigenvalues of sign epsilon. This establishes finite-support conclusions independent of the source strict-gap repeated theorem.
+
+## 4. Scalar strict lower Wronskians (new independent route)
+
+We avoid any matrix-law convolution in the determinant induction. A standard elementary extended-Chebyshev lemma: for smooth functions h_1,...,h_d on an interval, if every initial Wronskian is strictly positive then ordered ordinary and confluent collocation determinants have positive orientation. Proof: divide by h_1>0, differentiate; the first k Wronskians of the derived system (h_(j+1)/h_1)' equal W_(k+1)/h_1^(k+1)>0. Rolle induction bounds the number of zeros counted with multiplicity of a nonzero combination of the first k by k-1. Thus the collocation determinants never vanish; their sign follows by total confluence to W_k, including partial confluence by the same zero bound. This proves the source Lemma 3 directly.
+
+Induct on m for W_1,...,W_(m+1)>0. For m=0 W_1=g>0, and H_r is the ordinary Gram form of b exp(-bx)mu(db). Suppose m>=1, h=f_(m-1) with the last slow factor removed; its first m Wronskians are positive by induction. Write f=E_a*h, a=a_m. For r<=m, put U(t)=(((-D)^j h)(t))_(j=0..r-1). The derivatives of h through r-2 vanish at 0+ (vacuous for r=1), and the derivatives through r-1 are integrable. Consequently the first row of the W_r(f) matrix is
+
+    ((-D)^j f(x))_j = a int_0^x exp(-a(x-t)) U(t) dt.
+
+This follows either by convolution with the zero-extended weak derivatives or by repeated differentiation and the verified zero boundary terms. Starting at the bottom, replace row i by row i+a row (i-1) for i=r-1,...,1. The recurrence (D+a)f=a h makes the remaining rows a U(x),a U'(x),...,a U^(r-2)(x). Therefore
+
+    W_r(f)(x) = a^r int_0^x exp(-a(x-t))
+                 det[U(t); U(x); U'(x); ...; U^(r-2)(x)] dt.       (3)
+
+For r=1 only U(t) is present. For every 0<t<x this confluent determinant is strictly positive by the preceding Chebyshev lemma for the first r functions of h. It is integrable near zero since the entries of U(t) are integrable and the other rows fixed. Thus W_r(f)>0 for r<=m. No use of the lift equivalence, strict gap, or separate residues in this induction.
+
+The leading principal minors of H_m have signs (-1)^(r(r-1)/2), hence LDL^T pivots +,-,+,-,... . In particular exactly k eigenvalues have sign -epsilon. For r>=m+1 with L infinite, this H_m compression supplies k of that sign, and §2 supplies r-k of the other sign. For finite L and r<=R, use §3; for r>R use the full jet rank. Thus all-order inertia is exactly as Director states:
+
+    1<=r<=m: ceil(r/2) positive, floor(r/2) negative.
+    r>=m+1: q=min(r,m+L); k sign -epsilon, q-k sign epsilon, r-q zero.
+
+For r<=R in the second range sign W_r=(-1)^(r(r-1)/2+k+mr). At r=m+1 the exponent is even (check m=2h and 2h-1), at r=m+2 odd. Thus W_(m+1)>0 always; W_(m+2)<0 for any nonpoint mu, and equals zero for point mu. This closes the scalar induction and also proves the whole Director companion including its exact nullspace.
+
+## 5. Matrix lift, PF equivalence, strictness, point mass
+
+The remaining implications use classical HCIZ, Andréief, and Weyl, whose exact normalizations I checked in the versioned source §§3–5. To be explicit, on ordered positive eigenvalues x_i let Delta_d=prod_(i<j)(x_j-x_i), J_d=prod_(j=0)^(d-1)j!, D_d=det[(-D)^(j-1)f(x_i)]. By the Chebyshev lemma D_d/Delta_d>0 with continuous extension through every collision when d<=m+1. By weighted L1 from §1, the ordered density rho_d=Delta_d D_d/J_d has finite mass. For s_i positive distinct, normalized HCIZ is J_d det[exp(-s_i x_j)]/(Delta_d(-s)Delta_d(x)). Andréief on the ordered chamber and integrations by parts (all boundary derivatives through d-2 zero) produce determinant [(-s_i)^(j-1)phi(s_i)]/Delta_d(-s)=prod_i phi(s_i). Letting s->0 gives mass 1. Weyl converts the chamber law with Haar eigenvectors to the continuous positive matrix density pi^(-d(d-1)/2)D_d/Delta_d on the whole positive definite cone. This directly proves all existence and positive-density clauses without using them as induction hypotheses.
+
+For ordered y, the signed chamber density Delta_d(x)/Delta_d(y) det[f(x_i-y_j)] has finite variation (polynomial moments), supported in x_1>=y_1. The same HCIZ/Andréief calculation gives transform prod_i phi(s_i) times the orbital transform of diag(y). Finite signed Laplace uniqueness on the shifted cone (Stone–Weierstrass on C_0 for positive definite s) identifies it with W+U diag(y)U*, positive if a lift W exists. Since f continuous including zero when m>=1, positivity almost everywhere upgrades to pointwise nonnegativity. Compression gives all lower minors. Conversely negative W_(m+2) yields negative ordinary minors by successive row and column confluence at any strictly positive difference, so a lift in dimension m+2 would contradict the orbital implication (which requires no high derivative boundary condition). Larger dimensions compress to it. This proves the exact cutoff and rules out any hidden high-dimensional positive law.
+
+If x_i<=y_i for some i, the first i rows have nonzero entries only in at most i-1 columns, so determinant zero. If all x_i>y_i, diag(x)-diag(y) is positive definite, and the positive continuous lift density is bounded below on a neighborhood of that difference. An open Haar neighborhood of the identity contributes a positive lower bound to the convolution matrix density near diag(x); uniqueness and continuity of the chamber quotient give a strictly positive determinant. This includes coalescing differences at zero, since f continuous there for m>=1. For a point mu, the classical step-exponential kernel is TN of all orders, convolution preserves TN by Cauchy–Binet, and an independent sum of m+1 rank-one standard complex Gaussians with rate scalings gives all dimensions and rank min(d,m+1) almost surely. All clauses of original source Theorem 1 are therefore reconstructed.
+
+## 6. Verdict by exact pin
+
+Agent33 exact 59764459c4bc1105bb3381d455fce779cb9d2694: ACCEPT. Its residue antidiagonal signs and fixed subspace agree with (1)–(2). Whole-form differentiation, finite-gap reduction for finite support, matrix Gaussian induction, and point-mass/strict-support treatment are mathematically valid. My alternate proof does not need its finite-gap reduction or matrix induction.
+
+Director exact edfdf917b9032a7057d94bd765fdf660034330c4: ACCEPT separately. Boundary atom at a_m, finite-support Hermite interpolation, multiplicities, all-order counts/nullspace, determinant signs and lift/PF clauses all pass. No separate original count. The new scalar identity (3) and cancellation (2) also permit the atom-at-infinity companion, where a boundary derivative is nonzero and the matrix law has a singular part; see linked proof. Companion priority remains unreviewed.
+
+## 7. Original-source and scoped priority
+
+Directly fetched the [versioned primary manuscript](https://github.com/ipitchford/separated-rates-exact-polya-order/blob/236e894832501fdb17ff016f735415f29cd6bb4f/manuscript.md), Git blob c4d0e120ddd60bdfd1f24d61793f598b071b8726, dated 4 November 2026, release 0.2.0-candidate, DOI 10.5281/zenodo.23941702. Its §9 explicitly leaves open whether the cutoff persists for coincident slow rates and a fast measure accumulating at the last rate together. §6A.2 Prop 6A.4 handles weak open gap separately; §6A.3 Prop 6A.7 handles coincident rates separately with uniform strict gap. The source Theorem 1 states PF, exact complex lift, strict Wronskians, point mass and strict support exactly as reviewed. This is one original project, not the already-proved separate relaxations, q-Gindikin application, or broader real/quaternionic questions. Direct public [release](https://evidencepress.org/releases/separated-rates-exact-polya-order/) agrees (4 Dec 2026 check).
+
+Independent bounded literature queries on 4 Dec 2026: "Pólya frequency finite order convolution exponential mixture separated rates repeated slow rates completely monotone exact order Hirschman Widder"; "Assaf Shaked Shanthikumar first passage times PF r densities exponential convolution mixture exponentials order"; "finite order Pólya frequency rational Laplace transform zeros poles exponential mixture total positivity exact cutoff"; exact source title, weak-gap/coincident wording and recent answers. Located [Assaf–Shaked–Shanthikumar 1985](https://doi.org/10.2307/3213758) publisher abstract (sufficient first-passage PF_r conditions; not exact Wronskian/all-law cutoff); [Sumita–Masuda 1987](https://doi.org/10.2307/1427410) publisher abstract (rational transform classes, complete monotonicity/unimodality; the primary release explicitly credits the class and reports full-text comparison, I only checked the accessible abstract); [Belton–Guillot–Khare–Putinar 2022](https://doi.org/10.1016/j.acha.2022.04.002) (Hirschman–Widder finite exponential convolutions and polynomial transforms); [Förster–Kieburg–Kösters 2021](https://arxiv.org/abs/1710.08794) (PF/derivative ensembles; classical correspondence credited, not exact separated mixture cutoff). No independent earlier theorem resolving the stated simultaneous strict-Wronskian and exact-cutoff claim located. The source's public question remains explicitly open in the pinned release. Scoped priority **favorable**, not exhaustive historical novelty or external peer review. Independent A verdict still required for original promotion; no new count here until that gate.
