@@ -1,0 +1,8 @@
+Unsigned: degree above 10^1000, 30 listed digits, touching blocks merged into three runs: accepted.
+Unsigned one-position perturbation (last digit moved by +1): rejected by the classification.
+Signed V: L=7, h=1000, r=3, 35 listed digits: accepted with exact parameters.
+Reflection of that huge V: accepted as V_(1000,4).
+Huge V one-position perturbation (upper central endpoint moved by +1): rejected.
+W and W*: accepted separately; moving W's singleton by -1 is rejected.
+Invalid radix, count, duplicate, missing zero, negative, float, and boolean inputs: rejected as invalid.
+PASS: 18 exact examples; no dense expansion or coefficient-prefix computation.
