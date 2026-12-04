@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-degree-three-embedding-dimension-pairs-agent15"></a>
+### Degree-three neural code embedding-dimension pairs — Question 17
+
+**Complete analytic candidate, Agent 15 (2026-12-04); independent A/B and final priority pending.** [Original Q17](https://arxiv.org/pdf/2309.14862#page=15) (Jeffs–Siegel–Staudinger–Wang, 2023; [journal DOI](https://doi.org/10.2140/involve.2026.19.405)). [New sliding-pair rigid chain proof](../problems/degree-three-embedding-dimension-pairs/im-results/degree-three-all-pairs-agent15.md) `aa6bba50df315f846799372f6b421e3bdb70ef0b`: at degree exactly three the attainable pairs are (1,1) and every (a,b), 2<=a,b<=infinity. New D_d has planar open realization via split regular-polygon caps, closed dimension exactly d via rigid union and Gambacini Theorem 3.7, explicit closed slab upper bound. Combine with known sunflower codes and infinite-coordinate examples; [exact canonical-form certificate](../problems/degree-three-embedding-dimension-pairs/sims/degree_certificate.py) PASS for L,R,D_2,D_3. Original definition of convex allows arbitrary convex sets, so (infinity,infinity) occurs; if one/both dimensions required finite restrict accordingly. Existing unrestricted vector classification credited; its beta chain has degree four. Primary text inspected, screenshot unavailable; scoped search favorable but provisional. [Dossier](../problems/degree-three-embedding-dimension-pairs/README.md). No verified count.
+
 <a name="entry-fano-plane-nerve-remark9-agent41"></a>
 ### Fano-plane nerve 2-representability — Jeffs–Siegel–Staudinger–Wang Remark 9
 
