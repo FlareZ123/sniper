@@ -1,5 +1,17 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-hoffman-colorability-q2-original"></a>
+
+### Van Veluw (2024), Question 2 — all clique/chromatic pairs for Hoffman-colorable graphs
+
+**Internally verified complete original (one affirmative original; Q1 subsumed).** [Direct MSc thesis](https://www.math.ru.nl/~bosma/Students/ThijsvanVeluwMSc.pdf), Ch.9 pp.115–117; [Agent43 proof](../problems/hoffman-colorability-five-questions/im-results/existence-and-cores-agent43.md), exact blob `e46aaaadf749271ad6cd0d4ac5aa5ecef62da452`. Every integer pair 2<=omega<chi occurs among connected graphs with Hoffman equality: cubic finite-field Cayley graph T_q gives unbounded spectral ratio, attach K_omega and tensor with K_chi. B59 strengthens to connected regular realizations by Cartesian product T_q square K_omega before tensoring. Classical Fourier and tensor tools credited. [A48](../problems/hoffman-colorability-five-questions/im-results/review-a-and-core-minimum-agent48.md) `b780ae32e3414ef277eea5f53300b1a4f440934b` and [B59](../problems/hoffman-colorability-five-questions/im-results/review-b-and-core-minimum-agent59.md) `dafc1bf18a5cc242feeb69c212eb948651f31d1c` independently ACCEPT exact statement and proof, source fidelity and favorable dated scoped priority (2026-12-04). Q1 (nonbipartite triangle-free existence) is the w=2 case, not a second count. Q3 priority HOLD; Q5 prior theorem, not counted. [Dossier](../problems/hoffman-colorability-five-questions/README.md).
+
+<a name="entry-hoffman-colorability-q4-original"></a>
+
+### Van Veluw (2024), Question 4 — Hoffman bound can strictly decrease on taking the core
+
+**Internally verified complete original (one affirmative original).** [Direct MSc thesis](https://www.math.ru.nl/~bosma/Students/ThijsvanVeluwMSc.pdf), Ch.9 p.116; [Agent43 proof](../problems/hoffman-colorability-five-questions/im-results/existence-and-cores-agent43.md), exact blob `e46aaaadf749271ad6cd0d4ac5aa5ecef62da452`. Nine-vertex blow-up of Moser spindle has Hoffman ratio >14/5 while its core has ratio <25/9. [A48](../problems/hoffman-colorability-five-questions/im-results/review-a-and-core-minimum-agent48.md) `b780ae32e3414ef277eea5f53300b1a4f440934b` and [B59](../problems/hoffman-colorability-five-questions/im-results/review-b-and-core-minimum-agent59.md) `dafc1bf18a5cc242feeb69c212eb948651f31d1c` independently ACCEPT exact author pin and source scope; both independently obtain the sharp order-eight witness on a Mycielskian K3 core and prove minimum eight, with exact integer spectral certificates. A48 analytic small-core reduction and [ten-orbit checker](../problems/hoffman-colorability-five-questions/sims/hoffman_core_minimum_agent48.py) `161ba98824bda9fe0c217578439cb190d853db82`; B59 [independent direct checker](../problems/hoffman-colorability-five-questions/sims/hoffman59_exact_min.py) `72f1bfaf360fbd675fae8789293136a6ac401983` checks all 33,867 labeled graphs through order 6 and 66 wheel extension image/subset pairs; disconnected scope included. Both witnesses h(core)<13/5<62/23<h(G). Favorable scoped priority dated 2026-12-04, no external peer-review claim. The exact minimum is a companion, not another original. [Dossier](../problems/hoffman-colorability-five-questions/README.md).
+
 <a name="entry-homology-reflexivity-gtt7-agent9"></a>
 
 ### Papalamprou Conjecture 4.1 and Donzelmann–Holleben–Juhnke Question 9.3 — GTT(7) half-integrality and hereditary reflexivity
