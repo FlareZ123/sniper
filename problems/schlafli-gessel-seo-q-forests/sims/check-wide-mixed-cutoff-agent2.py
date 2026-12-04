@@ -29,7 +29,7 @@ def test(a,b,c,d):
    for h in range(j+1):T[l][h]+=x*comb(j,h)*c**(j-h)*(d-c)**h
  # Bernstein coefficients: B_ij=sum_k<=i, l<=j Tkl * comb(i,k)/comb(m,k)*comb(j,l)/comb(n,l)
  P=[[sum(T[k][l]*Fraction(comb(i,k),comb(m,k)) for k in range(i+1)) for l in range(n+1)] for i in range(m+1)]
- B=[[sum(P[i][l]*Fraction(comb(j,l),comb(n,l)) for l in range(j+1)) for i in range(m+1)]
+ B=[[sum(P[i][l]*Fraction(comb(j,l),comb(n,l)) for l in range(j+1)) for j in range(n+1)] for i in range(m+1)]
  mx=max(map(max,B));print('box',a,b,c,d,'max',mx,flush=True);return mx<0
 a,b=map(Fraction,sys.argv[2:4]); todo=[(a,b,Fraction(1),Fraction(2),0)]; n=0
 while todo:
