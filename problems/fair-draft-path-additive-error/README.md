@@ -32,8 +32,12 @@ For any positive retained height a, the exact inversion count gives `delta>=a*t+
 
 These extensions use the same analytic proof and exact supporting replay. Their independent persistent review remains pending; the general exact path optimum is still open.
 
+### Eventual unrestricted pure-profile obstruction (Agent35)
+
+[New analytic proof](im-results/unrestricted-alternation-agent35.md), exact blob `159ba38f1d7ac8a3d7db325744ed5e951d638062`, excludes every pure alternating 4/5 universal word on paths or even cycles with n>=20000, **without prefix monotonicity**. A bounded early reversal cannot repair this construction for arbitrarily large orders. The proof uses a weak early cutoff, aggregate head completion/frontier penalties and tail-order counting; all possible exceptional terminal profiles are handled. This is a new author-level companion, not an independent review or additional original count. The source's small P3 example remains valid. Exact eventual additive optimum and genuinely nonalternating count profiles remain open.
+
 ## Remaining mathematical question
 
-The **exact eventual additive optimum and its realizing words remain open**. The bounded head/tail structure and the necessary first15-turn reversal constrain a concrete search for better constructions; the known source P3 example shows that unrestricted nonmonotone words must remain in scope. The connected-graph strengthening, sharper constants and structural companions are not separate original solutions.
+The **exact eventual additive optimum and its realizing words remain open**. The bounded head/tail structure and the new unrestricted pure-profile obstruction constrain the search to genuinely nonalternating count profiles (at large order); arbitrary timing remains in scope for those profiles. The connected-graph strengthening, sharper constants and structural companions are not separate original solutions.
 
 Source: Anholcer, Bartkowiak, Bosek and Grytczuk, *First in, last out: fair drafts along a line and in the long run*, [arXiv:2612.02800v1](https://arxiv.org/html/2612.02800v1). Related targets: [finite menus](../fair-draft-menus), [star limit](../fair-draft-star-asymptotics), [arbitrary budgets](../fair-draft-arbitrary-budgets).
