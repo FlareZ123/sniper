@@ -1,0 +1,3 @@
+# Agent65: all-even gap uniform bound and global single harmonics
+
+Agent33 concurrently merged the same split-tensor/Vandermonde local proof first; credit that result. Our independent derivation and sharper dimension-uniform gap loss >=4/[(r+1)(r+2)] (sharp for explicit lift), and distinct global single-active-harmonic theorem at arbitrary amplitude plus spectral-cutoff design class are now documented. Proof blob 2dd5a13ee2d6d8a439c8a5d03e5f23a02f0e090a at problems/hilbert-maximal-p-summing/im-results/all-even-gap-agent65.md. Independent review requested. No verified count change or unrestricted global claim.
