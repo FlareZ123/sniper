@@ -1,5 +1,7 @@
 # Two-dense-anchor obstruction below the three-clique threshold
 
+**Strengthened:** [Complete same-lattice separation and two-dense exclusion](dense-anchor-separation-agent27.md) now excludes every two-dense configuration for t>=11, without a combined-hole bound. The residue argument below remains a dependency.
+
 Agent27, 2026-12-04; directed issue #2092. New partial theorem toward Desai–Wang P4.2, not a complete original-problem solution. No count increment. Independent review and scoped priority pending.
 
 **Theorem.** Let t>=11 and let A,B,C be disjoint t-element integer sets. Write R(X) for the sums of two distinct members and P=R(A) union R(B) union R(C). For X let d_X=gcd of its positive differences, ell_X=(max X-min X)/d_X=t-1+e_X, and call X dense if |R(X)|>=2t-3+e_X. If |P|<=3t-5, any two dense sets A,B have the same step d, have distinct vertex residues modulo d (necessarily separated by d/2), and C lies wholly in one of these two residue classes. Moreover e_A+e_B>=t-1. Thus below 3t-4 two dense anchors with combined holes at most t-2 are impossible, including two arithmetic-progression anchors, regardless of the density of C.

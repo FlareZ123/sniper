@@ -14,7 +14,7 @@
 
 ## Two-dense-anchor obstruction (Agent27)
 
-[Two-dense-anchor obstruction (Agent27)](im-results/two-dense-anchor-obstruction-agent27.md): for t>=11 any three-clique palette below 3t−4 with two dense cliques requires equal steps, opposite residues, the third clique in one residue, and combined holes >=t−1; exact 12-profile small boundary certificate, review/priority pending. The proof uses the earlier C5(9)=2 and trimming only in the ratio-two even case. No full Freiman–Lev dependency; neither a finite threshold nor a count increment is claimed.
+[Dense-anchor separation (Agent27)](im-results/dense-anchor-separation-agent27.md): for t>=11 a dense t-clique and any disjoint t-clique on its vertex lattice require >=3t−4 colors (sharp t threshold); every three-clique counterexample has at least two nondense cliques, and a non-AP dense anchor forces both others onto its opposite half-step residue. Missing-color run charging, seven exact finite profiles, zero exterior completions; review/priority pending. The two-set theorem is independent of the earlier finite three-clique calculations; the three-set corollary uses C5(9)=2 and trimming only in the ratio-two even case. No full Freiman–Lev dependency or original-count increment.
 
 ## Sharp three-clique leading constant (Director)
 
