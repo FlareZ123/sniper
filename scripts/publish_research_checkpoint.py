@@ -16,7 +16,8 @@ INDEXES = frozenset({"problems/README.md", "results/README.md",
     "results/complete-solutions.md", "results/candidate-solutions.md",
     "results/partial-results.md", "results/extended-synthesis.md",
     "results/current-findings-detail.md"})
-RECORD_INDEXES = frozenset({"problems/README.md", "results/README.md"})
+CATALOG_RECORD_INDEXES = frozenset({"results/candidate-solutions.md", "results/partial-results.md"})
+RECORD_INDEXES = frozenset({"problems/README.md", "results/README.md"}) | CATALOG_RECORD_INDEXES
 ROOT = "results/README.md"
 LEDGER = "results/complete-solutions.md"
 LEDGER_HEADER = "# Detailed research catalog — complete solutions\n\n".encode()
@@ -261,6 +262,104 @@ def make_record_replay(old, new, path):
 
 
 
+
+@dataclass(frozen=True)
+class CatalogRecordReplay:
+    edits: tuple
+
+
+# The catalogs contain mixed legacy layouts, including inline anchors,
+# multi-paragraph accounts and aliases. Only the conservative standalone
+# anchor + heading + one paragraph shape is eligible for this replay.
+CATALOG_RECORD = re.compile(
+    rb'(?m)^<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"></a>\n'
+    rb'(?:\n)?#{2,3} [^\n]+\n\n')
+CATALOG_BOUNDARY = re.compile(
+    rb'(?m)^(?:- )?<a (?:name|id)="entry-[A-Za-z0-9._-]+"></a>(?:\n| )')
+CATALOG_HEADERS = {
+    "results/candidate-solutions.md":
+        "# Detailed research catalog — candidate solutions awaiting review\n".encode(),
+    "results/partial-results.md":
+        "# Detailed research catalog — significant partial results\n".encode(),
+}
+
+
+def catalog_records(data, path):
+    data.decode("utf-8")
+    require(data.startswith(CATALOG_HEADERS[path]) and b"\r" not in data,
+            "Unsupported catalog header or line endings: " + path)
+    require(not re.search(rb"(?m)^[ \t]*(?:\x60{3}|~{3})", data),
+            "Fenced catalog content not supported by record replay: " + path)
+    counts = anchor_counts(data)
+    records = {}
+    for m in CATALOG_RECORD.finditer(data):
+        # No alias or other adjacent nonblank line before the target anchor.
+        if counts[m.group(1)] != 1 or data[m.start()-2:m.start()] != b"\n\n":
+            continue
+        end = data.find(b"\n", m.end())
+        if end < 0:
+            end = len(data)
+        body = data[m.end():end]
+        if (not body.strip() or body.startswith((b"#", b"- ", b"* ", b"<a ", b">", b" ", b"\t"))
+                or ANCHOR.search(body)):
+            continue
+        # The paragraph must be followed by EOF or blank lines and a new
+        # explicit anchor. Do not absorb unanchored continuations or aliases.
+        next_pos = end
+        while next_pos < len(data) and data[next_pos:next_pos+1] == b"\n":
+            next_pos += 1
+        if next_pos < len(data) and (next_pos-end < 2 or not CATALOG_BOUNDARY.match(data, next_pos)):
+            continue
+        key = (m.group(1), m.group(0))
+        records[key] = (m.start(), end)
+    return records
+
+
+def replay_catalog_records(data, plan, path):
+    records = catalog_records(data, path)
+    edits = []
+    last = -1
+    for key, old, new in plan.edits:
+        span = records.get(key)
+        require(span is not None and span[0] > last and data[span[0]:span[1]] == old,
+                "Changed, moved or ambiguous standalone catalog record: " + path)
+        last = span[1]
+        edits.append((*span, new))
+    result = data
+    for start, end, new in reversed(edits):
+        result = result[:start] + new + result[end:]
+    after = catalog_records(result, path)
+    require(all(key in after and result[after[key][0]:after[key][1]] == new
+                for key, _, new in plan.edits),
+            "Catalog replay changed record structure: " + path)
+    before_counts, after_counts = anchor_counts(data), anchor_counts(result)
+    require(all(n <= max(1, before_counts[a]) for a, n in after_counts.items()),
+            "Duplicate explicit catalog anchor introduced: " + path)
+    return result
+
+
+def make_catalog_replay(old, new, path):
+    try:
+        a, b = catalog_records(old, path), catalog_records(new, path)
+        edits = []
+        for key, (start, end) in a.items():
+            if key not in b:
+                continue
+            left = old[start:end]
+            i, j = b[key]
+            right = new[i:j]
+            if left != right:
+                edits.append((key, left, right))
+        if not edits:
+            return None
+        plan = CatalogRecordReplay(tuple(edits))
+        # No changes outside complete same-identity records, including
+        # headings, separators, insertions, deletions or record ordering.
+        return plan if replay_catalog_records(old, plan, path) == new else None
+    except (ValueError, UnicodeError):
+        return None
+
+
 @dataclass(frozen=True)
 class PromotionRootReplay:
     old_count: int
@@ -400,7 +499,8 @@ def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion
             elif promotion_spec and path == LEDGER:
                 hunks = make_ledger_prepend(original, revised, promotion_spec[1])
             elif path in record_replay:
-                hunks = make_record_replay(original, revised, path)
+                hunks = (make_catalog_replay(original, revised, path) if path in CATALOG_RECORD_INDEXES
+                         else make_record_replay(original, revised, path))
                 print("Index replay mode:", path, "complete-record" if hunks else "strict-context fallback", flush=True)
             if hunks is None:
                 hunks = make_hunks(original, revised, path)
@@ -433,6 +533,8 @@ def build_tree(head, specs, guards):
                 revised = replay_promotion_root(current, hunks)
             elif isinstance(hunks, LedgerPrependReplay):
                 revised = replay_ledger_prepend(current, hunks)
+            elif isinstance(hunks, CatalogRecordReplay):
+                revised = replay_catalog_records(current, hunks, path)
             else:
                 revised = replay_records(current, hunks, path) if isinstance(hunks, RecordReplay) else replay_hunks(current, hunks, path)
             new = git("hash-object", "-w", "--stdin", data=revised).stdout.decode().strip()

@@ -194,6 +194,62 @@ class ExactReplayTest(unittest.TestCase):
         self.assertIsNone(p.make_record_replay(old, new + b'  continuation\n', path))
         self.assertIsNone(p.make_record_replay(old, new, 'results/candidate-solutions.md'))
 
+
+    def test_catalog_record_replay_preserves_prepend_append_and_neighbor_edits(self):
+        path = 'results/candidate-solutions.md'
+        header = p.CATALOG_HEADERS[path] + b'\n'
+        def record(key, body):
+            return b'<a name="entry-' + key + b'"></a>\n### ' + key + b'\n\n' + body + b'\n\n'
+        a, b, c = record(b'A', b'Old A'), record(b'B', b'Old B'), record(b'C', b'Old C')
+        revised = b.replace(b'Old B', b'New review B')
+        old = header + a + b
+        new = header + a + revised
+        plan = p.make_catalog_replay(old, new, path)
+        self.assertIsInstance(plan, p.CatalogRecordReplay)
+        live = header + c + a.replace(b'Old A', b'Concurrent A') + b + record(b'D', b'New D')
+        self.assertEqual(p.replay_catalog_records(live, plan, path),
+                         live.replace(b, revised))
+        # A previous EOF record with only one final LF can become interior.
+        plan_eof = p.make_catalog_replay(old[:-1], new[:-1], path)
+        self.assertEqual(p.replay_catalog_records(live, plan_eof, path),
+                         live.replace(b, revised))
+        # No overlapping review, heading edit, duplicate or unanchored continuation.
+        for bad in (live.replace(b'Old B', b'Other review B'),
+                    live.replace(b'### B', b'### Renamed B'),
+                    live + b,
+                    live.replace(b + record(b'D', b'New D'), b + b'Unanchored continuation\n\n' + record(b'D', b'New D'))):
+            with self.assertRaisesRegex(ValueError, 'standalone catalog record'):
+                p.replay_catalog_records(bad, plan, path)
+        self.assertIsNone(p.make_catalog_replay(old, new + c, path))
+        self.assertIsNone(p.make_catalog_replay(old, new.replace(b'### B', b'### Renamed B'), path))
+        self.assertIsNone(p.make_catalog_replay(old, new.replace(b'Old A', b'Old A\n\nUnanchored continuation'), path))
+        self.assertIsNone(p.make_catalog_replay(old, new.replace(b'New review B', b'New review B\n\nUnanchored continuation'), path))
+
+    def test_catalog_record_replay_legacy_layout_and_guarded_tree(self):
+        path = 'results/partial-results.md'
+        header = p.CATALOG_HEADERS[path].decode() + '\n'
+        mixed = '- <a name="entry-legacy"></a> Legacy inline record.\n\n'
+        target = '<a id="entry-target"></a>\n\n### Target\n\nOld review.\n'
+        revised = target.replace('Old review.', 'New review.')
+        self.put(path, header + mixed + target)
+        base = self.commit('catalog base')
+        self.put(path, header + mixed + revised)
+        self.put('problems/x/review.md', 'exact independent review\n')
+        prepared = self.commit('Agent 1: prepared catalog review')
+        specs, guards = p.prepare(base, prepared, 'agent1', [path], {}, record_replay=[path])
+        self.assertIsInstance(specs[path][-1], p.CatalogRecordReplay)
+        self.git('reset', '--hard', base)
+        append = '\n<a name="entry-new"></a>\n### New\n\nNew candidate.\n'
+        self.put(path, header + mixed.replace('Legacy inline', 'Concurrent inline') + target + append)
+        head = self.commit('concurrent catalog append')
+        tree = p.build_tree(head, specs, guards)
+        self.assertEqual(p.read(tree, path).decode(), Path(path).read_text().replace(target, revised))
+        self.assertEqual(p.obj(tree, 'problems/x/review.md'), p.obj(prepared, 'problems/x/review.md'))
+        self.put('problems/x/proof.md', 'changed proof\n')
+        changed = self.commit('same problem changed')
+        with self.assertRaisesRegex(ValueError, 'Read dependency changed'):
+            p.build_tree(changed, specs, guards)
+
     def test_record_replay_opt_in_and_problem_guard(self):
         path = 'problems/README.md'
         self.put(path, '# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n'
