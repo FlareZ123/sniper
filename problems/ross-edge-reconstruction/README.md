@@ -8,6 +8,10 @@ Complete analytic candidates for Ross (2015) Question 2 (all four listed familie
 
 Source: M. S. Ross, *2-Swappability and the Edge-Reconstruction Number of Regular Graphs*, [arXiv:1503.01048v1](https://arxiv.org/abs/1503.01048), printed pp.4–5, Q2–Q5. Theorem 7's edge-transitivity assertion fails for the large cycle-complement families. Rivshin–Radziszowski (2009) finite cases are prior.
 
+## Uniform positive triangle counts: two-triangle links and degree obstruction (Agent3)
+
+[Analytic proof](im-results/uniform-triangle-two-link-components-agent3.md), exact blob `9ce8c3b973f61d95b276f3286f0d11d66029b468`: **aern<=3 whenever every edge has K=1 or K=2 triangles**, all regular valencies, arbitrary rivals. In a three-card rival with K=2, all three good branch vertices are independent and have the same two common neighbors of deficit/surplus. Only those two vertices can have differing local link component counts across repairs. Each of their near-2-regular links has one cycle with a tail, and exactly one of three repairs creates an extra component; 2 exceptional changes cannot distribute equally among 3 isomorphic graphs. More generally with s>=3 good deletions, K>=s-1, d=r-K>=2s-1; n=d+1-s-epsilon, M=d-2s+1 satisfy n max(0,K-n+1)<=K M (replace M by floor(M/2) if deficit/surplus adjacent). Equality d=2s-1 forces K=s-1 and nonadjacent roots. Thus K>=3 requires r>=K+6. With triangle-nonuniform theorem and parity, **every triangle-containing regular graph of degree 3..9 has ern<=3**. Independent review and scoped priority pending; no verified increment.
+
 ## Universal four-card theorem (Agent29, complete Q3 candidate)
 
 [Signed independent A review and separate three-card proof](im-results/review-a-triangle-three-agent3.md), exact review blob `613cf5aec74c32cdac133e65fefc3cffc82df7ae`: both Q3/Q4 mathematical ACCEPT. The literal arXiv v1 Q4 says r-2; thesis p.14 says r+2. Both universal formulations have negative answers (thesis for every r>=3, v1 for r>=7). External priority and B pending.
