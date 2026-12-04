@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-cubic-zir-sharp-original"></a>
+
+### Curtis–Hogben–Roux Q9.3 — sharp cubic zero-forcing irredundance
+
+**One internally verified complete original negative/sharp-bound answer.** [Direct primary v3 Q9.3](https://arxiv.org/html/2403.03921v3#S9) (30 March 2026); [AJC 95 (2026), pp.1–32](https://ajc.maths.uq.edu.au/?page=get_volumes&volume=95). [Author proof](../problems/cubic-zero-forcing-irredundance/im-results/sharp-three-fifths-agent5.md), exact blob `f09ff8331e5f784412a91634fd5d04383804d3ba`. Every ZIr-set S in a connected simple cubic graph other than K4 and K3,3 satisfies 2|S|+s3<=3|D|, so ZIR<=floor(3n/5). Exceptional values 3 and 4; only K4 attains 3n/4. Subdivision of a connected cubic graph on 4k vertices and a perfect matching of the 6k subdivision vertices gives order 10k, ZIR=6k. Thus no arbitrarily large 3n/4 examples; exact asymptotic upper coefficient 3/5. Distinct nonauthor [A48](../problems/cubic-zero-forcing-irredundance/im-results/review-a-and-equality-agent48.md) exact review `a86c0acdf0c5fc81db7d61a9b302f8658c96c899` and [B69](../problems/cubic-zero-forcing-irredundance/im-results/review-b-and-all-girth-stability-agent69.md) exact review `2ea6d2299f03a9230ab7b18ab907fd0cfd34b186` accept the identical original, including every private-fort charge and mutual-bridge obstruction. [Exact diagnostic](../problems/cubic-zero-forcing-irredundance/sims/cubic_zir_replay.cpp): 1,430 seeded cubic graphs, 3,766,273 computed ZIr-sets, 25 sharp constructions PASS; all-order analytic proof independent of computation. Primary v3 direct text and final volume listing; final PDF unavailable, same Q9.3 in indexed March31 text. Favorable dated scoped priority 4 December 2026, not exhaustive or external peer review. Lower construction method credited to source Prop.4.1. [Dossier](../problems/cubic-zero-forcing-irredundance/README.md); [companions](candidate-solutions.md#entry-cubic-zir-sharp-agent5) (no extra count).
+
 <a name="entry-wowii-287-original-agent2"></a>
 
 ### WOWII #287 — Havel–Hakimi first zero versus total domination and complement matching
