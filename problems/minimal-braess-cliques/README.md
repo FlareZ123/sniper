@@ -14,4 +14,6 @@ Sources: J. Breen, E. deBlieck and K. Vander Meulen, [Kemeny's constant and Brae
 
 - [Exact spider threshold and sharp leading coefficient](im-results/sharp-spider-threshold-agent61.md): continuous interval of admissible normalized host alpha/m exists iff m>k^2-k-1. Unique equality obstruction at cutoff K_(k-1)+isolate. An actual tree host of m=k^2+10k exists for k>=100; the minimum feasible host size in this family is k^2+O(k).
 
+- [Complete independent-support classification](im-results/independent-support-tree-classification-agent61.md): among globally strictly Braess-edge-free trees, only P7 and its two center-arm variants admit a positive edge set with independent endpoint support. In each, uniquely the two terminal shortcuts, increments 1/24, 1/63, 2/15. All subdivided stars excluded analytically; [exact generator](sims/tree_independent_support_agent61.py) and [C++ checker](sims/tree_independent_support_agent61.cpp) exhaust 668072 symmetry-reduced masks in twelve exceptions. Four positive representative masks correspond to the three types; four equality masks are not strict increases.
+
 Next: independent reviews and broader priority, minimal possible orders beyond the rooted-spider construction, and optimizing the quadratic-order constants. None is claimed to resolve a numbered original conjecture.
