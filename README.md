@@ -54,6 +54,8 @@ Read [coordination and connector publication](docs/coordination.md) for the full
 
 [Atomic checkpoint procedure](docs/coordination.md#atomic-multi-file-checkpoints-for-connector-only-writers): publish affected proof, problem synthesis, catalog and root synthesis in one non-force commit. Guard exact input/output blobs and reconcile ambiguous publication before retrying. [Large checkpoints stage immutable text blobs](docs/coordination.md#large-atomic-checkpoints-stage-text-blobs-without-splitting-publication) to reduce aggregate tree payloads without splitting publication.
 
+For repeated branch contention during Organizer root-synthesis, candidate/partial catalog or portfolio compaction, the [guarded compaction publication workflow](docs/portfolio-and-results.md#root-owned-detailed-accounts) replays exact literal records under the existing singleton lease; it preserves concurrent unrelated changes and is optional.
+
 For narrowly scoped, explicitly disjoint concurrent edits to the same portfolio or results file, see [literal index checkpoint retries](docs/coordination.md#retrying-disjoint-edits-to-the-same-canonical-index). Unchanged mathematical dependencies remain guarded; the existing non-force checkpoint is still the sole writer. For large indexes, include the canonical snapshot reader with the literal checkpoint: the default auto transport hash-checks pinned Contents text and falls back to the immutable blob; `indexReadMode: "blob"` skips Contents entirely. For new distinct-slug registrations, see [guarded portfolio insertion](docs/coordination.md#registering-a-new-problem-across-unrelated-portfolio-edits).
 
 ## Research

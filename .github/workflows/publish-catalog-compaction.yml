@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       prepared_commit:
-        description: Exact prepared single-parent commit (catalog records + bounded shard, or portfolio row compaction)
+        description: Exact prepared single-parent commit (catalog/root records + bounded shard, or portfolio row compaction)
         required: true
         type: string
       run_id:
@@ -36,6 +36,7 @@ jobs:
           python3 - <<'PY'
           import difflib, json, os, posixpath, re, subprocess, time
           from pathlib import Path
+          from scripts.root_compaction_guard import validate_root_record
 
           def git(*args):
               return subprocess.check_output(["git", *args]).decode("utf-8")
@@ -59,6 +60,8 @@ jobs:
           parent = parents[0]
           changes = [line.split("\t") for line in git("diff", "--name-status", "--no-renames", parent, prepared).splitlines()]
           portfolio = changes == [["M", "problems/README.md"]]
+          root_synthesis = len(changes) == 2 and ["M", "results/README.md"] in changes
+          root_details = {}
           dossier_guards = {}
           shard = None
           detail = None
@@ -136,11 +139,12 @@ jobs:
               require(pairs, "No portfolio records changed")
               edits = {path: pairs}
           else:
-              canonical = {"results/candidate-solutions.md", "results/partial-results.md"}
+              canonical = ({"results/README.md"} if root_synthesis else
+                           {"results/candidate-solutions.md", "results/partial-results.md"})
               modified = [path for status, path in changes if status == "M" and path in canonical]
               added = [path for status, path in changes if status == "A" and re.fullmatch(r"results/catalog-details-[0-9]{8}-[a-z0-9-]+\.md", path)]
               require(1 <= len(modified) <= 2 and len(added) == 1 and len(changes) == len(modified) + 1,
-                      "Only candidate/partial catalogs and one new bounded detail shard may change")
+                      "Only candidate/partial catalogs OR root synthesis and one new bounded detail shard may change")
               shard = added[0]
               detail = read(prepared, shard)
               require(len(detail.encode()) <= 131072, "Detail shard exceeds 128 KiB")
@@ -158,11 +162,12 @@ jobs:
                       if op == "equal":
                           continue
                       require(op == "replace" and j-i == l-k, "Expected one-for-one literal record replacements")
-                      for a, b in zip(before[i:j], after[k:l]):
+                      for offset, (a, b) in enumerate(zip(before[i:j], after[k:l])):
                           require(len(a.encode()) > len(b.encode()) and len(a) > 600, "Expected a shorter record")
-                          require(set(link.findall(a)) <= set(link.findall(b)), "Original inline evidence link removed")
+                          if not root_synthesis:
+                              require(set(link.findall(a)) <= set(link.findall(b)), "Original inline evidence link removed")
                           require(set(pin.findall(a)) <= set(pin.findall(b)), "Original exact pin removed")
-                          body = anchor.sub("", a).removeprefix("- ").strip()
+                          body = a.strip() if root_synthesis else anchor.sub("", a).removeprefix("- ").strip()
                           # Moving a same-file fragment to a separate file changes its implicit target.
                           # The only permitted body rewrite qualifies that original catalog filename.
                           body = re.sub(r"(\[[^\]\n]+\]\()#([^()\n]+)\)",
@@ -176,9 +181,17 @@ jobs:
                           section = detail[start:next_anchor.start() if next_anchor else len(detail)]
                           require(body in section, "Original full record not preserved in its linked section (apart from same-file fragment qualification)")
                           require(Path(path).name + "#" in section, "Missing canonical backlink in linked section")
+                          if root_synthesis:
+                              validate_root_record(before, i + offset, a, b, section, refs[0])
+                              require(a not in root_details, "Duplicate root record")
+                              root_details[a] = (section, refs[0])
                           pairs.append((a, b))
                   require(pairs, "No literal records changed")
                   edits[path] = pairs
+              if root_synthesis:
+                  require(len(root_details) == len(anchor.findall(detail)) and
+                          len({a for _, a in root_details.values()}) == len(root_details),
+                          "Expected one distinct root-owned detail anchor per changed bullet")
 
           expected = {"run_id": os.environ["RUN_ID"], "claimed_at": os.environ["CLAIMED_AT"]}
           run("config", "user.name", "github-actions[bot]")
@@ -197,6 +210,9 @@ jobs:
                   text = Path(path).read_bytes().decode("utf-8")
                   for old, new in pairs:
                       require(text.count(old) == 1, "Stale or ambiguous literal record: " + path)
+                      if root_synthesis:
+                          fresh_lines = text.splitlines(keepends=True)
+                          validate_root_record(fresh_lines, fresh_lines.index(old), old, new, *root_details[old])
                       text = text.replace(old, new, 1)
                   Path(path).write_bytes(text.encode("utf-8"))
               if shard is not None:
@@ -205,7 +221,7 @@ jobs:
               run("add", "--", *paths)
               staged = set(git("diff", "--cached", "--name-only").splitlines())
               require(staged == set(paths), "Unexpected staged change")
-              kind = "portfolio" if portfolio else "catalog"
+              kind = "portfolio" if portfolio else ("root synthesis" if root_synthesis else "catalog")
               run("commit", "-m", "Organizer: publish guarded " + kind + " compaction " + prepared[:12])
               commit = git("rev-parse", "HEAD").strip()
               push = subprocess.run(["git", "push", "origin", "HEAD:refs/heads/main"])
