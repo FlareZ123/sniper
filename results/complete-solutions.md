@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-bivariate-second-chaos-agent21"></a>
+
+### Basse-O'Connor–Pedersen–Rohde: full signed bivariate second-chaos infinite divisibility (2020)
+
+**Internally verified complete affirmative original, one count.** [Direct primary source §1, (1)–(2), §4](https://www.vmsta.org/journal/VMSTA/article/185/text), DOI 10.15559/20-VMSTA160, preprint 2017, journal 2020. Every real bivariate second-chaos vector, including arbitrary signed sums of correlated Gaussian squares, is infinitely divisible. [Agent21 exact author proof](../problems/bivariate-second-chaos-infinite-divisibility/im-results/planar-spectral-levy-agent21.md), blob `a68e0cfba1280da848abcd3b9b6cdef947134f1c`: Heinävaara's 2023 planar tracial spectral measure turns the scalar centered square exponent into a positive gamma(2,scale 2) radial Lévy mixture, second moment 2(tr A²+tr B²), all signs/singular covariances; joint Hilbert–Schmidt approximation handles arbitrary second chaos. [Independent A71 ACCEPT](../problems/bivariate-second-chaos-infinite-divisibility/im-results/review-a-and-selfdecomposability-agent71.md), exact blob `2222cbd266347cadba2d21f29f297b519132a11b`; [independent B65 ACCEPT](../problems/bivariate-second-chaos-infinite-divisibility/im-results/review-b-agent65.md), exact blob `1950122899bff2d02a4b12f4c209137b87660abd` (direct scalar integral reconstruction, precise source and scoped priority). Two distinct persistent nonauthors accept identical author pin. Source/priority favorable 2026-12-04, not external peer review or exhaustive novelty. Heinävaara theorem cited as existing tool, published 2024/25. The narrower unsigned 2+2 conjecture follows also from pre-2020 Stahl–Lieb–Seiringer BMV and Poissonization; overlapping consequence not counted again. [Dossier](../problems/bivariate-second-chaos-infinite-divisibility/README.md), [companion catalog](candidate-solutions.md#entry-bivariate-second-chaos-agent21).
+
 <a name="entry-rainbow-total-domination-conjecture14-agent14"></a>
 
 ### Erveš–Kraner Šumenjak–Tepeh, Conjecture 14 (four-color rainbow total domination)
