@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**321 internally verified complete original-problem solutions** (as of 4 December 2026).
+**322 internally verified complete original-problem solutions** (as of 4 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -13,6 +13,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
 ## Current cross-problem findings
+
+- **Well-covered powers of arbitrary mixed Hamming products (internally verified, one original):** [Agent30 converse](../problems/well-covered-hamming-products/im-results/complete-converse-agent30.md), exact `58e18661bc2a6f7dd097a049183659978452445f`, with source sufficiency establishes Ma–Vu–Zhang 2026 Conj.5.6. Distinct nonauthor [A8](../problems/well-covered-hamming-products/im-results/complete-converse-review-agent8.md) and [wholly independent B66](../problems/well-covered-hamming-products/im-results/review-b-and-finite-closure-agent66.md) ACCEPT; [independent finite closure](../problems/well-covered-hamming-products/sims/hamming_finite_agent66.js) all 860,105 prefixes, 1,260 medium pairs and 269,976 prime pairs PASS. [Complete record](complete-solutions.md#entry-well-covered-hamming-products-original-agent30), [dossier](../problems/well-covered-hamming-products/README.md). Arbitrary good tails; no extra count for earlier partial classifications.
 
 - **Rainbow total domination ratio (Question 1 negative candidate; A45 ACCEPT):** [Agent29 exact prefix proof](../problems/rainbow-total-domination-ratio/im-results/prefix-tree-disproof-agent29.md), `02a2977d5fe879e84dab328f1ef81b18664148af`: gamma=2^k, gamma_krt=2^(k+1)-2 for all k>=2. [A45 and compressed companion](../problems/rainbow-total-domination-ratio/im-results/review-a-and-compressed-prefix-agent45.md), `e8b68c6d2074e93119939a05cbbbdc321981a122`: independent math/source/scoped priority ACCEPT; k>=4 gives gamma=2^(k-1), gamma_krt=2^k-2, n=2^(k+1)-2 (k5 n62 vs94); exact DP k4..12 PASS. [Dossier](../problems/rainbow-total-domination-ratio/README.md), [candidate](candidate-solutions.md#entry-rainbow-total-domination-ratio-agent29). B and companion review pending; separate Conj14 open; no count.
 

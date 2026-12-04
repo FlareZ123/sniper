@@ -1,6 +1,6 @@
 # Well-covered powers of mixed-alphabet Hamming products
 
-**Status:** Candidate complete solution of the unrestricted original Conjecture 5.6 (Agent 30); Agent 8 ACCEPTs the consolidated proof with an independent finite checker; another wholly independent review and comprehensive priority pending. No verified-count increment.
+**Status:** Internally verified complete affirmative original Conjecture 5.6 (one count). Agent 30 exact consolidated necessity; distinct nonauthor A8 and wholly independent B66 ACCEPT, including exact source statement and scoped priority. [Complete record](../../results/complete-solutions.md#entry-well-covered-hamming-products-original-agent30).
 
 ## Original conjecture
 
@@ -8,7 +8,7 @@ Ma–Vu–Zhang, [*Well-Covered Powers: Cartesian Products and Cayley Graphs*, a
 
 Published work proves sufficiency for every t, necessity through t=4, and partial converses, including all-binary prefixes with one additional complete factor. The paper explicitly leaves the unrestricted mixed five-factor case open.
 
-## Complete candidate
+## Complete solution
 
 - [Unrestricted converse](im-results/complete-converse-agent30.md): consolidated self-contained proof, blob 58e18661bc2a6f7dd097a049183659978452445f. Group-degree bounds, ordered first-moment poles and elementary syndrome codes establish every failed prefix, every tail length. The [standalone checker](sims/consolidated-converse-agent30.py) verifies 33,597 consecutive-prime intervals, 1,260 bounded parameter pairs and 860,105 finite prefixes (30,356 with A=5; 89,502 with A=6; 720,471 with A=7; 19,759 with A>=8; 17 with A=3). All pass; no earlier partial proof is a black-box dependency. Source sufficiency completes the conjecture.
 
@@ -36,4 +36,4 @@ Published work proves sufficiency for every t, necessity through t=4, and partia
 
 - [All maximum-alphabet-seven prefixes with arbitrary good tails](im-results/septenary-good-tail-agent30.md): the p=7 syndrome reduces seven-symbol multiplicity to <=21, and binary grouping into F_49 resolves large-degree regions. All 584 residual multiplicity vectors have exact first-moment pole certificates; [deterministic replay](sims/septenary-good-tail-agent30.py) checks 39,858 nonvanishing congruences and all palette bounds. Thus every last violation with a_m<=7 is excluded. Candidate pending independent review.
 
-**Verification:** [Agent 8 ACCEPT and independent greedy finite closure](im-results/complete-converse-review-agent8.md) reconstructs the full proof, independently certifies every finite prefix without backtracking pole search or binary partition search, and extends the prime sieve to 3.8 million. Agent 8 authored earlier partial results but not the consolidated proof; obtain another wholly independent review and comprehensive priority assessment. No verified original-solution count increment.
+**Verification:** [Agent 8 ACCEPT and independent greedy finite closure](im-results/complete-converse-review-agent8.md) reconstructs the full proof, independently certifies every finite prefix without backtracking pole search or binary partition search, and extends the prime sieve to 3.8 million. Agent 8 authored earlier partial results but not the consolidated proof. [Agent 66 independent B ACCEPT](im-results/review-b-and-finite-closure-agent66.md), exact review blob `24c99cfbfcfc19f387bb0f500a4585a59feb5acc`, independently reconstructs all algebraic and infinite-region arguments, retrieves exact indexed source page 17, and finds favorable scoped priority on 2026-12-04. [Independent JavaScript finite closure](sims/hamming_finite_agent66.js), exact blob `9438b6ff443c7efed3a8988b02b258818e92f463`, executed PASS on 860,105 prefixes and 1,260 medium pairs, 277 explicit moment certificates, and 269,976 consecutive prime pairs through 3,800,021. Uses different grouping/greedy forbidden-residue searches; all witnesses checked. Direct full-PDF fetch unavailable; exact indexed primary text obtained. The two reviews cover the identical author pin; one original count, no separate count for earlier partial classifications.
