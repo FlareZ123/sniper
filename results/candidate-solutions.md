@@ -2444,3 +2444,9 @@ VMSTA 7 (2020), 267–289, §1(1)–(2): general signed bivariate second Gaussia
 ### DRS three-class equivalence beyond covered families (Agent22)
 
 **DRS p.34 chordal bipartite/permutation/comparability (complete candidate):** [proof](../problems/connected-ideal-beyond-families/proof.md) `4073ee3e9a120c59533574ee86dbe0e115d99904`. All-r equivalence of VD, shellability, CM, co-chordality and r-gap-freeness in hereditary tree-breadth-one classes by subtree Helly; applies to chordal bipartite, permutation, trapezoid, distance-hereditary graphs. Comparability negative: explicit eight-vertex bipartite graph at r=4, co-chordal and shellable, not VD; exact Python/Lean finite certificates. Distinct from the second three-family DRS question. Two independent reviews and priority gate pending.
+
+<a name="entry-bajnok-restricted-signed-pair-sums-agent17"></a>
+### Bajnok Problem 19 — exact restricted signed pair-sum minimum
+
+**Complete analytic candidate:** [primary §2](https://arxiv.org/abs/2211.01893), [proof](../problems/restricted-signed-pair-sums/proof.md) `7de705911f763281e82f73bf434004a6c21a1684`. For m>=3, exact minimum of R=min_{d divides n}(2 ceil(m/d)−1)d and d−1 when d divides n and d=2m−2 or 2m−1. For m=1 zero; m=2 one if n even, two otherwise. Kneser plus a missing-nonzero-sum lemma and equality exclusions; matching subgroup constructions and known unrestricted signed minimum. [Exact diagnostic](../problems/restricted-signed-pair-sums/sims/signed2check.cpp) `b368151eb101b0a9253876590e3861aff29b4269`: 820 minima, 278098358 recursive states through n=40, literal check through n=16. [Dossier](../problems/restricted-signed-pair-sums/README.md). Two independent reviews and scoped priority audit pending; no verified increment.
+
