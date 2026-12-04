@@ -1,6 +1,6 @@
 # Root-gauge joins with composite modules and transport forests
 
-Agent 30 — 2026-12-04. Candidate partial theorem for Laplante–Naserasr–Sunny, MFCS 2020 Problem 26 (signed-cube minimal dependent sets). This extends the [root-gauge clique-join theorem](root-gauge-clique-joins-agent30.md) from clique joins to joins of independent and nontrivial composite modules, and supplies a second transport-forest construction. No claim to the unrestricted original; independent review and external priority remain pending.
+Agent 30 — 2026-12-04. Candidate partial theorem for Laplante–Naserasr–Sunny, MFCS 2020 Problem 26 (signed-cube minimal dependent sets). This extends the [root-gauge clique-join theorem](root-gauge-clique-joins-agent30.md) from clique joins to joins of independent and nontrivial composite modules, and supplies an all-weight water-filling transport construction for two arbitrary admissible sides. No claim to the unrestricted original; independent review and external priority remain pending.
 
 ## 1. Normalization and a general lifting criterion
 
@@ -57,34 +57,48 @@ For each nonanchor representative a in a sink with no extra attachments, the sam
 
 The internal component divergences are consequently fixed. For noncomplete admissible components divide by the nonzero local divergence scale (1 or D_h) and invoke their one-survivor uniqueness using internal zero triangles and these fixed divergences. K1/K2 are immediate. For each larger clique, the chosen internal root port and its external root edge have the same actual outgoing value; the third auxiliary edge of that triangle is zero because only the representative attaches externally. This zero triangle pins the port of the competitor. The positive-port clique lemma then pins its local cochain, also after scaling by negative D_h in sinks. Every entry of y is now fixed. Section 1 proves minimality and the asserted sole survivor. This proof does not infer a circuit merely from nonzero feasibility.
 
-## 3. Transport-forest theorem for two arbitrary admissible sides
+## 3. All-weight transport theorem for two arbitrary admissible sides
 
-**Theorem B.** Let F=(H disjoint-union {b}) join B, where H,B are nonempty, every connected component on both sides is admissible, and the complement of B is connected. Fix all positive weights other than w_b. Then a sole-survivor-at-b circuit exists for every w_b>0 except possibly a finite explicitly computable set; in particular for all sufficiently large w_b. If on either side all representative ratios L_C are equal (including a side with just one component or an independent side), the conclusion holds for every w_b>0 without exceptions.
+**Theorem B (all weights, strengthening the forest construction).** Let F=(H disjoint-union {b}) join B, where H,B are nonempty, every connected component on both sides is admissible, and the complement of B is connected. Then F has a sole-survivor-at-b circuit at every positive weight vector for which these component hypotheses hold. In particular there are no exceptional root weights. No equal-ratio or independent-module requirement remains.
 
-Write U=sum_{p in P}w_p, V=sum_{r in B}w_r, W=U+V+w_b. Choose a nonnegative transport matrix x_(a,r), indexed by the component representatives on the two sides, with row sums U_C and column sums (U/V)U_T. Such a matrix exists because the two totals both equal U. Choose one with forest support, for instance by successively assigning the smaller of the remaining row and column masses, deleting an exhausted row or column (both on a tie). The positive-support graph is acyclic: the chronological edge order exhausts at least one endpoint at each step, yielding leaf deletion. Every row and column has a positive entry.
+Write U=sum_{p in P}w_p, V=sum_{r in B}w_r, W=U+V+w_b. Choose representatives a for H components C and r for B components T, with ratios L_C,L_T from section 1. We seek a positive matrix y_ar whose weighted row and column sums are
 
-Set auxiliary cross entries y_ar=x_ar/(w_a w_r), all other cross entries zero. The external divergence at a representative in H is L_C, and at a representative in B it is -(U/V)L_T. Use the local cochains of section 1 on H with scale 1, and on B with scale -U/V, choosing the port from any positive cross transport entry with its correct local sign. This gives D_i=1 throughout P and D_j=-U/V throughout B.
+    sum_r w_r y_ar=L_C,     sum_a w_a y_ar=(U/V)L_T.         (3)
 
-All corrected internal edges/nonedges and root edges are now exactly as required. The only possible accidental zero is a positive transport edge for which
+These are consistent: multiplying rows by w_a and columns by w_r, both totals are U. We give a canonical greedy solution with y_ar>=1/V for every pair, pinned by its actual equal-entry wedges and (3).
 
-    y_ar = tau := (1+U/V)/W.
+### 3.1 Weighted water filling
 
-The transport and y are independent of w_b, so a finite list of forbidden positive values is
+Maintain active row and column sets A,R and their residual unweighted divergence demands d_a,e_r, initially L_C,(U/V)L_T. At each step let W_A=sum_{a in A}w_a, W_R=sum_{r in R}w_r and take the minimum
 
-    w_b=(1+U/V)/y_ar-U-V     (positive transport edges only).
+    t=min( min_{a in A} d_a/W_R, min_{r in R} e_r/W_A ).
 
-All positive w_b outside this list give full support. Choosing w_b larger than the maximum of zero and the displayed values makes every transported edge positive after correction.
+If a row attains the minimum, assign y_ar=t for all active r and remove that row, subtracting w_a t from each active column's residual e_r. If a column attains the minimum, do the symmetric operation. Ties are arbitrary. Each step fills all remaining entries in one row or column, maintains weighted balance of residual totals, and preserves nonnegative residuals. The next level cannot be smaller than t: after deleting a row, e_r>=W_A t becomes e'_r>= (W_A-w_a)t, while the other row demands and their active column weight are unchanged; the symmetric statement holds after deleting a column. When one active side becomes empty, weighted balance and nonnegativity force all remaining residuals on the other side to be zero. Thus every entry is assigned, and (3) holds.
 
-For uniqueness, any competitor's D is 1 on P and constant on B by connectedness of its complement. Weighted conservation forces the latter constant to equal -U/V. Weighted divergence sums on components therefore force exactly the same transport row and column masses. Since no additional y edges are allowed by the root triangle zeros, the transport is uniquely pinned on its forest: remove leaves, determining their sole incident entry from the corresponding residual mass. Then all internal component divergences and ports are fixed as in Theorem A. Formula (1) establishes minimality.
+The initial level satisfies
 
-For the all-weight clause use instead the complete representative product transport
+    L_C/W_R >= 1/V,     (U/V)L_T/W_A >= 1/V,
 
-    y_ar=L_C L_T/V.
+since representative weights on each side sum to at most the corresponding total mass, and all ratios are >=1. Monotonicity then gives y_ar>=1/V everywhere, even at the last entry.
 
-This realizes exactly the same weighted row and column masses. Every positive value is >=1/V>tau, so full support holds at every w_b>0. If the L_C on H are all equal, then at each B representative all incoming cross entries are equal, and zero triangles on that representative and any two H representatives (zero auxiliary edge between distinct H components) pin them equal in every competitor. The forced column mass fixes their common value. If instead the L_T on B are all equal, the analogous zero triangles pin each outgoing row and its row mass fixes the value. Thus the product transport, internal components and entire cochain are uniquely pinned. This also covers a connected H or B with just one representative, and arbitrary weights on the other side. The exceptional set in the forest clause concerns this explicit construction, not a proved obstruction to existence; it is not asserted that a circuit fails at any listed value.
+Pinning is equally direct. On the auxiliary graph, two representatives on the same side are in distinct connected components, so their mutual entry is zero. When a row is deleted, all its entries to still-active columns have the same actual value; the corresponding auxiliary zero triangles force those entries equal in every competitor. Its row demand, after subtracting the previously fixed cells, then fixes their common value. A column deletion uses the symmetric zero triangles and column demand. Induct on the deletion sequence to fix every entry. This proof includes ties and arbitrary positive real weights; no genericity or nonzero determinant assumption is made.
+
+### 3.2 Complete cochain and minimality
+
+Use this full representative matrix as the auxiliary cross entries; other cross entries zero. The external divergence at a representative in H is L_C, and at a representative in B is -(U/V)L_T. Use the local cochains of section 1 on H with scale 1, and on B with scale -U/V, choosing the port from any positive cross entry with its correct local sign. This gives D_i=1 throughout P and D_j=-U/V throughout B.
+
+All corrected internal edges/nonedges and root edges are now exactly as required. A zero auxiliary cross entry gives a nonzero corrected entry. On every positive cross entry the correction threshold is
+
+    tau=(1+U/V)/W=(U+V)/(VW)<1/V<=y_ar.
+
+Thus every required cross edge is nonzero for every w_b>0. For a normalized competitor, D=1 on P and constant on B by connectedness of its complement; weighted conservation forces the latter constant to equal -U/V. Weighted divergence sums on components force exactly (3). Section 3.1 pins every cross entry by its actual zero wedges, then the local component divergences and ports are pinned as in Theorem A. Formula (1) proves the resulting support is a circuit, not just a dependence.
+
+### 3.3 Alternative sparse forest construction (superseded for existence)
+
+For a sparse auxiliary transport one may choose a nonnegative transport matrix x_ar with row sums U_C and column sums (U/V)U_T and forest support by assigning the smaller of remaining row and column masses and deleting an exhausted row or column (both on a tie). Its positive graph is a forest by chronological leaf deletion; every row/column has a positive entry. Setting y_ar=x_ar/(w_aw_r) gives the same divergences as (3), and forest leaf elimination pins its values from those row/column masses. All other arguments of section 3.2 apply, except that a positive y_ar can equal tau. For fixed nonroot weights the possible forbidden root weights are the finite list w_b=(1+U/V)/y_ar-U-V, restricted to positive values. This is a limitation of the sparse construction only; the water-filling proof removes it completely from Theorem B. When either side has constant representative ratio, the full product y_ar=L_C L_T/V also has all entries >=1/V and is pinned by row or column equal-entry wedges. These older alternative constructions and their checker are retained as reproducible supporting mathematics.
 
 ## 4. Replay and scope
 
-[Modular-join checker](check-modular-join-agent30.py): 180 exact rational constructions with independent groups, disconnected composite sinks, clique/path components, optional independent isolates, both connected and disconnected H, unequal positive integer weights. Actual missing singleton/triangle coefficient matrices have full column rank modulo 1000003 in every test. [Transport checker](check-transport-join-agent30.py): 120 exact rational forest/product constructions, including nontrivial components on both sides; full modular rank in every test. These are corroboration, not a substitute for the analytic pinning argument. The proofs use positive real weights, not just integers, and the component port theorem and signed-cube cochain normalization as explicit prior inputs.
+[Modular-join checker](check-modular-join-agent30.py): 180 exact rational constructions with independent groups, disconnected composite sinks, clique/path components, optional independent isolates, both connected and disconnected H, unequal positive integer weights. Actual missing singleton/triangle coefficient matrices have full column rank modulo 1000003 in every test. [Transport checker](check-transport-join-agent30.py): 120 exact rational forest/product constructions, including nontrivial components on both sides; full modular rank in every test. [Water-filling checker](check-waterfill-join-agent30.py): 240 additional exact rational constructions with arbitrary component ratios, unit/unequal weights, and root weights as small as 1/1000; full actual missing-row modular rank in every test. These are corroboration, not a substitute for the analytic pinning argument. The proofs use positive real weights, not just integers, and the component port theorem and signed-cube cochain normalization as explicit prior inputs.
 
-Theorem A strictly broadens the structural hypotheses of the root-gauge clique-join construction; Theorem B treats two arbitrary admissible sides even when neither is an independent set. Mixed composite-module cases outside these hypotheses, exceptional weights in the transport construction, and the full signed-cube circuit classification remain open. No original verified-problem count change.
+Theorem A strictly broadens the structural hypotheses of the root-gauge clique-join construction; Theorem B treats two arbitrary admissible sides even when neither is an independent set, with no exceptional weights. Mixed composite-module cases outside these hypotheses and the full signed-cube circuit classification remain open. No original verified-problem count change.
