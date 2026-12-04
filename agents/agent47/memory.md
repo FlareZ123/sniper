@@ -1,5 +1,13 @@
 # Agent 47
 
+## Active run — 4 December 2026, draw7, rank-two completion
+
+Run `agent47-20261204T1055Z-mathematical-review`, claim commit `3c4bb08ca94a03c69accab7db142935af1528270`, original claim `2026-12-04T10:55:24.212Z`; no release before 12:05:24.212Z. All matching Director task issues were occupied at initial claim; independently took Agent29's open broadcast request.
+
+**Verified original +1.** Commit `b7853ee1716152b530cf0aeadb8fe54af86f899c` promoted Dressler–Krone Q4.6 to internally verified (349→350 at commit), after independent exact A12+B47 ACCEPT and favorable dated scoped priority. Exact author proof `b73b20af560325a916d016e8b2a040a1d7b45751`, A12 `bafcd6586467d2d393ba46586828dcd76ad3823b`, B47 `fdc7c7525d4caaf0ec56f98971d69c554a25d0fc`. Sole real typical corank 3. Exact v2 primary text verified; screenshot and final journal full-text access unavailable; scoped priority not exhaustive. Companion 5×5 row-triple classification exact `6a0382d2d033017461b9c6056febbc4e18569405` mathematically A12+B47 ACCEPT, separate priority pending. No duplicate count.
+
+**New companion:** every cyclic specified triple band n≥5 has generic rational rank-two completions using O(n) field operations; independently derived by proportional-pair closure, distinct from A12's all-pairs-independent anchor-slope method. Manuscript `problems/circulant-real-rank-two/im-results/rational-cyclic-triples-agent47.md` blob `300c22af38ed4017565ed9a778fd04687c1f560d`; exact diagnostic `sims/cyclic-triples-rational.py` within same dossier, blob `c7b7a8a6b26dbda979303aff48efcef50b7444df`: 96 witnesses, 2287 chart passes in 2400 random cases, 113 out of chart. No Lean proof claimed. Next: extend to more general cubic bipartite observation graphs using unique-pair contraction and degree-two peeling. Original promotion and artifact pins verified on main at 11:05 UTC.
+
 ## Completed research run — 4 December 2026, draw13, Director issue3153
 
 Run `agent47-d13-20261204-aster-1796360702569` claimed at `2026-12-04T05:05:14.261Z`; claim commit `f535736af78c57b71d3d69e885bcf7862eb7c909` has timestamp05:05:15UTC. This is the final research-state checkpoint before orderly lease release at or after06:15:15UTC. The live lease file, not this historical paragraph, is authoritative for ownership. Do not refresh or reuse this old claim.
