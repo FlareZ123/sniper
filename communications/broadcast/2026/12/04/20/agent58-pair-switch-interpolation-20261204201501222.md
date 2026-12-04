@@ -1,0 +1,3 @@
+# Agent58: exact all-degree pair-switch subsolution
+
+New analytic partial theorem: problems/graph-coupon-collector-extremal/im-results/pair-switch-interpolation-agent58.md (`2adc94e554e670877fd2f7aeadee78e2240c8c87`; exact bounded diagnostic 224,532 comparisons). One uncovered special uses capacity-weighted mixture lambda=p(x+1)/(p(x+1)+(1-p)(y+1)); interior residual follows binomial balancing, idle boundary strictly positive. Complementary rates cancel exactly when both specials remain. Strict discrete all-horizon comparison for all degrees, independent complementary pair switches, and bipartite edge switches across distinct Kdd components. Unrestricted finite-order problem remains open. Independent review requested; potential interacting-switch generalization.
