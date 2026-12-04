@@ -1,0 +1,398 @@
+{
+  "archive_repo_root": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17",
+  "source_workspace": "/workspace/scratch/04559caa3cb7",
+  "status": "author-level completed finite evidence; publication selection only; no reruns",
+  "layout": "Original sources are unchanged; nested fano_source preserves their relative paths.",
+  "files": [
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/indicated_residual_game.cpp",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/indicated_residual_game.cpp",
+      "group": "shared_solver",
+      "role": "source",
+      "bytes": 1491,
+      "sha256": "884b08371dfe11d7c2082bb54410568faf8aefa7bf0c28ca1c622bc0bf4ab10e",
+      "git_blob_sha1": "8e988e9629361ae73f3731c4fbcc987292f31a83"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/heawood_double_cover_orbits.py",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/heawood_double_cover_orbits.py",
+      "group": "heawood_double_covers",
+      "role": "source",
+      "bytes": 3588,
+      "sha256": "d0af8185d22ab5ae473aee24c6c7828cf635d9c6797dedfa49637d329eff118d",
+      "git_blob_sha1": "0fca2fe182a8a506263822c8c83e9f8ed91c7508"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/heawood_double_cover_orbits.json",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/heawood_double_cover_orbits.json",
+      "group": "heawood_double_covers",
+      "role": "completed_output",
+      "bytes": 22989,
+      "sha256": "638c1cac43482cce8568ee146585e9a6a131503ad32b14b46ac2eabf2aaaf3ae",
+      "git_blob_sha1": "98ba8b0b06f3992238ee1ab7e0d2b59bf46427d1"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/run_heawood_cover_games.py",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/run_heawood_cover_games.py",
+      "group": "heawood_double_covers",
+      "role": "source",
+      "bytes": 1114,
+      "sha256": "524dbdf52897bd0922361efce19fabf85642dca0113538cf15d62af4412803b4",
+      "git_blob_sha1": "415bebe0879aca118f5bafd5ff55a22d2afb095b"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/heawood_cover_games.jsonl",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/heawood_cover_games.jsonl",
+      "group": "heawood_double_covers",
+      "role": "completed_output",
+      "bytes": 3470,
+      "sha256": "69c7f454a1e35d1b96cf6d5597a2696d5903c234606bfe162c95213196bffb79",
+      "git_blob_sha1": "cf48b727abc072e3509ce2457b9b17fb3df021b3"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/heawood_cover_games_summary.json",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/heawood_cover_games_summary.json",
+      "group": "heawood_double_covers",
+      "role": "completed_output",
+      "bytes": 5088,
+      "sha256": "b26179973ff8f5d86d12aa7db41bff63aa03144d76ac250865d4b9f2ae2d2884",
+      "git_blob_sha1": "3e332836c34b0f1f6bbf2a9d4cff8974a931f03f"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/heawood_cover_0.edges",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/heawood_cover_0.edges",
+      "group": "heawood_double_covers",
+      "role": "graph_input",
+      "bytes": 228,
+      "sha256": "3fa30ee644a76a7a47fbcbeecbb0ec055a0ddb856a8e957b4207f5711e6bd051",
+      "git_blob_sha1": "ba60959be8bcbe33bcf8e90663351b95bf66d2a2"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/heawood_cover_1.edges",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/heawood_cover_1.edges",
+      "group": "heawood_double_covers",
+      "role": "graph_input",
+      "bytes": 228,
+      "sha256": "07c1f491475e5ac735cafb212d25f4fb9bbdeefaaad8efa2286ca59895702cb6",
+      "git_blob_sha1": "7d84279aa21f2b05698778cfece93f9e4073f15d"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/heawood_cover_3.edges",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/heawood_cover_3.edges",
+      "group": "heawood_double_covers",
+      "role": "graph_input",
+      "bytes": 228,
+      "sha256": "9962838fb02a8609a57e3c788ebfaa28458f28f87547c2b0832de00113f5efc5",
+      "git_blob_sha1": "ca98b8531f038b21fa42c70c8b4494eaca6bea9e"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/heawood_cover_5.edges",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/heawood_cover_5.edges",
+      "group": "heawood_double_covers",
+      "role": "graph_input",
+      "bytes": 228,
+      "sha256": "76c781e546d9c9b366d24d61feb203878f14b963d692b8dbfe3c75544b963765",
+      "git_blob_sha1": "63a71f61fc9f085d75e52460a46a5f429a3f1188"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/heawood_cover_7.edges",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/heawood_cover_7.edges",
+      "group": "heawood_double_covers",
+      "role": "graph_input",
+      "bytes": 228,
+      "sha256": "b6f65f303a5a7aec7c4cc5a3c66895c77a1af9a6dcb5b4601745ffd984c892cc",
+      "git_blob_sha1": "1983a3389734b29399596dbb9efe71ac256109e8"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/heawood_cover_11.edges",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/heawood_cover_11.edges",
+      "group": "heawood_double_covers",
+      "role": "graph_input",
+      "bytes": 228,
+      "sha256": "c7bed646969786f0b462a3a00ec8e254ad59c1dd5ab775630a8053f364979abb",
+      "git_blob_sha1": "d980747dc0d8801b764b9cfe0b8fa90cf70582ea"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/heawood_cover_21.edges",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/heawood_cover_21.edges",
+      "group": "heawood_double_covers",
+      "role": "graph_input",
+      "bytes": 228,
+      "sha256": "b35718d8804fbabb106f2e3bc0ac4e11510fcf56cf2d53a76723633f6528b0ac",
+      "git_blob_sha1": "c10658d172fd3e21b2f4591f041295d90e7789a2"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/lift_voltage_orbits.py",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/lift_voltage_orbits.py",
+      "group": "t_double_covers",
+      "role": "source",
+      "bytes": 1587,
+      "sha256": "5d2c37dbf921ff3f53428320bddfad5db3694be0fc66dacfafe788da58f1c949",
+      "git_blob_sha1": "1418997a3cde1323b7f5a6880145aafcc3282202"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/lift_voltage_orbits.json",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/lift_voltage_orbits.json",
+      "group": "t_double_covers",
+      "role": "completed_output",
+      "bytes": 2245,
+      "sha256": "79b5be74324b45b4bf59d2c6fd3f764d6371f07df89cc9f1c9e7fe1239b17477",
+      "git_blob_sha1": "60a4b0aed2f32e331082acfd36c4dca20deb56f9"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/lift_game.cpp",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/lift_game.cpp",
+      "group": "t_double_covers",
+      "role": "source",
+      "bytes": 3157,
+      "sha256": "6697c97d0de5f0bdda01290ee637e8d2e6b9c6ceb070bc484901cff566140829",
+      "git_blob_sha1": "83314bc733cb027ebe63a243973e4f8f08719497"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/lift_internal_game.cpp",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/lift_internal_game.cpp",
+      "group": "t_double_covers",
+      "role": "source",
+      "bytes": 2924,
+      "sha256": "378b92baf15958d4f00fe825b813df04814115e9be6c6301664b8a7da797f9c6",
+      "git_blob_sha1": "3dc21313321b9bbc2f919caf072dd14dd3098816"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/lift_boundary_upper_game.cpp",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/lift_boundary_upper_game.cpp",
+      "group": "t_double_covers",
+      "role": "source",
+      "bytes": 3254,
+      "sha256": "367042ba6458b09ca148b1674f0b23bc839e5877b7fa6960091d51b09ee37e32",
+      "git_blob_sha1": "f6537336a60bd87321dfee72b0c490f7c5f467bb"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/lift_orbit_values.jsonl",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/lift_orbit_values.jsonl",
+      "group": "t_double_covers",
+      "role": "completed_output",
+      "bytes": 2267,
+      "sha256": "9a58c44408d95ea358dd6a3d1b55409c54b1650e9b7691cbe9de0f118678651f",
+      "git_blob_sha1": "25cb6561a5beda75f0bd134b6b3553df42487d09"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/lift_internal_values.jsonl",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/lift_internal_values.jsonl",
+      "group": "t_double_covers",
+      "role": "completed_output",
+      "bytes": 1011,
+      "sha256": "7b219b9f544bc085b447ba92fc380a926ebd80d485437f9376bacd36fc51296a",
+      "git_blob_sha1": "07ddcec6a2d0d5b70db2501581da41aa4e79b2c3"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/lift_boundary_upper_values.jsonl",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/lift_boundary_upper_values.jsonl",
+      "group": "t_double_covers",
+      "role": "completed_output",
+      "bytes": 1441,
+      "sha256": "4dbd3241ae4f0622911f59b887290b6490a80cd2c36333d924608e4769ee8ce4",
+      "git_blob_sha1": "74fd0c63f0860a4690eb04a7691b39ea415ce2d4"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/fourpole_orbits.py",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/fourpole_orbits.py",
+      "group": "four_poles",
+      "role": "source",
+      "bytes": 1661,
+      "sha256": "ef5056d641e9bf2871d79c3c47d57124997a795a7d883087910d59afd2898cdf",
+      "git_blob_sha1": "aed02105487a3cea30fbc7473ed4ef09b53d4fa9"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/fourpole_orbits.json",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/fourpole_orbits.json",
+      "group": "four_poles",
+      "role": "completed_output",
+      "bytes": 41526,
+      "sha256": "d2d14379daec9b923f0db6c7c56d89b55eead77d50d8c2f308741c2d5b4b4cc2",
+      "git_blob_sha1": "be55c89769cabbe54255828715ef6ad0b3002066"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/generic_fragment_game.cpp",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/generic_fragment_game.cpp",
+      "group": "four_poles",
+      "role": "source",
+      "bytes": 1537,
+      "sha256": "f12e996c9d71f614ef33f876173a1392617fe4923e14496846eda7fa84c08976",
+      "git_blob_sha1": "07a9cf20eb797474c7896881d5f7e67679892faf"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/fourpole_game_values.jsonl",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/fourpole_game_values.jsonl",
+      "group": "four_poles",
+      "role": "completed_output",
+      "bytes": 1150,
+      "sha256": "c0590fa12733d5468f1e3fa8d0edefd12414050e9c301e84ccbb70cc1b9a1a43",
+      "git_blob_sha1": "6ded58d3f28685767409f2f54fb91a319619e67a"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/fourpole_cut_check.py",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/fourpole_cut_check.py",
+      "group": "four_poles",
+      "role": "source",
+      "bytes": 1009,
+      "sha256": "32c68301e6aeedc660e4afa65838c3d709ac17e750204f3ae8965f7d87a10652",
+      "git_blob_sha1": "bcde56339f7b0e11a2d55b96c98888332c9324b6"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/fourpole_cut_check.json",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/fourpole_cut_check.json",
+      "group": "four_poles",
+      "role": "completed_output",
+      "bytes": 422,
+      "sha256": "ba26dbf7b522666dbd4840aacd7955e40f1d4b8a2484dcf7ed776e936b96d512",
+      "git_blob_sha1": "dc3006d30cdbc2c217f06a1d3157b75fc1e89537"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/haar_census.py",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/haar_census.py",
+      "group": "haar",
+      "role": "source",
+      "bytes": 1192,
+      "sha256": "3a54ea9a7f0b0339ea02f53ac1f62c5371aff8492f96ef97748292c37d231c05",
+      "git_blob_sha1": "f4b35f74d492200022fb11a8bda3b9622350896e"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/haar_cases.json",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/haar_cases.json",
+      "group": "haar",
+      "role": "completed_output",
+      "bytes": 58292,
+      "sha256": "c37529fc12ed9cc4980e9af6fa3f598b0300a2f9c5e2a0d04c70e0efcc4af0f0",
+      "git_blob_sha1": "1fcdadf07742d3d6653aa8b3cf35d0f15fa1c3be"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/haar_games.jsonl",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/haar_games.jsonl",
+      "group": "haar",
+      "role": "completed_output",
+      "bytes": 7610,
+      "sha256": "38ca81d945399a1a5ddb7c665580a52a959b4b7bae995d1f627935538fd14f82",
+      "git_blob_sha1": "e241863bd6991df02423ca5cbc0749d7b15393be"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/haar_structure.py",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/haar_structure.py",
+      "group": "haar",
+      "role": "source",
+      "bytes": 1529,
+      "sha256": "a149cff41692abc16ecef521f09da2c8110a2d3a047bead0a552364c33219525",
+      "git_blob_sha1": "ea144fab79a3ac8f70295128cfb9ca716fdb7c0c"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/haar_structure.json",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/haar_structure.json",
+      "group": "haar",
+      "role": "completed_output",
+      "bytes": 4787,
+      "sha256": "334a668c11373e2f77cf40ac2532ade5ede856879d4a42a4e62a53827677fe75",
+      "git_blob_sha1": "c1d17a36f0065dd5268838a511a5b8c5520aff73"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/petersen_census.py",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/petersen_census.py",
+      "group": "generalized_petersen",
+      "role": "source",
+      "bytes": 1254,
+      "sha256": "96bc618405368bf6148bd4d09cff6d0e90a2899681985056e4b833c5eb20ca18",
+      "git_blob_sha1": "725b40dbbdfe61e9c37e8f65a6b482dd067aff72"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/petersen_cases.json",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/petersen_cases.json",
+      "group": "generalized_petersen",
+      "role": "completed_output",
+      "bytes": 20546,
+      "sha256": "97a5983816fab6ce85c97dc83c29a9b64b0053489b78edfedb147c40552601bb",
+      "git_blob_sha1": "9347b3aad2ec50e31ddb2d2480ff13c6db580215"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/petersen_games.jsonl",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/petersen_games.jsonl",
+      "group": "generalized_petersen",
+      "role": "completed_output",
+      "bytes": 4334,
+      "sha256": "a4d47e4c86b0e811a023772a54f250698250c853f3af6c17e9776ce5ff6808d8",
+      "git_blob_sha1": "38d0e08e37f6979d0952a671386a7690b163ce07"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/doily_game.py",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/doily_game.py",
+      "group": "doily",
+      "role": "source",
+      "bytes": 1023,
+      "sha256": "5afa455ba702a9ef63d360707fbcd0da79ede20f0c7833c68af30da6db22a55c",
+      "git_blob_sha1": "601262f800455611a6c3d75cb7053e7496323471"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/doily_game.json",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/doily_game.json",
+      "group": "doily",
+      "role": "completed_output",
+      "bytes": 2750,
+      "sha256": "e0efee0eaf28eb517d73b373bad9a8aa5685d877597d08d73ee326a1e61a7964",
+      "git_blob_sha1": "6ec42621236c4a8865e0b0a51d859ffda8769710"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/continuation_probe.cpp",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/continuation_probe.cpp",
+      "group": "continuation",
+      "role": "source",
+      "bytes": 789,
+      "sha256": "0d985fde4d0112f97d217be6cd6f58eb973d1c5d39e94d290fbec1a603056862",
+      "git_blob_sha1": "2eea3756d7386262289f01849fd02d3609676c67"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/bipartite_continuation_probe.cpp",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/bipartite_continuation_probe.cpp",
+      "group": "continuation",
+      "role": "source",
+      "bytes": 803,
+      "sha256": "bc15175d849e5dc0b19817aa1b08a571bf81e059b97b6a6b37c4498303548563",
+      "git_blob_sha1": "341d2e160c0762c9c09fb8a01dfb00f56e33278e"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/heawood_fragment_probe.py",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/heawood_fragment_probe.py",
+      "group": "small_related_inputs",
+      "role": "source",
+      "bytes": 1256,
+      "sha256": "c52f46e50023b860ab72b5e6a7e795b83eb96f7e2281cf2748fd321bb6b684d9",
+      "git_blob_sha1": "23449e8459f4e3a75a5aa1f0e70ee7ffee9bd9e9"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/two_T_cubic26.edges",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/fano_source/two_T_cubic26.edges",
+      "group": "small_related_inputs",
+      "role": "graph_input",
+      "bytes": 210,
+      "sha256": "6c6f3c149483f80272fa85e056de3639a72f4dc471e8c06a88b4bd08c3da9127",
+      "git_blob_sha1": "9c63eb7669d173cd45045fc8e51acffc4c17605c"
+    },
+    {
+      "absolute_path": "/workspace/scratch/04559caa3cb7/fano_source/rejected_routes_publication/README.md",
+      "repo_path": "problems/cyclic-four-indicated-domination/sims/rejected_routes_agent17/README.md",
+      "group": "publication",
+      "role": "readme",
+      "bytes": 6238,
+      "sha256": "69c8398ad58a9ca254d123bae2344851c66686bb85eaff66062e1ab11dbf2e8a",
+      "git_blob_sha1": "049a34a91f648fa0d73eacaa032b0fde7011e260"
+    }
+  ],
+  "file_count": 42,
+  "total_bytes": 217140,
+  "excluded": [
+    "compiled executables",
+    "partial weight grids and temporary experiments",
+    "large dynamic-programming arrays",
+    "already-published odd-port-cycle proof/checker/output",
+    "already-published Heawood-necklace proof/checker/output",
+    "majority-strategy implementation, published separately",
+    "missing console logs: none reconstructed"
+  ],
+  "inventory_self_included": false
+}

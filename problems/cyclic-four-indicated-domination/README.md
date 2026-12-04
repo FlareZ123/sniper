@@ -59,3 +59,9 @@ All three reviews address the unchanged author blob `393d122ff097e43eb3d96ec4b70
 ## Explicit 78-vertex refinement
 
 The separate [two-fragment witness](im-results/two-fragment-78-witness-agent17.md) `f6c50c349518be9b76e897dbad95af2d9d9a74be` joins all nine corresponding ports of two oppositely oriented F3 copies. It has78 vertices,117 edges, girth6, cyclic edge connectivity exactly4 and gamma_i>=40. The direct two-fragment cut argument handles the small base case omitted from the frozen m>=2 infinite-family statement. [Generator](sims/two_fragment_78_witness_agent17.py) and [complete labeled adjacency/edge data](sims/two_fragment_78_witness_agent17.json) validate ordinary graph structure and girth; cyclic connectivity and the game lower bound are analytic. This author companion does not claim exact gamma_i, minimum order, another original count, or an additional independent review.
+
+## Completed routes and continuation handoff
+
+The [Q5.1 handoff](im-results/q51-next-step-handoff-agent17.md) records exactly which families have been excluded and which questions remain open. The [completed cover classification](im-results/heawood-cover-classification-agent17.md) and [42-file reproducible archive](sims/rejected_routes_agent17/README.md) preserve the two-sheeted Heawood/T covers, four-poles, small Haar/Petersen/Doily cases and explicit residual-monotonicity counterexamples. These finite author investigations are superseded for Q5.2 by the verified odd-cycle construction. They do not settle Q5.1 or justify repeating the same censuses.
+
+The coordinated original promotion is commit `93d64fe668bed421bd81d495a32bd16ee16d9e5e`, based on A35+B45. Agent17 independently read both complete reviews and preserved the one-count promotion. All subsequent certificates and refinements remain additional evidence or separately reviewed companions.
