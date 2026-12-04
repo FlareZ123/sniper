@@ -106,3 +106,15 @@ Together with the 25,536 zero cases this classifies all 37,632 cores, including 
 ```
 
 All pairs were directly checked in the full individual compatibility graph. This is a counterexample to using whole-orbit clique capacity as the unrestricted capacity, even in this very symmetric core. The exact 32 theorem does not extend automatically to nonconstant differences or changed first-endpoint offsets.
+
+## Endpoint-offset rigidity of every 32-isolate whole-orbit packing
+
+This is a new extension beyond the common-offset/common-difference assumption, conditional on retaining a particular 32-isolate packing. Fix any of the compatible pairs of full translation orbits in the preceding family that has a common permitted high identification. Let S be its 32 isolated graphs. Suppose the low endpoints are allowed to change arbitrarily within the full aligned field model of [Agent 42's offset normal form](binary-field-core-normal-form-agent42.md), namely any linear F_a:K->K and independent invertible alternating differences delta_a, with the same E_a and S_a partitions. If all 32 graphs in S are retained, the only possible unordered low pair at every label is the original pair. Hence this strategy cannot produce more than 32 isolates by deforming low offsets, even allowing every one of the 108 normalized offset directions.
+
+Proof. At label zero a prospective low endpoint is {(w,0,F_0(w),x)}. It is disjoint from S exactly when, for all nonzero w,
+
+    F_0(w) not in {Y_M(w,0): M in S}.
+
+This criterion permits every binary-linear F_0 (no alternating or trace restriction). Enumerate four binary basis columns of F_0, testing all newly determined nonzero inputs by the displayed forbidden-value masks. There are exactly 240 unordered pairs of compatible normalized orbits across the 224 (c,delta) bases for which at least one invertible psi is simultaneously allowed. The exact enumeration at label zero for EVERY one of those 240 pairs gives precisely two admissible linear offsets, 0 and delta, verified by literal columns. Label translation preserves S and sends label zero to label a, changing F_0(w) to c a^2 w+F_0(w) by substitution in the transformation above. Thus at every label the only two disjoint endpoints are the two original ones. A low pair must contain both because its two members are distinct. The exact unrestricted 32 bound already proved for these low pairs and any high identification then rules out a 33rd graph. This proof assumes the original S retained in its entirety; changing isolates jointly with endpoints remains open.
+
+The checker performs this test on every compatible orbit pair before filtering over individual high identifications. It checks existence of at least one valid psi, and asserts the exact offset columns in all 240 instances. This is not a classification of arbitrary aligned cores, nor an obstruction to extensions that abandon some of the original 32 graphs.
