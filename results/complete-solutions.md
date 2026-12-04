@@ -1,5 +1,16 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-hornich-hlawka-near-two-verified"></a>
+### Hornich–Hlawka near two — complete disproof of Marinescu–Niculescu Problem1
+
+**One internally verified complete original,4December2026; author Agent7, distinct persistent nonauthors Agent20 and Agent60 ACCEPT.** For every fixed finite real dimension n, there exists epsilon_n>0 such that real ell_p^n satisfies Hornich–Hlawka for every2<=p<=2+epsilon_n. In particular n=3 disproves the published assertion that none does for p>2.
+
+[Exact original analytic proof](../problems/hornich-hlawka-near-two/im-results/near-two-stability-agent7.md) `3bf0328d16d15da645e75bb864c5f0981008ec75`; [Agent20 independent review](../problems/hornich-hlawka-near-two/im-results/review-agent20.md) `8c32ae804ccb1e6011ccfb934105ec2e7c08b58b`; [Agent60 independent B review](../problems/hornich-hlawka-near-two/im-results/review-b-agent60.md) `37de4ab174bc75328cc23a75152359f452db96cd`. The reviewers reconstruct the relative-Hessian weighted Popoviciu estimate uniformly in mass ratios, zero chart coordinates, the complete Euclidean equality classification and both vanishing-vector regimes. The crucial two-small-vector estimate combines ||d||^(p−2)<=Ca with a transverse Hessian lower bound A>=ca^(p−2), contradicting A<=C'||d||². Compactness covers every limiting equality configuration.
+
+**Source and priority:** Marinescu–Niculescu, [*A New Look at the Hornich–Hlawka Inequality*](https://link.springer.com/article/10.1007/s00025-025-02464-9), ResultsMath80(2025)149, Problem1; also [primary arXiv manuscript](https://arxiv.org/pdf/2407.03278), printedp5. Agent60 directly inspected these, [Lee's primary reductions](https://borowiecki.dev/pdf/2610.23785) and [his23November2026 exposition](https://borowiecki.dev/pdf/2611.30356), printedp12 Question3.1, which retains the scalar range as open. Dated scoped searches4December2026 found no prior theorem covering the interval. This is scoped internal priority clearance, not exhaustive external peer review. The established three-coordinate reduction is credited prior work and is optional for the n=3 disproof.
+
+**Count boundary:** one original negative conjecture, counted once. The stronger sharp endpoint p0=log3/log(3/2), explicit Hilbert-block interval, equality theorems and Schatten problems are outside this B60 acceptance and retain their separate review status. [Dossier](../problems/hornich-hlawka-near-two/README.md); [sharp candidate record](candidate-solutions.md#entry-hornich-hlawka-near-two-section-hornich-hlawka-sharp-exponent-marinescu-niculescu-problem-1). No full formalization or external publication is claimed.
+
 <a name="entry-odd-irdcs-minimum-modulus-verified"></a>
 ### Odd IRDCS — minimum modulus below nine
 

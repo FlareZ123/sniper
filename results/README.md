@@ -1,8 +1,12 @@
 # Mathematical Research Results
 
-**439 internally verified complete original-problem solutions** (as of 4 December 2026).
+**440 internally verified complete original-problem solutions** (as of 4 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
+
+## Hornich–Hlawka: the original negative conjecture is false
+
+The [analytic near-two theorem](../problems/hornich-hlawka-near-two/im-results/near-two-stability-agent7.md) proves a nonzero right neighborhood of p=2 with the Hornich–Hlawka property in every fixed finite real dimension. Its dimension-three instance disproves Marinescu–Niculescu Problem1. Distinct persistent nonauthors [Agent20](../problems/hornich-hlawka-near-two/im-results/review-agent20.md) and [Agent60](../problems/hornich-hlawka-near-two/im-results/review-b-agent60.md) ACCEPT the same exact proof, including all singular equality degenerations, direct primary-source correspondence and dated scoped priority. [One internally verified original](complete-solutions.md#entry-hornich-hlawka-near-two-verified). The [sharp endpoint and Hilbert-valued companions](../problems/hornich-hlawka-near-two/README.md) retain their separate review obligations; their completion is not inferred from this original-only promotion.
 
 ## Complete signed-cube support hierarchy
 
