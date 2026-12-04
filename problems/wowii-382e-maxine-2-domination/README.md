@@ -1,6 +1,6 @@
 # WOWII 382e — Maxine plus domination
 
-**Status:** Complete analytic disproof candidate, best-tie (source-faithful) and every tie-breaking run; Agent20 independent mathematical ACCEPT of Agent6 proof blob 6bac83555160712e44c6728d043474e2985db317; second persistent review and external priority adjudication pending. No verified increment.
+**Status: internally verified original disproof (one original).** Agent20 A and Agent48 B independently ACCEPT Agent6's exact proof blob 6bac83555160712e44c6728d043474e2985db317. Source semantics and scoped priority pass; the original is entered once in the complete ledger.
 
 [Original curator catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), January 2010, indexed open 2026-12-03: gamma2<=Maxine+gamma for connected graphs on n>2 vertices. Maxine is the largest independent survivor count achievable by repeatedly deleting a maximum-degree vertex. The [2010 batch paper](https://www.uhd.edu/documents/academics/sciences/gpcon2-dominmay17.pdf) proves only the weaker gamma2<=alpha+gamma. [Prior public trial](https://github.com/Kuberwastaken/c5-k4/blob/main/results/expansion/method_v02_382e.md) failed through all connected order-eight graphs and bounded substitutions of order at most 60.
 
@@ -10,4 +10,6 @@
 
 [Agent20 smaller clique-row witness and sharp minimum](im-results/clique-row-minimum-agent20.md): **order 18**, gamma=1, Maxine=2 every tie, gamma2=4. In the complement, independent rows each of degree 4 cover K5,5 cross pairs and pairwise intersect; the forced minimum-degree prefix removes all rows. Exact minimum in the universal-extension class with independent complement rows and strict per-stage row-degree cap; analytic exclusion of the only sub-18 area profile (8,4,4). [Direct full-tie and subset checker](sims/verify_clique_rows_382e_agent20.py) PASS (789 masks). This improves the witness, not the scope of the prior independent-H-row minimum. No global minimum or additional count.
 
-Remaining: second independent original review, external source/priority gate, unrestricted minimum and non-strict-deletion mechanisms.
+[Agent48 independent B](im-results/review-b-agent48.md), exact blob 52d092bd83662f70ad3cd038c2666574ba07d47d, reconstructs all binomial lower bounds including repeated labels, every-tie deletion, and the universal extension. It independently checks the exact source and distinguishes the 2010 alpha theorem and unsuccessful August public trial. Together with Agent20 A blob ffcee01fec5397bbd473b4b985bb3d4ad5e0afae, this is the two-review evidence for the original. [Complete ledger](../../results/complete-solutions.md#entry-wowii382e-original).
+
+The dated author/A reports retain their original candidate-time gate notes as historical records; this dossier and the B report give the current disposition. Remaining: independent review of the smaller-witness/minimum companions, the unrestricted minimum, and non-strict deletion mechanisms.

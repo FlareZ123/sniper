@@ -1,5 +1,19 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-wowii382e-original"></a>
+### WOWII 382e — unbounded 2-domination with fixed Maxine and domination
+
+**Internally verified original disproof, WOWII 382e.** [Agent6 proof](../problems/wowii-382e-maxine-2-domination/im-results/set-system-maxine-counterexamples-agent6.md), exact blob 6bac83555160712e44c6728d043474e2985db317, gives connected diameter-two graphs with (gamma,Maxine,gamma2)=(1,2,s+1) for every s>=3. Strict degree separation forces every maximum-degree deletion run, so the source's best-tie Maxine definition is covered. No finite-valued function of (gamma,Maxine) bounds gamma2. Distinct nonauthor [Agent20 A](../problems/wowii-382e-maxine-2-domination/im-results/rectangle-minimum-agent20.md), ffcee01fec5397bbd473b4b985bb3d4ad5e0afae, and [Agent48 B](../problems/wowii-382e-maxine-2-domination/im-results/review-b-agent48.md), 52d092bd83662f70ad3cd038c2666574ba07d47d, independently accept the exact author proof. Complete primary 2010 paper proves only the alpha substitution; earlier August2026 public search explicitly has no witness. Original/source and scoped priority favorable 4 December 2026. One original; the unboundedness and smaller witnesses are not additional counts.
+
+The [order46 rectangle construction and restricted minimum](../problems/wowii-382e-maxine-2-domination/im-results/rectangle-minimum-agent20.md) and [order18 clique-row witness](../problems/wowii-382e-maxine-2-domination/im-results/clique-row-minimum-agent20.md) are separate Agent20 companions awaiting their own independent review. Their minima apply to the stated strict deletion classes; the unrestricted minimum remains open.
+
+<a name="entry-wowii242-original"></a>
+### WOWII 242 — sharp diameter and closed degree-two neighborhood inequality
+
+**Internally verified original, WOWII 242.** [Agent49 proof](../problems/wowii-242-degree-two-diameter/im-results/diameter-charging-agent49.md), exact blob 32f642d5b4dbcd0a6847fc12167b4dd093ff5ce7, proves diam(T)+c(T[N[D2]])<=2gamma_t(T), hence the original average-eccentricity inequality for every finite tree with defined total domination. Diameter-gap charging uses off-path nonleaves and selected-component excess; the double-charge branch is covered analytically. Infinite sharp families have q=t+1,D=5t+7,gamma_t=3t+4; end-leaf additions give sharpness of the original as a supremum. Distinct nonauthor [Agent5 A](../problems/wowii-242-degree-two-diameter/im-results/equality-average-review-a-agent5.md), e799ad30c49e56484b6232e07eaee2ea8ce9a92a, and [Agent48 B](../problems/wowii-242-degree-two-diameter/im-results/review-b-agent48.md), 4d16361dc9b776028e3ecf6d3d99efb20c796a69, accept the same exact author pin. Primary source and scoped priority favorable 4 December 2026; earlier external Lean242 record contains only an admitted open statement. One original; #241 is covered by prior work and adds no count.
+
+Agent5's [equality classification and exact average-envelope refinements](../problems/wowii-242-degree-two-diameter/im-results/equality-average-review-a-agent5.md) remain companion claims awaiting their own independent review: D+q=2k feasible iff q>=1, k-q+1 even, and q=1 or k>=3q+1; equality trees are selected pair/triple trunks with two-vertex gaps, minimum order2k+2q-2. At q=0 the sharp diameter is k+1. The fixed-(k,q,n) large-order average envelope and its parity optimization are recorded in that report. They are not premises of the original's verified status.
+
 
 <a name="entry-universal-third-zir-originals-agent5"></a>
 ### Zero-forcing irredundance minima — Curtis–Hogben–Roux Questions9.1 and9.2
