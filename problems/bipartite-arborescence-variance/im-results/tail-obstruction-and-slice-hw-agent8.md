@@ -6,8 +6,10 @@ external priority remain open. No original-problem count is asserted.
 ## Status
 
 For W=(L-EL)/(rs) in the balanced r-by-s sign-matrix ensemble, the established
-Agent8 upper bound remains ||W||_p<=Cp^2. A dimension-uniform Cp upper bound
-is **not proved here**. Two rigorous results narrow that question:
+earlier Agent8 upper bound was ||W||_p<=Cp^2. The later
+[global companion](global-subexponential-agent8.md) now proves the sharp
+universal moment power ||W||_p<=Cp and full-support exponential tails.
+This note supplies two of its inputs:
 
 1. A universal subgaussian moment bound is impossible. On square n-by-n
    matrices, a planted balanced rank-one row block gives
@@ -25,10 +27,10 @@ is **not proved here**. Two rigorous results narrow that question:
    Hanson--Wright tail follows. The proof below treats the random matching
    trace as well as the independent-sign part and is self-contained.
 
-The second result improves the earlier Cp||A||_F slice lemma. Turning it
-into a uniform Cp bound for W still requires stronger control of the Gram
-operator term or of conditional update variance; no such conclusion is
-silently inferred.
+The second result improves the earlier Cp||A||_F slice lemma. The stronger
+Gram operator control needed to pass from this lemma to global Cp growth
+is now established in the growing-column and global companions; it is not
+inferred from the slice lemma alone.
 
 ## 1. Rank-one matrices rule out a universal subgaussian law
 
@@ -257,7 +259,7 @@ Optimizing even moments gives the equivalent tail statement
 
 with the zero-matrix case interpreted separately.
 
-## 6. What remains for a sharp W upper bound
+## 6. The operator obligation and its subsequent resolution
 
 For the row-pair Gram update, (1) improves the increment estimate to
 
@@ -266,14 +268,15 @@ For the row-pair Gram update, (1) improves the increment estimate to
 
 The Frobenius term can be bootstrapped through Q=EQ+2W/(rs). The operator
 term and the higher moments of the drift or conditional update variance
-are the remaining obstruction to a dimension-uniform Cp conclusion by
-this route. Replacing ||C||_p by sqrt(||Q||_(p/2)) discards the gain and
-does not prove subexponential tails. A sharper estimate must be established
-before changing the currently proved Cp^2 W bound.
+were the remaining obstruction to a dimension-uniform Cp conclusion from
+this estimate alone. Replacing ||C||_p by sqrt(||Q||_(p/2)) discards the gain and
+does not prove subexponential tails. The [growing-column estimate](growing-column-density-spectral-agent8.md)
+and [global covariance transfer](global-subexponential-agent8.md) supply
+the missing stronger control and close the all-order bound.
 
-The lower bounds above show that exponent one would be the best possible
-dimension-uniform moment exponent, but they do not prove that it is
-attained. These results are new author-level companions requiring outside
+The lower bounds above show that exponent one is the best possible
+dimension-uniform moment exponent. Attainment follows from the separate
+global companion, not from these lower bounds. These results are new author-level companions requiring outside
 review; none is silently promoted to internally verified status.
 
-The later [moderate-deviation theorem](moderate-subexponential-agent8.md) gives exponential tails through t of order r/log²(r+1), preserving the global Cp² bound and the lower-tail obstructions above.
+The [intermediate moderate-deviation theorem](moderate-subexponential-agent8.md) supplies the exact triple contraction. Its restricted range is superseded by the global companion; the planted-block lower bounds remain valid.

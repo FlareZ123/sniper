@@ -27,8 +27,9 @@ Consequently universal positive c,C exist such that
 
 This improves the previous Cp^2 moment bound and exp(-c sqrt(t)) tail in
 a growing deviation range. It does **not** prove a dimension-uniform Cp
-bound for all p, or a full-support subexponential upper tail. The previous
-global bound and the new range bound coexist.
+bound for all p, or a full-support subexponential upper tail. The later [global companion](global-subexponential-agent8.md) proves that
+stronger statement by adding growing-column density and random-subset
+covariance transfer; the exact drift contraction below remains an input.
 
 ## Inputs
 
@@ -150,11 +151,11 @@ p^(5/2)/(s sqrt(r))<=p(r/s)<=p. Equation (2) follows. In particular
 even p proportional to t within this range. Bounded t and rounding of p
 are absorbed by the universal prefactor, proving (3).
 
-## Remaining obstruction
+## Limitation of this intermediate argument
 
 For larger p the operator contribution in (10), and the elementary
 conditioning loss in (8), prevent this proof from yielding a universal Cp
-bound. The new result is a rigorously specified growing range, not a claim
-that the large-deviation problem is solved. The planted-block lower bound
+bound by this argument alone. The later [global companion](global-subexponential-agent8.md)
+removes that obstruction with additional independently derived estimates. The planted-block lower bound
 in the companion note separately limits a possible Gaussian range; it
 does not contradict the subexponential range proved here.
