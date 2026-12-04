@@ -11,9 +11,9 @@ For every normalized delta,rho in {1,3,5,7}, every paired-compatible representat
     f(D(w)^2+wB(w))=0,
     f(D(w)x+wE(x))=0,
 
-or is block diagonal, with B(w)=b w^8 and nonzero constant coefficient f(b). For each fixed normalized parameter pair, the latter representatives use at most one nonzero constant coefficient. Moreover no such exceptional representative N has paired-compatible difference N+M with ANY other paired-compatible representative M of this class.
+or is block diagonal, with B(w)=b w^8 and nonzero constant coefficient f(b). For each fixed normalized parameter pair, the latter representatives use at most one nonzero constant coefficient. Moreover each exceptional representative N has an R-compatible difference with exactly one other paired-compatible representative M of this class, namely M=N+N0.
 
-Thus the maximum number of whole R-cosets in an additive paired extension within this class is four, by the earlier constant-cancellation projection theorem and the paired-difference test. Attainment is already known in the same-line norm subclass. The exact maximum for nonadditive whole-coset selections is not established by this test. An arbitrary selection of individual labels from this enlarged class, with no full-orbit requirement, has at most 512 graphs including the initial 128, so at most 384 isolates. In particular it cannot complete the paired core, which needs 2048 graphs.
+Thus the maximum number of whole R-cosets in ANY paired-compatible packing within this class is four, by the earlier constant-cancellation projection theorem and the single-difference test. Attainment is already known in the same-line norm subclass. An arbitrary selection of individual labels from this enlarged class, with no full-orbit requirement, has at most 512 graphs including the initial 128, so at most 384 isolates. In particular it cannot complete the paired core, which needs 2048 graphs.
 
 ## Exhaustive reduction
 
@@ -55,11 +55,11 @@ The exceptional nonzero constant coefficient, with 0 denoting no exception:
     7 0 5 5
     3 7 0 7
 
-All 645240 leaves and all 120 exceptions included. For every exception N, the checker considers every compatible leaf M in the same parameter case, checks high differences, then tests all required binary 11x11 differences by Gaussian rank. All 5162208 directed pairs fail simultaneous compatibility to R and N0+R. The exception itself is additionally replayed by the matrix-rank test. All counts were obtained by local exact integer computation.
+All 645240 leaves and all 120 exceptions included. For every exception N, the checker considers every compatible leaf M in the same parameter case, checks high differences, then tests all required binary 11x11 differences by Gaussian rank. All 5162208 directed pairs fail simultaneous compatibility to R and N0+R. The strengthened direct single-difference replay finds exactly 120 R-compatible directed pairs, each with difference literally N0. The exception itself is additionally replayed by the matrix-rank test. All counts were obtained by local exact integer computation.
 
 ## Consequences
 
-If a whole-coset family contains an exceptional N, every further extra coset M would have N+M paired-compatible if N0+N is in the family. For arbitrary whole-coset families not necessarily closed under N0, a difference N+M may only be compatible to R. A paired-difference test alone does not exclude such a nonadditive family. The immediate unconditional conclusion from the paired-difference test is that no eight-coset additive extension containing the two initial cosets and an exceptional coset exists. If all extra representatives are constant-cancelling, the exact four-coset maximum follows by projection.
+If a whole-coset family contains an exceptional N, only its paired mate N+N0 can occur as another extra coset, by the direct single-difference test. If all extra representatives are constant-cancelling, the exact four-coset maximum follows by projection. Hence four is exact without imposing closure of the family under N0.
 
 For the arbitrary individual packing bound, choose w!=0 with Norm(w)=f(b)^(-1) when exceptions exist (norm is surjective), and any nonzero w otherwise. At this input, for every representative N and label a, writing (z,y)=(N+R_a)(0,w), we have
 

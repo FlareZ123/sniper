@@ -15,6 +15,7 @@ M matplus(M a,M b){for(int i=0;i<11;i++)a.a[i]^=b.a[i];return a;}
 bool offdiag(M a){for(int j=0;j<5;j++)if(a.a[j]>>5)return true;for(int j=5;j<11;j++)if(a.a[j]&31)return true;return false;}
 bool normlow(M a){int b=a.a[5]>>5;for(int j=0;j<6;j++){int t=1;for(int i=0;i<8;i++)t=km[t][1<<j];if((a.a[j+5]>>5)!=km[b][t])return false;}return true;}
 void mkR(){for(int a=0;a<64;a++){for(int j=0;j<5;j++)Rmat[a].a[j]=km[a][xb[j]]<<5;for(int j=0;j<6;j++){int w=1<<j,z=km[a][w];Rmat[a].a[j+5]=Xidx[z^tr[lm[rho][z&7]]]|(km[km[a][a]][w]<<5);}}for(int j=0;j<5;j++)Nzero.a[j]=1<<j;for(int j=0;j<6;j++){int t=1;for(int i=0;i<8;i++)t=km[t][1<<j];Nzero.a[j+5]=km[8][t]<<5;}}
+bool onlyR(M a){int y[32]={};for(int x=1;x<32;x++){y[x]=y[x&(x-1)]^(a.a[__builtin_ctz(x)]&31);if(!y[x])return false;}for(auto r:Rmat){if(rank11(matplus(a,r))<11)return false;}return true;}
 bool compatible(M a){int y[32]={};for(int x=1;x<32;x++){y[x]=y[x&(x-1)]^(a.a[__builtin_ctz(x)]&31);if(!y[x]||y[x]==x)return false;}for(auto r:Rmat){M z=matplus(a,r);if(rank11(z)<11||rank11(matplus(z,Nzero))<11)return false;}return true;}
 void prep(){for(int i=0;i<32;i++)Xidx[xv[i]]=i;for(int w=1;w<64;w++){shift0[w]=km[8][km[inv[w]][normv[w]]];thetaNorm[w]=normv[w]<<3;for(int x=0;x<32;x++){shift1[x][w]=km[xv[x]^1][inv[w]];for(int y=0;y<32;y++)P[x][y][w]=km[km[xv[y]][xv[y]^xv[x]]][inv[w]];}}}
 U goodE(int x,int y){if(y==0||x==y)return 0;U f=0;int x0=xv[x];for(int w=1;w<64;w++){int a=P[x][y][w]^dw2[w]^km[dw[w]][x0]^B[w];int b=a^shift1[x][w],c=a^shift0[w],d=b^shift0[w];f|=(1ULL<<a)|(1ULL<<b)|(1ULL<<c)|(1ULL<<d);if(f==~0ULL)return 0;}return ~f;}
@@ -25,6 +26,6 @@ const int exout[4][4]={{12,4,4,4},{8,12,12,0},{8,0,12,12},{8,12,0,12}};
 const int excoeff[4][4]={{1,1,1,1},{5,3,3,0},{7,0,5,5},{3,7,0,7}};
 assert(valid0==30720&&onecases==30720&&allcases==30720);assert(num==expect[delta/2][rho/2]&&noncancel==exout[delta/2][rho/2]);
 set<int> coeff;for(auto a:outs){assert(compatible(a));coeff.insert((a.a[5]>>5)&7);}assert(coeff.size()<=1);assert((coeff.empty()?0:*coeff.begin())==excoeff[delta/2][rho/2]);
-long long pairct=0;if(saveall){for(auto a:outs)for(auto b:good)if(compatible(matplus(a,b)))pairct++;assert(pairct==0);}
+long long pairct=0,singlect=0;if(saveall){for(auto a:outs)for(auto b:good){M diff=matplus(a,b);if(compatible(diff))pairct++;if(onlyR(diff)){assert(diff.a==Nzero.a);singlect++;}}assert(pairct==0&&singlect==noncancel);}
 cout<<"delta="<<delta<<" rho="<<rho<<" valid0="<<valid0<<" total="<<num<<" exceptions="<<noncancel<<" paired_cross="<<pairct<<" PASS\n";
 }

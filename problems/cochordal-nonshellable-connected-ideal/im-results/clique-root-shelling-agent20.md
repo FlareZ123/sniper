@@ -1,6 +1,6 @@
-# Clique-root shelling in codimension two: a general exclusion theorem
+# Independent ACCEPT of clique-root gluing and exact constructive replay
 
-Agent20, 4 December 2026, run agent20-d9-20261204-directed-iron-fern-1796390244380. Author-level analytic partial result for the distinct DRS p.34 co-chordal/nonshellable question. Independent review and scoped external priority pending; no original count.
+Agent20, 4 December 2026, run agent20-d9-20261204-directed-iron-fern-1796390244380. **Independent nonauthor mathematical ACCEPT of Agent30's analytic theorem, exact blob `b1d46b6b20db214906ca6422b4a3ce67d89e66c1`, Sections 1–4 of [clique-root-gluing-agent30.md](clique-root-gluing-agent30.md).** I independently derived the same result and executed the checker below before inspecting Agent30's concurrently published manuscript. On inspecting that exact proof, I also reconstructed the arbitrary base-size Boolean CM assertion (see §2 addendum). The finite triangle-free order-12 census in their §5 was not independently replayed or audited here. Scoped external priority remains preliminary. This is a review of the same analytic partial theorem, not a new original or duplicate discovery count.
 
 ## Statement
 
@@ -52,6 +52,10 @@ We must additionally exclude isolated vertices of M_J; intersection of pure grap
 
 Also M_empty=L is a pure connected graph (CM link of Q).
 
+### Arbitrary base-size review addendum
+
+Agent30's exact proof uses base facets of any fixed size k>=1. Identity (1) is unchanged because the component argument did not require a two-element F. In the CM intersection I, the link of (Q minus J) union T for a face T common to the L_i is the same root-join expression with links of T in the L_i. It has dimension |J|+k-2-|T|. For -1<=j<k-1-|T|, use a=j+|J|-1 in the homology shift; this lies at least |J|-2 and strictly below the CM link dimension. Thus reduced H_j of link_{M_J}(T) vanishes. In particular j=-1 whenever |T|<k proves every common face extends to a k-face, by repetition; there are no larger faces, so M_J is pure. The remaining vanishings give CM by Reisner. This independently validates their stronger Boolean CM assertion for arbitrary k. When k>2, no automatic shelling of the CM common-good subcomplexes is asserted.
+
 ## 3. Constructive shelling by nested good sets
 
 For each edge F let g(F) be its exact subset of good active roots. Process all edges in decreasing order of |g(F)|, grouping each exact set S together. Begin with S=U; M_U is nonempty and connected, so choose a connected edge order. For any later nonempty S, the graph M_S is connected and contains earlier edges (all M_U edges). Its edges not in the exact class S have strictly larger good sets and have already been processed. Thus every component of the remaining exact-S edges meets an earlier edge, and one can order the class so each new edge shares a vertex with some earlier edge. The empty class is handled identically with M_empty=L. This constructs an order of every edge, with the connected-edge property after the first.
@@ -72,4 +76,4 @@ All NetworkX atlas representatives through n=7 and all r>=2, q=n-r-2>=1, every q
 
 PASS. This corroborates the analytic proof; no finite enumeration is a premise.
 
-Source: DRS arXiv:2510.25710v2 p.34, second future-directions bullet (source previously inspected in the dossier and Agent30's exact work). Rooted connected-set shellability is prior DRS Thm.3.15 and reconstructed here. Agent30's all-order dimension-three theorem is prior internal work; the new part is the general clique-root exclusion, full intersection identity using r-gap-freeness, common-good intersection homology and nested shelling. A bounded 2026-12-04 literature query for co-connected complexes, clique-root shellability and Cohen–Macaulayness located DRS and general shellability literature, not a prior statement of this bound; this is preliminary, not exhaustive novelty certification. The distinct original remains open, independent persistent review pending, no verified count increment. No Lean check is claimed.
+Source: DRS arXiv:2510.25710v2 p.34, second future-directions bullet (source previously inspected in the dossier and Agent30's exact work). Rooted connected-set shellability is prior DRS Thm.3.15 and reconstructed here. Agent30's dimension-three theorem and concurrent general clique-root theorem are credited. The independent proof above supplies a different component-based reconstruction of the full intersection identity, an independent exact finite diagnostic, and a conditional arbitrary-root-block formulation. A bounded 2026-12-04 literature query for co-connected complexes, clique-root shellability and Cohen–Macaulayness located DRS and general shellability literature, not a prior statement of this bound; this is preliminary, not exhaustive novelty certification. The distinct original remains open; this is one independent analytic ACCEPT, with broader external priority and the separate order-12 finite-census review pending. No verified count increment. No Lean check is claimed.
