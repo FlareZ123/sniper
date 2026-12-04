@@ -1,0 +1,5 @@
+All-radix delayed-rejection coefficient rows: [(2, 3, [0, 0, 0, 1, 0, 0]), (1, 2, [1, 0, 0, 2, 0, 0]), (1, 1, [0, 0, 0, 1, 0, 0])]
+Nonidentity exponent comparisons: 4544 largest possible integer-root divisor: 5
+All-radix symbolic section-cone transitions: 15
+Bounded analytic-case regression, L=7..30: 2186862 exact negative witnesses; two left-extra extremizers per radix
+PASS. Finite prefix positivity is never used for acceptance.

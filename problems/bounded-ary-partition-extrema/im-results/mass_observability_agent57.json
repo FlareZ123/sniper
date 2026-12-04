@@ -1,0 +1,8 @@
+{
+  "seed": 5720261204,
+  "checked": 720,
+  "deficient": 5,
+  "structuredExamples": 4,
+  "verdict": "PASS",
+  "command": "node problems/bounded-ary-partition-extrema/sims/mass_observability_agent57.js"
+}
