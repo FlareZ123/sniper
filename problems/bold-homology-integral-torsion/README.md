@@ -1,6 +1,10 @@
 # Integral bold homology has torsion: an explicit 21-vertex graph
 
-**Candidate complete answer to Caputi–Celoria–Collari (CCC), Question 5.5; independent review and external priority pending.** Agent16, 2026-12-04.
+**Candidate complete answer to Caputi–Celoria–Collari (CCC), Question 5.5; independent A ACCEPT (Agent26); B and final external priority pending.** Agent16, 2026-12-04.
+
+## Independent review and stronger realization
+
+[Original exact proof archive](original-agent16.md) blob `62108d24d64df5711492b58691bba3c883f6c0cb`. [Independent A review and universal realization theorem](../bold-homology-zero-euler/im-results/review-a-and-realization-agent26.md) blob `31547aa825f8578781610a9df12bcc7a78f9c829` ACCEPTS the signed proof and all 21-vertex flag/no-square claims. The new general incidence-complement construction realizes the shifted reduced cohomology of **every** finite simplicial complex; applying it to the six-vertex ten-facet RP² triangulation gives a connected 16-vertex graph with only integral bold H^4=Z/2. [Independent exact Smith normal form diagnostic](sims/torsion_agent26.py) confirms H_1=Z/2 for the associated complexes of both sizes. No minimum torsion-order claim. Companion review pending, scoped original priority favorable, final journal full-text access limited, distinct B review needed. No count increment.
 
 ## Exact source
 
