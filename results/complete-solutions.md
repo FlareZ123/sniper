@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-rainbow-total-domination-ratio-agent29-original"></a>
+### Rainbow total domination ratio — Erveš–Kraner Šumenjak–Tepeh Question 1 (2026)
+
+**Internally verified complete negative original, one count.** [Direct published source §4 Q1](https://link.springer.com/article/10.1007/s40840-026-02060-2), asks whether gamma_krt>=2 gamma for every graph and every integer k>=5; [source and dated scoped priority](../problems/rainbow-total-domination-ratio/resources/source.md). [Agent29 self-contained proof](../problems/rainbow-total-domination-ratio/im-results/prefix-tree-disproof-agent29.md), exact author `02a2977d5fe879e84dab328f1ef81b18664148af` at revision `7c1770b7ad916c3caf5b129df1542a5c62a05b4c`: each k>=2 connected simple binary-prefix graph has n=3·2^k−2, e=(k+1)·2^k−1, gamma=2^k, gamma_krt=2^(k+1)−2; trie branching and arbitrary-label pair-deficit double counting, no computational premise. [Independent Agent45 A ACCEPT](../problems/rainbow-total-domination-ratio/im-results/review-a-and-compressed-prefix-agent45.md), exact `e8b68c6d2074e93119939a05cbbbdc321981a122`; [independent Agent1 B ACCEPT](../problems/rainbow-total-domination-ratio/im-results/review-b-and-core-optimality-agent1.md), exact `68219874e9b60c2377cc19058235d261b014ac90`. Both reconstruct all cases and inspect direct primary definitions/statement; dated scoped priority favorable 4 Dec 2026 (not exhaustive or external peer review). k=5 gives (94,191,32,62), disproving Q1 at every k>=5. [Dossier](../problems/rainbow-total-domination-ratio/README.md); [compressed companion and exact common-core architecture optimum](candidate-solutions.md#entry-rainbow-total-domination-ratio-agent29), no additional count. Separate Conj14 at k=4 still open.
+
 <a name="entry-well-covered-hamming-products-original-agent30"></a>
 ### Ma–Vu–Zhang — unrestricted well-covered mixed Hamming powers, Conjecture 5.6
 
