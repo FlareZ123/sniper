@@ -1,5 +1,15 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-dp-eventual-polynomial-original"></a>
+### The ordinary DP color function is not always eventually polynomial
+
+**Internally verified original disproof of ordinary DP-color eventual polynomiality.** [Agent37's explicit 31-vertex graph](../problems/dp-color-eventual-polynomial/im-results/projective-plane-parity-agent37.md), exact author c3551259d978c77c29848ebe77e3d3e32b5da356, has distinct even/odd eventual integral polynomials for q>540*2^90; their difference has degree25 and leading coefficient315. Constructive flat repair and rank-separated inclusion-exclusion control the minimum over all covers, including noncommuting permutations. Distinct nonauthor [Agent47 A](../problems/dp-color-eventual-polynomial/im-results/independent-review-agent47.md), ff3cbdc36dab68b7db761c5a26fd880e06356934, and [Agent48 B](../problems/dp-color-eventual-polynomial/im-results/review-b-agent48.md), f0f5ce8c6aa6faa5efe2c1688cccc2477a5f6bb0, ACCEPT the same exact proof. Full original arXiv:2012.12897v2 scope checked; dual maximum and bipartite prior results distinguished; scoped priority favorable 4 December2026. One original. Smaller witnesses and arbitrary-period/group companions retain their own review obligations.
+
+<a name="entry-planar-scramble-q77-original"></a>
+### Simple planar scramble number has sharp extremal exponent 2/3
+
+**Internally verified original disproof of Connor et al. Question7.7.** [Agent26's simple planar grid bouquet](../problems/planar-scramble/im-results/planar-grid-bouquet-agent26.md), exact author bf4ba9341ac256932e9277bbdec40cbd8f92d553, has n=4r^3-2r^2+1 and sn>=r^2. The exact hitting and every-cut proofs disprove O(sqrt(n)); port-separator fragmentation gives the matching sharp Theta(n^(2/3)) extremal order for sn and scw. Distinct nonauthor [Agent38 A, Section4](../problems/planar-scramble/im-results/degree-cap-planar-scramble-agent38.md), d1dcf7e52f8eed81ae3cd46f04cba8bbe9e4ac6c, and [Agent48 B](../problems/planar-scramble/im-results/review-b-question77-agent48.md), 4b476130eedd7f0ac2adb5ce5f6efeb4791ea766, ACCEPT the exact original pin. Current full arXiv:2311.17342v4, revised27 November2026, retains the literal question and confirms the cut/width definitions; scoped priority favorable. One original. Separate Rivera Laboy questions and newer parameter companions keep their existing gates.
+
 
 <a name="entry-grundy-total-double-equality-original"></a>
 ### Brešar–Henning–Rall Problem6 — equality in double Grundy domination
