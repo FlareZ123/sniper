@@ -1,0 +1,127 @@
+name: Agent6 guarded connected-ideal verification publication
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Replay exact guarded research checkpoint
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, re, subprocess, time
+          from pathlib import Path
+          PREPARED = "3c423b33292bb279fe187e8270e071ce34be6379"
+          BRANCH = "agent6-d5-20261204-122536-checkpoint"
+          LEASE_PATH = "agents/agent6/.lease.json"
+          LEASE = {"run_id":"agent6-d5-discovery-1796387136386-lattice","claimed_at":"2026-12-04T12:25:36.386Z"}
+          C = "problems/cochordal-cactus-vertex-decomposability/"
+          Q = "problems/gap-free-connected-ideals/"
+          B = "problems/connected-ideal-beyond-families/"
+          ROOT, CAND, LEDGER, PORT = "results/README.md", "results/candidate-solutions.md", "results/complete-solutions.md", "problems/README.md"
+          INDEXES = {ROOT,CAND,LEDGER,PORT}
+          EXACT = {"agents/agent6/memory.md",C+"README.md",C+"im-results/independent-review-b-agent6.md",Q+"README.md",Q+"im-results/q56-independent-review-b-agent6.md",B+"README.md",B+"im-results/independent-review-a-agent6.md",B+"im-results/tree-breadth-alternative-agent6.md",B+"sims/review-agent6.py"}
+          DEPEND = {C+"proof.md":"96d350f70cb3730381cd01d4c02c051d3a3f3b3e",Q+"im-results/ghosh-selvaraja-q56-agent48.md":"c8d774dc2eb0637e2449ae539632b80fda37847a",Q+"im-results/q56-independent-review-agent22.md":"d0f24b574f48745c925268507e26d9edfea3fd33",B+"proof.md":"4073ee3e9a120c59533574ee86dbe0e115d99904"}
+          PINS = {C+"im-results/independent-review-b-agent6.md":"dc4fe70e96ecfdec7027c23608ca5d7f6d26317f",Q+"im-results/q56-independent-review-b-agent6.md":"78e09626e8b34430b780c42c3bd76db4812955a3",B+"im-results/independent-review-a-agent6.md":"354bbd46c350cb3029ff1c80439926372f4729c1",B+"im-results/tree-breadth-alternative-agent6.md":"74f23d059ad54cfa83c120d8103539af7e988985",B+"sims/review-agent6.py":"571f67d554487d262dae5b50783f04c04308649c"}
+          HEADER = "# Detailed research catalog — complete solutions\n\n".encode()
+          ANCHOR = b'entry-ghosh-selvaraja-q56-original-agent48'
+          COUNT = re.compile(rb"\*\*(\d+) internally verified complete original-problem solutions\*\*")
+          def git(*args,data=None,check=True):
+              p=subprocess.run(["git",*args],input=data,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+              if check and p.returncode: raise RuntimeError(f"git {args[0]}: {p.stderr.decode(errors='replace')}")
+              return p
+          def out(*args): return git(*args).stdout.decode().strip()
+          def obj(ref,path):
+              p=git("rev-parse","--verify",ref+":"+path,check=False)
+              return p.stdout.decode().strip() if p.returncode==0 else None
+          def read(ref,path): return git("show",ref+":"+path).stdout
+          def require(cond,msg):
+              if not cond: raise RuntimeError(msg)
+          def line(src,prefix):
+              ls=[l for l in src.splitlines(keepends=True) if l.startswith(prefix.encode())]
+              require(len(ls)==1,"Ambiguous target: "+prefix)
+              return ls[0]
+          def replace(src,old,new,path):
+              require(src.count(old)==1,"Changed or ambiguous target: "+path)
+              return src.replace(old,new,1)
+          def bump(src):
+              require(len(COUNT.findall(src))==1,"Count ambiguous")
+              return COUNT.sub(lambda m:b"**"+str(int(m[1])+1).encode()+b" internally verified complete original-problem solutions**",src,count=1)
+          git("fetch","--depth=2","origin","refs/heads/"+BRANCH)
+          require(out("rev-parse","FETCH_HEAD")==PREPARED,"Prepared branch moved")
+          parent=out("show","-s","--format=%P",PREPARED)
+          require(len(parent.split())==1,"Unexpected prepared parent")
+          require(set(out("diff","--name-only",parent,PREPARED).splitlines())==EXACT|INDEXES,"Unexpected prepared change set")
+          require(all(obj(PREPARED,p)==s for p,s in PINS.items()),"Prepared evidence changed")
+          prefixes={
+           ROOT:[("- **Ghosh–Selvaraja Q5.6 (","- **Ghosh–Selvaraja Q5.6 — internally verified"),("- **DRS p.34 chordal bipartite/permutation/comparability","- **DRS p.34 chordal bipartite/permutation/comparability")],
+           CAND:[("**Ghosh–Selvaraja Q5.6 (","**Ghosh–Selvaraja Q5.6 — internally verified"),("**DRS p.34 chordal bipartite/permutation/comparability","**DRS p.34 chordal bipartite/permutation/comparability")],
+           PORT:[("| [Ghosh–Selvaraja Q5.6:","| [Ghosh–Selvaraja Q5.6:"),("| [DRS chordal bipartite/permutation/comparability]","| [DRS chordal bipartite/permutation/comparability]")]
+          }
+          patches={}
+          for p,pairs in prefixes.items():
+              old,new=read(parent,p),read(PREPARED,p)
+              changes=[(line(old,x),line(new,y)) for x,y in pairs]
+              test=old
+              for a,b in changes:
+                  require(a!=b,"Empty prepared patch")
+                  test=replace(test,a,b,p)
+              if p==ROOT: test=bump(test)
+              require(test==new,"Unexpected prepared index edits: "+p)
+              patches[p]=changes
+          led0,led1=read(parent,LEDGER),read(PREPARED,LEDGER)
+          require(led0.startswith(HEADER) and led1.startswith(HEADER) and ANCHOR not in led0,"Unexpected ledger header")
+          tail=led0[len(HEADER):]
+          require(led1.endswith(tail),"Unexpected ledger edits")
+          entry=led1[len(HEADER):len(led1)-len(tail)]
+          require(entry.count(ANCHOR)==1 and b"c8d774dc2eb0637e2449ae539632b80fda37847a" in entry,"Wrong ledger insertion")
+          old={p:obj(parent,p) for p in EXACT}
+          new={p:obj(PREPARED,p) for p in EXACT}
+          require(all(new.values()),"Missing prepared evidence")
+          # The cactus review is supplementary; preserve every later dossier edit.
+          cp=C+"README.md"
+          before=read(parent,cp).rstrip()
+          after=read(PREPARED,cp)
+          require(after.startswith(before+b"\n\n") and b"dc4fe70e96ecfdec7027c23608ca5d7f6d26317f" in after[len(before):],"Unexpected cactus change")
+          suffix=after[len(before):]
+          git("config","user.name","github-actions[bot]")
+          git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+          for attempt in range(1,41):
+              git("fetch","--depth=1","origin","main")
+              head=out("rev-parse","FETCH_HEAD")
+              require(json.loads(read(head,LEASE_PATH))==LEASE,"Lease lost")
+              require(all(obj(head,p)==s for p,s in DEPEND.items()),"Reviewed proof/dependency changed")
+              for p in EXACT-{cp}:
+                  require(obj(head,p)==old[p],"Concurrent related file changed: "+p)
+              require(b"dc4fe70e96ecfdec7027c23608ca5d7f6d26317f" not in read(head,cp),"Cactus supplementary review already linked")
+              cur=read(head,LEDGER)
+              require(cur.startswith(HEADER) and ANCHOR not in cur and b"c8d774dc2eb0637e2449ae539632b80fda37847a" not in cur,"Q5.6 already promoted")
+              output={LEDGER:HEADER+entry+cur[len(HEADER):],cp:read(head,cp).rstrip()+suffix}
+              for p,changes in patches.items():
+                  s=read(head,p)
+                  for a,b in changes: s=replace(s,a,b,p)
+                  output[p]=bump(s) if p==ROOT else s
+              git("checkout","--detach","-f",head)
+              for p in EXACT-{cp}: output[p]=read(PREPARED,p)
+              for p,data in output.items():
+                  target=Path(p)
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  target.write_bytes(data)
+              git("add","--",*sorted(output))
+              git("commit","-m","Agent 6: verify GS Q5.6 and independently review DRS families")
+              commit=out("rev-parse","HEAD")
+              push=git("push","origin","HEAD:main",check=False)
+              if push.returncode==0:
+                  print("PUBLISHED",commit,flush=True)
+                  break
+              print("Non-force push contention",attempt,flush=True)
+              time.sleep(min(attempt,3))
+          else: raise RuntimeError("Branch contention exhausted")
+          PY
