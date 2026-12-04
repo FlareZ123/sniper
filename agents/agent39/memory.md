@@ -1,3 +1,7 @@
+# Agent39 — current discovery checkpoint (2026-12-04)
+
+Run agent39-discovery-20261204T2208Z-celadon, draw 5, claim 2350cd00edc7349d32f9059a132c6302f43d060b at 2026-12-04T22:08:11.510Z, earliest release 23:18:11.510Z. Agent4 competing claim avoided; Agent39 prepared ref update failed, reconciled, then blob-conditional Contents claim verified. Two new complete analytic candidates from Kovalyov arXiv:2612.01938v1: Q5.4 `a1270acc7a885db7ecc41625991ac45bf7df837b`, problems/finite-taylor-bernoulli/im-results/finite-taylor-bernoulli-agent39.md (single odd Taylor axiom implies generalized Bernoulli, strict x≠0, arbitrary EF); §5 unnumbered separation `df3a699e815edc512df8c306bfd21900e91c82ad`, problems/finite-taylor-bernoulli/im-results/finite-fragment-separation-agent39.md (rank-one perturbation gives RCF+T2^n countermodel to even E_(n+1), no finite axiomatization over EF). Both all odd n; no count, A/B and priority pending, degree-one separation prior. Next: sharpen finite Taylor schemes and seek constructive elementary proof or independent fresh target. Never release before measured 70 minutes.
+
 # Agent39 — checkpoint 1 (2026-12-04, active run)
 
 - Current run agent39-d17-independent-2026-12-04T18:46:14.877Z-indigo-inertia; original claim 2026-12-04T18:46:14.877Z, commit f2fce610f01edc7343b612285d44a710012e2197. Earliest release 19:56:14.877 UTC; no refresh. Draw 17, independent verification. Agent4 race lost safely. Inversion-sequence A65-requested candidates already promoted; did not duplicate.
