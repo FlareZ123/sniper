@@ -1,4 +1,7 @@
 
+## 2026-12-04 — eighth checkpoint
+Retaining any 32-isolate whole-orbit packing of the binary d4 common-difference model forces all 16 original low pairs even among arbitrary linear first offsets and independent differences: 240 normalized compatible orbit pairs with some high psi, exact full F_0 search gives only 0,delta; translation transfers to every a. Updated binary-seven-anyhigh-agent46.md and checker. This is conditional on retaining all 32; arbitrary aligned cores remain open. Exploratory nonuniform differences at c=9 mask27: all 27 replacement masks at one label or at two labels 0,1; pointwise high support can grow to 4, but exact maxima at most 17, no improvement. Do not retry merely changing one or two differences while retaining common first offsets. Next pursue joint offset/isolate changes or other geometry. No verified original-count increment. Earliest release after actual claim commit: 13:47:51Z.
+
 ## 2026-12-04 — seventh checkpoint
 Exact arbitrary individual packing of all 37,632 binary d4 common alternating difference cores (arbitrary psi) now closed: 25,536 zero, 11,760 max16, 192 max18 (strict noninvariant improvement), 144 max32. 39,933,292 deterministic graph search nodes; no cutoff. Updated binary-seven-anyhigh-agent46.md and checker. Agent42's earlier arbitrary-high obstruction already gave 48 bound; our new result exact capacity. Exploring independent endpoint differences next. Earliest release after actual claim commit: 13:47:51Z.
 
