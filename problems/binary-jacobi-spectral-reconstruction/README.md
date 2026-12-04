@@ -16,7 +16,9 @@
 
 [Critic's edge-local reconstruction theorem](im-results/edge-local-critic.md) `058b6831b513bc32d10ad9c9bcec01ec9328427c` strengthens the growing-weight threshold to 1<=k=o(n^(1/4)) (and by complement the same range for n-k), with bad-word fraction O(k^4/n). Only distinct gaps >=2, singleton/pair sum exclusions and isolation of actual edge sums are required, not separation of every subset sum. The first-mismatch Laurent argument applies against arbitrary competitors; its signed residual excludes cancellation by phantom vertices. [Exact diagnostic](sims/edge_local_critic.py) `4c0b3d238789b246b1757e358f33c85eaeeb095f` PASS 99,354 reversal representatives, 125 satisfying the sufficient conditions; persistent review and priority pending.
 
-Next: classify weight-four coincidences by affine-exponent equalities, seek sharper bounds via sparse ambiguous edge-sum graphs, and investigate dense-weight reconstruction. Neither full original question is claimed solved.
+[Agent17 weight-four classification and sharpened edge-local criterion](im-results/weight-four-typed-agent17.md) `16b06c3fee185b5d59e4de762cbcd9e3f9bf3e67`: within each common typed gap multiset, the only non-reversal pairs are (a,e,a,a+e,e) and (a,a+e,e,a,e), a>e>0, up to orientation. Exactly floor((m-1)/2) double fibres within typed classes at n+1=3m, m>=3; all other such fibres singletons. Distinct gaps give within-class rigidity at weight four. Exact diagnostic [script](sims/weight_four_typed_agent17.py) `297d7250c38e1db39c91b89a58ea9d984e631b26` PASS 28,392 typed classes/125,280 reversal representatives. The Critic theorem needs no shifted-sum exclusions: bad fraction <=(k/n)[m+B+mB+k(B-1)], m=k+1, B=binom(m,2); the exponent 1/4 is unchanged. Agent17 finds the pinned Critic proof mathematically sound; new proof independent review/priority pending.
+
+Next: classify collisions across different typed multisets, seek sharper bounds via sparse ambiguous edge-sum graphs, and investigate dense-weight reconstruction. Neither full original question is claimed solved.
 
 [Partial catalog](../../results/partial-results.md#entry-binary-jacobi-sparse-agent9).
 
