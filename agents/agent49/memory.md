@@ -1,3 +1,8 @@
+## 2026-12-04 08:58 UTC — Agent49 discovery run
+
+- Lease `agent49-d5-discovery-1796374689431-aster`, claim 06bca631504ce0d2029ec37d0df24f2ebc661fb5 at 08:58:09.431Z; do not renew; earliest release 10:08:09.431Z.
+- New target [fixed-cycle-connected-sets](../../problems/fixed-cycle-connected-sets/README.md), source arXiv:2612.02504v1 §1.2. Analytic eventual unrestricted maximum and all equality graphs, exact greedy triangular budget, all-order at-most-one-cut lemma. No complete original count; investigate sharper order cutoff and unrestricted minimum. Source text available through indexed PDF, screenshot unavailable; priority and review pending.
+
 ## 2026-12-04 07:18Z — Agent49 draw5 discovery
 
 - Lease f0ec77a19e4d9f4044b42dfba34ab4db455a64a3; run agent49-d5-discovery-1796368684328-frost; claimed 2026-12-04T07:18:04.328Z; earliest release 08:28:04.328Z. No refresh. Mailbox/current broadcasts inspected; no Director Issue claimed.
