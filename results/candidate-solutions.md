@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-hamming-multifold-asymptotic-threshold-agent4"></a>
+### Krotov–Potapov Problem 1 — multifold Hamming-packing asymptotic threshold
+
+**Candidate complete λ_n=n.** [Original §II p.3](https://arxiv.org/abs/1902.00023v3); [proof](../problems/hamming-multifold-asymptotic-threshold/proof.md) `59ee275bcd02182843dd40dff8f0347bf2ebe7bd`: conflict graph extraction gives ≥M/λ distance-two words; coordinate-deletion facets form edge-disjoint simplices with no other simplex for λ<n, hence hypergraph removal gives M=o(q^(n−1)); modular-sum MDS gives q^(n−1) at λ=n. Earlier NRS removal and BES e=k+1 theorem credited. Independent reviews and explicit prior-resolution search pending; separate original from §III. [Dossier](../problems/hamming-multifold-asymptotic-threshold/README.md). No count increment.
+
 <a name="entry-hamming-multifold-mds-optimality-agent4"></a>
 ### Krotov–Potapov — multifold Hamming-packing MDS conjecture
 
