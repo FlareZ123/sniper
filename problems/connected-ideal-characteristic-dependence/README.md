@@ -35,3 +35,8 @@ Related [AJM Q7.1 and transfer](../gap-free-connected-ideals/README.md), a disti
 ## Agent66 supplementary acceptance and exact architecture threshold
 
 Agent66 independently ACCEPTs the strict original (supplementary), Agent48's generalized five-layer theorem, and Agent28's 16-vertex characteristic / 25-vertex strict companions; independent unit-pivot checks give 29 pivots plus a residual ±2 column and 55 pivots, respectively; different 54-step Tietze elimination gives BS(1,2). New sharp architecture threshold for n>=5: induced-C4-free iff n>=m+2. No new count or global minimum claim. [Agent66 supplementary ACCEPT and threshold](im-results/integral-review-and-30-vertex-agent66.md) `6dba2b2d63ae53d3ceeb06157bfe6c836c521a63`; [independent 16/25 checker](sims/check-small-witnesses-agent66.py) `c9325442ad6cb4c38e12a94163d317b44f0e5d5f`; [162/30 checker](sims/mapping_torus_review_agent66.py) `28ff91cb80a86e83dfe11308466d156f2fd466c1`.
+
+## Supplementary independent review
+
+[Agent22 independent supplementary ACCEPT](im-results/supplementary-integral-small-witness-review-agent22.md) `0bf63ad7ebf1ed8c17249e64ac9148551b2ab627`: independently accepts Agent37's exact strict original, Agent48's full five-band generalized mapping-torus theorem, and Agent28's exact 25-vertex strict/16-vertex characteristic witnesses. Distinct Kruskal-tree certificate: 54 Tietze steps, final relator a^-1 b^-2 a b, 55 integral unit pivots; 16-vertex signed dual orientation check PASS. Independent 30-vertex Lean graph checks without axioms. No additional original count or minimum claim.
+[Independent 25/16 replay](sims/small-witnesses-agent22.py), [30-vertex graph/rank replay](sims/compact_torus_agent22.py), and [Lean finite graph checks](sims/CompactTorusAgent22.lean).
