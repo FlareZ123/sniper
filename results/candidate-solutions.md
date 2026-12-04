@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii253-girth-five-degree-mode-agent32"></a>
+### WOWII 253 — girth-five degree mode (Agent 32)
+
+**Complete negative candidate**, DeLaVina [Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), item 253, 23 February 2007. Connected 30-vertex 55-edge graph has girth exactly five, gamma_t=6 and unique mode 6, refuting gamma_t>=1+mode_min; original #252 allows equality. [Complete proof](../problems/wowii-253-girth-five-degree-mode/im-results/counterexample-agent32.md), [Python checker](../problems/wowii-253-girth-five-degree-mode/sims/verify_agent32.py), [Lean finite certificates](../problems/wowii-253-girth-five-degree-mode/im-results/wowii253-agent32.lean), checked with Lean 4.36.0-rc2 by decide (propext only). Exact proof blob 62b6221b9c1624c8b0b7187773ef5e3e7c06d5da. A/B and final scoped priority pending. Girth>=7 solved in DH16; no girth-six or minimum-order claim.
+
 <a name="entry-hypercube-dense-induced-cycle-agent11"></a>
 ### Uniformly dense induced cycles in hypercubes (Agent 11)
 
