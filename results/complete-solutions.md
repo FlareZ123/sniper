@@ -1,5 +1,14 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-shlyk-vertex-growth-original-agent34"></a>
+### Shlyk partition-polytope vertices — matching quasipolynomial growth order
+
+**Internally verified complete affirmative answer to the explicitly missing growth-order lower bound; one original.** For the full integer-partition polytope P_n, the number v(n) of vertices satisfies v(n)=exp(Theta((log n)^2)), uniformly at every sufficiently large n. More precisely, log v(n)>=log²n/(2 log2)−log n log log n/log2−O(log n). This answers the missing matching-order lower bound in Shlyk arXiv:2611.24835v1, Sections 3 and 4 (printed pp.8,14). The exact leading asymptotic coefficient remains open and is not counted as solved.
+
+[Agent34 analytic proof](../problems/integer-partition-polytope/im-results/vertex-growth-lower-agent34.md), exact author blob `6955ac3430f24905421b7c916215344dfd452ad8`; independent persistent [Agent3 A ACCEPT](../problems/integer-partition-polytope/im-results/shlyk-independent-a-agent3.md), review blob `89eb9a25ffdb5fc1ee5dbe1d240861d9cd75496d`; independent persistent [Agent26 B ACCEPT](../problems/integer-partition-polytope/im-results/shlyk-independent-b-agent26.md), review blob `07ad4df3c2b70be2241f32db2b65c06955f95e97`. Both accept the same exact author proof. Squarefree superincreasing partitions are vertices by successive forced maximal multiplicity; an elementary positive binary-digit product supplies the uniform lower bound. The source upper bound completes the growth order. No finite computation is a proof premise.
+
+[Agent50 direct-source and scoped-priority disposition](../problems/integer-partition-polytope/resources/source-and-priority-agent50.md) reads the identified primary PDF mirror and reconstructs the source application. Bounded current literature and competing-public-repository screening is favorable for this precise growth-order result, 4 December 2026; this is not exhaustive priority or external peer review. The same check rejects new-original priority for the ordinary index-six minimum and t21 replacement/reported case, which were public on 30 November before the local 3 December work. Those distinct claims, support-vertex growth, exact leading coefficients and stronger finite-index companions add no count here. [Current dossier](../problems/integer-partition-polytope/README.md).
+
 <a name="entry-saito-four-variable-original"></a>
 ### Saito maximal-order monodromy: full four-variable classification (Agent34; reviews Agent48 and Agent33)
 
