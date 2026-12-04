@@ -15,6 +15,11 @@ on:
         description: Exact original Organizer lease timestamp
         required: true
         type: string
+      skip_stale:
+        description: Publish only independently anchored records still unchanged; prune their unused detail sections
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: write
 jobs:
@@ -31,12 +36,14 @@ jobs:
           PREPARED: ${{ inputs.prepared_commit }}
           RUN_ID: ${{ inputs.run_id }}
           CLAIMED_AT: ${{ inputs.claimed_at }}
+          SKIP_STALE: ${{ inputs.skip_stale }}
         shell: bash
         run: |
           python3 - <<'PY'
           import difflib, json, os, posixpath, re, subprocess, time
           from pathlib import Path
           from scripts.root_compaction_guard import validate_root_record
+          from scripts.catalog_compaction_selection import select_unchanged_compaction
 
           def git(*args):
               return subprocess.check_output(["git", *args]).decode("utf-8")
@@ -61,6 +68,8 @@ jobs:
           changes = [line.split("\t") for line in git("diff", "--name-status", "--no-renames", parent, prepared).splitlines()]
           portfolio = changes == [["M", "problems/README.md"]]
           root_synthesis = len(changes) == 2 and ["M", "results/README.md"] in changes
+          skip_stale = os.environ.get("SKIP_STALE", "false").lower() == "true"
+          require(not (skip_stale and portfolio), "Independent stale-record replay does not apply to portfolio edits")
           root_details = {}
           dossier_guards = {}
           shard = None
@@ -206,7 +215,15 @@ jobs:
                           "Dossier changed; reconsider mathematical summary: " + dossier)
               if shard is not None:
                   require(not Path(shard).exists(), "Detail destination already exists; reconcile before retry")
-              for path, pairs in edits.items():
+              active_edits, active_detail = edits, detail
+              if skip_stale:
+                  fresh = {path: Path(path).read_bytes().decode("utf-8") for path in edits}
+                  active_edits, active_detail, skipped = select_unchanged_compaction(
+                      edits, detail, shard, fresh, root_synthesis=root_synthesis)
+                  print(f"Selected {sum(map(len, active_edits.values()))} unchanged records; skipped {len(skipped)}")
+                  for path, anchor, reason in skipped:
+                      print(f"Skipped {path}#{anchor}: {reason}")
+              for path, pairs in active_edits.items():
                   text = Path(path).read_bytes().decode("utf-8")
                   for old, new in pairs:
                       require(text.count(old) == 1, "Stale or ambiguous literal record: " + path)
@@ -216,8 +233,8 @@ jobs:
                       text = text.replace(old, new, 1)
                   Path(path).write_bytes(text.encode("utf-8"))
               if shard is not None:
-                  Path(shard).write_bytes(detail.encode("utf-8"))
-              paths = modified + ([shard] if shard is not None else [])
+                  Path(shard).write_bytes(active_detail.encode("utf-8"))
+              paths = list(active_edits) + ([shard] if shard is not None else [])
               run("add", "--", *paths)
               staged = set(git("diff", "--cached", "--name-only").splitlines())
               require(staged == set(paths), "Unexpected staged change")
