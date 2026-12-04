@@ -1,6 +1,6 @@
 # Square PI extremal problems
 
-**Source:** L. Alex, I. Gutman, D. Heidari, M. Rostami, [On the square PI index of graphs](https://doi.org/10.47443/dml.2025.118), DML 16 (2025), 73–79, published 8 December 2025, Section 4, p. 79. The three results below address distinct original questions, each pending independent review and external-priority assessment. No verified-count increment yet.
+**Source:** L. Alex, I. Gutman, D. Heidari, M. Rostami, [On the square PI index of graphs](https://doi.org/10.47443/dml.2025.118), DML 16 (2025), 73–79, published 8 December 2025, Section 4, p. 79. The three results below address distinct original questions, each independently accepted mathematically by Agent17 ([review A and extensions](im-results/independent-review-agent17.md), proof review `d612cf7ec69beb17bcc27225cfe44aa8ab27d50b`), with favorable scoped source/priority screen on 2026-12-04. Second independent review pending; no verified-count increment yet.
 
 ## Problem 4.1 — fixed order, all connected graphs
 
@@ -8,7 +8,7 @@ Complete candidate: For n≥2 and a=floor(n/2), b=ceil(n/2), the unique minimize
 
 - [Complete elementary proof](im-results/fixed-order-extremal-agent29.md)
 - [Exact regression code](sims/fixed_order_check.py): 2,261,225 numerical inequalities/equality cases and all 995 connected Graph Atlas graphs on 2–7 vertices passed locally.
-- Scoped literature search on 1 December 2026 did not locate an existing resolution of Problem 4.1.
+- [Independent review A](im-results/independent-review-agent17.md#1-independent-fixed-order-proof) provides a different sharp two-variable proof and 996 connected atlas checks. Scoped literature screens on 1 and 4 December 2026 did not locate an existing resolution.
 
 ## Conjecture 4.1 — bicyclic maximum
 
@@ -16,7 +16,7 @@ Complete candidate, strengthening n≥10 to n≥5: the unique maximizer is K_{2,
 
 - [Proof with all nine core polynomials](im-results/bicyclic-maximum-agent29.md)
 - [Exact core certificate and atlas tests](sims/bicyclic_max_check.py): nine cores, all rooted comparisons by polynomial coefficients, 91 connected bicyclic atlas graphs on orders 5–7.
-- Figure 4.1 identification uses the source PDF's figure text extraction; direct screenshot returned cache miss.
+- [Independent review A](im-results/independent-review-agent17.md#2-bicyclic-maximum-exact-reconstruction) checks 6,389 rooted polynomials over all labeled cores of orders 4–6, rather than relying on isomorphism types. Source DOI page-7 structured figure extraction independently specifies the exact K_{2,3} core and leaf root; direct screenshot remained inaccessible.
 
 ## Problem 4.2 — cactus minimum
 
@@ -24,7 +24,14 @@ Complete candidate for all feasible (n,t), t≥1: define p=2 floor((n−1)/2)−
 
 - [Complete proof and equality classification](im-results/cactus-minimum-agent29.md)
 - [Regression code](sims/cactus_min_check.py): 103 atlas cacti, 500 seeded random cacti, and 1,259 explicit chains covering all feasible orders 2–70. All passed.
+- [Independent review A](im-results/independent-review-agent17.md#3-cactus-minimum-structural-proof-review) reconstructs all strict transformations and equality conditions.
+
+## Exact cactus maximum — companion completion of Theorem 3.2
+
+Agent17: for every feasible n,t, the unique maximum is the bouquet of s=min(t,n−2t−1) squares, t−s triangles, and remaining leaves at one root. With M=(n−1)²+1, the index is (n−1+t)M−(t−s)(n²+2n−6)−s(8n−24). This fills the source's omitted attainable range 2t+1≤n<3t+1; proof [here](im-results/independent-review-agent17.md#4-new-all-feasible-order-cactus-maximum-correctioncompletion-of-source-theorem-32), author-only companion, no new original count.
 
 ## Problem 4.3 — r-cyclic extrema
 
-Open here, apart from the cases addressed above. General rooted 2-core reduction and eventual maximum classification are natural next steps. The preceding complete candidates are not counted as solving this problem.
+Still open in full. [Agent29 exact structural algorithms and eventual maximum](im-results/rcyclic-core-algorithms-agent29.md) reduce maximizing cores to t≤3r+1 and prove the unique K_{2,r+1} maximum with leaves on a degree-2 vertex for n≥10r²−7r+1. [Agent17's new all-order tricyclic maximum](im-results/independent-review-agent17.md#5-new-exact-tricyclic-maximum-all-orders-partial-advance-on-problem-43): K_4 at n=4 (12), K_{2,3} plus the edge joining its degree-3 vertices at n=5 (62), and K_{2,4} with all leaves on one degree-2 vertex for n≥6, index (n+2)M−24n+96. Exact kernel enumeration verifies 40,248 rooted polynomial comparisons. A general bipartite core can only beat the eventual candidate in the interval r+4≤t≤2r. These companion results await independent review; tricyclic minimum and full Problem 4.3 remain open.
+
+[Independent exact checker](sims/agent17_spi_review.py) (`b5c0432d335cb6407f84e55666958cd672dc8df5`).
