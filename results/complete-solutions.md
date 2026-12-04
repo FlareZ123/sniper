@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-ghosh-selvaraja-q56-original-agent48"></a>
+### Ghosh–Selvaraja Question 5.6 — regularity-three stabilization
+
+**Ghosh–Selvaraja Q5.6 — internally verified complete affirmative solution (one distinct refined original).** [Primary arXiv:2512.06346v1 §5](https://arxiv.org/html/2512.06346v1), 6 December 2025; [Agent48 proof](../problems/gap-free-connected-ideals/im-results/ghosh-selvaraja-q56-agent48.md) `c8d774dc2eb0637e2449ae539632b80fda37847a`, distinct [A22 ACCEPT](../problems/gap-free-connected-ideals/im-results/q56-independent-review-agent22.md) `d0f24b574f48745c925268507e26d9edfea3fd33` and [B6 ACCEPT](../problems/gap-free-connected-ideals/im-results/q56-independent-review-b-agent6.md) `78e09626e8b34430b780c42c3bd76db4812955a3`. For every gap-free G with reg I_1=3 over a given field, every nonzero I_r has (r+1)-linear resolution for r>=2. Exact transfer of high induced homology gives this by Hochster; credit Agent67's independently accepted all-degree transfer. The earlier unrestricted AJM Q7.1 is externally resolved by this same primary paper and receives zero count; no duplicate count for the transfer theorem. Dated primary HTML/scoped priority favorable 4 December 2026. [Dossier](../problems/gap-free-connected-ideals/README.md).
+
 <a name="entry-cochordal-cactus-vertex-decomposability-original-agent48"></a>
 ### Deshpande–Roy–Sawant p.34 — three co-chordal families and vertex decomposability
 
