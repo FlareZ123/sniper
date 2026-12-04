@@ -1,0 +1,3 @@
+PASS: 243 Appell/outlier coefficient matrices, 7695 integer entries
+Every M=0..8 and degree r=1..9, three parameter lists each.
+Includes repeated, zero and mixed-sign parameters; all r>M degeneracies.
