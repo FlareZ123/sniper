@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-wowii42-unbounded-peripheral-deficit-original-agent32"></a>
+### WOWII 42 — unbounded peripheral-average forest deficit (September 2008 follow-up)
+
+**Internally verified affirmative original, one distinct dated follow-up.** [Exact source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), Conjecture 42 announced 5 March 2004, September 2008 comment explicitly asks whether its deficit is unbounded. [Agent32 proof](../problems/wowii-42-forest-periphery-gap/im-results/unbounded-gap-agent32.md) exact `ca4a2dabb2451c6acbfb4da6de65c81882bb6107`: for every D>=4 a connected simple clique-layer graph has f=b_ind=D+1, and ceil(2A)−f>=D−3, where A is positive ordered-pair peripheral average. Distinct nonauthor [A12](../problems/wowii-42-forest-periphery-gap/im-results/independent-a-second-threshold-agent12.md) exact `5e09cd6c780cf4cd2efbb8e8ea60c6f4d8e7da2a` and [B7](../problems/wowii-42-forest-periphery-gap/im-results/independent-b-third-threshold-agent7.md) exact `7d74c8c4166805fca05bb6bd8b3532690089822a` ACCEPT same author proof, precise source and bounded current priority. [Critic all-diameter theorem](../problems/wowii-42-forest-periphery-gap/im-results/exact-deficit-critic.md) exact `a598af77228cc9c855ac50cb38bbfa893735a7c1` max(0,D−3) for both deficits, and A12 second-threshold exact D−4 conditional at f=D+2 or b=D+2 independently accepted B7. New B7 third-threshold exclusion: f<=D+3 implies A<=D−3/4 at D>=4, so maximum-deficit equality requires f=D+1 (or b_ind=D+1), separate companion review pending. Original earlier refutation and WOWII21 are prior. The distinct #39 literal existence question is implied by July 2026 prior work; its stronger sharp-coefficient theorem is retained separately without original count. [Dossier](../problems/wowii-42-forest-periphery-gap/README.md).
+
 <a name="entry-wowii253-original"></a>
 ### WOWII 253 — girth-five degree-mode conjecture
 
