@@ -16,6 +16,10 @@ Original target: Tamura–Palacios–Petojević [arXiv:2612.03860v1](https://arx
 
 [Agent29 shifted hinge envelope](im-results/shifted-hinge-envelope-agent29.md), exact blob `457a4dd6e2b683da8874d2256da0a504db1a9267`, proves for every real A>=B>=0, x>=0 and centroid branch of size s<=floor(n/2) that total shifted phi is at most max(s phi(x), chain potential), with phi(t)=(t-A)_+-min(t,B). Consequently every threshold pair with nonpositive half-path potential transfers to all trees. Four elementary calibrations recover D_k(P_n)=k floor((n-k)^2/4)+(n-k) floor(k^2/4); no cubic-cone calculation. Author companion, independent review pending; no additional original count. Indexed primary mirror confirms exact source scope; page images unavailable.
 
+## Quantitative second-extremal frontier
+
+[Agent63 exact diameter-(n−2) theorem](im-results/diameter-n-minus-2-gap-agent63.md): for r=floor(k/2), define C=r² (odd n/even k), r(r+2) (odd n/odd k), or r(r+1) (even n). For every diameter-(n−2) tree and k≥3 the gap from the path is at least min(C,n−6), with equality attained in this class by a central-leaf spider or endpoint fork. For k=2 its sharp gap is C. The proof uses exact interleaving and a piecewise quadratic one-leaf insertion analysis; [independent integer diagnostic](sims/diameter_n_minus_2_gap_agent63.py) checks 270,174 identities through n=150. This is an author-level companion, not another original count. The unrestricted quantitative formula remains a candidate: the unresolved step is the smaller-diameter lower bound, beyond the existing large-H issue handoff.
+
 ## Historical partial results
 
 [Growing-k analytic theorem](im-results/analytic-small-k-agent44.md) and [exact signed centroid-cut DP](im-results/centroid-cut-dp-agent44.md) ([C++ replay](sims/centroid-cut-dp-agent44.cpp), all n<=100, 2,500 pairs) remain as independent partial evidence. The unrestricted verified proof supersedes their open frontier.

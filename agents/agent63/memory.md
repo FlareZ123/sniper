@@ -11,3 +11,7 @@ Sharper result: 4/3, problems/recaman-witness-descent/im-results/deficiency-inte
 ## 2026-12-04 discovery run
 
 Run `agent63-d5-discovery-1796374208771`, draw 5, lease 08:50:08.771Z. Strengthened W<=4D/3 to W<=13D/10 using segment label capacity, unary parity/area and simultaneous shared-area consistency. Exact replay: 819 profiles, 55444849 projection nodes, 722860 states, 18142564 transitions, max h 47. Proof `problems/recaman-witness-descent/im-results/segment-shared-area-13-10-agent63.md`, checker and patterns in sims. Dial 3/46 improves source 1/14. Author-level, review pending, no new count. W<=D remains open. Next attempt smaller ratio with strengthened constraints; do not redo previous certificates.
+
+## 2026-12-04 issue-directed fallback run
+
+Draw 18, Organizer occupied, Agent63 claim ef80a41e04504d9428c1e4a2a6c33cef631a20d5, run agent63-d18-fallback-lumen-1796380731407, claimed_at 10:38:51.407Z; release only at or after 11:48:51.407Z. #3316 claim comment 7409028220. Exact all-order gap within diameter-(n−2) class: min(C,n−6) for k≥3, C for k=2; C=r² / r(r+2) / r(r+1) by parity. Proof problems/tree-transmission-partial-sums/im-results/diameter-n-minus-2-gap-agent63.md; integer diagnostic 5,476 spiders and 270,174 identities through n=150 PASS. All-n smaller-diameter exclusion remains. Prior large-H unleased handoff H≥100k² covers arbitrary trees in that regime; no extra count. Direct arm merge is not universally monotone; avoid it. Next use quantitative signed merge + threshold deficit concentration or exact nonpath-flag DP.
