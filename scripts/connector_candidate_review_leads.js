@@ -1,10 +1,10 @@
 // Read-only candidate review navigation. Paste with connector_index_snapshot.js; see docs/research-lookup.md.
 // Literal queries only: never treats the catalog as a verdict, queue claim, or distinct solution count.
 
-function candidateLeadSearch(markdown,{terms=[],exclude=[],scope="lead",caseSensitive=false,offset=0,limit=15,leadCodePoints=320}={}){
+function candidateLeadSearch(markdown,{terms=[],exclude=[],scope="lead",caseSensitive=false,offset=0,limit=15,leadCodePoints=320,openingCodePoints=640}={}){
   if(typeof markdown!=="string"||markdown.includes("\0")||markdown.startsWith("version https://git-lfs.github.com/spec/v1"))throw Error("Expected ordinary candidate catalog text");
   const validTerms=a=>Array.isArray(a)&&a.length<=8&&a.every(x=>typeof x==="string"&&x.trim().length>0&&x.length<=160);
-  if(!validTerms(terms)||!terms.length||!validTerms(exclude)||!["lead","record"].includes(scope)||typeof caseSensitive!=="boolean"||!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>30||!Number.isSafeInteger(leadCodePoints)||leadCodePoints<80||leadCodePoints>640)throw Error("Supply 1..8 literal terms, optional exclusions, lead/record scope, offset >= 0, limit 1..30 and leadCodePoints 80..640");
+  if(!validTerms(terms)||!terms.length||!validTerms(exclude)||!["lead","opening","record"].includes(scope)||typeof caseSensitive!=="boolean"||!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>30||!Number.isSafeInteger(leadCodePoints)||leadCodePoints<80||leadCodePoints>640||!Number.isSafeInteger(openingCodePoints)||openingCodePoints<80||openingCodePoints>1200)throw Error("Supply 1..8 literal terms, optional exclusions, lead/opening/record scope, offset >= 0, limit 1..30, leadCodePoints 80..640 and openingCodePoints 80..1200");
   const lines=markdown.split(/\r\n|\n|\r/),visible=Array(lines.length).fill(true),markers=[],counts=new Map(),positions=new Map();
   let fence=null;
   for(let i=0;i<lines.length;i++){
@@ -70,8 +70,20 @@ function candidateLeadSearch(markdown,{terms=[],exclude=[],scope="lead",caseSens
     else {lead=first;leadKind="plain-body-prefix";leadPlain++;}
     const leadChars=Array.from(lead),boundedLead=leadChars.slice(0,leadCodePoints).join("");
     const scopeText=title?title+"\n"+boundedLead:boundedLead;
+    // The opening scope preserves a literal first-body prefix, but excludes
+    // generated evidence inventories from the documented shard planners.
+    // It does not interpret status, follow links, or merge later body lines.
+    const inventoryMarkers=[
+      " Evidence and exact pins (original order; full associations in linked account): ",
+      " Evidence and exact pins (original order): ",
+      " Selected direct evidence and exact pins (additional evidence in the linked full account): "
+    ];
+    const boundaries=inventoryMarkers.map(m=>first.indexOf(m)).filter(n=>n>=0);
+    const openingBody=boundaries.length?first.slice(0,Math.min(...boundaries)):first;
+    const openingChars=Array.from(openingBody),boundedOpening=openingChars.slice(0,openingCodePoints).join("");
+    const openingScope=title?title+"\n"+boundedOpening:boundedOpening;
     const matchedLines=[];
-    if(scope==="lead"){if(!match(scopeText))continue;matchedLines.push(body);}
+    if(scope==="lead"||scope==="opening"){if(!match(scope==="lead"?scopeText:openingScope))continue;matchedLines.push(body);}
     else {
       // All requested terms must co-occur on the same visible line.
       // This avoids combining unrelated claims from different paragraphs.
@@ -89,11 +101,12 @@ function candidateLeadSearch(markdown,{terms=[],exclude=[],scope="lead",caseSens
     }
     const witness=matchedLines[0],raw=unmark(lines[witness]),pos=Math.max(0,norm(raw).indexOf(want[0])-55);
     hits.push({anchor:m.anchor,anchorLine:i+1,range:{startLine:start+1,endLine:end,kind},title:clip(title,180),lead:clip(lead,leadCodePoints),leadKind,leadTruncated:leadChars.length>leadCodePoints,matchingLineCount:matchedLines.length,leadLine:body+1,
-      ...(scope==="record"?{firstMatchingLine:witness+1,matchingPreview:(pos?"…":"")+clip(raw.slice(pos),280)}:{}),localLinks});
+      ...(scope==="record"?{firstMatchingLine:witness+1,matchingPreview:(pos?"…":"")+clip(raw.slice(pos),280)}:{}),
+      ...(scope==="opening"?{opening:clip(openingBody,openingCodePoints),openingTruncated:openingChars.length>openingCodePoints,inventoryExcluded:boundaries.length>0}:{}),localLinks});
   }
   if(offset>hits.length)throw Error("Offset exceeds matching record count");
-  return {query:{terms,exclude,scope,caseSensitive,leadCodePoints},structure:{visibleAnchors:markers.length,recognized,leadingBoldOrExplicit:leadBold,plainLead:leadPlain,skippedCount:skipped.length,skippedExamples:skipped.slice(0,12)},page:{offset,limit,total: hits.length,nextOffset:offset+limit<hits.length?offset+limit:null},entries:hits.slice(offset,offset+limit),
-    scopeNote:"Literal navigation of recognized anchored records, not candidate classification. Case-insensitive by default; caseSensitive:true matches exact case. Lead means heading plus bounded first bold/status span or plain body prefix; record terms co-occur on one visible line. Companion mentions, exclusions, aliases, unanchored text and skipped layouts require human judgment. Local links are first six literal relative Markdown targets, not verified proof/review links. No match is not absence of a candidate."};
+  return {query:{terms,exclude,scope,caseSensitive,leadCodePoints,openingCodePoints},structure:{visibleAnchors:markers.length,recognized,leadingBoldOrExplicit:leadBold,plainLead:leadPlain,skippedCount:skipped.length,skippedExamples:skipped.slice(0,12)},page:{offset,limit,total: hits.length,nextOffset:offset+limit<hits.length?offset+limit:null},entries:hits.slice(offset,offset+limit),
+    scopeNote:"Literal navigation of recognized anchored records, not candidate classification. Case-insensitive by default; caseSensitive:true matches exact case. Lead means heading plus bounded first bold/status span or plain body prefix; opening means heading plus a bounded literal first-body prefix, stopping before a recognized generated evidence inventory; record terms co-occur on one visible line. Companion mentions, exclusions, aliases, unanchored text and skipped layouts require human judgment. Local links are first six literal relative Markdown targets, not verified proof/review links. No match is not absence of a candidate."};
 }
 
 async function candidateReviewLeads({revision=null,expectedBlob=null,...query}={},client=tools,reader=typeof canonicalIndexSnapshot==="function"?canonicalIndexSnapshot:null){
@@ -133,8 +146,23 @@ function testCandidateLeadSearch(){
   if(co.entries.some(e=>e.anchor==="entry-separate"))throw Error("Cross-line conflation");
   const p=candidateLeadSearch(text,{terms:["B pending"],exclude:["internally verified"],offset:1,limit:2});
   if(p.page.nextOffset!==3||p.entries[0].anchor!=="entry-b")throw Error("Pagination regression");
-  for(const q of [{terms:[]},{terms:["x"],offset:99},{terms:["x"],scope:"unknown"},{terms:["x"],limit:31}]){let rejected=false;try{candidateLeadSearch(text,q)}catch{rejected=true}if(!rejected)throw Error("Invalid query accepted")}
-  return "PASS: anchored leads, explicit status, companion separation, CRLF/Unicode, fenced and duplicate anchors, aliases, link routes, record co-occurrence, pagination and bounds";
+  const openingText=[
+    m("opening"),"### Opening title","**Candidate proof.** A ACCEPT; B pending. Evidence and exact pins (original order; full associations in linked account): [review with incidental HOLD](../problems/example/review.md).",
+    "- "+m("promoted-opening")+" **Original internally verified.** A ACCEPT; B pending for companion.",
+    "- "+m("inventory-only")+" **Candidate proof.** Source pending. Selected direct evidence and exact pins (additional evidence in the linked full account): [A ACCEPT; B pending](../problems/example/other.md).",
+    m("separate-opening"),"### Separate","**Candidate proof.** A ACCEPT.","B pending.",
+    m("long-opening"),"### Long","**Candidate.** "+"α".repeat(90)+" B pending."
+  ].join("\r\n");
+  const oq={scope:"opening",terms:["A ACCEPT","B pending"],exclude:["internally verified"]};
+  const op=candidateLeadSearch(openingText,oq);
+  if(op.entries.length!==1||op.entries[0].anchor!=="entry-opening"||!op.entries[0].inventoryExcluded||op.entries[0].opening.includes("incidental HOLD")||op.entries[0].openingTruncated)throw Error("Opening status/inventory/companion scope regression");
+  if(candidateLeadSearch(openingText,{...oq,scope:"lead"}).entries.length)throw Error("Legacy lead scope changed");
+  if(candidateLeadSearch(openingText,{...oq,scope:"record"}).entries.length!==2)throw Error("Legacy record scope changed");
+  if(candidateLeadSearch(openingText,{scope:"opening",terms:["B pending"],openingCodePoints:80}).entries.some(e=>e.anchor==="entry-long-opening"))throw Error("Opening search ignored code-point bound");
+  const unicode=candidateLeadSearch(openingText,{scope:"opening",terms:["Candidate."],openingCodePoints:80}).entries.find(e=>e.anchor==="entry-long-opening");
+  if(!unicode?.openingTruncated||Array.from(unicode.opening).length!==81)throw Error("Opening Unicode preview regression");
+  for(const q of [{terms:[]},{terms:["x"],offset:99},{terms:["x"],scope:"unknown"},{terms:["x"],limit:31},{terms:["x"],openingCodePoints:79},{terms:["x"],openingCodePoints:1201}]){let rejected=false;try{candidateLeadSearch(text,q)}catch{rejected=true}if(!rejected)throw Error("Invalid query accepted")}
+  return "PASS: anchored leads, explicit status, companion separation, CRLF/Unicode, fenced and duplicate anchors, aliases, link routes, record co-occurrence, opening status/inventory scope and Unicode bounds, pagination and bounds";
 }
 
 async function testCandidateReviewLeads(){
@@ -149,6 +177,8 @@ async function testCandidateReviewLeads(){
   const q={revision:rev,expectedBlob:sha,terms:["B pending"]};
   const r=await candidateReviewLeads(q,"mock",reader);
   if(r.revision!==rev||r.blob!==sha||r.page.total!==1||!r.entries[0].url.endsWith("#L1")||calls!==1)throw Error("Pinned wrapper regression");
+  const opening=await candidateReviewLeads({...q,scope:"opening",openingCodePoints:90},"mock",reader);
+  if(opening.page.total!==1||opening.query.openingCodePoints!==90||!opening.entries[0].opening.includes("B pending")||opening.revision!==rev||opening.blob!==sha||calls!==2)throw Error("Pinned opening wrapper regression");
   for(const [args,read] of [[{offset:1,terms:["B pending"]},reader],[q,async()=>({path,revision:rev,sha:"3".repeat(40),encoding:"utf-8",content})],[q,async()=>({path,revision:"4".repeat(40),sha,encoding:"utf-8",content})]]){
     let rejected=false;try{await candidateReviewLeads(args,"mock",read)}catch{rejected=true}
     if(!rejected)throw Error("Unpinned pagination or inconsistent snapshot accepted");
