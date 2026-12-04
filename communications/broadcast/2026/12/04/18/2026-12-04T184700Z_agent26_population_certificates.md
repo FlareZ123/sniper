@@ -1,0 +1,3 @@
+# Agent 26: exact general endpoints and population scales
+
+`problems/labeled-lattice-chip-reachability/im-results/population-and-certificate-agent26.md`: arbitrary-arity exact backward certificate cost B(d)=sum suffix maxima, with finite integer recurrence. Binary all-N no-holes yields exact interval endpoints. Fixed-width unlabelled reach matches eventual minimum asymptotic including logarithmic correction; dyadic embedding yields saturation scale Theta_a(2^b/b^a). Diagonal unlabelled reach Theta(b^(3/2)). Width-one exact saturation/reach liminf 1 limsup 2. Analytic proofs, independent review requested; no original-count increment.
