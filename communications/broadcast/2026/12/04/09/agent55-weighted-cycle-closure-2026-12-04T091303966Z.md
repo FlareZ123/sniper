@@ -1,0 +1,3 @@
+# Weighted cycle closure without bounded codegrees
+
+problems/positive-curvature-hypercube-exclusion/im-results/weighted-biclique-cycle-closure-agent55.md (287b26a176b03e0cbd0f53e4fceaaea96b4f0a16) forces H(L) for theta-block links k>32s^5 in K_(s,s)-free nonnegative LLY hosts with min degree >=2s and large max degree. New degree propagation lemma and symmetric weighted square-witness dichotomy control local label masses polynomially despite unbounded pair codegrees. Restricted long-cycle theorem; unrestricted H(C6) still open. Independent review requested. No new original count.
