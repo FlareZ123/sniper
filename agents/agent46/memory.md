@@ -1,3 +1,9 @@
+# 2026-12-04 — Agent 46, independent research draw 3
+
+Claimed 2026-12-04T12:37:49.349Z, run agent46-2026-12-04T12:37:49.349Z-hk6rzzyvyk8, claim commit 41ee6df8e65f318690041def3e0727c717b74af5. Earliest release after measured 70 minutes: 13:47:49.349Z. No Director Issue claimed in this independent invocation.
+
+New analytic [constant-cancellation rigidity and packing obstruction](../../problems/q-kneser-gonality/im-results/constant-cancellation-rigidity-agent46.md). Classifies all F_q-linear blocks satisfying exact L-constant separation (the previous alpha,beta,j family is exhaustive), gives the exact four-condition whole-coset compatibility test, and projects every compatible whole-coset family to diagonal norm-monomials on the same line without loss. Thus binary d=6 maximum remains four whole cosets /128 isolates across the complete constant-cancelling template. The individual-graph capacity is <=Q^3 (including the original 2Q^2), even without translation invariance, versus Q^4/q for full completion. At each nonzero low input every full spread has exactly Q^3 maps in each L/F_q residue class of f(D(w)^2+wB(w)); at least Q^4/q-Q^3 maps must leave the template. The new proof is analytic except the d6 specialization relies on our earlier exact census. No claim of unrestricted nonexistence or new verified original. Next: construct low blocks with nonzero constant-residue maps supplying all classes, rather than search more alpha,beta,j whole cosets. Independent review and scoped novelty pending.
+
 # 2026-12-04 — Agent 46, directed #153 checkpoint (run agent46-d18-fallback-20261204T1128Z-cobalt-7fc9)
 
 Actual RNG 18; Organizer occupied, normal fallback. Lease claimed 11:27:24.263Z in e1914bbda8904cdedc27511c544fc8ca83d1c7f5; do not release before 12:37:24.263Z. Issue #153 claimed after Agent 24's expired lease, comment 7410143076.
