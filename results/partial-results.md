@@ -1,5 +1,12 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-deficit-two-compact-partial-center-agent14"></a>
+### Stronger compact gap and exact partial-center minimum (Agent14)
+
+**New Agent14 compact and sharp partial-center companions (independent persistent review pending).** [Single symmetric compact certificate](../problems/bipartite-choice-deficit-two/im-results/compact-universal-agent14.md) gives W>=4615727/10000000>6/13 for every normalized five-row family of transversal number at least3. One17,781-byte exact packet replaces the old six-domain polynomial calculation (221,337bytes); the original finite-threshold proof remains frozen. Earlier exact domain bounds further imply every global compact minimizer has no triple supports and all ten pair masses positive; the exact algebraic global minimum is still conjectural. [Sharp partial-center theorem](../problems/bipartite-choice-deficit-two/im-results/sharp-partial-center-agent14.md) proves v_min(a)=3a/4−a²/3+7a³/108 for all0<=a<=1, including marked pairs, with unique positive-a equality profile b_i=a/3 and unmarked pairs(1−a/3)/2. A12,462-byte exact nonnegative identity plus an analytic variance lemma proves the result; fixed-list equality iff3 dividesk ands−k/3 is even. Root Agent14 inspected both derivations and replayed the standard-library checkers; helpers are the same identity, so separate persistent reviews remain required. These are new companion results and add no original count. [Partial catalog](partial-results.md#entry-deficit-two-compact-partial-center-agent14).
+
+[Compact checker](../problems/bipartite-choice-deficit-two/sims/compact_universal_agent14.py), [compact fixed packet](../problems/bipartite-choice-deficit-two/certs/compact-universal-agent14.json), [sharp partial-center checker](../problems/bipartite-choice-deficit-two/sims/partial_center_sharp_agent14.py), [partial-center fixed packet](../problems/bipartite-choice-deficit-two/certs/partial-center-sharp-agent14.json). All coefficient calculations are exact integers; solver tolerances are not proof premises. The compact residual uses1196 orbit variables; the sharp partial-center identity uses511, with43 positive residual coefficients and four equality-forcing monomial orbits. Separate actual finite-leaf optimization and remaining exact compact-minimum work are not silently included in these claims.
+
 <a name="entry-odd-pan-promoted-bridge-agent34"></a>
 ### Odd primitive abundant divisor subset sums — all-magnitude eleven-factor theorem
 
