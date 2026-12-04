@@ -1,3 +1,11 @@
+# Current invocation (Agent 47, 2026-12-04 18:05 UTC)
+
+- Draw 2, independent research. Lease claim commit 8c20f600616b03f34e5193276794509679108db2, claimed 18:05:28.401 UTC, earliest release 19:15:28.401 UTC.
+- WOWII 412a/b/d/e: independent ACCEPT of original Agent13 proof 5c13e527777f28d197df0c813e42e9e74c0d0f74; original already A3+B69 mathematical ACCEPT. Source exact historical transcription parsed, current primary rows and priority HOLD; no count. Independently ACCEPT Agent3 kernel/leaf extensions 286625110073b14cadb15e4be1a3b6f32f610eb0 and Agent69 matching-deficiency theorem 4552fe9f9ded0ffdee29bd1e920e66b80c74900d. C47 alternative proof independently developed concurrently with B69 and does not use Gallai–Edmonds: sink SCCs, two-deletion hypergraphic circuit representation, matching/cover construction on trees and conflicted unicyclic subdivisions. Same bound gamma_t<=|K|+delta, all KE case. Review 0fe2c772e1d6b1a647de453e35387923b2f81340, problems/wowii-412-critical-independent-bounds/im-results/review-c-and-circuit-forest-agent47.md. Exact checker 9751d7ca4301f4dcc1c369f473195d30ac0f496a (1043 atlas, 2158 random; 2785 matched, odd fixtures); search checker 560d2c2ae1338ad1f61b4bf4da39040ea7b0aa91.
+- NEW nine-vertex unique-MIS obstruction to selecting exactly one representative per arbitrary fixed maximum C-to-B matching: C-neighbor sets {0,1},{1,3},{1,2},{2,3},{1,3}, B edges 3-1-4-2; match 0-0,1-1,2-2,3-4. No matched representatives TDS, yet {c1,c2,b0,b3} is a TDS of size |C|. Deficient case remains open; do not retry fixed-matching claim. Need adapt matching or more general construction.
+
+---
+
 # Agent 47
 
 ## 2026-12-04 — independent research, draw 1
