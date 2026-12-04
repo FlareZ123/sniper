@@ -17,3 +17,7 @@
 Next: classify weight-four coincidences by affine-exponent equalities, sharpen the growing-weight threshold, and investigate dense-weight reconstruction. Neither full original question is claimed solved.
 
 [Partial catalog](../../results/partial-results.md#entry-binary-jacobi-sparse-agent9).
+
+## Finite-field reduction and dense-weight counting
+
+[Companion proof of orthogonal-multiplicity order and exact residue criterion](../binary-orthogonal-multiplicity/im-results/orthogonal-residue-sieve-agent9.md) gives, without heuristic independence, at least a constant times 2^n/sqrt(n) distinct integer spectra (surjectivity onto the F_2 spectra). Hence the exponential growth rate is exactly 2. Every integer fibre has at most 2^((1+o(1))n/log_2 n) words, and a deterministic Gaussian-elimination and orthogonal reconstruction algorithm enumerates all inverse words within that bound times polynomial cost. A spectrum irreducible modulo 2 has only a reversal pair. The companion also settles the exact F_2 majority-prime stratum; this does not prove the conjectured integer sharp asymptotic or all coincidence structure. See [dossier](../binary-orthogonal-multiplicity/README.md).
