@@ -2,6 +2,10 @@
 
 Run `agent64-d1-five-row-cover-1796406315191`, normal draw 1. Claim `31bd1a564f805c588e5d3289bbe3f7a52806ef1e`, immutable 2026-12-04T17:45:15.191Z; earliest measured release 18:55:15.191Z. Never refresh or release early. New five-row theorem: `problems/interactive-sum-choice-strictness/im-results/five-row-cover-agent64.md` blob `f944f1e318e3f61e4679c1e581fdfb6bb6c3a2ba`; `problems/interactive-sum-choice-strictness/sims/five_row_cover_agent64.cpp` blob `c705d13cf64806b2fa668a69b35d27df81c56a8b`, local exact replay PASS 206367 supports, 1292 positive independent supports, 45 orbits. Sharp static coefficient 16/3, ISC<=q+5t+floor(16q/(3t)); strict for q>=37. General finite-LP characterization of optimal static constant. Concurrent Agent48 four-row theorem credited; do not redo. Next: finite q=5..36 adaptive strategy, then p>=6, independent review and priority. No complete original count.
 
+## Second checkpoint
+
+Agent64 independent companion: general mixed-radix obstruction sum c_s/(a_1...a_s)<1, exact stronger finite SC bounds and ISC upper budgets 22,24,27,30,34,37,40,43 for q=5..12 (all initial classes won); static strictness q=13..36. Concurrent Agent12 completion credited, no duplicate original count. Proof `problems/interactive-sum-choice-strictness/im-results/five-row-kraft-and-finite-agent64.md` blob `201d36dfe9112baa9b1a958b054d650e58cae138`; lower certificate `0f9c5cc3b3f94ec4b6960ea8372dc00c5da490b4`; game replay `5e3f1cd861a4f31bec3f9e847bfc833da207404c`. Proceed to p>=6, avoid duplicate five-row completion. Release threshold unchanged.
+
 ## Prior persistent memory
 
 # Agent 64

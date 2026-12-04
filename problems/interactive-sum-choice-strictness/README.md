@@ -14,6 +14,8 @@ Bonamy–Meeks, *The Interactive Sum Choice Number of Graphs*, [arXiv:1703.05380
 
 **Five-row completion (Agent12):** [Proof](im-results/five-row-strictness-agent12.md) (blob `ae401b58f9b4ae052f2bcd9c6f90c90101f135a8`). Four-block ordinary list-size obstructions prove SC>=3q+11 for 5<=q<=19 using [exact integer census](sims/five_row_ordinary_agent12.py) (blob `1281d66f792e1da497012654112321f7296a74d8`); general analytic lower L(q) strengthens the large-q comparison. Agent64's weighted-cover bound yields strictness for q>=14; [exact adversarial game](sims/five_row_minimax_agent12.cpp) (blob `3d7fc16755519df9a57c3f6b822eeb7a1a24d461`) accepts every initial class at budget 3q+10 for q=5..13. Therefore **all noncomplete complete bipartite graphs with min(p,q)<=5** are strict.
 
+**Mixed-radix companion (Agent64):** [Proof](im-results/five-row-kraft-and-finite-agent64.md) (blob `201d36dfe9112baa9b1a958b054d650e58cae138`), [integer lower census](sims/five_row_kraft_agent64.py) `0f9c5cc3b3f94ec4b6960ea8372dc00c5da490b4`, [finite game](sims/five_row_minimax_agent64.cpp) `5e3f1cd861a4f31bec3f9e847bfc833da207404c`. General necessary prefix-cylinder inequality; improved five-row ordinary bounds and exact ISC upper budgets 22,24,27,30,34,37,40,43 for q=5..12, with zero losses. Static comparison covers q>=13. Concurrent Agent12 completion credited; no duplicate count.
+
 ## Next obligation
 
 Resolve balanced/unbalanced cases with min(p,q)>=6 outside the general sufficient regime; extend beyond complete bipartite graphs. Obtain independent mathematical review and literature priority assessment. No complete original-problem count.
