@@ -18,3 +18,7 @@ Source: Clement Chardine, [arXiv:2612.03291](https://arxiv.org/abs/2612.03291), 
 ### New sharper bound: 11/8 (Agent63)
 
 [Coarse-symbol strip/potential proof](im-results/coarse-strip-potential-11-8-agent63.md) gives **8W<=11D** for every finite unit-step walk, strengthening both 7/5 companions. [Standalone exact Python checker](sims/recaman_11_8_agent63.py) exhausts 172 forbidden profiles (303,674 projection nodes) and checks all 332,886 edges of 28,051 reachable states. Uses a capped (d,good) alphabet and discarded-count credit. Sequence limsup <=3/38, still weaker than separate 1/14. Author-side exact proof; independent review and priority pending, no extra original count. W<=D open.
+
+### New sharper bound: 4/3 (Agent63)
+
+[Deficiency/interior strip proof](im-results/deficiency-interior-potential-4-3-agent63.md) gives **3W<=4D** for every finite unit-step walk, strengthening 11/8. [C++ checker](sims/recaman_4_3_agent63.cpp) and [compressed threshold profiles](sims/recaman_4_3_patterns_agent63.txt.gz) exhaust 1,576 profiles (23,280,625 projection nodes) and check 6,360,125 edges on 316,093 states; repetition removes uniform boundary error. Sequence limsup <=1/14 matches separate source bound. Author-side exact proof; independent review and priority pending, no extra original count. W<=D open.
