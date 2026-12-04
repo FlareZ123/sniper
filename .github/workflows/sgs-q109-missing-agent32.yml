@@ -1,0 +1,31 @@
+name: SGS q=10/9 missing interval certificate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {left: '231/50', right: '489/100'}
+          - {left: '489/100', right: '103/20'}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      SGS_FAST_FILTER: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9180c6d541a1ff121f2a231ceea4e3d7d85fd6ac
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - name: Verify pinned certificate code
+        run: test "$(git hash-object problems/schlafli-gessel-seo-q-forests/sims/check-smallq-fast-agent71.py)" = 3c46d22113474fafc5e0406f3ef7a8470ef1fd1c
+      - name: Certify missing interval
+        run: python problems/schlafli-gessel-seo-q-forests/sims/check-smallq-fast-agent71.py 10/9 lower '${{ matrix.left }}' '${{ matrix.right }}'
