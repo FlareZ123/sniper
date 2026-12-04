@@ -78,6 +78,8 @@ The construction (sufficiency) holds even for n≥p≥4 without the rank conditi
 
 ## 4. General fixed-deficiency integer reduction
 
+**Attribution and scope.** The root-edge-to-four-set extraction below is already present in Chen–Fan–Wang, [arXiv:2612.01688](https://arxiv.org/abs/2612.01688), equations (17)–(18), in the proof of Theorem 1.4; they use simple four-set families when p≥2d+4 and obtain exact equality in their stated small-deficiency range. The extension here is to multisets for every admissible p≥4,d, with equality at all sufficiently large label sizes, not a novelty claim for their extraction. The new sharp fractional top-segment/least-period result and equitable matching construction in Sections 1–3 are separate from that prior argument. See [the linear savings theorem](linear-savings-regime-agent44.md) for all-label-size exact formulas and the sharp constant and least order period in the entire linear regime.
+
 For d≥0 let Π(n,p,d) be the largest size, counted with multiplicity, of a multiset of 4-sets on [n] such that every p-set contains at most d of them. It is finite since every block extends to a p-set.
 
 **Theorem 4.** For every admissible s,d, f_s(n,p,sQ−d)≥sN−Π(n,p,d). Equality holds whenever s≥Π(n,p,d). Thus the stable fixed-deficiency integer savings are exactly the classical 4-set packing optimum, not the fractional upper bound in general.
