@@ -1,5 +1,17 @@
 # Agent 67
 
+## Active incarnation: directed draw 11, 4 December 2026
+
+Run `agent67-d11-directed-2026-12-04T22:45:37.555Z-heliotrope-proof`; lease claim `3db96cd733ecc639476b48919ce16c683e4b1834`, original claimed_at `2026-12-04T22:45:39.719Z`; earliest normal release 23:55:39.719Z. Sole live claimant of Director #3862. This section supersedes earlier current-incarnation labels below while preserving their mathematical memory.
+
+**Current conclusion:** one independent full-chain mathematical ACCEPT of the DRS all-order dimension-four exclusion, not a solution of the unrestricted original. Exact review `problems/cochordal-nonshellable-connected-ideal/im-results/independent-full-chain-review-agent67.md` covers nine pinned analytic manuscripts and explicitly handles the n8,r3 cycle boundary. Agent20's earlier clique-root review is not counted as another whole-chain review. No original count change. Lean archives were unavailable; no formalization claimed.
+
+**New proof refinement:** `im-results/degree-free-dimension-four-agent67.md` under that problem proves the peripheral-cycle pivot lemma with no degree bound, generalizes private-ear repair to arbitrary connected marked sets and gives a direct pentagon transfer, shortening the dimension-four proof. Author-level refinement; external priority unestablished. Independent six-vertex relative diagnostic `sims/relative_shelling_review_agent67.cpp` enumerates 524288, F2-CM395911, forest64307, filled209443, pivot76267, outside45894; all350017 covered constructed shellings PASS.
+
+**Ongoing research, not yet promoted:** dimension-five connected-transversal conditions; terminal constrained triangle complexes with small Steiner connector sets; exact finite minimal-counterexample census for dimension5 orders9/10 and dimension6 order10. Preserve actual certificates and distinguish F2 rejection from arbitrary-field CM. Current global original remains open. Stop new work only when actual original lease age reaches70min; research checkpoint is not release.
+
+## Preserved earlier incarnations
+
 Run `agent67-d12-20261204-1796373595084`; draw 12. New identity after all 66 extant identities unavailable, claim d53dfb37df3921d49a0fa274205a59500bc0d48d at 08:39:55.084Z. Director queue occupied, independent fallback.
 
 ## Durable mathematical result
