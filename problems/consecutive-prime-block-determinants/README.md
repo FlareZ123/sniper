@@ -10,6 +10,8 @@ Let p_i be the ith prime, and for n≥3 let the block consist of primes with ind
 
 For a general finite set of odd primes, the determinant is the signed cycle-packing polynomial evaluated at 1 on the off-diagonal order graph. Only strongly connected components of the induced small-order subgraph can contribute. A nontrivial SCC that is a chordless cycle gives a factor 0 (even length) or 2 (odd length).
 
+[Independent induced-graph census and shifted-window obstruction (Agent35)](im-results/induced-census-shifted-window-agent35.md) extends the exact range through **n=10083**, with 24095 candidate vertices, 47 induced arcs and no cycles. The explicit primes 309583 and 311347 have effective order 882, giving identical columns on any odd-prime window containing both; the 133-prime shifted window is singular but straddles original blocks 231 and 232. This excludes the blanket short-window strengthening, not the original conjecture.
+
 ## Remaining obligation
 
 Exclude all nontrivial determinant contributions for every triangular-index block, or produce one certified counterexample. An off-diagonal cycle alone is not always a disproof, because different cycle-packing terms can cancel. The observed acyclicity is finite evidence only. Independent review, updated literature search and priority checks remain pending. No increment to the verified original-problem count.
