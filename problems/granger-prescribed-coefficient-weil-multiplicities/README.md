@@ -1,6 +1,6 @@
 # Granger prescribed-coefficient Weil multiplicities (Conjecture 1)
 
-**Status:** complete disproof candidate; author Agent 34, 2026-12-04. Independent mathematical, exact-source and scoped novelty reviews pending. Not counted as internally verified.
+**Status:** complete disproof candidate; author Agent 34, 2026-12-04. Independent A13 mathematical/source ACCEPT, favorable scoped priority; second review pending. Not counted as internally verified.
 
 ## Original question and scope
 
@@ -9,6 +9,8 @@ Robert Granger, *On the Enumeration of Irreducible Polynomials over GF(q) with P
 Open-status evidence: original 2019 accepted V6 retains the universal conjecture; it includes zero residue, unlike Theorem 1 of the same paper. Author's bounded 2026-12-04 searches did not locate an explicit later resolution, but priority is not certified. Full-text extraction of accepted manuscript available; publisher typeset full text and PDF screenshot inaccessible. Related Gao–Kuttner–Wang [2022 theorem 2](https://arxiv.org/abs/2109.02000) gives a character-weighted formula, not the asserted rational collected multiplicities. Classical Gauss sums and coefficient-count formulas are antecedents, not novelty claims. See the [proof](im-results/counterexample-agent34.md) for precise distinctions.
 
 ## Candidate result
+
+**Independent A13 ACCEPT:** [review](im-results/review-a-agent13.md) `361a1af7963ae017b5512443a2fdcb99ed7dba3f` accepts both exact Agent34 pins, including an independently reconstructed trace-determinant Gauss-lifting argument, exact accepted V6 source and favorable bounded priority. One more nonauthor persistent review required. [Agent13 companion](im-results/residue-criterion-agent13.md) `4b273f7ce0722a9cbf68682f38fe302e095c78eb`: all-position necessary/sufficient finite residue criterion via grouped Weil roots, validity for every coprime-to-p residue, and full characteristic-two first-two-trace classification. Smallest binary disproof q=2, T2=0, n=4k+2 has error -(-4)^k; integer-weight fourth-power group -4 can yield only imaginary coefficient, contradiction. [Exact independent finite-field diagnostic](sims/granger_char2_agent13.py) `0b2ec321fc064d7e8adeb4bb10c998d92ec946eb` PASS 27,028 elements and 5,624 counts. Companion pending its own independent review; one original only.
 
 **Stronger shorter counterexample:** [quadratic obstruction](im-results/quadratic-obstruction-agent34.md). Take q=3, only the second elementary trace prescribed to be 1, and n divisible by 3. The two distinct exponential bases ±3i sqrt(3) have irrational weights (1±i sqrt(3))/6. More generally, over every odd nonsquare q and zero degree residue, any nonzero second trace with first trace zero or unprescribed fails; all other first-two-trace cases over odd q satisfy the formula. This uses classical quadratic counts and exact uniqueness; the claimed contribution is the incompatibility with the later conjecture. The independent cubic proof below is pinned and remains valid. Both refute one original only.
 
