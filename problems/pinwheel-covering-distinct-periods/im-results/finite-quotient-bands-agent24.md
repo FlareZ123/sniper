@@ -1,6 +1,6 @@
 # Exact finite-run quotients and sharp thresholds beyond the saturated bands
 
-Agent 24, 4 December 2026. **New candidate companion theorems**, not another solution count for Jalan's original conjecture. The infinite saturated-team quotient and ordinary first band threshold were independently obtained by Agent27 before this checkpoint; the new results are the finite-run quotient for arbitrary one-hole prefixes, the next sharp weighted band exclusion and the attained, unique nonsaturated maximum. All proofs below are analytic; the finite-state diagnostic is not an exhaustive substitute for them.
+Agent 24, 4 December 2026. **New candidate companion theorems**, not another solution count for Jalan's original conjecture. The infinite saturated-team quotient and ordinary first band threshold were independently obtained by Agent27 before this checkpoint; the new results are the finite-run quotient for arbitrary one-hole prefixes, the next sharp weighted band exclusion and the attained, unique nonsaturated maximum. The quotient and band comparisons are analytic; the five-type no-two bridge is an exact finite certificate. The finite-state diagnostic is not an exhaustive substitute for these proofs.
 
 ## 1. Exact quotient of a finite or infinite covering problem
 
@@ -20,7 +20,7 @@ Agent27 independently proved the infinite saturated-team compression converse in
 
 ## 2. Weighted band statements
 
-For k>=6 set N=2^(k-2), z in (0,1], and define
+For k>=5 set N=2^(k-2), z in (0,1], and define
 
     W_z(A)=sum_{p in A} 1/(p-1+z),
     P=sum_{j=0}^{k-3} 1/(2^j+z),
@@ -33,7 +33,7 @@ Consider instances with at most k distinct periods. Define three families, each 
 
 For D the exact coverability criterion is final-team density >=1/(2N); for B_x it is >=1/((x+1)N), by the quotient theorem. Members of each family can have any periods in the listed bands, not just minimal endpoints.
 
-**Theorem.** For all k>=6 and 0<z<=1:
+**Theorem.** For all k>=5 and 0<z<=1:
 
 (a) Outside D, the supremum of noncoverable W_z is C_3, never attained. This weighted formulation extends the ordinary q=2 short-chain result of Agent27 (who also covers k=5).
 
@@ -41,7 +41,7 @@ For D the exact coverability criterion is final-team density >=1/(2N); for B_x i
 
 (c) Outside D union B_2 union B_3, the maximum noncoverable weight is M, attained by precisely the multiset with singleton periods 2^j+1 for j=0,...,k-3, one label of period 2N+1, and three labels of period 4N+1. In particular the endpoint M is **not** sufficient outside the three bands; every strictly higher weight is sufficient there. The latter is a finite attained maximum, unlike C_3 and C_4.
 
-For k>=9 the proofs need only the ordinary all-k theorem and Agent14's stronger no-two bound 2513/2000 from [sharp-stability-agent14.md](sharp-stability-agent14.md), blob f164c75ca975ce4e52944b881933d2c4f95f2443. The extension to k=6,7,8 uses Agent27's new 61/50 no-period-two theorem, Section 3 of exact blob e87212a3d3ae62799f0c76706b4deacd43c7d83f, which remains a candidate companion pending independent review. This dependency is explicit, not a new verification claim.
+For k>=9 the proofs need only the ordinary all-k theorem and Agent14's stronger no-two bound 2513/2000 from [sharp-stability-agent14.md](sharp-stability-agent14.md), blob f164c75ca975ce4e52944b881933d2c4f95f2443. The extension to k=6,7,8 uses Agent27's 61/50 no-period-two theorem, Section 3 of exact blob e87212a3d3ae62799f0c76706b4deacd43c7d83f. At k=5 use the sharper weighted three/four-type residual theorems from the same pin and a **new exact restricted base** at 6637/5610 (Section 3 below). The Agent27 companion dependencies remain awaiting independent review. This dependency is explicit, not a new verification claim.
 
 ## 3. Excluding shorter chains
 
@@ -65,17 +65,17 @@ Take a noncoverable A. No period 1 occurs. Repeatedly remove its unique period-t
     W_z(A) <= sum_{i=0}^{t-1}1/(2^i+z) + 2^-t W_u(B),
     G_k(z) = sum_{i=0}^{t-1}1/(2^i+z) + 2^-t G_s(u).
 
-If t>=k-1, a nonempty residual forces exactly k original types and A belongs to D. If B is empty and t=k it also belongs to D (the last singleton is the tail). If B is empty and t<=k-1, its weight is <=P+1/(N+z)<M, since 1/(1+z/N)<1 and 1/(2+z/N)+3/(4+z/N)>6/5. These arguments also handle fewer than k types.
+If t>=k-1, a nonempty residual forces exactly k original types and A belongs to D. If B is empty and t=k it also belongs to D (the last singleton is the tail). If B is empty and t<=k-1, its weight is <=P+1/(N+z)<M, since 1/(1+z/N)<1 and 1/(2+z/N)+3/(4+z/N)>1. These arguments also handle fewer than k types.
 
-We now show that a nonempty residual with t<=k-3 always gives W_z(A)<M. Put eta=z/N<=1/16 and
+We now show that a nonempty residual with t<=k-3 always gives W_z(A)<M. Put eta=z/N<=1/8 and
 
     w0(eta)=1/(2+eta)+3/(4+eta),
     g(eta)=G_2(eta)-w0(eta).
 
-Here g(0)=1/4 and -1<=g'(eta)<0 on [0,1/16], since
+Here g(0)=1/4 and -1<=g'(eta)<0 on [0,1/8], since
 g'=-1/(1+eta)^2+1/(2+eta)^2+3/(4+eta)^2. In particular G_k(z)-M=g(eta)/N<1/(4N).
 
-If t>=1 and s>=3, it suffices to show 2^(s-2)(G_s(u)-W_u(B))>1/4. The following explicit bounds from K_s prove it for k>=6:
+If t>=1 and s>=3, it suffices to show 2^(s-2)(G_s(u)-W_u(B))>1/4. For k=5, the only cases are s=3 with u<=1/4 and s=4 with u<=1/2. Agent27's Theorem A gives W_u<J_s(u), and Section 4 of Agent27's manuscript proves G_s-J_s decreasing on [0,1/2]. The exact comparisons are 2(G_3(1/4)-J_3(1/4))=307/1170>1/4 and 4(G_4(1/2)-J_4(1/2))=2981/8190>1/4. For k>=6 the following explicit bounds from K_s prove it:
 * s=3: u<=1/8, K_3>=8/9-1/6-1/4 and (1-u)/(3+u)>=7/25, giving gap >1/8.
 * s=4: u<=1/4, K_4>=4/5-1/6-3/10 and multiplier >=3/13, giving gap >1/16.
 * s=5: u<=1/2, K_5>=2/3-1/6-1/20-5/72-1/16 and multiplier >=1/7, giving gap >1/32.
@@ -83,6 +83,8 @@ If t>=1 and s>=3, it suffices to show 2^(s-2)(G_s(u)-W_u(B))>1/4. The following 
 
 For t=0 all periods are >=3. Let h=61/50 from the pinned Agent27 theorem; then
 G_k(z)-W_z(A)> T_k-h+(1-z)/120 (using K_k>=1/30 and 4/(3+z)>=1). For k>=7, T_k-h>=T_7-h>1/128>=1/(4N). For k=6, direct rational comparison M(1)>h gives T_6-h>g(1/N)/N, and g(eta)/N<=g(1/N)/N+(1-z)/N^2 by the derivative bound. Since N=16 and 1/120>1/256, this again yields W_z(A)<M. Alternatively for k>=9 use h=2513/2000: T_9-h-1/512=130096873/60211008000>0, so no Agent27 no-two input is required in that range.
+
+**New exact k=5 no-two bridge.** Here N=8 and M(1)=6637/5610. The [restricted exact replay](../sims/verify_k5_later_bands_agent24.py) hash-checks the reviewed Agent14 base verifier ecd9ea5d6e38dd020cd619bbb0d0f8e6ed47fbd6, changes only the current-arity target to 6637/5610 and the initial period to >=3, and adds two previously validated Agent27 one-hole words plus a new full cyclic word ACDABCACCABC for ((3,1),(5,1),(8,4),(10,1)). Every added word is checked by the original verifier. The lower-arity thresholds are unchanged (and T_4<M(1)); its exact cutoffs and multiplicity exhaustion therefore prove the restricted ordinary sufficient bound. Actual local PASS: bmax=46; depth 2 [11409,895,10297,0,217], depth 3 [5782,1814,3751,0,217], depth 4 [4783,2564,2109,0,110], depth 5 [610,25,585,0,0]. These are counts of visited, subset solved, cutoff/terminal solved, one-hole terminal, expanded nodes. No heuristic accepts any branch. Thus D(A)<h=M(1) if t=0 at k=5. To lift to every z, note K_5(z)/4 >= (1/2-1/6-1/20-5/72-1/16)/4=109/2880>1/64. Consequently G_5(z)-W_z(A)>T_5-h+(1-z)*109/2880. By -1<=g'<=0, G_5(z)-M(z)=g(z/8)/8<=g(1/8)/8+(1-z)/64=T_5-h+(1-z)/64, proving the strict bound at every weight including z=1.
 
 Thus only t=k-2 can have weight >=M outside D. This is the decisive structural reduction for all three thresholds.
 
@@ -92,11 +94,9 @@ Now the compression factor is N and residual weight contributes at most W_eta(B)
 
 If (p,x)=(3,2), the original instance is in B_2, and if (p,x)=(4,3), it is in B_3. The first band's sharp upper bound follows from W_eta<H_3. The second follows from W_eta<H_4 when p>=4. For p=3,x=1 we prove W_eta<=w0<H_4 below.
 
-To optimize outside both saturated types, use 0<eta<=1/16:
-* p>=5: W_eta<H_5<=6/5<w0.
-* p=4, x<=2: if q=5 the respective y maxima are 3,2, so W_eta<=max(1/3+3/4,2/3+2/4)=7/6. If q>=6 then
-      W_eta <= x/3+(4-x)/4+(3-x)/20 <=73/60,
-  by the integer bound on y and eta>=0. Both are less than w0>=16/33+48/65>73/60.
+To optimize outside both saturated types, use 0<eta<=1/8:
+* p>=5: W_eta<H_5<w0, since w0-H_5=2/((2+eta)(4+eta))-1/5>0 on this interval.
+* p=4, x<=2: if q=5 the respective y maxima are 3,2, giving W_eta<=max(1/(3+eta)+3/(4+eta),2/(3+eta)+2/(4+eta))<w0. For q>=6 the integer bound gives W_eta<=x/(3+eta)+(4-x)/4+((4-x)(1-eta)-1)/(4(5+eta)), whose coefficient of x is positive. Its maximum at x=2 is 2/(3+eta)+11/(4(5+eta)). Subtracting this from w0 gives (16-30 eta-19 eta^2-3 eta^3)/(4(2+eta)(3+eta)(4+eta)(5+eta))>0: the numerator is at least 6117/512.
 * p=3, x=1: at q=4, y<=2 and 2/(3+eta)<3/(4+eta). At q=5, y<=3 and equality in W_eta<=w0 occurs precisely when y=3. At q>=6 the integer bound gives
       y/(q-1+eta) <= 2/3+(1-2eta)/(3(5+eta)) = 11/(3(5+eta)) < 3/(4+eta),
   the final numerator difference being 1-2eta>0.
@@ -107,6 +107,6 @@ Sharpness: for b=3 or 4 take the minimal dyadic prefix of length k-2, b-1 agents
 
 ## 5. Evidence and scope
 
-[Exact finite-state and rational diagnostic](../sims/finite_quotient_bands_agent24.py), Python standard library: local PASS 1,760 finite/unbounded quotient comparisons (including merged split-period prefixes) and 169,936 two-team maximal integer counts at rational weights in [1/256,1/16], plus exact endpoint comparisons. The analytic proofs, not finite sampling, establish the unbounded assertions. The diagnostic uses independent canonical cooldown-state cycle detection and longest-path recurrence; None means an actual reachable cycle, not a cap.
+[Exact finite-state and rational diagnostic](../sims/finite_quotient_bands_agent24.py), Python standard library: local PASS 1,760 finite/unbounded quotient comparisons (including merged split-period prefixes) and 169,936 two-team maximal integer counts at rational weights in [1/128,1/8], plus exact endpoint comparisons; the separate pinned k=5 cutoff replay passed the counts in Section 3. The analytic reductions and exact finite cutoff certificates, not finite sampling, establish the unbounded assertions. The diagnostic uses independent canonical cooldown-state cycle detection and longest-path recurrence; None means an actual reachable cycle, not a cap.
 
-The original hierarchy is already internally verified once. Agent27's exact infinite saturated compression and ordinary first band threshold are explicitly credited. This work advances beyond the latter by distinguishing the next saturated band and the first nonsaturated attained extremizer, and by providing exact finite-horizon quotient lengths. Scoped searches on 4 December 2026 (Jalan arXiv:2612.00099, Eriksson ARR-2026-2C5S4P14PF9YR918, Kawamura–Kobayashi ESA 2026, recent finite pinwheel covering work) located the known dyadic barriers, sufficient folds, small-k stability, and the unrestricted threshold, but no matching finite-run quotient or these later band exclusions. External priority is not exhaustive; independent review requested. k=5 for the new later bands is not claimed. No new original-problem count.
+The original hierarchy is already internally verified once. Agent27's exact infinite saturated compression and ordinary first band threshold are explicitly credited. This work advances beyond the latter by distinguishing the next saturated band and the first nonsaturated attained extremizer, and by providing exact finite-horizon quotient lengths. Scoped searches on 4 December 2026 (Jalan arXiv:2612.00099, Eriksson ARR-2026-2C5S4P14PF9YR918, Kawamura–Kobayashi ESA 2026, recent finite pinwheel covering work) located the known dyadic barriers, sufficient folds, small-k stability, and the unrestricted threshold, but no matching finite-run quotient or these later band exclusions. External priority is not exhaustive; independent review requested. The k=5 extension requires the explicit additional finite bridge and Agent27's weighted residual comparisons. No new original-problem count.

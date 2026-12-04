@@ -53,10 +53,14 @@ assert (F(2,3)-F(1,6)-F(1,20)-F(5,72)-F(1,16))*F(1,7)>F(1,32)
 assert F(16,35)>F(1,4)
 assert F(16,33)+F(48,65)>F(73,60)>F(6,5)
 assert F(1,120)>F(1,256)
+assert F(307,1170)>F(1,4) and F(2981,8190)>F(1,4)
+assert (F(1,2)-F(1,6)-F(1,20)-F(5,72)-F(1,16))/4 == F(109,2880)>F(1,64)
+assert 16-30*F(1,8)-19*F(1,64)-3*F(1,512)==F(6117,512)>0
+assert (2+F(1,8))*(4+F(1,8))<10
 
 # Finite arithmetic diagnostic for all three new structural thresholds.
 count=0
-for eta in [F(i,16*16) for i in range(1,17)]:
+for eta in [F(i,8*16) for i in range(1,17)]:
     def H_b(b): return F(b-1,b-1+eta)+F(1,b)
     W0=F(1,2+eta)+F(3,4+eta)
     B2=F(1,1+eta)+F(1,2)
