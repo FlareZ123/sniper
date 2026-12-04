@@ -1,0 +1,36 @@
+k 5 J 2573/2184 bmax 17
+a 5 visited [0, 0, 187, 213, 180, 451] unresolved 0
+a 10 visited [0, 0, 1062, 347, 180, 451] unresolved 0
+a 15 visited [0, 0, 2196, 347, 180, 451] unresolved 0
+depth 2 [2397, 197, 969, 0, 27, 0, 1204, 0] maxcut 24
+depth 3 [347, 81, 232, 0, 22, 0, 12, 0] maxcut 21
+depth 4 [180, 88, 69, 0, 23, 0, 0, 0] maxcut 129
+depth 5 [451, 179, 272, 0, 0, 0, 0, 0] maxcut 0
+learned positive cycles 0
+PASS 5 0
+k 6 J 43581/36400 bmax 22
+a 5 visited [0, 0, 249, 677, 632, 563, 988] unresolved 0
+a 10 visited [0, 0, 1838, 3483, 1183, 575, 988] unresolved 0
+a 15 visited [0, 0, 4938, 4916, 1183, 575, 988] unresolved 0
+a 20 visited [0, 0, 8898, 4916, 1183, 575, 988] unresolved 0
+depth 2 [9732, 516, 2806, 0, 104, 0, 6306, 0] maxcut 40
+depth 3 [4916, 521, 2901, 0, 75, 0, 1419, 0] maxcut 26
+depth 4 [1183, 288, 801, 0, 40, 0, 54, 0] maxcut 42
+depth 5 [575, 306, 207, 0, 59, 0, 1, 2] maxcut 591
+depth 6 [988, 389, 599, 0, 0, 0, 0, 0] maxcut 0
+learned positive cycles 2
+PASS 6 0
+k 7 J 1845677/1528800 bmax 28
+a 5 visited [0, 0, 303, 1671, 3008, 2350, 3075, 14614] unresolved 0
+a 10 visited [0, 0, 2721, 15918, 23606, 5649, 3184, 14614] unresolved 0
+a 15 visited [0, 0, 8328, 41348, 37015, 5649, 3184, 14614] unresolved 0
+a 20 visited [0, 0, 17116, 64329, 37546, 5649, 3184, 14614] unresolved 0
+a 25 visited [0, 0, 28710, 73235, 37546, 5649, 3184, 14614] unresolved 0
+depth 2 [33935, 1202, 7166, 0, 482, 0, 25085, 0] maxcut 64
+depth 3 [73235, 3833, 25937, 0, 631, 0, 42834, 0] maxcut 45
+depth 4 [37546, 3430, 21646, 0, 275, 0, 12195, 0] maxcut 32
+depth 5 [5649, 1335, 3881, 0, 131, 0, 302, 0] maxcut 83
+depth 6 [3184, 1785, 918, 0, 409, 0, 3, 69] maxcut 3430
+depth 7 [14614, 3129, 11471, 0, 0, 0, 0, 14] maxcut 0
+learned positive cycles 35
+PASS 7 0
