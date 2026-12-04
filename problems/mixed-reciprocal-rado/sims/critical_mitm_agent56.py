@@ -73,6 +73,12 @@ def witnesses():
     for c,w,B,J in [(C3,V,109,77),(C4,Z,124,69)]:
         assert max(x for x,m in w)==B and sum(m for x,m in w)==J
         assert sum((F(m,x) for x,m in w),F(0))==1-1/c
+    from math import gcd
+    q,p=(113/C3).numerator,(113/C3).denominator
+    v,u,w=35606253385900,35606253379725,35606252231088
+    a,d=v-u,v-w;g=gcd(a,d)
+    assert p%v==p%u==p%w==0 and gcd(g,q)==1
+    assert g*((a//g-1)*(d//g-1)+q-1)<=v
     assert C4>2*C3
     print('C108',C2,'witnesses',C1,C3,C4,'new bound',C3/124,float(C3/124))
 
