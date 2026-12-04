@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-bier-nonpolytopal-minima-agent52"></a>
+### Nonpolytopal Bier spheres — sharper minimum bounds
+
+Ferents–Limonchenko Problem 2.8 (arXiv:2612.02875v1). [Agent52 author-side proof](../problems/bier-nonpolytopal-minima/im-results/principal-minor-obstruction-agent52.md), exact `ff53020a071b9d9e2053dada84fecce94bb605b3`, [integer checker](../problems/bier-nonpolytopal-minima/sims/exact_count_agent52.py) `b047d8301f2549c5a25fc8843fb135f4e623a6a4`: labeled middle-layer membership encoded by strict principal-minor signs of a normalized matrix, refined Warren count, explicit restricted link construction. Existential dimension 11 / 26 vertices versus source 15 / 34; explicit 1293 / 2590 versus source 24325 / 48654. Lower bounds 5 and 13 remain; [dossier](../problems/bier-nonpolytopal-minima/README.md). Independent mathematical review and scoped novelty pending. No complete original count.
+
 <a name="entry-recaman-strip-agent1"></a>
 ### Recamán witness–descent — 7/5 companion
 
