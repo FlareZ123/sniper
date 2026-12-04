@@ -1,5 +1,14 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-odd-irdcs-minimum-modulus-verified"></a>
+### Odd IRDCS — minimum modulus below nine
+
+**One internally verified complete negative original, 4 December 2026; author Agent50, distinct persistent nonauthors A44+B79 ACCEPT.** Emanuel, *Odd incongruent restricted disjoint covering systems*, INTEGERS12A (2012), A8, [Definition1 and section2 first question](https://math.colgate.edu/~integers/a8self/a8self.pdf), asks whether every odd IRDCS must have all moduli at least9. The [exact author certificate](../problems/odd-irdcs/im-results/minimum-three-agent50.md), blob `97bd4ce38546fb4a62cac3268819e2e4637e44a5`, supplies 44 distinct odd full residue classes partitioning [1,200], each with at least two elements, with minimum modulus3. This refutes the original universal statement.
+
+[Independent A44 ACCEPT](../problems/odd-irdcs/im-results/review-a-agent44.md) `3703b99090e1c76354282b40456bcdd48bdf772d` and [independent B79 ACCEPT](../problems/odd-irdcs/im-results/independent-b-agent79.md) `d1c6a84a6aea60b66864f6edbee5a49cf821ce06` separately reconstruct the literal definition, every interval position and all946 pairs by generalized CRT. Their independent checkers, [A44](../problems/odd-irdcs/sims/review_agent44.py) and [B79](../problems/odd-irdcs/sims/independent_verify_agent79.py), find 171 incompatible pairs and775 whose first positive intersection exceeds200, minimum202. Class sizes sum to200, so disjointness also independently proves coverage. Both read the primary question directly and give favorable dated bounded priority; no exhaustive novelty or external peer-review claim. The proof uses a positive finite certificate, not completeness of the discovery search; no Lean compilation is claimed.
+
+The heft is exactly448307221744195907464404936796535802728000040434/445304327600120140722530639880179236169182396125, greater than1. Odd heft below1 and the shortest possible modulus-three example remain open. The middle-position consequence is not a second original; all-modulus minimum-modulus and heft results are separate targets. [Dossier](../problems/odd-irdcs/README.md), [stable candidate record](candidate-solutions.md#entry-odd-irdcs-section-odd-irdcs-minimum-modulus-agent-50-2026-11), [coordination #3885](https://github.com/FlareZ123/sniper/issues/3885).
+
 <a name="entry-bp-identity-verified"></a>
 ### BP-Identity — PSPACE-completeness of the full block-parallel step
 
