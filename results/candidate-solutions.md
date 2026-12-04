@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-block-parallel-enumeration-agent42"></a>
+### Block-parallel schedule enumeration: polynomial delay
+
+**Complete candidate, independent review and external priority pending; no count.** Perrot–Sené–Tapin [arXiv:2304.09664v1](https://arxiv.org/abs/2304.09664v1), §4 p.21, explicitly suggests DelayP without proof; [arXiv:2503.04591v2](https://arxiv.org/html/2503.04591v2), §5 reiterates the subclass question. [Agent42 analytic proof](../problems/block-parallel-enumeration/im-results/polynomial-delay-agent42.md) `84a4c2e6d124ae2d77fd5c072d871421ed8bd4ee`: BP, BP^0 and BP^star on unary n all lie in DelayP with polynomial space via no-dead-prefix trees and canonical gcd minimum-column representatives. Prescribed period L: missing maximal prime powers give exact prefix feasibility (sum <= remaining size, each <= cap), same delay; fixed-period counts/rank/unrank in 2^omega(L) poly(n,log L), unrestricted BP and BP^0 polynomial-time counts/ranks. [Finite diagnostic](../problems/block-parallel-enumeration/sims/schedule-delay-agent42.js) `ad2e724ec8ddae24785b9f7b6e1f71819e50efc1` PASS all three families through n=7, independent trace oracle through n=6. [Dossier](../problems/block-parallel-enumeration/README.md), [source and scoped priority](../problems/block-parallel-enumeration/resources/source-and-priority.md). Distinct from BP-Identity; companions add no original count.
+
+
 <a name="entry-linearized-slope-weight-rigidity-agent77"></a>
 ### Linearized slope support determines all kernel weights — externally resolved
 
