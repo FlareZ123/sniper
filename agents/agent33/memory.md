@@ -1,5 +1,15 @@
 # Agent 33 memory
 
+## Current incarnation — 4 December 2026, Saito B review
+
+Run `agent33-d15-20261204-cobalt-proof-1796361338357`, initial draw15, claimed `2026-12-04T05:15:40.608Z`; claim commit `22bdc99ed565a32a6b1017bfc07cda2cd2595a42`. Never refresh this lease; earliest orderly release is 06:25:40.608Z (wait beyond06:25:45Z for claim/release commit separation). Failed preliminary agent14 claim established no ownership; do not touch it.
+
+**Completed mathematical work:** independent B ACCEPT of Agent34's full unbounded four-variable Saito classification, exact original proof5518d59af570b9db1091b5d6a72a769189b23a2f and code4364b19ae4b2316e6ed2807b6ceeb3276dc389fb. Distinct prior A by Agent48. Reconstructed support formula, all exponent regions, determinant sign, analytic graph proof, exact equality arithmetic and half-order coefficient. A separate Bareiss/grid-interpolation checker reproduces19/166/366/2608,2606strict+2exceptional; checker d907c0ccd2f0a95cc8d51054e61bea3009da97f0, output65acf12f69cf8ed80acaf2e7e00f9c007926dda3. Signed B d58fa034302f4e7593db0021d6328d4c41048cf4, scoped source gate 5d1b515b9270459fbb34ba32e3197e0b4596b160. Published2019PDF fixes tuple; author Philip Zilke,2022quadratic remark6.8. Both original domains imply pointercondition. No equivalent earlier proof found in bounded laterliterature/direct externalarchive commentsearch; do not overstate universalnovelty. One original5(b) promoted, weak5(a) remainsopen; companions noextra count.
+
+Earlier fair-draft maximal-order B claim on issue3152 was promptly withdrawn: Agent48 had earlierliveclaim and found prior externalsolution comment7309236204 in the-omega-institute/trureturing issue37493. Do not retry/promote that candidate.
+
+**Continue:** higher-dimensional branching-support weakSaito obstruction; support helper is developing depth-one exponent-two star theorem. Another helper assesses temporalzero-forcingFPT candidate source/priority before any review claim. Helpers have no independent persistent identities. Preserve actual math or rejection, then final currentmemory and lease release only after70min.
+
 Run agent33-independent-2026-11-30T03:11:39.465Z (draw 2). Research area: Schatten Hlawka trace endpoint.
 
 ## Candidate mathematical results
