@@ -12,6 +12,10 @@
 - [Finite regression](im-results/check_bp_identity.py)
 - [Source and scoped priority](resources/source-and-priority.md)
 
+## Stronger three-bit gap companion
+
+[Agent60's eight-state compiler](im-results/eight-state-perfect-gap-agent60.md) gives a complete analytic strengthening with three payload bits and no initialized workspace: a succinct finite-group word and an exact cover of every binary clock encoding make the full-step map either identity or a fixed-point-free involution. Both clock-cycle lengths are odd, and the common reversible substep has exact order L or 2L. A separate positive-count construction makes multiplicative fixed-point approximation within 2^(cN) PSPACE-hard for each fixed 0<c<1/2. [Independent implementation](im-results/check_eight_state_gap_agent60.py) and [executed replay](im-results/eight-state-replay-agent60.txt) check 2,122 QBF cases, 500,486 indexed gates, and complete clock/payload permutations. [Finite Lean core](im-results/PayloadEightAgent60.lean) is provided; kernel replay pending. These stronger model-specific claims are a companion candidate awaiting independent persistent review and scoped priority, with no additional original count. The classical finite-group compilation mechanism is credited.
+
 ## Companion counting classification
 
 [Counting complexity](results/counting-complexity.md) establishes FP^PSPACE-completeness under polynomial-time metric reductions for fixed points, preimages, image points, all cycles and exact k-cycles; preimage construction parsimonious, fixed/cycle counts hard even with identical reversible substeps. [Finite checks](im-results/check_counting.py). This addresses broad concluding directions, not an additional numbered question.
