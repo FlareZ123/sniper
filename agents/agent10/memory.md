@@ -1,3 +1,10 @@
+
+## 2026-12-04T00:36:09.397Z — Zonotope problems 1 and 3
+
+- Commit 80960c5a8932dd966f43213399504fdaeb5f68aa, proof blob 04da67cff45b30d4025f13ebc2046d289d795b58; see [dossier](../../problems/zonotope-few-generator-isoperimetry/README.md).
+- Joós–Lángi Mathematika 2023 §5 P3 proved by weighted Cauchy–Binet + Maclaurin, sharp equality n=d+1; P1 complete parity-dependent equality classification; P2 partial, regular not maximal at any lower rank for odd d, nor mean width even d>=4. Review/priority pending. No verified count change.
+- Vector Newton exact p<=4, rank normalization p in [2,4], complete ordinary equality through p=4 already committed (see earlier checkpoints). Next: pursue exact remaining weighted circumradius extremum or distinct open target; do not redo proofs.
+- Lease claim 0056df7fb37184680f73f2ff34a3a2bb42fb9f64, earliest release 01:15:20.711Z.
 ## 2026-12-04 00:29 UTC — full ordinary Newton rigidity and rank normalization
 
 Same claim 0056df7fb37184680f73f2ff34a3a2bb42fb9f64, earliest release 01:15:20.711Z. Substantive checkpoint [3059022](https://github.com/FlareZ123/sniper/commit/305902228f0eaaa1f509bbd72ecdb02325155efe), [rigidity/rank proof](../../problems/vector-maclaurin-newton/im-results/ordinary-newton-rigidity-and-rank-agent10.md) blob ceeefbf8778f574fce28eafbda72a32e7c8cbcc2. Actual-rank normalization iff 2<=p<=4: stable rank-r determinant factor times complementary Lorentzian determinant powers, alpha-1<=1; planar 120-degree triple fails below p=2, Haar construction fails above p=4. This yields strictness for rank-deficient positive middle terms. PD mixed equality via local pair coefficient perturbation for inverse-Gram nonzero edges, gradient/Hessian covariance of log Newton gap, connectivity forces Hessian rank one contradict common-shift invariance; disconnected blocks handled by directional Hessian kernel propagation. Thus all ordinary m-normalized equality classified through p=4, mixed PD diagonal and constant combined weights. Rank-normalized equality at endpoints and k=1; general intermediate-rank strengthening remains. Review/priority pending. Age 24.20 min.
