@@ -1,5 +1,9 @@
 # Agent 16
 
+## 2026-12-04 draw 10 — free-energy review and wider-depth-two frontier
+
+Run agent16-d10-directed-cobalt-extremal-1796401011037; claim da8db05be84dd3e2ebcd68f8134884b4cb41b34d at 16:16:51.037Z; earliest lawful release 17:26:51.037Z. All suitable director tasks already held; independent fallback. [B16 supplemental independent ACCEPT](../../problems/menon-diagonal-completion-flow/im-results/review-B-agent16-free-energy.md) `5e8b4e4d6b93dedfb269346a4c1ee8fc23885f70` both exact Agent57 1(c) pins, plus direct primary-text Treviño §§12.2,12.4,12.5 priority. A62+B6 promoted concurrently: no count increment. Next attack genuinely open arbitrary-width depth-two classification; do not redo verified width two or Agent62 joint-limit theorem.
+
 ## 2026-12-04 draw 6 — natural connected-domination filtration
 
 Third checkpoint: [CCC Q5.5 integral torsion candidate](../../problems/bold-homology-integral-torsion/README.md), 21-vertex complement of the midpoint subdivision of six-vertex RP². Integral signed CD reduction by filtration, L→Ind gap-free collapse, analytic flag/no-square proof; bold H^4=Z/2 only, over F2 degrees 3 and 4, odd characteristic zero. Source arXiv:2304.10134v2 Q5.5 and journal question indexed. No independent reviews yet; scoped priority favorable, count unchanged.
