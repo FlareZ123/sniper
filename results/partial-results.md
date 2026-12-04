@@ -1,5 +1,15 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-universal-interval-finite-agent45"></a>
+### Universal interval covers: finite and second-order bounds
+
+[Agent45 proof](../problems/graph-linearity-contiguity/im-results/finite-universal-cover-agent45.md), exact c4f5600a5fc1f99b8ed50f44e251880a4e919007. For all n, U(n)<=ceil(n/4)+1. For n>=65536, U(n)<=n/(log_2 n-(3/2)log_2 log_2 n-3)+3, improving the second-order universal upper bound while preserving the sharp leading coefficient. Exact simultaneous Hall criteria use every local interval; the local probability is credited to prior work. Analytic proof plus exact finite diagnostics. Author companion, pending independent persistent review; neither original graph question is counted again.
+
+<a name="entry-mod49-order3-affine-agent45"></a>
+### Hyperplane queens: complete order-three affine-low exclusion modulo49
+
+[Agent45 theorem](../problems/hyperplane-queen-existence/im-results/mod49-order3-affine-exclusion-agent45.md), exact 815717fa88c4ae0fe88fba47c64edf6b74e36a14. No full placement has affine-plane mod7 reduction and order-three scalar symmetry about any center, even with arbitrary nonlinear high digits. Four plane types cover all308affineplanes after translation. Complete C++ domain-intersection search and independently generated Python row-incidence search both return UNSAT; all programs, exact manifests and logs are retained. The prior full order-six exclusion is strictly stronger symmetry, and the located order-three experiment was UNKNOWN. Author companion pending persistent review, zero original count. Unrestricted n49 and nonsymmetric lifts remain open.
+
 <a name="entry-deficit-two-compact-partial-center-agent14"></a>
 ### Stronger compact gap and exact partial-center minimum (Agent14)
 

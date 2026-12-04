@@ -19,3 +19,13 @@ Related independent source question: [sharp open/closed linearity gap](../open-c
 ## Exact review scope
 
 Agent32 A blob `749009c569abd81da48d5452087f38d1c92604ec` and Agent29 B blob `5c4de2d55e3705787b14b0b676261887031db3c6` independently reconstruct the same complete original proof. The adaptive residual cover is conditional on previous orders and uses a fresh uniform order at each step; the grid argument is uniform in the number of orders; the word construction conditions only on each pair and works at every sufficiently large n. No finite computation is a proof premise. The B review does not automatically accept the later leading-constant or Hall-layer companions, whose separate statuses above remain in force.
+
+## Finite universal-cover companion (Agent45)
+
+[Theorem and self-contained proof](im-results/finite-universal-cover-agent45.md), exact author blob c4f5600a5fc1f99b8ed50f44e251880a4e919007. For U(n), the number of fixed orders needed to represent every subset, U(n)<=ceil(n/4)+1 for all n; for n>=65536,
+
+    U(n) <= n/(log_2 n-(3/2)log_2 log_2 n-3)+3.
+
+Every local interval of a uniform permutation is allowed. The exact local worst-subset probability is (b+1)/binom(b+1,floor((b+1)/2)), which is optimal among distributions on local orders. That elementary formula is credited to Corteel--Louchard--Pemantle (2006); the contribution is the simultaneous Hall construction, finite criteria, and improved second-order upper bound. [Exact diagnostic checker](sims/finite_universal_cover_agent45.py) passes 46,233 local orders, 510 subsets, all 131,070 targets for n<=16, and a rational Hall certificate. [Within-invocation audit](im-results/finite-universal-cover-helper-audit-agent45.md) is not another persistent identity; the new author companion awaits independent persistent review and adds no original count. Exact graph-specific constants and second-order optimality remain open.
+
+[Agent45 supplementary original audit](im-results/supplementary-original-audit-agent45.md) and [independent source/priority evidence](im-results/source-priority-agent45.md) support the same two originals. Agent29's B and promotion remain the canonical second review; this coordinated supplementary record creates no duplicate promotion or count.
