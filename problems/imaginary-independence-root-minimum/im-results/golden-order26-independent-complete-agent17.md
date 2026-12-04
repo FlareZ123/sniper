@@ -1,9 +1,9 @@
 # Complete conditional order-26 independent eight-cover exclusion
 
 **Theorem (Agent 17, 2026-12-04).** Let (G) be an isolate-free graph of order 26 with an independent minimum vertex cover (C) of size eight. Assume the strict Hall inequalities (|N(S)|\ge |S|+1) for each nonempty (S\subseteq C), and at most 113 cross edges. Then
-[
+$$
   1+3x^2+x^4\nmid I_G(x).
-]
+$$
 These are the inherited [strict-Hall and size-cap hypotheses](golden-eight-size-cap-agent3.md) for a golden-ratio imaginary-root witness. Together with the previous order exclusions and [private-count reduction](golden-eight-private-completed-agent17.md), this improves the **conditional isolate-free independent-eight-cover range to 27--45**. The unrestricted golden-ratio interval remains 22--27; the one-edge minimum-cover shape is distinct. This is a new restricted exclusion, not an unrestricted solution. Independent mathematical review and external priority remain pending.
 
 ## Complete case ledger
@@ -31,10 +31,10 @@ All cases on this ledger are closed by strictly positive integer group-max dual 
 Reserve three private singleton atoms and one atom per prescribed minimal free-only support (M). There are (n=15-|M|) residual outside atoms. For an omitted free subset (U) and an omitted private subset (V), write (h(U,V)) for the residual atoms whose support is contained in (U\cup V). The rank histogram (p(U,j,h)) averages over the private subsets of size (j). See the [labelled root and mixed union law](golden-order26-projections-agent17.md) and [cardinality-total lemma](golden-order26-three-cardinality-agent17.md) for the exact initial rows and complete local-profile enumeration.
 
 The eight values of (h(U,V)) give a sorted profile (q=(a,b_0,b_1,b_2,c_0,c_1,c_2,z)), where the (b_i) are the singleton counts, the (c_i) are the pair counts, and (a,z) are the empty and full counts. The numbers of atoms having private-support cardinality (i) are recovered exactly by
-[
+$$
  t_0=a,\quad t_1=\sum b_i-3a,\quad
  t_2=\sum c_i-3a-2t_1,\quad t_3=z-t_0-t_1-t_2.
-]
+$$
 Let (T=t(R)), where (R) is the entire five-label free set. The exhaustive integer occupancy list yields the stated finite domains for (T). The first three entries of (T) fix the right sides of six extra linear inequalities (three equalities); the row coefficients are unchanged. Consequently a single integer dual gives an affine lower bound on its exact contradiction gap as (T) varies. Exclude every enumerated total for which that bound is strictly positive, not just the total used to discover the dual.
 
 For a surviving fixed (T), the local profile must satisfy (0\le t_i(U)\le T_i), with equality at (U=R). This removes impossible histogram cells and gives exact upper/lower bounds for the cardinality means. Any linear integer functional of the rank counts is bounded by its maximum over the entire restricted local occupancy list. The local cuts are precisely such support-function maxima; no assumed statistical independence is used.
@@ -44,10 +44,10 @@ For a surviving fixed (T), the local profile must satisfy (0\le t_i(U)\le T_i), 
 The seven additional empty-clutter totals require a stronger formulation. Give each (U) a group of nonnegative weights of total one on its complete restricted profiles (q), and another such group on their aggregate cardinality vectors (t(U)). Link the rank marginals to the profile group by exact multiplicity equations; link each aggregate cell to the sum of profile weights with that cardinality vector.
 
 For any nonzero vector (k=(k_0,k_1,k_2,k_3)) of atom-selection sizes, the following inequality is necessary:
-[
+$$
  \sum_{W\subseteq U}(-1)^{|U\setminus W|}
  \mathbb E\prod_{i=0}^3\binom{t_i(W)}{k_i}\ge0.
-]
+$$
 Indeed the product counts selections of distinct atoms within each disjoint private-cardinality colour. Its finite difference counts precisely the selected families whose union of free supports is (U). Use all pure moments and mixed moments of total degree at most three. Pure-coordinate threshold monotonicity on all adjacent free subsets follows by inclusion. If (U\cup W=R), then for every projection onto a union of colours, the count at (Ucap W) is at least the count at (U) plus the count at (W) minus the projected total. The threshold-probability overlap inequalities follow from the union bound. All three are valid for actual graphs, and hence for convex combinations in this relaxation.
 
 ## The final two totals: individual private-support colours
@@ -57,23 +57,23 @@ For the empty clutter there are no free-only atoms. The last two cardinality tot
 Sort the three singleton multiplicities by permuting private labels. For ties, sort the multiplicities of pairs missing the tied labels. Enumerate every remaining nonnegative triple of pair counts; the triple-support count is fixed. For any proper private omission (V), strict Hall gives (\sum_{S\subseteq V}g_S\le14). These necessary restrictions give 16 and 84 canonical configurations, respectively, and lose no graph.
 
 For a free subset (U) let (v_S(U)) count the colour-(S) atoms whose free support lies in (U). Use the joint rank-average distributions (p_j(v)) over all (\binom5j) free subsets, with (v\le g), (\sum v_S\le9+j) for (j<5), and (v=g) at rank five. The cap for (j<5) is strict Hall on the (5-j) non-omitted free vertices, after subtracting the three reserved singleton atoms. The exact four coefficients of the residue modulo (1+3x^2+x^4) are imposed using
-[
+$$
  \sum_{j=0}^5\binom5j\mathbb E\sum_{V\subseteq P}
  x^{8-j-|V|}(1+x)^{|V|+\sum_{S\subseteq V}v_S}.
-]
+$$
 The cross-incidence bound is
-[
+$$
  -5\mathbb E\sum_S v_S(U_4)
  \le 113-8\cdot18+21+2T_1+T_2 .
-]
+$$
 To see this, private cross edges number (3+T_1+2T_2+3T_3) and free cross edges number (5(15-\mathbb E\sum_S v_S(U_4))). The sum of the (T_i) is 15. Use pure and low mixed finite-difference moments, pair orthants, projected monotonicity, conditional coverage Jensen inequalities and full-union overlap inequalities as in the two-private proof.
 
 There is also an exact individual-colour hull. For a colour of multiplicity (m\le4), label its atoms; each free vertex has an incidence column in ([0,2^m)). Sort the five columns, enumerating every possible multiset. The bitwise union of the columns outside (U) identifies the atoms not wholly supported in (U). This gives an exact rank histogram (H_{j,h}), and every true histogram is enumerated. For a singleton-private colour with (m>4), only its zero-count histogram is required: enumerate every antichain of free supports with between one and (m) members, allowing the empty support. The avoidance histogram is obtained by counting the free subsets containing none of the antichain supports. This enumerates every possible zero histogram because only minimal supports matter. Couple the corresponding normalized profile groups to the joint rank marginals.
 
 For each singleton-private colour (i), let
-[
+$$
  E_i=\sum_{j=0}^5(-1)^j H^{(i)}_{j,0}.
-]
+$$
 At (y=1+x), the contribution of the empty private omission to the polynomial is (x^3(1+x)^5), which has zero linear coefficient in (y). Omissions of two or three private labels have a factor (y^2). The singleton-private omissions therefore contribute the whole linear coefficient, namely (-\sum_i E_i). The shifted divisor (F(y-1)) has constant term 5 and linear term -10, so (sum_i E_i\equiv0\pmod5) for an integral polynomial divisible by (F). Couple the exact profile groups with a normalized group on all triples of Euler values satisfying this congruence, with equality of each Euler marginal. This is an exact necessary constraint on the three local complexes.
 
 With these rows, **all 100 individual-colour configurations** are excluded (16+84). No full graph enumeration or numerical infeasibility inference is involved.
