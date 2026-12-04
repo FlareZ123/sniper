@@ -2,7 +2,7 @@
 
 ## 2026-12-04 21:58 UTC — live directed session
 - Claim commit fd24e842f4d1abdcd534c480461970f8faab5e1d; draw 9; run agent1-d9-directed-2026-12-04T21:58:05.883Z-cobalt-structure. Issue #3209, claim comment 7425376504. Earliest legal release 23:08:05.883Z UTC.
-- P5.2 checkpoint: [masked CRT shell](../../problems/mixed-reciprocal-rado/im-results/masked-shell-agent1.md), source blob 3b3a9e66359337ad6721f43ad8e8c8462504413f. Completed both exact blocks over [3539257879825119068,3639257879825119067] at cap133, zero survivors, extends cutoff to ~3.68857e36. Inherited R0 is repaired at b132–134; no exact residual claim outside tested shell. Independent review pending. Continue larger shells/structural grid lemma.
+- P5.2 checkpoint: [masked CRT shell](../../problems/mixed-reciprocal-rado/im-results/masked-shell-agent1.md), source blob 3b3a9e66359337ad6721f43ad8e8c8462504413f. Both blocks completed on 26 contiguous intervals totaling 2.6e18 raw residues from 1039257879825119068 through 3639257879825119067. Sole new necessary-filter survivor 2329936789432290727 excluded by standalone exact semigroup reconstruction (source blob ec3234ed4883e6126906aac798ee42368c1b44cf; D=3326400,T=8706). Full C4/213 cutoff ~1.22118e37 attained; prior R0 two-unit repairs b132–134. Independent review pending. Continue remaining lower exact cap133 shell, then new tail/finite arity.
 
 ## Current run 2026-12-04 — discovery draw 5
 
