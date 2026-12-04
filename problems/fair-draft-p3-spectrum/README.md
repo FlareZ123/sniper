@@ -30,6 +30,13 @@ S = {1123323212, 1132233212, 1312233212, 3112233212,
 
 All 64 words are precisely `sigma(P U 2321) T`, with P in S, U in {13,31}, sigma in {identity,tau}, and T in {1331,3113}. The factorized set agrees exactly with both an incremental reverse search and a separately written direct-walk search; the latter recomputes full suffix heights at each node. A [short validator](sims/p3_maximal20_factor_agent45.py) checks the grammar, counts, exact defects and center-position multiplicities. This is a new finite companion, not another original and not an additional persistent review.
 
+
+## Exact completion bounds and a 598313-node certificate
+
+**New Agent48 completion certificate:** [three analytic completion lemmas](im-results/prefix-completion-agent48.md) give an exact single-arc block-order minimum, a sharper future pair charge, and a center-activation identity. Their [standalone C++ search](sims/p3_prefix_certificate_agent48.cpp) directly excludes every m=21..356 in598313 nodes, maximum depth22, with no frontier or memoization. Source bound excludes larger lengths. This alternative and the lemmas await independent persistent review; the verified original remains based on the unchanged author35/A45/B48 pins.
+
+The exact output covers254303 elementary count profiles,920 terminal profiles, and zero surviving nodes at the depth cutoff. [Analytic-lemma diagnostics](im-results/p3-completion-lemmas-agent48.txt) check19061 exact single-arc completions,69888 pair-charge extensions and8166 activation suffixes. They corroborate the new proofs; they do not replace them. The alternative is a companion to the already verified spectrum, not an additional original or an additional review vote.
+
 ## Source and count scope
 
 The full official source and sequel were checked on 4 December 2026. Sequel Proposition 3.2 applies to P3 without the separate n>=200 restriction of Theorem 3.5. Dated bounded current literature and public-repository searches found no preceding complete upper20 proof. This is scoped priority evidence, not external publication or peer review. The [verified ledger](../../results/complete-solutions.md#entry-fair-draft-p3-spectrum-original) records one solution; the unrelated maximal-word original is externally prior and receives no local count. Dated candidate-time notes in the preserved manuscript and earlier review are superseded by this current status.

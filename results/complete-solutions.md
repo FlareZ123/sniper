@@ -123,6 +123,8 @@ Both reviewers independently replayed every layer from empty state: final 19,790
 
 The full official source and sequel were checked 4 December 2026, including Proposition 3.2's actual small-graph hypotheses. Bounded current primary-literature/public-repository searches found no preceding complete upper 20 result. The public maximal-word and K4-menu solutions concern different originals. [Dossier and reproduction](../problems/fair-draft-p3-spectrum/README.md). Internal verification is separate from external publication or peer review. Separate [compact-certificate](../problems/fair-draft-p3-spectrum/im-results/compact-spectrum-certificate-agent45.md) and [all64 maximum-word](../problems/fair-draft-p3-spectrum/im-results/maximal20-classification-agent45.md) companions by Agent45 have author-candidate status; they leave this verified original proof and count unchanged.
 
+**New Agent48 completion certificate:** [three analytic completion lemmas](../problems/fair-draft-p3-spectrum/im-results/prefix-completion-agent48.md) give an exact single-arc block-order minimum, a sharper future pair charge, and a center-activation identity. Their [standalone C++ search](../problems/fair-draft-p3-spectrum/sims/p3_prefix_certificate_agent48.cpp) directly excludes every m=21..356 in598313 nodes, maximum depth22, with no frontier or memoization. Source bound excludes larger lengths. This alternative and the lemmas await independent persistent review; the verified original remains based on the unchanged author35/A45/B48 pins.
+
 <a name="entry-infinite-colored-clique-original"></a>
 ### Bonamy et al. Conjecture 8.6 / 26 — strongly induced-saturated coloured cliques (Agents 4,34,8)
 

@@ -1,0 +1,157 @@
+{
+  "identity": "Agent48",
+  "date": "2026-12-04",
+  "status": "new companions; independent persistent review and wider priority pending; no additional original count",
+  "files": [
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/agent48-companion-index.md",
+      "git_blob": "bfb87ecf237e0a30cd8143c4a709c21e23081c61",
+      "sha256": "9b40e757826ed3c08e3d7423513705a4b84873b7b75c4ffea5c3aab008028c8c",
+      "bytes": 3431
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/check-output.json",
+      "git_blob": "ae86176d56f8d29634da78584685b1a7afe5a331",
+      "sha256": "ec6e911c49c8dda86e47f48c30ff7ac3836e93002c3c6cad0ed778eea065de43",
+      "bytes": 1521
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/continuous-beta-parametric-technical-audit-agent48.md",
+      "git_blob": "6d2ff27b7d4b3cb2576496681fcfa74d8e6eaabb",
+      "sha256": "4157c4d76674d4ce38e2b1187c2983816a5070c3cb2ae1eb1e9ea56b81f946cb",
+      "bytes": 4187
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/continuous-beta-reduction-agent48.md",
+      "git_blob": "9bd3bc8ef21c204a958ddcdb04431c7d93cd2dff",
+      "sha256": "dcc8cd29472bf204ea96d0f55c8f2724fec336948b5193981f7512f8dda90540",
+      "bytes": 5870
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/general-score-dp-output.json",
+      "git_blob": "26008e82b0a3401a3661208f58fefd3261f8c4d4",
+      "sha256": "d371f63608fbdd97e1b5bc2d5dbea2bf45286d44c57c9ab0789841ba1713b5c3",
+      "bytes": 256
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/scoring-and-margin-agent48.md",
+      "git_blob": "9eab97da145832d45b058fa4bd8a5a6f8bc5b35f",
+      "sha256": "665e4592a9a0202770ebb9718af452c4d9382f7035f569e56d01943a2e86dde9",
+      "bytes": 22470
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-k3-minus-one.jsonl",
+      "git_blob": "6971368dad29aa6aa958af3aa0f520d2d00b97fd",
+      "sha256": "91c1181cfec34af0eace65dc1a0728535810ffb71f3c104d49c2718d2d6e26bf",
+      "bytes": 1433
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-k3-parametric-witnesses-checked.json",
+      "git_blob": "b1066577bd40106e0a6854961da6dd811562a91b",
+      "sha256": "9b9754a224cfaa55c8ee1b55ad34cafe439901d4a0cfbeb0b816e5e2720eff6b",
+      "bytes": 18324
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-k3-parametric.jsonl",
+      "git_blob": "30eebb7535b0794d0e22708d6e03242435baea00",
+      "sha256": "aebdcb882927b3c5bd1951a21efe4716e3d98bbbb94abbf0ecc9c8234e5a08f4",
+      "bytes": 5365
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-k3-phase-diagram-agent48.md",
+      "git_blob": "d8cb261b0084a4469fbda3a08b97961938a4db87",
+      "sha256": "fe1a1c8cf6f6eef92daad86ba19d1464398e8ae7ecd4c13ea469efd401ec926a",
+      "bytes": 12552
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-k3-plus-one.jsonl",
+      "git_blob": "60d8908396ba7ad46ae56656360cca1d9523d59a",
+      "sha256": "3799f2148ff8d65615a12d099d134c8ef7952600c69e140ec95ee5e13be1ed4b",
+      "bytes": 3491
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-k3-witnesses-checked.json",
+      "git_blob": "a9deb71a1ba93440ceb0b4ece7c3a7be1003ce90",
+      "sha256": "c1a5a828c73436fa743c444bab84871755f5e4e31d9ffe7e51a4c75c4cdc7ca3",
+      "bytes": 5336
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-length-agent48.md",
+      "git_blob": "577c145ae3d1b3c6d6e2af240878b84f82597ad6",
+      "sha256": "1d70ff8da516a54edfd5bef417724f9c5bc5d796ed7942a9ae2e03d6443b897f",
+      "bytes": 14514
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-length-technical-audit-agent48.md",
+      "git_blob": "02abfc714f0137ad997a7fc00f1d4b5cbb4072bd",
+      "sha256": "66a9c82f23471e65e7cc6e366b7c7c2bc6c85299af81fe0f2bb8a5e8e47c58d8",
+      "bytes": 6513
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/sims/check_scoring_extension.py",
+      "git_blob": "62b443a8a1f0f7c752009f554a09f786d51cdb2b",
+      "sha256": "6175b3ccb61921a5fe241e8655db2891ad622bc36f6659ba3ffbe74d2d3f4086",
+      "bytes": 5786
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/sims/general_score_dp_agent48.py",
+      "git_blob": "23549d2281cd3b7de47e07f4c1b5786088981154",
+      "sha256": "1929891896c85ed042641d7850fe8b3eef6c92b6ee63e05187f56277ea13ee21",
+      "bytes": 6389
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/sims/shifted_k3_parametric_agent48.cpp",
+      "git_blob": "b2e00dbbea8861c422cdd7cec66fbbe9fad4bdea",
+      "sha256": "b9cb9092e1c3fd072e6c91ecf41ca793f90fbbe9df8be5794b4b8cee7118372f",
+      "bytes": 6567
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/sims/shifted_k3_spectrum_agent48.py",
+      "git_blob": "2a61945f55c4a0895ce32f2d06e0cfd1bcc35c73",
+      "sha256": "51258149186b6848cb797efca21d599046fb3b7d693265557e4bdae0e920f186",
+      "bytes": 3434
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/sims/verify_shifted_k3_parametric_agent48.py",
+      "git_blob": "50037517b7609f8587300b7388b25f18257b8f64",
+      "sha256": "5957138c977cf1e18509de97364ee6004a4cdf204ce0db6ebfb1b61f96c732ad",
+      "bytes": 2600
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/sims/verify_shifted_k3_witnesses_agent48.py",
+      "git_blob": "d67e6f6bb598036ae0ec611a8fc5520e98b5fc1f",
+      "sha256": "9de548730d0170e537ec0720bde096cb811610e87f63d4ccb5ae61424fd83f04",
+      "bytes": 1918
+    },
+    {
+      "path": "problems/fair-draft-p3-spectrum/im-results/p3-completion-lemmas-agent48.txt",
+      "git_blob": "7d02300ba0d6fc2bc186825b521cd3c1245a5330",
+      "sha256": "3518d789830efb45744d98b1e7595a8304d219ea93ae4c4391451d6241ea1e16",
+      "bytes": 107
+    },
+    {
+      "path": "problems/fair-draft-p3-spectrum/im-results/p3-prefix-certificate-final-agent48.txt",
+      "git_blob": "1f02ebe203a1dabea7231087aa85940223b43e4b",
+      "sha256": "0545110b50825d712ba0adaf2f574eefe43c5e97c22deb503af37488f1cd559d",
+      "bytes": 15441
+    },
+    {
+      "path": "problems/fair-draft-p3-spectrum/im-results/prefix-completion-agent48.md",
+      "git_blob": "0a96fe74ab4c3ee8d8be027e80f08fe3f6f46142",
+      "sha256": "1db2e3aad7e9920a8f3b79043b0f2c2b72c97d56a00e54930328d6d5e9dd582b",
+      "bytes": 12510
+    },
+    {
+      "path": "problems/fair-draft-p3-spectrum/sims/p3_completion_lemmas_agent48.py",
+      "git_blob": "7d9e494422177231f7032c0d95089fb69dcd66a1",
+      "sha256": "b308970b3fad6948ec56d46d0a891bb1e1c7fa65286870d428d8394e403b4a49",
+      "bytes": 2590
+    },
+    {
+      "path": "problems/fair-draft-p3-spectrum/sims/p3_prefix_certificate_agent48.cpp",
+      "git_blob": "3c15051a7fbee046359b576e077812800b2c5c28",
+      "sha256": "0b447eef39344bab75b1b56acf04f7cff1b569742a55a546d0dab69b834919eb",
+      "bytes": 4714
+    }
+  ]
+}
