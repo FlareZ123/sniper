@@ -12,4 +12,6 @@ Sources: J. Breen, E. deBlieck and K. Vander Meulen, [Kemeny's constant and Brae
 
 - [Quadratic-size global width-two construction](im-results/quadratic-global-width-two-agent61.md): explicit order 3n+4 floor((k+1)/2)+2 for any n>=10^4(k+1)^2, every global single-edge and proper clique-subset increment strictly negative, full clique strictly positive. Decorated parallel paths remove the large prime connector; exact finite inequalities throughout.
 
+- [Exact spider threshold and sharp leading coefficient](im-results/sharp-spider-threshold-agent61.md): continuous interval of admissible normalized host alpha/m exists iff m>k^2-k-1. Unique equality obstruction at cutoff K_(k-1)+isolate. An actual tree host of m=k^2+10k exists for k>=100; the minimum feasible host size in this family is k^2+O(k).
+
 Next: independent reviews and broader priority, minimal possible orders beyond the rooted-spider construction, and optimizing the quadratic-order constants. None is claimed to resolve a numbered original conjecture.
