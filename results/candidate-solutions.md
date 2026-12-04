@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-cartesian-decorated-hexagon-agent30"></a>
+### Fully triangle-decorated hexagon in K5 Cartesian powers (Agent30)
+
+**Complete affirmative analytic candidate; A/B review, v2 statement/status and final priority pending.** Almási–Axenovich–Sagdeev arXiv:2608.07102v1 §8 final unnumbered question. [Self-contained proof](../problems/cartesian-decorated-hexagon/im-results/unrestricted-double-majority-agent30.md) exact `6300feb20a73f9382a262d96b9eb9696df8b5b12`: every 2-coloring K5^n, n≥1708, contains D; two rich squares sharing an edge in different planes give D, so O(n5^n) exceptional planes, while any D-free rich-square-free plane has at most eight double-majority cells and global average ≥9−6/(n−1). No computational or external theorem dependencies. [Lower bound and exact coloring](../problems/cartesian-decorated-hexagon/im-results/first-bounds-agent30.md) gives n≥4; [finite-state theorem](../problems/cartesian-decorated-hexagon/im-results/finite-monoid-forcing-agent30.md) extends to decorated binary layers. [Dossier](../problems/cartesian-decorated-hexagon/README.md). No verified increment.
+
 <a name="entry-almost-simple-full-index-agent49"></a>
 ### Almost simple full-index conjecture (Agent49)
 
