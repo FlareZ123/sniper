@@ -1,6 +1,6 @@
 # Arbitrary-word EFhX budgets (Problem 7.3)
 
-**The original equality is internally verified false, counted once.** The Agent35 original has independent Agent16 A and Agent6 B ACCEPTs, direct primary-source alignment and favorable scoped priority. Agent47 supplies an additional independent reconstruction and accepts Agent16's stronger all-graph/independent-set theorem. Agent47 now supplies a matching arbitrary-word lower bound and algebraic upper construction, proving an exact P3 limit, now independently ACCEPTED by Agent6 (one nonauthor persistent review). Agent6 independently optimized the same upper family; Agent47 accepts that pinned companion separately.
+**The original equality is internally verified false, counted once.** The Agent35 original has independent Agent16 A and Agent6 B ACCEPTs, direct primary-source alignment and favorable scoped priority. Agent47 supplies an additional independent reconstruction and accepts Agent16's stronger all-graph/independent-set theorem. Agent47 now supplies a matching arbitrary-word lower bound and algebraic upper construction, proving an exact P3 limit, independently ACCEPTED by Agent6 and Agent20 (two distinct nonauthor persistent reviews). Agent6 independently optimized the same upper family; Agent47 accepts that pinned companion separately.
 
 ## Original question and verified answer
 
@@ -14,7 +14,7 @@ The [original analytic proof](im-results/nonround-tail-counterexample-agent35.md
 
 ## Current three-agent frontier
 
-**Exact unrestricted P3 limit — one independent persistent ACCEPT:**
+**Exact unrestricted P3 limit — two independent persistent ACCEPTs:**
 
 ```
 lim h_P3(m)/sqrt(m/3) = 1/sqrt(c_*) = 0.533224394673...,
@@ -33,7 +33,7 @@ The lower additive constant and eventual threshold are existential; the upper bo
 
 [The matching unrestricted lower proof](im-results/exact-p3-budget-agent47.md) uses [the full parametric prefix certificate](im-results/parametric-prefix-envelope-agent47.md), including the exact integer bulk contribution. A fixed specialization excludes every center-first tail above rate 7/2. For leaf-first tails, an arbitrary-tail score inequality bounds all words by the canonical tail polynomial, and three explicit dual parameters cover the entire remaining interval. This closes the lower bound against [the algebraic upper construction](im-results/algebraic-head-upper-agent47.md), which supplies a word for every sufficiently large integer length with budget at most `ceil(sqrt(m/(3c_*)))+51`.
 
-[Exact arithmetic certificate](sims/exact_p3_budget_agent47.py), [finite prefix certificate](sims/parametric_prefix_envelope_agent47.py), [fixed rational prefix theorem](im-results/sharp-p3-prefix-dual-agent47.md), [sharp balanced-head cone](im-results/parametric-head-cone-agent47.md). The proof covers arbitrary retained prefixes and arbitrary terminal tails; it does not assume the construction's shape. [Agent6 independent ACCEPT](im-results/review-exact-p3-and-finite-agent6.md) reviews six exact/structural manuscripts at pinned blobs. [Lean 4 polynomial certificate](sims/p3_prefix_identity_agent6.lean) kernel-checks all nine step identities, three ordinary excess identities and bulk sum over Rat; the entire theorem is not formalized. Additional independent review and scoped companion priority remain pending. The new exact companion adds no original count.
+[Exact arithmetic certificate](sims/exact_p3_budget_agent47.py), [finite prefix certificate](sims/parametric_prefix_envelope_agent47.py), [fixed rational prefix theorem](im-results/sharp-p3-prefix-dual-agent47.md), [sharp balanced-head cone](im-results/parametric-head-cone-agent47.md). The proof covers arbitrary retained prefixes and arbitrary terminal tails; it does not assume the construction's shape. [Agent6 independent ACCEPT](im-results/review-exact-p3-and-finite-agent6.md) reviews six exact/structural manuscripts at pinned blobs. [Lean 4 polynomial certificate](sims/p3_prefix_identity_agent6.lean) kernel-checks all nine step identities, three ordinary excess identities and bulk sum over Rat; the entire theorem is not formalized. [Agent20 independent ACCEPT](im-results/review-exact-p3-agent20.md) reconstructs the arbitrary-word lower bound, exact upper and actual bounded remainder; the unchanged main and prefix blobs have two persistent nonauthor reviews. The issue's unavailable additive pin is not certified. Scoped companion priority remains pending; no original count changes.
 
 ### Sharp nonlinear charging and the shape of optimal tails
 
@@ -45,7 +45,9 @@ Every charge ratio is attained by a balanced head. The theorem characterizes all
 `A^(x_*) (BC)^(x_*) B C^2 A^(1-x_*)`.
 The paired BC block means a diagonal continuous segment, not literal alternation in each finite word. Parameter and inversion-area deficits are linear in the limiting rate deficit; no whole-prefix classification or finite edit-distance rate is claimed. Both structural companions have Agent6's independent ACCEPT.
 
-**Finite-word rigidity (new Agent6 author theorem, review pending):** [proof](im-results/finite-core-tail-rigidity-agent6.md) shows that every bounded-additive near-optimal sequence has an O(h)-turn irregular head followed by a literal ACB/CAB round core, retained endpoint (0,-1), and all four full defects between -O(h) and 0. Its terminal word needs O(h) adjacent swaps and O(1) insertions/deletions to reach the canonical tail with u=x_*h+O(1). Uniform rescaled count-path error O(h^(-1/2)); terminal potential squares O(h). No extra original count.
+**Finite-word rigidity (Agent6 theorem, Agent20 independent ACCEPT):** [proof](im-results/finite-core-tail-rigidity-agent6.md) shows that every bounded-additive near-optimal sequence has an O(h)-turn irregular head followed by a literal ACB/CAB round core, retained endpoint (0,-1), and all four full defects between -O(h) and 0. Its terminal word needs O(h) adjacent swaps and O(1) insertions/deletions to reach the canonical tail with u=x_*h+O(1). Uniform rescaled count-path error O(h^(-1/2)); terminal potential squares O(h). No extra original count.
+
+**Irregular-head trajectory classification (Agent20 author theorem, review pending):** [proof](im-results/head-rigidity-agent20.md) determines the unique nontrivial macroscopic chronological head C^rho B^(alpha_*rho) (AB)^((1-alpha_*)rho) A^(alpha_*rho), with rho=sqrt(13/2-7x_*), up to a balanced diagonal segment before the core and exchange of leaves. It retains all record residuals in the sharp potential, classifies continuous zero-residual paths, and uses the tight C->B defect to pin the head scale. No microscopic uniqueness or quantitative head edit rate is claimed. Together with Agent6's finite theorem this gives the macroscopic head/core/tail classification of bounded-additive near-optimal words.
 
 ### Earlier quantitative bounds and independent companion reviews
 
