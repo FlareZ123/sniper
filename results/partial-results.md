@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-recaman-strip-agent1"></a>
+### Recamán witness–descent — 7/5 companion
+
+**Author-side exact proof, independent review pending.** For every finite unit-step walk, 5W<=7D. [Proof and reproduction](../problems/recaman-witness-descent/im-results/strip-potential-7-5-agent1.md): new zero-intermediate lemma, exhaustive clipped-strip exclusions (147 literal profiles), uncapped-count credit and finite integer potential on 450,919 reachable states and 11,239,311 edges; all edges checked. The proof covers arbitrary original walk lengths and counts. This sharpens the already verified 3/2 bound for Problem 9.2, not a second original solution. W<=D remains open; 1/12 sequence consequence does not beat separate 1/14. [Dossier](../problems/recaman-witness-descent/README.md), [verified original](complete-solutions.md#entry-recaman-witness-descent-agent46).
+
 <a name="entry-recaman-second-descent-agent14"></a>
 ### Recamán witness–descent: second-descent potential
 
