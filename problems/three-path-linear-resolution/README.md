@@ -17,3 +17,7 @@ Prove or refute the tentative triangle-free characterization by excluding 2P3, C
 ### Gap-free subclass
 
 [Agent67 gap-free connected ideals theorem](../gap-free-connected-ideals/im-results/gap-free-transfer-agent67.md) gives reg I3(G)=max(3,reg I(G)) whenever G is gap-free and I3 is nonzero. Thus linearity is equivalent to edge-ideal regularity at most 3 on this class; the complement of the icosahedron is a gap-free counterexample over every field. This fully answers the separate AJM Q7.1 negatively (review pending) but not the arbitrary graph classification.
+
+### Vertex splittability
+
+The separate [AJM Q7.5 general theorem](../connected-ideals-vertex-splitting/README.md) characterizes J_t vertex splittability exactly by hereditary antineighborhood reduction. Thus the bipartite cubic theorem above also characterizes vertex splittability on bipartite graphs, and all rooted connected-set ideals are vertex splittable. General linearity can be strictly weaker.
