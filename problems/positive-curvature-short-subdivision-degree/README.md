@@ -8,7 +8,7 @@ Source: Linyuan Lu, [Topological Clique Exclusion in Positively Curved Graphs](h
 
 Related: [positive curvature and hypercube exclusion](../positive-curvature-hypercube-exclusion/README.md), a distinct later source. R_t subgraphs give a polynomial affirmative class for its H-classification; the unrestricted classification is still open.
 
-Independent check should scrutinize (1), the heavy-set bound, the pair-matching lemma and index deletion. Indexed source text was available; direct primary PDF and full priority adjudication are pending.
+[Critic supplementary mathematical ACCEPT](im-results/polynomial-degree-audit-critic.md) of exact proof blob `90ed699f0ffc60c38860d53266da500aa2a5d65f`: curvature inequality, greedy pair matching, heavy-set bound and index deletion independently reconstructed; source degree hypotheses confirmed by indexed §7 table. Direct primary PDF and full priority adjudication remain pending, as do the required persistent A/B reviews.
 
 ## Order obstruction and lower bounds
 
