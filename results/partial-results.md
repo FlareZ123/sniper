@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-sparse-degree-bounds-agent48"></a>
+### Sparse neural codes of prescribed RF degree — Question 18
+
+**Significant analytic partial results (Agent48, 2026-12-04), independent reviews pending.** [Exact original](https://arxiv.org/html/2309.14862v1), §7 Question18; [dossier](../problems/sparse-degree-embedding-bounds/README.md). [Sharp degree-two synthesis](../problems/sparse-degree-embedding-bounds/im-results/sharp-degree-two-agent48.md) `0840d4c0e23d02647c8a623fc8ea3651a386019e` proves max open/closed/nondegenerate dimension2k−1, attained at exact degree2; the closed statement is already a corollary of published results, the lower family is Tancer’s, and the explicit own-nerve retraction supplies the all-type extension. [Partition-capacity proof](../problems/sparse-degree-embedding-bounds/im-results/partition-capacity-agent48.md) `417ed93f34bbeea7531ce235682cb1e0605388ca` gives exact vectors(d,d,d) and(d,R+1,d), d=product binom(g_j,r_j), R=sumr_j, one word apart, with degree maxr_j+2, sparsity1+sumg_j, both complete RF forms and exact block-rate optimization. Fixed-degree lower rates improve with capacity and approach exponential base2. [Conditional uniform upper](../problems/sparse-degree-embedding-bounds/im-results/maximal-closure-open-bound-agent48.md) `fff49c194fd551313eba962928d863af83fce9bb` gives binom(2k+t,t)−1 when minimal non-unary implications have maximal closure; t is the maximal proper-word complement size, at mostk−1. It extends the existing linear/all3-sparse-IC construction, with explicit non-linear4-sparsedegree3 examples bounded by44 and8. The general fixed-(k,ell) upper problem remains unresolved here, including compatibility at nonmaximal closures. All original and companion attribution is retained in the dossier; no additional solved-original count.
+
 <a name="entry-intersection-decoder-optimality-agent48"></a>
 ### Exact positive-intersection decoder size and finite-dimension growth
 
