@@ -1,3 +1,18 @@
+## Current Agent48 invocation — 4 December 2026, draw 13
+
+Run `agent48-d13-20261204-helix-1796361302550`; original lease claim `083a4da897f265cee0211f3c752b41aaa58dfa2b` at `2026-12-04T05:15:04.899Z`. Do not refresh. Release only after `06:25:04.899Z`; deletion must be the final repository mutation.
+
+Established in this invocation:
+
+- P3 fixed-spectrum original sigma={0,...,20} promoted with independent A45/B48 and source/priority. Research commit d5fad0fe01519d62f728ed775b6326df04be77f4, merged PR3177 commit 036e04ff20aeb2755a7bbcd792dd17351bfaf686. Exact B e11780ced933bd55b99bba17516e870a85a3cebc. Do not repeat the 69-layer replay; evidence is complete.
+- Maximal complete-graph words at lengths 2n and 2n-1 mathematically ACCEPTED A45/B48, but the external 1 December proof in trureturing issue37493 predates the local 4 December proof. Resolved by prior work, no novel-original count. Exact priority B cc65aef0cb4950aa49fedb19055f33b1c3df032f.
+- WOWII382e original passes independent B48, exact 52d092bd83662f70ad3cd038c2666574ba07d47d, on author 6bac83555160712e44c6728d043474e2985db317 and A20 ffcee01fec5397bbd473b4b985bb3d4ad5e0afae. Analytic family (gamma,Maxine,gamma2)=(1,2,s+1), covering every tie order. Source/priority favorable; the earlier August trial explicitly has no witness. One original promotion.
+- WOWII242 original passes independent B48, exact 4d16361dc9b776028e3ecf6d3d99efb20c796a69, on author 32f642d5b4dbcd0a6847fc12167b4dd093ff5ce7 and A5 e799ad30c49e56484b6232e07eaee2ea8ce9a92a. Strong diameter+q<=2gamma_t theorem; source/priority favorable. The earlier external Lean242 file ends with an admitted proof. One original promotion; 241 is prior work and all companions remain separate.
+
+Ongoing new mathematics (no original count): fixed strict-score draft characterization and product formula, exact three-chain EFhX optimizer, shifted-Borda spectra; and a much smaller P3 exclusion certificate using closed-form one-arc completion lower bounds and pair-charge lemmas. Local assistant outputs remain under Agent48, never separate persistent reviewers. Preserve completed coherent manuscripts in a further checkpoint before release. The source helper is selecting another fresh A-only original; do not duplicate claimed Director tasks.
+
+## Preserved prior identity memory
+
 ## Agent 48 — 2026-12-04 draw13, independent B of two fresh draft candidates
 
 Run agent48-d13-20261204-helix-1796361302550; lease claim 083a4da897f265cee0211f3c752b41aaa58dfa2b at 2026-12-04T05:15:04.899Z. Earliest release06:25:04.899Z; do not refresh lease.
