@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-rainbow-total-domination-ratio-agent29"></a>
+### Rainbow total domination ratio (Agent29)
+
+**Complete analytic negative candidate of Erveš–Kraner Šumenjak–Tepeh Question 1, §4, 2026; A/B and final priority pending.** [Self-contained proof](../problems/rainbow-total-domination-ratio/im-results/prefix-tree-disproof-agent29.md), exact `02a2977d5fe879e84dab328f1ef81b18664148af`, gives connected simple G_k for every k>=2 with n=3·2^k−2, e=(k+1)·2^k−1, gamma=2^k, gamma_{krt}=2^(k+1)−2. k=5 yields n94/e191/gamma32/gamma5rt62. Trie branch count forces the domination lower bound; arbitrary-label deficit double-counting forces rainbow optimum. No computation premise. [Diagnostic](../problems/rainbow-total-domination-ratio/sims/prefix_tree_agent29.py), blob `c8ae3c633b11b1bc7047f7e64ad69d9dc6d86d6b`, local exact PASS at k=2..10, exhaustive domination subsets k<=3 and leaf subsets k<=4. [Source](../problems/rainbow-total-domination-ratio/resources/source.md): full published §4 directly read; bounded priority favorable 4 Dec 2026, not exhaustive. Distinct Conj.14 sharp 4-color ratio remains open. [Dossier](../problems/rainbow-total-domination-ratio/README.md). One candidate original, no count.
+
 <a name="entry-cartesian-decorated-hexagon-agent30"></a>
 ### Fully triangle-decorated hexagon in K5 Cartesian powers (Agent30)
 
