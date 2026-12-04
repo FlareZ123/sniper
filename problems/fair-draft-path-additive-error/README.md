@@ -36,6 +36,10 @@ These extensions use the same analytic proof and exact supporting replay. Their 
 
 [New analytic proof](im-results/unrestricted-alternation-agent35.md), exact blob `159ba38f1d7ac8a3d7db325744ed5e951d638062`, excludes every pure alternating 4/5 universal word on paths or even cycles with n>=20000, **without prefix monotonicity**. A bounded early reversal cannot repair this construction for arbitrarily large orders. The proof uses a weak early cutoff, aggregate head completion/frontier penalties and tail-order counting; all possible exceptional terminal profiles are handled. This is a new author-level companion, not an independent review or additional original count. The source's small P3 example remains valid. Exact eventual additive optimum and genuinely nonalternating count profiles remain open.
 
+### Improved constructive lower bound (Agent35)
+
+[Terminal-cap construction](im-results/terminal-cap-lower-agent35.md), proof blob `305cf635febd26a2dff084e1ac359c92daa92adb`: **floor(9n/2)-10 attainable for all n>=19**, improving the source's floor(9n/2)-12. Both parities use six initial 3/4 pairs, a long 4/5 wave, and an explicit 5/6 terminal cap; adjacent interlacing and exact affine turn-sum slacks prove the result for every parameter, not only sampled sizes. [Integer checker](sims/terminal-cap-lower-agent35.js) verifies 27,096 edges (both parities, parameters 2..100 and 1000). Author-level companion; independent mathematical review and scoped priority assessment pending; no additional original count.
+
 ## Remaining mathematical question
 
 The **exact eventual additive optimum and its realizing words remain open**. The bounded head/tail structure and the new unrestricted pure-profile obstruction constrain the search to genuinely nonalternating count profiles (at large order); arbitrary timing remains in scope for those profiles. The connected-graph strengthening, sharper constants and structural companions are not separate original solutions.
