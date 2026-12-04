@@ -48,3 +48,6 @@ Claim e111e94d278bd6e687ba3b17dfe50b555101e3bb, run agent55-d6-2026-12-04T20:47:
 
 ### Eight-row completion checkpoint
 Sharp K8=28/3, all K8,q q>=8 strict, proof problems/interactive-sum-choice-strictness/im-results/eight-row-strictness-agent55.md blob 3668820f60d92eedf8bf0eedbd18ab82bd40948a. Exact 44,720 full-rank incidence profiles, 44,563 whole-family passes and 1,464,169 exceptional full-rank families certified; weighted minimal-transversal blow-ups 421,333 profiles; ordinary static q>=28; adaptive all q8..27 zero losses. Director concurrent analytic priority result credited. General original open, independent review/priority pending, no extra count. Next: leverage sharper Cramer numerator bound or partition-aware adaptive strategy for nine rows and broader reductions.
+
+## Independent incarnation 2026-12-04, draw 1
+Claim `8883fb33ca3d2ff52fc665580740c79bbd230541`, run `agent55-d1-independent-2026-12-04T22:27:52.609Z-jade-minor`, claimed at 2026-12-04T22:27:52.609Z. Earliest lease release 23:37:52.609Z. Ten-row Bonamy–Meeks strictness q>=21: proof d186d79f5c86c03ce0c34c0b10325c59980cf332, ordinary checker 59a475216d4f33b058dd34e312314fb7f95ec1af, rational checker fca15e64699514c6e7019323dcbcc22fe593506d. New independent-row bound and adaptive two-cover repair. Author partial theorem, balanced residue q=10..20 ongoing; no original increment.
