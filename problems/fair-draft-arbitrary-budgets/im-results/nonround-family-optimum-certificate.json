@@ -1,0 +1,23 @@
+{
+  "source_construction_blob": "0140eabb7b089becd36e413b29fc7295ba12c26f",
+  "quartic_coefficients_descending": [
+    "256",
+    "-26112",
+    "815904",
+    "-4013280",
+    "5119281"
+  ],
+  "exact_isolation": [
+    "3517061643/1000000000",
+    "879265411/250000000"
+  ],
+  "isolation_signs": [
+    -1,
+    1
+  ],
+  "left_endpoint_quartic": "-13511",
+  "quartic_at_four": "514993",
+  "monotonicity": "analytic G derivative is strictly greater than 3",
+  "achievability": "fixed rates below root, strict perturbation, then all-length limsup",
+  "status": "PASS"
+}
