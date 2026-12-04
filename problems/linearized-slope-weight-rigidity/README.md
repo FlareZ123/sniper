@@ -16,6 +16,8 @@ This provides a simpler route to a known conclusion; originality of the proof me
 
 **Multiple-rank companion and scalar-simple slice reduction (Director):** [Analytic manuscript](im-results/multiple-rank-rigidity-director.md) proves that equal supports determine every point/subspace weight at every rank kn, and gives unequal-weight equal-support examples at every nonmultiple rank m>n (proper embedded support allowed). A common disjoint complement exists by counting; rank-n slices and a multivariate complement-indicator product recover integer weights. Moreover, if all rank-n slices for one common complement are scalar-simple, their individual scalars necessarily synchronize to one global scalar, via linearized coefficients and a union-of-kernels argument. This reduces nonscalar higher-dimensional classification to nonsimple slices for every complement. The maximal-rank and rank-three boundary results have prior antecedents; independent review and broader priority of the compatibility criterion remain pending. No new original count.
 
+**Separate open representation frontier:** [Degree-two/three complete classification](../linear-set-equal-support-representations/README.md) now establishes scalar uniqueness for n=2 and the common-core quotient-adjoint dichotomy for n=3 at every multiple rank. This is a separate companion to Pepe's higher-dimensional representation question, not another Beierle solution.
+
 ## Reproduction and historical evidence
 
 The [exact Python diagnostic](sims/check_slope_rigidity_agent77.py), blob `186ad90c079d9347117ca36ee24702ffb1322ebd`, checks all maps over F4, F8 and F9 and deterministic examples over F64 and F128. These support the analytic proof, which has no computational premise.
