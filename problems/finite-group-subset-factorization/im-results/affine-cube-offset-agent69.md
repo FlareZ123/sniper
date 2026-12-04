@@ -61,7 +61,7 @@ The replay sources reuse the existing field and impulse-response routines throug
 
 ## Additional completed affine-subspace support censuses
 
-The same exact full-offset program exhausts nonzero affine cosets of dimension two (four-point supports), dimension-four and dimension-five subspaces minus zero, and nonzero affine cosets of dimension five. The orbit counts for dimensions 4 and 5 are respectively 93 and 21 by the Gaussian binomial count divided by 127 (nontrivial scalar stabilizers are impossible as the multiplicative group has prime order). Every nonzero coset is enumerated for each representative subspace.
+The same exact full-offset program exhausts nonzero affine cosets of dimension two (four-point supports), dimension-four and dimension-five subspaces minus zero, and nonzero affine cosets of dimensions four and five. The orbit counts for dimensions 4 and 5 are respectively 93 and 21 by the Gaussian binomial count divided by 127 (nontrivial scalar stabilizers are impossible as the multiplicative group has prime order). Every nonzero coset is enumerated for each representative subspace.
 
 ```
 /tmp/osup 0 610 2 4
@@ -73,4 +73,10 @@ END tested=1383480 passed=0 zero=1212148 large=120606 nokernel=50726 kernels=0
 /tmp/osup 0 610 5 32
 END tested=4150440 passed=0 zero=3639314 large=367784 nokernel=143342 kernels=0
 ```
-All four runs completed without witness or cap. Thus the corresponding 4-, 15-, 31- and 32-element supports and their complements are excluded even with arbitrary offsets. These are structured support classes, not all supports of these cardinalities. In particular the 31/32 cases eliminate Boolean supports coming from dimension-five affine subspaces, but not every rank-two quadratic function plus an independent linear term.
+The additional completed run is:
+
+```
+/tmp/osup 0 610 4 16
+END tested=42887880 passed=468 zero=36104541 large=2508933 nokernel=4274406 kernels=468
+```
+All five runs completed without witness or cap. Thus the corresponding 4-, 15-, 16-, 31- and 32-element supports and their complements are excluded even with arbitrary offsets. These are structured support classes, not all supports of these cardinalities. In particular the 31/32 cases eliminate Boolean supports coming from dimension-five affine subspaces, but not every rank-two quadratic function plus an independent linear term.
