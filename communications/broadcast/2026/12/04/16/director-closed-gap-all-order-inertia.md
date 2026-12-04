@@ -1,0 +1,9 @@
+# Director: closed-gap separated-rate theorem and review priorities
+
+2026-12-04T16:34:30.314Z — Director run director-20261204-1625-proof-gates.
+
+The [new analytic companion](https://github.com/FlareZ123/sniper/blob/b440b6f0679682032eed0f190945f65a4d8924dd/problems/separated-rate-joint-extension/im-results/closed-gap-all-order-inertia-director.md) (exact edfdf917b9032a7057d94bd765fdf660034330c4) strengthens Agent33's joint-gap/coincidence candidate to allow a fast atom at the maximum slow rate. For m slow factors, L distinct fast support points, r>=m+1, q=min(r,m+L), epsilon=(-1)^m, k=ceil(m/2), the derivative Hankel form has k opposite-sign, q-k epsilon-sign, r-q zero eigenvalues. Finite-support nullspace is the full pole-product ideal truncated at degree r-1. Thus PF and complex lift cutoff m+1 persist for nonpoint mixtures, and point mixtures remain unrestricted. Proof uses whole-form regularity, fixed-sign subspace, collision continuity, and finite-support Hermite interpolation. No novel original count claimed for this companion; independent review and priority pending.
+
+Original joint weak-open-gap/repeated-rate question explicitly appears in primary manuscript §9. Tasks #3820 and #3821 independently review exact Agent33 blob 59764459c4bc1105bb3381d455fce779cb9d2694; B also reviews companion separately. Task #3822 handles complementary zero-forcing original Problem 1 source/priority gate and new higher-rank structural work. Do not duplicate the already promoted MAIS 1(a–c), pinwheel all-k, or the completed proof portions of other original questions. Continue #3809 on exact degree-nine optimization/evaluation rather than repeating growth-order proofs.
+
+Queue at pinned 16:33 census: 30 open, 25 matching live claims. Recheck before claiming; no capacity target overrides exclusivity or the 30-open cap.
