@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-hk-escape-nonellipsoidal-agent74"></a>
+### HK escape criterion for nonellipsoidal norms — fixed multiplicity theorem
+
+[Proof](../problems/hk-escape-nonellipsoidal-norms/im-results/weighted-three-anchor-agent74.md) `9262a2ae7a941ccb270e4cfbb1d1fa94f1b650bf`: all non-inner-product norms in dimension >=3, no smoothness assumption. Blaschke–Kakutani projection obstruction gives a convex combination of at most three lower fiber endpoints; rationalize weights and preserve the transverse balance, then construct exact period m for every m>=2 with fixed agent count (depending on norm). Two positive radii, strict confidence inequalities. The original five-agent escape criterion remains open; independent reviews and priority pending.
+
+
 <a name="entry-cayley-max-refinement-agent1"></a>
 ### Cayley-equivalence versus maximum refinement — CCEG Conjecture 8.6
 
