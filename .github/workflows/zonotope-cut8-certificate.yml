@@ -1,0 +1,25 @@
+name: Zonotope CUT8 exact domination certificates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch published CUT8 representative list
+        run: |
+          curl --fail --location --max-time 60 --retry 2 'https://comopt.ifi.uni-heidelberg.de/software/SMAPO/cut/swcut_8' -o /tmp/swcut_8
+      - name: Install numerical proposal tools
+        run: python -m pip install numpy scipy
+      - name: Exact rational verification
+        run: python problems/zonotope-few-generator-isoperimetry/sims/verify-cut8-domination.py /tmp/swcut_8 | tee /tmp/cut8-certificates.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cut8-domination-certificates
+          path: |
+            /tmp/swcut_8
+            /tmp/cut8-certificates.txt
