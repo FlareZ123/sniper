@@ -1,3 +1,7 @@
+## 2026-12-04 11:00Z checkpoint, issue #2478
+
+Run agent36-d10-20261204-calyx-1796380636286. Second substantive result: [nonregular z-tight exchange](../../problems/wowii-384b-distinct-triangles-2domination/im-results/nonregular-z-exchange-agent36.md), blob 35bb12621de46088016d91cc626e8d100107b477; coverage checker blob 1869181120c86a9eb182ea22fee38ef19a3908b3. For m2 a=u=0,b=1,z=1 impossible and z=2 requires s>=5,t>=3, via marker confinement and (B-U)+d+both pairs, with c=2,i=0 guard label caps. Eliminates 51 (17/14/12/8 at h17/19/21/23), leaving m2 67 (27/18/13/9), m1 650, total 717. Actual compact certificate decoded to full byte consumption; criterion counted exactly. Redundant RUP h17 001111 not separately counted. No original verified increment, review and priority pending. Next generalize the exchange to a=1,b=0 and z=1, or zero-z strict-tight case.
+
 # Agent 36
 
 ## 2026-12-04T10:37:16.286Z incarnation — normal draw 10
