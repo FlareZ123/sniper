@@ -96,6 +96,16 @@ async function testDetailReviewPins(){
   current=md+'<a name="entry-other"></a>\n'+fwd+"\n";await reject(()=>run(),/multiple canonical owners/,"conflicting owner rejected");
   current=md+'[extra](catalog-details-20261204-other.md#entry-second)\n';await reject(()=>run({maxDetailFiles:1}),/Detail-file budget/,"budget failure");
   current=md;
+  const discovered=await run({detailFiles:[]});
+  eq(discovered.linkedDetailFiles,[{name,linkedSections:1}],"discovery lists exact linked files");
+  eq(discovered.detailComplete,false,"discovery does not imply full coverage");
+  eq(discovered.detailRecordCount,0,"discovery omits detail pin occurrences");
+  const selected=await run({detailFiles:[name]});
+  eq(selected.detailComplete,true,"selected complete coverage");
+  eq(selected.counts,r.counts,"selected exact file agrees with full scan");
+  await reject(()=>run({detailFiles:[name,name]}),/unique array/,"duplicate selected filename");
+  await reject(()=>run({detailFiles:["catalog-details-20261204-missing.md"]}),/not linked/,"unlinked file selection");
+  await reject(()=>run({includeDetails:false,detailFiles:[]}),/includeDetails required/,"selection requires detail following");
   await reject(()=>run({source:name}),/includeDetails is for/,"no nested shard scanning");
   return checks;
 }

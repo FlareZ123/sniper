@@ -80,7 +80,7 @@ function reviewPinDetailRecords(source, markdown, canonicalPath, linkedAnchors) 
   return {records,malformed};
 }
 
-async function catalogReviewPins({source="candidate",revision=null,prefix="problems",status="attention",offset=0,limit=20,maxTreeRequests=120,includeDetails=false,maxDetailFiles=24}={},client=tools,indexClient=client){
+async function catalogReviewPins({source="candidate",revision=null,prefix="problems",status="attention",offset=0,limit=20,maxTreeRequests=120,includeDetails=false,maxDetailFiles=24,detailFiles=null}={},client=tools,indexClient=client){
   const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository;
   const sources={portfolio:"problems/README.md",root:"results/README.md",complete:"results/complete-solutions.md",candidate:"results/candidate-solutions.md",partial:"results/partial-results.md",extended:"results/extended-synthesis.md",current:"results/current-findings-detail.md"};
   const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
@@ -88,6 +88,7 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
   if((!Object.prototype.hasOwnProperty.call(sources,source)&&!directDetail)||revision!==null&&!sha(revision))throw Error("Choose a canonical source or exact detail shard filename and optional full lowercase revision");
   if(typeof includeDetails!=="boolean"||includeDetails&&!["candidate","partial","current"].includes(source)||!Number.isSafeInteger(maxDetailFiles)||maxDetailFiles<1||maxDetailFiles>64)
     throw Error("includeDetails is for candidate, partial or current; maxDetailFiles must be 1..64");
+  if(detailFiles!==null&&(!includeDetails||!Array.isArray(detailFiles)||detailFiles.length>maxDetailFiles||new Set(detailFiles).size!==detailFiles.length||detailFiles.some(n=>typeof n!=="string"||!/^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(n))))throw Error("detailFiles must be a unique array of exact linked shard filenames (includeDetails required) within the detail-file budget");
   if(typeof prefix!=="string"||!/^problems(?:\/[A-Za-z0-9_.-]+)*$/.test(prefix)||prefix.split("/").some(x=>x==="."||x===".."))throw Error("Use problems or an exact problem-relative path prefix");
   if(!["attention","all","match","different","missing","notBlob","historical"].includes(status)||!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>50||!Number.isSafeInteger(maxTreeRequests)||maxTreeRequests<1||maxTreeRequests>250)throw Error("Invalid status, page or tree request budget");
   if(offset>0&&revision===null)throw Error("Pagination requires the original immutable revision");
@@ -130,7 +131,18 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
   async function readSource(p){
     const entry=await lookup(p);
     if(entry?.type!=="blob")throw Error("Census source is not a tracked blob: "+p);
-    const f=(await indexClient.mcp__GitHub__fetch_file({repository_full_name:repository,path:p,ref:rev})).result;
+    let f;
+    // If the documented immutable-reader functions were pasted together,
+    // use the already resolved tracked blob directly, avoiding a second walk
+    // of the commit and results trees for every canonical source.
+    if(typeof gitTextBlobIdentity==="function"&&typeof client.mcp__GitHub__fetch_blob==="function"){
+      if(!Number.isSafeInteger(entry.size)||entry.size<0||entry.size>4*1024*1024)
+        throw Error("Source exceeds immutable text-reader byte bound: "+p);
+      const content=(await client.mcp__GitHub__fetch_blob({repository_full_name:repository,blob_sha:entry.sha})).result?.content;
+      const identity=gitTextBlobIdentity(content);
+      if(identity.sha!==entry.sha||identity.size!==entry.size)throw Error("Census source blob identity mismatch: "+p);
+      f={sha:entry.sha,content,encoding:"utf-8"};
+    }else f=(await indexClient.mcp__GitHub__fetch_file({repository_full_name:repository,path:p,ref:rev})).result;
     if(!f||f.sha!==entry.sha||typeof f.content!=="string"||f.encoding!=="utf-8"||f.git_lfs_pointer||f.content.includes("\0")||f.content.startsWith("version https://git-lfs.github.com/spec/v1"))throw Error("Incomplete or inconsistent canonical/source response: "+p);
     // Compare pinned blob metadata and exact UTF-8 byte length. The optional
     // immutable index reader also hash-checks canonical source text.
@@ -140,12 +152,15 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
     return f;
   }
   const file=await readSource(path);
-  const parsed=reviewPinRecords(path,file.content), detailCoverage=[];
+  const parsed=reviewPinRecords(path,file.content), detailCoverage=[], linkedDetailFiles=[];
   const primaryRecordCount=parsed.records.length;
   if(includeDetails){
     const links=reviewPinDetailLinks(file.content);
-    if(links.size>maxDetailFiles)throw Error("Detail-file budget exhausted; increase maxDetailFiles or audit exact detail filenames at this revision");
-    for(const [name,anchors] of links){
+    for(const [name,anchors] of links)linkedDetailFiles.push({name,linkedSections:anchors.size});
+    if(detailFiles!==null)for(const name of detailFiles)if(!links.has(name))throw Error("Requested detail file is not linked from this source: "+name);
+    const selectedLinks=detailFiles===null?[...links]:[...links].filter(([name])=>detailFiles.includes(name));
+    if(selectedLinks.length>maxDetailFiles)throw Error("Detail-file budget exhausted; select a bounded detailFiles array or audit exact detail filenames at this revision");
+    for(const [name,anchors] of selectedLinks){
       const p="results/"+name, f=await readSource(p), detail=reviewPinDetailRecords(p,f.content,path,anchors);
       parsed.malformed+=detail.malformed;
       for(const r of detail.records)parsed.records.push({...r,sourcePath:p,sourceBlob:f.sha});
@@ -171,10 +186,10 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
   });
   const filtered=rows.filter(r=>status==="all"||status===r.status||status==="attention"&&["different","missing","notBlob"].includes(r.status));
   if(offset>filtered.length)throw Error("Offset exceeds filtered pin count");
-  return {revision:rev,source,path,sourceBlob:file.sha,prefix,status,includeDetails,detailCoverage,primaryRecordCount,detailRecordCount:parsed.records.length-primaryRecordCount,treeRequests:requests,uniqueLocalTargets:targets.length,counts,
+  return {revision:rev,source,path,sourceBlob:file.sha,prefix,status,includeDetails,detailCoverage,linkedDetailFiles,detailComplete:includeDetails&&detailCoverage.length===linkedDetailFiles.length,primaryRecordCount,detailRecordCount:parsed.records.length-primaryRecordCount,treeRequests:requests,uniqueLocalTargets:targets.length,counts,
     historicalExcludedByPrefix:prefix==="problems"?0:parsed.records.filter(r=>r.kind==="historical").length,malformedLocalPinPathsSkipped:parsed.malformed,
     page:{offset,limit,total:filtered.length,nextOffset:offset+limit<filtered.length?offset+limit:null},rows:filtered.slice(offset,offset+limit),
-    note:"Explicit adjacent full blob pin occurrences only, including repeats across sources. Optional one-hop detail coverage is limited to exact forward-linked sections with matching canonical backlinks. Historical links are unverified and counted separately (whole problems scope only). Different/missing/notBlob are revision handoffs, not mathematical verdicts. No inference about unpaired hashes, review independence or verified solution counts."};
+    note:"Explicit adjacent full blob pin occurrences only, including repeats across sources. Optional one-hop detail coverage is limited to exact forward-linked sections with matching canonical backlinks; detailComplete is false when linked files were not selected or detail following was disabled. Historical links are unverified and counted separately (whole problems scope only). Different/missing/notBlob are revision handoffs, not mathematical verdicts. No inference about unpaired hashes, review independence or verified solution counts."};
 }
 
 if (typeof module !== "undefined") module.exports={reviewPinRecords,reviewPinVisibleLines,reviewPinDetailLinks,reviewPinDetailRecords,catalogReviewPins};
