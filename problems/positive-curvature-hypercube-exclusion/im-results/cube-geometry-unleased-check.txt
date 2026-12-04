@@ -1,0 +1,28 @@
+E 2 anchored Q3,Q4 0 0
+E 4 anchored Q3,Q4 4 1
+quotient closure 4 (4, 6)
+E 8 anchored Q3,Q4 0 0
+non-subfield closure 8 (2, 28)
+E 16 anchored Q3,Q4 80 20
+quotient closure 16 (4, 120)
+non-subfield closure 16 (2, 120)
+E 32 anchored Q3,Q4 0 0
+non-subfield closure 32 (2, 496)
+E 64 anchored Q3,Q4 1344 336
+quotient closure 64 (4, 2016)
+non-subfield closure 64 (2, 2016)
+B 3 anchored Q3,Q4 1 0
+B 5 anchored Q3,Q4 0 0
+B 7 anchored Q3,Q4 14 0
+B 11 anchored Q3,Q4 0 0
+B 13 anchored Q3,Q4 52 0
+B 17 anchored Q3,Q4 0 0
+B 19 anchored Q3,Q4 114 0
+B 23 anchored Q3,Q4 0 0
+B 29 anchored Q3,Q4 0 0
+B 31 anchored Q3,Q4 310 0
+B 9 anchored Q3,Q4 12 0
+B 25 anchored Q3,Q4 200 0
+B 27 anchored Q3,Q4 117 0
+B 49 anchored Q3,Q4 784 0
+PASS
