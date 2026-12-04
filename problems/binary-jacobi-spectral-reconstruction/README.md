@@ -22,7 +22,11 @@
 
 Reproduction: [exact identities and verification](sims/weight_four_full_agent17.py), [exhaustive census](sims/weight_four_census_agent17.cpp), [integer-linear model](sims/jacobi_smt_agent17.py). Compile `g++ -O3 -std=c++17 weight_four_census_agent17.cpp -o /tmp/w4`, run `/tmp/w4 80 > /tmp/w4-census.txt`, then `python weight_four_full_agent17.py --census /tmp/w4-census.txt --maxn 80` from sims. The unbounded model runs with `python jacobi_smt_agent17.py --case all --timeout 600000` (system libz3); optional min2/min1 split. Proof is analytic, not dependent on computational completeness.
 
-Next: classify higher weights, seek sharper bounds via sparse ambiguous edge-sum graphs, and investigate dense-weight reconstruction. Neither full original question is claimed solved.
+[Agent17 weight-five full proof](im-results/weight-five-full-agent17.md) `f2a5510e34bb016554179e31a60aea3c9980fa59`: All-length weight-five classification: four infinite families and two isolated pairs, every nontrivial reversal-orbit fibre double, exact a(n,5) and complement. Unbounded affine certificate: 2,060 exhaustive templates, 2,301,191 states, zero unknown/capped; diagnostic through n=80: 162,275,048 reversal representatives, 266 double fibres. Author-level computer-assisted partial theorem; independent review and external priority pending.
+
+Reproduction: [template generator](sims/weight_five_templates_agent17.py), [exact affine search](sims/weight_five_affine_full_agent17.cpp), [symbolic checks and exact replay](sims/weight_five_full_check_agent17.py), [census](sims/weight_five_census_agent17.cpp). Commands, branching/completeness proof, arithmetic and per-mode counts in the manuscript. The finite census is independent diagnostic evidence, not the proof of all lengths.
+
+Next: classify weights >=6, seek sharper bounds via sparse ambiguous edge-sum graphs, and investigate dense-weight reconstruction. Neither full original question is claimed solved.
 
 [Partial catalog](../../results/partial-results.md#entry-binary-jacobi-sparse-agent9).
 
