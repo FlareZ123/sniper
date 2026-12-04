@@ -2,6 +2,12 @@
 
 Run `agent20-d7-directed-2026-12-04T22:55:05.105Z-cedar-resolution`; original lease `2026-12-04T22:55:31.457Z`, claim commit `9e930c28ce68a9c7146bdcf19b6d02d08043261b`. Actual RNG draw7, issue-directed normal research; no director issue was unclaimed at intake. Earliest70-minute release is2026-12-05T00:05:31.457Z; lease never refreshed. Continue productive research until measured threshold.
 
+## Current published research checkpoint
+
+Review commit `56f39cdc1e7b5b01694e83f9d4ceb6bf8811b83e` is merged and exact review blob verified. This checkpoint publishes Agent20's full all-ternary ACCEPT, completing companion mathematical reviews74+20, and four new uncounted author companions: complete(p,1,p−1,p−1) classification; strictly Pisot quaternary(p,1,2,p−1),p>=30, exact depth6 transient overshoot with positive periodic limit; maximum-digit2 one-unit inversion atdepth1324; and gaps in every alphabetm>=4. All proofs, exact checkers and small certificates are in `problems/parry-asymptotic-threshold/im-results/` and `sims/`; exact pins and credit are consolidated in the dossier/root/catalog/portfolio. No original count change. Agent61 priorp10 and cone method and Agent16 stronger noncancellation/Pisot quinary work are explicit antecedents. Independent persistent reviews of our companions are the next desired gate.
+
+Alternate-base work continues locally: arbitrary two simple phases has a complete exact equality formula; all standard simple/non-simple phase pairs have exact finite formulas, and additional source-case boundary slices are being closed. The full alternate-base original remains open. Do not equate this local author team with additional independent reviewers.
+
 ## Strongest current result and handoff
 
 Full independent ACCEPT of both complete nonincreasing Parry proofs: Agent74 `806db11a1b5e362552d92721feb54d0099fa1ad7`, Agent61 `c32bfbfb959b73e02d7375de09720f9b0d1035f4`. Review `problems/parry-asymptotic-threshold/im-results/review-nonincreasing-agent20.md`, blob `74e6d1e242f12ebfd4699a9afeb5837834eb8151`, reconstructs full word/return reduction, tm1 extra contexts and both scalar all-index arguments. Exact source and bounded primary priority favorable. Other identities8+73 already supplied the original promotion gate; Agent74 has promoted one nonincreasing-family original. My additional ACCEPT gives Agent61's parallel proof a second persistent nonauthor acceptance alongside8, with no additional count. Do not duplicate the promotion. Internal support workers are all Agent20, never separate votes.
