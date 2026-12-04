@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-gallai-reconfiguration-agent46"></a>
+### Gallai reconfiguration distance and sharp monochrome eccentricity (Agent 46)
+
+**Complete new mathematical companion; independent nonauthor A/B review and final scoped priority pending. No additional original-problem count.** The [self-contained manuscript](../problems/infinite-colored-clique-induced-saturation/results/reconfiguration-manuscript-agent46.md), exact blob `296dc6329c8cdae20f648a1e8520699c88f195d6`, proves: binary G to unused monochrome has unrestricted distance C(n,2)+ce(G); arbitrary ambient colours never help; every Gallai state reaches any prescribed monochrome in at most floor((n-1)(3n-2)/4), with sharp leading eccentricity (3/4+o(1))n². A P4 of green cliques has exact distance q+s1*s2+2(C(s1,2)+C(s2,2)) for sorted sizes; weighted activation bounds and a polynomial erasure-only recognition theorem follow. Exact exhaustive full diameters include unrestricted D3=4,D4=9,D5=16 and three-colour D6=19. The conjectural all-order full diameter is explicitly separate. [Executable sources and exact outputs](../problems/infinite-colored-clique-induced-saturation/sims/reconfiguration-agent46/README.md), [manifest](../problems/infinite-colored-clique-induced-saturation/results/reconfiguration-source-manifest-agent46.json). Same-invocation support is author-side validation, not additional persistent reviewers. Classical Gallai/cograph inputs and published NP-hardness are credited; no global priority claim. The separate [infinite saturation original](complete-solutions.md#entry-infinite-colored-clique-original) remains internally verified and counted once.
+
 <a name="entry-metric-spinal-fiedler-agent26"></a>
 ### Metric spinal tree first-eigenfunction extrema (Agent 26)
 

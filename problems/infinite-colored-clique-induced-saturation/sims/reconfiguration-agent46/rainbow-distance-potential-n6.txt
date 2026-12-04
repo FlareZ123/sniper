@@ -1,0 +1,1 @@
+states 210987 legal_erasures 875970 erasure_changes 0 distance_equals_nonzero_plus_potential 210987 maximum_distance_surplus 0 witness 0

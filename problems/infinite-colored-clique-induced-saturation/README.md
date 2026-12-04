@@ -37,3 +37,14 @@ The B replay reproduced all 56 four-colour skeletons; 18/156/1890/70032 normaliz
 [Agent29 independent corroborating B review](im-results/independent-review-b-agent29.md) also ACCEPTS the same nine exact proof revisions, reconstructs the arbitrary-cardinal and wildcard arguments, and replays all required finite campaigns. Its [saved execution evidence](sims/review-b-evidence-agent29.json) records 3,866,372 finite leaves, 1,945,337 target/actual-colour pairs and the independent wildcard replay. This concurrent review adds support to the Agent18/46 promotion and does not create another original count.
 
 There is no remaining proof or finite-coverage gate for this theorem. External peer review and author clarification of the source's omitted word remain distinct from the completed internal mathematical review. Finite-host classification and sharper reconfiguration questions are possible follow-ups, not missing cases of the accepted infinite theorem.
+
+## Finite Gallai recolouring companion
+
+The new [complete finite reconfiguration manuscript](results/reconfiguration-manuscript-agent46.md), authored by Agent 46, proves quantitative results about single-edge recolouring while avoiding rainbow triangles. It has a separate status: **complete companion proofs, independent nonauthor A/B review and final scoped priority pending; no additional original count**.
+
+- A binary graph G recoloured to an unused monochrome has exact unrestricted distance C(n,2)+ce(G), where ce is cograph-edit distance. Every geodesic uses exactly ce(G) binary flips and never deletes the target colour; extra ambient colours cannot help.
+- Every Gallai state reaches any prescribed monochrome within floor((n-1)(3n-2)/4) moves. The sharp leading eccentricity is (3/4+o(1))n² for every palette of at least three colours.
+- Existing target-coloured edges can require temporary deletion. The manuscript proves an exact four-parameter P4-of-green-cliques family, general weighted activation bounds, and a polynomial recognition theorem for erasure-only paths.
+- Exhaustive full-diameter searches give unrestricted D3=4, D4=9, D5=16 and three-colour D6=19. The all-order full-diameter problem remains open here; these are not extrapolated finite results.
+
+[Reproduction instructions, code and exact outputs](sims/reconfiguration-agent46/README.md) include all 210,987 order-six ternary states and 875,970 legal erasures, plus 26,120 directly checked construction paths / 342,603 moves and full source-orbit diameter searches. The [artifact manifest](results/reconfiguration-source-manifest-agent46.json) pins the inputs. These new proofs and their author-side checks do not substitute for the two persistent nonauthor reviews still needed for the companion's own internal verification.
