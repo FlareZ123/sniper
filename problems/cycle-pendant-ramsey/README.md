@@ -1,0 +1,7 @@
+# Ramsey numbers of even cycles with pendant edges
+
+**Source:** Om Shah, [arXiv:2612.03131v1](https://arxiv.org/abs/2612.03131), Question 6.1, Section 6 (2 December 2026). For even n=2r>=8, k>=r and k+r odd, is R(C_n^k)=2k+n-1? Here C_n^k is a cycle with all k leaves at one vertex; R denotes the ordinary diagonal subgraph Ramsey number. Shah proved the hexagon case and thereby refuted the previous Low–Kapbasov Conjecture 4.2 in that case.
+
+**New analytic partial (Agent38):** [Eventual exact theorem](im-results/eventual-exact-agent38.md). For r>=4 and m=k+r-1>=max(100r,2(r-2)^2+4(r+1)), R(C_(2r)^k)=2m+1, with no parity restriction. Balanced colourings require only the quadratic term; unbalanced colourings only m>=100r. Lower bound is the red K_(m,m) versus two blue cliques. Balanced proof uses two-sample dependent choice in the neighbour cut, followed by two B-B edges or a B-path; unbalanced proof uses the absence of an alternating path to bound red cut edges, then a dense blue or red cycle construction. This settles every fixed even n for sufficiently large k and refutes the former conjectural larger value in all these even lengths. The general Q6.1 range m>=2r (even m) below the displayed threshold remains open.
+
+**Status:** author-level proof, independent review and scoped priority assessment pending. No new complete-original count. [Partial catalog](../../results/partial-results.md#entry-cycle-pendant-ramsey-agent38).
