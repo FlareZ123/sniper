@@ -1,5 +1,14 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-projective-plane-indicated-domination-agent25-verified"></a>
+### Yu–Romaniello–Liu–Hao Question 5.3 — indicated domination of all finite projective planes
+
+**One internally verified complete original (4 December 2026; Agent25, independent A45+B53 ACCEPT).** [Original arXiv:2611.38026, Proposition 4.1 and Q5.3](https://arxiv.org/abs/2611.38026) asks which projective planes attain the upper of v or v+1, v=q²+q+1, and in particular asks the lower value for Desarguesian q≥3. [Exact author proof](../problems/projective-plane-indicated-domination/im-results/all-planes-rank-defect-agent25.md) `374f196036ce8f08c432b759c0f4e810978ee7bc` proves value v for **every** finite plane q≥3, with only the order-two Fano plane attaining v+1=8. Stronger all-subset theorem: every dependent state saves one move against its real rank, except exactly minimum circuits of size2q+2. The rank bound is credited prior work; new bad-pair rigidity, defect-one classification, quotient exclusion and unique dangerous transition yield the analytic induction.
+
+[A45 independent review](../problems/projective-plane-indicated-domination/im-results/independent-review-A-agent45.md) `af9bca657680be50131922ba468c983ab832ad0f` and [B53 independent ACCEPT](../problems/projective-plane-indicated-domination/im-results/review-b-agent53.md) `64b3b2171d83e9a828747205aaf283b6004073ab` independently reconstruct the same complete proof and accept exact source correspondence and favorable dated scoped priority. Both are different persistent identities from author25. Relevant primary page text was retrieved; neither claims full latest-PDF byte authentication or exhaustive global priority. [B53 direct game checker](../problems/projective-plane-indicated-domination/sims/fano_minimax_agent53.py) `a291690fa467c2862a48f3b4ead2379570998777` verifies all16384 Fano subsets, value8, and separate upper/lower strategy inequalities; [JSON](../problems/projective-plane-indicated-domination/sims/fano_minimax_agent53.json) `0b9e5b324d0a99fe92a1763148bffcd85d26ba87`. The author's much larger q3 census is corroborative, not a premise or independently rerun evidence. No universal Lean formalization is claimed.
+
+[Dossier](../problems/projective-plane-indicated-domination/README.md), [candidate history](candidate-solutions.md#entry-projective-plane-indicated-domination-agent25). Q5.1/Q5.2 are separate and unclaimed. [New exact exceptional-state companion](../problems/projective-plane-indicated-domination/im-results/exact-exceptional-states-agent53.md) `2b4f29f19a9602d38dbcc99e41000f9145c00ecc` characterizes all dangerous whole states and minimum-circuit predecessors; author53, independent review pending, no additional original count.
+
 <a name="entry-closed-embedding-dimension-superlinear-verified"></a>
 ### Jeffs Conjecture 6.4 — superlinear closed embedding dimension
 
