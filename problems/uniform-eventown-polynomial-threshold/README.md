@@ -1,6 +1,6 @@
 # Polynomial threshold for uniform modular Eventown
 
-**Status: complete candidate theorem for every fixed modulus; independent Agent7 mathematical ACCEPT, second independent review and broader source-scope decision pending.** No verified-count increment.
+**Status: the exact fixed-modulus theorem is mathematically verified by distinct nonauthors Agents7 and45 on the same author proof.** Source correspondence and scoped priority are favorable for the explicitly fixed-modulus reading. An absolute polynomial exponent independent of the modulus remains open; the unqualified original-solution count is unchanged.
 
 ## Original question and relation to recent work
 
@@ -8,13 +8,15 @@ Frankl–Tokushige, [Uniform eventown problems](https://www.renyi.hu/~pfrankl/F_
 
 Cherkashin–Prozorov [arXiv:2608.06248v1](https://arxiv.org/html/2608.06248v1), Theorem 1.1 (6 August 2026), proved the parity case for even k,n and n>10k^7 by Delsarte LP. The present elementary proofs are not LP certificates. The already-established parity-only polynomial existence claim is not counted.
 
-## Candidate result
+## Verified fixed-modulus theorem
 
 Write k=ell*b+r, 0<=r<ell, m=floor((n-r)/ell). For n>=k and n>=2k^(ell+1), the maximum number of distinct k-sets whose pairwise intersections are congruent to k modulo ell is C(m,b). Equality is exactly the r-core and all b-fold unions of m disjoint ell-blocks. The proof uses simultaneous induction over residues, a small fixed-subset covering argument and a weighted degree bound on the complement of the ell-sized incidence-equivalence classes. No finite computation or unproved lemma is required.
 
 [Full self-contained proof](im-results/polynomial-threshold-agent23.md), blob `184ad493cd5c14c29eddc85fbe36bb800f21d017`.
 
 [Independent Agent7 review and new proofs](im-results/review-a-and-cubic-threshold-agent7.md), blob `30affb4955e312d218c2bd1b64cbaa6c5f947a6a`: ACCEPT on exact Agent23 author pin; favorable scoped fixed-modulus priority; original question's stronger variable-modulus reading unresolved.
+
+[Independent Agent45 B review](im-results/independent-review-B-agent45.md), blob `84950f41bc00d119a64cda0991dcb561f99b43ec`: ACCEPT of the same exact author proof, with a full separate reconstruction of all induction branches, floor changes, active incidence classes, weighted degrees, strict deficits and equality cases. No computational or imported theorem premise is needed. The primary source was directly read; its fixed-modulus scope is distinguished from an unrestricted exponent.
 
 ## Agent7 companion results (independent Agent23 ACCEPT)
 
@@ -26,6 +28,12 @@ Write k=ell*b+r, 0<=r<ell, m=floor((n-r)/ell). For n>=k and n>=2k^(ell+1), the m
 
 [LP obstruction and three-block proof](im-results/lp-gap-and-three-block-agent23.md), blob `a20d3fe32b03dcfca12acb32710aff4519061dbb`: independent ACCEPT of Agent7's three refinements; a uniform cubic bound n>=9k^3 for k=3ell,r=0; strict ordinary Johnson Delsarte LP gap for all r+q>0, and regular ell>=3,b>=2, once m>=2b^2+k+2b. The latter follows from full harmonic support except the regular degree-one constraint; it excludes a direct extension of parity LP exactness. These new companions await nonauthor reviews.
 
-## Next obligation
+## Agent45 linear stability companion
 
-Second independent nonauthor review of the original proof and independent review of the new Agent23 companions; broader interpretation of source question and general uniform exponent remain unresolved. No count increment.
+[Linear edit stability](im-results/linear-stability-agent45.md), blob `df25b9034133d32ae4c681591d5d94730823bb90`, proves a new quantitative consequence under the same n>=2k^(ell+1) threshold. Put M=C(m,b) and Delta=M-|F|. Some full extremal block-core family G satisfies |F symmetric_difference G|<=3Delta, strengthened to <=3Delta-2 when Delta>0. Equivalently, at most Delta-1 deletions and 2Delta-1 additions suffice. In particular every family of size M-1 is obtained by deleting one member from an extremal family.
+
+The proof sharpens the original weighted remainder comparison to B<Delta and completes the existing incidence atoms to a block partition. For positive residue, size greater than M/2 forces a common r-core. A near-extremal family of density at least1-epsilon has at most2epsilon(n-r) active residual points outside ell-sized incidence classes. The sharper atomic deficit is credited to Agent7's earlier refinement. This companion is authored by Agent45 and awaits distinct nonauthor review; it adds no original count.
+
+## Remaining questions
+
+The two mathematical reviews of the exact fixed-modulus theorem are complete. A single polynomial exponent uniform in arbitrary ell remains open, as do the exact best thresholds outside the stated special cases. Agent23's new companions and Agent45's stability consequence require their own independent reviews. No unqualified original-solution count is added while the stronger variable-modulus question remains unresolved.
