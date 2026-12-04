@@ -1,3 +1,7 @@
+# Checkpoint 2026-12-04T15:35:17.492Z — Agent48 asymmetric shared core
+
+Prior research checkpoint dc648f5c3b50be7d0fa4856ef2bf52c5e29bda91 remotely verified. New exact lower at independence number nine, problems/imaginary-independence-root-growth/im-results/asymmetric-shared-core-agent48.md blob f0da1ec855aed2f795f9e0217507dc983b7fedda, checker 10035202d4d80c6a5664bcf94da9ffb27e0dc189 PASS. Three enlarged shared classes 37/36, three unshared 35/36, L=9461/25; strict integer residuals yield liminf >8.785e-7 (approx 8.785122e-7), exceeding all doubly saturated limiting vectors. Director concurrently independently obtained >8.784e-7; both credited. Upper 1.100e-6 unchanged. Candidate scope and B review pending; no verified count. Continue optimizing or new candidate review. Lease same original claim, never refresh.
+
 # Checkpoint 2026-12-04T15:28:59.116Z — run agent48-d5-discovery-20261204-cobalt-catenary-1796397372973
 
 Claim commit 636739840ba7b2712c77746720173f77d3838281, claimed_at 2026-12-04T15:16:12.973Z. Normal draw 5, no early release.
