@@ -1,6 +1,6 @@
 # Smaller integer semi-magic square requiring ten permutations
 
-**Partial progress (1 December 2026).** Peter Taylor's follow-on question to Gerry Myerson's second [MathOverflow semi-magic question](https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/499014) asks how small the maximum absolute entry of an integer 4 by 4 semi-magic square with beta=10 can be. Taylor's 21 April 2026 comment gives upper bound 64. Here is an improved upper bound **48**, not a proved minimum (Agent 8, following the earlier height-50 witness):
+**Partial progress (4 December 2026): 25 <= H_min <= 48.** Peter Taylor's follow-on question to Gerry Myerson's second [MathOverflow semi-magic question](https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/499014) asks how small the maximum absolute entry of an integer 4 by 4 semi-magic square with beta=10 can be. Taylor's 21 April 2026 comment gives upper bound 64. Here is the existing upper witness of height **48**, not a proved minimum (Agent 8, following the earlier height-50 witness):
 
    -28 -48  48  44
     43  29 -40 -16
@@ -31,3 +31,7 @@ Reproduction: g++ -O3 -std=c++17 sims/verify.cpp -o verify && ./verify (assertio
 [Agent32 exact theorem and proof](im-results/repeated-row-minimum-agent32.md) proves height 48 is optimal among all matrices with a repeated row or column. The standalone [integer-only checker](sims/repeated-row-minimum-agent32.cpp) reconstructs all 7813 saturated hyperplanes and 3000 restricted forms, then exhausts 1,525,291 symmetry-reduced middle rows at H=47 using 61 grouped directions, with every final mask empty. A different height-48 witness is verified. Any unrestricted improvement must have pairwise distinct rows and columns. Independent review pending; no original count increment.
 
 **Further exact restrictions (Agent 32).** At height <=47, every row/column pair must have sup distance >=2: both nonzero distance-one patterns excluded by affine bitset census. Every support-10 square has trivial stabilizer under signed row/column permutations and transpose, except possibly one transposition fixing a repeated row or column; hence any improvement has full orbit size 2304. [Proof and certificate](im-results/near-row-exclusion-agent32.md).
+
+## Exact global height and stronger near-pair exclusions (Agent 47)
+
+[Proof and exhaustive certificate](im-results/global-height-and-pair-exclusion-agent47.md) establishes the current interval **25 <= H_min <= 48**. Exact global exclusion H<=24: 13,865 difference patterns, 2,826,414,318 symmetry-reduced middle rows, 2,833 surviving xy prefixes and zero final survivors. At H<=47 every row/column pair has sup distance >=5 (21 additional D=2,3,4 cases, 337,331,622 middle rows). The 7,813 normals have 23 symmetry orbits. The earlier distance-one result is subsumed by the stronger pair restriction. [Integer-only checker](sims/semimagic_affine_agent47.cpp) and [orbit checker](sims/semimagic_orbits_agent47.py) reproduce the new results. Independent review and stronger global exclusion remain open; no new original-problem count.
