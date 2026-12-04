@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Drive exact GMP fixed-deficit gap and finite-exception certificates.
+
+Compile prefix_bottom_gap_gmp_agent23.cpp and prefix_bottom_finite_gmp_agent23.cpp
+with g++ -O3 -std=c++17 ... -lgmpxx -lgmp; pass the binaries below.
+The pure Python replay provides the coefficient-norm bound, numerator
+polynomials, Schur alternants, and large-rank cutoff.
+"""
+from prefix_bottom_higher_agent23 import alternants,schur,uniform_cutoff
+from collections import defaultdict
+from itertools import combinations
+from functools import lru_cache
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import argparse,subprocess,time
+
+@lru_cache(maxsize=3)
+def base_poly(ts,tail):
+    m=len(ts);p=m-len(tail)
+    w,dp=alternants(ts)
+    z=defaultdict(int)
+    for (ds,e),val in dp.items():
+        lam=tuple(d-i for i,d in reversed(list(enumerate(ds))))
+        for x,mul in schur(lam).items():
+            ep=e+sum(x[p:])
+            ex=tuple(ep+sum(x[i:p]) for i in range(p))+(ep,)
+            q=p*ep+sum((i+1)*v for i,v in enumerate(x[:p]))+sum(d*v for d,v in zip(tail,x[p:]))
+            z[ex]+=mul*(val<<(w*q))
+    return w,{k:v for k,v in z.items() if v}
+
+def cert_cpp(ts,tail,binary):
+    w,z=base_poly(ts,tail);dim=len(ts)-len(tail)+1
+    assert 1<=dim<=10
+    with TemporaryDirectory() as tmp:
+        path=Path(tmp)/'gap.txt'
+        with path.open('w') as f:
+            print(w,dim,len(ts),sum(ts),len(z),file=f)
+            for ex,v in z.items():
+                assert all(0<=a<64 for a in ex)
+                print(sum(a<<(6*i) for i,a in enumerate(ex)),format(v,'x'),file=f)
+        out=subprocess.check_output([binary,str(path)],text=True).split()
+    assert out[0]=='PASS'
+    return list(map(int,out[1:]))
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('--deficits',required=True)
+    p.add_argument('--tail',help='optional comma-separated above-first-row offsets; empty = none')
+    p.add_argument('--gap-bin',default='./prefix_bottom_gap_cert')
+    p.add_argument('--finite-bin',default='./prefix_bottom_finite_cert')
+    p.add_argument('--skip-finite',action='store_true')
+    a=p.parse_args()
+    ts=tuple(map(int,a.deficits.split(',')))
+    assert len(ts)>=2 and all(x>y for x,y in zip(ts,ts[1:])) and ts[-1]>=0
+    gap=str(Path(a.gap_bin).resolve());fin=str(Path(a.finite_bin).resolve())
+    st=time.monotonic();K=0;counts=[0,0,0,0];mx=0;patterns=0
+    if a.tail is not None:
+        tails=[tuple(map(int,a.tail.split(','))) if a.tail else ()]
+    else:
+        tails=[tail for l in range(min(len(ts)-1,ts[0])+1) for tail in combinations(range(1,ts[0]+1),l)]
+    for tail in tails:
+        assert len(tail)<len(ts) and tuple(sorted(set(tail)))==tail and all(1<=x<=ts[0] for x in tail)
+        b,c,k,g,s,ma=cert_cpp(ts,tail,gap)
+        patterns+=1;K=max(K,k);mx=max(mx,ma)
+        counts=[x+y for x,y in zip(counts,[b,c,g,s])]
+        print('TAIL',ts,tail,b,c,k,g,s,ma,flush=True)
+    print('SYMBOLIC',ts,'patterns',patterns,'K',K,'leaves/splits/groups/suffix',counts,'offset',mx,flush=True)
+    if a.tail is None and not a.skip_finite:
+        N,d=uniform_cutoff(ts,K)
+        out=subprocess.check_output([fin,a.deficits,str(K),str(N)],text=True).split()
+        assert out[0]=='PASS'
+        print('FINITE',ts,'N,d',N,d,'minors,coeffs',*out[1:],'secs',round(time.monotonic()-st,2),flush=True)
+
+if __name__=='__main__':main()
