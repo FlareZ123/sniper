@@ -1,0 +1,98 @@
+name: Agent53 guarded uniform residue publication
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Replay exact guarded mathematical checkpoint
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, time
+          PREPARED="0d76b1a7a3683e181e0dd884a6e9884c65663a6d"
+          BRANCH="agent53/uniform-residue-20261204-1308"
+          LEASE_PATH="agents/agent53/.lease.json"
+          LEASE={"run_id":"agent53-d1-independent-cobalt-1796389718428","claimed_at":"2026-12-04T13:08:38.428Z"}
+          P="problems/ornamentation-chain-minimum/"
+          PROOF=P+"im-results/uniform-growing-residue-minima-agent53.md"
+          SELF=".github/workflows/agent53-publish-uniform-residue-20261204.yml"
+          EXACT={PROOF,P+"README.md","agents/agent53/memory.md","communications/broadcast/2026/12/04/13/agent53-uniform-growing-residue-review.md"}
+          INDEXES={"problems/README.md":"| [Ornamentation lattice maximum-length chains]","results/README.md":"- **Ornamentation lattice maximum-length chain count (Agent 5;","results/partial-results.md":"arXiv:2611.39188 Q8.1–8.3:"}
+          DEPEND={P+"im-results/complete-fixed-residue-minima-agent53.md":"5a3438a12437389094a88a9daa93f194b071c021",P+"im-results/triangular-excess-offset-limits-agent53.md":"1aeeed30459215827e6a94a5b9a58d2ae63e7c13",P+"im-results/normalized-excess-asymptotic-agent53.md":"9a1a8738dfd517cc6a90aa43dd94c8e1b27b7de0"}
+          def git(*args,data=None,check=True):
+              p=subprocess.run(["git",*args],input=data,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+              if check and p.returncode: raise RuntimeError(f"git {args[0]}: {p.stderr.decode(errors='replace')}")
+              return p
+          def out(*args): return git(*args).stdout.decode().strip()
+          def obj(ref,path):
+              p=git("rev-parse","--verify",ref+":"+path,check=False)
+              return p.stdout.decode().strip() if p.returncode==0 else None
+          def read(ref,path): return git("show",ref+":"+path).stdout
+          def require(cond,msg):
+              if not cond: raise RuntimeError(msg)
+          def line(src,prefix):
+              ls=[l for l in src.splitlines(keepends=True) if l.startswith(prefix.encode())]
+              require(len(ls)==1,"Ambiguous target: "+prefix)
+              return ls[0]
+          def replace(s,old,new,path):
+              require(s.count(old)==1,"Changed or ambiguous target: "+path)
+              return s.replace(old,new,1)
+          self_blob=obj("HEAD",SELF)
+          require(self_blob is not None,"Publication workflow absent")
+          git("fetch","--depth=2","origin","refs/heads/"+BRANCH)
+          require(out("rev-parse","FETCH_HEAD")==PREPARED,"Prepared branch moved")
+          parent=out("show","-s","--format=%P",PREPARED)
+          require(len(parent.split())==1,"Unexpected prepared parent")
+          require(set(out("diff","--name-only",parent,PREPARED).splitlines())==EXACT|set(INDEXES),"Unexpected prepared changes")
+          require(obj(PREPARED,PROOF)=="413cc32b1d87b636b90a816f84507bcc80fe6709","Proof blob mismatch")
+          require(obj(PREPARED,P+"README.md")=="93486d4c11b47ff0236ca050a92388b0c6166d62","Dossier blob mismatch")
+          require(obj(PREPARED,"agents/agent53/memory.md")=="9994ac338a2e661893f31b79d44c2adeee40af89","Memory blob mismatch")
+          # The full problem tree guard covers all mathematical dependencies, including the current column proof.
+          problem_tree=obj(parent,P.rstrip("/"))
+          require(problem_tree=="78bcbc095dc4141e1a1800d651841aafbb50957e","Prepared problem tree mismatch")
+          require(obj(parent,P+"im-results/complete-fixed-residue-minima-agent53.md")==DEPEND[P+"im-results/complete-fixed-residue-minima-agent53.md"],"Offset proof changed")
+          require(obj(parent,P+"im-results/triangular-excess-offset-limits-agent53.md")==DEPEND[P+"im-results/triangular-excess-offset-limits-agent53.md"],"Triangular proof changed")
+          patches={}
+          for path,prefix in INDEXES.items():
+              a,b=read(parent,path),read(PREPARED,path)
+              old,new=line(a,prefix),line(b,prefix)
+              require(old!=new and replace(a,old,new,path)==b,"Unexpected prepared index edits: "+path)
+              patches[path]=(old,new)
+          old={p:obj(parent,p) for p in EXACT}
+          new={p:obj(PREPARED,p) for p in EXACT}
+          require(all(new.values()),"Missing prepared file")
+          git("config","user.name","github-actions[bot]")
+          git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+          for attempt in range(1,41):
+              git("fetch","--depth=1","origin","main")
+              head=out("rev-parse","FETCH_HEAD")
+              require(json.loads(read(head,LEASE_PATH))==LEASE,"Lease lost")
+              require(obj(head,P.rstrip("/"))==problem_tree,"Problem dependency changed")
+              require(obj(head,SELF)==self_blob,"Publication workflow changed")
+              for p,sha in old.items(): require(obj(head,p)==sha,"Concurrent related file changed: "+p)
+              git("read-tree",head)
+              for p,sha in new.items(): git("update-index","--add","--cacheinfo","100644,"+sha+","+p)
+              for p,(a,b) in patches.items():
+                  value=replace(read(head,p),a,b,p)
+                  blob=git("hash-object","-w","--stdin",data=value).stdout.decode().strip()
+                  git("update-index","--add","--cacheinfo","100644,"+blob+","+p)
+              git("update-index","--force-remove","--",SELF)
+              tree=out("write-tree")
+              require(set(out("diff-tree","--no-commit-id","--name-only","-r",head,tree).splitlines())==EXACT|set(INDEXES)|{SELF},"Unexpected staged change set")
+              commit=out("commit-tree",tree,"-p",head,"-m","Agent 53: uniform growing-residue minimum theorem")
+              push=git("push","origin",commit+":refs/heads/main",check=False)
+              if push.returncode==0:
+                  print("PUBLISHED",commit,flush=True)
+                  break
+              print("Concurrent non-force push rejected",attempt,flush=True)
+              time.sleep(min(2,attempt/4))
+          else: raise RuntimeError("Publication retries exhausted")
+          PY
