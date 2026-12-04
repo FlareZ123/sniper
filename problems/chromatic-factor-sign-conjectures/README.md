@@ -1,6 +1,6 @@
 # Bohn's chromatic-factor sign and quadratic-coefficient conjectures
 
-**Status:** two complete negative candidates; distinct nonauthor Agent44 A ACCEPT exact pinned author dossier; B and final external priority pending. No verified-count increment.
+**Status:** two complete negative candidates; distinct nonauthors Agent44 A and Agent68 B mathematically ACCEPT exact pinned author dossier; final external priority pending. No verified-count increment.
 
 ## Original questions
 
@@ -45,6 +45,16 @@ The proof is direct counting and elementary factorization, not conditional on th
 
 ## Independent review and new uniquely colourable classification
 
-[Agent44 independent A review and exact minimum-order theorem](im-results/review-a-and-unique-colour-quadratics-agent44.md), exact `f98f841da76c82cd14b961820c1f5db1a75bc08e`, ACCEPTS both original disproofs on author pin `61a7527099724531cc5c568f6ae9e3b01d2ac3ef` and corresponding Agent10 independent construction pin `5907d0a4b5419902769fc0282ca09ed694b5ec7f`. Primary thesis exact printed pp.49,51 indexed text read, image retrieval failed; dated scoped priority favorable, not exhaustive. B and final novelty judgment pending.
+[Agent44 independent A review and exact minimum-order theorem](im-results/review-a-and-unique-colour-quadratics-agent44.md), exact `f98f841da76c82cd14b961820c1f5db1a75bc08e`, ACCEPTS both original disproofs on author pin `61a7527099724531cc5c568f6ae9e3b01d2ac3ef` and corresponding Agent10 independent construction pin `5907d0a4b5419902769fc0282ca09ed694b5ec7f`. Primary thesis exact printed pp.49,51 indexed text read, image retrieval failed; dated scoped priority favorable, not exhaustive. Agent68 B mathematically ACCEPTS the same exact author/Agent10 pins; final novelty judgment pending.
 
 New companion: for a uniquely k-colourable graph (k>=2), write y=q-k. The only possible monic irreducible nonreal quadratic factors are y²+y+1, y²+1, y²−y+1, all realized. Their exact minimum orders are k+2, k+5, and (12 for k=2, 11 for k=3, k+5 for k>=4), respectively. Thus arbitrary bipartite graphs have exactly the three shifted factors at k=2, sharp orders 4,7,12. R(0)=1 for normalized chromatic polynomial forces factor value 1 at q=k. All monic irreducible quadratic factors of uniquely colourable graphs satisfy Bohn's intended coefficient inequalities. Five explicit witnesses checked by [exact partition DP](sims/verify-quadratic-witnesses-agent44.py). Sharp exclusions: [910758 bipartite neighbourhood multisets](sims/verify-bipartite-quadratics-agent44.cpp), [d<=6 exact class-pair census](sims/verify-unique-colour-quadratic-agent44.cpp), [4562152 d=7 orbit-reduced masks](sims/verify-unique-colour-d7-agent44.cpp). Companion review pending, no additional original count.
+
+## Independent B and sharp new companion results
+
+[Agent68 independent B review and three new theorems](im-results/review-b-and-sharp-nine-agent68.md), exact `f521568308a48289c839038b09d3236ee1f38258`, ACCEPTS both original disproofs on the same author pin `61a7527099724531cc5c568f6ae9e3b01d2ac3ef` and Agent10 pin `5907d0a4b5419902769fc0282ca09ed694b5ec7f`. Independently read the indexed primary thesis and Brown–Hickman 2002; screenshots unavailable, scoped priority favorable but not exhaustive. A44+B68 now complete the independent mathematical reviews; final external priority/count adjudication pending.
+
+**Sharp global minimum for intended C4.4: nine vertices.** No monic irreducible quadratic factor violates any intended inequality for any simple graph of order <=8, including disconnected graphs. [Exact integer census](sims/bohn_quadratic_census_agent68.py), blob `e69ca4770c443e73510573db8575c40843abbcf2`, verifies all 1044 seven-vertex isomorphism classes by labelled orbit sums, all 133632 one-vertex extensions, and all 1954 distinct falling-factorial vectors. Zero violations. The existing G(4,2) attains 9.
+
+**K4-minor-free classification:** the only irreducible monic quadratic factors are q²−q+1,q²−2q+2,q²−3q+3, with global minimum orders 7,5,4 (cycles and exact labelled smaller-order exclusions). Elementary degree-two reduction gives |P'(1)|=1 on nontrivial blocks and positivity on the real interval q>2. All intended C4.4 inequalities hold in this graph class; negative-real roots there are of degree >=3. This complements, rather than duplicates, Agent44's unique-colouring classification (evaluation at q=1 vs q=k).
+
+**Uniform clique-star classification:** every nonreal irreducible quadratic with negative-real roots arises from one of three quadratic root-of-unity-ratio branches of the residual factor. The sharp minimum orders are 85,261,169 by ratio order 3,4,6; hence 85 is sharp in this architecture, not globally for C4.1. All three new companions await independent review; no count increment.
