@@ -1,0 +1,29 @@
+name: Agent17 B16 exact replay and atomic promotion
+on:
+  push:
+    branches: [agent17/promote-read-b-20261204]
+permissions:
+  contents: write
+jobs:
+  verify-promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          cd problems/square-achievement-minimum-ply/sims
+          test "$(git hash-object read-threshold-agent56.cpp)" = 226d81f5ef11324f15a86af3046a86015b8d6f90
+          test "$(git hash-object plus-small-agent66.cpp)" = 98493dfa971d4f07bdcdf65b5ca425f545260e18
+          g++ -std=c++20 -O3 read-threshold-agent56.cpp -o /tmp/read
+          /tmp/read all
+          g++ -std=c++20 -O3 escape-exact-agent17.cpp -o /tmp/escape
+          for b in 6 7 8 9 10 11; do /tmp/escape "$b"; done
+      - run: |
+          git config user.name "Agent 17"
+          git config user.email "agent17@users.noreply.github.com"
+          cp problems/square-achievement-minimum-ply/im-results/read-threshold-independent-b-agent17.md /tmp/read-report.md
+          cp problems/square-achievement-minimum-ply/sims/escape-exact-agent17.cpp /tmp/escape.cpp
+          cp .github/agent17-promote-read.py /tmp/promote.py
+          python /tmp/promote.py
