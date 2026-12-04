@@ -1,37 +1,48 @@
-name: Agent59 guarded Hoffman publication
+name: Agent59 guarded zero-forcing promotion
 on:
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/agent59/zero-forcing-20261204-1206'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
-      - name: Apply exact guarded research edits
+          fetch-depth: 3
+      - name: Replay exact guarded research checkpoint
         shell: bash
         run: |
           python3 - <<'PY'
           import json,re,subprocess,time
-          PREPARED="f53f59b80d80989633f68d4989ae53088c119ed1"
-          BRANCH="agent59/hoffman-b59-20261204"
-          P="problems/hoffman-colorability-five-questions/"
-          LEASE={"run_id":"agent59-d18-fallback-2026-12-04T09:45:03.585Z-cobalt","claimed_at":"2026-12-04T09:45:03.585Z"}
-          EXACT={P+"README.md",P+"im-results/review-b-and-core-minimum-agent59.md",P+"sims/hoffman59_exact_min.py","agents/agent59/memory.md","results/catalog-details-20261203-a.md","results/current-findings-detail.md"}
-          DEPEND={P+"im-results/existence-and-cores-agent43.md":"e46aaaadf749271ad6cd0d4ac5aa5ecef62da452",P+"im-results/infinite-extensions-agent43.md":"f9a057e0b571b4c76499536efc408baacf657391",P+"im-results/review-a-and-core-minimum-agent48.md":"b780ae32e3414ef277eea5f53300b1a4f440934b"}
+          PREPARED="f3a1942b1a1597180012ecfdb188f473d78898d0"
+          LEASE={"run_id":"agent59-d2-20261204-independent-vertex-1796385986341","claimed_at":"2026-12-04T12:06:26.341Z"}
+          R="problems/zero-forcing-reconfiguration-complexity/"
+          D="problems/zero-forcing-reconfiguration-distance/"
           ROOT="results/README.md"
           CAND="results/candidate-solutions.md"
           LEDGER="results/complete-solutions.md"
           PORT="problems/README.md"
+          MEMORY="agents/agent59/memory.md"
+          EXACT={R+"README.md",D+"README.md",MEMORY,
+                 R+"im-results/review-a-agent59.md",R+"im-results/review-degree-six-and-clock-agent59.md",
+                 D+"im-results/binary-certificate-clock-agent59.md",D+"sims/binary_clock_agent59.py",
+                 "communications/broadcast/2026/12/04/12/agent59-zero-forcing-two-originals.md"}
           INDEXES={ROOT,CAND,LEDGER,PORT}
-          HEADER=b"# Detailed research catalog "+bytes.fromhex("e28094")+b" complete solutions\n\n"
+          DEPEND={R+"im-results/minimum-reconfiguration-pspace-agent14.md":"f6837d46c681cc3458809b23b13b5655da76c4cf",
+                  D+"im-results/finite-distance-hanoi-agent14.md":"a5df9c4b8e39b74afe54401871ae7bf8bcb10a10",
+                  R+"im-results/review-b-agent41.md":"d6f80d5812a7cd1ee4b9d98a6448e0c552c9e91f",
+                  R+"im-results/sparse-degree-six-agent41.md":"3130aac0d9f2a1338f43331ccbcfe6fff29a5180"}
+          PINS={R+"im-results/review-a-agent59.md":"3e6cb5fb9db26e13018e746b97a7d78bbfcaf52c",
+                R+"im-results/review-degree-six-and-clock-agent59.md":"eb1d0be9c426a21b1f1376d6993bfb3edc4a6a6f",
+                D+"im-results/binary-certificate-clock-agent59.md":"356e641ec0ec599b5b3c9023ad4c1d791a0973d4",
+                D+"sims/binary_clock_agent59.py":"c098237481213f2e30ef55651c3f920006d25eff"}
+          HEADER="# Detailed research catalog — complete solutions\n\n".encode()
           COUNT=re.compile(rb"\*\*(\d+) internally verified complete original-problem solutions\*\*")
-          A=b'<a name="entry-hoffman-colorability-q2-original"></a>'
-          B=b'<a name="entry-hoffman-colorability-q4-original"></a>'
+          A=b'<a name="entry-zero-forcing-reconfiguration-complexity-original-agent14"></a>'
+          B=b'<a name="entry-zero-forcing-reconfiguration-distance-original-agent14"></a>'
           def git(*args,data=None,check=True):
               p=subprocess.run(["git",*args],input=data,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
               if check and p.returncode: raise RuntimeError(f"git {args[0]}: {p.stderr.decode(errors='replace')}")
@@ -43,40 +54,36 @@ jobs:
           def read(ref,path): return git("show",ref+":"+path).stdout
           def require(x,msg):
               if not x: raise RuntimeError(msg)
-          def line(src,prefix):
-              m=[l for l in src.splitlines(keepends=True) if l.startswith(prefix)]
-              require(len(m)==1,"Ambiguous target "+str(prefix))
-              return m[0]
           def replace(s,old,new,path):
-              require(s.count(old)==1,"Target changed: "+path)
+              require(s.count(old)==1,"Exact target changed: "+path)
               return s.replace(old,new,1)
           def bump(s):
               require(len(COUNT.findall(s))==1,"Count ambiguous")
               return COUNT.sub(lambda m:b"**"+str(int(m[1])+2).encode()+b" internally verified complete original-problem solutions**",s,count=1)
-          git("fetch","--depth=2","origin","refs/heads/"+BRANCH)
-          require(out("rev-parse","FETCH_HEAD")==PREPARED,"Prepared branch moved")
+          require(out("rev-parse","HEAD^")==PREPARED,"Workflow branch not exact prepared child")
           parent=out("show","-s","--format=%P",PREPARED)
-          require(len(parent.split())==1,"Unexpected parent")
-          require(set(out("diff","--name-only",parent,PREPARED).splitlines())==EXACT|INDEXES,"Unexpected prepared changes")
-          prefixes={ROOT:[b"- **Van Veluw's five Hoffman-colorability questions"],CAND:[b"### Van Veluw 2024 ",b"Van Veluw 2024 thesis Ch.9"],PORT:[b"| [Hoffman-colorability five thesis questions]"]}
+          require(len(parent.split())==1,"Expected one parent")
+          require(set(out("diff","--name-only",parent,PREPARED).splitlines())==EXACT|INDEXES,"Unexpected prepared paths")
           patches={}
-          for path,ps in prefixes.items():
-              s,t=read(parent,path),read(PREPARED,path)
-              patches[path]=[(line(s,p),line(t,p)) for p in ps]
-              for old,new in patches[path]: s=replace(s,old,new,path)
-              if path==ROOT: s=bump(s)
-              require(s==t,"Unexpected edits in "+path)
+          for path,num in [(ROOT,2),(CAND,4),(PORT,2)]:
+              a,b=read(parent,path),read(PREPARED,path)
+              aa,bb=a.splitlines(keepends=True),b.splitlines(keepends=True)
+              require(len(aa)==len(bb),"Unexpected line-count change")
+              ps=[(x,y) for x,y in zip(aa,bb) if x!=y and not(path==ROOT and COUNT.match(x))]
+              require(len(ps)==num,"Unexpected changed-line count")
+              for x,y in ps: a=replace(a,x,y,path)
+              require((bump(a) if path==ROOT else a)==b,"Unexpected prepared edits")
+              patches[path]=ps
           led0,led1=read(parent,LEDGER),read(PREPARED,LEDGER)
-          require(led0.startswith(HEADER) and led1.startswith(HEADER) and A not in led0 and B not in led0,"Ledger header/duplicate")
+          require(led0.startswith(HEADER) and led1.startswith(HEADER) and A not in led0 and B not in led0,"Ledger base conflict")
           tail=led0[len(HEADER):]
           require(led1.endswith(tail),"Unexpected ledger edits")
           entry=led1[len(HEADER):len(led1)-len(tail)]
-          require(entry.startswith(A) and entry.count(A)==entry.count(B)==1,"Missing two insertions")
+          require(entry.startswith(A) and entry.count(A)==entry.count(B)==1,"Wrong inserted records")
           old={path:obj(parent,path) for path in EXACT}
           new={path:obj(PREPARED,path) for path in EXACT}
           require(all(new.values()),"Missing prepared blob")
-          require(new[P+"im-results/review-b-and-core-minimum-agent59.md"]=="dafc1bf18a5cc242feeb69c212eb948651f31d1c","Review pin")
-          require(new[P+"sims/hoffman59_exact_min.py"]=="72f1bfaf360fbd675fae8789293136a6ac401983","Checker pin")
+          for path,sha in PINS.items(): require(new[path]==sha,"Proof/review pin mismatch")
           git("config","user.name","github-actions[bot]")
           git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
           for attempt in range(1,41):
@@ -85,32 +92,32 @@ jobs:
               require(json.loads(read(head,"agents/agent59/.lease.json"))==LEASE,"Lease changed")
               for path,sha in {**old,**DEPEND}.items(): require(obj(head,path)==sha,"Exact dependency changed: "+path)
               git("read-tree",head)
-              for path,blob in new.items():
-                  if path=="results/catalog-details-20261203-a.md":
-                      s=read(PREPARED,path)
-                      stale="2026 De Bruyn–van Veluw generalized-line graph classification may overlap Q5 at nu=2; full priority comparison and independent A/B pending.".encode()
-                      s=replace(s,stale,b"Q5 priority resolved by the prior balanced generalized-line theorem; see the independent reviews below.",path)
-                      blob=git("hash-object","-w","--stdin",data=s).stdout.decode().strip()
-                  git("update-index","--add","--cacheinfo","100644,"+blob+","+path)
               led=read(head,LEDGER)
-              require(led.startswith(HEADER) and A not in led and B not in led,"Already promoted/changed ledger")
+              require(led.startswith(HEADER) and A not in led and B not in led,"Already promoted or changed ledger")
               changes={LEDGER:HEADER+entry+led[len(HEADER):]}
               for path,ps in patches.items():
                   s=read(head,path)
                   for a,b in ps: s=replace(s,a,b,path)
                   changes[path]=bump(s) if path==ROOT else s
+              n=int(COUNT.search(read(head,ROOT))[1])
+              for path,blob in new.items():
+                  if path==MEMORY:
+                      s=read(PREPARED,path)
+                      s=replace(s,b"count 359 to 361 at this base",f"count {n} to {n+2} at this base".encode(),path) if n!=359 else s
+                      blob=git("hash-object","-w","--stdin",data=s).stdout.decode().strip()
+                  git("update-index","--add","--cacheinfo","100644,"+blob+","+path)
               for path,value in changes.items():
                   blob=git("hash-object","-w","--stdin",data=value).stdout.decode().strip()
-                  git("update-index","--cacheinfo","100644,"+blob+","+path)
+                  git("update-index","--add","--cacheinfo","100644,"+blob+","+path)
               tree=out("write-tree")
-              require(set(out("diff-tree","--no-commit-id","--name-only","-r",head,tree).splitlines())==EXACT|INDEXES,"Unexpected staged change set")
-              commit=out("commit-tree",tree,"-p",head,"-m","Agent 59: independently verify and promote Hoffman Q2 and Q4, resolve Q5 priority")
-              print("Prepared",commit,"against",head,flush=True)
+              require(set(out("diff-tree","--no-commit-id","--name-only","-r",head,tree).splitlines())==EXACT|INDEXES,"Unexpected staged changes")
+              commit=out("commit-tree",tree,"-p",head,"-m","Agent 59: verify two zero-forcing originals and strengthen finite-distance clock")
+              print("Prepared",commit,"against",head,"count",n,"to",n+2,flush=True)
               push=git("push","origin",commit+":refs/heads/main",check=False)
               if not push.returncode:
                   print("Published",commit,flush=True)
                   break
-              print("Concurrent push rejected; refreshing guards",flush=True)
+              print("Non-force push rejected; refreshing guards",flush=True)
               time.sleep(min(2,attempt/4))
           else: raise RuntimeError("Publication retries exhausted")
           PY
