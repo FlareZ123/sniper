@@ -10,7 +10,7 @@ A positive rational periodic orbit is a rational fixed point of the associated f
 
     trace(M) = E+w^q/E.
 
-Conversely, for any positive divisor E of w^q giving this trace, solve M(x,1)^T=E(x,1)^T in rational x>0 and test positivity along the word. This is an exact decision (in the scalar-matrix case, intersect the rational inequalities of the proper fractional-linear iterates; a nonempty open positivity interval contains a rational point). In particular, for prime w=p the trace is p^k+p^(q-k), 0<=k<=q. For any such cycle the mean is at least E^(1/q)+w/E^(1/q), by Jensen's inequality for exp(t)+w exp(-t).
+Conversely, for any positive divisor E of w^q giving this trace, solve M(x,1)^T=E(x,1)^T in rational x>0 and test positivity along the word. This is an exact decision (a scalar monodromy cannot support a positive cycle: positivity is open, so two distinct initial pivots would give two pointwise strictly ordered positive cycles, while their pivot products would have to equal the same scalar eigenvalue). In particular, for prime w=p the trace is p^k+p^(q-k), 0<=k<=q. For any such cycle the mean is at least E^(1/q)+w/E^(1/q), by Jensen's inequality for exp(t)+w exp(-t).
 
 **Proof.** Every singular path with m edges gives a rational cycle of length m: take its proper pivots x_1,...,x_m, use the internal digits d_2,...,d_m and wrap with digit d_1+d_(m+1)=x_1+w/x_m. The sum is exactly the singular trace. Thus the rational-cycle infimum is no greater than sigma_w.
 
@@ -32,30 +32,46 @@ because 529/100<2 sqrt(7) and the true cyclic pivot is no larger than the intege
 
 This finite period exclusion does not extend to all periods: the explicit 48-cycle in the next section proves a strict improvement. General equality or strict separation of sigma_w and rho_w remains open. Independent review and scoped priority pending; no additional original count.
 
-## Strict improvement at weight seven: a 48-cycle
+## Strict improvements at weight seven: explicit rational cycles
 
-**Theorem (2026-12-04).** The bound `sigma_7 <= 11/2` is not sharp. In fact
+**Theorem (2026-12-04).** The historical bound sigma_7 <= 11/2 is not sharp. Three successive exact rational witnesses give
 
-    sigma_7 <= 263/48 = 5.479166666... < 11/2.
+    sigma_7 <= 60/11 = 5.45454545... < 191/35 < 263/48 < 11/2.
 
-Here is an explicit 49-vertex positive-integer singular PSD diagonal word (the squared edge weights are all 7):
+| Period q | Singular order | Trace | Product of proper pivots |
+|---:|---:|---:|---:|
+| 48 | 49 | 263 | 7^24 |
+| 35 | 36 | 191 | 7^17 |
+| 66 | 67 | 360 | 7^32 |
 
-    3, 5, 5, 5, 7, 4, 7, 4, 7, 4, 7, 4, 7, 4, 6, 7, 4, 7, 4, 7, 4, 5, 7, 5, 5
-    5, 6, 7, 4, 5, 6, 4, 7, 6, 5, 5, 7, 4, 7, 4, 7, 4, 7, 4, 7, 4, 6, 5, 3
+The strongest witness is this explicit 67-vertex positive-integer singular PSD diagonal word, with every squared edge weight 7:
 
-The proper Schur pivots, starting at 3 and applying x -> d-7/x, are
+    3, 5, 5, 5, 6, 5, 5, 6, 7, 5, 4, 7, 4, 7, 4, 7, 4, 6, 7, 4, 6, 6, 4
+    7, 4, 7, 4, 7, 5, 5, 6, 5, 5, 5, 5, 7, 5, 5, 5, 5, 7, 4, 7, 4, 7, 4
+    7, 4, 7, 4, 7, 4, 7, 6, 5, 4, 6, 7, 4, 6, 5, 5, 5, 7, 5, 5, 3
 
-    3, 8/3, 19/8, 39/19, 140/39, 41/20, 147/41, 43/21,
-    154/43, 45/22, 161/45, 47/23, 168/47, 49/24, 18/7,
-    77/18, 26/11, 105/26, 34/15, 133/34, 42/19, 11/6,
-    35/11, 14/5, 5/2, 11/5, 31/11, 140/31, 49/20,
-    15/7, 41/15, 59/41, 126/59, 49/18, 17/7, 36/17,
-    133/36, 40/19, 147/40, 44/21, 161/44, 48/23,
-    175/48, 52/25, 189/52, 56/27, 21/8, 7/3.
+Starting at 3 and applying x -> d-7/x, the 66 proper pivots are strictly positive; the last proper pivot is 7/3 and the final digit 3 gives zero. The trace is 360. The [exact standard-library certificate](../sims/prime7-improved-cycle-agent12.py) lists all three words and recomputes every pivot, the products and periodic returns with exact fractions. Gluing k copies of the strongest witness yields singular paths of 66k edges and trace 360k. Equivalently replace the two endpoint 3s by their sum 6 as the closing digit of its positive rational 66-cycle.
 
-All are strictly positive. The final diagonal 3 gives terminal pivot zero. The trace is 263. This is a self-contained rational LDL certificate, and gluing copies at their endpoints yields singular paths of 48k edges and trace 263k. Equivalently replace the two endpoint 3s by their sum 6 as the closing digit of the positive rational 48-cycle. The proper pivot product is 7^24. The exact [standard-library certificate](../sims/prime7-improved-cycle-agent12.py) independently recomputes every pivot and the periodic return.
+**Discovery method.** Use a finite directed graph of reduced positive pivots a/b with a,b<=B and bounded positive digits. An edge x->y exists when y=d-7/x>0 and y is retained; give it exact integer cost v*d-u when testing mean u/v. A negative directed cycle gives a strict improvement, with no numerical approximation. The first witness was found at B=200, the second B=4000, the third B=20000 (only digits 4–7, pivots in [7/5,5], using the forward-reachable/reversible core from the integer pivots 2,3,4 and their involution partners). In the third case 21,649,949 reachable states, 5,997,024 core states. The proof does not depend on completeness of any search. No sharp lower bound for arbitrary periods is claimed; the earlier q<=16 exclusion below 11/2 remains valid.
 
-**Discovery method.** Use a finite directed graph of reduced positive rational pivots a/b with a,b<=B and each digit d in a bounded positive range. An edge x->y exists when y=d-7/x>0 and y is retained; give it integer cost 2d-11. A negative directed cycle gives a strict improvement, with no numerical approximation. At B=200 and digits at most 14, exact integer relaxations found the above cycle. The witness uses only digits 4–7 in the cyclic word (the path endpoints are 3) and numerator/denominator at most 189. The proof does not depend on the search completeness. No sharp lower bound for arbitrary periods is claimed, and the general singular/PD slope equality question remains unresolved. The earlier finite period exclusion below 11/2 is consistent: the new witness has period 48.
+## Two exact arithmetic reductions for future rational cycle construction
+
+**Prime-free one-anchor decoding.** For prime p, let an integer PD side word use only digits 1,...,p-1. Its adjacent continuants D,C are coprime and both prime to p (except the terminal pair (1,0)): the recurrence D_j=d_j D_(j-1)-p D_(j-2) gives the p-free property modulo p and the gcd induction. The last digit is uniquely forced by d C = D mod p, so take d in 1,...,p-1 and replace (D,C) by (C,(d C-D)/p). Reject a negative predecessor, a nonterminal p-divisible entry, or termination other than (1,0). The predecessor is strictly less than C (indeed <=(1-1/p)C), so this is a finite unique decoding, O(p log D) arithmetic steps. Conversely a valid descent exactly reconstructs a PD word by reversing the continuant recurrence. For a singular path with one high anchor k p and all other digits <p, the two PD side determinants must coincide D and their boundary cofactors sum kD. Hence, after enumerating just one side (D,C), the other side is either impossible or uniquely reconstructed from (D,kD-C) by this descent. No second half-word enumeration is needed. This is an exact characterization, not an unrestricted one-mark slope lower bound.
+
+**Parabolic-block closure criterion (all positive integer weights w).** Write M_d=[[d,-w],[1,0]]. The two-digit block (w,4) has normalized transfer
+
+    U=M_4 M_w / w = [[3,-4],[1,-1]] = I+N,
+    N=[[2,-4],[1,-2]], N^2=0.
+
+For an arbitrary core word W of length l, M=M_W, append k>=0 copies of (w,4) cyclically. The normalized monodromy is M U^k (up to cyclic order), with determinant w^l and trace
+
+    T+k L,   T=trace(M),   L=trace(M N).
+
+A positive rational cycle is possible only if for some positive integer divisor E of w^l,
+
+    T+k L = E+w^l/E.
+
+Indeed the original monodromy is w^k M U^k; its rational eigenvalue divided by w^k is a rational root of the monic integer characteristic polynomial of M U^k, hence an integer divisor of w^l. Conversely if this equation holds, test the corresponding rational eigenvectors and all positive intermediate pivots; this is the exact transfer criterion above. If L is nonzero, each divisor supplies at most one candidate k, determined by a linear divisibility test. If L=0, the trace condition is independent of k, and positivity still needs checking. The normalized block is parabolic with fixed pivot 2; on x=2+1/t it acts as t -> t+1. For weight seven its two digits have mean 11/2, so the criterion solves the neutral-block length arithmetically rather than enumerating it. It is not a guarantee of rational closure for every core word. Binary cores on digits 5,6 with lengths through 29 and target mean <109/20 gave no arithmetic matches in the initial exact search; the unrestricted core/number-of-blocks problem remains open.
 
 ## Quantitative period obstruction near the PD slope (analytic corollary)
 
