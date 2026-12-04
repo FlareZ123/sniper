@@ -1,6 +1,6 @@
 # Residue-pair hull and exact unbounded signed completion (Agent 61, 2026-12-04)
 
-**New geometric theorem and exact component bounds.** For the fixed linked frames U=(2,4,1,8), V=(1,3,4,5), with side U multiplied by odd q, an odd-even-type sign-symmetric disjoint component requires at least **12 unscaled tiles for q=23 (D368)** and **11 for q=31 (D496)**. No full exceptional distance-magic labeling or original-solution increment is claimed. This extends [the preceding cyclic and integer row-moment bounds](cyclic-carry-lift-agent61.md), which excluded at most 10 and 9 unscaled tiles respectively. Independent review and wider priority remain pending.
+**New geometric theorem and exact component bounds.** For the fixed linked frames U=(2,4,1,8), V=(1,3,4,5), with side U multiplied by odd q, an odd-even-type sign-symmetric disjoint component requires at least **13 unscaled tiles for q=23 (D368)** and **12 for q=31 (D496)**. No full exceptional distance-magic labeling or original-solution increment is claimed. This extends [the preceding cyclic and integer row-moment bounds](cyclic-carry-lift-agent61.md), which excluded at most 10 and 9 unscaled tiles respectively. Independent review and wider priority remain pending.
 
 ## 1. Exact residue-pair completion with a finite hull
 
@@ -56,4 +56,47 @@ Run in [sims/residue_agent61](../sims/residue_agent61/):
     ./residue_mitm 31 10 > q31-m10.txt
     python residue_integer.py 31 < q31-m10.txt
 
-Python uses SymPy for exact HNF/linear solve. The finite hull tests opposite mates and 18 track-colored Cartesian half-products, checking all actual signed labels. The 3,179-state automaton checks both orientations of the isolated-cell result and first repeated relation. The complete residue census has no center cut or early-stopping heuristic; all listed rows finished. The 12/11 bounds are author-level exact partial results and do not resolve arbitrary offset frames or full interval existence. The remaining objective is a genuine odd parity component and ultimately an equal-count interval witness, or an unrestricted disjointness obstruction.
+Python uses SymPy for exact HNF/linear solve. The finite hull tests opposite mates and 18 track-colored Cartesian half-products, checking all actual signed labels. The 3,179-state automaton checks both orientations of the isolated-cell result and first repeated relation. The complete residue census has no center cut or early-stopping heuristic; all listed rows finished. The 12/11 bounds are author-level exact partial results and do not resolve arbitrary offset frames or full interval existence. The next objective for these particular scaled frames is a genuine odd parity component and ultimately an equal-count interval witness, or an unrestricted disjointness obstruction.
+
+## 6. Stronger complete multivariate geometry exclusion
+
+Extend the exact census of Section 3:
+
+| q | m | cyclic residue multisets | mod2 survivors | HNF failures | forced collision | univariate isolated-cell failures | multivariate LIA failures | periodic geometry failures | residual |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|23|12|1473684|22022|20152|840|962|64|4|0|
+|31|11|2856558|151|151|0|0|0|0|0|
+
+For the 1,030 symbolic D368 systems, 962 have one free parameter and are excluded by the exact integer-domain isolated-cell test. For each of the other 68, use integer anchor rows r_i directly (not rational nullspace coordinates). The QF_LIA model contains exact M r=B, distinct signed indices within each residue, and first/last-unmatched conditions in each nonself pair. If a row is unmatched, either there exists an earlier unmatched row or another fixed row at distance 1..4 later; use the reversed analogous rule at the last unmatched row. These constraints are necessary by Section 2. Z3 returns unsat on 64 systems and sat on four.
+
+For each of those four, compute an integer model, construct every actual horizontal cell and evaluate the exact automaton in each residue. For a nonself pair preserve the order and equalities of its row expressions, and preserve each consecutive gap either exactly (<17) or by its residue mod280 and lower bound >=17. Every model with that entire signature has the same completion result. For the self pair first preserve the sign branch of each row, and exact folded events at rows 0..15; enumerate the compatible fold-prefix transitions. After row 15 use the same gap-signature rule, anchored at row15. Thus if any residue pair fails, the whole signature may be blocked with a single exact LIA formula. This is not a finite-center search, nor a pointwise heuristic blocking procedure. Each failed signature is impossible for all row values satisfying it, by the automaton relation identity. Repeat until unsat or an actual completion. All four finish unsat, with respectively 12,12,11,11 blocked signatures; no unknown or iteration-cap termination occurred.
+
+The surviving systems at the LIA stage, in sorted t*q+c representation, are:
+    [2,4,7,10,14,28,38,42,48,50,57,61]
+    [2,5,8,10,21,29,38,42,51,53,63,67]
+    [0,5,10,12,13,35,43,51,57,58,61,65]
+    [0,2,7,12,22,37,45,50,59,63,66,67]
+
+This proves the strengthened 13/12 unscaled lower bounds without imposing a center or scaled-count cap.
+
+Replay from the same directory:
+    ./residue_mitm 23 12 > q23-m12.txt
+    python residue_integer.py 23 < q23-m12.txt > q23-m12-symbolic.txt
+    python residue_symbolic.py 23 < q23-m12-symbolic.txt > q23-m12-multivar.txt
+    python residue_multivar.py 23 < q23-m12-multivar.txt > q23-m12-sat.txt
+    python residue_self.py
+    python residue_cegis.py 23 < q23-m12-sat.txt
+    ./residue_mitm 31 11 > q31-m11.txt
+    python residue_integer.py 31 < q31-m11.txt
+
+The new checker uses exact QF_LIA in Z3 (command line or libz3.so.4). The SAT model parser is not part of an unsat trust certificate; a model is used only to compute a provably infeasible geometric signature. Solver unsat results are author-level computational results, not independently checked Lean proof terms. The checker has an explicit per-call timeout and a model-iteration guard; either unknown or limit is reported as unresolved, never counted as exclusion.
+
+## 7. Explicit linear center compression for fixed horizontal count
+
+For q=23 or 31, if a completion with m prescribed horizontal types and residues exists, then some completion with those same types/residues exists with every horizontal anchor row |r_i| <= 1400m+279.
+
+Proof: select the row-event and gap signatures of one actual completion, including the self-residue sign branches and exact fold-prefix events, and fix each r_i mod280. Write r_i=280 z_i+s_i, 0<=s_i<280. Each individual horizontal row after the chosen reflection/fold branch is ±r_i+b with |b|<=2 (since all horizontal normalized widths <=13<q). Distinctness and signature constraints are equalities/inequalities between such rows, exact small gaps, large-gap lower bounds, or unary fold-prefix bounds. With the residues fixed, the large-gap modular conditions become automatic; dividing the remaining relations by 280 leaves integer inequalities of form ±z_i±z_j<=B or ±z_i<=B, including coincident indices, with |B|<=4. Equalities are pairs of inequalities. Indeed a row difference has bounded constant part at most 2*279+4, and the remaining thresholds have magnitude at most 18. Fixed prefix rows have magnitude <=15. Taking floor or ceiling after division gives the stated conservative bound. No row-moment equations are added: exact completion geometry itself implies them.
+
+Take any integer solution of these signature constraints minimizing sum |z_i|. Sort the distinct absolute values together with zero. If any consecutive gap exceeds 5, subtract 1 in absolute value from every variable above that gap. Terms involving only small variables are unchanged; a two-variable expression involving two large variables either remains unchanged (opposite effective signs), or retains its sign and magnitude >4 (same effective sign). An expression involving one large and one small variable has magnitude greater than 5 before the change, and still greater than 4 afterward, with the same sign. The same holds for unary constraints and repeated-variable terms. Thus every inequality against a right-hand side in [-4,4] is preserved, contradicting minimality. At most m gaps remain, each <=5, giving max |z_i|<=5m and hence the claimed row bound. Preserved signatures imply the very same geometry acceptances, including label distinctness, so the resulting horizontal collection has an exact completion. The finite hull lemma bounds scaled rows as well. This gives a concrete finite search bound for fixed horizontal count, even when the original centers or number of scaled tiles were unbounded. It does NOT bound an unrestricted horizontal count or prove an interval witness.
+
+See also [the constructive prefix-syzygy sparse seed theorem](prefix-syzygy-seeds-agent61.md) for a separate family of actual odd-type-parity sparse collections with different frames.
