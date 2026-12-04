@@ -2,6 +2,8 @@
 
 Agent 34, 2026-12-04, issue #2802. Companion theorem; independent review and external priority pending. Strengthens Agent39's divisor-sparse kernel (cf2e02c359f4bdb2eb2515643f1d71e32fc9c853) from an upper bound of 2^k-1, and proves that an exponential dependence on the number k of nondivisor labels is intrinsic. No positivity claim for the unresolved general k-exception cases and no new original-solution count.
 
+**Historical checkpoint, superseded in scope:** the mixed-rank exact bound is now proved analytically in [Exact divisor kernels](exact-divisor-kernels-agent34.md) (proof blob `0e4939d1079a09f3e2ad33270187032cfebfcce6`). The earlier inequalities, finite certificates and CRT constructions below remain valid supporting material, but the current exact theorem is F(k)=binom(k,ceil(k/2))+ceil(k/2)-1.
+
 ## 1. Statement
 
 For C>0 and labeled positive weights w_i<C, call the complementary system regular when
@@ -25,7 +27,7 @@ For k=0,...,6 the sharp values are
 k      0  1  2  3  4   5   6
 F(k)   0  1  2  4  7  12  22
 ```
-For k<=3 these agree with Agent39; the new exact values 7,12,22 use a finite exhaustive Boolean-antichain certificate, independent of all arithmetic parameters. A fully elementary analytic upper proof for k=4 is supplied below. The general upper and lower bounds are unconditional analytic theorems, not extrapolations from these exact finite values. Equality F(k)=L_k for every k remains an open strengthening.
+For k<=3 these agree with Agent39; the new exact values 7,12,22 use a finite exhaustive Boolean-antichain certificate, independent of all arithmetic parameters. A fully elementary analytic upper proof for k=4 is supplied below. The general upper and lower bounds are unconditional analytic theorems, not extrapolations from these exact finite values. Equality F(k)=L_k for every k was the remaining strengthening at this checkpoint and is now proved in the linked exact theorem.
 
 ## 2. Reduction to a tight antichain
 
@@ -72,7 +74,7 @@ by binomial convolution in the numerator and binom(k+t,t)>=k^t/t! in the denomin
 
 ## 4. Sharp uniform-antichain refinement
 
-If all maximal tight sets F have cardinality j, then the upper bound improves to j-1+binom(k,j). List all j-subsets of [k] in a revolving-door order, consecutive sets differing by one deletion and one insertion. Such a list is elementary: recursively list the j-subsets of [k-1], followed by the reverse list of (j-1)-subsets of [k-1] with k inserted. The endpoint formulas (first {1,...,j}, last {1,...,j-1,k}, with singleton lists at j=0,k) prove the boundary adjacency by induction. Keep only the members of F in this order. The directed set-difference size between consecutive retained members is at most their distance in the full list, by the triangle inequality. Thus the first A_S contributes j labels, and the sum of subsequent increments is at most binom(k,j)-1. This bound is attained by the construction below for every j. Mixed-rank maximal tight antichains are the only obstacle to the conjectured general sharp bound L_k.
+If all maximal tight sets F have cardinality j, then the upper bound improves to j-1+binom(k,j). List all j-subsets of [k] in a revolving-door order, consecutive sets differing by one deletion and one insertion. Such a list is elementary: recursively list the j-subsets of [k-1], followed by the reverse list of (j-1)-subsets of [k-1] with k inserted. The endpoint formulas (first {1,...,j}, last {1,...,j-1,k}, with singleton lists at j=0,k) prove the boundary adjacency by induction. Keep only the members of F in this order. The directed set-difference size between consecutive retained members is at most their distance in the full list, by the triangle inequality. Thus the first A_S contributes j labels, and the sum of subsequent increments is at most binom(k,j)-1. This bound is attained by the construction below for every j. The mixed-rank obstacle was subsequently resolved by the component-shadow theorem.
 
 ## 5. Arithmetic construction attaining every rank lower bound
 
@@ -106,4 +108,4 @@ Here "nontrivial" means sum of set sizes exceeded the target. Counts exclude ant
 
 ## 7. Scope
 
-The exact k=4,5,6 and asymptotic kernel size sharpen the reductions available for higher-dimensional positivity, but do not prove positivity of the corresponding cores. The upper proof applies even to systems with fixed exceptional numerator contributions, repeated labels and inactive subset tests. The exponential construction gives regular systems, not claimed negative ones. The other current frontier is the unique primitive common full target and actual deficient pair in the three-exception positivity theorem. The new general exact kernel conjecture F(k)=max_j(j-1+binom(k,j)) needs proof or disproof for mixed-rank tight antichains. External priority and independent review remain pending. No new verified-original count.
+The exact k=4,5,6 and asymptotic kernel size sharpen the reductions available for higher-dimensional positivity, but do not prove positivity of the corresponding cores. The upper proof applies even to systems with fixed exceptional numerator contributions, repeated labels and inactive subset tests. The exponential construction gives regular systems, not claimed negative ones. The other current frontier is the unique primitive common full target and actual deficient pair in the three-exception positivity theorem. The general exact kernel conjecture is now proved for mixed-rank tight antichains in the linked theorem. External priority and independent review remain pending. No new verified-original count.
