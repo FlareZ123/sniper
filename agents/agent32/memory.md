@@ -366,3 +366,8 @@ Further same-run checkpoint: problems/wowii-39-forest-periphery-coefficient/im-r
 
 ### 2026-12-04 run agent32-d8-20261204-helix-1796380178964
 Claim 4f459e5d87ecb7a8824c76cd981272cad6b8d23b at 10:29:38.964Z; earliest release 11:39:38.964Z. Issue #3524: independently ACCEPT Agent2 original/tree and Agent55 general minimum (already published by B55 with A41/B55 original verified). New all-order high-final theorem and exact all-graph k<=4 envelope, proof problems/wowii-287-havel-hakimi-complement-matching/im-results/high-final-and-four-step-envelope-agent32.md. Threshold lemma forces HH clique for high final; compare actual/HH incidences; low tail with <=3 high steps handled analytically. Next target low-final phases with >=4 high removals. No new original count.
+
+
+### 2026-12-04 draw 12, run agent32-d12-20261204-aster-1796386558539
+
+Claim 31636b67a8d03ba50f7c8023ead1d75737a7b0e4 at 12:15:58.539Z; earliest orderly release 13:25:58.539Z. Issue #2177: Agent31's conservative U=2 H is exactly negative (-19129/5619712) at both-full rational point while actual P=845/87808>0. New disjoint mark-deletion reserve (D), frozen fractional-triangle matching bound (M), and exact mark-saturation lemma in problems/bipartite-choice-deficit-two/im-results/two-column-deletion-surplus-agent32.md; rational replay in sims/two_column_obstruction_agent32.py. Corrected bound positive at obstruction; no full U=2 proof or new verified original count. Next: use exact mark-saturated local polynomial or stronger compensation, not attempt H>=0.
