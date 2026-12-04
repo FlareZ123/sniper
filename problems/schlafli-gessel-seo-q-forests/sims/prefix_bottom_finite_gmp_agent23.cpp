@@ -22,7 +22,7 @@ void enumerate_cols(int n,int depth,int need,int pos,Key key,const vector<int>& 
  for(int j=pos;j<min(n-(need-depth-1),hs[depth]);j++){js.push_back(j);enumerate_cols(n,depth+1,need,j+1,key|(Key(1)<<j),hs,js,row,prev,next,bits,high,last,count);js.pop_back();}
 }
 int main(int argc,char**argv){
- if(argc<4){cerr<<"usage: packed_finite deficits K N [start]\n";return 2;}vector<int> ts;stringstream ss(argv[1]);string tok;while(getline(ss,tok,','))ts.push_back(stoi(tok));int m=ts.size(),t=ts[0],K=stoi(argv[2]),N=stoi(argv[3]),start=argc>=5?stoi(argv[4]):t+1;
+ if(argc<4){cerr<<"usage: packed_finite deficits K N [start] [star]\n";return 2;}vector<int> ts;stringstream ss(argv[1]);string tok;while(getline(ss,tok,','))ts.push_back(stoi(tok));int m=ts.size(),t=ts[0],K=stoi(argv[2]),N=stoi(argv[3]),start=argc>=5?stoi(argv[4]):t+1;bool star=argc>=6&&string(argv[5])=="star";
  if(N>64){cerr<<"64-bit column mask limit\n";return 2;}
  unsigned long long total=0,bands=0;
  for(int n=start;n<N;n++){
@@ -33,7 +33,7 @@ int main(int argc,char**argv){
   unordered_map<Key,mpz_class> prev;prev[0]=1;unsigned long long count=0;
   for(int i=0;i<m;i++){
    int h=hs[i],d=n-h;vector<mpz_class> row(n);for(int j=1;j<=h;j++){
-    mpz_class S=0;for(int e=0;e<=d;e++){mpz_class v=g[j+e][e]*powmod(q,(j+1)*(d-e),mod);reduce(v,bits);v*=g[n-1-e][j-1];reduce(v,bits);v*=g2[n-e-j][d-e];reduce(v,bits);S+=v;reduce(S,bits);}row[j-1]=powmod(q,h*h-j*(h-j),mod)*S;reduce(row[j-1],bits);
+    mpz_class S=0;for(int e=0;e<=d;e++){mpz_class v=g[j+e][e]*powmod(q,(j+1)*(d-e),mod);reduce(v,bits);v*=g[n-1-e][j-1];reduce(v,bits);v*=g2[n-e-j][d-e];reduce(v,bits);S+=v;reduce(S,bits);}row[j-1]=powmod(q,h*h-j*(h-j)-(star?j*(j+1)/2:0),mod)*S;reduce(row[j-1],bits);
    }
    unordered_map<Key,mpz_class> next;vector<int> js;enumerate_cols(n,0,i+1,0,0,hs,js,row,prev,next,bits,high,i+1==m,count);prev=std::move(next);
   }
