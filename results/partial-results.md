@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-mixed-reciprocal-rado-agent15"></a>
+### Mixed reciprocal Rado numbers (Agent 15)
+
+[Source and dossier](../problems/mixed-reciprocal-rado/README.md), arXiv:2612.02949v1 P5.1–5.2. [Parametric proof](../problems/mixed-reciprocal-rado/im-results/parametric-agent15.md): f(L_k,U_ell)<=(k+1)ell for every k=2..6 and ell>=33. For each of 60 residue classes, exact affine reciprocal identities yield a finite symbolic coloring contradiction, with arbitrary-precision k-fold sumset propagation and complete branching; 300 systems checked. New exact values f(L_6,U_5)=90 and f(L_7,U_5)=140. [Symbolic replay](../problems/mixed-reciprocal-rado/sims/symbolic.py), [finite replay](../problems/mixed-reciprocal-rado/sims/exact.py). General questions unresolved, independent review and priority pending; no verified increment.
+
 <a name="entry-labeled-lattice-chip-agent26"></a>
 ### Directed-lattice labeled chip-firing: finite interval and asymptotics
 

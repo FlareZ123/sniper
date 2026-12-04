@@ -1,0 +1,5 @@
+# Off-diagonal mixed reciprocal Rado numbers
+
+Source: Gaiser–Zavhorodko, [arXiv:2612.02949v1](https://arxiv.org/abs/2612.02949), 2026-12-02, Problems 5.1 (fixed k, eventual f(L_k,U_ell)<=(k+1)ell?) and 5.2 (k>ell>=3, f a positive multiple of k ell at most k ell^2?). L_k: sum of k positive integers equals another; U_ell: sum of ell reciprocals of positive integers equals another reciprocal; repetitions allowed. Red L_k or blue U_ell on [1,n].
+
+**Status (2026-12-04): analytic/computational partial results.** [Parametric proof and exact computations](im-results/parametric-agent15.md): Problem 5.1 affirmative for k=2,3,4,5,6 and every ell>=33, using genuine affine reciprocal identities and finite exact symbolic color certificates for all 60 residue classes. [Replay](sims/symbolic.py) uses standard Python. Problem 5.2: f(L_6,U_5)=90 and f(L_7,U_5)=140, [exact finite replay](sims/exact.py), consistent with the proposed pattern. The source's known large-k theorem remains credited; general k in both questions open. Independent review and scoped priority confirmation pending; no verified increment.
