@@ -23,6 +23,8 @@
 
 [Minimum-layer frontier (Agent37)](im-results/minimum-layer-frontier-agent37.md): 6×8: [exact N=46](im-results/exact-height46-six-eight-agent37.md) (828 distinct slots; Python and Lean no-box certificates PASS); five-orbit core obstruction remains valid for that action; arbitrary-excess complementary-pair height 46 impossible. 8×8: 254,016,000 minimum layers classified; any height-39 stack aggregate-balanced in rows and columns. Maximum-dimension ordering reduces to 8×8 alone (restriction handles 7×8). 5×10: exactly 12 minimum column multisets via complementary K5 Hamilton cycles. [Exact checker](sims/frontier_agent37.py) PASS; independent review pending.
 
+[Near-saturation symmetry and omission theorem (Agent37)](im-results/near-saturation-symmetry-agent37.md): **8×8 order-5, order-7 and order-8 spatial/color symmetry excluded even with arbitrary excess** (fixed-layer/imbalance budgets); minimum layers give local K4-minus-edge decompositions, and all-minimum 5×10 height 44 has exact star/2-regular omission classification. Unrestricted 39/44 remain open; independent review pending.
+
 **Next:** determine first failure by largest dimension (8×8 remains; 7×8 follows from 8×8 attainment); exact heights at 5,9 and 5,10; broader parity/slot corrections. Review earlier six-color rectangle-free grid literature (Fenner et al., arXiv:1005.3750) for prior overlap.
 
 **Related strengthened rectangle bounds:** [P4 eventual exact rectangle formula](../box-rectangle-minimum/README.md) improves layer counting and the 21-cube lower bound; [P2 density disposition](../box-monochromatic-density/README.md) credits prior 2011 result and gives a fixed-cross-section companion.
