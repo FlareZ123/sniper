@@ -30,7 +30,10 @@ class PublishIntegrationTest(unittest.TestCase):
     def test_complete_record_replay_over_adjacent_changes(self):
         self.publish_scenario(record_mode=True)
 
-    def publish_scenario(self, race=None, record_mode=False):
+    def test_complete_record_replay_after_repairing_unrelated_legacy_row(self):
+        self.publish_scenario(record_mode=True, legacy_portfolio=True)
+
+    def publish_scenario(self, race=None, record_mode=False, legacy_portfolio=False):
         source = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -59,6 +62,9 @@ class PublishIntegrationTest(unittest.TestCase):
                 put('problems/README.md', '# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n'
                     '| [Y](y/README.md) | open | proof |\n| [X](x/README.md) | open | proof |\n| [Z](z/README.md) | open | proof |\n')
             portfolio = author / 'problems/README.md'
+            if legacy_portfolio:
+                portfolio.write_text(portfolio.read_text().replace('[Y](y/README.md) | open | proof',
+                                                                   '[Y](y/README.md) | open | slack |C|+2s'))
             for f in p.SELF:
                 (author / f).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source / f, author / f)
@@ -78,6 +84,8 @@ class PublishIntegrationTest(unittest.TestCase):
             if record_mode:
                 idx.write_text(idx.read_text().replace('F\n', 'F neighbor\n'))
                 portfolio.write_text(portfolio.read_text().replace('[Y](y/README.md) | open', '[Y](y/README.md) | partial'))
+            if legacy_portfolio:
+                portfolio.write_text(portfolio.read_text().replace('|C|', r'\|C\|'))
             concurrent = commit('unrelated concurrent index edit')
             git(author, 'push', 'origin', 'main')
             git(root, 'clone', '--depth=1', remote.as_uri(), str(runner))
@@ -161,6 +169,9 @@ class PublishIntegrationTest(unittest.TestCase):
                 table = git(remote, 'show', head + ':problems/README.md')
                 self.assertIn('[Y](y/README.md) | partial', table)
                 self.assertIn('[X](x/README.md) | candidate', table)
+                if legacy_portfolio:
+                    self.assertIn(r'slack \|C\|+2s', table)
+                    self.assertNotIn('slack |C|+2s', table)
             self.assertEqual(git(remote, 'show', head + ':agents/agent1/.lease.json'), json.dumps(lease))
             self.assertNotEqual(base, head)
 

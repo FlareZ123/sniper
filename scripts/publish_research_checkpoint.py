@@ -141,8 +141,13 @@ class RecordReplay:
     edits: tuple
 
 
-def record_lines(data, path):
-    """Return complete eligible record identities, keyed by line position."""
+def record_lines(data, path, *, legacy_bad_rows=None):
+    """Return record identities; optionally collect legacy bad pipe counts.
+
+    Only prepared-parent/reconstruction reads may opt into legacy collection.
+    The live destination always requires a valid contiguous portfolio table.
+    Even legacy rows must have identifiable, canonical first links.
+    """
     data.decode("utf-8")
     lines = data.splitlines(keepends=True)
     plain = [line.rstrip(b"\r\n") for line in lines]
@@ -158,8 +163,10 @@ def record_lines(data, path):
         while i < len(plain) and plain[i].startswith(b"|"):
             row = plain[i]
             first = re.match(rb"^\|\s*\[[^\]]+\]\(([^()\s]+)\)", row)
-            require(row.endswith(b"|") and sum(len(s) % 2 == 0 for s in re.findall(rb"(\\*)\|", row)) == 4
-                    and first is not None, "Malformed portfolio row")
+            require(row.endswith(b"|") and first is not None, "Malformed portfolio row")
+            if sum(len(s) % 2 == 0 for s in re.findall(rb"(\\*)\|", row)) != 4:
+                require(legacy_bad_rows is not None, "Malformed portfolio row")
+                legacy_bad_rows.add(i)
             target = first.group(1).split(b"#", 1)[0].split(b"?", 1)[0]
             require(re.fullmatch(rb"[a-z0-9][a-z0-9-]*/[^\s]+", target)
                     and all(p not in {b"", b".", b".."} for p in target.split(b"/")),
@@ -194,8 +201,12 @@ def record_lines(data, path):
     return lines, records
 
 
-def replay_records(data, plan, path):
-    lines, records = record_lines(data, path)
+def replay_records(data, plan, path, *, reconstruct_legacy=False):
+    # A legacy exception is used solely to reconstruct the prepared bytes.
+    # Fresh main always uses the strict parser; a malformed live table is not
+    # published around. Legacy rows still participate in identity uniqueness.
+    legacy = set() if reconstruct_legacy else None
+    lines, records = record_lines(data, path, legacy_bad_rows=legacy)
     positions = collections.defaultdict(list)
     for pos, key in records.items():
         positions[key].append(pos)
@@ -205,10 +216,12 @@ def replay_records(data, plan, path):
         require(len(matches) == 1 and matches[0] > last and lines[matches[0]] == old,
                 "Changed, moved or ambiguous complete index record: " + path)
         last = matches[0]
+        require(legacy is None or last not in legacy, "Malformed prepared target row")
         lines[last] = new
     result = b"".join(lines)
-    after_lines, after_records = record_lines(result, path)
-    require(after_records == records and len(after_lines) == len(lines),
+    after_legacy = set() if reconstruct_legacy else None
+    after_lines, after_records = record_lines(result, path, legacy_bad_rows=after_legacy)
+    require(after_records == records and len(after_lines) == len(lines) and after_legacy == legacy,
             "Complete-record replay changed index structure: " + path)
     before, after = anchor_counts(data), anchor_counts(result)
     require(all(n <= max(1, before[a]) for a, n in after.items()),
@@ -218,25 +231,26 @@ def replay_records(data, plan, path):
 
 def make_record_replay(old, new, path):
     """Select only pure same-identity complete-record replacements."""
+    legacy_a, legacy_b = set(), set()
     try:
-        a, ak = record_lines(old, path)
-        b, bk = record_lines(new, path)
+        a, ak = record_lines(old, path, legacy_bad_rows=legacy_a)
+        b, bk = record_lines(new, path, legacy_bad_rows=legacy_b)
     except (ValueError, UnicodeError):
         return None
-    if len(a) != len(b) or ak != bk:
+    if len(a) != len(b) or ak != bk or legacy_a != legacy_b:
         return None
     counts = collections.Counter(ak.values())
     edits = []
     for i, (left, right) in enumerate(zip(a, b)):
         if left == right:
             continue
-        if i not in ak or counts[ak[i]] != 1:
+        if i in legacy_a or i not in ak or counts[ak[i]] != 1:
             return None
         edits.append((ak[i], left, right))
     if not edits:
         return None
     plan = RecordReplay(tuple(edits))
-    require(replay_records(old, plan, path) == new,
+    require(replay_records(old, plan, path, reconstruct_legacy=True) == new,
             "Prepared complete-record replay cannot be reconstructed: " + path)
     return plan
 

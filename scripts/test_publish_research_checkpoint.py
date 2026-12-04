@@ -150,6 +150,31 @@ class ExactReplayTest(unittest.TestCase):
         self.assertIsNone(p.make_record_replay(old, new.replace(b'[B]', b'[Other]'), path))
         self.assertIsNone(p.make_record_replay(old, new.replace(c, c+c), path))
 
+    def test_legacy_unchanged_portfolio_pipes_after_live_repair(self):
+        path = 'problems/README.md'
+        prefix = b'# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n'
+        a = b'| [A](a/README.md) | open | a |\n'
+        b = b'| [B](b/README.md) | open | b |\n'
+        legacy = b'| [C](c/README.md) | open | slack |C|+2s |\n'
+        repaired = legacy.replace(b'|C|', b'\\|C\\|')
+        old = prefix + a + b + legacy
+        revised = b.replace(b'open', b'candidate')
+        new = old.replace(b, revised)
+        current = old.replace(legacy, repaired).replace(a, a.replace(b'open', b'partial'))
+        plan = p.make_record_replay(old, new, path)
+        self.assertIsInstance(plan, p.RecordReplay)
+        self.assertEqual(p.replay_records(current, plan, path), current.replace(b, revised))
+        with self.assertRaisesRegex(ValueError, 'Malformed portfolio row'):
+            p.replay_records(old, plan, path)
+        # A malformed row is never an eligible changed record, and repairing a
+        # row in the prepared commit is a structural edit, not this replay.
+        self.assertIsNone(p.make_record_replay(old, new.replace(legacy, legacy.replace(b'open', b'partial')), path))
+        self.assertIsNone(p.make_record_replay(old, new.replace(legacy, repaired), path))
+        self.assertIsNone(p.make_record_replay(old, new.replace(revised, revised.replace(b'b |', b'|B| |')), path))
+        # A malformed duplicate still participates in identity uniqueness.
+        duplicate = legacy.replace(b'[C](c/README.md)', b'[B](b/README.md)')
+        self.assertIsNone(p.make_record_replay(old + duplicate, new + duplicate, path))
+
     def test_complete_root_bullet_preserves_neighbors_and_unrelated_count(self):
         path = 'results/README.md'
         old = b'# Results\n\n**10 complete**\n\n## Current\n- **A:** a\n- **B:** b\n- **C:** c\n'
