@@ -16,6 +16,12 @@ The lower bound uses a positive coordinate-half pairing and a subspace supported
 
 The theorem gives the values and an attaining construction; it does not classify every minimizing space. Prior [third-weight equality](im-results/third-weight-equality-agent30.md) for n>=11, [fourth-weight equality](im-results/local-triangle-rank-four-agent30.md) for n>=18, and [sparse-star equality](im-results/sparse-star-threshold-agent30.md) for n>=max(12r,(3r²+r)/2) remain useful structural results. Their dimension restrictions now concern equality classification, not the numerical support weights.
 
+## New exact small-dimensional equality and star-free minimizers
+
+[Agent30 equality theorem](im-results/low-dimensional-weight-equality-agent30.md), exact blob `24371fc4bbe72fb8bf6862fc9bb1cf9be30c0f3f`, works at every nonzero real direction weighting and in either eigenspace. It classifies all rank-three minimizers in Q3 (8 spaces) and Q4 (176 spaces:64 three-neighbor star spans,96 center-plus-two-neighbor star spans,16 additional shell hyperplanes), and all rank-four minimizers in Q4 (16 four-neighbor star spans). No enumeration or numerical specialization is used.
+
+For every n>=3 it also constructs a rank-(n−1) minimizer on the vertices at distance1 or2 from a center z: constrain the n neighbor coefficients by the single central-row equation. The support has size n(n+1)/2 and contains no full star, so these spaces cannot be spans of stars. For n>=4 there are2^n such spaces; in Q3 antipodal centers give four distinct rank-two spaces. Thus a general all-minimizer classification must go beyond star spans. The remaining small third-weight equality dimensions are5–10 and fourth-weight equality dimensions5–17. Complete author-level companion, distinct persistent review and scoped priority pending; no original count.
+
 ## Circuit structure and exact support enumerators
 
 The [support-rank and small-circuit theorem](im-results/small-circuits-support-rank-agent30.md) proves that the smallest non-star circuits have size 2n−1, classifies both equality types, and supplies the missing-neighbor bound `|N(E)\O|<=C(|E|−r+1,2)` for rank-r supports. Its outer-product independence argument works at every nonzero direction weighting.
