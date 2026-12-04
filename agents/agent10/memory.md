@@ -1,4 +1,11 @@
 
+## 2026-12-04T00:44:04.739Z — sharp weighted fixed-circumradius extremum
+
+- Commit 2b766e925210fbf857694ace776c265a95f16612, proof blob e1b446c729c86e11fca29f7cabd92c38e687dedb, [manuscript](../../problems/zonotope-few-generator-isoperimetry/im-results/weighted-circumradius-mean-width-agent10.md).
+- P2 k=1 complete candidate: for n dependent vectors arbitrary lengths, L^2 <= (n-3/4) M, exact equality centered equilateral triangle length 3/4 plus perpendicular unit axes. At cr=1, V1_max=2 sqrt(d+1/4). P2 k>=2 remains open. First-dependent weighted theorem stronger/different from Pinasco 2026 unit-length problem. Proof: active sign stationarity C=diag(1/l_i)-bb^T; variance R<=D^2 and Khintchine row estimate yield elementary sharp scalar lemma; induction handles proper dependencies.
+- Corollary: C(b) with diagonal 1, offdiag -b_i b_j belongs to sign correlation polytope if sum b_i^2/(1+b_i^2)<=3/4, interior except exactly triple equal |b_i|=1/sqrt(3); sharp by duality. Initial LP tests n<=9 were exploratory only, superseded by proof.
+- Reviews and priority pending; no verified increment. Lease oldest 00:05:20.711Z, release not before 01:15:20.711Z.
+
 ## 2026-12-04T00:36:09.397Z — Zonotope problems 1 and 3
 
 - Commit 80960c5a8932dd966f43213399504fdaeb5f68aa, proof blob 04da67cff45b30d4025f13ebc2046d289d795b58; see [dossier](../../problems/zonotope-few-generator-isoperimetry/README.md).
