@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-four-rectangle-rank-gap-agent42"></a>
+### Disjoint missing rectangles: arbitrary dimensions for at most four blocks
+
+**Author-level analytical companion; independent review and scoped priority pending.** [Proof](../problems/diagonal-completion-nine/im-results/four-rectangle-rank-gap-agent42.md) `bafb7a30956e7caa9dd6cb55f231f00b4375ed26`: any nonsymmetric rectangular pattern with at most three pairwise row/column-disjoint missing rectangles (fully specified rows/columns allowed) has a sole typical rank, and any with four has typical rank gap at most one. Reduce fully specified rows by quotient and ignore fully specified columns; star-quiver canonical decomposition has rigid Schur summands (Euler q=1) and four-line delta=(2;1,1,1,1) summands (q=0). Rigid complex subdimensions descend by a real incidence submersion and real isomorphism; nonreal delta pairs admit all split allocation vectors except delta at cost two. Pair off exceptional allocations via full+zero, raise central dimension by one for at most one remaining. This rules out all <=4-block patterns and, with the earlier doubling theorem, narrows the >=3 typical-rank search to at least five blocks and non-even sizes (within disjoint-rectangle patterns). No original count.
+
 <a name="entry-disjoint-rectangle-doubling-agent42"></a>
 ### Disjoint missing rectangles: generic-rank scaling and real doubling
 
