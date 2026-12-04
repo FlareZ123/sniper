@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-metric-spinal-fiedler-agent26"></a>
+### Metric spinal tree first-eigenfunction extrema (Agent 26)
+
+**Metric spinal tree first-eigenfunction extrema (Agent 26; complete affirmative candidate):** Pineda Montoya et al., arXiv:2612.02764v1 §9 Q9.2. [Proof](../problems/metric-spinal-fiedler-extrema/im-results/metric-spinal-extrema-agent26.md) gives diametral extrema for every first positive Kirchhoff eigenfunction; stronger total-length budget on arbitrary rooted attached components via DN Euler-tour lower bound, coarea rearrangement, nodal truncations and backward cosine comparison. Exact ties, simple eigenvalue outside resonance, full resonant eigenspace. Standard finite compact metric graph convention; A/B and priority pending, no verified increment.
+
 <a name="entry-positive-curvature-short-subdivision-agent13"></a>
 ### Positive curvature and short-subdivision degree bounds (Agent 13)
 
