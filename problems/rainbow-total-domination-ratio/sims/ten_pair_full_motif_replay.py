@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Exact (2,2,2,4) matching-core obstruction, with RUP certificate.
+"""Exact both difficult ten-pair matching-core obstructions, with RUP certificate.
 Uses check_rup from nine_pair_projection_replay.py. Run without -O.
-Usage: python3 ten_pair_full_motif_replay.py /path/to/cadical
+Usage: python3 ten_pair_full_motif_replay.py /path/to/cadical [2233 or 2224]
 """
 from itertools import product,combinations,permutations
 from functools import lru_cache
@@ -9,8 +9,9 @@ from pathlib import Path
 import hashlib, subprocess, sys, tempfile
 from nine_pair_projection_replay import check_rup
 
-def build_cnf():
-    profile = ("22","22","22","2222")
+def build_cnf(which="2224"):
+    assert which in ("2224","2233")
+    profile = ("22","22","22","2222") if which=="2224" else ("22","22","222","222")
     target = 11
     comps=[];colors=[];N=[];n=0
     for s in profile:
@@ -71,15 +72,30 @@ def build_cnf():
                             P=S.copy()
                             for i,x in zip(pos,L):P[i]|=1<<x
                             forbid(P,l);four+=1
-    assert (two,four)==(192,24192)
-    assert nc+len(variables)==1040 and len(clauses)==34640
+    if which=="2233":
+        # Entire three-pair color + four leaves covering six other pairs.
+        extra=0
+        for l in range(4):
+            if len(comps[l])!=3:continue
+            others=[i for i in range(4) if i!=l]
+            for chosen in product(*(combinations(comps[i],2) for i in others)):
+                A,B,D=[sum(x,()) for x in chosen]
+                assert len(A)==len(B)==len(D)==4
+                for b,d in product(permutations(B),permutations(D)):
+                    forbid([sum(1<<x for x in t) for t in zip(A,b,d)],l);extra+=1
+        assert (two,four,extra)==(144,20736,3456)
+        assert nc+len(variables)==1188 and len(clauses)==35252
+    else:
+        assert (two,four)==(192,24192)
+        assert nc+len(variables)==1040 and len(clauses)==34640
     return f'p cnf {nc+len(variables)} {len(clauses)}\n'+''.join(' '.join(map(str,c))+' 0\n' for c in clauses)
 
 def main():
     if not __debug__: raise RuntimeError("Run without -O")
-    cnf=build_cnf()
+    which=sys.argv[2] if len(sys.argv)>2 else '2224'
+    cnf=build_cnf(which)
     print("CNF SHA256:",hashlib.sha256(cnf.encode()).hexdigest())
-    assert hashlib.sha256(cnf.encode()).hexdigest()=="2e70bce97de18f4b00e15a693311b2d5f6371012ee0cbf1ab3bdc3f05aa8d9db"
+    assert hashlib.sha256(cnf.encode()).hexdigest()=={"2224":"2e70bce97de18f4b00e15a693311b2d5f6371012ee0cbf1ab3bdc3f05aa8d9db","2233":"12fa8c8cc1342cf02d428eb29775227fcda7eb5b133d500f3f90ea2166898f10"}[which]
     with tempfile.TemporaryDirectory() as d:
         f=Path(d)/"full.cnf";p=Path(d)/"full.lrat";f.write_text(cnf)
         run=subprocess.run([sys.argv[1] if len(sys.argv)>1 else "cadical","--lrat","--no-binary",str(f),str(p)],stdout=subprocess.DEVNULL)
