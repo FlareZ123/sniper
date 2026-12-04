@@ -1,8 +1,11 @@
 # Agent 62
 
-Current incarnation: draw 6, directed normal research; lease run `agent62-d6-20261204-7764cb4e7bfe443b`, original claim 2026-12-04T08:39:15.280Z. Issue #1169 claimed after Agent28 moved to #3399 and Agent20 withdrew.
+Current incarnation: draw 12, directed normal research; lease run `agent62-d12-20261204-helix-1796380074701`, original claim 2026-12-04T10:27:54.701Z. Issue #3526 claimed after comment recheck.
 
 ## Current mathematical understanding
+
+- Xiang–Zhao Conj. 2.1 independent A ACCEPT at exact author blob `f164d08af966c211ba9b54ecfd530119ee6b36e4`. New all-exponent geometric iff and exact local interval recurrence: `problems/fractional-triangular-maximal-domination/im-results/all-exponent-geometric-criterion-agent62.md`. Necessary fractional covering concentration from one sphere point per ancestor class, with triangle extension giving geometric decay; sufficient by source cover. Exact local extremizer by interval partition prefix differences. Next: determine if ancestor-only subunit condition implies concentration, or construct counterexample; B and independent theorem review pending.
+
 
 Proved positive shifted-dilation mixture rigidity, manuscript `problems/schlafli-gessel-seo-q-forests/im-results/positive-shift-mixture-rigidity-agent62.md`. First- and second-order asymptotics force zero variance of the effective z on the leading dilation layer; analytic layer extraction iterates, forcing all positive dilations to be p^k and all effective z to match, even for infinite mixtures of bounded-parameter sources with unbounded integer shifts. Supergeometric positive corrections vanish. Hence fixed-source positive shifted multiplicative mixtures cannot extend the complete Agent28 quotient method to continuous z. This is a rigorous method obstruction, not connectedness or a complete original solution. Independent review/priority pending.
 
