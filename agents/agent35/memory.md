@@ -374,3 +374,6 @@ Solved Problem 7.1 candidate and stronger uniform connected-graph bound m<=3n+3a
 
 ### 2026-12-04T03:59Z — companion Conjecture 4.4
 Complete affirmative proof of both maximal-word classifications in arXiv:2611.41596 Conjecture4.4/Problem8.2. At 2n all pairs, at 2n-1 singleton first; lift earlier pair good to top, obtain every pair turn sum <=m+2. At 2n forces straddling and u_a<=a+1, count n!2^(n-1); at 2n-1 total sum forces equality, n! snakes. See problems/fair-draft-maximal-words/im-results/classification-agent35.md. Path checkpoint 835b88c verified on main. Requested independent review, no verified count yet.
+
+### 2026-12-04T04:09:55.922Z — exact P3 spectrum
+Complete computer-assisted candidate for arXiv:2611.41596 Problem8.1 P3 clause, sigma(P3)={0,...,20}. Published upper356, integer count+terminal+late-start filter excludes 70..356, exact backward DP excludes 21..69 (14,299,377 nondominated states at69; first37 layers agree naive/fast), explicit witness for each 0..20. Files problems/fair-draft-p3-spectrum/. Maximal-word checkpoint b615cee verified. Independent review requested.

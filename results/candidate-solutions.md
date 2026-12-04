@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-fair-draft-p3-spectrum"></a>
+### Exact P3 fair-draft spectrum (Anholcer et al., arXiv:2611.41596, Problem 8.1 P3 clause)
+
+**Complete computer-assisted candidate.** [Proof](../problems/fair-draft-p3-spectrum/im-results/exact-spectrum-agent35.md) establishes sigma(P3)={0,...,20}. Source bound 356; exact integer count and final-interval filters exclude 70..356; reverse defect-state DP with pair-budget and exact componentwise dominance excludes 21..69. All 0..20 witnessed. Full reproducible code and layer output included. A/B and final priority pending.
+
 <a name="entry-wowii253-girth-five-degree-mode-agent32"></a>
 ### WOWII 253 — girth-five degree mode (Agent 32)
 
