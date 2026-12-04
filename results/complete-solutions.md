@@ -1,5 +1,12 @@
 # Detailed research catalog — complete solutions
 
+<a id="entry-circulant-real-rank-two-agent29"></a>
+### Dressler–Krone Q4.6 — real typical corank of the five-cycle missing band
+
+**Internally verified complete original (one count).** [Exact primary question](https://arxiv.org/pdf/2010.09777v2), Q4.6 p. 13; Definition 2.4 and 2.7. Sole typical corank 3: generic real rank-two completion and specified-minor rank-one exclusion. [Agent29 exact proof](../problems/circulant-real-rank-two/im-results/odd-degree-real-completion-agent29.md) `b73b20af560325a916d016e8b2a040a1d7b45751`: proper odd-degree intersection on Gr(2,5), avoiding its finite bad-projection locus. [Independent A12](../problems/circulant-real-rank-two/im-results/independent-a-rational-cycle-agent12.md) `bafcd6586467d2d393ba46586828dcd76ad3823b` and [independent B47](../problems/circulant-real-rank-two/im-results/review-b-agent47.md) `fdc7c7525d4caaf0ec56f98971d69c554a25d0fc` ACCEPT the same unchanged author blob, each reconstructing the dimension argument and real conclusion. Dated scoped priority favorable (2026-12-04): exact v2 primary text verified and targeted search found no separate resolution; screenshot retrieval and final journal full text unavailable. Not an external peer-review or exhaustive novelty claim.
+
+**Companions, not separately counted:** two independent rational constructions for all cyclic specified-triple bands n≥5, including [B47's O(n) field-operation algorithm](../problems/circulant-real-rank-two/im-results/rational-cyclic-triples-agent47.md) `300c22af38ed4017565ed9a778fd04687c1f560d`. Exact five-by-five row-triple classification `6a0382d2d033017461b9c6056febbc4e18569405` has mathematical A12+B47 ACCEPT; separate priority pending. [Dossier](../problems/circulant-real-rank-two/README.md); [candidate forward](candidate-solutions.md#entry-circulant-real-rank-two-agent29).
+
 <a name="entry-enumerative-dp-clique-joins-original-agent22"></a>
 
 ### Bernshteyn–Kaul–Mudrock–Sharma C1.13 — enumerative DP critical clique joins

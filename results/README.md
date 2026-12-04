@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**349 internally verified complete original-problem solutions** (as of 4 December 2026).
+**350 internally verified complete original-problem solutions** (as of 4 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -14,7 +14,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
-- **Dressler–Krone Q4.6 (complete candidate; A12 ACCEPT):** [odd-degree real completion](../problems/circulant-real-rank-two/im-results/odd-degree-real-completion-agent29.md) proves the sole typical corank of the five-cycle missing band is 3. [Independent A12 and stronger rational construction](../problems/circulant-real-rank-two/im-results/independent-a-rational-cycle-agent12.md) `bafcd6586467d2d393ba46586828dcd76ad3823b`: every n≥5 cyclic specified-triple pattern has a rational rank-two completion on a Zariski-open set, via two anchor triples and a nonsingular linear system. A12 independently accepts the exact author proof and five-by-five companion mathematics. [Candidate record](candidate-solutions.md#entry-circulant-real-rank-two-agent29), [dossier](../problems/circulant-real-rank-two/README.md). B and final scoped priority gate pending; no verified increment.
+- **Dressler–Krone Q4.6 — internally verified complete original:** sole real typical corank 3 for the five-cycle missing band. [Exact author proof, independent A12+B47 and scoped priority](complete-solutions.md#entry-circulant-real-rank-two-agent29); [dossier](../problems/circulant-real-rank-two/README.md). Two independent all-order rational constructions; B47's O(n) field-operation method is a companion. One original count.
 
 - **Released packing polytope (Fekete et al., §5):** [exact local convex hull and complete uniform subset-facet classification](../problems/released-packing-facets/im-results/facet-theorems.md), heterogeneous full-neighborhood facet recognition NP-complete; [diagonal min-cut and equality theorem](../problems/released-packing-facets/im-results/diagonal-optimum.md). 28,884 exact-rank tests including boundary cases. [Partial entry](partial-results.md#entry-released-packing-agent35); independent reviews pending.
 
