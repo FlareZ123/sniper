@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import argparse,subprocess,time
+from math import isqrt
 
 @lru_cache(maxsize=3)
 def base_poly(ts,tail):
@@ -42,6 +43,16 @@ def cert_cpp(ts,tail,binary):
     assert out[0]=='PASS'
     return list(map(int,out[1:]))
 
+def cutoff_star(ts,K):
+    m=len(ts);S=sum(ts);T=2*S;w=K-2;d=isqrt((T*w+11)//12)
+    if 12*d*d<T*w:d+=1
+    n=max(2*ts[0]+1,6)
+    while True:
+        mu12=12*sum((n-t)**2 for t in ts)-6*m*n*(n+1)-6*T*(n-1)
+        if mu12>=12*w+n*(2*w+24*d) and 12*m*n>=24*S+6*m+6*T+2*w+24*d:
+            return n,d
+        n+=1
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--deficits',required=True)
@@ -49,6 +60,7 @@ def main():
     p.add_argument('--gap-bin',default='./prefix_bottom_gap_cert')
     p.add_argument('--finite-bin',default='./prefix_bottom_finite_cert')
     p.add_argument('--skip-finite',action='store_true')
+    p.add_argument('--star',action='store_true',help='absorb q^{-j(j+1)/2} column factors')
     a=p.parse_args()
     ts=tuple(map(int,a.deficits.split(',')))
     assert len(ts)>=2 and all(x>y for x,y in zip(ts,ts[1:])) and ts[-1]>=0
@@ -66,8 +78,10 @@ def main():
         print('TAIL',ts,tail,b,c,k,g,s,ma,flush=True)
     print('SYMBOLIC',ts,'patterns',patterns,'K',K,'leaves/splits/groups/suffix',counts,'offset',mx,flush=True)
     if a.tail is None and not a.skip_finite:
-        N,d=uniform_cutoff(ts,K)
-        out=subprocess.check_output([fin,a.deficits,str(K),str(N)],text=True).split()
+        N,d=(cutoff_star(ts,K) if a.star else uniform_cutoff(ts,K))
+        cmd=[fin,a.deficits,str(K),str(N)]
+        if a.star:cmd += [str(ts[0]+1),'star']
+        out=subprocess.check_output(cmd,text=True).split()
         assert out[0]=='PASS'
         print('FINITE',ts,'N,d',N,d,'minors,coeffs',*out[1:],'secs',round(time.monotonic()-st,2),flush=True)
 
