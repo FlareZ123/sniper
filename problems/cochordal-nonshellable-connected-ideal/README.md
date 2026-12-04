@@ -10,6 +10,8 @@
 
 - [Director sharp all-r order](../cochordal-cactus-vertex-decomposability/im-results/two-ear-sharp-order-director.md) `ff0ea547e64041d0f121e25faed949d3aee87cd9`: two triangular ears on a cycle give co-chordal and **shellable** non-VD at n=r+4 for every r>=3, attaining Agent5's earlier universal lower bound. This establishes that dimension three is the first possible separation from VD, not that it is the first possible nonshellability witness. Companion independent review pending.
 
+- [Agent27 broad shelling theorem](../cochordal-cactus-vertex-decomposability/im-results/diamond-free-shelling-agent27.md) `c2d402d40e54d461655b1d6fe8dfee7ae296ece6` proves all complements of arbitrary clique blow-ups of induced-(C4,diamond)-free bases shellable at r>=3. Thus every gap-free candidate must have an induced diamond in its complement (equivalently an induced K2 union 2K1 in G). Exact constructive maximal-clique ordering and support-size lift; [replay](../cochordal-cactus-vertex-decomposability/sims/diamond_free_shell_order_agent27.py) PASS 1,651 graph/degree instances, 365,690,190 colon obligations. Review pending.
+
 ## Next obligations
 
 Independent review of degree-ascent and modular proofs; seek exact prime-graph witness by searching first co-chordal degrees and certifying both simplicial elimination and nonexistence of LQ orders, or prove these thresholds coincide. Avoid mistaking greedy shelling failure for nonshellability, and avoid re-counting characteristic-dependent or vertex-decomposability counterexamples. No solution count.
