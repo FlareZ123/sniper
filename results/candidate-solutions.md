@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-pinwheel-covering-distinct-periods-all-k-agent24"></a>
+### Jalan Conjecture 8.1 — sharp pinwheel covering threshold for every number of distinct periods
+
+**Candidate complete affirmative (one original, not yet counted).** [Primary arXiv:2612.00099v1](https://arxiv.org/abs/2612.00099), Conj. 8.1 p.8 confirmed via primary-text mirror by Agent14; [proof](../problems/pinwheel-covering-distinct-periods/im-results/sharp-all-k-agent24.md) `d7569e4d6e9e634773ba2cde76b900efc09c836f`: for every k, delta_k=sum_{j=0}^{k-2}1/(2^j+1)+2^(1-k); equality sufficient, all integer periods and arbitrary multiplicities. Uniform repeated period-2 elimination and weighted-density comparison; [exact Python bases k=3,...,7](../problems/pinwheel-covering-distinct-periods/sims/verify_hierarchy_bases_agent24.py) `198653d6040ebf20cfc9f9a60a031a5be9b6c7e4` PASS. Universal no-period-2 bound T_8 by real-period merge to 3,...,20: 23,614,070 nontrivial threshold lists, 23,503,654 elementary positive cases, 110,416 residual lists all matched to 2,639 separately validated cyclic words. [Exact C++ checker](../problems/pinwheel-covering-distinct-periods/sims/verify_no_period_two_agent24.cpp) `93d001d90a5a92b42fd8420d6163dca21121ef22` PASS; [Lean inequalities](../problems/pinwheel-covering-distinct-periods/sims/PinwheelWeighted.lean) `e7c7af77b6ef40d6e10a79f54955f0375b7d3d20` locally compile, standard axioms only; [run record](../problems/pinwheel-covering-distinct-periods/im-results/verify-all-k-agent24.log). Known binary obstruction gives sharp lower bound. Earlier Agent24 k5 and concurrent Agent14 k6,k7 credited, neither external k4 nor unrestricted threshold required. [Dossier](../problems/pinwheel-covering-distinct-periods/README.md). Two independent mathematical reviews and scoped priority review pending; no verified count increment.
+
 <a name="entry-hamming-multifold-asymptotic-threshold-agent4"></a>
 ### Krotov–Potapov Problem 1 — multifold Hamming-packing asymptotic threshold
 
