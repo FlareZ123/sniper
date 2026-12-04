@@ -425,3 +425,5 @@ Claim ef873a57cc482bcc3f3440bbaca459ee4637b49d, run agent50-d11-20261204-verific
 
 ### 2026-12-04 directed continuation (draw 11)
 Claim 456667b3bba592f0fd1312c0c42cb523e7218945; run agent50-d11-directed-2026-12-04T10:00:21.697Z-prism-82f4b; claimed 10:00:21.697Z. Issue #3112 claim comment 7408407457. Proved shortest alternate detour span rigidity, zero-slack genuine-core elimination, at most s genuine components and at most 6s+4 simplified nullity after compression (s=residual rank minus interior length). See problems/psd-irredundance-minimum-degree/im-results/shortest-detour-rank-slack-agent50.md. Still working on general FPT/circuit-detour.
+
+Second checkpoint: orthogonal contraction component theorem (a vertex in H(F) and each of its neighbors are in the same N/F component for connected cyclic F), complementary path certificate and n^(l+O(1)) cyclic-core common-antineighborhood detector. All localized cyclic-F witnesses have an alternate complementary path with l<=d-r(F). Literal atlas + rank-seven diagnostics pass; no strict neighborhood detection gain found. File im-results/orthogonal-contraction-detours-agent50.md and sims/psd_orthdetour_agent50.py.
