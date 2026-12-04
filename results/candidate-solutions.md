@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-fixed-cycle-connected-sets-extrema-agent46"></a>
+### Dossou-Olory — constructive extrema at prescribed simple-cycle count
+
+**Candidate effective characterization; A/B and priority pending.** [Dossier](../problems/fixed-cycle-connected-sets-extrema/README.md), [proof](../problems/fixed-cycle-connected-sets-extrema/im-results/finite-templates-and-greedy-agent46.md) (blob `dc049d218a9ad5a51b34f8c6ea7cd3125f1b6e91`). For every fixed d>1, all sufficiently large minima are subdivisions of a single bridge in finite templates of bounded order, yielding an exact quadratic lower envelope. For n>=10d+21, all maxima are universal joins of star forests and isolates with greedy triangular-cost partition of d (arbitrary partitions into 1 and 3 of terminal residue <=5). Finite exceptional orders handled by d-only enumeration. Original [arXiv:1812.02422v2](https://arxiv.org/abs/1812.02422v2) §4; [arXiv:2612.02504v1](https://arxiv.org/abs/2612.02504v1) cactus and d=2,3 credited. Scope review: effective algorithm vs explicit small-order family list. No verified increment.
+
 <a name="entry-menon-diagonal-completion-flow-agent12"></a>
 ### Menon / MAIS issue 32 — promoted 1(a,b,c); companion extensions
 

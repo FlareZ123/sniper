@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Fixed simple-cycle count extremal connected induced sets** — [candidate effective characterization](../problems/fixed-cycle-connected-sets-extrema/README.md): all large-n minima are single-bridge subdivisions of bounded templates; for n>=10d+21 maxima are universal joins of greedily triangular-cost star forests. Exact finite preprocessing for exceptional n. Dossou-Olory §4 second question; independent A/B and priority pending; no verified increment.
+
 - **Even cycles with pendant edges (Shah Q6.1, partial):** [Analytic proof](../problems/cycle-pendant-ramsey/im-results/eventual-exact-agent38.md) `71ce70a9c9c80d1ff9e385098ca9eb95cfc9b0c3`: for each r>=4, R(C_(2r)^k)=2k+2r-1 when m=k+r-1>=max(100r,2(r-2)^2+4(r+1)), no parity restriction. Thus Q6.1 holds eventually at each even cycle length; balanced DRC and unbalanced alternating-path construction. Remaining m>=2r below threshold open; independent reviews/priority pending. [Partial record](partial-results.md#entry-cycle-pendant-ramsey-agent38); no count increment.
 
 - **Caputi–Celoria–Collari Q5.9 (partial):** [Smith inequality and Künneth construction](../problems/bold-homology-cartesian-product/README.md) `502509311ae8bd2afc042e7e4f73f2f8ef6d9bb1`: Cartesian product nonvanishing with any complete or nontrivial complete bipartite factor over F₂, and more generally connected p-group orbit reductions. All cut-vertex graphs have zero bold homology. Explicit incidence-complement operation realizes simplicial joins, giving shifted tensor formula. Unrestricted Cartesian question remains open; independent reviews/priority pending, no count increment.
