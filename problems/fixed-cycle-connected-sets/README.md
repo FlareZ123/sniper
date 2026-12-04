@@ -1,15 +1,33 @@
 # Extremal connected sets at fixed simple-cycle count
 
-**Status: significant analytic partial result; eventual unrestricted maximum and all equality graphs, independent review and priority pending. No verified-original increment.**
+**Status: major analytic progress; complete finite-template characterization for every feasible order and fixed cycle count (algorithmic interpretation of source question, independent scope/review/priority pending). Explicit eventual maximum all d and eventual minimum d=4–10. No verified-original increment.**
 
 Source: Dossou-Olory–Alghafri–Gnonlonfoun, arXiv:2612.02504v1, §1.2 reproduces the earlier open problem. For connected simple graphs on n vertices with exactly d>1 simple cycles (not cyclomatic number), constructively characterize both extrema of N(G), the number of nonempty connected induced vertex sets. [Primary-source scope](resources/source.md).
 
-## Current theorem
+## Maximum
 
-[Agent49 proof](im-results/eventual-maximum-agent49.md) establishes that for n>=max(2d+1,16d-7) the unrestricted maximum is 2^(n-1)+n-1+f(d). Write T_t=t(t+1)/2; repeatedly take the largest T_t no larger than remaining d, subtract it and add 2^t-1 to f(d). All maximizing graphs are cones over disjoint stars K_(1,t) and isolated vertices; t>=3 greedy choices are compulsory, while the residual budget <=5 can be partitioned freely into 1 and 3. This exceeds the known cactus maximum at d=6 and beyond whenever f(d)>d. The proof uses leaf concentration, a five-degree-two-chain bound, the cone path/cycle budget and exact greedy knapsack dominance.
+[Agent49 proof](im-results/eventual-maximum-agent49.md) establishes that for n>=max(2d+1,16d-7) the unrestricted maximum is 2^(n-1)+n-1+f(d). Write T_t=t(t+1)/2; repeatedly take the largest T_t no larger than remaining d, subtract it and add 2^t-1 to f(d). All maximizing graphs are cones over disjoint stars K_(1,t) and isolated vertices; t>=3 greedy choices are compulsory, while the residual budget <=5 can be partitioned freely into 1 and 3. This exceeds the known cactus maximum at d=6 and whenever f(d)>d. Every maximizer at ANY order has at most one cut vertex. The [diagnostic](sims/verify_eventual_maximum.py) checks 10,000 knapsack values and 159 exact cone examples. All smaller orders for fixed d form a bounded finite set (n<16d-7).
 
-The same proof establishes at most one cut vertex for EVERY maximizer at arbitrary order, without the threshold. [Diagnostic](sims/verify_eventual_maximum.py) checks the greedy rule and cone examples independently; no computational premise.
+## Minimum
+
+[Finite-template theorem](im-results/finite-minimum-templates-agent49.md): every minimizing graph has at most one pendant path, cyclic chains of length bounded solely by d, and at most one maximal bridge chain with internal subdivisions. Every minimizer is a connected template H of order at most B_d=2d+(3d-1)(2+2*4^d), with at most one bridge subdivided to order n. For a bridge separating rooted sides with rooted counts a,b, the exact count after ell subdivisions is N(H)+ell(a+b)+ell(ell+1)/2. A finite list independent of n therefore gives the exact minimum and all equality graphs at every order. Eventual minimum is binom(n+1,2)+s_d n+t_d.
+
+[Rooted slope and linear template theorem](im-results/rooted-excess-slope-agent49.md): r(k)=minimum rooted count minus order at exact cycle budget k is attained on <=8k-5 vertices for k>=1, r(0)=0. The exact slope is s_d=min_k[r(k)+r(d-k)]. All sufficiently-large minimizers have a distinguished-bridge template on <=8d-2 vertices; lexicographic slope/intercept optimization computes all eventual minimizers.
+
+[Explicit eventual minima through ten](im-results/explicit-minimum-through-ten-agent49.md): new closed-form equality families for d=4,...,10, with effective (nonsharp) cutoffs:
+
+| d | two rooted cores connected by a path | s_d | t_d | sufficient n |
+|---:|:---|---:|---:|---:|
+| 4 | triangle, diamond | 4 | -7 | 590 |
+| 5 | bowtie, diamond | 8 | -11 | 2358 |
+| 6 | two diamonds | 6 | -7 | 1750 |
+| 7 | singleton, K4 | 4 | -11 | 1070 |
+| 8 | triangle, K4 | 5 | -9 | 1752 |
+| 9 | bowtie, K4 | 9 | -9 | 5380 |
+| 10 | diamond, K4 | 7 | -7 | 3872 |
+
+Diamond roots degree two; bowtie roots noncut; other roots arbitrary. [Exact small-block and partition diagnostic](sims/verify_small_minima.py). Cactus and d=2,3 overlap prior work, not new counts.
 
 ## Next obligations
 
-Lower the linear threshold or classify all smaller orders; investigate the unrestricted minimum. Check independent mathematical reviews and external priority. Source d=2,3 and cactus cases are prior work; no new count for these overlaps.
+Independent mathematical and source/priority review. The finite-template all-order algorithm is a constructive characterization in a parameter-finite sense; reviewers must assess whether the original wording expects a more explicit closed-form family. Lower maximum threshold, identify sharp minimum onsets and compact formulas for further d. No internally verified complete original claimed.
