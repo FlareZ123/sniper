@@ -110,4 +110,59 @@ async function testDetailReviewPins(){
   return checks;
 }
 
-Promise.all([testCatalogReviewPins(),testDetailReviewPins()]).then(ns=>console.log(`PASS: ${ns.reduce((a,b)=>a+b,0)} review-pin census assertions`)).catch(e=>{console.error(e);process.exitCode=1;});
+async function testRootDetailReviewPins(){
+  const rev="1".repeat(40),root="2".repeat(40),problems="3".repeat(40),results="4".repeat(40),demo="5".repeat(40),a="6".repeat(40),b="7".repeat(40),index="8".repeat(40),shardBlob="9".repeat(40);
+  const name="catalog-details-20261204-root-test.md",shardPath="results/"+name,rootPath="results/README.md";
+  const forward="[Full]("+name+"#entry-root-first)",second="[Full]("+name+"#entry-root-second)";
+  const other="[Other](catalog-details-20261204-candidate.md#entry-overflow-candidate-other)";
+  const md="# Results\n\n## Current cross-problem findings\n\n- **First.** "+forward+" "+forward+" "+other+"\n- [proof](../problems/demo/proof.md) blob "+a+"\n\n## What has been achieved\n\n- **Second.** "+second+"\n\n```md\n- [Ignored]("+name+"#entry-root-ignored)\n```\n";
+  const shard='<a name="entry-root-first"></a>\n### First\n\n[Return](README.md#current-cross-problem-findings).\n[reviewed proof](../problems/demo/proof.md) blob '+b+'\n<a name="entry-root-second"></a>\n### Second\n\n[Return](README.md#what-has-been-achieved).\n[certificate](../problems/demo/cert.md) blob '+a+'\n<a name="entry-root-unrelated"></a>\n### Unlinked\n[Return](README.md#what-has-been-achieved).\n[unrelated](../problems/demo/unrelated.md) blob '+a+'\n';
+  const e=(path,sha,type="blob",size=0)=>({path,sha,type,size});
+  let current=md,detail=shard,reads=0,checks=0;
+  const mock={
+    async mcp__GitHub__fetch({url}){
+      const p=url.split("/git/")[1];let value;
+      if(p==="ref/heads/main")value={object:{sha:rev}};
+      else if(p==="commits/"+rev)value={sha:rev,tree:{sha:root}};
+      else {
+        const id=p.slice(6),trees={
+          [root]:[e("results",results,"tree"),e("problems",problems,"tree")],
+          [results]:[e("README.md",index,"blob",current.length),e(name,shardBlob,"blob",detail.length)],
+          [problems]:[e("demo",demo,"tree")],[demo]:[e("proof.md",a),e("cert.md",a)]
+        };
+        if(!trees[id])throw Error("Unexpected "+url);
+        value={sha:id,truncated:false,tree:trees[id]};
+      }
+      return {result:{content:JSON.stringify(value)}};
+    },
+    async mcp__GitHub__fetch_file({path,ref}){
+      if(ref!==rev)throw Error("Mixed revision");
+      if(path===rootPath)return {result:{sha:index,content:current,encoding:"utf-8"}};
+      if(path===shardPath){reads++;return {result:{sha:shardBlob,content:detail,encoding:"utf-8"}};
+      }
+      throw Error("Unexpected read: "+path);
+    }
+  };
+  const eq=(got,want,label)=>{if(JSON.stringify(got)!==JSON.stringify(want))throw Error(label+": "+JSON.stringify(got));checks++;};
+  const reject=async(fn,pattern,label)=>{let err;try{await fn();}catch(e){err=e;}eq(!!err&&pattern.test(String(err)),true,label);};
+  const run=(opts={})=>catalogReviewPins({source:"root",revision:rev,status:"all",prefix:"problems/demo",includeDetails:true,...opts},mock);
+  const bare=await run({includeDetails:false});eq(bare.counts.match,1,"root source only");eq(reads,0,"no implicit shard read");
+  const r=await run();eq(r.counts,{match:2,different:1,missing:0,notBlob:0,historical:0},"only exact root-owned sections");
+  eq(r.detailCoverage,[{path:shardPath,blob:shardBlob,linkedSections:2,explicitReferences:2}],"two linked sections one read");
+  eq(r.rows[1].canonicalAnchor,"current-cross-problem-findings","first heading backlink");eq(r.rows[1].canonicalLine,5,"exact owning root line");eq(r.rows[1].detailAnchor,"entry-root-first","exact detail anchor");
+  eq(r.rows[2].canonicalAnchor,"what-has-been-achieved","second heading backlink");eq(r.rows[2].canonicalLine,10,"second root line");
+  eq(r.otherDetailLinks,[{file:"catalog-details-20261204-candidate.md",anchor:"entry-overflow-candidate-other",line:5}],"cross-catalog reference explicitly reported");
+  eq(r.detailComplete,true,"complete root-owned coverage only");eq(reads,1,"repeated link deduplicated");
+  const discover=await run({detailFiles:[]});eq(discover.detailComplete,false,"discovery is not coverage");eq(discover.detailRecordCount,0,"no detail references in discovery");eq(discover.linkedDetailFiles,[{name,linkedSections:2}],"root inventory");
+  const selected=await run({detailFiles:[name]});eq(selected.counts,r.counts,"selected root shard agrees");
+  detail=shard.replace("#current-cross-problem-findings","#what-has-been-achieved");await reject(()=>run(),/Missing exact canonical backlink/,"incorrect root section backlink");
+  detail=shard+'<a id="entry-root-first"></a>\n';await reject(()=>run(),/Missing, ambiguous/,"duplicate shard anchor");
+  detail=shard;current=md.replace("- [proof]","- "+forward+" [proof]");await reject(()=>run(),/multiple root owners/,"multiple root owning lines");
+  current=md+"\n## Current cross-problem findings\n";await reject(()=>run(),/Ambiguous root section/,"ambiguous section headings");
+  current=md.replace("## Current cross-problem findings","## Unsupported");await reject(()=>run(),/no supported root bullet owner/,"unsupported heading");
+  current=md.replace("- **First.**","Not a bullet.");await reject(()=>run(),/no supported root bullet owner/,"unsupported root link layout");
+  current=md;await reject(()=>run({detailFiles:["catalog-details-20261204-candidate.md"]}),/not linked/,"cross-catalog file requires separate audit");
+  return checks;
+}
+
+Promise.all([testCatalogReviewPins(),testDetailReviewPins(),testRootDetailReviewPins()]).then(ns=>console.log(`PASS: ${ns.reduce((a,b)=>a+b,0)} review-pin census assertions`)).catch(e=>{console.error(e);process.exitCode=1;});

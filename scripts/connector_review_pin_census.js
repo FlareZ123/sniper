@@ -60,6 +60,40 @@ function reviewPinDetailLinks(markdown) {
     if(owners.get(owner)!==1)throw Error("Ambiguous canonical owner: "+file+"#"+anchor);
   return links;
 }
+function reviewPinRootDetailLinks(markdown) {
+  // Root records have stable section headings rather than an entry anchor on
+  // every bullet. The exact unique forward-link line identifies the owner.
+  const headings=new Map([
+    ["## Current cross-problem findings","current-cross-problem-findings"],
+    ["## What has been achieved","what-has-been-achieved"],
+    ["## Important continuing research fronts","important-continuing-research-fronts"]
+  ]);
+  const links=new Map(),otherDetailLinks=[],counts=new Map();
+  let section=null;
+  for(const [i,line] of reviewPinVisibleLines(markdown).entries()){
+    if(/^##(?: |$)/.test(line)){
+      section=headings.get(line.trim())??null;
+      if(section)counts.set(section,(counts.get(section)||0)+1);
+    }
+    for(const m of line.matchAll(/\]\((catalog-details-[0-9]{8}-[a-z0-9-]+\.md)#(entry-[A-Za-z0-9._-]+)\)/g)){
+      const [_,file,anchor]=m;
+      // A root reference to a catalog-owned section is not a root-owned
+      // detail. Report it explicitly; audit via its canonical owner or shard.
+      if(!anchor.startsWith("entry-root-")){
+        if(!otherDetailLinks.some(x=>x.file===file&&x.anchor===anchor&&x.line===i+1))otherDetailLinks.push({file,anchor,line:i+1});
+        continue;
+      }
+      if(!section||!/^[-*] /.test(line))throw Error("Root detail link has no supported root bullet owner: "+file+"#"+anchor);
+      if(!links.has(file))links.set(file,new Map());
+      const set=links.get(file), previous=set.get(anchor);
+      if(previous&&previous.canonicalLine!==i+1)throw Error("Root detail link has multiple root owners: "+file+"#"+anchor);
+      set.set(anchor,{canonicalAnchor:section,canonicalLine:i+1});
+    }
+  }
+  for(const [file,set] of links)for(const [anchor,owner] of set)
+    if(counts.get(owner.canonicalAnchor)!==1)throw Error("Ambiguous root section: "+file+"#"+anchor);
+  return {links,otherDetailLinks};
+}
 function reviewPinDetailRecords(source, markdown, canonicalPath, linkedAnchors) {
   const lines=markdown.split(/\r\n|\n|\r/), visible=reviewPinVisibleLines(markdown), markers=[];
   for(let i=0;i<visible.length;i++)for(const m of visible[i].matchAll(/<a (name|id)="(entry-[A-Za-z0-9._-]+)"><\/a>/g))
@@ -70,12 +104,16 @@ function reviewPinDetailRecords(source, markdown, canonicalPath, linkedAnchors) 
     if(hits.length!==1||visible[hits[0].line].trim()!==hits[0].marker)
       throw Error("Missing, ambiguous, or non-standalone detail anchor: "+source+"#"+anchor);
     const hit=hits[0], next=markers.find(m=>m.line>hit.line), end=next?.line??lines.length;
-    const canonicalName=canonicalPath.split("/").pop(), target=canonicalName+"#"+owner;
+    const canonicalName=canonicalPath.split("/").pop();
+    const rootOwner=canonicalPath==="results/README.md"&&typeof owner==="object"&&owner!==null;
+    const canonicalAnchor=rootOwner?owner.canonicalAnchor:owner;
+    const target=canonicalName+"#"+canonicalAnchor;
     const backlink=visible.slice(hit.line,end).some(line=>[...line.matchAll(/\]\(([^()\s]+)\)/g)].some(m=>m[1]===target));
     if(!backlink)throw Error("Missing exact canonical backlink: "+source+"#"+anchor+" -> "+target);
     const parsed=reviewPinRecords(source,lines.slice(hit.line,end).join("\n"));
     malformed+=parsed.malformed;
-    for(const r of parsed.records)records.push({...r,line:r.line+hit.line,detailAnchor:anchor,canonicalAnchor:owner});
+    for(const r of parsed.records)records.push({...r,line:r.line+hit.line,detailAnchor:anchor,canonicalAnchor,
+      ...(rootOwner?{canonicalLine:owner.canonicalLine}:{})});
   }
   return {records,malformed};
 }
@@ -86,8 +124,8 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
   const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
   const directDetail=typeof source==="string"&&/^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(source);
   if((!Object.prototype.hasOwnProperty.call(sources,source)&&!directDetail)||revision!==null&&!sha(revision))throw Error("Choose a canonical source or exact detail shard filename and optional full lowercase revision");
-  if(typeof includeDetails!=="boolean"||includeDetails&&!["candidate","partial","current"].includes(source)||!Number.isSafeInteger(maxDetailFiles)||maxDetailFiles<1||maxDetailFiles>64)
-    throw Error("includeDetails is for candidate, partial or current; maxDetailFiles must be 1..64");
+  if(typeof includeDetails!=="boolean"||includeDetails&&!["candidate","partial","current","root"].includes(source)||!Number.isSafeInteger(maxDetailFiles)||maxDetailFiles<1||maxDetailFiles>64)
+    throw Error("includeDetails is for candidate, partial, current or root; maxDetailFiles must be 1..64");
   if(detailFiles!==null&&(!includeDetails||!Array.isArray(detailFiles)||detailFiles.length>maxDetailFiles||new Set(detailFiles).size!==detailFiles.length||detailFiles.some(n=>typeof n!=="string"||!/^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(n))))throw Error("detailFiles must be a unique array of exact linked shard filenames (includeDetails required) within the detail-file budget");
   if(typeof prefix!=="string"||!/^problems(?:\/[A-Za-z0-9_.-]+)*$/.test(prefix)||prefix.split("/").some(x=>x==="."||x===".."))throw Error("Use problems or an exact problem-relative path prefix");
   if(!["attention","all","match","different","missing","notBlob","historical"].includes(status)||!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>50||!Number.isSafeInteger(maxTreeRequests)||maxTreeRequests<1||maxTreeRequests>250)throw Error("Invalid status, page or tree request budget");
@@ -154,8 +192,11 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
   const file=await readSource(path);
   const parsed=reviewPinRecords(path,file.content), detailCoverage=[], linkedDetailFiles=[];
   const primaryRecordCount=parsed.records.length;
+  let otherDetailLinks=[];
   if(includeDetails){
-    const links=reviewPinDetailLinks(file.content);
+    let links;
+    if(source==="root")({links,otherDetailLinks}=reviewPinRootDetailLinks(file.content));
+    else links=reviewPinDetailLinks(file.content);
     for(const [name,anchors] of links)linkedDetailFiles.push({name,linkedSections:anchors.size});
     if(detailFiles!==null)for(const name of detailFiles)if(!links.has(name))throw Error("Requested detail file is not linked from this source: "+name);
     const selectedLinks=detailFiles===null?[...links]:[...links].filter(([name])=>detailFiles.includes(name));
@@ -186,10 +227,10 @@ async function catalogReviewPins({source="candidate",revision=null,prefix="probl
   });
   const filtered=rows.filter(r=>status==="all"||status===r.status||status==="attention"&&["different","missing","notBlob"].includes(r.status));
   if(offset>filtered.length)throw Error("Offset exceeds filtered pin count");
-  return {revision:rev,source,path,sourceBlob:file.sha,prefix,status,includeDetails,detailCoverage,linkedDetailFiles,detailComplete:includeDetails&&detailCoverage.length===linkedDetailFiles.length,primaryRecordCount,detailRecordCount:parsed.records.length-primaryRecordCount,treeRequests:requests,uniqueLocalTargets:targets.length,counts,
+  return {revision:rev,source,path,sourceBlob:file.sha,prefix,status,includeDetails,detailCoverage,linkedDetailFiles,detailComplete:includeDetails&&detailCoverage.length===linkedDetailFiles.length,primaryRecordCount,detailRecordCount:parsed.records.length-primaryRecordCount,...(source==="root"&&includeDetails?{otherDetailLinks}:{}),treeRequests:requests,uniqueLocalTargets:targets.length,counts,
     historicalExcludedByPrefix:prefix==="problems"?0:parsed.records.filter(r=>r.kind==="historical").length,malformedLocalPinPathsSkipped:parsed.malformed,
     page:{offset,limit,total:filtered.length,nextOffset:offset+limit<filtered.length?offset+limit:null},rows:filtered.slice(offset,offset+limit),
-    note:"Explicit adjacent full blob pin occurrences only, including repeats across sources. Optional one-hop detail coverage is limited to exact forward-linked sections with matching canonical backlinks; detailComplete is false when linked files were not selected or detail following was disabled. Historical links are unverified and counted separately (whole problems scope only). Different/missing/notBlob are revision handoffs, not mathematical verdicts. No inference about unpaired hashes, review independence or verified solution counts."};
+    note:"Explicit adjacent full blob pin occurrences only, including repeats across sources. Optional one-hop detail coverage is limited to exact forward-linked sections with matching canonical backlinks; detailComplete is false when linked files were not selected or detail following was disabled. For root, detailComplete covers only root-owned entry-root-* sections; otherDetailLinks lists cross-catalog direct links for separate audit. Historical links are unverified and counted separately (whole problems scope only). Different/missing/notBlob are revision handoffs, not mathematical verdicts. No inference about unpaired hashes, review independence or verified solution counts."};
 }
 
-if (typeof module !== "undefined") module.exports={reviewPinRecords,reviewPinVisibleLines,reviewPinDetailLinks,reviewPinDetailRecords,catalogReviewPins};
+if (typeof module !== "undefined") module.exports={reviewPinRecords,reviewPinVisibleLines,reviewPinDetailLinks,reviewPinRootDetailLinks,reviewPinDetailRecords,catalogReviewPins};
