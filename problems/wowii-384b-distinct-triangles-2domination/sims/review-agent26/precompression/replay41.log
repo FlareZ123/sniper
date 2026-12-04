@@ -1,0 +1,5 @@
+h=41 aug=1 branch counts=[507, 0] fail=0 tests=510 min=1479200894/70422075 worst=(4, 0, 1, 7, 2, 3, 0, [], (), (7, 6))
+FAIL []
+h=41 aug=0 branch counts=[2016, 1487] fail=0 tests=3531 min=94911870439/4507012800 worst=(2, 0, 6, 4, 0, 0, 0, [(2, 1, 1), (5, 1, 1)], (), (7, 6))
+FAIL []
+PASS h=41

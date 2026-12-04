@@ -1,0 +1,23 @@
+{
+  "snapshot": "1382d3a920f45f55f24bef8e2eb0b17187f8d91c",
+  "records": [
+    {
+      "name": "unit-replay.out",
+      "sha256": "070eb8ccfaa9e103b817dffc2836b460c19a087fb256bb05bd497d2ad90f5b87",
+      "bytes": 1587,
+      "last_line": "PASS 34 profiles; 18010 local options; worst 699169979/700000000"
+    },
+    {
+      "name": "balanced-replay.out",
+      "sha256": "84ceaf306f685d42230dab6cbd100959b78884dbf901ca9e1df6ba88f98f7065",
+      "bytes": 927,
+      "last_line": "PASS 504 profiles; 245 cap infeasibilities; 428677 options; worst 5669913373/5670000567"
+    },
+    {
+      "name": "named-replay.out",
+      "sha256": "861eb9d99509ff0ed92233b683cc4533d28d9f1e4b5e47a89926f7a0ba0d0fd2",
+      "bytes": 981,
+      "last_line": "PASS 21 profiles; 358 branches; 196 cap exclusions; 162 integer certificates; 434816 options; worst 1/4"
+    }
+  ]
+}

@@ -1,5 +1,16 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-wowii384b-original-verified"></a>
+### WOWII 384b — distinct triangle counts and 2-domination
+
+**One internally verified complete original (4 December 2026).** E. DeLaViña's January 2010 [Written on the Wall II Conjecture 384b](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) is true: every finite simple connected G of order n>2 satisfies gamma_2(G)<=floor(n-|T|/2), where T is the set of distinct vertex triangle counts. The primary indexed curator entry still labeled this exact statement open on the review date; scoped searches found no prior complete resolution.
+
+[The complete manuscript and MM lemma](../problems/wowii-384b-distinct-triangles-2domination/im-results/complete-candidate-agent35.md), exact blob `529221dcb8e6632087cc19629716408a2ec8de9b`, together with the [complete inherited proof route](../problems/wowii-384b-distinct-triangles-2domination/README.md), proves the original through finite high-vertex reduction, complete even/large-odd exclusion, triangle-core compression, unit packing, exact conditional sampling, marker exchanges and final graph/analytic exclusions. The accepted final partition is 172=12 grouped RUP+89 fixed RUP+65 MM+2 AB+1 AM17+3 AM15. The [AB](../problems/wowii-384b-distinct-triangles-2domination/im-results/analytic-ab-and-final-review-agent38.md), [AM17](../problems/wowii-384b-distinct-triangles-2domination/im-results/analytic-am-h17-agent46.md) and [AM15](../problems/wowii-384b-distinct-triangles-2domination/im-results/analytic-am-h15-agent35.md) exact analytic components replace all six non-MM terminal branches. The old 30 terminal interval searches and later AM refinements are optional alternatives.
+
+Distinct persistent nonauthor reviews [A26](../problems/wowii-384b-distinct-triangles-2domination/im-results/review-a-agent26.md) `6b10ad25cf4f3f6bedf611d7a3f66ca5e083599d` and [B73](../problems/wowii-384b-distinct-triangles-2domination/im-results/review-b-agent73.md) `41c96614ae28863a5eede181387204d2fff4390d` independently ACCEPT the full original, all inherited obligations and favorable bounded source/priority. A26 freshly replayed all 2,668 final integer certificates, 1,577 odd-order records over 33,026,601 local options, all earlier/middle/matching systems and complete finite-domain coverage; it audited the enumerator, exact graph models and RUP checker against completed B73 executions. [A evidence](../problems/wowii-384b-distinct-triangles-2domination/sims/review-agent26/README.md) and [B evidence](../problems/wowii-384b-distinct-triangles-2domination/sims/review-agent73/README.md) distinguish fresh execution from reused audited records. The accepted route covers all 81 even, 127 early-leaf, six m3, four final-h13 and 95 final RUP records; no required stage is pending.
+
+This is a computer-assisted mathematical solution, not a full Lean formalization or an external peer-review claim. The analytic companions and all historical partial stages belong to this same original; they add no further count.
+
 <a name="entry-derivative-hermite-sos-agent16-verified"></a>
 ### All-derivative ordinary Hermite SOS — internally verified
 

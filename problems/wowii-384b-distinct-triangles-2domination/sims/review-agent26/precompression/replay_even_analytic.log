@@ -1,0 +1,41 @@
+SOURCE strict_cut_conditional_agent18.py
+K= 15 profiles= 217 side/class= [216, 1] unresolved= 0 worst= (Fraction(190129, 12675), (1, 2, 4, 1, 0, []), (7, 4), 'side')
+K= 14 profiles= 217 side/class= [195, 22] unresolved= 0 worst= (Fraction(97033, 6930), (1, 2, 4, 1, 0, []), (0, 4, 3, 0, 1, 3), 'class')
+PASS: each reported exclusion has an exact integer dual certificate.
+SOURCE strict_cut_balance_agent18.py
+K= 13 profiles= 37 incidence-dual= 4 min= (Fraction(3988207, 306735), (0, 3, 4, 0))
+K= 12 profiles= 37 incidence-dual= 6 min= (Fraction(548961038583227, 45738000000000), (1, 2, 4, 2))
+PASS: 74 exact profile certificates; 161245 local options checked; no floating point or optimizer.
+SOURCE strict_cut_matching_agent18.py
+h= 22 profiles= 37 impossible labels= 6 min finite bound= (Fraction(61641925727, 5600000000), (1, 1, 1, 2))
+h= 20 profiles= 37 impossible labels= 6 min finite bound= (Fraction(315012989077, 31499996850), (0, 3, 5, 0))
+PASS: 74 profiles; 106885 local options; exact integer arithmetic.
+SOURCE strict_cut_flex_agent18.py
+h=18 profiles excluded: 32 of 37
+largest-label impossibilities: 6 least finite bound: (Fraction(20017337, 2222200), (1, 2, 3, 2))
+local options: 28377 residue: [(0, 3, 4, 0), (0, 3, 5, 0), (1, 2, 2, 1), (1, 2, 3, 0), (1, 2, 3, 1)]
+PASS exact integer arithmetic
+SOURCE verify_even18_agent18.py
+(1, 2, 2, 1) - 2093 16550365 -934 16551299
+(1, 2, 3, 0) AH 532 473684214 3 473684211
+(1, 2, 3, 0) AO 532 647058828 14 647058814
+(1, 2, 3, 0) OH 554 161491236 1098 161490138
+(1, 2, 3, 0) OO 554 168912663 865 168911798
+(1, 2, 3, 0) RH 942 90909095 4 90909091
+(1, 2, 3, 0) RO 942 271186451 17 271186434
+(1, 2, 3, 1) AH 1619 266666663 11 266666652
+(1, 2, 3, 1) AO 1619 333333330 11 333333319
+(1, 2, 3, 1) OH 1663 103123952 2087 103121865
+(1, 2, 3, 1) OO 1663 31844912 2554 31842358
+(1, 2, 3, 1) RH 1584 271051610 -54 271051664
+(1, 2, 3, 1) RO 1584 66666663 11 66666652
+PASS: 13 profile branches; 15881 options; exact integer arithmetic
+PROFILE PASS 1 4 0 1
+PROFILE PASS 2 12 0 56
+PROFILE PASS 3 20 4 301
+PROFILE PASS 4 16 16 628
+PROFILE PASS 5 17 19 1271
+PROFILE PASS 6 18 19 2403
+PROFILE PASS 7 24 13 6794
+PROFILE PASS 8 28 9 14845
+PASS precompression even analytic certificates and exact direct-residue split

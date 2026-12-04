@@ -1,0 +1,103 @@
+{
+  "scope": "Exact coverage and consistency of preserved successful receipts; not fresh RUP replay",
+  "checked_transport_git_blobs": 41,
+  "terminal": {
+    "frontier_rows": 60,
+    "frontier_branches": 172,
+    "basis": {
+      "GROUPED_RUP": 12,
+      "FIXED_ANCHOR_RUP": 89,
+      "ANALYTIC_MM": 65,
+      "ANALYTIC_AB": 2,
+      "ANALYTIC_AM_H17": 1,
+      "INTERVAL_AM_H15": 3
+    },
+    "old_fixed_105": {
+      "required_rup": 89,
+      "newly_analytic_mm": 16
+    },
+    "mm_65": {
+      "old_terminal": 49,
+      "old_fixed": 16
+    },
+    "required_rup_certificates": 95,
+    "required_learned": 609059,
+    "redundant_receipts": 5,
+    "intentional_analytic_skips": 11,
+    "optional_intervals": {
+      "cases": 30,
+      "nodes": 110873
+    },
+    "am15_current_basis": "analytic-am-h15-agent35.md; TSV retains earlier interval label"
+  },
+  "early_leaf": {
+    "required": 127,
+    "one_marker": 114,
+    "two_marker": 13,
+    "local_required": 14,
+    "ci_required": 113,
+    "redundant_local": 29,
+    "valid_regeneration_differences": [
+      {
+        "key": [
+          13,
+          2,
+          [
+            0,
+            1,
+            1,
+            1,
+            3,
+            2
+          ]
+        ],
+        "old": [
+          "z",
+          189
+        ],
+        "new": [
+          "c",
+          16
+        ]
+      }
+    ]
+  },
+  "m3_and_h13": {
+    "m3_finite": 6,
+    "m3_rup_receipts": 5,
+    "m3_sandwich": {
+      "cases": 206,
+      "local_replay": "PASS 51 packing + 155 rank"
+    },
+    "h13_m1_final": {
+      "rup": 3,
+      "root_propagation": 1,
+      "analytic_impossible_types": [
+        "BB",
+        "BM"
+      ],
+      "AM_guard_count": "only g=1 survives analytic lemmas"
+    }
+  },
+  "even": {
+    "profile_keys": 80,
+    "RUP_cases": 81,
+    "local": 74,
+    "ci": 7
+  },
+  "h11": {
+    "evidence": "preserved full Agent73 execution; no duplicate enumeration",
+    "source_audit": "Agent26 early_bridge.md",
+    "final_counters": {
+      "tested": 960173,
+      "label": 960173,
+      "highonly": 960173,
+      "cut": 662384,
+      "marker": 527870878,
+      "distinct": 438403,
+      "exact": 0,
+      "leaf": 0
+    }
+  },
+  "verdict": "PASS bounded finite coverage; proof validity uses separately audited sources and preserved actual-check evidence"
+}

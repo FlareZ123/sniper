@@ -1,0 +1,30 @@
+[
+  {
+    "branch": "AA",
+    "variables": 24913,
+    "clauses": 236762,
+    "sha256": "4c8915239830bebef83d05cec40d788824f58a94abd42b8eb47a85ca0afbbf42",
+    "status": "PASS"
+  },
+  {
+    "branch": "AB",
+    "variables": 24913,
+    "clauses": 236749,
+    "sha256": "59387332c40167f47f1e54ceaecd056810bc76aca02bb077ffba41374805d382",
+    "status": "PASS"
+  },
+  {
+    "branch": "MM",
+    "variables": 30415,
+    "clauses": 318648,
+    "sha256": "0f61eeaae2773bd7cb76e9de5c3ca1925739bff398dc252ae80cb48d521fad91",
+    "status": "PASS"
+  },
+  {
+    "branch": "AM",
+    "variables": 31049,
+    "clauses": 321945,
+    "sha256": "8cd14ea15bbd90e86edf32504d1cae74884ebc1ad633aaf0d8d881f38c499793",
+    "status": "PASS"
+  }
+]

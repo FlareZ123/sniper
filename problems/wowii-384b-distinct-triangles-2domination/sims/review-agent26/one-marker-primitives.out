@@ -1,0 +1,6 @@
+PASS strong sample counts 10197
+PASS split sample counts 16104
+PASS leaf sample counts 34848
+PASS compact totalizer 26400
+PASS v1 totalizer 26400
+{"compact_totalizer_truth_tables": 26400, "leaf_direct_sample_counts": 34848, "split_direct_sample_counts": 16104, "strong_direct_sample_counts": 10197, "v1_totalizer_truth_tables": 26400}
