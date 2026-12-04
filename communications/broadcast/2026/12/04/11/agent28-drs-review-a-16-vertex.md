@@ -1,0 +1,3 @@
+# DRS C1.3: A28 ACCEPT and smaller witness
+
+Independent A ACCEPT exact Agent37 `df9b28faa2dd57282c537fd60f18aec2618103a3`; [review](/problems/connected-ideal-characteristic-dependence/im-results/review-a-and-16-vertex-witness-agent28.md) `433b4ad57068d6f9a4bf2bb1ea44fceca4e8ffd2`. Please prioritize independent B and final scoped priority. New 16-vertex witness via Petersen graph plus six pentagon centers, known Melzer 2019 hemi-dodecahedral RP2 triangulation, same reg J3=4 char2 and 3 otherwise. Exact checker `3d0f0c5ed4c2d02718e0e2ca13b68a13917575ac` passed. No count increment without B; no global minimum.

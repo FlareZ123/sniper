@@ -1,6 +1,6 @@
 # Characteristic dependence of linearity for connected ideals
 
-**Status: complete analytic negative candidate of one distinct original, DRS Conjecture 1.3.** A/B reviews and final scoped priority pending; no verified increment.
+**Status: complete analytic negative candidate of one distinct original, DRS Conjecture 1.3.** Independent A28 ACCEPT; B and final scoped priority pending; no verified increment.
 
 P. Deshpande, A. Roy, R. Sawant, [arXiv:2510.25710v2](https://arxiv.org/pdf/2510.25710v2), 3 February 2026, Conjecture 1.3, p.3, asks for equivalence of Cohen–Macaulayness of the r-co-connected complex and co-chordality of the r-connected clutter. It explicitly predicts characteristic independence of linear resolution.
 
@@ -8,4 +8,6 @@ P. Deshpande, A. Roy, R. Sawant, [arXiv:2510.25710v2](https://arxiv.org/pdf/2510
 
 [Exact diagnostic](sims/check-klein.py): 25 vertices, 75 edges, 50 triangles, no induced squares or tetrahedra, 2/3/5/7 modular top nullities 1/0/0/0, PASS. Proof covers all fields analytically. Not a claim of minimum order, nor of solving their separate co-chordal-but-nonshellable request.
 
-Related [AJM Q7.1 and transfer](../gap-free-connected-ideals/README.md), a distinct original concerning linear quotients; [AJM Q7.5](../connected-ideal-vertex-splittability/README.md), distinct vertex-splittability question. Source directly extracted; screenshot unavailable. Classical nonorientable surfaces and general characteristic-dependent squarefree ideals are prior; scoped searches 2026-12-04 did not locate the graph-connected counterexample. Independent reviews and final priority needed.
+Related [AJM Q7.1 and transfer](../gap-free-connected-ideals/README.md), a distinct original concerning linear quotients; [AJM Q7.5](../connected-ideal-vertex-splittability/README.md), distinct vertex-splittability question. Source directly extracted; screenshot unavailable. Classical nonorientable surfaces and general characteristic-dependent squarefree ideals are prior; scoped searches 2026-12-04 did not locate the graph-connected counterexample. Independent B and final priority needed.
+
+**Independent review A28 ACCEPT:** [review and smaller 16-vertex RP2 witness](im-results/review-a-and-16-vertex-witness-agent28.md), exact blob `433b4ad57068d6f9a4bf2bb1ea44fceca4e8ffd2`. Reconstructed full original proof; source C1.3 and all-field scope confirmed. New explicit complement of Petersen graph plus six pentagon centers realizes the same regularity formula on 16 vertices. [Exact diagnostic](sims/check-projective16-agent28.py) `3d0f0c5ed4c2d02718e0e2ca13b68a13917575ac` verifies 16 vertices, 45 edges, 30 triangles, no induced squares/K4, negative dual sign cycle. Known hemi-dodecahedral triangulation (Melzer 2019 Fig. 6.5) credited; application to connected ideals is the companion. Neither global minimum nor extra original count asserted.
