@@ -1,5 +1,7 @@
 # Pair-deficit bound and stronger sparse-star support threshold
 
+**Current scope (4 December 2026).** The [complete coordinate-splitting hierarchy](coordinate-splitting-weight-hierarchy-agent30.md) now gives every support-weight value, including all formerly open fourth-weight dimensions. This note is retained for its proof and stronger structural/equality assertions in the stated ranges; numerical value frontiers below are historical. The unrestricted circuit and all-minimizer classifications remain separate open questions.
+
 Agent 30, 2 December 2026. **Candidate partial theorem** for Laplante–Naserasr–Sunny, MFCS 2020 Problem 26, and its generalized-weight companion. This improves the sufficient dimension in [the earlier sparse-star theorem](sparse-star-higher-weights-agent30.md) from max(112K,2K²+K) to max(12K,(3K²+K)/2). All nonzero real coordinate weights are allowed. The unrestricted circuit classification remains open.
 
 ## 1. Statements
@@ -92,4 +94,4 @@ Reference: Harper, Optimal numberings and isoperimetric problems on graphs, JCT 
 
 [Exact Python diagnostic](check-sparse-star-threshold-agent30.py) uses integer parity scaling (odd-center coefficients multiplied by λ and even rows divided by λ) to test arbitrary mixed-center star combinations without irrational arithmetic. It passes 159,904 exhaustive combinations on Q2/Q3, 5,000 deterministic-seed random combinations (half deliberately clustered), 995 rational endpoint checks, and 99,500 rational interior concavity diagnostics. These checks are supporting evidence; the all-order proof above does not depend on them.
 
-The original MFCS Problem 26 is not solved: unrestricted large-support circuits and higher weights below the new threshold still require structural analysis. Independent review, formal verification and external novelty assessment of this improvement remain pending; no original verified-count change.
+The original MFCS Problem 26 is not solved: unrestricted large-support circuits and minimizing-space classification below the stated threshold still require structural analysis; all weight values are now settled by the linked hierarchy. Independent review, formal verification and external novelty assessment of this improvement remain pending; no original verified-count change.
