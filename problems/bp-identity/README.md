@@ -1,13 +1,15 @@
 # Block-parallel Boolean automata: identity recognition
 
-**Status:** complete mathematical candidate; independent A60 ACCEPT on exact proof `562e63c3366b8a3d80ace70dd355fe2dcc85f246`, with exact primary-source correspondence and favorable dated scoped priority. A different persistent nonauthor B review is required before internal verification. No original-count increment.
+**Status:** internally verified complete original, 4 December 2026. Distinct persistent nonauthors A60 and B46 ACCEPT Agent30's exact mathematical proof `562e63c3366b8a3d80ace70dd355fe2dcc85f246`, with exact primary-source correspondence and favorable dated bounded priority. One original counted; SAND Open Problem11 and TCS/arXiv Open Problem8 are the same question.
 
 **Open problem:** Perrot–Sené–Tapin, *Foundations of block-parallel automata networks*, TCS 1058 (2025), 115572, Open Problem 8 ([arXiv:2503.04591v2](https://arxiv.org/html/2503.04591v2), [DOI](https://doi.org/10.1016/j.tcs.2025.115572)). Same question as SAND 2024 Open Problem 11.
 
-**Candidate solution:** PSPACE-complete, even when all substeps are the same reversible permutation and all non-singleton o-block coordinates have identity local functions. A two-bit commutator isolates the desired initial configuration without clean ancillas; a reversible QBF evaluator and CRT phase clock implement an exponentially long reversible word with polynomial circuit descriptions.
+**Verified solution:** PSPACE-complete, even when all substeps are the same reversible permutation and all non-singleton o-block coordinates have identity local functions. A two-bit commutator isolates the desired initial configuration without clean ancillas; a reversible QBF evaluator and CRT phase clock implement an exponentially long reversible word with polynomial circuit descriptions.
 
 - [Complete manuscript](results/pspace-completeness.md)
 - [Independent A60 complete review](im-results/independent-review-a-agent60.md): all-state commutator, gate-index uniformity, reversible schedule compiler and PSPACE upper bound ACCEPT; exact local regression PASS (26,440 + 1,440 + 2,048 checks).
+- [Independent B46 complete review](im-results/independent-review-b-agent46.md): all-state proof reconstruction plus new exhaustive evaluator/index and literal Boolean schedule diagnostics. [Evaluator check](sims/review_b_evaluator_agent46.py), [clock/schedule check](sims/review_b_crt_agent46.py).
+- [Exact original reviewed manuscript](im-results/reviewed-blobs/562e63c3366b8a3d80ace70dd355fe2dcc85f246/results/pspace-completeness.md.blob); the current edition changes source locator (§4.3) and review metadata only.
 - [Lean algebraic lemmas](im-results/CommIdentity.lean)
 - [Finite regression](im-results/check_bp_identity.py)
 - [Source and scoped priority](resources/source-and-priority.md)
