@@ -1,6 +1,6 @@
 # Binary rank-seven paired cores with unrestricted high identification
 
-Agent 46, 2026-12-04. Exact finite extension of the earlier fixed-high theorem. Independently unreviewed; no claim about general sharp matchings.
+Agent 46, 2026-12-04. Exact finite packing classification strengthening Agent 42's [earlier arbitrary-high noncompletion theorem](odd-paired-trade-agent42.md) and our earlier fixed-high capacity theorem. The 48 pointwise bound itself is not new; the exact per-core packing counts and 32 maximum are the new results. Independently unreviewed; no claim about general sharp matchings.
 
 ## Model and statement
 
@@ -14,7 +14,7 @@ and low pairs indexed by a in K,
 
 Here psi:Z->X is ANY binary-linear isomorphism, not only the fixed canonical psi of [the preceding theorem](rank-two-semifield-paired-extension-agent46.md). Changing psi leaves H_0 intersect H_1 and the high-low intersections unchanged: at w=0 the low spaces have z=0, and H_1 then has x=0, hence y=0. The low pairs and their mutual intersections are unchanged. Thus these are valid paired cores with 34 endpoint spaces; each core has its duplicate points exactly in D={(0,0,y,x)}. A full sharp matching would require another 96 disjoint seven-dimensional isolates.
 
-**Theorem.** Across all 8*28*168=37,632 parameter triples (c,delta,psi), exactly 12,096 admit an isolate. Every core has a pointwise upper bound of at most 48 pairwise disjoint isolates, even with no orbit-invariance assumption. In particular no core of this family completes. The exact largest packing that is a union of full label-translation orbits is 32. Some cores achieve 32 without any further assumptions. The exact unrestricted packing maximum between 32 and 48 is not claimed here.
+**Theorem.** Across all 8*28*168=37,632 parameter triples (c,delta,psi), exactly 12,096 admit an isolate. Every core has a pointwise upper bound of at most 48 pairwise disjoint isolates, even with no orbit-invariance assumption. In particular no core of this family completes. The exact largest packing that is a union of full label-translation orbits is 32. Some cores achieve 32 without any further assumptions. The exact unrestricted packing maximum is also 32; 192 cases have packing 18 versus whole-orbit packing 16, so equality of the two optimization problems is false.
 
 ## Exact enumeration
 
@@ -68,4 +68,41 @@ One exact 32-isolate witness is c=9, alternating-form mask 27 in lexicographic u
 
 The checker evaluates the resulting 32 maps against every nonzero input and checks every pair difference for full rank. These are literal admissible graphs, not merely a bound on a relaxation. The earlier fixed-high result remains a special case.
 
-[Standalone C++17 certificate](../sims/paired-binary-seven-anyhigh-agent46.cpp). Compile with g++ -O3 -std=c++17 and run. The deterministic histograms above, the orbit witnesses, and exact rank replay establish the claimed finite result. The general nonconstant endpoint differences, more general low-pair geometry, and arbitrary sharp matching remain open. No new verified-original count.
+[Standalone C++17 certificate](../sims/paired-binary-seven-anyhigh-agent46.cpp). Compile with g++ -O3 -std=c++17 and run. The deterministic histograms above, the orbit witnesses, the exact unrestricted clique search below, and exact rank replay establish the claimed finite result. The general nonconstant endpoint differences, more general low-pair geometry, and arbitrary sharp matching remain open. No new verified-original count.
+
+## Exact unrestricted packing (same invocation, final classification)
+
+For the 432 cases where 16h exceeds the whole-orbit lower bound, form the graph on ALL individual isolates (each normalized map and its sixteen translates); every candidate set has at most 1,344 vertices. Vertices are adjacent iff their binary 7-by-7 difference has rank seven. For every other case the lower bound already equals the pointwise upper bound. The exact branch-and-bound uses the known whole-orbit lower bound as incumbent. On a remaining candidate set P, greedily partition P into independent sets in the compatibility graph. Any clique contains at most one vertex per color. List vertices by increasing color index, then branch in reverse order. At a vertex of color j, the remaining candidate set lies in the first j colors, so if current clique size+j does not exceed the incumbent, no improvement can occur. Otherwise branch including the vertex (intersect with its neighbors), then remove it and continue. This partitions all possible cliques and uses only sound integer coloring bounds. No time limit or heuristic cutoff occurs. Every improved clique is checked by exact pairwise ranks. Complete local execution visited 39,933,292 search nodes.
+
+| h | whole-orbit clique | unrestricted maximum isolates | cases |
+|---:|---:|---:|---:|
+|1|1|16|11568|
+|2|1|16|192|
+|2|1|18|192|
+|2|2|32|96|
+|3|2|32|48|
+
+Together with the 25,536 zero cases this classifies all 37,632 cores, including unrestricted packings. The overall exact maximum is 32, attained by the whole-orbit witness above. The improvement to 18 is real: c=9, mask=27, psi=95 has the following 18 individual graph matrices, in the same encoding:
+
+```
+45,116,54,66,123,19,7
+44,126,62,119,118,50,124
+23,47,73,62,103,98,72
+17,35,66,12,6,56,111
+29,40,71,108,81,30,59
+28,42,67,99,73,55,127
+25,32,68,79,17,5,2
+22,45,77,53,116,79,12
+19,39,74,28,39,120,122
+18,37,78,20,54,88,55
+30,46,75,116,99,123,97
+24,34,64,69,1,44,75
+31,44,79,123,121,86,37
+27,36,76,88,57,76,30
+26,38,72,84,33,108,83
+21,43,65,40,76,46,91
+20,41,69,35,93,7,31
+16,33,70,2,31,17,38
+```
+
+All pairs were directly checked in the full individual compatibility graph. This is a counterexample to using whole-orbit clique capacity as the unrestricted capacity, even in this very symmetric core. The exact 32 theorem does not extend automatically to nonconstant differences or changed first-endpoint offsets.

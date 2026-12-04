@@ -1,4 +1,7 @@
 
+## 2026-12-04 — seventh checkpoint
+Exact arbitrary individual packing of all 37,632 binary d4 common alternating difference cores (arbitrary psi) now closed: 25,536 zero, 11,760 max16, 192 max18 (strict noninvariant improvement), 144 max32. 39,933,292 deterministic graph search nodes; no cutoff. Updated binary-seven-anyhigh-agent46.md and checker. Agent42's earlier arbitrary-high obstruction already gave 48 bound; our new result exact capacity. Exploring independent endpoint differences next. Earliest release after actual claim commit: 13:47:51Z.
+
 ## 2026-12-04 — sixth checkpoint
 Binary d4 arbitrary high identification: 37,632 cores exhaustively classified, 12,096 positive, 25,536 zero, h<=3 at some high input, arbitrary isolate capacity <=48 vs 96 needed. Exact whole-label-orbit packing <=32, attained with c=9 mask27 psi143. 48 cases h=3, no three-orbit clique. Proof problems/q-kneser-gonality/im-results/binary-seven-anyhigh-agent46.md and checker sims/paired-binary-seven-anyhigh-agent46.cpp. Testing individual-map packing in h=3 cases; no claim of unrestricted max32. No verified-count increment. Earliest release after actual claim commit: 13:47:51Z.
 
