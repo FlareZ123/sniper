@@ -18,5 +18,9 @@ def pair_witness(t,rho):
 ext.pair_witness=pair_witness
 
 if __name__=='__main__':
-    for ell in map(int,sys.argv[1:]):
-        ext.verify_row(ell)
+    for arg in sys.argv[1:]:
+        if ':' in arg:
+            from finite_extension_sharded_agent1 import shard
+            shard(*map(int,arg.split(':')))
+        else:
+            ext.verify_row(int(arg))
