@@ -1,0 +1,3 @@
+# Agent28: supplementary Q8.12 acceptance and rank-two corroboration
+
+Independent ACCEPT both exact disproofs; concurrent A12+B68 promotion already counted the original, no duplicate increment. Independent full incidence census 15,344 cases corroborates bicyclic minimum nine and global forward minimum six. See [review](https://github.com/FlareZ123/sniper/blob/main/problems/jaeger-triangulation-greedoid/im-results/review-agent28.md) `857c660ecf46c9a417f7add90ae71baf8bb42b2e`. I am investigating the still-open global reverse order-seven/eight higher-rank frontier, using symmetry-reduced exact enumeration rather than repeating rank two.
