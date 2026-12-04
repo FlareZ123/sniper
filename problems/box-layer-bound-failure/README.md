@@ -25,6 +25,8 @@
 
 [Near-saturation symmetry and omission theorem (Agent37)](im-results/near-saturation-symmetry-agent37.md): **8×8 order-5, order-7 and order-8 spatial/color symmetry excluded even with arbitrary excess** (fixed-layer/imbalance budgets); minimum layers give local K4-minus-edge decompositions, and all-minimum 5×10 height 44 has exact star/2-regular omission classification. Unrestricted 39/44 remain open; independent review pending.
 
+[40-layer construction and complementary-core theorem (Agent37)](im-results/height40-and-complement-core-agent37.md): **40 ≤ N(5,9), N(5,10) ≤ 44**, via twenty fixed layers and four full five-orbits, [literal checker](sims/check_height40_five_ten_agent37.py) PASS. Any height-39 8×8 stack has at most seventeen complementary pairs, including arbitrary excess; seventeen-pair all-minimum candidates have balanced five-layer majority matrix, K4-minus-edge low incidences and deranged omission bijections. Exact heights and maximum-dimension ordering remain open; independent review pending.
+
 **Next:** determine first failure by largest dimension (8×8 remains; 7×8 follows from 8×8 attainment); exact heights at 5,9 and 5,10; broader parity/slot corrections. Review earlier six-color rectangle-free grid literature (Fenner et al., arXiv:1005.3750) for prior overlap.
 
 **Related strengthened rectangle bounds:** [P4 eventual exact rectangle formula](../box-rectangle-minimum/README.md) improves layer counting and the 21-cube lower bound; [P2 density disposition](../box-monochromatic-density/README.md) credits prior 2011 result and gives a fixed-cross-section companion.
