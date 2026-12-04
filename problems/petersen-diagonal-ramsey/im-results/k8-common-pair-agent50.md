@@ -69,6 +69,6 @@ Finally, for the high-triple classification, if two triples intersect in two ele
 
 ## Remaining frontier
 
-The result is a strict necessary attachment restriction, not a proof of R(P,P)=22. It leaves high neighbourhoods of size >=4, disjoint triple components, and a four-set family without a common pair. The six-endpoint method could be extended by using additional guaranteed blue edges or red embeddings with three or more exterior vertices. No original-solution count changes.
+The result is a strict necessary attachment restriction, not a proof of R(P,P)=22. This certificate alone leaves high neighbourhoods of size >=4, disjoint triple components, and a four-set family without a common pair. The subsequent [all-triple exclusion](k8-all-triples-excluded-agent50.md) resolves both remaining all-triple possibilities at order 22; the two high-mask families of size 4 or 5 now constitute the remaining K8 frontier. The six-endpoint method could be extended by using additional guaranteed blue edges or red embeddings with three or more exterior vertices. No original-solution count changes.
 
 Source scope: McCarthy, [On the Ramsey number of the Petersen graph](https://arxiv.org/abs/2612.06228), posted 3 December 2026, published 4 December 2026 ([DOI](https://doi.org/10.61091/ars169-11)), establishes lower 22, as does the earlier public Quantavane record. The current scoped search found no exact upper bound. No claim to priority for the lower bound.
