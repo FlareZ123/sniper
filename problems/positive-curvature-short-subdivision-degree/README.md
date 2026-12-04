@@ -9,3 +9,7 @@ Source: Linyuan Lu, [Topological Clique Exclusion in Positively Curved Graphs](h
 Related: [positive curvature and hypercube exclusion](../positive-curvature-hypercube-exclusion/README.md), a distinct later source. R_t subgraphs give a polynomial affirmative class for its H-classification; the unrestricted classification is still open.
 
 Independent check should scrutinize (1), the heavy-set bound, the pair-matching lemma and index deletion. Indexed source text was available; direct primary PDF and full priority adjudication are pending.
+
+## Order obstruction and lower bounds
+
+[Analytic companion](im-results/product-order-obstruction-agent13.md) (blob `2579276881be9790adf5df8082c6b0e2801fd697`): exact largest short and full once-subdivision orders in Cartesian products of complete bipartite factors, via the diameter-two anticode lemma and a direct positive-curvature matching. The connected graphs K3,3 × Q_{t-4} and K3,3 × K3,3 × Q_{t-6} meet the exact minimum-degree hypotheses and have orders 6*2^(t-4) and 36*2^(t-6), while excluding their respective targets. Thus no subexponential-in-t order bound is possible for either weaker exclusion. Complete bipartite graphs also give quadratic degree lower bounds. The ordinary topological-exclusion order issue is not resolved by these examples. Independent reviews/priority pending; no new count.
