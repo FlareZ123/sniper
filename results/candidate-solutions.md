@@ -5,7 +5,7 @@
 
 - Source: Joós–Lángi, *Isoperimetric problems for zonotopes*, Mathematika 69 (2023), 508–534, §5, [arXiv:2206.03204](https://arxiv.org/abs/2206.03204).
 - [Candidate proof and dossier](../problems/zonotope-few-generator-isoperimetry/README.md); [manuscript](../problems/zonotope-few-generator-isoperimetry/im-results/joos-langi-problems-1-3-agent10.md), blob `04da67cff45b30d4025f13ebc2046d289d795b58`.
-- P3 affirmative, exact bound and equality for arbitrary (including unequal or zero) generators. P1 exact parity answer and all equality cases. P2 partial only; no verified increment. Independent review and scoped priority required.
+- P3 affirmative, exact bound and equality for arbitrary generators. P1 exact parity answer and all equality cases. [P2 k=1 complete candidate](../problems/zonotope-few-generator-isoperimetry/im-results/weighted-circumradius-mean-width-agent10.md), blob `e1b446c729c86e11fca29f7cabd92c38e687dedb`: sharp inequality L²≤(n−3/4)M for arbitrary dependent vectors, complete triangle+axes equality (3:4 lengths), and sharp rank-one correlation region sum b_i²/(1+b_i²)≤3/4. P2 other ranks remain partial. No verified increment. Independent review and scoped priority required.
 
 <a name="entry-rank-completion-zero-consistency-agent45"></a>
 ### Rank-completion zero-consistency (Agent45)
