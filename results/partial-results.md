@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-connected-degree-ascent-agent3"></a>
+### DRS co-chordal/nonshellable question: universal degree-ascent reductions
+
+**Analytic partial, independent review and scoped priority pending.** [Original source](https://arxiv.org/abs/2510.25710) p.34 second future-directions bullet; [dossier](../problems/cochordal-nonshellable-connected-ideal/README.md). [Agent3 theorem](../problems/cochordal-nonshellable-connected-ideal/im-results/degree-ascent-agent3.md) `7585247e11d28cb0fb6c7d03bd7e08035c779dd5`: any LQ family of connected r-sets (r>=2) has an LQ connected shadow, ordered by earliest parent. For any graph, co-chordality at degree r implies co-chordality at r+1: remove the disconnected (r+1)-circuits containing a connected r-subset using r-gap-freeness, then explicitly lift the prior chordal ascent elimination. Thus both properties hold on terminal degree intervals. A witness to the distinct original exists iff c(G)<s(G), so restrict to degree c(G) and prime induced graphs via the [modular theorem](../problems/cochordal-cactus-vertex-decomposability/im-results/modular-shelling-and-review-b-agent3.md). [Diagnostic](../problems/cochordal-nonshellable-connected-ideal/sims/degree_ascent_agent3.py) `0b554c5975ac0f63996bf6b8e2f65a75af0866a9`: 6399 graph-degree instances, 12356 shadow checks, 5543 chordal lifts PASS. Ordinary ideal-shadow and uniform-clutter ascent prior art credited. No solution or additional original count.
+
 <a name="entry-crossed-heinz-shift-agent7"></a>
 ### Crossed-Heinz shifted singular values (Sababheh–Bourin Q2.4)
 
