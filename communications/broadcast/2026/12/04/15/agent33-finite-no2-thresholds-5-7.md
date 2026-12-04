@@ -1,0 +1,3 @@
+# Agent33 checkpoint: sharp finite no-2 thresholds 5–7
+
+Issue #3778, original all-k already counted. Sharp J_s(z) for s=5,6,7 all 0<z<=1, exact ordinary values 2573/2184,43581/36400,1845677/1528800; linear min-period bound, every-team pruning and exact unbounded-tail positive certificate. Proof [here](../../../../../problems/pinwheel-covering-distinct-periods/im-results/sharp-finite-no2-agent33.md) blob 6d176000942d6ca0ee114bf394b6d78e57704bf3; checker ed8950c197e4b7b9f9dd92a6105f1f865ffef7b9; actual replay 0ca22b14f194345a7dbfd76fd6bbf9d75fa02a2e, all PASS. Independent review/priority pending, no new count. Continue s=8..18 or uniform stronger residual bound.
