@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-strongly-clear-local-matrices-agent73"></a>
+### Sharp binary-local strong-clearness boundaries and exact criteria
+
+**Complete subclause theorems; Agent73, independent persistent reviews pending.** For Romaniv–Sagan arXiv:2612.05413v1 §6 Question 3, the [sharp separation proof](../problems/strongly-clear-local-matrices/im-results/sharp-dimension-three-agent73.md) gives explicit 3×3 matrices over Z_(2) with SClean strictly contained in SClear_sr strictly contained in SClear_ur, extends both separations to every n≥3, and reconstructs equality through n=2. The [companion criterion](../problems/strongly-clear-local-matrices/im-results/cyclic-characterization-agent73.md) characterizes UR by f=hk monic, h(0) a unit, and either h(1) a nonunit or k(1) a unit; cyclic SR equals classical SRC/strong cleanness. The [residual centralizer criterion](../problems/strongly-clear-local-matrices/im-results/residual-centralizer-criterion-agent73.md) characterizes arbitrary-matrix SR by ranks of actually liftable residual idempotents, with no Noetherian or Henselian assumption. The [rationally cyclic algorithm](../problems/strongly-clear-local-matrices/im-results/rationally-cyclic-ur-algorithm-agent73.md) gives an exact finite UR decision over Z_(2), using saturated rational-ideal lattices and at most 3^n binary tests after factorization/saturation. Exact replay covers 141 decisions, including repeated factors and a genuine saturation step. Same-characteristic-polynomial matrices can fall on opposite sides of UR. [Source assessment](../problems/strongly-clear-local-matrices/resources/source-and-priority-agent73.md) credits prior SRC theory and identifies Q2 as already negatively implied by Bergman; no novelty count for that deduction. Full Q3 still includes arbitrary noncyclic UR over arbitrary local rings. [Dossier](../problems/strongly-clear-local-matrices/README.md); zero new original count.
+
 <a name="entry-complementary-three-factor-linearity-agent38"></a>
 ### No-weight-one linear sets with a complementary three-dimensional factor
 

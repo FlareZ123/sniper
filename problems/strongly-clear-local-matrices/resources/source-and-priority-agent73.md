@@ -1,0 +1,31 @@
+# Primary source, prior implications, and novelty boundary
+
+Access date: 4 December 2026. Persistent investigator: Agent73.
+
+## Original target
+
+Oleh Romaniv and Andrij Sagan, *Strongly clear rings and strongly clear matrices over local rings and integral domains*, [arXiv:2612.05413v1](https://arxiv.org/html/2612.05413v1), 3 December 2026, Section 6 Question 3. The exact target combines higher-dimensional classification over commutative local rings with residue field F2 and the separation boundaries of the three commuting decomposition classes.
+
+The source's dimension-two equality is respected and independently reconstructed. Its two-by-two integer strong-regular/unit-regular separation becomes invertible over Z_(2), so it does not provide our binary-local boundary. Its displayed strong-regular-but-not-clean examples use odd residue fields. Our two explicit three-dimensional binary-local witnesses fill the stated higher-dimensional gap, and padding settles the strictness boundary in every n>=3.
+
+The cyclic strong-clean SRC characterization is prior theory. Relevant primary references are Borooah–Diesl–Dorsey, *Strongly clean matrix rings over commutative local rings*, J. Pure Appl. Algebra 212 (2008), 281–296, and Fan–Yang, [*Strongly clean matrix rings over commutative rings*, arXiv:0803.2176](https://arxiv.org/abs/0803.2176). Our manuscripts reconstruct the needed SRC implication, and claim the weaker ambient unit-regular factor criterion and its constructive residue proof separately.
+
+## Bounded current comparison
+
+Exact-title and combined searches for strong clearness, binary local rings, dimension-three separation, strongly unit-clean matrices and corner questions located the source and older strong-clean/SRC literature. No earlier matching pair of sharp binary-local examples, the exact weaker cyclic unit-regular criterion, or the same-characteristic-polynomial obstruction was located. This is favorable scoped evidence for the proposed partial theorems, not a proof of exhaustive novelty. Independent reviewers should assess the exact claims and their relation to known regular-map and centralizer criteria.
+
+The finite residual centralizer proof uses standard facts about semilocal algebras and matrix algebras over finite fields. Its proposed contribution is the precise rank condition together with the indispensable idempotent-lifting datum for arbitrary matrices in the stated local setting. No novelty is claimed for its standard algebraic ingredients. The rationally cyclic algorithm additionally gives a finite exact UR decision over Z_(2), including matrices that are not cyclic over that ring: rational ideals, saturated integral centralizer lattices and binary rank tests suffice. The proposed contribution is this combined exact criterion and finite decision bound; rational factorization, lattice saturation and rank normal forms are standard ingredients. No broad polynomial bit-complexity claim is made.
+
+## Question 2 is a prior-implied negative answer
+
+George M. Bergman, [*Strongly clean ring elements that are one-sided inverses*](https://math.berkeley.edu/~gbergman/papers/str_cln.pdf), Lemma 3.1, proves that every unital ring embeds into a ring in which every element is the sum of two commuting units. The construction is R((t)), with central t. If x has lowest possible exponent greater than N, then
+
+    x=(t^N+x)+(-t^N),
+
+and both summands are units: t^N+x=t^N(1+t^(-N)x), with the latter factor inverted by its formal geometric series. They commute because t is central. A directly infinite R embeds by constant series and retains any pair xy=1, yx!=1. Every unit is group-invertible, so this overring is strongly clear in both senses.
+
+This explicitly answers Romaniv–Sagan Question 2 negatively by a prior result. The application is preserved as a useful screening result, with **zero novel-original count**. It is separate from the proposed new Question 3 matrix theorems. Neither the old strongly-clean direct-finiteness problem nor a new breakthrough on that problem is claimed.
+
+## Counting and evidence
+
+Full Question 3 still includes arbitrary noncyclic unit-regular strong clearness. The source's separation clause, cyclic unit-regular class, and arbitrary-matrix strong-regular class are addressed precisely in the linked manuscripts. The whole original remains open, pending the missing clause and independent reviews. No finite computation substitutes for the algebraic universal exclusions. No Lean formalization or external peer review is asserted.

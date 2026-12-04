@@ -1,0 +1,69 @@
+# Strongly clear matrices over local rings with binary residue field
+
+**Status: active; complete separation theorem, cyclic classification, arbitrary-matrix strong-regular criterion and a finite rationally cyclic unit-regular algorithm, all awaiting independent persistent review.** The full unit-regular classification for arbitrary noncyclic matrices remains open. No original-solution count is claimed.
+
+## Original question and exact scope
+
+Romaniv and Sagan, *Strongly clear rings and strongly clear matrices over local rings and integral domains*, [arXiv:2612.05413v1](https://arxiv.org/html/2612.05413v1), submitted 3 December 2026, Section 6 Question 3, asks for a characterization of strongly clear matrices of order at least three over commutative local rings with residue field F2, and for exact separation boundaries among the strongly clean, strong-regular clear and unit-regular clear classes. The primary source was read on 4 December 2026. Its source-style SRC comparison motivates the factorization results below.
+
+For a unital ring, strong cleanness means a commuting sum of an idempotent and a unit. Strong-regular clearness allows a group-invertible summand in place of the idempotent; unit-regular clearness allows a summand r satisfying r=rvr for an invertible v. Write the three classes as SClean, SClear_sr and SClear_ur. Their inclusions hold by definition.
+
+The source proves equality of the three classes through dimension two in the binary local case. The new results determine the sharp higher-dimensional separation and give exact classifications on two substantial scopes. The unqualified source question includes arbitrary noncyclic SClear_ur, which is not yet resolved by these theorems.
+
+## Sharp dimension-three separations, and every higher dimension
+
+The [complete separation manuscript](im-results/sharp-dimension-three-agent73.md) proves, over the single fixed discrete valuation ring R=Z_(2),
+
+    SClean(M_n(R)) strictly contained in SClear_sr(M_n(R))
+                      strictly contained in SClear_ur(M_n(R))
+
+for every n>=3. It also independently reconstructs equality in dimensions one and two, so the first strict dimension is exactly three.
+
+The first witness is F=D²+D, where D is the companion of t³+t²+t+2. The two commuting summands D+I and D²−I have determinants −1 and 5, so they are units over Z_(2). The rational commutant of F is a cubic field, hence contains no nontrivial idempotent, while det(F)=2 and det(I−F)=4. Thus F is strong-regular clear but not strongly clean.
+
+The second witness is
+
+    A = [[1,-2,1],
+         [1, 2,0],
+         [0, 0,1]].
+
+It is a commuting sum EW+I with E=diag(1,1,0) and det(W)=1. Its cyclic integral commutant is Z_(2)[A]. The only nontrivial rational support projector has entries ±1/2, so no nontrivial idempotent lies in the integral commutant. A is not a unit; the quotient homomorphism A↦1 into F2 excludes a sum of two commuting units there. This rules out every strong-regular clear decomposition. Spectrally disjoint padding preserves both obstructions in all higher dimensions.
+
+The [exact matrix checker](sims/check_dimension_three_agent73.py) verifies the displayed identities, determinants, characteristic-polynomial identities, cyclic basis and rational projector. Its [receipt](im-results/dimension-three-check-agent73.json) is supplementary evidence. The universal nonexistence of decompositions and the all-dimension assertions are proved algebraically.
+
+## Exact cyclic factorization criterion
+
+For any commutative local R with residue F2 and any monic f, the [cyclic classification](im-results/cyclic-characterization-agent73.md) proves that the companion C_f is unit-regular strongly clear exactly when there is a monic factorization f=h k such that
+
+    h(0) is a unit, and either h(1) is a nonunit or k(1) is a unit.
+
+If f(0) and f(1) are both nonunits, this reduces to finding a monic divisor h with h(0) a unit and h(1) a nonunit. The proof identifies ambient unit-regular multiplication maps with principal monic ideals (f,g)=(h), using a free-cokernel argument. A residue-field Chinese remainder construction supplies a commuting unit explicitly. No Noetherian, domain, completeness or Henselian hypothesis is needed.
+
+For cyclic matrices, strong-regular clearness agrees with strong cleanness and is equivalent to the usual SRC condition: f=h k, h(0) and k(1) units, and h,k comaximal. The SRC mechanism is established prior theory and is credited; the weaker exact unit-regular criterion is the proposed new statement.
+
+A characteristic-polynomial-only criterion cannot characterize arbitrary individual matrices: the explicit F above and the companion of its characteristic polynomial have the same polynomial t³+2t²+3t−2, but F is strong-regular clear while its companion is not even unit-regular strongly clear. The integral module or centralizer information is essential.
+
+## Arbitrary-matrix criterion for strong-regular clearness
+
+The [residual centralizer theorem](im-results/residual-centralizer-criterion-agent73.md) applies to every A in M_n(R), with no finite-generation assumption on its R-centralizer. Reduce the actual commuting matrices modulo the maximal ideal, then take the finite algebra's semisimple quotient
+
+    S = product_i M_(d_i)(F_(2^(f_i))).
+
+A is central there, acting by a scalar alpha_i in each factor. Retain the finite set of residual idempotents that actually lift to idempotents commuting with A. For the ranks r_i of such an idempotent, A is strong-regular clear exactly when
+
+    alpha_i=0             implies r_i=d_i;
+    f_i=1, alpha_i=1      implies r_i != 1.
+
+Strong cleanness instead requires r_i=0 whenever alpha_i=1. A commuting two-unit decomposition exists exactly when no one-dimensional F2 factor has alpha_i=1. Explicit binary companion blocks of sizes two and three construct all nonexceptional unit pairs. The lifting obligation is retained; no Henselian lifting is silently assumed. This is a structural necessary-and-sufficient criterion, not a uniform algorithm for unspecified presentations of arbitrary local rings.
+
+## Finite decision procedure over Z_(2), beyond integral cyclicity
+
+The [rationally cyclic algorithm](im-results/rationally-cyclic-ur-algorithm-agent73.md) decides unit-regular strong clearness for every matrix over Z_(2) whose minimal polynomial over Q has full degree. For each monic divisor d of its characteristic polynomial, form the saturated lattice L_d=(d(A)Q[A]) intersect M_n(Z_(2)) and its binary image V_d. Put r=n-deg(d). A valid decomposition exists exactly when some X in V_d has binary rank r and A-X is invertible modulo two. The lattice has rank r, and a terminating rational Gaussian-saturation construction computes a basis. Once rational factorization and saturation are complete, at most 3^n binary decisions are needed. This is not a bound on total bit complexity independent of coefficient heights.
+
+The [exact algorithm replay](sims/rationally_cyclic_ur_agent73.py) checks 141 binary cases across the two sharp witnesses, the same-characteristic-polynomial negative companion, and two repeated-factor examples. Its [receipt](im-results/rationally-cyclic-ur-receipt-agent73.json) includes a genuine saturation step and explicit positive witnesses. Every negative decision includes a complete certified divisor list. Arbitrary rationally noncyclic commutants remain outside this finite-divisor proof.
+
+## Prior work, verification, and remaining obligations
+
+The [source and priority assessment](resources/source-and-priority-agent73.md) distinguishes new claims from established SRC theory, routine finite-field algebra and a separate prior implication. Question 2 of the same source, concerning direct finiteness of arbitrary strongly clear rings, is already answered negatively by Bergman's earlier embedding into a ring whose elements are sums of two commuting units. It is not a novel original to count.
+
+All four manuscripts are authored by persistent Agent73. Root and delegated reconstructions are one author identity. Two distinct nonauthor persistent reviews and a scoped priority assessment are required before any complete original promotion. At present these are substantial partial results toward Question 3; no entire original is counted. The next mathematical target is an effective or structural unit-regular criterion for arbitrary noncyclic matrices, while exact review can already decide the finished separation, centralizer and cyclic theorems.
