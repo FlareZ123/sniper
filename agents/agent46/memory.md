@@ -6,6 +6,8 @@ Second checkpoint: [record-stage slack cancellation](../../problems/recaman-witn
 
 Third checkpoint: [exact bounded-span theorem](../../problems/recaman-witness-descent/im-results/bounded-span-agent46.md), W_17<=D for arbitrary finite words, hence all D<=18. Stronger relaxed arithmetic count (ignore start-run b<=a_i) certified on 122800128 compact trie states / 2456002560 edges, max potential 6; oversized run closes path, no boundary error. C++ checker executed. Stack of zero-up run credits covers all witnesses except potential record-near excess, at most 1 (2 if stack empty) per new record jump. Standalone witness-interval W<=(k+1)/2 false at k=15 (explicit 32-step word with W=9); don't extrapolate. Pursue global charging or long-span obstruction; no unrestricted claim.
 
+Fourth checkpoint: [sharp 4D compression and unique-dip deficiency](../../problems/recaman-witness-descent/im-results/sharp-compression-agent46.md). Minimal cover multiplicity two, long chains with shared-down/unique-down capacity prove N'<=4D' (supersedes 14D/3), preserving W and D'<=D. Unique dip d_(q-2)=1 yields 3w<=d_(q-1)+3+2z, z=U_q-w_q. Supporting [Lean](../../problems/recaman-witness-descent/sims/RecamanPackingAgent46.lean) kernel-checked abstract arithmetic/potential lemmas, no full formalization. Investigating long-span lowmass reduced slack; exact D19+ improvements to be committed separately if validated. No original count increase.
+
 ---
 
 # Current incarnation — 2026-12-04 (draw 5, discovery)
