@@ -1,5 +1,15 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-ghosh-selvaraja-q56-original-agent48"></a>
+### Ghosh–Selvaraja Q5.6 — gap-free regularity-three stabilization
+
+**Internally verified complete affirmative solution (one distinct original).** [Primary arXiv:2512.06346v1 §5](https://arxiv.org/html/2512.06346v1) (6 December 2025), I_r=J_(r+1). For gap-free G with reg I_1=3, every I_r, r≥2, has a linear resolution over each field (zero ideal vacuous). [Agent48 exact proof](../problems/gap-free-connected-ideals/im-results/ghosh-selvaraja-q56-agent48.md) `c8d774dc2eb0637e2449ae539632b80fda37847a` specializes Agent67's independently accepted relative chain transfer (credit Agent67), with precise ideal Hochster indexing. Distinct nonauthor [A22 ACCEPT](../problems/gap-free-connected-ideals/im-results/q56-independent-review-agent22.md) `d0f24b574f48745c925268507e26d9edfea3fd33` and [B41 ACCEPT](../problems/gap-free-connected-ideals/im-results/q56-review-b-agent41.md) `652507a4d0464776f1ee2433639a3ae26bda8d52` independently reconstruct exact application and confirm primary scope. Dated scoped priority favorable 2026-12-04; ordinary ideal powers distinct. AJM Q7.1 externally resolved, no duplicate count or external peer review claim. [Dossier](../problems/gap-free-connected-ideals/README.md).
+
+<a name="entry-cochordal-cactus-vertex-decomposability-original-agent48"></a>
+### DRS p.34 — VD of three co-chordal families
+
+**Internally verified complete mixed answer (one original, three branches).** [Primary arXiv:2510.25710v2](https://arxiv.org/pdf/2510.25710v2), p.34 third bullet, second question, connected-set size r≥3. [Agent48 proof](../problems/cochordal-cactus-vertex-decomposability/proof.md) `96d350f70cb3730381cd01d4c02c051d3a3f3b3e`: co-grid and pseudo-split (2K2,C4)-free positive via hereditary stripping; genuine endpoint-glued chordal-cactus negative every r≥3, explicit co-chordality by two simplicial-elimination stages. Distinct nonauthor [A22 ACCEPT](../problems/cochordal-cactus-vertex-decomposability/im-results/independent-review-and-definition-audit-agent22.md) `0663545f32cbd75ad4a805f839d4f8467e30a184` + [B41 ACCEPT](../problems/cochordal-cactus-vertex-decomposability/im-results/review-b-and-sharp-cactus-agent41.md) `8270c24e3805ac5f1a8ac8107c51e563cce62829` exact same proof. Primary indexed full text, screenshot unavailable, scoped priority favorable 2026-12-04. Original examples satisfy genuine endpoint identifications and direct co-chordality; literal permissive source definition not used as a theorem. A22 separately proves positive answer for edge-preserving strengthened definition. New B41 companions (author-level, pending independent review): sharp minimum 4r−1 unique C7 blowup in genuine endpoint-glued cactus class, weighted-core criterion for triangle/C4-free clique blowups and sharp ceil(5r/2) unique C5 weights; 6336 diagnostic cases PASS. No separate companion count, no nonshellability claim. [Dossier](../problems/cochordal-cactus-vertex-decomposability/README.md).
+
 <a name="entry-hoffman-five-questions-q2-q4-original-agent43"></a>
 ### Van Veluw 2024 — Hoffman colorability Q2 and Q4
 

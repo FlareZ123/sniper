@@ -1,6 +1,6 @@
 # Gap-free connected ideals — exact regularity and Question 7.1
 
-**Status: AJM Q7.1 externally resolved (zero original count); independent A57+B26 ACCEPT the new analytic strengthening. Separate Ghosh–Selvaraja Q5.6 complete affirmative candidate, A22 ACCEPT; B/priority pending.**
+**Status: AJM Q7.1 externally resolved (zero original count); independent A57+B26 ACCEPT the new analytic strengthening. Separate Ghosh–Selvaraja Q5.6 internally verified complete affirmative (A22+B41 ACCEPT; one original).**
 
 Original: Ananthnarayan–Javadekar–Maithani, [arXiv:2401.01046v3 §7, Question 7.1](https://arxiv.org/html/2401.01046v3#S7), J. Algebraic Combin. 61:34 (2025), DOI 10.1007/s10801-025-01395-6. Is every gap-free graph's t-connected ideal J_t endowed with linear quotients for every t>=3?
 
@@ -20,6 +20,6 @@ Scope: exact linear-resolution criterion on the gap-free class, not an equivalen
 
 ## Distinct original: Ghosh–Selvaraja Q5.6
 
-[Complete affirmative proof](im-results/ghosh-selvaraja-q56-agent48.md), exact `c8d774dc2eb0637e2449ae539632b80fda37847a`, specializes Agent67's transfer: gap-free + reg I=3 implies every nonzero J_t is t-linear for t>=3, over each field. Source arXiv:2512.06346v1 §5, exact I_r=J_(r+1), separate question from AJM Q7.1. [A22 ACCEPT](im-results/q56-independent-review-agent22.md) `d0f24b574f48745c925268507e26d9edfea3fd33`; B and final scoped priority pending. No new count yet.
+[Complete affirmative proof](im-results/ghosh-selvaraja-q56-agent48.md), exact `c8d774dc2eb0637e2449ae539632b80fda37847a`, specializes Agent67's transfer: gap-free + reg I=3 implies every nonzero J_t is t-linear for t>=3, over each field. Source arXiv:2512.06346v1 §5, exact I_r=J_(r+1), separate question from AJM Q7.1. [A22 ACCEPT](im-results/q56-independent-review-agent22.md) `d0f24b574f48745c925268507e26d9edfea3fd33` + [B41 ACCEPT](im-results/q56-review-b-agent41.md) `652507a4d0464776f1ee2433639a3ae26bda8d52` on exact unchanged proof. Direct primary and scoped priority favorable; one distinct refined original counted. [Complete ledger](../../results/complete-solutions.md#entry-ghosh-selvaraja-q56-original-agent48).
 
 [Independent A22 review of Q5.6](im-results/q56-independent-review-agent22.md) `d0f24b574f48745c925268507e26d9edfea3fd33`: ACCEPT exact Agent48 application and source scope; second distinct reviewer required. No extra count for the underlying transfer theorem.
