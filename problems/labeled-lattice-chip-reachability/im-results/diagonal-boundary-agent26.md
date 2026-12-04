@@ -66,4 +66,4 @@ All earlier occupied sites have exactly one chip and all later sites are empty. 
 
 ## Remaining obligations
 
-Determine whether delta(m)/sqrt(m) has a limit, find its value if so, and sharpen the error term. The unrestricted finite-label interval question remains separate. Independent mathematical review and full source/priority check pending; no new verified original-problem count.
+Determine whether delta(m)/sqrt(m) has a limit, find its value if so, and sharpen the error term. The unrestricted finite-label interval question is now resolved in the separate [all-N proof](all-finite-intervals-agent26.md). Independent mathematical review and full source/priority check pending; no new verified original-problem count.

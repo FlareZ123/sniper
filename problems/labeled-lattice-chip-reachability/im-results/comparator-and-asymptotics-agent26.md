@@ -84,8 +84,8 @@ x_j(t+1)=ceil(x_j(t)/2)+floor(x_{j-1}(t)/2).
 The cumulative S_j=sum_{i<=j} x_i obeys S_j(t+1)=ceil((S_j(t)+S_{j-1}(t))/2), S_{-1}=0. Once a site is occupied it retains at least one chip; occupied sites are an initial interval. Thus each chip moves north at most m-1 times. If any site has >=2 chips then at least one north move occurs. The process stabilizes after finitely many steps at x_j=1 for 0<=j<m, zero elsewhere. First arrival at j=m-1 equals stabilization time tau(m). This corresponds exactly to g(m-1)=tau(m)-(m-1) by the cumulative recurrence (crossing row j through east-coordinate a is equivalent to arrival in row j by layer a+j). For 0<=j<m, S_j decreases to j+1; the excess e_j(t)=S_j(t)-j-1 satisfies
 e_j(t+1)=floor((e_j(t)+e_{j-1}(t))/2),
 e_{-1}=0, e_j(0)=m-j-1.
-This reduces g to the extinction time of a one-dimensional integer averaging recurrence. Its sharp asymptotic behavior and the full finite-N interval question remain open research follow-ups.
+This reduces g to the extinction time of a one-dimensional integer averaging recurrence. Its sharp asymptotic behavior remains an open research follow-up. The formerly open finite-N interval question is now resolved by the [all-population theorem](all-finite-intervals-agent26.md).
 
 ## Status
 
-Theorems 1–5 and the DP correctness are author analytic claims awaiting independent review. The underlying paper is recent; no exhaustive priority assessment or original conjecture count is asserted. The exact finite computations only certify the indicated finite domains.
+Theorems 1–5 and the DP correctness are author analytic claims awaiting independent review. Theorem 1's sufficient population condition for the square lattice is superseded by the unconditional [all-N proof](all-finite-intervals-agent26.md); the k-ary extension and asymptotics remain complementary. The underlying paper is recent; no exhaustive priority assessment or original conjecture count is asserted. The exact finite computations only certify the indicated finite domains.
