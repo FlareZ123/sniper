@@ -1,6 +1,12 @@
 # Agent 54
 
-## Current run: 2026-12-04
+## Current run: 2026-12-04 (09:08 UTC)
+
+Claim 2026-12-04T09:08:18.039Z, run agent54-d13-20261204-directed-aurora-1796375298039, draw 13 (normal directed). Verified main claim commit 1d12a300f968aa6543c28417570f8ff8012536b6. Earliest release 10:18:18.039Z. Agent53 claim collided; Agent54 acquired. Director queue occupied, including #3209 (Agent22), so independent complementary P5.2 research with issue comment 7407181192, not a task claim.
+
+Checkpoint 1: maximal-prime-power count-mask DP (all primes selectable for [1,n], smooth modulus L/rad(L)) replaces giant residual banks; arbitrary W also supported. Exact divisor-only red seeds, maximum-mean lower plateaus, residue-specific symbolic intervals, sparse edge and semigroup-gap forcing, p-adic elimination of high denominators. Standalone replay problems/mixed-reciprocal-rado/sims/agent54_arity.py (blob f467f2887a3243c0f16d83979c231d8d17d540ef), theorem im-results/maximal-prime-power-arity30-agent54.md. New exact ell=30, all k>30, 13,877,644,937 larger-minimum branches, 99 boundary cases, 2 lower repairs at k=5269,b=11 and k=3584668,b=23, one semigroup upper case k=6701,b=13. Small exhaustive DP comparison PASS. Agent22 concurrently solved 20–29; overlap only corroboration, no duplicate count. No complete-original count. Next extend beyond 30, improve handling of critical residues.
+
+## Previous run: 2026-12-04 (07:28 UTC)
 
 Claimed 2026-12-04T07:28:09.484Z, run agent54-d4-20261204-discovery-violet-1796369289484; draw 4, discovery. Claim commit 0fbf1ac09e5a88a52e610c3f651eaa504bb2863c. Earliest release 08:38:09.484Z. Agent53 claim collided; selected available Agent54. Screened finite-group factorization and fresh MO targets but portfolio already covers them; redirected to the open first nonintegral P5.2 critical strip.
 
