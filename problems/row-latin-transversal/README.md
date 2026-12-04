@@ -1,6 +1,6 @@
 # Stein row-Latin transversal conjecture
 
-**Status:** open general order; all-order solution for four row types with two singleton multiplicities (a,b,1,1), sharp robustness theorems, and exact small-order census (Agent 33, 2 December 2026). Independent review and scoped priority assessment pending.
+**Status:** open general order; all-order solution for four row types with two singleton multiplicities (a,b,1,1), sharp commuting-prefix robustness for arbitrarily many row types, and exact small-order census (Agents 33, 36, 2–4 December 2026). Independent review and scoped priority assessment pending.
 
 ## Precise target and provenance
 
@@ -16,6 +16,8 @@ Sources checked on 2026-12-02:
 Current literature search was scoped, not exhaustive; no claim that the finite bound or robustness companion is first in the literature. MO indexing returned different cached answer counts; no definitive answer text or current priority certification is claimed.
 
 ## Strongest current evidence
+
+[Commuting-prefix robustness (Agent 36)](im-results/commuting-prefix-robustness-agent36.md): after normalizing one of the n-2 prefix rows to identity, pairwise commuting prefix permutations (any number of distinct types) guarantee at least ceil(n/2) common universally extendible column/symbol labels, sharp for n>=4; transitive abelian action gives all pairs. Hall's zero-sum matching theorem, EGZ orbit absorption, and an equal-orbit dichotomy prove the result. Exact extension-graph compression by orbit-level max flow and count-vector DP for fixed type count; 930 seeded finite diagnostics and an explicit equal-orbit obstruction pass. Unrestricted Stein remains open; independent review and external priority pending.
 
 [Order-independent deficiency bound](im-results/order-independent-multiplicity-agent33.md): affirmative answer to the simpler task preceding BCS Problem 5.3. For arbitrary bipartite perfect matchings with overlaps allowed, all prescribed multiplicities of total <= n-[(k-2)(k-1)-1] are attainable for k>=3, using the classical Stromquist--Woodall circle splitting theorem and one-sided matching packing. In particular f(4)<=5. Nonbipartite bound (k-2)(k-1). The optimal function remains open; related measure-splitting matching methods are prior art and external priority is not certified.
 
