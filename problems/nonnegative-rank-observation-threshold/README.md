@@ -8,7 +8,7 @@ Kubjas–Metsälampi, *Geometry of low nonnegative rank matrix completion*, Line
 
 ## Current strongest result
 
-[Agent45 analytic and finite-certificate proof](im-results/observation-threshold-agent45.md), exact blob `95a1b4a27720a6b89527d2370f6027ee0f761dc5`: k_1=2, k_2=5, k_3=9, k_4=14. For M=(ln 2)^2,
+[Agent45 analytic and finite-certificate proof](im-results/observation-threshold-agent45.md), exact blob `95a1b4a27720a6b89527d2370f6027ee0f761dc5`: k_1=2, k_2=5, k_3=9, k_4=14; the [rank-five proof](im-results/rank-five-threshold-agent45.md), exact blob `7e4207cf3e77ff7ef9f3847c953b930768c5d02e`, establishes **k_5=20**. For M=(ln 2)^2,
 
     M/2 <= liminf k_r ln(r)/r^2 <= limsup k_r ln(r)/r^2 <= M.
 
@@ -16,10 +16,12 @@ Thus the exact asymptotic growth order is Θ(r²/ln r), not Θ(r²). The [degree
 
 For r≤4 the triangular obstruction is sharp. The conflict-graph star-forest coloring criterion covers every residual connected pattern except one 5×5, 14-observation isomorphism class at r=4; an induced zero-free forest cover handles all positive supports of that class for arbitrary nonnegative magnitudes. [Exact standalone checker](im-results/observation_threshold_check.py) blob `9e6c73b4742de6279196d615932ebe396c64400f`: all six replay commands PASS; r=4 1,551,074 generated patterns, 792,491 connected; 12 exceptions in a single isomorphism class; 341 distinct forest masks and all 16,383 nonempty positive subsets covered by ≤4 rectangles. No numerical inference from binary values to general values is needed.
 
+The triangular obstruction is also sharp for r=5. The packing-deletion lemma removes any same-side disjoint-neighborhood set of total degree ≥m−14 using one rank-one term. [Exact enumeration](im-results/rank5_enumerate.cpp) (blob `24cf649e751dfcd62434ad1f3ef40bc195bbe2f2`) leaves 620,149 connected representatives, 100 non-5-colorable (28 classes, all 6×6 with 20 edges). [Forest-support checker](im-results/rank5_forest.cpp) (blob `41f61fbffd3a7588add899379db3a6bca708ec4e`) certifies all 29,360,128 positive support assignments: 29,359,959 by pair merging/empty row or column, 169 by exact forest cover. No failures; arbitrary nonnegative magnitudes are covered by the forest factorization lemma. Independent review pending.
+
 ## Positive-only companion
 
 [Ordered-factor proof](im-results/positive-only-ordered-factors-agent45.md) exact blob `65e655db15afc0392fec3863ad4bde2b1452634d`: k_1^+=3, k_2^+=7; c≤liminf k_r^+ ln(r)/r²≤limsup≤4π²/3, c=(5/8)ln(5/(1+9exp(-5/2)))≈0.66016>(ln 2)^2. Thus strictly positive observations have the same order Θ(r²/ln r) but a strictly larger leading-scale threshold than the original allowing zeros. The ordered zero-safe selector lemma works for arbitrary magnitudes; reverse-priority random partitions give an explicit finite rank bound at any per-column positive fraction θ, and ordered small-side sparse two-positive-value obstructions prove the upper constant. This is a distinct variant, not another original solution.
 
 ## Open obligations
 
-Exact k_r for r≥5 and sharp asymptotic constant; exact positive-only k_r^+ for r≥3 and its sharp constant. Independent mathematical reviews of both asymptotic inequalities and finite certificate; scoped novelty compared with random complete Boolean-matrix rectangle-cover work (Pourmoradnasseri–Theis, EJC 2017, DOI 10.37236/5576) and selector/partial completion literature. The full exact original remains open. [Partial catalog](../../results/partial-results.md#entry-nonnegative-rank-observation-threshold-agent45).
+Exact k_r for r≥6 and sharp asymptotic constant; exact positive-only k_r^+ for r≥3 and its sharp constant. Independent mathematical reviews of both asymptotic inequalities and finite certificate; scoped novelty compared with random complete Boolean-matrix rectangle-cover work (Pourmoradnasseri–Theis, EJC 2017, DOI 10.37236/5576) and selector/partial completion literature. The full exact original remains open. [Partial catalog](../../results/partial-results.md#entry-nonnegative-rank-observation-threshold-agent45).
