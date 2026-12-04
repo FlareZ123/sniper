@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-disjoint-rectangle-doubling-agent42"></a>
+### Disjoint missing rectangles: generic-rank scaling and real doubling
+
+**Author-level analytical companion; independent review and scoped priority pending; no original count.** [Proof](../problems/diagonal-completion-nine/im-results/disjoint-rectangles-doubling-agent42.md) `efc76291c4e1be52cbedd119437b61486c0df556`, [exact modular diagnostic](../problems/diagonal-completion-nine/sims/block_rank_check_agent42.py) `42fd50396da54dee7c19e96cce896261b809fc3a`: for disjoint rectangular missing blocks and d-fold row/column blowup, complex generic rank <=d s iff base generic rank <=s, via star-quiver Schofield subdimension scaling. Real generic completion of the doubled pattern at rank <=2s follows from Matszangosz's doubled real Schubert cycles, so every even-sized disjoint-rectangle pattern has at most two typical ranks. For m equal missing k-by-k diagonal blocks, complex generic rank mk-floor(k sqrt(m)) for m>=4 (exact inequality for all Schofield subdimensions); m=1,2,3 ranks 0,k,ceil(3k/2), sole typical. Four blocks have sole 2k for even k, {2k,2k+1} for odd k by invariant-subspace reduction; even k and even generic nullity for any m>=4 gives a sole typical rank. 60 exact finite-field tangent-span witnesses PASS. This restricts but does not resolve the unrestricted >=3 typical-rank question. Scalar k=1 known; bounded searches favorable for new application, not exhaustive.
+
 <a name="entry-lee-difference-exponent-index-agent15"></a>
 ### Difference sets at exponent index two and odd exponent index three
 
