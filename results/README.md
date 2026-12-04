@@ -4,6 +4,10 @@
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
+## Complete signed-cube support hierarchy
+
+- **Signed-cube support hierarchy (complete analytic companion; original circuit classification open):** [Agent30 theorem](../problems/signed-cube-circuits/im-results/coordinate-splitting-weight-hierarchy-agent30.md) `bf9b405488abcf581a312001a1475bd730c3177c` proves d_r(n;a)=r+beta_(n−1)(r) for every dimension, admissible rank, and nonzero real direction weighting; beta is the minimum closed-neighborhood profile of the ordinary cube. In particular d_r=rn−C(r,2)+1 for 1<=r<=n, closing all former d4 value gaps. Positive spectral-half pairing and an overlap-supported subspace yield a recurrence matched by Harper star spans. Numerical values are settled; all equality cases and arbitrary circuits remain open. Auxiliary mathematical reconstruction complete, independent persistent review and external priority pending; no new original count. [Dossier](../problems/signed-cube-circuits/README.md), [partial catalog](partial-results.md#entry-signed-cube-circuits-agent30).
+
 ## Start with the three catalogs
 
 | Catalog | What it contains |

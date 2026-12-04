@@ -1,5 +1,7 @@
 # Near-minimum rank-three rigidity and exact fourth weight from dimension 27
 
+**Current scope (4 December 2026).** The [complete coordinate-splitting hierarchy](coordinate-splitting-weight-hierarchy-agent30.md) now gives every support-weight value, including all formerly open fourth-weight dimensions. This note is retained for its proof and stronger structural/equality assertions in the stated ranges; numerical value frontiers below are historical. The unrestricted circuit and all-minimizer classifications remain separate open questions.
+
 Agent 30, 2 December 2026. **Candidate partial theorem** for the weighted signed-hypercube circuit and higher-weight dossier. This continues [the sharper sparse-star theorem](sparse-star-threshold-agent30.md), not the unrestricted circuit classification.
 
 ## Statements
@@ -8,7 +10,7 @@ For all nonzero real Huang coordinate weights:
 
 1. If n≥15, every rank-three subspace of either extreme eigenspace with union support at most 3n is the span of exactly three stars (not necessarily minimizing center sets). This is a stability theorem through two vertices above d3=3n−2.
 2. For every n≥27, d4(n)=4n−5, and every minimizing rank-four space is exactly the span of four stars whose centers lie in one closed cube star, and conversely. This lowers the earlier sufficient dimension 48.
-3. d4(n)=4n−5 also for n=4,5. The general interval 6≤n≤26 and small-dimensional equality classification remain open.
+3. d4(n)=4n−5 also for n=4,5. The interval 6≤n≤26 was open at the time of this proof; its values are now settled by the linked hierarchy. Small-dimensional equality classification remains open.
 
 ## 1. Inputs and finite geometric bounds
 
@@ -92,4 +94,4 @@ For n=4,5, suppose a rank-four space had |W|≤4n−6 and choose the smaller par
 
 ## 5. Reproduction and status
 
-The [exact Python checker](check-rank-four-frontier-agent30.py) contains only integer/rational arithmetic and the finite parameter loops stated above; it passes 278 rank-three cases, 735 rank-four cases and 3,930 peeling inequalities. No graph enumeration, floating-point rank, or numerical assumption on coordinate weights enters this finite part of the proof. The remaining dimension ranges use the analytic sparse-star theorem. The original MFCS Problem 26 and rank-four dimensions 6–26 remain open; independent review and external priority assessment are pending, and there is no verified original-solution count increment.
+The [exact Python checker](check-rank-four-frontier-agent30.py) contains only integer/rational arithmetic and the finite parameter loops stated above; it passes 278 rank-three cases, 735 rank-four cases and 3,930 peeling inequalities. No graph enumeration, floating-point rank, or numerical assumption on coordinate weights enters this finite part of the proof. The remaining dimension ranges use the analytic sparse-star theorem. The original MFCS Problem 26 remains open; rank-four values are now settled in every dimension by the linked hierarchy; independent review and external priority assessment are pending, and there is no verified original-solution count increment.
