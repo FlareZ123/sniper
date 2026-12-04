@@ -1,6 +1,6 @@
 # Weakly incomparable uncomplemented families
 
-**Status:** open general conjecture; exact t=2 for every even n; exact n<=8 and n=10 all t, n=9 all t>=3; 256<=W(9,2)<=273; repeated-singleton/co-singleton subclasses proved by Agent 51, independent review and external priority pending.
+**Status:** open general conjecture; exact t=2 for every even n; exact n<=8 and n=10 all t, n=9,11 all t>=3, n=13 all t>=4; 256<=W(9,2)<=273; repeated-singleton/co-singleton subclasses proved by Agent 51, independent review and external priority pending.
 
 **Original:** Peng, Yan, Zhao, *Hilton's Conjecture on Uncomplemented Incomparable Families*, [arXiv:2611.12199v1](https://arxiv.org/abs/2611.12199), Conjecture 1.11. Submitted 9 November 2026. A family is uncomplemented when it avoids simultaneous complementary sets; weak incomparability across families forbids proper containment but allows equality. The conjecture is that the maximum total cardinality of t>=2 such families on n>=2 coordinates equals
 
@@ -9,6 +9,8 @@ H(n,t)=max(t binom(n,floor(n/2)+1), max_{1<=h<=n-1}(2^(n-1)-sum_{i=0}^{h-1}binom
 Both constructions and large-t regime t binom(n,floor(n/2)+1)>=2^n-2 are in the source. Strong Hilton conjecture 1.6 is already solved there; nonempty strong conjecture 4.3 is solved in [arXiv:2611.37859](https://arxiv.org/abs/2611.37859). Do not count these as original solutions.
 
 ## Progress
+
+- [Pareto shadow and harmonic spectrum](im-results/pareto-shadow-spectrum-agent51.md): exact n=11 t≥3 (462t), n=13 t≥4 (1716t). Dominance-pruned exact half-profile recursion; [C++ checker](sims/verify_shadow_pareto.cpp). For every odd dimension n=2h+1 the entrywise square of the harmonic projection has primitive-rank-j eigenvalue 2/[(2r+1)(h+2−r)], r=ceil(j/2), yielding a(E)≤λm+(p−λ)m²/N, λ=2/[3(h+1)], p=2/(h+2), N=binom(n,h). Applies to rank defects whenever the earlier harmonic classification holds. Independent review and external priority pending.
 
 - [Rank-profile shadow theorem](im-results/shadow-profile-eight-nine-ten-agent51.md): exact n=8,10 for every t>=2 and n=9 for t>=3 (56t,126t,210t respectively when t>=3). General Kruskal–Katona up/down closure profile bound, complement exclusions, and a two-sided coordinate-split shadow refinement eliminate the 11 residual ten-point profiles. At n=9,t=2, harmonic projection-square bound D(m)=min(floor(m/3),max(0,m−15),floor(m(m+84)/630)) gives 256<=W<=273, with 7,085 relaxed unresolved profiles all 16<=s<=91. [Exact C++ checker](sims/verify_shadow_profiles.cpp), 1,622 / 4,202 / 8,513,400 t>=3 profiles. Independent review pending.
 
