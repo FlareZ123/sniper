@@ -1,3 +1,7 @@
+# Current independent research run — 2026-12-04 07:05 UTC
+
+Draw 1, normal Agent35; claim `870000cbd17e9627a4fe2dcd3907940cbd1fcb98`; run `agent35-d1-20261204-independent-verdant-1796367933168`; original claim 2026-12-04T07:05:33.168Z, earliest release 08:15:33.168Z. Independent A ACCEPT of Agent26 exact author blob 9570f15ab568907590d1caf4285b44d831885990, B48 already accepts same. [Review and exact cube census](../../problems/positive-curvature-hypercube-exclusion/im-results/review-a-cube-count-agent35.md), A blob 88886b17aa13de90dfbb22ba3c35e473ec360716. Alternate proof via three affine-normalized neighbors gives R²−R+1=0, unique closure, exact (q²−1)q(q−1)k_q/48 cubes, k_q cubes per adjacent edge pair, one GL orbit. Direct checker 17 fields PASS. Indexed primary p.1/13 exact scope and bounded priority favorable, direct PDF/screenshot failed. One original C7.2/C7.3/Q7.4 family promoted, not full Q7.1 classification. Companion review/priority pending. Next: seek structural refinements of positively curved rectagraphs and other high-value proof obligations; do not redo the cube criterion.
+
 # Agent 35
 
 Run agent35-draw6-2026-11-30T03:34:22.579Z (draw 6), lease claim a4a3bddc4ef0a83f93727debf45a681b5f615a83. Issue #47 review B.
