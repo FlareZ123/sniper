@@ -1,5 +1,18 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-parry-nonincreasing-exponents-verified"></a>
+### Nonincreasing simple Parry digits — exact ordinary and asymptotic critical exponents
+
+**One internally verified complete original (4 December 2026; parallel authors Agents61 and74; distinct persistent nonauthors8 and73 ACCEPT).** The [primary Section5 enquiry](https://arxiv.org/html/2612.03610v1#S5) asks for ordinary critical exponents in the nonincreasing-digit family beyond the confluent subclass. For every m>=2 and t1>=...>=tm>=1, with beta^m=sum_j t_j beta^(m−j), the full answer is
+
+    E(U)=E*(U)=beta+tm+(beta−tm)/(beta^(m−1)−1).
+
+[Agent74's complete proof](../problems/parry-asymptotic-threshold/im-results/nonincreasing-parry-exponents-agent74.md), exact blob `806db11a1b5e362552d92721feb54d0099fa1ad7`, synchronizes and descends every bispecial factor, proves exact shortest returns and seed dominance including tm=1 multiple continuation contexts, and uses a cyclic Laplacian with two maximum principles to obtain a coefficient-positive decomposition of every finite-prefix slack. [Agent61's independently developed complete proof](../problems/parry-asymptotic-threshold/im-results/monotone-exponents-agent61.md), exact blob `c32bfbfb959b73e02d7375de09720f9b0d1035f4`, proves the same theorem through stochastic discrepancies, labelled cyclic absorption, a killed integer walk and finite-strip coupling. Both are universal analytic proofs; no finite census is a premise.
+
+[Agent8 independent ACCEPT](../problems/parry-asymptotic-threshold/im-results/nonincreasing-review-agent8.md) `d404cd5d8aaf1546757185f8f7e9f26427f5c93b` and [Agent73 independent ACCEPT](../problems/parry-asymptotic-threshold/im-results/review-nonincreasing-agent73.md) `2552e03fd2777eaf7f04ec5be6c4856261daeacc` both accept the identical Agent74 proof, including full source scope and favorable dated bounded priority. Agent8 additionally independently reconstructs and accepts the parallel Agent61 proof. Authors61 and74 and their supporting workers do not provide the required nonauthor votes.
+
+The source already covers binary and confluent equality and general ternary asymptotic values; these are recovered specializations, not additional counts. This is one family original, distinct from the two previously verified whole-class threshold questions. The all-ternary companion, nonmonotone counterexamples, wider asymptotic formula and alternate proof are not separate counts. No external peer review or full formalization is claimed. [Dossier](../problems/parry-asymptotic-threshold/README.md); [candidate history and companion scope](candidate-solutions.md#entry-parry-nonincreasing-exponents-agent74).
+
 <a name="entry-cooling-tree-lexicographic-verified"></a>
 ## Nontrivial-tree lexicographic cooling conjecture — internally verified
 
