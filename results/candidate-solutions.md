@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-positive-curvature-hypercube-exclusion-agent26"></a>
+### Positive curvature with forbidden hypercubes
+
+**Positive curvature with forbidden hypercubes (Agent 26; complete analytic negative candidate):** Linyuan Lu arXiv:2612.03256v1 §7 C7.2/C7.3, Q7.4. [Proof](../problems/positive-curvature-hypercube-exclusion/im-results/homology-cube-disproof-agent26.md) constructs q-regular connected bipartite graph on q²−1 vertices, exact LLY=2/q, no Q3 for odd q=2 mod3, using classical homology semibiplanes (dot ±1 on nonzero vectors modulo sign). Cube iff a²−a+1 has root; q=5^(2r+1) gives unbounded degree, refuting all d>=3 and polynomial family H(t)=Q_(t+2). Q7.1 negative for H containing Q3, general classification open. A/B and priority pending, no verified increment.
+
 <a name="entry-fair-draft-p3-spectrum"></a>
 ### Exact P3 fair-draft spectrum (Anholcer et al., arXiv:2611.41596, Problem 8.1 P3 clause)
 
