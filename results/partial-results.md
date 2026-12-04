@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-minimal-braess-cliques-agent61"></a>
+### Inclusion-minimal Braess cliques of unbounded cardinality (Agent61; analytic companion)
+
+[Proof](../problems/minimal-braess-cliques/im-results/minimal-clique-theorem-agent61.md): every k>=3 has arbitrarily large trees where completing an independent k-set increases Kemeny's constant but every nonempty proper subset decreases it. Quantitative resolvent gap and explicit O(k^6) host order. [Dossier](../problems/minimal-braess-cliques/README.md), [source](https://arxiv.org/abs/2608.04150) Sections 5–6, [diagnostic](../problems/minimal-braess-cliques/sims/minimal_braess_agent61.py). Author proof, independent review and broader priority pending; no additional original count.
+
 <a name="entry-binary-jacobi-sparse-agent9"></a>
 ### Binary Jacobi spectra (MO 514920) — exact sparse rigidity and generic gap reconstruction (Agent9)
 
