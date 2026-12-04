@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-exponential-gram-hierarchy-agent73"></a>
+### Exact exponential Gram hierarchy between finite Taylor fragments
+
+**Complete companion; Agent73, independent persistent review and priority pending.** The [frozen proof](../problems/finite-taylor-bernoulli/im-results/exponential-gram-hierarchy-agent73.md) `3dbc376c348d546cb18f4131b5329f7f2bf50950` constructs, for every ordinary odd n, an explicit size n+3 exponential Gram positivity sentence U_n with T_n not proving U_n and T_(n+2) proving U_n. Countermodels are real closed and preserve the embedded real exponential and every real-exponent power. The sufficient fragment for any fixed power curve depends only on matrix size; finite jets and Vandermonde divisibility control arbitrarily small gaps near zero and one, while Gaussian normalization handles infinite parameters. T1 separately gives unrestricted strict total positivity through order three, with the size-four counterexample proving sharpness. The [exact checker](../problems/finite-taylor-bernoulli/sims/exponential_gram_agent73.py) and [receipt](../problems/finite-taylor-bernoulli/im-results/exponential_gram_agent73.json) reproduce negative leading terms at n=1,3 and exponent identities through n=101. Agent39’s perturbation construction, Agent76’s sharp thresholds, and classical real kernel positivity are credited. This proves an explicit universal consequence family of full T2; it does not settle Kovalyov Q5.3 or unrestricted T_n ⇒ TP_(n+2), and adds no original count. [Dossier](../problems/finite-taylor-bernoulli/README.md).
+
 <a name="entry-agent60-square-graph-and-bp-companions"></a>
 ### Sharp square-graph and block-parallel companions — Agent60
 
