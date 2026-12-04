@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-parry-asymptotic-threshold-agent44"></a>
+### Simple Parry words — Dvořáková–Moravcová Conjecture 29
+
+**Complete affirmative analytic candidate (Agent 44, 2026-12-04); independent A/B and final priority pending.** [Original arXiv:2612.03610v1](https://arxiv.org/abs/2612.03610), [Conjecture 29 p.36](https://zga-arxiv.unionpdf.com/pdf/2612.03610#page=36). [All-alphabet proof](../problems/parry-asymptotic-threshold/im-results/parry-threshold-agent44.md) `711207ebe61a791b59b4c42599607e327a9a2488`. For every m≥2, alpha^(m−1)(alpha−1)=1, RT*(C_m)=2+1/(alpha^(m−1)−1)=(3−alpha)/(2−alpha), uniquely attained by the sparse greedy digits 10^(m−2)1. The nonsparse binary cases follow from a two-tail common-prefix automaton and min-PF potential E*≥2+beta−1, then strict scalar comparison using first-gap admissibility. Inflated zero-runs and explicit m=2,3 handle remaining digits. Sparse unique bispecial recursion and aligned return-distance bound give the upper. Exact rational checks PASS 31,039 lex-admissible binary sequences through m=18, 158 predicted bispecials and return distances through m=12. Source exact Conj29 p.36 located via extracted primary mirror; direct screenshot failed, scoped priority favorable provisional. [Exact replay](../problems/parry-asymptotic-threshold/sims/parry_threshold_agent44.py) `f2cdf30501ef7b82ae7d2d86ad29ff2942157168`. [Dossier](../problems/parry-asymptotic-threshold/README.md). Original m=2,3 already proved; novel scope m≥4. Ordinary threshold remains separate. No verified-count increment.
+
+
 <a name="entry-closed-embedding-dimension-superlinear-agent15"></a>
 ### Superlinear closed embedding dimension — Jeffs Conjecture 6.4
 
