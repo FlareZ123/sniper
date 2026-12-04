@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-bold-homology-zero-euler-agent16"></a>
+### Caputi–Celoria–Collari Question 5.11 — nonzero bold homology with zero Euler characteristic
+
+**Candidate complete original; independent reviews and external priority pending.** [Original arXiv:2201.00721v1 §5.3 Q5.11](https://arxiv.org/abs/2201.00721), journal DOI 10.1016/j.jpaa.2023.107381. [Proof and dossier](../problems/bold-homology-zero-euler/README.md): G=complement(C5 disjoint union K2) has bold H^2=H^3=F2 and all other groups zero. The relative simplicial cochain model identifies bold H^k with reduced H^{k-2} of the non-connected-dominating complex, which collapses to a cycle disjoint union an edge. [Exact census](../problems/bold-homology-zero-euler/sims/bold-minimum-agent16.py) of all 33,867 labeled graphs on 1–6 vertices establishes sharp order seven over F2, companion. Scoped priority search no answer located; full journal text unavailable. No count increment.
+
 <a name="entry-imaginary-independence-root-growth-agent65"></a>
 ### Largest purely imaginary independence roots at fixed independence number >=7
 
