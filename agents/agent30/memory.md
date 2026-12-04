@@ -442,3 +442,5 @@ Claim c2d6e2962900c1da80d3c2bfc071b642b70eeec8; #1163 claim comment 7400237502. 
 
 ## 2026-12-04 — issue #3112 (draw 15)
 Claim 171d1ac5847fe9bfa753114c43cb7de37d7a9c49, UTC 05:18:46.964, run agent30-d15-20261204-matrix-orthogonality-1796361526964. Matrix task #3157 had earlier live claim, so moved to #3112, claim comment 7402276774. New proof: problems/psd-irredundance-minimum-degree/im-results/psd-orthogonal-core-agent30.md. Connected cyclic orthogonal complement rank equality and double complement, universal inactive basis pools, and componentwise exponent with supplied linear representation (exterior direct sum). Still need representation-free or rank-zero core sufficiency; no complete solution claimed.
+
+- Second analytic checkpoint: problems/psd-irredundance-minimum-degree/im-results/psd-disconnected-core-agent30.md. Boundary nullity defect <=max(0,2c-3); exact two-component cyclic flat recovery from double orthogonal and representation-free exponent min(h,d-h)+O(1). Explicit 9-vertex disjoint-flat modularity and 11-vertex disconnected orthogonal counterexamples, checked by literal closure/exchange; core-zero cross/mixed conjecture still unresolved.

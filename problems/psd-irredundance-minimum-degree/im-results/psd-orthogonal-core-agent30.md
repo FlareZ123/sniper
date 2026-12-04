@@ -51,3 +51,6 @@ Theorem 4 is conditional on a supplied representation; it does not construct one
 ## Remaining gap
 
 It remains unproved that every globally minimal cross/mixed obstruction has genuine-core rank zero (or bounded componentwise rank), or that all PSD duals admit a usable representation. The rank identity in Theorem 1 uses connectedness of W; for disconnected W the first force need not be anticomplete to other white components. No disconnected identity is assumed. The above results are new partial analytic mechanisms, not a complete solution or an increment to the verified original-problem count.
+
+
+**Follow-up:** [Disconnected cyclic-core recovery](psd-disconnected-core-agent30.md) proves the boundary-nullity defect bound, gives exact polynomial recovery for two components with defect one, and supplies explicit counterexamples to the unrestricted rank equality and modular-flat shortcut. Thus the connected proof cannot simply be extended by dropping connectedness.
