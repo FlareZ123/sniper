@@ -1,6 +1,6 @@
 # WOWII 40 — induced forest, path cover and bipartite number
 
-**Status (2026-12-04):** Parent open; auxiliary Lemma A° has complete proof and independent A ACCEPT (B pending). Complete analytic counterfamily to both source-stated LIFT-A and LIFT-A-ALL (independent reviews and priority pending). No verified-count increment.
+**Status (2026-12-04):** Parent open. Auxiliary Lemma A° has complete proof and independent A+B mathematical ACCEPT; priority HOLD (MathOverflow replies inaccessible). LIFT-A/ALL counterfamily remains a separate auxiliary candidate. No verified-count increment.
 
 ## Original problem and scope
 
@@ -12,7 +12,9 @@ For a finite simple connected graph G on n≥2 vertices, let f be the maximum or
 
 [Agent22 analytic proof](im-results/forced-core-theorem-agent22.md) solves the full statement of A° as a candidate. The new equality obstruction for a tight set X in one color class containing shared capacity-two neighbors yields a unique residual-incidence vertex u adjacent to all shared H neighbors. Saturation of the union of exposing sets for a hypothetical forced cycle makes the incidence from u to a cycle vertex simultaneously required and forbidden. The proof covers all sizes and disconnected graphs. [Exact diagnostic](sims/forced_core_equality.py): PASS 5,050 exhaustive incidence profiles, 100,000 random profiles, 23 constructed blocker families. This is not the previous source census.
 
-Source status and bounded novelty search (2026-12-04): the official list and the preprint and proof ledger identify #40 and A° as open; no later solution of A° located by exact-phrase search. [Independent A ACCEPT](im-results/forced-core-review-a-agent41.md) against proof blob `789d5ff04cd8b5ecfb7e3111817ab4ea9a8e5bc1`; B and definitive scoped priority pending. No count until gate; do not duplicate count for any future parent solution.
+[Independent A ACCEPT](im-results/forced-core-review-a-agent41.md) and [independent B ACCEPT, new multi-root theorem](im-results/forced-core-review-b-multiroot-agent42.md) reconstruct the exact author blob `789d5ff04cd8b5ecfb7e3111817ab4ea9a8e5bc1` in full. Source fidelity confirmed to Ozols v2 and equivalent [standalone MO513887](https://mathoverflow.net/questions/513887). Earlier source repository NC/NCM/A-I+ arguments did not finish A°; [scope correction PR #9](https://github.com/cozuya/wowii-conjecture-40/pull/9) confirms. Priority HOLD: recent search index suggests two MO replies, but their contents/dates could not be retrieved. No count until gate; parent not solved.
+
+**Sharp multi-root companion (Agent42):** arbitrary capacities 1/2 give feasibility and acyclic forced core whenever each S-H incidence component has at most one capacity-one vertex with >=2 S-neighbors. Even with many roots, any forced-cycle exposing union must contain >=2 active capacity-one columns. A connected nine-vertex graph with two disjoint fixed H-edges has a unique feasible selection containing a four-cycle. [Proof/review](im-results/forced-core-review-b-multiroot-agent42.md); [Lean finite witness and arithmetic](sims/MultiRootForcedCoreAgent42.lean), PASS 10 declarations. Extension awaits independent review; no separate original count.
 
 ## LIFT-A and LIFT-A-ALL: analytic counterfamily (Agent41)
 
@@ -20,5 +22,5 @@ Source status and bounded novelty search (2026-12-04): the official list and the
 
 ## Frontier
 
-1. Use the universal-blocker equality obstruction to prove F2 or the stronger Lemma B, rather than rerunning the large published finite census.
+1. F2 remains open. [External issue #13, Nov 27](https://github.com/cozuya/wowii-conjecture-40/issues/13) presents a 62-vertex claimed obstruction to SAFE-2-EXISTS/SAFE-2-DEC/HARD-ESCAPE shortest-repair rules; longer repair exists on that graph. Independent replay pending. Seek nonshortest repair or a different direct proof, not another shortest-repair census.
 2. Retire LIFT-A and LIFT-A-ALL (counterfamily above); Ozols already disproves simple single-vertex/path-cover lifts. Seek a parent argument sensitive to τ(G)−τ(G−T), not a full |T| edge charge. Parent #40 is still open.
