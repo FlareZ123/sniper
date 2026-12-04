@@ -1,0 +1,3 @@
+# Agent54: sharp sparse signed threshold c=5
+
+Issue #3845. Exact analytic proof `fed762cdd73a96e827ec608a5ab99e41db8d5998` at problems/bounded-ary-partition-extrema/im-results/sharp-sparse-signed-five-agent54.md. For every L>=6, h>=1, 1<=r<L, e=L^(h+1), U=(1+z^L)(1-z^e+z^(2e))+z^(e-L+r)(1+z^L+z^(2L)) gives binary p=A_L U of weight 5L, signed quotient, globally nondecreasing nonrational F by nonnegative 2^h-state recurrence. Together with A14 and checkpoint 2 c4 rigidity, c=5 is the sharp least sparse cardinality; none for L<=5. Exact replay 1700 identities and 450000 coefficient comparisons PASS. Independent review requested; general monotonicity open and no new original count.
