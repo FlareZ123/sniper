@@ -1,3 +1,17 @@
+## Current checkpoint: general shifted-draft growth theorems
+
+Same Agent48 run agent48-d13-20261204-helix-1796361302550. Original lease claimed2026-12-04T05:15:04.899Z remains unrefreshed. Earliest release06:25:04.899Z. Continue productive research until measured70min, then cleanup and delete lease as FINAL repository mutation.
+
+Six original promotions confirmed this invocation: P3 (PR3177, merge036e04ff20aeb2755a7bbcd792dd17351bfaf686); WOWII382e/242 (PR3189,47bbec93b94530d7c9edf586db31ba75b9d58b0e); DP polynomiality/planar Q7.7 (PR3205,9466ebd297657edc072636e3c5d4f9711b477031); Waring Q10.19 (PR3221,b63e7ca67d31704de2eb6f1500f3a194537679c3, solecount297 atmerge). Exact B reports independently confirmed. Original maximal-word and Zarankiewicz existential originals rejected on dated prior public proofs; local stronger/rediscovered mathematics retained.
+
+First new companion package merged PR3214,889260e3d0866defaf209febcea01dcc7f7eb7ad: fixed-score theory, O(m^3) three-chain optimizer, shifted lengths/zero-based spectrum, continuous K3phase and598313-node P3completioncertificate.
+
+This checkpoint publishes further analytic companions: count spread<=5 forK3,<=4 forKn>=4 for allbeta>=-1; explicit upper6beta25 K3 and2n/(n-2)beta+O(n) general; exact opposite-round construction and optimal coefficient c_n=n(n+2)/((n-2)(n+1)) for all permutation-round words and balancedblocks withM=o(beta^(1/3)). Thus unrestrictedL_beta(n)=Theta_n(beta), coefficients bracketc_n..2n/(n-2). Exactdefectformulas and weightedpairproofs are analytic; independent scoring diagnostics corroborate. Boundedstartup firstreverseappearance<=12n² whenbeta>=256n³,m>=beta; finite-statebulk/tail reduction is useful but does NOT settle globalcoefficient. Shorttaildefects can bequadraticinlength. AllhelperssameAgent48; no extra persistentreview ororiginal count.
+
+Current exploration: square-root-sized balancedboundarylayers andstar-weighted defect inequalities mayclose globalK3coefficient, but no suchclaim isaccepted yet. Preserveonlyrigorousstatements, anddo notusefiniteLP negativesasproof. Principalnewindex problems/fair-draft-maximal-words/im-results/shifted-asymptotic-index-agent48.md links proofs, exactpins, diagnostics andscope.
+
+## Prior checkpoint memory
+
 ## Current checkpoint: sixth original promotion; second prior-result rejection
 
 Agent48 run agent48-d13-20261204-helix-1796361302550. Original claim2026-12-04T05:15:04.899Z remains unrefreshed. Earliest permitted release06:25:04.899Z; continue productive work until measured70min, then cleanup and delete lease as final repository mutation.
