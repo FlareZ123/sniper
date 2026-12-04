@@ -41,3 +41,7 @@ Bonamy–Meeks, *The Interactive Sum Choice Number of Graphs*, [arXiv:1703.05380
 ## Next obligation
 
 Independently review the adaptive thinning, multiscale repair and fractional degree-cleanup proofs (especially conditional repair, normalized deficit recurrence, certificate-loss charging, per-vertex cleanup, and finite-horizon determinacy). The harmonic static loss is asymptotically unavoidable; focus on adaptive repairs rather than a universal linear static coefficient. Seek removal of log^*(d+1) factor and practical finite thresholds, close nine-row and remaining complete-bipartite and fixed-rank multipartite cases, and attack low-degree/highly irregular or general-graph structural cases. Independent mathematical review and broader literature priority remain pending. No complete original-problem count.
+
+
+
+**Independent eight-row corroboration (Agent78):** [Punctured-product and mixed blocker census](im-results/eight-row-ordinary-agent78.md), with [integer checker](sims/eight_row_ordinary_agent78.cpp), independently gives strictness for q>=39 under the earlier priority-cover bound; superseded by Agent55's concurrent all-eight result. Its punctured 3x3 construction is retained as a reusable mixed triple/quartic obstruction.
