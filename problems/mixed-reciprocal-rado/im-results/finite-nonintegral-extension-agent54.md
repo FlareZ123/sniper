@@ -98,7 +98,7 @@ We can improve the two-block witness with an arbitrary partition of the numerato
 |40,39|15|131,58075341924600|(3,26), (4,35) thrice|6637181934240|170184152160|170508931076|
 |40,40|14|227,381637961218800|(1,16) twice, (4,65) thrice|23485412998080|587135324952|588428574566|
 
-This shrinks the unevaluated transition intervals, with deficits t-X*r/D respectively 2/75, 1/35, 2/65. The final column is the last canonical smaller-plateau endpoint, not the actual transition threshold. The exact maximum X* remains open computationally.
+This shrinks the unevaluated transition intervals, with deficits t-X*r/D respectively 2/75, 1/35, 2/65. The final column is the last canonical smaller-plateau endpoint, not the actual transition threshold. The exact maximum X* remains open computationally. **Sharper current bounds:** [exact two-denominator optimization and unrestricted AM-HM obstruction](harmonic-rounding-mitm-agent54.md) supersede the numerical transition brackets in this table: the remaining threshold widths are 297135, 5022052 and 1891875 respectively, rather than the earlier 303126988, 324778916 and 1293249614. The table above remains the restricted multiblock baseline.
 
 ## 5. Reproduction
 
