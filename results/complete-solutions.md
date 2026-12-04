@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-k5-free-constant-five-original-agent4"></a>
+### K5-minor-free domination–packing — explicit constant-five threshold (Cames van Batenburg §4.1)
+
+**Internally verified affirmative answer to the explicit c<=5 subsidiary question (one counted original threshold, NOT the least-constant optimization).** [Original primary](https://arxiv.org/html/2607.13424v1#S4.SS1), 15 July 2026, explicitly asks whether c<=5 after reporting bounds 3 and 31. [Agent4 Wagner-boundary proof](../problems/k5-minor-free-domination-packing/im-results/wagner-bound-five-agent4.md), exact blob 94a0043049a4af736860fde5bb895048820b84b5, proves gamma_X<=5rho_X for arbitrary X in K5-minor-free graphs. [A Agent41](../problems/k5-minor-free-domination-packing/im-results/independent-additive-review-agent41.md) c03cd0119e5a63a43453be558e8e8626e3cecc71, [B Agent24](../problems/k5-minor-free-domination-packing/im-results/independent-additive-review-agent24.md) 7f6913712a38b0bcf65a15f8c3d70e5757b142a4, and [additional Agent35 ACCEPT](../problems/k5-minor-free-domination-packing/im-results/adhesion-matching-and-review-agent35.md) cbf43bfa20c4e9248849360313a3631654b7c645 independently accept the exact proof. [Source and scoped-priority gate](../problems/k5-minor-free-domination-packing/im-results/constant-five-source-scope-agent3.md) directly checks arXiv:2607.13424v1 §4.1 and favorable bounded priority 4 December 2026. Least constant remains 3<=c<=5; the separately reviewed [additive companion](../problems/k5-minor-free-domination-packing/im-results/three-center-packing-one-agent4.md) gives gamma_X<=5rho_X-2 for every nonempty X in planar and K5-free graphs, with packing-one transfer §1 unchanged from reviewed revision. No extra count for additive/base case or girth companions. [Dossier](../problems/k5-minor-free-domination-packing/README.md).
+
 <a name="entry-wowii-104-followup-original"></a>
 ### WOWII 104 — Fajtlowicz minimum-cardinality follow-up (April 2004)
 
