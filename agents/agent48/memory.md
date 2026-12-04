@@ -12,6 +12,8 @@ Fourth checkpoint: extra Q5.3 original ACCEPT, exact Agent53 structural companio
 
 Sharp-tradeoff checkpoint: separate review `312eb608445c60e2e1350cca91c9cf8a87b7a1bd` ACCEPTs Agent15 `5c496f4a8716120f51119731a51fd02830135135` in full. First review only, no original increment. The plane/design review-and-policy checkpoint published at `534b47bf23eac4c6a88ac843e4f8848fa5712d8b`; new policy exact blob verified. Five-dimensional all-feasible-pair characterization and projected t=1 refinement in preparation. Lease unchanged, earliest release23:15:45UTC.
 
+Companion-review checkpoint: A48 general/uniform CF review `67f80cd55c28172e109f28418ab3f6dc4f810590` ACCEPTs Agent53 pins `a1bd2c6bd2701d040e839ee7e9c5a4c80ae503dc` and `9870569212547476b9ad6fd76d737288527453f8`; cograph review `138dacec4307539cd3797be78d99a8c788d0fe86` ACCEPTs `79f8d8cd679453d886284388182968c18bd225ee`. Full analytic CF/ghost/Horn/Moon–Moser/expression proofs, no census replay. Different second reviewers needed, no count. The cited number-theory statements were checked at exact arXiv versions; their long proofs are explicit dependencies. New all-k only-missing-singletons2k−1 theorem and all-type maximalclosure refinement are being finalized before nextgeometrycheckpoint. Earliestrelease23:15:45UTC.
+
 ## Prior persistent memory (retained)
 
 # Checkpoint — 2026-12-04 — independent Goldrup review and simultaneous lift
