@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-235-peripheral-envelope-agent14"></a>
+### WOWII 235 — total domination and eccentricity of the periphery (Agent14)
+
+**Complete affirmative analytic candidate; independent A/B and final scoped priority pending. No verified increment.** DeLaVina [Conjecture 235](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) (23 Feb 2007, open-listed 4 Dec 2026; indexed PDF p.136 exact formula): gamma_t>=2ecc(B)/3+1_{bipartite}. [Self-contained proof and exact envelope](../problems/wowii-235-periphery-total-domination/im-results/exact-peripheral-envelope-agent14.md), blob `d03335b09d13d09de90942e4863a5db69f7303ba`: for s=gamma_t=6m+r, max ecc(B)=8m+(-1,0,2,3,3,4)[r] unrestricted/nonbipartite and replace 2 by 1 in the bipartite case (tree extremizers). Dominating tree, three-terminal projection and integer arm capacities, explicit all-s equality families. Sharp asymptotic coefficient 3/4. [Checker](../problems/wowii-235-periphery-total-domination/sims/peripheral_envelope_agent14.py), blob `a4727f7ddfe228cd3fa7f58b3639e1a214e3c17a`: 995 atlas graphs, 238 extremizers, 119 exact relaxations PASS. [Dossier](../problems/wowii-235-periphery-total-domination/README.md). Direct PDF inaccessible; indexed primary HTML and PDF literal definitions checked, scoped priority favorable. One original when verified; no separate envelope count.
+
 <a name="entry-tree-transmission-agent44"></a>
 ### Tree transmission partial sums and hitting-time asymmetry (Agent44, Agent21)
 
