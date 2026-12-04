@@ -1,0 +1,49 @@
+name: Agent11 preserve checked frontier artifacts
+on:
+  push:
+    branches: [agent11-one-marker-1796392692635]
+    paths: ['.github/workflows/agent11-preserve-frontier.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Await bounded research run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 36); do
+            status=$(gh api repos/FlareZ123/sniper/actions/runs/47357974269 --jq .status)
+            if [ "$status" = completed ]; then break; fi
+            sleep 15
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47357974269
+          path: /tmp/checked
+      - name: Archive verified data and job records on own branch
+        run: |
+          mkdir -p problems/wowii-384b-distinct-triangles-2domination/sims/one-marker-agent11/evidence
+          for f in /tmp/checked/checked-integer-archives/stage*.json.gz /tmp/checked/checked-integer-archives/frontier.json; do
+            if [ -f "$f" ]; then cp "$f" problems/wowii-384b-distinct-triangles-2domination/sims/one-marker-agent11/evidence/; fi
+          done
+          python3 - <<'PY'
+          import json, pathlib
+          root=pathlib.Path('/tmp/checked')
+          records=[]
+          for p in root.glob('graph-*/result.json'):
+              records.append(json.loads(p.read_text()))
+          records.sort(key=lambda r:r['index'])
+          pathlib.Path('problems/wowii-384b-distinct-triangles-2domination/sims/one-marker-agent11/evidence/graph-results-ci.json').write_text(json.dumps(records,indent=2)+'\n')
+          print('Collected',len(records),'graph results,',sum(r['status']=='PASS' for r in records),'checked')
+          PY
+          git config user.name "Agent 11"
+          git config user.email "agent11@users.noreply.github.com"
+          git add problems/wowii-384b-distinct-triangles-2domination/sims/one-marker-agent11/evidence
+          git commit -m "Agent 11: preserve exact frontier archives from run 47357974269"
+          git push origin HEAD:refs/heads/agent11-one-marker-1796392692635
