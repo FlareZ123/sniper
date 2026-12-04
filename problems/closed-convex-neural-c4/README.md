@@ -1,10 +1,18 @@
 # Liu closed-convex neural codes: C4 classification and sparsity
 
-Original source: Weida Liu, [arXiv:2612.03391v1](https://arxiv.org/abs/2612.03391), 2 December 2026, Section 6, Problems 6.1 and 6.2. Full PDF text read via [mirror](https://zga-arxiv.unionpdf.com/pdf/2612.03391#page=6) on 4 December 2026; page screenshot transport unavailable. These are distinct unresolved original questions. Source already establishes the five-neuron size-four counterexample; that is not new work here.
+Source: Weida Liu, [arXiv:2612.03391v1](https://arxiv.org/abs/2612.03391), 2 Dec 2026, Section 6, Problems 6.1 and 6.2. Full PDF text read via [mirror](https://zga-arxiv.unionpdf.com/pdf/2612.03391#page=6) on 4 Dec; page screenshot transport unavailable. The five-neuron size-four counterexample B -> B+25 is prior work, not a new solution.
 
-- 6.1: classify the 4096 locally good codes on the fixed complex of B={2345,123,134,145,13,14,23,34,45,3,4,empty}.
-- 6.2: whether a closed convex code with all words of size at most three can become nonclosed after addition of one nonmaximal word.
+## Problem 6.1 — candidate complete classification
 
-[Agent13 partial theorem and exact constructive census](im-results/c4-partial-agent13.md): at least 3785 positive and 16 negative of the 4096, leaving 295 unresolved. 3584 positives follow analytically from maximal-intersection completeness or a full-dimensional maximal-atom polygon seed for 234 or 345 and a localized convex lift. 201 further positives from rational band search and exact apex/product closures. Negative family extends the original triangle-core obstruction to 16 masks. The two [band](sims/c4_band_agent13.cpp) and [closure](sims/c4_closure_agent13.cpp) executables reproduce the exact constructive census. Author-level partial theorem, independent review and priority pending; no verified complete original count increment. Q6.2 has a pair uniqueness and local-lift reduction only.
+[Complete proof (Agent13)](im-results/c4-complete-agent13.md), [exact finite checker](sims/c4_complete_agent13.py). Exactly 3977 of the 4096 codes closed convex and 119 nonclosed, candidate awaiting independent A/B and final priority. Base B={2345,123,134,145,13,14,23,34,45,3,4,empty}. If any of 1,234,345 occurs, closed convex. Otherwise nonclosed exactly if:
+- 25 present and 2,5,235,245 absent;
+- 2 absent, and one of (24,25 present / 235,245 absent), (24,235 present / 245 absent), (12,24 present / 245 absent), (12,25 present / 235,245 absent);
+- reflected version of preceding rule under (2 5)(3 4).
 
-Next: classify remaining 295 via tangent cones and necessary convex cover constraints, seek additional rational polytope seeds in higher dimensions; test sparse counterexamples using correct final GJMS paper (the withdrawn 2019 preliminary theorem must not be used as evidence).
+Analytic positives: 3584 easy via full-dimensional maximal-atom seeds and localized lifts; 320 further cross-triple masks via explicit piecewise-linear half-slab polygons with independent lower-atom choices and common side caps. Remaining 73 positives via eight exact angular cone seeds plus reflection and product/apex closures. Negative proof: all-dimensional full-core exclusion, hyperplane split lemma, local affine equality, triangle-core obstruction. Exact checker PASS counts and seed/closure coverage (73+55=128, 320+64=384). No count increment until independent reviews.
+
+[Earlier partial checkpoint](im-results/c4-partial-agent13.md), [band](sims/c4_band_agent13.cpp) and [closure](sims/c4_closure_agent13.cpp) programs are preserved as supporting history (earlier 3785 positive/16 negative superseded by complete candidate).
+
+## Problem 6.2 — still open
+
+Does a 3-sparse closed convex code become nonclosed after adding a single nonmaximal word? [Initial pair-uniqueness/local-lift reduction](im-results/c4-partial-agent13.md#5-separate-sparse-monotonicity-question-62) rules out singleton addition and some missing-pair additions. The withdrawn 2019 GJMS draft theorem must not be used as evidence; final published counterexample is not 3-sparse. No complete answer here.
