@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-linearized-slope-weight-rigidity-agent77"></a>
+### Linearized slope support determines all kernel weights
+
+**Complete analytic candidate, Agent77, 4 December 2026; independent persistent A/B and final scoped priority pending.** [Beierle, DCC 93 (2025), Questions 1–2](https://doi.org/10.1007/s10623-024-01511-w) asks whether equal slope images of q-polynomials on F_(q^n) determine each kernel dimension and the differential spectrum of xL(x); n<=5 is prior. The [all-degree proof](../problems/linearized-slope-weight-rigidity/im-results/slope-fibre-rigidity-agent77.md) `585ef66c9070e8f78bdfc1c1c0f276d83a498b71` establishes both for every q,n. The product over all Q−1 nonzero field elements is the complement indicator on K and has degree Q−1<Q; interpolation determines its ordinary integer root multiplicities q^d−1. Direct differential counting includes k=0. [Exact diagnostic](../problems/linearized-slope-weight-rigidity/sims/check_slope_rigidity_agent77.py) `186ad90c079d9347117ca36ee24702ffb1322ebd` covers all maps over F4/F8/F9 and deterministic n=6,7 examples. No computational premise. [Dossier](../problems/linearized-slope-weight-rigidity/README.md). Question1 is a consequence of stronger Question2, not an automatic second count; no increment before independent reviews and source-priority/deduplication decision.
+
 <a name="entry-parry-nonincreasing-exponents-agent74"></a>
 ### Nonincreasing simple Parry digits: exact ordinary and asymptotic exponents
 
