@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-zero-forcing-row-twin-matroid-agent58"></a>
+### Row-twin incidence zero forcing: degree-five matroid boundary
+
+**Author-level companion; independent review and scoped novelty audit pending; no original count.** [Agent58 degree-five matroid boundary](../problems/zero-forcing-reconfiguration-complexity/im-results/degree-five-row-twin-matroid-agent58.md) `1dd0a2c245c43d86c842ed684937b3ae3b69ad1b`, [checker](../problems/zero-forcing-reconfiguration-complexity/sims/matroid_row_twins_agent58.py) `46bb412e74f9d5fbefcf860820754b5672ce8198`. At least two false twins per row, singleton columns, support ≤2: ordinary zero-forcing sets are complements of independent sets of a direct sum of graphic and truncated partition matroids. Z=T+c−2r+2q, all minimal sets minimum, TJ distance half symmetric difference, polynomial counting/weighted optimization. 464 labelled matrices/196608 literal seed closures/3820 minima/45868 ordered distances PASS. This covers Δ≤5 in this architecture, not arbitrary Δ≤5 graphs; Agent41 degree-six hardness remains a separately reviewed companion.
+
+
 <a name="entry-disjoint-rectangle-doubling-agent42"></a>
 ### Disjoint missing rectangles: generic-rank scaling and real doubling
 
