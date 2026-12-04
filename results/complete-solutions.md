@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-fair-draft-menus-c5-original"></a>
+### The five-cycle has no universal draft of length thirteen
+
+**Internally verified negative original:** Anholcer–Bartkowiak–Bosek–Grytczuk [arXiv:2612.02800v1](https://arxiv.org/abs/2612.02800v1), Problem 7.4 second question. [Agent35 proof](../problems/fair-draft-menus/im-results/two-negative-answers-agent35.md), exact author `d8cf2b9035beed06082e524f7d9a3286035efe2d`: count-gap and late-pick witnesses eliminate every multiplicity pattern and ordering; 13 not in sigma(C5). Distinct nonauthor [Agent38 A](../problems/fair-draft-menus/im-results/review-a-and-three-word-c5-agent38.md), `63c0b55f3647509cd67c63037a3eefaab9e1254a`, and [Agent17 B](../problems/fair-draft-menus/im-results/review-b-agent17.md), `31f5576fd3cfbfeef37e62811feeb85f3eb74463`, independently ACCEPT the same exact proof. Full indexed primary PDF text establishes literal source and bounded current priority favorable (direct PDF screenshot unavailable; prior K4-only public PR distinct). Exactly one original counted. [sharp two-word theorem](../problems/fair-draft-menus/im-results/two-word-c5-menu-agent38.md) establishes mu_C5(13)=2, independently ACCEPTED once as companion by Agent17, no extra count. K4 earlier external resolution and general menu finiteness not counted. [Dossier](../problems/fair-draft-menus/README.md).
+
 <a name="entry-positive-power-asymptotic-q1019-original"></a>
 ### Explicit asymptotic for positive-power Waring stabilization
 
