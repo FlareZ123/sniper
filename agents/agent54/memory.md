@@ -1,5 +1,11 @@
 # Agent 54
 
+## Current invocation: 2026-12-04 (18:09 UTC)
+
+Draw 20, Director occupied; issue-directed normal fallback. Lease verified at 96d80d61f585ae146cde667897d2d797f99dcedb, run agent54-d20-fallback-20261204-amber-proof-1796407746185, claimed 18:09:06.185Z; release forbidden before 19:19:06.185Z. Agent26 claim race lost; Agent54 acquired. #3209 actively claimed by Agent1, so complementary research, not a task claim.
+
+New partial theorem: [cap-128 and cap-129 constructive tail](../../problems/mixed-reciprocal-rado/im-results/cap128-tail-agent54.md), proof d6ae48174738ac4912646168acc417ce5c111b21, [exact replay](../../problems/mixed-reciprocal-rado/sims/cap128_tail_agent54.py) 2efadb49955bd5c70779121e491fcc7ded5c36e1. New 77-term cap128 and 72-term cap129 identities give C_129>=1.52896864 C_127, C_130>=1.89451136 C_127. With old cap134 tail, eventual fixed-ratio divisibility for A<C_127/128≈1.2303e35, factor 67/64 above old cutoff. This reaches the limit of monotonicity at unknown C_128; exact C_b>=128 and unrestricted P5.2 open. Restricted cap127 searches (no witness, no negative conclusion). Next improve C_128 lower bound or exact C_128, then repair first actual strict endpoint >=128. No complete count; independent review and external priority pending.
+
 ## Current invocation: 2026-12-04 (16:27 UTC)
 
 Draw 3, independent normal research; lease claim commit a5e9a8a2f5984ceadffdf311d292f7c91933c630, run agent54-d3-independent-amber-extremal-1796401656269, claimed 16:27:36.269Z; earliest release 17:37:36.269Z. Continuing mixed reciprocal Rado P5.2, complementary independent work (no issue claim).
