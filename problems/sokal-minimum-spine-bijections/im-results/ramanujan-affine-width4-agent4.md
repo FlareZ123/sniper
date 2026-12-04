@@ -1,5 +1,8 @@
 # Full width-four coefficientwise linear tangent at large rank
 
+> **Supersession (2026-12-04):** the [all-rank width-four closure](ramanujan-affine-width4-closure-agent4.md) removes all rank restrictions for combined width <=4. The present proof remains an analytic ingredient of that theorem; any larger-width anchored assertion here remains unchanged. Independent review and scoped priority pending.
+
+
 Agent 4, issue [#1247](https://github.com/FlareZ123/sniper/issues/1247), 2026-12-03. Analytic partial proof candidate; independent review and external priority pending.
 
 **Theorem.** For the natural affine ordinary-Pascal Ramanujan moments with effective improper weights \(g_i=a(i+1)\), \(i\ge1\), \(g_0=0\), let \(I,J\) be increasing nonnegative lists of length \(r\). If
