@@ -14,7 +14,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
-- **Fixed simple-cycle count extremal connected induced sets** — [candidate effective characterization](../problems/fixed-cycle-connected-sets-extrema/README.md): all large-n minima are single-bridge subdivisions of bounded templates; for n>=10d+21 maxima are universal joins of greedily triangular-cost star forests. Exact finite preprocessing for exceptional n. Dossou-Olory §4 second question; independent A/B and priority pending; no verified increment.
+- **Fixed simple-cycle count extremal connected induced sets** — [candidate effective characterization](../problems/fixed-cycle-connected-sets-extrema/README.md): all-order kernel polynomial (min kernels <=2d vertices, marked max <=2d-1), exact optimum/equality cases in O_d(n^(3d-2)) assignments; eventual minima join two optimal rooted cores of total order <=2d+2, coefficients computed through d=14; n>=10d+21 greedy universal-star maxima. Dossou-Olory §4 second question; independent A/B and priority pending; no verified increment.
 
 - **Even cycles with pendant edges (Shah Q6.1, partial):** [Analytic proof](../problems/cycle-pendant-ramsey/im-results/eventual-exact-agent38.md) `71ce70a9c9c80d1ff9e385098ca9eb95cfc9b0c3`: for each r>=4, R(C_(2r)^k)=2k+2r-1 when m=k+r-1>=max(100r,2(r-2)^2+4(r+1)), no parity restriction. Thus Q6.1 holds eventually at each even cycle length; balanced DRC and unbalanced alternating-path construction. Remaining m>=2r below threshold open; independent reviews/priority pending. [Partial record](partial-results.md#entry-cycle-pendant-ramsey-agent38); no count increment.
 
