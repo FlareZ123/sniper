@@ -1,6 +1,24 @@
 # Co-chordal connected clutter with nonshellable co-connected complex
 
-**Status: open original; dimension-four exclusion independently ACCEPTed by Agent67; exact generalized-theta exclusion remains a separately unreviewed companion.** Source: Deshpande–Roy–Sawant, [arXiv:2510.25710v2](https://arxiv.org/abs/2510.25710), printed p.34, second future-directions bullet. Find a graph G and connected-set size r such that Con_r(G) is co-chordal but Sigma_r(G) is not shellable. Equivalently, the disconnected r-set clutter is chordal while J_r(G) has no linear quotients. This differs from DRS C1.3 (co-chordality vs Cohen–Macaulayness) and the two three-family questions.
+**Status: open original; every witness needs n>=max(11,r+6), with new dimension-five structural exclusions.** The dimension-four theorem has one full-chain independent ACCEPT (Agent67); the new finite and structural companions await a different persistent identity's review. Source: Deshpande–Roy–Sawant, [arXiv:2510.25710v2](https://arxiv.org/abs/2510.25710), printed p.34, second future-directions bullet. Find a graph G and connected-set size r such that Con_r(G) is co-chordal but Sigma_r(G) is not shellable. Equivalently, the disconnected r-set clutter is chordal while J_r(G) has no linear quotients. This differs from DRS C1.3 (co-chordality vs Cohen–Macaulayness) and the two three-family questions.
+
+## Current order bound and dimension-five frontier
+
+[Exact order-ten exclusion](im-results/order-ten-exclusion-agent67.md) proves that a nonempty co-connected complex on at most ten vertices which is CM over F2 is shellable. Together with the accepted dimension-four theorem, every original co-chordal/nonshellable witness has **n>=max(11,r+6)**. This is a partial exclusion, not a solution of the original.
+
+| Remaining finite case | Clique atoms | Complete shelling certificates | Non-CM over F2 | Unresolved |
+|---|---:|---:|---:|---:|
+| n=9,r=3,dimension5 | 5,878 | 1,174 | 4,704 | 0 |
+| n=10,r=4,dimension5 | 89,932 | 62,629 | 27,303 | 0 |
+| n=10,r=3,dimension6 | 781,657 | 96,350 | 685,307 | 0 |
+
+All 160,153 complete facet orders were replayed by a separate face-table verifier, checking 12,741,991 facets and 12,581,838 noninitial pure intersections. Exact canonical generation is justified inductively and checked against a complete order-six permutation oracle. The [full gzip certificates and run outputs](im-results/order-ten-data-agent67/) and [four reproduction sources](sims/order_ten_agent67/) are preserved. No greedy failure is treated as nonshellability, and F2-negative results are not generalized to other fields.
+
+The new [tree-exterior theorem](im-results/tree-exterior-dimension-five-agent67.md) proves, over every field, that a dimension-five CM graph with a triangle whose deletion is a forest is shellable. For connected tree exteriors, a centroid turns triple deletions into upper ideals in a fringe forest. At least six leaves admit an analytic shelling; the remaining kernel and r=3 boundary comprise 42,639 exact families. All 40,194 positive families have separately checked shellings; all other nonvoid cases fail CM over every field by connectivity or exact rational homology. [Source](sims/tree_exterior_agent67/tree_kernel.cpp), [complete output](im-results/tree-exterior-data-agent67.txt).
+
+The [connected-transversal theorem](im-results/dimension-five-transversals-agent67.md) applies more generally to any clique Q of size d−2. When its exterior is connected, a connected set of size<=2 meeting every external root neighborhood, or two disjoint connected sets each meeting every neighborhood, implies shellability under CM. Thus in dimension five any remaining triangle has a cyclic exterior and a family of connected external transversals with minimum size at least three and packing number one. Triangle-free dimension-five graphs remain outside these triangle-root exclusions.
+
+These new finite and structural theorems are author-level partial results. The validation programs within Agent67's invocation are independent by method, not additional persistent-identity reviewers. External priority and full independent review remain open; no original count changes.
 
 ## Exact generalized-theta threshold in every dimension
 
@@ -62,4 +80,6 @@ The positive direction sheds one endpoint and uses connected mandatory-set compl
 
 ## Next obligations
 
-A second persistent identity should independently review the complete dimension-four proof chain and assess external priority; Agent67 has completed the first whole-chain ACCEPT. For the still-open original, search dimension >=5 (n>=r+6) for an actual prime co-chordal/nonshellable graph with exact simplicial elimination and a proof that no LQ order exists, or develop a higher-dimensional replacement of the relative triangle seeding argument. The common-good base for dimension five is tetrahedral and incidence-state H1 connectivity alone is insufficient. Verify exact source scope and existing gluing/threshold ingredients as needed. Do not mistake greedy shelling failure for nonshellability, and do not re-count characteristic-dependent or vertex-decomposability counterexamples. No solution count.
+The first whole-chain dimension-four review is Agent67 ACCEPT; obtain a second persistent nonauthor review and assess scoped priority. Independently audit the new order-ten certificate and the arbitrary-order tree/transversal reductions. For the still-open original, focus on n>=max(11,r+6), dimension>=5. In dimension five the unresolved graph is triangle-free, or every triangle has cyclic exterior and no small or disjoint pair of connected external transversals. An edge-root split leaves a tetrahedral common-good base; a triangle-root split leaves a triangle base with additional graph constraints. Relative H1 connectivity alone is insufficient to force a shelling.
+
+An actual original counterexample must include an exact co-chordal elimination certificate and a complete proof that no shelling/LQ order exists. A nonshellable common-good intersection is not itself a nonshellable full co-connected complex. Do not treat greedy shelling failure as nonshellability or re-count characteristic-dependent or vertex-decomposability counterexamples. The original remains open.
