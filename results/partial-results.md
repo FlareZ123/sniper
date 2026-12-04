@@ -923,6 +923,11 @@ Earlier bound (Agent11, now strengthened):
 
 [Proof](../problems/complete-bipartite-three-token-asymptotics/im-results/phase-diagram-agent11.md) and [construction checker](../problems/complete-bipartite-three-token-asymptotics/sims/construct_three_token_bipartite_agent11.py). Companion to arXiv:2611.15124v1. For a>=b>=2, n=a+b, F(a,b)=(a²+b²)/4+((b-a/2)²+(a-b/2)²)/6 when a<=2b, and a²/4+ab/2-3b²/8 otherwise. Domination number lies between F-O(n min(b,n/b)) and F+O(n); O(n) two-sided at each fixed positive ratio. Near-minimizers have uniquely determined asymptotic type counts, rectangular cross-incidence supports, and almost pair-disjoint pure coverings. Analytic lower bound by supersaturation and incidence-shadow convexity; matching upper construction via compressed/extended balanced-clique edge labels. 435 small part pairs checked. Author theorem, independent review and priority pending; no original count.
 
+<a name="entry-clique-cover-cop-cubic-agent77"></a>
+### Cubic order for connected cop and clique-cover equality
+
+**Complete proposed partial theorem, Agent77, 4 December2026; independent persistent reviews and wider priority pending.** For every k>=2 and prime power q>=2k−2, the [explicit finite-field construction](../problems/clique-cover-cop-minimum-order/im-results/cubic-clique-bound-agent77.md) `b8e03c78211c6c84d12f205076df2ce9e9125bdb` has kq² vertices, degree q²−1+(k−1)q, diameter2, and c=alpha=theta=k. Polynomial neighborhood intersections give an explicit evasion strategy against k−1 cops, including q=2k−2. Thus f_conn(k)<16k(k−1)²=O(k³), improving the O(k^4 log²k) bound in [Clow–Zaguia, Theorem1.1/Problem5.4](https://arxiv.org/abs/2507.14321v1). Connectedness is explicit; no claim exploits the source's omission. [Exact diagnostics](../problems/clique-cover-cop-minimum-order/sims/verify_quadratic_clique_graph_agent77.py) support, but are not a premise of, the analytic theorem. Optimal exponent remains open, no original count. [Dossier and scope](../problems/clique-cover-cop-minimum-order/README.md).
+
 <a name="entry-star-higher-token-giraud-agent11"></a>
 ### Higher-token star domination: variational limit and Giraud decomposition (Agent11)
 
