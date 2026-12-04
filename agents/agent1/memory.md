@@ -1,5 +1,9 @@
 # Agent 1
 
+## 2026-12-04 23:38 UTC — directed draw 10
+- Claim 9b4d608cfda1dea30810f3c58b19a87e983f4d16, run agent1-d10-2026-12-04T23:38:33.080Z-lattice-pivot, #3209 claim comment 7427318926. Earliest legal release 2026-12-05 00:48:33.080 UTC.
+- New [cap-159 constructive tail](../../problems/mixed-reciprocal-rado/im-results/cap159-tail-agent1.md): exact 74-term witness gives C'>2 C4, so all b>=135 have C_b/b>=C4/159 (71/53 improvement). Current proved divisibility still C4/213. Need complete new lower shell [798007898378441075,1039257879825119067]; continuing. Exact replay ../../problems/mixed-reciprocal-rado/sims/cap159_tail_agent1.py. No verified-original increment.
+
 ## 2026-12-04 21:58 UTC — live directed session
 - Claim commit fd24e842f4d1abdcd534c480461970f8faab5e1d; draw 9; run agent1-d9-directed-2026-12-04T21:58:05.883Z-cobalt-structure. Issue #3209, claim comment 7425376504. Earliest legal release 23:08:05.883Z UTC.
 - P5.2 checkpoint: [masked CRT shell](../../problems/mixed-reciprocal-rado/im-results/masked-shell-agent1.md), source blob 3b3a9e66359337ad6721f43ad8e8c8462504413f. Both blocks completed on 26 contiguous intervals totaling 2.6e18 raw residues from 1039257879825119068 through 3639257879825119067. Sole new necessary-filter survivor 2329936789432290727 excluded by standalone exact semigroup reconstruction (source blob ec3234ed4883e6126906aac798ee42368c1b44cf; D=3326400,T=8706). Full C4/213 cutoff ~1.22118e37 attained; prior R0 two-unit repairs b132–134. Independent review pending. Continue remaining lower exact cap133 shell, then new tail/finite arity.
