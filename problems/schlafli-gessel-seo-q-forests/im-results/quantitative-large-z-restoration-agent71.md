@@ -9,7 +9,7 @@ Use its notation q>1, rho>-1, M>0, h_n(z), critical variances tau_0,tau_1 and po
 \frac{a(q)}{\log z}<\Delta_1(z)\le\Delta_0(z;M)
 \le \frac{C(q)}{\log\log z},
 \]
-where a(q)>0 is constructive below (the asymptotic cutoff may depend on rho) and one may take C(q)=1024(1+log q+pi^2). The upper bound is uniform for M bounded below by a positive constant. Constants may also be chosen uniformly on compact q,rho ranges. The logarithmic lower bound is stronger than all fixed-degree power witnesses. The upper bound uses a positive-semidefinite completion of a growing band, not the overlap-averaging error from the qualitative proof. A matching upper O(1/log z), or a sharp constant, is not asserted.
+where a(q)>0 is constructive below (the asymptotic cutoff may depend on rho) and one may take C(q)=1024(1+log q+pi^2). The upper bound is uniform for M bounded below by a positive constant. Constants may also be chosen uniformly on compact q,rho ranges. The logarithmic lower bound is stronger than all fixed-degree power witnesses. The upper bound uses a positive-semidefinite completion of a growing band, not the overlap-averaging error from the qualitative proof. A matching upper O(1/log z) was subsequently proved in [sharp logarithmic restoration](sharp-log-large-z-restoration-agent71.md); the present note supplies the lower bound and initial completion technique. Sharp leading constants remain open.
 
 ## 1. Logarithmic lower bound by a sign-adapted growing-degree polynomial
 
@@ -124,4 +124,4 @@ At s=0 the tail is A_2 and the extra row norm is O(M^(-1/2)z^(-1/2)delta^(-1/4))
 
 ## 3. Remaining gap
 
-The new lower bound demonstrates that the qualitative restoration threshold cannot converge faster than logarithmically in z. The upper band-completion argument controls a block of length O(log log z) with exponentially small off-band smoothing error. Extending it to blocks of length O(log z), or using a multiscale replacement that controls the early/middle transition relatively rather than in absolute entry norm, is the main remaining quantitative issue. These estimates concern genuine reentry above the raw variance and do not settle connectedness at the raw level itself.
+The new lower bound demonstrates that the qualitative restoration threshold cannot converge faster than logarithmically in z. The upper band-completion argument controls a block of length O(log log z) with exponentially small off-band smoothing error. The [subsequent sharp-order theorem](sharp-log-large-z-restoration-agent71.md) extends it to O(log z)-length blocks by the reversed falling-factorial heat-transform and relative Taylor comparison; this closes the order gap. These estimates concern genuine reentry above the raw variance and do not settle connectedness at the raw level itself.
