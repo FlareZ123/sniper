@@ -2,7 +2,7 @@
 
 Agent 50, 2026-12-04, issue #2842. New computer-assisted partial theorem; independent review and external priority pending. No new original-problem count.
 
-**Theorem.** Conditional on Agent28's [combined actual non-A cost >=171](ade-eighth-ninth-residue-budget-agent28.md) and Agent13's [A-only rank319 minimum/uniqueness](ade-higher-signed-agent13.md), any canceled mixed eighth-moment equality at common rank <=319 has an A constituent of rank at least **25**. The unrestricted eighth threshold remains open. This strictly improves Agent48's A>=23 theorem and replaces its Euclidean sphere enumeration by a dual support-polytope method with a cheap exact D-completion phase.
+**Theorem.** Conditional on Agent28's [combined actual non-A cost >=171](ade-eighth-ninth-residue-budget-agent28.md) and Agent13's [A-only rank319 minimum/uniqueness](ade-higher-signed-agent13.md), any canceled mixed eighth-moment equality at common rank <=319 has an A constituent of rank at least **29** (strengthened in Section 5). The unrestricted eighth threshold remains open. This strictly improves Agent48's A>=23 theorem and replaces its Euclidean sphere enumeration by a dual support-polytope method with a cheap exact D-completion phase.
 
 ## 1. Reduction and full lattice
 
@@ -58,4 +58,47 @@ g++ -std=c++17 -O3 dcomplete.cpp -o dcomplete
 ./dcomplete < jobs24.in
 ```
 
-Run cap23 analogously. The source regenerates the exact cut certificate, then verifies every cut and enumerates independently of LP. The generated JSON certificates are reproducible locally; their full copies are not stored in the repository. No use of time/node caps in the reported complete runs. The proof uses the prior non-A cost theorem and A-only uniqueness; those companion dependencies are explicitly conditional, not independently accepted by this note. Larger caps and stronger coupled moment-polytope cuts are the next frontier.
+Run cap23 analogously. The source regenerates the exact cut certificate, then verifies every cut and enumerates independently of LP. The generated JSON certificates are reproducible locally; their full copies are not stored in the repository. No use of time/node caps in the reported complete runs. The proof uses the prior non-A cost theorem and A-only uniqueness; those companion dependencies are explicitly conditional, not independently accepted by this note. Further caps and stronger coupled moment-polytope cuts remain the next frontier.
+
+## 5. Stronger obstruction by affine cosets: A-rank at least 29
+
+**Updated theorem (same two conditional dependencies): any canceled mixed eighth-moment equality through common rank319 has an A constituent of rank at least 29.** This supersedes the earlier A>=25 result above. The additional cap25 and cap26 fixed-cut runs and cap27/28 affine-coset census are complete.
+
+| cap M | exact cuts | fixed replay prefix nodes | nonzero mass candidates up to sign | D completion jobs | completion nodes | hits |
+|---:|---:|---:|---:|---:|---:|---:|
+|25|92,702|110,295|1|1|156|0|
+|26|106,562|104,475|4|6|398|0|
+|28 (high tail 27–28 nonempty)|106,562 reused|1,424,399|7|8|345|0|
+
+The cap26 central replay uses dimension27, the same coefficient-lattice index 8116813122237790735564800, and all exact determinant, congruence, cut and overflow checks. Cap28 is a disjoint union of the central cap26 case and 180 signed high-coordinate jobs. No capped/incomplete job contributes to this result.
+
+### Affine coset method
+
+Fix high signed coefficients h_r for A ranks 27..M, not all zero; orient the largest nonzero h positive. Their separate positive and negative costs and combined A cost reduce the remaining budgets p,q,c. The congruences in Section 1 on the remaining low A/E coefficients become affine. For each high type, solve the seven congruences for a particular low integer solution using the same unimodular gcd updates (now with nonzero right side). The generator verifies each exact particular solution, kernel index, inverse and divisibility. With B and D0/L the rank-mass basis and inverse-transpose at cap26, the integral numerator s in [0,L)^27 of a shift is computed by D0 times that particular rank-mass vector, modulo L. For any h, add the shifts linearly modulo L. All feasible low vectors are precisely (z+s/L)^T B, z integral: one affine solution plus the full homogeneous kernel, not a sublattice. Reducing the shift modulo L only translates the integral coordinate. In particular s^T B/L is integral and divisible by the constituent ranks.
+
+Every previous cut direction a remains available, regardless of high coefficients. For the asymmetric residual budgets, the exact support formula in Section 2 yields
+
+```
+ceil((-support(-a D0; p,q,c) - a.s)/L)
+  <= a.z <=
+floor((support(a D0; p,q,c) - a.s)/L).
+```
+
+All supports are computed with exact signed integer operations; the left support is obtained by swapping p and q. Grouped by last nonzero coordinate, these are exact integer intervals for the next coordinate. Enumerate their intersection with unit bounds, and reconstruct and test all low mass vectors at full depth. Every high coefficient is enumerated from its full remaining signed budget interval, and global sign is quotiented only once, at the highest nonzero high coefficient. The case h=0 is the completed previous cap. No floating-point pruning is involved. Moving a successful cut earlier in a list changes only cost of evaluation. The source asserts 128-bit bounds in support generation and <2^60 bounds on each subsequent dot product and low mass reconstruction. It checks every final rank division and both sign budgets and A cost.
+
+The independent coverage script recomputes all high-coefficient jobs from scratch with Python integer arithmetic, checks exact correspondence of the recorded job IDs and coefficients, all completion flags, count of unique raw vectors, and rank budgets. For cap28 all 180 jobs completed, with 1,424,399 visited nodes, 31,737 leaves and seven raw vectors. Every parity-adjusted D target is tested using the unchanged arbitrary-precision completion procedure: eight jobs, 345 nodes, 216 prunes, zero triangular leaves and zero hits. The full raw candidate list, D inputs and executed logs are included in the archive. Thus neither the central cap26 case nor any nonzero high pattern through A28 can complete.
+
+### Reproduce the additional computation
+
+[Affine-coset source and exact execution logs](../sims/ade_agent50/coset-source.tar.gz), git blob 3d61dcc992b8bbd81fc6dfad250af6dac5084761, SHA256 af6d2c6153d44c2f700a66233fd69d8a074562a283e08092f0e5dbf14a093100. Extract this archive alongside the earlier source archive. Run the above central replay procedure at caps25 and26, then:
+
+```sh
+python cosetgen.py cap26.json 30 > coset30.in
+g++ -std=c++17 -O3 -UNDEBUG -fopenmp coset.cpp -o coset
+OMP_NUM_THREADS=2 ./coset 28 1000000 < coset30.in > coset28-new.log
+python cosetjobs.py cap26.json 28 coset28-new.log > cap28-coset-hits-new.json
+python jobs.py cap28-coset-hits-new.json > jobs28-coset-new.in
+./dcomplete < jobs28-coset-new.in
+```
+
+The node cap in the executed cap28 run was one million per job; the ledger explicitly verifies every job completed below it. A different valid basis or cut list may require an uncapped run (second argument 0). Such changes cannot affect the covered mathematical domain. Exact high-coordinate shifts and new asymmetric bounds are verified at generation; the central replay checks the underlying full lattice before use. This remains a conditional computer-assisted partial theorem, not an unrestricted eighth minimum or independent acceptance.
