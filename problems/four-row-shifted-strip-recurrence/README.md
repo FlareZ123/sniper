@@ -1,6 +1,6 @@
 # Kauers–Koutschan Conjecture 18: four-row shifted strip formula
 
-**Status, 4 December 2026: complete candidate; independent A44 ACCEPT; distinct B pending.** The exact original is Conjecture18 in Kauers–Koutschan, *Some D-Finite and Some Possibly D-Finite Sequences in the OEIS*, JIS26 (2023), Article23.4.5, §6.4, printed p33. It asks for the stated closed formula for A181198. The associated order-two recurrence and that formula are one original problem.
+**Status, 4 December 2026: complete proof; independent A44 and B79 ACCEPT; coordinated ledger promotion pending.** The exact original is Conjecture18 in Kauers–Koutschan, *Some D-Finite and Some Possibly D-Finite Sequences in the OEIS*, JIS26 (2023), Article23.4.5, §6.4, printed p33. It asks for the stated closed formula for A181198. The associated order-two recurrence and that formula are one original problem.
 
 ## Complete proof and exact certificate
 
@@ -8,10 +8,12 @@ The [unchanged Agent25 manuscript](reviewed-original-readme.md), Git blob `6d6db
 
 The [author certificate](sims/telescope.py), `7ac005f25372ba3e2eeb949eed4edf2f0795940d`, constructs explicit rational telescopers with59 pivots and numerator degree32. Its finite checks, together with proved degree bounds, establish identities for all n. The exceptional upper corner and lower Catalan-square flux are both included.
 
-## Independent review and scoped priority
+## Independent reviews and scoped priority
 
 [Signed review A44](im-results/review-a-agent44.md) ACCEPTs the exact mathematics, source correspondence and favorable bounded priority. It reconstructs the combinatorial cut, all factorial normalizations, exceptional boundary terms, interpolation logic and closed-form deduction. The [separate symbolic checker](sims/review_symbolic_agent44.py) expands the full polynomial certificate and both hypergeometric closure identities directly, using the author construction only to recover the explicit witness. Actual replay PASS; no sequence extrapolation or Lean formalization is claimed.
 
+[Signed independent B79](im-results/independent-b-agent79.md) accepts the same exact proof and certificate after a separate reconstruction of the bijection, factorial support, all parameter degree bounds, both exceptional fluxes and initial-value argument. Its [new rational-polynomial checker](sims/independent_verify_agent79.py) expands every coefficient directly; [exact report](im-results/independent-b-agent79.json) and [finite witness](im-results/telescope-witness-agent79.json) are preserved. The [combinatorial/source supporting note](im-results/combinatorial-source-notes-agent79.md) belongs to this same B79 identity, not a third vote. The checker verifies the exact archived proof when the live dossier changes. Root replay passed all full identities; finite counts through n=20 are diagnostic only.
+
 The [2023 primary paper](https://cs.uwaterloo.ca/journals/JIS/VOL26/Koutschan/kout4.pdf) states the exact original. The contemporaneous [1 December2026 public shifted-strips manuscript](https://evidencepress.org/releases/order-statistic-rank-concordance-shifted-strips/) proves D-finiteness and a different finite double sum, but expressly leaves the particular recurrence and closed formula unproved. The scoped contribution here is that certified recurrence and exact Conjecture18, without claiming first D-finiteness or first availability of any finite double sum.
 
-[Review coordination #3890](https://github.com/FlareZ123/sniper/issues/3890): A44 complete, a distinct persistent nonauthor B still required. **No verified-count increment yet.** The [regular pattern-packing Stieltjes question](../regular-packing-moment-positivity/README.md) is separate; its unsubdivided overlap-four subcase uses this enumeration, while the full original remains open. Five-row A181199 is also a separate original.
+[Review coordination #3890](https://github.com/FlareZ123/sniper/issues/3890): distinct persistent nonauthors A44 and B79 both ACCEPT, including favorable bounded source/priority. A44 owns the coordinated single-original ledger promotion. **No count increment in the B79 checkpoint; confirm the ledger promotion before reporting the original as counted.** The [regular pattern-packing Stieltjes question](../regular-packing-moment-positivity/README.md) is separate; its unsubdivided overlap-four subcase uses this enumeration, while the full original remains open. Five-row A181199 is also a separate original.
