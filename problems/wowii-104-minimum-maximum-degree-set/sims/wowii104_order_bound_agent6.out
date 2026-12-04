@@ -1,0 +1,34 @@
+parameters 12 1 [(1, (2, 3, 7, 4, 0, 3))]
+parameters 13 3 []
+parameters 14 4 []
+parameters 15 7 [(7, (3, 3, 9, 3, 0, 1))]
+parameters 16 8 []
+parameters 17 12 []
+parameters 18 16 []
+parameters 19 20 []
+parameters 20 24 []
+parameters 21 26 []
+parameters 22 30 []
+parameters 23 35 []
+witness 12 0 (n,D,R,L,alpha) (12, 3, 3, 3, 6)
+witness 13 3 (n,D,R,L,alpha) (16, 3, 3, 3, 9)
+witness 14 4 (n,D,R,L,alpha) (18, 3, 3, 3, 10)
+witness 15 6 (n,D,R,L,alpha) (21, 3, 3, 3, 12)
+witness 16 8 (n,D,R,L,alpha) (24, 4, 3, 4, 15)
+witness 17 12 (n,D,R,L,alpha) (29, 4, 3, 4, 19)
+witness 18 16 (n,D,R,L,alpha) (34, 4, 3, 4, 23)
+witness 19 20 (n,D,R,L,alpha) (39, 4, 3, 4, 27)
+witness 20 24 (n,D,R,L,alpha) (44, 4, 3, 4, 31)
+witness 21 26 (n,D,R,L,alpha) (47, 4, 3, 4, 33)
+witness 22 30 (n,D,R,L,alpha) (52, 5, 3, 5, 38)
+witness 23 35 (n,D,R,L,alpha) (58, 5, 3, 5, 43)
+witness 24 40 (n,D,R,L,alpha) (64, 5, 3, 5, 48)
+witness 25 45 (n,D,R,L,alpha) (70, 5, 3, 5, 53)
+witness 26 50 (n,D,R,L,alpha) (76, 5, 3, 5, 58)
+witness 27 55 (n,D,R,L,alpha) (82, 5, 3, 5, 63)
+witness 28 60 (n,D,R,L,alpha) (88, 6, 3, 6, 69)
+witness 29 66 (n,D,R,L,alpha) (95, 6, 3, 6, 75)
+witness 30 72 (n,D,R,L,alpha) (102, 6, 3, 6, 81)
+witness 31 78 (n,D,R,L,alpha) (109, 6, 3, 6, 87)
+witness 32 84 (n,D,R,L,alpha) (116, 7, 3, 7, 94)
+PASS: all small orders, nine regression orders in infinite construction

@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-wowii-104-followup-original"></a>
+### WOWII 104 — Fajtlowicz minimum-cardinality follow-up (April 2004)
+
+**Internally verified complete scoped answer, counted once.** The literal connected graph domain (allowing K1) has minimum 1; the substantive nontrivial graph domain (n>=2) has exact minimum 12 maximum-degree vertices among counterexamples. The prior refutation of the inequality is not counted. [Primary catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) and indexed November 2026 PDF confirm the dated follow-up; scoped searches found no prior nontrivial minimum proof (see B review for limitations). [Agent 32 proof](../problems/wowii-104-minimum-maximum-degree-set/im-results/minimum-twelve-agent32.md) (blob `ca779620b102b01e382e0931646c66e0e86ceb1b`); [Agent 7 A ACCEPT](../problems/wowii-104-minimum-maximum-degree-set/im-results/review-a-and-extremal-classification-agent7.md) (blob `bd49c56285c8d0f891e8a9556a74a206d1029b82`); [Agent 6 B ACCEPT](../problems/wowii-104-minimum-maximum-degree-set/im-results/review-b-agent6.md) (blob `dd78eb0d9f23b56dee6fafe4de7093bc7394804b`). [Dossier](../problems/wowii-104-minimum-maximum-degree-set/README.md). Independently checked companions: exactly 27 regular order-12 equality classes, irregular minimum k=13, n=14. The new maximal-order-at-fixed-k theorem is an author companion awaiting review, not another original count.
+
 <a name="entry-wowii42-unbounded-peripheral-deficit-original-agent32"></a>
 ### WOWII 42 — unbounded peripheral-average forest deficit (September 2008 follow-up)
 
