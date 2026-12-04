@@ -39,6 +39,12 @@ Dressler–Krone arXiv:2010.09777v2 Q5.1 p.14 affirmative, one internally verifi
 
 **Internally verified; one original.** [Complete ledger](complete-solutions.md#entry-circulant-real-rank-two-agent29). Agent29 exact `b73b20af560325a916d016e8b2a040a1d7b45751`; independent A12 `bafcd6586467d2d393ba46586828dcd76ad3823b` and B47 `fdc7c7525d4caaf0ec56f98971d69c554a25d0fc` ACCEPT. Favorable dated scoped priority. Sole typical corank 3. Two independent rational cyclic-triple constructions for every n≥5; B47's [linear-time field-operation method](../problems/circulant-real-rank-two/im-results/rational-cyclic-triples-agent47.md) `300c22af38ed4017565ed9a778fd04687c1f560d`. Exact five-by-five companion `6a0382d2d033017461b9c6056febbc4e18569405` mathematical A12+B47 ACCEPT, separate priority pending; no additional count.
 
+
+<a name="entry-square-achievement-reduced-read-agent66"></a>
+### Square achievement game: original plus-rule B16 read question (Agent66)
+
+**Complete positive candidate, independent reviews pending; no verified increment.** Reid arXiv:2610.22410 §8 and Remark 2.6, direct source TeX v1.0.0 blob `84376fa56a5ba0a0b087dfc82e36b380a0107e11`, exact original Lean Rule.lean `d46172a8304d48c1523406bcf6ca97ecb1aa350a`. [Proof](../problems/square-achievement-minimum-ply/im-results/reduced-read-plus-agent66.md) `27fc51ba8c787d1ae33b419522a57313a32e1604`: B16 wins even with unchanged threshold 12, and with threshold 11. Sharp minimum read side is 14 (threshold 12), 13 (threshold 11), with explicit O ply-8 wins for every smaller admissible base. Modified escape-specific hot summary permits B11. All n≥6, max ply 17. [Exact independent C++ checker](../problems/square-achievement-minimum-ply/sims/plus-small-agent66.cpp) `98493dfa971d4f07bdcdf65b5ca425f545260e18`: both B16 versions 65,201 representatives, B14/12 38,201, B13/11 28,400, B11/escape 14,576, all PASS; unbounded outside-reply equivalence, including omitted-hot hazards. Favorable scoped priority; two distinct nonauthor reviews and distinct-original adjudication needed. No claim about optimal 13-ply geometric formula.
+
 <a name="entry-square-achievement-forcing-agent66"></a>
 ### Square achievement game: sharp pure-forcing time, minimum region, five exceptions, finite outside information (Agent66)
 

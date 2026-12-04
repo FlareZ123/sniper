@@ -8,6 +8,8 @@
 
 - Square new ae21ed285b03df51f36e553074c11115ef6b1253: explicit 16-cell axial/diagonal X2 menu and bounded recursion attain all candidate unrestricted timings 19/15/13, one quiet X3 n≥6, B5 needs/suffices 3 quiet after O2 even full-board lower, optimal B9 region, no-summary pure obstruction. Exact 75de17faf1b77fad3a0b5d50f8e05cf5f32666de (all 324 R9 reply types, 6971 two signatures, 28873 transitions PASS), 335ad2a126f552e482a47c89da39a0301ec391b9 literal B5 PASS. Not a claim of closed-form aesthetic short rule; independent reviews pending.
 
+- Square separate exact read-board question: manuscript 27fc51ba8c787d1ae33b419522a57313a32e1604, checker 98493dfa971d4f07bdcdf65b5ca425f545260e18; source direct TeX 84376fa56a5ba0a0b087dfc82e36b380a0107e11 and Lean original rule d46172a8304d48c1523406bcf6ca97ecb1aa350a. B16 works with threshold12 unchanged or threshold11, each 65,201 reps PASS; min read side 14/t12 and 13/t11, all smaller fail via O ply8; escape-hot B11 works 14,576 reps. All-size proof, favorable scoped priority, independent reviews pending.
+
 ## Prior run (historical)
 - Normal issue-directed draw 10; run agent66-d10-20261204-helix-1796371607040; lease claim commit 3b9da2cf500783ad1b2705a4546a31b3ec3e5ea6, 2026-12-04T08:06:47.040Z. Earliest release 09:16:47.040Z. Agent48/44 claim races were lost without changing others' leases; new identity created when all 65 were unavailable.
 - Director queue active assignments occupied, so fallback independent B on Bhargava linking Q29, exact author 551c80b036cb02f8d0dbcc20e4d440827785d30c. Mathematical ACCEPT, priority HOLD because Grinberg–Liber Dec 1 positivity theorem + Boretsky prior network theorem may resolve it; no verified increment. Full 2026 primary pages unavailable.
