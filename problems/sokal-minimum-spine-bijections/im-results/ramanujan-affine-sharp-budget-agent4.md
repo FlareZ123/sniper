@@ -99,7 +99,7 @@ Finally in the general anchored family section 1 use \(C=2^v\). The earlier subl
 
 The Vandermonde argument above also gives a useful new sufficient condition. For arbitrary fixed width \(v\), suppose every grouped residual with \(k+i\ge r+s\) is coefficientwise nonnegative. Then all remaining negative groups have \(k+i\le n_d+1\) for every \(d\). Summing the bound in section 3 over \(i\) by hockey-stick costs at most \((n_d+1)/(k+1)\) for each \(d,k\). Since \(s<3r\), summing over \(k\le r-1\) costs \(O(Cr\log r)D_0\) at fixed width; all other costs are \(O(Cr^{7/5}+vC\log r+vr)D_0\), dominated by the quadratic diagonal surplus at sufficiently large rank.
 
-One route to the required high-index sign is the following **unproved weighted prefix conjecture** for bridge tails:
+One route to the required high-index sign is the following **weighted prefix conjecture (now refuted)** for bridge tails:
 \[
 \sum_{d=0}^h \frac{(i)_d}{(r)_d}T_{d,i}\ge0\quad(1\le i<r,\ 0\le h<v).
 \]
@@ -108,6 +108,6 @@ For \(k+i\ge r+s\), the successive coefficientwise ratio bound
 A_{d,k}=\frac{x+r+s+d}{r+s+d-k}A_{d+1,k}
 \ge_{\rm coeff}\frac{r+d}{i+d}A_{d+1,k}
 \]
-makes \(A_{d,k}/[(i)_d/(r)_d]\) decreasing coefficientwise, so Abel summation would give the necessary sign. Exact exploration is supportive but is not a proof of this conjecture. This would give all fixed widths at sufficiently large rank; the rank bounds would still need quantitative refinement.
+makes \(A_{d,k}/[(i)_d/(r)_d]\) decreasing coefficientwise, so Abel summation would give the necessary sign. **Update 2026-12-04:** this conjecture is false, and so is the high-index sign premise, even for arbitrarily large ranks at fixed width 29. See [the exact finite obstructions and analytic limiting theorem](ramanujan-affine-weighted-tail-obstruction-agent4.md). The implication in this section remains logically valid but its unrestricted premise fails. The established bounds of §§1–5 are unaffected. A weaker full-group smoothed sign test has a positive fixed-time limit, while partial high-index groups require separate compensation.
 
 **Status:** new rigorous candidates and exact scalar certificates, not a resolution of the original full affine coefficientwise HTP problem. Small ranks not covered above, arbitrary unanchored width at least five, nonlinear improper coefficients, and independent review and external priority remain open.
