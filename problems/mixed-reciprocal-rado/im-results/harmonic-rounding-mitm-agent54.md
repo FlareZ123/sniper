@@ -52,8 +52,39 @@ For example, the first witness has t-X_2 r/D=1/37962 (previous restricted multib
 
 Here "width" is the difference of the integer threshold endpoints, not the number of possible endpoints (which is one more). The widths shrink by factors approximately 1020, 65 and 684. For each strip the lower plateau is proved through K_2 and the upper plateau is proved above K_U. The exact values between remain unresolved: the computed X_2 is exact only for the two-distinct-denominator class. The cap applies to all representations and is not claimed attainable.
 
-## 4. Replay and next proof obligation
+## 4. General composite-modulus optimizer and a strict three-denominator improvement
+
+The unit-residue restriction in §1 is unnecessary. Factor M=A B with gcd(A,B)=1 and let d=u v, u|A, v|B, w=A/u. The two congruences are u v=-mD mod r and w (B/v)=-nD mod r. Put g1=gcd(u,r), g2=gcd(w,r). If either g1 does not divide mD or g2 does not divide nD, this u is impossible. Otherwise both conditions are equivalent to
+
+    v = (-mD/g1)(u/g1)^(-1) mod r/g1,
+    B/v = (-nD/g2)(w/g2)^(-1) mod r/g2.
+
+Modulus 1 imposes no restriction. Precompute B-divisor buckets by the ordered pair of residues, separately for each pair of moduli. For each u, use binary search in the appropriate sorted bucket as in §1. This is exhaustive for every positive r,D,m,n, without coprimality hypotheses; any one-denominator representation has integer H and is automatically optimal. [General replay](../sims/general_rounding_agent54.py): all 19,836 small exhaustive comparisons, including composite and nonunit residues, PASS.
+
+The 15-term case is **strictly improved by allowing three distinct denominators**. An exact identity is
+
+    8/6649809234300 + 3/6649865803152 + 4/6649913350080
+        = 131/58075341924600.
+
+The minimum is 6649809234300 and the deficit is 3/34034; it is strictly above the exhaustive two-denominator optimum 6649652324700. This witness was discovered by fixing one rational-grid anchor x=(D/b)a with b|D, gcd(a,b)=1, a<=10000, then optimizing the exact residual after allocating j copies of x. The restricted discovery search is not an exhaustive three-denominator proof; only the displayed exact identity is needed. The new lower K for (ell,b)=(40,39) is 170507929084, so the remaining width is 998729, rather than the two-denominator width 5022052 or the original 324778916 (factor about 325). The other two rows remain at the bounds in §3.
+
+## 5. Unrestricted shared-prime cut condition
+
+Let z_1,...,z_t be any integer representation of r/D with all z_i>=X, harmonic mean H=tD/r. For any nonempty proper subset I of the term positions, m=|I|, put J=complement, L_I=lcm(z_i:i in I), L_J similarly, and R=lcm(D,gcd(L_I,L_J))/D. The partial sum S_I has reduced denominator dividing L_I and also dividing lcm(D,L_J), since S_I=r/D-S_J. Primewise min(a,max(d,b))<=max(d,min(a,b)); hence D R S_I is an integer. Also
+
+    m r/t - (t-m)(r/t)(H-X)/X <= D S_I
+      <= m r/t + m(r/t)(H-X)/X.
+
+This follows from each 1/z_i<=1/X and the fixed total r/D. If gcd(t,r)=1 and t does not divide m R, the distance from m r R/t to an integer is at least 1/t. Consequently
+
+    R max(m,t-m) r (H-X)/X >= 1.                   (2)
+
+If instead t divides mR and R max(m,t-m)r(H-X)/(tX)<1, the same interval forces the exact proportionality S_I=m/H. In particular if I consists entirely of copies of a single denominator and H is nonintegral, the latter possibility is impossible.
+
+As a corollary, when gcd(t,r)=1, H is nonintegral, and (t-1)r(H-X)<X, the graph on the t term positions joining i,j when gcd(z_i,z_j) does not divide D must be connected: a disconnected cut has R=1 and 0<m<t, contradicting (2). For any cut consisting of all copies of one distinct denominator, either (2) holds or the integer-center condition forces a contradiction as above; thus (2) is necessary even when t divides mR (if the left side were <1, the stronger <t condition holds). This gives a rigorous nonlocal shared-prime modulus filter for unrestricted near-optimal Egyptian-fraction search. It is not a proof that all denominators share one common factor, or that three distinct denominators suffice.
+
+## 6. Replay and next proof obligation
 
 Run the standard-library-only [exact replay](../sims/rounding_mitm_agent54.py). It performs 1761 small exhaustive divisor-enumeration comparisons against the meet-in-the-middle optimizer, then asserts all three witness optima and unrestricted caps above. All PASS locally. The proofs use only positive integer factorization, exact rational arithmetic, the Chinese-remainder cancellation implicit in the divisor congruence, and convexity. External novelty of the generic two-variable identity is not claimed; the substantive new result is its exact exhaustive optimizer and application together with the unrestricted integrality obstruction to the outstanding P5.2 thresholds.
 
-Next: improve the unrestricted upper bound using further integral symmetric sums, or obtain a multi-distinct-denominator witness strictly above X_2. An exact threshold would complete the corresponding arity-39 transition, but the general P5.2 divisibility conjecture still has infinitely many unresolved arities. Do not equate exactness in the two-denominator class with general optimality.
+Next: exploit the shared-prime cut condition and further integral symmetric sums to improve unrestricted upper bounds, and seek multi-distinct witnesses for the first and third rows. An exact threshold would complete the corresponding arity-39 transition, but the general P5.2 divisibility conjecture still has infinitely many unresolved arities. Do not equate exactness in the two-denominator class with general optimality.

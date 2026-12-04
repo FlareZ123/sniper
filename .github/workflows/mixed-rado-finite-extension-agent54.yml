@@ -1,0 +1,29 @@
+name: Mixed Rado finite extension exact replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  row:
+    strategy:
+      fail-fast: false
+      matrix:
+        ell: [43, 44, 45, 46]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact fixed arity certificate
+        shell: bash
+        env:
+          ELL: ${{ matrix.ell }}
+        run: |
+          set -o pipefail
+          python3 -u problems/mixed-reciprocal-rado/sims/finite_extension_mitm_agent54.py "$ELL" | tee row-"$ELL".txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mixed-rado-row-${{ matrix.ell }}
+          path: row-${{ matrix.ell }}.txt
