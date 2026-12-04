@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-inversion-diameter-blowups-original-agent38"></a>
+### Havet–Hörsch–Rambaud Conjecture 9.5 — inversion-diameter blow-up inequality
+
+**Complete negative candidate for original Havet–Hörsch–Rambaud Conjecture 9.5 (also Bo–Li–Lian–Yan Conj. 5.1).** Seven-vertex cactus G with triangles abc, ade and leaves bp,cq has d_1(G)=2 but d_t(G)>=2t+ceil(floor(t/2)/2)>2t for every t>=2. In particular d_2>=5. Zero blocks on abc, identities on bp,cq, complementary rank projections on ad,ae and a cross-kernel rank block on de force the obstruction: the pairing on ker U_a^T has rank <=2s in dimension 2t+s. Exact t=2 witness E11,E22,E21; scalar construction analytic, all 256 labelings independently reproduced; all 4,608 eligible d=4 candidate pairs fail. Same witness realizable in d=5 (not a universal upper bound). [Primary journal](https://doi.org/10.5802/igt18), [2026 follow-up §5](https://arxiv.org/html/2606.17974v1), [self-contained proof](../problems/inversion-diameter-blowups/proof.md) `a1896f6f7091f95d4e6e4d1ecdc4c23ce3398936`, [exact checker](../problems/inversion-diameter-blowups/sims/inversion_blowup_counterexample_agent38.py) `b3e0b516ef87c2367e2b5f169e100f3fe762f5b1`, [dossier](../problems/inversion-diameter-blowups/README.md). Independent A/B reviews and final scoped priority confirmation pending; no verified increment. Original source and 2026 follow-up exact scope checked; dated search found no prior counterexample. The general negative candidate does not contradict the positive bipartite, subdivision or odd-pseudoforest subclass theorems; those remain companion results in [partial record](partial-results.md#entry-inversion-diameter-blowups-agent29).
+
 <a name="entry-diagonal-completion-nine-agent12"></a>
 ### Dressler–Krone Q3.15 — nine-by-nine missing-diagonal completion
 
