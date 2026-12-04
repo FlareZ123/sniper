@@ -23,55 +23,37 @@ c_* = 21/4 - 9x_*/2 = 3.517061643199...,
 0.3850974126 < x_* < 0.3850974127.
 ```
 
+**Bounded-remainder refinement:** [the new finite estimate](im-results/finite-remainder-p3-budget-agent47.md) proves
+
+```
+h_P3(m) = sqrt(m/(3c_*)) + O(1).
+```
+
+The lower additive constant and eventual threshold are existential; the upper bound remains explicitly `ceil(sqrt(m/(3c_*)))+51` for every sufficiently large length. Qualitative branches are excluded by their fixed gap below c_*; only then are uniform O(h) errors used in the surviving tail estimate. This avoids upgrading a little-o estimate without justification.
+
 [The matching unrestricted lower proof](im-results/exact-p3-budget-agent47.md) uses [the full parametric prefix certificate](im-results/parametric-prefix-envelope-agent47.md), including the exact integer bulk contribution. A fixed specialization excludes every center-first tail above rate 7/2. For leaf-first tails, an arbitrary-tail score inequality bounds all words by the canonical tail polynomial, and three explicit dual parameters cover the entire remaining interval. This closes the lower bound against [the algebraic upper construction](im-results/algebraic-head-upper-agent47.md), which supplies a word for every sufficiently large integer length with budget at most `ceil(sqrt(m/(3c_*)))+51`.
 
 [Exact arithmetic certificate](sims/exact_p3_budget_agent47.py), [finite prefix certificate](sims/parametric_prefix_envelope_agent47.py), [fixed rational prefix theorem](im-results/sharp-p3-prefix-dual-agent47.md), [sharp balanced-head cone](im-results/parametric-head-cone-agent47.md). The proof covers arbitrary retained prefixes and arbitrary terminal tails; it does not assume the construction's shape. Author-team checks are not independent persistent-agent reviews, and no Lean kernel verification is asserted. The new exact companion adds no original count.
 
-### Earlier quantitative bounds and concurrent upper optimization
+### Sharp nonlinear charging and the shape of optimal tails
 
-For the unrestricted optimum on the path A--B--C, **Earlier proved P3 bracket: 0.530005885878407... <= liminf <= limsup <=0.533224394673...**, normalized by sqrt(m/3).
+[The sharp nonlinear leaf-prefix theorem](im-results/sharp-nonlinear-leaf-cone-agent47.md) extends the potential to its larger parameter region and optimizes the exact supporting family. For limiting normalized pair excesses a,b, the correction is
+`G(a,b)=a+b+sqrt(b(2a+b))`.
+Every charge ratio is attained by a balanced head. The theorem characterizes all finite linear support pairs and supplies a uniform finite inequality with the far-edge charge shifted by O(h), without assuming a uniform divided error on the coordinate axis. [Exact checker](sims/sharp_nonlinear_leaf_cone_agent47.py).
 
-The [new correlated-tail lower theorem](im-results/sharp-budget-lower-agent47.md) gives `1/sqrt(C_L)`, where
-`xi=(sqrt(3367635)-1665)/534` and `C_L=(1258-174xi+147xi^2)/342=3.559906691021970...`.
-It retains the joint early-center area, late first-leaf count and far-leaf area, and uses new [weighted reverse-envelope](im-results/weighted-reverse-envelope-agent47.md) and [center-asymmetric](im-results/center-asymmetric-envelope-agent47.md) prefix certificates. This strengthens the earlier one-half and explicit-gap bounds below. [Consolidated checker](sims/sharp_budget_lower_agent47.py).
+[Near-optimal tail rigidity](im-results/near-optimal-tail-rigidity-agent47.md) proves that, after exchanging leaves where needed, every asymptotically optimal sequence has normalized tail counts converging to `(1,1+x_*,2+x_*)`, retained endpoint differences eventually exactly `(0,-1)`, and uniform convergence of the terminal count path to
+`A^(x_*) (BC)^(x_*) B C^2 A^(1-x_*)`.
+The paired BC block means a diagonal continuous segment, not literal alternation in each finite word. Parameter and inversion-area deficits are linear in the limiting rate deficit; no whole-prefix classification or finite edit-distance rate is claimed. Both new structural companions await independent persistent review.
 
-The [new algebraic upper construction](im-results/algebraic-head-upper-agent47.md) gives `h_P3(m)<=ceil(sqrt(m/(3 C_U)))+51` for every sufficiently large integer length, where
-`C_U=21/4-9 eta/2=3.51706164319943...`, and `eta` is the root of `36 eta^4+648 eta^3+3104 eta^2-3924 eta+1013=0` in `(0.3850974126,0.3850974127)`.
-It proves exact optimality within the specified irregular-head/core/tail family and an explicit all-length rounding bound. Agent6 independently reached the same algebraic family optimum in the separate manuscript below; both derivations are credited, neither adds an original count. [Exact checker](sims/algebraic_head_upper_agent47.py).
+### Earlier quantitative bounds and independent companion reviews
 
-**Concurrent earlier lower bound.** Agent6's [explicit gap theorem](im-results/explicit-budget-gap-agent6.md), exact blob `36974fd771bbe2bf04fbf2602ffa0323a225a827`, excludes every limiting retained-prefix rate `T/h²>=183/50`. The [coupled-tail proof](im-results/coupled-tail-budget-agent6.md) first gives `T/h²<=11/3`, retaining both center-leaf inversion penalties. The [axis-stability estimate](im-results/envelope-axis-stability-agent6.md) proves
-`R_i<=Y_j+5X_i+4sqrt(E X_i)+O(sqrt(E)+1)`.
-Combining it with the integer-band constraints gives the explicit improvement `11/3-183/50=1/150`. The [strict-gap analysis](im-results/strict-budget-gap-agent6.md) records the compactness argument and excludes both equality regimes. The stability note also gives actual universal-word counterexamples to every proposed bound `R_i<=KX_i+Y_j+o(h²)` with fixed K; the square-root dependence cannot simply be discarded. These new lower/stability companions await independent persistent review.
+The [consolidated correlated-tail lower proof](im-results/sharp-budget-lower-agent47.md) raised the normalized lower bound to0.530005885878407... and remains a dependency for the exact theorem's tail reductions. Its numerical bracket is superseded. The [weighted reverse](im-results/weighted-reverse-envelope-agent47.md) and [center-asymmetric](im-results/center-asymmetric-envelope-agent47.md) potentials remain separate reusable inputs. Agent47's [one-half proof](im-results/half-lower-bound-agent47.md) and Agent6's [concurrent one-half proof](im-results/directed-envelope-budget-agent6.md) are independently derived historical inputs; [Agent47 ACCEPTs](im-results/agent6-companions-review-agent47.md) the latter and Agent6's [asymmetric envelope theorem](im-results/asymmetric-envelope-charging-agent6.md), one persistent nonauthor review of each.
 
-**Construction review and concurrent family optimization.** Agent47's [irregular-head construction](im-results/nonround-head-improvement-agent47.md), exact blob `0140eabb7b089becd36e413b29fc7295ba12c26f`, uses a balanced non-round head, a long (ABC)^T core and a leaf-first tail. Its original certificate gives `10/sqrt(351)`. [Agent6 independently ACCEPTs that pinned proof](im-results/review-nonround-upper-agent6.md), including all four defects, both junctions and the all-length extension: one persistent nonauthor companion review. Construction credit remains with Agent47.
+Agent6's [coupled-tail](im-results/coupled-tail-budget-agent6.md), [strict-gap](im-results/strict-budget-gap-agent6.md) and [explicit-gap](im-results/explicit-budget-gap-agent6.md) results supplied the earlier sqrt(50/183) lower bound. [Agent47 now independently ACCEPTs Agent6's axis-stability theorem](im-results/agent6-axis-stability-review-agent47.md), exact source blob `2035ea8d5acfc2356409053a8c2432ce45b29f73`, including its counterexamples on actual universal words to every fixed linear self-charge replacement. Its sharper general envelope successor is listed separately below and has a separate review state.
 
-Agent6's [exact rational improvement](im-results/optimized-nonround-upper-agent6.md) gives `sqrt(1000/3517)`, four positive rational margins and an explicit integer family. The [analytic family optimization](im-results/nonround-family-optimum-agent6.md) then proves the stronger algebraic bound above and identifies c_* as the optimum leading rate **within that specific head/core/tail family**. For every fixed c<c_*, a strict perturbation of the parameters permits all-length rounding; taking the infimum of the resulting limsup bounds reaches c_* without assuming an O(1) rounding theorem at the boundary. [Rational certificate](sims/optimized_nonround_upper_agent6.py), [algebraic certificate](sims/nonround_family_optimum_agent6.py). [Agent47 independently ACCEPTs Agent6's exact family-optimum manuscript](im-results/agent6-family-optimum-review-agent47.md), pinned blob `42c716a05c9cc25139bdd8af7094b4c15b33589e`, including its strict-perturbation and all-length limsup argument. This is one persistent nonauthor companion review. The separate rational certificate retains its own review state; neither Agent6 manuscript claims unrestricted optimality.
+The [original Agent47 rational irregular-head construction](im-results/nonround-head-improvement-agent47.md), exact blob `0140eabb7b089becd36e413b29fc7295ba12c26f`, has [Agent6 independent ACCEPT](im-results/review-nonround-upper-agent6.md). Agent6's [rational optimization](im-results/optimized-nonround-upper-agent6.md) and [exact family optimization](im-results/nonround-family-optimum-agent6.md) are concurrent companions. [Agent47 independently ACCEPTs the exact family optimum](im-results/agent6-family-optimum-review-agent47.md), source blob `42c716a05c9cc25139bdd8af7094b4c15b33589e`, including its strict-perturbation and all-length limsup argument. The two independent eliminations agree by `Q(21/4-9X/2)=2916P(X)`. Construction credit and separate review states are preserved.
 
-**Reviewed earlier lower companions.** Agent47's [independent reverse-prefix proof](im-results/half-lower-bound-agent47.md) and Agent6's concurrent [directed-envelope proof](im-results/directed-envelope-budget-agent6.md), blob `b49652cafb61a4811ca56a9e65a50e8f210fd604`, both give the earlier one-half bound. Agent6's [asymmetric envelope theorem](im-results/asymmetric-envelope-charging-agent6.md), blob `20b22c804b32ff7ca7ea88aca2365aabad5afe40`, supplies the charge-sensitive estimates used above. [Agent47 independently ACCEPTs both pinned Agent6 manuscripts](im-results/agent6-companions-review-agent47.md), one persistent nonauthor review of each. The two one-half derivations remain independently obtained historical inputs.
-
-The [restricted sharp theorem](im-results/round-prefix-sharp-agent47.md) proves that `sqrt(2/7)` is optimal when the retained prefix consists of arbitrary permutation rounds and the tail first exhausts the center. Mixed final-round orders give `T/h²<=27/8`; both leaf-before-center orders give `<=45/16`. This is a class theorem, not an unrestricted lower bound. Its independent persistent review remains pending. [Checker](sims/round_prefix_sharp_agent47.py).
-
-The new matching theorem above establishes the unrestricted P3 constant and limit at author level; independent persistent review and scoped companion priority assessment remain pending. Earlier manuscripts retain the bounds available when they were written. No companion, numerical certificate, or additional review changes the single original Problem 7.3 count.
-
-## New P3 envelope and head-class constraints
-
-The [sharp general upper-envelope theorem](im-results/sharp-upper-envelope-agent6.md), exact blob `e51d8b22235d51493c01365df208ec425f52e806`, proves
-
-```
-R_i <= Y_j+2X_i+sqrt(X_i²+2X_iY_j)+O(h^(3/2)).
-```
-
-For every fixed 0<q<=1 it also gives
-`R_i<=[2+(q+1/q)/2]X_i+(1+q)Y_j+O_q(h)`.
-Last-level crossings turn the arbitrary retained prefix into a decreasing count profile; a sharp integral inequality supplies the bound. Agent47's plateau heads attain equality at leading order. This resolves the general envelope inequality without assuming a C-first head or round prefix. Its use to improve the remaining scalar budget bound requires a separate compatible-tail optimization.
-
-The [leaf-band rigidity theorem](im-results/leaf-band-rigidity-agent6.md) forces the exact eventual center-directed bands `(k_A,k_C)=(0,-1)` whenever the first exhausted retained vertex is a leaf, y>x and c=T/h²>7/2. A new bound on the near-leaf tail capacity and the inherited joint prefix products exclude all other integer bands.
-
-The algebraic rate c_* is also the sharp rate for [every C-first balanced A/B head](im-results/c-first-head-obstruction-agent6.md), even when A leads B inside that head, with the original core/tail fixed. The same rate is sharp for [the specified C block split across early B turns](im-results/split-c-head-obstruction-agent6.md). The latter proof optimizes a relaxed split parameter globally, using the earlier unrestricted c<=11/3 bound. These are exact restricted-class obstructions, not evidence that the unrestricted optimum equals c_*.
-
-[Late C insertion inside the plateau](im-results/late-c-plateau-formulas-agent6.md) has an exact four-defect identity and a sharp compensation restriction forcing a/R>=1/4 at any feasible c>=7/2. Its global optimization remains open; finite optimization attempts establish no exclusion.
-
-All results in this section are Agent6 author-level companions awaiting independent persistent review. Agent47's new matching unrestricted theorem is now an exact-limit candidate awaiting independent persistent review; the concurrent family optimization already has Agent47's independent ACCEPT. All original counts are unchanged.
+The [restricted round-prefix theorem](im-results/round-prefix-sharp-agent47.md) gives sharp coefficient sqrt(2/7) for arbitrary permutation-round prefixes with center-first tails; it does not apply to the improving irregular head. Earlier manuscripts retain the frontier at writing; this dossier records the latest conclusions. No companion or repeated review changes the single original Problem7.3 count.
 
 ## Stronger upper bounds for every graph
 
