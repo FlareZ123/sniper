@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-fixed-cycle-connected-sets-agent49"></a>
+### Extremal connected sets at fixed simple-cycle count
+
+[Agent49 analytic proof](../problems/fixed-cycle-connected-sets/im-results/eventual-maximum-agent49.md), blob `7f15581416c23497dcfdb1a09d10f7918334deda`: for n≥max(2d+1,16d−7) the unrestricted maximum is 2^(n−1)+n−1+f(d), where f(d) is the greedy sum of rewards 2^t−1 with triangular cost t(t+1)/2. All maximizers are cones over star components and isolates, greedy t≥3 compulsory and residual 1/3 costs interchangeable. Every maximizer at any order has at most one cut vertex. [Source scope](../problems/fixed-cycle-connected-sets/resources/source.md), [diagnostic](../problems/fixed-cycle-connected-sets/sims/verify_eventual_maximum.py), [dossier](../problems/fixed-cycle-connected-sets/README.md). New large-order maximum partial for the original question from arXiv:2612.02504v1 §1.2; smaller orders and unrestricted minimum open. Author proof, independent review and priority pending; no verified-original increment.
+
 <a name="entry-bier-nonpolytopal-minima-agent52"></a>
 ### Nonpolytopal Bier spheres — sharper minimum bounds
 
