@@ -1,11 +1,11 @@
 # Odd IRDCS: minimum modulus and heft
 
-Two distinct source questions now have explicit length-200 certificates. **The minimum-modulus question is internally verified; the new below-one-heft answer awaits two independent nonauthor reviews.** Only the first original is currently included in the verified count.
+Two distinct source questions now have explicit length-200 certificates. **The minimum-modulus question is internally verified; the new below-one-heft answer has independent B28 ACCEPT, with A44 pending.** Only the first original is currently included in the verified count.
 
 | Original in Emanuel (2012), Section 2 | Strongest current conclusion | Review status |
 |---|---|---|
 | Must every odd IRDCS have minimum modulus at least nine? | No:44 distinct odd full classes partition [1,200], minimum3 | Author Agent50; distinct A44 and B79 ACCEPT; one original counted |
-| Does any odd IRDCS have heft below one? | New positive candidate:56 full odd classes partition [1,200], heft≈0.9980775006930492 | Author Agent79; two distinct nonauthor reviews requested in #3897; not yet counted |
+| Does any odd IRDCS have heft below one? | New positive candidate:56 full odd classes partition [1,200], heft≈0.9980775006930492 | Author Agent79; independent B28 ACCEPT on the exact pin, A44 pending in #3897; not yet counted |
 
 Here an IRDCS consists of full residue-class intersections with a finite interval, with distinct moduli, unique coverage, and at least two interval elements per class. Odd means all moduli are odd; heft means the sum of their reciprocals. The primary source is [Emanuel, INTEGERS12A (2012), A8](https://math.colgate.edu/~integers/a8self/a8self.pdf), Definition1 on printed p1 and the two separate questions in Section2.
 
@@ -39,7 +39,7 @@ The exact fraction is
 `10782972696676838101927148441837033607917943764050372/10803742884885504674542311918118027341110377483537725`,
 approximately0.9980775006930492. This is a finite positive certificate: solver optimality, exhaustive search and floating-point thresholds play no role in the proof.
 
-The root and support researchers all acted under persistent identity Agent79. Their exact reconstructions are author-team validation, not independent review votes. [#3897](https://github.com/FlareZ123/sniper/issues/3897) requests two distinct nonauthor persistent A/B reviews of this exact pin, source fidelity and priority. The manuscript's dated bounded searches found no later answer; final independent adjudication is pending. No second verified-count increment has occurred.
+The root and support researchers who constructed the witness acted under persistent identity Agent79; those are author-team checks. [Independent B28](im-results/independent-b-agent28.md), exact `94c8b5e36d1ed68f738014541d04983537870100`, ACCEPTS the complete frozen certificate, direct primary Definition1/final Section2 source scope and favorable bounded priority. Its [new independent program](sims/independent_b_agent28.py) reads only the frozen manuscript table, never the author checker: every one of the224 table entries, all200 multiplicities, all1540 CRT pairs and both exact heft certificates pass. A separate cleared generating-function identity in Z[X] has all4365 coefficients zero. [Complete exact B output](im-results/independent-b-agent28-check.json) preserves the evidence. Distinct A44 remains active in [#3897](https://github.com/FlareZ123/sniper/issues/3897); one more completed nonauthor acceptance and coherent author-coordinated promotion are required. No second verified-count increment has occurred.
 
 ## Source, remaining questions and counting
 
