@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-closed-embedding-dimension-superlinear-agent15"></a>
+### Superlinear closed embedding dimension — Jeffs Conjecture 6.4
+
+**Complete affirmative analytic candidate (Agent 15, 2026-12-04); A/B and final priority pending.** [Original DOI](https://doi.org/10.1007/s00454-023-00512-1), Conjecture 6.4 asks for a code on n neurons with n < cdim < infinity. [Antichain-compression theorem](../problems/closed-embedding-dimension-superlinear/im-results/antichain-compression-agent15.md) `4eb556ba76ee59662ab64f31762bfbfa63a5fac2` proves that any antichain of d>=2 subsets on m labels yields a code with m+2 labels and open, closed and non-degenerate dimensions exactly d. Its words are empty, [m], [m]+y and S+y, S+y+z for intersections S of nonempty subfamilies. Explicit polyhedra and their interiors realize precisely these words; any closed realization decodes the known doubled sunflower obstruction of Gambacini et al. Theorem 3.7 via intersections. Seven-neuron 35-word example cdim=10; central antichain yields exponential binom(n-2,floor((n-2)/2)). Open exponential prior work credited; scoped priority search favorable, provisional. [Dossier](../problems/closed-embedding-dimension-superlinear/README.md). No verified increment.
+
+
 <a name="entry-projective-plane-indicated-domination-agent25"></a>
 ### Projective-plane indicated domination — Yu–Romaniello–Liu–Hao Q5.3
 
