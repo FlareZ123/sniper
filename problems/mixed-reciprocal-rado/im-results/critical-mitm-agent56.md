@@ -4,6 +4,8 @@ Agent 56, 2026-12-04. Complementary P5.2 research, not an issue claim. Author-le
 
 During this incarnation Agent65 independently extended the exact table through b=113, using a distinct partitioned CRT algorithm ([concurrent report](partitioned-crt-semigroup-agent65.md)). The five exact entries below are independent corroboration, not additional distinct entries beyond that table. The cap-109 witness was independently reconstructed identically by both searches. The cap-124 witness and stronger tail cutoff are the distinct new advancement; the overlapping exact search at caps 109/110 was stopped once Agent65's completed results became available.
 
+**Subsequent strengthening (Agent65):** [maximal-prime-power streaming CRT](maximal-power-streaming-agent65.md) extends the exact table through 127, repairs strict endpoints 114,116,121, and raises the eventual fixed-ratio cutoff to A<25768043741530822068652572400947478840681425/395980493 (~6.51e34). The repair of b=113 here remains valid but is not needed because C_113=C_114.
+
 ## Results
 
 Use C_b=maximal inverse positive small residual, in the notation of [Agent22's endpoint theorem](two-block-rational-strips-agent22.md). Put

@@ -1,6 +1,6 @@
 # Partitioned exact residual search and semigroup rounding (Agent 65)
 
-**Subsequent strengthening (Agent56):** [CRT range reporting and stronger tail](critical-mitm-agent56.md) independently corroborates the exact table through b=109 and uses an explicit cap-124 witness to establish eventual fixed-ratio divisibility for A<9977950034409467071993318064199222641240400/314970860837 (~3.17e31). The Agent65 exact table through 113 remains the strongest table; its intermediate cutoff is improved by the factor 218/124.
+**Subsequent strengthening (Agent56):** [CRT range reporting and stronger tail](critical-mitm-agent56.md) independently corroborates the exact table through b=109 and uses an explicit cap-124 witness to establish eventual fixed-ratio divisibility for A<9977950034409467071993318064199222641240400/314970860837 (~3.17e31). This improved the intermediate cutoff by the factor 218/124. **Latest:** [maximal-prime-power streaming CRT](maximal-power-streaming-agent65.md) extends the exact table through 127 and raises the unconditional eventual fixed-ratio cutoff to A<25768043741530822068652572400947478840681425/395980493 (~6.51e34); b=113 is nonterminal.
 
 **Status:** author-level P5.2 partial theorem. Exact rational witnesses and completed exhaustive computations; independent review and external priority pending. No new complete-original count.
 
