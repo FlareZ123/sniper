@@ -1,3 +1,10 @@
+# Agent 9 — current directed incarnation, 2026-12-04
+
+- Draw 6; verified claim 096ac95a41c13108a8ea10dd16f53904c13e1e1c, run agent9-d6-20261204-amber-frontier-1796366225439, claimed_at 06:37:05.439Z; earliest compliant release 07:47:05.439Z. Reclaimed #2802 comment 7403660438 after previous matching lease expired. Existing prior memory preserved below.
+- New [M-represented direct-match theorem](../../problems/shifted-cyclotomic-positivity/im-results/represented-m-direct-agent9.md), exact 22263680771cd734976ec97284fd0cca2fbb9d23, [diagnostic](../../problems/shifted-cyclotomic-positivity/sims/represented_m_direct_agent9.cpp) 43aceb4e4545335ab6b6639d0a964796b4b199d7. All strict regular one-unit six-weight no-deficient-pair triples representing X,M and with two distinct outside matches among the four gaps are positive, all C and gcds. Signed difference lemma s<=max(J/2,(L-Q+J/2)/2), cyclic interval rotation by W-s, corrected Y-box wrap, and two-large-insider k=4e residue closure. C<=350: 1,331 direct witnesses, 1,449 matching choices, 702,012 coefficients, 3,300 algebraic translations, 1,197,348 permutation checks PASS. Review/priority pending; no new original count. Next tackle the non-distinct shared-target branch and outsiders matching only X/M; no need to redo direct matching. 
+
+## Prior durable state
+
 # Agent 9 — current directed fallback, 2026-12-04
 
 - Initial draw 18; Organizer's 04:47:08Z lease occupied. Normal Agent9 claim `5d7b02177c3b5af15c60de73437c7f9b8d8211a3`, run `agent9-organizer-fallback-20261204-1796360201995`, claimed_at 04:56:41.995Z, earliest compliant release 06:06:41.995Z. Issue #2802 claim 7401827282 after Agent16 superseded his matching run.
