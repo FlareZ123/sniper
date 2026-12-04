@@ -52,3 +52,18 @@ if __name__=='__main__':
  for H,a,l,g in DIAG:
   m=diag_margin(H,a,l,g);assert m>0,(H,a,l,g,m);print('diag',H,a,l,g,float(m))
  print('PASS 17 exact scalar minimization cases')
+
+# Exact finite-to-infinite corollary: n+binom(m,2)<C*Delta.
+if __name__=='__main__':
+ expected=[F(520057,209800),F(60208,26159),F(34000,15561),F(488475,228308),F(7612737,3602488),F(233577,111440),F(1855071,888490),F(7372019,3540990)]
+ rounded=[F(2479,1000),F(2302,1000),F(2185,1000),F(2140,1000),F(2114,1000),F(2096,1000),F(2088,1000),F(2082,1000)]
+ ranks={H:N for H,N,l in RANK}
+ for (H,a,l,g),C0,C1 in zip(DIAG,expected,rounded):
+  N=ranks[H]
+  x=(2*(N-1)+2*g*a)/(N-1+2*g)
+  C=max(1/a,N/x)
+  assert a<x<1 and C==C0 and C<=C1
+  assert all(C*t*(2-t)-(2-2*g*a)-(2*g-1)*t>=0 for t in (a,x))
+  print('displacement cutoff',H,C,C1)
+ assert F(2479,1000)*115>=283
+ print('PASS 8 exact finite-to-infinite cutoff constants')

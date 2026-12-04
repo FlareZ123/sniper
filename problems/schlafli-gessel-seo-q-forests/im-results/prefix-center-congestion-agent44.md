@@ -109,3 +109,38 @@ As before the left side of (6) is nonincreasing in y, concave in xi; check y=1/H
 |100000|.579|.880|1.405|
 
 All eight exact minimizations passed (17 rank plus displacement cases total). The proof is valid at arbitrary order, not an extrapolation from sparse tests. The main new ingredient is center compensation by the actual bidiagonal rise count in (2), allowing row-size convexity rather than discarding all positive schedule contributions. Unrestricted n near H at large displacement, overlapping total ranks, and original divided Newton positivity remain open. No original verified-problem count change; independent review and external priority not claimed.
+
+## 4. Finite-to-infinite displacement cutoff (analytic corollary)
+
+For a negative-coefficient counterexample of order m, set x=Delta/S. In each row of the table below the rank and displacement certificates imply
+
+    x>a,    n/H < min(N0, 1+2 gamma (x-a)/(2-x)).
+
+The two upper bounds meet at
+
+    x*=(2(N0-1)+2 gamma a)/(N0-1+2 gamma).
+
+For all the listed constants a<x*<1. Divide the preceding inequality by x. On [a,x*], the bound is at most C=max(1/a,N0/x*): indeed after multiplying by x(2-x)>0, this is equivalent to
+
+    C x(2-x) - (2-2 gamma a) - (2 gamma-1)x >= 0.
+
+The left side is concave in x and is nonnegative at both endpoints by the definition of C. On [x*,1], N0/x<=N0/x*. Thus n S/H < C Delta. Since the m selected positive rows are distinct and include H, S>=H+m(m-1)/2. Also n>=H. Consequently every counterexample must satisfy the stronger finite-to-infinite restriction
+
+    n + m(m-1)/2 < C Delta.                                (7)
+
+Exact rational values and convenient upward roundings of C are:
+
+| H at least | C (exact) | convenient upper bound |
+|---:|---:|---:|
+|100|520057/209800|2.479|
+|200|60208/26159|2.302|
+|500|34000/15561|2.185|
+|1000|488475/228308|2.140|
+|2000|7612737/3602488|2.114|
+|5000|233577/111440|2.096|
+|10000|1855071/888490|2.088|
+|100000|7372019/3540990|2.082|
+
+In particular for displacement at most d every possible counterexample with H>=100 has n+binom(m,2)<2.479d, whereas H<=9 is impossible by the [displacement-20 theorem](prefix-displacement20-agent10.md), and 10<=H<100 requires n<68H/25+13<283 by the [conjugate-pole theorem](prefix-conjugate-poles-agent10.md). Thus n<max(283,2.479d) universally, and d>=115 gives n<2.479d. For comparison the earlier uniform cutoff for d>=27 was n<(272/45)d+13. This corollary does not assert existence of a counterexample, nor prove all displacement d; it is an exact smaller region for exhaustive proofs, and (7) includes a useful quadratic order penalty.
+
+[Exact rational replay](../sims/prefix_center_congestion_agent44.py) additionally checks all eight constants and their upward roundings.
