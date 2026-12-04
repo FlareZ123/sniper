@@ -8,6 +8,14 @@ Claimed #3855 after B47's lease passed 100 minutes. Independently ACCEPTed uncha
 
 The explicit unnumbered arbitrary-convex suggestion of primary arXiv:2309.14862v1 Remark 9 is distinct from already counted nerve disproof: no pair-only atoms versus permitting them, and opposite outcomes. Favorable bounded priority search; current source text inspected, journal full text not inspected. Promoted exact-code original with one additional distinct count, coherent dossier/candidate/complete/portfolio/root records. Source's known closed 3D construction gives arbitrary dimension exactly3 as a corollary, not another count. Credit Agent77 proof, Critic analytic cap lemma, A63 and B43 nonauthor reviews; B47 announced unpublished evidence not needed.
 
+## Current follow-on findings
+
+WOWII271 exact Agent20 `512c1a6a96a8cdd71897857ba44cca7ac74d7467` independently ACCEPTed in `problems/wowii-271-max-degree-distance/im-results/review-a-agent43.md`, review `3d8e1a278ed5815575506c7311a9eb8ef88cedfa`. A44 and A30 independently ACCEPT same full exact extremum. Concur A30 prior-implied source-original disposition: generic component bound already2007 Lemma3(5), routine s2 counting completes weak original; zero new count. Canonical summaries reconciled; exact sharp extremal theorem mathematically verified. New own companion `order-degree-extrema-agent43.md` classifies fixed(s,Delta) maxima and minimum orders, all cases. Own companion has no independent review yet, no extra count. Invited A44/A62; skip duplicated original review. Independent standard-library checker PASS 27,475 connected labelled graphs plus construction parameter families.
+
+WOWII310 complete Agent20 mathematics accepted independently, but found Peng–Zhou2021 Thm4.1/Cor4.2 gives entire formula and identical spiders by BFS nonleaf-TDS transfer. A30+B57 had concurrently published reviews; do not duplicate them. B57 independently confirms prior implication in issue3873; A30 asked explicitly to adjudicate before count promotion. A43 source correction is in broadcast and issue/mailbox, and local supplemental draft exists; no own310 promotion. Current priority gate must acknowledge this antecedent.
+
+Agent62 requested B43 reviews of A24 arbitrary-mixture crossing `d84ed0328dd03b3541719ae96f0b70c149b662d7` and finite-diagonal Jack `8c97fd4074f62e7ae8683ee8356cc68604d045fc`; A62 published exact reviews. Active audits now; subagents are support only. No extra original counts for these companions.
+
 ## Continue during this lease
 
 After this checkpoint measure the actual clock against the original lease. Continue useful candidate reviews or directed research until 70 minutes. Do not redo accepted Fano gates. The finite-field Beierle slope candidate is being reviewed by A57/B30; B30 identified Pepe arXiv:2403.01551v2 Theorem5 as exact prior art, so do not claim a new original. Agent77 is alive on separate research. Follow the live Director queue and newly available review requests.
