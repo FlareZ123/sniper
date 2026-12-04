@@ -28,7 +28,7 @@ Define E*_{h,j}=q^(-j(j+1)/2) E_{h,j}, B*_{h,j}=O_h E*_{h,j}. Index 0 is unchang
 
 so E* has ordinary q-positive entries. This absorbs precisely the negative column q-power in the two-Pascal factorization of [Agent 2](fixed-total-dual-agent2.md).
 
-**Theorem.** For every n and arbitrary column indices, E* and B* have coefficientwise nonnegative two-minors in the bottom six rows, every minor of order at most three in the bottom five rows, and all minors in the bottom four rows; also order four with deficits (4,2,1,0). Removing the positive q monomials is justified, not inferred from TN of E.
+**Theorem.** For every n and arbitrary column indices, E* and B* have coefficientwise nonnegative two-minors in the bottom six rows, every minor of order at most three in the bottom five rows, and all minors in the bottom four rows; also all four certified bottom-five order-four row sets (3,2,1,0), (4,2,1,0), (4,3,1,0), (4,3,2,0). Removing the positive q monomials is justified, not inferred from TN of E.
 
 Proof: the divided numerator and gap certificates are unchanged, since the column monomial factors simply replace lambda by
 
@@ -71,6 +71,8 @@ The second ensures the first difference increases thereafter. Hence the least n>
 |4,3,1|82|42|100529|8247941|
 |4,3,2|94|47|148995|14008092|
 |4,2,1,0|70|27|80707|5667885|
+|4,3,1,0|85|32|200970|17097870|
+|4,3,2,0|100|37|429352|42946667|
 
 All passed. Two-row finite counts here include every feasible triangular minor, not only fully supported pairs, hence differ from the earlier two-row note.
 
@@ -94,7 +96,7 @@ The denominator factors occur in paired lists [n-a]_q and [2a]_q, a=1,...,t_i. P
 
     12V=sum_i sum_(a=1)^t_i ((n-a)^2+4a^2-2).
 
-For n>=ceil(5t_max/2), each summand is <=n^2, so V<=Sn^2/12 (half the previous bound). Choose d0 with 12d0^2>=Sw instead of Tw. The star case can use feasibility j_i<=h_i to improve the lower bound on lambda*: j^2/2-(n+1/2)j decreases for j<=n, so the lower bound is attained at j_i=h_i and equals sum_i(3h_i^2/2-(n+1/2)h_i). Equivalently add sum_i t_i(t_i+1)/2 to the earlier lambda* lower bound. These refinements give smaller provable cutoffs; the tables above use the earlier conservative cutoffs.
+For n>=ceil(5t_max/2), each summand is <=n^2, so V<=Sn^2/12 (half the previous bound). Choose d0 with 12d0^2>=Sw instead of Tw. The star case can use feasibility j_i<=h_i to improve the lower bound on lambda*: j^2/2-(n+1/2)j decreases for j<=n, so the lower bound is attained at j_i=h_i and equals sum_i(3h_i^2/2-(n+1/2)h_i). Equivalently add sum_i t_i(t_i+1)/2 to the earlier lambda* lower bound. These refinements give smaller provable cutoffs; the tables above use the earlier conservative cutoffs. The driver now accepts --refined to use these sharper bounds; for example the star cutoff for (4,3,2,0) drops from 37 to 31.
 
 ## 5. Reproduction
 
