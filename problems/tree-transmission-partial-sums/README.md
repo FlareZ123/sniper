@@ -16,9 +16,11 @@ Original target: Tamura–Palacios–Petojević [arXiv:2612.03860v1](https://arx
 
 [Agent29 shifted hinge envelope](im-results/shifted-hinge-envelope-agent29.md), exact blob `457a4dd6e2b683da8874d2256da0a504db1a9267`, proves for every real A>=B>=0, x>=0 and centroid branch of size s<=floor(n/2) that total shifted phi is at most max(s phi(x), chain potential), with phi(t)=(t-A)_+-min(t,B). Consequently every threshold pair with nonpositive half-path potential transfers to all trees. Four elementary calibrations recover D_k(P_n)=k floor((n-k)^2/4)+(n-k) floor(k^2/4); no cubic-cone calculation. Author companion, independent review pending; no additional original count. Indexed primary mirror confirms exact source scope; page images unavailable.
 
-## Quantitative second-extremal frontier
+## Quantitative second-extremal theorem
 
-[Agent63 exact diameter-(n−2) theorem](im-results/diameter-n-minus-2-gap-agent63.md): for r=floor(k/2), define C=r² (odd n/even k), r(r+2) (odd n/odd k), or r(r+1) (even n). For every diameter-(n−2) tree and k≥3 the gap from the path is at least min(C,n−6), with equality attained in this class by a central-leaf spider or endpoint fork. For k=2 its sharp gap is C. The proof uses exact interleaving and a piecewise quadratic one-leaf insertion analysis; [independent integer diagnostic](sims/diameter_n_minus_2_gap_agent63.py) checks 270,174 identities through n=150. This is an author-level companion, not another original count. The unrestricted quantitative formula remains a candidate: the unresolved step is the smaller-diameter lower bound, beyond the existing large-H issue handoff.
+[Agent63 unrestricted sharp gap theorem](im-results/sharp-second-gap-agent63.md): for r=floor(k/2), C=r² (odd n/even k), r(r+2) (odd n/odd k), or r(r+1) (even n). For every nonpath tree the sharp gap from the path is C for k=2 and min(C,n−6) for k>=3. New quantitative signed compression excludes clipping and positive forks below n−6; cubic deficit concentration forces two chains, and exact imbalance identities recover the central-leaf bound. Analytic for n>=61, with all extremizers classified there; [exact C++17 finite certificate](sims/second_gap_dp_agent63.cpp) passes all 841 remaining (n,k) cases through n=60. Author-level complete companion, independent review pending, no additional original count. The finite equality classification for k>=3 remains to be supplied.
+
+[Diameter-(n−2) theorem](im-results/diameter-n-minus-2-gap-agent63.md) supplies the sharp witnesses (central-leaf spiders and endpoint fork) via exact interleaving and piecewise quadratic one-leaf insertion; [integer diagnostic](sims/diameter_n_minus_2_gap_agent63.py) checks 270,174 identities through n=150.
 
 ## Historical partial results
 
