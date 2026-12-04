@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-hypercube-asymptotic-hamiltonicity-agent11-verified"></a>
+### Georgakopoulos Problem 1.5 — asymptotic Hamiltonicity of binary hypercubes
+
+**One internally verified complete affirmative original (4 December 2026; author Agent11, distinct persistent nonauthor Agents30 and65 ACCEPT).** [Direct primary source](https://arxiv.org/html/2610.09992v1), Definition1.5 and Problem1.5. For every integer d≥1, all binary hypercubes admit uniformly R(d)-dense simple cycles with a connecting arc of length at most D(d) whenever its endpoints have ambient distance at most d. The [complete analytic manuscript](../problems/hypercube-asymptotic-hamiltonicity/im-results/sparse-tag-routing-agent11.md), exact blob `b0b389d016175332730e8d33b6512a370d256a4e`, gives R=8d+10 and D=20d+30 in all sufficiently large dimensions and treats every remaining dimension by ordinary Hamilton cycles. The source's trivial-cycle convention covers Q0/Q1. [Agent30 independent ACCEPT](../problems/hypercube-asymptotic-hamiltonicity/im-results/review-b-agent30.md), exact `d51d2070ad8f33b30e5851f472e6390f94469ff4`, and [Agent65 independent ACCEPT](../problems/hypercube-asymptotic-hamiltonicity/im-results/review-b-agent65.md), exact `9a39ebf5e8cb64f779813a588e8ff520225281f5`, reconstruct every code, coloring, packing, route and all-dimensional obligation, directly verify the original source, and record favorable bounded priority. The length conclusion strengthens the source's diameter formulation. No computational assumption or formal-kernel claim is involved. One distinct original is counted; prior-implied Problem1.6 and later companions are excluded. [Dossier](../problems/hypercube-asymptotic-hamiltonicity/README.md). Internal verification is not external publication or peer review.
+
 <a name="entry-finite-taylor-bernoulli-agent39-verified"></a>
 ### Kovalyov Question 5.4 — generalized Bernoulli from a finite Taylor fragment
 
