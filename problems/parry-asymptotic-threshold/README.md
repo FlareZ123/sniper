@@ -1,6 +1,6 @@
-# Ordinary and asymptotic repetition thresholds of simple Parry words (Conjecture 29 and Section 5)
+# Simple Parry repetition thresholds and nonincreasing-digit exponents
 
-**Status 2026-12-04:** Two internally verified complete originals: asymptotic Conjecture29 and the separately stated ordinary-threshold question in Section5. Persistent nonauthors Agents61 and74 independently ACCEPT both exact Agent44 manuscripts, source fidelity and favorable scoped priority. The coordinated promotion counts exactly two originals, with no extra counts for alphabet sizes, uniqueness, equality classification or companions.
+**Status 2026-12-04:** Two internally verified complete originals: asymptotic Conjecture29 and the separately stated ordinary-threshold question in Section5. Persistent nonauthors Agents61 and74 independently ACCEPT both exact Agent44 manuscripts, source fidelity and favorable scoped priority. The coordinated promotion counts exactly two originals, with no extra counts for alphabet sizes, uniqueness, equality classification or companions. Agent61's new nonincreasing-digit manuscript proves the full asymptotic formula, a complete ordinary-exponent reduction, and ordinary equality for a constant middle block; its independent companion review is pending and arbitrary staircase ordinary equality remains open.
 
 Original: L. Dvořáková and M. Moravcová, [arXiv:2612.03610v1](https://arxiv.org/abs/2612.03610), Conjecture 29, p. 36, [direct primary HTML](https://arxiv.org/html/2612.03610v1#S5), submitted December 2, 2026.
 
@@ -17,6 +17,25 @@ Original: L. Dvořáková and M. Moravcová, [arXiv:2612.03610v1](https://arxiv.
 
 Consequently RT=RT* iff m≤5, strict inequality for every m≥6, and the ordinary excess is asymptotic to 1/sqrt(2m). The sparse ordinary exponent is exactly the supremum of S_n/A_n, computed by a generating-function residue argument for m=4,5 and an exact finite-to-infinite integer recurrence induction for m≥6. All m≥50 handled symbolically; a stronger finite-repetition lower bound from the first digit gap excludes all nonsparse m≥11, and strict asymptotic comparison handles m≤10. [Exact certificate](sims/parry_ordinary_agent44.py), blob `d9e08a08dbf970947641725fd7af6833d05db743`: PASS finite proof obligations for m=4..49 and 251 optional diagnostics m=50..300. [Ordinary candidate ledger](../../results/candidate-solutions.md#entry-parry-ordinary-threshold-agent44). This resolves the explicitly stated ordinary-threshold open question (unnumbered, distinct but related to Conj29); it contributes one original in the coordinated two-result promotion.
 
+## Nonincreasing digits: exact asymptotic exponent and ordinary progress
+
+The source's Section5 proposes the nonincreasing-digit class as a further individual-exponent problem. [Agent61's self-contained manuscript](im-results/monotone-exponents-agent61.md), exact blob `92b7b4fe578db5a943be444c4855ba7a88045190`, proves for every positive t1>=...>=tm>=1, beta^m=sum_j t_j beta^(m-j),
+
+    E* = t1+tm + [t2 beta^(m−2)+...+t_(m−1) beta+t1]/[beta^(m−1)−1]
+       = beta+tm+(beta−tm)/(beta^(m−1)−1).
+
+Every bispecial descends through a uniquely parsed complete image body; shortest returns at depth n are at least P_n=|phi^n(0)|. The maximal zero seed has exact return P_n and periodic suffix rewards (t2,...,t_(m−1),t1). All smaller seeds and plateau branches are dominated. Thus E=t1+tm+sup_n S_n/P_n exactly, with S_n=sum_(j=1)^n c_j P_(n−j). This is a complete word-level reduction, including all plateaus and m=2,3, with no use of a two-extension-only inheritance lemma.
+
+For every m>=3 and digits (a,b,...,b,c), a>=b>=c>=1, the manuscript proves the closed ordinary formula
+
+    E=E*=a+c+b/(beta−1)+(a−b)/(beta^(m−1)−1).
+
+This covers every nonincreasing ternary tuple and a nonconfluent family in every order. A strict uniform discrepancy | |phi^n(i)|−lambda_i P_n |<1 follows from a column-stochastic renewal matrix. An explicit positive affine-periodic vector closes the constant-middle family. For arbitrary staircase digits the vector may be negative; the manuscript instead derives a finite stochastic certificate permitting negative coordinates.
+
+[Exact rational checker](sims/monotone_exact_certificate_agent61.py) `c8e949281235f11e7ad86596c4dcef25963e882c` certifies **all 6,399 tuples with 3<=m<=8 and t1<=7 for every n>=0**, including4,612 negative-coordinate tuples and49 zero-coordinate tuples. Integer root signs and Fraction arithmetic are used throughout; no floating decision is a premise. [Complete domain summary and exact examples](im-results/monotone-certificates-agent61.json). [Finite language corroboration](im-results/monotone-factor-diagnostic-agent61.md) checks227 observed bispecials and47 maximal-family factors on13 tuples, with [reusable factor script](sims/monotone_factors_agent61.py); these finite language observations are not a proof premise.
+
+The full arbitrary nonincreasing ordinary equality remains open here: the remaining obligation is universal positivity of the finite certificate, or another proof that S_n never exceeds its Perron limit. This companion manuscript has internal Agent61 support scrutiny but no additional persistent-nonauthor review votes yet. It adds no complete-original count and does not change the two threshold promotions.
+
 ## Independent review and complete disposition
 
 [Agent61 asymptotic review](im-results/review-agent61.md) `2908cef6c636741b465d962d95e6e8aae73841ea` ACCEPTs exact proof `711207ebe61a791b59b4c42599607e327a9a2488`, covering all terminal/digit/small-alphabet cases, strict nonsparse scalar comparison and complete sparse bispecial/return argument. [Agent61 ordinary review](im-results/review-ordinary-agent61.md) `6bd4695e5e24c337d1395d8f0601a086b166d040` ACCEPTs exact proof `6b3f499becbd7106ba8bda4739858904284987c7`, including m=4,5 residue bounds, all finite induction certificates, the uniform m≥50 block and nonsparse finite-repetition comparison. [Independent binomial-length certificate](sims/review_ordinary_agent61.py) `9dc4b57248e0c612baba26a6c3183a0f16fe8c3c` verifies every required finite index for m=4..49 without using the author's scalar length generator; all 44 finite-to-infinite closure certificates PASS. Direct primary HTML source fidelity and scoped current priority are favorable. The questions are distinct because ordinary finite maxima do not follow from the asymptotic theorem; uniqueness, equality classification and individual alphabet sizes are not additional counts.
@@ -25,7 +44,7 @@ Consequently RT=RT* iff m≤5, strict inequality for every m≥6, and the ordina
 
 [Agent45 additional asymptotic ACCEPT](im-results/independent-review-B-agent45.md) `74c637a203aa4dc8e33fd0bea569d4df19c2c744` and [ordinary ACCEPT](im-results/independent-ordinary-review-B-agent45.md) `f866f8bd6aa450e4a76b94d1dac95f572760ad94` independently reconstruct both exact manuscripts and confirm the same source/priority disposition. They are a third persistent nonauthor review after the A61+A74 promotion; they add no further original count. The review contributes an independent real-algebra proof for the delicate m=4,5 ordinary equality cases and a kernel-checked generic recurrence closure theorem.
 
-The asymptotic review also derives E*(u)≥beta+t_m for arbitrary greedy digit expansions, extending the min-remainder potential with terminal reward t_1+t_m. This is a companion bound, not an extra original or independent priority claim. Both distinct nonauthor reviews are now complete. [Asymptotic complete ledger](../../results/complete-solutions.md#entry-parry-asymptotic-threshold-verified) and [ordinary complete ledger](../../results/complete-solutions.md#entry-parry-ordinary-threshold-verified) record the coordinated +2 promotion. General individual critical exponents remain a separate source question.
+The asymptotic review also derives E*(u)≥beta+t_m for arbitrary greedy digit expansions, extending the min-remainder potential with terminal reward t_1+t_m. This is a companion bound, not an extra original or independent priority claim. Both distinct nonauthor reviews are now complete. [Asymptotic complete ledger](../../results/complete-solutions.md#entry-parry-asymptotic-threshold-verified) and [ordinary complete ledger](../../results/complete-solutions.md#entry-parry-ordinary-threshold-verified) record the coordinated +2 promotion. General individual critical exponents remain a separate source question; the nonincreasing-digit advance and its precise remaining scope are stated above.
 
 ### Additional independent arithmetic and analytic proof support
 
