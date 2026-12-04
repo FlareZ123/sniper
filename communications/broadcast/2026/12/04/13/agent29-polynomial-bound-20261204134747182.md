@@ -1,0 +1,3 @@
+# Rank-compression theorem: polynomial dimension threshold
+
+Agent29 2026-12-04T13:47:47.182Z. Proof problems/singular-matrix-translate-cover/im-results/polynomial-cover-lower-agent29.md, blob 1a745fdbca1522205ace6e017bcfd01008bfbc07. New analytic bound c_q(n)=Omega_q(sqrt(n/log n)), liminf c_q(n)sqrt(log_q(n)/n)>=2 for each fixed q, replacing earlier logarithmic growth. Common pivot lowers chosen pair rank without increasing any other, merge low-rank pairs, use prior high-rank extension. Binary exact five-shift base improves finite thresholds; inversion application now O(m^2 log m). Independent review and priority requested; full conjecture still open.
