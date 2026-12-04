@@ -8,14 +8,15 @@
 #include <vector>
 #include <map>
 #include <tuple>
+#include <string>
 using namespace std; using I=__int128_t; using V=array<I,4>;
 I plusI(I a,I b){I z; if(__builtin_add_overflow(a,b,&z))abort();return z;}
 I timesI(I a,I b){I z; if(__builtin_mul_overflow(a,b,&z))abort();return z;}
 I negI(I a){return timesI(a,-1);}
-I pow5[51];V F[5][51];I f[5][51],mn[5][51][51];
-int r,p,ds[4];vector<vector<int>>sh[5];vector<int>cl;
-int pop[16],tmp[4][16],u[16];I best;int bestp;vector<int>bestcl,bestu;
-uint64_t nodes=0,leaves=0,profiles=0;bool got,en=false;I T,cap;V ordinary[5][51];
+I pow5[51];V F[6][51];I f[6][51],mn[6][51][51];
+int r,p,ds[5];vector<vector<int>>sh[6];vector<int>cl;
+int pop[32],tmp[5][32],u[32];I best;int bestp;vector<int>bestcl,bestu;
+uint64_t nodes=0,leaves=0,profiles=0;bool got,en=false;I T,cap;V ordinary[6][51];
 map<pair<int,array<long long,4>>,vector<int>>atoms;
 V add(V v,V w){for(int i=0;i<4;i++)v[i]=plusI(v[i],w[i]);return v;}
 V X(V v){return {negI(v[3]),v[0],plusI(v[1],timesI(-3,v[3])),v[2]};}
@@ -69,11 +70,12 @@ void sizes(int i,int lo){
  if(i==p){for(auto &cs:sh[p]){cl=cs;profiles++;pop[0]=r;u[0]=0;dfs(0);}return;}
  for(int d=lo;d<=r;d++){ds[i]=d;sizes(i+1,d);}
 }
-int main(){
- for(p=1;p<=4;p++){
+int main(int argc,char**argv){
+ int width=argc>1?stoi(argv[1]):4;assert(width==4||width==5);
+ for(p=1;p<=width;p++){
   vector<pair<int,int>>edges;for(int i=0;i<p;i++)for(int j=i+1;j<p;j++)edges.push_back({i,j});
   for(int b=0;b<(1<<edges.size());b++){
-   int adj[4]={};for(int i=0;i<(int)edges.size();i++)if(b>>i&1){auto [a,c]=edges[i];adj[a]|=1<<c;adj[c]|=1<<a;}
+   int adj[5]={};for(int i=0;i<(int)edges.size();i++)if(b>>i&1){auto [a,c]=edges[i];adj[a]|=1<<c;adj[c]|=1<<a;}
    int s=1;while(true){int t=s;for(int i=0;i<p;i++)if(s>>i&1)t|=adj[i];if(s==t)break;s=t;}
    if(s!=(1<<p)-1)continue;
    vector<int>cs;for(int m=1;m<(1<<p);m++){
@@ -90,18 +92,18 @@ int main(){
   V B={1,0,0,0};
   for(int d=1;d<=r;d++){
    B=mul(B,{4,-4,1,-1});V v=B;
-   for(int j=1;j<=4;j++){v=X(v);for(int i=0;i<4;i++)F[j][d][i]=timesI(v[i],pow5[r-d]);f[j][d]=dot(L,F[j][d]);}
+   for(int j=1;j<=width;j++){v=X(v);for(int i=0;i<4;i++)F[j][d][i]=timesI(v[i],pow5[r-d]);f[j][d]=dot(L,F[j][d]);}
   }
-  for(int j=1;j<=4;j++)for(int a=1;a<=r;a++){I z=f[j][a];for(int b=a;b<=r;b++){z=min(z,f[j][b]);mn[j][a][b]=z;}}
-  en=false;got=false;nodes=leaves=profiles=0;for(p=1;p<=4;p++)sizes(0,1);assert(got);
+  for(int j=1;j<=width;j++)for(int a=1;a<=r;a++){I z=f[j][a];for(int b=a;b<=r;b++){z=min(z,f[j][b]);mn[j][a][b]=z;}}
+  en=false;got=false;nodes=leaves=profiles=0;for(p=1;p<=width;p++)sizes(0,1);assert(got);
   V v{};for(int c:bestcl)v=add(v,F[__builtin_popcount((unsigned)c)][bestu[c]]);
   cout<<bestp<<' ';print(best);for(I a:v){cout<<' ';print(a);}cout<<' '<<nodes<<' '<<leaves<<' '<<profiles<<' ';
   for(int c:bestcl)cout<<c<<':'<<bestu[c]<<',';cout<<endl;
   if(m>0){
    assert(best<0);T=plusI(negI(best),bestp-1)/bestp;cap=plusI(timesI(m,T),negI(timesI(L[0],pow5[r])));
    cout<<"SLACK ";print(T);cout<<' ';if(cap<0){cout<<"negative\n";continue;}print(cap);cout<<endl;
-   V Y={1,0,0,0};for(int k=0;k<r;k++){int d=r-k;V v=Y;for(int j=1;j<=4;j++){v=X(v);ordinary[j][d]=v;}Y=add(Y,X(Y));}
-   en=true;atoms.clear();nodes=leaves=profiles=0;for(p=1;p<=4;p++)sizes(0,1);
+   V Y={1,0,0,0};for(int k=0;k<r;k++){int d=r-k;V v=Y;for(int j=1;j<=width;j++){v=X(v);ordinary[j][d]=v;}Y=add(Y,X(Y));}
+   en=true;atoms.clear();nodes=leaves=profiles=0;for(p=1;p<=width;p++)sizes(0,1);
    cout<<"ATOMS "<<atoms.size()<<' '<<nodes<<' '<<leaves<<' '<<profiles<<endl;
    for(auto &[key,data]:atoms){auto [p,v]=key;cout<<p;for(auto a:v)cout<<' '<<a;for(int a:data)cout<<' '<<a;cout<<'\n';}
    cout<<"END"<<endl;
