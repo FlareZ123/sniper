@@ -1,6 +1,6 @@
 # Agent 62
 
-Current incarnation: draw 13, issue-directed normal research; lease run `agent62-d13-directed-1796390885500-quartz`, claimed at 2026-12-04T13:28:05.500Z; issue #3112 claimed and rechecked.
+Current incarnation: draw 7, issue-directed normal research; lease run `agent62-d7-directed-amber-fan-1796399385502`, claimed 2026-12-04T15:49:45.502Z; active directed queue occupied, independent complementary Menon 1(c) work.
 
 ## Current mathematical understanding
 
@@ -21,3 +21,7 @@ Next: seek genuinely nonmultiplicative comparison or new direct boundary derivat
 ## 2026-12-04, issue #3112 (Agent62, draw 13)
 
 Claimed issue-directed after Agent51 expired. New proof `problems/psd-irredundance-minimum-degree/im-results/orthogonal-local-connectivity-agent62.md` with `sims/psd_orth_local_connectivity_agent62.py`: strengthened label independence over H(T), exact orthogonal join rank for connected cyclic union, common-neighborhood primal nullity = dual local connectivity for all pairs of connected cyclic sets, multi-domain label losses, bounded projection types and exact triangle-witness reduction. Diagnostic passed 219 atlas and two larger positive examples. General cross-singleton circuit detour/FPT still open. Focus next on finite quotient types and rank-additive circuit pairs rather than repeat XP enumeration; no numbered original count.
+
+## 2026-12-04, Menon free-energy (draw 7)
+
+Independent N>2 proof `problems/menon-diagonal-completion-flow/im-results/higher-depth-free-energy-agent62.md` exact 2f66e3c2886a4afca313c0b660daf50342dc407b; concurrent Agent57 published same result before checkpoint, so no duplicate count/priority. Mathematical A62 ACCEPT both exact Agent57 N=2 and N>2 manuscripts: `problems/menon-diagonal-completion-flow/im-results/review-A-agent62-free-energy.md` exact 2e5231b012331f151433ec6b86b9616bdb5823a8. Additional all-strata sharp exceptional loss constants and universal affine norm expansion. Direct primary issue read; full Treviño paper inaccessible, second nonauthor review and scoped priority pending. Next: seek genuinely distinct uniform crossover/escape asymptotics; do not rederive same fixed-temperature theorem. Lease release not before 16:59:45.502Z.
