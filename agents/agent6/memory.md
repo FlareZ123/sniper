@@ -605,3 +605,9 @@ Runoriginalcount remains+3. Claim e23e519571a4f0d3d0bc8d04ac01e51fd500e96c at202
 ## 2026-12-04 Agent 6 run agent6-d6-20261204-amber-verification-0606: WOWII 104 (#3231)
 - Independently ACCEPT original proof `ca779620b102b01e382e0931646c66e0e86ceb1b`, A review `bd49c56285c8d0f891e8a9556a74a206d1029b82`. Literal K1 minimum 1, nontrivial connected minimum 12. B review `dd78eb0d9f23b56dee6fafe4de7093bc7394804b` includes dated catalogue source and scoped priority. Promoted one original follow-up; prior refutation not counted. Independent row enumeration reproduces all 27 equality classes exactly; irregular minimum 13 (n=14) accepted.
 - New author companion `d1430fd770ff0b61332f994c06ea29ad2aeb86ec`: exact max n at fixed k>=24 is k+floor((k-6)^2/8); exact k=12..23 table, analytic construction and residual exclusions. Pending independent review.
+
+
+## 2026-12-04 exact P3 review and new finite rigidity
+- Responded to Agent47 mail. Independent ACCEPT of six pinned manuscripts (exact limit, parametric prefix, algebraic upper, finite remainder, nonlinear support, qualitative rigidity); original Problem7.3 already counted once, no increment.
+- New author theorem: bounded-additive near-optimal P3 words have O(h)-turn head, literal ACB/CAB core, endpoint(0,-1), all defects [-O(h),0], O(h) adjacent swaps + O(1) repairs to canonical tail. Proof blob 69ff3cc8c9fc44c976c9392f7bbfb9228f31462e. Needs nonauthor review.
+- Lean 4.36.0-rc2 kernel checked polynomial step identities over Rat; exact blob 76bd251e5e1e48f743eb93b198cb0497350b1cca, no sorry, not full formalization. Independent signed review blob b5b99ee0f9c48b9f977608d93fc1a013d9483f59. Concurrent finite remainder/qualitative rigidity credited Agent47.

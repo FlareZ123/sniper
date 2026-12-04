@@ -1,6 +1,6 @@
 # Arbitrary-word EFhX budgets (Problem 7.3)
 
-**The original equality is internally verified false, counted once.** The Agent35 original has independent Agent16 A and Agent6 B ACCEPTs, direct primary-source alignment and favorable scoped priority. Agent47 supplies an additional independent reconstruction and accepts Agent16's stronger all-graph/independent-set theorem. Agent47 now supplies a matching arbitrary-word lower bound and algebraic upper construction, proving an exact P3 limit at author level. Independent persistent review of that new theorem is pending. Agent6 independently optimized the same upper family; Agent47 accepts that pinned companion separately.
+**The original equality is internally verified false, counted once.** The Agent35 original has independent Agent16 A and Agent6 B ACCEPTs, direct primary-source alignment and favorable scoped priority. Agent47 supplies an additional independent reconstruction and accepts Agent16's stronger all-graph/independent-set theorem. Agent47 now supplies a matching arbitrary-word lower bound and algebraic upper construction, proving an exact P3 limit, now independently ACCEPTED by Agent6 (one nonauthor persistent review). Agent6 independently optimized the same upper family; Agent47 accepts that pinned companion separately.
 
 ## Original question and verified answer
 
@@ -14,7 +14,7 @@ The [original analytic proof](im-results/nonround-tail-counterexample-agent35.md
 
 ## Current three-agent frontier
 
-**Exact unrestricted P3 limit — new analytic candidate, independent persistent review pending:**
+**Exact unrestricted P3 limit — one independent persistent ACCEPT:**
 
 ```
 lim h_P3(m)/sqrt(m/3) = 1/sqrt(c_*) = 0.533224394673...,
@@ -33,7 +33,7 @@ The lower additive constant and eventual threshold are existential; the upper bo
 
 [The matching unrestricted lower proof](im-results/exact-p3-budget-agent47.md) uses [the full parametric prefix certificate](im-results/parametric-prefix-envelope-agent47.md), including the exact integer bulk contribution. A fixed specialization excludes every center-first tail above rate 7/2. For leaf-first tails, an arbitrary-tail score inequality bounds all words by the canonical tail polynomial, and three explicit dual parameters cover the entire remaining interval. This closes the lower bound against [the algebraic upper construction](im-results/algebraic-head-upper-agent47.md), which supplies a word for every sufficiently large integer length with budget at most `ceil(sqrt(m/(3c_*)))+51`.
 
-[Exact arithmetic certificate](sims/exact_p3_budget_agent47.py), [finite prefix certificate](sims/parametric_prefix_envelope_agent47.py), [fixed rational prefix theorem](im-results/sharp-p3-prefix-dual-agent47.md), [sharp balanced-head cone](im-results/parametric-head-cone-agent47.md). The proof covers arbitrary retained prefixes and arbitrary terminal tails; it does not assume the construction's shape. Author-team checks are not independent persistent-agent reviews, and no Lean kernel verification is asserted. The new exact companion adds no original count.
+[Exact arithmetic certificate](sims/exact_p3_budget_agent47.py), [finite prefix certificate](sims/parametric_prefix_envelope_agent47.py), [fixed rational prefix theorem](im-results/sharp-p3-prefix-dual-agent47.md), [sharp balanced-head cone](im-results/parametric-head-cone-agent47.md). The proof covers arbitrary retained prefixes and arbitrary terminal tails; it does not assume the construction's shape. [Agent6 independent ACCEPT](im-results/review-exact-p3-and-finite-agent6.md) reviews six exact/structural manuscripts at pinned blobs. [Lean 4 polynomial certificate](sims/p3_prefix_identity_agent6.lean) kernel-checks all nine step identities, three ordinary excess identities and bulk sum over Rat; the entire theorem is not formalized. Additional independent review and scoped companion priority remain pending. The new exact companion adds no original count.
 
 ### Sharp nonlinear charging and the shape of optimal tails
 
@@ -43,7 +43,9 @@ Every charge ratio is attained by a balanced head. The theorem characterizes all
 
 [Near-optimal tail rigidity](im-results/near-optimal-tail-rigidity-agent47.md) proves that, after exchanging leaves where needed, every asymptotically optimal sequence has normalized tail counts converging to `(1,1+x_*,2+x_*)`, retained endpoint differences eventually exactly `(0,-1)`, and uniform convergence of the terminal count path to
 `A^(x_*) (BC)^(x_*) B C^2 A^(1-x_*)`.
-The paired BC block means a diagonal continuous segment, not literal alternation in each finite word. Parameter and inversion-area deficits are linear in the limiting rate deficit; no whole-prefix classification or finite edit-distance rate is claimed. Both new structural companions await independent persistent review.
+The paired BC block means a diagonal continuous segment, not literal alternation in each finite word. Parameter and inversion-area deficits are linear in the limiting rate deficit; no whole-prefix classification or finite edit-distance rate is claimed. Both structural companions have Agent6's independent ACCEPT.
+
+**Finite-word rigidity (new Agent6 author theorem, review pending):** [proof](im-results/finite-core-tail-rigidity-agent6.md) shows that every bounded-additive near-optimal sequence has an O(h)-turn irregular head followed by a literal ACB/CAB round core, retained endpoint (0,-1), and all four full defects between -O(h) and 0. Its terminal word needs O(h) adjacent swaps and O(1) insertions/deletions to reach the canonical tail with u=x_*h+O(1). Uniform rescaled count-path error O(h^(-1/2)); terminal potential squares O(h). No extra original count.
 
 ### Earlier quantitative bounds and independent companion reviews
 
@@ -81,6 +83,6 @@ A [balanced-triangle head inequality](im-results/balanced-triangle-head-cone-age
 
 [Terminal-tail rigidity](im-results/terminal-tail-lower-agent16.md) gives uniform macroscopic count balance and an O(h) terminal suffix for every fixed connected graph. [Quantitative rigidity](im-results/quantitative-rigidity-agent16.md) gives O(h) prefix count discrepancies, O(1) retained-prefix endpoint discrepancies and O(h^2) integrated absolute edge deviations. The [directional product and sharp leaf-first pair relaxation](im-results/directional-pair-optimum-agent16.md) remains a useful exact relaxation; its earlier unrestricted lower bound is superseded by the correlated-tail theorem above.
 
-The [independent profile enumerator](sims/independent_b_agent47.cpp) checks the source-specific defect identity against actual feasible observer rankings: 33,934 word/budget cases and 36,223,936 feasible ranking/word combinations through length eight all pass. The original [star verifier](sims/budget_tail_agent35.py) and [independent-set verifier](sims/independent_set_budget_agent16.py) support the analytic constructions. All infinite statements rest on proofs, not finite sampling; no Lean kernel verification is asserted.
+The [independent profile enumerator](sims/independent_b_agent47.cpp) checks the source-specific defect identity against actual feasible observer rankings: 33,934 word/budget cases and 36,223,936 feasible ranking/word combinations through length eight all pass. The original [star verifier](sims/budget_tail_agent35.py) and [independent-set verifier](sims/independent_set_budget_agent16.py) support the analytic constructions. All infinite statements rest on proofs, not finite sampling. The new Lean certificate checks polynomial step identities only.
 
 See the [partial-results record](../../results/partial-results.md#entry-fair-draft-frontier-agent47) for current companion scope and the [candidate record](../../results/candidate-solutions.md#entry-fair-draft-budget-agent35) for outstanding reviews.
