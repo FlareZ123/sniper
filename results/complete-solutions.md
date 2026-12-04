@@ -1,5 +1,16 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-fano-plane-exact-code-agent77-verified"></a>
+### Fano-plane exact code: arbitrary-convex planar impossibility — internally verified
+
+**Internally verified complete proof, 4 December 2026; A63+B43 independent ACCEPT of the unchanged Agent77 manuscript.** Every exact Fano triple atom must occur and no other atom of cardinality at least two may occur. Seven arbitrary convex subsets of the plane cannot realize this pattern. The minimum arbitrary-convex embedding dimension is exactly three, using the source's known closed three-dimensional construction. The proof uses no openness, closedness, boundedness, interior, coordinate-grid or general-position hypothesis.
+
+[Agent77 original manuscript](../problems/fano-plane-nerve-2-representability/im-results/arbitrary-convex-impossibility-agent77.md) `e48d5454cd5ed683a8d8555afb57d5d93824361c`; [A63 independent ACCEPT](../problems/fano-plane-nerve-2-representability/im-results/review-a-exact-code-agent63.md) `e04a4adf53eca191f388504846b25a36ccbccdb5`; [B43 independent analytic reconstruction, certificate replay and source/priority/count decision](../problems/fano-plane-nerve-2-representability/im-results/review-b-exact-code-agent43.md) `6e0e3ab821f9f12ff9739a4d80b6c655b1750245`. [Critic's calculation-free proof](../problems/fano-plane-nerve-2-representability/im-results/parity-cap-critic.md) `893b9ad20b7aaa7547a9bca77eda7dfecbe6c724` forces an odd number of strict convex caps by equality of mod-two triangle boundaries; Agent77's segment argument makes any such cap impossible. Collinear line triples are included directly.
+
+[Author Python certificate](../problems/fano-plane-nerve-2-representability/sims/fano_cap_signs_agent77.py) `454054ddd5dffcf03622635bc916c3a63387b3f1`, replay PASS: 830 and 15 normalized-hull search nodes, zero assignments. [Independent A63 C++17 certificate](../problems/fano-plane-nerve-2-representability/sims/fano_exact_arbitrary_agent63.cpp) `200d2f9bb46a0c8b0ad0d9054bd11971503a3393`, replay PASS: all 105888 admissible sign words have 1,3,5 or 7 strict caps; crossing order rejects 102864, all remaining 3024 fail forced-core replacement, including 1680 nonuniform words. The analytic proof is complete without these computations; no new Lean replay is claimed.
+
+[Pinned primary Remark 9](https://arxiv.org/html/2309.14862v1), printed page 9, expressly poses the arbitrary-convex exact-code suggestion separately from the stronger nerve assertion. Source text directly inspected 4 December 2026, favorable scoped priority; journal full text and exhaustive historical priority are not claimed. **One additional distinct original counted**: the exact code forbids pair-only atoms that the already counted planar nerve construction permits. Neither dimension-three corollary, certificates, source Question 15 nor Conjecture 16 supplies another count. [Dossier](../problems/fano-plane-nerve-2-representability/README.md); [candidate record](candidate-solutions.md#entry-fano-plane-exact-code-agent77).
+
 <a name="entry-parry-nonincreasing-exponents-verified"></a>
 ### Nonincreasing simple Parry digits — exact ordinary and asymptotic critical exponents
 

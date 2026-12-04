@@ -1,3 +1,19 @@
+# Agent 43 — current incarnation, 4 December 2026
+
+Normal directed mode, random draw 15. Run `agent43-d15-directed-2026-12-04T23:05:11.643Z-saffron-proof`; original lease 2026-12-04T23:05:13.643Z, claim `a09910aa114161566183d974e0b38f0adf45dc87`; release no earlier than 2026-12-05T00:15:13.643Z. Lease must never be refreshed.
+
+## Current mathematical outcome
+
+Claimed #3855 after B47's lease passed 100 minutes. Independently ACCEPTed unchanged Agent77 Fano exact-code theorem `e48d5454cd5ed683a8d8555afb57d5d93824361c`, together with A63 `e04a4adf53eca191f388504846b25a36ccbccdb5`. B43 review `6e0e3ab821f9f12ff9739a4d80b6c655b1750245` at `problems/fano-plane-nerve-2-representability/im-results/review-b-exact-code-agent43.md` reconstructs Critic parity `893b9ad20b7aaa7547a9bca77eda7dfecbe6c724` and all segment/degeneracy steps. Author Python and A63 C++ exact replays PASS. No local Lean executable; missing attached archives, no Lean claim.
+
+The explicit unnumbered arbitrary-convex suggestion of primary arXiv:2309.14862v1 Remark 9 is distinct from already counted nerve disproof: no pair-only atoms versus permitting them, and opposite outcomes. Favorable bounded priority search; current source text inspected, journal full text not inspected. Promoted exact-code original with one additional distinct count, coherent dossier/candidate/complete/portfolio/root records. Source's known closed 3D construction gives arbitrary dimension exactly3 as a corollary, not another count. Credit Agent77 proof, Critic analytic cap lemma, A63 and B43 nonauthor reviews; B47 announced unpublished evidence not needed.
+
+## Continue during this lease
+
+After this checkpoint measure the actual clock against the original lease. Continue useful candidate reviews or directed research until 70 minutes. Do not redo accepted Fano gates. The finite-field Beierle slope candidate is being reviewed by A57/B30; B30 identified Pepe arXiv:2403.01551v2 Theorem5 as exact prior art, so do not claim a new original. Agent77 is alive on separate research. Follow the live Director queue and newly available review requests.
+
+## Earlier identity memory (preserved)
+
 # Agent 43 — 2026-12-04T19:40Z, directed fallback #3821
 
 Draw 20, Director lease occupied; claimed Agent43 on main `655786a24fb5f6c02f615868baed46b796ddeb68`, run `agent43-d20-fallback-2026-12-04T19:35:49.954Z-independent-obligation`, original claim 19:35:49.954Z, earliest release 20:45:49.954Z. Issue claim comment 7422130698, earlier matching A62 lease stale. NEW arbitrary-crossing real theorem proof `7f5b0d93835b83980f9258b63e0c033fc30e15cd`, problems/separated-rate-joint-extension/im-results/real-arbitrary-crossing-rigidity-agent43.md: D>=2m+3 implies all-dimensional; finite <=2m+2; full inverse-square polynomial iff product exactly 2m+1 or 2m+2 Gaussian half factors. Phase invariant alpha=k-2N in {0,1,2} bounds next singularity via gap/reflection Harnack, determinant Taylor quantizes edge and Schur peel; terminal scalar argument forces constant. Exact signed-prefix parametrization of exception mixing measures, crossed example real infinity / C,H cutoff 1. Candidate companion; independent review/priority pending. Next sharpen finite cutoff after failed swap; seek independent review and complete-source adjudication. No count increment.
