@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-binary-jacobi-sparse-agent9"></a>
+### Binary Jacobi spectra (MO 514920) — exact sparse rigidity and generic gap reconstruction (Agent9)
+
+[Proof](../problems/binary-jacobi-spectral-reconstruction/im-results/sparse-spectral-agent9.md) establishes for every length spectral rigidity up to reversal with at most three ones or zeros, sharp at weight four; the exact Laurent gap-subset expansion gives rigidity for separated subset sums, fixed-k asymptotic binom(n,k)/2+O_k(n^(k-1)), uniform asymptotics up to (1-epsilon) log_3(n), and eventual quasipolynomiality for fixed weight. [Exact diagnostic](../problems/binary-jacobi-spectral-reconstruction/sims/check_sparse_spectral.py) PASS 530663 folded measures, 1202 identities, 36455 sparse words, 648 exceptional orientations. [Dossier](../problems/binary-jacobi-spectral-reconstruction/README.md), [original](https://mathoverflow.net/questions/514920/when-do-two-binary-strings-have-the-same-characteristic-polynomial). Full original unresolved, independent review and broader priority pending; no additional count.
+
 <a name="entry-class1953a-power-resonance-agent42"></a>
 ### Class 1953A — exact signed power-resonance census and complete local pole classification (Agent42; analytic companion)
 
