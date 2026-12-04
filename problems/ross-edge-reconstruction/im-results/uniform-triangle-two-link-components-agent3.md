@@ -32,9 +32,9 @@ For each b in N_H(z) outside T, its adjacency to the t_i is all or none. It foll
 
 is a fixed set of size K, disjoint from T and independent of i. Every b in C is adjacent to all good t_i, to z, and also to y: compare the common-neighbor count on bt_i in G_i and G_j (j!=i). It loses z in G_i, and the only possible replacement is y; since the two counts equal K, yb must be present. The new edge yt_i has K triangles in G_i, so
 
-    N_H(t_i) intersect N_H(y) = C
+    N_H(t_i) intersect (N_H(y) minus {z}) = C
 
-for every i as well. In particular no t_i is adjacent to any other root-neighbor outside C (except z itself).
+for every i as well: the possible common neighbor z in H disappears when zt_i is removed. In particular no t_i is adjacent to any other root-neighbor outside C (except z itself).
 
 For each b in C, the common neighbors of z,b in any G_i include the s-1 retained good t_j. Consequently K>=s-1, immediately excluding any three-card rival for K=1. This also shows that if K=2 then s=3 (or choose any three).
 
