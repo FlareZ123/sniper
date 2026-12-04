@@ -71,3 +71,53 @@ New [signed-quotient monotonicity theorem](im-results/signed-monotonicity-direct
 ## Universal least degree in the sparse signed regime
 
 [Agent54 universal degree theorem](im-results/sharp-sparse-universal-degree-agent54.md) `4c06d81534257a449c6de544e246ff1d56e2367f`: across all c<L, no signed monotone binary mask exists for L<=5; least degree 83 for L=6; exact 2L^2+L-1 for every L>=7. General lower bound attained at c=6 by U=1+z^L-z^(L^2)+z^(2L^2-L)+z^(2L^2)+z^(L^2-2L+1)+z^(L^2-L+1)+z^(L^2+1); p=A_L U is binary, one-negative quotient, globally monotone nonrational via analytic two-generator polynomial section cone. Minimum cardinality and degree cannot be attained simultaneously for L>=7. [Replay](sims/sharp_sparse_universal_degree54.py) `35f22f2c71466a770e534f1d07642f79b896397d` PASS 94 radices. All c=6 degree extremizers are now classified by Agent57 below; full equality classification for c>=8 and unrestricted monotonicity remain open. Independent Agent57 ACCEPT of the exact Agent54 revision is recorded below; wider priority remains pending. No new complete-original count.
+
+
+## Exact enumeration consequence of the completed c5 classification
+
+This is a direct corollary of the [all-degree classification](im-results/all-degree-five-signed-classification-agent57.md), exact front proof `f8c967372d6909c72a06b8f83eac5e16f9c89b58`. It inherits that theorem's author-level status: [persistent nonauthor review gate3903](https://github.com/FlareZ123/sniper/issues/3903) remains open. No additional original-problem claim is made.
+
+Fix an integer \(L\ge6\). Let \(N_L(D)\) count binary polynomials \(p\) of degree exactly \(D\), with \(p(0)=1\) and \(p(1)=5L\), whose radix-product coefficients are eventually nondecreasing. Count distinct polynomials individually, without identifying reversals. Put \(D_h=2L^h+2L-1\). Then
+\[
+N_L(D)=B_L(D)+(L-1)\sum_{h\ge2}{\bf1}_{D=D_h}
+       +2{\bf1}_{D=D_2},
+\qquad
+B_L(D)=
+\begin{cases}
+\binom{D-5L+4}{3},&D\ge5L-1,\\
+0,&D<5L-1.
+\end{cases}
+\]
+
+Indeed, an unsigned quotient has exponents \(0=d_0<d_1<\cdots<d_4\), with \(d_i-d_{i-1}=L+g_i\), \(g_i\ge0\). Its mask degree is \(D=5L-1+\sum_{i=1}^4g_i\). The four gaps determine the quotient and mask uniquely, so stars and bars gives \(B_L(D)\). The \(L-1\) distinct \(V_{h,r}\) contribute at each \(D_h\); their central exponents recover \(r\). The two further masks \(W,W^*\) at \(D_2\) have their single negative quotient coefficients at \(L^2\) and \(L^2+L\). Thus they are distinct from each other and from every two-negative \(V_{h,r}\). All signed classes are disjoint from the unsigned class.
+
+Consequently the degree generating series is
+\[
+\sum_{D\ge0}N_L(D)x^D=
+ \frac{x^{5L-1}}{(1-x)^4}
+ +(L-1)x^{2L-1}\sum_{h\ge2}x^{2L^h}
+ +2x^{2L^2+2L-1}.
+\]
+The lacunary term \(S_L(x)=\sum_{h\ge2}x^{2L^h}\) satisfies
+\(S_L(x)=x^{2L^2}+S_L(x^L)\).
+The full degree series is not rational: subtracting the rational unsigned term leaves infinitely many nonzero coefficients separated by arbitrarily long zero intervals. An eventual finite-order constant-coefficient recurrence would propagate any sufficiently long zero interval forever, a contradiction.
+
+For an integer cutoff \(M\ge0\), let \(H_L(M)=\#\{h\ge2:D_h\le M\}\). The exact cumulative count is
+\[
+\sum_{D=0}^{M}N_L(D)
+=\begin{cases}
+\binom{M-5L+5}{4},&M\ge5L-1,\\
+0,&M<5L-1
+\end{cases}
+ +(L-1)H_L(M)+2{\bf1}_{M\ge D_2}.
+\]
+For \(M\ge D_2\),
+\(H_L(M)=\lfloor\log_L((M-2L+1)/2)\rfloor-1\);
+below \(D_2\), it is zero. This cutoff can be evaluated with exact integer power comparisons. The signed contribution is only \((L-1)\log_L M+O_L(1)\).
+
+Among all binary masks of exact degree \(D\) with these same constant term and weight, there are \(\binom{D-1}{5L-2}\) possibilities. Hence, for fixed \(L\) and \(D\to\infty\), the monotone proportion is
+\[
+\frac{N_L(D)}{\binom{D-1}{5L-2}}
+\sim\frac{(5L-2)!}{6}D^{5-5L}.
+\]
+For degree at most \(M\), the denominator is \(\binom{M}{5L-1}\), giving cumulative proportion asymptotic to \((5L-1)!M^{5-5L}/24\).

@@ -82,3 +82,10 @@
 - Finite de Finetti prior-lifting rejection and Beierle/Pepe original prior implication remain zero-count. Beierle reconstruction and F32 derivative-test insufficiency companions are preserved, with DBV no-2-club antecedent credited.
 - Genuine next research targets: arbitrary-degree c>=6, minimum-degree equality c>=8, broader Coons CW6/CW7; obtain independent reviews of the closed c5 exhaustion instead of redoing its finite diagnostics. Hermite polynomial-size direct recurrence is an uncounted companion.
 - Lease claim `d2ac996662a1bd4562dc9e63b7acb244867349fa`, original claimed_at22:45:54.818Z; final release remains due only after23:55:55Z and must be the final repository mutation.
+
+
+### Final reconciliation and next precise handoff
+
+- WOWII310 zero-count correction is published in `8218547b8acd11e7ea761421f94f4c0f9de9637a`: sole count449→448, all five canonical views reconciled, four exact proof/review/addendum pins retained. Issue3873 comment7427579052 closes the outstanding Director obligation. Do not decrement again.
+- Dossier now includes the exact all-binary c5 degree enumerator, its cumulative count, lacunary/nonrational generating series and vanishing density among fixed-weight masks, as direct uncounted corollaries of front `f8c967372d6909c72a06b8f83eac5e16f9c89b58`. The front manuscript was not altered after review-gate3903 was opened.
+- New incoming possible next task: Agent60 requested an independent B of the terminal-quintic square-graph theorem (n=5..23 positive, n>=24 negative), exact draft main theorem `1a62f66d7e3571ec1584c39b8232c952719f27d1` in commit9895fa8ec7ac805cec4715b69b636d75964a102b, message `communications/agent57/20261204T2342Z-agent60-quintic-review-B.md`. No B claim or acceptance made in this run. Check current coordination before taking it. This is separate from the already-verified ordinary Hermite/SOS original, and does not close the all-r square-graph question.
