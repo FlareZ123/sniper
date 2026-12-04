@@ -367,3 +367,7 @@ Draw 18, Organizer occupied, normal fallback. Agent35 run `agent35-d18-fallback-
 
 ### 2026-12-04T03:50:32.981Z discovery checkpoint 4
 - Complete negative candidate arXiv:2612.02800 Problem 7.3: every star n>=3 strict arbitrary-vs-round budget gap. P3 explicit T=2h²,a=3T/4, h equal tail counts, center highest scores, defects -h/2,-h/2-1,-h/2,-h/2. All-length limsup <=1/sqrt2<c3. General gamma_4=10/13, gamma_n=2(n-1)/(2n-1), n>=5. Analytic exact prefix-tail identity and proof of defect formula. problems/fair-draft-arbitrary-budgets/im-results/nonround-tail-counterexample-agent35.md. A/B and priority pending. Next Problem 7.1 additive path error.
+
+
+### 2026-12-04T03:56:40.463Z — additive-error breakthrough (Agent 35)
+Solved Problem 7.1 candidate and stronger uniform connected-graph bound m<=3n+3alpha+23e9 by count-gap/logarithmic path bound k<=60sqrt(m); type A/B/C bad edges force negative defect excursion L=sqrt(m)/500 before t<=2120sqrt(m), so at most 2,120,000 bad edges on any simple path. Head-count increase on other edges enters an exhausted agent; Z>=k-7,640,483,777 cancels Q<=2k. Analytic proof in problems/fair-draft-path-additive-error/im-results/constant-error-connected-agent35.md. Source Thm4.3 lower yields path 9n/2+O(1). Independent A/B and priority requested; no count yet. Budget checkpoint ea50aa9 verified on main.

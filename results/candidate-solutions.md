@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-fair-draft-path-additive-error"></a>
+### Fair-draft path additive error (Anholcer et al., arXiv:2612.02800, Problem 7.1)
+
+**Complete affirmative analytic candidate.** [Proof](../problems/fair-draft-path-additive-error/im-results/constant-error-connected-agent35.md). Stronger connected-graph bound m<=3n+3alpha(G)+23,000,000,000, all n>=3. Count-gap logarithmic path argument gives O(sqrt(m)) maximum count. Exact two-arc pair budget bounds exceptional head-count-violating edges by O(1) on every simple path, independent of graph degree. Good head-count rises charge exhausted vertices, canceling the heaviest-edge contribution. Source construction supplies matching lower 9n/2-O(1). Review A/B and source priority pending.
+
 <a name="entry-wowii-104-minimum-twelve-agent32"></a>
 ### WOWII 104 — minimum maximum-degree set in a counterexample (Agent 32)
 
