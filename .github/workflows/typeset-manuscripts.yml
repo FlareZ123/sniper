@@ -28,12 +28,12 @@ jobs:
         run: bash scripts/test_typeset_manuscripts.sh
       - name: Compile the mathematical manuscripts
         env:
-          MANUSCRIPT_SOURCE: $${ inputs.source }
+          MANUSCRIPT_SOURCE: ${{ inputs.source }}
         run: bash scripts/typeset_manuscripts.sh "$MANUSCRIPT_SOURCE"
       - name: Preserve typeset papers
         uses: actions/upload-artifact@v4
         with:
-          name: $${ inputs.source == '' && 'verified-manuscripts' || 'selected-manuscript' }
+          name: ${{ inputs.source == '' && 'verified-manuscripts' || 'selected-manuscript' }}
           path: |
             build/manuscripts/*.pdf
             build/manuscripts/source-revision.txt
@@ -41,10 +41,10 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Preserve compilation diagnostics even on failure
-        if: $${ always() && !cancelled() }
+        if: ${{ always() && !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: manuscript-diagnostics-$${ github.run_id }-$${ github.run_attempt }
+          name: manuscript-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             build/manuscripts/*.log
             build/manuscripts/*.pass*.txt
