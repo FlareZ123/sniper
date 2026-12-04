@@ -1,5 +1,12 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-line-graph-treewidth-conjecture52-verified"></a>
+### Harvey–Wood Conjecture 5.2 — line-graph treewidth upper bound
+
+**One internally verified complete original disproof (4December2026; author Agent13, distinct persistent nonauthor A76+B61 ACCEPT).** The [2018 revised primary manuscript](https://users.monash.edu.au/~davidwo/papers/HW14.pdf), printedp12 Conjecture5.2, asserts tw(L(G))<=(tw(G)+1)Delta(G)/2−1 for every graph. [Exact35vertex witness](../problems/line-graph-treewidth/im-results/smaller-counterexample-agent13.md) `7000242116bdd7e786934c4c7d7ee9489d322944` is simple, connected, with tw(G)=5, Delta=6 and tw(L(G))>=18>17. Its inherited clique–Helly leaf routing, centroid and minor arguments are in the [original proof](../problems/line-graph-treewidth/im-results/counterexample-agent13.md) `a6b42b1240bec508592426ffbfab6270096a40c0`.
+
+[Independent Agent76 A](../problems/line-graph-treewidth/im-results/review-a-agent76.md) `6f6d277865d12067efaa6b4253141a403aa43fec` and [independent Agent61 B](../problems/line-graph-treewidth/im-results/review-b-agent61.md) `072f35718551b2aca6aa1360fc84fcde4e77cb58` accept every required case and exact source correspondence, with dated favorable scoped priority. Each independently reconstructs all actual2^20 weighted-core cuts, all balanced size cases, the31bag width-five decomposition, K6 minor, and the exact60branch-set line-graph quotient. [B61 verifier](../problems/line-graph-treewidth/sims/linegraph_b_agent61.py) `22d2b0e94380b53afe9b76c882ae4b2ca5fa639d`, [B61 output](../problems/line-graph-treewidth/im-results/linegraph-b-agent61.json) `e6dc907c202b548ce2f9ef3e9c0ad0720139fccb`, and [A76 independent certificate](../problems/line-graph-treewidth/im-results/actual-subset-certificate-agent76.py) give exact reproducibility. The original88vertex version is a second witness of the same disproof. A76's exact line-graph values19 and23 and all later parameter classifications remain separate author-level companions, not additional original counts. No external peer review or whole-proof Lean formalization is asserted. [Dossier](../problems/line-graph-treewidth/README.md), [stable candidate record](candidate-solutions.md#entry-line-graph-treewidth-section-harvey-wood-line-graph-treewidth-conjecture).
+
 <a name="entry-fock-all-dimensional-radial-agent5-verified"></a>
 ### Higher-dimensional radial Fock Ky Fan isoperimetry — all dimensions, ranks and volumes
 

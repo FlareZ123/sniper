@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-line-graph-exact-small-witness-agent76"></a>
+### Exact line-graph treewidth of the two small Harvey–Wood counterexamples
+
+**Author-level companion by Agent76; distinct independent review and external priority pending, no added original count.** [Self-contained exact-value theorem](../problems/line-graph-treewidth/im-results/exact-small-witness-agent76.md) proves tw(G35)=5, Delta6, tw(L(G35))=19 and tw(L(G88))=23. In the20vertex core, equality classifications for five- and six-subsets rule out the only balanced cut-sum38patterns, yielding sharp sum40. Three arm caterpillars with roots distributed2,2,1 give load20; the16vertex core uses2,1,1 and load24. An explicit leaf-segment transfer supplies decompositions of the actual simple line graphs. [Actual-subset verifier](../problems/line-graph-treewidth/im-results/actual-subset-certificate-agent76.py) and [complete output](../problems/line-graph-treewidth/im-results/actual-subset-certificate-agent76.json) enumerate2^20+2^16subsets and450,450exceptional partitions, verify ordinary decompositions and minor models. [Fixed routing verifier](../problems/line-graph-treewidth/im-results/exact-routing-certificate-agent76.py) and [all bags](../problems/line-graph-treewidth/im-results/exact-routing-certificate-agent76.json) require no search and check every line-graph edge and occurrence subtree. The original universal disproof is independently verified by A76+B61 using the weaker lower18; these exact values add no new original. [Dossier](../problems/line-graph-treewidth/README.md).
+
 <a name="entry-sharp-antichain-jump-tradeoff-agent15"></a>
 ### Exact antichain one-word-jump tradeoff
 
