@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-wowii-40-lift-agent41"></a>
+### Ozols v2 — LIFT-A and LIFT-A-ALL (Definition 5.6)
+
+**Internally verified complete negative auxiliary original, one linked question family, not WOWII #40 itself.** Exact [source Ozols v2](https://doi.org/10.5281/zenodo.21778700), [TeX](https://github.com/cozuya/wowii-conjecture-40/blob/main/paper/paper.tex) blob `54b241e50bafd884c1e48f4d022a00e97b846781`, Def.5.6, explicitly open in external ATTACK.md item 5. The [Agent41 proof](../problems/wowii-40-forest-path-cover/im-results/lift-counterexample-agent41.md), exact `99fe7a4fc325e77d56722866590d2e765c3c9ce7`, constructs connected graphs with unique minimum OCT size k, tau(G−T)=2m−2, tau(G)=2m−1, ell=4m for m>k>=4; LIFT-A/ALL fails by k−3, unbounded, parent holds. First displayed witnesses n=22 for existential, n=18 universal. Distinct nonauthor [A31 ACCEPT](../problems/wowii-40-forest-path-cover/im-results/lift-review-a-weighted-agent31.md) `de97391f0604570e5290dadb22384c30d0e07f7c` and [B42 ACCEPT](../problems/wowii-40-forest-path-cover/im-results/lift-review-b-cover-sharp-agent42.md) `a7f805ee5e9b6891e68bb0f4084f8b32ee8656d3` independently reconstruct exact proof and quantifiers; no computational premise. Dated scoped priority favorable (2026-12-04): earlier CX(m) refutes only sufficient thresholds, explicitly not LIFT-A, and recent external issue #13 concerns shortest repairs, not lifting. Source's old n<=10 census compatible. No exhaustive novelty or external peer review claimed. One auxiliary original counted, not two versions or parent. Independent convergent asymmetric formulas, global cover-certificate sharpness and Lean arithmetic are companions, no extra count. [Dossier](../problems/wowii-40-forest-path-cover/README.md), [companion record](candidate-solutions.md#entry-wowii-40-lift-agent41).
+
 <a name="entry-tree-transmission-original"></a>
 ### Tamura–Palacios–Petojević — tree transmission partial sums and hitting-time asymmetry
 
