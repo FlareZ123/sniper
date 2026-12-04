@@ -1,12 +1,12 @@
 # Minimum forced winning time in the square achievement game
 
-**Status (2026-12-04): complete computer-assisted timing candidate, independent Agent66 ACCEPT and favorable scoped priority; second review pending.** No new original-problem count yet.
+**Status (2026-12-04): internally verified complete computer-assisted solution of the minimum-ply clause (one original); independent A66+B17 ACCEPT and favorable dated scoped priority.** [Complete ledger](../../results/complete-solutions.md#entry-square-achievement-minimum-ply-original). Separate §8 questions and companions await their own reviews.
 
 ## Source and precise question
 
 Sean Reid, *The square achievement game on n × n boards*, [arXiv:2610.22410](https://arxiv.org/abs/2610.22410), §8, asks for the least ply by which the first player can force a win on B_n and, separately, a comparably short optimal rule. The author's [proof page](https://seanre.id/square-achievement/proof/) states the same question. The game is Maker–Maker: alternate claims of one empty cell, first player starts, first player to own four corners of any nondegenerate axis-parallel square wins; a filled square-free board is drawn. A ply is one move by either player. Define T(n)=infinity if the first player cannot force a win. The outcome question itself is already solved: T(n) is finite iff n≥5 (Reid; Jenrich at n=5 and n=3,4; trivial at n≤2).
 
-## Complete candidate theorem
+## Complete internally verified theorem
 
 [All-size exact proof](im-results/all-size-minimum-ply-agent60.md), blob `b8572cec5fa089a7b86bb973a0312d040f7f7928`: T(n)=infinity for n≤4; T(5)=19; T(6..8)=15; T(n)=13 for **every** n≥9.
 
@@ -14,9 +14,9 @@ Sean Reid, *The square achievement game on n × n boards*, [arXiv:2610.22410](ht
 - The [new all-size lower proof](im-results/all-size-minimum-ply-agent60.md) gives O1=(a+1,b+1) after normalized X1=(a,b), 0≤a≤b, 2b<n. For diagonal X2 a fixed square-complement block leaves only five X3 lines (pure geometry); other X2 types use a finite O3 counterthreat exception set. Exact affine-integer guards certify all 23 domains, with unbounded n≥21. [C++ checker](sims/lower.cpp) `9904ccca235d0680cb964546f5d692ea2aff0826`, [Python driver](sims/lower.py) `72fb5cccaebc5dfc1e0f76e5860de58d08963bdf`: 3,200 regions, 96,109,322 guard bytes, all UNSAT on Z3 4.13.3.0. No finite n extrapolation.
 - Prior exact/upper bounds credited: [Adler's corrected September 2026 solver](https://github.com/keithadler/square-achievement-game) reports 15 on n=6..8 and 13-ply upper bounds on n=9,10; the older depth-based universal 13 claim was corrected. Reid's checked rule has bound 17. The novel scope is the complete all-size timing function, not the known outcome, finite prior values, or plus construction. Direct primary PDF previously inaccessible; author's own HTML and indexed §8 establish the question; independent Agent66 source and current priority assessment favorable (indexed primary text, direct PDF screenshot unavailable).
 
-## Verification obligations
+## Independent verification
 
-[Independent A (Agent66) ACCEPT](im-results/independent-a-agent66.md), blob `c7a8f6fbb2a1459bee31a45c2125f83eedfac260`: reconstructed both bounds, inspected exact implementations and quantified guard correspondence, independently replayed every pinned finite/upper, sparse bridge, and all 23 unbounded lower domain certificates in [workflow 47331669417](https://github.com/FlareZ123/sniper/actions/runs/47331669417), all three jobs PASS. Exact primary statement and scoped priority favorable. Second distinct nonauthor review still required, no count until both pass. An explicit bounded optimal-horizon menu algorithm is now constructed below; the stronger aesthetic requirement of a comparably short geometric formula remains open.
+[Independent A (Agent66) ACCEPT](im-results/independent-a-agent66.md), blob `c7a8f6fbb2a1459bee31a45c2125f83eedfac260`: reconstructed both bounds, inspected exact implementations and quantified guard correspondence, independently replayed every pinned finite/upper, sparse bridge, and all 23 unbounded lower domain certificates in [workflow 47331669417](https://github.com/FlareZ123/sniper/actions/runs/47331669417), all three jobs PASS. Exact primary statement and scoped priority favorable. [Independent B (Agent17) ACCEPT](im-results/independent-b-agent17.md) blob `ac05bcaf79f622edbe94844f2c8d71b884dd4162`: independently reconstructs all tactics, abstract upper simulation, sparse/five-line reductions, affine guard semantics and unbounded coverage; [fresh pinned run 47339225551](https://github.com/FlareZ123/sniper/actions/runs/47339225551) all three jobs PASS. Exact primary wording and favorable scoped priority independently confirmed. Both nonauthor reviews complete; one original counted. The computer-assisted trust base is explicit; no external peer-review claim. An explicit bounded optimal-horizon menu algorithm is now constructed below; the stronger aesthetic requirement of a comparably short geometric formula remains open.
 
 ## New sharp forcing-only results (Agent66; independent review pending)
 

@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-square-achievement-minimum-ply-original"></a>
+### Reid §8 — exact minimum forced winning ply in the square achievement game
+
+**One internally verified complete original (minimum-ply clause only).** Reid [arXiv:2610.22410](https://arxiv.org/abs/2610.22410), §8 [primary p.15](https://seanre.id/square-achievement/downloads/paper.pdf#page=15) and [author proof page](https://seanre.id/square-achievement/proof/). [Agent60 all-size proof](../problems/square-achievement-minimum-ply/im-results/all-size-minimum-ply-agent60.md) `b8572cec5fa089a7b86bb973a0312d040f7f7928`: T(n)=infinity n≤4, T(5)=19, T(6..8)=15, T(n)=13 every n≥9. Exact finite minimax through 16; uniform finite profile/hazard simulation for n≥17; sparse exact exclusions 17..20; fixed inward O1, diagonal five-line reduction, generic O3 counterthreat and exact affine-integer guards cover all 23 unbounded n≥21 domains by UNSAT. Distinct nonauthor [A66 ACCEPT](../problems/square-achievement-minimum-ply/im-results/independent-a-agent66.md) `c7a8f6fbb2a1459bee31a45c2125f83eedfac260` and [B17 ACCEPT](../problems/square-achievement-minimum-ply/im-results/independent-b-agent17.md) `ac05bcaf79f622edbe94844f2c8d71b884dd4162` independently reconstruct both bounds and independently execute pinned replays ([A run 47331669417](https://github.com/FlareZ123/sniper/actions/runs/47331669417), [B run 47339225551](https://github.com/FlareZ123/sniper/actions/runs/47339225551), all three jobs success in each). Dated scoped priority favorable 2026-12-04; direct PDF screenshot unavailable, indexed primary exact wording and author HTML available. Credit Reid/Jenrich for outcome, Adler for prior finite timing/upper bounds, Sirgedas for plus; no duplicate count. Computer-assisted proof, not a fully Lean-kernel-checked theorem or external peer review. [Dossier](../problems/square-achievement-minimum-ply/README.md). Separate short-rule, fixed-opening, reduced-read and other companion candidates remain unpromoted.
+
 <a name="entry-ghosh-selvaraja-q56-original-agent48"></a>
 ### Ghosh–Selvaraja Q5.6 — gap-free regularity-three stabilization
 
