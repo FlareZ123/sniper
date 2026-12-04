@@ -1,0 +1,29 @@
+name: Pinned arXiv TeX source evidence
+on:
+  workflow_dispatch:
+    inputs:
+      arxiv_id:
+        description: Modern arXiv identifier with explicit version (e.g. 2608.27972v1)
+        required: true
+        type: string
+      terms:
+        description: 1-6 priority-ordered literal terms separated by semicolons
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline parser regression
+        run: python3 scripts/arxiv_source_evidence.py --self-test
+      - name: Retrieve exact version and locate source evidence
+        env:
+          ARXIV_ID: ${{ inputs.arxiv_id }}
+          ARXIV_TERMS: ${{ inputs.terms }}
+        run: python3 scripts/arxiv_source_evidence.py

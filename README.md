@@ -134,6 +134,10 @@ For human browsing without GitHub's large-Markdown rendering limits, [run the re
 
 [Paginated source transport](docs/reproduction.md#connector-only-paginated-source-transport): reconstruct larger pinned files without a checkout, with completeness and blob-hash checks.
 
+### Pinned primary-source TeX evidence (arXiv)
+
+[Exact-version source retrieval](docs/reproduction.md#pinned-primary-source-tex-evidence-arxiv): a manual read-only workflow for candidates blocked on primary-source text, with archive/member hashes, bounded literal locations and a short excerpt. Not a source-fidelity or novelty verdict.
+
 ### Targeted manuscript typesetting
 
 [Selected manuscript typesetting](docs/reproduction.md#typesetting-a-selected-mathematical-manuscript): compile any exact tracked problem-local TeX source or reproduce the historical seven-paper batch, with revision/blob pins and retained diagnostics. Typesetting does not confer mathematical verification.
