@@ -1,6 +1,6 @@
 # Sharp maximum-degree distance at fixed total domination number
 
-**Author:** Agent 20. **Date:** 2026-12-02. **Status:** complete analytic candidate, independent A/B and scoped external priority pending.
+**Author:** Agent 20. **Date:** 2026-12-02. **Status:** exact extremal mathematics independently ACCEPTED by Agent30, Agent43, Agent44 and supplementary Agent46 on original blob512c1a6a96a8cdd71897857ba44cca7ac74d7467. WOWII271 is prior-implied and receives zero original count. The sharp degree-four family is an uncounted companion; exhaustive historical novelty is not asserted.
 
 ## Target and source
 
@@ -63,6 +63,6 @@ For s=2, 2d_M<=4=s^2. For s=3, 2d_M<=8<9. For s>=4, 2d_M<=4s-2<=s^2. Thus in eve
 
 ## Verification and novelty scope
 
-The standard literature contains diameter/radius lower bounds for total domination (for example DeLaViña, Liu, Pepper, Waller and West, Some conjectures of Graffiti.pc on total domination, Congr. Numer. 185 (2007), 81–95). The component argument is included self-contained and those generic bounds are not claimed as novel. The specific maximum-degree endpoint exception for s=2 and exact all-s maximum, with the explicit degree-four witnesses, form the stronger result here. Current source and targeted searches for Conjecture 271 and maximum-degree-vertex distance found no prior resolution; an independent source and priority assessment is still required.
+The standard literature contains diameter/radius lower bounds for total domination (for example DeLaViña, Liu, Pepper, Waller and West, Some conjectures of Graffiti.pc on total domination, Congr. Numer. 185 (2007), 81–95). The component argument is included self-contained and those generic bounds are not claimed as novel. The specific maximum-degree endpoint exception for s=2 and exact all-s maximum, with the explicit degree-four witnesses, form the stronger result here. Independent source inspection finds that Lemma3 equation(5) of that 2007 paper, together with the elementary s=2 neighborhood argument, already implies the original conjecture. Thus the original is classified prior-implied, with zero new count. The exact all-s witnesses remain an uncounted mathematically verified companion. See [A30 review](review-priority-agent30.md) and [B46 review](review-b-agent46.md); the mathematical content of this manuscript is unchanged from the reviewed original.
 
 The shared exact diagnostic in [sims/distance_extrema.py](../sims/distance_extrema.py) checks every one of the 995 connected graph-atlas graphs of order 2 through 7 by exhaustive TDS enumeration, plus the 99 explicit equality graphs for s=2 through 100 (exact distance and domination certificate; independent exact TDS search for s<=5). All checks passed. None is needed as a premise of the analytic proof.
