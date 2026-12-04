@@ -86,3 +86,23 @@ w=Q(91,125);v=Q(43,125)
 W=w-(w-v)*Q(13,15)**3
 assert W==Q(67223,140625) and W/w==Q(67223,102375)<Q(175,256)
 print('PASS exact multiplicative-route obstruction',W,W/w)
+
+# Full actual T minimum for every m>=6: thirteen scalar sign certificates.
+V1=[Q(0),Q(3,4),-Q(1,3),Q(7,108)]
+T=[Q(0)]+[w0*(-1)**(j+1)*Q(comb(6+j,j),6**j) for j in range(1,6)]
+Tv=add(T,scale(V1,-1))
+assert Tv[0]==0
+assert Tv[1:]==[Q(1080,20736),-Q(4176,20736),Q(4200,20736),-Q(2310,20736),Q(847,20736)]
+negative=bernstein(Tv[1:],Q(1,2),Q(1))
+assert negative==[-Q(3101,331776),-Q(5671,331776),-Q(863,41472),-Q(1777,82944),-Q(359,20736)]
+assert all(c<0 for c in negative)
+E=add(add([Q(1),-Q(1)],scale(power([Q(1),-Q(1)],2),Q(1,2))),scale(power([Q(1),-Q(1)],3),Q(1,6)))
+D=add([Q(0),Q(1)],scale(E,Q(1,3)))
+J=add(scale(mul(D,add([Q(13,16),-Q(1,3)],scale(T[1:],-1))),16),[Q(0),-Q(1)])
+assert J==[Q(2160,23328),Q(19080,23328),-Q(41616,23328),Q(31308,23328),-Q(38980,23328),Q(16863,23328),-Q(7392,23328),Q(847,23328)]
+positive=bernstein(J,Q(0),Q(1,2))
+assert positive==[Q(5,54),Q(685,4536),Q(2561,13608),Q(16247,77760),Q(702311,3265920),Q(119845,580608),Q(157993,870912),Q(408491,2985984)]
+assert all(c>0 for c in positive)
+assert Q(29,144)-Q(175,1728)>Q(1,10)
+assert Q(125,9216)<Q(11,432)
+print('PASS thirteen exact Bernstein coefficients proving actual T minimum for m>=6')
