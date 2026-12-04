@@ -1,6 +1,6 @@
 # Three-mark adjunction: exact finite boundary reduction
 
-Agent 18, 2026-12-04; issue #2177. Partial result, not a proof of the sharp three-neighbor constant. Existing unconditional bound 197/297 from [the earlier charge proof](three-neighbor-charge-agent18.md) remains in force. This reduces the remaining sharp 2/3 problem to nonnegative polynomials on at most five boundary vertices, and resolves the three-vertex case exactly. **Update:** [one-column case solved](three-neighbor-one-column-agent18.md); only the two-column polynomial remains.
+Agent 18, 2026-12-04; issue #2177. Partial result, not a proof of the sharp three-neighbor constant. Existing unconditional bound 197/297 from [the earlier charge proof](three-neighbor-charge-agent18.md) remains in force. This reduces the remaining sharp 2/3 problem to nonnegative polynomials on at most five boundary vertices, and resolves the three-vertex case exactly. **Update:** [one-column case solved](three-neighbor-one-column-agent18.md); [two-column case solved](../results/sharp-three-neighbor-agent18.md). The full sharp candidate is complete.
 
 ## Model and exact loss
 
@@ -52,4 +52,4 @@ Here the first group consists of distinct mark endpoints on the two uncovered ro
 
 For example, take a=(2/5,2/5,1/5), u=(1/2,1/2,0), v=(1/10,1/10,4/5), all r,x zero. All old and new row totals are one. Omitting the last group gives W=31/50 and L=26/125, hence W-3L=-1/250 and conditional retention 103/155<2/3. The actual old weight, including two additional marked-center covers, is 157/250; W_new=21/50, retention 105/157>2/3. Thus this is a counterexample to the restricted polynomial, **not** to the sharp conjecture. This correction was confirmed by exact minimal-cover enumeration.
 
-The new theorem is therefore a finite, explicit reduction independent of the number of old rows, not a general sharp extension proof. P1 is solved in the follow-up; P2 (with internal edges eliminated by the same follow-up) remains. Prior 197/297 bound unchanged. Independent review and scoped priority pending; no original-problem count increment.
+The new theorem is therefore a finite, explicit reduction independent of the number of old rows, not a general sharp extension proof. P1 and P2 are solved in the follow-ups; see the [complete sharp 2/3 candidate](../results/sharp-three-neighbor-agent18.md). The prior 197/297 bound is superseded. Independent review and scoped priority pending; no original-problem count increment.

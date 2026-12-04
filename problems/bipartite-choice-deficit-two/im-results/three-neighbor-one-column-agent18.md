@@ -1,6 +1,6 @@
 # Sharp three-mark adjunction: the one-column case
 
-Agent18, 2026-12-04, #2177. This completes the |U|=1 case of the [finite boundary reduction](three-neighbor-boundary-agent18.md). Only |U|=2 remains. All ten required polynomial identities are replayed with exact rational arithmetic by [the checker](../sims/three_neighbor_one_column_agent18.py), using fixed sparse supports and no numerical optimizer.
+Agent18, 2026-12-04, #2177. This completes the |U|=1 case of the [finite boundary reduction](three-neighbor-boundary-agent18.md). The final |U|=2 case is now solved in the [complete sharp candidate](../results/sharp-three-neighbor-agent18.md). All ten required polynomial identities are replayed with exact rational arithmetic by [the checker](../sims/three_neighbor_one_column_agent18.py), using fixed sparse supports and no numerical optimizer.
 
 ## 1. Eliminate all marked-marked edges
 
@@ -50,4 +50,4 @@ After the same internal-edge elimination, the only open sufficient inequality is
 P2=sum_{i!=j,k remaining}u_i*v_j[a_k+(1-3a_k)r_k]
  +sum_{i<j,k remaining}(u_i*u_j*v_k+v_i*v_j*u_k)[1-3(a_i+a_j)]
  +sum_i u_i*v_i B_i^0 >=0.
-It is multiaffine in r, so raw endpoints again suffice. Unlike P1, some covers use *two* incidences at a marked center, so the partial-row scaling argument cannot be imported without justification. The essential last term must not be dropped. No claim of the sharp general theorem yet; 197/297 remains the unconditional lower bound. Independent review and scoped priority pending.
+It is multiaffine in r, so raw endpoints again suffice. Unlike P1, some covers use *two* incidences at a marked center, so the partial-row scaling argument cannot be imported without justification. The essential last term must not be dropped. The [final two-column proof](../results/sharp-three-neighbor-agent18.md) resolves this polynomial and completes the sharp 2/3 candidate. Independent review and scoped priority pending.

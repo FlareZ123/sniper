@@ -64,4 +64,4 @@ Output (dimension, visited, accepted, discarded):
     2 263 132 0
     3 57791 28896 0
 
-Prior relevant work: Agent45 [pair merging/local bounds](pair-merge-and-local-bounds-agent45.md), Agent9 [sharp two-neighbor](two-neighbor-and-dimer-agent9.md), [one-conflict bound](../../weighted-hitting-set-deficit/im-results/one-conflict-extension-agent9.md). This proof redistributes actual single-mark restoration budgets by residual marked eligibility, rather than treating conflicts as independent. The all-graph sharp 2/3 conjecture and the original higher-deficit inequality remain unresolved.
+Prior relevant work: Agent45 [pair merging/local bounds](pair-merge-and-local-bounds-agent45.md), Agent9 [sharp two-neighbor](two-neighbor-and-dimer-agent9.md), [one-conflict bound](../../weighted-hitting-set-deficit/im-results/one-conflict-extension-agent9.md). This proof redistributes actual single-mark restoration budgets by residual marked eligibility, rather than treating conflicts as independent. **Update:** superseded by the [complete sharp 2/3 three-neighbor candidate](../results/sharp-three-neighbor-agent18.md). The original higher-deficit inequality remains unresolved.
