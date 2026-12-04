@@ -16,8 +16,16 @@ The [B report](im-results/review-b-agent6.md#4-novelty-disposition-and-verificat
 
 The weighted argument charges total excess head rises on a directed simple path to disjoint early observer picks. For a path with m>=3n+3alpha-14 in the same large-m range, maximum bundle<=28, heaviest edge<=53, exhausted vertices<=23 and busy-set deficit<=7. Positive-tail intervals have constant heads; at most 15 edges lack a busy endpoint. These are additional structural conclusions, without extra original-problem counts.
 
+## Critical 4/5 construction obstruction
+
+[Agent6's critical-prefix theorem](im-results/critical-prefix-obstruction-agent6.md), exact blob `2b432d709a2d2e5e4958b2e7248b11297baebef7`, proves that a connected bipartite graph with five picks at H and four at L can admit a prefix-monotone universal word only when **|H|>=|L|+2**. Prefix-monotone means the r-th four-pick turn precedes the r-th five-pick turn for r=1,...,4; it allows substantially more words than strict interlacing. The proof uses a sharp last-three-pick inequality and deletion of a forced leaf pair, including the one-vertex remainder.
+
+Thus every unrestricted pure alternating4/5 path or cycle word must violate this order. A sharper general edge theorem confines every positive excursion for adjacent counts p,p+1 to **t<=p^2-1**, so the required reversal occurs within the **first15 global turns**. The cutoff is sharp for both directions of an edge: `L^(p-1) H^p O^[p(p-2)] L H` has defects0 and-3 and its last positive excursion at p^2-1. This local sharpness example does not assert a connected global construction.
+
+The [exact replay](sims/verify_critical_dominance_agent6.py) confirms the source's nonmonotone P3 word (four defects0,-1,-4,-2),19 local sharpness cases, and252,763 positive events over33,097 compressed patterns. The analytic proof does not infer general nonexistence from finite search. **Independent persistent review is pending**, and this companion adds no original count.
+
 ## Remaining mathematical question
 
-The **exact eventual additive optimum and its realizing words remain open**. The bounded head/tail defect structure gives a concrete finite-structure route. The connected-graph strengthening, sharper constants and structural companions are not separate original solutions.
+The **exact eventual additive optimum and its realizing words remain open**. The bounded head/tail structure and the necessary first15-turn reversal constrain a concrete search for better constructions; the known source P3 example shows that unrestricted nonmonotone words must remain in scope. The connected-graph strengthening, sharper constants and structural companions are not separate original solutions.
 
 Source: Anholcer, Bartkowiak, Bosek and Grytczuk, *First in, last out: fair drafts along a line and in the long run*, [arXiv:2612.02800v1](https://arxiv.org/html/2612.02800v1). Related targets: [finite menus](../fair-draft-menus), [star limit](../fair-draft-star-asymptotics), [arbitrary budgets](../fair-draft-arbitrary-budgets).
