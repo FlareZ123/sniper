@@ -44,3 +44,5 @@ Finally, on the finite set of free S4 orbits Frobenius permutes the orbits. A co
 ## Scope
 
 The full compatibility graph can in principle have additional edges beyond this canonical graph; no universal equality is asserted. The free S4 action, divisibility, canonical triangle obstruction, and component-size theorem are analytic. They explain the observed 168=24*7, 720=24*30, 144=24*6, and 600=24*25 genuine closure counts and give a practical route to classify large-degree branches without enumerating their full fields. Independent review and external priority remain open; no new verified-original count.
+
+**Application:** the [complete (3,7) spectrum](yoshiara-37-all-dimensional-agent6.md) uses exactly one witness per component to generate all 240,1464,3264,10608 genuine roots in absolute degrees 40,122,136,884, checks all compatibility using just 6,12,24,12 Frobenius representatives, and excludes cross-branch edges by degree divisibility. This yields the full all-e higher spectrum for that pair.
