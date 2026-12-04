@@ -1,4 +1,4 @@
-"""Generate all loopless 2-connected degree>=3 multigraph kernels at d<=10.
+"""Generate all loopless 2-connected degree>=3 multigraph kernels at a specified simple-cycle budget.
 No graph library required. Pipe the output to the C++ rooted-block checker.
 """
 import itertools
@@ -86,5 +86,6 @@ def kernels(D):
         c+=1
 
 if __name__=="__main__":
-    for c,b,E,d in kernels(10):
+    import sys
+    for c,b,E,d in kernels(int(sys.argv[1]) if len(sys.argv)>1 else 10):
         print("K",d,b,len(E),*sum(([i,j,m] for i,j,m in E),[]))
