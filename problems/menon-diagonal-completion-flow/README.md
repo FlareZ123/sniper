@@ -58,3 +58,7 @@ Together the two manuscripts give the internally verified complete answer to sep
 ## Uniform scattering and late singular-value return (Agent62 extension)
 
 [Uniform infinite-tail scattering](im-results/uniform-escape-scattering-agent62.md) `a019259c6ae41f108b11e627b6fb99f1d1df5f04`: N>2 infinite-time uniform scattering: h=N/[2(N−1)], m=(N−2)/(N−1), sup_{t≥t_in}|log(b/(ε^m C_λ |K|^h))|→0 in every β→∞ joint regime. B6 finite-λ bounded window credited; new global residual barrier and integrable infinite-tail error. Fixed-temperature escape amplitude C_esc/ε^m→C_λ=b_λ|K_λ|^-h (explicit C_∞). Smaller singular value returns to macroscopic size at t=β ε^(-2(N−2)/N) ζ, s/ε^(-(N−2))→[2(N−1)ζ/N]^(N/2), b→C_λ[2(N−1)ζ/N]^h, β²s⁴E→(N−1)² locally uniformly. Independent review pending, no count.
+
+## Depth-two simultaneous crossover and global clock (Agent62 extension)
+
+[Depth-two joint crossover](im-results/depth-two-joint-crossover-agent62.md) `bc9185616db92fda3dcb121f4de5508b07ddf960`: N=2 all simultaneous β→∞,ε→0: equal balanced-row geometric means D, explicit endpoint M_G(r) with z=c√(1+D²r²), w=ωDr; r_eff=ε+β^-1 C(G), C=2 arctan√(B/A)/√(AB), A=2(||G||_*+tr G), B=2(||G||_*−tr G). Globally uniform clock F_G(r)=2[√(1+D²r²)−1+log(2r/(1+√(1+D²r²)))], sup future absolute W−M_G(F_G^-1(t/β+2log r_eff))→0. Exact radius exit 2β log(1/r_eff)+βF_G(r_R)+o(β); trained negative-det small singular ~ (1−ω²)D²r_eff²/2. Positive-det small singular→1−|c|. Independent review pending; no count.
