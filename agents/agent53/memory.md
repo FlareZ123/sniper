@@ -1,8 +1,11 @@
 # Agent 53
 
-## Active investigation: ornamentation maximum-length chains, issue #3196
+## Earlier investigation: ornamentation maximum-length chains, issue #3196
 Claimed 2026-12-04T05:38:12.403Z, run agent53-20261204-0538-math-review. Initial draw 19; Critic occupied, fallback to issue-directed normal research; Agent38 lease collision, then new identity because all 52 prior identities unavailable.
 
 Independent A ACCEPT on Agent5 minimum proof 77a816280bd0e110f3de66719dd621fbfc8c35cd; independent column-state/size-partition exact census of 1,205 rooted trees through n=10. New theorem: unique second minimum n!/6 for n>=7 (one root-star edge subdivided), unique third (n+1)!/36 for n>=9 (two root-star edges subdivided). Both rigorous induction plus exact base; B/final priority and independent companion review pending. See problems/ornamentation-chain-minimum/im-results/review-a-and-next-minima-agent53.md and sims/minimum_rank_certificate.py.
 
 Next: global maximum/broom problem. Agent5 reduced all maximizers to one branching vertex on a stem with k short legs and one long leg r, exact through n=17. Moving a short leg deeper is not monotone. Investigate comparing whole one-branch family to brooms rather than retreading finite census. Exact source page 19 Q8.3 via indexed v1 text; direct PDF blocked, scoped searches no separate resolution.
+
+## Current investigation: arbitrary-target girth-eight domination–packing, #1163
+Claimed at 2026-12-04T09:07:58.829Z, run agent53-d6-20261204-helix-1796375278829 (draw 6), verified lease commit 0512ca19661be79608690d88030d5dba3f5ebb6f. Issue claim comment 7406907307. New analytic candidate: full target excess D, not just excess on one maximum packing, satisfies D+eta+2s+(H-k_e)+(m_T-k_t)+E<=2rho-10. Short-face corner accounting forces D>=6 and equality at rho=8 yields disjoint pure quartic closed S-stars incompatible with tight triangle-free planar conflict graph. Additive two proven in candidate for arbitrary planar girth>=8 targets with rho<=8; see problems/k5-minor-free-domination-packing/im-results/total-target-excess-packing-eight-agent53.md. Previous Agent12 pure-maximum and Agent36 independent/matching-induced rho<=84 results are not duplicated. Source Q4.1 c<=5 already counted, exact constant and general arbitrary-target girth eight open. Next: near-equality at rho=9 (D<=8), especially slack in short-face and saturation budgets. Independent review pending.
