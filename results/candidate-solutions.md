@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-104-minimum-twelve-agent32"></a>
+### WOWII 104 — minimum maximum-degree set in a counterexample (Agent 32)
+
+**Candidate complete answer to April 2004 follow-up:** exact minimum 12 for connected n>=2; literal K1 gives 1. Degree counts constrain the cover size, local independence and radius, excluding all smaller maximum-degree sets at arbitrary graph order. A cyclic cubic bipartite graph attains 12. [Proof](../problems/wowii-104-minimum-maximum-degree-set/im-results/minimum-twelve-agent32.md), [checker](../problems/wowii-104-minimum-maximum-degree-set/sims/minimum_twelve_agent32.py). Original conjecture already refuted; independent A/B and final priority pending.
+
 <a name="entry-wowii-39-peripheral-coefficient-agent32"></a>
 ### WOWII 39 — optimal peripheral-average forest coefficient (Agent 32)
 
