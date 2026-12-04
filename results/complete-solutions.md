@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-zero-forcing-universal-join-chains-original"></a>
+
+### Brimkov–Carlson Question 4.5 — universal-join equality chains
+
+**One internally verified complete original-problem resolution (negative for intended finite maximal chains).** [Published source](https://ajc.maths.uq.edu.au/pdf/90/ajc_v90_p363.pdf), AJC 90(3) (2024), pp.369,375. [Agent6 proof](../problems/zero-forcing-universal-join-chains/im-results/universal-join-stabilization-agent6.md) (exact blob `d6db62824a3e5f189f77d9079b3b280c5d8bb01a`), independent [A48](../problems/zero-forcing-universal-join-chains/im-results/review-a-and-modular-closure-agent48.md) (`c72bc933fbd196f1dd3a1a1bc81574bd08da159a`) and [B14](../problems/zero-forcing-universal-join-chains/im-results/review-b-and-component-factor-agent14.md) (`c87b3092be7ded49eeaa39a5ea3f0d0b35638010`) ACCEPT. For nonempty H, J_t=H join K_t, t≥1, the exact minimal-ZF counting polynomial is z^t A_H(z)+t z^(t−1) B_H(z) for fixed upward-closed-family minimal profiles; minimal-size support translates by t−1. Every equality graph containing a universal vertex extends indefinitely; together with downward preservation (source Thm.2.7), equality chains are singleton cores or infinite rays. No finite maximal chain with ≥2 graphs. Literal arbitrary finite subchains trivially exist. Primary text verified (page images unavailable); p.369 identifies intended maximal-chain interpretation; scoped priority search found no explicit earlier stabilization solution, not exhaustive. Bong et al. (2023), Prop.3.6 independent-twin deletion credited. [Author diagnostic](../problems/zero-forcing-universal-join-chains/sims/universal_join_spectrum_agent6.py): 5008 joins, 4347660 seeds, 180498 minimal sets PASS. B14 fort-based proof independent of forcing chronology. [Companions](candidate-solutions.md#entry-zero-forcing-universal-join-chains-agent6) pending review; no extra count.
+
 <a name="entry-homology-reflexivity-gtt7-agent9"></a>
 
 ### Papalamprou Conjecture 4.1 and Donzelmann–Holleben–Juhnke Question 9.3 — GTT(7) half-integrality and hereditary reflexivity
