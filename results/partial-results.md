@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-liu-sparse-monotonicity-agent6"></a>
+### Liu Problem 6.2 — 3-sparse stable thickening and independent missing singletons (Agent6)
+
+[Partial analytic proof](../problems/closed-convex-neural-c4/im-results/sparse-monotonicity-thickening-agent6.md) `b0900afa19fa386c7d0785dd54d5a4390e93efed`: small uniform Minkowski thickening of a compact 3-sparse realization creates only missing pairs whose singleton endpoints are both present. Thus if there are no such free-endpoint holes, each single nonmaximal addition preserves closed convexity; local protection and selective-thickening criteria also suffice. Tree-cover disk blocks and their orthogonal join give a closed-convex realization for every locally good 3-sparse code with independent missing-singleton neurons. Any counterexample must add a pair touching a missing singleton, have a free-endpoint hole, and have co-occurring missing-singleton neurons. General case remains open; independent review and priority pending, no verified-count increment. [Dossier](../problems/closed-convex-neural-c4/README.md).
+
 <a name="entry-binary-plaquette-rectangle-agent31"></a>
 ### Binary plaquette marginals — complete rectangle-rotation decomposition (Agent31)
 
