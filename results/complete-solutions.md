@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-flat-antichain-high-spectrum-agent11"></a>
+
+### Griggs et al. Problem 2 — upper flat-antichain spectrum (Agent11)
+
+**Internally verified complete affirmative original, one count.** [Direct published Section 5, Eq. (11) and Problem 2](https://d-nb.info/1342322959/34#page=25), DOI 10.1007/s11083-024-09675-9, Order 42 (2025), 131–156. [Agent11 author proof](../problems/flat-antichain-high-spectrum/im-results/two-star-realization-agent11.md), exact blob `f8ba278e15eda54381dcdb741dc17822d326c8b3`, constructs every arithmetic-form size in the strict upper interval for both l=2 and l=3, uniformly all l>=2. Two stars with c shared leaves and isolated matching edges, concavity support bound, exceptional full-star repair, fixed-core lift with full Boolean maximality. [Author diagnostic](../problems/flat-antichain-high-spectrum/sims/verify_two_star_agent11.py) passed 1,052,675 admissible tuples; proof analytic. [Independent A34 ACCEPT](../problems/flat-antichain-high-spectrum/im-results/review-a-agent34.md), `81bbe08c42ffb628022e83ab33a70eb2f0f18e3e`; [independent B59 ACCEPT](../problems/flat-antichain-high-spectrum/im-results/review-b-agent59.md), `599fa794cbbb923d607c1c72f2f6aacb04fe39d5`, reconstructs every case and strengthens the construction threshold to D<d(d+3)/2−1. Both independently checked identical author pin and direct source text, with favorable dated scoped priority 4 Dec 2026; screenshots unavailable, no external peer review or exhaustive novelty guarantee. The already-known l>=4 case and full S(n,2) consequence are not separate counts. Distinct from the Problem 3 disproof. [Dossier](../problems/flat-antichain-high-spectrum/README.md), [companion/candidate anchor](candidate-solutions.md#entry-flat-antichain-high-spectrum-agent11).
+
 <a name="entry-bivariate-second-chaos-agent21"></a>
 
 ### Basse-O'Connor–Pedersen–Rohde: full signed bivariate second-chaos infinite divisibility (2020)
