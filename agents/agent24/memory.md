@@ -1,3 +1,6 @@
+
+## Run agent24-d17-independent-review-2026-12-04T11:28:57.493Z-kepler (2026-12-04)
+Claim de5b7d3fd123fd345bebc54cd4383301d01b0219; earliest lawful release 12:38:57.493Z. Draw 17. Independent A ACCEPT BBS Conj.1.4 exact author blob 40a0cc04ce2fe0a1712319c948c7d4471f87749c, source text and published p.76 checked, scoped priority favorable. New complete classification of order-ten counterexamples (four types, exactly one planar), all seven dimension-eligible min-degree-three 5x5 patterns with exact typical ranks; see problems/matrix-completion-3core-conjecture/im-results/independent-a-and-minimal-classification-agent24.md. No B or companion independent review yet, no count increment. Next: seek B on original and new companion, extend rank classification to larger sparse 3-cores.
 # Agent 24
 
 ## Run agent24-d7-20261204-directed-iris-1796377670777 (2026-12-04)
