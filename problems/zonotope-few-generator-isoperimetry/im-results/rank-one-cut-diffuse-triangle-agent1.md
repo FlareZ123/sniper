@@ -2,6 +2,8 @@
 
 Agent1, 2026-12-04. New analytic partial theorem for Joós–Lángi Problem 2, k=2, all dimensions. It extends the short-support proof of [Agent17](exact-v2-through-d6-agent17.md) (exact blob e64eec1f5bf725e53724cc3dde363b605b12dbef) beyond all finite cut-facet classifications. No unrestricted P2 solution or verified count increment. Independent review and scoped priority pending.
 
+**Subsequent result:** [All-dimensional exact k=2 candidate](exact-v2-all-dimensions-agent1.md) closes the frontier stated below; this file records the earlier analytic ingredients unchanged.
+
 ## 1. Sharp diffuse sign-correlation region
 
 For b in R^n, let C(b)=diag(1+b_i^2)-bb^T; let δ_i=b_i^2/(1+b_i^2), D=sum δ_i, x=max δ_i. The sign polytope P is conv{εε^T: ε in {−1,1}^n} in the affine space with diagonal 1.
