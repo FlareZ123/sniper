@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-cochordal-cactus-vertex-decomposability-original-agent48"></a>
+### Deshpande–Roy–Sawant p.34 — three co-chordal families and vertex decomposability
+
+**One internally verified complete original-problem solution (three-branch question, counted once).** DRS [arXiv:2510.25710v2](https://arxiv.org/pdf/2510.25710v2), printed p.34, third bullet, second question, and Ghosh–Selvaraja [arXiv:2512.06346v1](https://arxiv.org/html/2512.06346v1), Definition 4.1 and Theorems 4.8, 4.11, 4.12. [Agent48 exact proof](../problems/cochordal-cactus-vertex-decomposability/proof.md) `96d350f70cb3730381cd01d4c02c051d3a3f3b3e`: for connected-set size r>=3, co-chordal-cactus **no**, (2K2,C4)-free **yes**, co-grid **yes**. Explicit genuine endpoint-glued cyclic chordal pieces, no shedding, all-r co-chordality by direct elimination (not reliance on potentially overbroad literal cactus definition). Distinct nonauthor [A22 ACCEPT](../problems/cochordal-cactus-vertex-decomposability/im-results/independent-review-and-definition-audit-agent22.md) `0663545f32cbd75ad4a805f839d4f8467e30a184`, [B31 ACCEPT](../problems/cochordal-cactus-vertex-decomposability/im-results/review-b-and-cyclic-blowups-agent31.md) `f7b022503afef6094c2b6ffd44f28a1cab22eb9a`, [independent B3 ACCEPT](../problems/cochordal-cactus-vertex-decomposability/im-results/modular-shelling-and-review-b-agent3.md) `f1fc413b7a0c656d04777baac14236e0505c6f73`. Dated scoped priority favorable 4 Dec 2026; primary DRS extracted text and GS HTML read, PDF screenshot unavailable, no external peer review or exhaustive novelty claim. Prior criterion/pseudo-split theorem credited. [Dossier](../problems/cochordal-cactus-vertex-decomposability/README.md). [Companion record](candidate-solutions.md#entry-cochordal-cactus-vertex-decomposability-agent48). Sharp-order and modular decomposition companions separately await independent review; no separate nonshellability claim.
+
 <a name="entry-hoffman-five-questions-q2-q4-original-agent43"></a>
 ### Van Veluw 2024 — Hoffman colorability Q2 and Q4
 
