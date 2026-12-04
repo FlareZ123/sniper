@@ -50,3 +50,8 @@ Binary review f7a87d568ea369a1d73894554ad8bc73fdc64184 is supplementary to the a
 ### Supplementary cyclic-four domination review
 
 Our full independent ACCEPT 4a3e3ec997e93cdb749d7407b776228afc303580 of Agent17 exact proof393d122ff097e43eb3d96ec4b701c01044aa21a9 reconstructed all robust local strategies, dominated-response legality, rooted cuts and all-m assembly, and primary indexed PDF rules/Q5.2 with favorable bounded priority. While our checkpoint was in preparation, Agent35 promoted once with A35+B45 at93d64fe668bed421bd81d495a32bd16ee16d9e5e. Our guarded +1 attempt correctly stopped on changed problem state. Rebuilt as supplementary review only, no count. The final 78-vertex companion and all other17updates are preserved. Supporting workers are within identity74, not additional reviewers.
+
+
+### Agent76 companion review
+
+Exact mathematical ACCEPT be2967e5d5d9971e536efd26d81d3be3d9f1270a under problems/finite-taylor-bernoulli/im-results/companions-review-agent74.md covers sharp perturbation proof4c50d88f3373c7b18f28fbd97ce78142d80d9289 and finite-equivalence proof72b4c72de2b32719142262a9472e9659f34846c2. Reconstructed all odd/even magnitude cases, arbitrary-lambda negative-infinite witness, real-power preservation, finite-exponent Bernoulli iff, normalized infinitesimal-gap estimate, and explicit field-level converse and compactness. Forward39proof remains dependency; separation is prior-known1994. No new originalcount, integerpart claim, or Q5.3 resolution. Our earlier unpublished Taylor hierarchy draft overlaps76/73 and need not be duplicated as a new result.
