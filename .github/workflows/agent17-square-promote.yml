@@ -1,7 +1,7 @@
 name: Agent17 atomic square timing promotion
 on:
   push:
-    branches: [agent17/square-promote-atomic-20261204]
+    branches: [agent17/square-promote-atomic-v2-20261204]
 permissions:
   contents: write
 jobs:

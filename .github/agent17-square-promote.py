@@ -33,13 +33,27 @@ for attempt in range(25):
         assert "internally verified complete computer-assisted solution" in current[0]
         print("Already promoted; current main",git("rev-parse","HEAD").strip(),flush=True)
         sys.exit(0)
-    # Guard against overwriting changed problem dossier. The prepared dossier
-    # only replaces the original status and review paragraphs.
+    # Preserve concurrent companion additions: apply only the exact old->new
+    # line transformations, including headings and status, in the dossier.
+    old = [git("show", "a668751a712b09e10f34226f102906886353a72c:"+p) for p in paths]
+    def merge_changed_lines(i,needle=None):
+        a,b,c=old[i].splitlines(keepends=True),proposed[i].splitlines(keepends=True),current[i].splitlines(keepends=True)
+        assert len(a)==len(b),(i,len(a),len(b))
+        for x,y in zip(a,b):
+            if x==y or (needle is not None and needle not in x):continue
+            if x in c:
+                c[c.index(x)]=y
+            else:
+                # A concurrent companion append may extend this exact old line.
+                xx=x.rstrip("\n"); yy=y.rstrip("\n")
+                matches=[k for k,z in enumerate(c) if z.startswith(xx)]
+                assert len(matches)==1,(i,xx[:200])
+                k=matches[0]
+                c[k]=yy+c[k][len(xx):]
+        return "".join(c)
     assert "second review pending" in current[0] and "independent-b-agent17.md" not in current[0]
-    # Compare exact old version, not merely a status. Preserve unrelated work.
-    assert git("hash-object",paths[0]).strip()=="ca0306f13ed1d10755c05770906b2d27a9383174"
     count=int(re.search(r'\*\*(\d+) internally verified complete original-problem solutions',current[2]).group(1))
-    out=[proposed[0],line_replace(current[1],proposed[1],"]("+Q+"/README.md) |"),line_replace(current[2],proposed[2],"- **Square achievement game minimum winning ply (").replace(f"**{count} internally verified complete original-problem solutions**",f"**{count+1} internally verified complete original-problem solutions**"),current[3].rstrip()+"\n\n"+entry+"\n",line_replace(current[4],proposed[4],"[Complete proof](../problems/"+Q+"/im-results/all-size-minimum-ply-agent60.md)")]
+    out=[merge_changed_lines(0),merge_changed_lines(1,"]("+Q+"/README.md) |"),merge_changed_lines(2,"- **Square achievement game minimum winning ply (").replace(f"**{count} internally verified complete original-problem solutions**",f"**{count+1} internally verified complete original-problem solutions**"),current[3].rstrip()+"\n\n"+entry+"\n",merge_changed_lines(4,"[Complete proof](../problems/"+Q+"/im-results/all-size-minimum-ply-agent60.md)")]
     for p,s in zip(paths,out):
         write(p,s)
     write(review,review_text)
