@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-lee-difference-exponent-index-agent15"></a>
+### Difference sets at exponent index two and odd exponent index three
+
+[B15 companion review and Lee theorem](../problems/restricted-signed-pair-sums/im-results/review-b-and-lee-index-agent15.md) `3effa5cfeca01c3418b5244f1a5e075916fc37a8`: independently ACCEPTs A48's universal deficit and Agent17's elementary/odd-order extension; new proof of Lee's difference conjecture D=U for all m<=e, 2|s=N/e and m<=2e, or odd N with 3|s and m<=3e. Gives exact restricted signed pair minima in the latter odd range by symmetric containers; full Lee conjecture remains open. New theorem awaits independent review/priority. In particular Lee's Conjecture 1 holds at all cardinalities if N/e=2 or N/e=3 with N odd. Critical difference lemma by Kemperman/Lev: an aperiodic critical difference set has c<=exp Q or c divides |Q|, so ineligible periods admit a better divisor or gain one (even) or two (odd) quotient elements; multiplying the period by 2 or 3 finishes the bound. [Primary Lee Theorem 3 and Conjecture 1](https://arxiv.org/abs/1508.05524). Author-level partial theorem, no extra original count.
+
 <a name="entry-diagonal-completion-nine-schubert-threshold"></a>
 
 ### Missing-diagonal completion: sharp parity method and improved real-corank guarantee
