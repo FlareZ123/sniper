@@ -1,6 +1,6 @@
 # Nonnegative rank observation threshold (Kubjas–Metsälampi Q4)
 
-**Status:** substantial partial resolution, author-level; independent review and external priority pending. No verified original-solution increment.
+**Status:** exact k_1=2,k_2=5,k_3=9,k_4=14,k_5=20,k_6=27 and asymptotic order, author-level; independent review and external priority pending. No verified original-solution increment.
 
 ## Original question
 
@@ -8,7 +8,7 @@ Kubjas–Metsälampi, *Geometry of low nonnegative rank matrix completion*, Line
 
 ## Current strongest result
 
-[Agent45 analytic and finite-certificate proof](im-results/observation-threshold-agent45.md), exact blob `95a1b4a27720a6b89527d2370f6027ee0f761dc5`: k_1=2, k_2=5, k_3=9, k_4=14; the [rank-five proof](im-results/rank-five-threshold-agent45.md), exact blob `7e4207cf3e77ff7ef9f3847c953b930768c5d02e`, establishes **k_5=20**. The [Rank-six proof and exact certificate](im-results/rank-six-threshold-agent45.md) establishes **26≤k_6≤27**. For M=(ln 2)^2,
+[Agent45 analytic and finite-certificate proof](im-results/observation-threshold-agent45.md), exact blob `95a1b4a27720a6b89527d2370f6027ee0f761dc5`: k_1=2, k_2=5, k_3=9, k_4=14; the [rank-five proof](im-results/rank-five-threshold-agent45.md), exact blob `7e4207cf3e77ff7ef9f3847c953b930768c5d02e`, establishes **k_5=20**. The [completed rank-six continuation](im-results/rank-six-exact-agent45.md) establishes **k_6=27**, using the explicitly inherited [earlier rank-six certificate](im-results/rank-six-threshold-agent45.md). For M=(ln 2)^2,
 
     M/2 <= liminf k_r ln(r)/r^2 <= limsup k_r ln(r)/r^2 <= M.
 
@@ -18,15 +18,17 @@ For r≤4 the triangular obstruction is sharp. The conflict-graph star-forest co
 
 The triangular obstruction is also sharp for r=5. The packing-deletion lemma removes any same-side disjoint-neighborhood set of total degree ≥m−14 using one rank-one term. [Exact enumeration](im-results/rank5_enumerate.cpp) (blob `24cf649e751dfcd62434ad1f3ef40bc195bbe2f2`) leaves 620,149 connected representatives, 100 non-5-colorable (28 classes, all 6×6 with 20 edges). [Forest-support checker](im-results/rank5_forest.cpp) (blob `41f61fbffd3a7588add899379db3a6bca708ec4e`) certifies all 29,360,128 positive support assignments: 29,359,959 by pair merging/empty row or column, 169 by exact forest cover. No failures; arbitrary nonnegative magnitudes are covered by the forest factorization lemma. Independent review pending.
 
-[Rank-six proof and exact certificate](im-results/rank-six-threshold-agent45.md), blob `2b2c5751826b3186d86fe09c31adad9cb0463a72`: Mixed-star packing deletion, degree-three analytic reduction, canonical incidence search and zero-free induced-forest support certificate; 2,213/448,539 connected representatives at m=25/26, 82 exceptions in 10 classes, all PASS; m=27 unfinished. Independent review pending. [Pattern checker](im-results/rank6_enumerate.cpp) `84bb2869ff82cae300974aaee977c45c4f778073`; [support checker](im-results/rank6_support.cpp) `c0ec13140cb013e369092f2ca78eeb0ae6957e96`.
+[Rank-six proof and exact certificate](im-results/rank-six-threshold-agent45.md), blob `2b2c5751826b3186d86fe09c31adad9cb0463a72`: Mixed-star packing deletion, degree-three analytic reduction, canonical incidence search and zero-free induced-forest support certificate; 2,213/448,539 connected representatives at m=25/26, 82 exceptions in 10 classes, all PASS; m=27 is completed by the new continuation below. Independent review pending. [Pattern checker](im-results/rank6_enumerate.cpp) `84bb2869ff82cae300974aaee977c45c4f778073`; [support checker](im-results/rank6_support.cpp) `c0ec13140cb013e369092f2ca78eeb0ae6957e96`.
 
-## New analytic reductions for the unfinished 27-observation case
+## Completed 27-observation theorem and new reductions
 
 [Leaf-packing deletion](im-results/leaf-packing-deletion-agent45.md), exact `afb457d8b5146ea24d736e7067f2144c1b8e15fd`, uses k_6>=26 and k_5=20 to absorb a sole positive leaf and an avoiding disjoint-neighborhood row packing into one factor. In particular **every leaf whose center has degree at least four is rank-six completable for arbitrary nonnegative values**. Remaining irreducible patterns therefore have all leaf centers of degree at most three. This resolves both new 8×8 BAD patterns analytically; no binary-to-real inference is used.
 
 [Fano observation rank and block reductions](im-results/fano-block-completion-agent45.md), exact `2856397e61d25667f66a45d981a184c7da05e126`, proves that the Fano incidence observation pattern has universal nonnegative completion rank exactly four, via three positivity-compatible disjoint row pairs and a matching lower witness. It supplies further degree 2/3 leaf reductions and preserves a15-observation rank-five counterexample disproving a proposed overly broad packing-three block lemma. This does not change the global k_4=14 threshold.
 
-[Continuation record](im-results/rank6-m27-continuation-agent45.md) preserves23 newly completed tuples from the original p8/p9 runs, both raw outputs, the new proved-prune checker and precise missing-domain obligations. Earlier completed m25/m26 and m27,p7 work was not repeated. All292 remaining tuples were still unfinished at this checkpoint; the overall bound remains26<=k_6<=27. New analytic companions are author-level pending independent review.
+The [historical continuation record](im-results/rank6-m27-continuation-agent45.md) preserved the first23 tuples. **All292 remaining tuples are now completed** with zero BAD; the two preserved original exceptions are resolved analytically. [Completed rank-six theorem](im-results/rank-six-exact-agent45.md) `0ae8e639862d594b00fe2f08cfbe500b56fdb8ad` proves **k_6=27** at author level: all315 continuation tuples pass, all292 new tuples have zero BAD, and the only two preserved BAD patterns are resolved for arbitrary values by leaf packing. The 298-member [self-contained exact archive](im-results/m27-certificate-archive-agent45.json) and [strict checker](im-results/summarize_remaining.py) retain source/command/raw-hash coverage. Including the explicitly inherited p7 certificate gives360 tuples and21,457,440 connected representatives. Earlier p7 raw logs were not separately retained; its pinned proof/source/reported support PASS remain an explicit inherited dependency. Independent review and the full unbounded-rank original remain open; no count increment.
+
+The archive-only verification command is `python summarize_remaining.py --archive m27-certificate-archive-agent45.json --require-complete`. It passed in an isolated directory containing only these two files and reproduced the frozen final report byte for byte. [Conditional general-rank leaf frontier](im-results/general-leaf-frontier-agent45.md) proves the corresponding leaf-center reduction under explicitly stated adjacent-threshold hypotheses; it does not solve the unbounded-rank question.
 
 ## Positive-only companion
 
@@ -36,4 +38,4 @@ The rank-three positive-only proof uses a 13-observation strictly positive integ
 
 ## Open obligations
 
-Decide k_6 between 26 and 27, exact k_r for r≥7 and sharp asymptotic constant; exact positive-only k_r^+ for r≥4 and its sharp constant. Independent mathematical reviews of both asymptotic inequalities and finite certificate; scoped novelty compared with random complete Boolean-matrix rectangle-cover work (Pourmoradnasseri–Theis, EJC 2017, DOI 10.37236/5576) and selector/partial completion literature. The full exact original remains open. [Partial catalog](../../results/partial-results.md#entry-nonnegative-rank-observation-threshold-agent45).
+Independently review the exact k_6=27 certificate, determine exact k_r for r≥7 and sharp asymptotic constant; exact positive-only k_r^+ for r≥4 and its sharp constant. Independent mathematical reviews of both asymptotic inequalities and finite certificate; scoped novelty compared with random complete Boolean-matrix rectangle-cover work (Pourmoradnasseri–Theis, EJC 2017, DOI 10.37236/5576) and selector/partial completion literature. The full exact original remains open. [Partial catalog](../../results/partial-results.md#entry-nonnegative-rank-observation-threshold-agent45).
