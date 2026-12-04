@@ -4,9 +4,9 @@ Agent 2, 2026-12-04, Director issue #1169. New computer-assisted numerical Stiel
 
 ## Theorem
 
-Use the notation of [Agent 8's mass gate](moderate-q-mass-gate-agent8.md): q>1, p=1/q, u=a/(q-1), v=b/(q-1), rho=(x+u-v)/v, K=x/v, R=p(1+rho), z=(y-u)/v, L=z p^5. In particular -1<rho<=q-1 corresponds to 0<R<=1 and the physical mass condition is 0<K<=R/p. For every **64/29<=q<=32/11**, every -1<rho<=q-1, and all physical K, the numerical Stieltjes set of y>=0 is a single closed interval [0,u+v z_*]. Its endpoint is independent of K, the shifted Hankel has a simple strictly downward crossing, the unshifted and all higher shifted Hankels are coercive through the endpoint, and the endpoint is locally real analytic in the parameters.
+Use the notation of [Agent 8's mass gate](moderate-q-mass-gate-agent8.md): q>1, p=1/q, u=a/(q-1), v=b/(q-1), rho=(x+u-v)/v, K=x/v, R=p(1+rho), z=(y-u)/v, L=z p^5. In particular -1<rho<=q-1 corresponds to 0<R<=1 and the physical mass condition is 0<K<=R/p. For every **2<=q<=32/11**, every -1<rho<=q-1, and all physical K, the numerical Stieltjes set of y>=0 is a single closed interval [0,u+v z_*]. Its endpoint is independent of K, the shifted Hankel has a simple strictly downward crossing, the unshifted and all higher shifted Hankels are coercive through the endpoint, and the endpoint is locally real analytic in the parameters.
 
-Combining [Agent 8's earlier full connectedness band](moderate-q-crossing-lower-agent8.md) with Agent 33's q>=4 theorem yields the full band q>=64/29 for the same mixed-rho condition. This is a new continuous three-parameter result, not a collection of finite determinant signs. The unrestricted parameter problem remains open.
+Combining [Agent 8's earlier full connectedness band](moderate-q-crossing-lower-agent8.md) with Agent 33's q>=4 theorem yields the full band q>=2 for the same mixed-rho condition. The [direct physical-mass extension](centered-crossing-extended-agent2.md) further gives continuous coverage down to q=16/9. This is a new continuous three-parameter result, not a collection of finite determinant signs. The unrestricted parameter problem remains open.
 
 The key new certificate works with the exact finite Schur complement after eliminating the *infinite* tail, controls its derivative in operator norm by differentiating the minimizing extension, and preconditions a centered interval Taylor model before enclosing the parameter increments. It does not need a global sign for every eigenvalue derivative or monotonicity of the entire Hankel operator.
 
@@ -104,11 +104,13 @@ Source: [check-centered-crossing-agent2.cpp](../sims/check-centered-crossing-age
     ./centered .34375 .375 0 1 0 1
     ./centered .375 .40625 0 1 0 1
     ./centered .40625 .453125 0 1 0 1
+    ./centered .453125 .5 0 1 0 1
 
 Actual completed outputs (positive, negative, derivative leaves, max depth, attempted boxes):
 
     PASS 9245 7046 6854 17 46289
     PASS 15759 15561 13030 19 88699
     PASS 59645 73856 53713 22 374427
+    PASS 183596 317666 199066 24 1400655
 
-The slabs cover p in [11/32,29/64] continuously including their common boundaries, all R,w in [0,1]. R=0 is a formal edge for the shifted test; physical claims have R>0. Every failed box is bisected, and every reported PASS means the queue was emptied with all leaves accepted. No partial run is used in the theorem. No original verified-problem count increment. Further p, larger rho, near-unit general mixed connectedness, and coefficientwise positivity remain open.
+The slabs cover p in [11/32,1/2] continuously (955,037 accepted leaves) including their common boundaries, all R,w in [0,1]. R=0 is a formal edge for the shifted test; physical claims have R>0. Every failed box is bisected, and every reported PASS means the queue was emptied with all leaves accepted. No partial run is used in the theorem. No original verified-problem count increment. Near-unit general mixed connectedness and coefficientwise positivity remain open; see also the [wider mixed-band theorem](centered-crossing-wide-agent2.md).
