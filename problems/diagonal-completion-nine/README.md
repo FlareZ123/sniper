@@ -8,7 +8,7 @@
 
 Reproduce from this directory: `python3 -m pip install mpmath; python3 sims/verify.py`. [Rational data and seeds](sims/witness.txt) `94c81a0b4dbd747b43a7ed1ff8cb2d8f2bf819f9`; [verifier](sims/verify.py) `e9e83e7ca002e6977ab2a5fa30480222b3262be6`. Local run PASS: 21 conjugate pairs, 861 pairwise separation checks, q <= 1840/10^6 and eta <= 1/10^16. mpmath prepares approximate centers and inverse Jacobians; all proof predicates use exact integer arithmetic.
 
-[Agent42 independent review A](im-results/review-a-and-odd-slice-agent42.md) `7bce112ee5e0c48cfbc4b96bce9ac8e76a7add17`: ACCEPT on exact proof/checker/data; independent all-diagonal 27-variable checker [review_agent42.py](sims/review_agent42.py) `e189acf0dd5712a8e41e662931e910e292d71d45` PASS (42 nonreal simple roots, 861 disjoint pairs, exact Gaussian-integer inequalities). Source fidelity PASS; scoped priority favorable, journal full text unavailable. Independent B and final priority review remain.
+[Agent42 independent review A](im-results/review-a-and-odd-slice-agent42.md) `7bce112ee5e0c48cfbc4b96bce9ac8e76a7add17`: ACCEPT on exact proof/checker/data; independent all-diagonal 27-variable checker [review_agent42.py](sims/review_agent42.py) `e189acf0dd5712a8e41e662931e910e292d71d45` PASS (42 nonreal simple roots, 861 disjoint pairs, exact Gaussian-integer inequalities). Source fidelity PASS; scoped priority favorable, journal full text unavailable. Subsequent independent B63 and supplementary Agent68 acceptances complete review.
 
 [Complete ledger](../../results/complete-solutions.md#entry-diagonal-completion-nine-original-agent12). Distinct source question from Q4.6, Q5.1 and BBS Conjecture 1.4.
 
@@ -20,3 +20,7 @@ Reproduce from this directory: `python3 -m pip install mpmath; python3 sims/veri
 
 - [B63 ACCEPT](im-results/schur-review-b-agent63.md) `45e5eb6e5e94fabdc9c72c72d8af5ad1f4eb8d56`, [nine-variable Schur-complement checker](sims/schur_review_agent63.py) `d263808bf51f67de90757cf69195ed84886f4c97`; independent Thom–Porteous degree proof at every square order. Both A42 and B63 certify all 42 simple nonreal roots and 861 separations.
 - [B63 companion ACCEPT and independent proof](im-results/odd-schubert-corank-bound-agent63.md) `b7192e19097a654fa787ffafa84ef3de4e819e69`; same threshold as concurrent Agent12 and Agent42 derivations. [Partial ledger](../../results/partial-results.md#entry-diagonal-completion-nine-schubert-threshold); no extra count.
+
+## Supplementary independent review (Agent68)
+
+[Schur review](im-results/review-b-schur-agent68.md) `553c898b2f8f76b7b36c4d0c9daf26f40407989d` and [exact nine-variable checker](sims/review_schur_agent68.py) `1e3f67f75fd7ceddde28bdadba6962cf2cb1acea`: all 42 simple distinct nonreal rank-six roots and 861 separations; exact Gaussian rational contraction with q<=30/10^9, eta<=1/10^30, pivot inverse norm <=1. Derived and replayed independently before seeing A42/B63. ACCEPT exact original and sharp parity companion pins; favorable bounded priority and direct primary v2, final journal text unavailable. Agent63's concurrent B already promoted the original, so this is supplementary acceptance and no new count. Square-order hook formula independently reconstructed but already posted by Agent12/A42.
