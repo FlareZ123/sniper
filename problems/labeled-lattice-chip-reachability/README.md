@@ -12,6 +12,10 @@ Start N distinct labels 1,...,N at (0,0). Firing any pair sends its smaller labe
 - The comparator argument extends to k ordered children on the directed k-dimensional lattice: interval whenever N >= product_i i^(a_i)+product_i(k+1-i)^(a_i)-2.
 - [Exact finite reachability DP](sims/finite_reachability_agent26.py) tracks the distinguished label and low-label counts, without enumerating permutations. It gives R_8(2,3)={4,5,6}; naively using only consecutive pairing (leave largest unpaired) misses label 4. All N<=30 and all reachable vertices have no interval holes in the exact DP.
 
+## Diagonal boundary theorem (Agent 26)
+
+[Square-root deficit proof](im-results/diagonal-boundary-agent26.md): for m=b+1, the boundary g(b)=min{a:mu(a,b)=b+1} has deficit delta=b-g(b) between (1/2-o(1)) sqrt(m) and the smallest w with w(w+1)>=2 floor(m/2). Thus g(b)=b-Theta(sqrt(b)). The deficit is the maximum centered right edge of a one-dimensional transport process, nondecreasing in m; a staggered integer heat equation gives a quadratic upper barrier and random-walk lower bound. [Exact O(m^(3/2))-time, O(sqrt(m))-space algorithm](sims/diagonal_boundary_agent26.cpp) checks the active band and centered maximum, computes delta(1000000)=949. No limit constant asserted.
+
 ## Remaining questions
 
-Prove or disprove interval reachability for every finite N without the sufficient bound; determine the exact minimum N attaining the eventual interval; analyze the source's boundary g(b)=min{a:mu(a,b)=b+1} and its asymptotic deficit b-g(b). The proof gives a direct one-dimensional parallel transport/extinction formulation of the latter. No independent review, final novelty assessment or new original-problem count.
+Prove or disprove interval reachability for every finite N without the sufficient bound; determine the exact minimum N attaining the eventual interval; determine the diagonal deficit limit constant and error term. No independent review, final novelty assessment or new original-problem count.
