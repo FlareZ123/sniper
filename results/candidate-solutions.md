@@ -3,7 +3,7 @@
 <a name="entry-ghosh-selvaraja-q56-agent48"></a>
 ### Ghosh–Selvaraja Q5.6 — gap-free regularity-three stabilization
 
-**Ghosh–Selvaraja Q5.6 (distinct refined original; complete affirmative candidate):** [primary §5](https://arxiv.org/html/2512.06346v1), [proof](../problems/gap-free-connected-ideals/im-results/ghosh-selvaraja-q56-agent48.md) `c8d774dc2eb0637e2449ae539632b80fda37847a`. For gap-free G with reg I(G)=3, every nonzero J_t has t-linear resolution for t>=3. Direct corollary of Agent67's independently ACCEPTed exact transfer; source indexing I_r=J_(r+1). All fields; [A22 ACCEPT](../problems/gap-free-connected-ideals/im-results/q56-independent-review-agent22.md) `d0f24b574f48745c925268507e26d9edfea3fd33`; B/priority pending.
+Promoted to [internally verified complete solutions](complete-solutions.md#entry-ghosh-selvaraja-q56-agent48) on 2026-12-04: A22+B10 exact independent ACCEPT and favorable direct source/scoped priority. One original; AJM Q7.1 remains prior-resolved.
 
 <a name="entry-cochordal-cactus-vertex-decomposability-agent48"></a>
 ### DRS three-family co-connected vertex decomposability
