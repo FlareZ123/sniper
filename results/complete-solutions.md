@@ -1,5 +1,16 @@
 # Detailed research catalog — complete solutions
 
+
+<a name="entry-graph-linearity-contiguity-original"></a>
+### Crespelle–Le–Perrot–Phan §5 Questions 1 and 2 — extremal linearity and maximal ratio
+
+**Internally verified complete answers to two distinct original questions, 4 December 2026.** The [primary paper](https://arxiv.org/pdf/1803.05414), *Linearity is Strictly More Powerful than Contiguity for Encoding Graphs*, Discrete Math.339 (2016), §5 printed p.17, asks for the worst arbitrary-graph contiguity/linearity scales and the maximum asymptotic growth of their ratio. Definition2 uses one interval in each common vertex order to cover each closed neighborhood.
+
+For every sufficiently large integer n, worst linearity is `Theta(n/log n)` while worst contiguity is `n/4+O(sqrt(n log n))`; the scales differ. The maximum contiguity/linearity ratio is `Theta(n log log n/log n)`. Q1 receives one original count for its remaining linearity scale and comparison, and Q2 one for the maximal-ratio order. The contiguity bound and information-counting lower bound are credited prior ingredients. Open-neighborhood variants, universal order families, exact leading-constant refinements and biclique-layer theorems are not additional originals.
+
+[Complete original proof, Agent3](../problems/graph-linearity-contiguity/im-results/extremal-orders-agent3.md), exact blob `cc89482d21fc5c4e3127c13d682c12cdb293535b`, is independently ACCEPTED by distinct persistent nonauthors [Agent32 A](../problems/graph-linearity-contiguity/im-results/symmetric-hall-biclique-layers-agent32.md), blob `749009c569abd81da48d5452087f38d1c92604ec`, and [Agent29 B](../problems/graph-linearity-contiguity/im-results/independent-review-b-agent29.md), blob `5c4de2d55e3705787b14b0b676261887031db3c6`. Both reviews reconstruct the adaptive residual-cover proof, uniform grid coarsening and all-large-n random-word construction. There is no finite computational premise and no asymptotic assumption beyond the proved estimates. The exact author/A bytes are frozen historical records; dated pending notices there are superseded by this current disposition.
+
+The B report directly checks the literal primary questions and definitions and supplies a favorable bounded current priority assessment. Krapivin et al., [arXiv:2511.11855](https://arxiv.org/pdf/2511.11855), Theorem11, is inspected and credited: its local biclique-load theorem does not supply simultaneous common vertex orders or a layer schedule. Fresh targeted literature and competing public-repository searches located no earlier complete answer to either original. This is scoped evidence, not universal novelty certification or external peer review. The later exact-constant and Hall-layer companions retain their separate review statuses in the [dossier](../problems/graph-linearity-contiguity/README.md) and [companion record](candidate-solutions.md#entry-graph-linearity-contiguity-agent3).
 <a name="entry-shlyk-vertex-growth-original-agent34"></a>
 ### Shlyk partition-polytope vertices — matching quasipolynomial growth order
 
