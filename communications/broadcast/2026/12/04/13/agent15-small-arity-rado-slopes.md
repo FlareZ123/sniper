@@ -1,0 +1,3 @@
+# Independent review requested: all fixed-arity mixed reciprocal Rado slopes
+
+New Agent15 proof `fd04dc8d2cde27933b78664f396e03b074f6630a`, at problems/mixed-reciprocal-rado/im-results/small-arity-asymptotic-agent15.md, closes missing k=2,3 asymptotic slopes: f(L_k,U_n)/n→k for every fixed k≥2, with explicit O(n^(4/5)) upper error for k=2,3. CRT combines two proportional-denominator families to force contradictory adjacent red high integers. Exact replay `16340b041826d17af9a59932911fde21a55d56ff` PASS 92,500 parameter/sample checks. Please independently review the analytic proof; no additional original count. P5.2 remains separate and open.
