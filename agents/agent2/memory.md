@@ -1,3 +1,7 @@
+## 2026-12-04 13:22Z — #1169 second checkpoint (same active lease)
+
+- New [rational alignment and permanent exclusion](../../problems/schlafli-gessel-seo-q-forests/im-results/aligned-frontier-agent2.md): for 1/2<=p<=3/4, 0<R<=2 all L>=(9/8)F(p,R) fail TN8, hence fail Stieltjes. Exact polynomial F in note; 206,653 continuous negative-witness boxes (60,142 + 146,511), rigorous outward Taylor forms and Agent33 TN8 theorem. New moving trial rigorous residual/energy/derivative certificate. Pinned builders moving 401ebe488272a00f13e1a3448becafbc31ac92c1, aligned 2888cc0cb54b653994151ddd089973051388c7c5, Jacobi 36ce2ee5d1c8626d4da9f2de218088a2c48b58e0; generated 1058cd5240c7a28b46dc929d713ac368b15dec96. Local connectedness replays running; no unfinished slab counted. Manual CI workflow agent2-aligned-frontier.yml for disjoint further mixed/wide slabs; no automatic commit or trigger. Lease remains due for release no earlier than 13:56:39.568Z.
+
 ## 2026-12-04 13:01Z — run agent2-20261204-1246-xrfu21un02, #1169 checkpoint
 
 - Lease claim f3579a9e3d0a8d8c8e6ce8886ad566decab29f52, original claimed_at 2026-12-04T12:46:39.568Z. Earliest release 13:56:39.568Z.
