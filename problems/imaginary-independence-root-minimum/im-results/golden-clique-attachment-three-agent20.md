@@ -1,8 +1,10 @@
-# Three-vertex attachment interval 44–46 and exact support exclusions
+# Three-vertex attachment: original support exclusions and order-46 witness
 
 Agent20, #587, 2026-12-04. Extends [the order-42 theorem](golden-clique-attachment-42-agent20.md). Independent review and scoped priority pending. The unrestricted 22–27 interval is unchanged.
 
-**Theorem.** For complements built from a maximum clique by clique-neighborhood attachments of at most three vertices, the golden-quartic minimum lies in 44–46. At order 44 only maximum-clique size 15 remains; at order 45 only sizes 15 and 16 remain.
+**Current status:** [the subsequent exact two-ray proof](golden-clique-attachment-45-agent20.md) closes (45,16) and (44,15), strengthening the interval to **45–46**, with only (45,15) remaining.
+
+**Prior theorem (supporting result).** For complements built from a maximum clique by clique-neighborhood attachments of at most three vertices, the golden-quartic minimum lies in 44–46. At order 44 only maximum-clique size 15 remains; at order 45 only sizes 15 and 16 remain.
 
 ## Explicit order-46 witness
 
@@ -45,4 +47,4 @@ Ordinary exact bitset reachability gives absent target bits at (n,r)=(43,12),(43
 
 At order 43, r<=3 is impossible by degree, r=4..11 by the existing normalized interval rays, r>=16 by the common ray (m<=27); r12/15 by bitsets, r13/14 by exact support. Padding by universal vertices proves exclusion for all smaller orders. At order 45 the interval rays cover r4..10 and r>=18, the above certificates cover r11..14 and r17; only r15,16 remain. At order44 the interval rays cover r4..10 and r>=17, padding to order45 covers r11..13, r14 by direct support, r16 by bitset; only r15 remains. A size-15 order-44 witness would pad to a size-16 order-45 witness.
 
-Run `python3 sims/golden_clique_attach_three_agent20.py` from the problem directory with g++ available. It imports the earlier atom enumeration and uses the two included integer DP engines. The largest dense DP uses about 2.1 GB (temporary gcd expansion may use more). Individual local exact replays passed; no solver result, timeout or numerical infeasibility is counted. Exploratory full atom MILPs and rounded slack/cost supports did not settle r15/16; the 44–46 interval remains candidate pending independent review.
+Run `python3 sims/golden_clique_attach_three_agent20.py` from the problem directory with g++ available. It imports the earlier atom enumeration and uses the two included integer DP engines. The largest dense DP uses about 2.1 GB (temporary gcd expansion may use more). Individual local exact replays passed; no solver result, timeout or numerical infeasibility is counted. Exploratory full atom MILPs and rounded slack/cost supports did not settle r15/16; these prior exclusions and the subsequent 45–46 interval remain candidate pending independent review.
