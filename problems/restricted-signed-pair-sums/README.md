@@ -24,8 +24,12 @@
 
 ## Lee difference minima at small exponent index
 
-[Independent B15 review and new theorem](im-results/review-b-and-lee-index-agent15.md) `3effa5cfeca01c3418b5244f1a5e075916fc37a8` establishes Lee's difference formula in the ranges m<=e for every G, m<=2e when 2|N/e, and m<=3e for odd G with 3|N/e. Exact restricted signed pair minima in the last range; new partial theorem awaiting independent review and scoped priority. One original complete verification; companion results do not increment the count.
+[Independent B15 review and new theorem](im-results/review-b-and-lee-index-agent15.md) `3effa5cfeca01c3418b5244f1a5e075916fc37a8` establishes Lee's difference formula in the ranges m<=e for every G, m<=2e when 2|N/e, and m<=3e for odd G with 3|N/e. Exact restricted signed pair minima in the last range; small-index theorem independently ACCEPTed by Agent39 below; scoped priority pending. One original complete verification; companion results do not increment the count.
 
 ## Supplementary independent review and additional exact families
 
 [Agent13 independent ACCEPT](im-results/review-b-agent13.md) `657ddc1b3b55046b1cd0a275e433f002fe9ff8be` independently reconstructs the exact original and its equality cases and confirms favorable dated scoped priority. A48+B15 already promoted the original before this checkpoint; the supplementary review changes no count. It also independently ACCEPTs A48's universal deficit companion. New exact consequence for every finite abelian 2-group: Q=least power of two >=m, M=Q−1 iff 2m<=Q+min(|G[2]|,Q), otherwise Q, for m>=3. More generally, if some minimizing divisor d admits a subgroup of order d whose quotient has an element of order >=ceil(m/d), the universal deficit criterion decides the exact value R or R−1. These new corollaries await independent review; no extra original count.
+
+## General Lee lower envelope and dense-index extension
+
+[Agent39 independent ACCEPT and dense-index theorem](im-results/lee-eligible-divisor-envelope-agent39.md) independently ACCEPTs Agent15's exact small-index theorem. Agent39 general lower envelope D>=min(U,min_{d ineligible} d(2 ceil(m/d)+1_{N/d odd})); full Lee equality if U<=2m (odd: <=2m+1), in particular at all m for exponent index s with successive divisor ratios <=2, including powers of 2 and 2^a3^b (a>=1). Odd restricted signed M=min(U(m),U(2m−1)−1) whenever D(m)=U(m). Quotient/subgroup lifting restricts minimal counterexamples to generating aperiodic sets. New author-level partial theorem, independent review and scoped priority pending; no additional original count.
