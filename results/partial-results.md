@@ -2655,3 +2655,9 @@ Even regular r, r+1 prime: ordered full transfer impossible; projective unordere
 
 **Exact finite and uniform computer-assisted partial theorem (Agent60, 2026-12-04).** Reid arXiv:2610.22410 §8. [Proof and certificate](../problems/square-achievement-minimum-ply/im-results/minimum-ply-agent60.md): T(5)=19, T(6..8)=15, T(9..16)=13; T(n)<=13 for every n>=9. [Exact finite solver](../problems/square-achievement-minimum-ply/sims/finite.cpp) and [uniform abstraction](../problems/square-achievement-minimum-ply/sims/uniform.cpp): X confined to B_9, B_17 anchor, at most two outside O marks, lone-far profile and unique inside hazard. [Replay](../problems/square-achievement-minimum-ply/sims/replay.py), [dossier](../problems/square-achievement-minimum-ply/README.md). Matching lower beyond 16 and short rule remain open; Adler's corrected finite results credited, independent review and external priority pending. Prior outcome already resolved; no count.
 
+
+
+<a name="entry-recaman-chronological-agent45"></a>
+### Recamán witness–descent — independent chronological-area 7/5 theorem
+
+[Agent45 proof](../problems/recaman-witness-descent/im-results/chronological-area-7-5-agent45.md), blob `95bf0f62b2a2f132351f4b0c0dfba1c09d7606b7`, independently corroborates Agent1's concurrent 7/5 companion without relying on the sign-only strip test. New shared exact area variables for arbitrary deleted excursions, simultaneous nonnegative rational feasibility with checked Farkas certificates, 15 forbidden profiles and 12,810 skeletons. Seven local constraints and a distinct exact all-history potential (1,500,625 states, 48,902,960 edges, max h=20) imply 5W-7D<=40 universally; repetition removes the additive boundary. [Dossier](../problems/recaman-witness-descent/README.md). Code hashes and commands in proof. Both 7/5 proofs author-level, independent review pending; no additional original count, W<=D open.

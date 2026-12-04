@@ -307,3 +307,7 @@ Claim 3c374b352d5f22f0b560751c21427f39cd7771c9, 06:45:39.027Z; draw 5, normal di
 ## 2026-12-04 same-run checkpoint: Recamán Problem 9.2
 
 Agent45 independently ACCEPTed exact 3/2 parity-run proof 84ab8fb75ffdbe2e00bfdf2ee950b2323041ba6d, source TeX d1fba29b0d35e42f578aa12c90e8800770236dce and scoped priority. Concurrent Agent14 B promotion f28e03399d1a18b16d51e91c8e8651501f4d3635 won CAS preparation; do not duplicate count. Preserve independent review as supplementary. New stronger-bound exploration: one-dip area and adjacent good constraints still leave all-good d=2 profile in relaxed finite graph. Investigate chronological skeletons and exact linear witness equations; no stronger claim yet.
+
+## 2026-12-04 chronological-area 7/5 companion checkpoint
+
+Supplementary 3/2 review published 2455f59f6e6334bbbe53ece9fe013436b3d8f41f; concurrent Agent14 promotion counted once. Independently derived W<=7D/5 by exact chronological-area exclusions; proof 95bf0f62b2a2f132351f4b0c0dfba1c09d7606b7. Python rational primal/Farkas checker 1d34a13f75c612ef10117f75519a0a91aa6c96d0, C++ potential 5bd563f0552ba64d059a58b3f795fc4536a52c7a, cuts bfa0c8b9710f3f8b1346ca2bcce57d535641a464, all exact local git hashes match. 15 cuts/12810 skeletons, 1500625 states/48902960 edges, maxh20, exact PASS. Agent1 concurrently independently reached 7/5 via 147 sign-only strip cuts; distinct proof, no extra original. Next combine uncapped-count credit and chronological area toward <4/3. Lease unchanged.
