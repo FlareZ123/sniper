@@ -1,0 +1,147 @@
+{
+  "audit_status": "Live official data resolves the source notation: unbarred N, overbar on subscript G only.",
+  "workflow_commit": "c809009df32834e375536367cbe14514d4fd090d",
+  "workflow_run_url": "https://github.com/FlareZ123/sniper/actions/runs/47447797959",
+  "artifact_id": 15900193739,
+  "artifact_name": "wowii324325-source-notation",
+  "artifact_sha256": "0b4d1742e53bfeb95ec334f1cc15e679f229f774f29625591b42baf1f69ba833",
+  "run_created_at": "2026-12-04T23:34:14Z",
+  "artifact_created_at": "2026-12-04T23:34:22Z",
+  "source_retrieval": [
+    {
+      "url": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html",
+      "resolved": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html",
+      "file": "catalogue.html",
+      "bytes": 53104,
+      "sha256": "4cde48cb00b9902857b3c90978e10cbc66b180c8f1c41d931b534e2b563586cd",
+      "status": "retrieved"
+    },
+    {
+      "url": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/script.js",
+      "resolved": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/script.js",
+      "file": "script.js",
+      "bytes": 9446,
+      "sha256": "8eafb8f08c54def2d531e294afc23e4a49d85e4d963d7a6448c2262198a6f741",
+      "status": "retrieved"
+    },
+    {
+      "url": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json",
+      "resolved": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json",
+      "file": "linked-data-1.json",
+      "bytes": 243793,
+      "sha256": "014eca35a9a339807e6585144b4cd1e8a4db5ef41b94bc297da69bcab7399d1a",
+      "status": "retrieved"
+    },
+    {
+      "url": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/definitions.json",
+      "resolved": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/definitions.json",
+      "file": "linked-data-2.json",
+      "bytes": 38641,
+      "sha256": "3939e996f49620ca3a59244f503f921a70fcfd297008afbf682c440b85ce2418",
+      "status": "retrieved"
+    },
+    {
+      "url": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/comments.json",
+      "resolved": "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/comments.json",
+      "file": "linked-data-3.json",
+      "bytes": 202718,
+      "sha256": "ef66848ac0747cd99afc4a855ecbe4e3c6e536f859318486ef4758e41aa43ae0",
+      "status": "retrieved"
+    }
+  ],
+  "statements": [
+    {
+      "id": 324,
+      "status": "open",
+      "substatus": null,
+      "statement": "<p><i>Let G is a simple connected graph with n &gt; 1. If  maximum of {|N<sub><span style=\"text-decoration: overline\">G</span></sub>(e)|: e an edge of <span style=\"text-decoration: overline\">G</span>}  &le; 1 + residue(G), then G is well total dominated.</i></p>",
+      "comment": [],
+      "counterexample-urls": [],
+      "date-of-announcement": "Mar. 4, 2007",
+      "heuristic": "sophie",
+      "batch": "Sufficient conditions for Well Total Dominated Graphs",
+      "keywords": [],
+      "definitions": [
+        28,
+        31,
+        42,
+        94,
+        99
+      ]
+    },
+    {
+      "id": 325,
+      "status": "open",
+      "substatus": null,
+      "statement": "<p><i>Let G is a simple connected graph with n &gt; 1. If  minimum of {|N<sub><span style=\"text-decoration: overline\">G</span></sub>(e)|: e an edge of <span style=\"text-decoration: overline\">G</span>}  &le; 1 + number of components of &lt;N[S}&gt; where S is the set of vertices of degree two, then G is well total dominated.</i></p>",
+      "comment": [],
+      "counterexample-urls": [],
+      "date-of-announcement": "Mar. 4, 2007",
+      "heuristic": "sophie",
+      "batch": "Sufficient conditions for Well Total Dominated Graphs",
+      "keywords": [],
+      "definitions": [
+        28,
+        31,
+        54,
+        99,
+        100,
+        117
+      ]
+    }
+  ],
+  "definitions": [
+    {
+      "id": 28,
+      "def": "<p><b>Neighborhood of an edge is denoted by <em>N(e)</em></b>. Let <em>e=(u,v)</em> such that <em>u</em> and <em>v</em> are adjacent in the graph. The <i>neighborhood of e</i> is the set of vertices of V adjacent to at least one of <em>u</em> or <em>v</em>.</p>"
+    },
+    {
+      "id": 31,
+      "def": "<p><b>The complement graph of a graph <em>G</em> is denoted by <em><span style='text-decoration: overline'>G</span></em> or <em>G<sup>c</sup></em></b>. Let <em>G</em> be a graph. The complement graph of <em>G</em>, denoted <em><span style='text-decoration: overline'>G</span></em>, is the graph on the same vertex set such that <em>u</em> and <em>v</em> are adjacent in <em><span style='text-decoration: overline'>G</span></em> if and only if they are not adjacent in <em>G</em>.</p>"
+    },
+    {
+      "id": 42,
+      "def": "<p><b>Residue of a graph is denoted by <em>res(G)</em> or <em>residue(G)</em></b>. Order the degree sequence in nondecreasing order <em>d<sub>1</sub> &ge; d<sub>2</sub> &ge; ... &ge; d<sub>n-1</sub> &ge; d<sub>n</sub></em>, remove <em>d<sub>1</sub></em> and subtract one from each of the next <em>d<sub>1</sub></em> entries of the ordered sequence. Now with the resulting sequence order again and repeat, that is remove the largest entry and subtract one of the subsequent values of the sequence. Continue until the sequence is a zero sequence. The residue is the number of zeros at the end of this process.</p>"
+    },
+    {
+      "id": 54,
+      "def": "<p><b>Closed neighborhood of <em>S</em> a subset of the vertices denoted <em>N[S]</em></b> is the (set) union of N(S) and S. </p>"
+    },
+    {
+      "id": 94,
+      "def": "<p><b>Total domination number of <em>G</em> is denoted by <em>&gamma;<sub>t</sub>(G)</em></b>. A subset of the vertices, <em>D<sub>t</sub></em>, of the graph is called a <i> total dominating set</i> of the graph if for every vertex <em>v</em> of the graph is adjacent to a vertex of <em>D<sub>t</sub></em>. The <i>total domination number of a graph</i> is the size of a smallest total dominating set of the graph.</p>"
+    },
+    {
+      "id": 99,
+      "def": "<p><b>A graph <em>G</em> is well total dominated</b> if every minimal total dominating set is a minimum total dominating set</p>"
+    },
+    {
+      "id": 100,
+      "def": "<p><b>Subgraph induced by <em>S</em> denoted by <em>&lt;S&gt;</em> or <em>G[S]</em></b> is a graph with vertex set <em>S</em> and edged set <em>E(S) = {(u,v): u and v in S and u is adjacent to v in G}</em></p>"
+    },
+    {
+      "id": 117,
+      "def": "<p><b>A component of a graph</b> is a maximal connected subgraph. We use <em>c(G)</em> to denote the number of components of <em>G</em> and <em>c<sub>L</sub>(G)</em> is the order of a largest component of <em>G</em>.</p>"
+    }
+  ],
+  "comments": [
+    {
+      "id": 324,
+      "comment": [
+        "<p>Mar. 4,  2007.</p>"
+      ]
+    },
+    {
+      "id": 325,
+      "comment": [
+        "<p>Mar. 4,  2007.</p>"
+      ]
+    }
+  ],
+  "interpretation": {
+    "edge_parameter": "N_Gbar(u) union N_Gbar(v) for uv an edge of Gbar; neither N nor this union is complemented.",
+    "325_typo": "Raw statement contains <N[S}> with a closing curly brace. Attached definition54 explicitly writes N[S]=N(S) union S; definition100 supplies the induced subgraph.",
+    "rendering": "script.js places conj.statement verbatim in article.innerHTML and attaches exactly the definition IDs recorded above.",
+    "pdf": "Earlier fixed PDF request returned HTTP404. No PDF screenshot or visual inspection is claimed."
+  }
+}
