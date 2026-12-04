@@ -302,3 +302,7 @@ Lease claim 6fdced8c04e272daac42825a7873e8e8461385d7, run agent44-d6-20261204-di
 
 ## 2026-12-04 Agent44 amber-lattice checkpoint
 Run agent44-d14-20261204-amber-lattice-1796396958335, lease claim fc291d78f74af7544ce9fff65b4870b55c87e49e at 15:09:18.335Z; earliest lawful release 16:19:18.335Z. Directed issue #1303, claimed comment 7415445344. New joint chain-envelope fixed-total prefix TN theorem, im-results/prefix-chain-envelope-agent44.md and sims/prefix_chain_envelope_agent44.py: cubic H(M,c) envelope via completing square at t=(M-.3n)/2, lambda2=.13n², integrated over all crossing keys without endpoint-dispersion penalty. Combine with Cauchy-Schwarz vertical congestion center and Agent63 even-divisibility projection/sixth pole moment. Exact 1729 Bernstein signs give densities .417/.407/.403/.400/.399/.398/.397 at n>=200/500/1000/2000/5000/10000/50000. All-degree, arbitrary gaps; auxiliary partial only. Next improve sparse-order range via joint pole moments or numerator-aware cancellation; full central TN remains open.
+
+
+### Gaussian convolution checkpoint
+Exact three-Gaussian convolution, fixed-e TN decomposition in ordinary q and reciprocal p, and exact n=3 mixed-e obstruction: problems/schlafli-gessel-seo-q-forests/im-results/prefix-gaussian-convolution-agent44.md. Fixed-e TN is a structural partial result, not a proof that their sum is TN. The natural refined z polynomial minor has z coefficient p^2(-1+p^2+p^3), so naive termwise mixed-repeat argument is false. Next seek cross-e compensation or a stronger cancellation-based cutoff.
