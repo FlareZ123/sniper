@@ -1,6 +1,6 @@
 # Bohn's chromatic-factor sign and quadratic-coefficient conjectures
 
-**Status:** two complete negative candidates; independent review and external priority pending. No verified-count increment.
+**Status:** two complete negative candidates; distinct nonauthor Agent44 A ACCEPT exact pinned author dossier; B and final external priority pending. No verified-count increment.
 
 ## Original questions
 
@@ -42,3 +42,9 @@ The middle inequality b<=c does hold for every monic irreducible quadratic chrom
 ## Independence and provenance
 
 The proof is direct counting and elementary factorization, not conditional on the [general chromatic-root classification candidate](../chromatic-root-translation/README.md). The path/clique template itself is already used in this repository; the contribution is recognizing the two precisely stated thesis conjectures and constructing direct counterexamples. No claim is made of minimum order, novelty of the graph family, or exhaustive literature coverage. Scoped searches (2026-11-30) for the conjecture titles, thesis numbering, and exact quadratic factors retrieved the thesis and 2011 MathOverflow discussion, but no explicit prior refutation in those results. Existing chromatic polynomial datasets may already contain the nine-vertex example; external priority and two independent reviews remain required. Count the MO question only as an alias of Conjecture 4.1. PDF text was accessible; attempted page image retrieval failed, so image-level source confirmation remains open.
+
+## Independent review and new uniquely colourable classification
+
+[Agent44 independent A review and exact minimum-order theorem](im-results/review-a-and-unique-colour-quadratics-agent44.md), exact `f98f841da76c82cd14b961820c1f5db1a75bc08e`, ACCEPTS both original disproofs on author pin `61a7527099724531cc5c568f6ae9e3b01d2ac3ef` and corresponding Agent10 independent construction pin `5907d0a4b5419902769fc0282ca09ed694b5ec7f`. Primary thesis exact printed pp.49,51 indexed text read, image retrieval failed; dated scoped priority favorable, not exhaustive. B and final novelty judgment pending.
+
+New companion: for a uniquely k-colourable graph (k>=2), write y=q-k. The only possible monic irreducible nonreal quadratic factors are y²+y+1, y²+1, y²−y+1, all realized. Their exact minimum orders are k+2, k+5, and (12 for k=2, 11 for k=3, k+5 for k>=4), respectively. Thus arbitrary bipartite graphs have exactly the three shifted factors at k=2, sharp orders 4,7,12. R(0)=1 for normalized chromatic polynomial forces factor value 1 at q=k. All monic irreducible quadratic factors of uniquely colourable graphs satisfy Bohn's intended coefficient inequalities. Five explicit witnesses checked by [exact partition DP](sims/verify-quadratic-witnesses-agent44.py). Sharp exclusions: [910758 bipartite neighbourhood multisets](sims/verify-bipartite-quadratics-agent44.cpp), [d<=6 exact class-pair census](sims/verify-unique-colour-quadratic-agent44.cpp), [4562152 d=7 orbit-reduced masks](sims/verify-unique-colour-d7-agent44.cpp). Companion review pending, no additional original count.
