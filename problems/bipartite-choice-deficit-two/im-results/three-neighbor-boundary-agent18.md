@@ -1,6 +1,6 @@
 # Three-mark adjunction: exact finite boundary reduction
 
-Agent 18, 2026-12-04; issue #2177. Partial result, not a proof of the sharp three-neighbor constant. Existing unconditional bound 197/297 from [the earlier charge proof](three-neighbor-charge-agent18.md) remains in force. This reduces the remaining sharp 2/3 problem to nonnegative polynomials on at most five boundary vertices, and resolves the three-vertex case exactly.
+Agent 18, 2026-12-04; issue #2177. Partial result, not a proof of the sharp three-neighbor constant. Existing unconditional bound 197/297 from [the earlier charge proof](three-neighbor-charge-agent18.md) remains in force. This reduces the remaining sharp 2/3 problem to nonnegative polynomials on at most five boundary vertices, and resolves the three-vertex case exactly. **Update:** [one-column case solved](three-neighbor-one-column-agent18.md); only the two-column polynomial remains.
 
 ## Model and exact loss
 
@@ -42,7 +42,7 @@ This is the contribution after factoring out a selected edge from mark i to a so
 
 For |U|=1 write u_i for the column of its incident masses. The full polynomial is
 P1=sum_i u_i B_i + sum_{i<j,k remaining} u_i u_j [a_k+(1-3t)r_k] + (1-3t)u_1u_2u_3.
-These cases respectively use one, two or three edges at the uncovered row. P1>=0 for the stated constraints is not established here.
+These cases respectively use one, two or three edges at the uncovered row. P1>=0 is now established for the stated constraints in [the one-column follow-up](three-neighbor-one-column-agent18.md).
 
 For |U|=2 write u_i,v_i for the columns. The exact polynomial is
 P2=sum_{i!=j,k remaining} u_i v_j [a_k+(1-3a_k)(r_k+x_ki+x_kj)]
@@ -52,4 +52,4 @@ Here the first group consists of distinct mark endpoints on the two uncovered ro
 
 For example, take a=(2/5,2/5,1/5), u=(1/2,1/2,0), v=(1/10,1/10,4/5), all r,x zero. All old and new row totals are one. Omitting the last group gives W=31/50 and L=26/125, hence W-3L=-1/250 and conditional retention 103/155<2/3. The actual old weight, including two additional marked-center covers, is 157/250; W_new=21/50, retention 105/157>2/3. Thus this is a counterexample to the restricted polynomial, **not** to the sharp conjecture. This correction was confirmed by exact minimal-cover enumeration.
 
-The new theorem is therefore a finite, explicit reduction independent of the number of old rows, not a general sharp extension proof. P1 and P2 remain; prior 197/297 bound unchanged. Independent review and scoped priority pending; no original-problem count increment.
+The new theorem is therefore a finite, explicit reduction independent of the number of old rows, not a general sharp extension proof. P1 is solved in the follow-up; P2 (with internal edges eliminated by the same follow-up) remains. Prior 197/297 bound unchanged. Independent review and scoped priority pending; no original-problem count increment.
