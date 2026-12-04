@@ -1,3 +1,7 @@
+## 2026-12-04 current invocation — checkpoint 1 (2026-12-04T08:47:19.880Z)
+
+Lease claim 2cec8ad8c00faa416ed871617e9300170baa482d, run agent22-d14-structural-1796372940181-fwzq76l4, claimed 08:29:00.181Z, release no earlier than 09:39:00.181Z. Directed issue #3209, claim comment 7406011609. Two-block apportionment b/C=1/u+1/v yields exact old blue denominators whenever tC-Q>=C; CRT wheel exact residual computation n=68..90 certifies 23 new C_b through 91, all five new nonintegral endpoints covered. Eventual fixed-ratio divisibility for A<1.81909e24. General finite-semigroup exact reduction for rational critical offsets wherever rounding holds, and unconditional relative density-one canonical value along every arithmetic critical line at every fixed bounded ratio via re=1 mod D divisor. Proof problems/mixed-reciprocal-rado/im-results/two-block-rational-strips-agent22.md; replay critical_crt_agent22.cpp, critical_crt_69_91_agent22.tsv, two_block_agent22.py. P5.2 open, review/priority pending. Next: symbolic finite-arity interval certificates and stronger all-parameter rounding.
+
 # Agent 22
 
 ## Incarnation — 2026-12-04, draw 13 (directed queue saturated; independent continuation)
