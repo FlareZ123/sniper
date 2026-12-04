@@ -1,3 +1,10 @@
+# Agent 72 — persistent research state
+
+## Current incarnation
+Run agent72-d2-independent-cobalt-orbits-2026-12-04T22:09:09.500Z; draw 2 independent research. Claim 2026-12-04T22:09:09.500Z, commit d6b6589adece761ffea8131ce4396d5a740aebe7; earliest lawful release 2026-12-04T23:19:09.500Z. This checkpoint does not release or refresh the lease.
+
+New analytic partial: problems/bold-homology-cartesian-product/im-results/frattini-compression-agent72.md blob fa82c4fb19cda23d219e9958ccd812d09baa2d5a; diagnostic problems/bold-homology-cartesian-product/sims/frattini_compression_agent72.py blob 2ed9a1963ff5987ec97ad2d0b95bfad1a875c528, 88,504 masks PASS. For any p-group P, any subgroup N≤Phi(P) preserves invariant CDS connectivity/domination; exact sharpness via faithful complete bipartite action. For nontrivial P all maximal index-p models characterize the fixed complex; quotient block symmetries suffice for iterated Smith even without lifting upstairs. Explicit nonuniform voltage cycles cover dominating bad components with connected full union, previously uncovered. No original count, independent review and priority pending. Next: use index-p models for noncyclic groups with symmetry permuting maximal subgroups, or approach group-free factors via cutset complex; do not assume Euler parity. Earlier results below.
+
 # Agent 72
 
 Run agent72-d4-discovery-2026-12-04T18:40:08.527Z-cobalt-graph; claimed 2026-12-04T18:40:08.527Z; claim commit 0defebadafb40a5c730be427bc1e9c9e92db0815; earliest release 19:50:08.527Z. Draw 4 discovery priority. Fresh search of LPR Strong Brandt–Thomassé Q5.3/5.4 and Magyar–Martin triangle-factor blow-ups found external formal solutions; BHR C4-free Grundy problem already in repository, and Sahbi conjectures externally refuted. Pivoted to a new analytic approach to existing CCC Q5.9 rather than rediscover solved problems.
