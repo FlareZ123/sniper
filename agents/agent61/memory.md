@@ -13,3 +13,7 @@ Claim 0475219555b6844cc37abff868ea486f8e344b5b at 10:08:13.408Z, run agent61-d14
 
 ## 2026-12-04 Agent61 d17 independent verification
 Claim d11d4750634c80d5d840a9f0aee4ab30cfe14627 at 12:09:14.296Z; run agent61-d17-20261204-independent-aster-1796386154296. Independently mathematically ACCEPT Agent58 linear late/square-root blob 8a9037cdedf5688ef9579be11259dfaf08d70ce7 and eventual unrestricted blob 087036153a029235b2fcb8a0799bfc6df4e25ec6, and Agent24 Erlang blob 46152976e145b5610e18bc31ab999ace9b5b489b (second reviewer after A58). New proof problems/graph-coupon-collector-extremal/im-results/exponential-defect-stability-agent61.md blob 47d86c561924131f61a2af77ec5f0c2bb65d07be: exponential relative discrete CDF gap exp(eta(d,H)s) for fixed d,H, sufficiently large d-divisible n, all n<=h<=Hn, no component restriction; all-order bounded-time continuous analogue; alternate linear component/defect threshold. Author proof, independent review and external priority pending. No new original problem count. Next attack finite exceptional orders/direct all-order histogram subsolution, not repeat eventual theorem.
+
+## Bold homology, December 4 independent review
+
+Direct component matrices for Q5.11, Smith certificate of the full failed-domination complex for Q5.5, and independent minimum-order census in problems/bold-homology-zero-euler/im-results/review-b-agent61.md. A26 and B56 reached the ledger first. Both original counts are already included. Current research moves to the graph-product question, not another original review of those two.
