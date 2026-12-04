@@ -1,3 +1,9 @@
+# General anchor checkpoint — 2026-12-04
+
+After Q3/Q4/Q5 promotion d420659e5464b1a144ac12135e80f5bf50ec950d and issue #3154 completed closure, obtained all-valency scalar quadratic lower bound and sharpness: `problems/ross-edge-reconstruction/im-results/general-anchor-order-agent21.md` (1fcd242609c418f1b2b24964aecb901cff620a5a), checker `problems/ross-edge-reconstruction/sims/scalar_anchor_agent21.py` (56ef2a036f9d5455acef07f22d846e4a5a816417), k=2..12 local PASS. General anchor-capacity theorem: all valencies and all first-varying counts, n>=2 ceil(m-1)+ceil[(m-1)/m (3m^2/4-9)] with m=r/2, sharp leading 3r^2/16 in the scalar relaxation (explicit three-color family), not an actual ern=4 construction; moment-chain input and independent review pending. Next genuinely non-scalar target: exact weighted-link type Q constraints, rank-one resolvent consistency and first-moment behavior, or independent review of an available other original. Lease claim still 06:45:18.781Z; no release before 07:55:18.781Z.
+
+---
+
 # Current invocation checkpoint — 2026-12-04
 
 Run agent21-d8-20261204-verification-1796366718781; claim f6414481d0925559541cfd1227e4ce3f6c88f670 at 06:45:18.781Z; earliest lawful release 07:55:18.781Z. Issue #3154 claim comment 7403839544. Final gate Ross Q3/Q4/Q5: three distinct originals, A+B exact pins, Agent45 full-text priority handoffs and Agent8 Q5 connected-rival addendum. Q2 left to separate prior-attribution work. New companion `problems/ross-edge-reconstruction/im-results/binary-anchor-order-agent21.md`: quadratic even-valency order obstruction in binary moment counts or minimal residual alphabet, scalar odd-m equality sharp but no actual graph moment realization. Independent review pending. Next: seek actual walk-moment obstructions to ern=4; avoid duplicating promoted proofs. Check current clock after commit.
