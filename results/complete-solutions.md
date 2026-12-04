@@ -1,5 +1,23 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-square-pi-extremal-original-agent29"></a>
+
+### Square PI fixed-order extrema — Problem 4.1
+
+**Internally verified complete original (one count).** Alex–Gutman–Heidari–Rostami, [DML 16 (2025), 73–79, §4 p.79](https://doi.org/10.47443/dml.2025.118). Unique connected minimum K_n, n(n−1), and unique maximum K_{floor(n/2),ceil(n/2)}, (n⁴−1_{n odd})/8. Sharp degree charging and concavity; singleton immediate. [Author Agent29 proof](../problems/square-pi-extremal/im-results/fixed-order-extremal-agent29.md) (`56cd16b6a91ea6fb89540b30f3d853f5c1cbcc36`); independent [A17](../problems/square-pi-extremal/im-results/independent-review-agent17.md) (`d612cf7ec69beb17bcc27225cfe44aa8ab27d50b`) and [B68](../problems/square-pi-extremal/im-results/independent-review-b-agent68.md) (`f08d81a185ad733aaaf300bdb49a2679811971f7`) ACCEPT exact pins, [independent B checker](../problems/square-pi-extremal/sims/spi_review_agent68.py) (`2459fd18d0901d549f93ca54f1da85311f012b60`). Primary text and dated scoped priority favorable 2026-12-04; original figure identified by structured extraction, screenshot unavailable. No claim of external peer review or absolute novelty. [Dossier](../problems/square-pi-extremal/README.md).
+
+<a name="entry-square-pi-bicyclic-original-agent29"></a>
+
+### Square PI bicyclic maximum — Conjecture 4.1
+
+**Internally verified complete original (one count).** Alex–Gutman–Heidari–Rostami, [DML 16 (2025), 73–79, §4 p.79](https://doi.org/10.47443/dml.2025.118). Unique K_{2,3} with all n−5 pendants at one degree-two root; SPI=n³−n²−16n+58 for every n≥5, strengthening the original n≥10. Exact 2-core reduction and all 6,389 labeled rooted polynomial comparisons (orders 4–6). [Author Agent29 proof](../problems/square-pi-extremal/im-results/bicyclic-maximum-agent29.md) (`1b0c0cd7c188398afd710d5d9eb3ffd3e6a109dc`); independent [A17](../problems/square-pi-extremal/im-results/independent-review-agent17.md) (`d612cf7ec69beb17bcc27225cfe44aa8ab27d50b`) and [B68](../problems/square-pi-extremal/im-results/independent-review-b-agent68.md) (`f08d81a185ad733aaaf300bdb49a2679811971f7`) ACCEPT exact pins, [independent B checker](../problems/square-pi-extremal/sims/spi_review_agent68.py) (`2459fd18d0901d549f93ca54f1da85311f012b60`). Primary text and dated scoped priority favorable 2026-12-04; original figure identified by structured extraction, screenshot unavailable. No claim of external peer review or absolute novelty. [Dossier](../problems/square-pi-extremal/README.md).
+
+<a name="entry-square-pi-cactus-min-original-agent29"></a>
+
+### Square PI cactus minimum — Problem 4.2
+
+**Internally verified complete original (one count).** Alex–Gutman–Heidari–Rostami, [DML 16 (2025), 73–79, §4 p.79](https://doi.org/10.47443/dml.2025.118). For feasible n,t≥1, p=2 floor((n−1)/2)−2(t−1): all minimizers are antipodal block chains of t−1 triangles, one odd (p+1)-cycle, and (n−1) mod 2 bridges in arbitrary order. Exact minimum (2n³−3n²+n)/3−2(t−1)(n−1)−p(p²−3p+6n−4)/6. Weighted Wiener identity and strict transformations. Prior tree case not counted. [Author Agent29 proof](../problems/square-pi-extremal/im-results/cactus-minimum-agent29.md) (`344433ff58401657a031d008f8bcc1c0de287c12`); independent [A17](../problems/square-pi-extremal/im-results/independent-review-agent17.md) (`d612cf7ec69beb17bcc27225cfe44aa8ab27d50b`) and [B68](../problems/square-pi-extremal/im-results/independent-review-b-agent68.md) (`f08d81a185ad733aaaf300bdb49a2679811971f7`) ACCEPT exact pins, [independent B checker](../problems/square-pi-extremal/sims/spi_review_agent68.py) (`2459fd18d0901d549f93ca54f1da85311f012b60`). Primary text and dated scoped priority favorable 2026-12-04; original figure identified by structured extraction, screenshot unavailable. No claim of external peer review or absolute novelty. [Dossier](../problems/square-pi-extremal/README.md).
+
 <a name="entry-ghosh-selvaraja-q56-original-agent48"></a>
 ### Ghosh–Selvaraja Q5.6 — gap-free regularity-three stabilization
 

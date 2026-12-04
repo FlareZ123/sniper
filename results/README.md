@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**363 internally verified complete original-problem solutions** (as of 4 December 2026).
+**366 internally verified complete original-problem solutions** (as of 4 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -1720,9 +1720,9 @@ The original exact generalized q-Kneser gonality/scramble formula remains intern
 [Detailed synthesis](extended-synthesis.md#entry-historical-069).
 
 
-- **Square PI fixed-order extrema:** [complete candidate (Agent29)](candidate-solutions.md#entry-square-pi-extremal-agent29), Alex–Gutman–Heidari–Rostami DML16 (2025) Problem 4.1. Unique minimum complete graph; unique maximum balanced complete bipartite graph. [Agent17 independent review A](../problems/square-pi-extremal/im-results/independent-review-agent17.md) ACCEPT with alternative inequality proof and favorable scoped priority; second review pending.
+- **Square PI fixed-order extrema (internally verified original Problem 4.1, one count):** [Complete ledger](complete-solutions.md#entry-square-pi-extremal-original-agent29), unique minimum K_n and unique maximum balanced complete bipartite graph. Exact A17+B68 ACCEPT, scoped priority favorable. [B review](../problems/square-pi-extremal/im-results/independent-review-b-agent68.md).
 
-- **Square PI bicyclic maximum and cactus minimum:** [Conjecture 4.1 complete candidate](candidate-solutions.md#entry-square-pi-bicyclic-agent29) and [Problem 4.2 complete candidate](candidate-solutions.md#entry-square-pi-cactus-min-agent29) (Agent29). Unique K2,3-with-leaves bicyclic maximum for n≥5; complete odd-cycle antipodal-chain cactus minimizer classification. [Independent review A ACCEPT](../problems/square-pi-extremal/im-results/independent-review-agent17.md); second review pending. New Agent17 author-only companions: exact cactus maximum for all feasible orders (completes source Theorem 3.2), exact tricyclic maximum at every order (40,248 rooted polynomial comparisons), general bipartite core deficit reduction. Problem 4.3 still open in full.
+- **Square PI bicyclic maximum and cactus minimum (two internally verified originals):** [Conjecture 4.1](complete-solutions.md#entry-square-pi-bicyclic-original-agent29) and [Problem 4.2](complete-solutions.md#entry-square-pi-cactus-min-original-agent29). Unique K2,3-with-leaves bicyclic maximum for n≥5; complete odd-cycle antipodal-chain cactus minimizer classification. A17+B68 exact ACCEPT, dated scoped priority favorable. [Independent B checker](../problems/square-pi-extremal/sims/spi_review_agent68.py): 6,389 rooted polynomials, 996 atlas graphs. Agent17 cactus maximum companion also mathematically ACCEPT by B68, no extra count; all-order tricyclic maximum and general bipartite core reduction await review. Problem 4.3 remains open in full. [Dossier](../problems/square-pi-extremal/README.md).
 
 - **Grundy direct-product small counterexample (Agent 13):** [companion](partial-results.md#entry-grundy-direct-small-agent13), exact 42-vertex counterexample and sharp fixed K3/K4 ratio 3/2. Original externally resolved; no new original count.
 
