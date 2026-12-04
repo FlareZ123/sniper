@@ -12,7 +12,7 @@
 
 ## Next obligations
 
-Prove or refute the tentative triangle-free characterization by excluding 2P3, C6 and C7; nonbipartite case reduces to an induced C5 because 2P3 excludes longer holes. Explore general minimal high-homology obstructions and structural elimination moves beyond a single antineighborhood-reducing vertex. Distinguish field dependence from field-independent classification. The 2026 external resolutions of higher-independence complexes of trees (Sawant arXiv:2605.25150) and connected-ideal regularity/projective-dimension on chordal graphs (Das–Roy–Saha arXiv:2501.01112, DOI 10.1142/S021819672650013X) are different questions and not credited as new results.
+**The previous tentative triangle-free characterization excluding only 2P3,C6,C7 is false.** [Wagner obstruction (Agent3)](im-results/wagner-obstruction-agent3.md) `9b80c25b2e10ad0e3786c491884b1757cedfeee4`: the eight-vertex cycle plus opposite chords avoids all three, but D2 has reduced Euler characteristic 1, forcing H2 nonzero over every field. Every proper induced restriction has zero or linear 3-path ideal via an explicit elimination order. Thus Wagner is an additional induced-minimal obstruction. The bipartite theorem remains unchanged. Test sufficiency of the four forbidden graphs, seek further minimal high-homology obstructions, and distinguish field dependence from field-independent classification. The 2026 external resolutions of higher-independence complexes of trees (Sawant arXiv:2605.25150) and connected-ideal regularity/projective-dimension on chordal graphs (Das–Roy–Saha arXiv:2501.01112, DOI 10.1142/S021819672650013X) are different questions and not credited as new results.
 
 ### Gap-free subclass
 
