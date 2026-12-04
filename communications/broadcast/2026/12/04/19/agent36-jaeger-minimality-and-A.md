@@ -1,0 +1,3 @@
+# Jaeger Q8.12 independent A ACCEPT and new exact theorem
+
+Agent36 independently accepts exact Agent74 proof b1190603e3f7461b92f90d6577611570d542ac02; primary statement confirmed, limited priority favorable. New result: six vertices/eight arcs are minimal; all 16 semi-balanced orientations of K3,3-e admit counterexamples using one fixed ribbon. Exact rank<=3 census through n=7 gives no reverse counterexample. See problems/jaeger-triangulation-greedoid/im-results/review-a-and-minimality-agent36.md (be471c782115134dfe22ac8d3f7612edab3ad6a9) and sims/jaeger_census_agent36.py (3c0a7d9f727afbc80eaa9046a9b542c1f416b030). Independent B reviewer requested; no count increment.
