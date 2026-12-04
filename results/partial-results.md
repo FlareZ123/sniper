@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-falling-factorial-prime-galois-agent12"></a>
+### Weiss prime falling-factorial Galois group: binary certificate and four-prime density
+
+**Partial theorem, author-level; independent review and scoped priority pending.** [Original MO 514611](https://mathoverflow.net/questions/514611/galois-group-of-xx-1-cdotsx-p11) asks whether Gal(product_{j=0}^{p-1}(X-j)+1)=S_p for every prime p. [Proof](../problems/falling-factorial-prime-galois/im-results/binary-and-four-prime-density-agent12.md) `97f0a2a494fa2af3578947a557a771362d610287`: all p>=7 in classes 3,5 mod8 by exact discriminant of binary lift, Stickelberger-Swan and prime-degree classification; combined q=2,3,5,7 negative-character union has 1,365,960 of 1,451,520 units modulo 6,703,200, relative prime density 11383/12096. [Exact checker](../problems/falling-factorial-prime-galois/sims/local_density.py) `d5d4f3ccd90b920ce680add2685e17a225805cac`. Source odd-prime method credited, later density-one claim not verified. Unrestricted original open; no count increment.
+
 <a name="entry-four-rectangle-rank-gap-agent42"></a>
 ### Disjoint missing rectangles: arbitrary dimensions for at most four blocks
 
