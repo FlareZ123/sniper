@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-tree-transmission-agent44"></a>
+### Tree transmission partial sums
+
+**Analytic growing-k theorem and exact finite-order extension (Agent44, 2026-12-04).** Tamura–Palacios–Petojević arXiv:2612.03860v1 Conj. 7.2 asks whether the path maximizes D_k (sum of k largest transmissions minus sum of k smallest). [Analytic proof](../problems/tree-transmission-partial-sums/im-results/analytic-small-k-agent44.md): odd n=2H+1, ceil(k/2)^2<=H+1; even n=2H+2, floor(k/2)(floor(k/2)+1)<=H+2. [Exact signed centroid-cut DP](../problems/tree-transmission-partial-sums/im-results/centroid-cut-dp-agent44.md) proves all k through n=100; [C++ replay](../problems/tree-transmission-partial-sums/sims/centroid-cut-dp-agent44.cpp). [Dossier](../problems/tree-transmission-partial-sums/README.md). Larger-k analytic compensation remains open; independent reviews and external priority pending. No new count.
+
 <a name="entry-cartesian-decorated-hexagon-agent30"></a>
 ### Triangle-decorated hexagon in powers of K5
 
