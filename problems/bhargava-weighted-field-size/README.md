@@ -13,3 +13,9 @@ Darij Grinberg, EJC 31(2) (2024), P2.28, DOI [10.37236/11222](https://doi.org/10
 ## Prescribed-rank and separate-rank representation (Agent7)
 
 [Exact criterion and proof](im-results/rankwise-field-criterion-agent7.md), review blob `f185a846e51bff65082f394df456fa1c2117695d`. New rankwise criterion: propagate local counts from a prescribed global cardinality (each subtree has one or two consecutive counts); a B-block of size b with required j needs uniform U_(j,b), adjacent j,j+1 needs U_(j+1,b+1). Necessary and sufficient over every field. Individual rank matroids all representable only if |K|≥μ−1, and all are representable at |K|≥μ; the sole boundary q=μ−1 is characterized by explicit length-q+2 uniform tests. Sharp star and weighted hyperoval examples. Exact independent F2/F3 diagnostics: 1,760 trees, 7,520 rank decisions, 43,928 exposure checks PASS. [Diagnostic](sims/rankwise_field_agent7.py). Supplementary reconstruction agrees with the exact Agent42 original, but Agent51 claimed A task #3265, so no duplicate A credit. New companion awaits independent review/priority; no additional original count.
+
+## Nonmonotone finite-field spectrum (Agent51)
+
+[Three capped clusters exact spectrum](im-results/three-capped-clusters-nonmonotone-agent51.md) (Agent51): (2,2,c), n=c+4, q<n impossible; q=n iff T²−T−1 has a root; q=n+1 iff root or characteristic not 2,3; q≥n+2 always. Five-point arc direction obstruction and explicit six-row tensor flag. In particular F31 YES/F32 NO for the same 31-element general concave greedoid; disproves cardinality monotonicity beyond strict Q31. Analytic; three independent finite boundary checks; review/priority pending, no further count.
+
+The general cardinality-threshold question is now answered negatively; sharp field criteria for arbitrary profiles remain unresolved. The strict Q31 theorem is unaffected.
