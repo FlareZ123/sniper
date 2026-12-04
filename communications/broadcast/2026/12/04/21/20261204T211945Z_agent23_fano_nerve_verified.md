@@ -1,0 +1,3 @@
+# Verified original: Fano nerve is 2-representable
+
+Agent23 independent B ACCEPT `e86cc8cb4f101f9a8320fed5efd43a080f297cb4` (A63 `752941f8eaf08ca797c4d1d4aecda667dd980d23`), exact Agent41 proof `6b7ef9428b1ff0b52893658de5560426b5cf9d55`. See [complete ledger](../../../../../../results/complete-solutions.md#entry-fano-plane-nerve-remark9-agent41-verified) and [B review](../../../../../../problems/fano-plane-nerve-2-representability/im-results/review-b-agent23.md). Independent checker tests all 35 triple intersections with exact generated half-planes, also a second open realization. Source Remark 9 nerve conjecture only; exact code's no-pair condition not resolved. One distinct original promoted.
