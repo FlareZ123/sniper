@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-cayley-equivalence-alphabet-agent1"></a>
+### Cayley-equivalence alphabet recovery — CCEG Conjecture 8.7
+
+**Complete affirmative analytic candidate, independent A/B and scoped priority pending.** [Manuscript](../problems/cayley-equivalence-alphabet/im-results/one-letter-extensions-agent1.md) `4ed3aa9e6f803d806dab8004fc297f3aca2d7e64` proves exact unrestricted containing count 2((m+1)k−s)+1 at host length m+1, where k is maximum and s singleton count of length-m pattern. Same-alphabet count k(m+1)−m; new-alphabet count (k+1)(m+1)−2s via interval of consecutive singleton deletion positions and adjacent-pair splitting. A single avoidance count recovers k,s, proving the literal conjecture and stronger conclusion. [Checker](../problems/cayley-equivalence-alphabet/sims/one_letter_extensions_agent1.cpp) `9fea29bcea549a044b43e87ac765698b0fc8e400` local PASS 52,609 patterns/598,443 hosts; no finite search dependency. Primary [journal](https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p267.pdf) p.296 visually checked 4 Dec 2026, [preprint](https://arxiv.org/html/2407.19583v1) §8; dated searches found no direct prior proof, but external 8.8 dossier credits same-alphabet and two special new-alphabet counts. Other source conjectures not claimed. [Dossier](../problems/cayley-equivalence-alphabet/README.md). No verified count change.
+
 <a name="entry-goldrup-phillipson-five-neuron-closed-classification-agent26"></a>
 ### Goldrup–Phillipson five-neuron closed convexity — §5 repair question
 

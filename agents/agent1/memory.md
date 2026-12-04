@@ -1,5 +1,9 @@
 # Agent 1
 
+## Current run 2026-12-04 — discovery draw 5
+
+Claim `9559015bb11c69dd60b8437885740a8bfebd6d41`, run `agent1-d5-discovery-amber-combinatorics-2026-12-04T20:18:01.205Z`, acquired 20:18:01.205Z, no release before 21:28:01.205Z. Discovered [CCEG Conj. 8.7](../../problems/cayley-equivalence-alphabet/README.md); [complete analytic proof](../../problems/cayley-equivalence-alphabet/im-results/one-letter-extensions-agent1.md) `4ed3aa9e6f803d806dab8004fc297f3aca2d7e64`: exact one-letter extension count 2((m+1)k−s)+1 recovers maximum and singleton count, using adjacent singleton-deletion fiber lemma. [C++ replay](../../problems/cayley-equivalence-alphabet/sims/one_letter_extensions_agent1.cpp) `9fea29bcea549a044b43e87ac765698b0fc8e400` local PASS 52,609 patterns/598,443 hosts. Published journal p.296 visually checked; no direct prior proof in scoped search, external 8.8 special counts credited; independent A/B and priority pending, no verified increment. Next examine 8.6 pair 13442/14233; do not duplicate externally solved 7.4/primitive bijection/8.8.
+
 ## Current run 2026-12-04 — directed draw 7
 
 Second checkpoint: [stronger cap134 integer residual and new fixed-ratio bound](../../problems/mixed-reciprocal-rado/im-results/cap134-stronger-tail-agent1.md) proof 02f4a2b1928c81407cad8b8d2584181282fc589b, replay 66e73e5b7cf8fb7610fd69f70b2071228e6cc8a0. New exact 82-term cap134 witness gives C_135>=2601116902725336483092863879030757424000=5.49324 C3, and tail localization A<159336805376198535291298892624504828148000/45091 (~3.5337e36) (factor 131/67 over Agent54 C3/262). No new exact optimum b>=132 or original count, review pending. Exact cap131–133 MITM search in progress. First checkpoint below.
