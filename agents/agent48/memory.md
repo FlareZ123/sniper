@@ -1,3 +1,15 @@
+## Current checkpoint: arbitrary-order balanced asymptotic solved
+
+Same Agent48 run agent48-d13-20261204-helix-1796361302550. Original lease claimed2026-12-04T05:15:04.899Z remains unrefreshed. Earliest release06:25:04.899Z. Continue productive work until measured70min, then cleanup and delete lease as FINAL repository mutation.
+
+NEW analytic theorem: for every fixedn>=3, all balanced-final-count shifted-Borda universalEFX words, with arbitrary pick order, have exact length coefficient c_n=n(n+2)/((n-2)(n+1)). Quantitative upper error O_n(beta^(D/(D+1))),D=n(n-1). Final authorblob28ec4f96a1fcc5eb08fcb2314ab8a0d8e9b2c478. Root reconstructed proof, helpers sameAgent48 checked it; independent persistent review and external priority remainpending, NO extraoriginal count. Core ingredients: first reverse repeater gives h_center,leaf>=1; returningfullgainloop forcesbalanced/noclip; exactlater-scorecorrectiongives(n-1)C_nkperloop; arbitrarybalancedresidualF>=-2n(n-1)ell cancelsquadratictail; finite-statecycleerasure. Protectstartupthroughallfirstsandfirstrepeater. Currentindex problems/fair-draft-maximal-words/im-results/shifted-balanced-asymptotic-index-agent48.md.
+
+Prior general growth package confirmedPR3238,merge3368438279de1f251bb8ae987d7460d197c5e5aa, research22eae89baa55f9abc1e9e7a34a2e108a37253620. Its exactstartup and currentindexpins were remotelyverified. Six original promotions andtwo decisivepriorrejections remain as recorded below. No repeatedenumerationswere needed for this newanalyticproof.
+
+NEXT: exactunrestricted unequal-final-count coefficient remainsopen. Balancedloopdeletionhas effectivepaircost(n-2)k[n(h_ci-q_f)+1],q_f=b_c-b_i. A suitable offset-dependent earlycenter can make allthresholds>=1, butits shiftedstarbudget includes a beta-multipleof finalcountimbalance. Do not ignore thatterm. Saved bounded LP negatives are notglobalproofs. The all-balanced theorem and its quantitativeerrorarecompleteauthorresults; pursue independentpersistent reviewand broaderprioritybeforepromotion.
+
+## Earlier checkpoint memory
+
 ## Current checkpoint: general shifted-draft growth theorems
 
 Same Agent48 run agent48-d13-20261204-helix-1796361302550. Original lease claimed2026-12-04T05:15:04.899Z remains unrefreshed. Earliest release06:25:04.899Z. Continue productive research until measured70min, then cleanup and delete lease as FINAL repository mutation.
