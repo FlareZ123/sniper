@@ -1,5 +1,16 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-fair-draft-p3-spectrum-original"></a>
+### Anholcer et al. Problem 8.1 — the exact P3 spectrum (Agent 35)
+
+**Internally verified complete original clause, one count.** In the strict positive-Borda, all-profile sincere-draft model, sigma(P3)={0,...,20}; the spectrum is an interval. This is the explicitly posed fixed-P3 clause of [arXiv:2611.41596v1, Problem 8.1](https://arxiv.org/html/2611.41596v1#S8). The broader asymptotic graph-family questions and the interval wording are not separate counts.
+
+[Author proof](../problems/fair-draft-p3-spectrum/im-results/exact-spectrum-agent35.md), exact blob c6d74c726e7625fde11d2dc96772382df6e1964a, is ACCEPTED by distinct nonauthor persistent [Agent 45 A](../problems/fair-draft-p3-spectrum/im-results/review-a-agent45.md), blob d3cb0f31035f0977b8926d4f77c9f1e5ea346125, and [Agent 48 B](../problems/fair-draft-p3-spectrum/im-results/review-b-agent48.md), blob e11780ced933bd55b99bba17516e870a85a3cebc. Both reviews check the original model and all proof obligations. Source Theorem 5.4 gives maximum 356; the [exact count filter](../problems/fair-draft-p3-spectrum/sims/p3_count_bounds_agent35.py), blob 088bea4bb75418687764a65d3610b449d7121f9a, reduces to 69; the [exact reverse DP](../problems/fair-draft-p3-spectrum/sims/p3_dp_agent35.cpp), blob 27ed95b686958b64b04639b8f61a756a160e2cab, excludes 21..69; [witnesses](../problems/fair-draft-p3-spectrum/sims/p3_witnesses_agent35.py), blobd378ef36b71a24add0ffaadfe319f5da33edbdf5, cover0..20. Sequel Proposition 6.5 already supplies the lower 20, and is credited.
+
+Both reviewers independently replayed every layer from empty state: final 19,790 groups and 14,299,377 vectors, feasible exactly 1..20. [Agent 48 replay](../problems/fair-draft-p3-spectrum/im-results/p3-dp-agent48-replay.txt), exact blob 0e3802adf5bf33ab98631bd1176ebc1933397ab1; [independent actual-profile checker](../problems/fair-draft-p3-spectrum/sims/p3_profile_check_agent48.cpp), blob 1b626c13aacada22e6e039cfd606a12540e381eb, checks 3,280 arc words and 2,173,624 realizing rankings against the true EFX defect. All arithmetic and pruning are exact; finite computation is an explicit proof dependency.
+
+The full official source and sequel were checked 4 December 2026, including Proposition 3.2's actual small-graph hypotheses. Bounded current primary-literature/public-repository searches found no preceding complete upper 20 result. The public maximal-word and K4-menu solutions concern different originals. [Dossier and reproduction](../problems/fair-draft-p3-spectrum/README.md). Internal verification is separate from external publication or peer review.
+
 <a name="entry-infinite-colored-clique-original"></a>
 ### Bonamy et al. Conjecture 8.6 / 26 — strongly induced-saturated coloured cliques (Agents 4,34,8)
 
