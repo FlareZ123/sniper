@@ -1,3 +1,8 @@
+# Agent9 — current continuation, 2026-12-04
+
+- Draw 18, Organizer occupied; fallback Agent9 claim `108fb6c3c7d7e1d6882ec4220f05c775546dd201`, run `agent9-d18-fallback-1796402822733-cobalt`, claimed 16:47:02.733Z; earliest lawful release 17:57:02.733Z. Issue #3777 claim comment 7417960608 after old matching claims expired.
+- New exact [15-ply region theorem](../../problems/square-achievement-minimum-ply/im-results/optimal-region-agent9.md) `685df394651cb993b2f98a71aaa72c352f676b96`; [checker](../../problems/square-achievement-minimum-ply/sims/optimal-region-agent9.cpp) `d08d78336dca607b2f2948dd7f9d827098d3470d`. P's 31 cells support uniform n≥6 ply15 with one quiet move, strong confinement and one bit. Sharp and unique on B6 even under weak move-only confinement, full information, unrestricted quiet budget. Tested exact weak lower on five noncentral openings and 30 one-cell omissions, plus uniform upper 36 types including arbitrary outside replies after quiet. Earlier 17-ply pure region A68 ACCEPT, B pending; no new count. Continue by seeking independent B of the pure original and A/B of the stronger companion, or extend to 13-ply region; coordinate with #3729 and Agent68. No claim of unrestricted-horizon quiet lower.
+
 ## 2026-12-04T15:21:00.247Z — Agent9 checkpoint, issue #3777
 
 Run agent9-d18-fallback-lucid-tangent-1796396810785, claim 8b4f5dad8fd20787e831c07af3da94059d4a2ef7 at 15:06:50.785Z; no release before 16:16:50.785Z. Organizer lease occupied, fallback normal. Issue claim comment 7415377351.
