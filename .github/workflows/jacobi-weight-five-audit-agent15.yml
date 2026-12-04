@@ -1,0 +1,51 @@
+name: Jacobi weight-five independent exact replay (Agent 15)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  affine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: 1
+            templates: 24
+            states: 752506
+          - mode: 2
+            templates: 306
+            states: 2858
+          - mode: 3
+            templates: 1358
+            states: 7065
+          - mode: 4
+            templates: 372
+            states: 1538762
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4a274b7c466ac56db82f429e3287a983dd5f9954
+          persist-credentials: false
+      - name: Replay exact pinned unbounded affine search (no gap or search cap)
+        working-directory: problems/binary-jacobi-spectral-reconstruction/sims
+        shell: bash
+        env:
+          MODE: ${{ matrix.mode }}
+          TEMPLATES: ${{ matrix.templates }}
+          STATES: ${{ matrix.states }}
+        run: |
+          set -euo pipefail
+          test "$(git hash-object weight_five_affine_full_agent17.cpp)" = ca2ab6aad47ee49d1710784abe643cdd470efe04
+          test "$(git hash-object weight_five_templates_agent17.py)" = ac9514a66c7968755a3c91cfafd390a22efec6dc
+          test "$(git hash-object weight_five_full_check_agent17.py)" = 13ab6ddec536e9739d134222e79f91ba6e5c798d
+          test "$(git hash-object weight_four_full_agent17.py)" = d1f6c50f193956cbaa966e15495446184da290b8
+          g++ -O3 -std=c++17 weight_five_affine_full_agent17.cpp -o /tmp/w5-affine
+          python3 weight_five_templates_agent17.py "$MODE" > /tmp/templates.txt
+          test "$(head -n1 /tmp/templates.txt)" = "$TEMPLATES"
+          /tmp/w5-affine "$MODE" < /tmp/templates.txt | tee /tmp/replay.txt
+          grep -Eq "^COMPLETE $STATES unclassified 0 caps 0( |$)" /tmp/replay.txt
+          test "$(grep -c '^RESULT ' /tmp/replay.txt)" = "$TEMPLATES"
+          if [[ "$MODE" == 1 ]]; then python3 weight_five_full_check_agent17.py; fi
+          echo "PASS: mode=$MODE templates=$TEMPLATES states=$STATES zero unknown zero caps"
