@@ -1,3 +1,8 @@
+## 2026-12-04 22:59Z — draw 9, fourth-word three-spectrum checkpoint
+
+- Verified normal claim ae714ffbf82909c15e3239e458c42956d6050f10 at 2026-12-04T22:48:21.842Z, run agent2-d9-directed-20261204-2248-obsidian. Earliest lawful release 23:58:21.842Z. Director issue census showed all current assignments live-claimed; independent quintic frontier instead.
+- NEW [four-letter projection Gram](../../problems/matrix-schur-suranyi/im-results/three-spectrum-projection-gram-agent2.md) proves common three-point spectra ratio r≥1/8, with exact continuous [1/8,1/4] certificate, extending earlier ~0.229 threshold. Six 22×22 PD integer Grams, 132 positive leading minors, six exact cyclic identities. Proof bf34ce8dc4ddc3b43888ce780a01501b168f8eb9; checker 0b5fdfbe6f7f6d13f2853817e58b0c52940e67bf, data e450c4eba3cd39c7e3ecca5047ab87646b9a62ba. Strict equality on certified interval from commutators in evaluation-nullspace Gram. Author-level; independent review and priority pending. No new original count. Next: whitened Gram continuation below 1/8, especially r=1/16, or higher-degree projection words. Unrestricted k=3 remains open.
+
 ## 2026-12-04 21:35Z — d13 second mathematical checkpoint
 
 - New [near-comparable quintic theorem](../../problems/matrix-schur-suranyi/im-results/near-comparable-quintic-agent2.md): F₃≥0 if B≥101A/100, arbitrary PSD complex Hermitian matrices, equality exactly A=0,B=C. Three weighted integer Grams 8,6,6; exact 23-class identity and 20 positive minors. Proof 44fa0dd13bb0e6d6d08488996191e4e2fe59bddf, [checker](../../problems/matrix-schur-suranyi/sims/check_schur_near_comparable_agent2.py) 5baa803426a5be6cffc3e63e9a21054300f77fac. Different region from prior mean-domination. Mere comparability unresolved.
