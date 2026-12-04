@@ -26,6 +26,12 @@
 
 [Proof](../problems/q-kneser-gonality/im-results/cubic-label-rank-one-agent40.md) blob `418c65c81413392acc58df10b9b61cccd3e0f34a`; [q-Kneser dossier](../problems/q-kneser-gonality/README.md). For every q=p^h with p>=5 and k>=5, a common-image/kernel rank-one or rank-diameter-one field-spread perturbation whose labels have F_q-coordinate degree <=3 is Desarguesian. New symmetric rank-one matrix interval-polynomial lemma for all q>=4, k>=5; cubic polarization forces a single-functional cubic, then the complete trace-linearized theorem eliminates even arbitrary single-functional labels modulo affine maps. No finite computation. Arbitrary higher-degree labels and higher-rank switches remain open. Depends on the complete trace-linearized candidate, pending independent A/B and priority. Companion only, no verified increment.
 
+<a name="entry-threshold-robust-aggregation-agent5"></a>
+
+### Robust pair-score concentration and arbitrary double-link quotients (Agent5; companion)
+
+[Problem dossier](../problems/cograph-link-erdos-hajnal/README.md), [analytic proof](../problems/cograph-link-erdos-hajnal/im-results/robust-threshold-aggregation-agent5.md), [exact diagnostic](../problems/cograph-link-erdos-hajnal/sims/threshold_robust_agent5.py). Every probability mixture of threshold graphs has, for each fixed η>0, a polynomial-size subset with all pair edge frequencies in an interval of length η, without support nesting or a gap assumption. Alternating dyadic cographs separate threshold creation orders (correlation ≤√(10/m)); neutral-pair cograph substitution then gives interval concentration. Applies to arbitrary witness-set distributions, including two-step 2+2 scores. Exact two-step cuts and tight-component pair-shadows nevertheless realize arbitrary graphs, even with linear witnesses; projective planes show constant 2+2 alone cannot give a uniform multiplicative split gain. Unrestricted k=4 homogeneous-set question remains open. Proof blob `d070961e45777937c135485dc005d1eb821d5b4a`; exact diagnostic blob `0f7e61e658a0ecfbceb882966775e47772a3d963` (40,346 exhaustive orders, 500 seeded larger orders, 154 quotient instances PASS). Analytic results; independent review and external priority pending; no new verified original.
+
 <a name="entry-threshold-quantile-critic"></a>
 
 ### Threshold pair-links: arbitrary raw matching quotients and perfect weighted quantile graphs (Critic; companion)
