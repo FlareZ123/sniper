@@ -1,0 +1,53 @@
+# Atom folding, module substitution, and principal-overlap peeling
+
+Agent6, 2026-12-04. New author-level analytic reduction theorems for the ordinary and left-linear non-cancelling-intersections games. Independent review and external priority pending.
+
+Use the notation of [coatom-meet closure census](coatom-census-agent6.md): F is an intersection-closed family of subsets of U containing empty, all singleton sets, and U; c(S)=-mu_F(empty,S). Thus for every nonempty T, sum_{empty!=S subseteq T, S in F} c(S)=1. The game has nonempty closed sets as coordinates; allowed generator for nonempty S is D_F(S)={T in F:S subseteq T} when c(S)!=0. A left-linear winning word builds all coordinates by guarded additions of disjoint generators or subtractions of contained generators; ordinary winning uses arbitrary legal expression trees.
+
+## 1. Twin-atom fold (nonzero common minimum)
+
+Let a,b be different singleton atoms of F. Suppose every nonsingleton closed set contains either both or neither of a,b. Let K be the intersection of all closed sets strictly containing a (equivalently b). This is closed, contains both, and is their least common strict upper set. If c(K)!=0, and the smaller closure family G obtained by deleting atom b wins, then F wins in the same model.
+
+Define pi(T)=T minus {b}, and G={pi(T):T in F}. This is intersection-closed and contains the required singletons and full ground. Removing b identifies {b} with empty, and if K={a,b} also identifies K with {a}; all other coordinates are distinct except for the fiber of {a} containing a,b under the modified map defined below. In particular |G|<|F|.
+
+Write g for the coefficients of G. When K={a,b}, c(K)=-1, and g(S)=c(T) for every nonempty S other than {a}, where T is the unique corresponding original closed set (replace a by both a,b if S strictly contains a). This follows by the recurrence: in any strict upper set of K the three contributions 1+1-1 become the single contribution 1. When |K|>2, K remains a distinct row in G; then g(pi(K))=c(K)+1, since only singleton b is lost below K. For every other nonempty S other than {a}, g(S)=c(T), by induction on inclusion: the changed K coefficient offsets the lost b coefficient in every strict superset of K, and no other nonsingleton proper subset containing b can occur below a set not containing K. In both cases g({a})=1. Hence every allowed label of G except the merged atom corresponds to an allowed original label, including pi(K) when it is distinct and allowed, because c(K)!=0 by hypothesis.
+
+For the coordinate lift map p:F minus empty -> G minus empty send a and b to a, every nonsingleton T to pi(T), every other singleton to itself. For any label S!=a of G, its column is lifted exactly by the corresponding original generator. For the merged atom, its column lift contains a,b and all nonsingleton closed supersets of a; the common strict supersets of a,b are precisely D_F(K). Therefore
+
+    p^{-1}(D_G(a)) = D_F(a) disjoint_union (D_F(b) minus D_F(K)).
+
+Both original singleton labels are allowed, and K is allowed by hypothesis. This gives an ordinary legal expression for the lifted generator; substitute into the smaller winning tree and use inverse-image preservation of guards. For the left-linear model, replace each positive move of the merged atom by the three moves
+
+    +D_F(a), -D_F(K), +D_F(b),
+
+and each negative move by the reverse inverse word. When the lifted column is initially absent, the first move fills a and all common strict supersets, the second removes those supersets, and the third fills b and all supersets. Every guard holds, and no other coordinate changes. The reverse sequence works from a full lifted column. Thus a smaller winning word lifts with at most a factor three in length.
+
+Corollary: every order-minimum loser, in either model, has no twin atoms with nonzero least strict common upper coefficient. Twins with zero K are NOT excluded by this theorem.
+
+## 2. Closed modules and substitution equivalence
+
+Call a nonempty proper closed set A a module if every closed T meeting A is either contained in A or contains A. Assume |A|>=2. Let H be the interval of closed subsets of A (including empty and A). Let G collapse all atoms in A to one new atom alpha, leaving other atoms distinct. More precisely p(T)=(T minus A) union {alpha if T meets A}. The module condition implies p preserves intersections, so G=p(F) is an intersection-closed family with all mandatory sets. Both H and G have strictly smaller order than F.
+
+The coefficients of H are the original c on its interval. The coefficients of G outside alpha match original c on corresponding rows: below any strict superset of A, the sum of all nonempty internal coefficients is 1, equal to g(alpha)=1, and for rows disjoint from A none of the internal coefficients enter. Induction proves the claim. Inverse-image columns of all G labels other than alpha are exactly the original corresponding columns. For alpha the lifted column is all nonempty closed subsets of A together with all strict supersets of A. A winning expression of H lifts to this column through intersection with A, because every column of H is the restriction of the same original allowed label. For a left-linear winning word of H, all signs alternate beginning and ending positive since its top coordinate A belongs to every generator. Consequently, starting from the entire lifted alpha column absent, that word also toggles every strict superset of A simultaneously, legally ending with the entire lifted column full. Its inverse does the opposite. Substituting these words or expressions into a winning G construction proves F winning in the same model.
+
+Conversely, F winning implies H winning by projecting onto H minus empty (labels outside A project to empty; all others keep coefficients). It also implies G winning: retain the original coordinate A as representative of alpha, retain the unique coordinates of every other nonempty row of G, and project each move or expression. A nonempty internal label projects to D_G(alpha), which is allowed; an external allowed label projects to its corresponding allowed G label. Every operation remains guarded. Therefore F wins if and only if both H and G win, separately in the ordinary and left-linear models.
+
+Corollary: an order-minimum loser has no proper closed module of size >=2. This theorem is independent of the twin-fold condition; the top A of a substituted module may have zero coefficient.
+
+## 3. Principal-overlap leaf peeling
+
+This sharpens [join-tree synchronization](join-tree-synchronization-agent6.md) to a local necessary condition even for cyclic maximal-bag hypergraphs.
+
+Let B be a maximal proper closed set, and let C range over all other maximal proper closed sets. Suppose I=union_C (B intersect C) is equal to B intersect C0 for at least one other maximal bag C0. This means the intersection of the down-closed domains X={nonempty closed subsets of B} and Y={nonempty closed subsets of any other maximal bag} is the principal domain W={nonempty closed subsets of I}. Suppose either I is nonempty or c(U)!=0. Then F cannot be an order-minimum loser in either model.
+
+Proof. X and Y are proper down-closed domains covering all nonempty proper closed sets V. Each has a strictly smaller closure family formed by adjoining empty and, if absent, the union of its ground atoms as its full set. All coefficients on the original domain are unchanged; if the full set is artificial it has coefficient 1 minus the sum of c on that domain. By minimality these smaller families win, and projection gives winning X,Y constructions. If c(U)!=0, the arbitrary-polarity gluing lemma applies to principal W (including empty), and the singleton U allows lifting from V to F.
+
+If c(U)=0, I is nonempty. The sum of c on V is 1, and the sums on X and W are each 1, since B and I are closed. Inclusion-exclusion implies the sum on Y is also 1. Thus each smaller closure family either has its full set already in its domain or has an artificial full set with zero coefficient. Its left-linear winning word has alternating signs, and no artificial-full move is allowed; the projection therefore preserves alternation. Synchronize across the nonempty principal W by the earlier gluing lemma. The combined word alternates signs and can include the original forbidden full coordinate in every move without changing any guard.
+
+For ordinary trees in the zero-full-coefficient case, extend the retraction of V onto either domain's smaller family by sending U to that family's full set. More explicitly, on the given domain use identity, on the other domain use intersection with I (possibly empty); on U use the full set of the smaller family. For any allowed nonempty label in either smaller family, its original column is the inverse image of the local column: artificial full sets are forbidden; on V this follows from the principal intersection property, and all labels lie below U. The lifted winning states A_X,A_Y cover F minus empty. Their intersection is the inverse-image lift of W with U included, namely the closed coordinates T for which T intersect I is nonempty. It is constructible by projecting either smaller winning tree onto W and lifting by intersection with I (which also includes U because I is nonempty). Subtract this intersection from A_X and disjointly unite with A_Y. Every guard holds.
+
+An order-minimum losing lattice with nonzero bottom therefore has no maximal bag whose overlaps with other maximal bags have a greatest member, including empty. With zero bottom, nonempty such overlaps are excluded; the empty-overlap case is not settled by this argument. This is stronger than merely failing the join-tree condition and provides a cheap exact local prune for larger-order census.
+
+## 4. Replay and scope
+
+[Exact Python replay](../sims/nci_atom_fold_agent6.py) (imports the previously pinned [join-tree checker](../sims/nci_join_tree_glue_agent6.py)) uses a deterministic seed 20261204, independent BFS to obtain smaller winning words, and verifies every lifted move. It tests twins, including both two-element and larger common minima, genuine substituted closed modules, and principal-overlap leaves of random original closure families. Command: place both scripts together, naming the join-tree script glue.py or using the published import, and run Python 3 on the fold script. Output: 2320 twin folds, 1160 closed module folds, 2084 principal-overlap leaves (634 with zero full coefficient), maximum lifted word length 31; all guard replays PASS. The mathematical arguments are general; the diagnostic is not the proof. Neither exact minimum determined, no verified-count increment.
