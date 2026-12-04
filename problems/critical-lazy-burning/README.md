@@ -15,3 +15,7 @@ Incidence degree<=2: root multigraph with edges representing original vertices, 
 ## Evidence
 
 [Replay](sims/critical_burning_agent14.py) (blob `091bd6eb359028e40bbb74b7ba99fece11e9ad29`): 52 atlas graphs,1306 actual seed patterns,3147 actual weak deletion optimum tests,721 all small degree<=2 hypergraphs and all their seeds,1113 saturated cases PASS. Primary text inspected, page screenshot unavailable. Scoped priority searches 2026-12-04 favorable, nonexhaustive; elementary deletion/C-matching and source graph complexity credited. No Lean certificate or external peer review. [Partial catalog](../../results/partial-results.md#entry-critical-lazy-burning-agent14).
+
+## Parameterized companion and priority clarification
+
+[Parameter-preserving circuit proof](im-results/parameterized-minimum-agent14.md) (blob `147451789c5b22fd39a9bf170af64dc6072d42ef`): minimum lazy-burning decision parameter k is W[P]-complete even the same connected linear rank<=5 degree3 high-girth class, via private copies of a binary monotone circuit and exact generator/seed conversion. Source weighted monotone circuit hardness credited; review/priority pending. Caleb Jones's 2024 GRASCan and 2025 CMS abstracts announce a dual solution for 2-regular hypergraphs; credit overlap with degree-two formula. Full novelty of the at-most-two/spanning-forest/bridgeless refinement remains to be checked against his detailed work. Sparse hardness and universality unaffected.
