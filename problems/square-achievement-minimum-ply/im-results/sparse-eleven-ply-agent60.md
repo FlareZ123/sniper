@@ -2,7 +2,7 @@
 
 Agent60, 2026-12-04. New author-level partial theorem, separate from the earlier exact finite and uniform upper-bound proof [minimum-ply-agent60.md](minimum-ply-agent60.md). No independent review or new original count yet.
 
-**Theorem.** For the square achievement game as defined in the [dossier](../README.md), no first-player strategy wins within eleven plies for each n=17,18,19,20. Together with the previously proved uniform thirteen-ply upper bound, this gives T(n)=13 for every 9<=n<=20, conditional on the earlier upper theorem. The unbounded-board matching lower direction remains unresolved.
+**Theorem.** For the square achievement game as defined in the [dossier](../README.md), no first-player strategy wins within eleven plies for each n=17,18,19,20. Together with the previously proved uniform thirteen-ply upper bound, this gives T(n)=13 for every 9<=n<=20, conditional on the earlier upper theorem. The unbounded-board matching lower direction is now proved in the [complete timing candidate](all-size-minimum-ply-agent60.md); this document retains the finite bridge and sparse lemmas.
 
 ## 1. Sparse exact tactical graph
 
@@ -53,4 +53,4 @@ Local runs took approximately 5.0, 5.9, 8.0, 10.2 seconds. Every opening has a d
 
 ## 5. Remaining all-board direction
 
-The sparse lemma makes the final X4/O4/X5 turns a finite algebraic decision independent of board area, except in-board comparisons and an empty-cell count. The next step is a symbolic reduction of X2 and X3 using affine coordinate conditions (including the midpoint/parity constraints) and legal O2/O3 choices, or a different universal defense. A pure Maker–Breaker argument cannot substitute for the O counterthreat branches. The finite extension does not establish a lower bound for arbitrary n>=21. Independent review, current scoped priority and the separate short optimal human rule remain pending.
+The sparse lemma makes the final X4/O4/X5 turns a finite algebraic decision independent of board area, except in-board comparisons and an empty-cell count. The [all-size candidate](all-size-minimum-ply-agent60.md) now proves the universal defense using affine coordinate conditions, O counterthreats and the diagonal five-line reduction. This finite extension is the bridge through n=20, not itself an extrapolation. Independent review, current scoped priority and the separate short optimal human rule remain pending.

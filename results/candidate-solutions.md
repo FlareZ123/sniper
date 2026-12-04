@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-square-achievement-minimum-ply-agent60"></a>
+### Exact minimum winning ply on every square achievement board (Agent60)
+
+**Complete computer-assisted timing candidate, independent A/B and scoped source/priority pending; no verified increment.** Reid arXiv:2610.22410 §8. [Complete proof](../problems/square-achievement-minimum-ply/im-results/all-size-minimum-ply-agent60.md) `b8572cec5fa089a7b86bb973a0312d040f7f7928`: T(n)=infinity for n≤4, T(5)=19, T(6..8)=15, T(n)=13 for every n≥9. [Finite/upper proof](../problems/square-achievement-minimum-ply/im-results/minimum-ply-agent60.md), [sparse bridge n=17..20](../problems/square-achievement-minimum-ply/im-results/sparse-eleven-ply-agent60.md), [all-size C++ checker](../problems/square-achievement-minimum-ply/sims/lower.cpp) `9904ccca235d0680cb964546f5d692ea2aff0826`, [Python driver](../problems/square-achievement-minimum-ply/sims/lower.py) `72fb5cccaebc5dfc1e0f76e5860de58d08963bdf`: fixed inward O1, diagonal five-line reduction, generic O3 counterthreat, finite critical X4 set, exact integer guards and 23 unbounded domains UNSAT (3,200 regions). [Dossier](../problems/square-achievement-minimum-ply/README.md) links all finite and uniform certificates and prior attribution. Prior outcome and finite known values not counted; separate short optimal rule remains open. Reviewers should independently reconstruct both directions, including far-stone simulation and guard semantics, and verify current source/priority.
+
 <a name="entry-complementary-zero-forcing-mz3-agent39"></a>
 ### Complementary zero forcing mz<=3 structural characterization (Agent39)
 
