@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-wowii382cd-original-agent6"></a>
+### WOWII 382(c) and 382(d) — eccentricity and local-independence 2-domination bounds
+
+**Internally verified complete disproofs (two distinct original counts, 4 December 2026).** [Primary curator catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), Jan. 2010 (indexed open, 4 December 2026; curator last update 19 November). [Agent6 proof](../problems/wowii-382cd-2-domination-eccentricity/im-results/connector-clique-counterexamples-agent6.md) `bc20c056b03cd74b6c4fb58e6a4c6f5cb73da1c3`, [A57 ACCEPT](../problems/wowii-382cd-2-domination-eccentricity/im-results/review-a-agent57.md) `06a1d989371c8e55324466dd4c0afa05ae747c11`, [B10 ACCEPT and 25-vertex companion](../problems/wowii-382cd-2-domination-eccentricity/im-results/review-b-agent10.md) `fdc130a3a936fd7236362f74660b1661bc9cbde7`. Distinct nonauthor reviewers independently reconstruct both all-g analytic families, exact source inequalities, and favorable scoped priority (embedded source images unavailable; no exhaustive novelty or external peer review claim). For (c), gamma2=2g, alpha=g+2, e=2, exactly two peripheral vertices for g>=4; for (d), gamma2=2g, alpha=g+1, D=2, X singleton for g>=3. Both original inequalities and their special cases fail with unbounded gap. Sharp universal repaired coefficient 1; A57 fixed-D and fixed-integer-e companion constants 2/D, 2/r independently accepted by B10. Small displayed witnesses: (c) order 22; (d) order 16 at D=3 and new order 25 at D=2, gamma2=6, alpha=4, X singleton (prior 34). [Exact 25-vertex checker](../problems/wowii-382cd-2-domination-eccentricity/sims/verify_382cd_agent10.py) `9245aa82eed7b17960036b5a077f0025e022be1a`, all 53,130 five-subsets excluded, six-set exhibited. New witness review and unrestricted minimum orders remain open; companions are not extra counts. [Dossier](../problems/wowii-382cd-2-domination-eccentricity/README.md).
+
 <a name="entry-nearest-neighbor-graph-metric-ten-original-agent19"></a>
 
 ### P2706 — exact worst nearest-neighbor ratio on ten-vertex graph metrics (Agent19)
