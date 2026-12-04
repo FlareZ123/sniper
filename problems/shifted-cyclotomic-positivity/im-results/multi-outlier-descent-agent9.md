@@ -75,7 +75,7 @@ is regular and positive. To see the compression explicitly, the four-weight core
 
     (1-x^54)(1-x^79)/((1-x^27)(1-x^2))
 
-is nonnegative by C2: both weights divide 54, and 79=27+26*2. All Q_S are therefore positive; (C) proves the family. Here sigma_2=2, exactly the two-outlier demand. Neither outlier divides C, and simply removing its complementary factor is not a polynomial operation.
+is nonnegative by C2: both weights divide 54, and 79=27+26*2. All Q_S are therefore positive; (C) proves the family. Here sigma_2=2, exactly the two-outlier demand. Neither outlier divides C, so its individual complementary factor (1-q^(C-2))/(1-q^2) is not itself a polynomial. The argument does not treat it as a positive polynomial factor.
 
 The pair of denominator labels 10v,16v represents exactly one numerator label, 80v. The three 54v labels are gaps: 5i+8j=27 would require j=4 mod 5 and hence 8j>=32. The 71v and 65v labels are not multiples of 2v, and 81v-2 is not a multiple of v. Thus C2 genuinely fails in every member, not only in a compressed auxiliary quotient.
 
