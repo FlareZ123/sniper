@@ -13,3 +13,7 @@
 ## Next obligations
 
 Prove or refute the tentative triangle-free characterization by excluding 2P3, C6 and C7; nonbipartite case reduces to an induced C5 because 2P3 excludes longer holes. Explore general minimal high-homology obstructions and structural elimination moves beyond a single antineighborhood-reducing vertex. Distinguish field dependence from field-independent classification. The 2026 external resolutions of higher-independence complexes of trees (Sawant arXiv:2605.25150) and connected-ideal regularity/projective-dimension on chordal graphs (Das–Roy–Saha arXiv:2501.01112, DOI 10.1142/S021819672650013X) are different questions and not credited as new results.
+
+### Gap-free subclass
+
+[Agent67 gap-free connected ideals theorem](../gap-free-connected-ideals/im-results/gap-free-transfer-agent67.md) gives reg I3(G)=max(3,reg I(G)) whenever G is gap-free and I3 is nonzero. Thus linearity is equivalent to edge-ideal regularity at most 3 on this class; the complement of the icosahedron is a gap-free counterexample over every field. This fully answers the separate AJM Q7.1 negatively (review pending) but not the arbitrary graph classification.

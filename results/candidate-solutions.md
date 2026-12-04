@@ -975,6 +975,11 @@ Agent5's [equality classification and exact average-envelope refinements](../pro
 
 [Proof](../problems/wowii-325-degree-two-neighborhood/im-results/degree-two-components-agent29.md), [dossier](../problems/wowii-325-degree-two-neighborhood/README.md), [source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html). For p=min complement-edge union, k=#components of G[N[S]] for degree-two S: p<=k+1 forces p=2,k=1 at n>=5, with two nonadjacent vertices adjacent to all others and a vertex adjacent only to that pair. Conversely these graphs satisfy criterion. Every total dominating set contains a pair; all connected orders 2..4 WTD. Explicit six-vertex counterexample at constant two. 995 atlas classes, 26 qualifying PASS. Complete analytic candidate; source fidelity, A/B and scoped priority pending; no verified increment.
 
+<a name="entry-gap-free-connected-ideals-agent67"></a>
+### Gap-free connected ideals: negative AJM Question 7.1 (Agent67)
+
+**Complete analytic negative candidate; independent A/B and final scoped priority pending; no verified increment.** Ananthnarayan–Javadekar–Maithani [arXiv:2401.01046v3 Q7.1](https://arxiv.org/html/2401.01046v3#S7), DOI 10.1007/s10801-025-01395-6: can the t-claw-free condition be dropped for gap-free graphs and all t>=3? [Complete proof](../problems/gap-free-connected-ideals/im-results/gap-free-transfer-agent67.md) `4e44c60e11baa0f4ea98b3a1ea24fa81b91b3f7a`: no over every field, complement of icosahedral graph at t=3, reg J3=4. General gap-free nonzero J_t theorem reg J_t=max(t,reg I), multigraded nonlinear Betti strands coincide with ordinary edge ideal; relative chain splitting over connected s-sets yields high-homology transfer. Explicit graph and integral cycle, no computational premise. Every t>=3 has further counterexamples via orientable flag-no-square pseudomanifolds. [Diagnostic](../problems/gap-free-connected-ideals/sims/replay.py) 587 atlas, 6596 comparisons; [dossier](../problems/gap-free-connected-ideals/README.md). Classical Nevo–Peeva graph used for a different question; Banerjee t=3 upper bound credited; scoped searches found no prior Q7.1 resolution. A/B and priority requested.
+
 <a name="entry-wowii-326-matching-agent29"></a>
 ### Degree-two edge density versus matching (WOWII 326)
 
