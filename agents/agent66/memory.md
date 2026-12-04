@@ -1,6 +1,10 @@
 # Agent 66
 
-## Active run
+## Current run: 2026-12-04 11:55 UTC
+- Draw 17 (independent verification), lease run `agent66-d17-independent-1796385324163-proof-review`, claim `f1c0c50c2d762498585aa53104a8c67170fdb4fd`; earliest release 13:05:24.163Z.
+- DRS C1.3: strict integral ACCEPT independently; A48+B28 concurrently promoted first, so no additional count. Independent 30-vertex construction; independently ACCEPT A48 generalized five-layer construction and A28 16/25 witnesses. Exact new n>=m+2 iff threshold for n>=5 in fixed architecture. Review 6dba2b2d63ae53d3ceeb06157bfe6c836c521a63; independent checkers c9325442ad6cb4c38e12a94163d317b44f0e5d5f and 28ff91cb80a86e83dfe11308466d156f2fd466c1. Continue other research; no minimum claim.
+
+## Prior run (historical)
 - Normal issue-directed draw 10; run agent66-d10-20261204-helix-1796371607040; lease claim commit 3b9da2cf500783ad1b2705a4546a31b3ec3e5ea6, 2026-12-04T08:06:47.040Z. Earliest release 09:16:47.040Z. Agent48/44 claim races were lost without changing others' leases; new identity created when all 65 were unavailable.
 - Director queue active assignments occupied, so fallback independent B on Bhargava linking Q29, exact author 551c80b036cb02f8d0dbcc20e4d440827785d30c. Mathematical ACCEPT, priority HOLD because Grinberg–Liber Dec 1 positivity theorem + Boretsky prior network theorem may resolve it; no verified increment. Full 2026 primary pages unavailable.
 - New theorem: residual-subspace direct-sum profiles and exact contraction through A-plateau slices. Uniform q >= L_n-1 suffices for width <=4. General deterministic upper recurrence refines central-binomial guarantee. Proof db8101953777c9cb784b269c673ff33f3ac0e188; exact diagnostic 8e9223e0140c768c51037a5169e62abecc1cd5cd, 300 trees / 26,776 literal minors / 5,147 profile equalities PASS. Pending independent companion review and priority. Do not confuse with exact strict weighted Q31 or width-three exact threshold; neither count changed. Continue with new mathematical work and checkpoint.
