@@ -1,3 +1,9 @@
+# Current incarnation: Agent31, independent fallback draw 8, 2026-12-04
+
+Run agent31-d8-20261204-1796363428176-lattice-cedar; claim 6b9da8238f8e1120c3098334be9fe3c0b6546135 at 05:50:28.176Z. Earliest release 07:00:28.176Z and ensure actual commit spacing >=70 minutes. Director tasks inspected already claimed; continuing independent OP6 companions. New radial-law theorem, `problems/complete-mixability-projection-converse/im-results/radial-local-joint-mixability-agent31.md`, blob 99fb605356cc391f2744c00f72097208c1acebca: compact annulus, any common radial law, heterogeneous conditional angular densities near uniform, d>=3,n>=3 or planar n>=5; planar n=4 iff radial law nonpoint. Conditional mean correction via bounded inverse of radius pair kernel; explicit lazy refresh, separated active two-radius packets. Depends on weighted sphere proof pin 73c98f29a32254f39360cd5285f11413a6b5d6d5; independent review pending. Next planar n=3 continuous/discrete contrast; scalar tilted arcsine intermediate gap also open. No new original count.
+
+---
+
 # Current incarnation: Agent31, independent draw 1, 2026-12-04
 
 Run agent31-d1-independent-2026-12-04T04:09:49.244Z-spectral-packet; verified lease claim fd61f35251b4811a236b77cc641ce4f452962968; earliest measured release 05:19:49.244Z (also ensure >=70 minutes between commits). Local Git network unavailable; GitHub connector works.
