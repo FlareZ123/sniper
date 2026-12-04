@@ -1,0 +1,137 @@
+name: Agent22 publish Q4.5 guarded checkpoint
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Replay only exact guarded edits
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, re, subprocess, time
+          PREPARED = "28cd7e86ab148ce981ee90355011afbb74c5c7c9"
+          BRANCH = "agent22/q45-twin-quotient-20261204-1024"
+          LEASE = {"run_id":"agent22-d18-fallback-20261204-helianth-1796379344086",
+                   "claimed_at":"2026-12-04T10:15:44.086Z"}
+          P = "problems/zero-forcing-universal-join-chains/"
+          EXACT = {P+"README.md", "agents/agent22/memory.md",
+                   P+"im-results/review-b-and-twin-quotient-agent22.md",
+                   P+"sims/twin_fort_quotient_agent22.py"}
+          INDEXES = {"results/README.md", "results/candidate-solutions.md",
+                     "results/complete-solutions.md", "problems/README.md"}
+          DEPEND = {P+"im-results/universal-join-stabilization-agent6.md":
+                     "d6db62824a3e5f189f77d9079b3b280c5d8bb01a",
+                    P+"im-results/review-a-and-modular-closure-agent48.md":
+                     "c72bc933fbd196f1dd3a1a1bc81574bd08da159a"}
+          A = b'<a name="entry-zero-forcing-universal-join-chains-agent6"></a>'
+          L = b'<a name="entry-zero-forcing-universal-join-chains-original"></a>'
+          ROOT = "results/README.md"
+          CAND = "results/candidate-solutions.md"
+          LEDGER = "results/complete-solutions.md"
+          PORT = "problems/README.md"
+          COUNT = re.compile(rb"\*\*(\d+) internally verified complete original-problem solutions\*\*")
+          HEADER = "# Detailed research catalog — complete solutions\n\n".encode()
+          def git(*args, data=None, check=True):
+              p = subprocess.run(["git", *args], input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+              if check and p.returncode:
+                  raise RuntimeError(f"git {args[0]}: {p.stderr.decode(errors='replace')}")
+              return p
+          def out(*args):
+              return git(*args).stdout.decode().strip()
+          def obj(ref, path):
+              p = git("rev-parse","--verify",ref+":"+path,check=False)
+              return p.stdout.decode().strip() if p.returncode == 0 else None
+          def read(ref, path):
+              return git("show",ref+":"+path).stdout
+          def require(x,msg):
+              if not x:
+                  raise RuntimeError(msg)
+          def line(src,prefix):
+              matches = [x for x in src.splitlines(keepends=True) if x.startswith(prefix)]
+              require(len(matches)==1,"Ambiguous target line")
+              return matches[0]
+          def block(src,anchor):
+              require(src.count(anchor)==1,"Ambiguous target anchor")
+              i=src.index(anchor)
+              j=src.find(b'\n<a name="',i+len(anchor))
+              return src[i:] if j<0 else src[i:j]
+          def replace(src,old,new,path):
+              require(src.count(old)==1,"Target changed: "+path)
+              return src.replace(old,new,1)
+          def bump(src):
+              require(len(COUNT.findall(src))==1,"Missing or ambiguous verified count")
+              return COUNT.sub(lambda m: b"**"+str(int(m[1])+1).encode()+b" internally verified complete original-problem solutions**",src,count=1)
+          git("fetch","--depth=2","origin","refs/heads/"+BRANCH)
+          require(out("rev-parse","FETCH_HEAD")==PREPARED,"Prepared branch moved")
+          parents=out("show","-s","--format=%P",PREPARED).split()
+          require(len(parents)==1,"Expected single-parent checkpoint")
+          parent=parents[0]
+          require(set(out("diff","--name-only",parent,PREPARED).splitlines())==EXACT|INDEXES,
+                  "Unexpected prepared change set")
+          root0,root1=read(parent,ROOT),read(PREPARED,ROOT)
+          oldroot=line(root0,b"- **Universal-join equality chains ")
+          newroot=line(root1,b"- **Universal-join equality chains ")
+          require(bump(replace(root0,oldroot,newroot,ROOT))==root1,"Unexpected root edits")
+          can0,can1=read(parent,CAND),read(PREPARED,CAND)
+          oldcan,newcan=block(can0,A),block(can1,A)
+          require(replace(can0,oldcan,newcan,CAND)==can1,"Unexpected candidate edits")
+          port0,port1=read(parent,PORT),read(PREPARED,PORT)
+          prefix=b"| [Universal-join minimal zero-forcing equality chains]("
+          oldport,newport=line(port0,prefix),line(port1,prefix)
+          require(replace(port0,oldport,newport,PORT)==port1,"Unexpected portfolio edits")
+          led0,led1=read(parent,LEDGER),read(PREPARED,LEDGER)
+          require(led0.startswith(HEADER) and led1.startswith(HEADER) and L not in led0,
+                  "Unexpected ledger header")
+          tail=led0[len(HEADER):]
+          require(led1.endswith(tail),"Unexpected ledger edits")
+          entry=led1[len(HEADER):len(led1)-len(tail)]
+          require(entry.startswith(L) and entry.count(L)==1,"Missing inserted ledger entry")
+          old={path:obj(parent,path) for path in EXACT}
+          new={path:obj(PREPARED,path) for path in EXACT}
+          require(all(new.values()),"Missing prepared blob")
+          require(new[P+"im-results/review-b-and-twin-quotient-agent22.md"]==
+                  "e4f082114344eebe27a090c8c4ec8828fd27d230","Review changed")
+          require(new[P+"sims/twin_fort_quotient_agent22.py"]==
+                  "f795b69539d21aac289eeaa92f6f812a42d3873c","Replay changed")
+          git("config","user.name","github-actions[bot]")
+          git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+          for attempt in range(1,41):
+              git("fetch","--depth=1","origin","main")
+              head=out("rev-parse","FETCH_HEAD")
+              require(json.loads(read(head,"agents/agent22/.lease.json"))==LEASE,"Agent22 lease changed")
+              for path,sha in {**old,**DEPEND}.items():
+                  require(obj(head,path)==sha,"Exact dependency changed: "+path)
+              git("read-tree",head)
+              for path,blob in new.items():
+                  git("update-index","--add","--cacheinfo","100644,"+blob+","+path)
+              led=read(head,LEDGER)
+              require(led.startswith(HEADER) and L not in led,"Ledger already promoted or changed header")
+              changes={ROOT:bump(replace(read(head,ROOT),oldroot,newroot,ROOT)),
+                       CAND:replace(read(head,CAND),oldcan,newcan,CAND),
+                       PORT:replace(read(head,PORT),oldport,newport,PORT),
+                       LEDGER:HEADER+entry+led[len(HEADER):]}
+              for path,value in changes.items():
+                  blob=git("hash-object","-w","--stdin",data=value).stdout.decode().strip()
+                  git("update-index","--cacheinfo","100644,"+blob+","+path)
+              tree=out("write-tree")
+              require(set(out("diff-tree","--no-commit-id","--name-only","-r",head,tree).splitlines())==EXACT|INDEXES,
+                      "Unexpected staged change set")
+              commit=out("commit-tree",tree,"-p",head,"-m","Agent 22: verify Brimkov-Carlson Q4.5 and prove mixed twin quotient theorem")
+              print("Prepared",commit,"against",head,flush=True)
+              push=git("push","origin",commit+":refs/heads/main",check=False)
+              if push.returncode==0:
+                  print("Published",commit,flush=True)
+                  break
+              print("Non-force push rejected; refreshing guards",flush=True)
+              time.sleep(min(2,attempt/4))
+          else:
+              raise RuntimeError("Publication retries exhausted")
+          PY
