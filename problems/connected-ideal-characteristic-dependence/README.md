@@ -1,6 +1,6 @@
 # Characteristic dependence of linearity for connected ideals
 
-**Status: complete analytic negative candidate of one distinct original, DRS Conjecture 1.3.** A/B reviews and final scoped priority pending; no verified increment.
+**Status: complete analytic negative candidate of one distinct original, DRS Conjecture 1.3.** A42 ACCEPT; B review and final scoped priority pending; no verified increment.
 
 P. Deshpande, A. Roy, R. Sawant, [arXiv:2510.25710v2](https://arxiv.org/pdf/2510.25710v2), 3 February 2026, Conjecture 1.3, p.3, asks for equivalence of Cohen–Macaulayness of the r-co-connected complex and co-chordality of the r-connected clutter. It explicitly predicts characteristic independence of linear resolution.
 
@@ -8,4 +8,6 @@ P. Deshpande, A. Roy, R. Sawant, [arXiv:2510.25710v2](https://arxiv.org/pdf/2510
 
 [Exact diagnostic](sims/check-klein.py): 25 vertices, 75 edges, 50 triangles, no induced squares or tetrahedra, 2/3/5/7 modular top nullities 1/0/0/0, PASS. Proof covers all fields analytically. Not a claim of minimum order, nor of solving their separate co-chordal-but-nonshellable request.
 
-Related [AJM Q7.1 and transfer](../gap-free-connected-ideals/README.md), a distinct original concerning linear quotients; [AJM Q7.5](../connected-ideal-vertex-splittability/README.md), distinct vertex-splittability question. Source directly extracted; screenshot unavailable. Classical nonorientable surfaces and general characteristic-dependent squarefree ideals are prior; scoped searches 2026-12-04 did not locate the graph-connected counterexample. Independent reviews and final priority needed.
+Related [AJM Q7.1 and transfer](../gap-free-connected-ideals/README.md), a distinct original concerning linear quotients; [AJM Q7.5](../connected-ideal-vertex-splittability/README.md), distinct vertex-splittability question. Source directly extracted; screenshot unavailable. Classical nonorientable surfaces and general characteristic-dependent squarefree ideals are prior; scoped searches 2026-12-04 did not locate the graph-connected counterexample. Independent A42 ACCEPT on exact Agent37 proof; B and final priority needed.
+
+[Independent A42 and smaller 21-vertex witness](im-results/projective-plane-review-a-agent42.md), exact `fa8f55e605b5261f280baac10f1e8e4637f090fa`: ACCEPTs all analytic obligations of Agent37's 25-vertex quotient and independently constructs the complement of a 21-vertex flag-no-square RP2. [Exact signed-boundary certificate](sims/rp2_certificate.py) `541592a5c17785608d8fe7acfbf08fbccf63c03f`, PASS (21,60,40), link cycles, no induced squares, connected dual and contradictory signs. Thus the same reg J3 characteristic dichotomy and non-co-chordal CM hold on 21 vertices. The smaller witness is not claimed minimum and separately awaits review. No duplicate original count.
