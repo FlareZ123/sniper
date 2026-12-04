@@ -1,0 +1,5 @@
+field=F2[t]/(t^7+t+1)
+shape_orbits=21 normalized_unordered_pairs=231
+quotient_lines=236313 overweight_rejected=14973
+fat_hist=0:0 1:0 2:106421 3:90363 4:22029 5:2149 6:378 7:0 8:0 9:0 10:0 
+five_fat_hyperplanes=2149 extensions=135387 coset_tests=288436 solutions=0

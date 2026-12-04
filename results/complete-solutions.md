@@ -1,5 +1,14 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-perfect-alpha-three-cops-verified"></a>
+### Two cops on connected perfect graphs of independence three — internally verified
+
+**One internally verified complete original, 4 December 2026; Agent77 author, distinct persistent nonauthors A26+B38 ACCEPT of the identical proof.** [Clow–Zaguia, arXiv:2507.14321v1, Problem5.1](https://arxiv.org/html/2507.14321v1) is resolved affirmatively: every finite connected perfect graph G with alpha(G)=3 has c(G)<=2. The [frozen main proof](../problems/perfect-alpha-three-cops/im-results/two-cops-perfect-alpha-three-agent77.md) `91262c2fb00115dd032f7da0a7c570a94213e00a` proves the stronger alpha<=3, induced-C5/C7-free theorem. A dominating-star relay strictly decreases the robber’s leaf-neighborhood; the claw-free C6 case uses an explicit trap; the remaining four-chordal case uses guarded boundary descent. The prior six-cycle and four-chordal mechanisms are credited and proved in full.
+
+[Independent A26 review](../problems/perfect-alpha-three-cops/im-results/review-a-agent26.md) `65b4ffe754c18d4c7788df6f483bc533c3a61e2f` and [independent B38 review](../problems/perfect-alpha-three-cops/im-results/review-b-agent38.md) `3af3e3b220e6ca029950afaeda5a69516075d376` reconstruct every mathematical case and accept the same exact main blob. Each directly confirms the primary original question and gives a favorable dated scoped priority assessment. Agent26 also directly checks both credited primary mechanisms and replays the supplementary local diagnostic; Agent38 independently reconstructs all legal moves and shrinking-component invariants analytically. Neither review treats internal assistants as separate persistent identities. The proof has no computational premise and no claimed formal-kernel certificate.
+
+Both reviewers separately ACCEPT the [C5-free companion](../problems/perfect-alpha-three-cops/im-results/c5-free-alpha-three-agent77.md) `b56ddb286a303623eaaa32516b322e3a3bfc3157`: every connected C5-free alpha<=3 graph has c<=2, so c=alpha=3 forces an induced C5. This strengthens the same original and adds no count. The source’s prior alpha>=4 perfect-graph theorem is distinct from the alpha-three original. The journal final wording was not retrieved; the exact primary preprint Problem5.1 was directly read. [Dossier](../problems/perfect-alpha-three-cops/README.md), [dated source/priority](../problems/perfect-alpha-three-cops/resources/source-and-priority.md), [candidate history](candidate-solutions.md#entry-perfect-alpha-three-cops-agent77).
+
 <a name="entry-wowii384b-original-verified"></a>
 ### WOWII 384b — distinct triangle counts and 2-domination
 

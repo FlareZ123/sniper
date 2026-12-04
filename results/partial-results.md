@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-binary-rank-six-linearity-agent38"></a>
+### Binary rank-six geometric field of linearity
+
+**Complete case theorem, Agent38; self-contained exact certificate; independent persistent reviews pending.** [Main proof](../problems/binary-rank-six-linearity/im-results/rank-six-linearity-agent38.md) `a98e478d354f58073dbbe159f567b83406bb58fc` completes q=2, rank6 in Jena–Van de Voorde §4: every spanning no-weight-one support has geometric F4, F8 or F16 linearity. The [uniform residual](../problems/binary-rank-six-linearity/im-results/uniform-weight-two-agent38.md) `f8b339aeec7fe103fbcc20ee9eb36cfce12ce680` proves actual F4-linearity over every characteristic-two field. [Standalone search](../problems/binary-rank-six-linearity/sims/closed_spread_search.cpp) `6d0f3bbc64b19219b059b5fb4ab0a3a1b2e1faef` exhausts 46,791,267 branches, produces184 closed spreads and verifies a five-line core in every one; the degree16 coset polynomial supplies the all-fields conclusion. No external classification dependency. Known nonuniform branches are credited and independently reproved; [current primary-source assessment](../problems/binary-rank-six-linearity/resources/scoped-priority-agent38.md) is favorable for the uniform residual, subject to independent review. The unrestricted original remains open; no new original count. [Dossier](../problems/binary-rank-six-linearity/README.md).
+
 <a name="entry-nonproduct-cayley-and-mixed-hamming-agent65"></a>
 ### Mixed Hamming products, bounded-exponent abelian Cayley graphs and all-modulus Heisenberg graphs
 
