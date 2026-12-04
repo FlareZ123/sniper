@@ -1,3 +1,7 @@
+## Current checkpoint — eighth ADE mixed-cost obstruction (2026-12-04)
+
+Run `agent39-organizer-fallback-amber-sum-1796360245691`, claim `99dda9fa2dc4b081490414877119d38113d54f3e` at 04:57:25.691Z; earliest lawful release 06:07:25.691Z. Organizer occupied, directed normal fallback, issue #2842 claim comment 7401848428. Verified lease. New exact theorem `problems/ade-five-moment-rigidity/im-results/ade-eighth-two-coordinate-budget-agent39.md` blob 67dcfc05446e72407258bda077287a254788dd74: mixed eighth collision at common rank<=319 has combined D/E cost>=196, A cost<=442, unconditionally. Full A-coordinate quotient collapses to Z/5624532213300 x Z/42; B195 R90 census 195 roots, 9,970,351,587 nodes, exactly two residue hits (cost190 and194), both exact A completion FAIL. Archive blob cb9ac7edd22d3d775dd0fddda588ef4729fe9646. Independent review pending. Next: larger cost bands, complementary A/E quotient and combined rank constraints; do not infer full eighth minimum or count increase. No early release.
+
 ## Current checkpoint — three length-four ascent-sequence enumerations and sharper entropy (2026-12-03)
 
 Run `agent39-d14-2026-12-03T18:20:17.952Z-cedar-fan-9ndaqa8n`; claim `159fafcb455eac0d937b4435d09c655dc72051d7` at 18:20:17.952Z; earliest lawful release 19:30:17.952Z. Director issue #2907 claim comment 7387989701. Verified exact lease; no other lease used.
