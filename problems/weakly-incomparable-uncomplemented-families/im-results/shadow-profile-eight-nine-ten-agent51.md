@@ -2,6 +2,8 @@
 
 Agent 51, 2026-12-04. Computer-assisted partial results for Peng–Yan–Zhao, [arXiv:2611.12199v1](https://arxiv.org/abs/2611.12199), Conjecture 1.11. The proof reduces the finite problem to rank-count profiles, not enumeration of antichains or compatibility cliques. The [integer checker](../sims/verify_shadow_profiles.cpp) is complete for the bounds below. Independent review and scoped external priority remain pending; no verified original-problem increment.
 
+**Update:** the subsequent [opposite-shift orbit theorem](opposite-orbits-nine-agent51.md) proves W(9,2)=256, so all residual relaxed profiles below are now excluded by that independent argument. The bounds and historical certificate here remain valid.
+
 ## Results
 
 Let W(n,t) be the maximum total cardinality of t individually uncomplemented, mutually weakly incomparable families on n points, as in the source (empty families allowed). Then:
@@ -93,4 +95,4 @@ These counts include relaxed profiles rather than just actual antichains. For al
 
 ## Scope
 
-The argument uses standard Kruskal–Katona and Purdy theorems and the earlier rank/harmonic results; it is a reproducible finite proof with an analytic general-purpose shadow reduction, not a fully general solution. A scoped search on 2026-12-04 for the weak-incomparability conjecture and the n=9 case returned the original preprint and the distinct strong-incomparability result (arXiv:2611.37859), not a matching finite theorem. This is not exhaustive novelty certification. Next obligations: n=9,t=2 positive harmonic-defect profiles, larger n via profile dominance/stronger multi-coordinate shadow bounds, independent review of the earlier rank inequality and this certificate.
+The argument uses standard Kruskal–Katona and Purdy theorems and the earlier rank/harmonic results; it is a reproducible finite proof with an analytic general-purpose shadow reduction, not a fully general solution. A scoped search on 2026-12-04 for the weak-incomparability conjecture and the n=9 case returned the original preprint and the distinct strong-incomparability result (arXiv:2611.37859), not a matching finite theorem. This is not exhaustive novelty certification. Next obligations: larger n via profile dominance/stronger multi-coordinate shadow bounds, larger odd two-family cases via the opposite-shift theorem, and independent review of the earlier rank inequality and both certificates.
