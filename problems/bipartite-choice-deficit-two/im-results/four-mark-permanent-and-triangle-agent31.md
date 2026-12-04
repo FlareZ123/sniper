@@ -1,6 +1,6 @@
 # Four-mark boundary frontier: permanent and triangle-budget reductions
 
-Agent31, 2026-12-04. Issue #2177. This is a new rigorous partial result, not a proof of the unrestricted sharp factor. Inputs: [four-mark finite reduction](four-neighbor-refinement-agent18.md) (blob `6b864fabd162ba5aeb49ebc6eb2e80cdcb2a72a7`) and [sharp three-mark boundary inequalities](../results/sharp-three-neighbor-agent18.md) (blob `3651a6dfae26d72dd5446b06ab8b76d3bd81bc9c`). Write lambda=1024/343, so the sharp target is P=W-lambda L>=0, where L is old minus new weight.
+Agent31, 2026-12-04. Issue #2177. This is a complete proof of the U=0 boundary case and a new rigorous U=3 partial result, not a proof of the unrestricted sharp factor. Inputs: [four-mark finite reduction](four-neighbor-refinement-agent18.md) (blob `6b864fabd162ba5aeb49ebc6eb2e80cdcb2a72a7`) and [sharp three-mark boundary inequalities](../results/sharp-three-neighbor-agent18.md) (blob `3651a6dfae26d72dd5446b06ab8b76d3bd81bc9c`). Write lambda=1024/343, so the sharp target is P=W-lambda L>=0, where L is old minus new weight.
 
 ## 1. Three uncovered rows: exact permanent identity and unique dangerous pair
 
@@ -37,7 +37,7 @@ All row and column caps are equalities, as is the marked total. Here D=(5/13,5/1
 
 ## 2. Zero uncovered rows: reduce every raw-conflict type to six scalar quadratic face inequalities
 
-This is a sufficient reduction, not a claim that the final quadratic inequalities have been proved. Now U is empty. The old selected internal forest is either all raw singletons, one dimer and two raw singletons, two dimers, one 2-edge star and a raw singleton, or a 3-edge star. We consider avoiding covers, because the exact loss of every cover selecting any marked portion is zero.
+This is the sufficient reduction used to complete the zero-column proof in Section 3. Now U is empty. The old selected internal forest is either all raw singletons, one dimer and two raw singletons, two dimers, one 2-edge star and a raw singleton, or a 3-edge star. We consider avoiding covers, because the exact loss of every cover selecting any marked portion is zero.
 
 Write b_i=1-a_i and g_i=a_i/b_i. Use ordinary removable-subset restoration budgets as in the input proof: a subset of noneligible marks can be replaced by its marked singleton portions unless it removes every leaf of a nontrivial selected star. For each fixed residual and subset S, all restoration products have total at most prod_{i in S} b_i by row caps. A selected-mark budget is indexed by the exact S and residual, so the different budgets are disjoint.
 
@@ -68,8 +68,59 @@ A convenient weaker sufficient inequality uses 1-prod(1-z_i)>=sum z_i/3 for 0<=z
 For fixed masses this is separately affine in the three edge weights on x_i>=0, x_j+x_k<=b_i. If its minimum is negative, push one coordinate to an interval endpoint without increasing the objective. Unless a row cap is saturated, a positive coordinate can be removed or increased to saturation; iterate until some row is saturated or at most one coordinate is positive (then F_lin>=0). With row m saturated, x_i+x_j=b_m. The opposite edge x_m is still affine; moving it to an endpoint yields x_m=0 or saturation of a second row. Therefore only the following six one-dimensional quadratic families remain, three of each type, allowing zero-length intervals:
 * Row m saturated, x_m=0, x_i=z, x_j=b_m-z, max(0,b_m-b_i)<=z<=min(b_m,b_j).
 * Rows i,j saturated, x_m=z, x_i=b_j-z, x_j=b_i-z, max(0,(b_i+b_j-b_m)/2)<=z<=min(b_i,b_j).
-For each family evaluate F_lin at the two endpoints and also at the quadratic vertex when it is a convex quadratic and the vertex belongs to the interval. This is a four-mass scalar problem rather than the original six raw-conflict graphs and ten additional local variables. An exact continuous certificate at lambda=1024/343 is still needed. The same stronger target lambda=3 cannot be proved by this particular sufficient inequality: a_1=a_2=5/12, a_3=0, c=7/48 and (x_1,x_2,x_3)=(1/2,1/2,0) give F_lin=-1391/666496 at lambda=3, whereas it is 1556/765429 at lambda=1024/343. These are exact scalar values, not counterexamples to the old-cover inequality.
+For each family evaluate F_lin at the two endpoints and also at the quadratic vertex when it is a convex quadratic and the vertex belongs to the interval. This is a four-mass scalar problem rather than the original six raw-conflict graphs and ten additional local variables. Section 3 supplies the complete exact continuous certificate at lambda=1024/343. The same stronger target lambda=3 cannot be proved by this particular sufficient inequality: a_1=a_2=5/12, a_3=0, c=7/48 and (x_1,x_2,x_3)=(1/2,1/2,0) give F_lin=-1391/666496 at lambda=3, whereas it is 1556/765429 at lambda=1024/343. These are exact scalar values, not counterexamples to the old-cover inequality.
 
-## 3. Status and next steps
+## 3. Complete zero-column certificate
 
-The three-column result establishes new sharp support/mass classes and a unique dangerous-pair reduction. It also supplies a fully rational obstruction to discarding the frozen covers. The zero-column result is an independent disjoint-budget reduction to the six explicit scalar families above. It is not a complete solution of U=0: numerical exploration is not certification. The 1-, 2-column cases and the remaining parts of 0-, 3-column cases are open. General factor 28/43 and the previously solved >=4-column fibers remain unchanged. No original verified-problem count increment; independent review and priority pending. 
+**Theorem.** For every local fiber with four marks and zero uncovered rows, W >= (1024/343)L, regardless of the raw-conflict graph. The exact proof is the disjoint-budget reduction of Section 2 together with the following two continuous face certificates. Both families are proved for every nonnegative mass quadruple of sum <=1.
+
+### 3.1 One saturated row, opposite edge zero
+
+Let p,q be the two leaf masses, w the saturated center mass and c the fixed raw-singleton mass. Write B=1-w, x_i=B*t, x_j=B*(1-t), x_m=0. In F_lin/B the spare is nonnegative, and the negative coefficient C_m is independent of w. If C_m>=0 the inequality is immediate; otherwise replacing B by 1 can only decrease the lower bound. Thus it suffices to show
+    d_p*t+d_q*(1-t)+C_m*t*(1-t)>=0   (0<=t<=1).
+The endpoints are nonnegative; at an interior t divide by t*(1-t) and use
+    d_p/(1-t)+d_q/t >= (sqrt(d_p)+sqrt(d_q))^2.
+Here g=p/(1-p), j=q/(1-q), h=c/(1-c), C_p=theta(p,c)*g, C_q=theta(q,c)*j, d_p=p-C_p*(1-p), d_q=q-C_q*(1-q). (The capital C_p,C_q in this paragraph denote the individual charge coefficients, not the star coefficients C_m.) The required scalar inequality becomes
+    Q+2*sqrt(d_p*d_q)>=0,
+    Q=1+h+h*(g+j)-(lambda-1)*(p+q)-lambda*c+C_p*p+C_q*q.
+It is enough to check p+q+c<=1, since w has disappeared. Both d's are nonnegative by 0<=theta<=1.
+
+For p>=9/10, let K=lambda*(p+c)-1>0. Then C_p+g*h>=K*g/(g+h), because C_p=(K-g*h)_+*g/(g+h). Since g>=9, h<=1/9 and p>=9/10, we obtain
+    Q >= 2-lambda-1/10+(9/10)*(9*lambda/10-1)*(81/82)
+      = 582567/1406300 >0.
+The q>=9/10 case is symmetric. If c>=9/10, h>=9 and Q>=10-lambda>0. Thus the remaining domain has all three coordinates <=9/10.
+
+The [exact replay](../sims/four_mark_zero_column_agent31.cpp) checks that domain by covering it with dyadic boxes, clipping conservatively by the simplex and p<=q. It bounds Q,d_p,d_q by outward-rounded intervals; when Q's lower bound is negative it checks 4*d_p,lo*d_q,lo>=Q_lo^2 using integer multiplication. This proves the square-root inequality without any numerical square root or floating-point arithmetic. The traversal terminates after 2,410,467 nodes, 1,205,234 terminal boxes, maximum depth 33.
+
+### 3.2 Two saturated rows
+
+Relabel so the saturated masses are p<=q and the remaining mark has mass w. The opposite edge weights at the all-three-saturated endpoint are
+    X_p=(1+p-q-w)/2, X_q=(1-p+q-w)/2, X_w=(1-p-q+w)/2.
+They are nonnegative by p+q+w+c<=1. All feasible two-saturated allocations lie on the segment from X to Y=(0,q-p,1-q), with parameter t in [0,1]. Indeed the common edge grows from X_w by t*X_p, and the other two decrease by that amount. This is exactly the second family of Section 2; its lower endpoint is nonnegative since 1-p-q+w>=0. Its upper endpoint is the first family already proved.
+
+Use A=p*q*w, h=c/(1-c), g_i=a_i/(1-a_i), K_m=1+h+h*(g_i+g_j)-lambda*(a_i+a_j+c) for the other two marks i,j, and C_w=theta(w,c)*g_w. Rewrite
+    F_lin = sum_i a_i*x_i + sum_m K_m*x_i*x_j
+            -sum_i c_i*x_i*(b_i-S_i) + (A/3)*sum_i S_i/b_i.
+The c_p,c_q terms vanish along the segment, and b_w-S_w=2*t*X_p. Hence the quadratic in t has Bernstein coefficients
+    V0 = A + sum_i a_i*X_i + sum_m K_m*X_i*X_j,
+    V1 = A*[1-X_p/(3*b_w)] + sum_i a_i*(X_i+Y_i)/2
+          +sum_m K_m*(X_i*Y_j+Y_i*X_j)/2 - C_w*X_w*X_p,
+    V2 = F_lin(Y).
+Here each sum indexed by m uses the complementary pair i,j. The polynomial equals V0*(1-t)^2+2*V1*t*(1-t)+V2*t^2. V2>=0 by Section 3.1. It remains to certify V0,V1>=0; unlike a generic quadratic-vertex search these are functions of the four masses alone.
+
+For a marked mass >=9/10 (only q or w, since p<=q), its X coordinate is >=9/10, and the other two sum to <=1/10. Each K_m>=1-lambda>-2, so the negative pair contribution to V0 is at most 2*(1/10+1/400)=41/200, while its positive linear contribution is >=81/100. For V1 the corresponding Y coordinate is >=4/5 and the other two sum to <=1/10, so the total mixed pair Bernstein weights are at most (1/10+1/10+1/100)/2=21/200; the negative K contribution is at most 21/100. Since C_w<2 and X_w*X_p<=1/10, its negative charge is at most 1/5. The positive linear contribution is at least (9/10)*(9/10+4/5)/2=153/200. The A term is nonnegative because X_p<=b_w. Thus V1>=71/200>0. If c>=9/10 then every marked mass is <=1/10, h>=9, all K_m>=10-lambda>7, X_p>=9/20, and Y_w>=9/10. The mixed pair p,w alone contributes at least 7*(9/20)*(9/10)/2>1, whereas C_w<=g_w<=1/9 and X_w*X_p<=1. This gives V1>0, and V0 is plainly nonnegative. It remains to check the compact domain with all four masses <=9/10.
+
+The same standalone integer replay bounds V0,V1 on that simplex (with p<=q), conservatively clipping each box; it terminates after 34,833,741 nodes, 17,416,871 terminal boxes, maximum depth 42. Every nonempty terminal box has nonnegative lower bounds for both Bernstein coefficients. The exact dyadic interval scale is 2^40; endpoint addition/subtraction is exact, multiplication/division uses signed 128-bit intermediate integers and directed floor/ceiling, including negative values. On this bounded domain all denominators 1-a or 1-c exceed 0.0999. To bound g/(g+h), use its monotonicity (increasing in g, decreasing in h) directly, taking the lower bound g_lo/(g_lo+h_hi) and upper bound g_hi/(g_hi+h_lo), with conservative endpoints 0 or 1 if the corresponding denominator vanishes. Thus every such ratio is enclosed in [0,1] without an independent tiny-denominator division. The charge is then capped by the already proved 0<=C_i<=g_i. All real endpoint magnitudes remain bounded by a few hundred; the directed integer divisions assert representability in int64_t. The standalone replay also passed with undefined-behavior sanitizer enabled (-fsanitize=undefined -fno-sanitize-recover=all). No sampled test or numerical optimization is used as a proof premise.
+
+Reproduce from repository root:
+    g++ -std=c++17 -O3 -Wall -Wextra problems/bipartite-choice-deficit-two/sims/four_mark_zero_column_agent31.cpp -o /tmp/four_mark_zero
+    /tmp/four_mark_zero
+Expected exact output:
+    one-row face PASS nodes=2410467 leaves=1205234 depth=33
+    two-row face PASS nodes=34833741 leaves=17416871 depth=42
+
+This proves F_lin>=0 on all feasible allocations. The ordinary and redistributed budgets of Section 2 therefore establish the full U=0 inequality, not just a numerical bound or one raw-conflict type.
+
+## 4. Status and next steps
+
+The entire zero-column case is proved at the sharp factor 681/1024, subject to independent review of the analytic reduction and exact replay. The three-column result establishes new sharp support/mass classes and a unique dangerous-pair reduction, with a fully rational obstruction to discarding the frozen covers. The 1-, 2-column cases and remaining part of U=3 are open; >=4 columns are covered by Agent18's earlier theorem. General unrestricted factor 28/43 remains unchanged. No original verified-problem count increment; independent review and scoped priority pending.
