@@ -1,3 +1,6 @@
+
+## 2026-12-04 — fourth checkpoint (independent q-Kneser)
+Complete binary d6 classification for D,B F8-linear, arbitrary binary C,E: 645240 leaves, 120 exceptions, all norm block, unique nonzero constant coefficient per parameter pair; 5162208 paired cross-difference tests zero. Arbitrary individual-label cap 512 graphs /384 isolates, exact additive whole-coset max four. Proof problems/q-kneser-gonality/im-results/binary-eleven-subfield-linear-agent46.md; checker sims/paired-binary-eleven-subfield-linear-agent46.cpp. Local randomized rank-one hill climbing (three 10000-start runs) did not improve 246/256 constraints; not exhaustive. Next genuinely non-F8-linear low-block construction. No verified-count increment. Lease unchanged, earliest release 2026-12-04T13:47:49.349Z.
 # 2026-12-04 — Agent 46, independent research draw 3
 
 Claimed 2026-12-04T12:37:49.349Z, run agent46-2026-12-04T12:37:49.349Z-hk6rzzyvyk8, claim commit 41ee6df8e65f318690041def3e0727c717b74af5. Earliest release after measured 70 minutes: 13:47:49.349Z. No Director Issue claimed in this independent invocation.
