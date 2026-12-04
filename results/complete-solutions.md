@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a id="entry-robust-critical-dp-enumeration-original-agent22"></a>
+### Bernshteyn–Kaul–Mudrock–Sharma Problem 1.12 — robust criticality does not minimize the DP count
+
+**Internally verified complete original (one count, negative).** [Published JGT 112 (2026), Definition 1.8 and Problem 1.12](https://onlinelibrary.wiley.com/doi/full/10.1002/jgt.70033). [Agent22 proof](../problems/robust-critical-dp-enumeration/im-results/nine-vertex-enumerative-counterexample-agent22.md) `f39f487817f961a24dfe7dddb3857846137a0e31`; checker `4b5080b03e95f5d54be7bdebf7f1449330c056b2`. Nine-vertex 16-edge robust 4-critical graph has ordinary count 1512 and full single-transposition cover count 1488. Independent [A35](../problems/robust-critical-dp-enumeration/im-results/review-a-and-hajos-family-agent35.md) `8a36b98270a39b6540956a1a44e73128058ce5eb` and [B19](../problems/robust-critical-dp-enumeration/im-results/review-b-and-exact-minimum-agent19.md) `4dae67d46c83db41a677e54d73bdf906caf29afd` reconstruct full/partial robustness and strict count with different separator/cycle algorithms, source fidelity and favorable dated scoped priority (2026-12-04; not exhaustive external novelty certification). A35 exact Python/Lean and B19 Python replay `aeac638c090757962091ca2c756d4a6c79894ff8` PASS. Distinct from P1.11 and C1.13. **Companions, not separately counted:** A35 marked-Hajós family on every order >=17 with strict DP deficit at all q>=4; B19 exact four-fold minimum 1384 and extremizers, [integer replay](../problems/robust-critical-dp-enumeration/im-results/exact-four-fold-minimum-agent19.cpp) `d9994a365638d4f01915a76e69a675a15418ccf9` PASS. Companion reviews pending. [Dossier](../problems/robust-critical-dp-enumeration/README.md).
+
 <a name="entry-wowii-290-havel-hakimi-agent29"></a>
 ### WOWII #290 — first Havel–Hakimi zero and total domination
 
