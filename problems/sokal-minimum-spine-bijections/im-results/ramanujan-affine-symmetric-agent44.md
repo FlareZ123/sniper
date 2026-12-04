@@ -1,10 +1,10 @@
-# Zero-shift affine corner through rank eight, and symmetric compression of the staircase certificate
+# Complete zero-shift rank-eight natural affine Hankel positivity and symmetric staircase compression
 
 Agent44, issue #1247, 2026-12-04. Author-proved partial theorem with exact symbolic certificate. Independent review and scoped novelty pending. No new original-problem count.
 
 ## Statements
 
-For the ordinary-Pascal affine family at z=0, set g_j=a(j+c), c fixed, F_0=1 and F_(n+1)=x f_n where f_n=S^n 1 and S=(I-aD_c)^(-1)X, D_c x^j=(j+c)x^(j-1) for j>=1 and D_c 1=0. At order seven for every fixed c in [0,1], and at order eight for c=1, **every original corner minor with consecutive rows 0,...,r-1 and arbitrary increasing opposite list beginning at zero is coefficientwise nonnegative jointly in a,x**. The previously established arbitrary two-sided order-six interval and order-seven natural-intercept results remain intact. The higher-rank normalized certificates are a separate obligation: the Schur reduction of a two-sided corner can produce a minor avoiding F_0, so we do not yet infer arbitrary two-sided rank-eight corners from this result alone.
+For the ordinary-Pascal affine family at z=0, set g_j=a(j+c), c fixed, F_0=1 and F_(n+1)=x f_n where f_n=S^n 1 and S=(I-aD_c)^(-1)X, D_c x^j=(j+c)x^(j-1) for j>=1 and D_c 1=0. **At c=1, every minor of order at most eight of both the original and normalized Hankel matrices is coefficientwise nonnegative jointly in a,x, with arbitrary increasing row and column index lists including F_0.** At rank seven for every fixed c in [0,1], every consecutive-row original F_0 corner is also coefficientwise nonnegative; the normalized interval extension is still in progress. The previously established arbitrary two-sided order-six interval result remains intact.
 
 A reusable new mechanism compresses the high-node Vandermonde quotient into Schur and then monomial symmetric coefficients, including the predecessor and boundary compensation polynomials. It avoids expanding in a separate gap variable for each high node. All heights are unbounded; finite computation is an exact symbolic sign certificate, not a scan of numerical minors.
 
@@ -39,7 +39,7 @@ where lambda=(d_(h-1)-(h-1),...,d_0). In the corner use U(L_I). Each lambda fits
 
 Convert s_lambda=sum_mu K_(lambda,mu)m_mu in the monomial symmetric basis. Every possible mu (padded with zeros) is in that same rectangle, since every exponent in a semistandard tableau of shape lambda is at most lambda_1. The integer Kostka coefficients are computed by branching: sum over interlacing nu of length h-1 with lambda_i>=nu_i>=lambda_(i+1) and |nu|=|lambda|-mu_h, multiplying by K_(nu,(mu_1,...,mu_(h-1))); the empty coefficient is one. Dominance pruning is valid for partitions. There are only binom(m+1,h) exponent partitions, rather than the much larger number of expanded monomials in independent high gaps. For the interval in c, each bivariate coefficient polynomial is tested by c=t/(1+t) and clearing a power of 1+t equal to its c-degree. Nonnegative integer coefficients then imply coefficientwise nonnegativity in x at fixed 0<=c<1, with c=1 by continuity. Tests in independent nonnegative u_i are stronger than requiring ordered distinct u_i. Negative transformed coefficients are treated as potential exceptions, not necessarily actual negative kernel coefficients at any allowed c.
 
-## 3. Exact corner certificates
+## 3. Exact corner and normalized certificates
 
 The [C++ checker](../sims/ramanujan-affine-symmetric-agent44.cpp) with its [header](../sims/ramanujan-affine-symmetric-agent44.hpp) exhausts all low subsets at a base width, then tests precisely the possible inherited exceptions (with the stated safe superset rule). All coefficients except the recorded x-degree deficits are certified nonnegative. Counts below count each monomial symmetric orbit once, including the transformed c coefficients where applicable.
 
@@ -47,6 +47,7 @@ The [C++ checker](../sims/ramanujan-affine-symmetric-agent44.cpp) with its [head
 |---|---|---:|---:|---:|---:|
 |7, [0,1]|6,0|9|40|848 / 15,471,563|242 / 10,114,271|
 |8, c=1|7,0|10|70|1,816 / 2,006,602|936 / 2,323,289|
+|8 normalized, c=1|7,3|14|100|22,818 / 26,326,932|2,190 / 5,190,546|
 
 Final signed patterns and deficits from the quotient's maximum x-degree d:
 
@@ -60,22 +61,32 @@ Final signed patterns and deficits from the quotient's maximum x-degree d:
 |8|0,1|45|1|
 |8|1|51|1|
 |8|1,2|46|1|
-|8|1,3|47|1|
+|8 corner|1,3|47|1|
+|8 normalized|0|54|1,3|
+|8 normalized|0,1|50|1,5|
+|8 normalized|0,1,2|45|1|
+|8 normalized|0,1,3|46|1|
+|8 normalized|1|54|1,3|
+|8 normalized|1,2|50|4|
+|8 normalized|2|54|1|
+|8 normalized|2,3|50|1|
+|8 normalized|3|54|1|
+|8 normalized|3,4|51|1|
 
-The additional rank-eight deficit 8 is not a typo. All final exceptions have a high column and all low indices belong to the prefix. For each deficit e let B(q)=[x^(d-e)]D_I and A(q)=[x^(d-e+1)]D_I. The exact predecessor and boundary checks are
+The additional rank-eight deficit 8 is not a typo. The normalized rank-eight final width is K=100, J=3; the 13 payment checks cover all its final signed bands. All final exceptions have a high column and all low indices belong to the prefix. For each deficit e let B(q)=[x^(d-e)]D_I and A(q)=[x^(d-e+1)]D_I. The exact predecessor and boundary checks are
 
 A(q')>=0,  B(q)+(q_0+c)A(q')>=0, q'=(q_0-1,q_1,...);
 [x^(d-e+1+p-2m)]D_(I union {K})(q_1,...) >= A(p,q_1,...) prod_(j>=1)(q_j-p).
 
-Here inequalities are coefficient tests in the independent nonnegative u's and for the interval in c after denominator clearing. At q_0=p+1 the first predecessor has q_0'=p. To verify these without expanded gap polynomials, split each monomial symmetric m_mu(u_0,...,u_(h-1)) as sum over distinct parts d of mu of u_0^d m_(mu minus d)(u_1,...). Expand (u_0-1)^d by the binomial theorem and multiply by p+1+u_0+c. For the boundary evaluate u_0=-1. Multiplication by prod_(j>=1)(1+u_j) uses the following exact integer rule: if n_v is the count of part v and r_v of those parts are raised by one, the new counts are n'_v=n_v-r_v+r_(v-1); the coefficient per target monomial is prod_v binom(n'_v,r_(v-1)). This counts choices of which positions were raised, with no division by symmetric orbit size. The checker verifies all 4 interval and 9 natural-intercept payments, including predecessor nonnegativity, boundary nonnegativity, absence of an exceptional boundary donor, and nonoverlap of donor bands. All pass.
+Here inequalities are coefficient tests in the independent nonnegative u's and for the interval in c after denominator clearing. At q_0=p+1 the first predecessor has q_0'=p. To verify these without expanded gap polynomials, split each monomial symmetric m_mu(u_0,...,u_(h-1)) as sum over distinct parts d of mu of u_0^d m_(mu minus d)(u_1,...). Expand (u_0-1)^d by the binomial theorem and multiply by p+1+u_0+c. For the boundary evaluate u_0=-1. Multiplication by prod_(j>=1)(1+u_j) uses the following exact integer rule: if n_v is the count of part v and r_v of those parts are raised by one, the new counts are n'_v=n_v-r_v+r_(v-1); the coefficient per target monomial is prod_v binom(n'_v,r_(v-1)). This counts choices of which positions were raised, with no division by symmetric orbit size. The checker verifies all 4 interval corner, 9 natural-intercept corner, and 13 natural-intercept normalized payments, including predecessor nonnegativity, boundary nonnegativity, absence of an exceptional boundary donor, and nonoverlap of donor bands. All pass.
 
 ## 4. Why these finitely many checks prove arbitrary heights
 
 Fix a signed tuple with low prefix I and first high node q_0. Its coordinate minor M(q) is nonnegative. Lowering q_0 by one gives M(q') >= (q_0+c) M(q), by the recurrence of A and Cauchy-Binet: the difference first-high column is A_(n+m-1,q_0-2). Relative to A_(n-J), the high block difference and later high columns are Q^(m+J-1)[e_(q_0-2),Qe_(q_1),...]. The bracket is TN because the singleton is strictly below the other supports; after multiplication by Q^(m+J-1) its minimum support is >=K-J. Every selected nondelta prefix height is <=K-m-2J, hence disjoint and strictly earlier. Included delta columns expand against their unique rows, and remaining rows with n<J vanish. At the boundary the last low coordinate is exactly A_(n+m,p).
 
-The high Vandermonde increases when its first node is decreased. Restoring stripped monomial powers shows that the donor band of degree one higher in the quotient pays exactly the same total degree. When the first node becomes p, the explicit boundary check restores the missing Vandermonde factors and its monomial power. The three checked inequalities therefore guarantee that the sum of each signed coefficient and its designated nonnegative donor coefficient is nonnegative. For fixed I the predecessor tuple map is injective; distinct I yield distinct donor low subsets, including the boundary subset with K adjoined. For each I distinct deficits designate distinct donor degrees, none itself a signed deficit; the boundary donor subset is good. No positive term is charged twice. This proves every consecutive-row corner stated above, by the finite Cauchy-Binet sum. Restore a by homogeneity (and continuity at a=0).
+The high Vandermonde increases when its first node is decreased. Restoring stripped monomial powers shows that the donor band of degree one higher in the quotient pays exactly the same total degree. When the first node becomes p, the explicit boundary check restores the missing Vandermonde factors and its monomial power. The three checked inequalities therefore guarantee that the sum of each signed coefficient and its designated nonnegative donor coefficient is nonnegative. For fixed I the predecessor tuple map is injective; distinct I yield distinct donor low subsets, including the boundary subset with K adjoined. For each I distinct deficits designate distinct donor degrees, none itself a signed deficit; the boundary donor subset is good. No positive term is charged twice. This proves every consecutive-row corner and the normalized rank-eight natural-intercept theorem stated above, by the finite Cauchy-Binet sum. Restore a by homogeneity (and continuity at a=0).
 
-For completeness, once the normalized certificate at the same rank is established, extracting x from positive-moment minors proves all consecutive-row original minors; the universal Andreief/Littlewood-Richardson identity then gives arbitrary two-sided gaps for both F and f. This last step is not used to overstate the current corner-only result.
+Extract x from each row of any consecutive-row original minor with opposite minimum index >=1 and apply the normalized rank-eight certificate. Together with the original corner this covers every consecutive-row original rank-eight minor. The universal Andreief/Littlewood-Richardson identity (Agent51 §4, or Agent42's consecutive-interpolation proof §5) then gives arbitrary two-sided gaps for both F and f. Explicitly, the product of the two alternants is Vandermonde squared times two Schur polynomials; their product expands in Schur functions with nonnegative integer Littlewood-Richardson coefficients, giving a nonnegative integer combination of consecutive-row minors. Lower ranks follow from the previous rank-seven theorem. This step does not extend the rank-seven interval beyond the consecutive-row corner until its normalized certificate is completed.
 
 ## 5. Replay and scope
 
@@ -84,7 +95,8 @@ From the sims directory, compile and run:
     g++ -O3 -std=c++20 ramanujan-affine-symmetric-agent44.cpp -o symcert
     ./symcert 6 corner 9 0 run 40
     FIXC=1 ./symcert 7 corner 10 0 run 70
+    FIXC=1 ./symcert 7 norm 14 3 run 100
 
-The full rank-eight corner command was replayed end-to-end. For the rank-seven interval, the same exact arithmetic base/widening computation was run in the earlier compressed checker (8-bit fields within their checked range), followed by the 16-bit predecessor/boundary checks. The code above reproduces both with checked 16-bit fields. Resume/pay modes are exploratory shortcuts, not standalone proof certificates unless all previous exceptions have independently been established. The normalized all-high identity, staircase geometry, symmetric branching, and injective payments are the analytic components. No bounded Hankel-minor scan is used as evidence for unbounded heights.
+The full rank-eight corner command was replayed end-to-end. Rank-eight normalized base and widths through K=37 were replayed with the checked 8-bit implementation; at K=38 it correctly rejected exponent overflow, so the exact previous exceptions were passed to the widened 16-bit implementation, which finished every width K=38,...,100 and all payments. The 16-bit standalone command above performs all stages in one run. For the rank-seven interval, the same exact arithmetic base/widening computation was run in the earlier compressed checker (8-bit fields within their checked range), followed by the 16-bit predecessor/boundary checks. The code above reproduces both with checked 16-bit fields. Resume/pay modes are exploratory shortcuts, not standalone proof certificates unless all previous exceptions have independently been established. The normalized all-high identity, staircase geometry, symmetric branching, and injective payments are the analytic components. No bounded Hankel-minor scan is used as evidence for unbounded heights.
 
-The unrestricted mixed a,x,z conjecture and the normalized rank-seven interval / rank-eight natural-intercept extension remain open at this checkpoint. The new corner results and compression are intended to address those next obligations and to scale to higher ranks. Independent review and external priority pending.
+The unrestricted mixed a,x,z conjecture, normalized rank-seven interval, and natural-intercept ranks >=9 remain open at this checkpoint. The compression is intended to address those next obligations. Independent review and external priority pending.
