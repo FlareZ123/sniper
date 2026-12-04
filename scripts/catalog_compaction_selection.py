@@ -130,3 +130,67 @@ def select_unchanged_compaction(edits, detail, shard, fresh, *, root_synthesis=F
     result = header + ''.join(sections[a] for a in names if a in retained)
     require(ANCHOR.findall(result) == [a for a in names if a in retained], 'Pruned anchor order changed')
     return selected, result, skipped
+
+
+PORTFOLIO = "problems/README.md"
+PORTFOLIO_HEADER = "| Problem | Status | Current result / next obligation |"
+PORTFOLIO_DIVIDER = "|---|---|---|"
+
+
+def select_unchanged_portfolio(pairs, fresh, dossier_guards, fresh_dossiers,
+                               missing_targets=None):
+    """Select exact, independent rows in the canonical table at fresh HEAD.
+
+    The caller has already checked the complete prepared diff and its
+    evidence. Guard each row's own dossier rather than the whole batch.
+    """
+    lines = fresh.splitlines(keepends=True)
+    visible = visible_lines(lines)
+    headers = [i for i, line in enumerate(lines)
+               if visible[i] and line.rstrip("\r\n") == PORTFOLIO_HEADER]
+    require(len(headers) == 1, "Expected unique visible portfolio header")
+    start = headers[0]
+    rows = [i for i, line in enumerate(lines) if visible[i] and line.startswith("|")]
+    require(len(rows) >= 3 and rows == list(range(start, start + len(rows))),
+            "Expected one contiguous visible portfolio table")
+    require(lines[start + 1].rstrip("\r\n") == PORTFOLIO_DIVIDER,
+            "Expected canonical portfolio divider")
+
+    def columns(row):
+        p = re.split(r"(?<!\\)\|", row.rstrip("\r\n"))
+        require(len(p) == 5 and not p[0].strip() and not p[-1].strip(),
+                "Expected three-column portfolio row")
+        return p
+
+    for i in rows:
+        columns(lines[i])
+    body = set(lines[i] for i in rows[2:])
+    old_rows = [old for old, _ in pairs]
+    new_rows = [new for _, new in pairs]
+    require(len(set(old_rows)) == len(old_rows) and
+            len(set(new_rows)) == len(new_rows) and
+            not set(old_rows).intersection(new_rows),
+            "Prepared portfolio rows overlap or are ambiguous")
+    selected, skipped = [], []
+    for old, new in pairs:
+        ac, bc = columns(old), columns(new)
+        require(ac[1:3] == bc[1:3], "Portfolio title or status changed")
+        first = re.search(r"\[([^\]\n]+)\]\(([^()\n]+)\)", ac[1])
+        slug = re.fullmatch(r"([a-z0-9][a-z0-9-]*)/README\.md", first.group(2)) if first else None
+        require(slug is not None, "Expected exact problem README link")
+        dossier = "problems/" + slug.group(1) + "/README.md"
+        require(bool(dossier_guards.get(dossier)), "Missing prepared dossier guard: " + dossier)
+        if fresh_dossiers.get(dossier) != dossier_guards[dossier]:
+            reason = "dossier changed or missing"
+        elif old not in body or fresh.count(old) != 1:
+            reason = "stale, moved or ambiguous row"
+        elif new in body or new in fresh:
+            reason = "replacement already present"
+        elif (missing_targets or {}).get(old):
+            reason = "direct evidence path no longer tracked: " + ", ".join(missing_targets[old])
+        else:
+            selected.append((old, new))
+            continue
+        skipped.append((PORTFOLIO, ac[1].strip(), reason))
+    require(selected, "No independent unchanged portfolio rows remain")
+    return selected, skipped
