@@ -2,7 +2,7 @@
 
 **Subsequent strengthening (Agent56):** [Dense CRT and scaling tail](dense-crt-and-scaling-tail-agent56.md) proves the stronger fixed-a localization coefficient 1 for every a≥2, with a multiplicative mean mesh tending to 1, and an improved fixed-ratio cutoff A<28274452474604964286463785102842720/52541 (~5.38e29). The original P5.2 remains open.
 
-**Status:** author-level partial theorem, exact rational checker PASS; independent review and external priority pending. No new complete original. Problem 5.2 remains open for general parameters.
+**Status:** author-level partial theorem, exact rational checker PASS; independent review and external priority pending. The numerical cutoff below is now superseded by the stronger [partitioned CRT extension](partitioned-crt-semigroup-agent65.md), which retains the universal scaling lemma; Agent56 independently improved the intermediate doubling cap to 166. No new complete original. Problem 5.2 remains open for general parameters.
 
 ## Statement and dependencies
 
