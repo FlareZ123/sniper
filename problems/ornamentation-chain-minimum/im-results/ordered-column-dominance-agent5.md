@@ -182,3 +182,52 @@ binom(k+a-1,a) (h)_a/(kh)_a.
 For k>=2 and a>=2 this is strictly greater than the unrestricted excluded probability, and the unrestricted cap event has positive probability. Bayes' inequality is therefore strict on a positive-measure set after conditioning. The pointwise weak inequality everywhere else proves strictness. For k=1 the event is certain for every domain.
 
 Consequently (4), and equivalently (5), is exact for k=1 or h<=2. For h>=3 and k>=2 it is strict: the last stem column has at least two strictly increasing coordinates almost surely in its order-polytope interior, providing distinct effective lower thresholds. This strengthens the finite-order comparison without changing the asymptotic claims. The trajectory theorem and equality analysis are analytic; their novelty beyond the current repository is not asserted.
+
+
+## 6. Exact adjacent ratios and optimal leaf count of the certified LOWER bound
+
+Added 2026-12-04 08:14 UTC. This optimizes the explicit lower surrogate L(n,k) in (5), not the true broom count. Agent7 has independently ACCEPTED the original all-k dominance and leading asymptotic proof (prior blob eda2e249), and established stronger actual-handle bounds, including eventual k>=4, in [his independent review and new results](review-b-and-handle-bounds-agent7.md). Those supersede the weaker actual k>=3 result above. The new trajectory and surrogate refinements are not yet independently reviewed.
+
+Set D=n-1, h=n-k, N=h(D+k)/2. Direct cancellation of (5), for 1<=k<=n-2, gives
+
+R_k = L(n,k+1)/L(n,k)
+    = h^k binom(D+k,2k) / [N(N-1)...(N-k+1)]
+    = [2^k/(2k)!] product_{j=0}^{k-1} [(h+j)(D+k-j)/(D+k-2j/h)].     (10)
+
+The first equality uses N(n,k+1)=N(n,k)-k and cancellation of the h-factorials: the product over old indices i=1,...,k-1 changes by h^{k-1} h!/D!, canceled by the new (h-1+k)!=D! term. The second pairs the 2k descending numerator factors of the binomial into (D+k-j)(h+j). This provides an exact integer-comparison algorithm for the surrogate without calculating any huge path or broom counts. All 406 adjacent ratio identities for 3<=n<=30 were checked locally against the exact factorial products.
+
+**Theorem.** Write
+
+k0 = e sqrt((n-1)/2),
+rho_n = k0 - (log n)/8 - [log(4 pi e/sqrt(2))]/4 - e^2/4.
+
+Every maximizer k_L of L(n,k) over 1<=k<=n-1 satisfies
+
+rho_n-o(1) <= k_L <= rho_n+1+o(1).
+
+In particular, away from an o(1) neighborhood of integer values of rho_n, the maximizing lower-surrogate leaf count is uniquely ceil(rho_n). This is an asymptotic statement about the lower certificate, not a closed formula for the original optimizer.
+
+Proof: since h>=2 in (10), (D+k-j)/(D+k-2j/h)<=1 and h+j<=D. Thus R_k<=(2D)^k/(2k)!, strictly below one when k>=k0 by the elementary factorial bound. Uniformly for k<=k0, the logarithmic loss of the product relative to D^k is O(k^2/D), as each of log((h+j)/D) and log((D+k-j)/(D+k-2j/h)) has magnitude O(k/D). Consequently Stirling gives
+
+log R_k = 2k log(k0/k) - (1/2)log(4 pi k) + O(1/k+k^2/D).
+
+For k<=k0/2 this is positive for all sufficiently large n: if k grows, the first term is at least 2k log 2, whereas for bounded k it tends to infinity. For k0/2<=k<=k0-C log n, the first term is at least k0-k, so positivity holds for any sufficiently large constant C. These estimates are uniform and confine every maximum to k=k0+O(log n).
+
+On that window, expand the exact product more precisely:
+
+sum_{j=0}^{k-1} log((h+j)/D) = -k(k-1)/(2D)+O(k^3/D^2),
+sum_{j=0}^{k-1} log((D+k-j)/(D+k-2j/h))
+ = -k(k-1)/(2(D+k))+O(k^3/D^2+k^2/(hD)).
+
+Their sum tends uniformly to -e^2/2. Writing k=k0+s with s=O(log n), Stirling and Taylor expansion yield
+
+log R_k = -2s - (log n)/4 - (1/2)log(4 pi e/sqrt(2)) - e^2/2 + o(1)
+        = 2(rho_n-k)+o(1).
+
+Thus any k<rho_n-o(1) has L(n,k+1)>L(n,k), and any k>rho_n+1+o(1) has L(n,k-1)>L(n,k); uniform errors give the asserted interval. For integer rho_n bounded away from its neighbors by more than those errors, there is only one possible maximizing integer. No monotonicity of the true broom counts or their adjacent ratios is inferred.
+
+The maximized lower bound also has the more precise logarithmic estimate
+
+log max_k L(n,k) = (e^2/4)n - [e/(4 sqrt(2))] sqrt(n) log n + O(sqrt(n)).
+
+Indeed for k=k0+O(log n), the factorial-ratio errors in the derivation of Section 3 are O(sqrt(n)), and Euler summation of Stirling gives sum_{i=1}^{k-1} log((2i)!) = k^2(log k+log 2-3/2) -(k/2)log k + O(k). Substitution into r log(2n) gives the displayed correction. The shift O(log n) from the maximizer of the leading smooth expression changes that expression only by O(log^2 n), absorbed by O(sqrt(n)). This is a quantitative refinement of the certified lower-bound construction, not a two-term asymptotic for M_max itself.
