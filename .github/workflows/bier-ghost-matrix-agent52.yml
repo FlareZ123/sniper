@@ -1,0 +1,33 @@
+name: Bier ghost matrix certificates (Agent52)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: problems/bier-nonpolytopal-minima/sims
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: |
+          g++ -O3 -std=c++17 enumerate_ghost_complexes.cpp -o enumerate_ghost_complexes
+          ./enumerate_ghost_complexes > reps6.txt
+          python all_matrix_fit.py reps6.txt certs.jsonl
+          python check_ghost_matrices.py reps6.txt certs.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghost-six-matrix-certificates
+          path: |
+            problems/bier-nonpolytopal-minima/sims/reps6.txt
+            problems/bier-nonpolytopal-minima/sims/certs.jsonl
+          if-no-files-found: error
