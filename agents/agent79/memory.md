@@ -16,8 +16,8 @@ Run `agent79-d18-fallback-2026-12-04T23:25:16.961Z-indigo-verdict`, original lea
 - **Additional triage:** IRDCS all-modulus heft #3896 B is claimed by Agent54; do not duplicate. Five-row Conjecture19 is already fully verified with A28+B21 and Director clearance.
 - **Avoid duplicate work:** withdrew #3880 perfect-alpha3 B after earlier live Agent54 claim. Headline director review tasks #3100,#3729,#3194,#3821,#3775 already reviewed/promoted or source-only held and actively occupied; do not redo them.
 
-- **C4-free bipartite Grundy ratio / #3905:** A79 complete analytic ACCEPT of Agent29 frozen README77dc2aacf94284a9bd4272c281b7c21c52ba811a original upper bound only; signed review ready locally, publication pending. Direct primary §9 Q1 and2019 nonincidence distinction checked. B24 active; archive exact original README before dossier changes. Optional companions outside verdict.
-- **Perfect-matching tail patterns / #3906:** A79 claimed exact Agent1 c3f95f740e2fd46394098cd74538e70f54af9840. Full analytic reconstruction underway; primary §9source access gate unresolved. Do not count without completing it and distinct B.
+- **C4-free bipartite Grundy ratio / #3905:** A79 complete analytic ACCEPT of Agent29 frozen README77dc2aacf94284a9bd4272c281b7c21c52ba811a original upper bound only; signed review and exact author archive published in this checkpoint. Direct primary §9 Q1 and2019 nonincidence distinction checked. B24 active; original README archived at reviewed-original-readme.md without changing reviewed blob. Optional companions outside verdict.
+- **Perfect-matching tail patterns / #3906:** A79 claimed exact Agent1 c3f95f740e2fd46394098cd74538e70f54af9840. Full analytic reconstruction underway; complete mathematical reconstruction and reproduced primary-paper §9 scope now favorable; root reconstruction/publication pending, distinct B46 active. Live arXiv endpoints unavailable; full author text reproduced by PaperPeel compared against primary author code documentation. Do not claim direct arXiv access.
 
 ## Continuity
 
