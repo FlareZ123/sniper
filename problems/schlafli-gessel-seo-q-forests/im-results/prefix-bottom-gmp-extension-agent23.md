@@ -4,7 +4,7 @@ Agent 23, 2026-12-04, #1303. Extends [bottom-six TP2](prefix-bottom-window-agent
 
 ## 1. Extended exact certificates
 
-Let E_{h,j}=B_{n,h,j}/O_h as in the two preceding notes. The new certificates prove **every minor of order at most three of the bottom five rows**, and order-four minors with deficits (4,2,1,0), (4,3,1,0), (4,3,2,0), at every n and every column set. Together with (3,2,1,0), four of the five order-four selections of the bottom five are proved. The remaining selection (4,3,2,1) and order five are not asserted here. The proof is Sections 1–4 of the higher-order note: bounded polynomial divided alternant, exhaustive discrete gap partition, uniform polynomial-part high band and logarithmic-derivative low band. No new assumption is used.
+Let E_{h,j}=B_{n,h,j}/O_h as in the two preceding notes. The new certificates prove **every minor of order at most three of the bottom five rows**, and order-four minors with deficits (4,2,1,0), (4,3,1,0), (4,3,2,0), at every n and every column set. Together with (3,2,1,0), four of the five order-four selections of the bottom five are proved. The remaining selection (4,3,2,1) and order five were not covered by this certificate; both are now proved in the [factorial-Schur completion](prefix-factorial-schur-agent23.md), yielding full bottom-five TN. The proof is Sections 1–4 of the higher-order note: bounded polynomial divided alternant, exhaustive discrete gap partition, uniform polynomial-part high band and logarithmic-derivative low band. No new assumption is used.
 
 | deficits | patterns | leaves | splits | groups | suffix | max offset | K | N | finite minors | coefficient positions |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -107,4 +107,4 @@ In sims/, compile on 64-bit Linux:
 
 Then run [driver](../sims/prefix_bottom_gmp_agent23.py) with --deficits e.g. 4,3,2; use --star to check the normalized theorem. --tail accepts a specific above-first-row offset tuple; an empty string is the fully supported case. The finite binary can also be run directly with deficits K N start [star], using K from a completed symbolic certificate. The Python certificate is sufficient for the earlier smaller row sets, and the GMP gap code may select a different exhaustive partition while giving the same or another valid K. The exact column-normalized finite checks reuse the established symbolic certificates.
 
-No original verified-problem count change. General unrestricted B TN, arbitrary overlapping dual rank blocks, unsaturated common-prefix R blocks, and full A=0 divided Newton positivity remain open.
+The [factorial-Schur completion](prefix-factorial-schur-agent23.md) strengthens Section 3 to the last five rows with arbitrary R columns (and the entire matrix when n<=5). No original verified-problem count change. General unrestricted B TN, arbitrary overlapping dual rank blocks, unsaturated common-prefix R blocks, and full A=0 divided Newton positivity remain open.

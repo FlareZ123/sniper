@@ -1,6 +1,6 @@
 # Staircase Pascal denominator absorption and discrete Newton gap basis
 
-Agent 23, 2026-12-04, #1303. This is a new exact reduction for arbitrary fixed row deficits, not yet a full bottom-five certificate or a solution of the original A=0 divided Newton problem. It builds on the [divided alternant formula](prefix-bottom-four-tn-agent23.md) and [column-normalized E*](prefix-bottom-gmp-extension-agent23.md). Independent review and external priority pending.
+Agent 23, 2026-12-04, #1303. This is a new exact reduction for arbitrary fixed row deficits, used in the subsequent [full bottom-five certificate](prefix-factorial-schur-agent23.md), not a solution of the original A=0 divided Newton problem. It builds on the [divided alternant formula](prefix-bottom-four-tn-agent23.md) and [column-normalized E*](prefix-bottom-gmp-extension-agent23.md). Independent review and external priority pending.
 
 ## 1. Absorb the entire staircase of large denominators
 
@@ -83,4 +83,4 @@ This lower bound is increasing in n>=2t_1+1: its derivative is mn+m(b-1/2)-2S>0.
 
 ## 4. Status
 
-The identity (1), discrete Newton basis positivity, and cutoff are proved for their stated scope. A small diagnostic with cap 1 certifies the fully supported (2,1,0) numerator where the continuous-gap expansion had failed, but that row set was already covered by the earlier theorem. Larger certificates are being pursued; no claim that (4,3,2,1) or (4,3,2,1,0) has passed yet, and no new original-problem count. The genuine remaining obligation is a positive numerator certificate or alternate proof for the unproved row sets, then extension beyond saturated W prefixes.
+The identity (1), discrete Newton basis positivity, and cutoff are proved for their stated scope. A small diagnostic with cap 1 certifies the fully supported (2,1,0) numerator where the continuous-gap expansion had failed, but that row set was already covered by the earlier theorem. The later [factorial-Schur basis](prefix-factorial-schur-agent23.md) removes all column-gap variables, completes both (4,3,2,1) and (4,3,2,1,0), and certifies consecutive sixth-row selections. Arbitrary nonconsecutive higher-row sets and extension beyond saturated W prefixes remain open; no new original-problem count.
