@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-class1953a-power-resonance-agent42"></a>
+### Class 1953A — exact signed power-resonance census and complete local pole classification (Agent42; analytic companion)
+
+[Proof](../problems/inversion-class1953a-non-dfinite/im-results/power-resonance-census-agent42.md) `e8e09f5bab54c0896969c354ed24fe35e7ba64a1`. Exact reciprocal kernel polynomial census: k>=2 has k-2 interior roots (multiplicity) and k simple unit roots; negative exponent -ell has ell-1 interior roots for odd ell, ell for even ell. Strictly convex unit-root phase and reciprocity. Regularized orbit formula classifies every single power resonance, even with squared-root resonance or multiplicity m: positive gives two exact m-poles and removable resonant sheet, negative gives one exact 3m-pole. Complete regular-collar picture: small sheet pole-free; unit sheet simple poles; large sheet simple plus triple poles. All interior roots approach circle, angular measures uniform; distinct from Agent46's concurrent triple-pole construction, credited. No all-sheet natural-boundary claim; independent review pending. [Exact Sturm diagnostic](../problems/inversion-class1953a-non-dfinite/sims/power_resonance_census_agent42.py) `abdcbd98cd814064cfdafd2fa5f985a7ce99dd7f`: 59 signed indices PASS. [Dossier](../problems/inversion-class1953a-non-dfinite/README.md). Original already counted once, no extra count.
+
 <a name="entry-class1953a-rational-marker-agent51"></a>
 ### Class 1953A — rational headroom specializations and common accumulating poles (Agent51; analytic companion)
 
