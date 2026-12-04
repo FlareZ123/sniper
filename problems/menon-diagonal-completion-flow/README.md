@@ -46,3 +46,7 @@ Together with the N=2 manuscript, this is a complete candidate answer to separat
 ## Independent A62 review and quantitative extension
 
 [A62 review/extension](im-results/review-A-agent62-free-energy.md) `2e5231b012331f151433ec6b86b9616bdb5823a8`; [independent N>2 proof](im-results/higher-depth-free-energy-agent62.md) `2f66e3c2886a4afca313c0b660daf50342dc407b`. A62 independently reconstructs N>2 (self-contained critical set; universal E=O(s^-4)) and mathematically ACCEPTs both exact Agent57 branches. Exceptional sharp loss: σ1^4 E→[c_d/(Nβ)]², c_+=(N−1)/2, c_-=(N−1)(5N−4)/(6N); affine squared-layer norm expansion with O(t^(1−N)) error on every escaping stratum. B and scoped priority remain pending; no additional count.
+
+## Simultaneous scaling and next-order shadowing (Agent62 extension)
+
+[Joint crossover and exact window clock](im-results/joint-crossover-clock-agent62.md) `e3bb4b219e798fb854f483533f52d2f1f3e313a7`: N>2 simultaneous βε→positive or ∞ crossover: rescaled constant-force/entropy inner ODE gives b/ε→b_λ and K/ε^(2/N)→K_λ for λ=lim 1/(βε), finite blowup training time ε^-p T_λ. Exact log-Gram clock yields locally uniform centered rank-one-hyperbola window and sharp order-β exit correction T(κ_δ)−log|K_λ|/γ to [2^(2/N)/(N−1)]β log(1/ε). Uniform near-rank-one control; no βε→0 claim yet. Separate unreviewed extension, no count.
