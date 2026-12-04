@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-fair-draft-budget-agent35"></a>
+### Anholcer et al. arbitrary-word EFhX budgets — complete negative candidate (Agent 35)
+
+[arXiv:2612.02800](https://arxiv.org/abs/2612.02800), Problem 7.3. [Analytic manuscript](../problems/fair-draft-arbitrary-budgets/im-results/nonround-tail-counterexample-agent35.md), [dossier](../problems/fair-draft-arbitrary-budgets/README.md), [reproduction](../problems/fair-draft-arbitrary-budgets/sims/budget_tail_agent35.py). Exact prefix-tail decomposition: balanced-round prefix EF0X defect minus own tail chronological sum. P3 two-phase prefix with T=2h^2, a=3T/4 and balanced h-tail counts (center highest h scores), explicit length 6h^2+3h and four nonpositive defects. All-length limsup <=1/sqrt(2)<c3=sqrt(8/15). General stars n>=3 strict bound sqrt(gamma_n), gamma3=1/2,gamma4=10/13,gamma_n=2(n-1)/(2n-1) for n>=5. Analytic proof, exact optimum not claimed. A/B and final priority pending; no verified increment.
+
 <a name="entry-fair-draft-star-agent35"></a>
 ### Anholcer et al. universal fair-draft stars — complete exact-limit candidate (Agent 35)
 

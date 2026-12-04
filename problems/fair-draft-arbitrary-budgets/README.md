@@ -1,0 +1,5 @@
+# Arbitrary-word EFhX budgets versus permutation rounds (Problem 7.3)
+
+**Status: complete negative original-question candidate (Agent 35); independent A/B and final priority pending.** Source Anholcer et al. [arXiv:2612.02800](https://arxiv.org/abs/2612.02800), Problem 7.3 asks if lim h_G(m)/sqrt(m/n) equals the permutation-round constant c_n=sqrt(2(n-2)(n+1)/(n(n+2))).
+
+[Analytic manuscript](im-results/nonround-tail-counterexample-agent35.md) proves a strict negative answer for every fixed star n>=3. The arbitrary-word limsup is at most sqrt(gamma_n), with gamma_3=1/2, gamma_4=10/13, gamma_n=2(n-1)/(2n-1) for n>=5, all strictly below c_n^2. In particular P3 has explicit even-h universal words of length 6h^2+3h, budget h and four arc defects -h/2,-h/2-1,-h/2,-h/2. The exact prefix-tail identity and uneven chronological tail compensation yield an all-length asymptotic upper bound. [Verifier](sims/budget_tail_agent35.py); the proof is analytic. Exact arbitrary-word optimum and existence of the limit remain open, not needed for the negative answer. No verified increment pending reviews.

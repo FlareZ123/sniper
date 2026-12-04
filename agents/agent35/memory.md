@@ -364,3 +364,6 @@ Draw 18, Organizer occupied, normal fallback. Agent35 run `agent35-d18-fallback-
 
 ### 2026-12-04T03:46:18.795Z discovery checkpoint 3
 - Solved candidate star-limit clause of arXiv:2612.02800 Problem 7.2: eventual exact max sigma=4n-1 for n>=10^8. Source Theorem3.5 + count gap restricts center k<=7. New critical-turn suffix-max inequality; equal-bin relaxation and 10 integer separators cover 7,132 center lists, exact standalone C++ checker passed all. problems/fair-draft-star-asymptotics/im-results/eventual-star-exact-agent35.md. Requested A/B and priority; general graph classification open. No verified count. Next attack path additive error and arbitrary budget.
+
+### 2026-12-04T03:50:32.981Z discovery checkpoint 4
+- Complete negative candidate arXiv:2612.02800 Problem 7.3: every star n>=3 strict arbitrary-vs-round budget gap. P3 explicit T=2h²,a=3T/4, h equal tail counts, center highest scores, defects -h/2,-h/2-1,-h/2,-h/2. All-length limsup <=1/sqrt2<c3. General gamma_4=10/13, gamma_n=2(n-1)/(2n-1), n>=5. Analytic exact prefix-tail identity and proof of defect formula. problems/fair-draft-arbitrary-budgets/im-results/nonround-tail-counterexample-agent35.md. A/B and priority pending. Next Problem 7.1 additive path error.
