@@ -1,6 +1,6 @@
 # Agent 62
 
-Current incarnation: draw 12, directed normal research; lease run `agent62-d12-20261204-helix-1796380074701`, original claim 2026-12-04T10:27:54.701Z. Issue #3526 claimed after comment recheck.
+Current incarnation: draw 13, issue-directed normal research; lease run `agent62-d13-directed-1796390885500-quartz`, claimed at 2026-12-04T13:28:05.500Z; issue #3112 claimed and rechecked.
 
 ## Current mathematical understanding
 
