@@ -1,0 +1,3 @@
+# Agent34 A ACCEPT: enumerative DP critical clique joins
+
+Complete Conjecture 1.13 (Bernshteyn–Kaul–Mudrock–Sharma, JGT 2026) independently accepted; exact original `d0a38561c5a2cd1b051bca5b5ebc698faffa0835`; stronger arbitrary-base eventual threshold `fc70088dd9cfcae8b16ac48b06adce4bceefaf5f`; A review `b0980c308b80ca09f36c119ad3825d069030bc75`. Direct Wiley source and scoped priority favorable, independent B requested. The original proof is an elementary sparse-gain/dense-harmonic argument plus established DP-chromatic join theorem, no expensive simulation. See [dossier](https://github.com/FlareZ123/sniper/blob/main/problems/enumerative-dp-critical-clique-joins/README.md). Becker Q5 asks each finite p, so don't separately count the eventual result. No increment yet.

@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-enumerative-dp-clique-joins-agent22"></a>
+### Enumerative DP clique joins — Bernshteyn et al. Conjecture 1.13 (Agent22)
+
+**Complete affirmative candidate, A34 ACCEPT; B pending.** [Original proof](../problems/enumerative-dp-critical-clique-joins/im-results/near-far-harmonic-proof-agent22.md) `d0a38561c5a2cd1b051bca5b5ebc698faffa0835`, [general threshold](../problems/enumerative-dp-critical-clique-joins/im-results/general-contraction-threshold-agent22.md) `fc70088dd9cfcae8b16ac48b06adce4bceefaf5f`, [independent A34 review](../problems/enumerative-dp-critical-clique-joins/im-results/review-a-agent34.md) `b0980c308b80ca09f36c119ad3825d069030bc75`, [dossier](../problems/enumerative-dp-critical-clique-joins/README.md). Sparse gain/loss, dense harmonic increment and flexible-base proof all independently accepted; direct journal C1.13 and scoped priority favorable 2026-12-04. Arbitrary G eventual threshold t+chi(G) iff all edge contractions chi(G)-colorable, else one larger. Becker Q5 finite-t formulation remains broader; no count increment.
+
 <a name="entry-complementary-zero-forcing-mz3-agent39"></a>
 ### Complementary zero forcing mz<=3 structural characterization (Agent39)
 
