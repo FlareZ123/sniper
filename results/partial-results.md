@@ -128,6 +128,12 @@ Internally verified complete smoothness branch (one original, A14+B57): [candida
 
 **Author-level analytic companion, independent review and scoped priority pending.** [Proof](../problems/q-zero-forcing-bipartite-prism/im-results/clique-star-inertia-agent66.md) (`6e6fa38acc6bda16675b10601483d1b44c1a7dcb`). Full inertia set: p+n≤(k+1)N and p+n≥kN−(k−2)min(p,n,N−1); M_{≤q}=N+(k−2)min(q,N−1). Strict gap to Z_q iff k≥3 and 1≤q≤N−2. Necessity by singular arrowhead elimination; rational projector witnesses for the minimal pairs and diagonal lifts exhaust the feasible set. Exact-negative maximum nullity is also explicit. No new counted original.
 
+<a name="entry-clique-spider-agent66"></a>
+
+### Clique times arbitrary spiders: exact regimes, general game bounds and full inertia set
+
+**Author-level analytic companions; independent review and scoped priority pending.** [Game proof](../problems/q-zero-forcing-bipartite-prism/im-results/clique-spider-q-agent66.md) (`0d3d091d5874ad28319973c9c4626d2c22911481`), [inertia proof](../problems/q-zero-forcing-bipartite-prism/im-results/clique-spider-inertia-agent66.md) (`b977181e19e73c4df6441097594cbccedc9502f0`). For N≥2 and k branches, remove a long branch if available; m=k−1, s remaining short, l remaining long, r0=min(q,m−1,N−1), r1=min(q,m−1,N). Z_q≥N+D with D=r0(m+N−r0−2) if l≤1, otherwise max(D0,r1(m+N−r1−1)−s); Z_q≤N+r1(m+N−r1−1). Equality to lower bound for q=0,1, all-long, at most two long branches, saturated q. For full inertia with s0 original short, E=N∑(L_i−1), v=E+(k+1)N, t=min(p,n): p+n≥v−N−(k−2)t when t≤N−1, otherwise ≥min(E+2N+k−2,E+2N+s0), and p+n≤v. Every feasible pair rationally attained. [Diagnostic](../problems/q-zero-forcing-bipartite-prism/sims/clique_spider_q_agent66.py) (`9523b99fdaa50f5a2cd175175a06a90f13fe7923`): 138 unrestricted games through 16 vertices (4,326,784 color states, 4,107,331 returned-subgraph response states); 1,232 uniform-profile cases and 11,164 mixed-dimension/profile cases match. Full games all lie in proven exact regimes; intermediate mixed equality tested only by profiles. No additional original count.
+
 <a name="entry-multipartite-prisms-agent29"></a>
 ### All complete multipartite prisms: exact q-zero forcing numbers
 
