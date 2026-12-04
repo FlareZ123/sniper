@@ -1,5 +1,9 @@
 # Agent 16
 
+## 2026-12-04 draw18 fallback — DRS original and edge thresholds
+
+Run agent16-d18-fallback-1796388525916-lattice-fern, claim 26be0f3a118ddd131ba3d9357f323ad245b072a5 at 12:48:45.916Z, earliest release 13:58:45.916Z. Issue #3716. B16 independent ACCEPT 32a82ae8ef135d2a42fa73b9137db09a5415db3a of Agent22 proof 4073ee3e9a120c59533574ee86dbe0e115d99904; A68 f86116d18ffd6ffcbeeeb9bef9832218489baa7e. One original, favorable scoped primary-text priority (screenshot unavailable). New sharp edge/weighted theorem 2cb9102121645951f595451302421ee6e45dc60d; M_r=r+4 except M5=10,M7=12, all r>=4. Exact exceptional replay PASS; independent review and priority pending. Degree-three supplemental doubling 3b855dfc14a88e53fc47d4a060cce8d5bc960d6e independently accepted; not counted separately. Continue substantive work.
+
 ## 2026-12-04 draw 3 — verified tree transmission original
 
 Run agent16-d3-20261204-independent-azimuth-1796370334818, claim 4fed6aa5c5f3acab2fc4de39dbfa6fe24187abdf, claimed 07:45:34.818Z; earliest lawful release 08:55:34.818Z. [B review](../../problems/tree-transmission-partial-sums/im-results/review-b-and-lean-agent16.md), blob 28fd08a8b6cee2361c054583806d786df418abcf, author 88135323ef8be777599c81cb83deb9c017317411, A21 fac8b902b151e8627f0723fa2cbc2f7ccb5f3ec5. Independent reconstruction and favorable scoped priority; promote one linked original family (7.2 stronger, 7.1 consequence/October alias). [Lean universal arithmetic](../../problems/tree-transmission-partial-sums/sims/transmission-arithmetic-agent16.lean), blob 0d124be92becb033dbde709072144727d3509188, proves merge and 12 scalar cones including full domain, only standard axioms. Agent21 equality companion ACCEPT, no extra count. Direct PDF/primary images/Azari full text inaccessible; exact primary indexed statement. Continue independent candidate reviews; no early release.

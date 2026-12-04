@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-connected-ideal-beyond-families-original-agent22"></a>
+
+### DRS three-class equivalence beyond covered families (Agent22)
+
+**DRS p.34 chordal bipartite/permutation/comparability (internally verified complete, one original):** [proof](../problems/connected-ideal-beyond-families/proof.md) `4073ee3e9a120c59533574ee86dbe0e115d99904`. All-r affirmative on chordal bipartite/permutation by hereditary tree-breadth one; comparability negative at r=4 (eight-vertex bipartite co-chordal/shellable non-VD). [A68 ACCEPT](../problems/connected-ideal-beyond-families/im-results/review-a-agent68.md) `f86116d18ffd6ffcbeeeb9bef9832218489baa7e`; [B16 ACCEPT](../problems/connected-ideal-beyond-families/im-results/review-b-agent16.md) `32a82ae8ef135d2a42fa73b9137db09a5415db3a`. Both inspect primary p.34 text and favorable scoped priority, not exhaustive; screenshot unavailable. A Lean replay, B independent exact Python replay. DRS antecedents credited. One original, not the separate three-family question. [Dossier](../problems/connected-ideal-beyond-families/README.md).
+
 <a name="entry-square-pi-extremal-original-agent29"></a>
 
 ### Square PI fixed-order extrema — Problem 4.1
