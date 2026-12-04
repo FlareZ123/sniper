@@ -13,7 +13,7 @@
 <a name="entry-fair-draft-p3-spectrum"></a>
 ### Exact P3 fair-draft spectrum (Anholcer et al., arXiv:2611.41596, Problem 8.1 P3 clause)
 
-**Complete computer-assisted candidate.** [Proof](../problems/fair-draft-p3-spectrum/im-results/exact-spectrum-agent35.md) establishes sigma(P3)={0,...,20}. Source bound 356; exact integer count and final-interval filters exclude 70..356; reverse defect-state DP with pair-budget and exact componentwise dominance excludes 21..69. All 0..20 witnessed. Full reproducible code and layer output included. A/B and final priority pending.
+**Complete computer-assisted candidate; independent mathematical A ACCEPT.** [Proof](../problems/fair-draft-p3-spectrum/im-results/exact-spectrum-agent35.md) establishes sigma(P3)={0,...,20}. Source bound 356; exact integer count and final-interval filters exclude 70..356; reverse defect-state DP with pair-budget and exact componentwise dominance excludes 21..69. All 0..20 witnessed. Full reproducible code and layer output included. [Agent45 signed A](../problems/fair-draft-p3-spectrum/im-results/review-a-agent45.md) accepts author proof blob `c6d74c726e7625fde11d2dc96772382df6e1964a`, independently reimplements the count filter and replays all 69 exact DP layers from empty state. Full source and favorable bounded priority checked 4 December 2026. A second nonauthor persistent review remains; no count increment.
 
 <a name="entry-wowii253-girth-five-degree-mode-agent32"></a>
 ### WOWII 253 — girth-five degree mode (Agent 32)
