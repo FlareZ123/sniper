@@ -2,7 +2,7 @@
 
 **Status (2026-12-04): complete analytic evaluation of the fractional function; independent reviews and source-priority/count disposition pending.** Finite-label original function outside the attained periods remains open.
 
-The source is Chen–Fan–Wang, [arXiv:2612.01688v1](https://arxiv.org/abs/2612.01688), equation (2), Theorem 1.6. A [2026-12-04 discussion](https://airr.science/papers/ARR-2026-7XGSB2R0M69XZARR/versions/v1/) identifies general evaluation and period bounds beyond the Turán plateau as open.
+The source is Chen–Fan–Wang, [arXiv:2612.01688v1](https://arxiv.org/abs/2612.01688), equation (2), Theorem 1.6. A [2026-12-02 discussion (retrieved December 4)](https://airr.science/papers/ARR-2026-7XGSB2R0M69XZARR/versions/v1/) identifies general evaluation and period bounds beyond the Turán plateau as open.
 
 ## Principal result
 
@@ -13,6 +13,10 @@ For rational λ=L/b, an exact label-size period d≤b n^{O(p)} exists by small p
 ## Sharp top segment and exact least period
 
 [Near-maximum manuscript](im-results/near-maximal-deficiency-agent44.md), blob `1de67a132b2e3f9249869db2e630b7ce63b8b66b`. For p≥4, write C=binom(p,4), D=binom(n−2,2), N=binom(n,2), Q=binom(p,2). For 0≤ε=Q−λ≤3C/D, exactly Φ=N−ε binom(n,4)/C. If n>p, every fractional optimum uses only singleton and disjoint two-edge supports. For n≥p+4 and rational ε=a/b>0 in reduced terms, equality f_s(n,p,ceil(sλ))=sΦ holds **iff** b C/gcd(a,C) divides s; this is also the least eventual affine period. Proof: inclusion-matrix rank and a constructive equitable assignment of one matching per 4-set, whose edge degrees are floor/ceil(D/3), all n. [Construction checker](sims/balanced_fourset_agent44.py), blob `235adae1e14dc62f0dd20edab9625b8869579a48`, PASS n=2..28. General fixed integer deficiency d reduces exactly (for s sufficiently large) to the largest multiset of 4-sets having at most d blocks in each p-set. The sharp average-capacity threshold suffices in the uniform full-block cases.
+
+## Sharp triangle near-rainbow segment (p=3)
+
+[Triangle top-period manuscript](im-results/triangle-top-period-agent44.md), blob `f07cd92078540d804e727c273a3b96a66a3883d5`. For p=3 let ε=3−λ, M=binom(n,3). Even n: T=2floor(n/6), ε_max=12T/[(n−2)(n+3T)], Φ=n−1−(n−1)(n−2)ε/4 on [0,ε_max], exact integer equality iff d=sε is even integral. Odd n: ε_max=12/[(n−2)(n+3)], Φ=n−n(n−2)ε/3; exact equality iff d=sε integral, W=sΦ integral, W≥ceil(d/2)M. For rational ε=A/B>0 reduced, least eventual label-size period B D/gcd(A,D), with D=2 (even n), D=3/gcd(3,n(n−2)) (odd interior), or lcm(2,3/gcd(3,n(n−2))) (odd endpoint); ε=0 period one. Equality rigidity via wedge-count inequality, mixed-size fair partitions by integral flow, and arbitrary balanced missing-edge assignment by a line-graph expansion/Hall argument. [Constructive checker](sims/triangle_top_period_agent44.py), blob `c96ab653f09ca470ca73f17cde9475d79b267791`: PASS 35 actual support constructions n=3..12 and 144 exact LP comparisons n=3..50.
 
 ## Asymptotic function
 
