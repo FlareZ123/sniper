@@ -1,0 +1,316 @@
+{
+  "arithmetic_library": "GMP 6.3.0",
+  "method": "Python Fraction ordinary Gaussian elimination with row pivoting compared with pinned exact_stable via GMP",
+  "cases": [
+    {
+      "label": "K_r plus isolates in complement",
+      "degree": 8,
+      "coefficients": [
+        1,
+        12,
+        28,
+        56,
+        70,
+        56,
+        28,
+        8,
+        1
+      ],
+      "fraction_hurwitz_minors": [
+        8,
+        168,
+        5376,
+        176736,
+        4865920,
+        29990848,
+        185303296,
+        185303296
+      ],
+      "gmp_checker_result": true,
+      "fraction_gaussian_result": true
+    },
+    {
+      "label": "order13 witness padded by isolates",
+      "degree": 8,
+      "coefficients": [
+        1,
+        15,
+        61,
+        101,
+        89,
+        56,
+        28,
+        8,
+        1
+      ],
+      "fraction_hurwitz_minors": [
+        8,
+        168,
+        4520,
+        68351,
+        -438597,
+        -34198623,
+        -441919800,
+        -441919800
+      ],
+      "gmp_checker_result": false,
+      "fraction_gaussian_result": false
+    },
+    {
+      "label": "K_r plus isolates in complement",
+      "degree": 9,
+      "coefficients": [
+        1,
+        12,
+        36,
+        84,
+        126,
+        126,
+        84,
+        36,
+        9,
+        1
+      ],
+      "fraction_hurwitz_minors": [
+        9,
+        240,
+        11088,
+        608256,
+        28694160,
+        1016288400,
+        9089005995,
+        56247940081,
+        56247940081
+      ],
+      "gmp_checker_result": true,
+      "fraction_gaussian_result": true
+    },
+    {
+      "label": "order13 witness padded by isolates",
+      "degree": 9,
+      "coefficients": [
+        1,
+        16,
+        76,
+        162,
+        190,
+        145,
+        84,
+        36,
+        9,
+        1
+      ],
+      "fraction_hurwitz_minors": [
+        9,
+        240,
+        10125,
+        370055,
+        4613459,
+        -214756488,
+        -12096747792,
+        -159091128000,
+        -159091128000
+      ],
+      "gmp_checker_result": false,
+      "fraction_gaussian_result": false
+    },
+    {
+      "label": "K_r plus isolates in complement",
+      "degree": 10,
+      "coefficients": [
+        1,
+        12,
+        45,
+        120,
+        210,
+        252,
+        210,
+        120,
+        45,
+        10,
+        1
+      ],
+      "fraction_hurwitz_minors": [
+        10,
+        330,
+        21120,
+        1812096,
+        154674432,
+        9900083160,
+        424389380016,
+        5262758037696,
+        32422037914144,
+        32422037914144
+      ],
+      "gmp_checker_result": true,
+      "fraction_gaussian_result": true
+    },
+    {
+      "label": "order13 witness padded by isolates",
+      "degree": 10,
+      "coefficients": [
+        1,
+        17,
+        92,
+        238,
+        352,
+        335,
+        229,
+        120,
+        45,
+        10,
+        1
+      ],
+      "fraction_hurwitz_minors": [
+        10,
+        330,
+        20050,
+        1354685,
+        58647685,
+        -55015343,
+        -151216549704,
+        -8558441860536,
+        -114545612160000,
+        -114545612160000
+      ],
+      "gmp_checker_result": false,
+      "fraction_gaussian_result": false
+    },
+    {
+      "label": "K_r plus isolates in complement",
+      "degree": 11,
+      "coefficients": [
+        1,
+        12,
+        55,
+        165,
+        330,
+        462,
+        462,
+        330,
+        165,
+        55,
+        11,
+        1
+      ],
+      "fraction_hurwitz_minors": [
+        11,
+        440,
+        37752,
+        4832256,
+        691012608,
+        85822477312,
+        7197101142088,
+        354046700294232,
+        5825407922738723,
+        35401050929161499,
+        35401050929161499
+      ],
+      "gmp_checker_result": true,
+      "fraction_gaussian_result": true
+    },
+    {
+      "label": "order13 witness padded by isolates",
+      "degree": 11,
+      "coefficients": [
+        1,
+        18,
+        109,
+        330,
+        590,
+        687,
+        564,
+        349,
+        165,
+        55,
+        11,
+        1
+      ],
+      "fraction_hurwitz_minors": [
+        11,
+        440,
+        36575,
+        4028455,
+        379168411,
+        16251543862,
+        -992888689946,
+        -200913200648064,
+        -12123243078523776,
+        -164945681510400000,
+        -164945681510400000
+      ],
+      "gmp_checker_result": false,
+      "fraction_gaussian_result": false
+    },
+    {
+      "label": "K_r plus isolates in complement",
+      "degree": 12,
+      "coefficients": [
+        1,
+        12,
+        66,
+        220,
+        495,
+        792,
+        924,
+        792,
+        495,
+        220,
+        66,
+        12,
+        1
+      ],
+      "fraction_hurwitz_minors": [
+        12,
+        572,
+        64064,
+        11778624,
+        2680291328,
+        592344383488,
+        101800388591616,
+        10960508505030656,
+        590956713604022272,
+        12410090985684467712,
+        73786976294838206464,
+        73786976294838206464
+      ],
+      "gmp_checker_result": true,
+      "fraction_gaussian_result": true
+    },
+    {
+      "label": "order13 witness padded by isolates",
+      "degree": 12,
+      "coefficients": [
+        1,
+        19,
+        127,
+        439,
+        920,
+        1277,
+        1251,
+        913,
+        514,
+        220,
+        66,
+        12,
+        1
+      ],
+      "fraction_hurwitz_minors": [
+        12,
+        572,
+        62780,
+        10455579,
+        1802433967,
+        211829429377,
+        4359379406672,
+        -2885123256830320,
+        -530582669447067648,
+        -34384357396701407232,
+        -475043562749952000000,
+        -475043562749952000000
+      ],
+      "gmp_checker_result": false,
+      "fraction_gaussian_result": false
+    }
+  ]
+}

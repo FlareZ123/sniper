@@ -1,0 +1,40 @@
+{
+  "checker": {
+    "path": "/workspace/scratch/7ca657887dc6/agent8_review/minimum_order13.cpp",
+    "bytes": 6989,
+    "sha256": "3b91dee1a1bc6a5153925aa6f42df1d0a23c1c6bb341d8414e980989ef1aa8da",
+    "git_blob": "c72f4807c0e805a60d5e5799d5262a9a66278975"
+  },
+  "adapter": {
+    "path": "/workspace/scratch/7ca657887dc6/agent8_review/gmp_adapter/boost/multiprecision/cpp_int.hpp",
+    "bytes": 256,
+    "sha256": "f56d6f35618540acfab8f30a7958945fcf5db6a6ae37d12ec7103046e4e73b50",
+    "git_blob": "dd7d26b5d73ff567d7e98fcba4434c0d4a249d61"
+  },
+  "backend": "GMP mpz_class via local include alias; not a Boost compilation",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "compile_flags": "-O3 -std=c++17 -Wall -Wextra -Iagent8_review/gmp_adapter -lgmpxx -lgmp; assertions enabled",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+}
+DEGREE 4: exit=0 elapsed=0.002070s
+coeff r=4 total=27546 nonstrict=0 uncut=0
+DEGREE 5: exit=0 elapsed=0.008076s
+coeff r=5 total=924552 nonstrict=0 uncut=0
+DEGREE 6: exit=0 elapsed=0.828091s
+cuts r=6 leaves=2434602 maxima= 0 0
+coeff r=6 total=28908221 nonstrict=279 uncut=0
+DEGREE 7: exit=0 elapsed=6.911953s
+cuts r=7 leaves=1202842 maxima= 0 0 0
+coeff r=7 total=650472938 nonstrict=58081 uncut=0
+DEGREE 8: exit=0 elapsed=3.839719s
+core r=8 nodes=45370591 leaves=29704314 vectors=10918 nonstrict=0
+DEGREE 9: exit=0 elapsed=0.065683s
+core r=9 nodes=189118 leaves=86266 vectors=1584 nonstrict=0
+DEGREE 10: exit=0 elapsed=0.006645s
+core r=10 nodes=1958 leaves=529 vectors=150 nonstrict=0
+DEGREE 11: exit=0 elapsed=0.002827s
+core r=11 nodes=77 leaves=11 vectors=11 nonstrict=0
+DEGREE 12: exit=0 elapsed=0.002812s
+core r=12 nodes=13 leaves=1 vectors=1 nonstrict=0
+
+GMP 6.3.0; 10 independent Fraction/Gaussian controls matched across degrees8..12.

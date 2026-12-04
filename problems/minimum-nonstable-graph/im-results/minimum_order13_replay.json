@@ -1,0 +1,85 @@
+{
+  "checker": {
+    "path": "/workspace/scratch/7ca657887dc6/agent8_review/minimum_order13.cpp",
+    "bytes": 6989,
+    "sha256": "3b91dee1a1bc6a5153925aa6f42df1d0a23c1c6bb341d8414e980989ef1aa8da",
+    "git_blob": "c72f4807c0e805a60d5e5799d5262a9a66278975"
+  },
+  "adapter": {
+    "path": "/workspace/scratch/7ca657887dc6/agent8_review/gmp_adapter/boost/multiprecision/cpp_int.hpp",
+    "bytes": 256,
+    "sha256": "f56d6f35618540acfab8f30a7958945fcf5db6a6ae37d12ec7103046e4e73b50",
+    "git_blob": "dd7d26b5d73ff567d7e98fcba4434c0d4a249d61"
+  },
+  "backend": "GMP mpz_class via local include alias; not a Boost compilation",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "compile_flags": "-O3 -std=c++17 -Wall -Wextra -Iagent8_review/gmp_adapter -lgmpxx -lgmp; assertions enabled",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "runs": [
+    {
+      "degree": 4,
+      "returncode": 0,
+      "seconds": 0.002069919999485137,
+      "stdout": "coeff r=4 total=27546 nonstrict=0 uncut=0\n",
+      "stderr": ""
+    },
+    {
+      "degree": 5,
+      "returncode": 0,
+      "seconds": 0.008076193999841053,
+      "stdout": "coeff r=5 total=924552 nonstrict=0 uncut=0\n",
+      "stderr": ""
+    },
+    {
+      "degree": 6,
+      "returncode": 0,
+      "seconds": 0.8280908789993191,
+      "stdout": "cuts r=6 leaves=2434602 maxima= 0 0\ncoeff r=6 total=28908221 nonstrict=279 uncut=0\n",
+      "stderr": ""
+    },
+    {
+      "degree": 7,
+      "returncode": 0,
+      "seconds": 6.911953478000214,
+      "stdout": "cuts r=7 leaves=1202842 maxima= 0 0 0\ncoeff r=7 total=650472938 nonstrict=58081 uncut=0\n",
+      "stderr": ""
+    },
+    {
+      "degree": 8,
+      "returncode": 0,
+      "seconds": 3.8397187709997525,
+      "stdout": "core r=8 nodes=45370591 leaves=29704314 vectors=10918 nonstrict=0\n",
+      "stderr": ""
+    },
+    {
+      "degree": 9,
+      "returncode": 0,
+      "seconds": 0.06568296499972348,
+      "stdout": "core r=9 nodes=189118 leaves=86266 vectors=1584 nonstrict=0\n",
+      "stderr": ""
+    },
+    {
+      "degree": 10,
+      "returncode": 0,
+      "seconds": 0.006644942000093579,
+      "stdout": "core r=10 nodes=1958 leaves=529 vectors=150 nonstrict=0\n",
+      "stderr": ""
+    },
+    {
+      "degree": 11,
+      "returncode": 0,
+      "seconds": 0.0028265709997867816,
+      "stdout": "core r=11 nodes=77 leaves=11 vectors=11 nonstrict=0\n",
+      "stderr": ""
+    },
+    {
+      "degree": 12,
+      "returncode": 0,
+      "seconds": 0.002812256000652269,
+      "stdout": "core r=12 nodes=13 leaves=1 vectors=1 nonstrict=0\n",
+      "stderr": ""
+    }
+  ],
+  "gmp_version": "GMP 6.3.0",
+  "backend_spot_check": "/workspace/scratch/7ca657887dc6/agent8_review/minimum_order13_backend_spot.json"
+}

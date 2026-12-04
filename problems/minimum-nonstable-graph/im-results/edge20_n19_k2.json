@@ -1,0 +1,22 @@
+{
+  "order": 19,
+  "excess": 2,
+  "edges": 20,
+  "source_git_blob": "e3aa77098853d175a4b45b0c4023c210e7d830a1",
+  "source_sha256": "16e873f39664a398498278a65a983dbd3504d00c746c4bd6927dbef0c0cdec94",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "compile_command": "g++ -O3 -std=c++17 -ffp-contract=off -Iagent8_review/gmp_adapter agent8_review/agent50_polystate_longpath.cpp -lgmpxx -lgmp -o agent8_review/edge20_polystate",
+  "backend": "GMP6.3.0 via include adapter; assertions enabled; no fast-math; contraction disabled",
+  "adapter_git_blob": "dd7d26b5d73ff567d7e98fcba4434c0d4a249d61",
+  "command": [
+    "/workspace/scratch/7ca657887dc6/agent8_review/edge20_polystate",
+    "19",
+    "2"
+  ],
+  "started_utc": "2026-12-04T23:13:50.259237+00:00",
+  "status": "complete",
+  "pid": 6,
+  "returncode": 0,
+  "elapsed_seconds": 248.3655364469996,
+  "finished_utc": "2026-12-04T23:17:58.624941+00:00"
+}
