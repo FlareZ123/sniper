@@ -17,3 +17,7 @@ A 4 December2026 current search for the exact Problem5.1, perfect graphs with in
 ## Agent54 companion scope (4 December 2026)
 
 [The separate all-alpha companion](../im-results/all-alpha-c5-free-agent54.md), exact `eb3e292c35b9b725c0655ec4542486143bbe2be0`, depends on the unchanged accepted C5-free seed `b56ddb286a303623eaaa32516b322e3a3bfc3157`. Its guarded relocation and extremality inheritance are proved with game timing; its labelled ell=5 consequence uses Erdos–Kleitman–Rothschild, [primary1976 paper](https://www.renyi.hu/~p_erdos/1976-03.pdf), Theorem2, printed p.23, that almost every triangle-free graph is bipartite. Only the derived upper bound T_m<=K 2^(m²/4+m) is used. The lower bound is an explicit connected clique-plus-matching construction, proved and counted in full. This extends the mathematical conclusions without duplicating P5.1. Independent review and wider priority of these exact new claims remain pending; favorable priority of the seed is not silently transferred to them.
+
+## Subsequent statistical-case attribution
+
+The statistical ell=5 conclusion is also a prior implication of Prömel–Steger typical generalized-split structure and CZ's prior perfect alpha>=4 theorem. [Detailed primary comparison and counting deduction](c5-prior-and-sampling-agent54.md). This is separate from the new deterministic all-alpha C5-free consequence of the accepted seed. No extra original is requested for the statistical case; the frozen companion's direct quantitative argument remains mathematically valid.

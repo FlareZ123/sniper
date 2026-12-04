@@ -937,3 +937,8 @@ Discovery #9 completed with internally verified P2746 (scoped novelty task #26 a
 
 These are navigation aliases, not separate portfolio targets or solution units.
 
+## Additional registered problems
+
+| Problem | Status | Current result |
+| --- | --- | --- |
+| [Cop number in typical odd-hole-free graphs](odd-hole-cops-typicality/README.md) | Complete original disproof candidate; A/B and independent priority pending | [Frozen proof](odd-hole-cops-typicality/im-results/odd-hole-conjecture-disproof-agent54.md) `a92b73d18b242b2db92d96b54d00516101245832` refutes CZConj5.3: almost every labelled C_(2k+1)-free graph has c=alpha=theta=k for k>=4; C7 equality lower limit>=1/4. Exact BB2011 structure, all-state escape, unique partitions, explicit counting transfer. One proposed original; no count. |
