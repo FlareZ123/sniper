@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-cyclic-translate-separation-102-agent15"></a>
+### Sparse cyclic translate separation (Agent 15)
+
+[MO 515698 dossier](../problems/cyclic-translate-separation-102/README.md): [general superadditive deficit theorem and exact construction](../problems/cyclic-translate-separation-102/im-results/deficit-agent15.md). For any set subfamily, sigma=sum(|S|+1)-covered-distinct nonempty signatures equals excess high incidences + duplicates at weight>=2 + missing singleton signatures; monotone and superadditive on disjoint subfamilies. A 19-set separator of Z/102 has budget 5/7 depending on its zero point. Weighted matching/disjoint-block lower bounds and exact branching update follow. Explicit 21-set separator, [replay](../problems/cyclic-translate-separation-102/sims/verify.py); source lower bound 19, 19 and 20 open. Capped search not UNSAT. Review/priority pending; no verified increment.
+
 <a name="entry-schatten-modulus-sums-near-one-agent7"></a>
 ### Weighted block pinching and the trace-endpoint transition
 
