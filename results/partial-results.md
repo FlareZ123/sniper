@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-bold-homology-cartesian-product-agent26"></a>
+### Caputi–Celoria–Collari Q5.9: Smith monotonicity and a Künneth graph operation
+
+**Rigorous partial, author-level; independent review and scoped priority pending.** [Original arXiv:2201.00721v1 Q5.9](https://arxiv.org/abs/2201.00721) and [proof](../problems/bold-homology-cartesian-product/README.md) `502509311ae8bd2afc042e7e4f73f2f8ef6d9bb1`. For any finite p-group of graph automorphisms acting with connected orbits on H, the total bold Betti number of G square H over characteristic p is at least that of G square (H/P); includes transitive p-power-order factors. Over F₂ true-twin contraction yields all complete factors, nonuniversal false-twin contraction yields all K_(m,n) with m,n>=2. Euler congruence mod p also applies regardless of coefficient field. Any graph with a cut vertex has zero bold homology, by rooted connected-domination filtration over any coefficient ring; non-separating vertex sets form its CDS complement complex. A canonical incidence-complement binary graph operation J realizes L(G)*L(H) and gives Hbold^k(J)=direct sum of Hbold^i(G) tensor Hbold^j(H), i+j=k+1. This answers the bold-homology graph-operation subquestion but not unrestricted Cartesian nonvanishing or all überhomology degrees. No additional original count.
+
 <a name="entry-menon-singular-value-gas-agent12"></a>
 ### Menon / MAIS issue 32 Problem 2: exact equilibrium wall transition and low-temperature profile
 
