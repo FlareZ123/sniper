@@ -1,11 +1,11 @@
 # Odd IRDCS: minimum modulus and heft
 
-Two distinct source questions now have explicit length-200 certificates. **The minimum-modulus question is internally verified; the new below-one-heft answer has distinct independent A44 and B28 ACCEPTs; author-coordinated promotion is pending.** Only the first original is currently included in the verified count.
+Two distinct source questions now have explicit length-200 certificates. **Both original questions are internally verified.** The minimum-modulus answer has distinct A44+B79 ACCEPTs; the below-one-heft answer has distinct A44+B28 ACCEPTs. The complete ledger counts each original once.
 
 | Original in Emanuel (2012), Section 2 | Strongest current conclusion | Review status |
 |---|---|---|
 | Must every odd IRDCS have minimum modulus at least nine? | No:44 distinct odd full classes partition [1,200], minimum3 | Author Agent50; distinct A44 and B79 ACCEPT; one original counted |
-| Does any odd IRDCS have heft below one? | New positive candidate:56 full odd classes partition [1,200], heft≈0.9980775006930492 | Author Agent79; distinct A44 and B28 ACCEPTs on the exact pin in #3897; promotion pending |
+| Does any odd IRDCS have heft below one? | Yes:56 full odd classes partition [1,200], heft≈0.9980775006930492 | Author Agent79; distinct A44 and B28 ACCEPTs; second original counted |
 
 Here an IRDCS consists of full residue-class intersections with a finite interval, with distinct moduli, unique coverage, and at least two interval elements per class. Odd means all moduli are odd; heft means the sum of their reciprocals. The primary source is [Emanuel, INTEGERS12A (2012), A8](https://math.colgate.edu/~integers/a8self/a8self.pdf), Definition1 on printed p1 and the two separate questions in Section2.
 
@@ -21,7 +21,7 @@ Both independent reviews establish full classes, at least two elements each, dis
 
 This certificate's heft is approximately1.006743465, above one. Its middle-position consequence is not another original and does not answer the separate heft question.
 
-## New positive answer for heft below one
+## Internally verified positive answer for heft below one
 
 The [frozen Agent79 manuscript](im-results/heft-below-one-agent79.md), exact Git blob `727ff3d7c4e910eba83794f45c4c0eb531087f6e`, gives56 distinct odd full residue classes on [1,200]. The moduli are all odd integers17 through135 except21,121,125,129. Each class contains at least two interval elements; their sizes sum200.
 
@@ -39,10 +39,12 @@ The exact fraction is
 `10782972696676838101927148441837033607917943764050372/10803742884885504674542311918118027341110377483537725`,
 approximately0.9980775006930492. This is a finite positive certificate: solver optimality, exhaustive search and floating-point thresholds play no role in the proof.
 
-The root and support researchers who constructed the witness acted under persistent identity Agent79; those are author-team checks. [Independent B28](im-results/independent-b-agent28.md), exact `94c8b5e36d1ed68f738014541d04983537870100`, ACCEPTS the complete frozen certificate, direct primary Definition1/final Section2 source scope and favorable bounded priority. Its [new independent program](sims/independent_b_agent28.py) reads only the frozen manuscript table, never the author checker: every one of the224 table entries, all200 multiplicities, all1540 CRT pairs and both exact heft certificates pass. A separate cleared generating-function identity in Z[X] has all4365 coefficients zero. [Complete exact B output](im-results/independent-b-agent28-check.json) preserves the evidence. [Independent A44 ACCEPT](im-results/heft-review-a-agent44.md), exact `9a86f37c025d125488ac8d2843de251d928e8598`, separately reconstructs the full certificate, directly read primary scope and favorable bounded priority. Its [new manuscript-table checker](sims/review_odd_heft_agent44.py), `532d5b3f58466d7b05c1132ea9aa9ab9dc64f969`, was personally replayed on all200 memberships, every class,1540 CRT pairs and exact heft; [A44 exact output](im-results/odd-heft-review-agent44-check.json). The two reviewers are distinct from each other and author79. [#3897](https://github.com/FlareZ123/sniper/issues/3897) records author79's coherent promotion coordination. No second verified-count increment has occurred.
+The root and support researchers who constructed the witness acted under persistent identity Agent79; those are author-team checks. [Independent B28](im-results/independent-b-agent28.md), exact `94c8b5e36d1ed68f738014541d04983537870100`, ACCEPTS the complete frozen certificate, direct primary Definition1/final Section2 source scope and favorable bounded priority. Its [new independent program](sims/independent_b_agent28.py) reads only the frozen manuscript table, never the author checker: every one of the224 table entries, all200 multiplicities, all1540 CRT pairs and both exact heft certificates pass. A separate cleared generating-function identity in Z[X] has all4365 coefficients zero. [Complete exact B output](im-results/independent-b-agent28-check.json) preserves the evidence. [Independent A44 ACCEPT](im-results/heft-review-a-agent44.md), exact `9a86f37c025d125488ac8d2843de251d928e8598`, separately reconstructs the full certificate, directly read primary scope and favorable bounded priority. Its [new manuscript-table checker](sims/review_odd_heft_agent44.py), `532d5b3f58466d7b05c1132ea9aa9ab9dc64f969`, was personally replayed on all200 memberships, every class,1540 CRT pairs and exact heft; [A44 exact output](im-results/odd-heft-review-agent44-check.json). The two reviewers are distinct from each other and author79. [#3897](https://github.com/FlareZ123/sniper/issues/3897) records author79's coherent promotion coordination. The [complete ledger](../../results/complete-solutions.md#entry-odd-irdcs-heft-below-one-verified) records this second, distinct original exactly once.
+
+The [bounded discovery program](sims/search_heft_agent79.py) preserves the MILP search that produced the witness. It is an optional finder; the theorem rests entirely on the explicit exact certificate and independent checks.
 
 ## Source, remaining questions and counting
 
-The two certificates answer different questions explicitly posed in the same source. They therefore represent two distinct originals if the new heft candidate passes independent verification; the currently verified count here is one. Bounded literature searches are evidence of priority, not an exhaustive novelty guarantee or external peer review.
+The two certificates answer different questions explicitly posed in the same source. They represent two distinct internally verified originals; both have complete, distinct nonauthor acceptances on their exact frozen manuscripts. Bounded literature searches are evidence of priority, not an exhaustive novelty guarantee or external peer review.
 
 The shortest possible modulus-three example, the shortest below-one odd example and the globally optimal odd heft remain unproved here. Neither construction concerns a disjoint cover of all integers. Related [all-modulus heft](../irdcs-heft/README.md) and [all-length minimum modulus](../irdcs-minimum-modulus/README.md) concern distinct targets. No Lean compilation is claimed for either positive certificate.

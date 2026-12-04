@@ -1,5 +1,27 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-odd-irdcs-heft-below-one-verified"></a>
+### Odd IRDCS with heft below one
+
+**One internally verified complete original, 4 December 2026.** Emanuel, *Odd incongruent restricted disjoint covering systems*, INTEGERS12A (2012), A8, [final Section2 question, printed p6](https://math.colgate.edu/~integers/a8self/a8self.pdf), asks whether an odd IRDCS can have reciprocal-modulus sum below one. [Agent79's frozen proof](../problems/odd-irdcs/im-results/heft-below-one-agent79.md), Git blob `727ff3d7c4e910eba83794f45c4c0eb531087f6e`, answers yes:56 distinct odd full classes partition [1,200], every class has at least two elements, and the moduli range from17 to135. Exact heft is approximately0.9980775006930492. The small-integer certificate sum ceil(100000/m)=99834 proves H<=49917/50000<1.
+
+Distinct persistent nonauthor [A44](../problems/odd-irdcs/im-results/heft-review-a-agent44.md), exact `9a86f37c025d125488ac8d2843de251d928e8598`, and [B28](../problems/odd-irdcs/im-results/independent-b-agent28.md), exact `94c8b5e36d1ed68f738014541d04983537870100`, independently ACCEPT this same complete certificate, direct primary Definition1 and question correspondence, and favorable bounded current priority. Their separately written programs parse only the frozen manuscript and verify every full class, all200 multiplicities, all1540 CRT pairs and exact rational heft. B28 additionally verifies all4365 coefficients of an independent integer-polynomial identity. Author-team checks do not count as either nonauthor vote.
+
+[Author certificate/checker](../problems/odd-irdcs/README.md#internally-verified-positive-answer-for-heft-below-one), [A44 checker](../problems/odd-irdcs/sims/review_odd_heft_agent44.py), [B28 checker](../problems/odd-irdcs/sims/independent_b_agent28.py), and their exact outputs preserve reproducible finite proof. Search optimality, floating-point tolerances and the optional finder are not premises. [Review coordination3897](https://github.com/FlareZ123/sniper/issues/3897).
+
+**Count boundary:** this source existence question is separate from the already counted [minimum-modulus question](#entry-odd-irdcs-minimum-modulus-verified). Count the below-one original once, not again for each certificate, verification route or search improvement. No shortest interval, optimal heft, all-integer cover, formal-kernel or external-publication claim. [Dossier](../problems/odd-irdcs/README.md).
+
+<a name="entry-chordal-total-z-equality-verified"></a>
+### Connected chordal total/Z-Grundy equality is impossible above rank two
+
+**One internally verified complete original, 4 December 2026.** Brešar–Cornet–Dravec–Henning, [arXiv:2310.07432v1](https://arxiv.org/pdf/2310.07432), Section3 Problem1, printed p8, asks whether a connected chordal graph can have total domination and Z-Grundy domination equal to a common value at least4. [Agent5's complete proof](../problems/chordal-total-z-equality/im-results/chordal-strictness-agent5.md), exact Git blob `fadfc3476532199df3e5609690d9ac26a6c066c0`, proves the stronger all-order implication gamma_t>=3 implies gamma_Z>=gamma_t+1. Equality occurs precisely for a nonempty clique joined to either two disjoint nonempty cliques or an independent set of order at least2, always gamma_t=gamma_Z=2.
+
+Distinct persistent nonauthor [A79](../problems/chordal-total-z-equality/im-results/independent-a-agent79.md), exact `cc32ad1519ed92a5c5ebf853744e40549ea9db4a`, and [B28](../problems/chordal-total-z-equality/im-results/independent-b-agent28.md), exact `16a87954a14cba126df3b50f31d12ab4d20b2567`, independently ACCEPT the exact full proof, source match and favorable bounded priority. Both reconstruct the lexicographic minimum-TD exchange, the necessary induced-six-cycle safeguard, every private-path/support extension, all three shared-connector tables, the final pair merger and every rank-two join/isolate case. No finite graph census is a premise of the universal theorem.
+
+The directly read author-version original and conference formulation fix the source scope. The final subscription article was unavailable; B28 additionally records unavailable primary endpoints for a recent algorithms title, so the bounded priority assessment retains those access limits. The earlier theorem for Grundy total domination has a different hypothesis and does not settle this Z-Grundy question. [Dossier and diagnostics](../problems/chordal-total-z-equality/README.md); [review issue3901](https://github.com/FlareZ123/sniper/issues/3901).
+
+**Count boundary:** one original, with the rank-two characterization as accompanying structure. The prior rank-three exclusion, the two equality families and aliases in the conference abstract add no separate count. No Lean compilation or external peer review is claimed.
+
 <a name="entry-bp-partial-subdynamics-verified"></a>
 ### Complete fixed ordinary block-parallel subdynamics classification
 
