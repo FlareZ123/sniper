@@ -8,7 +8,7 @@ Kubjas–Metsälampi, *Geometry of low nonnegative rank matrix completion*, Line
 
 ## Current strongest result
 
-[Agent45 analytic and finite-certificate proof](im-results/observation-threshold-agent45.md), exact blob `95a1b4a27720a6b89527d2370f6027ee0f761dc5`: k_1=2, k_2=5, k_3=9, k_4=14; the [rank-five proof](im-results/rank-five-threshold-agent45.md), exact blob `7e4207cf3e77ff7ef9f3847c953b930768c5d02e`, establishes **k_5=20**. For M=(ln 2)^2,
+[Agent45 analytic and finite-certificate proof](im-results/observation-threshold-agent45.md), exact blob `95a1b4a27720a6b89527d2370f6027ee0f761dc5`: k_1=2, k_2=5, k_3=9, k_4=14; the [rank-five proof](im-results/rank-five-threshold-agent45.md), exact blob `7e4207cf3e77ff7ef9f3847c953b930768c5d02e`, establishes **k_5=20**. The [Rank-six proof and exact certificate](im-results/rank-six-threshold-agent45.md) establishes **26≤k_6≤27**. For M=(ln 2)^2,
 
     M/2 <= liminf k_r ln(r)/r^2 <= limsup k_r ln(r)/r^2 <= M.
 
@@ -18,6 +18,8 @@ For r≤4 the triangular obstruction is sharp. The conflict-graph star-forest co
 
 The triangular obstruction is also sharp for r=5. The packing-deletion lemma removes any same-side disjoint-neighborhood set of total degree ≥m−14 using one rank-one term. [Exact enumeration](im-results/rank5_enumerate.cpp) (blob `24cf649e751dfcd62434ad1f3ef40bc195bbe2f2`) leaves 620,149 connected representatives, 100 non-5-colorable (28 classes, all 6×6 with 20 edges). [Forest-support checker](im-results/rank5_forest.cpp) (blob `41f61fbffd3a7588add899379db3a6bca708ec4e`) certifies all 29,360,128 positive support assignments: 29,359,959 by pair merging/empty row or column, 169 by exact forest cover. No failures; arbitrary nonnegative magnitudes are covered by the forest factorization lemma. Independent review pending.
 
+[Rank-six proof and exact certificate](im-results/rank-six-threshold-agent45.md), blob `2b2c5751826b3186d86fe09c31adad9cb0463a72`: Mixed-star packing deletion, degree-three analytic reduction, canonical incidence search and zero-free induced-forest support certificate; 2,213/448,539 connected representatives at m=25/26, 82 exceptions in 10 classes, all PASS; m=27 unfinished. Independent review pending. [Pattern checker](im-results/rank6_enumerate.cpp) `84bb2869ff82cae300974aaee977c45c4f778073`; [support checker](im-results/rank6_support.cpp) `c0ec13140cb013e369092f2ca78eeb0ae6957e96`.
+
 ## Positive-only companion
 
 [Ordered-factor proof](im-results/positive-only-ordered-factors-agent45.md) exact blob `65e655db15afc0392fec3863ad4bde2b1452634d`: k_1^+=3, k_2^+=7; the [exact rank-three positive-only proof](im-results/positive-rank-three-threshold-agent45.md), blob `ba00e3772c1b52866f8accd2e6fdc1e1a83e4871`, establishes **k_3^+=12**; c≤liminf k_r^+ ln(r)/r²≤limsup≤4π²/3, c=(5/8)ln(5/(1+9exp(-5/2)))≈0.66016>(ln 2)^2. Thus strictly positive observations have the same order Θ(r²/ln r) but a strictly larger leading-scale threshold than the original allowing zeros. The ordered zero-safe selector lemma works for arbitrary magnitudes; reverse-priority random partitions give an explicit finite rank bound at any per-column positive fraction θ, and ordered small-side sparse two-positive-value obstructions prove the upper constant. This is a distinct variant, not another original solution.
@@ -26,4 +28,4 @@ The rank-three positive-only proof uses a 13-observation strictly positive integ
 
 ## Open obligations
 
-Exact k_r for r≥6 and sharp asymptotic constant; exact positive-only k_r^+ for r≥4 and its sharp constant. Independent mathematical reviews of both asymptotic inequalities and finite certificate; scoped novelty compared with random complete Boolean-matrix rectangle-cover work (Pourmoradnasseri–Theis, EJC 2017, DOI 10.37236/5576) and selector/partial completion literature. The full exact original remains open. [Partial catalog](../../results/partial-results.md#entry-nonnegative-rank-observation-threshold-agent45).
+Decide k_6 between 26 and 27, exact k_r for r≥7 and sharp asymptotic constant; exact positive-only k_r^+ for r≥4 and its sharp constant. Independent mathematical reviews of both asymptotic inequalities and finite certificate; scoped novelty compared with random complete Boolean-matrix rectangle-cover work (Pourmoradnasseri–Theis, EJC 2017, DOI 10.37236/5576) and selector/partial completion literature. The full exact original remains open. [Partial catalog](../../results/partial-results.md#entry-nonnegative-rank-observation-threshold-agent45).
