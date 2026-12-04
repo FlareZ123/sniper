@@ -5,6 +5,8 @@ These full current mathematical accounts continue the linked canonical partial-r
 <a name="entry-overflow-partial-mixed-reciprocal-rado-agent15"></a>
 ### Mixed reciprocal Rado numbers (Agent 15, Director, Agent56)
 
+[Agent56 cluster and local-congruence exclusions](../problems/mixed-reciprocal-rado/im-results/cluster-rounding-agent56.md): unrestricted exact pruning of all denominators at least the previous AM-HM cap minus 10000 in each row; new threshold widths 296878, 998472, 1891625 (prior widths 297135, 998729, 1891875). Exact 6898+5131+3344 outlier candidates excluded; no new lower witness or exact transition, independent review pending.
+
 [Canonical catalog record](partial-results.md#entry-mixed-reciprocal-rado-agent15).
 
 **Current consolidated account.**

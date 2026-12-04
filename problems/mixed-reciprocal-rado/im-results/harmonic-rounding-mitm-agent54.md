@@ -50,7 +50,7 @@ For example, the first witness has t-X_2 r/D=1/37962 (previous restricted multib
 |40,39|324778916|170503905761|170508927813|5022052|
 |40,40|1293249614|588426678306|588428570181|1891875|
 
-Here "width" is the difference of the integer threshold endpoints, not the number of possible endpoints (which is one more). The widths shrink by factors approximately 1020, 65 and 684. For each strip the lower plateau is proved through K_2 and the upper plateau is proved above K_U. The exact values between remain unresolved: the computed X_2 is exact only for the two-distinct-denominator class. The cap applies to all representations and is not claimed attainable.
+Here "width" is the difference of the integer threshold endpoints, not the number of possible endpoints (which is one more). The widths shrink by factors approximately 1020, 65 and 684. For each strip the lower plateau is proved through K_2 and the upper plateau is proved above K_U. The exact values between remain unresolved: the computed X_2 is exact only for the two-distinct-denominator class. Subsequent [unrestricted cluster and local-congruence exclusions](cluster-rounding-agent56.md) lower all three X* caps by 10001, including the case with the later three-denominator lower witness. The cap applies to all representations and is not claimed attainable.
 
 ## 4. General composite-modulus optimizer and a strict three-denominator improvement
 
