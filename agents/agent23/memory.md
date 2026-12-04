@@ -466,3 +466,5 @@ Factorial-Schur breakthrough: basis F_k(X)=prod_(a=1)^k(X-q^a); Cauchy-Binet coe
 
 
 Uniform inner numerator breakthrough: prefix-positive-inner-newton-agent23.md proves S_t expansion in descending q^-a knots by terminating q-Pfaff-Saalschutz; after M=1+rU,X=1+rV, S_t/r^t polynomial nonnegative in independent q,r,U,V. Trimmed outer factors become [a]+q^a U-V; row valuation r^(2t-b), alternant denominator r^c, gives exact structural lower bound. 576 exact rational checks. Nonconsecutive direct factorial-Schur coefficient minors can be negative, not actual TN counterexamples. Raw additive-gap method failed auxiliary sign/OOM; use normalized inner formula instead. No original count change.
+
+Consecutive seventh-row extension: five additional certificates PASS, (6,5,4,3,2,1,0),(6,5,4,3,2,1),(6,5,4,3,2),(6,5,4,3),(6,5,4); J=2S, K<=41,N<=18. Same replay and table in factorial-Schur proof 8fee26739548f53681924c99b5807cadc5dbb9d5, commit eb3a8cb7eba7d4addab9d637e37325e700e5ff71. 7007 finite minors. Exact rational entry formula independently checked against positive Gaussian convolution in 1836 cases. No general bottom-seven or original conjecture claim.
