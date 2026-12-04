@@ -1,0 +1,43 @@
+Agent59 independent all-k verification, 2026-12-04
+Python 3.13.5; g++ (Debian 14.2.0-19) 14.2.0; assertions enabled.
+git hash-object:
+verify_hierarchy_bases_agent24.py 198653d6040ebf20cfc9f9a60a031a5be9b6c7e4
+verify_no_period_two_agent24.cpp 93d001d90a5a92b42fd8420d6163dca21121ef22
+verify_no2_certificate_agent59.cpp f49c70f3b89f3a6cb6e268f3c4d47a2d8fb5d579
+
+$ python3 verify_hierarchy_bases_agent24.py
+k= 3 min= 2 T= 13/12 B= 12 nodes= [55, 102] closed= [37, 70] maxcut= [11, 42] finals= 147 exceptions= [((2, 1), (3, 1)), ((3, 1), (5, 3)), ((3, 2), (4, 1)), ((4, 1), (7, 5)), ((5, 2), (7, 4))]
+k= 4 min= 2 T= 139/120 B= 14 nodes= [78, 50, 26] closed= [70, 41, 18] maxcut= [10, 14, 20] finals= 32 exceptions= [((2, 1), (3, 1), (5, 1)), ((3, 1), (5, 3), (7, 1))]
+k= 5 min= 2 T= 869/720 B= 21 nodes= [190, 153, 55, 14] closed= [180, 143, 50, 12] maxcut= [14, 10, 14, 18] finals= 10 exceptions= [((2, 1), (3, 1), (5, 1), (9, 1))]
+k= 6 min= 3 T= 30221/24480 B= 37 nodes= [629, 1201, 397, 42, 6] closed= [610, 1181, 388, 41, 5] maxcut= [26, 16, 12, 19, 0] finals= 0 exceptions= [((3, 1), (4, 1), (5, 2), (7, 1), (14, 1))]
+k= 7 min= 3 T= 672767/538560 B= 69 nodes= [2277, 9568, 7916, 1201, 63, 35] closed= [2234, 9465, 7860, 1188, 59, 21] maxcut= [50, 32, 20, 18, 57, 156] finals= 278 exceptions= [((3, 1), (4, 1), (5, 2), (7, 1), (14, 1), (28, 1)), ((3, 1), (4, 1), (5, 2), (7, 1), (14, 1), (29, 1)), ((3, 1), (4, 1), (5, 2), (7, 1), (14, 1), (30, 1))]
+ALL FINITE DISTINCT-PERIOD BASE CHECKS PASS
+exit=0
+
+$ g++ -std=c++20 -O3 verify_no_period_two_agent24.cpp -o verify_author
+$ ./verify_author cycles.txt
+threshold=269287012/232792560 nodes=63813596 leaves=23614070 cheap_pass=23503654 exact_remaining=110416
+exact_done=10000 calls=832 states=13129542 retries=0
+exact_done=20000 calls=1108 states=24448551 retries=0
+exact_done=30000 calls=1587 states=67574551 retries=0
+exact_done=40000 calls=2069 states=146824369 retries=0
+exact_done=50000 calls=2295 states=163885294 retries=0
+exact_done=60000 calls=2647 states=224708037 retries=0
+exact_done=70000 calls=2972 states=265149647 retries=0
+exact_done=80000 calls=3237 states=330983813 retries=0
+exact_done=90000 calls=3644 states=416935822 retries=0
+exact_done=100000 calls=4228 states=730816917 retries=3
+exact_done=110000 calls=4778 states=1020709104 retries=4
+ALL NO-PERIOD-2 CASES PASS: exact_done=110416 calls=4846 states=1046939639 verified_cycles=2639 retries=4
+exit=0
+cycles.txt: 2639 lines, 722751 bytes
+SHA256 6ee055a342252fa050ee93ed026b68f86c2f8ebcec52e37d3b3bfd6b72f83d01
+Git blob 79015c03cbf86584d3400ddca946ee6fc1620c06
+
+$ g++ -std=c++17 -O3 -Wall -Wextra verify_no2_certificate_agent59.cpp -o independent_check
+$ ./independent_check cycles.txt
+WORDS checked=2639 distinct_inputs=2639 symbols=244846
+threshold=269287012/232792560 nodes=87545542 crossings=23614070 nonminimal=0 nonmaximal=22504454 maximal=1109616 covered=1109616
+positive paths rotation=12550 dyadic=22385 pair=4092286 fold=97860 explicit_gap=99965 cache_hits=1594527
+PASS independent bounded certificate consumer
+exit=0
