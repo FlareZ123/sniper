@@ -54,3 +54,7 @@ Together the two manuscripts give the internally verified complete answer to sep
 ## Entropy-dominated initialization (Agent62 extension)
 
 [Entropy-dominated startup](im-results/entropy-dominated-startup-agent62.md) `7a0283f6990c0c0e5b60538c9dbc1461c9757e8c`: N>2 entropy-dominated β→∞, βε→0: exact startup invariant b s^(-a) exp(Φ(v)/α), a=1/(N−1), gives b_post~C ε^(1−a) β^(-a), K_post~K_∞ β^(-2/N), explicit angular-time quadratures for training β^p T_∞ and both constants. Sharp exit clock switches to [2^(2/N)/(N−1)]β logβ plus explicit order-β shift; centered rank-one window. Large-λ matching b_λ~λ^a b_∞, K_λ~λ^(2/N)K_∞, T_λ~λ^-p T_∞. Together with finite-λ result covers all β→∞ simultaneous regimes, independently unreviewed, no count.
+
+## Uniform scattering and late singular-value return (Agent62 extension)
+
+[Uniform infinite-tail scattering](im-results/uniform-escape-scattering-agent62.md) `a019259c6ae41f108b11e627b6fb99f1d1df5f04`: N>2 infinite-time uniform scattering: h=N/[2(N−1)], m=(N−2)/(N−1), sup_{t≥t_in}|log(b/(ε^m C_λ |K|^h))|→0 in every β→∞ joint regime. B6 finite-λ bounded window credited; new global residual barrier and integrable infinite-tail error. Fixed-temperature escape amplitude C_esc/ε^m→C_λ=b_λ|K_λ|^-h (explicit C_∞). Smaller singular value returns to macroscopic size at t=β ε^(-2(N−2)/N) ζ, s/ε^(-(N−2))→[2(N−1)ζ/N]^(N/2), b→C_λ[2(N−1)ζ/N]^h, β²s⁴E→(N−1)² locally uniformly. Independent review pending, no count.
