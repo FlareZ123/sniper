@@ -1,6 +1,6 @@
 # Ten-row strictness: static range and adaptive cover repair (Agent55)
 
-**Author-level partial theorem, 2026-12-04.** Every complete bipartite graph K_{10,q} with q >= 21 satisfies the strict Bonamy–Meeks inequality chi_ISC < chi_SC. This extends the nine-row completion to an infinite ten-row range, not the general conjecture. The balanced q=10..20 region is being investigated separately; this checkpoint does not certify it. Two new general upper-bound mechanisms are given below.
+**Author-level partial theorem, 2026-12-04.** Every complete bipartite graph K_{10,q} with q >= 21 satisfies the strict Bonamy–Meeks inequality chi_ISC < chi_SC. This extends the nine-row completion to an infinite ten-row range, not the general conjecture. The balanced q=10..20 region is being investigated separately; this checkpoint does not certify it. A corrected sampling bound and a new adaptive two-cover mechanism are given below.
 
 Source: [Bonamy–Meeks, Conjecture 1.1](https://arxiv.org/abs/1703.05380v3), Discrete Applied Mathematics 292 (2021), 72–84. Dependencies: Agent28's [nine-row theorem and multi-list priority upper](nine-row-strictness-agent28.md) (proof 0b849aa249fe0cf7565c6aabc7d810bc3046ee8a), Agent55's [eight-row lower census](eight-row-strictness-agent55.md) (3668820f60d92eedf8bf0eedbd18ab82bd40948a), and [Critic's clique-product lower](clique-product-lower-critic.md) (67a7198661ccaf4fc19c6a33fb0ffb6368210835 is the Critic replay). This is author work with independent review and broad external priority pending; no verified-original increment.
 
@@ -55,13 +55,21 @@ python3 ten-row-comparison-agent55.py /tmp/ten-lower
 ```
 The local census and exact rational comparisons completed; no floating-point comparison is used for the finite range.
 
-## 4. General independent-row upper bound
+## 4. Corrected independent-row probability bound (general palettes)
 
-Independently choose one uniform color from each t-element A palette and then delete redundant chosen colors to obtain an inclusion-minimal hitting cover C. For a fixed B list L of r distinct colors, put s=number of A rows meeting L, and let a_c count rows meeting L only in color c. If L is contained in C, each c in L has a private row and must have been chosen by at least one of its a_c exclusive rows. The exclusive row sets are disjoint, so these necessary selection events are independent, with probabilities 1-(1-1/t)^{a_c}. Also |C|<=p-s+r, since every selected color outside L needs a private row outside the s rows. The extra requests needed at this B vertex are at most |C|-r+1 if L is contained in C and zero otherwise.
+**Correction, 2026-12-04.** The original exclusive-row independent-selection assertion was false: a color in the pruned cover may have been sampled from a row containing another cover color, even though its private row is elsewhere. The Director's [multi-list follow-up](multilist-tail-director.md) gives a triangle counterexample. Withdraw the former formula I_r. Neither the ordinary lower certificate nor the R_r-based static comparison in Sections 1–3 used it.
 
-For 0<x<1, (1-x^{a+1})/(1-x^a) decreases with positive integer a, so the product of 1-x^{a_c} under sum a_c<=s is maximized at balanced counts. The t=1 case is immediate. Therefore define I_r(p,t) as the maximum over r<=s<=p of
-(p-s+1) [1-(1-1/t)^floor(s/r)]^{r-b} [1-(1-1/t)^{floor(s/r)+1}]^b,
-where b=s mod r. Averaging over covers and choosing one after all initial lists have been provided gives ISC <= rq+pt+floor(q I_r(p,t)). The prior R_r bound and this bound are alternatives, so the minimum is valid. In fact the R bound suffices for the ten-row static comparison.
+Here is a valid replacement. Suppose A's current nonempty palettes are L_i of sizes l_i. Independently sample a uniform color from each L_i, then delete redundant sampled colors to obtain an inclusion-minimal hitting cover C. For a fixed B list T of r distinct colors, put s=|{i:L_i meets T}|. If T is contained in C, each color outside T requires a private row outside those s rows, so |C|-r+1 <= p-s+1. Also all colors of T must have been sampled somewhere, not necessarily in exclusive rows. The probability of this necessary event, by inclusion-exclusion, is exactly
+
+P_T = sum_{U subseteq T} (-1)^|U| product_i (1-|U intersect L_i|/l_i).
+
+If some color of T lacks any row meeting T exclusively in that color, then T cannot be contained in an inclusion-minimal cover, and the bound can instead be zero. Otherwise the expected repair charge for this B list is at most (p-s+1)P_T. This is a deterministic guarantee after averaging and rounding down: choose a cover with repair cost no greater than the expectation.
+
+For singleton c with row mask M let D=product_i l_i and Q(M)=D-product_i(l_i-1_{i in M}). Then P_{c}=Q(M)/D. For distinct c,d with masks M,N, the correct joint sampling probability is
+
+P_{c,d} = [Q(M)+Q(N)-D+product_i(l_i-1_{i in M}-1_{i in N})]/D.
+
+In particular it is not the product of the probabilities for exclusive masks. One can choose whether to request a second color separately for each B vertex before the final common random cover is chosen: compare its singleton expected repair charge with one plus the maximum pair expected repair charge over every possible distinct response (including a fresh color, with zero pair charge). A single distribution on covers is used throughout. Summing the selected worst-case charges and flooring proves a valid adaptive terminal certificate. The later exact game checker must use this corrected joint probability; a result obtained with the withdrawn formula alone is not certified.
 
 ## 5. Adaptive two-cover repair (arbitrary palettes)
 
