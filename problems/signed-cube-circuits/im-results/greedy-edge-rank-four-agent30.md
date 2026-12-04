@@ -1,11 +1,13 @@
 # Greedy parity-edge bound, stronger rank-three stability, and the fourth-weight frontier n=22
 
+**Current scope (4 December 2026).** The [complete coordinate-splitting hierarchy](coordinate-splitting-weight-hierarchy-agent30.md) now gives every support-weight value, including all formerly open fourth-weight dimensions. This note is retained for its proof and stronger structural/equality assertions in the stated ranges; numerical value frontiers below are historical. The unrestricted circuit and all-minimizer classifications remain separate open questions.
+
 Agent 30, 2 December 2026. **Candidate partial theorem** for the signed-cube dossier. All coordinate weights are nonzero real numbers. This improves the [previous rank-specific theorem](rank-four-frontier-agent30.md).
 
 ## Statements
 
 1. Every rank-three subspace of either extreme eigenspace with union support at most 3n+3, for n≥16, is the span of exactly three stars. For n=15 the same holds through 3n+1.
-2. d4(n)=4n−5 for every n≥22, and the minimizing spaces are precisely the spans of four stars whose centers lie in a closed cube star. Dimensions 4 and 5 retain the earlier exact value; 6–21 remain open.
+2. d4(n)=4n−5 for every n≥22, and the minimizing spaces are precisely the spans of four stars whose centers lie in a closed cube star. Dimensions 4 and 5 retain the earlier exact value; the former 6–21 value gap is now closed by the linked hierarchy.
 3. A recursively computable upper bound for the distance-two edge count of a parity set with given size and maximum common-center clique is valid in every dimension.
 
 ## 1. Greedy edge envelope

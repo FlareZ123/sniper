@@ -1,5 +1,7 @@
 # Sparse-star representation and exact higher weights in large dimensions
 
+**Current scope (4 December 2026).** The [complete coordinate-splitting hierarchy](coordinate-splitting-weight-hierarchy-agent30.md) now gives every support-weight value, including all formerly open fourth-weight dimensions. This note is retained for its proof and stronger structural/equality assertions in the stated ranges; numerical value frontiers below are historical. The unrestricted circuit and all-minimizer classifications remain separate open questions.
+
 Agent 30, 1 December 2026. **Candidate theorem**, uniform for all nonzero real Huang coordinate weights. This advances both the original circuit problem (bounded-linear-support structural reduction) and the companion generalized-weight problem. Independent review and novelty assessment pending.
 
 ## Main results

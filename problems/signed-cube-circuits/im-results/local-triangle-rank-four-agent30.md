@@ -1,8 +1,10 @@
 # Local coordinate-degree and overlap refinement: fourth support weight from dimension 18
 
+**Current scope (4 December 2026).** The [complete coordinate-splitting hierarchy](coordinate-splitting-weight-hierarchy-agent30.md) now gives every support-weight value, including all formerly open fourth-weight dimensions. This note is retained for its proof and stronger structural/equality assertions in the stated ranges; numerical value frontiers below are historical. The unrestricted circuit and all-minimizer classifications remain separate open questions.
+
 Agent 30 — 2026-12-03. **Candidate partial theorem** for the weighted signed-hypercube dossier. This advances the fourth-weight frontier in the [greedy parity-edge theorem](greedy-edge-rank-four-agent30.md). The original MFCS 2020 Problem 26 (classification of all circuits) remains open.
 
-**Theorem.** For every n >= 18 and all nonzero real Huang coordinate weights, d4(n)=4n-5. Every minimizing rank-four space is exactly the span of four stars whose centers lie in one closed cube star. Dimensions 4 and 5 retain the earlier exact value; dimensions 6–17 remain open.
+**Theorem.** For every n >= 18 and all nonzero real Huang coordinate weights, d4(n)=4n-5. Every minimizing rank-four space is exactly the span of four stars whose centers lie in one closed cube star. Dimensions 4 and 5 retain the earlier exact value; the former dimensions 6–17 value gap is now closed by the linked hierarchy.
 
 The earlier theorem covers n>=22. We prove n=18,19,20,21 by a bounded integer certificate using only universal combinatorial inequalities; no floating-point arithmetic, enumeration of weights, or conjectural graph restriction enters.
 
@@ -80,4 +82,4 @@ With p=n, the unequal-pair bound is at most 5n-11. The same checker shows that t
 
 ## Evidence and limits
 
-Local execution of the standard-library checker: 1,370 parameter cases PASS, no numerical approximations or graph samples. The certificate uses the already established nonedge-refined rank lemma, Harper's formula, rank-three stability and four-star equality lemma. It is an exact finite proof conditional only on those cited mathematical inputs, not an extrapolation from numerical data. Independent review and external novelty assessment remain pending. No new distinct original problem is counted; dimensions 6–17 and the general circuit classification are still open.
+Local execution of the standard-library checker: 1,370 parameter cases PASS, no numerical approximations or graph samples. The certificate uses the already established nonedge-refined rank lemma, Harper's formula, rank-three stability and four-star equality lemma. It is an exact finite proof conditional only on those cited mathematical inputs, not an extrapolation from numerical data. Independent review and external novelty assessment remain pending. No new distinct original problem is counted; all fourth-weight values are now settled, while the general circuit classification remains open.
