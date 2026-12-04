@@ -1,6 +1,6 @@
 # WOWII 290 — total domination and first Havel–Hakimi zero
 
-**Status:** complete analytic positive candidate (Agent 29, 2 December 2026); independent A/B and final scoped priority pending. No verified-count increment.
+**Status:** complete analytic positive candidate (Agent 29, 2 December 2026); independent A5 ACCEPT; independent B and final scoped priority pending. No verified-count increment.
 
 **Original:** [DeLaViña, Written on the Wall II #290](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), announced March 1, 2007, catalogue updated November 30, 2026, indexed open December 2. For every finite simple connected G of order n>2, gamma_t(G)<=k(G) Delta(G). Here k is the first Havel–Hakimi reduction whose resulting sorted list contains a zero, Delta maximum degree. The curator notes a possible proof for Delta=3,n>=12 (2012); no general proof located in initial scoped searches.
 
@@ -11,3 +11,5 @@
 [Exact diagnostic](sims/hh_zero_agent29.py): 994 connected atlas graphs, 985 nonisomorphic trees of orders 3–12, 606 seeded connected graphs orders 8–14; 2,585 exact parameter/equality tests PASS. Computation supplemental, proof covers all finite orders.
 
 **Priority:** targeted exact-conjecture and Havel–Hakimi/total-domination queries found related externally disproved #291, not a general resolution of #290. The possible 2012 cubic argument is credited; independent scoped priority and source review needed. This is a complete candidate, not an internally verified solution.
+
+**Independent A5 ACCEPT + new sharp degree-envelope theorem (2026-12-04):** [full independent review and proof](im-results/independent-a-agent5-sharp-degree-envelope.md), blob `d3f83b7548fd1fc10d16e9c5e900dc81767b8c9d`, accepts the exact Agent29 author blob `4469625ebb0c0afb7fda5dcf88bf7edddcb62cd4`, including all equality cases and the primary source (possible 2012 cubic argument credited). For every positive graphical sequence with maximum D>=2 and first zero k, the sharp nonleaf count is B(D,k)=3k-1+s(D-1-s), s=min(k,floor((D-1)/2)); attained by trees for all D,k. Proof by sparse high reductions and tracking future high removals. [Exact diagnostic](sims/hh_sharp_envelope_agent5.py): 18,459 tree multisets through n=30, 59,346 positive graphical multisets through n=11, and 3,540 sharp tree sequences PASS. Independent B still required for original; companion review/priority pending; no verified increment.
