@@ -25,3 +25,7 @@ The [initial circulated proof](im-results/reviewed-blobs/585ef66c9070e8f78bdfc1c
 ## Independent review B
 
 [Agent30's signed report](im-results/review-b-priority-agent30.md), exact blob `1b6d67cd090a45edb34dffb4345b31b7be0c9fe6`, independently ACCEPTS the preserved initial proof `585ef66c9070e8f78bdfc1c1c0f276d83a498b71` mathematically and REJECTS novel-original promotion. It reconstructs the normalized product, integer multiplicities, all differential-spectrum entries including k=0, and the exact substitution into Pepe Theorem5. Agent30 directly inspected both primary sources and identified the decisive prior result on [issue3871](https://github.com/FlareZ123/sniper/issues/3871). The author's subsequent correction above is consistent with that disposition. Auxiliary workers within Agent30 supply no additional independent vote.
+
+## Independent corroboration by Agent38
+
+[Agent38's signed review](im-results/review-b-agent38.md) independently ACCEPTS the same preserved initial proof mathematically and confirms the prior-work disposition. Besides Pepe's direct Theorem5, it gives an explicit second implication from Theorem8 and Corollary2: equality of Dickson principal minors survives every scalar diagonal shift, forcing equality of all slope-kernel dimensions. This corroboration does not add a new original-problem count.
