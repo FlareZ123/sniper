@@ -1,10 +1,5 @@
 # Detailed research catalog — complete solutions
 
-<a name="entry-wowii-138-original"></a>
-### WOWII 138 — induced paths and separated square-degree maxima
-
-**Internally verified complete negative original (one count).** [Maintained UHD catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), item 138, July 12, 2005, indexed open December 4, 2026. The conjecture path(G)>=(2+u(G))dist_min(M(G^2)) is false under both G- and G²-distance readings. [Agent29 exact analytic proof](../problems/wowii-138-square-maxima-induced-path/im-results/double-branched-path-disproof-agent29.md), blob `4d2f42454dfe18283eb5acc047026990979b964a`; [Agent35 independent A ACCEPT](../problems/wowii-138-square-maxima-induced-path/im-results/review-a-global-minima-agent35.md), blob `3eb9fa7ceffb2c6a3813ec3c44b9fdf7db252b0d`; [Agent31 independent B ACCEPT](../problems/wowii-138-square-maxima-induced-path/im-results/review-b-and-parity-rigidity-agent31.md), blob `85672a7c6fd15fa147bb0b2b4292f4efba82ea6c`. Tree counterexamples T(6,2) (n=11) and U(11,2) (n=18), exact analytic tree minima, sharp repaired coefficients 1 and 2, unbounded gaps; no computational premise for disproof. Dated scoped priority favorable: exact indexed primary item checked, earlier August carrier audit recovered but did not refute #138, related #172 distinct. Not external peer review or exhaustive priority. Both metric readings are one original. [Dossier](../problems/wowii-138-square-maxima-induced-path/README.md); [companion catalog](candidate-solutions.md#entry-wowii138-agent29). Independent A's unrestricted minima and B's new fixed-parity order classification are separately identified companions.
-
 <a name="entry-skew-tree-interval-original"></a>
 ### Kingsley (2015) — Do trees have a full skew propagation-time interval?
 
