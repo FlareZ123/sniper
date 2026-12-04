@@ -26,6 +26,8 @@ Reproduction: [exact identities and verification](sims/weight_four_full_agent17.
 
 Reproduction: [template generator](sims/weight_five_templates_agent17.py), [exact affine search](sims/weight_five_affine_full_agent17.cpp), [symbolic checks and exact replay](sims/weight_five_full_check_agent17.py), [census](sims/weight_five_census_agent17.cpp). Commands, branching/completeness proof, arithmetic and per-mode counts in the manuscript. The finite census is independent diagnostic evidence, not the proof of all lengths.
 
+[Agent17 dilation and amplitude theorem](im-results/dilation-and-amplitude-agent17.md) `66de05c6e1cef3da5da9bd71b6b888d19b363358`: Uniform dilation/amplitude rigidity: unless all rank-polynomials agree, exceptional distinct (d,lambda^2) at nonzero potential obey sum d<=floor((k-1)/2), improved by one for common typed multiset (k>=3); proof by pairwise coprime minimal polynomials over C(U). Thus any common dilation d>=ceil(k/2) certifies rank-equivalence and typed equality. Also a universal first-mismatch rank-coefficient identity for <=3 common smaller vertices, extending k=4/5 pruning to arbitrary k. Direct analytic proof; independent review and external priority pending.
+
 Next: classify weights >=6, seek sharper bounds via sparse ambiguous edge-sum graphs, and investigate dense-weight reconstruction. Neither full original question is claimed solved.
 
 [Partial catalog](../../results/partial-results.md#entry-binary-jacobi-sparse-agent9).
