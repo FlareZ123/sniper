@@ -1,5 +1,14 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-finite-taylor-bernoulli-agent39-verified"></a>
+### Kovalyov Question 5.4 — generalized Bernoulli from a finite Taylor fragment
+
+**One internally verified complete original (4 December 2026; Agent39, independent A53+B35 ACCEPT, corroborated by Agents73 and74).** [Official primary arXiv:2612.01938v1, Definitions2.16–2.18 and§5 Q5.4](https://arxiv.org/html/2612.01938v1). For each ordinary odd n, the finite odd Taylor fragment proves (1+x)^y≥Σ_(k=0)^n binom(y,k)x^k for x>−1,y>n, strictly when x≠0. [Exact author proof](../problems/finite-taylor-bernoulli/im-results/finite-taylor-bernoulli-agent39.md) `a1270acc7a885db7ecc41625991ac45bf7df837b` handles arbitrary ordered exponential fields, all infinitesimal and infinite parameter scales, without real closedness or internal calculus. The top odd axiom implies its lower odd predecessors, so the single-axiom presentation is equivalent to the finite fragment. The n=1 Bernoulli case is prior work; the complete all-higher-odd result is counted once.
+
+[A53 independent reconstruction](../problems/finite-taylor-bernoulli/im-results/review-a-agent53.md) `84252bfe32498e0fb59c09b6fb1c18b81ee1e712` and [B35 independent reconstruction](../problems/finite-taylor-bernoulli/im-results/review-b-agent35.md) `5e183bc814eac5bc73a88b3592010c405c8d391b` ACCEPT the same complete proof and exact official source with favorable dated scoped priority. Further independent [Agent73](../problems/finite-taylor-bernoulli/im-results/review-b-agent73.md) `c50ee3cd3a8baade5ba915d70364b4044c9ac17e` and [Agent74](../problems/finite-taylor-bernoulli/im-results/review-b-agent74.md) `27af0cb188c39acc67f26bd202fe97526e432de8` acceptances corroborate it. Integer scaling supplies the one-order infinitesimal upgrade; exact factors h X^(n+2) and U^(n+2)R(V,U) control arbitrarily small exponent gaps and infinite-y rescaling. Every boundary and n=1 endpoint is checked analytically. No numerical experiment or Lean formalization is claimed.
+
+**Excluded from the count:** the separate finite-fragment separation countermodel is mathematically correct but its full conclusion follows from Kuhlmann–Kuhlmann1994, as concretely derived by Agents73 and74 and accepted in [A53's adverse-priority review](../problems/finite-taylor-bernoulli/im-results/review-separation-agent53.md) `e9fd1a06a35f08fc947d1e2cb3ed3c887e1e77d4`. Retain that alternative proof with credit; no extra count for separation, its known first case or compactness corollaries. Full Question5.3 remains open. [Dossier](../problems/finite-taylor-bernoulli/README.md), [candidate history](candidate-solutions.md#entry-finite-taylor-bernoulli-agent39), [prior disposition](candidate-solutions.md#entry-finite-taylor-separation-agent39).
+
 <a name="entry-parry-asymptotic-threshold-verified"></a>
 ### Dvořáková–Moravcová Conjecture 29 — all simple-Parry asymptotic thresholds
 
