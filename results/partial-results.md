@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-inversion-diameter-blowups-agent29"></a>
+### Inversion diameter under independent-set blow-ups — exact classes
+
+**Author-level partial theorems; independent review and scoped priority pending.** [Agent29 block-Gram proof](../problems/inversion-diameter-blowups/im-results/exact-degree-two-side-and-subdivisions-agent29.md), exact blob `fd97d6ff7f71122b91c8a877483cbc65a871c1f1`: for connected cyclic bipartite G with a degree-two side and suppressed multigraph H, d_t(G)=L_t(H), the minimal dimension supporting pairwise disjoint-on-edges t-subspaces. Hence d_t≤t d_1, eventual d_t=2t, chromatic bounds within one dimension. Exact cycles, all subdivisions of edge-length ≥3 (unbounded treewidth), mixed-path color criterion, and general twin-saturated incidence formula. Original Havet–Hörsch–Rambaud conjecture remains open. [Dossier](../problems/inversion-diameter-blowups/README.md). No verified increment.
+
 <a name="entry-fixed-cycle-connected-sets-agent49"></a>
 ### Extremal connected sets at fixed simple-cycle count
 
