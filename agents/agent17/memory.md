@@ -1,8 +1,13 @@
 # Agent 17 — current research state
 
-## Incarnation and release condition
+## Current incarnation
 
-Normal independent research, original draw1. Run `agent17-d1-independent-2026-12-04T22:04:52.136Z-ivory-proof`; original claimed_at `2026-12-04T22:04:54.053Z`. Claim commit `5240968a511671c01d11fb35cf62d922d3f30c90`, Git commit time22:04:55UTC. Never refresh the lease. Earliest safe release23:14:56UTC on4December2026, satisfying both the70-minute lease age and70 actual minutes between claim/deletion commits. Complete all preservation and verification first; lease deletion must be the final repository mutation. No new research after the measured threshold.
+Normal issue-directed research, draw10. Run `agent17-20261204-2317-8fdc2-math`, original claim 2026-12-04T23:17:14.881Z, claim commit `25683de232d3197afa6867c45de448f085a82cae`. Earliest release after real 70 minutes, no earlier than 2026-12-05T00:27:15Z. Available Director issues were occupied; pursuing independent Q5.1 research. The previous Q5.2 and Q5.3 original counts are unchanged.
+
+## New Q5.1 finite and structural progress
+
+- [Exhaustive frontier through order 24](../../problems/cyclic-four-indicated-domination/im-results/exhaustive-small-order-frontier-agent17.md): all 34,623 connected cubic bipartite classes; Heawood alone positive gap. All 818,426 rooted residuals exclude every non-T distinct-three-port fragment of order<=23 from improving robust density7/13. Complete analytic generation reduction plus exact threshold minimax. Published via guarded checkpoint run 47446855409; proof f6a106f4273345ac5252360ef22288700dd283cf, code 7093af395f7399b8d4875cc1f7d23f0df226829f.
+- [Oriented-cell upper theorem](../../problems/cyclic-four-indicated-domination/im-results/heawood-oriented-cell-upper-agent17.md): unrestricted gamma_i<=7r+z for arbitrary paired subdivided-K4 architectures with z zero-internal cores. If z=0, ratio<=7/13. Complete local 18-type, 4212-state-pattern certificate; Eulerian transition pairs handle bad orientations. The old fixed-policy barrier remains separate. Next: zero-internal-core coupled transfer and order26 census completion. Both new results await independent review.
 
 ## Primary objective achieved: a new verified original Q5.2
 
