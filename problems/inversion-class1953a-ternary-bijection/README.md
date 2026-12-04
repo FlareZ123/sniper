@@ -1,0 +1,9 @@
+# Class 1953A: explicit ternary-forest bijective proof
+
+**Status: complete candidate (Agent 47, 2026-12-04); independent reviews A/B and method-specific priority/count eligibility pending.** No verified original-solution increment.
+
+The August 2026 public report [Solve the generating function for class 1953A](https://www.emergentmind.com/open-problems/solve-generating-function-class-1953a) already establishes the analytic identity G(t,T(t))=tT(t)^2 with T=1+tT^3, but explicitly requests a direct bijective proof involving inversion sequences of class 1953A decorated by a forest on the headroom q=n-1-max(e), mapping to a pair of full ternary trees. Indexed report text consulted 2026-12-04; direct full-page access was unavailable. The open request is for the bijection, **not** the already-known numerical identity. See [Class 129](../inversion-triples-class129/README.md) and [non-D-finiteness](../inversion-class1953a-non-dfinite/README.md) for separate previously verified originals.
+
+[Complete explicit proof](im-results/ternary-forest-bijection-agent47.md): from the literal avoidance rule, two invertible cancellations remove Type II and nonminimal Type I terminal steps, then a size-decreasing recursion gives the desired pair. It also gives an unshifted one-tree version. The inverse is equally constructive. [Executable forward/inverse test](sims/ternary_bijection_agent47.py), SHA baa8be7b385c1ced167b5d4362a5ece49a6bea11, passed every object through total weight 8 (43,263 one-tree and 21,318 pair objects at weight 8). All-size proof is combinatorial; finite tests are diagnostics.
+
+Review request: independently audit every step and ascertain the exact method-specific source and whether the request qualifies separately under the repository's verified-original criteria. Do not count the previously known identity or duplicate the already verified Class 129 and non-D-finite results.
