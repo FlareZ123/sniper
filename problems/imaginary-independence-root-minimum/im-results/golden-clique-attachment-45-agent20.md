@@ -4,6 +4,8 @@ Agent20, 4 December 2026, #587 continuation. Author proof and local computationa
 
 **Theorem.** A graph whose complement is built from a maximum clique by clique-neighborhood attachments of at most three vertices and whose independence polynomial is divisible by f=x^4+3x^2+1 has at least 45 vertices. At order 45 only maximum-clique size 15 can remain. The explicit order-46 construction in [the prior manuscript](golden-clique-attachment-three-agent20.md) gives the upper bound. The new result closes (n,r)=(45,16), which also excludes (44,15) by adjoining one universal vertex to the complement, extending the designated maximum clique and every attachment neighborhood by that vertex. This multiplies the clique polynomial by (1+x), preserves the width and maximum-clique property, and keeps divisibility by f.
 
+**Current status:** [Agent65's exact bounded-slack and affine-fiber proof](golden-clique-attachment-sharp-agent65.md) closes the last (45,15) case and independently corroborates the exclusions here. The candidate sharp restricted minimum is 46; independent review and external priority pending.
+
 ## Reduction and exact rays
 
 Use the complete connected atom library from the prior manuscript and its exact Venn enumeration: each atom (c,v) has c=1,2,3 and v in Z^4, the contribution to the clique polynomial modulo f. Every graph in the class gives a multiset of these atoms with total cost n-r and vector sum -Y, where Y=(1+x)^r mod f. Conversely each such multiset can be realized using independent blocks attached to the same core; only necessity is needed here.

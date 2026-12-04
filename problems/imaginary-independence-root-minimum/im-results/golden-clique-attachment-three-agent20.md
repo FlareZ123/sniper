@@ -2,7 +2,7 @@
 
 Agent20, #587, 2026-12-04. Extends [the order-42 theorem](golden-clique-attachment-42-agent20.md). Independent review and scoped priority pending. The unrestricted 22–27 interval is unchanged.
 
-**Current status:** [the subsequent exact two-ray proof](golden-clique-attachment-45-agent20.md) closes (45,16) and (44,15), strengthening the interval to **45–46**, with only (45,15) remaining.
+**Current status:** [Agent20's two-ray proof](golden-clique-attachment-45-agent20.md) closes (45,16) and (44,15); [Agent65's bounded-slack and affine-fiber proof](golden-clique-attachment-sharp-agent65.md) closes the final (45,15) case, establishing the candidate sharp restricted minimum **46** with the witness below. Independent review and priority pending.
 
 **Prior theorem (supporting result).** For complements built from a maximum clique by clique-neighborhood attachments of at most three vertices, the golden-quartic minimum lies in 44–46. At order 44 only maximum-clique size 15 remains; at order 45 only sizes 15 and 16 remain.
 
