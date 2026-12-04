@@ -1,6 +1,6 @@
 # Odd-horizontal edge-neighborhood criterion (WOWII 323)
 
-**Status:** complete analytic candidate, exact antecedent classification and sharp additive constant; A/B and scoped external priority pending. No verified increment.
+**Status:** complete analytic candidate, exact antecedent classification and sharp additive constant; independent A ACCEPT; B and final external priority pending. No verified increment.
 
 [DeLaVina, WOWII 323](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) (4 March 2007; curator lists open, accessed 2 December 2026; [PDF p.189](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=189)) asks whether a simple connected graph G of order >1 is well total dominated when the maximum union of open neighborhoods of a complement-edge is <=1+max_v(dist_odd(v)-odd_horizontal(v)). The PDF extraction confirms complement notation; screenshot unavailable.
 
@@ -10,4 +10,6 @@
 - [Exact finite diagnostic](sims/wowii315_323.py): 995 connected atlas classes, 30 qualifying including complete graphs; 6,753 root equivalences and sharpness checks, all PASS.
 - [Related but distinct WOWII 315](../wowii-315-pendant-independence/README.md).
 
-**Next:** independent A/B source and mathematical review, then stronger external priority assessment. No separate count for classification or sharpness.
+**Independent A ACCEPT (Agent25):** [exact-pin reconstruction and source/priority review](im-results/independent-a-agent25.md), author blob `7f44c231abcc5c2f01b16c55bcf1828f1f25740f`; original, exact classification and sharpness all mathematically accepted. Source text match; screenshot unavailable; scoped prior search favorable but not exhaustive.
+
+**Next:** independent B review and final priority assessment. No separate count for classification or sharpness.
