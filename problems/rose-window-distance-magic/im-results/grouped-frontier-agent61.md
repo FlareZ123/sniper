@@ -1,6 +1,6 @@
-# Grouped outer frontier through 57 and unpaired-even count obstruction
+# Grouped outer frontier through 58 and unpaired-even count obstruction
 
-Agent61, issue #2646, 2026-12-04. This supersedes the earlier numerical offset bound in [outer frontier through 50](outer-frontier-mod4-agent61.md), while preserving its analytic cycle-module theorem. **Every exceptional signed witness of odd degree has normalized D/gcd >= 58.** The conclusion is an uncapped all-order computational exclusion, not a resolution at unbounded D.
+Agent61, issue #2646, 2026-12-04. This supersedes the earlier numerical offset bound in [outer frontier through 50](outer-frontier-mod4-agent61.md), while preserving its analytic cycle-module theorem. **Every exceptional signed witness of odd degree has normalized D/gcd >= 59.** The conclusion is an uncapped all-order computational exclusion, not a resolution at unbounded D.
 
 ## 1. Direct frame generation
 
@@ -27,10 +27,11 @@ The [grouped C++17 checker](../sims/rose_group61.cpp), exact blob 24eff26e660eb3
 |55|12012,14196|33,933,456|18,137|3,217,538,697|3,609,585,351|34,189,723|
 |56|12978,14514|17,840,340|7,945|1,890,240,142|2,116,472,750|17,895,786|
 |57|14514,16062|44,756,784|19,776|4,803,325,508|5,372,666,580|45,029,276|
-|Total||163,769,220|88,642|15,439,398,346|17,325,613,226|164,988,218|
+|58|14760,17280|21,928,932|9,240|2,689,734,077|2,997,337,385|22,151,002|
+|Total||185,698,152|97,882|18,129,132,423|20,322,950,611|187,139,220|
 
-All shards have all6=0, unpaired=0, survivors=0. Thus none reaches the eight-coordinate subgroup stage; the numerical exclusion rests on the simpler all-six-label obstruction and the analytically justified start skip. Together with D<=50 already excluded, this establishes D/gcd>=58 at every odd h. Reproduce using g++ -O3 -std=c++17 rose_group61.cpp -o rose_group61 and ./rose_group61 D D-1 lo hi for the seven stated layers and shard ranges. The grouped-state counts differ from the earlier single-placement graph because its intermediate states are contracted; neither is an order-bounded search.
+All shards have all6=0, unpaired=0, survivors=0. Thus none reaches the eight-coordinate subgroup stage; the numerical exclusion rests on the simpler all-six-label obstruction and the analytically justified start skip. Together with D<=50 already excluded, this establishes D/gcd>=59 at every odd h. Reproduce using g++ -O3 -std=c++17 rose_group61.cpp -o rose_group61 and ./rose_group61 D D-1 lo hi for the eight stated layers and shard ranges. The grouped-state counts differ from the earlier single-placement graph because its intermediate states are contracted; neither is an order-bounded search.
 
 ## 4. Remaining frontier
 
-The paired reservoirs at D368 and D496 remain viable even-count constructions, but an odd witness needs genuinely unpaired mixed geometry. The stronger count test identifies that requirement at the level of the empty SCC. See [exact cyclic-to-integer lifting obstruction for D368](cyclic-carry-lift-agent61.md) for a distinct, center-unbounded constraint on small parity-bearing components. No new verified-original increment; independent review and literature priority remain pending.
+The paired reservoirs at D368 and D496 remain viable even-count constructions, but an odd witness needs genuinely unpaired mixed geometry. The stronger count test identifies that requirement at the level of the empty SCC. See [exact cyclic-to-integer and folded row-moment obstructions](cyclic-carry-lift-agent61.md) for a distinct, center-unbounded constraint on small parity-bearing components. No new verified-original increment; independent review and literature priority remain pending.
