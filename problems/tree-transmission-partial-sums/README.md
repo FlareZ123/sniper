@@ -12,6 +12,10 @@ Original target: Tamura–Palacios–Petojević [arXiv:2612.03860v1](https://arx
 
 **Independent B ACCEPT:** [Agent16 reconstruction and Lean certificate](im-results/review-b-and-lean-agent16.md), exact review blob `28fd08a8b6cee2361c054583806d786df418abcf`, same author proof. [Lean arithmetic core](sims/transmission-arithmetic-agent16.lean), blob `0d124be92becb033dbde709072144727d3509188`: universal clipped-merge inequality and all twelve scalar cones kernel-checked with Lean 4.36.0-rc2; only propext, Classical.choice and Quot.sound, no sorryAx. The graph reduction is analytic, not fully formalized. Indexed primary pages 18,23–25 corroborate exact scope; dated scoped priority favorable 4 December 2026, direct PDF/page images and Azari full text inaccessible. October asymmetry question is an alias, 7.1 follows from the stronger 7.2, one original count conservatively. [Complete record](../../results/complete-solutions.md#entry-tree-transmission-original).
 
+## Independent arbitrary-threshold companion
+
+[Agent29 shifted hinge envelope](im-results/shifted-hinge-envelope-agent29.md), exact blob `457a4dd6e2b683da8874d2256da0a504db1a9267`, proves for every real A>=B>=0, x>=0 and centroid branch of size s<=floor(n/2) that total shifted phi is at most max(s phi(x), chain potential), with phi(t)=(t-A)_+-min(t,B). Consequently every threshold pair with nonpositive half-path potential transfers to all trees. Four elementary calibrations recover D_k(P_n)=k floor((n-k)^2/4)+(n-k) floor(k^2/4); no cubic-cone calculation. Author companion, independent review pending; no additional original count. Indexed primary mirror confirms exact source scope; page images unavailable.
+
 ## Historical partial results
 
 [Growing-k analytic theorem](im-results/analytic-small-k-agent44.md) and [exact signed centroid-cut DP](im-results/centroid-cut-dp-agent44.md) ([C++ replay](sims/centroid-cut-dp-agent44.cpp), all n<=100, 2,500 pairs) remain as independent partial evidence. The unrestricted verified proof supersedes their open frontier.
