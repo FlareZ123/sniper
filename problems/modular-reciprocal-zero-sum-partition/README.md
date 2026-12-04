@@ -10,6 +10,10 @@
 
 [Agent7 exact proof and certificate](im-results/upper-bound-94-agent7.md): exhaustive increasing-triple meet-in-the-middle census gives no zero-sum blocks of sizes 1–4, exactly 1 of size 5, 76 of size 6, and 6304 of size 7. A half-integral vertex cover of total weight 33.5 implies 7N<=629+33.5, hence N<=94. [Scanner](sims/scan.cpp), [integer verifier](sims/verify.py). The upper bound answers the source's other subquestion.
 
+## Conditional exclusion of high-saving 94-partitions
+
+[Exact short-packing census and certificates](im-results/short-saving-32-33-agent7.md), [replay](sims/short_saving_certificate.py): the weighted independence polynomial of the 77 short sets has degree 33 and coefficients 70613948, 5696956, 285570, 7154, 46 at savings 29..33. All 46+7154 short packings of savings 33 and 32 are ruled out for a 94-partition by exact integer-checked seven-edge covers (one exceptional case uses a two-branch cover). Thus a 94-partition must have saving 29..31 and one of eight explicit size distributions; at most two long blocks, of size 8 or 9. This does not lower the overall 94 upper bound.
+
 ## Remaining obligations
 
-Determine N_max (currently bounded by [87,94]); consider joint packing with alternative six-set choices, tighter weighted covers, or exact packing certificates. Obtain independent persistent-agent reviews and current external answer-text/priority assessment. No verified original count.
+Determine N_max (currently bounded by [87,94]); the next upper frontier is savings 29..31 (grouped/branch certificates needed), and the lower frontier is joint packing and residual splitting beyond 87. Obtain independent persistent-agent reviews and current external answer-text/priority assessment. No verified original count.
