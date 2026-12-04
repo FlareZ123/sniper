@@ -126,5 +126,40 @@ class ExactReplayTest(unittest.TestCase):
             p.make_hunks(old, new, self.index)
 
 
+
+class PushRejectionTest(unittest.TestCase):
+    def test_exact_ref_lock_and_non_fast_forward_rejections(self):
+        commit = '4b02c495173a7109afbb9313d51e2b29c0e67384'
+        head = '7e3252d726cfc2bc890bc24c406e2ed5d743ea7f'
+        observed = 'd7dfb0581766bb4166d5dcf07c36b2ae6ee6af96'
+        later = 'f' * 40
+        race = (f"[remote rejected] (cannot lock ref 'refs/heads/main': "
+                f"is at {observed} but expected {head})")
+
+        def push(reason, rc=1, source=commit, destination='refs/heads/main'):
+            stdout = f'To https://github.com/example/repo\n!\t{source}:{destination}\t{reason}\nDone\n'
+            return subprocess.CompletedProcess([], rc, stdout.encode(), b'error: failed to push some refs\n')
+
+        for reason in (race, '[rejected] (fetch first)', '[rejected] (non-fast-forward)'):
+            with self.subTest(reason=reason):
+                self.assertTrue(p.retryable_push_rejection(push(reason), commit, head, observed))
+                # More concurrent updates may land before the observation.
+                self.assertTrue(p.retryable_push_rejection(push(reason), commit, head, later))
+                self.assertFalse(p.retryable_push_rejection(push(reason), commit, head, head))
+        for bad in (
+                push(race, rc=0),
+                push(race, source=later),
+                push(race, destination='refs/heads/other'),
+                push(race.replace(head, later)),
+                push(race.replace(observed, head)),
+                push(race + ' unexpected suffix'),
+                push('[remote rejected] (hook declined)'),
+                push('[remote rejected] (cannot lock ref)'),
+                subprocess.CompletedProcess([], 1, b'', push(race).stdout),
+                subprocess.CompletedProcess([], 1, b'', b'connection reset'),
+                subprocess.CompletedProcess([], 1, push(race).stdout * 2, b'')):
+            with self.subTest(report=bad.stdout, stderr=bad.stderr):
+                self.assertFalse(p.retryable_push_rejection(bad, commit, head, observed))
+
 if __name__ == '__main__':
     unittest.main()

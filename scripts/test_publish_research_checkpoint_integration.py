@@ -1,5 +1,7 @@
 """Local bare-remote integration test of the actual publication entry point."""
+import contextlib
 import datetime as dt
+import io
 import json
 import os
 from pathlib import Path
@@ -7,12 +9,25 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 from scripts import publish_research_checkpoint as p
 
 
 class PublishIntegrationTest(unittest.TestCase):
     def test_publishes_prepared_data_over_concurrent_unrelated_main(self):
+        self.publish_scenario()
+
+    def test_ref_lock_race_rebuilds_on_fresh_head(self):
+        self.publish_scenario('unrelated')
+
+    def test_ref_lock_race_changed_problem_fails_closed(self):
+        self.publish_scenario('dependency')
+
+    def test_ref_lock_race_lost_lease_fails_closed(self):
+        self.publish_scenario('lease')
+
+    def publish_scenario(self, race=None):
         source = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -55,9 +70,70 @@ class PublishIntegrationTest(unittest.TestCase):
             env = dict(os.environ, PREPARED=prepared, AGENT='agent1', RUN_ID=lease['run_id'],
                        CLAIMED_AT=lease['claimed_at'], REPLAY_INDEXES='["results/README.md"]',
                        READ_DEPENDENCIES='{}')
-            result = subprocess.run(['python3', p.SELF[0]], cwd=runner, env=env, capture_output=True, text=True)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertIn('PUBLISHED', result.stdout)
+            if race is None:
+                result = subprocess.run(['python3', p.SELF[0]], cwd=runner, env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                output = result.stdout
+            else:
+                original_git = p.git
+                raced = []
+                pushes = []
+
+                def racing_git(*args, **kwargs):
+                    if args[0] != 'push':
+                        return original_git(*args, **kwargs)
+                    pushes.append(args)
+                    if len(pushes) != 1:
+                        return original_git(*args, **kwargs)
+                    # Advance the actual bare remote after the publisher has
+                    # built its commit but before the first non-force push.
+                    if race == 'unrelated':
+                        put('problems/z/new.md', 'concurrent unrelated bytes\n')
+                    elif race == 'dependency':
+                        put('problems/x/proof.md', 'changed proof\n')
+                    else:
+                        put('agents/agent1/.lease.json', json.dumps({**lease, 'run_id': 'other'}))
+                    raced.append(commit('ref-lock race'))
+                    git(author, 'push', 'origin', 'main')
+                    rejected = original_git(*args, **kwargs)
+                    self.assertNotEqual(rejected.returncode, 0)
+                    self.assertEqual(git(remote, 'rev-parse', 'main'), raced[0])
+                    # The local remote normally rejects at advertisement time.
+                    # Substitute GitHub's observed ref-lock porcelain status
+                    # for this real rejected push; all fetches, guard checks,
+                    # index writes and subsequent pushes remain real Git.
+                    status = (f"To {remote.as_uri()}\n!\t{args[-1]}\t"
+                              f"[remote rejected] (cannot lock ref 'refs/heads/main': "
+                              f"is at {raced[0]} but expected {concurrent})\nDone\n")
+                    return subprocess.CompletedProcess(rejected.args, rejected.returncode,
+                                                       status.encode(), rejected.stderr)
+
+                output_buffer = io.StringIO()
+                old_cwd = os.getcwd()
+                try:
+                    os.chdir(runner)
+                    with mock.patch.dict(os.environ, env), mock.patch.object(p, 'git', side_effect=racing_git), \
+                            mock.patch.object(p.time, 'sleep'), contextlib.redirect_stdout(output_buffer):
+                        if race == 'dependency':
+                            with self.assertRaisesRegex(ValueError, 'Read dependency changed'):
+                                p.main()
+                        elif race == 'lease':
+                            with self.assertRaisesRegex(ValueError, 'lease lost or changed'):
+                                p.main()
+                        else:
+                            p.main()
+                finally:
+                    os.chdir(old_cwd)
+                output = output_buffer.getvalue()
+                if race != 'unrelated':
+                    self.assertEqual(len(pushes), 1)
+                    self.assertEqual(git(remote, 'rev-parse', 'main'), raced[0])
+                    self.assertNotIn('PUBLISHED', output)
+                    return
+                self.assertEqual(len(pushes), 2)
+                concurrent = raced[0]
+                self.assertEqual(git(remote, 'show', 'main:problems/z/new.md'), 'concurrent unrelated bytes')
+            self.assertIn('PUBLISHED', output)
             head = git(remote, 'rev-parse', 'main')
             self.assertEqual(git(remote, 'show', '-s', '--format=%P', head), concurrent)
             self.assertEqual(git(remote, 'rev-parse', head + ':problems/x/review.md'), pin)

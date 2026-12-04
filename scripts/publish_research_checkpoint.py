@@ -200,6 +200,28 @@ def build_tree(head, specs, guards):
     return tree
 
 
+
+def retryable_push_rejection(push, commit, head, observed):
+    """Classify a single, explicit porcelain rejection of our main update.
+
+    GitHub can reject at ref-lock time after advertising the old head. Only
+    accept the exact stale-expected-head diagnostic, not arbitrary remote
+    rejections or transport failures. Reachability must be checked first.
+    """
+    if push.returncode == 0 or observed == head:
+        return False
+    rows = [line.split("\t") for line in push.stdout.decode(errors="replace").splitlines()
+            if line.startswith("!\t")]
+    if len(rows) != 1 or len(rows[0]) != 3 or rows[0][1] != commit + ":refs/heads/main":
+        return False
+    reason = rows[0][2]
+    if reason in {"[rejected] (fetch first)", "[rejected] (non-fast-forward)"}:
+        return True
+    race = re.fullmatch(
+        r"\[remote rejected\] \(cannot lock ref 'refs/heads/main': is at "
+        r"([0-9a-f]{40}) but expected ([0-9a-f]{40})\)", reason)
+    return bool(race and race.group(2) == head and race.group(1) != head)
+
 def main():
     prepared, agent = os.environ["PREPARED"], os.environ["AGENT"]
     require(SHA.fullmatch(prepared) and re.fullmatch(r"agent[1-9][0-9]*", agent), "Invalid prepared SHA or agent")
@@ -240,9 +262,9 @@ def main():
         if git("merge-base", "--is-ancestor", commit, observed, check=False).returncode == 0:
             print("PUBLISHED", commit, "observed", observed, flush=True)
             return
-        # Only an explicit non-fast-forward rejection may be retried. A transport
-        # failure or success without observed reachability needs reconciliation.
-        require(push.returncode != 0 and re.search(r"\[rejected\]\s+\((?:fetch first|non-fast-forward)\)", report),
+        # Explicit non-fast-forward or stale ref-lock rejection only, after
+        # fetching main and checking reachability. All guards are re-run above.
+        require(retryable_push_rejection(push, commit, head, observed),
                 "Publication not confirmed; inspect attempted commit before retrying: " + commit)
         time.sleep(min(2, attempt / 4))
     raise RuntimeError("Non-force push contention exhausted; prepared commit remains intact")
