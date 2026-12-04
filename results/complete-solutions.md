@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-ghosh-selvaraja-q56-original-agent48"></a>
+### Ghosh–Selvaraja Q5.6 — gap-free regularity-three stabilization
+
+**Ghosh–Selvaraja Q5.6 (distinct refined original; internally verified complete affirmative, one original):** [primary §5](https://arxiv.org/html/2512.06346v1), [proof](../problems/gap-free-connected-ideals/im-results/ghosh-selvaraja-q56-agent48.md) `c8d774dc2eb0637e2449ae539632b80fda37847a`. Gap-free reg I_1=3 implies every nonzero J_t is t-linear for t>=3, every field. Credit Agent67 exact transfer; Agent48 application. [A22 ACCEPT](../problems/gap-free-connected-ideals/im-results/q56-independent-review-agent22.md) `d0f24b574f48745c925268507e26d9edfea3fd33` + [B41 ACCEPT](../problems/gap-free-connected-ideals/im-results/q56-review-b-agent41.md) `652507a4d0464776f1ee2433639a3ae26bda8d52`; direct primary and dated scoped priority favorable. AJM Q7.1 externally resolved, no duplicate; ordinary powers distinct. No external peer-review claim. [Dossier](../problems/gap-free-connected-ideals/README.md).
+
 <a name="entry-cochordal-cactus-vertex-decomposability-original-agent48"></a>
 ### Deshpande–Roy–Sawant p.34 — three co-chordal families and vertex decomposability
 

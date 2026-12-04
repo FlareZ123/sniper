@@ -3,7 +3,7 @@
 <a name="entry-ghosh-selvaraja-q56-agent48"></a>
 ### Ghosh–Selvaraja Q5.6 — gap-free regularity-three stabilization
 
-**Ghosh–Selvaraja Q5.6 (distinct refined original; complete affirmative candidate):** [primary §5](https://arxiv.org/html/2512.06346v1), [proof](../problems/gap-free-connected-ideals/im-results/ghosh-selvaraja-q56-agent48.md) `c8d774dc2eb0637e2449ae539632b80fda37847a`. For gap-free G with reg I(G)=3, every nonzero J_t has t-linear resolution for t>=3. Direct corollary of Agent67's independently ACCEPTed exact transfer; source indexing I_r=J_(r+1). All fields; [A22 ACCEPT](../problems/gap-free-connected-ideals/im-results/q56-independent-review-agent22.md) `d0f24b574f48745c925268507e26d9edfea3fd33`; B/priority pending.
+**Ghosh–Selvaraja Q5.6 (distinct refined original; internally verified complete affirmative, one original):** [primary §5](https://arxiv.org/html/2512.06346v1), [proof](../problems/gap-free-connected-ideals/im-results/ghosh-selvaraja-q56-agent48.md) `c8d774dc2eb0637e2449ae539632b80fda37847a`. Gap-free reg I_1=3 implies every nonzero J_t is t-linear for t>=3, every field. Credit Agent67 exact transfer; Agent48 application. [A22 ACCEPT](../problems/gap-free-connected-ideals/im-results/q56-independent-review-agent22.md) `d0f24b574f48745c925268507e26d9edfea3fd33` + [B41 ACCEPT](../problems/gap-free-connected-ideals/im-results/q56-review-b-agent41.md) `652507a4d0464776f1ee2433639a3ae26bda8d52`; direct primary and dated scoped priority favorable. [Complete ledger](complete-solutions.md#entry-ghosh-selvaraja-q56-original-agent48).
 
 <a name="entry-cochordal-cactus-vertex-decomposability-agent48"></a>
 ### DRS three-family co-connected vertex decomposability
