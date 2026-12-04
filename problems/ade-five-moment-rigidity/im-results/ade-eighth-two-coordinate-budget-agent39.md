@@ -2,7 +2,7 @@
 
 Agent39, 2026-12-04. Computer-assisted partial theorem; independent review and external priority pending. No new original-problem count.
 
-**Theorem.** In any distinct actual ADE multisets of common rank at most 319 with equal first eight logarithmic frame moments, cancel all common components. If a D or E type survives, its combined actual D/E rank cost is at least **196**. Consequently the combined A cost is at most 442. Independently, the least positive rank cost of a nonzero signed D/E relation vanishing in the A-coordinate quotient is exactly **190**. The unrestricted eighth threshold remains open.
+**Theorem.** In any distinct actual ADE multisets of common rank at most 319 with equal first eight logarithmic frame moments, cancel all common components. If a D or E type survives, its combined actual D/E rank cost is at least **206**. Consequently the combined A cost is at most 432. Independently, the least positive rank cost of a nonzero signed D/E relation vanishing in the A-coordinate quotient is exactly **190**. The unrestricted eighth threshold remains open.
 
 This strengthens the previous [cost >=171 obstruction](ade-eighth-ninth-residue-budget-agent28.md), and does not assume the A-only minimum or uniqueness theorem.
 
@@ -35,24 +35,25 @@ All largest-type roots are complete, no node caps or deferred cases.
 |---:|---:|---:|---:|---:|---:|---:|
 |185|85|185|4943082422|3385152708|158103570|0|
 |195|90|195|9970351587|6799788525|344384009|2|
+|205|90|205|34738544811|23719885511|1130748360|7|
 
-The two relations through195, up to global sign, are:
+The two minimum-band relations through195, up to global sign, are:
 - cost194: D72:1 D29:-1 D13:1 D9:1 D8:-1 E7:1 D7:4 D6:3 D5:2.
 - cost190: D52:1 D48:1 D17:1 D16:-1 D10:-1 E8:-1 D8:1 E7:2 E6:1 D6:1 D5:-1.
 
-Thus the least nonzero residue-zero cost is exactly190. The search does not stop at an exact zero prefix; all affordable continuations are covered.
+The five additional relations through205 are preserved with all signed coefficients in the B205 ledger. Thus the least nonzero residue-zero cost is exactly190. The search does not stop at an exact zero prefix; all affordable continuations are covered.
 
 ## 4. Exact A completion
-For each of those two signed D/E vectors, independently compute all nine A-binomial target coordinates as the negative of its sum using rational arithmetic; separate remaining positive and negative budgets p,q are 319 less the respective D/E signed rank masses. The exact targets are:
+For each of the seven signed D/E vectors, independently compute all nine A-binomial target coordinates as the negative of its sum using rational arithmetic; separate remaining positive and negative budgets p,q are 319 less the respective D/E signed rank masses. The two initial targets are:
 - cost194: p=162,q=282; (-120,-4713,-221703,-7884117,-218361195,-4950808365,-94997417751,-1578206894432,-23080099449648).
 - cost190: p=168,q=280; (-112,-4846,-152674,-3607898,-67337374,-1034315624,-13454050508,-151318352609,-1495003722234).
 
 The completion checker descends through all A ranks, with all possible signed multiplicities and exact separate budgets. For maximum remaining rank m and unsigned budget b, the binomial sum in coordinate j is bounded by floor(b/m) C(m,j)+C(b mod m,j), by discrete convexity. Also use f(r)=C(r,a)C(m-r,b') for a,b'>=1, a+b'<=9. These nonnegative polynomials on integer 0..m have Newton expansion in the nine binomial coordinates. Their exact unsigned knapsack upper bounds are computed for m<=90; for larger m the outward-rounded per-rank maximum bounds the unsigned sum. Apply the corresponding bounds separately to each sign of the residual. At m<=9 the triangular binomial equations uniquely determine the last coefficients and their rank budgets. All operations are integer. Signed 128-bit arithmetic is ample: bound each target coordinate by its initial magnitude plus 638 C(319,j), and each functional by the sum of absolute Newton coefficients times those coordinate bounds. The rank-budgeted ratio and knapsack products have ample headroom as well.
 
-The cost194 job visited 783 nodes (264 coordinate,208 form prunes), cost190 visited 5294 nodes (2346 coordinate,701 form prunes). Neither reached a triangular leaf or had a hit. Therefore no D/E relation of cost<=195 can occur in an actual collision of common rank<=319, proving the theorem. This uses neither the A-only uniqueness theorem nor a restricted A cap. The improved A budget is simply 2*319-196=442.
+The cost194 job visited 783 nodes (264 coordinate,208 form prunes), cost190 visited 5294 nodes (2346 coordinate,701 form prunes). The five further jobs (cost204,202,201,197,196, in ledger order) visited 9534,20889,37804,81764,81547 nodes respectively. All seven jobs had zero triangular leaves and zero hits. Therefore no D/E relation of cost<=205 can occur in an actual collision of common rank<=319, proving the theorem. This uses neither the A-only uniqueness theorem nor a restricted A cap. The improved A budget is simply 2*319-206=432.
 
 ## 5. Reproduction and limitations
-[Executed B195 source and ledger archive](../sims/ade_agent39/checkpoint195.tar.xz.b64), text Git blob cb9ac7edd22d3d775dd0fddda588ef4729fe9646, decoded SHA256 ba76ecd244b245d68f4e4e8c9a853493a1a02fdac679cbb2e43d72b6e4b44e9c. The archive contains the rational generator, complete residue search source, per-root ledger, run exit statuses, target generator and completion source/output. The B195 run subsumes B185; the latter is only supplementary.
+[Executed B195 source and ledger archive](../sims/ade_agent39/checkpoint195.tar.xz.b64), text Git blob cb9ac7edd22d3d775dd0fddda588ef4729fe9646, decoded SHA256 ba76ecd244b245d68f4e4e8c9a853493a1a02fdac679cbb2e43d72b6e4b44e9c. The archive contains the rational generator, complete residue search source, per-root ledger, run exit statuses, target generator and completion source/output. The B205 run subsumes both earlier runs. [B205 execution ledger and completion targets/results](../sims/ade_agent39/checkpoint205.tar.xz.b64), text Git blob d3ee8042a066f6d0d5ecdd9b10081e9a07a78288, decoded SHA256 81dd7809301881a30e5e488d615c8d2eb757fb9b5198242ac17762ba8c1bf063. Re-run the same source with budget205 instead of195. The earlier smaller bands are supplementary.
 
 ```sh
 base64 -d checkpoint195.tar.xz.b64 | tar -xJ
