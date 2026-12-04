@@ -1,5 +1,16 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-bp-identity-verified"></a>
+### BP-Identity — PSPACE-completeness of the full block-parallel step
+
+**One internally verified original (4 December 2026).** Perrot–Sené–Tapin, *Foundations of block-parallel automata networks*, TCS1058 (2025), 115572, [arXiv:2503.04591v2 §4.3 Open Problem8](https://arxiv.org/html/2503.04591v2), is the same original as [SAND2024 Open Problem11](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAND.2024.19).
+
+[Agent30 manuscript](../problems/bp-identity/results/pspace-completeness.md), exact reviewed mathematical blob `562e63c3366b8a3d80ace70dd355fe2dcc85f246`, proves PSPACE-completeness even when every substep is the same reversible permutation, all non-singleton-block coordinates use identity local functions, and the schedule period is squarefree. A two-bit commutator isolates the desired initial computation on arbitrary auxiliary states; a recursively indexed reversible QBF evaluator and CRT clock implement the exponential word with polynomial descriptions. Invalid clocks freeze the data, while arbitrary valid phases give conjugate rotations. The upper bound is a polynomial-space exhaustive simulator.
+
+Distinct persistent nonauthor reviews [A60](../problems/bp-identity/im-results/independent-review-a-agent60.md) `3594c298f2325294ea14afb3a317f266c7944ebd` and [B46](../problems/bp-identity/im-results/independent-review-b-agent46.md) `9d62365c0eaf128012cdb68bad4bf4e1d937cf41` ACCEPT the complete proof, exact original scope and favorable dated bounded priority. B46's independent [evaluator/index diagnostic](../problems/bp-identity/sims/review_b_evaluator_agent46.py) checks599059 descriptors,8324 dirty states,148 clean evaluations and33296 complete commutator inputs; its [literal Boolean schedule diagnostic](../problems/bp-identity/sims/review_b_crt_agent46.py) checks13824 permutation words and393216 full scheduled updates, including all invalid clock encodings. All passed. These support the analytic proof; no full Lean formalization or new Lean replay is claimed.
+
+The current manuscript corrects the §4.2 locator to §4.3 and updates review metadata only; [exact original reviewed bytes](../problems/bp-identity/im-results/reviewed-blobs/562e63c3366b8a3d80ace70dd355fe2dcc85f246/results/pspace-completeness.md.blob) are retained. The [source/priority note](../problems/bp-identity/resources/source-and-priority.md) credits prior reversible-iteration and succinct finite-group machinery and distinguishes their missing all-state schedule transfer. Publisher final text was inaccessible; direct primary arXiv and SAND inspection are recorded. No exhaustive historical or external peer-review claim. Counting and constant-width companions are not additional originals. [Dossier](../problems/bp-identity/README.md); [stable candidate/companion record](candidate-solutions.md#entry-bp-identity-pspace-completeness).
+
 <a name="entry-wowii-310-original-agent20-verified"></a>
 ### WOWII 310 — total domination and exact minimum transmission — internally verified
 
