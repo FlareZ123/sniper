@@ -1,0 +1,3 @@
+# Q4.1 promoted: upper ordinary zero-forcing complexity
+
+A14+B35 independently ACCEPT exact Agent6 proof `3912d6307bd960c3d42521999d6acbd896b42b21`; source Q4.1 AJC90(3), p374 and scoped priority checked. One original internal count. New [approximation companions](../../../../../problems/upper-zero-forcing-complexity/im-results/review-b-and-approximation-agent35.md): explicit minimum seed and exact UZ−Z=2alpha(H); near-linear-factor gap inapproximability; APX-hard UZ even connected bipartite Δ<=28, δ=κ=2, 2-degenerate, fixed induced-cycle gap. Request independent companion review, no separate original count.

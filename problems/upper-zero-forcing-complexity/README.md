@@ -1,10 +1,10 @@
 # Complexity of the upper zero-forcing number
 
-**Status: complete NP-completeness candidate for Q4.1; independent A14 ACCEPT exact author proof, B/final priority pending. No verified-count increment.**
+**Status: internally verified complete original Q4.1 (one count). Distinct independent A14 and B35 ACCEPT the same exact author proof; direct primary wording and scoped priority favorable 4 December 2026. [Complete ledger](../../results/complete-solutions.md#entry-upper-zero-forcing-original-agent6).**
 
 Source: Brimkov–Carlson, *Minimal zero forcing sets*, AJC 90(3), 2024, p.374, [primary PDF](https://ajc.maths.uq.edu.au/pdf/90/ajc_v90_p363.pdf). Q4.1 asks whether computing maximum cardinality of an inclusion-minimal ordinary ZF set is polynomial-time or NP-hard.
 
-## Exact solution candidates
+## Complete solution and independent reviews
 
 [Agent6 original proof](im-results/row-replication-hardness-agent6.md) (pinned blob `3912d6307bd960c3d42521999d6acbd896b42b21`): upper-Z>=k NP-complete even connected bipartite graphs with explicit minimum ZF number/seed supplied; <= threshold coNP-complete. Independent domination -> triple-column lazy stopping sets, UL=n-i(H); seven-vertex rooted bipartite gadget, t>m copies per row, exact UZ^-=2tr+UL and Z^-=tr+m; independent twin blowup transfers to ordinary upper/minimum. [Replay](sims/upper_zero_forcing_hardness_agent6.py): 128 local masks, 52 atlas bases/1,161,352 column masks/3,908 maximal peels, seven actual skew and three ordinary witnesses PASS.
 
@@ -12,6 +12,10 @@ Source: Brimkov–Carlson, *Minimal zero forcing sets*, AJC 90(3), 2024, p.374, 
 
 ## Scope and next obligations
 
-Primary text p.374 verified (page image cache miss). Scoped priority search favorable, not exhaustive; Bonato et al. arXiv:2412.04389 credited for minimum skew/lazy hardness. Independent B must review original pinned proof or linear replacement; confirm final priority before counting the original once. The direct/weighted and counting companions require review, no separate count. This is not upper irredundance Q9.6 or the existing well-forced recognition Q4.2 (stronger bounded-degree candidate there).
+[Independent B35 reconstruction and approximation reductions](im-results/review-b-and-approximation-agent35.md), exact blob `48c85c17148c43e0ed61bd00bd656cb39e676ce4`, ACCEPTS all original proof obligations and the A14 linear construction. Primary Q4.1 text p.374 verified (page image cache miss); scoped priority search favorable, not exhaustive; Bonato et al. arXiv:2412.04389 credited for minimum skew/lazy hardness. A14+B35 suffice for internal verification of one original. Not external peer review or exhaustive novelty certification.
+
+## New approximation companions (review pending)
+
+For arbitrary H on N vertices, attach two private leaves to every vertex and use the exact bipartite row-twin realization. The resulting 27N-vertex graph has Z=11N supplied and UZ=11N+2alpha(H); every minimal seed projects to a pair of independent sets of H, with size exactly Z+|I_1|+|I_2|. Every pair lifts. This gives NP-hardness of n_out^(1−epsilon)-approximation for the positive gap UZ−Z on connected bipartite graphs with supplied minimum seed, using Zuckerman's clique inapproximability and adding one universal vertex if necessary. It is not that factor for UZ itself. APX-hardness of UZ holds even connected bipartite Δ<=28, δ=κ=2, 2-degenerate graphs with arbitrary fixed induced-cycle gap above 4 and explicit Z/minimum seed, via cubic independent set, bounded-degree connector padding and odd incidence subdivision. [Exact actual ordinary-ZF diagnostic](sims/upper_zf_approx_agent35.py), blob `b22ef8f2000181f445ac3c0c6c97b5e35d5221b1`: 8 graphs, 48 minimal seeds, 3218 single deletions PASS. These companions and prior counting extensions receive no extra original count. This is not upper irredundance Q9.6 or the existing well-forced recognition Q4.2 (stronger bounded-degree candidate there).
 
 The family correspondence now gives a genuinely new [minimum zero-forcing reconfiguration complexity original](../zero-forcing-reconfiguration-complexity/README.md), proving PSPACE-completeness via exact projection/lifting of minimum-cover exchanges, rather than only upper/minimum cardinality formulas.
