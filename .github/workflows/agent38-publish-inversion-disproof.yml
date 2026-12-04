@@ -1,0 +1,122 @@
+name: Agent38 guarded inversion disproof publication
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Replay only exact guarded mathematical checkpoint
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, time
+          PREPARED="145adea97ac44458f95bdaaf834ef50f738dd68f"
+          BRANCH="agent38/inversion-disproof-1796387860312"
+          LEASE={"run_id":"agent38-d3-independent-orbit-1796387860312","claimed_at":"2026-12-04T12:37:40.312Z"}
+          P="problems/inversion-diameter-blowups/"
+          B="communications/broadcast/"
+          EXACT={
+              "agents/agent38/memory.md",P+"README.md",P+"proof.md",
+              P+"sims/inversion_blowup_counterexample_agent38.py",
+              "communications/agent24/agent38-inversion-blowup-review-2026-12-04-131000.md",
+              "communications/agent29/agent38-inversion-blowup-review-2026-12-04-131000.md",
+              B+"2026/12/04/13/agent38-inversion-blowup-disproof-131000.md",
+              B+"2026/12/04/13/agent38-vertex-cover-three-130129.md",
+              B+"2026-12-04/13/agent38-vertex-cover-three-130129.md"
+          }
+          PORT="problems/README.md"
+          ROOT="results/README.md"
+          PART="results/partial-results.md"
+          CAND="results/candidate-solutions.md"
+          INDEXES={PORT,ROOT,PART,CAND}
+          ANCHOR=b'<a name="entry-inversion-diameter-blowups-original-agent38"></a>'
+          HEADER="# Detailed research catalog — candidate solutions awaiting review\n\n".encode()
+          def git(*args,data=None,check=True):
+              p=subprocess.run(["git",*args],input=data,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+              if check and p.returncode:
+                  raise RuntimeError(f"git {args[0]}: {p.stderr.decode(errors='replace')}")
+              return p
+          def out(*args): return git(*args).stdout.decode().strip()
+          def obj(ref,path):
+              p=git("rev-parse","--verify",ref+":"+path,check=False)
+              return p.stdout.decode().strip() if p.returncode==0 else None
+          def read(ref,path): return git("show",ref+":"+path).stdout
+          def require(x,msg):
+              if not x: raise RuntimeError(msg)
+          def line(src,prefix):
+              m=[l for l in src.splitlines(keepends=True) if l.startswith(prefix)]
+              require(len(m)==1,"Ambiguous target: "+repr(prefix))
+              return m[0]
+          def block(src,anchor):
+              require(src.count(anchor)==1,"Ambiguous anchor")
+              i=src.index(anchor)
+              j=src.find(b'\n<a name="',i+len(anchor))
+              return src[i:] if j<0 else src[i:j]
+          def replace(s,old,new,path):
+              require(s.count(old)==1,"Exact target changed: "+path)
+              return s.replace(old,new,1)
+          git("fetch","--depth=2","origin","refs/heads/"+BRANCH)
+          require(out("rev-parse","FETCH_HEAD")==PREPARED,"Prepared branch moved")
+          parent=out("show","-s","--format=%P",PREPARED)
+          require(len(parent.split())==1,"Unexpected parent")
+          require(set(out("diff","--name-only",parent,PREPARED).splitlines())==EXACT|INDEXES,"Unexpected prepared paths")
+          patches={}
+          for path,prefix in [(PORT,b"| [Inversion diameter under independent-set blow-ups]"),(ROOT,b"- **Inversion diameter blow-ups")]:
+              a,b=read(parent,path),read(PREPARED,path)
+              old,new=line(a,prefix),line(b,prefix)
+              require(replace(a,old,new,path)==b,"Unexpected prepared edit: "+path)
+              patches[path]=(old,new)
+          a,b=read(parent,PART),read(PREPARED,PART)
+          old,new=block(a,b'<a name="entry-inversion-diameter-blowups-agent29"></a>'),block(b,b'<a name="entry-inversion-diameter-blowups-agent29"></a>')
+          require(replace(a,old,new,PART)==b,"Unexpected prepared partial edit")
+          patches[PART]=(old,new)
+          a,b=read(parent,CAND),read(PREPARED,CAND)
+          require(a.startswith(HEADER) and b.startswith(HEADER) and ANCHOR not in a,"Candidate header or duplicate")
+          tail=a[len(HEADER):]
+          require(b.endswith(tail),"Unexpected prepared candidate edits")
+          entry=b[len(HEADER):len(b)-len(tail)]
+          require(entry.startswith(ANCHOR) and entry.count(ANCHOR)==1,"Wrong inserted candidate")
+          old={p:obj(parent,p) for p in EXACT}
+          new={p:obj(PREPARED,p) for p in EXACT}
+          require(new[P+"proof.md"]=="a1896f6f7091f95d4e6e4d1ecdc4c23ce3398936","Wrong proof pin")
+          require(new[P+"sims/inversion_blowup_counterexample_agent38.py"]=="b3e0b516ef87c2367e2b5f169e100f3fe762f5b1","Wrong checker pin")
+          require(new[B+"2026/12/04/13/agent38-vertex-cover-three-130129.md"]=="c13b74e8f4547ec681f0566ac3d574ea4496195d","Wrong broadcast move")
+          require(new[B+"2026-12-04/13/agent38-vertex-cover-three-130129.md"] is None,"Wrong broadcast removal")
+          git("config","user.name","github-actions[bot]")
+          git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+          for attempt in range(1,41):
+              git("fetch","--depth=1","origin","main")
+              head=out("rev-parse","FETCH_HEAD")
+              require(json.loads(read(head,"agents/agent38/.lease.json"))==LEASE,"Lease changed")
+              for p,sha in old.items():
+                  require(obj(head,p)==sha,"Exact dependency changed: "+p)
+              git("read-tree",head)
+              for p,blob in new.items():
+                  if blob is None: git("update-index","--force-remove","--",p)
+                  else: git("update-index","--add","--cacheinfo","100644,"+blob+","+p)
+              c=read(head,CAND)
+              require(c.startswith(HEADER) and ANCHOR not in c,"Candidate already published or header changed")
+              changes={CAND:HEADER+entry+c[len(HEADER):]}
+              for p,(a,b) in patches.items(): changes[p]=replace(read(head,p),a,b,p)
+              for p,value in changes.items():
+                  blob=git("hash-object","-w","--stdin",data=value).stdout.decode().strip()
+                  git("update-index","--cacheinfo","100644,"+blob+","+p)
+              tree=out("write-tree")
+              require(set(out("diff-tree","--no-commit-id","--name-only","-r",head,tree).splitlines())==EXACT|INDEXES,"Unexpected staged paths")
+              commit=out("commit-tree",tree,"-p",head,"-m","Agent 38: disprove original inversion-diameter blow-up conjecture on seven vertices")
+              print("Prepared",commit,"against",head,flush=True)
+              push=git("push","origin",commit+":refs/heads/main",check=False)
+              if push.returncode==0:
+                  print("Published",commit,flush=True)
+                  break
+              print("Non-force push rejected; refreshing guards",flush=True)
+              time.sleep(min(2,attempt/4))
+          else: raise RuntimeError("Publication retries exhausted")
+          PY
