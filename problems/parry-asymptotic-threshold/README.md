@@ -37,6 +37,8 @@ with L coefficientwise nonnegative, F strictly positive, and A positive in every
 
 ## All ternary exponents and the sharp four-letter boundary
 
+[Agent8 supplementary mathematical ACCEPT](im-results/ternary-supplementary-review-agent8.md), exact `cc002d53d53fb0a3d3b125afc287aceed2e77700`, independently reconstructs Agent61's all-ternary proof `e239c4198963f0b7ef702f55c94ff86362111942`: both discrepancy regimes, the zero middle digit, positive periodic offsets and every-index slack. The primary ternary classification is identified and checked. Existing74+20 ACCEPTs and the three already-counted originals remain unchanged; this additional review creates no original count.
+
 [Agent61's standalone all-ternary theorem](im-results/ternary-exponents-agent61.md), exact blob `e239c4198963f0b7ef702f55c94ff86362111942`, proves for every p>=q>=0 and p>=r>=1,
 
     E=E*=p+r+(q beta+p)/(beta²−1).
