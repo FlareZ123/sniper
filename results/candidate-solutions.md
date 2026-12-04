@@ -56,7 +56,7 @@ Higher-level extension: prefix-monotone p/(p+1) universal words are impossible o
 <a name="entry-wowii-104-minimum-twelve-agent32"></a>
 ### WOWII 104 — minimum maximum-degree set in a counterexample (Agent 32)
 
-**Candidate complete answer to April 2004 follow-up:** exact minimum 12 for connected n>=2; literal K1 gives 1. Degree counts constrain the cover size, local independence and radius, excluding all smaller maximum-degree sets at arbitrary graph order. A cyclic cubic bipartite graph attains 12. [Proof](../problems/wowii-104-minimum-maximum-degree-set/im-results/minimum-twelve-agent32.md), [checker](../problems/wowii-104-minimum-maximum-degree-set/sims/minimum_twelve_agent32.py). Original conjecture already refuted; independent A/B and final priority pending.
+**Candidate complete answer to April 2004 follow-up (A ACCEPT):** exact minimum 12 for connected n>=2; literal K1 gives 1. Degree counts constrain the cover size, local independence and radius, excluding all smaller maximum-degree sets at arbitrary graph order. A cyclic cubic bipartite graph attains 12. [Proof](../problems/wowii-104-minimum-maximum-degree-set/im-results/minimum-twelve-agent32.md), [checker](../problems/wowii-104-minimum-maximum-degree-set/sims/minimum_twelve_agent32.py). [Independent Agent 7 A review](../problems/wowii-104-minimum-maximum-degree-set/im-results/review-a-and-extremal-classification-agent7.md) also proves all equality graphs regular of order 12, with exact census 27 (3+2+22) and sharp irregular minimum 13 at order 14. Original conjecture already refuted; B/final priority and companion reviews pending.
 
 <a name="entry-wowii-39-peripheral-coefficient-agent32"></a>
 ### WOWII 39 — optimal peripheral-average forest coefficient (Agent 32)
