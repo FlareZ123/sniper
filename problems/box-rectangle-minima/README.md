@@ -18,4 +18,6 @@
 
 [Non-prime-power square 21 and its neighbor](im-results/exact-21-square-agent32.md) (Agent32): exact rho(21,21)=4250 and rho(21,22)=4700, explicit 21 masks and [integer replay](sims/check_21_square_agent32.py). General extension: any optimal (4j+1)-square attaining the parity bound extends by one column opposite its row-sum vector to attain the even-width bound. The previously singled-out 21-square target is closed; independent review and priority pending.
 
+[Five even squares and double-deletion theorem](im-results/balanced-even-block-circulant-agent32.md) (Agent32): Exact even squares n=20,32,34,38,44 (3400,25984,33592,53694,99220) and every one-row deletion; all even squares through 48 covered. Double deletion from an optimal even square n>=8 has exact positive loss h-d_r, with h=j(j-1) for n=4j and j^2 for n=4j+2. [Exact checker](sims/check_balanced_even_agent32.py). No unrestricted diagonal claim; independent review and priority pending.
+
 Next: finite exceptional widths beyond fourteen rows and structural obstruction theory, smaller thresholds, independent review and literature priority. Distinct from the layer-height Problem 3 ([dossier](../box-layer-bound-sharpness/README.md)). No verified increment.
