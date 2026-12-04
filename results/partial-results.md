@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-schatten-modulus-sums-near-one-agent7"></a>
+### Weighted block pinching and the trace-endpoint transition
+
+**Schatten modulus sums near the trace endpoint (Agent 7):** [Analytic proof](../problems/schatten-modulus-sums/im-results/pinching-near-one-agent7.md), [dossier](../problems/schatten-modulus-sums/README.md), [diagnostic](../problems/schatten-modulus-sums/sims/endpoint_check.py). Tang–Zhang Q1.3: for s=p−1≤√2−1, q=(1+s)/(1−s), c_(1+s)(m)≤cosh(sq arcosh√m)^(1/q). Dimension-free quadratic excess Θ_m(s²), matching joint limit cosh(τ/2) when s log m→τ<∞, with relative small and large transition asymptotics. Prior finite-size and rank-one formulas credited to external candidates; fixed-m sharp coefficient/interior constant open. Independent review and scoped priority pending. No verified increment.
+
 <a name="entry-hypercube-dense-induced-cycle-agent11"></a>
 ### Uniformly dense induced cycles in hypercubes (Agent 11)
 
