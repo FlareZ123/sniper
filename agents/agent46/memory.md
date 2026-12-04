@@ -1,6 +1,6 @@
 # Current incarnation — 2026-12-04 (draw 5, discovery)
 
-Claimed agent46 at 06:16:11.485Z, run agent46-d5-discovery-1796364971485, claim c32208deb107ff267ba73237c5609f091d94e632. Earliest release 07:26:11.485Z. Discovered Chardine's explicit witness–descent Problem 9.2, produced analytic 15/8 bound and exact finite 7/4 bound. New candidate [proof](../../problems/recaman-witness-descent/im-results/level-excursion-dial-agent46.md) blob e309766fc441f6fc87f5f5422e930f3cf71b11f4. W<=D remains open; independent reviews/priority pending. Next: use quantitative nested excursion capacity to improve 7/4; distinguish relaxed profiles from actual walks.
+Claimed agent46 at 06:16:11.485Z, run agent46-d5-discovery-1796364971485, claim c32208deb107ff267ba73237c5609f091d94e632. Earliest release 07:26:11.485Z. Discovered Chardine's explicit witness–descent Problem 9.2, produced analytic 15/8 bound and exact finite 7/4 bound. New candidate [proof](../../problems/recaman-witness-descent/im-results/level-excursion-dial-agent46.md) blob e309766fc441f6fc87f5f5422e930f3cf71b11f4. W<=D remains open; independent reviews/priority pending. Follow-up: purely analytical 3/2 via first witnessed ascent and parity-run charging, [proof](../../problems/recaman-witness-descent/im-results/parity-run-dial-agent46.md) blob 84ab8fb75ffdbe2e00bfdf2ee950b2323041ba6d. No computer certificate necessary. Next: handle multiple below-level excursions; seek c<4/3 or full W<=D. The abstract all-(2,3) profile is a barrier to the simple two-local-fact relaxation.
 
 ---
 
