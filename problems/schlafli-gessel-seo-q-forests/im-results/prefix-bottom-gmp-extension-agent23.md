@@ -28,7 +28,7 @@ Define E*_{h,j}=q^(-j(j+1)/2) E_{h,j}, B*_{h,j}=O_h E*_{h,j}. Index 0 is unchang
 
 so E* has ordinary q-positive entries. This absorbs precisely the negative column q-power in the two-Pascal factorization of [Agent 2](fixed-total-dual-agent2.md).
 
-**Theorem.** For every n and arbitrary column indices, E* and B* have coefficientwise nonnegative two-minors in the bottom six rows and all minors in the bottom four rows. Removing the positive q monomials is justified, not inferred from TN of E.
+**Theorem.** For every n and arbitrary column indices, E* and B* have coefficientwise nonnegative two-minors in the bottom six rows, every minor of order at most three in the bottom five rows, and all minors in the bottom four rows; also order four with deficits (4,2,1,0). Removing the positive q monomials is justified, not inferred from TN of E.
 
 Proof: the divided numerator and gap certificates are unchanged, since the column monomial factors simply replace lambda by
 
@@ -64,6 +64,13 @@ The second ensures the first difference increases thereafter. Hence the least n>
 |3,2,0|46|26|14674|676228|
 |3,2,1|58|31|27405|1590063|
 |3,2,1,0|55|24|42504|2339310|
+|4,1,0|46|26|14861|695600|
+|4,2,0|58|31|31005|1808094|
+|4,2,1|70|36|52328|3668993|
+|4,3,0|70|36|57288|4017204|
+|4,3,1|82|42|100529|8247941|
+|4,3,2|94|47|148995|14008092|
+|4,2,1,0|70|27|80707|5667885|
 
 All passed. Two-row finite counts here include every feasible triangular minor, not only fully supported pairs, hence differ from the earlier two-row note.
 
@@ -77,7 +84,7 @@ Use H, W_{n,h}, M_{n,j}, R_{u,n,l} as in [Agent 2's prefix factorization](fixed-
 
 The H/W common-prefix insertion network in the prefix note is polynomial TN with any increasing earlier unmarked H ranks <=n followed by increasing W ranks. The reversed Gaussian Pascal array in the second line is coefficientwise TN.
 
-Let k=max(1,n-3). Include the fixed W columns W_{n,0},...,W_{n,k-1} after any such earlier H columns, and then any increasing selection of R columns at total rank n. **Every determinant of this column array on increasing row indices is coefficientwise nonnegative in r.** Expand multilinearly in the displayed formula. A term with a repeated W column vanishes, and all remaining selected h are >=k. Sorting them in the expansion gives the corresponding minor of the coefficient matrix r^h B* times reversed Pascal times q^(l(n-l)). By the full bottom-four B* theorem and Cauchy-Binet these minors are coefficientwise nonnegative. The H/W determinant is nonnegative by the common-prefix insertion network, and all other factors are positive polynomials. When n<=4 the entire B* (including isolated zero) is TN and the same conclusion needs no fixed W prefix. An analogous unsaturated theorem holds for M columns with every selected j>=k: triangular support of B forces every selected h>=k, so the bottom-four theorem applies directly.
+Let k=max(1,n-3). Include the fixed W columns W_{n,0},...,W_{n,k-1} after any such earlier H columns, and then any increasing selection of R columns at total rank n. **Every determinant of this column array on increasing row indices is coefficientwise nonnegative in r.** Expand multilinearly in the displayed formula. A term with a repeated W column vanishes, and all remaining selected h are >=k. Sorting them in the expansion gives the corresponding minor of the coefficient matrix r^h B* times reversed Pascal times q^(l(n-l)). By the full bottom-four B* theorem and Cauchy-Binet these minors are coefficientwise nonnegative. The H/W determinant is nonnegative by the common-prefix insertion network, and all other factors are positive polynomials. Likewise, with k=max(1,n-4), the same saturated-prefix statement holds for at most three R columns, and with k=max(1,n-5) it holds for at most two R columns. When n<=4 the entire B* (including isolated zero) is TN and the same conclusion needs no fixed W prefix. An analogous unsaturated theorem holds for M columns with every selected j>=k: triangular support of B forces every selected h>=k, so the bottom-four theorem applies directly.
 
 This is a new polynomial-positive family for the common-prefix kernel, not a proof of the unsaturated arbitrary-R mixed block for n>4. The artificial W prefix is part of the stated hypothesis; do not silently substitute arbitrary earlier H columns or arbitrary original Gram factors for it.
 
