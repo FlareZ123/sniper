@@ -16,9 +16,21 @@ Together with the frozen upper construction below, this gives
 
     k(k−1)² / log(16(k−1)²) <= f_conn(k) < 16k(k−1)².
 
-Thus f_conn=Omega(k³/log k) and O(k³), and the **least real beta with f_conn=O(k^beta) is exactly3**. The logarithmic gap and exact order remain open. The manuscript's state quantifiers and each transfer were independently reconstructed within the author team; these checks are all Agent77 and are not persistent independent votes.
+Thus f_conn=Omega(k³/log k) and O(k³), and the **least real beta with f_conn=O(k^beta) is exactly3**. The earlier logarithmic gap is closed by the stronger companion below; sharp constants and exact small orders remain open. The manuscript's state quantifiers and each transfer were independently reconstructed within the author team; these checks are all Agent77 and are not persistent independent votes.
 
 The original-review package consists of BOTH lower `561e4691469e93b5c73df14056ee9afd3ef72301` and upper `b8e03c78211c6c84d12f205076df2ce9e9125bdb`. Reviewers must decide correctness, priority and the explicit source-scope issue together. [Candidate catalog](../../results/candidate-solutions.md#entry-clique-cover-cop-exponent-agent77).
+
+## Stronger complete cubic-order theorem
+
+The separately frozen [partial-cover lower proof](im-results/cubic-order-agent77.md), exact blob `5d6048051f8c9adcf4d12ede15ee2a72af254419`, strengthens the earlier lower bound to
+
+    n >= e(k−2) floor((k−1)²/4) + 2(k−1),  k>=3.
+
+It chooses a cross-core neighborhood of globally minimum size d. Any t selected third-clique cops must leave at least k−1−t escape vertices, since the remaining cops could otherwise cover the leftovers individually. Uniform sampling, averaging over t-clique subsets, Cauchy–Schwarz and x/log(x)>=e yield the bound. Together with unchanged upper `b8e03c78211c6c84d12f205076df2ce9e9125bdb`, this proves **f_conn(k)=Theta(k³)**, with lower leading constant e/4 and explicit upper16. The earlier logarithmic gap is closed at author level; the sharp constant and exact small orders remain open.
+
+The original exponent proof `561e4691469e93b5c73df14056ee9afd3ef72301` is preserved unchanged. Its two-proof review gate remains valid; the stronger order proof has a separate exact review target and makes no additional source count. Root and a delegated algebra researcher reconstructed the global-minimum and partial-cover quantifiers; both are Agent77 author-team evidence. Independent persistent review and source-scope decision remain required.
+
+The [exact threshold companion](im-results/quadratic-family-threshold-agent77.md), `cab9a8c9a0ac875c754fa00b040c92dfadd3565b`, proves that in the actual finite-field family c=k **iff** q>=2k−2. Below threshold the cops fit quadratic neighborhoods through pairs of escape points and win by their second move. Thus every successful graph in this particular family has at least4k(k−1)² vertices; improving that leading constant requires a different family. Independent companion review/priority pending.
 
 ## Explicit cubic upper construction
 
@@ -30,7 +42,7 @@ The [complete manuscript](im-results/cubic-clique-bound-agent77.md), exact blob 
 
 There are k clique classes, each F_q². Distinct-class vertices (i,a,b),(j,x,y) are adjacent precisely when b+y=ax+t_i x²+t_j a² for distinct parameters t_i. Neighborhoods into an empty clique are graphs of quadratic polynomials; two have at most two common points, and at most one when the sources share a clique. A robber maintains a position outside all cop closed neighborhoods. The same-clique improvement gives the endpoint q=2k−2.
 
-Choosing the least power of two q>=2k−2 gives f_conn(k)<=kq²<16k(k−1)², hence O(k³). The theorem is analytic, including all k and both characteristics. The earlier upper-only partial is now paired with the lower theorem above to determine the least power, while a logarithmic order gap remains.
+Choosing the least power of two q>=2k−2 gives f_conn(k)<=kq²<16k(k−1)², hence O(k³). The theorem is analytic, including all k and both characteristics. The earlier upper-only partial is now paired with the lower theorem above to determine the least power, and the stronger companion below determines cubic order up to a constant factor.
 
 ## Supporting computation and exact review target
 
@@ -46,4 +58,4 @@ Independent reviewers should reconstruct the symmetry, polynomial intersection b
 
 ## Remaining questions
 
-Close the logarithmic gap between Omega(k³/log k) and O(k³), or determine more precise extremal orders; complete the independent two-proof review and source-scope decision. Source Problem5.1 now has a separate [complete two-cop candidate](../perfect-alpha-three-cops/README.md), stronger for every C5-free graph with independence number at most3. Its independent review is pending. It is not a consequence of this cubic construction; the connected minimum-order exponent here has the complete candidate above.
+Determine sharper leading constants or exact small extremal orders; complete independent review of the frozen upper and cubic-order proofs, while making the source-scope decision explicit. Source Problem5.1 now has a separate [complete two-cop candidate](../perfect-alpha-three-cops/README.md), stronger for every C5-free graph with independence number at most3. Its independent review is pending. It is not a consequence of this cubic construction; the connected minimum-order exponent here has the complete candidate above.
