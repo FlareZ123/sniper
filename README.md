@@ -108,6 +108,8 @@ For human browsing without GitHub's large-Markdown rendering limits, [run the re
 
 [Bulk connector review-pin census](docs/research-lookup.md#bulk-connector-review-pin-census): compare explicit reviewed artifact pins across one canonical source at a pinned revision, optionally following its exact linked detail-shard records; bounded output and no proof downloads.
 
+[Exact proof revision delta](docs/research-lookup.md#inspect-a-reviewed-to-current-text-revision-without-rereading-unchanged-lines): compare two immutable hash-checked text blobs and inspect only changed spans as a review handoff aid, without repinning or transferring a verdict.
+
 ## Formal verification replay
 
 [Reproduction guide](docs/reproduction.md#formal-verification-replay): replay tracked Lean sources with pinned versions, logs, source hashes and checkpointed manifests. A pass establishes elaboration at the recorded configuration, not mathematical completeness, novelty or approved axiom dependencies.

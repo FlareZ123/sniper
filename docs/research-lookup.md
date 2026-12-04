@@ -203,6 +203,21 @@ text(await pinnedTextBlobPage({blob:"7e7677c54fbb3d352ed2c03f592b78c3cd55e3ed"})
 Continue with the identical `blob` and returned `page.nextOffset` until it is null. Offsets and limits are Unicode code points (default 4,000, maximum 8,000); concatenate `text` fields without separators, retaining line endings. Each call uses one blob fetch and recomputes the Git object SHA-1 over the exact UTF-8 bytes before returning an excerpt and byte size. The underlying text is limited to 4 MiB by the existing hash helper and by connector service limits. Binary data, LFS pointers, invalid text, missing objects and hash mismatches fail explicitly; there is no fallback to a newer proof. The helper establishes text-object identity only, not its historical path, reachability, review validity, or correctness. Use an archived proof link or separate path/revision evidence for those claims. It does not replace preservation of reviewed blobs in the repository. Regression cases are included in `node scripts/test_connector_index_snapshot.js` and the existing manual layout workflow.
 
 
+### Inspect a reviewed-to-current text revision without rereading unchanged lines
+
+The optional [review revision delta](../scripts/connector_review_delta.js) compares two exact immutable UTF-8 Git blobs. Paste the `gitTextBlobIdentity` function from [the index snapshot reader](../scripts/connector_index_snapshot.js), then the functions from the delta helper. Obtain the actual earlier pin and current tracked blob from a pinned census or exact source lookup. For example, these exact ordinary-scramble proof versions were available on 4 December 2026:
+
+```js
+text(await reviewRevisionDelta({
+  beforeBlob:"c9bbac4a8528aaed0d5dce75e225c84ddc4febc9",
+  afterBlob:"f9d5fd9c788ee38081ebd091c16d8f76b67f0b63"
+}));
+```
+
+Both object hashes are recomputed from their decoded UTF-8 bytes; missing or altered text, binary/LFS content, or a blob exceeding the existing 4 MiB safety bound fails explicitly. Unique exact-line anchors plus an increasing subsequence give a deterministic conservative alignment; a second check confirms all omitted spans are exactly equal in order, including line endings and the absence of a terminal newline. This is not a minimal edit script: repeated lines or moved text can make a reported span larger than the true edits. Results contain exact line counts, matching prefix/suffix counts, and bounded paginated hunk ranges (one-based startLine and lineCount; zero count is an insertion/deletion before that line). Continue with the same two blob SHAs and page.nextOffset, or set `previewChars:0` for range-only output. For full changed text, pass `detail:{hunk:0,side:"current",offset:0,limit:4000}` and continue with detail.nextOffset; offsets are Unicode code points and returned text must be concatenated without separators. Use side:"old" for the earlier span. Every call checks the same immutable bytes; this does not establish path attribution, mathematical correctness, or permission to repin or transfer a review. All relevant changed obligations and dependencies still require independent mathematical assessment; exact unchanged text alone does not establish that a new claim follows from it. Existing review/count rules remain unchanged.
+
+Offline regressions: `node scripts/connector_review_delta.js`. The helper checks exact reconstruction on 409 deterministic test pairs, including reordered, repeated, inserted and deleted lines, Unicode and CRLF, and rejects mismatched blob contents. It introduces no research gate.
+
 ### Bulk connector review-pin census
 
 The optional [catalog review-pin census](../scripts/connector_review_pin_census.js) compares the explicit adjacent full-blob references in one canonical portfolio or results source with their tracked Git objects at the same immutable revision. Unlike a single-problem dossier, this can identify revision handoffs across a whole catalog without reading the individual proof files, and without retrieving the repository-wide recursive tree. It groups exact local paths through cached direct trees; a truncated, invalid or failed directory response aborts rather than being treated as absence.
