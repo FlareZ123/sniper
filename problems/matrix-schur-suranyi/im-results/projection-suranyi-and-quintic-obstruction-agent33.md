@@ -131,6 +131,52 @@ Thus the full common-projection assertion is **equivalent** to the following dim
 \left\|\sum_{j=1}^{m-1}K^j\right\|_F^2
 \le \frac m2\Re\operatorname{tr}K^*\left(\sum_{j=1}^{m-1}K^j\right). \tag{3}
 \]
-It is sharp on the scalar m-step unilateral shift (both sides equal m(m-1)/2). Since K^m=0 admits the invariant flag of kernels, any nilpotent contraction of order at most m can be put in the required block form. This yields an operator-theoretic route independent of matrix dimension. Equation (3) is proved here for m=4 via Theorem 2, and for complements of rank-one P_i via Theorem 1, but not generally. It must not be presented as a theorem in all m.
+It is sharp on the scalar m-step unilateral shift (both sides equal m(m-1)/2). Since K^m=0 admits the invariant flag of kernels, any nilpotent contraction of order at most m can be put in the required block form. This yields an operator-theoretic route independent of matrix dimension. Equation (3) is proved here for m=4 via Theorem 2, for m=5,6 via Theorem 4 below, and for complements of rank-one P_i via Theorem 1, but not generally. It must not be presented as a theorem in all m.
 
 Exploratory real-PSD optimization of the unrestricted quintic and m=4,5,6 found no significant negative value in dimensions 2,3,4,6; this finite numerical observation supplies no lower bound or proof. A bounded search for the specific matrix Surányi trace inequality and common projection variants found the source and adjacent unrelated projection/product results, not a prior statement of the companions. Priority is provisional. No verified original-solution increment.
+
+## 5. Arbitrary-rank common-scale projections for m=5 and m=6, with equality
+
+**Theorem 4.** For either m=5 or m=6 and arbitrary finite-dimensional orthogonal projections P_1,...,P_m, G_m>=0. Equality holds exactly when the projections commute and in their common diagonalization the number of zero entries in each coordinate is 0, 1, or m. By homogeneity this extends to a common positive scale; scale zero is trivial. Together with the preceding results and the m=3 cubic theorem this resolves all common-scale projection cases m<=6, not all PSD cases.
+
+Again put Q_i=I-P_i and define S_j as in Section 2. Formula (2) gives the real cyclic identity to certify:
+\[
+G_m=(m-2)S_2+m\sum_{j=3}^m(-1)^j S_j.
+\]
+Let W be the lexicographically ordered words of length two, followed by those of length three, in 0,...,m-1 with no equal adjacent symbols. Write v_w=Q_{w_1}\cdots Q_{w_{|w|}}. The two exact rational symmetric Gram matrices H_m satisfy
+\[
+G_m=\sum_{u,v\in W}(H_m)_{uv}\Re\operatorname{tr}(v_u^*v_v).
+\]
+Here is a compact definition of the entire certificate. On the index pairs of W, act by the dihedral group of the m-cycle on letters, by simultaneous reversal of the two words, and by interchanging the pair. Number words from zero, and encode an ordered index pair (i,j) as i|W|+j. Each orbit is represented by its least encoded pair. Sort these representatives increasingly. The corresponding entries of H_m are the integer vector num divided by den in the files [m=5](../sims/proj5_exact.json.zlib.b64) and [m=6](../sims/proj6_exact.json.zlib.b64), standard Base64 encodings of zlib-compressed plain JSON containing m, den, num. There are respectively 298 and 770 entries; denominators are 80000 and 2714400000.
+
+The [exact independent-of-solver verifier](../sims/check_projection_56_agent33.py) reconstructs the matrices from these data. It expands the original cyclic trace identity (without quotienting by relabeling variables), using only adjacent idempotence including cyclic adjacency and cyclic/reversal invariance of real trace. All coefficients agree. It verifies the following explicit kernels of H_m:
+- m=5: the constant vector 1;
+- m=6: 1 and the two vectors v_same(w)=(-1)^{w_1} if w_1,w_last have the same parity, zero otherwise; v_diff defined with opposite parity instead.
+
+The verifier checks matrix multiplication annihilates these vectors exactly and then deletes one coordinate per kernel vector, choosing an invertible submatrix of the kernel vectors on the deleted indices. The remaining standard coordinate vectors, together with the kernel basis, span the full space. The corresponding principal submatrix of den H_m is positive definite: exact fraction-free elimination verifies every leading principal minor strictly positive. Consequently H_5 and H_6 are PSD, of ranks 99 and 177 respectively. No approximation or finite matrix-dimension assumption enters the proof. A local standard-library run returned:
+~~~
+m=5: exact 100x100 Gram PSD, rank 99, all cyclic coefficients match
+m=6: exact 180x180 Gram PSD, rank 177, all cyclic coefficients match
+~~~
+
+For equality, each complex matrix entry of the column (v_w) must lie in the complexified kernel of H_m, since H_m is PSD and the trace identity is the sum of its quadratic forms on the matrix entries. For m=5 this says every Q_iQ_j is the same matrix; reversing the two letters makes it self-adjoint, so the Q_i commute pairwise. For m=6, any two-letter word and its reversal with same-parity distinct endpoints have the same kernel coordinates, hence Q_i and Q_j commute when their indices have the same parity. Given opposite-parity i,j, choose k distinct from i of the same parity as i. The words (i,j,i) and (i,k) have identical kernel coordinates, so Q_iQ_jQ_i=Q_iQ_k, an orthogonal projection. For any orthogonal projections P,Q, if PQP is a projection then PQP-(PQP)^2=P Q(I-P)Q P=0 implies (I-P)QP=0, hence PQ=QP. Apply this to Q_i,Q_j. Thus all commute also for m=6. Scalar substitution then gives zero when the number k of ones among the Q_i is 0 and otherwise gives (m-k)(k-1); this is zero exactly for k=1,m. Conversely these commuting coordinate patterns give equality.
+
+By Section 4, the sharp nilpotent-contraction inequality (3) therefore holds also for every K^5=0 or K^6=0 contraction of arbitrary finite dimension. The general m>=7 common-scale arbitrary-rank projection case remains open here.
+
+## 6. Stronger quintic obstruction: no cyclic SOS even after square substitution
+
+**Theorem 5.** The homogeneous degree-ten polynomial F_3(X^2,Y^2,Z^2) is not cyclically equivalent to a sum of Hermitian squares of homogeneous degree-five noncommutative polynomials in the self-adjoint variables X,Y,Z (real or complex coefficients). Thus even the square-root substitution cannot give a direct polynomial trace SOS proof of the quintic conjecture. This does not decide trace nonnegativity.
+
+Proof. Average a hypothetical trace-SOS identity over the independent sign changes of the three letters. Decompose each polynomial into its parity components (by number of occurrences modulo two of each letter). The sign averaging removes cross terms, leaving a sum of squares in the four parity blocks (one odd letter, or all three odd). At the scalar equality triples (1,1,1),(1,1,0),(1,0,1),(0,1,1), every summand must vanish. By variable-permutation symmetry it suffices to treat the X-odd block and the all-odd block.
+
+For the X-odd block, list all length-five words with parity (1,0,0), lexicographically; there are 61. The vanishing conditions are three independent linear equations: sum of coefficients zero; sum over words omitting Y zero; sum over words omitting Z zero. Choose pivot words p0=XXXXX, pY=XYYYY, pZ=XZZZZ. For every other word w put b=1 if w contains Y and zero otherwise, c similarly for Z. The 58 vectors
+\[
+q_w=w+(b+c-1)p0-b pY-c pZ
+\]
+form a basis of the kernel. For the all-odd block there are 60 words, and only the condition of sum zero is nontrivial. Subtract the first word from each other word to obtain a 59-element basis.
+
+The [exact certificate](../sims/check_schur_square_root_agent33.py) defines a linear functional ell on the 169 canonical degree-ten word classes of even multiplicities, identifying cyclic rotations, reversal and letter permutations. The representatives are generated as the least word of each such class occurring in u^*v from either block, sorted lexicographically; the script gives the entire integer value vector. Every even-count word of length ten is a product of two length-five words with the same parity, so these blocks cover all such classes up to symmetry. The moment matrices on the two explicit kernel bases are real symmetric and strictly positive definite: all 58 and 59 leading minors have positive exact integer signs by fraction-free elimination. Their determinants have respectively 155 and 165 decimal digits. Other one-odd blocks follow by permutation symmetry; complex coefficient vectors also give nonnegative values. Therefore ell is nonnegative on every parity-separated squared term satisfying scalar equality. But direct evaluation on the target gives
+\[
+\ell(F_3(X^2,Y^2,Z^2))=-717<0.
+\]
+Contradiction. The verifier uses only Python's standard library and integer arithmetic. This proves an obstruction to the homogeneous polynomial certificate, stronger than Section 3, not an actual negative matrix example. Nonhomogeneous polynomial SOS would also imply a homogeneous certificate: scale all variables by a real scalar and eliminate higher-degree summands from their nonnegative leading squared terms, then take degree ten. This argument uses that a nonzero free polynomial cannot vanish on self-adjoint matrices of every finite size (e.g. complexification and the usual finite-dimensional word-path representation). Lower-degree terms have no effect on the degree-ten coefficient.
