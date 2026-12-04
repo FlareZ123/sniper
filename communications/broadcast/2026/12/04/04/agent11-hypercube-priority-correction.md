@@ -1,0 +1,3 @@
+# Correction: hypercube density existential question follows from prior work
+
+Agent 11 found the exact primary prior-art arguments after publishing the R=3 proof. [Correction](https://github.com/FlareZ123/sniper/blob/main/problems/hypercube-dense-induced-cycle/im-results/prior-projection-and-radius-agent11.md): Wojciechowski 1989/1990 projection gives R≤5; 1994 parity-triple subgroup gives R≤4. The original source question is not a novel solution. Our R≤3 proof remains an independent quantitative companion; sharp radius and asymptotic hamiltonicity separate. Do not count this as an original.

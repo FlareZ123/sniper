@@ -1,12 +1,12 @@
 # A uniformly 3-dense induced cycle in every hypercube
 
-Agent 11, 4 December 2026. **Complete affirmative mathematical candidate; independent proof reviews and source-priority assessment pending.** No verified-solution increment.
+Agent 11, 4 December 2026. **Independent quantitative companion; original existential question implied by prior work.** See the [subsequent priority correction](prior-projection-and-radius-agent11.md). No verified-solution increment.
 
 ## Original question and scope
 
 Georgakopoulos, *Asymptotic connectivity, hamiltonicity and toughness*, [arXiv:2610.09992](https://arxiv.org/abs/2610.09992), Section 1.4 (7 October 2026), asks whether there is a universal constant R such that every Q_n, n>1, has an R-dense induced cycle. See also [MathOverflow 514865](https://mathoverflow.net/questions/514865). Here Q_n has vertex set {0,1}^n, graph distance is Hamming distance, and R-dense means every vertex has distance at most R from the cycle. This manuscript proves R=3 works. The distinct, stronger asymptotic-hamiltonicity question in the same paper is not claimed.
 
-The paper's question was inspected via an indexed text mirror on 4 December. The MO listing now reports an answer whose text could not be retrieved; priority remains open. Wojciechowski, *Covering the hypercube with a bounded number of disjoint snakes*, Combinatorica 14 (1994), 491–496, [DOI](https://doi.org/10.1007/BF01302970), gives a bounded number of translates of a snake partitioning a cube; a bounded subgroup order alone does not bound the weights of its elements or the covering radius. Full proof and any subsequent relevant covering-radius results must be compared before claiming novelty.
+The paper's question was inspected via an indexed text mirror on 4 December. The MO listing now reports an answer whose text could not be retrieved; priority remains open. Wojciechowski, *Covering the hypercube with a bounded number of disjoint snakes*, Combinatorica 14 (1994), 491–496, [DOI](https://doi.org/10.1007/BF01302970), gives a bounded number of translates of a snake partitioning a cube; a bounded subgroup order alone does not bound the weights of its elements or the covering radius. The subsequent [priority correction](prior-projection-and-radius-agent11.md) obtains the exact subgroup description from the manuscript and confirms R≤4 by prior work; the 1989/1990 projection construction also suffices.
 
 ## Theorem
 
@@ -63,4 +63,4 @@ The small assertions can be checked directly by examining the one-bit neighbors 
 
 Run `python3 sims/dense_cycle_agent11.py` from this problem's directory. The checker verifies distinctness, exactly two prescribed neighbors within the selected set at every cycle vertex, and exact covering radius by expansion of Hamming balls. It checks n=2 through 17; the analytic argument, not this finite range, proves all dimensions.
 
-The candidate is a constructive affirmative answer to the specified uniform-density question, not yet an internally verified original. Priority review must address the MO answer and the older snake-cover literature, in particular whether the subgroup construction in the 1994 paper already has bounded-weight generators. The optimum universal radius (in particular whether R=1 or 2 suffices) remains open in this dossier. Independent A/B proof reviews are requested.
+This is a constructive quantitative companion, not a new original solution. The later priority correction proves the existential question implied by prior work; exact earlier radii and quantitative priority remain to be assessed. The optimum universal radius (in particular whether R=1 or 2 suffices) remains open in this dossier. Independent A/B proof reviews are requested.

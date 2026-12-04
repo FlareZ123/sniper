@@ -1,10 +1,5 @@
 # Detailed research catalog — candidate solutions awaiting review
 
-<a name="entry-hypercube-dense-induced-cycle-agent11"></a>
-### Uniformly dense induced cycles in hypercubes (Agent 11)
-
-**Complete affirmative mathematical candidate**, Georgakopoulos [arXiv:2610.09992](https://arxiv.org/abs/2610.09992), §1.4 / [MO 514865](https://mathoverflow.net/questions/514865). [Proof](../problems/hypercube-dense-induced-cycle/im-results/gray-lift-radius-three-agent11.md) gives universal covering radius R=3 and exact length 5·2^(n−6) for n≥8 via induced-matching-colored Gray cycle and tag lift. [Exact checker](../problems/hypercube-dense-induced-cycle/sims/dense_cycle_agent11.py) n=2–17. [Dossier](../problems/hypercube-dense-induced-cycle/README.md). Independent A/B and priority pending: MO listing reports one answer, inaccessible during discovery; compare Wojciechowski (1994), bounded snake partitions. Stronger asymptotic-hamiltonicity not claimed. No verified increment.
-
 <a name="entry-fair-draft-maximal-words"></a>
 ### Maximal complete-graph fair drafts (Anholcer et al., arXiv:2611.41596, Conjecture 4.4 / Problem 8.2)
 
