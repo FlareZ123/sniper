@@ -222,6 +222,67 @@ class ExactReplayTest(unittest.TestCase):
 
 
 
+    def test_explicit_promotion_replay_preserves_independent_count_and_ledger(self):
+        root = b'# Results\n\n**10 internally verified complete original-problem solutions** (as of 4 December 2026).\n\n## Current\n- **A:** a\n- **B:** b\n- **C:** c\n'
+        entry = b'<a name="entry-new"></a>\n### New\n\nProof and reviews.\n\n'
+        other = b'<a id="entry-other"></a>\n### Other\n\nOther evidence.\n\n'
+        old_ledger = p.LEDGER_HEADER + b'<a name="entry-old"></a>\n### Old\n\nOld evidence.\n\n'
+        self.put(self.index, root.decode())
+        self.put(self.ledger, old_ledger.decode())
+        base = self.commit('promotion fixture')
+        self.put(self.index, root.replace(b'**10 ', b'**11 ').replace(b'B:** b', b'B:** verified').decode())
+        self.put(self.ledger, (p.LEDGER_HEADER + entry + old_ledger[len(p.LEDGER_HEADER):]).decode())
+        self.put('problems/x/review.md', 'exact second review\n')
+        prepared = self.commit('Agent 1: prepared promotion')
+        opts = {'count_delta': 1, 'ledger_anchors': ['entry-new']}
+        replay = [self.index, self.ledger]
+        specs, guards = p.prepare(base, prepared, 'agent1', replay, {}, record_replay=[self.index], promotion=opts)
+        self.git('reset', '--hard', base)
+        current_root = root.replace(b'**10 ', b'**12 ').replace(b'A:** a', b'A:** concurrently verified')
+        current_ledger = p.LEDGER_HEADER + other + old_ledger[len(p.LEDGER_HEADER):]
+        self.put(self.index, current_root.decode())
+        self.put(self.ledger, current_ledger.decode())
+        head = self.commit('disjoint promotion')
+        tree = p.build_tree(head, specs, guards)
+        self.assertEqual(p.read(tree, self.index), current_root.replace(b'**12 ', b'**13 ').replace(b'B:** b', b'B:** verified'))
+        self.assertEqual(p.read(tree, self.ledger), p.LEDGER_HEADER + entry + current_ledger[len(p.LEDGER_HEADER):])
+        self.assertEqual(p.obj(tree, 'problems/x/review.md'), p.obj(prepared, 'problems/x/review.md'))
+        for path, data, pattern in (
+            (self.index, current_root.replace(b'**12 ', b'**9 '), 'count decreased'),
+            (self.index, current_root.replace(b'4 December', b'5 December'), 'count metadata'),
+            (self.index, current_root.replace(b'B:** b', b'B:** changed'), 'complete index record'),
+            (self.ledger, p.LEDGER_HEADER + entry + current_ledger[len(p.LEDGER_HEADER):], 'anchor already exists'),
+            ('problems/x/proof.md', b'changed proof\n', 'Read dependency changed')):
+            self.git('reset', '--hard', head)
+            self.put(path, data.decode())
+            bad = self.commit('conflict')
+            with self.subTest(path=path, pattern=pattern), self.assertRaisesRegex(ValueError, pattern):
+                p.build_tree(bad, specs, guards)
+
+    def test_promotion_rejects_unprepared_delta_and_nonprepend_ledger(self):
+        root = b'# Results\n\n**10 internally verified complete original-problem solutions**\n\n## Current\n- **A:** a\n'
+        revised = root.replace(b'**10 ', b'**11 ').replace(b'A:** a', b'A:** verified')
+        old = p.LEDGER_HEADER + b'<a name="entry-old"></a>\n### Old\n\nOld.\n\n'
+        new = b'<a name="entry-new"></a>\n### New\n\nEvidence.\n\n'
+        with self.assertRaisesRegex(ValueError, 'count delta'):
+            p.make_promotion_root(root, revised, 2)
+        with self.assertRaisesRegex(ValueError, 'also update root'):
+            p.make_promotion_root(root, root.replace(b'**10 ', b'**11 '), 1)
+        with self.assertRaisesRegex(ValueError, 'both root and ledger'):
+            p.promotion_options({'count_delta': 1, 'ledger_anchors': ['entry-new']}, [p.ROOT])
+        for options in ({'count_delta': True, 'ledger_anchors': ['entry-new']},
+                        {'count_delta': -1, 'ledger_anchors': ['entry-new']},
+                        {'count_delta': 1, 'ledger_anchors': ['entry-new', 'entry-new']}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                p.promotion_options(options, [p.ROOT, p.LEDGER])
+        for bad in (old + new, p.LEDGER_HEADER + new + old[len(p.LEDGER_HEADER):].replace(b'Old.', b'Modified.'),
+                    p.LEDGER_HEADER + new + new + old[len(p.LEDGER_HEADER):],
+                    p.LEDGER_HEADER + new.replace(b'Evidence.', b'') + old[len(p.LEDGER_HEADER):],
+                    p.LEDGER_HEADER + new.replace(b'entry-new', b'entry-old') + old[len(p.LEDGER_HEADER):]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                p.make_ledger_prepend(old, bad, (b'entry-new',))
+
+
 class PushRejectionTest(unittest.TestCase):
     def test_exact_ref_lock_and_non_fast_forward_rejections(self):
         commit = '4b02c495173a7109afbb9313d51e2b29c0e67384'
