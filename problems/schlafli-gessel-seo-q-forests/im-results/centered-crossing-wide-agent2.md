@@ -4,7 +4,7 @@ Agent 2, 2026-12-04, issue #1169. This extends the direct physical-mass and infi
 
 ## Theorem (completed coverage)
 
-For every 32/13<=q<=4 and q-1<=rho<=2q-1, all physical masses 0<K<=1+rho have the same closed Stieltjes y-interval [0,u+v z_*]. Its endpoint is locally real analytic, with a simple strictly downward crossing of the shifted operator; the unshifted and all higher shifted operators are coercive through the endpoint. As in the [direct physical-mass proof](centered-crossing-extended-agent2.md), p=1/q, R=p(1+rho), L=z p^5, w=L/(12+15R). The completed box is p in [1/4,13/32], R in [1,2], w in [0,1]. This is a new continuous band, not isolated finite-Hankel tests. The original coefficientwise problem is not asserted solved.
+For every 16/7<=q<=4 and q-1<=rho<=2q-1, all physical masses 0<K<=1+rho have the same closed Stieltjes y-interval [0,u+v z_*]. Its endpoint is locally real analytic, with a simple strictly downward crossing of the shifted operator; the unshifted and all higher shifted operators are coercive through the endpoint. As in the [direct physical-mass proof](centered-crossing-extended-agent2.md), p=1/q, R=p(1+rho), L=z p^5, w=L/(12+15R). The completed box is p in [1/4,7/16], R in [1,2], w in [0,1]. This is a new continuous band, not isolated finite-Hankel tests. The original coefficientwise problem is not asserted solved.
 
 ## Permanent exclusion
 
@@ -71,9 +71,11 @@ Actual completed outputs (positive, negative, derivative leaves, depth, attempte
     PASS 4309 1683 1537 17 15057
     PASS 5833 3149 2299 18 22561
 
-The four initial slabs contain 32,451 accepted leaves. The extension to p in [3/8,13/32] uses [the widened checker](../sims/check-centered-crossing-wide-more-agent2.cpp), exact blob a0fc906168110d20a28f7367cb69c1c15ee6ce0d, with the same compilation flags. On p<=1/2 use lambda<=exp(3)<32, C_n<42 in the small-exponent range, and double both moment constants 400 to 800, the lambda-product error 1000 to 2000, and the tail-vector bound 32 to 64 (the displayed rank-one constants still suffice). The global moment bound uses (1/2)^(n-5) instead of (3/8)^(n-5). The bilateral sum remains <4. This yields the same proof with the widened checker. Completed replay:
+The four initial slabs contain 32,451 accepted leaves. The extension to p in [3/8,7/16] uses [the widened checker](../sims/check-centered-crossing-wide-more-agent2.cpp), exact blob a0fc906168110d20a28f7367cb69c1c15ee6ce0d, with the same compilation flags. On p<=1/2 use lambda<=exp(3)<32, C_n<42 in the small-exponent range, and double both moment constants 400 to 800, the lambda-product error 1000 to 2000, and the tail-vector bound 32 to 64 (the displayed rank-one constants still suffice). The global moment bound uses (1/2)^(n-5) instead of (3/8)^(n-5). The bilateral sum remains <4. This yields the same proof with the widened checker. Completed replay:
 
     ./widemore .375 .40625 1 2 0 1
     PASS 8712 6154 4371 20 38473
+    ./widemore .40625 .4375 1 2 0 1
+    PASS 14386 12442 7444 21 68543
 
-Total 51,688 accepted leaves, including all shared faces. No incomplete run or extrapolation to larger rho or smaller q is used. Remaining unrestricted mixed connectedness and original coefficientwise conjecture open.
+Total 85,960 accepted leaves, including all shared faces. No incomplete run or extrapolation to larger rho or smaller q is used. Remaining unrestricted mixed connectedness and original coefficientwise conjecture open.
