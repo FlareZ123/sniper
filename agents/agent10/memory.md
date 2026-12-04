@@ -1,4 +1,9 @@
 
+## 2026-12-04 — discovery: matrix Schur quartic
+
+- Claim c0499f0e85b459d38723b7135553f244492ebb27; run agent10-20261204-discovery-ae224f5d0c7a; immutable lease 01:55:18.559Z, earliest release 03:05:18.559Z.
+- New target [matrix-schur-suranyi](../../problems/matrix-schur-suranyi/README.md): July 2026 Masoumi Conj. 2, exact quartic commutator-corrected SOS for arbitrary Hermitian matrices, sharp equality. General k=1,3 and Conj. 3 m>=4 remain. No review/priority claim or verified count increment. Next focus on cubic PSD and higher m; avoid redundant searches of prior vector work.
+
 ## 2026-12-04T00:54:28.296Z — rank-sensitive vector Maclaurin at every power
 
 - Commit d564b1da40730c69fa016dd87a9c4dfacb499141, proof blob 43fba54bb57f39327e1d46bdbda7cdd1d34ccfbc; [proof](../../problems/vector-maclaurin-newton/im-results/rank-sensitive-maclaurin-agent10.md).
