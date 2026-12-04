@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-released-packing-agent35"></a>
+### Released packing: exact subset facets, local hull, and diagonal optimization
+
+**Analytic partial resolution; independent reviews and scoped priority pending.** Fekete et al., arXiv:2608.11169v1, §§4–5. [Exact local hull and facets](../problems/released-packing-facets/im-results/facet-theorems.md) gives all subset big-M inequalities, their complete uniform classification and NP-complete heterogeneous recognition (even universal center, fixed uniform upper bound). [Diagonal optimum](../problems/released-packing-facets/im-results/diagonal-optimum.md) gives exact min-cut optimization for k_i=u_i>=2, and ordinary/released equality iff coronas or isolates at uniform u=2, edgeless at u>=3. [Exact-rank diagnostic](../problems/released-packing-facets/sims/check_uniform_facets.py), 9,084 subset and 19,800 full-neighborhood tests PASS. Not a complete global polytope description; no verified original increment.
+
 <a name="entry-three-path-linear-resolution-agent67"></a>
 ### Linear resolution of 3-path ideals — all bipartite graphs
 
