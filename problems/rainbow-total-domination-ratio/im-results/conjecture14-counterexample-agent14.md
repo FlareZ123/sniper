@@ -93,19 +93,19 @@ where b is the least element of nonempty R. If no such t exists, a(R)=infinity. 
 
 Evaluate the displayed cost for each support subset S with |S|<=11. There are 430,104 such subsets (sum of binomial(19,k) for k=0,...,11). For any S with |S|+|U(S)|>11 no further calculation is necessary; it cannot beat 11. The exact results for support cardinalities 3,...,11 are:
 
-| |S| | Minimum cost |
-|---:|---:|---:|
-|3|3|11|
-|4|4|11|
-|5|5|11|
-|6|6|11|
-|7|7|11|
-|8|8|11|
-|9|9|11|
-|10|10|11|
-|11|11|11|
+| Support cardinality | Minimum cost |
+|---:|---:|
+|3|11|
+|4|11|
+|5|11|
+|6|11|
+|7|11|
+|8|11|
+|9|11|
+|10|11|
+|11|11|
 
-(The first column is just the cardinality index.) For |S|<=2 all costs exceed 10. The independent computation uses only bitmask union, intersection, cardinality, and the strictly decreasing subset recurrence, with 11,418 memoized states. It explicitly asserts that every computed cost with |S|<=10 is at least 11; all skipped cases already exceed 11. See [complete dependency-free Python replay](../sims/conjecture14_counterexample_replay.py), pinned code blob `a74c224c59a51b34a6ffce04182db0bc60d773cb`. Local run on 4 December 2026 independently verified the explicit table (and also a larger 95-vertex variant). This finite computation is an exact proof of the lower bound, not statistical evidence. In particular it allows selected independent vertices even when their neighborhoods are unhit by the support set, so no artificial multiplicity assumption is present.
+ For |S|<=2 all costs exceed 10. The independent computation uses only bitmask union, intersection, cardinality, and the strictly decreasing subset recurrence, with 11,418 memoized states. It explicitly asserts that every computed cost with |S|<=10 is at least 11; all skipped cases already exceed 11. See [complete dependency-free Python replay](../sims/conjecture14_counterexample_replay.py), pinned code blob `a74c224c59a51b34a6ffce04182db0bc60d773cb`. Local run on 4 December 2026 independently verified the explicit table (and also a larger 95-vertex variant). This finite computation is an exact proof of the lower bound, not statistical evidence. In particular it allows selected independent vertices even when their neighborhoods are unhit by the support set, so no artificial multiplicity assumption is present.
 
 It follows that gamma(G)=11.
 
