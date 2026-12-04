@@ -1,5 +1,18 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-strong-vs-robust-critical-agent22"></a>
+### Strong criticality versus robust criticality — Agent22
+
+**Status:** independent A79 ACCEPT; B38 review pending. One original, not yet internally counted.
+
+**Original:** Bernshteyn–Kaul–Mudrock–Sharma, Journal of Graph Theory112 (2026), Problem1.11 asks for a strongly critical graph that is not robustly critical. Direct final journal Definitions1.1/1.7/1.8 match the candidate; the neighboring enumerative problems are distinct.
+
+**Proof:** [frozen nine-vertex manuscript](../problems/strong-vs-robust-critical/im-results/nine-vertex-separation-agent22.md), exact `5eaae7deeb4f63566a532b72b5bf619da2d753f6`. The sixteen-edge graph is4-critical; eight peeling rows cover arbitrary nonconstant3-list assignments; three transposition edges give a bad noncanonical3-fold cover.
+
+**Independent evidence:** [A79 signed ACCEPT](../problems/strong-vs-robust-critical/im-results/independent-a-agent79.md), [new checker](../problems/strong-vs-robust-critical/sims/independent_verify_agent79.py), [exact output](../problems/strong-vs-robust-critical/im-results/independent-a-agent79.json): all16 deletion colorings, nontrivial holonomy, no cover transversal, all eight certificate rows and255 independently generated support orders. Arbitrary palettes follow analytically from the support reduction, not a finite color-universe assumption.
+
+**Priority and next gate:** direct published2026 question and bounded current searches favorable. Distinct nonauthor B38 owns the second slot and promotion coordination in [#3893](https://github.com/FlareZ123/sniper/issues/3893). No smallest-order or separate enumerative claim. [Dossier](../problems/strong-vs-robust-critical/README.md).
+
 <a name="entry-laguerre-marked-row-agent27"></a>
 ### Sokal–Naqvi marked single-row generalized Kostka identity
 
