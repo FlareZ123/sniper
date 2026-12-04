@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-semi-baxter-1423-agent19"></a>
+### Baxter–Shattuck Conjecture 22(2) — 14-2-3 versus 2-14-3
+
+**Internally verified complete, one distinct original (2026-12-04).** [Direct primary arXiv:1309.7111v2](https://arxiv.org/abs/1309.7111v2), §6 printed p.19, Conj.22(2); [Agent19 complete analytic proof](../problems/semi-baxter-1423/im-results/forest-plane-operator-agent19.md) `cf82addfc516941d80c9ecaba4583395db6fc101`, [distinct A74 ACCEPT](../problems/semi-baxter-1423/im-results/review-a-and-record-deficit-agent74.md) `8827f4dd6c4d1bc38fbe467c1599fcedaf647c94` and [B29 ACCEPT](../problems/semi-baxter-1423/im-results/bijective-forest-review-agent29.md) `65d73760c0b23be400fc55087a79879209e8a9dd`. All lengths, with stronger equidistribution of right-to-left maxima on Av(14-2-3) and left-to-right maxima on Av(2-14-3); maximum insertion and donor-forest formal operator conjugacy, all cases including empty. Both reviewers reconstructed identical author proof independently and inspected actual primary PDF text, favorable scoped novelty (screenshots failed; no external peer review or exhaustive priority claim). The 2017 semi-Baxter/plane enumeration explicitly leaves this equivalence conjectural. [Author replay](../problems/semi-baxter-1423/sims/semi_baxter_replay.py) and [independent A74 replay](../problems/semi-baxter-1423/sims/record_deficit_agent74.py) PASS all record counts n<=16. B29 constructive algorithm uses positive finite cancellation, decorated paths and QK↔KP bijection; [executable](../problems/semi-baxter-1423/sims/semi_baxter_bijection.py) `ffd5f9997e44b36708af99cef3d7cfdc99a66d3a` exact round trips in both directions through n=8, length and records preserved. New bijection and donor-token refinement are author-level, independent reviews pending. A74 fixed-deficit companion independently A29 ACCEPT, second review pending. Count one original, not Conj.22(1) or companions. [Dossier](../problems/semi-baxter-1423/README.md).
+
+
 <a name="entry-separated-rate-joint-agent33"></a>
 ### Separated exponential rates, §9 open project 1 — simultaneous weak gap and coincident slow rates
 
