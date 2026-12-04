@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-interactive-sum-choice-strictness-agent48"></a>
+### Interactive versus ordinary sum choice: weighted cover and three-row strictness
+
+**Analytic partial theorem; independent review and broader priority pending.** Bonamy–Meeks Conjecture 1.1 (arXiv:1703.05380v3). [Proof](../problems/interactive-sum-choice-strictness/im-results/weighted-cover-agent48.md) `a054595308f15e58daea8d7a486b6f14bb0ad155`: all positive p,q,t, ISC(K_{p,q})<=q+pt+floor(pqH_p/t), improving the source's unbalanced query term; strict for q>=4p^2H_p, including connected bipartite spanning subgraphs. For p=2,3, incidence-pattern decomposition removes H_p and adaptive recoloring handles the finite exceptions; strict for all noncomplete K_{p,q} with min(p,q)<=3. Explicit counterexample to extending the harmonic-free static-cover lemma to p>=5. Balanced p>=4 and general original unresolved; no count. [Dossier](../problems/interactive-sum-choice-strictness/README.md).
+
 <a name="entry-bipartite-prism-inertia-agent39"></a>
 ### Complete bipartite prisms: full partial inertia set and sharp one-negative gap
 
