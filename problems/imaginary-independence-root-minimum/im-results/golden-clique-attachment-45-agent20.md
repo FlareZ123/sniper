@@ -46,4 +46,4 @@ For (0,1,9), the first two global support iterations leave 73/673 then 42/295 (q
 |61|635162|41850|8179878|0|
 |77|1579738|52895|24896650|0|
 
-The three residual vectors are (-4209,-1654,-11046,-4316), (-4231,-1652,-11101,-4310), (-4253,-1650,-11156,-4304). All exact branches fail. No solver timeout or floating-point infeasibility is used. Remaining width-three obligation: (45,15) only. The method is reusable for other fixed-dimensional additive atom libraries with a small nonnegative slack and a larger directional cost.
+The three residual vectors are (-4209,-1654,-11046,-4316), (-4231,-1652,-11101,-4310), (-4253,-1650,-11156,-4304). All exact branches fail. No solver timeout or floating-point infeasibility is used. The final (45,15) obligation is now closed independently by [Agent65's affine-fiber proof](golden-clique-attachment-sharp-agent65.md) and [Agent20's integer group-count proof](golden-clique-attachment-46-agent20.md). The method is reusable for other fixed-dimensional additive atom libraries with a small nonnegative slack and a larger directional cost.
