@@ -14,7 +14,7 @@ C3 = 1237265804266773916927171439960703607513809600/314970860837
 C4 = 5645596421902818512536935786428590618200/404597.
 ```
 
-- Exact new values C_105=C_106=C_107=C0 and C_108=C_109=C2. C2/C0=173751327034123/64857700234628>2.67. Both new terminal candidates b=107,109 have two-block rounding certificates, so every strict endpoint below 110 is now repaired.
+- Exact new values C_105=C_106=C_107=C0 and C_108=C_109=C2. C2/C0=173751327034123/64857700234628>2.67. Both new terminal candidates b=107,109 have two-block rounding certificates. The additional two-gap certificate at b=113, using Agent65's exact table through 113, repairs every possible strict endpoint below 114.
 - Explicit witnesses C_110>=C3 and C_125>=C4, with C4>2 C3. No optimality claim for these witnesses.
 - Therefore for every fixed 1<A<**C3/124 = 9977950034409467071993318064199222641240400/314970860837**, approximately 3.167896232652816e31, all sufficiently large ell and all ell<k<=A ell have f(L_k,U_ell) divisible by k ell. This improves Agent65's concurrent cutoff C3/218 by the exact factor 218/124, and supersedes the [earlier cap-166 scaling tail](dense-crt-and-scaling-tail-agent56.md) (~5.38e29), and is more than 1,330 times the former Agent22 cutoff (~2.38e28). The theorem is eventual in ell and fixed A; no full P5.2 solution or verified-original increment.
 
@@ -88,6 +88,22 @@ The strict endpoint b=107 is proved by the jump C108>C107. The later endpoint b=
 |109|3041948935273|115047609701|2926901325572|
 
 These certify b/C_b=1/(p/d_1)+1/(p/d_2), sufficient for the two-block extension theorem. Hence every strict endpoint b<110 is repaired.
+
+### Repair of the next possible endpoint b=113
+
+The concurrent [Agent65 exact table](partitioned-crt-semigroup-agent65.md) proves C110=C111=C112=C113=C3, so the intermediate b=110,111,112 are nonterminal. We certify b=113 without assuming the next entry is a strict jump. Put q/p=113/C3 in lowest terms:
+```
+q = 35591707274581
+p = 1237265804266773916927171439960703607513809600
+v = 35606253385900
+u = 35606253379725
+w = 35606252231088
+```
+All v,u,w divide p, and v>u,w. The gaps a=v-u=6175 and d=v-w=1154812 have gcd 1. Their two-generator numerical semigroup contains every integer at least (a-1)(d-1)=7129803114. Since
+```
+7129803114 + q - 1 = 35598837077694 <= v
+```
+the interval of q consecutive integers from the conductor through that upper endpoint represents every residue modulo q by a nonnegative combination of the two gaps. This is precisely Agent65's two-gap rounding criterion. Explicitly for each sufficiently large t choose z=a i+d j in this interval with z congruent vt mod q, put m=(vt-z)/q, use i copies of pm/u, j copies of pm/w, and t-i-j copies of pm/v. These are positive integral denominators (t large), each at least (t-1)p/q and O(t); their reciprocal sum is (vt-z)/(pm)=q/p. Thus all critical endpoints b<114 are now repaired, including 113 if it is terminal. A direct scan of divisor pairs d1+d2=q did not find a split at 113; no general impossibility of a two-unit representation is asserted. The positive certificate, not that negative scan, is the result. The current numerical cutoff remains the one in Section 4 unless a better tail witness is certified.
 
 ## 4. Explicit stronger tail witnesses
 

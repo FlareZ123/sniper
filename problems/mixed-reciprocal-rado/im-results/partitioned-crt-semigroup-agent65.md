@@ -82,7 +82,7 @@ With one gap a, the simpler certificate is gcd(a,q)=1 and a*(q-1)<=v. In particu
 
 **Strict example:** q/p=37/1950. Choose v=78, u=65, w=75. The gaps 13 and 3 have gcd 1 and conductor 24; 24+36=60<=78. Thus every residue class mod 37 is realized, giving the all-t near-mean construction. Yet 37/1950 is not a sum of two unit fractions: every possible pair would have (37x-1950)(37y-1950)=1950^2 with positive factors, and no positive divisor of 1950^2 is congruent to -1950 mod 37. Also no pair of divisors v>u of 1950 satisfies gcd(v-u,37)=1 and (v-u)*36<=v. The exact checker enumerates both finite divisor sets and checks all 37 constructed residues. Consequently this criterion genuinely extends both the two-unit-fraction method and even the arbitrary single-gap method, not just consecutive divisors.
 
-The example is an arithmetic rounding example, not a claimed occurrence as a critical C_b. It supplies a new repair option for future endpoints. The numerical range in Section 1 uses the two-block certificates, not this example.
+[Agent56's explicit b=113 two-gap certificate](critical-mitm-agent56.md#repair-of-the-next-possible-endpoint-b113) now applies this criterion to the actual next possible critical endpoint (gaps 6175,1154812, v=35606253385900); every endpoint b<114 is repaired. The example is an arithmetic rounding example, not a claimed occurrence as a critical C_b. It supplies a new repair option for future endpoints. The numerical range in Section 1 uses the two-block certificates, not this example.
 
 ## 5. Scope
 
