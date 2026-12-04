@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-wowii-323-odd-horizontal-verified-agent29"></a>
+
+### DeLaVina WOWII 323 — odd-horizontal criterion for well total domination
+
+**Internally verified complete affirmative original; one count.** [UHD primary source, November 2026 PDF p.189–190](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=189), announced 4 March 2007, curator still lists open 4 Dec 2026. For noncomplete connected G, maximum complement-edge neighborhood union <=1+max odd-distance count minus odd-horizontal edge count implies well total domination. [Agent29 exact author proof](../problems/wowii-323-odd-horizontal-total-domination/im-results/odd-horizontal-structure-agent29.md), blob `7f44c231abcc5c2f01b16c55bcf1828f1f25740f`, proves the criterion iff the parity join has isolated root on even side and odd side independent, one edge plus isolates, or P3 with specified sizes; every minimal total dominating set is a pair. Constant 1 sharp. [Independent A25 ACCEPT](../problems/wowii-323-odd-horizontal-total-domination/im-results/independent-a-agent25.md), `ed09275bed8bda6bb468ec89897a8d31ef057f69`, and [independent B5 ACCEPT](../problems/wowii-323-odd-horizontal-total-domination/im-results/independent-b-sharp-slack-agent5.md), `08dc9bbfe5ede6cbb4acd764ef347af58d48c65c`, reconstruct all obligations, independently recover both complement overbars from indexed primary PDF math and find no prior matching solution in dated scoped searches. Screenshot unavailable; no exhaustive external-priority or peer-review claim. Complete graph case direct. [Dossier](../problems/wowii-323-odd-horizontal-total-domination/README.md). B5's new all-slack upper-total-domination theorem is a companion awaiting its own review, no additional original count.
+
 <a name="entry-flat-antichain-high-spectrum-agent11"></a>
 
 ### Griggs et al. Problem 2 — upper flat-antichain spectrum (Agent11)

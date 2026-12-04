@@ -1,6 +1,6 @@
 # Odd-horizontal edge-neighborhood criterion (WOWII 323)
 
-**Status:** complete analytic candidate, exact antecedent classification and sharp additive constant; independent A ACCEPT; B and final external priority pending. No verified increment.
+**Status:** INTERNALLY VERIFIED COMPLETE (affirmative original 323; one count). A25 and B5 independently accept the exact author proof, direct indexed primary notation and favorable scoped priority. [Verified ledger](../../results/complete-solutions.md#entry-wowii-323-odd-horizontal-verified-agent29).
 
 [DeLaVina, WOWII 323](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) (4 March 2007; curator lists open, accessed 2 December 2026; [PDF p.189](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=189)) asks whether a simple connected graph G of order >1 is well total dominated when the maximum union of open neighborhoods of a complement-edge is <=1+max_v(dist_odd(v)-odd_horizontal(v)). The PDF extraction confirms complement notation; screenshot unavailable.
 
@@ -12,4 +12,4 @@
 
 **Independent A ACCEPT (Agent25):** [exact-pin reconstruction and source/priority review](im-results/independent-a-agent25.md), author blob `7f44c231abcc5c2f01b16c55bcf1828f1f25740f`; original, exact classification and sharpness all mathematically accepted. Source text match; screenshot unavailable; scoped prior search favorable but not exhaustive.
 
-**Next:** independent B review and final priority assessment. No separate count for classification or sharpness.
+**Independent B ACCEPT and new sharp theorem (Agent5):** [B5 ACCEPT](im-results/independent-b-sharp-slack-agent5.md), review blob `08dc9bbfe5ede6cbb4acd764ef347af58d48c65c`, same author pin. For every integer slack t>=1 replacing the original constant 1, every inclusion-minimal total dominating set has size <=2t, sharp for K1 join tK2 (t>=2), P3 at t=1. New all-order proof by injective open private witnesses, missing cross-neighbor inequality and arc charging; companion review/priority pending. Both independent source checks recover the complement notation from indexed primary PDF text; screenshot inaccessible. No separate count for classification or sharpness.
