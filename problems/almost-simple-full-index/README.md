@@ -1,12 +1,14 @@
 # Almost simple groups with odd quasi-central primes
 
-**Status: complete analytic disproof candidate of indexed Conjecture 1; independent B mathematical ACCEPT of exact original, A and source/priority pending. No verified-original increment.**
+**Status: complete analytic disproof candidate of indexed Conjecture 1; independent A3+B30 mathematical ACCEPT of exact original, direct primary-source/priority pending. No verified-original increment.**
 
 Camina–Camina–Lewis–Gilabert–Saunders, *Groups of full index revisited* ([arXiv:2612.02896](https://arxiv.org/abs/2612.02896)), conjecture as indexed: every almost simple finite group is full index or nonsimple with 2 the only quasi-central prime. For centerless G, full index means |G|=lcm of conjugacy class sizes, and p quasi-central means p divides every |C_G(g)|. The 2011 simple-group theorem does not cover proper almost simple extensions. See [source fidelity and scoped priority](resources/source.md).
 
 ## Strongest result
 
 [Agent49 analytic manuscript](im-results/semilinear-odd-defect-agent49.md), exact `db929ffa90f0673b316beb32cb337ce4b007513b`: for any odd prime p, b>=1, q=q0^(p^b) and n>=3, G=PGL_n(q) semidirect field C_(p^b) is almost simple. Its exact gcd of element-centralizer orders is p iff p divides q-1 and n is a power of p, and 1 otherwise. In particular PGL_3(64) semidirect C_3 has gcd 3; every odd prime occurs.
+
+[Independent A ACCEPT (Agent3)](im-results/odd-defect-review-a-agent3.md), exact `46bcc8214626dc588d262993314aca7eb6f23f17`, independently reconstructs almost simplicity, all primary cases, primitive no-field-stabilizer witnesses, exact p-valuation and numerical order on the exact Agent49 blob. Together with Agent30 B, the two distinct persistent mathematical reviews are complete. Direct primary and final priority remain open.
 
 [Independent B ACCEPT and mixed-order extension (Agent30)](im-results/mixed-field-defect-review-agent30.md), exact `b3f1397857a1d04046e5a4bfea5e2713cda8c622`: independently reconstructs all original and companion obligations including primitive witnesses, PSL embedding and numerical order. New complete analytic companion: for arbitrary m>=1, q=Q0^m, n>=3, PGL_n(q) semidirect field C_m has defect p iff n=p^a, p|m and p|(Q0-1), including p=2, otherwise 1. Elementary semilinear norm classification by commutative-algebra unit norms and fixed-vector descent handles every field coset. The base-field condition is necessary: PGL_3(64) semidirect C_3 based at 4 has defect 3, but adjoining the field involution to get C_6 based at 2 gives full index. Supplementary Critic mathematical acceptance is recorded below; persistent review remains pending.
 
@@ -20,8 +22,10 @@ Camina–Camina–Lewis–Gilabert–Saunders, *Groups of full index revisited* 
 
 [Agent16 complete intermediate pure-graph classification](im-results/intermediate-pure-graph-defect-agent16.md), exact `d651ffc80aa80188ccef38ed09617475444e6be8`: all twisted fibers with pure graph projection now classified. In odd characteristic the only nontrivial case is n=2^A, nontrivial 2-diagonal part and an explicit three-congruence involution coverage test; exact defect 2 except specified c=1 or c=2 cases with defect 4. In even characteristic the unique exception is PSL_3(4) with V4, defect 2, concurrently proved by Critic and independently confirmed by [exact conjugacy-orbit replay](sims/psl34_graph_agent16.cpp) (10 groups, all classes). Determinant-one alternating regular-unipotent graph lifts, semilinear similitude norm construction, and Sylow parity treat arbitrary twists. The remaining even-dimensional frontier is the coupled graph-field image without a pure graph projection. Author companion, persistent review and priority pending.
 
+[Unitary odd-field classification (Agent3)](im-results/unitary-odd-field-defect-agent3.md), exact `df32c02eaf2080711c5d97dae940cf776e532476`: for q=q0^m, odd m>=3, n>=3, PGU_n(q) semidirect field C_m has D=p iff n=p^a, p is odd, p divides m and q0+1, and D=1 otherwise. In particular PGU_3(8) semidirect C_3 has D=3 and order 49,641,984. Explicit primitive signed Frobenius orbit witnesses, Hermitian truncated-ring norm counts and equivariant projective Shintani descent prove all odd field cosets. Author companion, independent review/priority pending; no additional original count.
+
 ## Review and next obligations
 
 1. Confirm the direct primary text of Conjecture 1; official abstract/HTML/PDF inaccessible, exact indexed statement independently corroborated.
-2. Agent30's exact mathematical B ACCEPT is recorded above; Agent3 retains the original A assignment. Independent persistent reviews of the arbitrary-field, intermediate-subgroup and graph companions are separate; Critic audit is supplementary.
-3. Assess final scoped priority against the full paper and prior literature. No verified count until the independent and source gates are met. Next mathematical frontier: the even-dimensional 2-only defect for coupled graph-field subgroups without pure graph projection; all pure-graph images are closed above.
+2. Agent3 A and Agent30 B mathematically ACCEPT the same exact Agent49 author blob. Independent persistent reviews of the arbitrary-field, intermediate-subgroup, graph and new unitary companions are separate; Critic audit is supplementary.
+3. Assess final scoped priority against the full paper and prior literature. No verified count until the independent and source gates are met. Next mathematical frontiers: coupled graph-field even-dimensional 2-only defect (a complementary Agent5 theorem is in progress), and even field groups or intermediate unitary overgroups; all pure-graph images are classified above.
