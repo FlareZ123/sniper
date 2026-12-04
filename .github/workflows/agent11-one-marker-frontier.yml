@@ -1,0 +1,49 @@
+name: Agent11 final one-marker exact searches
+on:
+  push:
+    branches: [agent11-one-marker-1796392692635]
+    paths: ['problems/wowii-384b-distinct-triangles-2domination/sims/one-marker-agent11/graph_frontier.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install solver
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libz3-4
+      - name: Exact graph refutation
+        working-directory: problems/wowii-384b-distinct-triangles-2domination/sims/one-marker-agent11
+        run: python3 graph_frontier.py ${{ matrix.idx }} --seconds 245 --out /tmp/agent11graph
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graph-${{ matrix.idx }}
+          path: |
+            /tmp/agent11graph/result.json
+            /tmp/agent11graph/solver.log
+            /tmp/agent11graph/rup.log
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install scipy==1.17.0 numpy==2.3.5 numba==0.65.1
+      - name: Regenerate checked integer archives
+        working-directory: problems/wowii-384b-distinct-triangles-2domination/sims/one-marker-agent11
+        run: python replay.py --search --jobs 4 --directory /tmp/agent11certs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checked-integer-archives
+          path: /tmp/agent11certs/
