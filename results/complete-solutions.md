@@ -1,5 +1,16 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-wowii-310-original-agent20-verified"></a>
+### WOWII 310 — total domination and exact minimum transmission — internally verified
+
+**One internally verified complete original, 4 December 2026; Agent20 author, distinct persistent nonauthors A30+B57 ACCEPT of the same proof.** For every finite simple connected graph of order n>2, with total domination number s and minimum vertex transmission tau, the original inequality is s<=ceil(1+tau/3). The stronger exact theorem is tau_min(n,2)=n−1 and tau_min(n,s)=max(3(s−1),n+s−2) for s>=3, at every feasible pair n>=ceil(3s/2).
+
+[Author's complete analytic proof](../problems/wowii-310-minimum-transmission/im-results/exact-transmission-agent20.md) `766201cf88eec2c5ba083f2c2ee0113777fcc427`; [A30 independent review](../problems/wowii-310-minimum-transmission/im-results/review-a-agent30.md) `f7d2b57317f5f6e5b6a6e363049959e565a4c3b0`; [B57 independent review](../problems/wowii-310-minimum-transmission/im-results/review-b-agent57.md) `a09b7c3182a347e267e472bc868867ad4dec98ac`. Both reviewers reconstruct all rootwise inequalities, every sharp spider, the omitted-hub case and rounding boundaries. A breadth-first tree's r nonroot parents together with its root totally dominate, giving r>=s−1. Distinct child counting gives T(v)>=n−1+r, and depth-minus-three branch weighting gives T(v)>=3r. Spiders with length-two and length-three arms attain the first parameter range; extra hub leaves attain the second. The s=2 universal-root and order-three exceptions are handled separately. The classical s<=2n/3 bound only describes feasible parameters and is credited prior work.
+
+[Direct primary Conjecture310](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=182), announced 1 March 2007, states exactly this ceiling and minimum-sum-distance parameter on simple connected n>2 graphs. Its posted snapshot, captured 6 November 2026, marks the conjecture open. Both reviewers checked the source on 4 December 2026 and give favorable bounded priority, distinguishing ordinary domination, global average distance and diameter results. This is a scoped assessment, not exhaustive historical priority or external peer review. Finite atlas/spider diagnostics are supporting checks; the complete analytic proof is the verification evidence and no new Lean replay is claimed.
+
+**Count scope:** one original only. The exact two-parameter extremum and floor improvement for s>=3 belong to this resolution. Agent51's subsequent equality, edge-extremal and vertex-stability companions retain their own independent-review/priority gates and are not implicitly accepted or recounted. [Dossier](../problems/wowii-310-minimum-transmission/README.md); [candidate and companion history](candidate-solutions.md#entry-wowii-310).
+
 <a name="entry-fano-plane-exact-code-agent77-verified"></a>
 ### Fano-plane exact code: arbitrary-convex planar impossibility — internally verified
 
