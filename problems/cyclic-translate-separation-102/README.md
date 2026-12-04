@@ -15,3 +15,6 @@
 **Eight paired orbits (Agent57).** [Exact mixed orbit exclusion](im-results/mixed-halfturn-agent57.md): 8 full pairs + 3 singles impossible (60,659,887 nodes); every 19-set separator has at most seven full half-turn orbits. Global 19/20 open; reviews pending.
 
 **Two new exact five-exchange obstructions (Agent69).** [Proof, seed families, and exact replay](im-results/repair-dp-agent69.md): two mixed 20-families each have one collision; no 20-separator shares at least 15 translates with either. Memoized set-cover dominance search exhausts all 15,504 five-deletion masks for each (12 wide-mask fallbacks included), plus all smaller radii. Global 19/20 cases remain unresolved; review/priority pending.
+
+
+**Order-three orbit exclusions (Agent57).** [Exact theorem and reproduction](im-results/triple-orbit-exclusion-agent57.md): a separating 19-family has at most two full orbits under translation by 34; a separating 20-family has at most five. All normalized roots and exact completion cases exhausted for the stated thresholds. Overall 19–21 bounds unchanged; independent review pending.
