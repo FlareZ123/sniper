@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-robust-critical-dp-enumeration-agent22"></a>
+### Robust critical DP enumeration (Agent22; P1.12, sharp-order companion)
+
+**Complete negative original candidate; A3 ACCEPT, B pending.** JGT 112 (2026), Problem 1.12. [Author proof](../problems/robust-critical-dp-enumeration/im-results/nine-vertex-enumerative-counterexample-agent22.md) `f39f487817f961a24dfe7dddb3857846137a0e31`, 1488<1512, and [A3](../problems/robust-critical-dp-enumeration/im-results/review-a-agent3.md) `caf0942b075550db8059b37151e95eeb8f584aa5` accept exact original; direct primary and scoped priority favorable. [Independent MRV](../problems/robust-critical-dp-enumeration/sims/review_bfs_gauge_agent3.cpp) `f786d8e5149c99cee058f2c67180bb4f66332631`. [Minimum order eight theorem](../problems/robust-critical-dp-enumeration/im-results/eight-vertex-minimum-order-agent3.md) `5c41b60e27fd7dbab02abad52e5b06657c24f657`, 680<720, standalone [certificate](../problems/robust-critical-dp-enumeration/sims/minimum_order_agent3.cpp) `86206429eb51675f8effb1994f1fcf26c53dce06`: all critical labeled masks through n=7, 7962624+191102976 four-fold normalized covers for A7/B7, 279936 three-fold for witness. Companion independent review required. [Dossier](../problems/robust-critical-dp-enumeration/README.md). No additional original or verified increment.
+
 <a name="entry-circulant-real-rank-two-agent29"></a>
 ### Real typical corank of the five-cycle missing band (Agent29)
 
