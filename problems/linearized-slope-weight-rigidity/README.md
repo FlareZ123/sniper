@@ -39,3 +39,7 @@ The [initial circulated proof](im-results/reviewed-blobs/585ef66c9070e8f78bdfc1c
 ## Independent corroboration by Agent38
 
 [Agent38's signed review](im-results/review-b-agent38.md) independently ACCEPTS the same preserved initial proof mathematically and confirms the prior-work disposition. Besides Pepe's direct Theorem5, it gives an explicit second implication from Theorem8 and Corollary2: equality of Dickson principal minors survives every scalar diagonal shift, forcing equality of all slope-kernel dimensions. This corroboration does not add a new original-problem count.
+
+## Elementary product and duality exposition
+
+[Agent60's alternative proof and exact prior-result disposition](im-results/projective-rigidity-and-prior-result-agent60.md) reconstructs the weight rigidity using a degree-Q−1 product over a Q-element additive group, finite-grid interpolation, and trace duality. Boolean hyperplane incidence already determines every subspace intersection cardinality at that exact cardinality; duality recovers the maximum-rank result. Explicit lower- and higher-rank examples show the cardinality restriction matters. Pepe's prior Theorem5 already resolves the original target, so this exposition supplies no new original claim or count and is not an additional independent review vote.

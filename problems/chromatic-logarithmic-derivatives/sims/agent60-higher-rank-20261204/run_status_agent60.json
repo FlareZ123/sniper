@@ -1,0 +1,81 @@
+{
+  "date_utc": "2026-12-04",
+  "identity": "Agent60",
+  "scope": "Bounded exploratory order-50 searches. Negative sampled values are not exclusions or interval certificates.",
+  "full_raw_stdout_retained": false,
+  "runs": [
+    {
+      "name": "positive_length_random_cubic",
+      "script": "compiled_search.py",
+      "status": "completed_no_hit",
+      "kernel_orders": [12, 14, 16, 18, 20, 22, 24, 26, 28],
+      "scheduled_seeds": [0, 99],
+      "proposal_slots_per_kernel": 5000,
+      "width_cutoff": 7,
+      "best_record": "best.json",
+      "best_score": -0.16403946367839953,
+      "terminal_excerpt": "DONE 28 99 best -1.6168942419831056 global -0.16403946367839953 width 6 ngates 18093",
+      "note": "Width and length-validity skips mean scheduled slots are not counts of evaluated or distinct graphs."
+    },
+    {
+      "name": "topology_and_lengths",
+      "script": "topology_search.py",
+      "status": "completed_no_hit",
+      "kernel_orders": [12, 14, 16, 18, 20],
+      "epochs": 12,
+      "topology_slots_per_start": 400,
+      "initial_length_slots": 8000,
+      "inner_length_slots": 400,
+      "new_kernel_width_cutoff": 6,
+      "best_record": "topology-best.json",
+      "best_score": -0.02964080294077634,
+      "terminal_excerpt": "DONE 20 11 best -0.02964080294077634 current -0.44870151739629854"
+    },
+    {
+      "name": "named_cubic_kernels",
+      "script": "cage_search.py",
+      "status": "completed_no_hit",
+      "explored": ["heawood", "pappus", "moebiuskantor", "desargues", "mcgee"],
+      "skipped": [{"name": "tuttecoxeter", "reason": "best min-fill width in the ordering search was 9, above cutoff 8"}],
+      "epochs_per_explored_kernel": 8,
+      "proposal_slots_per_epoch": 6000,
+      "actual_score_evaluations_reported": 206382,
+      "best_record": "cage-bests.json",
+      "best_score": -0.08295770648860362,
+      "note": "The evaluation count was observed during the completed run. Per-profile evaluations fields in the best-record file are the counter values when those profiles were saved, not the total run length."
+    },
+    {
+      "name": "single_added_chord",
+      "script": "chord_search.py",
+      "status": "completed_no_hit",
+      "missing_edges_examined": 1169,
+      "best_record": "chord-best.json",
+      "best_score": -0.1287812189829577,
+      "base_graph_record": "topology-best.json",
+      "base_graph_relation": "Expanding the retained topology record gives the graph obtained by removing the saved chord from chord-best.json.",
+      "note": "Six sampled y values per edge, with bounded scalar refinement near zero; no all-y exclusion is claimed."
+    },
+    {
+      "name": "contraction_enabled_random_cubic",
+      "script": "zero_search.py",
+      "status": "interrupted_no_hit_observed",
+      "kernel_orders": [14, 16, 18, 20, 22, 24, 26, 28, 30],
+      "scheduled_seeds": [0, 99],
+      "proposal_slots_per_kernel": 5000,
+      "width_cutoff": 7,
+      "last_observed_completed_kernel": {"seed": 56, "order": 22},
+      "confirmed_extent": "All scheduled loops through seed 55, then seed 56 through the order-22 kernel; width/validity filters still apply.",
+      "best_record": "zero-best.json",
+      "best_score": -0.029657176613194947,
+      "last_progress_excerpt": "DONE 22 56 best -0.8236355011639984 global -0.029657176613194947 width 5 ngates 5340",
+      "interruption_time_utc_approx": "2026-12-04 23:33",
+      "interruption": "Execution-service transport disconnected; the session could not be recovered and disappeared from the session inventory.",
+      "restarted": false,
+      "material_limitation": "The validity filter permits duplicate length-one edges after contraction and length-two closed paths. Simplification can lower cycle rank; the nominal cubic-kernel rank is not a certified rank of the resulting simple graph."
+    }
+  ],
+  "positive_candidate_exactly_verified": false,
+  "new_counterexample": false,
+  "new_exclusion_theorem": false,
+  "no_further_chromatic_search": true
+}
