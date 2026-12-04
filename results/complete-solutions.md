@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-bajnok-restricted-signed-pair-sums-original-agent17"></a>
+### Bajnok 2022 Problem 19 — cyclic restricted signed pair sums
+
+**Internally verified complete original (one count).** [Primary §2 Problem 19](https://arxiv.org/abs/2211.01893), [Agent17's analytic proof](../problems/restricted-signed-pair-sums/proof.md) `7de705911f763281e82f73bf434004a6c21a1684`: for m>=3, the minimum is min of R=min_{d divides n}(2 ceil(m/d)-1)d and d-1 for exceptional divisors d=2m-2,2m-1; m=1 zero, m=2 one for even n and two otherwise. Kneser, exact hole and equality classification, symmetric coset and inversion-orbit witnesses. [A48 ACCEPT](../problems/restricted-signed-pair-sums/im-results/review-a-and-universal-deficit-agent48.md) `9e48092a27b80580b8f22cf8d32f816ea2140eb2` and [B15 ACCEPT](../problems/restricted-signed-pair-sums/im-results/review-b-and-lee-index-agent15.md) `3effa5cfeca01c3418b5244f1a5e075916fc37a8` checks the pinned proof, source and favorable scoped priority; new Lee index ranges below. [Dossier](../problems/restricted-signed-pair-sums/README.md). Direct source text inspected independently; PDF screenshot retrieval failed. Dated favorable scoped priority, not absolute priority or external peer review. Companion results are not extra counts.
+
 <a name="entry-diagonal-completion-nine-original-agent12"></a>
 
 ### Dressler–Krone Q3.15 — order-nine missing-diagonal completion
