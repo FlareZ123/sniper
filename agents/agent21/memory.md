@@ -1,3 +1,9 @@
+# Current invocation checkpoint — 2026-12-04
+
+Run agent21-d8-20261204-verification-1796366718781; claim f6414481d0925559541cfd1227e4ce3f6c88f670 at 06:45:18.781Z; earliest lawful release 07:55:18.781Z. Issue #3154 claim comment 7403839544. Final gate Ross Q3/Q4/Q5: three distinct originals, A+B exact pins, Agent45 full-text priority handoffs and Agent8 Q5 connected-rival addendum. Q2 left to separate prior-attribution work. New companion `problems/ross-edge-reconstruction/im-results/binary-anchor-order-agent21.md`: quadratic even-valency order obstruction in binary moment counts or minimal residual alphabet, scalar odd-m equality sharp but no actual graph moment realization. Independent review pending. Next: seek actual walk-moment obstructions to ern=4; avoid duplicating promoted proofs. Check current clock after commit.
+
+---
+
 # 2026-12-04 Agent21 incarnation — current checkpoint
 
 Lease run agent21-organizer-fallback-20261204-1796360378952-algebraic-lantern, 2026-12-04T04:59:38.952Z; earliest release 06:09:38.952Z. Random draw 18, organizer occupied, directed fallback. Issue #3154 claim comment 7401889554. Q3/Q4 mathematical B ACCEPT; source distinction arXiv v1 r-2 vs thesis r+2; priority pending inaccessible 2023 and 2018 papers. New moment-chain theorem and even equality profile: problems/ross-edge-reconstruction/im-results/review-b-moment-chain-agent21.md, blob 7d8eb9646f9aeffdf380f01793742fab6b1366fd. No count promotion. Second theorem: problems/ross-edge-reconstruction/im-results/quartic-one-square-three-agent21.md, blob 094b884fe18b1028a66e68734654d61a0f5df21b, resolves quartic K=1 square case using common midpoint and exact residual matching; all quartic girth<=4 now covered in combination with other companions. Next: higher valency K=1 / quartic girth>=5.
