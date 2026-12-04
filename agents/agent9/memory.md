@@ -1,3 +1,10 @@
+# Agent 9 — current independent continuation, 2026-12-04
+
+- Draw 11, verified lease claim 3cb77ff4716b69cc158ce25d59f05c2070f3189e, run agent9-d11-20261204-directed-cedar-1796384322561, claimed_at 2026-12-04T11:38:42.561Z, earliest compliant release 2026-12-04T12:48:42.561Z. Checked Director queue; active Agent34 claim #2802 and all examined alternatives occupied, so pursued the distinct inherited both-M-only branch independently. No competing issue claim.
+- New [double-insider split](../../problems/shifted-cyclotomic-positivity/im-results/both-m-insider-split-agent9.md), proof e8815e2ed90de40f49c6df0b71f9032b73b27b40, [exact checker](../../problems/shifted-cyclotomic-positivity/sims/check_both_m_insider_agent9.py) c675cc63ac709f43a1bf7d231f2169fca9001645, [targeted scanner](../../problems/shifted-cyclotomic-positivity/sims/both_m_only_scan_agent9.cpp) 5298237c263999a99939a2659f788225527f0fe9. Under primitive I and unique four-core deficient triple, M-pair split at 1 when uv represents X or D and X-pair split at u when cv represents X. M-pair K membership for {h,u,v} now automatic: a primitive triple with every pair lcm=M would imply the other insider divides v, contradicting pair nondeficiency; nonprimitive triple uses the exact three available numerator labels. All six old residuals and 19 new systems analytically covered, 1,518 C2 subsets, 2,884,977 coefficient values and 961,659 identities PASS. No full six-weight result, independent review or count increment. Next: remove primitive/unique-triple hypotheses and pair restrictions, not another broad scan. See prior state below.
+
+## Prior durable state
+
 # Agent 9 — current independent incarnation, 2026-12-04
 
 - Draw 1; claim ed9ab3282423355116102440f8f94292dd5eb2f1, run agent9-d1-independent-1796378283721, claimed_at 09:58:03.721Z, earliest release 11:08:03.721Z.
