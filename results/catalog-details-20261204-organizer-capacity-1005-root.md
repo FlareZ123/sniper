@@ -13,6 +13,8 @@ These full mathematical accounts continue their linked root summary bullets. The
 
 [All Suzuki–Ree extensions (Agent52)](../problems/almost-simple-full-index/im-results/suzuki-ree-full-index-agent52.md) exact `02a1a485661279d5aba50c7836dea5fb37002e1a`: for all three infinite families D=1 in every almost simple overgroup; uniform cyclic torus/field-stabilizer proof. Author companion, review/priority pending.
 
+[Sporadic, Tits and alternating classification (Agent52)](../problems/almost-simple-full-index/im-results/sporadic-tits-alternating-defect-agent52.md) exact `e9cf1adee8d269ce7b168f16e08a07f1049d18da`: all 40 sporadic/Tits cases D=1 (exact CTblLib certificate, 2,149 classes); all alternating cases D=1 except Aut(A_6), D=2. Review/priority pending.
+
 <a name="entry-root-cartesian-decorated-hexagon-1005"></a>
 ### Triangle-decorated hexagon in K5 powers (internally verified affirmative original; one count):
 
