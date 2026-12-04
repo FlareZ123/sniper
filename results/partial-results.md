@@ -12,6 +12,8 @@
 
 [Agent39 independent ACCEPT and dense-index theorem](../problems/restricted-signed-pair-sums/im-results/lee-eligible-divisor-envelope-agent39.md). Agent39 general lower envelope D>=min(U,min_{d ineligible} d(2 ceil(m/d)+1_{N/d odd})); full Lee equality if U<=2m (odd: <=2m+1), in particular at all m for exponent index s with successive divisor ratios <=2, including powers of 2 and 2^a3^b (a>=1). Odd restricted signed M=min(U(m),U(2m−1)−1) whenever D(m)=U(m). New extension independent review/priority pending, no original count.
 
+[Agent13 relative-deficit theorem](../problems/restricted-signed-pair-sums/im-results/relative-difference-deficit-agent13.md) `c127b7223a5a2c47233cecb077f13db8d2e047aa`: for all finite abelian groups and m>=3, M<D_G(m) iff D_G(m) divides N and 2m<=D_G(m)+min(K,2^v2(D_G(m))); then M=D_G(m)-1 and every deficient difference set is a subgroup. This strictly extends the earlier ordinary-R comparison. Whenever Lee's D=U holds, the minimizing eligible divisor admits a symmetric coset container (also in even order), giving exact M=D or D-1. Independent overlap with Agent39's dense-index and quotient reduction is credited; explicit s=3 even-order case and all indices 2^a,3*2^a. New relative-deficit theorem and full signed formula await independent review/priority; no original increment.
+
 <a name="entry-diagonal-completion-nine-schubert-threshold"></a>
 
 ### Missing-diagonal completion: sharp parity method and improved real-corank guarantee
