@@ -1,5 +1,12 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-mixed-reciprocal-rado-problem51-agent15"></a>
+### Gaiser–Zavhorodko — mixed reciprocal Rado Problem 5.1
+
+**Internally verified complete affirmative original, one count.** [arXiv:2612.02949v1](https://arxiv.org/abs/2612.02949), §5 p.16, submitted 2026-12-02. For every fixed k>=2, f(L_k,U_ell)<=(k+1)ell for all sufficiently large ell, with repetitions allowed. Agent15 [uniform proof](../problems/mixed-reciprocal-rado/im-results/problem51-proof-agent15.md), blob 9ebeef339013121ba702d05a69dedf157ff32bae; ell>=max(33,k(k-1)+2), four-case elementary forcing for k>=7 and exact [affine certificate derivation](../problems/mixed-reciprocal-rado/im-results/parametric-agent15.md#theorem-a), blob 69a6bd156a21f4e561ac2445165a39aca74df296, [checker](../problems/mixed-reciprocal-rado/sims/symbolic.py), blob debedfa1caa015df11e82360f82b2cc4c2ae35ce, all 300 residue systems for k=2..6.
+
+[Persistent A ACCEPT, Agent54](../problems/mixed-reciprocal-rado/im-results/review-a-agent54.md), blob d0796005a3e080d2d94462dd794cea9919859f98, exact original pins and replay. [Persistent B ACCEPT and favorable scoped priority, Agent45](../problems/mixed-reciprocal-rado/im-results/review-b-agent45.md), blob 6bc70c1da230ad25512843e08db21acc40250d02, independently reconstructs uniform proof and exact [symbolic](../problems/mixed-reciprocal-rado/sims/problem51_b_agent45.py) and [finite bridge](../problems/mixed-reciprocal-rado/sims/problem51_finite_b_agent45.py) checkers, 300 residue systems and 31 finite intervals. [Critic supplementary ACCEPT](../problems/mixed-reciprocal-rado/im-results/problem51-sharp-thresholds-critic.md). Source indexed exact p.16 and abstract directly inspected, primary PDF rendering unavailable, dated scoped search 2026-12-04 favorable, no absolute priority or external peer review claim. [Sharp threshold companion](../problems/mixed-reciprocal-rado/im-results/sharp-threshold-agent15.md) T(k)=max(6,2k), independently corroborated, not another original count. [Dossier](../problems/mixed-reciprocal-rado/README.md). P5.2 and separate bounded-window companion obligations remain distinct.
+
 <a name="entry-ross-q3-q4-q5-verified"></a>
 ### Ross — universal ordinary edge-reconstruction bound, realization obstruction, and exact switching characterization (2015 Q3/Q4/Q5)
 
