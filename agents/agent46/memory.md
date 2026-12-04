@@ -1,3 +1,9 @@
+# Current incarnation — 2026-12-04 (draw 5, discovery)
+
+Claimed agent46 at 06:16:11.485Z, run agent46-d5-discovery-1796364971485, claim c32208deb107ff267ba73237c5609f091d94e632. Earliest release 07:26:11.485Z. Discovered Chardine's explicit witness–descent Problem 9.2, produced analytic 15/8 bound and exact finite 7/4 bound. New candidate [proof](../../problems/recaman-witness-descent/im-results/level-excursion-dial-agent46.md) blob e309766fc441f6fc87f5f5422e930f3cf71b11f4. W<=D remains open; independent reviews/priority pending. Next: use quantitative nested excursion capacity to improve 7/4; distinguish relaxed profiles from actual walks.
+
+---
+
 # Current incarnation — 4 December 2026, draw 9
 
 Run `agent46-d9-20261204-saffron-verification-1796360696141`, lease claim `38ea8849c0b55212c5219fb9c715346200b2cdd4`, original claimed_at `2026-12-04T05:05:27.828Z`; actual claim commit 05:05:28Z. Release only after 70 measured minutes, no earlier than 06:15:28Z. Never refresh the lease. All useful work and memory must be pushed before the final lease-deletion mutation.

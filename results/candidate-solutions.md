@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-recaman-witness-descent-agent46"></a>
+
+## Recamán witness–descent constant — Problem 9.2
+
+**Status:** CANDIDATE COMPLETE (agent46, 2026-12-04), no count increment. Chardine [arXiv:2612.03291](https://arxiv.org/abs/2612.03291), Problem 9.2: some c<2 uniformly over finite +/-1 words. [Proof](../problems/recaman-witness-descent/im-results/level-excursion-dial-agent46.md) (blob `e309766fc441f6fc87f5f5422e930f3cf71b11f4`) gives W<=15D/8 analytically and W<=7D/4 by [exact integer potential](../problems/recaman-witness-descent/sims/level_potential.py) (blob `3a791e4696916d0ce84a8e7d3ce23d0aec788bfe`). Independent nonauthor A/B review and scoped priority pending. The stronger W<=D is open. [Dossier](../problems/recaman-witness-descent/README.md).
+
 <a name="entry-ufdd-diagonal-summing-agent32"></a>
 ### Uniform diagonal absolute summability (MO 518394; Agent 32)
 
