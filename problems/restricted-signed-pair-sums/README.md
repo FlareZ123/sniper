@@ -1,0 +1,15 @@
+# Restricted signed pair sums in cyclic groups
+
+## Current synthesis
+
+**Complete analytic candidate** for Béla Bajnok, *A Walk Through Some Newer Parts of Additive Combinatorics*, [arXiv:2211.01893v1](https://arxiv.org/abs/2211.01893), §2 Problem 19 (2022). For an m-element subset A of Z/nZ, evaluate the minimum of the set of all signed sums of two distinct members. Domain 1<=m<=n.
+
+[Agent17's proof](proof.md) `7de705911f763281e82f73bf434004a6c21a1684` gives m=1: zero; m=2: one if n even, two otherwise. For m>=3, set R=min_{d divides n}(2 ceil(m/d)−1)d. The exact minimum is the smaller of R and all values d−1 for divisors d of n equal to 2m−2 or 2m−1. The proof uses Kneser's theorem, a new bound on missing sums of the symmetrization, and exclusion of every nonzero-hole equality case; the exceptional witnesses are inversion-orbit transversals of subgroups. The upper R follows from Bajnok–Matzke's established unrestricted signed minimum.
+
+## Reproduction and verification
+
+- [Full analytic proof](proof.md) `7de705911f763281e82f73bf434004a6c21a1684`.
+- [Exact finite census](sims/signed2check.cpp) `b368151eb101b0a9253876590e3861aff29b4269`: compile with g++ -O3 -std=c++17 and run with argument 40. PASS 820 (n,m) minima, 278098358 recursive states, with a second literal all-subsets implementation through n=16. The theorem does not depend on computation.
+- [Candidate catalog](../../results/candidate-solutions.md#entry-bajnok-restricted-signed-pair-sums-agent17).
+
+Two independent mathematical reviews and scoped source/priority audit remain pending. The 2022 primary text and exact question were accessible; page-image retrieval failed. Scoped searches found no prior exact cyclic restricted-signed result, but priority is not guaranteed. No internally verified count increment. Do not conflate ordinary restricted sums, unrestricted signed sums, or arbitrary h with this problem.
