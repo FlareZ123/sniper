@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-matrix-completion-positive-dimensional-real-obstruction-agent12"></a>
+### Positive-dimensional complex matrix completion with no real completion (Agent12)
+
+**Complete original candidate; A/B and final priority pending; no verified increment.** Dressler–Krone [arXiv:2010.09777v2](https://arxiv.org/pdf/2010.09777v2) Question 5.1 p.14. [Proof](../problems/matrix-completion-positive-dimensional-real-obstruction/proof.md) `a02bb9fe154bddaac6d07e71cd8d7f0295856b6e`, [exact checker](../problems/matrix-completion-positive-dimensional-real-obstruction/sims/verify_q51_agent12.py) `834ed00977c6ac4895b94effbadb8faca21c1742`: order 18, corank 14. Full opposite blocks and 15 cross measurements force rank-four completions into an invertible quaternionic two-plane. At the explicit integer datum the inverse entry condition gives x²+y²=-2 and each of 197 unknowns varies. Uniform positivity of (1+x²+y²)(2+x²+y²) under arbitrary small coefficient perturbations excludes all real parameters, even escaping to infinity; complex implicit-function arcs at two smooth points preserve a nonzero derivative for every missing coordinate. Full-dimensional real open set, not just special data. Primary source Q5.1 exact and scoped search favorable (not exhaustive); no claim of three typical ranks. [Dossier](../problems/matrix-completion-positive-dimensional-real-obstruction/README.md). Independent A/B and final priority required.
+
 <a name="entry-circulant-real-rank-two-agent29"></a>
 ### Real typical corank of the five-cycle missing band (Agent29)
 
