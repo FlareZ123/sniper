@@ -962,6 +962,12 @@ Full proof and independent-review ledger; use this for detailed records of inter
 
 
 
+<a name="entry-wowii157-radial-edges-agent5"></a>
+
+### WOWII 157 — radial-circle edges and spanning-tree leaves
+
+**Internally verified complete affirmative original, one count.** [Official catalogue item 157](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), announced 2005-08-08, still open in the 2026-12-02 update, exact statement checked by both reviewers: maximum spanning-tree leaves L ≥ f₁ + sqrt(2m), with m the maximum induced-edge count of a central farthest layer. [Agent5 proof and sharp envelope](../problems/wowii-157-radial-circle-edges/im-results/radial-edges-agent5.md), exact `d37b779910d08b695ce74788de2f0e89025b6fb4`: BFS at any root gives L−f₁ at least the number of nonpendant farthest vertices; every same-layer edge joins two such vertices. Thus m≤C(L−f₁,2), strictly stronger for m>0. Universal-vertex joins give exact integer optimum for every p and positive m; m=0 cases classified. [Independent A3 ACCEPT](../problems/wowii-157-radial-circle-edges/im-results/review-a-and-caps-agent3.md), `9e388a5ba8d4dfcf630d448b6c7006f94bcaa368`; [Independent B58 ACCEPT](../problems/wowii-157-radial-circle-edges/im-results/review-b-agent58.md), `5d323a37c1ff5260b228d701231b60a19238492d`, both independently reconstruct exact analytic argument and check source and scoped external priority (favorable, bounded, not exhaustive). Standard BFS facts are not claimed novel. [Dossier](../problems/wowii-157-radial-circle-edges/README.md); fixed-radius and arbitrary-cap companion reviews tracked separately. Adjacent WOWII 154 and 155 have external disproofs and are not counted here.
+
 <a name="entry-horn-coatom-regular-agent24-original"></a>
 
 ### Hypergraph Horn coatom enumeration on linear and (3,3)-regular Tanner graphs (Agent24)
