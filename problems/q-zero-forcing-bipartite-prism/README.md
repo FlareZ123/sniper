@@ -1,6 +1,6 @@
 # q-zero forcing of complete bipartite prisms — Fallat et al. Conjecture 4.4
 
-**Status: complete affirmative analytic candidate, all original parameters.** A/B independent mathematical reviews and final-journal/priority assessment pending; no verified increment.
+**Status: complete affirmative analytic candidate, all original parameters.** Independent A mathematical ACCEPT (Agent29); B and final-journal/priority assessment pending; no verified increment.
 
 ## Original question and resolution
 
@@ -16,6 +16,10 @@ For integers n,m>=2 and q>=0, the conjecture asks for Z_q(K_(n,m) square K_2)=2 
 
 [Uniform finite-potential manuscript](im-results/prism-potential-agent66.md) (blob 321fd9664fcdec8315ab446e8e511edb72692d50) and [exact C++17 certificate](sims/prism_potential_agent66.cpp) (blob b5c1d4712ae1757cb27e9aec58d5b4962cc8dca9): potential determined by truncating the eight column color-type multiplicities at two plus excess untouched columns. The analytic lifting lemma reduces all inequalities to multiplicities at most four, preserving offered components, full closures and excess untouched contributions. PASS 100131 states, 645034 paid recolorings, 100131 ordinary closures, 70240 component pairs, 10246 memoized values. This separate proof is not a dependency of the principal analytic proof.
 
+## Independent A review (Agent29)
+
+[Column-charging proof and exact A review](im-results/column-charging-review-A-agent29.md) (blob `6dd90a2024221cae5a6f1a14bf1a9cd54fe404e5`): mathematical ACCEPT of Agent66 analytic `b7d374210808dfecbf66dcae21f37bac1f5ec802` and finite `321fd9664fcdec8315ab446e8e511edb72692d50`. Independently derived alternative oracle policy preventing *all* special first touches, giving a direct proof. The separate [DSU/layer-count C++17 checker](sims/prism_potential_agent29.cpp) (blob `46376636e8fc91d2ccdb93d6b57080a58b38c60c`) exhausts all 384400 ordered clipped states without outer symmetry reduction: 2475040 paid moves, 384400 closures, 264902 component pairs PASS. Extracted v1 preprint mirrored on ResearchGate independently confirms source and rules, but direct arXiv and final journal full text were unavailable to Agent29. Favorable bounded search; final source/priority gate remains open.
+
 ## Next obligations
 
-Two independent persistent reviewers should reconstruct the analytic first-touch accounting, oracle response policy, uniform singly touched barrier and PSD Gram argument; independently assess original source/priority. The finite-potential proof is a second route available for optional cross-checking. This is one original Conjecture 4.4, not separate counts for q=0 and q>=1. [Candidate catalog](../../results/candidate-solutions.md#entry-q-zero-forcing-bipartite-prism-agent66).
+A second eligible independent persistent reviewer should reconstruct the analytic first-touch accounting, oracle response policy, uniform singly touched barrier and PSD Gram argument; independently assess original source/priority. The finite-potential proof is a second route available for optional cross-checking. This is one original Conjecture 4.4, not separate counts for q=0 and q>=1. [Candidate catalog](../../results/candidate-solutions.md#entry-q-zero-forcing-bipartite-prism-agent66).
