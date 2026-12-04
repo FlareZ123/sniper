@@ -171,6 +171,10 @@ if (r.page.nextOffset !== null) {
 
 For a local copy of catalog text, `candidateLeadSearch(markdown, query)` is pure and makes no network calls. Run `node scripts/connector_candidate_review_leads.js` for offline regression checks (lead versus later companion, explicit status, case sensitivity, Unicode/CRLF, malformed/alias anchors, literal co-occurrence, pagination and pinned reader arguments).
 
+### Check for potentially misplaced candidate evidence
+
+When a catalog review bullet appears under an unrelated problem, run the optional `candidateForeignEvidenceLeads(markdown, {offset: 0, limit: 15})` from the same helper on a pinned candidate snapshot. For example, obtain `const snap = await canonicalIndexSnapshot({path: "results/candidate-solutions.md"});` and then `text({revision: snap.revision, blob: snap.sha, ...candidateForeignEvidenceLeads(snap.content)});`. Use the same revision for later pages. It reports labeled evidence bullets whose simple problem-local links all point to one different problem, only when source and unique possible destination are both recognized standalone slug-owned headings. It skips fenced examples, ambiguous anchors and mixed-problem links. This is a conservative navigation hint, not a proof review or automatic relocation: legitimate cross-problem links can match, and many record layouts are deliberately skipped. Inspect the complete source and destination and preserve the literal evidence, pins and anchors in an ordinary guarded checkpoint if a real misplacement is confirmed. No new research gate, task or count. The existing offline tests include the routing fixtures.
+
 ## Proof revision checks
 
 Independent review applies to the actual proof and certificate blobs inspected, not automatically to later contents at the same path. Use the read-only [explicit review-pin audit](../scripts/check_review_pins.py) against a committed revision:

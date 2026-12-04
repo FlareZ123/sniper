@@ -156,4 +156,59 @@ async function testCandidateReviewLeads(){
   return "PASS: immutable reader arguments, exact snapshot metadata, pinned links and pagination guards";
 }
 
-if(typeof module!=="undefined"){module.exports={candidateLeadSearch,candidateReviewLeads,testCandidateLeadSearch,testCandidateReviewLeads};if(require.main===module)(async()=>{console.log(testCandidateLeadSearch());console.log(await testCandidateReviewLeads());})().catch(e=>{console.error(e);process.exitCode=1;});}
+// Advisory detection of potentially displaced, single-problem evidence bullets.
+function candidateForeignEvidenceLeads(markdown,{offset=0,limit=15}={}){
+  if(typeof markdown!=="string"||markdown.includes("\0")||markdown.startsWith("version https://git-lfs.github.com/spec/v1")||!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>30)throw Error("Supply ordinary catalog text, offset >= 0 and limit 1..30");
+  const lines=markdown.split(/\r\n|\n|\r/),shown=[],markers=[],counts=new Map(),positions=new Map();
+  let fence=null;
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i],m=/^ {0,3}(`{3,}|~{3,})/.exec(l);
+    if(fence){shown[i]=false;if(m&&m[1][0]===fence[0]&&m[1].length>=fence.length&&!l.slice(m[0].length).trim())fence=null;continue}
+    if(m){shown[i]=false;fence=m[1];continue}shown[i]=true;
+    for(const a of l.matchAll(/<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"><\/a>/g)){markers.push({anchor:a[1],literal:a[0],i});counts.set(a[1],(counts.get(a[1])||0)+1);positions.set(i,(positions.get(i)||0)+1)}
+  }
+  const slugs=l=>[...new Set([...l.matchAll(/\]\(\.\.\/problems\/([a-z0-9][a-z0-9-]*)\/[^()\s]+\)/g)].map(m=>m[1]))];
+  const anchorOwns=(anchor,slug)=>anchor==="entry-"+slug||anchor.startsWith("entry-"+slug+"-");
+  const heading=l=>/^ {0,3}(#{1,6})[ \t]+/.exec(l);
+  const records=[],skips=[];
+  for(let j=0;j<markers.length;j++){
+    const m=markers[j],i=m.i;let end=markers[j+1]?.i??lines.length;
+    if(counts.get(m.anchor)!==1||positions.get(i)!==1||lines[i].trim()!==m.literal){skips.push(m.anchor);continue}
+    let h=i+1;while(h<end&&(!shown[h]||!lines[h].trim()))h++;
+    const level=h<end?heading(lines[h]):null;if(!level){skips.push(m.anchor);continue}
+    for(let k=h+1;k<end;k++){if(!shown[k])continue;const hd=heading(lines[k]);if(hd&&hd[1].length<=level[1].length){end=k;break}}
+    const body=lines.findIndex((l,k)=>k>h&&k<end&&shown[k]&&slugs(l).length);
+    if(body<0){skips.push(m.anchor);continue}
+    const ss=slugs(lines[body]);
+    if(ss.length!==1||!anchorOwns(m.anchor,ss[0])){skips.push(m.anchor);continue}
+    records.push({anchor:m.anchor,slug:ss[0],anchorLine:i+1,body,end});
+  }
+  const destinations=new Map();
+  for(const r of records){if(!destinations.has(r.slug))destinations.set(r.slug,[]);destinations.get(r.slug).push(r)}
+  const hits=[];
+  for(const r of records)for(let k=r.body+1;k<r.end;k++){
+    const l=lines[k];if(!shown[k]||!/^-\s+\*\*(?:Independent|Proof|Evidence|New|Complete|Review|Source|Scope|Certificate|Diagnostic)\b/i.test(l))continue;
+    const ss=slugs(l);if(ss.length!==1||ss[0]===r.slug)continue;
+    const dest=destinations.get(ss[0]);if(dest?.length!==1)continue;
+    hits.push({line:k+1,underAnchor:r.anchor,underSlug:r.slug,foreignSlug:ss[0],possibleDestinationAnchor:dest[0].anchor,possibleDestinationLine:dest[0].anchorLine,preview:Array.from(l).slice(0,320).join("")});
+  }
+  if(offset>hits.length)throw Error("Offset exceeds hint count");
+  return {structure:{visibleAnchors:markers.length,recognizedSlugOwnedHeadings:records.length,skippedAnchors:skips.length},page:{offset,limit,total:hits.length,nextOffset:offset+limit<hits.length?offset+limit:null},entries:hits.slice(offset,offset+limit),note:"Advisory structural hints only: single foreign problem in a labeled evidence bullet under a different, uniquely slug-owned heading, with exactly one recognized destination. Intentional cross-problem references can match. Inspect complete records and exact evidence before relocating; no match is not a clean bill of health. No status, review, assignment, or solution-count decision."};
+}
+
+function testCandidateForeignEvidenceLeads(){
+  const m=(n,a="name")=>`<a ${a}="entry-${n}"></a>`;
+  const link=(slug,f="proof")=>`[${f}](../problems/${slug}/${f}.md)`;
+  const base=[m("alpha-agent1"),"### Alpha",link("alpha"),"- **Independent A:** "+link("beta","review-a"),"- **Proof:** "+link("beta")+"; compare "+link("alpha"),"```md","- **Proof:** "+link("beta"),"```",m("beta-agent2","id"),"### Beta",link("beta"),"## Unanchored next section","- **Proof:** "+link("alpha")].join("\r\n");
+  let r=candidateForeignEvidenceLeads(base);
+  if(r.page.total!==1||r.entries[0].underSlug!=="alpha"||r.entries[0].possibleDestinationAnchor!=="entry-beta-agent2"||r.entries[0].line!==4)throw Error("Foreign evidence scope regression");
+  const more=base+"\n"+m("beta-agent3")+"\n### Beta companion\n"+link("beta");
+  if(candidateForeignEvidenceLeads(more).page.total)throw Error("Ambiguous destination must not be suggested");
+  if(candidateForeignEvidenceLeads(base+"\n"+m("alpha-agent1","id")+"\n### Duplicate\n"+link("alpha")).page.total)throw Error("Duplicate source anchor accepted");
+  if(candidateForeignEvidenceLeads(base.replace("entry-alpha-agent1","entry-unrelated")).page.total)throw Error("Unowned source accepted");
+  if(candidateForeignEvidenceLeads(base,{offset:1,limit:1}).entries.length)throw Error("Pagination regression");
+  let refused=false;try{candidateForeignEvidenceLeads(base,{limit:31})}catch{refused=true}if(!refused)throw Error("Bounds ignored");
+  return "PASS: misplaced single-slug evidence, fenced/unanchored/mixed-link exclusion, duplicate and ambiguous destination rejection, CRLF/alternate anchor, pagination bounds";
+}
+
+if(typeof module!=="undefined"){module.exports={candidateLeadSearch,candidateReviewLeads,testCandidateLeadSearch,testCandidateReviewLeads,candidateForeignEvidenceLeads,testCandidateForeignEvidenceLeads};if(require.main===module)(async()=>{console.log(testCandidateLeadSearch());console.log(testCandidateForeignEvidenceLeads());console.log(await testCandidateReviewLeads());})().catch(e=>{console.error(e);process.exitCode=1;});}
