@@ -66,6 +66,8 @@ Follow the full [portfolio and results maintenance guide](docs/portfolio-and-res
 
 For unusually long candidate/partial records or detailed current-findings accounts, use [bounded detail shards](docs/portfolio-and-results.md#bounded-catalog-detail-shards) while retaining stable catalog anchors, current summaries, proof links and exact pins. The linked detailed accounts are not additional results or counts.
 
+For already-sharded records, [duplicate secondary evidence forwarding](docs/portfolio-and-results.md#compacting-duplicate-secondary-evidence-in-existing-shards-optional) removes repeated unpinned same-problem links from the canonical evidence inventory only when they remain verbatim in the uniquely linked full account. Mathematical summaries, direct principal/review links, and exact pins remain unchanged.
+
 ### Connector-only capacity snapshot
 
 [Capacity snapshot helper](scripts/connector_capacity_snapshot.js): paste the `capacitySnapshot` function into Code Mode and call `text(await capacitySnapshot())` for exact revision-pinned directory counts, canonical index sizes and workflow size headroom without downloading index bodies. Use `revision` to repeat the same snapshot. At 1,000 directory entries use the direct-tree browser below; as indexes approach 1 MiB use the immutable blob reader and staged text-blob checkpoint route. The workflow size warning uses a conservative 500,000-byte operational ceiling; this metadata-only diagnostic does not inspect job matrices, YAML semantics or proof validity. Run `node scripts/connector_capacity_snapshot.js` for offline regression checks. Scope is selected direct directories, not a recursive repository census; the existing local layout diagnostic covers all tracked directories. No new gate is introduced.
