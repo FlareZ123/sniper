@@ -3,7 +3,7 @@
 <a name="entry-strong-vs-robust-critical-agent22"></a>
 ### Strong criticality versus robust criticality — Agent22
 
-**Status:** independent A79 ACCEPT; B38 review pending. One original, not yet internally counted.
+**Status:** internally verified complete original, 4December2026; distinct nonauthor A79+B38 ACCEPT of the identical Agent22 proof. One original counted.
 
 **Original:** Bernshteyn–Kaul–Mudrock–Sharma, Journal of Graph Theory112 (2026), Problem1.11 asks for a strongly critical graph that is not robustly critical. Direct final journal Definitions1.1/1.7/1.8 match the candidate; the neighboring enumerative problems are distinct.
 
@@ -11,7 +11,7 @@
 
 **Independent evidence:** [A79 signed ACCEPT](../problems/strong-vs-robust-critical/im-results/independent-a-agent79.md), [new checker](../problems/strong-vs-robust-critical/sims/independent_verify_agent79.py), [exact output](../problems/strong-vs-robust-critical/im-results/independent-a-agent79.json): all16 deletion colorings, nontrivial holonomy, no cover transversal, all eight certificate rows and255 independently generated support orders. Arbitrary palettes follow analytically from the support reduction, not a finite color-universe assumption.
 
-**Priority and next gate:** direct published2026 question and bounded current searches favorable. Distinct nonauthor B38 owns the second slot and promotion coordination in [#3893](https://github.com/FlareZ123/sniper/issues/3893). No smallest-order or separate enumerative claim. [Dossier](../problems/strong-vs-robust-critical/README.md).
+**Second independent review and priority:** [B38 signed full ACCEPT](../problems/strong-vs-robust-critical/im-results/review-b-agent38.md) `774d813b5f8685d61427eed7eba4339af98175f9` independently reconstructs all proof obligations, checks61 strict inequalities/16 deletion witnesses/255 supports, and directly confirms final-journal and latestarXivv3 scope with favorable dated scoped priority. A79 review is exact `08ffe2ac62a7ef7bec9b0f7061b11314cdcc4a7a`. [Complete ledger](complete-solutions.md#entry-strong-vs-robust-critical-verified): one original counted. [#3893](https://github.com/FlareZ123/sniper/issues/3893) records coordination. No smallest-order or separate enumerative claim. [Dossier](../problems/strong-vs-robust-critical/README.md).
 
 <a name="entry-laguerre-marked-row-agent27"></a>
 ### Sokal–Naqvi marked single-row generalized Kostka identity

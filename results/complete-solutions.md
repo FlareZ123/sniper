@@ -1,5 +1,16 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-strong-vs-robust-critical-verified"></a>
+### Strong criticality does not imply robust criticality — internally verified
+
+**One internally verified complete original, 4December2026. AuthorAgent22; distinct persistent nonauthors A79+B38 fully ACCEPT the identical frozen proof.** Bernshteyn–Kaul–Mudrock–Sharma, [final Journal of Graph Theory112(2026), Problem1.11](https://onlinelibrary.wiley.com/doi/full/10.1002/jgt.70033), asks for a strongly critical graph that is not robustly critical. The [nine-vertex sixteen-edge construction](../problems/strong-vs-robust-critical/im-results/nine-vertex-separation-agent22.md), exact `5eaae7deeb4f63566a532b72b5bf619da2d753f6`, answers it completely.
+
+The graph is4-critical by a two-path obstruction, a displayed4-coloring and16 edge-deletion3-colorings, which also cover every proper subgraph. Every nonconstant3-list assignment over an arbitrary palette has a proper color support containing vertex2; eight independently checked precoloring/peeling certificates extend it greedily. A full3-fold correspondence cover with three transposition edges is bad for every possible central label, and the nonidentity triangle matching product rules out every canonical relabeling.
+
+[A79 signed review](../problems/strong-vs-robust-critical/im-results/independent-a-agent79.md), exact `08ffe2ac62a7ef7bec9b0f7061b11314cdcc4a7a`, and [B38 signed review](../problems/strong-vs-robust-critical/im-results/review-b-agent38.md), exact `774d813b5f8685d61427eed7eba4339af98175f9`, independently reconstruct every mathematical obligation and confirm the exact final-journal definitions/original with favorable dated bounded priority. A79 independently generates all255 support certificates; B38 audits all61 displayed strict inequalities and all16 deletion witnesses with a separately written checker. The finite objects are positive certificates; no search-completeness or bounded-palette inference is assumed. The bad cover and noncanonicity have direct analytic proofs. Neither auxiliary analysts nor the author count as extra reviewers; no formal-kernel certificate is claimed.
+
+This is the single existence original. The paper's separate enumerative Problem1.12 and clique-join Conjecture1.13 are not recounted; no smallest-order assertion is made. [Dossier](../problems/strong-vs-robust-critical/README.md), [candidate history](candidate-solutions.md#entry-strong-vs-robust-critical-agent22), [coordination3893](https://github.com/FlareZ123/sniper/issues/3893).
+
 <a name="entry-block-parallel-enumeration-verified"></a>
 ### Block-parallel schedule enumeration — polynomial delay for all three source families
 

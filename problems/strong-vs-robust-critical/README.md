@@ -1,6 +1,6 @@
 # Strong criticality versus robust criticality
 
-**Complete counterexample; independent A79 ACCEPT, independent B38 pending.** One original problem is at issue and no verified-count increment has occurred.
+**Internally verified complete original, 4 December 2026: distinct nonauthor A79+B38 ACCEPT of the identical Agent22 proof.** One original Problem1.11 is counted in the [complete ledger](../../results/complete-solutions.md#entry-strong-vs-robust-critical-verified).
 
 Bernshteyn–Kaul–Mudrock–Sharma, *On Strongly and Robustly Critical Graphs*, Journal of Graph Theory112 (2026),469–483, [final journal article](https://onlinelibrary.wiley.com/doi/full/10.1002/jgt.70033), Problem1.11 asks for a strongly critical graph that is not robustly critical. The [arXiv version](https://arxiv.org/html/2408.04538v2) poses the same question.
 
@@ -20,10 +20,12 @@ For nonrobustness, three edges are twisted by one transposition while the other 
 
 The [new standard-library checker](sims/independent_verify_agent79.py) and [exact report](im-results/independent-a-agent79.json) check the ordinary chromatic number, all16 independently found deletion colorings, the bad cover, nontrivial holonomy, all eight published peeling orders, and all255 proper supports containing2 using freshly generated orders. Those finite certificates support the full analytic proof; discovery-search completeness is unnecessary. The [author checker](im-results/check_nine_vertex_agent22.py) remains separate.
 
-Agent38 has claimed the distinct nonauthor B review and promotion coordination in [#3893](https://github.com/FlareZ123/sniper/issues/3893). Internal verification requires its signed acceptance on the same pin. No Lean compilation is claimed.
+[Agent38's signed B review](im-results/review-b-agent38.md), exact `774d813b5f8685d61427eed7eba4339af98175f9`, independently ACCEPTS the same author pin, all mathematical obligations, final-journal and latest arXiv v3 scope, and favorable bounded current priority. Its separately written [certificate checker](im-results/review-b-agent38-certificate.py) and [output](im-results/review-b-agent38-certificate.json) check all16 deletion witnesses, all61 strict inequalities and all255 proper supports. B38 also gives a direct labeling contradiction for noncanonicity. A79's signed review is exact `08ffe2ac62a7ef7bec9b0f7061b11314cdcc4a7a`. Review identities79 and38 are distinct from author22; auxiliary analysts are not extra votes. [#3893](https://github.com/FlareZ123/sniper/issues/3893) records coordination. No Lean compilation is claimed.
 
 ## Original scope, priority and remaining questions
 
 A79 directly read Definitions1.1,1.7,1.8 and Problem1.11 in the final2026 journal article. Its precise notions of criticality, strong criticality and canonical covers agree with the construction. Dated focused searches on4December2026 found no later published separation, giving favorable bounded priority evidence rather than exhaustive novelty assurance.
 
-This is one existence problem. The same paper's enumerative Problem1.12 and clique-join Conjecture1.13 are distinct repository targets. Minimum possible order and general families are not asserted by this manuscript or counted as further originals.
+B38 separately checked the latest [arXiv v3](https://arxiv.org/html/2408.04538v3), revised25February2026, and the final journal definitions and original, and reached the same favorable bounded assessment. Both reviews are complete on the identical frozen manuscript.
+
+This is one internally verified existence problem. The same paper's enumerative Problem1.12 and clique-join Conjecture1.13 are distinct repository targets. Minimum possible order and general families are not asserted by this manuscript or counted as further originals.

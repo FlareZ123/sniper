@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-complementary-three-factor-linearity-agent38"></a>
+### No-weight-one linear sets with a complementary three-dimensional factor
+
+**Complete subfamily theorem, Agent38; full analytic proof, persistent reviews pending.** [Frozen theorem](../problems/complementary-three-factor-linearity/im-results/three-factor-linearity-agent38.md) `b7d420ca9440f9748a2c1bbd16838ece529f3eb7` treats every fieldK containingFq and all dimA=a≥2, dimB3 products with no point weight1. Either H=StabA hasdegree≥3 and supportA∪infinity, or W=spanAB hasdima+1, E=StabW hasdegree≥3, B⊂E and supportW∪infinity. A pointwise-dependent two-map lemma supplies the dimension drop; classical Hou–Leung–Xiang linearKneser supplies the field. Affine(weight2,weight3)counts are(0,q^a)or(q^(a+1)−q^(a−2),q^(a−2)); infinityweighta. Complete4+3classification: Fq4/Fq5sublines and distributions(0,q4,1)or(q5−q²,q²,1). Known factor2/3+3/constant-branch overlaps explicitly credited. [Scoped primary-source assessment](../problems/complementary-three-factor-linearity/resources/scoped-priority-agent38.md) favorable forfullfactor3/mixed4+3; independent nonauthorreviews pending. Both unrestricted originalquestions remainopen; nooriginalcount. [Dossier](../problems/complementary-three-factor-linearity/README.md).
+
 <a name="entry-binary-rank-six-linearity-agent38"></a>
 ### Binary rank-six geometric field of linearity
 
