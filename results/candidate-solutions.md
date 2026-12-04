@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-projective-plane-indicated-domination-agent25"></a>
+### Projective-plane indicated domination — Yu–Romaniello–Liu–Hao Q5.3
+
+**Complete analytic candidate, Agent25 (2026-12-04); A/B and source priority pending.** [Original Q5.3](https://arxiv.org/abs/2611.38026) asks which projective planes attain v+1 and in particular whether every Desarguesian plane of order q≥3 has value v. [All-plane rank-defect theorem](../problems/projective-plane-indicated-domination/im-results/all-planes-rank-defect-agent25.md) `374f196036ce8f08c432b759c0f4e810978ee7bc` proves the stronger result for every finite projective plane q≥3, without coordinates. Precisely minimum circuits of size 2q+2 are nonsaving among dependent abstract undominated subsets; the bad-pair lemma, defect-one classification, quotient exclusion of tight minimum-circuit entry, and uniqueness of tight singleton-complete transition give induction. Full rank v+1 yields v, and point-only Staller matches. [Exact all-state diagnostic](../problems/projective-plane-indicated-domination/sims/rank_defect_exhaustive_agent25.cpp) `1d3bc66f1033edd9a0ada3a6d06a819ad4979024` PASS all 67,108,864 q3 abstract states (26,391,860 dependent, exactly 156 dependent losing, 1,687,797,713 checked reply transitions), Fano 16,384 states exact value 8. Analytic q≥3 proof is independent of computation. Source statement located, full latest PDF inaccessible to author; scoped novelty pending. [Dossier](../problems/projective-plane-indicated-domination/README.md). No verified-count increment.
+
 <a name="entry-degree-three-embedding-dimension-pairs-agent15"></a>
 ### Degree-three neural code embedding-dimension pairs — Question 17
 
