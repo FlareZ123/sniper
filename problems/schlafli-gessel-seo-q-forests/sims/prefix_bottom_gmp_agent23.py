@@ -53,6 +53,21 @@ def cutoff_star(ts,K):
             return n,d
         n+=1
 
+def cutoff_refined(ts,K,star=False):
+    # Section 4 of prefix-bottom-gmp-extension-agent23.md.
+    m=len(ts);S=sum(ts);S2=sum(t*t for t in ts);w=K-2
+    d=isqrt((S*w+11)//12)
+    if 12*d*d<S*w:d+=1
+    n=max(2*ts[0]+1,(5*ts[0]+1)//2,6)
+    while True:
+        lam12=(6*m*n*(n+1)-6*sum(t*(t+1) for t in ts)
+               if star else 3*m*n*n)
+        mu12=12*sum((n-t)**2 for t in ts)-lam12-6*S*n-3*(S2-3*S)
+        derivative=(12*m if star else 18*m)*n-30*S-(6*m if star else 0)-2*w-24*d
+        if mu12>=12*w+n*(2*w+24*d) and derivative>=0:
+            return n,d
+        n+=1
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--deficits',required=True)
@@ -61,6 +76,7 @@ def main():
     p.add_argument('--finite-bin',default='./prefix_bottom_finite_cert')
     p.add_argument('--skip-finite',action='store_true')
     p.add_argument('--star',action='store_true',help='absorb q^{-j(j+1)/2} column factors')
+    p.add_argument('--refined',action='store_true',help='use sharper paired-denominator variance cutoff')
     a=p.parse_args()
     ts=tuple(map(int,a.deficits.split(',')))
     assert len(ts)>=2 and all(x>y for x,y in zip(ts,ts[1:])) and ts[-1]>=0
@@ -78,7 +94,7 @@ def main():
         print('TAIL',ts,tail,b,c,k,g,s,ma,flush=True)
     print('SYMBOLIC',ts,'patterns',patterns,'K',K,'leaves/splits/groups/suffix',counts,'offset',mx,flush=True)
     if a.tail is None and not a.skip_finite:
-        N,d=(cutoff_star(ts,K) if a.star else uniform_cutoff(ts,K))
+        N,d=(cutoff_refined(ts,K,a.star) if a.refined else (cutoff_star(ts,K) if a.star else uniform_cutoff(ts,K)))
         cmd=[fin,a.deficits,str(K),str(N)]
         if a.star:cmd += [str(ts[0]+1),'star']
         out=subprocess.check_output(cmd,text=True).split()
