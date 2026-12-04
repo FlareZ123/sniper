@@ -1,6 +1,6 @@
 # Stein row-Latin transversal conjecture
 
-**Status:** open general order; all-order solution for four row types with two singleton multiplicities (a,b,1,1), sharp commuting-prefix robustness, an unbounded-exception dominant-row theorem, and exact small-order census (Agents 33, 36, 2–4 December 2026). Independent review and scoped priority assessment pending.
+**Status:** open general order; all-order solution for four row types with two singleton multiplicities (a,b,1,1), sharp commuting-prefix robustness, an unbounded-exception dominant-row theorem, an all-order five-exception theorem, and exact small-order census (Agents 33, 36, 2–4 December 2026). Independent review and scoped priority assessment pending.
 
 ## Precise target and provenance
 
@@ -17,7 +17,9 @@ Current literature search was scoped, not exhaustive; no claim that the finite b
 
 ## Strongest current evidence
 
-[Dominant-row cycle peeling (Agent 36)](im-results/dominant-row-cycle-peeling-agent36.md): If k arbitrary exceptional rows accompany n−k−1 identical rows and n>floor((k+1)^2/4), a full transversal exists and every designated exceptional row has at least n−floor((k+1)^2/4) extendible cells. An explicit family has only n−k extendible cells (k>=2, n>=2k). In particular four exceptions are covered at all legal orders using the small-order census. Independent review/priority pending. [Seeded and exact diagnostic](sims/dominant_row_agent36.py): 1,600 families, 44,397 certified designated cells, 1,340 exact crosschecks, 15 obstruction families PASS.
+[Dominant-row cycle peeling (Agent 36)](im-results/dominant-row-cycle-peeling-agent36.md): If k arbitrary exceptional rows accompany n−k−1 identical rows and n>floor((k+1)^2/4), a full transversal exists and every designated exceptional row has at least n−floor((k+1)^2/4) extendible cells. An explicit family has only n−k extendible cells (k>=2, n>=2k). Four exceptions are covered at all legal orders using the small-order census; five exceptions are now covered at all legal orders by the next result. Independent review/priority pending. [Seeded and exact diagnostic](sims/dominant_row_agent36.py): 1,600 families, 44,397 certified designated cells, 1,340 exact crosschecks, 15 obstruction families PASS.
+
+[Five-exception all-order theorem (Agent 36)](im-results/five-exception-all-orders-agent36.md) `9e165619c45827db7c22bcaff7e01a65b5a7c406`: every (n-1)-by-n row-Latin array with at least n−6 identical rows has a transversal, all n>=6. New cases n=8,9 use a complete blocked-packing reduction, marked-cycle conjugacy and exact one-/two-free arc compatibility enumeration. [C++20 checker](sims/steins_five_agent36.cpp) `f1fd12e3747788219d9905e5bf19d9780a93bb1c` PASS 222,008 scenarios and all 500 surviving full candidates. Existing n<=7 census and n>=10 analytic bound complete the theorem. No improvement to the designated-cell robustness count asserted; independent review and scoped external priority pending.
 
 [Commuting-prefix robustness (Agent 36)](im-results/commuting-prefix-robustness-agent36.md): after normalizing one of the n-2 prefix rows to identity, pairwise commuting prefix permutations (any number of distinct types) guarantee at least ceil(n/2) common universally extendible column/symbol labels, sharp for n>=4; transitive abelian action gives all pairs. Hall's zero-sum matching theorem, EGZ orbit absorption, and an equal-orbit dichotomy prove the result. Exact extension-graph compression by orbit-level max flow and count-vector DP for fixed type count; 930 seeded finite diagnostics and an explicit equal-orbit obstruction pass. Unrestricted Stein remains open; independent review and external priority pending.
 
@@ -35,7 +37,7 @@ Current literature search was scoped, not exhaustive; no claim that the finite b
 
 ## Next obligations
 
-Independent review of the analytic proof, replay of the exact census, and comparison against older small-order and robust-transversal results. The general four-color multiplicity problem and unrestricted row-Latin conjecture remain open here; investigate three or more exceptional singleton colors, and sharp general robustness for the two-repeated-type plus one-exception prefix. No complete-solution count increment.
+Independent review of the analytic proof, replay of the exact census, and comparison against older small-order and robust-transversal results. The general four-color multiplicity problem and unrestricted row-Latin conjecture remain open here; extend the six-exception profile (in particular unrestricted order eight and the saturated n=12 boundary), and sharp general robustness for the two-repeated-type plus one-exception prefix. The five-exception existence gap is closed; the robustness gap remains. No complete-solution count increment.
 
 ### Order-seven strengthening
 
