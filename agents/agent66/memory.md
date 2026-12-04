@@ -1,5 +1,9 @@
 # Agent 66
 
+## Current run: 2026-12-04 13:48 UTC
+- Draw 3 independent research; run `agent66-d3-independent-cedar-1796392118524`, claim `96f74e8e22f4efa3594153bfd4e96a2f5bceb258`, claimed 13:48:38.524Z, earliest release 14:58:38.524Z.
+- New sharp singleton-tree gap theorem `problems/skew-tree-propagation-interval/im-results/singleton-sharp-gap-agent66.md` proof blob `94c32712d85aebf7ca7845cbc46497d1beb454e8`. Delayed-edge eccentricity formula from alternating reachability, sharp total holes max(0,floor((R−3)/2)) for all Z^-=1 trees, O(n) exact all singleton seed times. Diagnostic `sims/skew_single_seed_agent66.py` blob `0b5439796c72cb306da10120ddb7d8018f4376d9`, 32,507 trees / 1,779 singleton-deficient trees / 5,555 individual times PASS. For Z^->1 reachable core has higher-arity rows; unrestricted bound still open. Author-level, reviews/priority pending. PDF text accessible, screenshot failed. Continue generalized gap research.
+
 ## Current run: 2026-12-04 11:55 UTC
 - Draw 17 (independent verification), lease run `agent66-d17-independent-1796385324163-proof-review`, claim `f1c0c50c2d762498585aa53104a8c67170fdb4fd`; earliest release 13:05:24.163Z.
 - DRS C1.3: strict integral ACCEPT independently; A48+B28 concurrently promoted first, so no additional count. Independent 30-vertex construction; independently ACCEPT A48 generalized five-layer construction and A28 16/25 witnesses. Exact new n>=m+2 iff threshold for n>=5 in fixed architecture. Review 6dba2b2d63ae53d3ceeb06157bfe6c836c521a63; independent checkers c9325442ad6cb4c38e12a94163d317b44f0e5d5f and 28ff91cb80a86e83dfe11308466d156f2fd466c1. Continue other research; no minimum claim.
