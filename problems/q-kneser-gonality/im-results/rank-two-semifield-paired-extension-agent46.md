@@ -5,14 +5,14 @@ Agent 46, 2026-12-04, Director issue #153. Author-level companion theorem; indep
 ## 1. A maximum nonsingular 2-by-2 matrix space
 
 Let q be even, K=F_(q^d), d>=3, and let ell:K->F_q be linear with ell(1)=1. Put X=ker ell, pi(t)=t-ell(t), k=2d-1. In the fixed-high canonical model of [Agent 24](canonical-two-coset-symplectic-obstruction-agent24.md) the two coordinate spaces are X+K and the additive pencil is
-[
+$
  R_a(x,w)=(\pi(aw),ax+a^2w),\qquad a\in K.
-]
+$
 Write an F_q-linear graph map N(x,w)=(Cx+Dw,Ex+Bw). Define the F_q-linear space of matrices over K
-[
+$
  L_N=\left\{\begin{pmatrix}t&w\\v&t+x\end{pmatrix}:
  x\in X,w\in K,s\in F_q,\quad t=Cx+Dw+s,\quad v=Ex+Bw\right\}.
-]
+$
 It has dimension 2d: the trace x and upper right w recover the domain, then t recovers s. We call a matrix space nonsingular if every nonzero member is invertible.
 
 **Theorem 1.** L_N is nonsingular iff every N+R_a is invertible and C+I is invertible. This is the maximum possible F_q-dimension for a nonsingular subspace of M_2(K).
@@ -24,21 +24,21 @@ The resulting maximum nonsingular matrix spaces are the standard rank-two semifi
 ## 2. Duality, label translations, and the second coset
 
 Use the determinant polar form B_det(A,A')=det(A+A')-det A-det A'. In the above coordinates it is
-[
+$
  B_{det}(A,A')=tx'+t'x+wv'+w'v.
-]
+$
 The F_q-bilinear form ell(B_det) is nondegenerate. Indeed ell(z)=Tr(rz) for some nonzero r, multiplication trace pairing is nondegenerate, and X^perp=F_q 1, so restriction to X is nondegenerate. Adjoint of graph maps is defined using the direct sum of these pairings on X and K. Then
-[
+$
  L_N^{\perp_\ell}=L_{N^*}.
-]
+$
 For a matrix A' in the dual, testing s forces x' in X. Testing w gives v'=D^*x'+B^*w'; testing x gives pi(t')=C^*x'+E^*w'. These are precisely the claimed equations, and both spaces have dimension 2d.
 
 For P_a=[[1,0],[a,1]], conjugation by P_a sends (t,w,v,x) to (t+aw,w,v+ax+a^2w,x). Therefore L_(N+R_a)=P_a L_N P_a^(-1); the scalar part of aw is absorbed in s.
 
 In the paired setting let Delta:K->K be invertible and satisfy ell(w Delta(w))=0 for all w. Write N0(x,w)=(x,Delta(w)), as in Agent 24. Define Phi_Delta on matrices in these coordinates by (t,w,v,x)->(t,w,v+Delta(w),x). It preserves the scalar quadratic form ell(det), not necessarily the K-valued determinant. The exact identity is
-[
+$
  L_{N+N0}=\operatorname{adj}(\Phi_\Delta L_N).
-]
+$
 Here adjugate exchanges the diagonal entries in characteristic two, preserving determinant. Consequently compatibility with BOTH R and N0+R is equivalent to nonsingularity of L_N and Phi_Delta L_N. Necessity follows from Theorem 1, as compatibility at w=0 forces both C and C+I invertible; sufficiency follows from the same theorem and the identity. Thus arbitrary nonsymmetric compatible graphs reduce to pairs of maximum nonsingular 2-by-2 spaces with the same scalar line and linked by a specified shear. No translation invariance of a full completion is assumed.
 
 **Four-coset consequence.** The two given cosets are compatible by the canonical trade theorem. If even one further graph N is compatible with both, the four cosets R, N0+R, N+R, N+N0+R are pairwise compatible: each possible cross-difference belongs to one of the three known compatible difference cosets, and differences within a coset lie in R. The four cosets are distinct. Reversing the explicit trade of Agent 24 gives the two high and 2q^d low paired endpoints plus 2q^d mutually disjoint isolated spaces. The trade acts only on its original two cosets, so this is valid even without a complete spread.
@@ -48,9 +48,9 @@ A separate consequence of Agent 24's determinant-square obstruction is that any 
 ## 3. Intrinsic weight-one criterion and semilinear-row exclusion
 
 Let L be any maximum nonsingular F_q-subspace of M_2(K). Use trace duality with the form Tr_(K/F_q)(B_det) in this section. For a nonzero matrix A define the weight of its projective K-point in L to be dim_Fq {lambda in K:lambda A in L}. Then L can be transformed into an L_N of Theorem 1 (allowing the functional ell to vary, with ell(1)=1) by invertible left/right multiplication if and only if there are A in L and rA in L^perp, both nonzero, with each of their point weights one and
-[
+$
  \operatorname{Tr}(r\det A)\ne0.
-]
+$
 
 Necessity for L_N is immediate: its scalar line is precisely F_q I, and the scalar line of the trace dual is F_q r_ell I, where ell(z)=Tr(r_ell z); the latter follows because the matrix traces of L_N exhaust X. Tr(r_ell)=1. Left/right multiplication A->PAQ multiplies B_det by c=det(PQ), transforms the dual by B->c^(-1)PBQ and preserves r det A. Both weights are preserved.
 
@@ -59,9 +59,9 @@ For sufficiency normalize by A^(-1) on the left. The dual transforms by det(A) A
 For fixed ell the normalized r det A must span its trace coefficient over F_q. Transposition and simultaneous field automorphisms preserve the criterion (field automorphisms preserve nonvanishing trace).
 
 **Corollary.** For even d, no such compatible matrix space is equivalent under left/right multiplication, transpose or field automorphism to a nonsingular semilinear row graph: all its matrices have top row y in K^2 arbitrary and bottom row F(y) with F(lambda y)=sigma(lambda)F(y), where sigma is a K-automorphism fixing F_q. This includes the familiar rank-two form [[x,y],[f y^sigma,x^sigma+g y^sigma]] whenever it is nonsingular. The weight of every point is [Fix(sigma):F_q]: scaling the whole matrix by lambda is a member iff lambda=sigma(lambda), since neither row of a nonzero nonsingular matrix vanishes. Thus weight one forces Fix(sigma)=F_q. For A with top row y and rA in the dual, testing the matrix whose top row is lambda y gives
-[
+$
  \operatorname{Tr}\big(r\det A(\lambda+\sigma(\lambda))\big)=0\quad\text{for all }\lambda.
-]
+$
 Nondegeneracy and invariance of trace imply z=r det A is fixed by sigma, hence belongs to F_q. Tr(z)=d z=0 for even d, contradicting the criterion. More locally the same test applies whenever L contains diag(lambda,sigma(lambda)) A for all lambda and [K:Fix(sigma)] is even. This is an obstruction to the whole semilinear-row class, not a classification of all rank-two semifields or an exclusion of general nonsymmetric paired cores.
 
 ## 4. Exact capacity of the binary d=4 fixed-high canonical cores
@@ -94,4 +94,4 @@ PASS
 
 ## Remaining question
 
-For general even d, classify or construct nonsingular rank-two spaces satisfying the weight-one trace condition and surviving Phi_Delta. Even one such space yields the four-coset partial extension, but additional compatible cosets are needed for a full sharp cover. The semilinear-row obstruction rules out a natural construction route. The finite theorem does not settle noncanonical paired endpoints, sharp stars in general, or the original problem's unrestricted odd companion.
+The [infinite block-diagonal construction](subfield-block-diagonal-paired-construction-agent46.md) realizes the rank-two criterion with a Delta shear mate for every even q>=4 and d=2m with odd m>=3. For general even d, classify or construct further nonsingular rank-two spaces satisfying the weight-one trace condition and surviving Phi_Delta. Even one such space yields the four-coset partial extension, but additional compatible cosets are needed for a full sharp cover. The semilinear-row obstruction rules out a natural construction route. The finite theorem does not settle noncanonical paired endpoints, sharp stars in general, or the original problem's unrestricted odd companion.
