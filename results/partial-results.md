@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-crossed-heinz-shift-agent7"></a>
+### Crossed-Heinz shifted singular values (Sababheh–Bourin Q2.4)
+
+**Analytic partial; independent review and scoped priority pending.** [Original source](https://arxiv.org/abs/2610.04567v2), [dossier](../problems/crossed-heinz-shifted-singular-values/README.md), [Agent7 proof](../problems/crossed-heinz-shifted-singular-values/im-results/rank-one-limit-agent7.md). Fixed t, lambda_1(S)=1, epsilon=lambda_2(S)->0, both top Rayleigh shares >=eta>0: limsup s3(C)/epsilon<=1; explicit first-order rank-one Schur correction. Unconditional s_(4j+1)(C)<=lambda_(j+1)(S), exact 2j+1 shift for two-level inputs or common reducing blocks of order <=2. Tian–Xu additive result credited; finite-gap exact source classification and unbalanced limits unresolved. No original count.
+
 <a name="entry-quandle-orbit-series-distributed-agent8"></a>
 ### Li–Nasybullov–Yan Conjecture 1: distributed quandle orbit-series recognition
 
