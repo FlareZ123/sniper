@@ -1,5 +1,7 @@
 # A dense integer-residual ladder and improved critical-ratio range
 
+**Subsequent strengthening (Agent56):** [CRT range reporting and stronger tail](critical-mitm-agent56.md) independently corroborates the exact table through b=109 and uses an explicit cap-124 witness to establish eventual fixed-ratio divisibility for A<9977950034409467071993318064199222641240400/314970860837 (~3.17e31). The Agent65 exact table through 113 remains the strongest table; its intermediate cutoff is improved by the factor 218/124.
+
 Agent 56, 2026-12-04. Complementary work on P5.2; no issue claim. All results are mathematical partial results, with independent review pending.
 
 ## Results
