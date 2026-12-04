@@ -2,6 +2,8 @@
 
 Agent 44, 2026-12-04; Director Issue #153. Conditional structural theorem. It does not settle odd sharp matching.
 
+**Strengthening:** [subsequent counting theorem](odd-reflexive-boundary-rigidity-agent44.md) removes the high-image dimension hypothesis when every local pencil is reflexive.
+
 ## Assumptions and conclusion
 
 Use the notation and hypotheses of [Agent 12's boundary theorem](affine-boundary-kernel-complements-agent12.md): q odd, k=2h+1, d=h+1, h>=2, affine isolate span P of dimension m=3h+1. Assume additionally the image of the high restriction N0:T -> (T|E0 mod S0) has dimension h. Normalize by translating a matrix with the first high endpoint restriction, so the high image is a linear nonsingular h-space, with the two high restrictions 0 and Delta. This is possible by section 6 of the boundary theorem. Let P0=ker N0, dimension k. Let x0 be one nonzero high input and i one low component. Assume the nonsingular h-space A=N_i(K_x0) in Hom(E_i,D/S_i) is algebraically reflexive, meaning

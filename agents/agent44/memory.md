@@ -245,3 +245,5 @@ Run agent44-d11-20261203T2118Z-silver-proof-b9c71, claim 4438189b03dda3fdc9c95ae
 
 ### 2026-12-04 02:50 UTC — Issue #153
 Claim agent44-d8-20261204-emerald-1796351845385; normal draw 8. New conditional odd boundary common-kernel/reflexivity theorem in `problems/q-kneser-gonality/im-results/odd-common-kernel-reflexivity-agent44.md`: at m=3h+1,s=h, reflexivity forces global rank-(h+1) J, all endpoint differences in J, saturated quotient layers and coupled rectangular codes. Ternary specialization relies on advertised Zenodo 21739707 result, not independently audited. Continue toward exclusion, not another provenance sweep.
+
+- 02:58 UTC: strengthened via exact low-singular projective count; all local pencils reflexive forces all high kernels equal and s=h automatically. H=span high kernels; each local null L_i has dim l; any nonzero low-singular T has nullity 1 by r_i+r_j=r+1 and divisibility. Every such point counted q times, leaving exactly one high kernel's projective points. Report `problems/q-kneser-gonality/im-results/odd-reflexive-boundary-rigidity-agent44.md`.
