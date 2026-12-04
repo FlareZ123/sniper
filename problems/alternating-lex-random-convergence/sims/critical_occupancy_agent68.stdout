@@ -1,0 +1,13 @@
+k=1; subsets=4
+  sigma=1: [1, 2, 1]; example=(1, [])
+k=2; subsets=16
+  sigma=1: [1, 3, 4, 3, 1]; example=(1, [])
+  sigma=3: [0, 1, 2, 1, 0]; example=(2, [2])
+k=3; subsets=256
+  sigma=1: [1, 4, 10, 21, 33, 34, 21, 7, 1]; example=(1, [])
+  sigma=3: [0, 4, 18, 35, 37, 22, 7, 1, 0]; example=(2, [2])
+k=4; subsets=65536
+  sigma=1: [1, 5, 20, 85, 330, 1027, 2429, 4326, 5848, 6059, 4830, 2947, 1354, 454, 105, 15, 1]; example=(1, [])
+  sigma=3: [0, 11, 100, 473, 1476, 3299, 5509, 7044, 6980, 5367, 3176, 1421, 466, 106, 15, 1, 0]; example=(2, [2])
+  sigma=5: [0, 0, 0, 2, 14, 42, 70, 70, 42, 14, 2, 0, 0, 0, 0, 0, 0]; example=(4, [5, 11, 12])
+All binomial coefficient totals and deterministic stopping bounds PASS
