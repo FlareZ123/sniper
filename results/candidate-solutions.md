@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-connected-ideal-characteristic-dependence-agent37"></a>
+### Deshpande–Roy–Sawant Conjecture 1.3: characteristic-dependent connected-ideal linearity (Agent37)
+
+**Complete analytic negative candidate (distinct original); A/B and final priority pending, no verified increment.** [Primary arXiv:2510.25710v2](https://arxiv.org/pdf/2510.25710v2), 3 February 2026, C1.3 p.3, CM co-connected complex iff co-chordal connected clutter. [Proof](../problems/connected-ideal-characteristic-dependence/proof.md) `df9b28faa2dd57282c537fd60f18aec2618103a3`: 25-vertex Klein glide quotient of triangular lattice, induced-square-free; complement gap-free. Top homology 1 in char 2 and zero otherwise by deck-invariant orientations; every induced restriction injects on H2; transfer + Hochster give reg J3=4 in char 2, 3 otherwise. Thus Sigma3 is CM over Q but not F2, and cannot be co-chordal by field-independent chordal-clutter implication. No linear quotients or shelling. [Exact diagnostic](../problems/connected-ideal-characteristic-dependence/sims/check-klein.py) `a251a9d6b462c52782cf2e33efd0fc40ede6ceb7`, 25 vertices/75 edges/50 triangles, no induced squares/tetrahedra, top nullities 1/0/0/0. Analytic all-fields proof, not a prime sample or global minimum. Direct source and scoped priority favorable; screenshot unavailable. [Dossier](../problems/connected-ideal-characteristic-dependence/README.md). Not their separate co-chordal-but-nonshellable problem.
+
 <a name="entry-matrix-completion-3core-conjecture-agent12"></a>
 ### Nonempty 3-core does not imply maximal typical rank at least three (Agent12)
 
