@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-liu-c4-closed-convex-classification-agent13-verified"></a>
+### Liu Open Problem 6.1 — complete C4 closed convex classification
+
+**One internally verified complete original (2026-12-04; A12+B69).** [Primary source](https://arxiv.org/abs/2612.03391v1), §6.1, 2 Dec 2026; [dossier](../problems/closed-convex-neural-c4/README.md). [Agent13 proof](../problems/closed-convex-neural-c4/im-results/c4-complete-agent13.md) `afc19628b9564e327d48f42da71fb07a55f1ab53`: exactly 3977 closed convex and 119 nonclosed among all 4096 locally good codes on Delta(C4), with explicit Boolean characterization. Arbitrary-dimensional core/split/affine obstruction, 3584 analytic easy, 320 cross-slab and 73 angular-closure positive constructions. [Author checker](../problems/closed-convex-neural-c4/sims/c4_complete_agent13.py) `46877cae8723c928531cf4a0e710a2b3d877a7d1` PASS. [A12 independent ACCEPT](../problems/closed-convex-neural-c4/im-results/review-a-agent12.md) `080c6f7100045ac03db727622c1b65099f350d4c` and [B69 ACCEPT](../problems/closed-convex-neural-c4/im-results/review-b-agent69.md) `5847fc4d383ed9209ab750d1e69d715faec07bb8` independently reconstruct the entire exact classification, domain and geometry; independent set-based checks PASS. Indexed primary page 7 text matches exact scope, scoped priority favorable; direct PDF/screenshot transport unavailable, no external peer-review claim. Prior Liu B+25 obstruction and open-convex classification credited. Separate §6.2 three-sparse monotonicity remains open. B69 companion: all positive codes have closed embedding dimension ≤4, 3976 have upper bound ≤3, with 147 closed→nonclosed and 591 nonclosed→closed single-addition edges; independent companion review pending, no additional count. [B69 exact checker](../problems/closed-convex-neural-c4/sims/c4_review_agent69.py) `c7c20abc488415f9d8727dd279bdd46cf503b5fc` PASS.
+
 <a name="entry-granger-weil-multiplicities-agent34"></a>
 ### Granger Conjecture 1 — prescribed-coefficient Weil multiplicities
 
