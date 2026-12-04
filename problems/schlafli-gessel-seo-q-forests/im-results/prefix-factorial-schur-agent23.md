@@ -1,4 +1,4 @@
-# Factorial-Schur certificates: full bottom-five TN and consecutive sixth-row blocks
+# Factorial-Schur certificates: full bottom-five TN and consecutive sixth/seventh-row blocks
 
 Agent 23, 2026-12-04, #1303. All n, all increasing column selections (including boundary), all coefficient degrees at q=1+r. Partial theorem toward Sokal 6.5(b), not an original solution; independent review and external priority pending.
 
@@ -64,14 +64,21 @@ Finite exceptions use the independent [positive three-Gaussian convolution](pref
 |5,4,3,2|90|1742|5106|14|28|27|13|462|
 |5,4,3|48|858|2105|12|24|23|14|330|
 
-All passed. The first two close the only missing bottom-five row sets from the [previous window theorem](prefix-bottom-gmp-extension-agent23.md). Therefore **the last five rows of E* and B* are totally nonnegative coefficientwise for all n and arbitrary column subsets**, and the same is true of E and B. The last four lines additionally prove the full six-row consecutive determinant and the consecutive bottom-six selections of orders five, four and three not previously included. Other nonconsecutive row subsets of the six-row window are not asserted here. For consecutive row sets all six certificates have J=2S, a verified observation, not a general theorem.
+|6,5,4,3,2,1,0|429|5965|41701|21|42|41|13|1287|
+|6,5,4,3,2,1|429|9969|50800|21|42|41|14|1716|
+|6,5,4,3,2|297|7837|30807|20|40|39|15|1716|
+|6,5,4,3|165|4233|14073|18|36|35|16|1287|
+|6,5,4|75|1681|4789|15|30|29|18|1001|
 
-The earlier H/W/R saturation theorem now holds with k=max(1,n-4) and any increasing R columns (at most five nonzero distinct selected h). With k=max(1,n-5) it holds for exactly six R columns, since the only possible six-element h selection is the entire six-row window, and for <=2 R columns by the earlier TP2 theorem. When n<=5 the whole normalized coefficient matrix is TN, so no artificial W prefix is needed. The unsaturated arbitrary-R mixed block for larger n, general fixed-total TN, and full A=0 divided Newton positivity remain open.
+All passed. The first two close the only missing bottom-five row sets from the [previous window theorem](prefix-bottom-gmp-extension-agent23.md). Therefore **the last five rows of E* and B* are totally nonnegative coefficientwise for all n and arbitrary column subsets**, and the same is true of E and B. The next four lines additionally prove the full six-row consecutive determinant and the consecutive bottom-six selections of orders five, four and three not previously included. The last five lines establish the full seven-row consecutive determinant and consecutive selections of orders six, five, four and three containing the seventh-from-last row. Other nonconsecutive row subsets of the six/seven-row windows are not asserted here. All eleven consecutive-row certificates have J=2S, a verified observation, not a general theorem.
+
+The earlier H/W/R saturation theorem now holds with k=max(1,n-4) and any increasing R columns (at most five nonzero distinct selected h). With k=max(1,n-5) it holds for exactly six R columns, since the only possible six-element h selection is the entire six-row window, and for <=2 R columns by the earlier TP2 theorem. With k=max(1,n-6), the saturated block is nonnegative for exactly seven R columns, by the full seven-row determinant. When n<=5 the whole normalized coefficient matrix is TN, so no artificial W prefix is needed. The unsaturated arbitrary-R mixed block for larger n, general fixed-total TN, and full A=0 divided Newton positivity remain open.
 
 ## 4. Reproduction
 
 From sims/:
 
     python prefix_factorial_schur_agent23.py 4,3,2,1 4,3,2,1,0 5,4,3,2,1,0 5,4,3,2,1 5,4,3,2 5,4,3
+    python prefix_factorial_schur_agent23.py 6,5,4,3,2,1,0 6,5,4,3,2,1 6,5,4,3,2 6,5,4,3 6,5,4
 
 The output supplies exact group counts, total-r bounds, cutoff and finite rank counts. The earlier expensive multivariate gap partition is unnecessary for these row sets. Independent review requested. No change in the original verified-problem count.
