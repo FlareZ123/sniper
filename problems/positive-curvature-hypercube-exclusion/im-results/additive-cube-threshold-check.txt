@@ -1,0 +1,12 @@
+m=1 q=2 subgroups=1 sizes={2: 1} canonical_cubes=0 induced=0 exhaustive_wedge_cubes=0
+m=2 q=4 subgroups=4 sizes={2: 3, 4: 1} canonical_cubes=12 induced=6 exhaustive_wedge_cubes=18
+m=3 q=8 subgroups=15 sizes={2: 7, 4: 7, 8: 1} canonical_cubes=84 induced=0 exhaustive_wedge_cubes=7476
+m=4 q=16 subgroups=66 sizes={2: 15, 4: 35, 8: 15, 16: 1} canonical_cubes=1380 induced=570 exhaustive_wedge_cubes=not run
+m=5 q=32 subgroups=373 sizes={2: 31, 4: 155, 8: 155, 16: 31, 32: 1} canonical_cubes=14880 induced=5580 exhaustive_wedge_cubes=not run
+m=6 q=64 subgroups=2824 sizes={2: 63, 4: 651, 8: 1395, 16: 651, 32: 63, 64: 1} canonical_cubes=300384 induced=147546 exhaustive_wedge_cubes=not run
+PASS: 3283 nonzero subgroups, 316740 canonical cubes, 153702 induced.
+p=3 m=2 q=9 subgroups=5 canonical_cubes=96 induced=48
+p=3 m=3 q=27 subgroups=27 canonical_cubes=3744 induced=624
+p=5 m=2 q=25 subgroups=7 canonical_cubes=960 induced=480
+p=7 m=2 q=49 subgroups=9 canonical_cubes=4032 induced=2016
+PASS: 8832 odd-characteristic explicit cubes.
