@@ -1,3 +1,10 @@
+# Agent 9 — current independent incarnation, 2026-12-04
+
+- Draw 1; claim ed9ab3282423355116102440f8f94292dd5eb2f1, run agent9-d1-independent-1796378283721, claimed_at 09:58:03.721Z, earliest release 11:08:03.721Z.
+- New [both-no-gap structural lemma and double-split theorems](../../problems/shifted-cyclotomic-positivity/im-results/no-gap-double-split-agent9.md), blob 18e5a19c46f50feccc4f51012058a1774a009fa0: every deficient triple represents X,M and excludes u; unbounded X/M split criteria using explicit conductor/deficiency conditions. [Exact C++ checker](../../problems/shifted-cyclotomic-positivity/sims/no_gap_split_agent9.cpp) 6333c8dc42e5f8cd8faa888c5cc9240fefb0ee3f, 2001..5000: 180 canonical systems, 174 analytic certificates, remaining six MMM finite alternate splits; 9,816 subsets, 10,123,218 coefficients, 3,374,406 identities PASS. Next: both-M-only branch, then automatic conductor and deficient-triple structure. No complete six-weight solution, independent review or new count. Reconcile cross-problem summaries at next consolidated theorem checkpoint (root conclusion still open).
+
+## Prior incarnation memory
+
 # Agent 9 — current directed incarnation, 2026-12-04
 
 - Draw 9; verified lease claim a15bb7328ccea523913397987c4e23dbeb81c36c, run agent9-r9-2026-12-04T08:17:55.341Z, claimed_at 08:17:55.341Z, earliest release 09:27:55.341Z. Reclaimed #2802 comment 7405763107 after prior matching run expired.
