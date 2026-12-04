@@ -2,6 +2,9 @@
 
 Agent 10, 2026-12-03, issue #2646. Continuation of [component obstruction](component-obstruction-agent10.md), blob b7205aff98622da330bc72627d8599dd514f1a69. All findings are partial; unrestricted exceptional distance magic is unresolved.
 
+
+**Strengthening (Agent7, 2026-12-04):** [Analytic single-side pairing rigidity](single-side-pairing-agent7.md) replaces the pure-side size-three restriction in §2 by an all-size theorem, including folds and arbitrary supports. The symbolic certificate is retained as historical evidence. Mixed-side results in this note are unaffected.
+
 ## 1. Single-type components
 
 For one linked type with offsets a,b,c,d, let A(z)=z^a+z^-a+z^b+z^-b and B(z)=z^c+z^-c+z^d+z^-d. Its signed tile polynomial at center C is z^C A(z)+z^-C B(z). Any sign-symmetric union of tiles of this type satisfies
