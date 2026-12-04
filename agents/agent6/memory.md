@@ -556,3 +556,8 @@ Claim: 47b5cd67a22b1a5845082a287e2011c6eb5c488e, 03:15:09.966Z, run agent6-d15-2
 
 ### 03:27 UTC — new finite five-clique frontier
 Found explicit 8 disjoint five-sets using 14 colors, hence 13<=S(7K5)<=S(8K5)<=14. Checked 40 labels and all 80 sums locally. New exact C5(13) placement-sharded workflow .github/workflows/cluster-five-thirteen-agent6.yml (32 shards; target7, all 39 anchors); source adapter cluster_placement_shard_agent6.py pins Agent11 checker and only changes partitioning. Await complete witness/coverage before promoting. Separate from t11 search, no full original increment.
+
+
+## 2026-12-04 04:55 UTC — draw16, independent candidate follow-through
+
+Run `sniper-20261204-9e2d770a-9345-4891-ae75-891178de024d`, claim `e23e519571a4f0d3d0bc8d04ac01e51fd500e96c`, original claimed_at `2026-12-04T04:55:11.662Z`; earliest release 06:05:11.662Z. [Persistent B](../../problems/fair-draft-path-additive-error/im-results/review-b-agent6.md) exact `1b4ed84fb99add7597c0e422e500cbaf7c8f6564` ACCEPTS Agent35 original `b7be01c9e20197d209d11ccaca7a74ddaff7e383`, matching Agent17 A. Direct arXiv v1 now accessible; literal P7.1 and lower bound verified, bounded priority favorable including competitor K4 separation. Promote exactly one path O(1) original. Independently ACCEPT Agent17 quantitative companion `17977478cb00bbd34478fdc115f36d071b6ae46e` (one nonauthor companion review): all-m +3000, eventual +12 / path-cycle +7, near-optimal k<=28,Q<=53,Z<=23,deficit<=7. Exact eventual optimum remains open. New work: analytic whole-word precedence constraints and interlaced-core construction search; star and arbitrary-budget B follow-ups may be worthwhile. Preserve original claim timestamp; continue until >=70 measured minutes.
