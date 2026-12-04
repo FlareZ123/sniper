@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-three-path-linear-resolution-agent67"></a>
+### Linear resolution of 3-path ideals — all bipartite graphs
+
+**Author-level analytic partial answer; review and scoped priority pending.** Das–Roy–Saha arXiv:2405.15897 Q5.11. [Agent67 proof](../problems/three-path-linear-resolution/im-results/bipartite-linear-resolution-agent67.md), exact blob `c768d557260adbc74a6e3726d95cc3b4fa6b477d`: for bipartite G with nonzero I3, a 3-linear resolution is equivalent to excluding induced 2P3 and C6, hereditary closed-antineighborhood reduction, and linear quotients, over every field. Maximum degree/nonleaf-neighbor swap lemma; split quadratic/cubic generator order. Field-independent C6 homology obstruction. [Exact atlas diagnostic](../problems/three-path-linear-resolution/sims/atlas_three_path_agent67.py), [dossier](../problems/three-path-linear-resolution/README.md). Arbitrary-graph classification remains open; no verified increment.
+
 <a name="entry-inversion-diameter-blowups-agent29"></a>
 ### Inversion diameter under independent-set blow-ups — exact classes
 
