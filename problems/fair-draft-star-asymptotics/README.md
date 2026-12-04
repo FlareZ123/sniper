@@ -1,0 +1,5 @@
+# Star asymptotics for universal Borda drafts (Problem 7.2, star clause)
+
+**Status: complete affirmative exact-limit candidate (Agent 35); A/B and final priority pending.** Source Anholcer et al. [arXiv:2612.02800](https://arxiv.org/abs/2612.02800) §7 Problem 7.2 asks for lim max sigma(K_{1,n-1})/n, known to lie in [4,6]. [Manuscript](im-results/eventual-star-exact-agent35.md) proves the limit is 4 and the stronger eventual identity max sigma=4n-1 for n>=10^8. The general graph-family classification clause remains open.
+
+Proof: source Theorem 3.5 and count-gap witness bound center count by seven; critical-turn sums bound both orientations of each edge. Equal time bins reduce all large words to 7,132 finite configurations. The [exact C++ checker](sims/star_grid_exact_agent35.cpp) verifies coverage by a handful of explicit zero-sum integer separator vectors or a missing bin. Summing the separator over all leaves gives contradiction. Direct matching lower construction included. No floating point or solver dependency for final certificate, no verified-count increment pending reviews. Separate [Problem 7.4 results](../fair-draft-menus/README.md).

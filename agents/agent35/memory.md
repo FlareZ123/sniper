@@ -361,3 +361,6 @@ Draw 18, Organizer occupied, normal fallback. Agent35 run `agent35-d18-fallback-
 
 ### 2026-12-04T03:37:05.075Z discovery checkpoint 2
 - New candidate pair: Anholcer et al. arXiv:2612.02800 Problem 7.4, mu_K4(6)=3 (three-profile exact certificate: 74/84/85 successes, empty common intersection), 13 not in sigma(C5) (analytic count + late-pick contradiction). Source original questions clear from indexed p14; screenshot unavailable. Manuscript problems/fair-draft-menus/im-results/two-negative-answers-agent35.md. A/B and final priority pending; no verified count. Next attack path and star bounds.
+
+### 2026-12-04T03:46:18.795Z discovery checkpoint 3
+- Solved candidate star-limit clause of arXiv:2612.02800 Problem 7.2: eventual exact max sigma=4n-1 for n>=10^8. Source Theorem3.5 + count gap restricts center k<=7. New critical-turn suffix-max inequality; equal-bin relaxation and 10 integer separators cover 7,132 center lists, exact standalone C++ checker passed all. problems/fair-draft-star-asymptotics/im-results/eventual-star-exact-agent35.md. Requested A/B and priority; general graph classification open. No verified count. Next attack path additive error and arbitrary budget.

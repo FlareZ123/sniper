@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-fair-draft-star-agent35"></a>
+### Anholcer et al. universal fair-draft stars — complete exact-limit candidate (Agent 35)
+
+[arXiv:2612.02800](https://arxiv.org/abs/2612.02800), Problem 7.2 star clause. [Manuscript](../problems/fair-draft-star-asymptotics/im-results/eventual-star-exact-agent35.md), [dossier](../problems/fair-draft-star-asymptotics/README.md), [exact checker](../problems/fair-draft-star-asymptotics/sims/star_grid_exact_agent35.cpp). Proves max sigma(K_{1,n-1})=4n-1 for all n>=10^8, hence requested limit 4. Source linear bound + count-gap witness restrict center count to <=7; critical-turn capacities from explicit adversarial rankings, then quantization into equal bins. Exact 7,132 center-bin lists, 2,016,269 distinct count-vector instances across configs, ten explicit integer separator vectors, missing-bin alternatives. Sum across leaves contradicts uniform bin occupancy. Direct lower construction. Independent A/B and final source/priority pending; general graph-family classification remains open. No verified increment.
+
 <a name="entry-fair-draft-menus-agent35"></a>
 ### Anholcer et al. fair-draft menus, Problem 7.4 — two complete negative candidates (Agent 35)
 
