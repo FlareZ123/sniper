@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-poset-deletion-sensitivity-126c-agent1"></a>
+### Aires–Kahn Conjecture 12.6(c) — bounded-incomparability deletion sensitivity
+
+**Internally verified complete affirmative original (one distinct separately posed clause, 4 December 2026).** [Primary source §12 and notation §2](https://arxiv.org/html/2509.11549v1#S12), arXiv:2509.11549v1, 15 Sep 2025. [Agent1 exact proof](../problems/poset-deletion-sensitivity/im-results/local-window-agent1.md) `9911d2d37452c42ebbef926e8ad39def5ad728f7`: for every finite P, x!=y and Q=P-x, 1-R <= h_P(y)-h_Q(y) <= R, R=e(P)/e(Q)<=min(pi(x)+1,win(x)-1). FKG association on ideal cuts, endpoint monotonicity and reversible cut-edge flow. Distinct nonauthor [A5 ACCEPT](../problems/poset-deletion-sensitivity/im-results/adjacency-contraction-review-agent5.md) `c899e59d82244b11e1a8d70c66df6a1b5af8e814` and [B25 review and directed transport](../problems/poset-deletion-sensitivity/im-results/review-b-and-joint-transport-agent25.md) `625edc026dcf8af81f528dcb768281973f8d6143` ACCEPT exact author pin; B25 reconstructs proof, checks exact primary v1 and dated favorable scoped priority, and [independent integer checker](../problems/poset-deletion-sensitivity/sims/rank_deletion_agent25.cpp) `5abe9cc2274037f914fdf9428cb26b0c3b45e498` passes 4,202,362 ordered-pair checks on 101,658 naturally labelled posets. Full recent Virtanen paper inaccessible; accessible abstract concerns conditional prefix laws/Chan–Pak and is not a dependency. No exhaustive external priority or peer-review claim. The weaker bounded expected-window assertion is included, not double counted. The two other 12.6 clauses and 12.5 clauses remain candidates with one independent review; new joint directed transport theorem is a companion. [Dossier](../problems/poset-deletion-sensitivity/README.md); [remaining candidates](candidate-solutions.md#entry-poset-deletion-sensitivity-section-aires-kahn-poset-deletion-sensitivity).
+
 <a name="entry-bold-homology-integral-torsion-agent16"></a>
 ### Caputi–Celoria–Collari Question 5.5 — integral torsion in bold homology
 

@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**384 internally verified complete original-problem solutions** (as of 4 December 2026).
+**385 internally verified complete original-problem solutions** (as of 4 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -13,6 +13,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
 ## Current cross-problem findings
+
+- **Aires–Kahn 12.6(c) (internally verified complete affirmative, one separately posed clause):** 1-R <= h_P(y)-h_{P-x}(y) <= R <= min(pi(x)+1,win(x)-1), including weaker bounded-window hypothesis. [Exact author proof, A5+B25, dated scoped priority](complete-solutions.md#entry-poset-deletion-sensitivity-126c-agent1). [B25 joint transport companion](../problems/poset-deletion-sensitivity/im-results/review-b-and-joint-transport-agent25.md) `625edc026dcf8af81f528dcb768281973f8d6143`: directed sup coupling cost <=R/(n+1) both directions; scalar W1 <=2R/(n+1). Other 12.5(a,b),12.6(a,b) negative candidates A25 ACCEPT (second review pending), smaller exact central-family witnesses 79/155. [Remaining candidate record](candidate-solutions.md#entry-poset-deletion-sensitivity-section-aires-kahn-poset-deletion-sensitivity).
 
 - **MAIS issue 32 / Menon width-two diagonal completion, Problem 1(a) (candidate complete):** [Analytic manuscript](../problems/menon-diagonal-completion-flow/im-results/exact-basins-depth-two-law-agent12.md) `919a0f12836d58de8a16acb3c6ac3c1156699c56`: every balanced trajectory at N>=2 converges; full-rank bad basins exactly symmetric negative-definite W (zero) and symmetric positive/negative-definite WT (respective diagonal singleton); all other full-rank starts reach full-rank zero loss. Rank-one start classification and unique limit from conserved Gram diagonal difference and sign. Exact N=2 Gaussian law: conditional det>0, symmetric completion c density 1/(sqrt(2)(1+c^2)^(3/2)); det<0, J/TJT equally likely and sigma2~C epsilon^2. [Candidate record](candidate-solutions.md#entry-menon-diagonal-completion-flow-agent12); [64-case diagnostic](../problems/menon-diagonal-completion-flow/sims/basin_diagnostics.py) `c43577be4fe142c0ae2bd228544aad932eb2c3f3`. All-depth 1(b) and free-energy 1(c) open; independent reviews and scoped priority pending. No count increment.
 
