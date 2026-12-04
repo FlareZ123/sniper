@@ -1,4 +1,4 @@
-# Full linear field extensions: three class sizes suffice, and exact smooth-dimension witness number
+# Full linear field extensions: exact minimum number of conjugacy class sizes
 
 Agent 30, 4 December 2026; run `agent30-d18-fallback-2026-12-04T17:58:25.675Z-algebraic-cedar`. Author-level mathematical companion, independent review and external priority pending. Not an additional resolution of Camina et al. Conjecture 1. Agent15 has the live #3321 claim; the complementary result was sent to that agent to avoid duplication.
 
@@ -6,9 +6,15 @@ Agent 30, 4 December 2026; run `agent30-d18-fallback-2026-12-04T17:58:25.675Z-al
 
 Let n>=3, Q a prime power of characteristic r, m>=1, q=Q^m, H=PGL_n(q), G=H semidirect <sigma> with sigma the entrywise Q-Frobenius of order m. Write T_d(x)=(x^d-1)/(x-1), D(G)=gcd_{g in G}|C_G(g)|, and w(G) for the least cardinality of a set of elements whose centralizer orders have gcd D(G). This is equivalently the minimum number of conjugacy class sizes whose lcm is the lcm of all class sizes (by taking prime valuations). Write rad(n) for the product of the distinct primes dividing n.
 
-**Theorem.** For every such group, 2<=w(G)<=3. Moreover:
+**Theorem (complete classification).** For every such group, w(G) is 2 or 3, with
+```
+w(G)=3 iff rad(n)|Q-1, D(G)=1,
+            gcd(m,q-1)>1 and gcd(m,T_n(q))>1;
+w(G)=2 otherwise.
+```
+Here D(G)=p precisely if n=p^a for a prime p, p|m and p|Q-1; otherwise D(G)=1. In particular:
 
-* If a prime d dividing n does not divide q-1, then w(G)=2 (and D=1).
+* If a prime d dividing n does not divide Q-1, then w(G)=2 (and D=1), including the base-field mismatch d|q-1.
 * If gcd(m,q-1)=1 or gcd(m,T_n(q))=1, then w(G)=2 (and D=1).
 * If D(G)>1, then w(G)=2.
 * If rad(n) divides Q-1 and D(G)=1, then
@@ -18,9 +24,9 @@ Let n>=3, Q a prime power of characteristic r, m>=1, q=Q^m, H=PGL_n(q), G=H semi
   ```
   The D>1 exception in this last setting is precisely n=p^a, p|m, p|Q-1, in which case D=p and w=2.
 
-In particular for prime n=p>=3 with Q=1 mod p, the exact 3-witness criterion is p not dividing m and both gcd(m,q-1)>1 and gcd(m,T_p(q))>1. Every dimension n>=3 admits infinitely many full-index groups with w=3 (Section 6). No assertion about restricting the elements to PSL_n(q) is made: the upper witnesses used here lie in PGL_n(q) or its field cosets, not necessarily in the simple socle.
+In particular for prime n=p>=3 with Q=1 mod p, the exact 3-witness criterion is p not dividing m and both gcd(m,q-1)>1 and gcd(m,T_p(q))>1. Every dimension n>=3 admits infinitely many full-index groups with w=3 (Section 7). No assertion about restricting the elements to PSL_n(q) is made: the upper witnesses used here lie in PGL_n(q) or its field cosets, not necessarily in the simple socle.
 
-The classification not decided by this theorem has rad(n)|q-1 but rad(n) not dividing Q-1, both gcds nontrivial, and D=1. The proof uses the elementary semilinear norm lemma of [the exact earlier mixed-field proof](mixed-field-defect-review-agent30.md), blob b3f1397857a1d04046e5a4bfea5e2713cda8c622, Sections 2–3. The needed consequences and their derivations are given below; no assumption on the extension degree being coprime to r is used.
+The base-field mismatch is closed in Section 6 by an explicit prime-power field coset. The proof uses the elementary semilinear norm lemma of [the exact earlier mixed-field proof](mixed-field-defect-review-agent30.md), blob b3f1397857a1d04046e5a4bfea5e2713cda8c622, Sections 2–3. The needed consequences and their derivations are given below; no assumption on the extension degree being coprime to r is used.
 
 ## 2. Three elementary witness types
 
@@ -82,7 +88,31 @@ Any potential coprime partner must have norm with one linear primary factor: a n
 
 But every r-free centralizer shares a prime with m: for an element outside H its nontrivial field projection order divides m and its own order, hence its centralizer. Inside H its norm is itself, and regular semisimplicity gives a subgroup of order q-1 when there are multiple factors, or T_n(q) in the irreducible case. Both share a prime with m by assumption. This contradicts coprimality with the rm-divisible partner. At least one member of a coprime pair must be r-free, so all pairs have been ruled out. The universal bound 3, together with the explicit two-witness constructions in Section 4, proves the claimed exact criterion.
 
-## 6. Infinite three-witness family in every dimension
+## 6. Complete base-field mismatch exclusion
+
+It remains to show w=2 whenever some prime p|n does not divide Q-1. If p does not divide q-1, Section 2 already gives a coprime pair A_p,B. Otherwise p!=r and p is odd (p=2 would force Q odd and hence divide Q-1). Put e=ord_p(Q)>1, so e|m. Choose any prime lambda|e. Set l=lambda^v_lambda(m), x=Q^(m/l), K=F_x, tau=sigma^(m/l). Then tau has order l, p does not divide l (lambda<p since e|p-1), and e'=ord_p(x)>1 because the exponent m/l has no factor lambda. Thus p does not divide x-1.
+
+We will use exact primitive norm witnesses over K. Here is the full justification extending Section 3: take a norm N0 with a distinguished primitive degree-d eigenvalue orbit, d>=2, whose degree occurs only for this irreducible primary factor. This may be a single cyclic-primary block of degree d|n, or a regular semisimple norm with other irreducible factors of different degrees from d. Realize N0 by C tau using norm surjectivity. Any projective-semilinear centralizer with field part rho has, after taking l-th powers, a norm equality up to scalar in K^*. On the distinguished primitive orbit, if rho restricts to Q^t-Frobenius on K (0<=t<m/l), eigenvalue comparison yields
+```
+T_d(x) | (Q^t-x^i),  0<=i<d.
+```
+Multiplication by a scalar in K^* and Frobenius preserve the degree of an eigenvalue over K, so the distinguished orbit cannot be sent to a different degree. As in Section 2 the strict size bound gives t=i=0 and scalar 1. Thus the field image is exactly the kernel of restriction to K, namely <tau> (it contains this subgroup from g itself). For a projective linear centralizer, the norm scalar is likewise 1; scalar Hilbert 90 makes the conjugator an exact linear centralizer. Consequently the order is exactly
+```
+l * |C_GL_n(K)(N0)|/(x-1).
+```
+In particular it is l*T_d(x)*x^(n-d) for a primitive cyclic-primary degree-d norm and l*prod_i(x^d_i-1)/(x-1) for the indicated regular semisimple norm of degrees d_i. This argument uses eigenvalues over an algebraic closure, and remains valid when a K-irreducible polynomial splits after extension to F_q.
+
+**Case 1: lambda=r.** Take the primitive cyclic-primary degree-p norm over K, whose centralizer order is l*T_p(x)*x^(n-p). Pair it with B=q^(n-1)-1 in H. Every prime ell dividing T_p(x) is different from p, since x is not 1 modulo p and T_p(x)=1 mod p by Fermat's congruence. Such an ell has ord_ell(x)=p (the order divides p, and if x=1 mod ell then T_p(x)=p mod ell). Since q=x^l and p does not divide l, ord_ell(q)=p as well. Hence ell does not divide B, since p|n but p does not divide n-1. The remaining factors l,x are powers of the characteristic r, also prime to B. The two centralizers are coprime.
+
+**Case 2: lambda!=r, n>3.** Pair A_p(q)=T_p(q)*q^(n-p) with a regular semisimple norm witness over K. Every prime ell dividing T_p(q) is either p or has ord_ell(q)=p, in which latter case ell=1 mod p. Thus lambda<p excludes lambda from A_p(q), and r!=lambda by hypothesis. For ell!=p dividing T_p(q), ord_ell(x) is a multiple of p, because its order after exponentiation by l equals p. For ell=p, ord_p(x)=e'>1. It is therefore enough to construct a regular semisimple norm whose every irreducible degree is divisible by neither p nor e'; its centralizer order will be coprime to A_p(q), provided we have exact field image l and no additional scalar-projective factor.
+
+If e' does not divide n-1, choose degrees (n-1,1). Both avoid multiples of p and e'; use primitive degree n-1 and eigenvalue 1. If e' divides n-1, then neither e' nor p divides n-2: p is odd and p|n. In this case n>=5 (n=4 would have no odd prime divisor). For x>=3 choose degrees (n-2,1,1), using a primitive degree n-2 orbit and two distinct nonzero scalars. All degree conditions hold, and the distinguished primitive block gives the exact centralizer formula above. If x=2, then Q=2 and m/l=1; because lambda!=r=2, lambda is odd, and e'=e is divisible by lambda, so e'>=3. Also p>=7 because p-1 has the odd prime divisor lambda. Choose degrees (n-2,2), using a primitive degree n-2 block and the irreducible quadratic over F_2. Both degrees avoid multiples of p and e'; they are distinct since n>=p>=7. Again the exact centralizer formula holds. In all subcases no prime of T_p(q) divides any torus factor x^d_i-1; no characteristic prime occurs in a torus, and the field factor l is coprime to A_p(q). This gives a coprime pair.
+
+**Case 3: lambda!=r, n=3.** Here p=3, e=2, lambda=2 and r is odd; Q is 2 modulo 3 and not divisible by 3, so x>=5. Take a norm consisting of a size-two Jordan block of primitive eigenvalue beta in K^* and the single eigenvalue 1. Its norm centralizer over K has order x(x-1)^2, and the projective scalar/field symmetry is trivial on K: the unequal eigenvalue multiplicities force the scalar to be 1 (the multiplicity-one eigenvalue is 1), then beta^(Q^t)=beta implies t=0 for 0<=t<m/l. As in the preceding lemma, the exact full centralizer order is l*x*(x-1). Pair it with A_3(q)=T_3(q), which is r-free. Here gcd(T_3(q),x-1) divides gcd(T_3(q),q-1)=3, but 3 does not divide x-1; lambda=2 does not divide T_3(q). Hence this pair is coprime.
+
+All possibilities for lambda and n have now been covered. Every base-field mismatch yields an explicit pair of coprime centralizers, proving w=2 and D=1. Combining Sections 2–6 proves the exact theorem in Section 1 with no remaining full-diagonal linear field-only cases.
+
+## 7. Infinite three-witness family in every dimension
 
 Fix n>=3. Choose an odd prime r not dividing n, and take Q=r^f with f a multiple of the multiplicative order of r modulo rad(n), so rad(n)|Q-1. Pick a prime p|n. We need m sharing a prime with Q^m-1 and another with T_n(Q^m), while avoiding the D>1 case.
 
@@ -92,8 +122,8 @@ If n is a power of two, n>=4, choose odd Q congruent to 1 modulo an odd prime t 
 
 Example: n=3, Q=7, m=38, q=7^38, D=1 and w=3: 2|q-1, 19|q^2+q+1, 3 does not divide m. For n=4, Q=11, m=15, q=11^15, D=1 and w=3: 5|q-1, 3|q+1. These are explicit exact group families, not a finite numerical scan.
 
-## 7. Remaining obligations
+## 8. Remaining obligations
 
-The result covers the full diagonal linear group with cyclic field image only. It does not assert an exact classification for intermediate diagonal subgroups, graph automorphisms, the socle-restricted witness invariant, or the remaining base-field mismatch noted in Section 1. In that residual setting the norm may be regular semisimple over a fixed field not containing some prime of n, so the all-pairs lower bound cannot simply be transferred. A useful next route is to classify attainable prime supports of norm centralizers across distinct field-coset orders, using exact primitive norm witnesses from Section 3.
+The result covers the full diagonal linear group with cyclic field image only. It does not assert an exact classification for intermediate diagonal subgroups, graph automorphisms, or the socle-restricted witness invariant. The full-diagonal cyclic-field classification is complete; the base-field mismatch is resolved by Section 6. A useful next route is to account for determinant residue in the explicit norm witnesses and to adapt the distinguished primitive-block construction to socle-restricted witnesses.
 
-Review the new theorem independently, especially the field-image assertion for projectively unipotent norms, the split interval construction, and the universal lower bound. Priority for the class-size witness-number question is not established by this manuscript; no external novelty claim or verified original-count increment.
+Review the new theorem independently, especially the field-image assertion for projectively unipotent norms, the split interval construction, the three-case base-field mismatch exclusion (especially x=2 and n=3), and the universal lower bound. Priority for the class-size witness-number question is not established by this manuscript; no external novelty claim or verified original-count increment.
