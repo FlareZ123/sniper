@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Exact scalar minimizations for center-congestion rank and displacement bounds."""
+from fractions import Fraction as F
+A=[F(11,200),F(3,2000),F(3,50000),F(3,1000000)]
+B=[F(59,100),F(201,1000),F(3,25),F(43,500)]
+PS=[2,6,10,14]
+
+def coeff(H,l):
+ y=F(1,H);l=F(l)
+ C=y+F(8,25)*(1+y)/l
+ b=(l*l*(1+l*l)/(1-l*l)**2-l*l)/2
+ c=l**3/8*(16*l**4*(1+l**4)/(1-l**4)**3+12*l**4/(1-l**4)**2+2/(1-l**4))
+ D2=25*l/32+625*b*y/256+15625*c*y*y/2048
+ a=(25*l/8)**5/480
+ return y,C,[D2,a,a*l**4,a*l**8/(1-l**4)]
+
+def minquad(a,b,c):
+ assert c>=0
+ z=F(0) if b>=0 else F(1) if b+2*c<=0 else -b/(2*c)
+ return a+b*z+c*z*z,z
+
+def moments(x,y,D):
+ K0=sum(d*((x+4*y)**p*a+(4*a+3*b)*y*(1+4*y)**p) for p,d,a,b in zip(PS,D,A,B))
+ K1=sum(d*(x+4*y)**p*b for p,d,b in zip(PS,D,B))
+ return K0,K1
+
+def rank_margin(H,N,l):
+ y,C,D=coeff(H,l);N=F(N);vals=[]
+ for x in [F(0),F(1)]:
+  K0,K1=moments(x,y,D)
+  vals.append(minquad(N/2+3*x/8-3*y/4-3*C-K0,N/2-3*x/4+3*y/4+C-K1,3*x/8)[0])
+ return min(vals)
+
+def diag_margin(H,a,l,g):
+ y,C,D=coeff(H,l);a,l,g=map(F,(a,l,g));vals=[]
+ for xi in [F(0),F(1)]:
+  K0,K1=moments(xi,y,D)
+  d0=F(1,2)+xi*7/8-y*5/4-C-K0-g*a
+  dx=-xi+y/2-2*C+g;dz=F(1,2)-3*xi/4+3*y/4+C-K1
+  ex=xi/2;ez=3*xi/8
+  vals += [minquad(d0+dx+ex,dz,ez)[0],minquad(d0+dz+ez,dx,ex)[0],minquad(d0+dz+ez,dx-dz-2*ez,ex+ez)[0]]
+  if xi>0:
+   x=-dx/(2*ex);z=-dz/(2*ez)
+   if 0<=x<=1 and 0<=z<=1 and x+z>=1:vals.append(d0+dx*x+dz*z+ex*x*x+ez*z*z)
+ return min(vals)
+
+RANK=[(100,F(227,100),F(923,1000)),(200,F(213,100),F(943,1000)),(500,F(204,100),F(959,1000)),(1000,F(2004,1000),F(967,1000)),(2000,F(1983,1000),F(973,1000)),(5000,F(1968,1000),F(489,500)),(10000,F(1962,1000),F(49,50)),(20000,F(196,100),F(981,1000)),(100000,F(1957,1000),F(491,500))]
+DIAG=[(100,F(1,2),F(766,1000),F(1656,1000)),(200,F(535,1000),F(808,1000),F(1555,1000)),(500,F(559,1000),F(843,1000),F(148,100)),(1000,F(568,1000),F(859,1000),F(1448,1000)),(2000,F(573,1000),F(869,1000),F(1428,1000)),(5000,F(576,1000),F(876,1000),F(1415,1000)),(10000,F(578,1000),F(878,1000),F(141,100)),(100000,F(579,1000),F(88,100),F(1405,1000))]
+if __name__=='__main__':
+ for H,N,l in RANK:
+  m=rank_margin(H,N,l);assert m>0,(H,N,l,m);print('rank',H,N,l,float(m))
+ for H,a,l,g in DIAG:
+  m=diag_margin(H,a,l,g);assert m>0,(H,a,l,g,m);print('diag',H,a,l,g,float(m))
+ print('PASS 17 exact scalar minimization cases')
