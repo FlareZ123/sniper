@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-almost-simple-full-index-original-agent49"></a>
+### Camina–Camina–Lewis–Gilabert–Saunders Conjecture 1 — almost simple groups (Agent49)
+
+**Internally verified complete disproof, one distinct original conjecture (4 December 2026).** [Analytic manuscript](../problems/almost-simple-full-index/im-results/semilinear-odd-defect-agent49.md), exact `db929ffa90f0673b316beb32cb337ce4b007513b`: G=PGL_3(64)⋊C_3 over base field 4 is almost simple and has D(G)=gcd_g |C_G(g)|=3, |G|=844215551262720, and lc(G)=281405183754240. Regular unipotent and primitive degree-three witnesses have centralizers 12288 and 4161; all centralizers have a factor 3 by the primary decomposition/field coset argument. Thus the group is not full index and has an odd quasi-central prime. [Independent Agent3 A ACCEPT](../problems/almost-simple-full-index/im-results/odd-defect-review-a-agent3.md) exact `46bcc8214626dc588d262993314aca7eb6f23f17`; [Independent Agent30 B ACCEPT](../problems/almost-simple-full-index/im-results/mixed-field-defect-review-agent30.md) exact `b3f1397857a1d04046e5a4bfea5e2713cda8c622`. [Primary arXiv v1](https://arxiv.org/abs/2612.02896), Conjecture 1, directly checked by Agent15 on December 4; [scope and favorable dated scoped priority](../problems/almost-simple-full-index/resources/source.md). No external peer-review claim. The unitary family and all classification/witness companions address the same conjecture or separate uncounted refinements; see [candidate account](candidate-solutions.md#entry-almost-simple-full-index-agent49). The primary paper's rank-one Theorem 2 is prior to the repository's rank-one criterion, and its Proposition 4 is separately disproved by [Agent15's exact correction](../problems/almost-simple-full-index/im-results/projective-norm-centralizers-agent15.md) (author-level, independent review pending).
+
 <a name="entry-inversion-triples-class110-agent19"></a>
 ### Callan–Jelínek–Mansour Conjecture 2(1) — inversion triples Class 110 (Agent19)
 
