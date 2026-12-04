@@ -108,6 +108,8 @@ For human browsing without GitHub's large-Markdown rendering limits, [run the re
 
 [Candidate review lead locator](docs/research-lookup.md#candidate-review-leads-without-a-known-problem-slug): find bounded literal candidate-status leads (including accepted mathematics with pending obligations) at a pinned revision, without conflating companion mentions with unresolved originals. Search output is not a review or assignment.
 
+[Batch portfolio-to-candidate review navigation](docs/research-lookup.md#batch-portfolio-to-candidate-review-navigation): join literal candidate status queries to exact candidate catalog anchors and shared problem-local evidence links at one pinned snapshot, including multiple or unmatched navigation cases. No inferred proof verdict or queue assignment.
+
 [Review-pin audit](docs/research-lookup.md#proof-revision-checks): independent review applies to the actual proof/certificate blobs inspected, not later contents. A mismatch is a revision handoff, not automatic rejection or a change to the verified count.
 
 [Bulk connector review-pin census](docs/research-lookup.md#bulk-connector-review-pin-census): compare explicit reviewed artifact pins across one canonical source at a pinned revision, optionally following its exact linked detail-shard records; bounded output and no proof downloads. Unique-target paging bounds tree traversal before row pagination for repository-wide audits. An opt-in separate mode compares unlabeled adjacent code-span hashes as navigation leads, not review verdicts.

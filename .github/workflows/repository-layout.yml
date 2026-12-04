@@ -57,6 +57,9 @@ jobs:
       - name: Test bounded connector portfolio discovery
         if: ${{ always() && !cancelled() }}
         run: node scripts/test_connector_portfolio_rows.js
+      - name: Test batch portfolio-to-candidate review navigation
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/connector_candidate_portfolio_navigation.js
       - name: Test connector source reference lookup
         if: ${{ always() && !cancelled() }}
         run: node scripts/test_connector_source_reference_lookup.js

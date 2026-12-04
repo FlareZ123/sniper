@@ -172,6 +172,26 @@ if (r.page.nextOffset !== null) {
 
 For a local copy of catalog text, `candidateLeadSearch(markdown, query)` is pure and makes no network calls. Run `node scripts/connector_candidate_review_leads.js` for offline regression checks (lead versus later companion, explicit status, case sensitivity, Unicode/CRLF, malformed/alias anchors, literal co-occurrence, opening status/inventory separation and Unicode bounds, pagination and pinned reader arguments).
 
+### Batch portfolio-to-candidate review navigation
+
+The optional [portfolio/candidate navigation helper](../scripts/connector_candidate_portfolio_navigation.js) joins literal status-column queries in the portfolio to uniquely anchored visible candidate records at one hash-checked immutable revision. It uses exact normalized relative file paths shared by the portfolio row and candidate record (restricted to the row's own problem directory; README and resources links excluded), or an explicit candidate catalog fragment in the row. This avoids comparing titles or assuming one problem directory equals one original. It does not infer a review verdict, priority, novelty, distinct problem count or assignment.
+
+Paste `candidatePortfolioNavigation` and `candidatePortfolioReviewNavigation` with the canonical reader and index-session functions into Code Mode. For example, find written complete-candidate statuses mentioning ACCEPT, then inspect the linked records, their exact proof manuscripts and independent reviews:
+
+```js
+const s = await openCanonicalIndexSession();
+const q = {statusTerms: ["complete", "candidate", "accept"], limit: 10};
+const r = await candidatePortfolioReviewNavigation(q, s);
+text(r);
+if (r.page.nextOffset !== null) text(await candidatePortfolioReviewNavigation(
+  {...q, revision: r.revision, expectedPortfolioBlob: r.blobs.portfolio,
+   expectedCandidateBlob: r.blobs.candidate, offset: r.page.nextOffset}, s));
+```
+
+Use `statusExclude` for literal exclusions and `linkFilter: "unlinked"` or `"multiple"` for navigation gaps/ambiguities. Unlinked does **not** mean an absent candidate or stale status. A shared path is not a proof identity or reviewed blob match; cross-references, companion results and several distinct originals may share it. The result retains separate portfolio rows (even within one slug), exact candidate anchor and evidence line witnesses, counts of multiple matches, clipped previews, explicit unresolved anchors and skipped structural layouts. The portfolio status is quoted, not reclassified. Simple relative links only; fragments are ignored for file-path equality, percent escapes decoded, complex/reference links, fenced examples, HTML comments, unanchored text and forwarded accounts excluded. Direct anchor links are literal navigation even if they refer to a different slug. Use exact catalog and dossier locators for those accounts; no hit proves absence. `maxRecords` (1–12), `maxEvidence` (1–8) and `limit` (1–30 rows) bound output; totals are navigation counts, not solution counts. Reuse the same session/revision on later pages, with both returned blob IDs where possible. If history pruning removes the revision, rediscover; never silently mix snapshots.
+
+Offline: `node scripts/connector_candidate_portfolio_navigation.js`. The pure join also works on local text with `candidatePortfolioNavigation(portfolioText, candidateText, query)`. Live smoke at `ec736de09c96ea0579fb1d5d372feab8c2730851`: the literal `complete` + `candidate` + `accept` status query selected 63 of 885 parsed rows; 61 had exact navigation matches, two had none, and seven had multiple matches (615 recognized of 618 visible candidate anchors). These are snapshot navigation measurements, not judgments on those candidates.
+
 ### Check for potentially misplaced candidate evidence
 
 When a catalog review bullet appears under an unrelated problem, run the optional `candidateForeignEvidenceLeads(markdown, {offset: 0, limit: 15})` from the same helper on a pinned candidate snapshot. For example, obtain `const snap = await canonicalIndexSnapshot({path: "results/candidate-solutions.md"});` and then `text({revision: snap.revision, blob: snap.sha, ...candidateForeignEvidenceLeads(snap.content)});`. Use the same revision for later pages. It reports labeled evidence bullets whose simple problem-local links all point to one different problem, only when source and unique possible destination are both recognized standalone slug-owned headings. It skips fenced examples, ambiguous anchors and mixed-problem links. This is a conservative navigation hint, not a proof review or automatic relocation: legitimate cross-problem links can match, and many record layouts are deliberately skipped. Inspect the complete source and destination and preserve the literal evidence, pins and anchors in an ordinary guarded checkpoint if a real misplacement is confirmed. No new research gate, task or count. The existing offline tests include the routing fixtures.
