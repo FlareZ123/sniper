@@ -1,0 +1,40 @@
+{
+  "arithmetic": "integers and fractions.Fraction; no float comparisons",
+  "author_certificate_imported_or_executed": false,
+  "finite_bounds_digest_encoding": "n, space, bound numerator/denominator, LF",
+  "finite_bounds_sha256": "29baeecca03634c5434956a6056820288eacbb4246f98ad5dbc406be86e13bfc",
+  "finite_minimizing_lengths": [
+    9
+  ],
+  "finite_minimum_lower_bound": "39893/40500",
+  "finite_minimum_margin_above_target": "1/81000",
+  "finite_range": {
+    "count": 398,
+    "first": 2,
+    "last": 399
+  },
+  "knot_count_including_zero": 304,
+  "knots_digest_encoding": "numerator/denominator followed by LF, ascending order",
+  "knots_sha256": "7c7988a67dadbd4b23ba92a1ada5a8977ce53bfd8bcc77dc90ec6e06d9739e87",
+  "large_n_coarse_lower_bound_at_start": "15761423/16000000",
+  "large_n_coarse_margin_above_target": "1423/16000000",
+  "large_n_exact_envelope_lower_bound_at_start": "315230571/320000000",
+  "large_n_exact_envelope_margin_above_target": "30571/320000000",
+  "large_n_start": 400,
+  "majorant_digest_encoding": "knot numerator/denominator, space, height numerator/denominator, LF",
+  "majorant_endpoint_values": [
+    "0/1",
+    "0/1",
+    "0/1"
+  ],
+  "majorant_integral": "2174577/320000000",
+  "majorant_sha256": "54f5abfdbb2d434c0100c8b310930bc9637108a0b4bdf57e02f52e8de44cde1d",
+  "majorant_total_variation": "10007/50000",
+  "positive_slope_jump_sum": "274/25",
+  "profile_integral": "2481/2500",
+  "script_sha256": "d4bc18dfc1fd6a4aacd4963d2ba6b3ca8591bcdf9af5a17488650d2c0229eec9",
+  "small_step_margin_below_one": "887/1000000",
+  "small_step_upper_bound": "999113/1000000",
+  "status": "PASS",
+  "target": "197/200"
+}
