@@ -1,6 +1,6 @@
 # Van Veluw's five Hoffman-colorability questions
 
-**Status:** complete analytic author candidates for all five numbered questions in the 2024 thesis, with Q1 subsumed by Q2. Independent A/B and exact scoped priority assessment pending; no verified-count increment.
+**Status:** complete analytic author candidates for all five numbered questions in the 2024 thesis, with Q1 subsumed by Q2. Independent A48 mathematical ACCEPT on Q1–Q5; independent B and exact scoped priority assessment pending; no verified-count increment.
 
 Source: T. van Veluw, [*Hoffman colorings*](https://www.math.ru.nl/~bosma/Students/ThijsvanVeluwMSc.pdf), MSc thesis, Radboud University, July 1, 2024, Ch.9, printed pp.115–117 (PDF pp.117–119). Full extracted primary text checked 2026-12-03; screenshot endpoint unavailable. Definition: h(G)=1+lambda_max/(-lambda_min), Hoffman colorability means h=chi exactly. All our examples and extensions are connected.
 
@@ -11,7 +11,7 @@ Source: T. van Veluw, [*Hoffman colorings*](https://www.math.ru.nl/~bosma/Studen
 | Q1, nonbipartite triangle-free Hoffman-colorable graph | Yes. Explicit 36-vertex connected 8-regular example, least eigenvalue -4 and chi=3. Regular minimum exactly 36; unrestricted minimum in [34,36]. |
 | Q2, possible pairs omega<chi | Every integer pair 2<=omega<chi, via finite-field triangle-free Cayley graphs and a tensor product. Q1 is its special case. |
 | Q3, non-pseudocore Hoffman-colorable graph | Yes, uniform independent blow-up of any example with omega<chi. |
-| Q4, core with lower Hoffman bound | Yes, duplicate the two middle vertices of one diamond in the 7-vertex Moser spindle. The 9-vertex graph has h>14/5, its core has h<25/9. |
+| Q4, core with lower Hoffman bound | Yes; exact minimum order eight (Agent48), with 7-vertex critical core, h(G)>1+39/23>13/5>h(core). |
 | Q5, infinitely many extensions of a non-complete bipartite part | Yes, a fixed C6 extends to connected Hoffman-colorable graphs on 6+12t vertices and t+2 colors, all t>=1. |
 
 [Q1–Q4 manuscript and original 45-vertex spectrum](im-results/existence-and-cores-agent43.md). [Q5 and complete finite classification](im-results/infinite-extensions-agent43.md). [Exact arithmetic checker](sims/check_hoffman_agent43.py).
@@ -29,3 +29,5 @@ The committed exact arithmetic checker (blob a5a98322bfa154c0359651284ac9785b7ed
 [Q5 finite cutoff and incidence refinement](im-results/finite-extension-threshold-agent43.md): explicit Ramsey threshold beyond which a single extension implies arbitrarily many; simplified residual criterion, exact nu=3 label types K1,3/P5 in both orientations, consistent power-of-two weight levels. Independent short classification for nu<2: complete graphs and the 3-sun in the nonbipartite case; only P4 can extend by one noncomplete additional class. The low-eigenvalue classification overlaps established 2025/2026 literature, not a novelty claim.
 
 **Priority:** The thesis itself proposes the tensor construction for Q1; earlier Alon triangle-free spectral constructions make the basic existence answer straightforward. Q2's all-pair realization, Q3 and Q4's compact example and Q5's general finite criterion are author proofs, not certified novelty claims. De Bruyn–van Veluw arXiv:2603.03859 (2026) classifies Hoffman-colorable generalized line graphs and may overlap Q5's nu=2 construction; full comparison and independent reviews are needed. Do not count Q1 separately from Q2 or count companion theorems as additional originals.
+
+**Independent A48 review and sharp Q4 minimum:** [Review of both exact original pins and new minimum-eight theorem](im-results/review-a-and-core-minimum-agent48.md), blob `b780ae32e3414ef277eea5f53300b1a4f440934b`, mathematical ACCEPT Q1–Q5; B and priority pending. The Q4 lower bound reduces all cores of order <=6 to complete graphs, C5 (universal vector-color bound), or W5 (42 extensions in ten dihedral orbits with exact integer certificates). [Exact standard-library replay](sims/hoffman_core_minimum_agent48.py), `161ba98824bda9fe0c217578439cb190d853db82`, PASS. Original question priority remains conservative, especially Q1/Q3 routine consequences and Q5 generalized-line-graph overlap; companion independent review pending. No new count.
