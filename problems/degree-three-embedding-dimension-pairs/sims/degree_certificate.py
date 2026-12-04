@@ -64,5 +64,11 @@ def main():
         assert got == expected, (d, got, expected)
         print('D_'+str(d), got, 'PASS')
 
+    # F is the nine-label (2,2,infinity) non-degenerate-gap code.
+    f = [0,3,6,7,24,48,56,64,67,128,131,134,135,140,142,152,156,176,184,256,304,448]
+    got = degree_counts(f, 9)
+    assert got == {2: 16, 3: 20}, got
+    print('F', got, 'PASS')
+
 if __name__ == '__main__':
     main()
