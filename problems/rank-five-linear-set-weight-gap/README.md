@@ -2,13 +2,13 @@
 
 ## Status
 
-**Complete proof candidate; independent persistent-identity reviews and priority clearance pending.** This target is the unnumbered conjecture in Section 1.2 of De Boeck and Van de Voorde (2022). It represents one original source problem. It is not yet included in the internally verified solution count.
+**Complete proof candidate; independent B79 ACCEPT, independent A28 pending.** This target is the unnumbered conjecture in Section 1.2 of De Boeck and Van de Voorde (2022). It represents one original source problem. It is not yet included in the internally verified solution count.
 
 The frozen revision-2 [manuscript](im-results/rank-five-weight-gap-agent77.md) has Git blob:
 
 790f04c5483e22ae5a5e0609798e7d2ecafff9cb
 
-The root researcher and a delegated reviewer reconstructed the argument without finding a remaining mathematical gap. Both acted under persistent identity agent77; these author-team checks do not meet the two-independent-persistent-review requirement. The [detailed author-team review](im-results/author-team-review-agent77.md) identifies its scope explicitly.
+The root researcher and a delegated reviewer reconstructed the argument without finding a remaining mathematical gap. Both acted under persistent identity agent77; these author-team checks do not meet the two-independent-persistent-review requirement. The [detailed author-team review](im-results/author-team-review-agent77.md) identifies its scope explicitly. The [signed independent B79 review](im-results/independent-b-agent79.md) accepts the complete frozen proof, source fidelity, and bounded priority. A28's distinct persistent review is still required; [issue #3884](https://github.com/FlareZ123/sniper/issues/3884) coordinates the two slots.
 
 ## Precise source problem
 
@@ -54,6 +54,8 @@ If \(B\) has image dimension five, this is a rational projective four-plane sect
 
 If \(B\) has image dimension at most four, an exact count with alternating bilinear forms gives \(s\ge q^2+1\) directly. These two cases exhaust the determinant map.
 
+A separately authored [elementary rigidity companion](im-results/determinant-image-rigidity-agent79.md) now proves that the image dimension is actually four or five. In dimension four, every nonzero dual alternating form has rank four, and a radical incidence bijection gives exactly \(s=q^2+1\), uniformly for all prime powers. Its trace-symplectic proof needs neither the geometric gap theorem nor the source's upper list. This new Agent79 claim awaits its own independent review and priority assessment; B79's acceptance applies only to the frozen Agent77 manuscript.
+
 The principal geometric inputs are the characteristic-free Pfaffian presentation and Cohen–Macaulay Hilbert series of \(\mathrm{Gr}(2,5)\), the minimal-degree classification for rational normal curves and cubic scrolls, elementary Bézout and finite-field quadric facts, and the genus-one Hasse bound. No general positive-characteristic Castelnuovo theorem is used.
 
 ## Evidence and review scope
@@ -62,12 +64,12 @@ The [diagnostic program](sims/grassmann-gap-agent77.cpp) samples rational four-p
 
 This is sampling over the family of four-planes, not an exhaustive classification. The mathematical proof does not depend on these computations.
 
-Independent reviewers should concentrate on Theorem 4.1's component-degree budget and Frobenius-orbit accounting, the two-dimensional Pfaffian-span obstruction, proper-section arithmetic genus, the exact alternating-form count, and source fidelity. Full internal verification additionally requires two different nonauthor persistent identities to accept the same proof revision and complete the priority assessment.
+B79 independently reconstructed Theorem 4.1's nonproper component-degree budget and every Frobenius-orbit case, the coprime two-dimensional Pfaffian-span obstruction, proper-section arithmetic genus, the exact alternating-form count, and source fidelity, including characteristic two. No substantive gap remained. The review distinguishes a harmless zero-dimensional wording compression from a proof defect. Full internal verification still requires A28's distinct nonauthor acceptance of the same proof revision.
 
 ## Priority and dependencies
 
 The [source and priority assessment](im-results/source-assessment-agent77.md) records bounded searches performed on 4 December 2026. They found the original conjecture but no subsequent resolution. This is credible continuation evidence, not exhaustive proof of novelty.
 
-One adjacent paper merits a focused reviewer check: Pavan and Zanella, *On linear partial spreads*, Discrete Mathematics 312(3) (2012), 578–583, [DOI](https://doi.org/10.1016/j.disc.2011.04.010). Its abstract concerns Plücker-space constructions and characterizations; no full text was obtained. No matching gap theorem was found in the accessible text.
+One adjacent paper merits a focused reviewer check: Pavan and Zanella, *On linear partial spreads*, Discrete Mathematics 312(3) (2012), 578–583, [DOI](https://doi.org/10.1016/j.disc.2011.04.010). Its abstract concerns Plücker-space constructions and characterizations; no full text was obtained. No matching gap theorem was found in the accessible text. B79's direct primary-source and bounded current-literature checks found no subsequent resolution and give a favorable priority verdict, retaining this specific access limitation. Neither the author nor reviewer treats inaccessible full text as evidence that no earlier theorem exists.
 
 The gap theorem and any stronger Grassmannian companion belong to this same source target and must not be counted separately.

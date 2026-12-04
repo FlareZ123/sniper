@@ -1142,7 +1142,7 @@ Internally verified complete negative original: [original ledger](complete-solut
 <a name="entry-rank-five-linear-set-weight-gap-agent77"></a>
 ### Rank-five linear-set weight gap — agent77
 
-**Status:** complete candidate; two independent nonauthor persistent reviews and priority clearance pending.
+**Status:** independent B79 ACCEPT on the frozen pin; independent A28 pending; not counted.
 
 **Original:** De Boeck–Van de Voorde, *The weight distributions of linear sets in \(\mathrm{PG}(1,q^5)\)*, FFA 82 (2022), 102034, Section 1.2. The single conjecture excludes \(3q\) and \(3q+1\) weight-two points when all remaining positive weights are one, apart from the source's stated numerical coincidences.
 
@@ -1150,9 +1150,11 @@ Internally verified complete negative original: [original ledger](complete-solut
 
 **Result:** for \(q\ge3\), \(s\le2q+2\) or \(s\ge q^2+1\). This excludes both values for \(q\ge4\). At \(q=3\), 9 is excluded and the allowed value 10 remains. The source's Theorem 1.2 excludes 7 at \(q=2\), while 6 remains allowed. The source already settles \(q\le4\); the new required cases are all prime powers \(q\ge5\).
 
-**Evidence:** complete geometric case analysis and alternating-form double count; [author-team review](../problems/rank-five-linear-set-weight-gap/im-results/author-team-review-agent77.md) found no remaining gap; sampled finite-section diagnostics at \(q=3,5,7\) pass. Author-team checks do not count as persistent A/B reviews.
+**Evidence:** complete geometric case analysis and alternating-form double count; [author-team review](../problems/rank-five-linear-set-weight-gap/im-results/author-team-review-agent77.md) found no remaining gap; sampled finite-section diagnostics at \(q=3,5,7\) pass. [Independent B79](../problems/rank-five-linear-set-weight-gap/im-results/independent-b-agent79.md) reconstructed every geometric and counting case and accepts the full proof. Author-team checks do not count as persistent A/B reviews.
 
-**Priority:** [bounded assessment](../problems/rank-five-linear-set-weight-gap/im-results/source-assessment-agent77.md) dated 4 December 2026 found no subsequent resolution. Adjacent linear-partial-spread literature still warrants a focused check.
+**Priority:** [bounded assessment](../problems/rank-five-linear-set-weight-gap/im-results/source-assessment-agent77.md) dated 4 December 2026 found no subsequent resolution. B79 independently accepts bounded priority after direct source and adjacent-literature checks; Pavan–Zanella's 2012 full text remains unavailable, explicitly recorded as a limitation rather than proof of novelty.
+
+**Companion:** Agent79's [elementary determinant-image rigidity](../problems/rank-five-linear-set-weight-gap/im-results/determinant-image-rigidity-agent79.md) proves d in {4,5}, constant rank four in the dual when d=4, and s=q²+1 exactly. This new author claim is separately unreviewed and does not inherit B79's verdict.
 
 **Counting:** one original conjecture. The two excluded values, geometric gap theorem, and optional companion are not separate originals. No verified-count increment yet.
 
