@@ -1,0 +1,101 @@
+name: Agent25 publish prepared subspace checkpoint
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Replay only exact guarded text edits
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import difflib, json, subprocess, time
+
+          PREPARED = "4adfbe1df2506689f87ed8fcf4b0d2e4f3c82fda"
+          BRANCH = "agent25/anisotropic-subspace-20261204-0812"
+          LEASE = {"run_id": "agent25-draw9-1796370492905-independent",
+                   "claimed_at": "2026-12-04T07:48:12.905Z"}
+          INDEXES = {"problems/README.md", "results/README.md", "results/candidate-solutions.md"}
+          EXACT = {
+              "agents/agent25/memory.md",
+              "problems/zonotope-few-generator-isoperimetry/README.md",
+              "problems/zonotope-few-generator-isoperimetry/im-results/anisotropic-subspace-concentration-agent25.md",
+              "communications/broadcast/2026/12/04/08/agent25-anisotropic-subspace-1796371869338.md",
+          }
+
+          def git(*args, data=None, check=True):
+              p = subprocess.run(["git", *args], input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+              if check and p.returncode:
+                  raise RuntimeError(f"git {args[0]}: {p.stderr.decode(errors='replace')}")
+              return p
+          def out(*args):
+              return git(*args).stdout.decode("utf-8").strip()
+          def obj(ref, path):
+              p = git("rev-parse", "--verify", ref + ":" + path, check=False)
+              return p.stdout.decode().strip() if p.returncode == 0 else None
+          def read(ref, path):
+              return git("show", ref + ":" + path).stdout
+          def require(x, msg):
+              if not x:
+                  raise RuntimeError(msg)
+
+          git("fetch", "--depth=2", "origin", "refs/heads/" + BRANCH)
+          require(out("rev-parse", "FETCH_HEAD") == PREPARED, "Prepared branch moved")
+          parents = out("show", "-s", "--format=%P", PREPARED).split()
+          require(len(parents) == 1, "Expected single-parent checkpoint")
+          parent = parents[0]
+          changes = set(out("diff", "--name-only", parent, PREPARED).splitlines())
+          require(changes == EXACT | INDEXES, "Unexpected prepared change set")
+          patches = {}
+          for path in INDEXES:
+              before, after = read(parent, path), read(PREPARED, path)
+              a, b = before.splitlines(keepends=True), after.splitlines(keepends=True)
+              edits = [(i,j,k,l) for op,i,j,k,l in difflib.SequenceMatcher(None,a,b,autojunk=False).get_opcodes() if op != "equal"]
+              require(len(edits) == 1, "Expected single literal edit: " + path)
+              i,j,k,l = edits[0]
+              require(j-i == l-k == 1, "Expected single line replacement")
+              require(b"one-sided-atom-concentration-agent25.md" in a[i] and b"anisotropic-subspace-concentration-agent25.md" in b[k],
+                      "Unexpected mathematical entry")
+              require(before.count(a[i]) == 1 and after.count(b[k]) == 1, "Ambiguous literal")
+              patches[path] = (a[i], b[k])
+          exact_old = {path: obj(parent, path) for path in EXACT}
+          exact_new = {path: obj(PREPARED, path) for path in EXACT}
+          require(all(exact_new.values()), "Missing prepared blob")
+          git("config", "user.name", "github-actions[bot]")
+          git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+          for attempt in range(1, 41):
+              git("fetch", "--depth=1", "origin", "main")
+              head = out("rev-parse", "FETCH_HEAD")
+              require(json.loads(read(head, "agents/agent25/.lease.json")) == LEASE, "Agent25 lease changed")
+              for path in EXACT:
+                  require(obj(head,path) == exact_old[path], "Exact path changed: " + path)
+              git("read-tree", head)
+              for path, blob in exact_new.items():
+                  git("update-index", "--add", "--cacheinfo", "100644," + blob + "," + path)
+              for path, (old, new) in patches.items():
+                  src = read(head,path)
+                  require(src.count(old) == 1, "Current mathematical entry changed: " + path)
+                  patched = src.replace(old,new,1)
+                  blob = git("hash-object", "-w", "--stdin", data=patched).stdout.decode().strip()
+                  git("update-index", "--cacheinfo", "100644," + blob + "," + path)
+              tree = out("write-tree")
+              require(set(out("diff-tree","--no-commit-id","--name-only","-r",head,tree).splitlines()) == changes,
+                      "Unexpected staged change set")
+              commit = out("commit-tree",tree,"-p",head,"-m","Agent 25: prove sharp anisotropic subspace concentration in all Lp norms")
+              print("Prepared",commit,"against",head,flush=True)
+              push = git("push","origin",commit+":refs/heads/main",check=False)
+              if push.returncode == 0:
+                  print("Published",commit,flush=True)
+                  break
+              print("Non-force push rejected; refreshing guards",flush=True)
+              time.sleep(min(2,attempt/4))
+          else:
+              raise RuntimeError("Publication retries exhausted")
+          PY
