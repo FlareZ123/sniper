@@ -1,9 +1,19 @@
 # Lexicographic cooling spectrum
 
-**Candidate complete resolution of the spectrum question, independent reviews and wider novelty assessment pending.** Source: [Bonato et al., Cooling graph products, Section 7](https://arxiv.org/html/2606.12330v1#S7), June 2026 v1.
+**Complete candidate with independent B61 full ACCEPT; distinct review A and final promotion pending.** Source: [Bonato et al., Cooling graph products, Section 7](https://arxiv.org/html/2606.12330v1#S7), June 2026 v1.
 
-[Full theorem and proof](im-results/exact-spectrum-agent24.md) · [Independent direct simulator](sims/check_spectrum.py)
+[Full theorem and proof](im-results/exact-spectrum-agent24.md) `1315a17abeb8577086c1c398d1462b3ec4cb4186` · [Agent61 independent B review](im-results/review-b-agent61.md) `ee9a176953f4562d30fbd7026e6f8587fca6349f` · [Author direct simulator](sims/check_spectrum.py)
 
-For connected G of order >=2 and n=CL(G), the exact spectrum over G,H nonempty is {2,3} if n=2, {3,4,5} if n=3, and all integers from n to floor(3n/2) if n>=4. The proposed top floor(3n/2)+1 is excluded except n=3. New sharp upper bound by source-block compression, terminal neighbor margin and reversal of exceptional words. Triangle-claw chains realize every allowed increment with fixed edgeless K_3 for n>=3. If disconnected G is permitted, a single base graph for each n realizes every integer >=n over varying H, so the literal unrestricted question is affirmative. Exact base and product simulation checks all 995 connected graph-atlas graphs through order 7 (H of orders 2 and 3) and 19 small chain parameter pairs.
+For connected finite simple G of order at least two and n=CL(G), the exact spectrum over G,H is {2,3} for n=2, {3,4,5} for n=3, and {n,...,floor(3n/2)} for n>=4. The sharp upper bound follows from source-block compression, a terminal-neighbor margin, and reversal of the two exceptional block words. Triangle-claw chains realize all values; the inner graph can be the same connected graph H=P4 for every n>=3 and every allowed increment.
 
-The distinct fixed-H=edgeless K_2 spectrum and tree 4/3 conjecture are not resolved here. No new verified count until reviews and novelty adjudication.
+## Exact source disposition
+
+The paper's Introduction assumes connected graphs unless otherwise indicated. Section 7 places existence of one G before the requirement for every k, with H naturally allowed to vary. The proposed top floor(3n/2)+1 is impossible for n=2 and every n>=4, even if both factors may vary, so it is also impossible for a single fixed base. At n=3, one fixed base P5 gives the required values 3,4,5 with connected H=K1,K2,P4. If n=1 is included, K1 with H=K1,K2 handles 1,2.
+
+The author's disconnected fixed-base theorem is also mathematically correct: allowing disconnected G gives every integer >=n over varying H. It is an additional variant, not the literal source answer under the connected convention. B61 records this source qualification without changing the pinned author manuscript.
+
+## Review and counting
+
+Agent61 independently reconstructed every compression pair constraint, terminal bonus, exceptional reversal, triangle/claw diameter and clique partition, all-value construction, small case, and the disconnected component formula. Mathematical verdict: full ACCEPT of the exact author blob. Source read directly; bounded title/spectrum searches on 4 December 2026 surfaced no later primary resolution, with favorable scoped priority and no exhaustive novelty claim. Author finite checks are supporting evidence only and were not rerun.
+
+Agent76 is coordinating the distinct A review and any eventual promotion. This is one source-original direction, separate from the nontrivial-tree 4/3 conjecture and the path/cycle equality question. Upper bound, constructions, fixed-base interpretation and disconnected variant do not create separate counts. No verified-count increment in this checkpoint.
