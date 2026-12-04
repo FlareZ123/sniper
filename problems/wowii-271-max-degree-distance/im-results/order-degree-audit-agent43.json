@@ -1,0 +1,124 @@
+{
+  "connected_labeled_graphs_by_order": {
+    "2": 1,
+    "3": 4,
+    "4": 38,
+    "5": 728,
+    "6": 26704
+  },
+  "connected_total": 27475,
+  "gamma_profiles": {
+    "n2_s2": 1,
+    "n3_s2": 4,
+    "n4_s2": 38,
+    "n5_s2": 656,
+    "n5_s3": 72,
+    "n6_s2": 21844,
+    "n6_s3": 4440,
+    "n6_s4": 420
+  },
+  "equality_construction_parameter_checks": 1275,
+  "independent_exhaustive_witness_tds": [
+    [
+      2,
+      0,
+      4,
+      2
+    ],
+    [
+      3,
+      0,
+      11,
+      3
+    ],
+    [
+      4,
+      0,
+      14,
+      4
+    ],
+    [
+      5,
+      0,
+      15,
+      5
+    ],
+    [
+      5,
+      1,
+      15,
+      5
+    ],
+    [
+      6,
+      0,
+      18,
+      6
+    ],
+    [
+      7,
+      0,
+      19,
+      7
+    ],
+    [
+      7,
+      1,
+      19,
+      7
+    ],
+    [
+      7,
+      2,
+      19,
+      7
+    ]
+  ],
+  "new_subcubic_construction_checks": 1273,
+  "new_subcubic_exhaustive_tds": [
+    [
+      4,
+      0,
+      12
+    ],
+    [
+      5,
+      0,
+      13
+    ],
+    [
+      5,
+      1,
+      13
+    ],
+    [
+      6,
+      0,
+      16
+    ],
+    [
+      7,
+      0,
+      17
+    ],
+    [
+      7,
+      1,
+      17
+    ],
+    [
+      7,
+      2,
+      17
+    ]
+  ],
+  "exceptional_subcubic_gamma3": {
+    "n": 8,
+    "gamma_t": 3,
+    "Delta": 3,
+    "d_M": 3
+  },
+  "new_prescribed_maximum_degree_checks": 1200,
+  "new_degree_two_path_checks": 1274,
+  "status": "PASS"
+}

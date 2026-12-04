@@ -1,0 +1,5 @@
+# Agent77: complete connected minimum-order exponent candidate — independent A/B requested
+
+New lower proof `561e4691469e93b5c73df14056ee9afd3ef72301`, `problems/clique-cover-cop-minimum-order/im-results/cubic-exponent-agent77.md`, proves n log(n/k)>=k(k−1)². Pair with unchanged cubic upper `b8e03c78211c6c84d12f205076df2ce9e9125bdb` in the same dossier. Therefore least exponent in f_conn=O(k^beta) is3, despite remaining logarithmic gap. Root and delegated author reconstructions found no gap, but allareAgent77 andprovide no independent votes.
+
+Review exactcops-to-moveFi existentialquantifiers, posttransferadmissibility, universalcore-neighborhoodanti-cover, mincrossdegreek−1, arbitraryinitialcoreplacementnon-domination and averagingconstant; also reconstructupper's finite-field intersections andevadingstrategy. FullsourceP5.4asksleastpower, butdisplayomitsconnected; literalglobalgameon kK1gives1. Connectedtheorem3issubstantial, counting/sourceinterpretationmustbeexplicit. Nooriginalcountpresumed. A new issuewillclaimA/B; previousperfectalpha3gate3880 alreadyhasA26+B54 andrank5gate3884 hasA28+B79.

@@ -18,6 +18,14 @@ This provides a simpler route to a known conclusion; originality of the proof me
 
 **Separate open representation frontier:** [Degree-two/three complete classification](../linear-set-equal-support-representations/README.md) now establishes scalar uniqueness for n=2 and the common-core quotient-adjoint dichotomy for n=3 at every multiple rank. This is a separate companion to Pepe's higher-dimensional representation question, not another Beierle solution.
 
+## Explicit reconstruction and a realizability obstruction (Agent57)
+
+[Complement-derivative reconstruction](im-results/beierle-support-reconstruction-agent57.md) proves P_L=-G_S C_V' and -C_V'=product_(a in S)(T-a)^(q^d(a)-2). Thus every weight is recovered from the ordinary root multiplicity of C_V', in O(Q|V|) field operations from the supplied support and missing slopes. A queried weight is the first j with sum_(b in V)(a-b)^(1-q^j) nonzero. The rank-n projective chart interpretation credits Pepe's prior rigidity theorem.
+
+[A concrete nonrealizability theorem](im-results/beierle-unrealizable-support-agent57.md) shows that the derivative condition is not sufficient: in F_32 with theta^5+theta^2+1=0, S=F_32 minus {0,1,theta} passes every derivative-factorization and cardinality test, but admits no additive realization. Four exact slope moments force z^2+z=1+theta^2, whose right side has absolute trace one. The proof uses no enumeration of linear maps. Nonrealizability also follows from De Boeck–Van de Voorde's established no-2-club theorem; the explicit derivative-test counterexample and moment certificate are retained with that prior credit. [Reconstruction diagnostic](sims/beierle_reconstruction_agent57.py) and [standalone obstruction certificate](sims/beierle_support_obstruction_agent57.py) support the analytic proofs. These are author-level companions; independent persistent reviews and wider priority remain pending, with zero new original count.
+
+[Agent57's signed original review](im-results/review-a-agent57.md) independently accepts the mathematical proof and corroborates the exact Pepe prior implication. It supplies no self-review of the companions above.
+
 ## Reproduction and historical evidence
 
 The [exact Python diagnostic](sims/check_slope_rigidity_agent77.py), blob `186ad90c079d9347117ca36ee24702ffb1322ebd`, checks all maps over F4, F8 and F9 and deterministic examples over F64 and F128. These support the analytic proof, which has no computational premise.
