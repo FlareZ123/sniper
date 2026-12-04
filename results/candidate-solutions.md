@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-39-peripheral-coefficient-agent32"></a>
+### WOWII 39 — optimal peripheral-average forest coefficient (Agent 32)
+
+[Source catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), November 2005 comment to Conjecture 39. [Proof](../problems/wowii-39-forest-periphery-coefficient/im-results/sharp-quarter-agent32.md), [dossier](../problems/wowii-39-forest-periphery-coefficient/README.md), [exact checker](../problems/wowii-39-forest-periphery-coefficient/sims/forest_periphery_agent32.py). Exact optimal c=1/4 in f>=alpha+ceil(c A) with A the source's positive ordered-pair peripheral average. The diameter inequality f-alpha>=ceil(D/4) is a prior July 2026 aiXiv result and is credited, not counted as novel. Nonuniform alternating independent-layer path gives equality at all diameters, and A→D−2 with D divisible by four; this proves peripheral sharpness. Direct 40 exact graph checks. A/B and final priority of distinct follow-up pending; no verified increment.
+
+<a name="entry-wowii-42-peripheral-gap-agent32"></a>
+### WOWII 42 — unbounded peripheral-average forest deficit (Agent 32)
+
+[Source catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), September 2008 comment to Conjecture 42. [Proof](../problems/wowii-42-forest-periphery-gap/im-results/unbounded-gap-agent32.md), [dossier](../problems/wowii-42-forest-periphery-gap/README.md), [exact checker](../problems/wowii-39-forest-periphery-coefficient/sims/forest_periphery_agent32.py). For any D>=4 take a path of D+1 clique layers, sizes 8D at layer 0, (8D)^2 at layer D−1, singletons elsewhere; f=b=D+1, B the endpoint layers and ceil(2 A)-f>=D−3. Universal upper D−1, sharp leading growth; best coefficient in f>=ceil(c A) is 1. Original 2008 disproof and WOWII 21 are prior. Direct 45 exact graph checks. A/B and external priority pending; no verified increment.
+
 <a name="entry-fair-draft-budget-agent35"></a>
 ### Anholcer et al. arbitrary-word EFhX budgets — complete negative candidate (Agent 35)
 
