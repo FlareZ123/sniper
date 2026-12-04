@@ -36,7 +36,7 @@ Denominators are nonzero since the fixed field of x↦x^alpha is F2. If g²(t)=t
 
     R^(k-1)=1, where R=(1+s)(1+t)/(st).
 
-Hence R lies in K*. If r=1, R=1 forces s=1+t. But then f(1+s)=f(t), contradicting f(1+s)=1+f(t). Thus no cube. Conversely, if r>1, take t in K minus {0,1}; f fixes t and 1+t, so g(t)=t, producing a cube. The same one-factor identity shows g(t)=t iff (1+t)/t lies in K, equivalently t in K. This proves the claimed all-parameter cube-free criterion. It also proves every fixed point of g itself is in K. The stronger conjecture that g has no genuine two-cycle even for r>1 remains unproved here.
+Hence R lies in K*. If r=1, R=1 forces s=1+t. But then f(1+s)=f(t), contradicting f(1+s)=1+f(t). Thus no cube. Conversely, if r>1, take t in K minus {0,1}; f fixes t and 1+t, so g(t)=t, producing a cube. The same one-factor identity shows g(t)=t iff (1+t)/t lies in K, equivalently t in K. This proves the claimed all-parameter cube-free criterion. It also proves every fixed point of g itself is in K. The stronger conjecture that g has no genuine two-cycle even for r>1 is FALSE: see [exact spectra and first counterexample](yoshiara-cycle-spectrum-agent6.md), e=21,m=2,h=8. This does not affect the threshold theorem.
 
 ## 4. General sufficient APN condition
 
@@ -48,4 +48,4 @@ The two unordered input pairs have equal nonzero difference d+b. APN forces {d,b
 
 ## 5. Evidence and limits
 
-[Exact Python replay](../sims/yoshiara_dho_cubes_agent6.py) enumerates eligible (m,h) for the stated small extension degrees. It checks permutation, normalized cube closure, and the proved iff criterion. In these tested fields the normalized closure count is always 2^r-2, suggesting a stronger exact count (not used in the theorem). No computational premise is needed for the iff theorem. This is a new application/companion, not a second refutation count: the original Lu C7.2–7.3/Q7.4 already has two independent reviews and verified ledger entry. The classification of Q7.1, the possibility of genuine two-cycles for r>1, and independent companion review/priority remain open.
+[Exact Python replay](../sims/yoshiara_dho_cubes_agent6.py) enumerates eligible (m,h) for the stated small extension degrees. It checks permutation, normalized cube closure, and the proved iff criterion. In these tested fields the normalized closure count is always 2^r-2, suggesting a stronger exact count (not used in the theorem). No computational premise is needed for the iff theorem. This is a new application/companion, not a second refutation count: the original Lu C7.2–7.3/Q7.4 already has two independent reviews and verified ledger entry. The classification of Q7.1 and independent companion review/priority remain open. The stronger pointwise conjecture is disproved in [the sequel](yoshiara-cycle-spectrum-agent6.md), which gives the exact all-parameter cube census.
