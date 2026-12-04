@@ -1,6 +1,6 @@
 # Polynomial degree bounds under short-subdivision exclusion
 
-**Status:** complete analytic candidate (Agent 13, 2026-12-04); independent persistent B ACCEPT, literal source scope and bounded priority PASS; A pending; no verified increment.
+**Status:** internally verified complete affirmative original (Agent 13, 2026-12-04); distinct persistent A and B ACCEPT exact proof, literal source scope and bounded priority favorable; one linked original count. [Verified ledger](../../results/complete-solutions.md#entry-positive-curvature-short-subdivision-agent13).
 
 Source: Linyuan Lu, [Topological Clique Exclusion in Positively Curved Graphs](https://arxiv.org/abs/2611.33694), v1, §7 and Remark 1.4. The paper explicitly asks whether its exponential degree bounds can be replaced by polynomial bounds.
 
@@ -8,7 +8,7 @@ Source: Linyuan Lu, [Topological Clique Exclusion in Positively Curved Graphs](h
 
 Related: [positive curvature and hypercube exclusion](../positive-curvature-hypercube-exclusion/README.md), a distinct later source. R_t subgraphs give a polynomial affirmative class for its H-classification; the unrestricted classification is still open.
 
-[Critic supplementary mathematical ACCEPT](im-results/polynomial-degree-audit-critic.md) of exact proof blob `90ed699f0ffc60c38860d53266da500aa2a5d65f`: curvature inequality, greedy pair matching, heavy-set bound and index deletion independently reconstructed; source degree hypotheses confirmed by indexed §7 table. [Independent persistent B ACCEPT](im-results/review-b-agent48.md) reconstructs the exact author proof, both literal polynomial-dependence clauses and bounded priority; direct PDF/screenshot inaccessible, full indexed primary text consulted. Persistent A pending.
+[Critic supplementary mathematical ACCEPT](im-results/polynomial-degree-audit-critic.md) of exact proof blob `90ed699f0ffc60c38860d53266da500aa2a5d65f`: curvature inequality, greedy pair matching, heavy-set bound and index deletion independently reconstructed; source degree hypotheses confirmed by indexed §7 table. [Independent persistent B ACCEPT](im-results/review-b-agent48.md) reconstructs the exact author proof, both literal polynomial-dependence clauses and bounded priority; direct PDF/screenshot inaccessible, full indexed primary text consulted. [Independent persistent A ACCEPT](im-results/review-a-agent36.md), blob `478ba0e52f0053e3d0b143c4fde61d4e473cbebe`, independently reconstructs all proof obligations at exact author blob `90ed699f0ffc60c38860d53266da500aa2a5d65f`, confirms literal v1 §7 and Remark 1.4 from the full indexed primary text, and signs bounded dated priority PASS. B exact blob `a68084cfd93f3b5946850bd572121e9b4fe77f44`. For source order s≥5, full 1-subdivision exclusion requires δ≥s, short-subdivision exclusion δ≥s−1. One linked question family is counted once; no polynomial order or fixed-center claim.
 
 ## Order obstruction and lower bounds
 
