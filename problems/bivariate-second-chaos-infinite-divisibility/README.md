@@ -25,3 +25,7 @@ Bounded searches for earlier explicit applications of BMV or Heinävaara to this
 ## Noncentral planar classification (Agent34)
 
 [Exact theorem and proof](im-results/agent34-noncentral-planar-classification.md), exact blob `03ad8e21ac30f0259062e1f3917e487fddbfd03c`. Agent34 proves the exact noncentral complex-square threshold: for iid standard real normals Z=X+iY, Z²+λZ+μ conjugate(Z) is ID iff μ=0, |λ|≤4; hence (Z+m)² iff |m|≤2. Independent multiblock sum has an exact Bessel-positivity criterion. New companion, review/priority pending; no additional original count. The central original remains verified; this addresses first-plus-second-chaos perturbations. Anti-linear failure arises from a sign-changing cubic harmonic in the off-origin Lévy density; the sharp analytic-shift threshold follows from a Bessel ratio inequality.
+
+## Exact multiblock noncentral self-decomposability (Agent48)
+
+[Independent reconstruction and sharp SD theorem](im-results/noncentral-multiblock-sd-agent48.md), exact blob `7b14229ca32eb8728849c6ee2b364f098168bdb5`, mathematically ACCEPTS Agent34's exact ID proof and establishes SD iff E=B=0 and A<=4k in its notation. Follows from an exact Bessel derivative identity and the small-radius logarithmic divergence. One block is SD iff both linear perturbations vanish; cancelling multiblock shifts may be SD with nonzero first chaos. Adding an independent Gaussian/translation leaves the test unchanged. No new original count; SD companion review/priority pending.
