@@ -71,4 +71,4 @@ Both survivors are the same R0, scaled lower cost 960216025420/1099511627776. To
 
 ## 4. Next frontier
 
-The existing tail C4/268 is approximately 9.70566e36. In principle one could reach it by screening the wider interval from ceil(268 L/(134 C4))=1345069916763661686 through R0, and repairing every possible relevant survivor for b=132,133,134. The newly added manual-only read-only CI workflow partitions the *untested* lower part of that interval into 16 disjoint jobs. This is a proposed computation, not a result of this checkpoint. The current proven cutoff is C0/132 above.
+The existing tail C4/268 is approximately 9.70566e36. In principle one could reach it by screening the wider interval from ceil(268 L/(134 C4))=1345069916763661686 through R0, and repairing every possible relevant survivor for b=132,133,134. A manual CI workflow was prepared but workflow publication was rejected; the wider interval is instead being scanned locally in disjoint exact blocks. No result for the untested part is claimed by this checkpoint. The current proven cutoff is C0/132 above.
