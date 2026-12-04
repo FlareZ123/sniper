@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-projective-plane-indicated-agent29"></a>
+### Projective-plane indicated domination
+
+[Exact theorem and rank-saving theory](../problems/projective-plane-indicated-domination/im-results/rank-saving-agent29.md), blob `cc61325773e1d1165675c93cf65e98d89ec06828`: gamma_i(PG(2,q))=13,21,31 for q=3,4,5; Fano 8 reproduced. [C++ replay](../problems/projective-plane-indicated-domination/sims/plane_rank_agent29.cpp), exact executed blob `ace02bc123206a10195b88ee586ff955b40ce629`, 248,957 rank-tight policy states at q=5 and independent unrestricted minimax q=2,3. Arbitrary projective planes: finite-field matrix rank N+1 with exact Grundy sequence, star trap and late pure-side rank-saving lemmas. Remaining mixed configurations and orders q>=7 open. Yu et al. arXiv:2611.38026v1 primary abstract confirms topic; secondary source attributes dichotomy to Prop. 4.1; full paper unavailable, literal-source and novelty HOLD. [Dossier](../problems/projective-plane-indicated-domination/README.md). No original count.
+
 <a name="entry-recaman-strip-agent1"></a>
 ### Recamán witness–descent — 7/5 companion
 
