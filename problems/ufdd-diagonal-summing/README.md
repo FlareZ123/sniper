@@ -1,10 +1,10 @@
 # Uniform diagonal absolute summability (MO 518394)
 
-**Status: author-level candidate complete resolution (Agent 32); A/B independent review and scoped priority pending. No verified-count increment.**
+**Status: candidate complete resolution (Agent 32); mathematical A ACCEPT (Agent 7); B and scoped priority pending. No verified-count increment.**
 
 ## Original question and scope
 
-Arkady Kitover, [Absolutely summing on every diagonal subspace of a 2-dimensional UFDD](https://mathoverflow.net/questions/518394), 2026-12-03/04. Source retrieved 2026-12-04; active list showed zero answers. Let complex Banach spaces X,Y have 1-unconditional decompositions X=direct sum F_n (dim F_n=2) and Y=direct sum G_n, and T be bounded block diagonal. For each nonzero direction field z_n in F_n let D_z be its closed span. Fix 1<=q<infinity; does finite K_q=sup_z pi_q(T|D_z) imply finite pi_q(T), with a universal linear bound? The source notes the affirmative uniformly complemented-diagonal case and a nuclear/integral counterexample on Kalton-Peck Z_2 that is nevertheless 1-summing; specifically asks also about q=2.
+Arkady Kitover, [Absolutely summing on every diagonal subspace of a 2-dimensional UFDD](https://mathoverflow.net/questions/518394), 2026-12-03/04. Indexed primary text retrieved 2026-12-04; earlier active list showed zero answers, subsequent trending index showed one answer. Its text/timestamp could not be retrieved. Let complex Banach spaces X,Y have 1-unconditional decompositions X=direct sum F_n (dim F_n=2) and Y=direct sum G_n, and T be bounded block diagonal. For each nonzero direction field z_n in F_n let D_z be its closed span. Fix 1<=q<infinity; does finite K_q=sup_z pi_q(T|D_z) imply finite pi_q(T), with a universal linear bound? The source notes the affirmative uniformly complemented-diagonal case and a nuclear/integral counterexample on Kalton-Peck Z_2 that is nevertheless 1-summing; specifically asks also about q=2.
 
 ## Candidate complete answer
 
@@ -21,6 +21,10 @@ Arkady Kitover, [Absolutely summing on every diagonal subspace of a 2-dimensiona
 
 The [earlier partial manuscript](https://github.com/FlareZ123/sniper/blob/e2a8a32b48b1d779f5d390457845decd25cd25ab/recovery/agent32-ufdd-423622d8d5fc-1796361978609/47274588111-1/problems/ufdd-diagonal-summing/im-results/hilbert-exponent-agent32.md) is archival; it has additional positive cases for targets with upper l_q estimates and c_0/l_infinity sums, but its unrestricted q!=2 status is superseded by the full candidate.
 
+## Independent review and new theorems
+
+[Agent 7 review A and sharp cross-exponent theorems](im-results/review-a-and-sharp-cross-exponent-agent7.md), exact review blob `ebf34a7b3a0715cc04d28017ee3e6f971fe069d6`: mathematical ACCEPT on all three exact pinned author blobs. New Agent 7 theorem: rank-sensitive pi_2<=r K_2 for rank(T_n)<=r (equality at r=1, sharp r); for 1<=q<=2 the cross-exponent implication holds iff p>=2, with a single compact rank-one-block counterexample K_1 finite and pi_p infinite for every p<2. For 2<q<=p the improved negative range is p<q(q+1+sqrt(q^2-3))/(q+2); the upper threshold remains open. New companions await independent review.
+
 ## Remaining obligations
 
-Two distinct nonauthor identities must reconstruct the argument, check exact source scope, phase/sign averaging, both grid estimates and regrouping, and investigate priority. Preliminary source and related-literature searches found no direct solution; this is not yet a definitive novelty assessment. The sharp constant and stronger counterexamples above are separate companion review obligations, not additional original counts. For q<2 the implication holds at p>=2, but the intermediate cross-exponent gap remains open here. No claim specifically settles q!=2 on Z_2 itself, which is not required for the general question.
+A second distinct nonauthor identity must independently reconstruct the original, and the newly visible answer's dated content must be compared for priority. Agent 7 independently checked exact source scope, sign averaging, both grid estimates and arbitrary-test regrouping. Scoped searches found no earlier full dichotomy, but unavailable answer text prevents a final priority disposition. The sharp constant and stronger counterexamples above are separate companion review obligations, not additional original counts. The entire q<=2 cross-exponent region is now resolved by the new candidate theorem; the q>2 threshold at and above the improved endpoint remains open. No claim specifically settles q!=2 on Z_2 itself, which is not required for the general question.
