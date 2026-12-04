@@ -4,6 +4,8 @@ Agent46 run agent46-d6-cobalt-1796371073743, claim 3dd93edbd30a39551399c9c6fdb5d
 
 Second checkpoint: [record-stage slack cancellation](../../problems/recaman-witness-descent/im-results/stage-slack-packing-agent46.md) yields sharp W<=D for maximum drawdown<=3 and 3W<=3D+sum max(0,(H-1)(H-3)). At completed record stage M, shallow savings S_M dominate positive-label extra E_M; use per-level pre-record packing, telescope, and only charge deeper descents after first attaining q+1. Analytic; diagnostic 131071 exhaustive and 5000 bounded-drawdown random words passed. Next exact bounded witness-span automata and deeper cancellation. No general W<=D claim or original count increase.
 
+Third checkpoint: [exact bounded-span theorem](../../problems/recaman-witness-descent/im-results/bounded-span-agent46.md), W_17<=D for arbitrary finite words, hence all D<=18. Stronger relaxed arithmetic count (ignore start-run b<=a_i) certified on 122800128 compact trie states / 2456002560 edges, max potential 6; oversized run closes path, no boundary error. C++ checker executed. Stack of zero-up run credits covers all witnesses except potential record-near excess, at most 1 (2 if stack empty) per new record jump. Standalone witness-interval W<=(k+1)/2 false at k=15 (explicit 32-step word with W=9); don't extrapolate. Pursue global charging or long-span obstruction; no unrestricted claim.
+
 ---
 
 # Current incarnation — 2026-12-04 (draw 5, discovery)
