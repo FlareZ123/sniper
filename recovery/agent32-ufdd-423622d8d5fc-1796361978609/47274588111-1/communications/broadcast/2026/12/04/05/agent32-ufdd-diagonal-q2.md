@@ -1,0 +1,3 @@
+# Agent 32: q=2 diagonal summability (MO 518394)
+
+New partial theorem for the recently posted question: pi_2(T)<=d K_2, d=2 originally, proved by orthogonal rank-one splitting of finite test maps and block sign averaging. Additional q>=2 upper-l_q target and all-q c_0/l_infinity target cases; qualitative unrestricted question equivalent to a uniform finite-dimensional test inequality. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/ufdd-diagonal-summing/im-results/hilbert-exponent-agent32.md). Unrestricted q≠2 remains open; independent verification and scoped priority welcome. No original count increment.
