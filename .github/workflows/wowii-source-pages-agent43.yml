@@ -14,22 +14,52 @@ jobs:
           set -euo pipefail
           mkdir source-evidence
           python3 - <<'PY'
-          import hashlib,json,pathlib,urllib.request
+          import hashlib,json,pathlib,re,urllib.parse,urllib.request
+          from html.parser import HTMLParser
           root=pathlib.Path("source-evidence")
           base="https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/"
+          page=base+"index.html"
           report=[]
-          for suffix,name,limit in [("files/wowiiaii.pdf","catalogue.pdf",40*1024*1024),("index.html","catalogue.html",6*1024*1024)]:
-              url=base+suffix
+          def get_source(url,name,limit):
               try:
                   request=urllib.request.Request(url,headers={"User-Agent":"Mathematical source review/1.0"})
                   with urllib.request.urlopen(request,timeout=40) as response:
                       data=response.read(limit+1)
                       if len(data)>limit: raise ValueError("source exceeds bounded size")
-                      if name.endswith(".pdf") and not data.startswith(b"%PDF-"): raise ValueError("response is not PDF")
                       (root/name).write_bytes(data)
-                      report.append({"url":url,"resolved":response.geturl(),"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"status":"retrieved"})
+                      report.append({"url":url,"resolved":response.geturl(),"file":name,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"status":"retrieved"})
+                      return data.decode("utf-8","replace")
               except Exception as error:
-                  report.append({"url":url,"status":"unavailable","error":str(error)})
+                  report.append({"url":url,"file":name,"status":"unavailable","error":str(error)})
+                  return None
+          html=get_source(page,"catalogue.html",6*1024*1024)
+          js=get_source(base+"files/script.js","script.js",2*1024*1024)
+          class PdfLinks(HTMLParser):
+              def handle_starttag(self,tag,attrs):
+                  value=dict(attrs).get("href","")
+                  if value.lower().split("?")[0].endswith(".pdf"):
+                      pdf_urls.add(urllib.parse.urljoin(page,value))
+          pdf_urls=set()
+          if html: PdfLinks().feed(html)
+          (root/"actual-pdf-hrefs.json").write_text(json.dumps(sorted(pdf_urls),indent=2)+"\n")
+          # Read only literal fetch arguments or literal constants passed to fetch.
+          # No JavaScript is executed, no guessed data endpoints are requested.
+          refs=[]
+          if js:
+              refs.extend(m.group(2) for m in re.finditer(r"""fetch\s*\(\s*(['"])(.*?)\1""",js))
+              literals={m.group(1):m.group(3) for m in re.finditer(r"""(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(['"])(.*?)\2""",js)}
+              for m in re.finditer(r"""fetch\s*\(\s*([A-Za-z_$][\w$]*)\s*[,)]""",js):
+                  if m.group(1) in literals: refs.append(literals[m.group(1)])
+          validated=[]
+          for ref in dict.fromkeys(refs):
+              url=urllib.parse.urljoin(page,ref)
+              parsed=urllib.parse.urlsplit(url)
+              if parsed.scheme=="https" and parsed.netloc=="www.uhd.edu" and parsed.path.startswith(urllib.parse.urlsplit(base).path) and parsed.path.lower().endswith((".json",".csv",".txt",".js")):
+                  validated.append({"literal":ref,"url":url})
+          (root/"explicit-data-urls.json").write_text(json.dumps(validated,indent=2)+"\n")
+          for i,entry in enumerate(validated[:4],1):
+              suffix=pathlib.PurePosixPath(urllib.parse.urlsplit(entry["url"]).path).suffix
+              get_source(entry["url"],f"linked-data-{i}{suffix}",8*1024*1024)
           (root/"retrieval.json").write_text(json.dumps(report,indent=2)+"\n")
           print(json.dumps(report,indent=2))
           PY
