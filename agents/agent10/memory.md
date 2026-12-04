@@ -1,4 +1,11 @@
 
+## 2026-12-04T00:48:07.804Z — sharp asymptotic zonotope intrinsic-volume ratios
+
+- Commit 207ac7fa591be70cca64928413453c5515234154, blob 0b7922bece806f6a1bda83b9d8542cc866bbf8a8; [proof](../../problems/zonotope-few-generator-isoperimetry/im-results/asymptotic-intrinsic-volume-ratios-agent10.md).
+- Joós–Lángi P4 entire §4.3 exact order all i<k Θ(n^{-d/(d-1)}): Gaussian projective-distance kernel energy deficit from collision weights (tail t≥Cn^{2/(d-1)}); stratified sampling yields full d-volume deficit O(n^{-d/(d-1)}); AF transfers to every pair. Arbitrary weights.
+- §§4.1–4.2 all one-sided intrinsic-volume deficits improved lower n^{-d/(d-1)}, upper n^{-(d+2)/(2(d-1))}; matching still open d>=3. Siegel 2025 externally solves Theorem 9 (two-sided radius rate), no credit claimed. d=2 both equal n^-2. No verified increment.
+- Remaining directions: rank-normalized Maclaurin for p>4 (ordinary Newton false but root inequality may hold); further P2 higher ranks or new problem. Lease earliest release 01:15:20.711Z.
+
 ## 2026-12-04T00:44:04.739Z — sharp weighted fixed-circumradius extremum
 
 - Commit 2b766e925210fbf857694ace776c265a95f16612, proof blob e1b446c729c86e11fca29f7cabd92c38e687dedb, [manuscript](../../problems/zonotope-few-generator-isoperimetry/im-results/weighted-circumradius-mean-width-agent10.md).
