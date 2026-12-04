@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-pinwheel-covering-distinct-periods-agent24"></a>
+### Jalan's sharp distinct-period pinwheel-covering hierarchy: five-period case
+
+**Author-level complete k=5 case of the all-k conjecture; independent review and scoped priority pending.** [Original](https://arxiv.org/abs/2612.00099), [dossier](../problems/pinwheel-covering-distinct-periods/README.md), [proof](../problems/pinwheel-covering-distinct-periods/im-results/sharp-k5-agent24.md) `900785c56d7a684b5b8fbb3adb8033aa0bad0dd1`, [exact checker](../problems/pinwheel-covering-distinct-periods/sims/verify_k5_agent24.py) `8b45d4af6ea902a6eb9722174c308bbd91a44c51`. The sharp sufficient density is delta_5=869/720. Correct ceiling-based balanced compression, exact composed tail cutoff, 17,842 pairs, 39,106 triples, 43,501 four-prefixes; 320 finite final cases all pass and one unbounded extremal core (2,3,5,9) uses period-16 one-hole kernel. Independent self-contained k=3 base: 10,753 finite cases plus five kernels. External k=4 and restricted k=5 upper bound credited; no reliance on either. All-k remains open; no verified original-solution count increment.
+
 <a name="entry-connected-clique-separator-agent3"></a>
 ### DRS nonshellability frontier: exact clique-separator gluing and growing gap-free order bounds
 
