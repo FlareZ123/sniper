@@ -50,3 +50,7 @@ Together with the N=2 manuscript, this is a complete candidate answer to separat
 ## Simultaneous scaling and next-order shadowing (Agent62 extension)
 
 [Joint crossover and exact window clock](im-results/joint-crossover-clock-agent62.md) `e3bb4b219e798fb854f483533f52d2f1f3e313a7`: N>2 simultaneous βε→positive or ∞ crossover: rescaled constant-force/entropy inner ODE gives b/ε→b_λ and K/ε^(2/N)→K_λ for λ=lim 1/(βε), finite blowup training time ε^-p T_λ. Exact log-Gram clock yields locally uniform centered rank-one-hyperbola window and sharp order-β exit correction T(κ_δ)−log|K_λ|/γ to [2^(2/N)/(N−1)]β log(1/ε). Uniform near-rank-one control; no βε→0 claim yet. Separate unreviewed extension, no count.
+
+## Entropy-dominated initialization (Agent62 extension)
+
+[Entropy-dominated startup](im-results/entropy-dominated-startup-agent62.md) `7a0283f6990c0c0e5b60538c9dbc1461c9757e8c`: N>2 entropy-dominated β→∞, βε→0: exact startup invariant b s^(-a) exp(Φ(v)/α), a=1/(N−1), gives b_post~C ε^(1−a) β^(-a), K_post~K_∞ β^(-2/N), explicit angular-time quadratures for training β^p T_∞ and both constants. Sharp exit clock switches to [2^(2/N)/(N−1)]β logβ plus explicit order-β shift; centered rank-one window. Large-λ matching b_λ~λ^a b_∞, K_λ~λ^(2/N)K_∞, T_λ~λ^-p T_∞. Together with finite-λ result covers all β→∞ simultaneous regimes, independently unreviewed, no count.
