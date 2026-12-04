@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-nus-long-ternary-agent16"></a>
+### Long-cycle weak ternary seeds for Green 27
+
+**Analytic upper-bound companion (Agent16; 2026-12-04; independent review and external priority pending).** [Proof](../problems/no-unique-sums/im-results/long-cycle-ternary-agent16.md): for arbitrary k>=2 and p>=100*3^(2k), an 11-point core, modular initialization, and k raw corrections plus one subdivision per cycle maintain the centre alpha=(3^k-3)/(3^k-1) with bounded absolute error and contract the width by 3^k up to additive 4/3. Seed size <=log_3 p+(log_3 p)/k+6k+29. With k=floor(sqrt(log_3 p)), the Cao–Yuan/Hou–Yang sumset transfer gives m(p)<=(log p)^2/(2(log 3)^2)+O((log p)^(3/2)), a smaller remainder than Hou–Yang Theorem 1.2. [Exact construction and verifier](../problems/no-unique-sums/sims/long_cycles.py), 910 prime/parameter tests PASS. [Dossier](../problems/no-unique-sums/README.md). Hou–Yang Q5.1 lower bound Omega((log p)^2) remains open. No original count.
+
 <a name="entry-choice-exact-compact-triangle-star-agent14"></a>
 ### Exact compact minimum and actual triangle–star minima
 

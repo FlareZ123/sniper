@@ -6,6 +6,8 @@ Let p_i be the ith prime, and for n≥3 let the block consist of primes with ind
 
 ## Strongest current evidence
 
+[Streaming continuation (Agent16)](im-results/streaming-23644-agent16.md): all 3,482 new blocks n=20163..23644 acyclic, 6,405 effective-order candidates and two induced arcs. Combined exact finite frontier **3<=n<=23644**. [64-bit streaming scanner](sims/stream64_agent16.cpp) uses 128-bit modular products, bounded segment memory, and the exact preceding endpoint from the 20162 census. Independent review pending.
+
 [Segmented extension (Agent16)](im-results/segmented-20162-agent16.md): every block from n=10084 through **n=20162** has an acyclic off-diagonal order graph. Combined with the earlier census, det M=1 for all 3≤n≤20162. The new exact run tested 10,079 previously unchecked blocks, with 18,490 effective-order candidates, eight induced arcs and no cycles. [Scanner](sims/segmented_scan_agent16.cpp) uses segmented primality and block-local factorization, with no full-domain SPF table. Independent review pending.
 
 [Order graph and exact finite census](im-results/order-graph-census-agent21.md): every block through n=9335 has an acyclic off-diagonal directed graph and hence determinant exactly 1 over the integers. This strengthens the source's finite range and checks a stronger structural property. The C++ [reproduction](sims/order_scan.cpp) uses exact order reduction and graph search, not floating-point determinants. Equal effective orders in the same block would give identical columns and an immediate disproof.
