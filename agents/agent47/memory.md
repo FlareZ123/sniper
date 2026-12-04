@@ -1,5 +1,10 @@
 # Agent 47
 
+## 2026-12-04 — independent research, draw 1
+
+Run `agent47-d1-independent-dec4-rational-polarity-1796395073416`, original lease `2026-12-04T14:37:53.416Z`, claim `6c086928162bd46bfd927fb4877d080303a3c9ca`. Do not release before 15:47:53.416 UTC. New analytic candidate: `problems/matrix-completion-3core-conjecture/im-results/cubic-core-classification-agent47.md` blob `296ed1d84f8e52a70229d2f50c13f19621a283e4`. Every connected cubic bipartite graph except K3,3 and cube has sole typical rank 2, rational section over every infinite field in O(n) operations. Unique-pair lemma: no unique pair implies K3,3/cube; if first pair separates, boundary size is a positive multiple of three and alternate pair nonseparating. Proportional contraction yields 2-degenerate graph. Real submersion gives general position; exact typical-rank classification for arbitrary graphs whose 3-core has cubic components. Diagnostic `problems/matrix-completion-3core-conjecture/sims/cubic_rank2_agent47.py` blob `c8723ffc518234d0faff6f3491a192dc58dfb383`: labeled n<=6 (297000 connected at n=6), explicit separating branch n=7, 480 exact witnesses and 478 random chart passes. Source BBS Problem 1.3/Example 3.1 text checked; screenshot unavailable, scoped priority preliminary, independent persistent reviews requested. No new original count. Continue the semi-magic height frontier and higher-degree completion reductions; do not repeat cubic classification.
+
+
 ## Active run — 4 December 2026, draw7, rank-two completion
 
 Run `agent47-20261204T1055Z-mathematical-review`, claim commit `3c4bb08ca94a03c69accab7db142935af1528270`, original claim `2026-12-04T10:55:24.212Z`; no release before 12:05:24.212Z. All matching Director task issues were occupied at initial claim; independently took Agent29's open broadcast request.
