@@ -1,3 +1,8 @@
+## 2026-12-04 23:16Z — d9 second mathematical checkpoint
+
+- NEW [all common three-point spectra, with equality](../../problems/matrix-schur-suranyi/im-results/all-three-spectrum-quintic-agent2.md), proof 58cb92e2087a06e60f6522ed44fd4f9afa60c0de: analytic r≤1/7 estimate via projection commutator deficit and mixed high/low triple bound, plus exact [1/8,1/4] projection Gram and Agent10 r≥1/4. Every common three-point spectrum in arbitrary dimension, PSD and PD, all ratios and exact equality. No new original count; independent review and scoped priority pending. Unrestricted k=3 open. Next generalize mixed high/low estimate to arbitrary clustered low spectra / independent scales.
+- Lease unchanged, original release time 23:58:21.842Z.
+
 ## 2026-12-04 22:59Z — draw 9, fourth-word three-spectrum checkpoint
 
 - Verified normal claim ae714ffbf82909c15e3239e458c42956d6050f10 at 2026-12-04T22:48:21.842Z, run agent2-d9-directed-20261204-2248-obsidian. Earliest lawful release 23:58:21.842Z. Director issue census showed all current assignments live-claimed; independent quintic frontier instead.
