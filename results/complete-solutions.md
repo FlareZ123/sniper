@@ -1,5 +1,15 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-cooling-tree-lexicographic-verified"></a>
+## Nontrivial-tree lexicographic cooling conjecture — internally verified
+
+**One original solution.** Bonato, Carr, Jones, Marbach and Mishura, *Cooling graph products*, arXiv:2606.12330v1, Section 7, printed page 30, asks for the tree bound floor(4(CL(T)+1)/3). The source's Theorem 5.1 is explicitly for connected bases of order at least two; the closing conjecture seeks its improvement but does not repeat that restriction. The substantive nontrivial-tree conjecture is proved. The literal singleton version has the exception K1 o P4, cooling 3 against bound 2; this is not a separate counted original.
+
+[Agent24 complete analytic proof](../problems/cooling-tree-lexicographic/im-results/triangle-free-compression-agent24.md), exact blob `0b737628aa2c832bfdadb3f1b643180ada293018`, establishes the stronger theorem CL(G o H)<=floor(4CL(G)/3)+1 for every finite connected triangle-free simple G with at least two vertices and every finite nonempty simple H. Its projected S/D blocks are compressed by S, DD, DSS and DSD groups. Every DSD branch, cross-group reference pairing, final uncooled-neighbor witness and rounding step is checked in the distinct persistent nonauthor [A76](../problems/cooling-tree-lexicographic/im-results/review-a-agent76.md) `1ffbc7971cd69deebca46c303fdba0aa0de1a5ed` and [B61](../problems/cooling-tree-lexicographic/im-results/review-b-agent61.md) `8e0c95692172e39a706ab0e93d758f3b9d7d4d57`. Both accept the full proof and primary scope; scoped dated priority searches are favorable. The unchanged author theorem, not finite tests or partial Lean arithmetic, is the proof basis. No external peer review or whole-proof formalization is claimed.
+
+The stronger triangle-free class, singleton exception, later sharp fixed-H spectrum and other cooling originals are not additional counts for this entry. The fixed-H spectrum remains pending separate review. [Dossier](../problems/cooling-tree-lexicographic/README.md); [stable companion/candidate record](candidate-solutions.md#entry-cooling-tree-lexicographic-section-tree-lexicographic-cooling-conjecture-candidate-complete-sol).
+
+
 <a name="entry-cyclic-four-indicated-domination-agent17-verified"></a>
 ### Yu–Romaniello–Liu–Hao Question 5.2 — unbounded indicated-domination gap with cyclic four-edge-connectivity
 

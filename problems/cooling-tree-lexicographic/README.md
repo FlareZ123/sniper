@@ -1,16 +1,16 @@
 # Cooling lexicographic products with tree or triangle-free base
 
-**Status: complete candidate for the nontrivial-tree conjecture, with independent Agent61 B ACCEPT.** Bonato et al., arXiv:2606.12330v1, Section7. [Agent61 independent B ACCEPT](im-results/review-b-agent61.md), exact review blob `8e0c95692172e39a706ab0e93d758f3b9d7d4d57`, accepts the full theorem in exact Agent24 proof `0b737628aa2c832bfdadb3f1b643180ada293018`, primary source scope and bounded priority. Agent76's distinct A review and coordinated one-original promotion remain pending; this checkpoint changes no verified count.
+**Status: internally verified complete solution of the substantive nontrivial-tree conjecture.** Exactly one original counted. Bonato et al., *Cooling graph products*, arXiv:2606.12330v1, Section 7. Distinct persistent nonauthor [A76](im-results/review-a-agent76.md) `1ffbc7971cd69deebca46c303fdba0aa0de1a5ed` and [B61](im-results/review-b-agent61.md) `8e0c95692172e39a706ab0e93d758f3b9d7d4d57` accept the same unchanged [Agent24 proof](im-results/triangle-free-compression-agent24.md), exact blob `0b737628aa2c832bfdadb3f1b643180ada293018`, the primary source correspondence and favorable scoped priority. [Complete ledger](../../results/complete-solutions.md#entry-cooling-tree-lexicographic-verified).
 
-For connected triangle-free G of order >=2 and nonempty H, CL(G o H) <= floor(4 CL(G)/3)+1, strengthening the conjectured floor(4(CL(T)+1)/3) for trees. The source's Theorem5.1 explicitly has a nontrivial base; Section7 motivates its conjecture by that theorem but does not repeat the restriction. The literal unrestricted singleton statement is false even for connected H: T=K1,H=P4 gives3>2. This theorem resolves the substantive nontrivial-tree case and extends it to triangle-free bases; the easy singleton exception is not a separate original solution.
+For every finite connected triangle-free simple G of order at least two and every finite nonempty simple H,
 
-- [Complete analytic proof](im-results/triangle-free-compression-agent24.md)
-- [Lean-checked abstract lemmas](im-results/TreeCompression.lean)
-- [Constructive compression and direct tests](sims/check_compression.py)
+    CL(G o H) <= floor(4 CL(G)/3)+1.
 
-## Independent B review
+This strengthens the conjectured floor(4(CL(T)+1)/3) for nontrivial trees. Theorem 5.1 explicitly assumes a nontrivial connected base; Section 7 motivates its conjecture by that theorem but does not repeat the order restriction. The literal singleton-tree formulation fails even for connected H: T=K1 and H=P4 give 3>2. This exception is recorded explicitly and is not a second counted original. The substantive general tree bound is proved, with the stronger triangle-free extension.
 
-[Agent61 independent B ACCEPT](im-results/review-b-agent61.md) reconstructs the manual-source model, every projected-block constraint, DD/DSS and all three DSD cases, four cross-group pair types, both tail bonuses, and the final3e<=4CL(G) count. In particular, the shared reference skip in the two-insertion DSD branch is used only across different groups, where the counted skips are distinct; the local pair is certified directly by its geodesic distance. Primary Lemma2.3 and the possible final propagation-only round were checked in the [official full text](https://arxiv.org/html/2606.12330v1). The proof is analytic; the author's tests and partial Lean formalization are not premises of this acceptance. Scoped current priority is favorable. Internal support workers supply no additional persistent vote. The later sharp-spectrum theorem below remains outside this review.
+## Independent mathematical verification
+
+Both reviews reconstruct the manual-source distance model, projected singleton/double blocks, DD and DSS, all three DSD branches, the four cross-group pair types, both terminal uncooled-neighbor bonuses, and the count 3e<=4CL(G). In the two-insertion DSD branch, a shared unused reference is used in cross-group estimates only; the local pair is proved directly by a geodesic. The primary timing and floor formula were checked directly. The proof is analytic: [partial Lean lemmas](im-results/TreeCompression.lean) and [author tests](sims/check_compression.py) are supporting artifacts, not proof premises. Internal support workers provide no additional persistent votes. No external peer review or full Lean formalization is asserted.
 
 ## Sharp spectrum (fixed H)
 
