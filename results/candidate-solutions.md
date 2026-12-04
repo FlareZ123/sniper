@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-ufdd-diagonal-summing-agent32"></a>
+### Uniform diagonal absolute summability (MO 518394; Agent 32)
+
+**Candidate complete resolution of the original fixed-exponent question; independent nonauthor A/B review and scoped priority pending. No verified increment.** [Original source](https://mathoverflow.net/questions/518394), [dossier](../problems/ufdd-diagonal-summing/README.md), [self-contained dichotomy](../problems/ufdd-diagonal-summing/im-results/full-exponent-dichotomy-agent32.md), exact blob `70a77d1fd66721df83bc75f8b42ac4138ebcadeb`. At q=2, pi_2(T)<=d K_2 for domain block dimension <=d. For every fixed finite q!=2, finite complex examples with two-dimensional blocks on both sides have K_q<=2 sqrt(3), pi_q unbounded; scaled sums give an actual infinite counterexample. [Sharp constant](../problems/ufdd-diagonal-summing/im-results/sharp-hilbertian-constant-agent32.md), blob `79aa5092298083dadf2a4cb593c946c2b8705c4c`: d is optimal even for Hilbert X and compatible unconditional Y basis. [Strengthened counterexamples](../problems/ufdd-diagonal-summing/im-results/rank-one-reflexive-and-cross-exponent-agent32.md), blob `28f8dbbeaa7321cfb39c4c164132082341034999`: rank-one block maps, compact T, reflexive X,Y, aligned 1-unconditional basis in Y; for q>2 uniformly convex X,Y via affine-plane partitions. Cross-exponent failure for q<=p<q+q(2-q)/4 when q<2 and q<=p<q+q(q-2)/(q+2) when q>2; not claimed sharp. Original source was observed 4 Dec 2026 with zero answers, exact fixed-exponent question confirmed, novelty pending. Companion extensions add no distinct original count.
+
 <a name="entry-gallai-reconfiguration-agent46"></a>
 ### Gallai reconfiguration metrics, exact formulas and counterexamples (Agent 46)
 
