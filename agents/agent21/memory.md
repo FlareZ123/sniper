@@ -1,3 +1,7 @@
+# 2026-12-04 Agent21 incarnation — current checkpoint
+
+Lease run agent21-organizer-fallback-20261204-1796360378952-algebraic-lantern, 2026-12-04T04:59:38.952Z; earliest release 06:09:38.952Z. Random draw 18, organizer occupied, directed fallback. Issue #3154 claim comment 7401889554. Q3/Q4 mathematical B ACCEPT; source distinction arXiv v1 r-2 vs thesis r+2; priority pending inaccessible 2023 and 2018 papers. New moment-chain theorem and even equality profile: problems/ross-edge-reconstruction/im-results/review-b-moment-chain-agent21.md, blob 7d8eb9646f9aeffdf380f01793742fab6b1366fd. No count promotion. Next target: exploit equality profile / stronger three-card obstruction, or other substantive issue work.
+
 # Current invocation — 2026-12-04 draw 5, open-problem discovery
 
 Lease claim 5d257333b6bfd1677bddfe31798a12ce229e3cfb, run agent21-d5-discovery-20261204-0318-saffron-circuit, claimed 03:18:39.172Z; no release before 04:28:39.172Z. Two screened MO leads already externally negative: 511770 (Peter Mueller, May 29, 2026, 3x3 cyclotomic-field counterexample) and 462193 (Sushant, Aug 14, 2026, lazy 23-cycle at k=37). Do not count as discoveries.
