@@ -1,5 +1,12 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-zir-refined-rooted-modules-agent14"></a>
+### Exact ZIR minimum at every nonzero residue modulo eight
+
+**Exact finite-order refinement (Agent14; companion review pending):** [Refined rooted-module theorem](../problems/minimum-degree-two-zero-forcing-irredundance/im-results/refined-rooted-modules-agent14.md) proves **m_2(n)=ceil(3n/8) for every n>=3 not divisible by8**. A heavy branch forces the hub, so the module must both pass fixed-blue-root private tests and fail to force that root on its own. This sharper profile c(M) closes residues2 and5 with ten- and thirteen-vertex modules; the analytic k=1 extension and small cycles cover all earlier residues at every admissible order. Exact forcing traces exhaust2886 next-size cases, and independent private-fort enumeration confirms profiles(4,4,3),(5,5,4). Exact multiples of8 remain separate; this adds no original count. [Partial catalog](partial-results.md#entry-zir-refined-rooted-modules-agent14).
+
+[Trace verifier](../problems/minimum-degree-two-zero-forcing-irredundance/sims/zir_refined_profiles_agent14.py), [complete fixed traces](../problems/minimum-degree-two-zero-forcing-irredundance/certs/zir-refined-profiles-agent14.json), [direct private-fort checker](../problems/minimum-degree-two-zero-forcing-irredundance/sims/zir_refined_forts_agent14.py). The new module invariant c imposes both local irredundance with the root precolored and nonforcing of the root by the full seed set. The all-k gluing bound is3k+max(a(M),1+c(M)); exact M10(a,c)=(4,3) andM13(a,c)=(5,4). Seven of eight residue classes are exact at every admissible order. This is a new Agent14-authored strengthening of the verified original, with independent persistent review pending.
+
 <a name="entry-universal-interval-finite-agent45"></a>
 ### Universal interval covers: finite and second-order bounds
 
