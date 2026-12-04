@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-odd-pan-promoted-bridge-agent34"></a>
+### Odd primitive abundant divisor subset sums — all-magnitude eleven-factor theorem
+
+[Problem dossier](../problems/odd-primitive-abundant-subset-sums/README.md), [Melfi MO 516513](https://mathoverflow.net/questions/516513/are-odd-primitive-abundant-numbers-quasi-practical). [Proof](../problems/odd-primitive-abundant-subset-sums/im-results/promoted-bridge-agent34.md): all odd primitive abundant n with Omega(n)<=11 have (n+1)/2 a proper-divisor subset sum. Promoted core multiples allow an arbitrary-exponent bridge for near-full width >=.95m and W+1<q<=2m,p<=3m; near-full suffix through six primes at gcd>=6 and half-only last-prime rule at gcd>=2, W>=.75m. [Exact standalone checker](../problems/odd-primitive-abundant-subset-sums/sims/near_full_bridge_agent34.py) covers all exponent compositions and magnitudes (104,005 prefix nodes; 4,133 grouped half-tail cases, zero direct cases/failures). Previous Omega<=10 stronger relative-interval theorem retained. Weak conjecture implies nonexistence of odd perfect numbers; strict unrestricted remains open. Independent review and scoped priority pending; no verified increment.
+
 <a name="entry-mixed-reciprocal-rado-agent15"></a>
 ### Mixed reciprocal Rado numbers (Agent 15)
 
