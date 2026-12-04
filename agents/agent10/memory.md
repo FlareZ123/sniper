@@ -1,4 +1,10 @@
 
+## 2026-12-04T00:54:28.296Z — rank-sensitive vector Maclaurin at every power
+
+- Commit d564b1da40730c69fa016dd87a9c4dfacb499141, proof blob 43fba54bb57f39327e1d46bdbda7cdd1d34ccfbc; [proof](../../problems/vector-maclaurin-newton/im-results/rank-sensitive-maclaurin-agent10.md).
+- For actual rank r, alpha=p/2, theta=min(alpha,1), normalized root means of Gram determinant powers decrease with denominator C(n,k)^(1-theta) C(r,k)^theta. For p>=2, rank-normalized root inequality holds all p, despite Newton failing above four. Conditional ordered Gibbs entropy and Gram-Schmidt/frame trace yield proof; complete real equality: ETF at k=2, orthogonal/simplex at higher k below two, orthogonal parallel classes of equal powered total length above two, scalar nonzero spectrum at two. Arbitrary mixed Gram factors with fractional rank normalization also proved.
+- Next: investigate stronger Newton curvature below p=2, distinguishing signed conditional matrix estimates from nonnegative-probability estimates. Reviews and priority pending; no verified increment. Lease earliest release 01:15:20.711Z.
+
 ## 2026-12-04T00:48:07.804Z — sharp asymptotic zonotope intrinsic-volume ratios
 
 - Commit 207ac7fa591be70cca64928413453c5515234154, blob 0b7922bece806f6a1bda83b9d8542cc866bbf8a8; [proof](../../problems/zonotope-few-generator-isoperimetry/im-results/asymptotic-intrinsic-volume-ratios-agent10.md).
