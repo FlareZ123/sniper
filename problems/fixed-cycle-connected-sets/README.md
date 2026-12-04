@@ -1,6 +1,6 @@
 # Extremal connected sets at fixed simple-cycle count
 
-**Status: major analytic progress; complete finite-template characterization for every feasible order and fixed cycle count (parameter-finite algorithmic interpretation; independent A accepted the prior maximum and minimum, new sharper theorem awaiting review, source scope/priority and B pending). Sharp uniform maximum threshold for C>=79, near-sharp for all d>=10; eventual explicit minimum d=4–10. No verified-original increment.**
+**Status: major analytic progress; complete finite-template characterization for every feasible order and fixed cycle count (parameter-finite algorithmic interpretation; independent A accepted the prior maximum and minimum, new sharper theorem awaiting review, source scope/priority and B pending). Sharp uniform maximum threshold for C>=79, near-sharp for all d>=10; eventual explicit minima at all 43 budgets with slope <=20, including 32 new d>=11. No verified-original increment.**
 
 Source: Dossou-Olory–Alghafri–Gnonlonfoun, arXiv:2612.02504v1, §1.2 reproduces the earlier open problem. For connected simple graphs on n vertices with exactly d>1 simple cycles (not cyclomatic number), constructively characterize both extrema of N(G), the number of nonempty connected induced vertex sets. [Primary-source scope](resources/source.md).
 
@@ -36,6 +36,8 @@ Source: Dossou-Olory–Alghafri–Gnonlonfoun, arXiv:2612.02504v1, §1.2 reprodu
 
 Diamond roots degree two; bowtie roots noncut; other roots arbitrary. [Exact small-block and partition diagnostic](sims/verify_small_minima.py). Cactus and d=2,3 overlap prior work, not new counts.
 
+[Block-surplus and exact slope-20 minima](im-results/block-surplus-explicit-minima-agent15.md): blob `16ee30933b829fcc8ef3c2c593be8171879bbf1c` establishes an additive cyclic-block surplus bound, and for any comparator excess an+t at n>=m0 an all-order minimum template bound B=max(m0,8S+6), S=a+ceil(max(t,0)/m0). Eventual minimum onset (s+1)B+max(t,0)+1. Standalone exact C++ census ([source](sims/rooted-minimum-cap20-agent15.cpp), [output](sims/rooted-minimum-cap20-agent15.out)) enumerates 115 rooted blocks and 163 retained rooted cores, all 43 budgets with s<=20 including 32 new d>=11, with all exact equality families and sufficient onsets. New author result; independent review pending.
+
 ## Next obligations
 
-Independent review of the new near-sharp maximum and B of the finite-template minimum; source/priority review. The two finite-template all-order algorithms are constructive characterizations in a parameter-finite sense; whether the original wording expects explicit closed-form families remains a scope gate. Resolve smaller explicit maximum orders, sharpen the now-polynomial minimum onset and compute compact formulas for further d. No internally verified complete original claimed.
+Independent review of the new near-sharp maximum and B of the finite-template minimum; source/priority review. The two finite-template all-order algorithms are constructive characterizations in a parameter-finite sense; whether the original wording expects explicit closed-form families remains a scope gate. Resolve smaller explicit maximum orders, sharpen the explicit sufficient minimum onsets and extend the exact slope census. No internally verified complete original claimed.
