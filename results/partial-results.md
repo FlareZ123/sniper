@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-menon-singular-value-gas-agent12"></a>
+### Menon / MAIS issue 32 Problem 2: exact equilibrium wall transition and low-temperature profile
+
+**Partial, rigorous manuscript; independent review and scoped priority pending.** [Original open problem](https://github.com/Math-for-AI-Safety/MAIS/issues/32) and [proof](../problems/menon-singular-value-gas/im-results/wall-transition-low-temperature-agent12.md) (blob 413cfc75d7f8a5ad6a19591b2b9ce228f68198ab). At every N,kappa>0: good d^2 LDP, unique compact equilibrium even for negative second log coefficient, single interval, exact first moment E[sigma^2]=(N-1+2 kappa)/(2N). N>=2: left endpoint positive iff kappa<1/2; proof by convexity in two coordinates and weighted negative wall test. For t=sigma^2, m=(N-1)/(2N), scaled (t-m)/sqrt(kappa) converges to semicircle radius 2 sqrt(3(N-1)/(5N-1)), including scaled endpoint and moment convergence. At kappa=1 scaled Raney law via classical Forrester-Liu-Zinn-Justin (credited), t moments N^(-k)/(k+1) binom((N+1)k,k), width-then-depth Dykema-Haagerup density/moments. Formal fixed-d infinite-depth gas normalizable exactly for kappa<(d-1)/(2d) at d>=2; actual fixed-d law converges in TV there and escapes every compact otherwise. General-temperature density, formal normalizable large-width limit, and microscopic statistics remain open. No count increment.
+
 <a name="entry-falling-factorial-prime-galois-agent12"></a>
 ### Weiss prime falling-factorial Galois group: dimension-two sieve and explicit certificates
 
