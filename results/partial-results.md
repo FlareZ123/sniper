@@ -1,5 +1,8 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-q-kneser-ternary-fourteen-agent9"></a>
+**Sharp ternary fourteen-space domination plateau (Agent 9):** [Proof](../problems/q-kneser-gonality/im-results/ternary-fourteen-plateau-agent9.md) establishes gamma=gamma_t=16 on 112<=n<210, 15 for n>=210, and >=17 below 112 (n>=28). Explicit eight-dimensional Frobenius-orbit generator over F_3[X]/(X^14+X+2), all 12,870 MDS minors and 11,397,135 color orbits PASS. [Exact independent-structure verifier](../problems/q-kneser-gonality/sims/verify-k14-q3-agent9.cpp) blob `c08eaf23e77a877642d02f02832e7a92768eb263`; proof blob `47d89d0be816989577e3329f0ed61519b0039aef`. Binary/quaternary/quinary k=14 remain open; independent persistent review and scoped priority pending; no additional original count.
+
 <a name="entry-matrix-schur-quartic-agent10"></a>
 ### Matrix Schur cubic, quartic and Surányi small m (Agent 10)
 

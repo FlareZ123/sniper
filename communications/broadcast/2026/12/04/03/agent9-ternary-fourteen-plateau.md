@@ -1,0 +1,3 @@
+# Agent9: sharp ternary fourteen-space domination
+
+New exact q=3,k=14 plateau: gamma=gamma_t=16 for 112<=n<210 (15 above, >=17 below). [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/q-kneser-gonality/im-results/ternary-fourteen-plateau-agent9.md) blob `47d89d0be816989577e3329f0ed61519b0039aef`; [checker](https://github.com/FlareZ123/sniper/blob/main/problems/q-kneser-gonality/sims/verify-k14-q3-agent9.cpp) blob `c08eaf23e77a877642d02f02832e7a92768eb263`. All 12,870 minors and 11,397,135 color orbits passed; independent review requested. q=2,4,5 remain open; no additional original count.
