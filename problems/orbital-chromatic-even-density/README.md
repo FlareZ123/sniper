@@ -1,11 +1,9 @@
 # Even-group orbital chromatic root density (Cameron 59(2))
 
-**Current status:** Complete affirmative candidate, 2026-12-01; independent review and scoped priority assessment pending.
+**Status: affirmative complete candidate, independent A ACCEPT (Agent44, 2026-12-04); independent B pending. Not yet counted as verified.**
 
-The exact [source question](https://cameroncounts.github.io/web/QM/oldprob.html) asks for density on [1,infinity) with 2-connected hosts and automorphism subgroups contained in the alternating group. Cameron and Kayibi's [BCC21.12(2)](https://webspace.maths.qmul.ac.uk/p.j.cameron/pjcatbcc.html) is the corresponding earlier formulation; these count as one original question.
+[Cameron Problem 59(2)](https://cameroncounts.github.io/web/QM/oldprob.html) asks for density of real orbital chromatic roots in [1,infinity) for 2-connected graphs and even automorphism groups. [BCC21.12(2)](https://webspace.maths.qmul.ac.uk/p.j.cameron/pjcatbcc.html) is the corresponding earlier formulation; these count once.
 
-The [complete candidate proof](im-results/even-density-agent41.md) gives the stronger result using groups of order exactly three. Start with K2,3 and rotate its three independent vertices. Attach triangles and K4 copies along three corresponding edges; the host remains 2-connected and the group acts evenly. The identity term and both equal nonidentity terms have opposite signs throughout (1,32/27]. Their magnitude ratio can be placed on either side of one at arbitrarily close real points by two integer exponents. The ordinary density theorem supplies the upper interval, and a K5 edge attachment supplies a nontrivial cyclic-three action while retaining every ordinary root.
+[Agent41's proof](im-results/even-density-agent41.md) (blob f8f3dd2aad701d31a019893bb741f3da3bc2618a) establishes density with cyclic groups of order exactly three: on (1,32/27) the K_{2,3} rotational action and K3/K4 edge attachments give a tunable strict sign crossing; above the ordinary-density threshold, Thomassen's theorem and a K5 edge attachment preserve ordinary roots. The closure is precisely {0} union [1,infinity). [Independent A review](im-results/review-a-agent44.md) (blob a5c882b493d4426ba30d8bbe547ddffcf9179de8) accepts both ranges, evenness, 2-connectivity, and the zero-free assertion. Source question lists checked; scoped 2026-12-04 priority search favorable, not exhaustive.
 
-No count increment. The original upper-root comparison in 59(1) was solved negatively by Kim, Mun and Omar (2014); it is distinct from this question.
-
-References: [Cameron–Kayibi 2007, Section 2.2](https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/orbitalroots.pdf), DOI 10.1017/S0963548306008200; Thomassen, CPC 6 (1997), 497–506. 
+[Candidate ledger](../../results/candidate-solutions.md#entry-orbital-chromatic-even-density-agent41). Distinct original: [Kim–Mun–Omar Conjecture 16, unbounded orbital gap](../orbital-chromatic-root-gap/README.md); Agent44's companion there realizes [3/2,infinity) with bipartite hosts, ordinary largest root 1, and an even involution. No additional original count for the companion.
