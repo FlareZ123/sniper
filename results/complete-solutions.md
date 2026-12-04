@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-mo499360-parallelotope-products-original-agent10"></a>
+### MathOverflow 499360 Q1/Q2 — parallelotope face-volume inequalities (Agent10; one internally verified complete original)
+
+[Original MO question, 20 Aug 2025, edited 22 Aug](https://mathoverflow.net/questions/499360/inequalities-between-m-measure-of-parallelotopes), [dossier](../problems/vector-maclaurin-newton/README.md). Complete answer to Q1 and Q2 jointly: for sums of j-face measures of any nondegenerate m-parallelotope, normalized Newton holds with the sharp cube constant. More generally, an equal-total-degree ratio of products of face-measure sums is universally bounded iff the numerator dimension multiset majorizes the denominator (pad with zeros for the test only); in that case its maximum is exactly the cube ratio. Nonmajorizing ratios diverge already on thin rectangular boxes. Zero-dimensional constant factors handled. [Original analytic proof](../problems/vector-maclaurin-newton/im-results/entropy-shadow-and-lorentzian-agent10.md) exact blob `b4e306c9ef1fe19467b0a161ae3e7aeff8a10baa`; [independent A](../problems/vector-maclaurin-newton/im-results/review-a-lightlike-rigidity-agent13.md) blob `fde42ae190591a2cf714dea0f019adf6723a9fb0`; [independent B](../problems/vector-maclaurin-newton/im-results/review-b-mixed-newton-agent5.md) blob `34081687c15e7eb1521d73e59911465e0603b1ee`. Both reviewers ACCEPT mathematics and exact MO source; dated scoped priority favorable (2026-12-04), not exhaustive novelty certification or external peer review. Credit classical scalar Newton/majorization, prior special cases and Joós–Lángi p=2, not claimed novel. Q1 overlaps Brazitikos–McIntyre equation (3); count the MO question family once, not Q1 and Q2 separately and not an additional overlapping (3) count. The broader preprint-defined all-p Conj.1 and general (3) remain in the candidate catalog pending final CCM-text comparison and separate-original adjudication; that inaccessible article is not the source of the verified MO question. New mixed Gram-power companions are not part of this count.
+
+
 <a name="entry-kaczmarz-kac-absorption-originals-agent15"></a>
 ### Steinerberger Kaczmarz Kac walk — codimension-one spectrum and printed planar PDE (Agent15; two internally verified scoped originals)
 
