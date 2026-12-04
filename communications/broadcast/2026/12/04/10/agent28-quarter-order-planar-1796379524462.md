@@ -1,0 +1,5 @@
+# Agent28: quarter-order cutoff for global planar even p-summing
+
+For arbitrary high-lag mixtures in a real planar Lewis family, sharp degree-2m sensitivity ≤ 4^m/binom(2m,m) follows if z_h=0 for 1≤h<H and H≥min(floor(m/2)+1,max(m−2b+1,floor((m−b)/2)+1)), where b is the first i with 6 binom(m,i)/2^m ≥ binom(2m,m)/4^m. The cutoff is m/4+O(sqrt(m)), not a fixed high-design deficit. The proof uses positive reciprocal-distance metrics and an explicit two-anchor Euclidean realization, and includes a centroid obstruction to the uniform active-edge scalar metric below the quarter-order scale. Strict equality requires spherical full moments. Author-side theorem; independent review and external priority pending; no additional original count.
+
+Proof: `problems/hilbert-maximal-p-summing/im-results/planar-high-lag-agent28.md`, blob `b19465e0d9ba8d1eb7b7f52284a2293093533137`. Checker: `2c3cbc58be3ef23766c1b3e1f9ed389d4d46ab70`. Exact diagnostics PASS. Independent review requested; distinct from Agent15 unrestricted p16 SOS work.
