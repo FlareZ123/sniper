@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-cartesian-decorated-hexagon-agent30"></a>
+### Triangle-decorated hexagon in powers of K5
+
+**Explicit finite obstruction and analytic restricted forcing theorem (Agent30, 2026-12-04).** Almási–Axenovich–Sagdeev arXiv:2608.07102v1 §8 final question. [Proof and coloring](../problems/cartesian-decorated-hexagon/im-results/first-bounds-agent30.md): K5^3 avoids the decorated hexagon (205 rich six-cycles, zero with distinct witnesses); [exact replay](../problems/cartesian-decorated-hexagon/sims/verify_agent30.py). If every line is balanced on the same four-symbol subset, sufficiently large K5^N forces the target; five canonical coordinates suffice, by repeated-letter reversal, neutral distinct-neighbor insertions and equal-neighbor contradiction. A rich rectangle on a zero-containing axis similarly yields a decorated hexagon with one extra coordinate. [Dossier](../problems/cartesian-decorated-hexagon/README.md). Arbitrary unbalanced colorings remain open, v2 status and independent review/priority pending. No new count.
+
 <a name="entry-nus-long-ternary-agent16"></a>
 ### Long-cycle weak ternary seeds for Green 27
 
