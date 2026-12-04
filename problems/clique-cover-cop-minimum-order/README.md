@@ -34,4 +34,4 @@ Independent reviewers should reconstruct the symmetry, polynomial intersection b
 
 ## Remaining questions
 
-Determine the least possible exponent or obtain a stronger construction/lower bound. Source Problem5.1 (perfect graphs of independence number3 and cop number) is a separate active investigation; it is not answered by this construction.
+Determine the least possible exponent or obtain a stronger construction/lower bound. Source Problem5.1 now has a separate [complete two-cop candidate](../perfect-alpha-three-cops/README.md), stronger for every C5-free graph with independence number at most3. Its independent review is pending. It is not a consequence of this cubic construction; the minimum-order exponent here remains open.
