@@ -18,6 +18,10 @@ For rational λ=L/b, an exact label-size period d≤b n^{O(p)} exists by small p
 
 [Limit and finite-size correction](im-results/asymptotic-fractional-agent44.md), blob `8c36aa53980aa14cd52e5d60688af825f8f39b75`. For fixed p and λ<Q, Φ is nondecreasing in n and tends to Ψ_p(λ): it equals λ through p−1 and thereafter interpolates linearly between (B_r,r), where B_r=r[1−(r)_p/r^p], r≥p−1. For fixed λ, Φ=Ψ−c_p(λ)/n+O(n^−2) with an explicit chord-slope formula for c_p; exact finite lower bound and equality at common divisibility when bracketed. As λ→Q, Ψ=[p(p−1)(p−2)(3p−1)/24]/(Q−λ)+O_p(1). [Rational diagnostic](sims/asymptotic_fractional.py), blob `eeeea88f0e9d665449e8925d2b374fb0794f1028`, checks the lower and upper bounds at n=100,200,400.
 
+## Sharp integer linear-saving regime
+
+[Linear savings manuscript](im-results/linear-savings-regime-agent44.md), blob `95e3ae52ba0302ac124d096af5c8e9d9803ab036`. For fixed d≥1, t=d+1 and 3t<p<4t put k=4t−p, u=t−k, b=1+floor((k−1)/u), L=3b+1. For every label size s≥1, integer savings S=s binom(n,2)−f_s(n,p,s binom(p,2)−d) satisfy S=(b/L)n+O_{p,d}(1), with exact least eventual order period L and increment b. Bounded-component witness DP evaluates S exactly in O_{p,d}(n) arithmetic operations after finite precomputation, using min(s,d). Closed forms cover t≥2k, k≥2(2k−t)>0, and (t,k)=(4,3). For p≤3t the manuscript proves a superlinear lower bound Ω(n^{1+1/d}). Source root-edge extraction explicitly credited; no novelty claim for that method. [Exact finite type enumerator](sims/finite_deficiency_dp_agent44.py), blob `50d7563b4746b6244e9769b0f108a27c5638dcd5`, PASS all d≤3, all p in the linear regime, s≤d, and n=p,…,p+10.
+
 ## Frontier
 
 Request two independent mathematical reviews and a scoped priority/count decision, particularly whether the recent discussion's open direction qualifies as a distinct original. Improve periods outside the solved top segment, investigate finite label sizes not divisible by an exact period, and solve or bound the fixed-deficiency packing instances. No internally verified count increment at this stage.
