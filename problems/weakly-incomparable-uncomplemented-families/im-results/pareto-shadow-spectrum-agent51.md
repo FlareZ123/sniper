@@ -11,9 +11,9 @@ For the common-antichain normal form, write s=|T|, u=sum |U_i|, R=2^(n−1), B=b
 * In odd dimension n=2h+1, the harmonic down-incidence kernel on any family E of m h-sets has nullity
   a(E) ≤ min( floor(2m/(h+2)), max(0,m−2^h+1), floor(λm+(p−λ)m²/N) ),
   where N=binom(2h+1,h), p=2/(h+2), λ=2/[3(h+1)]. The last estimate is derived by computing every eigenvalue of the entrywise square of the harmonic projection. It strengthens the previous trace bound for all proper nonempty E (before rounding).
-* In particular, whenever the exact middle-layer classification in [the Lefschetz note](harmonic-lefschetz-agent51.md) applies, total rank deficiency is at most λs+(p−λ)s²/N, in addition to the earlier bounds.
+* By the [all-dimensional antichain rigidity theorem](harmonic-lefschetz-agent51.md), total rank deficiency is at most λs+(p−λ)s²/N for every odd dimension, in addition to the earlier bounds.
 
-The finite theorems use an exact integer dynamic program compressing rank-profile enumeration. They depend on the previously proved rank charge and harmonic classification. The general conjecture remains open; in particular this argument does not establish n=11,t=2 or n=13,t=2,3.
+The finite theorems use an exact integer dynamic program compressing rank-profile enumeration. They depend on the previously proved rank charge and harmonic classification. The general conjecture remains open. The separate ballot-orbit and mixed-footprint theorems linked in the [current dossier](../README.md) settle n=11,t=2 and n=13,t=2,3; the finite results here are components of that larger exact range.
 
 ## 1. Half-profile recursion
 
@@ -86,4 +86,4 @@ The constant eigenvalue is p=2/(h+2), and the largest nonconstant eigenvalue is 
         ≤p m²/N+λ(m−m²/N).
 Combine this with the previous projection-trace and minimum-support estimates. In particular at h=3,4 the formula recovers m(m+25)/150 and m(m+84)/630 respectively. For two middle-layer sizes m,m' with m+m'≤s, the convex quadratic bound is increasing and superadditive on nonnegative arguments, hence their nullity sum is at most λs+(p−λ)s²/N.
 
-This eigenvalue computation does not establish that the generic rank defect is harmonic beyond the range of the earlier classification. Nor does it remove the possibility of positive harmonic nullity in that range. External novelty of the spectrum itself (a Johnson-scheme Krein calculation) has not been established; the explicit derivation and use in the present conjecture are supplied here.
+The separate all-dimensional antichain rigidity theorem identifies the actual rank defect as harmonic in every odd dimension. This spectrum controls its size but does not remove the possibility of positive harmonic nullity. External novelty of the spectrum itself (a Johnson-scheme Krein calculation) has not been established; the explicit derivation and use in the present conjecture are supplied here.
