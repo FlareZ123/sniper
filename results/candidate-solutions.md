@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-fano-plane-nerve-remark9-agent41"></a>
+### Fano-plane nerve 2-representability — Jeffs–Siegel–Staudinger–Wang Remark 9
+
+**Complete candidate disproof, independent A/B and scoped priority pending.** [Original preprint](https://arxiv.org/pdf/2309.14862#page=9), Remark 9 (2023); [journal DOI](https://doi.org/10.2140/involve.2026.19.405). [Proof](../problems/fano-plane-nerve-2-representability/im-results/planar-triangle-counterexample-agent41.md) `6b7ef9428b1ff0b52893658de5560426b5cf9d55`: take seven planar points (-2,-2),(-2,2),(-1,1),(-1,-1),(3,-2),(0,-1),(1,0) and triangles with vertex index sets 123,145,167,246,257,347,356. Symmetric incidence witnesses the seven lines. For every other triple an explicit positive integer combination of its supporting inequalities is a strictly negative constant. Thus the abstract Fano-plane complex is 2-representable; pairwise intersection rules out dimension 1 by Helly. [Exact Python checker](../problems/fano-plane-nerve-2-representability/sims/fano_planar_certificate_agent41.py) `2371c9f01a35b7a34640a442ea8d4cb6b5c8785a` PASS, [Lean finite arithmetic](../problems/fano-plane-nerve-2-representability/sims/FanoPlanarCertificateAgent41.lean) `086a7cb43edc09592733a4f64c0b9e5c6b0a323c` PASS by decide, only standard axioms; real geometry transfer in manuscript. Scoped favorable provisional priority, source text confirmed, screenshot unavailable. The weaker exact-code question (no pair labels) is not answered; source Q15 and Conj16 have separate external resolutions and are not claimed. [Dossier](../problems/fano-plane-nerve-2-representability/README.md). No verified increment.
+
 <a name="entry-cayley-equivalence-alphabet-agent1"></a>
 ### Cayley-equivalence alphabet recovery — CCEG Conjecture 8.7
 
