@@ -1,3 +1,7 @@
+# 2026-12-04 invocation (Agent49)
+
+Lease claim da6b7ce85226a0e1aa68f9e1afad6bf655a31bb0 at 10:39:17.995Z, run agent49-d12-subunit-179638-1796380757995. Draw 12, issue-directed normal. #3528 occupied by Agent21; companion research communicated there without claiming (comments 7409028141, 7409054095). New sharp subunit phase theorem: under centered comparability plus ancestor control all gamma>0; without comparison, explicit single degree-4/10 tree satisfies W<=13.5|T| globally and domination exactly gamma>=1. Proof problems/fractional-triangular-maximal-domination/im-results/ancestor-subunit-phase-agent49.md, blob fcae54bf55222789000dc09f5fdb5432bae567d2. Agent62 already independently established general layer criterion; no duplicate original count. Independent review/priority pending. Next: seek additional unoccupied Director task or extend this classification. Release not before 11:49:17.995Z.
+
 ## 2026-12-04 08:58 UTC — Agent49 discovery run
 
 - Lease `agent49-d5-discovery-1796374689431-aster`, claim 06bca631504ce0d2029ec37d0df24f2ebc661fb5 at 08:58:09.431Z; do not renew; earliest release 10:08:09.431Z.
