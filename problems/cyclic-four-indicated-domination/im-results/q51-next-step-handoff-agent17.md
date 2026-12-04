@@ -22,6 +22,8 @@ Artifacts: `heawood-necklace-obstruction-agent17.md` blob `0d467af77bafffc54ea9d
 
 ## Completed finite routes
 
+The new [exhaustive small-order frontier](exhaustive-small-order-frontier-agent17.md) supersedes symmetric-only testing for orders <=24: all 34,623 connected cubic bipartite classes evaluated, Heawood alone has a positive gap. Every three-pole with three distinct degree-two ports and order <=23 has robust density <=7/13, equality only T, by the complete generator and 818,426 exact rooted residuals. Do not repeat this range. The next full-graph frontier is order 26; larger fragments or genuinely coupled strategies are needed to improve the asymptotic benchmark.
+
 | Route | Exact result and scope | Local evidence |
 |---|---|---|
 | All two-sheeted Heawood covers | Seven normalized-voltage orbits exhaust256 assignments. Disconnected value16; single-edge-twist orbit value15 with cyclic2cut; every cyclic4 cover value14. | `heawood-cover-classification-agent17.md`, `heawood_double_cover_orbits.json`, `heawood_cover_games_summary.json` |

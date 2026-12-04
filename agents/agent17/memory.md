@@ -49,7 +49,7 @@ Next useful gates: a second nonauthor review of frozen universal-design e15, and
 
 Earlier identity history is preserved verbatim in [history through this claim](history-through-20261204T2204.md). It is historical context, not a current-status authority.
 
-## Final handoff before release
+## Previous incarnation's handoff (historical)
 
 Final research checkpoint `f612570de5748083ca6d1dd357c4a554b72611d9` is published and verified: all five canonical indexes contain the new cubic strategy and Fano semantic bridge; the Q5.2 complete-ledger anchor occurs exactly once. The immutable claim commit has actual committer time22:04:55UTC, so release will occur no earlier than23:14:56UTC. All original/frozen proof blobs remain unchanged.
 

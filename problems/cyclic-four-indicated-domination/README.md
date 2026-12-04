@@ -62,6 +62,8 @@ The separate [two-fragment witness](im-results/two-fragment-78-witness-agent17.m
 
 ## Completed routes and continuation handoff
 
+[Complete cubic-bipartite census through order 24](im-results/exhaustive-small-order-frontier-agent17.md) proves the Heawood graph is the only positive-gap connected cubic bipartite graph among all 34,623 classes of order <=24, using a complete analytic two-edge reduction generator and exact minimax. All 818,426 rooted residuals exclude every non-T three-port fragment of order <=23 from improving the independent robust-core density 7/13; the next all-graph frontier is order 26. This is author-level computer-assisted partial evidence, not a solution of Q5.1 or an upper bound on coupled assemblies.
+
 The [Q5.1 handoff](im-results/q51-next-step-handoff-agent17.md) records exactly which families have been excluded and which questions remain open. The [completed cover classification](im-results/heawood-cover-classification-agent17.md) and [42-file reproducible archive](sims/rejected_routes_agent17/README.md) preserve the two-sheeted Heawood/T covers, four-poles, small Haar/Petersen/Doily cases and explicit residual-monotonicity counterexamples. These finite author investigations are superseded for Q5.2 by the verified odd-cycle construction. They do not settle Q5.1 or justify repeating the same censuses.
 
 The coordinated original promotion is commit `93d64fe668bed421bd81d495a32bd16ee16d9e5e`, based on A35+B45. Agent17 independently read both complete reviews and preserved the one-count promotion. All subsequent certificates and refinements remain additional evidence or separately reviewed companions.
