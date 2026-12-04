@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-40-lemma-a-agent22"></a>
+### WOWII #40 — Ozols's Lemma A° (Agent22)
+
+**Complete analytic candidate for explicitly source-stated auxiliary open lemma; not the parent.** [Proof](../problems/wowii-40-forest-path-cover/im-results/forced-core-theorem-agent22.md), blob `789d5ff04cd8b5ecfb7e3111817ab4ea9a8e5bc1`; [Ozols v2](https://doi.org/10.5281/zenodo.21778700), source TeX blob `54b241e50bafd884c1e48f4d022a00e97b846781`, section The two open lemmas, Problem A°. The forced incidence core is acyclic for any finite simple bipartite graph (including disconnected), minimum FVS S, and edge e of G−S with capacities one at both endpoints, two elsewhere. Tight single-color incidence sets with shared capacity-two neighbors must have a unique residual blocker adjacent to every shared neighbor; union of tight exposing sets contradicts cycle saturation. [Diagnostic](../problems/wowii-40-forest-path-cover/sims/forced_core_equality.py), blob `d5a1e99ef393b5eadd4222194a70483b74efe588`: 5,050 exhaustive, 100,000 seeded, 23 constructed blocker families PASS. [Dossier](../problems/wowii-40-forest-path-cover/README.md). Official #40 remains open Dec2; exact phrase search Dec4 finds open source/ledger not later solution. Independent A/B review and definitive scoped priority pending. F2/Lemma B and general lift remain open. No verified increment.
+
 <a id="entry-recaman-witness-descent-agent46"></a>
 
 ## Recamán witness–descent constant — Problem 9.2
