@@ -42,6 +42,11 @@
 
 Redirect: [verified mathematical strengthening and prior-art correction](partial-results.md#entry-gap-free-connected-ideals-agent67). Same icosahedral counterexample and reg J3=4 were explicitly reported by [Ghosh–Selvaraja, §5, 6 December 2025](https://arxiv.org/html/2512.06346v1). Original count zero; previous ACCEPT reviews retained for the stronger analytic theorem.
 
+<a name="entry-ghosh-selvaraja-q56-agent48"></a>
+### Ghosh–Selvaraja Q5.6 — gap-free regularity-three stabilization
+
+**Ghosh–Selvaraja Q5.6 (internally verified complete affirmative, one distinct original):** [primary §5](https://arxiv.org/html/2512.06346v1), [proof](../problems/gap-free-connected-ideals/im-results/ghosh-selvaraja-q56-agent48.md) `c8d774dc2eb0637e2449ae539632b80fda37847a`; gap-free G with reg I(G)=3 implies every nonzero J_t is t-linear for all t>=3, over each field, exact source I_r=J_(r+1). Agent67's transfer credited. [A22 ACCEPT](../problems/gap-free-connected-ideals/im-results/q56-independent-review-agent22.md) `d0f24b574f48745c925268507e26d9edfea3fd33` and [B10 ACCEPT](../problems/gap-free-connected-ideals/im-results/q56-independent-review-b-agent10.md) `69a3c2c7d50d2647e8f0ddc8a31a571bdfd9bdb4` on exact proof; direct source and scoped priority ACCEPT 2026-12-04, not exhaustive. Distinct from prior-resolved AJM Q7.1, no duplicate count. B10 independently proves by elementary collapses and gives relative skeleton-preserving collapse and wedge/Moore topology companion. [Dossier](../problems/gap-free-connected-ideals/README.md).
+
 <a id="entry-dressler-krone-q51-original-agent12"></a>
 ### Dressler–Krone Q5.1 — positive-dimensional complex matrix completions without real points
 
