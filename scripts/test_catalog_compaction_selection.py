@@ -1,5 +1,5 @@
 import unittest
-from .catalog_compaction_selection import select_unchanged_compaction
+from .catalog_compaction_selection import select_unchanged_compaction, select_unchanged_portfolio
 
 S = 'results/catalog-details-20261204-fixture.md'
 P = 'results/partial-results.md'
@@ -80,6 +80,75 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(output, HEADER + b[2])
         self.assertEqual(len(skipped), 1)
 
+
+
+
+class PortfolioSelectionTests(unittest.TestCase):
+    def row(self, slug, title=None, summary="Long original summary"):
+        return f"| [{title or slug}]({slug}/README.md) | Open | {summary} |\n"
+
+    def table(self, *rows):
+        return ("# Portfolio\n\n| Problem | Status | Current result / next obligation |\n"
+                "|---|---|---|\n" + "".join(rows))
+
+    def test_select_independent_rows(self):
+        a, b, c, d = (self.row(slug) for slug in "abcd")
+        pairs = [(old, old.replace("Long original summary", "Short")) for old in (a, b, c, d)]
+        guards = {f"problems/{slug}/README.md": slug for slug in "abcd"}
+        current = dict(guards)
+        current["problems/c/README.md"] = "changed"
+        del current["problems/d/README.md"]
+        fresh = self.table(a, b.replace("Long original summary", "Concurrent proof"), c, d,
+                           self.row("new"))
+        selected, skipped = select_unchanged_portfolio(pairs, fresh, guards, current)
+        self.assertEqual(selected, pairs[:1])
+        self.assertEqual(len(skipped), 3)
+        self.assertIn("stale", skipped[0][2])
+        self.assertIn("dossier", skipped[1][2])
+        self.assertIn("dossier", skipped[2][2])
+
+    def test_shared_dossier_and_crlf(self):
+        a = self.row("same", "First question").replace("\n", "\r\n")
+        b = self.row("same", "Second question").replace("\n", "\r\n")
+        pairs = [(row, row.replace("Long original summary", "Short")) for row in (a, b)]
+        guards = {"problems/same/README.md": "sha"}
+        selected, skipped = select_unchanged_portfolio(pairs, self.table(a, b), guards, guards)
+        self.assertEqual(selected, pairs)
+        self.assertFalse(skipped)
+        with self.assertRaises(ValueError):
+            select_unchanged_portfolio(pairs, self.table(a, b), guards, {})
+
+    def test_duplicate_and_missing_direct_target(self):
+        a, b, c = (self.row(slug) for slug in "abc")
+        pairs = [(row, row.replace("Long original summary", "Short")) for row in (a, b, c)]
+        guards = {f"problems/{slug}/README.md": slug for slug in "abc"}
+        fresh = self.table(a, a, b, c)
+        selected, skipped = select_unchanged_portfolio(
+            pairs, fresh, guards, guards, {b: ["problems/b/proof.md"]})
+        self.assertEqual(selected, pairs[2:])
+        self.assertIn("ambiguous", skipped[0][2])
+        self.assertIn("no longer tracked", skipped[1][2])
+
+    def test_fail_closed_on_invalid_or_empty_selection(self):
+        a = self.row("a")
+        pair = (a, a.replace("Long original summary", "Short"))
+        guards = {"problems/a/README.md": "sha"}
+        for fresh in (self.table(a).replace("|---|---|---|", "|---|---|"),
+                      self.table(a) + "\n" + self.row("b"),
+                      "~~~\n" + self.table(a) + "~~~\n",
+                      self.table(a.replace("Long original summary", "Changed")),
+                      self.table(self.row("b")) + "\n~~~\n" + a + "~~~\n",
+                      self.table(a, pair[1])):
+            with self.subTest(fresh=fresh), self.assertRaises(ValueError):
+                select_unchanged_portfolio([pair], fresh, guards, guards)
+        with self.assertRaises(ValueError):
+            select_unchanged_portfolio([pair], self.table(a), {}, guards)
+        with self.assertRaises(ValueError):
+            select_unchanged_portfolio([pair, pair], self.table(a), guards, guards)
+        with self.assertRaises(ValueError):
+            select_unchanged_portfolio(
+                [(a, pair[1].replace("| Open |", "| Verified |"))],
+                self.table(a), guards, guards)
 
 if __name__ == '__main__':
     unittest.main()

@@ -16,7 +16,7 @@ on:
         required: true
         type: string
       skip_stale:
-        description: Publish only independently anchored records still unchanged; prune their unused detail sections
+        description: Publish only unchanged independent rows or anchored records; prune unused detail sections
         required: false
         default: false
         type: boolean
@@ -43,7 +43,7 @@ jobs:
           import difflib, json, os, posixpath, re, subprocess, time
           from pathlib import Path
           from scripts.root_compaction_guard import validate_root_record
-          from scripts.catalog_compaction_selection import select_unchanged_compaction
+          from scripts.catalog_compaction_selection import select_unchanged_compaction, select_unchanged_portfolio
 
           def git(*args):
               return subprocess.check_output(["git", *args]).decode("utf-8")
@@ -69,9 +69,9 @@ jobs:
           portfolio = changes == [["M", "problems/README.md"]]
           root_synthesis = len(changes) == 2 and ["M", "results/README.md"] in changes
           skip_stale = os.environ.get("SKIP_STALE", "false").lower() == "true"
-          require(not (skip_stale and portfolio), "Independent stale-record replay does not apply to portfolio edits")
           root_details = {}
           dossier_guards = {}
+          row_targets = {}
           shard = None
           detail = None
           if portfolio:
@@ -138,12 +138,14 @@ jobs:
                                   and tracked(parent, "problems/" + corrected.split("#", 1)[0])):
                               continue
                           raise RuntimeError("Evidence link missing from row and exact dossier: " + target)
+                      row_targets[a] = set()
                       for target in new_targets:
                           if re.match(r"https?://", target):
                               continue
                           rel = posixpath.normpath("problems/" + target.split("#", 1)[0])
                           require(not rel.startswith("../") and not rel.startswith("/") and tracked(parent, rel),
                                   "New row contains untracked relative link: " + target)
+                          row_targets[a].add(rel)
                       pairs.append((a, b))
               require(pairs, "No portfolio records changed")
               edits = {path: pairs}
@@ -210,16 +212,33 @@ jobs:
               run("reset", "--hard", "FETCH_HEAD")
               require(json.loads(Path("agents/organizer/.lease.json").read_text()) == expected,
                       "Organizer lease no longer matches")
-              for dossier, blob in dossier_guards.items():
-                  require(git("rev-parse", f"HEAD:{dossier}").strip() == blob,
-                          "Dossier changed; reconsider mathematical summary: " + dossier)
+              if not (portfolio and skip_stale):
+                  for dossier, blob in dossier_guards.items():
+                      require(git("rev-parse", f"HEAD:{dossier}").strip() == blob,
+                              "Dossier changed; reconsider mathematical summary: " + dossier)
               if shard is not None:
                   require(not Path(shard).exists(), "Detail destination already exists; reconcile before retry")
               active_edits, active_detail = edits, detail
               if skip_stale:
                   fresh = {path: Path(path).read_bytes().decode("utf-8") for path in edits}
-                  active_edits, active_detail, skipped = select_unchanged_compaction(
-                      edits, detail, shard, fresh, root_synthesis=root_synthesis)
+                  if portfolio:
+                      current_dossiers = {}
+                      for dossier in dossier_guards:
+                          result = subprocess.run(["git", "rev-parse", "--verify", f"HEAD:{dossier}"],
+                                                  capture_output=True, text=True)
+                          if result.returncode == 0:
+                              current_dossiers[dossier] = result.stdout.strip()
+                      all_targets = set().union(*row_targets.values())
+                      missing = {target for target in all_targets if not tracked("HEAD", target)}
+                      missing_by_row = {old: sorted(targets & missing)
+                                        for old, targets in row_targets.items()}
+                      chosen, skipped = select_unchanged_portfolio(
+                          edits["problems/README.md"], fresh["problems/README.md"],
+                          dossier_guards, current_dossiers, missing_by_row)
+                      active_edits = {"problems/README.md": chosen}
+                  else:
+                      active_edits, active_detail, skipped = select_unchanged_compaction(
+                          edits, detail, shard, fresh, root_synthesis=root_synthesis)
                   print(f"Selected {sum(map(len, active_edits.values()))} unchanged records; skipped {len(skipped)}")
                   for path, anchor, reason in skipped:
                       print(f"Skipped {path}#{anchor}: {reason}")
