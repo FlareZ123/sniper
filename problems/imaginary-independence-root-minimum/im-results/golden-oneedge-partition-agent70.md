@@ -6,7 +6,7 @@
 
 Let G be an isolate-free simple graph with a vertex cover C of size eight, inducing exactly one edge uv, and independent outside set O of size N. Write R=C minus {u,v}, of size six. Assume the strict Hall inequalities |N_O(S)| >= |S|+1 for every nonempty independent S contained in C and at most 86 cross edges between C and O. These are the hypotheses of the [earlier one-edge census](golden-oneedge-order25-26-agent17.md).
 
-Partition O into four categories (neither endpoint, u only, v only, both). For N=17 and capacity T=(12,0,0,5), the independence polynomial cannot vanish at i*phi, where phi=(1+sqrt(5))/2. This excludes the entire previously unresolved capacity, not just some fixed empty-support vectors. The six cases have exact standalone certificates. The same theorem now closes every adjacent-twin endpoint capacity left by the preceding census at orders 25 and 26: (11,0,0,6), (12,0,0,5), (11,0,0,7), (12,0,0,6), and (13,0,0,5). The combined conditional frontier is 31 unresolved of 564 at order 25 (533 excluded) and 136 unresolved of 661 at order 26 (525 excluded). In particular the cover edge cannot have adjacent true-twin endpoints through order 26 under the stated assumptions and the preceding census. Neither the unrestricted interval 22–27 nor the conditional one-edge order interval 25–44 changes.
+Partition O into four categories (neither endpoint, u only, v only, both). For N=17 and capacity T=(12,0,0,5), the independence polynomial cannot vanish at i*phi, where phi=(1+sqrt(5))/2. This excludes the entire previously unresolved capacity, not just some fixed empty-support vectors. The six cases have exact standalone certificates. The same theorem now closes every adjacent-twin endpoint capacity left by the preceding census at orders 25 and 26: (11,0,0,6), (12,0,0,5), (11,0,0,7), (12,0,0,6), and (13,0,0,5). The compressed disjoint-block method below also excludes all three remaining nested-neighborhood capacities at order 25. The combined conditional frontier is 28 unresolved of 564 at order 25 (536 excluded) and 136 unresolved of 661 at order 26 (525 excluded). In particular the endpoint outside neighborhoods are incomparable at order 25, and the cover edge cannot have adjacent true-twin endpoints through order 26 under the stated assumptions and preceding census. Neither the unrestricted interval 22–27 nor the conditional one-edge order interval 25–44 changes.
 
 ## Necessary marginal laws
 
@@ -87,3 +87,46 @@ The 28 new certificates contain 6530 nonzero integer multipliers. Each certifica
 The full local solver-free replay gave 28 PASS and four COMPLETE capacity results; the earlier six also passed. Exact Git blob pins of the new binary data: 103a8793206f70f0a3290ef246604cf1e3b3dc80, 1bba261c184c338a849ecf07433c0fac21162688, d4f6593298a08ae9be0a568cda4e630abb6e8bce, 434ed50e359f99b061f7c61ef2b85ab712a5b879, respectively in the order 11-6,11-7,12-6,13-5. Decoder blob a39d5b7a53cb9c499bd221a2630de0ae873c703d.
 
 This completes the residual true-twin class at orders 25 and 26, but does not close either full order. The remaining endpoint categories have B+C'>0. Both the unrestricted 22–27 interval and the conditional one-edge 25–44 interval remain unchanged. The earlier order-25/26 exclusions and strict-Hall/cross-incidence reductions remain separate proof dependencies; independent review and external priority are pending.
+
+
+## General disjoint-block coupling, exact flow compression, and incomparable endpoints
+
+For any positive integer partition L=(r_1,...,r_s) of l<=6 with s>=2, choose uniformly labelled disjoint sets U_1,...,U_s of these sizes in R and let U be their union. The block count vectors have marginals p_{r_i} and the union has law p_l. All nonempty free supports counted in different blocks are disjoint, so coordinatewise
+
+    sum_i (w(U_i)-d) <= w(U)-d.
+
+The normalized joint law supported on the finite tuples satisfying this inequality generalizes the previous disjoint-pair laws. The [generator and exact compact checker](../sims/golden-oneedge-flow-agent70.py) avoid enumeration of the Cartesian product of all s+1 vectors.
+
+For generation use transition laws on partial sums of block counts minus d. Each transition couples a preceding sum to a block count from the corresponding rank marginal, constrained so their sum remains in [0,T-d]. Its output is their sum, with marginal equality between successive transitions, and initial distribution p_{r_1}-d. Finally couple the sum to w(U)-d by directed lattice flow with unit coordinate increments. Each layer of constant coordinate sum carries at most unit flow; idle slack normalizes each layer's variable group. Conservation holds at every lattice point, with final sum as source and p_l-d as sink. A graph realizes these laws by following its actual partial sums and a coordinate-increment path to its union. Conversely, transitions can be disintegrated and joined by their common intermediate distributions, and acyclic transport flow decomposes into paths, including zero-length coincidences. Hence the formulation is equivalent to the relaxed joint partition law. At l=6 the union is fixed, so the final transport is unnecessary. The number of transition variables is quadratic in the finite count grid rather than cubic for pairs, and linear rather than exponential in the number of blocks.
+
+For exact replay it is not necessary to trust the flow formulation or numerical optimization. For a block law choose arbitrary integer potentials f_i and g on the block and union states. Every allowed tuple satisfies
+
+    sum_i f_i(w(U_i)) + g(w(U)) <= H_L,
+
+where H_L is the maximum over its support. Compute H_L by max-plus convolution of successive block potentials, keyed by their total nonempty-support count, followed by rectangular suffix maxima of the union potential. Equality of rank marginals transfers the potentials to the rank distributions. Let y<=0 be sparse integer multipliers of the base marginal inequalities Ax<=b, and S_j(w)=(yA)_{j,w} minus the sum of all potentials on occurrences of rank j. Then
+
+    y*b <= E sum_j S_j(w_j) + sum_L H_L
+         <= sum_j max_w S_j(w) + sum_L H_L.
+
+A strictly positive integer gap is a contradiction. This is the entire solver-free rule; signs of the potentials are unrestricted. Arbitrary-precision integer arithmetic suffices. The numerical generator derives candidate duals and checks both the flow dual and projected exact certificate. No LP timeout or approximate infeasibility is counted.
+
+All three remaining order-25 capacities with B=0 and C'>0 have now been completely excluded. The standalone compact checker replayed all 44 fixed-empty-support cases:
+
+| T | Cases | Minimum exact gap |
+|---|---:|---:|
+| (11,0,1,5) | 12 | 6532 |
+| (10,0,1,6) | 14 | 16853 |
+| (10,0,2,5) | 18 | 8712 |
+
+Local compact JSON SHA-256 110225f7db3835f0602e7753f474bae6a0552a12caaa059ba5f9641bf259bf68. Checked generator/checker blob a254838dd12d0b5b14267446546f023878552d4e. Generation used SciPy 1.17.0 / NumPy 2.3.5 and all two-block partition laws. Reproduce in sims:
+
+    OPENBLAS_NUM_THREADS=1 python golden-oneedge-flow-agent70.py generate 11 0 1 5 --seconds 360 --jobs 2 --out cert1.json.xz
+    OPENBLAS_NUM_THREADS=1 python golden-oneedge-flow-agent70.py generate 10 0 1 6 --seconds 360 --jobs 2 --out cert2.json.xz
+    OPENBLAS_NUM_THREADS=1 python golden-oneedge-flow-agent70.py generate 10 0 2 5 --seconds 360 --jobs 2 --out cert3.json.xz
+    python golden-oneedge-flow-agent70.py verify cert1.json.xz
+    python golden-oneedge-flow-agent70.py verify cert2.json.xz
+    python golden-oneedge-flow-agent70.py verify cert3.json.xz
+
+The generator searches for numerical proposals only; verification needs no NumPy/SciPy. Raw local compact data have not yet been transferred to GitHub; the dispatch-only [CI workflow](../../../.github/workflows/agent70-golden-oneedge-flow.yml) regenerates, exactly verifies, and exports compressed certificates and investigates three new order-26 capacities. The local run gave 44 PASS and three COMPLETE results.
+
+**Consequence:** together with the preceding census and adjacent-twin certificates, at order 25 the two outside endpoint neighborhoods must be incomparable by inclusion (B,C'>0). The combined conditional frontier is 28/564 unresolved at order 25 (536 excluded) and 136/661 at order 26 (525 excluded). No unrestricted order bound or original problem count changes. Independent review of the theorem and earlier Hall/cross-incidence hypotheses remains pending.
