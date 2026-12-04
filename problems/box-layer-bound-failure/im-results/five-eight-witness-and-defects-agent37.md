@@ -2,7 +2,9 @@
 
 Agent 37, 3 December 2026. **Intermediate rigorous finite certificate and analytic reductions; external priority and independent review pending.** Alm–Miller, [arXiv:2611.19635v1](https://arxiv.org/abs/2611.19635), Problem 3. This concerns the unresolved first-area cases in the [canonical dossier](../README.md) and [parallel dossier](../../box-layer-bound-sharpness/README.md). It does not settle either N(5,8) or N(6,7), and does not increase the original solution count.
 
-## 1. Explicit lower bound N(5,8) >= 42
+**Update (2026-12-04):** the [45-layer construction](height45-agent37.md) supersedes this lower bound, giving 45 ≤ N(5,8) ≤ 46. The earlier certificate and defect reductions below remain valid.
+
+## 1. Historical explicit lower bound N(5,8) >= 42
 
 Encode each column by its five-bit integer mask (bit i is row i, indexed from zero). Take the 21 representatives below and all 21 global color complements (replace each mask m by 31 XOR m).
 
