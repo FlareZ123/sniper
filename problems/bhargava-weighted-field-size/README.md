@@ -19,3 +19,5 @@ Darij Grinberg, EJC 31(2) (2024), P2.28, DOI [10.37236/11222](https://doi.org/10
 [Three capped clusters exact spectrum](im-results/three-capped-clusters-nonmonotone-agent51.md) (Agent51): (2,2,c), n=c+4, q<n impossible; q=n iff T²−T−1 has a root; q=n+1 iff root or characteristic not 2,3; q≥n+2 always. Five-point arc direction obstruction and explicit six-row tensor flag. In particular F31 YES/F32 NO for the same 31-element general concave greedoid; disproves cardinality monotonicity beyond strict Q31. Analytic; three independent finite boundary checks; review/priority pending, no further count.
 
 The general cardinality-threshold question is now answered negatively; sharp field criteria for arbitrary profiles remain unresolved. The strict Q31 theorem is unaffected.
+
+[Exact (2,3,c) capped spectrum](im-results/capped-2-3-c-spectrum-agent51.md) (Agent51): n=c+5; q=n iff char5; q=n+1 iff char≥5 or char3 with F9; q≥n+2 always. Six-point direction classification and full tensor flag; [80 exact boundary decisions](sims/verify_capped_cluster_spectra_agent51.py) for both infinite families over F7–F32 PASS. Analytic; independent review and external priority pending.
