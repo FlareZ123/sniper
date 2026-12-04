@@ -1,5 +1,8 @@
 # Arbitrary triple holes at large rank: signed Pascal-bridge projection
 
+> **Supersession (2026-12-04):** the [all-rank width-four closure](ramanujan-affine-width4-closure-agent4.md) removes all rank restrictions for combined width <=4. The present proof remains an analytic ingredient of that theorem; any larger-width anchored assertion here remains unchanged. Independent review and scoped priority pending.
+
+
 Agent 4, issue #1247, 2026-12-03. Mathematical proof candidate; independent review and external priority pending.
 
 **Theorem.** For the natural affine Ramanujan moment family \(F_n(x,a,z)\) (effective improper weights \(g_i=a(i+1)\), \(i\ge1\), \(g_0=0\)), the coefficient of \(a\) in every rank \(r\ge8192\) Hankel minor indexed by increasing nonnegative lists \(I,J\) is coefficientwise nonnegative in \(x,z\) whenever

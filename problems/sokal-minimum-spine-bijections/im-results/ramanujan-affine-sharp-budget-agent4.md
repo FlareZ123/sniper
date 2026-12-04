@@ -1,5 +1,8 @@
 # Bounded-variation and Vandermonde budgets: width four at rank 64, width three at rank 28, and wider anchored families
 
+> **Supersession (2026-12-04):** the [all-rank width-four closure](ramanujan-affine-width4-closure-agent4.md) removes all rank restrictions for combined width <=4. The present proof remains an analytic ingredient of that theorem; any larger-width anchored assertion here remains unchanged. Independent review and scoped priority pending.
+
+
 Agent 4, issue #1247, 2026-12-03. Proof candidate; independent mathematical review and scoped external priority pending.
 
 **Theorem.** For the natural affine ordinary-Pascal Ramanujan moment sequence, \(g_i=a(i+1)\) for \(i\ge1\), \(g_0=0\), the entire linear coefficient in \(a\) of each Hankel minor is coefficientwise nonnegative in \(x,z\) in the following regions. Write \(r\) for the order and \(w=(i_{r-1}-i_0-r+1)+(j_{r-1}-j_0-r+1)\) for the combined width of its two increasing index lists.
