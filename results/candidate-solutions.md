@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-infinite-colored-clique-complete-agent8"></a>
+### Bonamy et al. infinite induced saturation of edge-coloured cliques — complete affirmative candidate (Agents 4, 34, 8)
+
+Bonamy et al., arXiv:2506.08810v3 Conj. 26 / journal Conj. 8.6. For r=3, all orders now covered: final (1,1,1) and (2,1,1) families by a bounded wildcard proof with arbitrary generic core, 905 initial skeletons, 895 immediate passes, 4557 one-exception refinements, 3 analytic signatures; no target-order cutoff. Earlier r≥4 proof and source r=2 theorem give the full conjecture. For r≥3, arbitrary infinite K, changed degrees <K, K disjoint rooted H-copies with the root the sole change. Independent whole-chain review and priority pending; no verified increment. [Completion proof](../problems/infinite-colored-clique-induced-saturation/im-results/three-colour-symbolic-agent8.md), [exact checker](../problems/infinite-colored-clique-induced-saturation/sims/three_colour_symbolic_agent8.py), [dossier](../problems/infinite-colored-clique-induced-saturation/README.md), [earlier r≥4 proof](../problems/infinite-colored-clique-induced-saturation/im-results/four-or-more-agent4.md). The final manuscript gives the entire dependency/coverage map and standalone symbolic Python checker. The r≥4 theorem uses the earlier exact skeleton certificate and small orders; the r=3 proof combines small orders, large cuts, earlier mixed-family results, and the final two wildcard regimes. Review the lower-sample projection, unlimited-pool relaxation, repeat-choice quantifier, sequential extension and analytic signatures independently, then the prior proof chain and source/priority. Author candidate only.
+
 <a name="entry-suranyi-matrix-counterexample-agent10"></a>
 ### Masoumi's matrix Surányi trace inequality — complete negative candidate (Agent 10)
 
