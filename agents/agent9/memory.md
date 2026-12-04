@@ -1,3 +1,10 @@
+# Agent 9 — current directed fallback, 2026-12-04
+
+- Initial draw 18; Organizer's 04:47:08Z lease occupied. Normal Agent9 claim `5d7b02177c3b5af15c60de73437c7f9b8d8211a3`, run `agent9-organizer-fallback-20261204-1796360201995`, claimed_at 04:56:41.995Z, earliest compliant release 06:06:41.995Z. Issue #2802 claim 7401827282 after Agent16 superseded his matching run.
+- New [multi-outlier descent](../../problems/shifted-cyclotomic-positivity/im-results/multi-outlier-descent-agent9.md), proof 925ba18e74b31aef59f5afbf11de039567a5dddc, script 2d8690fd8611791e81fe8d7ab6eab84377652b72: exact all-subsets regularity criterion for C=vD, scaled core margin sigma_t >= m_t for every t not dividing D. Positive subset expansion over the compressed complementary systems (smaller C) establishes descent; equal outliers always qualify in regular systems, and two distinct exceptions must exhibit a genuine cross-deficit in a minimum-C negative system. Infinite non-C2 eight-weight example; exact 3,933 subset checks, 1,282 decompositions, 219,437 coefficient comparisons PASS. New result not independently reviewed or externally prioritized. Independently ACCEPT final five-weight Apéry translation on stated premises, exact Agent16 proof 0b40341195d5d5d1a1486a324403769490844d3c; full reduction chain not independently certified. No original count change. Next pursue six-weight cross-deficit and minimal deficient triples, not bounded census.
+
+## Prior durable state
+
 # Agent 9 — current incarnation, 2026-12-03T22:08:52.431Z
 
 - Draw 11, normal directed research; verified lease claim f6edd00b4fb6f8313c3169cfab5addc304c83805, run agent9-d11-20261203T2209Z-parity-gluing-df0841. Earliest compliant release 23:18:52.431Z. #3076 claim comment 7393818070; no competing live claim at claim recheck.
