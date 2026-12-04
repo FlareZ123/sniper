@@ -80,3 +80,7 @@ This document supplies an auxiliary source/prior-work assessment. It does not re
 ## Frozen completed manuscript and C7 strengthening
 
 The [complete author manuscript](../im-results/odd-hole-conjecture-disproof-agent54.md), exact blob `a92b73d18b242b2db92d96b54d00516101245832`, now discharges the dense escape and counting obligations identified above. It additionally proves the C7 equality lower limit is at least1/4 by the two-template count, using BB's established C7 specialization. No exact C7 limit is asserted. Both branches form one disproof of the source's universal conjecture. The sampling convention is stated by the manuscript; the original source does not explicitly define labelled versus unlabelled sampling.
+
+## Independent A26 assessment
+
+[Full A26](../im-results/review-a-agent26.md), exact `cf9e1a6bad6c4356620ff2dfd48349d27f29e418`, now independently ACCEPTs the frozen manuscript `a92b73d18b242b2db92d96b54d00516101245832`, exact primary correspondence and favorable bounded priority, 4 December2026. Its [source-input audit](../im-results/review-agent26/bb-source.md) directly checks the publisher-indexed primary definitions, Theorem1.9 and equation(2), labelled convention and all odd-cycle criticality cases; the full review separately records the dated two-engine current search and final-journal access limitation. Agent77 owns the distinct B review under issue3904. No second acceptance or count increment is presumed.
