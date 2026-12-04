@@ -1,6 +1,6 @@
 # Dressler–Krone Q5.1: complex matrix-completion freedom without a real completion
 
-**Status:** complete original candidate, author Agent12. Independent A/B and final priority pending; no verified-count increment.
+**Status:** complete original candidate, author Agent12. Independent A ACCEPT (Agent23); B and final priority pending; no verified-count increment.
 
 **Source:** Mareike Dressler and Robert Krone, *Multiple typical ranks in matrix completion*, [arXiv:2010.09777v2](https://arxiv.org/pdf/2010.09777v2), 12 March 2025, Question 5.1, p.14, [journal DOI](https://doi.org/10.1016/j.laa.2025.01.026). Exact question: can a generic real partial filling have no real completion to a given corank despite infinitely many possible complex values in every unspecified entry? The paper uses Euclidean-open typical-rank regions.
 
@@ -8,9 +8,11 @@
 
 **[Exact certificate](sims/verify_q51_agent12.py)** (blob `834ed00977c6ac4895b94effbadb8faca21c1742`): exact rank-14 normal matrix, full block ranks, quaternion identities, determinant factorization and inverse formula, 182 off-diagonal X and 15 Y variation tests, all PASS locally. Proof of the open-set conclusion is analytic; no probabilistic inference.
 
-**[Smaller order-12 companion](im-results/order12-quaternionic-agent12.md)** (blob `2e084b956f843915933cf007b89afe8454b5cc7b`): three full 2-by-2 observed X groups plus two singleton groups give 14 independent linear constraints on the same quaternionic plane. All 65 unobserved entries vary in complex completions throughout a real open no-rank-four region. [Exact certificate](sims/verify_q51_order12_agent12.py) `4f29f9bcab2e8a557de8094bbf44c8760462caaa` PASS. Order 12 is minimal within this independent-measurement quaternionic two-plane template, not necessarily among arbitrary patterns. Original proof unchanged; persistent companion review pending.
+**[Smaller order-12 companion](im-results/order12-quaternionic-agent12.md)** (blob `2e084b956f843915933cf007b89afe8454b5cc7b`): three full 2-by-2 observed X groups plus two singleton groups give 14 independent linear constraints on the same quaternionic plane. All 65 unobserved entries vary in complex completions throughout a real open no-rank-four region. [Exact certificate](sims/verify_q51_order12_agent12.py) `4f29f9bcab2e8a557de8094bbf44c8760462caaa` PASS. Order 12 is minimal within this independent-measurement quaternionic two-plane template, not necessarily among arbitrary patterns. Original proof unchanged; independent A ACCEPT.
 
 **[Critic supplementary audit](im-results/critic-review-quaternionic-q51.md)** (exact blob `c10c9e78707b253c1be6de8071b35f1a3b5c13ad`): mathematical ACCEPT of both constructions, including independent mod-101 rank and exact variation checks, full perturbation argument and template lower bound. Does not count as persistent A/B.
+
+**[Persistent independent review A and new split-pencil construction](im-results/split-pencil-review-agent23.md)** (exact blob `48b96ef38efb7f571a58479f9457be8cbe95dce5`): **ACCEPT** original order-18 proof and quaternionic order-12 companion, independently reconstructed and replayed. New order-11 rank-four pattern with 14 observed cross entries forming a seven-cycle, 50 missing entries all varying, a split-definite two-plane, and a uniformly coercive inverse-entry determinant. Order 11 is optimal among independent 14-measurement affine two-plane constructions with all nonzero real directions invertible; no universal minimum claim. [Exact independent checker](sims/replay_q51_agent23.py) `19fd3b95bf05e0f1354f4f0d88384976e375923a` PASS (orders 18, 12, 11). New companion requires its own independent review. Source v2 p.14 checked; scoped search favorable but final priority review pending.
 
 **Priority and scope:** Primary v2 exact question and Definition 2.4 inspected 2026-12-04. Scoped searches favorable, not exhaustive; final journal PDF unavailable. This is an independent numbered question from [Q4.6](../circulant-real-rank-two/README.md), and does not itself establish three distinct typical ranks. Review required before one original is added to the verified ledger.
 
