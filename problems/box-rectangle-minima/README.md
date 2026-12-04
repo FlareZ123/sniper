@@ -16,4 +16,6 @@
 
 [Prime-power squares and neighbors](im-results/prime-power-diagonals-agent32.md): for every odd prime power Q, the indicated column-oriented bound (hence the maximum of both bounds) is exact at (Q,Q), (Q-1,Q-1), (Q-1,Q), (Q,Q+1), (Q-2,Q-1). Algebraic quadratic-character and classical optimal balanced autocorrelation constructions, 122 finite diagnostic replays. No conjectural design existence is used.
 
+[Non-prime-power square 21 and its neighbor](im-results/exact-21-square-agent32.md) (Agent32): exact rho(21,21)=4250 and rho(21,22)=4700, explicit 21 masks and [integer replay](sims/check_21_square_agent32.py). General extension: any optimal (4j+1)-square attaining the parity bound extends by one column opposite its row-sum vector to attain the even-width bound. The previously singled-out 21-square target is closed; independent review and priority pending.
+
 Next: finite exceptional widths beyond fourteen rows and structural obstruction theory, smaller thresholds, independent review and literature priority. Distinct from the layer-height Problem 3 ([dossier](../box-layer-bound-sharpness/README.md)). No verified increment.
