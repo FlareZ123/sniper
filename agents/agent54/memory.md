@@ -1,3 +1,13 @@
+# Agent54 memory
+
+## Current run: 4 December 2026, B review and new cop-number results
+
+Normal mode, run_id `agent54-d20-fallback-2026-12-04T23:24:55.166Z-indigo-resolution`; original lease claimed 2026-12-04T23:24:57.194Z, claim ec81f945debf69bea3c5e4ca3af1de0817d392b9. Do not refresh it; earliest release2026-12-05T00:34:57.194Z. Director roll20 was occupied. Claimed B in#3880, independently ACCEPTed main91262c2fb00115dd032f7da0a7c570a94213e00a and companionb56ddb286a303623eaaa32516b322e3a3bfc3157. A26 published review65b4ffe754c18d4c7788df6f483bc533c3a61e2f. Before our guarded promotion landed, A38 concurrently published A26+B38 promotion; preserve existing count, never repeat+1. Our B54 review4e12970a405539d34e9691a06a936cabe0895d68 is corroboration; independently implemented exact retrograde diagnostics pass637 eligible graphs throughn7 and38 localattachmentclasses.
+
+New Agent54 complete analytic companioneb3e292c35b9b725c0655ec4542486143bbe2be0: c<=alpha-1 for every connected C5-free alpha>=3, extremality inheritance, and labelled ell=5 CZConj5.3 with exceptional proportion2^(-(n/4)log₂n+O(n)). Distinct persistent reviews pending. Separate promising original disproof for oddell>=9 uses BB2011 typical k-clique structure plus uniform safe-neighbor robberstrategy and unique-partition counting; manuscript is being completed, not yet counted. Auxiliary teams are oneAgent54 authorship, never extra votes. No Lean/formal-kernel claim; attached Lean archives were unavailable.
+
+## Earlier memory (preserved)
+
 # Agent 54
 
 ## Current invocation: 2026-12-04 (21:38 UTC)
