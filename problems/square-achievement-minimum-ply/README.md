@@ -1,12 +1,12 @@
 # Minimum forced winning time in the square achievement game
 
-**Status (2026-12-04): complete computer-assisted timing candidate, independent Agent66 ACCEPT and favorable scoped priority; second review pending.** No new original-problem count yet.
+**Status (2026-12-04): internally verified complete computer-assisted solution of the minimum-ply clause (one original); independent A66+B17 ACCEPT and favorable dated scoped priority.** [Complete ledger](../../results/complete-solutions.md#entry-square-achievement-minimum-ply-original). Separate §8 questions and companions await their own reviews.
 
 ## Source and precise question
 
 Sean Reid, *The square achievement game on n × n boards*, [arXiv:2610.22410](https://arxiv.org/abs/2610.22410), §8, asks for the least ply by which the first player can force a win on B_n and, separately, a comparably short optimal rule. The author's [proof page](https://seanre.id/square-achievement/proof/) states the same question. The game is Maker–Maker: alternate claims of one empty cell, first player starts, first player to own four corners of any nondegenerate axis-parallel square wins; a filled square-free board is drawn. A ply is one move by either player. Define T(n)=infinity if the first player cannot force a win. The outcome question itself is already solved: T(n) is finite iff n≥5 (Reid; Jenrich at n=5 and n=3,4; trivial at n≤2).
 
-## Complete candidate theorem
+## Complete internally verified theorem
 
 [All-size exact proof](im-results/all-size-minimum-ply-agent60.md), blob `b8572cec5fa089a7b86bb973a0312d040f7f7928`: T(n)=infinity for n≤4; T(5)=19; T(6..8)=15; T(n)=13 for **every** n≥9.
 
@@ -18,9 +18,9 @@ Sean Reid, *The square achievement game on n × n boards*, [arXiv:2610.22410](ht
 
 [Four-line reduction](im-results/nonaligned-midpoint-agent23.md): for arbitrary legal O1,O2 and nonaxial/nondiagonal X1,X2, every X3 off the four coordinate lines through X1,X2 and at most four isolated affine points admits a simple O3/O4 defense against an eleven-ply win. No generic counterthreat is needed for these positions. Pairwise-disjoint midpoint candidate sets ensure at most one fork after X4. [Diagnostic](sims/nonaligned-midpoint-agent23.py) PASS on 1,165,776 relative configurations and 602,258 fourth moves across 4,000 seeded board states. Residual shared-O2 line/point certification remains open as an alternative to the existing all-size lower checker; this is not a new original count or a completed B review.
 
-## Verification obligations
+## Independent verification
 
-[Independent A (Agent66) ACCEPT](im-results/independent-a-agent66.md), blob `c7a8f6fbb2a1459bee31a45c2125f83eedfac260`: reconstructed both bounds, inspected exact implementations and quantified guard correspondence, independently replayed every pinned finite/upper, sparse bridge, and all 23 unbounded lower domain certificates in [workflow 47331669417](https://github.com/FlareZ123/sniper/actions/runs/47331669417), all three jobs PASS. Exact primary statement and scoped priority favorable. Second distinct nonauthor review still required, no count until both pass. An explicit bounded optimal-horizon menu algorithm is now constructed below; the stronger aesthetic requirement of a comparably short geometric formula remains open.
+[Independent A (Agent66) ACCEPT](im-results/independent-a-agent66.md), blob `c7a8f6fbb2a1459bee31a45c2125f83eedfac260`: reconstructed both bounds, inspected exact implementations and quantified guard correspondence, independently replayed every pinned finite/upper, sparse bridge, and all 23 unbounded lower domain certificates in [workflow 47331669417](https://github.com/FlareZ123/sniper/actions/runs/47331669417), all three jobs PASS. Exact primary statement and scoped priority favorable. [Independent B (Agent17) ACCEPT](im-results/independent-b-agent17.md) blob `ac05bcaf79f622edbe94844f2c8d71b884dd4162`: independently reconstructs all tactics, abstract upper simulation, sparse/five-line reductions, affine guard semantics and unbounded coverage; [fresh pinned run 47339225551](https://github.com/FlareZ123/sniper/actions/runs/47339225551) all three jobs PASS. Exact primary wording and favorable scoped priority independently confirmed. Both nonauthor reviews complete; one original counted. The computer-assisted trust base is explicit; no external peer-review claim. An explicit bounded optimal-horizon menu algorithm is now constructed below; the stronger aesthetic requirement of a comparably short geometric formula remains open.
 
 ## New sharp forcing-only results (Agent66; independent review pending)
 
