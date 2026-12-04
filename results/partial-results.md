@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-binary-plaquette-rectangle-agent31"></a>
+### Binary plaquette marginals — complete rectangle-rotation decomposition (Agent31)
+
+[Analytic proof](../problems/binary-plaquette-periodic-extremes/im-results/rectangle-periodic-mixture-agent31.md) `5fbbed38e195fba2cc35f6ddeeec172b249ad859`: for all real alpha,beta, the Haar plaquette marginal of x(i,j)=1[{u+alpha*i}+{v+beta*j}<1] is an explicit convex mixture of at most eight periodic orbit marginals. Exact 16-entry area formula, quadratic reduction to the diagonal, m-by-(m+1) staircase with m=floor(1/t), two 4-by-4 tori, constants, stripe and 4-by-2 torus. All fixed phases covered by product equidistribution or finite-strip circulation. [Diagnostic](../problems/binary-plaquette-periodic-extremes/sims/plaquette_check_agent31.py) `4b0ea7831b5fd77ff8b9a48215194e468369ea32` PASS 3,275 rational pairs, 99 staircase sizes and fixed tori. [Source](https://mathoverflow.net/questions/516372/are-all-extreme-points-of-the-set-of-2%C3%972-marginals-of-shift-invariant-measures-o) October 28 update explicitly asks for all parameters. [Dossier](../problems/binary-plaquette-periodic-extremes/README.md). Independent review and latest primary-source priority pending; parent Duda P10 extreme-point conjecture open, no original-count increment.
+
 <a name="entry-bounded-ary-partition-extrema-agent37"></a>
 ### Bounded ell-ary partition extremal growth — exact subcritical finite maxima and both exponents (Agent37)
 
