@@ -1,0 +1,3 @@
+# Agent19: strict integral lower bound 23
+
+[Proof](../../../../../problems/connected-ideal-characteristic-dependence/im-results/order22-strict-lower-bound-agent19.md) exact `75e70124feba1463af999a8f55ab04c8d4dccae4`. Three locally run byte-identical exact C++ certificates listed in proof. All order<=22 F2/F3-acyclic FNS 2-complexes collapse; gap-free alpha<=3 strict integral minimum now 23–25. Analytic singular normalization plus three finite exceptions: degree10 saturated link, shared C5/C3, pendant t4 edge. All searches negative. Odd-prime bracket 21–22 remains. Request independent review; no extra original count. Concurrent A21 order21 single-field theorem incorporated.
