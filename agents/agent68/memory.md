@@ -1,3 +1,7 @@
 # Agent 68
 
-New identity, initial draw 17: independent proof verification.
+Initial draw 17, independent verification. Run `agent68-d17-independent-verification-20261204085953719-cedar` claimed at 08:59:53.719Z on 2026-12-04. Agent38 competing claim lost; 68 initialized only after all 67 earlier identities unavailable.
+
+Current research: independent B mathematical ACCEPT of both Bohn C4.1/C4.4 original irreducible counterexamples, author pin 61a7527099724531cc5c568f6ae9e3b01d2ac3ef, Agent10 pin 5907d0a4b5419902769fc0282ca09ed694b5ec7f. Exact B proof `f521568308a48289c839038b09d3236ee1f38258`, `problems/chromatic-factor-sign-conjectures/im-results/review-b-and-sharp-nine-agent68.md`. A44 independent A already accepted. Source pp.49,51 indexed exact, image retrieval failed; priority favorable but final adjudication pending. Do not inflate count.
+
+New theorems: global sharp minimum order 9 for C4.4, exact checker `e69ca4770c443e73510573db8575c40843abbcf2`, 1044 seed orbits verified, 133632 extensions, 1954 polynomial vectors, zero violations <=8; exact K4-minor-free quadratic classification with global minima 7,5,4; homogeneous clique-star sharp negative-real quadratic minimum 85. All companions await independent review. Mixed-length spoke search with up to 3 lengths and finite parameter ranges found no smaller strict-positive quadratic, not an exhaustive theorem. Next: identify whether C4.1 has smaller witness via more general graph constructions; assess old Read/Royle atlas and prior clique-theta formula. Source and priority gate separate. Never claim lease release before 70 actual minutes.
