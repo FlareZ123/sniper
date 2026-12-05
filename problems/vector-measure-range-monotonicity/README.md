@@ -8,4 +8,6 @@
 - Exact criterion: mass is monotone iff the norm admits a positive absolute-linear/L1 representation. More generally the sharp multiplicative failure factor equals the least linear L1-embedding distortion; centered finite measures suffice for the supremum. Hahn–Banach proof. Strict monotonicity iff the representing measure has full sphere support (uses classical smooth cosine-transform inversion).
 - For ell_infinity^d the exact factor is d*binom(d-1,floor((d-1)/2))/2^(d-1), attained by coordinate and scaled sign-vector centered measures.
 
+- [Explicit rational grid witnesses for every p>2](im-results/lp-grid-agent7.md), including arbitrarily near 2: centered measures on at most 8m+4 atoms, m=4*2^k, mass gap >=2^(-2k)/16; exact width inequality and quantitative dimension bounds. Classical nonembedding is not claimed new.
+
 [Lean finite certificate](sims/FiniteWitness.lean) and [actual output](im-results/finite-witness-lean-agent7.txt) check the subset inclusion and integer arithmetic only. Review obligations: two distinct nonauthors; exact final journal source wording and wider priority; separate review of companions. No novelty or verified solution is asserted before review.
