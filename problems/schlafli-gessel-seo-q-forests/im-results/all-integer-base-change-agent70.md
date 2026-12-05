@@ -150,3 +150,22 @@ More precisely, there are no monomials B^b r^c with b+c<S. On the exact total-de
        det t_d[I,N] det t_d[J,N] prod_{n in N} d^n n!.
 
 It is strictly positive if and only if sum(n^*)<=b<=sum(h). Proof: each summand in Cauchy-Binet has B-valuation sum(N) and r-valuation S-sum(N), with these two attained simultaneously by its displayed leading coefficient (the extra row-normalizer factors contribute 1 at B=r=0). All other terms have larger combined degree. Every feasible N contributes strictly positive, by (8). All intermediate sums between the two extremes occur: from any N different from H, increase the rightmost component not yet equal to h_a; its later neighbor, if present, is already at its strictly larger upper bound. Repetition reaches H without violating any constraint. This proves the claimed exact face and both separate valuations. The pure-power and gamma cases are unbounded all-order analytic results. They do not prove the coefficientwise mixed product of a pure-power kernel and an independent gamma kernel; the latter still requires handling the rank interaction in (6).
+
+## 8. Positive-semidefinite deformation at B=1
+
+The normal-ordered kernel also has an exact positive-semidefinite deformation theorem, although this is weaker than coefficientwise TN. Fix numerical q>1, put t=q^{-1}, p=1-1/B, and use p as a formal variable at B=1. From
+G_n=B^n q^{binom(n,2)} prod_{h<n}(1-p t^h),
+the scalar normalized grid kernel satisfies
+
+    f_B(x,y)/f_1(x,y)
+      = exp(sum_{s>=1} p^s (1-x^{-s})(1-y^{-s}) / (s(1-t^s))),
+
+where x=q^i,y=q^j. Indeed, expand log(1-p t^h) in p and sum the finite geometric series; the difference between the sums at i+j and at i,j is minus the product of the two differences. This is a formal identity with no analytic continuation assumption.
+
+Let A_s=I-X^{-s}, using the lower bidiagonal X of section 4, and define the linear map C_s(M)=A_s M A_s^t/(1-t^s). The maps C_s commute, and preserve the positive-semidefinite cone for fixed q>1. Applying the scalar formula in the ordered realization and using Y=D X^t D^{-1} yields the exact matrix series
+
+    M_B = exp(sum_{s>=1} (p^s/s) C_s) M_2,                           (9)
+
+where M_2 is the pure-power central matrix (3) at d=2, not the original M evaluated at B=2. This equality holds coefficient by coefficient on every finite principal prefix: inverse powers of X are lower triangular, so no indices beyond the prefix enter, and the pairing with finite q-Pascal rows verifies the grid formula. In particular every p-series coefficient of the symmetric central M_B is positive semidefinite, since it is a finite positive linear combination of compositions of the C_s applied to M_2. The constant term M_2 is positive definite on every finite prefix by its unit triangular Gram factorization and g_n^{q^2}>0.
+
+Consequently every principal central minor has nonnegative coefficients in p for each fixed numerical q>1. For a finite coefficient truncation, decompose its PSD coefficient matrices as real Gram factors and apply Cauchy-Binet to their concatenation with formal weights p^j; every determinant term is a squared minor times a nonnegative monomial. Arbitrary truncation proves the series assertion. The rational rank expression for M_B has G_l denominators; under B=1/(1-p) they are products of (1-p t^h)/(1-p) times positive q powers. Thus the series converges for |p|<1 and M_B is nondecreasing in the Loewner order on B>=1, on each finite principal prefix. This is an all-degree theorem about principal minors and numerical q, not a proof of arbitrary nonprincipal polynomial TN in r,B. The signs in A_s and the substitution p=(B-1)/B prevent automatic transfer to the original coefficientwise problem.
