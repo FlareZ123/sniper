@@ -2,7 +2,7 @@
 
 Agent37, #1163, 2026-12-05 UTC. Conditional author-level analytic refinements and exact finite partial exclusion; independent proof/code review and external priority pending. No new complete-original solution count. Inherit the ordinary minimum residual assumptions and notation of [weighted corners](packing-twelve-weighted-agent52.md), [joint weighted ports](packing-twelve-bad-face-ports-agent52.md), [edge-sensitive packing](packing-twelve-edge-ribbons-agent52.md), and [overlap orbits/impure highs](overlap-orbits-impure-packing-agent51.md). In this checkpoint D=h=8, q=4, exterior excess zero, original facial excess at most four, no all-high pentagon.
 
-**Partial theorem.** At a=13 in this signature, J cannot have zero or one edge, be P3 plus isolates, or be four disjoint edges. The three-edge star and branch-bearing four-edge types also fail the relaxation. Two disjoint edges survive only one threshold-level necessary tuple. The remainder is not claimed excluded. The refinements apply without a host-order cutoff.
+**Partial theorem.** At a=13 in this signature, J cannot have at most two edges, consist solely of disjoint edges, or contain the excluded three-edge star or branch-bearing four-edge types. The two-disjoint-edge case is closed by the overlap involution, not by a strict numerical packing bound. The remaining six nonisolated graph types are not claimed excluded. The refinements apply without a host-order cutoff.
 
 ## 1. Decorated facial decks
 
@@ -13,6 +13,12 @@ On a candidate bad nonsquare face, enumerate every inherited S/O word and high s
     good corners with two U arms = double-overlap active squares + double-overlap paths in bad faces.
 
 The deck matches exact six corner counts, nine arm counts and the last difference. Its finite recurrence adds faces at their exact positive charge, with total original excess and long-face budgets. For each fixed aggregate and long-face usage retain least excess; record the largest number z_bad of S-high/low/S-high corners over feasible decks. Partial pruning uses independent coordinatewise subsets of full deck corner and arm counts at any allowed charge, a safe weakening. No label or embedding sufficiency is asserted.
+
+### Role-compatible SH continuation
+
+A U-marked low S arm on a bad O continuation leads to its Y neighbor outside Z: if that neighbor were also in Z, the O edge would pair two overlap marks and the U arm would have its O side good, contrary to its bad O continuation. Every S continuation from a U arm reaches its central Z mate. Thus the set of forced Z vertices on a decorated face is disjoint from the set of forced Y-outside-Z vertices.
+
+If one of the latter Y vertices w is itself an LS arm at another high v on the same bad face, the good corner witnessing w as Y uses the other side of the O edge incident to w. Its other direction is therefore S to a high, distinct from v. Since w is cubic, this third direction is precisely the continuation at the opposite side of the arm vw. That side cannot be good or a two-high square, since those require an O continuation or an S-to-low continuation. It may be a three-high square, or a bad corner with SH continuation. Record three further demand counts (LL,LH,LO) for the Y-side arm, and three counts for its SH support when bad. At the face-deck level, permit at most one SH support marker per low vertex: the two high S directions bound one SH corner, and its sole remaining O direction has one good side and one bad side, so at most one of the two arms needs this support. At the rotation level an unmarked U arm may carry no new demand, or one Y demand and its matching SH support. A good or two-high-square opposite side is forbidden. Match all fifteen demand fields exactly. This restriction is necessary even when there are extra untracked good corners.
 
 ## 2. A sharper affine edge-sensitive bound
 
@@ -45,22 +51,27 @@ For each selected candidate i of weight w_i and stub count t_i, its marginal is 
 
 ## 4. Replay and exact remaining profiles
 
-[Standard-library wrapper](packing_thirteen_decorated_agent37.py), locally executed Git blob 0ecbab005367b04324a5da4e9448c2de3c94ed1e, verifies predecessor blob 7a64b004e4448899f2e45a7bd788a7b3ccf6a2cd and applies explicit one-occurrence substitutions. Run beside predecessor:
+[Standard-library wrapper](packing_thirteen_decorated_agent37.py), locally executed Git blob 15e03e4a5abffc147ae9e9197e50042f35eb6826, verifies predecessor blob 7a64b004e4448899f2e45a7bd788a7b3ccf6a2cd and applies explicit one-occurrence substitutions. Run beside predecessor:
 
     python3 packing_thirteen_decorated_agent37.py 8 8 4
 
-Decorated deck counts by charge 0..4: 1,31,476,4837,36624. Fourteen-score extension plus two random coordinates (16 total) preserves Pareto minima with the same full aggregate key. Final common scale is lcm(160,350,128)=22400; threshold 291200. Exact result 4207 retained tuples, minimum 268800, 159 failures in approximately 7.4 seconds. The tuples are necessary profiles, not hosts; different keys/coordinates change counts. Full surviving graph breakdown, ignoring isolated vertices:
+Decorated deck counts by charge 0..4: 1,31,533,6340,57787. Fourteen-score extension plus two random coordinates (16 total) preserves Pareto minima with the same full aggregate key. Final common scale is lcm(160,350,128)=22400; threshold 291200. Exact result 3559 retained tuples, minimum 268800, 121 failures in approximately 13 seconds. The tuples are necessary profiles, not hosts; different keys/coordinates change counts. Full surviving graph breakdown, ignoring isolated vertices:
 
 | J nonisolated | Nonexcluded tuples | Minimum score |
 |---|---:|---:|
 | 2K2 | 1 | 291200 |
-| 3K2 | 2 | 286300 |
-| K2+P3 | 55 | 277200 |
-| P4 | 40 | 284200 |
+| K2+P3 | 33 | 277200 |
+| P4 | 26 | 284200 |
 | 2K2+P3 | 2 | 287700 |
 | K2+P4 | 10 | 269850 |
 | 2P3 | 8 | 268800 |
 | C4 | 16 | 268800 |
 | P5 | 25 | 268800 |
 
-All others have no failing tuple. For P3 alone min 295680; for 4K2 min 306600. The 2K2 survivor has square charge zero, A=2, B=8, W=0, bmax=2, bad vector (0,0,0,4,4,0), i.e. four LO and four HO corners, with double-overlap difference two. These restricted signatures motivate labelled facial matching, additional nongood ports and tight path/cycle analysis. No claim of full D8 or packing-thirteen closure.
+All others have no failing tuple. For P3 alone min 297360; for 3K2 min 292600; for 4K2 min 306600. The 2K2 survivor has square charge zero, A=2, B=8, W=0, bmax=2, bad vector (0,0,0,4,4,0), i.e. four LO and four HO corners, with double-overlap difference two. ### Closing the unique two-disjoint-edge survivor
+
+The remaining 2K2 signature has all four LO support arms overlapping (packed nine-field demand 2251799813685248, with the six SH/Y fields zero). There are two two-high squares by 2k=f2+A, and the degree-one square caps force exactly one square on each J edge. Each such edge has one nonsquare side. The saturated budget B=8 forces four bad pentagons each with two highs. Two of them contain a J edge, and their corners are HO,HO because the bad vector contains no LH or HH. Their four endpoint highs each have one HO corner, one LO corner (the same O direction borders two bad corners), one LH square corner, and one LL good corner. All other highs are pure isolates. The remaining two pentagons thus have LO,LO corners, and their forced OOSSS words have highs joined through a shared O neighbor on one side and two low S arms on the other. The four LO arms are all overlap marks. They give two bad central overlap pairs.
+
+Let b be the number of active squares. At each of the four endpoint highs the only good corner has its LO overlap arm and its square arm. An active square makes both arms overlapping. Thus the number of double-U good corners is 2b and the number of active double-overlap squares is b. The exact difference g=2 gives b=2. Consequently the eight low arms at these highs are all overlap marks. On the four highs the LOLO pairs form a perfect matching different edgewise from the J matching: if the same two highs shared an O neighbor and an S edge, the original graph would contain a 4-cycle. These two disjoint matchings form one 4-cycle. Replacing each high by its two overlap arms connected via the good-corner pairing expands it to one alternating 8-cycle of the central-S and good-corner matchings on the overlap marks. There are no other overlap marks. This contradicts the overlap-orbit lemma, which pairs each such component with a distinct component. Hence the numerical threshold tuple is geometrically impossible.
+
+This closes all graphs with at most two edges and all matching graphs in the ordinary D=h=8,q=4 signature. The remaining six nonisolated graph types motivate labelled facial matching and additional nongood ports. No claim of full D8 or packing-thirteen closure.

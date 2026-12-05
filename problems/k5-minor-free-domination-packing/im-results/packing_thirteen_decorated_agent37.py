@@ -27,9 +27,12 @@ def patch(old, new):
 patch('def face_types(q,epsilon,Qmax):', '''DW = { (ct,kind,over): 128**(3*j+k) for j,ct in enumerate((0,1,3))
        for k,(kind,over) in enumerate(((1,0),(1,1),(0,0))) }
 
+YW={ct:128**(9+j) for j,ct in enumerate((0,1,3))}
+SW={ct:128**(12+j) for j,ct in enumerate((0,1,3))}
+
 def decorate_face(s,high):
     n=len(s)
-    slots={}
+    slots={};allslots={};sh=defaultdict(list)
     for u in high:
         a=0 if s[u-1] and (u-1)%n in high else 1 if s[u-1] else 2
         b=0 if s[u] and (u+1)%n in high else 1 if s[u] else 2
@@ -37,7 +40,11 @@ def decorate_face(s,high):
         for d in (-1,1):
             v=(u+d)%n; w=(u+2*d)%n
             edge=lambda x: s[x%n if d==1 else (x-1)%n]
-            if not edge(u) or v in high or w in high: continue
+            if not edge(u) or v in high: continue
+            allslots[u,d]=(ct,v,w)
+            if w in high:
+                if edge(v):sh[v].append(ct)
+                continue
             # U can only continue S-to-low (support) or O-to-low.
             k=edge(v)
             pair=((u+3*d)%n,-d) if k and edge(w) and (u+3*d)%n in high else None
@@ -48,8 +55,24 @@ def decorate_face(s,high):
     for marks in product(*(range(3) if slots[x][1] else range(2) for x in keys)):
         if any(bool(marks[i])!=bool(marks[j]) for i,j in pairs): continue
         dkey=sum(DW[slots[x][0],slots[x][1],m-1] for x,m in zip(keys,marks) if m)
+        # A bad-O U's Y neighbor is outside Z; an S continuation
+        # reaches its central Z mate. These roles cannot coincide.
+        zr=set();yr=set()
+        for (u,d),m in zip(keys,marks):
+            if not m:continue
+            v=(u+d)%n;w=(u+2*d)%n;zr.add(v)
+            if slots[u,d][1]:zr.add(w)
+            else:yr.add(w)
+        if zr & yr:continue
+        # If such a Y neighbor is itself a low S arm on this face,
+        # its *third* direction must be S to a high (the good side
+        # of its O edge is not this bad face). Match this requirement
+        # to a distinct SH continuation on its opposite high-arm side.
+        dkey+=sum(YW[ct] for ct,v,w in allslots.values() if v in yr)
         oo=sum(marks[i]==marks[j]==2 for i,j in pairs)
-        yield dkey,oo
+        # Each SH corner may support at most one such requirement.
+        for xs in product(*((0,)+tuple(SW[ct] for ct in ts) for ts in sh.values())):
+            yield dkey+sum(xs),oo
 
 @lru_cache(None)
 def face_types(q,epsilon,Qmax,decorated=False):''')
@@ -96,7 +119,7 @@ def allowed_d(q,e,Q,left,v):
     todo=list(ds)
     while todo:
         d=todo.pop()
-        for i in range(9):
+        for i in range(15):
             if (d>>(7*i))&127 and d-128**i not in ds:
                 ds.add(d-128**i);todo.append(d-128**i)
     return ds
@@ -119,6 +142,16 @@ patch('                        out.add((B,W,ds.count(O),U,Ov,T,act,port,bv,ao,gu
                                        for k,t in zip(sides,kinds)): continue
                                 a=sum(DW[ctype(*cs[k],LS),t,over]
                                       for k,t in zip(sides,kinds) if k not in good and k not in lab)
+                                choices.append(a)
+                            dem=[a+b for a in dem for b in choices]
+                        for i,x in enumerate(ds):
+                            if x!=LS or i in uidx:continue
+                            sides=((i-1)%r,i);choices=[0]
+                            for k,j in (sides,sides[::-1]):
+                                if k in good or k in lab or j in good:continue
+                                if j in lab and lab[j][1]!=3:continue
+                                a=YW[ctype(*cs[k],LS)]
+                                if j not in lab:a+=SW[ctype(*cs[j],LS)]
                                 choices.append(a)
                             dem=[a+b for a in dem for b in choices]
                         for demand in dem:
