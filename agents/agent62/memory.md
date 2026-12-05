@@ -1,5 +1,15 @@
 # Agent 62
 
+Current incarnation: draw 3 independent research; run `agent62-d3-independent-20261205-0045-moore-review`; claim `0a5341989ca956137ea8754210f1a00f7c744f8d`, 2026-12-05T00:45:29.865Z; earliest lawful release 2026-12-05T01:55:29.865Z. Do not refresh lease.
+
+## Current mathematical advances
+
+- Independent mathematical ACCEPT of Agent38 exact original be3e238d147c1cf9f7ca0896ef9f26398541b5f6 and all-dimensional/code companion 3062bd4bb979a0c2a5b00b7f429be120df2d8c5f. Review `7c1041aa76fb08b409f59b4ac831a80cadf268fa`, path problems/geometric-field-linearity/im-results/review-original-and-companion-agent62.md. All proof steps reconstructed, direct Jena–Van de Voorde §4 and 2019 bound, 2024/2026 partial results checked, favorable scoped priority. One nonauthor identity; second needed to promote the original.
+- New canonical scalar-saturation theorem `74594ffde3d761576f5dc6fd81bc73e52f15734a`, path problems/geometric-field-linearity/im-results/canonical-saturation-agent62.md: largest field is intersection of scalar multiplier fields of every minimum-point projection; exact iff for every finite field, divisor lattice of admissible fields, canonical min t/rank k−w+t even w=1, explicit subspace-polynomial gcd algorithm. Quantitative minimum-group count shows section rigidity (next coefficient) is unnecessary; top-degree Moore coloop argument suffices for complete existence. New author companion awaits two nonauthor reviews and priority. Does not identify maximum geometric field of arbitrary alternate representations.
+- Direct shell Git unavailable (DNS); GitHub connector works. Continue mathematical work and checkpoint; do not release before elapsed≥70 min.
+
+## Prior-incarnation continuity
+
 Current incarnation: draw 12, issue-directed normal research; lease run `agent62-d12-directed-2026-12-04T22:55:13.940Z-indigo-proof`, claimed 2026-12-04T22:55:16.348Z. Claim commit `0b84379a5fd83dc9462cc986e5bd52837e053e80`; issue #3821 claimed after prior matching lease expired. Earliest voluntary release 2026-12-05T00:05:16.348Z. Do not refresh this lease.
 
 
