@@ -81,9 +81,34 @@ def generate(n,A):
         layers[k+1]=[H for gs in nxt.values() for H in gs]
         alpha.cache_clear()
 
+def separator_graphs(n0,r):
+    A=(n0+5)//4
+    hs=generate(n0,A)
+    assert len(hs)=={7:5,11:1}[n0]
+    out=defaultdict(list)
+    for es in hs:
+        g=adj(n0,es);mis=max_is(g)
+        for m in range(1,1<<n0):
+            if any(g[i]&m for i in bits(m)):continue
+            if r==0 and not all(s&m for s in mis):continue
+            E=list(es)+[(i,n0) for i in bits(m)]+[(n0,n0+1+i) for i in range(r)]
+            G=nx.Graph();G.add_nodes_from(range(n0+r+1));G.add_edges_from(E)
+            if not nx.check_planarity(G)[0]:continue
+            h=nx.weisfeiler_lehman_graph_hash(G)
+            if not any(nx.is_isomorphic(G,F) for F in out[h]):out[h].append(G)
+    return [tuple(sorted(tuple(sorted(e)) for e in G.edges()))
+            for gs in out.values() for G in gs]
+
 if __name__=='__main__':
-    n=int(sys.argv[1]);assert n in (9,13)
-    gs=generate(n,(n+7)//4)
-    assert len(gs)=={9:87,13:333}[n]
+    n=int(sys.argv[1])
+    if len(sys.argv)>2:
+        assert sys.argv[2]=='separator'
+        r=int(sys.argv[3]);assert (n,r) in ((7,0),(7,1),(11,1))
+        gs=separator_graphs(n,r)
+        assert len(gs)=={(7,0):0,(7,1):46,(11,1):11}[n,r]
+    else:
+        assert n in (9,13)
+        gs=generate(n,(n+7)//4)
+        assert len(gs)=={9:87,13:333}[n]
     for i,es in enumerate(gs):
         print(i,len(es),*(v for e in es for v in e))
