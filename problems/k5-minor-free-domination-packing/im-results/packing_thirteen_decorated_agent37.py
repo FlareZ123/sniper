@@ -26,7 +26,6 @@ def patch(old, new):
 # The digits count arms, not faces; each high has at most five arms.
 patch('def face_types(q,epsilon,Qmax):', '''DW = { (ct,kind,over): 128**(3*j+k) for j,ct in enumerate((0,1,3))
        for k,(kind,over) in enumerate(((1,0),(1,1),(0,0))) }
-
 YW={ct:128**(9+j) for j,ct in enumerate((0,1,3))}
 SW={ct:128**(12+j) for j,ct in enumerate((0,1,3))}
 
