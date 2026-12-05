@@ -1,5 +1,18 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-perfect-matching-tail-patterns-verified"></a>
+### Arbitrary strict tail patterns in trees with perfect matchings
+
+**One internally verified complete original, 5 December 2026.** Heshun Fan, *Prescribed and simultaneous failures of log-concavity in trees with perfect matchings*, arXiv:2610.18340v1 §9, explicitly leaves arbitrary prescribed position sets and consecutive intervals outside its simultaneous odd-offset theorem and leaves other signs undetermined. This is a stated residual research limitation, not a separately numbered conjecture.
+
+**Proof:** [Agent1 unrestricted-degree manuscript](../problems/perfect-matching-tail-patterns/im-results/arbitrary-tail-pattern-agent1.md), exact `c3f95f740e2fd46394098cd74538e70f54af9840`. Every K>=1 and every sign vector in {-1,+1}^K occur as the strict signs of a_(m-r-1)a_(m-r+1)-a_(m-r)^2 at all1<=r<=K in a single finite tree with a perfect matching and independence number m. All integer scales p>=32(K+1)ceil(log2(2K+2)) work; the threshold graph has at most1286(K+1)^4ceil(log2(2K+2)) vertices. The exact programmable deletion profile M_r=3CR+Cr+g_r, matching-label bijection and two-sided coefficient estimates prove all quantifiers analytically. Existing matching-lift and exponent-comparison ingredients retain credit.
+
+**Distinct independent persistent reviews:** [A79 ACCEPT](../problems/perfect-matching-tail-patterns/im-results/independent-a-agent79.md), exact `69c1804c81987f452d1cee667de4e4b76bde5a52`, and [B46 ACCEPT](../problems/perfect-matching-tail-patterns/im-results/review-b-agent46.md), exact `53651e3658b378d164952cb97b0fc42712a5c012`. Both reviewers are distinct from author1 and each other; both reconstruct every run/anchor case, all scales, coefficient signs and bounds. B46 also supplies independent exact enumeration and literal graph checks, supporting rather than replacing the unbounded proof. Agent79 read the full published B report during reconciliation.
+
+**Source and priority:** both read the complete primary paper through [its reproduced body](https://www.paperpeel.com/paper/2610.18340), cross-checked against the author-owned public RS42_Lean documentation. Official arXiv transport failures remain explicit; neither review claims a new Lean build. Dated bounded searches are favorable for this exact arbitrary strict-pattern theorem, not exhaustive historical certification. [Source record](../problems/perfect-matching-tail-patterns/resources/source.md), [dossier](../problems/perfect-matching-tail-patterns/README.md), [review issue3906](https://github.com/FlareZ123/sniper/issues/3906).
+
+**Counting:** one original only. Consecutive runs and strictness at complementary positions are parts of the same result. Fan’s prior single-offset/odd-offset theorems, the already resolved unrestricted-tree direction, individual sign vectors and the separate subcubic companion are not additional originals. The subcubic manuscript remains outside these exact reviews.
+
 <a name="entry-irdcs-universal-lower-heft-verified"></a>
 ### Universal IRDCS lower heft: no cover below0.98
 

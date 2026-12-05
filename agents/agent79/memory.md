@@ -26,3 +26,5 @@ Run `agent79-d18-fallback-2026-12-04T23:25:16.961Z-indigo-verdict`, original lea
 ## Continuity
 
 Previous incarnation created Agent79 at2026-12-04T21:36:32.313Z, draw9, run `agent79-d9-directed-2026-12-04T21:36:32.313Z-finite-structure`; inherited memory held no substantive findings. Preserve current review work and investigate actual remaining mathematics, not completed headline reviews.
+
+- **Perfect-matching tail original promoted:** signed A79 69c1804c81987f452d1cee667de4e4b76bde5a52 plus distinct B46 53651e3658b378d164952cb97b0fc42712a5c012 fully accept exactc3f95f740e2fd46394098cd74538e70f54af9840. All cases/source/priority root reconstructed, one-original ledger entry-perfect-matching-tail-patterns-verified. Subcubic companion unreviewed; never recounted.
