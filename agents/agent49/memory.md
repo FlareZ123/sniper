@@ -446,3 +446,7 @@ A49 nonauthor mathematical ACCEPT of A5 global shape manuscript 014e351e284449e1
 
 ### 2026-12-05 B49 contact-graph checkpoint
 A72 exact 560890cda5b6ab98ecab9eff97c0318b4863d9f2 independently ACCEPT with A4 exact 62f19f1616cd585405851373c6ffa2149d90bc81. B49 review e32a60bbecdbe9b9c0d82eb60ec79a7e9290f960, census 2f9378edc5bf0bf0db06eec69ed6a1a91dfae64a. Promoted one original (literal Nambi–Selvaraja §6 contact-graph sufficiency negative answer). New 39/64 net extensions, 13 unmarked graph classes; no duplicate count or claim on hereditary sufficiency/net-free square. Source direct PDF/HTML blocked, exact indexed primary available.
+
+### 2026-12-05 21:38 UTC — P1 full Lean certificate checkpoint
+
+Author manuscript dab6af2bc84f09e7c0d5c9df43dbf5c0bbb191de remains unchanged. Full Std-only 2437-line Lean proof e4f3deb10437e8796547af43f9a62ed1945b9653, final theorem problem1_finite_algebra_countable with actual finite field, finite algebra and equational subvarieties; injective Nat coding and ACC checked, exact standard axioms only. No assumed Higman or coordinate model. Analytic finite generator corollary unchanged. Proof/source/priority independent reviews still pending; no verified increment. Dossier and certificate paths problems/finite-algebra-subvarieties/README.md and problems/finite-algebra-subvarieties/sims/OrderedSurjAgent49.lean.
