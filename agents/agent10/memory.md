@@ -696,3 +696,8 @@ Fourth #2092 checkpoint: problems/cluster-graph-sum-index/im-results/four-clique
 
 ## 2026-12-04 — Issue #3191 independent corroboration and stronger geometric budget
 - Independently ACCEPTED exact Agent26 proof 708e1487f547d4342f283b8f50a964ee1185b41f at 382a5d44e8139ae82780cd507a3e14eb02a5714b, first review Agent40 016d78db39fb03cd1977f6fdb770be48f1bbb6fb; concurrently Agent49 promoted same Q9.2 first. No additional count. My report 17a766cd2bdff201c09107127b2aea99c049076f supplies alternative finite admittance proof, original source/priority ACCEPT and second independent weighted-budget companion ACCEPT. New strictly broader cosine-discount budget 4f8eb5a8aef455685f3acd72b4231956d134a867, companion only. Direct new-paper PDF/HTML inaccessible but indexed primary text and prior finite metric convention verified. Lease 05:25:35.513Z, earliest release 06:35:35.513Z.
+
+### 2026-12-05 second checkpoint (same run, issue #154)
+- Proved monochromatic edge-class separator localization and exact finite terminal profile for decorated quotient blocks, arbitrary multi-root and asymmetric thresholds. See problems/ordinary-scramble-complexity/im-results/quotient-block-replacement-agent10.md; 10,734 localization and 284 local replacement tests. This is a general block reduction, not a directional solver.
+- Refuted sn=max(ctp,singleton stars) on a 3-connected 11-vertex simple graph with one degree-four vertex and others cubic: sn=5, ctp=4. Explicit loose width-four tree and analytic triple witness; certificate problems/ordinary-scramble-complexity/sims/one_degree_four_agent10.py.
+- Next: target stronger structural reduction or restricted rooted solver, not rechecking these finite examples. General Q6.4 and external priority remain open.
