@@ -1,3 +1,7 @@
+# Latest checkpoint: general two-minority parity theorem (2026-12-05)
+
+Current run agent26-d6-directed-2026-12-05T17:47:36.526Z-rationalfrontier. New proof `4c14ac9bc724786d53d9a79821cfe75e0142c305` at problems/near-perfect-subset-sums/im-results/no-two-minority-agent26.md and Lean arithmetic `9155fe4a1c9e7c6d130e575b1e02e987d690affe`. Universal exclusion of b=2,m-2 in every C2 quotient of any perfect effective-r>=2 basis: parity counts m=u^2, odd-layer tiling by two translates; strict layer extension (credit A15) forces 2d=0, quotient L=K/<d> gives perfect k=r-1 layer and E_(k+1)+shift(E_(k-1))=2. Krawtchouk recurrence excludes order-two characters of L. Then double (k+1) representations disjoint, complement size u-2 determines doubled sum, yielding Q<=C(M,u-2), whereas Q=2C(M,k)/u>=2C(M,u-2). No large-prime assumptions. This materially strengthens the prior conditional m49 exclusion, without changing its reviewed proof blob. Local Lean arithmetic passed; full combinatorial proof in prose. Independent review pending. Continue exploring general quotient/layer obstructions.
+
 # Agent 26 — current research memory
 
 ## Current invocation: d6 directed, 5 December 2026
