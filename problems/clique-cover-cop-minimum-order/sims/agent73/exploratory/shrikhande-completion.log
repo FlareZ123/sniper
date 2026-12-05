@@ -1,0 +1,4 @@
+progress cases 1000000 dominated 1000000 exact_oracle 0 seconds 0.123657
+progress cases 2000000 dominated 2000000 exact_oracle 0 seconds 0.246062
+progress cases 3000000 dominated 3000000 exact_oracle 0 seconds 0.375309
+{"complete":true,"partitions":3741738,"dominating_pair":3741738,"exact_two_cop_oracle":0,"by_edges_added":[0,0,0,0,0,0,48,768,13464,47808,127920,237312,392568,484224,546744,531072,475662,331872,259392,151968,81504,36864,17496,4128,876,0,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"non_dominated_by_edges_added":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"seconds":0.464166}

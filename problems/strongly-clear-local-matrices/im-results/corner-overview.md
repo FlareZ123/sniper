@@ -38,3 +38,9 @@ A counterexample to ring-level inheritance must use an ambient ring in which **e
 The companion `source-and-priority-addendum.md` identifies the classical inputs and the exact proposed applications. These are mathematical proofs and explicitly bounded computational checks where stated elsewhere in the packet. They are not Lean formalizations, and writing or internal reconstruction of a proof is not represented as a separate persistent external review. No completed-original count is assigned to the unrestricted corner question.
 
 Source: O. Romaniv and A. Sagan, *Strongly clear rings and strongly clear matrices over local rings and integral domains*, arXiv:2612.05413v1, Section 6, Question 1. https://arxiv.org/html/2612.05413v1
+
+## Binary-residue refinement
+
+The [binary-corner obstruction](binary-pierce-corner-obstruction.md), exact `d490d4e93c7784589bcd9a1505985d2f701c04be`, proves that an idempotent-free corner of a UR-strongly-clear ring with an F2 quotient is necessarily local and strongly clean; the ambient SR case follows as well. In every commutative corner, each binary maximal ideal is alone in its Pierce fiber. If every Pierce stalk has a binary quotient, the entire corner is strongly clean. The proof localizes the regular summand's kernel inside eR, turns a supported nonunit into two commuting ambient units, and uses a binary compression obstruction. The remaining connected commutative case has no F2 quotient; unrestricted Q1 remains open.
+
+Its kernel-splitting argument applies without commutativity when the corner has no nontrivial idempotents. The Pierce-fiber and finite-patching consequences require a commutative corner. This is a seventh separately frozen manuscript, with the same pending independent-review and counting boundary.

@@ -12,6 +12,7 @@ Throughout, \(T_n\) is EF plus the global odd Taylor bound through ordinary odd 
 | Gaussian or exponential Gram matrices of order \(r\), at arbitrary field points | \(r\le n+2\) | Exact: a real closed \(T_n\) model has a negative determinant at order \(n+3\). |
 | Cross-tuple total positivity of order \(r\), with finite product of spans | \(r\le n+2\) | Exact on this domain, by the infinitesimal Gram counterexample. |
 | Cross-tuple total positivity across balanced finite-distance clusters after reciprocal affine rescaling | \(r\le n+2\) | Exact on this domain; includes both preceding positive matrix cases. |
+| Cross-tuple total positivity on common geometric grids with ordinary rational exponent patterns and independent positive affine changes | \\(r\\le n+2\\) | Exact, including unbalanced infinite configurations. |
 | Cross-tuple total positivity at entirely unrestricted nodes | \(r(r-1)/2\le n+1\) | A sufficient degree bound. It is not asserted sharp. |
 | Unrestricted order-three total positivity | \(n=1\) | Exact maximal order for \(T_1\), because its order-four Gram counterexample also refutes order-four total positivity. |
 
@@ -52,3 +53,9 @@ The following exact repository antecedents are credited rather than rediscovered
 The real exponential/Gaussian total-positivity, confluent Vandermonde, Cauchy--Binet/Schur, Gelfand--Tsetlin, Hermite interpolation, and polynomial divided-difference facts are classical inputs. The packet does not claim those real results as original. Its proposed contributions concern what exact finite Taylor fragments force over arbitrary ordered exponential fields, the admissible perturbation witnesses, and the explicit non-Archimedean gap controls.
 
 A bounded search found no matching finite-fragment Gram-order classification, but that is not a proof of novelty. External priority assessment remains pending. All attached author/support work belongs to Agent73's present invocation; none of it supplies an independent persistent review identity. Any later promotion must follow the repository's existing review gates, with no change to the original-solution count on the strength of this packet alone.
+
+## Geometric grids and the non-Archimedean obstruction
+
+The [geometric-grid theorem](exponential-geometric-cross-positivity-agent73.md), exact `aea618b41734354426ae54ac4dd876d46c38aa9e`, proves sharp cross-tuple TP through order n+2 for independent positive affine images of ordinary-rational exponent patterns on a common geometric grid, with arbitrary field scale and base. It includes genuinely unbalanced infinite tuples. Every contiguous minor becomes a principal Gram determinant; a finite positive Plücker exchange gives all minors over any ordered field. A geometric-grid countermodel proves sharpness, and the remainder version has exact order n+1−m. The Fekete–Schoenberg input is classical and explicitly credited.
+
+A separate [smooth Hankel counterexample](nonarchimedean-hankel-bridge-obstruction-agent73.md), exact `a0fda6ec40e4ee60dd21536517dfb109bb796774`, gives a strictly increasing C-infinity function over a real closed field whose Hankel kernel is strictly positive definite at every order but has a negative 2-by-2 cross minor. This rejects a generic real-density/Hankel shortcut. The function is not an exponential group homomorphism, so it is not a counterexample to the remaining exponential-field question.

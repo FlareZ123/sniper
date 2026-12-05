@@ -1,0 +1,134 @@
+# Binary-residue connected corners and Pierce fibers
+
+## Main result
+
+Let \(R\) be strongly clear in the unit-regular sense, let \(e^2=e\in R\), and put \(S=eRe\). Suppose that \(S\) has no idempotents other than \(0,e\) and admits a unital homomorphism onto \(\mathbb F_2\). Then \(S\) is local, with that homomorphism's kernel as its unique maximal ideal. In particular \(S\) is strongly clean and therefore strongly clear in both senses.
+
+This applies in particular to every **connected commutative corner with a binary residue field**. It also applies when the ambient ring is strongly clear in the strongly-regular sense, since group-invertible elements are unit-regular.
+
+The conclusion is a remaining-case reduction for the corner question, not a proof of unrestricted commutative-corner inheritance. A possible unresolved connected commutative corner must have **no** \(\mathbb F_2\) quotient.
+
+## 1. Kernel localization inside a supported corner
+
+Let \(a\in eRe\), and suppose
+
+\[
+a=r+u,\qquad u\in U(R),\quad ru=ur,
+\]
+
+where \(r\) is von Neumann regular. Regard left multiplication by these elements as endomorphisms of the right module \(R_R\), and set
+
+\[
+K=\{x\in R:rx=0\}.
+\]
+
+If \(r=ryr\), then \(1-yr\) is an idempotent whose image is \(K\). Thus \(K\) is a direct summand of \(R_R\). Also \(K\subseteq eR\): if \(rx=0\), then \(ax=ux\), and commutation of \(a\) with \(u^{-1}\) gives
+
+\[
+x=u^{-1}ax=au^{-1}x\in eR.
+\]
+
+Restrict a projection \(R\to K\) to \(eR\). It remains a projection onto \(K\), so \(K\) is a direct summand of \(eR\). Equivalently, there is an idempotent \(k\in eRe\) such that
+
+\[
+K=kR.
+\]
+
+Explicitly one may take \(k=e(1-yr)e\); the projection argument proves its idempotence in the corner.
+
+Now suppose \(S=eRe\) has only the two trivial idempotents. Then \(K=0\) or \(K=eR\).
+
+If \(K=eR\), both \(u\) and \(u^{-1}\) preserve \(K\), because both commute with \(r\). Thus \(u|_K\) is an automorphism. Since \(r\) vanishes on \(K\), left multiplication by \(a\) agrees with \(u\) there. Therefore \(a\) is a unit of \(\operatorname{End}_R(eR)=eRe\). This uses inverse-invariance of the kernel, not merely invariance under \(u\).
+
+Consequently, if \(a\) is a nonunit of \(S\), then \(K=0\). If \(r\) is unit-regular, choose \(v\in U(R)\) with \(rvr=r\). Injectivity of left multiplication by \(r\) gives \(vr=1\), and hence \(r=v^{-1}\) is a unit.
+
+We have proved the following useful elementwise lemma:
+
+> In a corner with no nontrivial idempotents, every nonunit supported element which has an ambient UR-strong-clear decomposition is already a sum of two commuting ambient units.
+
+The ambient ring need not satisfy a global property for this lemma; only the indicated decomposition of \(a\) is used. It also holds for an SR decomposition.
+
+## 2. A binary obstruction to supported two-unit sums
+
+Let \(S=eRe\) be arbitrary, and let \(\phi:S\to\mathbb F_2\) be unital. Commutativity of \(S\) is not needed in this section. Suppose \(a\in S\) is a sum of two commuting units of \(R\). Then
+
+\[
+\phi(a)=0.
+\]
+
+To prove this, assume instead that \(\phi(a)=1\), and consider either ambient unit summand \(w\). It commutes with \(a\), as does its inverse. With \(f=1-e\), write
+
+\[
+w=\begin{pmatrix}b&m\\n&d\end{pmatrix},
+\qquad
+w^{-1}=\begin{pmatrix}c&p\\q&h\end{pmatrix}.
+\]
+
+Commutation with the supported element gives \(am=0\). The upper-left block of \(ww^{-1}=1\) gives
+
+\[
+bc+mq=e.
+\]
+
+Since \(a(mq)=0\), applying \(\phi\) and using \(\phi(a)=1\) gives \(\phi(mq)=0\). Hence \(\phi(b)\phi(c)=1\), so \(\phi(b)=1\). This holds for the compressed upper-left block of **each** ambient unit summand. Adding the two blocks now gives \(\phi(a)=1+1=0\), a contradiction.
+
+For commutative \(S\), the same observation can be expressed by saying that compression from \(C_R(a)\) into \(S/\operatorname{ann}_S(a)\) is a ring homomorphism: its multiplicative defect is annihilated by \(a\). Units therefore descend to that quotient. The direct calculation above also covers the noncommutative case.
+
+## 3. Proof of the main result
+
+Let \(\mathfrak m=\ker\phi\). Suppose \(a\notin\mathfrak m\). Then \(\phi(a)=1\). If \(a\) were a nonunit of \(S\), Section 1 would turn its ambient UR-strong-clear decomposition into a sum of two commuting ambient units. Section 2 excludes this. Therefore every element outside \(\mathfrak m\) is a unit of \(S\).
+
+Conversely, no element of \(\mathfrak m\) is a unit, because \(\phi\) preserves units. The nonunits are therefore exactly the proper ideal \(\mathfrak m\), which proves that \(S\) is local. For any \(a\in S\), either \(a\) is a unit, or \(1-a\) is a unit; the decompositions with idempotent \(0\) or \(e\) show that \(S\) is strongly clean. \(\square\)
+
+## 4. Every binary maximal ideal has a singleton Pierce fiber
+
+Now let \(S=eRe\) be commutative, without assuming that it is connected. For a maximal ideal \(\mathfrak m\) of \(S\), write \(I_{\mathfrak m}\) for the ideal generated by all idempotents of \(S\) lying in \(\mathfrak m\). The quotient \(S/I_{\mathfrak m}\) is the corresponding Pierce stalk.
+
+We first record that this quotient is connected. Every element of \(I_{\mathfrak m}\) is fixed by some idempotent \(q\in I_{\mathfrak m}\): for a finite set of generating idempotents, take their Boolean join. If \(x^2-x\in I_{\mathfrak m}\), choose such \(q\) fixing \(x^2-x\). Then \((e-q)x\) is an idempotent of \(S\) representing the class of \(x\). Each idempotent of \(S\) belongs either to \(\mathfrak m\) or has its complement in \(\mathfrak m\); therefore its class in the quotient is \(0\) or \(1\).
+
+For every ideal \(I\) of \(S\), let \(J=RIR\). Then
+
+\[
+eJe=I,
+\]
+
+because a typical compressed term is
+
+\[
+erise=(ere)i(ese)\in I\qquad(i\in I).
+\]
+
+Thus \(S/I\) is a corner of \(R/J\). Ambient UR-strong-clearness passes to quotients: units, their unit inner inverses, and the commuting identities all descend. The same holds for SR-strong-clearness.
+
+Suppose now that \(S/\mathfrak m\cong\mathbb F_2\). Applying the main result to the connected corner \(S/I_{\mathfrak m}\) of \(R/RI_{\mathfrak m}R\) shows that
+
+\[
+S/I_{\mathfrak m}\text{ is local, with unique maximal ideal }
+\mathfrak m/I_{\mathfrak m}.
+\]
+
+In particular, no other maximal ideal of \(S\) contains \(I_{\mathfrak m}\). Equivalently, for every maximal ideal \(\mathfrak n\ne\mathfrak m\), there exists an idempotent
+
+\[
+p\in\mathfrak m\setminus\mathfrak n.
+\]
+
+So each binary maximal ideal is the only maximal ideal in its Pierce fiber. The theorem does not assert that every other Pierce fiber is local or strongly clear.
+
+## 5. A complete conditional commutative-corner consequence
+
+If **every Pierce stalk of the commutative corner \(S\) has an \(\mathbb F_2\) quotient**, then every such stalk is local by Section 4, and \(S\) is strongly clean.
+
+For completeness, the last implication has a direct finite patching proof. Fix \(a\in S\). In every local stalk, either the class of \(a\) or that of \(a-e\) is a unit. Such an inverse can be realized on an idempotent neighborhood: if \(ab-e\in I\), choose an idempotent \(q\in I\) fixing this error and put \(p=e-q\). Then \(pa\) is a unit of \(pS\), with inverse \(pb\). The analogous assertion holds for \(a-e\).
+
+The idempotents \(p\) so obtained generate the unit ideal. Otherwise a maximal ideal containing all of them would give a Pierce stalk for which the preceding construction supplies one outside that maximal ideal. Finitely many therefore suffice. Refine them into a finite orthogonal idempotent partition of \(e\). On each part, either \(a\) or \(a-e\) is a unit. Let \(E\) be the sum of those partition idempotents on which \(a-e\) is a unit. Then \(E^2=E\), and \(a-E\) is a unit on every part, hence in \(S\). This is a strongly clean decomposition because \(S\) is commutative.
+
+## Scope and relationship to the source
+
+The remaining unrestricted connected commutative case has no binary residue field. The argument does not force unit lifting or an annihilator perturbation in that case, and does not settle it. In particular, it does not turn the previously recorded elementwise fiber-product counterexample into a ring-level counterexample.
+
+Kernel splitting for a regular map, passage to ambient quotients, and idempotent patching are standard module and commutative-ring facts. The proposed application here is the combination of kernel localization and the binary compression obstruction to force localness of a connected corner and singleton binary Pierce fibers. The general Pierce characterization itself is not claimed as new.
+
+Source question: O. Romaniv and A. Sagan, *Strongly clear rings and strongly clear matrices over local rings and integral domains*, arXiv:2612.05413v1, Section 6, Question 1; the source's commutative Pierce analysis is prior context. https://arxiv.org/html/2612.05413v1
+
+This note is separate from all previously frozen manuscripts. It records an additional partial theorem, not an unrestricted solution or an independent persistent external review.
