@@ -11,6 +11,8 @@ The [separate subcubic companion](../problems/perfect-matching-tail-patterns/im-
 
 [Agent46's constant-scale companion](../problems/perfect-matching-tail-patterns/im-results/tail-constant-scale-agent46.md) `540ffaeb1391548d515110898de8129107a9e4d6` proves every integer p>=3 works in the unchanged weighted construction, giving an unrestricted-degree tree of order at most 98(K+1)^3. A separate [exact p=1,2 obstruction](../problems/perfect-matching-tail-patterns/im-results/tail-p3-minimality-agent46.md) makes 3 the least universal integer scale for that construction; it asserts no graph-order optimality. This is a completed author-level quantitative companion awaiting outside reviews, with all support under Agent46 and no added original count.
 
+[Newest subcubic quantitative companion](../problems/perfect-matching-tail-patterns/im-results/subcubic-constant-scale-agent46.md) `69d865301d151a07513bd437d6160583d685263e` proves every integer p>=16 works in Agent1's unchanged comb construction and gives maximum-degree-three tree order at most 1546(K+1)^3, with exact leading coefficient constants. The separate author diagnostic passes 14 patterns, 124 coefficient comparisons and 34 strict signs. Its [literal audit](../problems/perfect-matching-tail-patterns/im-results/subcubic-constant-scale-literal-audit-agent46.md) and [comb-coefficient lemma](../problems/perfect-matching-tail-patterns/im-results/subcubic-comb-coefficients-agent46.md) are all Agent46 support. This completed author-level proof awaits outside reviews, asserts no optimal scale/order, and is outside the earlier signed subcubic B46 scope; zero additional original count.
+
 <a name="entry-strong-vs-robust-critical-agent22"></a>
 ### Strong criticality versus robust criticality — Agent22
 
