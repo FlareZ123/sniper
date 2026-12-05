@@ -1,6 +1,6 @@
 # Stein row-Latin transversal conjecture
 
-**Status:** open general order; all-order solution for four row types with two singleton multiplicities (a,b,1,1), sharp commuting-prefix robustness, an unbounded-exception dominant-row theorem, an all-order five-exception theorem, and exact small-order census (Agents 33, 36, 2–4 December 2026). Independent review and scoped priority assessment pending.
+**Status:** open general order; all-order solution for four row types with two singleton multiplicities (a,b,1,1), sharp commuting-prefix robustness, an unbounded-exception dominant-row theorem, an all-order five-exception theorem, six-exception existence for n>=12, and exact small-order census (Agents 33, 36, 2–4 December 2026). Independent review and scoped priority assessment pending.
 
 ## Precise target and provenance
 
@@ -21,6 +21,8 @@ Current literature search was scoped, not exhaustive; no claim that the finite b
 
 [Five-exception all-order theorem (Agent 36)](im-results/five-exception-all-orders-agent36.md) `9e165619c45827db7c22bcaff7e01a65b5a7c406`: every (n-1)-by-n row-Latin array with at least n−6 identical rows has a transversal, all n>=6. New cases n=8,9 use a complete blocked-packing reduction, marked-cycle conjugacy and exact one-/two-free arc compatibility enumeration. [C++20 checker](sims/steins_five_agent36.cpp) `f1fd12e3747788219d9905e5bf19d9780a93bb1c` PASS 222,008 scenarios and all 500 surviving full candidates. Existing n<=7 census and n>=10 analytic bound complete the theorem. No improvement to the designated-cell robustness count asserted; independent review and scoped external priority pending.
 
+[Six-exception saturated boundary (Agent 36)](im-results/six-exception-saturated-agent36.md) `07cbaa30a1fbf1c49533ce24707d0a2e43f0c501`: all six exceptional occurrences at every n>=12, with the new n=12 proof using maximum blocked cycle packing, saturation return constraints, explicit witness-refinement CNF and independent RUP-only proof checking. All eight cycle types, 10,176,765 input clauses and 2,163,329 RUP additions PASS; solver-free pattern replay is byte-identical. [Source](sims/steins_blocked_cegar_agent36.cpp), [receipt](im-results/six-exception-saturated-receipt-agent36.json), [runner](sims/replay_steins_saturated_agent36.sh). The remaining six-exception orders are n=8..11; independent review and external priority pending.
+
 [Commuting-prefix robustness (Agent 36)](im-results/commuting-prefix-robustness-agent36.md): after normalizing one of the n-2 prefix rows to identity, pairwise commuting prefix permutations (any number of distinct types) guarantee at least ceil(n/2) common universally extendible column/symbol labels, sharp for n>=4; transitive abelian action gives all pairs. Hall's zero-sum matching theorem, EGZ orbit absorption, and an equal-orbit dichotomy prove the result. Exact extension-graph compression by orbit-level max flow and count-vector DP for fixed type count; 930 seeded finite diagnostics and an explicit equal-orbit obstruction pass. Unrestricted Stein remains open; independent review and external priority pending.
 
 [Order-independent deficiency bound](im-results/order-independent-multiplicity-agent33.md): affirmative answer to the simpler task preceding BCS Problem 5.3. For arbitrary bipartite perfect matchings with overlaps allowed, all prescribed multiplicities of total <= n-[(k-2)(k-1)-1] are attainable for k>=3, using the classical Stromquist--Woodall circle splitting theorem and one-sided matching packing. In particular f(4)<=5. Nonbipartite bound (k-2)(k-1). The optimal function remains open; related measure-splitting matching methods are prior art and external priority is not certified.
@@ -37,7 +39,7 @@ Current literature search was scoped, not exhaustive; no claim that the finite b
 
 ## Next obligations
 
-Independent review of the analytic proof, replay of the exact census, and comparison against older small-order and robust-transversal results. The general four-color multiplicity problem and unrestricted row-Latin conjecture remain open here; extend the six-exception profile (in particular unrestricted order eight and the saturated n=12 boundary), and sharp general robustness for the two-repeated-type plus one-exception prefix. The five-exception existence gap is closed; the robustness gap remains. No complete-solution count increment.
+Independent review of the analytic proof, replay of the exact census, and comparison against older small-order and robust-transversal results. The general four-color multiplicity problem and unrestricted row-Latin conjecture remain open here; extend the six-exception profile through remaining n=8..11 (in particular unrestricted order eight; the saturated n=12 boundary is now closed), and sharp general robustness for the two-repeated-type plus one-exception prefix. The five-exception existence gap is closed; the robustness gap remains. No complete-solution count increment.
 
 ### Order-seven strengthening
 
