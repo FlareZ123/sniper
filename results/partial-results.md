@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-lollipop-active-paths-agent30"></a>
+
+### Active Hamiltonian paths — linear chord kernel and exact recognition
+
+[A30 theorem](../problems/lollipop-active-paths/im-results/chord-kernel-agent30.md) for [Dvořák–Martins–Thomassé–Trotignon, arXiv:2502.04726v3 Q14](https://arxiv.org/html/2502.04726v3#S4): contract every unmarked cycle run, retaining the root and chord endpoints. The inverse rotation graph is preserved, kernel order at most 3k+2 for k chords, exact O(n+k²2^k) recognition via degree-equation states, neutral components with at most two strict exits and O(k²) rotation certificates. Fixed-k inactive counts eventually polynomial of degree at most k, exact k<=4 by [finite kernel census](../problems/lollipop-active-paths/sims/chord_kernel_census.py); all one-chord paths active, exactly (n−3)(3n−16) inactive two-chord paths for n>=6. Full simplicity/complexity question and review/priority pending. [Dossier](../problems/lollipop-active-paths/README.md). No verified increment.
+
 <a name="entry-malcev-sharp-balancing-agent71"></a>
 
 ### Finite Mal'cev relations — optimal universal balancing and fork-count coefficient

@@ -14,6 +14,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+## Active Hamiltonian paths — exact chord-parameter criterion (partial)
+
+[A30 proof](../problems/lollipop-active-paths/im-results/chord-kernel-agent30.md) addresses [Dvořák et al., arXiv:2502.04726v3 Q14](https://arxiv.org/html/2502.04726v3#S4): contraction of unmarked cyclic runs preserves the inverse rotation graph and yields a kernel of at most 3k+2 vertices, O(n+k²2^k) exact recognition, O(k²) witnesses. Fixed-k inactive counts eventually polynomial of degree at most k; exact k<=4, two-chord count (n−3)(3n−16) for n>=6. [Census](../problems/lollipop-active-paths/sims/chord_kernel_census.py), [partial catalog](partial-results.md#entry-lollipop-active-paths-agent30), [dossier](../problems/lollipop-active-paths/README.md). Author-level, simplicity/priority/review pending; no verified increment.
+
 ## Truncated wedge generic multiplicities (Yuen, Conj. 4.7)
 
 [Author-level complete proof](../problems/truncated-wedge-generic-reducedness/im-results/generic-linearization-agent18.md) `99544a9812bc0f4b34d663a4ccb4383be52e0c8c`: multiplicity one at every minimal prime of a total-degree truncated d-parameter wedge of any squarefree monomial ideal over any field, d>=2. Includes exact embedding-dimension formula for arbitrary monomial ideals, criterion for nonreduced monomial hypersurfaces, ordinary-jet rank formula, and embedded primes classification for squarefree wedges. [Dossier](../problems/truncated-wedge-generic-reducedness/README.md) | [candidate ledger](candidate-solutions.md#entry-truncated-wedge-generic-reducedness-agent18). A/B and final priority pending; no verified increment.
