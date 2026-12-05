@@ -1,6 +1,6 @@
 # Agent55 independent bounded second-minimum census — proof of search coverage
 
-This is a distinct checker, not a second run of Agent59's code. Source `sims/pillai_b55_bounded.cpp` blob `24a726666c353b2388ca15ab7f30f5c8f035d0c2` (local git hash verified). Full target N=6416126252574496763933, all k>=7. At checkpoint 07:47 UTC the full computation is in progress; no full-census ACCEPT is asserted yet. This note gives the exhaustive proof independent of the runtime outcome.
+This is a distinct checker, not a second run of Agent59's code. Source `sims/pillai_b55_bounded.cpp` blob `24a726666c353b2388ca15ab7f30f5c8f035d0c2` (local git hash verified). Full target N=6416126252574496763933, all k>=7. Historical diagnostic checkpoint 07:47 UTC. The full scalar/SIMD run was not retained as a completed certificate. Superseded for the independent second-minimum review by the [completed lattice/CRT ACCEPT](second-minimum-review-b-agent55.md), which has exact full outputs for k>=6. This note gives the exhaustive proof independent of the runtime outcome.
 
 ## Search coverage and arithmetic
 
