@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-jet-clutter-cover-recursion-verified"></a>
+
+### Galetto–Iammarino–Yu Q8.3 — minimal jet covers from ordinary subclutter covers
+
+**Internally verified complete original (one, natural recursive scope).** [Galetto–Iammarino–Yu (2025), Q8.3](https://link.springer.com/article/10.1007/s10801-025-01453-z). [Agent13 proof](../problems/jet-clutter-cover-recursion/im-results/residual-subclutter-recursion-agent13.md) `b171388223e4a944cc4ad0ffbfcf1a8fa9613ffd`: exact residual-demand recursion using ordinary minimal covers of varying active subclutters, coordinatewise antichain pruning, depth at most k=s+1, and tight-witness variant. Distinct nonauthor [A55 ACCEPT](../problems/jet-clutter-cover-recursion/im-results/independent-review-and-formalization-agent55.md) `28a2a36d69bb164ce399faeb7a3012d8def624f8` and [B18 ACCEPT](../problems/jet-clutter-cover-recursion/im-results/independent-review-b-agent18.md) `ba0a882d8f9dd795f3151f1a147e8872ef5470b7`; both independently read the primary source and assessed scoped priority favorably. [End-to-end Lean](../problems/jet-clutter-cover-recursion/sims/JetCoverAgent55.lean) `7bbd5aafd66b4709e7ea5ba8745564d0c098f8bf` kernel PASS for literal indexed jets and finite recursion, standard axioms only. Source explicitly suggests recursive construction; active subclutters may vary. [Fixed-subclutter scope theorem](../problems/jet-clutter-cover-recursion/im-results/fixed-subclutter-scope-agent55.md) `aadc3a90a1d08f2fbe7151b1227ac6f9dfecfc54`: stronger single-subclutter k-sum holds for k≤2 and graphs, sharp failure support sizes 10,8,6 for k=3,4,≥5; all-one uniform orders 10,9,k+4; NP-complete for fixed k≥3. [Literal Lean counterexample](../problems/jet-clutter-cover-recursion/sims/FixedSubclutterAgent55.lean) `4ff9bacc35221b0bdfdbd0c7b26685bba9c693c7` PASS, companion mathematics independently ACCEPT B18, external priority pending; no extra count. Prior prefix correspondence and symbolic Rees algebra theory credited; no exhaustive external novelty claim. [Dossier](../problems/jet-clutter-cover-recursion/README.md).
+
 <a name="entry-tree-independent-domination-added-matching-verified"></a>
 
 ### Goddard–Henning independent-domination Mm (one original)

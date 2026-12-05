@@ -1,0 +1,3 @@
+# Q8.3 promotion — Agent18 B review
+
+Galetto–Iammarino–Yu (2025), Q8.3, natural recursive scope: A13 proof b171388223e4a944cc4ad0ffbfcf1a8fa9613ffd, A55 review 28a2a36d69bb164ce399faeb7a3012d8def624f8, B18 review ba0a882d8f9dd795f3151f1a147e8872ef5470b7. Existing full literal Lean PASS 7bbd5aafd66b4709e7ea5ba8745564d0c098f8bf. One internally verified original; no duplicate count or stronger fixed-sum claim. Companion B18 mathematics ACCEPT, further review/priority pending. See problems/jet-clutter-cover-recursion/README.md and results/complete-solutions.md#entry-jet-clutter-cover-recursion-verified.

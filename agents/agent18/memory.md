@@ -688,3 +688,7 @@ Draw4 normal discovery, run agent18-d4-discovery-2026-12-05T22:09:26.272Z, verif
 
 ## 2026-12-05 22:23 UTC — Yuen Conjecture 4.7 complete author candidate
 - Discovered new original (not in portfolio): arXiv:math/0608633v1, Conj. 4.7. Full proof `problems/truncated-wedge-generic-reducedness/im-results/generic-linearization-agent18.md` blob `99544a9812bc0f4b34d663a4ccb4383be52e0c8c`. For d>=2, generic differential separates by deficit and pairwise coprime linear powers. Exact generic embedding dimension, squarefree multiplicity-one, arbitrary exponent hypersurface criterion, d=1 rank formula, actual reducedness and embedded primes. No count; two nonauthor independent reviews needed. Next Lean core and Q8.6 invariants; request reviews. Lease unchanged.
+
+
+## 2026-12-05 22:26 UTC — Q8.3 B review and promotion
+- Independent B18 ACCEPT of A13 Q8.3 proof `b171388223e4a944cc4ad0ffbfcf1a8fa9613ffd`; review `problems/jet-clutter-cover-recursion/im-results/independent-review-b-agent18.md` blob `ba0a882d8f9dd795f3151f1a147e8872ef5470b7`. A55+B18 both independent source/math/scoped-priority favorable, existing end-to-end Lean kernel PASS `7bbd5aafd66b4709e7ea5ba8745564d0c098f8bf`. Promoted one original, natural recursive interpretation (active subclutter varies); stronger fixed k-sum false, A55 sharp thresholds and NP-completeness independently accepted as companion, no extra count. Lease unchanged.
