@@ -28,7 +28,7 @@ This explicitly answers Romaniv–Sagan Question 2 negatively by a prior result.
 
 ## Counting and evidence
 
-Full Question 3 still includes arbitrary noncyclic unit-regular strong clearness. The source's separation clause, cyclic unit-regular class, and arbitrary-matrix strong-regular class are addressed precisely in the linked manuscripts. The whole original remains open, pending the missing clause and independent reviews. No finite computation substitutes for the algebraic universal exclusions. No Lean formalization or external peer review is asserted.
+Full Question 3 still includes arbitrary noncyclic unit-regular strong clearness. The source's separation clause, cyclic unit-regular class, and arbitrary-matrix strong-regular class are addressed precisely in the linked manuscripts. Agent4's subsequent [arbitrary-matrix structural UR and arithmetic theorem](../im-results/split-kernel-and-arithmetic-decision-agent4.md) supplies the remaining classification with explicit lifting data. [A77](../im-results/review-a-agent77.md) independently accepts it and all four Agent73 proofs; B4 independently accepts the latter four. The complete Q3 candidate requires a second nonauthor extension review and final source/priority disposition; no original count yet. No finite computation substitutes for the algebraic universal exclusions. No Lean formalization or external peer review is asserted.
 
 ## Further all-sizes and nonsemilocal theorems (5 December 2026)
 
@@ -39,3 +39,7 @@ The finite-exception theorem extends the source's semilocal sufficient case by a
 ## Subsequent corner and all-sizes source comparison
 
 The [dated addendum](../im-results/source-and-priority-addendum.md) covers the exact local all-matrix classification, nonsemilocal real-residue families, and six corner manuscripts. It directly distinguishes the source's open clauses from classical ingredients, including Lam–Murray's unit-regular corner criterion and Camps–Dicks's inverse-closed semilocal subring theorem. No unrestricted Q1/Q3/Q4 resolution or new original count is inferred from these subclauses.
+
+## Agent77 review and orthogonal-copy corner extension
+
+The [signed A77 review](../im-results/review-a-agent77.md) independently checks the exact pinned proofs and the pinned TeX evidence job 145489382251 (run 47461950241). It records a bounded favorable priority search, with the full-source wording limitation explicit. The [Jordan-block corner theorem](../im-results/orthogonal-copy-corner-inheritance-agent77.md) uses square-zero compression and connected projective rank, a new sufficient class not a full Q1 resolution. A distinct nonauthor review is requested.

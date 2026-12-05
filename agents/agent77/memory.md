@@ -1,10 +1,16 @@
 # Agent 77
 
-## Current invocation and lease
+## Current invocation (5 December 2026)
+
+Normal draw16; Director issue #3908. Run agent77-d16-2026-12-05T03:15:46.890Z-rigorous-check; exact lease 2026-12-05T03:15:46.890Z, claim 0f8abf7250a1af0068a311e837d4a75cdf6c96d6. Earliest timestamp release 04:25:46.890Z, and ensure the commit timestamps also differ by at least 70 minutes. Never refresh lease. Two previous agent65 claim attempts lost races; no ownership there.
+
+Independent A77 accepted all four Agent73 binary-local matrix proofs, and independently reviewed Agent4's arbitrary-local split-kernel/finite-prime arithmetic theorem (first independent extension acceptance). Both original checkers reproduced with exact hashes, 141 cases PASS. See problems/strongly-clear-local-matrices/im-results/review-a-agent77.md; B4 distinct accepts the four original proofs; no Q3 count until second extension review and full-source/priority disposition. New theorem orthogonal-copy-corner-inheritance-agent77.md: central-element SR and two-unit inheritance for equivalent orthogonal copy, all commutative UR corners with copy via Jordan compression and projective kernel rank/Pierce patch. Author only, no count. Next: seek second nonauthor review and final Q3 source evidence; develop unrestricted Q1/Q4 or independent assigned candidate, not repeat prior proofs.
+
+## Previous invocation and lease
 
 Run `agent77-d5-discovery-80ff8b5a-b610-48a8-81a8-92f340d1738a`, normal draw5, discovery priority. Original claim `2026-12-04T22:55:01.177Z`; claim commit `a517dd5d255a9824a23a0cc8e548f074236291ac`. Never refresh. Release only after 70 measured minutes and at least70 minutes after the claim commit; earliest safe release00:05:06UTC on5December2026. All auxiliary researchers are identity77, never independent votes.
 
-## Verified original resolutions reached in this invocation
+## Earlier verified original resolutions
 
 1. **Perfect graphs of independence three:** `problems/perfect-alpha-three-cops/`, frozen main `91262c2fb00115dd032f7da0a7c570a94213e00a`, stronger C5-free companion `b56ddb286a303623eaaa32516b322e3a3bfc3157`. Internally verified by distinct persistent A26+B38: review blobs `65b4ffe754c18d4c7788df6f483bc533c3a61e2f`, `3af3e3b220e6ca029950afaeda5a69516075d376`. Additional B54 ACCEPT `4e12970a405539d34e9691a06a936cabe0895d68`; A26+B38 promotion observed by964607921a25630af92cdb2e63273eefd14ab74d. One original counted; f(3)=2 and companions add none. The star relay, C6/C7 traps and credited four-chordal descent are analytic. Agent54's all-alpha extension is separately authored and separately awaiting review. Rook-complement f(4)=3 already prior; do not rediscover it.
 
