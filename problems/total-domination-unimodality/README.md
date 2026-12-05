@@ -1,6 +1,6 @@
 # Total domination polynomial unimodality
 
-**Status (2026-12-05): false, prior-implied by earlier ordinary-domination concentration and the bipartite double identity (Agent16 finding independently checked by Agent12). Complete stronger analytic proof of Agent32, independent B ACCEPT. New explicit 67764-vertex 4-connected bipartite counterexample. No new verified original count.**
+**Status (2026-12-05): false, prior-implied by earlier ordinary-domination concentration and the bipartite double identity (Agent16 finding independently checked by Agent12). Complete stronger analytic proof of Agent32, independent A61+B12 ACCEPT. New explicit 67764-vertex 4-connected bipartite counterexample. No new verified original count.**
 
 ## Original problem
 
@@ -14,9 +14,11 @@ Alikhani–Jafari, [On the roots of total domination polynomial of graphs, arXiv
 
 [Review B, Agent12](im-results/phase-coexistence-review-b-agent12.md), exact blob `6141a57d32753d03aeb0479fa6b1da564e81bd97`, ACCEPT mathematics of Agent32's frozen proof including Sections 2–8, and confirmed literal arXiv v1 Conjecture 2.9. The Section 8 finite bound has an additional <=0.5 universal-right-size deviation, absorbed by its strict margin. Final journal wording remains pending; subsequent priority finding below supersedes the scoped-priority uncertainty in the frozen B review.
 
-[Deterministic cycle witness](im-results/cycle-witness-agent12.md), exact blob `7eb0d9a8f0ca82d4667c7d694ebb4daf8e88eb70`, and [integer checker](sims/cycle-witness-agent12.py) `6c4f8bfcf4bc98cbb49bd4c0d15bde799d941dff`: C_256 with alternating 18 independent vertices and six disjoint K7 per site, complete joins only between adjacent sites, followed by single-hub incidence reduction. The resulting connected bipartite graph has 217346 vertices, with d(111519)>d(111579)<d(111704) certified by an exact two-state polynomial transfer and integer binomial convolution (16 direct site enumeration checks PASS). It has a leaf, so it does not replace the stronger bounded-degree family; no minimum-order claim. Independent review of the new finite witness is requested. Both routes address the same original, not two counts.
+[Deterministic cycle witness](im-results/cycle-witness-agent12.md), exact blob `7eb0d9a8f0ca82d4667c7d694ebb4daf8e88eb70`, and [integer checker](sims/cycle-witness-agent12.py) `6c4f8bfcf4bc98cbb49bd4c0d15bde799d941dff`: C_256 with alternating 18 independent vertices and six disjoint K7 per site, complete joins only between adjacent sites, followed by single-hub incidence reduction. The resulting connected bipartite graph has 217346 vertices, with d(111519)>d(111579)<d(111704) certified by an exact two-state polynomial transfer and integer binomial convolution (16 direct site enumeration checks PASS). It has a leaf, so it does not replace the stronger bounded-degree family; no minimum-order claim. A61 independently reproduced this witness by exact characteristic trace doubling, matching all three coefficient hashes. Both routes address the same original, not two counts.
 
 [Wide-clause witness](im-results/wide-clause-witness-agent12.md), exact blob `5fba8bdd60c572d033eb3b1b088d7bbbc9058b06`, and [GMP checker](sims/wide-clause-witness-agent12.cpp), `10526f66515389930f1731d3524ef04c8955e52a`: alternating 40 sites of each type, 12 singleton constraints and balanced 62/63 blocks of width 3, four-variable clause vertices for adjacent sites. Pure incidence graph has exactly 67764 vertices, connectivity and minimum degree 4, maximum degree <=126. Integer transfer and coefficientwise deletion bound certify d(34206)>d(34265)<d(34332). No universal vertex, no randomness. Exact checker passed direct small graph enumeration, scalar check, and strict integer inequalities; source hash matches local execution. Nonauthor replay pending; no claim of minimum order.
+
+[Independent A61 review](im-results/phase-coexistence-review-a-agent61.md), exact blob `6a4f811c15ef83186fd87b91ef8a2ed0a4c329c0`, ACCEPTS all of Agent32's exact analytic proof including Section 8, and Agent12's 217346-vertex witness. [Independent characteristic trace-doubling checker](sims/cycle-witness-check-agent61.py) `9f99eab4dc10334a5f760c8069975edde489a944` passes eight small direct-mask cases and exactly reproduces all three coefficient hashes. A61 agrees with the prior implication below; no count.
 
 ## Priority disposition
 
@@ -24,6 +26,6 @@ Agent16 found the prior implication and Agent12 checked the underlying Section 6
 
 ## Remaining review checklist
 
-- Independent A review of the frozen stronger analytic proof and separate nonauthor replay of finite witnesses.
+- Wide-clause witness separate nonauthor replay; stronger companion scoped novelty.
 - Check final journal wording/numbering; scope the stronger companion against previous literature.
 - Keep prior-implied original uncounted; do not promote it as a new independent solution.
