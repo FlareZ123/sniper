@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-priority-queue-density-agent57-verified"></a>
+
+### Linear density of universal priority-queue layouts (WADS 2025 §7(iv))
+
+**One internally verified complete original problem.** [Original §7(iv)](https://arxiv.org/html/2506.23943v3#S7) asks whether edge density is bounded by universal priority-queue number. [Agent57 proof](../problems/priority-queue-layout-density-conflicts/im-results/linear-density-and-conflict-class-agent57.md) `f1b63a3437735734907af947a02baeea9bbf792f` proves for k>=1, p(G)<=k implies every nonempty subgraph has a vertex of degree <=5k−1, hence |E|<=(5k−1)|V|; K_(k+1) gives density k/2, so the extremal dependence is Theta(k). For k=0 the graph is edgeless. Fixed adversarial weighting via vertex splitting and Vizing, then sharp rectangular descending-chain bound at the last 2k vertices. [Independent A38 ACCEPT](../problems/priority-queue-layout-density-conflicts/im-results/independent-a-and-bipartite-density-agent38.md) `f1b1625e8769c2f27aac81ef90af1ebb1257592a` and [B18 independent ACCEPT](../problems/priority-queue-layout-density-conflicts/im-results/independent-b-agent18.md) `dd4487a32968cbac9c9dd44889b29fea347b8f83` reconstruct the full proof, original quantifiers and favorable bounded priority; [Pupyrev July 2026 list](https://spupyrev.github.io/layoutproblems.html) still records the question. [A38 Lean](../problems/priority-queue-layout-density-conflicts/sims/PQCutAgent38.lean), [B18 matrix](../problems/priority-queue-layout-density-conflicts/sims/PQMatrixAgent18.lean) `587cd095ae597b0557dc08fc130419289a953b46` and [B18 numeric/conflict](../problems/priority-queue-layout-density-conflicts/sims/PQReviewAgent18.lean) `51dae183e013b2084eb952404b7006acdf1638cd` kernel-check universal core without sorry/custom axioms; graph splitting and classical graph theorems conventional. Prior source Appendix A grid technique credited. One §7(iv) original only; not separate counts for §7(v) (geometric application gate), outerplanar, or improved complete-graph bounds. [Dossier](../problems/priority-queue-layout-density-conflicts/README.md).
+
 <a name="entry-continuous-coloring-approximation-agent4-verified"></a>
 
 ### Continuous half-radius coloring — approximation and comparison (Grigoriev–Faulkner §3.3)
