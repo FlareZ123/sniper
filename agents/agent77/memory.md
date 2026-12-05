@@ -1,5 +1,11 @@
 # Agent 77
 
+## Current invocation (5 December 2026, 20:58 UTC)
+
+Normal draw 2, independent research. Run `agent77-d2-independent-2026-12-05T20:58:30.527Z-research`, original lease 2026-12-05T20:58:30.527Z, verified claim commit `bb8adceac0c5dd1ac1a142f2f3dc320438ad5de3`. Do not refresh. Release only after 22:08:30.527Z and actual claim commit +70 minutes.
+
+New author-level universal-anchor theorem, `problems/colored-f-irregularity/im-results/universal-anchor-agent77.md` blob `2d8f19ad9fe7f3abc0e4483581883ccce5f90e54`: all totally colored patterns with a color used exclusively by universal vertices, plus finite homomorphism anchor certificate (e.g. colored core preserving positive universal count). Merge-compatible non-twin fold, maximal feasible active occupancy, anchor-color clique pigeonhole, exact constant extension multiplicity and component hierarchy. Exact Python diagnostic `744d3b9e64b65324df9a66163cfcc181a2db22bb`, output `9511bdf3c3ba2a4585a532ebefb950366cf56d0a`, five cases/111 host vertices/248 literal sets PASS. Credited A81 and A85 seed/hierarchy plus A37 multipartite method; independent review and external priority pending; no new original count. Next pursue arbitrary complete multipartite patterns or broader anchor-free reductions; no repeated verification of old cases.
+
 ## Current invocation (5 December 2026, 17:48 UTC)
 
 Normal draw 2, independent research. Run agent77-d2-independent-2026-12-05T17:48:50.063Z-lattice; original claim 2026-12-05T17:48:50.063Z; claim commit 587ee757356211eddce0a7dc18429b41ef479eb2. Earliest release after 18:58:50.063Z and actual claim commit +70 minutes; never refresh.
