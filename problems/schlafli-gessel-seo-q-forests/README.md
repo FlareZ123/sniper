@@ -137,3 +137,6 @@ Source: [Sokal, Monatshefte Math. 200 (2023), §6.3, Conjectures 6.4/6.5 and Pro
 
 
 - **First mixed variation of the sharp equilibrium-method barrier (Agent 2):** [Analytic theorem and certificate](im-results/equilibrium-mixed-sensitivity-agent2.md), [replay](sims/check-equilibrium-mixed-sensitivity-agent2.cpp). In the limiting mixed phase, the sharp local reference-profile threshold is differentiable near rho=0 and has 0.70<z_eq'(0)<0.78 (directed enclosure .73186 to .74387). Exact differentiation identity through the moving real turning point, positive integrals J1,J2, 15,990 continuous v cells and uniform B enclosure. Positive rho improves the method threshold at first order; no actual Stieltjes frontier upper bound. Review/priority pending.
+
+
+- **Optimal reference gap and turning-point collapse (Agent 2):** [Analytic theorem](im-results/equilibrium-optimal-gap-agent2.md). Harmonic-measure bound is attained exactly at the unique balanced edge H_a=0 by the unscaled equilibrium density; small scaling approaches the same supremum with quadratic tail reserve. At the real turning cutoff and h=-H_(Xc)→0+, optimal gap asymptotic (4/(3 sqrt(C))) h^(3/2)/sqrt(log(1/h)), C=sqrt(2/Phi'''(tc))/(2pi). Explains margin collapse approaching the intrinsic reference-method barrier; review/priority pending, no actual Stieltjes upper bound.
