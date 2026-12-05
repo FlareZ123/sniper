@@ -49,6 +49,25 @@ def index_capacity_warnings(documents: dict[str, str]) -> list[str]:
     return warnings
 
 
+ROOT_CATALOG_HEADING = "## Start with the three catalogs"
+
+
+def root_navigation_warnings(markdown: str) -> list[str]:
+    """Advisory: keep catalog navigation ahead of the growing research account."""
+    visible = list(unfenced_lines(markdown))
+    headings = [number for number, line in visible if line == ROOT_CATALOG_HEADING]
+    if len(headings) != 1:
+        return [f"results/README.md: expected one visible catalog-navigation heading, found {len(headings)}"]
+    navigation = headings[0]
+    preceding = [number for number, line in visible
+                 if number < navigation and (line.startswith("- ") or line.startswith("## "))]
+    if not preceding:
+        return []
+    return [f"results/README.md:{navigation}: catalog navigation follows {len(preceding)} "
+            f"research bullets/headings (first at line {preceding[0]}); "
+            "keep the count and three-catalog navigation above research findings"]
+
+
 def pipe_count(line: str) -> int:
     """GFM table separators are pipes preceded by an even number of backslashes."""
     return sum(len(m.group(1)) % 2 == 0 for m in re.finditer(r"(\\*)\|", line))
@@ -191,6 +210,8 @@ def main() -> int:
         if (ROOT / path).is_file()
     }
     warnings.extend(index_capacity_warnings(documents))
+    if "results/README.md" in documents:
+        warnings.extend(root_navigation_warnings(documents["results/README.md"]))
     recovery_errors, recovery_warnings = recovery_inventory_check((ROOT / "recovery/README.md").read_text(encoding="utf-8"), paths)
     errors.extend(recovery_errors)
     warnings.extend(recovery_warnings)

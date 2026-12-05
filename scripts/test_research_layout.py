@@ -4,6 +4,7 @@ from check_research_layout import (
     HEADER, INDEX_WARN_BYTES, PORTFOLIO_ROW_WARN_BYTES, check,
     index_capacity_warnings, pipe_count, recovery_inventory_check,
     RECOVERY_HEADER, RECOVERY_DIVIDER, RECOVERY_END,
+    ROOT_CATALOG_HEADING, root_navigation_warnings,
 )
 
 DIVIDER = "|---|---|---|"
@@ -51,6 +52,24 @@ class ResearchLayoutTests(unittest.TestCase):
         self.assertEqual(len(warnings), 12)
         self.assertIn("[A](a/README.md)", warnings[2])
         self.assertEqual(index_capacity_warnings({"problems/README.md": ROW}), [])
+
+    def test_root_catalog_navigation_before_findings(self):
+        intro = ["# Mathematical Research Results", "", "**17 internally verified complete original-problem solutions**", ""]
+        findings = ["## Current cross-problem findings", "- **Example:** proof."]
+        good = "\n".join(intro + [ROOT_CATALOG_HEADING, "| Catalog |"] + findings)
+        self.assertEqual(root_navigation_warnings(good), [])
+        bad = "\n".join(intro + ["- **New finding:** proof."] + findings + [ROOT_CATALOG_HEADING])
+        warnings = root_navigation_warnings(bad)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("3 research bullets/headings", warnings[0])
+        self.assertIn("first at line 5", warnings[0])
+
+    def test_root_catalog_navigation_missing_duplicate_and_fenced(self):
+        self.assertIn("found 0", root_navigation_warnings("# Results")[0])
+        self.assertIn("found 2", root_navigation_warnings("\n".join([ROOT_CATALOG_HEADING] * 2))[0])
+        self.assertEqual(root_navigation_warnings("\n".join([
+            "```md", ROOT_CATALOG_HEADING, "- example", "```", ROOT_CATALOG_HEADING
+        ])), [])
 
     def test_explicit_support_alias_and_unregistered_directory(self):
         paths = PATHS + [f"problems/{slug}/README.md" for slug in ("b", "c", "d", "e", "f")]
