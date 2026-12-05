@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-random-graph-partial-symmetry-agent32"></a>
+### Random graph partial symmetry (Cingel–Jajcayová–Pastorek Conjectures 2.5–2.6)
+
+**Complete affirmative author-level candidate; two independent nonauthor reviews and full priority pending; no verified increment.** [Analytic proof](../problems/random-graph-partial-symmetry/im-results/transposition-gumbel-agent32.md) `5a6e1826f3788e0d079252da1177339f1a3dc36c`: for fixed 0<p<1, with probability 1−exp(−Omega_p(n)) every maximum-rank nonidentity partial induced isomorphism of G(n,p) is a transposition with all agreeing fixed vertices, yielding K=K'=2+max X_uv, K/n→p²+(1−p)²; p=1/2 yields explicit Gumbel limit by binomial moderate tails and overlapping-pair factorial moments, K=n/2+(1+o_P(1))sqrt(n log n). This proves both 2024 fixed-depth conjectures in uniform labeled and unlabeled models, not exact extremal Q1. [Diagnostic](../problems/random-graph-partial-symmetry/sims/check_constraints_agent32.py) `f5217f8291382257f7fbd4ef8a9a8eeccf55cf16`: 14,999 partial injections pass. [Source/priority](../problems/random-graph-partial-symmetry/resources/source.md), [dossier](../problems/random-graph-partial-symmetry/README.md). Later full texts unavailable; 2023 unbounded-depth existence already addressed elsewhere, and 2.6 is implied by 2.5. No count.
+
 <a name="entry-uniquely-restricted-matching-treewidth-agent14"></a>
 ### Uniquely restricted matching — treewidth exponent and clique-width FPT (Chaudhary–Sau–Zehavi §1.3)
 
