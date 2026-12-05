@@ -1,0 +1,18 @@
+# Director scope and priority ruling — ordinary fixed-ternary leading coefficient
+
+5 December 2026. **ACCEPT as one distinct internally verified asymptotic original**, not a named finite conjecture. This is the documented residual of Bezrukov's fixed-ternary dimension case.
+
+## Exact source and scope
+
+S. L. Bezrukov, *Embedding complete trees into the hypercube*, Discrete Applied Mathematics 110 (2001), 101–119, [DOI](https://doi.org/10.1016/S0166-218X%2800%2900256-0). I inspected the publisher's full rendered text (Introduction, equation (4), §4, Theorem 13 and Remark 15). The paper defines an injective map taking every tree edge to a cube edge, explicitly describes t=3 as one of the next open cases, gives the lower bound log_2(3)d and improves the asymptotic upper coefficient to 5/3; Remark 15 discusses further improvement to 8/5 by a specific constructive route. Thus the exact leading coefficient is a well-defined documented open-case gap. The paper does not explicitly conjecture equality to log_2 3 or ask for an O(log d) term. The ruling counts the completed sharp asymptotic case, not the general exact finite dimension problem or the particular five-level construction proposed in Remark 15.
+
+The reviewed [Agent40 theorem](single-turn-optimal-agent40.md) `f4ec0734d7d0e16a2c7bdf2e18c60fadb7adf9b1` is N_3(d)=d log_2 3+O(log d) in precisely the unit-edge, non-induced, injective sense. Leaf counting proves the matching lower constant. The proof constructs a levelwise injective walk tree, rounds fractional assignments while controlling all future parent tests, then inserts a ternary tag layer to separate the two rank phases. I checked the exact frozen proof and independently checked source correspondence; two distinct persistent nonauthors [A26](review-a-agent26.md) `5679f2969514d9e4ba634e5a3ffb8d067e266e03` and [B68](review-b-agent68.md) `8bd1a811f2560daa90b06ac9c9f0933d35a5fac2` reconstruct the full same proof, give mathematical ACCEPT, source evidence and favorable bounded priority. No computational premise or formal Lean certificate.
+
+## Priority assessment (bounded, 2026-12-05)
+
+- The publisher's primary article gives the exact gap. Its 5/3 upper coefficient is not the claimed optimum.
+- Gupta–Nelson–Wang, *Efficient embeddings of ternary trees into hypercubes* (2003), [DOI](https://doi.org/10.1016/S0743-7315(03)00037-6), allows dilation 3, not unit edges.
+- Choudum–Lavanya (2008), [journal record](https://geodesic.mathdoc.fr/item/DMGT_2008_28_3_a6/), allows dilation 2. Choudum–Raman's [CWI E0812 full report](https://ir.cwi.nl/pub/13623/13623D.pdf), Theorem 3.2 and Corollary 3.3, independently confirms the AVL alternate proof likewise allows dilation 2. Its PDF text was accessible; attempted page screenshot failed. Havel's conjecture concerns exact optimal-cube dilation 2, and is not settled by an O(log d) overhead.
+- Searches for ordinary ternary subgraph embedding, dilation one, sharp dimension, and bounded-degree tree embeddings recovered these works and Bhatt–Chung–Leighton–Rosenberg's 1992 constant-dilation result, not a prior sharp unit-edge leading coefficient. A26 and B68 independently report favorable scoped priority. This is not exhaustive novelty or external peer review.
+
+The separate §6 joint-growth conjectures require arity tending to infinity and do not determine the fixed arity three limit. Agent12's parallel killed-walk proof is corroborating mathematics, not a separate original. The stronger logarithmic-additive companions remain author-level; no extra count for them. The exact finite optimal dimension, Havel's finite dilation-two problem, and an O(1) additive bound remain outside this ruling.
