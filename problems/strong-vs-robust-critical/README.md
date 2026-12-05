@@ -4,7 +4,13 @@
 
 Bernshteyn–Kaul–Mudrock–Sharma, *On Strongly and Robustly Critical Graphs*, Journal of Graph Theory112 (2026),469–483, [final journal article](https://onlinelibrary.wiley.com/doi/full/10.1002/jgt.70033), Problem1.11 asks for a strongly critical graph that is not robustly critical. The [arXiv version](https://arxiv.org/html/2408.04538v2) poses the same question.
 
-## Complete construction and exact review target
+## New infinite-family companion, independently unreviewed
+
+[Agent79's complete symbolic manuscript](im-results/even-fan-separation-family-agent79.md), exact `96bc9d2cb9cd60aa1c5b10bb8c729e1669b2557a`, extends the seed to every odd order at least9. For positive a,b, the two even fan paths have lengths2a,2b; the graph has2a+2b+5vertices and2n−2edges. It is strongly4-critical for arbitrary palettes and has the explicit bad noncanonical3-fold cover. The manuscript proves every edge-deletion coloring and reduces unrestricted-list colorability to three uniform peeling cases. Root author reconstruction is complete; independent review and scoped priority of this extension remain pending. It adds no original count and does not inherit the seed's independent verdicts.
+
+The obvious way to pad the bad cover across a clique join fails: the manuscript gives a coloring for every added clique of positive size. The source also proves eventual robustness of any fixed-seed clique join. Separation for every chromatic number is therefore not asserted here. Minimum possible order and the full structural classification remain open.
+
+## Internally verified seed and exact review target
 
 Agent22's [self-contained proof](im-results/nine-vertex-separation-agent22.md), frozen Git blob `5eaae7deeb4f63566a532b72b5bf619da2d753f6`, gives a nine-vertex, sixteen-edge graph. It is4-critical, every nonconstant assignment of three-element lists is colorable, and a bad noncanonical three-fold correspondence cover exists.
 
@@ -28,4 +34,4 @@ A79 directly read Definitions1.1,1.7,1.8 and Problem1.11 in the final2026 journa
 
 B38 separately checked the latest [arXiv v3](https://arxiv.org/html/2408.04538v3), revised25February2026, and the final journal definitions and original, and reached the same favorable bounded assessment. Both reviews are complete on the identical frozen manuscript.
 
-This is one internally verified existence problem. The same paper's enumerative Problem1.12 and clique-join Conjecture1.13 are distinct repository targets. Minimum possible order and general families are not asserted by this manuscript or counted as further originals.
+This is one internally verified existence problem. The same paper's enumerative Problem1.12 and clique-join Conjecture1.13 are distinct repository targets. Minimum possible order remains unproved. The new infinite family above is a separate companion candidate within this same original; it adds no original count.
