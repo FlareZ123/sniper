@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-hk-equal-weight-agent74"></a>
+### HK escape criterion for nonellipsoidal norms (Proskurnikov–Zabarianska §6.3)
+
+**Complete author-level analytic candidate; two nonauthor independent reviews, full source-scope and priority pending. No verified increment.** [Exact proof](../problems/hk-escape-nonellipsoidal-norms/im-results/equal-weight-escape-agent74.md) `8866c1be5891cf4ffcacf5e1fe90517cd5b8c379`: for every real norm not induced by an inner product in finite dimension >=3, H=2^(m-1) for every m>=2, there exist e!=0 and three w_i with ||w_i||<1<||w_i-e|| and sum w_i=(5H-4)e. A new centered-unit-triple characterization uses McMinn's null-set theorem for boundary segment directions and Rademacher differentiability, then a width-one chord contour and an affine-hexagon ODE to derive the parallelogram identity under failure of common strict inward translation. Convex radial extension gives the exact equal-weight escape, including nonsmooth and polyhedral norms. Exact five-agent dynamics and common positive stationary radius (for each period). Proposition 4 indexed PDF text checked; exact §6.3 and page images unavailable; no uniform-over-all-periods positive radius asserted. [Dossier](../problems/hk-escape-nonellipsoidal-norms/README.md); [weighted precursor](partial-results.md#entry-hk-escape-nonellipsoidal-agent74).
+
 <a name="entry-reuleaux-distance-energy-agent7"></a>
 ### Reuleaux triangle distance energy (Finch 2026 §7 Question 4; same positivity subquestion of Q1)
 
