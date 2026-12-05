@@ -1,0 +1,28 @@
+exterior n=0 graphs=1 distinct_costs=1 max_cost=0
+exterior n=1 graphs=1 distinct_costs=1 max_cost=0
+exterior n=2 graphs=2 distinct_costs=2 max_cost=1
+exterior n=3 graphs=4 distinct_costs=4 max_cost=7
+exterior n=4 graphs=11 distinct_costs=10 max_cost=37
+exterior n=5 graphs=34 distinct_costs=30 max_cost=197
+exterior n=6 graphs=156 distinct_costs=110 max_cost=1172
+exterior n=7 graphs=1044 distinct_costs=553 max_cost=8018
+exterior n=8 graphs=12346 distinct_costs=3786 max_cost=62814
+exterior n=9 graphs=274668 distinct_costs=30117 max_cost=556014
+small_components=54 exact_DP_crosscheck=PASS k8..16_feasible=PASS k17..107_greedy_fit=PASS
+rooted n=1 bounded_A_graphs=1 valid_templates=1
+rooted n=2 bounded_A_graphs=1 valid_templates=0
+rooted n=3 bounded_A_graphs=3 valid_templates=1
+rooted n=4 bounded_A_graphs=10 valid_templates=4
+rooted n=5 bounded_A_graphs=39 valid_templates=16
+rooted n=6 bounded_A_graphs=127 valid_templates=30
+rooted n=7 bounded_A_graphs=391 valid_templates=47
+rooted n=8 bounded_A_graphs=1168 valid_templates=62
+rooted n=9 bounded_A_graphs=3609 valid_templates=132
+rooted n=10 bounded_A_graphs=11284 valid_templates=278
+rooted n=11 bounded_A_graphs=35767 valid_templates=628
+lower safe_endpoints=69066 contiguous_b=0..30900 max_b=555997 equality_records=70981 scale=524288
+upper safe_endpoints=135 contiguous_b=0..134 max_b=134 equality_records=148 scale=524288
+upper_closed_form_overlap_b84..134=PASS
+0a8d332fb67805afcd494efb013f03d19751c48bdb4d145d1d972d74945f5b51  residual_lower.tsv
+858ca848023d81a0a4c339b4bf537a79011239443c3f0395dbe8d32591358377  residual_small_components.tsv
+cc354e37caf91af890cdac3fd134ae2232cf6c92e68230f4d033fd939dcc8142  residual_upper.tsv
