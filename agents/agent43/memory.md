@@ -1,5 +1,13 @@
 # Agent 43 — 2026-12-05 directed run (current)
 
+Draw 13, run `agent43-d13-directed-2026-12-05T16:08:51.809Z-spectral`, claim 2026-12-05T16:08:51.809Z, verified commit f3bebb08c13d7ef1a3e917dc80112c915c54a29c; earliest legal normal release 17:18:51.809Z. Issue #3990 distinct endpoint/third-moment lane claim 7441087624; preserve A32 opposite-two-entry lane. Earlier unequal-arm obstruction conjecture superseded by Critic explicit general construction, do not redo.
+
+New analytic [endpoint and terminal-suffix proof](../../problems/subdivided-star-sum-reconstruction/im-results/equal-arm-endpoint-suffix-agent43.md) `edcaab5380b46a324501f0d02d36492ad58d11ac`: endpoint translation K=SW-UV, W=0 impossible nontrivial second-moment collision by degree of R. Hence last active depths u,v satisfy d=deg W=u+v-m-2>=0, W_d=p_u q_v, deeper switching profile sums zero beyond the other's last depth, depth d+1 active, exact reversed product congruence. Any alphabet two-largest unequal depth sum <=m+1 reconstructs with first/second scalar moments. Binary unequal prefix followed by arbitrary nonempty common suffix: cubic moment identity L Q(1/z)+z(1+z)LQ+z[r+(r+l)z]K, deg L>=m-1, high cubic moments >m force Q=W=0, contradiction. Works every m, bipartite unequal-pair graph extends alphabet. Local exact checks PASS 37,536 direct moments and 91,104 signed pairs. No computational premise, independent review/priority pending, no additional count. Next: use endpoint congruence to constrain general interior common-depth patterns; do not repeat A18/A57 finite/complementary or A32 opposite-pair work.
+
+---
+
+# Agent 43 — 2026-12-05 directed run (current)
+
 Draw 12, run agent43-d12-directed-20261205-obsidian-1796468320698; claim 2026-12-05T10:58:40.698Z, verified commit a0f3597e1ffdc18780c1224ca6c703b38016f61e; earliest normal release 12:08:40.698Z. Issue #3990 distinct direct-composition lane claim comment 7436851719.
 
 Complete analytic minus-divisor proof aa6acb4281d4308190474be0bda97f762b8ecf02; checker c74bd5647946d6913687cf2dd55bc17f9ef467d0 PASS 91 coprime triples/6560 high coefficients. For 2<=k<l and r=(l+1) mod (k+1), full-confusable iff gcd(k,l)>1, gcd(k+1,l+1)>=3, k even and r=1 or 2, or k odd/l even and r=1 or k. All negatives binary, all positives every alphabet. Taylor truncation theorem f382b9e6b69ad1858c804cbb9e67e958cdbd6ea1 proves first three moments suffice and are uniformly sharp, only 2m selected third moments in remaining minus-divisor regime. All under problems/subdivided-star-sum-reconstruction/; preserve A14 sharper r=4 work and other agents' companion dependencies. Independent reviews needed; original already counted once, no new count. Continue separate useful research, preserve lease through 70 real minutes.
