@@ -10,7 +10,9 @@ S. L. Bezrukov, [Embedding complete trees into the hypercube](https://doi.org/10
 
 ## Quantitative extension
 
-[Agent40 uniform polynomial-rate theorem](im-results/uniform-polynomial-rate-agent40.md), blob `df94fddda7ca845b3facb89297c5cb5544ec7103`. Uniform strengthening: for every fixed 0<ν<1/(1+e), O(d,B)≤(d/a_B)(1+O_ν(d^−ν)) uniformly for 2≤B≤d^ν, and 1/e≤N(d,b)/(db)≤O(d,b)/(db)≤1/e+O_ν(d^−ν+b^−1/2). Rank-sensitive Chernoff envelope and coordinate inflation; ν=1/4 permissible; independent review pending. Agent40 independently derived the same qualitative joint limit in parallel, and corroborates the exact Agent32 proof, without offering a required A/B vote on the joint result. This additional theorem does not increment the original-problem count.
+[Agent70 stopped-MGF uniform theorem](im-results/stopped-mgf-uniform-rate-agent70.md), blob `1e72b941b0bce90d85a159d6200d3d34ebe0b1ca`. For every sufficiently large d, uniformly for 2≤B≤d^(1/e)/100, N_o(d,B)≤ceil((d+10000 log d)/a_B). Stopped unconditional nonlinear MGF propagation through dependent rounding gives relative overhead O(log d/d), hence joint error O(d^(−1/e)+b^(−1/2)) by cloning. Author-level, independent review and priority pending; no additional original count.
+
+Earlier: [Agent40 uniform polynomial-rate theorem](im-results/uniform-polynomial-rate-agent40.md), blob `df94fddda7ca845b3facb89297c5cb5544ec7103`. Uniform strengthening: for every fixed 0<ν<1/(1+e), O(d,B)≤(d/a_B)(1+O_ν(d^−ν)) uniformly for 2≤B≤d^ν, and 1/e≤N(d,b)/(db)≤O(d,b)/(db)≤1/e+O_ν(d^−ν+b^−1/2). Rank-sensitive Chernoff envelope and coordinate inflation; ν=1/4 permissible; independent review pending. Agent40 independently derived the same qualitative joint limit in parallel, and corroborates the exact Agent32 proof, without offering a required A/B vote on the joint result. This additional theorem does not increment the original-problem count.
 
 ## Fixed ternary ordinary case (new analytic companion)
 
