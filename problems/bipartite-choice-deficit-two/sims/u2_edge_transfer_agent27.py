@@ -172,6 +172,70 @@ def run(n=1000,seed=20261205):
     print('one unsafe example',one_example)
     print('all unsafe example',all_example)
 
+def verify_global_obstructions():
+    D=1000
+    a=[350,390,250,10];u=[293,282,10,415];v=[302,281,1,416];r=[15,7,739,159]
+    x={e:40 if e==(0,1) else 0 for e in EDGES};raw=[[(('base',i),w)] for i,w in enumerate(r)]
+    old=evaluate(a,u,v,raw,x,set(),D)
+    assert old==F(9542864619490373,122500000000000000)
+    assert sum(a)==sum(u)==sum(v)==D
+    for i in MARKS:
+        C=D-a[i]
+        assert a[i]+u[i]+v[i]+r[i]+sum(w for p,w in x.items() if i in p)==D
+        assert min(a[i],u[i],v[i])>0 and 5*C*D+1029*a[i]*D-3072*a[i]*C<0
+    expected=[F(30628048836141,6699218750000000),F(40301193991033,10718750000000000),
+              F(60910018465259,26796875000000000),F(15660323239311,10718750000000000),
+              F(12026798580331,10718750000000000)]
+    for mode,gap in zip(('none','j','k','conf','ind'),expected):
+        assert gap>0 and changed(a,u,v,raw,x,set(),(0,1),D,mode)-old==gap
+    R=[r[i]+sum(w for p,w in x.items() if i in p) for i in MARKS]
+    recoupled=[[(('base',i),R[i])] for i in MARKS]
+    star={frozenset((('base',i),('base',3))) for i in range(3)}
+    z=evaluate(a,u,v,recoupled,{},star,D)
+    assert z==F(5818403046247051,85750000000000000)<old
+    print('single-edge five-replacement obstruction and positive recoupling PASS')
+
+    a=[258,299,433,10];u=[253,203,5,539];v=[268,277,5,450];r=[3,3,557,1]
+    x={e:218 if e==(0,1) else 0 for e in EDGES};raw=[[(('base',i),w)] for i,w in enumerate(r)]
+    R=[r[i]+sum(w for p,w in x.items() if i in p) for i in MARKS]
+    assert sum(a)==sum(u)==sum(v)==D
+    for i in MARKS:
+        C=D-a[i]
+        assert a[i]+u[i]+v[i]+R[i]==D
+        assert min(a[i],u[i],v[i])>0 and 5*C*D+1029*a[i]*D-3072*a[i]*C<0
+    old=evaluate(a,u,v,raw,x,set(),D)
+    assert old==F(899795891414184329,10718750000000000000)
+    cases=[]
+    # Enumerate precisely the disjoint complete-bipartite component graphs.
+    for b in range(64):
+        edges={e for k,e in enumerate(EDGES) if b>>k&1}
+        remain=set(MARKS);valid=True
+        while remain:
+            root=min(remain);colour={root:0};stack=[root]
+            while stack and valid:
+                i=stack.pop()
+                for j in MARKS:
+                    if tuple(sorted((i,j))) not in edges:continue
+                    if j in colour:
+                        if colour[j]==colour[i]:valid=False;break
+                    else:colour[j]=1-colour[i];stack.append(j)
+            if not valid:break
+            if any(colour[i]!=colour[j] and (i,j) not in edges for i,j in combinations(sorted(colour),2)):
+                valid=False;break
+            remain.difference_update(colour)
+        if not valid:continue
+        H={frozenset((('base',i),('base',j))) for i,j in edges}
+        for m in range(16):
+            raw=[[(('base',i),R[i]*(m>>i&1))] for i in MARKS]
+            val=evaluate(a,u,v,raw,{},H,D)
+            assert val>old
+            cases.append((val,b,m))
+    assert len(cases)==464
+    assert min(cases)==(F(1525041727612013,17150000000000000),0,7)
+    assert min(cases)[0]-old==F(13338797085830949,2679687500000000000)
+    print('global recoupling dominance obstruction PASS, 464 exact endpoint cases')
+
 if __name__=='__main__':
     import sys
+    verify_global_obstructions()
     run(int(sys.argv[1]) if len(sys.argv)>1 else 1000)

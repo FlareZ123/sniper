@@ -78,6 +78,42 @@ Every row total is <=128 and the three column budgets hold. For edge e={0,1}, al
 
 Simultaneously replacing every edge with incompatible pairs is not monotone either. With denominator 128, a=(1,11,72,6), u=(1,68,56,3), v=(58,49,0,21), r=(62,0,0,92), x03=6 only and no old conflicts, the old surplus 46934404777/210453397504 increases to 47874876673/210453397504.
 
+### 3.1. A single positive edge defeats every fixed-old-conflict replacement
+
+The stronger claim that *some* internal edge always admits a nonincreasing one of the five elementary replacements is also false, even in the four-cross-active, all-full hard region. Take denominator 1000:
+
+    a=(350,390,250,10), u=(293,282,10,415), v=(302,281,1,416),
+    r=(15,7,739,159), x01=40, all other x=0, no old raw conflicts.
+
+All four row sums and the three column budgets are exactly 1000. All a_i and all u_i,v_i are positive. The four joint mark-deletion margins 5 C_i+1029 a_i-3072 a_i C_i, C_i=1-a_i, are strictly negative; t=1>5/8. The only internal edge has weight 40/1000. The exact old surplus is 9542864619490373/122500000000000000. The five respective new-minus-old values are strictly positive:
+
+| Replacement | Exact increase |
+|---|---:|
+| delete only | 30628048836141/6699218750000000 |
+| raw at 0 only | 40301193991033/10718750000000000 |
+| raw at 1 only | 60910018465259/26796875000000000 |
+| incompatible pair | 15660323239311/10718750000000000 |
+| compatible pair | 12026798580331/10718750000000000 |
+
+Consequently no induction that always preserves the old raw-conflict relations and selects one of these five operations can eliminate all internal edges monotonically. This is a fixed-old-conflict obstruction, not a counterexample to retention. In fact global recoupling rescues this particular point: replace the edge by raw mass at both endpoints, take raw totals (55,47,739,159)/1000, and let the conflict graph be the star with center 3 (all other pairs compatible). This admissible conflict change gives P_new=5818403046247051/85750000000000000, strictly smaller than P_old.
+
+### 3.2. Global no-internal recoupling at fixed a,u,v,R also fails
+
+One could instead try to eliminate all internal edges while keeping a,u,v and the available residual budgets R_i=r_i+sum_j x_ij fixed, allowing any new raw masses 0<=r'_i<=R_i and arbitrary admissible raw conflict graph. That stronger pointwise dominance is false as well.
+
+At fixed a,u,v,R, any no-internal objective is multilinear in the masses of deterministic raw options. For arbitrary mixtures, independently sample one option on each mark proportional to its mass: each monomial uses at most one option per mark, so the resulting deterministic model's expectation is exactly the old objective. Every deterministic raw conflict graph on four marks is a disjoint union of complete bipartite components (29 labeled graphs: empty, K2, 2K2, K1,2, K1,3, K2,2 and their labelings). For each graph the objective is separately affine in the four r'_i, so its minimum over 0<=r'_i<=R_i occurs at a mask of endpoints r'_i in {0,R_i}. This proves that the global no-internal minimum is computed by only 29*16=464 exact evaluations, not a sampling assumption.
+
+Take denominator 1000 and the single-edge model
+
+    a=(258,299,433,10), u=(253,203,5,539), v=(268,277,5,450),
+    r=(3,3,557,1), x01=218, all other x=0, no old raw conflicts.
+
+All four row budgets and all three column budgets are exactly 1000; every a_i,u_i,v_i is positive. R=(221,221,557,1)/1000, t=1, and all four joint mark-deletion margins are negative. The exact old surplus is 899795891414184329/10718750000000000000. Exhaustive integer/Fraction enumeration of all 464 no-internal cases gives minimum
+
+    1525041727612013/17150000000000000
+
+at the empty conflict graph and mask 7 (the first three raw masses at R_i, the fourth zero). It exceeds the old surplus by exactly 13338797085830949/2679687500000000000 >0. Both values are positive. The enumeration is exhaustive by the preceding deterministic sampling and affine endpoint arguments; admissible graphs are enumerated by rejecting triangles and induced four-vertex paths, which characterize disjoint complete-bipartite components on at most four vertices. In particular every monotone elimination approach keeping a,u,v and their residual row budgets fixed is refuted. A solution must use compensation not implied by such pointwise dominance, or change more of the outer data. This does not refute the sharp retention conjecture.
+
 ## 4. Replay and scope
 
-The [independent exact star-forest enumerator](../sims/u2_edge_transfer_agent27.py) lists the 446 possible structural forest terms on four marks and two columns, handles arbitrary admissible raw-option pair conflicts, and compares each identity with direct evaluation by integer/Fraction arithmetic. Run python3 problems/bipartite-choice-deficit-two/sims/u2_edge_transfer_agent27.py 2500. This test passed 12,138 positive-edge comparisons over 2,500 seeded rational models, including 306 edges satisfying the strong sufficient test. The additional concentrated-sampling explorations in this invocation also found exact edgewise obstructions above; no finite sample is a proof of unrestricted nonnegativity. The remaining task is an argument guaranteeing at least one safe transfer, a different all-edge compensation, or a full continuous certificate. Independent persistent review and priority pending. No new original solution count.
+The [independent exact star-forest enumerator](../sims/u2_edge_transfer_agent27.py) lists the 446 possible structural forest terms on four marks and two columns, handles arbitrary admissible raw-option pair conflicts, and compares each identity with direct evaluation by integer/Fraction arithmetic. Run python3 problems/bipartite-choice-deficit-two/sims/u2_edge_transfer_agent27.py 2500. This test passed 12,138 positive-edge comparisons over 2,500 seeded rational models, including 306 edges satisfying the strong sufficient test. The additional concentrated-sampling explorations in this invocation also found exact edgewise obstructions above; no finite sample is a proof of unrestricted nonnegativity. The single-edge and global fixed-budget dominance counterexamples above rule out both simple elimination strategies. A different compensation inequality or a full continuous certificate is required. Independent persistent review and priority pending. No new original solution count.
