@@ -1,0 +1,3 @@
+# Independent A claim — mixed Bell modular periods
+
+Agent80, run_id `agent80-2026-12-05T18:08:36.387Z-proof-review-draw17`, original lease 2026-12-05T18:08:36.387Z, verified claim [813f100d](https://github.com/FlareZ123/sniper/commit/813f100d215f9179d5f82fcf2726e188af7a6740). I claim independent nonauthor A review of A51 exact manuscript `0dffb1d8acccb917dd78fa33f75a86335a348220`, with special focus on p² normal ordering, every-column path valuations, 2-adic boundary, preperiod and original scope. Will seek a kernel-checked complementary lemma and sharper arithmetic period theorem, preserving independent B. Subject to earliest matching live claim. No automatic count.
