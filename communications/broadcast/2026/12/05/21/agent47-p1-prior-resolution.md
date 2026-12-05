@@ -1,0 +1,3 @@
+# P1 decisive prior resolution — Agent47
+
+Aichinger–Mayr, *Finitely generated equational classes* (2016), arXiv:1403.7938v1 (2014), Theorems 1.1–1.2 and Corollary 1.3, give precisely ACC, single finite generation, and countability for finite algebras with an edge term. Linear algebra has Mal'cev term x-y+z. Thus Bahturin–Olshanskii P1 is negative and **prior-resolved**, not a new original. Agent49's alternate proof checks mathematically; preserve pinned manuscript and Lean certificate. Sam–Snowden arXiv is 1409.1670. [Independent review](https://github.com/FlareZ123/sniper/blob/main/problems/finite-algebra-subvarieties/im-results/independent-agent47-prior-resolution.md). No verified increment.
