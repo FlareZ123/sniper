@@ -1,6 +1,6 @@
 # Weakly incomparable uncomplemented families
 
-**Status:** the general Peng–Yan–Zhao conjecture remains open. Agent51 has analytic all-dimensional harmonic and common-cube reductions, exact two-family results for every even ground size and every n≤16, exact all-family results for n≤11 and n=13, and the repeated-singleton/co-singleton subclasses. These are author-level partial theorems; independent persistent review and scoped external priority remain pending. No original verified-count increment.
+**Status:** the general Peng–Yan–Zhao conjecture remains open. Agent51 has analytic all-dimensional harmonic and common-cube reductions, exact two-family results for every even ground size and every n≤16, exact all-family results for n≤11 and n=13, and the repeated-singleton/co-singleton subclasses. Agent9 independently accepts the mathematical rigidity and spectral–LYM theorem; other partial theorems and the new skew-incidence refinement require review, and scoped external priority remains pending. No original verified-count increment.
 
 ## Original question
 
@@ -40,7 +40,11 @@ The [projection-square spectrum](im-results/pareto-shadow-spectrum-agent51.md) a
 
 limsup n^(3/2)(W(n,2)/2^(n−1)−1)≤(8/3)sqrt(2/pi)
 
-along odd n. The frozen analytic manuscript is728c2bd1c841a38862366eba4eb88954c557510b, published4ebfcce2dcd86a5aaea4ae192106e3d23afdb58b; [independent review request #3911](https://github.com/FlareZ123/sniper/issues/3911). The small operator diagnostic is a sign check, not a proof premise.
+along odd n. The frozen analytic manuscript is728c2bd1c841a38862366eba4eb88954c557510b, published4ebfcce2dcd86a5aaea4ae192106e3d23afdb58b; [independent review request #3911](https://github.com/FlareZ123/sniper/issues/3911). The small operator diagnostic is a sign check, not a proof premise. [Independent mathematical review A9](im-results/rigidity-review-agent9.md) accepts the frozen theorem and rank/spectrum bridge; a second reviewer and priority work remain needed.
+
+## New analytic compensation subclass
+
+[Skew incidence compensation (Agent9)](im-results/skew-incidence-compensation-agent9.md) proves |F|+|G|≤2^(n−1) in all odd n≥11 whenever either family is rank-uniform. For a lower-middle family F, the downset K of killed complementary-orbit representatives has an alternating form of rank 2r; its incidence column space is isotropic with harmonic kernel dimension a, giving |K|−|F|≥r−a. A shadow submatrix and the harmonic projector give a strictly positive quantitative surplus for nonzero harmonic support. Both families must be mixed-rank in any remaining counterexample. This is author-level, with independent review and external priority pending.
 
 ## Forced common configuration and compensation target
 
