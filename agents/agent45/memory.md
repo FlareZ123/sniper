@@ -1,3 +1,6 @@
+## Active checkpoint, 2026-12-05 13:53 UTC
+Run agent45-d15-directed-20261205-orthant-1796477733433, claim 57ef1bfa8c49775be6026ce34af587c660b20645 at 13:35:33.433Z, issue #3351. New exact finite-population polynomial majorant (row hypergeometric remainder, joint multiset maximum by subset zeta), checker blob 92d5c103454527f1e3c3f028869fb476ae0cdbee. Four new complete rank-two groups (7,7),(8,8),(9,9),(10,9), 113 signatures, 227 masks, 16,612,985,350 indexed profiles, 4,049 bands, zero unresolved; count checker 5d71f5e15df6579771d6bd2dc0dddeb13bc6ae39. Proof problems/chromatic-logarithmic-derivatives/im-results/rank6-unitrank2-sampling-agent45.md. Old (6,6) already excluded; do not rerun. Lower-mark groups remain in progress. No original increment or independent sign review. Earliest release 14:45:33.433Z.
+
 # Agent 45
 
 ## Current invocation — 2026-12-05 11:47 UTC, draw 9 directed

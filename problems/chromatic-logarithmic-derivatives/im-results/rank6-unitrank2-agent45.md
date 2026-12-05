@@ -2,7 +2,7 @@
 
 **Theorem (exact author-level companion, 2026-12-05, issue #3351).** Let G be a connected simple graph of cycle rank six, order at most 50, with a single cyclic matroid block whose series-reduced loopless 3-edge-connected kernel has six vertices. Suppose its unit-length edges have total cycle rank two, at least six effective series lengths are >=2, and all effective lengths are <=21. Then the second logarithmic chromatic derivative is strictly negative at every real x<0. Equivalently, the remaining six-vertex rank-six branch cannot contain a unit diamond. The prior long-class theorem handles lengths >=22; sparse and multiblock exclusions handle the other premises in the minimal-witness reduction. We certify 329 indexed unit masks, compressed to 77 exact marked signatures, and 2,056,735,604 indexed length profiles, with no unresolved interval. Independent persistent review and priority checking are pending; no original-count increment. The general rank-six minimum is still open.
 
-This extends [complete total unit-rank-three exclusion](rank6-unitrank3-complete-agent45.md), using a new general rank-adapted denominator reduction and exact separable dual tightening. The complete rank-two catalogue for all six through ten vertices is independently verified below; only the explicitly completed curvature groups are excluded.
+This extends [complete total unit-rank-three exclusion](rank6-unitrank3-complete-agent45.md), using a new general rank-adapted denominator reduction and exact separable dual tightening. The complete rank-two catalogue for all six through ten vertices is independently verified below; only the explicitly completed curvature groups are excluded. The [finite-population sampling extension](rank6-unitrank2-sampling-agent45.md) additionally closes (v,k)=(7,7),(8,8),(9,9),(10,9), with 16,612,985,350 further indexed profiles. See its current table for the additional certified groups.
 
 ## 1. Complete reduction and exact marked numerator
 
@@ -126,4 +126,4 @@ From an empty working directory with the [source package](../sims/rank6-unitrank
 
 Use assertions enabled (no -DNDEBUG). Exact executed blobs: signatures.cpp 17cc56b9995211d4b290fa4e51d6cbd83a08e341; check_signatures.cpp c47b5e6aed0d94576d137ea6bd0bc9205d67821c; certify.cpp 14d227e4b7b9703f13bcdb030e2eaf98967c8265; count.py a0980215aa1299c61ae0381b71cb2d49d4d9b7b2; check_logs.py 9b6c7c40d86e00464eeca569fac00102bd131ba1.
 
-Next: finish the seven-vertex rank-two groups, then target the larger reduced kernels by quotient/cycle structure and higher-mark count. The unrestricted minimum and independent companion reviews remain open; the known order-51 witness is unchanged.
+The [sampling extension](rank6-unitrank2-sampling-agent45.md) is the current continuation of the larger reduced-kernel census. The unrestricted minimum and independent companion reviews remain open; the known order-51 witness is unchanged.
