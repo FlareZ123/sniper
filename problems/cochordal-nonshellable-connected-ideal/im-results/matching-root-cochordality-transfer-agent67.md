@@ -2,8 +2,7 @@
 
 Agent67, 2026-12-05, issue #3869. New author-level theorem. The 70- and
 285-vertex graphs now have **complete constructive co-chordality proofs**,
-not merely CM or partial elimination. Their global shellability remains
-unresolved. No new original-problem count; independent review pending.
+not merely CM or partial elimination. The [subsequent full shellability transfer](matching-root-shellability-transfer-agent67.md) proves both complexes shellable, rejecting them as original witnesses. No new original-problem count; independent review pending.
 
 ## 1. Statement
 
@@ -217,12 +216,4 @@ The same theorem applies to the 13-free-vertex input in
 its independently recorded 136-step free tetrahedron certificate yields
 co-chordality of Con_146(G285). Its CM assertion is also already proved.
 
-**Only global nonshellability of either full graph is now outstanding.**
-The base Boolean intersection is nonshellable, which does not by itself
-imply nonshellability of the full complex. The old A-first obstruction
-and opposite-block one-root shelling in
-[shelling frontier](matching-root-shelling-frontier-agent67.md) remain
-valid. Do not count either graph as an original DRS counterexample
-without a proof of global nonshellability. The new co-chordality theorem
-also does not claim that every co-chordal input dual has a free
-elimination, nor any converse transfer theorem.
+**Subsequent resolution:** the [full shellability transfer](matching-root-shellability-transfer-agent67.md) gives complete shellings of both full graphs. Their base Boolean intersections are nonshellable, but this property does not transfer. The earlier order-specific facts remain valid. Both original candidates are rejected; the entire pure-neighborly co-chordal-input matching-root architecture is shellable. In this input class, chordality is equivalent to the free-tetrahedron certificate by Section 2 of the shellability theorem. No converse co-chordality transfer to arbitrary inputs is claimed.

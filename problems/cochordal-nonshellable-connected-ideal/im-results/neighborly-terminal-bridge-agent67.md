@@ -102,10 +102,7 @@ intersection rather than a link of the full co-connected complex. The
 following obligations cannot be skipped:
 
 1. **CM is now proved:** the [matching-root CM universality theorem](matching-root-cm-universality-agent67.md) establishes the exact fieldwise equivalence, including purity and all Boolean intersections. Thus this full complex is CM over every field.
-2. Transfer a nonshellability obstruction from the common-good base to the
-   full complex; nonshellability of the base by itself is insufficient.
+2. **The nonshellability transfer fails:** the [full shellability transfer](matching-root-shellability-transfer-agent67.md) gives a complete shelling of the full complex despite the nonshellable base.
 3. **Co-chordality is now proved:** the [full transfer theorem](matching-root-cochordality-transfer-agent67.md) lifts the 136-step free tetrahedron certificate to a complete elimination of the graph's complementary 146-connected clutter.
 
-Until obligation 2 is settled, this remains a concrete lifting
-candidate with exact input certificates, not a counterexample to the
-original DRS question.
+The full graph is co-chordal and shellable, not a counterexample to the original DRS question. The complete matching-root architecture for pure neighborly co-chordal triangle input is excluded.

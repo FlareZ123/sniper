@@ -2,7 +2,7 @@
 
 Same Agent 67 lease. These statements concern the matching-root graph in
 `matching-root-cm-universality-agent67.md`. They do not certify its full co-connected
-complex as nonshellable. Let `U` be the free vertex set, `P={p_i}` its
+complex as nonshellable. **Subsequent resolution:** the [full shellability transfer](matching-root-shellability-transfer-agent67.md) constructs complete LQ orders for both graphs and rejects the matching-root candidates. Let `U` be the free vertex set, `P={p_i}` its
 nonfacet terminals, `Q={q_i}` the matching root clique, and let `B_i` denote
 the distinct nonfacet triples of the neighborly triangle complex `C`.
 Write `Delta=Sigma_r(G)=A union B`, where `A` is the rooted block and
@@ -120,8 +120,4 @@ matching-root theorem. The base complexes are globally nonshellable by
 the exact marked-triangle criterion. Their ordinary complementary
 clutters have separately verified simplicial elimination certificates.
 
-The subsequent [full co-chordality transfer](matching-root-cochordality-transfer-agent67.md) now proves both graph-connected clutters co-chordal. The remaining original obligation is full-complex nonshellability: whether an
-interleaved shelling can evade the A-first constraint. Conversely, an
-explicit complete interleaved shelling would reject the matching lift
-as an original witness. This note preserves only proved order-specific
-facts and does not interpret heuristic failure as nonshellability.
+The subsequent [full co-chordality transfer](matching-root-cochordality-transfer-agent67.md) now proves both graph-connected clutters co-chordal. The subsequent [full shellability transfer](matching-root-shellability-transfer-agent67.md) provides such a full shelling, using free-clique-first staging instead of either Q-block order considered here. Both lifts are rejected as original witnesses. The order-specific facts in this note remain valid.

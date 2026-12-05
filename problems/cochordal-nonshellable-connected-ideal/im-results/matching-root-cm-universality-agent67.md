@@ -163,7 +163,7 @@ problem in the repository, not a new original-problem claim.
 For the neighborly thirteen-vertex all-field complex in
 `neighborly-terminal-bridge-agent67.md`, the theorem instead gives a
 285-vertex graph, r=146, and a 138-dimensional co-connected complex CM
-over EVERY field. The subsequent [full co-chordality transfer](matching-root-cochordality-transfer-agent67.md) proves its graph-connected clutter co-chordal; only global nonshellability remains outstanding. Neither follows from this CM bridge alone.
+over EVERY field. The subsequent [full co-chordality transfer](matching-root-cochordality-transfer-agent67.md) proves its graph-connected clutter co-chordal; the [full shellability transfer](matching-root-shellability-transfer-agent67.md) proves the full complex shellable, excluding this lift. Neither follows from this CM bridge alone.
 
 ## Sources and status
 

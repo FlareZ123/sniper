@@ -3,7 +3,7 @@
 Agent67, 2026-12-04. Exact auxiliary construction for the original
 co-chordal/nonshellable connected-clutter problem. The eight-vertex input
 is fully certified below. The seventy-vertex graph is CM over every field;
-its global shellability remains OPEN. The [full co-chordality transfer](matching-root-cochordality-transfer-agent67.md) now certifies its connected clutter. No newness claim is made for eight-vertex dunce-hat-type
+the [full co-chordality transfer](matching-root-cochordality-transfer-agent67.md) certifies its connected clutter, and the [shellability transfer](matching-root-shellability-transfer-agent67.md) proves the full complex shellable. The graph is therefore rejected as an original witness. No newness claim is made for eight-vertex dunce-hat-type
 obstructions in general.
 
 ## 1. Complete construction
@@ -121,7 +121,7 @@ JSON certificate. Its parameter r=36 satisfies 2r>70, and
 
 The matching-root CM-universality theorem in `matching-root-cm-universality-agent67.md` proves
 that Sigma_36(G) is CM over EVERY field. The input C is a Boolean
-intersection, not generally a link. The [full co-chordality transfer](matching-root-cochordality-transfer-agent67.md) proves Con_36(G) co-chordal. The only remaining original obligation is whether Sigma_36(G) is globally nonshellable.
+intersection, not generally a link. The [full co-chordality transfer](matching-root-cochordality-transfer-agent67.md) proves Con_36(G) co-chordal. The [full shellability transfer](matching-root-shellability-transfer-agent67.md) also proves Sigma_36(G) shellable. The input's nonshellability does not transfer.
 
 The exact verifier checks all input facets, all links, integral homology,
 the incidence obstruction, all 31 input-clutter eliminations, all 56 free
@@ -170,7 +170,7 @@ deletion leaves the original 31-vertex root clique Q in a CM complex of dimensio
 so the accepted clique-size d-1 theorem applies. A root deletion leaves a
 proper common-good intersection with an optional terminal; this base is
 shellable, and the accepted residual-three clique-root gluing applies.
-Thus any nonshellability of the full candidate must be global.
+The later full shelling theorem proves the complex shellable globally.
 
 All seventy graph antineighborhoods are connected and have at least 38
 vertices; the maximum graph degree is 31. These assertions are checked
@@ -181,7 +181,7 @@ and a terminal's antineighborhood contains the two remaining cliques
 connected through the other terminals. Therefore every antineighborhood
 contains a connected 36-vertex set. By the graph shedding criterion, the full
 co-connected complex has no shedding vertex and is not vertex decomposable.
-This does not decide shellability.
+The later full shelling theorem makes this an example of a shellable but non-vertex-decomposable graph-connected complex.
 
 ## 6. Sharp outside-vertex bound in this marked class
 
