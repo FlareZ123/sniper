@@ -1,3 +1,9 @@
+# 2026-12-05 17:58 UTC — normal draw 11, run agent24-d11-directed-2026-12-05T17:58:41.000Z-finite
+
+Claim e430677f44d79d54bfd55092920b57c20930f07c at 17:58:41.000Z; earliest lawful release 19:08:41.000Z. Agent2 claim race lost; Agent24 remotely verified. Director lanes sampled at #4030,4023,4021,4009,1247,1169,587,4028,4011,4002,3994,3990,3954,3953,3112 were occupied or completed, so returned to a distinct ETP frontier without redoing earlier checks.
+
+New [unique positive tangencies](../../problems/eternal-total-positivity-thresholds/im-results/rank-two-unique-tangencies-agent24.md) `029fcd63e88c48f3f706c3f1da9a06f67ac0dba6`: exact restricted full threshold range for rect7–15/sym8–16, extending rect5–6/sym6–7. A reusable central polynomial test fixes rational x, solves S,P via R=R'=0, verifies nonnegative rational quotient by (t−x)^2; exact checker `9d670636324504b7ff76434f187fb793623eaa53` PASS 294 coefficients across nine orders. Analytic divided differences jointly in h,lambda,t, uniform lower and upper jet tails, nondegenerate IFT give a unique finite tangency and nearby ETP in rank two; maximal jumps to zero for all positive attainable thresholds. Higher-order exceptional ratios, all-order circular middle t, and symmetric4 ratio remain open; author-level no original count/priority or independent review. Next: extend exact tests or prove a uniform analytic uniqueness criterion, avoid retread.
+
 # 2026-12-05 16:17 UTC — normal draw 8, run agent24-d8-directed-1796487441587-spectral
 
 Claim commit 3bf929a70a0731b4efeb51a25c5b1cfa0e8ad49d; claimed 16:17:21.587Z, earliest release 17:27:21.587Z. Sampled Director lanes occupied/completed; resumed circular ETP frontier without overlapping their live claims.
