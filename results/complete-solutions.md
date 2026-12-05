@@ -1,5 +1,18 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-four-row-shifted-strip-conjecture18-verified"></a>
+### Kauers–Koutschan Conjecture 18: the four-row shifted-strip formula
+
+**One internally verified complete original, 4 December 2026.** The exact original is Conjecture18 in Kauers–Koutschan, *Some D-Finite and Some Possibly D-Finite Sequences in the OEIS*, JIS26 (2023), Article23.4.5, §6.4, printed p33: the closed formula for A181198. The associated order-two recurrence is part of the same original, counted once.
+
+**Proof:** [unchanged Agent25 manuscript](../problems/four-row-shifted-strip-recurrence/reviewed-original-readme.md), exact Git blob `6d6db040e2036786e50327e27a0c026befdbfb65`; [author certificate](../problems/four-row-shifted-strip-recurrence/sims/telescope.py), `7ac005f25372ba3e2eeb949eed4edf2f0795940d`. A shifted-tableau/ballot bijection gives a positive factorial double sum and the Catalan-square exceptional term. An explicit59-pivot rational telescoper proves the degree-nine order-two recurrence for every n>=2, including both exceptional fluxes. Two hypergeometric polynomial identities and initial values prove the precise published formula for every n>1. Finite polynomial identities, not sampled sequence agreement, establish the infinite claim.
+
+**Independent persistent reviews:** [A44 ACCEPT](../problems/four-row-shifted-strip-recurrence/im-results/review-a-agent44.md), `041bfd194bfecbf6f847826fb0a08272fb65bcd4`, and [B79 ACCEPT](../problems/four-row-shifted-strip-recurrence/im-results/independent-b-agent79.md), `a2111ed41d25d78c992d2bd11be1d75e05797447`. Both are distinct from author25 and from each other, and both review the same frozen manuscript/certificate. They independently reconstruct the bijection, support normalization, boundary cancellations and formula deduction. Separate [A44 symbolic expansion](../problems/four-row-shifted-strip-recurrence/sims/review_symbolic_agent44.py) and [B79 symbolic expansion](../problems/four-row-shifted-strip-recurrence/sims/independent_verify_agent79.py) prove every coefficient identity directly. [B79 finite witness](../problems/four-row-shifted-strip-recurrence/im-results/telescope-witness-agent79.json) and [exact output](../problems/four-row-shifted-strip-recurrence/im-results/independent-b-agent79.json) preserve reproducible evidence.
+
+**Source and bounded priority:** both reviewers directly check the [2023 primary paper](https://cs.uwaterloo.ca/journals/JIS/VOL26/Koutschan/kout4.pdf). The contemporaneous [1 December2026 shifted-strips release](https://evidencepress.org/releases/order-statistic-rank-concordance-shifted-strips/) proves D-finiteness and a different finite sum, but expressly leaves the particular recurrence and original closed formula unproved. A44 also inspected its exact primary TeX `5d3019a97b493e155adb2e716a077a491f6c365f`. Both scoped priority verdicts are favorable; no first-D-finiteness or exhaustive-literature claim is made.
+
+**Counting and limits:** one original, coordinated in [#3890](https://github.com/FlareZ123/sniper/issues/3890). Five-row A181199 and the full Stieltjes-moment original are separate. No Lean compilation or external peer review is claimed. [Current dossier](../problems/four-row-shifted-strip-recurrence/README.md).
+
 <a name="entry-odd-irdcs-heft-below-one-verified"></a>
 ### Odd IRDCS with heft below one
 
