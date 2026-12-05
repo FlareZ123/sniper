@@ -1,3 +1,7 @@
+## Second checkpoint, 13:56 UTC — center–median factor 11/2
+
+[New proof](../../problems/wiener-center-median/im-results/binary-compression-threshold-agent49.md), [exact certificate](../../problems/wiener-center-median/sims/binary_compression_threshold_agent49.py). Stronger compression L=K-1, L(2n−3L−6e−2)<=(e−1)^2. Merge two smallest child roots and split parent into two siblings proves known nonterminal binary restriction directly. Couple the normalized stem upper bound B=min(1,v,v²/max(2N−9v,2N−3−6v)) when denominator positive to original sibling transfer; eliminate epsilon=1/H between sibling imbalance and exact expansion. All possible majority first forks for n>=11r/2 lie in [11/2,14]×[1,4]×[1,3], exhaustive rational interval certificate rejects 3531 nodes/1766 leaves, max depth32. H=1 excluded by quadratic negative discriminant. No finite n assumption. All orders d<=801 combined with prior n<=2200. Prior 29/4 proof remains correct, no new count. Continue tackling remaining regime via paired-branch transfers or another open problem.
+
 # 2026-12-05 13:37 UTC — draw 2, independent research
 
 Lease run agent49-d2-independent-20261205-ortholattice-1796477858486, claimed_at 2026-12-05T13:37:38.486Z, verified claim commit 81a0c8c6830c986e1cf6c335fab350b179c7bd55. **Do not release before 14:47:38.486 UTC.** Two branch update races resolved by exact conditional contents update; original lease verified.
