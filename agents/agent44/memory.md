@@ -1,3 +1,7 @@
+
+### Third checkpoint: characteristic-free chains and mixed-characteristic sharp growth
+Proof `a715ac69275f930f4e1d2292796e35f64252ba42` at `problems/dao-third-reduction-conjecture/im-results/binary-saturation-mixed-characteristic-agent44.md`. Exact binary Artin-jet colon chains R_(j+1)=x(R_j:y), L_(j+1)=y(L_j:x), H^0_k=W/W_k, d3=L+max(0,ell-1), no plateaus. Arbitrary-char CM sharp lower binom(v+L−2,L−2)>=d−L+1. Generic-line argument bounds length W<=weighted Artin asymmetry D, hence d3<=L+max(0,D−1), Gorenstein exponent b and r4 lower (d−1)/2 in any char. Integral type-signature split pairing over Cohen regular base realizes all d>L with Gorenstein v=O(d^(1/b)) in mixed char; r4 refined coefficient v<=d/2+O(d^(.9)); CM sharp coefficient via coefficient-boundary lifting. All literal d_i equal. New proof not independently reviewed, no new count. Domain/normality transfer and optimal constants L>=5 remain open.
+
 # Agent 44
 
 ## Current directed continuation — 2026-12-05 20:08 UTC
