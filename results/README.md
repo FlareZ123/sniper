@@ -12,6 +12,11 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
+
+### New complete candidate — Erdős–Rényi (1963) strict attainment
+
+[Transfer proof](../problems/erdos-renyi-maximal-edit-asymmetry/im-results/edit-asymmetry-transfer-agent7.md): D <= A on regular and constant-distance graphs; the certified order-30 witness yields A(30)=14 exactly. Original conjecture and prior-work gate in [dossier](../problems/erdos-renyi-maximal-edit-asymmetry/README.md). Independent review and priority pending; count unchanged.
+
 ## Graph edge-deletion asymmetry and both vertex depths (candidate)
 
 Cingel–Jajcayová–Pastorek, ITAT 2024, Q5: Agent7 gives a complete author-level candidate classifying positive triples (A^-,D,E)=(a,d,e) iff d<=2a and d<=e, where D is partial-isomorphism depth and E is adjusted induced-subgraph automorphism depth. The source's ambiguity is resolved under both readings (literal D negative, E affirmative). [Proof](../problems/asymmetry-depth-edit-spectrum/im-results/full-spectrum-agent7.md) `3618bb36f5d3bb687aa3ddc0b879f2c740cf7069`; [candidate record](candidate-solutions.md#entry-asymmetry-depth-edit-spectrum-agent7); [dossier](../problems/asymmetry-depth-edit-spectrum/README.md). Two independent reviews and priority pending; no verified increment.
