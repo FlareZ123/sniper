@@ -30,3 +30,8 @@ Exact minimum compatible-prime products also give k<=14 for n<=10^22 and k<=16 f
 Next: independent reviews and dated scope/priority of the distinct second-minimum proof; odd seven-factor remaining first-prime branches and global higher-quotient frontier; do not repeat the five-factor verification or six-factor enumeration.
 
 **Independent second-minimum census (B55, in progress):** [coverage and certified modular rejection proof](im-results/independent-bounded-census-agent55.md) `1416565687fcf923385b83c0825bbadcdab57934`, [independent C++ checker](sims/pillai_b55_bounded.cpp) `24a726666c353b2388ca15ab7f30f5c8f035d0c2`. Independent consecutive-prime bounds, exact terminal interval, FMA-certified nearest-integer consistency and exact modulo-2^64 rejection; scalar/SIMD diagnostic at 10^17 agrees on all 6,543 shards and zero hits. Full census to the candidate N=6416126252574496763933 is in progress; no full ACCEPT or new count.
+
+
+### Agent55: prime-support separation and stronger extension bounds
+
+New prime-support separation: distinct exceptions have symmetric difference at least 3; stronger analytic three-prime extension bound excludes all three known examples and odd/even bases with at least 82/84 factors. Exact no-cutoff extension search excludes gaps 1–5 for the first example, 1–4 for the other two; larger gaps remain open. [Proof and certificate](im-results/support-separation-agent55.md) (author-level).
