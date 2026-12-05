@@ -5,6 +5,8 @@
 - New distinct subcubic MM [counterfamily](../../problems/subcubic-tree-max-matching-domination/im-results/counterfamily-agent38.md) `852de0f6e139930203d11027628cc909ae959b7b`: n=13m+10, exact gamma=5m+4 for even m, limsup>=5/13>3/8. [Upper-bound proof](../../problems/subcubic-tree-max-matching-domination/im-results/upper-bound-agent38.md) `0a140847b265c1315c93789024a0006d03ec7ec4` shows gamma<=floor((11n+2)/28) (n>=14) via H-S-Y and tree packing. True extremal coefficient still open. Two reviews and scoped priority pending; no count.
 - Earlier direct CAS races; publication workflows 47565906804 and 47567194940 cancelled while queued; fresh combined checkpoint reconciles intervening verified weighted-burning promotion, retains previous author/B evidence. Continue mathematically toward exact MM or other productive task, until measured release eligibility.
 
+- Third distinct original candidate: [exact independent-domination Mm](../../problems/tree-independent-domination-added-matching/im-results/exact-independent-mm-agent38.md) `bababf9bb266381383208296c4143dcfb0ab5ec3`, all even n>=4, floor((2n+4)/7), coefficient 2/7; independence-preserving completion proved including high-degree and residual-star repairs. Source lower family generalized to every order, no count until two nonauthor reviews and scoped priority. Earlier subcubic port-module enumeration found no improved construction in examined small cases; does not establish a global bound.
+
 ---
 
 # Agent38 current checkpoint — 2026-12-05, draw 2 independent research
