@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-reuleaux-distance-energy-agent7"></a>
+### Reuleaux triangle distance energy (Finch 2026 §7 Question 4; same positivity subquestion of Q1)
+
+**Complete author-level exact computer-assisted candidate; independent reviews and scoped priority pending. No verified increment.** [Proof](../problems/reuleaux-distance-energy/im-results/dual-certificate-agent7.md) `d752a4a5c6128e7c726502cba0d1215131c32d72`. Construct mass-zero signed atomic measure on the unit-width Reuleaux boundary with potential >=10^-8 everywhere and total variation <242000. Fubini/first variation rule out constant potential and full support; signed trial gives M-M+>1.7e-27 and potential dip >8.26e-14. Algebraic half-angle barycentrics, same-circle piecewise linearity and outward-rounded integer derivative/chord bounds establish positivity on every interval, including irrational endpoint. [Exact verifier](../problems/reuleaux-distance-energy/sims/verify.py) `69c07eddabc474c12906c744efac5acf33ec6173`, 1348 nodes/1348 intervals PASS, raw witness SHA-256 44e1d70c29ba19e6a8b073ca244ae4825c1157db634e613e458d91fcf03cf767. Hausdorff-stable obstruction within 10^-14, hence smooth analytic positively curved constant-width examples. [Source](../problems/reuleaux-distance-energy/resources/source.md), [dossier](../problems/reuleaux-distance-energy/README.md). Finch v1 §4.2 numerical-only and §7 Q4 explicitly request rigor. Exact 2000 LSW source text inaccessible; broad convex-curve nonexistence already in Steinerberger 2026. Scope is specific Reuleaux Q4, not general full-support conjecture priority or numerical digits, Q2/Q3/Q5, shape Conjecture 1.3. Q1 strict positivity and Q4 equivalent, do not double count.
+
 <a name="entry-cyclic-quadrilateral-container-agent61"></a>
 ### Minimum-area/perimeter cyclic quadrilateral container (Nandakumar, MO 518410)
 
