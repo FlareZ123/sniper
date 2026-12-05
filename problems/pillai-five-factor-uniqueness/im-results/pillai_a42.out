@@ -1,0 +1,5 @@
+2 {} max interval 0 total x 0 hits []
+3 {('prefix', 3): 2, ('prefix', 2): 4} max interval 0 total x 0 hits []
+4 {('prefix', 4): 6, ('prefix', 3): 15, ('prefix', 2): 2, 'terminal_intervals': 2, 'integer_pairs': 1} max interval 7 total x 9 hits []
+5 {('prefix', 5): 14, ('prefix', 4): 43, ('prefix', 3): 27, ('prefix', 2): 82, 'terminal_intervals': 71, 'integer_pairs': 37} max interval 31024 total x 36464 hits [(23492890653051, (3, 37, 43, 42307, 116341), 26)]
+PASS: independent fixed-quotient direct-last-prime census
