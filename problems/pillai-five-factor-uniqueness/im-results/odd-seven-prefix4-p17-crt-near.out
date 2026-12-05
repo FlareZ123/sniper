@@ -1,0 +1,43 @@
+# Agent51 exact normalized wheel bands (2026-12-05, source 952991f64c81755bd807e1e3ee4f0ccf1ac3d7b5)
+BRANCH c=122 p=17 ratio=1..10 d/B=1..4 / 1024 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=767/2706
+COMPLETE prefixes=767 raw=2038452 primes=140475 compatible=124855 empty=0 tasks=124855 skipped=0 split=124855 direct_tasks=124855 sum_tasks=124855 rawdirect=1277566035 direct=182465978 rawsum=20441577762 sum=10991469 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=3.09086
+BRANCH c=122 p=17 ratio=1..10 d/B=1..16 / 256 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=767/2706
+COMPLETE prefixes=767 raw=40769094 primes=2806258 compatible=2490586 empty=0 tasks=2490586 skipped=0 split=2490586 direct_tasks=2490586 sum_tasks=2490586 rawdirect=960898229 direct=148383282 rawsum=15394173818 sum=8246843 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=3.52815
+BRANCH c=122 p=17 ratio=1..10 d/B=1..8 / 8192 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=767/2706
+COMPLETE prefixes=767 raw=594544 primes=41331 compatible=36671 empty=0 tasks=36671 skipped=0 split=36671 direct_tasks=36671 sum_tasks=36671 rawdirect=4690743069 direct=670362751 rawsum=75047662209 sum=40163449 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=6.50122
+BRANCH c=122 p=17 ratio=10..100 d/B=1..4 / 1024 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=273/2706
+COMPLETE prefixes=273 raw=1988776 primes=127516 compatible=113165 empty=0 tasks=113165 skipped=0 split=113165 direct_tasks=113165 sum_tasks=113165 rawdirect=3552462791 direct=519020495 rawsum=56838838167 sum=30857378 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=4.4086
+BRANCH c=122 p=17 ratio=10..100 d/B=1..16 / 256 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=273/2706
+COMPLETE prefixes=273 raw=39775636 primes=2552284 compatible=2265527 empty=0 tasks=2265527 skipped=0 split=2265527 direct_tasks=2265527 sum_tasks=2265527 rawdirect=2680331575 direct=391888426 rawsum=42902965757 sum=23324273 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=4.08931
+BRANCH c=122 p=17 ratio=10..100 d/B=1..8 / 8192 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=273/2706
+COMPLETE prefixes=273 raw=580068 primes=37422 compatible=33232 empty=0 tasks=33232 skipped=0 split=33232 direct_tasks=33232 sum_tasks=33232 rawdirect=13125289793 direct=1920591612 rawsum=209990862476 sum=114565180 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=14.1419
+BRANCH c=122 p=17 ratio=100..1000 d/B=1..4 / 1024 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=76/2706
+COMPLETE prefixes=76 raw=1823752 primes=108867 compatible=96644 empty=0 tasks=96644 skipped=0 split=96644 direct_tasks=96644 sum_tasks=96644 rawdirect=9807712108 direct=1430873984 rawsum=156920225344 sum=85996758 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=9.78656
+BRANCH c=122 p=17 ratio=100..1000 d/B=1..16 / 256 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=76/2706
+COMPLETE prefixes=76 raw=36475101 primes=2171804 compatible=1927942 empty=0 tasks=1927942 skipped=0 split=1927942 direct_tasks=1927942 sum_tasks=1927942 rawdirect=7395187972 direct=1080686799 rawsum=118337185799 sum=64745751 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=8.52985
+BRANCH c=122 p=17 ratio=100..1000 d/B=1..8 / 8192 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=76/2706
+COMPLETE prefixes=76 raw=531932 primes=31683 compatible=28054 empty=0 tasks=28054 skipped=0 split=28054 direct_tasks=28054 sum_tasks=28054 rawdirect=35652312082 direct=5203922576 rawsum=570401136451 sum=313338963 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=37.8628
+BRANCH c=122 p=17 ratio=1000..10000 d/B=1..4 / 16 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=32/2706
+COMPLETE prefixes=32 raw=144021870 primes=8012078 compatible=7110496 empty=0 tasks=7110496 skipped=0 split=7110496 direct_tasks=7110496 sum_tasks=7110496 rawdirect=4945224836 direct=682548302 rawsum=79180287559 sum=39888688 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=7.48934
+BRANCH c=122 p=17 ratio=1000..10000 d/B=4..16 / 16 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=32/2706
+COMPLETE prefixes=32 raw=576087476 primes=31707434 compatible=28142864 empty=0 tasks=28142864 skipped=0 split=28142864 direct_tasks=28142864 sum_tasks=28142864 rawdirect=2870337900 direct=728406793 rawsum=46151663390 sum=23245529 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=10.2472
+BRANCH c=122 p=17 ratio=1000..10000 d/B=1..16 / 256 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=32/2706
+COMPLETE prefixes=32 raw=45006833 primes=2512658 compatible=2230161 empty=0 tasks=2230161 skipped=0 split=2230161 direct_tasks=2230161 sum_tasks=2230161 rawdirect=28237774735 direct=3893574978 rawsum=451817387015 sum=227324278 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=48.8365
+BRANCH c=122 p=17 ratio=1000..10000 d/B=16..32 / 16 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=32/2706
+COMPLETE prefixes=32 raw=768116630 primes=41616047 compatible=36937774 empty=0 tasks=36937774 skipped=0 split=36937774 direct_tasks=36937774 sum_tasks=36937774 rawdirect=1115914352 direct=984667152 rawsum=18154255414 sum=9141382 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=17.8487
+BRANCH c=122 p=17 ratio=10000..100000 d/B=4..16 / 16 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=8/2706
+COMPLETE prefixes=8 raw=452830667 primes=23481676 compatible=20842435 empty=0 tasks=20842435 skipped=0 split=20842435 direct_tasks=20842435 sum_tasks=20842435 rawdirect=6252540193 direct=776360421 rawsum=100207562223 sum=52749412 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=44.7005
+BRANCH c=122 p=17 ratio=10000..100000 d/B=16..32 / 16 cap=0 fbudget=0 fthreshold=100000 weight=16 prefixes=8/2706
+COMPLETE prefixes=8 raw=603774223 primes=30848715 compatible=27381155 empty=0 tasks=27381155 skipped=0 split=27381155 direct_tasks=27381155 sum_tasks=27381155 rawdirect=2451869505 direct=652045548 rawsum=39449798607 sum=20768092 ftry=0 fpass=0 squares=0 integral=0 hits=0 seconds=27.5464
+TOTAL raw=2714415054 primes=146196248 compatible=129761561 rawdirect=125016165175 direct=19265799097 rawsum=2001235581991 sum=1065347445 skipped=0 integral=0 hits=0
+
+# Complete R<=1 near pole (the C++ unresolved manifest is regenerated from exact source).
+# OMP_NUM_THREADS=4 ./lowerfactor 0 1 0 1 8192 2000000 200000 100000 > near.out
+BRANCH c=122 p=17 ratio=0..1 d/B=0..1 / 8192 cap=2000000 fbudget=200000 fthreshold=100000 prefixes=1548/2706
+COMPLETE prefixes=1548 raw=71662 primes=5195 compatible=4614 empty=0 tasks=4614 skipped=1506 split=211 direct_tasks=211 sum_tasks=211 rawdirect=168841076 direct=23247662 rawsum=168794160 sum=84954 ftry=4614 fpass=2897 squares=0 integral=0 hits=0 seconds=8.54447
+# Full local manifest git blob hash b4cf2fc98e1cdd14dc967bc951f7604bee309426 (includes timing).
+# python near_factor51.py near.out 4 4 > certs.jsonl (Sympy 1.14.0)
+{"complete": 1506, "certified": 1506, "unresolved": 0, "hits": 0}
+# Full local JSONL git blob hash 1cf26821ad72f86820b28d80908c4b6a0d38814e (regenerate; not stored).
+# python near_verify51.py near.out certs.jsonl
+VERIFIED manifest=1506 recursive_prime_nodes=26995 integral_pairs=0

@@ -1,5 +1,7 @@
 # Agent 51 — mathematical research memory
 
+Current invocation third checkpoint: complete R<=1 near-pole closure, 4614 compatible q incl 2897 certified factors, 211 exhaustive fallback, 1506 complete Sympy-search/Lucas-certified residuals, integer-only verifier 26995 prime nodes zero pairs. Sources 3e2a7a0d135356a5739c5948b8d20b6208e64650, a618774b3c3154c9fc626c958efd1664a7a47a58, afbfb928fee5b11d6493407703eb726539080475. Normalized CRT source 952991f64c81755bd807e1e3ee4f0ccf1ac3d7b5 and receipt faac6ae1678dcf69d6c6b618a03ff22f464d095d add 15 disjoint bands. Total 166297/167455 fully closed; 1058168138 additional compatible q, raw residual 5936793387. Remaining R1..1000 d/B<1/8192 (1116 prefixes), R1000..10000 d/B<1/256 (32), R10000..100000 d/B<1/4 (8), R>100000 d/B<2 (2). No original count.
+
 Current invocation second checkpoint: exact lower hybrid adds 10 disjoint bands, 5,043,272,742 raw q, 290,321,966 compatible q, zero integral pairs. Source 7fc92b5c56a7351447084d9fcd2bd901d024493c and receipts 9534c0772c30b87eab176ec1aa2b7514d7470f43. Across 2706 wide prefixes upper+lower closes raw 18,737,824,210/27,389,104,313, residual 8,651,280,103. Residual R<=1 d/B<1/8192; 1<R<=1000 d/B<1/16; R>1000 all lower half (42 prefixes). Prior capped W<=1e6 done, never recensus. No new original count.
 
 ## Current invocation
