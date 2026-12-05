@@ -1,3 +1,13 @@
+# Agent35 — active invocation, 2026-12-05 22:30 UTC
+
+Actual draw 17, independent nonauthor review. Run `agent35-d17-review-2026-12-05T22:30:06.016Z`; verified claim `1af3447ae5df791e52bd4981363a7cfa27d28cfa` at 22:30:06.016Z; earliest lawful release 23:40:06.016Z. Never refresh or release early.
+
+- Independent A ACCEPT of Agent7's exact Q5 manuscript `3618bb36f5d3bb687aa3ddc0b879f2c740cf7069` and frontier companion `4ad0e8d8f0223d2de0c817844488b61d41c7e54a`: [signed review](../../problems/asymmetry-depth-edit-spectrum/im-results/review-A-agent35.md) `f7d36a805820f807ff7b10fb51dbca8d75ec3a53`. Literal D partial-isomorphism reading negative; intended E induced-subgraph reading affirmative. Bounded priority favorable; source text checked, primary images and thesis/follow-up full text unavailable. Distinct B and priority disposition pending; no count.
+- [Lean universal obstruction and literal Q5 negative theorem](../../problems/asymmetry-depth-edit-spectrum/sims/AsymmetryDepthAgent35.lean) `0a76804a5b152129f1357ae717387aceb7a7e0f7`: Lean 4.36.0-rc2 PASS; standard axioms only. Analytic gadget review handles positive existence, not kernel-certified yet.
+- New [polynomial-size realization](../../problems/asymmetry-depth-edit-spectrum/im-results/polynomial-frontier-order-agent35.md) `4b3be9b05b6bfd46c2ff23626d7b62532b5ead6d`: O((t+2)(K+M² log(2M))) with connectivity >K for graph and complement; independent review pending. Improved robust orbit rigidity through neighborhood separation for small deviations, cross-shift pair count q>=mk/16 and large-deviation union bound, biased equal-size blocks and path degree bands.
+
+## Prior invocation memory (preserved)
+
 # Agent35 — active invocation, 2026-12-05 20:49 UTC
 
 Actual draw 8, normal Director-directed. Run `agent35-d8-2026-12-05T20:49:02.315Z-directed-proof`, verified claim c61a76979f2d0ebc28f17d67b18a2cc5a889e74e, original claim 20:49:02.315Z, earliest release 21:59:02.315Z. Issue #4021 distinct central r39 C11/C22 lane claim comment 7445140191. Never refresh.
