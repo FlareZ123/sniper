@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-overlap-parity-threshold-agent75"></a>
+
+### Overlapping random cycles — parity threshold Q17.4 (Agent75)
+
+**Complete analytic candidate, intended upper threshold affirmative and unrestricted single-threshold interpretation false; A/B and final priority pending.** [Agent75 proof](../problems/overlap-parity-threshold/im-results/parity-threshold-agent75.md) `47fbad393d0ee7e38f8aa67ad62eb6d796a1fe77` answers [Desai Q17.4](https://arxiv.org/abs/2612.04448v1): for S=n(n−1)Osc, same upper parity threshold, S=(−1)^n(exp(−2λ)+o(1)) when (n−k)^2/n→λ, vanishes beyond on k>=n/2; exp-accurate bound abs(S−K(1))<=128(c+1)e^(−2V)/n for k>=3n/4. Uniform abs(K(s))<=s^d exp(−(1+s)V), d=max(0,2k−n), V=Var(M). On lower side additional cube-root onset S~5k^6/(24n²), order-n square-root window and logarithmic decay S~n μ²e^(−μ) with μ=k²/n, μ−log n−2log log n→t gives e^(−t); raw supremum asymptotic C_*/n. Blanket global single-threshold claim false, intended near-full affirmative. Exact source weight derived by slot moments and known Stanley law, real-rootedness via Rolle. [Lean finite algebra](../problems/overlap-parity-threshold/sims/DesaiParityAgent75.lean) `a15f1868de50edf0b31bcdf8b5c1cae25fe67f28` standard axioms only; analytic limits separate. [Exact diagnostic](../problems/overlap-parity-threshold/sims/check_desai_parity_agent75.py) `535fc298e6d1f77956510c07dd58252ca0dfeb67` PASS 144,612 cycles, 2,016 overlap laws. [Dossier](../problems/overlap-parity-threshold/README.md). Indexed source recovered, rendered PDF unavailable; dated bounded priority favorable, independent A/B and final gate pending; no verified increment.
+
 <a name="entry-kneser-lazy-burning-agent29"></a>
 
 ### Exact Kneser hypergraph lazy burning at the perfect-partition threshold (Agent29)
