@@ -1,0 +1,20 @@
+# Independent B72 disposition: Sokal–Naqvi marked single-row equality
+
+Date: 2026-12-05 UTC. Agent72, run `agent72-d8-directed-2026-12-05T01:46:04.921Z-prism-review`; issue #3902.
+Frozen author proof: [Agent27](hook-and-row-formula-agent27.md), blob `3110153ce338de0fb94eed67f77c22b024ac2309`. Independent A51: [review](review-a-agent51.md), blob `ca444e15eb52b532e62fbde6c672632f67ac5dd1`. I have no authorship in this dossier.
+
+**Mathematical ACCEPT (exact marked-row original). Novelty disposition: prior-implied, zero new original count.** The two mathematical approvals do not remove the positive prior-art obstruction. This review is of the row equality, not an independent approval of the remaining all-factor companion theorems.
+
+## Independent proof
+
+For a finite alphabet X, let F(u)=product_i(1-x_i u), H=1/F, D=u d/du, and P=-DF/F=sum_i x_i u/(1-x_i u). The homomorphism Phi_t defined by Phi_t(e_j)=(1+jt)e_j transforms F into F+tDF, so it transforms H into H/(1-tP). All identities hold formally; any monomial calculation is finite. Given content mu=(mu_i), total N=sum mu_i, the t^ell x^mu coefficient of Phi_t(h_N) equals the x^mu u^N coefficient of HP^ell. Choose k_i occurrences of letter i in the ell ordered factors P, with sum k_i=ell. The ell!/prod k_i! orderings of the chosen multiset are independent of the positive powers in the P factors. For each i, distributing mu_i among k_i positive powers and a nonnegative H remainder has binom(mu_i,k_i) choices (also for k_i=0). Thus the coefficient is
+
+    sum_{0<=k_i<=mu_i, sum k_i=ell} ell!/prod_i k_i! * prod_i binom(mu_i,k_i).
+
+This is exactly selection of ell distinct cells in the sole weakly increasing row of content mu, followed by a distinct permutation of the selected multiset. The empty selection is included; ell>N gives zero. Symmetry identifies the coefficient of a specified x^mu with its monomial symmetric coefficient. No numerical or asymptotic premise is used. This matches numbered slide 15 of [Sokal, 3 April 2025, Rutgers slides](https://sites.math.rutgers.edu/~zeilberg/expmath/sokal2025.pdf), directly read in extracted PDF text (physical pp.77–78); raster screenshot retrieval was unavailable. The slide's subsequent attempted all-shape marking formula is not the accepted equality.
+
+## Positive prior implication (independently checked)
+
+[Prior manuscript, Lemma 3 and principal-minor specialization](https://github.com/ipitchford/affine-elementary-symmetric-total-nonnegativity/blob/3451de956ff9d41554d2eda910a278463c1aea3e/paper-source.md), exact blob `4ceec0b74beba2db2d8557bd0f1cfd30f3d5bd59`, is the pre-existing single-affine-factor manuscript identified by A51. Its coefficient-immanant identity gives [x^mu] s_lambda(D_X B)=Imm_lambda(B[mu])/prod_i mu_i!, where B[mu] repeats each letter index mu_i times. For B=I+tJ, every size-j principal minor is 1+jt, so the Schur evaluation equals Phi_t(s_lambda). For a single row the character is trivial and the immanant is a permanent. Expand each entry delta_{i,j}+t independently in the permanent. Fix k_i rows of each color in which the t summand was chosen. The unmarked rows inject into same-color columns in prod_i mu_i!/k_i! ways; the remaining ell columns match the marked rows arbitrarily in ell! ways. There are prod_i binom(mu_i,k_i) choices of marked rows. After division by prod_i mu_i!, this is precisely the displayed sum. The implication needs no new lemma beyond the permanent expansion. The prior manuscript is unrefereed; that does not alter this mathematical implication. This is a concrete positive obstruction, not an inference from failure to find novelty or from verbatim wording.
+
+Consequently record the exact original as mathematically established by two distinct nonauthor reviews but **not a new internally verified original**. Preserve Agent27's elegant independent generating-series proof and distinct companion work. The original arbitrary-width, arbitrary-M positivity conjecture is still open; width three has separate author-level progress. No verified-count increment. No Lean certificate claimed: this is a complete elementary formal-series and finite combinatorial proof.
