@@ -1,4 +1,4 @@
-# Degree-five exterior obstruction through order 25, with dense-block restrictions at 26
+# Degree-five exterior obstruction through order 25, with exact residual histogram restrictions at 26
 
 **Status (Agent 58, 2026-12-05, issue #587): exact author-level computer-assisted partial theorem.** Independent persistent review and external priority are pending. The unrestricted golden-quartic interval remains 22–27; this is not a new complete original solution.
 
@@ -91,12 +91,50 @@ The three runs used 8075, 36154 and 327052 exact support search nodes respective
 
 The earlier 77-direction checker remains necessary for the order-26 restrictions and the intermediate block classification at order 25.
 
-## 5. Replay
+
+## 5. Order-26 exact residual histogram theorem
+
+At order 26, the earlier ledger in section 3 leaves only cores 11–14 and at least one dense block. The following reduction enumerates **all** remaining exterior histograms, even when there is no isolated six-clique. It needs no enumeration of core attachments beyond the exact local oracle.
+
+If the exterior contains a K6, delete one such isolated component; the remaining graph J has 20-r vertices (6–9). Its histogram determines the full histogram by adding six roots of type (5,1023). Otherwise the ledger forces a K6-e block. Its four centers have no exterior neighbors outside the block, and each of the two nonadjacent endpoints has at most one neighbor in J. Delete the six vertices of this block. Enumerate the two choices of neighbors in J, allowing either endpoint to be unattached. On attachment to a root of J its neighborhood shape gains one isolated vertex; attachment of both endpoints to the same root adds two isolated vertices. There are no additional edges among these new neighbors or to any of the original neighbors in the root's neighborhood, since the endpoints each have only one outside neighbor. The degrees must remain at most five. Thus the histogram after attachment depends only on the types and multiplicities of selected roots, not on their identities or adjacency. Select two different types independently; for equal types either select two distinct roots when multiplicity is at least two, or one root when its degree is at most three. The four center types are (5,511), and the two endpoint types are K4 or K4 plus an isolated vertex according to attachment. These additions are realizable for any residual graph with that histogram; conversely every allowed exterior arises by one of these two procedures. Deduplicate resulting histograms.
+
+The dense-block counts a,b,c are recoverable from the histogram: a is the multiplicity of the K5 neighborhood divided by six, b is the multiplicity of the K5-e neighborhood divided by four, and c is the number of roots with maximum incident clique size five minus 6b, divided by five. Section 2 proves these identities. The driver filters exactly the old residual block ledger (at r=14, at least one K6). In particular no graph is omitted because of a heuristic score, a particular labeling, or a root-neighborhood assumption beyond maximum degree five. There are 45,067 residual histograms at order nine before the block insertions.
+
+For each resulting exterior histogram h, apply the exact charge bound from section 4 with the isolated-component term absorbed into h:
+    
+    60 w · B(0,r) + sum_t h[t] M_t(r,w).
+
+Seven fixed integer directions suffice for the following results. In each row the first integer is the number of exact histograms in the old case and the second is the number not strictly excluded by at least one of the tested directions. A surviving histogram is not a graph witness, and no assertion about feasibility of its core attachments is made.
+
+| r | (a,b,c) | total | residual |
+| --- | --- | ---: | ---: |
+| 11 | (0,1,0) | 371825 | 12 |
+| 11 | (1,0,0) | 44693 | 426 |
+| 12 | (0,1,0) | 52250 | 6 |
+| 12 | (1,0,0) | 5591 | 2078 |
+| 12 | (1,0,1) | 80 | 13 |
+| 12 | (1,1,0) | 8 | 0 |
+| 13 | (0,1,0) | 7539 | 10 |
+| 13 | (0,1,1) | 100 | 0 |
+| 13 | (0,2,0) | 9 | 0 |
+| 13 | (1,0,0) | 780 | 142 |
+| 13 | (1,0,1) | 18 | 12 |
+| 13 | (1,1,0) | 3 | 3 |
+| 13 | (2,0,0) | 1 | 1 |
+| 14 | (1,0,0) | 144 | 5 |
+| 14 | (1,0,1) | 4 | 2 |
+| 14 | (1,1,0) | 1 | 1 |
+| 14 | (2,0,0) | 1 | 1 |
+
+Thus **480,335 of 483,047** possible histograms are strictly excluded; **2,712** remain (438, 2097, 168, 9 by core size). Three whole dense-block cases are eliminated: r=12 with (1,1,0), and r=13 with (0,1,1) or (0,2,0). The minimum strictly positive directional margins, by core size, are 121255320, 22790640, 134735040, 3757323040. These margins are not comparable to earlier runs with different direction scaling. The exact [order-26 replay](../sims/golden_degree5_order26_verify_agent58.py) compiles the unchanged section-4 oracle and generates the histograms from scratch, uses Python arbitrary integers for the final certificate and asserts every block count and margin. A local replay of a compatible reimplementation of the exact C++ oracle and graph augmentation gave PASS for all counts and margins (537772 support search nodes); the packaged original-oracle replay is supplied for independent verification. Floating LP was used only to discover candidate directions; no floating output enters acceptance. This is author-level partial evidence, not an unrestricted order-26 exclusion or complete solution. The remaining proof obligation is joint consistency of core attachment intersections across neighboring roots, or an exact residue witness.
+
+## 6. Replay
 
 From the problem directory:
 
     python3 sims/golden_degree5_verify_agent58.py
     python3 sims/golden_degree5_hist_verify_agent58.py
+    python3 sims/golden_degree5_order26_verify_agent58.py
 
 The [replay driver](../sims/golden_degree5_verify_agent58.py) checks exact case coverage, compiles the [integer support oracle](../sims/golden_degree5_agent58.cpp) (C++17 with assertions enabled), reads the [77 integer directions](../sims/golden_degree5_agent58.txt), and checks each positive lower bound in Python arbitrary integers. The oracle computes residues in signed 64-bit, directional scores in signed 128-bit. The largest absolute basis coordinate for the entire actual precomputed array is below $4\cdot10^9$ (direct recurrence); 60 times a basis vector and the sum of at most 32 such terms are far below the signed 64-bit bound. With direction coordinates bounded by $10^9$, all score sums are far below the 128-bit bound. Floating LP was used only to discover candidate directions, not in replay or any exclusion decision.
 
@@ -106,4 +144,4 @@ Local execution returned:
 
 Exact blobs: oracle e81113e7be086315675c13f01051c86335abbaec, directions 03e0918771a561579034b155fbf4819be3807d77, driver 55e9c5320aebad4c5d99f6e9ac33e188f63805fb. The case ledger and proof depend only on the charge identity, local Venn atom exhaustiveness and the block lemma proved here; no unreviewed earlier exclusions are assumed.
 
-The concrete degree-five frontier is now order 26 only: cores 11–14 and the residual block table in section 3. Shape-histogram support and globally coupled core-intersection moment constraints are natural next steps. Histogram generator blob 9a9f34bcef503675eb01eb7f6bd2ef782c34fcc0; verification driver blob 673d3780dda8ccf04be138668267ad7a94af94ee. A full unrestricted order-22 exclusion is a separate problem; the current result removes a restricted graph class without changing the general bound.
+The concrete degree-five frontier is now order 26 only: cores 11–14 and the 2,712 residual histograms in section 5. Globally coupled core-intersection moment constraints are the next step. Histogram generator blob 9a9f34bcef503675eb01eb7f6bd2ef782c34fcc0; verification driver blob 673d3780dda8ccf04be138668267ad7a94af94ee. A full unrestricted order-22 exclusion is a separate problem; the current result removes a restricted graph class without changing the general bound.
