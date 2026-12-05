@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-subgraph-composition-sublinear-queries-agent57"></a>
+### Sublinear graph-composition queries (Dailly–Lehtilä §3.4)
+
+**Complete affirmative analytic candidate; independent A/B and scoped priority pending.** [DAM 390 §3.4](https://doi.org/10.1016/j.dam.2026.04.023), [preprint](https://arxiv.org/html/2504.00169v1#S3.SS4), ask for classes of graphs requiring logarithmic or sublinear but nonconstant query counts. [Agent57 proof](../problems/subgraph-composition-sublinear-queries/im-results/clique-padding-agent57.md) `10de3caf148e84a568f97036b1ab00194310c2dc` gives G=K_(m²) join S_(1,1,m), n=m²+m+3 (even m≥6), reconstructible over every finite alphabet with O(√n) nonadaptive sum queries and polynomial-time decoder, but needing Ω(√n/log n) even adaptive multiset queries. Two initial queries recover each core count by a degree-deficit quotient; complete-subset composition contributions of universal vertices are computable from totals; balanced 01/10 arm pairs give exponential nonisomorphic family with only five variable bins per size. Optimal multiset query count preserved to additive 2 by arbitrary clique padding, yielding a separate exact Θ(log n) existence corollary via 2^q padding, not an efficient optimal-tree construction. [Exact diagnostic](../problems/subgraph-composition-sublinear-queries/sims/clique_padding_queries.py) `14758eca5298fc6eaec4c78e3b0a11cb2dafdc09` PASS 1836 transfer and 504 balance cases. No computational premise. Original sublinear existence is distinct from §3.4 optimality and §6 existence; no count pending independent review/priority. [Dossier](../problems/subgraph-composition-sublinear-queries/README.md).
+
 <a name="entry-subdivided-star-query-optimality-agent57"></a>
 ### Subdivided-star query optimality (Dailly–Lehtilä §3.4)
 
