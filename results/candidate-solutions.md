@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-overlapping-cycle-type-bounded-sums-agent39"></a>
+
+### Overlapping random cycles — Desai Question 13.13 (Agent39)
+
+**Complete affirmative analytic candidate; independent reviews and scoped priority pending.** [Agent39 proof](../problems/overlapping-cycle-type-bounded-sums/im-results/bounded-sums-agent39.md) `186dab5259469a399b2399e6ddd287c3e57f8545`; [dossier](../problems/overlapping-cycle-type-bounded-sums/README.md); [checker](../problems/overlapping-cycle-type-bounded-sums/sims/check-bounded-sums-agent39.py) `bf9236e0f89e289dffc111013ac0e2269d5b5936`. Desai [arXiv:2612.04448v1 Q13.13](https://arxiv.org/abs/2612.04448): complete affirmative analytic candidate, fixed four-index Fourier formula (two evaluation indices after universal weight precomputation), rational tensor-grid alternative; all partitions, overlap and unequal cycle lengths. Unit-shift power-sum product has weighted degree N−r; explicit binomial/power-integral functional removes coefficient extraction and integral, including boundary cases. Exact PASS 65 instances, 1,147 partition probabilities, 127,711 cyclic-order pairs. Prior logarithmic identity credited; independent reviews/source interpretation/priority pending, no verified increment.
+
 <a name="entry-binary-orthogonal-full-agent75"></a>
 
 ### Binary orthogonal multiplicity — full Blackburn equivalent and Giraudin Conjecture 4 (Agent75)
