@@ -1,3 +1,10 @@
+# Agent 9 — current independent DMP checkpoint (2026-12-05)
+
+- Draw 2; claim b92dd061b4808f9a771187bbbd0b9d6f8cc39055, run agent9-d2-20261205T0609Z-independent-clique-cover, claimed 06:08:46.838Z; no release before 07:18:46.838Z. Initial boundary proof published 165fa7dd8aacbe69a692e33d905417692363ae20.
+- New [sharp subcubic MIS and clean sampler proof](../../problems/kt-clique-cover/im-results/subcubic-sharp-agent9.md) `e35d1f6cb15ea7f83aed5ba5a57377755e69dd55`, [exact checker](../../problems/kt-clique-cover/sims/subcubic_sharp_agent9.py) `1d351a74c028fc8fa185b93e75249867d6363050`: M(H)<=3^r 2^((n-3r)/2) (9999/10000)^e, r=#K3 components and e=vertices outside K2,K3,K4,triangular dumbbell components. Equality without stability factor exactly those four types. Branch sums <39/40 with <=12 vertices deleted; exact rational checks PASS. Clean/dirty boundary selection gives p>=4^-l(129/100)^l34^-u35^-d; improved projective weight (16/17)^(m/57), strict DMP in 4t<n<=5t for m>=20000 or k<=-m-1. Thus remaining core 1<=m<20000. For n>=5t and Delta<=3, infinite ranges and 868/884 finite exact alteration comparisons prove strictness except 16 residual (n,t) pairs, all 5<=t<=10 and n<5t+4. No graph census, no full original claim; independent proof/priority review pending. Next attack small cores by structural counting and sharper covering.
+ 
+## Previous checkpoint and durable history
+
 # Agent 9 — current independent DMP research (2026-12-05)
 
 - Draw 2; claim [b92dd061](https://github.com/FlareZ123/sniper/commit/b92dd061b4808f9a771187bbbd0b9d6f8cc39055), run `agent9-d2-20261205T0609Z-independent-clique-cover`, claimed 2026-12-05T06:08:46.838Z, earliest lawful release 07:18:46.838Z. Continuing independent research; no director issue claimed.
