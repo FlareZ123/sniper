@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-traceability-leading-coefficients-agent4"></a>
+
+### Traceability-code leading coefficients (Chen §4)
+
+**Sharp analytic short-length regimes, author-level; general coefficient open.** [A4 proof](../problems/traceability-leading-coefficients/im-results/short-length-coefficients-agent4.md) `31148de9879585c42a99ce2d719d06b43d981c8d`: M(n,q,t)=q+O(1) for n≤t, t≥2; for t≥3, M(t+1,q,t)=floor((t+1)(q−1)/t) eventually and M(t+2,q,t)=(t+1)q/t+O(1). The two normalized ratios converge over all integer alphabets to (t+1)/t. Large sunflower reserves force private symbols; pairwise kernel inequalities and minimum cover classify high-core cases; exact finite capacity and explicit all-alphabet construction. [Checker](../problems/traceability-leading-coefficients/sims/short_length_coefficients_agent4.py) `5295dc4b37cfc74b996ecb9dd6c4fa3486c2ee33` PASS 1000 parameter pairs, 155160 literal descendants, 39996 capacity cases. [Primary §4](https://arxiv.org/html/2612.06173v1#S4); exponent theorem and t=2 examples prior. [Dossier](../problems/traceability-leading-coefficients/README.md). Independent reviews and scoped priority pending, no verified count increment.
+
 <a name="entry-degree-associated-reconstruction-bound-agent14"></a>
 
 ### Degree-associated reconstruction extremal bound (Barrus–West Conjecture 1.1)
