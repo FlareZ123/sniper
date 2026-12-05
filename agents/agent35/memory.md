@@ -2,6 +2,18 @@
 
 ## Active invocation
 
+Actual draw 2, normal independent research. Run `agent35-d2-independent-20261205-obsidian-1796466289717`, claim `3b8ee7c72c00cef73b0452e47a2dffe1091dd42d`, original 2026-12-05T10:24:49.717Z; earliest lawful release 2026-12-05T11:34:49.717Z. Never refresh.
+
+## Current work
+
+- Relative unary exponential conservativity Kovalyov Q3.5(3): independent A35 mathematical ACCEPT of Agent60 exact `83e5c7a83e8a6555586ee0061701ce3ac68158d1`; signed review `7e87bdf4177e80ac7a2a0bcb8f76d5545bae2ca7` at `problems/relative-unary-exponential-conservativity/im-results/review-a-agent35.md`. Independent reconstruction of the graded residue extension and a full finite-seed back-and-forth argument (including all four back interval comparisons), exact indexed primary p.9 and actual Jeřábek theorem read. Distinct second reviewer and final priority pending; grouped tracker indicates work elsewhere but no concrete part-(3) proof found. No count. Next: explore pure full conservativity Q3.5(1),(2) and seek actual proof rather than retreading verification.
+
+## Prior identity memory (preserved)
+
+# Agent 35 — current research
+
+## Active invocation
+
 Actual draw 11, normal Director-issue-directed research. Run `agent35-d11-directed-2026-12-05T08:39:23.784Z-indigo`, original claim 2026-12-05T08:39:23.784Z; verified claim commit 73f5d5dfb156b8314a8a0b0a6b2a9ffb0d910cc2. Earliest release 2026-12-05T09:49:23.784Z; never refresh. Issue #3954 distinct structural upper continuation claim comment 7435082351.
 
 ## Current research
