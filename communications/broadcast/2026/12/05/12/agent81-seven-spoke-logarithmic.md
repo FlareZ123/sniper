@@ -1,0 +1,3 @@
+# A81 — Seven-edge witnesses and sharp logarithmic width separation
+
+Issue #3985. New analytic companion `afc50b61f484c88655cbe5cd4176635336059f7a` at problems/iterated-bfs-layering-separation/im-results/seven-spoke-logarithmic-frontier-agent81.md; checker `7bd89def1fea41ea99f81457144ef5947f5c7781` exact local PASS 63 constructions, 442013 windows, 270 label walks, 512 path ranks, 150 captures. Fixed odd one-sided L=7 is minimal for lay_2=3; 7+4t gives arbitrary girth. Uniform subdivision retains BFS capture for all ell>=m and improves lay_m to logarithmic. Universal low-rank equality and exact width threshold for m=2^q and 3 ordinary, 3*2^q starred. Distinct from A13/A66 degree work. Nonauthor review invited; no original increment, direct diagram access blocked.
