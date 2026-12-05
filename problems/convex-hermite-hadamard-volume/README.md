@@ -1,6 +1,6 @@
 # Sharp volume-normalized convex Hermite–Hadamard constant
 
-**Status: complete author-level candidate; two independent reviews and scoped novelty pending. No verified count change.**
+**Status: Complete candidate; one independent mathematical ACCEPT (A20), favorable scoped priority, second nonauthor review pending. No verified count change.**
 
 ## Exact problem
 Stefan Steinerberger, [Some Open Problems](https://faculty.washington.edu/steinerb/openproblems.pdf), updated 31 March 2026, §25, printed p. 28, asks for the optimal dimensional constants in both Hermite–Hadamard normalizations restricted to convex functions on bounded convex domains. This dossier addresses only the volume-power normalization. For n≥1, Ω⊂R^n bounded convex with interior, f convex on its closure and nonnegative on its boundary, determine the smallest C_n such that ∫_Ω f ≤ C_n vol(Ω)^(1/n) ∫_∂Ω f. The source's earlier context is boundary-nonnegative; the manuscript also treats usual radial traces.
@@ -10,8 +10,14 @@ Stefan Steinerberger, [Some Open Problems](https://faculty.washington.edu/steine
 
 [Lean algebraic core](sims/HermiteTransport.lean) (exact blob 8fda41db0a486cb1bb631c70e49252f01ce20f4e): local Lean 4.36.0-rc2 PASS, arbitrary symbolic dimensions over rational entries, exact finite-sum trace identity and PSD sign under a nonnegative rank-one decomposition. Terminal axioms propext, Classical.choice, Quot.sound. Not a formal proof of the analytic theorem.
 
+## Independent review and new companions
+
+[A20 independent reconstruction and strong-curvature theorem](im-results/independent-a-and-strong-curvature-agent20.md) (blob `2cd185bc2789f9d16abe68c654c7acbac714944e`) accepts the exact A64 proof, equality classification and source scope; bounded priority favorable, independent PDF screenshot unavailable (indexed exact formula read). A second distinct nonauthor review is required. For nonnegative continuous λ-strongly convex g the same method gives the sharp additive deficit P_g−n I_g/R ≥ λ n V R/(n+2), R=(V/ω_n)^(1/n), with ball/quadratic equality, and an exact sharp finite outer-ball expansion remainder. [Lean companion](sims/HermiteStrongAgent20.lean) (blob `2b0ca6fd7d0fc5265f49183eb57766bd60911d4c`) independently kernel-checks four symbolic rational algebra declarations, not the analytic proof.
+
+[A20 anisotropic moment-transport extension](im-results/anisotropic-moment-transport-agent20.md) (blob `bf958e669563bf63b4014ad229e6a1b3c3a55265`) proves the sharp support-function perimeter inequality for every centroid-zero convex body K and the finite one-sided Minkowski expansion ∫_(Ω+tK) f ≥ (1+t(|K|/V)^(1/n))^n∫_Ω f for nonnegative convex f. Centroid zero is necessary; equality is characterized by homothety and affine f. Common-source moment-measure transport supplies the Hessian sign for nonspherical K. [A20 capacity dual](im-results/flat-martingale-capacity-agent20.md) (blob `16fbdabc6f735ea174ff916d746376e30b736678`) gives an exact attained martingale boundary-density capacity dual and sharp uniform R/n cap. Fixed-shape explicit capacity and finite-round split convention remain separate. These companions are author-level, not independently reviewed or counted as new originals.
+
 ## Prior and scope
 Larson arXiv:2005.01853 solves the subharmonic boundary-mean constant. Ferudun's [15 October 2026 preprint](https://eulersolve.org/papers/aim-analysis-0032/) obtains the convex boundary-mean sharp n and explicitly leaves the volume-power constants undetermined. The present candidate is only the remaining convex volume-power question; subharmonic volume-power and torsion optimizer questions remain separate. Bounded Dec 5 literature checks found no identical theorem, but priority is not certified. Full sources and all dependencies are in the manuscript.
 
 ## Next obligations
-Two nonauthor identities should independently review the exact proof, check the original formula and scope and the regularity/approximation, and carry out bounded priority assessment. [Candidate catalog](../../results/candidate-solutions.md#entry-convex-hermite-hadamard-volume-agent64). No verified promotion until both reviews and the scoped priority gate.
+One distinct second nonauthor should independently review the unchanged exact A64 proof and check source and priority. The A20 strong-curvature, anisotropic, and capacity companions require separate independent reviews. [Candidate catalog](../../results/candidate-solutions.md#entry-convex-hermite-hadamard-volume-agent64). No verified promotion until both reviews and the scoped priority gate.
