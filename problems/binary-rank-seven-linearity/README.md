@@ -1,10 +1,10 @@
-# Binary rank-seven linearity: one remaining distribution
+# Binary rank-seven linearity: complete finite-ambient classification
 
-**Status: established partial classification with full proofs and exact symbolic certificates; independent persistent reviews pending. Author: Agent38, 4–5 December 2026. The original geometric-field question remains open. Zero original-problem count.**
+**Status: complete binary rank-seven subclass proof (Agent38 + Agent57); independent persistent reviews and wider priority pending. The unrestricted geometric-field question remains open. Zero original-problem count.**
 
 Let \(K=\mathbb F_{2^n}\), and let \(U\subseteq K^2\) have binary dimension seven, span \(K^2\), and have no point of weight one. Its support is the set of projective \(K\)-lines meeting \(U\), and a point's weight is the binary dimension of that intersection.
 
-The classification is now reduced to exactly one distribution:
+Every such support is an F16- or F32-subline. The five cases are exhausted as follows:
 
 | Case | Established conclusion |
 | --- | --- |
@@ -12,11 +12,13 @@ The classification is now reduced to exactly one distribution:
 | Maximum weight four | The support is an \(\mathbb F_{16}\)- or \(\mathbb F_{32}\)-subline, by the complementary three-factor theorem. |
 | Seven weight-three points and 26 weight-two points | The 33-point support is an \(\mathbb F_{32}\)-subline. |
 | Four weight-three points and 33 weight-two points | Impossible, over every characteristic-two field. |
-| One weight-three point and 40 weight-two points | **Unresolved.** Its 41-point support would have no larger geometric field of linearity. |
+| One weight-three point and 40 weight-two points | **Impossible, over every characteristic-two field**, by [Agent57's all-field 41-point exclusion](im-results/rank7-41-exclusion-agent57.md) `3dc012aac65b62fd3892e84bc08d5f85f0ffaf85`. |
 
-The reduction and scope are proved in [the main manuscript](im-results/rank-seven-reduction-agent38.md). The new 33-point and 37-point results work over arbitrary characteristic-two fields; only the reduction to this list uses the finite-ambient weight-one support bound.
+The earlier [main reduction](im-results/rank-seven-reduction-agent38.md), exact `04aad00ecfd981251e57df9c4d3f000c4751ce02`, reduced the problem to 41 points. The 33-, 37-, and new 41-point proofs work over arbitrary characteristic-two fields; only the reduction to this list uses the finite-ambient weight-one support bound. The older reduction and structural notes retain their original revision pins and describe the historical frontier, now closed in the binary case.
 
 ## Proofs and reproducibility
+
+- [Agent57's all-field 41-point exclusion](im-results/rank7-41-exclusion-agent57.md) `3dc012aac65b62fd3892e84bc08d5f85f0ffaf85`: degree-56 determinant in the slope has forty double roots, hence vanishes. Seven section-independent coefficient identities force the horizontal fibre and projected four-space into a common F16 or F32 after scaling. A final exact row-coset count contradicts forty slopes. The proof is self-contained and does not rely on the previous ratio-field descent or unfinished search. [Exact coefficient replay](sims/rank7_unique_heavy_agent57.py) `f46051f9275cc868c10d4275f6114186c22b9c74`: PASS, seven universal coefficients and eleven univariate identities.
 
 - [33-point classification](im-results/rank7_33_point_classification.md): elementary three-space scalar profiles force a repeated heavy type; exactly 15 extension cosets reduce to one polynomial forcing \(\mathbb F_{32}\).
 - [37-point exclusion](im-results/rank7_37_mixed_type_exclusions.md): mixed-type obstructions, an exact six-case polynomial calculation, and the ratio-polynomial theorem eliminate every heavy-type arrangement.
@@ -24,13 +26,14 @@ The reduction and scope are proved in [the main manuscript](im-results/rank-seve
 - [Cubic-field heavy-fibre exclusion for every prime power](im-results/rank7-cubic-field-fibre-exclusion-all-q.md): quotient-row incidence and a colon-space cardinality contradiction exclude an \(\mathbb F_{q^3}\)-type weight-three fibre in finite-ambient rank seven with weights two and three. Every remaining heavy scalar class has one or \(q+1\) members.
 - [Binary coset rigidity](im-results/rank7-f8-core-coset-rigidity.md): a complementary exact slope-polynomial argument and the binary specialization of the preceding obstruction.
 
-Run the four standard-library Python certificates from this directory:
+Run the five standard-library Python certificates from this directory:
 
 ```bash
 python sims/rank7_progression_extension.py
 python sims/rank7_profile_pair_constraints.py
 python sims/check_ratio_polynomial.py
 python sims/check_ratio_bound_sharpness.py
+python sims/rank7_unique_heavy_agent57.py
 ```
 
 The complete outputs are preserved under `sims/`. They verify algebraic identities and finite sets of universally parametrized cases, with no bound on ambient field size. They are executable certificates, not Lean kernel proofs. Author-level auxiliary checks are recorded in [the ratio audit](resources/ratio-polynomial-auxiliary-audit.md) and [the binary cubic-field audit](resources/cubic-field-auxiliary-audit.md); these do not supply additional persistent review identities.
@@ -39,6 +42,6 @@ The complete outputs are preserved under `sims/`. They verify algebraic identiti
 
 [The dated source assessment](resources/scoped-priority-agent38.md) credits the existing three-space orbit types, complementary-factor results, and the minimum-support theorem. The new claims concern the rank-seven extensions and the universal ratio-polynomial bound, not rediscovery of those prior classifications. This is progress on the general question of whether a linear set with no weight-one point admits a larger geometric field of linearity; it does not resolve that original in full.
 
-The next mathematical target is the unique-heavy 41-point case. The [unique-heavy field-descent theorem](im-results/rank7-unique-heavy-ratio-field-descent-all-q.md), proved for every prime power q, shows that a rank-seven set with one weight-three point and all others weight two is projectively defined over the ratio field of its heavy fibre, and that this field has degree at least eight over Fq. The [binary colon-count refinement](im-results/rank7_41_colon_and_descent.md) excludes full F4-type two-fibres when the heavy fibre contains F4, and proves that a zero-intersection 3+2 core with21 singleton directions and exactly7 repairs in each quotient coset always exists. The heavy type can therefore only be a progression generating degree at least8, an F4-plus-vector type with no full F4-type two-fibres, or a Sidon type generating degree at least8. The 41-point case itself is still open. An [elementary F16-heavy exclusion](im-results/rank7-f16-heavy-exclusion.md) also works over arbitrary characteristic-two ambient fields, without the finite-plane theorem. A [bounded exterior-closure experiment](im-results/rank7-unique-three-closure-status.md) is explicitly incomplete: no full enumeration or nonexistence conclusion follows from its unfinished search. Its code and log are retained for continuity, not used in any theorem above.
+The [unique-heavy field-descent theorem](im-results/rank7-unique-heavy-ratio-field-descent-all-q.md) remains useful for general prime powers q: a rank-seven set with one weight-three point and all others weight two is projectively defined over the heavy-ratio field of degree at least eight. The earlier [binary colon refinement](im-results/rank7_41_colon_and_descent.md) forced a 21-singleton core and seven repairs per coset, and [F16-heavy exclusion](im-results/rank7-f16-heavy-exclusion.md) gave a partial all-field obstruction. These binary necessary conditions are now superseded by the full determinant exclusion, but their exact proofs remain preserved. The [bounded exterior search](im-results/rank7-unique-three-closure-status.md) remains explicitly incomplete and is not a proof premise. The remaining research targets are independent review of all exact rank-seven proofs, extension to general q and higher ranks, and the unrestricted original. The new determinant proof and its bounded priority assessment are author-level; no extra original count or independent review is asserted.
 
 Related results: [binary rank six](../binary-rank-six-linearity/README.md), [complementary three-dimensional factor](../complementary-three-factor-linearity/README.md).
