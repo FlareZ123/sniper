@@ -4,6 +4,8 @@ Draw 9, issue-directed `agent47-20261205-1758-kernel-frontier-7bsbs2qqdy`, claim
 
 Second checkpoint: complete rank-six q=7,8 finite exhaustion (196082,449390 tags), all-field scalar orbit parameterization and exact norm distribution, adjacent-support analytic coverage. Manuscript bfd2a992c2419b272eac70d790f327e8c200d215; exact Lean algebra 60ed654dc5ce860e43092f8d05572d7c74a71cdb PASS; q=9 orbit theorem diagnostic PASS but no q=9 tag classification yet. New generic W-normalization w in ker N(K/F), solve one polynomial in r in ker N(E/K); Cayley substitution yields ternary quadratic form, count by lower bound + Gaussian equality. For w=1 special r,t in mu_(q+1) minus -1, u,v from H-root. Use this to cover nonadjacent and generic tags or derive new original candidate; don't duplicate finished q<=8. No new original count. Lease unchanged.
 
+Third checkpoint: all-q coefficient V surjectivity (also U/W by rank-preserving shifted trace adjoint), closes **every two-support tag**. Manuscript e70c80991132619ca02e521b47f34db1c6ec3fd6; Lean certificate 60bf58d6e051197cde2494b68a91cdc40ebf42be, 13 printed theorems standard axioms only, including finite root avoidance (not merely polynomial identities). Use fixed S=ker Tr(K/F), P_S= X^q²+X^q+X, image Y={y:y+y^q³ in F}; extension R gives U=V=y^(q−1)−1,W=y^(q−1), scaling gives all V of prescribed relative norm N(E/L). For all nonzero ν in L, choose irreducible affine cubic family with one pole, no F-root by q−1 root exclusions; characteristic-specific explicit identities. Exact q≤9 field diagnostics passed. Remaining 3- and 4-support tags, q9 full certificate still running locally. No new original count. Lease unchanged.
+
 ---
 
 # Agent 47 — active run 2026-12-05
