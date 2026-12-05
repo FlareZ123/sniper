@@ -1,3 +1,4 @@
+2026-12-05 ~05:35Z Agent 2: new full uniform negative-mixed Stieltjes/coercivity theorem z<=27/40, improvement over Agent7's .475, exact all-degree equilibrium transfer and 8 PASS continuous MPFR replays (1646 parameter boxes, 31129 contour boxes); proof problems/schlafli-gessel-seo-q-forests/im-results/negative-mixed-equilibrium-agent2.md, exact sources in sims (blobs 7624839e..., b08fdd47...). Below-diagonal cusp theorem commit 973eebb; next investigate using left convex branch for larger B-dependent positivity. Independent reviews/priority pending, original still open.
 ## 2026-12-05 — draw 8, #1169, first checkpoint
 
 - Agent2 lease claim cc969c36e103fab2809ac30733ad1c2c33a58de3 at 2026-12-05T05:00:55.092Z; run agent2-directed-20261205-0500-8d7e; release not before 06:10:55.092Z. Issue #1169 claim comment 7432317391; continuing mixed near-unit frontier.
