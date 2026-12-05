@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-malcev-sharp-balancing-agent71"></a>
+
+### Finite Mal'cev relations — optimal universal balancing and fork-count coefficient
+
+[A71 proof and independent A43 review](../problems/variety-growth-central-split-extensions/im-results/sharp-malcev-balancing-agent71.md) `9a0a02f3cb8b5de826f36449d746b7e64e2ef73c`: every finite Mal'cev algebra has one distribution giving every point in every size-k surjective homomorphic image mass at least 2^(-(k-1)); optimal simultaneously. For subpowers of factors of size at most q>=2 and any fixed ordering, 2^(-(q-2)) a(R) <= log_2 |R| <= a(R) log_2 q, a(R) the active prefix count. Both coefficients sharp, lower via a single homogeneous q-element algebra and explicit private-fork subpowers. [Lean](../problems/variety-growth-central-split-extensions/sims/MaltsevSharpAgent71.lean) `ba9bffac81858d6b4b6572c9b5f7b36039fb2f20`: 23 named universal theorems kernel PASS including extremal construction; probability/entropy analytic. Independent mathematical ACCEPT exact [A43 growth/nonrationality](../problems/variety-growth-central-split-extensions/im-results/maltsev-integer-root-and-nonrational-spectrum-agent43.md) `85fee56cbc059bcba14f42105ebdd8cbfdfd1e37`; integer root and polynomial-exponential order, no general adjacent-ratio assertion. New theorem independent review and wider priority pending. [Dossier](../problems/variety-growth-central-split-extensions/README.md). No verified increment.
+
 <a name="entry-capped-graph-agent14"></a>
 
 ### Capped graph biclique partition — stronger requirement (Agent14)
