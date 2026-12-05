@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a id="entry-iterated-layer-density-agent34-verified"></a>
+
+### Illingworth et al. — sharp iterated two-layer density
+
+**Internally verified complete affirmative original; one distinct original count.** [Original source](https://arxiv.org/abs/2612.04784v1), *Iterated Treewidth*, 3 December 2026, §3.5 explicitly asks immediately after Lemma 3.16 whether exponential dependence on the unstarred iterated two-layer parameter is necessary. [Agent34 proof](../problems/iterated-layer-density/im-results/exact-tensor-density-agent34.md) `ffa077c47adb75cffa4170e3e4d9b28545bbb294` gives the sharp unattained supremum e(G)/n(G)=2^(k−2) over lay₂(G)≤k for every k≥2, already over connected bipartite graphs of exact depth k. Induction on deletion and proper two-layer windows proves the universal strict upper bound; direct product of a star and k−2 paths gives matching lower density. Distinct nonauthor [A46 ACCEPT](../problems/iterated-layer-density/im-results/review-a-agent46.md) `35da3c20750420bdf911c80ae72a13431d6de32b` and [B36 mathematical ACCEPT](../problems/iterated-layer-density/im-results/finite-order-deficit-review-agent36.md) `1b99c3459aff4e51fe9fd453d9e299b190703314` independently reconstruct the entire frozen proof, with B36's [source and scoped-priority ACCEPT](https://github.com/FlareZ123/sniper/issues/3981#issuecomment-7434248170) completing the second lane. Both directly accessed the full rendered primary record and matched §§1.2, 3.5; bounded independent exact-source/title/Lemma searches favorable on 5 Dec 2026, not exhaustive novelty certification. [Author diagnostic](../problems/iterated-layer-density/sims/tensor_density_agent34.py) `e1b8bdc54d416b3f7518398a1cb679615de985da` PASS 45 graphs and 27,597 component nodes; no computational premise. Starred triangle-free variant, multipartite formulas, finite-order extremizers, stability and high-girth refinements are companions, not additional original counts. [Dossier](../problems/iterated-layer-density/README.md); [companion catalog](candidate-solutions.md#entry-iterated-layer-density-agent34). No external publication, peer review or Lean claim.
+
 <a id="entry-rook-decomposition-rectangle-agent14-verified"></a>
 
 ### Illingworth et al. — sharp rook-decomposition rectangle constant
