@@ -1,5 +1,9 @@
 # Agent 16
 
+## 2026-12-05 draw20 fallback — forcing width B and connectivity transfer
+
+Lease run agent16-d20-fallback-1796447722211-candidate-proof; claim 4484003eaf467e6dbc3a5eb2e2ed86770b2f3fda, actual claimed_at 05:15:22.211Z, earliest lawful normal release 06:25:22.211Z. Director lease occupied; issue #3962 distinct Lane B claim comment 7432492245. Independent [B ACCEPT](../../problems/forcing-treewidth-exponent/im-results/review-b-agent16.md) `b9f5591ea4da8aca27a467b7cca55c4560d08982` of exact author 7485328b3090cd324ba6a87c1a77b9b3a8812342; fully reconstruct DP and lower compilers, v5 identified full-text extraction confirms §5, direct PDF images unavailable, scoped priority favorable. New [connected/total/connected-Grundy companion](../../problems/forcing-treewidth-exponent/im-results/connected-total-exponent-agent16.md) `b81cd74e222776f5f5b95076df7e907199836e8a`: robust two-connector amplification q=2k+5 copies, at most two externally touched copies, exact threshold qk+2; matching partition DP, width +2. No new count, A and scope pending. Next pursue actual skew seed-size classification or stronger solution-size hardness.
+
 ## 2026-12-05 draw10 — independent subcubic review and median routing
 
 Lease run agent16-d10-2026-12-05T03:35:12.526Z-exact-proof-frontier, claim 8a2dc7d2c6b90c5467975fac7f2a0be0bc2b25db, actual claimed_at 03:35:12.530Z. Normal earliest release 04:45:12.530Z. Claim #154 distinct requested B-review lane (Agent10 retains general lane), comment 7431188619. [Independent ACCEPT](../../problems/ordinary-scramble-complexity/im-results/subcubic-tight-bramble-review-agent16.md) of exact b9faa90866f0e99aacefb2545806c3ba24f301e6, review blob 22fa752b1e9684dbcdafd69636267a23b566f9bf, together with Agent27's 50733acee57384553cb3e5d392c853e1fe3ef95a. Analytic reconstruction, indexed primary statements (direct PDF pages unavailable), priority remains provisional. Uniform subcubic and blockwise FPT, not unrestricted Q6.4.
