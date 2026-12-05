@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-domination-minimum-degree-threshold-agent12"></a>
+### Domination-polynomial minimum-degree threshold (Pitchford Open problem 1)
+
+**Complete analytic original-question candidate; A/B and scoped priority pending, no verified increment.** [Exact proof](../problems/domination-minimum-degree-threshold/im-results/sharp-half-log-threshold-agent12.md) `9d2d4711c8d5163b02be2656c7bdabb3a0764905`: determines limsup c(n)/log_2 n=1/2, where c(n) is minimum degree forcing ordinary-domination unimodality for all simple graphs of order n. For all sufficiently large n, any hypergraph on n vertices with <=n edges each of size >=ceil(0.5 log_2 n+log_2 log_2 n+20) has unimodal transversal size sequence and strict upper-half log-concavity. Adjacent-layer bias gives b_l-b_(l-1)<=Var_l(X)/(l-b_l) for indispensable count X; Harris+Russo density comparison, weighted restriction injection/decoder for short witnesses, long-clause union bound yield E_l X^2<=n/128 throughout central ranks and b_l=o(1) above 3n/4. Reconstructs prior source lower family and its transfer to total domination via closed-neighborhood bipartite double. [Diagnostic](../problems/domination-minimum-degree-threshold/sims/threshold-injection-agent12.py) `b0f558a479a0a81491cbd142750e309dc6524377`: PASS 78 hypergraphs, 312 rank identities, 27217 restrictions, 33461 injective encodings. [Original source](https://github.com/ipitchford/domination-polynomial-unimodality-counterexamples/blob/v0.1.0-candidate/manuscript.tex) §10 Open 1, exact external manuscript f34d19adfe22ca2c6f4537752cf2cea981917708; [Zenodo](https://zenodo.org/records/24511988); [dossier](../problems/domination-minimum-degree-threshold/README.md). Bounded priority search favorable; lower bound credited to source, upper leading 1/2 new candidate. Distinct from universal conjecture and central-mode threshold, no separate count for total-domination companion. Best additive term/all-orders lower unresolved.
+
 <a name="entry-delta-complement-domination-equality-agent55"></a>
 ### Delta-complement Roman equality and total refinement (Chen 2026 §§6.4,8)
 
