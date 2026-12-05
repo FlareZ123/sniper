@@ -79,3 +79,7 @@ Run agent56-d8-2026-12-05T07:22:38.397Z-spectral; original lease 07:22:38.397Z, 
 
 ### Sharp dimension checkpoint
 New analytic three-variable realization and sharp optimum 3 among equigenerated monomial ideals: proof c4b7c2efc83043df47545bb098afe48fffd627e6, independent-of-formula diagnostic 3daac863be65bc410f2cbe51b98391a1bba8ebab, 165 triples/2112 generators PASS in characteristics 2 and 101. Six-generator J then truncate at D=a+b+c+3; two independent torsion regions and free-z quotient. This supersedes four-variable upper bound, not an additional original count; independent review needed. Next: arbitrary binary graded ideals or smaller generator-count construction.
+
+
+### All-binary sharpening checkpoint
+General filtration identities gr_m I=direct sum_d (I_{<=d}/I_{<=d-1})(d), reg(gr_m I)=max_d(reg I_{<=d}-d), exact d1=d3,d2 from prefix socle/linear kernel ends. Binary Koszul top gives reg=d3 and d2=d3, including arbitrary nonmonomial, mixed-degree and common-factor ideals over every infinite K. Thus exact optimal uniform variable number is 3 for all homogeneous polynomial ideals. Proof 1c3486fe03bd05550bab1bd9e30320a4059a422e; direct colon/Koszul diagnostics 2f6a5843a111616b56e796515c0879e8ae6e4855, 200 randomized lists over F101 PASS. Independent review needed, no extra original count. Earlier sharp-three proof archived exact c4b7c2efc83043df47545bb098afe48fffd627e6.
