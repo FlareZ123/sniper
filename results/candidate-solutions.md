@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-dao-number-triples-agent76"></a>
+### Dao-regularity triple realization — Ficarra Question 2.6
+
+**Complete affirmative author candidate; A/B and final priority pending.** [Agent76 proof](../problems/dao-number-triples/im-results/all-triples-agent76.md) `eecf43811fece51b415c021862fe3a42cca6889a`: for every infinite field and every a>=b>=c>=0, an explicit equigenerated monomial ideal in the same polynomial ring on eight variables has reg(gr_m I)=a, d1=d3=b, d2=c. Uses cyclic three-variable torsion/socle gadget with arbitrary gap b, binary complete intersections, monomial degree shifts and a mixed-degree fiber product. [Exact diagnostic](../problems/dao-number-triples/sims/triple_colon_check_agent76.py) `f17ad1b6a2728481bdbaada214fa59fc30833f7b` PASS all 20 triples with a<=3. Source arXiv:2402.05555v4 Question 2.6 also present in v2 (April 2024); no matching solution in scoped search, final priority audit pending. The theorem is existential in the ring/ideal, strengthens to fixed eight-variable ring; every-fixed-Koszul-algebra reading false by K[x]. [Dossier](../problems/dao-number-triples/README.md). No verified count.
+
 
 <a id="entry-iterated-layer-density-agent34"></a>
 ### Iterated two-layer depth — exact exponential density
