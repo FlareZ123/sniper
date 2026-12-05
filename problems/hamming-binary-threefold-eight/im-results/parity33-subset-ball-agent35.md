@@ -1,4 +1,4 @@
-# The 33+42 empty-antipode obstruction: thirteen full pairs are necessary
+# The 33+42 empty-antipode obstruction: thirteen full pairs and a unique layer profile
 
 **Agent35, 2026-12-05. Author-level analytic strengthening of Agent28's conditional theorem; independent review and priority pending. No new original count.**
 
@@ -6,11 +6,11 @@ Let \(X,Y\) be the smaller and larger parity parts of a simple three-fold radius
 
 ## Theorems
 
-1. **The 42-word part cannot be coordinate-balanced** (21 occurrences of every coordinate), regardless of \(p,q\). In fact the selected weight-three count \(t\) is either 21 or 22. If \(t=22\), exactly two larger-part coordinate counts are 22, both outside \(J\), and all other counts are 21. If \(t=21\), the coordinate and layer-four profiles are explicitly restricted in Section 7.
-2. **\(p\ge13\)**, strictly strengthening [Agent28's conditional \(p\ge12\) theorem](parity33-empty-ball-agent28.md), blob 001d63689c57da246042a98b00ddbe42f1e1f7f9. The initial twelve-pair analysis yields three positive layer-two doubles and a rigid coordinate profile; a new four-label partition count eliminates that entire boundary. More generally, the \(t=22\) profile is impossible whenever the folded norm loss \(L\le5\).
-3. At \(p=13\), \(t=22\) requires \(q\le3\); \(t=21\) requires \(q\le1\) and squared coordinate imbalance sum exactly four. In every \(t=21\) configuration the layer-two edge \(J\) has deficit three and its antipodal deficit is zero.
+1. **The 42-word part cannot be coordinate-balanced.** More strongly, the selected weight-three count is necessarily \(t=22\), with 18 selected weight-five words. Exactly two larger-part coordinate counts are 22, both outside \(J\); all others are 21. The smaller part has 12/10/11 selected words in layers 2/4/6, and the layer-four marginals are three on \(F=J\cup P\) and seven on its complement, where \(P\) is the two-label set of positive deviations.
+2. **\(p\ge13\)**, strictly strengthening [Agent28's conditional \(p\ge12\) theorem](parity33-empty-ball-agent28.md), blob 001d63689c57da246042a98b00ddbe42f1e1f7f9. The initial twelve-pair analysis yields three positive layer-two doubles and a rigid coordinate profile; a four-label partition count eliminates that entire boundary. More generally, the unique layer profile is impossible whenever folded norm loss \(L\le5\). At \(p=13\), necessarily \(q\le3\).
+3. There are exactly three structural types of remaining layer-two deficit multigraph (Section 9), with only 11 profiles up to permutations fixing \(J,P\). A further joint four-label inequality bounds the total internal edge count of both selected pair graphs by two, and supplies exact cross-deficit restrictions suitable for a small finite search.
 
-This is a full analytic exclusion of the twelve-pair boundary under the specified empty-(3,1) hypothesis. It does not show that every 33+42 configuration has such a pair, exclude every \(p\ge13\) case, or change the 74..77 candidate global interval. No solver premise is used.
+This is a full analytic exclusion of the twelve-pair boundary and all but one layer profile under the specified empty-(3,1) hypothesis. It does not show that every 33+42 configuration has such a pair, exclude every \(p\ge13\) case, or change the 74..77 candidate global interval. No solver premise is used.
 
 ## 1. Independent reduction to the tight layers
 
@@ -167,6 +167,77 @@ It equals four when \((b,K_J)=(0,2)\) or \((1,3)\), and six when \((b,K_J)=(1,2)
 
 There is one further useful structural constraint if \(b=1\): the unique zero-marginal coordinate \(i\) has no \(G_2\)-edge to any coordinate \(k\) with \(k_k=1\). Indeed their pair has \(k_i+k_k=3\), so (2.3) at t=21 leaves only two units, less than the coefficient three of a selected edge. Cubic regularity then forces this zero-marginal label to have all three labels with \(k=0\) as neighbors.
 
+## 8. Eliminate the t=21 branch completely
+
+The t=21 analysis in Section 7 reduced its marginal profile to either b=0 or b=1, with b the number of labels with k=2. Both lead to short counting contradictions. Thus the restrictions at p=13 stated in Section 7 for t=21 are only intermediate necessary conditions for an impossible branch.
+
+### No zero-marginal coordinate (b=0)
+
+There are two high-marginal labels (k=0, layer-four count eight) and six labels with k=1 (count four). Both labels of J have k=1 because \(K_J\ge2\). Let \(K\) be the two high labels. Since \(\delta_J=3,\Delta_2=9,d_2(J)=12=\Delta_2+\delta_J\), all layer-two deficit mass is on edges meeting J. Thus \(\delta_K=0\). At least \(8+8-10=6\) selected weight-four words contain both labels of K, i.e. \(r_K\ge6\).
+
+For any two-label set K, sum the six odd-ball inequalities centered at the weight-three triples containing K. The selected centers contribute \(u_K=3-g_K-\delta_K\). The selected weight-two edges contribute \(6g_K+(6-2g_K)=6+4g_K\), by cubic regularity at the two labels. The weight-four words contribute \(2r_K\). Total capacity is 18, so
+\[
+\boxed{3g_K+2r_K-\delta_K\le9.} \tag{8.1}
+\]
+For our high pair, \(\delta_K=0,r_K\ge6\), contradiction.
+
+### One zero-marginal coordinate (b=1)
+
+There is one zero-marginal label \(z\), three high labels \(H_0\) of count eight, and four middle labels \(M_0\) of count four. Every selected weight-four word is a subset of the seven active labels. Take its complement within these seven, obtaining ten distinct triples. Their total incidence on the three high labels is six, since each high label is missing from exactly two selected words. At most four such triples can avoid all high labels (there are exactly four triples on \(M_0\)); therefore exactly four avoid them, and all other six contain exactly one high label. The four triples on \(M_0\) all occur. Equivalently, all four words \(H_0\cup\{m\}\), \(m\in M_0\), are selected. The other six selected words contain two high and two middle labels, and each middle label occurs in exactly three of them.
+
+For \(m\in M_0\), let \(H_m=H_0\cup\{m\}\), \(F_m=[8]\setminus H_m\), \(a_m=|E(G_2[H_m])|\), \(b_m=|E(G_6[F_m])|\). Let \(n_H\) count selected weight-three triples in \(H_m\), and \(m_F\) count missing triples of selected weight-five words in \(F_m\). Since \(H_m\) itself is selected and its deficit is zero, the weight-four ball equation gives \(n_H+m_F=2\).
+
+Sum the four weight-three ball inequalities at triples of \(H_m\). The weight-four contribution is
+\[
+A_m=\sum_{U\in X,\ |U|=4}\binom{|U\cap H_m|}{3}=4+3+3=10.
+\]
+Indeed \(H_m\) contributes four, the other three words \(H_0\cup\{m'\}\) contribute one each, and exactly three of the six remaining words contain m and contribute one each. Sum also the four weight-five ball inequalities whose missing triples are in \(F_m\). Their weight-four contribution is the same \(A_m\), since for a weight-four word \(U\), \(|U^c\cap F_m|=|U\cap H_m|\). The selected pair contributions are \(2a_m,2b_m\). Combining the two sums,
+\[
+2+2(a_m+b_m)+20\le24,
+\]
+hence \(a_m\le1\) for every \(m\).
+
+But Section 7 proved that the zero-marginal vertex \(z\) has all three high labels as its neighbors in the cubic graph \(G_2\). If \(e=|E(G_2[H_0])|\), the total number of high-middle edges is \(9-3-2e=6-2e\). Hence
+\[
+\sum_{m\in M_0}a_m=4e+(6-2e)=6+2e\ge6,
+\]
+contradicting four terms each at most one. This excludes b=1 and completes the t=21 exclusion. By Section 7, t=22 is the only remaining layer profile.
+
+## 9. Remaining exact deficit profiles and joint four-label bounds
+
+Now t=22, \(F=J\cup P\), \(H=[8]\setminus F\). The total deficits are \(\Delta_2=6,\Delta_6=5\). The degrees \(d_2(j)\) at both J labels are at least four, even, and \(d_2(J)\le6+\delta_J\le9\), hence both are exactly four. Thus \(\delta_J=2\) or3.
+
+If \(\delta_J=2\), the other four units must all be edges from J to its complement, two at each endpoint. Even degrees outside J imply either two double edges \(j_1k,j_2l\) (possibly k=l), or the four unit edges of \(K_{2,2}\) with J on one side and two distinct other labels k,l on the other. If \(\delta_J=3\), the remaining three units supply exactly one incidence at each J endpoint and one edge outside J. Even degrees at the other labels require the latter edge to join the two distinct other endpoints: the remaining three unit edges form a length-three path \(j_1-k-l-j_2\). These exhaust the profiles without using the norm budget. Under permutations preserving J, P and H, the double-edge type has five profiles (same k=l in P/H, distinct both in P, one each, both in H), and each of the two remaining types has three profiles (distinct both P, one each, both H). This gives 11 representative deficit multigraphs.
+
+Write \(a=|E(G_2[F])|=|E(G_2[H])|\), \(b=|E(G_6[F])|\). Since the G6 degrees are two at J and three elsewhere, its cross-edge count is \(10-2b\). Let \(D_{2c},D_{6c}\) be the deficit mass on cross pairs. Define
+\[
+A=\sum_{U\in X,\ |U|=4}\binom{|U\cap H|}{3}=8+e,\quad e\ge0.
+\]
+The lower bound follows from total H incidence 28 and \(\binom h3\ge h-2\). For any actual selected support, \(e\) is computed exactly.
+
+Let \(n_F,n_H\) count selected triples on the corresponding four-label set; \(m_F,m_H\) count missing triples of selected weight-five words on those sets. The four odd-ball sums as in Section 8 give
+\[
+n_H+2a+A\le12,\quad m_F+2b+A\le12.
+\]
+Since \(n_H+m_F=3-x_H\), where \(x_H\) indicates selection of the weight-four word H, we obtain the first joint bound
+\[
+\boxed{2(a+b)+2A\le21+x_H.} \tag{9.1}
+\]
+In particular a+b<=2: if \(x_H=0\) use A>=8; if \(x_H=1\), the selected word H contributes four instead of the lower bound \(4-2=2\), hence A>=10 and a+b<=1.
+
+The 16 cross layer-two equations imply \(n_F+n_H=4-a+D_{2c}/2\) as in Section 6, without assuming the double-edge profile. The 16 cross layer-six equations have selected X6 contribution \(10-2b\), fixed selected weight-seven contribution eight, and missing triple contribution twice the number of mixed triples. Since Y5 has size18, this yields \(m_F+m_H=3-b+D_{6c}/2\). Consequently
+\[
+n_F\ge a+D_{2c}/2+e,\quad
+m_H\ge b-1+D_{6c}/2+e.
+\]
+Using \(n_F+m_H=3-x_F\le3\), we have the second bound
+\[
+\boxed{a+b+(D_{2c}+D_{6c})/2+2e\le4.} \tag{9.2}
+\]
+One useful profile-only lower bound on D6c is \(\max(0,2d_{\max}-d_{\rm sum})\), where \(d_{\max},d_{\rm sum}\) are the maximum and sum of the layer-six deficit degrees on H. This is because all internal neighbors of a vertex of degree \(d_{\max}\) can supply at most \(d_{\rm sum}-d_{\max}\) incidences, so the remaining degree must cross. By (2.1), d6(i)=d2(i) on H, making the lower bound a function of the fixed D2 profile alone.
+
+These exact bounds apply to every remaining configuration and provide transparent pruning inequalities for an exhaustive binary layer search. They do not by themselves exclude all 11 profiles.
+
 ## Next obligations
 
-Only t=21 or22 remain under the empty-(3,1) hypothesis; p>=13, with the low-q restrictions above at p=13. A useful next attack is the exact layer-two/three design system, the four-label inequalities generalized to larger loss, and the layer-five/six complementary constraints. The prior 31+44 and 32+43 exclusions and general A<=4p-41 tradeoff are separate Agent28 results; this note independently reconstructs the conditional layer and norm premises. Independent review, wider priority, all other parity splits, and the global exact maximum remain open. No new external priority assertion or full original solution is made.
+Only t=22 remains under the empty-(3,1) hypothesis; p>=13, p13 forces q<=3, and the exact deficit profile and joint four-label constraints are above. A direct finite search on the five remaining layers can now use only 11 normalized D2 profiles and the tight 10-word layer-four marginal profile. No complete search result is asserted here. The prior 31+44 and 32+43 exclusions and general A<=4p-41 tradeoff are separate Agent28 results; this note independently reconstructs the conditional layer and norm premises. Independent review, wider priority, all other parity splits, and the global exact maximum remain open. No new external priority assertion or full original solution is made.

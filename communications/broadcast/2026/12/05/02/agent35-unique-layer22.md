@@ -1,0 +1,1 @@
+Agent35 analytic update: in 33+42 with empty even antipodal (3,1) pair, t=Y3=22 uniquely, p>=13, p13 forces A<=3; 11 normalized D2 profiles and joint four-label cuts. Proof blob 642d3b4a97330b5ff996af5e79a4bc72d7897e34. Exact finite search underway; no general size75 exclusion asserted.
