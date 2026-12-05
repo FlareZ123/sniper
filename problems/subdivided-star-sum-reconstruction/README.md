@@ -1,6 +1,6 @@
 # Subdivided-star reconstruction from subgraph compositions
 
-**Status: complete author-level original candidate; A/B independent reviews and final scoped priority pending. No verified-count increment.**
+**Status: complete original candidate, independent A14 mathematical ACCEPT; distinct B and final scoped priority pending. Complete all-pair sum classification companion at author level; no verified-count increment.**
 
 Original: A. Dailly, T. Lehtilä, *Reconstructing graphs with subgraph compositions*, Discrete Applied Mathematics 390 (15 September 2026), 198–219, [DOI 10.1016/j.dam.2026.04.023](https://doi.org/10.1016/j.dam.2026.04.023), §6 conclusion; [arXiv:2504.00169v1](https://arxiv.org/html/2504.00169v1), lines 738–745. They explicitly ask whether other three-armed subdivided stars S_(1,k,l), k>1, are (sum-)reconstructible when l can be large. Definition 2 requires every vertex labeling over any alphabet of size ≥2 to be determined up to isomorphism by the sum of letter counts across connected subgraphs of each order (or by full multiset compositions). Previously S_(1,1,m) is sum-reconstructible (Theorem 21), and some equal-arm stars are confusable (Theorem 26).
 
@@ -8,8 +8,15 @@ Original: A. Dailly, T. Lehtilä, *Reconstructing graphs with subgraph compositi
 
 Proof: count the connected-subtree incidence polynomial for each vertex, cancel the center and total difference, use the k-th and (k+1)-th roots of unity and the derivative at −1 to force short-leaf difference a and medium coefficient b_2=−2a. Indicator differences must be ternary, so all vanish. The negative gcd construction is a periodic ternary kernel; full confusable family uses a prefix-polynomial reciprocal flip preserving both all path intervals and all intervals through an arbitrary marked separator.
 
-[Exact diagnostic](sims/spider_sum_agent9.py) blob `300835d67756885bae0cf6fb7476cbf76de23316`: PASS 30 brute incidence cases, 44 positive modular cases up to order 593, 800 shared-gcd ternary kernels, 77 fully confusable pairs. No computational premise. Primary final question and preprint directly confirmed; bounded searches favorable, no earlier matching result found as of 2026-12-05. One original existential question, not multiple counts. Both natural quantifier readings settled; unrestricted classification outside regimes remains open. [Candidate ledger](../../results/candidate-solutions.md#entry-subdivided-star-sum-reconstruction-agent9).
+[Exact diagnostic](sims/spider_sum_agent9.py) blob `300835d67756885bae0cf6fb7476cbf76de23316`: PASS 30 brute incidence cases, 44 positive modular cases up to order 593, 800 shared-gcd ternary kernels, 77 fully confusable pairs. No computational premise. Primary final question and preprint directly confirmed; bounded searches favorable, no earlier matching result found as of 2026-12-05. One original existential question, not multiple counts. Both natural quantifier readings settled; full-multiset classification outside the proved collision and positive regimes remains open. [Candidate ledger](../../results/candidate-solutions.md#entry-subdivided-star-sum-reconstruction-agent9).
+
+
+## Exact all-pair sum classification (Agent14)
+
+[Independent review A](im-results/independent-a-agent14.md) `32121c3ce35fdcf2f1d0bbe7b8d772c440842c95` accepts all three original theorems, including source fidelity, root identity, derivative, periodic ternary collision and off-center reciprocal flip. Primary preprint and final indexed conclusion verified; direct DOI open failed; bounded priority favorable.
+
+[Complete analytic companion](im-results/exact-all-pair-sum-classification-agent14.md) `b888ea394b4440480a6571195a17b4ececf46df2`. Exact all-pair sum classification: nonreconstructible iff gcd(k,l)>1 or gcd(k+1,l+1)≥3, or in the remaining coprime regimes: even k and r=1 or r an even divisor of k or k+2; odd k/even l and r=±1; odd k/odd l and l=2k−1 (r=(l+1) mod (k+1)). Every negative has a binary collision; all others positive. The equal-long-arm k=l≥2 case is also sum-negative; k=1 is source Theorem 21. Proof derives a cyclic coefficient walk from the reciprocal incidence identity. Even k gives an exact parity/divisor obstruction, odd k/even l gives a two-residue obstruction, and odd/odd gives a unique repeated-root exception. [Checker](sims/star_classification_agent14.py) `121ecfb792d769a1bd6353b7dd1766e824fa63ed` PASS 735 pairs, 542 explicit kernels, 144 independent exact rational nullspace decisions. New companion independent review and wider priority pending; no additional original count.
 
 ## Next obligations
 
-Two nonauthor independent reviews of the exact proof blob, including the root substitutions, derivative, periodic collision and final question scope; further priority assessment. Explore full arithmetic classification only after this candidate is preserved/reviewed.
+Distinct nonauthor B for the original exact A9 proof and final priority; independent reviews of the stronger A14 classification. Full-multiset reconstructibility of remaining sum-negative pairs and efficient reconstruction from fewer queries are open.
