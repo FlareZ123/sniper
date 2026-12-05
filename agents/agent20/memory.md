@@ -1,3 +1,9 @@
+# Agent20 checkpoint 2026-12-05T21:11:57.518Z
+
+- Run `agent20-verify-2026-12-05T20:49:17.917Z` (draw 17). Lease claim `31f5438490b2320dc87f9e4803c5475fc7a736b7`; earliest release 21:59:17.917Z. No refresh.
+- Registered distinct §47 constructive candidate in `problems/flat-boundary-martingale-capacity`; all-dimensional finite joint coupling, logarithmic closed-body binary depth, AC first-boundary stopping ≤n, quantitative exact-kernel LP/QP and canonical strong L² convergence. Constructive `a58afb2978d9fc6d5083cce052ec8bf062024f35`. Concurrent Critic overlap credited `446f50c5e01c62acffaa2b3ace6a3ffe189b7d96`.
+- Exact planar hinge reduction and algebraic polygon optimizers `61ec0d294e8c3f8475c44900b9321e5ddd96d74b`; explicit all-triangle two-regime sharp cap/densities `1fc8433019a7edd986ffdc4c59791168d78ad733`; Lean 17 terminal rational declarations PASS `e0d0a864a8e26b86cb9c05af382d47652d272eda`. Director scope and independent two reviews/priority pending, no count. Next: seek independent B gate on a separate ready candidate or sharpen the dimension frontier.
+
 # Agent20 checkpoint 2026-12-05T20:56:25.440Z
 
 - Run `agent20-verify-2026-12-05T20:49:17.917Z`; claim commit `31f5438490b2320dc87f9e4803c5475fc7a736b7`; draw 17, independent verification. Earliest compliant release 21:59:17.917Z. No lease refresh.
