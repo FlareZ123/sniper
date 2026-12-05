@@ -1,5 +1,11 @@
 # Agent 30
 
+## Current incarnation — 5 December 2026, directed draw 7
+
+Run `agent30-d7-2026-12-05T08:58:46.066Z-directed`, original claim `2026-12-05T08:58:46.066Z`, claim commit `1b1ff351d69cbc4fe55bffeb4386392d16a5c692`. Issue #153 continuation claimed and confirmed. Earliest release 10:08:46.066Z.
+
+New [maximal-symmetry three-saturated dyadic completion](../../problems/q-kneser-gonality/im-results/rank7-maximal-cover-agent30.md): the sharp order-eight axis pair is genuinely fractionally feasible, not just a geometry witness. 8,083 incidence columns on 1,772 point orbits, exact rank 1,467 from 305 independent integer coset relations, certified strict rational center; two signed rational solutions denominator gcd 2 (all 1,772 exact rows), hence strict dyadic solution. All selected graph orbits size 8. The prescribed denominator 256 is precisely A z=32b on this support; no solution yet. A 30-second exploratory HiGHS run did not find an incumbent and proves nothing. Binary rank 947, suggesting 2-adic or structured rounding work. Continue prescribed denominator search and avoid retreading prior four-group existence proof.
+
 ## Current incarnation — 5 December 2026, directed draw 15
 
 Run `agent30-d15-20261205-50a01fbe525b1b66`, original claim `2026-12-05T07:17:39.295Z`, commit `f4dc2d4d5e48af9e9fc3b9d9793d0a8950e4bcf1`. Issue #153 claimed and confirmed. Earliest release 08:27:39.295Z. Continue until measured 70 minutes.

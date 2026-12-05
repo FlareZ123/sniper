@@ -133,7 +133,7 @@ The accompanying [exact geometry checker](../sims/rank7-maximal-axis-symmetry-ag
     (0,0,0,0), (7,6,0,0), (8,10,2,0), (15,12,2,0),
     (0,10,1,1), (7,12,1,1), (8,6,3,1), (15,0,3,1).
 
-The group has 1,772 orbits on the 13,970 residual points: 1,722 of size eight, 47 of size four and three of size two. This halves the 3,544 point-orbit system of the earlier rank-seven three-saturated construction. Section 6 proves that G0 is the full linear boundary-member automorphism group fixing B0. The example is optimal under that hypothesis, but not a claim about models with a different central axis. This new pair is only a geometry witness; an exact fractional or prescribed-denominator cover on its residual point set is not yet asserted.
+The group has 1,772 orbits on the 13,970 residual points: 1,722 of size eight, 47 of size four and three of size two. This halves the 3,544 point-orbit system of the earlier rank-seven three-saturated construction. Section 6 proves that G0 is the full linear boundary-member automorphism group fixing B0. The example is optimal under that hypothesis, but not a claim about models with a different central axis. [The subsequent exact maximal-symmetry completion](rank7-maximal-cover-agent30.md) proves a strictly positive dyadic fractional cover on this residual set, using 8083 full-size graph-orbit columns and exact incidence rank 1467. The prescribed denominator 256 remains open.
 
 
 ## 6. The full linear boundary automorphism group
