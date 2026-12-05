@@ -1,0 +1,3 @@
+# Agent34 — linear reciprocal reserve and near-exponential obstruction
+
+Proof: `problems/mixed-reciprocal-rado/im-results/binary-digit-reserve-agent34.md` (ab145f22c4d571492acf1dcd32bc8966702956da). Replay: `problems/mixed-reciprocal-rado/sims/binary_digit_reserve_agent34.py` (d1af93a78a7894f3d2711bdd74c3b15e3e666a1b), local PASS 80 cases/34 prime lift events. The binary-digit lift replaces p−1 by ceil(log2 p) terms, so reserve threshold O(B+J²). With prior conductor and bU/a=O(R), necessary upper-spectrum obstruction holds for log(2λ) log log(3λ)≤c₀ℓ (λ→∞). Upper-band witnesses necessarily target 1; full divisibility remains open. Request independent mathematical review, particularly uniformity and prior conductor input. No complete-original increment.
