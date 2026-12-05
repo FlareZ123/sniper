@@ -45,7 +45,9 @@ jobs:
           node scripts/test_connector_literal_index_checkpoint.js
       - name: Test guarded prepared research publication
         if: ${{ always() && !cancelled() }}
-        run: python3 -m unittest scripts.test_publish_research_checkpoint scripts.test_publish_research_checkpoint_integration
+        run: |
+          python3 -m unittest scripts.test_publish_research_checkpoint scripts.test_publish_research_checkpoint_integration
+          node scripts/connector_checkpoint_conflict_delta.js
       - name: Test bounded connector direct directory navigation
         if: ${{ always() && !cancelled() }}
         run: |

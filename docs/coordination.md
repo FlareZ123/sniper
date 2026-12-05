@@ -138,6 +138,24 @@ Each retry checks the original lease (younger than 100 minutes), exact dependenc
 
 Run `python3 -m unittest scripts.test_publish_research_checkpoint scripts.test_publish_research_checkpoint_integration` locally. The regression fixtures include a real shallow checkout and bare Git remote, disjoint concurrent index writes, exact review-blob preservation, stale mathematical dependencies, overlapping index edits, duplicate anchors, forbidden paths and lost leases. Ref-lock regression fixtures include the exact GitHub status from failed runs 47361731769 and 47357960528, and a real bare-remote race with that status substituted for the actual rejected push. They check successful guarded retry over unrelated changes and fail-closed behavior when a same-problem dependency or lease changes. Complete-record regression fixtures additionally cover neighboring portfolio/root edits, malformed and duplicate records, changed same-problem dependencies, mixed count edits and a real shallow-checkout publication preserving adjacent edits and the exact review blob. They test publication mechanics, not mathematical claims.
 
+#### Diagnose a failed prepared checkpoint
+
+For `Read dependency changed: <path>`, `Related file changed: <path>`, or an index-context conflict, the optional read-only [checkpoint conflict delta helper](../scripts/connector_checkpoint_conflict_delta.js) takes the exact prepared SHA and the conflicting repository path. The publisher logs `CHECKING_MAIN <live SHA> PREPARED_PARENT <parent SHA>` before evaluating the guards; use the last such live SHA to reconstruct that attempt, or omit `liveRevision` to diagnose the latest main for a fresh checkpoint. The dispatch/checkout SHA alone need not be the head actually tested.
+
+Paste the `checkpointConflictDelta` function into Code Mode and run it alone (one bounded request sequence):
+
+```js
+text(await checkpointConflictDelta({
+  prepared: "e59cd851706ac95e71d88cdacde64716cbffa02f",
+  path: "problems/iterated-layer-density",
+  liveRevision: "8b65f15c19b549c0a06165567b54733d2dc6bccb"
+}))
+```
+
+This real example uses the dispatch revision of [failed run 47494734699](https://github.com/FlareZ123/sniper/actions/runs/47494734699), not an inferred execution head. It reports the exact overlapping dossier README modification plus the two concurrent girth/triangle-free research files (rather than the entire problem tree). For each changed path, the helper reports parent, live and prepared object IDs and modes; `unchangedInPrepared` means only that the prepared commit did not edit that path, not that the new evidence is irrelevant. `sameObjectAsPrepared` means equality at that path only, not that the whole checkpoint was published. `differentObjectInPrepared` and `preparedAncestorReplaced` require explicit reconciliation. Added/deleted/type-replaced directory subtrees are reported as whole objects; narrow the path if their contents need inspection.
+
+The function reads only pinned complete direct Git trees, skips identical subtrees, and emits up to 100 changes per page. Reuse the returned `liveRevision` and `page.nextOffset` for later pages. It limits tree reads to 16 per call (in addition to at most three commits and one branch lookup), to fit connector tool-call budgets. A budget/truncation failure is not an empty or complete delta: narrow the path, or use a checkout and `git diff --name-status --no-renames <parent> <live> -- <path>`. For a changed text file or canonical index, feed the returned expected/live blob IDs to the existing [exact text delta](research-lookup.md#inspect-a-reviewed-to-current-text-revision-without-rereading-unchanged-lines), then inspect the affected proof or index record. No blob bodies, branch writes, CI dispatches or automatic guard bypasses occur in the helper. Reconstruct the coherent mathematical checkpoint against current evidence, preserving every relevant dependency and the original lease. Run `node scripts/connector_checkpoint_conflict_delta.js` for offline regression fixtures.
+
 ## Retrying disjoint edits to the same canonical index
 
 The [literal index checkpoint helper](../scripts/connector_literal_index_checkpoint.js) is an optional wrapper around the existing atomic checkpoint. Use it when concurrent agents update different entries in the same large portfolio or results file, causing a whole-blob retry to conflict. Paste both helpers and the [canonical index snapshot reader](../scripts/connector_index_snapshot.js) into Code Mode; for portfolio row replacements or distinct-slug registrations also paste the existing [literal portfolio editor](../scripts/connector_portfolio_edit.js). At the original pinned revision, read the complete relevant entries and all mathematical dependencies, then retain their exact old text and original full blob SHAs. Example (the variables contain exact source text, full SHAs and the intended revised evidence):

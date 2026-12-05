@@ -612,7 +612,9 @@ def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion
 
 def build_tree(head, specs, guards):
     for path, expected in guards.items():
-        require(obj(head, path) == expected, "Read dependency changed: " + path)
+        current = obj(head, path)
+        require(current == expected,
+                f"Read dependency changed: {path} (expected {expected}, live {current}, at {head})")
     staged = {}
     git("read-tree", head)
     for path, (old, new, m0, m1, hunks) in specs.items():
@@ -704,6 +706,7 @@ def main():
     for attempt in range(1, 21):
         git("fetch", "--depth=32", "origin", "main")
         head = out("rev-parse", "FETCH_HEAD")
+        print("CHECKING_MAIN", head, "PREPARED_PARENT", parent, flush=True)
         check_lease(head, agent, lease)
         require(all(obj(head, p) == s for p, s in trusted_blobs.items()), "Publication infrastructure changed")
         tree = build_tree(head, specs, guards)

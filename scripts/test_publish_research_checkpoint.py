@@ -67,8 +67,11 @@ class ExactReplayTest(unittest.TestCase):
         _, specs, guards = self.prepare()
         self.put('problems/x/other.md', 'same problem concurrency\n')
         head = self.commit('changed local tree')
-        with self.assertRaisesRegex(ValueError, 'Read dependency changed'):
+        with self.assertRaisesRegex(ValueError, 'Read dependency changed: problems/x') as error:
             p.build_tree(head, specs, guards)
+        self.assertIn(f'expected {guards["problems/x"]}', str(error.exception))
+        self.assertIn(f'live {p.obj(head, "problems/x")}', str(error.exception))
+        self.assertIn(f'at {head}', str(error.exception))
         self.git('reset', '--hard', self.parent)
         self.put('problems/y/proof.md', 'changed external dependency\n')
         head = self.commit('changed dependency')
