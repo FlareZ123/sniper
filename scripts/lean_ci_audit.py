@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Prepare and audit a pinned Git blob without checking out historical scripts."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+
+from audit_lean_axioms import NAME, SHA, audit, blob_sha
+from replay_lean import SOURCE_PATH
+
+
+def names(csv, *, required=False):
+    values = [value.strip() for value in csv.split(",")] if csv else []
+    if (required and not values) or len(values) > 16 or len(set(values)) != len(values) or not all(NAME.fullmatch(v) for v in values):
+        raise ValueError("use comma-separated distinct simple qualified names (1-16 declarations, 0-16 allowed axioms)")
+    return values
+
+
+def git(root, *args):
+    return subprocess.check_output(["git", "-C", str(root), "--literal-pathspecs", *args])
+
+
+def prepare(root, out, *, source, expected_blob, revision="", declarations, allowed="", fetch_missing=False):
+    declarations, allowed = names(declarations, required=True), names(allowed)
+    if not SOURCE_PATH.fullmatch(source) or len(source) > 1024:
+        raise ValueError("source must be an exact ordinary problem-local .lean path")
+    if not SHA.fullmatch(expected_blob):
+        raise ValueError("audit requires the full lowercase expected Git blob SHA")
+    revision = revision or git(root, "rev-parse", "HEAD").decode("ascii").strip()
+    if not SHA.fullmatch(revision):
+        raise ValueError("revision must be a full lowercase commit SHA")
+    try:
+        kind = git(root, "cat-file", "-t", revision)
+    except subprocess.CalledProcessError:
+        if not fetch_missing:
+            raise
+        git(root, "fetch", "--no-tags", "--depth=1", "origin", revision)
+        kind = git(root, "cat-file", "-t", revision)
+    if kind != b"commit\n":
+        raise ValueError("revision is not a Git commit")
+    entry = git(root, "ls-tree", "-z", revision, "--", source)
+    header, sep, path = entry[:-1].partition(b"\t")
+    if entry.count(b"\0") != 1 or not sep or path != source.encode("ascii"):
+        raise ValueError("source not uniquely tracked at this revision")
+    mode, kind, blob = header.decode("ascii").split()
+    if mode not in {"100644", "100755"} or kind != "blob" or blob != expected_blob:
+        raise ValueError("source is not an ordinary file or its Git blob differs from the review pin")
+    data = git(root, "cat-file", "blob", blob)
+    data.decode("utf-8")
+    if b"\0" in data or data.startswith(b"version https://git-lfs.github.com/spec/v1\n") or blob_sha(data) != blob:
+        raise ValueError("invalid or mismatched Lean source bytes")
+    out.mkdir(parents=True, exist_ok=False)
+    (out / "source.lean").write_bytes(data)
+    request = {"source": source, "revision": revision, "blob": blob,
+               "declarations": declarations, "allowed_axioms": allowed}
+    (out / "request.json").write_text(json.dumps(request, indent=2) + "\n", encoding="utf-8")
+    return request
+
+
+def run(prepared, out, *, lean="lean"):
+    request = json.loads((prepared / "request.json").read_text(encoding="utf-8"))
+    return audit(prepared / "source.lean", request["declarations"], out,
+                 lean=lean, expected_blob=request["blob"], revision=request["revision"],
+                 source_label=request["source"], allow=request["allowed_axioms"])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    p = commands.add_parser("prepare")
+    p.add_argument("--root", type=Path, default=Path.cwd())
+    p.add_argument("--source", required=True)
+    p.add_argument("--expected-blob", required=True)
+    p.add_argument("--revision", default="")
+    p.add_argument("--declarations", required=True)
+    p.add_argument("--allowed", default="")
+    p.add_argument("--fetch-missing", action="store_true")
+    p.add_argument("--out", type=Path, required=True)
+    p = commands.add_parser("run")
+    p.add_argument("--prepared", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--lean", default="lean")
+    a = parser.parse_args()
+    try:
+        if a.command == "prepare":
+            print(json.dumps(prepare(a.root, a.out, source=a.source, expected_blob=a.expected_blob,
+                                     revision=a.revision, declarations=a.declarations, allowed=a.allowed,
+                                     fetch_missing=a.fetch_missing), indent=2))
+            return 0
+        return run(a.prepared, a.out, lean=a.lean)
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

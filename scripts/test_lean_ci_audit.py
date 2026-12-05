@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Offline exact-commit selection tests; no Lean or network required."""
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from lean_ci_audit import git, prepare, run
+from audit_lean_axioms import blob_sha
+
+
+class PinTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.repo = self.root / "repo"
+        self.repo.mkdir()
+        self.out = self.root / "prepared"
+        self.source = "problems/sample/sims/proof.lean"
+        proof = self.repo / self.source
+        proof.parent.mkdir(parents=True)
+        self.original = b"import Std\ntheorem a : True := True.intro\n"
+        git(self.repo, "init", "-q")
+        git(self.repo, "config", "user.name", "Test")
+        git(self.repo, "config", "user.email", "test@example.invalid")
+        proof.write_bytes(self.original)
+        (proof.parent / "link.lean").symlink_to("proof.lean")
+        git(self.repo, "add", ".")
+        git(self.repo, "commit", "-qm", "original")
+        self.rev = git(self.repo, "rev-parse", "HEAD").decode().strip()
+        self.blob = blob_sha(self.original)
+        proof.write_bytes(b"theorem b : True := True.intro\n")
+        git(self.repo, "commit", "-qam", "revised")
+        proof.write_bytes(b"uncommitted source must not be used\n")
+
+    def invoke(self, **kw):
+        args = dict(source=self.source, expected_blob=self.blob, revision=self.rev,
+                    declarations="a", allowed="propext, Quot.sound")
+        args.update(kw)
+        return prepare(self.repo, self.out, **args)
+
+    def test_exact_historical_bytes_and_run(self):
+        request = self.invoke()
+        self.assertEqual((self.out / "source.lean").read_bytes(), self.original)
+        self.assertEqual(json.loads((self.out / "request.json").read_text()), request)
+        target = self.root / "audit"
+        with patch("lean_ci_audit.audit", return_value=2) as audit:
+            self.assertEqual(run(self.out, target), 2)
+            audit.assert_called_once_with(self.out / "source.lean", ["a"], target, lean="lean",
+                                          expected_blob=self.blob, revision=self.rev,
+                                          source_label=self.source, allow=["propext", "Quot.sound"])
+
+    def test_default_revision_is_head_not_worktree(self):
+        blob = blob_sha(b"theorem b : True := True.intro\n")
+        request = self.invoke(revision="", expected_blob=blob, declarations="b")
+        self.assertEqual(request["revision"], git(self.repo, "rev-parse", "HEAD").decode().strip())
+        self.assertEqual((self.out / "source.lean").read_bytes(), b"theorem b : True := True.intro\n")
+
+    def test_reject_invalid_pins_paths_and_names_before_output(self):
+        for overrides in [dict(expected_blob="0" * 40), dict(revision="HEAD"),
+                          dict(revision=self.blob), dict(source="problems/sample/sims/*.lean"),
+                          dict(source="problems/sample/sims/missing.lean"),
+                          dict(source="problems/sample/sims/link.lean", expected_blob=blob_sha(b"proof.lean")),
+                          dict(declarations="a,a"), dict(declarations="a,\n#eval 0"),
+                          dict(allowed="propext,"), dict(declarations="")]:
+            with self.subTest(overrides=overrides), self.assertRaises((ValueError, subprocess.SubprocessError)):
+                self.invoke(**overrides)
+            self.assertFalse(self.out.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

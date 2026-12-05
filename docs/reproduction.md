@@ -31,6 +31,24 @@ The example allowlist is a caller choice, not a repository-wide acceptance rule.
 
 Only simple ASCII qualified names and standalone sources importing the pinned Lean distribution are supported; private/anonymous declarations, renamed-module-sensitive sources, custom packages, and unusual diagnostic formats may need a manual audit. The tool does not sandbox Lean, infer intended mathematical statements, decide whether any axiom is acceptable, or establish complete proof or novelty. In Lean 4.36.0-rc2, `native_decide` can introduce a theorem-specific generated axiom, not merely a generic axiom name; check transitive dependencies rather than searching for tactic names. No proof promotion or count change follows from this audit. Offline regression tests: `python3 scripts/test_audit_lean_axioms.py` (included in manual layout diagnostics).
 
+### Named declaration audit in GitHub Actions
+
+The same [manual Lean replay workflow](../.github/workflows/lean-replay.yml) now also runs the named audit without a local checkout. Select one trusted standalone source, leave `problem` empty, and supply these workflow dispatch inputs:
+
+| Input | Example |
+|---|---|
+| `source` | `problems/overlap-parity-threshold/sims/DesaiParityAgent75.lean` |
+| `audit_declarations` | `DesaiParity.kernel_square_bound,DesaiParity.sparse_remainder` |
+| `audit_blob` | `a15f1868de50edf0b31bcdf8b5c1cae25fe67f28` |
+| `audit_revision` | Optional full commit SHA containing that exact path/blob; default is the dispatch checkout's HEAD |
+| `audit_allow_axioms` | `propext,Classical.choice,Quot.sound` (example, not a mandated policy) |
+
+The [CI preparation helper](../scripts/lean_ci_audit.py) validates 1–16 distinct declaration names, 0–16 distinct exact allowed axiom names, one ordinary tracked problem-local Lean file, the full commit object and mandatory expected blob **before** downloading Lean. If a historical commit is not present in the shallow checkout, it fetches that exact commit, without checking out or running its scripts. The source bytes come from the Git object, not the working tree; the current audit runner independently rechecks the blob before compilation. A mismatched source pin, symlink, invalid name, inaccessible commit or malformed request fails rather than falling back to current source. Leave all four audit inputs empty for the unchanged ordinary replay mode.
+
+Download the `lean-audit-<run-id>-<attempt>` artifact for the named audit's original source copy, generated audit commands, logs, compiled module and manifest. The audit uses the same pinned toolchain and 120-second limit per phase; an outside-allowlist result fails the job but preserves available evidence. A failed preparation may have no manifest. The source revision and blob are checked against Git in CI; the allowlist is caller-selected, and a passing job still does not establish source-statement correspondence, completeness or novelty. This is opt-in, read-only and not an additional research gate. For historical private/unreachable commits that cannot be fetched, use the existing byte-verified local transport route.
+
+Offline tests: `python3 scripts/test_lean_ci_audit.py` (included in the manual layout diagnostics). Local smoke testing on Lean 4.36.0-rc2 reproduced the six named declarations of the above exact source blob, each with `propext`, `Classical.choice`, and `Quot.sound` only. A separate synthetic pair of equalities proved by `decide` and `native_decide` distinguished no axiom dependencies from the generated `Smoke.native._native.native_decide.ax_1_1` dependency, returning outside-allowlist status and exit 2. These are tool regression checks, not independent reviews of the mathematical candidate.
+
 ### Connector-only local Lean replay (no checkout)
 
 If the shell cannot clone the repository but can run the supplied Lean toolchain, use the optional read-only [Lean bundle exporter](../scripts/connector_lean_bundle.js). Paste all three functions (`bundleProblemFiles`, `leanReplayBundle`, and `problemSourceBundle`) into Code Mode and run:
