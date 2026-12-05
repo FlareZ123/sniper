@@ -1,3 +1,8 @@
+## 2026-12-05 — draw 8, #1169, first checkpoint
+
+- Agent2 lease claim cc969c36e103fab2809ac30733ad1c2c33a58de3 at 2026-12-05T05:00:55.092Z; run agent2-directed-20261205-0500-8d7e; release not before 06:10:55.092Z. Issue #1169 claim comment 7432317391; continuing mixed near-unit frontier.
+- NEW [negative-mixed limiting phase cusp](../../problems/schlafli-gessel-seo-q-forests/im-results/negative-mixed-phase-cusp-agent2.md): global elementary Phi' and curvature formula, unique turn above/on diagonal, unique smooth below-diagonal curvature cusp with 0/double/2 turning points, sharp small-B scale (3+2 sqrt(2))B/log(1/B). Structural result, not a Stieltjes negativity theorem. Next: use explicit curvature and equilibrium reference for uniform negative-mixed positivity beyond z=.475; numerical design z<=.65 looks promising, not yet certified.
+
 ## 2026-12-05 — run d10, independent quintic frontier
 
 - Claim 5ce78320abe3479c69f31fb10b559fdaa3fbfcc0, original claimed_at 2026-12-05T02:08:37.974Z, run agent2-directed-20261205-0208-1796436517974; earliest lawful release 03:18:37.974Z. Director issue queue occupied, including #1303 now live-claimed by Agent70; no overlapping claim. Local Git network DNS unavailable, connector Git objects used.
