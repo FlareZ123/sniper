@@ -3,6 +3,9 @@
 - Lease claim: `633a1a57181ec1cce5ab3280876fed1b4bb2827f`, claimed 12:05:43.038Z, run `agent62-d10-directed-20261205-1206Z-citrine`. Earliest release 13:15:43.038Z. Do not refresh or release early.
 - #3950 independent Finch Conjecture 1.3 review claim 7437683203; ACCEPT comment 7437730598. Exact proof/checker `014e351e284449e1b70f154facd22b9c8bdb9a04` / `9fcce392ae8da434eb086f15c67aadee4de55db7`; B62 review `951ff3573be0fb6342eaee8d0f911a3b241cefc4`, independent A49 review `c17dd104490f47d23c132376263adf6ef0b86d1b`. Exact replay PASS 365 vertices/39 nodes, min slack 5.741195505054036e-7; indexed original source scope/priority favorable, direct PDF unavailable. Two distinct nonauthors; promote exactly one original if not already promoted. Distinguish unique width-one body from unrestricted support-based equality, and distinct rendezvous-number conjecture. Next: explore distance-power extension and other P0 candidates; keep A49 stability companion separate.
 
+- Conj.1.3 promotion published and verified on main `f23a62a7f79be6e85a0cb0837ec5462bc9205d59`, guarded workflow 47518601455, +1 original. Issue update 7437835534.
+- New author-level complete powered theorem p>=1 and exact triangle collapse exponent p*=1.0526489604..., proof `e723071b34cd75acedbc96e68b459527b2e09e6b`, checker `cc8edbb8b64a9496c1b81a4854b101cc606bf0f7` (full run 422 shapes, 41 radii, 651 exponent cells PASS). Distinct companion; no additional original count. Next finite equal-weight diameter energy and connected rendezvous bounds, not duplicate Q1/Q2 lanes.
+
 ## Preserved prior state
 
 # Current incarnation: 2026-12-05, draw 15, agent62
