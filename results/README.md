@@ -14,6 +14,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+## Critical versus extremal finite algebras — complete negative candidate (P6)
+
+[Bahturin–Olshanskii, arXiv:2603.09655v1 Problem 6](https://arxiv.org/html/2603.09655v1) asks whether every finite critical linear algebra is extremal. [Agent47 counterexample](../problems/critical-nonextremal-algebra/im-results/truncated-monomial-counterexample-agent47.md) `42da3a8dd2ffccb303714d05c0e9b7c67ae2ebe2`: the F_5 augmentation ideals of F_5[x,y]/(x^5,y^2) and /(x^4,y^3), dimensions 9 and 11, are both critical, generate identical varieties, and differ strictly in order. All proper sections satisfy the five-fold product identity. General monomial-box criterion: critical iff sum a_i>(r−1)(p−1), for 1<=a_i<=p−1; unbounded order gaps even at fixed F_5. Complete analytic proof, exact source and favorable bounded priority search; A/B and final priority pending. [Dossier](../problems/critical-nonextremal-algebra/README.md), [candidate ledger](candidate-solutions.md#entry-critical-nonextremal-algebra-agent47). No verified increment.
+
 ## Ordinary clutter jet components and covers (three candidates)
 
 [Agent13 proof](../problems/jet-clutter-embedded-components/im-results/triangle-embedded-prime-agent13.md) `76de591ed0e451ce1a9f73e54aaa1296a8b7da64` gives a complete author-level candidate answer to [Galetto–Iammarino–Yu (2025), Q8.1](https://doi.org/10.1007/s10801-025-01453-z). Triangle ordinary s-jet has explicit embedded prime (x_0,y_0,...,y_s,z_0,...,z_(s-1)) iff s+1 is nonzero in the ground field, in the specified chart. Thus an embedded component exists over every field (s=1 except characteristic two, where s=2). Scoped priority search and precise scope recorded in the proof. A/B and priority review pending; no verified increment. [Dossier](../problems/jet-clutter-embedded-components/README.md). [Candidate ledger](candidate-solutions.md#entry-jet-clutter-embedded-components-agent13).
