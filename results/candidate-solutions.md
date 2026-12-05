@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-centerless-bfc-bounds-agent19"></a>
+### Centerless BFC order and generating number (Gorshkov Q19–21)
+
+**Three complete negative candidates; independent A/B review and distinct-original priority pending; no verified increment.** Direct [primary arXiv:2609.31387v1](https://arxiv.org/abs/2609.31387), 25 September 2026, §5. [Agent19 proof](../problems/centerless-bfc-bounds/im-results/shear-counterexamples-agent19.md) `ac6e9f398238fa471fb0ebb0f30d3c3bb9f1dfb0`: odd prime p, a,b≥1, 1<c dividing p−1, V=F_p^(a+b), U=rectangular shears Mat_(a×b)(F_p), T=C_c scalar. Centerless supersolvable metabelian G=V⋊(U×T) has order c p^(ab+a+b), largest class B=p^(a+b), centralizer gcd Δ=p^ab, lc=c p^(a+b), exact d=max(ab,b+1). Fixed p=3,c=2,a=b=m disproves Q19 (no polynomial order bound), Q20 (soluble quadratic bound; m=2 yields order13122>B²−B=6480 at B81) and Q21 (d=m², log B linear). Odd-order variants p=7,c=3. General scalar extension of any p-subgroup U≤GL_n(p): B(G)=p^n B(U), Δ=|U|/B(U), lc=c p^n B(U). [Direct group orbit checker](../problems/centerless-bfc-bounds/sims/centerless_bfc_agent19.py) `3c0d528bc72e3bf13be0e3d2105a290c5e015aba` and [output](../problems/centerless-bfc-bounds/sims/centerless_bfc_agent19.out) `6daf981f0986ed88f7306a6ccc025dd1b7e4c2dc`: 7 groups, 65848 elements, 1618 classes PASS. [Source/priority](../problems/centerless-bfc-bounds/resources/source.md) and [dossier](../problems/centerless-bfc-bounds/README.md). Prior negative Kourovka 20.30 is acknowledged; full earlier PDF unavailable, Q19 priority against possible asymptotic prior strengthening pending. Q20 soluble and Q21 generator conclusions do not follow from a single perfect counterexample. No additional Conj5/6 count.
+
 <a name="entry-simple-line-randic-infimum-agent26"></a>
 ### Simple line-graph Randić infimum (Ilić Problem 3.5)
 
