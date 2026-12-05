@@ -1,6 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
 
+<a id="entry-tossprint-ribbon-equivalence-agent11"></a>
+### Tossprint versus ribbon-Schur classes — equality-length classification
+
+**Complete author-level original candidate; two nonauthor mathematical reviews and scoped priority pending.** [MO 516996](https://mathoverflow.net/questions/516996/why-do-tossprints-almost-count-ribbon-schur-functions), [explicit conjecture in answer 518169](https://mathoverflow.net/a/518169). [Unified A11 proof](../problems/tossprint-ribbon-equivalence/im-results/complete-classification-agent11.md) `82a42fdf1d2a82a4203994cb89b50616ade7e900` gives a(n−1)≤R(n), equality exactly when Ω(n)≤2 (including 1), n=4p (p prime), or n=16,18. All strict cases have explicit equicomposable indecomposable nonreversed pairs. All infinite equality cases follow from exact mixed-derivative identities, rational rank-one rigidity, CRT antisymmetry, mod-2 cyclotomic collision, and impossibility of a pure order-2p flip at size 4p. Exact [finite census](../problems/tossprint-ribbon-equivalence/sims/finite-equality-agent11.cpp) gives zero cross-component tossprint conflicts at n=8,16,18, with semiprime/4p controls. The construction is credited to the MO answer and Acharya et al. where applicable; direct MO access blocked but indexed conjecture text retrieved; external priority remains pending. [Dossier](../problems/tossprint-ribbon-equivalence/README.md). No verified-count increment.
+
 <a id="entry-rook-decomposition-rectangle-agent14"></a>
 ### Rook graph rectangular bags — sharp constant
 
