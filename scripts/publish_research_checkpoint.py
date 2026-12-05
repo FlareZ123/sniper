@@ -269,13 +269,14 @@ class CatalogRecordReplay:
 
 
 # The catalogs contain mixed legacy layouts, including inline anchors,
-# multi-paragraph accounts and aliases. Only the conservative standalone
-# anchor + heading + one paragraph shape is eligible for this replay.
+# multi-paragraph accounts and aliases. Only a standalone anchor + heading
+# + ordinary single-line paragraphs with explicit follow-up labels is eligible.
 CATALOG_RECORD = re.compile(
     rb'(?m)^<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"></a>\n'
     rb'(?:\n)?#{2,3} [^\n]+\n\n')
 CATALOG_BOUNDARY = re.compile(
     rb'(?m)^(?:- )?<a (?:name|id)="entry-[A-Za-z0-9._-]+"></a>(?:\n| )')
+CATALOG_FOLLOWUP = re.compile(rb'(?:\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^()\n]+\))(?:[ \t:.,;]|$)')
 CATALOG_HEADERS = {
     "results/candidate-solutions.md":
         "# Detailed research catalog — candidate solutions awaiting review\n".encode(),
@@ -296,19 +297,22 @@ def catalog_records(data, path):
         # No alias or other adjacent nonblank line before the target anchor.
         if counts[m.group(1)] != 1 or data[m.start()-2:m.start()] != b"\n\n":
             continue
-        end = data.find(b"\n", m.end())
-        if end < 0:
-            end = len(data)
-        body = data[m.end():end]
-        if (not body.strip() or body.startswith((b"#", b"- ", b"* ", b"<a ", b">", b" ", b"\t"))
-                or ANCHOR.search(body)):
+        boundary = CATALOG_BOUNDARY.search(data, m.end())
+        stop = boundary.start() if boundary else len(data)
+        raw = data[m.end():stop]
+        body = raw.rstrip(b"\n")
+        end = m.end() + len(body)
+        if boundary and stop - end < 2:
             continue
-        # The paragraph must be followed by EOF or blank lines and a new
-        # explicit anchor. Do not absorb unanchored continuations or aliases.
-        next_pos = end
-        while next_pos < len(data) and data[next_pos:next_pos+1] == b"\n":
-            next_pos += 1
-        if next_pos < len(data) and (next_pos-end < 2 or not CATALOG_BOUNDARY.match(data, next_pos)):
+        paragraphs = re.split(rb"\n{2,}", body)
+        if (ANCHOR.search(body) or any(not p.strip() or b"\n" in p or
+                p.startswith((b"#", b"- ", b"* ", b"<a ", b">", b" ", b"\t"))
+                for p in paragraphs)):
+            continue
+        # Additional paragraphs must visibly begin with a bold or linked
+        # label. Unlabeled prose, wrapped lines, aliases and subheadings
+        # remain strict-context-only. Guard the whole record, not a paragraph.
+        if any(not CATALOG_FOLLOWUP.match(p) for p in paragraphs[1:]):
             continue
         key = (m.group(1), m.group(0))
         records[key] = (m.start(), end)
@@ -354,7 +358,7 @@ def make_catalog_replay(old, new, path):
             return None
         plan = CatalogRecordReplay(tuple(edits))
         # No changes outside complete same-identity records, including
-        # headings, separators, insertions, deletions or record ordering.
+        # headings, inter-record separators, record insertions/deletions or ordering.
         return plan if replay_catalog_records(old, plan, path) == new else None
     except (ValueError, UnicodeError):
         return None

@@ -225,6 +225,39 @@ class ExactReplayTest(unittest.TestCase):
         self.assertIsNone(p.make_catalog_replay(old, new.replace(b'Old A', b'Old A\n\nUnanchored continuation'), path))
         self.assertIsNone(p.make_catalog_replay(old, new.replace(b'New review B', b'New review B\n\nUnanchored continuation'), path))
 
+    def test_catalog_record_replay_multi_paragraph(self):
+        for path in p.CATALOG_HEADERS:
+            with self.subTest(path=path):
+                header = p.CATALOG_HEADERS[path] + b'\n'
+                def record(key, body):
+                    return b'<a name="entry-' + key + b'"></a>\n### ' + key + b'\n\n' + body + b'\n\n'
+                a = record(b'A', b'Old A\n\n**Companion:** A proof.')
+                b = record(b'B', b'Old B\n\n\n[Reviewer](../problems/b/review.md) accepts.')
+                c = record(b'C', b'Old C')
+                revised = b.replace(b'Old B', b'New B').replace(b' accepts.\n\n', b' accepts.\n\n**Companion:** New theorem.\n\n')
+                old, new = header + a + b, header + a + revised
+                plan = p.make_catalog_replay(old, new, path)
+                self.assertIsInstance(plan, p.CatalogRecordReplay)
+                live = header + c + a.replace(b'A proof.', b'Concurrent A proof.') + b + record(b'D', b'New D')
+                self.assertEqual(p.replay_catalog_records(live, plan, path), live.replace(b, revised))
+                # Even a separately labeled live companion is part of the guarded old record.
+                for bad in (live.replace(b' accepts.', b' disagrees.'),
+                            live.replace(b' accepts.', b' accepts.\n\n**Other companion:** Unreviewed.'),
+                            live.replace(b' accepts.', b' accepts.\n\nUnlabeled prose.'),
+                            live.replace(b' accepts.', b' accepts.\n\n#### Subheading'),
+                            live.replace(b' accepts.', b' accepts.\nwrapped line'), live + b):
+                    with self.assertRaisesRegex(ValueError, 'standalone catalog record'):
+                        p.replay_catalog_records(bad, plan, path)
+                # Adding a labeled companion to a previously single-paragraph entry.
+                simple = record(b'B', b'Old B')
+                added = record(b'B', b'Old B\n\n**Kite companion:** New proof.')
+                plan2 = p.make_catalog_replay(header + a + simple + c, header + a + added + c, path)
+                self.assertIsInstance(plan2, p.CatalogRecordReplay)
+                live2 = header + a.replace(b'A proof.', b'Concurrent A proof.') + simple + c.replace(b'Old C', b'Concurrent C')
+                self.assertEqual(p.replay_catalog_records(live2, plan2, path), live2.replace(simple, added))
+                self.assertIsNone(p.make_catalog_replay(header + a + simple, header + a + record(b'B', b'Old B\n\nUnlabeled prose.'), path))
+                self.assertIsNone(p.make_catalog_replay(header + a + simple, header + a + added.replace(b'### B', b'### Renamed'), path))
+
     def test_catalog_record_replay_legacy_layout_and_guarded_tree(self):
         path = 'results/partial-results.md'
         header = p.CATALOG_HEADERS[path].decode() + '\n'
