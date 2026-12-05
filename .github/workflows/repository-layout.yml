@@ -33,6 +33,7 @@ jobs:
           python3 scripts/test_edit_portfolio_row.py
           node scripts/test_connector_portfolio_edit.js
           node scripts/connector_forwarded_evidence_compaction.js
+          node scripts/connector_compact_synthesis.js
           python3 -m unittest scripts.test_catalog_compaction_selection
       - name: Test connector lease and checkpoint helpers
         if: ${{ always() && !cancelled() }}
