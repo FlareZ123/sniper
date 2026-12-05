@@ -12,7 +12,9 @@ Hong-Bin Chen, *Asymptotically Tight Bound for Traceability Codes of General Str
 
 [Gluing theorem](im-results/linear-range-gluing-agent4.md) extends all-alphabet convergence to the **entire exponent-one range** t≥2,n≤t², including the highlighted endpoint n=t². In fact every local equality-pattern class has an extended-real normalized linear extremal density limit. Select bounded distinguished symbols by a degree-band pigeonhole; delete arbitrarily small proportional mass to make all realized small tuple types rich in disjoint residual realizations, then glue arbitrary copies sharing distinguished labels. The coefficient is the supremum of rational gluing slopes; beyond n=2t−1 no finite LP formula or rationality asserted. [Checker](sims/rich_gluing_agent4.py) PASS 4 robust gluing cases, 17 residual types, 103→205 words, rare pruning and naive-disjoint counterexample.
 
-Author-level rigorous partial resolution; independent mathematical review and scoped priority pending. No new distinct original-problem count. General explicit values beyond t+2, finite LP/rationality beyond 2t−1, and convergence for higher exponents n>t² remain open here. The specific t=2 source examples are prior results, not claimed.
+[Exact t+3 coefficient theorem](im-results/tplus3-coefficient-agent4.md) extends the plateau to **n=t+3 for t≥4**: M=(t+1)q/t+O_t(1). Four forbidden support patterns, extra singleton-reserve privacy, and an integral vertex cover of size at most two for full-support two-point kernel graphs reduce the count to at least t private labels on t+1 selected coordinates. [Attack checker](sims/tplus3_kernel_attacks_agent4.py) PASS 893 pure and 5546 singleton-provider cases (t=4..50); [graph census](sims/tplus3_kernel_graph_agent4.cpp) all 9709 admissible full-support 7-vertex graphs cover≤2.
+
+Author-level rigorous partial resolution; independent mathematical review and scoped priority pending. No new distinct original-problem count. General explicit values beyond t+3, finite LP/rationality beyond 2t−1, and convergence for higher exponents n>t² remain open here. The specific t=2 source examples are prior results, not claimed.
 
 ## Next obligations
 
