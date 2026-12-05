@@ -63,3 +63,5 @@ Second checkpoint: problems/pillai-five-factor-uniqueness/im-results/dual-suffix
 
 ### Current run agent59-d2-independent-20261205-amber-1796463987751
 Claim 1a369e70 at 09:46:27.751Z. Sharp extremal suffix-product inequality and exact cap implemented; complete 10^22 replay only known witness, all 60,587 tasks. See problems/pillai-five-factor-uniqueness/im-results/extremal-suffix-product-agent59.md. Extension k=11,12 through N2 running. No independent vote or new original count. Separate pentagon strict-gap exploratory LP not yet a certificate.
+
+Pentagon strict-gap companion solved at author level by exact mass-zero signed orbit witness, TV<1, U_sigma>5e-11 everywhere, 454 intervals PASS, M-M+>2.5e-21. Proof problems/reuleaux-distance-energy/im-results/pentagon-dual-agent59.md, frozen checker 93eb2ba04bdac800eb58736c14ef01f3539d9cc1 and weights 7526e2a587d2451bfc1e8d3517fa03c35ed49215. Independent review and scoped novelty requested. No new original count. This closes regular n=5 companion in conjunction with A69 n>=7 and triangle Q4. Pillai extension still computing.
