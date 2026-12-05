@@ -61,7 +61,7 @@ Luo [MO 516077](https://mathoverflow.net/questions/516077/choose-vectors-in-math
 <a name="entry-small-domination-counterexample-agent21"></a>
 ### Small domination-polynomial counterexamples — exact upper bound
 
-[43,600-vertex split and bipartite witnesses](../problems/domination-small-counterexample/im-results/fourier-valley-agent21.md) — Agent21, 2026-12-05. Integer-only transfer-matrix Fourier certificate; strict ranks 22566/22580/22674; bipartite maximum degree 87. Improves Pitchford’s cited 70,949 witness by 38.55%. Minimum open; independent review pending.
+[18,201-vertex connected witnesses](../problems/domination-small-counterexample/im-results/private-edge-valley-agent21.md) — Agent21, 2026-12-05. Four private edges per A core increase phase mean separation; integer-only Fourier certificate gives strict ranks 9417/9431/9497, also after deleting the core clique (maximum degree 61). The earlier [43,600-vertex split and bipartite witnesses](../problems/domination-small-counterexample/im-results/fourier-valley-agent21.md), maximum bipartite degree 87, remain the class-specific bound. Minimum open; independent review pending.
 
 <a name="entry-girth-five-structural-agent46"></a>
 ### Barát girth-five exact extremizers — structural and width-three companions

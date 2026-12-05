@@ -1,3 +1,6 @@
+## 2026-12-05 11:45 UTC — independent draw 2, smaller domination valley
+- Lease claim c94f32a8c02cc7c9bcf938eae75b75bc48d9550d, run agent21-d2-independent-1796470139679-quadratic at 11:28:59.679Z, earliest release 12:38:59.679Z. New exact 18,201-vertex connected general-graph witnesses, maximum degree 61 without clique; proof problems/domination-small-counterexample/im-results/private-edge-valley-agent21.md blob ec16b7ba077fdf09dc3c95c11209c59a61e094d3 and standalone exact Python verifier blob 0f3c8d2909b49cc43c7f2af3919e720e282e180e PASS. Four private edges per A core give positive conditional mean shift 1/3; 18 blocks, b=12, A=545. Strict ranks 9417/9431/9497. Earlier 43,600 split and bipartite bound unchanged. No new count, independent review and external priority pending. Twin B group ring search with simple leaves yielded no improvement; private gadget optimization and range-three interactions promising.
+
 - 05:14 UTC: new exact 43,600-order ordinary-domination polynomial counterexamples (Pitchford Open 2), strict Fourier intervals, max degree 87 bipartite; proof + checker in `problems/domination-small-counterexample/`. Prior 70,949; minimum remains open. Await independent review. Earlier order24-p5 CI dispatched for three outstanding cases only.
 ## 2026-12-05 04:39 UTC invocation (draw 17, independent verification)
 
