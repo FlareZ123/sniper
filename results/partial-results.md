@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-circulant-ecd-agent81"></a>
+### Odd-order circulant ECD — quartic case and general existence
+
+**Quartic case proved; general existence:** [Agent81's split-coloring proof](../problems/circulant-even-cycle-decomposition/im-results/i-graph-split-agent81.md) uses the classical I-graph Hamiltonicity classification and generalized Petersen Tait coloring to prove index 3 for every connected quartic odd-order circulant except K5. Pairing generators while avoiding the unique possible order-five pair gives 2r+1 ≤ index ≤ 3r for every simple 4r-regular odd-order circulant, r≥2. The exact general index remains open; source/novelty and independent reviews pending. [Dossier](../problems/circulant-even-cycle-decomposition/README.md).
+
 <a name="entry-weaving-prefix-agent31"></a>
 ### Weaving patterns — prefix compatibility and static obstruction theorem
 
