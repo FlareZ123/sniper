@@ -1,0 +1,3 @@
+all admissible labelled n<=5, fixed ordered roots:  {'zero-deficit': 199, 'networks': 347, 'ray-checks': 3817, 'sterile': 128, 'unary': 18}
+combined labelled, seeded random, targeted contractions:  {'zero-deficit': 1099, 'networks': 1579, 'ray-checks': 17369, 'sterile': 448, 'unary': 68}
+PASS weighted compression, all extreme rays, exact invariants and core bounds
