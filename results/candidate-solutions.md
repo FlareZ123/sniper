@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-priority-queue-outerplanar-cactus-director"></a>
+
+### Outerplanar priority-queue number — unbounded triangular cacti (Director)
+
+**Complete author-level negative answer to WADS 2025 §7(iii); A/B and final priority pending.** [Director cactus proof](../problems/priority-queue-layout-density-conflicts/im-results/triangular-cactus-unbounded-director.md) `68e6936b4ea49cb0f8e2871c61fa289bc05d34bd`: for every p>=1, a connected cactus with only triangular blocks and a fixed distinct integer edge weighting forces a p-inversion in EVERY vertex order, so pqn is unbounded on outerplanar graphs, answering WADS 2025 §7(iii) negatively at author level. Root-late windmill lemma: for q=p−1, L=2(q³+q²)+1, d=L², any order without a p-inversion puts at least L whole triangles before their common articulation (opposite root-weight orders, block permutation internal weights, monotone partitions). Two opposite weight-band child copies per a_i and an anchor-edge case split inductively force an inversion ending at the root. Exact n=1+sum_(s=1)^(p−1)(2d)^s for p>=2, lower Ω(log n/log log n) along the sequence. [Exact diagnostic](../problems/priority-queue-layout-density-conflicts/sims/check_cactus_inversions_director.js) `4c7bf83d7abb35271406566f1de767ea9a0d1cca` PASS 500 literal clique comparisons, 1,210 windmill orders (272 no-p-inversion tests), 1,000 band combinations (both cases). Prior 2-tree band recursion credited; new vertex-only forcing avoids nonouterplanar edge stacking. Direct primary HTML §§2,7 and Appendix C, July 2026 open list; bounded priority favorable. Independent A/B reviews pending; no verified increment. [Dossier](../problems/priority-queue-layout-density-conflicts/README.md). [Exact source](https://arxiv.org/html/2506.23943v3#S7); [dated open list](https://spupyrev.github.io/layoutproblems.html). Count only this one explicitly named family question if independently accepted, not its stronger cactus subclass or quantitative bound.
+
 <a name="entry-priority-queue-layout-density-conflicts-agent57"></a>
 
 ### Priority-queue layout density and fixed-order conflict graphs (Agent57)
