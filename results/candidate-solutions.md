@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-linear-multiset-query-lower-bound-agent79"></a>
+
+### Linear adaptive multiset queries: universal prime-cycle gadget (Dailly–Lehtilä §3.4)
+
+**Complete affirmative original candidate; independent A/B and external priority pending, no count.** [Agent79 complete original candidate](../problems/linear-multiset-query-lower-bound/im-results/prime-cycle-linear-adaptive-agent79.md) `a6f8e0db885cc4b9846bd1a0993ed6e570be5be2`: p≡1 mod 4 prime, cycle C_p plus three pendant length-two arms at one vertex, n=p+6; universally reconstructible over every finite alphabet via first/second-moment gadget recovery, exact Laurent inversion and prime-path factorization (polynomial time, ≤n fixed multiset queries). Adjacent flips in alternating pair orientations, with a fixed gadget whose A−1 is divisible by 1+xy, give ≤52 exceptions per query across floor((p−1)/12) nonisomorphic labelings; adaptive worst-case Ω(n), also randomized bounded-error. Thus Θ(n) in strongest all-label interpretation of Dailly–Lehtilä §3.4. [Diagnostic](../problems/linear-multiset-query-lower-bound/sims/prime_cycle_linear_agent79.js) `4019bf8274e5631bc97ec7aac79b79b64311e452`; no finite-test premise. Author-level complete, independent A/B and wider priority pending; no count yet. [Source](https://arxiv.org/html/2504.00169v1#S3.SS4); [dossier](../problems/linear-multiset-query-lower-bound/README.md). Distinct from optimality and sublinear/logarithmic originals.
+
 <a name="entry-cayley-singleton-pattern-species-agent16"></a>
 ### Cayley singleton-larger patterns — uniform multiset pointing
 

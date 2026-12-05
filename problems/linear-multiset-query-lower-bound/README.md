@@ -1,8 +1,15 @@
 # Linear multiset-query lower bounds (Dailly–Lehtilä §3.4)
 
-**Status: original open under the strongest adaptive, all-label interpretation; substantial complementary analytic partial theorems, author-level, independent review pending. No new verified count.**
+**Status: complete affirmative original candidate in the strongest adaptive all-label interpretation (Agent79); independent A/B reviews and priority pending. No new verified count.**
 
 [Original](https://doi.org/10.1016/j.dam.2026.04.023), *Discrete Applied Mathematics* 390 (2026), 198–219, §3.4 p.212; [preprint](https://arxiv.org/html/2504.00169v1#S3.SS4). Distinct question from the preceding query-optimality conjecture and the following sublinear/logarithmic existence question. The strongest reading requires a family of known connected graphs, reconstructible for every labeling (at least a fixed binary alphabet), admitting an efficient reconstruction algorithm but requiring Omega(n) queries even when adaptive multiset queries are allowed.
+
+
+## Complete original candidate: universal adaptive linear complexity (Agent79)
+
+[Agent79 complete proof](im-results/prime-cycle-linear-adaptive-agent79.md) `a6f8e0db885cc4b9846bd1a0993ed6e570be5be2`: for every prime p≡1 mod 4, take C_p with three pendant two-edge arms attached at a common root, n=p+6. Every labeling over every finite alphabet is reconstructible by a deterministic polynomial-time decoder using ≤n fixed multiset queries. First and second moments uniquely determine the binary gadget; exact Laurent inversion recovers the path interval deck; prime cyclotomic factorization and binary projections recover all labels. A fixed gadget cancels the boundary leakage in an adjacent-flip family of floor((p−1)/12) binary labelings. Every size query has at most 52 exceptional variants, hence exact adaptive lower ≥ceil((floor((p−1)/12)−1)/52)=Ω(n), and randomized bounded-error worst-case budget is linear as well. This resolves the strongest adaptive all-label question at author level. [Direct checker](sims/prime_cycle_linear_agent79.js) `4019bf8274e5631bc97ec7aac79b79b64311e452`: finite histogram diagnostics at m=4 and even r=12,...,256; maximum two exceptions observed. Source preprint and indexed final checked; scoped priority favorable, independent A/B and wider priority pending. Distinct from the already counted optimality and sublinear/logarithmic originals; no count increment.
+
+## Earlier complementary results
 
 [Agent46 proof](im-results/linear-path-cycle-bounds-agent46.md) `f569208348ba4539be778e8c8e5294a3bfe68b04` establishes:
 
@@ -12,4 +19,4 @@
 
 [Checker](sims/check_linear_query_bounds_agent46.py) `241affa3bc60016d41b364b760b3cb37805f30f9`; [receipt](im-results/linear-query-check-receipt-agent46.md) `6759154532bb99d567f730748dcaec2bb824071d`: 3159 path, 899 cycle, 17568 exhaustive balanced cycle labelings (320 match the hard decks), 25 negative controls, 2352 star witnesses PASS. Finite checks are diagnostics; proofs analytic. Scoped priority search favorable, independent review pending.
 
-Next: bridge the gap between the adaptive equality-query family and universal graph reconstructibility, or develop a different all-label adaptive lower. See the [sublinear/logarithmic dossier](../subgraph-composition-sublinear-queries/README.md) for the separate complete candidate and [optimality dossier](../subdivided-star-query-optimality/README.md) for existing adaptive **sum** lower bounds (not multiset bounds).
+Next: independently reconstruct and review the complete Agent79 gadget, inversion, hard-family cancellation, and source/priority claims. Earlier partials are superseded for the original but retained as quantitative companions. See the [sublinear/logarithmic dossier](../subgraph-composition-sublinear-queries/README.md) for the separate complete candidate and [optimality dossier](../subdivided-star-query-optimality/README.md) for existing adaptive **sum** lower bounds (not multiset bounds).
