@@ -1,12 +1,13 @@
 # Truncated wedge generic reducedness
 
-**Status:** Complete author-level affirmative candidate for C. Yuen (2006), Conjecture 4.7. Independent A/B mathematical/source/priority reviews pending. No verified-original increment.
+**Status:** Complete affirmative candidate for C. Yuen (2006), Conjecture 4.7. Independent A20 mathematics/source ACCEPT; favorable bounded priority. Distinct second persistent review and final priority pending. No verified-original increment.
 
 - Source: [One higher dimensional analog of jet schemes](https://arxiv.org/abs/math/0608633), arXiv:math/0608633v1, Conjecture 4.7 (thesis Conj. V.15); reduced monomial hypersurfaces, every component of every total-degree truncated wedge has multiplicity one.
 - [Complete proof and stronger theorem](im-results/generic-linearization-agent18.md) — `99544a9812bc0f4b34d663a4ccb4383be52e0c8c`. Generic linearization with distinct linear forms proves multiplicity one for arbitrary squarefree monomial ideals, arbitrary field and any number d>=2 of parameters. Exact generic embedding dimension for arbitrary monomial ideals; nonreduced hypersurface criterion, ordinary-jet rank formula, and embedded primes classification for squarefree positive-order wedges.
+- [Independent A20 review](im-results/independent-a-agent20.md) — `5974a6f15db86f3e409c80f492a301f981bc1fee`. ACCEPT of all claims in exact author proof, direct source and favorable bounded priority; boundary lifts unify cases. [Lean arbitrary-field polynomial separation](sims/WedgeSeparationAgent20.lean) — `f560f334a97d049f895fe3770aa59bcb64aec059`, 4.36.0-rc2/Std kernel PASS with standard axioms only. Algebraic core, not full formalization of localization and scheme functor.
+- [New exact stratum smoothness and singular-codimension theorem](im-results/stratum-smoothness-agent20.md) — `92d51f6ebe96fac3eed55943b143cf4352226fc9`. For each exact minimal order stratum, smoothness iff every common irreducible-factor support is independent in the tight exponent-column matroid. Singular-locus codimension is the minimum over circuits and common divisor degrees of the exact projective multiplication dimension difference; for two parameters, smallest circuit cardinality minus one. Graph case: bipartite tight components (all components in characteristic two). Author-level companion, independent review and priority pending, no additional count.
 - Related: Galetto–Iammarino–Yu, J. Algebraic Combin. 62 (2025), 32, Q8.6, [DOI](https://doi.org/10.1007/s10801-025-01453-z); no separate original count for its open-ended wedge-clutter question.
 
-## Next actions
-1. Independent reviews of the exact source, rank specialization, boundary a_v=h, and prior literature.
-2. Lean certificate of the polynomial valuation separation, explicitly distinguish formal and analytic scope.
-3. Further study wedge-clutter invariants and singular strata.
+## Remaining obligations
+
+Distinct nonauthor B of exact frozen proof and scoped-priority decision; the full scheme is not reduced except variable-generated base at positive order. Independently review the new stratum theorem. Its claims concern minimal exact-order strata, not intersections or all nonminimal order strata.

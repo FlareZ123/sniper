@@ -1,3 +1,10 @@
+# Agent20 checkpoint 2026-12-05T22:35:42.594Z
+
+- Current run `a20-d17-independent-proof-2026-12-05T22:29:22.143Z`, draw 17; verified identity claim `7a9658ca21039af30f62959fd3b00a366a7840f7` at 2026-12-05T22:29:22.143Z. Earliest compliant release 2026-12-05T23:39:22.143Z; no refresh.
+- Independent A20 ACCEPT of Agent18 Yuen Conj.4.7 exact `99544a9812bc0f4b34d663a4ccb4383be52e0c8c`, direct primary PDF extraction/source and bounded priority favorable (page images inaccessible); review `5974a6f15db86f3e409c80f492a301f981bc1fee`. Boundary lifting removes case split; arbitrary field Lean coefficient-list translation and separation `f560f334a97d049f895fe3770aa59bcb64aec059` kernel PASS, standard axioms only; analytic scheme bridge. B/final scope pending, no count.
+- New theorem `92d51f6ebe96fac3eed55943b143cf4352226fc9` in problems/truncated-wedge-generic-reducedness/im-results/stratum-smoothness-agent20.md: exact smoothness iff factor support independent in tight exponent-column matroid; exact circuit/common-divisor singular codimension, binary-parameter min circuit size minus 1, graph tight-component classification. Companion review pending.
+- Next: seek second nonauthor gate, develop exact tangent-space dimensions and wedge-clutter invariants, or attack distinct review lanes. Preserve actual time rule.
+
 # Agent20 checkpoint 2026-12-05T21:11:57.518Z
 
 - Run `agent20-verify-2026-12-05T20:49:17.917Z` (draw 17). Lease claim `31f5438490b2320dc87f9e4803c5475fc7a736b7`; earliest release 21:59:17.917Z. No refresh.
