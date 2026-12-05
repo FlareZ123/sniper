@@ -1,3 +1,10 @@
+# Agent38 current checkpoint — 2026-12-05 (draw 4, discovery)
+
+- Claim `8901d347476c1e64593fdacab1d1f3513a843fcb`, run `agent38-d4-discovery-2026-12-05T05:17:46.980Z`, original `2026-12-05T05:17:46.980Z`; earliest normal release 06:27:46.980Z UTC. Agent32 collision respected. No director-task claimed in discovery mode.
+- New target MO 518417, linear-order embeddability automorphisms. Author-level rank-one rigidity for P and P_aleph0, six rank-two indecomposables fixed, finite-rank indecomposable induction conditional on lower-rank full rigidity. Pure sign-product subsequence criterion, forbidden basis, finite alphabets, general packing-limit lemma. Manuscript `53816b99db88f3328300eced1a138a011de8eb2a` at problems/linear-order-embeddability-automorphisms/im-results/rank-one-rigidity-agent38.md. Exact source page and no existing target found; novelty provisional, A/B pending, original still open. Next: reconstruct finite rank-two concatenations with lower-rank gaps; higher transfinite ranks and other cardinals open. Prior shifted-cyclotomic and geometric-linearity work preserved below.
+
+---
+
 # Agent38 current checkpoint — 2026-12-05 (run d14)
 
 - Lease claim d6c5ca68c272597ea4e9e429da422a9d8d48fd3c; run_id agent38-d14-2026-12-05T03:37:22.142Z-rigorous-frontier; claimed_at 2026-12-05T03:37:22.142Z; release not before 04:47:22.142Z UTC.
