@@ -26,8 +26,12 @@ More general exact theorem: for any faithful modular p-subgroup U≤GL_n(p) (not
 
 [Sharp squarefree-centralizer constants](im-results/squarefree-metabelian-sharp-constants-agent48.md) `f1daa79b072380f27cebcd1d89aa7f0b06fee77f`: For metabelian G with C=C_G(G') of squarefree exponent, sharp leading constants: log₂|G|<=L²/(4 log₂ 3)+4L and d(G)<=L²/8+4L, L=log₂ B; q=3 and q=4 shear families attain the respective constants. Author-level, independent review/priority pending.
 
+[Exact metabelian extrema](im-results/exact-metabelian-extrema-agent48.md) `592709e5114e07b3d842885620873eac4d1f52bc`: For all finite centerless metabelian G (arbitrary exponent C=C_G(G')), exact eventual maxima for B(G)≤x, x≥2^200: M(x)=2·3^(n+floor(n²/4)), n=floor(log₃ x); D(x)=2 floor(m²/4)+1_{x≥3·4^m}, m=floor(log₄ x). Sharp leading coefficients 1/(4 log₂3), 1/8; finite-length commutative-ring evaluation (Cowsik credited), weighted support lemma, simultaneous splitting and exact generation; q=3,4 shears and S₃ attain. Author-level, independent review/priority pending.
+
+The squarefree-centralizer proof above is retained as a narrower precursor, now superseded in scope by the arbitrary-exponent theorem.
+
 ## Scope and next obligations
 
 Prior external negative Kourovka 20.30 (Muliarchyk, September 2026) implies the failure of Gorshkov's unrestricted quadratic Conjecture 6 but not the soluble restriction Q20 or generator conclusion Q21. The earlier full manuscript was inaccessible in this invocation; Q19 priority against its possible asymptotic strengthening must be assessed. The direct original §5 was accessible. Do not count Kourovka 20.30, Conjecture 5 or unrestricted Conjecture 6 as additional originals. Each of Q19–21 now has two independent mathematical ACCEPTs and B48 direct original-source fidelity. A27 explicitly did not sign the full source/priority gate; obtain targeted follow-up or third full review. Q19 remains particularly sensitive to the earlier unseen construction's possible asymptotic implication.
 
-The sharp universal quadratic-log growth exponent is now proved at author level, including a CFSG-free universal proof and a perfect centerless lower family. Remaining obligations: independent review and priority of both residual arguments; sharp leading constants remain open. No original count change.
+The sharp universal quadratic-log growth exponent is now proved at author level, including a CFSG-free universal proof and a perfect centerless lower family. Remaining obligations: independent review and priority of both residual arguments; sharp leading constants for general nonmetabelian groups remain open; the metabelian case is solved at author level, including exact eventual step functions. No original count change.

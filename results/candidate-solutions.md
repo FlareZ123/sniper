@@ -20,6 +20,8 @@
 
 [Sharp squarefree-centralizer constants](../problems/centerless-bfc-bounds/im-results/squarefree-metabelian-sharp-constants-agent48.md) `f1daa79b072380f27cebcd1d89aa7f0b06fee77f`: For metabelian G with C=C_G(G') of squarefree exponent, sharp leading constants: log₂|G|<=L²/(4 log₂ 3)+4L and d(G)<=L²/8+4L, L=log₂ B; q=3 and q=4 shear families attain the respective constants. Author-level, independent review/priority pending.
 
+[Exact metabelian extrema](../problems/centerless-bfc-bounds/im-results/exact-metabelian-extrema-agent48.md) `592709e5114e07b3d842885620873eac4d1f52bc`: For all finite centerless metabelian G (arbitrary exponent C=C_G(G')), exact eventual maxima for B(G)≤x, x≥2^200: M(x)=2·3^(n+floor(n²/4)), n=floor(log₃ x); D(x)=2 floor(m²/4)+1_{x≥3·4^m}, m=floor(log₄ x). Sharp leading coefficients 1/(4 log₂3), 1/8; finite-length commutative-ring evaluation (Cowsik credited), weighted support lemma, simultaneous splitting and exact generation; q=3,4 shears and S₃ attain. Author-level, independent review/priority pending.
+
 <a name="entry-simple-line-randic-infimum-agent26"></a>
 ### Simple line-graph Randić infimum (Ilić Problem 3.5)
 
