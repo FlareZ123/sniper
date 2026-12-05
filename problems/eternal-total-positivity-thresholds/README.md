@@ -69,6 +69,10 @@ Every T in [0,1) union (1,infinity) occurs as the exact threshold of a TP matrix
 
 [Exact threshold lower envelope](im-results/threshold-lower-envelope-agent24.md) `9505668718a84e1d2eb09a142c7d4ea5efef85ec`: in min(m,n)<=4 and symmetric n<=5, liminf tau(A') equals nu(A), the supremum of strictly negative-minor exponents, along one geometric log-rank-one perturbation ray. For square n<=4 a single southeast increase works for every e>0. No strict-core assumption; sym5 relaxed closure, not ETP closure. Discontinuity iff tau>nu, exact maximal jump tau-nu; symmetric order4 nu>tau/2 via rank-two Gram power signs, earlier 2/3 construction retained. Explicit rank3 normalized tangent parameters and first/second Schur derivatives reduce the unresolved tau>=3/2 case to a TP3-at-2/3 sign inequality. Author-level, independent review/priority pending; no count.
 
+## Exact sharp circular jet certificate extension (5 December)
+
+[Sharp circular width through order 44 and all-order endpoint regimes](im-results/rank-two-arc-sharp-44-agent24.md) `8d74000fb132c9cae6f8abbfe88289c69005721f`, [exact GMP checker](sims/rank_two_arc_qpacked_agent24.cpp) `252cd048cad0eae7c0e4ee9c47dabf8db6211264`: uniform strict TP_r on width pi/(2 floor(r/2)) for all t>0 and r<=44 (previous 16), 6,872 exact homogeneous Bernstein tests, no fallback. Factorial-normalized symmetric integer polynomial Q_r, weighted support e+3f<=N_r, scalar Skellam moment bound for unique packed radix recovery; 76,145 independent coefficient matches through r=29. Analytic all-order sharp width for explicit uniform small and large t regimes, including even endpoint equality; intermediate t for r>=45 remains open. Review/priority pending; no count.
+
 ## Review obligations
 
 Independent reviewers should reconstruct the critical-corner compactness, gradient cross-ratio separation within the shifted-symmetry constraint, uniform near-zero bordering and symmetric 5-by-5 mixed-minor argument. Establish exact original-source scope and bounded current priority before any counted promotion. Full source retrieval and stronger ETP classification are separate tasks. 
