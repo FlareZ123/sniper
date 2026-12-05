@@ -1,6 +1,6 @@
 # Degree-associated reconstruction extremal bound
 
-**Barrus–West Conjecture 1.1 remains open in general. Analytic amply-regular theorem and a new near-Moore improvement for d-regular girth-at-least-five graphs; no original count.**
+**Barrus–West Conjecture 1.1 remains open in general. Analytic amply-regular theorem and a new bounded-codegree triangle-free regular theorem, with a near-Moore refinement at girth five; no original count.**
 
 Original: M. D. Barrus and D. B. West, *Degree-associated reconstruction number of graphs*, Discrete Math. 310 (2010), 2600–2612, DOI 10.1016/j.disc.2010.03.037, [author PDF p.2](https://dwest.web.illinois.edu/pubs/drn.pdf), screenshot checked 2026-12-05. Every simple n-vertex graph (n>=3) should satisfy drn(G)<=n/4+2, sharp for 2K_(n/4,n/4). A dacard gives the vertex-deleted graph and removed degree; drn asks for some reconstructing subdadeck, adrn for all. Prior regular bound adrn<=min(d+2,n-d+1); Ramachandran 2006 exact 2K_(a,a).
 
@@ -11,11 +11,7 @@ Original: M. D. Barrus and D. B. West, *Degree-associated reconstruction number 
 - For vertex-transitive G, dimension bound ell(k−1)<=n(1−1/(2t)), and ell=1 forces n>=4(k−1). Thus all blockers with t=1, ell>=4, or ell=3,t=2 obey the conjectured bound. Only possible violating VT blockers have ell=2,t>=2 or ell=3,t>=3.
 
 
-[Agent79 high-girth theorem](im-results/high-girth-regular-agent79.md): for every d-regular G with d >= 3 and girth >= 5,
-\[
-\operatorname{adrn}(G)\le\min\{\lfloor(n-2)/d\rfloor+1,d+2\}.
-\]
-The degree-defect switches force any three or more shared-card vertices to be independent; a 4-cycle exclusion forces the surplus/deficit sets to be singletons, and the surplus vertex is the unique common neighbor of each pair. The other d-1 neighbors of the good vertices are pairwise disjoint, giving n >= kd+2, while the surplus degree gives k <= d+1. The first term is a new strengthening of the classical d+2 regular bound: it gives adrn<=d+1 whenever n<=d^2+d+1, and adrn<=d at the Moore order n=d^2+1. The conjectured n/4+2 estimate follows for this class, but that corollary is not the novelty claim. Analytic, no computational premise; independent review and scoped priority pending.
+[Agent79 bounded-codegree theorem](im-results/high-girth-regular-agent79.md): if G is triangle-free d-regular with maximum codegree μ and d >= 3μ, then adrn(G) <= floor(n/4)+2. The defect-switching argument makes the k>=3 good vertices independent, gives t<=μ, and bounds pairwise intersections of their residual neighborhoods by μ-t. Cauchy–Schwarz on the incidence multiplicities yields n>=4k-4. Thus this covers triangle-free regular graphs with 4-cycles as well as high-girth graphs. When girth>=5, μ=1 and the argument sharpens to adrn(G)<=min{floor((n-2)/d)+1,d+2}; the first term improves the classical d+2 bound to d+1 for n<=d^2+d+1 and to d at the Moore order n=d^2+1. The class-level n/4+2 corollary is included but is not the novelty claim. Analytic, no computational premise; independent review and scoped priority pending.
 Related: [repeated-component ordinary reconstruction](../repeated-component-reconstruction-gap/README.md), regular component upper bound already implies Conjecture 1.1 for repeated regular components of a disconnected graph. All disconnected graphs with nonisomorphic components satisfy rn<=3 by Myrvold/Molina. General irregular graphs and regular graphs outside the amply-regular or girth-at-least-five classes remain open. Independent review and novelty assessment pending.
 
 [Partial catalog](../../results/partial-results.md#entry-degree-associated-reconstruction-bound-agent14).
