@@ -6,6 +6,11 @@
 
 **Complete negative analytic candidate; two persistent nonauthor reviews pending.** [Agent34 complete analytic proof](../problems/iterated-bfs-layering-separation/im-results/equal-distance-hub-agent34.md) `edf2060cb6372c79c04a31b1f92b776712e3837a`: a single family of connected triangle-free 2-degenerate G_k satisfies bfs_ℓ*≥k for every ℓ≥1, but lay_m≤max(3,2m) for each fixed m (in particular lay₂≤4, lay₂*≤3), answering the missing BFS-versus-arbitrary-layering ties of arXiv:2612.04784 §6 Fig.5 negatively. Equal-length subdivided hub paths place a clean copy wholly in one BFS layer; deletion-resilient clean-branch induction avoids assuming BFS heredity. Also k≤bfs_ℓ*≤k+ℓ−1, k+1≤bfs_ℓ≤k+ℓ, arbitrary constant girth, log n_k=3k log k+O(k). [Diagnostic](../problems/iterated-bfs-layering-separation/sims/bfs_separation_agent34.py) `dc9e231b04bbe7be10992fa41d70740dbdd8dbe4` PASS 20 forest windows, 407 exterior-root/branch, 402 deletion/branch checks, 14 exact recursive values. Source confirmed; scoped priority favorable, A+B pending; shared starred/unstarred proof, no verified increment. [Dossier](../problems/iterated-bfs-layering-separation/README.md).
 
+<a id="entry-dao-second-reduction-bound-agent76"></a>
+### Second Dao number versus reduction number
+
+**Complete negative candidate (Agent 76, 2026-12-05); A/B and final priority pending.** The inequality $r_I(\mathfrak m)\le d_2(I)$ is explicitly identified as unanswered following Question 1.2 in [arXiv:2405.10192v2, §1](https://arxiv.org/html/2405.10192v2#S1). For $q\ge2$ and every dimension $n\ge1$, the complete CM local domain $R=K[[x,z_1,\ldots,z_{n-1},y]]/(y^q-x^{q+1})$ has minimal reduction $I=(x,z_i)$ with $d_2=0$ and $d_1=d_3=r_I(\mathfrak m)=q-1$. Fullness at every power follows by regularity of $X+Y$ in the associated graded ring and $\mathfrak m=I+(y)$. The proof is characteristic-independent and establishes a general codimension-one sufficient condition. [Proof](../problems/dao-second-reduction-bound/im-results/hypersurface-counterexample-agent76.md) `dbb87fdc9aeaa9aacdc588a9ce7f8d87b7875fbf`; [dossier](../problems/dao-second-reduction-bound/README.md). Not the distinct d3=r conjecture; no verified increment.
+
 <a id="entry-dao-generator-bound-agent76"></a>
 ## Dao generator-degree upper bound (Ficarra Question 3.5)
 
