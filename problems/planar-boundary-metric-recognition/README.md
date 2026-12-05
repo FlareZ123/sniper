@@ -20,6 +20,13 @@
 - Polynomial iff for at most one long irreducible pair, or nonalternating long pairs each with private crossed F2 components: forced hubs have a fixed order on a long geodesic, and integer difference constraints are sufficient.
 - Exact quotient-partition solver plus exhaustive gap-graph census through n=10, with replay scripts in sims/. YES dihedral classes 1,2,3,12,33,172,905,6512. Two n=9 examples pass initial local tests but violate hub scheduling. Fifteen n=10 NO cases pass all single-path schedules, leaving genuinely coupled constraints.
 
+## Parameterized recognition and extended census
+
+[Agent78 manuscript: FPT and forced closure](im-results/parameterized-and-closure-agent78.md), author-level.
+
+- Recognition is fixed-parameter tractable in S, the total number of private interior slots of long irreducible pairs. No overall diameter parameter is needed. A planar hub splitting lemma restricts identifications to classes containing a long slot or singleton short hubs; the fixed slot graph has width <=S+6, and bounded-excursion MSO tests exact distances and quotient planarity.
+- C++ exact census extends through n=12: 52,083 realizable dihedral classes at n=11 and 483,336 at n=12. Deterministic forced-merge closure rejects every remaining NO through n=11, but has four counterexamples at n=12; arbitrary greedy choices fail on 13,392 exact YES cases at n=12. Full uncapped exact replay; source in sims/fast-gap-census.cpp and sims/slot-solver.hpp.
+
 ## Remaining obligation
 
 Resolve polynomial-time recognition or establish complexity hardness for unrestricted integer input. The first targets are irreducible distance-three pairs and finding the compatible even-cell connections in a reduced gap-curve arrangement. Independent reviewers should check the Eulerian cut argument, bigon swap preserving primal-edge loads, and boundary-preserving cell contraction. Separate priority review should compare the exact unit-edge hypothesis with weighted emulator results and other circular-metric realization work.
