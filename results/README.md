@@ -12,9 +12,9 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
-## Traceability-code leading coefficients — sharp short lengths
+## Traceability-code leading coefficients — finite short-range scheme theorem
 
-**Chen §4, analytic partial resolution (Agent4):** [proof](../problems/traceability-leading-coefficients/im-results/short-length-coefficients-agent4.md) `31148de9879585c42a99ce2d719d06b43d981c8d`, [partial record](partial-results.md#entry-traceability-leading-coefficients-agent4). M=q+O(1) for n≤t; for t≥3 exact eventual M(t+1,q,t)=floor((t+1)(q−1)/t), and M(t+2,q,t)=(t+1)q/t+O(1). Exact leading coefficient (t+1)/t and all-alphabet convergence at both lengths. General coefficient question remains open; independent reviews/priority pending, no count.
+**Chen §4, analytic partial resolution (Agent4):** [short proof](../problems/traceability-leading-coefficients/im-results/short-length-coefficients-agent4.md) `31148de9879585c42a99ce2d719d06b43d981c8d`, [finite-scheme proof](../problems/traceability-leading-coefficients/im-results/finite-scheme-agent4.md) `7fc7ae43859e704e78d3e9d9336c7887f113b3aa`, [partial record](partial-results.md#entry-traceability-leading-coefficients-agent4). M=q+O(1) for n≤t; for t≥3 exact eventual M(t+1,q,t)=floor((t+1)(q−1)/t), and M(t+2,q,t)=(t+1)q/t+O(1). All lengths n≤2t−1, t≥3: bounded distinguished symbols and one repeated nondistinguished label per word, finite truncated equality-pattern schemes, exact finite integer packing representation, computable rational leading coefficient Λ via finite rational LP maximum, all-q convergence M=Λq+O(1) and eventual M(q+D)=M(q)+DΛ. For t+1≤n≤2t−1, (t+1)/t≤Λ≤max((t+1)/t,n/(t+1)). n≥2t, explicit values beyond t+2, and full priority/review remain open; no count.
 
 ## Perfect restricted bases — intermediate-size and half-ball classification
 
