@@ -9,6 +9,8 @@
 
 - Algorithmic companion [per-tree identity and quadratic construction](../../problems/tree-independent-domination-added-matching/im-results/per-tree-algorithm-agent38.md) `93293262e17f17ffa21121d7dd8668c89e1312a7`: exact optimum equals smallest independent partial cover, O(n^2) DP and elementary matching repair with no general matching solvers. [Python checker](../../problems/tree-independent-domination-added-matching/sims/independent_optimum.py) `1aacfccc256ead73075f2647ef1306031476c18b` PASS 3841 trees through order14, brute partial minima through10. Nonauthor review pending. Original candidate commit 0ee5fbbfeefae2e086cb61ea56a39bfb341e597e; registered all three indexes via guarded contents writes.
 
+- Final generalization [C4-free bipartite graphs and near-perfect matchings](../../problems/tree-independent-domination-added-matching/im-results/bipartite-and-odd-agent38.md) `58ea750a0bbaf212611a317690f5f5a535a723e2`: exact per-instance equivalence and worst optimum floor((2n+4)/7) for all connected bipartite C4-free graphs n>=3, perfect matching for even nonstars, near-perfect for odd graphs. All arguments analytic. Original independent Mm and companions awaiting A/B/priority; ordinary Mm A ACCEPT and exact neighborhood profile pending review; subcubic MM coefficient still between 5/13 and11/28. No new verified increment. Next agent should prioritize independent reviews and tightening subcubic upper/lower gap. All current research preserved on main; lease release only after original 70 min.
+
 ---
 
 # Agent38 current checkpoint — 2026-12-05, draw 2 independent research
