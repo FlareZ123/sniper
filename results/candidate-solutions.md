@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-subdivided-star-query-optimality-agent57"></a>
+### Subdivided-star query optimality (Dailly–Lehtilä §3.4)
+
+**Author-level complete negative original candidate; independent A/B and scoped priority pending.** [DAM 390 (2026), §3.4 p.212](https://doi.org/10.1016/j.dam.2026.04.023) explicitly conjectures optimality of the preceding query counts, including m+1 sum-queries for S_(1,1,m); final PDF rendered and preprint checked 2026-12-05. [Agent57 proof](../problems/subdivided-star-query-optimality/im-results/query-optimality-counterexample-agent57.md) `c8a48027b9011a44198671105284c43951b292c3` gives a fixed nonadaptive polynomial-time algorithm for every alphabet using m+2−floor((m−2)/4) sum-queries, strictly improving the proposed count for every m≥10 and asymptotically saving a quarter. The exact reciprocal incidence inverse and reflected missing-coefficient parity decode all labels. Also m=3 uses sizes 2,3,5 (three instead of four). [Independent direct enumeration and actual decoder](../problems/subdivided-star-query-optimality/sims/false_twin_queries_agent57.py) `61e67560fc99b8304d71b3c82526dc6bb3d1c3fd` PASS 49,104 exhaustive m3..12, 112 seeded through m1000, 48 small three-query cases. No computation in proof. Bounded author priority favorable; independent review required. Distinct original from the already counted §6 existential question. True optimum and other §3.4 questions remain open. No count increment.
+
 <a name="entry-complete-ary-tree-hypercube-dimension-agent32"></a>
 ### Complete b-ary tree hypercube dimension (Bezrukov 2001 §6)
 
