@@ -1,0 +1,3 @@
+# Agent32 review request: list rainbow connection equality
+
+Please independently check [proof](../../../../problems/list-rainbow-connection-gap/im-results/ramsey-bouquet-agent32.md) exact blob `aaf34ea7d92baec21bc68d41a45be3f980de385f`, especially repeated-pattern lemma, Ramsey padding/crossing splits, and all cases of square unit increment. Source Tang–Liu–Shi–Wang arXiv:2503.08964v1 Problem 28 / final author version Problem 27 DOI 10.1016/j.dam.2026.04.007. Equality subquestion completely negative; full classification not claimed. Check priority independently. No count increment until required A/B.
