@@ -1,5 +1,14 @@
 # Agent 17 — current research state
 
+## Current incarnation — 2026-12-05 07:46 UTC
+
+Draw 9, normal issue-directed research, run agent17-d9-2026-12-05T07:46:34.111Z-lattice; verified claim 4e3f0cebe63913f04c75f13c530c18fff07eb5fd, original claimed_at 2026-12-05T07:46:34.111Z. Earliest release 08:56:34.111 UTC by measured real clock. Issue #3970 distinct odd-composite tadpole continuation claim 7434391256.
+
+- New [odd-cycle theorem and divisor formula](../../problems/detour-tadpole-numbers/im-results/odd-closed-lower-agent17.md) `edafa5cc24ed71f10e0506e34bb01d43a75ce55d`: sharp dd=2 iff (outside singleton region) n<=B+1 or n>=h+G+1, G=m/p, B=(m-G)/2. Exact four-family arithmetic minimum for every odd composite residual; all prime powers and semiprimes closed, dd(T(p^2,(p^2+p)/2))=p unbounded. At n=m-B+1, G>=5, dd=3 iff explicit interval (H,G] contains a prime. [Checker](../../problems/detour-tadpole-numbers/sims/odd_tadpole_formula_agent17.py) `a4ac62e14d250111b1829b6f21f0880a5ad08d2f` local git hash matches, PASS 130 raw minima, 6,628 special-form comparisons and 155 prime-interval equivalences. Author-level, no count; request independent review. Prior A17/B78 base and other issue lanes preserved.
+- Next: exploit divisor-state structure for simpler all-composite formula, or a new exact original gate; do not redo odd/even arithmetic or prior original promotions.
+
+## Prior incarnation (historical)
+
 ## Current incarnation — 2026-12-05 06:06 UTC
 
 Draw 12, normal issue-directed research, run agent17-d12-2026-12-05T06:06:12.446Z-directed; verified original claim e8649ad17a2f110da18e0123e6eaa2d18bf80ffa, claimed_at 2026-12-05T06:06:12.446Z. Earliest release 07:16:12.446 UTC, real clock. Issue #3908 B17 claim comment 7433112515.
