@@ -18,6 +18,8 @@ function planRootDetailShard({root,edits,shardName,maxShardBytes=131072}={}){
     if(line.startsWith("## "))owner=owners.get(line)||null;
     metadata.push(owner);
   }
+  const leadingAnchor=/^- (<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"><\/a>) /;
+  const allRootAnchors=[...root.matchAll(/<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"><\/a>/g)].map(m=>m[1]);
   const changed=[],skipped=[],seenLines=new Set(),seenAnchors=new Set(),sections=[];
   for(const e of edits){
     const {oldLine,summary,detailAnchor}=e??{};
@@ -27,8 +29,13 @@ function planRootDetailShard({root,edits,shardName,maxShardBytes=131072}={}){
     require(!root.includes(detailAnchor),"Detail anchor already present in root");
     const hits=lines.flatMap((l,i)=>l===oldLine?[i]:[]);
     if(hits.length!==1||!metadata[hits[0]]){skipped.push({detailAnchor,reason:"stale, ambiguous, fenced, or outside supported sections"});continue;}
-    const i=hits[0],section=metadata[i],title=oldLine.match(titleRE)?.[0];
-    if(!title||/<a\s+(?:name|id)=|catalog-details-|current-findings-detail\.md#|<!--|-->/.test(oldLine)){skipped.push({detailAnchor,reason:"unsupported title, embedded anchor, comment or existing detail account"});continue;}
+    const i=hits[0],section=metadata[i],leading=oldLine.match(leadingAnchor);
+    const originalBody=leading?"- "+oldLine.slice(leading[0].length):oldLine;
+    const title=originalBody.match(titleRE)?.[0];
+    if(!title||/<a\s+(?:name|id)=|catalog-details-|current-findings-detail\.md#|<!--|-->/.test(originalBody)||
+       (leading&&allRootAnchors.filter(a=>a===leading[2]).length!==1)){skipped.push({detailAnchor,reason:"unsupported title, duplicate/embedded anchor, comment or existing detail account"});continue;}
+    const owner=leading?leading[2]:section;
+    const canonicalTitle=leading?"- "+leading[1]+" "+title.slice(2):title;
     const matches=[...oldLine.matchAll(linkRE)],pins=[...oldLine.matchAll(pinRE)];
     if(matches.length!==(oldLine.match(/\]\(/g)||[]).length||matches.some(m=>/\s/.test(m[1]))){skipped.push({detailAnchor,reason:"complex inline link"});continue;}
     const local=matches.filter(m=>m[1].startsWith("../problems/")),proof=local.find(m=>/\/(?:im-results|results)\//.test(m[1]));
@@ -43,16 +50,16 @@ function planRootDetailShard({root,edits,shardName,maxShardBytes=131072}={}){
     for(const p of pins)if(!matches.some(m=>m.index<=p.index&&p.index<m.index+m[0].length))tokens.push({index:p.index,text:"`"+p[0]+"`"});
     tokens.sort((a,b)=>a.index-b.index);
     const detailLink="[Full mathematical account and evidence]("+shardName+"#"+detailAnchor+").";
-    const next=title+" "+summary.trim()+" Selected direct evidence and exact pins (full original associations in linked account): "+tokens.map(t=>t.text).join("; ")+". "+detailLink;
+    const next=canonicalTitle+" "+summary.trim()+" Selected direct evidence and exact pins (full original associations in linked account): "+tokens.map(t=>t.text).join("; ")+". "+detailLink;
     const nextPins=[...next.matchAll(pinRE)].map(m=>m[0]),oldPins=pins.map(m=>m[0]);
     require(nextPins.length===oldPins.length&&nextPins.every((x,j)=>x===oldPins[j]),"Exact pin occurrence/order invariant failed: "+detailAnchor);
     require([...literals].every(x=>next.includes(x)),"Protected direct evidence missing: "+detailAnchor);
     const saved=bytes(oldLine)-bytes(next);
     if(saved<=0){skipped.push({detailAnchor,reason:"no byte saving"});continue;}
-    const body=oldLine.replace(/(\[[^\]\r\n]+\]\()#([^()\r\n]+)\)/g,"$1README.md#$2)");
-    const detail='<a name="'+detailAnchor+'"></a>\n\n### '+title.slice(2).replaceAll("**","").trim()+"\n\n[Return to owning results section](README.md#"+section+").\n\n"+body+"\n\n";
+    const body=originalBody.replace(/(\[[^\]\r\n]+\]\()#([^()\r\n]+)\)/g,"$1README.md#$2)");
+    const detail='<a name="'+detailAnchor+'"></a>\n\n### '+title.slice(2).replaceAll("**","").trim()+"\n\n[Return to owning results section](README.md#"+owner+").\n\n"+body+"\n\n";
     require(!body.includes("#"+detailAnchor),"Unsupported inter-section reference");
-    sections.push(detail);out[i]=next;changed.push({line:i+1,detailAnchor,section,oldLine,newLine:next,savedBytes:saved,protectedLinks:literals.size,pins:pins.length});
+    sections.push(detail);out[i]=next;changed.push({line:i+1,detailAnchor,section,owner,oldLine,newLine:next,savedBytes:saved,protectedLinks:literals.size,pins:pins.length});
   }
   require(changed.length>0,"No eligible saving records");
   const shard="# Detailed current mathematical accounts\n\nThese full accounts continue the linked root synthesis, not additional results or counts. Update linked summaries and accounts together when evidence changes. Exact original records and proof/review pin associations are retained; only same-file fragment links are qualified to their original file.\n\n"+sections.join("");
@@ -74,7 +81,16 @@ function testRootDetailShard(){
  for(const bad of [
  {...opts,root:root.replace(old,old+" changed")},{...opts,root:root.replace(old,"```md\r\n"+old+"\r\n```")},{...opts,root:root.replace(old,"<!--\r\n"+old+"\r\n-->")},{...opts,root:root+old+"\r\n"},{...opts,root:root.replace("## Current cross-problem findings","## Other")},{...opts,edits:[e,e]},{...opts,maxShardBytes:100},{...opts,edits:[{...e,summary:"[New](new.md)"}]},{...opts,root:root.replace(old,old+" <a name=\"entry-x\"></a>"),edits:[{...e,oldLine:old+" <a name=\"entry-x\"></a>"}]},{...opts,root:root.replace(old,old+" [Existing](catalog-details-20261203-x.md#entry-root-x)"),edits:[{...e,oldLine:old+" [Existing](catalog-details-20261203-x.md#entry-root-x)"}]}
  ]){let rejected=false;try{planRootDetailShard(bad)}catch(e){rejected=true}if(!rejected)throw Error("Unsafe fixture accepted");}
- return "PASS: exact title, count, scope, complete relocated record, protected links, pin order, CRLF, and stale/duplicate/fenced/comment/anchor/size refusal";
+ for(const attr of ["id","name"]){
+   const marker='<a '+attr+'="entry-stable"></a>', anchored="- "+marker+" "+old.slice(2);
+   const ar=root.replace(old,anchored), ae={...e,oldLine:anchored};
+   const arun=planRootDetailShard({...opts,root:ar,edits:[ae]});
+   const nr=arun.files["results/README.md"],dr=arun.files["results/"+shardName];
+   if(!nr.includes("- "+marker+" **Example")||nr.split(marker).length!==2||dr.includes(marker)||!dr.includes("README.md#entry-stable")||!dr.includes(old.replace("[Record](#entry-old)","[Record](README.md#entry-old)")))throw Error("Leading anchor preservation failed");
+   let rejected=false;try{planRootDetailShard({...opts,root:ar+'\n<a name="entry-stable"></a>\n',edits:[ae]});}catch(e){rejected=true}
+   if(!rejected)throw Error("Duplicate leading anchor accepted");
+ }
+ return "PASS: exact title, count, scope, complete relocated record, protected links, pin order, CRLF, stable leading name/id anchors and duplicate/embedded/fenced/comment/stale/size refusal";
 }
 
 if(typeof module!=="undefined"){module.exports={planRootDetailShard,testRootDetailShard};if(require.main===module)console.log(testRootDetailShard());}

@@ -42,7 +42,7 @@ jobs:
           python3 - <<'PY'
           import difflib, json, os, posixpath, re, subprocess, time
           from pathlib import Path
-          from scripts.root_compaction_guard import validate_root_record
+          from scripts.root_compaction_guard import validate_root_record, root_record_body
           from scripts.catalog_compaction_selection import (
               portfolio_columns, portfolio_table_rows,
               select_unchanged_compaction, select_unchanged_portfolio,
@@ -161,7 +161,8 @@ jobs:
               for path in modified:
                   old = read(parent, path)
                   new = read(prepared, path)
-                  require(anchor.findall(old) == anchor.findall(new), "Canonical anchors changed")
+                  canonical_anchor = re.compile(r'<a (?:name|id)="(entry-[^"]+)"></a>')
+                  require(canonical_anchor.findall(old) == canonical_anchor.findall(new), "Canonical anchors changed")
                   before, after = old.splitlines(keepends=True), new.splitlines(keepends=True)
                   pairs = []
                   for op, i, j, k, l in difflib.SequenceMatcher(None, before, after, autojunk=False).get_opcodes():
@@ -173,7 +174,7 @@ jobs:
                           if not root_synthesis:
                               require(set(link.findall(a)) <= set(link.findall(b)), "Original inline evidence link removed")
                           require(set(pin.findall(a)) <= set(pin.findall(b)), "Original exact pin removed")
-                          body = a.strip() if root_synthesis else anchor.sub("", a).removeprefix("- ").strip()
+                          body = root_record_body(a).strip() if root_synthesis else anchor.sub("", a).removeprefix("- ").strip()
                           # Moving a same-file fragment to a separate file changes its implicit target.
                           # The only permitted body rewrite qualifies that original catalog filename.
                           body = re.sub(r"(\[[^\]\n]+\]\()#([^()\n]+)\)",

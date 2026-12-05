@@ -35,6 +35,22 @@ class Guard(unittest.TestCase):
     def test_nested_or_anchored(self):
         for suffix in (' [Old](catalog-details-20261204-old.md#entry-root-p)', '<a name="entry-root-x"></a>'):
             with self.assertRaises(ValueError): self.check(old=OLD + suffix)
+    def test_leading_anchor(self):
+        for attribute in ('name', 'id'):
+            marker = f'- <a {attribute}="entry-stable"></a> '
+            old, new = marker + OLD[2:], marker + NEW[2:]
+            detail = DETAIL.replace('current-cross-problem-findings', 'entry-stable')
+            self.assertEqual(self.check(old=old, new=new, detail=detail), 'entry-stable')
+            for invalid in (NEW, new.replace(attribute + '=', ('id' if attribute == 'name' else 'name') + '='), new + '<a id="entry-extra"></a>'):
+                with self.assertRaises(ValueError):
+                    self.check(old=old, new=invalid, detail=detail)
+            with self.assertRaises(ValueError):
+                self.check(old=old, new=new, detail=DETAIL)
+            with self.assertRaises(ValueError):
+                self.check(old=old, new=new, detail=detail + marker)
+            with self.assertRaises(ValueError):
+                validate_root_record([H, '<a name="entry-stable"></a>\n', old], 2, old, new, detail, 'entry-root-p')
+
     def test_malformed_link(self):
         with self.assertRaises(ValueError): self.check(old=OLD + '[complex](https://example.com/a(b))')
     def test_pin_adjacent(self):
