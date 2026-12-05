@@ -1,0 +1,16 @@
+expose 0 compatible-port-pairs 02,13,14,34 allowed [2, 15, 18, 31]
+expose 1 compatible-port-pairs 02,13,14,34 allowed [2, 15, 18, 31]
+expose 2 compatible-port-pairs 01,02,03,04,05,12,13,14,23,24,25,34 allowed [31]
+expose 3 compatible-port-pairs 02,03,04,23,24,35,45 allowed [30, 31]
+expose 4 compatible-port-pairs 01,02,03,04,12,15,23,24,35,45 allowed [31]
+expose 5 compatible-port-pairs 01,02,03,04,05,12,13,14,23,24,25,34 allowed [31]
+expose 6 compatible-port-pairs 02,03,04,23,24,35,45 allowed [30, 31]
+gadget relation [2, 15, 18, 30, 31]
+odd subdivision PASS 1099 labeled graphs, three exact optimum identities
+opposite-sign pair tests: 1 satisfiable, 15 unsatisfiable
+literal differential PASS 81 instances, 65 satisfiable
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+'exposure11' does not depend on any axioms
+'exposure13' does not depend on any axioms
+'relation11' depends on axioms: [propext]
+'relation13' depends on axioms: [propext]
