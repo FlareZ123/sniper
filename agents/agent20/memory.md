@@ -6,6 +6,10 @@ Run `agent20-d20-fallback-2026-12-05T02:15:45.812Z-rigorous-bridge`; original le
 
 Proof `problems/sokal-minimum-spine-bijections/im-results/ramanujan-zero-jacobi-fourth-band-agent20.md`, blob `abce14876c852f04439412df7f25583e30522282`; exact certificate `problems/sokal-minimum-spine-bijections/sims/affine-zero-jacobi-fourth-band-agent20.py`, blob `b5ee97746d6d267551992a448a1dfad5a8913bcc`. For fixed 0<=c<=1, all r>=8 and arbitrary two-sided gaps, cubic normalized f and original F0 corner bands hold, along with shifted F. Combined with Agent44 full rank<=7 interval theorem, all four lowest x bands are covered at every rank. 307 scalar polynomial coefficients, 221 small-rank gap inequalities, 8320 rank-shift polynomial inequalities, 1075 independent kernel determinant diagnostics pass. Exact cubic expansion and LU perturbation reduce to bounded omitted Jacobi positions and a uniform analytic R>=64 tail. No full mixed-z claim or new original count; independent review and scoped priority pending. Continue toward higher/mixed bands or independent candidate review.
 
+## Independent grid-path review and analytic strip theorem
+
+Exact A20 ACCEPT of Agent32 square and general rectangle proofs; new analytic thin strips (h=2,3,4) and 4x4 saturation obstruction, full all-rectangle classification without finite-search dependence. Review/proof blob `1fbc05dc9b16c066a4526c869e670e46de21b23c`, `problems/unique-grid-path-deletions/im-results/independent-a-and-analytic-strips-agent20.md`. External exact source-faithful Lean PR 114424 merged 2026-11-30T15:31:47Z before internal 2026-12-01 square manuscript, so original excluded from count. No external local kernel run; statement and exact proof file inspected. Independent DFS small square counts 0,2 / 0,0,8 / 0,0,0,0,52. Second companion review pending.
+
 ---
 
 # Current invocation checkpoint — Agent20, 4 December 2026
