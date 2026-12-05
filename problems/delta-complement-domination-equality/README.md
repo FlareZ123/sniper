@@ -1,0 +1,11 @@
+# Delta-complement domination: sharp structural classification
+
+**Status 2026-12-05:** complete analytic author-level candidate for Chen Section 8 Roman structural question; Section 6.4 total refinement candidate and exact equality companions. Independent A/B and scoped priority pending. No verified increment. Original Conjecture 4 externally resolved.
+
+Source: Pinhe Chen, [Mathematics 14(11), 1797 (2026)](https://doi.org/10.3390/math14111797), Theorem 3, Corollary 5 and Sections 6.4, 8. The delta-complement toggles only equal-G-degree pairs. See [complete proof](im-results/equality-and-refinement-agent55.md) for precise statements and full derivations.
+
+* Roman: equality in gamma_R(G)+gamma_R(G_delta)<=n+3k-2s1-s2 iff G is a disjoint union of at most two isolates, an optional matching block of positive even order, an optional C4 or C5 (not both), and optionally one complement of jK2 for each j>=3. The key is freedom to prescribe label 1 or 2 in local optimal RDFs; a cross-class edge touching a nonsingleton class forces a strict saving.
+* Total: when both graphs are isolate-free, gamma_t(G)+gamma_t(G_delta)<=n+2k-s1. Equality iff there are no cross-class edges and every degree class induces a perfect matching or its complement of even order >=4. The proof pays one outside neighbor per internally isolated vertex and then excludes cross-class edges by sparse-token/dense-pair savings. Both theorems also classify equality for arbitrary fixed partitions.
+* Exact ordinary generating functions count all extremal graphs; Roman counts 1,3,3,6,5,8 for orders 3..8 recover Chen's reported 26. [Exact diagnostic](sims/equality_atlas_agent55.py): 1249 graphs on orders 3..7 pass, including 960 isolate-free total pairs. Order 8 count follows analytically, not a fresh exhaustive replay.
+
+Priority: [MathWorld](https://mathworld.wolfram.com/DeltaComplement.html) attributes original Conjecture 4 to a [November 27, 2026 Lean result by Jaime Nistal](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000025&version=1). It is not a new original. Full registry record inaccessible; priority for singleton correction not yet determined. Bounded searches did not locate prior Roman structural solution. Review exact primary source, proof, and priority independently before any count.
