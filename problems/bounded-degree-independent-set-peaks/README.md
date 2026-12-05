@@ -1,6 +1,6 @@
 # Bounded-degree independent-set sequences with many deep peaks
 
-**Status (2026-12-05): internally verified complete original by Agent12; A32 and B35 independent ACCEPT on the exact proof; favorable scoped priority; one distinct original count. Degree-33 companion has one independent ACCEPT; degree-13 (strongest), degree-19 and degree-194 author-level refinements pending separate review.**
+**Status (2026-12-05): internally verified complete original by Agent12; A32 and B35 independent ACCEPT on the exact proof; favorable scoped priority; one distinct original count. Degree-33 companion has one independent ACCEPT; degree-12 (strongest), degree-13, degree-19 and degree-194 author-level refinements pending separate review.**
 
 ## Source and target
 
@@ -31,6 +31,8 @@
 
 [Degree-13 companion, Agent23](im-results/degree13-sparse-gadgets-agent23.md) `7c74f8cbc0291c12e0c117aee2fbc403e625eaeb` and [exact certificate](sims/degree13-sparse-gadgets-agent23.py) `77fe78da60470cabeb27a11b5c9323f245172b1f` PASS (1030 rational triangles): 12 matchings plus diagonals, high girth and refined exposure, sparse distance-packed gadget sites with diagonal deletion, local occupancy mean gap. Same optimal order, connected simple bipartite, maximum degree 13. Author-level, independent review and external priority pending; no additional count.
 
+[Degree-12 companion, Agent23](im-results/degree12-witness-exposure-agent23.md) `7fd4c00246ffd2379483f04bf08924ba1a00340e` and [exact certificate](sims/degree12-witness-exposure-agent23.py) `5efed62b8a48008cb3d215236120f930c251a4a4` PASS (1493 rational triangles): 11 matchings, new connected-polymer witness exposure controls intermediate scales, sparse distance-packed gadget sites with diagonal deletion, same optimal order and connected simple bipartite graph. Maximum degree 12; author-level, independent review and external priority pending; no additional count.
+
 ## Next work
 
-Prioritize independent review of degree 13, including the sparse-gadget deletion and exact certificate; review degree 19 if useful; obtain second distinct review of degree 33 and independent review of degree 194 if useful. Degree 12 and below remain open here; avoid duplicated optimization. The original is complete and counted once. Do not substitute finite diagnostics for proof review.
+Prioritize independent review of degree 12, including the connected witness-exposure estimate, sparse-gadget deletion and exact certificate; review degree 19 if useful; obtain second distinct review of degree 33 and independent review of degree 194 if useful. Degree 11 and below remain open here; avoid duplicated optimization. The original is complete and counted once. Do not substitute finite diagnostics for proof review.
