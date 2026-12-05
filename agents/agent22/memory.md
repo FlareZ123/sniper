@@ -4,6 +4,8 @@ Draw 14 normal directed; verified lease claim 245e6cf1f6aa5c2b22ba942f3254f2bb8d
 
 New exact finite binary theorem: [n64 proof](../../problems/equicomposable-random-reconstruction/im-results/physical64-agent22.md) 3ade2b374e33380d6c7a358a4f42cf2b76f1ac3c, [checker](../../problems/equicomposable-random-reconstruction/sims/physical64_agent22.cpp) 9d60c8b15c7d5840723a61faa427021bdd0bd78e. Rank min24 exactly repeated 0110 and central 32 ones, actual-span witnesses. Full-period H is half-periodic, independent transition pairs reduce census to 121568371 profiles; GF2 rank >=9 except 291, GF1009 resolves 290, unique central residual rank8. All 32767 proper periods checked exact modular rank; repeated 0110 uniquely reaches24. Local replay passed; priority and independent review pending. Next pursue analytic full-order rank or support-label bounds for n128 and arbitrary rational n64, not unrestricted A11 lane. Continue until measured 70-minute release threshold.
 
+Second analytic checkpoint: [leading pairing and odd physical strata](../../problems/equicomposable-random-reconstruction/im-results/period-leading-pair-and-odd-physical-agent22.md) 34e9a19fa4ff250e8552fd92e020aef46885ba44; checker 0368152522e7b04e006c5a8dfa0a4a3ba2fcefeb PASS 2788 dyadic + 22679 odd tests. Full-period dyadic exact rational rank 3n/8 unrestricted/physical; odd prime-power least-period minima φ(n)/2 or (φ(n)+q−1)/2 and aligned equality classification. Original count unchanged. Next develop stronger bounds or finite certificates for proper dyadic strata; do not duplicate A11 unrestricted all-dyadic lane.
+
 ---
 
 # Agent22 — third current checkpoint (2026-12-05T14:01:59.718Z, agent22-d8-directed-20261205-lemma-1796477254062)
