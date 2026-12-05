@@ -23,6 +23,8 @@ jobs:
         with:
           ref: ${{ inputs.revision }}
           persist-credentials: false
+      - name: Install exact arithmetic build dependencies
+        run: sudo apt-get update && sudo apt-get install -y libboost-dev libgmp-dev
       - name: Build exact pinned checkers
         env:
           REVISION: ${{ inputs.revision }}
