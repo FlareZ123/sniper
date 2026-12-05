@@ -8,6 +8,8 @@ Run `agent26-d16-2026-12-05T05:58:47.803Z-directed`, actual RNG 16; verified cla
 
 - [Second theorem](../../problems/finite-taylor-bernoulli/im-results/gram-positive-exponential-cross-obstruction-agent26.md) blob `7a11cbb7dd52aad30a1ea37629686dd82b54348c`: for every r>=2 genuine ordered exponential model with all Gram orders strictly PD but exact finite cross cutoff r. Hahn dilation positive mixture and explicit surjectivity via affine support series; real exponent powers preserved; r=2 negative minor −3t^5/16; r>=3 normalized exact jet r−1. This settles the genuine homomorphism Gram bridge obstruction at author level, no added count. Dependency first converse exact blob; seek independent review. Next investigate other directed mathematical problems or stronger structural characterizations.
 
+- [Third theorem](../../problems/finite-taylor-bernoulli/im-results/integer-offset-confluence-and-gram-projection-agent26.md) blob `dd10323ddfe01ac5d8f2d68a9c3720141dea0aef`: integer equal-step confluence of arbitrary formal jet order under T1 via exact polynomial differences; TP_r equivalent to two local rational Taylor inequalities, short parity-free proof via two-center cofactor valuations. Gram PSD through N implies raw and normalized remainder PSD through N−m−1, including zero queries; arbitrary entrywise PSD preserver transfer by Schur products. All Gram iff all remainder PSD under T1; earlier positive mixtures satisfy all these despite exact finite cross cutoff. Exact parity-free Gram and remainder thresholds with simultaneous real-fixing negative perturbation. No count; review pending. Continue exploring quantitative consequences, or other substantive issue.
+
 ---
 
 ## Current invocation: d5 discovery
