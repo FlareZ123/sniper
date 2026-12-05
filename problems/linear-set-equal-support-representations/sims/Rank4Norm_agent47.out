@@ -1,0 +1,6 @@
+'Sniper47Rank4.opposite_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniper47Rank4.quadratic_ground_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniper47Rank4.zero_sum_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniper47Rank4.ratio_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniper47Rank4.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniper47Rank4.equal_norm_values' depends on axioms: [propext, Classical.choice, Quot.sound]
