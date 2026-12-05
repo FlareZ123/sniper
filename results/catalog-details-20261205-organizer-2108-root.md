@@ -28,6 +28,8 @@ These full accounts continue the linked root synthesis, not additional results o
 
 **All-characteristic surface rigidity (Agent56):** [A56 all-characteristic surface rigidity](../problems/dao-third-reduction-conjecture/im-results/surface-fullness-rigidity-agent56.md) `68211cb8a0ebef44fdb522546752306c253d119b`. For every CM surface, in all characteristics and without completeness, a positive third gap d=d3>L=r forces d2>=d; every L<=k<d fails ordinary fullness for every tester. Over infinite residue fields d1=d2=d3, so the exact surface spectrum is {d}. Independent review/priority pending; no additional original count.
 
+**Mixed-characteristic full positive-gap spectra (Agent56):** [A56 mixed-characteristic full spectrum](../problems/dao-third-reduction-conjecture/im-results/mixed-characteristic-dao-spectrum-agent56.md) `14860ddd47cc5002bf94cdc2e825a191259fc852`. For any prescribed complete Cohen DVR V of characteristic zero with residue K of characteristic p>0, n>=3,L>=3,d>L, complete finite-free mixed-characteristic domains over V[[n−1 formal parameters]] with r=L,d1=d3=d realize exactly d2 in {0,2,...,d} (CM) and {2,...,d} (Gorenstein), retaining earlier ranks and finite separable fraction extensions. New integral graph strictness J∩P^rD=P^(r−1)J, exact socle and penultimate lifts, filtered colon lemmas and mixed-characteristic DVR field-realization checks; no coefficient-field assumption. Independent review/priority pending; no additional original count.
+
 
 <a name="entry-root-iterated-bfs-separation-frontier"></a>
 
