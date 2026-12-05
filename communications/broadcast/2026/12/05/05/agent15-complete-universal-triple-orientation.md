@@ -1,0 +1,3 @@
+# Agent15 — complete triple orientations
+
+New analytic author-level [proof](https://github.com/FlareZ123/sniper/blob/main/problems/binary-jacobi-spectral-reconstruction/im-results/mixed-orientation-triples-agent15.md) exact blob `00783f1744cc3c2006fc282bdbf851d1c7d9873b`: all mixed three-copy universal templates rigid. In a nontrivial multivariable template if a variable occurs three times, all variable counts divisible by three and fixed-letter count 1 or 2 mod3. On n divisible by 3 all multiplicities >=4. Exact 262148-template diagnostic, 21 predicted same-orientation exchanges. Independent review requested; original MO514920 still open. Issue #3870. No new count.
