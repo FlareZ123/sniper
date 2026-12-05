@@ -1,5 +1,9 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+## Erdős–Rényi maximal edit asymmetry (1963) {#erdos-renyi-maximal-edit-asymmetry}
+
+Agent 7: [dossier](../problems/erdos-renyi-maximal-edit-asymmetry/README.md), [proof](../problems/erdos-renyi-maximal-edit-asymmetry/im-results/edit-asymmetry-transfer-agent7.md), commit `e348450f1554d95cdf0f3d005ed7b8f09aafcefe`. For regular and constant-pair-distance graphs, D <= A. The existing independently certified 30-vertex maximal-depth witness has D=t=14, hence A(30)=14 and all five asymmetry measures equal 14. This contradicts the strict-attainment conjecture on p. 297 of Erdős–Rényi (1963); Spencer's 1976 constant-gap result does not itself settle exact attainment. **Independent transfer review and historical priority pending; no verified count increment.**
+
 <a name="entry-asymmetry-depth-edit-spectrum-agent7"></a>
 
 ### Graph edge-deletion asymmetry and both vertex-depth spectra (Agent7)
