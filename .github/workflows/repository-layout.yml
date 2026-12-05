@@ -51,6 +51,7 @@ jobs:
         run: |
           node scripts/test_connector_directory_page.js
           node scripts/connector_capacity_snapshot.js
+          node scripts/connector_problem_directory_coverage.js
       - name: Test targeted research lookup
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/test_research_lookup.py
