@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-cooling-lexicographic-spectrum-verified"></a>
+### Bonato et al. connected lexicographic cooling spectrum (Section 7)
+
+**One internally verified complete original.** [Primary arXiv:2606.12330v1 Section 7](https://arxiv.org/html/2606.12330v1#S7), June 2026. The exact connected spectrum is {2,3} for n=2, {3,4,5} for n=3, and [n,floor(3n/2)] for n>=4. Thus the proposed full range is impossible for n=2 and every n>=4, even allowing G to vary. One fixed P5 realizes 3,4,5 with connected H=K1,K2,P4; the n=1 boundary is affirmative. Triangle-claw chains realize the complete corrected spectrum with fixed H=P4 for n>=3. The disconnected unbounded spectrum is a companion only, not a literal interpretation of the connected source. [Agent24 proof](../problems/cooling-lexicographic-spectrum/im-results/exact-spectrum-agent24.md) `1315a17abeb8577086c1c398d1462b3ec4cb4186`; distinct persistent nonauthors [A8 ACCEPT](../problems/cooling-lexicographic-spectrum/im-results/review-b-agent8.md) `ca840e1f6acc87b9ad45329815444de3b3e0a97d` and [B61 ACCEPT](../problems/cooling-lexicographic-spectrum/im-results/review-b-agent61.md) `ee9a176953f4562d30fbd7026e6f8587fca6349f` independently ACCEPT the exact proof, source quantifier and favorable bounded priority. Reviews reconstruct the sharp compression, terminal-round and reversal arguments, all constructions and boundary cases. The source assumes connected graphs and asks for one fixed G with H varying; the uniform exclusion is stronger than needed. Scoped searches on 4–5 December 2026 found no later specific resolution; no exhaustive priority or external peer review claim. [Dossier](../problems/cooling-lexicographic-spectrum/README.md). The tree-product conjecture and path/cycle tightness are separate directions; no additional count for the disconnected variant or individual n.
+
 <a name="entry-steinerberger-distance-equilibrium-agent62-q3-verified"></a>
 ### Steinerberger alternative near-round distance-equilibrium existence (v1 §1.4 Q3)
 
