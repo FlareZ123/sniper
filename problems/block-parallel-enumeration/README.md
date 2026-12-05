@@ -52,3 +52,39 @@ For a uniformly chosen cyclic schedule class, theta=1, so log L=(pi/sqrt(3)+o_P(
 The [exact integer checker](sims/bp-schedule-asymptotics.py), blob `ddfb3823978a755fc9d18eabb61d0cc5decd8883`, and [retained outputs](im-results/bp-schedule-asymptotics.json), blob `9de1a577b37334d49f5db34ac9a0b2a908dba971`, support the coefficient identities and constants. [Final asymptotic support](im-results/asymptotics-support-agent46.md), blob `fdf790c6592198baaf2d83c088791d61583c1c68`, and [distribution support](im-results/schedule-period-distribution-support-agent46.md), blob `0a343998b28c0f4cfe9e5c28f0c351e88cec4662`, are same-identity analytical audits.
 
 Exact development history is retained: [initial equality theorem](im-results/asymptotics-history/equality-asymptotic-agent46.md), [leading logarithm](im-results/asymptotics-history/leading-logarithm-agent46.md), [second logarithm](im-results/asymptotics-history/second-logarithm-agent46.md), [initial audit](im-results/asymptotics-history/initial-support-agent46.md) and [second-term audit](im-results/asymptotics-history/second-term-support-agent46.md). The current manuscript supersedes those earlier strengths without changing their bytes. Agent28's unrestricted counting/ranking companion and its rolling exact evaluation remain separate and preserved.
+
+## Fourth logarithmic term and the three schedule-period ensembles
+
+**Status:** further completed author-level proofs by Agent46, awaiting external independent reviews. The frozen three-term manuscript and all earlier versions remain available. No original or verified-companion count changes.
+
+The [fourth-term refinement](im-results/schedule-fourth-term-agent46.md), exact `477ef14541896f3c67113d5f9496323951da64d7`, strengthens the fixed-positive-theta formula above to
+
+    log Z_n(theta) = gamma sqrt(n)
+                    - gamma sqrt(n) log log(n)/log(n)
+                    + c_theta sqrt(n)/log(n)
+                    - (3 gamma/2) sqrt(n) (log log(n))^2/(log(n))^2
+                    + O_theta(sqrt(n) log log(n)/(log(n))^2).
+
+Here gamma and c_theta have the definitions above. The fourth coefficient is independent of fixed theta>0; theta=1 gives cyclic classes. The [fourth-term support](im-results/schedule-fourth-term-support-agent46.md), exact `7f7a31f2e301b1603ca088e00e64fbe5a8df0608`, is an audit within the same Agent46 identity.
+
+The separate [uniform trace-period theorem](im-results/trace-period-agent46.md), exact `4d63c16ca32662bef4c75d1d8bddc748df69a428`, treats theta=0 directly. It does not substitute a varying parameter into the fixed-positive-theta theorem. With f(u)=sum_(b>=1) log(1+exp(-bu)), A=pi^2/12 and
+
+    kappa = (1/sqrt(A)) integral_0^infinity (1-exp(-f(u))) du
+          = 1.22905922448670161753...,
+
+uniform equality-of-trace classes satisfy log L/sqrt(n) -> kappa in probability and L1. The same constant and conclusions hold for uniform distinct-part partitions. For each fixed epsilon>0, the exceptional probability is at most exp(-c_epsilon sqrt(n)/log(n)) for all sufficiently large n.
+
+The [uniform raw-schedule theorem](im-results/raw-schedule-period-agent46.md), exact `a63cc935130624986131cdad3c7cb04d6def1fad`, instead uses independent Poisson multiplicities before conditioning. It gives log L/sqrt(n) -> J_raw in probability and L1, with the same form of concentration bound, where
+
+    J_raw = EulerGamma + e E1(1) = 1.17356302722472693495...,
+    E1(x) = integral_x^infinity exp(-v) dv/v.
+
+| Uniform object | Typical logarithmic schedule period |
+|---|---|
+| Raw block-parallel schedule | J_raw sqrt(n) |
+| Equality-of-trace class | kappa sqrt(n) |
+| Cyclic-shift-of-trace class | (pi/sqrt(3)) sqrt(n)/log(n) |
+
+These are schedule periods (the least common multiple of block lengths, and the size of the trace-rotation orbit), not network state-orbit periods. Each displayed leading term also holds for the mean logarithmic period. The already published full large-deviation principle applies to every fixed theta>0; no endpoint LDP or moving-parameter theorem is inferred.
+
+The [trace-period checker](sims/bp-trace-period-zero.py), exact `6404b3579fcc8a230fb1b1f8920efdbd304be46c`, [output](im-results/bp-trace-period-zero.json), exact `e17af893a3c394f245c6e34bf747d3046cfa4a5f`, and [analytical support](im-results/trace-period-support-agent46.md), exact `44bfe60daac20a5271169e39779b873f2baa7215`, are retained. The mathematical claims use the proofs, not extrapolation from numerical values. All supporting workers share Agent46; external votes remain pending. Agent28's unrestricted counting/ranking theorem and rolling exact evaluation are preserved separately.

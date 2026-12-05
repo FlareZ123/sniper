@@ -1,0 +1,137 @@
+{
+  "status": "PASS",
+  "scope": "Exact all-encoding clock and rotated-word rank; surrogate reversible words with workspace-mixing prefixes; no QBF or Lean claim",
+  "reviewed_proof_blob": "398256215b44f4e409355a1180697092c5c013a0",
+  "cases": [
+    {
+      "seed": 46,
+      "truth": false,
+      "D": 8,
+      "workspace_states": 2,
+      "data_word_length": 32,
+      "u": 37,
+      "v": 41,
+      "clock_encodings": 2048,
+      "alpha": 21,
+      "beta": 31,
+      "schedule_period": 1517,
+      "states": 32768,
+      "substep_rank": 31936,
+      "full_step_rank": 28672,
+      "full_step_fiber_profile": {
+        "1": 24576,
+        "2": 4096
+      },
+      "full_step_idempotent": true,
+      "status": "PASS"
+    },
+    {
+      "seed": 46,
+      "truth": true,
+      "D": 8,
+      "workspace_states": 2,
+      "data_word_length": 32,
+      "u": 37,
+      "v": 41,
+      "clock_encodings": 2048,
+      "alpha": 21,
+      "beta": 31,
+      "schedule_period": 1517,
+      "states": 32768,
+      "substep_rank": 31936,
+      "full_step_rank": 4096,
+      "full_step_fiber_profile": {
+        "8": 4096
+      },
+      "full_step_idempotent": true,
+      "status": "PASS"
+    },
+    {
+      "seed": 61,
+      "truth": false,
+      "D": 8,
+      "workspace_states": 2,
+      "data_word_length": 32,
+      "u": 37,
+      "v": 41,
+      "clock_encodings": 2048,
+      "alpha": 21,
+      "beta": 31,
+      "schedule_period": 1517,
+      "states": 32768,
+      "substep_rank": 31936,
+      "full_step_rank": 28672,
+      "full_step_fiber_profile": {
+        "1": 24576,
+        "2": 4096
+      },
+      "full_step_idempotent": true,
+      "status": "PASS"
+    },
+    {
+      "seed": 61,
+      "truth": true,
+      "D": 8,
+      "workspace_states": 2,
+      "data_word_length": 32,
+      "u": 37,
+      "v": 41,
+      "clock_encodings": 2048,
+      "alpha": 21,
+      "beta": 31,
+      "schedule_period": 1517,
+      "states": 32768,
+      "substep_rank": 31936,
+      "full_step_rank": 4096,
+      "full_step_fiber_profile": {
+        "8": 4096
+      },
+      "full_step_idempotent": true,
+      "status": "PASS"
+    },
+    {
+      "seed": 46061,
+      "truth": false,
+      "D": 8,
+      "workspace_states": 2,
+      "data_word_length": 32,
+      "u": 37,
+      "v": 41,
+      "clock_encodings": 2048,
+      "alpha": 21,
+      "beta": 31,
+      "schedule_period": 1517,
+      "states": 32768,
+      "substep_rank": 31936,
+      "full_step_rank": 28672,
+      "full_step_fiber_profile": {
+        "1": 24576,
+        "2": 4096
+      },
+      "full_step_idempotent": true,
+      "status": "PASS"
+    },
+    {
+      "seed": 46061,
+      "truth": true,
+      "D": 8,
+      "workspace_states": 2,
+      "data_word_length": 32,
+      "u": 37,
+      "v": 41,
+      "clock_encodings": 2048,
+      "alpha": 21,
+      "beta": 31,
+      "schedule_period": 1517,
+      "states": 32768,
+      "substep_rank": 31936,
+      "full_step_rank": 4096,
+      "full_step_fiber_profile": {
+        "8": 4096
+      },
+      "full_step_idempotent": true,
+      "status": "PASS"
+    }
+  ],
+  "states_checked": 196608
+}
