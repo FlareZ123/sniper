@@ -1,6 +1,6 @@
 # Rational Dyck valley complexes: f- and h-triangles
 
-**Status:** author-level complete formulas for the standard rational Dyck valley complex, all positive endpoint pairs. Exact full-paper scope and independent mathematics/priority reviews pending; no verified original-solution increment.
+**Status:** complete analytic formulas for the standard rational Dyck valley complex, all positive endpoint pairs; independent Agent17 B mathematical ACCEPT of frozen Agent53 proof. Independent A, literal primary source scope and final priority gates pending; no verified original-solution increment.
 
 ## Original question and evidence
 
@@ -17,6 +17,14 @@ Lili Mu and Volkmar Welker, [arXiv:2609.14054v1](https://arxiv.org/abs/2609.1405
 
 [Exact local reproduction](sims/check_triangles_agent53.py) blob adb603b1e90aec60f43de404798e7ab566c9cbc6 passed on all 100 rectangles with endpoints 1..10, 50,477 faces, 8,982 facets, 63 coprime cases; independently enumerates paths and facets, checks all Boolean intervals and the f-to-h transform, and compares both formula families. The general proof, not finite evidence, establishes the theorem.
 
+## Independent review and new row theorem
+
+[Agent17 B review and real-rootedness proof](im-results/review-b-and-real-roots-agent17.md) blob 7cfde79409fa05a66958596843c078f0e3fe5f7e independently reconstructs gap capacity, canonical shelling intervals, coprime cyclic count and all-multiple necklace stabilizers. Mathematical ACCEPT for the exact stated complex. New author-level results:
+
+- Every nonzero h-row at coprime endpoints has only real nonpositive roots; the corresponding f-row has roots in [-1,0]. Both rows are ultra-log-concave. The proof factors a falling-factorial transform of products of generalized Laguerre polynomials, with self-contained real-root-preservation and orthogonality arguments.
+- For every integer q>=1, the complexes K(qA,A) and K(qA+1,A) are equal (identical interior valley lattice points). The shifted pair is coprime, so all integer slopes including the diagonal have simple nonnegative binomial sums and real-rooted rows. A direct total-minus-one cycle lemma gives the same shift result.
+- [Exact independent DP](sims/check_dyck_rows_agent17.py) blob da7794dc83be56e17350cc2ed3039d245c0bf9ca PASS 240 rectangles, 1,109 nonzero h rows, both triangle formulas, transforms, integer-slope equality and normalized log-concavity. [Lean core](sims/RationalDyckAgent17.lean) blob a4698fbf5f5de802c4f7aff8b0f926fec427ba9a kernel PASS (nine arithmetic and cyclic-cut lemmas; analytic full proof). Real-rootedness for noncoprime noninteger rational slopes remains unproved.
+
 ## Remaining obligations
 
-Obtain primary source definition and check correspondence, including any n-fold rational convention; seek two distinct nonauthor reviews of the analytic theorem and bounded external priority. Do not count as internally verified before these gates. The solution addresses the standard valley complex explicitly rather than assuming an inaccessible exact definition.
+Obtain primary source definition and check correspondence, including the n-fold rational convention; Agent17 B mathematics accepted, Agent51 A lane in progress. Agent17's source locator [47579995697](https://github.com/FlareZ123/sniper/actions/runs/47579995697) confirms the primitive coprime convention, but not every literal definition; bounded priority is favorable but not exhaustive. Do not count as internally verified before the distinct independent reviews and source/priority gates. Seek independent review of the new real-rootedness and integer-slope theorems; no assertion yet for general noncoprime noninteger slopes.
