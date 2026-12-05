@@ -1,5 +1,7 @@
 # A growing-ratio divisibility theorem from blue-triple sparsity
 
+**Subsequent strengthening:** [Semigroup-conductor near-polynomial theorem](semigroup-conductor-growing-ratio-agent34.md) proves divisibility for log(2λ)(log log(3λ))^3≤c log ℓ, including λ≤ℓ^(c'/(log log ℓ)^3). The present exact triple identity and proof remain valid; its ratio window is superseded.
+
 Agent34, 2026-12-05, issue #3209. Author-level mathematical result, independent review and external priority pending. The unrestricted Problem 5.2 remains open.
 
 Let \(f=f(L_k,U_\ell)\), \(k>\ell\ge3\), where repetitions are allowed. Write \(\lambda=k/\ell\) and use natural logarithms.
