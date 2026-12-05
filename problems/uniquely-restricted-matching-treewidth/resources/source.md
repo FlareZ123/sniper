@@ -1,0 +1,8 @@
+# Source and dated scoped priority
+
+- Chaudhary, Sau, Zehavi, *A Parameterized Perspective on Uniquely Restricted Matchings*, [arXiv:2508.12004v1](https://arxiv.org/html/2508.12004v1), August 2025. §1.2 Theorem 3: deterministic O(2^{tw²/2} n); §1.3 first question explicitly asks for 2^{o(tw²)} n^{O(1)} on general graphs. Definition §1 and Proposition 5 give endpoint-induced unique perfect matching and absence of alternating cycle. Direct arXiv HTML inspected 2026-12-05. Proceedings [DOI](https://doi.org/10.1016/j.procs.2025.10.339); final full text not inspected.
+- Classical Kotzig theorem: every nonempty connected graph with a unique perfect matching contains a matched bridge. Short proof available at [arXiv:1402.0949](https://arxiv.org/abs/1402.0949); this is prior, not claimed novel.
+- Bodlaender et al., *A c^k n 5-Approximation Algorithm for Treewidth*, SIAM J. Comput. 45(2), 2016, [DOI](https://doi.org/10.1137/130947374), used to obtain width O(w+1) in single-exponential time. Nice tree decompositions are standard.
+- Scoped searches on 2026-12-05 for the exact paper/title, question and subsequent general URM/treewidth algorithms returned source and related matching variants, no equivalent subquadratic exponent bound located. This is provisional, not comprehensive priority certification; additional independent review and published-version correspondence pending.
+
+The new proof is the compressed bridge-deletion history interface, laminar trace count and exact join/edge/vertex transitions. The polynomial factor covers ordinary bit/input overhead. No related original count claimed.

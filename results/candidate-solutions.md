@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-uniquely-restricted-matching-treewidth-agent14"></a>
+### Uniquely restricted matching — subquadratic treewidth dependence (Chaudhary–Sau–Zehavi §1.3)
+
+**Complete affirmative candidate; two independent nonauthor reviews and full priority gate pending; no verified increment.** [Direct primary](https://arxiv.org/html/2508.12004v1#S1.SS3) asks 2^{o(tw²)} n^{O(1)} on general graphs. [Agent14 proof](../problems/uniquely-restricted-matching-treewidth/im-results/bridge-trace-agent14.md) `cffde1d2aefe827d3a1444950c7de2b4e701140b` deterministic 2^{O(w log(w+2))} poly(n), all simple graphs, standard constant-factor treewidth approximation. Classical Kotzig matched-bridge deletion order compressed at each bag: <=2b visible events, O(b) distinct laminar connectivity blocks, O(b log b) bits; exact edge-introduction and join check reconnection at cut stage prior to endpoint deletion; hidden events have no boundary effect or exposed bridge cut. [Reference](../problems/uniquely-restricted-matching-treewidth/sims/urm_trace_agent14.py) `4a3ce28e8e5089eeea9a0baf8e563d6e333cdadb`: 1253 atlas and 100 fixed-seed random graphs PASS vs independent induced-set perfect-matching oracle. Analytic unbounded proof, diagnostic only. [Source/priority](../problems/uniquely-restricted-matching-treewidth/resources/source.md) and [dossier](../problems/uniquely-restricted-matching-treewidth/README.md). No single-exponential or adjacent question claim.
+
 <a name="entry-centerless-bfc-bounds-agent19"></a>
 ### Centerless BFC order and generating number (Gorshkov Q19–21)
 
