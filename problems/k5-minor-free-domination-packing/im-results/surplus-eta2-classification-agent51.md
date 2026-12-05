@@ -46,7 +46,7 @@ If u=2,T=0 and the separators can be assigned to distinct pentagons, the case is
 
 If u=1,T=1 and the separator touches a pentagon, the identical one-pentagon argument excludes it for c>=4, since the slack-one exceptional component is absorbable by the uncapped certificate. At a=13 the component counts imply c>=7, so this applies.
 
-These are new exclusions at surplus two and use no enumeration of original hosts. The remaining cases are loss-one, two separators without distinct pentagon assignment, a single separator adjacent only to isolates and/or the exceptional component, and one slack-two H of order 9,13 or17. The order-17 subcase is excluded by the exact certificate in Section 4; orders 9 and 13 remain.
+These are new exclusions at surplus two and use no enumeration of original hosts. The remaining cases are loss-one, two separators without distinct pentagon assignment, a single separator adjacent only to isolates and/or the exceptional component, and one slack-two H of order 9,13 or17. The order-17 and order-13 subcases are excluded by Sections 4 and 5, respectively. Only order 9 remains in the single slack-two component case.
 
 ## 4. Tight order-17 component: exact uncapped absorption
 
@@ -69,4 +69,48 @@ Local exact run:
 Run:
     python3 surplus_eta2_tight_absorption_agent51.py
 
-Thus the order-17 exceptional component is absorbable at arbitrary degrees. Apply the same assignment of private marks to their blocking components as Section 3: c-1 other surplus centers and the ordinary component clique-cover budgets give 2a-1. This eliminates the tight order-17 alternative at eta=2. The smaller order-9 and order-13 slack-two graphs do not follow from the tight-family theorem and are not claimed resolved. Preliminary order-9 relaxed enumeration has absorption failures, so extending the certificate blindly would be unsound. A new global or stronger joint-geometry argument is needed.
+Thus the order-17 exceptional component is absorbable at arbitrary degrees. Apply the same assignment of private marks to their blocking components as Section 3: c-1 other surplus centers and the ordinary component clique-cover budgets give 2a-1. This eliminates the tight order-17 alternative at eta=2. The smaller order-9 and order-13 slack-two graphs do not follow from the tight-family theorem. The following joint-geometry certificate handles order 13 and isolates the actual remaining local obstructions at order 9.
+
+## 5. Joint-star geometry: order-13 exclusion
+
+**Theorem.** For every connected factor-critical triangle-free planar H on 13 vertices with independence number five, in the same minimum-residual setting, any universal private marks of a single surplus center can be absorbed in a seven-center cover of H. No degree bound is needed. Consequently the eta=2 single slack-two component case cannot have order 13.
+
+The separate-contact mask relaxation of Section 4 is insufficient here. Keep each contact realization, rather than only its three masks. To test a failing tuple, reconstruct the entire surplus star and its necessary contacts to W simultaneously. The crucial point is that these are subgraphs of the original host, not arbitrary independently realizable masks.
+
+### Finite graph generation
+
+[Graph generator](surplus_eta2_neartight_graphs_agent51.py) uses NetworkX 3.6.1 and exact graph isomorphism and planarity tests. Every nontrivial connected factor-critical graph is nonbipartite. Start with a shortest odd cycle, necessarily induced, of length at least five and at most 2A+1 for independence A. Order the remaining vertices so that each prefix is connected. At each step add a vertex with a nonempty independent neighborhood of size at most A. Both planarity and alpha<=A are hereditary, and every vertex has degree<=A (its neighbors are independent). If current alpha=A, the new neighborhood must meet every maximum independent set. Thus the generation removes only impossible prefixes. At each order deduplicate by exact isomorphism, using the Weisfeiler--Lehman hash only as an invariant bucket key. Finally check alpha=A and factor-criticality by the exact recursive perfect-matching test on each single-vertex deletion.
+
+For (n,A)=(13,5), intermediate connected prefix counts at orders 5,...,13 are 1,2,14,72,449,2396,8283,5909,359; the final factor-critical independence-five family has **333** types. For (9,4), the family has 87 types. The local generator used the identical recurrence and NetworkX 3.6.1.
+
+### Exact joint geometry filter
+
+[Executable C++17 certificate](surplus_eta2_joint_absorption_agent51.cpp), Git blob 5efa07926a5c9c925257c00e6064588fd4cedefb (exact locally executed blob). The base enumeration uses the same direct matching, realization W, contact path and universal-mask definitions as Section 4. Every outside pattern records all first contacts, not merely a sufficient subset. A marked W midpoint may have extra length-one contacts to other W middles or length-two contacts to H marks, as before. No degree cap is used.
+
+For each set of private neighbors z_i of c0 assigned to H, their conflict masks S_i are disjoint by the original short-tree lemma. Cover them by distinct singleton or edge choices in their masks, then cover the remaining marks optimally by matching. In a cover of the odd-order factor-critical H with theta=(n+1)/2 centers, at most one center may cover only one H mark. This justifies pruning partial assignments covering fewer than 2j-1 H marks after j assigned private neighbors. If the private center itself is assigned to H, its conflict mask either avoids all S_i, or overlaps them only on marks adjacent to the corresponding z_i (the short-tree lemma). In the second case try merging c0 with one such z_i using z_i as covering center, assigning its actual adjacent H marks. This is the earlier uncapped absorption test. These are sufficient cover constructions; a failed test alone is not a counterexample.
+
+For every failed tuple, now take all possible stored contact realizations, one per z_i, and add a single new c0 outside W. A z_i inside W is its actual midpoint (distinct for distinct private targets); otherwise use a fresh vertex. Join c0 to each z_i and attach its contact paths. Every length-two first contact ends at an H mark and has an interior outside W. Its interior cannot be c0, since c0 has no H neighbor. It cannot be another z_j, since the z_i are neighbors of the same center and triangles are forbidden. Interiors for different private-neighbor paths cannot coincide, as that would create a four-cycle through c0; for contacts from the same z_i, a common intermediary of two H marks is already a W midpoint. Therefore fresh distinct intermediaries in this construction lose no actual realization. Add required direct edges or two-edge paths, rejecting any newly created cycle of length below eight by shortest-path checks.
+
+If c0 itself is assigned to H, try every stored outside self-pattern with zero H adjacency. Its length-one contacts to W mids may reuse a c0-z_i edge when z_i is such a midpoint. Its length-two contacts to H through an outside vertex reuse a path through an already inserted external z_i if that z_i is adjacent to the contact mark (girth forbids two different length-two paths). Otherwise the interior must be fresh: it cannot coincide with the interior of a private neighbor's contact path, since its additional edge to c0 would create a triangle. Thus this second stage also preserves every actual realization. At each stage compute the exact S,E,A masks in the reconstructed graph and check equality with the stipulated tuple. Before adding self contacts, private-neighbor masks are already complete: a new edge at c0 cannot introduce a distance-two conflict to H because c0 has no H adjacency. Additional edges not incident to the chosen contact paths are irrelevant to these masks. Finally test planarity by Boost's Boyer--Myrvold test. Every actual failed tuple must have a surviving joint realization, as its necessary paths form such a planar girth-eight subgraph. Conversely a surviving tuple is only a local obstruction, not an asserted full residual.
+
+### Exact results
+
+All 333 order-13 types:
+| quantity | count |
+|---|---:|
+| Valid direct-edge realizations W | 52,325 |
+| Universal private-neighbor patterns | 5,770,124 |
+| Outside self patterns | 1,716,636 |
+| Disjoint private-neighbor groups | 24,728,512 |
+| Failed independent-mask tests | 8,465 |
+| Failures with a joint planar girth-eight realization | **0** |
+
+For order 9: 87 types, 1,816 realizations, 110,379 private-neighbor patterns, 53,047 self patterns, 1,185,645 groups, 467,876 relaxed failures and **1,054 surviving joint failures** across nine graph types. These last failures are local only; they need a global argument and do not disprove the source problem.
+
+Replay from this directory with Python NetworkX 3.6.1, a C++17 compiler and Boost Graph headers:
+    python3 surplus_eta2_neartight_graphs_agent51.py 13 > graphs13.txt
+    g++ -O3 -std=c++17 surplus_eta2_joint_absorption_agent51.cpp -o /tmp/eta2joint
+    /tmp/eta2joint 13 < graphs13.txt
+The C++ command accepts optional start/end graph indices for disjoint shards. Exact integers throughout; no host-order bound, random sampling, or search timeout. The local run used three exhaustive disjoint shards of 111 graph types each, with totals as above.
+
+For eta=2 with a single order-13 slack-two H and Delta=u=0, apply this absorption to the private targets assigned to H and the earlier singleton/pentagon covers to the rest. The c-1 other surplus centers cover all other Z marks; total cost is 2a-1, impossible. Together with Section 4, only H9 remains in the single slack-two case.
