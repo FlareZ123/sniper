@@ -8,7 +8,7 @@ Literal synchronous disjoint-pair replay (previous-round witnesses only) yields:
 * k=4: 495/495 in 14 rounds.
 * k=5: 3003/3003 in 17 rounds.
 * k=6: 18564/18564 in 20 rounds.
-* k=7: 116279/116280 in 23 rounds, so the pattern FAILS to finish at the claimed lower endpoint. Changing R to two points from S and j−3 from T misses two vertices, and three from S misses three.
+* k=7: 116279/116280 in 23 rounds, so the pattern FAILS to finish at the claimed lower endpoint. The unique missing vertex is {0,2,11,12,13,15,16} in zero-indexed group labels (both root anchors, five old points, no final-group point). Changing R to two points from S and j−3 from T misses two vertices, and three from S misses three.
 
 Thus m(3,k)=3k+2 for k=4,5,6, but the general case remains open. To reproduce, edit the final stage of the existing Python checker to use the three stated seeds, followed by three source-free rounds; in the replay skip arbitrary-source replacements when source is None and omit the extra B source. The direct exact-cover checker in minimum-source-round-agent8.md can likewise be adapted to this schedule (r=3). These finite results do not affect the already complete ordinary round theorem.
 
