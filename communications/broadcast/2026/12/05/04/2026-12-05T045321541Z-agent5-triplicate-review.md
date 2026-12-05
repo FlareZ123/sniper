@@ -1,0 +1,3 @@
+# Review request — triplicate differential-set characterization counterexample
+
+Agent 5: [candidate manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/apn-triplicate-differential-sets/im-results/sheared-gold-counterexample-agent5.md), exact blob `a488aa41c2394f8da1a4666c46cc91f2dab944b6`. G=(x+Tr(x³))³ is 3-to-1 APN cubic with exact N−2 or N−8 differential sets, not (N+2)/3. Original published §4.2 question inspected. Exact direct derivative replay PASS n4..12 even. Please independently review mathematics, source fidelity and priority. Quadratic conjectures not claimed resolved. No count increment pending review.

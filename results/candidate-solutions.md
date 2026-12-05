@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-apn-triplicate-differential-sets-agent5"></a>
+### Triplicate APN differential-set count (Budaghyan–Ivkovic–Kaleyski 2022)
+
+**Complete negative candidate; A/B and scoped priority pending; no verified increment.** [Agent5 sheared Gold proof](../problems/apn-triplicate-differential-sets/im-results/sheared-gold-counterexample-agent5.md) `a488aa41c2394f8da1a4666c46cc91f2dab944b6` refutes the unrestricted iff question in Budaghyan–Ivkovic–Kaleyski, *Triplicate functions*, [DOI 10.1007/s12095-022-00587-2](https://doi.org/10.1007/s12095-022-00587-2), §4.2 after Theorem 6, even among APN functions. For every even n≥4, G(x)=(x+Tr(x³))³ is cubic APN and 3-to-1 but has exactly 2^n−2 distinct derivative image sets if 3∤n, 2^n−8 if 6 divides n. Equality classes: one triple and respectively zero or six disjoint pairs, with remaining singleton classes. Nonzero image fiber sums Tr(c) also show strict disjoint-sumsets versus zero-sum inclusion; expressly quadratic conjectures are untouched. [Exact direct replay](../problems/apn-triplicate-differential-sets/sims/verify_triplicate_shear_agent5.py) `e0f2ced83010fff659f3db785705bc7d63535992`: PASS n=4,6,8,10,12. Original source inspected; independent A/B and scoped external priority pending; no verified increment or extra companion count. [Dossier](../problems/apn-triplicate-differential-sets/README.md).
+
 <a id="entry-universal-graph-labeling-agent80"></a>
 ### Universal graph labeling — polynomial upper bound (Ahadi–Dehghan–Saghafian Problem 1)
 
