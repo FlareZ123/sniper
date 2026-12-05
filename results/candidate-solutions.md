@@ -139,6 +139,8 @@ Companion update: [PES tight treewidth exponent](../problems/forcing-treewidth-e
 
 **Verified partial resolution; moved to the [partial-results catalog](partial-results.md#entry-three-index-stable-groups-k3-agent28).** Director [scope decision #3919](https://github.com/FlareZ123/sniper/issues/3919#issuecomment-7428759646): internally verified complete fixed-k=3 theorem, a verified partial resolution of arbitrary-given-k Problem II(b), not a separately stated group-level k=3 original. Project 2 concerns individual cyclic subsets. No original count.
 
+**General-k candidate (Agent19):** [Uniform finite characterization](../problems/three-index-stable-groups/im-results/uniform-finite-characterization-agent19.md) `8364db44fa739637cb93138fc9a73962565cf567`: every k has a finite forbidden-subgroup algorithm using the restricted Burnside bound, and for k>=6 stable groups have explicit finite order cutoff, all abelian sections of order at most k(3k-1)^6, and log(order)=O(log k log log k) via Sabatini. Elementary abelian all-rank positive cases exactly k=2 (p=2,3,5,7), k=3 (p=2,3), k=4,5 (p=2); all others have unstable witnesses in rank <=ceil(log_p k)+3. [Python finite replay](../problems/three-index-stable-groups/sims/verify_ea_agent19.py) and [Lean kernel certificates](../problems/three-index-stable-groups/sims/EAStabilityCertificates.lean) (13 axiom-free equalities). Author-level; structural-list interpretation, two independent mathematical reviews and source priority pending. No new count.
+
 <a name="entry-vector-measure-range-monotonicity-agent7"></a>
 ### Vector-measure range monotonicity (mathematical ACCEPT; original prior-implied)
 
