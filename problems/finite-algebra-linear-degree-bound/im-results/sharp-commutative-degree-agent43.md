@@ -56,28 +56,86 @@ For rank one take, for every monic irreducible p(T) over F of degree e <= d, the
 
 A polynomial f(T) with no constant term vanishes at x iff it is divisible by all p^(floor(d/e)) and by T^(d+1). The polynomial T^(q^m)-T is squarefree (derivative -1) and has exactly the irreducible factors whose degrees divide m, each once, by the finite-field root characterization. Thus their product over m=1,...,d has exponent floor(d/e) at each such p, and multiplying by T raises only the exponent at p=T from d to d+1. The least common multiple of the required powers is exactly P. Consequently the kernel of evaluation on the positive polynomial algebra is (P), and x,x^2,...,x^D are independent. In particular x^D cannot be represented below degree D. This completes exact sharpness for every q,d,n.
 
-## 5. A second exact theorem: local truncated polynomial algebras
+## 5. Exact residue/radical degree separation for every commutative local algebra
 
-Let K = F_(q^e), Q=q^e, and A=K[epsilon]/(epsilon^t), viewed as an F_q-algebra without requiring a constant symbol. For 1 <= t <= Q+1, the least spanning degree of the relatively free rank-n algebra in var(A) (n >= 1) is exactly
+Let A be a finite-dimensional commutative associative **unital local** F_q-algebra with residue field K = F_(q^e), Q=q^e, and nilpotent radical J. Define L_A(n) as the least degree spanning the relatively free nonunital rank-n algebra in var(A). Let L_J(n) be the least degree spanning the positive-degree monomial functions on J^n with F_q coefficients; put L_J(n)=0 for J=0. Equivalently one may include the independent constant function 1, of degree zero, in both spaces.
 
-    n(Q-1) + Q(t-1).                                      (2)
+**Exact structural theorem.** For every n >= 1,
 
-The restriction t <= Q+1 belongs to the lower bound / precise identity assertion; the upper bound holds for every t >= 1. Unlike the dimension-bounded uniform theorem, this shows a genuine constant additive degree overhead for a fixed local algebra with nilpotents.
+    L_A(n) = n(Q-1) + Q L_J(n).                            (2)
 
-Put S=F_q[X_1,...,X_n], g_i=X_i^Q-X_i, and I=(g_1,...,g_n). Over K, the ideal I_K is the intersection of the maximal ideals m_p=(X_i-p_i)_i for p in K^n. This follows by separate-variable division and the grid root bound. Since these ideals are pairwise comaximal, I_K^t=intersection_p m_p^t. Every polynomial in I^t vanishes on A^n: each g_i takes values in (epsilon) and the t-th power of that ideal is zero.
+The same identity holds for the uniform simultaneous term-function spanning degree of any finite family of commutative local algebras with the same residue size Q, replacing L_J(n) by the simultaneous degree of their radicals. This is an exact filtered degree statement, not only an asymptotic upper bound.
 
-Conversely, let f in S vanish on A^n. At p in K^n write f(p+Z)=sum_r H_r(Z) as a sum of homogeneous polynomials. If some H_r with r<t is nonzero, choose the smallest such r. A nonzero homogeneous polynomial of degree r <= Q cannot vanish on all K^n: for r<Q this is the grid root bound, and for r=Q the only monomials requiring reduction are X_i^Q, which become distinct X_i, of degree 1, while all other monomials retain degree Q. The reduced polynomial is nonzero. Thus some b in K^n has H_r(b) nonzero. Evaluating at p+epsilon*b gives nonzero coefficient of epsilon^r, contradicting f's vanishing. Hence every f belongs to all m_p^t, i.e. to I_K^t.
+First A contains a coefficient field isomorphic to K. Indeed take an integer M large enough that Q^M is at least the nilpotence index of J. The Frobenius map a -> a^(Q^M) is an F_q-algebra homomorphism, kills J and induces the identity on the residue field. It therefore factors as a section K -> A of the quotient map. Identify K with its image; every a is uniquely u+z with u in K, z in J.
 
-For clarity, the following elementary filtered basis argument both descends the identity ideal to F_q and proves the precise degree. The monomials
+Put S=F_q[X_1,...,X_n] and g_i=X_i^Q-X_i. The monomials
 
     X^alpha * product_i g_i^beta_i,    0 <= alpha_i < Q, beta_i >= 0
 
-form a basis of S over F_q. They span by replacing X_i^Q with g_i+X_i, inductively on exponents. Each has a distinct leading monomial X^(alpha+Q beta), with every other term of strictly smaller total degree, which proves independence and that this basis expansion does not increase total degree. They also form such a basis over K. The ideal I^t is exactly the span of those basis elements with |beta| >= t: multiplication by g_i increments beta_i, and the basis expresses arbitrary polynomial coefficients. Consequently I_K^t intersect S = I^t, and the full polynomial identity ideal over F_q is exactly I^t for the stated t.
+form a basis of S over F_q. They span by replacing X_i^Q with g_i+X_i inductively on exponents. Each has a distinct leading monomial X^(alpha+Q beta), with every other term of strictly smaller total degree. This proves independence and that this basis expansion does not increase total degree. In particular every polynomial has a unique expression
 
-The quotient basis has |beta|<t; its largest degree is n(Q-1)+Q(t-1). For the nonunital free algebra, omit the constant 1: every other basis element has zero constant coefficient, and a positive polynomial expands without a constant. The basis element product_i X_i^(Q-1) * g_1^(t-1) attains the largest degree and cannot lie in the image of lower-degree polynomials by the filtered basis property. This proves (2). For t>Q+1 extra identities can occur (homogeneous polynomials of degree Q+1 may vanish on K^n); we make no exact assertion in that regime.
+    f(X) = sum_(alpha_i<Q) X^alpha h_alpha(g_1,...,g_n),      (3)
 
-## 6. Formal support and scope
+and deg f is the maximum of |alpha|+Q deg h_alpha over its nonzero summands. These assertions also hold with K as coefficient field.
+
+At x_i=u_i+z_i in A, g_i(x_i)=z_i^Q-z_i. The map z -> z^Q-z is a bijection of J: the additive Frobenius operator F:z->z^Q is nilpotent on J, so F-I is invertible by the finite geometric-series formula. Thus as the radical coordinates vary, w_i=g_i(x_i) ranges over all J^n, independently of u in K^n.
+
+Fix w and hence its unique z. The expression in (3) evaluated at x=u+z is a polynomial in u over A, of degree <Q in every individual variable. Evaluation of such polynomials on K^n is injective, even with A-valued coefficients: the tensor product of the univariate K-Vandermonde matrices is invertible over K, and hence on A as a K-vector space. Translation by z is an invertible linear operation on the polynomial space of individual degrees <Q, with inverse translation by -z. Consequently f vanishes on all A^n if and only if every h_alpha vanishes on all J^n.
+
+This gives a direct decomposition of the quotient by polynomial identities into Q^n copies of the quotient of F_q[Y_1,...,Y_n] by the identities on J, with degree weights |alpha|+Q deg in the corresponding copy. The equality of filtered spaces follows exactly from the basis property and the identity characterization, not from dimension alone. Each copy can be represented with deg h_alpha <= L_J(n) (constants independent of positive monomial functions at the all-zero tuple), proving the upper bound in (2). For necessity, choose a monomial function on J of minimal representation degree L_J(n), and put it in the alpha=(Q-1,...,Q-1) copy, with all other copies zero. If L_J(n)=0 use the constant 1 in that copy. Any representation below n(Q-1)+Q L_J(n) would give a lower-degree representation of that radical function in its own copy, a contradiction. This witness has zero constant coefficient as an ordinary polynomial because n>=1 and Q>=2. Thus the same exact bound applies to positive-degree monomial spans (no constant symbol). More generally positive polynomials in (3) have h_0(0)=0, and a representing radical polynomial can be chosen with zero constant by evaluating at J^n=0. For a finite family of local algebras with common Q, the equivalence of identities holds in each factor separately, hence simultaneously, giving the family assertion.
+
+## 6. Consequences: arbitrary chain length, sharp identity threshold, and Frobenius profiles
+
+Let s be the nilpotence index of J, with J=0 assigned s=1. Then L_J(n)<=s-1. For every n>=s-1, equality holds: choose z_1,...,z_(s-1) with nonzero product, which exists because J^(s-1) is the linear span of such products. The corresponding multilinear monomial cannot be a linear combination of monomials of smaller total degree. To see this, apply the mixed finite-difference operator summing over subsets of these s-1 variables, with sign (-1)^(s-1-|S|), setting variables outside S and all extra variables to zero. Every monomial missing any one of the chosen variables cancels, including in characteristic two, while the target product survives. In rank one, L_J(1) is exactly the maximum nilpotence index of an individual element minus one: higher powers vanish identically, and the powers of an element of maximal index are linearly independent up to its last nonzero power, by its monic minimal polynomial T^r.
+
+In particular for **every** t>=1 and K=F_(q^e),
+
+    L_(K[epsilon]/(epsilon^t))(n) = n(Q-1)+Q(t-1)           (4)
+
+for all n>=1, with no restriction on t. The radical has index t and epsilon has this same index, so L_J(n)=t-1 already at rank one and for every rank. This removes the t<=Q+1 restriction of the first checkpoint's proof of (4). It also applies to every commutative local A having an element of J whose nilpotence index equals that of the whole radical.
+
+For clarity, a distinct **full identity ideal** assertion does require a cutoff. For the chain ring A=K[epsilon]/(epsilon^t) and S above, put I=(g_1,...,g_n). The equality Id(A)=I^t holds for every n if t<=Q+1, and for n=1 for all t. Here Id(A) denotes scalar polynomials vanishing on all A^n. To prove the former, the basis decomposition above reduces it to saying a polynomial h(Y) vanishes on J^n exactly when all its homogeneous terms of degrees <t vanish formally. If some smallest-degree homogeneous term H_r is nonzero with r<t<=Q+1, then r<=Q and there is b in K^n with H_r(b) nonzero. For r<Q this is the grid root bound. For r=Q the only monomials requiring separate-variable reduction are Y_i^Q, which become distinct Y_i of degree 1, whereas every other monomial retains degree Q. The reduced polynomial is nonzero. Evaluating h(epsilon*b) gives nonzero coefficient of epsilon^r. Conversely all terms of degree >=t vanish. For n=1 simply evaluate at epsilon and use the independence of its powers, without any restriction on t.
+
+For n>=2 and t>=Q+2 the ideal inclusion I^t subset Id(A) is strict: the nonzero polynomial
+
+    h(Y) = (Y_1^Q Y_2 - Y_1 Y_2^Q) * Y_1^(t-Q-2)
+
+has total degree t-1 and vanishes on J^n. The two leading epsilon^(Q+1) terms in its parenthesized factor cancel because the leading coefficients lie in K, so that factor is divisible by epsilon^(Q+2). The remaining power supplies at least t-Q-2 more epsilon factors. Thus h(g) is an identity outside I^t by the basis characterization. This strict identity-ideal threshold does not reduce the exact spanning degree (4).
+
+More generally assume characteristic p. For k>=0 let I_k be the ideal of A generated by the p^k-th powers of all elements of J, and let s_k be its nilpotence index (s_k=1 if I_k=0). If a monomial product z_1^b_1 ... z_n^b_n is nonzero, then the subproduct
+
+    product_i (z_i^(p^k))^floor(b_i/p^k)
+
+is nonzero, and hence sum_i floor(b_i/p^k)<=s_k-1. Therefore
+
+    L_J(n) <= min_(k>=0) [n(p^k-1)+p^k(s_k-1)],             (5)
+
+since every monomial of higher degree vanishes identically. The k=0 term is s-1; the eventual zero Frobenius ideals give the individual nilpotence bounds. This gives a computable piecewise-linear upper envelope for all commutative local algebras. No general equality in (5) is assumed.
+
+## 7. Exact mixed Frobenius-truncated polynomial rings
+
+Let p=char K and positive integers a_1>=...>=a_r>=1. Consider
+
+    A = K[u_1,...,u_r]/(u_1^(p^a_1),...,u_r^(p^a_r))
+
+with maximal ideal J=(u_1,...,u_r). For every rank n>=1,
+
+    L_J(n) = sum_(j=1)^min(n,r) (p^a_j-1),
+    L_A(n) = n(Q-1)+Q sum_(j=1)^min(n,r) (p^a_j-1).         (6)
+
+There is no relation required between the truncation exponents and the residue-field size Q. In particular for equal exponents a_j=a the overhead is Q(p^a-1) min(n,r).
+
+To prove the upper bound, I_k=(u_j^(p^k): a_j>k), since the p^k-power of a positive polynomial is the sum of its monomial p^k-powers in characteristic p, each divisible by some indicated generator, and the generators themselves occur. The exact largest nonzero product length of these generators is sum_(a_j>k)(p^(a_j-k)-1), by the standard monomial basis of the truncated ring: each u_j can supply at most that many copies of its p^k power, and taking all capacities attains them. Thus this sum equals s_k-1. If n<=r, apply (5) at k=a_n. The number of indices with a_j>k is at most n-1, and all other top-n indices have a_j=k. Substitution gives exactly
+
+    n(p^k-1)+sum_(a_j>k)(p^a_j-p^k)
+      = sum_(j=1)^n(p^a_j-1).
+
+If n>=r, use k=0 to get the sum over every j. These are simultaneous degree bounds for all nilpotent-element tuples, not just coordinate generators. For necessity evaluate at (u_1,...,u_min(n,r),0,...,0). The top product of their powers is a nonzero basis monomial. Every polynomial of smaller total degree evaluates to a linear combination of distinct basis monomials of smaller total degree (or zero), so cannot equal it. This proves equality for J, and (2) gives the result for A.
+
+[Exact small binary diagnostic](../sims/check_truncated_degree_agent43.py) computes every nonzero power of every radical element and the maximal total exponent of every reachable product under repeated independent choices, via exact F_2 monomial multiplication. Six rings of dimensions 2,4,8 with all ranks through r+1 pass (including mixed (a_1,a_2)=(2,1) and three square-zero generators). The analytic proof (6) is universal and has no finite-computation premise.
+
+## 8. Formal support and scope
 
 [SharpCommutativePackingAgent43.lean](../sims/SharpCommutativePackingAgent43.lean) was run locally with Lean 4.36.0-rc2 (commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), import Std only. It proves the universal ordered packing lemma for all natural q,d and arbitrary finite capacity lists of length at least two, the threshold arithmetic, and packing obstructions (total capacity and largest-item necessity). The printed principal axioms are subsets of propext and Quot.sound; no sorryAx, native_decide or computational assumptions. The finite-ring decomposition, identities and filtered polynomial-basis arguments are analytic, not fully Lean formalized.
 
-Classical tools: finite commutative Artinian decomposition, finite-field factorization, nilpotence and the tensor grid root bound. The new quantitative contribution here is the mixed-variable product identity and its sharp geometric packing reduction, plus the precise local truncated-polynomial degree calculation. A bounded initial search of finite commutative algebra polynomial identities and finite-field grid interpolation found standard interpolation material; it is not an exhaustive external priority assessment of these formulas. Independent review is requested. This is a companion to P9, not a separately counted original; it does not change the existing A42/B61 review obligations for the general proof.
+Classical tools: finite commutative Artinian decomposition, finite-field factorization, nilpotence, Frobenius and the tensor grid root bound. The quantitative contributions here are the mixed-variable product identity and sharp geometric packing reduction, exact residue/radical filtered decomposition, all-length local truncated degree, sharp distinction from full identities, and mixed Frobenius-profile degree formulas. A bounded initial search of finite commutative algebra polynomial identities and finite-field grid interpolation found standard interpolation material; it is not an exhaustive external priority assessment of these formulas. Independent review is requested. This is a companion to P9, not a separately counted original; it does not change the existing A42/B61 review obligations for the general proof.
