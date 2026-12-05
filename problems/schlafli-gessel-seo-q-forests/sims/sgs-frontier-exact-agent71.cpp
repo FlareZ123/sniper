@@ -27,9 +27,10 @@ double dbl(Z a){mpf_class v(a,128),s(S,128);v/=s;return v.get_d();}
 struct Head{
  int n,W,maxn;Q p,Zmax,alpha,eta;I C,O;Z g;vector<I> pp,G,T,schur;Z off;
  Head(int n_,int W_,Q p_,Q Zmax_,Q alpha_,Q eta_):n(n_),W(W_),maxn(2*n+3),p(p_),Zmax(Zmax_),alpha(alpha_),eta(eta_){
-  pp.resize(max(maxn,1100)+1);pp[0]=one();for(int k=1;k<(int)pp.size();k++)pp[k]=sc(pp[k-1],p);
-  C=O=one();for(int j=1;j<=500;j++){C=mul(C,sub(one(),pp[2*j]));O=mul(O,sub(one(),pp[2*j-1]));}
-  I ct=sub(one(),sc(pp[1002],1/(1-p*p))),ot=sub(one(),sc(pp[1001],1/(1-p*p)));req(ct.l>0&&ot.l>0,"product tail");C.l=mul(C,ct).l;O.l=mul(O,ot).l;g=mul(C,mul(O,O)).l;req(g>0,"gap precision");
+  int J=max(500,int(ce(Z(P)*p.get_den(),2*(p.get_den()-p.get_num())).get_ui())+2);
+  pp.resize(max(maxn,2*J+2)+1);pp[0]=one();for(int k=1;k<(int)pp.size();k++)pp[k]=sc(pp[k-1],p);
+  C=O=one();for(int j=1;j<=J;j++){C=mul(C,sub(one(),pp[2*j]));O=mul(O,sub(one(),pp[2*j-1]));}
+  I ct=sub(one(),sc(pp[2*J+2],1/(1-p*p))),ot=sub(one(),sc(pp[2*J+1],1/(1-p*p)));req(ct.l>0&&ot.l>0,"product tail");C.l=mul(C,ct).l;O.l=mul(O,ot).l;g=mul(C,mul(O,O)).l;req(g>0,"gap precision");
   Q R0=1+2*(1+p*p/(1-p*p*p*p));Q R=2*R0*(2*n+3)*(Zmax+alpha)*powq(p,2*n);
   req(Zmax*n*powq(p,n)<Q(1,2)&&p*(n+1)<n&&p*p*(2*n+5)<2*n+3,"tail monotone");req(rat(R).h<sc({g,g},eta/4).l,"tail reserve");
   G.resize(W+2);G[0]=one();for(int d=1;d<=W+1;d++)G[d]=mul(G[d-1],pp[2*d-1]);
