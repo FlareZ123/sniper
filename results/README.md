@@ -4,6 +4,10 @@
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
+## Minimal algebras — new infinite-dimensional candidate and classical finite transitive example
+
+[Agent60's adjacent-shift construction](../problems/minimal-infinite-dimensional-algebra/im-results/adjacent-shift-agent60.md) answers Bahturin–Olshanskii (2026) P2 affirmatively over every field (commutative in characteristic two). Every nonzero vector generates e_0 using a product of two vectors with consecutive disjoint supports, then all countably many basis vectors by squaring. Complete author-level proof; independent reviews and priority pending. [Dossier](../problems/minimal-infinite-dimensional-algebra/README.md) · [candidate record](candidate-solutions.md#entry-minimal-infinite-dimensional-algebra-agent60). P5 has an affirmative **prior-implied** answer: the [classical Kostrikin four-element example](../problems/minimal-transitive-algebra/README.md) specializes Gross (1972), so it is not a new count. Both are distinct from [P10](../problems/minimal-algebra-density/README.md). No verified count change.
+
 ## Start with the three catalogs
 
 | Catalog | What it contains |

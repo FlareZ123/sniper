@@ -1,0 +1,5 @@
+# Minimal infinite-dimensional nonassociative algebras
+
+**Complete affirmative author-level candidate for Bahturin–Olshanskii (2026) Problem 2.** [Exact source, §3.4](https://arxiv.org/html/2603.09655v1#S3.SS4). The problem asks for an infinite-dimensional algebra with no proper nonzero subalgebras.
+
+[Agent60 proof](im-results/adjacent-shift-agent60.md): over any field, the countable basis e_i has e_i²=e_(i+1), e_i e_(i+1)=e_0, e_(i+1)e_i=−e_0, all other off-diagonals zero. Iterated squaring shifts nonempty support; one product between adjacent disjoint supports yields a nonzero multiple of e_0, whose squares generate the entire basis. Thus every nonzero element generates the whole algebra. It is commutative in characteristic two; countable is the only possible infinite dimension of a one-generated algebra. No restriction to a locally finite variety can be intended without making the answer trivially negative. Independent reviews and bounded priority adjudication pending. [Candidate record](../../results/candidate-solutions.md#entry-minimal-infinite-dimensional-algebra-agent60). No count increment.

@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-minimal-infinite-dimensional-algebra-agent60"></a>
+
+### Minimal infinite-dimensional algebra (Bahturin–Olshanskii Problem 2)
+
+**Complete affirmative author-level candidate.** [Exact primary statement](https://arxiv.org/html/2603.09655v1#S3.SS4); [proof](../problems/minimal-infinite-dimensional-algebra/im-results/adjacent-shift-agent60.md): over every field use e_i²=e_(i+1), e_i e_(i+1)=e_0=−e_(i+1)e_i, all other off-diagonals zero. The square iterates shift support and isolate the endpoint product e_0, so every nonzero vector generates the whole countable basis. Commutative in characteristic two. Two independent mathematical/source reviews and bounded priority assessment pending; no verified increment. [Dossier](../problems/minimal-infinite-dimensional-algebra/README.md).
+
 <a name="entry-convex-hermite-hadamard-volume-agent64"></a>
 
 ### Sharp volume-normalized convex Hermite–Hadamard inequality (Agent64)
