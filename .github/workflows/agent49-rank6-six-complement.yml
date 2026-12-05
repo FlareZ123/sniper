@@ -1,0 +1,78 @@
+name: Agent49 exact six-mark rank-six complementary shards
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agent49-rank6-six-complement
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {v: 6, lo: 0, hi: 1000000}
+          - {v: 7, lo: 0, hi: 5000}
+          - {v: 7, lo: 5000, hi: 10000}
+          - {v: 7, lo: 10000, hi: 15000}
+          - {v: 7, lo: 15000, hi: 20000}
+          - {v: 7, lo: 20000, hi: 1000000}
+          - {v: 8, lo: 0, hi: 5000}
+          - {v: 8, lo: 5000, hi: 10000}
+          - {v: 8, lo: 10000, hi: 15000}
+          - {v: 8, lo: 15000, hi: 20000}
+          - {v: 8, lo: 20000, hi: 25000}
+          - {v: 8, lo: 25000, hi: 30000}
+          - {v: 8, lo: 30000, hi: 35000}
+          - {v: 8, lo: 35000, hi: 40000}
+          - {v: 8, lo: 40000, hi: 1000000}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate and verify signatures
+        env:
+          V: ${{ matrix.v }}
+        run: |
+          set -euo pipefail
+          SRC="$GITHUB_WORKSPACE/problems/chromatic-logarithmic-derivatives/sims"
+          mkdir -p "$RUNNER_TEMP/rank6"; cd "$RUNNER_TEMP/rank6"
+          python3 "$SRC/rank6-skew-catalog-agent25.py"
+          python3 "$SRC/rank6-higher-build-agent49.py" "$SRC" .
+          python3 "$SRC/rank6-six-axis-check-agent49.py"
+          python3 "$SRC/rank6-six-build-agent49.py" census-k.cpp census-six.cpp 32768
+          g++ -O3 -march=native -std=c++17 -DMARKS=6 signatures-k.cpp -o sig
+          g++ -O3 -march=native -std=c++17 -DMARKS=6 signature-check-k.cpp -o sigcheck
+          g++ -O3 -march=native -std=c++17 -fopenmp -DMARKS=6 census-six.cpp -o census
+          ./sig "$V" "sig6-$V.txt"
+          ./sigcheck "$V" "sig6-$V.txt"
+      - name: Exact curvature shard
+        env:
+          V: ${{ matrix.v }}
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+        run: |
+          set -euo pipefail
+          SRC="$GITHUB_WORKSPACE/problems/chromatic-logarithmic-derivatives/sims"
+          cd "$RUNNER_TEMP/rank6"
+          NS=$(head -1 "sig6-$V.txt" | cut -d" " -f3)
+          if [ "$LO" -ge "$NS" ]; then echo "SKIP $V $LO $NS"; exit 0; fi
+          OMP_NUM_THREADS=2 ./census "sig6-$V.txt" "$LO" "$HI" > "census-$V-$LO.log" 2> "census-$V-$LO.err"
+          test ! -s "census-$V-$LO.err"
+          python3 "$SRC/rank6-six-check-agent49.py" 6 "$V" "$LO" "$HI" "census-$V-$LO.log" | tee "summary-$V-$LO.json"
+          cat "summary-$V-$LO.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve certificate results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rank6-six-${{ matrix.v }}-${{ matrix.lo }}
+          path: |
+            ${{ runner.temp }}/rank6/census-*.log
+            ${{ runner.temp }}/rank6/census-*.err
+            ${{ runner.temp }}/rank6/summary-*.json
+          retention-days: 7
+          if-no-files-found: ignore
