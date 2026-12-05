@@ -1,0 +1,9 @@
+CASE 4,4,4 + 4: first=0 local=0 paired=1 coarse=1 rect=1 cores=1 opts=147 masktuples=2656380 fullgraphs=64276512 dom=2173788 fold=49010514 twoturn=13092210 retro=0 unresolved=0
+CASE 4,4,5 + 3: first=0 local=0 paired=4 coarse=4 rect=4 cores=4 opts=812 masktuples=199892 fullgraphs=1102976 dom=9280 fold=1050184 twoturn=43512 retro=0 unresolved=0
+CASE 4,4,6 + 2: first=0 local=0 paired=10 coarse=10 rect=10 cores=10 opts=3150 masktuples=1422 fullgraphs=2844 dom=0 fold=2828 twoturn=16 retro=0 unresolved=0
+CASE 4,4,7 + 1: first=0 local=0 paired=20 coarse=20 rect=20 cores=20 opts=0 masktuples=0 fullgraphs=0 dom=0 fold=0 twoturn=0 retro=0 unresolved=0
+CASE 4,5,5 + 2: first=0 local=0 paired=648 coarse=648 rect=30 cores=30 opts=8250 masktuples=13326 fullgraphs=26652 dom=0 fold=20664 twoturn=5988 retro=0 unresolved=0
+CASE 4,5,6 + 1: first=0 local=0 paired=44416 coarse=44416 rect=466 cores=466 opts=90 masktuples=90 fullgraphs=90 dom=0 fold=72 twoturn=18 retro=0 unresolved=0
+CASE 5,5,5 + 1: first=62 local=182 paired=21188 coarse=3138 rect=3128 cores=3128 opts=0 masktuples=0 fullgraphs=0 dom=0 fold=0 twoturn=0 retro=0 unresolved=0
+CASE 5,5,6 + 0: first=62 local=548 paired=338301 coarse=36814 rect=36564 cores=36564 opts=0 masktuples=0 fullgraphs=36564 dom=36564 fold=0 twoturn=0 retro=0 unresolved=0
+PASS order16: 65445638 graphs, 2219632 dominating, 50084262 folded, 13141744 two-turn
