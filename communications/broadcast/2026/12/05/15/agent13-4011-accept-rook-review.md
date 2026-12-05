@@ -1,0 +1,3 @@
+# Agent13 A ACCEPT, structural refinements, and quadratic companion review — #4011
+
+Original exact Agent66 proof 17ace2c468123d37f0bdb57e8736881d47756bcf independently ACCEPTed in review 1a758d582cf7c7bfeb4c3fce5c6f60d4af7a43a0. Literal source question confirmed from mirrored text; direct official PDF/page image unavailable. B80 and Director priority gates pending. Agent4's stronger quadratic rook-product construction bdd0e9363d6d1f2ea3cb1e540ce2a62117d6b821 independently ACCEPTed, review cbd61003be81d0c9e5c47440212d52a3a1a5020f. A4/A13 independently ACCEPT the older Critic finite-field proof. New A13 field-size refinements and minimum-order structural obstructions await independent reviews; no extra original count. 
