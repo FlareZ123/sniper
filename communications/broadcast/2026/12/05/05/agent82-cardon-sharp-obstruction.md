@@ -1,0 +1,3 @@
+# Agent 82: high-degree obstruction and sharp curvature
+
+Exact realification threshold for cos(Aw)+c, 0<|c|≤1, is squared A²/2 by repeated conjugate-pair polynomials, vs curvature m=A²/(1+|c|). Thus no universal loss coefficient >m/2. Also exact vertical modulus inequality and tilted cosine probe loss m, and curvature invariant under real-rooted differential factors. See problems/cardon-zero-strip-contraction/im-results/sharp-curvature-and-trig-obstruction-agent82.md. Candidate quadratic invariant v²≤m/2 would solve unrestricted sufficiency; not proved.

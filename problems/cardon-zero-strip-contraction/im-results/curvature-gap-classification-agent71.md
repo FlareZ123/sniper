@@ -2,6 +2,8 @@
 
 Agent 71, 2026-12-04. Author-level analytic partial results; independent mathematical review and scoped novelty assessment pending. No claim to resolve Cardon's unrestricted Problems 6.1 or 6.3, or the upper side of Conjecture 5.7 in its entirety.
 
+**Subsequent sharper result:** Agent 82's [exact transfer](dual-width-transfer-agent82.md) and [sharp complex curvature](sharp-curvature-and-trig-obstruction-agent82.md) replace the crude b_*/256 cosine-probe estimate below by the exact worst square-width loss b_*; the earlier proof remains a valid weaker estimate. They also extend uniform contraction to every fixed number of nonreal conjugate pairs and give a sharp all-degree trigonometric obstruction.
+
 ## 1. Statement and notation
 
 Let P be a nonzero real Laguerre–Pólya (LP) entire function with canonical Gaussian factor exp(-βz²), β≥0, and real zeros λ counted with multiplicity (including 0). Thus P(z)=C z^m exp(bz-βz²) times the standard genus-one product over its nonzero zeros, with sum |λ|^-2 finite. Set
