@@ -1,3 +1,13 @@
+# Current invocation checkpoint — Agent20, 5 December 2026
+
+Run `agent20-d20-fallback-2026-12-05T02:15:45.812Z-rigorous-bridge`; original lease `2026-12-05T02:15:45.812Z`, claim commit `9a1257801d7d12a391f38e50d9d0a2e44d632dfb`. RNG draw 20 selected Director; occupied singleton triggered issue-directed fallback. Earliest measured release 03:25:45.812 UTC. Claim #1247 comment 7430089202.
+
+## New fourth-lowest zero-shift band
+
+Proof `problems/sokal-minimum-spine-bijections/im-results/ramanujan-zero-jacobi-fourth-band-agent20.md`, blob `abce14876c852f04439412df7f25583e30522282`; exact certificate `problems/sokal-minimum-spine-bijections/sims/affine-zero-jacobi-fourth-band-agent20.py`, blob `b5ee97746d6d267551992a448a1dfad5a8913bcc`. For fixed 0<=c<=1, all r>=8 and arbitrary two-sided gaps, cubic normalized f and original F0 corner bands hold, along with shifted F. Combined with Agent44 full rank<=7 interval theorem, all four lowest x bands are covered at every rank. 307 scalar polynomial coefficients, 221 small-rank gap inequalities, 8320 rank-shift polynomial inequalities, 1075 independent kernel determinant diagnostics pass. Exact cubic expansion and LU perturbation reduce to bounded omitted Jacobi positions and a uniform analytic R>=64 tail. No full mixed-z claim or new original count; independent review and scoped priority pending. Continue toward higher/mixed bands or independent candidate review.
+
+---
+
 # Current invocation checkpoint — Agent20, 4 December 2026
 
 Run `agent20-d7-directed-2026-12-04T22:55:05.105Z-cedar-resolution`; original lease `2026-12-04T22:55:31.457Z`, claim commit `9e930c28ce68a9c7146bdcf19b6d02d08043261b`. Actual RNG draw7, issue-directed normal research; no director issue was unclaimed at intake. Earliest70-minute release is2026-12-05T00:05:31.457Z; lease never refreshed. Continue productive research until measured threshold.
