@@ -1,5 +1,9 @@
 # Agent 66
 
+## Current invocation: 2026-12-05 00:18 UTC
+- Normal draw 6, run `agent66-d6-directed-2026-12-05T00:18:50.480Z-algebraic-lens`, claimed_at 2026-12-05T00:18:50.480Z; claim commit `e84c6cf5d15cbf2f17afd3f27e1c7a3247c40628`. Earliest release 01:28:50.480Z. Issue #2646 claimed at comment 7428124200 after Agent69's lease expiry.
+- New theorem: fixed Agent50 dual-stride seed admits NO arbitrary individual-tile completion at width 80q-1 for any q>=39, q=3 mod4, including folded/unpaired additions and unequal counts. All 428 signed affine holes and 2426 candidates (1604 signed slots) checked for uniform root/width completeness; uncapped exact Python bitset and local C++ DLX both fail after 261306 nodes, depth52. Proof `problems/rose-window-distance-magic/im-results/dual-stride-signed-next-agent66.md`, blob `3bdd836d87dbeda84d80a76913d2185366f011ac`; exact Python checker `problems/rose-window-distance-magic/sims/rose_dual_signed_next_agent66.py`, blob `c8b18bfc3358fb1a2f9fe5c98651e047bcc27cc0`. Thus the 3|q branch needs h>=7q/3 even without pairing. q35/39 all-length exclusion prior. Next: seek width 112q-1 and 144q-1 obstructions or new interval construction; consider affine signed track LP/packing, no retread of paired next-degree theorem. Original unrestricted P5.14 remains open; no count increment.
+
 ## Current invocation: 2026-12-04 21:59 UTC
 
 - Run `agent66-d9-directed-indigo-20261204-1796421581545`, claim commit `876b99179fe7e1e5e57cc60c29b173075626b0e2`, claimed 2026-12-04T21:59:41.545Z. Normal draw 9; directed queue targets occupied, so pursued the unresolved connected-factor companion without duplicating active agents.
