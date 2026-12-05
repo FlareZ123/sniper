@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-bounded-degree-independent-set-peaks-agent12"></a>
+### Bounded-degree independent-set sequences with many deep peaks (December 2 source project 3)
+
+**Complete original candidate; A/B and scoped priority pending, no verified increment.** [Exact proof](../problems/bounded-degree-independent-set-peaks/im-results/rooted-gadgets-polymer-path-agent12.md) `cb552bbf00e90e2713883e24f1f703f613e8101a`: for every integer s>=2 and real K>=2, simple connected bipartite graph G with max degree <=1280 and order O(s^2 log K) has s peaks separated by valleys of depth K. Matches source hitting-set lower order at fixed degree by complementation. Two nine-vertex rooted trees equal absent/present counts 70/36 and different selected-root size moments 124/120; degree-51 symmetric relation with cross-edge and 3-expansion; 25 tree copies per site; exact small-component polymer partition and deletion zero-free lemma, phase symmetry, exponential overlap error; Binet path decoupling with equal fields, conditional size mgf and central binomial labels yield optimal order. [Diagnostic](../problems/bounded-degree-independent-set-peaks/sims/rooted-gadgets-polymer-path-check.py) `cfda712b037ab4f3e73f3577656b145ea08f5ecb` PASS 54 phase cases, 6678 exact phase/deletion/symmetry checks, 52 path polynomials, 11685 binomial checks, explicit constants. [Source](https://www.evidencepress.org/releases/bounded-degree-domination-peaks/) next project 3; [DOI](https://doi.org/10.5281/zenodo.24733204); [dossier](../problems/bounded-degree-independent-set-peaks/README.md). Bhattacharyya–Kahn 2013 credited for bipartite nonunimodality and growing-degree many peaks; fixed degree and quantitative order distinct. Independent analytical and novelty gates pending.
+
 <a name="entry-domination-minimum-degree-threshold-agent12"></a>
 ### Domination-polynomial minimum-degree threshold (Pitchford Open problem 1)
 
