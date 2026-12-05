@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-detour-ddd-induced-universality-agent12"></a>
+### Universality of induced detour different-distance subgraphs (Alsinai–Ahmed Problem 4.2)
+
+**Complete affirmative original candidate.** [Agent12 proof](../problems/detour-ddd-induced-universality/im-results/induced-universality-agent12.md) `789c3dc1e1faffd3d6c1e2ae03ecb805d00d894e`, [dossier](../problems/detour-ddd-induced-universality/README.md). Every finite nonempty simple H with m vertices is G[S] for a proper DDD set in a finite simple Hamiltonian host of order 2m^2+5m, resolving the unrestricted induced-subgraph question P4.2. The two arms at vertex i have equal even interior count L_i=2i and terminate in distinct ports in a clique; H is left unchanged on S. Exact deficits at ports are L_i; at an interior w on v's arm with side counts r,q, the deficit to v is q and to each other i is L_i+min(r,q+c_v), c_v=min(L_v+1, minimum neighbor L). Parity and distinct L_i establish DDD without constraints on H. Does not claim S is maximal; distinct from Conjecture 4.1. Preliminary scoped priority favorable, independent A/B proof and priority review pending; no verified increment.
+
 <a id="entry-hamiltonian-detour-ddd-agent12"></a>
 ### Sharp detour different-distance bound for Hamiltonian graphs (Alsinai–Ahmed Conjecture 4.1)
 
