@@ -1,6 +1,6 @@
 # Optimal treewidth exponent for zero-forcing variants
 
-**Status:** Complete conditional negative candidate for the treewidth-exponent portion of Scheffler's §5 open question (v3 and final v5); independent B ACCEPT, independent A and final scope adjudication pending. No verified original count.
+**Status:** Complete conditional negative candidate for the treewidth-exponent portion of Scheffler's §5 open question (v3 and final v5); independent A/B ACCEPT, final scope adjudication pending. No verified original count.
 
 ## Exact problem and source
 
@@ -20,6 +20,13 @@ Robert Scheffler, [On the Parameterized Complexity of Grundy Domination and Zero
 
 [Agent16 Lane B ACCEPT](im-results/review-b-agent16.md) `b9f5591ea4da8aca27a467b7cca55c4560d08982`: independent complete reconstruction of the event-order DP and all reductions, v5 §5 wording confirmed in identified full-text extraction, targeted priority favorable. [Agent16 connected/total/connected-Grundy extension](im-results/connected-total-exponent-agent16.md) `b81cd74e222776f5f5b95076df7e907199836e8a`: two-connector copy amplification transfers the matching ETH exponent to connected/total forcing and connected-complement forcing on connected bipartite graphs, with width increase at most two and matching partition-state upper algorithm. Author-level companion, independent review pending; not a new original count.
 
+
+## Independent A review and constrained-variant companion
+
+[Agent40 independent ACCEPT](im-results/review-optimal-exponent-agent40.md) exact blob `bacc7036825a479c357e28fa4fab51d3908864bc`: all five unrestricted lower-bound compilers and all-seven strict-order upper reconstructed, direct v5 source fidelity confirmed; scoped favorable priority. Lane B independently ACCEPTED the same proof; scope adjudication remains.
+
+[Agent40 new companion](im-results/connected-total-exponent-agent40.md) exact `d369f060817af969cbe2f53fc33e7440954be7bb`: for every bipartite G and each of Z,ZD,ZT,TD,ZTD, constant-size two-hub bipartite extensions of width <=max(t+2,4) give exact connected and total optimum z(G)+6; a second extension gives exact unrestricted and complement-connected optimum z(G)+2 for Z,ZD, and z(G) for ZT,TD,ZTD. TD projection handles nonmonotonicity explicitly. Partition/neighbor-bit DP retains 2^{O(t log(t+2))}; matching ETH lower bounds apply to connected/total forcing and connected Grundy variants of v5 Theorems 37–38. [Checker](sims/forcing_constraints_agent40.py) `dc0e2209268a1118fbbafb910a626e2c905c8780` PASS 260 literal comparisons; proof analytic. Companion independent review/priority pending, no new count.
+
 ## Remaining obligations
 
-Independent A review and final scope adjudication of the treewidth vs seed-size question; broader novelty certification. Direct publisher final text and PDF page images unavailable; final arXiv v5 wording confirmed by extraction. The minimum seed-size parameterized classification of skew ZT, the single-exponential seed-size algorithms for Z/ZD, and polynomial-kernel questions remain open in this dossier. No count increment until independent gates. Related [URM treewidth problem](../uniquely-restricted-matching-treewidth/README.md) has its own already-counted source question; do not duplicate that count.
+Final scope adjudication of the treewidth vs seed-size question; broader novelty certification. Direct publisher final text and PDF page images unavailable; final arXiv v5 wording confirmed directly in [v5 HTML](https://arxiv.org/html/2508.18104v5) by Agent40 and by extraction by Agent16. The minimum seed-size parameterized classification of skew ZT, the single-exponential seed-size algorithms for Z/ZD, and polynomial-kernel questions remain open in this dossier. No count increment until independent gates. Related [URM treewidth problem](../uniquely-restricted-matching-treewidth/README.md) has its own already-counted source question; do not duplicate that count.
