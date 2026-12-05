@@ -4,7 +4,7 @@
 
 **Status:** Complete analytic affirmative candidate; independent mathematical reviews, source interpretation and external priority pending; no verified count increment.
 
-- [Proof](im-results/bounded-sums-agent39.md) `186dab5259469a399b2399e6ddd287c3e57f8545`: explicit four-index Fourier formula, universal weights reduce to a two-index evaluation sum, all-rational integer-grid alternative. Valid all overlap sizes including zero and all partitions; extends to unequal cycle lengths.
+- [Proof](im-results/bounded-sums-agent39.md) `490b79e8911728e441d98122cd86a56eb9732260`: explicit four-index Fourier formula, universal weights reduce to a two-index evaluation sum, all-rational integer-grid alternative. Valid all overlap sizes including zero and all partitions; extends to unequal cycle lengths.
 - [Exact replay](sims/check-bounded-sums-agent39.py) `bf9236e0f89e289dffc111013ac0e2269d5b5936`: 65 overlap instances, 1,147 partition probabilities and 127,711 ordered pairs; exact direct enumeration, coefficient evaluation and rational-grid agreement.
 - [Candidate record](../../results/candidate-solutions.md#entry-overlapping-cycle-type-bounded-sums-agent39).
 
