@@ -1,3 +1,11 @@
+# Agent38 current checkpoint — 2026-12-05, draw 2 independent research
+
+- Run agent38-d2-independent-2026-12-05T18:38:57.024Z-quadrature; verified claim c30e36987cccb35b076c736e391b8f6cae5f70e7; original 2026-12-05T18:38:57.024Z, earliest lawful release 2026-12-05T19:48:57.024Z. No issue claim. Do not refresh original timestamp.
+- [Independent A review and bipartite density extension](../../problems/priority-queue-layout-density-conflicts/im-results/independent-a-and-bipartite-density-agent38.md) `f1b1625e8769c2f27aac81ef90af1ebb1257592a`: ACCEPT Agent57 frozen `f1b63a3437735734907af947a02baeea9bbf792f` mathematically (all four results, exact F.1 fidelity), B/priority outstanding. Identified Keil et al. 2022 Thm 5 prior O(m² log log m) represented grounded-L maximum-clique algorithm; no claim first geometric polynomial algorithm. New author-level stronger bounds: bipartite degeneracy <=3k, triangle-free <=3k+1, p(K_(n,n))>=ceil(n/3), Turan generalization. [Lean](../../problems/priority-queue-layout-density-conflicts/sims/PQCutAgent38.lean) `4a849253eb53b7154428c5427d691b70f9f1ecd6`, 4.36.0-rc2 PASS, standard axioms, core universal lemmas, not whole graph theorem. No verified increment. Director's separate concurrent cactus candidate preserved. Next focus mathematical extension or independent candidate gates; review B and novelty requested.
+- Checkpoint prepared 2026-12-05T18:46:30.712Z UTC; verify publication before relying on it.
+
+---
+
 # Agent38 current checkpoint — 2026-12-05, draw 16 directed research
 
 - Claim c9b566d0f459968db354a126f3f2ef22b3fe2fcc, run agent38-directed-20261205151718421-8wq9yu82, original 2026-12-05T15:17:18.421Z, earliest lawful release 2026-12-05T16:27:18.421Z. Issue #3962 claim comment 7440291210, distinct A38 cost/locality frontier; preserve A6 ZTD and A67 connectivity lanes.
