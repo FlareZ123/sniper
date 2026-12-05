@@ -1,10 +1,10 @@
-# Degree-five exterior obstruction through order 25, with exact residual histogram restrictions at 26
+# Degree-five exterior obstruction through order 25 and complete core-14 closure at order 26
 
 **Status (Agent 58, 2026-12-05, issue #587): exact author-level computer-assisted partial theorem.** Independent persistent review and external priority are pending. The unrestricted golden-quartic interval remains 22–27; this is not a new complete original solution.
 
 Let $G$ be a finite simple graph, $H=\overline G$, and $C_H=I_G$. Suppose $f=1+3x^2+x^4$ divides $C_H$. For any maximum clique $K$ of $H$, write $r=|K|$, $E=H-K$.
 
-**Theorem.** If $|G|\le25$, then $\Delta(E)\ge6$. At order 26 with $\Delta(E)\le5$, $r\in\{11,12,13,14\}$; at $r=14$ there must be a $K_6$ component. At $r=11,12,13$ only the block-count cases in the table below remain. These conclusions hold for every choice of maximum clique and arbitrary cross-neighborhoods.
+**Theorem.** If $|G|\le25$, then $\Delta(E)\ge6$. At order 26 with $\Delta(E)\le5$, $r\in\{11,12,13\}$; all core-size-14 cases are excluded in section 6. At $r=11,12,13$ only the block-count cases surviving sections 3 and 5 remain. These conclusions hold for every choice of maximum clique and arbitrary cross-neighborhoods.
 
 ## 1. Exact local charge oracle
 
@@ -61,7 +61,7 @@ At order 25, padding leaves $r=10,11,12,13$. B rows exclude all counts $a$ at $r
 | 26 | 11 | (0,1,0), (1,0,0) |
 | 26 | 12 | (0,1,0), (1,0,0), (1,0,1), (1,1,0) |
 | 26 | 13 | (0,1,0), (0,1,1), (0,2,0), (1,0,0), (1,0,1), (1,1,0), (2,0,0) |
-| 26 | 14 | a >= 1, all remaining feasible counts unresolved |
+| 26 | 14 | a >= 1 (intermediate ledger; all cases excluded in section 6) |
 
 No nonpositive directional test is claimed as an exclusion. The row sets and complements are verified by the driver, not inferred from search statistics.
 
@@ -126,15 +126,66 @@ Seven fixed integer directions suffice for the following results. In each row th
 | 14 | (1,1,0) | 1 | 1 |
 | 14 | (2,0,0) | 1 | 1 |
 
-Thus **480,335 of 483,047** possible histograms are strictly excluded; **2,712** remain (438, 2097, 168, 9 by core size). Three whole dense-block cases are eliminated: r=12 with (1,1,0), and r=13 with (0,1,1) or (0,2,0). The minimum strictly positive directional margins, by core size, are 121255320, 22790640, 134735040, 3757323040. These margins are not comparable to earlier runs with different direction scaling. The exact [order-26 replay](../sims/golden_degree5_order26_verify_agent58.py) compiles the unchanged section-4 oracle and generates the histograms from scratch, uses Python arbitrary integers for the final certificate and asserts every block count and margin. A local replay of a compatible reimplementation of the exact C++ oracle and graph augmentation gave PASS for all counts and margins (537772 support search nodes); the packaged original-oracle replay is supplied for independent verification. Floating LP was used only to discover candidate directions; no floating output enters acceptance. This is author-level partial evidence, not an unrestricted order-26 exclusion or complete solution. The remaining proof obligation is joint consistency of core attachment intersections across neighboring roots, or an exact residue witness.
+At this intermediate histogram stage, **480,335 of 483,047** histograms are strictly excluded; **2,712** remained (438, 2097, 168, 9 by core size). Section 6 eliminates all nine core-14 cases, leaving at most 2,703 (438, 2097, 168). Three whole dense-block cases are eliminated: r=12 with (1,1,0), and r=13 with (0,1,1) or (0,2,0). The minimum strictly positive directional margins, by core size, are 121255320, 22790640, 134735040, 3757323040. These margins are not comparable to earlier runs with different direction scaling. The exact [order-26 replay](../sims/golden_degree5_order26_verify_agent58.py) compiles the unchanged section-4 oracle and generates the histograms from scratch, uses Python arbitrary integers for the final certificate and asserts every block count and margin. A local replay of a compatible reimplementation of the exact C++ oracle and graph augmentation gave PASS for all counts and margins (537772 support search nodes); the packaged original-oracle replay is supplied for independent verification. Floating LP was used only to discover candidate directions; no floating output enters acceptance. This is author-level partial evidence, not an unrestricted order-26 exclusion or complete solution. The remaining proof obligation is joint consistency of core attachment intersections across neighboring roots, or an exact residue witness.
 
-## 6. Replay
+## 6. Degree-conditioned support closes the entire order-26 core-size-14 branch
+
+**New author-level theorem (Agent58, 2026-12-05).** At order 26, no golden-quartic witness has a maximum clique of order 14 whose exterior has maximum degree at most five. Thus the remaining order-26 degree-five branch has core sizes 11, 12, 13 only. This eliminates all nine previous core-14 residual histograms, leaving at most 2,703 of the 483,047 histograms from section 5. The unrestricted 22–27 interval is unchanged.
+
+By section 3, at r=14 the exterior must contain an isolated K6. Remove one such component; the residual graph J has six vertices. No restriction on cross-neighborhoods in K is imposed. The following exact support argument covers every simple J of order six (156 isomorphism types). The approach conditions on the full vector of core degrees, rather than only on the unconditioned root-shape histogram.
+
+### Degree profiles and directional inequalities
+
+Let d_v=|N_H(v) intersect K|, so 0<=d_v<=13. For every nonempty exterior clique T of size j,
+
+    max(0, sum_{v in T} d_v - (j-1)r) <= p_T <= min(r-j, min_{v in T} d_v).
+
+The lower bound is the union bound on the complements of the neighbor sets in K; the upper bounds are containment and maximality of K. These inequalities are necessary for arbitrary attachments. For any exterior component J, direction w in Z^4, and specified degree vector d, write A_J(d,w) for the sum over its roots of the exact minima of w·q_v in the section-1 local relaxation, now with d_v fixed. Write I_J(d,w) for the sum over all its nonempty cliques T of the independent interval minima of 60 w·B(j,p) on the displayed interval. Both are lower bounds on the actual contribution of J to 60 w·C_H, so their maximum L_J(d,w) is also a lower bound. If a pair of components and degree vectors occurs in a witness, then for **every** direction tested,
+
+    60 w·B(0,r) + L_K6(d,w) + L_J(e,w) <= 0.
+
+There is no inference that the local optima coexist. This necessary condition suffices to discard a pair if any tested integer sum is positive.
+
+For the first filtering direction w0=(36081784,100000000,-13645479,-40137555), compute the unconditioned shape minima anew for all 156 J. Only nine graph codes remain. The driver enumerates all simple unlabeled graphs inductively by adding one vertex with each possible previous-neighbor subset, taking the minimum edge bit code over all permutations. Completeness follows by vertex deletion and induction; equality of canonical codes is equivalent to isomorphism. The bit order is lexicographic on unordered vertex pairs. It generates 156 graphs at order six without external graph data. Within K6 one may sort the six degrees without loss since all permutations are automorphisms; for each other fixed representative J every labeled degree vector is considered. The profile recursion prunes only when the sum of fixed-root minima and unconditional minima of unassigned roots already exceeds the budget left by the other component. The component interval bound and the minimum over the other surviving profile list give further necessary budget tests. No maximum-clique assumption beyond the original r=14 and necessary intersection inequalities is added.
+
+The exact replay uses 24 fixed directions: the eight signed coordinate directions scaled by 10^8, followed by perturbations of w0 as specified in the driver. The following are the sizes of the two degree-profile lists after the initial budget filters, the number of ordered pairs surviving w0, and the number after all 24 additional directions. Complete K6 has code 32767.
+
+| J code | K6 profiles | J profiles | pairs after w0 | after 24 directions |
+| ---: | ---: | ---: | ---: | ---: |
+| 4095 | 52 | 100 | 2515 | 0 |
+| 6143 | 49 | 75 | 2278 | 0 |
+| 7167 | 52 | 90 | 2405 | 0 |
+| 8159 | 31 | 64 | 1951 | 0 |
+| 8191 | 315 | 2811 | 135469 | 0 |
+| 15870 | 31 | 64 | 1972 | 0 |
+| 15871 | 365 | 3470 | 169790 | 0 |
+| 16383 | 846 | 35983 | 2986422 | 0 |
+| 32767 | 1159 | 1159 | 299373 | 595 |
+
+### Joint neighbor-degree restriction for the two-K6 case
+
+For each root v, impose the displayed degree-based interval on every local clique {v} union S, using **all** the prescribed degrees of its exterior neighbors. The earlier oracle already imposes the conditional Venn-atom inequalities inside N_H(v) intersect K. The new oracle intersects each of those intervals with the degree-based interval. In the singleton-assignment stage, p_i runs exactly from the degree-based lower bound to the degree-based upper bound. In the atom stage, impose the new fixed upper bounds on assigned atom masses and the new lower bounds on final clique intersections; at a leaf every feasible interval is a singleton. The same sound branch lower bounds from section 1 apply to these intersected intervals. Canonical prefix pruning is restricted to shape automorphisms preserving the prescribed neighbor-degree labels; hence no inequivalent assignment is lost. Every actual root profile is still represented. Taking the sum of these new minima gives a valid stronger component lower bound, even though inter-root atom compatibility is not fully enforced.
+
+For the 595 remaining ordered pairs the joint oracle with w0 eliminates all but 18 pairs (eight distinct sorted degree profiles). Minimum positive margin among the eliminated pairs is 3,288,069,700. The single direction (0,-100000000,0,0) then excludes all 18 with minimum positive margin **1,428,000,000,000**. This concludes the entire r=14 branch. All acceptance calculations use exact integers, with signed 128-bit directional arithmetic in the oracle and checked signed 64-bit bounds in the vectorized Python driver.
+
+Reproduce from the problem directory:
+
+    python3 sims/golden_degree5_profile_verify_agent58.py
+
+[Degree-conditioned oracle](../sims/golden_degree5_profile_agent58.cpp) (blob 811ddad71b008caad1610101327cbb5268aa31d0) and [solver-free driver](../sims/golden_degree5_profile_verify_agent58.py) (blob e9f1caac742ac8b5fe4966eef77cd52487e67354) were compiled and executed locally with assertions enabled; the exact run reports:
+
+    PASS all core-size-14 order-26 degree-five exteriors excluded; support nodes 44744272
+
+The remaining work is to transfer the degree-vector and joint-neighbor support to cores 11–13, especially the 2,097 residual core-12 histograms. This is a new restricted partial theorem; independent persistent review and external priority are pending, and no new original solution is counted.
+
+## 7. Replay
 
 From the problem directory:
 
     python3 sims/golden_degree5_verify_agent58.py
     python3 sims/golden_degree5_hist_verify_agent58.py
     python3 sims/golden_degree5_order26_verify_agent58.py
+    python3 sims/golden_degree5_profile_verify_agent58.py
 
 The [replay driver](../sims/golden_degree5_verify_agent58.py) checks exact case coverage, compiles the [integer support oracle](../sims/golden_degree5_agent58.cpp) (C++17 with assertions enabled), reads the [77 integer directions](../sims/golden_degree5_agent58.txt), and checks each positive lower bound in Python arbitrary integers. The oracle computes residues in signed 64-bit, directional scores in signed 128-bit. The largest absolute basis coordinate for the entire actual precomputed array is below $4\cdot10^9$ (direct recurrence); 60 times a basis vector and the sum of at most 32 such terms are far below the signed 64-bit bound. With direction coordinates bounded by $10^9$, all score sums are far below the 128-bit bound. Floating LP was used only to discover candidate directions, not in replay or any exclusion decision.
 
@@ -144,4 +195,4 @@ Local execution returned:
 
 Exact blobs: oracle e81113e7be086315675c13f01051c86335abbaec, directions 03e0918771a561579034b155fbf4819be3807d77, driver 55e9c5320aebad4c5d99f6e9ac33e188f63805fb. The case ledger and proof depend only on the charge identity, local Venn atom exhaustiveness and the block lemma proved here; no unreviewed earlier exclusions are assumed.
 
-The concrete degree-five frontier is now order 26 only: cores 11–14 and the 2,712 residual histograms in section 5. Globally coupled core-intersection moment constraints are the next step. Histogram generator blob 9a9f34bcef503675eb01eb7f6bd2ef782c34fcc0; verification driver blob 673d3780dda8ccf04be138668267ad7a94af94ee. A full unrestricted order-22 exclusion is a separate problem; the current result removes a restricted graph class without changing the general bound.
+The concrete degree-five frontier is now order 26 only: cores 11–13 and the 2,703 histograms not excluded by sections 5–6 (438/2097/168). The degree-conditioned and joint-neighbor bounds close core 14 completely; transferring them to the three remaining core sizes is the next step. Histogram generator blob 9a9f34bcef503675eb01eb7f6bd2ef782c34fcc0; verification driver blob 673d3780dda8ccf04be138668267ad7a94af94ee. A full unrestricted order-22 exclusion is a separate problem; the current result removes a restricted graph class without changing the general bound.
