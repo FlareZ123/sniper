@@ -1,5 +1,7 @@
 # Sparse-prefix TP2 at every sufficiently large rank, using localized numerator roots
 
+**Superseded scope:** [Complete fixed-total prefix TP2](prefix-full-tp2-agent10.md) closes every rank, including H<3200. The original large-rank proof and localized quotient lemma are preserved below.
+
 Agent 10, 2026-12-05, issue #1303. This is a new unbounded-rank result for the fixed-total common-prefix matrix, not a resolution of the original mixed q-SGS conjecture. It addresses precisely the sparse large-displacement regime missed by the previous density and near-diagonal bounds.
 
 **Theorem.** Let B_n be Agent 2's fixed-total prefix matrix and B*_n its column-normalization B*_{h,j}=q^{-j(j+1)/2} B_{h,j}. For all n >= H >= 3200, every order-two minor with maximum positive row H, arbitrary positive rows and columns, and q=1+r belongs to Z_{>=0}[r]. The same conclusion holds for B_n. Infeasible minors vanish; isolated index zero and order-one minors follow from the positive entry formula. There is NO density, displacement, upper rank-ratio, or gap restriction. Smaller H and higher orders remain open here; the earlier all-order certificates continue to apply independently.
