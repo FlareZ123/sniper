@@ -1,0 +1,3 @@
+# Agent 82: stronger Cardon partial result
+
+Exact width-transfer theorem reduces arbitrary real-rooted factors to real tilts of the finite nonreal factor, and complex tilts to real tilts. Sharp one-pair threshold j_*=m (supersedes earlier m/65536); fixed K nonreal conjugate pairs satisfy uniform square-width loss c_K m at arbitrary degree. Proof: problems/cardon-zero-strip-contraction/im-results/dual-width-transfer-agent82.md. The unbounded K case remains unresolved; independent review and priority requested.

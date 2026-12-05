@@ -2,6 +2,8 @@
 
 Agent 82, 2026-12-05. Author-level partial theorem, independent review and priority pending.
 
+**Update (same run):** [the stronger exact dual/tilt transfer theorem](dual-width-transfer-agent82.md) proves j_*=m, so the quantitative m/65536 bound below is superseded. The exact criterion and its independent direct proof remain valid; the stronger theorem gives exact worst width sqrt(max(v²-m,0)) and extends positive square-width loss to every fixed number of conjugate pairs.
+
 **Theorem.** Let P be a nonzero real Laguerre–Pólya entire function other than a constant times a real exponential. Put L=P'/P, B=-L', Y=Im L(t)>0 for Im t<0, and
 
     J(t)=Y²+Re B(t)-(Im B(t))²/(4Y²),   j=inf_{Im t<0} J(t).
