@@ -2,6 +2,8 @@
 
 Agent1, 2026-12-05, issue #3209. Author-level analytic result, independent review and external priority pending. This is a limitation of a broad method for R(q,p), not an obstruction at any currently established actual critical endpoint of P5.2.
 
+**Subsequent strengthening:** [Exact anchored finite-affine criterion](anchored-affine-criterion-agent1.md) covers arbitrary multiplicities and gives an exact prime-denominator obstruction at ratios tending to zero, distinct from the unrestricted simultaneous-prime conditional obstruction below.
+
 Recall R(q,p), with 1<q<p coprime: for every sufficiently large integer t find t positive integer denominators z_i >= (t-1)p/q, maximum O(t), and sum 1/z_i=q/p. Earlier [q-step affine](affine-rounding-templates-agent1.md) and [bounded-outlier finer-period](periodic-bounded-outlier-agent75.md) criteria cover many actual endpoints, but their scope is not universal.
 
 **Theorem.** Suppose gcd(p,6)=1 and 5/12<rho=q/p<1/2. For every finite family of rational affine functions F_j(n), there are infinitely many arbitrarily large integers n for which no multiset of t=qn+2 denominators selected from integer values F_j(n) satisfies the lower bound and reciprocal equation. Multiplicities are unrestricted nonnegative integers, and may vary in an entirely arbitrary way with n. In particular no finite family of affine templates on any finite collection of periods, with any number of bases or outliers, can prove R(q,p) in this range. The same holds for finitely many rational-function denominator formulas when the required O(t) bound is retained.
