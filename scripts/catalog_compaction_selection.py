@@ -137,14 +137,19 @@ PORTFOLIO_HEADER = "| Problem | Status | Current result / next obligation |"
 PORTFOLIO_DIVIDER = "|---|---|---|"
 
 
-def select_unchanged_portfolio(pairs, fresh, dossier_guards, fresh_dossiers,
-                               missing_targets=None):
-    """Select exact, independent rows in the canonical table at fresh HEAD.
+def portfolio_columns(row):
+    """Split literal GFM cells: a pipe is escaped iff its backslash run is odd."""
+    line = row.rstrip("\r\n")
+    bars = [m.end() - 1 for m in re.finditer(r"(\\*)\|", line)
+            if len(m.group(1)) % 2 == 0]
+    require(len(bars) == 4 and bars[0] == 0 and not line[bars[-1] + 1:].strip(),
+            "Expected three-column portfolio row")
+    return [line[:bars[0]], *(line[a + 1:b] for a, b in zip(bars, bars[1:])),
+            line[bars[-1] + 1:]]
 
-    The caller has already checked the complete prepared diff and its
-    evidence. Guard each row's own dossier rather than the whole batch.
-    """
-    lines = fresh.splitlines(keepends=True)
+
+def portfolio_table_rows(lines):
+    """Return exact physical indices of the unique visible canonical table."""
     visible = visible_lines(lines)
     headers = [i for i, line in enumerate(lines)
                if visible[i] and line.rstrip("\r\n") == PORTFOLIO_HEADER]
@@ -155,15 +160,21 @@ def select_unchanged_portfolio(pairs, fresh, dossier_guards, fresh_dossiers,
             "Expected one contiguous visible portfolio table")
     require(lines[start + 1].rstrip("\r\n") == PORTFOLIO_DIVIDER,
             "Expected canonical portfolio divider")
-
-    def columns(row):
-        p = re.split(r"(?<!\\)\|", row.rstrip("\r\n"))
-        require(len(p) == 5 and not p[0].strip() and not p[-1].strip(),
-                "Expected three-column portfolio row")
-        return p
-
     for i in rows:
-        columns(lines[i])
+        portfolio_columns(lines[i])
+    return rows
+
+
+def select_unchanged_portfolio(pairs, fresh, dossier_guards, fresh_dossiers,
+                               missing_targets=None, *, require_all=False):
+    """Select exact, independent rows in the canonical table at fresh HEAD.
+
+    The caller has already checked the complete prepared diff and its
+    evidence. Guard each row's own dossier and direct evidence targets.
+    In strict mode reject the entire batch if any row cannot be replayed.
+    """
+    lines = fresh.splitlines(keepends=True)
+    rows = portfolio_table_rows(lines)
     body = set(lines[i] for i in rows[2:])
     old_rows = [old for old, _ in pairs]
     new_rows = [new for _, new in pairs]
@@ -173,7 +184,7 @@ def select_unchanged_portfolio(pairs, fresh, dossier_guards, fresh_dossiers,
             "Prepared portfolio rows overlap or are ambiguous")
     selected, skipped = [], []
     for old, new in pairs:
-        ac, bc = columns(old), columns(new)
+        ac, bc = portfolio_columns(old), portfolio_columns(new)
         require(ac[1:3] == bc[1:3], "Portfolio title or status changed")
         first = re.search(r"\[([^\]\n]+)\]\(([^()\n]+)\)", ac[1])
         slug = re.fullmatch(r"([a-z0-9][a-z0-9-]*)/README\.md", first.group(2)) if first else None
@@ -192,5 +203,8 @@ def select_unchanged_portfolio(pairs, fresh, dossier_guards, fresh_dossiers,
             selected.append((old, new))
             continue
         skipped.append((PORTFOLIO, ac[1].strip(), reason))
+    require(not require_all or not skipped,
+            "Strict portfolio replay rejected: " + "; ".join(
+                f"{label}: {reason}" for _, label, reason in skipped))
     require(selected, "No independent unchanged portfolio rows remain")
     return selected, skipped

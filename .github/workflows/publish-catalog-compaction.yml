@@ -43,7 +43,10 @@ jobs:
           import difflib, json, os, posixpath, re, subprocess, time
           from pathlib import Path
           from scripts.root_compaction_guard import validate_root_record
-          from scripts.catalog_compaction_selection import select_unchanged_compaction, select_unchanged_portfolio
+          from scripts.catalog_compaction_selection import (
+              portfolio_columns, portfolio_table_rows,
+              select_unchanged_compaction, select_unchanged_portfolio,
+          )
 
           def git(*args):
               return subprocess.check_output(["git", *args]).decode("utf-8")
@@ -81,20 +84,10 @@ jobs:
               new = read(prepared, path)
               link = re.compile(r"\[([^\]\n]+)\]\(([^()\n]+)\)")
               pin = re.compile(r"\b[0-9a-f]{40}\b")
-              def columns(row):
-                  p = re.split(r"(?<!\\)\|", row.rstrip("\r\n"))
-                  require(len(p) == 5 and not p[0].strip() and not p[-1].strip(),
-                          "Expected three-column portfolio row")
-                  return p
-              def table(text):
-                  lines = text.splitlines()
-                  ix = [i for i, line in enumerate(lines) if line.startswith("|")]
-                  require(len(ix) >= 3 and ix == list(range(ix[0], ix[-1]+1)),
-                          "Portfolio table must be contiguous")
-                  for i in ix:
-                      columns(lines[i])
-                  return ix
-              require(table(old) == table(new), "Portfolio table placement or row count changed")
+              old_rows = portfolio_table_rows(old.splitlines(keepends=True))
+              new_rows = portfolio_table_rows(new.splitlines(keepends=True))
+              require(old_rows == new_rows, "Portfolio table placement or row count changed")
+              body_rows = set(old_rows[2:])
               def tracked(ref, target):
                   return subprocess.run(["git", "cat-file", "-e", f"{ref}:{target}"],
                                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
@@ -104,10 +97,12 @@ jobs:
                   if op == "equal":
                       continue
                   require(op == "replace" and j-i == l-k, "Expected one-for-one literal row replacements")
-                  for a, b in zip(before[i:j], after[k:l]):
+                  for offset, (a, b) in enumerate(zip(before[i:j], after[k:l])):
+                      require(i + offset in body_rows and k + offset in body_rows,
+                              "Only visible canonical portfolio body rows may change")
                       require(a.startswith("|") and b.startswith("|") and len(a.encode()) > 2048
                               and len(b.encode()) < len(a.encode()), "Expected shorter oversized portfolio row")
-                      ac, bc = columns(a), columns(b)
+                      ac, bc = portfolio_columns(a), portfolio_columns(b)
                       require(ac[1:3] == bc[1:3], "Portfolio title or status changed")
                       first = link.search(ac[1])
                       require(first is not None, "Missing first problem link")
@@ -212,33 +207,32 @@ jobs:
               run("reset", "--hard", "FETCH_HEAD")
               require(json.loads(Path("agents/organizer/.lease.json").read_text()) == expected,
                       "Organizer lease no longer matches")
-              if not (portfolio and skip_stale):
-                  for dossier, blob in dossier_guards.items():
-                      require(git("rev-parse", f"HEAD:{dossier}").strip() == blob,
-                              "Dossier changed; reconsider mathematical summary: " + dossier)
               if shard is not None:
                   require(not Path(shard).exists(), "Detail destination already exists; reconcile before retry")
               active_edits, active_detail = edits, detail
-              if skip_stale:
+              if portfolio:
+                  # Both strict and selective replay use the same live-table,
+                  # dossier and direct-target guards. Strict mode is atomic.
+                  fresh = Path("problems/README.md").read_bytes().decode("utf-8")
+                  current_dossiers = {}
+                  for dossier in dossier_guards:
+                      result = subprocess.run(["git", "rev-parse", "--verify", f"HEAD:{dossier}"],
+                                              capture_output=True, text=True)
+                      if result.returncode == 0:
+                          current_dossiers[dossier] = result.stdout.strip()
+                  all_targets = set().union(*row_targets.values())
+                  missing = {target for target in all_targets if not tracked("HEAD", target)}
+                  missing_by_row = {old: sorted(targets & missing)
+                                    for old, targets in row_targets.items()}
+                  chosen, skipped = select_unchanged_portfolio(
+                      edits["problems/README.md"], fresh, dossier_guards,
+                      current_dossiers, missing_by_row, require_all=not skip_stale)
+                  active_edits = {"problems/README.md": chosen}
+              elif skip_stale:
                   fresh = {path: Path(path).read_bytes().decode("utf-8") for path in edits}
-                  if portfolio:
-                      current_dossiers = {}
-                      for dossier in dossier_guards:
-                          result = subprocess.run(["git", "rev-parse", "--verify", f"HEAD:{dossier}"],
-                                                  capture_output=True, text=True)
-                          if result.returncode == 0:
-                              current_dossiers[dossier] = result.stdout.strip()
-                      all_targets = set().union(*row_targets.values())
-                      missing = {target for target in all_targets if not tracked("HEAD", target)}
-                      missing_by_row = {old: sorted(targets & missing)
-                                        for old, targets in row_targets.items()}
-                      chosen, skipped = select_unchanged_portfolio(
-                          edits["problems/README.md"], fresh["problems/README.md"],
-                          dossier_guards, current_dossiers, missing_by_row)
-                      active_edits = {"problems/README.md": chosen}
-                  else:
-                      active_edits, active_detail, skipped = select_unchanged_compaction(
-                          edits, detail, shard, fresh, root_synthesis=root_synthesis)
+                  active_edits, active_detail, skipped = select_unchanged_compaction(
+                      edits, detail, shard, fresh, root_synthesis=root_synthesis)
+              if skip_stale:
                   print(f"Selected {sum(map(len, active_edits.values()))} unchanged records; skipped {len(skipped)}")
                   for path, anchor, reason in skipped:
                       print(f"Skipped {path}#{anchor}: {reason}")

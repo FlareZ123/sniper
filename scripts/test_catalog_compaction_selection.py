@@ -1,5 +1,8 @@
 import unittest
-from .catalog_compaction_selection import select_unchanged_compaction, select_unchanged_portfolio
+from .catalog_compaction_selection import (
+    portfolio_columns, portfolio_table_rows,
+    select_unchanged_compaction, select_unchanged_portfolio,
+)
 
 S = 'results/catalog-details-20261204-fixture.md'
 P = 'results/partial-results.md'
@@ -128,6 +131,46 @@ class PortfolioSelectionTests(unittest.TestCase):
         self.assertEqual(selected, pairs[2:])
         self.assertIn("ambiguous", skipped[0][2])
         self.assertIn("no longer tracked", skipped[1][2])
+
+    def test_backslash_parity_and_literal_cells(self):
+        for count in range(6):
+            with self.subTest(backslashes=count):
+                inside = self.row("a", summary="math " + "\\" * count + "| x")
+                if count % 2:
+                    self.assertIn("\\" * count + "| x", portfolio_columns(inside)[3])
+                else:
+                    with self.assertRaises(ValueError):
+                        portfolio_columns(inside)
+                closing = self.row("a").rstrip(" |\n") + "\\" * count + "|\n"
+                if count % 2:
+                    with self.assertRaises(ValueError):
+                        portfolio_columns(closing)
+                else:
+                    self.assertTrue(portfolio_columns(closing)[3].endswith("\\" * count))
+        self.assertEqual(portfolio_table_rows(self.table(self.row("a")).splitlines(keepends=True)),
+                         [2, 3, 4])
+
+    def test_strict_live_replay_checks_all_records_and_targets(self):
+        a, b = self.row("a"), self.row("b")
+        pairs = [(row, row.replace("Long original summary", "Short")) for row in (a, b)]
+        guards = {"problems/a/README.md": "a", "problems/b/README.md": "b"}
+        fresh = self.table(a, b, self.row("unrelated"))
+        self.assertEqual(select_unchanged_portfolio(
+            pairs, fresh, guards, guards, require_all=True), (pairs, []))
+        variants = [
+            (fresh, guards, {a: ["problems/a/removed-proof.md"]}),
+            (fresh, {**guards, "problems/a/README.md": "changed"}, {}),
+            (self.table(b) + "\n~~~md\n" + a + "~~~\n", guards, {}),
+            (self.table(a, a, b), guards, {}),
+            (fresh.replace("| Open |", "| Changed |", 1), guards, {}),
+        ]
+        for current, dossiers, missing in variants:
+            with self.subTest(current=current, missing=missing), self.assertRaises(ValueError):
+                select_unchanged_portfolio(pairs, current, guards, dossiers,
+                                           missing, require_all=True)
+        invalid = self.table(a, b, self.row("bad", summary="extra " + "\\\\" + "| pipe"))
+        with self.assertRaises(ValueError):
+            select_unchanged_portfolio(pairs, invalid, guards, guards, require_all=True)
 
     def test_fail_closed_on_invalid_or_empty_selection(self):
         a = self.row("a")
