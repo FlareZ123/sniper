@@ -45,3 +45,11 @@ When 2<=u<=r and m=2r+u, the same complement argument yields a useful closed-for
     ((r+u+1)/(r-2))^(r-u) <= 6 |L[2]| <= 6m.
 
 Together with the near-central theorem, this confines any possible order-three pair in 2r<=m<3r+2 to m<=3r and 3r-m=O(log r). In fact u>r/3, so the displayed base exceeds 4/3, and (4/3)^(3r-m)<=18r. This is an analytic strengthening, without finite arithmetic or asymptotic assumptions.
+
+## 2-torsion at most two: full open half-to-third interval
+
+If |L[2]|<=2 (in particular if v2(N)<=1), no order-three pair is possible anywhere in 2r<=m<3r, r>=3. Indeed the cases u=0,1 are proved above. For 2<=u<=r-1 put m=2r+u and q=m(m-1)-3r(m-r). The complement bound requires
+
+    R(u)=[q/(3r(r-1))] C(m-2,r-2)/C(m-2,u-2) <= |L[2]|.
+
+This R decreases strictly in u. For the increment from u to u+1, the ratio is (1+(2m-3r)/q)(u-1)/(m-r+1), less than one iff (2m-3r)(u-1)<q(r+2). For r>=4, the left side is <=3r(r-1), while q>=r(r-2) and r(r-2)(r+2)>3r(r-1). For r=3 there is only one value u=2. Thus R(u)>=R(r-1). Direct substitution gives R(r-1)=2(3r²-6r+2)/(3(r-1)(r-2))>2 because 3r-4>0. Contradiction. This is an analytic extension, no computation required. Together with m=3r+1 exclusion, any order-three pair in 2r<=m<3r+2 with |L[2]|<=2 requires m=3r.
