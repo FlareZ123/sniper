@@ -1,0 +1,87 @@
+name: Pillai odd near-pole exact shards
+run-name: Pillai odd near-pole R1000..10000 agent51 ${{ inputs.revision }}
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: "Exact commit containing the checker and pipeline"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - name: Build exact pinned checkers
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          cd problems/pillai-five-factor-uniqueness/sims
+          test "$(git hash-object pillai_odd_near_prefix_agent51.cpp)" = 92cf5a3d3fbd441834b6c08657519ff9c6d09c07
+          test "$(git hash-object pillai_odd_near_ecm_full_agent51.cpp)" = ee98665b47612a597ae9bba09692abe4b73f8e99
+          test "$(git hash-object pillai_odd_near_pipeline_agent51.py)" = 4c2ebea56d11e8e8500ac99bb37c9cbc3927fd1f
+          g++ -O3 -std=c++17 pillai_odd_near_prefix_agent51.cpp -o "$RUNNER_TEMP/nearprefix"
+          g++ -O3 -march=native -std=c++17 -fopenmp pillai_odd_near_ecm_full_agent51.cpp -lgmpxx -lgmp -o "$RUNNER_TEMP/nearfull"
+          "$RUNNER_TEMP/nearprefix" > "$RUNNER_TEMP/prefixes.txt"
+      - name: Exact disjoint prefix shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          cd problems/pillai-five-factor-uniqueness/sims
+          python3 pillai_odd_near_pipeline_agent51.py "$RUNNER_TEMP/prefixes.txt" "$RUNNER_TEMP/nearfull" 1000 10000 256 \
+            --exclude-prefix 17,53,59,2999 --shards 8 --shard "$SHARD" --threads 4 --workdir "$RUNNER_TEMP/near-$SHARD"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: near-${{ matrix.shard }}
+          path: ${{ runner.temp }}/near-${{ matrix.shard }}/
+          retention-days: 7
+          if-no-files-found: warn
+  aggregate:
+    needs: census
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: near-*
+          path: receipts
+      - name: Exact coverage and result summary
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, collections
+          data=[json.loads(p.read_text()) for p in pathlib.Path("receipts").glob("near-*/summary.json")]
+          shards={s["shard"] for s in data}
+          assert len(shards)==len(data)
+          assert all(s["global_prefixes"]==31 and s["global_compatible"]==147775 and s["shards"]==8 and s["excluded"]==[[17,53,59,2999]] for s in data)
+          records=[r for s in data for r in s["records"]]
+          assert len({tuple(r["prefix"]) for r in records})==len(records)
+          counts=collections.Counter()
+          for r in sorted(records,key=lambda r:r["prefix"]):
+              assert sum(r["statuses"].values())==r["compatible"]
+              counts.update(r["statuses"])
+              print("PREFIX",json.dumps(r,sort_keys=True))
+          for s in sorted(data,key=lambda s:s["shard"]):
+              print("RECEIPTS",s["shard"],json.dumps(s["receipts"],sort_keys=True))
+              for p in s["pairs"]:print("PAIR",json.dumps(p,sort_keys=True))
+          complete=shards==set(range(8))
+          if complete:
+              assert len(records)==31 and sum(counts.values())==147775
+              assert sum(r["raw"] for r in records)==2989138
+          print("GLOBAL",json.dumps({"complete_shard_coverage":complete,"shards":sorted(shards),"prefixes":len(records),"raw":sum(r["raw"] for r in records),"statuses":dict(counts)},sort_keys=True))
+          PY
