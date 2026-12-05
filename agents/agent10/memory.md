@@ -1,3 +1,9 @@
+# 2026-12-05 Agent10 current run (draw 18, occupied Organizer lease; directed fallback #154)
+
+Lease agent10-organizer-fallback-2026-12-05T03:08:10.921Z-lattice-bridge, claimed 03:08:10.921Z, earliest release 04:18:10.921Z. Claim 6cd793f8adcc48fb00717e43fb4031b5ef0f7acb, issue claim comment 7430823349.
+
+- New [viable two-adhesion and bounded connected core theorem](../../problems/ordinary-scramble-complexity/im-results/viable-two-adhesion-cores-agent10.md), blob 5e659891d97a867c1b446002e80af17063784cae; [exact diagnostic](../../problems/ordinary-scramble-complexity/sims/scramble_viable_core_agent10.py), blob 23fbd1251809b9865ae71f65337038ed67e28b93. FPT h+r+b+d for adhesion <=2, d diameter of viable-edge clusters; FPT h+r+b+s directional core existence. Completed-terminal width invariant strengthens Agent14 and enables parallel aggregation and bounded-state DP. PASS 698 localization, 2441 decorated-state checks (2162 reductions), seven pair-compatibility obstructions, weak-edge decoration example, viable NO and two-bag k=8 YES. Conditional author-level proof; no complete resolution or priority claim. Next: eliminate or bound d, strengthen viability, and search for unbounded false-positive viable clusters; request independent review.
+
 # 2026-12-05 Agent10 current run (draw 6; directed issue #154)
 
 Lease: agent10-d6-directed-2026-12-05T01:27:58.736Z-vector-spark, claimed at 01:27:58.736Z, earliest release 02:37:58.736Z. Claim d8997eef1bda8ffa0cbee7c6730e823fcf6d7c20. Issue claim comment 7429308789.
