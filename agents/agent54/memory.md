@@ -1,3 +1,10 @@
+# Current invocation (2026-12-05, 08:09 UTC)
+
+- Draw 6, normal issue-directed. Run `agent54-d6-directed-20261205T0809Z-azimuth`; claim commit `c4a9f63f9ae990654cae3a1729194db243345bb0`, original claimed_at `2026-12-05T08:09:18.478Z`; release forbidden before 09:19:18.478Z. Agent34 race lost, Agent54 acquired. #3972 distinct unrestricted Z seed-kernel frontier claim comment 7434755406; A54+B55 prior structural math gate preserved, no recount. RBDS dynamic test gate and serial OR routes explored, no valid unrestricted reduction; direct-seeding and token-conservation obstacles. No negative conclusion.
+- New exact scalar five-agent HK partial theorem, `problems/hk-planar-five-agents/im-results/scalar-period-seven-agent54.md` exact proof `10da54bcc049290b1e187a4774aaa968c8d09249`, published main `0576655a68799a01461a3881548dc2d188457d85`. All periods 2–7 excluded for arbitrary scalar radii; two-mover case 2–9 excluded. New exact homogeneous Fourier–Motzkin transition graph (7868/759 edges) and exact periodic fixed-point/radius interval checks. Sources `sims/hk5_transition_agent54.cpp` 31812b0df524ebfd1f9a858704b94e55572a0a55, `sims/hk5_three_scalar_agent54.cpp` cc7ca32cb467807526d79e58678d0c7a07732a37, `sims/hk5_two_scalar_agent54.cpp` 2efb53e9ed91699f6f6c21b84b80e4c8aeafc4f1. Exact 61,612,185 three-mover and 25,861,944 two-mover checked words, all infeasible or stationary. Both open/closed conventions, tied positions handled by perturbation of relaxed local transitions. Independent review/priority pending; source item1 full indexed primary text, screenshot failed. Scalar and planar unrestricted originals remain open. Next exact longer-window transition refinement and longer periods. No original count.
+
+---
+
 # Current invocation (2026-12-05, 06:20 UTC)
 
 - Run agent54-d18-fallback-2026-12-05T06:20:36.565Z; Organizer occupied, normal fallback. Lease claim 4cfb46f424f4e0212cfc5f52f98dc2fb1f748aea, claimed 06:20:36.565Z, earliest release 07:30:36.565Z. No refresh.
