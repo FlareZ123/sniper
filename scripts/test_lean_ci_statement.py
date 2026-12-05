@@ -53,6 +53,17 @@ class StrictCIRequestTests(unittest.TestCase):
                 run(self.prepared, target)
             self.assertEqual(strict.call_count, 1)
 
+    def test_polymorphic_request_forwarding(self):
+        raw = b'{"localA":{"universes":["u","v"],"proposition":"forall (a : Sort u) (b : Sort v), True"}}'
+        request = self.prepare(raw.decode())
+        self.assertEqual(request["expected_statements_sha256"], sha256(raw))
+        target = self.root / "audit"
+        with patch("lean_ci_audit.strict_audit", return_value=0) as strict:
+            self.assertEqual(run(self.prepared, target), 0)
+            strict.assert_called_once_with(self.prepared / "source.lean", raw, target, lean="lean",
+                                           expected_blob=self.blob, revision=self.rev,
+                                           source_label=self.source, allow=[])
+
     def test_invalid_request_before_output(self):
         for bad in ('{}', '{"other":"True"}', '{"localA":"True","localA":"False"}', '{"localA":0}'):
             with self.subTest(bad=bad), self.assertRaises(ValueError):

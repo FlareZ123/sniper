@@ -36,7 +36,7 @@ on:
         default: ''
 
       audit_expected_statements:
-        description: Optional trusted JSON mapping each named theorem to an independently written closed Lean proposition
+        description: Optional trusted JSON theorem-to-proposition mapping (strings or explicit universe/proposition objects)
         required: false
         type: string
         default: ''

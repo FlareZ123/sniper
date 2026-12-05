@@ -2,6 +2,7 @@
 """Opt-in exact statement checks for pinned, standalone Lean theorems."""
 import argparse
 import json
+import re
 from pathlib import Path
 import subprocess
 
@@ -9,6 +10,8 @@ from audit_lean_axioms import (NAME, SHA, DEFAULT_VERSION, MODULE, audit, blob_s
                               checkpoint, compiled_hashes, execute, sha256)
 
 MAX_JSON_BYTES = 65536
+MAX_UNIVERSES = 16
+UNIVERSE_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_']*")
 CHECK_FILE = "SniperStatementCheck.lean"
 MARKER = "SNIPER_STATEMENT_OK "
 TEMPLATE = '''import Lean
@@ -18,26 +21,36 @@ open Lean Elab Command Term Meta
 set_option Elab.async false
 set_option debug.skipKernelTC false
 
-elab "#sniper_statement " id:ident " : " expected:term : command => do
+private def checkStatement (name : Name) (levels : List Name) (expected : Syntax) : CommandElabM Unit := do
   let env ← getEnv
-  let name := id.getId
   let some (.thmInfo info) := env.find? name | throwError "not an exact theorem declaration: {name}"
   let some idx := env.getModuleIdxFor? name | throwError "theorem has no imported module: {name}"
   unless env.header.moduleNames[idx]! == `SniperAuditSource do
     throwError "theorem is not from SniperAuditSource: {name}"
-  unless info.levelParams.isEmpty do
-    throwError "universe-polymorphic declarations are not supported: {name}"
+  unless info.levelParams.length == levels.length do
+    throwError "universe parameter count differs: {name} (source: {info.levelParams}, requested: {levels})"
+  unless levels.eraseDups.length == levels.length do
+    throwError "duplicate reviewer universe parameters"
   liftTermElabM do
     let ty ← elabType expected
     synthesizeSyntheticMVarsNoPostponing
     let ty ← instantiateMVars ty
-    if ty.hasMVar || ty.hasFVar || ty.hasLooseBVars || ty.hasLevelParam || ty.hasSorry then
-      throwError "expected statement must be closed, monomorphic and sorry-free"
-    -- The kernel checks the exact constant as the entire proof, without term
-    -- elaboration, coercions, specialization, or a separately constructed proof.
+    if ty.hasMVar || ty.hasFVar || ty.hasLooseBVars || ty.hasSorry then
+      throwError "expected statement must be closed and sorry-free"
+    let used := (collectLevelParams {} ty).params
+    unless used.all (fun u => levels.contains u) do
+      throwError "expected statement has undeclared universe parameters"
+    -- The entire proof is the exact constant, with fresh symbolic universe
+    -- parameters in declaration order. No specialization or proof elaboration.
     let witness := name ++ `sniperStatementWitness
-    Lean.addDecl (.thmDecl {name := witness, levelParams := [], type := ty, value := mkConst name})
+    Lean.addDecl (.thmDecl {name := witness, levelParams := levels, type := ty, value := mkConst name (levels.map Level.param)})
   logInfo m!"SNIPER_STATEMENT_OK {name}"
+
+elab "#sniper_statement " id:ident " : " expected:term : command =>
+  checkStatement id.getId [] expected
+
+elab "#sniper_statement_poly " id:ident " (" us:ident+ ")" " : " expected:term : command =>
+  checkStatement id.getId (us.toList.map (·.getId)) expected
 
 '''
 
@@ -58,19 +71,45 @@ def parse_statements(raw):
     statements = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
     if not isinstance(statements, dict) or not 1 <= len(statements) <= 16:
         raise ValueError("expected a JSON object with 1-16 theorem/type pairs")
-    for name, ty in statements.items():
-        if not NAME.fullmatch(name) or not isinstance(ty, str) or not ty.strip() or "\0" in ty:
-            raise ValueError("invalid theorem name or Lean proposition: " + name)
+    for name, value in statements.items():
+        if not NAME.fullmatch(name):
+            raise ValueError("invalid theorem name: " + name)
+        if isinstance(value, dict):
+            if set(value) != {"universes", "proposition"}:
+                raise ValueError("polymorphic statement needs exactly universes and proposition: " + name)
+            levels = value["universes"]
+            if (not isinstance(levels, list) or not 1 <= len(levels) <= MAX_UNIVERSES or
+                    not all(isinstance(u, str) and UNIVERSE_NAME.fullmatch(u) for u in levels) or
+                    len(set(levels)) != len(levels)):
+                raise ValueError("use 1-16 distinct simple universe names: " + name)
+        _, ty = statement_parts(value)
+        if not isinstance(ty, str) or not ty.strip() or "\0" in ty:
+            raise ValueError("invalid Lean proposition: " + name)
     return statements
+
+
+def statement_parts(value):
+    """Legacy string = zero universe parameters; object = explicit symbolic levels."""
+    return (value["universes"], value["proposition"]) if isinstance(value, dict) else ([], value)
 
 
 def generate(statements):
     source = TEMPLATE
     locations = {}
-    for name, ty in statements.items():
+    for name, value in statements.items():
+        levels, ty = statement_parts(value)
+        if levels:
+            # Isolate each declaration's reviewer names from all other statements.
+            source += "section\nuniverse " + " ".join(levels) + "\n"
         locations[source.count("\n") + 1] = MARKER + name
-        source += f"#sniper_statement {name} : (\n"
-        source += "\n".join("  " + line for line in ty.splitlines()) + "\n)\n\n"
+        if levels:
+            source += f"#sniper_statement_poly {name} ({' '.join(levels)}) : (\n"
+        else:
+            source += f"#sniper_statement {name} : (\n"
+        source += "\n".join("  " + line for line in ty.splitlines()) + "\n)\n"
+        if levels:
+            source += "end\n"
+        source += "\n"
     return source.encode("utf-8"), locations
 
 
@@ -110,6 +149,7 @@ def strict_audit(source, raw, out, *, expected_blob, lean="lean", expect_version
     record = {"schema": "sniper-lean-statement-audit-v1", "source": source_label or str(source),
               "source_blob": expected_blob, "source_sha256": sha256(data), "claimed_revision": revision,
               "expected_statements_sha256": sha256(raw), "declarations": list(statements),
+              "universe_parameters": {name: statement_parts(value)[0] for name, value in statements.items()},
               "status": "named-auditing", "named_audit": "named-audit/manifest.json",
               "statement_check": None}
     checkpoint(out, record)

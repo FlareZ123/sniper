@@ -131,7 +131,7 @@ For human browsing without GitHub's large-Markdown rendering limits, [run the re
 
 ### Named Lean declaration and axiom audit
 
-[Named declaration and axiom audit](docs/reproduction.md#named-lean-declaration-and-axiom-audit): inspect exact theorem types and transitive axiom dependencies. [Named axiom audit in CI](docs/reproduction.md#named-declaration-audit-in-github-actions) accepts an exact source blob and optional historical commit, with no local checkout. [Optional strict statement audit](docs/reproduction.md#exact-reviewer-statement-match-optional-strict-audit) additionally kernel-checks independently supplied closed Lean propositions against exact local theorem constants, both locally and in CI.
+[Named declaration and axiom audit](docs/reproduction.md#named-lean-declaration-and-axiom-audit): inspect exact theorem types and transitive axiom dependencies. [Named axiom audit in CI](docs/reproduction.md#named-declaration-audit-in-github-actions) accepts an exact source blob and optional historical commit, with no local checkout. [Optional strict statement audit](docs/reproduction.md#exact-reviewer-statement-match-optional-strict-audit) additionally kernel-checks independently supplied closed Lean propositions against exact local theorem constants, including explicit symbolic universe parameters, both locally and in CI.
 
 ### Connector-only local Lean replay (no checkout)
 
