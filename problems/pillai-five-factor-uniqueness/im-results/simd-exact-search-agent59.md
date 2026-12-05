@@ -8,16 +8,19 @@ For positive integers a,b, the floating conversion of an exact 128-bit unsigned 
 
 If q<2^40 and a/b is an integer, the distance from q to that integer is less than 16u*2^40/(1-16u)<2^-8. The nearest-integer rounding gives the closest integer; the difference is exactly representable by Sterbenz's lemma for these positive values. Hence every integral exact quotient is retained by the near-integer mask. The filter also retains q>=2^40 and unordered lanes. Every retained candidate is recomputed by exact integer division and the final defining identity is asserted. False positives are harmless; there are no false negatives. The source checks IEEE binary64 and round-to-nearest settings in every worker.
 
-A full replay at N=10^17, k=7..19 matched scalar terminal and interval counts exactly and produced zero candidates (0.718282 seconds for SIMD). The N=10^22 run used four workers. Its explicitly completed shards so far are:
+A full replay at N=10^17, k=7..19 matched scalar terminal and interval counts exactly and produced zero candidates (0.718282 seconds for SIMD). The N=10^22 run used four workers. All shards completed; the complete census is:
 
 | k | Terminal tasks | Feasible intervals | Prime x trials | Survivors |
 |---:|---:|---:|---:|---:|
+|7|483311013|422437461|101423804027|1|
+|8|1883010149|1672978947|305087072089|0|
 |9|4009125323|3556869423|329099599157|0|
 |10|4916275934|4355403282|213674255039|0|
 |11|2043946313|1809804184|49098972653|0|
 |12|266915240|236517186|3735878886|0|
 |13|7568349|6704731|60795973|0|
 |14|15448|13594|63917|0|
-|15|0|0|0|0|
+|15–19|0|0|0|0|
+|Total|13610167769|12060728808|1002180441741|1|
 
-Counts for k>=14 are redundant with the separate exact high-factor exclusion up to N2. Do not infer completion of k=7 or 8 from this partial census. The global established lower bound remains 10^21 until all remaining shards finish.
+All 64,692 tasks completed in 1055.95 seconds. The sole surviving integer candidate is the prime-factor-certified n=6416126252574496763933, c=122. See [complete second-minimum proof](second-smallest-agent59.md). The full search excludes every other new exception up to 10^22.
