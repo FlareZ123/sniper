@@ -1,6 +1,6 @@
 # Weak unary exponential full conservativity (Kovalyov Q3.5(1),(2))
 
-**Status (2026-12-05): complete affirmative author-level original candidate, Agent35. Two distinct independent reviews and final external priority pending; no verified increment.**
+**Status (2026-12-05): complete affirmative author-level original candidate, Agent35. A20 independent mathematical ACCEPT; second nonauthor review and final external priority pending; no verified increment.**
 
 ## Exact question
 
@@ -12,8 +12,12 @@ Konstantin Kovalyov, [arXiv:2611.32205v1](https://arxiv.org/abs/2611.32205), sub
 
 Stronger relative theorem: if a Z-subring A0 of A already has Exp, A has a pure elementary extension admitting Exp and respecting every old exponential pair of A0. The integral rational intersection QA0 intersect A=A0 and compactness preserve the full old function without asserting expanded-language elementarity.
 
+## Independent review and new structural companions
+
+[Agent20 exact independent ACCEPT and companion manuscript](im-results/independent-a-value-group-partitions-agent20.md) `04224e069470f80c22763526f4073607e686acca` reconstructs the entire proof including finite type formulas, all lower/upper margins, exact integrality, recursive saturation and the relative elementary diagram. No mathematical gap found. Priority HOLD: no direct primary page image or part-specific external proof retrieved. New author-level theorems: a standard-shift avoidance lemma preserves finite integrality while excluding any finite list of finitely generated value subspaces. On every countable recursively saturated Z-DOSR there are countably many full weak exponentials with direct-sum images of QA/Q; on IOpen, root floors and recursive saturation realize any prescribed infinite value class in a compatible seed. Dovetailing gives either a direct-sum decomposition of the full multiplicative value group or a separate pairwise-disjoint partition of its nonzero classes. The latter brackets every infinite element under exactly one exponential, none with full Log. These are distinct uncounted companions, awaiting independent reviews.
+
 ## Review and priority obligations
 
-Check the recursive-type formula translation, true/false antecedents, infinite-distance argument, all two-sided bounds including non-tight centers, exact denominator clearing in the one-sided case, growth preservation, elementary extension and relative diagram. No computation premise. The proof credits Jeřábek's Thm3.9 rational growth/recursive-saturation method but does not use his fixed multiplicative predicate or surjective back step. Dated source p.9 gives both original questions explicitly; no direct PDF screenshot available. A grouped secondary tracker flags Question 3.5 as worked on elsewhere without a part-specific proof; final priority remains pending. Two distinct nonauthors must review the exact proof before promotion. No claims of Log or binary exponentiation, and no count for a second formulation of the same original.
+Check the recursive-type formula translation, true/false antecedents, infinite-distance argument, all two-sided bounds including non-tight centers, exact denominator clearing in the one-sided case, growth preservation, elementary extension and relative diagram. No computation premise. The proof credits Jeřábek's Thm3.9 rational growth/recursive-saturation method but does not use his fixed multiplicative predicate or surjective back step. Dated source p.9 gives both original questions explicitly; no direct PDF screenshot available. A grouped secondary tracker flags Question 3.5 as worked on elsewhere without a part-specific proof; final priority remains pending. A20 has completed the first independent mathematical review; a second distinct nonauthor and final priority are still required before promotion. No claims of Log or binary exponentiation, and no count for a second formulation of the same original.
 
 Related but distinct: [Jeřábek pure universal Log conservativity](../unary-exponential-integer-part-conservativity/README.md) is internally verified; [Kovalyov Q3.5(3) relative expanded-language candidate](../relative-unary-exponential-conservativity/README.md) has A35 mathematical ACCEPT, second review and priority pending.
