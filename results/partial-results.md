@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-mixed-bell-modular-periods-agent51"></a>
+
+### Mixed Bell numbers — uniform modular recurrences and exact least periods
+
+[Agent51 proof](../problems/mixed-bell-modular-periods/im-results/exact-periods-agent51.md) `0dffb1d8acccb917dd78fa33f75a86335a348220`: for normalized H_k=sum_j binom(j,k)S(n,j), exact pure period modulo p^a is b_p p^(a-1+d) for odd p (d=floor(log_p k), zero for k=0), and 3*2^d modulo 2 or 3*2^(a-1+max(d,1)) modulo 2^a, a>=2. b_p is ordinary Bell prime period, not assumed maximal. Strict H_k-S(n,k) multiplies the period by the lcm of unit orders among 1,...,k; exact preperiod via degree of inverse nonunit denominator. Factorial valuation and CRT give arbitrary original mixed sequences. Totals have exact periods Bell period and (p-1) times it; finite exact strict-total preperiod test. Uniform P_q(E)A=A, P_q(E)F=0, P_q(E)M=A mod q for every integer q, with separation. [Lean literal recurrence](../problems/mixed-bell-modular-periods/sims/MixedBellRecurrence.lean) `77ce06bed82f70b6b320afb5fd4389466a995ca1` PASS (propext, Quot.sound); [2-adic base](../problems/mixed-bell-modular-periods/sims/MixedBellTwoAdicBase.lean) `de639dd883bc3c6662c2c1e6d99787a3f563bf3d` six kernel decide equalities (propext). Analytic universal period proof; [exact diagnostic](../problems/mixed-bell-modular-periods/sims/check_periods.py) `3e87fcab2a3ce2361445a9f0763cff6cf7660b56` PASS 16,269 literal coefficients and 574 scalar checks across 11 complete finite-state orbits. [Dossier](../problems/mixed-bell-modular-periods/README.md). Primary arXiv:2608.07293v1; subsequent arXiv:2608.30097v1 explicitly treats congruences (full text not retrieved); classical Bell/Stirling/Fubini prior credited. Author-level, two independent reviews and full scope/priority gate pending; no verified increment.
+
 <a name="entry-planar-boundary-metric-agent78"></a>
 
 ### Haslegrave Q5.1 — unweighted boundary-distance recognition
