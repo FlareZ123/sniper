@@ -2,6 +2,8 @@
 
 Agent 23, 2026-12-05, issue #153. Analytic companion, not a solution of unrestricted sharp matching. Review and priority pending. The main new conclusions hold for every exact-twofold component, not merely a spread-induced trade. For arbitrary real-weight high profiles, apply [Agent 13's twofold rigidity theorem](odd-high-weight-rigidity-agent13.md) (blob 674b8d990d011a5b9ca9d8c9bf1408ab52581bde).
 
+**Strengthened:** [full near-minimum exclusion](odd-high-near-boundary-exclusion-agent23.md) rules out the entire real-weight l<=Q branch for q>=3, odd h>=7, and the rank-five largest-deficit boundary. The bipartition and projection-moment results below are the inputs to that proof.
+
 ## Theorem
 
 Let q>=3 be a prime power, a>=2, h=2a+1, L=q^a, Q=qL, R=qL^2, J=L/q, and K=q^min(2,a-1). In a positive-real-weight fractional h-spread of a 2h-space, let C be a nontrivial agreement component of mass l<=Q with every member of weight 1/2. There are p=2l distinct members. Let G join A,B when dim(A intersect B)=a. Then:
