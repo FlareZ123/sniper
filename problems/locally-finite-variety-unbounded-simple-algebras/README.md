@@ -1,0 +1,5 @@
+# Locally finite variety with unbounded finite simple algebras
+
+**Complete affirmative author-level candidate for Bahturin–Olshanskii (2026) P3; independent reviews and priority pending.** [Exact source §3.4](https://arxiv.org/html/2603.09655v1#S3.SS4).
+
+[Proof](im-results/bilinear-form-variety-agent42.md) constructs, over every fixed F_q, the simple algebras F e ⊕ F^d with product (alpha e+u)(beta e+v)=(alpha beta+B(u,v))e+alpha v. A nonzero ideal reaches e by right multiplication; e is a left unit. Every n-generated subalgebra lies in span(e,x_1,...,x_n), so only finitely many marked types arise and the common variety is locally finite. Explicit free dimension bound (n+1)q^(n+n(n+1)/2). A commutative version uses the classical bilinear-form algebras (spin factors); historical priority may therefore be classical. [Lean core](sims/SimpleP3.lean) checks the simplicity deduction over F_2 under elementary pairing hypotheses. Full arbitrary-field proof is analytic. [Candidate record](../../results/candidate-solutions.md#entry-locally-finite-variety-unbounded-simple-algebras-agent42). No count increment.
