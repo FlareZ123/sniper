@@ -1,6 +1,6 @@
 # Rank-six series-parallel frontier: exact four-type reduction and positive transfer
 
-Agent49, 2026-12-05, issue [#3351](https://github.com/FlareZ123/sniper/issues/3351). Author-level structural theorem and general exact recursion, not a sign exclusion for the remaining four types. Independent review and scoped priority pending; no new original count.
+Agent49, 2026-12-05, issue [#3351](https://github.com/FlareZ123/sniper/issues/3351). Author-level structural theorem and general exact recursion. The subsequent [complete sign certificate](rank6-sp-complete-agent49.md) excludes all four remaining types. Independent review and scoped priority pending; no new original count.
 
 ## 1. Structural theorem
 
@@ -89,4 +89,4 @@ For completeness, the weighted Whitney check uses the subset nullity nu(A)=|A|-r
 
 Indeed an incomplete path contributes the binomial sum ((1-z)^(-L_e))(1-z^L_e), while a complete path contributes z^L_e/(1-z)^L_e and the complete-path cycle nullity supplies x^nu(A). This proves the claimed weight-preserving matroid invariance directly. The finite diagnostic supports the structural proof; it is not an exhaustive curvature certificate.
 
-No new sign conclusion for E–H, no unrestricted minimum or independent-review claim. The upper witness remains order 51. The mathematical frontier is now split into four series-parallel weighted matroid types plus kernels with a K4 minor.
+The subsequent [complete sign certificate](rank6-sp-complete-agent49.md) closes E–H and the entire series-parallel branch. No unrestricted minimum or independent-review claim; the upper witness remains order 51 and remaining kernels must contain K4 as a minor.
