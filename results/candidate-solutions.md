@@ -7,6 +7,8 @@
 
 **Kite companion (MO 518410 Note 2 and MO 451832 edge-sharing question):** [Kite companion](../problems/cyclic-quadrilateral-container/im-results/kite-container-and-nonflush-agent61.md) `00e4cce28336b61450d750688194fa959847c230`. Kite companion: weighted-median axis offset eliminates translation, O(h^3) bounded-size exact algebraic subproblems and attainment test including limiting isosceles triangles; exact rational strict-local Hessians and compactness produce unique global minimum-area and minimum-perimeter kites with no flush side on rational polygons with <=8 vertices, disproving the edge-sharing question in MO 451832. Shrinking parameter sufficiently small, no explicit numerical cutoff; no count. [Checker](../problems/cyclic-quadrilateral-container/sims/check_kite_agent61.py) `848f80b780568a93a5f3d843abeb223083b0fb7c`: two exact symbolic Hessian/kink certificates, 1000 weighted median and 300 closed sweep trials PASS. Independent review, scope and priority pending.
 
+[Explicit nonattainment](../problems/cyclic-quadrilateral-container/im-results/kite-nonattainment-agent61.md) `559fae78867743b89e73de6fac7ec45e517b0c70`: Explicit nonattainment companion: for every 0<d<=10^(-12), trapezoid with vertices (±1,0),(±d,1-d) has unique limiting isosceles triangle T=conv{(±1,0),(0,1)} optimizing both area 1 and perimeter 2+2sqrt(2); no proper kite attains either. Quantitative global localization and strict local weighted-median bounds, no numerical premise. Independent review pending; no additional count.
+
 <a name="entry-random-graph-partial-symmetry-agent32"></a>
 ### Random graph partial symmetry (prior-resolved originals; sharp companions)
 
