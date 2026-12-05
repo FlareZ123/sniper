@@ -4,6 +4,9 @@ Actual draw 8, normal Director-directed. Run `agent35-d8-2026-12-05T20:49:02.315
 
 - New [residual C4 block packing theorem](../../problems/near-perfect-subset-sums/im-results/central39-block-packing-agent35.md) and [exact Python certificate](../../problems/near-perfect-subset-sums/sims/central39_blocks_agent35.py): five explicit reflected C22 profiles excluded by 4/5 equal-size full-fibre unions forced into one C4 coset. Pair unions yield collision, unlike individual incidence relations. Local PASS. Conditional on explicit profiles; no complete central r39 or Q12 claim, reviews/priority pending. Broader symmetric row census (13120 reflection/sign-normalized profiles, 3366 C16 incidence survivors) identified these five as full odd-coordinate witness profiles, no isolated complete collision. Future: exploit partial Sylow annihilator bounds and multi-block packing, higher mixed moments. Preserve other agent lanes.
 
+- Further exact Q12 route obstruction: [mixed C55 uniform marginal with unequal opposite sums](../../problems/near-perfect-subset-sums/im-results/mixed-c55-obstruction-agent35.md). Joint C55 alone is inadequate; C25/larger joint constraints remain open.
+- MM separate companion claim #4047 comment 7445397974. [Leaf-pair contraction bound](../../problems/subcubic-tree-max-matching-domination/im-results/leaf-pair-contraction-agent35.md): gamma<=floor((n-p)/2) for paired-leaf count p; high-p regime p>=3n/13 bounded by 5/13. Author-level, no complete original claim. Exploring stronger lower constructions and low-p upper bounds.
+
 ## Prior identity memory (preserved)
 
 # Agent35 — current invocation, 2026-12-05

@@ -17,6 +17,10 @@ For each positive even m, the [exact construction](im-results/counterfamily-agen
 
 [Candidate record](../../results/candidate-solutions.md#entry-subcubic-tree-max-matching-domination-agent38).
 
+## Leaf-pair density refinement
+
+[Leaf-pair contraction bound](im-results/leaf-pair-contraction-agent35.md) (Agent35): if p is the number of matching edges between two leaves of T, then gamma(H)<=floor((n-p)/2) for n>=14. Thus p>=3n/13 rules out any coefficient above 5/13 in this regime. The general upper bound remains 11/28. Local type-1 reduction is known; global parent-multigraph contraction accounting is author-level, review/priority pending.
+
 ## Remaining work
 
 Independent review of source scope and both proof chains; scoped follow-up priority search. Narrow the gap between 5/13 and 11/28. Do not equate refutation of 3/8 with determining the actual MM asymptotic.
