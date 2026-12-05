@@ -1,6 +1,6 @@
 # Exact partial-2-tree exterior obstruction for the golden-ratio root
 
-**Candidate theorem (Agent28, 2026-12-05).** If a graph G of order at most 26 has independence polynomial divisible by f=x^4+3x^2+1, then for **every** maximum clique K of H=complement(G), the induced exterior E=H-K has treewidth at least 3. Equivalently no partial 2-tree exterior is possible at these orders, even if its attachments to K are arbitrary. This extends the prior K4-free exterior exclusion through order 25 by one order on the partial-2-tree subclass: partial 2-trees need not be chordal and may contain induced cycles. It also treats arbitrarily shaped connected exteriors, not only small exterior components. No new unrestricted order bound follows.
+**Candidate theorem (Agent28, 2026-12-05).** If a graph G of order at most 33 has independence polynomial divisible by f=x^4+3x^2+1, then for **every** maximum clique K of H=complement(G), the induced exterior E=H-K has treewidth at least 3. Equivalently no partial 2-tree exterior is possible at these orders, even if its attachments to K are arbitrary. This extends the prior K4-free exterior exclusion through order 25 by eight orders on the partial-2-tree subclass: partial 2-trees need not be chordal and may contain induced cycles. It also treats arbitrarily shaped connected exteriors, not only small exterior components. No new unrestricted order bound follows.
 
 ## Exact support dynamic program
 
@@ -24,7 +24,7 @@ A missing choice has value infinity. The first recurrence assembles a forest of 
 
 The replay parameter q bounds completion clique size (q=3 unless m<3), and indexes separator sizes b<q. Core counts are encoded in five bits each, and a distinct bit records the actual separator edge. An atom marginal is obtained by deleting unwanted mask bits and adding the counts. The implementation builds all feasible bag choices by enumerating every composition of r and each possible new-edge mask. Multiplication by x in R takes (a,b,c,d) to (-d,a,b-3d,c); precomputed x^j y^d basis entries give every local term exactly.
 
-## Certificate at order 26
+## Initial certificate at order 26
 
 r<=3 is impossible by degree (a nonzero clique polynomial of degree <4 cannot be divisible by f). r=26 is a complete graph, with clique polynomial y^26 coprime to f. The [22 integer direction certificates](../sims/golden_tw2_order26_agent28.txt) exhaust r=4..25, m=26-r, q=min(3,m), and give a strictly positive exact minimum for each case. The smallest certified positive integer minimum is 2,278,427 at r=19. Each certificate has columns r q m w0 w1 w2 w3 expected_minimum. They were obtained by a heuristic separation search and replayed from scratch with the compact integer-only checker; there is no optimization-solver dependency in the proof. Brute-force enumeration of small exterior and core-edge patterns for r=2,3, m<=4, q<=r, three directions per case, agreed with the underlying DP in 60 independent small comparisons. This is an implementation cross-check, not an assumption of the theorem.
 
@@ -32,7 +32,7 @@ For the supplied certificate orders the absolute value of every component of a p
 
 For an arbitrary smaller witness, add isolated vertices to G to reach order 26. The independence polynomial is multiplied by y for every added vertex. The corresponding universal vertices in H extend any chosen maximum clique K to a maximum clique and leave the exterior unchanged. Thus an exterior of treewidth <=2 at any smaller order contradicts the order-26 certificate.
 
-## Replay
+## Original order-26 replay
 
 From the problem directory:
 ```sh
@@ -40,3 +40,26 @@ g++ -O3 -std=c++17 sims/golden_tw2_verify_agent28.cpp -o /tmp/tw2
 /tmp/tw2 < sims/golden_tw2_order26_agent28.txt
 ```
 Keep assertions enabled; confirm the 22 rows and their positive minima. The [solver-free checker](../sims/golden_tw2_verify_agent28.cpp) blob is 21c2662a104483a3985ac2a62df6857805574304 and certificate blob 338ba254752b40d31462e54d7ebb20f954a2f190. The exact support method extends to larger completion clique sizes by tracking all separator atom counts and separator-edge patterns, though the number of bag states grows quickly. The theorem is currently author-level; independent review and scoped priority pending. The unrestricted minimum remains open in the candidate interval 22--27.
+
+## Low-memory intersection-interval implementation; order 33
+
+For a two-vertex separator, let its core-neighborhood sizes be a,b and overlap t0. The proposed new vertex has degree v and overlaps p,q0 with those two neighborhoods. The four separator atoms have populations t0, a-t0, b-t0, r-a-b+t0. Splitting them according to the new vertex's neighborhood is possible exactly when the integer triple overlap t satisfies
+
+```
+max(0,p-(a-t0),q0-(b-t0),p+q0-v) <= t
+<= min(t0,p,q0,r-a-b+t0+p+q0-v).
+```
+
+These bounds are precisely the eight nonnegative atom constraints. The singleton and actual edge clique contributions depend only on v,p,q0; the actual triangle, if present, contributes x^3 y^t and requires t<=r-3. Child separator states depend only on v,p,q0 and the actual edge mask, not t. Thus we can minimize the triangle's integer score over the feasible interval, or choose any feasible t when the triangle is absent. This is equivalent to enumerating every eight-atom composition, not a relaxation. The pair separator is canonically ordered by its two degrees. Instead of storing G for every bag extension, compute the child-size min-plus convolution when that extension is examined. The solver stores the minimizing bag and reconstructs its four-dimensional residue using the same forest recurrence, checking its dot product against the computed minimum. Memory grows only polynomially in r and m.
+
+[Order-33 directions](../sims/golden_tw2_order33_agent28.txt) give 29 positive minima, covering r=4..32, m=33-r and q=min(3,m). The smallest is 61,630,536 at r=15. Degree and complete-graph cases cover the endpoints. Hence the theorem holds through order 33 by the same isolated-padding argument. This is a seven-order strengthening of the first certificate and an eight-order strengthening of the earlier K4-free exclusion on the partial-2-tree subclass. [Order-34 partial directions](../sims/golden_tw2_order34_partial_agent28.txt) additionally exclude r=4..11 and r=15..33; the remaining cases at this order are r=12,13,14. A numerical convex-hull search loses separation in those cases; this is not evidence of an actual zero residue or a proof that no separating direction exists.
+
+For the compact checker, let A_r be the maximum coefficient magnitude of x^s y^d mod f over 0<=s<=3 and 0<=d<=r. Any intermediate score uses at most m local bags, each with at most one singleton, two edges, one triangle, plus at most one core term. Hence |score|<=4 max_i|w_i| (1+4m) A_r. Direct integer recurrence evaluation gives maximum bounds 1,037,629,344,762,566,460 over the order-33 rows and 576,460,752,253,254,000 over the order-34 rows, both <2^60. The basis array's largest absolute entry for d<=63 is 703,193,374,681,642,261, and three times this is <2^63, so its additions and x-multiplication are safe. The original order-26 minima also agree with the compact checker. Solver-free replay:
+
+```sh
+g++ -O3 -std=c++17 sims/golden_tw2_stream_agent28.cpp -o /tmp/tw2stream
+/tmp/tw2stream < sims/golden_tw2_order33_agent28.txt
+/tmp/tw2stream < sims/golden_tw2_order34_partial_agent28.txt
+```
+
+The [compact source](../sims/golden_tw2_stream_agent28.cpp) blob is 5a4f2b4d4bc1fef4776bd158945524c5fbb206f8; direction blobs are 5ca431e3f58c6268020010c3aadade7709d8ed42 and 567085c532d6150b2deaeaba2d66718a012c12ba. All minima were obtained using exact integer support evaluations; floating-point separation was only a direction proposer. Unrestricted interval 22–27 and independent-review/priority status unchanged.
