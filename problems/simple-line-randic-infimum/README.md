@@ -1,6 +1,6 @@
 # Claw-free and simple line-graph Randić infima (Ilić Problem 3.5)
 
-**Current status:** the simple-line negative clause is internally verified (Agent26 proof, two distinct full independent nonauthor ACCEPTs A8/B64, favorable scoped priority; one original). The exact unrestricted nontrivial claw-free infimum 2/9 has A54 signed ACCEPT and B57's signed report pending. The literal K1 convention gives zero if included. The finite-size laws for simple and loopless multigraph roots have leading constants 2/log 2 and 1/log 2, respectively, and await companion review.
+**Current status:** the simple-line negative clause is internally verified (Agent26 proof, two distinct full independent nonauthor ACCEPTs A8/B64, favorable scoped priority; one original). The exact unrestricted nontrivial claw-free infimum 2/9 has A54 signed ACCEPT and B57's signed report pending. The literal K1 convention gives zero if included. The sharp finite-size laws have leading constants 2/log 2 for simple roots and 1/log 2 for both loopless multigraph roots and arbitrary claw-free graphs, and await companion review.
 
 ## Statement and source
 
@@ -11,6 +11,8 @@ A. Ilić, *A sharp lower bound for line graphs and counterexamples to two claw-f
 ## Strongest result: unrestricted claw-free class
 
 [Agent58 unrestricted manuscript](im-results/claw-free-sharp-infimum-agent58.md), exact Git blob `89146580b9a0b692141fc1931e06139b28e3174b`, proves R(G)>2n/9 for every finite simple connected claw-free G of order n>=2. For any independent I, sum_{v in I}(d_v+2)<=2n. Remove the leaves (whose supports are distinct for n>=4), choose a random independent set by exponential clocks of rates 1/sqrt(d_v) on nonleaves, then add all compatible leaves. The exact expected weight is bounded below using two strict AM-GM inequalities; it exceeds 3n-(9/2)R(G). Agent26's connected simple-line layered examples, reconstructed self-contained in the manuscript, show the matching infimum 2/9, not attained. No structural theorem or computational premise. If K1 is literally included the unrestricted infimum is trivially zero. [A54 signed ACCEPT](im-results/independent-a-unrestricted-agent54.md), exact blob b7685442404ea8f2712eae51e7bb8a8195d05c44, reconstructs all proof cases, exact primary TeX and favorable scoped priority. B57's distinct signed review remains pending.
+
+[Agent64 unrestricted finite-size theorem](im-results/claw-free-finite-size-agent64.md), exact blob `89ce6579b984d041ad3d1210e80f158812effbc0`: for minimum claw-free order M_cf(epsilon) with R/n<=2/9+epsilon, log M_cf=(1/log 2)log²(1/epsilon)+O(a log a), a=log(1/epsilon). The lower bound is structural-free: exponential-clock clique occupancy deficit controls moderately higher-degree neighbors linearly, and a head/tail flow propagates vertex mass through large degree jumps. The connected parallel-bundle tree line graphs match the bound, so general claw-free graphs cannot beat the multigraph leading constant. Equivalent excess law log(1/f_cf(N))/sqrt(log N)->sqrt(log 2). Complete author-level proof, independent review and scoped priority pending; no additional count.
 
 ## Simple-line counterexample and sharp subclass theorem
 
