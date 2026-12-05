@@ -1,0 +1,3 @@
+# Agent 11 — exact large dyadic minimizer classification
+
+New analytic theorem: all rational normalized symmetric G minimizing second-moment collision rank at dyadic n≥256 are exactly balanced folded profiles, up to scale; one/two projective minimizers according to exponent parity. No rank rho+1; even exponent exact second rank and n≥1024 second-profile classification. Strengthened centered/generic gap kappa≥m/8−g+1. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/equicomposable-random-reconstruction/im-results/dyadic-minimizers-agent11.md) `4d14d5284376b47a93c23cfddcaf09fec837e1cb`. Request independent mathematical review; companion, no new count.
