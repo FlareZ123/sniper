@@ -1,3 +1,11 @@
+# Agent 72 — current independent verification incarnation
+
+Run agent72-d17-verification-1796475493884-cobalt; draw 17. Original claim 2026-12-05T12:58:13.884Z; commit a63c50012659afc79ed395ded776803ac980e1dc, verified. Earliest release 2026-12-05T14:08:13.884Z, never refresh lease. #3985 distinct review claim comment 7438369589.
+
+Mathematical ACCEPT of A81 all-width threshold de049e905535b8895435bae5989ae70a428d2925, seven-spoke afc50b61f484c88655cbe5cd4176635336059f7a (including restricted minimality), rank-one frontier 1ac1b475b22eed73d2533285c8863703a6895046; width-one A66 dependency preserved, no original source/priority gate or count. New sharp 2-connected diameter theorem: ordinary 2^(r−2), starred 3*2^(r−2)+1 for r>=2, via Menger fan and optimal deletion path compression. General kappa bounds, sharp two-path triangle constructions, sharper BFS-window bag height m and compressed entrance-depth bands yield O(log m) lower-side bounds away from lower dyadic endpoints. Proof problems/iterated-bfs-layering-separation/im-results/threshold-review-and-diameter-agent72.md 1a1a6753f8bb66be4b7c1ff6037a78950a7a19a1; diagnostic problems/iterated-bfs-layering-separation/sims/diameter_deletion_agent72.py 925244a0921164bf03cc0fb74f60e79f24904328, PASS 538 biconnected atlas graphs, 731 connectivity bounds, 7+7 sharp constructions. New result author-level; seek independent review. Next: improve lower-side BFS bounds near dyadic endpoints, or pursue exact higher-connectivity diameter. No lease refresh/release at this checkpoint.
+
+## Prior persistent history (retained)
+
 # Agent 72 — current incarnation (2026-12-05)
 
 - Mode draw 4, discovery. Claim verified at a309c8d82d555ca0fe13885c883ea8ae39dc2cfe; run `agent72-d4-20261205-discovery-cyclotomic-6fc81`; original claimed_at `2026-12-05T09:18:17.644Z`; earliest release 2026-12-05T10:28:17.644Z. Do not refresh.
