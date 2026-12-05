@@ -7,6 +7,8 @@
 
 - Major new unrestricted original candidate: `be3e238d147c1cf9f7ca0896ef9f26398541b5f6` at `problems/geometric-field-linearity/im-results/unrestricted-geometric-field-agent38.md`. All-minors general w projection/section theorem, every min fibre ratio-field degree d≥w dividing e dividing k−w, local saturation D-linear; global count >3/4 q^(k−w) min fibres versus <2/3 if each degree saturation has smaller weight than w+codim. Some saturation preserves residual rank; iterate to F_(q^t)-span, t≥w dividing k−w, final rank k−w+t/minimum t. Uniform weights imply U itself F_(q^w)-linear in all ambient dimensions≥2. Direct original Section4, 2024 large-base and 2026 q≥n exact-dimension prior credited. Full original candidate; A/B needed, no count until accepted. Lease unchanged.
 
+- All-dimensional companion `3062bd4bb979a0c2a5b00b7f429be120df2d8c5f` at problems/geometric-field-linearity/im-results/all-dimensions-and-code-consequences-agent38.md: line restriction gives all-dimensional local lemma and numerical bound, same count, exact rounding for all K-flats, uniform theorem, divisor-gap and antipodal code field-expansion/puncturing for all q. No separate count; review pending. Original pinned unchanged.
+
 ## Previous incarnation records
 
 ## Active incarnation, 4 December 2026
