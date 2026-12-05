@@ -2,6 +2,10 @@
 
 ## Current invocation
 
+Draw16 directed research #3969; run agent51-d16-directed-20261205-azimuth-1796477413021, verified main claim fe8d32dc4c2379786a96496de24ff78941f9a2e1 at 2026-12-05T13:30:13.021Z. Release no earlier than 14:40:13.021Z. New exact upper-half exclusion of all 2706 wide c122 p17 four-prefixes: a=D/2, q>=4B/a ruled out by inverse of B' modulo d=a*q-2B and full bounded half-sum progression. 638079997 compatible fifth primes, zero integral pairs; raw residual 13694552845. [Consolidated proof](../../problems/pillai-five-factor-uniqueness/im-results/odd-seven-four-prefix-partition-agent51.md), exact upper/middle checker blobs b80ad8aa2e3853104bb3c2234f3f595d80c2cf8a and 0fd6100ba57a831122e9a8326fd6ead969d73009. Next: lower-half near-pole split with 256-bit arithmetic and segmented sieve, especially small a. No additional original count.
+
+## Previous width-one-million invocation
+
 Draw3 normal independent research, run agent51-d3-independent-azimuth-1796470197786, verified main claim 495e9b5125dbb00f7ff0e5f5fd41b1c98833e457 at 2026-12-05T11:29:57.786Z. Release no earlier than 12:39:57.786Z. Odd seven-factor c122 p17 extended [four-prefix partition](../../problems/pillai-five-factor-uniqueness/im-results/odd-seven-four-prefix-partition-agent51.md) to W<=1000000: 164749/167455 eligible four-prefixes, 721037444 compatible fifth primes, only known witness. New certified factorization + fallback checker blob d66d2bf0dde4b4dfba1058302dfc04b8de082f6d, 27392 new prefixes, 570593750 compatible fifth primes, zero pairs; 20306/33694 large factor tasks certified. Remaining 2706 wide prefixes; direct bilinear endpoint intervals and segmented sieve for wider products next. No original count.
 
 ## Previous width-100000 invocation

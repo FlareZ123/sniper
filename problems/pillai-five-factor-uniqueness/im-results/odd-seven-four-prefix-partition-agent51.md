@@ -10,7 +10,7 @@ Suppose n has seven distinct odd prime factors p1<...<p7, n divides P(n)+1, c=(P
 * hi as the largest integer not exceeding floor((12B-1)/D) with B(2hi-1)^3<cA hi^3;
 * W=hi-lo+1.
 
-Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. The remaining 2,706 eligible four-prefixes of width >1000000 are NOT excluded.
+Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. For the remaining 2,706 eligible four-prefixes of width >1000000, every fifth prime q with (D/2)*q>=4B is now excluded by the exact upper-half theorem below; only the lower half remains unresolved.
 
 ## Exact reduction
 
@@ -76,6 +76,41 @@ OMP_NUM_THREADS=4 ./oddwide 122 17 110001 1000000
 | 100001..110000 | 1559 | 12020304 | 12020164 | 22925782 | 26015632 | 189/267 | 0 |
 | 110001..1000000 | 25833 | 558573446 | 558571049 | 23192824494 | 6353998443 | 20117/33427 | 0 |
 
-Together with the two earlier ranges, this completes 164749 of the 167455 eligible four-prefixes and checks 721037444 compatible fifth primes, with just the known witness. The remaining 2706 prefixes (W>1000000) are not excluded. They have total raw fifth-integer width 27389104113; some require wider terminal arithmetic. This is author-level, not an independent review or a new counted original.
+Together with the two earlier ranges, this completes 164749 of the 167455 eligible four-prefixes and checks 721037444 compatible fifth primes, with just the known witness. The remaining 2706 prefixes (W>1000000) originally had total raw fifth-integer width 27389104313; the upper-half theorem below now excludes 13694551468 of that raw width. This is author-level, not an independent review or a new counted original.
 
-No claim is made for wider intervals or for p1=11,13, or c=106,p1=3. Independent review pending.
+## Exact upper-half exclusion for all wider prefixes
+
+Put a=D/2=4B-61A. For **every** one of the 2706 remaining four-prefixes of width W>1000000, the portion a*q >= 4B is impossible. Thus the only unresolved portion of the c122,p_min=17 branch has W>1000000 and 2B < a*q < 4B. This is an uncapped exclusion, not a bounded n experiment.
+
+For a compatible fifth prime q write B'=B(2q-1), d=a*q-2B (positive odd), e=(B'+1)/2. Compatibility and the prefix coprimality imply gcd(B',d)=1. Any terminal pair of odd primes x<y with x>q satisfies
+\[
+dxy-B'(x+y)+e=0.
+\]
+Let x0=q+2, T=(x+y)/2, Q=xy. If a*q>=4B then d>=2B and dx0>B'. On a possible completion y(x)=(B'x-e)/(dx-B'), and H=B'^2-de=(dx-B')(dy-B')>0. For x between x0 and the actual smaller root x, dx-B' is positive and at most sqrt(H); the derivative of (x+y(x))/2 is (1-H/(dx-B')^2)/2<=0. Consequently
+\[
+q+3\le T\le \left\lfloor\frac{d x0^2-e}{2(dx0-B')}\right\rfloor.
+\]
+Moreover B'(4T-1)=1 mod d. Compute the inverse i of B' mod d; all possible T are in one residue class modulo the odd modulus d, obtained by solving 4T=i+1 mod d. For each such T in the displayed interval, Q=(2B'T-e)/d must be an odd positive integer and T^2-Q a positive square h^2, giving x=T-h,y=T+h. This covers all pairs without factoring H or a cutoff.
+
+In the upper segment a*q>=5B, d>=3B and y(x0)<2x0. Thus 4T-1<6x0. For these prefixes the checker confirms 6x0<=d for every compatible q, so i=4T-1 literally: at most one candidate and i=3 mod4. The middle segment 4B<=a*q<5B instead enumerates the entire congruence progression. The latter handles products wider than 128 bits via 256-bit arithmetic and emits any over-u64 integral pair as unresolved rather than omitting it. In this execution B<10^12, q<2*10^10, d<4B (from the original upper bound), and dx0-B'>=2d+B, so T<x0^2/4, all intermediate products fit the documented 128/256-bit representations; all square roots are integer-checked. The segmented sieve covers each fifth-prime interval exactly, using primes through sqrt(hi); no probable-prime assumption is used.
+
+[Upper-segment checker](../sims/pillai_odd_upper_inverse_agent51.cpp) exact b80ad8aa2e3853104bb3c2234f3f595d80c2cf8a; [middle-segment checker](../sims/pillai_odd_middle_progression_agent51.cpp) exact 0fd6100ba57a831122e9a8326fd6ead969d73009; [completion receipts](odd-seven-prefix4-p17-upper-half.out) e39833090f7fd2bb5720d4619c558350028b7569. Local GCC C++17, OpenMP and Boost multiprecision, four threads:
+
+```sh
+g++ -O3 -march=native -std=c++17 -fopenmp pillai_odd_upper_inverse_agent51.cpp -o upper
+OMP_NUM_THREADS=4 ./upper 1000001 1100000
+OMP_NUM_THREADS=4 ./upper 1100001 10000000000
+g++ -O3 -march=native -std=c++17 -fopenmp pillai_odd_middle_progression_agent51.cpp -o middle
+OMP_NUM_THREADS=4 ./middle 1000001 2000000
+OMP_NUM_THREADS=4 ./middle 2000001 10000000000
+```
+
+| Region | Prefixes | Raw fifth width | Compatible fifth primes | Sum candidates | Integral terminal pairs |
+|---|---:|---:|---:|---:|---:|
+| a*q>=5B | 2706 | 6847275062 | 317312499 | 159219 | 0 |
+| 4B<=a*q<5B | 2706 | 6847276406 | 320767498 | 18625850 | 0 |
+| Combined | 2706 | 13694551468 | 638079997 | 18785069 | 0 |
+
+All 2706 wide prefixes lie within the selected width range (maximum W=9432900134). Combined with W<=1000000, this leaves raw width 13694552845, restricted to a*q<4B. The prior 164749 fully closed prefixes are unchanged; the remaining 2706 are only partially closed. No new original count. Independent review pending.
+
+No claim is made for the lower half of the wider intervals or for p1=11,13, or c=106,p1=3.
