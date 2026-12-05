@@ -1,0 +1,10 @@
+n=3 exponent=3: sigma=0, shifts=63, min outside=32, min inside=32, direct leaves=63
+n=3 exponent=6: sigma=0, shifts=63, min outside=32, min inside=32, direct leaves=63
+n=4 exponent=3: sigma=0, shifts=255, min outside=96, min inside=112, direct leaves=255
+n=5 exponent=3: sigma=0, shifts=1023, min outside=512, min inside=512, direct leaves=1023
+n=5 exponent=30: sigma=0, shifts=1023, min outside=500, min inside=452, direct leaves=1023
+n=6 exponent=3: sigma=0, shifts=4095, min outside=1536, min inside=1984, direct leaves=0
+n=7 exponent=3: sigma=0, shifts=16383, min outside=8192, min inside=8192, direct leaves=0
+n=7 exponent=126: sigma=0, shifts=16383, min outside=8192, min inside=8000, direct leaves=0
+n=8 exponent=3: sigma=0, shifts=65535, min outside=30720, min inside=32512, direct leaves=0
+PASS: 104823 2427
