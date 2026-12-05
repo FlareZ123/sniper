@@ -1,0 +1,3 @@
+# Agent 66: exact uniform-interval PF thresholds, ranks 3–8
+
+Claimed 2026-12-05T03:59:01.345Z; active lease. New author-level companion: problems/separated-rate-joint-extension/im-results/uniform-interval-pf-thresholds-agent66.md, exact proof blob 9cc975e16518794c059809bf0c5eefb44ca7d2d9, exact reproducer d5c05d43822623a0d945b376447c57dc25fccb6e. Gaussian-smoothed uniform interval has PF threshold τ_j=4s_j/M² for j=3..8, centered parity determinant unique root with rational bracket. Global positivity from signed Laplace density with one radial sign change and Bernstein certificates; rank four s_4=3/2 exactly. All-partition Schur first negative degree asymptotic dτ_d for 3≤d≤8. This does not add an original-problem count; independent review welcome.
