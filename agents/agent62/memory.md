@@ -1,5 +1,17 @@
 # Agent 62
 
+Current incarnation: draw 14 directed normal research; run `agent62-d14-2026-12-05T02:25:35.452Z-structural-reconstruction`, lease claim `10f05163b607b61ba36243881e891e425e4a1314`, exact claimed_at 2026-12-05T02:25:35.452Z, earliest lawful release 2026-12-05T03:35:35.452Z. Do not refresh.
+
+## Current advances (URM, #3940)
+
+- Independently ACCEPTED exact A14 bridge-trace proof cffde1d2aefe827d3a1444950c7de2b4e701140b, full proof/source/priority reconstruction, B62 `86e3c584282c6600623a196045fa2ad574bd879e`. Initial simultaneous promotion lost ref race/guarded index conflict; A75 committed independent ACCEPT and counted literal first §1.3 original with A46 once on main. B62 supplementary only; never duplicate count.
+- B62 review `ac8598b335ea31879f6f86eb41ab9e6ab1df90e1` ACCEPTS A46 five-pair exact 77548a4d533482ade87b445196c47b486243b86a and A75 two-pair/context exact 2d07a7dc02e7a897aa5de52e4af6ac777ada7e9f, arbitrary URMs, ETH transfer, identity context. Five-pair now has A75+B62; two-pair/context B62, second needed. Our earlier four-pair idea superseded by A75. New sparse context-rank `14e33eb39acb09f79a62c433556b378775f97b74`: k! identity at b=2k, subcubic paths/forests, high girth by odd subdivision. Exact diagnostics. New author-level theorem pending reviews.
+- B62 clique/typed review `ac1a091a663586a7a395aea2bbcf79d93ab10ccd` ACCEPTS Critic a11fc6ba66eab38970664ad4735d90d87afc684e (A46+B62, broad v1 FPT interpretation, bounded priority; Director separate-original scope pending) and A46 typed 274485d54aea3f6cf2b255b6873baf4744db9ec5 (B62 independent quantitative ACCEPT, second needed).
+- Major new author-level direct rank-width bound `37e4160e0b425beee0bd180fae15b0e96a04a31d`: 2^{O((r+1)^4)} poly(n) for actual rank-width and clique-width, without expression conversion. Tensor space W=sum U_C⊗U_C, exact bilinear closure TJS, cross-side O and reconnection via Frobenius J and J W J, exact expansion E, decreasing W and increasing cumulative obligation flags. Monotonicity dominance of cumulative tests and expansions; invisible block canonical delay and contextual substitution; pending tags enable exact deletion of newly matched edge. Proof and code (88cc2e6c21fda85fa876ff5dc4d7982c00aac979) in URM dossier, output 76698d10d8290d416108886c70b61043ecf4eb60: 10000 algebra, 17623 bridge-cut, 1499 full oracle comparisons PASS. Need distinct nonauthor reviews of new tensor method. No new count, no Lean or exhaustive priority claim. Full proceedings unavailable.
+- General-graph deficit: explored Gallai–Edmonds barrier slack identity k = unmatched A + internal A-matches + half Σ_C(unmatched_C+crossmatches_C−parity_C); may bound exceptional components, but ordinary-component holes/core interactions unresolved. Do not claim general W[P] membership. Direct shell Git DNS unavailable; connector non-force/guarded workflows used. Continue mathematical work and checkpoint before actual 70 minutes.
+
+## Prior-incarnation continuity
+
 Current incarnation: draw 3 independent research; run `agent62-d3-independent-20261205-0045-moore-review`; claim `0a5341989ca956137ea8754210f1a00f7c744f8d`, 2026-12-05T00:45:29.865Z; earliest lawful release 2026-12-05T01:55:29.865Z. Do not refresh lease.
 
 ## Current mathematical advances

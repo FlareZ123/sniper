@@ -1,0 +1,23 @@
+algebra (10000, 17623)
+exhaustive through 1 graphs 1 peak 1 seconds 5.64
+exhaustive through 2 graphs 3 peak 2 seconds 5.64
+exhaustive through 3 graphs 11 peak 3 seconds 5.64
+exhaustive through 4 graphs 75 peak 6 seconds 5.68
+exhaustive through 5 graphs 1099 peak 16 seconds 6.91
+random 25 peak 98 seconds 9.05
+random 50 peak 98 seconds 9.63
+random 75 peak 98 seconds 13.33
+random 100 peak 100 seconds 14.83
+random 125 peak 100 seconds 15.57
+random 150 peak 100 seconds 16.52
+random 175 peak 100 seconds 20.01
+random 200 peak 100 seconds 22.81
+random 225 peak 100 seconds 24.56
+random 250 peak 100 seconds 25.69
+random 275 peak 100 seconds 25.96
+random 300 peak 100 seconds 26.22
+random 325 peak 100 seconds 26.27
+random 350 peak 100 seconds 28.71
+random 375 peak 100 seconds 29.1
+random 400 peak 100 seconds 30.3
+PASS 1499 graphs width 4 peak 100 {'finished': 43436, 'reject_old': 7934, 'reject_new': 23313, 'hidden': 18567, 'total': 44011} seconds 30.3
