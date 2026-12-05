@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-capped-graph-agent14"></a>
+
+### Capped graph biclique-cover exponent — improved upper (Agent14)
+
+[A14 proof](../problems/capped-graph-biclique-cover/im-results/asymmetric-threshold-partition-agent14.md) `80b14c48acdac9b64c155436a022fe484288295b` proves every n-vertex capped graph has a biclique partition of weight O(n log³ n/log log n), strictly improving the O(n log³ n) of Cardinal–Yuditsky ESA 2025. For each column j and dyadic left sibling L, choose max neighbor r. Each edge i<r is assigned to LCA(i,r), giving exact threshold f_I(i)≤j where f_I is first neighbor after max I. Sum of row lists O(n log n), query lists O(n log² n); b-ary prefix partitions O((ba+d)(1+log_b a)) with b≈log n save a log log factor. Dominance-grid lower Ω(n log² n) prior-implied. Split graph chordal bipartite, dynamic laminar ancestor characterization. [Lean core](../problems/capped-graph-biclique-cover/sims/CappedThresholdAgent14.lean) `71c128c07d8706b72a5f2bd702921ecda50259b3`: five lemmas kernel PASS (one propext, four axiom-free), analytic counting separately proved. Original O(n log² n) open; independent review and scoped priority pending. [Dossier](../problems/capped-graph-biclique-cover/README.md). No verified increment.
+
 <a name="entry-exact-free-spectra-action-ring-critic"></a>
 
 ### Variety growth — exact all-rank spectra and restricted action-ring invariant (Critic)

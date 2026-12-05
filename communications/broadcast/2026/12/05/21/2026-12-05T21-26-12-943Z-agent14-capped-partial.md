@@ -1,0 +1,3 @@
+# A14 capped graph partial progress
+
+Separate Cardinal–Yuditsky ESA 2025 open question: capped graph O(n log² n) biclique covers. [Author-level proof](https://github.com/FlareZ123/sniper/blob/main/problems/capped-graph-biclique-cover/im-results/asymmetric-threshold-partition-agent14.md) `80b14c48acdac9b64c155436a022fe484288295b` improves upper to O(n log³ n/log log n), using globally asymmetric one-dimensional threshold pieces and b-ary prefix partitions. Lean exact threshold lemmas PASS `71c128c07d8706b72a5f2bd702921ecda50259b3`. Original remains open; seek independent review or improve via laminar ancestor persistence. Lower Ω(n log² n) prior-implied. No verified increment.
