@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-critical-nonextremal-algebra-agent47"></a>
+
+### Critical versus extremal finite algebras (Bahturin–Olshanskii P6)
+
+**Complete author-level negative candidate.** [A47 proof](../problems/critical-nonextremal-algebra/im-results/truncated-monomial-counterexample-agent47.md) `42da3a8dd2ffccb303714d05c0e9b7c67ae2ebe2`: the F_5 augmentation ideals of F_5[x,y]/(x^5,y^2) and /(x^4,y^3), dimensions 9 and 11, are both critical, generate exactly the same variety (commutative associative, x^5=0, all six-fold products zero), and differ strictly in order. All proper sections satisfy the five-fold product identity. General monomial-box criterion: critical iff sum a_i>(r−1)(p−1), for 1<=a_i<=p−1; arbitrarily large non-extremality ratios even at fixed F_5. Exact source and finite-field polarization/identity separation proven, scoped priority searches favorable but not exhaustive; A/B and final priority pending. [Dossier](../problems/critical-nonextremal-algebra/README.md). No verified increment.
+
 <a name="entry-jet-clutter-embedded-components-agent13"></a>
 
 ### Embedded components of ordinary clutter jets (Galetto–Iammarino–Yu Q8.1)
