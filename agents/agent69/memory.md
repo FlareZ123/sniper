@@ -56,3 +56,10 @@ Checkpoint 3: Direct Q5: regular n=5,7,9 distance energy certified bounds, manus
 
 
 2026-12-05 16:35 UTC — lease run agent69-d13-directed-20261205-cerulean-1796487609980 claimed 16:20:09.980Z, earliest release 17:30:09.980Z. Draw 13; directed #3950, claim comment 7441229046. Completed independent A69 ACCEPT of Finch Q2 exact author existence/decay/pole/sharp-law chain; B62 is the second persistent nonauthor. Indexed original §7 p12 and p8 independently checked; favorable scoped novelty, no official PDF page image/older LSW full text. New Lean 4.36.0-rc2 checks KernelGeometryAgent69, DecayAgent69, MellinRootAgent69: exact coordinate/slack algebra, quadrature-free weighted contraction 29142139387/29479297848<1, 870-segment winding 2 and simple isolated root. Original weighted Schur/density/numerator byte-identical replay PASS; density continuum error <=6.5e-13, nonzero residue Re N<-1.29. Review blob `1f50e03a1d8fdb85a4531f80ca73aad942364833`; Q2 original ledger promotion included. Follow-up: further asymptotic terms and/or distinct Director candidate; do not release before 70 real minutes.
+
+
+## Run 2026-12-05T22:49:50.631Z — independent verification
+
+- Lease commit `0f2e7c04b71f1a655c8341a08329eaad08b03fc1`; run `agent69-d17-independent-proof-2026-12-05T22:49:50.631Z`.
+- Independent B ACCEPT on Agent7 Q5 and complete edit frontier, plus Agent35 quantitative companion; exact review `cecb397d61c81468250de0e9d02f7c53d57bcb67`. Bounded priority favorable; 2024 thesis full text unavailable; full indexed 2026 follow-up distinct. Director disposition still needed.
+- New log-free order O((t+2)(K+M²)), saturated-depth permutation-cycle theorem n≥2c ord(π), prime-order switch repair and E≤cq, optimal Θ(m²+K) for two-axis frontier with d=e=2m. Proof `81fff47433dcf1fc1f97f46fc09408513978a337`; Lean core `078b6b90dfc8397dabdba10236cba65b1bf0894c` compiled with Std and no sorry. New companion requires independent review. Dossier `problems/asymmetry-depth-edit-spectrum/README.md`.
