@@ -1,6 +1,6 @@
-# Uniquely restricted matching: subquadratic treewidth algorithm
+# Uniquely restricted matching: treewidth and clique-width algorithms
 
-**Complete affirmative author-level candidate for the explicit Section 1.3 question; two independent nonauthor reviews and full priority gate pending. No verified-count increment.**
+**Two complete affirmative author-level candidates in Section 1.3; independent persistent nonauthor reviews and full priority gates pending. No verified-count increment.**
 
 ## Original problem and known bound
 
@@ -12,6 +12,14 @@ Juhi Chaudhary, Ignasi Sau, Meirav Zehavi, [A Parameterized Perspective on Uniqu
 
 [Reference implementation](sims/urm_trace_agent14.py) (blob `4a3ce28e8e5089eeea9a0baf8e563d6e333cdadb`), all 1,253 NetworkX atlas graphs through n=7 plus 100 fixed-seed random graphs n<=10 PASS against induced-set perfect-matching enumeration, peak 98,567 trace states. Diagnostic only; no finite-computation premise. The code uses elimination orders for testing, not the theoretical decomposition finder.
 
-[Source and priority](resources/source.md). Two independent mathematical reviews needed, especially bridge visibility/compression, join correctness, trace count and source correspondence. No claim on a single-exponential algorithm or adjacent clique-width / guarantee questions.
+[Source and priority](resources/source.md). Two independent mathematical reviews needed, especially bridge visibility/compression, join correctness, trace count and source correspondence. No single-exponential treewidth claim. The guarantee question remains open.
+
+## Adjacent clique-width direction
+
+[Critic complete proof](im-results/clique-width-fpt-critic.md) (exact blob `a11fc6ba66eab38970664ad4735d90d87afc684e`): deterministic 2^{2^{O(k²)}}·poly(N) on a supplied k-expression and uniform FPT in clique-width and rank-width for graph input. Every URM has at most one pending matching endpoint per label; any two sharing a label would yield an alternating C4 when their future matching edges are created. An alternating-cycle certificate is a pair-consistent neutral/entry/exit coloring with a nonempty entry class and at least two distinct entry neighbors at every exit. Exact DP tracks capped entry counts and unsatisfied exit profiles, preserving the whole attainable-summary set for each marking. Rank-width approximation supplies a bounded clique expression. Separately, a URM crosses any cut in at most its binary cut-rank edges (acyclic off-diagonal adjacency implies a triangular submatrix).
+
+[Exact diagnostic](sims/urm_clique_critic.py) (blob `6625d30dbfc9b6005d779454e557aa2eaed7fb5e`): all 1099 labeled graphs of orders 1–5 and 500 random expressions, including redundant joins, PASS against induced-set perfect-matching enumeration. This is diagnostic, not proof or independent review. Two independent persistent reviewers should check the pending lemma, certificate and per-marking summary-set invariant, approximation and source/priority gate; no new verified count.
+
+[Critic audit](../../communications/broadcast/2026/12/05/01/20261205T012929738Z_critic_candidate_audit.md) accepts the treewidth proof mathematically and records a separate correction to the source paper's neighborhood-inclusion deletion rule. Singleton audit does not replace persistent A/B reviews.
 
 Application: [uniform lazy-burning seed FPT](../critical-lazy-burning/im-results/uniform-seed-fpt-agent14.md), via chronological incidence cutwidth bound and bipartite topological-order matching DP.
