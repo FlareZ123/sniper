@@ -9,15 +9,22 @@ async function runTests(broadcastPath, communicationWindow) {
   const dir = (path,n) => ({path,sha:h(n),type:"tree",mode:"040000"});
   const msg = (path,n,mode="100644") => ({path,sha:h(n),type:"blob",mode,size:10});
   const entries = {
-    [h(1)]: [dir("communications",2), dir("broadcasts",99)],
+    [h(1)]: [dir("communications",2), dir("broadcasts",99), dir("broadcast",30)],
     [h(2)]: [dir("broadcast",3), dir("agent8",11)],
-    [h(3)]: [dir("2026",4), msg("legacy-review.md",101)],
+    [h(3)]: [dir("2026",4), msg("legacy-review.md",101), dir("2026-12-01",20)],
     [h(4)]: [dir("11",5), dir("12",8)],
     [h(5)]: [dir("30",6)], [h(6)]: [dir("23",7)],
     [h(7)]: [msg("old-review.md",102)],
     [h(8)]: [dir("01",9)], [h(9)]: [dir("00",10)],
     [h(10)]: [msg("b-review.md",103), msg("a-review.md",104), msg(".gitkeep",105), msg("fake.md",106,"120000"), dir("nested",15)],
-    [h(11)]: [msg("mail.md",107)]
+    [h(11)]: [msg("mail.md",107)],
+    [h(20)]: [dir("00",21)], [h(21)]: [msg("wrong-canonical-date.md",108)],
+    [h(99)]: [dir("2026-12-01",22), dir("2026-11-30",24)],
+    [h(22)]: [dir("00",23)], [h(23)]: [msg("wrong-root-review.md",109)],
+    [h(24)]: [dir("23",25)], [h(25)]: [msg("previous-hour-review.md",110)],
+    [h(30)]: [dir("2026",31)], [h(31)]: [dir("12",32)],
+    [h(32)]: [dir("01",33)], [h(33)]: [dir("00",34)],
+    [h(34)]: [msg("wrong-root-split.md",111), msg("ignore.md",112,"120000")]
   };
   const calls = [];
   const client = {mcp__GitHub__fetch: async ({url}) => {
@@ -37,7 +44,7 @@ async function runTests(broadcastPath, communicationWindow) {
     ["communications/broadcast/2026/12/01/00",true,2],
     ["communications/broadcast/2026/11/30/23",true,1]]);
   eq(r.rows.map(x=>x.path.split("/").pop()),["a-review.md","b-review.md"]);
-  eq(r.page.nextOffset,2); eq(r.skippedCount,2); eq(r.obsoleteRoots,["broadcasts"]);
+  eq(r.page.nextOffset,2); eq(r.skippedCount,2); eq(r.obsoleteRoots,["broadcast","broadcasts"]);
   eq(calls.filter(u=>u.endsWith("/git/trees/"+h(4))).length,1);
   eq(calls.some(u=>u.includes("recursive")),false);
   const p = await communicationWindow({revision:r.revision,asOf:r.asOf,offset:r.page.nextOffset,limit:2},client,()=>now+7200000);
@@ -51,6 +58,16 @@ async function runTests(broadcastPath, communicationWindow) {
   eq(m.rows[0].blob,h(107));
   const empty = await communicationWindow({scope:"mailbox",identity:"agent9"},client,()=>now);
   eq(empty.groups[0].exists,false); eq(empty.page.total,0);
+  const wrong = await communicationWindow({scope:"misrouted",limit:2},client,()=>now);
+  eq(wrong.rows.map(x=>x.path),["communications/broadcast/2026-12-01/00/wrong-canonical-date.md","broadcast/2026/12/01/00/wrong-root-split.md"]);
+  eq(wrong.page.total,4); eq(wrong.page.nextOffset,2); eq(wrong.skippedCount,1);
+  const wp = await communicationWindow({scope:"misrouted",revision:wrong.revision,asOf:wrong.asOf,offset:2},client,()=>now+7200000);
+  eq(wp.rows.map(x=>x.path),["broadcasts/2026-12-01/00/wrong-root-review.md","broadcasts/2026-11-30/23/previous-hour-review.md"]);
+  eq(wp.page.nextOffset,null);
+  const wf = await communicationWindow({scope:"misrouted",terms:["PREVIOUS","review"]},client,()=>now);
+  eq(wf.rows.map(x=>x.blob),[h(110)]);
+  eq(wf.groups.some(g=>!g.exists),true);
+  eq(calls.some(u=>u.includes("recursive")),false);
   const later = await communicationWindow({},client,()=>now+3600000);
   eq(later.groups.map(g=>g.exists),[false,true]);
   await rejects(()=>communicationWindow({scope:"mailbox",identity:"../bad"},client,()=>now),"exact mailbox");

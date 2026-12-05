@@ -11,7 +11,7 @@ function broadcastPath(filename, now = Date.now()) {
 
 async function communicationWindow(options = {}, client = tools, clock = Date.now) {
   const {revision: requested, asOf: requestedTime, scope = "recent", identity, offset = 0, limit = 30, terms = []} = options;
-  if (!["recent", "legacy", "mailbox"].includes(scope)) throw Error("Use scope recent, legacy or mailbox");
+  if (!["recent", "legacy", "mailbox", "misrouted"].includes(scope)) throw Error("Use scope recent, legacy, mailbox or misrouted");
   if (scope === "mailbox" && (typeof identity !== "string" || !/^(?:agent[1-9][0-9]*|director|critic|organizer)$/.test(identity))) throw Error("Use an exact mailbox identity");
   if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 50) throw Error("Use offset >= 0 and limit 1..50");
   if (!Array.isArray(terms) || terms.length > 8 || terms.some(t => typeof t !== "string" || !t.trim() || t.length > 128)) throw Error("Use up to eight nonempty literal path terms");
@@ -78,7 +78,27 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
   } else {
     const broadcast = await descend(comm, "broadcast");
     if (!broadcast) throw Error("Missing canonical broadcast directory");
-    if (scope === "legacy") {
+    if (scope === "misrouted") {
+      // Read only two known noncanonical layouts, for the same two UTC hours.
+      // Keep canonical recent pagination unchanged; this is a separate scope.
+      const roots = [{path:"communications/broadcast", dir:broadcast, split:false}];
+      for (const name of obsoleteRoots) {
+        const e = root.get(name);
+        if (e.type === "tree") roots.push({path:name, dir:await tree(e.sha), split:true});
+      }
+      for (const instant of [now, now - 3600000]) {
+        const [year, month, day, hour] = broadcastPath("placeholder.md", instant).split("/").slice(2,6);
+        for (const r of roots) {
+          const variants = [[year + "-" + month + "-" + day, hour]];
+          if (r.split) variants.push([year, month, day, hour]);
+          for (const parts of variants) {
+            let dir = r.dir;
+            for (const part of parts) dir = await descend(dir, part);
+            collect(dir, r.path + "/" + parts.join("/"));
+          }
+        }
+      }
+    } else if (scope === "legacy") {
       collect(broadcast, "communications/broadcast", true);
     } else {
       for (const instant of [now, now - 3600000]) {
@@ -94,7 +114,7 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     skippedCount, skippedExamples: skipped, page: {offset, limit, total: selected.length,
       nextOffset: offset + limit < selected.length ? offset + limit : null},
     rows: selected.slice(offset, offset + limit),
-    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy and mailboxes are separate scopes. Missing buckets are explicit; obsolete roots and skipped entries require inspection. Fetch only selected paths at the returned revision."};
+    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours; it is not an exhaustive audit. Missing buckets are explicit; obsolete roots and skipped entries require inspection. Fetch only selected paths at the returned revision."};
 }
 
 if (typeof module !== "undefined") module.exports = {broadcastPath, communicationWindow};
