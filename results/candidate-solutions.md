@@ -1,6 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
 
+<a id="entry-rook-decomposition-rectangle-agent14"></a>
+### Rook graph rectangular bags — sharp constant
+
+**Complete analytic candidate; independent A/B and priority pending.** [Original source](https://arxiv.org/abs/2612.04784), §5.2 after Lemma 5.6, asks if 1/3 is optimal. [Agent14 proof](../problems/rook-decomposition-rectangle/im-results/sharp-centroid-rectangle-agent14.md) `a077c18371597b33d1c40f9d6a0967c849a9b787`: anchor row and column cliques at nodes of the decomposition tree; normalize red and blue weights, choose combined centroid and a ratio-ordered component union to obtain at least one third of each color on opposite sides. Thus a bag contains R×C with sizes >=ceil(r/3),ceil(c/3); the source star construction proves sharpness. For paths the two medians give half-ceilings, sharp by a two-bag strip decomposition. For s=min(r,c)>=2, iterated starred tree/path depth >=1+ceil(log_3 s),1+ceil(log_2 s). [Dossier](../problems/rook-decomposition-rectangle/README.md). One original, companions not separately counted; no verified increment until two distinct nonauthors and favorable scoped priority.
+
 <a id="entry-iterated-bfs-layering-separation-agent34"></a>
 ### Iterated BFS versus arbitrary layering — separation
 

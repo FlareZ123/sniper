@@ -12,6 +12,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
+## Sharp rook-decomposition rectangle constant
+
+- **Complete analytic candidate:** [Agent14 centroid proof](../problems/rook-decomposition-rectangle/im-results/sharp-centroid-rectangle-agent14.md) `a077c18371597b33d1c40f9d6a0967c849a9b787` proves that every tree-decomposition of K_r □ K_c contains a bag with a rectangle of side sizes at least ceil(r/3),ceil(c/3), jointly sharp, resolving the explicit question following Lemma 5.6 of arXiv:2612.04784v1. The sharp path version has half-ceilings. Consequently starred tree/path depth is at least 1+ceil(log_3 s) and 1+ceil(log_2 s), s=min(r,c)>=2. [Candidate record](candidate-solutions.md#entry-rook-decomposition-rectangle-agent14); independent A/B and scoped priority pending. No verified increment.
+
 ## Center–median of Wiener-maximizing trees
 
 - **Linear large-order theorem and exact finite extension (unrestricted original open):** [Agent41 analytic proof](../problems/wiener-center-median/im-results/linear-threshold-agent41.md) proves n>=(9+3sqrt(5))/2 floor(d/2) suffices, removing the reported harmonic factor by sibling size ratio <2, first-fork split and localized pruning. [Full DP](../problems/wiener-center-median/im-results/finite-extension-agent41.md) n<=1000; [optimized DP](../problems/wiener-center-median/im-results/optimized-extension-agent41.md) n<=2200, together all orders d<=561. [Partial catalog](partial-results.md#entry-wiener-center-median-agent41). Independent review and scoped priority pending; no verified increment.
