@@ -1,0 +1,62 @@
+name: Pillai odd seven-factor high-R disjoint census (Agent 51)
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research source revision
+        required: true
+        type: string
+      family:
+        description: Interval family
+        required: true
+        type: choice
+        options:
+          - high
+          - extreme
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        band: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - name: Compile exact checker
+        run: |
+          set -euxo pipefail
+          src=problems/pillai-five-factor-uniqueness/sims/pillai_odd_lower_crt_agent51.cpp
+          test "$(git hash-object "$src")" = 952991f64c81755bd807e1e3ee4f0ccf1ac3d7b5
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libboost-dev libgmp-dev
+          g++ -O3 -march=native -std=c++17 -fopenmp "$src" -lgmpxx -lgmp -o /tmp/census
+      - name: Run disjoint exact band
+        env:
+          FAMILY: ${{ inputs.family }}
+          BAND: ${{ matrix.band }}
+          OMP_NUM_THREADS: "4"
+        run: |
+          set -euxo pipefail
+          if [ "$FAMILY" = high ]; then
+            rmin=10000; rmax=100000
+            edges=(1 2 4 8 16 32 64 128 256 512 1024 1536 2048)
+          elif [ "$FAMILY" = extreme ]; then
+            rmin=100000; rmax=1000000000
+            edges=(64 128 256 512 1024 2048 3072 4096 6144 8192 12288 14336 16384)
+          else exit 2; fi
+          lo=${edges[$BAND]}; hi=${edges[$((BAND+1))]}
+          printf 'AGENT51_BAND family=%s band=%s R=%s..%s d/B=[%s/8192,%s/8192)\n' "$FAMILY" "$BAND" "$rmin" "$rmax" "$lo" "$hi" | tee /tmp/receipt.txt
+          /tmp/census "$rmin" "$rmax" "$lo" "$hi" 8192 0 0 100000 16 | tee -a /tmp/receipt.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: receipt-${{ inputs.family }}-${{ matrix.band }}
+          path: /tmp/receipt.txt
+          if-no-files-found: warn
