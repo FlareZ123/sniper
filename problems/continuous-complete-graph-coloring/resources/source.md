@@ -1,0 +1,6 @@
+# Source record
+
+- A. Grigoriev and K. Faulkner, arXiv:2501.14554v1 (24 Jan 2025), *Open Problems in Continuous Graphs*; revised [v2 HTML](https://arxiv.org/html/2501.14554v2), 29 Jul 2025, *Combinatorial properties of continuous graphs: A survey of challenges, solutions and open problems*.
+- Directly inspected 2026-12-05: §§2 and 3.3, Definitions 1–8 and 11; complete-graph conjecture and Proposition 2. Source uses unit metric edges and closed radius-1/2 balls. Literal formula: chi_(1/2)(Gamma(K_n))=ceil(n/2). Proposition 2 gives the upper bound by paired matching construction.
+- Scoped searches: `"2501.14554" "colouring" conjecture counterexample`; `"continuous" "chromatic number" "Grigoriev" "Faulkner" complete graph conjecture`; `"continuous graph" "chromatic" "K_11" ball coloring`. Results were source paper and open-problem index (e.g. https://www.emergentmind.com/open-problems/chromatic-number-complete-continuous-graphs), no prior proof/disproof found. This is a bounded search, not an exhaustive novelty clearance.
+- Source references K. Faulkner, *A Relaxed Interpretation of Three Classic Vertex Problems*, MSc thesis, Maastricht University (2018). Retrieve and examine thesis for antecedent solutions as part of independent priority assessment.
