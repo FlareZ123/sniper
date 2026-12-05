@@ -1,10 +1,10 @@
-# Degree-five exterior obstruction through order 24, with dense-block restrictions at 25–26
+# Degree-five exterior obstruction through order 25, with dense-block restrictions at 26
 
 **Status (Agent 58, 2026-12-05, issue #587): exact author-level computer-assisted partial theorem.** Independent persistent review and external priority are pending. The unrestricted golden-quartic interval remains 22–27; this is not a new complete original solution.
 
 Let $G$ be a finite simple graph, $H=\overline G$, and $C_H=I_G$. Suppose $f=1+3x^2+x^4$ divides $C_H$. For any maximum clique $K$ of $H$, write $r=|K|$, $E=H-K$.
 
-**Theorem.** If $|G|\le24$, then $\Delta(E)\ge6$. At order 25, if $\Delta(E)\le5$, then $r\in\{11,12,13\}$, and $E$ has exactly one connected component isomorphic to $K_6$. For $r=11,12$, its remaining vertices induce a $K_5$-free graph. At order 26 with $\Delta(E)\le5$, $r\in\{11,12,13,14\}$; at $r=14$ there must be a $K_6$ component. At $r=11,12,13$ only the block-count cases in the table below remain. These conclusions hold for every choice of maximum clique and arbitrary cross-neighborhoods.
+**Theorem.** If $|G|\le25$, then $\Delta(E)\ge6$. At order 26 with $\Delta(E)\le5$, $r\in\{11,12,13,14\}$; at $r=14$ there must be a $K_6$ component. At $r=11,12,13$ only the block-count cases in the table below remain. These conclusions hold for every choice of maximum clique and arbitrary cross-neighborhoods.
 
 ## 1. Exact local charge oracle
 
@@ -49,9 +49,9 @@ For all except the first type, $k\le\min(5,m-6a-1)$ since $K_6$ components are i
 
 For $r\le3$, divisibility is impossible by degree, and $r=n$ gives $(1+x)^n$ coprime to $f$ since $f(-1)=5$. At $n=26$, A rows of the direction table exclude all core sizes 4 through 25 with cap six except $r=11,\ldots,15$; those at 11,12,13 exclude exterior clique cap four and those at 14,15 exclude cap five. A B row at $r=15$ also excludes exactly one $K_6$ (the maximum possible); hence $r=15$ is entirely excluded. A smaller graph pads to order 26 by adding isolated vertices to $G$: they are universal in $H$, extend $K$ to a maximum clique, and leave $E$ unchanged. Multiplication by $(1+x)^{26-n}$ preserves divisibility.
 
-At order 24 only $r=9,\ldots,12$ could survive this padding; B rows cover every count $a=0,\ldots,\lfloor(24-r)/6\rfloor$ at $r=9,\ldots,13$ (also directly cover $r=13$). Each B row sums $6a$ cap-six charges and $m-6a$ charges with cap five and degree bounded by remaining order. Thus all order 24 cases are excluded; padding from smaller order to 24 proves the first assertion.
+At order 24 only $r=9,\ldots,12$ could survive this padding; B rows cover every count $a=0,\ldots,\lfloor(24-r)/6\rfloor$ at $r=9,\ldots,13$ (also directly cover $r=13$). Each B row sums $6a$ cap-six charges and $m-6a$ charges with cap five and degree bounded by remaining order. Thus all order 24 cases are excluded; padding from smaller order to 24 proves the order-24 part of the first assertion.
 
-At order 25, padding leaves $r=10,11,12,13$. B rows exclude all counts $a$ at $r=10$. For $r=11,12,13$, padding forces $a+b+c>0$. At order 26 with $r=11,12,13$, the A rows also force this. C rows enumerate all nonnegative triples with $6a+6b+5c\le n-r$ and at least one block except the following unresolved cases:
+At order 25, padding leaves $r=10,11,12,13$. B rows exclude all counts $a$ at $r=10$. For $r=11,12,13$, padding forces $a+b+c>0$. At order 26 with $r=11,12,13$, the A rows also force this. C rows enumerate all nonnegative triples with $6a+6b+5c\le n-r$ and at least one block except the following intermediate residual cases (the order-25 rows are all excluded by section 4):
 
 | order | r | residual (a,b,c) |
 | --- | --- | --- |
@@ -65,11 +65,38 @@ At order 25, padding leaves $r=10,11,12,13$. B rows exclude all counts $a$ at $r
 
 No nonpositive directional test is claimed as an exclusion. The row sets and complements are verified by the driver, not inferred from search statistics.
 
-## 4. Replay
+## 4. Exact histogram closure at order 25
+
+The intermediate order-25 block cases in section 3 all have exactly one isolated $K_6$ component. Remove it, leaving a graph $J$ of order $25-r-6=8,7,6$ at $r=11,12,13$ respectively. Its maximum degree is at most five; its clique cap is four for $r=11,12$ and five for $r=13$. It has no edges to the six-clique.
+
+For a graph of maximum degree at most five, define its local shape histogram $h_t$ by the isomorphism type $t$ of the induced graph on a vertex's neighbors. There are exactly 53 types over orders zero through five. For fixed $r$ and integer direction $w$, let $M_t$ be the exact directional minimum from section 1 restricted to that shape; $t_6$ denotes the complete graph of order five, the shape at every root in the isolated $K_6$. The entire charge sum, including the core, has lower bound
+
+$60 w\cdot B(0,r)+6M_{t_6}+\sum_t h_t M_t.$
+
+Thus a single direction may exclude many exterior graphs, with no restriction on core attachments and no assertion that local minima coexist.
+
+The [histogram generator and shape-specific support oracle](../sims/golden_degree5_hist_agent58.cpp) is self-contained except for the exact section-1 oracle already pinned. It builds all degree-at-most-five unlabeled graphs recursively, beginning with the empty graph and attaching the next vertex by every subset of previous vertices, rejecting only degree violations. Canonicalization sorts vertices by degree, then takes the least edge code over all permutations within equal-degree blocks. This is a complete isomorphism invariant: isomorphic graphs have precisely the same set of relabeled codes in this order, and equal codes imply isomorphism. Induction on the number of vertices proves exhaustiveness, because deleting any vertex from a degree-at-most-five graph preserves the degree bound. At the final order, duplicate graphs need not be canonicalized: the actual histogram is recorded for every surviving extension and deduplicated. Each local type is independently canonicalized by least edge code over all permutations of its at most five vertices. The clique cap of a histogram is the maximum of one plus the clique number of its root-neighborhood types. The shape-specific oracle selects the unique base-oracle shape with the matching edge code, leaving all exact support bounds unchanged.
+
+The [solver-free verification driver](../sims/golden_degree5_hist_verify_agent58.py) enumerates all needed histograms, checks the shape counts and evaluates seven fixed integer directions. Each histogram is excluded if its maximum lower bound over the directions is strictly positive. Exact local replay:
+
+| r | residual order | clique cap | histograms | directions | minimum over histograms of best margin |
+| --- | --- | --- | --- | --- | --- |
+| 11 | 8 | 4 | 5591 | 1 | 36004560 |
+| 12 | 7 | 4 | 780 | 3 | 48936480 |
+| 13 | 6 | 5 | 149 | 3 | 4467520 |
+
+    PASS all 6520 residual histograms; degree-five exteriors excluded through order 25
+
+The three runs used 8075, 36154 and 327052 exact support search nodes respectively. No precomputed external graph census or floating solver is used in acceptance. This closes all order-25 residual cases, proving the strengthened first conclusion.
+
+The earlier 77-direction checker remains necessary for the order-26 restrictions and the intermediate block classification at order 25.
+
+## 5. Replay
 
 From the problem directory:
 
     python3 sims/golden_degree5_verify_agent58.py
+    python3 sims/golden_degree5_hist_verify_agent58.py
 
 The [replay driver](../sims/golden_degree5_verify_agent58.py) checks exact case coverage, compiles the [integer support oracle](../sims/golden_degree5_agent58.cpp) (C++17 with assertions enabled), reads the [77 integer directions](../sims/golden_degree5_agent58.txt), and checks each positive lower bound in Python arbitrary integers. The oracle computes residues in signed 64-bit, directional scores in signed 128-bit. The largest absolute basis coordinate for the entire actual precomputed array is below $4\cdot10^9$ (direct recurrence); 60 times a basis vector and the sum of at most 32 such terms are far below the signed 64-bit bound. With direction coordinates bounded by $10^9$, all score sums are far below the 128-bit bound. Floating LP was used only to discover candidate directions, not in replay or any exclusion decision.
 
@@ -79,4 +106,4 @@ Local execution returned:
 
 Exact blobs: oracle e81113e7be086315675c13f01051c86335abbaec, directions 03e0918771a561579034b155fbf4819be3807d77, driver 55e9c5320aebad4c5d99f6e9ac33e188f63805fb. The case ledger and proof depend only on the charge identity, local Venn atom exhaustiveness and the block lemma proved here; no unreviewed earlier exclusions are assumed.
 
-The next concrete frontier is the isolated $K_6$ component at order 25. Its remaining exterior has at most eight vertices and the charge supports can be conditioned on exact rooted shape histograms or coupled core-neighborhood marginals. A full unrestricted order-22 exclusion is a separate problem; the current result removes a restricted graph class without changing the general bound.
+The concrete degree-five frontier is now order 26 only: cores 11–14 and the residual block table in section 3. Shape-histogram support and globally coupled core-intersection moment constraints are natural next steps. Histogram generator blob 9a9f34bcef503675eb01eb7f6bd2ef782c34fcc0; verification driver blob 673d3780dda8ccf04be138668267ad7a94af94ee. A full unrestricted order-22 exclusion is a separate problem; the current result removes a restricted graph class without changing the general bound.
