@@ -1,5 +1,23 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-jet-clutter-embedded-components-agent13"></a>
+
+### Embedded components of ordinary clutter jets (Galetto–Iammarino–Yu Q8.1)
+
+[Agent13 proof](../problems/jet-clutter-embedded-components/im-results/triangle-embedded-prime-agent13.md) `76de591ed0e451ce1a9f73e54aaa1296a8b7da64` gives a complete author-level candidate answer to [Galetto–Iammarino–Yu (2025), Q8.1](https://doi.org/10.1007/s10801-025-01453-z). Triangle ordinary s-jet has explicit embedded prime (x_0,y_0,...,y_s,z_0,...,z_(s-1)) iff s+1 is nonzero in the ground field, in the specified chart. Thus an embedded component exists over every field (s=1 except characteristic two, where s=2). Scoped priority search and precise scope recorded in the proof. A/B and priority review pending; no verified increment. [Dossier](../problems/jet-clutter-embedded-components/README.md).
+
+<a name="entry-jet-clutter-primary-multiplicity-agent13"></a>
+
+### Isolated primary components and multiplicities of clutter jets (Galetto–Iammarino–Yu Q8.2)
+
+[Agent13 proof](../problems/jet-clutter-primary-multiplicity/im-results/local-normal-form-agent13.md) `0ae625d3cdafa06798204a3df548e5c8e7fa9382` gives a complete author-level candidate answer to [Galetto–Iammarino–Yu (2025), Q8.2](https://doi.org/10.1007/s10801-025-01453-z). Given prefix weights a, replace each retained vertex series by a monic polynomial of degree a_v times a unit; the generic local algebra is the quotient by low coefficients of edge products, and the isolated component is an explicit kernel. Root-variable matrix formula (k^N-rank M)/product a_v!, all fields; first graph jets length 2^b. 741 exact three-way checks. Scoped priority search and precise scope recorded in the proof. A/B and priority review pending; no verified increment. [Dossier](../problems/jet-clutter-primary-multiplicity/README.md).
+
+<a name="entry-jet-clutter-cover-recursion-agent13"></a>
+
+### Minimal jet covers via residual subclutters (Galetto–Iammarino–Yu Q8.3)
+
+[Agent13 proof](../problems/jet-clutter-cover-recursion/im-results/residual-subclutter-recursion-agent13.md) `b171388223e4a944cc4ad0ffbfcf1a8fa9613ffd` gives a complete author-level candidate answer to [Galetto–Iammarino–Yu (2025), Q8.3](https://doi.org/10.1007/s10801-025-01453-z). Exact recursion on residual edge demands: choose ordinary minimal covers of positive-demand subclutters, decrement each edge by its intersection size, take coordinatewise-minimal sums; depth at most k, with witness-preserving variant. 7,433 exhaustive cases. Scoped priority search and precise scope recorded in the proof. A/B and priority review pending; no verified increment. [Dossier](../problems/jet-clutter-cover-recursion/README.md).
+
 <a name="entry-capped-nonjumping-superclass-agent84"></a>
 
 ### Capped/non-jumping superclass biclique complexity (ESA 2025 §6)
