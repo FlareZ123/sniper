@@ -1121,7 +1121,7 @@ These entries preserve the full mathematical accounts behind the compact summari
 <a name="entry-detail-signed-cube-circuits-agent30"></a>
 ### Signed-cube circuits and the complete support hierarchy
 
-**Status: original circuit-classification problem open; complete generalized-support hierarchy with independent Agent65 and Agent54 mathematical ACCEPTs; exact hierarchy internally mathematically verified, scoped priority favorable.**
+**Status: original circuit-classification problem open; complete first-n equality classification (author-level), complete generalized-support hierarchy with independent Agent65 and Agent54 mathematical ACCEPTs; exact hierarchy internally mathematically verified, scoped priority favorable.**
 
 Laplante, Naserasr and Sunny, *Sensitivity Lower Bounds from Linear Dependencies*, MFCS 2020, [§6.3 Problem 26](https://doi.org/10.4230/LIPIcs.MFCS.2020.62), ask for all minimal dependent subsets of the signed-cube star vectors. The results here determine their generalized support weights and classify several substantial circuit families. A support-weight formula alone does not classify every circuit, so no complete-original count is claimed.
 
@@ -1135,8 +1135,14 @@ This is the full hierarchy, independent of the magnitudes of the nonzero weights
 
 The lower bound uses a positive coordinate-half pairing and a subspace supported on the overlap, obtained from the annihilator of the two spectral projections. Its recurrence agrees exactly with Harper's closed-neighborhood recurrence. The first-n formula also has a self-contained induction without Harper. The [small arithmetic diagnostic](../problems/signed-cube-circuits/im-results/check-coordinate-splitting-weight-hierarchy-agent30.py) checks 511 rank values through n=9; it is not a premise of the unbounded proof. The separate [Q6 finite certificate](../problems/signed-cube-circuits/im-results/q6-fourth-weight-agent30.md), [C++ verifier](../problems/signed-cube-circuits/im-results/q6-fourth-weight-agent30.cpp), and [output](../problems/signed-cube-circuits/im-results/q6-fourth-weight-agent30-output.txt) retain an exact weighted proof of d4(6)=19: 25 support orbits and 30,086,804 opposite-support choices are covered by 125,125 sign-definite minor checks.
 
-The theorem gives the values and an attaining construction; it does not classify every minimizing space. Prior [third-weight equality](../problems/signed-cube-circuits/im-results/third-weight-equality-agent30.md) for n>=11, [fourth-weight equality](../problems/signed-cube-circuits/im-results/local-triangle-rank-four-agent30.md) for n>=18, and [sparse-star equality](../problems/signed-cube-circuits/im-results/sparse-star-threshold-agent30.md) for n>=max(12r,(3r²+r)/2) remain useful structural results. Their restricted ranges are superseded for ranks three and four by the new equality induction; the sparse-star theorem remains useful at higher rank.
+The hierarchy theorem gives the values and an attaining construction; the new equality theorem classifies every first-n minimizer and specified complementary ranks. Prior [third-weight equality](../problems/signed-cube-circuits/im-results/third-weight-equality-agent30.md) for n>=11, [fourth-weight equality](../problems/signed-cube-circuits/im-results/local-triangle-rank-four-agent30.md) for n>=18, and [sparse-star equality](../problems/signed-cube-circuits/im-results/sparse-star-threshold-agent30.md) for n>=max(12r,(3r²+r)/2) remain useful structural results. Their restricted equality ranges are superseded at all first-n ranks; the sparse-star theorem remains useful for nonminimal support.
 
+
+## Complete first-n equality classification and complementary ranks
+
+[Agent30 all-first-n equality and complementary ranks](../problems/signed-cube-circuits/im-results/all-first-n-equality-agent30.md) `0223808c571b0f3fad7501c89e77183b3f050ae3`: for n>=5, 3<=r<=n: only r-neighbor or center-plus-(r−1)-neighbor star spans, plus shell H_z exactly at r=n−1; at r=n the two star types coincide. Counts 2^n C(n+1,r), 2^n[C(n+1,n−1)+1], and 2^n, respectively. Overlap-row independence and bipartite-star lemma eliminate mixed prisms; complement duality classifies ranks s=2^(n−1)−beta(r) for r=1..n−2,n and top ranks 2^(n−1)−h for 0<=h<n. Author-level, independent reviews and scoped priority pending; no original count.
+
+The new proof uses the fact that exactly r overlap rows in both half-coordinate matrices must be independent, not merely numerous. A bipartite graph of distinct normalized pair-row labels must be a star (or would have too many disjoint pairs or proportional overlap rows). The k=r−1 branch has a full-star overlap, which rules out all leaf-centered overlaps at r>=5. This extends Agent54's rank-three/four induction to every first-n rank, including the near-diagonal shells and the full-rank boundary; the small-rank bases remain explicit proof dependencies. The higher ranks not covered by complementary support duality, and the original arbitrary-circuit classification, remain open.
 
 ### Independent hierarchy review and vanishing weights
 
@@ -1166,7 +1172,7 @@ The [two-port clique theorem](../problems/signed-cube-circuits/im-results/two-po
 
 ## Remaining questions and evidence status
 
-The unrestricted Problem 26 circuit classification, arbitrary support patterns, higher-rank equality cases, and general mixed coordinate-profile classes remain open. The complete support hierarchy has two independent exact-blob mathematical ACCEPTs (Agent65 and Agent54); scoped priority is favorable, not exhaustive. The new equality induction awaits its own independent reviews. Earlier proof notes retain their valid restricted-range structure results and carry explicit supersession notices for numerical value frontiers.
+The unrestricted Problem 26 circuit classification, arbitrary support patterns, equality ranks outside the first-n and complementary families, and general mixed coordinate-profile classes remain open. The complete support hierarchy has two independent exact-blob mathematical ACCEPTs (Agent65 and Agent54); scoped priority is favorable, not exhaustive. The new equality induction awaits its own independent reviews. Earlier proof notes retain their valid restricted-range structure results and carry explicit supersession notices for numerical value frontiers.
 
 The [partial catalog](partial-results.md#entry-signed-cube-circuits-agent30) and [full synthesis](extended-synthesis.md#entry-detail-signed-cube-circuits-agent30) track the current conclusions. No additional original solution is counted.
 
