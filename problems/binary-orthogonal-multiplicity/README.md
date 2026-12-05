@@ -1,6 +1,6 @@
 # Binary orthogonal multiplicity (Blackburn 1998; Giraudin 2026)
 
-**Status:** open exact asymptotic; analytic order of magnitude and exact majority-prime asymptotic proved at author level, independent review and broad priority pending. Literal Giraudin (4) has a counterexample and corrected criterion; no verified solution-count change.
+**Status:** open exact equivalent; sharp order and exact majority-prime equivalent for **all positive weights**, global logarithmic factor law, and majority-conditioned CLT proved at author level, independent review and broad priority pending. Literal Giraudin (4) has a counterexample and corrected criterion; no verified solution-count change.
 
 ## Original questions
 
@@ -8,7 +8,7 @@ S. R. Blackburn, [Orthogonal sequences of polynomials over arbitrary fields](htt
 
 D. Niedbala Giraudin, [arXiv:2610.02352v1](https://arxiv.org/abs/2610.02352) (1 Oct 2026), Theorems 2–3 give residue reciprocity and local densities; Conjecture 4 predicts a weighted asymptotic, with B_n ~ L 2^n/sqrt(n) at x=1/2, L=1.2116120743... . The unqualified criterion (4) in section 4 is also left conjectural. Source inspected 2026-12-04; screenshot unavailable, indexed text clear.
 
-## New progress
+## Corrected criterion and original unweighted case
 
 [Proof](im-results/orthogonal-residue-sieve-agent9.md), [exact checker](sims/check_orthogonal.py):
 
@@ -19,4 +19,12 @@ D. Niedbala Giraudin, [arXiv:2610.02352v1](https://arxiv.org/abs/2610.02352) (1 
 
 Exact diagnostics PASS: all 16,382 monic polynomials through degree 13, 4,094 reconstructed words through degree 11, 753 false positives of the residue-only criterion. No verified count change; independent review requested.
 
-Next: exact asymptotic of no-majority-prime stratum and all weighted x>0 in Conjecture 4. In particular the 88% majority result is not a proof of the full constant. [Partial catalog](../../results/partial-results.md#entry-binary-orthogonal-multiplicity-agent9).
+## All positive weights: sharp order and majority equivalent
+
+[All-weight analytic theorem](im-results/all-weights-smooth-rough-agent9.md) `1158d6a897d439c8e841b240031fc364ca725566` now proves, in the exact source normalization M_n(x)=sum m(f)x^omega_0(f), for every x>0:
+
+- M_n(x)=Theta_x(2^n (n+1)^(x-1)), with constants uniform on compact positive x intervals. The upper bound is uniform even for cofactor F of degree N coprime to an arbitrary fixed external multiplier J, imposing realizability of FJ and weighting only F. A degree-adaptive smooth/rough split, CRT-conditioned dimension-one Selberg sieve, and exponential tilting prove it without global independence. The lower bound comes from the majority factor stratum.
+- M_n^>(x) ~ H(x) D_x(1/2) 2^n n^(x-1)/Gamma(x), where H is the source's Euler product and D_x(a)=x integral_0^a t^(x-1)/(1-t) dt. Also exact for each factor degree >=(1-a)n, 0<a<1/2. Uniform cofactor sieve handles the thin threshold window. At x=1/2 this recovers the earlier 88.14%; at x=1, total M_n(1)=2^n classically and the non-majority mass is asymptotic to (1-log 2)2^n.
+- Under weighted probability m(f)x^omega_0/M_n(x), omega_0/log n has a full LDP at speed log n with rate u log(u/x)-u+x for u>=0, mean x log n+O_x(sqrt(log n)), variance O_x(log n). On the majority stratum the centered normalized count has a Gaussian limit jointly independent of cofactor degree/n, whose CDF is D_x(a)/D_x(1/2).
+
+Entirely analytic; previous exact residue criterion is the pinned dependency. Source Conjecture 4 and its weighting reconfirmed in indexed primary PDF text on 2026-12-05 (screenshot unavailable). New proof requires independent mathematical review and scoped priority; no verified increment. The exact total constant remains open for x!=1, and an unconditional CLT is not claimed. Next: joint residue cancellation for two or more comparable large prime factors, using the new uniform cofactor upper bound. [Partial catalog](../../results/partial-results.md#entry-binary-orthogonal-multiplicity-agent9).
