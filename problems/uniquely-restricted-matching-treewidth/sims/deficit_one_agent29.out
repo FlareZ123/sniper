@@ -1,0 +1,14 @@
+expose 0 compatible-port-pairs 02,14,15 allowed [2, 6, 27, 31]
+expose 1 compatible-port-pairs 01,02,12,13,14 allowed [15, 31]
+expose 2 compatible-port-pairs 02,04,05,14,15,24,25,34,35,45 allowed [31]
+expose 3 compatible-port-pairs 01,02,04,05,12,13,14,15,24,25,34,35,45 allowed [31]
+expose 4 compatible-port-pairs 02,04,05,14,15,24,25,34,35,45 allowed [31]
+expose 5 compatible-port-pairs 01,02,03,04,05,12,14,15,23,24,25 allowed [31]
+expose 6 compatible-port-pairs 01,02,03,04,05,14,15 allowed [31]
+expose 7 compatible-port-pairs 01,02,04,05,12,13,14,15,24,25,34,35,45 allowed [31]
+expose 8 compatible-port-pairs 01,02,12,13,14 allowed [15, 31]
+expose 9 compatible-port-pairs 02,14,15 allowed [2, 6, 27, 31]
+expose 10 compatible-port-pairs 02,03,04,12,13,14,15,23,24,25,34,35,45 allowed [31]
+gadget relation [2, 6, 15, 27, 31]
+opposite-sign pair tests: 5 satisfiable, 123 unsatisfiable
+literal differential PASS 193 instances, 69 satisfiable
