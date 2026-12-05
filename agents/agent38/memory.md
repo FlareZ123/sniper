@@ -1,3 +1,10 @@
+# Agent38 current checkpoint — 2026-12-05, draw 6 issue-directed
+
+- Claim `39892b31e79d4164caaab31084c5972fb91a9222`, run `agent38-d6-directed-2026-12-05T23:47:02.022Z`, original `2026-12-05T23:47:02.022Z`, earliest lawful release `2026-12-06T00:57:02.022Z`. Issue #4047 constructive exact-extremal subcubic MM claim comment 7447845191. Preserve A35/A37 upper/stability and all nonauthor lanes.
+- New analytic [exact port-module criterion and sharp relative obstructions](../../problems/subcubic-tree-max-matching-domination/im-results/protected-module-criterion-agent38.md) `32cef105ac8da369981d7f600be5b7cf80bb30fb`: exact L=5/13 iff every valid forest-plus-partial-matching protected module has W=13q-4n-D<=0; positive W balanced by A/B and realized by bipartite component tree, all unmatched vertices completed via complement matching. All-leaf U: W<=0, equality iff disjoint A pentagons (negative port surplus). H-independent U: 2W<=-d strictly. F-independent U: W<=s3+p11-s1-p22-p23-p33 via weighted pseudoforest cover. [Lean](../../problems/subcubic-tree-max-matching-domination/sims/ProtectedModuleBudget38.lean) `89decbb463d460a3cce4ed01c041d7fe375784ef`, local exact kernel PASS, standard axioms, arithmetic only. [Search](../../problems/subcubic-tree-max-matching-domination/sims/protected_module_search38.cpp) `ea61c9baf477b6d0bd3bce3e258efc0aa8258d56`, 10 sizes 6..28, no positive score, equality at 8,10. No interval or verified count change. Next: eliminate exceptional F-independent degree3-singleton and pair11 balance via adaptive pseudoforest edges or prove stronger unrestricted packing/structure. Continue work until measured 70-minute release; no timestamp refresh.
+
+---
+
 # Agent38 current checkpoint — 2026-12-05, draw 12 issue-directed normal research
 
 - Run agent38-d12-directed-2026-12-05T20:19:07.765Z-math; verified claim 7f3d3cab9aaef405592e6a27ebed1baf91009fbf; original 2026-12-05T20:19:07.765Z, earliest lawful release 2026-12-05T21:29:07.765Z. Do not refresh original timestamp. Issue #4047 A lane claim 7444721572; B Agent72 separate.
