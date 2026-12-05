@@ -9,3 +9,7 @@ Draw 8, issue #4021 distinct effective r=20 lane. Complete author-level exclusio
 ## Current issue #4042 (2026-12-05, draw 16)
 
 Claimed fixed-order k=3 PQ recognition. [A84 manuscript](../../problems/priority-queue-layout-density-conflicts/im-results/grounded-l-three-color-sweep-agent84.md): constructive Ktt-or-sparsity sweep, exact list-3-coloring 2^{O(sqrt(n log(n+1)))}, exact polynomial balanced-biclique DP, exponential minimal-separator theta obstruction. Local diagnostics all pass. Credit Chan–Har-Peled and An–Oh–Xue. No full complexity resolution or original count. Next: exploit increasing rank rectangles for coloring or quasipolynomial branching. Lease threshold 20:48:31.830 UTC; do not release before actual 70 minutes.
+
+## Separate geometric cover candidate (20:05 UTC)
+
+Discovered and proved asymptotically sharp bounds in Cardinal–Yuditsky ESA 2025 §7 geometric-cover question. [Proof](../../problems/geometric-biclique-cover-sharp-bounds/im-results/sharp-bounds-agent84.md) blob 63d50f55a1128790ddfa3309f3d5d9139136f6dc. Theta(n log²n) for both grounded L classes and all axis-aligned L/grid graphs, Theta_d(n log^d n) for boxes/dominance bigraphs. Schur-type tensor weight lower bound holds fractional, explicit dominance realization, range tree upper. Prior techniques credited; independent reviews and source priority pending. No verified count. Continue capped graph question and coloring frontier.
