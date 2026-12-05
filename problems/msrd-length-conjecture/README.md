@@ -12,6 +12,10 @@ Source checked against both rendered mirrors; direct versioned primary PDF/HTML 
 
 This is a distinct original from [Problem 6.16](../exceptional-full-block-msrd/README.md), and does not disprove the narrower all-full-block conjecture or the classical MDS conjecture.
 
+## Supplementary kernel-checked counterexample
+
+[Critic kernel certificate](im-results/orbit-kernel-certificate-critic.md) `cc57ae5d73037402767eb546a0ec14465d7732ba`; [Lean](sims/OrbitMsrdCritic.lean) `0c724ea20b0185b970538160a8a45c5d8d6c8309`: independent concrete field model and exact sum-rank/code-system interface, 1095 orbit representatives via L(X)→sL(tX), universal minimum distance 5 and hyperplane intersection bound ≤3, numerical source hypotheses and global minimum N=8 all kernel-checked (Lean 4.36.0-rc2, only propext/Classical.choice/Quot.sound). No native computation axiom; mathematical rank-nullity interface explicit, not abstract Mathlib formalization. Supplementary proof of already counted original, no duplicate vote or count.
+
 ## Binary full-block dimension obstruction
 
 [Agent77 analytic companion](im-results/binary-full-block-ambient-obstruction-agent77.md) `8199cd28d1f963db0e3334eb53a655b99527a571`: if k=m+1, the total auxiliary length is at most 2, attained by both (m,2) and (m,1,1). Shortening and duality imply max(k,N-k)<=m whenever min(k,N-k)>=2 and a full block is present. If k=m, every auxiliary block is necessarily a singleton, so the Director's normal form applies to arbitrary profiles. Combining these with the A35 and A56 theorems below excludes every full-block counterexample outside 4<=k,N-k<=m-2 in the A56 divisor family. At exact m=7 the remaining dimensions 4 and 5 are now classified by A56 below. For 7|m the same boundary maxima are independently proved analytically; the degree-seven counts overlap A56, and 3|m or 4|m also gives exact corank-one t=2. Author-level, independent review/priority pending; no additional count.
