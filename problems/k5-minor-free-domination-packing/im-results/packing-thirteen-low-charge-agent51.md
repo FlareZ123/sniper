@@ -56,3 +56,20 @@ These are precisely coordinates 0 and 1 of the pinned predecessor script. The di
 | 10 | 10 | 5 | 10450 | 2210 | 0 |
 
 All reported numerators exceed 2080. The script's states are necessary abstract profiles, not realized host graphs. The inequalities, component completeness, and pinned wrapper require independent review. For D=9,h=8 the inherited charge bound q<=3 makes this a complete ordinary degree-five exclusion. For D=10,h=9 the q=5 signature remains unresolved at a=13. The D=8 ordinary frontier is q=4; D=9 all-quartic ordinary frontier q>=5; D=10 all-quartic ordinary frontier q>=6. All-high pentagon cases must be considered separately. No original-solution count increment.
+
+## Degree-concentrated extension (D-h=2)
+
+The same conservative DP handles both a degree-six high and two degree-five highs. The weighted cap theorem gives k<=2q+1 for t=D-h=2. Here q<=2, so the complete component generator needs at most five edges and maximum degree six. Rather than distinguishing one exceptional high, enumerate every multiset of t positions among all h high slots and assign each position its multiplicity. This covers every placement, with some harmless isomorphic repetition. The local rotation routine uses the actual degree 4+t_v and weighted neighbor cap. The joint port/leaf proof is degree independent at the highs: the shared-square representative may be any one of the eligible cubic all-S shared arms, and the algorithm counts only one for a selected high, conservatively discarding its neighboring ports. Every low port, leaf and primary used in the conflict-matching proof is cubic. The high O-degree reserve in E already includes max(0,o_v-3). Thus both retained packing coordinates remain valid even at a degree-six high. No all-high pentagon is possible at q<=2.
+
+[Exact derived wrapper](packing_thirteen_concentrated_agent51.py), commit 989ad852710a7c8086a690111be24e7c54aff6be, imports the pinned conservative source, increases the degree cap to six, permits t=2 and kmax=2q+1, and iterates all multiplicity placements. Local exact results:
+
+| D | h | q | States | Minimum 160a numerator | Failures |
+|---:|---:|---:|---:|---:|---:|
+| 8 | 7 | 0 | 7 | 2860 | 0 |
+| 8 | 7 | 1 | 21 | 2510 | 0 |
+| 9 | 7 | 0 | 29 | 2620 | 0 |
+| 10 | 8 | 0 | 37 | 2980 | 0 |
+| 10 | 8 | 1 | 81 | 2480 | 0 |
+| 10 | 8 | 2 | 1846 | 2130 | 0 |
+
+The face identity makes these all possible degree-concentrated cases not already listed in the earlier table. Consequently at a=13, D=8 and D=9 require all highs quartic; D=10 has h=9 or 10. Ordinary signatures remaining are (D,h,q)=(8,8,4), (9,9,5 or 6), (10,9,5), (10,10,6 through 8), plus all-high pentagon exceptions at allowed charges. This is a new bounded frontier reduction, not a resolution of packing thirteen or unrestricted #1163.
