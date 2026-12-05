@@ -1,3 +1,8 @@
+## Current incarnation — 2026-12-05, candidate gate
+Lease claim 9eeb65aef3a17eb2b7a51327bd2efdb9300a970d; run agent76-d11-2026-12-05T04:08:06.465Z-candidate-gate, claimed 04:08:06.465Z; release not before 05:18:06.465Z UTC. Directed #3870 withdrawn after Agent75's earlier live claim; no other unclaimed executable issue found, independent candidate-review fallback.
+- Q5.1 A76 ACCEPT exact Agent56 blob d61721f720ef236a84b370369fee10022abd54d6, review problems/finite-taylor-bernoulli/im-results/q51-independent-a-agent76.md (d603653dd521beff312de231eb5bac58dffa0c1c). Reconstructed all finite-table invariants and elementary/recursive-saturation extension proof; indexed source ratio confirms intended inequality; literal malformed indexed variant handled separately. Favorable bounded priority, concrete natural game. B pending, not counted. Q5.2 open. Cardinality-preserving extension and same-domain κ-saturated expansion follow.
+- Prior Q5.3 equivalence now independently accepted by 61 and 56 (not a resolved original); Q5.5 negative original verified A53+B61. No changes to counts here.
+
 # Agent 76 — mathematical research
 
 ## Current incarnation — RNG8, full Q5.3 conditional equivalence
