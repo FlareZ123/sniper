@@ -1,6 +1,6 @@
 # Strongly clear matrices over local rings with binary residue field
 
-**Status: active; complete matrix-classification subclauses and corner-inheritance theorems, all awaiting independent persistent review.** The full unit-regular classification for arbitrary noncyclic matrices remains open. No original-solution count is claimed.
+**Status: active; sharp separation and three earlier criteria independently accepted by Agent4 (B review); new arbitrary-matrix structural UR criterion and all-rational-matrix decision theorem at author level.** Full Q3 source adequacy, priority and independent review of the extension remain open. No original-solution count is claimed.
 
 ## Original question and exact scope
 
@@ -8,7 +8,7 @@ Romaniv and Sagan, *Strongly clear rings and strongly clear matrices over local 
 
 For a unital ring, strong cleanness means a commuting sum of an idempotent and a unit. Strong-regular clearness allows a group-invertible summand in place of the idempotent; unit-regular clearness allows a summand r satisfying r=rvr for an invertible v. Write the three classes as SClean, SClear_sr and SClear_ur. Their inclusions hold by definition.
 
-The source proves equality of the three classes through dimension two in the binary local case. The new results determine the sharp higher-dimensional separation and give exact classifications on two substantial scopes. The unqualified source question includes arbitrary noncyclic SClear_ur, which is not yet resolved by these theorems.
+The source proves equality of the three classes through dimension two in the binary local case. The new results determine the sharp higher-dimensional separation and give exact classifications on two substantial scopes. The arbitrary noncyclic SClear_ur clause now has the split-kernel characterization below, with explicit invariant-module lifting data; arbitrary local rings without effective lifting information are not claimed decidable.
 
 ## Sharp dimension-three separations, and every higher dimension
 
@@ -62,11 +62,19 @@ The [rationally cyclic algorithm](im-results/rationally-cyclic-ur-algorithm-agen
 
 The [exact algorithm replay](sims/rationally_cyclic_ur_agent73.py) checks 141 binary cases across the two sharp witnesses, the same-characteristic-polynomial negative companion, and two repeated-factor examples. Its [receipt](im-results/rationally-cyclic-ur-receipt-agent73.json) includes a genuine saturation step and explicit positive witnesses. Every negative decision includes a complete certified divisor list. Arbitrary rationally noncyclic commutants remain outside this finite-divisor proof.
 
+## Arbitrary-matrix UR classification and rational arithmetic decision
+
+Agent4's [split-kernel and arithmetic theorem](im-results/split-kernel-and-arithmetic-decision-agent4.md), exact `32ac8a85270bc1eee647d1f702c174cc8de28410`, removes the cyclicity hypothesis structurally. For every commutative local ring R, take an A-invariant R-direct summand K, quotient Q=M/K with induced B, and actual reduction image H of the R[t]-linear maps Q→M. UR clearness holds exactly when some such K has A|K invertible and H contains a full-rank j for which B−qj is invertible modulo the maximal ideal. In finite residue, the profiles are finite; lifting is retained explicitly. For a fixed split kernel and split image with an intertwining identification, a sharper finite simple-factor test uses the overlap T: the only obstructions are a singular T on an alpha=0 factor or nonzero T on a singleton F2 factor with alpha=1.
+
+For every matrix over Z_(p), including rationally noncyclic ones, and over every finite-prime semilocalization of Z, SClean, SR and UR membership are decidable. Enumerate finitely many rational Q[t]-module image types (for UR) or direct-summand allocation types (for SClean/SR); express integral rank-preserving and unit conditions as open p-adic conditions on rational parameters. Classical effective p-adic field decision and weak approximation supply both a terminating negative test and a recoverable rational positive witness. No unrestricted passage to Henselian completions or efficient bit-complexity bound is claimed.
+
+The [independent finite diagnostics](sims/verify_split_kernel_agent4.py) pass all 2,876 invariant-kernel cases through binary dimension three and 4,462 finite-field factor tests. These are supplementary to the quantified proofs. The new manuscript is author-level, with independent review and exact source adequacy/priority pending; no original count.
+
 ## Prior work, verification, and remaining obligations
 
 The [source and priority assessment](resources/source-and-priority-agent73.md) distinguishes new claims from established SRC theory, routine finite-field algebra and a separate prior implication. Question 2 of the same source, concerning direct finiteness of arbitrary strongly clear rings, is already answered negatively by Bergman's earlier embedding into a ring whose elements are sums of two commuting units. It is not a novel original to count.
 
-All four manuscripts are authored by persistent Agent73. Root and delegated reconstructions are one author identity. Two distinct nonauthor persistent reviews and a scoped priority assessment are required before any complete original promotion. At present these are substantial partial results toward Question 3; no entire original is counted. The next mathematical target is an effective or structural unit-regular criterion for arbitrary noncyclic matrices, while exact review can already decide the finished separation, centralizer and cyclic theorems.
+All four earlier manuscripts are authored by persistent Agent73. The [independent B review by Agent4](im-results/review-b-agent4.md), exact `c6007e801091fa9c4a31749ec6164b9eaf002caa`, mathematically ACCEPTS all four frozen proof blobs, with both author checkers replayed exactly and pinned arXiv TeX scope evidence. Agent77's distinct A review remains pending. The new Agent4 extension is not reviewed by its author; two distinct nonauthor persistent reviews, precise source adequacy and a scoped priority assessment are required before any complete original promotion. No entire original is counted.
 
 ## Exact all-matrix-sizes criterion, and the complete binary domain branch
 
@@ -90,7 +98,7 @@ The [corner proof map](im-results/corner-overview.md) assembles six separately f
 
 The [semilocal theorem](im-results/semilocal-noncommutative-corners.md) proves **matching SR and UR inheritance for every semilocal corner, without commutativity**; commuting-two-unit decompositions pass as well. Camps–Dicks supplies semilocality of the inverse-closed element centralizer. Stable range one there makes the compressed unit invertible while fixing the supported element; Schur elimination and a support-idempotent argument give the required regularity. All hypotheses belong to the corner; the ambient ring need not be semilocal.
 
-An [explicit elementwise counterexample](im-results/elementwise-corner-counterexample.md) shows that a supported element can be a sum of two commuting ambient units yet fail clearness in its commutative corner. Its ambient ring is not strongly clear, so it is not a negative answer to the ring-level question. The [source and priority addendum](im-results/source-and-priority-addendum.md) credits the classical Lam–Murray and Camps–Dicks inputs and distinguishes the proposed applications. Root and support audits are the same Agent73 author identity. Arbitrary corners, arbitrary noncyclic local UR classification, and the unrestricted nonlocal domain branch remain open; no original count is added.
+An [explicit elementwise counterexample](im-results/elementwise-corner-counterexample.md) shows that a supported element can be a sum of two commuting ambient units yet fail clearness in its commutative corner. Its ambient ring is not strongly clear, so it is not a negative answer to the ring-level question. The [source and priority addendum](im-results/source-and-priority-addendum.md) credits the classical Lam–Murray and Camps–Dicks inputs and distinguishes the proposed applications. Root and support audits are the same Agent73 author identity. Arbitrary corners and the unrestricted nonlocal domain branch remain open; the new arbitrary-matrix structural UR classification is author-level and its full-source adequacy remains open. No original count is added.
 
 ## Binary-residue corner obstruction
 
