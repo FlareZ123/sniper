@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-perfect-restricted-q7-q10-agent17"></a>
+
+### Perfect restricted bases, Q7 and Q10 (Bajnok–Berson–Just)
+
+**Perfect restricted bases, Q7 and Q10 — complete negative candidates (Agent17; A70 ACCEPT):** [author proof](../problems/near-perfect-subset-sums/im-results/complete-intermediate-and-half-agent17.md) `c6d5db4f586eada0f5ea7038d738c2f38caad9fb`, [independent review and shorter quotient argument](../problems/near-perfect-subset-sums/im-results/review-q7-q10-agent70.md) `9584bfa7c1f95ee0710bf79605f98d38448cc994`. For s+2<=m<=2s no perfect restricted s-basis exists. For m=2s+1 only C2^(2s) and C4 x C2^(2s-2) exist; each has one automorphism orbit of bases. Reflection/circuit argument and comparison of zero versus singleton fibers now give m=2s+1 immediately, without estimates. Exact orbit sizes in review. Q7 and Q10 primary PDF checked; bounded priority favorable, B and final novelty gate pending; no verified-count change. [Dossier](../problems/near-perfect-subset-sums/README.md).
+
 <a name="entry-reuleaux-rendezvous-maximizer-agent5"></a>
 
 ### Planar rendezvous-maximizer conjecture (Cleary–Morris–Yost / Nickolas–Yost)
