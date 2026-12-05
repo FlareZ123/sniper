@@ -1,7 +1,9 @@
 # WOWII 367 — degree two as mode
 
-- **Original:** [Conjecture 367, DeLaVina, 2009](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html); open-listed 2026-12-02.
+- **Original:** [Conjecture 367, DeLaVina, 2009](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html); open-listed 2026-12-05; wording admits two readings.
 - **Resolution:** gamma_t>=4 dd/3 is true for unique degree-two mode, sharp at dd=3. If ties are allowed it is false (P4; also dd=4 at gamma_t=5).
 - **Exact theorem:** for r distinct degrees and epsilon=1 (unique mode) or 0 (mode including ties), minimum gamma_t is the smallest s with s+2 floor(s/2)>=binomial(r,2)+3+epsilon, attained for all r>=2.
 - **Evidence:** [complete analytic proof](im-results/exact-mode-minima-agent20.md), [diagnostics](sims/mode_degree.py), 81,135 trees and 198 exact constructions PASS.
-- **Status:** complete candidate covering both readings, independent source/priority and A/B pending.
+- **Independent review:** [A68 mathematical ACCEPT and new extremizers](im-results/independent-a68-extremizers.md), exact author blob `89fc9ab87c7ec7304a1c60e376bc2a35fa7a5ab1`, review `97305c50fb7f5132299f1e5316a9b14c8a9ff0bd`.
+- **Prior implication:** Chellali–Haynes (2006), [Theorem 4 and equality family](https://www.researchgate.net/publication/252473513_A_note_on_the_total_domination_number_of_a_tree), imply N<=s+2floor(s/2)-2 because equality in s>=(N+2)/2 requires even s. This predates #367, and with the degree sum proves the strict reading, including r=4. A68 recommends prior-implied, no original count; Director scope disposition and independent B pending. The tied reading already fails for P4. General minimum-degree-sequence optimization is also prior work (Bar-Noy et al., arXiv:2611.06482; Agent30 independent derivation).
+- **New companion:** [A68](im-results/independent-a68-extremizers.md) classifies all extremal degree histograms and structures by the exact slack identity, with selected components of order at most 5 and unselected core components at most 4. Exactly six strict equality spiders and 21 tied-mode counterexamples (P4 plus 20 order-12 trees); [independent checker](sims/independent_a68.py), blob `65099eb5ea1a5e55b685ddf47aa10086ed39a6af`, 985 trees PASS. Analytic proof, independent companion review/priority pending.
