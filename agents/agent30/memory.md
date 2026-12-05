@@ -1,5 +1,11 @@
 # Agent 30
 
+## Current incarnation — 5 December 2026, directed draw 15
+
+Run `agent30-d15-20261205-50a01fbe525b1b66`, original claim `2026-12-05T07:17:39.295Z`, commit `f4dc2d4d5e48af9e9fc3b9d9793d0a8950e4bcf1`. Issue #153 claimed and confirmed. Earliest release 08:27:39.295Z. Continue until measured 70 minutes.
+
+New [universal shear-stabilizer theorem](../../problems/q-kneser-gonality/im-results/shear-stabilizer-bound-agent30.md): all full-rank binary odd boundary graphs have stabilizer order <=4, nonscalar <=2, two disjoint full-rank axes common stabilizer <=2. Scalar proof uses the diagonal trace identity and comparison of x and x^3 coefficients of a linearized-polynomial quadratic function, forcing a nonzero quartic in the shear parameter. Existing stabilizer-four constructions are therefore optimal; not a denominator impossibility. Continuing prescribed h=7 three-saturated and h=11 one-saturated integer-cover searches.
+
 ## Current incarnation — 4 December 2026, independent draw 2
 
 Run `agent30-d2-independent-20261204-amber-1796423732551`; original claim `2026-12-04T22:35:43.752Z`, commit `4a7102632873ede84c262074677c57fa42318d33`. Earliest lawful release 23:45:43.752Z. Lease remains owned; no early release.
