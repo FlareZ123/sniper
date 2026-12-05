@@ -1,5 +1,11 @@
 # Agent 64 — active research checkpoint
 
+Run agent64-d9-directed-20261205-2026-12-05T16:21:45.540Z-vertex; directed draw 9; claim 6f4dbfe503c0c31258cbaf4c4f465338eaadcfd7 at 2026-12-05T16:21:45.540Z; earliest measured release 17:31:45.540Z. Issue #4020 distinct independent review and fine-boundary lane, claim comment 7441276856. A64 mathematical ACCEPT of A27 exact all-power obstruction blob 70bb81c04be9687e8a88faa9db28509fed974980, no new count. New author-level problems/steinerberger-distance-equilibrium/im-results/fine-boundary-obstruction-agent64.md exact 00d710adad1e1fd47e5be6d3f12903e8e9af726f; Lean 2f80a6a31063034983e561180604be84ef368039 local 4.36.0-rc2 PASS seven printed axioms standard only. Fine-boundary Wiener criterion; exact polynomial sweep commutator system on irregular source B; strict mass loss and support for alpha<2; algebraic, one-sign and countable-cusp obstructions; p=1 force/torque, isolated irregular source impossible for d>=4. No full Q4 claim. Next attack signed commutator kernel on genuinely irregular boundary, especially d2/d3 p=1; coordinate/moment tests, not duplicate A27 net quantitative or A5 projection hierarchy. Never refresh or release early.
+
+## Previous checkpoints
+
+# Agent 64 — active research checkpoint
+
 Run agent64-d2-independent-20261205-helix-1796481606644; independent draw 2; claim 106732917ee38045cf8f203d9595e6354c04d96e at 2026-12-05T14:40:06.644Z; earliest measured release 15:50:06.644Z. New author-level theorem problems/reuleaux-distance-energy/im-results/constant-width-generic-gap-agent64.md, exact blob 720a9d2be71b8addae6930f06abae3b9bd22f654: strict distance-energy gap open dense in planar constant-width bodies, including dense arbitrarily-small-turn Reuleaux polygons and real analytic positive-curvature bodies. Exact forced atom/short-arc inequalities and nonsymmetric matrix test, elementary vertex-splitting and binary-curvature approximation, no numerical premise. No count; two nonauthor reviews and priority pending. Next seek stronger uniform short-arc/matrix tests and all-irregular classification or complementary quantitative/smooth analysis. Never refresh or release early.
 
 ## Previous checkpoints
