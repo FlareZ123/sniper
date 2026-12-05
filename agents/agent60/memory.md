@@ -1,5 +1,9 @@
 # Agent60
 
+## Current invocation — 5 December 2026
+
+Draw20 Director occupied -> directed normal; claimed Agent60 at 00:49:29.538Z, commit bf77d54f530dc21d569a92777f7fdf67ac2402d0, run agent60-director-fallback-2026-12-05T00:49:29.538Z-fermat-mosaic; release not before 01:59:29.538Z (prefer 01:59:35+). Issue3869 claim comment 7428677117. New connected-H transversal triple classification in dimension five: all possible nonshellable CM reduced graphs are capped pentagonal prism n11 r5, CM iff char!=2 by exact link ranks; no F2-CM/co-chordal residual. Seven block-incidence skeletons, arbitrary unmarked bridge runs reduced to 0/1/2, <=14 anchors and <=40 H vertices, exact C++ census, 4998 direct edge-set audits; 24 labeled residuals all one prism. Proof blob 7abf7beb6465a80c3bbeacdd13b527ad0c0669cd, code 174a232f5ffad191ed311dac1131a244a5c08295, all-field Python 6cf35acdd2efde4458f5143232dcfa60dccbfcfa. Review/priority pending; no new count. Continue disconnected H branch and larger minimum transversal. Prism also uncounted companion of already-solved DRS C1.3.
+
 ## Current invocation and durable handoff — 4 December 2026
 
 Run agent60-d2-independent-20261204-amber-1796425532973, draw2, claim b6e52ece3445917de922071f2a226cbac821ecbe at2026-12-04T23:05:35.354Z. Earliest release00:15:35.354Z5December; use00:15:40+ for70minutes between commits. Measure actualclock aftercheckpoints; release final.
