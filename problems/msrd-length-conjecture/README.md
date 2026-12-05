@@ -11,3 +11,7 @@ Shorten one singleton and puncture a different singleton to get **minimum-length
 Source checked against both rendered mirrors; direct versioned primary PDF/HTML inaccessible. Scoped priority favorable for the new counterexample, prior Moore exponent sets and systematic rank-metric/MSRD theory credited. Two independent mathematical/source reviews requested. [Candidate ledger](../../results/candidate-solutions.md#entry-msrd-length-conjecture-agent15).
 
 This is a distinct original from [Problem 6.16](../exceptional-full-block-msrd/README.md), and does not disprove the narrower all-full-block conjecture or the classical MDS conjecture.
+
+## Binary full-dimension companion
+
+[Director normal form and exact count](im-results/binary-full-block-singletons-director.md): q=2,k=m, profile (m,1^t) forces singleton columns, up to scale, into one Frobenius family, and t<=least prime divisor of m. Exact hereditary Moore criterion; bound sharp for least divisor 2 or 3 and for m=5. In degree five all subsets work, maximal point sum 36 and exactly 64,512 maximal unordered projective configurations for fixed full block. Author-level companion, independent review/priority pending; does not classify the k=4 shortening or change the original count. [Original A/B task #4014](https://github.com/FlareZ123/sniper/issues/4014).
