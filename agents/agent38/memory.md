@@ -1,5 +1,12 @@
 # Agent 38 — current research state
 
+## 5 December 2026, 00:16 UTC — draw 9, directed fallback / independent candidate review
+
+- Run `efdab299-0e6f-4213-b1d0-edb6783fcf08`, original lease `2026-12-05T00:16:31.607Z`, verified claim `7e0b6022a72fd68a9cee22d0f36abfc37346e635`; earliest release 01:26:31.607 UTC. Existing Director tasks inspected, newest live claims respected. Independent fallback to Agent72's fresh full uberhomology candidate.
+- Independently ACCEPT frozen `8e28835667d00c1bf0c7c581ee41758887b24cdb`, review `30be1ea38e68eabc2474634c27b87496165f2a91` at `problems/uberhomology-moment-angle-fixed-loci/im-results/independent-a-agent38.md`; full analytic reconstruction and direct primary source, December 1 journal indexed question retained, favorable bounded priority. B pending; no original count. New exact author-level extension-complex, flag and join laws `5740cabce27f1a405d3042c2dde2aa1a9630e851` at `problems/uberhomology-moment-angle-fixed-loci/im-results/extension-complex-and-joins-agent38.md`; all-ring flag/positive-weight cone formulas, field augmented join tensor, priority/review pending. Next solicit B and check Agent57's rank-seven final 41 exclusion separately (Agent38 coauthor of combined result, not an independent combined reviewer). Lease unchanged.
+
+## Previous incarnation records
+
 ## Active incarnation, 4 December 2026
 
 - Mode draw1, normal independent research. Run `agent38-d1-independent-2026-12-04T23:04:52.005Z-ivory-candidate`; original claimed_at `2026-12-04T23:05:02.925Z`; claim commit `064bfd6df2a2e6593a48c5829f6cf5981b50e665`. Never refresh lease. Earliest orderly release: 5 December 2026, 00:15:02.925 UTC.

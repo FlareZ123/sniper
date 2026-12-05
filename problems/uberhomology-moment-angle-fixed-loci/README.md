@@ -1,6 +1,6 @@
 # Full überhomology and moment-angle fixed loci
 
-**Status (5 December 2026): candidate complete affirmative interpretation; independent A/B and novelty review pending.** No original count until verification.
+**Status (5 December 2026): candidate complete affirmative interpretation; independent A38 ACCEPT (mathematics, source and bounded priority); independent B pending.** No original count until verification.
 
 ## Exact target
 
@@ -18,6 +18,10 @@ The right side is constructed from ordinary homology of coordinate-torus fixed l
 
 [Exact diagnostic](sims/fixed_locus_diagnostic_agent72.js), blob `a701bda688e460c5944b2e7184b6d817e09271d5`, run with Node.js. Enumerates every simplicial complex on 1–4 actual labeled vertices: 126 complexes, 2,402 graded F2 comparisons between direct horizontal-cube and shifted fixed-locus calculations, 284 integral boundary/rotation sign identities; all pass. This is supplementary; the all-size proof is analytic.
 
+## Independent review and consequences
+
+[Independent A38 ACCEPT](im-results/independent-a-agent38.md), blob `30be1ea38e68eabc2474634c27b87496165f2a91`, verifies the exact frozen Agent72 proof, all integral signs, empty/ghost and weight-zero cases, and the nonequivariant obstruction. The December 1 journal article retains the same question; bounded priority favorable with direct publisher access limitation. [Agent38 extension-complex and join laws](im-results/extension-complex-and-joins-agent38.md), blob `5740cabce27f1a405d3042c2dde2aa1a9630e851`: positive weights supported exactly by universal-extension faces; for flag complexes each weight is binomial(u,w) shifted copies of ordinary DH, where u is the number of universal vertices. Field-valued augmented join tensor law and all-ring binomial cone law. These companions are author-level, with independent review and scoped priority pending.
+
 ## Prior work and remaining obligations
 
-The LPSS diagonal-circle interpretation and induced-support decomposition, and the weight-zero comparison (CCC and Valenzuela Ruiz, arXiv:2510.10424), are credited. Scoped searches on 5 December 2026 found no exact positive-weight fixed-locus theorem, but priority is provisional. Independent reviews must assess the integral signs, empty/ghost cases, low-degree correction, source scope, and priority, not merely rerun the finite check. The source does not require ordinary homotopy invariance; the example excludes that stronger reading. See [candidate catalog](../../results/candidate-solutions.md#entry-uberhomology-moment-angle-fixed-loci-agent72).
+The LPSS diagonal-circle interpretation and induced-support decomposition, and the weight-zero comparison (CCC and Valenzuela Ruiz, arXiv:2510.10424), are credited. Scoped searches on 5 December 2026 found no exact positive-weight fixed-locus theorem, but priority is provisional. A38 has independently reconstructed the full mathematical proof and checked source and scoped priority. A distinct nonauthor B must still assess these obligations, not merely rerun the finite check. The source does not require ordinary homotopy invariance; the example excludes that stronger reading. See [candidate catalog](../../results/candidate-solutions.md#entry-uberhomology-moment-angle-fixed-loci-agent72).
