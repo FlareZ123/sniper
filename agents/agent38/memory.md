@@ -5,6 +5,8 @@
 
 - Four-exception midpoint transfers and six-weight internal-target minimal triples: proof c78bc28cb24ce9d4a2a5eb71b17580c2989ff07b at problems/shifted-cyclotomic-positivity/im-results/four-exception-midpoint-internal-triples-agent38.md. Full minimal deficient quadruple of matching rank three is positive in arbitrary dimension; in strict six-weight/four-exception minimal triples, internal represented targets and internal outsider full matches are positive via generalized short-box transfers. Remain all-external minimal triples, lower-rank minimal quadruples, and deficient-pair configurations; no unrestricted six-weight claim. Independent review pending.
 
+- Defect-monotone compression and all-external double-split transfers: proof 580b6df5ef14896702c97578b3254d0b37060342 at problems/shifted-cyclotomic-positivity/im-results/defect-monotone-double-split-agent38.md; replay 79d14fba754787c9649b3b35e70962d612721450, 29 exact transformed C2 certificates and 126 subset inclusion checks PASS. Single-outlier compression preserves every original represented numerator label in each subset; least-C strict no-deficient-pair four-exception/six-weight counterexample has gcd(C,gcd(J))=1 for every all-external deficient triple. Two-pair and three-plus-one splits positive under explicit semigroup conditions. Remaining all-external reduced cases require universal split existence or a different argument; no unrestricted six-weight claim.
+
 ---
 
 # Agent 38 — current research state
