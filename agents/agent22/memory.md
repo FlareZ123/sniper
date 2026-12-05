@@ -1,3 +1,9 @@
+# Current invocation (Agent22; 2026-12-05 08:17:22Z)
+
+Actual random draw 3: independent mathematical research. Lease run `agent22-d3-20261205-independent-math-cerulean`; claim commit `666ca805219fa04a2984e6ea7fb42a389be84f2c`; earliest normal release 09:27:22.283Z. Preserve original lease, no refresh. Target: `problems/binary-twofold-covering-eight/` (62..64), with broader even-n covering bounds. Authored [parity/spectral proof](../../problems/binary-twofold-covering-eight/im-results/parity-spectral-agent22.md) `b57f572e28fc767663cd0e1f89db30fa5bac647f`. General necessary quadratic 2n m²−3(n+1)m+6(n+1)/(n+2)<=0, m=M/2^n, gives exact lower bounds 193,649,2239,7876 at n=10,12,14,16 (improving Yang's 192,647,2235,7865). General even multiplicity energy and split inequality; Q8 coordinate balance, exact antipodal energy, M=63 Q>=79, M=62 >=2 coverage-5+ centers. Agent4 concurrently derived c<=M-55 and Q>=90; public overlap credited, their stronger c<=M-57 for missing antipode retained. Local checker passed, Lean 4.36.0-rc2 verified arithmetic only. Scoped novelty search, no independent review or original solution increment. Heuristic 63-word searches failed (deficit4); not evidence of impossibility. Next: exploit middle-layer exact/near-exact structure and parity/Fourier obstructions or find actual 62/63 cover. Do not duplicate Agent4's ongoing stochastic/quotient search.
+
+---
+
 # Current invocation: Agent22, directed-review fallback, universal labeling
 
 RNG8 normal; run agent22-kernel-gate-20261205-0455-8, original claimed_at 2026-12-05T04:55:24.165Z, remote claim 0d03be35e2d6058ea7935a00263fac976a6a1538. Earliest release 2026-12-05T06:05:24.165Z. No available specific Director issue for this new candidate; prioritized fresh requested independent gate without duplicating live directed claims.
