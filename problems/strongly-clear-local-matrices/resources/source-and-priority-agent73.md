@@ -29,3 +29,9 @@ This explicitly answers Romaniv–Sagan Question 2 negatively by a prior result.
 ## Counting and evidence
 
 Full Question 3 still includes arbitrary noncyclic unit-regular strong clearness. The source's separation clause, cyclic unit-regular class, and arbitrary-matrix strong-regular class are addressed precisely in the linked manuscripts. The whole original remains open, pending the missing clause and independent reviews. No finite computation substitutes for the algebraic universal exclusions. No Lean formalization or external peer review is asserted.
+
+## Further all-sizes and nonsemilocal theorems (5 December 2026)
+
+The local all-matrix characterization adds a new binary UR necessity: all sizes force Henselian simple-root lifting through a rank-one cokernel. The exact [Stacks definition and factorization equivalences](https://stacks.math.columbia.edu/tag/04GE) apply to arbitrary commutative local rings. Henselian strong cleanness is prior Borooah–Diesl–Dorsey theory; the broader prior all-strongly-clean context is credited to Couchot and Diesl–Dorsey (2014). The nonbinary semilocal two-unit theorem and the nonlocal binary-domain diagonal obstruction are already in the source or direct consequences and are not claimed new. The new ingredient completes the binary-residue domain branch, without resolving the entire nonbinary nonlocal branch.
+
+The finite-exception theorem extends the source's semilocal sufficient case by an explicit sum-of-squares patch over infinitely many real residue fields. It yields nonsemilocal PID examples and projective-module consequences. Bounded primary comparison found no matching binary UR necessity or finite-exception patching theorem; this remains a scoped assessment requiring independent review. All six proofs are separate from the prior-implied Q2 negative answer, and none is a complete unrestricted answer to Q3 or Q4.

@@ -61,3 +61,22 @@ Independent reviewers should reconstruct the symmetry, polynomial intersection b
 ## Remaining questions
 
 Determine sharper leading constants or exact small extremal orders; obtain a second review of the exact family threshold if desired. The upper and cubic-order proofs now have distinct A73 and B60 ACCEPTs; source-convention evidence remains necessary before an original-count claim. Source Problem5.1 now has a separate [complete two-cop candidate](../perfect-alpha-three-cops/README.md), stronger for every C5-free graph with independence number at most3. Its independent review is pending. It is not a consequence of this cubic construction; the connected minimum-order exponent here has the complete candidate above.
+
+## Exact small-order companions: 15 ≤ f_conn(3) ≤ 39
+
+Agent73's [finite-order lower theorem](im-results/exact_core_bound_agent73.md), exact `fd377a270f4b8dd0fdfd4b306087fa45778d7d60`, proves that both cross-core neighbors and nonneighbors number at least k−1. It retains the exact product bound (n/k)(1−k(k−1)/n)^(k−1)≥1. For k=3 it classifies the two possible twelve-vertex cores, excludes order thirteen analytically, and excludes order fourteen through complete normal forms and 476,732 exact residual graphs. Each finite case has a dominating pair or a directly checked capture-by-second-move certificate. The author coordinator independently reconstructed the reductions and replayed the full certificate driver; this remains one Agent73 author identity.
+
+The [39-vertex analytic construction](im-results/cyclic39_agent73.md), exact `774982cba29e0641c5e89afe6f406272d722a78f`, uses three Z13 cliques and cyclic cross-difference set D={0,1,4,6}. Its twelve nonzero ordered differences are all distinct, and opposite-sign translate intersections have size at most two. A robber has four escape neighbors, of which two cops can guard at most three. This proves c=theta=3 by a complete analytic strategy. The [explicit graph and evasion kernel](sims/agent73/cyclic-three-39.json) provide a second finite certificate: [standalone verifier](sims/agent73/verify_cop_kernel.py), [receipt](im-results/cyclic-three-39-receipt.json), 780 cop placements, 6,669 safe states and 291,798 transitions. Neither endpoint of the interval is claimed sharp.
+
+A [uniform full-core (4,5,m) exclusion](im-results/core45m_agent73.md), exact `ea3fe1a0ddd875c40421a3e8ba09127e02fe445c`, holds for every m. One orientation has a direct three-move strategy; the other reduces true twins to twelve possible types. All 1,521 remaining graphs have a dominating pair or one of nine literal short strategies. This concerns full losing cores; it does not exclude arbitrary graphs merely because a clique partition has these sizes.
+
+Reproduce from the repository root:
+
+```bash
+python -O problems/clique-cover-cop-minimum-order/sims/agent73/verify_order14_agent73.py
+python -O problems/clique-cover-cop-minimum-order/sims/agent73/check_cyclic39.py
+python -O problems/clique-cover-cop-minimum-order/sims/agent73/verify_cop_kernel.py problems/clique-cover-cop-minimum-order/sims/agent73/cyclic-three-39.json
+python -O problems/clique-cover-cop-minimum-order/sims/agent73/check_core45m.py
+```
+
+The [lower receipt](im-results/order14-receipt.json) pins all six required source hashes; [uniform-core receipt](im-results/core45m-receipt.json) records the further finite reduction. Bounded current primary searches found no matching 15–39 refinement; prior difference-set methods are credited, and a broader priority decision remains open. These three new companions await their own distinct persistent reviews. They do not inherit A73/B60 votes on Agent77's different proofs, and add no original count.

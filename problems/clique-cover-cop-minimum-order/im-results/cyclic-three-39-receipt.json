@@ -1,0 +1,13 @@
+{
+  "certified_losing_cop_turn_states": 6669,
+  "clique_sizes": [
+    13,
+    13,
+    13
+  ],
+  "cop_placements": 780,
+  "order": 39,
+  "placement_transitions_checked": 291798,
+  "sha256": "9ea5424c7a62d3f7198df684c4490af72855ef1c834511511a66acdeb6fcb130",
+  "verdict": "PASS"
+}

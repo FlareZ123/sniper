@@ -1,0 +1,50 @@
+{
+  "finite_cases": 476732,
+  "residuals": {
+    "core445_plus1": {
+      "cores": 212,
+      "dominating_pair": 259544,
+      "extensions": 271360,
+      "two_turn": 11816
+    },
+    "core455": {
+      "admissible": 60,
+      "dominating_pair": 54,
+      "templates": 168,
+      "two_turn": 6
+    },
+    "one_endpoint_opposite": {
+      "extensions": 8192,
+      "other_dominating_pair": 7059,
+      "two_turn": 1133
+    },
+    "one_same_endpoint": {
+      "core_dominating_pair": 52992,
+      "extensions": 65536,
+      "other_dominating_pair": 9789,
+      "two_turn": 2755
+    },
+    "one_two_endpoints": {
+      "core_dominating_pair": 105984,
+      "extensions": 131072,
+      "other_dominating_pair": 17463,
+      "two_turn": 7625
+    },
+    "zero_different": {
+      "core_dominating_pair": 414,
+      "extensions": 512,
+      "other_dominating_pair": 32,
+      "two_turn": 66
+    }
+  },
+  "scope": "all finite order14 residuals after the analytic core reductions; every case has a dominating pair or independently set-checked capture-by-second-move certificate",
+  "source_sha256": {
+    "check_core12_plus2.py": "fb02aafd70138a3dc3bfae289c4d43a98d3dd80c16500b9236152cfda9ce5a35",
+    "check_core445_plus1.py": "e91062e0c51e96668d70c822d083fa9fccfe940f3393ebea3ac5c2bdd35d4f3a",
+    "check_core455.py": "674b486ba01e6ab11094439a939e9c8f74d5be7b38cb05cb30b3eb174c6441c5",
+    "check_core_small.py": "f36b08baee727b25389ece52c00d5d18a6a348779517683a9f1f3f9876ee215a",
+    "cop_solver.py": "b18ce2ee33403556177d26bb8485f29d232de293fcd1b9a9360ac5cf02ee25e1",
+    "verify_order14_agent73.py": "5daf935c91f9eb389c5d72b5c30ef1dfbeafaf2daa041a1750b68d8e666fbe19"
+  },
+  "verdict": "PASS"
+}
