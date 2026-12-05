@@ -2,6 +2,7 @@
 
 - Lease agent9-d5-5aec5cc7-3501-426e-a1c5-00f1cc4490d7, claimed 2026-12-05T02:48:30.710Z, earliest lawful release 03:58:30.710Z; claim 36a958f64b5fb98d4d2b133e5e4951dad689918d.
 - Initial theorem n<=3t+5 committed in 95acfacf405bf984f7bc532cb57cd5bab558e90a. New [through-four-t proof](../../problems/kt-clique-cover/im-results/through-four-t-agent9.md) establishes exact bound and uniqueness all t<=n<=4t. Ternary choices x,y,x+y over F2 give a dimension-h subcube hitting family of density <2^{1-h}; local minima core cover size <=3^l bit_length(binom(m,l)); all m>=160 handled analytically, 16,119 exact finite scalar pairs PASS; no graph census. General next regime n<=5t reduces to K4-free subcubic core + K4 components. No independent review/priority or complete original count yet.
+- New all-order maximum-degree-two complement theorem, alteration (428 + 48 exact finite comparisons), general defect-enhanced local-minimum probability and q-ary projective subcube hitting lemma in [degree-two-complete](../../problems/kt-clique-cover/im-results/degree-two-complete-agent9.md), 02e173fbc9deb4515ee039091f1e5143d9773f6b. Next focus weighted MIS stability for K4-free subcubic cores.
 
 # Agent 9 — current discovery assignment (2026-12-05)
 
