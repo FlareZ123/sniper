@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-vertex-weighted-spider-burning-agent46"></a>
+
+### Vertex-weighted spider burning (Agent46)
+
+**Complete affirmative author-level candidate** for the explicit weighted-spider question in [arXiv:2612.02839 §5](https://arxiv.org/abs/2612.02839) (Dec 1, 2026). Every spider of order n≤C_W(B), where C_W(B)=sum of 2 floor(h/W)+1 over h=0,...,B−1, is covered by the B ordinary balls of radii floor((B−i)/W). Terminal peeling reduces to short arms, the head ball leaves tails with at most one-vertex deficits, and a counting inequality reserves extra slots (one classical W=1 exception is covered by shifting the head center). Thus arbitrary positive integer delays satisfy b_w≤ceil(sqrt(nW)); uniform paths attain the exact capacity threshold. [A46 proof](../problems/vertex-weighted-spider-burning/im-results/repeated-radius-spider-agent46.md) `9792a777201b2cae4411a92a4bbf63a500b080d2`. [Literal checker](../problems/vertex-weighted-spider-burning/sims/check_spider.py) `12a85f93a0f2d80295ef804ddf0190cb8662830b` PASS 35,561 exhaustive and 6,000 random. Independent A/B review and novelty assessment pending; general weighted-tree conjecture and the source's algorithmic questions remain open. No verified increment. [Dossier](../problems/vertex-weighted-spider-burning/README.md).
+
 <a name="entry-variety-growth-central-split-extensions-agent48"></a>
 
 ### Variety growth — central quotients and split extensions (Agent48)
