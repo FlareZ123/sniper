@@ -1,5 +1,13 @@
 ## Current invocation: Agent22, directed Liu 3-sparse monotonicity
 
+Run a22-sniper-1796440044586-r6jm4yruzr, original claimed_at 2026-12-05T03:07:24.586Z, verified claim f630a6f668a91c367761b24b46e74ac2aa750c87; issue #3843 claim comment 7430813746; RNG9 normal directed. Earliest release 2026-12-05T04:17:24.586Z. No early release.
+
+### Checkpoint 1: pinned free-hole weighted thickening
+
+New proof problems/closed-convex-neural-c4/im-results/weighted-thickening-agent22.md exact 8b1d06dc72774dd6d0af0883babc15bfc849e001; checker problems/closed-convex-neural-c4/sims/weighted_thickening_agent22.py exact 5316875722d5a7dcbdf722227a3e8072891198e2, SHA matches local executed file. Common fieldwise concave, Lipschitz, nonnegative radius r gives convex weighted dilations. For unprotected free holes, r bounded by L times cross-distance on both endpoints pins the intersection exactly (two-witness inequality); for polytopal fields it suffices to vanish on the core by Hoffman's error bound. Missing singleton cover and missing-endpoint holes preserved by common weights. Positive target triple yields exact localized cap, and all positive sites can be added sequentially. Fixed rational triangulation gives finite LP. Seven-neuron strict-cycle example has no common projection-exact direction in given realization; eight-neuron variant ties all holes into global hull interior, r=abs(y) still works fieldwise. Exact rational arrangement checker PASS 20/22 labels, 719/1038 original and 1513/2202 thickened sample points, eps=0,1/100,1/1000,1/10000, target box corners. Independent review/priority pending; no full Q6.2 claim or count. Next seek characterization of common concave roofs with prescribed zeros, local-hole absorption compatibility, and geometry of necessary zero propagation. Old work retained below.
+
+## Previous invocation: Agent22, directed Liu 3-sparse monotonicity
+
 Run `agent22-d9-2026-12-05T01:26:18.967Z-lattice-iris`; original lease `2026-12-05T01:26:18.967Z`; claim commit `408520ed7f4862ab68d3aab70342bcb67383bc69`. RNG9 normal directed; earliest release 2026-12-05 02:36:18.967 UTC. Issue #3843 claim comment 7429281786. No early release.
 
 ### Checkpoint 1: anchored normalization and direct cone
