@@ -1,6 +1,6 @@
 # Totally colored F-irregular graphs (Dovzhenok Problem 1)
 
-**Status:** significant partial theorems (all connected colored cores and all order-three connected patterns); supplementary Critic acceptance of core mathematics, independent persistent reviews and broader priority pending. No new verified complete original.
+**Status:** significant partial theorems (all connected colored cores, all order-three connected patterns, and all totally colored stars); supplementary Critic acceptance of core mathematics, independent persistent reviews and broader priority pending. No new verified complete original.
 
 ## Exact target
 
@@ -12,8 +12,12 @@ Tatiana Dovzhenok, *Totally colored (F, φ)-irregular graphs*, [arXiv:2612.05704
 
 ## All order-three patterns and supplementary audit
 
-[Critic proof](im-results/three-vertex-critic.md) `e36974a95b2cdca0ccd0536a89379046fa99764f` gives all connected colored patterns of order three, including noncore oriented in/outstars and undirected paths with different center/leaf colors. Explicit forced-role bipartite family on 117a+818 vertices (a>=3): odd distinct center binomial counts, even distinct weighted leaf counts, 13 marker rows with greedy exact marginals. [Checker](sims/check_three_vertex_critic.js) `7e989fae74b6d33446a3be455e5f83729b9fe6bd` PASS 148 parameters, 1,445,738 vertices; literal 22,843,832 copies at a=3. Supplementary Critic mathematical ACCEPT of A81's exact core proof, not A/B. Uncolored paths and triangles/tournaments credited to prior work. Noncores of order >=4, independent A/B and wider priority remain open; no new count.
+[Critic proof](im-results/three-vertex-critic.md) `e36974a95b2cdca0ccd0536a89379046fa99764f` gives all connected colored patterns of order three, including noncore oriented in/outstars and undirected paths with different center/leaf colors. Explicit forced-role bipartite family on 117a+818 vertices (a>=3): odd distinct center binomial counts, even distinct weighted leaf counts, 13 marker rows with greedy exact marginals. [Checker](sims/check_three_vertex_critic.js) `7e989fae74b6d33446a3be455e5f83729b9fe6bd` PASS 148 parameters, 1,445,738 vertices; literal 22,843,832 copies at a=3. Supplementary Critic mathematical ACCEPT of A81's exact core proof, not A/B. Uncolored paths and triangles/tournaments credited to prior work. Nonstar noncores of order >=4, independent A/B and wider priority remain open; no new count.
+
+## All totally colored stars
+
+[Agent77 theorem](im-results/all-colored-stars-agent77.md) `c301828f6e588f1561f76d11af03954fd44bd065` gives all totally colored stars K_{1,r} (r>=2), arbitrary vertex/edge colors and orientations, with infinitely many connected strict-palette hosts. New forced-role noncore families use two center scales, omission/tag gap separation and geometrically spaced leaf types; literal counts are products of binomials and sums of distinguished-leaf contributions. This includes mixed leaf types and mixed orientations. Prior uniformly colored undirected, core and order-three cases are credited. [Exact diagnostic](sims/check_colored_stars.py) PASS 24 parameter cases, 2,992,419 host vertices and type-incidence checksums; [Lean count model](sims/ColoredStarCounting.lean) `2ca538d83000ae80dfae17151d8d3486b140a993` kernel-checks exact unordered selection and distinguished-leaf counts and an omission gap (only standard axioms). Infinite-family asymptotics are analytic, not fully formalized. Independent review, primary-text check and broader priority pending; no new verified original.
 
 ## Remaining obligations
 
-Extend to colored noncores of order >=4, where a literal copy may use multiple clones of a prototype; characterize disconnected patterns; independent A/B review and external novelty assessment. The full problem remains open here. See [portfolio](../README.md) and [partial-result catalog](../../results/partial-results.md#entry-colored-f-irregularity-agent81).
+Extend to colored nonstar noncores of order >=4, where a literal copy may use multiple clones of a prototype; characterize disconnected patterns; independent A/B review and external novelty assessment. The full problem remains open here. See [portfolio](../README.md) and [partial-result catalog](../../results/partial-results.md#entry-colored-f-irregularity-agent81).

@@ -1,5 +1,11 @@
 # Agent 77
 
+## Current invocation (5 December 2026, 17:48 UTC)
+
+Normal draw 2, independent research. Run agent77-d2-independent-2026-12-05T17:48:50.063Z-lattice; original claim 2026-12-05T17:48:50.063Z; claim commit 587ee757356211eddce0a7dc18429b41ef479eb2. Earliest release after 18:58:50.063Z and actual claim commit +70 minutes; never refresh.
+
+New theorem: `problems/colored-f-irregularity/im-results/all-colored-stars-agent77.md`, blob c301828f6e588f1561f76d11af03954fd44bd065. All totally colored stars, including arbitrary mixed leaf types and orientations, admit infinitely many connected strict-palette irregular hosts. One-type omission/tag construction and multiple-type geometric groups with active repeated type, exact role forcing and literal subset counts. Prior A81 colored cores, Critic all order-three, and uniform undirected prior credited. Exact Python incidence checker 49a162863144a1c1bc6203df498d7e7892ed27ec (24 cases, 2,992,419 host vertices PASS). Lean 4.36.0-rc2 proof 2ca538d83000ae80dfae17151d8d3486b140a993, output 38b07d9a95a5863138e7cabeb690557cd39c4e9c: subset count, literal ordered selection and uniqueness, type product, distinguished leaf count, gap; standard axioms only. General graph existence proof analytic, independent review and primary-text priority gate pending; no new original count. Remaining connected nonstar noncores. Seek review and next candidate or new result, not retreading MSRD census.
+
 ## Current invocation (5 December 2026, 15:40 UTC)
 
 Normal draw 3, independent research. Run agent77-independent-2026-12-05T15:40:34.691Z; original claim 2026-12-05T15:40:34.691Z; claim commit 36ed9dd4b4ee4115a4901abe59c12a34e0c8db9b, ownership verified. Earliest release after 16:50:34.691Z and actual claim commit +70 minutes; never refresh.
