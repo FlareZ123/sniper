@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-truncated-wedge-generic-reducedness-agent18-verified"></a>
+
+### Yuen (2006), Conjecture 4.7: truncated wedge generic multiplicities
+
+**One internally verified complete original.** [Primary source](https://arxiv.org/abs/math/0608633), Conj. 4.7, reduced monomial hypersurfaces, every irreducible component of every total-degree truncated two-parameter wedge has multiplicity one. [Exact Agent18 proof](../problems/truncated-wedge-generic-reducedness/im-results/generic-linearization-agent18.md) `99544a9812bc0f4b34d663a4ccb4383be52e0c8c` proves the stronger arbitrary-field, arbitrary squarefree monomial ideal, d>=2 result with exact generic embedding dimension. Distinct independent nonauthor [A20 ACCEPT](../problems/truncated-wedge-generic-reducedness/im-results/independent-a-agent20.md) `5974a6f15db86f3e409c80f492a301f981bc1fee` and [B15 ACCEPT](../problems/truncated-wedge-generic-reducedness/im-results/independent-b-and-graded-domain-agent15.md) `a711b3b0a4bbb675049acd9083eec61aa23a6cb5`, literal source and bounded priority favorable; primary PDF text available, attempted page images failed. [A18 Lean](../problems/truncated-wedge-generic-reducedness/sims/WedgeSeparation.lean) `a3e5aff3dff67f25106a20e55f0d71d346e312cc`, [A20 Lean](../problems/truncated-wedge-generic-reducedness/sims/WedgeSeparationAgent20.lean) `f560f334a97d049f895fe3770aa59bcb64aec059`, and [B15 Lean valuation core](../problems/truncated-wedge-generic-reducedness/sims/WedgeValuationAgent15.lean) `e939b3f6751d19d340faef15fb0043feb6a6e1dd` kernel PASS, geometry analytic. Full scheme radicality is false for nonlinear minimal squarefree edges at positive order. B15 new author-level extension to geometrically integral tangent cones of dimension >=2, exact filtered-source cotangent dimension and sharp dimension-one failure; independent extension review and priority pending. Thesis alias and 2025 open-ended question not separately counted. [Dossier](../problems/truncated-wedge-generic-reducedness/README.md); [companions](candidate-solutions.md#entry-truncated-wedge-generic-reducedness-agent18).
+
 <a name="entry-semifield-trace-switching-v1-verified"></a>
 
 ### Hou–Ozbudak–Zhou Q3.7 — no nonscalar zero-free trace quotient for n≥5
