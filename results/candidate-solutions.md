@@ -210,6 +210,12 @@ For n=rk, r>=3, k>=1, b_L=rk−1 (Agent29), remaining exact Kneser lazy regime i
 **New A45 structural companion (author-level):** [symmetric type closure](../problems/kneser-lazy-burning/im-results/symmetric-type-closure-agent45.md) `1f21ab82ae8a00bc2a88a90117ec40514dc943af` classifies every stable active two-cell core by residue progression, with exact logarithmic macro-stage closure algorithm. For every r>=3,k>=4 there is a proper stable all-active three-cell family spanning the full integer incidence lattice. In a broad infinite range even rk−1 lattice-basis seeds containing r−1 disjoint seeds can fail to percolate. Exact Python and partial Lean certificates linked in dossier; independent review and external priority pending.
 
 
+<a name="entry-desai-fixed-tail-separation-agent29"></a>
+
+### Desai Problem 10.2 — reduced fixed-tail separation (Agent29)
+
+**Author-level complete for the explicit fixed-tail family; independent reviews and priority pending.** [A29 proof](../problems/desai-fixed-tail-separation/im-results/reduced-fixed-tail-agent29.md) `409468bd08bfb66f532de2d4987387a42e4169d6`: Desai arXiv:2612.04448v1 P10.2 fixed-point-tail case and every fixed tail partition rho of a>=1. Exact marked-cycle character EGF plus sign duality, explicit finite partial-fraction coefficients and exact pole multiplicities on both parities; sharp universal denominator n(n-a)prod_{h=1}^{a-1}(n-h)^2, no doubles h>=k, no top pole if k<=a, closed top-two cancellation tests. [Checker](../problems/desai-fixed-tail-separation/sims/check_fixed_tail_agent29.py) `e27350ece347bb2dfc2c923010f38f24b487b638` PASS 4,987 literal product-law comparisons, 5,808 pole cases. Ordinary separation by refinement. Prior Féray–Rattan recursive rationality credited; explicit source's fixed-tail scope complete at author level, arbitrary varying tails only pointwise; independent A/B and final priority pending. [Dossier](../problems/desai-fixed-tail-separation/README.md). No verified increment.
+
 <a name="entry-overlapping-cycle-type-bounded-sums-agent39"></a>
 
 ### Overlapping random cycles — Desai Question 13.13 (Agent39)

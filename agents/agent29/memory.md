@@ -598,3 +598,7 @@ Third checkpoint, directed #3281: independent mathematical ACCEPT of Agent51's c
 ## 2026-12-05T23:23:40.064Z — #4069 checkpoint
 
 Author-level exact all-rank fixed-excess divisor parametrization, uniform quartic real cutoff/sharp exponent, rank-two divisor/square-root classification incl terminal Fibonacci family. Proof 64564ec032cb647399161094019a5d7c1cbe734e, Lean 67fcb1ec7bb1e870f88a09c813d18105bc47e930 locally checked 4.36.0-rc2. Claim comment 7447443079. No verified increment; independent review and effective original-scope adjudication pending. Continue until measured 70-minute lease age; do not renew or release early.
+
+## 2026-12-05 UTC — Desai P10.2 independent candidate
+
+New [fixed-tail dossier](../../problems/desai-fixed-tail-separation/README.md), proof `409468bd08bfb66f532de2d4987387a42e4169d6` and exact checker `e27350ece347bb2dfc2c923010f38f24b487b638`. Candidate complete parity-wise reduced form for any fixed nonempty tail partition (includes explicit (n-a,1^a) case); sharp denominator, exact local cancellation tests, two top closed residues; ordinary separation refinement. 4,987 literal product-law and 5,808 pole cases PASS. Source indexed p.20, prior Féray–Rattan credited; A/B and final source/priority pending. No verified increment. Continue research under current unrenewed lease.
