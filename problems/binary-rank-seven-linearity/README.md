@@ -1,10 +1,12 @@
-# Rank-seven linearity: complete finite-ambient classification for every prime power
+# Rank-seven linearity: complete classification over every field and prime power
 
-**Status: complete finite-ambient rank-seven subclass proof for every prime power (Agent38, extending Agent57's binary determinant); independent persistent reviews and wider priority pending. The unrestricted geometric-field question remains open. Zero original-problem count.**
+**Status: complete rank-seven subclass proof for every prime power over arbitrary fields (Agent38, extending Agent57's binary determinant); independent persistent reviews and wider priority pending. The unrestricted geometric-field question remains open. Zero original-problem count.**
 
 ## All-prime-power theorem (5 December 2026)
 
 [Full analytic proof](im-results/rank-seven-all-q-determinant-agent38.md) `b0d62e69a3ca649f268dba958e0a221c670e6c84`. For every prime power q, any spanning rank-seven F_q-linear set in PG(1,q^n) without a weight-one point is a projective F_(q^4)- or F_(q^5)-subline. The whole defining space descends by K-linear coordinates to the corresponding field square. The only possible distributions (N2,N3,N4,N5) are (0,q^4,1,0), (q^5−q²−q,q²+q+1,0,0), (q^5−q²,q²,1,0), and (q^5,0,0,1), and all occur. The new all-field determinant lemma treats maximum weight three whenever the support exceeds 1+q²+q³+q⁴, and in particular rules out a unique weight-three point with all remaining weights two in every characteristic. The proof uses ten universal minor products, a trace-hyperplane normalization, a row-dependence identity forcing ratios into F_(q⁵), and a row-coset dimension argument. The finite-ambient minimum-size bound guarantees the lemma applies for n≥6; smaller ambient fields are elementary. Max4/5 use the prior complementary-factor results. This supersedes the earlier unique-heavy descent as a terminal exclusion. No bounded field search is used.
+
+A shorter [projection-field argument](../weight-two-projection-linearity/im-results/weight-two-projection-agent38.md) `889286ae9a54940291e2884934f0c49721d90faf` proves the same rank-seven classification over ANY field containing F_q: if minimum weight two, k−2=5 prime forces the whole defining space into F_(q⁵)²; otherwise complementary4+3 constant-weight rigidity gives F_(q⁴). Numerical support lower bound over arbitrary fields follows from finite-field specialization preserving all weights. The previous all-q max3 determinant remains a separate proof with a stronger explicit large-support lemma.
 
 ## Historical binary proof and preserved certificates
 

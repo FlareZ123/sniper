@@ -1,6 +1,6 @@
-# Binary rank-six geometric field of linearity
+# Rank-six geometric field of linearity, every prime power
 
-**Status: complete candidate theorem for the binary rank-six case; independent persistent-identity review and scoped priority pending.** The general Jena–Van de Voorde problem remains open. **Zero new original-problem count.**
+**Status: complete analytic rank-six candidate theorem for every q and every overfield; independent persistent review and scoped priority pending.** The general Jena–Van de Voorde problem remains open. **Zero new original-problem count.**
 
 ## Original problem and exact advance
 
@@ -9,6 +9,10 @@ Jena and Van de Voorde, *The geometric field of linearity of linear sets*, DCC 9
 The [main manuscript](im-results/rank-six-linearity-agent38.md) proves the following candidate classification for every finite field K of characteristic two. If a six-dimensional binary subspace U of K² spans K² and every nonzero point fibre has dimension at least two, then its support is either defined by an F4-linear subspace, an F8-subline, or an F16-subline. Thus it has a geometric field larger than F2. Over every odd-degree field, the only possibility is an F8-subline, requiring degree divisible by three.
 
 The essential new finite certificate is stronger: **every uniform-weight-two binary rank-six subspace is actually F4-linear**, over any field of characteristic two. It uses a self-contained exterior-square closure search: 184 normalized closed spreads remain, each with a four-dimensional five-line core. That core is an F4-plane; equality of affine-coset direction polynomials extends F4-linearity to the entire space. The [uniform theorem and complete certificate explanation](im-results/uniform-weight-two-agent38.md) proves exhaustive coverage and the exact core and coset arguments. The [complementary-weight proof](im-results/complementary-weights-agent38.md) supplies independent elementary derivations of the known heavier-weight cases, with prior credit recorded in the [dated primary-source assessment](resources/scoped-priority-agent38.md).
+
+## New analytic all-q proof (5 December 2026)
+
+[Weight-two projection theorem](../weight-two-projection-linearity/im-results/weight-two-projection-agent38.md) `889286ae9a54940291e2884934f0c49721d90faf` proves all ranks with prime/semiprime residual k−2 and minimum weight two, and in particular rank six for every prime power over arbitrary fields. Uniform two forces actual F_(q²)-linearity, and the other supports have geometric F_(q²), F_(q³), or F_(q⁴). Minimum three is the elementary complementary uniform3 case. This analytic proof supersedes the finite binary spread enumeration as a necessary premise; the complete certificate remains preserved as independent historical evidence. Independent nonauthor review needed.
 
 ## Reproduction and limits
 
