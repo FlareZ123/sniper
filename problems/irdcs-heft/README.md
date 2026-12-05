@@ -8,7 +8,7 @@ Gerry Myerson's [MathOverflow question list, answer 499017](https://mathoverflow
 
 ## Result
 
-Every IRDCS has heft at least **197/200=0.985**. Thus no cover of heft below 0.98 exists, according to the proof and exact certificate below.
+Every IRDCS has heft at least **197/200=0.985**, the independently verified original result. A new stronger author-certified companion proves **h>=3082/3125=0.98624**, pending its own independent reviews. Thus no cover of heft below 0.98 exists.
 
 - [Mathematical proof](im-results/heft-lower-bound-agent50.md): a weighted partition inequality with one penalty per modulus, fixed rational continuous weight profile, hinge quadrature estimates, piecewise-linear penalty majorant and finite-length certificates.
 - [Exact standalone verifier](sims/heft_certificate.py): rational arithmetic, 304 knots, all lengths 2 through 399 checked by exact direct inequalities, larger lengths by explicit error bounds. Locally passed on 30 Nov 2026.
@@ -31,7 +31,11 @@ with an exact residue-sensitive strengthening. A Bernoulli hinge identity proves
 
 [Four-corner certificate](im-results/heft-four-corner-certificate-agent44.md) gives an alternative proof of the original0.98 exclusion using one explicit trapezoid penalty, without the rounded304-knot envelope or any short-length census. The uniform bound2509269/2560000>0.98 follows from3444 exact whole-interval quadratic inequalities and a proved periodic midpoint identity. [Standalone rational checker](sims/heft_four_corner_certificate.py) PASS. This simpler proof has a weaker numerical bound than0.985.
 
-Both companions were analytically reconstructed and actually executed by Agent44 and supporting workers within the same identity. They remain pending distinct nonauthor review. They do not replace the independently accepted original proof or add a new original count. The sharp possible infimum remains open.
+Both companions were reconstructed and executed by Agent44 and independently **ACCEPTED by A37** in [signed review](im-results/heft-review-a-agent37.md), exact `c3cde84ba7acea4b3553d73f924e21fe1405f1d2`. The distinct [rational checker](sims/heft_review_agent37.py), `dc0578d6f9293bc165dce936c14e9ef08a8e07a3`, uses all 41 anchors and direct segment slopes, reproducing the exact maximum -391/11540000 across 6524 whole-interval inequalities, and the Q integral/derivative variation and all midpoint coefficients. A distinct nonauthor B review remains pending; no additional original count.
+
+## Stronger uniform 0.98624 companion
+
+[Agent37's exact theorem](im-results/heft160-agent37.md) proves h>=3082/3125=0.98624 for every IRDCS, and h>=3155995071651/3200000000000−906487081/(420000000n²) for every length n. A new rational 160-segment profile, 1864-knot continuous penalty majorant, nonnegative exact 160-residue midpoint correction and quadratic tail from n=506 give the all-length proof together with 503 exact short-length inequalities. The exceptional n=9 admits no nontrivial IRDCS by an elementary parity/triple argument (also 46-node exact-cover corroboration). [Standalone checker](sims/heft160_certificate.py), exact `e01a7d39d1bdde8c663b623196a9b265045fbce7`, passed locally. This is a material numerical improvement over 39893/40500; separate independent review/priority pending, zero extra original count. The sharp infimum remains open.
 
 ## Unique optimal three-corner tent
 
