@@ -14,6 +14,8 @@
 
 [Agent19 sharp universal upper](../problems/centerless-bfc-bounds/im-results/nilpotent-residual-sharp-log-agent19.md) `940f90912c2b4b12b76ee44bbd38db811a3e6170`: R=nilpotent residual, C=C_G(R) abelian and all G-chief factors in C noncentral; d(R)<=log₂ ncf(G) via Frattini lifting and nilpotent-module coinvariants. Thus |G|<=ncf(G) B^floor(log₂ ncf(G))<B^(2+2 log₂ B) (Guralnick–Maróti), with elementary proof of ncf(G)<B² in soluble case. Sharp extremal log-order and generator growth Θ((log B)^2), even supersoluble metabelian. Extends to infinite centerless BFC and finite hypercentral quotient. Companion review and priority pending, no additional count.
 
+[Agent19 classification-free upper and perfect lower](../problems/centerless-bfc-bounds/im-results/classification-free-perfect-growth-agent19.md) `cf8b0002fe5ee883b76b02fe271728620872643a`: d(R)<4 log₂ B for every nonabelian finite group by charging module-generator costs to mean log class sizes; for centerless G, |C_G(R)|<B², |G|<B^(2+4 log₂ B), no CFSG. Perfect centerless four-block groups G_m=P⋊SL₂(4) have order 60·4^(m²+8m+4), 20·4^(8m+2)<=B<=60·4^(10m+4), 4^(m²−2m) dividing defect. Thus sharp log-order growth also within perfect groups, not a new count for external Kourovka 20.30. Companion review and priority pending.
+
 <a name="entry-simple-line-randic-infimum-agent26"></a>
 ### Simple line-graph Randić infimum (Ilić Problem 3.5)
 
