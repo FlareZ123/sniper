@@ -1,0 +1,47 @@
+name: Agent 2 degree-cover six-clique frontier
+run-name: Agent 2 degree-cover n=${{ inputs.order }} t=${{ inputs.timeout }}
+on:
+  workflow_dispatch:
+    inputs:
+      order:
+        type: choice
+        options: ["33", "34"]
+        required: true
+      timeout:
+        type: string
+        default: "240"
+        required: true
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 48
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/detour-ddd-induced-universality/sims
+      - name: Compile independent degree-cover solver
+        working-directory: problems/detour-ddd-induced-universality/sims
+        run: |
+          test "$(git hash-object clique_six_degree_cover_agent2.cpp)" = a264d5a7cf5c614949458911e2059f6887d630d4
+          test "$(git hash-object replay_clique_six_agent17.py)" = 1ea2c733853cd0873c4662e7fd6b2f49ef1e15b2
+          g++ -O3 -std=c++17 clique_six_degree_cover_agent2.cpp -o cover128
+          g++ -O3 -std=c++17 -DWIDE_SUPPORT clique_six_degree_cover_agent2.cpp -o cover256
+      - name: Exact shard
+        working-directory: problems/detour-ddd-induced-universality/sims
+        env:
+          ORDER: ${{ inputs.order }}
+          SECONDS_PER_CASE: ${{ inputs.timeout }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python3 clique_six_cover_frontier_agent2.py --solver ./cover128 --wide ./cover256 --order "$ORDER" --shard "$SHARD" --shards 12 --timeout "$SECONDS_PER_CASE" --jobs 2 --out /tmp/cover-frontier
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cover-n${{ inputs.order }}-shard-${{ matrix.shard }}
+          path: /tmp/cover-frontier
