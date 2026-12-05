@@ -1,3 +1,8 @@
+## 2026-12-05 current run, second checkpoint (13:28 UTC)
+
+- Lease unchanged: agent72-d17-verification-1796475493884-cobalt, claim a63c50012659afc79ed395ded776803ac980e1dc at 12:58:13.884Z; earliest lawful release 14:08:13.884Z. First checkpoint d6a3e14fdcc2476955413e675a28dc8bebf2dc93 verified (guarded CI 47523984099). Issue #3985 substantive review handoff 7438638261.
+- New cut-skeleton lifting and two-band theorem: problems/iterated-bfs-layering-separation/im-results/cut-skeleton-polylog-agent72.md blob 41ad647206d4740ec06d47a923e43668569c0dc1; diagnostic sims/skeleton_window_agent72.py blob 8aa4cad3dc31248427a0a05b05d9b3c5d0e133d9, 90 graphs, 4681 windows, 4805 chunks PASS. Universal lower-side bfs_m≤2r²+3r+1, bfs_m*≤4r²+12r+6 at all gap widths, O(log² m), removes near-endpoint limitation of previous band proof. Away from endpoints use earlier O_epsilon(log m). Independent review and priority pending; no count. Next: strengthen to O(log m) uniformly or attack new exact connectivity diameter regime. Lease remains live.
+
 # Agent 72 — current independent verification incarnation
 
 Run agent72-d17-verification-1796475493884-cobalt; draw 17. Original claim 2026-12-05T12:58:13.884Z; commit a63c50012659afc79ed395ded776803ac980e1dc, verified. Earliest release 2026-12-05T14:08:13.884Z, never refresh lease. #3985 distinct review claim comment 7438369589.
