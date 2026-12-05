@@ -103,3 +103,50 @@ It follows either by normal ordering using (5), or by pairing both sides with fi
 ## 5. Evidence and limits
 
 The accompanying exact checker [base-change-agent70.py](../sims/base-change-agent70.py) passed 381 exact duality, Gram and weighted-elimination identity/sign checks (d=1..5, finite diagnostic ranges), 36 q-commutation identities, and the normalization obstruction. These are replay checks; sections 1–3 are all-index proofs. Section 4 is an exact reformulation, not a sign certificate. The unrestricted B-polynomial central TN, and hence the full divided mixed A=0 assertion of #1303, remain unresolved. Independent review and scoped novelty checks pending; no original-problem count change.
+
+## 6. Exact support and leading valuation of every base-change minor
+
+The elimination network of section 1 proves an exact strengthening, with no numerical sign tests. For increasing equal-length lists K,N of nonnegative indices, the minor T[K,N] is nonzero if and only if
+
+    n_a <= k_a <= d n_a    for every aligned pair a.                  (8)
+
+In that case its exact r-adic valuation is sum(K)-sum(N), with strictly positive leading coefficient. To see the necessity directly in the network, let stage i be the inverse of the elimination at row i. It consists of elementary moves h-1 -> h for i<h<=di, applied in increasing h when acting on columns. The product T acts on column paths in decreasing stage i. A path starting at n cannot move at any stage i>n; at later stages its height never exceeds dn. Hence support is n<=k<=dn. If an aligned inequality fails, no matching of rows to columns is possible: the lower and upper bounds of the interval supports are increasing with n. Formally, k_a<n_a leaves the first a rows matchable only to the first a-1 columns, and k_a>dn_a leaves the first a columns matchable only to the first a-1 rows. Thus the minor vanishes.
+
+For sufficiency in (8), construct a positive Cauchy-Binet summand in the elementary factorization. The path from column n_a takes all its moves from height n_a to k_a at stage i=n_a and remains at that height thereafter. Stages run in decreasing order, so paths with larger initial index have already moved to their larger final heights; paths with smaller index have not moved yet and are strictly below n_a. No two chosen paths share a height at any intermediate layer. Every relevant elementary minor is therefore either 1 or the nonzero move weight. (For d=1 there are no moves and the assertion reduces to the identity matrix.) All weights Q^i-q^h have exact r valuation one. Every nonzero Cauchy-Binet summand for these endpoints uses exactly sum(K)-sum(N) moves. Since its coefficientwise signs are nonnegative, the constructed summand proves both the exact valuation and strict positivity. This also applies to T^H when all H_i/H_{i-1} have r-constant coefficient 1.
+
+Write t_d[k,n] for the connection between ordinary falling products
+
+    prod_{h<k}(x-h)=sum_n t_d[k,n] prod_{j<n}(x-dj).
+
+The preceding proof and substitution Y=1+r x in the Newton connection give
+
+    T[k,n] = r^{k-n}(t_d[k,n]+O(r))   for k>=n,
+
+and the leading coefficient of every supported minor is det t_d[K,N]>0 (all determinant products have the same total exponent). This is an independent explicit formula for the leading coefficients.
+
+Now take arbitrary increasing row and column lists I,J of length m in the pure-power central matrix M_d. Put h_a=min(i_a,j_a), H=(h_a), and ell_a=ceil(max(i_a,j_a)/d). Formula (3), Cauchy-Binet and (8) prove:
+
+* det M_d[I,J] is identically zero iff some ell_a>h_a. Otherwise it is strictly positive numerically for every q>1.
+* Its exact r-valuation is sum_a max(i_a,j_a), and its first coefficient is
+      det t_d[I,H] det t_d[J,H] prod_a d^{h_a} h_a!.
+  Indeed every contributing intermediate N satisfies ell_a<=n_a<=h_a and strictly increasing n_a, and its valuation is sum(I)+sum(J)-sum(N), using g_n^Q=d^n n! r^n+O(r^{n+1}). The list H is feasible and uniquely maximizes sum(N), so no other summand contributes at this valuation.
+* For the unscaled polynomial C^(d)=M_d diag(1/g_k^q), the same support criterion holds, the valuation is sum_a max(i_a-j_a,0), and the leading coefficient is the previous expression divided by prod_a j_a!, strictly positive. Full higher-coefficient TN of C^(d) is still not asserted here.
+
+## 7. Sharp bottom-degree face of the transported gamma central matrix
+
+Apply (4) to the diagonal q^d-gamma rank certificate, so the transported row-normalized polynomial central matrix is
+
+    L_gamma = T^H diag(B^n Q^{n(n-1)} prod_{s=1}^n(Q^s-1)) T^t,
+    H_k=G_k(Q,B).
+
+All H_k/H_{k-1} have constant term 1 both in B and in r. Let S=sum(I)+sum(J) and use the same H-list of aligned upper bounds h_a and lower bounds ell_a as above (the row-normalizer H_k is distinguished by its index). If (8) admits no intermediate N, the minor vanishes. Otherwise let n_1^*=ell_1 and recursively n_a^*=max(ell_a,n_{a-1}^*+1), the componentwise minimal feasible list. It is feasible since the aligned upper bounds are strictly increasing. Then:
+
+    ord_B det L_gamma[I,J] = sum_a n_a^*,
+    ord_r det L_gamma[I,J] = sum_a max(i_a,j_a).
+
+More precisely, there are no monomials B^b r^c with b+c<S. On the exact total-degree S face, the coefficient of B^b r^{S-b} is
+
+    sum_{N feasible, sum(N)=b}
+       det t_d[I,N] det t_d[J,N] prod_{n in N} d^n n!.
+
+It is strictly positive if and only if sum(n^*)<=b<=sum(h). Proof: each summand in Cauchy-Binet has B-valuation sum(N) and r-valuation S-sum(N), with these two attained simultaneously by its displayed leading coefficient (the extra row-normalizer factors contribute 1 at B=r=0). All other terms have larger combined degree. Every feasible N contributes strictly positive, by (8). All intermediate sums between the two extremes occur: from any N different from H, increase the rightmost component not yet equal to h_a; its later neighbor, if present, is already at its strictly larger upper bound. Repetition reaches H without violating any constraint. This proves the claimed exact face and both separate valuations. The pure-power and gamma cases are unbounded all-order analytic results. They do not prove the coefficientwise mixed product of a pure-power kernel and an independent gamma kernel; the latter still requires handling the rank interaction in (6).
