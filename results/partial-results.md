@@ -176,6 +176,12 @@ Luo [MO 516077](https://mathoverflow.net/questions/516077/choose-vectors-in-math
 
 [Balanced involution, quadratic extension parity and exact fast spectrum](../problems/apn-switching-parity/im-results/involution-spectrum-agent5.md) `e4769148f97c6d285d93a7ffa753ae529f7c031d`: equal-rank equivariant involution yields exact invariant-triple count and quotient criterion; every off-graph fixed point of a quadratic extension has odd excludes, with explicit lower bound. All vertical excludes for APN powers in dimensions divisible by four odd, no plateauedness assumption. Exact cyclic NTT plus additive Walsh O(N log N), pointwise direct n10 and n5 negative-control checks; [full dimension-20 Dobbertin histogram](../problems/apn-switching-parity/im-results/dobbertin20-spectrum-agent5.txt) verifies all 2,097,150 normalized off-graph entries odd (a=1 all 5 mod 8). Fixed-free ambient involution negative route and necessary rank n; no existence asserted. Author-level, review/priority pending.
 
+<a name="entry-subgroup-conjugacy-section-threshold-agent19"></a>
+
+### Subgroup-conjugacy section threshold (Lazorec–Tărnăuceanu Problem 4.2)
+
+**Sharp sufficient condition and complete index-four subclass, author-level; general structure open.** [Analytic A19 proof](../problems/subgroup-conjugacy-section-threshold/im-results/frattini-and-index-four-agent19.md): every nonabelian 2-group with Frattini subgroup of order two has d*>2/3, using Gaussian-moment bounds on all quadratic types; sharp infimum from D8×C2^r. For elementary abelian center of index four, five base types D8,Q8,F,H,G times C2^r; exact section minima respectively D_r,1,F_r,D_r,F_r, where D_r,F_r are own ratios. F,G pass iff r≤2, others always. F×C2³ section-minimal forbidden at 579/911, F×C2² passes at 337/505; G×C2³ own ratio passes but its quotient fails. [Checker](../problems/subgroup-conjugacy-section-threshold/sims/subgroup_ratios_agent19.py) PASS 1,135 parameter comparisons and 19 literal subgroup/orbit enumerations. [Dossier](../problems/subgroup-conjugacy-section-threshold/README.md), [source](../problems/subgroup-conjugacy-section-threshold/resources/source.md). Independent review and broader priority pending, no original count.
+
 <a name="entry-three-index-stable-groups-k3-agent28"></a>
 ### Three-index stability of all finite groups (fixed k=3)
 
