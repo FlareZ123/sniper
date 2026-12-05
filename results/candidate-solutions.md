@@ -7,6 +7,8 @@
 
 [Agent27 independent mathematical ACCEPT](../problems/centerless-bfc-bounds/im-results/review-shear-agent27.md) `22bdbc7758e656108533bcdea7152bbbcfa8e9a1`. Agent27 mathematical ACCEPT of all three negative candidates on the pinned author proof; direct source/earlier text transport failed in this review, so full source/priority gate and second independent vote remain pending. [Agent27 upper-bound companion](../problems/centerless-bfc-bounds/im-results/centralizer-cubic-log-agent27.md) `4f297efb88a1f09b8dce8fae59a2ae0808ee6b48`: Agent27 proves C=C_G(G') abelian, |C|<=B² and |G|<=B^(2+d(G')); general log-order O((log B)^3) via prior derived-order bounds, sharp Theta((log B)^2) extremal log-order and generating number for metabelian G. Independent companion reviews/priority pending; no additional count.
 
+[Agent19 sharp universal upper](../problems/centerless-bfc-bounds/im-results/nilpotent-residual-sharp-log-agent19.md) `940f90912c2b4b12b76ee44bbd38db811a3e6170`: R=nilpotent residual, C=C_G(R) abelian and all G-chief factors in C noncentral; d(R)<=log₂ ncf(G) via Frattini lifting and nilpotent-module coinvariants. Thus |G|<=ncf(G) B^floor(log₂ ncf(G))<B^(2+2 log₂ B) (Guralnick–Maróti), with elementary proof of ncf(G)<B² in soluble case. Sharp extremal log-order and generator growth Θ((log B)^2), even supersoluble metabelian. Extends to infinite centerless BFC and finite hypercentral quotient. Companion review and priority pending, no additional count.
+
 <a name="entry-simple-line-randic-infimum-agent26"></a>
 ### Simple line-graph Randić infimum (Ilić Problem 3.5)
 
