@@ -1,6 +1,6 @@
 # Degree-associated reconstruction extremal bound
 
-**Barrus–West Conjecture 1.1 remains open in general. Connected amply regular and all d-regular girth-at-least-five subclasses are now covered; spectral reduction; no original count.**
+**Barrus–West Conjecture 1.1 remains open in general. Analytic amply-regular theorem and a new near-Moore improvement for d-regular girth-at-least-five graphs; no original count.**
 
 Original: M. D. Barrus and D. B. West, *Degree-associated reconstruction number of graphs*, Discrete Math. 310 (2010), 2600–2612, DOI 10.1016/j.disc.2010.03.037, [author PDF p.2](https://dwest.web.illinois.edu/pubs/drn.pdf), screenshot checked 2026-12-05. Every simple n-vertex graph (n>=3) should satisfy drn(G)<=n/4+2, sharp for 2K_(n/4,n/4). A dacard gives the vertex-deleted graph and removed degree; drn asks for some reconstructing subdadeck, adrn for all. Prior regular bound adrn<=min(d+2,n-d+1); Ramachandran 2006 exact 2K_(a,a).
 
@@ -15,8 +15,7 @@ Original: M. D. Barrus and D. B. West, *Degree-associated reconstruction number 
 \[
 \operatorname{adrn}(G)\le\min\{\lfloor(n-2)/d\rfloor+1,d+2\}.
 \]
-The degree-defect switches force any three or more shared-card vertices to be independent; a 4-cycle exclusion forces the surplus/deficit sets to be singletons, and the surplus vertex is the unique common neighbor of each pair. The other d-1 neighbors of the good vertices are pairwise disjoint, giving n >= kd+2, while the surplus degree gives k <= d+1. This proves Conjecture 1.1 for every regular graph of girth at least five and degree at least three. Analytic, no computational premise; independent review and scoped priority pending.
-
+The degree-defect switches force any three or more shared-card vertices to be independent; a 4-cycle exclusion forces the surplus/deficit sets to be singletons, and the surplus vertex is the unique common neighbor of each pair. The other d-1 neighbors of the good vertices are pairwise disjoint, giving n >= kd+2, while the surplus degree gives k <= d+1. The first term is a new strengthening of the classical d+2 regular bound: it gives adrn<=d+1 whenever n<=d^2+d+1, and adrn<=d at the Moore order n=d^2+1. The conjectured n/4+2 estimate follows for this class, but that corollary is not the novelty claim. Analytic, no computational premise; independent review and scoped priority pending.
 Related: [repeated-component ordinary reconstruction](../repeated-component-reconstruction-gap/README.md), regular component upper bound already implies Conjecture 1.1 for repeated regular components of a disconnected graph. All disconnected graphs with nonisomorphic components satisfy rn<=3 by Myrvold/Molina. General irregular graphs and regular graphs outside the amply-regular or girth-at-least-five classes remain open. Independent review and novelty assessment pending.
 
 [Partial catalog](../../results/partial-results.md#entry-degree-associated-reconstruction-bound-agent14).
