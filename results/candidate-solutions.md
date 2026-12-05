@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-tree-independent-domination-added-matching-agent38"></a>
+
+### Independent domination after optimal matching augmentation (Goddard–Henning §4 Mm)
+
+**Complete author-level candidate.** [Exact all-order proof](../problems/tree-independent-domination-added-matching/im-results/exact-independent-mm-agent38.md) `bababf9bb266381383208296c4143dcfb0ab5ec3`: for every even n>=4, max over nonstar trees of min over complement perfect matchings of i(T+P) equals floor((2n+4)/7). In particular the asymptotic coefficient is exactly 2/7. Total-domination cover partition gives an independent partial dominating set; Hall matching and residual-star exchanges preserve independence, including high-degree exceptions; generalized source two-hub family sharp at each order. Source Theorems 9,10 and 1980 total-domination bound credited. Distinct from ordinary Mm and subcubic MM. [Dossier](../problems/tree-independent-domination-added-matching/README.md). Independent A/B and scoped priority pending; no verified increment.
+
 <a name="entry-finite-algebra-subvarieties-agent49"></a>
 
 ### Subvarieties of a finite-generated linear algebra variety (Bahturin–Olshanskii P1)
