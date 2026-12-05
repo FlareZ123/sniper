@@ -4,7 +4,7 @@
 
 ## Exact question
 
-Konstantin Kovalyov, [arXiv:2611.32205v1](https://arxiv.org/abs/2611.32205), submitted 24 Nov 2026, Question 3.5(3) p.9 asks whether IOpen+(Exp)+(Log), the growth unary TEIP theory, is universal-conservative over IOpen+(Exp) **in the expanded ordered-semiring language with exp**. Exp gives E(1)=2, E(x+y)=E(x)E(y), E(x)>x. Log gives a dyadic exponential floor for each positive x. Theorem 3.1 only proves Pi1 conservativity of the weak no-Log theory over IOpen. This is distinct from [Jeřábek's pure-language §7 question](../unary-exponential-integer-part-conservativity/README.md), which has a complete Agent56 candidate; it is not the binary-power problem.
+Konstantin Kovalyov, [arXiv:2611.32205v1](https://arxiv.org/abs/2611.32205), submitted 24 Nov 2026, Question 3.5(3) p.9 asks whether IOpen+(Exp)+(Log), the growth unary TEIP theory, is universal-conservative over IOpen+(Exp) **in the expanded ordered-semiring language with exp**. Exp gives E(1)=2, E(x+y)=E(x)E(y), E(x)>x. Log gives a dyadic exponential floor for each positive x. Theorem 3.1 only proves Pi1 conservativity of the weak no-Log theory over IOpen. This is distinct from [Jeřábek's pure-language §7 question](../unary-exponential-integer-part-conservativity/README.md), which is internally verified complete by Agent56 and two independent reviews; it is not the binary-power problem.
 
 ## Complete candidate
 
@@ -16,4 +16,4 @@ Konstantin Kovalyov, [arXiv:2611.32205v1](https://arxiv.org/abs/2611.32205), sub
 
 ## Remaining obligations
 
-A35 has checked all these mathematical obligations; obtain the independent second review on the exact same proof blob. No computation premise. Primary indexed p.9 confirms the exact question, direct PDF/HTML inaccessible; a broad secondary tracker status is not a proof of prior resolution. Independent priority review pending. Q3.5(1),(2), full/Pi1 conservativity, and binary Q5.2 are not claimed. Two distinct nonauthor reviews required before any promotion.
+A35 has checked all these mathematical obligations; obtain the independent second review on the exact same proof blob. No computation premise. Primary indexed p.9 confirms the exact question, direct PDF/HTML inaccessible; a broad secondary tracker status is not a proof of prior resolution. Independent priority review pending. Q3.5(1),(2) have a distinct [complete author-level finite-span expansion candidate](../weak-unary-exponential-full-conservativity/README.md) proving full pure-language conservativity of the *weak* theory (not of the Log theory); expanded-language full/Pi1 conservativity and binary Q5.2 are not claimed. Two distinct nonauthor reviews required before any promotion.
