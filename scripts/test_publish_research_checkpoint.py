@@ -380,6 +380,45 @@ class ExactReplayTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Read dependency changed'):
             p.build_tree(changed, specs, guards)
 
+    def test_explicit_read_pins_on_changed_paths_remain_strict(self):
+        proof = 'problems/x/proof.md'
+        added = 'problems/x/review.md'
+        removed = 'problems/x/obsolete.md'
+        self.put(removed, 'obsolete bytes\n')
+        base = self.commit('base with old artifact')
+        self.put(proof, 'revised proof\n')
+        self.put(added, 'new review\n')
+        Path(removed).unlink()
+        self.put(self.index, Path(self.index).read_text().replace('G\n', 'G reviewed\n'))
+        prepared = self.commit('Agent 1: prepared with explicit write-path pins')
+        exact = {path: p.obj(base, path) for path in (proof, added, removed, self.index)}
+        self.assertIsNone(exact[added])
+        specs, guards = p.prepare(base, prepared, 'agent1', [self.index], exact)
+        self.assertTrue(all(guards[path] == sha for path, sha in exact.items()))
+        self.git('reset', '--hard', base)
+        self.put('problems/z/unrelated.md', 'independent bytes\n')
+        head = self.commit('unrelated change')
+        tree = p.build_tree(head, specs, guards)
+        for path in exact:
+            self.assertEqual(p.obj(tree, path), p.obj(prepared, path))
+        self.assertEqual(p.obj(tree, 'problems/z/unrelated.md'), p.obj(head, 'problems/z/unrelated.md'))
+        with self.assertRaisesRegex(ValueError, 'Prepared parent dependency mismatch'):
+            p.prepare(base, prepared, 'agent1', [self.index], {**exact, proof: p.obj(prepared, proof)})
+        with self.assertRaisesRegex(ValueError, 'Prepared parent dependency mismatch'):
+            p.prepare(base, prepared, 'agent1', [self.index], {**exact, added: p.obj(prepared, added)})
+        # A complete read of the index explicitly rules out even otherwise
+        # replayable concurrent edits; the overlap is not silently discarded.
+        self.git('reset', '--hard', head)
+        self.put(self.index, Path(self.index).read_text().replace('M\n', 'M concurrent\n'))
+        changed = self.commit('concurrent disjoint index change')
+        with self.assertRaisesRegex(ValueError, 'Read dependency changed: results/README.md'):
+            p.build_tree(changed, specs, guards)
+        self.git('reset', '--hard', head)
+        self.put(proof, 'concurrent proof change\n')
+        changed = self.commit('concurrent proof change')
+        with self.assertRaisesRegex(ValueError, 'Read dependency changed'):
+            p.build_tree(changed, specs, guards)
+
     def test_record_replay_opt_in_and_problem_guard(self):
         path = 'problems/README.md'
         self.put(path, '# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n'

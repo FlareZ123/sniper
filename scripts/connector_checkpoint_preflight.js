@@ -62,7 +62,9 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   const guards=new Map();
   for(const p of changed)if(/^problems\/[a-z0-9][a-z0-9-]*\/.+$/.test(p))guards.set(p.split("/").slice(0,2).join("/"),{automatic:true,explicit:false});
   for(const [p,expected] of Object.entries(readDependencies)){
-    if(changed.has(p))fail("read-guard-overlaps-changed-file",p);
+    // Retain explicit pins even on written paths. Parent and live checks
+    // are identical to the unchanged-dependency case.
+    if(replayIndexes.includes(p))warnings.push("Explicit full-file read pin on replay index "+p+" forbids replay over any concurrent edit of that index.");
     guards.set(p,{automatic:guards.has(p),explicit:true,expected});
   }
   // Early rejection deliberately avoids fetching live trees or leasing data
@@ -141,7 +143,7 @@ async function testCheckpointPreflight(){
   const addTree=(n,tree)=>objects.set("/git/trees/"+id(n),{sha:id(n),truncated:false,tree});
   const addCommit=(n,t,ps,msg="Agent 8: review exact proof")=>objects.set("/git/commits/"+id(n),{sha:id(n),tree:{sha:id(t)},parents:ps.map(p=>({sha:id(p)})),message:msg});
   addTree(10,[d("problems",30)]);addTree(12,[d("problems",30)]);addTree(13,[d("problems",32)]);
-  addTree(30,[d("sample",33)]);addTree(32,[d("sample",35)]);
+  addTree(30,[d("sample",33),f("README.md",121)]);addTree(32,[d("sample",35),f("README.md",123)]);
   addTree(33,[f("proof.md",120)]);addTree(35,[f("proof.md",122)]);
   addCommit(1,10,[]);addCommit(2,11,[1]);addCommit(3,12,[1]);addCommit(4,13,[1]);addCommit(5,14,[1]);addCommit(6,11,[1],"Review proof without prefix");addCommit(7,15,[1]);addCommit(8,11,[1,3]);addCommit(9,11,[1]);
   const files=[{filename:"problems/sample/review.md",status:"added"},{filename:"problems/README.md",status:"modified"},{filename:"results/README.md",status:"modified"}];
@@ -160,6 +162,11 @@ async function testCheckpointPreflight(){
   const good=await checkpointPreflight(args,client);
   req(good.metadataChecksPassed&&good.changes.length===3&&good.guardsChecked.length===2&&good.guardsChecked.every(x=>x.matches)&&good.guardsUnchecked.length===0,"valid metadata and checked guards");
   req(good.dispatchInputs.prepared_commit===id(2)&&good.dispatchInputs.claimed_at===lease.claimed_at&&JSON.parse(good.dispatchInputs.read_dependencies)["problems/sample/proof.md"]===id(120),"exact input assembly");
+  const explicitWritePins={...args,readDependencies:{...args.readDependencies,"problems/sample/review.md":null,"problems/README.md":id(121)}};
+  const writePins=await checkpointPreflight(explicitWritePins,client);
+  req(writePins.metadataChecksPassed&&writePins.guardsChecked.length===4&&writePins.guardsChecked.every(x=>x.matches)&&writePins.warnings.some(x=>x.includes("full-file read pin")),"explicit pins on added and replayed paths retained");
+  const invalidWritePin=await checkpointPreflight({...explicitWritePins,readDependencies:{...explicitWritePins.readDependencies,"problems/sample/review.md":id(999)}},client);
+  req(invalidWritePin.errors.some(x=>x.kind==="prepared-parent-dependency-mismatch"&&x.path==="problems/sample/review.md"),"wrong changed-path parent pin rejected");
   const old=reads,wrong=await checkpointPreflight({...args,prepared:id(6)},client);
   req(!wrong.metadataChecksPassed&&wrong.errors.some(x=>x.kind==="wrong-title-prefix")&&!wrong.dispatchInputs&&reads-old===2,"early prefix check");
   const workflow=await checkpointPreflight({...args,prepared:id(5)},client);
@@ -169,6 +176,8 @@ async function testCheckpointPreflight(){
   live=4;
   const conflict=await checkpointPreflight(args,client);
   req(conflict.errors.filter(x=>x.kind==="live-read-dependency-changed").length===2,"automatic tree plus explicit proof guard");
+  const changedReplay=await checkpointPreflight(explicitWritePins,client);
+  req(changedReplay.errors.some(x=>x.kind==="live-read-dependency-changed"&&x.path==="problems/README.md"),"explicit full-file replay pin guards concurrent edits");
   live=7;
   const lost=await checkpointPreflight(args,client);
   req(lost.errors.some(x=>x.kind==="live-lease-lost-or-changed"),"live lease mismatch");
@@ -188,7 +197,7 @@ async function testCheckpointPreflight(){
   comparisonTooLarge=true;ok=false;try{await checkpointPreflight(args,client);}catch(e){ok=/Incomplete/.test(String(e));}req(ok,"large comparison rejected");
   comparisonTooLarge=false;objects.get("/git/trees/"+id(30)).truncated=true;
   ok=false;try{await checkpointPreflight(args,client);}catch(e){ok=/Incomplete direct Git tree/.test(String(e));}req(ok,"truncated tree rejected");
-  return "PASS: exact dispatch inputs, malformed options before reads, early prefix and forbidden workflow/rename checks, live lease and automatic/explicit guards, prepared-parent pin, bounded unchecked guards, merge and oversized/truncated responses.";
+  return "PASS: exact dispatch inputs, malformed options before reads, early prefix and forbidden workflow/rename checks, live lease and automatic/explicit guards, prepared-parent and overlapping write pins, bounded unchecked guards, merge and oversized/truncated responses.";
 }
 
 if(typeof module!=="undefined"){

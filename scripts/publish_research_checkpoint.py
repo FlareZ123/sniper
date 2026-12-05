@@ -602,7 +602,12 @@ def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion
             expected = obj(parent, root)
             require(root not in guards or guards[root] == expected, "Problem tree guard mismatch: " + root)
             guards[root] = expected
-    require(not set(guards) & set(specs), "Read guard overlaps a changed file")
+    # A caller may explicitly pin the old object it is replacing (or
+    # absence when adding). Do not discard that pin: validate it on both
+    # parent and live main, even for an opt-in replay index. This is at
+    # least as strict as the ordinary exact write precondition.
+    # In particular, a full-file read pin on a replay index intentionally
+    # forbids replay over ANY concurrent modification of that index.
     for path, sha in guards.items():
         safe_path(path)
         require(sha is None or isinstance(sha, str) and SHA.fullmatch(sha), "Invalid guard SHA: " + path)

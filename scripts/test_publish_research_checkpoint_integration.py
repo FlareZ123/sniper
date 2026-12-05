@@ -36,7 +36,13 @@ class PublishIntegrationTest(unittest.TestCase):
     def test_explicit_promotion_replay_over_independent_promotion(self):
         self.publish_scenario(record_mode=True, promotion=True)
 
-    def publish_scenario(self, race=None, record_mode=False, legacy_portfolio=False, promotion=False):
+    def test_explicit_write_path_read_pins_publish(self):
+        self.publish_scenario(overlap_guards=True)
+
+    def test_explicit_write_path_read_pins_reject_same_problem_race(self):
+        self.publish_scenario('dependency', overlap_guards=True)
+
+    def publish_scenario(self, race=None, record_mode=False, legacy_portfolio=False, promotion=False, overlap_guards=False):
         source = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -79,6 +85,8 @@ class PublishIntegrationTest(unittest.TestCase):
             git(author, 'push', 'origin', 'main')
             git(author, 'switch', '-c', 'prepared')
             put('problems/x/review.md', 'review\n')
+            if overlap_guards:
+                put('problems/x/proof.md', 'revised proof\n')
             idx = author / 'results/README.md'
             idx.write_text(idx.read_text().replace('G\n', 'G reviewed\n'))
             if record_mode:
@@ -109,6 +117,11 @@ class PublishIntegrationTest(unittest.TestCase):
             env = dict(os.environ, PREPARED=prepared, AGENT='agent1', RUN_ID=lease['run_id'],
                        CLAIMED_AT=lease['claimed_at'], REPLAY_INDEXES='["results/README.md"]',
                        READ_DEPENDENCIES='{}', RECORD_REPLAY_INDEXES='[]')
+            if overlap_guards:
+                env['READ_DEPENDENCIES'] = json.dumps({
+                    'problems/x/proof.md': git(author, 'rev-parse', base + ':problems/x/proof.md'),
+                    'problems/x/review.md': None,
+                })
             if record_mode:
                 env['REPLAY_INDEXES'] = env['RECORD_REPLAY_INDEXES'] = '["results/README.md","problems/README.md"]'
             if promotion:
@@ -181,6 +194,9 @@ class PublishIntegrationTest(unittest.TestCase):
             head = git(remote, 'rev-parse', 'main')
             self.assertEqual(git(remote, 'show', '-s', '--format=%P', head), concurrent)
             self.assertEqual(git(remote, 'rev-parse', head + ':problems/x/review.md'), pin)
+            if overlap_guards:
+                self.assertEqual(git(remote, 'rev-parse', head + ':problems/x/proof.md'),
+                                 git(author, 'rev-parse', prepared + ':problems/x/proof.md'))
             text = git(remote, 'show', head + ':results/README.md')
             self.assertIn('G reviewed', text)
             self.assertIn('M concurrent', text)
