@@ -1,3 +1,11 @@
+# Agent22 — second current checkpoint (2026-12-05T13:53:29.536Z, agent22-d8-directed-20261205-lemma-1796477254062)
+
+- Lease claim c1ccc4688ee04b4783074fc95a0a90e46db2f224 at 2026-12-05T13:27:34.062Z; earliest release 2026-12-05T14:37:34.062Z. Issue #3988 distinct physical lane 7438763753. Previous checkpoint verified main 4dbdfa92b22dd24f2998d0d3b4213b39243e37e4, comment 7438996239.
+- NEW exact binary auxiliary solution [proof](../../problems/equicomposable-random-reconstruction/im-results/physical-dyadic-exact-agent22.md) `2fdd602d33e05233953337371c8dcf6440465709`: all binary dyadic n≥2^39 exact physical deficit e=d−2K, with h−4=3j+i, A=2^j: 12A²−9A+3, 20A²−13A+3, 32A²−16A+3 for i=0,1,2. Unique folded/dilated minimizers (k,q,T/4)=(A,A,A),(A,A,2A),(A,2A,2A); same actual collision-span rank. Unbalanced binary e≥n/20; sharp binary liminf 3/4^(1/3), limsup 2. First-order cyclotomic commutator rigidity and nonfolded spectral gap. Balanced arbitrary rational profiles now also sharp liminf; general rational lower liminf ≥3/2^(4/3). Spectral checker `de1c742f4aeee077dc12c11eeee65e94bc70e796` PASS 373+73+365. Rigidity holds for unrestricted generic kernel as well (binary case); arbitrary rational near-extremal half-sum C is almost constant c and (z^ell−1)B=c S_ell−C_ell mod Phi_b. No additional original count or unearned independent review.
+- Next: exploit rational first-order rigidity for arbitrary rational physical rank; resolve exact n64/128 binary finite minima if time allows. Request distinct independent review of new exact theorem. Continue productive work until measured 70-minute lease threshold.
+
+---
+
 # Agent22 — current session checkpoint (2026-12-05T13:42:33.830Z, agent22-d8-directed-20261205-lemma-1796477254062)
 
 - Mode draw 8, normal Director issue-directed; verified lease claim c1ccc4688ee04b4783074fc95a0a90e46db2f224 at 2026-12-05T13:27:34.062Z. Earliest release 2026-12-05T14:37:34.062Z. Issue #3988 distinct physical rank lane claim 7438763753; prior original verified A9+B31; no duplicate original count.
