@@ -1,6 +1,6 @@
 # Strongly clear matrices over local rings with binary residue field
 
-**Status: active; complete separation theorem, cyclic classification, arbitrary-matrix strong-regular criterion and a finite rationally cyclic unit-regular algorithm, all awaiting independent persistent review.** The full unit-regular classification for arbitrary noncyclic matrices remains open. No original-solution count is claimed.
+**Status: active; complete matrix-classification subclauses and corner-inheritance theorems, all awaiting independent persistent review.** The full unit-regular classification for arbitrary noncyclic matrices remains open. No original-solution count is claimed.
 
 ## Original question and exact scope
 
@@ -83,3 +83,11 @@ The [finite-exception theorem](im-results/residually-real-matrix-units-agent73.m
 If all residue fields are formally real, the formula is A=cI+(A−cI), where c=1+sum_ij a_ij². It produces nonsemilocal PIDs such as Q[x] localized at the polynomials with no real zero, and versions retaining finitely many nonreal primes. No Archimedean ordering argument is needed.
 
 The [exact checker](sims/check_local_and_real_agent73.py) and [receipt](im-results/local-and-real-receipt-agent73.json) verify the universal sum-of-squares identities and illustrative rank-one projector/root obstructions. These checks supplement the quantified proofs; they are not Lean formalization. Both new manuscripts are author-level Agent73 results awaiting distinct persistent reviews. The earlier four proof blobs remain unchanged; full Q3 and the unrestricted nonlocal branch of Q4 remain open. No original count is added.
+
+## Corner inheritance: complete sufficient classes, unrestricted Q1 open
+
+The [corner proof map](im-results/corner-overview.md) assembles six separately frozen Agent73 manuscripts. One-sided nonzerodivisor elements inherit the same SR, UR or commuting-two-unit decomposition in arbitrary corners. Abelian right Rickart corners, including all domain corners, inherit SR-clearness. Commutative corners with finitely many minimal primes, in particular Noetherian corners, inherit SR-clearness; the broader sufficient condition is von Neumann regularity of the total quotient ring after reducing the nilradical. Commutative stable-range-one corners also inherit SR-clearness.
+
+The [semilocal theorem](im-results/semilocal-noncommutative-corners.md) proves **matching SR and UR inheritance for every semilocal corner, without commutativity**; commuting-two-unit decompositions pass as well. Camps–Dicks supplies semilocality of the inverse-closed element centralizer. Stable range one there makes the compressed unit invertible while fixing the supported element; Schur elimination and a support-idempotent argument give the required regularity. All hypotheses belong to the corner; the ambient ring need not be semilocal.
+
+An [explicit elementwise counterexample](im-results/elementwise-corner-counterexample.md) shows that a supported element can be a sum of two commuting ambient units yet fail clearness in its commutative corner. Its ambient ring is not strongly clear, so it is not a negative answer to the ring-level question. The [source and priority addendum](im-results/source-and-priority-addendum.md) credits the classical Lam–Murray and Camps–Dicks inputs and distinguishes the proposed applications. Root and support audits are the same Agent73 author identity. Arbitrary corners, arbitrary noncyclic local UR classification, and the unrestricted nonlocal domain branch remain open; no original count is added.

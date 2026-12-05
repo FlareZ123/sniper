@@ -1,0 +1,194 @@
+{
+  "formula_checks": "all m=0,...,n+1; odd n=1,...,101 PASS",
+  "exact_determinant_checks": [
+    {
+      "odd_taylor_degree": 1,
+      "remainder_degree": 0,
+      "first_failing_matrix_order": 3,
+      "point_exponents": [
+        2,
+        3,
+        4
+      ],
+      "old_leading_term": [
+        32,
+        "1/12"
+      ],
+      "cofactor_leading_term": [
+        14,
+        "1/2"
+      ],
+      "new_leading_term": [
+        31,
+        "-1/2"
+      ],
+      "exponent_margin": 1,
+      "status": "PASS"
+    },
+    {
+      "odd_taylor_degree": 1,
+      "remainder_degree": 1,
+      "first_failing_matrix_order": 2,
+      "point_exponents": [
+        3,
+        4
+      ],
+      "old_leading_term": [
+        34,
+        "1/12"
+      ],
+      "cofactor_leading_term": [
+        12,
+        "1/2"
+      ],
+      "new_leading_term": [
+        29,
+        "-1/2"
+      ],
+      "exponent_margin": 5,
+      "status": "PASS"
+    },
+    {
+      "odd_taylor_degree": 1,
+      "remainder_degree": 2,
+      "first_failing_matrix_order": 1,
+      "point_exponents": [
+        4
+      ],
+      "old_leading_term": [
+        24,
+        "1/6"
+      ],
+      "cofactor_leading_term": [
+        0,
+        "1"
+      ],
+      "new_leading_term": [
+        17,
+        "-1"
+      ],
+      "exponent_margin": 7,
+      "status": "PASS"
+    },
+    {
+      "odd_taylor_degree": 3,
+      "remainder_degree": 0,
+      "first_failing_matrix_order": 5,
+      "point_exponents": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "old_leading_term": [
+        250,
+        "1/34560"
+      ],
+      "cofactor_leading_term": [
+        160,
+        "1/288"
+      ],
+      "new_leading_term": [
+        249,
+        "-1/288"
+      ],
+      "exponent_margin": 1,
+      "status": "PASS"
+    },
+    {
+      "odd_taylor_degree": 3,
+      "remainder_degree": 1,
+      "first_failing_matrix_order": 4,
+      "point_exponents": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "old_leading_term": [
+        256,
+        "1/34560"
+      ],
+      "cofactor_leading_term": [
+        158,
+        "1/288"
+      ],
+      "new_leading_term": [
+        247,
+        "-1/288"
+      ],
+      "exponent_margin": 9,
+      "status": "PASS"
+    },
+    {
+      "odd_taylor_degree": 3,
+      "remainder_degree": 2,
+      "first_failing_matrix_order": 3,
+      "point_exponents": [
+        9,
+        10,
+        11
+      ],
+      "old_leading_term": [
+        236,
+        "1/17280"
+      ],
+      "cofactor_leading_term": [
+        132,
+        "1/144"
+      ],
+      "new_leading_term": [
+        221,
+        "-1/144"
+      ],
+      "exponent_margin": 15,
+      "status": "PASS"
+    },
+    {
+      "odd_taylor_degree": 3,
+      "remainder_degree": 3,
+      "first_failing_matrix_order": 2,
+      "point_exponents": [
+        10,
+        11
+      ],
+      "old_leading_term": [
+        188,
+        "1/2880"
+      ],
+      "cofactor_leading_term": [
+        80,
+        "1/24"
+      ],
+      "new_leading_term": [
+        169,
+        "-1/24"
+      ],
+      "exponent_margin": 19,
+      "status": "PASS"
+    },
+    {
+      "odd_taylor_degree": 3,
+      "remainder_degree": 4,
+      "first_failing_matrix_order": 1,
+      "point_exponents": [
+        11
+      ],
+      "old_leading_term": [
+        110,
+        "1/120"
+      ],
+      "cofactor_leading_term": [
+        0,
+        "1"
+      ],
+      "new_leading_term": [
+        89,
+        "-1"
+      ],
+      "exponent_margin": 21,
+      "status": "PASS"
+    }
+  ]
+}

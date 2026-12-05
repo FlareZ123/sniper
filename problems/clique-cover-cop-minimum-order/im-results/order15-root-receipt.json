@@ -1,0 +1,135 @@
+{
+  "core_generation": {
+    "core445": {
+      "column_multisets": 15560,
+      "degree_pass": 1724,
+      "intersection_pass": 212
+    },
+    "core446": {
+      "column_multisets": 54348,
+      "degree_pass": 14516,
+      "intersection_pass": 1946
+    },
+    "core455": [
+      {
+        "allowed_columns": [
+          6,
+          9,
+          14,
+          17,
+          22,
+          25
+        ],
+        "cores": 60,
+        "rows": [
+          0,
+          1,
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "allowed_columns": [
+          5,
+          6,
+          9,
+          10,
+          13,
+          14,
+          17,
+          18,
+          21,
+          22,
+          25,
+          26
+        ],
+        "cores": 648,
+        "rows": [
+          1,
+          1,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "allowed_columns": [
+          5,
+          6,
+          9,
+          10,
+          21,
+          22,
+          25,
+          26
+        ],
+        "cores": 160,
+        "rows": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "dominating_pair": 967250952,
+  "finite_cases": 981675038,
+  "independently_checked_two_turn": 14424086,
+  "residuals": {
+    "core444_plus3": {
+      "cores": 2,
+      "dominating_pair": 682902630,
+      "finite_cases": 689635840,
+      "independently_checked_two_turn": 6733210,
+      "seconds": 91.0711,
+      "verdict": "PASS"
+    },
+    "core445_plus2": {
+      "cores": 212,
+      "dominating_pair": 277590900,
+      "finite_cases": 284955136,
+      "independently_checked_two_turn": 7364236,
+      "seconds": 48.8624,
+      "verdict": "PASS"
+    },
+    "core446_plus1": {
+      "cores": 1946,
+      "dominating_pair": 4193996,
+      "finite_cases": 4483584,
+      "independently_checked_two_turn": 289588,
+      "seconds": 1.28474,
+      "verdict": "PASS"
+    },
+    "core455_plus1": {
+      "cores": 868,
+      "dominating_pair": 1755094,
+      "finite_cases": 1777664,
+      "independently_checked_two_turn": 22570,
+      "seconds": 0.203068,
+      "verdict": "PASS"
+    },
+    "core555": {
+      "A_classes": 62,
+      "B_matrices": 2172,
+      "dominating_pair": 808332,
+      "finite_cases": 822814,
+      "independently_checked_two_turn": 14482,
+      "raw_A_row_multisets": 3844,
+      "seconds": 0.334684,
+      "verdict": "PASS"
+    }
+  },
+  "scope": "all order-15 residuals after the analytic full-core (4,4,m) and (4,5,m) exclusions",
+  "source_sha256": {
+    "check_core12_plus2.py": "fb02aafd70138a3dc3bfae289c4d43a98d3dd80c16500b9236152cfda9ce5a35",
+    "check_core_small.py": "f36b08baee727b25389ece52c00d5d18a6a348779517683a9f1f3f9876ee215a",
+    "check_extensions15.cpp": "f26e1b02a2bd22d6c7ec4f3803e2ddb16538c14fc638d9c593e7516aaf64ade4",
+    "cop_solver.py": "b18ce2ee33403556177d26bb8485f29d232de293fcd1b9a9360ac5cf02ee25e1",
+    "verify_core555_agent73.cpp": "7f036741808ce9ca058f07dc3d1cf2d1a2ae1d90bd2d6cea1aac8a849d14f47a",
+    "verify_order15_agent73.py": "2bc833fa7011d4e9481afad5bd7c77e5803ebfc5e053e1dbdba259c760b37c24"
+  },
+  "verdict": "PASS"
+}
