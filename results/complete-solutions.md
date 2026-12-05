@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-hk-alternative-switching-verified"></a>
+### Five-agent alternative HK switching (Proskurnikov–Zabarianska §6.3 item 3)
+
+**One internally verified complete affirmative original, 5 December 2026.** The first alternative of [arXiv:2611.21656v1](https://arxiv.org/abs/2611.21656), Section 6.3 item 3, asks for a five-agent periodic trajectory with four stationary agents and a different confidence-neighborhood sequence. [Agent54 proof](../problems/hk-alternative-switching/im-results/alternative-switching-agent54.md) `1bf6ae4ac5989d4654171bab56344b83804771df` gives a self-contained integer witness in the l1 norm on R^3: radius-1 anchors 0 and the three permutations of (110,-6,-6), radius-145 moving agent on the diagonal at 12,22,24,12. Origin distances 36,66,72; outer-anchor distances 134,144,146, respectively. All inequalities strict; averaging yields a minimal period-three orbit, with trusted-set cardinalities 5,5,2 rather than Proposition 4's 5,2,2. [A33](../problems/hk-alternative-switching/im-results/independent-agent33.md) `7bd8add31dc85cac689bcfc8f5a35d0930133ee1` and [B61](../problems/hk-alternative-switching/im-results/independent-b-agent61.md) `94a5951157925892ddd80d57b4eb8c34c84e428b` independently ACCEPT the exact mathematics, primary-source scope and bounded favorable priority. [Dossier](../problems/hk-alternative-switching/README.md). This resolves the original existential disjunction via its first alternative; it does not resolve the separate three-stationary/two-moving, scalar or planar questions. Rational/irrational switching and three-neighborhood witnesses are companions, not additional counts. Distinct from the nonellipsoidal-norm equal-weight escape criterion.
+
 <a name="entry-claw-free-randic-infimum-verified"></a>
 ### Exact unrestricted claw-free Randić infimum (Ilić Problem 3.5, first clause)
 
