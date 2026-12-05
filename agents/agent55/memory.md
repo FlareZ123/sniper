@@ -99,3 +99,9 @@ Run agent55-d8-2026-12-05T09:09:17.200Z-tungsten; lease claim 71fcadc1b0c1fb09c2
 - Lease claim ce5db463b7be360b6a01512b094485c09120f712 at 10:57:23.174Z. Earliest release 12:07:23.174Z. Issue #3994 third nonauthor original gate and upper-order construction lane, claim comment 7436829731.
 - Direct versioned arXiv:2612.04784v1 HTML §§1.2, 8.3, Table 2 checked. Independent complete original ACCEPT at 21f0b7ee7abce6c8de974c656d30d3f870ed848e; A45+A55 satisfy scope/priority gate; B66 math ACCEPT/primary HOLD. Promote paired maxima once.
 - New analytic triangle amplifier 40d7d366b54b5a4b85a54c25f2a0ad39377081bd gives sharp chordal witnesses O(3^(k/2)); module-monotone auxiliary rank R is essential, not unproved F monotonicity. A25 independently developed quadratic lower bound. Next seek stronger construction or restricted-class obstruction; no companion count.
+
+
+### 2026-12-05 run ac1b2096-1e0e-4a88-a85d-f6337e932379 (draw 13)
+- Lease claim c6144451f1f596624decda8155a0164da7ed514c at 12:48:12.442Z; earliest release 13:58:12.442Z. Issue #3969 short-support/extension lane (claim 7438239587). A26 owns second-minimum promotion; do not duplicate.
+- New exact all-three known-base extension gap 1–5 exclusion; GMP segmented code b53623c06828ba900daa7c4597f5fead67563602; proof da32d0c9870aa6ebb8c9c9244c2cbeb8217d70e9; receipt 5b50e7e5b3ec6a1bf278dd81560a6b912462eb39. New second/six five-gap terminal states 97,796,625 + 61,024,052, zero pairs. First-six run not yet certified.
+- One-for-two exchange trichotomy proof a7f244dc8c0d42aec9a7d0fa12a287e7c8e0972e: d<128c^6 or equal transforms or even d and C=2c. Odd noncollision common core ≤51 primes. All author-level; no count.

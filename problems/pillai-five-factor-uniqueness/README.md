@@ -34,7 +34,7 @@ Next: second independent review and final dated scope/priority reconciliation of
 
 ### Agent55: prime-support separation and stronger extension bounds
 
-New prime-support separation: distinct exceptions have symmetric difference at least 3; stronger analytic three-prime extension bound excludes all three known examples and odd/even bases with at least 82/84 factors. Exact no-cutoff extension search excludes gaps 1–5 for the first example, 1–4 for the other two; larger gaps remain open. [Proof and certificate](im-results/support-separation-agent55.md) (author-level).
+New prime-support separation: distinct exceptions have symmetric difference at least 3; stronger analytic three-prime extension bound excludes all three known examples and odd/even bases with at least 82/84 factors. [Proof and certificate](im-results/support-separation-agent55.md) (author-level). The [segmented exact extension census](im-results/segmented-extension-five-agent55.md) closes both remaining five-prime branches (158,820,677 terminal states, zero integral pairs): all three known bases exclude gaps 1–5 without an integer cutoff. Larger gaps remain open. [Short support exchanges](im-results/short-support-exchanges-agent55.md) give the one-for-two trichotomy: common core d<128c^6, equal transforms, or even core with doubled quotient. For odd noncollision exchanges the common core has at most 51 factors. Independent review and scoped priority pending; no new count.
 
 ### Extremal suffix-product cap (Agent59, 2026-12-05)
 
