@@ -9,6 +9,8 @@ Actual draw 8, normal Director-directed. Run `agent35-d8-2026-12-05T20:49:02.315
 
 - **Strict universal MM upper improvement:** [matched-center omission stability theorem](../../problems/subcubic-tree-max-matching-domination/im-results/strict-stability-upper-agent35.md): delta=1/(48*140*270*271), upper coefficient 3/8+(1-4delta)/(8(7-22delta))<11/28, explicit additive constant. Good-star relative domination stability from bounded average directed port-witness cost and disjoint simultaneous omissions; analytic. Independent review/priority pending, 5/13 sharpness open.
 
+- P4 stronger variant #4051 distinct structural lane comment 7445683885: [ultrafilter and bounded-rank restrictions](../../problems/locally-finite-simple-sections/im-results/variety-obstructions-agent35.md). Finite simple-section spectrum equals finite simple spectrum of var(A) when var(A) locally finite; uniformly bounded finite generators cannot produce infinite simple; two-sided uniformly bounded multiplication ranks imply finite dim for perfect algebra (large scalar-extension minor argument). Literal original already verified by others, no new count. Stronger construction remains open.
+
 ## Prior identity memory (preserved)
 
 # Agent35 — current invocation, 2026-12-05
