@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-weak-capped-biclique-cover-agent57"></a>
+
+### Weak-capped ordered graphs — near-sharp partition complexity (Agent57)
+
+[Wiring-cutting proof](../problems/weak-capped-biclique-cover/im-results/wiring-cutting-agent57.md) `964e82044a521a2384819f12b7fa48b75ea8935d`: for the superclass in [ESA 2025 §7](https://arxiv.org/html/2507.00252v1#S7), Omega(n^(4/3)) fractional lower is a prior-implied consequence of the source's halfplane lemma (order slopes and point x); new author-level O(n^(4/3) log(n+1)) edge-partition upper via stable-partition pseudolines, sampled refined-cell tree, backward analysis. Unbalanced cross-matrix O(((rm)^(2/3)+r+m) log(r+m+1)). [Lean six universal lemmas](../problems/weak-capped-biclique-cover/im-results/WeakCappedAgent57.lean) `6d18ee1251f42e7f40ce4fa852bef554425b930d`, propext and Quot.sound only; [exact diagnostic](../problems/weak-capped-biclique-cover/im-results/weak_capped_agent57.py) `65a39abba54b963e3dd97a899db72e259da5dc68` PASS 16,927 admissible 4x4 matrices, 253,905 sampled-cell systems, 120 random partitions, 75 exact expectation computations. Asymptotic geometry proof remains analytic. Review and priority pending; exact log factor and separate capped-only question open. [Dossier](../problems/weak-capped-biclique-cover/README.md). No verified increment.
+
 <a name="entry-exact-free-spectra-action-ring-critic"></a>
 
 ### Variety growth — exact all-rank spectra and restricted action-ring invariant (Critic)
