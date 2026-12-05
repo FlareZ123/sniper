@@ -83,7 +83,31 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(output, HEADER + b[2])
         self.assertEqual(len(skipped), 1)
 
-
+    def test_root_stable_leading_anchor_replay(self):
+        heading = '## Current cross-problem findings\n'
+        def record(name, attribute):
+            owner = 'entry-current-' + name + '.v1'
+            anchor = 'entry-root-' + name
+            marker = f'- <a {attribute}="{owner}"></a> '
+            proof = f'[Proof](../problems/{name}/im-results/proof.md)'
+            body = f'- **{name}**: {proof} ' + ('detail ' * 120) + '\n'
+            old = marker + body[2:]
+            new = marker + f'**{name}**: {proof} [Full]({S.split("/")[-1]}#{anchor}).\n'
+            section = f'<a name="{anchor}"></a>\n### {name}\n\n[Root](README.md#{owner}).\n\n{body}\n'
+            return old, new, section, owner
+        a, b = record('a', 'id'), record('b', 'name')
+        edits = {R: [a[:2], b[:2]]}
+        detail = HEADER + a[2] + b[2]
+        selected, output, skipped = select_unchanged_compaction(edits, detail, S, {R: heading + a[0] + b[0]}, root_synthesis=True)
+        self.assertEqual(selected, edits)
+        self.assertEqual(output, detail)
+        self.assertEqual(skipped, [])
+        duplicate = f'<a name="{a[3]}"></a>\n'
+        for bad in (a[0] + duplicate, a[0].replace('detail ', 'changed ', 1), a[0].replace('id=', 'name=')):
+            selected, output, skipped = select_unchanged_compaction(edits, detail, S, {R: heading + bad + b[0]}, root_synthesis=True)
+            self.assertEqual(selected, {R: [b[:2]]})
+            self.assertEqual(output, HEADER + b[2])
+            self.assertEqual(len(skipped), 1)
 
 
 class PortfolioSelectionTests(unittest.TestCase):

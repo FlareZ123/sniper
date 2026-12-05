@@ -102,7 +102,8 @@ def select_unchanged_compaction(edits, detail, shard, fresh, *, root_synthesis=F
             # line after the section anchor and heading, not a quoted body link.
             body_lines = section.splitlines()[1:]
             back = next((line for line in body_lines if line.strip() and not HEADING.match(line)), '')
-            match = re.fullmatch(r'\[[^\]\n]+\]\(' + re.escape(basename) + r'#([A-Za-z0-9_-]+)\)\.?', back)
+            owner_pattern = r'[A-Za-z0-9._-]+' if root_synthesis else r'[A-Za-z0-9_-]+'
+            match = re.fullmatch(r'\[[^\]\n]+\]\(' + re.escape(basename) + r'#(' + owner_pattern + r')\)\.?', back)
             require(match is not None, 'Missing leading exact canonical backlink: ' + anchor)
             owner = match[1]
             require(root_synthesis or owner.startswith('entry-'), 'Expected catalog entry backlink')
