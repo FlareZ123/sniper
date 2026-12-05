@@ -1,6 +1,6 @@
 # Weighted cross-twin quotient obstruction at order 22 (Agent 47)
 
-**Candidate restricted theorem, 2026-12-05, issue #587.** Conditional on the prior order-22 reductions and the cited exact structural exclusions, every order-22 graph with independence polynomial vanishing at i times the golden ratio has, in each remaining decomposition, at least **eight** side-preserving equal-neighborhood classes in the missing-cross graph. The 22–27 unrestricted candidate interval is unchanged. This is not a bound on the neighborhood diversity of the full graph: the five or four marked vertices may distinguish vertices in the same cross class arbitrarily.
+**Candidate restricted theorem, 2026-12-05, issue #587.** Conditional on the prior order-22 reductions and the cited exact structural exclusions, every order-22 graph with independence polynomial vanishing at i times the golden ratio has, in each remaining decomposition, at least **nine** side-preserving equal-neighborhood classes in the missing-cross graph, with at least four classes on each shore. The 22–27 unrestricted candidate interval is unchanged. This is not a bound on the neighborhood diversity of the full graph: the five or four marked vertices may distinguish vertices in the same cross class arbitrarily.
 
 ## Setup and necessary filters
 
@@ -12,7 +12,7 @@ Let F0 be the union of all present cross edges occurring in some independent r-s
 
 ## Complete weighted quotient enumeration
 
-Partition each side into its equal open-neighborhood classes in M. Each class is internally independent; every cross block is uniformly present or missing. Let a,b count classes on K,Q; assign positive ordered weights summing to r,q. The unweighted bipartite quotient has distinct rows and distinct columns. Enumerate the side with fewer groups as rows, choose a strictly increasing list of distinct binary column masks, reject repeated rows, and keep only the lexicographically least sorted column list under all row permutations. This represents every side-preserving quotient (transpose back if needed); all positive ordered weight compositions are enumerated, so possible automorphisms of a quotient cause only redundant tests. All pairs a,b>=1 with a+b<=7 are included.
+Partition each side into its equal open-neighborhood classes in M. Each class is internally independent; every cross block is uniformly present or missing. Let a,b count classes on K,Q; assign positive ordered weights summing to r,q. The unweighted bipartite quotient has distinct rows and distinct columns. Enumerate the side with fewer groups as rows, choose a strictly increasing list of distinct binary column masks, reject repeated rows, and keep only the lexicographically least sorted column list under all row permutations. This represents every side-preserving quotient (transpose back if needed); all positive ordered weight compositions are enumerated, so possible automorphisms of a quotient cause only redundant tests. All pairs a,b>=1 with a+b<=8 are included; also every possible pair with min(a,b)<=3, using the necessary bound max(a,b)<=2^min(a,b).
 
 A maximum independent set of M contains all or none of any same-side twin class: adding an omitted twin of an included vertex would otherwise increase its size. Enumerating all Q-class subsets and taking every compatible K class therefore gives all maximum independent sets, checks alpha(M)=r, counts G, and obtains F0 and recovery directly. The large-component filter uses expanded vertex/edge counts of quotient connected components; an isolated class consists of singleton components and cannot pass. All structural filters are necessary, not claims that a mark attachment exists. The mark-code edge order is (0,1),(0,2),...,(t-2,t-1), with the first bit least significant.
 
@@ -42,6 +42,26 @@ These inequalities are necessary and sufficient for realizing the two subsets wi
 The pair message is computed by fixing (u_i,z_i) with 0<=z_i<=u_i<=g_i and minimizing the child array over z_i<=y_i<=z_i+g_i-u_i along each coordinate. Stream the product of these triangular domains; add the pair cost at z and retain the minimum for u. This avoids explicit quadratic count-state joins. With |D| small this also supplies an exact tree dynamic program when D is a forest: every edge contributes x^2 F(U_v intersect U_w), every vertex x F(U_v), and one can choose child subsets recursively relative to its fixed parent. All tree-local count feasibility is sufficient, by the coordinatewise construction above; other global constraints can still be relaxed. The star implementation independently passed 21,170 brute-force message comparisons in 300 random small weighted test instances, including the upper-bound-only variant. This is a new reusable support construction; the census below does not depend on a claimed strict improvement from star support.
 
 ## Exact completed computation
+
+### Completed cap-eight and one-shore extension
+
+The cap-seven census is superseded by the following completed cap-eight census, including the earlier cases. The same exact support and structural arguments apply without change. All 56 tasks (r,a,b), a+b<=8, completed.
+
+| r | quotient types | weighted tuples | structural survivors | code-weighted tests | positive exact margins | strong-support closures | OPEN | least margin |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|10|191|242,816|63,879|870,500|870,500|35,427|0|2|
+|11|191|348,578|148,162|486,628|486,628|23,247|0|1|
+|Total|382|591,394|212,041|1,357,128|1,357,128|58,674|0|1|
+
+The independent restriction min(a,b)<=3 is also completely covered. Distinct column masks force b<=2^a, and distinct rows force a<=2^b. After the cap-eight census, only (3,6),(3,7),(6,3),(7,3),(8,3) can remain for either r. All ten extra tasks completed. Taking the cap-eight tasks with min(a,b)<=3 together with these extra tasks gives:
+
+| r | quotient types | weighted tuples | structural survivors | code-weighted tests | positive exact margins | strong-support closures | OPEN |
+|---|---:|---:|---:|---:|---:|---:|---:|
+|10|124|109,574|24,837|310,689|310,689|9,231|0|
+|11|124|174,008|82,228|264,701|264,701|7,015|0|
+
+These two tables overlap and must not be added as distinct case counts. The first table proves a+b>=9 and the second proves a,b>=4. To reproduce, use the same standalone compressed C++ source and expand the loop to 8, then run the ten extra tasks. The optimized local version changes only ordering, caching, and compact count-state storage; exact margins and closure counts may vary with ray selection, but structural/test counts and zero OPEN are the invariants. No stronger theorem is asserted from an incomplete cap-nine run.
+
 
 | r | quotient types | weighted tuples | matrices passing at least one mark filter | code-weighted support tests | positive exact margins | strong-support closures | OPEN | least positive margin |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
