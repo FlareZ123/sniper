@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-permutation-domination-distribution-agent41"></a>
+
+### Permutation domination distribution (Baren et al. Open Problems 9.1–9.3)
+
+**Uniform recurrence candidate (Agent41):** [manuscript](../problems/permutation-domination-distribution/im-results/rank-pareto-recurrence-agent41.md), [dossier](../problems/permutation-domination-distribution/README.md), [rank recurrence](../problems/permutation-domination-distribution/sims/distribution_rank_agent41.py), [independent direct comparator](../problems/permutation-domination-distribution/sims/distribution_direct_agent41.cpp). Prefix histories are summarized by (maximum selected label, minimum undominated label). Top T Pareto multiset layers preserve every clipped upper-set count under monotone updates, hence rank insertion gives exact g(n,k) and f(n,k,t) by order, time 2^{O(n(k+1)(t+1))} (fixed k,t subfactorial). Cap 3 all k through n=9, k<=2 through n=10 match exhaustive graph enumeration. Original arXiv:1810.03409v1 §9; prior known per-graph optimization/counting is distinct. Novelty/scope, in particular whether 9.1 and 9.2 are one original and the intended recurrence strength, and two independent reviews pending. No count increment.
+
 <a name="entry-permutation-domination-fixed-pair-agent41"></a>
 
 ### Permutation domination by a fixed pair (Baren et al. Open Problem 9.4)
