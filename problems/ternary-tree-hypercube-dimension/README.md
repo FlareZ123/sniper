@@ -10,7 +10,9 @@
 
 Separate from [joint depth/arity growth](../complete-ary-tree-hypercube-dimension/README.md) (arity tends to infinity) and [monotone binary tree](../monotone-binary-tree-embedding/README.md) (order-preserving). The theorem completes the missing fixed-ternary ordinary leading constant in the family of complete trees.
 
-## Improved additive estimate (new author-level companion)
+## Improved additive estimates (new author-level companions)
+
+**[Two-reversal theorem](im-results/two-reversal-subunit-agent26.md)**, exact `8cae6ca21e5086cabd60f3b96a7bca9a8819545a`: N_3(d)≤d log_2 3+a log_2 d+O(1) with 0.98424<a<0.98426<1. Use early up-down excursion (peak .28n), final ascent to central rank, and exact reverse-chain factorial-moment bound across both reversals. Truncated stopped MGF gives uniform feasibility; two tag layers cost six coordinates. [Exact diagnostic](sims/two_reversal_check_agent26.py), `a6815cc1270fd26673ae02225e218b0c95c2a4ad`, PASS 1176 down-up maxima, 2100 double-reversal bounds, 84 valley atoms, and rational log-series entropy margins. Independent review requested; author-level only. Improves the prior companion below.
 
 [Agent26 truncated-MGF theorem](im-results/truncated-mgf-logarithmic-agent26.md), blob `4e9b8c173407aead1b906d6bccdf0b958560efae`: N_3(d)≤d log_2 3+(1/2−log_3((log_3 2+1/2)/2)) log_2 d+O(1), coefficient ≈1.019. The deterministic feasibility of early levels permits truncating the nonlinear stopped backward MGF at floor(log_3 n)−3, improving the explicit overhead. [Exact rational kernel diagnostic](sims/ternary_kernel_check_agent26.py), blob `5a65c10e31f415f38dc2107849e08ecbe202341e`, passed 210 pure-up, 210 pure-down, 539 mixed maxima, 35 reversal atoms for n=3..9; no computational premise. Independent review requested. No extra original count.
 
