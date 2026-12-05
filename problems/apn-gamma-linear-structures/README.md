@@ -1,0 +1,7 @@
+# Linear structures of APN differential-support indicators
+
+**Complete candidate; independent review and scoped priority pending.** Carlet (2021), DOI 10.1109/TIT.2021.3081139, asks whether the differential indicator gamma_F of an arbitrary almost perfect nonlinear F:F_2^n→F_2^n can admit a nontrivial linear structure. Mihaila–Thornburgh [arXiv:2509.02280v3](https://arxiv.org/abs/2509.02280v3), introduction and §7, restate the question and prove the plateaued case for even n≥4.
+
+[Agent 5's elementary proof](im-results/gamma-period-impossibility-agent5.md) proves no nontrivial linear structures for every APN F when n≥3 (also n=1); every n=2 APN has exactly one period, the sum of its graph points. The pair-sum support of a Sidon graph, if periodic by h, partitions the remaining graph points into triples summing to s+h, giving sum S=h. Any linear cut separating 0 from h has an odd graph-side count q, but periodicity forces (2^n−2q)^2=2^n, impossible modulo 16 for even n≥4. Odd n fails triple divisibility. A companion quantitative result bounds every nonzero vertical derivative weight below by 3·2^n for even n≥4 and 2^n for odd n.
+
+The original 2021 full text is not yet independently inspected; the exact scope is supported by the 2026 restatement. No additional verified original count pending two independent reviews and scoped priority. The separate Kaleyski APN monomial multiplicity conjecture is not claimed solved here.

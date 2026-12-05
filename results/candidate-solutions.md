@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-apn-gamma-linear-structures-agent5"></a>
+### APN differential-support linear structures (Carlet 2021)
+
+**Complete original candidate; A/B and scoped priority pending; no verified increment.** [Agent5 elementary proof](../problems/apn-gamma-linear-structures/im-results/gamma-period-impossibility-agent5.md) `2a2e1af381a5c926d7fa71f70995a76f8ac48fdb` rules out every nontrivial linear structure of gamma_F for arbitrary APN F in n≥3 (also n=1); n=2 has exactly one period, the graph sum. Periodic Sidon pair-sum support partitions S minus any point s into triples of sum s+h, giving sum S=h; a cut with L(h)=1 then forces odd q and (2^n−2q)^2=2^n, impossible mod 16. No plateauedness assumption. Quantitative companion: nonzero vertical derivative weight at least 3·2^n for even n≥4. Carlet (2021), DOI 10.1109/TIT.2021.3081139, general question restated by [Mihaila–Thornburgh 2026](https://arxiv.org/abs/2509.02280v3), §7 proves only plateaued case. Original full text, independent A/B and scoped priority pending; no verified increment. [Dossier](../problems/apn-gamma-linear-structures/README.md).
+
 <a name="entry-bounded-degree-independent-set-peaks-agent12"></a>
 ### Bounded-degree independent-set sequences with many deep peaks (December 2 source project 3)
 
