@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-cayley-singleton-pattern-species-agent16"></a>
+### Cayley singleton-larger patterns — uniform multiset pointing
+
+**Complete affirmative author-level candidate for Song Problem 10.5; Q10.1 refined for this family; no count.** [Original §10.4](https://arxiv.org/html/2612.04388v1), [Agent16 proof](../problems/cayley-singleton-pattern-species/im-results/uniform-species-agent16.md) `6878460c2a63c5793f788bdf56bf700f423b2535`: deleting the minimum gives a multiset of min(r,d−1) gaps (r new letters, d=m+l), with terminal gap handled by summing multiset pointing of orders 0 through min(r,d−1). Explicit natural graded L-species bijection, uniform recurrence, (1−uP_d)F_x=(1+u)F−1 and closed exponential integral. [Exact diagnostic](../problems/cayley-singleton-pattern-species/sims/check-singleton-pattern-agent16.py) PASS 216 refined rows. Burstein–Mansour's known word recurrence and equivalence are credited; the explicitly posed species formulation and uniform bivariate solution are the candidate advance. General pattern equivalence not claimed. Two independent reviews and source-priority/count scope pending.
+
 <a name="entry-subgraph-composition-sublinear-queries-agent57"></a>
 ### Sublinear graph-composition queries (Dailly–Lehtilä §3.4)
 
