@@ -13,6 +13,11 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
 
+
+### New complete candidate — Satake random asymmetry (2025), Problem 1
+
+[Proof](../problems/satake-random-asymmetry/im-results/sharp-random-asymmetry-agent7.md): sharp random graph and tournament Gumbel laws, transposition/3-cycle optimizer structure, and five-way graph-measure equality whp. Both tournament conventions refute bounded deficit; graph clause prior-implied, tournament priority and independent review pending. [Dossier](../problems/satake-random-asymmetry/README.md); count unchanged.
+
 ## Minimal finite nonassociative algebra density (candidate)
 
 [Bahturin–Olshanskii P10](https://arxiv.org/html/2603.09655v1#S6.SS4): omega(m)/q^(m^3-m^2) converges to exp(-q/(q-1))/prod_{j>=1}(1-q^(-j)) > 0 for each fixed finite field. [A21 proof](../problems/minimal-algebra-density/im-results/poisson-proof-agent21.md) `f73ad551e1b57c0b27b7a44cf8cbc6637a10bf0f`; [Lean core](../problems/minimal-algebra-density/sims/RandomAlgebraMinimalAgent21.lean) `4dba0f9da73c58c4a7bf11fbfb09c979928e42bf` PASS (11 core declarations). [Dossier](../problems/minimal-algebra-density/README.md); [candidate record](candidate-solutions.md#entry-minimal-algebra-density-agent21). Two independent reviews and scoped priority pending; count unchanged.
