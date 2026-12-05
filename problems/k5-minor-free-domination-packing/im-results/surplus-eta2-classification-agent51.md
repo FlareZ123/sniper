@@ -46,7 +46,7 @@ If u=2,T=0 and the separators can be assigned to distinct pentagons, the case is
 
 If u=1,T=1 and the separator touches a pentagon, the identical one-pentagon argument excludes it for c>=4, since the slack-one exceptional component is absorbable by the uncapped certificate. At a=13 the component counts imply c>=7, so this applies.
 
-These are new exclusions at surplus two and use no enumeration of original hosts. The remaining cases are loss-one, two separators without distinct pentagon assignment, a single separator adjacent only to isolates and/or the exceptional component, and one slack-two H of order 9,13 or17. The order-17 and order-13 subcases are excluded by Sections 4 and 5, respectively. Only order 9 remains in the single slack-two component case.
+These are new exclusions at surplus two and use no enumeration of original hosts. The remaining cases are loss-one, two separators without distinct pentagon assignment, a single separator adjacent only to isolates and/or the exceptional component, and one slack-two H of order 9,13 or17. The order-17 and order-13 subcases are excluded by Sections 4 and 5, respectively. Section 6 excludes order 9 for a>=13,D<=11; hence no slack-two component remains in that range.
 
 ## 4. Tight order-17 component: exact uncapped absorption
 
@@ -85,7 +85,7 @@ For (n,A)=(13,5), intermediate connected prefix counts at orders 5,...,13 are 1,
 
 ### Exact joint geometry filter
 
-[Executable C++17 certificate](surplus_eta2_joint_absorption_agent51.cpp), Git blob 5efa07926a5c9c925257c00e6064588fd4cedefb (exact locally executed blob). The base enumeration uses the same direct matching, realization W, contact path and universal-mask definitions as Section 4. Every outside pattern records all first contacts, not merely a sufficient subset. A marked W midpoint may have extra length-one contacts to other W middles or length-two contacts to H marks, as before. No degree cap is used.
+[Executable C++17 certificate](surplus_eta2_joint_absorption_agent51.cpp), Git blob 9eb45d17f9ff0c1638d6209a31886ea100407043 (the exact locally executed H9 extension of the original order-13 checker, blob 5efa07926a5c9c925257c00e6064588fd4cedefb). The base enumeration uses the same direct matching, realization W, contact path and universal-mask definitions as Section 4. Every outside pattern records all first contacts, not merely a sufficient subset. A marked W midpoint may have extra length-one contacts to other W middles or length-two contacts to H marks, as before. No degree cap is used.
 
 For each set of private neighbors z_i of c0 assigned to H, their conflict masks S_i are disjoint by the original short-tree lemma. Cover them by distinct singleton or edge choices in their masks, then cover the remaining marks optimally by matching. In a cover of the odd-order factor-critical H with theta=(n+1)/2 centers, at most one center may cover only one H mark. This justifies pruning partial assignments covering fewer than 2j-1 H marks after j assigned private neighbors. If the private center itself is assigned to H, its conflict mask either avoids all S_i, or overlaps them only on marks adjacent to the corresponding z_i (the short-tree lemma). In the second case try merging c0 with one such z_i using z_i as covering center, assigning its actual adjacent H marks. This is the earlier uncapped absorption test. These are sufficient cover constructions; a failed test alone is not a counterexample.
 
@@ -113,4 +113,48 @@ Replay from this directory with Python NetworkX 3.6.1, a C++17 compiler and Boos
     /tmp/eta2joint 13 < graphs13.txt
 The C++ command accepts optional start/end graph indices for disjoint shards. Exact integers throughout; no host-order bound, random sampling, or search timeout. The local run used three exhaustive disjoint shards of 111 graph types each, with totals as above.
 
-For eta=2 with a single order-13 slack-two H and Delta=u=0, apply this absorption to the private targets assigned to H and the earlier singleton/pentagon covers to the rest. The c-1 other surplus centers cover all other Z marks; total cost is 2a-1, impossible. Together with Section 4, only H9 remains in the single slack-two case.
+For eta=2 with a single order-13 slack-two H and Delta=u=0, apply this absorption to the private targets assigned to H and the earlier singleton/pentagon covers to the rest. The c-1 other surplus centers cover all other Z marks; total cost is 2a-1, impossible. Together with Section 4, only H9 remains in the single slack-two case without further degree/packing assumptions. Section 6 eliminates H9 at the packing-thirteen frontier.
+
+## 6. Global Euler obstruction eliminates H9 at the frontier
+
+**Theorem.** Suppose a>=13, D<=11 and eta=2. The single slack-two factor-critical component case is impossible. In conjunction with Sections 3--5, this eliminates every surplus-two alternative with u=0, Delta=0. Only the loss-one and separator cases remain.
+
+### Finite local profiles, without a host degree restriction
+
+The H9 joint checker of Section 5 has been extended to enumerate **every** surviving contact realization, rather than stop at the first witness. Its new assertions are in [the same exact C++ source](surplus_eta2_joint_absorption_agent51.cpp), blob 9eb45d17f9ff0c1638d6209a31886ea100407043. Run with graph order 9. There are exactly 1,054 surviving joint realizations (in fact one per surviving failed tuple), of which 71 are zero-potential cases. The following properties are asserted for all of them.
+
+Fix W, the subdivision realization of H, with m edges of H and d of them direct. Necessarily m>=10. A failed private-star gadget has center c0 and p assigned private neighbors, **all outside W**. Let l1 be the number of direct contacts from star vertices to W, and l2 the number of two-edge first contacts through outside vertices not in this star, ending at H marks. Contacts from c0 through its own selected private neighbor are already accounted for by the star and the neighbor's direct contact; do not count them again. Let l2a count those l2 contacts whose starting star vertex has a direct H neighbor. Relative to W, write phi=4(new vertices)-3(new edges). Exact computation verifies
+    phi=4+p-3*l1-2*l2.
+There are two types:
+* Zero: phi=0. The private center itself is assigned to H, p=2, l1=2,l2=0, and the gadget is a four-edge path y1-z1-c0-z2-y2 between distinct H marks. Each endpoint has degree at least two in H and is incident to a direct H edge. For each fixed H and direct-edge mask, at most two unordered endpoint pairs can occur in zero gadgets. If two pairs can occur, d>=4.
+* Negative: 2*phi+l2a<=-3.
+
+These assertions are purely about the joint local configurations generated in Section 5, and use no enumeration of full residuals. The exact local run reports:
+    TOTAL masks 1816 pats 110379 self 53047 groups 1185645
+    bad 467876 joint 1054 realizations 1054 zero 71
+The nine failing graph types have m in {10,11,12}. This is a finite profile theorem; the next argument is global and analytic.
+
+### Gluing all obstructed stars: exact overlap correction
+
+In the eta=2 H9 case, a=i+2t+4 and i+t+1=c-2, so i=2c-a-2>=0. Hence c>=8 for a>=13.
+
+For every c0 in the maximum-surplus center set C, assign each private target to a universal component. If its assigned H9 group were absorbable, the isolate and pentagon absorption lemmas would cover all its other private targets, and removing c0 would save a center. Thus for **every** c0 its selected H9 group is a joint obstruction, and has one of the certified profiles. Choose an actual witness of that obstruction with its actual first-contact paths. Let F be the union of W and all these gadgets in G. The centers are distinct and their selected private neighbors are pairwise disjoint; no selected private target of one center can equal another center (it would be covered by itself). All these star vertices are outside W by the certificate.
+
+We need an overlap estimate, not the unjustified assertion that all contact intermediaries of different stars are distinct. Begin with W and all disjoint star vertices and edges, contributing 4+p_c per star to 4|V|-3|E|. Every direct contact to W is distinct and costs three. Consider the length-two contacts.
+* If their common intermediary x is outside all chosen stars, it has at most one H neighbor: otherwise the unique two-edge conflict realization between those two H marks puts x in W (a direct H edge instead would make a triangle). If k contact paths use x, they add one vertex and k+1 distinct edges, costing 3k-1>=2k.
+* If x belongs to another selected star, its edge to the H mark is already one of the direct contacts counted above. It cannot be a surplus center, which has no H adjacency. Each new edge between two star vertices serves at most two directed length-two contacts, one in each direction. If it serves just one, the cost is three, at least two. If it serves two, both endpoints have direct H adjacency, so both contacts count toward l2a. Its cost three is one less than the nominal four. There are at most sum l2a/2 such mutual edges.
+
+All internal contacts via a star's own neighbor were excluded from l2 by definition. Thus, writing phi_c for each profile,
+    4|V(F)|-3|E(F)| <= 4|V(W)|-3|E(W)| + sum_c (phi_c+l2a_c/2).
+This is an exact valid upper bound even when actual different-star paths share vertices and edges. The subgraph F is connected, planar and of girth at least eight; W contains a cycle. Removing leaves down to the nonempty 2-core and applying Euler proves 4|V(F)|-3|E(F)|>=8 (readding each leaf increases the expression by one). Since W has 9+m-d vertices and 2m-d edges,
+    4|V(W)|-3|E(W)|=36-2m-d<=16-d.
+If z is the number of zero stars, the negative profiles therefore require
+    (3/2)(c-z)<=8-d.                                      (2)
+
+### Zero-path multiplicity and the high-corner budget
+
+For any given zero endpoint pair {y1,y2}, there cannot be three distinct surplus centers whose zero paths have those same endpoints. If there were, at each endpoint y there would be at least three new distinct original target neighbors (their private z's), as well as its at least two directions within W. One of those W directions is a direct target edge by the certified zero profile. Thus deg_G(y)>=5 and y has at least four O directions in the suppressed graph. Use the nonnegative weight Wgt(v)=b_v+6(deg(v)-4) on high targets, 4(deg(v)-3) on retained exterior vertices, and zero otherwise, from [the two-isolate charge theorem](surplus-uncapped-two-isolate-charge-agent52.md). Its total is at most 4D-24<=20. An O direction belongs to bad non-square corners, so b_y>=min(deg(y),number of O directions+1)>=5. Hence each endpoint has Wgt(y)>=11, both together at least 22, a contradiction.
+
+Each allowed zero endpoint pair therefore supports at most two zero stars. If no pair is used, z=0 and the left side of (2) is at least 12, exceeding eight. If only one pair is used, z<=2 and the left side is at least nine, still exceeding eight. If two pairs are used, z<=4 and the left side is at least six; but the certificate forces d>=4, so the right side is at most four. All cases contradict (2).
+
+This completes the H9 exclusion for a>=13,D<=11. The former 1,054 local failures are genuine obstructions to the one-center local relaxation but cannot occur at every surplus center of a minimum residual in this degree range. No original-solution count increment; the loss-one and separator alternatives at eta=2 remain. The profile assertions and overlap correction are the key independent review obligations.
