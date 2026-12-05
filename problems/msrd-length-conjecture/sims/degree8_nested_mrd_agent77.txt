@@ -1,0 +1,21 @@
+r=2 s=1 spaces=97155 monomials=2,7
+r=2 s=1 charts=51 visited=30,2560,327680,16777216, nonmonomial survivors=0
+r=2 s=3 spaces=97155 monomials=5,6
+r=2 s=3 charts=51 visited=39,2591,149112,5062144, nonmonomial survivors=0
+r=3 s=1 spaces=200787 monomials=3,7
+r=3 s=1 charts=30 visited=10,1280,65536,0, nonmonomial survivors=0
+r=3 s=3 spaces=200787 monomials=1,5
+r=3 s=3 charts=30 visited=15,264,362,0, nonmonomial survivors=0
+r=4 s=1 spaces=97155 monomials=4,7
+r=4 s=1 charts=10 visited=5,256,0,0, nonmonomial survivors=0
+r=4 s=3 spaces=97155 monomials=4,5
+r=4 s=3 charts=10 visited=3,49,0,0, nonmonomial survivors=0
+r=5 s=1 spaces=10795 monomials=5,7
+r=5 s=1 charts=5 visited=1,0,0,0, nonmonomial survivors=0
+r=5 s=3 spaces=10795 monomials=5,7
+r=5 s=3 charts=5 visited=1,0,0,0, nonmonomial survivors=0
+r=6 s=1 spaces=255 monomials=6,7
+r=6 s=1 charts=1 visited=0,0,0,0, nonmonomial survivors=0
+r=6 s=3 spaces=255 monomials=2,5
+r=6 s=3 charts=1 visited=0,0,0,0, nonmonomial survivors=0
+PASS
