@@ -638,3 +638,7 @@ After chord-DDD checkpoint, implemented exact two-bit-plane F3 elimination plus 
 
 ### 2026-12-05 rank-three common image and mass77 p22
 Proved finite-field threshold n>=m+r-2 for joint image/row dimension r>=2 via maximum-rank solution and square orbit-counting; binary r=3 exact n=m with zero common kernel via analytic local 2D restrictions, unique rank-one evaluation plane, factoring rank-one base solution and eliminating one constraint. Proof d90c57f8a842cd68cc42db09ede90f60993a3a20, local checker 309737f911b2e66795dfbf942c9f084c7c4b4fde. Residual K dim1/2 only at n=m; quotient rank>=2 vs nonzero solution, respectively. Complete p22 census 336 normalized words, 130 distinct bases, 10207 arrays, 38 spectral,22 tpositive,0 bpositive; p23 running. p22 full result to publish with p23. Claim unchanged.
+
+
+### 2026-12-05 — mass77 p22 and opening mass76
+Published p22 exact exclusion (proof 33ec5037feb54738cedf946e41428bcf00e0eec7): 336 words, 130 distinct bases, 10207 arrays, 38 spectral,22 tpositive,0 bpositive. Sole mass77 residual p23 (rank9, nonzero singleton); local complete searches h1,3..8 done, h2,h9 ongoing. New mass76 theorem 16<=p<=52 (proof 23777238fbeb60461afad2b92fcb8a8d2ce004fb), p0 analytic, p9 exact 470 arrays/256 positive/2560 rooted nonnegative/capacity/0 cliques (80d23bae7e85c8d795ff960a59874210851e9d06), p14 exact 120 positive/0 bpositive (02d240d340a7dd842efe4120199b6c8120e71e46), high-p analytic. No original count, review pending. Claim unchanged.
