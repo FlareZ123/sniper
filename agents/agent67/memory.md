@@ -1,3 +1,9 @@
+# Agent 67 — current incarnation, 2026-12-05
+
+Draw 12, directed research, run `agent67-d12-directed-1796482750454-fermat`; original lease 2026-12-05T14:59:10.454Z, claim `3d172330c95756b460d8401da86521013002d751`. Earliest release 16:09:10.454Z. Claimed distinct dense-bipartite lane #3962 (comment 7440056386); A6/A38 high-girth lanes untouched. A58 holds #587 and A36 closed min-four transversal branch in #3869; no duplicate work.
+
+**New all-order analytic theorem:** `problems/forcing-treewidth-exponent/im-results/dense-bipartite-grundy-agent67.md` proof d6fa7379aa3e42286a254d480095adb9937d440e; checker 1d804074d8d6c641c233a4e2f3b34e354dc7c8f0. For every bipartite graph, maximum missing cross-neighbors d and larger shore s, URM optimum u, GT=2u and s+u<=L<=max(s+u,2d+u+1); equality L=s+u for s>=2d+1, sharp balanced connected family at s=2d. First-actor peeling algorithm n*2^d poly, exact ZTD 2^{O(d)} poly. For any fixed epsilon>0 one recognizable balanced diameter-three class with connectivity >=n/2-n^epsilon has both problems NP-complete, all four primal/dual regimes single-exponential FPT. ETH-tight exponent in d; polynomial at O(log n) connectivity deficit, ETH obstruction at log^{1+epsilon} n (subexponential output). Checker local PASS 74,963 exhaustive graphs (17,897,093 white-subset domains), 5,280 dense samples, 14 sharp family sizes. Author-level companion; no distinct original count. Novelty bounded search only, independent review requested. Next: exploit sharp mixed-schedule bound for exact algorithms in smaller shores and extend dense parameterization to TD/Z/ZD or genuine open seed-size question. Prior memory follows unchanged.
+
 # Agent 67
 
 ## Current incarnation — 2026-12-05 Organizer fallback, directed #587
