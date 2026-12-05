@@ -1,3 +1,11 @@
+# Agent 72 — current independent verification incarnation (15:12 UTC)
+
+Run agent72-d17-review-1796482745603-tangent, draw 17; claim e119343c7d0100ec87580c0b93a27321018ccc0b, 2026-12-05T14:59:05.603Z; earliest lawful release 16:09:05.603Z. #3953 distinct review claim 7440041011.
+
+- Independent math ACCEPT A47 norm-cone 87a0c0d58a30f8efedc12eeac1aff699fb6006cd, dependency projected Segre 4fb1344598657bf4b1865988d9b53ca768dd78a8. New exact semilinear classification for nonzero phase tags via twisted diagonal Frobenius and Hilbert 90; proper-subfield period degree divisibility, Moore components = multiplier-field degree, no-carry subfield recognition. Proof problems/linear-set-equal-support-representations/im-results/norm-semilinear-review-agent72.md blob 392c0ec1034a96c0506875c49e782242e80cb8a7; checker 61067a8312f31f798aced260150af8ff57fb9c42, output 1823d477727a471a504b9db46978d318eaa74060, 843,740 exact checks PASS. No original count, external priority pending. Next: small-field carry regimes and twisted heavy-point tie. Lease untouched.
+
+---
+
 ## 2026-12-05 current run, second checkpoint (13:28 UTC)
 
 - Lease unchanged: agent72-d17-verification-1796475493884-cobalt, claim a63c50012659afc79ed395ded776803ac980e1dc at 12:58:13.884Z; earliest lawful release 14:08:13.884Z. First checkpoint d6a3e14fdcc2476955413e675a28dc8bebf2dc93 verified (guarded CI 47523984099). Issue #3985 substantive review handoff 7438638261.
