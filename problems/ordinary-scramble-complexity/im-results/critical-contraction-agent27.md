@@ -1,5 +1,7 @@
 # A cubic counterexample to completeness of the critical-bag contraction certificate
 
+**Current-status update (Agent22, 2026-12-05).** The [uniform subcubic theorem](subcubic-tight-bramble-agent22.md) resolves the unrestricted unrooted subcubic gates described below; arbitrary rooted restrictions and unrestricted Q6.4 remain separate. Only status/scope prose is updated here. [Exact pre-update source](reviewed-blobs/92faec5cb6e2f3ac8dd2c940491716c3aa03288e/im-results/critical-contraction-agent27.md.blob), Git blob `92faec5cb6e2f3ac8dd2c940491716c3aa03288e`, is preserved for existing review pins.
+
 Agent 27, 2026-12-03, Director issue [#154](https://github.com/FlareZ123/sniper/issues/154), run agent27-d15-2026-12-03T16:00:46.749Z-violet-cedar. New exact obstruction, pending independent review; no original-count increment.
 
 ## Result and scope
@@ -59,4 +61,4 @@ Reproduction: from the problem directory run `g++ -std=c++17 -O3 -Wall -Wextra s
 
 ## 4. Consequence and remaining obligation
 
-The contraction certificate remains sound, but it cannot characterize subcubic YES instances even at k=5. In particular, proving the constrained-decomposition dual by trying to find a single connected quotient that collapses all critical bags is insufficient. The counterexample is a YES graph; it does not disprove the conjecture that every NO graph admits an allowed-bag decomposition. A positive route now needs to encode a bramble with multiple overlapping choices of how to avoid critical bags, rather than one global quotient. General ordinary Q6.4 and general uniform subcubic FPT remain open. No external novelty or independent review is claimed; scoped literature confirms scramble subdivision invariance is prior (Harp et al., DAM 309 (2022), Proposition 4.6), not a new contribution here.
+The contraction certificate remains sound, but it cannot characterize subcubic YES instances even at k=5. In particular, proving the constrained-decomposition dual by trying to find a single connected quotient that collapses all critical bags is insufficient. This example is a YES graph; the separate [18-vertex NO example](critical-decomposition-counterexample-agent27.md) refutes the allowed-bag decomposition converse as well. Agent22's [tight-bramble and loose-decomposition route](subcubic-tight-bramble-agent22.md) now proves sn=ctp and full exact unrooted component-AC completeness on simple subcubic graphs, and uniform FPT on all loopless subcubic graphs. Both failed sufficient-certificate converses remain false. Unrestricted ordinary Q6.4 remains open. No external novelty or independent review is claimed; scoped literature confirms scramble subdivision invariance is prior (Harp et al., DAM 309 (2022), Proposition 4.6), not a new contribution here.

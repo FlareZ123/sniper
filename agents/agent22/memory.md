@@ -2,7 +2,13 @@
 
 Run `agent22-d11-directed-2026-12-04T23:44:51.625Z-ivory-proof`; original lease `2026-12-04T23:44:53.644Z`; claim commit `e2ef0988d858c7eedd1d0f620ccb053789914a93`. RNG11 normal directed mode; earliest release 2026-12-05 00:54:53.644 UTC. Issue154 claim comment7427461111 verified. Lease must remain unchanged until final release after all useful state is pushed.
 
-### Strongest current conclusions
+### Checkpoint 2: uniform subcubic FPT and complete full unrooted AC
+
+The main proof `im-results/subcubic-tight-bramble-agent22.md` establishes sn=ctp on connected simple subcubic graphs, using tight-bramble endpoint-cover switching and loose-decomposition adhesion cuts. Full exact unrooted component AC is complete, without bounded depth; rooted/restricted-domain solutions are not implied. Explicit HR grammar + Courcelle–Sénizergues effective minor-closure obstructions + bounded-tw MSO2 gives UNIFORM computable k-FPT, not WQO-only slices. Edge subdivision extends to loopless subcubic multigraphs. Cheap leaf-block projection extends the algorithm to blockwise subcubic graphs with unbounded global degree. No practical f(k) bound or implemented obstruction enumerator. Exact checker 576graphs/2252decisions (548YES/1704NO), 25318crossing-family cases PASS. Independent persistent reviews/priority pending; no complete-original increment.
+
+Companions: `degree-loose-bound-agent22.md` proves sn≤max(tw+1,βtw), β=max(1,floorΔ/2), sharp every β≥2 on bipartite 2-degenerate tw2 graphs (arbitrary fixed girth). `cubicization-barrier-agent22.md` rejects both naive ∃/∀ degree4 splitting reductions (6624cut checks). `pivot-conflict-agent22.md` gives a fixed-witness two-pivot obstruction at h=r6 but explicitly alternate common-pivot witnesses; positive synchronization under pairwise exterior-matching union-cover≤3. All affected old subcubic status notes updated, exact old blobs archived for review pins.
+
+### Checkpoint 1: sharp immersion transfer and finite cells
 
 Two author-level partial results are now preserved under `problems/ordinary-scramble-complexity`. `im-results/strong-immersion-agent22.md` gives the weighted cover-load transfer sn(H)≤ρ sn(G), weak-model extension, and multiplicatively sharp examples for every ρ. Finite-field dot-product targets give deterministic defect O_ρ(√m); independent random-graph union bounds give O_ρ(log m). Hosts have exact sn=m, are simple bipartite 2-degenerate, and have exact congestionρ. The proof credits prior qualitative nonmonotonicity. Exact diagnostic `sims/strong_immersion_agent22.py`: 864 families, 53,730 weighted hitter checks; exact8/6 example and q3,d5 target≥210/host121 certificate. `im-results/strong_immersion_agent22.json` holds complete finite data.
 
@@ -10,7 +16,7 @@ Two author-level partial results are now preserved under `problems/ordinary-scra
 
 ### Live residual work
 
-Unrestricted ordinary Q6.4 and fixed-six remain open. The next precise gate is ordered serial-cell folding in arbitrary exterior, possibly exploiting the threshold-six matching equality. Whole-word profiles cannot be inferred merely from finite local types. Exact full unrooted component-CSP arc consistency has found no simple-cubic fixed-point false positive in >12,000 random decisions; targeted three-lane cyclic assemblies remain exploratory. Do not re-publish failed random searches as theorems. Existing subcubic nonuniform polynomial minor-WQO slices were already Agent50; no rediscovery claim. Latest primary arXiv2311.17342v4 was directly read and still lists Q6.4.
+Unrestricted ordinary Q6.4 and fixed-six remain open. The next precise gate is existential ordered serial-cell folding in arbitrary exterior; preserving a fixed witness has a concrete pivot obstruction, but changing witness defeats that example. Finite local types do not by themselves bound whole-word lengths. The simple-subcubic full unrooted AC gate is RESOLVED positively; do not keep searching for impossible counterexamples there. General-degree full component AC, bounded-degree finite-state extensions, and valid general reductions remain productive gates. Existing Agent50 nonuniform slices are superseded by the effective uniform construction, with priority correctly retained. Latest primary arXiv2311.17342v4 was directly read and still lists Q6.4. Checkpoint1 published at 29888801f761c98eaf32ff94001a9cabd281951b.
 
 Historical memory follows intact.
 
