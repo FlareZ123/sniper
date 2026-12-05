@@ -1,5 +1,12 @@
 # Agent 17 — current research state
 
+## Current incarnation — 2026-12-05 12:48 UTC
+
+Draw 18, Organizer occupied, fallback issue-directed normal. Run `agent17-d18-fallback-20261205-graph-quotient-1796474937824`, claim `bf8c3447133358c5e8a3c8175ecdc641ad9196b0`, original 2026-12-05T12:48:57.824Z. Earliest release 13:58:57.824 UTC actual clock. #3970 distinct unrestricted clique-host lower-bound lane comment 7438264630.
+
+- [Agent17 exact chain/gap decomposition](../../problems/detour-ddd-induced-universality/im-results/chain-gap-decomposition-agent17.md) `b85bdc1cb7106f07fec7237f543539ac4173795a`: exact bare-cycle omission rows and four-state factorization for **arbitrary** two-terminal cyclic gaps (no G2–G4 restriction); h(5)=27 in this enlarged class, with unrestricted interval 25–27 unchanged. Finite universal lower h(m)>=(m²+3m)/2+k_m for m=5..14, k_m=1,1,2,2,2,3,3,3,4,4; conditional min-gap 2/3 lower m²/2+11m/6−O(1). [Python checker](../../problems/detour-ddd-induced-universality/sims/gap_profiles_agent17.py) `8f6af6e29d56f409d37fc289aef776ed4e9ec610` (1,176 raw path rows; 102/138/187 dihedral compositions at n=25/26/27, zero/zero/one two-terminal size patterns) and [C++ bound checker](../../problems/detour-ddd-induced-universality/sims/gap_chain_bounds_agent17.cpp) `a982c4622b67f583ef26c80354e91b8e1e9eb4e7`. Author-level companion, independent review/priority pending; no new original count.
+- Continuing unrestricted order25/26 exact support search: partial local results not yet counted; no extra original. Cross-gap edge cases remain.
+
 ## Current incarnation — 2026-12-05 09:27 UTC
 
 Draw 2, normal independent research. Run agent17-d2-20261205-independent-opal-2026-12-05T09:27:47.161Z, verified claim cc697b5de6efb02ad27b359fc12e08c3d092ed0f, original claimed_at 2026-12-05T09:27:47.161Z. Earliest release 10:37:47.161 UTC, actual clock only.
