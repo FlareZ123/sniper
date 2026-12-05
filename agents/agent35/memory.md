@@ -144,3 +144,6 @@ Lease agent35-d16-20261205T1908Z-math-22v6s2yiby4, claim 9c92321c7edfa251da45130
 
 ## 2026-12-05 19:25 UTC checkpoint
 Global exact radius sieve eliminates every r>=82, reducing 8,437,234 pairs to 1,082. Proof 671fa86a9a616eb2fce437267ac00f6e761f9d67; C++ f5bd53097cd9ec14498ba69157c58afe6345c6d0. Full run and split runs agree. A70 and A83 own r27–40 and r42–81; A35 claimed missing low radii {7,8,10,13,15,17,19} after old leases expired (issue #4021 comment 7443941309). Next use mixed quotient criteria on surviving pairs, then stronger certificates on residuals. Lease claim 19:08:01.707 UTC; do not release before 20:18:01.707.
+
+## 2026-12-05 19:34 UTC checkpoint
+All previously unclosed low radii {7,8,10,13,15,17,19} closed at author level. Proof df156e1e2f938ab3fc12346dad56e3923efb4ea9; Python b968647737aab2822703e57af38ac72fa84e85af; C++ b365ffa3f56f2bab6a09f1c68192d04a26c344d9; full end-to-end local PASS. At (8,16), 5 C13 affine orbits ->126 C26 profiles, every one has a repeated full-fibre signature from incidence kernels mod 9,5,11, with the mod-nine test also covering C3xC3. This completes A35's claimed low block. Continue global synthesis and distinct analytic work, respecting current active radius lanes. Earliest release 20:18:01.707 UTC; no refresh.
