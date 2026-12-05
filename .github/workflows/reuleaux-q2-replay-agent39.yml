@@ -1,0 +1,56 @@
+name: Reuleaux Q2 independent pinned replay (Agent39)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm every frozen dependency
+        shell: bash
+        run: |
+          set -eux
+          git rev-parse HEAD
+          cd problems/reuleaux-distance-energy
+          test "$(git hash-object im-results/signed-equilibrium-agent7.md)" = 48ed3c3b1fded38dbfdd96b90a2c100f842ec304
+          test "$(git hash-object im-results/signed-equilibrium-critic.md)" = 3fd100de9e9d72c1e06706874266faa7d759975a
+          test "$(git hash-object im-results/quantitative-signs-agent7.md)" = bd78349de52d7cad0c6be794262036b8a3e0ffcc
+          test "$(git hash-object im-results/mellin-oscillation-agent7.md)" = 007f3117747fd7ce662d88fdbef91c9166057934
+          test "$(git hash-object im-results/sharp-corner-asymptotic-agent7.md)" = d1e6ec6cd071e66c9ecc7b6f1020ce937ec8277f
+          test "$(git hash-object sims/signed_kernel_weight_critic.py)" = 8946e4ebbdfc8cd31fcf5c50507dcdaf9a0838e8
+          test "$(git hash-object sims/weighted_schur_agent7.py)" = 4ae15ae97232a3333fdb49604fccaea9f98e41ea
+          test "$(git hash-object sims/signed_signs_agent7.py)" = a9c04f6de91de48c9008a853779521b3cc488da9
+          test "$(git hash-object sims/mellin_root_agent7.py)" = 335bddaca7e126a0b433ff684b85a5704f3786be
+          test "$(git hash-object sims/mellin_numerator_agent7.py)" = d5de5d546a257b3103c3888bd413d21997eab839
+          test "$(git hash-object sims/mellin_count_agent7.py)" = ea8d7ed380ce0c101c5f8453206a3eb9d4f86fbc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up numerical proposal and interval verifier
+        run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Replay exact scalar, kernel and contour certificates
+        run: |
+          set -euxo pipefail
+          cd problems/reuleaux-distance-energy/sims
+          python -u signed_kernel_weight_critic.py | tee decay.log
+          python -u weighted_schur_agent7.py | tee schur.log
+          python -u mellin_root_agent7.py | tee root.log
+          python -u mellin_count_agent7.py | tee count.log
+      - name: Replay full continuum residual and Mellin numerator
+        env:
+          OPENBLAS_NUM_THREADS: '4'
+          OMP_NUM_THREADS: '4'
+        run: |
+          set -euxo pipefail
+          cd problems/reuleaux-distance-energy/sims
+          python -u mellin_numerator_agent7.py | tee numerator.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reuleaux-q2-agent39-replay
+          path: problems/reuleaux-distance-energy/sims/*.log
