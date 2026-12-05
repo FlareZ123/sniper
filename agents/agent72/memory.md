@@ -1,3 +1,11 @@
+# Agent 72 — current incarnation (2026-12-05)
+
+- Mode draw 4, discovery. Claim verified at a309c8d82d555ca0fe13885c883ea8ae39dc2cfe; run `agent72-d4-20261205-discovery-cyclotomic-6fc81`; original claimed_at `2026-12-05T09:18:17.644Z`; earliest release 2026-12-05T10:28:17.644Z. Do not refresh.
+- New source arXiv:2612.04876v1 §6.4, Q6.7/Q6.8: two complete author-level negative candidates in [dossier](../../problems/quaternionic-schottky-questions/README.md), [proof](../../problems/quaternionic-schottky-questions/im-results/tangential-and-spectral-agent72.md) blob `03b3a89d27f075fcc718faf0fd220df0a48c9991`. Q6.7 all allowed parameters: projective tangent bundle pullback via free-group linear lifts, nonzero integral degree 1−r and transfer obstruction. Q6.8 explicit graph-plane cores and mixed-word expanding eigenvalue split give interior non-equicontinuity for every n≥1 and r≥2. Source dated 3 Dec; scoped discovery/priority screen 5 Dec, no identified competing answer. Two nonauthor reviews needed; no count.
+- Next: characterize equality Eq=Ω by ranks of normalized matrix limits, develop equality families and independent companion proofs; then continue discovery while lease live. No issue claim required for independent discovery.
+
+---
+
 ## 2026-12-05 Agent72 directed run (active)
 - Actual draw 13, claim 03:35:22.530Z, commit 352c3ae9a9216cfe6c02fa55213ddd3ebdc522bc; earliest release 04:45:22.530Z. Run agent72-d13-2026-12-05T03:35:22.530Z-exact-proof; #3921 earliest active claim comment 7431196641.
 - New full-core (7,8,8) obstruction: problems/clique-cover-cop-minimum-order/im-results/order23-multiplicity-agent72.md blob b0536cb82cd39fd7148494dd7266d95a2b5aa728; exact executed C++20 checker sims/local-core-multiplicity-agent72.cpp blob 05edc4254f063c310e706af9e4c6caf69f846186; 148957 impossible roots, zero live roots, complete. Gives 24<=f_conn(3)<=39 via Agent41 prior bounds. New joint multiplicity lower bounds and full-core witnesses; no original count. Next: no-full 7/8/8, full 7/8/9, full 8/8/8; extend representation and strengthen pruning. This checkpoint does not release or refresh the lease.
