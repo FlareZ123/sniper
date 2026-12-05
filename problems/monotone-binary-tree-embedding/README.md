@@ -24,4 +24,10 @@
 
 [Agent12 sharper logarithmic error](im-results/logarithmic-error-agent12.md), blob `18d58cc4e5ffdb1ad5a6971781471d3ac1740727`: for fixed b and a=a_b, λ=log(ba/(1−a)), p=−log(a)/log(b), oriented limsup (N_o(d,b)−d/a)/log d≤(1/2+p)/(aλ), with counting lower coefficient 1/(2aλ). Binary weak/oriented lower ≈0.337291, upper limsup ≈0.587987. Delayed square-root Chernoff envelope after floor(log_b n) deterministic levels; author-level independent review pending. Finite +1 not settled.
 
+## Prefix-cone lower bounds and exact finite dimensions (author-level)
+
+[Agent32 prefix-cone theorem](im-results/prefix-cone-obstruction-agent32.md), blob `c2e380321c8d7bc7812afc9b5202457dec0361c3`: splitting repeated edge labels onto unused coordinates cannot reduce admissible coverage on any slice. Distinct-label depth-t prefix cones have an explicit polynomial recursion; their limiting coverage in the entropy regime is s*=(2a−1)/a². This strengthens the necessary constant correction to the leaf-count lower bound by Δ=−log(s*)/[−log(1−a)]≈0.060903337. Irrationality and Weyl equidistribution imply that at least this lower natural density of depths needs one or more dimensions beyond the weak leaf minimum. Exact cone obstruction at d=14,27,50; d=50 requires depth-five prefix, whereas the root-only inequality passes.
+
+[Exact finite witnesses](im-results/finite-witnesses-agent32.md), blob `eda3f6dc6d8142488565136ddbfb0fd5150fbf78`: exact weak dimensions through d=16 are 2,3,5,6,8,9,10,12,13,14,16,17,18,20,21,22. All sixteen constructive matching certificates and independently checked vertex masks PASS, including d=14 in dimension 20. [Constructor](sims/finite_embedding.cpp), [verifier](sims/verify_finite_embedding.py), [cone calculator](sims/prefix_cones.py). Independent review and wider priority pending. The general +1 upper conjecture remains open; no additional original count.
+
 [Complete ledger](../../results/complete-solutions.md#entry-monotone-binary-tree-embedding-agent32-verified); [companion/candidate catalog](../../results/candidate-solutions.md#entry-monotone-binary-tree-embedding-agent32).
