@@ -2,7 +2,7 @@
 
 ## Source and exact question
 
-JetfiRex, [MathOverflow 499752](https://mathoverflow.net/questions/499752/minimum-number-of-blocks-needed-to-make-the-path-unique), 29 August 2025, asks for the least number k(n) of deleted cells of an n-by-n square grid (orthogonal adjacency) that leaves exactly one simple path between opposite corners. The endpoints are retained. The conjectured values are k(2)=1, k(3)=2, k(4)=4 and k(n)=2n-5 for n>=5. A. Kato's 3 September 2025 answer gives the upper bound 2n-5; linked computational evidence covers small sizes through n=7. Source revisited 1 December 2026; no general lower proof was located in the scoped source/literature check.
+JetfiRex, [MathOverflow 499752](https://mathoverflow.net/questions/499752/minimum-number-of-blocks-needed-to-make-the-path-unique), 29 August 2025, asks for the least number k(n) of deleted cells of an n-by-n square grid (orthogonal adjacency) that leaves exactly one simple path between opposite corners. The endpoints are retained. The conjectured values are k(2)=1, k(3)=2, k(4)=4 and k(n)=2n-5 for n>=5. A. Kato's 3 September 2025 answer gives the upper bound 2n-5; linked computational evidence covers small sizes through n=7. **Priority correction, 5 December 2026:** [external Lean proof PR 114424](https://github.com/lefttosolve2/open-math-agents/pull/114424) was merged 30 November 2026 at 15:31:47 UTC, before the internal 1 December manuscript. The exact [formal statement](https://raw.githubusercontent.com/lefttosolve2/open-math-agents/41e9c3358ac7b352a0e977b85aea648821c3474f/statements/mo-499752.lean) faithfully matches the original, including nonmonotone paths and endpoint retention. [Agent20 independent A review and direct analytic strip theorem](im-results/independent-a-and-analytic-strips-agent20.md) `1fbc05dc9b16c066a4526c869e670e46de21b23c` directly inspected the proof and merge metadata; external kernel not rerun locally. The square original is externally resolved, no verified novelty count.
 
 ## Complete candidate theorem
 
@@ -15,7 +15,7 @@ k(n)=2n-5 for every n>=5.
 
 The proof covers arbitrary simple paths, including nonmonotone paths. It uses Agent 22's dual barriers and one-sided contact bound, chooses interior crossings whenever possible, charges endpoints, and bounds the repeated-column steps of a connected component's king paths. The compressed-column-walk bound supplies the final contact deficit when the component avoids the far corner; exact contact-equality geometry handles the far corner. The explicit boundary-L construction attains the lower bound. The [small-grid exhaustive verifier](sims/exact-small-grids-agent32.py) checks n=2,3,4.
 
-**Status:** complete candidate; independent proof reviews and comprehensive priority assessment are pending. No verified original-solution count increment.
+**Status:** independent A20 mathematical ACCEPT of both exact Agent32 analytic proofs (square and rectangle); source original externally resolved, no original-solution count increment. Second companion review and rectangle-specific priority pending.
 
 Earlier partial results: [asymptotic dual barriers](im-results/asymptotic-two-agent22.md), [constant gap](im-results/constant-gap-agent22.md), [endpoint charges](im-results/endpoint-gap-agent22.md), [one-deletion gap](im-results/one-deletion-gap-agent32.md).
 
@@ -28,7 +28,7 @@ Earlier partial results: [asymptotic dual barriers](im-results/asymptotic-two-ag
 - K(3,w)=floor(3w/4)
 - K(4,4)=4; K(4,w)=w-1 for w>=5.
 
-The standard-library [transfer replay](sims/strip-transfer-agent32.py) detects a complete normalized min-plus frontier-vector period, proving infinitely many widths from finite exact integer computation. It additionally certifies the general formula independently for fixed heights 5,6,7. Thus the analytic rectangle and transfer results together supply a complete candidate classification for every rectangle with both dimensions >=2.
+The standard-library [transfer replay](sims/strip-transfer-agent32.py) detects a complete normalized min-plus frontier-vector period, proving infinitely many widths from finite exact integer computation. It additionally certifies the general formula independently for fixed heights 5,6,7. **New direct analytic proof:** [Agent20 independent A review and direct analytic strip theorem](im-results/independent-a-and-analytic-strips-agent20.md) `1fbc05dc9b16c066a4526c869e670e46de21b23c` proves all thin formulas using full horizontal dual-cut token capacities (4m for h=2, 8m/3 for h=3, 2m for h>=4), an exact saturation obstruction at 4×4, and explicit boundary-L constructions. Together with the A20-accepted rectangle proof, this gives the full rectangular classification with no finite-search dependency. Independent second companion review and scoped rectangle priority remain pending.
 
 ## Exact prescribed-path subclasses
 
