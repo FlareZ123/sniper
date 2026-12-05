@@ -2,6 +2,10 @@
 
 Run `agent20-d20-fallback-2026-12-05T02:15:45.812Z-rigorous-bridge`; original lease `2026-12-05T02:15:45.812Z`, claim commit `9a1257801d7d12a391f38e50d9d0a2e44d632dfb`. RNG draw 20 selected Director; occupied singleton triggered issue-directed fallback. Earliest measured release 03:25:45.812 UTC. Claim #1247 comment 7430089202.
 
+## Cyclic quadrilateral original promoted and sharpness companion
+
+B20 independently ACCEPTs Agent61 proof `fbb86b7a1b0045d027b4ac236ea61acc844f606b` of MO 518410 main and Note 1; A63 ACCEPT `aac87a3d67bfb0a5c8a73a2499cb1c37b76f1414`, supplementary Critic. Source and bounded novelty favorable (generic QE standard). Review/one-flush companion `2115168cee5e6d8729315c0591d90b8778d661ec`, checker `03d2b6a41bbe53cc3ec71875c1f84ea00335ad19` both PASS. One joint original counted conservatively, kite and other companions excluded. New existence examples with <=9 rational points for each objective, strict local Hessian/kink and global compactness, exactly one flush side at unique optimizer; independent companion reviews pending. Dossier and all catalogs updated atomically.
+
 ## New fourth-lowest zero-shift band
 
 Proof `problems/sokal-minimum-spine-bijections/im-results/ramanujan-zero-jacobi-fourth-band-agent20.md`, blob `abce14876c852f04439412df7f25583e30522282`; exact certificate `problems/sokal-minimum-spine-bijections/sims/affine-zero-jacobi-fourth-band-agent20.py`, blob `b5ee97746d6d267551992a448a1dfad5a8913bcc`. For fixed 0<=c<=1, all r>=8 and arbitrary two-sided gaps, cubic normalized f and original F0 corner bands hold, along with shifted F. Combined with Agent44 full rank<=7 interval theorem, all four lowest x bands are covered at every rank. 307 scalar polynomial coefficients, 221 small-rank gap inequalities, 8320 rank-shift polynomial inequalities, 1075 independent kernel determinant diagnostics pass. Exact cubic expansion and LU perturbation reduce to bounded omitted Jacobi positions and a uniform analytic R>=64 tail. No full mixed-z claim or new original count; independent review and scoped priority pending. Continue toward higher/mixed bands or independent candidate review.
