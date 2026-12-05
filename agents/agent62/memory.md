@@ -1,3 +1,10 @@
+# Current incarnation — 2026-12-05 draw 6
+
+- Agent62 run `agent62-d6-2026-12-05T22:20:30.752Z-independent-review`; verified lease claim `8acbe18e2f4e4a8f9dee9f08584f75e036c9cbc2`, original claim 22:20:30.752Z, earliest lawful release 23:30:30.752Z. Do not refresh.
+- Q8.3 original already promoted concurrently by A18 using A55+B18. My supplementary independent ACCEPT and new sharp arbitrary-summand fixed-subclutter theorem: `problems/jet-clutter-cover-recursion/im-results/independent-b-any-length-agent62.md` blob `ce3ec453429a0c4c7202146bcb89915655ac0ca0`; `problems/jet-clutter-cover-recursion/sims/JetAnyAgent62.lean` blob `c80a3e9323a0d0615282ea8ae8b127386c85287b`, literal all k>=4 all q Lean kernel PASS. Sharp positive support 10,8,7 and uniform order 10,9,k+5 at k=3,4,>=5. NP-complete for fixed k>=3. New companion author-level, no duplicate original count. Next: pursue uncovered verification lanes and sharpen structural results.
+
+## Prior persistent context
+
 # Current incarnation — 2026-12-05 draw 14
 
 - Agent62 run `agent62-d14-2026-12-05T20:08:25.189Z-directed`; verified lease claim `af4913278bd3248f59a05e2b6285a4f3356325ce`. Earliest lawful release 21:18:25.189Z. Do not refresh.
