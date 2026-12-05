@@ -1,6 +1,6 @@
 # Binary odd boundary in rank eleven: exact dyadic completion
 
-**Author-level theorem (Agent30, issue #153, 2026-12-05).** The canonical binary minimum-mass odd component of rank h=11 has a full fractional spread completion with exactly one saturated member, and every weight belongs to (1/2^636) Z. This extends the rank-nine shear construction to h=11, including the even-degree field case n=(h+1)/2=6. It is not a three-saturated high profile or the prescribed multiplicity denominator 2^12=4096. Independent review and scoped priority remain pending; no additional verified-original count.
+**Author-level theorem (Agent30, issue #153, 2026-12-05).** The canonical binary minimum-mass odd component of rank h=11 has a full fractional spread completion with exactly one saturated member, and every weight belongs to (1/32768) Z (refinement in section below; the original denominator was 2^636). This extends the rank-nine shear construction to h=11, including the even-degree field case n=(h+1)/2=6. It is not a three-saturated high profile or the prescribed multiplicity denominator 2^12=4096. Independent review and scoped priority remain pending; no additional verified-original count.
 
 ## Proof and exact certificate
 
@@ -29,6 +29,36 @@ In the actual data the checker obtains 354 distinct orbit rows with positive wei
 
 Search method (not a proof dependency): trace-adjoint annihilator equation G*(k)=sqrt(k/x)+(k/x) C(x), randomized sampling of G*, backtracking linear C and E, deduplication by actual profile orbits, and linear programming to select positive supports. Only the exact certificate above is used in the proof.
 
+## Stabilizer-first and symplectic-duality refinement: denominator 32768
+
+The following two structural facts apply for arbitrary n. Write G*:T->K for the trace adjoint of G, i.e. Tr(k G(b)) = Tr(G*(k) b), where the left pairing is interpreted modulo F2. For nonzero x,k in T the signed Fourier coefficient S_H(x,k) vanishes unless
+
+    x G*(k) + k C(x) = sqrt(x k).
+
+If this identity holds, S_H(x,k)=(-1)^<k,E(x)>. Indeed the defect character on b has linear coefficient G*(k)+(k/x)C(x)+sqrt(k/x), using Tr(a b^2)=Tr(sqrt(a)b). Its sum over b is zero unless that coefficient vanishes, and otherwise is Q times the constant sign. Compatibility gives each row sum of S_H equal to -1.
+
+There is also a column-sum constraint: equip V=T x K x K x D with the nondegenerate alternating form
+
+    ((x,b,c,d),(x',b',c',d')) -> Tr(x d'+x' d+b c'+b' c).
+
+The boundary spaces U_s,W_t are all self-annihilating, by cancellation of the four terms. Thus H avoids every boundary space if and only if its annihilator H^perp does (both spaces have half the ambient dimension). Directly expanding the pairing against (x,b,b+C(x),G(b)+E(x)) gives
+
+    H^perp = H(G*,C*,E*).
+
+Here C*:K->D and E*:T->D are the appropriate trace adjoints; E* is the ordinary transpose matrix in the dual-pairing coordinates. The displayed signed annihilator identity immediately yields S_(H^perp)(x,k)=S_H(k,x). Consequently every compatible signed profile has both row and column sums -1. Its transpose is itself realized by a compatible seed. Frobenius commutes with this duality; the two actions generate profile orbits of length dividing 2n.
+
+The shear stabilizer of a slope-one graph consists of the shears with s=t satisfying
+
+    G(t x) = [t C(x) + t^2 x] for all x in T.
+
+The condition follows by substituting the shear into the graph and comparing b' and c'; it is linear in x, so basis tests suffice. The set of such t is a binary subspace. This gives a search method in which, rather than sampling C,G and testing stabilizers afterward, one first specifies a binary two-space U=<t1,t2>, then solves the affine binary linear equations above for the entries of C,G*. One may normalize C(x0)=0 by a shear with t=0, s=C(x0)/x0. This changes C(x) by s x and G*(k) by s k, preserving every signed coefficient. Finally find E by backtracking its columns: for every nonzero x, E(x) must pair to one with at least one annihilating nonzero k. This criterion is equivalent to excluding zero from the affine defect image.
+
+At n=6 this search found an exact integral witness, using the Frobenius/transpose orbit system and integer lattice nearest-plane rounding. Every selected seed and each of its transformed profile representatives has shear stabilizer of order four. The [new direct certificate](../sims/binary_odd_rank11_stabilized_agent30.txt) is base64(zlib(text)), where the decoded text begins with seed denominator 1024, followed by 155 rows. The first ten integers encode G*,C,E as above; the last three give the actual combined profile orbit length, stabilizer size (4), and positive integer weight numerator. The [new standard-library checker](../sims/binary_odd_rank11_stabilized_agent30.py) reconstructs actual graph seeds under both operations, computes every direct defect profile and every stabilizer by field arithmetic, deduplicates profiles, and checks all 961 balancing equations exactly. It also checks mass and the splitting of the weights across the 62 slope groups. Local output:
+
+    PASS: 155 exact Frobenius/duality orbit rows, 961 defect bins, 1581 slope parts; all stabilizers order 4; full-cover denominator divides 32768
+
+For a split seed of mass a/1024, the four identical shear occurrences merge to individual weight 4a/(128*1024)=a/32768. Reciprocal slope scaling conjugates the shear group and preserves this stabilizer size. Further coincidences do not enlarge the denominator, nor do they permit extra saturated members, by the unit-slope-mass bound of the weighted shear lemma. This proves the asserted smaller dyadic denominator. No numerical optimization result, completeness of the stabilizer enumeration, or matrix-rank computation is a proof dependency.
+
 ## Remaining
 
-Reduce the denominator to 4096, find two more saturated members at rank seven or above, and lift a genuine high profile to a complete matching. The current result proves that dyadic fractional existence itself is not an obstruction in rank eleven.
+Reduce the denominator to 4096, attain the prescribed three-saturated denominator 256 at rank seven (unrestricted dyadic existence is now proved separately), find two more saturated members at rank eleven, and lift a genuine high profile to a complete matching. The current result proves that dyadic fractional existence itself is not an obstruction in rank eleven.
