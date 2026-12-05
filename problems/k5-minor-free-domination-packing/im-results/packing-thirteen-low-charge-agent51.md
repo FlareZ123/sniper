@@ -73,3 +73,19 @@ The same conservative DP handles both a degree-six high and two degree-five high
 | 10 | 8 | 2 | 1846 | 2130 | 0 |
 
 The face identity makes these all possible degree-concentrated cases not already listed in the earlier table. Consequently at a=13, D=8 and D=9 require all highs quartic; D=10 has h=9 or 10. Ordinary signatures remaining are (D,h,q)=(8,8,4), (9,9,5 or 6), (10,9,5), (10,10,6 through 8), plus all-high pentagon exceptions at allowed charges. This is a new bounded frontier reduction, not a resolution of packing thirteen or unrestricted #1163.
+
+
+## Exceptional all-high pentagon at charge four
+
+**Analytic exclusion:** if all h=D>=8 highs are quartic, q=4, and there is an all-high pentagon, then a>=14. In particular the D=8 all-high exception is excluded, even without the ordinary DP.
+
+The pentagon spends all four units of charge. Every other non-square face incident with a high is good, and every square incident with a high is two-high. No high can have an O edge, since an O direction requires two distinct bad face corners at that high, whereas the exceptional pentagon has only one corner there. Consequently the exceptional pentagon is all S. Its five highs induce a C5 in J. For every high v the two-high square-side count satisfies sigma_v=2d_v-A_v<=d_v, where A_v counts non-square sides of incident high-high S edges. On the cycle A_v=2 and off the cycle A_v=0. Thus d_v=2 on the cycle and d_v=0 off it; J is exactly C5 plus isolates, and every cycle edge bounds one square on its other side. Each cycle high has the cyclic order HHLL, two distinct square/ good-side LS arms, and precisely one good corner. Each of the other highs has only good corners and cannot support U. The ten cycle square arms are distinct cubic lows, each having S directions to its own high and the other square arm, and O toward its good-side Z primary.
+
+Use the [paired overlap component lemma](overlap-orbits-impure-packing-agent51.md). A square is active if one of its arms belongs to U; the other then is its central S mate and also belongs to U, so both are overlap marks. All U arise this way. The O involution bijects active central pairs with double-overlap good-face Y pairs. The latter occur exactly at cycle vertices incident with two active square edges, because these highs have just the two LS arms and their single good corner. Thus the number of active edges of C5 equals the number of vertices having active degree two. A proper nonempty set of cycle edges is a union of paths and has strictly fewer degree-two vertices than edges. The only possible nonempty active pattern is therefore the whole C5. But then the alternating central-S/good-Y matching union on its ten low arms is a single alternating C10, violating the paired-component lemma. Hence every square is inactive, u=0.
+
+Choose two independent cycle highs and all h-5 isolated highs, so H=h-3 and Q is empty. Each of the three omitted cycle highs has two distinct eligible inactive good-side square ports, for c=6. There are exactly p=4h-15 good pentagons (ten square high corners and five bad high corners). The ordinary joint S-port bound itself does not require the ordinary face-charge hypothesis, only the actual good-side port and leaf construction. With E=D_e<=h-8 by the face identity, it yields
+
+    160 a >= 160(h-3)+60(4h-15-2(h-8)/3)+50*6
+           = 360h-760 >= 2120 > 2080.
+
+This proves the exclusion. At a=13,D=8 only the ordinary q=4 signature remains; for D>=9 the all-high exceptions with q>4 still require separate analysis. Independent review pending.
