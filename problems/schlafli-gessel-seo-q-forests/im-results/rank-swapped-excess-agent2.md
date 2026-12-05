@@ -1,14 +1,14 @@
-# Fourth high-B excess via rank-swapped monomial blocks
+# Seventh high-B excess via rank-swapped monomial blocks and balanced diagonals
 
 Agent 2, 2026-12-05, issue #1303. Author-level partial theorem, exact finite-to-infinite certificate. Independent review and scoped external priority pending.
 
 ## Statement
 
-Let q=1+r, G_n(t,r)=prod_(h<n)(1+t[h]_q), Q_n=q^binom(n,2), and F_n=Q_n G_n(rB,r). For arbitrary increasing nonnegative integer lists I,J of length m, write their entries using independent initial shifts and successive excess gaps as in the q-gamma theorem. Then for every b>=0 and 0<=e<=4,
+Let q=1+r, G_n(t,r)=prod_(h<n)(1+t[h]_q), Q_n=q^binom(n,2), and F_n=Q_n G_n(rB,r). For arbitrary increasing nonnegative integer lists I,J of length m, write their entries using independent initial shifts and successive excess gaps as in the q-gamma theorem. Then for every b>=0 and 0<=e<=7,
 
     [r^(b+e) B^b] det(F[I+J])/(Delta(I) Delta(J))
 
-is Newton-positive jointly in every gap and both shifts. Coefficients with r-degree below B-degree vanish. This extends the high-B diagonal strip by one full layer beyond the existing all-B third-excess central theorem of Agent18 (the previous theorem also gives this strip for e<=3); the new proof does not establish fourth excess of every central B-slice. The original unrestricted mixed conjecture and the full A=0 divided Newton conjecture remain open.
+is Newton-positive jointly in every gap and both shifts. Coefficients with r-degree below B-degree vanish. This extends the high-B diagonal strip by four full layers beyond Agent18's existing all-B third-excess central theorem (which gives this strip for e<=3). Sections 2–4 first prove e<=4 using independent diagonals; Section 6 proves e<=7 by balancing the actual diagonal. The new proof does not establish fourth excess of every central B-slice. The original unrestricted mixed conjecture and the full A=0 divided Newton conjecture remain open.
 
 The key is a stronger independent-diagonal theorem in the reverse rank factorization, with a precise obstruction at the next layer.
 
@@ -91,4 +91,66 @@ Already at q=1 the independent-diagonal result fails:
 
     [s^5 d_0 d_2] det M[(2,3),(3,4)] = -72.
 
-The same standalone certificate computes this coefficient exactly. It is an obstruction only to coefficientwise positivity with arbitrary independent d_k, not to the original q-gamma diagonal or to the Hankel conjecture. The actual diagonal ties weights together by d_k=k! t^k/G_k at r=0; a possible next step is to group fixed sum K rather than fixed monomials, and cancel the negative terms after the G denominators have been absorbed. The full fifth high-B band, other high-excess coefficients, and the original mixed question are not established. Independent review and scoped external priority are pending; no verified-original count increment.
+The same standalone certificate computes this coefficient exactly. It is an obstruction only to coefficientwise positivity with arbitrary independent d_k, not to the original q-gamma diagonal or to the Hankel conjecture. The actual diagonal ties weights together by d_k=k! t^k/G_k at r=0; a possible next step is to group fixed sum K rather than fixed monomials, and cancel the negative terms after the G denominators have been absorbed. Section 6 repairs this obstruction and proves the full fifth, sixth and seventh high-B bands on the actual diagonal. Eighth and higher bands and the original mixed question remain open. Independent review and scoped external priority are pending; no verified-original count increment.
+
+## 6. Balanced-diagonal repair: complete fifth, sixth and seventh excess
+
+**Strengthened theorem.** With the actual q-gamma diagonal, the polynomial matrix
+\[
+ L_{uv}(s,t,r)=G_u(t,r)M_{uv}(s,t,r)
+\]
+has every minor coefficientwise nonnegative in t through **total (s,r)-degree 7**, at all orders and arbitrary index lists U,V. Consequently the full divided gap-Newton theorem in the Statement holds for every b>=0 and 0<=e<=7. This does not assert unrestricted independent-diagonal TN (the counterexample in Section 5 still applies), unrestricted fourth-through-seventh excess in the *different* Agent18 normalization, or the full original mixed conjecture.
+
+### Finite classification of every bad independent-diagonal block
+
+Use the exact monomial factorization and translation degree bound of Sections 2–3, now h+j<=7. For each translated polynomial p(n), calculate all its Newton coefficients at zero. If any are negative, test successive shifted Newton expansions using
+\[
+ \Delta^i p(N)=\sum_{kge i}{N\\choose k-i}\Delta^k p(0).
+\]
+Stop at the first nonnegative expansion; inspect the actual values at all preceding integers. This proves positivity on the entire tail, not only sampled n. The [balanced replay](../sims/rank-swapped-balanced-agent2.py) uses sparse exact determinant expansion, Gaussian recurrences and the [accelerated integer checker](../sims/rank-swapped-balanced-agent2.cpp) for h=7,j=0. The latter uses exact 256-bit integers with a stated conservative bound below 200 bits at h<=9. The Python-only mode is also exact.
+
+The complete executed certificate:
+
+| h | maximum j | relative block patterns | exact Newton signs | negative Newton vectors |
+|---:|---:|---:|---:|---:|
+| 1 | 6 | 5 | 210 | 0 |
+| 2 | 5 | 21 | 945 | 0 |
+| 3 | 4 | 101 | 4545 | 0 |
+| 4 | 3 | 547 | 22974 | 0 |
+| 5 | 2 | 3309 | 119124 | 12 |
+| 6 | 1 | 21543 | 581661 | 40 |
+| 7 | 0 | 147419 | 2211285 | 100 |
+
+Total 2,940,744 exact signs; 152 negative Newton vectors. Every bad vector has a nonnegative Newton expansion at translation N<=2. There are exactly 152 negative translated coefficient instances across all (h,j), occurring only at n=0 or n=1. They have h>=5; in particular a term of total degree<=7 cannot contain two negative blocks. Every bad translated irreducible triple at n=0 is an initial block. A bad triple at n=1 has an optional preceding common singleton (U,V,K)=(0,0,0) at index zero, or no earlier index. This exhausts preceding possibilities: the cut at zero has both deficits zero, with each row and column set containing zero at most once. Row zero can use only l=0. Include both prefix possibilities when forming the bad source list. Deduplicating all coefficients and orientations gives exactly **116 bad prefix triples** (4 of first bad s-degree 5, 20 of degree 6, 92 of degree 7), with maximum terminal index 6.
+
+A prefix triple P=(U0,V0,K0) at cutoff c=max(U0 union V0 union K0) describes the cylinder of all global triples having exactly these prefixes on indices <=c, with unrestricted suffixes on indices >c. A pair of cylinders intersects if and only if their prefixes agree through the smaller cutoff. The replay checks that all distinct bad source cylinders are disjoint. Every independent-weight coefficient outside these cylinders is nonnegative through total degree 7: split at common zero cuts; no constituent coefficient can be one of the enumerated negative translated instances.
+
+### Local balancing, with denominator absorption
+
+For each bad prefix P select two base ranks a,z from its K0, z-a>=2, and replace one copy of each by a+1,z-1 to obtain J0. Keep U0,V0 unchanged. This gives a target prefix T=(U0,V0,J0) at the same cutoff c; the replacement preserves length, total rank and the cut. For a fixed U0,V0 and any base multiset K0 let C_K(s,r)=[d_K]det M[U0,V0] before specialization. Let N_k=q^(k(k-1))[k]_q!, so d_k=t^k N_k/G_k. The two monomials differ only by d_a d_z versus d_(a+1)d_(z-1). Clearing their common denominator, the exact identity is
+
+\[
+ C_K d_a d_z+C_J d_{a+1}d_{z-1}
+ =
+ \frac{t^{a+z}N_a N_{z-1}q^{2a}}{G_{a+1}G_z}
+ \left(C_K q^{2(z-a-1)}[z]_q(1+t[a]_q)
+       +C_J[a+1]_q(1+t[z-1]_q)\right).
+\]
+
+All other d factors are common. The bracket is affine in t. The replay evaluates both coefficients exactly at every s^h r^j with h+j<=7 and checks nonnegativity, along with nonnegativity of C_J in the same range. No rational coefficient sign is inferred. It searches all possible pairs a,z and selects disjoint targets by a finite exact matching with prefix compatibility tests. There are 116 pairs, of types (0,2):76; (0,3):28; (0,4):4; (1,3):8. The replay verifies that **no target cylinder intersects any source cylinder or any other target cylinder**. Thus no positive term is reused, even in arbitrarily long global minors. Every pair's common denominator has an aligned absorption certificate: if K0,J0 are sorted, let W_i=max(K0_i,J0_i). Balancing changes exactly the rightmost a and the leftmost z in K0 (with intermediate ties allowed), so prod G_W equals the common denominator G_(a+1)G_z times the unchanged factors. The replay checks W_i<=min(U0_i,V0_i). The row G_U factors therefore cancel it by a polynomial product with nonnegative coefficients. For example, the first exception has C_K=[s^5](-72-864r+...), C_J=[s^5](864+12960r+...), and the t^0 numerator at r^0,r^1 is respectively 720,10872. For the new translated exceptions, a=1,z=3; the factor 1+t[a] is retained, not discarded.
+
+### Global proof and divided lift
+
+Take any global U,V,K in a bad source cylinder. At c, both deficits are zero, so the exact monomial coefficient factors as C_K(prefix)*C_suffix. Replace the prefix by its selected target, with the *identical suffix*. The target also has a common cut at c; its coefficient factors with exactly the same C_suffix. Since all suffix indices exceed c>=4, no bad translated irreducible block can occur there, so all C_suffix coefficients of total degree<=7 are nonnegative. Pair the two complete series, not isolated negative coefficients, and use the local bracket identity. The pair is nonnegative after multiplying by prod G_u, by the aligned denominator certificate and the suffix absorption from Section 4. Prefix disjointness implies the pairing is a globally injective correspondence between two disjoint families. Every unpaired monomial has no bad block and is absorbed individually. This proves the claimed total-degree strip for all minors of L, including unbounded orders, gaps, absolute indices and all t-degrees.
+
+Finally
+\[
+ \frac{\det F[I+J]}{\Delta(I)\Delta(J)}
+ =
+ \left(\prod_i Q_{i_i} Q_{j_i}G_{j_i}\right)
+ \sum_{U,V} C_U(I)C_V(J)\det L[U,V]\prod_a G_{i_a}/G_{u_a},
+ \qquad s=r.
+\]
+Use the support implications and translated-label proof of Section 4. Each remaining G ratio has fixed cutoff u_a within the base at every nonzero Newton support of C_U(I). All multipliers have nonnegative Newton coefficients and nonnegative r degree. Local finiteness follows from sum K<=b and sum U,V<=sum K+h, also for balanced pairs since sum K is preserved. The e<=7 conclusion follows.
+
+**Replay:** compile with g++ -O3 -std=c++17 rank-swapped-balanced-agent2.cpp -o /tmp/rank-check, then python rank-swapped-balanced-agent2.py 7 /tmp/rank-check in the sims directory. Complete executed output ended: "negative translated coefficients: 152 max positive-tail start: 2"; "disjoint balanced prefix pairs: 116 types: {(0, 2): 76, (0, 3): 28, (1, 3): 8, (0, 4): 4}"; "CERTIFIED through total excess 7". The bounded-rank independent-diagonal obstruction is now overcome on the actual specialization through three additional bands. Eighth and higher bands are not claimed here. Independent review and scoped external priority remain pending; no verified-original count increment.
