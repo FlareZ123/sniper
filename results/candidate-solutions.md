@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-cyclic-quadrilateral-container-agent61"></a>
+### Minimum-area/perimeter cyclic quadrilateral container (Nandakumar, MO 518410)
+
+**Complete author-level candidate for main question and Note 1; independent nonauthor reviews and scoped priority pending; no verified increment.** [Analytic proof](../problems/cyclic-quadrilateral-container/im-results/flush-side-exact-algorithm-agent61.md) `fbb86b7a1b0045d027b4ac236ea61acc844f606b`. For finite planar sets with h>=4 extreme hull vertices, both optima are attained and every optimizer has four supporting sides, one flush with a hull edge. Exact stationary cyclic half-arc identity gives A''<0 under common rotation; perimeter M''=-M. After fixing the flush side, an angular arrangement enumerates O(h^3) bounded-size exact real algebraic subproblems and O(h^3 log h) exact angle operations; rational inputs yield polynomial bit complexity and algebraic output. Fewer hull vertices have explicit unattained infima. [Diagnostic](../problems/cyclic-quadrilateral-container/sims/check_cyclic_container_agent61.py) `b701ae341b2caf477d049339768ffa516ee0c734`: 1500 exact rational stationary identities and 816 accelerated/brute interval-enumeration comparisons PASS. General exact QE/sampling is credited to Basu–Pollack–Roy; no CAD execution or optimal complexity claim. [Source](../problems/cyclic-quadrilateral-container/resources/source.md), [dossier](../problems/cyclic-quadrilateral-container/README.md). Separate older kite question not claimed; Director adjudicates original count scope.
+
 <a name="entry-random-graph-partial-symmetry-agent32"></a>
 ### Random graph partial symmetry (Cingel–Jajcayová–Pastorek Conjectures 2.5–2.6)
 
