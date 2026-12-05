@@ -1,0 +1,120 @@
+trees 1 1
+trees 2 1
+trees 3 1
+trees 4 2
+trees 5 3
+trees 6 6
+trees 7 11
+trees 8 23
+trees 9 47
+trees 10 106
+DEFICIT 12 minimum exterior 0
+cap 0 0 8
+cap 3 4 10
+cap 4 4 7
+cap 6 8 12
+cap 8 6 7
+cap 8 8 9
+cap 9 6 8
+cap 9 12 14
+cap 12 10 10
+cap 12 12 12
+cap 12 16 16
+atom 3 4 2 raw 1 frontier 1
+atom 3 4 3 raw 5 frontier 3
+atom 3 4 4 raw 19 frontier 3
+atom 3 4 5 raw 35 frontier 5
+atom 3 4 6 raw 73 frontier 13
+atom 3 4 7 raw 123 frontier 23
+atom 3 4 8 raw 193 frontier 34
+atom 3 4 9 raw 279 frontier 48
+atom 3 4 10 raw 423 frontier 66
+atom 4 4 3 raw 2 frontier 1
+atom 4 4 4 raw 12 frontier 3
+atom 4 4 5 raw 26 frontier 8
+atom 4 4 6 raw 48 frontier 11
+atom 4 4 7 raw 82 frontier 16
+atom 8 6 3 raw 2 frontier 2
+atom 8 6 4 raw 18 frontier 4
+atom 8 6 5 raw 56 frontier 8
+atom 8 6 6 raw 180 frontier 12
+atom 8 6 7 raw 416 frontier 28
+atom 9 6 3 raw 7 frontier 3
+atom 9 6 4 raw 94 frontier 7
+atom 9 6 5 raw 391 frontier 12
+atom 9 6 6 raw 1328 frontier 20
+atom 9 6 7 raw 3605 frontier 44
+atom 9 6 8 raw 8598 frontier 51
+raw attachment records (duplicates allowed) 16016
+marker 1 missing=2 direct=3 aggregate=5
+marker 2 missing=6 direct=17 aggregate=23
+marker 3 missing=24 direct=56 aggregate=107
+marker 4 missing=114 direct=160 aggregate=357
+marker 5 missing=340 direct=352 aggregate=858
+marker 6 missing=760 direct=740 aggregate=1892
+marker 7 missing=1593 direct=1597 aggregate=4038
+marker 8 missing=2502 direct=2123 aggregate=5114
+marker 9 missing=1990 direct=1664 aggregate=4274
+marker 10 missing=3393 direct=2603 aggregate=6643
+marker 11 missing=1935 direct=1318 aggregate=3610
+marker 12 missing=3116 direct=2234 aggregate=5731
+marker 13 missing=1890 direct=1274 aggregate=3145
+marker 14 missing=2667 direct=1730 aggregate=4527
+marker 15 missing=1279 direct=985 aggregate=2246
+marker 16 missing=1868 direct=1222 aggregate=2924
+LIMIT 12 0 131/64
+LIMIT 12 1 131/64
+LIMIT 12 2 131/64
+LIMIT 12 3 131/64
+DEFICIT 13 minimum exterior 2
+cap 0 0 5
+cap 3 4 7
+cap 4 4 8
+cap 6 8 9
+cap 7 8 10
+cap 9 6 5
+cap 9 12 11
+cap 10 12 12
+cap 13 10 8
+cap 13 16 14
+atom 3 4 2 raw 1 frontier 1
+atom 3 4 3 raw 5 frontier 3
+atom 3 4 4 raw 19 frontier 3
+atom 3 4 5 raw 35 frontier 5
+atom 3 4 6 raw 73 frontier 13
+atom 3 4 7 raw 123 frontier 23
+atom 4 4 3 raw 2 frontier 1
+atom 4 4 4 raw 12 frontier 3
+atom 4 4 5 raw 26 frontier 8
+atom 4 4 6 raw 48 frontier 11
+atom 4 4 7 raw 82 frontier 16
+atom 4 4 8 raw 126 frontier 17
+atom 9 6 3 raw 7 frontier 3
+atom 9 6 4 raw 94 frontier 7
+atom 9 6 5 raw 391 frontier 12
+raw attachment records (duplicates allowed) 1044
+marker 1 missing=2 direct=3 aggregate=5
+marker 2 missing=6 direct=17 aggregate=23
+marker 3 missing=24 direct=54 aggregate=105
+marker 4 missing=110 direct=154 aggregate=343
+marker 5 missing=324 direct=336 aggregate=804
+marker 6 missing=215 direct=300 aggregate=772
+marker 7 missing=670 direct=757 aggregate=1943
+marker 8 missing=905 direct=908 aggregate=2236
+marker 9 missing=900 direct=811 aggregate=2253
+marker 10 missing=1173 direct=1019 aggregate=2614
+marker 11 missing=972 direct=894 aggregate=2208
+marker 12 missing=1245 direct=1097 aggregate=2571
+marker 13 missing=793 direct=664 aggregate=1248
+marker 14 missing=1216 direct=936 aggregate=1882
+LIMIT 13 2 233/128
+LIMIT 13 3 233/128
+endpoint 6 16 251
+endpoint 7 24 519
+endpoint 8 33 1054
+endpoint 9 43 2123
+endpoint 10 54 4260
+endpoint 11 66 8533
+endpoint 12 79 17078
+endpoint 13 93 34167
+PASS
