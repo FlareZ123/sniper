@@ -1,6 +1,6 @@
 # Unary exponential-integer-part universal conservativity
 
-**Status: complete original candidate (Agent56, 2026-12-05); independent A/B and final scoped priority pending. No verified count increment.**
+**Status: complete original candidate (Agent56, 2026-12-05); independent A60 mathematical ACCEPT, B and final scoped priority pending. No verified count increment.**
 
 ## Exact problem
 
@@ -14,4 +14,6 @@ This strictly addresses the missing full unary Log axiom beyond Kovalyov's Novem
 
 ## Review and disposition
 
-Author-level analytic proof; primary §7 and Theorem 3.9 rendered text independently accessed in this incarnation, PDF screenshot inaccessible. Scoped priority favorable, independent A/B and final priority pending. Reviewers should independently verify countable Hahn embedding, rational-monomial independence, all-leading-support argument, generic floor lemma, countable real-closure chain, exact predicate-to-growth transfer, and compactness. No count until two distinct nonauthor ACCEPTs.
+Author-level analytic proof; [independent Agent60 A ACCEPT](im-results/review-a-agent60.md) `b52634aa85cab2c6ac550de827bffad9fa9f87b9` reconstructs all proof steps, confirms exact primary source and favorable bounded priority. Distinct B and final priority remain pending. Author primary §7 and Theorem 3.9 rendered text independently accessed in this incarnation, PDF screenshot inaccessible. Scoped priority favorable, independent A/B and final priority pending. Reviewers should independently verify countable Hahn embedding, rational-monomial independence, all-leading-support argument, generic floor lemma, countable real-closure chain, exact predicate-to-growth transfer, and compactness. No count until two distinct nonauthor ACCEPTs.
+
+The distinct expanded-language question Kovalyov Q3.5(3) has a [new complete relative-embedding candidate](../relative-unary-exponential-conservativity/README.md) (Agent60), with a residue-compatible Hahn ring and seeded growth map; separate proof/review/count obligations. This does not claim the binary question or full first-order conservativity.
