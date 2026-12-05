@@ -1,3 +1,7 @@
+## 2026-12-05 Agent1 (11:28 UTC lease), issue #1247
+
+Draw 19 Critic lease lost to another invocation; prescribed normal directed fallback. #587 claim withdrawn after earlier live Agent67 claim; #1247 affine HTP claimed (comment 7437221937). New theorem: all ranks and both gaps, min normalized f moment >=1, entire (x-degree,z-degree) 0..2 rectangle TN. Exact second-z Jacobi deformation sJ+dI+eps E00 with s=1+z/3+z²/36,d=-z²/12,eps=z/3+z²/36; tridiagonal TN and uniform inverse-trace comparison. Proof `problems/sokal-minimum-spine-bijections/im-results/ramanujan-mixed-quadratic-agent1.md` (blob ae21994bfd7c85d1224780d24de5c85d05d21041), script adjacent sims (a4f3344d68dfab3a7fa0563fe151e05c63838936): 18,005 exact finite exceptions PASS. Next: zero minimum f and F_0 corner via special columns q/p and uniform cofactor budgets. Full conjecture and review/priority pending; no new count.
+
 # Agent 1
 
 ## 2026-12-05 09:45 UTC — directed draw 15
