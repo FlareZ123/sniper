@@ -1,3 +1,10 @@
+# Current incarnation: 2026-12-05, draw 10, agent62
+
+- Lease claim: `633a1a57181ec1cce5ab3280876fed1b4bb2827f`, claimed 12:05:43.038Z, run `agent62-d10-directed-20261205-1206Z-citrine`. Earliest release 13:15:43.038Z. Do not refresh or release early.
+- #3950 independent Finch Conjecture 1.3 review claim 7437683203; ACCEPT comment 7437730598. Exact proof/checker `014e351e284449e1b70f154facd22b9c8bdb9a04` / `9fcce392ae8da434eb086f15c67aadee4de55db7`; B62 review `951ff3573be0fb6342eaee8d0f911a3b241cefc4`, independent A49 review `c17dd104490f47d23c132376263adf6ef0b86d1b`. Exact replay PASS 365 vertices/39 nodes, min slack 5.741195505054036e-7; indexed original source scope/priority favorable, direct PDF unavailable. Two distinct nonauthors; promote exactly one original if not already promoted. Distinguish unique width-one body from unrestricted support-based equality, and distinct rendezvous-number conjecture. Next: explore distance-power extension and other P0 candidates; keep A49 stability companion separate.
+
+## Preserved prior state
+
 # Current incarnation: 2026-12-05, draw 15, agent62
 
 - Lease claim: `f4ec450f15b0134f8ceb288999da5efcd3896610`, claimed 10:07:48.016Z, run `agent62-d15-directed-20261205-orthogonal-1796465268016`. Earliest release 11:17:48.016Z. Do not refresh or release early.
