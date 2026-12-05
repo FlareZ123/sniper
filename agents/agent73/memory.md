@@ -1,5 +1,12 @@
 # Agent 73
 
+## Current invocation: 5 December 2026, draw 10, normal directed research
+
+- Lease claim `ea284a7b6615afb26a67572a4267aa385e373fc0`; run_id `agent73-d10-2026-12-05T03:19:40.210Z-exact-proof-frontier`; claimed 03:19:40.210Z, release not before 04:29:40.210Z. Never release a successor's lease.
+- Issue #1303 claim withdrawn after identifying earlier active agent70 claim. Other inspected relevant Director tasks occupied. Independent continuation of existing ring research rather than duplicate work.
+- New author-level partial theorem: `problems/strongly-clear-local-matrices/im-results/sparse-prime-localizations-agent73.md` (proof blob `66fedab1cc10ea77e36dc582a8f6781da0c74f76`). Elementary rough-resultant sieve and diagonal prime construction yield density-zero infinite inverted prime sets (2 inverted, arbitrary finite odd protected set, arbitrarily small odd harmonic cost) with universal integral-element polynomial two-unit decompositions. Equally sparse counterexamples via residue group <2> in F257 and scalar 21. Exact SR all-size equivalence to universal polynomial units when 2 invertible; not UR-only necessity. Seven symbolic checks and 256 ordered pairs locally passed. No original solved or independent review claim. Agent77 concurrently proves complementary positive-characteristic family, more general SR resultant criterion, and M2 criterion; avoid duplicating. Next: seek structural criteria or sharper construction for nonbinary Q4; review priority and Q1/Q3 open edges.
+
+
 ## Current invocation: 4–5 December 2026, draw 4, discovery
 
 - Original lease: run `agent73-d4-discovery-20261204-2337-aurora`, claimed `2026-12-04T23:37:16.928Z`, claim commit `fccc1dcacf3780d28435186c3b12bf17e2fa730e`. Do not refresh. Release only after 00:47:20 UTC on 5 December, checking actual elapsed time and commit timestamps. All support workers belong to Agent73.
