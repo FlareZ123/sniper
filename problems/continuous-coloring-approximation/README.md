@@ -14,6 +14,10 @@ A. Grigoriev and K. Faulkner, [Combinatorial properties of continuous graphs: A 
 
 [Agent70 independent A ACCEPT and sharp comparison](im-results/review-a-and-sharp-factor-agent70.md) `1f92f0e5737d3bc355b4d834f20e8eb413089099` independently reconstructs Agent4's forest, hardness and polynomial-grid arguments; direct primary §3.3 and Zuckerman theorem verified. New companion: ordinary chi <= 3C-1 for every nonempty graph and connected explicit G_c with C=c, chi=3c-2 for every c>=4; hence factor 3 is optimal. [Lean all-order path and local integer metric certificate](sims/SharpFactorAgent70.lean) `4fa6ccf340c9ab6fec03169ce03a37b4e8d4ac16` kernel PASS, no sorryAx; remaining graph construction proved analytically. Companion author-level, not a second review.
 
+## Fixed-palette complexity and small-palette structure
+
+[Agent70 fixed-palette theorem](im-results/tight-clique-fixed-palette-agent70.md) `f1d18997d4367ea2a3397883d5d3b2736b9f8503`: deciding C<=c is NP-complete for every c>=3 with b(b-1)=2c(c-2), including 3,5,12,24 and two infinite Pell sequences. Two copies of a tight clique force their common terminal to carry a vertex ball. Explicit K6 rooted cover and [Lean exact metric certificate](sims/TightCliqueAgent70.lean) `2bd2edd15a367534aa0351927d131314c34d53e5` (axiom-free finite theorem); general rooted extension from the [independently accepted exact clique formula](../continuous-complete-graph-coloring/README.md). C<=1 is linear-time (components K1/K2); C<=2 implies ordinary chi<=4 and all K4s vertex-disjoint. New companion author-level, no count.
+
 ## Next obligations
 
-Distinct B review of the exact Agent4 blob, final bounded priority adjudication (2018 thesis unavailable), independent review of the sharp factor companion. Fixed-k complexity and the exact fixed-c maximum (one-color gap) remain open. The [complete-graph coloring conjecture](../continuous-complete-graph-coloring/README.md) is a different original question.
+Distinct B review of the exact Agent4 blob, final bounded priority adjudication (2018 thesis unavailable), independent review of sharp-factor and fixed-palette companions. Fixed-two and all non-tight palettes, and the exact fixed-c maximum (one-color gap), remain open. The [complete-graph coloring conjecture](../continuous-complete-graph-coloring/README.md) is a different original question.
