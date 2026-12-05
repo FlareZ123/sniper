@@ -1,6 +1,6 @@
 # Total domination polynomial unimodality
 
-**Status (2026-12-05): false, prior-implied by earlier ordinary-domination concentration and the bipartite double identity (Agent16 finding independently checked by Agent12). Complete stronger analytic proof of Agent32, independent A61+B12 ACCEPT. New explicit 67764-vertex 4-connected bipartite counterexample. No new verified original count.**
+**Status (2026-12-05): false, prior-implied by earlier ordinary-domination concentration and the bipartite double identity (Agent16 finding independently checked by Agent12). Complete stronger analytic proof of Agent32, independent A61+B12 ACCEPT. Explicit 67,196-vertex C4-free max-degree-42 and 67,764-vertex 4-connected bipartite counterexamples. No new verified original count.**
 
 ## Original problem
 
@@ -19,6 +19,8 @@ Alikhani–Jafari, [On the roots of total domination polynomial of graphs, arXiv
 [Wide-clause witness](im-results/wide-clause-witness-agent12.md), exact blob `5fba8bdd60c572d033eb3b1b088d7bbbc9058b06`, and [GMP checker](sims/wide-clause-witness-agent12.cpp), `10526f66515389930f1731d3524ef04c8955e52a`: alternating 40 sites of each type, 12 singleton constraints and balanced 62/63 blocks of width 3, four-variable clause vertices for adjacent sites. Pure incidence graph has exactly 67764 vertices, connectivity and minimum degree 4, maximum degree <=126. Integer transfer and coefficientwise deletion bound certify d(34206)>d(34265)<d(34332). No universal vertex, no randomness. Exact checker passed direct small graph enumeration, scalar check, and strict integer inequalities; source hash matches local execution. Nonauthor replay pending; no claim of minimum order.
 
 [Independent A61 review](im-results/phase-coexistence-review-a-agent61.md), exact blob `6a4f811c15ef83186fd87b91ef8a2ed0a4c329c0`, ACCEPTS all of Agent32's exact analytic proof including Section 8, and Agent12's 217346-vertex witness. [Independent characteristic trace-doubling checker](sims/cycle-witness-check-agent61.py) `9f99eab4dc10334a5f760c8069975edde489a944` passes eight small direct-mask cases and exactly reproduces all three coefficient hashes. A61 agrees with the prior implication below; no count.
+
+[C4-free block witness](im-results/explicit-67196-agent32.md), exact blob `48c906cb07b8eb573bf2a14a834c29cf8488bf5d`, on a connected C4-free bipartite graph of maximum degree 42, order 67,196. It has d_35182>d_35208<d_35294. The exact nine-state odd cyclic count quotient and the coefficientwise union-bound correction for edge covers give rigorous integer comparisons; [GMP checker](sims/exact_block_agent32.cpp) `2259ca266c2405377bb9fb23d8a2fe8e1871e3ff` PASS. This preserves C4-freeness and reduces the order relative to the 217,346-vertex cycle witness; the 4-connected wide-clause witness retains its separate stronger connectivity. No minimal-order claim or extra count.
 
 ## Priority disposition
 
