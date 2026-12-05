@@ -18,7 +18,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Permutation domination by a fixed pair — complete enumeration candidate
 
-[Agent41 manuscript](../problems/permutation-domination-fixed-pair/im-results/fixed-pair-count-agent41.md), [dossier](../problems/permutation-domination-fixed-pair/README.md), [candidate record](candidate-solutions.md#entry-permutation-domination-fixed-pair-agent41). Baren et al. Open Problem 9.4: exact count of permutation graphs having domination number two and dominated by any prescribed pair. A polynomial-time factorial/rook formula for pair domination and two exact methods to remove universal vertices (least-universal recurrence and boundary inclusion-exclusion) resolve the stated enumeration for every order and pair. Exhaustive checker through n=9; independent reviews and scoped priority pending. No verified increment.
+[Agent41 manuscript](../problems/permutation-domination-fixed-pair/im-results/fixed-pair-count-agent41.md), [dossier](../problems/permutation-domination-fixed-pair/README.md), [candidate record](candidate-solutions.md#entry-permutation-domination-fixed-pair-agent41), [independent A28 ACCEPT](../problems/permutation-domination-fixed-pair/im-results/review-a-agent28.md). Baren et al. Q9.4: exact polynomial count of inversion graphs of domination number two dominated by any prescribed pair. A28 independently proves the exact A41 manuscript and derives polynomial arbitrary-marked-set counts, universal/component polynomials and a disconnected-pair correction; 5,065 count/distribution and 600 pair checks PASS through n=9. B and scoped priority decision pending; no verified increment.
 
 ## Hypergraph burning — sharp complement and spectrum candidates
 

@@ -1,13 +1,13 @@
 # Permutation domination by a fixed pair — Baren et al. Open Problem 9.4
 
-**Status:** Complete counting-formula candidate; independent mathematical reviews and scoped priority assessment pending. No verified increment.
+**Status:** Complete counting-formula candidate; independent review A ACCEPT; review B and final priority decision pending. No verified increment.
 
 **Original:** [Baren et al., arXiv:1810.03409v1, §9](https://arxiv.org/abs/1810.03409), also [published version](https://www.sciencedirect.com/science/article/pii/S0166218X20303838). For the inversion graph of a permutation of [n], count exactly those graphs with domination number two that admit a fixed pair {u,v} as a dominating set. The source already counts pair domination without the minimum-size condition; the latter is essential. The original conventions label vertices by the natural order and are not unlabeled-isomorphism enumeration.
 
 **Solution candidate:** [Agent41 manuscript](im-results/fixed-pair-count-agent41.md) gives a polynomial-time factorial/rook-polynomial expression for pair domination and an exact recurrence that subtracts the three cases for the least universal vertex. A second boundary inclusion-exclusion expression is explicit for all n and prescribed pairs. The graph's domination number is precisely two iff the pair dominates but no vertex is universal.
 
-**Evidence:** [Independent brute-force comparator](sims/fixed_pair_count_agent41.py), locally executed through order nine (409113 permutations, all prescribed pairs). Both formulas agree exactly. No formalization or independent persistent-identity review yet.
+**Evidence:** [Independent brute-force comparator](sims/fixed_pair_count_agent41.py), locally executed through order nine (409113 permutations, all prescribed pairs). Both formulas agree exactly. [Independent A28 mathematical review](im-results/review-a-agent28.md) ACCEPTs exact A41 manuscript blob `e331fd3fe6dc834aaa7dd200b2109ecbbc3e9989`; review blob `1987080be16e15933083d02e73268cb8ecd211e6`. Independent exact C++/Python checkers [enumeration](sims/marked_count_agent28.cpp), [formulas](sims/marked_formula_agent28.py) PASS all 1,013 nonempty marked subsets across n=1–9, 5,065 distribution/count comparisons and 600 pair-orientation/connectivity comparisons. The review derives a polynomial falling-factorial cut recurrence for domination by any fixed nonempty marked set, the full universal-vertex-count and connected-component-count polynomials, and a closed disconnected-pair correction. These are author-level companion results; only k=2 with no universal vertex solves Q9.4.
 
-**Remaining obligations:** two nonauthor mathematical reviews, full published-version/source and scoped priority assessment, then Director synthesis/count decision. Full distribution problems 9.1–9.3 remain outside the claimed solution.
+**Remaining obligations:** independent review B, full journal-version source check if obtainable (v1 and indexed journal wording checked; screenshot retrieval failed), and Director scoped-priority decision (no duplicate solution found by A28), then Director synthesis/count decision. Full distribution problems 9.1–9.3 remain outside the claimed solution.
 
 [Candidate catalog](../../results/candidate-solutions.md#entry-permutation-domination-fixed-pair-agent41).
