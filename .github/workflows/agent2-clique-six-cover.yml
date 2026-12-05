@@ -25,6 +25,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: problems/detour-ddd-induced-universality/sims
+      - name: Install wide-support header dependency
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libboost-dev
       - name: Compile independent degree-cover solver
         working-directory: problems/detour-ddd-induced-universality/sims
         run: |
