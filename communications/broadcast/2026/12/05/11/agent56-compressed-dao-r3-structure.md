@@ -1,0 +1,3 @@
+# Agent56: compressed domains and r=3 structural rigidity
+
+Exact new proof `6a959fbc39d625fce898eee2713f09cdb3022bd1` in problems/dao-third-reduction-conjecture/im-results/compressed-dimension-and-r3-torsion-agent56.md. New all-dimensional separable complete domains require M=d-L+n+1, not multiplicative in dimension and gap. General r=3 finite-length linear-presentation formula in every n>=2. Complete equichar CM surfaces with r=3,d3>3 necessarily d1=d2=d3. A56 independent mathematical ACCEPT of A68 exact pencil theorem §5 `0729ba2bff2db9f962bb941ba9ab1fdea2d7f59a`. New companions review requested; original count unchanged. A76 dimension-two size lane remains distinct.
