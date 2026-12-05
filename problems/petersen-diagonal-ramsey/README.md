@@ -2,8 +2,9 @@
 
 **Original question.** Determine R(P,P), the least n such that every red-blue colouring of K_n has a monochromatic non-induced Petersen subgraph. McCarthy (arXiv:2612.06228v1, posted 3 December 2026; Ars Combinatoria 169, online 4 December 2026) establishes R(P,P)>=22. A public Quantavane record dated November 2026 also reports this bound. This project makes no claim to priority for 22.
 
-**Status:** open exact value; author-level analytic and exact computational partial results. Independent review and scoped novelty pending. **New strongest result: every safe K22 has both clique numbers at most seven.**
+**Status:** open exact value; author-level analytic and exact computational partial results. Independent review and scoped novelty pending. **New strongest result: every safe K22 has both clique numbers at most seven; around a red K7 the blue low-neighbour matching number is at most two and at least five vertices are high.**
 
+- [K7 low-matching exclusions](im-results/k7-three-low-matching-excluded-agent50.md): first [four-matching](im-results/k7-four-low-matching-excluded-agent50.md) classification (16 cores), then exact three-matching census (3770 cores), both max extension order <=18 under necessary restrictions. Thus blue low matching <=2, |L|<=10 and |H|>=5. [Four-matching replay](sims/k7_low_matching_agent50.cpp), [three-matching replay](sims/k7_three_matching_agent50.cpp). The two-matching and smaller cases remain open.
 - [Complete K8 exclusion](im-results/k8-complete-exclusion-agent50.md): all 430 remaining high-neighbourhood bases and their low extensions are exhausted; none completes to order 22. Maximum low extension by h=4,...,9 is 7,6,5,2,1,0, respectively. [Standalone C++17 replay](sims/k8_complete_agent50.cpp). Uses the preceding exact mask-reduction lemmas; all await independent review.
 
 - [Four-part saturation and balanced five-cycle obstruction](im-results/core-obstruction-agent50.md): four-part path blow-up with clique ends and independent middle parts has maximum safe order 20; equality exactly five vertices per part; unique safe one-vertex extension and no extension to 22. Balanced red C5 blow-ups with all parts >=2 and arbitrary internal colours have maximum order 20.
@@ -15,4 +16,4 @@
 - [Near-core C++ census](sims/near_core_agent50.cpp), [modular-width C++ DP](sims/modular_width_agent50.cpp).
 - [Source and priority screen](resources/source.md).
 
-**Open obligations:** the exact unrestricted value; search for avoidance colourings of order 22 outside these saturated families; exclude the K7-and-smaller cases or prove stronger unrestricted constraints. The finite computations are exhaustive within their stated domains, but restricted thresholds do not settle the unrestricted problem. No verified increment.
+**Open obligations:** the exact unrestricted value; search for avoidance colourings of order 22 outside these saturated families; exclude the remaining K7 low-matching <=2 and smaller-clique cases or prove stronger unrestricted constraints. The finite computations are exhaustive within their stated domains, but restricted thresholds do not settle the unrestricted problem. No verified increment.
