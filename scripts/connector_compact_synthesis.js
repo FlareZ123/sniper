@@ -113,4 +113,79 @@ function testCompactSynthesis(){
   return "PASS: exact visible suffix and anchor scope (name/id), every direct link and repeated hash, literal adjacent pins, nonadjacent hash labeling, CRLF, unrelated bytes and stale/hidden/ambiguous/context-sensitive-source rejection";
 }
 
-if(typeof module!=="undefined"){module.exports={compactSynthesis,testCompactSynthesis};if(require.main===module)console.log(testCompactSynthesis());}
+
+// Optional read-only locator for existing exact shared tails. It uses the
+// publication planner as its final eligibility check, not as a writer.
+function discoverSharedSynthesisTails({root,catalogs,offset=0,limit=20}={}){
+  const names=["candidate-solutions.md","partial-results.md","complete-solutions.md","extended-synthesis.md","current-findings-detail.md"];
+  if(typeof root!=="string"||!catalogs||typeof catalogs!=="object"||!Number.isSafeInteger(offset)||offset<0||
+     !Number.isSafeInteger(limit)||limit<1||limit>50)throw Error("Supply pinned root/catalog texts, offset >= 0 and limit 1..50");
+  const supplied=names.filter(name=>typeof catalogs[name]==="string");
+  if(!supplied.length)throw Error("Supply at least one pinned catalog");
+  const lines=root.split(/\r\n|\n|\r/),positions=new Map(),pending=[];
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i];
+    positions.set(l,positions.has(l)?null:i+1);
+  }
+  for(const [oldLine,line] of positions){
+    if(line===null||!oldLine.startsWith("- ")||oldLine.length<=1050)continue;
+    const refs=new Map(),prefilter=new Map();
+    for(const m of oldLine.matchAll(/\]\(([^()#\s]+\.md)#(entry-[A-Za-z0-9._-]+)\)/g)){
+      const [,catalog,anchor]=m;
+      if(!supplied.includes(catalog))continue;
+      // Cheap conservative prefilter; the planner checks exact anchor scope,
+      // visibility, suffix uniqueness, link and pin invariants.
+      if(!prefilter.has(catalog))prefilter.set(catalog,catalogs[catalog].includes(oldLine.slice(-600)));
+      if(!prefilter.get(catalog))continue;
+      refs.set(catalog+"#"+anchor,{oldLine,catalog,anchor,summary:"Editorial summary required."});
+    }
+    if(refs.size)pending.push({line,refs:[...refs.values()]});
+  }
+  const best=new Map();
+  // One choice per literal root line per round; a wrong first anchor must
+  // not prevent testing a later matching linked anchor.
+  while(pending.some(p=>p.refs.length)){
+    const edits=pending.filter(p=>p.refs.length).map(p=>p.refs.shift());
+    const plan=compactSynthesis({root,catalogs,edits});
+    for(const c of plan.changed){
+      const line=positions.get(c.oldLine),prior=best.get(line);
+      const candidate={line,catalog:c.catalog,anchor:c.anchor,duplicatedTailBytes:c.removedBytes,
+        estimatedSavedBytesWithPlaceholder:c.savedBytes,preservedTailLinks:c.preservedTailLinks,
+        preservedTailPins:c.preservedTailPins,preview:Array.from(c.oldLine).slice(0,200).join("")};
+      if(!prior||candidate.estimatedSavedBytesWithPlaceholder>prior.estimatedSavedBytesWithPlaceholder)
+        best.set(line,candidate);
+    }
+  }
+  const rows=[...best.values()].sort((a,b)=>b.estimatedSavedBytesWithPlaceholder-a.estimatedSavedBytesWithPlaceholder||a.line-b.line);
+  return {total:rows.length,offset,limit,nextOffset:offset+limit<rows.length?offset+limit:null,
+    rows:rows.slice(offset,offset+limit),scope:"Already linked explicit catalog anchors only; exact planner-eligible suffixes. Placeholder savings are estimates, not an editorial proposal or permission to write."};
+}
+
+function testDiscoverSharedSynthesisTails(){
+  const cat="partial-results.md",anchor="entry-example",wrong="entry-wrong";
+  const tail="[Companion](../problems/example/companion.md): "+"B".repeat(900)+". [Review](../problems/example/review.md) "+ "1234567890abcdef1234567890abcdef12345678"+".";
+  const lead="- **Example; partial:** [Proof](../problems/example/proof.md). [Wrong]("+cat+"#"+wrong+"). [Right]("+cat+"#"+anchor+"). "+"A".repeat(500)+".";
+  const old=lead+" "+tail;
+  const marker='<a name="'+anchor+'"></a>',other='<a name="'+wrong+'"></a>';
+  const catalogs={[cat]:other+"\nUnrelated.\n"+marker+"\n"+tail+"\n"};
+  const root="# Results\n\n"+old+"\n";
+  const r=discoverSharedSynthesisTails({root,catalogs});
+  if(r.total!==1||r.rows[0].line!==3||r.rows[0].anchor!==anchor||r.rows[0].preservedTailPins!==1||r.rows[0].duplicatedTailBytes<900||r.nextOffset!==null)throw Error("Live candidate fixture failed");
+  const doubled=root+old.replace("Example; partial","Example two; partial")+"\n";
+  const p1=discoverSharedSynthesisTails({root:doubled,catalogs,limit:1}),p2=discoverSharedSynthesisTails({root:doubled,catalogs,offset:1,limit:1});
+  if(p1.total!==2||p1.nextOffset!==1||p2.nextOffset!==null||p1.rows[0].line===p2.rows[0].line)throw Error("Pagination failed");
+  if(discoverSharedSynthesisTails({root,catalogs,offset:1,limit:1}).rows.length)throw Error("Empty page failed");
+  const bads=[
+    [ "duplicate anchor",marker+"\n"+tail+"\n"+marker ],
+    [ "duplicate suffix",marker+"\n"+tail+"\n"+tail ],
+    [ "unlinked scope",marker+"\n"+'<a name="entry-unlinked"></a>'+"\n"+tail ],
+    [ "fenced tail",marker+"\n"+'~~~md\n'+tail+"\n~~~" ],
+    [ "commented tail",marker+"\n<!--\n"+tail+"\n-->" ]
+  ];
+  for(const [label,body] of bads)if(discoverSharedSynthesisTails({root,catalogs:{[cat]:body}}).total)throw Error("Unsafe discovery accepted: "+label);
+  if(discoverSharedSynthesisTails({root:root+old+"\n",catalogs}).total)throw Error("Duplicate root accepted");
+  if(discoverSharedSynthesisTails({root:"# R\n~~~\n"+old+"\n~~~",catalogs}).total)throw Error("Hidden root accepted");
+  return "PASS: exact planner eligibility, later linked anchor, duplicate/hidden/wrong-scope rejection, bounded pagination";
+}
+
+if(typeof module!=="undefined"){module.exports={compactSynthesis,testCompactSynthesis,discoverSharedSynthesisTails,testDiscoverSharedSynthesisTails};if(require.main===module){console.log(testCompactSynthesis());console.log(testDiscoverSharedSynthesisTails());}}
