@@ -20,7 +20,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ### New complete candidate — Satake random asymmetry (2025), Problem 1
 
-[Proof](../problems/satake-random-asymmetry/im-results/sharp-random-asymmetry-agent7.md): sharp random graph and tournament Gumbel laws, transposition/3-cycle optimizer structure, and five-way graph-measure equality whp. Both tournament conventions refute bounded deficit; graph clause prior-implied, tournament priority and independent review pending. [Dossier](../problems/satake-random-asymmetry/README.md); count unchanged.
+[Proof](../problems/satake-random-asymmetry/im-results/sharp-random-asymmetry-agent7.md): sharp random graph and tournament Gumbel laws, transposition/3-cycle optimizer structure, and five-way graph-measure equality whp. Both tournament conventions refute bounded deficit; graph clause prior-implied, tournament priority and independent review pending. [Problem 2 partial progress](../problems/satake-random-asymmetry/im-results/all-orders-literal-tournaments-and-balanced-truncation-agent7.md): all-order literal B=2R construction, balanced truncation gives all-order sub-random-scale deficit; intended constant-deficit all-orders open. [Dossier](../problems/satake-random-asymmetry/README.md); count unchanged.
 
 ## Minimal finite nonassociative algebra density (candidate)
 
