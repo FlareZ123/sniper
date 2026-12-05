@@ -1,0 +1,23 @@
+geometry 2 3 2 (0, 0) rank3 3 incidences 84 triples-at-point 252 good 0 planes 35 extra 21
+geometry 2 3 2 (1, 0) rank3 1 incidences 28 triples-at-point 84 good 21 planes 14 extra 0
+histogram 2 3 2 matrices 512 tags 4 distinct 2
+geometry 3 3 2 (0, 0) rank3 4 incidences 468 triples-at-point 2808 good 0 planes 26 extra 0
+geometry 3 3 2 (1, 0) rank3 1 incidences 117 triples-at-point 702 good 52 planes 26 extra 0
+histogram 3 3 2 matrices 19683 tags 9 distinct 2
+sharp-overlap 2 5 2 kernel verified
+geometry 2 5 2 (0, 0) rank3 3 incidences 84 triples-at-point 252 good 961 planes 0 extra 0
+sharp-overlap 3 5 2 kernel verified
+sharp-overlap 2 7 3 kernel verified
+sharp-overlap 3 7 3 kernel verified
+sharp-overlap 2 9 4 kernel verified
+sharp-overlap 5 5 2 kernel verified
+wide-overlap 2 4 2 kernel and common clean point verified
+geometry 2 4 2 (0, 0) rank3 3 incidences 84 triples-at-point 252 good 147 planes 0 extra 0
+histogram 2 4 2 matrices 65536 tags 4 distinct 2
+wide-overlap 2 5 3 kernel and common clean point verified
+wide-overlap 2 6 4 kernel and common clean point verified
+wide-overlap 2 7 5 kernel and common clean point verified
+wide-overlap 3 4 2 kernel and common clean point verified
+wide-overlap 3 5 3 kernel and common clean point verified
+wide-overlap 5 4 2 kernel and common clean point verified
+PASS
