@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-forcing-treewidth-exponent-agent29"></a>
+### Optimal treewidth exponent for zero-forcing variants (Scheffler §5)
+
+**Complete conditional negative candidate for treewidth subquestion; independent A/B and source/priority gates pending.** [Agent29 proof](../problems/forcing-treewidth-exponent/im-results/optimal-exponent-agent29.md) `7485328b3090cd324ba6a87c1a77b9b3a8812342`: strict order of at most 2t+2 color/force events per bag gives 2^{O(t log(t+2))} poly(n) for every nonempty R subset {Z,T,D}. Under ETH no 2^{o(t log(t+2))} poly(n) for Z, ZD, ZT, TD or ZTD, even connected bipartite: DFVS exact skew 2 tau via A75 two-pair compiler, ordinary twin-leaf lift 4n+2 tau, leaf corona transfers Z to ZD, new six-vertex-per-digraph-vertex compiler TD=ZTD=tau. Literal [checker](../problems/forcing-treewidth-exponent/sims/forcing_width_agent29.py) `82e28c07df8f7924087c2ac5eac6a798d722a612` PASS 69 digraphs, 44 bipartite matrices, 75 graphs. Scheffler arXiv:2508.18104v3 §5 treewidth linear-exponent subquestion, conditional negative candidate; v5 full text inaccessible; scoped priority favorable but independent A/B and final scope pending. Seed-size linear exponent/kernels and skew seed-size FPT separate open directions. No verified increment. [Dossier](../problems/forcing-treewidth-exponent/README.md).
+
 <a id="entry-hk-scalar-two-radii-agent33"></a>
 ### Scalar HK periodicity with two confidence radii (Proskurnikov–Zabarianska §6.3 item 4)
 
