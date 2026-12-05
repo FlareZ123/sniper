@@ -139,23 +139,43 @@ For k>=3, n>=4k-4 implies k<=floor(n/4)+1. Thus every nonisomorphic H shares at 
 
 ## Proof of Theorem 2
 
-If girth(G)>=5, then G is triangle-free and μ=1: two common neighbors would create a 4-cycle, while d>=3 ensures that some nonadjacent pair has a common neighbor. Thus (3) forces t=1. It also forces A_y intersect A_z to be empty for every distinct y,z in S. Therefore the sets A_y are pairwise disjoint, each of size d-1, and
-\[
-n\ge k+|P|+|M|+k(d-1)=kd+2.
-\]
-Together with k<=d+1 from (4), every blocker sharing k>=3 cards has
-\[
-k\le\min\{\lfloor(n-2)/d\rfloor,d+1\}.
-\]
+We first show that the blocker H itself has girth at least five. Since S is independent, a triangle in H contains at most one member of S, and a 4-cycle contains at most two. As k>=3, any such cycle misses some x in S. The switch at x leaves the cycle unchanged, so it would survive in G_x≅G, a contradiction.
 
-The radius-two ball about any vertex in a d-regular graph of girth at least five has d^2+1 vertices: the d first neighbors and their d(d-1) other neighbors are all distinct, or a triangle or 4-cycle would result. Hence n>=d^2+1, and for d>=3,
+We already know P={p}, M={m}, and the sets A_y (y in S) are pairwise disjoint, each of size d-1. Let ε=1 if pm is an edge of H and ε=0 otherwise. Put
 \[
-\left\lfloor\frac{n-2}{d}\right\rfloor\ge d-1\ge2.
+Q=N_H(p)\setminus(S\cup\{m\}),\qquad
+T=N_H(m)\setminus\{p\}.
 \]
-This also covers blockers sharing at most two cards. Taking one more than the maximum number of shared dacards proves (2).
+Then |Q|=d+1-k-ε and |T|=d-1-ε. The sets Q and T are disjoint from S∪P∪M and from R=union_{y in S}A_y. Indeed, a vertex of Q in A_y would form a triangle with p,y; a vertex of T in A_y would form a triangle in G_y after the switch adds ym. If ε=1, Q∩T is empty because a common neighbor of p,m would form a triangle in H. If ε=0, |Q∩T|<=1, since two common neighbors of p,m would form a 4-cycle in H. Thus in either case
+\[
+|Q\cup T|\ge 2d-k-2.
+\]
+Counting the disjoint sets S,P,M,R,Q∪T yields
+\[
+n\ge k+2+k(d-1)+2d-k-2
+ =k(d-1)+2d.
+\tag{6}
+\]
+Therefore k<=floor((n-2d)/(d-1)); also k<=d+1 because p has degree d+1 and is adjacent to every vertex of S.
 
-For d>=4, (2) gives adrn(G)<=floor(n/4)+1. For d=3, it gives adrn(G)<=3 at n=10 and <=5 at n>=12; 3-regularity forces n even. Thus the Barrus–West conjectured bound follows throughout this class.
+A second count gives a k-independent order obstruction. The neighbors of p are the k vertices in S, the d+1-k-ε vertices in Q, and m if ε=1. Each y in S has degree d and contributes d-1 second neighbors A_y; each q in Q has degree d and contributes d-1 second neighbors; if ε=1, m has degree d-1 and contributes d-2 second neighbors. Since H has girth at least five, the second-neighbor sets arising from distinct neighbors of p are pairwise disjoint and avoid p∪N_H(p): any overlap would create a triangle or 4-cycle. Hence the radius-two ball about p has size
+\[
+1+(d+1)+
+\begin{cases}
+(d+1)(d-1)=d^2-1,&\varepsilon=0,\\
+d(d-1)+(d-2)=d^2-2,&\varepsilon=1.
+\end{cases}
+\]
+In particular n>=d^2+d.
 
+Thus if n<d^2+d, no nonisomorphic H can share k>=3 dacards, so adrn(G)<=3. If n>=d^2+d, then
+\[
+\left\lfloor\frac{n-2d}{d-1}\right\rfloor\ge d\ge3,
+\]
+so (6) also covers blockers sharing at most two cards. Combining (6) with k<=d+1 proves the second branch of (2).
+
+Finally, the class-level Barrus–West bound follows: for n<d^2+d we have adrn<=3; for n>=d^2+d use the classical regular bound d+2 and the Moore lower bound n>=d^2+1 (with d>=3). The quantitative refinement (2), rather than this class-level corollary, is the new claim.
+ 
 ## Evidence, scope, and novelty
 
 The argument is analytic and has no computational premise. The general theorem uses only triangle-freeness and a maximum-codegree hypothesis; it does not require constant codegrees, strong regularity, or distance regularity.
