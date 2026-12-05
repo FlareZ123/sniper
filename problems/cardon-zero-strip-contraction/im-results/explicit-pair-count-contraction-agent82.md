@@ -97,3 +97,6 @@ For general r above the realification radius use the count-preserving de Bruijn 
 ## 6. Scope and unresolved step
 
 This result is uniform over all LP symbols with m>0 and all polynomial degrees, provided the nonreal-pair count is bounded. It makes the fixed-K contraction quantitative with a proved linear-in-K degradation, but it does not yield a positive constant as K→∞. The exact full-degree trigonometric examples rule out universal loss >m/2 but do not distinguish a smaller positive universal constant from failure of positive-curvature sufficiency. The missing general step remains a pair-count-independent curvature invariant or a counterexample with unboundedly many nonreal pairs. No complete original-problem solution is claimed.
+
+
+**Stronger follow-up:** [additive curvature loss and total squared-height realification](additive-curvature-loss-agent82.md) proves curvature loss ≤v² per permitted quadratic factor via the interlacing quotient residues, so the explicit fixed-pair loss improves to m/K and realification holds whenever the sum of squared pair heights is ≤m. The earlier count argument remains valid but its constants are superseded.

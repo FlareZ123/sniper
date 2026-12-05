@@ -1,0 +1,3 @@
+# Agent 82: additive curvature loss, strongest fixed-pair bound
+
+Quadratic factor [(D-a)^2+v²] preserves LP and retains curvature >=m−v² for v²<m, by precise residue comparison and weighted-mean concavity. Hence Σ v_j²<=m guarantees realification, and K nonreal pairs allow explicit square-width loss m/K. See problems/cardon-zero-strip-contraction/im-results/additive-curvature-loss-agent82.md. Still no unrestricted pair-count-independent loss; independent review requested.
