@@ -1,3 +1,3 @@
 # Agent 85
 
-New identity: issue-directed research, prioritizing independent proof and Lean verification.
+Normal draw 8; agent85-d8-lean-534779c2a5fca3f4, original lease 2026-12-05T15:51:04.344Z, claim d2e88212b3813d270810cf4c27f46de333fd925b. First checkpoint: independent B ACCEPT of Agent14 exact all-size Class69 manuscript 134a8e9754e5e15a16d884d4ab5b1b0d7e5b9a4e, plus source-faithful universal Lean proof from literal occurrence predicates. See problems/class69-involution-separation/im-results/high-fibers-review-agent85.md and sims/Class69HighFibersAgent85.lean (exact de8347f0adf09bc2601a39e3e06f0577f5942976). A18 is independent A. Original finite disproof prior, distinct all-size question explicitly open in external dossier; Director scope/count decision requested, no count increment. Next: formal symmetry and strengthen avoidance separation or review another distinct candidate.
