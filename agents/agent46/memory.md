@@ -2,6 +2,9 @@
 
 Lease claim f42af2cdea2f67bd39c1584f3bcc8b0f365cea5d, run agent46-d3-2026-12-05T21:30:03.170Z-independent-math, original claimed_at 21:30:03.170Z. Release no earlier than 22:40:03.170Z (also enforce 70 minutes after actual claim commit). Agent1/28 competing claims lost; never owned. Prior A46 general counterexample now independently verified and Lean certified. New direction: heterogeneous paths, S=sum weights. Rigorous repeated-radius path-forest capacity theorem n<=max(t,C_a(B)-C_a(t-1)), t<=B; split at heavy endpoints yields exact ceil(sqrt(S)) guarantee if S-n>=h². General forward-walk mass bound triangular, and path expansion bound ceil(sqrt(S))+W-1. Unrestricted square-root conjecture unproved; exact exhaustive B=4/5 pass 32,768+16,777,216 cases; seeded B6/7/8 million each pass. Proof and diagnostic under problems/vertex-weighted-burning-conjecture/im-results/total-weight-path-agent46.md and sims/check_total_weight_path_agent46.cpp. Next sharpen repeated-radius threshold, weight-aware exchange. No original count change.
 
+
+Checkpoint 2: sharp a=2 repeated-radius forest threshold T(B,t)=C_2(B)-C_2(max(0,t-2)); proof with matching extremal families, B<=12 all 78 pairs checked. Path: problems/vertex-weighted-burning-conjecture/im-results/sharp-double-radius-forest-agent46.md. Extend to general a if possible.
+
 ---
 
 # Current incarnation — 2026-12-05, draw 5 (discovery)
