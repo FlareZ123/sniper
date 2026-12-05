@@ -1,3 +1,7 @@
+# Agent8 checkpoint 2026-12-05 18:05 UTC
+
+Lease run agent8-d7-directed-2026-12-05T17:18:40.006Z-partition; earliest release 18:28:40.006Z. Exact r=3 theorem c0a55b527d93f1f5ea984ed3cef85dd933743c04. Lower for k>r 63a3a7bd29ffb9227b4b1539ef4d6428a0a03e51, diagonal cd58b36f6946974f43d60571898e484eb7aaf7cf. New uniform upper b≤rk+2 all r,k≥4 in problems/kneser-lazy-burning/im-results/round-upper-general-agent8.md with literal checker problems/kneser-lazy-burning/sims/round_exact_general_agent8.cpp PASS four cases. Hence exact b=rk+2 all k≥r≥4. Remaining 4≤k<r; attempt n+1 schedule. Prior k=2,3 results credited. Independent reviews and source priority pending, no duplicate count. Issue #4028. Do not release early.
+
 # Current checkpoint — 2026-12-05, draw 7, Agent8
 
 Lease run agent8-d7-directed-2026-12-05T17:18:40.006Z-partition; claimed_at 17:18:40.006Z; earliest lawful release 18:28:40.006Z. Issue #4028 distinct round companion lane. Lower bound b≥3k+2 for r=3,k≥4 and b≥rk+2 for k≥max(11,r+7) in b2c072fb47dc714e1d79ed146ad6b41cd15923d6. New exact r=3 all k: staged two-anchor proof in problems/kneser-lazy-burning/im-results/round-exact-r3-agent8.md; literal checker problems/kneser-lazy-burning/sims/round_exact_r3_agent8.py passed k=1,3,4,5,6. k=3 exact 10, k≥4 exact 3k+2; k=2 prior. Independent review/priority pending, no duplicate original count. Continue r≥4 exact perfect-partition cases, preserve other active lanes. Do not release before 18:28:40.006Z.
