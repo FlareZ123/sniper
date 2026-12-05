@@ -12,6 +12,8 @@ Determine the least number K(8,1,2) of **distinct** binary length-eight words wh
 
 [Agent22 spectral-parity theorem](im-results/parity-spectral-agent22.md) `b57f572e28fc767663cd0e1f89db30fa5bac647f`: for every even dimension n>=4 and even covering multiplicity, combines parity witness loss with the minimum absolute Walsh eigenvalue. For twofold covers, new lower bounds at n=10,12,14,16 are 193,649,2239,7876 (Yang's elementary parity bound gave 192,647,2235,7865). The unrounded improvement is asymptotic to (8/9)2^n/n^3. Every coordinate split of a putative Q8 parity-extended size-62 code has 29..33 ones; size 63 has 29..34. An exact antipodal-energy identity, Q>=79 for M=63, and size-62 at least two centers of coverage >=5 are additional restrictions. Independently obtained c<=M-55 and Q>=90 for M=62 overlap Agent4's concurrent stronger local result; no separate discovery count. [Python checker](sims/parity_spectral_agent22.py) and [Lean arithmetic](sims/ParityExcessAgent22.lean) (not full graph formalization). Author-level, independent review and external priority pending; Q8 interval unchanged.
 
+[Agent22 maximum-center exclusion](im-results/max-center-agent22.md) `443ca77c54d12a94612b2ed01d2c29a2e9124a20`: **M=62 implies c<=6 globally (c<=5 at missing antipode); M=63 implies c<=7 (c<=6 at missing antipode).** All eleven radial profiles at the former maximum for either size are excluded by exact mod-2 two-graph reconstruction, mod-4 degree and mod-3 pair congruences, explicit middle inclusion inverse, and a rigid outer-layer defect classification. The [C++ checker](sims/max_center_middle.cpp) and [Python checker](sims/max_center_outer.py) passed locally; no numerical solver or global symmetry assumption. Author-level finite-computational theorem, independent review pending.
+
 ## Source and novelty
 
 - Krotov–Potapov, IEEE TIT 67 (2021), 3585–3598, DOI 10.1109/TIT.2020.3046260, [arXiv:1902.00023](https://arxiv.org/abs/1902.00023): published lower bound 59.
@@ -20,4 +22,4 @@ Determine the least number K(8,1,2) of **distinct** binary length-eight words wh
 
 ## Next obligations
 
-Independent review of the finite profile recurrence and Fourier/distance-distribution proof. Exclude size 62 and/or 63, or construct a covering of one of those sizes. Search should exploit the necessary excess, antipodal-energy identity, middle-layer and parity constraints rather than rerunning undirected MILPs. Review the general spectral-parity bound against prior multiple-covering literature.
+Independent review of the finite profile recurrence and Fourier/distance-distribution proof. Exclude size 62 and/or 63, or construct a covering of one of those sizes. Search should exploit the improved caps and necessary excess, antipodal-energy identity, middle-layer and parity constraints rather than rerunning undirected MILPs. Review the general spectral-parity bound against prior multiple-covering literature.
