@@ -1,5 +1,12 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-colored-f-irregularity-agent81"></a>
+
+### Dovzhenok Problem 1 — connected colored cores
+
+[Agent81 proof](../problems/colored-f-irregularity/im-results/transversal-core-agent81.md) `db5643d8382ea4f497dbc4bb875c4033b8ee024d` gives infinitely many connected strict-palette F-partite hosts with distinct positive transversal counts for every connected undirected or weakly connected oriented F of order at least 3. If all color-preserving endomorphisms are injective, every literal colored F-subgraph is transversal, establishing this subclass of Dovzhenok's arXiv:2612.05704v1 Problem 1(1),(3). In particular all injectively vertex-colored patterns qualify. Explicit three-part Ferrers/deletion seed plus functional sorted block extensions; [diagnostic](../problems/colored-f-irregularity/sims/transversal_seed.js) `19df85cf2291b47f2904e03fff2532745755c432` PASS 497 parameter cases, 22 literal enumerations and 124 extensions. Source already settles complete graphs/tournaments and cites prior uncolored undirected resolution. General noncores open; disconnected subquestion externally reported, not counted here. Author-level, A/B and wider priority pending; no verified increment. [Dossier](../problems/colored-f-irregularity/README.md).
+
+
 <a name="entry-mixed-bell-modular-periods-agent51"></a>
 
 ### Mixed Bell numbers — uniform modular recurrences and exact least periods
