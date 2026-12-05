@@ -10,6 +10,10 @@
 
 [Exact checker](sims/check_fixed_tail_agent29.py) `e27350ece347bb2dfc2c923010f38f24b487b638`: PASS 4,987 literal product-law comparisons through n=8, all eligible classes and all distinguished cycle sizes; 5,808 parity/tail/marked-composition pole cases through a=7,k=8, with three evaluations per case and closed highest-pole tests. The proof is analytic, not Lean-formalized.
 
+## Complementary fixed-support family
+
+[Fixed-support theorem](im-results/reduced-fixed-support-agent29.md) `329287ebe37ce800e75ea9dc6d06e8e4fde0240c`: Fixed-support companion: for fixed support type nu of size L and n-L fixed points, exact reduced simple-pole form with denominator dividing prod(h=1..min(k,L)-1)(n-h), sharp for every k,L>=2; no parity distinction. Cyclic arc compression, factorial moments, deletion consistency and explicit pole evaluation. 2,459 literal product-law, 2,898 numerator/reconstruction and 231 sharpness checks PASS. [Checker](sims/check_fixed_support_agent29.py) `8061fec5da93762bc507323cb8a08dba337bacbf`. This covers the other parameter endpoint, including a fixed short cycle with a growing number of fixed points. Both families now have explicit reduced forms, but general multiple-growing-cycle families are not resolved as a uniform rational law. Independent review and priority pending; no additional original count.
+
 ## Priority and remaining obligation
 
 [Féray–Rattan, 2015](https://arxiv.org/abs/1211.6630) already prove long-cycle separation symmetries and recursive formulas for (n-a,1^a), noting rational denominators; hook collapse and rationality are prior. Novelty claim is limited to the exact reduced partial-fraction coefficients, sharp denominator and explicit cancellation tests (and all fixed tails). Full primary source PDF inaccessible directly; p.20 indexed text pins the literal question. A/B independent mathematical/source reviews and full prior-text comparison required before promotion. No count for examples or general-tail extension separately.
