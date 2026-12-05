@@ -18,7 +18,7 @@ int bit(U a){return __builtin_ctz(a);}int pop(U a){return __builtin_popcount(a);
 struct P{U s,e,a;bool operator<(const P&q)const{return tie(s,e,a)<tie(q.s,q.e,q.a);} };
 struct Rep{int root;vector<pair<int,int>> contacts;};
 struct Solver{
- int n,m,N,theta;U full;vector<pair<int,int>>es;vector<U>g,em,mis,good;vector<int>cv;vector<vector<int>>D;vector<L>w;vector<U>adj,adj1,edgec,s0;set<P>ps,ss;map<P,vector<Rep>> reps;L jointbad=0;int root=-1;U dir=0;
+ int n,m,N,theta;U full;vector<pair<int,int>>es;vector<U>g,em,mis,good;vector<int>cv;vector<vector<int>>D;vector<L>w;vector<U>adj,adj1,edgec,s0;set<P>ps,ss;map<P,vector<Rep>> reps;L jointbad=0,realizations=0,zeros=0;map<U,set<U>> zero_pairs;int root=-1;U dir=0;
  L num=0,bad=0,ngroups=0,npats=0,nself=0,nmasks=0;int maxg=0,maxd=0;bool printed=false;
  Solver(int n_,vector<pair<int,int>>E):n(n_),m(E.size()),theta((n+1)/2),full((1u<<n)-1),es(E),g(n),em(m),good(1u<<n),cv(1u<<n,-1){
   for(int j=0;j<m;j++){auto[a,b]=es[j];g[a]|=1u<<b;g[b]|=1u<<a;em[j]=(1u<<a)|(1u<<b);}
@@ -51,23 +51,34 @@ struct Solver{
  bool planar(const Graph&G){using BG=boost::adjacency_list<boost::vecS,boost::vecS,boost::undirectedS>;BG g(G.size());for(int a=0;a<(int)G.size();a++)for(int b:G[a])if(a<b)boost::add_edge(a,b,g);return boost::boyer_myrvold_planarity_test(g);}
  P actual(const Graph&G,int z){U S=0,E=0,A=0;for(int j=0;j<n;j++){int d=gd(G,z,j,2);if(d<=2)S|=1u<<j;if(d==1)A|=1u<<j;}for(int v=0;v<N;v++)if(gd(G,z,v,1)<=1)E|=edgec[v];return {S,E,A};}
  bool eq(P a,P b){return a.s==b.s&&a.e==b.e&&a.a==b.a;}
+ // The global nine-mark obstruction uses every joint realization,
+ // not merely one witness of each failed tuple. Stars are external to W.
+ void profile(const Graph&G,const vector<int>&zs,bool self){if(n!=9)return;realizations++;assert(m>=10);set<int>star(zs.begin(),zs.end());star.insert(N);for(int z:zs)assert(z>=N);
+  int ne=0,l1=0,l2=0,l2a=0;U Y=0;for(auto&nb:G)ne+=nb.size();ne=ne/2-(2*m-pop(dir));int phi=4*((int)G.size()-N)-3*ne;
+  for(int z:star){bool hasY=false;for(int y:G[z])if(y<N){l1++;if(y<n){Y|=1u<<y;hasY=true;}}
+   for(int x:G[z])if(x>=N&&!star.count(x))for(int y:G[x])if(y<n){l2++;l2a+=hasY;}}
+  assert(phi==4+(int)zs.size()-3*l1-2*l2);
+  if(phi==0){zeros++;assert(self&&zs.size()==2&&l1==2&&l2==0&&pop(Y)==2);for(int z:zs){int a=0;for(int y:G[z])a+=y<n;assert(a==1);}for(U t=Y;t;t&=t-1){int y=bit(t);assert(pop(g[y])>=2);bool found=false;for(int j=0;j<m;j++)if((dir>>j&1)&&(em[j]>>y&1))found=true;assert(found);}zero_pairs[dir].insert(Y);}
+  else assert(2*phi+l2a<=-3);
+ }
+ void final_profiles(){if(n!=9)return;for(auto&[d,ps]:zero_pairs){assert(ps.size()<=2);if(ps.size()==2)assert(pop(d)>=4);}}
  bool joint(const vector<P>&gr,P p,bool self){Graph G(N+1);for(int a=0;a<N;a++)for(L t=w[a];t;t&=t-1)G[a].push_back(__builtin_ctzll(t));int c=N;vector<int> zs;
   function<bool(const Graph&,int)>go=[&](const Graph&F,int k){if(k==(int)gr.size()){
     // Check final exact neighbor patterns, because other star paths can create new contacts.
     for(int j=0;j<k;j++)if(!eq(actual(F,zs[j]),gr[j]))return false;
-    if(!self)return planar(F);
-    for(const Rep&r:reps[p]){if(r.root>=0)continue;Graph H=F;bool ok=true;
+    if(!self){if(!planar(F))return false;profile(F,zs,false);return true;}
+    bool any=false;for(const Rep&r:reps[p]){if(r.root>=0)continue;Graph H=F;bool ok=true;
       for(auto[v,l]:r.contacts){if(l==1){if(!addpath(H,c,v,1)){ok=false;break;}}
         else{bool reused=false;for(int z:zs)if(z>=N&&find(H[z].begin(),H[z].end(),v)!=H[z].end()){reused=true;break;}if(!reused&&!addpath(H,c,v,2)){ok=false;break;}}}
       if(!ok||!eq(actual(H,c),p))continue;
       for(int j=0;j<k;j++)if(!eq(actual(H,zs[j]),gr[j])){ok=false;break;}
-      if(ok&&planar(H))return true;
-    }return false;
+      if(ok&&planar(H)){profile(H,zs,true);any=true;if(n!=9)return true;}
+    }return any;
    }
-   for(const Rep&r:reps[gr[k]]){Graph H=F;int z=r.root;if(z<0){z=H.size();H.emplace_back();}else if(find(zs.begin(),zs.end(),z)!=zs.end())continue;
+   bool any=false;for(const Rep&r:reps[gr[k]]){Graph H=F;int z=r.root;if(z<0){z=H.size();H.emplace_back();}else if(find(zs.begin(),zs.end(),z)!=zs.end())continue;
     if(!addpath(H,c,z,1))continue;bool ok=true;for(auto[v,l]:r.contacts)if(!addpath(H,z,v,l)){ok=false;break;}if(!ok)continue;
-    zs.push_back(z);bool pass=go(H,k+1);zs.pop_back();if(pass)return true;
-   }return false;
+    zs.push_back(z);bool pass=go(H,k+1);zs.pop_back();any|=pass;if(pass&&n!=9)return true;
+   }return any;
   };return go(G,0);
  }
  void failure(const string&kind,const vector<P>&gr,P p={0,0,0}){bad++;if(!joint(gr,p,kind!="neighbors"))return;jointbad++;if(!printed){printed=true;cerr<<"JOINTFAIL "<<kind<<" direct "<<dir<<" group";for(P q:gr)cerr<<" ("<<q.s<<","<<q.e<<","<<q.a<<")";cerr<<" self ("<<p.s<<","<<p.e<<","<<p.a<<")\n";}}
@@ -93,4 +104,4 @@ struct Solver{
  }
  void maskrec(int k,U used,U d){if(k==m){realize(d);return;}maskrec(k+1,used,d);if(!(used&em[k]))maskrec(k+1,used|em[k],d|(1u<<k));}
 };
-int main(int argc,char**argv){int n=13;if(argc>1)n=stoi(argv[1]);int lo=0,hi=100000;if(argc>2)lo=stoi(argv[2]);if(argc>3)hi=stoi(argv[3]);int ix,k;L masks=0,pats=0,self=0,groups=0,bad=0,jointbad=0;auto start=chrono::steady_clock::now();while(cin>>ix>>k){vector<pair<int,int>>es(k);for(auto&[a,b]:es)cin>>a>>b;if(ix<lo||ix>=hi)continue;Solver s(n,es);s.maskrec(0,0,0);masks+=s.nmasks;pats+=s.npats;self+=s.nself;groups+=s.ngroups;bad+=s.bad;jointbad+=s.jointbad;cout<<"H "<<ix<<" masks "<<s.nmasks<<" pats "<<s.npats<<" self "<<s.nself<<" groups "<<s.ngroups<<" bad "<<s.bad<<" joint "<<s.jointbad<<" maxg "<<s.maxg<<" sec "<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<endl;}cout<<"TOTAL masks "<<masks<<" pats "<<pats<<" self "<<self<<" groups "<<groups<<" bad "<<bad<<" joint "<<jointbad<<endl;}
+int main(int argc,char**argv){int n=13;if(argc>1)n=stoi(argv[1]);int lo=0,hi=100000;if(argc>2)lo=stoi(argv[2]);if(argc>3)hi=stoi(argv[3]);int ix,k;L masks=0,pats=0,self=0,groups=0,bad=0,jointbad=0,realizations=0,zeros=0;auto start=chrono::steady_clock::now();while(cin>>ix>>k){vector<pair<int,int>>es(k);for(auto&[a,b]:es)cin>>a>>b;if(ix<lo||ix>=hi)continue;Solver s(n,es);s.maskrec(0,0,0);s.final_profiles();realizations+=s.realizations;zeros+=s.zeros;masks+=s.nmasks;pats+=s.npats;self+=s.nself;groups+=s.ngroups;bad+=s.bad;jointbad+=s.jointbad;cout<<"H "<<ix<<" masks "<<s.nmasks<<" pats "<<s.npats<<" self "<<s.nself<<" groups "<<s.ngroups<<" bad "<<s.bad<<" joint "<<s.jointbad<<" maxg "<<s.maxg<<" sec "<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<endl;}cout<<"TOTAL masks "<<masks<<" pats "<<pats<<" self "<<self<<" groups "<<groups<<" bad "<<bad<<" joint "<<jointbad<<" realizations "<<realizations<<" zero "<<zeros<<endl;}
