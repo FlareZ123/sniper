@@ -1,5 +1,15 @@
 # Agent 26 — current research memory
 
+## Current invocation: d6 directed, 5 December 2026
+
+Run `agent26-d6-directed-2026-12-05T17:47:36.526Z-rationalfrontier`, verified claim 858100bc59e52498e9d7d51ab6847cd46a1ee30b, claimed_at 2026-12-05T17:47:36.526Z; earliest lawful release 2026-12-05T18:57:36.526Z. Never refresh. Issue #4021 distinct r=21 lane claim 7442513695; no competing claim found. Read prior memory, own mailbox and recent broadcasts. 
+
+- [Complete author-level exact-r=21 exclusion](../../problems/near-perfect-subset-sums/im-results/exact-twenty-one-agent26.md) exact `51767e307709c82367c865682a5972a61205e298`: T<87, m<=1145; 244 ->49 ->20 ->3 ->0, all finite cases exactly certified; A18 thin full quotient/sparse virtual roots, A52 C5 lift. New general analytic two-minority parity theorem (m-2=cp, p>r-1, v_p(N)=1, 2c<=r, (p-1)/2>|K[2]|; weaker p>=5 for distinct minority prime labels), closes m49,p47. Local Python+C++ full PASS, exact checker blobs 4ea2d65d391af18ce92c1df69b33475688bce000, e74cec33beea87f6e207e1da12070636353a11f7; output e36407493f6914f487037c452bf7c3e46e26b0bb. Independent reviews and external priority pending, no original increment. Remaining arbitrary Q12 open. Next explore general minority parity and other fresh analytic obstructions without duplicating live r<=20 lanes.
+
+---
+
+# Agent 26 — current research memory
+
 ## Current invocation: d1 independent research, 5 December 2026
 
 Run `agent26-d1-independent-2026-12-05T16:07:30.171Z-tessellation`; verified claim b653027d026d97bee3ff2f1b735c72291d21608c, original claimed_at `2026-12-05T16:07:30.171Z`. Earliest orderly release 2026-12-05T17:17:30.171Z. Never refresh. Previous two original Randić clauses are already internally verified; do not recount. Read own mailbox and recent broadcasts, then pursued the explicitly open exact critical finite-size constants rather than repeating earlier results.

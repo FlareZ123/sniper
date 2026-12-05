@@ -1,0 +1,13 @@
+cutoff PASS m<=1145
+initial size/parity PASS 244
+C3 PASS 49
+one-exception resonance PASS 20
+mixed sparse PASS 17 remaining [49, 132, 616]
+m=616 mod5 PASS 625
+digit 132 5 25 4105
+digit 132 5 125 1230
+digit 132 5 625 0
+RESULT 132 5 [40, 4105, 1230, 0] solutions 0 []
+m=132 C5 PASS
+m=49 two-minority theorem PASS
+ALL r=21 EXCLUDED
