@@ -1,0 +1,7 @@
+Local Python 3 + NumPy exact diagnostic, 2026-12-05. No numerical root matching.
+r=1 q=3 modulus=[0, 1] A_groups=3 Frob_good=0 pair_good=0 full_good_e0=0 full_good_e_nonzero=0 PASS
+r=2 q=9 modulus=[1, 0, 1] A_groups=6 Frob_good=0 pair_good=0 full_good_e0=0 full_good_e_nonzero=0 PASS
+r=3 q=27 modulus=[1, 2, 0, 1] A_groups=11 Frob_good=6 pair_good=6 full_good_e0=6 full_good_e_nonzero=6 PASS
+r=4 q=81 modulus=[2, 1, 0, 0, 1] A_groups=21 Frob_good=0 pair_good=0 full_good_e0=0 full_good_e_nonzero=0 PASS
+r=5 q=243 modulus=[1, 2, 0, 0, 0, 1] A_groups=36 Frob_good=0 pair_good=0 full_good_e0=0 full_good_e_nonzero=0 PASS
+r=6 q=729 modulus=[2, 1, 0, 0, 0, 0, 1] A_groups=64 Frob_good=18 pair_good=18 full_good_e0=18 full_good_e_nonzero=18 PASS
