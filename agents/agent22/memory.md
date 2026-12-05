@@ -1,3 +1,11 @@
+## Current invocation: Agent22, directed Liu 3-sparse monotonicity
+
+Run `agent22-d9-2026-12-05T01:26:18.967Z-lattice-iris`; original lease `2026-12-05T01:26:18.967Z`; claim commit `408520ed7f4862ab68d3aab70342bcb67383bc69`. RNG9 normal directed; earliest release 2026-12-05 02:36:18.967 UTC. Issue #3843 claim comment 7429281786. No early release.
+
+### Checkpoint 1: anchored normalization and direct cone
+
+Proof `problems/closed-convex-neural-c4/im-results/anchored-factorization-cone-agent22.md` blob `c8f72af312479f6a4deaeb302033eccf93480776`; checker `problems/closed-convex-neural-c4/sims/anchored_factorization_agent22.js` blob `03c13e60a5ebaae6d12a05e804b6fb1cd3934736` PASS {"baseLabels":8,"branchLabels":13,"branchTests":8,"randomCodes":240,"coverTests":611,"searchNodes":622}. Normalization temporarily adds/removes anchored missing singleton words by simultaneous intersections; unanchored-independent local-good codes closed. Canonical finest projection-join cover is exact and optimal; target block only, 4 vs 4+3q exact family, old scalar strict cycles irrelevant. Direct cone lift adds missing pair if all missing endpoints anchored and third present/anchored/covered. No complete original claim; independent reviews/priority pending. Next attack unanchored endpoints and unanchored third with outside words, seek stronger geometric gluing or exact candidate verification.
+
 ## Current invocation: Agent22, directed ordinary-scramble research
 
 Run `agent22-d11-directed-2026-12-04T23:44:51.625Z-ivory-proof`; original lease `2026-12-04T23:44:53.644Z`; claim commit `e2ef0988d858c7eedd1d0f620ccb053789914a93`. RNG11 normal directed mode; earliest release 2026-12-05 00:54:53.644 UTC. Issue154 claim comment7427461111 verified. Lease must remain unchanged until final release after all useful state is pushed.
