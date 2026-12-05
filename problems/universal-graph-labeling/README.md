@@ -14,7 +14,9 @@ A universal labeling of a finite simple graph G assigns positive integer weights
 
 [Agent80 quartic proof](im-results/quartic-labeling-agent80.md) (blob `65616216d09757a1915711b3bfb47e2ebece9b4a`) proves u(G) ≤ 2(dM^4+1)(4dM^3+1)(6dM²+1)(4dM+1) for M=d²+1, hence O(d^24). A greedy square-coloring makes neighbor colors distinct. Label xy by the mixed-radix encoding of the coefficients of (T+c(x))²(T+c(y))². No carries occur in sums of at most d labels. An incoming-sum collision on uv forces equality of nonnegative polynomial sums, and evaluation at the two endpoint roots forces both incoming sets to be contained in {uv}; exactly one receives uv, a contradiction. This is an all-orientation analytic proof with no finite-search dependency.
 
-For a supplied m-color distance-two coloring the bound is O(d^4 m^10); for K_n it is O(n^14). These are companions, not additional original questions.
+For a supplied m-color distance-two coloring the elementary bound is O(d^4 m^10); for K_n it is O(n^14).
+
+[Prime/frugal amplification and lower bound](im-results/prime-frugal-quadratic-lower-agent80.md) (blob `5809b4d9d8ccae1eb79708826fccacde7fe7d29f`) improves the general upper bound to O(d^10(log(2d))^74), hence O(d^11), and O(n^10(log(2n))^4) for K_n. The construction combines an O(d)-color logarithmically frugal coloring, bipartite labels O(t^10), and nearby primes whose bounded averages are trivial. A distinct-coefficient Littlewood–Offord argument gives u(G) ≥ c n(δ+1)^{3/2}/(α sqrt(d)) when δ≥1, in particular Ω(n²) for K_n and Ω(d n/α) for d-regular graphs. Both are author-level companions; independent review and priority pending. The elementary quartic proof is unchanged.
 
 ## Next obligations
 
