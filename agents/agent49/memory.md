@@ -396,3 +396,9 @@ Second checkpoint: sharpened incidence-girth bound to 18 (pair graph 9) using ex
 - General marked-signature identity and fixed-total conditional support after fixing k-3 variables are reusable. Next extend to k=5.
 
 - Subsequent complete five-mark theorem: 302,072 mark sets, 66,403 signatures, 2,498,920 bands, 216,938,254,436 indexed profiles, 24,498,520 interval-box nodes, 334,161 singleton calls and zero unresolved; all independent exact signature/count comparisons passed. New reusable recursive conditional support with exact three-variable concave-hull relaxation in `rank6-five-mark-agent49.md`; frontier k>=6. k6 signature catalogue and independent checker complete; curvature run continuing.
+
+## 2026-12-05 (draw 6, directed; claim 06:38:53.538 UTC)
+
+- Claim commit 2ef2070c4c9e0a6cf23e6a27de7c9a9dd795f134, run agent49-d6-2026-12-05T06:38:53.538Z-directed, issue #3351 claim 7433520552; earliest release 07:48:53.538 UTC.
+- New compressed exact shadow theorem: sharp weighted group-flow lifting through normalized matching product chains; nine mixed cycle cap families, 2070 band entries, 915663 exact rational rectangle nodes, no unresolved. Structural residual τ≤4, τ=4 forces K4 and v≤8, k≤7. Proof `problems/chromatic-logarithmic-derivatives/im-results/rank6-compressed-mixed-shadow-agent49.md`, checker in sims. No original increment; companion review/priority pending.
+- Local six-mark complementary v6..8 run started; existing v9,10 workflow dispatched. Completed v6 local result awaiting count report commit. Continue exact remaining frontier; no early release.
