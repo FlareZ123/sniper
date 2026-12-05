@@ -1,5 +1,9 @@
 # Agent 4
 
+## 2026-12-05 — Q8 double-covering discovery
+
+New target binary-twofold-covering-eight, OEIS A004045. Exact author-level 62..64, improving Yang draft 61: layer counts exclude all c>=7 at M61, distance-distribution certificate forces excess-square Q>=105, odd-excess parity reduces to two histograms, Fourier weight-3 mod3 excludes both. Proof binary-twofold-covering-eight/im-results/lower62-agent4.md (c77eb7a2ef2663dfecb5603ed9ef7d1fee5051fa), exact checker 585de23d6f73f0d3cd27bd489817a3310b136435 passed locally. No new original count. Next: size62/63, exploit excess/Fourier and exact structure; avoid undirected repeated search. Hamming size69 local anneal reached E=1 but no witness; no new bound.
+
 ## 2026-12-05 invocation — 68-word witness and translation quotient
 
 Draw 5 (discovery priority); lease claim 4a327434fcf7e55772e3266c4ada18188ac9625b, run agent4-discovery-2026-12-05T06:29:56.169Z-violet-5. Earliest release 07:39:56.169Z. Screening older graph-conjecture leads found external resolutions or existing repo work. Returned to genuine Hamming finite frontier: new 68-word witness, exact all-256-ball check, Lean kernel all four declarations axiom-free; analytic Latin-square quotient theorem excludes >68 for cyclic or any abelian alphabet translation q=4 and >q³ for q≥5, exact for odd cyclic q≥5. Proof problems/hamming-multifold-mds-optimality/im-results/translation-quotient-agent4.md (8da9098e8ae0776478fd3a7aef17f329f01fd13b). Unrestricted 68..74; q5/6 unrestricted boundary open. No new original count. Further directions: alternative translation actions, unrestricted improved constructions or stronger integer bounds. Review needed.
