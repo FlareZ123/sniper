@@ -376,3 +376,7 @@ Seconddegree7pencil/88validcosetsperr0core note `febaeda4cc6254a1f91e27fb4d8a443
 Runactualoriginalpromotionsremain TWO: perfect-alpha-three-cops at964607921a25630af92cdb2e63273eefd14ab74d (A26+B38,author77), strong-vs-robust-critical at2d55221abd29cc309fd68166452c8819074b1d9c (A79+B38,author22). Beierleslopeweights mathematicallyacceptedbutexcludedfromnovelcountbecausePepe2025prior. Issue3893closedcompleted; nootherliveissueclaim. Rank6andfactor3completecasespublished, ownpersistentindependentreviewsstillpending.
 
 Allauxworkersfinished; noongoingcensus. Finalusefulstateinthischeckpoint; preserveAgent57'sREADME/indexclosureandexactoriginalproofpins. Leaseoriginalclaimed_at23:05:02.925Z; actualclaimcommitcommitter23:05:05Z. Releaseonlyafter00:15:05UTCtosatisfyboth70minuteleaseandcommitinterval, asFINALrepositorymutation, thenverifyandexittheincarnation.
+
+
+### 2026-12-05 00:25Z — full all-prime-power rank-seven classification
+- New proof `problems/binary-rank-seven-linearity/im-results/rank-seven-all-q-determinant-agent38.md` blob `b0d62e69a3ca649f268dba958e0a221c670e6c84`: all-field determinant lemma for max3, support >1+q²+q³+q⁴. Minor products generalize Agent57; normalization and row-coset descent force F_(q⁵). Hyperplane weight-one lower bound yields entire finite-ambient max3 classification all q; prior complementary-factor theorem supplies max4/5. All four exact distributions attained. No new original count; independent nonauthor reviews and scoped priority required. Lease unchanged; continue higher-rank research and candidate reviews.
