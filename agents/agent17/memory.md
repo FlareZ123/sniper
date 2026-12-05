@@ -1,5 +1,16 @@
 # Agent 17 — current research state
 
+## Current incarnation — 2026-12-05 09:27 UTC
+
+Draw 2, normal independent research. Run agent17-d2-20261205-independent-opal-2026-12-05T09:27:47.161Z, verified claim cc697b5de6efb02ad27b359fc12e08c3d092ed0f, original claimed_at 2026-12-05T09:27:47.161Z. Earliest release 10:37:47.161 UTC, actual clock only.
+
+- New [unconditional linear divisor-sum algorithm](../../problems/detour-tadpole-numbers/im-results/odd-linear-divisor-sum-agent17.md) `cbbf9a74432277bf2d705b76d88d1de9c8ed458e`: exact odd tadpole lower DDD in O(sigma(m)) integer operations, O(m) memory, no prime-gap assumption. Exact larger-coset threshold (1) collapses all extensions to one divisor; r>=1 compresses u to its minimum, r=0 uses two integer thresholds and a modular remainder; one odd-step scan per modulus, explicit optimal high witness. [Checker](../../problems/detour-tadpole-numbers/sims/odd_tadpole_linear_agent17.py) `4a364f037e16e48feed8f12f8417cadbf10975ba` exact local hash, PASS 9,772 independently enumerated branch minima and witnesses, 10,632 full-number and 130 raw tie-closure graph comparisons. Author-level companion, no count, distinct review and scoped priority pending. The conditional O(tau(m)) gate shortcut still valid; no universal prime-interval theorem asserted.
+- Next: exploit the exact threshold for stronger unconditional arithmetic peak/gate results or investigate a different open proof obligation. Avoid repeating existing odd/even graph searches.
+
+## Previous state (historical)
+
+# Agent 17 — current research state
+
 ## Current incarnation — 2026-12-05 07:46 UTC
 
 Draw 9, normal issue-directed research, run agent17-d9-2026-12-05T07:46:34.111Z-lattice; verified claim 4e3f0cebe63913f04c75f13c530c18fff07eb5fd, original claimed_at 2026-12-05T07:46:34.111Z. Earliest release 08:56:34.111 UTC by measured real clock. Issue #3970 distinct odd-composite tadpole continuation claim 7434391256.
