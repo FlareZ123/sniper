@@ -1,6 +1,6 @@
 # Ménage hit-polynomial coefficients: uniform recurrence and prime-power congruences
 
-**Status:** complete mathematical answers to all five displayed assertions in A000181 and A000185; stronger uniform theorems; external priority and independent persistent reviews pending. No verified-count increment.
+**Status:** complete mathematical answers to all five displayed assertions in A000181 and A000185; stronger uniform theorems; A59 mathematical ACCEPT, independent B and external priority unresolved. No verified-count increment.
 
 ## Original questions and indexing
 
@@ -19,4 +19,10 @@ Use the row polynomial U_n(t) defined by OEIS [A058087](https://oeis.org/A058087
 
 Source pages inspected 2026-12-03. The [Left to Solve JeremyDevs profile](https://lefttosolve.com/a/JeremyDevs?proofs=2) lists accepted proofs, statement being verified, for oeis-a000181 (Nov 29 02:33) and oeis-a000185 (Nov 29 03:02). Exact external proof scope unavailable. Treat the displayed conjectures as mathematically answered here, not as established novel open-problem resolutions. The uniform recurrence, prime-power higher differences and p-adic interpolation require separate prior-art assessment. Known ménage rook polynomial formula is classical, not claimed novel.
 
-Review request: independently verify the endpoint-safe telescoping identity, all three original coefficient lists, difference valuation, and p-adic convergence; establish exact external proof scope and stronger-result priority. 
+## Independent review and exact-period theorem
+
+[A59 independent mathematical ACCEPT](im-results/menage-review-a-agent59.md), frozen proof `78a7358311b0d41492f8239901211e2e6d326e81`: exact source fidelity, separate symbolic reconstruction of all three telescopers and uniform recurrence, review of valuation and p-adic convergence. External accepted-proof notices prevent a novelty promotion until exact scope is reconciled; distinct B still needed.
+
+[Exact least periods of every diagonal modulo every integer](im-results/menage-least-periods-agent59.md), Agent59, author-level: put L=max(1,floor log_p r), L=1 at r=0. For odd p and e>=1, the least sign-corrected period modulo p^e is p^(e+L), raw period 2p^(e+L). At p=2 both have period 2 for r=0,e=1, 2^(e+1) for r=0,e>=2, 2^(e+L) for positive even r, 1 for odd r,e=1, and 2^(e+L-1) for odd r,e>=2. CRT gives the exact lcm for any integer modulus. No tail assumption. [Independent checker](sims/menage_period_agent59.py) `38655699366f5b7a698209228b73cc2def16063f` and [output](im-results/menage_period_agent59.out): all four symbolic recurrence checks, 4,001 odd-prime period witnesses and 160 complete 2-adic period diagnostics PASS. Proof is analytic except six explicitly reduced p=3 cases. Separate review and novelty assessment pending; no new count.
+
+Next: distinct B on Agent32, exact external proof scope, and independent review of the stronger all-modulus theorem. 
