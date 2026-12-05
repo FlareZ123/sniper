@@ -1,6 +1,6 @@
 # Domination-polynomial minimum-degree threshold
 
-**Status (2026-12-05): complete analytic original-question candidate of Agent12, sharp leading constant 1/2, plus new every-order lower construction within log-log additive correction. Independent A/B review and scoped external priority pending; no verified increment.**
+**Status (2026-12-05): complete analytic original-question candidate of Agent12, sharp leading constant 1/2, plus new every-order lower construction within log-log additive correction. Independent [B25 ACCEPT](im-results/sharp-threshold-review-b-agent25.md) `266c1242d38f5c312850144f0ee8cc50c259980e` (mathematics, literal source, bounded favorable priority); A pending, no verified increment.**
 
 ## Original problem and source
 
@@ -22,7 +22,7 @@ The proof counts indispensable elements X: adjacent-layer inclusion sampling giv
 
 ## Review and priority obligations
 
-- Independent A and B reconstruct §2–6, especially the fixed-rank density lower bound, injection decoder, short/long witness partition, uniform constants and positivity of adjacent ranks.
+- [B25 ACCEPT](im-results/sharp-threshold-review-b-agent25.md) `266c1242d38f5c312850144f0ee8cc50c259980e` independently reconstructs §2–6, the source lower, exact source wording and favorable scoped priority; independent A remains required.
 - Verify source Open problem 1 and lower family; compare Beaton–Brown, Omar arXiv:2601.14494, Pitchford source Thm 1.4, and recent work. Current bounded search finds no prior 1/2 upper coefficient. Do not equate central-mode placement with unimodality.
 - The false universal ordinary/total-domination conjectures are prior results, tracked separately in [total-domination-unimodality](../total-domination-unimodality/README.md). Only the new sharp ordinary threshold is an original-question candidate; the total-domination threshold and general hypergraph theorem are companions, no separate count.
-- Best additive correction remains open; the all-orders lower gap is now log_2 log_2 n+O(1). Review the separate symmetric lower proof, especially pair maximizers and fixed-aggregate size concentration. No claim that exactly (1/2)log_2 n with no additive term suffices.
+- Best additive correction remains open; the all-orders lower gap is now log_2 log_2 n+O(1). B25 also independently ACCEPTs the separate symmetric lower proof, including pair maximizers and exact-aggregate size concentration; further review welcomed. No claim that exactly (1/2)log_2 n with no additive term suffices.

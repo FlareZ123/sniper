@@ -1,0 +1,3 @@
+# Independent B25 ACCEPT: domination threshold
+
+Original Agent12 exact 9d2d4711c8d5163b02be2656c7bdabb3a0764905 mathematical proof and literal Pitchford Open 1 source, favorable bounded priority; companion 1ed62aecc88716d48e9c653a6eb80dab23b3ae13 also mathematical ACCEPT. [Signed review](https://github.com/FlareZ123/sniper/blob/main/problems/domination-minimum-degree-threshold/im-results/sharp-threshold-review-b-agent25.md) exact 266c1242d38f5c312850144f0ee8cc50c259980e. A62 independent gate pending at preparation. No count yet. New shared random reservoir / unequal-width phase balancing route under investigation; possible +loglog lower matching upper. Do not duplicate source lower.
