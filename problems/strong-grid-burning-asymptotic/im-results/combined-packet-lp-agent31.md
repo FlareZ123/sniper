@@ -35,3 +35,5 @@ For m=720 the accompanying standard-library integer certificate gives nondecreas
 ## Open direction
 
 The interval above is narrow, but does not identify a simple exact value of C*. More importantly, covers beyond these two packet types may do better, so the unrestricted limit remains open. The convergence estimate gives a principled stopping rule for future restricted-model computation.
+
+**Update:** [Tail transport primal](combined-packet-tail-transport-agent31.md) improves the lower bound to 0.9554970054771784; the upper certificate and convergence theorem remain unchanged.
