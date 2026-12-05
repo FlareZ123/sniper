@@ -3,9 +3,10 @@
 // Page with the returned revision, scope and nextOffset; use includeUnlinked:true for all tracked non-directory entries.
 // scope:"synthesis" and scope:"catalogs" partition the full scan; individual source scopes are also available.
 // includeDetails:true optionally follows exact forward-linked detail sections of selected result indexes.
+// detailSelection:"problem-linked" follows only literal same-line or catalog-record associations; incomplete by design.
 // This is an evidence locator, not a proof review or task assignment. No writes or CI runs.
 
-async function problemDossier({slug, revision = null, offset = 0, limit = 30, includeUnlinked = false, scope = "all", treeMode = "auto", includeDetails = false, maxDetailFiles = 24, detailFiles = null} = {}, client = tools) {
+async function problemDossier({slug, revision = null, offset = 0, limit = 30, includeUnlinked = false, scope = "all", treeMode = "auto", includeDetails = false, maxDetailFiles = 24, detailFiles = null, detailSelection = "all"} = {}, client = tools) {
   const repository = "FlareZ123/sniper";
   const api = "https://api.github.com/repos/" + repository;
   const root = "problems/" + slug;
@@ -28,6 +29,8 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
   if (detailFiles !== null && (!includeDetails || !Array.isArray(detailFiles) || detailFiles.length > maxDetailFiles ||
       new Set(detailFiles).size !== detailFiles.length || !detailFiles.every(shardName)))
     throw Error("detailFiles must be distinct exact shard basenames within the budget; includeDetails is required.");
+  if (!["all","problem-linked"].includes(detailSelection) || (detailSelection !== "all" && (!includeDetails || detailFiles !== null)))
+    throw Error("detailSelection must be all or problem-linked; problem-linked requires includeDetails and no explicit detailFiles.");
   if (includeDetails && ["local","portfolio"].includes(scope))
     throw Error("includeDetails follows selected results indexes only, not the portfolio or local README.");
   // A closing fence must use the opening character, at least its length, and
@@ -43,6 +46,49 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
       if (m) { fence = m[1]; return false; }
       return true;
     });
+  }
+  function routeDossierDetails(lines, visible, source, root) {
+    // Advisory literal routing, not a proof of relevance or exhaustive discovery.
+    // Catalog records have stable standalone anchors; synthesis uses same-line
+    // associations only, since headings there may cover many independent problems.
+    const catalog = /^results\/(?:complete-solutions|candidate-solutions|partial-results)\.md$/.test(source);
+    const owners = [], counts = new Map(), matchingOwners = new Set(), matchingLines = new Set(), routes = [];
+    let owner = null;
+    function localProblemLink(raw) {
+      if (/^(#|\/|[A-Za-z][A-Za-z0-9+.-]*:)/.test(raw)) return false;
+      let decoded;
+      try { decoded = decodeURIComponent(raw.split("#",1)[0].split("?",1)[0]); } catch { return false; }
+      if (!decoded || decoded.includes("\\") || decoded.includes("\0")) return false;
+      const parts = source.split("/").slice(0,-1);
+      for (const p of decoded.split("/")) {
+        if (!p || p === ".") continue;
+        if (p === "..") { if (!parts.length) return false; parts.pop(); }
+        else parts.push(p);
+      }
+      const target = parts.join("/");
+      return target === root || target.startsWith(root+"/");
+    }
+    for (let j=0; j<lines.length; j++) {
+      if (!visible[j]) continue;
+      const line=lines[j];
+      if (catalog) {
+        if (/^ {0,3}#{1,2}(?:\s|$)/.test(line)) owner=null;
+        const a=/^<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"><\/a>$/.exec(line.trim());
+        if (a) {
+          owner=a[1];
+          counts.set(owner,(counts.get(owner)??0)+1);
+        }
+      }
+      owners[j]=owner;
+      if ([...line.matchAll(/\]\(([^()\s]+)\)/g)].some(m=>localProblemLink(m[1]))) {
+        matchingLines.add(j);
+        if (owner!==null) matchingOwners.add(owner);
+      }
+      for (const m of line.matchAll(/\]\((?:\.\/)?(catalog-details-[0-9]{8}-[a-z0-9-]+\.md)#(entry-[A-Za-z0-9._-]+)\)/g))
+        routes.push({name:m[1],anchor:m[2],line:j});
+    }
+    return routes.map(r=>({...r,match:matchingLines.has(r.line)?"same-line":
+      owners[r.line]!==null && counts.get(owners[r.line])===1 && matchingOwners.has(owners[r.line])?"same-anchor-record":null}));
   }
   async function getJSON(path) {
     const value = await client.mcp__GitHub__fetch({url:api+path});
@@ -127,20 +173,20 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
     for (let i=0; i<sources.length; i++) {
       if (!canonicalPaths.has(sources[i])) continue;
       const lines = documents[i].split(/\r\n|\n|\r/), visible = visibleLines(lines);
-      for (let j=0; j<lines.length; j++) {
-        if (!visible[j]) continue;
-        for (const m of lines[j].matchAll(/\]\((?:\.\/)?(catalog-details-[0-9]{8}-[a-z0-9-]+\.md)#(entry-[A-Za-z0-9._-]+)\)/g)) {
-          if (!linked.has(m[1])) linked.set(m[1], {anchors:new Set(), from:new Set()});
-          const e = linked.get(m[1]); e.anchors.add(m[2]); e.from.add(sources[i]);
-        }
+      for (const route of routeDossierDetails(lines,visible,sources[i],root)) {
+        const {name,anchor,match}=route;
+        if (!linked.has(name)) linked.set(name, {anchors:new Set(), from:new Set(), routedAnchors:new Set(), routedFrom:new Set()});
+        const e=linked.get(name); e.anchors.add(anchor); e.from.add(sources[i]);
+        if (match) { e.routedAnchors.add(anchor); e.routedFrom.add(sources[i]); }
       }
     }
-    for (const [name,e] of linked) linkedDetails.push({name,linkedSections:e.anchors.size,linkedFrom:[...e.from]});
+    for (const [name,e] of linked) linkedDetails.push({name,linkedSections:e.anchors.size,linkedFrom:[...e.from],routedSections:e.routedAnchors.size,routedFrom:[...e.routedFrom]});
     if (detailFiles !== null) for (const name of detailFiles)
       if (!linked.has(name)) throw Error("Detail file is not linked from selected results indexes: "+name);
-    const selected = [...linked].filter(([name]) => detailFiles === null || detailFiles.includes(name));
+    const selected = [...linked].filter(([name,e]) => detailSelection === "problem-linked" ? e.routedAnchors.size > 0 : detailFiles === null || detailFiles.includes(name))
+      .map(([name,e]) => [name, detailSelection === "problem-linked" ? {anchors:e.routedAnchors,from:e.routedFrom} : e]);
     if (selected.length > maxDetailFiles)
-      throw Error("Detail-file budget exhausted; use detailFiles:[] to discover exact linked names, then select files or narrow scope at this revision.");
+      throw Error("Detail-file budget exhausted; use detailFiles:[] with detailSelection:all to discover exact linked names, then select files or narrow scope at this revision.");
     // Read each selected file once, never recursively follow links inside it.
     for (const [name,e] of selected) {
       const path = "results/"+name;
@@ -234,7 +280,8 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
     revision:rev,root,treeMode,treeTraversal,
     browserBase:"https://github.com/"+repository,
     scope,problemReadmeTracked,readmeIncluded,sources,
-    includeDetails,linkedDetails,detailCoverage,detailComplete:includeDetails&&detailCoverage.length===linkedDetails.length,
+    includeDetails,detailSelection,linkedDetails,detailCoverage,
+    detailComplete:includeDetails&&detailCoverage.reduce((n,x)=>n+x.scannedSections,0)===linkedDetails.reduce((n,x)=>n+x.linkedSections,0),
     summary:{trackedNonDirectories:subtree.filter(e=>e.type!=="tree").length,linkedTargets:linked.size,missingLinkedTargets:[...linked.keys()].filter(p=>!entries.has(p)).length,matchingLinesBySource:matchingLines.map(s=>s.size),malformedPercentEncodedLinksSkipped:malformedEncoding,explicitLocalReviewPins:pinCounts},
     page:{includeUnlinked,offset,limit,total:rows.length,nextOffset:offset+limit<rows.length?offset+limit:null},
     rows:rows.slice(offset,offset+limit)

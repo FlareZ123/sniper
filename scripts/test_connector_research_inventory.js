@@ -189,7 +189,39 @@ async function runTests(problemDossier) {
   docs[shardPath]=original.replace('<a name="entry-candidate"></a>','- <a name="entry-candidate"></a> inline');
   await reject(()=>problemDossier(opts,mock),/non-standalone/);
   docs[shardPath]=original;
-  return "connector dossier: full scan, partition, pagination, complete-tree fallback and exact scoped detail-section assertions passed";
+
+  // Problem-linked routing is an opt-in navigation shortcut. Even when every
+  // linked file is fetched, skipped anchors in mixed shards make it incomplete.
+  docs["results/candidate-solutions.md"]=[
+    '<a name="entry-owner"></a>',
+    "[target](../problems/demo/proof.md)",
+    "[owned detail]("+shard+"#entry-candidate)",
+    '<a name="entry-foreign"></a>',
+    "[prefix collision](../problems/demo-other/proof.md)",
+    "[foreign detail]("+shard+"#entry-unrelated)",
+    '<a name="entry-duplicate"></a>',
+    "[target](../problems/demo/proof.md)",
+    "[duplicate detail]("+shard+"#entry-partial)",
+    '<a name="entry-duplicate"></a>',
+    "## Independent records",
+    "[target](../problems/%64emo/proof.md) [same-line]("+second+"#entry-second)",
+    "~~~",
+    "[target](../problems/demo/proof.md) [fenced]("+shard+"#entry-partial)",
+    "~~~"
+  ].join("\n");
+  const targeted=await problemDossier({...opts,detailSelection:"problem-linked"},mock);
+  assert(targeted.detailSelection==="problem-linked"&&!targeted.detailComplete,"partially scanned mixed shard incorrectly complete");
+  assert(targeted.linkedDetails.length===2&&targeted.detailCoverage.length===2,"targeted route should visit both matched files");
+  assert(targeted.linkedDetails.find(x=>x.name===shard).linkedSections===3&&targeted.linkedDetails.find(x=>x.name===shard).routedSections===1,"exact owner/prefix/duplicate routing counts wrong");
+  assert(targeted.detailCoverage.find(x=>x.path===shardPath).scannedSections===1,"unmatched shard sections were scanned");
+  assert(targeted.rows.some(x=>x.path==="hidden.md")&&targeted.rows.some(x=>x.path==="second.md")&&!targeted.rows.some(x=>x.path==="unrelated.md"||x.path==="partial.md"||x.path==="false.md"),"targeted result leaked unrelated sections or omitted selected links");
+  const exhaustive=await problemDossier(opts,mock);
+  assert(exhaustive.detailComplete&&exhaustive.rows.some(x=>x.path==="unrelated.md")&&exhaustive.rows.some(x=>x.path==="partial.md"),"exhaustive fallback no longer sees unselected evidence");
+  const targetRoot=await problemDossier({slug:"demo",revision:rev,scope:"root",includeDetails:true,detailSelection:"problem-linked"},mock);
+  assert(!targetRoot.detailComplete&&targetRoot.detailCoverage.length===0,"root routing inferred unrelated ownership");
+  await reject(()=>problemDossier({...opts,detailSelection:"problem-linked",detailFiles:[]},mock),/detailSelection/);
+  await reject(()=>problemDossier({...opts,detailSelection:"problem-linked",includeDetails:false},mock),/detailSelection/);
+  return "connector dossier: full scan, partition, pagination, complete-tree fallback, exact scoped detail sections and targeted-routing assertions passed";
 }
 
 runTests(problemDossier).then(console.log).catch(e=>{console.error(e);process.exitCode=1;});
