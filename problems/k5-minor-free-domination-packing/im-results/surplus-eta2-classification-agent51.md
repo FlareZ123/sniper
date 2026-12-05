@@ -331,3 +331,61 @@ Continue the hypotheses of Section 11. Suppose the separators are in distinct fu
 Form disjoint connected branch sets for all leaves y, consisting of y and its nonreserved neighbors (one can omit unused neighbors); for w, take w and all the reserved midpoints. The w branch is disjoint from leaf branches: no reserved midpoint for another leaf can be adjacent to y, as that would create a conflict between leaves; if w is adjacent to a leaf directly it is that leaf's omitted reserved direction. The surplus centers are outside these branches because they have no Y-neighbor and cannot be reserved midpoints. For each bad c0 take c0 and its chosen private-neighbor witnesses outside all these branches. These star branches are disjoint because private marks have unique covering centers. A hard witness for y is not in the w branch (its reserved midpoint cannot be private to a bad center), nor in any other leaf branch by the preceding path argument. If it is in y's branch, its edge to c0 gives the desired incidence. Otherwise its common row center in the nonreserved directions of y belongs to y's branch, giving the incidence. A private center itself uses the same direct edge to its row center. Thus contracting yields K_(r,k+1), the extra common neighbor being w. For r>=3 planarity forces k<=1.
 
 If either star has at least three leaves, the other star must therefore have k>=c-1>=7 bad centers. At each of its at least two leaves the nonreserved row counts sum to at least k. The c-1 local charge calculation in Section 10 gives weight >=8 per leaf for k=7 and >=11 for k>=8. For D<=10 the two disjoint neighborhoods are impossible, including equality at k=7 by exactly the same saturated OO-corner contradiction. Consequently both stars have exactly two leaves. In addition their four distinct base isolate leaves force i>=4, hence c>=ceil((a+4)/2)>=9. Each star has at most six bad centers by the same weight calculation. The surviving disconnected case is two P3 components, with 9<=c<=12 and bad counts k1,k2<=6, k1+k2>=c. In particular at least one star has at least five bad centers. These restrictions are independent of any host-size cutoff; the case of two P3's remains open.
+
+## 13. Stronger OO charge: only P5 or two two-leaf stars remain
+
+**Theorem.** At a=13,D<=10,eta=2,u=2,T=Delta=0, let the two separators have base-neighbor counts d1,d2 and s common isolate neighbors. The previous reductions imply either (d1,d2,s)=(2,2,0), with 9<=c<=10, or (2,2,1), with 8<=c<=9. In the first case the exceptional component(s) are two P3 stars, possibly connected by a conflict edge between their separators. In the second the exceptional component is P5. No larger separator shape survives. This proof includes all-high pentagon residuals; it does not depend on the ordinary-face restriction.
+
+### Hall obstructions and planarity
+
+Sections 9--11 give t>=1, c>=8, neither separator touching a pentagon, at most two common isolates, and no connected component with just two leaves. We show first that each separator has at least two base leaves. If w1 has only y as base neighbor, any target assigned to its full K component that conflicts with no other base leaf must conflict with both y and w1: replacing y by w1 preserves a maximum base packing, and otherwise the assigned target would not be universal. Assign such marks to the K2 row pair y,w1 and use the uncapped K2 absorption. All remaining marks assigned to this component conflict some other leaf. If w2 is connected to w1's component, there are at least two such leaves (the two-leaf connected case is already excluded), each adjacent to w2. Otherwise use Section 11's separate-star argument. If any of these leaves has all its conflicting remaining assigned private marks covered by its reserved w2 row, match w2 there and absorb all others. Hence every surplus center is hard at each of at least two leaves, costing >=22 in disjoint neighborhoods by the earlier charge lemma. This is impossible.
+
+For each c0 choose any assignment of all its private marks to their universal full K components. A leaf y is available to w_j when its reserved row covers every assigned private mark conflicting with y (empty is allowed). If the two separators can be matched to distinct available leaves, ordinary isolate slots absorb all other assigned marks, and the pentagons absorb their assigned marks. Thus we could remove c0. Failure of the two-element Hall condition partitions C into type A (w1 has no available leaf), type B (w2 has none), and, if neither set is empty, type H_l where both available sets equal the singleton consisting of a common leaf y_l. Break ties between A and B arbitrarily. Denote the counts by k1,k2,h_l and h=sum h_l; then k1+k2+h=c. Each A center is hard in every w1 row, and B similarly. Each H_l center is hard for every leaf other than y_l, and at any other common leaf is hard for both reserved directions. Indeed the private marks at a given leaf use a single direction by the short-tree lemma, including a private center itself.
+
+Apply the planar incidence lemma of Section 12 to *any subset of three or more leaves of a single separator* at which the same centers are hard. The proof uses only those leaves and their reserved rows, so at most one such center exists. In particular k_j<=1 if d_j>=3. In addition k_j<=6 always, since k_j>=7 at two leaves violates the weight bound by the saturated equality argument of Section 10. For s=0 this forces d1=d2=2: if one has at least three, its k_j<=1 and the other k>=c-1>=7. For s=1, if d_j>=4, then k_j+h<=1 using its at least three exclusive leaves, again impossible. For s=2, if d_j>=5, likewise k_j+h<=1; if d_j=4, then k_j+h_l<=1 for each common leaf y_l (use the two exclusive leaves and the other common leaf). So k_j+h<=2, and r=d1+d2-s>=4 implies i>=4,c>=9, giving the other k>=7. Therefore d_j<=3 for s>=1. If both d_j=3, then r>=4,c>=9 and h>=c-2>=7. There are at least two distinct exclusive leaves, each hard for all h centers. Again their charges exclude this. Finally d1=d2=s=2 gives the already excluded C4. Up to switching separators the only possibilities are (2,2,0),(2,2,1),(3,2,1),(3,2,2).
+
+### Universal strengthened charge
+
+In the original notation, let b_v count bad nonsquare high corners and o^2_v count those having two original O directions (OO corners). Define W'(v)=Wgt(v)+o^2_v for high targets, and W'=Wgt elsewhere. Then
+
+    sum W'(v) <= 4D-24 <= 16.                       (13.1)
+
+Proof: for a bad pentagon with c_f high corners, the short-face table excludes OO when c_f=2; if c_f>=3 its original length >=8 permits at most two O edges, hence at most one OO corner. Thus c_f+OO<=2(c_f-1), including c_f=5 (all-high pentagons). A longer face gives c_f+OO<=2c_f. Sum over bad faces and use the exact charge identity from Section 3 of the uncapped surplus theorem. Square and long-face charges are nonnegative. At a high of degree d, if j directions are O, the number of corners meeting these directions is 2j-OO, all bad. Consequently
+
+    W'(v) >= 6(d-4)+2j                              (13.2)
+
+for every high, including j=0. This gains the adjacent-O deficit that the former b>=j+1 bound discarded. In particular all degrees of isolate leaves are 3..6; degree >=7 already violates (13.1).
+
+For a leaf y with one reserved direction and k hard centers, choose one hard mark per center and let p_v be the counts on the d-1 nonreserved directions. Then sum p_v=k, W'(v)>=4(p_v-2)_+, and every p_v>=2 implies O at y, as proved earlier. Thus the closed neighborhood weight is at least
+
+    f(k)=min_{3<=d<=6, sum p_v=k} [4 sum(p_v-2)_+ + 1_{d>=4}(6(d-4)+2 # {p_v>=2})].
+
+Its exact values k=0,...,12 are 0,0,0,0,0,4,6,10,14,18,22,26,30. This alone excludes seven hard centers at two leaves without an equality argument.
+
+At a common leaf y, the two reserved directions x1,x2 are distinct (the separators are not adjacent in K, hence have no common covering row). An A center must avoid x1 and a B center avoid x2. A center of a Hall type whose available common leaf is elsewhere must avoid both. Count p1<=k2 and p2<=k1 on these two reserved rows, with all remaining hard centers allocated to the d-2 nonreserved rows. The direction is unique for each hard center by the short-tree lemma. We use the following sharper costs for reserved rows.
+
+* A subdivided conflict edge y--x--w has distinct Y endpoints, both excluded from private targets in N[x]. Hence p<=deg(x)-2. If x is exterior or not itself private this follows directly by counting available positions. Otherwise if p=deg(x)-1 every position in N[x] minus the two Y endpoints would be occupied by private targets of different centers; x has a covering center c' in C, which must then occupy another position as a private target itself, while x is also private to c', contradiction. For exterior x the weight is >=4(p-1)_+. For marked x and p>=2, its degree >=p+2, and at least p-1 private target neighbors in addition to the two Y neighbors give >=p+1 O directions. Formula (13.2) yields weight >=8p-10>=4(p-1). Any p>=1 forces x to have degree >=3, hence O at y.
+* A direct reserved edge has x=w in Y. Here p<=deg(w)-1 (both w and y are excluded) and all p private marks are actual target neighbors of w. For p>=3, (13.2) gives W'(w)>=2(p+1)+6(p-3)=8(p-2). For p<=2 use zero. This reserved direction is O even if p=0.
+
+At most one of the two reserved directions is direct, as otherwise the separators conflict through y. When s=2 no such direct edge is possible (the K2,2 conflict cycle would realize a cycle of length at most seven). These costs are additive because the base leaf closed neighborhoods are disjoint. They may underestimate other high charges, which is safe.
+
+### Exact finite count of the four remaining shapes
+
+[Integer charge certificate](surplus_eta2_separator_charge_agent51.py), commit 5a7a69a269e6371ec0d1d8f5b7799bb04afc4385, enumerates the loads on one-reserved and two-reserved neighborhoods, omitting unused constraints only to weaken the bounds. For shared y_l let g(k1,k2,h-h_l) be the minimum cost of the two reserved and d-2 nonreserved row loads described above, allowing direct or nondirect only as justified. The total required weight is at least
+
+    (d1-s) f(k1+h)+(d2-s) f(k2+h)+sum_{l=1}^s g(k1,k2,h-h_l).
+
+Here for s=0 use h=0. Since a=13 and t>=1, c<=12; also i=2c-13>=r=d1+d2-s and c>=8. Enumerate k1+k2+h=c with k_j<=6 and k_j<=1 for d_j>=3, and partition h among the s common leaves. The exact results (counts of load-count profiles with lower weight <=16, not realized hosts) are:
+
+| (d1,d2,s) | c | Surviving profiles |
+|---|---:|---:|
+| (2,2,0) | 9 | 4 |
+| (2,2,0) | 10 | 3 |
+| (2,2,0) | 11,12 | 0 |
+| (2,2,1) | 8 | 23 |
+| (2,2,1) | 9 | 3 |
+| (2,2,1) | 10,11,12 | 0 |
+| (3,2,1) | all allowed | 0 |
+| (3,2,2) | all allowed | 0 |
+
+This completes the asserted reduction. In particular, P5 requires at least weight ten, so at D=8 (budget eight) it is excluded; the only surviving two-separator profiles there are (2,2,0),c=9,k1,k2=4,5 or 5,4 (weight eight). The exact count is an elementary finite minimization over at most six original directions, not a census of hosts. The two remaining shapes and the loss-one virtual-incompatibility case remain open. No original-solution count increment.
