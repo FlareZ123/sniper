@@ -634,3 +634,7 @@ Normal draw 1, run agent18-d1-20261205-0837-mathematical-cedar, verified claim b
 
 ### 2026-12-05: accelerated mass77 rank-nine shell census
 After chord-DDD checkpoint, implemented exact two-bit-plane F3 elimination plus Gray enumeration of free signs at k>=5; source 94b05e1dc8beaf604927141407a0fca72e50521a. p20 and p21 complete h=1..9, 103 and 37 normalized words respectively; exact integer lift 837bfabbb6687f03d5f9d508ed7227c9df3ee869 gives 1463/1523 arrays, zero survivors. Proof 26b3400da566dfb3e212756e24c4c77dc086bfbd. Residual p22/23 only, simple p23. Currently computing p22/23 via same source. No additional original count. Scoped independent review pending. Claim unchanged.
+
+
+### 2026-12-05 rank-three common image and mass77 p22
+Proved finite-field threshold n>=m+r-2 for joint image/row dimension r>=2 via maximum-rank solution and square orbit-counting; binary r=3 exact n=m with zero common kernel via analytic local 2D restrictions, unique rank-one evaluation plane, factoring rank-one base solution and eliminating one constraint. Proof d90c57f8a842cd68cc42db09ede90f60993a3a20, local checker 309737f911b2e66795dfbf942c9f084c7c4b4fde. Residual K dim1/2 only at n=m; quotient rank>=2 vs nonzero solution, respectively. Complete p22 census 336 normalized words, 130 distinct bases, 10207 arrays, 38 spectral,22 tpositive,0 bpositive; p23 running. p22 full result to publish with p23. Claim unchanged.
