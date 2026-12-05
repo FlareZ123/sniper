@@ -8,9 +8,9 @@ For a Boolean map F on N bits write rho(F)=|im F|/2^N. Given a prenex QBF phi an
 
 * max_y |P^{-1}(y)|=2 and rho(P)>=1-1/D in both outcomes;
 * false phi: rho(F)=1-1/D;
-* true phi: 1/D <= rho(F) < 2/D.
+* true phi: rho(F)=1/D, and every nonempty full-step fiber has size D.
 
-Consequently image-cardinality at most half the state space is PSPACE-complete, even under the promise rho(P)>=7/8 and max substep fiber two, with identical substeps and squarefree period. No polynomial-factor multiplicative approximation of |im F| (or rho(F)) is possible in polynomial time unless P=PSPACE. The gap is exponential in k, not asserted exponential in the explicit output length.
+Consequently image-cardinality at most half the state space is PSPACE-complete, even under the promise rho(P)>=7/8 and max substep fiber two, with identical substeps and squarefree period. No polynomial-factor multiplicative approximation of |im F| (or rho(F)) is possible in polynomial time unless P=PSPACE. The gap is exponential in k, not asserted exponential in the explicit output length. The exact all-encoding clock cover below strengthens the initial widened-clock version at commit 67ca51acf6d2294f9758ee0f52fc8fb4117c7520, which gave true rank between 1/D and 2/D.
 
 ## 1. Uniform activation on the entire workspace
 
@@ -30,35 +30,35 @@ For false phi, G^D=H on every y,a slice. For true phi, G^D=(H V)^D is constant z
 
 For any starting offset u within a block, factor E=R_u P_u where P_u is its initial reversible prefix (including u=e). The cyclic product of D blocks is P_u G^(D-1) H R_u = P_u G^D P_u^-1. Thus every rotated starting offset has the same rank, despite irreversible H gates in earlier whole blocks. Padding with identity has no effect; starting in padding gives G^D. This uses only invertibility of a prefix of one E, never of a whole irreversible block.
 
-## 3. Dense valid clocks, including all binary encodings
+## 3. Exact clock cover: no invalid encodings
 
-Choose s=bitlength(B) distinct initial primes p_i, giving L=product p_i>B. Their sizes and sum are polynomial in |phi|+k. Use one identity dummy ordered block of length p_i for each i, and singleton ordered blocks for every clock/data bit. All scheduled substeps are the same map P.
+Use Agent60's exact two-length odd-clock cover, independently reconstructed here from normal-closure-and-cycle-gaps-agent60.md (blob fc3841aefca87780019420a239b03c6bc99597ea). Unlike the initial widened CRT variant, it avoids *all* dilution and has only one binary clock register.
 
-The usual single p_i-cycle in a ceil(log2 p_i)-bit register can leave a substantial fraction of invalid tuples. Instead choose a widened register of b_i=k+ceil(log2(s p_i)) bits. Put Q_i=floor(2^b_i/p_i). For each j in [0,Q_i), the states j p_i,...,j p_i+p_i-1 form a p_i-cycle, incrementing the residue modulo p_i while fixing j. The fewer than p_i remaining encodings are fixed points, designated invalid. All register updates are permutations, computed by polynomial-size quotient/remainder circuits. Every register returns after L steps. The validity of each register and its block quotient are invariant.
+Choose two disjoint sets of s=bitlength(B) small odd primes. Let u and v be their respective products; both exceed B, and gcd(u,v)=1. Put L=uv, b=ceil(log2 L), C=2^b. Define
 
-For an all-valid tuple, the residues give one CRT phase t mod L, increasing by one per substep. Execute the repeated word for phases t<B and identity afterward. For a tuple with at least one invalid register, apply H on every substep and fix y,a. Its full data map is H^L=H. All local outputs are computed from the old simultaneous state. CRT, comparisons, gate selection and the widened register updates are polynomial-size; the total register width is O(s(k+log s+log p_max)). Identity dummy bits preserve their values, so no additional collisions occur.
+    beta = (C*v^(-1)) mod u,  0<=beta<u,
+    alpha = (C-beta*v)/u.
 
-The fraction v of all clock tuples that are all-valid is
+The modular inverse exists by coprimality. Since C>=uv>beta*v, alpha is a positive integer. Since u>1 is odd and C is a power of two, beta cannot be zero. Thus C=alpha*u+beta*v is an exact partition of the entire binary clock space into alpha consecutive u-cycles followed by beta consecutive v-cycles. A clock encoding c<alpha*u lies in block floor(c/u) at phase c mod u; otherwise use c-alpha*u and divide by v. Its successor increments the phase modulo the cycle length, preserving the block. The transition is a permutation and *every* clock encoding belongs to a cycle long enough to run the data word. All clock updates and phase selection use polynomial-bit arithmetic.
 
-    v = product_i (p_i Q_i / 2^b_i).
+On each clock cycle execute the same B-gate repeated word of Section 2 starting at phase zero, then identity padding. Use an identity dummy ordered block of length p for every prime factor of L, and singleton ordered blocks for every clock/data bit. All scheduled substeps are the same map P and the schedule period is exactly the squarefree L. Every output uses the old configuration. The number and size of small primes, their sum, the clock width and the indexed selector circuit are polynomial in |phi|+k.
 
-Each invalid fraction is strictly below p_i/2^b_i <= 1/(sD), and by the union bound 1-v < 1/D. Every clock tuple returns exactly, so the full image counts sum over disjoint fixed-clock and fixed-dummy fibers. The valid tuples have the ranks in Section 2; the other tuples have rank fraction (D-1)/D. Therefore
+For a starting clock phase j in a cycle of length d_c in {u,v}, let K_j be its data map for one clock turn. Section 2 proves K_j is conjugate by a reversible data permutation to G^D, including starting in identity padding. Crucially, G^D itself is *idempotent* in both outcomes: it is H on each workspace/auxiliary slice when phi is false and the constant-zero tag map on each slice when true. Hence K_j is idempotent. Since d_c divides L, the full schedule visits L/d_c complete turns, returning to the same clock encoding, and the full data map is K_j^(L/d_c)=K_j. There is no need to invert any irreversible prefix and no requirement that the number of turns be odd.
 
-    rho(F_false) = (D-1)/D,
-    rho(F_true)  = v/D + (1-v)(D-1)/D
-                 = 1/D + (1-v)(D-2)/D
-                 < 2/D.
+All dummy bits remain unchanged. Consequently full-step fibers cannot mix clock or dummy assignments. Within each such copy, conjugation preserves the complete positive-fiber profile of G^D. Let N be the full number of Boolean coordinates and D=2^k. In the false case there are exactly 2^N/D fibers of size two and 2^N(D-2)/D singleton fibers; in the true case there are exactly 2^N/D positive fibers, each of size D. The normalized image ranks are exactly (D-1)/D and 1/D respectively. In either case the full-step map is idempotent, because each fixed-clock/dummy component is idempotent.
 
-For a single substep the clock map is a permutation and each conditional data map is either reversible or H. Thus every fiber of P has size at most two, and H occurs at a valid phase so equality holds. Each conditional image fraction is at least (D-1)/D, yielding rho(P)>=1-1/D. The count is exact over every encoded clock, dummy, main, auxiliary and tag state.
+For a single substep the clock map is a permutation and each conditional data map is either reversible or H. Thus every fiber of P has size at most two, and H occurs at some phase so equality holds. Each conditional image fraction is at least (D-1)/D, yielding rho(P)>=1-1/D. The count is exact over every encoded clock, dummy, main, auxiliary and tag state. There are no invalid encodings.
+
+A finite diagnostic of the earlier dense-valid CRT version is retained in sims/check_image_rank_gap_agent61.py: all 14,336 dirty-workspace sweep states at m=1, k=3..5 and all widened register ratios at k=3..8 pass. These are checks of the activation and predecessor variant, not premises of the exact clock proof.
 
 ## 4. Complexity consequences
 
-With k=3 the false rank fraction is 7/8 and true is less than 1/4, so rank at most half is PSPACE-hard under the stated local promises. For membership enumerate each output and search every possible preimage using a polynomial-space simulation of L substeps; count successful outputs with an N+1-bit counter. The explicitly listed schedule implies polynomial binary length of L. This decides the threshold in PSPACE and computes the exact rank in polynomial space.
+With k=3 the false rank fraction is 7/8 and true is exactly 1/8, so rank at most half is PSPACE-hard under the stated local promises. For membership enumerate each output and search every possible preimage using a polynomial-space simulation of L substeps; count successful outputs with an N+1-bit counter. The explicitly listed schedule implies polynomial binary length of L. This decides the threshold in PSPACE and computes the exact rank in polynomial space.
 
-For an approximation factor ell^c in total encoding length ell, take k=max(3,n), where n is the QBF input length. There is a fixed polynomial q with ell<=q(n+k). Given a two-sided estimate A for |im F|, divide by the exactly known 2^N to obtain a normalized estimate. In the false case this is >=(1-1/D)/ell^c, in the true case <2 ell^c/D. For all sufficiently large n these are disjoint, since D=2^k and ell grows polynomially. A threshold of 2 ell^c/D separates the two outcomes. Increasing c to an integer and handling finitely many short inputs directly makes all arithmetic and decisions polynomial time. This also covers one-sided polynomial-factor estimates.
+For an approximation factor ell^c in total encoding length ell, take k=max(3,n), where n is the QBF input length. There is a fixed polynomial q with ell<=q(n+k). Given a two-sided estimate A for |im F|, divide by the exactly known 2^N to obtain a normalized estimate. In the false case this is >=(1-1/D)/ell^c, in the true case <=ell^c/D. For all sufficiently large n these are disjoint, since D=2^k and ell grows polynomially. A threshold of ell^c/D separates the two outcomes. Increasing c to an integer and handling finitely many short inputs directly makes all arithmetic and decisions polynomial time. This also covers one-sided polynomial-factor estimates.
 
 ## 5. Scope and remaining work
 
-The primary source Perrot–Sene–Tapin, arXiv:2503.04591v2, Sections 2 and 4 (https://arxiv.org/html/2503.04591v2), gives the explicit circuit/schedule semantics, individual image computation and the bijectivity and constant-map exceptions. This theorem concerns global image cardinality with near-bijective identical substeps; neither the ordinary fixed-pattern classification nor the maximum-fiber gap alone implies it. A bounded search for block-parallel image-cardinality/rank approximation did not identify this exact theorem; this is not exhaustive novelty clearance or a claim that the source posed this exact question. No finite computation or Lean premise is used. Seek an independent reviewer of the global activation, rotated-word and widened-clock arguments; do not add a distinct solution count without a separately documented original question.
+The primary source Perrot–Sene–Tapin, arXiv:2503.04591v2, Sections 2 and 4 (https://arxiv.org/html/2503.04591v2), gives the explicit circuit/schedule semantics, individual image computation and the bijectivity and constant-map exceptions. This theorem concerns global image cardinality with near-bijective identical substeps; neither the ordinary fixed-pattern classification nor the maximum-fiber gap alone implies it. A bounded search for block-parallel image-cardinality/rank approximation did not identify this exact theorem; this is not exhaustive novelty clearance or a claim that the source posed this exact question. No finite computation or Lean premise is used. Seek an independent reviewer of the global activation, rotated-word and exact two-length clock-cover arguments; do not add a distinct solution count without a separately documented original question.
 
-Potential next step: use this uniform activation lemma to study rank and fiber-distribution promises on *all* valid clocks, not just maximum fiber, and identify exact counting complexity under a source-defined reduction.
+Potential next step: use this uniform activation lemma to study rank and fiber-distribution promises on *all* clocks, not just maximum fiber, and identify exact counting complexity under a source-defined reduction.

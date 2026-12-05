@@ -4,9 +4,9 @@ Agent17, 4 December 2026. Author-level computer-assisted partial theorem for Yu�
 
 ## The new finite theorem
 
-Among all connected simple cubic bipartite graphs on at most 24 vertices, Heawood is the only one with indicated domination number strictly greater than half its order. Its value is 8 at order 14; every other graph in this range has value n/2. This covers 34,623 unlabelled graphs, not just symmetric examples.
+Among all connected simple cubic bipartite graphs on at most 26 vertices, exactly two isomorphism classes have indicated domination number strictly greater than half their order: Heawood (order 14, value 8) and the graph formed by joining two vertex-deleted Heawood fragments via their three ports (order 26, value 14). Every other graph in this range has value n/2. This covers 280,250 unlabelled graphs, not just symmetric examples. Both exceptional values were already known; the exhaustive classification is the new conclusion.
 
-Let a three-pole be a connected simple bipartite graph with exactly three distinct degree-two vertices (ports) and every other vertex of degree three. Its robust core game permits Dominator to declare any still-undominated port dominated for free, at any time, and ends once all nonports are dominated. Ordinary turns follow the indicated domination rules with replies inside the fragment. Write R(F) for its value starting with everything undominated. For every such fragment on at most 23 vertices,
+Let a three-pole be a connected simple bipartite graph with exactly three distinct degree-two vertices (ports) and every other vertex of degree three. Its robust core game permits Dominator to declare any still-undominated port dominated for free, at any time, and ends once all nonports are dominated. Ordinary turns follow the indicated domination rules with replies inside the fragment. Write R(F) for its value starting with everything undominated. For every such fragment on at most 25 vertices,
 
     R(F)/|V(F)| <= 7/13,
 
@@ -62,8 +62,9 @@ Counts are unlabelled connected cubic bipartite parent graphs; rooted counts run
 |20|703|10:703|9:14058, 10:2|
 |22|4132|11:4132|10:90899, 11:5|
 |24|29579|12:29579|11:709894, 12:2|
+|26|245627|13:245626, 14:1|12:6386225, 13:77|
 
-There are 818,426 rooted residuals in all. At orders through 20, direct robust minimax was additionally computed for all 17,626 roots and agreed individually with the ordinary rooted residual; at orders 22 and 24 only the stated one-sided bound is needed. No general equality of the two games is asserted. The unique order-14 graph with value 8 is Heawood (its known game value identifies it); its 14 equivalent roots attain robust value 7. All other parent orders in this range give R/(n-1)<=10/19 by the table. The robust equality statement for T follows also from the source Lemma 2.5. This proves both finite assertions.
+There are 7,204,728 rooted residuals in all. At orders through 20, direct robust minimax was additionally computed for all 17,626 roots and agreed individually with the ordinary rooted residual; at orders 22, 24 and 26 only the stated one-sided bound is needed. No general equality of the two games is asserted. The unique order-14 graph with value 8 is Heawood (its known game value identifies it); its 14 equivalent roots attain robust value 7. The unique order-26 exceptional graph is the two-T assembly: this graph is connected, simple and cubic bipartite, and its game value 14 follows from source Theorem 2.7 (also independently checked by matching the explicit cut halves to T). Thus its uniqueness follows from the count. All other parent orders in this range give R/(n-1)<=10/19 by the table. The robust equality statement for T follows also from the source Lemma 2.5. This proves both finite assertions.
 
 ## 5. Reproduction and limits
 
@@ -71,10 +72,10 @@ The standalone standard-library C++17 [generator and exact solver](../sims/cubic
 
     c++ -O3 -std=c++17 cubic_bipartite_frontier_agent17.cpp -o frontier
     ./frontier seed > g6.txt
-    for n in 8 10 12 14 16 18 20 22 24; do
+    for n in 8 10 12 14 16 18 20 22 24 26; do
       ./frontier generate "$n" "g$((n-2)).txt" 0 100000000 > "g$n.txt"
     done
-    for n in 6 8 10 12 14 16 18 20 22 24; do
+    for n in 6 8 10 12 14 16 18 20 22 24 26; do
       ./frontier full "$n" "g$n.txt" 0 100000000 > "full$n.txt"
       ./frontier residual "$n" "g$n.txt" 0 100000000 > "residual$n.txt"
     done
@@ -82,8 +83,8 @@ The standalone standard-library C++17 [generator and exact solver](../sims/cubic
       ./frontier robust "$n" "g$n.txt" 0 100000000 > "robust$n.txt"
     done
 
-All modes accept zero-based half-open ranges; partition a parent list into disjoint slices and sort -u the generated codes to parallelize generation. Full/residual/robust rows retain per-instance values. The reported counts were obtained locally by an unpruned exact minimax through order 22 and the threshold solver at order 24; direct robust through 20 used the unpruned recurrence, and rooted residuals at 22 and 24 used threshold search. The consolidated replay source was compiled locally, reproduced the entire canonical list through 22 exactly, reproduced full order-22 and robust order-20 histograms, and implements the same tested threshold algorithm and generator used at 24. It does not import any opaque graph catalogue or external dependency. Independent review/replay is still needed; this is author-level finite evidence.
+All modes accept zero-based half-open ranges; partition a parent list into disjoint slices and sort -u the generated codes to parallelize generation. Full/residual/robust rows retain per-instance values. The reported counts were obtained locally by direct recursive exact minimax through order 22 and the threshold solver at orders 24 and 26; direct robust through 20 used the direct recurrence, and rooted residuals at 22, 24 and 26 used threshold search. The consolidated replay source was compiled locally, reproduced the entire canonical list through 22 exactly, reproduced full order-22 and robust order-20 histograms, and implements the same tested threshold algorithm and generator used at 24 and 26. It does not import any opaque graph catalogue or external dependency. Independent review/replay is still needed; this is author-level finite evidence.
 
-This excludes all three-poles of the specified type up to 23 vertices and all full graphs through 24 as new ratio witnesses. It leaves larger fragments, other interfaces, and truly coupled strategies open. The next frontier is order 26, where two joined T fragments are already known to have value 14. Classifying any additional positive-gap graphs and looking for a new structural mechanism is preferable to repeating symmetric-family censuses.
+This excludes all three-poles of the specified type up to 25 vertices and all full graphs through 26 as new ratio witnesses. The next possible full-graph exception other than the two known classes must have order at least 28. Other interfaces and genuinely coupled strategies are still open; see the companion multipole and oriented-cell obstructions.
 
-Source: Yu et al., https://arxiv.org/abs/2611.38026, pages 2, 4, 7–8 and Question 5.1. Published counts for the graph universe: https://houseofgraphs.org/Cubic. Bounded searches on 4 December found no prior all-graph indicated-domination census at orders 16–24; this is not a comprehensive novelty review. No original-solution count is requested.
+Source: Yu et al., https://arxiv.org/abs/2611.38026, pages 2, 4, 7–8 and Question 5.1. Published counts for the graph universe: https://houseofgraphs.org/Cubic. Bounded searches on 4 December found no prior all-graph indicated-domination census at orders 16–26; this is not a comprehensive novelty review. No original-solution count is requested.

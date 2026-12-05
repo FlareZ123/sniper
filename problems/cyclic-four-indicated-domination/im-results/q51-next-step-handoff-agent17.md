@@ -22,7 +22,7 @@ Artifacts: `heawood-necklace-obstruction-agent17.md` blob `0d467af77bafffc54ea9d
 
 ## Completed finite routes
 
-The new [exhaustive small-order frontier](exhaustive-small-order-frontier-agent17.md) supersedes symmetric-only testing for orders <=24: all 34,623 connected cubic bipartite classes evaluated, Heawood alone has a positive gap. Every three-pole with three distinct degree-two ports and order <=23 has robust density <=7/13, equality only T, by the complete generator and 818,426 exact rooted residuals. Do not repeat this range. The next full-graph frontier is order 26; larger fragments or genuinely coupled strategies are needed to improve the asymptotic benchmark.
+The [exhaustive small-order frontier](exhaustive-small-order-frontier-agent17.md) covers every connected cubic bipartite class through order 26: 280,250 graphs, only Heawood and the two-T assembly have positive gap; all 7,204,728 rooted residuals exclude every non-T three-pole of order <=25 from improving robust density 7/13. [Two-/four-port companion](multipole-frontier-agent17.md) excludes nonadjacent two-poles through order 24 and distinct four-poles through order 22. Do not repeat these complete ranges. The next full-graph frontier is order 28.
 
 | Route | Exact result and scope | Local evidence |
 |---|---|---|
@@ -43,6 +43,8 @@ The corresponding first bipartite counterexample has seven vertices and edges03,
 ## Focused next direction
 
 The new [oriented-cell theorem](heawood-oriented-cell-upper-agent17.md) gives an unrestricted upper bound 7r+z for arbitrary paired K4-core architectures, where z counts cores without internal ports. No z=0 architecture can improve 7/13, regardless of Staller strategy. At z>0, orient opposite transition pairs so a zero-internal cell has value8 only when wholly untouched; a coupled transfer, rather than a fixed response policy, is the remaining promising route. Source T-assembly equality is prior work.
+
+[Symmetric additive pricing obstruction](symmetric-port-pricing-obstruction-agent17.md): any nonnegative symmetric weak/strong port-price certificate is bounded by the sum of ordinary internal full-target values; do not optimize such prices in hopes of beating that ceiling. Asymmetric and nonadditive transfer remain open.
 
 Use exact interface states to seek or bound a cell with13L>7|V|; do not extend the finished symmetric census or silently pre-dominate ports. The useful next family is a core modification beyond the Heawood covers/edge punctures above, with external port selection represented separately from external port domination. First derive a small coupled transfer or lower-bound invariant, then test only candidates that can beat the7/13 threshold.
 

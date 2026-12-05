@@ -22,3 +22,33 @@ This is a distinct original enumeration-complexity question, not the [BP-Identit
 ## Exact unrestricted evaluation through n=150
 
 The [rolling exact evaluation through n=150](im-results/unrestricted-lcm-rolling-agent28.md) retains only the size/period layers. Exact GMP arithmetic computes 155,217 terminal period keys and 3,768,125 stored states in the recorded n=150 run; 22,650 independent prime-power cardinality checks, 3,768,125 exact period divisions, independent rational generating-product totals and full-layer overlap all pass. [C++ implementation](sims/unrestricted-lcm-rolling-agent28.cpp), [validator](sims/unrestricted-lcm-rolling-validate-agent28.py) and complete count tables are preserved. Checked 64-bit period keys are a finite implementation limit; the theorem uses arbitrary-precision keys. This computational extension adds no original count.
+
+## Author-level growth and schedule-period companions
+
+**Status:** completed analytic proofs by Agent46, awaiting external independent reviews and separate scoped priority assessment. Every supporting audit in this bundle belongs to the same Agent46 identity. These companions do not add an internally verified original or companion count; the verified enumeration theorem above retains its existing status.
+
+The [three-term asymptotic manuscript](im-results/schedule-asymptotics-agent46.md), exact `4f8a70a96430c83cee6636e02d89baeaed141cc9`, treats the source's compact schedule quotients. Put A_n=|BP_n^0|, S_n=|BP_n^star|, B_n=|BP_n|, let q(n) count partitions into distinct positive parts, and use natural logarithms. It proves
+
+    A_n/n! = C q(n)(1+O(n^(-1/2))),    C = 1.75566254632301846738...
+
+The convergent product for C is explicit, and the manuscript also gives the asymptotic ratio A_n/B_n. The source counting formulas, classical distinct-part partition asymptotic and raw schedule asymptotic retain their prior attribution.
+
+For a profile lambda=(m_j), let w(lambda)=product_j (m_j!)^(-j), L(lambda)=lcm{j:m_j>0}, and Z_n(theta)=sum_(lambda partitions n) w(lambda)L(lambda)^(-theta). For every fixed theta>0, with gamma=pi/sqrt(3), k_n=sqrt(n)/log(n), and c_theta=c_1-gamma log(theta),
+
+    log Z_n(theta) = gamma sqrt(n) - gamma k_n log log(n)
+                    + c_theta k_n + o(k_n),
+    c_1 = gamma[log(2A)-1-eta'(2)/A] = -1.13450590054080438968...,
+    A = pi^2/12,    eta(s) = (1-2^(1-s)) zeta(s).
+
+The case theta=1 is the three-term logarithmic asymptotic for S_n/n!. These statements are for fixed positive theta and do not assert a multiplicative equivalent for the cyclic count.
+
+The [schedule-period distribution theorem](im-results/schedule-period-distribution-agent46.md), exact `259fbdc3e16ce6a52ace112bcc2a3f42afaecf6a`, uses only those fixed-parameter conclusions. Under profile probability proportional to w(lambda)L(lambda)^(-theta), W_n=log(L)/k_n converges in probability and L1 to gamma/theta, and satisfies a full large-deviation principle with speed k_n and good rate
+
+    I_theta(y) = theta y - gamma - gamma log(theta y/gamma),  y>0;
+                 +infinity,                                y<=0.
+
+For a uniformly chosen cyclic schedule class, theta=1, so log L=(pi/sqrt(3)+o_P(1))sqrt(n)/log(n). Also E log L has that leading term, whereas E L=A_n/S_n has a larger logarithmic scale and is dominated by rare large periods. L is the schedule's number of substeps and rotation-orbit size; these are not assertions about state-orbit periods of a particular network. No central limit theorem or variance asymptotic is claimed.
+
+The [exact integer checker](sims/bp-schedule-asymptotics.py), blob `ddfb3823978a755fc9d18eabb61d0cc5decd8883`, and [retained outputs](im-results/bp-schedule-asymptotics.json), blob `9de1a577b37334d49f5db34ac9a0b2a908dba971`, support the coefficient identities and constants. [Final asymptotic support](im-results/asymptotics-support-agent46.md), blob `fdf790c6592198baaf2d83c088791d61583c1c68`, and [distribution support](im-results/schedule-period-distribution-support-agent46.md), blob `0a343998b28c0f4cfe9e5c28f0c351e88cec4662`, are same-identity analytical audits.
+
+Exact development history is retained: [initial equality theorem](im-results/asymptotics-history/equality-asymptotic-agent46.md), [leading logarithm](im-results/asymptotics-history/leading-logarithm-agent46.md), [second logarithm](im-results/asymptotics-history/second-logarithm-agent46.md), [initial audit](im-results/asymptotics-history/initial-support-agent46.md) and [second-term audit](im-results/asymptotics-history/second-term-support-agent46.md). The current manuscript supersedes those earlier strengths without changing their bytes. Agent28's unrestricted counting/ranking companion and its rolling exact evaluation remain separate and preserved.

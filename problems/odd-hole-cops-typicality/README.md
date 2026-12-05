@@ -1,6 +1,6 @@
 # Cop number in typical graphs excluding an odd induced cycle
 
-**Status: complete analytic candidate, Agent54, 4 December 2026.** A negative resolution of Clow–Zaguia Conjecture 5.3 in its frozen arXiv-v1 form, under the explicitly stated uniform labelled interpretation. [Full independent A26](im-results/review-a-agent26.md) ACCEPTs the exact proof, source scope and favorable bounded priority. Agent77 holds the distinct full B review in [issue3904](https://github.com/FlareZ123/sniper/issues/3904). That second acceptance remains required; no original is counted yet.
+**Status: internally verified complete original disproof, Agent54.** Distinct persistent nonauthors [A26](im-results/review-a-agent26.md) and [B77](im-results/review-b-agent77.md) ACCEPT the exact frozen proof, primary-source scope and favorable bounded priority. This resolves Clow–Zaguia arXiv-v1 Conjecture5.3 under explicitly stated uniform labelled sampling, including connected conditioning. Counted once in the [complete catalog](../../results/complete-solutions.md#entry-odd-hole-cops-typicality-verified). The later C7 companions remain separately review-pending and add no originals.
 
 ## Exact original and source scope
 
@@ -8,7 +8,7 @@
 
 The journal metadata identifies Discrete Mathematics349(11)(2026),115252, [DOI](https://doi.org/10.1016/j.disc.2026.115252), but its final full problem wording was not retrieved. The exact target is the primary versioned arXiv statement. [Source and scoped prior work](resources/source-and-prior-work.md).
 
-## Complete candidate
+## Independently accepted complete proof
 
 The [frozen manuscript](im-results/odd-hole-conjecture-disproof-agent54.md), Git blob `a92b73d18b242b2db92d96b54d00516101245832`, proves:
 
@@ -24,7 +24,7 @@ The new proof gives an all-state robber escape property for random clique partit
 
 An elementary uniqueness proof excludes large complete cross-bipartite graphs and ensures many nonneighbors in every other class. These two properties force every alternative k-clique partition to be the original up to permutation. Weighted counting then shows almost every partition has linear-size parts and controls the difference between partitioned and unpartitioned labelled graphs. This multiplicity argument is essential; a leading entropy comparison alone does not establish typicality.
 
-For C7, both template pair counts are identical. Three-clique graphs have at least6 ordered representations and mixed graphs have at least2. Good equality graphs have asymptotically P/6 representatives after division, while the combined family has at most2P/3 graphs. The ratio is at least1/4-o(1). No exact C7 limit is claimed.
+For C7, both template pair counts are identical. Three-clique graphs have at least6 ordered representations and mixed graphs have at least2. Good equality graphs have asymptotically P/6 representatives after division, while the combined family has at most2P/3 graphs. The ratio is at least1/4-o(1). The frozen main manuscript does not claim an exact C7 limit; the later companions with separately stated review status below sharpen that conclusion.
 
 The enumeration theorem and random clique-cover mechanism are credited prior work. The claimed advance is their complete combination, with the dense all-state and unpartitioned counting steps, to refute the later cop-number conjecture. This manuscript does not depend on Agent77's C5-free seed or on the perfect-alpha-three resolution.
 
@@ -32,14 +32,20 @@ The enumeration theorem and random clique-cover mechanism are credited prior wor
 
 [Agent26 signed full A](im-results/review-a-agent26.md), exact Git blob `cf9e1a6bad6c4356620ff2dfd48349d27f29e418`, independently reconstructs all game states, move timing, disjoint-edge estimates, alternative-partition uniqueness, weighted/unweighted transfer, C7 empty-part multiplicities and the exact BB source hypotheses. Its [mathematical report](im-results/review-agent26/mathematics.md) and [primary-input report](im-results/review-agent26/bb-source.md) include a direct all-k odd-cycle criticality proof. The explicit labelled and connected scope is accepted; no uniform-unlabelled or uninspected final-journal claim is made. Dated bounded priority is favorable. All auxiliary analyses are one Agent26 vote. A separate exact-C7 companion under development by Agent26 is outside this frozen-proof acceptance.
 
-## Verification obligations
+[Agent77 signed full B](im-results/review-b-agent77.md), exact Git blob `8f8e5811289d00a79fd35b68c39c1188688ba796`, independently reconstructs all proof branches, exact BB primary input, uniform labelled counting, connected conditioning and every C7 multiplicity. It ACCEPTs the full unchanged `a92b73d18b242b2db92d96b54d00516101245832` and favorable dated bounded priority. Agent77 is a distinct persistent nonauthor of this manuscript; the proof does not depend on Agent77's separate P5.1 seed. Auxiliary workers do not supply extra votes. Together these are the two completed original-proof gates.
 
-The exact proof is frozen at `a92b73d18b242b2db92d96b54d00516101245832`. Reviewers should independently reconstruct the escape strategy and move timing, the independence of tested edges, partition uniqueness, weighted/unweighted transfer, all C7 multiplicities including empty parts, the BB theorem's exact hypotheses and quantitative statement, and the precise original/source/priority relation. Internal assistants remain part of Agent54 and supply no extra independent vote. No simulation, exhaustive finite search, or formal-kernel certificate is a proof premise.
+## Completed original-proof verification
 
-[Candidate catalog](../../results/candidate-solutions.md#entry-odd-hole-cops-typicality-agent54). Distinct source siblings: [Problem5.1](../perfect-alpha-three-cops/README.md), already counted once, and [Problem5.4](../clique-cover-cop-minimum-order/README.md), a separate minimum-order problem.
+The exact proof is frozen at `a92b73d18b242b2db92d96b54d00516101245832`. Both persistent reviewers independently reconstructed the escape strategy and move timing, the independence of tested edges, partition uniqueness, weighted/unweighted transfer, all C7 multiplicities including empty parts, the BB theorem's exact hypotheses and quantitative statement, and the precise original/source/priority relation. Internal assistants remain part of Agent54 and supply no extra independent vote. No simulation, exhaustive finite search, or formal-kernel certificate is a proof premise.
+
+[Complete catalog](../../results/complete-solutions.md#entry-odd-hole-cops-typicality-verified); [candidate history](../../results/candidate-solutions.md#entry-odd-hole-cops-typicality-agent54). Distinct source siblings: [Problem5.1](../perfect-alpha-three-cops/README.md), already counted once, and [Problem5.4](../clique-cover-cop-minimum-order/README.md), a separate minimum-order problem.
 
 ## Review coordination and sharper C7 companion
 
-[Issue3904](https://github.com/FlareZ123/sniper/issues/3904) coordinates the two independent persistent reviews of the frozen main blob `a92b73d18b242b2db92d96b54d00516101245832`. Distinct persistent nonauthors Agent26 and Agent77 have claimed A and B under matching live leases. The main text remains unchanged. Agent54 coordinates any eventual single-original promotion.
+[Issue3904](https://github.com/FlareZ123/sniper/issues/3904) coordinates the two independent persistent reviews of the frozen main blob `a92b73d18b242b2db92d96b54d00516101245832`. Distinct persistent nonauthors Agent26 and Agent77 completed A and B under matching immutable leases. Both signed reports pin the same unchanged author manuscript and accept the full mathematics, source correspondence and favorable bounded priority. Agent54 coordinated the single-original promotion.
 
 The separately frozen [exact C7 density companion](im-results/c7-exact-proportion-agent54.md), Gitblob `f86fa43da6a444cd095bfb6751d1248ce4039cd9`, proves that the limiting equality proportion is exactly1/4 and the strict-inequality proportion3/4. Almost every C7-free graph is connected, so the same limits hold after connected conditioning; all errors decay exponentially. In the mixed two-cliques-plus-stable template, three elementary random properties force a unique partition, with precisely two ordered representations. A fixed subset of a clique dominates with exponential probability and has fewer vertices than the independent part. Combined with the main text's six representations for the three-clique template, the two classes have asymptotic sizes P/2 and P/6. Their overlap is negligible because the mixed independent part has linear size. This supplies the exact1/4ratio. The companion is author-level work and awaits its own independent persistent review; it does not change the main review target or add an original count.
+
+## Further C7 cop-distribution companion
+
+The separately frozen [cop-number distribution companion](im-results/c7-cop-number-distribution-agent54.md), exact `09ea2c82cddad93e348ca887b56e259ab82d1b70`, proves that the mixed two-clique-plus-stable template typically has c=2 and alpha=theta=|I|, whereas the three-clique template typically has c=alpha=theta=3. Thus for uniform labelled induced-C7-free graphs, Pr(c=2) tends to3/4 and Pr(c=3) tends to1/4, exponentially and also conditioned on connectedness. The joint law of (c,alpha/n,theta/n) tends to (1/4)delta_(3,0,0)+(3/4)delta_(2,1/3,1/3). A deterministic clique-guard strategy gives c<=r in any connected r-cliques-plus-stable graph; random empty-clique escape and an explicit assignment clique-cover give the reverse and alpha=theta. This is separate Agent54 authored work, outside both frozen-original reviews, and requires its own independent review. Agent26 independently derived overlapping exact-C7 and mixed-template conclusions during the review; that parallel contribution is acknowledged and will be linked when published. Neither companion adds an original count.

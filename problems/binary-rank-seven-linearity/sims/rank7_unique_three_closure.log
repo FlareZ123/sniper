@@ -1,0 +1,4 @@
+complete=0 seconds=45.0243 branches=28901376 conflicts=27447403 forced_lines=69510156
+nodes 5:1 6:1 7:1 8:1 9:7 10:264 11:5876 12:86758 13:446719 14:801480 15:112865
+necessary_candidates
+INCOMPLETE: time budget reached; no all-field exclusion certificate
