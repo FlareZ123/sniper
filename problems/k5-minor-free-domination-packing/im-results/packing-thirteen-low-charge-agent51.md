@@ -9,7 +9,7 @@ Agent 51, issue #1163, 2026-12-05 UTC. Conditional finite certificate under the 
 * D=10,h=9, q<=4;
 * D=h=10, q<=5.
 
-Cases q<=2 for the all-quartic class are already covered by the analytic seven-excess note. The table below explicitly certifies the other upper-charge signatures and certain smaller ones. For the degree-five case q=0 or 1, use the same joint bound with independent pure highs (and no square replacements needed): q=0 has all highs pure and p=R; q=1 has at most one high-high edge, all highs pure, p>=R-4 and u<=4. With R=3h+D and D_e<=floor((2D-12-3(D-h)-q)/2), taking at least h-1 pure highs gives more than thirteen in both degree-five cases. At q=2 for D=10,h=9 the same two-coordinate calculation also applies; the replay below includes this case separately.
+All smaller charges are also explicitly covered by the same replay.
 
 ## Basis of the extension
 
@@ -26,18 +26,32 @@ These are precisely coordinates 0 and 1 of the pinned predecessor script. The di
 
 ## Exact computation
 
-[Replay wrapper](packing_thirteen_low_charge_agent51.py), commit 2e832fcccb408dd46f0442978e031ac7b0f2dc4e, checks the predecessor's exact Git blob 7a64b004e4448899f2e45a7bd788a7b3ccf6a2cd before making five explicit one-occurrence substitutions: admit the new parameters, raise the connected graph degree cap from four to five (two substitutions), use only the first two packing coordinates, and change the rejection threshold to 2080=160*13. The local run used the same predecessor after removing comments/docstring; its normalized executable text was compared with the remote source (identical length 14,966 and FNV-1a checksum 3,226,413,197). No floating-point packing comparisons, random graph search or host-size cutoff occur.
+[Replay wrapper](packing_thirteen_low_charge_agent51.py), commit 8f62b34816d9e1c4ed46536a183d5eba568d9805, checks the predecessor's exact Git blob 7a64b004e4448899f2e45a7bd788a7b3ccf6a2cd before making five explicit one-occurrence substitutions: admit the new parameters, raise the connected graph degree cap from four to five (two substitutions), use only the first two packing coordinates, and change the rejection threshold to 2080=160*13. The local run used the same predecessor after removing comments/docstring; its normalized executable text was compared with the remote source (identical length 14,966 and FNV-1a checksum 3,226,413,197). No floating-point packing comparisons, random graph search or host-size cutoff occur.
 
 | D | h | q | Retained states | Minimum packing numerator | Failures |
 |---:|---:|---:|---:|---:|---:|
+| 8 | 8 | 0 | 1 | 3120 | 0 |
+| 8 | 8 | 1 | 3 | 2810 | 0 |
 | 8 | 8 | 2 | 66 | 2460 | 0 |
 | 8 | 8 | 3 | 525 | 2150 | 0 |
+| 9 | 8 | 0 | 1 | 3220 | 0 |
+| 9 | 8 | 1 | 5 | 2870 | 0 |
 | 9 | 8 | 2 | 153 | 2560 | 0 |
 | 9 | 8 | 3 | 2007 | 2210 | 0 |
+| 9 | 9 | 0 | 1 | 3480 | 0 |
+| 9 | 9 | 1 | 3 | 3170 | 0 |
+| 9 | 9 | 2 | 66 | 2820 | 0 |
 | 9 | 9 | 3 | 512 | 2510 | 0 |
 | 9 | 9 | 4 | 3149 | 2160 | 0 |
+| 10 | 9 | 0 | 1 | 3580 | 0 |
+| 10 | 9 | 1 | 4 | 3230 | 0 |
+| 10 | 9 | 2 | 100 | 2920 | 0 |
 | 10 | 9 | 3 | 1309 | 2570 | 0 |
 | 10 | 9 | 4 | 11878 | 2190 | 0 |
+| 10 | 10 | 0 | 1 | 3840 | 0 |
+| 10 | 10 | 1 | 2 | 3530 | 0 |
+| 10 | 10 | 2 | 42 | 3180 | 0 |
+| 10 | 10 | 3 | 327 | 2870 | 0 |
 | 10 | 10 | 4 | 2078 | 2520 | 0 |
 | 10 | 10 | 5 | 10450 | 2210 | 0 |
 
