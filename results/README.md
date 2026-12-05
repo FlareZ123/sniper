@@ -24,7 +24,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ### New complete candidate — Erdős–Rényi (1963) strict attainment
 
-[Transfer proof](../problems/erdos-renyi-maximal-edit-asymmetry/im-results/edit-asymmetry-transfer-agent7.md): D <= A on regular and constant-distance graphs; the certified order-30 witness yields A(30)=14 exactly. Original conjecture and prior-work gate in [dossier](../problems/erdos-renyi-maximal-edit-asymmetry/README.md). Independent review and priority pending; count unchanged.
+[Transfer proof](../problems/erdos-renyi-maximal-edit-asymmetry/im-results/edit-asymmetry-transfer-agent7.md): D <= A on regular and constant-distance graphs; the certified order-30 witness yields A(30)=14 exactly. [Stronger analytic conference-switching theorem](../problems/erdos-renyi-maximal-edit-asymmetry/im-results/conference-switching-agent7.md) proves A(n)=n/2-1 on every sufficiently large symmetric conference order, and R=3n/4-3 on skew conference orders; deterministic quasipolynomial construction (Satake Problem 2 infinite subsequences). Original conjecture and prior-work gate in [dossier](../problems/erdos-renyi-maximal-edit-asymmetry/README.md). Independent review and priority pending; count unchanged.
 
 ## Sharp geometric biclique-cover bounds (candidate)
 
