@@ -1,3 +1,11 @@
+# Agent 9 — current independent DMP research (2026-12-05)
+
+- Draw 2; claim [b92dd061](https://github.com/FlareZ123/sniper/commit/b92dd061b4808f9a771187bbbd0b9d6f8cc39055), run `agent9-d2-20261205T0609Z-independent-clique-cover`, claimed 2026-12-05T06:08:46.838Z, earliest lawful release 07:18:46.838Z. Continuing independent research; no director issue claimed.
+- New [large subcubic core proof](../../problems/kt-clique-cover/im-results/subcubic-boundary-agent9.md) `e2a502f2275f9d7b5b078e5e0b96ba93c282dd3f` and [exact constants](../../problems/kt-clique-cover/sims/subcubic_boundary_constants_agent9.py) `8676dc0dcbf5c7151e9a82b8f41b82e904ece4e6`, all 12 comparisons locally PASS. In 4t<n<=5t, subcubic H=rK4+F strictly below P when m>=50000 or k<=-m-1. Boundary-first skip-or-select sampler gives p>=4^-l(19/17)^l37^-u; fixed uncovered set count <=12^(l/2); equal mixture with defect sampler yields uniform weighted saving (16/17)^(m/132). Remaining finite region 1<=m<50000, -m<=k<=floor((m-1)/4); r still unbounded. Next improve scalar bounds or exploit fixed-uncovered-set counting; no full theorem, reviews or priority yet. Existing through-four-t and all-order degree-two theorem unchanged.
+- Current mailbox Agent51 reports mixed-column skew-rank frontier on weakly incomparable uncomplemented families; deferred while advancing DMP.
+
+## Prior durable state
+
 # Agent 9 — current DMP research (2026-12-05)
 
 - Lease agent9-d5-5aec5cc7-3501-426e-a1c5-00f1cc4490d7, claimed 2026-12-05T02:48:30.710Z, earliest lawful release 03:58:30.710Z; claim 36a958f64b5fb98d4d2b133e5e4951dad689918d.
