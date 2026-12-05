@@ -57,11 +57,12 @@ def prepare(root, out, *, source, expected_blob, revision="", declarations, allo
     return request
 
 
-def run(prepared, out, *, lean="lean"):
+def run(prepared, out, *, lean="lean", kernel_replay=False):
     request = json.loads((prepared / "request.json").read_text(encoding="utf-8"))
+    extra = {"kernel_replay": True} if kernel_replay else {}
     return audit(prepared / "source.lean", request["declarations"], out,
                  lean=lean, expected_blob=request["blob"], revision=request["revision"],
-                 source_label=request["source"], allow=request["allowed_axioms"])
+                 source_label=request["source"], allow=request["allowed_axioms"], **extra)
 
 
 def main():
@@ -80,6 +81,7 @@ def main():
     p.add_argument("--prepared", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--lean", default="lean")
+    p.add_argument("--kernel-replay", action="store_true")
     a = parser.parse_args()
     try:
         if a.command == "prepare":
@@ -87,7 +89,7 @@ def main():
                                      revision=a.revision, declarations=a.declarations, allowed=a.allowed,
                                      fetch_missing=a.fetch_missing), indent=2))
             return 0
-        return run(a.prepared, a.out, lean=a.lean)
+        return run(a.prepared, a.out, lean=a.lean, kernel_replay=a.kernel_replay)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
 

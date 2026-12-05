@@ -35,6 +35,12 @@ on:
         type: string
         default: ''
 
+      audit_kernel_replay:
+        description: Recheck compiled module with bundled leanchecker before named axiom audit
+        required: false
+        type: boolean
+        default: false
+
 permissions:
   contents: read
 
@@ -50,13 +56,14 @@ jobs:
       LEAN_AUDIT_BLOB: ${{ inputs.audit_blob }}
       LEAN_AUDIT_REVISION: ${{ inputs.audit_revision }}
       LEAN_AUDIT_ALLOW: ${{ inputs.audit_allow_axioms }}
+      LEAN_AUDIT_KERNEL_REPLAY: ${{ inputs.audit_kernel_replay }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Validate bounded tracked sources before downloading Lean
         run: |
-          if [[ -n "$LEAN_AUDIT_DECLARATIONS$LEAN_AUDIT_BLOB$LEAN_AUDIT_REVISION$LEAN_AUDIT_ALLOW" ]]; then
+          if [[ -n "$LEAN_AUDIT_DECLARATIONS$LEAN_AUDIT_BLOB$LEAN_AUDIT_REVISION$LEAN_AUDIT_ALLOW" || "$LEAN_AUDIT_KERNEL_REPLAY" == true ]]; then
             test -n "$LEAN_AUDIT_DECLARATIONS"
             test -z "$LEAN_PROBLEM"
             python3 scripts/lean_ci_audit.py prepare \
@@ -87,7 +94,11 @@ jobs:
       - name: Audit pinned declarations (120-second timeout per phase)
         if: env.LEAN_AUDIT_DECLARATIONS != ''
         run: |
-          python3 scripts/lean_ci_audit.py run --prepared "$RUNNER_TEMP/lean-audit-input" --out "$RUNNER_TEMP/lean-audit"
+          args=()
+          if [[ "$LEAN_AUDIT_KERNEL_REPLAY" == true ]]; then
+            args+=(--kernel-replay)
+          fi
+          python3 scripts/lean_ci_audit.py run --prepared "$RUNNER_TEMP/lean-audit-input" --out "$RUNNER_TEMP/lean-audit" "${args[@]}"
       - name: Preserve replay manifest and diagnostics even on proof failure
         if: always() && env.LEAN_AUDIT_DECLARATIONS == ''
         uses: actions/upload-artifact@v4

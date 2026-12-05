@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import time
 
@@ -50,6 +51,58 @@ def execute(lean, arguments, out, log_name, timeout):
     return result
 
 
+def compiled_hashes(out):
+    """Include split private/server OLean parts, not just the public file."""
+    files = sorted(out.glob(MODULE + ".olean*"))
+    if not any(p.name == MODULE + ".olean" for p in files):
+        raise ValueError("missing compiled OLean")
+    if any(p.is_symlink() or not p.is_file() for p in files):
+        raise ValueError("non-ordinary compiled OLean part")
+    return {p.name: sha256(p.read_bytes()) for p in files}
+
+
+def kernel_recheck(lean, out, timeout):
+    """Replay this module into the standard kernel with its imports trusted."""
+    log = out / "kernel.log"
+    result = {"status": "running", "log": log.name, "scope": "module-with-trusted-imports"}
+    start = time.monotonic()
+    try:
+        exe = shutil.which(lean)
+        if exe is None:
+            raise OSError("Lean executable unavailable")
+        bindir = Path(exe).resolve().parent
+        checker = bindir / "leanchecker"
+        if not checker.is_file():
+            raise OSError("leanchecker missing beside Lean; select the official distribution binary")
+        result.update(checker=str(checker), checker_sha256=sha256(checker.read_bytes()),
+                      arguments=["--verbose", MODULE])
+        env = dict(os.environ, LEAN_PATH=str(out), PATH=str(bindir) + os.pathsep + os.environ.get("PATH", ""))
+        with log.open("wb") as stream:
+            proc = subprocess.run([str(checker), "--verbose", MODULE], cwd=out, env=env,
+                                  stdout=stream, stderr=subprocess.STDOUT, timeout=timeout)
+        # Fail closed if no exact target replay is reported, even on exit zero.
+        expected = ("replaying " + MODULE).encode()
+        status = "pass" if proc.returncode == 0 and expected in log.read_bytes().splitlines() else "fail"
+        result.update(status=status, exit_code=proc.returncode)
+    except subprocess.TimeoutExpired:
+        result["status"] = "timeout"
+    except OSError as exc:
+        result.update(status="error", error=str(exc))
+    result["seconds"] = round(time.monotonic() - start, 3)
+    if log.exists():
+        result["log_sha256"] = sha256(log.read_bytes())
+    return result
+
+
+def inputs_match(out, copy, data, audit_source, record):
+    try:
+        return (copy.read_bytes() == data and
+                sha256(audit_source.read_bytes()) == record["audit_sha256"] and
+                compiled_hashes(out) == record["olean_parts_sha256"])
+    except (OSError, ValueError):
+        return False
+
+
 def parse_audit(raw, names, allowed):
     """Require the standard Lean JSON information at each generated command line."""
     info = {}
@@ -89,7 +142,7 @@ def parse_audit(raw, names, allowed):
 
 
 def audit(source, names, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=120,
-          expected_blob=None, revision=None, source_label=None, allow=()):
+          expected_blob=None, revision=None, source_label=None, allow=(), kernel_replay=False):
     names, allow = list(names), list(allow)
     if not 1 <= len(names) <= 16 or len(set(names)) != len(names) or not all(NAME.fullmatch(n) for n in names):
         raise ValueError("select 1-16 distinct simple qualified declaration names")
@@ -121,21 +174,33 @@ def audit(source, names, out, *, lean="lean", expect_version=DEFAULT_VERSION, ti
               "source_sha256": sha256(data), "claimed_revision": revision, "lean_version": version,
               "module": MODULE, "audit_sha256": sha256(audit_source.read_bytes()), "declarations": names,
               "allowed_axioms": sorted(set(allow)), "timeout_seconds_per_phase": timeout,
-              "status": "compiling", "compile": None, "audit": None, "results": []}
+              "status": "compiling", "compile": None, "audit": None, "results": [],
+              "kernel_replay": {"status": "not-run"} if kernel_replay else None}
     checkpoint(out, record)
     record["compile"] = execute(lean, ["-o", MODULE + ".olean", copy.name], out, "compile.log", timeout)
     if record["compile"]["status"] != "pass" or copy.read_bytes() != data:
         record["status"] = "compile-failed-or-source-changed"
         checkpoint(out, record)
         return 1
-    olean = out / (MODULE + ".olean")
-    record["olean_sha256"] = sha256(olean.read_bytes())
+    try:
+        record["olean_parts_sha256"] = compiled_hashes(out)
+    except (OSError, ValueError) as exc:
+        record.update(status="compile-failed-or-source-changed", error=str(exc))
+        checkpoint(out, record)
+        return 1
+    record["olean_sha256"] = record["olean_parts_sha256"][MODULE + ".olean"]
+    if kernel_replay:
+        record.update(status="kernel-replaying", kernel_replay={"status": "running"})
+        checkpoint(out, record)
+        record["kernel_replay"] = kernel_recheck(lean, out, timeout)
+        if record["kernel_replay"]["status"] != "pass" or not inputs_match(out, copy, data, audit_source, record):
+            record["status"] = "kernel-replay-failed-or-input-changed"
+            checkpoint(out, record)
+            return 1
     record["status"] = "auditing"
     checkpoint(out, record)
     record["audit"] = execute(lean, [audit_source.name], out, "audit.log", timeout)
-    if (record["audit"]["status"] != "pass" or copy.read_bytes() != data or
-            sha256(audit_source.read_bytes()) != record["audit_sha256"] or
-            sha256(olean.read_bytes()) != record["olean_sha256"]):
+    if record["audit"]["status"] != "pass" or not inputs_match(out, copy, data, audit_source, record):
         record["status"] = "audit-failed-or-input-changed"
         checkpoint(out, record)
         return 1
@@ -159,6 +224,7 @@ def main():
     p.add_argument("--expected-blob", help="full expected Git blob SHA-1, verified before compilation")
     p.add_argument("--revision", help="optional claimed source revision (not verified by this tool)")
     p.add_argument("--source-label", help="optional repository-relative source path for manifest")
+    p.add_argument("--kernel-replay", action="store_true", help="recheck compiled module with bundled leanchecker before axiom audit")
     p.add_argument("--lean", default="lean")
     p.add_argument("--expect-version", default=DEFAULT_VERSION)
     p.add_argument("--timeout", type=int, default=120)
@@ -167,7 +233,7 @@ def main():
     try:
         return audit(a.source, a.theorem, a.out, lean=a.lean, expect_version=a.expect_version,
                      timeout=a.timeout, expected_blob=a.expected_blob, revision=a.revision,
-                     source_label=a.source_label, allow=a.allow_axiom)
+                     source_label=a.source_label, allow=a.allow_axiom, kernel_replay=a.kernel_replay)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         p.error(str(exc))
 

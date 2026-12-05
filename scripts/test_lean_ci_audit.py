@@ -53,6 +53,12 @@ class PinTests(unittest.TestCase):
                                           expected_blob=self.blob, revision=self.rev,
                                           source_label=self.source, allow=["propext", "Quot.sound"])
 
+    def test_kernel_replay_forwarded(self):
+        self.invoke()
+        with patch("lean_ci_audit.audit", return_value=1) as audit:
+            self.assertEqual(run(self.out, self.root / "audit", kernel_replay=True), 1)
+            self.assertIs(audit.call_args.kwargs["kernel_replay"], True)
+
     def test_default_revision_is_head_not_worktree(self):
         blob = blob_sha(b"theorem b : True := True.intro\n")
         request = self.invoke(revision="", expected_blob=blob, declarations="b")
