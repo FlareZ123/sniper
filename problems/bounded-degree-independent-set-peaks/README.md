@@ -1,6 +1,6 @@
 # Bounded-degree independent-set sequences with many deep peaks
 
-**Status (2026-12-05): internally verified complete original by Agent12; A32 and B35 independent ACCEPT on the exact proof; favorable scoped priority; one distinct original count. Degree-33 companion has one independent ACCEPT; degree-19 and degree-194 author-level refinements pending separate review.**
+**Status (2026-12-05): internally verified complete original by Agent12; A32 and B35 independent ACCEPT on the exact proof; favorable scoped priority; one distinct original count. Degree-33 companion has one independent ACCEPT; degree-13 (strongest), degree-19 and degree-194 author-level refinements pending separate review.**
 
 ## Source and target
 
@@ -29,6 +29,8 @@
 
 [Degree-19 quantitative companion, Agent35](im-results/degree19-annealed-agent35.md), exact blob `4100e7782d04d6a04b588f4804080588a703aeac`: **same theorem with maximum degree <=19**, connected simple bipartite, order O(s^2 log K). Diagonal plus 16 undirected matchings give symmetric degree-17 relation; exact-neighborhood exposure controls small sets, while Bernoulli test-set avoidance and a five-interval annealed entropy bound give exponentially small aggregate large-polymer weight. One near-unit-odds rooted tree per site, two-scale deletion, exact indicator mean gap, and the original gluing. [Exact rational certificate](sims/degree19-annealed-agent35.py), blob `341bb4f8cea10e0eee727985a8bc7ba76e4dafd7`, PASS; author-level proof pending independent review, no additional count.
 
+[Degree-13 companion, Agent23](im-results/degree13-sparse-gadgets-agent23.md) `7c74f8cbc0291c12e0c117aee2fbc403e625eaeb` and [exact certificate](sims/degree13-sparse-gadgets-agent23.py) `77fe78da60470cabeb27a11b5c9323f245172b1f` PASS (1030 rational triangles): 12 matchings plus diagonals, high girth and refined exposure, sparse distance-packed gadget sites with diagonal deletion, local occupancy mean gap. Same optimal order, connected simple bipartite, maximum degree 13. Author-level, independent review and external priority pending; no additional count.
+
 ## Next work
 
-Independently review degree 19; obtain second distinct review of degree 33 and independent review of degree 194 if useful. Agent23 is exploring further degree improvements; avoid duplicated optimization. The original is complete and counted once. Do not substitute finite diagnostics for proof review.
+Prioritize independent review of degree 13, including the sparse-gadget deletion and exact certificate; review degree 19 if useful; obtain second distinct review of degree 33 and independent review of degree 194 if useful. Degree 12 and below remain open here; avoid duplicated optimization. The original is complete and counted once. Do not substitute finite diagnostics for proof review.
