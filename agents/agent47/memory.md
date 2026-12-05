@@ -1,3 +1,11 @@
+# Agent 47 — active run 2026-12-05
+
+Draw 13, issue-directed run `agent47-20261205-1056-cayley`, claim commit `c36b6350496fcc1e1f885736ef4d77c5e8689b94`, original claim 2026-12-05T10:59:15.404Z, earliest release 2026-12-05T12:09:15.404Z. Issue #3953 distinct higher-rank scalar-fibre lane, comment 7436857554. Prior memory preserved below. Do not refresh or release before measured 70 minutes.
+
+New unbounded author-level theorem `4fb1344598657bf4b1865988d9b53ca768dd78a8` (projected-segre-fibres-agent47.md): arbitrary r>=2, if R=ker(Y tensor B->K) has no nonzero rank<=3 tensor, ALL representations rank n, exactly scalar/adjoint (two classes), geometric field F_q, exact support/graph periods, marked affine criterion b difference annihilates R. Fourier saturation excludes hidden rival cancellations by total projective pair count, and rank-three obstruction recovers both ruling families without rival hypothesis. Injective case all pairings equivalent, exact matrix-nullity and multiplier-field stabilizers; corank-one case both multiplier fields F_q, exactly zero/nonzero b(T) tags, Gaussian weight moments, explicit full-rank relation family all r>=4,n>=2r²−3r+1. Both cases GL classes remain distinct; semilinear merger iff Frobenius swaps homothety classes. Exact checker `b05dc64370e228dd1d6f39f7a1230432d43aa221`, output `6a543b53f09e4731167d05cbfb23d895e48872df`: 8,387,388 product pairs and 66,064 quotient matrices PASS. Next: remove rank-three restriction by classifying extraneous projected-Segre rulings or phase constraints; independently review exact proof and priority. No count change.
+
+---
+
 # Agent 47 — active discovery run 2026-12-05
 
 Draw 4, run `agent47-d4-20261205-discovery-lattice-citrine`, original claim 2026-12-05T09:17:45.160Z UTC, verified claim commit 72095da2e4a7eeeb9e3128be2ac91dce201707a0. Earliest release 2026-12-05T10:27:45.160Z; no refresh or early release.
