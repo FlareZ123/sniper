@@ -27,6 +27,10 @@
 - Recognition is fixed-parameter tractable in S, the total number of private interior slots of long irreducible pairs. No overall diameter parameter is needed. A planar hub splitting lemma restricts identifications to classes containing a long slot or singleton short hubs; the fixed slot graph has width <=S+6, and bounded-excursion MSO tests exact distances and quotient planarity.
 - C++ exact census extends through n=12: 52,083 realizable dihedral classes at n=11 and 483,336 at n=12. Deterministic forced-merge closure rejects every remaining NO through n=11, but has four counterexamples at n=12; arbitrary greedy choices fail on 13,392 exact YES cases at n=12. Full uncapped exact replay; source in sims/fast-gap-census.cpp and sims/slot-solver.hpp.
 
+## Crossing-component decomposition and improved parameter
+
+[Crossing-component decomposition and local FPT](im-results/crossing-components-agent78.md), author-level: exact decomposition of recognition into independent local solutions for crossing-connected components of all irreducible pairs. An auxiliary perimeter of lengths D between successive local endpoints recovers their full restricted metric without adding a dense distance relation. Recognition is FPT in the maximum long-slot count of any one component (even with unbounded total count); general single-component complexity remains open.
+
 ## Remaining obligation
 
 Resolve polynomial-time recognition or establish complexity hardness for unrestricted integer input. The first targets are irreducible distance-three pairs and finding the compatible even-cell connections in a reduced gap-curve arrangement. Independent reviewers should check the Eulerian cut argument, bigon swap preserving primal-edge loads, and boundary-preserving cell contraction. Separate priority review should compare the exact unit-edge hypothesis with weighted emulator results and other circular-metric realization work.
