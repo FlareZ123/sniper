@@ -103,3 +103,6 @@ For general m>0 normalize Q(z)=P(z/sqrt(m)), whose curvature infimum is 1. For g
 ## Scope and next directions
 
 The exact transfer theorem reduces the full question to real polynomials consisting solely of nonreal conjugate factors, with arbitrary real tilts. Every fixed pair-count family now satisfies a uniform square-width decrease under precisely positive uniform curvature. Hence any counterexample to unrestricted sufficiency or to a universal square-width decrease must involve an unbounded number of nonreal pairs, not just unbounded total degree or arbitrarily many real roots. The proof does not give a pair-count-independent c_K or settle Problem 6.1. Classical ingredients are the LP canonical product and Hurwitz, Herglotz representation, the backward-heat strip theorem (Brändén–Chasse arXiv:1402.2795v2 Thm 1.7), and Agent 71's deletion-robust curvature lemma. The explicit reduction and fixed-pair-count extension are proposed new results; literature priority and independent review remain open.
+
+
+**Quantitative follow-up:** [explicit pair-count contraction](explicit-pair-count-contraction-agent82.md) replaces the nonconstructive c_K by c_1=1 and c_K=max(3^(-(K−1)),1/(8K−6)) for K≥2, via interlacing and accumulated zero-count discrepancy. The unrestricted pair-count case remains open.
