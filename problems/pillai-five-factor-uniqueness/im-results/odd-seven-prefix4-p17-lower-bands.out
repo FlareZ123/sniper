@@ -1,0 +1,25 @@
+# Completed exact lower-half bands, Agent51, 2026-12-05
+# Source pillai_odd_lower_hybrid_agent51.cpp 7fc92b5c56a7351447084d9fcd2bd901d024493c
+# OMP_NUM_THREADS=4; arguments Rmin Rmax dlow_num dhigh_num dden costcap
+# Rmin<B/a^2<=Rmax; dlow_num/dden<=d/B<dhigh_num/dden; cap=0
+BRANCH c=122 p=17 ratio=1..10 d/B=1..32 / 16 cap=0 prefixes=767/2706
+COMPLETE prefixes=767 raw=1348098263 primes=90431171 compatible=80260964 empty=0 tasks=80260964 skipped=0 split=80087436 direct_tasks=80087436 sum_tasks=80260964 rawdirect=1179361480 direct=1028012838 rawsum=1223102838 sum=1223102838 squares=0 integral=0 hits=0 seconds=10.9479
+BRANCH c=122 p=17 ratio=10..100 d/B=1..32 / 16 cap=0 prefixes=273/2706
+COMPLETE prefixes=273 raw=1315247646 primes=82396312 compatible=73133513 empty=0 tasks=73133513 skipped=0 split=73133513 direct_tasks=73133513 sum_tasks=73133513 rawdirect=3364589179 direct=2577756961 rawsum=3401935421 sum=3401935421 squares=0 integral=0 hits=0 seconds=18.1679
+BRANCH c=122 p=17 ratio=0..1 d/B=1..16 / 16 cap=0 prefixes=1548/2706
+COMPLETE prefixes=1548 raw=550260250 primes=39847983 compatible=35374721 empty=0 tasks=35374721 skipped=0 split=34651779 direct_tasks=34676723 sum_tasks=35349777 rawdirect=298413664 direct=261982397 rawsum=319165055 sum=319165055 squares=0 integral=0 hits=0 seconds=3.94298
+BRANCH c=122 p=17 ratio=100..1000 d/B=16..32 / 16 cap=0 prefixes=76/2706
+COMPLETE prefixes=76 raw=622508349 primes=35912710 compatible=31874372 empty=0 tasks=31874372 skipped=0 split=31874372 direct_tasks=31874372 sum_tasks=31874372 rawdirect=1169515647 direct=1020542906 rawsum=1185583040 sum=1185583040 squares=0 integral=0 hits=0 seconds=6.60876
+BRANCH c=122 p=17 ratio=0..1 d/B=16..32 / 16 cap=0 prefixes=1548/2706
+COMPLETE prefixes=1548 raw=586944283 primes=41521204 compatible=36831910 empty=1437910 tasks=35394000 skipped=0 split=17366715 direct_tasks=17857953 sum_tasks=34902762 rawdirect=29303859 direct=19359189 rawsum=158786847 sum=158786847 squares=0 integral=0 hits=0 seconds=3.12563
+BRANCH c=122 p=17 ratio=100..1000 d/B=1..2 / 16 cap=0 prefixes=76/2706
+COMPLETE prefixes=76 raw=38906770 primes=2312554 compatible=2052382 empty=0 tasks=2052382 skipped=0 split=2052382 direct_tasks=2052382 sum_tasks=2052382 rawdirect=2983524598 direct=437924672 rawsum=2984505434 sum=2984505434 squares=0 integral=0 hits=0 seconds=12.665
+BRANCH c=122 p=17 ratio=0..1 d/B=1..8 / 8192 cap=0 prefixes=1548/2706
+COMPLETE prefixes=1548 raw=501540 primes=37058 compatible=32987 empty=0 tasks=32987 skipped=0 split=32987 direct_tasks=32987 sum_tasks=32987 rawdirect=5613961285 direct=782626529 rawsum=5612910897 sum=5612910897 squares=0 integral=0 hits=0 seconds=9.67353
+BRANCH c=122 p=17 ratio=100..1000 d/B=4..16 / 16 cap=0 prefixes=76/2706
+COMPLETE prefixes=76 raw=466881255 primes=27387270 compatible=24310015 empty=0 tasks=24310015 skipped=0 split=24310015 direct_tasks=24310015 sum_tasks=24310015 rawdirect=3005499600 direct=2618249113 rawsum=3017681674 sum=3017681674 squares=0 integral=0 hits=0 seconds=11.8152
+BRANCH c=122 p=17 ratio=100..1000 d/B=2..4 / 16 cap=0 prefixes=76/2706
+COMPLETE prefixes=76 raw=77813542 primes=4613510 compatible=4095137 empty=0 tasks=4095137 skipped=0 split=4095137 direct_tasks=4095137 sum_tasks=4095137 rawdirect=2192964561 direct=911663803 rawsum=2194993758 sum=2194993758 squares=0 integral=0 hits=0 seconds=12.2792
+BRANCH c=122 p=17 ratio=0..1 d/B=1..64 / 1024 cap=0 prefixes=1548/2706
+COMPLETE prefixes=1548 raw=36110844 primes=2655135 compatible=2355965 empty=0 tasks=2355965 skipped=0 split=2355965 direct_tasks=2355965 sum_tasks=2355965 rawdirect=2657702809 direct=608966501 rawsum=2658734879 sum=2658734879 squares=0 integral=0 hits=0 seconds=7.314
+TOTAL raw=5043272742 primes=327114907 compatible=290321966 skipped=0 direct=10267084909 sum=22757399843 integral=0 hits=0

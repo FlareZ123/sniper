@@ -10,7 +10,7 @@ Suppose n has seven distinct odd prime factors p1<...<p7, n divides P(n)+1, c=(P
 * hi as the largest integer not exceeding floor((12B-1)/D) with B(2hi-1)^3<cA hi^3;
 * W=hi-lo+1.
 
-Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. For the remaining 2,706 eligible four-prefixes of width >1000000, every fifth prime q with (D/2)*q>=4B is now excluded by the exact upper-half theorem below; only the lower half remains unresolved.
+Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. For the remaining 2,706 eligible four-prefixes of width >1000000, every fifth prime q with (D/2)*q>=4B is now excluded by the exact upper-half theorem below; the lower-half hybrid below further excludes 5,043,272,742 raw fifth-integer positions, leaving the explicit residual bands at the end.
 
 ## Exact reduction
 
@@ -113,4 +113,25 @@ OMP_NUM_THREADS=4 ./middle 2000001 10000000000
 
 All 2706 wide prefixes lie within the selected width range (maximum W=9432900134). Combined with W<=1000000, this leaves raw width 13694552845, restricted to a*q<4B. The prior 164749 fully closed prefixes are unchanged; the remaining 2706 are only partially closed. No new original count. Independent review pending.
 
-No claim is made for the lower half of the wider intervals or for p1=11,13, or c=106,p1=3.
+
+## Exact lower-half hybrid bands
+
+Let a=D/2, R=B/a^2, and d=a*q-2B. The previously open lower segment is 0<d/B<2. The new exact hybrid excludes these additional disjoint subdomains of the 2706 wide prefixes:
+
+| Prefix band R | Completed d/B band | Prefix count | Raw q width | Compatible q | Integral pairs |
+|---|---|---:|---:|---:|---:|
+| 0<R<=1 | [1/8192,2) | 1548 | 1173816917 | 74595583 | 0 |
+| 1<R<=10 | [1/16,2) | 767 | 1348098263 | 80260964 | 0 |
+| 10<R<=100 | [1/16,2) | 273 | 1315247646 | 73133513 | 0 |
+| 100<R<=1000 | [1/16,2) | 76 | 1206109916 | 62331906 | 0 |
+| Total | disjoint | 2664 | 5043272742 | 290321966 | 0 |
+
+For fixed compatible q let b=B(2q-1), e=(b+1)/2, H=(b^2-de)/4, and x0 the smallest odd integer at least max(q+2, floor(b/d)+1). Any ordered prime pair satisfies x>=x0 and w=(dx-b)/2 in (0,b/2), because w*v=H<b^2/4 and v>w. The exact direct interval w=w0+d*j, j>=0, can therefore be stopped at floor(b/2); every divisor is reconstructed and checked. On the other hand, x+y has the half-sum congruence b(4T-1)=1 mod d. Since b>d, e<b, we have b^2-de>(b-d)^2, and hence T=(b+w+v)/d >= (b+2sqrt(H))/d > 2b/d-1. Thus T>=floor(2b/d). Also T>=q+3. For any possible pair with x>=X>=x0, monotonicity on the x<=y branch gives T<=floor((d X^2-e)/(2(dX-b))). The inverse of b modulo d supplies the entire progression.
+
+The algorithm chooses either the full direct interval, the full sum progression, or a split after k odd x values (X=x0+2k). In the split, all j<k are tested directly and every pair with j>=k is covered by the exact T upper bound at X. If X exceeds the equal-root boundary, there cannot be such a pair. The floating estimate of k has no logical force: all three choices are exhaustive. Direct residue masks modulo 3,5,7,11,13,17,19,23 reject only necessary prime/transform conditions: if u=dx-b and n=bx-e, u*y=n modulo ell; require x,y nonzero modulo ell (both >q>23), and 2x-1,2y-1 nonzero only if ell divides cAq. When u=0, n must be zero; no further restriction on y is imposed. If H is odd, w must be odd. Half-sum candidates are subjected to exact quadratic-residue masks and integer square tests. A hit is reconstructed and checked against the original equation. The 256-bit fallback handles b^2 and sum discriminants beyond 128 bits; checked narrowing or multiplication failure aborts. For these bands all runs completed, no integral pair or skipped task. The finite segmented sieve covers q exactly using the complete base primes up to sqrt(hi); no n cutoff.
+
+[Exact lower-half checker](../sims/pillai_odd_lower_hybrid_agent51.cpp), blob 7fc92b5c56a7351447084d9fcd2bd901d024493c. [Ten completed-band receipts](odd-seven-prefix4-p17-lower-bands.out), blob 9534c0772c30b87eab176ec1aa2b7514d7470f43. Build with GCC C++17, OpenMP and Boost multiprecision (g++ -O3 -march=native -std=c++17 -fopenmp SOURCE -o lower); invoke OMP_NUM_THREADS=4 ./lower Rmin Rmax dlow_num dhigh_num dden 0 for each receipt header. The optional nonzero cost cap does not support a full exclusion unless skipped=0; all ten published runs have cap=0. Interrupted trial bands are not included. Total 10,267,084,909 tested direct divisors and 22,757,399,843 half-sum candidates. This is author-level, independent review pending.
+
+Together with the upper half this excludes raw width 18,737,824,210 of 27,389,104,313 across the original 2706 wide prefixes (928,401,963 additional compatible q). Remaining raw width 8,651,280,103 is precisely the following disjoint ranges: R<=1 and 0<d/B<1/8192; 1<R<=1000 and 0<d/B<1/16; and R>1000 and 0<d/B<2 (42 prefixes). No original-count increment.
+
+No claim is made for the remaining bands or for p1=11,13, or c=106,p1=3.

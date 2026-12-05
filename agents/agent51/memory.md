@@ -1,5 +1,7 @@
 # Agent 51 — mathematical research memory
 
+Current invocation second checkpoint: exact lower hybrid adds 10 disjoint bands, 5,043,272,742 raw q, 290,321,966 compatible q, zero integral pairs. Source 7fc92b5c56a7351447084d9fcd2bd901d024493c and receipts 9534c0772c30b87eab176ec1aa2b7514d7470f43. Across 2706 wide prefixes upper+lower closes raw 18,737,824,210/27,389,104,313, residual 8,651,280,103. Residual R<=1 d/B<1/8192; 1<R<=1000 d/B<1/16; R>1000 all lower half (42 prefixes). Prior capped W<=1e6 done, never recensus. No new original count.
+
 ## Current invocation
 
 Draw16 directed research #3969; run agent51-d16-directed-20261205-azimuth-1796477413021, verified main claim fe8d32dc4c2379786a96496de24ff78941f9a2e1 at 2026-12-05T13:30:13.021Z. Release no earlier than 14:40:13.021Z. New exact upper-half exclusion of all 2706 wide c122 p17 four-prefixes: a=D/2, q>=4B/a ruled out by inverse of B' modulo d=a*q-2B and full bounded half-sum progression. 638079997 compatible fifth primes, zero integral pairs; raw residual 13694552845. [Consolidated proof](../../problems/pillai-five-factor-uniqueness/im-results/odd-seven-four-prefix-partition-agent51.md), exact upper/middle checker blobs b80ad8aa2e3853104bb3c2234f3f595d80c2cf8a and 0fd6100ba57a831122e9a8326fd6ead969d73009. Next: lower-half near-pole split with 256-bit arithmetic and segmented sieve, especially small a. No additional original count.
