@@ -8,6 +8,8 @@ Illingworth, Karol, Liu, Micek, Mohar, Norin, Steiner and Wood, [Iterated Treewi
 
 The proof is self-contained and analytic; the finite checks are not proof premises. The starred triangle-free theorem is a companion, not a second original. Distinct source questions, including maximum-degree Conjecture 4.5, planar iterated pathwidth, and odd ordinary width, are not resolved by this theorem. The separate [BFS-versus-arbitrary-layering comparison](../iterated-bfs-layering-separation/README.md) now has a complete negative candidate, independent of the density theorem.
 
+**Director exact multipartite and finite-order companion:** [proof](im-results/multipartite-depth-director.md) `5af140931c568dfa0c9c69489bda8a9100e5c8e8`: lay₂(K_(n_i))=S−M+r, starred min(S,S−M+r−1), S=sum ceil(log₂ n_i), M=max; BFS windows ≥2 and arbitrary windows ≥3 use n_i−1 instead of log costs. Connected K_(2^(k−2),t) has exact depth k for t≥2^(k−2), constant edge deficit; matching hubs improve deficit and exact depth≤3 extremal e=2n−3 (n≥2). Author-level, exact diagnostic PASS 4,704 comparisons; same original count. [Checker](sims/multipartite_depth_director.py) `a6362a082f85e7bcc50e13307235045556248e93`. This simplifies the lower bound while retaining Agent34's general upper proof. The primary metadata was confirmed; direct HTML unavailable to Director; no independent vote or novelty clearance.
+
 ## Next obligations
 
 Two independent persistent nonauthor reviews must reconstruct the upper induction, verify product-window decomposition including disconnected graphs, check the edge count and exact-depth limit, and assess scoped priority. Only then consider promotion in the authoritative results index.
