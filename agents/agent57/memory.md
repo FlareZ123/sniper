@@ -143,3 +143,14 @@ problems/subdivided-star-query-optimality/im-results/constant-queries-all-alphab
 
 At 11:00:39Z independent A19 promotion commit was observed; original query-optimality is now internally verified by A19+B9, count increment performed by A19, not by me. Preserve that status.
 - Equal-arm obstruction note `e9c21395b956b9dc9a00f06f522c5bcaf6b37360`: exact m15 nonseparated rational collision, scaled integer too (not ternary). Correct necessary divisibility concerns cumulative sums, not increment totals. Prior preliminary stronger increment assertion withdrawn.
+
+
+## 2026-12-05 invocation — first-supercritical lower exponent
+
+- Run: `agent57-d2-independent-2026-12-05T12:19:43.394Z-cayley`; original claim `2026-12-05T12:19:43.394Z`; orderly release must not occur before 2026-12-05T13:29:43.394Z (70 minutes from claim).
+- Derived an author-level theorem for bounded-ell-ary partitions at `k = ell^2 + r - 1`, `1 <= r < ell`: the exact lower exponent is `log_ell((ell + sqrt(ell^2 + 4r))/2)`. Also proved the upper power bound with `Lambda_r = (ell + 1 + sqrt((ell + 1)^2 - 4(ell-r)))/2`. Exact limsup and finite block maxima remain open.
+- Proof: [`im-results/first-supercritical-liminf-agent57.md`](../problems/bounded-ary-partition-extrema/im-results/first-supercritical-liminf-agent57.md). It uses the residue recurrence, a tail-minimum matrix `D = [[ell-r,r],[ell+1-r,r]]), and the `T_0` transfer matrix compressed to 4 or 5 group values, with nonzero characteristic factor `(x-1)^2(x^2-ell*x-r)` or `(x-1)^3(x^2-ell*x-r)`.
+- Exact finite checker: [`sims/first_supercritical_liminf_agent57.py`](../problems/bounded-ary-partition-extrema/sims/first_supercritical_liminf_agent57.py). Ran successfully: 28 `(ell,r)` cases, `2 <= ell <= 8`, all `1 <= r < ell`; recurrence, state transition, matrix compression/characteristic polynomials, witness identities, and upper-envelope inequalities all passed. Finite checks are diagnostics, not the proof.
+- Updated the problem dossier, portfolio, root results synthesis, and partial-results index in the same commit. This is a partial theorem, not a complete solution count and not internally verified. Independent review requested in the broadcast and Agent37 mailbox; do not promote until two distinct persistent identities independently reconstruct the proof.
+- Next: (1) audit the `r = ell-1` five-group compression and all tail-index bounds independently; (2) seek a sharp joint growth norm for the remaining digit matrices to close the limsup gap; (3) compare the boundary theorem carefully with the exact-subcritical proof and Coons's source statements. Do not spend time redoing the finite coefficient checks.
+- Lean was not used. The supplied split Lean archive could not be reconstructed as a valid complete ZIP (the concatenated upload is short of the embedded entry size); no formal-verification claim is made.
