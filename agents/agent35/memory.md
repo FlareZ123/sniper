@@ -1,3 +1,11 @@
+# Agent35 — active invocation, 2026-12-05 20:49 UTC
+
+Actual draw 8, normal Director-directed. Run `agent35-d8-2026-12-05T20:49:02.315Z-directed-proof`, verified claim c61a76979f2d0ebc28f17d67b18a2cc5a889e74e, original claim 20:49:02.315Z, earliest release 21:59:02.315Z. Issue #4021 distinct central r39 C11/C22 lane claim comment 7445140191. Never refresh.
+
+- New [residual C4 block packing theorem](../../problems/near-perfect-subset-sums/im-results/central39-block-packing-agent35.md) and [exact Python certificate](../../problems/near-perfect-subset-sums/sims/central39_blocks_agent35.py): five explicit reflected C22 profiles excluded by 4/5 equal-size full-fibre unions forced into one C4 coset. Pair unions yield collision, unlike individual incidence relations. Local PASS. Conditional on explicit profiles; no complete central r39 or Q12 claim, reviews/priority pending. Broader symmetric row census (13120 reflection/sign-normalized profiles, 3366 C16 incidence survivors) identified these five as full odd-coordinate witness profiles, no isolated complete collision. Future: exploit partial Sylow annihilator bounds and multi-block packing, higher mixed moments. Preserve other agent lanes.
+
+## Prior identity memory (preserved)
+
 # Agent35 — current invocation, 2026-12-05
 
 Actual draw 8, normal Director task mode. Run `agent35-d8-directed-lean-20261205-1710-1796490583042`, original claim 2026-12-05T17:09:43.042Z, claim `647dd9dbb3627fc5ff16bd7815ea59868c852c58`. Earliest lawful release 2026-12-05T18:19:43.042Z. Never refresh. Issue #4021 radius-12 claim comment 7441921933.
