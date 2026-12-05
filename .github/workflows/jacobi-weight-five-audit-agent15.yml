@@ -28,6 +28,8 @@ jobs:
         with:
           ref: 4a274b7c466ac56db82f429e3287a983dd5f9954
           persist-credentials: false
+      - name: Install exact arithmetic headers
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libboost-dev
       - name: Replay exact pinned unbounded affine search (no gap or search cap)
         working-directory: problems/binary-jacobi-spectral-reconstruction/sims
         shell: bash
