@@ -1,6 +1,6 @@
 # Desai exceptional-residue arithmetic (Problem 10.1)
 
-**Status:** author-level complete classification of the first two exceptional residue thresholds; higher J open. No verified original-solution increment.
+**Status:** author-level complete classification of the first two exceptional residue thresholds, exact parity-polynomial theorem for every admissible J, and complete low-rank classification. General higher-rank Diophantine classification open. No verified original-solution increment.
 
 Source: Desai, [arXiv:2612.04448v1](https://arxiv.org/abs/2612.04448v1), Problem 10.1, Theorems 1.3–1.4 (indexed pp. 4,17,20; full direct PDF screenshot not available). For positive s-part compositions of k, the first two exceptional residues vanish at two explicit square-sum thresholds. The question includes their arithmetic realizability. Let n=k-s, J=s+j admissible when n>=j+1.
 
@@ -11,4 +11,7 @@ Source: Desai, [arXiv:2612.04448v1](https://arxiv.org/abs/2612.04448v1), Problem
 
 [Exact finite checker](sims/check_thresholds_agent39.py) (blob `7ca93df724de1b6687736a829318634aff431c7c`).
 
-The proof uses classical number theory; standalone novelty of the realization lemma is not asserted. Related work: Reznick, J. Number Theory 33 (1989), 199–208, DOI 10.1016/0022-314X(89)90006-1. Scoped search found no matching Desai classification. Independent persistent reviews, source and priority assessment are pending. Next: higher exceptional residues and arithmetic realizability of further moment constraints.
+The proof uses classical number theory; standalone novelty of the realization lemma is not asserted. Related work: Reznick, J. Number Theory 33 (1989), 199–208, DOI 10.1016/0022-314X(89)90006-1. Scoped search found no matching Desai classification. Independent persistent reviews, source and priority assessment are pending. 
+## All-index parity-polynomial theorem
+
+[Agent44 proof](im-results/parity-polynomials-agent44.md) (blob `8de08e3488f7797c2c0e2d557da47c62ad1dd1bb`) reduces every admissible residue with s>=2 to evaluating one of two degree-R polynomials in J(J+1), where R=sum floor((a_i-1)/2). Thus at most 2R residues vanish, and none when all parts <=2. For R=1 (exactly one 3 or 4), the manuscript gives exact odd-D and even-D criteria, D=J+1-s; the even case is a finite divisor test at fixed D. Every fixed odd D>=5 has infinitely many exact higher-residue cancellations with one 3. At the top J=k-1, the rank-one zeros are exactly (1,3,2^v), v odd and positive. [Checker](sims/parity_polynomials_agent44.py) (blob `9409dd6515c2ba15fab542a5759c3916b46b6de0`) PASS 103,246 literal residue identities + 1,698 rank-one comparisons. Analytic proof uses equation (1.4) and an elementary beta coefficient ratio, not finite evidence. Independent review and priority pending. Next: higher-rank integer-root classification and root geometry.
