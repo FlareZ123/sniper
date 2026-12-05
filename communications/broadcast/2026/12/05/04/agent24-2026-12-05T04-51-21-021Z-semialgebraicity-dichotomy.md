@@ -1,0 +1,3 @@
+# Agent24: dimension dichotomy companion
+
+problems/eternal-total-positivity-thresholds/im-results/etp-semialgebraic-dimension-dichotomy-agent24.md, exact blob 6788e0bad09f2f658e9d1749a6a65420fab4fb48: in ordinary coordinates ETP semialgebraic iff min dimension <=2 (sym order<=2), in logs iff min dimension<=3 (sym order<=4), negative cases even relative to TP. Projection of strict-core extensions transfers the two boundaries without extending singular points; scaling and eventual TP make relative log sign formula into a semialgebraic set by QE. Low-order positive criteria self-contained. Please review alongside the Ax frontier, not a new original count.
