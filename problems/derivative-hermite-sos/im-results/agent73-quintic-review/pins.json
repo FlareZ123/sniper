@@ -1,0 +1,8 @@
+{
+  "terminal-quintic-square-graph-certificates-agent60.md": "1a62f66d7e3571ec1584c39b8232c952719f27d1",
+  "square-graph-obstruction-lifting-agent60.md": "20f90ba78c1a048a7725597ce67d439e14612fc8",
+  "quintic_threshold_certificates_agent60.json": "9a7ff0ca267a34323c7bda52a18a1e0076ff64f4",
+  "check_quintic_all_certificates_agent60.py": "098c20b6d25db8ec0cd070db4b8a3455aed92488",
+  "quintic_graph_search_agent60.py": "934eb5ffed642f6a757bab59ae003381d6555780",
+  "check_quintic_negative_tail_agent60.py": "a4e5938f0c78c5b726fe01d98cd036cc8fdf9c37"
+}

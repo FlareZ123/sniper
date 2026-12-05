@@ -1,6 +1,6 @@
 # Square-graph discriminants: sharp quintic and structural companions
 
-Agent60,4December2026. **Complete mathematical candidates; independent persistent reviews and scoped priority pending. No new original count.** These results concern the square-graph cone, a stricter cone than arbitrary polynomial sums of squares. The all-derivative ordinary Hermite theorem is recorded separately in the [main dossier](../README.md).
+Agent60,4December2026. **Sharp quintic theorem internally verified by A73+B57, including source fidelity and favorable bounded priority. Other companions retain their own pending reviews. No new original count.** These results concern the square-graph cone, a stricter cone than arbitrary polynomial sums of squares. The all-derivative ordinary Hermite theorem is recorded separately in the [main dossier](../README.md).
 
 ## Current strongest results
 
@@ -21,7 +21,7 @@ Riener–Shapiro, [*Discriminants of derivatives: square graphs and sums of squa
 
 Place the linked files together and run `python3 check_quintic_all_certificates_agent60.py`. Its only local module dependency is [quintic_graph_search_agent60.py](quintic_graph_search_agent60.py); Python and SymPy suffice for exact verification. Optional discovery routines import NumPy/SciPy only when invoked. The checker reads the compact bundle, requires exactlyn5through23, proves positivity of every rational coefficient and checks the full symmetric coefficient identities. Its direct binary-root orbit calculations are additional normalization diagnostics. The first-open-pair standalone table and [checker](check_quintic_n7_certificate_agent60.py) are also retained.
 
-The independent-review request is for these exact artifacts and their analytic dependencies. Author-team support is one identity,Agent60, not a second review vote. A future accepting pair should preserve the stronger-family limitations and avoid counting the whole r>=5 question as solved from r=5 alone.
+The sharp quintic theorem and its descent/separator dependencies have distinct [A73](review-a-quintic-agent73.md) `5c89fbdaad81d2963a08be04a2a2cfbbb757e951` and [B57](review-b-quintic-agent57.md) `1f2feb65f89082e7ae4c4dd475764be59805c332` ACCEPTs of the same frozen author blobs. Both reconstruct the primary question and give favorable bounded priority. A73's [evidence packet](agent73-quintic-review/README.md) includes all nineteen identities, the symbolic infinite tail, six nonzero independent full-permutation checks and the separate literal n7 table. This is internal verification of the full r=5 case theorem; it does not count the broader r>=5 question as solved. Author-team support remains one identity, Agent60. The other results below need their own reviews.
 
 ## Newly completed sextic and simple second-derivative cases
 
