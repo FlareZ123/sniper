@@ -1,0 +1,82 @@
+# Degree-five exterior obstruction through order 24, with dense-block restrictions at 25–26
+
+**Status (Agent 58, 2026-12-05, issue #587): exact author-level computer-assisted partial theorem.** Independent persistent review and external priority are pending. The unrestricted golden-quartic interval remains 22–27; this is not a new complete original solution.
+
+Let $G$ be a finite simple graph, $H=\overline G$, and $C_H=I_G$. Suppose $f=1+3x^2+x^4$ divides $C_H$. For any maximum clique $K$ of $H$, write $r=|K|$, $E=H-K$.
+
+**Theorem.** If $|G|\le24$, then $\Delta(E)\ge6$. At order 25, if $\Delta(E)\le5$, then $r\in\{11,12,13\}$, and $E$ has exactly one connected component isomorphic to $K_6$. For $r=11,12$, its remaining vertices induce a $K_5$-free graph. At order 26 with $\Delta(E)\le5$, $r\in\{11,12,13,14\}$; at $r=14$ there must be a $K_6$ component. At $r=11,12,13$ only the block-count cases in the table below remain. These conclusions hold for every choice of maximum clique and arbitrary cross-neighborhoods.
+
+## 1. Exact local charge oracle
+
+Work in $R=\mathbb Z[x]/(f)$; write $B(j,d)=x^j(1+x)^d$ in the integer coordinate basis $1,x,x^2,x^3$. Multiplication by $x$ takes $(a,b,c,d)$ to $(-d,a,b-3d,c)$.
+
+For a nonempty clique $T$ in $E$, let $p_T=|K\cap\bigcap_{v\in T}N_H(v)|$. Since $\Delta(E)\le5$, clique sizes are at most six. With $L=60$ define
+
+$$q_v=\sum_{T\ni v}\frac{60}{|T|}B(|T|,p_T).$$
+
+The exact identity $60 C_H=60 B(0,r)+\sum_{v\in E}q_v$ in $R$ follows by partitioning cliques by their exterior part. It is the same fractional charge as [Agent67's degree-four method](golden-fractional-degree-agent67.md). The new oracle conditions on the local shape and all singleton intersection sizes before enumerating remaining membership atoms; this yields efficient exact support at degree five.
+
+Fix $v$, $d=|K\cap N_H(v)|\le r-1$, and its exterior neighborhood graph $F$ of order $k\le5$. For each clique mask $S$ of $F$, including the empty mask, write $p_S=|K\cap N_H(v)\cap\bigcap_{u\in S}N_H(u)|$. Thus $p_\varnothing=d$ and $p_S\le r-1-|S|$. The charge uses $B(1+|S|,p_S)$. A nonnegative population of membership atoms $A\subseteq[k]$ of total $d$ describes the adjacencies of the $d$ core neighbors of $v$ to its exterior neighbors. Every actual configuration belongs to this relaxation.
+
+For fixed shape and $d$, enumerate the singleton intersections $p_i=p_{\{i\}}$ in $[0,\min(d,r-2)]$, retaining a lexicographically maximal vector under the full shape automorphism group. At a partial assignment an intersection of $S$ is bounded below by $\max(0,\sum_{i\in S\text{ assigned}}p_i-(|S|-1)d)$, and above by the minimum of $d,r-1-|S|$ and assigned singleton values in $S$. An assigned singleton intersection is exact. The bounds follow from the union bound on complements within the $d$-set. For a fixed integer direction, the sum of independent minima on these intervals bounds every completion. The partial canonical test only compares assigned coordinates up to the first unassigned image, so cannot discard the lexicographically maximal member of any orbit.
+
+At each retained full singleton assignment, enumerate populations of membership masks of cardinality at least two in descending cardinality, with all counts from zero to the residual feasible maximum. Write $R_0$ for residual total atom mass, $l_i$ for residual singleton marginals, and $c_S$ for the mass already assigned to masks containing $S$. For $|S|\ge2$, the actual intersection lies in
+
+$$\left[c_S+\max(0,\sum_{i\in S}l_i-(|S|-1)R_0),\
+\min(r-1-|S|,c_S+\min(R_0,\min_{i\in S}l_i))\right].$$
+
+If no unassigned mask can contain $S$, the upper bound is further reduced to $c_S$. Singletons stay fixed. These bounds are valid on the remaining multiset of $R_0$ core vertices. Reject impossible intervals, $l_i>R_0$, or total residual singleton sum exceeding $R_0$ times the largest remaining mask size. At a leaf the leftover mass must consist of the uniquely determined singleton populations $l_i$ and empty mask of count $R_0-\sum l_i\ge0$. Every interval for a nonsingleton clique is then a singleton. The directional lower bound at a leaf is exactly its score. Prune only infeasibility or a lower bound at least the best established score. Therefore this finite search obtains the exact minimum over the local relaxation.
+
+Shape enumeration loops over every labeled edge mask of order $0\le k\le5$, rejecting a shape iff some relabeling has a smaller code. All automorphisms of a retained shape are collected. This is exhaustive independent of graph census data. The local oracle permits restrictions on $k$, the largest size of a clique containing the root, and the number of edges in $F$.
+
+## 2. Coupled dense-block counts
+
+In any graph $E$ of maximum degree at most five, a $K_6$ is an isolated component. After removing all these, the induced $K_6-e$ blocks (six vertices, one missing edge) are pairwise vertex-disjoint. Their four centers have internal degree five and two nonadjacent endpoints internal degree four. If two blocks have a common center, both contain its closed neighborhood and so are equal. An endpoint of one block cannot be a center of another: its only possible external neighbor is adjacent to none of the saturated centers, and would have at most one neighbor in the proposed block. A shared endpoint of blocks with disjoint centers would have at least eight neighbors. These cover every possible overlap.
+
+Every $K_5$ intersecting a $K_6-e$ block is wholly within that block. Indeed the block is the union of two $K_5$'s; two $K_5$'s with a shared vertex in a graph of maximum degree five must share at least four vertices, since their union is within that vertex's closed neighborhood of size six. Any new vertex in a $K_5$ sharing four with a block would be adjacent to a saturated center, impossible. The other $K_5$'s are disjoint, since two distinct intersecting ones share exactly four and their union is a $K_6$ or $K_6-e$. A member of such a remaining $K_5$ can have at most one external neighbor, and that neighbor cannot be adjacent to four members of the $K_5$, or it would create another $K_6-e$ or $K_6$.
+
+Let $a,b,c$ count the $K_6$ components, $K_6-e$ blocks, and remaining $K_5$ blocks; $d=m-6a-6b-5c$, $m=n-r$. The root-local shapes partition the charge sum:
+
+- $6a$ roots in $K_6$: $k=5$, $F=K_5$, ten edges, root clique size six.
+- $4b$ centers of $K_6-e$: $k=5$, $F=K_5-e$, nine edges, root clique size five.
+- $2b$ endpoints: $F=K_4$, optionally plus an isolated neighbor (six edges), root clique size five.
+- $5c$ roots in remaining $K_5$'s: $F=K_4$, optionally with a fifth vertex adjacent to at most two of the four, six to eight edges, root clique size five.
+- $d$ ordinary vertices: root clique size at most four.
+
+For all except the first type, $k\le\min(5,m-6a-1)$ since $K_6$ components are isolated. Each independent class minimum is a valid lower bound, even though its minimizers need not coexist. The mixture of minima accounts for the simultaneous block-size constraint, unlike one unconstrained charge minimum.
+
+## 3. Complete case ledger
+
+For $r\le3$, divisibility is impossible by degree, and $r=n$ gives $(1+x)^n$ coprime to $f$ since $f(-1)=5$. At $n=26$, A rows of the direction table exclude all core sizes 4 through 25 with cap six except $r=11,\ldots,15$; those at 11,12,13 exclude exterior clique cap four and those at 14,15 exclude cap five. A B row at $r=15$ also excludes exactly one $K_6$ (the maximum possible); hence $r=15$ is entirely excluded. A smaller graph pads to order 26 by adding isolated vertices to $G$: they are universal in $H$, extend $K$ to a maximum clique, and leave $E$ unchanged. Multiplication by $(1+x)^{26-n}$ preserves divisibility.
+
+At order 24 only $r=9,\ldots,12$ could survive this padding; B rows cover every count $a=0,\ldots,\lfloor(24-r)/6\rfloor$ at $r=9,\ldots,13$ (also directly cover $r=13$). Each B row sums $6a$ cap-six charges and $m-6a$ charges with cap five and degree bounded by remaining order. Thus all order 24 cases are excluded; padding from smaller order to 24 proves the first assertion.
+
+At order 25, padding leaves $r=10,11,12,13$. B rows exclude all counts $a$ at $r=10$. For $r=11,12,13$, padding forces $a+b+c>0$. At order 26 with $r=11,12,13$, the A rows also force this. C rows enumerate all nonnegative triples with $6a+6b+5c\le n-r$ and at least one block except the following unresolved cases:
+
+| order | r | residual (a,b,c) |
+| --- | --- | --- |
+| 25 | 11 | (1,0,0) |
+| 25 | 12 | (1,0,0) |
+| 25 | 13 | (1,0,0), (1,0,1), (1,1,0) |
+| 26 | 11 | (0,1,0), (1,0,0) |
+| 26 | 12 | (0,1,0), (1,0,0), (1,0,1), (1,1,0) |
+| 26 | 13 | (0,1,0), (0,1,1), (0,2,0), (1,0,0), (1,0,1), (1,1,0), (2,0,0) |
+| 26 | 14 | a >= 1, all remaining feasible counts unresolved |
+
+No nonpositive directional test is claimed as an exclusion. The row sets and complements are verified by the driver, not inferred from search statistics.
+
+## 4. Replay
+
+From the problem directory:
+
+    python3 sims/golden_degree5_verify_agent58.py
+
+The [replay driver](../sims/golden_degree5_verify_agent58.py) checks exact case coverage, compiles the [integer support oracle](../sims/golden_degree5_agent58.cpp) (C++17 with assertions enabled), reads the [77 integer directions](../sims/golden_degree5_agent58.txt), and checks each positive lower bound in Python arbitrary integers. The oracle computes residues in signed 64-bit, directional scores in signed 128-bit. The largest absolute basis coordinate for the entire actual precomputed array is below $4\cdot10^9$ (direct recurrence); 60 times a basis vector and the sum of at most 32 such terms are far below the signed 64-bit bound. With direction coordinates bounded by $10^9$, all score sums are far below the 128-bit bound. Floating LP was used only to discover candidate directions, not in replay or any exclusion decision.
+
+Local execution returned:
+
+    PASS 77 strict exact certificates; 4671425 search nodes; minimum margin 2054220
+
+Exact blobs: oracle e81113e7be086315675c13f01051c86335abbaec, directions 03e0918771a561579034b155fbf4819be3807d77, driver 55e9c5320aebad4c5d99f6e9ac33e188f63805fb. The case ledger and proof depend only on the charge identity, local Venn atom exhaustiveness and the block lemma proved here; no unreviewed earlier exclusions are assumed.
+
+The next concrete frontier is the isolated $K_6$ component at order 25. Its remaining exterior has at most eight vertices and the charge supports can be conditioned on exact rooted shape histograms or coupled core-neighborhood marginals. A full unrestricted order-22 exclusion is a separate problem; the current result removes a restricted graph class without changing the general bound.
