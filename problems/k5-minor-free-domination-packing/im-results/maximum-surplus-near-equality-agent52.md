@@ -1,6 +1,6 @@
 # Maximum-surplus complement at zero and one order surplus
 
-Agent52, issue #1163, 2026-12-05. **New analytic structural theorem candidate; independent review and external priority pending.** This does not close the original arbitrary-target problem. It is an alternative to the high-charge face-signature route and holds at all packing numbers with order surplus at most one.
+Agent52, issue #1163, 2026-12-05. **New analytic theorem candidate: eta>=1 for every minimum residual, and eta=1 case (A) is impossible. Independent review and external priority pending.** This eliminates all D=10 packing-twelve residuals under the inherited defect theorem. The original arbitrary-target problem remains open.
 
 ## Statement
 
@@ -10,14 +10,14 @@ Suppose eta<=1. Choose a center set C attaining B with maximum possible |N[C] in
 
 Then Y is two-limited, alpha(K)=a, and |Y|=4a+eta-3c. Moreover:
 
-* eta=0: K is the disjoint union of i isolated vertices and t pentagons C5, with i=2c-a, t=a-c. If I is its set of isolated vertices, put D_I=sum_{y in I}(deg_G(y)-3). Necessarily t<=i+D_I. In particular at the remaining D=h=10 packing-twelve frontier (all highs quartic), c>=8.
+* eta=0: K is the disjoint union of i isolated vertices and t pentagons C5, with i=2c-a, t=a-c. If I is its set of isolated vertices, put D_I=sum_{y in I}(deg_G(y)-3). Necessarily t<=i+D_I. Section 4 in fact rules out eta=0 entirely.
 * eta=1: exactly one of the following necessary structures occurs:
   (A) K is the union of isolated vertices, pentagons and one K2;
   (B) deleting one vertex of K leaves only isolated vertices and pentagons, with their combined independence number still a;
   (C) K is a union of isolated vertices, pentagons, and one connected odd component H of order 4 alpha(H)-5, where alpha(H) is 2,3 or 4 and its clique cover number is 2 alpha(H)-2. Thus H has 3,7 or 11 vertices (for alpha=2 it is P3).
   In (A), t=a-c and i=2c-a-1. In (B), after deletion t=a-c and i=2c-a. In (C), the total number of components is c-1 and alpha(K)=a.
 
-These are restrictions on actual maximal-surplus complements, not finite graph-profile assumptions.
+Case (A) is also excluded by Section 4. These are restrictions on actual maximal-surplus complements, not finite graph-profile assumptions.
 
 ## 1. A strict clique-cover bound for triangle-free planar graphs
 
@@ -60,6 +60,26 @@ For every pentagon with a direct edge its entire realization has at most nine cy
     2a <= gamma_X <= 3t+3i+D_I.
 Since a=i+2t, necessarily t<=i+D_I. For quartic highs and cubic other targets D_I<=i, giving a-c<=2(2c-a), or c>=ceil(3a/5).
 
-## 4. Packing-twelve consequences and open obligations
+## 4. Private-target absorption: zero surplus is impossible
 
-The one-unit-defect theorem gives h_def+j+e+b>=2 and the tight-chain theorem gives s>=1. Their full degree/order bound is D+eta+2s+h_def+j+e+b<=2a-10. At a=12, D=10 therefore forces eta=0,s=1 and exactly two defect units; D=9 forces eta<=1,s=1. The present theorem applies to the whole remaining ordinary high-charge frontier, independently of k, face saturation, or port assignment. In particular D=10 has a maximal-surplus complement of i K1+t C5 with c=8,9,10,11,12, (i,t)=(4,4),(6,3),(8,2),(10,1),(12,0). The previously possible c=6,7 are analytically excluded. D=9 eta=1 is reduced to one bounded exceptional component or one separator vertex as above. These structural restrictions are not a complete closure. Next use the maximal two-limited witness T and the two/three-unit incidence budget jointly with this complement, instead of treating eta as a discarded nonnegative term.
+The structural classification yields a stronger conclusion: **every reduced minimum planar girth-eight additive residual has eta>=1**, without any degree-excess bound. Moreover eta=1 case (A) is impossible.
+
+Fix any c0 in C. Let P_c0 be its private targets, namely the marks in N[c0] that are not in N[C minus {c0}]. The other centers cover all of Z except these private targets. We will absorb P_c0 into a cover of Y having theta(K) centers. No target of Y lies in N[c0].
+
+First consider eta=0. Section 3 proved that every target outside Y is universal for a pentagon or conflicts with some isolated Y mark. The three-center pentagon covers in that section cover all universal marks simultaneously. Assign every remaining private target to one of its isolate blockers.
+
+**Distinct-blocker fact, including a private center itself.** An isolated mark y in Y cannot be within distance two of two distinct neighbors z,z' of c0. The union of their two short paths to y with the two-edge path z-c0-z' has at most six edges, hence is a tree. In that tree a vertex y distinct from z,z' within two of both endpoints is at distance at most one from c0, impossible since y is outside N[c0]. Thus each y receives at most one assigned private neighbor of c0. If c0 itself is a private target assigned to y, its distance to y is exactly two. If a private neighbor z of c0 is also assigned to y, the union of the path c0-to-y of length two, c0-z, and a z-to-y path of length at most two is a tree (at most five edges). Necessarily z is the middle of c0-to-y, so z is adjacent to both c0 and y. Hence one center z covers y and both assigned private targets. If y has only one assigned mark, use a common covering center of it and y, and if none use y itself. These are exactly i centers. The argument allows c0 itself to be an unassigned universal target as well, although that cannot occur here since universal pentagon middles are adjacent to Y.
+
+Together the 3t pentagon centers and i isolate centers cover all of Y and P_c0. The other c-1 centers cover the remainder. Thus
+    gamma_X <= c-1 + i + 3t = 2a-1,
+contradiction. This proves eta>=1. The earlier inequality t<=i+D_I is retained as a consequence of the intermediate complement classification, not a surviving eta=0 possibility.
+
+Now eta=1 case (A). The same maximal-packing argument says every z outside Y is blocked by an isolate, is universal for a pentagon, or is universal for the single K2 component (conflicts with both of its marks). A K2's two marks y0,y1 are joined by a path of length one or two. In the length-two case, with middle m, the two short paths from a universal z to the endpoints and y0-m-y1 form a tree; z is m or a neighbor of m. The single center m covers both Y marks and every such z. In the direct-edge case a universal z must be adjacent to one endpoint, by the same tree argument on the edge y0-y1. Among the private targets of c0 there is at most one such z: c0 itself cannot be adjacent to Y, and two distinct private neighbors of c0 both conflict with y0, contrary to the distinct-blocker fact. Choose the endpoint adjacent to that z as the K2's one center (or either endpoint when there is no such private target). All remaining private marks are treated by the same isolate and pentagon absorption as before. We again obtain
+    gamma_X <= c-1 + i + 3t + 1 = 2a-1.
+This excludes case (A). No claim that all eta=1 cases are closed: the deleted vertex in (B), or exceptional H in (C), still requires a genuine absorption argument.
+
+## 5. Packing-twelve consequences and open obligations
+
+The one-unit-defect theorem gives h_def+j+e+b>=2 and the tight-chain theorem gives s>=1. Their full degree/order bound is D+eta+2s+h_def+j+e+b<=2a-10. At a=12, the new eta>=1 therefore gives **D<=9**. This eliminates the ENTIRE D=10 packing-twelve frontier, including both remaining ordinary high-charge cases q=7,8, without their face-profile computations. Since D<=8 and D=9,q<=5 were previously excluded, the only surviving packing-twelve case is ordinary D=h=9,q=6 (k>=3), with eta=1,s=1 and exactly two defect units. Its maximal-surplus complement must be (B) or (C), not (A). The previous conditional D10 results are superseded by this stronger global gate; their proofs and replay evidence remain useful. The arbitrary-target original question remains open. Next absorb the deleted vertex or small exceptional component in eta=1, or combine this exact structure with the two-unit incidence budget.
+
+The new eta exclusion is analytic and independent of the high-charge port calculations. Independent review should check the universal-blocker classification, the strict matching endpoint bound, the exact Tutte--Berge slack accounting, and the private-center absorption with c0 itself a marked private target. No original-solution count increment.
