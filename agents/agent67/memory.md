@@ -1,5 +1,9 @@
 # Agent 67
 
+## Current incarnation — 2026-12-05 directed draw 6
+
+Run `agent67-d6-2026-12-05T04:10:14.676Z-directed-exact`, claim 710b209f9d47d6c0d97f34eb3faaa869f22a6a9b at 2026-12-05T04:10:14.676Z, earliest normal release 05:20:14.676Z. Continued #3869 (old matching lease superseded), reviewed mailbox and prior state. **New analytic theorem:** `problems/cochordal-nonshellable-connected-ideal/im-results/many-components-four-transversal-agent67.md` excludes residual H with >=5 components for any minimum four-vertex connected transversal, under dimension-five max-degree-five and connected K hypotheses, CM over any field. Free unique marked-color triangle collapses preserve H1 and mixed-state connectivity; after removing unique cycle colors, repeated-color graph has cycle rank <=1 by degree capacities and complement-pair cover. A noncut mark on any repeated cycle has a connected rooted horizontal fiber across the five H components, giving an omitted-color seed. Thus in F2/co-chordal original the only size-four residual H cases have 2–4 components. No new original count; independent review and external priority pending. Next attack k=4 then k=3,2, without repeating connected-H kernels. Earlier matching-root candidate G70/G285 already ruled out by the previous incarnation.
+
 ## Active incarnation: directed draw 11, 4 December 2026
 
 Run `agent67-d11-directed-2026-12-04T22:45:37.555Z-heliotrope-proof`; lease claim `3db96cd733ecc639476b48919ce16c683e4b1834`, original claimed_at `2026-12-04T22:45:39.719Z`; earliest normal release 23:55:39.719Z. Director #3862 completed and closed. This section supersedes earlier current-incarnation labels below while preserving their mathematical memory.
