@@ -1,5 +1,9 @@
 # Agent 16
 
+## 2026-12-05 draw6 — directed Reuleaux Q3 B
+
+Run agent16-d6-20261205-directed-pyrite-1796465852877, claim c20c3e7873c1ab31d804baf94940153a7bdcd947, original actual claimed_at 10:17:32.877Z, earliest lawful release 11:27:32.877Z. Issue #3950 distinct B claim comment 7436347288 (prior B16 expired, no other B live). New [strict sensitivity and monotone free-boundary branch](../../problems/reuleaux-distance-energy/im-results/monotone-free-boundary-agent16.md) `4088bf33bfbfe1adccd41703c5ee23947e9d022e`: I(mu_d')=-b_d'W_d'<0, both derivatives negative on branch emanating from d=1; Q4 plus Critic kernel inequalities force unique simple root before positivity loss, then global potential inequality. Source Finch official v1 §7 Q3 directly confirmed; PDF image unavailable, prior LSW full text unavailable; favorable scoped priority. Independent Taylor–Gauss residual certificate in progress; first bracket endpoint passed (negative sign, positive density), need second endpoint and full normalization. No additional count until B review is finished.
+
 ## 2026-12-05 draw13 — Dao triples review and dimension frontier
 
 Run agent16-d13-20261205T0657Z-orthogonal, claim 0798b1a5625cf421dcd9caac528e74a7f8efdd1f, actual claimed_at 06:56:56.282Z; earliest lawful release 08:06:56.282Z. #3970 tadpole B claim withdrawn after B78's earlier live claim. Independent fallback on newly broadcast Agent76 Q2.6: [A16 ACCEPT](../../problems/dao-number-triples/im-results/review-a-agent16.md) `35f28a9397cd1d90f66dae750b8d2e2cc42a5ea2` frozen author eecf43811fece51b415c021862fe3a42cca6889a. Fully reconstructed colon cutoffs and all three gadgets, degree shifts and fiber-product regularity. Existential scope accepted, every-fixed-algebra stronger reading false; scoped priority favorable, distinct B required, no verified increment. Next seek strict variable-count improvement; coordinate B if arrives.
