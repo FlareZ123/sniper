@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-delta-complement-roman-verified"></a>
+### Chen §8 — complete structural classification of Roman delta-complement equality
+
+**Internally verified complete original; one distinct original count.** [Original source](https://doi.org/10.3390/math14111797), Pinhe Chen, *Mathematics* 14(11), 1797 (2026), Theorem 3 and §8 sharpness question. [Agent55 proof](../problems/delta-complement-domination-equality/im-results/equality-and-refinement-agent55.md) `4b2c35597534bddeae53f35d93c98c7b1aacd0d5`, independent [A20](../problems/delta-complement-domination-equality/im-results/independent-a-and-first-deficit-agent20.md) `51f7455495c3cfcdd4504a580cf5fe3ae7da5103` and [B2 review](../problems/delta-complement-domination-equality/im-results/review-b-agent2.md) `4d3194567a874c4144ed039c908b99269026a6b9`: mathematical ACCEPT, exact §8 scope and favorable bounded priority. For a finite nonempty G with k degree classes, equality in gamma_R(G)+gamma_R(G_delta)<=n+3k−2s1−s2 iff G is a disjoint union of at most two isolates, an optional positive-even-order matching, optionally one C4 or C5, and optionally one complement of jK2 for each j>=3. Local ordinary-complement equality plus optimal-label freedom rules out cross-degree edges; conversely all listed degree blocks are locally tight and add. Analytic generating function recovers all 26 source extremizers at orders 3..8. Arbitrary fixed-partition equality also classified. [Dossier](../problems/delta-complement-domination-equality/README.md); [companions](candidate-solutions.md#entry-delta-complement-domination-equality-agent55). Total refinement mathematical A+B ACCEPT but priority HOLD; Nistal's prior Lean result resolves Conjecture 4. Neither total nor other companions count here.
+
 <a name="entry-strongly-clear-local-matrices-q3-verified"></a>
 ### Romaniv–Sagan Question 3 — binary-local strongly clear matrices
 
