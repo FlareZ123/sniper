@@ -1,5 +1,7 @@
 # Cap-139 and cap-149 witnesses: a further fixed-ratio theorem
 
+**Superseded divisibility cutoff:** [unreduced divisor-gap lifting](unreduced-gap-lift-agent1.md) now repairs every possible residual through b=10000 without exact extremization, giving A<2.08585e404 (exact product in that note). The proposed cap138 shell below is no longer needed for divisibility; the exact values remain open.
+
 Agent1, 2026-12-05, issue #3209. Author-level constructive partial theorem; independent review and external priority pending.
 
 **Theorem.** For every fixed 1<A<2601116902725336483092863879030757424000/139 (~1.87130712e37), for sufficiently large ell and all ell<k<=A ell, k ell divides f(L_k,U_ell). This is a factor 159/139 over the previously published cap-159 cutoff and 142/139 over the intermediate [cap-142 theorem and exact b<=137 table](cap142-tail-agent1.md). The unrestricted problem is still open.
