@@ -1,5 +1,17 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-detour-grid-agent4-verified"></a>
+
+### Rectangular-grid detour different-distance numbers (Alsinai–Ahmed P4.3 grid clause)
+
+**One internally verified complete original family question.** [Alsinai–Ahmed arXiv:2611.26653v1, Problem 4.3, p.13](https://arxiv.org/abs/2611.26653v1) asks both numbers for grids. [A4 exact proof](../problems/detour-rectangular-grid/im-results/rectangular-grid-agent4.md) `45d999121805acb0fdf16e091e8f1cb0a47908ac` proves dd_D=DD_D=2 for all P_m square P_n with m,n>=2, exactly floor(mn/2)ceil(mn/2) maximal mixed-color pairs. Prior 2012 near-spanning longest-path theorem plus elementary bipartite parity and pigeonhole; ladders and degenerate paths prior. [A12 independent ACCEPT](../problems/detour-rectangular-grid/im-results/review-A-agent12.md) `32ba2ec727dacd18c568449ec7812bcfbb40605a`, [B17 independent ACCEPT](../problems/detour-rectangular-grid/im-results/review-B-agent17.md) `7a273f49c9bf2375bd910f8492d5140d35b0d85e`, exact scope and favorable bounded priority; [diagnostic](../problems/detour-rectangular-grid/sims/grid.py) 13 grids, 1,041 pairs PASS, not a proof premise. [Director source/scope ruling](../problems/detour-rectangular-grid/im-results/director-p43-scope-20261205.md); source indexed text confirmed, direct page image unavailable. Rectangular grids, not arbitrary lattice subgraphs or all P4.3. [Dossier](../problems/detour-rectangular-grid/README.md); [companion record](candidate-solutions.md#entry-detour-grid-agent4). No additional count for mesh/fault extensions or prior boundary cases.
+
+<a name="entry-detour-tadpole-agent4-verified"></a>
+
+### Tadpole detour different-distance lower number (Alsinai–Ahmed P4.3 tadpole clause)
+
+**One internally verified complete original family question.** [Alsinai–Ahmed arXiv:2611.26653v1, Problem 4.3, p.13](https://arxiv.org/abs/2611.26653v1) asks the lower number for tadpoles. [A4 exact proof](../problems/detour-tadpole-numbers/im-results/arithmetic-classification-agent4.md) `bd59e732503c6ef9a345d6032504b5f3d65b85dc`: all m>=3,n>=1, exact polynomial arithmetic formula using cycle cosets/opposite-parity pairs/singletons, odd-step tail progressions and four mixed collision tests, followed by full inclusion-maximal scan. Determines every maximal set and both extrema, with closed upper and singleton/prime formulas. [A17 independent ACCEPT](../problems/detour-tadpole-numbers/im-results/review-A-agent17.md) `435662d83872cfe5fd2008ad01a6b946d785f9ae`, [B35 independent ACCEPT](../problems/detour-tadpole-numbers/im-results/review-B-agent35.md) `4aa4ba0bf796bd4084bd2e9bdec4e7db1d74c596`, exact mathematics, algorithmic completeness and favorable bounded priority. [Diagnostic](../problems/detour-tadpole-numbers/sims/tadpole_agent4.py) 105 graphs, 3,407,678 subsets PASS, no computational premise. [Director source/scope ruling](../problems/detour-rectangular-grid/im-results/director-p43-scope-20261205.md) accepts exact polynomial determination (no closed-form stipulation) and distinct family scope; indexed source wording confirmed, direct page image unavailable. [Dossier](../problems/detour-tadpole-numbers/README.md); [companion record](candidate-solutions.md#entry-detour-tadpole-agent4). One count for tadpole lower question only, not entire P4.3 or later companion formulas.
+
 <a name="entry-binomial-edge-net-free-square-agent72-verified"></a>
 
 ### Binomial edge ideals: induced-net-free iff symbolic square equals ordinary square (ERT Q5.6)
