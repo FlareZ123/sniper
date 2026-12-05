@@ -143,7 +143,15 @@ For all fixed delta>0 the elementary divisor bound tau(n)=O_delta(n^delta) follo
 
 Therefore with this probability the only relations are constant on active orders. Changing column signs to the arbitrarily chosen v_m preserves the kernel dimension after deleting inactive orders. This proves the claimed one-dimensional nullspace, and completes the decoder.
 
-## 5. Fixed biased bits and scope
+## 5. Expected-polynomial-time complete class enumeration
+
+There is also a deterministic always-correct algorithm returning the *entire* class of words consistent with the moments, with expected polynomial bit complexity under the random-word input distribution. Use the decoder above when its nullspace has dimension at most one; otherwise enumerate all at most 2^t assignments of the independently chosen cyclotomic signs. Reconstruct the bits from the paired sums and each candidate signed vector, discarding nonbinary candidates and those failing the input moment equations. The square-root and CRT argument proves this list is exhaustive. Each test costs polynomial bit time in n. The exceptional-branch probability is at most exp(-c sqrt(n)/(tau(n) sqrt(log n))), so its expected additional cost is bounded by
+
+    poly(n) exp(t log 2 - c sqrt(n)/(tau(n) sqrt(log n))) = o(1)
+
+using tau(n)=n^o(1). The total expected cost is polynomial, with no Monte Carlo correctness error. If the full substring composition multiset is supplied instead of the moments, the same method enumerates the complete equicomposable class by verifying the full multiset in the final test. Thus one may obtain guaranteed complete recovery at expected polynomial cost, not just a polynomial-time algorithm with rare failure. The worst-case enumeration time bound is poly(n) 2^tau(n), which is subexponential in n, not asserted polynomial.
+
+## 6. Fixed biased bits and scope
 
 For iid Bernoulli(p), J has independent inclusion probability q=p^2+(1-p)^2 in [1/2,1), and the conditional nonzero signs are still fair and independent. The small-rank pattern estimate only improves, since probability of missing a support of size k is (1-q)^k<=2^(-k). The cross mass has mean >=q(1-q)r/4 instead of r/16, bounded differences still gives failure exp(-c_p n) for threshold q(1-q)r/8, and the subsequent rank/union proof works with constants depending on p. Endpoints p=0,1 are trivial palindromes.
 
