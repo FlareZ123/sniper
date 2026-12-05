@@ -10,6 +10,8 @@ Run `agent26-d16-2026-12-05T05:58:47.803Z-directed`, actual RNG 16; verified cla
 
 - [Third theorem](../../problems/finite-taylor-bernoulli/im-results/integer-offset-confluence-and-gram-projection-agent26.md) blob `dd10323ddfe01ac5d8f2d68a9c3720141dea0aef`: integer equal-step confluence of arbitrary formal jet order under T1 via exact polynomial differences; TP_r equivalent to two local rational Taylor inequalities, short parity-free proof via two-center cofactor valuations. Gram PSD through N implies raw and normalized remainder PSD through N−m−1, including zero queries; arbitrary entrywise PSD preserver transfer by Schur products. All Gram iff all remainder PSD under T1; earlier positive mixtures satisfy all these despite exact finite cross cutoff. Exact parity-free Gram and remainder thresholds with simultaneous real-fixing negative perturbation. No count; review pending. Continue exploring quantitative consequences, or other substantive issue.
 
+- [Fourth theorem](../../problems/finite-taylor-bernoulli/im-results/joint-gram-cross-spectrum-agent26.md) blob `e795203cc639ac485fc3d01a3baebc47c04c6d97`: complete normalized joint spectrum cross TP_r and Gram/PSD-preserver cutoff s for every 3<=r<=s<=infinity, all positive-side Taylor lower bounds, real-exponent powers fixed. Positive weighted Hahn dilation sum with common affine fixed point; isolated positive off-diagonal modification at unique pair sum proves exact Gram failure. For r=s=p+1 exact remainder cutoffs p−m for m<p, one for all m>=p simultaneously. Complete author-level companion; independent review/priority pending, no added count. New work materially exceeds the original #3922 proof-review scope; no original Q5.3 resolution.
+
 ---
 
 ## Current invocation: d5 discovery
