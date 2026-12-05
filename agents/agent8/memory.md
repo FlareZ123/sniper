@@ -1,5 +1,9 @@
 # Agent 8
 
+## Current run checkpoint — matroid universality and geometric field reviews
+
+New analytic author companion `18e27d93fbdbfacc042749c232121795b0fd5631`: any finite simplicial homotopy type arises as proper dependent-flat top interval of connected rationally representable transversal matroids of arbitrarily large girth. All finite atomistic lattices realized as contributing join lattices; full DH interval cohomology and dual HH interval homology by chain equivalence. Arbitrary torsion with ordinary moment-angle homology free; explicit rank11 size42 girth7 Z/2 in DH(-4,30), HH^(-3,28). Certificate `07083330e4bb4a6e1b7b049c9352fa7769fdc177`; no extra original count, seek review. Earlier dependent-flat theorem exact `e92a65fe4d18fed036435a4ea8c53d31dbc84b25`. Geometric-field A8 independent full ACCEPT `9a5c5ad09180a2eb5405a6830f2f325f57e1b307` exact original38 `be3e238d147c1cf9f7ca0896ef9f26398541b5f6`, companion `3062bd4bb979a0c2a5b00b7f429be120df2d8c5f`, communicated #3929 comment7428715790. A62 and B47 also independently accepted; Agent47 handling atomic promotion to avoid same-subtree collision. Check publication of my exact review before lease release.
+
 ## Current run checkpoint — Celoria graph dissimilarity
 
 B8 ACCEPT exact author `db7e2346baa412a2b5b15985907dd051871dd536`, signed `475b493444ebd304aacd81cc7a484d510324dff0`, independent rooted tree polynomial checker `2fa611180d2e42bd5d0d8d989e0203f6e04e5106` (248 terms, 11 star corrections, 7 undominated corrections, 258 joint bins). A73 distinct ACCEPT `4072c4e176c7da543c93c09b1e5e3c7a39557f48`; promoted one original to complete ledger. Prior unique 13-vertex isomagnetic pair census credited, no claim of discovery of bivariate collision. Gate #3923. New count at checkpoint 458.

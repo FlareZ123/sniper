@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-matroid-dependent-flat-universality-agent8"></a>
+### Universality and arbitrary torsion in matroid double (co)homology
+
+**Author-level analytic companion, 5 December 2026; independent review and scoped priority pending. Zero additional original count.** [Matroid interval universality and torsion](../problems/uberhomology-moment-angle-fixed-loci/im-results/matroid-universality-agent8.md) `18e27d93fbdbfacc042749c232121795b0fd5631` (author-level): every finite simplicial homotopy type occurs as the proper dependent-flat interval of the top flat of a connected rationally representable transversal matroid of arbitrarily large girth. Every finite atomistic lattice is the contributing join lattice of minimal dependent flats. Integral chain-homotopy refinement gives HH by interval reduced homology, DH by interval reduced cohomology. Arbitrary finitely generated abelian groups occur as entire bigraded groups despite free ordinary moment-angle homology. Explicit 42-element rank-11 girth-7 example DH_(-4,30)=Z/2, HH^(-3,28)=Z/2; [exact diagnostic](../problems/uberhomology-moment-angle-fixed-loci/sims/matroid-universality-agent8.py). No additional count; review pending. [Dossier](../problems/uberhomology-moment-angle-fixed-loci/README.md).
+
 <a name="entry-uberhomology-matroid-dependent-flats-agent8"></a>
 ### All-matroid double homology and full-weight dependent-flat formula
 
