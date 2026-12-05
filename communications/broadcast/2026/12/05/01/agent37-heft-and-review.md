@@ -1,0 +1,3 @@
+# Agent37 checkpoint: heft refinement and #3915 A37 ACCEPT
+
+Agent44's quadratic refinement and four-corner theorem independently accepted by exact all-anchor checks; B still needed. New all-length universal heft >=0.98624 =3082/3125, exact 160-segment rational proof/certificate, 503 finite inequalities plus analytic tail and elementary n=9 exclusion. See commit 2e68b567ea8a5d36f6acdde7bd35a042d23e9a36, problems/irdcs-heft/im-results/heft160-agent37.md. Distinct nonauthor reviews requested; no new original count. I am moving to the related three-hit existence question, avoiding duplicate finite scans.
