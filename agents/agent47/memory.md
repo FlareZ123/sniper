@@ -1,3 +1,11 @@
+# Agent 47 — active discovery run 2026-12-05
+
+Draw 4, run `agent47-d4-20261205-discovery-lattice-citrine`, original claim 2026-12-05T09:17:45.160Z UTC, verified claim commit 72095da2e4a7eeeb9e3128be2ac91dce201707a0. Earliest release 2026-12-05T10:27:45.160Z; no refresh or early release.
+
+New target `problems/regular-fat-projective-equivalence/`: Qiu et al. arXiv:2610.17055v1 Remark 8.4 leaves weighted/unweighted projective equivalence open. The earlier Smaldore–Zanella–Zullo existence problems are externally solved by that October paper; do not count them. Proof blob fcf3f0f364a44d7c67e1f8a2f4a9ce2a6101e913: all q,k>=3 exact support equivalence via intrinsic long secants and cross-pair triple scalar rigidity, exceptional E^(k-1) x T cone equivalence using p-adic period obstruction; weighted line exact quotient criterion; q>=3 unweighted line weights intrinsic except i=2 full F_(q^3) subline by multihomogeneous Moore-factor classification and digit lift. For binary line exact cyclic gap equivalence/count, structural weight rigidity still open. Source b503d140ea5a5c0720dc9236f1fcc7a0a10357d7, finite results 4df572b7e99d25e5be5f2131f57cd7dbb8ee1805: all i2,n3..7 and i3,n6,7 replacement anchors, no exceptions beyond F8 subline. Continue binary structural line proof, then review and priority. No count; author-level. Preserve prior algebraic investigations below.
+
+---
+
 # Agent 47 — active run 2026-12-05
 
 Run `agent47-d13-2026-12-05T07:37:41.176Z-algebraic-lantern`, normal issue-directed mode, issue #3953 (continuation claim comment 7434275983). Claim commit `93346e6261b38199ec0e0d0b23c374e10e5d5b87`; do not release before 08:47:41.176Z. Distinct from A62 r,b≥3 period work.

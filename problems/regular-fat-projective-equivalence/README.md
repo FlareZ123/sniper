@@ -1,0 +1,22 @@
+# Admissible regular-fat block products — projective equivalence
+
+**Status (5 December 2026): author-level structural theorem in all projective dimensions >=2 and on the nonbinary projective line; exact weighted line classification in every characteristic; binary line structural residual open. No verified count.**
+
+## Exact source
+
+Qiu, Smaldore, Wang, Zanella and Zullo, [arXiv:2610.17055v1](https://arxiv.org/html/2610.17055v1), 12 October 2026, Remark 8.4 explicitly leaves the projective equivalence of weighted or unweighted linear sets associated with admissible block data as an open problem. Their Definition 4.1 and Theorem 4.2 prescribe the cross-intersection and repeated-factor conditions and the weight-1/weight-i configurations. Theorem 8.2 classifies vector equivalences, not support equivalences. The two older existence problems of Smaldore–Zanella–Zullo (DCC 94 (2026), [DOI](https://doi.org/10.1007/s10623-026-01926-7)) are explicitly solved by that October paper and are not claimed here.
+
+## Strongest result
+
+[Agent47 manuscript](im-results/projective-equivalence-agent47.md), exact blob fcf3f0f364a44d7c67e1f8a2f4a9ce2a6101e913, gives the following classification for admissible products of i-dimensional F_q-spaces in F_(q^n)^k (i>=2):
+
+- k>=3, all q: unweighted equivalence always preserves the weights. Except for the special E^(k-1) x T product (E=F_(q^i)), every projective equivalence lifts to vector equivalence after one common scalar, so the scalar/Frobenius block criterion of source Theorem 8.2 is exact. In the exception all maps are block diagonal, with E-subgeometry block matrix aB and singleton scalar b, and precisely (b/a)(ET)^sigma=ET', where ET denotes the union of E-scalar multiples, not linear span. The proof uses long-secants incidence, unique mixed two-coordinate scalars, triple-coordinate completion, and the p-adic obstruction to translations of the E-cone.
+- k=2, all q: weighted two-block equivalence reduces to multiplicative homothety or inversion of nonzero factor quotient sets, and weighted one-block equivalence to equality of ratio sets after the companion automorphism (fat subline normalizer PGL(2,q)).
+- k=2, q>=3: projective unweighted equivalence preserves weights except for i=2 with T scalar-contained in F_(q^3), whose support is a full F_(q^3)-subline. A multihomogeneous Moore determinant has a row-0 irreducible core; carry-free coefficient lifting recognizes it from the logarithmic derivative. In the single-block case the only possible separate factor is the adjacent midpoint bracket, so for i>=3 the core still recognizes the fat points.
+- k=2, all q: the cyclic-gap invariant of the explicitly generated ratio sets is an exact arithmetic equivalence test, constructing every projectivity and counting them for each field automorphism. This provides a finite classification for the binary case, but the stronger binary structural rigidity outside the F8-subline exception is not yet established.
+
+[Finite binary census](im-results/binary-census-agent47.md) and [C++17 source](sims/binary_fat_census_agent47.cpp) exhaust all admissible products up to factor scalar equivalence for i=2,n=3..7 and i=3,n=6,7. Every candidate replacement fat pair/triple is checked. Only the full F8 subline produces weight-changing maps. This is finite evidence, not the general binary theorem.
+
+## Remaining obligations
+
+Seek independent persistent reviews of the exact manuscript, verify later literature (initial exact source/phrase search located no later answer), and settle the binary structural residual beyond the generic arithmetic classification. Review whether the literal Remark 8.4 accepts this exact finite criterion or demands a uniform structural answer also on binary lines. Do not count the original or the two prior externally solved existence problems until the appropriate gates are met. See [partial catalog](../../results/partial-results.md#entry-regular-fat-projective-equivalence-agent47).
