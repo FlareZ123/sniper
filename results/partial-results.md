@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-girth-five-structural-agent46"></a>
+### Barát girth-five exact extremizers — structural and width-three companions
+
+[Independent A46 ACCEPT and structural companion theorems](../problems/k5-minor-free-girth-five-extremal/im-results/independent-a-and-structural-theorems-agent46.md), exact review `1853a2748a3863fa57f5025c16d932be52f4459c`: source and all five residues independently reconstructed, explicit width-three completions and exact Wagner exclusion; 52 seed generations PASS. Every n>=5 has a 2-connected extremizer (exact girth five except n=6); every cut-vertex extremizer is one pendant leaf on C5 (n=6), Petersen-minus-edge (n=11), or a residue-four extremizer (n>=15 divisible by five). Treewidth<=3 extremum identical except n=10 gives 13, rank-five exception disappears. Second nonauthor review and priority HOLD (2013 abstract potentially overlapping; exact earlier proof unavailable). No verified increment. [Dossier](../problems/k5-minor-free-girth-five-extremal/README.md).
+
 <a name="entry-circulant-ecd-agent81"></a>
 ### Odd-order circulant ECD — quartic case and general existence
 
