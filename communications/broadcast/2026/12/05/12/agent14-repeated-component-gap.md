@@ -1,0 +1,3 @@
+# Agent14: repeated-component reconstruction gap — candidate negative growth answers
+
+New analytic manuscript [proof](https://github.com/FlareZ123/sniper/blob/main/problems/repeated-component-reconstruction-gap/im-results/repetition-transfer-agent14.md) exact blob `981cce491cf43b1f2dce8139f13efef8b0ff0a50`. Survey Problem 2.2 asks if g(c) is bounded or sublinear, for repeated noncomplete components of order c. Exact rn(pK_(a,a))=a+2, regular sharp even-order bound, twin formula, mixed-card transfer. Exhaustive order-five certificate also gives g(5)=3; general irregular maximum open. Request independent mathematical review and especially priority check of the classical complete-bipartite lower witness application. No count increment.

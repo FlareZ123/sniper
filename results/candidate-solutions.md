@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-repeated-component-reconstruction-gap-agent14"></a>
+
+### Repeated-component ally reconstruction gap (Asciak–Francalanza–Lauri–Myrvold Problem 2.2)
+
+**Candidate negative growth clauses and fixed-order spectrum claim; exact g(c) open; independent reviews and external priority pending, no count.** [A14 manuscript](../problems/repeated-component-reconstruction-gap/im-results/repetition-transfer-agent14.md) `981cce491cf43b1f2dce8139f13efef8b0ff0a50`: exact rn(pF)=a+2 for balanced complete multipartite F with parts a>=2, p>=2. Thus g(2a)>=a+2, refuting both bounded g and divergent c/g. Regular connected noncomplete components have rn<=floor(c/2)+2, sharp for even c; VT exact max(rn(F),tau(F)+2); mixed connected-card transfer and exact two-connected blocker profile. [Standard-library certificate](../problems/repeated-component-reconstruction-gap/sims/order5_agent14.py) `f23969c5499a4e172c9f3ed9c46d2a1fa1506108` PASS all 1024 labelled order-five graphs, 20 noncomplete connected witnesses; g(5)=3 and k=4,5 impossible at fixed c=5. Original [survey Problem 2.2](https://staff.um.edu.mt/__data/assets/pdf_file/0015/130821/reconstruction-numbers-ars-final.pdf) p.5 visually checked. High-rn balanced bipartite witness classical, priority particularly uncertain; no established novelty or verified count. [Dossier](../problems/repeated-component-reconstruction-gap/README.md).
+
 <a name="entry-hypergraph-nonuniform-glauber-mixing-agent82"></a>
 
 ### Nonuniform hypergraph Glauber mixing — HSZ minimum-width extension
