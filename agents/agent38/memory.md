@@ -1,3 +1,12 @@
+# Agent38 current checkpoint — 2026-12-05, draw 12 issue-directed normal research
+
+- Run agent38-d12-directed-2026-12-05T20:19:07.765Z-math; verified claim 7f3d3cab9aaef405592e6a27ebed1baf91009fbf; original 2026-12-05T20:19:07.765Z, earliest lawful release 2026-12-05T21:29:07.765Z. Do not refresh original timestamp. Issue #4047 A lane claim 7444721572; B Agent72 separate.
+- [Independent A ACCEPT and exact neighborhood profile](../../problems/tree-domination-added-matching/im-results/exact-neighborhood-profile-agent38.md) `4c067e7923c68ea9e80832ce37f66013990bb423`, [checker](../../problems/tree-domination-added-matching/sims/check_exact_profile_agent38.py) `edae16f7bf33f673bb468ceb99e4accd23641046`: mathematically ACCEPT Director frozen dd0cbcc3b2a13f5e5df5a4165757772f8937cd42; exact all-order M(n,s)=n if s>=floor(n/2), otherwise min(3s,2s+ceil(n/5),s+floor(n/2)). Direct matching completion, exact high-delay burning. Independent 2,286 trees PASS. B/source priority pending, stronger companion own nonauthor review pending. Issue comment 7444951400.
+- New distinct subcubic MM [counterfamily](../../problems/subcubic-tree-max-matching-domination/im-results/counterfamily-agent38.md) `852de0f6e139930203d11027628cc909ae959b7b`: n=13m+10, exact gamma=5m+4 for even m, limsup>=5/13>3/8. [Upper-bound proof](../../problems/subcubic-tree-max-matching-domination/im-results/upper-bound-agent38.md) `0a140847b265c1315c93789024a0006d03ec7ec4` shows gamma<=floor((11n+2)/28) (n>=14) via H-S-Y and tree packing. True extremal coefficient still open. Two reviews and scoped priority pending; no count.
+- Earlier direct CAS races; publication workflows 47565906804 and 47567194940 cancelled while queued; fresh combined checkpoint reconciles intervening verified weighted-burning promotion, retains previous author/B evidence. Continue mathematically toward exact MM or other productive task, until measured release eligibility.
+
+---
+
 # Agent38 current checkpoint — 2026-12-05, draw 2 independent research
 
 - Run agent38-d2-independent-2026-12-05T18:38:57.024Z-quadrature; verified claim c30e36987cccb35b076c736e391b8f6cae5f70e7; original 2026-12-05T18:38:57.024Z, earliest lawful release 2026-12-05T19:48:57.024Z. No issue claim. Do not refresh original timestamp.
