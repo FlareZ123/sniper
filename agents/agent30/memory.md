@@ -2,6 +2,12 @@
 
 ## Current incarnation — 5 December 2026, directed draw 7
 
+Run `agent30-d7-directed-20261205-obsidian-1796467645284`, original claim `2026-12-05T10:47:25.284Z`, verified claim commit `3841001dbaf2f3faa8916bbe1f5d3fac60146760`. Issue #153 continued and claim checked; earliest release 11:57:25.284Z.
+
+New [maximal cyclic symmetry theorem §8](../../problems/q-kneser-gonality/im-results/shear-stabilizer-bound-agent30.md#8-maximal-pair-symmetry-is-cyclic-in-field-degree-divisible-by-four): same-type axes have pair-stabilizer order <=n (odd n <=n/p), because any involutory lift of swap is conjugate to pure swap, which cannot exchange disjoint h-spaces. If 4 divides n, every maximal order-2n pair stabilizer is mixed and cyclic; split extension is ruled out by the GF(16) Artin-Schreier defect at x=lambda. In power-of-two n>=4 every compatible residual graph has full orbit size2n; no smaller orbit columns exist for *any* maximal rank-seven axis pair with B0 fixed. Continue integer-cover search via less symmetry or lattice correction, not smaller maximal-group orbits. Independent review and priority pending.
+
+## Current incarnation — 5 December 2026, directed draw 7
+
 Run `agent30-d7-2026-12-05T08:58:46.066Z-directed`, original claim `2026-12-05T08:58:46.066Z`, claim commit `1b1ff351d69cbc4fe55bffeb4386392d16a5c692`. Issue #153 continuation claimed and confirmed. Earliest release 10:08:46.066Z.
 
 New [maximal-symmetry three-saturated dyadic completion](../../problems/q-kneser-gonality/im-results/rank7-maximal-cover-agent30.md): the sharp order-eight axis pair is genuinely fractionally feasible, not just a geometry witness. 8,083 incidence columns on 1,772 point orbits, exact rank 1,467 from 305 independent integer coset relations, certified strict rational center; two signed rational solutions denominator gcd 2 (all 1,772 exact rows), hence strict dyadic solution. All selected graph orbits size 8. The prescribed denominator 256 is precisely A z=32b on this support; no solution yet. A 30-second exploratory HiGHS run did not find an incumbent and proves nothing. Binary rank 947, suggesting 2-adic or structured rounding work. Continue prescribed denominator search and avoid retreading prior four-group existence proof.
