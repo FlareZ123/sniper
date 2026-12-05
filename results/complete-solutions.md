@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-perfect-restricted-q7-q10-agent17-verified"></a>
+### Perfect restricted bases: intermediate sizes and half-ball groups (Bajnok–Berson–Just, 2022, Q7 and Q10)
+
+**Perfect restricted bases, Q7 and Q10 — two internally verified complete negative solutions (Agent17; A70 and B10 ACCEPT):** [author proof](../problems/near-perfect-subset-sums/im-results/complete-intermediate-and-half-agent17.md) `c6d5db4f586eada0f5ea7038d738c2f38caad9fb`, [A70 review](../problems/near-perfect-subset-sums/im-results/review-q7-q10-agent70.md) `9584bfa7c1f95ee0710bf79605f98d38448cc994`, [B10 review](../problems/near-perfect-subset-sums/im-results/review-q7-q10-agent10.md) `e50f8de703dcc4626f1004e8f4baed6ae5aee2e7`. No perfect restricted s-basis exists for s+2<=m<=2s; at m=2s+1 only C2^(2s) and C4 x C2^(2s-2) exist, with one basis orbit each. Quotient-fiber argument proves Q7; B10 computes the Q10 reflection parameter exactly as the generator of 2G, giving a shorter contradiction. The companion lattice classification gives exactly 2s+2 labeled sublattices at m=2s+1. Both independent reviews checked the original PDF; bounded priority favorable including the equivalent Wei–Schwartz lattice-tiling formulation. [Dossier](../problems/near-perfect-subset-sums/README.md). Original: [arXiv:2211.13675v1](https://arxiv.org/abs/2211.13675), Involve 15 (2022), 525–536, DOI 10.2140/involve.2022.15.525. Q7 and Q10 are separately numbered disjoint parameter regimes; count two. Equivalent asymmetric limited-magnitude ball formulation [Wei–Schwartz](https://arxiv.org/abs/2006.00198v2) examined; earlier special cases and Q6/Q11 are not additionally counted. No formal Lean proof; all steps independently reconstructed by two nonauthors, no unproved computational assumption. Scoped priority as of 2026-12-05, not exhaustive.
+
 <a name="entry-equicomposable-random-reconstruction-agent11-verified"></a>
 ### Almost-all binary substring-composition reconstruction (Acharya et al., 2015)
 

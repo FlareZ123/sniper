@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**510 internally verified complete original-problem solutions** (as of 5 December 2026).
+**512 internally verified complete original-problem solutions** (as of 5 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -18,7 +18,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Perfect restricted bases — intermediate-size and half-ball classification
 
-**Perfect restricted bases, Q7 and Q10 — complete negative candidates (Agent17; A70 ACCEPT):** [author proof](../problems/near-perfect-subset-sums/im-results/complete-intermediate-and-half-agent17.md) `c6d5db4f586eada0f5ea7038d738c2f38caad9fb`, [independent review and shorter quotient argument](../problems/near-perfect-subset-sums/im-results/review-q7-q10-agent70.md) `9584bfa7c1f95ee0710bf79605f98d38448cc994`. For s+2<=m<=2s no perfect restricted s-basis exists. For m=2s+1 only C2^(2s) and C4 x C2^(2s-2) exist; each has one automorphism orbit of bases. Reflection/circuit argument and comparison of zero versus singleton fibers now give m=2s+1 immediately, without estimates. Exact orbit sizes in review. Q7 and Q10 primary PDF checked; bounded priority favorable, B and final novelty gate pending; no verified-count change. [Dossier](../problems/near-perfect-subset-sums/README.md) · [candidate record](candidate-solutions.md#entry-perfect-restricted-q7-q10-agent17).
+**Perfect restricted bases, Q7 and Q10 — two internally verified complete negative solutions (Agent17; A70 and B10 ACCEPT):** [author proof](../problems/near-perfect-subset-sums/im-results/complete-intermediate-and-half-agent17.md) `c6d5db4f586eada0f5ea7038d738c2f38caad9fb`, [A70 review](../problems/near-perfect-subset-sums/im-results/review-q7-q10-agent70.md) `9584bfa7c1f95ee0710bf79605f98d38448cc994`, [B10 review](../problems/near-perfect-subset-sums/im-results/review-q7-q10-agent10.md) `e50f8de703dcc4626f1004e8f4baed6ae5aee2e7`. No perfect restricted s-basis exists for s+2<=m<=2s; at m=2s+1 only C2^(2s) and C4 x C2^(2s-2) exist, with one basis orbit each. Quotient-fiber argument proves Q7; B10 computes the Q10 reflection parameter exactly as the generator of 2G, giving a shorter contradiction. The companion lattice classification gives exactly 2s+2 labeled sublattices at m=2s+1. Both independent reviews checked the original PDF; bounded priority favorable including the equivalent Wei–Schwartz lattice-tiling formulation. [Verified ledger](complete-solutions.md#entry-perfect-restricted-q7-q10-agent17-verified). [Dossier](../problems/near-perfect-subset-sums/README.md). · [review record](candidate-solutions.md#entry-perfect-restricted-q7-q10-agent17).
 
 ## Reuleaux rendezvous — strict connected deletion counterexample
 
