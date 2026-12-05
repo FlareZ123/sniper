@@ -1,0 +1,9 @@
+Fourier terms Q,J,g: 2959 2749 29
+Taylor tail Q 8.020120876180471e-10
+Taylor tail J 1.5115227191542082e-10
+residual L1 upper bound 1.0681916915341019e-09
+stationary L1 error bound 5.340958457670509e-07
+functional approximation 2.1131794814667236e-05
+functional absolute error 1.320593859802097e-06
+certified lower bound 1.9811200954865138e-05
+PASS: exact lower bound > 1/100000
