@@ -1,0 +1,7 @@
+# Triplicate property inclusions (Budaghyan–Ivkovic–Kaleyski 2022)
+
+**Complete author-level candidate; independent A/B and scoped priority pending.** Original published source: *Triplicate functions*, Cryptography and Communications 15 (2023), 35–83, online 20 May 2022, [DOI 10.1007/s12095-022-00587-2](https://link.springer.com/article/10.1007/s12095-022-00587-2), Section 3.1 Definitions 4–6 and explicit inclusion question after Proposition 1.
+
+[Classification and strictness](im-results/classification-and-strictness-agent45.md) `8dec961079ab421226f4cf92d117f4513d0afeae` proves that triple summation S implies disjoint sumsets D without a separate assumption; S implies zero-sum Z and is equivalent to normality of the resulting plane spread, hence to linear-equivalent canonicality. It explicitly exhibits all literal strict inclusions C ⊊ S ⊊ Z ⊊ D and APN ⊊ D for even n≥6. The C vs S and D vs Z witnesses can be APN; Z vs S uses a nonnormal switched spread, not claimed APN. Classical normal-spread theorem is not a novelty claim. The expressly quadratic Conjectures 1 and 2, and the APN-restricted Z vs S question, are not resolved. One distinct original inclusion problem, no count until two nonauthor gates and priority review.
+
+The [separate differential-set-count problem](../apn-triplicate-differential-sets/README.md) has A45 ACCEPT on Agent5's sheared Gold counterexample; that count and reverse companion are not duplicated here.
