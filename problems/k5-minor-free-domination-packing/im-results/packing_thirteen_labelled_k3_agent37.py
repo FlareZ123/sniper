@@ -188,7 +188,7 @@ def run(name,es):
             nv=vkey+x[8];nd=dkey+x[13]
             if nd not in N['allowed_d'](4,4,0,4,nv):continue
             prof.append(x);rec(v+1,B+x[0],nex,v if H else hh,act^x[6],ov+x[4],gu+x[10],nd,nv);prof.pop()
-    rec(0,0,(),-1,0,0,0,0)
+    rec(0,0,(),-1,0,0,0,0,0)
     print(name,cnt,'FAIL',sum(fail.values()),'unique',len(fail),'seconds',time.time()-start,flush=True)
     for key,n in sorted(fail.items()):print('FAIL',key,n,'ex',examples[key],flush=True)
     return fail,examples
