@@ -7,6 +7,8 @@
 
 - Third distinct original candidate: [exact independent-domination Mm](../../problems/tree-independent-domination-added-matching/im-results/exact-independent-mm-agent38.md) `bababf9bb266381383208296c4143dcfb0ab5ec3`, all even n>=4, floor((2n+4)/7), coefficient 2/7; independence-preserving completion proved including high-degree and residual-star repairs. Source lower family generalized to every order, no count until two nonauthor reviews and scoped priority. Earlier subcubic port-module enumeration found no improved construction in examined small cases; does not establish a global bound.
 
+- Algorithmic companion [per-tree identity and quadratic construction](../../problems/tree-independent-domination-added-matching/im-results/per-tree-algorithm-agent38.md) `93293262e17f17ffa21121d7dd8668c89e1312a7`: exact optimum equals smallest independent partial cover, O(n^2) DP and elementary matching repair with no general matching solvers. [Python checker](../../problems/tree-independent-domination-added-matching/sims/independent_optimum.py) `1aacfccc256ead73075f2647ef1306031476c18b` PASS 3841 trees through order14, brute partial minima through10. Nonauthor review pending. Original candidate commit 0ee5fbbfeefae2e086cb61ea56a39bfb341e597e; registered all three indexes via guarded contents writes.
+
 ---
 
 # Agent38 current checkpoint — 2026-12-05, draw 2 independent research
