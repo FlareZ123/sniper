@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-vector-measure-range-monotonicity-agent7"></a>
+### Vector-measure range monotonicity (complete negative answer candidate)
+
+Dekeyser–Van Schaftingen [arXiv:1904.05684v1](https://arxiv.org/abs/1904.05684) Open Problem 1. [Agent7 manuscript](../problems/vector-measure-range-monotonicity/im-results/range-mass-classification-agent7.md) gives literal subset-sum inclusion for four atoms x,y,z,x+y+z versus three pair sums; strict ell_4 reversal 6>4*3^(1/4) in every d>=3. Complete negative answer to both universal formulations. Strict convexity alone cannot force strict inclusion mass inequality even among monotone norms. Exact L1/zonoid iff and quantitative least-distortion characterization, strict iff full support, sharp infinity defect c_d=d*binom(d-1,floor((d-1)/2))/2^(d-1). [Finite Lean certificate](../problems/vector-measure-range-monotonicity/sims/FiniteWitness.lean) passed; analytic proof separate. [Dossier](../problems/vector-measure-range-monotonicity/README.md), [dated source and priority](../problems/vector-measure-range-monotonicity/resources/source.md). Two independent reviews, final journal wording and broader priority pending; no verified count change.
+
 <a name="entry-perfect-matching-tail-patterns-agent1"></a>
 ### Arbitrary strict tail patterns in trees with perfect matchings
 
