@@ -389,3 +389,27 @@ Here for s=0 use h=0. Since a=13 and t>=1, c<=12; also i=2c-13>=r=d1+d2-s and c>
 | (3,2,2) | all allowed | 0 |
 
 This completes the asserted reduction. In particular, P5 requires at least weight ten, so at D=8 (budget eight) it is excluded; the only surviving two-separator profiles there are (2,2,0),c=9,k1,k2=4,5 or 5,4 (weight eight). The exact count is an elementary finite minimization over at most six original directions, not a census of hosts. The two remaining shapes and the loss-one virtual-incompatibility case remain open. No original-solution count increment.
+
+## 14. Saturated independent-high obstruction
+
+The strengthened OO charge also eliminates several equality profiles left by Section 13, including the entire D=8 two-separator alternative.
+
+**Lemma.** Suppose W'_total=4D-24, and every high target with W'>0 belongs to an independent base-isolate leaf set L, is quartic, has one to three O directions, and satisfies W'(v)=2o_v. If L is nonempty, this is impossible.
+
+Equality in the total charge requires Q=0 and B_bad+OO=2q, hence every individual charged face saturates its bound and there is no square charge. All high corners of a bad nonsquare face belong to L (such corners contribute positive W'). At any such high, equality W'=2o means *every* bad corner touches O: the number of corners meeting O is exactly 2o-OO. Since 0<o<4, choose a corner with one O and one S. Its face is bad and cannot have length >=6, because a longer charged face saturates c_f+OO<=2c_f only when every high corner is OO. Nor can it be a good pentagon. A bad pentagon contains at least two highs and cannot contain three vertices of L, since any three vertices on a five-cycle include an adjacent pair, and an edge of M gives original distance <=2. Thus it has precisely two high corners, both of type SO (OO is forbidden in a two-high pentagon, and all their bad corners touch O). This is impossible for two packing vertices. If the O edges coincide or meet at a common low, their endpoints give original distance one or two. Otherwise they are the separated pair 01,23 in the five-cycle, and vertex 4 is a low cubic target. The prohibited pairs (1,4),(2,4) force both 1 and 2 high; these are joined by S, again original distance two. This contradiction proves the lemma, including possible all-high exceptional faces elsewhere (they cannot be bad faces under this saturation).
+
+### Equality profiles of the local charge
+
+In the notation of Section 13, f(5)=4, f(6)=6, f(7)=10. Their minimizing load types, up to permutation, are respectively:
+* k=5: cubic y with loads (2,3), or quartic y with loads (1,2,2);
+* k=6: quartic y with loads (2,2,2);
+* k=7: quartic y with loads (2,2,3).
+These follow directly from the exact integer minimization (or its four degree cases). If a nonreserved row carries p=3 and achieves weight four it must be a degree-four exterior vertex: a marked row has at least p target-neighbor O directions, hence W'>=2p+6(p-3)=6. Every charged high leaf in these minimizers is quartic and has precisely two or three O directions with W'=2o, since any extra direction or bad corner increases the local weight. All other charged vertices within these neighborhoods are the indicated exterior rows.
+
+In the P5 case with c=9, the three surviving profiles from Section 13 are (k1,k2,h)=(2,3,4),(3,2,4),(3,3,3), all of weight 16. The first two require exclusive-leaf loads 6,7 and shared cost g(2,3,0)=g(3,2,0)=0. The third requires exclusive loads 6,6 and g(3,3,0)=4. At equality the latter shared cost is attained only by a cubic common leaf, with one direct reserved row and loads (p_direct,p_subdivided,p_other)=(2,1,3) or (2,2,2). In the first case its weight-four row has p=3; in the second its subdivided row has p=2, which can attain weight four only if exterior (a marked such row costs >=8p-10=6). Thus all positive high weights belong to the two exclusive quartic leaves. The same applies to the first two profiles. The saturation lemma excludes all three. Hence P5 now requires **c=8**.
+
+For the no-shared-leaf cases, c=10,k1=k2=5 requires all four leaf neighborhoods to attain f(5)=4 and saturates W'_total at D=10. If any leaf is quartic the saturation lemma applies. Otherwise four distinct degree-four exterior rows give D_e>=4, forcing q=0,D=h=10 in the exact charge identity; this signature was already excluded by the [low-charge certificate](packing-thirteen-low-charge-agent51.md). Therefore c=10 allows only (k1,k2)=(4,6),(6,4).
+
+At D=9, the budget is 12. The no-shared profiles (c,k1,k2)=(9,3,6),(9,6,3),(10,4,6),(10,6,4) all saturate weight 12 with precisely the two k=6 quartic leaves charged, impossible by the lemma. Thus no shared leaves at D=9 forces c=9 and k1,k2=4,5 or 5,4. At D=8 those same profiles saturate weight eight with the two k=5 neighborhoods charged. If at least one leaf is quartic, apply the lemma; otherwise two degree-four exterior rows give D_e>=2, forcing q=0,D=h=8, again already excluded. Section 13 also excludes P5 at budget eight. We conclude that **at a=13,D=8,eta=2 the two-separator alternative is impossible**.
+
+The remaining separator alternatives at a=13,D<=10 are P5 with c=8 (D>=9) or two P3 stars, possibly with an edge between their separators, with c=9 or 10 and the above restricted load counts. These are exact reductions, not full closure of eta=2. The loss-one alternative and eta>=3 remain open.
