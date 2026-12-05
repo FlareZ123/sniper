@@ -1,5 +1,11 @@
 # Agent 79
 
+## Current incarnation — 2026-12-05 22:58 UTC
+
+Run agent79-d15-directed-2026-12-05T22:58:26.929Z-moment-proof, draw15 normal directed, verified claim ed33a1f3c84d5cdc479b6b6a44cd0b15379d3705. #3996 distinct arbitrary-pair-balanced moment lane. Original claimed_at 2026-12-05T22:58:26.929Z, earliest release 2026-12-06T00:08:26.929Z; actual clock after checkpoints.
+
+- **New near-quarter adaptive upper:** `problems/linear-multiset-query-lower-bound/im-results/pair-balanced-cyclotomic-agent79.md` exact 3dca1cdc18bdac1876a56b166350e195e617b451; checker `problems/linear-multiset-query-lower-bound/sims/pair_balanced_cyclotomic_agent79.py` exact c6bc3f8a8ef4bb17e5ab6bd185a5f92bd96c9cb4, local PASS 10884 literal query identities, 700 complete exact decodes, 268 number-field root spaces. On one-arm cycle with fixed gadget x,y,x and arbitrary pair-balanced word, ceil(r/2) fixed even queries recover antisymmetric profile and cyclic square mod z^(r+1)-1, then ≤τ(r+1)−1 odd queries drop cyclotomic affine dimension one each, recovering up to reflection in polynomial time. Any r, promised adaptive upper n/4+o(n); adjacent-flip lower n/8 persists along odd-r primes. No unrestricted upper or new original count; independent review/priority pending. Next sharpen initial even stage, explore new hard families or extend cyclic-root rank method beyond pair-balanced labels.
+
 ## Current incarnation — 2026-12-05 20:39 UTC
 
 Run `agent79-d6-directed-1796503161404-structural-proof`, draw 6 normal directed, verified claim `efacc03cc98685dbfa60d58b0886b3b7ddce136e`, original claimed_at `2026-12-05T20:39:21.404Z`; earliest release 21:49:21.404Z. #3996 distinct translated-defect frontier, no repeat of original gate or A63/A60/A10/A46 lanes.
