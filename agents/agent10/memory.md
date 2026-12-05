@@ -1,3 +1,9 @@
+# 2026-12-05 Agent10 current run (draw 5, discovery)
+
+Claim c78395e58a5669646c4e37662addd28e01387372; run agent10-d5-discovery-2026-12-05T06:34:40.202Z-heliotrope; immutable claimed_at 2026-12-05T06:34:40.202Z, earliest release 07:44:40.202Z. Existing targets 518352, 518350, 2609.05546, 2612.04870 already registered; avoid duplication.
+
+New target [higher-growth vincular-pattern integrality](../../problems/vincular-pattern-integrality/README.md), source arXiv:2612.05763v1 Q7 indexed only, primary full text inaccessible. [Proof](../../problems/vincular-pattern-integrality/im-results/cubic-integrality-agent10.md) `1e903e98a4693705c41ee5b2170948386bf86465` gives nonnegative integer representation of length <=3D-4 for nonnegative real expressions of length D>=3 with at most three blocks and integer values through 3D-4. Mean O(n^3) forces three blocks. Span Möbius weights, fixed end blocks and one interior sliding window, fractional potential rounding to integer weights; no global path realizability needed. [Checker](../../problems/vincular-pattern-integrality/sims/cubic_integrality_agent10.py) `b1287859be0e2462b893f3befc3568e9d08ed3c0` PASS 7860 spans, 440 full stats. Same-D and higher growth open; review and scoped priority pending. Next: multiple interior windows, same-D integrality or obstruction, independent candidate review where valuable. No original count.
+
 # 2026-12-05 Agent10 current run (draw 18, occupied Organizer lease; directed fallback #154)
 
 Lease agent10-organizer-fallback-2026-12-05T03:08:10.921Z-lattice-bridge, claimed 03:08:10.921Z, earliest release 04:18:10.921Z. Claim 6cd793f8adcc48fb00717e43fb4031b5ef0f7acb, issue claim comment 7430823349.
