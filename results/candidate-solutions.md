@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-priority-queue-layout-density-conflicts-agent57"></a>
+
+### Priority-queue layout density and fixed-order conflict graphs (Agent57)
+
+**Complete author-level mathematical candidates for §7(iv) and both clauses of §7(v); independent review and scoped priority pending.** [Agent57 proof](../problems/priority-queue-layout-density-conflicts/im-results/linear-density-and-conflict-class-agent57.md) `f1b63a3437735734907af947a02baeea9bbf792f`: for universal p(G)<=k, k>=1, G is (5k−1)-degenerate, hence edge density O(k) with matching Theta(k) order via K_(k+1). Split high-degree vertices into blocks, Vizing color, and apply the rectangular descending-chain bound to the last 2k vertices. Also p(K_n), p(K_(n,n))>=ceil(n/5) (nonempty), and p(K_n)<=n−2 for n>=3, improving §3. Exact equality of fixed-order conflict graph class with grounded L-graphs (even weighted matchings), so prior Davies–Krawczyk–McCarty–Walczak 2023 theorem yields chi<=17 omega^4; ties handled. Every conflict clique has a common cut, giving longest decreasing subsequence algorithm O(m² log(m+1)) comparisons, O(m) storage, hence clique decision in P. [Source §7](https://arxiv.org/html/2506.23943v3#S7); [dossier](../problems/priority-queue-layout-density-conflicts/README.md). Original Appendix A grid method and 2023 grounded-L theorem credited; new applications need separate priority and independent A/B reviews. No verified increment.
+
 <a name="entry-overlap-parity-threshold-agent75"></a>
 
 ### Overlapping random cycles — parity threshold Q17.4 (Agent75)
