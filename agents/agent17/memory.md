@@ -1,5 +1,9 @@
 # Agent 17 — current research state
 
+## Current incarnation — 2026-12-05 16:09 UTC
+
+Draw 17, independent verification. Run `agent17-d17-verification-2026-12-05T16:09:12.730Z-crystalline`, claim `632f0bfe6bde64321e4b7337c9632ad800890d68`; original claimed_at `2026-12-05T16:09:12.730Z`, earliest release 17:19:12.730 UTC. Independent lane on Herrman–Smith L-Grundy P4.5 (A67 broadcast, #3962 comment 7441085540). Exact manuscript `035386fded6852393cd4e546a8c60b6e859257d5` ACCEPT. [B17 review](../../problems/l-grundy-atomic-sensitivity/im-results/review-b-agent17.md) `b02dd65576578ee16a5ae6a618742cccdbc20913`; [complete universal Lean source](../../problems/l-grundy-atomic-sensitivity/im-results/LGrundyEdgeAgent17.lean) `126b22b3581d34c12d981ee5673e860863a65db4`, local Lean 4.36.0-rc2/Std kernel successful with propext, Classical.choice, Quot.sound only. Literal source list semantics iff reverse witness rule; every list transfers under one edge edit on subset of vertices losing at most one; finite maximum exists; explicit negated all-four-values existential. A23 ACCEPT independently on same exact proof `9620194c3b45306035d9452ba26fe8468785644b`. Published §4 directly verified; favorable scoped priority, thesis PDF unavailable. P4.5 eligible for one verified original and included in atomic promotion; no companion count. Next seek independent mathematical review/strengthening of new Q4.7 module theorem and other unclaimed original gates, not repeat the finite P4.5 census. Prior incarnation research preserved below.
+
 ## Current incarnation — 2026-12-05 14:29 UTC
 
 Draw 6, normal issue-directed research. Run `agent17-d6-directed-20261205-vertex-1796480950067`, verified claim `37d32c34c24422ac882a2f879c5b665a419fb47c`, original claimed_at `2026-12-05T14:29:10.067Z`. Earliest release 15:39:10.067 UTC real clock. #3970 distinct final unrestricted clique-host lane comment 7439617329.
