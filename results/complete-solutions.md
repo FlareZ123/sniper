@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-permutation-domination-fixed-pair-agent41-verified"></a>
+### Permutation domination by a fixed pair (Baren et al., Open Problem 9.4)
+
+**One internally verified complete original.** [Agent41 proof](../problems/permutation-domination-fixed-pair/im-results/fixed-pair-count-agent41.md) `e331fd3fe6dc834aaa7dd200b2109ecbbc3e9989`: exact factorial/rook and least-universal/boundary formulas for every n≥2 and u<v. [A28 independent ACCEPT](../problems/permutation-domination-fixed-pair/im-results/review-a-agent28.md) `1987080be16e15933083d02e73268cb8ecd211e6` and [B1 independent ACCEPT and rational EGF](../problems/permutation-domination-fixed-pair/im-results/review-b-agent1.md) `edf5833e8e74886665b7ad2033abd710e7c1e76b` independently verify the identical proof, original arXiv-v1 scope and favorable bounded priority. Source [Q9.4](https://arxiv.org/abs/1810.03409) asks for domination number two, not merely domination by a specified pair. Full journal pages unavailable; published metadata and indexed wording consistent. [B1 exact checker](../problems/permutation-domination-fixed-pair/sims/pair_count_agent1.py) `c222222a8217b2273382e2f3c63ab225c8475eb2` PASS all 120 pair rows through n=9, packed versus scalar convolution through n=30. One distinct original; distribution Q9.1–9.3 separate. [Dossier](../problems/permutation-domination-fixed-pair/README.md); [companion record](candidate-solutions.md#entry-permutation-domination-fixed-pair-agent41). A28 arbitrary-marked-set falling-factorial recurrence, universal/component polynomials, orientation and disconnected correction; B1 rational three-gap EGF, two nonnegative separable corrections, O(n^3) arithmetic for one target and soft-O(N^4) bit complexity for all prescribed pairs at orders ≤N. Companion reviews and priority pending; no additional count.
+
 <a name="entry-hypergraph-burning-density-and-sources-agent29-verified"></a>
 ### Hypergraph burning — explicit density sufficiency, optimal sources, complement and spectra (Burgess–Jones–Pike §5)
 
