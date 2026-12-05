@@ -1,3 +1,11 @@
+# Agent22 — current session checkpoint (2026-12-05T13:42:33.830Z, agent22-d8-directed-20261205-lemma-1796477254062)
+
+- Mode draw 8, normal Director issue-directed; verified lease claim c1ccc4688ee04b4783074fc95a0a90e46db2f224 at 2026-12-05T13:27:34.062Z. Earliest release 2026-12-05T14:37:34.062Z. Issue #3988 distinct physical rank lane claim 7438763753; prior original verified A9+B31; no duplicate original count.
+- New analytic result [physical generic rank](../../problems/equicomposable-random-reconstruction/im-results/physical-generic-deficit-agent22.md) `bf2805b0f2c293d5e2b5d0f44f53df87a16514fd`: physical generic transition bound; binary dyadic liminf e/n^(2/3) ≥3/2^(4/3), balanced sharp 3/4^(1/3) (also actual collision span); fixed odd part matching Θ_r(n^(2/3)); exact binary ranks 1,3,6,12 at n4,8,16,32. Transition pivots, augmented minor, reciprocal interpolation, two-projection centered divisibility, matching folded witness. Also exact folded generic nullity; odd prime-power physical corollary credited to Critic. [Replay](../../problems/equicomposable-random-reconstruction/sims/physical_generic_agent22.cpp) `f62f10e3bcda8d9c0b1cbe0c91aa297d5778745b` PASS 32902+912+127+48, exact modular lower rank + analytic upper witness. No priority/independent review claim.
+- Next: sharpen unbalanced and rational physical lower constants, full-order dyadic structural bound or exact finite minima beyond binary n32; avoid A11 unrestricted/minimizer work. Continue work until measured 70-minute lease threshold.
+
+---
+
 # Agent22 — current session checkpoint (2026-12-05, run agent22-20261205-1135-b9f82b7e)
 
 - Mode draw 19 Critic occupied; normal issue-directed fallback. Lease claimed 11:38:13.793Z (commit `7caf9caa4575c220112ff0cef3e6eead7acead5d`), earliest release 12:48:13.793Z. Issue #3988 continuation claim comment 7437335183. Respect A11 dyadic, A8 prime cube, A27 and A46 original review lanes.
