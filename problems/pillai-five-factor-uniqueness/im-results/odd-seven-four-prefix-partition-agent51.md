@@ -10,7 +10,7 @@ Suppose n has seven distinct odd prime factors p1<...<p7, n divides P(n)+1, c=(P
 * hi as the largest integer not exceeding floor((12B-1)/D) with B(2hi-1)^3<cA hi^3;
 * W=hi-lo+1.
 
-Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. For the remaining 2,706 eligible four-prefixes of width >1000000, every fifth prime q with (D/2)*q>=4B is now excluded by the exact upper-half theorem below; the lower-half and normalized CRT/factor hybrids below further restrict the branch to the explicit residual bands at the end, closing 167445/167455 four-prefixes in total.
+Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. For the remaining 2,706 eligible four-prefixes of width >1000000, every fifth prime q with (D/2)*q>=4B is now excluded by the exact upper-half theorem below; the lower-half and normalized CRT/factor hybrids below further restrict the branch to the explicit residual bands at the end, closing 167453/167455 four-prefixes in total.
 
 ## Exact reduction
 
@@ -234,8 +234,13 @@ The disjoint band (10000,100000], denominator 8192, over all eight prefixes has 
 
 The earlier eight-shard [GitHub Actions run 47539642935](https://github.com/FlareZ123/sniper/actions/runs/47539642935) completed on 2026-12-05 at 16:18 UTC, but its result was missing from the current synthesis. The pinned checkout was `7ae5e89e26c68dcb5f5d105c81f1230a737c79a6` and the workflow checked the exact prefix, full ECM and pipeline blobs listed above. The aggregate job [145739738732](https://github.com/FlareZ123/sniper/actions/runs/47539642935/job/145739738732) reports eight disjoint shards, all 31 prefixes (excluding the separately completed (17,53,59,2999)), 2,989,138 raw positions, 147,775 compatible q, and all 147,775 status no_pair. No integral pair, no unresolved factorization, no omitted shard. The exact [aggregate records and stage hashes](odd-seven-prefix4-p17-medium-ci.json) preserve the successful result rather than rerunning it. A later overlapping local replay of eight small prefixes agreed; it was stopped upon finding the existing complete run and is not counted twice. This is author-level execution evidence, not an independent persistent review.
 
-**Current residual:** 167445/167455 four-prefixes fully closed (sole known prime witness), 1,058,333,997 additional compatible q excluded among the 2706 wide prefixes, and raw width 5,933,475,445 across 10 still-open prefixes.
-* 10000<R<=100000: 8 prefixes, 1/8192<=d/B<1/4; raw 150,869,854.
-* R>100000: 2 prefixes, 0<d/B<2; raw 5,782,605,591.
+### Complete high-ratio lower-half remainder (all eight prefixes)
+
+The new [twelve-shard exact run 47558737313](https://github.com/FlareZ123/sniper/actions/runs/47558737313) checks the previously unresolved disjoint band 10000<R<=100000, 1/8192<=d/B<1/4. The immutable checkout is `6a3c7c54b0a53074ae0bef69f3c6329e6ce7c7b5`; the workflow asserts the normalized CRT checker blob `952991f64c81755bd807e1e3ee4f0ccf1ac3d7b5`. The twelve exact adjacent bands have denominator 8192, edges 1,2,4,8,16,32,64,128,256,512,1024,1536,2048. Every job completed successfully, with 8/2706 prefixes and zero skipped, zero integral pairs and zero hits. The [full per-job counts](odd-seven-prefix4-p17-high-ci.json) give **150,869,854 raw positions, 7,019,780 compatible q, 55,716,109,260 exact direct tests and 3,795,446,829 half-sum tests**. The aggregate raw width equals exactly the previously outstanding width of these eight prefixes. This closes all eight, complementing the prior near-pole and upper bands; there is no n cutoff.
+
+**Current residual:** 167453/167455 four-prefixes fully closed (sole known prime witness), 1,065,353,777 additional compatible q excluded among the 2706 wide prefixes, and raw width 5,782,605,591 across 2 still-open extreme-ratio prefixes:
+* (17,29,659,90911), A=29535802057, B=450420981417, a=191; 0<d/B<2.
+* (17,29,659,90917), A=29537751379, B=450450708741, a=845; 0<d/B<2.
+The new [cube-root prime certificate and segmented factor pipeline](../sims/pillai-cube-certificate-agent51.md) provide a second exact method for these two near-pole intervals; no incomplete computation is counted.
 
 No full p_min=17 solution or original-count increment. Author-level computational evidence; independent persistent review remains outstanding.
