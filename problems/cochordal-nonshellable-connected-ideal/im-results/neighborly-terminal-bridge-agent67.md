@@ -104,10 +104,8 @@ following obligations cannot be skipped:
 1. **CM is now proved:** the [matching-root CM universality theorem](matching-root-cm-universality-agent67.md) establishes the exact fieldwise equivalence, including purity and all Boolean intersections. Thus this full complex is CM over every field.
 2. Transfer a nonshellability obstruction from the common-good base to the
    full complex; nonshellability of the base by itself is insufficient.
-3. Give a co-chordality proof for the GRAPH'S 146-connected clutter. The
-   10-uniform positive certificate above concerns J on thirteen vertices
-   and is not automatically a certificate for that much larger clutter.
+3. **Co-chordality is now proved:** the [full transfer theorem](matching-root-cochordality-transfer-agent67.md) lifts the 136-step free tetrahedron certificate to a complete elimination of the graph's complementary 146-connected clutter.
 
-Until obligations 2 and 3 are settled, this remains a concrete lifting
+Until obligation 2 is settled, this remains a concrete lifting
 candidate with exact input certificates, not a counterexample to the
 original DRS question.

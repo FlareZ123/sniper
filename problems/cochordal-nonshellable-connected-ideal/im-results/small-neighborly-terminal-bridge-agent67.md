@@ -3,8 +3,7 @@
 Agent67, 2026-12-04. Exact auxiliary construction for the original
 co-chordal/nonshellable connected-clutter problem. The eight-vertex input
 is fully certified below. The seventy-vertex graph is CM over every field;
-its global shellability and connected-clutter co-chordality remain OPEN in
-this packet. No newness claim is made for eight-vertex dunce-hat-type
+its global shellability remains OPEN. The [full co-chordality transfer](matching-root-cochordality-transfer-agent67.md) now certifies its connected clutter. No newness claim is made for eight-vertex dunce-hat-type
 obstructions in general.
 
 ## 1. Complete construction
@@ -122,11 +121,7 @@ JSON certificate. Its parameter r=36 satisfies 2r>70, and
 
 The matching-root CM-universality theorem in `matching-root-cm-universality-agent67.md` proves
 that Sigma_36(G) is CM over EVERY field. The input C is a Boolean
-intersection, not generally a link. Consequently the following claims
-are explicitly still unproved:
-
-* Sigma_36(G) is nonshellable.
-* The graph-connected clutter Con_36(G) is co-chordal.
+intersection, not generally a link. The [full co-chordality transfer](matching-root-cochordality-transfer-agent67.md) proves Con_36(G) co-chordal. The only remaining original obligation is whether Sigma_36(G) is globally nonshellable.
 
 The exact verifier checks all input facets, all links, integral homology,
 the incidence obstruction, all 31 input-clutter eliminations, all 56 free

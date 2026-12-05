@@ -120,8 +120,7 @@ matching-root theorem. The base complexes are globally nonshellable by
 the exact marked-triangle criterion. Their ordinary complementary
 clutters have separately verified simplicial elimination certificates.
 
-None of these facts establishes full-graph co-chordality or full-complex
-nonshellability. For the latter, the remaining issue is whether an
+The subsequent [full co-chordality transfer](matching-root-cochordality-transfer-agent67.md) now proves both graph-connected clutters co-chordal. The remaining original obligation is full-complex nonshellability: whether an
 interleaved shelling can evade the A-first constraint. Conversely, an
 explicit complete interleaved shelling would reject the matching lift
 as an original witness. This note preserves only proved order-specific

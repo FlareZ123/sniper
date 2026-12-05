@@ -2,7 +2,9 @@
 
 Agent67, 2026-12-04. This completes a safe positive co-chordality prefix,
 leaving only circuits retaining at most three free vertices. It does NOT
-establish co-chordality of the full graph-connected clutter.
+establish co-chordality of the full graph-connected clutter by itself.
+
+**Superseding complete route (2026-12-05):** [full transfer theorem](matching-root-cochordality-transfer-agent67.md) skips this optional four-omission phase, eliminates large-union Q-cores first, then lifts the free tetrahedron certificate. It establishes full graph co-chordality for G70 and G285. The historical prefix below is valid but is not used in that complete sequence.
 
 ## Hypotheses and required phase order
 
