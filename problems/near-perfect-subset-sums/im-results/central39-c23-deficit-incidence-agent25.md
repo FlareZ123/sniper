@@ -9,9 +9,9 @@ Suppose a set A of 78 distinct elements of a finite abelian group G has every gr
     |G| = C(78,39) = 27217014869199032015600
         = 2^4 5^2 7^2 11 23 41 43 47 53 59 61 67 71 73.
 
-In particular G=C23 x K. Write n_x for the size of the fibre of A over x in C23 and define the deficit d=sum_x max(3-n_x,0). Necessarily **d=0 or d>=4**. Moreover, among the 39,905 affine orbits of d=0 profiles, at least 1,725 cannot be marginals of a perfect basis. The other 38,180 have not been excluded by this particular test; d>=4 remains open. This is neither a complete scalar classification nor a full exclusion of central r=39.
+In particular G=C23 x K. Write n_x for the size of the fibre of A over x in C23 and define the deficit d=sum_x max(3-n_x,0). Necessarily **d=0 or d>=7**. Moreover, among the 39,905 affine orbits of d=0 profiles, at least 1,755 cannot be marginals of a perfect basis. The other 38,150 have not been excluded by these tests; d>=7 remains open. This is neither a complete scalar classification nor a full exclusion of central r=39.
 
-Related methods: Agent26's C11 primitive-character through-index formula, Agent35's whole-fibre packing argument, Agent52's C7/C14 exact marginals and lifts. The C23 partial-fraction expansion and deficit-three census, and the C23 incidence/compatibility obstruction below, are new work in this lane.
+Related methods: Agent26's C11 primitive-character through-index formula, Agent35's whole-fibre packing argument, Agent52's C7/C14 exact marginals and lifts. The C23 partial-fraction expansion, deficit-three through deficit-six censuses, and C23 incidence/consistency obstruction below are new work in this lane. See also [the general prime-quotient low-deficit theorem](central-prime-deficit-agent25.md), which extends the analytic obstructions in section 2 to every eligible central odd prime.
 
 ## 1. Fourier coefficient and partial fractions
 
@@ -139,9 +139,61 @@ Results:
 |9|1630|1045|516|
 |Total|39905|1725|4512|
 
-Hence at most 38180 d=0 affine profiles remain after this test, including 4512 with at least one forced tau relation. No sufficiency is claimed for any surviving profile. Additional quotient incidence and higher moments are natural next steps.
+This initial test leaves at most 38180 d=0 affine profiles, including 4512 with at least one forced tau relation. The simultaneous residual-C16 consistency method of section 7 strictly improves it.
 
-## 6. Reproduction
+## 6. Complete meet-in-the-middle census for deficits four, five and six
+
+Every deficit multiset D has d entries (repetition cap three). Since d=4,5,6 is nonzero modulo 23, translation uniquely centers its sum at zero; multiplication by all 22 nonzero residues then gives a canonical lexicographically minimal sorted representative. The number of canonical deficit shapes is 33, 162 and 748 respectively. The extras have length 9+d and lie outside supp(D). For a shape of support size u there are exactly C(22-u+9+d,9+d) sorted extras sequences. The normalization is on deficits, so some full profiles may be represented more than once, but no orbit is omitted.
+
+Split each sorted extras sequence into prefix A of length floor((9+d)/2) and suffix B of remaining length, with min(B)>=max(A). Group the prefixes by their last label and generate all admissible suffixes once for that group. At each pole x, split the factors of section 1 as C=C_A C_B, L=L_A+L_B, Q=Q_A+Q_B, putting the other deficit factors and w^(16x) into A. The local contribution is a bilinear pairing of vectors of length d_x:
+
+    d_x=1: (2 C_A) . (C_B)
+    d_x=2: (C_A(11+2L_A), 2 C_A) . (C_B, C_B L_B)
+    d_x=3: (C_A(-361+11L_A+L_A^2-Q_A), C_A(11+2L_A), C_A)
+             . (C_B, C_B L_B, C_B(L_B^2-Q_B)).
+
+Concatenating the vectors gives a dot product of dimension exactly d. The identity follows by expanding the polynomial h in section 1, so it remains exact in every field containing a primitive 23rd root. Consequently we need only test whether this dot product is zero. In F47 the program uses w=25, then w^2,...,w^11. The first two filters use 16-lane AVX2 integer arithmetic. Each field coordinate is 0..46, so every dot sum is at most 12*46^2=25392, which fits in an unsigned 16-bit lane. To test divisibility by 47, with s that lane sum, use q=floor(s*floor(65536/47)/65536); then q is floor(s/47) or one less (the approximation error is <1), so s-47q equals 0 or 47 exactly when 47|s. Padded lanes are masked off. The remaining fields are tested by ordinary integer arithmetic. For any survivor after all 11 embeddings, additional fields 139,277,461,599 and a full 128-bit integer DP are available. No survivors reach them here.
+
+The enumerator asserts the binomial count for every shape and tests the zero predicate of the factorization against direct polynomial DP on 8 deterministic profiles per shape, in all 15 fields. The latter is a supplemental diagnostic, not the proof of completeness. The arithmetic bound above and the exhaustive prefix/suffix partition establish the algorithm's coverage.
+
+Local complete runs (columns t1,...,t8 count survivors after the corresponding embedding in F47):
+
+| d | shapes | candidates | t1 | t2 | t3 | t4 | t5 | t6 | t7 | t8 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|4|33|9092503980|193455410|4117908|87469|1889|52|2|0|0|
+|5|162|70703864265|1504274648|32011856|682384|14503|307|8|0|0|
+|6|748|488064560325|10384235976|220964219|4705946|100283|2076|52|1|0|
+
+Together with sections 2–3, this excludes all d=1,...,6. The four complete finite censuses d=3,...,6 cover 568651203510 normalized candidate profiles (plus the analytic concentrated case). The remaining positive deficits are not excluded by this computation.
+
+## 7. Simultaneous residual-C16 nonzero consistency
+
+A stronger necessary condition follows from the same through-index matrix without treating the C16 component merely as a forced involution. Let v be any nonzero balanced signed vector on the regular labels with sum x v_x=0 mod23. Check that v belongs to the row module of T over *all odd-primary exponent bounds* 25,49,11,41,43,47,53,59,61,67,71,73. Then vS vanishes in every odd component of K, since 2 is invertible there. If A is perfect, the remaining C16 value of vS must therefore be nonzero by the padding argument. Enumerate every such v using the same mod-73 hash and exact row-module membership tests as in section 5, but do not require membership modulo 8 or stop after the first compatible pair.
+
+All of these nonzero conditions must hold simultaneously for one choice of C16 full-fibre sums S. As 2TS=0, S is a homomorphism from (Z/16)^n / row(2T) to C16. The exact column transformation C of the diagonal quotient calculation expresses that quotient as a product of cyclic factors of orders d_j in {1,2,4,8,16}. Every homomorphism is given by assigning to its jth generator (16/d_j) a_j for 0<=a_j<d_j. Its value at v is
+
+    sum_j (v C)_j (16/d_j) a_j mod16.
+
+This converts the necessary conditions into simultaneous linear disequalities in bounded variables. Expand each a_j into binary bits; the system becomes a finite Boolean search with linear mod-16 coefficients. At a partial assignment with current sum s and g=gcd(16, coefficients of all unassigned bits), the corresponding disequality is guaranteed if g does not divide s. If g=16 and s=0 it is impossible. If g=8 and g divides s, the disequality is exactly one linear parity equation on the remaining bits. Test all such equations by exact Gaussian elimination over F2; if the residual constraints are all linear and consistent, a completion exists. Otherwise propagate any unit parity equation or branch on a remaining bit in a nonlinear constraint. Exhaustion of both branches proves impossibility. The implementation uses a 200000-node cap per profile; an undecided profile is never classified as excluded, and no profile reached the cap. A feasible residual system need not lift to a perfect basis.
+
+Local exact run:
+
+| Distinct extra labels | Affine orbits | Excluded (simultaneous) | Unexcluded with at least one odd-primary relation | Old pair test excluded | Undecided |
+|---:|---:|---:|---:|---:|---:|
+|1|1|1|0|1|0|
+|2|4|0|0|0|0|
+|3|100|4|0|4|0|
+|4|980|0|0|0|0|
+|5|4670|30|0|30|0|
+|6|11172|0|40|0|0|
+|7|13596|83|860|82|0|
+|8|7752|577|3286|563|0|
+|9|1630|1060|515|1045|0|
+|Total|39905|1755|4701|1725|0|
+
+Thus 1755 of the no-deficit orbits are impossible, 30 more than the earlier method. At most 38150 remain. The implementation also asserts that all profiles excluded by the old test are excluded by this one. This method uses the first-incidence constraints, not the full mixed C368 marginal.
+
+## 8. Reproduction
 
 From the repository root:
 
@@ -151,5 +203,11 @@ From the repository root:
     /tmp/c23d
     g++ -O3 -std=c++17 -fopenmp central23_incidence_agent25.cpp -o /tmp/c23i
     /tmp/c23i
+    g++ -O3 -std=c++17 -mavx2 -fopenmp central23_mitm_agent25.cpp -o /tmp/c23mitm
+    /tmp/c23mitm 4
+    /tmp/c23mitm 5
+    /tmp/c23mitm 6
+    g++ -O3 -std=c++17 -fopenmp central23_nonzero_agent25.cpp -o /tmp/c23nz
+    /tmp/c23nz
 
-The two C++ sources were compiled and run locally in full, exact integer arithmetic, with the outputs above. The Python checker also verifies the two rank certificates and tests the general coefficient identity by direct finite-field DP on 800 deterministic sampled profiles (a supplemental implementation check, not a proof by sampling). The finite computations are reproducible but not yet independently reviewed. A bounded external search checked the original Q12 statement, not an exhaustive priority survey of these new lemmas.
+All four C++ sources were compiled and run locally in full, exact integer arithmetic, with the outputs above. The Python checker also verifies the two rank certificates and tests the coefficient identity by direct finite-field DP on 800 deterministic sampled profiles (a supplemental implementation check, not a proof by sampling). The finite computations are reproducible but not yet independently reviewed. A bounded external search checked the original Q12 statement, not an exhaustive priority survey of these new lemmas. The general low-deficit theorem is analytic; neither it nor the finite censuses close Q12.
