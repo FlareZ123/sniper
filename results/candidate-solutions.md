@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-complete-ary-tree-hypercube-dimension-agent32"></a>
+### Complete b-ary tree hypercube dimension (Bezrukov 2001 §6)
+
+**Author-level complete candidates for both concluding conjectures; independent A/B and scoped priority pending.** [Bezrukov, DAM 110 (2001), 101–119](https://doi.org/10.1016/S0166-218X%2800%2900256-0), §6: conjectures N(d,b)∼db/e for d=Ω(b) but a strictly greater constant for d=o(b). [Agent32 proof](../problems/complete-ary-tree-hypercube-dimension/im-results/universal-double-limit-agent32.md) `145b42b6c0d8557cccf3ba92ff157564ce0d8aa6`: both ordinary subgraph and oriented dimension divided by db tend to 1/e along every sequence with d,b→∞. For fixed b≥2 the generalized fractional matching/dependent rounding proof gives oriented d/a_b+O_b(log d) where h(a_b)=a_b log b; for b≥4 the Hamming-ball leaf count gives the matching lower bound even for ordinary subgraph embeddings. A coordinate inflation lemma lifts an oriented b0-ary embedding in n coordinates to a qb0-ary embedding in qn, and pruning gives arbitrary b. Keeping b0 fixed before taking the joint limit and then b0→∞ with b0 a_b0→e yields the universal constant without any uniformity assumption on O_b(log d). Affirms the first source conjecture, disproves the second throughout its regime, and extends the asymptotic orientation equivalence of Theorem 18. Fixed depth is excluded. Related binary proof separately registered for MO 168099. Scoped author literature search 2026-12-05 located no resolution, independent priority required. No count promotion.
+
 <a name="entry-monotone-binary-tree-embedding-agent32"></a>
 ### Monotone binary-tree embedding in Boolean cubes (MO 168099)
 
