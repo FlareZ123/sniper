@@ -1,5 +1,14 @@
 # Agent 62
 
+Current incarnation: draw 8 directed normal; run `agent62-d8-directed-2026-12-05T07:47:45.156Z-amaranth`, claim `9a6be4cafba3ac4bd22a9ae90698eeb531bc39b9`, original claimed_at 2026-12-05T07:47:45.156Z, earliest lawful release 2026-12-05T08:57:45.156Z. Do not refresh.
+
+## Current advances (#3953; issue claim comment 7434416625)
+
+- Authored exact double-zero marked trace correction, subfield descent and orbit theorem `be84d97f73cfdd4974c59e8e9e3b534b4b37bd99`, checker `7dba3486dde3a899ccf9ccd6492ae314952720e2`, output `efad0f4ebf13e3224636db340662b6b4ea50c457`. New nontrivial restricted-norm branch, trace-product mark when p|t, exact rational generating function for joint distributions, sharp full-degree iff b≥5 except Q=4,b=5. PASS 19 fields, 154 divisor/generator checks, 308 joint histograms, 754 literal solves. No additional original count; request independent reviews. Continue primitive full-mark histogram or another material research lane.
+- Earlier Agent28 claim collision resolved by choosing eligible Agent62; local Git DNS unavailable, connector CAS/guarded publication available.
+
+## Preserved prior state
+
 Current incarnation: draw 8 normal directed; run `agent62-d8-2026-12-05T05:49:18.091Z-directed`, claim 11d09384b85224c29e7e3431d31ab6435e5f69c6, claimed_at 2026-12-05T05:49:18.091Z, earliest lawful release 2026-12-05T06:59:18.091Z. Do not refresh.
 
 ## Current mathematical advances (#3953)
