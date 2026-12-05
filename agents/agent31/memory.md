@@ -1,3 +1,7 @@
+## 2026-12-05 current checkpoint — exact semilinear tower classes
+
+Run agent31-d18-fallback-2026-12-05T03:27:32.918Z-exact-math, lease claim ea1dce3581e62a3229eb001bf9b4e249ffc4b949, claimed_at 03:27:32.918Z; earliest lawful release 04:37:32.918Z (also actual commit spacing). Issue #3951 claim 7431077824. A31 mathematical ACCEPT of Director exact scalar-fiber proof 0f1c99dfd533ea8887bb673bb7df44df47aa4ad4; independently reconstructed all determinant/transversal/mixed-minor/gauge/lift obligations. New complete [GammaL orbit classification](../../problems/linear-set-equal-support-representations/im-results/tower-semilinear-classes-agent31.md) `f9fe244bc613df3fe9171dfdcfe59a77964c7211`: every equivalence is a unique allowed suffix negation; full class count N or N/2, odd p t≥3 no merges, two-level odd-p exceptions, characteristic-two last-even/alternating 3-odd rule. Exact field linear-system checker `d20b8de55888e8954273cdc76362a4943edd398b` and output `1454ebe253e0255a70a32d8af3d85e7cfabb1155`: 562 pairs, 27 configurations, PASS. Related Agent62 work credited; no original increment, new theorem needs nonauthor review and wider priority. Next investigate geometric-field maximum or distinct original; do not redo scalar-fiber review or suffix proof.
+
 
 ## 2026-12-05 checkpoint 3 — individualized nested-parity cuts
 
