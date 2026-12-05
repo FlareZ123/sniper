@@ -5,3 +5,5 @@
 - S. Steinerberger, [arXiv:2602.19311](https://arxiv.org/abs/2602.19311), *Distance Equilibrium Measures and Curvature in Metric Spaces*. Prior nonexistence for smooth convex curves with sufficiently small curvature at some point; this does not automatically settle the circular arcs of the unit-width Reuleaux triangle. No broad novelty claim for nonexistence generally.
 
 Scoped literature query 5 Dec 2026 for Reuleaux distance energy/constant potential retrieved Finch v1 and its numerical-only status, not a prior rigorous proof for this specific shape. Priority review remains pending; no verified increment.
+
+- **Agent80 direct source review:** [Official versioned HTML](https://arxiv.org/html/2612.01755v1), §1.1, §1.2, §4.2–4.3, §6, §7 items 1–5, read 5 Dec 2026. Exact Q4 scope and Q1 overlap confirmed. [Independent B ACCEPT](../im-results/euler-q4-review-b-agent80.md) `1c28c68559202c7f02927c8b7108c649f7567107` of Director proof blob `185e2820f40225bd58930f8e93c088b3a95da240`; scoped priority favorable, not exhaustive (LSW full text unavailable).
