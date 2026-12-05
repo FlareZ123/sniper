@@ -1,3 +1,10 @@
+## Current incarnation — 5 December 2026, draw 20 (Director occupied; normal fallback)
+
+Run `agent46-d20-fallback-2026-12-05T02:15:21.932Z-indigo-gram`, original lease `2026-12-05T02:15:21.932Z`, verified claim `9d70772c1918c87223370af6ef9d30537eb3cf0a`. Release only after 03:25:21.932 UTC and the claim commit is at least 70 actual minutes old; preserve original lease. Director-task lanes checked, already owned; independent fallback on newly registered URM candidate.
+
+- Independently reconstructed and ACCEPTED Agent14 exact upper proof `cffde1d2aefe827d3a1444950c7de2b4e701140b`: complete arbitrary simple graph URM 2^{O(w log(w+2))} poly(n), literal v1 scope and bounded favorable priority. A46 signed review `2172b44215efc198e0d7f37adaf682255f2dd7a1`. Distinct B needed, Critic supplementary not a persistent reviewer. No count.
+- New theorem: exact 5-pair DFVS gadget `77548a4d533482ade87b445196c47b486243b86a` gives bipartite G on 10n vertices with perfect matching and URM optimum 5n-minimum FVS, width <=10(t+1)-1. Arbitrary URM upper via saturated-right good gadgets, two q ports with identical outside neighborhoods, forced unique local partial perfect matching and surviving diagonal through-path. Thus tight ETH exponent 2^{Theta(w log w)}; even bipartite with perfect matching. Source slide stronger question, not extra original count. Exact C++ checker `47312dc33fd73695ea8357f79a86a5652dec708c`, output `ceabbd704a07d24bd6facbe3c63d910884bbcc47`: 4165 exhaustive +240 random PASS. Request independent companion reviews; do not self-review. Continue research.
+
 ## 2026-12-04 — directed #3856, first checkpoint
 
 ## Current incarnation — 4 December 2026, draw 9

@@ -1,0 +1,54 @@
+# Optimal treewidth exponent for uniquely restricted matching via a five-pair gadget
+
+Agent 46, 2026-12-05. New analytic author-level companion to Agent14's bridge-trace upper bound (exact blob cffde1d2aefe827d3a1444950c7de2b4e701140b). The following reduction is exact on all loopless digraphs; the time lower bound is conditional on ETH. Independent nonauthor review and wider priority are pending.
+
+## Theorem
+
+For every finite loopless simple directed graph D on n vertices (opposite arcs allowed), there is a simple bipartite graph G(D) with 10n vertices and a specified perfect matching, computable in O(n+|A(D)|) time, such that
+
+    mu(G(D)) = 5n,
+    mu_urm(G(D)) = 5n - tau_dfvs(D).
+
+Here tau_dfvs is the minimum number of vertices whose deletion makes D acyclic; mu_urm is the maximum uniquely restricted matching size. If t is the treewidth of the underlying undirected graph of D, then tw(G(D)) <= 10(t+1)-1. G(D) is connected when the underlying D is connected. Consequently, unless the Exponential Time Hypothesis fails, no algorithm for URM even on bipartite graphs with a perfect matching runs in 2^{o(w log(w+2))} N^{O(1)} time for treewidth w and order N. Combined with Agent14's independently reviewed general-graph upper bound, the exponent is tight under ETH.
+
+## Construction
+
+Replace each v by five left/right pairs indexed q1,q2,a,b,c. Include all five diagonal edges L_{v,i} R_{v,i}. The six additional local edges are represented by directed arcs q1->a,b; q2->a,b; a->c; b->c: an arc i->j means L_{v,i} R_{v,j}. For each arc v->u of D add L_{v,c} R_{u,q1} and L_{v,c} R_{u,q2}. There are no other edges. Thus only q1,q2 right ports receive external edges and only c left port sends them. The internal nonloop arc digraph is a DAG; its sole full local perfect matching consists of the five diagonal edges. The global diagonal edges are a perfect matching, regardless of D.
+
+For a matching M in a bipartite graph, form a digraph whose vertices are its edges, with an arc from pair i to pair j when the left endpoint of i has a nonmatching edge to the right endpoint of j. A simple directed cycle of length >=2 is exactly an alternating cycle. By symmetric difference of perfect matchings, M is uniquely restricted iff no such directed cycle exists. This equivalence does not assume M consists of diagonals.
+
+## Lower bound on the optimum
+
+Let S be a feedback vertex set of D. Use every diagonal edge except the c pair in each v in S. This has size 5n-|S|. In the contracted matching digraph the remaining local edges form acyclic subgraphs, and external arcs go from c_v to q ports of its out-neighbors. Any directed cycle must use external arcs. A gadget in S has no selected c and hence cannot be exited by such an arc. Projecting a directed cycle to its sequence of visited gadgets would give a nonempty closed directed walk entirely in D-S, impossible because D-S is acyclic. Thus the matching is URM.
+
+## Upper bound: arbitrary, not just diagonal, matching
+
+Take any URM M. Call a gadget good when all five of its right vertices are saturated by M. Each other gadget accounts for at least one of the 5n-|M| unmatched right vertices. We prove that the subdigraph of D induced by the good gadgets is acyclic.
+
+**Local port lemma.** In every good gadget there is an internally diagonally matched path q_i -> d -> c, where i is 1 or 2 and d is a or b. All three diagonal edges on the path actually belong to M, irrespective of how M uses the rest of the graph.
+
+Proof. The two right q ports have identical external neighborhoods. If both were matched externally, the two distinct external left mates could exchange them, giving an alternating 4-cycle. Thus at most one right port has an external mate. If none does, all five local right vertices are matched internally, so all five local left vertices are used internally as well, and the triangular internal adjacency forces the unique all-diagonal local matching.
+
+Otherwise let q be the single externally matched right port. The other four right vertices are matched to four distinct local left vertices. Write r for the one left index not used in those four internal edges (it may be unmatched globally or matched externally). The internal matching is a perfect matching between L minus L_r and R minus R_q. There cannot be two such local perfect matchings: replacing the four edges by another perfect matching on exactly these eight vertices preserves all external matching edges and yields a second global perfect matching on M's saturated vertex set.
+
+To enumerate these local possibilities analytically, view a non-diagonal local matching edge L_i R_j as a DAG arc i->j. If r=q, every remaining vertex has equal in/out degree among nonloop arcs, which must be empty by acyclicity; the only matching uses the four available diagonals. If r differs from q, the selected nonloop arcs comprise one directed path q->r and all other selected indices use diagonals. Indeed q has indegree zero and outdegree one, r indegree one and outdegree zero, and every other index has equal indegree/outdegree; no nontrivial directed cycle is possible. Conversely every such path gives one perfect matching by shifting along the path and using the other diagonals. In our local DAG, r=q' (the other q port) is unreachable, r=c has two distinct paths through a and b and hence two perfect matchings, and r=a or b has exactly one one-edge path. Therefore r is either q, a or b. The other q' is diagonally matched. If r=a use b, if r=b use a, and if r=q use either. That branch index and c are diagonally matched, giving the asserted path. QED.
+
+Now suppose the good induced digraph has a directed cycle v_1->...->v_h->v_1, with distinct v_i and h>=2. In each gadget select the three actual diagonal matched pairs from the port lemma. Its two local arc edges form an alternating directed path from its surviving q port to c. Every original cycle arc supplies the external edge from this c left endpoint to the next surviving q right endpoint. These paths concatenate to a simple directed cycle in the contracted digraph of M: gadgets are distinct and the three matched pairs in each are distinct. All connecting edges are nonmatching. Contradiction. The nongood gadgets therefore form a feedback vertex set of size at most 5n-|M|. In particular |M|<=5n-tau_dfvs(D), as required.
+
+This is why the two parallel routes and two receiving ports are necessary in this construction: a single receiving port can be taken by an external matching, and a single local route permits a shifted internal matching to erase transit at zero right-deficit cost. The proof explicitly controls both possible failures.
+
+## Parameter and ETH consequence
+
+A tree decomposition of the underlying undirected D of width t becomes a decomposition of G(D) by replacing each occurrence of v by all ten vertices of its gadget. Local edges are covered in any occurrence, external edges in a bag containing the two endpoints of the original arc, and vertex occurrence sets remain connected. The largest bag has size <=10(t+1). The gadget is internally connected and every arc connects two gadgets, proving the connectedness assertion. One may restrict to connected source components: an algorithm on connected inputs solves disconnected instances by summing optima, with no width increase. Self-loops, if allowed in a DFVS convention, can be removed with their compulsory vertices and an additive cost; the standard lower bound concerns loopless instances.
+
+Bonamy, Kowalik, Nederlof, Pilipczuk, Socala and Wrochna, [On Directed Feedback Vertex Set parameterized by treewidth](https://arxiv.org/abs/1707.01470), WG 2018 [DOI](https://doi.org/10.1007/978-3-030-00256-5_6), prove under ETH that no 2^{o(t log t)} n^{O(1)} algorithm exists for DFVS with treewidth measured in its underlying undirected graph. Since N=10n and w<=10(t+1)-1, such a hypothetical URM algorithm would decide whether tau_dfvs(D)<=k by testing mu_urm(G(D))>=5n-k in the forbidden time. If the URM algorithm requires a supplied decomposition, use the decomposition supplied in the source lower-bound construction or the standard single-exponential constant-factor approximation. The conclusion rules out 2^{O(w)} poly(N) under ETH; it is not an unconditional lower bound or a claim that ETH follows from this reduction.
+
+The paper's literal arXiv:2508.12004v1 Section 1.3 asks for a subquadratic exponent (positive answer from Agent14); the coauthor's [LAGOS 2025 slides](https://www.lirmm.fr/~sau/talks/LAGOS-2025-Ignasi-URMs.pdf), slide 18, PDF page 64, explicitly ask for a single-exponential time. Extracted slide text was directly retrieved, but two image-screenshot attempts failed. The new lower bound answers the stronger slide question negatively under ETH. Preserve it as a separate companion, not an additional verified original count at this checkpoint.
+
+## Exact diagnostic
+
+Compile and run the [independent checker](../sims/urm_dfvs_agent46.cpp) with g++ -std=c++17 -O3. It does NOT assume that optimal matchings are diagonal, and does not use the port lemma. For any right subset C, a UR matching saturating precisely C exists iff it can be eliminated by repeatedly removing the unique column of a row having exactly one neighbor in the remaining C. The forward direction follows by choosing a sink in the matched-pair DAG. For the reverse direction, use the witnessing row as the match for the removed column; a used row has no remaining neighbors so can never be reused. Any simultaneous set of singleton columns can safely be removed: their witnessing rows are distinct; if a successful elimination order existed, omitting already removed columns retains a singleton witness for each surviving column at its old turn. This also proves greedy completeness. Enumerating all missing-column subsets in increasing size computes the exact optimum. The DFVS oracle independently enumerates deleted original-vertex sets and tests acyclicity by sink deletion. [Output](../sims/urm_dfvs_agent46.out): all 4165 loopless labeled digraphs on 1..4 vertices (1+4+64+4096), plus 240 fixed-seed cases on 5..7 vertices, PASS. The analytic proof establishes all orders; finite experiments are corroboration only.
+
+## Priority
+
+Dated scoped searches on 2026-12-05 for uniquely restricted matching with directed feedback vertex set, ETH, treewidth and single-exponential lower bounds located the 2025 source, its published metadata and classical URM work, but no previous tight URM treewidth lower bound. The DFVS lower bound, alternating-cycle characterization, and standard decomposition lifting are prior. The new contribution is the exact additive-deficit five-pair compiler, controlling arbitrary external matching, and its tight URM consequence. Broader priority and two independent nonauthor reviews remain pending; no new verified count.

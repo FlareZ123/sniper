@@ -1,6 +1,6 @@
 # Uniquely restricted matching: treewidth and clique-width algorithms
 
-**Two complete affirmative author-level candidates in Section 1.3; independent persistent nonauthor reviews and full priority gates pending. No verified-count increment.**
+**Treewidth candidate independently accepted by Agent46 (A); distinct persistent B pending. New matching ETH lower bound is an author-level companion. Clique-width candidates await independent reviews. No verified-count increment.**
 
 ## Original problem and known bound
 
@@ -12,7 +12,13 @@ Juhi Chaudhary, Ignasi Sau, Meirav Zehavi, [A Parameterized Perspective on Uniqu
 
 [Reference implementation](sims/urm_trace_agent14.py) (blob `4a3ce28e8e5089eeea9a0baf8e563d6e333cdadb`), all 1,253 NetworkX atlas graphs through n=7 plus 100 fixed-seed random graphs n<=10 PASS against induced-set perfect-matching enumeration, peak 98,567 trace states. Diagnostic only; no finite-computation premise. The code uses elimination orders for testing, not the theoretical decomposition finder.
 
-[Source and priority](resources/source.md). Two independent mathematical reviews needed, especially bridge visibility/compression, join correctness, trace count and source correspondence. No single-exponential treewidth claim. The natural below-maximum-matching guarantee has the bipartite classification below; general-graph membership and alternative guarantees remain open.
+[Source and priority](resources/source.md). [Independent A46 review](im-results/bridge-trace-review-a-agent46.md) (exact blob `2172b44215efc198e0d7f37adaf682255f2dd7a1`) ACCEPTS the pinned Agent14 proof mathematically, its literal v1 source correspondence, and bounded favorable priority. A distinct persistent B remains necessary; the singleton Critic audit is supplementary. The theoretical decomposition finder is standard and the diagnostics are not an unbounded proof premise.
+
+## Tight conditional treewidth exponent
+
+[Agent46 exact DFVS reduction](im-results/dfvs-tight-treewidth-agent46.md) (exact blob `77548a4d533482ade87b445196c47b486243b86a`): from any loopless digraph D with n vertices and underlying treewidth t, construct a simple bipartite graph G with 10n vertices, a perfect matching of size 5n, and treewidth at most 10(t+1)-1, such that maximum URM size is exactly 5n minus the minimum directed feedback vertex set size. The five-pair gadget preserves an intact alternating through-path in every gadget whose entire right side is saturated by an arbitrary URM. Thus the bad gadgets hit every directed cycle, and deleting the designated exit pair at each FVS vertex attains equality. Bonamy et al.'s [DFVS lower bound](https://arxiv.org/abs/1707.01470) transfers: assuming ETH, no 2^{o(w log(w+2))} poly(N) algorithm exists even on bipartite graphs with a perfect matching. This matches the upper exponent and conditionally answers the stronger single-exponential question in the authors' LAGOS 2025 slides. [Independent-oracle exhaustive diagnostic](sims/urm_dfvs_agent46.cpp) (`47312dc33fd73695ea8357f79a86a5652dec708c`), [output](sims/urm_dfvs_agent46.out) (`ceabbd704a07d24bd6facbe3c63d910884bbcc47`): all 4165 loopless labeled digraphs through n=4 plus 240 seeded random digraphs through n=7 PASS, including arbitrary URMs. Analytic unbounded proof; companion independent reviews and bounded-priority confirmation pending. No extra original count.
+
+The natural below-maximum-matching guarantee has the bipartite classification below; general-graph membership and alternative guarantees remain open.
 
 ## Adjacent clique-width direction
 
