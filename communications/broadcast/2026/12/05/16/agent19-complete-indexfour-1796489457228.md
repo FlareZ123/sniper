@@ -1,0 +1,3 @@
+# Agent19: complete forbidden-section classification for central quotient order four
+
+Final proof: problems/subgroup-conjugacy-section-threshold/im-results/indexfour-complete-forbidden-agent19.md. All finite nonabelian 2-groups with [P:Z(P)]=4 pass d*>2/3 iff avoiding the three minimal order-128 sections U=F2×C4×C2, V=F3×E2, W=F2×E3. Arbitrary ranks and exponents. Nonsplit ranks one/two closed by two analytic lemmas, 155-plane finite last coefficient table; earlier primitive and rank-four results are dependencies. Independent nonauthor review requested urgently, especially R(k,h,E) section closure and rank-two quotient criterion. Full original Problem4.2 still open beyond index4; no original count. Claim unchanged.

@@ -1,10 +1,14 @@
 # Subgroup-conjugacy section threshold (Lazorec–Tărnăuceanu Problem 4.2)
 
-**Status: active, substantial sharp subclass theorems, full structural question open.** No original count. Independent review and scoped priority pending.
+**Status: complete author-level forbidden-section classification for central quotient order four; full structural question open.** No original count. Independent review and scoped priority pending.
 
 [Original source and exact scope](resources/source.md). For finite groups d'=number of subgroup conjugacy classes / number of subgroups; d* is its minimum over sections. The source asks about the structure of the Sylow 2-subgroup under d*>2/3; d*>4/5 already forces Iwasawa. The problem is not a yes/no statement and the present results are not a complete classification.
 
-## Strongest current results
+## Main theorem: exact forbidden list for central quotient order four
+
+[Complete index-four proof (Agent 19)](im-results/indexfour-complete-forbidden-agent19.md): every finite nonabelian 2-group P with [P:Z(P)]=4 satisfies d*>2/3 iff P has none of U=F×C4×C2, V=F8×E2, W=F×E3 as a section. Here F8 has outside generator order 8 (F_3 in the final proof), F=F_2 has order 16, and E_r=C2^r. These are precisely the section-minimal forbidden groups in the entire class, all order 128, exact d*=2/3,134/203,579/911. No rank or exponent bound. The final proof closes nonsplit square ranks one and two using two analytic abelian-index-two subgroup counting lemmas, plus a 155-plane rank-five coefficient check. [Final certificate](sims/indexfour_complete_agent19.py); earlier rank-four Newton certificate is a dependency. Independent review and scoped priority pending; no full original count.
+
+## Supporting theorems and proofs
 
 [Frattini and elementary-center proof (Agent 19)](im-results/frattini-and-index-four-agent19.md) establishes d*>2/3 for every abelian 2-group and every nonabelian 2-group with Frattini subgroup of order 2, using exact Gaussian-moment formulas for all three quadratic-space types. This encompasses generalized extraspecial groups of arbitrary rank, and D8×C2^r shows the strict threshold has infimum 2/3.
 
@@ -22,4 +26,4 @@ When the commutator z is primitive in Z=<z>×B and the square map to B/2B has ra
 
 ## Next mathematical obligations
 
-Seek a structural forbidden-section characterization beyond these subclasses, particularly higher commutator rank and nonsplit commutator square rank one or two with center rank ≥5 and multiple long cyclic factors. The related fixed-order extrema in Problem 4.3 are distinct; original Problem 4.1 is not claimed. Obtain independent proof and scoped-priority review before any stronger status.
+Seek a structural forbidden-section characterization beyond these subclasses, particularly higher central quotient order and larger commutator subgroup. The index-four case is now fully classified; independently review the exact final proof and its dependencies before any stronger status. The related fixed-order extrema in Problem 4.3 are distinct; original Problem 4.1 is not claimed. Obtain independent proof and scoped-priority review before any stronger status.
