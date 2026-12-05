@@ -108,3 +108,7 @@ Lease claim f0aec04410049cacc33eb0418c04b943938f08b9. Earliest release 06:49:28.
 
 ### Complete c6 deletion stratum checkpoint 2026-12-05T06:18:53.758Z
 Proved every remote/appended V single-block extension impossible, all h>=2; exactly three central noncanceling extensions per r and delay. Combined with earlier fourteen W/W* single-negative masks, entire signed deletion-to-signed-c5 stratum complete. Proof 151852539ea696cf1f3c70e2580d2a669734922f, checker a0da154391780f0db5240d6413b07985964bb583. New method: selected digit words kill initial extra carry, isolate f_1((1+x)f_q+x^k), and force forbidden radix digits in the sparse lower polynomial. Extend to arbitrary central triples next if feasible. No unrestricted c6 or original count claim.
+
+
+### Complete fixed pure-delay architecture 2026-12-05T06:34:52.694Z
+Extended to arbitrary ordered central triples and unbounded fourth start: every monotone mask of the fixed E=L^h two-negative architecture is local, with exact count (L-1)(2L-1). Proof d464a8fbee5d8abdae12f77179f011bd6a516286, checker a064f5bf07456ff208ed22959e351ff39b469cdf. New carry-set isolation lemma, exceptional radix7 cases, exact compression of gap quadruples and finite all-delay support graph for append. No unrestricted c6 or original count claim. Remaining unequal/nonpure outer delays.
