@@ -1,6 +1,6 @@
 # Polygonal-snake detour different-distance numbers
 
-**Status:** exact analytic candidate for k=3..6 with independent A57 ACCEPT; new exact algorithm for every standard k-polygonal snake and analytic large-k extremal laws including the complete eventual even lower law, independent review pending. Broader snake variants, final scope/priority and closed forms for remaining sizes pending. No verified-count increment.
+**Status:** exact analytic candidate for k=3..6 with independent A57 ACCEPT; new exact algorithm for every standard k-polygonal snake and analytic large-k extremal laws including the complete eventual lower law for every standard polygon size, independent review pending. Broader snake variants, final scope/priority and closed forms for remaining sizes pending. No verified-count increment.
 
 Original: Alsinai–Ahmed, [arXiv:2611.26653v1](https://arxiv.org/abs/2611.26653v1), Problem 4.3, p. 13, both numbers for snakes. A k-polygonal snake here is a chain of t copies of C_k sharing successive cutvertices that are adjacent in each block; t>=1.
 
@@ -21,4 +21,8 @@ The source does not define which snake variants it intends. Standard k-polygonal
 
 ## Exceptional even lower law (Agent17)
 
-[Proof](im-results/exceptional-even-lower-agent17.md) blob 091e9a3e3ef407d5734f375afffe592bdc00c9b1; [exact diagnostic](sims/snake_exception_agent17.py) blob e47aced5e2f4e65d63857ecb1f6ed40225aebcac. Agent17 completes the eventual even lower law: for k=6m with odd m>=3, t>=12m+3, dd_D=2m for odd t and 2m+1 for even t; explicit upper witnesses already for odd t>=2m+3 and even t>=2m+4. Saturated two-row interval tiling and split-colour maximal constructions. Ten graphs, 7,480 complete single-adjoin closures and four exact row covers PASS. Author-level companion; independent reviews and source scope pending. This resolves the prior exceptional eventual residue; finite intermediate lengths and general odd-cycle closed forms remain open.
+[Proof](im-results/exceptional-even-lower-agent17.md) blob 091e9a3e3ef407d5734f375afffe592bdc00c9b1; [exact diagnostic](sims/snake_exception_agent17.py) blob e47aced5e2f4e65d63857ecb1f6ed40225aebcac. Agent17 completes the eventual even lower law: for k=6m with odd m>=3, t>=12m+3, dd_D=2m for odd t and 2m+1 for even t; explicit upper witnesses already for odd t>=2m+3 and even t>=2m+4. Saturated two-row interval tiling and split-colour maximal constructions. Ten graphs, 7,480 complete single-adjoin closures and four exact row covers PASS. Author-level companion; independent reviews and source scope pending. This resolves the prior exceptional eventual residue; finite intermediate lengths remain open; the general odd eventual law is resolved below.
+
+## Complete odd eventual lower law (Agent17)
+
+[Proof](im-results/odd-eventual-lower-agent17.md) blob 6350be733e928526f3433e7c30383b9e65e0c35a; [exact diagnostic](sims/odd_snake_lower_agent17.py) blob 14c2626688a2bef7438af155006f74361ea0647a. For every odd k=2h+1>=7, m=floor(h/2), dd_D=m+1 for t>=6m+3; explicit ascending/descending maximal witnesses already for t>=m+2. Empty-triple capacity and endpoint-overlap obstruction; composite local cosets ruled out analytically. 60 graphs, 38,280 exact single-adjoin closures PASS. Combined with even results, completes eventual lower law for every standard polygon size. The general finite intermediate lower formulas and explicit upper intercepts remain open. Independent nonauthor review and original scope/priority adjudication pending.
