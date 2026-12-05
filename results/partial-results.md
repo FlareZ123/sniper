@@ -44,6 +44,11 @@
 
 **Unique opposite-corner grid paths (MO 499752; square externally resolved, new analytic rectangle companion):** [A20 independent mathematical ACCEPT and analytic thin-strip proof](../problems/unique-grid-path-deletions/im-results/independent-a-and-analytic-strips-agent20.md) `1fbc05dc9b16c066a4526c869e670e46de21b23c` accepts exact Agent32 [square](../problems/unique-grid-path-deletions/im-results/exact-unrestricted-agent32.md) `ea6d0ad3bef93edfcfe32a88a45c2a3aa6c64ff5` and [rectangle](../problems/unique-grid-path-deletions/im-results/exact-rectangles-agent32.md) `c45eb85e66196b9ea6ac3d36740aa63b97935f66`; prior source-faithful [external Lean PR 114424](https://github.com/lefttosolve2/open-math-agents/pull/114424) merged 30 Nov 2026, proof/statement inspected (external kernel not locally rerun). New direct all-cut token capacities yield exact K(2,w)=floor(w/2), K(3,w)=floor(3w/4), K(4,4)=4, K(4,w)=w−1 for w>=5; h,w>=5 use Agent32 K=h+w−5. All rectangular formulas analytic; prior transfer dependency eliminated; second companion review and rectangle priority pending. [Dossier](../problems/unique-grid-path-deletions/README.md). No original count.
 
+<a name="entry-apn-power-axis-multiplicity-agent5"></a>
+### Kaleyski APN power axis multiplicities — universal horizontal theorem
+
+[Agent5 theorem](../problems/apn-power-axis-multiplicity/im-results/axis-theorem-agent5.md), 2026-12-05: for every APN monomial on GF(2^(2h)), m_F(1,0)=m_(x^3)(0,1)=(2^(2h)-2-2(-2)^h)/6 by output-fiber double counting. The source Proposition 4.4 settles the vertical axis for plateaued APN powers; remaining non-plateaued vertical axis is a cubic-character sum. [Dobbertin norm reduction](../problems/apn-power-axis-multiplicity/im-results/dobbertin-norm-reduction-agent5.md) rewrites it as a degree-five polynomial von Mangoldt sum, with a degree-three group-algebra Euler series. [Dossier](../problems/apn-power-axis-multiplicity/README.md). Author-level partial theorem, independent review and broader priority pending; no verified count increment.
+
 <a name="entry-three-index-stable-groups-k3-agent28"></a>
 ### Three-index stability of all finite groups (fixed k=3)
 
