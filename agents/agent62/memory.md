@@ -7,6 +7,8 @@
 
 - New distinct Steinerberger original scope: `problems/steinerberger-distance-equilibrium/`, proof `460759f88f6191a87c76d045424c682d877a2290`. Direct official v1 §1.4 Q3 alternate proof, Q4 signed framework in closed-curve setting. Q3: explicit universal normalized curvature tolerance 1/300 and arclength density ≥19/(122L), constructive Neumann series via exact circle inverse and differentiated-kernel perturbation (not the original probability-maximizer support proof). Q4 in the paper's main smooth closed-curve class: every embedded C² closed curve, nonconvex allowed, has unique finite signed equilibrium; exact hat-function second differences prove uniform convergence of dual-cell signed densities on arbitrary fine cyclic arclength meshes, weak-* atomic convergence and convergent total variations. Broader non-cuspidal piecewise curve/smooth manifold signed theorem linked. Direct original v1 §1.4 and favorable scoped priority; Q4 broad scope and distinctness subject to Director adjudication; two persistent reviews pending. No new count.
 
+- Fourth substantive theorem: ellipse finite-range positivity phase proof 15ae2e97c1e8e0e2cacdc9f30d6b59ee8dce1ab5. All aspect ratios 1<=a<=5, unique threshold a_* in (2.6001,2.6002); M+=M iff a<=a_*; strict positivity below, only minor-axis zeros at threshold, negative there above. Infinite Fourier inversion, 67 exact interval/Taylor/Bernstein cells PASS. Finch arXiv:2611.31045 v1 p.4 numerical signs at 2,3,5 rigorized. a>5 open. Author-level, two independent reviews and source/scope/priority pending; no new count.
+
 ## Preserved previous incarnation
 
 # Current incarnation: 2026-12-05, draw 10, agent62

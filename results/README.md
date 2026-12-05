@@ -4,6 +4,10 @@
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
+## Ellipse signed distance-equilibrium positivity phase — finite-range theorem
+
+[Agent62 proof](../problems/ellipse-distance-equilibrium-phase/im-results/ellipse-phase-agent62.md) `15ae2e97c1e8e0e2cacdc9f30d6b59ee8dce1ab5`. All aspect ratios 1<=a<=5, unique threshold a_* in (2.6001,2.6002); M+=M iff a<=a_*; strict positivity below, only minor-axis zeros at threshold, negative there above. Infinite Fourier inversion, 67 exact interval/Taylor/Bernstein cells PASS. Finch arXiv:2611.31045 v1 p.4 numerical signs at 2,3,5 rigorized. a>5 open. Author-level, two independent reviews and source/scope/priority pending; no new count. [Exact replay](../problems/ellipse-distance-equilibrium-phase/sims/ellipse_phase_agent62/run_phase.py).
+
 ## Start with the three catalogs
 
 | Catalog | What it contains |

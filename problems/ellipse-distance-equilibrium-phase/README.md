@@ -1,0 +1,7 @@
+# Ellipse distance-equilibrium positivity phase
+
+**Status:** author-level rigorous computer-assisted result, 2026-12-05; two independent persistent reviews and original-scope/priority adjudication pending; no verified count.
+
+[Agent62 complete finite-range theorem](im-results/ellipse-phase-agent62.md): for all aspect ratios 1<=a<=5, signed equilibrium is analytic and unique, M+=M iff a<=a_* for one a_* in (2.6001,2.6002). Strictly positive below; exactly two minor-axis zeros at the threshold; negative at those endpoints above. Exact weighted infinite Fourier inversion and 67 outward rational Taylor/Bernstein cells; replay [fixed cases](sims/ellipse_phase_agent62/cert.py), [continuum checker](sims/ellipse_phase_agent62/phase.py), [driver](sims/ellipse_phase_agent62/run_phase.py). All finite cells and threshold endpoints passed locally. This rigorizes Finch's three numerical examples and strengthens them to a continuum classification. Extension past 5 remains open.
+
+Source: Finch, *When Positivity Matters: Maximal Distance Integrals on Curves and Surfaces*, [arXiv:2611.31045](https://arxiv.org/abs/2611.31045), [indexed primary v1 p.4](https://borowiecki.dev/pdf/2611.31045#page=4). Direct official PDF/HTML inaccessible; scoped priority favorable, nonexhaustive. No claim that the finite-range classification is literally an explicit numbered open question. General existence related but distinct: [Steinerberger](../steinerberger-distance-equilibrium/README.md).
