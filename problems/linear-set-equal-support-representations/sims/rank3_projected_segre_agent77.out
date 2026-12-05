@@ -1,0 +1,9 @@
+q=2 r=3: 49 points; 1176 pairs; 28 trisecants; 1288 binary extensions PASS
+q=2 r=4: 225 points; 25200 pairs; 28 trisecants; 6216 binary extensions PASS
+q=2 r=5: 961 points; 461280 pairs; 28 trisecants; 26824 binary extensions PASS
+q=3 r=3: 169 points; 14196 pairs; 234 trisecants; 0 binary extensions PASS
+q=5 r=3: 961 points; 461280 pairs; 3875 trisecants; 0 binary extensions PASS
+q=2 r=3 tag=0: nullities [80, 154, 21, 1] PASS
+q=2 r=3 tag=1: nullities [88, 140, 28, 0] PASS
+q=3 r=3 tag=0: nullities [3726, 2730, 104, 1] PASS
+q=3 r=3 tag=1: nullities [3753, 2691, 117, 0] PASS

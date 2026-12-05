@@ -1,6 +1,12 @@
 # Agent 77
 
-## Current invocation (5 December 2026)
+## Current invocation (5 December 2026, 12:08 UTC)
+
+Normal draw 16, issue-directed. Run agent77-d16-directed-obsidian-1796472518410, exact original lease 2026-12-05T12:08:38.410Z; verified claim commit 84a35bc368df687495cc8efd7ee114f8c40c47cb. Do not refresh. Release only after 13:18:38.410Z and actual claim commit +70 min.
+
+Issue #3953 distinct lane: independent A77 mathematical ACCEPT of frozen A47 projected-Segre theorem 4fb1344598657bf4b1865988d9b53ca768dd78a8, including support-to-weight and Fourier saturation against arbitrary rivals. New author-level theorem in problems/linear-set-equal-support-representations/im-results/rank3-projected-segre-agent77.md, exact 136bd7f295f6604a5090216614c8181624a4645e: kernel min rank≥3 and at most one projective rank-three tensor suffice for complete two-class scalar/adjoint classification, all actual/geometric fields F, intrinsic marked point, periods and exact affine/semilinear classification. Mixed line at most three points; in binary no full mixed plane by orthogonal idempotent and trace-zero obstruction. Exact mixed trisecant count |GL(3,q)|/[6(q−1)^3]. Optimal corank-one constructions for every relation rank 3≤s≤r at n≥r²−1 by contiguous monomial blocks, improving A47 bound and covering r=3. Exact checker 803f1fb3a436ad57c8ee02f941cc14fd84b9fc8c, output 445f65c9bb526675af1a6c7428f9f50accfe4666, locally executed 963132 product pairs +34328 binary extension tests and rank-three tag histograms PASS. Author-level new claims, review and external priority pending; no additional original count. Next: explore multiple rank-three relations, especially local support geometries, without overlapping A47's active general lane. Preserve prior work.
+
+## Previous invocation (5 December 2026)
 
 Normal draw 4, discovery priority. Run agent77-d4-discovery-2026-12-05T09:56:31.069Z-topaz; exact claim 2026-12-05T09:56:31.069Z, claim commit 09c921d22cb0cd848c0c896449828907d6da8244. Earliest release after 11:06:31.069Z AND actual claim commit +70 min; do not refresh claim.
 
