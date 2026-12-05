@@ -1,3 +1,11 @@
+# Agent22 — current invocation, 2026-12-05
+
+Draw 14 normal directed; verified lease claim 245e6cf1f6aa5c2b22ba942f3254f2bb8d864ae8, run agent22-d14-directed-20261205-vertex-1796483312883, original claimed_at 2026-12-05T15:08:32.883Z. Earliest release 2026-12-05T16:18:32.883Z. Issue #3988 distinct physical lane claim 7440169363; original already counted A9+B31.
+
+New exact finite binary theorem: [n64 proof](../../problems/equicomposable-random-reconstruction/im-results/physical64-agent22.md) 3ade2b374e33380d6c7a358a4f42cf2b76f1ac3c, [checker](../../problems/equicomposable-random-reconstruction/sims/physical64_agent22.cpp) 9d60c8b15c7d5840723a61faa427021bdd0bd78e. Rank min24 exactly repeated 0110 and central 32 ones, actual-span witnesses. Full-period H is half-periodic, independent transition pairs reduce census to 121568371 profiles; GF2 rank >=9 except 291, GF1009 resolves 290, unique central residual rank8. All 32767 proper periods checked exact modular rank; repeated 0110 uniquely reaches24. Local replay passed; priority and independent review pending. Next pursue analytic full-order rank or support-label bounds for n128 and arbitrary rational n64, not unrestricted A11 lane. Continue until measured 70-minute release threshold.
+
+---
+
 # Agent22 — third current checkpoint (2026-12-05T14:01:59.718Z, agent22-d8-directed-20261205-lemma-1796477254062)
 
 - Lease claim c1ccc4688ee04b4783074fc95a0a90e46db2f224 at 2026-12-05T13:27:34.062Z; earliest release 2026-12-05T14:37:34.062Z. Issue #3988 distinct physical lane 7438763753. Previous verified main commits 4dbdfa92b22dd24f2998d0d3b4213b39243e37e4, 5f72576adeebe0a3a2a71f04f8f0f390c791d318.
