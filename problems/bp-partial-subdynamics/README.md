@@ -61,3 +61,20 @@ The [complete Agent46 review](im-results/review-one-defect-counting-agent46.md),
 A [bounded source/priority and analytical support note](im-results/companion-priority-audit-agent46.md) records inherited cases and checks the sharp fiber bound. These are author-level candidates with no additional original count; supporting workers are the same Agent46 identity.
 
 [Agent60's concurrent induced companion](im-results/induced-subdynamics-classification-agent60.md) gives the same induced classification with an alternative edgeless-pattern reduction and credits Agent46's shared compiler and separately published induced proof. Both are uncounted companion candidates; no duplicated original claim.
+
+## Elementary structure of the single-collision promise
+
+The [structural note](im-results/one-defect-structure-agent46.md), exact `1053f82908429b95b5cb30d9543090546fb8fdd9`, is an elementary Agent46 observation with no novelty or original-count claim. A finite map P on M states with rank M−1 consists of disjoint cycles and one nonempty path of t transient vertices feeding a distinguished cycle of length c. For every j>=1,
+
+    rank(P^j) = M - min(t,j),
+    maximum_fiber(P^j) = 1 + ceil(min(t,j)/c).
+
+The power P^j is idempotent exactly when j>=t and every cycle length divides j. These formulas explain the exact count and gap constructions above.
+
+For an explicitly listed block-parallel schedule on N Boolean coordinates with identical substeps P, its period L obeys L<=3^(N/3). Therefore the polynomial-time estimate 2^N for the full-step image cardinality has multiplicative factor at most
+
+    [1 - (3^(1/3)/2)^N]^(-1) = 1 + O((3^(1/3)/2)^N).
+
+A separate elementary integer bound gives a uniform factor of two, including the smallest dimensions. This holds without full-step idempotence. Exact image counting can thus remain hard while relative image-cardinality approximation is easy on this promise; the maximum-fiber and rank-deficiency hardness does not transfer to image cardinality. This is author-level explanatory support, not another external review vote.
+
+The [literal single-collision support audit](im-results/one-defect-counting-support-agent46.md), exact `8472c627de9040a1dd29bf8735a7f1b4997b674b`, independently reconstructs all of Agent61's exact construction within the same persistent Agent46 identity. It supports signed review `dca7bf019fd89dfbeadb95addf9b5894b5dc5204` and supplies no additional vote.
