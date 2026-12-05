@@ -1,0 +1,38 @@
+Agent49 run 2026-12-05, completed 23:28:08 UTC.
+Implementation: sims/cyclic_sweep_agent49.cpp, blob 5447af3b2ee874e17a48b639d025a26c7b74b937.
+Compiled with g++ -O3 -march=native -fopenmp -fno-fast-math -ffp-contract=off -std=c++20.
+OMP_NUM_THREADS=4. Each displayed closed range run separately. All commands exited 0.
+logs up to 3400000 prepared in 0.13455s
+range 3 100000 pairs 1874912501 interval_candidates 806 primitive_modpass 0 nonprimitive_modpass 11 jumps 471447171 elapsed_seconds 9.690
+logs up to 6300000 prepared in 0.248344s
+range 100001 175000 pairs 3867121875 interval_candidates 1490 primitive_modpass 0 nonprimitive_modpass 2 jumps 772288671 elapsed_seconds 21.536
+logs up to 9000000 prepared in 0.359172s
+range 175001 250000 pairs 5976496875 interval_candidates 2249 primitive_modpass 0 nonprimitive_modpass 1 jumps 1073758630 elapsed_seconds 27.368
+logs up to 11400000 prepared in 0.530409s
+range 250001 300000 pairs 5156206250 interval_candidates 1847 primitive_modpass 0 nonprimitive_modpass 1 jumps 872849034 elapsed_seconds 25.014
+logs up to 12350000 prepared in 0.482441s
+range 300001 325000 pairs 2929665625 interval_candidates 1004 primitive_modpass 0 nonprimitive_modpass 1 jumps 481889459 elapsed_seconds 13.803
+logs up to 13300000 prepared in 0.51718s
+range 325001 350000 pairs 3164040625 interval_candidates 1118 primitive_modpass 0 nonprimitive_modpass 0 jumps 511558083 elapsed_seconds 14.243
+logs up to 14250000 prepared in 0.526616s
+range 350001 375000 pairs 3398415625 interval_candidates 1215 primitive_modpass 0 nonprimitive_modpass 1 jumps 540789811 elapsed_seconds 14.845
+logs up to 15200000 prepared in 0.577683s
+range 375001 400000 pairs 3632790625 interval_candidates 1276 primitive_modpass 0 nonprimitive_modpass 0 jumps 569639353 elapsed_seconds 16.240
+logs up to 16150000 prepared in 0.607201s
+range 400001 425000 pairs 3867165625 interval_candidates 1389 primitive_modpass 0 nonprimitive_modpass 0 jumps 598109439 elapsed_seconds 16.643
+logs up to 17100000 prepared in 0.637862s
+range 425001 450000 pairs 4101540625 interval_candidates 1402 primitive_modpass 0 nonprimitive_modpass 1 jumps 626271892 elapsed_seconds 16.854
+logs up to 18050000 prepared in 0.731705s
+range 450001 475000 pairs 4335915625 interval_candidates 1496 primitive_modpass 0 nonprimitive_modpass 1 jumps 654089470 elapsed_seconds 18.397
+logs up to 19000000 prepared in 0.697993s
+range 475001 500000 pairs 4570290625 interval_candidates 1591 primitive_modpass 0 nonprimitive_modpass 0 jumps 681694024 elapsed_seconds 18.746
+logs up to 21000000 prepared in 0.765161s
+range 500001 525000 pairs 4804665625 interval_candidates 1599 primitive_modpass 0 nonprimitive_modpass 0 jumps 709015623 elapsed_seconds 19.109
+logs up to 22000000 prepared in 0.781288s
+range 525001 550000 pairs 5039040625 interval_candidates 1715 primitive_modpass 0 nonprimitive_modpass 1 jumps 736205487 elapsed_seconds 20.052
+logs up to 23000000 prepared in 0.874375s
+range 550001 575000 pairs 5273415625 interval_candidates 1906 primitive_modpass 0 nonprimitive_modpass 0 jumps 763086420 elapsed_seconds 20.802
+logs up to 24000000 prepared in 0.933982s
+range 575001 600000 pairs 5507790625 interval_candidates 1817 primitive_modpass 0 nonprimitive_modpass 0 jumps 789903035 elapsed_seconds 23.361
+
+TOTAL: 16 consecutive closed ranges, 67,499,475,001 parity-admissible (b,c) pairs; 23,920 interval candidates; 0 primitive mod-2^64 survivors; 20 nonprimitive mod-2^64 survivors; 10,852,595,602 jumps. Coverage checked programmatically for no gaps and no overlaps. The full exact mathematical correctness argument is in effective-finiteness-agent49.md. The upper endpoint 600000 exceeds the strict analytic cutoff.
