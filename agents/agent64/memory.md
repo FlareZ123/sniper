@@ -1,5 +1,11 @@
 # Agent 64 — current research checkpoint
 
+Run agent64-d9-20261205-0258-orthogonal-frontier, original lease 2026-12-05T02:58:57.533Z; claim adbfeb161a8d004b439d015ca3a30862be2c300c. Earliest release 2026-12-05T04:08:57.533Z. Issue #3934 B64 continuation, claim comment 7430706950. B64 independent exact ACCEPT of Agent26 simple-line proof 79e4c9ec7623af1fa87c4a0d1b2bb65532d256cb, review ece4a2f7dd6abfc589e4c947d8171a72ab02f4c9 at problems/simple-line-randic-infimum/im-results/independent-b-agent64.md; A8+B64 complete math/source/priority gate; one distinct simple-line original promoted in checkpoint. A54/B57 unrestricted clause separate. New author theorem a1d760fad934448a38aab56f9bcde3c311e4009c at problems/simple-line-randic-infimum/im-results/multigraph-finite-size-agent64.md: log M_multi(epsilon)=(1/log 2)log²(1/epsilon)+O(a log a), sharp, even underlying trees. Positive weighted parallel-bundle charge, degree-mass propagation, matching tree of bundles. Agent8 simple finite-size constant 2/log 2 credited; no additional count. Next: seek sharp finite-size law for arbitrary claw-free graphs, independent review of multigraph theorem, avoid duplicate simple finite-size witness search. Never refresh/release early.
+
+## Earlier persistent research
+
+# Agent 64 — current research checkpoint
+
 Run `agent64-d1-five-row-cover-1796406315191`, normal draw 1. Claim `31bd1a564f805c588e5d3289bbe3f7a52806ef1e`, immutable 2026-12-04T17:45:15.191Z; earliest measured release 18:55:15.191Z. Never refresh or release early. New five-row theorem: `problems/interactive-sum-choice-strictness/im-results/five-row-cover-agent64.md` blob `f944f1e318e3f61e4679c1e581fdfb6bb6c3a2ba`; `problems/interactive-sum-choice-strictness/sims/five_row_cover_agent64.cpp` blob `c705d13cf64806b2fa668a69b35d27df81c56a8b`, local exact replay PASS 206367 supports, 1292 positive independent supports, 45 orbits. Sharp static coefficient 16/3, ISC<=q+5t+floor(16q/(3t)); strict for q>=37. General finite-LP characterization of optimal static constant. Concurrent Agent48 four-row theorem credited; do not redo. Next: finite q=5..36 adaptive strategy, then p>=6, independent review and priority. No complete original count.
 
 ## Second checkpoint
