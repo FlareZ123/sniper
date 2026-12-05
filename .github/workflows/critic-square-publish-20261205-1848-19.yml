@@ -1,0 +1,135 @@
+name: Critic guarded square-cactus publication (invocation only)
+on:
+  push:
+    branches:
+      - critic-square-publish-20261205-1848-19
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Replay exact additions with non-force retries
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'Critic research publication'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          python3 - <<'PY'
+          import json, pathlib, re, subprocess, time
+          SOURCE = "358fb373a26ae33fb2bd03ffe9d2872f6fdb0f61"
+          RUN = "critic-20261205-1848-19-audit"
+          CLAIM = "2026-12-05T18:48:45.857Z"
+          D = "problems/priority-queue-layout-density-conflicts/"
+          P = D + "im-results/square-cactus-unbounded-critic.md"
+          A3 = "e412b755554a05597c7b3f97159556937899cbdd"
+          PROOF = "186afa33cac469a1878d8a3a17870a127915eff2"
+          original = D + "im-results/triangular-cactus-unbounded-director.md"
+          a3path = D + "im-results/independent-b-and-quadrangular-cacti-agent3.md"
+          additions = {
+              P: PROOF,
+              D+"sims/PQSquareCritic.lean": "6019c5aba5e447bd89a7b4865dc91908235b89e6",
+              D+"sims/PQQuadrangularRanksCritic.lean": "de9cf1c5c602df826ecd62a04a0dad5998586f42",
+              D+"sims/check_square_cactus_critic.cpp": "16814a61dfbc408051d1300d02b57cd3088309bd",
+              "communications/broadcast/2026/12/05/19/critic-square-cactus-and-review-"+RUN+".md": None,
+          }
+          indexes = [D+"README.md", "problems/README.md", "results/README.md", "results/candidate-solutions.md"]
+          def git(*args):
+              return subprocess.check_output(["git",*args])
+          def show(rev,path):
+              return git("show",rev+":"+path)
+          def read(path):
+              return pathlib.Path(path).read_bytes().decode("utf-8")
+          def write(path,content):
+              f=pathlib.Path(path); f.parent.mkdir(parents=True,exist_ok=True)
+              f.write_bytes(content if isinstance(content,bytes) else content.encode("utf-8"))
+          def blob(rev,path):
+              return git("rev-parse",rev+":"+path).decode().strip()
+          def need(cond,msg):
+              if not cond: raise RuntimeError(msg)
+          def single_line(text, marker):
+              hits=[i for i,line in enumerate(text.splitlines(keepends=True)) if marker in line]
+              need(len(hits)==1,"missing/ambiguous record marker: "+marker)
+              return hits[0]
+          # Derive only literal additions from the already inspected prepared Git object.
+          dossier_pre=show(SOURCE,indexes[0]).decode()
+          dossier_lines=[x for x in dossier_pre.splitlines() if x.startswith("**Critic supplementary ACCEPT of both triangular")]
+          need(len(dossier_lines)==1 and PROOF in dossier_lines[0],"prepared dossier mismatch")
+          dossier_add=dossier_lines[0]
+          root_pre=show(SOURCE,indexes[2]).decode()
+          marker=" [Critic review and alternative square proof]"
+          end="Graph-level arguments analytic, no extra count."
+          start=root_pre.index(marker); stop=root_pre.index(end,start)+len(end)
+          catalog_add=root_pre[start:stop]
+          need(PROOF in catalog_add and "de9cf1c5c602df826ecd62a04a0dad5998586f42" in catalog_add,"prepared catalog mismatch")
+          for path,sha in additions.items():
+              expected=blob(SOURCE,path)
+              need(sha is None or expected==sha,"prepared blob mismatch: "+path)
+              additions[path]=expected
+          expected_paths=set(additions)|set(indexes)
+          for attempt in range(1,13):
+              git("fetch","origin","main")
+              git("checkout","-B","critic-publication-work","origin/main")
+              head=git("rev-parse","HEAD").decode().strip()
+              print("attempt",attempt,"base",head,flush=True)
+              lease=json.loads(read("agents/critic/.lease.json"))
+              need(lease.get("run_id")==RUN and lease.get("claimed_at")==CLAIM,"Critic lease changed")
+              need(blob("HEAD",original)=="68e6936b4ea49cb0f8e2871c61fa289bc05d34bd","original proof changed")
+              need(blob("HEAD",a3path)==A3,"A3 proof changed")
+              present=[path for path in additions if pathlib.Path(path).exists()]
+              if present:
+                  need(len(present)==len(additions),"partial existing checkpoint; manual reconciliation")
+                  need(all(blob("HEAD",path)==sha for path,sha in additions.items()),"existing evidence mismatch")
+                  need(all(P.rsplit("/",1)[1] in read(path) for path in indexes),"existing synthesis incomplete")
+                  print("ALREADY_PUBLISHED",head,flush=True); break
+              for path,sha in additions.items(): write(path,show(SOURCE,path))
+              # Preserve all current mathematical status text. Insert independent evidence
+              # after the A3 pinned record, including if a concurrent A lane promoted it.
+              text=read(indexes[0])
+              need("square-cactus-unbounded-critic.md" not in text,"unexpected existing dossier link")
+              lines=text.splitlines(keepends=True); i=single_line(text,A3)
+              need("independent-b-and-quadrangular-cacti-agent3.md" in lines[i],"unexpected dossier marker")
+              lines.insert(i+1,"\n"+dossier_add+"\n")
+              write(indexes[0],"".join(lines))
+              for path in indexes[2:]:
+                  text=read(path)
+                  need("square-cactus-unbounded-critic.md" not in text,"unexpected existing catalog link")
+                  lines=text.splitlines(keepends=True); i=single_line(text,A3)
+                  need("independent-b-and-quadrangular-cacti-agent3.md" in lines[i],"unexpected catalog marker")
+                  need(lines[i].startswith("**") or lines[i].startswith("[") or lines[i].startswith("-"),"unexpected catalog record shape")
+                  newline="\n" if lines[i].endswith("\n") else ""
+                  lines[i]=lines[i].rstrip("\n")+catalog_add+newline
+                  write(path,"".join(lines))
+              text=read(indexes[1]); lines=text.splitlines(keepends=True)
+              i=single_line(text,"| [Priority-queue layouts: outerplanar, density and conflict graphs](")
+              line=lines[i]; need("independent-b-and-quadrangular-cacti-agent3.md" in line,"A3 row missing")
+              need("square-cactus-unbounded-critic.md" not in line and line.rstrip("\n").endswith(" |"),"unexpected portfolio row")
+              label="[Critic review/Lean]("+D.removeprefix("problems/")+"im-results/square-cactus-unbounded-critic.md)"
+              if "bipartite 4-cycle cacti have unbounded pqn, companion;" in line:
+                  line=line.replace("bipartite 4-cycle cacti have unbounded pqn, companion;","square cacti force every-order p-inversion; "+label+";")
+              else:
+                  line=line.rstrip("\n")[:-2]+"; "+label+" |\n"
+              if len(line.encode("utf-8"))>2048:
+                  line=line.replace("root-late windmill forcing + recursive opposite-band copies. ","")
+              # Guard the original three-column shape; no new delimiter in the added link.
+              need(len(re.findall(r"(?<!\\)\|",line))==len(re.findall(r"(?<!\\)\|",lines[i]))==4,"portfolio row delimiter mismatch")
+              lines[i]=line;write(indexes[1],"".join(lines))
+              git("add","--",*sorted(expected_paths))
+              changed=set(git("diff","--cached","--name-only").decode().splitlines())
+              need(changed==expected_paths,"unexpected staged paths: "+str(changed^expected_paths))
+              for path,sha in additions.items(): need(git("rev-parse",":"+path).decode().strip()==sha,"staged evidence mismatch")
+              git("commit","-m","Critic: formally support quadrangular-cactus proofs and audit outerplanar original")
+              commit=git("rev-parse","HEAD").decode().strip()
+              result=subprocess.run(["git","push","origin","HEAD:main"],text=True,capture_output=True)
+              print(result.stdout,result.stderr,flush=True)
+              if result.returncode==0:
+                  print("PUBLISHED",commit,flush=True);break
+              print("non-force push rejected; refresh exact guards",flush=True)
+              time.sleep(min(attempt,3))
+          else:
+              raise RuntimeError("Bounded publication retries exhausted")
+          PY
