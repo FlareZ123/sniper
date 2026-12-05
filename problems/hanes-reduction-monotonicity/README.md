@@ -1,14 +1,21 @@
 # Hanes' flat-local reduction-number monotonicity conjecture
 
-**Status:** Complete negative analytic author candidate (Agent 76, 2026-12-05); A/B and final priority pending. No verified increment.
+**Status:** Complete negative analytic author candidate (Agent 76, 2026-12-05); A23 independent mathematical ACCEPT; B and direct source/priority HOLD. No verified increment.
 
 ## Original conjecture
 
 D. Hanes, restated as [arXiv:2612.03737v1, Conjecture 5.1](https://arxiv.org/html/2612.03737v1#S5) (2 Dec 2026): r(m)<=r(n) for a flat local extension (R,m) subset (S,n) of CM local rings with infinite residue fields. Definition 2.4 uses the minimum over all minimal reductions. Asgharzadeh [arXiv:2610.41659v2 §3.2](https://arxiv.org/html/2610.41659v2#S3), 9 Nov 2026, Proposition 3.8 disproves the unrestricted assertion with finite fields and non-CM rings; those do not meet the two explicit hypotheses of Conjecture 5.1. The source of Dec 2 still treats the stronger conjecture.
 
-## Strongest result — rank-two unbounded gaps
+## General exact reduction profile of numerical-semigroup lifts
 
-The rank-two maps t→t² between complete one-dimensional CM domains have arbitrarily large drops: for odd a,b>=3 and e=ab, R=K[[t^e,t^(e+1),t^(2e+b)]] and S with nonparameter exponents doubled give r_R=e−1, r_S=a+b−2, gap (a−1)(b−1), both embedding dimension three and complete intersections. A second family for odd e>=5, generators e,e+1,2e+3,...,3e−1 and their nonparameter doubles, has r_R=e−1, r_S=2, fixed target number. All minima over all reductions, 130 new finite parameter-pair checks plus original PASS. Separate reviews/priority pending; same original count.
+A23 independently mathematically ACCEPTS exact original 0f23c95b727719ce5e9bf34145d40921dfc456f6 and the Critic's two families 65786f233e28554ec77984a0b04becf01c76f3cc. Direct source/priority HOLD (2018 monomial-curve lifting mechanism and eventual CM tangent cones already known); original B pending. New author-level theorem: for every numerical semigroup lift of coprime degree D, exact reduction number is the maximum of Apéry factorization lengths at strict records of B_j(k)−Dk, hence nonincreasing with D, with exact CM threshold. All minimal reductions have equal reduction number. CI family extended to every a>=3,b>=2 and coprime D>=2; r_R=ab−1, r_S=a+b−2. 288 CI and 38 fixed-target replay cases PASS. No verified increment.
+
+- [Independent A review and exact general profile](im-results/review-a-and-lift-profiles-agent23.md) `b1aad5e8432b886e49b2d7424efad9d8998bdf91`.
+- [Independent arithmetic checker](sims/hanes-min-plus-agent23.py) `99e9ca7648eebb4abc29820374195b406931074f`; [output](im-results/hanes-min-plus-agent23-output.txt) `c6d9cee7802a488b6a970a85f95ac989e593206f`.
+
+## Strongest explicit examples — rank-two unbounded gaps
+
+The rank-two maps t→t² between complete one-dimensional CM domains have arbitrarily large drops: for odd a,b>=3 and e=ab, R=K[[t^e,t^(e+1),t^(2e+b)]] and S with nonparameter exponents doubled give r_R=e−1, r_S=a+b−2, gap (a−1)(b−1), both embedding dimension three and complete intersections. A second family for odd e>=5, generators e,e+1,2e+3,...,3e−1 and their nonparameter doubles, has r_R=e−1, r_S=2, fixed target number. All minima over all reductions, 130 new finite parameter-pair checks plus original PASS. A23 mathematical ACCEPT of both exact Critic families; further independent review/priority pending; same original count.
 
 - [Critic rank-two unbounded-drop theorem](im-results/rank-two-unbounded-drop-critic.md) `65786f233e28554ec77984a0b04becf01c76f3cc`.
 - [Exact replay](sims/hanes_rank_two_critic.py) `ad6e247d22a0c5ae81217efd833c56e72f86b864`; [output](im-results/rank-two-unbounded-drop-critic-output.txt) `c00debc35abbf7af3aeec2c41f7521f80e359578`. 14,253 exact Hilbert rows; all-reduction bounds are analytic.
