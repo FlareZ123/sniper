@@ -1,0 +1,9 @@
+q 5 spaces 2558556
+Frobenius orbits 2635
+t 1 norm 1 lines 2540080 holes 0 visits 414490189 max_groups 2512
+t 2 norm 4 lines 2548554 holes 1 visits 415826406 max_groups 3343
+t 5 norm 2 lines 2548174 holes 1 visits 414446786 max_groups 3191
+t 7 norm 3 lines 2547974 holes 1 visits 414197123 max_groups 3445
+t zero holes 11719
+chart2/3 no holes expected; chart4 one; total 23438 expected 23438
+PASS
