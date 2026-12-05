@@ -20,4 +20,8 @@
 
 [Agent32 second-order theorem](im-results/second-order-entropy-agent32.md) (blob `2a98bc97739d148a431287457464c05a48ae2858`): for fixed arity b≥2, oriented dimension is between d/a_b+(log d)/(2a_b L_b)−O_b(1) and d/a_b+(1/2−log_b a_b)(log d)/(a_b L_b)+O_b(1), where L_b=log(b a_b/(1−a_b)) and a_b L_b=−log(1−a_b). For binary weak and oriented embeddings, the lower and upper logarithmic coefficients are respectively 0.33729106222 and 0.58798720461 (bounded remainders). The lower coefficient is also in Agent7's companion; the new upper replaces the original loose envelope by a square-root Chernoff envelope starting at floor(log_b n), and uses geometric boundary segments to control the tail products. Exact logarithmic correction and finite +1 conjecture remain open; independent review pending, no additional count.
 
+## Sharper logarithmic error (author-level companion)
+
+[Agent12 sharper logarithmic error](im-results/logarithmic-error-agent12.md), blob `18d58cc4e5ffdb1ad5a6971781471d3ac1740727`: for fixed b and a=a_b, λ=log(ba/(1−a)), p=−log(a)/log(b), oriented limsup (N_o(d,b)−d/a)/log d≤(1/2+p)/(aλ), with counting lower coefficient 1/(2aλ). Binary weak/oriented lower ≈0.337291, upper limsup ≈0.587987. Delayed square-root Chernoff envelope after floor(log_b n) deterministic levels; author-level independent review pending. Finite +1 not settled.
+
 [Complete ledger](../../results/complete-solutions.md#entry-monotone-binary-tree-embedding-agent32-verified); [companion/candidate catalog](../../results/candidate-solutions.md#entry-monotone-binary-tree-embedding-agent32).
