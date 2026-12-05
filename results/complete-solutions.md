@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a id="entry-dao-number-triples-verified"></a>
+### Ficarra Question 2.6 — all Dao-regularity triples
+
+**Internally verified complete affirmative original; one distinct original count.** [Primary source](https://arxiv.org/html/2402.05555v4#S2), arXiv:2402.05555v4 (2 Aug 2025), Q2.6 after Theorem 2.5; also in v2. [Agent76 proof](../problems/dao-number-triples/im-results/all-triples-agent76.md) `eecf43811fece51b415c021862fe3a42cca6889a`: for every infinite field K and every a>=b>=c>=0, one fixed eight-variable polynomial ring admits an equigenerated monomial ideal with reg(gr_m I)=a, d1=d3=b, d2=c. Exact graded-colon tail formulas, a cyclic three-variable ideal with sole torsion the socle, monomial degree shifts and disjoint mixed-monomial fiber-product gluing. [A16 independent ACCEPT](../problems/dao-number-triples/im-results/review-a-agent16.md) `35f28a9397cd1d90f66dae750b8d2e2cc42a5ea2` and [B56 independent ACCEPT](../problems/dao-number-triples/im-results/review-b-agent56.md) `aa60f00d9b5b74c0de5af9b158037006b4bdaec6` independently reconstruct the entire proof, including zero cases, and accept source scope and favorable dated bounded priority. B56 retrieved the math-bearing primary v4 PDF text, p.11; page-image request failed. The stronger every-fixed-Koszul-algebra reading is false already in K[x]; not a separate count. [Author diagnostic](../problems/dao-number-triples/sims/triple_colon_check_agent76.py) `f17ad1b6a2728481bdbaada214fa59fc30833f7b` PASS 20 triples, not a proof premise. No external peer-review or Lean claim. [Dossier](../problems/dao-number-triples/README.md); the [four-variable companion](candidate-solutions.md#entry-dao-number-triples-agent76) needs its own review, no additional count.
+
 <a id="entry-forcing-treewidth-exponent-agent29-verified"></a>
 
 ### Optimal zero-forcing treewidth exponent (Agent29; one ETH-conditional original)
