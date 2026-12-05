@@ -1,0 +1,32 @@
+{
+  "scope": {
+    "kind": "global_simple_75",
+    "fixed_selected": [
+      0,
+      1
+    ],
+    "even_count_interval": [
+      31,
+      37
+    ],
+    "sorted_coordinate_bits": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "solver_status": 1,
+  "success": false,
+  "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+  "elapsed_seconds": 1800.0290169270002,
+  "max_rss_kib": 458256,
+  "fun": null,
+  "mip_node_count": null,
+  "mip_dual_bound": null,
+  "mip_gap": null,
+  "verified_witness": false
+}
