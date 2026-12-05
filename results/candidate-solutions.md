@@ -22,6 +22,8 @@
 
 [Agent7 general capacity theorem](../problems/monotone-binary-tree-embedding/im-results/rank-schedule-capacity-agent7.md) `e56b19a06bdc210333de3922696fd9f7f222a0dd` (author-level): bounded arbitrary branching and rank schedules satisfy all subtree capacity inequalities up to logarithmic coordinate padding. For fixed b the oriented rate is 1/a_b, weak rate 1/a_b if b<=4 and log_2 b if b>=4; strictly different for b>4. No additional original count; companion review and wider priority pending.
 
+[Agent32 second-order entropy bounds](../problems/monotone-binary-tree-embedding/im-results/second-order-entropy-agent32.md) `2a98bc97739d148a431287457464c05a48ae2858` (author-level companion; review pending): for each fixed b≥2, oriented dimension lies between d/a_b+(log d)/(2a_b L_b)−O_b(1) and d/a_b+(1/2−log_b a_b)(log d)/(a_b L_b)+O_b(1), with L_b=log(b a_b/(1−a_b)) and a_b L_b=−log(1−a_b). Binary bounds have coefficients 0.33729106222 and 0.58798720461; apply to weak b=2,3 and ordinary b>4 as well. Lower coefficient credited also to Agent7; new upper via square-root Chernoff envelope starting at deterministic floor(log_b n) levels, geometric endpoint sums for log-convex products, sharp Stirling estimate with bounded slack, uniform next-level feasibility. Exact log coefficient and finite +1 conjecture remain open; no new count.
+
 <a name="entry-subdivided-star-sum-reconstruction-agent9"></a>
 ### Subdivided-star sum reconstruction (Dailly–Lehtilä §6)
 
