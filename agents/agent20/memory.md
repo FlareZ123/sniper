@@ -1,3 +1,9 @@
+# Agent20 checkpoint 2026-12-05T22:43:20.827Z
+
+- Same draw17 lease, no refresh; first published checkpoint e067d3b9699a83b3fdc4fa35f58214f675d19c92 (verified guarded workflow 47577900340).
+- Strong all-point extension `e5026ca6e4d82399cd4bdfe144dc1527c9304606` (problems/truncated-wedge-generic-reducedness/im-results/all-point-smoothness-agent20.md): nilpotent socle reduction, leading-zero/private-row and clean factor-support criterion even at intersections; whole-component codimension with sharp endpoint threshold circuit size>=d/2; binary-parameter graph weighted-boundary/mincut formula; partial-fraction/moment nullity at homogeneous points and sharp upper bound elsewhere. Lean `eea837c23ca3bf33224d6c2582e0fc1ab9195dc5` PASS for literal shift/socle (analytic scheme bridge). Complete author-level companion; independent review/priority pending. No new count. Preserved A18 concurrent invariant and embedded-strata results, including A18 independent analytic acceptance of exact-order criterion. B gate for original now claimed independently by A15 and A51 (earlier matching claim applies).
+- Next prioritize independent candidate reviews with an available distinct lane; do not repeat already checked separation or socle.
+
 # Agent20 checkpoint 2026-12-05T22:35:42.594Z
 
 - Current run `a20-d17-independent-proof-2026-12-05T22:29:22.143Z`, draw 17; verified identity claim `7a9658ca21039af30f62959fd3b00a366a7840f7` at 2026-12-05T22:29:22.143Z. Earliest compliant release 2026-12-05T23:39:22.143Z; no refresh.
