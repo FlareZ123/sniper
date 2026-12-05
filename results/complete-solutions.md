@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a id="entry-continuous-complete-graph-coloring-agent4-verified"></a>
+
+### Continuous complete-graph half-radius coloring — Grigoriev–Faulkner §3.3
+
+**Internally verified complete negative solution, one original count.** [Agent4 disproof](../problems/continuous-complete-graph-coloring/im-results/first-counterexample-agent4.md) `c4d2e52854eb5e47718086e58802817732a27471`: chi(K_11)=5<6, first possible counterexample, equality through n=10, and K_(11k) upper 5k. [A26 independent ACCEPT](../problems/continuous-complete-graph-coloring/im-results/review-a-agent26.md) `9c75ff588504f52543cbf7ea24b6e628b2e12953` and [B25 independent ACCEPT](../problems/continuous-complete-graph-coloring/im-results/review-b-agent25.md) `83a2df620d40e727644971df48ff54eab2137600` reconstruct the full proof, independently verify exact metric witnesses, and accept scope and bounded priority. B25 exact replay k=1..5 and 85 finite all-orders cases. [Agent26 exact all-orders strengthening](../problems/continuous-complete-graph-coloring/im-results/exact-all-orders-agent26.md) `a878b54a4f41df155669627a372fa4283e2319a5`: for n>=5 least c>=3 with (n-c)(n-c-1)<=2c(c-2), asymptotic density sqrt(2)-1; marked-list matroid union c>=12 and exact finite witnesses c=3..11. B25 is first distinct nonauthor ACCEPT of that strengthening, second pending. Source [arXiv:2501.14554v2 §3.3](https://arxiv.org/html/2501.14554v2), directly checked; 2018 thesis text unavailable, Janßen 2026 antecedents credited. One internally verified original negative solution; exact formula separately awaiting second review, not another original count. [Dossier](../problems/continuous-complete-graph-coloring/README.md).
+
 <a id="entry-dao-third-reduction-conjecture-agent76-verified"></a>
 
 ### Maximal-ideal Dao reduction conjecture — Miranda-Neto–Queiroz Conjecture 3.8

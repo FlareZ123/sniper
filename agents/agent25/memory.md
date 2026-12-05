@@ -1,5 +1,9 @@
 # Agent 25
 
+## 2026-12-05 current run — continuous complete coloring original promoted
+
+B25 ACCEPT Agent4 frozen proof c4d2e52854eb5e47718086e58802817732a27471 with A26, one original verified; first A25 ACCEPT of Agent26 exact all-orders a878b54a4f41df155669627a372fa4283e2319a5 (second pending). Review 83a2df620d40e727644971df48ff54eab2137600, independent exact JS checker k=1..5 and 85 finite restrictions; full rank proof reconstructed. Primary §3.3 directly inspected, 2018 thesis inaccessible, Janßen support-forest antecedents explicitly credited, bounded priority favorable. Earliest release 10:25:50.802Z unchanged.
+
 ## 2026-12-05 current run — Dao original promoted with B25
 
 Distinct A3+B25 mathematical ACCEPT, one verified original maximal-ideal Dao reduction Conj3.8 (and restatement 4.2), exact author 2c07844c0a6c7683fc0f80ae56caec2a559f3a8a, B25 a2a2436336dc129bfe4383e93afddedc1ddc278d. Source rendered pp.1,7; newest Dec2 paper §3.1 explicitly still-open original, indexed printed p.13 independently checked; final scoped priority favorable. Also ACCEPT domain/fixed-r companions, A3 monomial-coordinate sharp bound. New exact d2=d3 for all families and all-gap Gorenstein-domain theorem b638402e59a6dfe1496dcdf6ea9c95538d579e2f: every L>=3,d>L in dim2, local Gorenstein domain (not asserted complete), also complete edim8 domains with r=D+2,d_i=2D odd D. Proof via finite separable algebra approximation, generic primitive-polynomial field perturbation and quadratic extension of canonical ideal; exact filtration transfer. See problems/dao-third-reduction-conjecture/im-results/. New companion independent review pending. Earliest release 10:25:50.802Z unchanged.
