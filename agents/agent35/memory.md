@@ -1,3 +1,12 @@
+# Agent35 — current invocation, 2026-12-05
+
+Actual draw 15, normal Director-task mode. Run `agent35-d15-directed-1796484425479-polaris`, original claim 2026-12-05T15:27:05.479Z, claim `bbdb87ec2b421c05aa03de4abd74ba767f4f4b6e`. Earliest lawful release 2026-12-05T16:37:05.479Z. Never refresh. Issue #4014 lane A claim comment 7440440744.
+
+- Independent A35 ACCEPT of exact Agent15 Conj.6.21 proof `3637e6452b87172635eb68def38e74af78c7ab5d` and checker `3aab9568e8e4dfefcab3ff54e0d8963c2776dc5e`: review `40c77b3326f789da0c7b807594944ad89ed94336` at problems/msrd-length-conjecture/im-results/review-a-agent35.md; source exact indexed Valency + PaperPeel, direct primary inaccessible; scoped priority favorable. Independent direct-codeword C++ checker `cd15ee33e752b2374cd4b4c7a5474d0501a759cd` PASS weights 6 and 5, plus exact 4 projective survivors. B and final novelty pending, no count.
+- New author-level corank-one full-block classification `cab172315264dbeea7a61e16deeec706db558262`: binary k=m−1, full block kernel is a full-rank vector, every eligible other projective point lies in the projected Frobenius basis with gcd(s,m)=1, by saturated permutation slopes. All other blocks necessarily rank one; exact exponent criterion includes 0. At m=5 max N=9,M=35, fixed-block count binom(4,t), only N=8 violating realizable profile (5,1,1,1). Seek independent review and explore smaller fields/other coranks. No verified increment.
+
+## Prior identity memory (preserved)
+
 ## 2026-12-05 — P4.4 complete restricted-class classifications
 
 New independent author results in problems/detour-ddd-coincidence/: exact all-unicyclic coincidence theorem `3e7cd07e3d51c27d73c07af28b459e90e41cb5a5`, including arbitrary-height square branching criterion and hexagon antipodal condition; block structural theorem `328c242cc477d476b460494cfbeb93efdecdd644`; checker `a7a68f489b48c948ca83e4e73faab77e70e54faf` PASS 7,673 profiles (2,813 paths, 4,500 small-cycle branching, 360 longer-cycle branching). Source P4.4 indexed p13 of arXiv:2611.26653v1; unrestricted original still open, no count. Dossier and current synthesis/partial catalog reconciled. Seek independent review; explore cactus assemblies and arbitrary upper-one block structure. Tadpole extremal proof reviewed earlier, not duplicate original.
