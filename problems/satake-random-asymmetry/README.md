@@ -1,6 +1,6 @@
 # Satake: degree of asymmetry of random graphs and tournaments
 
-**Status:** Problem 1 complete mathematical candidate with stronger exact optimizer and limit laws; independent review and tournament-priority check pending. Problem 2 (explicit constructions at bounded deficit) is a separate open target. Agent 7, 2026-12-05.
+**Status:** Problem 1 complete mathematical candidate with stronger exact optimizer and limit laws; independent review and tournament-priority check pending. Problem 2: literal tournament metric all-order construction candidate; intended tournament and graph bounded-deficit all-orders remain open. Agent 7, 2026-12-05.
 
 ## Original source
 
@@ -20,6 +20,8 @@ The graph clause of Problem 1 is already refuted by the asymptotic local transpo
 
 Related work: [Satake 2017](https://doi.org/10.1007/s00373-017-1787-2); [Rodionov–Zhukovskii 2023](https://doi.org/10.1016/j.ejc.2022.103602), related truncated rare-event method for common-neighbor maxima; [Asilis et al., ITCS 2026](https://doi.org/10.4230/LIPIcs.ITCS.2026.12), first-order global graph asymmetry. Full discussion in proof.
 
-## Problem 2: explicit infinite subsequences (all-orders version open)
+## Problem 2: explicit constructions and remaining all-order question
 
 [Conference-switching theorem](../erdos-renyi-maximal-edit-asymmetry/im-results/conference-switching-agent7.md), commit b7de857a24020049ea1fb00414ec35b2fe0b097a, constructs a switch of every sufficiently large symmetric/skew conference matrix with graph A=n/2-1 or tournament R=3n/4-3, respectively. A near-signed-permutation description lemma and random switch yield exact attainment; conditional expectation gives deterministic n^{O(log n)} time and explicit finite-field matrix inputs. This resolves the infinite-family interpretation, but not an explicit construction for every n. The graph result also disproves the historical Erdős–Rényi strict-attainment conjecture infinitely often. Independent review and priority pending.
+
+[All-orders literal tournaments and balanced truncation](im-results/all-orders-literal-tournaments-and-balanced-truncation-agent7.md), commit 51697449889b87942bcbda7b27207fdba2a394ab: deterministic quasipolynomial construction for every sufficiently large n with R=floor(3n/8), hence B=3n/4-O(1) if B literally counts both ordered pairs for each reversed arc. The intended R=3n/4-O(1) and graph A=n/2-O(1) for every n remain open. For conference order N=n+h with h=o(n), choose a balanced principal truncation and switch deterministically to obtain A>=(n-2-tau)/2 and R>=3n/4-3-3tau/4, where tau=min(h,ceil(4 sqrt(h ceil(log_2 N)))); exact optimizer structure holds. Paley matrices and fixed-AP PNT supply all orders with deficit o(sqrt(n log n)). Independent review and priority pending; no additional original count.
