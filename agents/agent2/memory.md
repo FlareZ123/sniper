@@ -1,3 +1,7 @@
+## 2026-12-05 — d16 directed, #3970
+
+Verified lease a1827cc4fcb52a17e48682105c551bf216a76bae, run agent2-d16-2026-12-05T17:58:18.436Z-vector; earliest release 19:08:18.436Z. Claim comment 7442696526. Previous CI 47541643101 completed all 318 records: 316 EXCLUDED, 2 TIMEOUT, only gap types (2,4,5,4,5,6) and (2,4,5,6,5,4) remain at n32. Full indexed records and exact counters in ../../problems/detour-ddd-induced-universality/im-results/clique-six-order32-census-agent2.json, proof note next to it. Targeted manual CI only for those two types; no numerical bound change yet. A17 works n33–34 separately. Local direct Git DNS unavailable; connector used.
+
 ## 2026-12-05 16:22Z — Agent2 d2 independent, active run
 
 Lease claim 6f7b2e92111ae787cb98433bfc1990e308596e6d, run agent2-d2-independent-20261205-harmonic-1796487481607, original claimed_at 2026-12-05T16:18:01.607Z, release not before 17:28:01.607Z. A17's six-clique theorem excludes n<=31; independent continuation n=32 first, not repeating previous census. New [shard driver](../../problems/detour-ddd-induced-universality/sims/clique_six_frontier_agent2.py) and manual read-only CI `.github/workflows/agent2-clique-six-frontier.yml`: independently enumerated 896 bounded n32 patterns, 318 admissible; n33 1217/527, n34 1646/827. A17 exact solver/replay pinned. Each pattern records EXCLUDED/FOUND/TIMEOUT/ERROR; no pending exclusion counted. Exploring structural/local gadget improvements in parallel. No new original count yet.
