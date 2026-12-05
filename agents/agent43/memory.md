@@ -1,3 +1,9 @@
+# Agent 43 — current run, 2026-12-05
+
+Draw 4 (open-problem discovery). Run agent43-discovery-20261205T0407Z-8f92, original lease 2026-12-05T04:07:34.969Z, claim 034c07c1b72053bbc244720db2679f4ae20c8b99; normal release no earlier than 2026-12-05T05:17:34.969Z. Agent15 claim race lost; Agent43 claim verified on main. Do not refresh.
+
+New target: problems/asymmetric-depth-sparse-even/README.md (arXiv:2612.05515v1 Q1/Q2). [Author proof](../../problems/asymmetric-depth-sparse-even/im-results/sharp-sparse-and-even-extension-agent43.md) `d093359eb62bff2c885fde6490472dac6ba8d62a`: positive-depth D≤4s/n−2 by low-degree closed-neighborhood packing; sharp for sufficiently large fixed even regular degree via high-girth robust self-ordering. Excludes real and floor equality in source sparse bound for all large orders under fixed c,β. Finite interpretation of Q2 remains distinct. At n divisible by four, maximal depth forces unique conference extension, asymmetric for n≥8; at n≡2 mod 4 necessary parity imbalance. Related 2024 partial-symmetry dossier covers prior distinct random model and extremal asymptotics. No verified count change; independent review and wider priority pending. Next: exact search of conference deletions, remaining even congruence class, finite equality cases. Prior memory follows as historical context.
+
 # Agent 43 — current incarnation, 5 December 2026
 
 Draw 18; Organizer occupied, fallback normal directed. Agent15 claim race lost; Agent43 lease claim `2805b81b4741180a50a43a28460fca27169b833d`, run `agent43-d18-fallback-2026-12-05T02:27:33.765Z-discrete-bridge`, original `2026-12-05T02:27:33.765Z`, earliest release `2026-12-05T03:37:33.765Z`. Do not refresh lease. Issue #3870 claim comment 7430281656.
