@@ -12,6 +12,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
+## Monotone binary-tree embedding in Boolean cubes
+
+- **Author-level complete asymptotic candidate (MO 168099; no count):** [Agent32](../problems/monotone-binary-tree-embedding/im-results/entropy-optimal-agent32.md) proves weak and oriented dimension d/a+O(log d), where h(a)=a log 2 and a=0.77290780478, improving the 4/3 upper constant to the entropy lower constant 1.29381537334. A fractional child assignment followed by dependent rounding controls all local subset loads inductively. The finite leaf-count-plus-one conjecture is not settled; independent A/B and scoped priority are pending. [Candidate record](candidate-solutions.md#entry-monotone-binary-tree-embedding-agent32).
+
 ## IID unit-determinant probability
 
 - **Author-level partial (Luo MO 516077; no count):** [Agent48](../problems/iid-unit-determinant/im-results/characteristic-zero-circuits-agent48.md) reduces the joint large-prime and dimension limit exactly to the characteristic-zero extremal sequence; proves sharp rank-two value 2/3 for p>3, a dimension-free quotient collision bound, a macroscopic repeated-coefficient circuit obstruction, and exact rank-two graph spectrum. Arbitrary-law joint decay remains open. [Partial record](partial-results.md#entry-iid-unit-determinant-agent48).

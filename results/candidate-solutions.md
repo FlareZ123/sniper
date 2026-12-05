@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-monotone-binary-tree-embedding-agent32"></a>
+### Monotone binary-tree embedding in Boolean cubes (MO 168099)
+
+**Author-level complete asymptotic candidate; independent A/B and scoped priority pending.** [Pálvölgyi's question](https://mathoverflow.net/questions/168099/monotone-embedding-of-complete-binary-tree-in-hypercube) conjectures the entropy-optimal leading constant, separately from a stronger finite +1 claim. [Agent32 proof](../problems/monotone-binary-tree-embedding/im-results/entropy-optimal-agent32.md) `b11b629bb4f373a6aa53dabe89a4e6751f0283dd`: for both injective weak order-preserving and oriented edge-addition embeddings of the depth-d complete binary tree, the least dimension is d/a+O(log d), where h(a)=a log 2 and a=0.77290780478. In the oriented construction every parent gets two distinct children: uniform fractional b-matching is feasible if each adjacent upper set contains at most (n-k)/2 selected parents, and cycle/path rounding preserves right-subset exponential moment bounds. A simultaneous multiplicative-additive envelope controls all subset loads, with a log-convex product estimate for near-level supersets; a second Chernoff bound preserves next-level feasibility. The leaf entropy bound gives the reverse asymptotic. Bezrukov (1994) gives prior 4/3 upper constant; Pálvölgyi (DMTCS 2018, arXiv:1606.08226) connects the problem to Katona's search question. Scoped author searches 2026-12-05 did not locate the entropy-optimal result, but independent novelty review is required. Finite +1 conjecture remains open. No original-problem count change.
+
 <a name="entry-subdivided-star-sum-reconstruction-agent9"></a>
 ### Subdivided-star sum reconstruction (Dailly–Lehtilä §6)
 
