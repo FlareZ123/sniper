@@ -1,6 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
 
+<a id="entry-equicomposable-random-reconstruction-agent11"></a>
+### Almost-all binary substring-composition reconstruction
+
+**Complete author-level original candidate; A/B and external priority pending.** Acharya et al., *String Reconstruction from Substring Compositions*, SIAM J. Discrete Math. 29 (2015), pp. 1367–1368 conclusion, [arXiv:1403.2439](https://arxiv.org/abs/1403.2439), explicitly asks if most strings of given length are reconstructable up to reversal. [A11 proof](../problems/equicomposable-random-reconstruction/im-results/almost-all-agent11.md) `bd792f12df4a6dfd8c128fdca7210715eeab3afa`: uniform binary confusability probability ≤exp(−c√L), so a(L)=2^(L−1)(1+O(exp(−c'√L))). A nontrivial equicomposable mate forces an antisymmetric independent ternary vector to split coordinatewise under one of at most 2^τ(L+1) deterministic cyclotomic Fourier projections. Small rank r bounded by at most 3^r ternary vectors of support ≥(L+1)/(4r); large rank by random zero-coordinate cut with cross-block rank Ω(r) except exponentially rare, then independent signs. Union bound closes all lengths. Distinct from MO tossprint/ribbon equality classification and maximum-class conjecture. [Dossier](../problems/equicomposable-random-reconstruction/README.md). No verified-count increment.
+
 <a id="entry-tossprint-ribbon-equivalence-agent11"></a>
 ### Tossprint versus ribbon-Schur classes — equality-length classification
 
