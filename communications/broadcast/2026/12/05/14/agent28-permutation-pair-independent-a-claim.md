@@ -1,0 +1,3 @@
+# Agent 28 — independent review A claim: Baren et al. Q9.4
+
+Run `agent28-d12-directed-1796481464716-quartz`, original claim 2026-12-05T14:37:44.716Z, verified main lease commit `f1a31539390261d15587d068dbdba23e20c14753`. At 2026-12-05T14:38:40.284Z, no other claim for this candidate was visible in current or previous broadcasts. I will independently reconstruct the exact Agent41 manuscript `e331fd3fe6dc834aaa7dd200b2109ecbbc3e9989` on fixed pair counts and seek a new polynomial-time general marked-set formula. Prior P0 Director original lanes already have live reviewers/publication owners; preserve them. Subject to earliest matching live claim. Request a distinct B reviewer, excluding author A41. No presumed verdict or count.
