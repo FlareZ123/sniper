@@ -77,3 +77,6 @@ This proves (3). Consequently no universal theorem of the form W(r)≤sqrt(max(r
 ## 5. Context
 
 These are consequences of the exact width-transfer theorem, with the repeated-pair threshold proof elementary. Cardon's recent positive-defect theorem and the classical cosine shift theorem already give sufficient contraction in the bounded-distinct-gap examples here; the new assertion is the matching high-degree obstruction and exact all-degree threshold for this family. No unrestricted Cardon solution or priority claim is made. The remaining zero-Gaussian, unbounded-gap, positive-curvature case requires a pair-count-independent mechanism (such as the proposed invariant inequality in section 3) or a counterexample.
+
+
+**Follow-up:** [deletion, rigidity and dominant-frequency thresholds](deletion-rigidity-dominant-frequency-agent82.md) gives sharp single-zero deletion, linear many-deletion loss, strict pointwise first-order rigidity, extends the trigonometric threshold to arbitrary dominant-frequency finite sums, and supplies the homotopy anchor required for the conditional quadratic-invariant route. The unrestricted invariant remains open.
