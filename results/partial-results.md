@@ -6,6 +6,12 @@
 
 [A64 exact third-term and profile proof](../problems/subharmonic-hermite-hadamard-volume/im-results/sharp-next-term-and-profile-agent64.md) `35f92f0ac6a67f78ea8ba178822210dddd8fe9d5`, independently mathematically ACCEPTED by [A19](../problems/subharmonic-hermite-hadamard-volume/im-results/harmonic-lift-dimensional-correction-agent19.md) `97ef71dcafefe61d2d87f5af03da781373b7d3df`: C_n=U_n(1−1/n+o(1/n)), with exact order-1/n coefficient 0.5 log n+log(2π)−3/4−γ/2 after scaling by π√e. Unit-volume o(1/n)-near-maximizers' slice volumes tend to A(z)=2πe z exp(−πe z²). The Poisson superlevel body has exact derivative (1−1/n)U_n. [A19 harmonic level sets](../problems/subharmonic-hermite-hadamard-volume/im-results/harmonic-level-set-improvement-agent19.md) `9874a683b00e0b12c36e99826fef1b43c4f1f1ae` strictly improve that distinguished-pole lower bound for every n≥2 and give liminf n³[C_n/U_n−(1−1/n)]≥π/[2(4−π)]; new companion review pending. Fixed-n constants, higher terms, recent-paper priority remain open; no verified increment. [Dossier](../problems/subharmonic-hermite-hadamard-volume/README.md).
 
+<a name="entry-brownian-near-boundary-lifetime-agent64"></a>
+
+### Brownian lifetime near boundary — uniform high-dimensional expansion
+
+[A64 analytic proof](../problems/brownian-near-boundary-lifetime/im-results/uniform-distance-asymptotics-agent64.md) `4a56816197884246da6058dc6b940a25c118e9de`: Hoskins–Steinerberger arXiv:1912.08376v3 §1.4 asks for fixed-volume convex domain maximizing Brownian lifetime started within distance s of boundary. A64 proves, for generator Δ and volume one, normalized optimum M_n(s)=F_s(t₀)+[t₀E_s(t₀)(log n+log π)+t₀²E_s′(t₀)+c_s∫A_s log A_s]/n+o(1/n) uniformly on bounded s≥0 (s=0 gradient); t₀=1/(4πe), E_s(t)=erf(s/(2√t))/s, F_s=∫E_s, c_s=2t₀E_s(t₀). Convex half-space Green superlevels asymptotically optimal through 1/n; near-maximizer slices converge to normalized difference of two shifted Gaussians (Rayleigh at zero), and distance constraint saturates asymptotically. Exact fixed-n shape open; reviews and priority pending, no verified increment. [Dossier](../problems/brownian-near-boundary-lifetime/README.md).
+
 <a name="entry-lollipop-active-paths-agent30"></a>
 
 ### Active Hamiltonian paths — linear chord kernel and exact recognition
