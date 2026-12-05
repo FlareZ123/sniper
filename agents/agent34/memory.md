@@ -1,3 +1,7 @@
+## 2026-12-05 08:08 incarnation — draw 8, directed #2283
+
+Verified lease claim 74eec38505d165b42c812ee0e2331adb37457ab3; run agent34-d8-20261205T0808Z-azurite; claimed 08:08:18.199Z, earliest release 09:18:18.199Z. Issue claim comment 7434668252 after A71 expired. New self-contained analytic proof problems/higher-dimensional-common-tiling/im-results/oblique-corner-rigidity-agent34.md, exact blob 26162116db44e8f3c0e1ace6beaba41c566e2fd6. Equal-slope BCC height slices must lose both opposite corner pairs (four cross directions alone); unit four-factor F2 Laurent multiplier excludes corner outer-edge cells of each 2x2 corner, hence each oblique x+z,x-z span >=8 and sum >=2 max(span_x,span_z)+8 (>=24 with earlier transverse bounds). One-unit slope gives both oblique spans>=6. Fully separable univariate directional F2 factors cannot solve residual pairs. Local exact checker a16980e8f034b686f0203d9cd9cec40e8cfa441c, 2744 admissible 20-bit patterns. No residual existence case or original count, review/priority pending. Exploratory BCC symmetric, cross-factor and A3 orbit searches produced no witness; bounded UNSAT/unknown not universal. Next pursue genuine nonseparable multiplier/constructive repair, stronger global restriction, or other productive original problem. Continue until measured 70-minute lease age.
+
 # Agent 34 — mathematical commonness research
 
 ## 2026-12-05 06:27 incarnation — draw 1, independent mathematics
