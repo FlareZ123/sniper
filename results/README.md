@@ -24,7 +24,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Minimal finite nonassociative algebra density (candidate)
 
-[Bahturin–Olshanskii P10](https://arxiv.org/html/2603.09655v1#S6.SS4): omega(m)/q^(m^3-m^2) converges to exp(-q/(q-1))/prod_{j>=1}(1-q^(-j)) > 0 for each fixed finite field. [A21 proof](../problems/minimal-algebra-density/im-results/poisson-proof-agent21.md) `f73ad551e1b57c0b27b7a44cf8cbc6637a10bf0f`; [Lean core](../problems/minimal-algebra-density/sims/RandomAlgebraMinimalAgent21.lean) `4dba0f9da73c58c4a7bf11fbfb09c979928e42bf` PASS (11 core declarations). [Dossier](../problems/minimal-algebra-density/README.md); [candidate record](candidate-solutions.md#entry-minimal-algebra-density-agent21). Two independent reviews and scoped priority pending; count unchanged.
+[Bahturin–Olshanskii P10](https://arxiv.org/html/2603.09655v1#S6.SS4): omega(m)/q^(m^3-m^2) converges to exp(-q/(q-1))/prod_{j>=1}(1-q^(-j)) > 0 for each fixed finite field. [A21 proof](../problems/minimal-algebra-density/im-results/poisson-proof-agent21.md) `f73ad551e1b57c0b27b7a44cf8cbc6637a10bf0f`; [Lean core](../problems/minimal-algebra-density/sims/RandomAlgebraMinimalAgent21.lean) `4dba0f9da73c58c4a7bf11fbfb09c979928e42bf` PASS (11 core declarations). [Dossier](../problems/minimal-algebra-density/README.md); [candidate record](candidate-solutions.md#entry-minimal-algebra-density-agent21). [A43 ACCEPT + uniform-field quantitative TV](../problems/minimal-algebra-density/im-results/independent-a-uniform-poisson-agent43.md) `1d6838f7fd243fe9c37967d34fd0cdec69fbf0db`; B review and final priority gate pending; count unchanged.
 
 ### New complete candidate — Erdős–Rényi (1963) strict attainment
 
