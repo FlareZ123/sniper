@@ -10,7 +10,7 @@ Suppose n has seven distinct odd prime factors p1<...<p7, n divides P(n)+1, c=(P
 * hi as the largest integer not exceeding floor((12B-1)/D) with B(2hi-1)^3<cA hi^3;
 * W=hi-lo+1.
 
-Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. For the remaining 2,706 eligible four-prefixes of width >1000000, every fifth prime q with (D/2)*q>=4B is now excluded by the exact upper-half theorem below; the lower-half and normalized CRT/factor hybrids below further restrict the branch to the explicit residual bands at the end, closing 167064/167455 four-prefixes in total.
+Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. For the remaining 2,706 eligible four-prefixes of width >1000000, every fifth prime q with (D/2)*q>=4B is now excluded by the exact upper-half theorem below; the lower-half and normalized CRT/factor hybrids below further restrict the branch to the explicit residual bands at the end, closing 167414/167455 four-prefixes in total.
 
 ## Exact reduction
 
@@ -200,10 +200,39 @@ All stages ran with OMP_NUM_THREADS=4 (single-task replay used 1). The successiv
 
 The only integral pair occurs at (17,29,719,7309,1111181). The all-pairs replay reports exactly (x,y)=(575919000959369,34574064468565891), with one divisor progression hit, complete factorization and no unresolved branch. It cannot be a prime pair, since x=5352257*107603017 and y=127733*270674488727. Both explicit products were checked exactly. Hence the entire 767-prefix band 1<R<=10,0<d/B<1/8192 is closed without a new prime witness or a bound on n.
 
-**Current residual:** 167064/167455 four-prefixes fully closed (sole known prime witness), 1,058,173,349 additional compatible q excluded among the 2706 wide prefixes, and raw width 5,936,708,458 across 391 still-open prefixes.
-* 10<R<=1000: 349 prefixes, 0<d/B<1/8192.
-* 1000<R<=10000: 32 prefixes, 0<d/B<1/256.
-* 10000<R<=100000: 8 prefixes, 0<d/B<1/4.
-* R>100000: 2 prefixes, 0<d/B<2.
+### Complete near-pole closure of 10<R<=1000 and one medium prefix
+
+Using the exact all-pairs ECM checker above, concatenate the driver manifests for (10,100] and (100,1000], both with denominator 8192. The 349 prefixes (273+76) have raw width 158855 and 8790 compatible fifth primes (4810+3980). Each stage carries only status-0 rows, with exact key matching as above. All stages used four threads; no integral pairs or errors occurred.
+
+| Stage | Arguments | Input | Complete no pair | Unresolved |
+|---|---|---:|---:|---:|
+| 1 | 180000 200000 2000 50000 8 15000 0 | 8790 | 7353 | 1437 |
+| 2 | 1500000 1000000 12000 250000 18 30000 0 | 1437 | 1233 | 204 |
+| 3 | 15000000 1000000 50000 1000000 60 50000 777 | 204 | 203 | 1 |
+| 4 | 30000000 2000000 100000 1000000 100 100000 919 | 1 | 1 | 0 |
+
+Input/output SHA256 pairs:
+* `ade74d2f89653c204bbee84de5e2762c2d8b2f2cd3384741980b2ff7c56d3d38`, `9bf1a089a19da0deb69a40982139f6933fbe9acc9400c7464d55fa861d63fbbe`.
+* `25ae19d5e3e8b1a4b386311389807f98d4c052ceef514e3140f58f28b4e32cc7`, `a2847060dda6481b5ddc6affa248eaf00d10db41678bf76e4d7d002499b7f7f9`.
+* `637cc8275a308dc62d646fc08d1aaeb79c1e4d81668e170223d3a09a9c0449cf`, `280ded306bdbefd4996f4db02645f150df268234c6dce81ce717ec70800a3fc4`.
+* `6069bd3254fb516cb72f80ee6cae2bb60cd1c63cfe71eb07282ba19b79998f97`, `fe0afca346d3d03e012dd033d4d696ac957211e5c3af37281255386ceb50b39a`.
+
+The last task was (17,29,659,91411,16562201). The medium band (1000,10000], denominator 256, was additionally tested on the smallest prefix (17,53,59,2999) alone: raw width 11320, 658 compatible q. The first three stages with the same parameters finished 609,47,2 tasks respectively, all without pairs. The input/output hashes are:
+* `ee8c43100079918ae12de4375e0837e561909d5aa3284bef1eb3ab4ea0a9c49c`, `c10d59c21fb1283c8385f3e0af4a0e9c10c9d921cb20364a01583a5b60d6cfd9`.
+* `6e9d93a92f776ac0b16d6999d06d1aae5b61116c23cd05b543fa9b40d4c4866e`, `588fc4937d8ae0c6ce7f980871cb9c4c75010662d6387e35be418cc821bc40ba`.
+* `2699f91bedf7aa3b2608115da8e543d081f5025b90750418170be395a28cd7e5`, `b01d8486f1500352af1805b6c847bbf8fe8703360938318b3b166f14529aee69`.
+
+### High-ratio near-pole closure
+
+The disjoint band (10000,100000], denominator 8192, over all eight prefixes has 73700 raw positions and 3425 compatible q. The exact all-pairs ECM stages in the previous table excluded 2658,622,143,2 respectively, with zero pairs, zero errors and zero unresolved. The reproducible [pipeline](../sims/pillai_odd_near_pipeline_agent51.py) uses exact task-key checks at every stage. Run it with the prefix census output, compiled full ECM checker, arguments 10000 100000 8192 --threads 4 --workdir output. Input/output SHA256 pairs:
+* `4f45ff2e0153e80d57a18262b7cebaac6a0aa81fc570ccb2920512ad2ebfa2cb`, `35c33b16edf1d9ccfad543d6e8bebef22ba9bf4cb38bba3d1adab18712f901c0`.
+* `9ac0da4c33b7b7d1d2a339588f047c11c523b94aaea681b6780c92cb03d15d66`, `b3652ad59c6e98f0a1bd0b2ac5c9365c626c8a2b545551be67480ac6ba9b3568`.
+* `c21b2c3bb62a470f7044b433c31a8915462636c0e6f167dc8c4e2a65a1816352`, `663eef14e44c85d0c4e3d46b95ab11bceb5f96169604a6c282437ff9035df5bf`.
+* `4eef07541957de9d98fc2596ba41d6b15e6ca435db3256b6095bc7796b3c6bfa`, `037a3f391246ae768e8d0c2b7527902e34621730f5c0e29a29025175371c328a`.
+
+**Current residual:** 167414/167455 four-prefixes fully closed (sole known prime witness), 1,058,186,222 additional compatible q excluded among the 2706 wide prefixes, and raw width 5,936,464,583 across 41 still-open prefixes.
+* 1000<R<=10000: 31 prefixes excluding (17,53,59,2999), 0<d/B<1/256; raw 2,989,138, compatible q 147775.
+* 10000<R<=100000: 8 prefixes, 1/8192<=d/B<1/4; raw 150,869,854.
+* R>100000: 2 prefixes, 0<d/B<2; raw 5,782,605,591.
 
 No full p_min=17 solution or original-count increment. Author-level computational evidence; independent persistent review remains outstanding.
