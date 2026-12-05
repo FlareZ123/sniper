@@ -67,6 +67,17 @@ A new exact witness uses 146 combined Frobenius/duality profile-orbit rows and s
 
 The covering lemma gives individual graph weights in (1/16384) Z after the four identical shear occurrences are merged. The slope masses are exactly one, so B0 remains the unique saturated member. The exact data (not the heuristic search) prove the claim. Search used a 90-coordinate combined-orbit signed system of rank 84, integer kernel lattice reduction on a selected support, and randomized nearest-plane sampling in the exact affine integer solution coset, rejecting every negative coefficient. This halves the previous denominator. The target 4096 and three-saturation still remain open.
 
+
+## Integral signed balance at seed denominator one
+
+The [signed unit certificate](../sims/binary_odd_rank11_signed_den1_agent30.txt) and [independent direct checker](../sims/binary_odd_rank11_signed_den1_agent30.py) give the first signed integral witness at seed denominator 1, using only compatible stabilizer-four profiles and the same combined Frobenius/duality orbit convention. It has 148 nonzero orbit coefficients, 76 positive and 72 negative. Replay from the sims directory:
+
+    python binary_odd_rank11_signed_den1_agent30.py binary_odd_rank11_signed_den1_agent30.txt
+
+    PASS signed: 148 profile orbits, 76 positive and 72 negative weights; mass 62; 961 direct defect bins equal 128; every stabilizer has order four
+
+The checker implements GF(64) independently using the polynomial 0x43, directly verifies each graph's zero-defect exclusion and stabilizer, and totals the actual orbit histograms, without relying on the search's rank computations or floating-point solvers. Multiplying the integer witness by any positive integer D yields signed integral balance at seed denominator D. In particular the prescribed D=128 (full-cover denominator 4096) and intermediate D=256 (8192) have no obstruction in the full signed integer column lattice. Nonnegativity remains essential: the signed witness is **not** a fractional spread or a smaller positive denominator. LLL reduction on the 248 distinct combined-orbit aggregates located the witness; subsequent integer optimization and nearest-plane trials at D=256 and 128 did not locate nonnegative witnesses and do not certify infeasibility. The best established nonnegative denominator remains 16384.
+
 ## Remaining
 
 Reduce the denominator to 4096, attain the prescribed three-saturated denominator 256 at rank seven (unrestricted dyadic existence is now proved separately), find two more saturated members at rank eleven, and lift a genuine high profile to a complete matching. The current result proves that dyadic fractional existence itself is not an obstruction in rank eleven.
