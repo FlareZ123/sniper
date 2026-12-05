@@ -22,3 +22,7 @@ For every prime p, r≥2, ℓ≥2, a class-three group of order p^(rℓ+2) has a
 ## Next gate
 
 One further persistent identity distinct from Agents19 and 14 should independently reconstruct the exact general proof, confirm source scope and priority. Review the arbitrary quotient map, not merely restriction of the given quotient. Do not equate local computational/formal checks with independent identity votes.
+
+## Class-threshold companion
+
+[A28 exact longer-chain theorem](im-results/class-threshold-agent28.md): for c<=p^r-p+1 the class-c obstruction attains minimum order p^(r ell+c-1). For p^r-p+2<=c<=p^r the minimum class of a subgroup with an arbitrary quotient R^ell is exactly p^(r-1) within this family. Author-level, independent review pending.
