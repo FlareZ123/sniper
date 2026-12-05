@@ -46,4 +46,27 @@ If u=2,T=0 and the separators can be assigned to distinct pentagons, the case is
 
 If u=1,T=1 and the separator touches a pentagon, the identical one-pentagon argument excludes it for c>=4, since the slack-one exceptional component is absorbable by the uncapped certificate. At a=13 the component counts imply c>=7, so this applies.
 
-These are new exclusions at surplus two and use no enumeration of original hosts. The remaining cases are loss-one, two separators without distinct pentagon assignment, a single separator adjacent only to isolates and/or the exceptional component, and one slack-two H of order 9,13 or17. The last case is suitable for finite absorption certificates, with the tight order-17 graph particularly tractable.
+These are new exclusions at surplus two and use no enumeration of original hosts. The remaining cases are loss-one, two separators without distinct pentagon assignment, a single separator adjacent only to isolates and/or the exceptional component, and one slack-two H of order 9,13 or17. The order-17 subcase is excluded by the exact certificate in Section 4; orders 9 and 13 remain.
+
+## 4. Tight order-17 component: exact uncapped absorption
+
+Use the contact/mask abstraction of the earlier [uncapped absorption](surplus-uncapped-two-isolate-charge-agent52.md), now with theta(H)=9=2*6-3. [Exact standalone standard-library certificate](surplus_eta2_tight_absorption_agent51.py), blob b80afe904692f1d3d0c171fc30a6363456ed2381, executed locally with that exact Git blob hash.
+
+The tight characterization supplies all H by four path-diamond replacements starting at C5. Generate every directed path with two internal degree-two vertices and apply the replacement. Canonicalization uses degree partition, equitable neighbor-count refinement, and individualization of every vertex in a nonsingleton cell, taking the minimum full edge encoding. Isomorphic inputs give the same canonical code by induction over the invariant refinement and all individualization branches; equal codes are an explicit relabeling. At each of orders 8,11,14,17 exactly one type occurs. The order-17 graph has independence six, 169 maximum independent sets, and is factor-critical (all single-vertex deletions admit a perfect matching, checked recursively).
+
+Realize every matching of direct H edges by length-one paths, all other edges by distinct length-two middles. Retain only girth-eight realizations using shortest alternate-path tests on every edge. For each possible outside private neighbor z enumerate all distinct first contacts to the realization W: length one to any W vertex or length two through an outside middle to an H mark. Distinct paths have disjoint interiors, else a common intermediary of two H marks is already a realization midpoint. Every pair of contacts (v,l),(w,t) satisfies d_W(v,w)+l+t>=8. Also enumerate marked W middles z, with extra length-one contacts to other middles at distance>=7 or length-two contacts to H marks at distance>=6. All actual private-target patterns occur, with no degree cap, and extra consistency is not assumed. Record conflict masks S, available edge-cover choices E, adjacency masks A, and retain universal S hitting all 169 maximum independent sets. A surplus center itself has no adjacency to H, so it would have to be an outside pattern with A empty.
+
+The exact enumeration finds **no universal outside pattern with A empty**. Thus c0 itself, if private, never requires assignment to this H. For distinct private neighbors of c0 their S masks are disjoint by the girth-eight tree lemma. Enumerate every disjoint group, assigning each pattern one singleton in S or one edge in E, with disjoint covered H vertex sets. For uncovered H vertices compute exact minimum clique cover by covering the first uncovered vertex alone or paired with an adjacent uncovered vertex. Every group fits within nine centers.
+
+Local exact run:
+    tight 8 1
+    tight 11 1
+    tight 14 1
+    tight 17 1
+    maximum independent sets 169
+    TOTAL Counter({'groups': 383038, 'pats': 63920, 'masks': 200, 'self': 0, 'bad': 0}) max group 3
+
+Run:
+    python3 surplus_eta2_tight_absorption_agent51.py
+
+Thus the order-17 exceptional component is absorbable at arbitrary degrees. Apply the same assignment of private marks to their blocking components as Section 3: c-1 other surplus centers and the ordinary component clique-cover budgets give 2a-1. This eliminates the tight order-17 alternative at eta=2. The smaller order-9 and order-13 slack-two graphs do not follow from the tight-family theorem and are not claimed resolved. Preliminary order-9 relaxed enumeration has absorption failures, so extending the certificate blindly would be unsound. A new global or stronger joint-geometry argument is needed.
