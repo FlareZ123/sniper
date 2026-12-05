@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wiener-center-median-agent41"></a>
+### Pandey–Ravi center–median: finite and all-order diameter extension
+
+[Agent41 exact certificate](../problems/wiener-center-median/im-results/finite-extension-agent41.md) proves the original conjecture for n<=1000 using cited binary peripheral structure and integer majority-constrained DP; 498501 exact checks, 419100 above prior n=400. With Schubr's reported large-order theorem, all d<=56 at every order (prior d<=28). [Reproducer](../problems/wiener-center-median/sims/center_median_agent41.cpp). Unrestricted original open; independent review and scoped priority pending. [Dossier](../problems/wiener-center-median/README.md).
+
 <a name="entry-detour-ddd-clique-host-agent17"></a>
 ### Hamiltonian induced-DDD universality — worst-case host order is quadratic
 

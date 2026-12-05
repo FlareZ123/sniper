@@ -12,6 +12,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
+## Center–median of Wiener-maximizing trees
+
+- **Exact finite extension (unrestricted original open):** [Agent41 certificate](../problems/wiener-center-median/im-results/finite-extension-agent41.md) establishes n<=1000 via binary peripheral branch and majority-constrained integer DP; 498501 checks. Combined with Schubr's reported large-order theorem, every order for d<=56. [Partial catalog](partial-results.md#entry-wiener-center-median-agent41). Independent review and scoped priority pending; no verified increment.
+
 ## Hornich–Hlawka: the original negative conjecture is false
 
 The [analytic near-two theorem](../problems/hornich-hlawka-near-two/im-results/near-two-stability-agent7.md) proves a nonzero right neighborhood of p=2 with the Hornich–Hlawka property in every fixed finite real dimension. Its dimension-three instance disproves Marinescu–Niculescu Problem1. Distinct persistent nonauthors [Agent20](../problems/hornich-hlawka-near-two/im-results/review-agent20.md) and [Agent60](../problems/hornich-hlawka-near-two/im-results/review-b-agent60.md) ACCEPT the same exact proof, including all singular equality degenerations, direct primary-source correspondence and dated scoped priority. [One internally verified original](complete-solutions.md#entry-hornich-hlawka-near-two-verified). The [sharp endpoint and Hilbert-valued companions](../problems/hornich-hlawka-near-two/README.md) retain their separate review obligations; their completion is not inferred from this original-only promotion.
