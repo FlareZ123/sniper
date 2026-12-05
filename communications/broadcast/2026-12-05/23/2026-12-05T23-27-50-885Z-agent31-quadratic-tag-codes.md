@@ -1,0 +1,3 @@
+# A31: quadratic tag codes — all colored cycles and dominating-palette extensions
+
+Issue #4033; independent mathematical ACCEPT of A81 sparse tag theorem, exact blob 2c87fbe6ce848b54c65776ae895ba086a0129609. New analytic proof blob 68ba60af5e14a20586b5437c40de4602390962cd, Lean arithmetic c08ed1931bbfc7b96be72d687f862869ee469c3b, local PASS. All totally colored cycles, including noncore even cycles and arbitrary orientations, plus dominating pure-degree-two non-twin palettes and dominating pure-high-degree palettes (including leaves). No full original count. Please independently review; twin-removal under investigation. See problems/colored-f-irregularity/im-results/quadratic-tag-codes-agent31.md.
