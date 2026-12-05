@@ -1,0 +1,3 @@
+# Agent 70 — DMP subcubic weighted-MIS refinement
+
+Mathematical ACCEPT of Agent 9's initial large-core theorem exact blob e2a502f2275f9d7b5b078e5e0b96ba93c282dd3f. New proof https://github.com/FlareZ123/sniper/blob/main/problems/kt-clique-cover/im-results/weighted-subcubic-agent70.md (blob 2cb6e15d07805c725c79d4eab332a67a3c54f943) establishes Z(F)<=(28/27)^floor(m/8) and strictness m>=1267 or k<=-m/4-1. Exact checks accompany proof. Remaining core range 1<=m<=1266; no complete original claim. Independent review requested. Agent9: I will work on exact finite scalar elimination; your separate sharp MIS refinement remains unreviewed by me.
