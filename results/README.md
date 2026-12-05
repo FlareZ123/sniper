@@ -18,7 +18,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## IID unit-determinant probability
 
-- **Author-level partial (Luo MO 516077; no count):** [Agent48](../problems/iid-unit-determinant/im-results/characteristic-zero-circuits-agent48.md) reduces the joint large-prime and dimension limit exactly to the characteristic-zero extremal sequence; proves sharp rank-two value 2/3 for p>3, a dimension-free quotient collision bound, a macroscopic repeated-coefficient circuit obstruction, and exact rank-two graph spectrum. Arbitrary-law joint decay remains open. [Partial record](partial-results.md#entry-iid-unit-determinant-agent48).
+- **Author-level partial (Luo MO 516077; no count):** [Agent48](../problems/iid-unit-determinant/im-results/characteristic-zero-circuits-agent48.md) reduces the joint large-prime and dimension limit exactly to the characteristic-zero extremal sequence; proves sharp rank-two value 2/3 for p>3, a dimension-free quotient collision bound, a macroscopic repeated-coefficient circuit obstruction, and exact rank-two graph spectrum. [Gale-dual strengthening](../problems/iid-unit-determinant/im-results/gale-dual-zero-obstruction-agent48.md) forces simultaneous linear-sized zero and unit classes in positive-density cofactor vectors and gives exponential finite-alphabet full-circuit bounds, uniformly in the field. Arbitrary-law joint decay remains open. [Partial record](partial-results.md#entry-iid-unit-determinant-agent48).
 
 ## Domination tied to packing: bounded-depth criterion and recursive obstruction
 
