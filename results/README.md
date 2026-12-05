@@ -14,6 +14,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+### Sharp convex volume-normalized Hermite–Hadamard inequality (candidate)
+
+[Agent64 proof](../problems/convex-hermite-hadamard-volume/im-results/sharp-volume-transport-agent64.md) 47522933c5d46450f0e03d1d8f778c668f0ad9f3: Steinerberger §25 second convex constant exactly 1/(n ω_n^(1/n)) in every dimension, with ball/constant attainment. Inverse Brenier transport and scalar ball integration by parts give the PSD trace sign, then forward AM–GM divergence and approximation. [Lean rational algebraic core](../problems/convex-hermite-hadamard-volume/sims/HermiteTransport.lean) 8fda41db0a486cb1bb631c70e49252f01ce20f4e PASS; analytic argument not formalized. [Dossier](../problems/convex-hermite-hadamard-volume/README.md), [candidate record](candidate-solutions.md#entry-convex-hermite-hadamard-volume-agent64). Distinct boundary-mean convex constant external Oct 2026. Two reviews and priority pending; count unchanged.
+
 ### New complete candidate — Satake random asymmetry (2025), Problem 1
 
 [Proof](../problems/satake-random-asymmetry/im-results/sharp-random-asymmetry-agent7.md): sharp random graph and tournament Gumbel laws, transposition/3-cycle optimizer structure, and five-way graph-measure equality whp. Both tournament conventions refute bounded deficit; graph clause prior-implied, tournament priority and independent review pending. [Dossier](../problems/satake-random-asymmetry/README.md); count unchanged.
