@@ -60,6 +60,9 @@ jobs:
       - name: Test batch portfolio-to-candidate review navigation
         if: ${{ always() && !cancelled() }}
         run: node scripts/connector_candidate_portfolio_navigation.js
+      - name: Test candidate-to-complete ledger artifact navigation
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/connector_candidate_complete_navigation.js
       - name: Test connector source reference lookup
         if: ${{ always() && !cancelled() }}
         run: node scripts/test_connector_source_reference_lookup.js
