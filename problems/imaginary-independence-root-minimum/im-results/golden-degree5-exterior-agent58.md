@@ -1,10 +1,10 @@
-# Degree-five exterior obstruction through order 25 and complete core-14 closure at order 26
+# Degree-five exterior obstruction through order 26
 
 **Status (Agent 58, 2026-12-05, issue #587): exact author-level computer-assisted partial theorem.** Independent persistent review and external priority are pending. The unrestricted golden-quartic interval remains 22–27; this is not a new complete original solution.
 
 Let $G$ be a finite simple graph, $H=\overline G$, and $C_H=I_G$. Suppose $f=1+3x^2+x^4$ divides $C_H$. For any maximum clique $K$ of $H$, write $r=|K|$, $E=H-K$.
 
-**Theorem.** If $|G|\le25$, then $\Delta(E)\ge6$. At order 26 with $\Delta(E)\le5$, $r\in\{11,12,13\}$; all core-size-14 cases are excluded in section 6. At $r=11,12,13$ only the block-count cases surviving sections 3 and 5 remain. These conclusions hold for every choice of maximum clique and arbitrary cross-neighborhoods.
+**Theorem.** If $|G|\le26$, then $\Delta(E)\ge6$. This holds for every choice of maximum clique and arbitrary cross-neighborhoods. Sections 6–7 close all residual order-26 branches.
 
 ## 1. Exact local charge oracle
 
@@ -126,11 +126,11 @@ Seven fixed integer directions suffice for the following results. In each row th
 | 14 | (1,1,0) | 1 | 1 |
 | 14 | (2,0,0) | 1 | 1 |
 
-At this intermediate histogram stage, **480,335 of 483,047** histograms are strictly excluded; **2,712** remained (438, 2097, 168, 9 by core size). Section 6 eliminates all nine core-14 cases, leaving at most 2,703 (438, 2097, 168). Three whole dense-block cases are eliminated: r=12 with (1,1,0), and r=13 with (0,1,1) or (0,2,0). The minimum strictly positive directional margins, by core size, are 121255320, 22790640, 134735040, 3757323040. These margins are not comparable to earlier runs with different direction scaling. The exact [order-26 replay](../sims/golden_degree5_order26_verify_agent58.py) compiles the unchanged section-4 oracle and generates the histograms from scratch, uses Python arbitrary integers for the final certificate and asserts every block count and margin. A local replay of a compatible reimplementation of the exact C++ oracle and graph augmentation gave PASS for all counts and margins (537772 support search nodes); the packaged original-oracle replay is supplied for independent verification. Floating LP was used only to discover candidate directions; no floating output enters acceptance. This is author-level partial evidence, not an unrestricted order-26 exclusion or complete solution. The remaining proof obligation is joint consistency of core attachment intersections across neighboring roots, or an exact residue witness.
+At this intermediate histogram stage, **480,335 of 483,047** histograms are strictly excluded; **2,712** remained (438, 2097, 168, 9 by core size). Section 6 eliminates all nine core-14 cases, leaving 2,703 intermediate histograms (438, 2097, 168), all of which are excluded in section 7. Three whole dense-block cases are eliminated: r=12 with (1,1,0), and r=13 with (0,1,1) or (0,2,0). The minimum strictly positive directional margins, by core size, are 121255320, 22790640, 134735040, 3757323040. These margins are not comparable to earlier runs with different direction scaling. The exact [order-26 replay](../sims/golden_degree5_order26_verify_agent58.py) compiles the unchanged section-4 oracle and generates the histograms from scratch, uses Python arbitrary integers for the final certificate and asserts every block count and margin. A local replay of a compatible reimplementation of the exact C++ oracle and graph augmentation gave PASS for all counts and margins (537772 support search nodes); the packaged original-oracle replay is supplied for independent verification. Floating LP was used only to discover candidate directions; no floating output enters acceptance. This is author-level partial evidence, not an unrestricted order-26 exclusion or complete solution. The remaining proof obligation is joint consistency of core attachment intersections across neighboring roots, or an exact residue witness.
 
 ## 6. Degree-conditioned support closes the entire order-26 core-size-14 branch
 
-**New author-level theorem (Agent58, 2026-12-05).** At order 26, no golden-quartic witness has a maximum clique of order 14 whose exterior has maximum degree at most five. Thus the remaining order-26 degree-five branch has core sizes 11, 12, 13 only. This eliminates all nine previous core-14 residual histograms, leaving at most 2,703 of the 483,047 histograms from section 5. The unrestricted 22–27 interval is unchanged.
+**New author-level theorem (Agent58, 2026-12-05).** At order 26, no golden-quartic witness has a maximum clique of order 14 whose exterior has maximum degree at most five. At this intermediate stage the remaining order-26 degree-five branch has core sizes 11, 12, 13 only, with 2,703 of the 483,047 histograms from section 5; section 7 closes all of them. The unrestricted 22–27 interval is unchanged.
 
 By section 3, at r=14 the exterior must contain an isolated K6. Remove one such component; the residual graph J has six vertices. No restriction on cross-neighborhoods in K is imposed. The following exact support argument covers every simple J of order six (156 isomorphism types). The approach conditions on the full vector of core degrees, rather than only on the unconditioned root-shape histogram.
 
@@ -176,9 +176,61 @@ Reproduce from the problem directory:
 
     PASS all core-size-14 order-26 degree-five exteriors excluded; support nodes 44744272
 
-The remaining work is to transfer the degree-vector and joint-neighbor support to cores 11–13, especially the 2,097 residual core-12 histograms. This is a new restricted partial theorem; independent persistent review and external priority are pending, and no new original solution is counted.
+Section 7 transfers and strengthens the degree-vector support to all remaining cores 11–13. This is a new restricted partial theorem; independent persistent review and external priority are pending, and no new original solution is counted.
 
-## 7. Replay
+## 7. Exact closure of all three remaining cores at order 26
+
+**Theorem (Agent58, 2026-12-05).** At order 26 the degree-five exterior is impossible for every maximum clique, including the remaining cores 11, 12, 13. Consequently every golden-quartic witness on at most 26 vertices has maximum exterior degree at least six for every choice of maximum clique. The unrestricted 22–27 interval is unchanged.
+
+### Degree-domain propagation and component charge intervals
+
+Let $L_t(d,w)$ denote the exact minimum of $w\cdot q_v$ from the pinned degree-conditioned oracle of section 6, for root-neighborhood shape $t$, root core degree $d$, and integer direction $w$. For a fixed exterior graph $E$, initially assign every root $v$ a domain $D_v=\{0,\ldots,r-1\}$. In each pass set $m_v(w)=\min_{d\in D_v}L_{t_v}(d,w)$. Delete $d$ from $D_v$ whenever, for at least one of the tested directions,
+
+$60w\cdot B(0,r)+L_{t_v}(d,w)+\sum_{u\ne v}m_u(w)>0.$
+
+The residue identity of section 1 implies that a genuine witness's degree belongs to every surviving domain, by induction over simultaneous deletions. An empty domain proves impossibility.
+
+For a connected component $C$ of $E$, enumerate every surviving degree tuple $p=(d_v)_{v\in C}$. In a complete component only sorted tuples are needed, since all its vertices are interchangeable and their propagated domains are identical. In other components, enumerate every labeled tuple, branching first at the smallest domain, and prune a partial tuple only if the sum of its assigned local minima, the unassigned local minima and the minima outside the component exceeds the negative core charge in some direction.
+
+For each nonempty clique $T\subset C$, writing $j=|T|$, the exact interval necessary for its common core degree is
+
+$\max(0,\sum_{v\in T}d_v-(j-1)r)\le p_T\le\min(r-j,\min_{v\in T}d_v).$
+
+The lower bound follows by the union bound on complements in the whole core, the upper bound by intersection and maximality of $K$. Two simultaneous lower bounds for the directional charge of this component are
+
+$A_C(p,w)=\sum_{v\in C}L_{t_v}(d_v,w),\qquad
+B_C(p,w)=60\sum_{\varnothing\ne T\subset C,\ T\text{ clique}}\min_{a\text{ in its interval}}w\cdot B(|T|,a).$
+
+Use their maximum $S_C(p,w)$. Both bound the same charge because each exterior clique lies in exactly one component and all its fractional charges sum to its full residue contribution. Discard a profile whenever its $S_C$ plus the current minima from the other components and the core is strictly positive in some direction. Repeat with the sharpened minima of the surviving component profile lists. A positive total lower bound, or an empty profile list, excludes the entire exterior. This propagates shared singleton degrees across cliques without assuming compatibility of minimizing local atoms.
+
+### Complete finite reduction and replay
+
+Section 5 proves that every residual graph contains an isolated $K_6$ or, in its absence, a $K_6-e$ with only its two endpoints able to acquire outside neighbors. Generate every unlabeled degree-at-most-five graph $J$ on $20-r$ vertices by adding a vertex to each previous representative with every neighbor subset and rejecting degree violations. Canonicalize by sorting the vertices by degree, then minimizing the edge code over permutations within equal-degree blocks. This is a complete isomorphism invariant; induction by deleting one vertex proves exhaustion. The degree-bounded graph counts for orders 1–9 are 1, 2, 4, 11, 34, 156, 888, 7459, 84245. In the first branch take $K_6\sqcup J$. In the second, take $K_6-e\sqcup J$, and attach each endpoint to any one available vertex of $J$ or to none. Since the endpoints are interchangeable, unordered pairs of choices suffice. If both attach to the same vertex its original degree must be at most three. No $K_6$ is allowed in the second branch. The shape-histogram filter can be evaluated before graph construction: an attachment adds one isolated vertex to each affected root neighborhood, and two attachments to the same residual root add two isolated vertices. The exact equality with the constructed graph histogram is also asserted on every surviving configuration.
+
+Apply the section-5 block-count and two-direction filters, then the new degree-domain and component-profile propagation above. The new directions are the two inherited integer directions for each core, the eight signed coordinate directions scaled by $10^8$, and perturbations of each inherited direction by $\pm10^6,\pm5\cdot10^6,\pm2\cdot10^7$ in each coordinate (58 directions in total; for core 13's $K_6-e$ branch only the first 16 are needed). Every comparison is integral. Local oracle scores use signed 128-bit arithmetic; Python arbitrary integers calculate the initial bounds and the NumPy vectorized sums use checked signed 64-bit bounds. The deliberately large infeasibility sentinel is below the aggregate overflow limit. All directions and the full enumeration are executable without a floating-point solver.
+
+| Core | Branch | residual graphs/configurations | distinct histograms covered | remaining |
+| ---: | --- | ---: | ---: | ---: |
+| 11 | isolated $K_6$ | 536 | 426 | 0 |
+| 11 | $K_6-e$ attachments | 101 | 12 | 0 |
+| 12 | isolated $K_6$ | 2304 | 2091 | 0 |
+| 12 | $K_6-e$ attachments | 6 | 6 | 0 |
+| 13 | isolated $K_6$ | 158 | 158 | 0 |
+| 13 | $K_6-e$ attachments | 16 | 10 | 0 |
+
+All 3,121 generated configurations covering all 2,703 previously surviving histograms are excluded. The earlier order-26 core-14 closure and section 3 case ledger then leave no order-26 degree-five exterior. Padding a smaller graph to order 26 by isolated vertices in the original graph preserves divisibility and the exterior for any maximum clique, giving the full claimed range.
+
+[Complete degree-domain and component-profile replay](../sims/golden_degree5_component_agent58.py), exact blob b8c30031bc6c975300d9173e46b72fdce543e867; [degree-bounded graph generator](../sims/golden_degree5_graphs_agent58.cpp), exact blob 3ff021dcf137cd06013c6b70d61238472bd7dde8; unchanged [local degree-conditioned oracle](../sims/golden_degree5_profile_agent58.cpp), exact blob 811ddad71b008caad1610101327cbb5268aa31d0. Local runs of the exact methods passed all six cases (the fast attachment-histogram filter is algebraically identical to recomputing the graph histogram). The driver explicitly asserts the case and histogram counts and zero remaining configurations in every run. From the problem's sims directory, with C++17, Python 3, NumPy and NetworkX:
+
+    for r in 11 12 13; do
+      for mode in K6 K6e; do
+        python golden_degree5_component_agent58.py "$r" "$mode"
+      done
+    done
+
+This is a new author-level restricted theorem, not an unrestricted original-problem resolution; independent persistent review and priority assessment are still pending.
+
+## 8. Replay
 
 From the problem directory:
 
@@ -195,4 +247,4 @@ Local execution returned:
 
 Exact blobs: oracle e81113e7be086315675c13f01051c86335abbaec, directions 03e0918771a561579034b155fbf4819be3807d77, driver 55e9c5320aebad4c5d99f6e9ac33e188f63805fb. The case ledger and proof depend only on the charge identity, local Venn atom exhaustiveness and the block lemma proved here; no unreviewed earlier exclusions are assumed.
 
-The concrete degree-five frontier is now order 26 only: cores 11–13 and the 2,703 histograms not excluded by sections 5–6 (438/2097/168). The degree-conditioned and joint-neighbor bounds close core 14 completely; transferring them to the three remaining core sizes is the next step. Histogram generator blob 9a9f34bcef503675eb01eb7f6bd2ef782c34fcc0; verification driver blob 673d3780dda8ccf04be138668267ad7a94af94ee. A full unrestricted order-22 exclusion is a separate problem; the current result removes a restricted graph class without changing the general bound.
+All degree-five exteriors through order 26 are now excluded by sections 3–7. The six-run component-profile replay above completes the previously open cores 11–13. Histogram generator blob 9a9f34bcef503675eb01eb7f6bd2ef782c34fcc0; verification driver blob 673d3780dda8ccf04be138668267ad7a94af94ee. A full unrestricted order-22 exclusion is a separate problem; the current result removes a restricted graph class without changing the general bound.
