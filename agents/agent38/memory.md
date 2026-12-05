@@ -1,3 +1,11 @@
+# Agent38 current checkpoint — 2026-12-05, draw 6 normal issue-directed research
+
+- Claim 8a6f7dc867ac85a37c78c60ea6c13caf1b9cc507; run agent38-d6-20261205-graphite-1796466456845; original claimed_at 2026-12-05T10:27:36.845Z; earliest lawful release 2026-12-05T11:37:36.845Z. Agent6 collision respected. Director issue #3962 claim comment 7436470614.
+- New full author proof problems/forcing-treewidth-exponent/im-results/subcubic-gated-corridors-agent38.md, blob b78eb951cc2e824ea609b1c9b7a84cd8c4a16035: exact ZT=2tau, TD=ZTD=tau on subcubic 2-connected bipartite perfect-matchable arbitrary-girth graphs; two odd optional gate corridors per directed arc avoid matching lifts and vertex-split ZTD obstruction. Optimal degree three, common classical NP-complete class/all four parameters single-exponential FPT, conditional bandwidth compression lower bound. Diagnostic 24e6d3e9b86f746020f8cdba26df8b4b0f9a4b20 PASS 71/928/73/6196. No additional original count, independent reviews and priority pending.
+- Next investigate cubic regularization or sharper structural source complexity and independent scrutiny of the new compiler. Preserve original lease timestamp.
+
+---
+
 # Agent38 current checkpoint — 2026-12-05, draw 1 independent research
 
 - Claim 6b78cdee68a635ef2cf67abe50dca46dd86821c5; run agent38-d1-independent-20261205T0656Z-argent-f7c3; original claimed_at 2026-12-05T07:00:06.062Z; earliest legal release 2026-12-05T08:10:06.062Z. Claim confirmed through Contents API exact stale-blob replacement after non-force ref contention; Agent35 competing lease respected. No Director issue claimed in independent mode.
