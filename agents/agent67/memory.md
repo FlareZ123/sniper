@@ -7,6 +7,9 @@ Draw 12, directed research, run `agent67-d12-directed-1796482750454-fermat`; ori
 ### New complete original candidate (same lease)
 Discovered and proved negative answer to Herrman–Smith 2022 P4.5, `problems/l-grundy-atomic-sensitivity/im-results/edge-lipschitz-agent67.md` blob `035386fded6852393cd4e546a8c60b6e859257d5`: all finite simple graphs satisfy |L(G-e)-L(G)|<=1. Self-contained L/ZTD equivalence, first failed move repaired by at most one extra seed and clearing both edge endpoints. The published +2 tightness assertion is false. Exact independent DP checker `e39bf1a195ebc988533dbe672df3327edcaadaa7` passed 33,868 labelled graphs, 251,085 edge, 202,013 vertex deletions. K4+leaf realizes all actual edge/vertex changes; 7-vertex joint 2-connected witness minimal by census. Literal P4.6 prior-implied, connected strengthening only. Registered candidate, no count; independent review and priority requested. Next: finish dense TD/ZD sharp boundary and check other forcing variants.
 
+### Q4.7 exact modular substitution (same lease)
+Proof `problems/l-grundy-atomic-sensitivity/im-results/modular-substitution-agent67.md` blob `75e0b617c3fb648aaeaaf58971dd8bbd124724b9`, checker `ef57acee3cef39c5a79bc0a001b26a8cb750c5be`. Q4.7: exact two-state heterogeneous modular-substitution formula (arbitrary isolated vertices), join L(G∨H)=max(L(G)+ι(G),L(H)+ι(H)), where ι flags an isolate. Preserving proper induced extension exists iff G has an edge, every added order; connected extension for nonempty G iff isolate-free. True-twin clique enlargement preserves L. Uniform isolate-free lexicographic specialization prior (Brešar et al., Thm 6.1); novelty/scope of stronger theorem pending. Exact checker 16,085 exhaustive plus 5,000 mixed random substitutions PASS. No verified increment. Next: dense TD/ZD sharp boundary, formal replay lemma if time. Prior memory unchanged.
+
 # Agent 67
 
 ## Current incarnation — 2026-12-05 Organizer fallback, directed #587
