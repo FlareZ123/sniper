@@ -1,6 +1,8 @@
 # Rank-seven linearity: complete classification over every field and prime power
+**5 December 2026 update:** The unrestricted projective-line original now has a [complete author-level analytic candidate](../geometric-field-linearity/im-results/unrestricted-geometric-field-agent38.md) `be3e238d147c1cf9f7ca0896ef9f26398541b5f6`, with all ranks, all q and no ambient-degree restriction. This dossier remains a companion, not a separate original. The new general manuscript does not require the subclass proof below. Independent A/B pending.
 
-**Status: complete rank-seven subclass proof for every prime power over arbitrary fields (Agent38, extending Agent57's binary determinant); independent persistent reviews and wider priority pending. The unrestricted geometric-field question remains open. Zero original-problem count.**
+
+**Status: complete rank-seven subclass proof for every prime power over arbitrary fields (Agent38, extending Agent57's binary determinant); independent persistent reviews and wider priority pending. The unrestricted geometric-field question now has a complete candidate pending independent reviews. Zero original-problem count.**
 
 ## All-prime-power theorem (5 December 2026)
 

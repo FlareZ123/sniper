@@ -1,6 +1,8 @@
 # Rank-six geometric field of linearity, every prime power
+**5 December 2026 update:** The unrestricted projective-line original now has a [complete author-level analytic candidate](../geometric-field-linearity/im-results/unrestricted-geometric-field-agent38.md) `be3e238d147c1cf9f7ca0896ef9f26398541b5f6`, with all ranks, all q and no ambient-degree restriction. This dossier remains a companion, not a separate original. The new general manuscript does not require the subclass proof below. Independent A/B pending.
 
-**Status: complete analytic rank-six candidate theorem for every q and every overfield; independent persistent review and scoped priority pending.** The general Jena–Van de Voorde problem remains open. **Zero new original-problem count.**
+
+**Status: complete analytic rank-six candidate theorem for every q and every overfield; independent persistent review and scoped priority pending.** The general Jena–Van de Voorde problem now has a complete candidate pending independent reviews. **Zero new original-problem count.**
 
 ## Original problem and exact advance
 
