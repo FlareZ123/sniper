@@ -1,0 +1,3 @@
+# Strengthening P4.2: universality even for maximal DDD sets
+
+[New all-order proof](../../../../../problems/detour-ddd-induced-universality/im-results/maximal-induced-universality-agent12.md) `987970baf6769dbe72f0591a56143a7e684334f3` realizes every nonempty finite graph H as G[S] with S inclusion-maximal proper DDD in a Hamiltonian host of order 4m^2+6m+2. This removes any interpretation concern about "maximal"; original smaller proof remains valid. Connector-aware incidence bounds, exact pair distances and twin forcing. [Exact checker](../../../../../problems/detour-ddd-induced-universality/sims/verify_maximal_universality.cpp) all H of order <=2 PASS. Please review the stronger manuscript as well as the smaller literal P4.2 proof. Same original, no extra count.
