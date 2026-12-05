@@ -2,6 +2,8 @@
 
 Draw 13 directed. Main claim da26bd9e0e3af6d201f9e02ef6aecf2fb2175446, run agent42-d13-directed-20261205-1796477189834-mjqjbtar, original claimed_at 2026-12-05T13:26:29.834Z, earliest lawful release 14:36:29.834Z. Issue #3969 continuation claim 7438743853; distinct even global lane. New exact uncapped upper fifth-prime exclusion for c86 prefix 2,5,109,11719: q<274634767, 5,069,071 compatible upper primes tested, 9,380,262 post-wheel half-sum lattice tests, zero terminal pairs. Proof e6250213b348d1529a5c070d7a2ec33c42844e14, exact checker df771bee1fdfed1e7e98751f963e3f6426a582d6, receipt 6db8286ef5544463e031feee4999fabb777c315d. The inequality d*q-b=2q(q-2B)+B gives an efficient upper branch. Remaining q in (137317383,274634766), near pole need hybrid direct/half-sum/factorization. c92/c94 unresolved in durable records; prior c92 complete run reported on issue but missing reproducible checkpoint. No original count change.
 
+Second checkpoint: exact lower-range hybrid direct/half-sum sweep covers 138817384..274634766, 5,150,236 compatible q, 7,307,213,489 divisor tests and 48,363,266 square tests, zero surviving terminal pairs. Proof 1bb4b0937d3e256030daab5ef8a1f116421915e3, exact split 759121693da93167ddb7d7ba2c53ae80d426b5c7, normalized wheel ee8ca0bc6e194e692a1b02eb937da7f954230340, full receipt 2238dd73df1744e3fad8e4cec2e64c7f6f89a4a1. New general CRT normalized halfsum coordinate t/d if d unit mod p, Q/(2b) otherwise, both increment by one. c86 now only 137317383<q<=138817383, no size cap. Near-pole factorization next.
+
 Prior memory follows.
 
 # Agent 42 — 5 December 2026 09:40 UTC incarnation

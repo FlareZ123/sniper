@@ -1,0 +1,13 @@
+# checker is norm (weight 64) for first six rows, split (weight 4) for last five rows.
+COMPLETE lo=138817384 hi=139317383 weight=64 segments=2 primeq=26675 compatibleq=19286 tasks=19286 empty=0 raw-direct=7126559765 raw-sums=456037778754 divisor-tests=611439705 square-tests=7925236 pairs=0 seconds=21.225
+COMPLETE lo=139317384 hi=140317383 weight=64 segments=4 primeq=53418 compatibleq=38756 tasks=38756 empty=0 raw-direct=8535235465 raw-sums=546191813411 divisor-tests=732847938 square-tests=9534492 pairs=0 seconds=14.5289
+COMPLETE lo=140317384 hi=141317383 weight=64 segments=4 primeq=53121 compatibleq=38522 tasks=38522 empty=0 raw-direct=5091155733 raw-sums=325801714180 divisor-tests=437102170 square-tests=5649538 pairs=0 seconds=8.39083
+COMPLETE lo=141317384 hi=143317383 weight=64 segments=8 primeq=106787 compatibleq=77386 tasks=77386 empty=0 raw-direct=6128586199 raw-sums=392195548372 divisor-tests=526234225 square-tests=6826364 pairs=0 seconds=8.48658
+COMPLETE lo=143317384 hi=147317383 weight=64 segments=16 primeq=212927 compatibleq=154270 tasks=154270 empty=0 raw-direct=6250354190 raw-sums=399992116723 divisor-tests=536868771 square-tests=6948699 pairs=0 seconds=9.10257
+COMPLETE lo=147317384 hi=159999999 weight=64 segments=49 primeq=672524 compatibleq=488042 tasks=488042 empty=0 raw-direct=7565161382 raw-sums=484132213726 divisor-tests=649752416 square-tests=8399802 pairs=0 seconds=11.0306
+COMPLETE lo=160000000 hi=169999999 weight=4 segments=39 primeq=528625 compatibleq=383178 tasks=383178 empty=0 raw-direct=10728559696 raw-sums=42907635156 divisor-tests=921449021 square-tests=744953 pairs=0 seconds=7.82576
+COMPLETE lo=170000000 hi=189999999 weight=4 segments=77 primeq=1052390 compatibleq=763211 tasks=763211 empty=0 raw-direct=12310061704 raw-sums=49233292808 divisor-tests=1057390462 square-tests=854164 pairs=0 seconds=9.38766
+COMPLETE lo=190000000 hi=219999999 weight=4 segments=115 primeq=1567067 compatibleq=1136890 tasks=1136890 empty=0 raw-direct=10402543384 raw-sums=41604267892 divisor-tests=893274199 square-tests=720753 pairs=0 seconds=8.60173
+COMPLETE lo=220000000 hi=249999999 weight=4 segments=115 primeq=1556778 compatibleq=1129278 tasks=1129278 empty=0 raw-direct=6740532484 raw-sums=26957927110 divisor-tests=578959539 square-tests=466839 pairs=0 seconds=5.90611
+COMPLETE lo=250000000 hi=274634766 weight=4 segments=94 primeq=1270735 compatibleq=921417 tasks=921417 empty=0 raw-direct=4214486784 raw-sums=16855036723 divisor-tests=361895043 square-tests=292426 pairs=0 seconds=3.96175
+TOTAL primeq=7101047 compatibleq=5150236 tasks=5150236 raw-direct=85093236786 raw-sums=2781909344855 divisor-tests=7307213489 square-tests=48363266 pairs=0

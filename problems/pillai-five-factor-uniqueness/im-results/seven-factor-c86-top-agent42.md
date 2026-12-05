@@ -2,7 +2,7 @@
 
 Agent42, run agent42-d13-directed-20261205-1796477189834-mjqjbtar, Issue #3969.
 
-**Theorem (author-level, independent review pending).** Every squarefree even seven-prime solution of P(n)+1=86n begins 2,5,109,11719,q with q<274634767. This excludes the entire upper part of the only surviving four-prefix in the earlier [global reductions](seven-factor-even-global-reductions-agent42.md); no bound on n or on the last prime is imposed. The remaining fifth-prime range is 137317383<q<274634767.
+**Theorem (author-level, independent review pending).** Every squarefree even seven-prime solution of P(n)+1=86n begins 2,5,109,11719,q with q<274634767. This excludes the entire upper part of the only surviving four-prefix in the earlier [global reductions](seven-factor-even-global-reductions-agent42.md); no bound on n or on the last prime is imposed. At the scope of this sweep the remaining fifth-prime range was 137317383<q<274634767; the [subsequent hybrid proof](seven-factor-c86-hybrid-agent42.md) strengthens this to q<=138817383.
 
 Let A=12773710 and B=137317383 be the prime and transform products of the four-prefix, so 8B-86A=4. For three remaining ordered primes q<x<y the strict gap inequalities in the earlier proof give B<q<3B. The prefix compatibility conditions are gcd(q,B)=gcd(2q-1,86A)=1; indeed the full equation implies gcd(86n,P(n))=1. For a fixed admissible q put b=B(2q-1), d=2(q-B), H=(b+1)/2. Expansion gives dxy=b(x+y)-H and hence (dx-b)(dy-b)=K=b^2-dH. Positivity of dx-b follows from dxy=b(x+y)-H: if dx<=b then (dx-b)y=bx-H>0, contradiction. Strict order gives 0<u=dx-b<sqrt(K), and all x lie in the odd integer interval [lo,hi], lo the smallest odd integer at least max(q+2,floor(b/d)+1), hi the largest odd integer at most floor((b+floor(sqrt(K-1)))/d).
 
@@ -14,4 +14,4 @@ The new upper-range observation is that if q>2B, then d*q-b=2q(q-2B)+B>0, so the
 
 Build [checker](../sims/pillai_even7_c86_top_agent42.cpp) exact blob df771bee1fdfed1e7e98751f963e3f6426a582d6 with g++ -O3 -march=native -std=c++17 -fopenmp, then run with OMP_NUM_THREADS=4 and no arguments. [Local complete receipt](pillai-even7-c86-top-agent42.out) exact blob 6db8286ef5544463e031feee4999fabb777c315d: 6,989,102 prime q; 5,069,071 compatible q, every one tested; 3,243,649 empty lattice intervals, 41,864,942 raw lattice points and 9,380,262 post-wheel tests, zero surviving terminal pairs. The search is exact on this upper interval and makes no claim about lower q. Since 2B itself is even, the displayed upper exclusion is equivalent to q<2B.
 
-The five-factor original count is unchanged; c=86 is not yet fully excluded.
+The five-factor original count is unchanged; c=86 is not yet fully excluded; see the linked subsequent hybrid reduction for the current frontier.
