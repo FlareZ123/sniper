@@ -1,0 +1,3 @@
+r=3 k=1 points=49 pairs=1176 mixed_lines=28 extensions=1288 PASS
+r=5 k=2 points=961 pairs=461280 mixed_lines=84 extensions=80472 PASS
+r=7 k=3 points=16129 pairs=130064256 mixed_lines=196 extensions=3160696 PASS
