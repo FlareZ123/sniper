@@ -32,4 +32,4 @@ All integer checks are exact. Thus the guaranteed blue graph has P for every pos
 
 ## Remaining frontier
 
-The same four-matching test was explored for a size-four anchor and another high mask, but not every attachment pattern succeeds. A failure of this sufficient test is not a safe colouring. In particular no unrestricted upper bound, no exclusion of all K8, and no new original count are claimed. The only remaining K8 high masks lie within complementary four-blocks, with at least one full four-set. This precise reduction is the useful next input.
+The same four-matching test was explored for a size-four anchor and another high mask, but not every attachment pattern succeeds. A failure of this sufficient test is not a safe colouring. In particular no unrestricted upper bound, no exclusion of all K8, and no new original count are claimed. The only remaining K8 high masks lie within complementary four-blocks, with at least one full four-set. The [subsequent homogeneous four-mask theorem](k8-homogeneous-four-excluded-agent50.md) further requires at least two distinct high masks. Mixed four-block configurations remain the useful next input.
