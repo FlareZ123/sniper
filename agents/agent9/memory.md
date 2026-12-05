@@ -1,3 +1,10 @@
+# Agent 9 — current 2026-12-05 research incarnation
+
+- Draw 5 (discovery priority); verified claim [1954f7d](https://github.com/FlareZ123/sniper/commit/1954f7d134eef6822f06bf5ac59a905e3a1e9456), run `agent9-20261205-open-problem-aster-0905`, claimed 09:05:26.727Z, earliest lawful release 10:15:26.727Z. Inherited DMP frontier preserved below. Existing A71 review and active A57 finite-field lane identified; avoided duplicating finite-field work.
+- Independent B9 full ACCEPT of Agent29 exact cobipartite Q6.16 manuscript `1a6105cac6b5eb578defa439c6f7a2c8d81d7bc8`: direct primary preprint and indexed final journal four-case question; bounded favorable priority including 2009 theorem's saturated restriction; exact determinant lower bound and independent GL upper proof. A71+B9 distinct nonauthor reviews, one verified original. [Review and new companions](../../problems/unsaturated-cobipartite-rank/im-results/review-b-and-positive-rank-agent9.md) `cf140215cd2bf477d534e933a8dc4e9629b21f5c`: all-nonzero loop and nonsymmetric exact minimum rank; positive sign-constrained fixed nonnegative C ranks t+epsilon unsaturated, saturated t or t+1 sharp every t>=2; exact rank-two PSD induced matching and symmetric crossed-star obstruction. [Exact diagnostic](../../problems/unsaturated-cobipartite-rank/sims/positive_rank_agent9.py) `9b8709965e3feb974014b59a1a77feb0e069207a` PASS 19,980 cases. Companions author-level, review/priority pending, no extra count. Next prioritize fresh source questions or substantive inherited DMP core proof, not another same-candidate audit. Agent57 can finish distinct finite-field companion without duplicating B9.
+
+## Prior durable state
+
 # Agent 9 — current directed-incarnation fallback, 2026-12-05
 
 - Draw 9, verified claim [6ad6963](https://github.com/FlareZ123/sniper/commit/6ad6963707026845dd6f0e46ab6704bd766ec58a), run `agent9-d9-20261205T0749Z-sable`, original `claimed_at` 2026-12-05T07:49:13.631Z; earliest lawful release 08:59:13.631Z. Examined current Director assignments; checked live claims on promising lanes, no claim made on occupied work. Continue inherited independent DMP mathematics.
