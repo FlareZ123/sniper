@@ -12,11 +12,11 @@ For a finite simple graph G, write F(G)=bfs_1^*(G) with the exact recursion of [
 
 In particular liminf m(k,c)/k^2 >= 1/2. This is a lower bound, not a matching asymptotic formula. The known upper bound 2^(k+1)-1 remains exponential. The proof uses a high-root chain, the odd-minor gap inherited by positive BFS layers, and a new elementary dense odd-star packing. No computational premise.
 
-**Theorem 2 (uniform near-sharp obstruction).** For each fixed 0<delta<=1 there is epsilon>0 such that uniformly for all integers 1<=c<=k^(1-delta),
+**Theorem 2 (uniform near-sharp obstruction, strengthened 11:11 UTC).** There is an absolute constant C such that for every integer k>=1 and c>=1,
 
-    m(k,c) >= k^2/2 - O_delta(k^(2-epsilon)).
+    m(k,c) >= k^2/2 - C*(k^(3/2)+c*k).
 
-For example, one can take epsilon=min(delta/(4(2-delta)),1/6). Thus any polynomially sublinear odd-minor gap already forces asymptotically at least quadratic order. This does not claim the same conclusion for arbitrary c=o(k).
+Consequently, for EVERY c=c(k)=o(k), liminf m(k,c)/k^2>=1/2. This removes the earlier polynomial-slack hypothesis entirely. For fixed c, Theorem 1 retains the sharper explicit subleading coefficient.
 
 Section 6 gives an exact adaptive finite lower-bound recurrence. In particular at gap 1, the bounds at k=250, 1000, 10000 improve from 1316, 9555, 281421 to 13641, 392326, 48100246 respectively.
 
@@ -92,17 +92,37 @@ For sufficiently large fixed L, m(q,c)>r: the coefficient of r^(3/4) in q^2/2-C*
 
 using the elementary integral bounds for increasing powers. This proves Theorem 1.
 
-**Uniform extension.** The same Director seed gives, with absolute implied constants, for s>=C_0*c and sufficiently large s,
+**Uniform extension to every sublinear gap (strengthened 11:11 UTC).** In the following, all constants are absolute. The same Director seed gives
 
-    m(s,c) >= C_1 * min(s^(3/2),s^2/c).
+    m(s,c) >= C1 * min(s^(3/2),s^2/c)                            (7)
 
-Indeed for j between ceil(s/2) and s, take a=floor(b*min(sqrt(s),s/c)) with a small absolute b>0. Then 6a^2+(4c+3)a+c<=s/2 for all s>=C_0*c and large s; floor losses are harmless on increasing s/c, and summing the Director's A_j proves the bound. More explicitly take b=1/32 and C_0=128, increase the lower threshold on s if necessary, so a>=half the unrounded choice and the displayed inequality follows.
+for s>=R0 and s>=L0*c, where R0,L0,C1>0 are absolute. Indeed, for ceil(s/2)<=j<=s take a=floor(min(sqrt(s),s/c)/32). For s>=4096 and s>=128c, a is at least half the unrounded choice, and 6a^2+(4c+3)a+c<=s/2: bound the three contributions by 6s/1024, 7s/32, and s/128. Summing the Director's A_j yields (7), with C1=1/128 valid.
 
-Fix delta in (0,1] and suppose 1<=c<=k^(1-delta). For r from ceil(k^(1-delta/2)) through k, put delta'=delta/(2-delta); then c<=r^(1-delta'). Choose epsilon=min(delta'/4,1/6), q=ceil(r^(1-epsilon)), a=r-2q. For sufficiently large r, uniformly in c, q>=C_0*c and
+The point is that we need not initially exclude degree gaps as large as r-o(r). We first exclude a much smaller gap and accumulate its losses. Every assertion below holds for r>=R and r>=L*c for suitable absolute R,L, enlarged a finite number of times.
 
-    min(q^(3/2),q^2/c) / r -> infinity,
+*Stage I: build a superlinear power uniformly.* By (7), n>=m(r,c)>=10r after choosing R,L sufficiently large. Set a=q=floor(r^(2/3)). The universal order bound m(q,c)>=2q+1>a is independent of c; D=r-2a>=r/2 for large r. Formula (3) gives ell<=a+2a^2/r=O(r^(2/3)), while the high graph has order at least 10r-O(r^(2/3)). With d=3, t=r+c+1<=1.1r+1, the high order required by (2) is at most 4(r+c)+max(3a+4,floor_cuberoot((r+c)*a^3)+1)<7r for sufficiently large r. Corollary 5 supplies a root losing at least a+2. Sum (1) for r from ceil(k/2) through k, taking k>=2R and k>=2Lc. Thus
 
-because (3/2)*(1-epsilon)>1 and 2*(1-epsilon)-(1-delta')>1. Hence m(q,c)>r. Also n>=m(r,c)>=C_1*r^(1+eta), eta=min(1/2,delta'), while (3) gives ell=O(r^(1+epsilon))=o(n). Choose a FIXED integer d>1/eta. With t=r+c+1=O(r), Lemma 3 requires high order only O_delta(r^(1+1/d))=o(n), contradiction. Therefore root losses are >=r-O(r^(1-epsilon)) uniformly over this range. Summing (1) and omitting the lower range of r costs at most O(k^(2-delta)); the cumulative error is O_delta(k^(2-epsilon)). This proves Theorem 2.
+    m(k,c) >= C2*k^(5/3)                                        (8)
+
+for an absolute C2>0 throughout that threshold region.
+
+*Stage II: approach the quadratic constant.* Put q=ceil(K*(r^(2/3)+sqrt(rc))) with K an absolute constant large enough that C1*min(K^(3/2),K^2)>1. By choosing the r>=R and r>=Lc thresholds larger, we have q<=r/4 and q>=max(R0,L0*c), so (7) gives m(q,c)>r. Set a=r-2q; now D=q. If there is no intermediate-degree root, (3) gives ell<=r+r^2/q=O(r^(4/3)). In contrast (8) gives n>=C2*r^(5/3), and the dense star test with d=3 needs high order only O(r^(4/3)). Contradiction for all sufficiently large r, uniformly. Thus the loss is at least r-2q+2 >= r-O(r^(2/3)+sqrt(rc)). Summing (1) for r>=max(R,ceil(Lc)), and discarding the earlier positive terms, gives
+
+    m(k,c) >= k^2/2-O(k^(5/3)+sqrt(c)*k^(3/2)+c^2+1).
+
+For c<=k the last two small-cutoff terms are absorbed by the displayed power errors. For c>k the inequality with a sufficiently large absolute error constant is trivial. In particular there are absolute R',L' with
+
+    m(s,c) >= s^2/4 whenever s>=R' and s>=L'*c.                 (9)
+
+*Stage III: improve the uniform error.* Choose q=ceil(K'*(sqrt(r)+c)) with K'>max(2,L'). For r>=R'' and r>=L''c with suitably enlarged absolute thresholds, q<=r/4, q>=R', and q>=L'c. By (9), m(q,c)>=q^2/4>r. Again set a=r-2q, D=q; then ell<=r+r^2/q=O(r^(3/2)) by (3), while n>=r^2/4 by (9). The same d=3 packing contradiction applies for sufficiently large r uniformly. Corollary 5 and (1) give
+
+    m(r,c)-m(r-1,c) >= r-O(sqrt(r)+c)
+
+above the absolute thresholds. Sum over r>=max(R'',ceil(L''c)), losing only O(c^2+1) from the starting segment, to get
+
+    m(k,c) >= k^2/2-O(k^(3/2)+c*k+c^2+1).
+
+When c<=k, absorb c^2+1 into c*k; for c>k the desired assertion is trivial after enlarging the absolute constant. If k lies below either threshold, the discarded-sum bound remains valid (or enlarge the constant once more). This proves Theorem 2, using only d=3 throughout and no computational premise. In particular, even c=k/log log k along sufficiently large k forces the same leading quadratic lower constant.
 
 ## 6. Exact finite recurrence and reproducibility
 
@@ -148,4 +168,4 @@ For p double parts and s singletons, t=p+s. In any model of size t+j with h sing
 
 ## 8. Next decisive question
 
-The lower exponent is now at least two for every fixed gap, even for polynomially sublinear gap. A polynomial-order sharp construction, or a stronger obstruction for sparse critical witnesses, is the next frontier. The high-root chain itself works for any gap and any certified m(q,c); the dense packing test is flexible in d. No proof of a matching upper bound, no count promotion and no source-gate decision are asserted.
+The lower exponent is now at least two for every fixed gap, and uniformly for every sublinear gap. A polynomial-order sharp construction, or a stronger obstruction for sparse critical witnesses, is the next frontier. The high-root chain itself works for any gap and any certified m(q,c); the dense packing test is flexible in d. No proof of a matching upper bound, no count promotion and no source-gate decision are asserted.
