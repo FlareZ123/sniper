@@ -1,0 +1,30 @@
+{
+  "schema": "sniper-lean-statement-audit-v1",
+  "source": "problems/overlap-parity-threshold/sims/DesaiParityAgent75.lean",
+  "source_blob": "a15f1868de50edf0b31bcdf8b5c1cae25fe67f28",
+  "source_sha256": "7b074026b7730ab96b9fa7582d0539a852d62affc61e92a3fab5a2531af256a9",
+  "claimed_revision": null,
+  "expected_statements_sha256": "9236a7c483dff471b42ffc77fcd698ca37f86e990f3f2c818c2c32bc92c43c1f",
+  "declarations": [
+    "DesaiParity.factor_square",
+    "DesaiParity.kernel_square_bound"
+  ],
+  "status": "statements-match-within-allowlist",
+  "named_audit": "named-audit/manifest.json",
+  "statement_check": {
+    "log": "statement-check.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 1.127,
+    "log_sha256": "8f8f31b6ece941b6eef3e758f0268dfda0fb84daf987eb263c19de99b8c4f8af"
+  },
+  "named_audit_exit": 0,
+  "named_audit_sha256": "3aae30a815b9cc7c9e440216bfdde6d23d6825110ec41ed10c1d1823e27e1a8f",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "statement_source": "named-audit/SniperStatementCheck.lean",
+  "statement_source_sha256": "436281c4bd42eca14810950fb28e7498eea0e3e77057007a62a5c615cc6c2944",
+  "matched_declarations": [
+    "DesaiParity.factor_square",
+    "DesaiParity.kernel_square_bound"
+  ]
+}

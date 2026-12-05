@@ -1,0 +1,4 @@
+{
+  "DesaiParity.factor_square": "∀ (p s : Rat), 0 ≤ s → s ≤ 1 → (1 - (1+s)*p)^2 ≤ 1-2*(1+s)*(p*(1-p))",
+  "DesaiParity.kernel_square_bound": "∀ (ps : List Rat) (s : Rat), 0 ≤ s → s ≤ 1 → ((ps.map (fun p => 1-(1+s)*p)).prod)^2 ≤ (ps.map (fun p => 1-2*(1+s)*(p*(1-p)))).prod"
+}

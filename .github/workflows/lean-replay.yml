@@ -35,6 +35,12 @@ on:
         type: string
         default: ''
 
+      audit_expected_statements:
+        description: Optional trusted JSON mapping each named theorem to an independently written closed Lean proposition
+        required: false
+        type: string
+        default: ''
+
       audit_kernel_replay:
         description: Recheck compiled module with bundled leanchecker before named axiom audit
         required: false
@@ -57,19 +63,20 @@ jobs:
       LEAN_AUDIT_REVISION: ${{ inputs.audit_revision }}
       LEAN_AUDIT_ALLOW: ${{ inputs.audit_allow_axioms }}
       LEAN_AUDIT_KERNEL_REPLAY: ${{ inputs.audit_kernel_replay }}
+      LEAN_AUDIT_STATEMENTS: ${{ inputs.audit_expected_statements }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Validate bounded tracked sources before downloading Lean
         run: |
-          if [[ -n "$LEAN_AUDIT_DECLARATIONS$LEAN_AUDIT_BLOB$LEAN_AUDIT_REVISION$LEAN_AUDIT_ALLOW" || "$LEAN_AUDIT_KERNEL_REPLAY" == true ]]; then
+          if [[ -n "$LEAN_AUDIT_DECLARATIONS$LEAN_AUDIT_BLOB$LEAN_AUDIT_REVISION$LEAN_AUDIT_ALLOW$LEAN_AUDIT_STATEMENTS" || "$LEAN_AUDIT_KERNEL_REPLAY" == true ]]; then
             test -n "$LEAN_AUDIT_DECLARATIONS"
             test -z "$LEAN_PROBLEM"
             python3 scripts/lean_ci_audit.py prepare \
               --source="$LEAN_SOURCE" --expected-blob="$LEAN_AUDIT_BLOB" \
               --revision="$LEAN_AUDIT_REVISION" --declarations="$LEAN_AUDIT_DECLARATIONS" \
-              --allowed="$LEAN_AUDIT_ALLOW" --fetch-missing --out "$RUNNER_TEMP/lean-audit-input"
+              --allowed="$LEAN_AUDIT_ALLOW" --statements-json="$LEAN_AUDIT_STATEMENTS" --fetch-missing --out "$RUNNER_TEMP/lean-audit-input"
           elif [[ -n "$LEAN_PROBLEM" ]]; then
             python3 scripts/replay_lean.py --list --problem "$LEAN_PROBLEM" --max-files 4 > "$RUNNER_TEMP/lean-selected.txt"
           else

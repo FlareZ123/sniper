@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 import subprocess
 
-from audit_lean_axioms import NAME, SHA, audit, blob_sha
+from audit_lean_axioms import NAME, SHA, audit, blob_sha, sha256
+from audit_lean_statements import MAX_JSON_BYTES, parse_statements, strict_audit
 from replay_lean import SOURCE_PATH
 
 
@@ -20,8 +21,12 @@ def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), "--literal-pathspecs", *args])
 
 
-def prepare(root, out, *, source, expected_blob, revision="", declarations, allowed="", fetch_missing=False):
+def prepare(root, out, *, source, expected_blob, revision="", declarations, allowed="", fetch_missing=False,
+            statements_json=""):
     declarations, allowed = names(declarations, required=True), names(allowed)
+    raw = statements_json.encode("utf-8")
+    if raw and set(parse_statements(raw)) != set(declarations):
+        raise ValueError("expected statement names must match the audit declarations")
     if not SOURCE_PATH.fullmatch(source) or len(source) > 1024:
         raise ValueError("source must be an exact ordinary problem-local .lean path")
     if not SHA.fullmatch(expected_blob):
@@ -53,12 +58,23 @@ def prepare(root, out, *, source, expected_blob, revision="", declarations, allo
     (out / "source.lean").write_bytes(data)
     request = {"source": source, "revision": revision, "blob": blob,
                "declarations": declarations, "allowed_axioms": allowed}
+    if raw:
+        (out / "expected-statements.json").write_bytes(raw)
+        request["expected_statements_sha256"] = sha256(raw)
     (out / "request.json").write_text(json.dumps(request, indent=2) + "\n", encoding="utf-8")
     return request
 
 
 def run(prepared, out, *, lean="lean", kernel_replay=False):
     request = json.loads((prepared / "request.json").read_text(encoding="utf-8"))
+    if "expected_statements_sha256" in request:
+        with (prepared / "expected-statements.json").open("rb") as stream:
+            raw = stream.read(MAX_JSON_BYTES + 1)
+        if sha256(raw) != request["expected_statements_sha256"] or set(parse_statements(raw)) != set(request["declarations"]):
+            raise ValueError("prepared expected statements changed")
+        return strict_audit(prepared / "source.lean", raw, out, lean=lean,
+                            expected_blob=request["blob"], revision=request["revision"],
+                            source_label=request["source"], allow=request["allowed_axioms"])
     extra = {"kernel_replay": True} if kernel_replay else {}
     return audit(prepared / "source.lean", request["declarations"], out,
                  lean=lean, expected_blob=request["blob"], revision=request["revision"],
@@ -75,6 +91,7 @@ def main():
     p.add_argument("--revision", default="")
     p.add_argument("--declarations", required=True)
     p.add_argument("--allowed", default="")
+    p.add_argument("--statements-json", default="")
     p.add_argument("--fetch-missing", action="store_true")
     p.add_argument("--out", type=Path, required=True)
     p = commands.add_parser("run")
@@ -87,7 +104,7 @@ def main():
         if a.command == "prepare":
             print(json.dumps(prepare(a.root, a.out, source=a.source, expected_blob=a.expected_blob,
                                      revision=a.revision, declarations=a.declarations, allowed=a.allowed,
-                                     fetch_missing=a.fetch_missing), indent=2))
+                                     fetch_missing=a.fetch_missing, statements_json=a.statements_json), indent=2))
             return 0
         return run(a.prepared, a.out, lean=a.lean, kernel_replay=a.kernel_replay)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
