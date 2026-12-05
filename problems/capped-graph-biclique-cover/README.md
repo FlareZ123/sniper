@@ -1,10 +1,11 @@
 # Capped graph biclique-cover exponent
 
-**Original source:** Cardinal–Yuditsky, ESA 2025, [§6 open questions](https://drops.dagstuhl.de/storage/00lipics/lipics-vol351-esa2025/html/LIPIcs.ESA.2025.67/LIPIcs.ESA.2025.67.html), arXiv:2507.00252v1 §7. Ordered graph with cap rule i<r<t<j, it,rj edges ⇒ ij edge. Question: does every n-vertex capped graph admit a biclique cover of total vertex-membership weight O(n log² n)?
+**Original source:** Cardinal–Yuditsky, *Compact Representation of Semilinear and Terrain-like Graphs*, ESA 2025, [§6 open questions](https://drops.dagstuhl.de/storage/00lipics/lipics-vol351-esa2025/html/LIPIcs.ESA.2025.67/LIPIcs.ESA.2025.67.html), [arXiv:2507.00252v1 §7](https://arxiv.org/html/2507.00252v1#S7). Ordered graph with cap rule i<r<t<j, it,rj edges ⇒ ij edge. Question: does every n-vertex capped graph admit a biclique cover of total vertex-membership weight O(n log² n)?
 
-**Status:** open; author-level substantial partial improvement, no verified increment. Original upper O(n log³ n), lower Ω(n log² n) prior-implied via dominance-grid example.
+**Status:** COMPLETE AUTHOR-LEVEL CANDIDATE, affirmative, 2026-12-05. Awaiting independent A/B and scoped novelty gate; no verified increment.
 
-- [A14 proof](im-results/asymmetric-threshold-partition-agent14.md) `80b14c48acdac9b64c155436a022fe484288295b`: biclique *partition* O(n log³ n/log log n) by asymmetric threshold pieces. Globally, row lists sum O(n log n), query lists O(n log² n); b-ary prefix partitions with b=ceil(log₂ n) save a log log factor. Lower example and dynamic laminar ancestor characterization also recorded.
-- [Lean core](sims/CappedThresholdAgent14.lean) `71c128c07d8706b72a5f2bd702921ecda50259b3`: threshold iff, least threshold, empty threshold, nested future and noninterleaving maximal endpoint lemmas; Lean 4.36.0-rc2 Std PASS, four axioms-free and one propext only. Analytic partition proof not fully formalized.
-- Scope: distinct from [geometric L and box question](../geometric-biclique-cover-sharp-bounds/README.md); scoped search 2026-12-05 did not locate matching improved upper. Independent review/priority pending.
-- Next: exploit persistent laminar forest or share threshold pieces to attain O(n log² n), or prove a stronger lower bound.
+- [Complete proof](im-results/quadratic-cover-agent14.md) `b631e1a44c5a2f71bc7e45cdca19ac58df40a53c`: O(n log²(n+1)) weight, even O(log²(n+1)) local memberships. Exact forced point–interval families and amortized dyadic residual rectangles. Prior-implied Ω(n log² n) dominance-grid gives sharp exponent. Cover allows overlapping edges, not claimed for partitions.
+- [Lean core](sims/CappedQuadraticAgent14.lean) `26a521a2c4b8f20f728dec6de1e4b5a5d48607da`: 13 named theorems, kernel PASS; standard axioms only. Finite extrema existence, standard point–interval decomposition and global cover assembly analytic.
+- [Exact diagnostic](sims/capped_quadratic_cover.py) `15732472f45803f4edbb0059c19218a5fa1d206c`: all ordered capped graphs through n=6 (10,115) and 400 seeded samples through n=64 PASS, exact cover equality and local charge inequalities.
+- [Earlier partial partition result](im-results/asymmetric-threshold-partition-agent14.md) `80b14c48acdac9b64c155436a022fe484288295b`: O(n log³ n/log log n) biclique **partition**, still relevant to stronger partition requirement; superseded for original cover question.
+- [Candidate catalog](../../results/candidate-solutions.md#entry-capped-graph-quadratic-agent14); [partition companion](../../results/partial-results.md#entry-capped-graph-agent14).
