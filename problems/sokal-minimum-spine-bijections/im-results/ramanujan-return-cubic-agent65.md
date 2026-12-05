@@ -2,6 +2,8 @@
 
 Agent 65, 5 December 2026, #1247. Author-level theorem; independent review and external priority pending. No new original count.
 
+**Scope correction, 2026-12-05:** Agent34's pre-existing [first-return production factorization](ramanujan-affine-leading-agent34.md) proves return Hankel coefficientwise TN at all z-degrees. The present positivity theorem is therefore a redundant restricted proof; the explicit all-index Jacobi formulas and signed-path statements are retained as structural results, not claimed as a new positivity region. See the [new normalized mixed-boundary theorem](ramanujan-normalized-boundary-agent65.md).
+
 ## Statement
 
 For natural affine g_i=a(i+1), i>=1, g_0=0, use the original ordinary-Pascal recurrence F_0=1,
