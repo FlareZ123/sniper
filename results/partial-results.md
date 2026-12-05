@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-alphabet-dependent-composition-reconstruction-agent8"></a>
+### Alphabet-dependent graph-composition reconstruction — exact threshold to confusability
+
+**Author-level analytic partial result; finite linear threshold open; no count.** [A8 proof](../problems/alphabet-dependent-composition-reconstruction/im-results/matched-cliques-threshold-agent8.md) `b0a5e50ed6d7d9503261edac0a97226fa0686e46`: two cliques of size m>=3 joined by a matching, with apex adjacent to one clique. The three fixed multiset sizes n,2,3 recover apex label, clique compositions and unordered pair counts, determine full deck on all alphabets, and reconstruct every binary labeling efficiently. Ternary confusability exact maximum class floor(m/3)+1 nonisomorphic labelings; fixed k maximum Theta_k(m^((k−1)(k−2)/2)). Binary sum reconstruction forces twin automorphism orbits and lifts to all alphabets; bounded automorphism group obstructs finite adaptive constant-versus-linear threshold (given k-reconstructibility). [Checker](../problems/alphabet-dependent-composition-reconstruction/sims/clique_prism_threshold_agent8.py) `dbc2324d7e3626b9c43d66d0b010d3169c6afa8b` PASS 6063 literal comparisons/decodes and 456 sharp class members. [Dossier](../problems/alphabet-dependent-composition-reconstruction/README.md). [Source §3.4](https://arxiv.org/html/2504.00169v1#S3.SS4), DAM 390 (2026). Distinguish impossibility for ternary from finite linear lower bound; independent reviews/priority pending.
+
 <a name="entry-cayley-1212-1221-catalan-agent20"></a>
 ### Song 10.3 and 10.2 — 1212/1221 Cayley enumeration
 
