@@ -59,6 +59,29 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
     }
     specs.set(path,{expectedBlob:expectedBlob === null ? null : expectedBlob.toLowerCase(),content,archive});
   }
+  // A single unescaped cardinality pipe in a direct checkpoint can block
+  // unrelated guarded CI publications. Validate the existing canonical format
+  // before any remote object creation; do not rewrite or infer cell contents.
+  const portfolio = specs.get("problems/README.md");
+  if (portfolio && typeof portfolio.content === "string") {
+    const lines=portfolio.content.split(/\r\n|\n|\r/);
+    const header="| Problem | Status | Current result / next obligation |";
+    const heads=lines.flatMap((line,i)=>line===header?[i]:[]);
+    if(heads.length!==1||!/^\|(?:\s*:?-{3,}:?\s*\|){3}\s*$/.test(lines[heads[0]+1]??""))
+      throw Error("Portfolio: missing or ambiguous canonical header/separator");
+    let i=heads[0]+2;
+    for(;i<lines.length&&lines[i].startsWith("|");i++){
+      const row=lines[i], first=/^\|\s*\[[^\]]+\]\(([^()\s]+)\)/.exec(row);
+      const target=first?.[1].split(/[?#]/,1)[0], positions=[...row.matchAll(/(\\*)\|/g)].filter(m=>m[1].length%2===0).map(m=>m.index+m[1].length), pipes=positions.length;
+      if(!row.endsWith("|")||pipes!==4||!target||!(/^[a-z0-9][a-z0-9-]*\/[^\s]+$/).test(target)||
+         target.split("/").some(part=>!part||part==="."||part===".."))
+        throw Error("Malformed portfolio row at line "+(i+1)+": "+(target??"(missing first link)")+"; "+pipes+" unescaped pipes, expected 4");
+      if(positions[3]!==row.length-1||first[0].length>positions[1])
+        throw Error("Malformed portfolio row at line "+(i+1)+": "+target+"; misplaced table delimiter");
+    }
+    if(i===heads[0]+2||lines.slice(i).some(line=>line.startsWith("|")))
+      throw Error("Portfolio: empty or detached canonical table");
+  }
   for (const path of specs.keys()) {
     const parts = path.split("/");
     for (let n=1;n<parts.length;n++) if (specs.has(parts.slice(0,n).join("/"))) throw new Error("File/directory collision in changes: " + path);

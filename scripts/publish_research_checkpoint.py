@@ -22,7 +22,7 @@ ROOT = "results/README.md"
 LEDGER = "results/complete-solutions.md"
 LEDGER_HEADER = "# Detailed research catalog — complete solutions\n\n".encode()
 COUNT = re.compile(rb"(?m)^\*\*(0|[1-9][0-9]*) internally verified complete original-problem solutions\*\*([^\r\n]*)(\r?\n|$)")
-LEDGER_ENTRY = re.compile(rb'(?m)^<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"></a>\n### [^\n]+\n')
+LEDGER_ENTRY = re.compile(rb'(?m)^<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"></a>\n(?:\n)?### [^\n]+\n')
 SELF = ("scripts/publish_research_checkpoint.py",
         ".github/workflows/publish-research-checkpoint.yml")
 SHA = re.compile(r"[0-9a-f]{40}")
@@ -169,10 +169,19 @@ def record_lines(data, path, *, legacy_bad_rows=None):
         while i < len(plain) and plain[i].startswith(b"|"):
             row = plain[i]
             first = re.match(rb"^\|\s*\[[^\]]+\]\(([^()\s]+)\)", row)
-            require(row.endswith(b"|") and first is not None, "Malformed portfolio row")
-            if sum(len(s) % 2 == 0 for s in re.findall(rb"(\\*)\|", row)) != 4:
-                require(legacy_bad_rows is not None, "Malformed portfolio row")
+            label = first.group(1).decode("utf-8", errors="replace")[:160] if first else "(missing first link)"
+            require(row.endswith(b"|") and first is not None,
+                    f"Malformed portfolio row at line {i+1}: {label}")
+            delimiters = [m.end()-1 for m in re.finditer(rb"(\\*)\|", row)
+                          if len(m.group(1)) % 2 == 0]
+            pipes = len(delimiters)
+            if pipes != 4:
+                require(legacy_bad_rows is not None,
+                        f"Malformed portfolio row at line {i+1}: {label}; {pipes} unescaped pipes, expected 4")
                 legacy_bad_rows.add(i)
+            else:
+                require(delimiters[-1] == len(row)-1 and first.end() <= delimiters[1],
+                        f"Malformed portfolio row at line {i+1}: {label}; misplaced table delimiter")
             target = first.group(1).split(b"#", 1)[0].split(b"?", 1)[0]
             require(re.fullmatch(rb"[a-z0-9][a-z0-9-]*/[^\s]+", target)
                     and all(p not in {b"", b".", b".."} for p in target.split(b"/")),
@@ -188,6 +197,8 @@ def record_lines(data, path, *, legacy_bad_rows=None):
                 "Fenced index content not supported by complete-record replay")
         heading = re.compile(rb"^#{1,6} ")
         bullet = re.compile(rb"^- \*\*(.+?)\*\*")
+        anchored = re.compile(rb'^- (<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"></a>) \*\*(.+?)\*\*')
+        counts = anchor_counts(data)
         next_nonblank = None
         ends = set()
         for i in range(len(plain) - 1, -1, -1):
@@ -199,8 +210,15 @@ def record_lines(data, path, *, legacy_bad_rows=None):
         for i, line in enumerate(plain):
             if heading.match(line):
                 section = line
+            if section is None or i not in ends:
+                continue
+            a = anchored.match(line)
             m = bullet.match(line)
-            if m and section is not None and i in ends:
+            if a and counts[a.group(2)] == 1:
+                # The exact explicit tag, not a mutable status heading,
+                # identifies this standalone bullet within its section.
+                records[i] = (section, a.group(1))
+            elif m:
                 records[i] = (section, m.group(0))
     else:
         raise ValueError("Unsupported complete-record replay index: " + path)
@@ -252,6 +270,8 @@ def make_record_replay(old, new, path):
             continue
         if i in legacy_a or i not in ak or counts[ak[i]] != 1:
             return None
+        if path == "results/README.md" and ak[i][1].startswith(b"<a ") and anchor_counts(left) != anchor_counts(right):
+            return None
         edits.append((ak[i], left, right))
     if not edits:
         return None
@@ -261,6 +281,62 @@ def make_record_replay(old, new, path):
     return plan
 
 
+
+
+@dataclass(frozen=True)
+class PortfolioAppendReplay:
+    rows: tuple
+    slugs: tuple
+
+
+def portfolio_slug(row):
+    # record_lines has already established the canonical first link.
+    first = re.match(rb"^\|\s*\[[^\]]+\]\(([^()\s]+)\)", row)
+    return first.group(1).split(b"/", 1)[0]
+
+
+def replay_portfolio_append(data, plan):
+    path = "problems/README.md"
+    lines, records = record_lines(data, path)
+    end = max(records) + 1
+    existing = {portfolio_slug(lines[i]) for i in records}
+    require(not existing.intersection(plan.slugs),
+            "Prepared new portfolio slug already registered; reconcile instead of appending")
+    require(lines[end-1].endswith(b"\n"), "Live portfolio table has no final row terminator")
+    result = b"".join(lines[:end] + list(plan.rows) + lines[end:])
+    record_lines(result, path)
+    before, after = anchor_counts(data), anchor_counts(result)
+    require(all(n <= max(1, before[a]) for a, n in after.items()),
+            "Duplicate explicit catalog anchor introduced: " + path)
+    return result
+
+
+def make_portfolio_append(old, new):
+    """Only append complete, previously unregistered distinct-slug rows."""
+    path = "problems/README.md"
+    try:
+        a, ak = record_lines(old, path)
+        b, bk = record_lines(new, path)
+    except (ValueError, UnicodeError):
+        return None
+    end, count = max(ak) + 1, len(bk) - len(ak)
+    if count <= 0 or a[:end] != b[:end] or a[end:] != b[end+count:]:
+        return None
+    if not a[end-1].endswith(b"\n") or set(bk) != set(ak) | set(range(end, end+count)):
+        return None
+    rows = tuple(b[end:end+count])
+    if not all(row.endswith(b"\n") for row in rows):
+        return None
+    slugs = tuple(portfolio_slug(row) for row in rows)
+    if len(set(slugs)) != len(slugs) or set(slugs) & {portfolio_slug(a[i]) for i in ak}:
+        return None
+    plan = PortfolioAppendReplay(rows, slugs)
+    try:
+        require(replay_portfolio_append(old, plan) == new,
+                "Prepared portfolio append cannot be reconstructed exactly")
+    except (ValueError, UnicodeError):
+        return None
+    return plan
 
 
 @dataclass(frozen=True)
@@ -505,7 +581,19 @@ def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion
             elif path in record_replay:
                 hunks = (make_catalog_replay(original, revised, path) if path in CATALOG_RECORD_INDEXES
                          else make_record_replay(original, revised, path))
-                print("Index replay mode:", path, "complete-record" if hunks else "strict-context fallback", flush=True)
+                if hunks is None and path == "problems/README.md":
+                    append = make_portfolio_append(original, revised)
+                    if append is not None and all(
+                            obj(parent, "problems/" + slug.decode()) is None
+                            and mode(prepared, "problems/" + slug.decode()) == "040000"
+                            for slug in append.slugs):
+                        # Each directory is created by this exact prepared diff,
+                        # so the existing touched-tree guards also protect its
+                        # absence on fresh main. No inferred problem identity.
+                        hunks = append
+                replay_mode = ("distinct-slug append" if isinstance(hunks, PortfolioAppendReplay)
+                               else "complete-record" if hunks else "strict-context fallback")
+                print("Index replay mode:", path, replay_mode, flush=True)
             if hunks is None:
                 hunks = make_hunks(original, revised, path)
         specs[path] = (old, new, m0, m1, hunks)
@@ -531,6 +619,8 @@ def build_tree(head, specs, guards):
         require(mode(head, path) == m0, "File mode or presence changed: " + path)
         if hunks is None:
             require(obj(head, path) == old, "Related file changed: " + path)
+            if path == "problems/README.md":
+                record_lines(git("cat-file", "blob", new).stdout, path)
         else:
             current = read(head, path)
             if isinstance(hunks, PromotionRootReplay):
@@ -539,8 +629,14 @@ def build_tree(head, specs, guards):
                 revised = replay_ledger_prepend(current, hunks)
             elif isinstance(hunks, CatalogRecordReplay):
                 revised = replay_catalog_records(current, hunks, path)
+            elif isinstance(hunks, PortfolioAppendReplay):
+                revised = replay_portfolio_append(current, hunks)
             else:
                 revised = replay_records(current, hunks, path) if isinstance(hunks, RecordReplay) else replay_hunks(current, hunks, path)
+            # Even strict-context and full-blob replay must not introduce a
+            # malformed live portfolio that blocks other independent writes.
+            if path == "problems/README.md" and not isinstance(hunks, (RecordReplay, PortfolioAppendReplay)):
+                record_lines(revised, path)
             new = git("hash-object", "-w", "--stdin", data=revised).stdout.decode().strip()
         if new is None:
             git("update-index", "--force-remove", "--", path)

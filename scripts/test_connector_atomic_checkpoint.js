@@ -70,6 +70,22 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
   {
     const m=mock(),r=await commitResearchFiles({...input,changes:[{path:"results/old.md",expectedBlob:null,content:"would overwrite"}]},m.client);equal(r.status,"conflict","exclusive create");checkNoWrites(m);count++;
   }
+  {
+    const header="# Portfolio\r\n\r\n| Problem | Status | Current result / next obligation |\r\n|---|---|---|\r\n";
+    const row="| [X](x/README.md) | candidate | cardinality \\|C\\| |\r\n";
+    const portfolio={path:"problems/README.md",expectedBlob:null,content:header+row};
+    const m=mock(),r=await commitResearchFiles({...input,changes:[portfolio]},m.client);
+    equal(r.status,"published","valid canonical portfolio");
+    equal(m.calls.find(([k])=>k==="tree")[1].tree_elements[0].content,portfolio.content,"portfolio preserved literally");count++;
+    for(const [content,pattern] of [
+      [header+row.replaceAll("\\|","|"),/Malformed portfolio row at line 5: x\/README.md; 6 unescaped pipes/],
+      [header+"| [X](x/README.md) | open | slack |C\\|\r\n",/misplaced table delimiter/],
+      [header+row+"\r\n"+row,/detached canonical table/],
+      [header,/empty or detached/],
+      [header+row.replace("x/README.md","https://example.com"),/Malformed portfolio row/],
+      [header.replace("|---|---|---|","|---|---|")+row,/header\/separator/]
+    ])await expectError(mock(),{...input,changes:[{...portfolio,content}]},pattern);
+  }
   await expectError(mock({truncated:true}),input,/Incomplete/);
   await expectError(mock({truncatedAt:e}),input,/Incomplete/);
   await expectError(mock({wrongTree:e}),input,/Incomplete/);

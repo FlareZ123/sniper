@@ -175,6 +175,100 @@ class ExactReplayTest(unittest.TestCase):
         duplicate = legacy.replace(b'[C](c/README.md)', b'[B](b/README.md)')
         self.assertIsNone(p.make_record_replay(old + duplicate, new + duplicate, path))
 
+    def test_distinct_slug_portfolio_append_preserves_other_registrations(self):
+        path = 'problems/README.md'
+        prefix = b'# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n'
+        a = b'| [A](a/README.md) | open | a |\n'
+        b = b'| [B](b/README.md) | open | b |\n'
+        c = b'| [C](c/README.md) | open | c |\n'
+        d = b'| [D](d/README.md) | open | slack \\|D\\| |\n'
+        e = b'| [E](e/README.md) | open | e |\n'
+        footer = b'\nfooter\n'
+        old = prefix + a + b + footer
+        new = prefix + a + b + d + e + footer
+        live = prefix + a.replace(b'open', b'partial') + b + c + footer
+        plan = p.make_portfolio_append(old, new)
+        self.assertIsInstance(plan, p.PortfolioAppendReplay)
+        self.assertEqual(p.replay_portfolio_append(live, plan), live.replace(footer, d + e + footer))
+        duplicate = d.replace(b'[D](d/README.md)', b'[D second question](d/other.md)')
+        for bad in (live.replace(footer, duplicate + footer), live.replace(b, b.replace(b'b |', b'b | extra |')),
+                    live.replace(b, b'\n' + b), live.removesuffix(footer).rstrip(b'\n')):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                p.replay_portfolio_append(bad, plan)
+        for wrong in (prefix + a + d + b + e + footer,
+                      new.replace(a, a.replace(b'open', b'partial')),
+                      new.replace(d, d.replace(b'd/README.md', b'a/README.md')),
+                      new.replace(e, duplicate), new.replace(d, d.replace(b'\\|', b'|')),
+                      new.replace(footer, b'\nchanged footer\n')):
+            self.assertIsNone(p.make_portfolio_append(old, wrong))
+
+    def test_portfolio_append_replay_requires_created_directory_and_guards_it(self):
+        path = 'problems/README.md'
+        prefix = '# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n'
+        a = '| [X](x/README.md) | open | proof |\n'
+        b = '| [Y](y/README.md) | open | proof |\n'
+        d = '| [D](d/README.md) | candidate | proof |\n'
+        c = '| [C](c/README.md) | open | proof |\n'
+        self.put(path, prefix + a)
+        parent = self.commit('portfolio fixture')
+        self.put(path, prefix + a + b)
+        prepared_existing = self.commit('Agent 1: existing directory')
+        specs, _ = p.prepare(parent, prepared_existing, 'agent1', [path], {}, record_replay=[path])
+        self.assertNotIsInstance(specs[path][-1], p.PortfolioAppendReplay)
+        self.git('reset', '--hard', parent)
+        self.put(path, prefix + a + d)
+        self.put('problems/d/README.md', 'new problem evidence\n')
+        prepared = self.commit('Agent 1: new distinct registration')
+        specs, guards = p.prepare(parent, prepared, 'agent1', [path], {}, record_replay=[path])
+        self.assertIsInstance(specs[path][-1], p.PortfolioAppendReplay)
+        self.assertIsNone(guards['problems/d'])
+        self.git('reset', '--hard', parent)
+        self.put(path, prefix + a.replace('open', 'partial') + c)
+        self.put('problems/c/README.md', 'concurrent problem\n')
+        head = self.commit('concurrent registration')
+        tree = p.build_tree(head, specs, guards)
+        self.assertEqual(p.read(tree, path).decode(), prefix + a.replace('open', 'partial') + c + d)
+        self.assertEqual(p.obj(tree, 'problems/d/README.md'), p.obj(prepared, 'problems/d/README.md'))
+        self.put('problems/d/README.md', 'same slug concurrent\n')
+        head = self.commit('same problem registered')
+        with self.assertRaisesRegex(ValueError, 'Read dependency changed: problems/d'):
+            p.build_tree(head, specs, guards)
+
+    def test_malformed_portfolio_output_rejected_in_all_publication_modes(self):
+        path = 'problems/README.md'
+        prefix = '# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n'
+        row = '| [X](x/README.md) | open | proof |\n'
+        self.put(path, prefix + row)
+        parent = self.commit('portfolio fixture')
+        self.put(path, prefix + row.replace('proof', '|C|'))
+        prepared = self.commit('Agent 1: accidental pipe error')
+        for replay, record in (([], []), ([path], []), ([path], [path])):
+            specs, guards = p.prepare(parent, prepared, 'agent1', replay, {}, record_replay=record)
+            with self.subTest(replay=replay, record=record), self.assertRaisesRegex(
+                    ValueError, r'Malformed portfolio row at line 5: x/README.md; 6 unescaped pipes'):
+                p.build_tree(parent, specs, guards)
+
+    def test_portfolio_misplaced_delimiter_rejected(self):
+        data = b'# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n| [X](x/README.md) | open | slack |C\\|\n'
+        with self.assertRaisesRegex(ValueError, 'misplaced table delimiter'):
+            p.record_lines(data, 'problems/README.md')
+
+    def test_anchored_root_bullet_keeps_identity_across_status_heading_change(self):
+        path = 'results/README.md'
+        old = b'# Results\n\n## Current\n- **A:** a\n- <a name="entry-b"></a> **B candidate:** proof\n- **C:** c\n'
+        new = old.replace(b'B candidate:** proof', b'B accepted:** reviewed proof')
+        current = old.replace(b'A:** a', b'A:** updated')
+        plan = p.make_record_replay(old, new, path)
+        self.assertIsInstance(plan, p.RecordReplay)
+        self.assertEqual(p.replay_records(current, plan, path), current.replace(b'B candidate:** proof', b'B accepted:** reviewed proof'))
+        self.assertIsNone(p.make_record_replay(old, new.replace(b'entry-b', b'entry-other'), path))
+        for bad in (current + b'\n<a name="entry-b"></a>\n',
+                    current.replace(b'- <a', b'## Different\n- <a'),
+                    current.replace(b'- **C', b'  continuation\n- **C'),
+                    current.replace(b'candidate:** proof', b'candidate:** changed')):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                p.replay_records(bad, plan, path)
+
     def test_complete_root_bullet_preserves_neighbors_and_unrelated_count(self):
         path = 'results/README.md'
         old = b'# Results\n\n**10 complete**\n\n## Current\n- **A:** a\n- **B:** b\n- **C:** c\n'
@@ -310,6 +404,20 @@ class ExactReplayTest(unittest.TestCase):
             p.build_tree(head, specs, guards)
 
 
+
+    def test_prepared_ledger_blank_line_after_anchor(self):
+        header = p.LEDGER_HEADER
+        old = header + b'<a name="entry-old"></a>\n### Old\n\nOld.\n\n'
+        record = b'<a id="entry-new"></a>\n\n### New\n\nNew evidence.\n\n'
+        new = header + record + old[len(header):]
+        plan = p.make_ledger_prepend(old, new, (b'entry-new',))
+        live = header + b'<a name="entry-concurrent"></a>\n### Other\n\nOther evidence.\n\n' + old[len(header):]
+        self.assertEqual(p.replay_ledger_prepend(live, plan), header + record + live[len(header):])
+        for bad in (new.replace(b'\n\n### New', b'\n\n\n### New'),
+                    new.replace(b'entry-new', b'entry-other'),
+                    new.replace(b'New evidence.', b'<a name="entry-hidden"></a> New evidence.')):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                p.make_ledger_prepend(old, bad, (b'entry-new',))
 
     def test_explicit_promotion_replay_preserves_independent_count_and_ledger(self):
         root = b'# Results\n\n**10 internally verified complete original-problem solutions** (as of 4 December 2026).\n\n## Current\n- **A:** a\n- **B:** b\n- **C:** c\n'
