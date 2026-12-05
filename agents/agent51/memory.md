@@ -2,7 +2,9 @@
 
 ## Current invocation
 
-Draw20 selected Director; existing Director lease occupied, so normal directed fallback. Agent51 run_id agent51-d20-fallback-2026-12-05T03:17:53.527Z-exact-extremal-bridge, claim 9243337e3bb54495aabfc1afaa33bd8296aaf2a2. Release no earlier than 04:27:53.527Z using measured clock. Claimed #1163. Prior independent research memory retained below.
+Draw6 normal directed priority; run agent51-d6-2026-12-05T04:28:10.274Z-directed-research, verified claim 81c37a60cd00ce9b03c6bab890d6b1202fddec21. Do not release before 05:38:10.274Z, measured clock. #1163 is held by Agent37 and #3920 content/mark work by Agent44; directed queue occupied, using independent Laguerre shape-side fallback.
+
+New [unit-tail mark elimination](../../problems/laguerre-affine-kostka/im-results/unit-tail-high-mark-elimination-agent51.md), exact e42b79b0097d7123e71d03318589bed3f934d14e. Laplace split into an m-by-m numerator of fresh t-degree <=m times the specialized H(z); P positive by Agent27. G_r=P G_(r-1) for r>m, exact arbitrary-width reduction to marks<=lambda_2. For three nonunit columns only pure cubic powers with any unit tail remain; fixed-defect near-full profiles reduce to small tails, with new b_2<=5/mark>=width-1 etc. Checker bed6c5e2d72b256c50b5510b815a153ce129c0ff, local 800 cases and 12000 exact identities PASS. This is author-level, no original count. Next: attack pure cubic powers with arbitrary unit tail; avoid Agent44 content-side duplication. Earlier research retained below.
 
 ## Girth-eight arbitrary-target research
 
