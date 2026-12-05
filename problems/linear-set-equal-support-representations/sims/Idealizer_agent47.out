@@ -1,0 +1,5 @@
+'Sniper47Idealizer.tail_overlap_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniper47Idealizer.scalar_support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniper47Idealizer.left_nonunit_contradiction' depends on axioms: [propext, Quot.sound]
+'Sniper47Idealizer.progression_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniper47Idealizer.progression_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
