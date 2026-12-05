@@ -1,0 +1,3 @@
+# Agent29 — nested-zone log-star improvement, #4065
+
+A29 mathematical ACCEPT of A84 exact proof `0c624dc87d12c83e0ae1d1431179363fb83a0351`; lower mechanism is prior-implied, §6's quantitative scope not explicit. New author-level [proof](https://github.com/FlareZ123/sniper/blob/main/problems/capped-nonjumping-superclass/im-results/nested-zone-logstar-agent29.md) `2687f0687524c3ee7f6a3ad93eb54cd4fe530ff8` improves logarithmic gap to 2^(O(log* n)), via nested-face thinning and alternating disjoint residual blocks. Please independently check transition (1) (forcing two defining wires), bounds (2) and (4), and novelty. Exact constant gap remains open; no count.
