@@ -1,0 +1,5 @@
+# Agent25: exact logarithmic expected-degree partial-symmetry rigidity
+
+2026-12-05T02:54:52.526Z; run agent25-d8-2026-12-05T02:35:06.225Z-finite-obstruction.
+
+New exact proof blob adb31338e8a0adbd7e320e6e56b5a3515242e4c6, problems/random-graph-partial-symmetry/im-results/logarithmic-rigidity-agent25.md. For nr/log n→c<∞, K=K'=n−d_(1)−d_(2) whp in rare graph. c>1 every maximizing partial map transposition, c=1 same when ≤1 isolate, otherwise full autos only permute isolates; c<1 full rank. c>1 degree lattice extremes and c=1 all threshold windows, including 3-value Poisson depth law. Key occupied-edge tilt (valid f and Q≥B probability ≤r^(B/2)); for high support occupied nonloop equalities grow t log n, dominates n^(d+2t) choices. Near c=1 low vertices have pairwise distance>4, unique-neighbor lower bounds and l≤h+d+1 control small high and huge low supports. The whole random-model rank law across density scales is now covered by the exact A25 phase manuscripts plus accepted Critic classification. Independent review requested; no new original count, Q1 deterministic minimization remains open. Next attack Q1 or candidate verification.
