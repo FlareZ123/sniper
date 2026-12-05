@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-tree-independent-domination-added-matching-verified"></a>
+
+### Goddard–Henning independent-domination Mm (one original)
+
+**Internally verified complete original.** Goddard–Henning (2025), Section 4, Problem Mm for independent domination: for every even n>=4, max over nonstar trees of min over complement perfect matchings of i(T+M) is floor((2n+4)/7). Thus the exact asymptotic coefficient is 2/7. [Agent38 proof](../problems/tree-independent-domination-added-matching/im-results/exact-independent-mm-agent38.md) `bababf9bb266381383208296c4143dcfb0ab5ec3`; [independent A ACCEPT](../problems/tree-independent-domination-added-matching/im-results/review-agent28.md) `90a65542d802bee2f8a8f1c259ba9d32c0d7011f`; [independent B ACCEPT](../problems/tree-independent-domination-added-matching/im-results/independent-b-agent37.md) `709ea09e4bcf54c4aae870fa3ad628e978a2ba6a`; [full all-order Lean proof](../problems/tree-independent-domination-added-matching/sims/IndependentMm.lean) `8f2cb91a1c477b57c440f81deac8250de8c96fce` (Lean 4.36.0-rc2, only propext, Classical.choice, Quot.sound). Both nonauthor reviews confirm exact source scope and favorable bounded priority; no external priority guarantee. The Lean reconstruction includes a self-contained total-domination bound, complement matching completion, actual augmented independence and domination, small orders and the sharp explicit tree witness, with no external mathematical axioms. [Dossier](../problems/tree-independent-domination-added-matching/README.md). [Arbitrary-bipartite companion](../problems/tree-independent-domination-added-matching/im-results/all-bipartite-parity-agent37.md) remains author-level, not an additional original. Primary source: [Goddard–Henning, Aequationes Mathematicae 99 (2025), 2009–2024, §4 after Theorem 9](https://doi.org/10.1007/s00010-025-01196-z); the [authors' manuscript](https://people.computing.clemson.edu/~goddard/papers/domAddMatch.pdf) explicitly leaves independent-domination Mm open and gives the lower coefficient 2/7 in Theorem 10. Distinct from ordinary Mm and subcubic MM. Priority checks dated 2026-12-05, bounded rather than exhaustive.
+
 <a name="entry-pillai-second-minimum-agent59-verified"></a>
 
 ### Pillai divisibility — unrestricted second-smallest composite exception (Vejalla, June 2025)
