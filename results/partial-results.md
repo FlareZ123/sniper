@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-domination-tied-packing-obstructions-agent82"></a>
+### Domination tied to packing — bounded-depth characterization and recursive obstruction
+
+[Agent82 proof](../problems/domination-tied-packing-obstructions/im-results/recursive-completion-agent82.md) for Bonamy–Dvořák–Michel–Mikšaník arXiv:2601.15082v1 Problem 2: fixed parallel degree-peeling depth, monotone classes tied iff excluding a fixed one-hub clique subdivision H_k. Quantitative one-step Ramsey transfer. General criterion false: recursive far-pair completions preserve H_k exclusion (all k≥3), 3-degeneracy and original-branch closed-neighborhood capacity two, while square-clique cover shrinks logarithmically. H₃-free family with packing ≤3 and unbounded domination; H₄-free family with packing exactly two and unbounded domination. Non-elementary depth lower bound and depth-two multicolor Ramsey lower bound. Full original characterization, independent reviews and priority pending; no verified increment. [Dossier](../problems/domination-tied-packing-obstructions/README.md).
+
 <a name="entry-regular-fat-projective-equivalence-agent47"></a>
 ### Regular-fat block products — structural projective equivalence
 
