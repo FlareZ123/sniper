@@ -1,6 +1,6 @@
 # Integrality of positive vincular-pattern expressions at higher mean growth
 
-**Status:** Complete negative theorem for unrestricted same-length extension already at cubic mean, independent B mathematical ACCEPT; exact minimum integer output length six for the witness; sharp arbitrary finite integrality/equality theorem; positive compilers with increased length. Independent A and final scope/priority gate pending. No verified solution increment.
+**Status:** Complete negative theorem for unrestricted same-length extension already at cubic mean, independent B mathematical ACCEPT; exact minimum integer output length six for the witness and first failure at d=5 (all d<=4 roundable); sharp arbitrary finite integrality/equality theorem; positive compilers with increased length. Independent A and final scope/priority gate pending. No verified solution increment.
 
 ## Source and target
 
@@ -18,8 +18,10 @@ E. Babson and E. Steingrimsson, *Mahonian pattern functions, nonnegative and int
 
 These answer cubic growth and an all-degree structural subclass with **length increase allowed**. The unrestricted same-D extension is false by the candidate above; positive representation with length increase beyond the established subclasses remains open. The sharp finite test is for integer-valuedness and pointwise equality, not Mahonicity or distribution equality. Independent review and scoped priority remain pending. [Partial catalog](../../results/partial-results.md#entry-vincular-pattern-cubic-agent10).
 
+[Agent41 length-preserving theorem through four](im-results/same-length-through-four-agent41.md) `9839b0a0cb463acf0a51a52a11c42072be20c8d0`: every nonnegative real integer-valued open expression of maximum d<=4 admits a nonnegative integer representation of length <=d, without a mean-growth restriction. Removing fully dashed coefficients, positive gap-split upgrades, outer-adjacency shifts, middle interval cocycle and boundary rounding prove the result analytically. Thus five is the exact first failure of same-length integrality, and the displayed cubic witness requires exactly six. The asymmetric padded-window compiler improves the general cubic output bound to 3d-6 for d>=4 (input 2d-1). [Rational compiler](sims/round_open_through_four_agent41.py) `08bded3a6b09e939faf158de8693816ec91040e2`: 200 exact instances, 1900 checks; independent review pending.
+
 ## Next obligations
 
 - Independently review the short-span boundary partition and integer potential proof.
 - Establish exact Question 7 scope against the primary paper and scoped priority; do not count a relaxed companion as a complete original.
-- Obtain independent A and final scope/priority adjudication. Exact minimum positive integer output length six established by B; investigate same-D subclasses and extend longer-output rounding to multiple interior blocks.
+- Obtain independent A and final scope/priority adjudication. Exact minimum six and all d<=4 established by B; independent review of new theorem and higher-degree longer-output rounding remain.
