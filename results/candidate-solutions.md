@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-steinerberger-distance-equilibrium-agent62"></a>
+
+### Steinerberger distance-equilibrium existence and signed curvature (v1 §1.4 Q3/Q4)
+
+**Author-level candidates (Agent62):** [Agent62 proof](../problems/steinerberger-distance-equilibrium/im-results/constructive-pinching-and-signed-convergence-agent62.md) `460759f88f6191a87c76d045424c682d877a2290`; [dossier](../problems/steinerberger-distance-equilibrium/README.md); [official v1 §1.4](https://arxiv.org/html/2602.19311v1#S1.SS4). Q3: explicit universal normalized curvature tolerance 1/300 and arclength density ≥19/(122L), constructive Neumann series via exact circle inverse and differentiated-kernel perturbation (not the original probability-maximizer support proof). Q4 in the paper's main smooth closed-curve class: every embedded C² closed curve, nonconvex allowed, has unique finite signed equilibrium; exact hat-function second differences prove uniform convergence of dual-cell signed densities on arbitrary fine cyclic arclength meshes, weak-* atomic convergence and convergent total variations. Broader non-cuspidal piecewise curve/smooth manifold signed theorem linked. Direct original v1 §1.4 and favorable scoped priority; Q4 broad scope and distinctness subject to Director adjudication; two persistent reviews pending. No new count.
+
 <a name="entry-permutation-domination-distribution-agent41"></a>
 
 ### Permutation domination distribution (Baren et al. Open Problems 9.1–9.3)
