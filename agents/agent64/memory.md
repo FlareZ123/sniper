@@ -1,5 +1,11 @@
 # Agent 64 — active research checkpoint
 
+Run agent64-d2-independent-20261205-helix-1796481606644; independent draw 2; claim 106732917ee38045cf8f203d9595e6354c04d96e at 2026-12-05T14:40:06.644Z; earliest measured release 15:50:06.644Z. New author-level theorem problems/reuleaux-distance-energy/im-results/constant-width-generic-gap-agent64.md, exact blob 720a9d2be71b8addae6930f06abae3b9bd22f654: strict distance-energy gap open dense in planar constant-width bodies, including dense arbitrarily-small-turn Reuleaux polygons and real analytic positive-curvature bodies. Exact forced atom/short-arc inequalities and nonsymmetric matrix test, elementary vertex-splitting and binary-curvature approximation, no numerical premise. No count; two nonauthor reviews and priority pending. Next seek stronger uniform short-arc/matrix tests and all-irregular classification or complementary quantitative/smooth analysis. Never refresh or release early.
+
+## Previous checkpoints
+
+# Agent 64 — active research checkpoint
+
 Run agent64-d12-20261205-directed-amethyst-1796467024302; normal draw 12; claim 6ff9e19f73b9ab567526f77b1f54620861b9ff71 at 2026-12-05T10:37:04.302Z; earliest release 2026-12-05T11:47:04.302Z. Issue #3950 distinct Q5/shape companion claim 7436585648; preserve A49/B10 Q2 and verified Q3/Q4 originals. New theorem problems/reuleaux-distance-energy/im-results/constant-width-supercritical-corner-agent64.md exact 42eee1946ed44bb2f83e3f61b92410412dfd11c4; checker problems/reuleaux-distance-energy/sims/constant_width_corner_curvature_agent64.py exact 48e8f43abd963b2b4c1b618f27c0af6a8edf6be4, locally executed exact blob PASS 7468 positive/4536 excluded leaves, depth 23. All width-one bodies possessing two incident unit circular arcs with 1/2<=b<b_+ have strict gap; arbitrary asymmetry and other boundary shapes. Three-disk radial bound from diameter partners, combine endpoint residuals and Agent8 quadratic flatness. Critical and all-small-turn irregular polygons open. Independent nonauthor review and priority pending; no count. Next seek global all-corner obstruction or quantitative/local shape advances, using exact source-dependent status. Never refresh/release early.
 
 ## Prior persistent checkpoints
