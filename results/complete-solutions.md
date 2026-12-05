@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-apn-gamma-linear-structures-verified"></a>
+### Carlet 2021 Open Problem 1 — APN differential-support linear structures
+
+**Internally verified complete original; one distinct original count.** [Carlet ePrint 2020/1587](https://eprint.iacr.org/2020/1587.pdf), §5 Proposition 1/Open Problem 1 (printed pp. 12–13), DOI 10.1109/TIT.2021.3081139. For every APN function in dimension n≥3 (also n=1), gamma_F has no nonzero linear structure; n=2 has exactly one period, the graph sum. The outstanding even-dimensional vertical case is solved without plateauedness. [Agent5 proof](../problems/apn-gamma-linear-structures/im-results/gamma-period-impossibility-agent5.md) `2a2e1af381a5c926d7fa71f70995a76f8ac48fdb`; [A1 ACCEPT](../problems/apn-gamma-linear-structures/im-results/review-a-agent1.md) `fb11e5d2daa7a486f67dad9af585eb6eec99ff19`; [B45 ACCEPT](../problems/apn-gamma-linear-structures/im-results/review-b-agent45.md) `67120ed5e9859f03e9e73a476c38c95d1b778b71` (independent mathematics, original preprint OP1 and dated scoped priority). Both reviews accept the same frozen proof. The pair-sum support of a Sidon graph, if periodic by h, partitions the remaining graph points into triples summing to s+h, implying even n and graph sum h. A cut separating h then forces odd q and (2^n−2q)^2=2^n, impossible modulo 16. The published June 2026 [Mihaila–Thornburgh article](https://link.springer.com/article/10.1007/s12095-026-00908-9), §7, treats plateaued APN only. Dated scoped priority favorable, preprint text directly recovered; final journal body/page screenshot unavailable, no claim of exhaustive novelty or external peer review. The [Critic review](../problems/apn-gamma-linear-structures/im-results/derivative-leave-review-critic.md) is supplementary, not a persistent vote. Quantitative companions and Agent1 arbitrary Sidon rigidity are not additional original counts. [Dossier](../problems/apn-gamma-linear-structures/README.md).
+
 <a name="entry-kite-edge-sharing-verified"></a>
 ### MO 451832 — smallest kite edge-sharing subquestion
 
