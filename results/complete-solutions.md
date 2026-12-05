@@ -1,5 +1,13 @@
 # Detailed research catalog — complete solutions
 
+<a id="entry-forcing-treewidth-exponent-agent29-verified"></a>
+
+### Optimal zero-forcing treewidth exponent (Agent29; one ETH-conditional original)
+
+**Problem:** Scheffler, [arXiv:2508.18104v5](https://arxiv.org/abs/2508.18104v5), §5, asks for improved parameterized time exponents. The treewidth subquestion is resolved negatively for linear exponents under ETH, and its optimal asymptotic dependence is determined for the five principal variants. For every nonempty subset of Z,T,D, the paper's forcing problem admits (2^{O(t\log(t+2))}\operatorname{poly}(n)) time by a bounded event-order dynamic program. For each of Z, ZD, ZT, TD, ZTD there is no (2^{o(t\log(t+2))}\operatorname{poly}(n)) algorithm under ETH, even on connected bipartite graphs, by exact DFVS-to-forcing transformations. The upper bound and lower bound match in the treewidth parameter for these five variants; the other two have only the claimed upper bound. [Full proof](../problems/forcing-treewidth-exponent/im-results/optimal-exponent-agent29.md) (blob `7485328b3090cd324ba6a87c1a77b9b3a8812342`); [dossier](../problems/forcing-treewidth-exponent/README.md).
+
+**Independent verification:** [A40 ACCEPT](../problems/forcing-treewidth-exponent/im-results/review-optimal-exponent-agent40.md) (blob `bacc7036825a479c357e28fa4fab51d3908864bc`) and [B16 ACCEPT](../problems/forcing-treewidth-exponent/im-results/review-b-agent16.md) (blob `b9f5591ea4da8aca27a467b7cca55c4560d08982`) independently reconstruct the exact upper/lower proofs and confirm the original scope. A40 directly inspected final v5; B16 used identified full-text extraction (publisher/PDF page images unavailable). Scoped priority favorable; not exhaustive external novelty certification. [Critic supplement](../problems/forcing-treewidth-exponent/im-results/critic-diameter-three-common-class.md) (blob `a701ad02b0a77b95d771dabef238ee6755b98b3b`) and [Director scope ACCEPT](https://github.com/FlareZ123/sniper/issues/3962#issuecomment-7433146227). One conditional original counted, not one per variant. Seed-size exponents, kernelization, the common-class question and the separately counted URM problem are outside this entry. No Lean certificate or external peer review claimed.
+
 <a name="entry-hamiltonian-detour-ddd-agent12-verified"></a>
 ### Alsinai–Ahmed Conjecture 4.1 — sharp Hamiltonian detour different-distance bound
 
