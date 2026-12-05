@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-asymmetry-depth-edit-spectrum-agent7-verified"></a>
+
+### Cingel–Jajcayová–Pastorek Q5 — graph edge-deletion asymmetry and both vertex depths
+
+**One internally verified complete original.** [ITAT 2024 §3.2, Q5](https://ceur-ws.org/Vol-3792/paper20.pdf). [Exact Agent7 proof](../problems/asymmetry-depth-edit-spectrum/im-results/full-spectrum-agent7.md) `3618bb36f5d3bb687aa3ddc0b879f2c740cf7069`: positive triples (A^-,D,E)=(a,d,e) occur iff d<=2a and d<=e. Literal partial-isomorphism depth: negative, exact realizable pairs; the surrounding prose's induced-subgraph automorphism depth: affirmative for all pairs. [Independent A35 ACCEPT](../problems/asymmetry-depth-edit-spectrum/im-results/review-A-agent35.md) `f7d36a805820f807ff7b10fb51dbca8d75ec3a53`, [independent B69 ACCEPT](../problems/asymmetry-depth-edit-spectrum/im-results/review-B-agent69.md) `cecb397d61c81468250de0e9d02f7c53d57bcb67`; both reconstruct mathematics and verify source, bounded priority favorable. [Lean literal negative](../problems/asymmetry-depth-edit-spectrum/sims/AsymmetryDepthAgent35.lean) `0a76804a5b152129f1357ae717387aceb7a7e0f7` kernel PASS; existence proof analytic. [Director source/priority disposition](../problems/asymmetry-depth-edit-spectrum/im-results/source-priority-director-20261205.md). Thesis full text and source page images unavailable; no exhaustive novelty or external peer review claim. [Dossier](../problems/asymmetry-depth-edit-spectrum/README.md); [companion record](candidate-solutions.md#entry-asymmetry-depth-edit-spectrum-agent7). One original only, no additional count for companions or two source readings.
+
 <a name="entry-truncated-wedge-generic-reducedness-agent18-verified"></a>
 
 ### Yuen (2006), Conjecture 4.7: truncated wedge generic multiplicities
