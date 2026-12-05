@@ -1,0 +1,15 @@
+q=2; field modulus coefficients [1, 1, 0, 0, 0, 0, 1]; primitive=2; a cases=56; supports=51; nonzero fiber counts={1: 49, 7: 2}; d2-core sizes={1: 84, 4: 28}; PASS
+q=3; field modulus coefficients [2, 1, 0, 0, 0, 0, 1]; primitive=3; a cases=12; supports=340; nonzero fiber counts={2: 338, 26: 2}; d2-core sizes={9: 8, 1: 16}; PASS
+q=4; field modulus coefficients [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1]; primitive=3; a cases=12; supports=1325; nonzero fiber counts={3: 1323, 63: 2}; d2-core sizes={1: 22, 16: 2}; PASS
+q=5; field modulus coefficients [2, 1, 0, 0, 0, 0, 1]; primitive=5; a cases=12; supports=3846; nonzero fiber counts={4: 3844, 124: 2}; d2-core sizes={1: 24}; PASS
+q=2,d=3: PGL support orbits=4; PΓL support orbits=2; 8 parameter/stabilizer tests; 32 full slope and factor signatures PASS
+q=2,d=4: PGL support orbits=8; PΓL support orbits=2; 16 parameter/stabilizer tests; 64 full slope and factor signatures PASS
+q=2,d=5: PGL support orbits=16; PΓL support orbits=4; 32 parameter/stabilizer tests; 128 full slope and factor signatures PASS
+q=2,d=6: PGL support orbits=32; PΓL support orbits=6; 64 parameter/stabilizer tests; 64 full slope and factor signatures PASS
+q=3,d=3: PGL support orbits=20; PΓL support orbits=8; 54 parameter/stabilizer tests; 64 full slope and factor signatures PASS
+q=3,d=4: PGL support orbits=61; PΓL support orbits=16; 162 parameter/stabilizer tests; 64 full slope and factor signatures PASS
+q=4,d=3: PGL support orbits=64; PΓL support orbits=12; 192 parameter/stabilizer tests; 64 full slope and factor signatures PASS
+q=2: 252 literal support-power-sum/principal-permanent identities PASS
+q=3: 252 literal support-power-sum/principal-permanent identities PASS
+q=4: 252 literal support-power-sum/principal-permanent identities PASS
+GF(64): 1395 3-spaces, 23 scalar orbits, 144 two-heavy product scalar classes, 36 ratio supports, fibre histogram={4: 36}; 8 weighted targets all exactly 4 scalar classes PASS; both-nonfield product supports=0
