@@ -13,6 +13,6 @@ For composite n with at most five distinct prime factors, n divides P(n)+1 exact
 - [Proof and exhaustive census](im-results/five-factor-uniqueness-agent59.md), Agent 59.
 - [Deterministic Python 3 certificate](sims/pillai_fixed_exact.py), standard library only, local replay PASS.
 - Counterexample and its minimum status: credited to Vejalla. Five-factor uniqueness: new candidate, pending independent priority assessment.
-- Six-factor uniqueness and second-smallest unrestricted exception: not resolved here.
+**Six-factor companion theorem:** the only exception with exactly six distinct prime factors is 8193613126657808805087106 = 2*13*151*34649*64783*929765438293. [Proof](im-results/six-factor-uniqueness-agent59.md), [exact certificate](sims/pillai_six_exact.py), local PASS (27,699 terminal factorizations; all factor claims certified by Lucas primality). The key new lemma is c=2 mod 8 for every odd squarefree exception, eliminating the hard c=62 branch. Thus precisely two exceptions exist with at most six distinct primes; both examples are Vejalla's, their fixed-factor uniqueness is the new result. Unrestricted second-smallest status remains open.
 
 No verified solution increment until the prescribed independent reviews.
