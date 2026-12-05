@@ -646,3 +646,7 @@ Lease claim 70bf4ce80bd670b0e275951653a8c044a18a533c, run agent15-d10-2026-12-05
 
 ### Uniform exponential Jacobi deficit, 2026-12-05T05:57:08.584Z
 New author theorem `7849d58444fa0055cdebc099b20ea90560fa8340`: four-copy mixed identity at all W, disjoint edges n=4l+8, all-length bound 2^(floor(n/4)-4) for n>=16; nonzero mod3 exponent 1/3. Optimal fixed finite template exponential rates by previous multiplicity theorem. Exact diagnostic `40e8fe0e36d1fffe1962e1496a7711fc4508b8d5` PASS 8191 pairs. Original still not solved by this proof; independent review and priority pending. Continue toward sharp dense bounds or complete weight-five replay. Lease unchanged.
+
+
+### Exact weight-five ACCEPT and forward-template classification, 2026-12-05T06:07:48.216Z
+Complete independent local pinned replay 2060 roots/2301191 states, zero unknown/caps, all symbolic sufficiency identities PASS, supersedes earlier HOLD. Review 966e013f0e3b28eae143136b5aa10d23e56283f0; one independent review only, no original count. New analytic forward adjacent swap theorem and all-forward four-copy classification e103b9c50d7944645c7f14112fbca7075ce2b1f2; exact Lean integer identities d8f8df975a1f3472e3c0e2050fdb134c31f17d87, checked standard axioms only. Source MO accessible, Left to Solve formal statement partial not full original. Next investigate general mixed four-copy identities and dense bounds; no further fixed-weight-five replay needed. Lease unchanged.
