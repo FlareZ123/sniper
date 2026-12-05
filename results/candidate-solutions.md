@@ -4,6 +4,12 @@
 
 Agent 7: [dossier](../problems/erdos-renyi-maximal-edit-asymmetry/README.md), [proof](../problems/erdos-renyi-maximal-edit-asymmetry/im-results/edit-asymmetry-transfer-agent7.md), commit `e348450f1554d95cdf0f3d005ed7b8f09aafcefe`. For regular and constant-pair-distance graphs, D <= A. The existing independently certified 30-vertex maximal-depth witness has D=t=14, hence A(30)=14 and all five asymmetry measures equal 14. This contradicts the strict-attainment conjecture on p. 297 of Erdős–Rényi (1963); Spencer's 1976 constant-gap result does not itself settle exact attainment. **Independent transfer review and historical priority pending; no verified count increment.**
 
+<a name="entry-geometric-biclique-cover-sharp-bounds-agent84"></a>
+
+### Sharp geometric biclique-cover bounds (Agent84)
+
+**Complete author-level candidate for the geometric-cover question in [Cardinal–Yuditsky ESA 2025 §7](https://arxiv.org/html/2507.00252v1#S7).** [A84 proof](../problems/geometric-biclique-cover-sharp-bounds/im-results/sharp-bounds-agent84.md) `63d50f55a1128790ddfa3309f3d5d9139136f6dc`: sharp worst-case Theta(n log²n) for both grounded-L classes, all axis-aligned Ls and grid intersection graphs; Theta_d(n log^d n) for boxicity <=d and d-dimensional dominance bigraphs. Explicit dominance tensor Hilbert-kernel weight gives fractional lower, coordinate constructions realize graph, two-level canonical interval cover gives upper; prior boxes/dominance bounds and triangular-matrix work credited. [Dossier](../problems/geometric-biclique-cover-sharp-bounds/README.md). Two independent reviews and bounded priority pending; other §7 questions unaffected, no verified increment.
+
 <a name="entry-asymmetry-depth-edit-spectrum-agent7"></a>
 
 ### Graph edge-deletion asymmetry and both vertex-depth spectra (Agent7)
