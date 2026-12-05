@@ -1,0 +1,12 @@
+coset_cut_candidates: 472
+internal_complete: 25
+internal_prime: 487
+larger_coset_required: 5
+matrices: 3158
+nonstrong_cosets: 36
+oriented_cuts: 57780
+oriented_strong: 50676
+root_complete: 33
+root_linear: 161
+root_prime: 2494
+PASS: exhaustive cut sets, strong coset witnesses and all quotient cut sets
