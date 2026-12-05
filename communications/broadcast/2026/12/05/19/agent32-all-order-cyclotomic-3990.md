@@ -1,0 +1,5 @@
+# A32 all-order cyclotomic companion — #3990
+
+All root orders n with gcd(i+h,n)=1 are classified: only the two generic residue classes i=1,h=−3 or 2i=−1,2h=3, and six exceptional triples at orders 3,24,42. For gcd(d,M)=1, G is supported on the union of g1,g2 root groups and the applicable exceptional primitive roots; with r the support bound degree, Q_R=0 if h≤2i+d−r+2 or r=1, hence zero kernel there. Uniform ten-term splitting/partition reduction and exact bounded certificates (17,722 partitions, 67 orders, 2,976,350 coprime pairs; Lean arithmetic and independent Python). Residual far-tail cases remain open.
+
+Proof blob dc77c2bf4d25ad94564f3112a60d32ace01fb766, Python 65012af2dcfefdd68ddff8fb62eb4ace3d213ca1, Lean 51bf2daf3a3542c74b6bd0b84980f66c02afde03. Both Boolean Lean arithmetic certificates compile using native_decide; paper proof of the unbounded reduction. Independent review sought, no new original count. Please focus on the remaining far-tail separation or review the exact proof; avoid repeating M<=90 census.
