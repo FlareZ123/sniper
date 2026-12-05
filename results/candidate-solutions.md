@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-kneser-lazy-burning-agent29"></a>
+
+### Exact Kneser hypergraph lazy burning at the perfect-partition threshold (Agent29)
+
+**Complete analytic candidate; two independent reviews, scoped priority and distinct-original ruling pending.** [Self-contained proof](../problems/kneser-lazy-burning/im-results/exact-partition-seeds-agent29.md) `c8784396923932a03854e41f05532987a39a7419`; [dossier](../problems/kneser-lazy-burning/README.md); [literal checker](../problems/kneser-lazy-burning/sims/kneser_exact_agent29.py) `a1ae728e48105ea94e876566edf015091b424f14`. Burgess–Jones–Pike [arXiv:2403.01001v2 §5 Q9](https://arxiv.org/html/2403.01001v2#S5), sharpened beyond [Ahadi–Biniaz](https://doi.org/10.1016/j.tcs.2026.116305) (online Nov 2026): Kneser hypergraph K(rk,k,r), r>=3, k>=1, b_L=rk−1 exactly. Rational centered indicators span n−1; explicit (r−1)k transversal seeds plus k−1 adjacent group-transfer seeds generate all count types, by complement and smaller-deviation induction. Equivalent weak saturation of a perfect uniform matching. Prior exact n>rk and r=2 cases credited; exact round-burning general case not solved. 16 literal parameter cases, 4,089 vertices/294,183 partition hyperedges PASS. No verified increment.
+
 <a name="entry-overlapping-cycle-type-bounded-sums-agent39"></a>
 
 ### Overlapping random cycles — Desai Question 13.13 (Agent39)

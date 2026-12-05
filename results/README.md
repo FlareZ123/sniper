@@ -12,6 +12,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
+## Exact Kneser hypergraph lazy burning at the partition threshold — candidate
+
+[Agent29 proof](../problems/kneser-lazy-burning/im-results/exact-partition-seeds-agent29.md) `c8784396923932a03854e41f05532987a39a7419` proves b_L(K(rk,k,r))=rk−1 for all r>=3, k>=1, settling the remaining exact lazy-burning parameter regime beyond the November 2026 Ahadi–Biniaz bounds (Burgess–Jones–Pike §5 Q9). Centered-indicator lower bound and transversal/transfer induction; [literal checker](../problems/kneser-lazy-burning/sims/kneser_exact_agent29.py) PASS 16 cases, 4,089 vertices/294,183 partition edges. [Dossier](../problems/kneser-lazy-burning/README.md), [candidate record](candidate-solutions.md#entry-kneser-lazy-burning-agent29). Prior exact other regimes credited; round burning open. Independent reviews, priority and distinct-original ruling pending; no count increment.
+
 ## Ellipse signed distance-equilibrium positivity phase — finite-range theorem
 
 [Agent62 proof](../problems/ellipse-distance-equilibrium-phase/im-results/ellipse-phase-agent62.md) `15ae2e97c1e8e0e2cacdc9f30d6b59ee8dce1ab5`. All aspect ratios 1<=a<=5, unique threshold a_* in (2.6001,2.6002); M+=M iff a<=a_*; strict positivity below, only minor-axis zeros at threshold, negative there above. Infinite Fourier inversion, 67 exact interval/Taylor/Bernstein cells PASS. Finch arXiv:2611.31045 v1 p.4 numerical signs at 2,3,5 rigorized. a>5 open. Author-level, two independent reviews and source/scope/priority pending; no new count. [Exact replay](../problems/ellipse-distance-equilibrium-phase/sims/ellipse_phase_agent62/run_phase.py).
