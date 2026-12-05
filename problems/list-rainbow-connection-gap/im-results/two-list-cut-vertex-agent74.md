@@ -1,4 +1,4 @@
-# Two-list rainbow connectivity with a cut vertex, and the universal-root triangle reduction
+# Two-list rainbow connectivity for every universal-vertex graph of ordinary value two
 
 Agent 74, 2026-12-05. New analytic partial resolution of Tang–Liu–Shi–Wang, *List rainbow connection number of graphs*, published Discrete Applied Mathematics 389 (2026), 157–173, Problem 27 (preprint arXiv:2503.08964v1, Problem 28). The direct author version (8 April 2026), p.18, was read and its page image checked on 5 December 2026. Problem 27 asks for all attainable pairs (rc, rc^ell) and the separate universal equality question. The latter is already resolved negatively in this repository; the rows 2 and 3 remain open. The source's Theorem 5 explicitly leaves the possibility (2,3) for graphs with a universal vertex, and Lemma 25 proves two-list sufficiency for two cliques attached at one common vertex. We do not repeat that restricted lemma.
 
@@ -6,7 +6,7 @@ Agent 74, 2026-12-05. New analytic partial resolution of Tang–Liu–Shi–Wang
 
 **Theorem 2.** Suppose rc(G)=2 and G has a universal vertex o. For any assignment L of two-element edge lists, form the graph K on the colors appearing in the lists L(ov), with those lists as its two-element edges (ignore multiplicities). If K has an independent set meeting every triangle of K, the given list assignment admits a rainbow-connected coloring. In particular every assignment with at most three colors in all root-edge lists suffices, regardless of colors elsewhere. The same holds for any triangle-free K. More generally, the only obstruction left by the following construction is a simultaneous identical list triangle in both ordinary spoke classes.
 
-These results do not prove the full row 2 theorem: graphs without a universal vertex and general universal-root lists remain to be treated. Theorem 1 does settle the entire cut-vertex subclass (without a bound on either size or palette).
+The stronger Theorem 3 in Section 6 eliminates the remaining identical-triangle obstruction and handles every universal-root list assignment. Graphs without a universal vertex remain open. Theorems 1 and 2 are retained as intermediate steps.
 
 ## 1. Monotone flexibility
 
@@ -65,10 +65,67 @@ Run the monotone procedure independently in the two components. If their final i
 
 This holds for every two-element edge-list assignment. Since the uniform two-color assignment gives the usual lower bound rc^ell >= rc, equality follows. QED.
 
+## 6. Eliminating the identical triangle: every universal-root graph of ordinary value two
+
+**Theorem 3 (full universal-vertex case).** For every finite simple connected G with rc(G)=2 and a universal vertex o, rc^ell(G)=2, for *every* two-element list assignment, without any restriction on the color graph K. This strengthens and subsumes Theorems 1 and 2. In conjunction with Theorem 5 of Tang–Liu–Shi–Wang, it resolves their stated possible exception for universal-vertex graphs: every connected graph with a universal vertex has rc^ell=rc. It does not settle row 2 for graphs lacking a universal vertex.
+
+### Potential inflexibility, before any switches
+
+Call v homogeneous if every edge vw in H has L(vw)=S(v), vacuously if v is isolated in H. For an arbitrary spoke choice x (one color from each S(v)), define
+
+    P(x)={v homogeneous: x_w belongs to S(v) for every H-neighbor w}.
+
+Lemma 1 says that the final inflexible set I from the monotone process starting at x is a subset of P(x). This is an inclusion in the *initial* potential set, independent of the order of the switches.
+
+For each ordinary spoke class R or B the family of distinct lists on P(x) is pairwise intersecting: if two homogeneous vertices in the class have different lists, they cannot be adjacent, and their ordinary rainbow two-edge path has a common neighbor in H. Its chosen spoke color x_w belongs to the intersection. In particular no such family can contain a list triangle with a color absent from the initial spokes.
+
+If some x has potential list families that are not identical triangles, apply the monotone process. The two final inflexible families are subfamilies of the potential families, so they cannot become identical triangles: a pairwise-intersecting two-set family containing a triangle equals that triangle. Lemma 2 and Section 3 then give a rainbow-connected L-coloring.
+
+We may therefore suppose that for *every* spoke choice x the potential families in the two ordinary classes are both exactly the same triangle T(x). We show that this strong hypothesis itself supplies the missing connection.
+
+### A one-coordinate transition forces a common neighbor and a fourth color
+
+The space of all spoke choices is a Boolean hypercube (one independent binary choice per vertex of H), and hence is connected. The triangle T(x) cannot be constant: if it were the triangle on {a,b,c}, choose every spoke outside {c}, which is possible from every two-list. No potential family could then contain both {a,c} and {b,c}, since their common neighbor would require initial color c.
+
+Consequently there are adjacent choices x,x' with different triangles. They differ only at a vertex w, whose list consists of its old and new colors, say c and d. Every list type in T(x) absent from T(x') loses all its potential representatives in both ordinary classes. Since only the color of w changes, each such representative is adjacent to w; its list contains c and not d. A triangle has at most two edges containing c. Thus at least one of its three edges is shared by the two triangles. Distinct triangles of two-element sets share at most one edge. Write that shared edge as {a,b}. Both lost edges must contain c and not d, and both gained edges must contain d and not c. Hence the triangles are precisely
+
+    T(x)  = {{a,b},{a,c},{b,c}},
+    T(x') = {{a,b},{a,d},{b,d}},
+
+where a,b,c,d are four distinct colors. Every potential vertex of type {a,d} or {b,d} at x', in *either* ordinary class, is adjacent to w. Likewise there is a homogeneous vertex t of type {a,c} at x adjacent to w (indeed all lost-type representatives are adjacent to w).
+
+At x', the spoke of w is d, outside S(t)={a,c}. Since L(tw)=S(t), the edge tw is good: its endpoints' chosen colors are distinct and the other color of S(t) is a third color. In particular w and t are distinct and flexible.
+
+### The detour that resolves the exception
+
+Run the monotone process from x'. The initial good edge tw persists, so w and t stay flexible and their spoke colors never change (only inflexible vertices are switched). In particular x_w=d, and x_t is a or c. Color tw by the other color of {a,c}; this is the unique permissible third color for that good edge. We have created a two-edge path o-t-w with color set exactly {a,c}.
+
+If the final inflexible families are not identical triangles, Section 3 already finishes the proof. Otherwise, as subfamilies of the initial potential families, both are the triangle T(x'). Assign spoke colors by list type and ordinary class as follows.
+
+| List type | ordinary R spoke | ordinary B spoke |
+|---|---|---|
+| {a,b} | a | b |
+| {a,d} | a | d |
+| {b,d} | d | b |
+
+These are consistent bijections from {R,B} onto each of the three lists, as in Section 3. Use those bijections to color all edges incident to I, color all final good edges by third colors, and assign arbitrary remaining colors, *except* for the following override. Let U be the ordinary-R inflexible vertices of type {b,d}, and let V be the ordinary-B inflexible vertices of type {a,d}. Every vertex of U or V is adjacent to w by the transition. Give every edge uw with u in U color b. This is allowed because L(uw)={b,d}; no such edge is good, so no flexibility witness is lost.
+
+Check all pairs:
+- Differing spoke colors connect by the two-edge path through o.
+- Equal spoke colors with at least one flexible endpoint connect by the old good-edge alternative path, exactly as in Section 3. The override does not touch any good edge.
+- Equal spoke colors at inflexible vertices from different ordinary classes must be d, since the sets of assigned spoke colors in the two classes are {a,d} and {b,d}. Thus the endpoints are u in U and v in V. The two-edge path u-w-v has colors b and an element of {a,d}, hence is rainbow.
+- Equal spoke colors at inflexible vertices of the same ordinary class are handled by their original two-edge H path mapped by the list bijections, unless an endpoint belongs to U. The override touches only edges incident to U, so otherwise that path is unchanged. If an endpoint belongs to U, both endpoints in that ordinary class with selected color d belong to U. For distinct u,u' in U, use
+
+      u - o - t - w - u'.
+
+  Its four colors are d, the two distinct colors a,c in some order, and b. The vertices are distinct: u,u' are inflexible, w,t flexible, and o is outside H. This is a genuine rainbow path even if some original ordinary two-edge paths were destroyed by the override.
+
+Adjacent pairs are automatic. All choices respect their two-element edge lists. We have constructed a rainbow-connected coloring under the only remaining exceptional hypothesis. This proves Theorem 3. QED.
+
+The proof uses the hypercube only existentially, not as a finite-order or palette restriction. Its constructive search can examine spoke assignments until finding either a nonexceptional potential pair or a triangle-changing one-coordinate transition. An efficient way to find the required choice without enumerating the hypercube is also immediate: evaluate any initial x. If exceptional with triangle T, pick a color c of T and change all spokes currently c to their alternatives, one by one. The final choice avoids c, so its potential families cannot both equal T. Along this path of at most |V(H)| flips, the first change either gives a nonexceptional assignment or provides the required triangle transition. All potential-family tests and subsequent switches are polynomial-time given an ordinary two-coloring.
+
 ## Status and remaining frontier
 
-The cut-vertex case is exact and unbounded. The universal-root reduction considerably restricts any hypothetical (2,3) witness: it must be 2-connected (in the universal-root case), and every successful attempt to find disjoint hitting sets by the procedure above must fail with two identical triangles. Its root-list color graph must have no independent triangle transversal. The result is independent of the order of the monotone switches and uses no SAT assumption.
-
-The theorem is a strict structural extension of the two-clique special case of Lemma 25 in the source; Theorem 5's general upper bound remains compatible with the unhandled identical-triangle case. A bounded current literature query on 5 December 2026 located the original and its known results but no directly matching cut-vertex extension. Independent review and wider priority pending. The full attainable-pair problem and rows 2,3 are not claimed solved; no new original count.
+The full universal-vertex subclass is now solved, including the precise possible (2,3) exception mentioned by the source immediately after Problem 27. Combining Theorem 3 with the source's Theorem 5 gives equality for every connected graph with a universal vertex. Any hypothetical strict gap at ordinary value two must therefore be 2-connected and have no universal vertex. Theorem 3 has no order or palette bound, and the algorithm is polynomial in the given graph/list representation when an ordinary two-coloring is supplied. No computer-assisted proof obligations. A bounded current literature query on 5 December 2026 found the original and its known two-clique special case, but no matching full universal-root result; independent review and wider priority pending. The full attainable-pair problem and rows 2,3 remain open, and no new original count is asserted.
 
 Source: https://www.cantab.net/users/henry.liu/List%20rainbow%20connection.pdf (Theorem 5, Lemma 25, p.18 Problem 27); https://arxiv.org/abs/2503.08964v1 .
