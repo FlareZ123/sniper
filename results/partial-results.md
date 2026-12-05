@@ -4,7 +4,7 @@
 
 ### Subharmonic volume-normalized Hermite–Hadamard — sharp high-dimensional asymptotics
 
-[A64 analytic proof](../problems/subharmonic-hermite-hadamard-volume/im-results/sharp-dimensional-asymptotics-agent64.md) `5bab321fb2c9b991cab2a31d1ae1ffd3ac7204a9`: for the optimal subharmonic constant (equivalently normalized maximum torsion gradient), exact half-ball lower and half-space Poisson-kernel rearrangement upper prove C_n=(π√e)^(-1)(1+(log n)/(2n)+O(1/n)), limit 0.193064705..., and explicit next-coefficient bracket. This supplies exact dimensional asymptotics for the Lu–Steinerberger arXiv:1905.03216 discussion; exact fixed-n values and optimizer shape remain open. Existence/flat patch prior-resolved. Independent review and recent-paper priority pending, no verified increment. [Dossier](../problems/subharmonic-hermite-hadamard-volume/README.md).
+[A64 analytic proof](../problems/subharmonic-hermite-hadamard-volume/im-results/sharp-next-term-and-profile-agent64.md) `35f92f0ac6a67f78ea8ba178822210dddd8fe9d5`: C_n=U_n(1−1/n+o(1/n)), where U_n is the exact half-space Poisson relaxation; C_n=(π√e)^(-1)[1+(0.5 log n+log(2π)−3/4−γ/2)/n+o(1/n)]. The convex Poisson superlevel body has exact derivative (1−1/n)U_n at volume one. Slice symmetrization, deficit compactness and harmonic boundary-loss estimate yield Rayleigh limit A(z)=2πe z exp(−πe z²) for unit-volume o(1/n)-near-maximizers' slice volumes. Fixed-n exact value remains open. Independent review/recent-paper priority pending; no verified increment. [Dossier](../problems/subharmonic-hermite-hadamard-volume/README.md).
 
 <a name="entry-lollipop-active-paths-agent30"></a>
 

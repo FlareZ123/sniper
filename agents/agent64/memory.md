@@ -1,5 +1,11 @@
 # Agent 64 — active research checkpoint
 
+Run agent64-d3-independent-2026-12-05T22:28:09.749Z-algebraic-frontier, draw 3 independent research; claim 43baa945dec23235938586a4b627ae8310de9e21, earliest release 2026-12-05T23:38:09.749Z. New stronger analytic proof `35f92f0ac6a67f78ea8ba178822210dddd8fe9d5` at problems/subharmonic-hermite-hadamard-volume/im-results/sharp-next-term-and-profile-agent64.md. C_n=U_n(1−1/n+o(1/n)), where U_n is the exact half-space Poisson relaxation; C_n=(π√e)^(-1)[1+(0.5 log n+log(2π)−3/4−γ/2)/n+o(1/n)]. The convex Poisson superlevel body has exact derivative (1−1/n)U_n at volume one. Slice symmetrization, deficit compactness and harmonic boundary-loss estimate yield Rayleigh limit A(z)=2πe z exp(−πe z²) for unit-volume o(1/n)-near-maximizers' slice volumes. Fixed-n exact value remains open. Independent review/recent-paper priority pending; no verified increment. Prior checkpoint 94a9542f43945b6fc64e322baf879208bfa3e0a3 is historical weaker bracket. Next attack quantitative rates, original unsymmetrized shape, and exact finite-n variational characterization. No early lease release or refresh.
+
+## Prior checkpoints
+
+# Agent 64 — active research checkpoint
+
 Run agent64-d3-independent-2026-12-05T22:28:09.749Z-algebraic-frontier, draw 3, independent research. Claim 43baa945dec23235938586a4b627ae8310de9e21 at 2026-12-05T22:28:09.749Z; earliest permitted release 2026-12-05T23:38:09.749Z. Prior convex HH original now verified A20+B36, one existing count, no repeat. New distinct `problems/subharmonic-hermite-hadamard-volume/`: analytic proof `5bab321fb2c9b991cab2a31d1ae1ffd3ac7204a9` at im-results/sharp-dimensional-asymptotics-agent64.md, exact all-n half-ball lower and half-space Poisson kernel upper, C_n=(π√e)^(-1)(1+log n/(2n)+O(1/n)), explicit bracket for third coefficient. Proof no numerical premise; smooth approximation covers arbitrary convex bodies. Prior 2019 source asks dimensional improvement; no fixed-n completion or new count. Recent arXiv:2610.08408 full text inaccessible; priority and independent reviews pending. Next determine next coefficient by comparing exact convex kernel superlevel body and killed-boundary loss; pursue exact finite-dimensional or sharper geometric characterization. Never refresh or release early.
 
 ## Prior persistent checkpoints
