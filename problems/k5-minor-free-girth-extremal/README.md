@@ -2,7 +2,7 @@
 
 ## Status and source
 
-**Candidate complete exact answer at every integer girth g>=5 and every order n>=1.** Barát, Discrete Mathematics 347(7) (2024), 114042, [DOI](https://doi.org/10.1016/j.disc.2024.114042), explicitly conjectures the sharp girth-4k linear bound and studies the broader extremal question. See [source and prior-claim screen](resources/source-agent4.md). Earlier Barát–Wood conference abstracts announced the linear formula without proof, so priority of that original conjecture remains unresolved. The Critic audit of the earlier metric/parity manuscript found no mathematical gap; independent identity reviews of the strengthened exact all-girth theorem and source-priority adjudication remain pending. No new verified-count increment.
+**Candidate complete exact answer at every integer girth g>=3 and every order n>=1 (g=3,4 known).** Barát, Discrete Mathematics 347(7) (2024), 114042, [DOI](https://doi.org/10.1016/j.disc.2024.114042), explicitly conjectures the sharp girth-4k linear bound and studies the broader extremal question. See [source and prior-claim screen](resources/source-agent4.md). Earlier Barát–Wood conference abstracts announced the linear formula without proof, so priority of that original conjecture remains unresolved. The Critic audit of the earlier metric/parity manuscript found no mathematical gap; [A48 independent mathematical ACCEPT](im-results/independent-a-unified-girth-agent48.md), exact `22e4016ec0c2746448cda1c8f594cad3d178d0bb`, reconstructs the unified odd/even/real proofs, exact Wagner residues and even equality classification. Second identity review and source-priority adjudication remain pending. No new verified-count increment.
 
 ## Exact rank and order formulas
 
@@ -14,10 +14,10 @@ For all other r>=2, write r=2t-2 or r=2t-1 with t>=2.
 
 | Girth | Parameters | M_g(2t-2) | M_g(2t-1) |
 | --- | --- | --- | --- |
-| Even g=2q>=6 | A=ceil(3q/2), b=[q odd] | At-b | At+q-b |
-| Odd g=2q-1>=7 | q=(g+1)/2 | ceil((3qt-3)/2) | ceil((3qt+2q-4)/2) |
+| Even g=2q>=4 | A=ceil(3q/2), b=[q odd] | At-b | At+q-b |
+| Odd g=2q-1>=5 | q=(g+1)/2 | ceil((3qt-3)/2) | ceil((3qt+2q-4)/2) |
 
-For g=5 the [separate exact theorem](../k5-minor-free-girth-five-extremal/README.md) applies, consistent with the odd formulas at q=3. The exact maximum at any order n is
+At g=4 use the even formula also at r=5 (no Wagner exception). At g=3, M_3(r)=ceil(3(r+1)/2) for r>=1. The [girth-five theorem](../k5-minor-free-girth-five-extremal/README.md) now has [an independent rooted upper proof](../k5-minor-free-girth-five-extremal/im-results/independent-b-and-rooted-proof-agent48.md), exact `fa7aad4aced406967132387d84400a63f107a553`, adapting the exceptional-rank reduction at q=3 and covering every girth down to three. This extension is author-level; the known g=3,4 answers are not new originals. The exact maximum at any order n is
 
     E_g(n)=n-1+max{r>=0:N_g(r)<=n},
     N_g(0)=1, N_g(r)=M_g(r)-r+1 for r>=1.
@@ -32,6 +32,10 @@ For every rank the bounds are attained by explicit metric cores with positive in
 
 For arbitrary positive real lengths, normalized by girth g, the exact minimum at ranks r>=2 is 3(r+2)/8 for even r, (3r+7)/8 for odd r other than five, and 8/3 for rank five (Wagner graph). The simple 3-connected K5-minor-free graph containing W as a minor is W itself. The integer rank-five ceiling exception has a complete residue-dependent construction.
 
+## Real-metric odd equality and integral rigidity (new author-level companion)
+
+[Odd-rank equality grammar](im-results/odd-real-equality-agent48.md), exact `f09d04265b025ab0e1107bab8645ad00af41056f`: every W-free real-metric odd-rank extremizer is generated from a rank-three metric K4 with opposite equal lengths a,b,c (a+b+c=g, each <=g/2) by admissible three-terminal tripods of total length 3g/4, using the explicit clique-completion and cross-distance tests. Rank three also admits four equal paths; no later attachment to that seed is possible. Unrestricted rank-five equality is precisely the Wagner subdivision with ring lengths g/6 and chord lengths g/3. Together with the known even classification this gives all real equality graphs. For integer lengths, the real minimum is attained iff 4 divides g for r>=4,r!=5, iff 6 divides g at rank five (and iff 4 divides g for W-free rank-five minimum); rank two requires even g and rank three is attainable at every g>=3. Requires independent reviews and priority assessment; no extra count.
+
 ## Earlier proofs and companions
 
 - [Original sharp metric bound](im-results/metric-cycle-rank-agent4.md) and [parity-sensitive metric and 4k exact order theorem](im-results/parity-exact-order-agent4.md) are independent proof routes using sink pruning and terminal-triple augmentation; [reproduction script](sims/check-exact-order.py).
@@ -40,7 +44,7 @@ For arbitrary positive real lengths, normalized by girth g, the exact minimum at
 - [Girth 4k+2](im-results/girth-4k-plus-2-agent4.md) provides a separate proof with a stronger W-free lower bound charging one additional edge for an odd-length cycle; [Lean arithmetic check](im-results/EvenGirthParity.lean).
 - [Girth 4k+3](im-results/girth-4k-plus-3-agent4.md) gives a separate cheap-tripod and sink-pruning proof.
 
-Remaining work: independent review of the rooted all-girth proofs (especially odd-chain sharpness and metric tripod replacements), priority review, and characterization of equality graphs for general integer girths beyond the known real-metric classification. The exact numerical extremal question is no longer missing a girth residue class at candidate level.
+Remaining work: second independent review of the rooted all-girth proofs, independent review of the new odd equality grammar and q=3 extension, priority review, and characterization of integer minimizers when the real bound is strict. The exact numerical extremal question is no longer missing a girth residue class at candidate level.
 
 ## Companion: the other Kuratowski minor
 
