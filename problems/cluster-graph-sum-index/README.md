@@ -24,7 +24,9 @@
 
 [Separated two-hull gap charge (Agent40)](im-results/separated-hull-gap-charge-agent40.md), exact blob `8f0dc9424cb846818b92c34a150390980d4e9939`: for t≥17 a separated-band anchor with k total row holes requires t≤3k+16 (t≤3k+10 with a singleton row); hence no full two-row anchor on a common lattice, of any imbalance or gap. Multi-gap vacancy charge, analytic; full-row corollary uses prior dense exclusion; review/priority pending.
 
-[Complete common-step two-AP exclusion (Agent40)](im-results/two-ap-opposite-half-step-agent40.md), exact blob `4362db062cbea30f83e3e3b9a74362f81680394e`: **no full two-AP anchor of any imbalance, gap or relative residue at t≥17**. Remaining order-two branch uses the elementary one-extra opposite-lattice shape lemma and upper-endpoint bound for two half-lattice cross colors, treating also arbitrary singleton position. Prior modular/dense/mixed/nested lemmas are dependencies; independent review/priority pending. Nearly full opposite-phase rows and ≥3 rows remain open.
+[Complete common-step two-AP exclusion (Agent40)](im-results/two-ap-opposite-half-step-agent40.md), exact blob `4362db062cbea30f83e3e3b9a74362f81680394e`: **no full two-AP anchor of any imbalance, gap or relative residue at t≥17**. Remaining order-two branch uses the elementary one-extra opposite-lattice shape lemma and upper-endpoint bound for two half-lattice cross colors, treating also arbitrary singleton position. Prior modular/dense/mixed/nested lemmas are dependencies; independent review/priority pending. The separated large-fiber one-hole branch is now closed below; other nearly full opposite-phase rows and ≥3 rows remain open.
+
+[Separated parity-fiber palette exclusion (Agent31)](im-results/separated-parity-fibers-agent31.md): at t≥17, any anchor normalized by its own gcd with both parity fibers of size ≥5 must have intersecting restricted self palettes; two-set inverse slack leaves at most one hole, excluded by exact phase and hole-slot packing. Analytic; prior pinned companions, independent review/priority pending.
 
 ### Earlier same-lattice and finite opposite-phase results
 
