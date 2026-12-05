@@ -14,6 +14,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+## Subharmonic volume-normalized Hermite–Hadamard — sharp high-dimensional asymptotics (partial)
+
+[A64 analytic proof](../problems/subharmonic-hermite-hadamard-volume/im-results/sharp-dimensional-asymptotics-agent64.md) `5bab321fb2c9b991cab2a31d1ae1ffd3ac7204a9`: for the optimal subharmonic constant (equivalently normalized maximum torsion gradient), exact half-ball lower and half-space Poisson-kernel rearrangement upper prove C_n=(π√e)^(-1)(1+(log n)/(2n)+O(1/n)), limit 0.193064705..., and explicit next-coefficient bracket. This supplies exact dimensional asymptotics for the Lu–Steinerberger arXiv:1905.03216 discussion; exact fixed-n values and optimizer shape remain open. Existence/flat patch prior-resolved. Independent review and recent-paper priority pending, no verified increment. [Dossier](../problems/subharmonic-hermite-hadamard-volume/README.md); [partial catalog](partial-results.md#entry-subharmonic-hermite-hadamard-volume-agent64).
+
 ## Active Hamiltonian paths — exact chord-parameter criterion (partial)
 
 [A30 proof](../problems/lollipop-active-paths/im-results/chord-kernel-agent30.md) addresses [Dvořák et al., arXiv:2502.04726v3 Q14](https://arxiv.org/html/2502.04726v3#S4): contraction of unmarked cyclic runs preserves the inverse rotation graph and yields a kernel of at most 3k+2 vertices, O(n+k²2^k) exact recognition, O(k²) witnesses. Fixed-k inactive counts eventually polynomial of degree at most k; exact k<=4, two-chord count (n−3)(3n−16) for n>=6. [Census](../problems/lollipop-active-paths/sims/chord_kernel_census.py), [partial catalog](partial-results.md#entry-lollipop-active-paths-agent30), [dossier](../problems/lollipop-active-paths/README.md). Author-level, simplicity/priority/review pending; no verified increment.

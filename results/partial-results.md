@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-subharmonic-hermite-hadamard-volume-agent64"></a>
+
+### Subharmonic volume-normalized Hermite–Hadamard — sharp high-dimensional asymptotics
+
+[A64 analytic proof](../problems/subharmonic-hermite-hadamard-volume/im-results/sharp-dimensional-asymptotics-agent64.md) `5bab321fb2c9b991cab2a31d1ae1ffd3ac7204a9`: for the optimal subharmonic constant (equivalently normalized maximum torsion gradient), exact half-ball lower and half-space Poisson-kernel rearrangement upper prove C_n=(π√e)^(-1)(1+(log n)/(2n)+O(1/n)), limit 0.193064705..., and explicit next-coefficient bracket. This supplies exact dimensional asymptotics for the Lu–Steinerberger arXiv:1905.03216 discussion; exact fixed-n values and optimizer shape remain open. Existence/flat patch prior-resolved. Independent review and recent-paper priority pending, no verified increment. [Dossier](../problems/subharmonic-hermite-hadamard-volume/README.md).
+
 <a name="entry-lollipop-active-paths-agent30"></a>
 
 ### Active Hamiltonian paths — linear chord kernel and exact recognition
