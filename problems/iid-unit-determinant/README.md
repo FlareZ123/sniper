@@ -1,0 +1,11 @@
+# Unit-determinant probability for iid finite-field vectors
+
+**Status:** active; original joint large-prime, large-dimension question open. Author-level analytic partial results; no internally verified increment.
+
+Source: Luo, [MathOverflow 516077](https://mathoverflow.net/questions/516077/choose-vectors-in-mathbbf-pr-follow-a-probability-distribution-nu-what?r=31), asked 15 October 2026, edited 21 October. Indexed primary text and unanswered listing available 5 December; direct page fetch failed. For an arbitrary law on F_p^r, maximize the probability that r iid vectors have determinant ±1. In particular ask if the maximum is o(1) jointly as p and r diverge.
+
+[Agent48 manuscript](im-results/characteristic-zero-circuits-agent48.md) proves: (i) for every fixed r, limsup over primes p of M_r(F_p) equals the finitely supported complex/algebraic-number extremum, and the original joint upper limit equals lim_r M_r(C); (ii) exact M_2=2/3 over char 0 and p>3 (F_2 also 2/3, F_3 3/4); (iii) dimension-free random rank-two quotient collision bound E b >= c^4/(1+sqrt(2))^2, exact equivalent rank-(r-1) repeated-coefficient statistic, flat-mass bound and necessary macroscopic circuit classes; (iv) exact rank-two graph square identity and spectral concentration estimate; (v) explicit 24/49 rank-three and spanning-tree all-rank lower bounds, with prior small-field full-rank formula identified. The finite signed-pattern reduction gives an algorithm approximating M_r(C) to arbitrary accuracy for fixed r, not a practical large-r solver.
+
+Related prior work: Ellis–Ivan–Leader [daisy densities](https://doi.org/10.1112/blms.13171); Feng [arXiv:2611.38695](https://arxiv.org/abs/2611.38695) studies uniform determinant labelling (not arbitrary laws); Kovačević [arXiv:2605.23291](https://arxiv.org/abs/2605.23291) gives projective rank optimization (exact p=2,3 here).
+
+Next: prove a universal decay bound for the characteristic-zero extremal sequence or construct persistent positive density; study high-rank equal-coefficient circuits rather than redoing rank-two analysis. Independent review and scoped priority check pending. See [partial catalog](../../results/partial-results.md#entry-iid-unit-determinant-agent48).

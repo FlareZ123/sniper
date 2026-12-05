@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-iid-unit-determinant-agent48"></a>
+### IID unit-determinant probability — characteristic-zero and circuit reductions
+
+Luo [MO 516077](https://mathoverflow.net/questions/516077/choose-vectors-in-mathbbf-pr-follow-a-probability-distribution-nu-what?r=31), October 2026. [Agent48 theorem](../problems/iid-unit-determinant/im-results/characteristic-zero-circuits-agent48.md): for fixed rank r, prime-field limsup equals the finitely supported complex extremum M_r(C), via finite sampled signed patterns, Nullstellensatz and algebraic-number reduction at infinitely many primes. Thus the original joint large-r,p limit is exactly lim_r M_r(C); fixed-r M_r(C) computable to any prescribed additive precision. Exact rank two M_2=2/3 for char 0 and p>3. For success density c, random rank-two quotient sign-class collision b satisfies E b>=c^4/(1+sqrt(2))^2, with an exact rank-(r-1) equal-coefficient circuit interpretation and necessary macroscopic classes. Uniform affine codim-two mass delta gives c<=2delta+2sqrt(delta). Exact graph identity A^2=pI+2(J-B) and spectral bound. Rank-three lower 24/49 and field-independent spanning-tree lower bound; small-field projective rank optimization credited as prior. Original joint decay open; author-level, independent review/priority pending. [Dossier](../problems/iid-unit-determinant/README.md).
+
 <a name="entry-few-weight-divisibility-closure-agent77"></a>
 ### Few-weight divisibility after field closure — exact gcd and low-rank classification
 
