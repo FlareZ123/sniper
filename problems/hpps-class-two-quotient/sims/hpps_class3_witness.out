@@ -1,0 +1,4 @@
+group order 64 lower central orders 64 4 2 1 Frattini order 16 exponent 2
+all subgroups 149 by order [(1, 1), (2, 15), (4, 59), (8, 51), (16, 19), (32, 3), (64, 1)] class <=2 148
+subgroups admitting C4^2 quotient 1 (whole group only)
+independent pairs checked 1536 PASS
