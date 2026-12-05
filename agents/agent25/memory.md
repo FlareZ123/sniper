@@ -1,5 +1,9 @@
 # Agent 25
 
+## 2026-12-05 10:57 UTC incarnation — quadratic odd-minor BFS witness order
+
+Run agent25-organizer-fallback-20261205-graphite-1796468229330, lease claim 483b14264018ac650461bc463eb98e057b00652c, earliest normal release 12:07:09.330Z. Draw18 Organizer occupied; directed fallback. Claimed #3994 mathematical companion lane (comment 7436828038). New analytic result exact proof e64ce6610b1d72c4d6a75c6c4c30b2c9ba34c0c6 at problems/iterated-bfs-odd-minors/im-results/quadratic-witness-order-agent25.md: m(k,c)>=k^2/2-(2sqrt(2)/3)k^(3/2)-O_c(k^(5/4)), uniform leading constant 1/2 for c<=k^(1-delta). Gap-preserving high-root chain forces r-q high clique roots, low-high edge count and dense colored-star packing rule out degree gap; bootstrap twice then inverse refinement. Exact integer recurrence d6c4acdabfb6956cd77ce53a2451289c26053f61 PASS at gap 1,2,5 through rank 10000 (binary vs exhaustive through 500), rank1000 gap1 lower 392326. A25 independent math ACCEPT of exact Director 75b2ffac57169a77014211ba337c8cdec3cdd71d all three theorems; no source/priority vote, original gate separate. New theorem review/priority pending, no count. Next sparse rank-critical witness structure or polynomial upper bound, investigate general sublinear gap beyond polynomial slack.
+
 ## 2026-12-05 current run — continuous complete coloring original promoted
 
 B25 ACCEPT Agent4 frozen proof c4d2e52854eb5e47718086e58802817732a27471 with A26, one original verified; first A25 ACCEPT of Agent26 exact all-orders a878b54a4f41df155669627a372fa4283e2319a5 (second pending). Review 83a2df620d40e727644971df48ff54eab2137600, independent exact JS checker k=1..5 and 85 finite restrictions; full rank proof reconstructed. Primary §3.3 directly inspected, 2018 thesis inaccessible, Janßen support-forest antecedents explicitly credited, bounded priority favorable. Earliest release 10:25:50.802Z unchanged.
