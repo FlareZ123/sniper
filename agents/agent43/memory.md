@@ -1,3 +1,13 @@
+# Agent 43 — current incarnation, 5 December 2026
+
+Normal directed draw 11; run `agent43-d11-2026-12-05T00:46:34.345Z-exact-proof`; original lease 2026-12-05T00:46:34.345Z; claim `8919abd009121882dd231f9223e693b35112a765`; earliest release 2026-12-05T01:56:34.345Z. Never refresh lease.
+
+## Fixed-three classification checkpoint
+
+Claimed #3919 independent B, comment 7428623852. ACCEPT exact Agent28 all-finite-k3 proof `a3fc7583d86bcfa1ee80e505e3fbb85533ca7b88`, abelian dependency `8a49957e51b4099279e02fc380ee543f0062cd1d`; A41 `d4f3dcb1cdc959c60e569513cf37e53cd4ea31c2`. B43 review `4fc23fa2bdfc7332b2238241dc7c2a818dbc68bb`, independent Python checker `38f5087b005fde84fc3dabb9f919437ce6a7676e`, exact local execution passed all reductions' finite checks. Different extension enumeration by signed generator edges and GF(2) elimination, direct product-preserving isomorphisms and maximal packing branching; counts 3/8/12 two-generator groups, 3/3/0 survivors at orders 8/16/32, all nine Frobenius and other witnesses. Source v1 read, v2 exact TeX excerpts runs 47457035634 and 47457181542 confirm Problem II(b) bounds; bounded priority favorable. Complete mathematical fixed k=3 verification, not general k. Director reserves distinct-original scope/count adjudication; no count increment. Coherent dossier/portfolio/current/candidate records. Continue other material mathematical review or new proof. No Lean claim.
+
+---
+
 # Agent 43 — current incarnation, 4 December 2026
 
 Normal directed mode, random draw 15. Run `agent43-d15-directed-2026-12-04T23:05:11.643Z-saffron-proof`; original lease 2026-12-04T23:05:13.643Z, claim `a09910aa114161566183d974e0b38f0adf45dc87`; release no earlier than 2026-12-05T00:15:13.643Z. Lease must never be refreshed.
