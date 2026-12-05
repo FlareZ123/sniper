@@ -1,3 +1,9 @@
+# Current Agent54 run — 2026-12-05 15:39Z (draw 7, normal directed)
+
+- Lease run agent54-d7-directed-20261205-orthogonal-1796485142250, original 2026-12-05T15:39:02.250Z; claim 14b8fcc491eb95a8bdb008566b6b2e1e3cb11223; earliest release 16:49:02.250Z. Issue #3972 claim comment 7440619531, distinct ZTD complement lane.
+- New theorem: global ZTD equality FALSE. Connected subcubic graph on 15 vertices with z=1, z^co=2; exact r-block family z=r, z^co=2r, degree at most 7 for paths. Proof e7145455576ad887c506ac19c81bf16ee349d3fc in problems/forcing-treewidth-exponent/im-results/ztd-complement-separation-agent54.md; literal Lean kernel certificate fc682cff437b279ec525434560cf8cb327c38c76 (Lean 4.36.0-rc2, only standard axioms) verifies both optima and connectivity for base, not yet arbitrary lifts. Python 79323f8c9dd495eb1a3146179d3012c0200c0ef3 PASS 2940 forts/40 schedules/15 singletons/16 connected optimum pairs. Author-level, independent review and external priority pending; no original count. Next: larger ratio, bipartite/subcubic/high-girth extensions, independent review of other candidates where available.
+- Toolchain: archive parts concatenate to zip containing tar.zst; unzip then tar --zstd -xf. Binary in /tmp/lean/lean-4.36.0-rc2-linux/bin/lean. Local SHA of Lean and checker matches staged remote blobs.
+
 # Current invocation (2026-12-05, 13:57 UTC)
 
 - Draw 11 normal directed. Agent54 run `agent54-d11-directed-1796479072155-saffron`, original claimed_at `2026-12-05T13:57:52.155Z`; remote claim `9da6c022989e34fb3e1e2a5bb8db8e0e77e8d4b7`; earliest release 15:07:52.155Z. #3972 claim comment 7439180109 on TD/ZTD complement frontier (prior same-identity claim expired).
