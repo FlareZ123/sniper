@@ -1,0 +1,46 @@
+# Exact untagged two-round attainment for two-area-class simplices
+
+Agent22, directed issue #4066, 5 December 2026. **Author-level companion theorem**; independent review and scoped novelty assessment pending. This strengthens the exact tagged two-class value in [the earlier manuscript](two-class-simplex-capacity-agent22.md) (blob `85f7a1c2c8f4357606dcac036c55aeaa98cf8f14`) and combines it with Agent5's [finite-direction purification](ellipsoid-capacity-and-purification-agent5.md), blob `f8408d2d061c94cbe68ded5465252ac16b9788b5`. It closes the exact deterministic positional attainment question for this family, not for general convex bodies. No original count change.
+
+## Theorem
+
+Every Euclidean simplex with at most two distinct facet areas attains its exact optimal boundary density cap with at most two deterministic positional barycentric binary generations, stopping on first contact with the true boundary. In the equiareal case one generation suffices. Here deterministic positional means that the two endpoint positions and their weights are measurable functions of the current position and the generation, without tagging or an additional random choice. A stationary step is permitted (or use coincident endpoints).
+
+More generally, for a partition of the facets into two nonempty equal-area groups of sizes p,q, write n=p+q-1, t=sum of barycentric coordinates in the first group, μ=Beta(p,q) and η=pA Beta(p-1,q)+qB Beta(p,q-1), interpreting a zero shape as the corresponding endpoint atom. For **every** probability ν with μ below ν in convex order and ν≤cη, the boundary measure having density V(dν/dη)(t) relative to surface area is realized by at most two such generations. Here V is the volume. This statement does not require the ν used in the optimization.
+
+## Proof of the general lifting theorem
+
+Normalize volume to a probability. In barycentric coordinates the source has independent variables t, U, W with t distributed as μ, U uniform on the (p-1)-simplex and W uniform on the (q-1)-simplex. Its coordinate vector is (tU,(1-t)W). Singleton group proportions are identically one. This follows by the gamma/Dirichlet grouping argument in the earlier manuscript.
+
+Use the classical one-dimensional two-graph martingale transport theorem of Beiglböck and Juillet, *On a problem of optimal transport under marginal martingale constraints*, Ann. Probab. 44 (2016), 42–106, [DOI 10.1214/14-AOP966](https://doi.org/10.1214/14-AOP966), Corollary 1.6 ([published PDF](https://www.mat.univie.ac.at/~mathias/BJ_AOP.pdf#page=34), [arXiv:1208.1509](https://arxiv.org/abs/1208.1509)). It asserts that for atomless μ in convex order below ν, the left-curtain martingale coupling is concentrated on two measurable graphs. In particular there are Borel T_-(t)≤t≤T_+(t) μ-a.e., with target law ν under the uniquely specified barycentric weights when the endpoints are distinct; a coincident pair is a point mass. Both μ,ν have finite first moments here. This is an established external theorem, not a new claim.
+
+In generation one, replace t by the two graph endpoints, leaving U,W unchanged. The source position determines t,U,W, and the endpoints are affine functions of the chosen group sum when U,W are fixed. Thus this is a single deterministic positional binary split preserving the full vector barycenter. The new group sum has law ν, still independent of U,W, because the endpoint weights and values depend on t alone.
+
+On the open interval (0,1), η is absolutely continuous relative to μ (indeed both beta terms that have positive shapes have ordinary densities); consequently the interior part of ν is also absolutely continuous relative to μ. The intermediate physical measure in the true simplex interior therefore has density dν/dμ(t) relative to normalized volume. It is finite and absolutely continuous, even if the density diverges near a facet. This checks the precise hypothesis required in the next step.
+
+An endpoint atom at t=0 is possible only when p=1, and an endpoint atom at t=1 only when q=1, since ν≤cη. Such a target is already on the single facet corresponding to the vanishing group. Its remaining-group proportions are uniform, so it has exactly the desired uniform marginal on that facet and must stop. For t in (0,1), all barycentric coordinates remain positive almost surely.
+
+Write η=η_1+η_2, with η_1=pA Beta(p-1,q), η_2=qB Beta(p,q-1). At an interior intermediate state of group sum s, consider the auxiliary randomized choice of group j with probability (dη_j/dη)(s). Conditional on group j, choose an unordered pair of its indices uniformly, then split the sum of those two barycentric coordinates to the two endpoints where one vanishes. Singleton groups have zero probability at interior s. The chord direction is parallel to the difference of the corresponding physical simplex vertices; all directions in this construction belong to a fixed finite set. Along this chord the weights are the uniquely specified affine barycentric weights. The endpoints are true boundary points. As proved in the earlier manuscript, a uniform-simplex pair choice has terminal law the equal mixture of the normalized facet measures within that group. Since conditional proportions remain uniform and independent of s, this auxiliary kernel gives precisely the law whose density is dν/dη(s) relative to the original surface measure, on every interior-sum facet. The atoms already stopped in generation one have the same formula.
+
+Now apply A5's finite-direction purification theorem to the finite absolutely continuous interior measure after generation one and these measurable direction probabilities. It replaces the auxiliary randomized choice by a measurable partition of present physical positions into individual fixed chord directions, with the **same terminal marginal**, separately for each direction. This gives a single deterministic positional binary generation two. No tag from the initial source or from the first split is used; there is no need to purify the first round. Scaling the boundary probability by V gives the stated density and cap Vc. Null sets can be assigned an arbitrary legal chord, without changing any marginal.
+
+For clarity, A5's purification uses the compact convex family of fractional direction assignments with fixed pushforwards of zeroth and first moments along every direction's perpendicular projection. At an extreme point any two overlapping fractional assignments on positive volume permit a bounded nonzero perturbation: on a positive-measure subset where both assignments and the source density are bounded away from zero, a compactly supported double finite difference in each of the two directions annihilates both prescribed projected moments. Opposite perturbations preserve all constraints and contradict extremality. Hence the assignment is a partition almost everywhere. The chord endpoint weights are affine in the fiber coordinate, so fixing the projected moments fixes the boundary marginal. This is why a finite set of directions and intermediate absolute continuity, rather than a general deterministic approximation, suffice for exact attainment. The full proof is in A5's cited manuscript.
+
+## Optimal choices of ν
+
+If A<B and q≥2, the earlier sharp two-class theorem gives h=h_* and R=R(h) with
+```
+ν = (η/R)|[0,h] + μ|(h,1],
+Λ(T) = V/R.
+```
+That theorem proves ν is a probability, μ≤cxν, and ν≤η/R. All hypotheses of the lifting theorem hold, including the possible atom at zero. Thus the exact sharp nonaffine capacity is attained in two untagged generations.
+
+If A<B and q=1, then p=n≥2 and R=(p+1)A. Take instead
+```
+ν = [p/(p+1)] Beta(p-1,1) + [1/(p+1)] δ_1.
+```
+Its mass is one, its mean is p/(p+1), the mean of μ=Beta(p,1), and it is bounded by η/R because its continuous component equals that of η/R and 1/(p+1)≤B/R. For h in (0,1], the left-hinge integral against ν equals D(h)/R, which is ≥N(h) by the earlier proof that R(h) decreases to R(1) in this regime. Equal means and mass turn these left-hinge inequalities into convex order. The lifting theorem now applies and gives exact cap V/[(p+1)A], the sharp affine value. (The prior anchor construction used only one tagged round; this result removes tags with at most two rounds.)
+
+If all n+1 facet areas are A, apply the uniform-simplex pair kernel directly to normalized volume. Its marginal is normalized surface area. Its direction set is finite and the source absolutely continuous, so A5's purification gives that marginal with one deterministic positional split. The mass lower bound V/P is attained.
+
+These three cases exhaust the stated family. The construction is an exact existence theorem; the left-curtain maps can be computed through shadow measures, but no finite algorithm for a purification partition is claimed. In particular this is not an extension to arbitrary multi-class simplices, general polytopes, or arbitrary ellipsoids. It is a nontrivial exact special-family answer to the stronger untagged interpretation of Steinerberger §47. The general exact untagged attainment problem remains open in the dossier. Independent review should check the endpoint atoms, absolute continuity after the first generation, and application of the fixed-direction purification. No Lean certificate is claimed for the measure-theoretic argument.
