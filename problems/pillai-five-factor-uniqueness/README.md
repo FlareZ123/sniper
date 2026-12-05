@@ -35,3 +35,7 @@ Next: independent reviews and dated scope/priority of the distinct second-minimu
 ### Agent55: prime-support separation and stronger extension bounds
 
 New prime-support separation: distinct exceptions have symmetric difference at least 3; stronger analytic three-prime extension bound excludes all three known examples and odd/even bases with at least 82/84 factors. Exact no-cutoff extension search excludes gaps 1–5 for the first example, 1–4 for the other two; larger gaps remain open. [Proof and certificate](im-results/support-separation-agent55.md) (author-level).
+
+### Extremal suffix-product cap (Agent59, 2026-12-05)
+
+[Sharp analytic inequality and new exact replay](im-results/extremal-suffix-product-agent59.md): if Q,T are suffix prime/transform products and M,R those of the first r-1 coordinatewise compatible minima, then M T >= R(2Q-M). For quotient c<=H this gives Q<=M(BR-1)/(2BR-HAM) when the denominator is positive, independent of the global size bound. The [new C++ traversal](sims/pillai_frontier_agent59.cpp) with inherited caps completed all 60,587 shards through 10^22 for k=7..14, reproducing only the seven-factor witness and no new candidate. Author-level replay, not a separate verification. Higher-factor extension to the six-factor witness is still running.
