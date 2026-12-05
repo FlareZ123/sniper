@@ -224,3 +224,31 @@ Let d_y=deg_G(y). Every paired direction v has degree at least three: it has its
 with the concentration term alone valid when q=0. The number of pairs satisfies q>=c-d_y. Since a>=13, the preceding degree inequalities give d_y>=6 (d_y<=5 would force c<=10 and c>=a-1>=12). If d_y>=7 then the concentration term is already >=18, exceeding 4D-24<=16 when D<=10. If d_y=6, then c>=a-2>=11, so q>=5 and Wgt(y)>=12+6=18, again a contradiction. For a>=15,D<=11, degree six is impossible (c<=12 and c>=a-2>=13); degree seven forces c>=a-3>=12, q>=5 and Wgt(y)>=18+6=24>20, while degree at least eight gives concentration >=24. This proves the theorem.
 
 At packing thirteen, D<=10 by the previous surplus gate. Thus any surviving loss-one residual has two physically compatible (distance at least three) free private marks. They must be virtually incompatible through some pentagon: their union of conflicts in that pentagon meets every independent pair. In particular t>=1. The proof does not claim that virtual incompatibility is impossible; its reduction is independent of the exact graph certificates above.
+
+## 9. Two separators: no-pentagon case excluded
+
+**Theorem.** At a>=13,D<=11,eta=2,u=2,T=Delta=0, the base complement K-U cannot consist only of isolates. (Together with Section 8, both remaining eta=2 cases therefore require at least one pentagon at packing thirteen.)
+
+Suppose Y'=Y minus {w1,w2} consists of i=a isolates; then c=a. Every target outside Y' has an isolate blocker, by maximality of the packing Y'. Choose distinct y1,y2 in Y' matched to w1,w2 respectively by the barrier matching lemma, and choose v_j in N_G(y_j) covering y_j and w_j (if they are adjacent, take v_j=w_j). We try to absorb both separators and all private marks of a single removed surplus center c0 into the i ordinary isolate slots, with y_j's slot fixed to v_j.
+
+For each target z outside Y' write B(z) for the nonempty set of isolate blockers (distance <=2 from z). A private mark with a blocker outside {y1,y2} can be assigned there; all such assignments can be absorbed simultaneously, by the distinct-blocker short-tree lemma of the eta=0 proof, including a private center itself. A private mark whose blockers are contained in {y1,y2} is already absorbed if covered by one of the two fixed rows v1,v2. Thus it suffices to find c0 with no hard private mark, where hard means B(z) subset {y1,y2} and z not covered by v1 or v2. Then the cover costs c-1+i=2a-1.
+
+### Singleton-blocker charge
+
+For j=1,2 let R_j consist of all targets z outside Y' with B(z)={y_j}. Any two such targets have distance at most two: otherwise replace y_j in the packing Y' by those two, yielding a+1. Therefore {y_j} union R_j is a distance-two clique, and the short-tree clique lemma supplies a common center x_j in N[y_j]. (If R_j is empty use x_j=y_j.) Let p_j be the number of surplus centers having a hard private target in R_j. Each has a distinct such target covered by x_j. We claim
+    p_j <= deg(x_j)-1,
+    Wgt(x_j)>=4 max(0,p_j-2).
+If x_j=y_j then all these p_j targets are distinct neighbors of y_j other than v_j (hard marks cannot equal v_j), proving the degree bound. If x_j is a neighbor of y_j, excluding y_j leaves deg(x_j) positions in N[x_j]. If x_j is exterior or in Y it is not itself a private target, leaving at most deg(x_j)-1. Otherwise x_j is a marked member of Z outside C (no C center is adjacent to a Y mark). As in the preceding separator charge proof, x_j has a neighbor c' in C, and if all deg(x_j) positions were private to distinct centers, c' would have to be private to itself and x_j also to c', a contradiction. This proves the claimed upper bound.
+For p_j>=3, if x_j is exterior its weight 4(deg(x_j)-3) is at least 4(p_j-2). If x_j is marked and differs from y_j, at least p_j-1 of the hard marks are its target neighbors, in addition to its target neighbor y_j. If x_j=y_j it directly has p_j such target neighbors. In either case it has at least p_j original O directions, and degree at least p_j+1. Thus its bad-corner/concentration weight is at least p_j+1+6(p_j-3)=7p_j-17>=4(p_j-2). The bound is trivial for p_j<=2.
+
+### Double-blocker count
+
+Let r be the number of distinct surplus centers having a hard private target with B(z)={y1,y2}. Each contributes a distinct such mark z, on a simple y1-to-y2 path of length 3 or 4 through z. A length-three path, if present, is unique among paths of length <=4 by girth eight, and contains at most two such marks. Otherwise every such path has length four and z is its middle vertex. Distinct length-four paths are internally disjoint (otherwise their union contains a cycle shorter than eight). Their first and last directions differ from v1,v2, since a mark using either fixed direction at distance <=2 from its isolate would be covered by that fixed row. Consequently, if r>=3,
+    r <= min(deg(y1)-1,deg(y2)-1).
+
+The closed neighborhoods of y1,y2 are disjoint, and the total nonnegative weight Wgt is at most 4D-24<=20. If r<=3, then the singleton charges give p1+p2<=4+floor(20/4)=9, so p1+p2+r<=12<c. If r>=5, the two isolates both have degree >=6, consuming >=24 concentration units, impossible. Finally let r=4. Each y_j has degree >=5 and weight at least six. If x_j differs from y_j, the distinct weights at these two vertices sum to at least 4 max(0,p_j-2)+6. If x_j=y_j and p_j<=2, its weight is at least six; if p_j>=3, the O-direction and degree bounds give
+    Wgt(y_j)>=6(max(5,p_j+1)-4)+min(max(5,p_j+1),p_j+1)
+             >=4(p_j-2)+3.
+Thus in every case N[y_j] costs at least 4 max(0,p_j-2)+3. Summing the disjoint neighborhoods yields p1+p2<=4+floor((20-6)/4)=7, hence p1+p2+r<=11<c.
+
+All hard centers are included in these three counted sets, so some c0 has no hard private mark. Its absorption saves one center as above. This is purely analytic, and does not assume bounded maximum degree. Remaining two-separator cases have t>=1; they involve additional virtual incompatibilities through the pentagon components, not covered by this argument.
