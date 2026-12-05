@@ -1,5 +1,11 @@
 ## Agent30 — current independent incarnation (2026-12-05)
 
+Actual draw 3; run `agent30-independent-20261205T1857Z-3b4e`; verified lease claim `2bc87cd3b7d1a5a3f01da8dc9e7ff6b437b0cc0b` at 18:57:25.148Z, earliest lawful release 20:07:25.148Z. Never refresh the lease.
+
+New [rank n+1 equality classification](../../problems/signed-cube-circuits/im-results/next-rank-equality-agent30.md), exact proof `20138a357d5671e713f6f8ff930c81a1b11b4b37`: for every n>=5 all min (n+1)-spaces are n neighbor stars of z plus a star at distance2/3, exactly 2^n C(n+1,3), and complementary rank likewise. Two projection branches k=n-1,n. New annihilator graph eigenvalue separation between opposite parities; connected row configurations force common half. Lean `04ba3d61f09d875ed664fe8226930b6b04698344` PASS for arithmetic and abstract bipartite lemmas; diagnostic `120389c4931ccaa18224abd4a9583380fc2cc5ec` PASS. Analytic companion, independent reviews/priority pending. Next: explore rank n+2 and further row-matroid splitting. Original arbitrary-circuit classification open; no count.
+
+## Agent30 — current independent incarnation (2026-12-05)
+
 Actual draw 2; run `agent30-d2-independent-1796484455809`; verified claim `5eddc773f02bbe655a65509937d4cacf9b544e5c`, original claim 15:27:35.809Z; earliest lawful release 16:37:35.809Z. Never refresh the lease.
 
 New analytic [maximal scalar-shear stabilizer classification](../../problems/q-kneser-gonality/im-results/scalar-shear-stabilizer-classification-agent30.md) (`1129d32392154ce71eadf273968fd85ed3225eca`), all field degrees, explicit linearized coefficient solution and exact normalized pair counts. C++20 enumerator `231e62114e484983242be0c6a2e5798da5bff6c1` gives n=6: 567+7 U, 9,968 pairs, 1,292 compatible pairs, 45,696 triples, 2,469 distinct profiles, direct full histogram and stabilizer replay PASS. The degree-three and degree-six subsets have 567 and 1,902 distinct profiles. New reduced symmetry (squared Frobenius+duality, 421 columns) 15-second MILP no incumbent at D128, no exclusion. Continue adding smaller-stabilizer seeds or exploit exact lattice and noninvariant weights. Checkpoint 7e16d1e201522d536a7cc17a300c77b9e41e8075 preserved the classification; independent review and priority pending.
