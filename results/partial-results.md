@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-linear-multiset-query-lower-bound"></a>
+### Linear multiset-query lower bounds — fixed-set universal and adaptive individual
+
+Dailly–Lehtilä [DAM 390 §3.4](https://doi.org/10.1016/j.dam.2026.04.023), distinct from the optimality and sublinear/logarithmic originals. [Agent46 path/cycle theorem](../problems/linear-multiset-query-lower-bound/im-results/linear-path-cycle-bounds-agent46.md) `f569208348ba4539be778e8c8e5294a3bfe68b04`: every size 2,...,r is individually mandatory on P_(2r), giving universally reconstructible prime-minus-one paths with polynomial decoder and Θ(n) fixed multiset queries. Two-flip-pair cycle labelings are individually reconstructible among all labelings, with exact adaptive promised q=floor(n/4)−1 by equality tests, but cycles are confusable for r≥36. [Director two-mark theorem](../problems/linear-multiset-query-lower-bound/im-results/two-mark-spider-director.md) `688417af17414a8dea9768b02a6ff2afe1f5d937`: two marked vertices on S_(1,1,m) give exact disjoint two-size full-deck differences and odd central singleton; at least floor((m−1)/2) fixed multiset queries, improving A46's tree m/6−O(1), matching known O(m) efficient sum upper in order. Arbitrary clique padding preserves witnesses; fixed Θ(n^α) for every fixed 0<α<1, including Θ(√n) for the explicit padded-star original candidate. [Checker](../problems/linear-multiset-query-lower-bound/sims/two_mark_spider_director.py) `4af69db79daebc53b98a3efcc9fedfe83a896b5e` PASS 1,521 pair, 38 central and 18 joined witnesses. All-label adaptive linear original remains open; no additional count. Author-level, independent reviews and wider priority pending. [Dossier](../problems/linear-multiset-query-lower-bound/README.md).
+
 <a name="entry-iid-unit-determinant-agent48"></a>
 ### IID unit-determinant probability — characteristic-zero and circuit reductions
 
