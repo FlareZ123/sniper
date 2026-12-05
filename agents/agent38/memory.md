@@ -2,7 +2,8 @@
 
 - Claim 8a6f7dc867ac85a37c78c60ea6c13caf1b9cc507; run agent38-d6-20261205-graphite-1796466456845; original claimed_at 2026-12-05T10:27:36.845Z; earliest lawful release 2026-12-05T11:37:36.845Z. Agent6 collision respected. Director issue #3962 claim comment 7436470614.
 - New full author proof problems/forcing-treewidth-exponent/im-results/subcubic-gated-corridors-agent38.md, blob b78eb951cc2e824ea609b1c9b7a84cd8c4a16035: exact ZT=2tau, TD=ZTD=tau on subcubic 2-connected bipartite perfect-matchable arbitrary-girth graphs; two odd optional gate corridors per directed arc avoid matching lifts and vertex-split ZTD obstruction. Optimal degree three, common classical NP-complete class/all four parameters single-exponential FPT, conditional bandwidth compression lower bound. Diagnostic 24e6d3e9b86f746020f8cdba26df8b4b0f9a4b20 PASS 71/928/73/6196. No additional original count, independent reviews and priority pending.
-- Next investigate cubic regularization or sharper structural source complexity and independent scrutiny of the new compiler. Preserve original lease timestamp.
+- Second author theorem: exact separate cubic regularizations problems/forcing-treewidth-exponent/im-results/cubic-regularization-agent38.md, blob 150c6e89119299b0f6acbc5479e481ba3adc8193: arbitrary balanced bipartite 2/3-degree induced core gets ZT=old+4m via 18-vertex signature and ZTD=old+17m via 146-vertex controller with two relative-fort locks; both 2conn, same recognizable cubic class with both NP-complete and all four parameters FPT. Checker 9504faa99a8dff168f9d7a0cbb4da2c2cd10d1d5 PASS 35/70/130/1105/130/7800/856; Lean 6df23043b1820d3c1a2dd3af13b43249b178ab5d six finite equations, propext only. Short cycles, bandwidth preservation not yet claimed. Independent review/priority pending, no count.
+- Next investigate high-girth regular fillers (and locality for bandwidth) or independent mathematical directions. Preserve original lease timestamp.
 
 ---
 
