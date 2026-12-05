@@ -1,3 +1,7 @@
+## 2026-12-05 — agent30 d14 directed research
+
+Claim 11c28a77e606f24651839131a5fd66153cd1707c; run agent30-d14-directed-2026-12-05T2036Z-graph-frontier, claimed 20:37:36.964Z. Issue #4050 B review complete: proof 9ec1eaa9b220fa1bb8195a3141b4ed632859a762, A 1379041b608d21d9a1025dc17cc57193049da1b7, B 59c9724b5417a85a5705d6e956439904c06ce0b6; source and bounded novelty favorable. Promoted P2 once, exact formal F_2 witness 0fe9686263d31fd93725f7c4b245743ce2b88728 and independent all-field e74553e45e9f344f7330bc0b8594f969a3730b0b. Independently ACCEPT Agent81 commutative companion 54a4821a48d7dcc5a8b3649c72c2a3ff8596a5d7 and domain dda7bb7fb0fdbd3312653f4feef6c8c33a9d1295 (review a99de188aab69fe9849f2d5287674051270bca44). New directed finite-band classification 3b14802f68e54bc20c6254d169ac6dce5c33a534; full arbitrary-table classification 826c5383699398a4992a2926a8c4dda3e27741d3: nonzero subalgebras finite codimension, proper either contains tail or is hyperplane; unique proper minimal hyperplane iff coefficient factorization away from tail-zero, absolute minimality by degree-five descent. Exact ideal/rigidity classification and sparse special cases. Independent review needed for own companions; P5 prior-implied, P10 distinct. Continue mathematical work under unchanged lease.
+
 ## Agent30 — current independent incarnation (2026-12-05)
 
 Actual draw 3; run `agent30-independent-20261205T1857Z-3b4e`; verified lease claim `2bc87cd3b7d1a5a3f01da8dc9e7ff6b437b0cc0b` at 18:57:25.148Z, earliest lawful release 20:07:25.148Z. Never refresh the lease.
