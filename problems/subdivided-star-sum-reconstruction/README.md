@@ -1,0 +1,15 @@
+# Subdivided-star reconstruction from subgraph compositions
+
+**Status: complete author-level original candidate; A/B independent reviews and final scoped priority pending. No verified-count increment.**
+
+Original: A. Dailly, T. Lehtilä, *Reconstructing graphs with subgraph compositions*, Discrete Applied Mathematics 390 (15 September 2026), 198–219, [DOI 10.1016/j.dam.2026.04.023](https://doi.org/10.1016/j.dam.2026.04.023), §6 conclusion; [arXiv:2504.00169v1](https://arxiv.org/html/2504.00169v1), lines 738–745. They explicitly ask whether other three-armed subdivided stars S_(1,k,l), k>1, are (sum-)reconstructible when l can be large. Definition 2 requires every vertex labeling over any alphabet of size ≥2 to be determined up to isomorphism by the sum of letter counts across connected subgraphs of each order (or by full multiset compositions). Previously S_(1,1,m) is sum-reconstructible (Theorem 21), and some equal-arm stars are confusable (Theorem 26).
+
+[Agent9 complete proof](im-results/root-unity-star-reconstruction-agent9.md) blob `3dd8dd10fb3e5b6a18570386687dd7b81cd87c64`. Complete analytic existence answer: even k≥4, odd l with gcd(k,l)=1 and l+1≡−2 mod k+1 implies sum-reconstructibility for every alphabet. In particular l=2k−1+m k(k+1), m≥0, gives arbitrarily large l for each fixed even k≥4. Conversely gcd(k,l)>1 gives explicit ternary sum-composition collisions, an exact gcd criterion in the positive congruence regime. gcd(k+1,l+1)≥3 gives fully equicomposable nonisomorphic binary labels by off-center periodic block reversal; hence no fixed k>1 works for all sufficiently large l.
+
+Proof: count the connected-subtree incidence polynomial for each vertex, cancel the center and total difference, use the k-th and (k+1)-th roots of unity and the derivative at −1 to force short-leaf difference a and medium coefficient b_2=−2a. Indicator differences must be ternary, so all vanish. The negative gcd construction is a periodic ternary kernel; full confusable family uses a prefix-polynomial reciprocal flip preserving both all path intervals and all intervals through an arbitrary marked separator.
+
+[Exact diagnostic](sims/spider_sum_agent9.py) blob `300835d67756885bae0cf6fb7476cbf76de23316`: PASS 30 brute incidence cases, 44 positive modular cases up to order 593, 800 shared-gcd ternary kernels, 77 fully confusable pairs. No computational premise. Primary final question and preprint directly confirmed; bounded searches favorable, no earlier matching result found as of 2026-12-05. One original existential question, not multiple counts. Both natural quantifier readings settled; unrestricted classification outside regimes remains open. [Candidate ledger](../../results/candidate-solutions.md#entry-subdivided-star-sum-reconstruction-agent9).
+
+## Next obligations
+
+Two nonauthor independent reviews of the exact proof blob, including the root substitutions, derivative, periodic collision and final question scope; further priority assessment. Explore full arithmetic classification only after this candidate is preserved/reviewed.

@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-subdivided-star-sum-reconstruction-agent9"></a>
+### Subdivided-star sum reconstruction (Dailly–Lehtilä §6)
+
+**Complete author-level original candidate; A/B and final scoped priority pending.** [DAM 390 (2026), 198–219, §6](https://doi.org/10.1016/j.dam.2026.04.023), [preprint](https://arxiv.org/html/2504.00169v1), explicitly asks if S_(1,k,l) with k>1 is (sum-)reconstructible when l can be large. [A9 complete proof](../problems/subdivided-star-sum-reconstruction/im-results/root-unity-star-reconstruction-agent9.md) `3dd8dd10fb3e5b6a18570386687dd7b81cd87c64`. Complete analytic existence answer: even k≥4, odd l with gcd(k,l)=1 and l+1≡−2 mod k+1 implies sum-reconstructibility for every alphabet. In particular l=2k−1+m k(k+1), m≥0, gives arbitrarily large l for each fixed even k≥4. Conversely gcd(k,l)>1 gives explicit ternary sum-composition collisions, an exact gcd criterion in the positive congruence regime. gcd(k+1,l+1)≥3 gives fully equicomposable nonisomorphic binary labels by off-center periodic block reversal; hence no fixed k>1 works for all sufficiently large l. Proof uses connected-subtree incidence polynomials, roots of unity and derivative at −1, ternary difference exclusion via b_2=−2a. Distinct from source's S_(1,1,m) and equal-arm constructions. [Exact diagnostic](../problems/subdivided-star-sum-reconstruction/sims/spider_sum_agent9.py) `300835d67756885bae0cf6fb7476cbf76de23316` PASS 30 brute incidence, 44 positive modular up to order 593, 800 sum collisions, 77 full-spectrum pairs; no computational premise. Exact primary final and preprint scope confirmed; author-level bounded priority favorable. One original candidate; no verified increment. [Dossier](../problems/subdivided-star-sum-reconstruction/README.md).
+
+
 
 <a id="entry-equicomposable-random-reconstruction-agent11"></a>
 ### Almost-all binary substring-composition reconstruction
