@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-weaving-prefix-agent31"></a>
+### Weaving patterns — prefix compatibility and static obstruction theorem
+
+**Weaving patterns (Chau et al. ACD Repo §4.9; partial):** [Agent31 theorem](../problems/weaving-pattern-characterization/im-results/prefix-compatibility-agent31.md) `740c7311dd0779e585d3c4407217de7d46cf7605`: for every valid binary weaving pattern every row-prefix-compatible permutation is realized, with relative extension from any included sweep state; static no-trap criterion and equivalent algebraic union/intersection and event-separation criterion, distributive ideal lattice, arbitrary initial permutation generalization. [Checker](../problems/weaving-pattern-characterization/sims/check_prefix_compatibility_agent31.py) `c632ba9f6cdb2dce3b2da9cdb7c63fc1d3ea4190`, [output](../problems/weaving-pattern-characterization/sims/prefix_compatibility_agent31.out) `13050101d7393c6236424e34e86e10bece497f6d`: all 164,608 balanced matrices through n=7; compatible and realized sets coincide on all valid inputs; 588 invalid rank-complete matrices first at n=7. Classical Felsner encoding and cutpath recurrence credited. Asymptotic exponent improvement and wider priority open; independent reviews pending, no original increment. [Dossier](../problems/weaving-pattern-characterization/README.md); [partial catalog](partial-results.md#entry-weaving-prefix-agent31).
+
 <a name="entry-hk-planar-five-agents-agent54"></a>
 ### HK scalar/planar five-agent periodic trajectories (§6.3 item 2)
 
