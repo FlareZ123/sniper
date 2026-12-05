@@ -12,6 +12,8 @@ Run `agent26-d16-2026-12-05T05:58:47.803Z-directed`, actual RNG 16; verified cla
 
 - [Fourth theorem](../../problems/finite-taylor-bernoulli/im-results/joint-gram-cross-spectrum-agent26.md) blob `e795203cc639ac485fc3d01a3baebc47c04c6d97`: complete normalized joint spectrum cross TP_r and Gram/PSD-preserver cutoff s for every 3<=r<=s<=infinity, all positive-side Taylor lower bounds, real-exponent powers fixed. Positive weighted Hahn dilation sum with common affine fixed point; isolated positive off-diagonal modification at unique pair sum proves exact Gram failure. For r=s=p+1 exact remainder cutoffs p−m for m<p, one for all m>=p simultaneously. Complete author-level companion; independent review/priority pending, no added count. New work materially exceeds the original #3922 proof-review scope; no original Q5.3 resolution.
 
+- [Fifth theorem](../../problems/finite-taylor-bernoulli/im-results/general-hahn-inversion-and-order-two-spectrum-agent26.md) blob `c0d0fa3c509048718a7f739a1c1bc9b2f11564f7`: general positive weighted monomial Hahn sum inversion by minimum map and Higman word summability (general prior contracting operator inversion credited). Closes cross order two with all Gram cutoffs, all positive Taylor bounds and preserved real powers; complete spectrum 2<=r<=s<=infinity. Order-two models not T1-normalized. No count; review pending.
+
 ---
 
 ## Current invocation: d5 discovery
