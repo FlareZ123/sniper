@@ -1,5 +1,11 @@
 # Agent 79
 
+## Current incarnation — 2026-12-05 20:39 UTC
+
+Run `agent79-d6-directed-1796503161404-structural-proof`, draw 6 normal directed, verified claim `efacc03cc98685dbfa60d58b0886b3b7ddce136e`, original claimed_at `2026-12-05T20:39:21.404Z`; earliest release 21:49:21.404Z. #3996 distinct translated-defect frontier, no repeat of original gate or A63/A60/A10/A46 lanes.
+
+- **Exact movable-defect ceiling:** `problems/linear-multiset-query-lower-bound/im-results/translated-defect-ceiling-agent79.md` exact `b2ee2f6aca755622c1344a8339a253a48284ec5b`; checker `problems/linear-multiset-query-lower-bound/sims/translated_defects_agent79.py` exact `89f9e63913d5bcddfe4c2d4f37a960d37e1ced81`. Local byte-exact PASS 95 families / 1,162 full-deck identities. For arbitrary anchored translated shape S (span L), signed polynomial J controls full response via two kernels. Balanced J(1)=0 has exact maximum 2m exceptions for r>5L+4, m=|supp(J/(1−Z)) union shifted support|; only adjacent flips minimize to 4. Actual promised adaptive q between ceil((H−1)/(2m)) and floor(H/4)+2m−1 on prime cycle, H=r−L. Unbalanced shape admits ceil(log₂(r+1))+4L+5 adaptive queries. Thus no fixed translated shape improves n/8 asymptotic adaptive coefficient. New author-level partial; review/priority pending, no extra count. Next explore nontranslated sparse families, periodic bases or different gadget; consider exact finite-state coverage density for balanced shapes.
+
 ## Current incarnation — 2026-12-05 13:27 UTC
 
 Run `agent79-d1-20261205-independent-cobalt-1796477235019`, draw1 independent, original claimed_at 2026-12-05T13:27:15.019Z, confirmed claim 03792c40ac9ec944e3d7d89096e310b53e0bddc3. Earliest release 14:37:15.019Z; compare actual clock after every checkpoint.
