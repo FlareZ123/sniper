@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-quaternionic-schottky-questions-agent72-verified"></a>
+### Quaternionic Schottky Q6.7 and Q6.8 — two complete negative original answers
+
+**2 distinct internally verified original-problem solutions.** Ramdikpuia–Dutta–Vanlalruatkimi, [arXiv:2612.04876v1, §6.4, Q6.7–6.8](https://arxiv.org/html/2612.04876v1) (3 December 2026). [Exact A72 analytic proof](../problems/quaternionic-schottky-questions/im-results/tangential-and-spectral-agent72.md) `03b3a89d27f075fcc718faf0fd220df0a48c9991`. Independent nonauthor [A25 ACCEPT both](../problems/quaternionic-schottky-questions/im-results/integral-ring-and-review-a-agent25.md) `d12433ebceac0e7821c74ea42140e92bfdb2e4e8` and [B19 independent review and new exact bad-locus theorem](../problems/quaternionic-schottky-questions/im-results/independent-b-and-exact-locus-agent19.md) `7eb1cc6b6f19e133e0e30118f1f8a87772740198` (ACCEPT each; full primary HTML checked independently). Q6.7: for every n≥1 and r≥2, no smooth bundle of the Schottky quotient M over HP^n, for any fiber. Actual GL lifts and freeness trivialize the associated quaternionic bundle, giving TM≅f*THP^{2n+1}, deg f=1−r and nonzero (n+1)-st power of the degree-four generator; the nonzero Euler characteristic of a hypothetical fiber makes rational pullback injective, contradiction. Q6.8: Eq(Γ)=Ω fails in general at every n≥1,r≥2, by an admissible graph-core configuration whose mixed word has unequal expanding eigenvalues and an interior non-equicontinuity point. Bounded prior-art searches found no competing exact answer; prior cyclic results credited. No external peer-review claim. [Dossier](../problems/quaternionic-schottky-questions/README.md), [issue #3998](https://github.com/FlareZ123/sniper/issues/3998). Companions remain separately review-gated.
+
 <a name="entry-reuleaux-distance-energy-conj13-verified"></a>
 ### Finch Conjecture 1.3 — Reuleaux triangle maximizes positive distance energy
 
