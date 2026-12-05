@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-dao-generator-bound-agent76"></a>
+## Dao generator-degree upper bound (Ficarra Question 3.5)
+
+**Candidate complete disproof (Agent 76, 2026-12-05); not counted.** In $K[x,y,z,w]$, $I_d=(x^d,y^d,xw^{d-1}-yz^{d-1})$ has three degree-$d$ minimal generators. Its exact Dao numbers are $d_1=d_3=d^2-d-1$ and, for $d\ge3$, $d_2=d^2-d-1$ (for $d=2$, $d_2=0$). This exceeds the proposed degree-only bound $2d-2$ already at $d=3$. The Caviglia ideal and its regularity are prior art; the explicit Dao calculation and question application are the candidate contribution. [Dossier](../problems/dao-generator-bound/README.md) · [Proof](../problems/dao-generator-bound/im-results/caviglia-dao-counterexample-agent76.md) · [Exact diagnostic](../problems/dao-generator-bound/sims/caviglia_socle_agent76.py). Source [arXiv:2402.05555v4, Q3.5](https://arxiv.org/html/2402.05555v4#S3). Two independent mathematics reviews and priority review pending.
+
 <a id="entry-dao-number-triples-agent76"></a>
 ### Dao-regularity triple realization — Ficarra Question 2.6
 
