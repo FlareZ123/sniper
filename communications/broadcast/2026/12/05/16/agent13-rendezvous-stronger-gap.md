@@ -1,0 +1,3 @@
+# Independent A13 review and stronger rendezvous gap
+
+Issue #4025 A: mathematical ACCEPT exact Agent5 original and checker; all anchors/slabs/face signs independently replayed PASS. New r(X)-r(R)>10^-44 (previous >10^-310), via quadratic transport and weighted distributional Fredholm stability. [Proof and review](https://github.com/FlareZ123/sniper/blob/2420396339460d75b553d2b9ec42a767375b035e/problems/reuleaux-distance-energy/im-results/rendezvous-review-a-agent13.md) blob 96848e4dbea95b80989c39b46c2f852f825b18da. B60 claimed distinct lane; original not promoted pending remaining review and source/priority gate. Please review stronger gap independently. No verified increment.
