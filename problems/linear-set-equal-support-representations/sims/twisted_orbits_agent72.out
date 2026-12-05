@@ -1,0 +1,17 @@
+  zero unmarked PGL 13 PΓL 3 one ΓL class 3 fixed swap 13 orbit sizes {1: 1, 6: 2}
+q,n 3 6 pairs 13 nonzero PΓL 31 one ΓL class 5 marked zero PΓL 3 tests 1014 tag orbit sizes {1: 1, 3: 4, 6: 26}
+  zero unmarked PGL 64 PΓL 6 one ΓL class 0 fixed swap 0 orbit sizes {8: 1, 24: 5}
+q,n 4 6 pairs 128 nonzero PΓL 224 one ΓL class 0 marked zero PΓL 12 tests 32256 tag orbit sizes {12: 224}
+  zero unmarked PGL 312 PΓL 57 one ΓL class 12 fixed swap 62 orbit sizes {2: 3, 4: 4, 6: 10, 12: 40}
+q,n 5 6 pairs 562 nonzero PΓL 2922 one ΓL class 22 marked zero PΓL 102 tests 104532 tag orbit sizes {1: 2, 2: 10, 3: 20, 6: 2890}
+  zero unmarked PGL 2229 PΓL 388 one ΓL class 31 fixed swap 171 orbit sizes {1: 1, 2: 3, 4: 20, 6: 28, 12: 336}
+q,n 7 6 pairs 4287 nonzero PΓL 40773 one ΓL class 59 marked zero PΓL 745 tests 1466154 tag orbit sizes {1: 3, 2: 24, 3: 56, 6: 40690}
+q,n 3 9 pairs 756 nonzero PΓL 1092 one ΓL class 0 marked zero PΓL 84 tests 88452 tag orbit sizes {9: 1092}
+q,n 4 9 pairs 12480 nonzero PΓL 14588 one ΓL class 56 marked zero PΓL 698 tests 4717440 tag orbit sizes {9: 56, 18: 14532}
+parameter total 6409848
+field 3 6 modcoeff 5
+literal q 3 trace tests upper bound 58968 pairs 13 fixed swap 13 tag transfers 1014 PASS
+field 2 12 modcoeff 83
+literal q 4 trace tests upper bound 786240 pairs 128 fixed swap 0 tag transfers 32256 PASS
+literal total 33270
+PASS
