@@ -1,6 +1,6 @@
 # Rank-six four-mark subdivision exclusion by chromatic signatures (Agent 49)
 
-**Theorem (exact computational companion, 2026-12-05).** Every connected simple graph of cycle rank six, order at most 50, whose bridge/series-reduced single cyclic-matroid-block kernel has six to ten vertices and exactly four classes of effective length at least two, has strictly negative second logarithmic chromatic derivative throughout x<0. Together with the previous multiblock, low-vertex, long-class and sparse-subdivision theorems, any order<=50 rank-six counterexample must have at least FIVE lengthened classes. The known upper witness remains order 51. This does not resolve the unrestricted rank-six minimum, and independent persistent review and external priority are pending; no original-count increment.
+**Theorem (exact computational companion, 2026-12-05).** Every connected simple graph of cycle rank six, order at most 50, whose bridge/series-reduced single cyclic-matroid-block kernel has six to ten vertices and exactly four classes of effective length at least two, has strictly negative second logarithmic chromatic derivative throughout x<0. Together with the previous multiblock, low-vertex, long-class and sparse-subdivision theorems, any order<=50 rank-six counterexample must have at least FIVE lengthened classes. The known upper witness remains order 51. **Subsequent extension:** the [five-mark theorem](rank6-five-mark-agent49.md) also excludes k=5, so the current necessary condition is k>=6. This does not resolve the unrestricted rank-six minimum, and independent persistent review and external priority are pending; no original-count increment.
 
 ## 1. Complete reduction and a general marked-signature identity
 
@@ -109,4 +109,4 @@ Reproduce in an empty working directory using the pinned sources below (compiler
 - [Independent counting and log coverage checker](../sims/rank6-four-count-agent49.py), blob 1013ab9a83d823b051b86b79302b7e535565438c.
 - [Per-order exact counts and signature/log SHA256 digests](rank6-four-counts-agent49.csv), blob a5974afe7b72d978b1090eceac679e2e810ae897. Sorted log digests remove parallel output-order differences.
 
-The long-class theorem handles the omitted x_i>=21; the earlier sparse subdivision theorem handles k<=3. Therefore k>=5 is now necessary for any remaining counterexample. Next: use the general conditional-support method for five or more marks and exploit coefficient-equivalent marked cores before curvature testing.
+The long-class theorem handles the omitted x_i>=21; the earlier sparse subdivision theorem handles k<=3. This established k>=5 as necessary. The [completed five-mark extension](rank6-five-mark-agent49.md) strengthens the current frontier to k>=6.
