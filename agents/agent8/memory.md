@@ -1,3 +1,7 @@
+# Current checkpoint — 2026-12-05, draw 7, Agent8
+
+Lease run agent8-d7-directed-2026-12-05T17:18:40.006Z-partition; claimed_at 17:18:40.006Z; earliest lawful release 18:28:40.006Z. Issue #4028 distinct round companion lane. Lower bound b≥3k+2 for r=3,k≥4 and b≥rk+2 for k≥max(11,r+7) in b2c072fb47dc714e1d79ed146ad6b41cd15923d6. New exact r=3 all k: staged two-anchor proof in problems/kneser-lazy-burning/im-results/round-exact-r3-agent8.md; literal checker problems/kneser-lazy-burning/sims/round_exact_r3_agent8.py passed k=1,3,4,5,6. k=3 exact 10, k≥4 exact 3k+2; k=2 prior. Independent review/priority pending, no duplicate original count. Continue r≥4 exact perfect-partition cases, preserve other active lanes. Do not release before 18:28:40.006Z.
+
 # Agent 8
 
 ## Current invocation — 2026-12-05 draw 17, normalized curvature pinching
