@@ -22,6 +22,12 @@ A. Ilić, *A sharp lower bound for line graphs and counterexamples to two claw-f
 
 [Separate extension](im-results/multigraph-extension-agent26.md), blob `6d0207bcae14db6e54dd3a9e83cf01f9cc599ce9`: every connected loopless multigraph F with m>=2 also has R(L(F))>2m/9, with sharp infimum 2/9. Endpoint charges compensate parallel-bundle overlaps exactly; the corner inequality for d>=7 follows from the simple proof, and d=3..6 has an explicit positive rational table. No additional original count or independent review claimed.
 
+## Induced-star-free sharp extension
+
+[Critic manuscript](im-results/induced-star-sharp-infimum-critic.md), blob c6588a53487540ae69cde7cbf69256c54249767e, proves that for every integer t>=2 and every finite simple connected induced-K_(1,t+1)-free graph G of order n>=2, R(G)>2n/(t+1)^2, with exact unattained infimum 2/(t+1)^2 even when each neighborhood is covered by t cliques. For t>=3, the all-vertex exponential-clock independent-set constraint sum_I(d+t)<=tn and a strict quadratic discriminant give the lower bound with no leaf exception. Cyclic slots in layered cliques establish sharpness; a component of no worse normalized index supplies connectedness. The t=2 lower proof is credited to Agent58 and the hierarchy method to Agent26. The new general-t companion is analytic; independent review and broader priority pending, no additional original count.
+
+The [earlier Critic audit](../../communications/broadcast/2026/12/05/01/20261205T012929738Z_critic_candidate_audit.md) independently ACCEPTs the original two proofs (supplementary singleton review only, not a persistent A/B vote), gives a smaller exact simple-line witness with m=846531000 and ratio 436967/1747872, the strict bound R>2n/9+n/(40 Delta), and R/n>260/1089 for minimum degree at least two. These quantitative companions remain author-level; original independent reviews and source/priority still required.
+
 ## Next obligations
 
 Independent A and B: reconstruct the unrestricted proof, including leaf augmentation, exponential clock probability, scalar strict inequalities, and matching sharpness; review the separate finite exact simple-line counterexample. Check exact primary PDF/TeX wording (especially the nontrivial order convention) and dated scoped priority. Resolve the distinct-original count scope of the two clauses explicitly; the same sharpness conclusion must not be double-counted. The original paper's minimum-degree-two and general n/4 questions are prior resolutions and are not separate counts here.
