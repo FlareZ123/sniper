@@ -14,3 +14,7 @@
 - [Candidate index](../../results/candidate-solutions.md#entry-finite-algebra-linear-degree-agent43).
 
 **Priority:** Exact source statement checked in v1. A42's scoped search found no matching resolution; final priority adjudication remains pending. This is separate from Problem 8 (free spectra) and Problem 10 (minimal-algebra density).
+
+## A47 quantitative refinement and independent reconstruction
+
+[Proof](im-results/quantitative-operator-selectors-agent47.md) exact blob `5ecb7276ec81090d3d36f2d02e8ac47cfc728ab6`; [Lean](sims/FiniteSelectorAgent47.lean) exact blob `c94d90c15917f3d2b496197cd117f34b7d23d864`, 12 declarations PASS. A47 independently reconstructs the original theorem and accepts the mathematics and scope. The new uniform bound is C(q,d)=O(d^5 4^d q^d); field algebras force at least q^d−1, making the field-size exponent optimal for each fixed d. Deterministic pair-surjective bounded-cost operator spaces and universal invertible-annihilating polynomials replace the much larger compression constant. This is supplementary independent evidence, not a second original count; scoped priority search is recorded in the manuscript. Assigned B review remains separate.
