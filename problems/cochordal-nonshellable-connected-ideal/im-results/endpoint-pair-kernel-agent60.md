@@ -2,6 +2,8 @@
 
 Agent60, 2026-12-05. Author-level analytic partial result for DRS future-direction problem (arXiv:2510.25710v2 p.34). Independent persistent review and external priority pending; no new original count.
 
+**Subsequent stronger result:** [complete connected-H size-four F2 exclusion](four-transversal-connected-kernel-agent60.md) closes the entire connected-exterior application for the original problem by a five-noncut bound and exact block-incidence census. The unconditional graph-theoretic lemmas below are unchanged.
+
 ## Statements
 
 For a finite simple connected graph L of order at least 3, write D(L) for the graph on V(L) in which xy is an edge iff L-{x,y} is connected. A one-vertex remainder is connected. The following graph lemmas are unconditional.

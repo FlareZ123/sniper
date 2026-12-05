@@ -1,0 +1,15 @@
+type=0 skeleton=0 L=2 base=1 core=9 patterns=83590 packing=74320 anchorSeed=2740 universal=6298 expanded=180048 skipped=96 reject=68016,112032,0,0,0,0, audit=181 residual=0 elapsed=0.904105
+type=0 skeleton=1 L=3 base=9 core=274 patterns=726846 packing=609042 anchorSeed=69270 universal=48534 expanded=0 skipped=0 reject=0,0,0,0,0,0, audit=0 residual=0 elapsed=4.54495
+type=0 skeleton=2 L=4 base=145 core=1763 patterns=657528 packing=563160 anchorSeed=93840 universal=528 expanded=0 skipped=0 reject=0,0,0,0,0,0, audit=0 residual=0 elapsed=2.48621
+type=0 skeleton=3 L=4 base=49 core=1070 patterns=440536 packing=330472 anchorSeed=110064 universal=0 expanded=0 skipped=0 reject=0,0,0,0,0,0, audit=0 residual=0 elapsed=2.35632
+type=0 skeleton=4 L=5 base=6305 core=6305 patterns=631800 packing=583680 anchorSeed=48000 universal=120 expanded=0 skipped=0 reject=0,0,0,0,0,0, audit=0 residual=0 elapsed=1.3455
+type=0 skeleton=5 L=5 base=729 core=729 patterns=80688 packing=61548 anchorSeed=19140 universal=0 expanded=0 skipped=0 reject=0,0,0,0,0,0, audit=0 residual=0 elapsed=0.311176
+type=0 skeleton=6 L=5 base=281 core=281 patterns=32328 packing=19744 anchorSeed=12584 universal=0 expanded=0 skipped=0 reject=0,0,0,0,0,0, audit=0 residual=0 elapsed=0.192894
+type=1 skeleton=0 L=2 base=1 core=6 patterns=450 packing=200 anchorSeed=74 universal=140 expanded=4168 skipped=44 reject=1366,2802,0,0,0,0, audit=5 residual=0 elapsed=0.0171448
+type=1 skeleton=1 L=3 base=9 core=83 patterns=3138 packing=1362 anchorSeed=522 universal=1254 expanded=0 skipped=0 reject=0,0,0,0,0,0, audit=0 residual=0 elapsed=0.0614518
+type=1 skeleton=2 L=4 base=145 core=145 patterns=2808 packing=1728 anchorSeed=984 universal=96 expanded=0 skipped=0 reject=0,0,0,0,0,0, audit=0 residual=0 elapsed=0.0183178
+type=1 skeleton=3 L=4 base=49 core=49 patterns=1096 packing=312 anchorSeed=784 universal=0 expanded=0 skipped=0 reject=0,0,0,0,0,0, audit=0 residual=0 elapsed=0.00954337
+type=2 skeleton=0 L=2 base=1 core=8 patterns=15590 packing=13282 anchorSeed=614 universal=1442 expanded=84862 skipped=62 reject=6468,56610,10,21774,0,0, audit=86 residual=0 elapsed=0.471276
+type=2 skeleton=1 L=3 base=9 core=194 patterns=107904 packing=87624 anchorSeed=6714 universal=13566 expanded=0 skipped=0 reject=0,0,0,0,0,0, audit=0 residual=0 elapsed=1.02994
+type=2 skeleton=2 L=4 base=145 core=951 patterns=64944 packing=53688 anchorSeed=11160 universal=96 expanded=0 skipped=0 reject=0,0,0,0,0,0, audit=0 residual=0 elapsed=0.314498
+type=2 skeleton=3 L=4 base=49 core=497 patterns=40960 packing=28224 anchorSeed=12736 universal=0 expanded=0 skipped=0 reject=0,0,0,0,0,0, audit=0 residual=0 elapsed=0.278961
