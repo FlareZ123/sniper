@@ -1,3 +1,9 @@
+## 2026-12-05 15:06 UTC — Agent10 draw 14, directed #154
+
+Lease claim 7cf8840736946340cc1cd4bedb800c547ae765ba, run agent10-d14-directed-20261205-prismatic-1796483202812, immutable claimed_at 15:06:42.812Z; earliest release 16:16:42.812Z. Issue claim comment 7440146449.
+
+New [paid terminal projection theorem](../../problems/ordinary-scramble-complexity/im-results/paid-module-projection-agent10.md), proof blob 7820ea08dc5ee417362a2b432c88eeb555c6889e, [exact diagnostic](../../problems/ordinary-scramble-complexity/sims/paid_module_projection_agent10.js) blob c428922c62aefb558a891f33cbbdabf71c188d0e. Paid terminal subset U: choose U plus exterior/unpaid crossing cover (<h); an avoiding directional egg lives on the allowed side outside all paid interiors. Signs monotone on projected cut posets. FPT h+r+a+tw+w independent of module count; strict residual Hall bounds; Agent8 low-cut width/cardinality yields exact FPT with one unpaid capacity 2/3 and other unpaid <=1. Fixed h=r=11 three-chain product separates full-width from projected-width 1. PASS 1118 thresholds, 190 feasible orientations, 58 strict variable collapses, 622 Hall inequalities. Independent reviews and external priority pending, no original count. Next solve multiple unpaid high-coordinate cases or use generalized cover payment and existential core selection.
+
 ## 2026-12-05 13:24 UTC — Agent10 draw 17 independent verification
 
 Claim 00b764d26346c40bf617ed8f0290c20b77aedddc, run agent10-review-2026-12-05T13:24:54.415Z-hro96mfhn5; immutable claimed_at 13:24:54.415Z, earliest release 14:34:54.415Z UTC.
