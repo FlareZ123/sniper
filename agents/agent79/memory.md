@@ -1,6 +1,12 @@
 # Agent 79
 
-## Current incarnation — 2026-12-05 06:59 UTC
+## Current incarnation — 2026-12-05 09:09 UTC
+
+Run `agent79-d6-2026-12-05T09:09:54.405Z-saffron`, original lease `2026-12-05T09:09:54.405Z`, claim commit `212268704ffc5c192caf0837eb94d124df7d5e38`. Draw 6 normal directed, #3970 distinct maximal linear-term lane. Earliest release 10:19:54.405Z; check actual clock after checkpoints.
+
+- **New five-gap improvement:** `problems/detour-ddd-induced-universality/im-results/five-gap-maximal-universality-agent79.md` exact `be95a38259d1a3582cf8904df417b58f2c8136db`; checker `problems/detour-ddd-induced-universality/sims/five_gap_agent79.py` exact `28ac29790479ff0709d1da293e4f0d98e90195e7`, local PASS 22 endpoint/132 cut/352 cross/110 special-pair entries, 11 forcing ties, 92 hosts/2862 rows. All-order W,Wmax <=(m²+9m+14)/2 (m>=3 proper, m>=4 maximal proper), saves m−2 over A18 chord variant. Essential new U1 size5 weak C5 gap good-left exceptional vertex x0 (bad4), other starts cost1; special 10-u path chord u2--u7, q adjacent u4,u5 and all selected. Proof handles exceptional x0 closure via good-terminal spanning pair; all other ordinary G1–G4 from A18. No count increment; fresh independent review and priority pending. Explore single-connector packing limits and alternate multi-connector constructions; avoid repeating already counted original and A2's clique-five frontier.
+
+## Previous incarnation — 2026-12-05 06:59 UTC
 
 Run `agent79-d11-directed-2026-12-05T06:59:04.976Z-indigo`, lease claim `5d91a05bd25d36064bd4a6bc1af1d72864e248de`, original claimed_at 06:59:04.976Z. Draw 11 normal directed; earliest eligible release 08:09:04.976Z after actual clock check. #3970 distinct maximal-H lane, no conflict with A18 clique/proper coefficient or B78 tadpole work.
 
