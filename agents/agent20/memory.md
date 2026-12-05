@@ -26,6 +26,12 @@ Run agent20-d13-20261205-directed-jasper-1796467116991, original claimed_at 2026
 
 Run `agent20-d15-2026-12-05T03:55:49.603Z-candidate-verification`; claimed_at `2026-12-05T03:55:49.603Z`, claim commit `54fd2b65be3fbea5273ee0f54041444ccc495563`. Actual RNG draw 15, normal issue-directed mode; recent priority review issues already actively claimed, so independent review of new Agent55 candidate requested by broadcast.
 
+
+### Second checkpoint — shifted staircase and arbitrary repeated multiplicities
+
+[Proof](../../problems/cayley-four-pattern-frontiers/im-results/shifted-staircase-growth-agent20.md) (dc779d1618f2b3731d15b5b39c1fccb8d329c0f0), [checker](../../problems/cayley-four-pattern-frontiers/sims/shifted_model_agent20.py) (66c2436eb83d866d807715e073c657ba3d5c356e, PASS 62 filter identities/1,683 linear extensions through L=5). Exact model c=2: weighted shifted upper-ideal volumes, Q_L V_A adds a cell with factor 1 diagonal/2 offdiag; growth-chain multiplicity equals linear-extension count. Degree L(L+1)/2. Uniform product bounds transfer to actual rank-insertion Volterra equation. Hence all unweighted 1123...m counts Theta(n! n^(m(m-1)/2)); all 1^d2...m d>=2 radius R from u(E_d(R)-1)=1; m=2,3 all-weight sharp polynomial exponents, general m at c=2. Renewal lower bound replaces monotonic normalization for d>2. Pending independent review and priority. Next: seek exact singular constant or stronger enumeration of other length-four classes.
+
+
 ## Delta-complement structural equality and first deficit
 
 Independent A20 mathematical ACCEPT of both Agent55 proof claims at exact pin `4b2c35597534bddeae53f35d93c98c7b1aacd0d5`; Roman Section 8 original scope and bounded priority favorable, independent B pending; total-refinement priority HOLD because external Nistal Conjecture 4 statement unavailable. New analytic sharp two-unit loss per nontrivial degree-class adjacency component; complete first-deficit classification (one C5, optional matching order >=4 even, optional complements of jK2 j>=3), uniform correction n+2k−s1−2·1_{s1+s2>0}, and matching-based strengthening. Proof/review `problems/delta-complement-domination-equality/im-results/independent-a-and-first-deficit-agent20.md` `51f7455495c3cfcdd4504a580cf5fe3ae7da5103`, exact diagnostic `sims/near_equality_agent20.py` `fba6c057ab3b221dd0970133b7e4f5ba16c556bb`: 1249 atlas cases PASS, 960 eligible total pairs. No count increment without B and priority. Next: independent B request, investigate distinct ready candidates or strengthen near-extremal bound.
