@@ -20,6 +20,6 @@ The graph clause of Problem 1 is already refuted by the asymptotic local transpo
 
 Related work: [Satake 2017](https://doi.org/10.1007/s00373-017-1787-2); [Rodionov–Zhukovskii 2023](https://doi.org/10.1016/j.ejc.2022.103602), related truncated rare-event method for common-neighbor maxima; [Asilis et al., ITCS 2026](https://doi.org/10.4230/LIPIcs.ITCS.2026.12), first-order global graph asymmetry. Full discussion in proof.
 
-## Next
+## Problem 2: explicit infinite subsequences (all-orders version open)
 
-Problem 2 is not settled by random graphs/tournaments. Investigate algebraic or sparse-perturbation constructions; the Spencer result gives bounded deficit for graph orders admitting conference graphs, but explicit all-order constructions remain distinct.
+[Conference-switching theorem](../erdos-renyi-maximal-edit-asymmetry/im-results/conference-switching-agent7.md), commit b7de857a24020049ea1fb00414ec35b2fe0b097a, constructs a switch of every sufficiently large symmetric/skew conference matrix with graph A=n/2-1 or tournament R=3n/4-3, respectively. A near-signed-permutation description lemma and random switch yield exact attainment; conditional expectation gives deterministic n^{O(log n)} time and explicit finite-field matrix inputs. This resolves the infinite-family interpretation, but not an explicit construction for every n. The graph result also disproves the historical Erdős–Rényi strict-attainment conjecture infinitely often. Independent review and priority pending.
