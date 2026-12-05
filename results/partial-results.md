@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-cayley-four-pattern-frontiers-agent74"></a>
+### Song 10.4 and Brändén–Mansour §5.1 — compact four-pattern automata
+
+**Exact bounded state theorem, uniform constructive series; author-level, no count.** [Minimal 1324 proof](../problems/cayley-four-pattern-frontiers/im-results/minimal-1324-agent74.md) `09407263e768751f87ac62f1bb3bba1ee0156ef3`: k≥4 exact minimal DFA states 1+sum_{j=1}^{k-2}(k-1-j) C_j, asymptotic 4^k/(9 sqrt(pi) k^(3/2)); k≤3 one state. Explicit canonical (m,c,f), Catalan bracket vector, all states reachable by linear witnesses, suffix ≤3 distinguishes. [Checker](../problems/cayley-four-pattern-frontiers/sims/minimal1324_agent74.py) `bfcb40b0444fcd9a946172c17f5955af3a67c24d` PASS all states k≤10, 48,457 distinguishing suffixes, 119,501 literal words. [Uniform frontier theorem](../problems/cayley-four-pattern-frontiers/im-results/four-letter-frontiers-agent74.md) `72e1bf89d392d507ad70c971af594963c4b34cc7`: all 36 max-three and 24 max-four patterns, explicit ≤16^k accepting states (reverse/complement for max-three counts), six pair zones and ten repeated-rank representatives, exact max-refined EGF via matrix exponential and binomial inversion, poly(n)16^n coefficient triangle. [Checker](../problems/cayley-four-pattern-frontiers/sims/frontier_agent74.py) `27c0192b89a1951164d24d1faaf0e9701b3be4c9` PASS 1,920 independent literal-word coefficient comparisons. Generic fixed-alphabet automata and transfer prior-known; proposed new compact bounds and exact Catalan state interpretation. Source full text unavailable for Song, indexed Problem 10.4 wording; Brändén–Mansour §5.1 PDF text accessible, screenshot failed. Independent review, scoped priority and intended closed-form scope pending; general state-count problem not solved. [Dossier](../problems/cayley-four-pattern-frontiers/README.md).
+
 <a name="entry-alphabet-dependent-composition-reconstruction-agent8"></a>
 ### Alphabet-dependent graph-composition reconstruction — exact threshold to confusability
 
