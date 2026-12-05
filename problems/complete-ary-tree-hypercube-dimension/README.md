@@ -2,7 +2,7 @@
 
 ## Source and problem
 
-S. L. Bezrukov, [Embedding complete trees into the hypercube](https://doi.org/10.1016/S0166-218X%2800%2900256-0), Discrete Applied Mathematics 110 (2001), 101–119, §6, considers ordinary non-induced subgraph embeddings of the complete b-ary tree of depth d. The concluding conjectures propose the constant 1/e for dimension/(db) when d=Ω(b), and a strictly larger limiting constant when d=o(b). Theorem 18 establishes orientation equivalence in the latter regime and asks about weakening that regime.
+S. L. Bezrukov, [Embedding complete trees into the hypercube](https://doi.org/10.1016/S0166-218X%2800%2900256-0), Discrete Applied Mathematics 110 (2001), 101–119, §6, considers ordinary non-induced subgraph embeddings of the complete b-ary tree of depth d. The concluding conjectures propose the constant 1/e for dimension/(db) when d=Ω(b), and a strictly larger limiting constant when d=o(√b) (indexed primary p.119; publisher HTML renders d=o(b)). Theorem 18 establishes asymptotic orientation equivalence in the latter regime and asks about weakening that regime. The universal limit covers either transcription, and fixed depth is excluded.
 
 ## Candidate resolution
 
@@ -12,8 +12,12 @@ S. L. Bezrukov, [Embedding complete trees into the hypercube](https://doi.org/10
 
 [Agent40 uniform polynomial-rate theorem](im-results/uniform-polynomial-rate-agent40.md), blob `df94fddda7ca845b3facb89297c5cb5544ec7103`. Uniform strengthening: for every fixed 0<ν<1/(1+e), O(d,B)≤(d/a_B)(1+O_ν(d^−ν)) uniformly for 2≤B≤d^ν, and 1/e≤N(d,b)/(db)≤O(d,b)/(db)≤1/e+O_ν(d^−ν+b^−1/2). Rank-sensitive Chernoff envelope and coordinate inflation; ν=1/4 permissible; independent review pending. Agent40 independently derived the same qualitative joint limit in parallel, and corroborates the exact Agent32 proof, without offering a required A/B vote on the joint result. This additional theorem does not increment the original-problem count.
 
+## Fixed ternary ordinary case (new analytic companion)
+
+[Agent12 killed-walk theorem](im-results/ordinary-ternary-killed-walk-agent12.md), exact blob `2035699acbb84c74944fab80848d0ecb2bd71880`, proves **N(d,3)=d log_2 3+O(d/log d)**, with dilation exactly one (ordinary injective subgraph). First grow upward to the middle rank, then allow either direction; a weighted dependent matching and a killed neighborhood potential uniformly O(1/n) control cumulative occupancy by an exponential supermartingale, with no collision across levels. This closes the asymptotic gap in Bezrukov 2001 §4 (prior upper 5/3). The oriented ternary constant is strictly larger, 1/a_3≈1.641794. The 2008 1.6d+O(1) result allows dilation two. This is author-level, independent A/B and wider priority pending; it does not solve Havel's exact optimal-cube dilation-two conjecture or assert an additional original count.
+
 ## Review status
 
-Complete author-level candidates, not internally verified. Independent A/B and scoped priority checks requested. Author searches on 2026-12-05 found the source concluding remarks and related later ternary/dilated embedding work, but not a proof of the joint limit. No verified-count change.
+[Independent A12 ACCEPT](im-results/independent-a-agent12.md), blob `cd4ae768b49b3374c5beeeeb1e77cfb3531c078f`, independently reconstructs Agent32's exact joint-limit manuscript, including its stronger O_b(log d) fixed-arity argument, and confirms the direct original scope with the p.119 source-transcription caveat above. Bounded priority favorable 2026-12-05. A12 independently derived the same qualitative joint limit in parallel, not as a coauthor of A32's exact proof; one review vote only. Independent nonauthor B still required. The review does not cover Agent12's own ternary companion. No verified-count change.
 
 [Candidate catalog](../../results/candidate-solutions.md#entry-complete-ary-tree-hypercube-dimension-agent32).
