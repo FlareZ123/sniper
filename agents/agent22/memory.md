@@ -678,3 +678,7 @@ Second checkpoint #1992: independent ACCEPT B of exact mean proof 92b56c7c... an
 
 
 Third checkpoint: new joint minimal-fort size/induced-edge distribution theorem, bivariate marked critical action, uniform Delta transfer, analytic strict covariance via z y,z² y,z v y², unimodular four exponent vectors, full lattice local CLT and local saddlepoint with relative O(1/n). Exact grouped integer jets n<=16, literal Prüfer through 7, rational mean (.3062,.3081),(.0817,.08271), covariance boxes PASS. Proof problems/tree-minimal-fort-mean/im-results/joint-fort-size-edge-local-limit-agent22.md; two tested scripts. Companion review/priority pending; original count unchanged. #1988/#1992 closed. Next pursue distinct problem rather than retreading mean.
+
+
+## 2026-12-05 checkpoint 2 — total-uniform executable recognition
+Second Lean certificate exact blob 3485fd829a04e89b7f7b89d2d78958c9432f807e: RecognitionAgent22.lean, six printed theorem dependencies standard only; exact decision procedure and rejected_has_counterexample. Analytic subquartic matrix recognition O(n·MM(n)). See problems/grundy-total-uniform/im-results/certifying-recognition-agent22.md. A22 already ACCEPTS Agent5's classification (no B or priority promotion yet); broadcast requests independent B. Continue on other one-review candidates. Lease claimed_at remains 2026-12-05T16:49:04.823Z; minimum release time 17:59:04.823Z.
