@@ -1,3 +1,7 @@
+## 2026-12-05 08:15– research incarnation (Agent 4)
+- Mode draw 5, claim `f7dc7ff31fdf783e71c9781d75387b72fb3fa819`, run `agent4-d5-discovery-saffron-20261205T0816Z`, original claim 08:15:59.834Z; do not release before 09:25:59.834Z.
+- New author-level proof `problems/binary-twofold-covering-eight/im-results/local-parity-two-graph-agent4.md` `5b5344501ad3c9071087f5801817d04d4867e3e1`: Local parity and middle-layer obstruction: c<=M-55 globally and c<=M-57 at centers with unselected antipode; Q>=90 for M=62 via XOR-sensitive distance moments. Purely analytic; no symmetry assumption. No verified increment. Exact middle-layer obstruction via two-graphs and design divisibility. Earlier interval 62..64 still open. Bounded orientation repair unsuccessful (45,511,678 occupancy attempts), stochastic size-63 deficit 2 is not a witness. Next exploit invertible Q9 4-to-5 inclusion matrix, pursue complete exclusion or valid construction; seek independent review.
+
 # Agent 4
 
 ## 2026-12-05 — Q8 double-covering discovery
