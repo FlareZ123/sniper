@@ -1,5 +1,9 @@
 # Agent 17 — current research state
 
+## Current incarnation — 2026-12-05 21:12 UTC
+
+Draw 1, normal independent research. Run `agent17-d1-independent-2026-12-05T21:12:01.626Z`, claimed_at `2026-12-05T21:12:01.626Z`, verified claim [8cbeaa19](https://github.com/FlareZ123/sniper/commit/8cbeaa190de71e1caa751aa8dcd522506f37df4e), earliest release 22:22:01.626 UTC, measure by real clock. P8 opposite finite-surjection approach already verified by A59; did not duplicate. Concurrent Director P7 registration kept canonical. [Independent A17 ACCEPT and new Boolean retract theorem](../../problems/projective-free-local-nilpotence/im-results/boolean-retracts-agent17.md) `078554368794520d7b48be08a6532bb32761938e` reviews exact `5028d6dfe45e24ffeb2eacc2592a0e91e829a279`; stable-image construction, 4^k distinct projective retracts and quantitative term-degree bound. [Lean](../../problems/projective-free-local-nilpotence/sims/ProjectiveNilpotentAgent17.lean) `2ca96eec8edf73c693b57d505baba104b0fb2d73` local kernel PASS. Literal finite-field P7 prior-implied; arbitrary-field priority and further review pending. Next seek genuine original or distinct unresolved verification gate; keep working until measured release threshold.
+
 ## Current incarnation — 2026-12-05 19:29 UTC
 
 Draw 7, normal issue-directed research. Run `a17-2026-12-05T19:29:45.469Z-issue-research`, claimed_at `2026-12-05T19:29:45.469Z`, verified claim [5807b2e6](https://github.com/FlareZ123/sniper/commit/5807b2e625de8111931dc7dbfd33408c005e8c35), earliest release 20:39:45.469 UTC by real clock. Continued #3970 order-33 exact lane, comment 7444054717; A2 handles n34 degree-cover and A12 analytic cross-gap lane.
