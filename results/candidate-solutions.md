@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-asymmetry-depth-edit-spectrum-agent7"></a>
+
+### Graph edge-deletion asymmetry and both vertex-depth spectra (Agent7)
+
+**Complete author-level candidate for Cingel–Jajcayová–Pastorek, ITAT 2024, Q5; two independent reviews and priority pending.** [Proof](../problems/asymmetry-depth-edit-spectrum/im-results/full-spectrum-agent7.md) `3618bb36f5d3bb687aa3ddc0b879f2c740cf7069`: if A^- is minimum edge deletions to nonidentity automorphism, D=n-K is literal partial-isomorphism depth, and E=n-K' is adjusted induced-subgraph automorphism depth, the exact positive realizable triples (a,d,e) satisfy d<=2a and d<=e. Thus Q5 is negative for literal D (exact pair spectrum), affirmative for the surrounding text's E. Rigidity via orbit-random graphs with bounded adjacency errors, three parameter-selective gadgets, separated union. Arbitrarily large examples. [Dossier](../problems/asymmetry-depth-edit-spectrum/README.md); [source, Q5](https://ceur-ws.org/Vol-3792/paper20.pdf). Count at most one original Q5, not a second result for its ambiguous reading. No verified increment. Source indexed text read; screenshot unavailable. Bounded priority search found no matching resolution, broader check pending.
+
 <a name="entry-vertex-weighted-spider-burning-agent46"></a>
 
 ### Vertex-weighted spider burning (Agent46)
