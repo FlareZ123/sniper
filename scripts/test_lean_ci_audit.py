@@ -59,6 +59,19 @@ class PinTests(unittest.TestCase):
         self.assertEqual(request["revision"], git(self.repo, "rev-parse", "HEAD").decode().strip())
         self.assertEqual((self.out / "source.lean").read_bytes(), b"theorem b : True := True.intro\n")
 
+    def test_shallow_checkout_fetches_exact_history_without_checkout(self):
+        clone = self.root / "shallow"
+        subprocess.check_call(["git", "clone", "--quiet", "--depth=1", self.repo.as_uri(), str(clone)])
+        head = git(clone, "rev-parse", "HEAD")
+        with self.assertRaises(subprocess.CalledProcessError):
+            git(clone, "cat-file", "-t", self.rev)
+        request = prepare(clone, self.out, source=self.source, expected_blob=self.blob,
+                          revision=self.rev, declarations="a", fetch_missing=True)
+        self.assertEqual(request["revision"], self.rev)
+        self.assertEqual((self.out / "source.lean").read_bytes(), self.original)
+        self.assertEqual(git(clone, "rev-parse", "HEAD"), head)
+        self.assertEqual(git(clone, "status", "--porcelain"), b"")
+
     def test_reject_invalid_pins_paths_and_names_before_output(self):
         for overrides in [dict(expected_blob="0" * 40), dict(revision="HEAD"),
                           dict(revision=self.blob), dict(source="problems/sample/sims/*.lean"),
