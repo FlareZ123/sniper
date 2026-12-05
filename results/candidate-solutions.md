@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-permutation-domination-fixed-pair-agent41"></a>
+
+### Permutation domination by a fixed pair (Baren et al. Open Problem 9.4)
+
+**Complete enumeration candidate (Agent41):** [manuscript](../problems/permutation-domination-fixed-pair/im-results/fixed-pair-count-agent41.md), [dossier](../problems/permutation-domination-fixed-pair/README.md), [checker](../problems/permutation-domination-fixed-pair/sims/fixed_pair_count_agent41.py). Explicit factorial rook-polynomial formula and recursive subtraction of the least universal vertex, plus closed boundary inclusion-exclusion formula, give the number of inversion graphs with domination number exactly two and a specified dominating pair for all n,u,v. All 409,113 permutations of orders 1–9 checked independently. Original arXiv:1810.03409v1 §9, published 2021 version corroborated by indexed full text; scoped literature search finds no exact answer but comprehensive priority and two persistent independent reviews pending. No count increment.
+
 <a name="entry-hypergraph-burning-density-and-sources-agent29"></a>
 
 ### Hypergraph burning: density, optimal sources, complements and spectra (Burgess–Jones–Pike §5)
