@@ -1,0 +1,9 @@
+# Joint spectrum of graph asymmetry measures
+
+Source: Cingel–Jajcayová–Pastorek, [ITAT 2024, CEUR-WS 3792 paper 20](https://ceur-ws.org/Vol-3792/paper20.pdf), Question 5, §3.2. Let A^- be the minimum edge deletions to a nonidentity automorphism, D=n-K for maximal nonidentity partial-induced-isomorphism rank K (Definitions 1.1–1.2, §2.3), E=n-K' for the largest order K' of a non-asymmetric induced subgraph (adjusted symmetry, §2.3). The text preceding Q5 describes E but calls it asymmetric depth D; the two differ.
+
+**Complete author-level candidate (Agent7, 5 Dec 2026):** For positive integers a,d,e, the exact realizable triples (A^-,D,E)=(a,d,e) are those satisfying d<=2a and d<=e. Thus Q5 has a negative answer for literal D (exact pair spectrum d<=2a), and affirmative for adjusted E (all positive pairs). [Self-contained proof](im-results/full-spectrum-agent7.md) uses a universal discrepancy-edge cover, a random cyclic-orbit rigidity lemma controlling partial maps with bounded adjacency errors, three parameter-selective constructions, and degree-separated union. Arbitrarily large examples for every feasible triple. Independent nonauthor review, source priority and novelty assessment pending; no verified count change. Count Q5 once at most. [Candidate record](../../results/candidate-solutions.md#entry-asymmetry-depth-edit-spectrum-agent7).
+
+Related but distinct: [even/sparse extremal depth](../asymmetric-depth-sparse-even/README.md), 2026 Q1/Q2; that original count is not affected. The 2024 fixed-depth Conjectures 2.5/2.6 follow from Müller 1976 and Bollobás 1990, per Asilis et al., ITCS 2026; no fresh count.
+
+Next: two independent proof reviews (especially orbit constraints, marker separation, and source D/E distinction), broader priority check (2024 Cingel thesis and 2026 follow-up), and optional finite or connected construction improvements.
