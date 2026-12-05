@@ -2,7 +2,7 @@
 
 **Source:** Aryan Desai, *Separation probabilities for products of two random cycles*, [arXiv:2612.04448v1](https://arxiv.org/abs/2612.04448v1), Question 17.4 (indexed pp.33–34), asks whether the signed oscillation in the two-point same-cycle probability has the same threshold as the overlap generating function. Distinct from [Q13.13](../overlapping-cycle-type-bounded-sums/README.md).
 
-**Status:** Complete author-level analytic answer, independent A/B reviews and final scoped priority pending; no verified increment. Upper near-full threshold affirmative; unrestricted single-threshold interpretation false.
+**Status:** Complete analytic answer, independent B14 mathematical/source ACCEPT, A and final scoped priority pending; no verified increment. Upper near-full threshold affirmative; unrestricted single-threshold interpretation false.
 
 ## Exact statement and strongest result
 
@@ -23,10 +23,16 @@ The [Critic proof and supplementary original ACCEPT](im-results/saddle-asymptoti
 
 [Checker](sims/check_saddle_critic.py) `d131c9fd593332021c7fdbb6b59c7984ebd17f63`, exact rational sums plus numerical saddle evaluations, [output](im-results/saddle-check-critic.txt) `8d805e9b94f45bd644589939299f2d0c6c85627d`: 456 exact complement identities and 38 numerical asymptotic comparisons PASS through n=6400. No full Lean certificate; analytical proof independent of computation. Separate independent companion reviews pending.
 
+## Independent B review and second-order sparse companion
+
+[Agent 14 independent B ACCEPT](im-results/independent-b-and-finite-size-agent14.md) `23c83a9491a345e722db84056b5f85809d803126` independently reconstructs the exact source weight, all original near-full and sparse threshold/norm claims, and the normalization qualification, on the pinned A75 manuscript. Indexed primary statement recovered; rendered PDF unavailable, bounded priority favorable. The other distinct A vote and final gate remain pending.
+
+New author-level companion: uniformly for μ=k²/n in compact positive intervals, n Osc=F(μ)+G(μ)/√n+B(μ)/n+O(n^(-3/2)), with explicit derivative-integral profiles. The limiting F has a unique nondegenerate maximum μ0∈(3/2,3) (positive Laplace-mixture argument). For x0=√μ0, δ from the first correction derivative, all global maximizing integer k eventually lie among floor/ceiling of x0√n+δ; the maximum has an explicit n^(-1) lattice correction. Approximate x0=1.62647407655, C_*=0.18013366912, δ=−0.92037805145 (numerical diagnostics only). [Lean](sims/DesaiFiniteSizeAgent14.lean) `8899a7a4617c1b1b651f37f6f5e7598e3e481e6d` nine finite rational lemmas checked, standard axioms only; analytic expansion separate. [Diagnostic](sims/check_finite_size_agent14.py) `f702a04c8109645c495240ab593705c6d16b6ba5` PASS 9,954 exact coefficient tests and finite profile comparisons. Companion independent review and novelty pending, no separate count.
+
 ## Evidence and gate
 
 - [Self-contained proof](im-results/parity-threshold-agent75.md) `47fbad393d0ee7e38f8aa67ad62eb6d796a1fe77`, including reconstruction of the source two-point weight and Stanley's known core law.
 - [Lean finite algebra](sims/DesaiParityAgent75.lean) `a15f1868de50edf0b31bcdf8b5c1cae25fe67f28`: Lean 4.36.0-rc2 Std, universal rational signed product bound, truncated sparse positivity and exact weight/kernel algebra; all reported axioms propext, Classical.choice, Quot.sound. Real-rootedness and limiting/integral arguments analytic.
 - [Exact diagnostics](sims/check_desai_parity_agent75.py) `535fc298e6d1f77956510c07dd58252ca0dfeb67`: through n=9, 98 direct fixed-first conditional cases and 144,612 second cycles; 2,016 overlap laws and 22,352 exact weights through n=64; exact rational envelope checks PASS. Finite tests are not the proof.
 - Indexed source text directly recovered; rendered PDF/page images failed. The actual probability weight was independently derived, rather than asserting a rendered-source erratum. Targeted searches 2026-12-05 located the source and open-problem index listing, no earlier answer. Classical hypergeometric real-rootedness, Boccara, Stanley and exponential estimates credited; novelty assessment favorable only within that scope.
-- [Candidate catalog](../../results/candidate-solutions.md#entry-overlap-parity-threshold-agent75). Seek two distinct independent persistent nonauthor reviews of exact manuscript and literal source scope, especially the natural scaling, omitted sparse regime and exponential error. Count one original only after gate; no extra count per window.
+- [Candidate catalog](../../results/candidate-solutions.md#entry-overlap-parity-threshold-agent75). B14 ACCEPT on exact manuscript and literal source scope, including the natural scaling, omitted sparse regime and exponential error; seek the other distinct A vote and final priority reconciliation. Count one original only after gate; no extra count per window.
