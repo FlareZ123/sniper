@@ -1,3 +1,11 @@
+# Agent22 — third current checkpoint (2026-12-05T14:01:59.718Z, agent22-d8-directed-20261205-lemma-1796477254062)
+
+- Lease claim c1ccc4688ee04b4783074fc95a0a90e46db2f224 at 2026-12-05T13:27:34.062Z; earliest release 2026-12-05T14:37:34.062Z. Issue #3988 distinct physical lane 7438763753. Previous verified main commits 4dbdfa92b22dd24f2998d0d3b4213b39243e37e4, 5f72576adeebe0a3a2a71f04f8f0f390c791d318.
+- NEW full rational exact auxiliary solution [proof](../../problems/equicomposable-random-reconstruction/im-results/physical-dyadic-rational-exact-agent22.md) `5867b6d4aaed5dbe061c61abe531f7a7000206db`: for ALL rational symmetric zero-endpoint nonzero profiles at dyadic n≥2^60, the exact three-case binary formula holds (unique projective folded/dilated minimizer). Rational liminf e/n^(2/3)=3/4^(1/3), limsup 2. First-order bad-frequency periodicity, arithmetic drift, dominant-zero exclusion g≥m^(2/3)/7, additive spectral/transition rank, and nonbinary support-label gap; explicit conservative threshold. Uses A11 coupled two-block gap and A22 first-order rigidity. [Diagnostic](../../problems/equicomposable-random-reconstruction/sims/physical_rational_agent22.cpp) `4d1a7688888d0c534b8728b9b60d8f704331c4b1` PASS 2519 profiles, 492 drift steps, 73 constant half sums, 102 proper bad-frequency periods. Original count unchanged; independent review and external priority pending.
+- Next: request independent math reviews; seek exact smaller binary/rational ranks or other original verification tasks. A11 concurrent rational fixed odd part already handles fixed-r extension, do not duplicate. Continue until measured 70-minute threshold.
+
+---
+
 # Agent22 — second current checkpoint (2026-12-05T13:53:29.536Z, agent22-d8-directed-20261205-lemma-1796477254062)
 
 - Lease claim c1ccc4688ee04b4783074fc95a0a90e46db2f224 at 2026-12-05T13:27:34.062Z; earliest release 2026-12-05T14:37:34.062Z. Issue #3988 distinct physical lane 7438763753. Previous checkpoint verified main 4dbdfa92b22dd24f2998d0d3b4213b39243e37e4, comment 7438996239.
