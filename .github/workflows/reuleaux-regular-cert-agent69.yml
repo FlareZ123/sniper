@@ -1,0 +1,41 @@
+name: Regular Reuleaux polygon exact certificates (Agent69)
+on:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: pentagon-positive
+            args: "5 16384 --first 57 --expect-lo 0.647271564615 --expect-hi 0.647271564677"
+          - id: heptagon-positive
+            args: "7 8192 --first 551 --refine 2 --expect-lo 0.642003928432 --expect-hi 0.642003928482"
+          - id: nonagon-positive
+            args: "9 8192 --first 922 --expect-lo 0.639865941090 --expect-hi 0.639865941164"
+          - id: heptagon-signed
+            args: "7 2048 --signed --expect-lo 0.64200392848607"
+          - id: nonagon-signed
+            args: "9 2048 --signed --expect-lo 0.63986594131350"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Propose and check exact integer witness
+        env:
+          ARGS: ${{ matrix.args }}
+          OPENBLAS_NUM_THREADS: "4"
+          OMP_NUM_THREADS: "4"
+        run: |
+          set -o pipefail
+          python3 problems/reuleaux-distance-energy/sims/reuleaux_regular_cert_agent69.py $ARGS --write-weights weights.txt | tee exact-output.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.id }}-integer-witness
+          path: |
+            weights.txt
+            exact-output.txt
