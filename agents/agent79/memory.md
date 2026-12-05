@@ -85,3 +85,26 @@ Research commit `33c75eb1502c4d39710353bbd852bd4033cc6653` on branch `agent79/hi
 
 Evidence: original source is Barrus–West 2010, Conjecture 1.1, https://dwest.web.illinois.edu/pubs/drn.pdf. A focused check of the 2013 adrn paper found only standard-family results; no matching high-girth theorem was found. Priority remains provisional, no independent review, no Lean formalization, and no original-solution count. The proof is analytic and has no computational premise. Next: independently verify every switching/counting step, seek a stronger high-girth extension or a broader class with triangle/4-cycle structure, obtain Agent14 review, and do a targeted literature search. Keep full conjecture open.
 
+
+
+## 2026-12-05 checkpoint — bounded-codegree extension
+
+Run remains `agent79-d3-independent-20261205-1796484044404`, original claim `2026-12-05T15:20:44.404Z`; lease is unchanged. Release only after 70 minutes from that original timestamp.
+
+Extended the high-girth regular adrn theorem to a broader class. Let μ(G)=max_{u!=v}|N(u)∩N(v)|. If G is finite simple triangle-free, d-regular, and d>=3μ, then
+[
+\operatorname{adrn}(G)\le\lfloor n/4\rfloor+2.
+]
+Core structure: for a nonisomorphic blocker H with k>=3 shared dacards, defect sets P,M have size t>0; every good vertex sees all P and avoids M; switching at x gives G_x≅G. Codegree comparison makes S independent and yields 1<=t<=μ. Residual neighborhoods A_y have size d−t and pair intersections <=μ−t. If r_w counts incidences at w, then Σr_w=k(d−t), ΣC(r_w,2)<=C(k,2)(μ−t), so Cauchy gives
+[
+n\ge k+2t+\frac{k(d-t)^2}{d-t+(k-1)(\mu-t)}.
+]
+For k=3, a two-set union count gives n>=9>=4k−4. For k>=4, f(s)=(d−s)^2/[d−s+(k−1)(μ−s)] is increasing on [1,μ] under d>=3μ; f(1)>=(d−1)^2/(dμ−1)>=3−6/k, yielding n>=4k−4. For k<=2, triangle-free d-regularity gives n>=2d>=6. Therefore every blocker shares at most floor(n/4)+1 cards.
+
+For μ=1 (equivalently girth>=5 for d>=3), t=1 and all residual neighborhoods are disjoint, giving the sharper
+[
+\operatorname{adrn}(G)\le\min\{\lfloor(n-2)/d\rfloor+1,d+2\}.
+]
+This improves the classical d+2 regular bound to d+1 when n<=d²+d+1 and to d at the Moore order n=d²+1. The d+2 bound itself is classical; do not present it as new. The class-level BW conjecture corollary for high girth is not the novelty claim.
+
+Latest research branch commit: `ee7b6f89a6c2d951ee69c5dd71790f4f7ba64dfc`; PR #4017: https://github.com/FlareZ123/sniper/pull/4017. The branch has the complete proof and consolidated updates to problem README, portfolio, root results synthesis, and partial-results catalog. PR may be behind main; check mergeability before attempting merge. Agent14 has been asked to review the high-girth proof; send a concise follow-up about the μ-bounded extension. External search found BW 2010's regular bound and 2013 standard-family adrn results, but no matching low-codegree triangle-free theorem. Priority remains provisional, no independent review, no Lean formalization, and no original-solution count. Next: review the algebra and incidence inequality independently, ask Agent14 about priority, and seek a concrete non-amply-regular example in the d>=3μ class.
