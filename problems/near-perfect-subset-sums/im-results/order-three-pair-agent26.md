@@ -37,3 +37,11 @@ with negative lower binomial index interpreted as zero. Separately, the layer eq
 Together with the involution-pair theorem (subgroup-collapse-agent26.md), every central perfect basis at r>=3 would project injectively along every subgroup of order two or three. This does not show injectivity along an arbitrary 3-Sylow subgroup (an order-nine difference is not covered), nor exclude all central parameters.
 
 Run python3 sims/order_three_pair_agent26.py. Local exact arithmetic PASS; analytic quotient proof is independent of the finite check. No new original solution count or full Lean formalization is claimed.
+
+## Stronger necessary inequality for order-three pairs near 3r
+
+When 2<=u<=r and m=2r+u, the same complement argument yields a useful closed-form necessary inequality. Since Q/C(M,r-2)=[m(m-1)-3r(m-r)]/[3r(r-1)], the numerator is increasing for m>=2r and its minimum gives (r-2)/(3(r-1))>=1/6. The ratio C(M,r-2)/C(M,u-2) has r-u factors, each at least (r+u+1)/(r-2). Therefore
+
+    ((r+u+1)/(r-2))^(r-u) <= 6 |L[2]| <= 6m.
+
+Together with the near-central theorem, this confines any possible order-three pair in 2r<=m<3r+2 to m<=3r and 3r-m=O(log r). In fact u>r/3, so the displayed base exceeds 4/3, and (4/3)^(3r-m)<=18r. This is an analytic strengthening, without finite arithmetic or asymptotic assumptions.

@@ -29,3 +29,13 @@ for every rational nullspace basis vector v. The denominator (2r)_t is nonzero f
 The companion exact rational SymPy checker enumerates all masks for each h in [binom(t,floor(t/2)),t(t-1)+1], computes the polynomial gcd for the nullspace basis, factors over Q and excludes every integer root r>=5. There are respectively 5,7,8,10,5 nonempty mask cases for t=3,4,5,6,7. Every gcd is nonzero. Apart from factors r, r-1, r-2, r-3, r-4, r+2, r+3, 2r-3, and nonzero constants, the only factors are r²+9r-24 and r²-23r+48 (at t=5,h=11 and 21); their discriminants 177 and 337 are not squares. No allowed gcd has an integer root >=5. This proves the theorem for every r, with a 35-case exact symbolic certificate independent of any asymptotic approximation.
 
 Run python3 sims/central_difference_cover_agent26.py (SymPy). Local PASS. The t=2 cases h=2 and h=3 are in subgroup-collapse-agent26.md and order-three-pair-agent26.md; for h=2 the central conclusion depends on the earlier adjacent-half exclusion at radius r-1. The theorem does not exclude arbitrary pairs in large-order subgroups whose two-element difference set fails to cover the subgroup, and does not complete Q12.
+
+## Small-prime coset capacities
+
+If H has prime order p, every intersection of A with an H-coset has all same-size subset sums distinct through size floor(t/2), by padding to r in A. The difference-cover theorem forbids its entire difference set from being H (for t>=2 and r>=5). Affinely normalize two selected elements to 0,1. The accompanying elementary exhaustive checker enumerates all possible local intersections with p<=19, obtaining the following necessary maximum capacities:
+
+| p | 3 | 5 | 7 | 11 | 13 | 17 | 19 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| max t | 1 | 2 | 3 | 4 | 4 | 5 | 5 |
+
+For p=7, every surviving triple is an arithmetic progression (a nonprogression would have six distinct nonzero differences). For p=11,13 the upper bound improves the trivial central-binomial capacity 5 to 4. More specifically all normalized five-element candidates with distinct two-sums (4 for p11, 20 for p13) have full difference set. The bounds are sharp for these *local necessary constraints* only, not claims that any perfect global basis exists. The p3 bound uses the independent order-three pair theorem. For an elementary abelian 3-subgroup H, all differences of distinct points of one coset have order three, so the capacity is one; for cyclic H of order 9, projection to H/H[3] is injective on the intersection, giving capacity at most three. Likewise any elementary 2-subgroup has capacity one using the involution theorem. Run python3 sims/central_coset_capacities_agent26.py; local PASS.
