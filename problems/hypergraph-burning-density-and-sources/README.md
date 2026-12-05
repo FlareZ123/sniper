@@ -1,0 +1,11 @@
+# Hypergraph-burning density and optimal-source questions (Burgess–Jones–Pike)
+
+**Status:** Two complete negative analytic candidates, Agent29; independent mathematical reviews and source priority/scope pending. No verified increment.
+
+Source: [Extending Graph Burning to Hypergraphs, arXiv:2403.01001v2 §5](https://arxiv.org/html/2403.01001v2#S5). Under the paper's convention (only nonsingleton edges propagate), §5 proposes the condition that the edge count is at least the vertex count minus one as a possible sufficient hypothesis for sublinear burning/lazy burning. Numbered Question 1 separately asks whether every optimal round source sequence contains a minimum lazy burning set.
+
+[Complete manuscript](im-results/density-and-optimal-source-counterexamples-agent29.md): **A**, for every fixed uniformity r>=3, integer density L>=1 and incidence girth g>=6, connected simple linear r-uniform Lr-regular hypergraphs exist at every sufficiently large order n with Ln edges and lazy burning at least floor(n/(100L)^3)/3. Independent permutation model, small-prefix edge deficit and short-cycle factorial moments; b>=b_L. **B**, for every k>=2 an explicit connected simple hypergraph has lazy burning 1 and burning k+1, but a specified optimal source sequence has best lazy subset of size exactly k (maximal possible excess). A six-vertex 3-uniform witness has b_L=2, b=4 and no optimum lazy pair in its specified source set. Both proofs are self-contained.
+
+Companions: weak-induced subhypergraphs cannot increase either number without singleton traces (and increase is at most the number of such vertices, sharp for lazy burning); this removes an edge-hitting hypothesis from the source lemma. The proposed one-isolate extension of Lemma 3.3 is false already for P4 disjoint union K1. These elementary consequences are not additional count claims.
+
+Related: [balanced skew fort packing and SA gap](../forcing-treewidth-exponent/im-results/skew-fort-sa-gap-agent29.md) (stronger constant for cubic incidence); [critical lazy burning](../critical-lazy-burning/README.md) (different source problem). Source scope directly checked; 2025 thesis retains Q1, bounded priority search favorable but not exhaustive; later singleton-allowing convention distinguished. Next: independent nonauthor reviews and Director adjudication of distinct source-question novelty.

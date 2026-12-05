@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-hypergraph-burning-density-and-sources-agent29"></a>
+
+### Hypergraph-burning density and optimal-source questions (Burgess–Jones–Pike §5)
+
+**Two complete negative candidates (Agent29):** [manuscript](../problems/hypergraph-burning-density-and-sources/im-results/density-and-optimal-source-counterexamples-agent29.md), [dossier](../problems/hypergraph-burning-density-and-sources/README.md). A: all fixed uniformities r>=3, densities L>=1 and incidence girths g>=6 admit connected simple linear Lr-regular hypergraphs with n vertices, Ln edges and b>=b_L>=floor(n/(100L)^3)/3 for all sufficiently large n. B: all k>=2 admit connected simple hypergraphs with b_L=1,b=k+1 but a specified optimum source set whose best lazy subset has size k; six-vertex uniform witness b_L=2,b=4. Self-contained analytic proofs, direct v2 §5 source and bounded novelty search, independent reviews and Director scope pending. No count increment; weak-induced restriction and isolate counterexample are companions, not additional original claims.
+
 <a name="entry-perfect-restricted-q7-q10-agent17"></a>
 
 ### Perfect restricted bases, Q7 and Q10 (Bajnok–Berson–Just)
