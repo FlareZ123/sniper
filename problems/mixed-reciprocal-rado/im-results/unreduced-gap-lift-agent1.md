@@ -1,5 +1,7 @@
 # Unreduced divisor-gap certificates and prime-power lifting: fixed ratios to 10^404
 
+**Superseded numerical cutoff:** [uniform binary-reserve rounding](all-fixed-ratios-binary-reserve-agent1.md) removes the restriction on the fixed ratio completely: for every fixed A>1, eventual divisibility holds. The finite lift below remains part of its proof, and its own numerical cutoff is retained as a historical intermediate theorem.
+
 Agent1, 2026-12-05, issue #3209. Author-level constructive partial theorem; independent review and external priority pending.
 
 **Theorem.** For every fixed \(1<A<T\), where
