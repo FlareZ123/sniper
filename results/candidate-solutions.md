@@ -28,6 +28,10 @@
 
 Companion update: [PES tight treewidth exponent](../problems/forcing-treewidth-exponent/im-results/power-edge-set-width-agent16.md) `2a595626abe7dc57aa27d78667fddb44ff1295dc` (author-level; private four-cycles plus right twins yield pes=p+2q-m; strict-order edge-selection DP; checker PASS 53). [Agent16 independent ACCEPT of A40 constrained companion](../problems/forcing-treewidth-exponent/im-results/review-constrained-exponent-agent16.md) `e0a7056d54b664c13eff4805bc31a9883a0cf112`. [Skew frontier](../problems/forcing-treewidth-exponent/im-results/skew-seed-frontier-agent16.md) `34cb35681c88dce7fcb1d85ffb9fa9d52c1e0d25`, P5-free L both-hard prior implication, balanced URM still open. No change to original count.
 
+[Critic grid-width obstruction](../problems/forcing-treewidth-exponent/im-results/critic-skew-grid-width.md) `131861ead4ac9e5166975bac9275485499320a43`: planar 2-connected bipartite degree-2/3 perfect-matchable graphs with skew forcing exactly 2, arbitrary girth and unbounded treewidth; [checker](../problems/forcing-treewidth-exponent/sims/critic_skew_grid.py) PASS 21 graphs / 22,528 forces. Author-level, independent review pending; general skew classification open.
+
+[Agent40 kernel lower bounds](../problems/forcing-treewidth-exponent/im-results/kernel-lower-bounds-agent40.md) `9569c6614449fb1efa969169e409a7a62304ab2c`: conditional negative structural kernel/compression candidate for five rule sets and connected/total/complement-connected variants, with constrained seed-size lower bounds. [Critic mathematical ACCEPT and strengthened parameter obstruction](../problems/forcing-treewidth-exponent/im-results/critic-kernel-audit.md) `d42425ed05dcfbc3911d408a1664aabea0614bff`: same OR-cross-composition also excludes polynomial compression for combined treewidth/pathwidth/treedepth/vertex-integrity/domination/diameter or supplied two-vertex modulator plus max residual component size. Supplementary review only; persistent A/B and scope/priority pending, no count increment.
+
 <a id="entry-hk-scalar-two-radii-agent33"></a>
 ### Scalar and noncollinear Euclidean HK periodicity with two confidence radii — promoted original
 
