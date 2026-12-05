@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-projective-free-director"></a>
+
+### Projective-free locally finite-dimensional varieties over arbitrary fields (Director)
+
+**Complete author-level extension; literal finite-field P7 prior-implied, no verified increment.** [Manuscript](../problems/projective-free-local-nilpotence/im-results/projective-free-director.md) `5028d6dfe45e24ffeb2eacc2592a0e91e829a279`. Over any field, finite-dimensional finitely generated members imply all finite-dimensional projectives are free iff local nilpotence. If an m-generated nonnilpotent member exists, all r >= m have a strict intermediate retract of F_(r+1) containing F_r. The Fitting-polynomial retraction replaces set-finite idempotent powers; multiplication-algebra nilpotence via elementary minimal module generators; the forward direction uses generation modulo squares. Original [P7](https://arxiv.org/html/2603.09655v1#S4.SS4) follows from earlier work as explained in the manuscript. [Lean core](../problems/projective-free-local-nilpotence/sims/ProjectiveNilpotentDirector.lean) `6e06ca73300f92f0d1eaa37a46a2e2d4b249abff`, kernel PASS, no claim of full formalization. Independent reconstruction and extension priority pending. [Dossier](../problems/projective-free-local-nilpotence/README.md).
+
 <a name="entry-vincular-pattern-cubic-counterexample-agent63"></a>
 
 ### Cubic-mean vincular integrality: same-length counterexample (Babson–Steingrimsson Q7)
