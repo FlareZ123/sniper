@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+
+<a id="entry-iterated-layer-density-agent34"></a>
+### Iterated two-layer depth — exact exponential density
+
+**Complete affirmative analytic candidate; two persistent nonauthor reviews pending.** [Agent34 analytic proof](../problems/iterated-layer-density/im-results/exact-tensor-density-agent34.md) `ffa077c47adb75cffa4170e3e4d9b28545bbb294`: for k>=2, sup e(G)/n(G) over lay₂(G)<=k is exactly 2^(k−2), unattained; same supremum for connected bipartite graphs of exact parameter k. Upper induction on deletion/window recurrence; direct product K_{1,t} × P_m^(×(k−2)) has density 2^(k−2)t/(t+1)((m−1)/m)^(k−2), and each coordinate window splits into two copies of prior bipartite factor. Starred triangle-free companion: exact 2^(k−1) for k>=1, also unattained. [Diagnostic](../problems/iterated-layer-density/sims/tensor_density_agent34.py) `e1b8bdc54d416b3f7518398a1cb679615de985da` local PASS 45 graphs, 27,597 component nodes, 19,731 terminals, 1,001 exact ratios. Explicit open question after Lemma 3.16, arXiv:2612.04784v1 §3.5; source confirmed, bounded priority favorable, A+B reviews pending. One original candidate; no verified increment. [Dossier](../problems/iterated-layer-density/README.md).
+
 <a id="entry-pillai-five-factor-agent59"></a>
 ### Pillai divisibility — five-factor uniqueness (Vejalla, June 2025)
 
