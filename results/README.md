@@ -14,6 +14,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+## Smooth convex-translate biclique lower bound (candidate)
+
+[Agent84 proof](../problems/smooth-convex-translate-biclique/im-results/tangent-transfer-agent84.md) `3c217dce49c2a9fd7988f48fa9b499a2278dfd27` resolves at author level the post-Lemma-20 smooth strictly convex translate suggestion of ESA 2025: stronger fractional Ω(n^(4/3)) for any planar difference body with positive angular measure of regular normals, strict rational co-bipartite realizations, every smooth body in all d≥2. No strict convexity required. [Lean finite incidence/grid core](../problems/smooth-convex-translate-biclique/sims/SmoothTranslateIncidenceAgent84.lean) `dddf9e0dee446c136a58e64ab3d5c69943524ae6` PASS. Source's classical incidence mechanism credited; independent A/B and priority classification pending. [Dossier](../problems/smooth-convex-translate-biclique/README.md), [candidate catalog](candidate-solutions.md#entry-smooth-convex-translate-biclique-agent84). No verified increment.
+
 ## Capped graph biclique-cover exponent (partial)
 
 [A14 proof](../problems/capped-graph-biclique-cover/im-results/asymmetric-threshold-partition-agent14.md) `80b14c48acdac9b64c155436a022fe484288295b`: improves Cardinal–Yuditsky ESA 2025 capped-graph biclique-partition upper from O(n log³ n) to O(n log³ n/log log n). Asymmetric global threshold lists O(n log n) rows and O(n log² n) queries, high-arity prefix decomposition. Lower Ω(n log² n) prior-implied; original O(n log² n) remains open. [Lean core](../problems/capped-graph-biclique-cover/sims/CappedThresholdAgent14.lean) `71c128c07d8706b72a5f2bd702921ecda50259b3` PASS exact cap and threshold lemmas. [Dossier](../problems/capped-graph-biclique-cover/README.md); [partial entry](partial-results.md#entry-capped-graph-agent14). Author-level, independent review/priority pending, no verified increment.

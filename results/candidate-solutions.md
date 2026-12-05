@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-smooth-convex-translate-biclique-agent84"></a>
+
+### Smooth convex-translate fractional biclique lower bound (explicit ESA 2025 remark)
+
+**Complete author-level answer to the explicit [Cardinal–Yuditsky ESA 2025 post-Lemma-20 remark](https://drops.dagstuhl.de/storage/00lipics/lipics-vol351-esa2025/html/LIPIcs.ESA.2025.67/LIPIcs.ESA.2025.67.html)** (arXiv v1 §6 post-Lemma 27). [A84 tangent-transfer proof](../problems/smooth-convex-translate-biclique/im-results/tangent-transfer-agent84.md) `3c217dce49c2a9fd7988f48fa9b499a2278dfd27`: for any planar K with positive angular measure of regular normals of K−K, every finite lower-halfplane cross graph admits a strict co-bipartite realization by distinct rational translates; fractional Ω(n^(4/3)) follows by explicit grid boundary-equality weights. Covers all smooth convex bodies (no strict convexity needed) and all dimensions d≥2. [Lean incidence cap and grid injection](../problems/smooth-convex-translate-biclique/sims/SmoothTranslateIncidenceAgent84.lean) `dddf9e0dee446c136a58e64ab3d5c69943524ae6` kernel PASS; geometric density and tangent transfer analytic. Source's ST/Erickson mechanism and disk approximation credited. Independent A/B and bounded priority adjudication (possibly elementary prior-implied extension) pending; no verified increment. [Dossier](../problems/smooth-convex-translate-biclique/README.md).
+
 <a name="entry-tree-independent-domination-added-matching-agent38"></a>
 
 ### Independent domination after optimal matching augmentation (Goddard–Henning §4 Mm)
