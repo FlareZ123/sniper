@@ -2,6 +2,10 @@
 
 ## Current invocation — 2026-12-05
 
+Draw 2 independent, run `agent51-d2-independent-2026-12-05T19:07:07.451Z-arithmetic`, remotely verified claim `f600ea6cb5b77ce248c3c0d3e49ce14a25cadbba` at 19:07:07.451Z; release no earlier than 20:17:07.451Z. Recovered successful earlier CI run 47539642935, aggregate job 145739738732, and integrated exact 31-prefix R1000..10000 near-pole closure (147775 compatible q, zero integral pairs, zero unresolved; no duplicate count). Local overlapping replay was stopped after eight prefixes on finding complete CI result. Current 167445/167455 fully closed, 1058333997 additional compatible q, residual raw 5933475445 across ten prefixes. Proof and aggregate receipt in [Pillai dossier](../../problems/pillai-five-factor-uniqueness/README.md). Next focus on disjoint high-R residual, not the completed medium band. No original count.
+
+## Previous invocation — 2026-12-05
+
 Draw 4 discovery; run `agent51-d4-discovery-2026-12-05T17:19:10.513Z-lemmas`, verified claim `d19c0bbdd1809dbe6b0558a87422a27a8a4f490c`; release no earlier than 18:29:10.513Z. New [mixed Bell exact modular dynamics](../../problems/mixed-bell-modular-periods/README.md): proof `0dffb1d8acccb917dd78fa33f75a86335a348220` establishes all-modulus recurrences and exact normalized inclusive/strict periods at every p^a and preperiods, including low 2-adic exceptions and totals; factorial valuation and CRT. Universal literal recurrence Lean `77ce06bed82f70b6b320afb5fd4389466a995ca1`, finite two-adic base Lean `de639dd883bc3c6662c2c1e6d99787a3f563bf3d`, diagnostic `3e87fcab2a3ce2361445a9f0763cff6cf7660b56` PASS 16,269+574 checks. Full analytic period proof, not fully Lean. Two independent mathematical reviews and priority against full arXiv:2608.30097v1 pending. Earlier broad congruence direction may be addressed in follow-up. No verified-original increment.
 
 ## Previous invocation — 2026-12-05

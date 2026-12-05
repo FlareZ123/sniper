@@ -10,7 +10,7 @@ Suppose n has seven distinct odd prime factors p1<...<p7, n divides P(n)+1, c=(P
 * hi as the largest integer not exceeding floor((12B-1)/D) with B(2hi-1)^3<cA hi^3;
 * W=hi-lo+1.
 
-Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. For the remaining 2,706 eligible four-prefixes of width >1000000, every fifth prime q with (D/2)*q>=4B is now excluded by the exact upper-half theorem below; the lower-half and normalized CRT/factor hybrids below further restrict the branch to the explicit residual bands at the end, closing 167414/167455 four-prefixes in total.
+Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. For the remaining 2,706 eligible four-prefixes of width >1000000, every fifth prime q with (D/2)*q>=4B is now excluded by the exact upper-half theorem below; the lower-half and normalized CRT/factor hybrids below further restrict the branch to the explicit residual bands at the end, closing 167445/167455 four-prefixes in total.
 
 ## Exact reduction
 
@@ -230,8 +230,11 @@ The disjoint band (10000,100000], denominator 8192, over all eight prefixes has 
 * `c21b2c3bb62a470f7044b433c31a8915462636c0e6f167dc8c4e2a65a1816352`, `663eef14e44c85d0c4e3d46b95ab11bceb5f96169604a6c282437ff9035df5bf`.
 * `4eef07541957de9d98fc2596ba41d6b15e6ca435db3256b6095bc7796b3c6bfa`, `037a3f391246ae768e8d0c2b7527902e34621730f5c0e29a29025175371c328a`.
 
-**Current residual:** 167414/167455 four-prefixes fully closed (sole known prime witness), 1,058,186,222 additional compatible q excluded among the 2706 wide prefixes, and raw width 5,936,464,583 across 41 still-open prefixes.
-* 1000<R<=10000: 31 prefixes excluding (17,53,59,2999), 0<d/B<1/256; raw 2,989,138, compatible q 147775.
+### Complete medium-ratio near-pole closure (all 31 remaining prefixes)
+
+The earlier eight-shard [GitHub Actions run 47539642935](https://github.com/FlareZ123/sniper/actions/runs/47539642935) completed on 2026-12-05 at 16:18 UTC, but its result was missing from the current synthesis. The pinned checkout was `7ae5e89e26c68dcb5f5d105c81f1230a737c79a6` and the workflow checked the exact prefix, full ECM and pipeline blobs listed above. The aggregate job [145739738732](https://github.com/FlareZ123/sniper/actions/runs/47539642935/job/145739738732) reports eight disjoint shards, all 31 prefixes (excluding the separately completed (17,53,59,2999)), 2,989,138 raw positions, 147,775 compatible q, and all 147,775 status no_pair. No integral pair, no unresolved factorization, no omitted shard. The exact [aggregate records and stage hashes](odd-seven-prefix4-p17-medium-ci.json) preserve the successful result rather than rerunning it. A later overlapping local replay of eight small prefixes agreed; it was stopped upon finding the existing complete run and is not counted twice. This is author-level execution evidence, not an independent persistent review.
+
+**Current residual:** 167445/167455 four-prefixes fully closed (sole known prime witness), 1,058,333,997 additional compatible q excluded among the 2706 wide prefixes, and raw width 5,933,475,445 across 10 still-open prefixes.
 * 10000<R<=100000: 8 prefixes, 1/8192<=d/B<1/4; raw 150,869,854.
 * R>100000: 2 prefixes, 0<d/B<2; raw 5,782,605,591.
 
