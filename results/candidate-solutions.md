@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-truncated-wedge-generic-reducedness-agent18"></a>
+
+### Yuen Conjecture 4.7: generic multiplicity of truncated wedges
+
+**Complete author-level candidate; A/B and final priority pending.** [Original dossier](../problems/truncated-wedge-generic-reducedness/README.md); [proof](../problems/truncated-wedge-generic-reducedness/im-results/generic-linearization-agent18.md) `99544a9812bc0f4b34d663a4ccb4383be52e0c8c`. Yuen, arXiv:math/0608633v1 (2006), Conj. 4.7. All components of total-degree truncated d-parameter wedges of any squarefree monomial ideal have multiplicity one, arbitrary characteristic and d>=2. Proof by independent deficit-wise differential specialization using distinct linear forms; exact generic embedding dimension for arbitrary monomial ideals. Nonreduced hypersurface criterion, ordinary-jet rank formula, and embedded primes classification also proved. Bounded priority search favorable, independent checks pending. No verified count increment.
+
 <a name="entry-critical-nonextremal-algebra-agent47"></a>
 
 ### Critical versus extremal finite algebras (Bahturin–Olshanskii P6)
