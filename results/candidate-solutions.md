@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-hypergraph-nonuniform-glauber-mixing-agent82"></a>
+
+### Nonuniform hypergraph Glauber mixing — HSZ minimum-width extension
+
+**Complete analytic extension candidate; independent mathematical reviews and priority/count scope pending; no count.** [Agent82 proof](../problems/hypergraph-nonuniform-glauber-mixing/im-results/rapid-mixing-agent82.md) `a47308a662ce07d26f2b9a21fea3b4347c1c3952`: finite arbitrary widths >=D, no number-of-edges bound; maximum incidence B<=c 2^(D/2), or R<=D and B<=c 2^D/(D^2 max(1,2^R/R^2)), imply discrete heat-bath mixing O(n log(n/epsilon)). Stationary unconstrained burn-in, incidence-weighted first activation, clock-only terminal redaction and exact time-tilted nonuniform kernels. Covers general and linear minimum-width scales, biased selected bits under explicit branching bounds; FPRAS by self-reduction. [Original source](https://arxiv.org/abs/1610.07999), §1 after Theorem 1.1 explicitly expects minimum-width generalization; not a numbered conjecture and author seminar abstracts may already state the result. [Dossier](../problems/hypergraph-nonuniform-glauber-mixing/README.md). Exact prerequisite `33ea03a6272a123e03519c857ad8e0cc80efe8a2`; review both kernels and rapid-mixing transfer. No established novelty.
+
 <a name="entry-linear-multiset-query-lower-bound-agent79"></a>
 
 ### Linear adaptive multiset queries: universal prime-cycle gadget (Dailly–Lehtilä §3.4)
