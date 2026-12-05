@@ -8,6 +8,8 @@ For integer a>=1 set c_i=2 floor((i-1)/a)+1, C_a(B)=sum_{i=1}^B c_i, C_a(0)=0. L
 
 can be covered by the B balls of capacities c_1,...,c_B. Moreover the exact universal threshold is C_a(B)-C_a(q) whenever q=0 or B>=t+ceil(a/2)-1. This includes all B,t for a=1 (known) and a=2 (previous companion); for a>=3 only the strip B-t<ceil(a/2)-1 and q>0 remains without an exact formula. All covers are constructive in polynomial time. This improves the earlier C_a(B)-C_a(t-1) bound.
 
+**Update:** The remaining near-diagonal strip is now resolved in [the exact all-multiplicity theorem](exact-repeated-radius-forest-agent46.md). This manuscript supplies its stable-range proof.
+
 ## Lower bound
 
 A ball in a path covers at most its capacity, and any consecutive block of at most that capacity can be covered; thus allocate capacity slots to components. We induct on B. The cases t=1 (total capacity), or n=t (all singleton components), are immediate. Otherwise write C=C_a, N=C(B)-C(q), and L for the largest path order. We have n<=N and n>t.

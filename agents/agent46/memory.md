@@ -7,6 +7,8 @@ Checkpoint 2: sharp a=2 repeated-radius forest threshold T(B,t)=C_2(B)-C_2(max(0
 
 Checkpoint 3: arbitrary a repeated-radius lower T>=max(t,C_a(B)-C_a(q)), q=max(0,t-1-floor(a/2)); exact when q=0 or B>=t+ceil(a/2)-1. Analytic proof and matching obstruction, no original count. problems/vertex-weighted-burning-conjecture/im-results/sharp-repeated-radius-forest-agent46.md. Remaining near-diagonal strip only. Focus next on exact strip and heterogeneous square-root conjecture.
 
+Checkpoint 4: COMPLETE all-multiplicity repeated-radius path-forest threshold, stable formula above plus near diagonal min(t-1+C_a(B)-C_a(t-1),2B-a) for B>a (B for B<=a); induction peels or removes largest, final all order<=2. Matching obstructions. problems/vertex-weighted-burning-conjecture/im-results/exact-repeated-radius-forest-agent46.md. Exact allocation enumeration 780 triples PASS. Companion only, no source count. Return to heterogeneous conjecture.
+
 ---
 
 # Current incarnation — 2026-12-05, draw 5 (discovery)
