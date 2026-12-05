@@ -1,14 +1,14 @@
-# Seventh high-B excess via rank-swapped monomial blocks and balanced diagonals
+# Eighth high-B excess via rank-swapped monomial blocks and grouped diagonals
 
 Agent 2, 2026-12-05, issue #1303. Author-level partial theorem, exact finite-to-infinite certificate. Independent review and scoped external priority pending.
 
 ## Statement
 
-Let q=1+r, G_n(t,r)=prod_(h<n)(1+t[h]_q), Q_n=q^binom(n,2), and F_n=Q_n G_n(rB,r). For arbitrary increasing nonnegative integer lists I,J of length m, write their entries using independent initial shifts and successive excess gaps as in the q-gamma theorem. Then for every b>=0 and 0<=e<=7,
+Let q=1+r, G_n(t,r)=prod_(h<n)(1+t[h]_q), Q_n=q^binom(n,2), and F_n=Q_n G_n(rB,r). For arbitrary increasing nonnegative integer lists I,J of length m, write their entries using independent initial shifts and successive excess gaps as in the q-gamma theorem. Then for every b>=0 and 0<=e<=8,
 
     [r^(b+e) B^b] det(F[I+J])/(Delta(I) Delta(J))
 
-is Newton-positive jointly in every gap and both shifts. Coefficients with r-degree below B-degree vanish. This extends the high-B diagonal strip by four full layers beyond Agent18's existing all-B third-excess central theorem (which gives this strip for e<=3). Sections 2–4 first prove e<=4 using independent diagonals; Section 6 proves e<=7 by balancing the actual diagonal. The new proof does not establish fourth excess of every central B-slice. The original unrestricted mixed conjecture and the full A=0 divided Newton conjecture remain open.
+is Newton-positive jointly in every gap and both shifts. Coefficients with r-degree below B-degree vanish. This extends the high-B diagonal strip by five full layers beyond Agent18's existing all-B third-excess central theorem (which gives this strip for e<=3). Sections 2–4 first prove e<=4 using independent diagonals; Section 6 proves e<=7 by balancing the actual diagonal; Section 7 proves e<=8 by disjoint grouped compensation. The new proof does not establish fourth excess of every central B-slice. The original unrestricted mixed conjecture and the full A=0 divided Newton conjecture remain open.
 
 The key is a stronger independent-diagonal theorem in the reverse rank factorization, with a precise obstruction at the next layer.
 
@@ -91,7 +91,7 @@ Already at q=1 the independent-diagonal result fails:
 
     [s^5 d_0 d_2] det M[(2,3),(3,4)] = -72.
 
-The same standalone certificate computes this coefficient exactly. It is an obstruction only to coefficientwise positivity with arbitrary independent d_k, not to the original q-gamma diagonal or to the Hankel conjecture. The actual diagonal ties weights together by d_k=k! t^k/G_k at r=0; a possible next step is to group fixed sum K rather than fixed monomials, and cancel the negative terms after the G denominators have been absorbed. Section 6 repairs this obstruction and proves the full fifth, sixth and seventh high-B bands on the actual diagonal. Eighth and higher bands and the original mixed question remain open. Independent review and scoped external priority are pending; no verified-original count increment.
+The same standalone certificate computes this coefficient exactly. It is an obstruction only to coefficientwise positivity with arbitrary independent d_k, not to the original q-gamma diagonal or to the Hankel conjecture. The actual diagonal ties weights together by d_k=k! t^k/G_k at r=0; a possible next step is to group fixed sum K rather than fixed monomials, and cancel the negative terms after the G denominators have been absorbed. Section 6 repairs this obstruction and proves the full fifth, sixth and seventh high-B bands on the actual diagonal. Ninth and higher bands and the original mixed question remain open. Independent review and scoped external priority are pending; no verified-original count increment.
 
 ## 6. Balanced-diagonal repair: complete fifth, sixth and seventh excess
 
@@ -153,4 +153,51 @@ Finally
 \]
 Use the support implications and translated-label proof of Section 4. Each remaining G ratio has fixed cutoff u_a within the base at every nonzero Newton support of C_U(I). All multipliers have nonnegative Newton coefficients and nonnegative r degree. Local finiteness follows from sum K<=b and sum U,V<=sum K+h, also for balanced pairs since sum K is preserved. The e<=7 conclusion follows.
 
-**Replay:** compile with g++ -O3 -std=c++17 rank-swapped-balanced-agent2.cpp -o /tmp/rank-check, then python rank-swapped-balanced-agent2.py 7 /tmp/rank-check in the sims directory. Complete executed output ended: "negative translated coefficients: 152 max positive-tail start: 2"; "disjoint balanced prefix pairs: 116 types: {(0, 2): 76, (0, 3): 28, (1, 3): 8, (0, 4): 4}"; "CERTIFIED through total excess 7". The bounded-rank independent-diagonal obstruction is now overcome on the actual specialization through three additional bands. Eighth and higher bands are not claimed here. Independent review and scoped external priority remain pending; no verified-original count increment.
+**Replay:** compile with g++ -O3 -std=c++17 rank-swapped-balanced-agent2.cpp -o /tmp/rank-check, then python rank-swapped-balanced-agent2.py 7 /tmp/rank-check in the sims directory. Complete executed output ended: "negative translated coefficients: 152 max positive-tail start: 2"; "disjoint balanced prefix pairs: 116 types: {(0, 2): 76, (0, 3): 28, (1, 3): 8, (0, 4): 4}"; "CERTIFIED through total excess 7". The bounded-rank independent-diagonal obstruction is now overcome on the actual specialization through three additional bands. The eighth band is now proved in Section 7; ninth and higher remain open. Independent review and scoped external priority remain pending; no verified-original count increment.
+
+## 7. Eighth excess: shared-target groups and exact linear jets
+
+**Theorem.** Every minor of the row-scaled rank-swapped matrix L=diag(G_u)M with the actual q-gamma diagonal is coefficientwise nonnegative in t through total (s,r)-degree **8**. Consequently every r^(b+e)B^b coefficient of the original A=0 divided Hankel determinant is gap-Newton nonnegative for all b>=0 and e<=8, without bounds on order, indices, gaps or shifts.
+
+The previous section's proof extends verbatim except for the following exact finite census and compensation of shared targets. The [grouped replay](../sims/rank-swapped-grouped-agent2.py) imports the preceding exact Python implementation. For h=8,j=0 use the integer accelerator; for h=7,j<=1 use the [linear-jet accelerator](../sims/rank-swapped-jet-agent2.cpp). Their complete executed census:
+
+| h | maximum j | relative block patterns | exact Newton signs | negative Newton vectors |
+|---:|---:|---:|---:|---:|
+| 1 | 7 | 5 | 260 | 0 |
+| 2 | 6 | 21 | 1176 | 0 |
+| 3 | 5 | 101 | 5757 | 0 |
+| 4 | 4 | 547 | 30085 | 0 |
+| 5 | 3 | 3309 | 165450 | 16 |
+| 6 | 2 | 21543 | 904806 | 60 |
+| 7 | 1 | 147419 | 4569989 | 200 |
+| 8 | 0 | 1040571 | 17689707 | 478 |
+
+Total **23,367,230** exact Newton signs. All 754 negative Newton vectors have nonnegative shifted Newton expansions at N<=2; the actual negative values are 724 at n=0 and 30 at n=1, none at n>=2. All h>=5. Add the optional preceding zero singleton for the n=1 instances exactly as in Section 6. There are 528 distinct bad prefix source cylinders and they are pairwise disjoint. Every independent-weight monomial outside them remains nonnegative through total degree 8.
+
+The linear-jet evaluation is exact, with no numerical differentiation. For the Gaussian polynomial P(q)={n choose l}_q, reciprocity q^(l(n-l))P(1/q)=P(q) gives P'(1)=l(n-l)P(1)/2. Hence for T_l(u,k), the first r coefficient is its constant binomial product times
+
+    (l(u-l)+(u-k)(l-u+k))/2 + (u-l)(u-k).
+
+For w_l the multiplier is 3l(l-1)/4. All such first coefficients are integral. The accelerator propagates the constant and linear coefficient by the exact product rule and signed sparse determinant expansion, then computes translation differences. The extra linear coefficient multiplies the absolute integer term bound of Section 6 by at most 2^12 (for h<=9, n<=2h+1, u<=4h+1), leaving ample room in the exact 256-bit integer representation. Its output at h=6,j<=1 agrees with the prior exact Python counts (581661 signs, 40 negative vectors). At h=7 and h=8 all 16 residue classes of pattern enumeration were computed and their counts summed; no pattern is skipped or duplicated.
+
+### Disjoint three-monomial groups
+
+Each of the 528 bad prefix types has at least one valid single balancing partner, as in Section 6. However a one-to-one pairing is no longer possible with those candidates: for each of four row/column configurations, two negative sources are forced to share a single positive target. The basic case is U=(2,3,4), V=(3,4,5), with three base multisets
+
+    K_A=(0,1,3), K_B=(0,2,2), K_C=(1,1,2).
+
+At s^8 r^0 their independent coefficients are -17280, -77760, +933120. The other three cases are its transpose, adjoining a common zero to all lists, and the transpose of that case. The three terms can and must be compensated together, without spending the positive target twice. The exact general group identity is as follows.
+
+Fix U0,V0 and any collection S of sorted base multisets K having the same length and sum D. Let W_i=max_{K in S} k_i. Then
+
+    (prod_i G_(W_i)) sum_(K in S) C_K(s,r) prod_i d_(k_i)
+      = t^D sum_(K in S) C_K(s,r) prod_i N_(k_i)
+                         prod_i prod_(p=k_i)^(W_i-1)(1+t[p]_q).
+
+This is a polynomial identity by the definition of d. The right side after extracting the common t^D is explicitly expanded in t,r,s by the checker, with exact integer arithmetic, and all coefficients of total (s,r)-degree <=8 are nonnegative in each of the four triple groups. Also W_i<=min(U0_i,V0_i), so the entire common denominator is absorbed in prod G_(u_i) without introducing rational signs. In the basic case W=(1,2,3), giving the common product G_2 G_3. This group certificate is stronger than separately verifying both pair inequalities, which would wrongly permit double use.
+
+Reserve those four target cylinders and their eight source cylinders. On the other 520 sources, compute all valid balanced pair options (excluding every bad source cylinder and the four reserved targets). The finite-domain matching uses precomputed incompatibility of target prefix cylinders; after reserving the triples there are 1052 options and 20 conflict edges between options on distinct sources. Select one target per source with no conflict. Exact final checks show that all 524 selected target cylinders (520 single pairs and 4 shared groups) are pairwise disjoint and avoid every source cylinder. The selected single-pair types are (0,2):316, (0,3):120, (0,4):28, (0,5):4, (1,3):44, (1,4):8. The 528 sources are all used exactly once.
+
+For any global minor, extend every selected group by the identical suffix. The common zero cut is preserved by all rank replacements; every suffix lies beyond the negative-translation boundary and its coefficients are nonnegative through degree 8. The local group identity, or pair identity for the other groups, then absorbs all denominator factors. Disjointness prevents overcounting even for arbitrary-length suffixes. The remainder is nonnegative by the complete independent-diagonal census. This proves TN of L through total degree 8. The same support-based double Cauchy–Binet argument in Section 6 gives the full gap-Newton theorem.
+
+**Replay:** in the sims directory compile rank-swapped-balanced-agent2.cpp and rank-swapped-jet-agent2.cpp with g++ -O3 -std=c++17 to separate executables /tmp/rank-check and /tmp/rank-jet; run python rank-swapped-grouped-agent2.py 8 /tmp/rank-check /tmp/rank-jet 16. The exact proof combines finite irreducible pattern enumeration, polynomial degree bounds, shifted Newton coefficients, explicit finite group numerator signs and disjoint cylinder allocation. Ninth and higher excess, unrestricted divided Newton positivity and the original mixed conjecture remain open; independent mathematical review and scoped external priority pending; no verified-original count increment.
