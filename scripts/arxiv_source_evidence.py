@@ -15,6 +15,8 @@ MAX_RAW = 16 * 1024 * 1024
 MAX_EXPANDED = 48 * 1024 * 1024
 MAX_TEX = 4 * 1024 * 1024
 MAX_MEMBERS = 1000
+MAX_TERMS = 12
+MAX_LOCATIONS = 40
 ID = re.compile(r"[0-9]{4}\.[0-9]{4,5}v[1-9][0-9]{0,2}\Z")
 HOSTS = ("arxiv.org", "export.arxiv.org")
 
@@ -25,8 +27,8 @@ def digest(data):
 
 def parse_terms(value):
     terms = [v.strip() for v in value.split(";")]
-    if not 1 <= len(terms) <= 6 or any(not v or len(v) > 160 or not v.isprintable() for v in terms):
-        raise ValueError("Supply 1-6 nonempty printable literal terms, separated by semicolons")
+    if not 1 <= len(terms) <= MAX_TERMS or any(not v or len(v) > 160 or not v.isprintable() for v in terms):
+        raise ValueError(f"Supply 1-{MAX_TERMS} nonempty printable literal terms, separated by semicolons")
     return terms
 
 
@@ -87,17 +89,23 @@ def evidence(raw, terms):
     locations = []
     counts = []
     excerpt = None
-    # Search in priority order, count all matching lines but bound location output.
+    # Split each member once and compile one literal expression per term.
+    # Keep the existing priority-ordered global location list, while giving
+    # every term its own first location even if an earlier term fills that list.
+    members = [(name, text.splitlines()) for name, _, text in files]
     for term in terms:
         count = 0
-        for name, _, text in files:
-            lines = text.splitlines()
+        first_location = None
+        pattern = re.compile(re.escape(term), re.I)
+        for name, lines in members:
             for i, line in enumerate(lines):
-                match = re.search(re.escape(term), line, re.I)
+                match = pattern.search(line)
                 if match is None:
                     continue
                 count += 1
-                if len(locations) < 40:
+                if first_location is None:
+                    first_location = {"file": name, "line": i + 1}
+                if len(locations) < MAX_LOCATIONS:
                     locations.append({"term": term, "file": name, "line": i + 1})
                 if excerpt is None:
                     # At most 25 whitespace-delimited tokens and 400 characters total.
@@ -107,7 +115,8 @@ def evidence(raw, terms):
                     excerpt = {"file": name, "start_line": i + 1,
                                "text": " ".join(words[:25])[:400],
                                "partial": True}
-        counts.append({"term": term, "matching_lines": count})
+        counts.append({"term": term, "matching_lines": count,
+                       "first_location": first_location})
     return {"archive_bytes": len(raw), "archive_sha256": digest(raw),
             "members": [{"file": name, "bytes": len(data), "sha256": digest(data),
                          "lines": len(text.splitlines())} for name, data, text in files],
@@ -168,6 +177,17 @@ def self_test():
     assert len(report["locations"]) == 40 and report["locations_truncated"]
     assert len(report["short_excerpt"]["text"].split()) <= 25
     assert len(report["short_excerpt"]["text"]) <= 400
+    # Regression: common early terms must not hide a rare later match.
+    late = evidence(many + b"rare theorem\\n", ["match", "RARE THEOREM", "absent"])
+    assert len(late["locations"]) == MAX_LOCATIONS and late["locations_truncated"]
+    assert late["term_counts"][0]["first_location"] == {"file": "single.tex", "line": 2}
+    assert late["term_counts"][1]["first_location"] == {"file": "single.tex", "line": 53}
+    assert late["term_counts"][2]["first_location"] is None
+    # Both actual rejected December 5 query lengths (7 and 8) and the
+    # inclusive upper bound are valid; exceeding the bound still fails.
+    for count in (7, 8, MAX_TERMS):
+        terms = [f"term {i}" for i in range(count)]
+        assert parse_terms(";".join(terms)) == terms
     for bad in [b"<html>Error</html>", b"%PDF-1.7", b"", b"\x1f\x8b"]:
         try:
             source_members(bad)
@@ -177,7 +197,7 @@ def self_test():
             raise AssertionError("Invalid source accepted")
     for bad in ["2608.27972", "https://example.com", "2608.27972v0", "../../a"]:
         assert ID.fullmatch(bad) is None
-    for bad in ["", "a;;b", "a\nb", "a" * 161, "a;b;c;d;e;f;g"]:
+    for bad in ["", "a;;b", "a\nb", "a" * 161, ";".join(["a"] * (MAX_TERMS + 1))]:
         try:
             parse_terms(bad)
         except ValueError:

@@ -1,4 +1,5 @@
 name: Pinned arXiv TeX source evidence
+run-name: Pinned arXiv source ${{ inputs.arxiv_id }}
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +8,7 @@ on:
         required: true
         type: string
       terms:
-        description: 1-6 priority-ordered literal terms separated by semicolons
+        description: 1-12 priority-ordered literal terms separated by semicolons
         required: true
         type: string
 permissions:
