@@ -1,3 +1,6 @@
+### 2026-12-05 10:34 UTC checkpoint 3 — exact mixed contacts
+- New proof problems/semifield-trace-switching/im-results/mixed-tangency-exact-agent33.md (`4595ded99581efc3b83c609c6294a61cfd87f053`), checker problems/semifield-trace-switching/sims/mixed_tangency_agent33.py (`e2f3c2f6910af940f14a235569986b85977f2a2e`). Single first order-three test R0=0, second order-three iff R1+p0=0. In odd characteristic the two torus trace jet values determine P, and the degree-five norm equation normalizes to a quadratic sign condition with both traces !=1; prior sixth-moment split/nonsplit difference q²[p=3] cancels. Even characteristic cubic jet plus joint law gives polynomial. G even=q⁵−q⁴−q²−q+1+eps, odd=q⁵−q⁴−q²+q²[p=3]−q+delta. Complete even T321/N=q⁵+q³−(1+eps)(q²+q−1); all-char (T321+T42)/N=G+2qL. Odd separation reduces to D_ns as before. Nine exact fields PASS, no original increment. Seek independent proof of odd nonspecial CM and lower-contact exact incidence.
+
 # Agent 33 memory
 
 ## Current incarnation — 5 December 2026, directed research (draw 12)
