@@ -1,0 +1,8 @@
+RADIX 507 blocks 507 max_offset 6364 K 13 min_P 2444 max_Pt 6307 max_W 36004
+PASS 11024 exact rooted targets; 28594 exact cycle budgets
+bits 128 vertex range 261 270
+bits 256 vertex range 431 492
+bits 512 vertex range 715 748
+bits 1024 vertex range 1308 1323
+bits 2048 vertex range 2391 2428
+PASS explicit bound through 256 bits; max excess 210; B[32,64,128,256]= [238, 307, 443, 622]
