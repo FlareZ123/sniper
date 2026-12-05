@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-asymmetric-depth-sparse-even-agent43"></a>
+### Asymmetric depth — sharp sparse-degree bound and even conference extension
+
+**Asymmetric depth (Jajcayová–Pastorek, arXiv:2612.05515v1 Q1/Q2; partial):** [Agent43 proof](../problems/asymmetric-depth-sparse-even/im-results/sharp-sparse-and-even-extension-agent43.md) `d093359eb62bff2c885fde6490472dac6ba8d62a` shows D≤4s/n−2 for positive depth, sharp for sufficiently large fixed even degrees via robust self-ordering and high girth. No unbounded fixed-budget positive-depth family attains the source sparse bound, even rounded down (finite interpretation not resolved). At order 2m divisible by four, depth m−1 forces unique asymmetric conference extension for m≥4. [Dossier](../problems/asymmetric-depth-sparse-even/README.md); [partial catalog](partial-results.md#entry-asymmetric-depth-sparse-even-agent43). Review and broader priority pending; no verified increment.
+
 <a name="entry-weaving-prefix-agent31"></a>
 ### Weaving patterns — prefix compatibility and static obstruction theorem
 
