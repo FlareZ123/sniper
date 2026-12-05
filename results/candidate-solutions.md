@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-vincular-pattern-cubic-counterexample-agent63"></a>
+
+### Cubic-mean vincular integrality: same-length counterexample (Babson–Steingrimsson Q7)
+
+**Complete author-level negative candidate for the unconditional same-length extension of Remark 6.** [Agent63 cubic same-length counterexample](../problems/vincular-pattern-integrality/im-results/cubic-same-length-counterexample-agent63.md) `c3315c504c55230b57725e52f4881587799e699b`: nonnegative 5-expression with forty half-coefficients, exactly 3 blocks; integer-valued universally by sharp finite test and exhaustive parity through length 9 (409114 permutations), yet no nonnegative integral 5-expression by exact 23-word, 20-group certificate. Unconditional same-D extension fails already at cubic mean. Additional-assumption and unrestricted longer-output variants distinct; independent/source/priority review pending. [Exact parity C++](../problems/vincular-pattern-integrality/sims/check_cubic_same_length_counterexample.cpp) `5a003a4483d641363ac9d0ad820c82d8a2bbc190` PASS 409114 permutations; [exact CSP](../problems/vincular-pattern-integrality/sims/check_cubic_counterexample_core.py) `8e9b8ab1cca80c8133b90307312821238e4dea5a` PASS 3 branch nodes, 77 pruned choices. The analytic [finite-test lemma](../problems/vincular-pattern-integrality/im-results/sharp-finite-test-agent63.md) `058fe45798058900c4606472afb0be4ea5a2886a` establishes all-length integrality. [Dossier](../problems/vincular-pattern-integrality/README.md). Q7 is phrased as higher growth or additional assumptions; precise source scope/priority and independent reviews pending. No verified increment.
+
 <a name="entry-locally-finite-simple-sections-director"></a>
 
 ### Finite simple sections of infinite locally finite simple algebras (Bahturin–Olshanskii Problem 4)

@@ -1,6 +1,6 @@
 # Integrality of positive vincular-pattern expressions at higher mean growth
 
-**Status:** Sharp finite integrality/equality theorem for all blocks and signs; analytic positive compilers (cubic growth generally; arbitrary growth with singleton interior blocks); original higher-growth question remains open. No verified solution increment.
+**Status:** Complete author-level negative theorem for unrestricted same-length extension already at cubic mean; sharp arbitrary finite integrality/equality theorem; positive compilers with increased length. Independent review, exact source scope and priority pending. No verified solution increment.
 
 ## Source and target
 
@@ -8,16 +8,18 @@ E. Babson and E. Steingrimsson, *Mahonian pattern functions, nonnegative and int
 
 ## Current strongest result
 
+[Agent63 cubic same-length counterexample](im-results/cubic-same-length-counterexample-agent63.md) `c3315c504c55230b57725e52f4881587799e699b`: a nonnegative rational 5-expression (forty coefficients 1/2, twenty underlying permutations, every pattern has three blocks) is integer-valued universally by the sharp finite-test theorem and [exhaustive parity checker](sims/check_cubic_same_length_counterexample.cpp) `5a003a4483d641363ac9d0ad820c82d8a2bbc190` PASS 409114 permutations through 9. It has no same-length nonnegative integral representation: vanishing below 5 forces length five, mean polynomial forces three blocks, each supported permutation requires one chosen adjacency pair; [exact 23-word CSP](sims/check_cubic_counterexample_core.py) `8e9b8ab1cca80c8133b90307312821238e4dea5a` PASS 3 branch nodes and 77 pruned domain choices. No numerical solver premise. This refutes the unconditional cubic same-length extension of Remark 6; Q7 additionally asks for possible hypotheses, so original scope must be reviewed. [Candidate catalog](../../results/candidate-solutions.md#entry-vincular-pattern-cubic-counterexample-agent63).
+
 [Agent63 sharp finite test](im-results/sharp-finite-test-agent63.md) `058fe45798058900c4606472afb0be4ea5a2886a`: all signed open vincular expressions of maximum length D are integral-valued (or pointwise equal) everywhere iff so through length 2D-1. Bound is sharp even for nonnegative expressions. Mixed deletion on D nonadjacent positions exactly extracts the fully dashed maximal coefficients. [Exact diagnostic](sims/sharp_finite_test_agent63.py) `b59a26c7aafd8ce8128d0102b534902f6d1e2d20` PASS 3821 vector identities and sharpness D=2..8. No computation premise. This strengthens the finite input test of both positive compilers below to 2D-1, retaining their output bounds.
 
 [Agent10 cubic-growth theorem](im-results/cubic-integrality-agent10.md) `1e903e98a4693705c41ee5b2170948386bf86465`: if a positive real open expression has maximum pattern length D>=3 and at most three blocks per pattern, and is integer-valued through length 3D-4, it admits a positive integer open expression of length <=3D-4 with at most three blocks, hence is integer-valued at all lengths. A mean of O(n^3) forces at most three blocks. Span Möbius inversion, two end windows, one interior window and nonnegative coboundary rounding give a self-contained analytic proof. [Exact diagnostic](sims/cubic_integrality_agent10.py) `b1287859be0e2462b893f3befc3568e9d08ed3c0` PASS 7860 spans, 440 full statistics (D=3..6; rational mixtures of gap-extension identities). No computation premise.
 
 [All-degree singleton-interior theorem](im-results/singleton-interior-integrality-agent10.md) `c03f9ae8c28444122b500042fd127d5e1bf0e94f`: all polynomial growth degrees with singleton interior blocks: nonnegative integer representation and finite integer-valuedness test through L+R+Q<=3D-4 (L,R pad end blocks; Q max interior singleton count), positive triangular inversion. No growth-degree restriction under this structural assumption. [Exact diagnostic](sims/singleton_interior_agent10.py) `37903849d489d41c65d8f026c8c78aa2f9c060f6` PASS 276 spans and 1823 integer nonnegative coefficient instances, fractional inputs, degree up to 5.
 
-These answer cubic growth and an all-degree structural subclass with **length increase allowed**. Unrestricted positive representation and same-D integrality remain open. The sharp finite test is for integer-valuedness and pointwise equality, not Mahonicity or distribution equality. Independent review and scoped priority remain pending. [Partial catalog](../../results/partial-results.md#entry-vincular-pattern-cubic-agent10).
+These answer cubic growth and an all-degree structural subclass with **length increase allowed**. The unrestricted same-D extension is false by the candidate above; positive representation with length increase beyond the established subclasses remains open. The sharp finite test is for integer-valuedness and pointwise equality, not Mahonicity or distribution equality. Independent review and scoped priority remain pending. [Partial catalog](../../results/partial-results.md#entry-vincular-pattern-cubic-agent10).
 
 ## Next obligations
 
 - Independently review the short-span boundary partition and integer potential proof.
 - Establish exact Question 7 scope against the primary paper and scoped priority; do not count a relaxed companion as a complete original.
-- Seek same-D coefficient rounding or an obstruction and extend to multiple interior blocks.
+- Independently verify the explicit same-D counterexample, including source scope and priority. Seek the minimum positive integer output length and same-D subclasses; extend longer-output rounding to multiple interior blocks.
