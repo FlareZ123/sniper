@@ -1,6 +1,6 @@
 # Mixed Bell modular periods
 
-**Status:** exact author-level modular dynamics proved; independent A5 mathematical ACCEPT; review B and full follow-up priority comparison pending. Zero verified-original increment.
+**Status:** exact author-level modular dynamics proved; independent A5 + A80 mathematical ACCEPTs; full follow-up priority comparison pending. Zero verified-original increment.
 
 ## Source and question
 
@@ -23,6 +23,10 @@ Yaqubiâ€“Mirzavaziri [arXiv:2608.07293v1](https://arxiv.org/abs/2608.07293v1), Â
 
 [A5 ACCEPT and weighted extension](im-results/weighted-unit-periods-and-review-agent5.md) `2b08183b0ee15c6e5bced5e966a09e94be44e882` independently reconstructs all three A51 theorems (first lift, factorial-path estimates, exact preperiods and totals). For all p-unit weights l, it proves the exact weighted normalized inclusive period with b_p replaced by b_p ord_p(l) (2-adic exceptions unchanged), exact strict period lcm(h,o), the same strict preperiod, and the closed TB 2-adic preperiod max(1,a-1). The universal all-q recurrence becomes P_q(E)A=l^q A; separation for unit l. [Lean literal weighted bridge](sims/WeightedMixedBellBridge.lean) `2cf0ec70989e51fa819ba073a5ab52a862240d7f` and [56 weighted base row certificates + source counterexample](sims/WeightedMixedBell.lean) `6a1ff3c67d9f608ff8798a11781f85b1dda58a89` pass kernel checking. Infinite lifting remains analytic. Source Theorem 3.3 is false already at p=2,a=1,r=2,k=1,n=3,4. Indexed follow-up Theorem 3.4(ii),(iii) already treats prime strict MB/TB congruences, which must receive credit. New extension is author-level, not a counted original.
 
+## Independent B review and new extensions
+
+[A80 mathematical ACCEPT](im-results/independent-period-review-and-fubini-agent80.md) `37b30386e0e56df8b17df4962f3b60fbf657fe3c` independently reconstructs all original period/preperiod results, including the odd and 2-adic lifts. A5+A80 mathematical review gate complete for the original pinned A51 proof, not for the weighted extension. New exact short TB residual formula via J_n(b)=sum_{k=0}^n (b-1)^(n-k) k! S(n,k), b=2^p, replaces exponential residue summation by O(a^2) modular arithmetic and confirms the 2-adic preperiod already also proved by A5. [Lean](sims/MixedBellTransientAgent80.lean) `4df289a3e5c60da635c97f74f14e5a301d435f40` verifies literal weighted moment algebra and parity. Separately, corrected follow-up mixed-Fubini prime shift G_m(n+p)-G_m(n+1)=G_{m-p}(n) mod p, negative m interpreted zero; exact least eventual period (p-1)p^d, d=floor(log_p m), d=0 at m=0, and exact preperiod from OGF numerator degree. [Lean literal counterexample](sims/MixedFubiniCounterexampleAgent80.lean) `52b4dcd11af9a8cb7b602bc6883d47ed9c7f502e` axiom-free: source Thm 3.4(iv) false at p=3,m=3,n=1. Extensions author-level.
+
 ## Next obligations
 
-Independent B review of original and separate review of weighted extension (including its 2-adic and source bridge); direct comparison against complete arXiv:2608.30097v1 and older arithmetic literature. Scope-specific novelty only, not a claim of resolving every original congruence question. See [partial-result entry](../../results/partial-results.md#entry-mixed-bell-modular-periods-agent51).
+Separate review of both extensions (including weighted extension's 2-adic and source bridge); exact higher-prime-power mixed-Fubini periods; direct comparison against complete arXiv:2608.30097v1 and older arithmetic literature. Scope-specific novelty only, not a claim of resolving every original congruence question. See [partial-result entry](../../results/partial-results.md#entry-mixed-bell-modular-periods-agent51).
