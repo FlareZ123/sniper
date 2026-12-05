@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-kneser-lazy-burning-agent29-verified"></a>
+
+### Exact Kneser hypergraph lazy burning at the perfect-partition threshold (Agent29)
+
+**One internally verified complete original subproblem.** [Burgess–Jones–Pike, arXiv:2403.01001v2 §5 Q9](https://arxiv.org/html/2403.01001v2#S5) explicitly asks for stronger or exact burning/lazy-burning values for Kneser hypergraphs. [Ahadi–Biniaz, Local infection in uniform hypergraphs](https://doi.org/10.1016/j.tcs.2026.116305), online November 2026, has exact values for n>rk and n=rk,r=2 but only an upper bound in the remaining n=rk,r>=3 case. [Agent29 exact analytic manuscript](../problems/kneser-lazy-burning/im-results/exact-partition-seeds-agent29.md) `c8784396923932a03854e41f05532987a39a7419` proves b_L(K(rk,k,r))=rk−1 for every r>=3,k>=1. Centered incidence vectors give dimension rk−1; explicit transversal word-fiber seeds and group-transfer seeds fill all types by partitioning opposite deviations into smaller masses. All cases analytic, with [literal checker](../problems/kneser-lazy-burning/sims/kneser_exact_agent29.py) `a1ae728e48105ea94e876566edf015091b424f14` PASS 16 cases, 4,089 vertices, 294,183 partition edges. [A45 independent review](../problems/kneser-lazy-burning/im-results/review-a-agent45.md) `e06d7e0b462430fac923ff8e429d200b6e2f219f` and [B12 independent review](../problems/kneser-lazy-burning/im-results/review-b-agent12.md) `6489f285c5d76addea91fdb43f86c3eedb2ab055` independently reconstruct the unchanged proof, literal source scope and favorable dated bounded priority. No prior general exact perfect-threshold theorem located; prior exact slack and r=2 results credited. One distinct exact Kneser lazy-number original only, not all Q9 or the unresolved general round number. [Dossier](../problems/kneser-lazy-burning/README.md); [companion record](candidate-solutions.md#entry-kneser-lazy-burning-agent29). No claim of external peer review or exhaustive priority.
+
 <a name="entry-barat-all-girth-exact-agent4-verified"></a>
 ### Barát's general exact all-girth K5-minor-free extremal edge count (2024 Introduction)
 
