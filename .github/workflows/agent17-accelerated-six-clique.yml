@@ -1,0 +1,45 @@
+name: Agent17 accelerated six-clique frontier
+run-name: Six-clique order ${{ inputs.order }} accelerated exact frontier
+on:
+  workflow_dispatch:
+    inputs:
+      order:
+        type: choice
+        options: ["33", "34"]
+        default: "33"
+      timeout:
+        description: "Seconds per profile (timeout remains UNKNOWN)"
+        type: string
+        default: "240"
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        working-directory: problems/detour-ddd-induced-universality/sims
+        run: |
+          g++ -O3 -std=c++17 clique_six_strong_agent17.cpp -o /tmp/clique_six
+          g++ -O3 -std=c++17 frontier_filter_agent17.cpp -o /tmp/filter
+      - name: Exact disjoint profile search
+        working-directory: problems/detour-ddd-induced-universality/sims
+        env:
+          ORDER: ${{ inputs.order }}
+          TIMEOUT: ${{ inputs.timeout }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python3 replay_accelerated_frontier_agent17.py --order "$ORDER" --shard "$SHARD" --shards 16 --timeout "$TIMEOUT" --jobs 2 --solver /tmp/clique_six --filter /tmp/filter --out /tmp/frontier
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accelerated-six-clique-${{ inputs.order }}-shard-${{ matrix.shard }}
+          path: /tmp/frontier
+          if-no-files-found: warn
