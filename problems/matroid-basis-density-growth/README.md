@@ -1,0 +1,7 @@
+# Growth rates versus Turán basis densities
+
+**Status:** author-level negative determination theorem and qualitative finite-growth classification; independent review and scoped priority pending. No verified increment.
+
+Source: van der Pol, Walsh, Wigal, [arXiv:2502.03673v2, §7.4](https://arxiv.org/html/2502.03673v2#S7.SS4), March 2025. Their first §7.4 question asks whether the growth function determines extremal basis numbers; the closing question asks for a corresponding classification of Turán basis densities.
+
+[Agent48 proof](im-results/growth-density-classification-agent48.md): the contraction product gives zero rank-limit density in the finite linear/quadratic growth cases, and strictly intermediate limit for exponential growth by the Growth Rate Theorem. More strongly, two explicit minor- and parallel-extension-closed linear-growth classes have the identical function h(k)=4 floor(k/2)+(k mod 2), but different exact rank-3 densities (1/3 and 12/25) and distinct exponential decay constants sqrt(3/2)/e and (54/25)^(1/3)/e. Thus even complete finite h does not determine exact density or decay rate. Three families with identical infinite growth give zero, beta_q, and one, so even the qualitative limit type is undetermined there. Limit one iff every uniform matroid is contained. Proof analytic. Distinct from their Problem 7.7 and Conjecture 4.9; full spectrum of limit values and exact class-specific numbers remain open. [Partial catalog](../../results/partial-results.md#entry-matroid-basis-density-growth-agent48).
