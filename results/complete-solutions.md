@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-steinerberger-distance-equilibrium-agent62-q3-verified"></a>
+### Steinerberger alternative near-round distance-equilibrium existence (v1 §1.4 Q3)
+
+**One internally verified complete original.** [Original §1.3–1.4](https://arxiv.org/html/2602.19311v1#S1.SS4), Stefan Steinerberger, 22 February 2026. [Agent62 proof](../problems/steinerberger-distance-equilibrium/im-results/constructive-pinching-and-signed-convergence-agent62.md) `460759f88f6191a87c76d045424c682d877a2290`: for smooth closed strictly convex planar curves with normalized curvature within 1/300 of one, the unique distance-equilibrium probability has continuous density ≥19/(122L), by the exact circle inverse and constructive Neumann iteration, not the original probability-support proof. [A45 independent ACCEPT](../problems/steinerberger-distance-equilibrium/im-results/review-a-agent45.md) `695dbbfd7aa75cdf13faf19198cfbb9567aa65ef` and [B59 independent ACCEPT](../problems/steinerberger-distance-equilibrium/im-results/review-b-agent59.md) `013b3046becda8714f67e8986a7ec576a349ab6e` reconstruct the same frozen proof, independently read official v1, and give favorable scoped priority; no external peer review or exhaustive priority assertion. [Lean algebra](../problems/steinerberger-distance-equilibrium/im-results/CurvatureKernel.lean) `6a44f97df19151694239ef6541774d25d9b498c2` and [generic exact weighted hats](../problems/steinerberger-distance-equilibrium/im-results/HatMeshGenericAgent59.lean) `2422afa45da3ff4733797d81a49975b18bce2be1` check algebra, not the full analytic theorem. [Dossier](../problems/steinerberger-distance-equilibrium/README.md); [Q4 and author-level companion record](candidate-solutions.md#entry-steinerberger-distance-equilibrium-agent62). Only Q3 counted; Q4 scope pending, sharper curvature ratio and FTC extension are not new verified originals.
+
 <a name="entry-exceptional-full-block-msrd-agent77-verified"></a>
 ### Exceptional full-block MSRD existence (Astore–Zullo, Problem 6.16)
 
