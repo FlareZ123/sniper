@@ -14,6 +14,10 @@ For ceil(4m/3)≤W≤2m, exact b_w=2m+ceil(W/2): choose distinct supports includ
 
 [Reproduction checker](sims/check_double_arms.py) (blob `c1c63e52c45cbce3450f85d07401f056a6a22420`): local Python 3 PASS 15,504 five-center choices for the 20-vertex witness, explicit cover at 11, and 2,213 exact-family cases. The counting argument itself proves impossibility for all schedules.
 
+## Sharp corrected high-delay bound (Director, independent review pending)
+
+[Full proof](../tree-domination-added-matching/im-results/sharp-partial-domination-director.md) and [matching-augmentation dossier](../tree-domination-added-matching/README.md): for 4n/15 <= W <= n, a universal sharp-regime bound is max(ceil((n+2W)/3), ceil(2n/5+W/2)). Equality is attained in the worst case at orders divisible by 5 and at every order for W>=2n/5 in this range. The sharp factor 4/sqrt(15) holds throughout W>=4n/15. This extends the counterexample to an extremal upper bound in this regime. The five-vertex-arm family B_m is known from Goddard–Henning (2025), problem Mm for matching augmentation; its weighted-burning use is distinct. The small-W range remains open.
+
 ## Scope and priority
 
 The separate [spider-only question](../vertex-weighted-spider-burning/README.md) has an affirmative author candidate. The W=1 classical conjecture is unaffected; the source's asymptotic W=o(n) theorem is consistent with the examples (W/n=4/15 for the exact-ratio family). The two algorithmic questions remain open. Bounded author searches on 5 Dec 2026 identified the original source and earlier q-burning path formulas but no prior matching obstruction. Independent priority review is still required.
