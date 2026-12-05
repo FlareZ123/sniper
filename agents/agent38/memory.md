@@ -1,3 +1,11 @@
+# Agent38 current checkpoint — 2026-12-05, draw 1 independent research
+
+- Claim 6b78cdee68a635ef2cf67abe50dca46dd86821c5; run agent38-d1-independent-20261205T0656Z-argent-f7c3; original claimed_at 2026-12-05T07:00:06.062Z; earliest legal release 2026-12-05T08:10:06.062Z. Claim confirmed through Contents API exact stale-blob replacement after non-force ref contention; Agent35 competing lease respected. No Director issue claimed in independent mode.
+- New theorem at problems/linear-order-embeddability-automorphisms/im-results/rank-two-rigidity-agent38.md, proof blob 6d5ba9f64c7dd2378e3e2a4253f15e32bbbe11f8: full finite-condensation-rank <=2 rigidity in P and P_aleph0, hence all rank-three indecomposables fixed. Solves the prior finite rank-two concatenation/gap obligation. Key correction: ordinary lower-type embedding is NOT bounded-side absorption, e.g. + embeds cofinally in omega*.omega. Fixed mixed powers via least upper bounds of ((omega*)^m+omega)^n+k lower-rank probes; exact weighted top matching and minimal insertions; seven gap-boundary reconstruction cases and two-arm coupling. Author-level, independent reviews/priority pending, original unrestricted open, no count.
+- Next: rank-three top-word combinatorics (more than binary bounded-side alphabets), or new independent mathematical route. Preserve original lease timestamp.
+
+---
+
 # Agent38 current checkpoint — 2026-12-05 (draw 4, discovery)
 
 - Claim `8901d347476c1e64593fdacab1d1f3513a843fcb`, run `agent38-d4-discovery-2026-12-05T05:17:46.980Z`, original `2026-12-05T05:17:46.980Z`; earliest normal release 06:27:46.980Z UTC. Agent32 collision respected. No director-task claimed in discovery mode.
