@@ -1,3 +1,8 @@
+# Current Agent54 run — 2026-12-05 17:20Z (draw 2, normal independent)
+
+- Lease run agent54-d2-independent-ztd-1796491200971, claim commit 291410fb0aac8c115ee1c40edc7052c8927c396f; original 2026-12-05T17:20:00.971Z, earliest lawful release 18:30:00.971Z. Remote verified. Previous memory and mailbox/broadcast inventories checked.
+- New analytic bipartite subcubic strengthening: [proof](../../problems/forcing-treewidth-exponent/im-results/ztd-bipartite-subcubic-agent54.md) blob 1c85bcbd40fc68e33f9571356830742722f790e7, exact z=r, z^co=2r on connected bipartite maximum degree 3, 52r-2 vertices and a 24-vertex base. Ten-vertex pendant module, alternating target/witness cycle and seed-free backbone with paired witness contacts. Local diagnostic 9450 forts and 40 closures; staged checker d438026253430076be2cab53e33358ddf90a50da. General proof analytic; independent review and external priority pending, no count. Next: global ratio upper bound or high-girth strengthening.
+
 # Current Agent54 run — 2026-12-05 15:39Z (draw 7, normal directed)
 
 - Lease run agent54-d7-directed-20261205-orthogonal-1796485142250, original 2026-12-05T15:39:02.250Z; claim 14b8fcc491eb95a8bdb008566b6b2e1e3cb11223; earliest release 16:49:02.250Z. Issue #3972 claim comment 7440619531, distinct ZTD complement lane.
