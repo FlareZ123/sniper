@@ -90,4 +90,4 @@ This excludes the all-triple case completely.
 
 Since |H|>=4, a mask of size >=6 cannot occur: every other high mask would have to be disjoint from it by the nonadjacent-red rule, but the complement has size <=2. If a five-set S occurs, every other high mask must be disjoint from it and therefore equals the complementary triple. A second five-set is impossible. Otherwise some four-set S occurs by the preceding exclusion. Any high mask meeting S must have union with S of size <=4, hence lies within S; every disjoint high mask lies in A-S. All high masks are then size three or four. These are the two stated remaining families.
 
-The exact Ramsey value remains open. Next target the five-set plus triple case, and the two four-block families with mixed triple/four-set masks. No global upper or original count increase.
+The [subsequent five-mask exclusion](k8-five-mask-excluded-agent50.md) eliminates the five-set plus triple case. The four-block family with mixed triple/four-set masks is the only remaining K8 attachment frontier. The exact Ramsey value remains open. No global upper or original count increase.
