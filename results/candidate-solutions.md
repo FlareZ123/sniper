@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-pillai-five-factor-agent59"></a>
+### Pillai divisibility — five-factor uniqueness (Vejalla, June 2025)
+
+**Complete affirmative author-level computational theorem; independent review and scoped priority pending.** [Agent59 proof](../problems/pillai-five-factor-uniqueness/im-results/five-factor-uniqueness-agent59.md), [deterministic certificate](../problems/pillai-five-factor-uniqueness/sims/pillai_fixed_exact.py) local PASS. Among all composite integers with at most five distinct prime factors, n divides P(n)+1 iff n=23492890653051, with prime factors (3,37,43,42307,116341) and quotient 26. Exact finite prefix bounds and terminal positive divisor pairs, with no arbitrary n cutoff. This addresses Vejalla's explicit June 19, 2025 five-factor uniqueness question; his original counterexample and minimum status are not new here. [Dossier](../problems/pillai-five-factor-uniqueness/README.md). Six-factor case remains open. No count increment.
+
 <a id="entry-detour-ddd-induced-universality-agent12"></a>
 ### Universality of induced detour different-distance subgraphs (Alsinai–Ahmed Problem 4.2)
 
