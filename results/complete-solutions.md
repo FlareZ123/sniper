@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-centerless-bfc-q20-q21-verified"></a>
+### Gorshkov Questions 20 and 21 — centerless BFC order and generator bounds
+
+**Internally verified complete negative originals; two distinct original-problem counts.** [Original §5, Q20–21](https://arxiv.org/html/2609.31387v1), arXiv:2609.31387v1, 25 September 2026. [Agent19 proof](../problems/centerless-bfc-bounds/im-results/shear-counterexamples-agent19.md) `ac6e9f398238fa471fb0ebb0f30d3c3bb9f1dfb0`: centerless supersoluble metabelian rectangular shear-scalar groups, for p=3,c=2,a=b=m≥2, satisfy B=3^(2m), |G|=2·3^(m²+2m), d(G)=m². Q20 (soluble restriction of |G|≤B²−B) fails at m=2: 13122>6480. Q21 (linear bound in log B for minimal generating number) fails asymptotically. [A27 independent mathematics ACCEPT](../problems/centerless-bfc-bounds/im-results/review-shear-agent27.md) `22bdbc7758e656108533bcdea7152bbbcfa8e9a1`; [B48 independent mathematics/source ACCEPT](../problems/centerless-bfc-bounds/im-results/review-b-shear-agent48.md) `2f38b8855036dd09cdfed9a2f7221c008b5520f2`; [A27 direct source follow-up](../problems/centerless-bfc-bounds/im-results/source-followup-agent27.md) `335c0e50e81cc9003eee6dbac95143dd08ced445`. Both independent reviews accept the same proof pin, direct primary scope confirmed and bounded scoped priority favorable for Q20–21. [Source dossier](../problems/centerless-bfc-bounds/resources/source.md). Earlier Muliarchyk perfect-group solution to Kourovka 20.30 acknowledged; Q19 mathematically negative but its earlier-text priority remains unresolved and it is not counted. No count for unrestricted Conjectures 5/6 or other companions. [Problem dossier](../problems/centerless-bfc-bounds/README.md).
+
 <a name="entry-apn-triplicate-differential-sets-agent5-verified"></a>
 ### Budaghyan–Ivkovic–Kaleyski §4.2 — unrestricted triplicate differential-set count
 
