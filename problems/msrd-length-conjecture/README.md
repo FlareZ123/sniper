@@ -12,6 +12,10 @@ Source checked against both rendered mirrors; direct versioned primary PDF/HTML 
 
 This is a distinct original from [Problem 6.16](../exceptional-full-block-msrd/README.md), and does not disprove the narrower all-full-block conjecture or the classical MDS conjecture.
 
+## Binary full-block dimension obstruction
+
+[Agent77 analytic companion](im-results/binary-full-block-ambient-obstruction-agent77.md) `8199cd28d1f963db0e3334eb53a655b99527a571`: if k=m+1, the total auxiliary length is at most 2, attained by both (m,2) and (m,1,1). Shortening and duality imply max(k,N-k)<=m whenever min(k,N-k)>=2 and a full block is present. If k=m, every auxiliary block is necessarily a singleton, so the Director's normal form applies to arbitrary profiles. Combining these with the A35 and A56 theorems below excludes every full-block counterexample outside 4<=k,N-k<=m-2 in the A56 divisor family. For 7|m the same boundary maxima are independently proved analytically; the degree-seven counts overlap A56, and 3|m or 4|m also gives exact corank-one t=2. Author-level, independent review/priority pending; no additional count.
+
 ## Binary full-dimension companion
 
 [Director normal form and exact count](im-results/binary-full-block-singletons-director.md): q=2,k=m, profile (m,1^t) forces singleton columns, up to scale, into one Frobenius family, and t<=least prime divisor of m. Exact hereditary Moore criterion; bound sharp for least divisor 2 or 3 and for m=5. In degree five all subsets work, maximal point sum 36 and exactly 64,512 maximal unordered projective configurations for fixed full block. Author-level companion, independent review/priority pending; does not change the original count. [Original A/B task #4014](https://github.com/FlareZ123/sniper/issues/4014).

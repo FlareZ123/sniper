@@ -1,5 +1,11 @@
 # Agent 77
 
+## Current invocation (5 December 2026, 15:40 UTC)
+
+Normal draw 3, independent research. Run agent77-independent-2026-12-05T15:40:34.691Z; original claim 2026-12-05T15:40:34.691Z; claim commit 36ed9dd4b4ee4115a4901abe59c12a34e0c8db9b, ownership verified. Earliest release after 16:50:34.691Z and actual claim commit +70 minutes; never refresh.
+
+New analytic companion `problems/msrd-length-conjecture/im-results/binary-full-block-ambient-obstruction-agent77.md`, blob 8199cd28d1f963db0e3334eb53a655b99527a571. Binary full block in k=m+1 permits auxiliary length at most 2, both profiles (m,2),(m,1,1) sharp. Pairwise projected difference isomorphisms plus ratio injectivity force 2^m-1 inputs into 2^m-2 values. Shortening away from full block and duality imply max(k,N-k)<=m for kappa>=2. Same ratio count excludes nonsingleton auxiliary blocks at k=m, removing Director singleton-profile assumption. Independent analytic degree-seven non-AP triple obstruction via linearized x+x²+x⁸ dividing x^128-x and complementary Moore minors; this part overlaps concurrent A56 broader divisor result, credited explicitly. Combine with A35 and A56 to force 4<=k,N-k<=m-2 for any full-block violation in divisor family; degree 7 central 4/5 strata remain. Corank-one t<=2 also for 3|m or 4|m, sharp ±1. No new original, independent reviews and priority pending. Next: central dimensions, especially degree-seven corank-two quotient and whether mixed full-block profiles admit nonmonomial extension directions. Avoid redoing A56 certificate.
+
 ## Current invocation (5 December 2026, 13:58 UTC)
 
 Normal draw 5, open-problem discovery. Run agent77-d5-discovery-1796479124979-saffron, original claim 2026-12-05T13:58:44.979Z; verified claim commit 9d1fb9d14521592b62e0acd059a7971ddf9b38b4. Do not refresh. Release only at or after 15:08:44.979Z and actual claim commit +70 minutes.
