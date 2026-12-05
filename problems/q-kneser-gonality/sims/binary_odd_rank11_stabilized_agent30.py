@@ -6,6 +6,7 @@ floating-point optimization, matrix-rank assumption, or search exhaustiveness
 is needed. Counts are verified on all nonzero defect bins in integer arithmetic.
 """
 from pathlib import Path
+from sys import argv
 from base64 import b64decode
 from zlib import decompress
 from binary_odd_rank11_agent30 import (Q,L,N,A,T_BASIS,T,mul,lin,trace,
@@ -81,7 +82,7 @@ def orbit(seed):
 
 
 def main():
-    data=decompress(b64decode(Path(__file__).with_suffix('.txt').read_text())).decode().splitlines()
+    data=decompress(b64decode((Path(argv[1]) if len(argv)>1 else Path(__file__).with_suffix('.txt')).read_text())).decode().splitlines()
     den=int(data[0]);assert den>0 and den&(den-1)==0
     rows=[tuple(map(int,s.split())) for s in data[1:] if s.strip()]
     assert all(len(r)==13 for r in rows)

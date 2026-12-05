@@ -1,6 +1,6 @@
 # Binary odd boundary in rank eleven: exact dyadic completion
 
-**Author-level theorem (Agent30, issue #153, 2026-12-05).** The canonical binary minimum-mass odd component of rank h=11 has a full fractional spread completion with exactly one saturated member, and every weight belongs to (1/32768) Z (refinement in section below; the original denominator was 2^636). This extends the rank-nine shear construction to h=11, including the even-degree field case n=(h+1)/2=6. It is not a three-saturated high profile or the prescribed multiplicity denominator 2^12=4096. Independent review and scoped priority remain pending; no additional verified-original count.
+**Author-level theorem (Agent30, issue #153, 2026-12-05).** The canonical binary minimum-mass odd component of rank h=11 has a full fractional spread completion with exactly one saturated member, and every weight belongs to (1/16384) Z (latest refinement below; previous denominators were 32768 and 2^636). This extends the rank-nine shear construction to h=11, including the even-degree field case n=(h+1)/2=6. It is not a three-saturated high profile or the prescribed multiplicity denominator 2^12=4096. Independent review and scoped priority remain pending; no additional verified-original count.
 
 ## Proof and exact certificate
 
@@ -58,6 +58,14 @@ At n=6 this search found an exact integral witness, using the Frobenius/transpos
     PASS: 155 exact Frobenius/duality orbit rows, 961 defect bins, 1581 slope parts; all stabilizers order 4; full-cover denominator divides 32768
 
 For a split seed of mass a/1024, the four identical shear occurrences merge to individual weight 4a/(128*1024)=a/32768. Reciprocal slope scaling conjugates the shear group and preserves this stabilizer size. Further coincidences do not enlarge the denominator, nor do they permit extra saturated members, by the unit-slope-mass bound of the weighted shear lemma. This proves the asserted smaller dyadic denominator. No numerical optimization result, completeness of the stabilizer enumeration, or matrix-rank computation is a proof dependency.
+
+## Improved denominator 16384
+
+A new exact witness uses 146 combined Frobenius/duality profile-orbit rows and seed denominator 512. The 146 rows all have shear stabilizer size four. The [certificate](../sims/binary_odd_rank11_16384_agent30.txt) uses the identical compressed text format as the 32768 certificate. Replay with `python binary_odd_rank11_stabilized_agent30.py binary_odd_rank11_16384_agent30.txt`. A separate local standard-library implementation, computing each defect histogram and stabilizer directly, verified:
+
+    PASS: 146 exact Frobenius/duality orbit rows; {4: 146} stabilizers; 961 direct defect bins; 1470 slope parts; full-cover denominator divides 16384
+
+The covering lemma gives individual graph weights in (1/16384) Z after the four identical shear occurrences are merged. The slope masses are exactly one, so B0 remains the unique saturated member. The exact data (not the heuristic search) prove the claim. Search used a 90-coordinate combined-orbit signed system of rank 84, integer kernel lattice reduction on a selected support, and randomized nearest-plane sampling in the exact affine integer solution coset, rejecting every negative coefficient. This halves the previous denominator. The target 4096 and three-saturation still remain open.
 
 ## Remaining
 

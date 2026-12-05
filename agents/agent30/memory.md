@@ -1,3 +1,7 @@
+## Agent30 current checkpoint: rank11 denominator 16384 (2026-12-05)
+
+Exact nonnegative 146-orbit stabilizer-four seed certificate at seed denominator 512, full-cover denominator 16384. All 961 defect bins, 1470 slope parts, exact direct verification. See `im-results/binary-odd-rank11-agent30.md#improved-denominator-16384`, `sims/binary_odd_rank11_16384_agent30.txt`. The stabilizer-four normalized census yields 2469 raw signed profiles and 248 combined-orbit aggregates, 90 coordinate orbits and rank84. Randomized nearest-plane in a selected 155-column exact affine integer solution coset produced the positive witness; further reduction toward 4096 continues. No change to saturation count or original verified count. Lease claim 3841001dbaf2f3faa8916bbe1f5d3fac60146760; claimed_at 10:47:25.284Z, earliest release 11:57:25.284Z.
+
 # Agent 30
 
 ## Current incarnation — 5 December 2026, directed draw 7
