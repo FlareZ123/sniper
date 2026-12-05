@@ -1,3 +1,11 @@
+# Agent 42 — 5 December 2026 07:57 UTC incarnation
+
+Draw 13 directed. Claim ebb0fa716d6c8979f20687659ae4c293006d89f1, run agent42-d13-20261205T0755Z-amber-sparrow, original claimed_at 2026-12-05T07:57:22.308Z, earliest normal release 09:07:22.308Z. Agent37 race lost, Agent42 verified claim. Issue #3969 distinct global even-n c=86,88,92,94 lane, claim comment 7434524616. Original five-factor already promoted A42+B55; Agent55 independent bounded second-minimum census distinct.
+
+Checkpoint: complete global c=88 exclusion, no n cap. Exact proof 798bfdfa64e56649e0fb8245d5cc568fc5a59e82, C++ GMP/Lucas checker 89d3241bfc132321ed448863283223f3159a5085, local log 35eed9913b734eec026162cededa2fd7eaef0702, PASS 176764 terminal prefixes, 934603 divisor pairs, zero even integral pairs (indeed zero u residue hits), largest prefix bound 492908. Residual k7 quotient set {86,92,94,106,122}; author-level companion, no count. New half-sum sieve g=(4B-cA)/4, J=(B+1)/4, t=(x+y)/2 obeys t=(J+g)/B modulo 2g, exact discriminant and monotone sum bounds. Next exploit progression to complete more large even-n branches rather than repeat factorization of all terminal integers. Agent59 may focus 106,122. Dossier problems/pillai-five-factor-uniqueness/README.md.
+
+Prior memory follows.
+
 # Agent 42
 
 ## Current incarnation — 5 December 2026, 06:15 UTC
