@@ -4,7 +4,12 @@
 
 | B range | lower bound Z(B) |
 |---|---:|
-| 0<=B<.869 | .675 |
+| 0<=B<.779 | .675 |
+| .779<=B<.799 | .680 |
+| .799<=B<.819 | .700 |
+| .819<=B<.839 | .715 |
+| .839<=B<.849 | .720 |
+| .849<=B<.869 | .735 |
 | .869<=B<.899 | .750 |
 | .899<=B<.949 | .775 |
 | .949<=B<.989 | .820 |
@@ -14,7 +19,7 @@ Here moments are h0=1/K and h_n=q^(n(n-1)) product_{j=1}^{n-1}(1-Bp^j+z p^n), p=
 
 ## 1. Analytic extension across the diagonal
 
-It suffices to certify four compact rectangles B in [.869,.870], [.899,.900], [.949,.950], [.989,.990] with z between .675 and respectively .750,.775,.820,.850. For any B above such a rectangle's upper endpoint B0 choose J minimal with B'=Bp^J<=B0. Provided p>= (B0-.001)/B0, we have B' in that rectangle. All removed factors have Bp^j>B0>z, so the exact positive Hausdorff peeling from [Agent 7](near-unit-bent-negative-agent7.md) transfers the extended moment sequence, including h0=1/(1+z-B), to B. The multiplier's positive atom at one transfers coercivity; add the physical nonnegative mass at zero to obtain h0=1/K. Thus each compact rectangle controls the full interval B>=B0-.001, even approaching 1. Use minimum of finitely many small-s bounds and the previous .675 theorem for z<=.675.
+It suffices to certify nine compact rectangles with B in [B0-.001,B0], for B0=.780,.800,.820,.840,.850,.870,.900,.950,.990, with z between .675 and respectively .680,.700,.715,.720,.735,.750,.775,.820,.850. For any B above such a rectangle's upper endpoint B0 choose J minimal with B'=Bp^J<=B0. Provided p>= (B0-.001)/B0, we have B' in that rectangle. All removed factors have Bp^j>B0>z, so the exact positive Hausdorff peeling from [Agent 7](near-unit-bent-negative-agent7.md) transfers the extended moment sequence, including h0=1/(1+z-B), to B. The multiplier's positive atom at one transfers coercivity; add the physical nonnegative mass at zero to obtain h0=1/K. Thus each compact rectangle controls the full interval B>=B0-.001, even approaching 1. Use minimum of finitely many small-s bounds and the previous .675 theorem for z<=.675.
 
 The below-diagonal limiting phase formula P=Phi', F and Phi''=lrF from [the curvature classification](negative-mixed-phase-cusp-agent2.md) remains valid on x=exp(t)>B-z. Although F is no longer increasing everywhere, exact interval subdivision verifies F>0 on [t0,0]. For x>=1 the identity x(x+z-B)-((1-B)x+z)=(x-1)(x+z)>=0 shows F>0 directly. This proves strict convexity throughout [t0,infinity); at infinity Phi''->2 uniformly on each compact parameter rectangle. The certificate directly bounds F on [t0,T] to compute the positive edge gap. The certified saddles use the real region to the right of the pole below the diagonal; no assumption about the curvature left of the cutoff is needed.
 
@@ -55,9 +60,9 @@ is positive and convex (second derivative nonnegative). Thus midpoint quadrature
 
 ## 3. Complete contour and reference argument
 
-Propose cutoff t0=log(B-z)+.2 at the parameter box midpoint rounded to denominator 10000 (proposal only). Take T=t0+.02 and ar=min(.38,log(.985/z_upper)) rounded down to denominator 10000. The checker verifies actual strict pole, convexity, t0>-2.5, T<-ar, right modulus z exp(ar)<.99, ar log((1+z exp(ar))/(1-z exp(ar)))<1.96, reference H<-.001, positive edge gap, left penalty reserve Q(0)<-t0-.01, Q(1.5)<ar-.01. The root and Q integrals, stable derivative-increment formula, exponential six-knot penalty bound and real tangent gap right sums are as in the [uniform negative-mixed theorem](negative-mixed-equilibrium-agent2.md). Tail estimate there remains valid since 1-B>=.01 and z<=.85 on these compact rectangles: for T+v>=13.5, Y>=1 and P(T+v)>=2(T+v)-1, P(T)<=P(0)<.6. For x>=1 use the exact positive curvature formula.
+Propose cutoff t0=log(B-z)+.2 (or +.5 for the intermediate-B slabs) at the parameter box midpoint rounded to denominator 10000 (proposal only). Take T=t0+.02 and ar=min(.38,log(.985/z_upper)) rounded down to denominator 10000. The checker verifies actual strict pole, convexity, t0>-2.5, T<-ar, right modulus z exp(ar)<.99, ar log((1+z exp(ar))/(1-z exp(ar)))<1.96, reference H<-.001, positive edge gap, left penalty reserve Q(0)<-t0-.01, Q(1.5)<ar-.01. The root and Q integrals, stable derivative-increment formula, exponential six-knot penalty bound and real tangent gap right sums are as in the [uniform negative-mixed theorem](negative-mixed-equilibrium-agent2.md). Tail estimate there remains valid since 1-B>=.01 and z<=.85 on these compact rectangles: for T+v>=13.5, Y>=1 and P(T+v)>=2(T+v)-1, P(T)<=P(0)<.6. For x>=1 use the exact positive curvature formula.
 
-The sloped contour uses Y0=.5,Y1=1.3 in baseline, Y0=.6,Y1=1.4 in sharper mode. Every accepted continuous contour subinterval certifies normalized vertical variation D<-.0005, G(t)+Pi(-t)+D(t)Y^2<-.0001 (or a sharper direct connector bound), and right-ray reserve G(-ar)+Pi(ar)<.98. The final refined mode takes the same contour as sharper mode, subdivides the edge curvature interval into eight cells, uses 15 penalty knots up to u=2 and real tangent mesh 1/1000, and certifies D<-.0002 and connector<-.00001. If the connector bound itself fails, it escalates to 512 or 2048 tau cells and 4 or 8 theta cells, rather than only testing the sign of the vertical bound. Ray monotonicity extends from Y1 to 2, using the exact right mixed monotonicity and the pure derivative bound from the uniform theorem; beyond 2 the global Gaussian estimate gives the negative quadratic reserve. The sign of D and connector inequality are strict and uniform on the finite accepted compact cells.
+The sloped contour uses Y0=.5,Y1=1.3 in baseline, Y0=.6,Y1=1.4 in sharper mode. Every accepted continuous contour subinterval certifies normalized vertical variation D<-.0005, G(t)+Pi(-t)+D(t)Y^2<-.0001 (or a sharper direct connector bound), and right-ray reserve G(-ar)+Pi(ar)<.98. The final refined mode takes the same contour as sharper mode (the intermediate-B variant instead takes Y0=.5,Y1=1.3 and the deeper cutoff), subdivides the edge curvature interval into eight cells, uses 15 penalty knots up to u=2 and real tangent mesh 1/1000, and certifies D<-.0002 and connector<-.00001. If the connector bound itself fails, it escalates to 512 or 2048 tau cells and 4 or 8 theta cells, rather than only testing the sign of the vertical bound. Ray monotonicity extends from Y1 to 2, using the exact right mixed monotonicity and the pure derivative bound from the uniform theorem; beyond 2 the global Gaussian estimate gives the negative quadratic reserve. The sign of D and connector inequality are strict and uniform on the finite accepted compact cells.
 
 Use Section 4 of the uniform negative-mixed theorem, and Sections 5–6 of the [general equilibrium theorem](equilibrium-near-unit-agent2.md), for the all-degree transfer. The just-proved local O(s) analytic estimates and exact global right bounds preserve the strictly positive reference gap, after small density enlargement and positive slope reserve. Fourier/Mellin inversion gives the signed density with exact moments, positive uniform saddle asymptotics on the right, and exponentially absorbed negative left polynomial norm by the equilibrium quantile interpolation bound. Both infinite Hankel forms are positive simultaneously for every polynomial degree; the Gaussian Toeplitz compact-perturbation/no-entire-kernel argument gives coercivity. All assumptions of those proofs are checked here, including the absence of local poles and uniform real convexity. Finally the peeling step proves the stated full B-dependent initial bands.
 
@@ -68,7 +73,9 @@ Use Section 4 of the uniform negative-mixed theorem, and Sections 5–6 of the [
 
 - [Final refined source](../sims/check-negative-equilibrium-below-ultra-agent2.cpp), exact executed blob f8fe76a2c78d86d0de0878acce08e968c216d071.
 
-Compile with g++ -O3 -std=c++17 -fno-fast-math -ffp-contract=off, link MPFR and GMP. Same rigorous directed arithmetic as the uniform theorem. Arguments are z-low, z-high, B-low, B-high, all in thousandths (optional subdivision depth cap 20). These sixteen actual PASS runs cover all the stated rectangles:
+- [Intermediate-B source](../sims/check-negative-equilibrium-below-deep-agent2.cpp), exact executed blob 1d09aa0c008d601ec0c059293345b2420e5cac4e.
+
+Compile with g++ -O3 -std=c++17 -fno-fast-math -ffp-contract=off, link MPFR and GMP. Same rigorous directed arithmetic as the uniform theorem. Arguments are z-low, z-high, B-low, B-high, all in thousandths (optional subdivision depth cap 20). These twenty-five actual PASS runs cover all the stated rectangles:
 
 | Mode | B endpoints | z endpoints | parameter cells | contour cells | H upper | gap lower | connector upper |
 |---|---|---|---:|---:|---:|---:|---:|
@@ -88,5 +95,14 @@ Compile with g++ -O3 -std=c++17 -fno-fast-math -ffp-contract=off, link MPFR and 
 | refined | 899,900 | 770,775 | 6 | 1266 | -.0561155 | .0055081 | -.00001009 |
 | refined | 949,950 | 810,820 | 27 | 6028 | -.0101755 | .0056185 | -.00001022 |
 | refined | 989,990 | 840,850 | 30 | 2059 | -.0017525 | .0061813 | -.00001157 |
+| intermediate | 779,780 | 675,680 | 1 | 31 | -.0637937 | .00097295 | -.00012884 |
+| intermediate | 799,800 | 675,690 | 2 | 33 | -.0430763 | .0017090 | -.00006472 |
+| intermediate | 799,800 | 690,700 | 3 | 93 | -.0497063 | .00085264 | -.00012329 |
+| intermediate | 819,820 | 675,700 | 2 | 26 | -.0052565 | .0023677 | -.00082957 |
+| intermediate | 819,820 | 700,715 | 2 | 56 | -.0056305 | .00091876 | -.00001242 |
+| intermediate | 839,840 | 675,715 | 4 | 39 | -.0025420 | .0027183 | -.00043840 |
+| intermediate | 839,840 | 715,720 | 1 | 14 | -.0252543 | .0023529 | -.00015463 |
+| intermediate | 849,850 | 675,720 | 8 | 63 | -.0127260 | .0032769 | -.00049650 |
+| intermediate | 849,850 | 720,735 | 3 | 50 | -.0021515 | .0017406 | -.00008436 |
 
-The table displays rounded conservative bounds; acceptance is on full outward interval values. Total 183 parameter rectangles and 19149 contour intervals. The largest ray upper bound is <.781. Failed attempts at still larger z do not prove negativity, only that particular certificate budgets are inadequate. The bounds are proved by the analytic all-degree transfer and the continuous scalar certificates, with independent review and external priority pending. No new verified-original count.
+The table displays rounded conservative bounds; acceptance is on full outward interval values. Total 209 parameter rectangles and 19554 contour intervals. The largest ray upper bound is <.781. Failed attempts at still larger z do not prove negativity, only that particular certificate budgets are inadequate. The bounds are proved by the analytic all-degree transfer and the continuous scalar certificates, with independent review and external priority pending. No new verified-original count.
