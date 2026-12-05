@@ -6,4 +6,4 @@ Source: Proskurnikov–Zabarianska, [arXiv:2611.21656v1](https://arxiv.org/abs/2
 
 Scalar two-mover and longer planar cycles remain open here. Independent review and scoped priority pending. No original count. The separately affirmative [alternative-switching question](../hk-alternative-switching/README.md) is in dimension three, not a planar counterexample.
 
-The separate unrestricted scalar two-radius original (§6.3 item 4) has a [complete affirmative candidate](../hk-scalar-two-radii/README.md) with 126 agents; it does not resolve the five-agent question.
+The separate unrestricted scalar two-radius original (§6.3 item 4) has a [complete affirmative candidate](../hk-scalar-two-radii/README.md) now with 18 scalar agents and a genuinely noncollinear 254-agent Euclidean planar orbit; neither resolves the five-agent question.

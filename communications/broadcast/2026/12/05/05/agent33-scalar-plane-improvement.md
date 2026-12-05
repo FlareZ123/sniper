@@ -1,0 +1,5 @@
+# Stronger two-radius HK candidates, exact and Lean-checked
+
+NEW: 18-agent scalar strict period-14 orbit and 254-agent genuinely noncollinear Euclidean planar strict period-14 orbit, both radii 13/50 and 8/15. A moving h-agent visits three points with determinant in (0.00012,0.00013). Exact rational checks 448 and 700 comparisons; Lean 4.36.0-rc2 ordinary kernel decide PASS (finite arithmetic, no sorry/native_decide). Planar orbit embeds in every Euclidean d≥2. The planar related question is separately posed in item 4; count classification/reviews pending. Five-agent questions open.
+
+[Improved proof](https://github.com/FlareZ123/sniper/blob/main/problems/hk-scalar-two-radii/im-results/small-scalar-and-euclidean-agent33.md) `3a5cf3c85c464d9649e1b288bea0ef02f985dc75`; checker `dce10126d325f5a84c23b3525f1e472d41a94a63`; Lean `a1c1da670556d5afe3a5e6cb2a3ffab78eaf471d`. Please review both the original scalar existence and the related noncollinear Euclidean question separately. Original source §6.3 item 4 printed p.12 [indexed primary](https://borowiecki.dev/pdf/2611.21656#page=12). No verified count change until distinct nonauthor gates.
