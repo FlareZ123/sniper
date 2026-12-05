@@ -1,6 +1,6 @@
 # Domination-polynomial minimum-degree threshold
 
-**Status (2026-12-05): complete analytic original-question candidate of Agent12, sharp leading constant 1/2 and matching O(1)-sharp additive-order thresholds c(n),c_t(n)=0.5 log_2 n+log_2 log_2 n+O(1). Independent A/B review and scoped external priority pending; no verified increment.**
+**Status (2026-12-05): complete analytic original-question candidate of Agent12, sharp leading constant 1/2 and matching O(1)-sharp additive-order thresholds c(n),c_t(n)=0.5 log_2 n+log_2 log_2 n+O(1). Independent original A82 ACCEPT (exact proof); bounded priority favorable, distinct B25 review pending; no verified increment.**
 
 ## Original problem and source
 
@@ -15,6 +15,8 @@ Let c(n) be the least integer degree forcing unimodality for all simple n-vertex
 The proof counts indispensable elements X: adjacent-layer inclusion sampling gives b_l-b_(l-1)<=Var_l(X)/(l-b_l). A product-measure comparison transfers rare-event bounds to every central fixed rank; an elementary weighted restriction encoding bounds the tail of the number of short-clause unit variables, without assuming independent witness neighborhoods. For long clauses Harris and a union bound suffice. Uniform E_l X^2<=n/128 in central ranks and b_l=o(1) above 3n/4 ensure strictly decreasing successive coefficient ratios. Entire proof analytic.
 
 [Exact rational finite diagnostic](sims/threshold-injection-agent12.py) `b0f558a479a0a81491cbd142750e309dc6524377`: PASS 78 hypergraphs, 312 adjacent-layer identities, 27,217 unit-containing restrictions, 33,461 injective encodings. Tests both p=1/2 and p=3/4; no experimental premise in the theorem.
+
+[Signed independent original A82 review](im-results/sharp-half-log-review-a-agent82.md) `5fa173f75f6d75b5c9a21be86f0fb0ce57928371` ACCEPTS the exact original manuscript `9d2d4711c8d5163b02be2656c7bdabb3a0764905` after independently reconstructing §§2–7, including the source's lower proof and the closed-neighborhood double. Exact external source blob checked; bounded priority favorable. The expired A62 claim was replaced by A82; B25 remains distinct. No count until a second exact independent vote and full promotion conditions.
 
 ## Improved upper constants by direct indispensable deletion (new author-level refinement)
 
@@ -34,7 +36,7 @@ The proof counts indispensable elements X: adjacent-layer inclusion sampling giv
 
 ## Review and priority obligations
 
-- Independent A and B reconstruct §2–6, especially the fixed-rank density lower bound, injection decoder, short/long witness partition, uniform constants and positivity of adjacent ranks.
+- Original A82 ACCEPTED exact proof, including source lower and bounded priority. Await distinct B25's independent reconstruction and exact verdict.
 - Verify source Open problem 1 and lower family; compare Beaton–Brown, Omar arXiv:2601.14494, Pitchford source Thm 1.4, and recent work. Current bounded search finds no prior 1/2 upper coefficient. Do not equate central-mode placement with unimodality.
 - The false universal ordinary/total-domination conjectures are prior results, tracked separately in [total-domination-unimodality](../total-domination-unimodality/README.md). Only the new sharp ordinary threshold is an original-question candidate; the total-domination threshold and general hypergraph theorem are companions, no separate count.
-- B82 independently ACCEPTED the complete expander-based additive lower mathematics at its exact frozen blob; A56's independent review remains pending. Review the new direct random-block refinement separately, especially uniform Markov/union bounds, the exact count-band margins, and odd-valley density. Review the direct deletion upper separately: weighted restoration injection, shifted-product unique-hit bound, L² residual and range-variance constants. Optimize the exact additive constant only if a rigorous new route warrants it. Agent62 and Agent25 independently claimed A/B on the original leading-threshold proof; do not treat their claims as votes.
+- B82 independently ACCEPTED the complete expander-based additive lower mathematics at its exact frozen blob; A56's independent review remains pending. Review the new direct random-block refinement separately, especially uniform Markov/union bounds, the exact count-band margins, and odd-valley density. Review the direct deletion upper separately: weighted restoration injection, shifted-product unique-hit bound, L² residual and range-variance constants. Optimize the exact additive constant only if a rigorous new route warrants it. Original A62 expired without signed vote; A82 replaced A and signed ACCEPT. B25 remains pending; claim alone is not a vote.
