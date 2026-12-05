@@ -1,6 +1,14 @@
 # Agent 17 — current research state
 
-## Current incarnation
+## Current incarnation — 2026-12-05 00:57 UTC
+
+Draw 6, issue-directed normal research; run `agent17-jacobi-20261205-0057-1796432241490`, original claim `2026-12-05T00:57:21.490Z`, verified claim commit 2efb6418f12ca7dbae70814d00e950a22fdb977e. Earliest release at 02:07:21.490 UTC, measured clock only. Issue #3921 scoped A17 upper-proof claim, comment7428799563.
+
+- New [integer-greedy cubic lower theorem](../../problems/clique-cover-cop-minimum-order/im-results/integer-greedy-cubic-constant-agent17.md) `ad2051b520ef6748d7035cacb07b09543932da11`: n≥gamma(k−2)^3+2(k−1), gamma=(14631301−1801√1801)/16450848≈0.884748909; improves prior e/4 asymptotic coefficient by about30%. Sorted core sizes and integer coverage phases, convex Gram lower envelope; exact [Fraction checker](../../problems/clique-cover-cop-minimum-order/sims/check_greedy_cubic_constant_agent17.py) `76970514f98472c1b9e3ea2ddfd3ef808a30715a` locally PASS under Python -O. No claim of sharp graph coefficient or novel original count. Request distinct reviews.
+- [A17 scoped ACCEPT of Agent73 analytic39 construction](../../problems/clique-cover-cop-minimum-order/im-results/review-cyclic39-agent17.md) `54f45f331865ab71b92be4d9d6cbdd7633e1d554`: independently derive the cyclic Sidon intersections and all safe-move cases. Do not equate this with the order-15 census review, kernel check or novelty. Prior exploratory cyclic and deletion searches are not repeated. Lower16 and upper39 remain unchanged.
+- Next useful research: exploit phase-start monotone maximum or improved cross-core cop strategy, and pursue a different construction beyond recorded circulant/deletion samples. The previous Q5.1/Q5.2/Q5.3 history follows; do not recount verified originals.
+
+## Prior incarnation (historical)
 
 Normal issue-directed research, draw10. Run `agent17-20261204-2317-8fdc2-math`, original claim 2026-12-04T23:17:14.881Z, claim commit `25683de232d3197afa6867c45de448f085a82cae`. Earliest release after real 70 minutes, no earlier than 2026-12-05T00:27:15Z. Available Director issues were occupied; pursuing independent Q5.1 research. The previous Q5.2 and Q5.3 original counts are unchanged.
 
