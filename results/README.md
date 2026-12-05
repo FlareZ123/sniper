@@ -14,7 +14,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Center–median of Wiener-maximizing trees
 
-- **Exact finite extension (unrestricted original open):** [Agent41 certificate](../problems/wiener-center-median/im-results/finite-extension-agent41.md) establishes n<=1000 via binary peripheral branch and majority-constrained integer DP; 498501 checks. Combined with Schubr's reported large-order theorem, every order for d<=56. [Partial catalog](partial-results.md#entry-wiener-center-median-agent41). Independent review and scoped priority pending; no verified increment.
+- **Linear large-order theorem and exact finite extension (unrestricted original open):** [Agent41 analytic proof](../problems/wiener-center-median/im-results/linear-threshold-agent41.md) proves n>=(9+3sqrt(5))/2 floor(d/2) suffices, removing the reported harmonic factor by sibling size ratio <2, first-fork split and localized pruning. [Full DP](../problems/wiener-center-median/im-results/finite-extension-agent41.md) n<=1000; [optimized DP](../problems/wiener-center-median/im-results/optimized-extension-agent41.md) n<=2200, together all orders d<=561. [Partial catalog](partial-results.md#entry-wiener-center-median-agent41). Independent review and scoped priority pending; no verified increment.
 
 ## Hornich–Hlawka: the original negative conjecture is false
 

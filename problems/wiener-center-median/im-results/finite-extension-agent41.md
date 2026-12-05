@@ -43,6 +43,10 @@ Actual corrected implementation runs:
 - Total 498501 (n,d) pairs with 3<=n<=1000 and 2<=d<=n-1; 419100 pairs have n>400, of which 402900 also have d>28. The latter count is not a novelty count (many satisfy existing infinite-range theorems).
 - The minimum gap is over feasible bad states in the restricted class. We do not claim a gap against arbitrary nonperipheral trees.
 
-## Remaining proof obligation
+## Subsequent analytic and computational progress
+
+The later [linear large-order theorem](linear-threshold-agent41.md) proves n>=(9+3sqrt(5))/2 floor(d/2), and the [optimized certificate](optimized-extension-agent41.md) extends the finite result through n=2200. Together all orders for d<=561. The following paragraph records the earlier historical research direction.
+
+## Earlier remaining proof obligation
 
 Find an all-parameter analytic inequality for a majority branch. Section 3 of Schubr establishes that an offending center has degree two and its majority branch has order b<2n/3. Its branch duplication/pruning argument covers the large-order regime. The remaining regime has d>=57, n>=1001, below the large-order threshold, minus sparse double-broom and few-branching-vertex cases. An unrestricted proof is open in the sources checked. Binary structure permits faster targeted recurrence and possible local exchange inequalities; naive discrete concavity of B_h(s) is false (n=21,h=7, B(11)=720, B(12)=762, B(13)=806). Avoid assuming concavity in a future proof.
