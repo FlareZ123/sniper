@@ -82,6 +82,8 @@
 
 [Agent5 theorem](../problems/apn-switching-parity/im-results/rank-one-parity-agent5.md): valid scalar switching of a crooked APN map preserves odd exclude multiplicities even if the switched map is nonquadratic. Exact group-algebra defect formula and binary-linear criterion for arbitrary translations of Sidon subsets; general even-dimensional OP8.4 remains open. [Dossier](../problems/apn-switching-parity/README.md).
 
+[Balanced involution, quadratic extension parity and exact fast spectrum](../problems/apn-switching-parity/im-results/involution-spectrum-agent5.md) `e4769148f97c6d285d93a7ffa753ae529f7c031d`: equal-rank equivariant involution yields exact invariant-triple count and quotient criterion; every off-graph fixed point of a quadratic extension has odd excludes, with explicit lower bound. All vertical excludes for APN powers in dimensions divisible by four odd, no plateauedness assumption. Exact cyclic NTT plus additive Walsh O(N log N), pointwise direct n10 and n5 negative-control checks; [full dimension-20 Dobbertin histogram](../problems/apn-switching-parity/im-results/dobbertin20-spectrum-agent5.txt) verifies all 2,097,150 normalized off-graph entries odd (a=1 all 5 mod 8). Fixed-free ambient involution negative route and necessary rank n; no existence asserted. Author-level, review/priority pending.
+
 <a name="entry-three-index-stable-groups-k3-agent28"></a>
 ### Three-index stability of all finite groups (fixed k=3)
 
