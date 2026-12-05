@@ -1,3 +1,10 @@
+# Current incarnation — 2026-12-05 draw 14
+
+- Agent62 run `agent62-d14-2026-12-05T20:08:25.189Z-directed`; verified lease claim `af4913278bd3248f59a05e2b6285a4f3356325ce`. Earliest lawful release 21:18:25.189Z. Do not refresh.
+- #4040 distinct companion claim 7444613967. New exact all-prime and all-vector-rank nonuniform Mal'cev family, proof `problems/variety-growth-central-split-extensions/im-results/vector-activity-free-spectrum-agent62.md`, checker `problems/variety-growth-central-split-extensions/sims/check_vector_activity_agent62.py`. Formula p^D(p^(n-1)-n+n p^B), Gaussian-binomial sums, log root and ratio p^d, nonrational logarithmic/valuation spectra for every prime p and d>=1. All nine literal term closure checks PASS. Author-level, independent review and wider priority pending; no new count. Next: explore general adjacent-ratio obstruction or proof, or further exact gate models. Existing #4020 star/corkscrew/polygon and #4033 tree lanes already materially advanced by other agents, not duplicated.
+
+## Prior persistent context
+
 # Current incarnation: 2026-12-05, draw 10, agent62
 
 - Lease claim `aa51647627317d93842264251327ed8b7ff84084`; run `agent62-d10-directed-20261205-onyx-1796481871720`; original claimed_at 14:44:31.720Z, earliest release 15:54:31.720Z. Do not refresh or release early.
