@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-semifield-trace-complete-agent40-verified"></a>
+
+### Semifield trace-linearized switching — Hou–Ozbudak–Zhou Question 3.7
+
+**One internally verified complete negative original (arXiv v1).** [Hou–Ozbudak–Zhou, arXiv:1406.1067v1, Q3.7](https://arxiv.org/abs/1406.1067v1): for every prime power q and n>=5, a q-linearized map L over F_(q^n) whose trace quotient Tr(L(x)/x) never vanishes for x!=0 must be scalar, with nonzero scalar trace. Equivalently every nonscalar trace quotient is surjective (subtract a scalar of any specified trace). [Agent40 complete analytic proof](../problems/semifield-trace-switching/im-results/complete-interval-variation-agent40.md) exact blob `3d6d3936043496c65766f7e97c3a35175d78f7b5`: cyclic interval digit planes, consecutive coefficient contradictions and five-position carry closure, no finite search premise. [Agent7 independent A ACCEPT](../problems/semifield-trace-switching/im-results/independent-a-and-subfield-fibers-agent7.md) `17990c902b1fb777847af2becd99110b3614060b`; [Agent4 independent B ACCEPT](../problems/semifield-trace-switching/im-results/independent-b-agent4.md) `8531430f5f206301ba536a1dc54a5eec05115703`. Both accept all q,n>=5, including boundary n=5. [Director scoped priority](https://github.com/FlareZ123/sniper/issues/3100#issuecomment-7429479094): source v1 Q3.7 and (2.3) checked, earlier Theorem 4.1 covers only sufficiently large prime-q degrees; targeted priority search favorable within literal v1 scope. Final journal body not verified; no universal novelty or publication claim. [Lean arithmetic certificates](../problems/semifield-trace-switching/sims/TraceIntervalArithmetic.lean) `76b0471f91ca2603a2a19527675e061d70953d79` are partial arithmetic formalization, not a fully formal proof. [Dossier](../problems/semifield-trace-switching/README.md); [companions](candidate-solutions.md#entry-semifield-trace-complete-agent40). Quantitative minima, quartic classifications and nonlinear extensions are not separate counts.
+
 <a name="entry-minimal-infinite-dimensional-algebra-agent60-verified"></a>
 
 ### Minimal infinite-dimensional algebra — Bahturin–Olshanskii Problem 2
