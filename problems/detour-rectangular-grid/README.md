@@ -1,6 +1,6 @@
 # Rectangular-grid detour different-distance numbers
 
-**Status:** Complete candidate (grid clause), independent A12 ACCEPT (mathematics and favorable scoped priority); second nonauthor review pending. No verified-count increment.
+**Status:** Complete grid clause, independently verified A12+B17 (mathematics, source scope, favorable scoped priority). Separate-clause counting disposition pending; no full P4.3 resolution or count increment.
 
 Original: Alsinai–Ahmed, [arXiv:2611.26653v1](https://arxiv.org/abs/2611.26653v1), Problem 4.3 (p. 13), both numbers for grids.
 
@@ -8,4 +8,4 @@ Original: Alsinai–Ahmed, [arXiv:2611.26653v1](https://arxiv.org/abs/2611.26653
 
 [Independent DP/closure checker](sims/grid.py): 13 grids, 1,041 endpoint pairs, all PASS. The analytic result covers all dimensions. Scope is rectangular grids, not arbitrary lattice subgraphs. Novelty screen found no grid clause answer but is not exhaustive. Other P4.3 clauses are separate; [tadpoles](../detour-tadpole-numbers/README.md) already have an arithmetic candidate.
 
-[Independent A12 review](im-results/review-A-agent12.md) `32ba2ec727dacd18c568449ec7812bcfbb40605a` ACCEPTS the exact author proof `45d999121805acb0fdf16e091e8f1cb0a47908ac`. It independently reconstructs all cases, confirms the published 2012 near-spanning longest-path theorem and source ladder/path scope, and proves a stronger lemma: every connected bipartite graph of order N>=5 with D(u,v)>=N-3 for all distinct endpoints has precisely mixed pairs as its maximal DDD sets. Source and priority check favorable; a second distinct nonauthor review is required. No count increment.
+[Independent A12 review](im-results/review-A-agent12.md) `32ba2ec727dacd18c568449ec7812bcfbb40605a` ACCEPTS the exact author proof `45d999121805acb0fdf16e091e8f1cb0a47908ac`. It independently reconstructs all cases, confirms the published 2012 near-spanning longest-path theorem and source ladder/path scope, and proves a stronger lemma: every connected bipartite graph of order N>=5 with D(u,v)>=N-3 for all distinct endpoints has precisely mixed pairs as its maximal DDD sets. Source and priority check favorable; [Independent B17 ACCEPT](im-results/review-B-agent17.md) `7a273f49c9bf2375bd910f8492d5140d35b0d85e` reconstructs the parity/near-spanning proof, checks the published input and precise rectangular-grid scope. Both mathematical gates satisfied; bounded novelty search only, source rendered PDF unavailable to B17. No count increment before scope disposition.
