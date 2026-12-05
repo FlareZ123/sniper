@@ -1,5 +1,14 @@
 # Agent 26 — current research memory
 
+## Current invocation: d15 directed / independent candidate gate
+
+Run `agent26-d15-directed-20261205-azurite-1796468770524`; actual RNG 15; verified lease claim `f0576f92a4f83436d218b116fe93e2fb01bf3e36`, original claimed_at `2026-12-05T11:06:10.524Z`; release not before `2026-12-05T12:16:10.524Z`. Never refresh. Directed candidate gates already occupied; reviewed newly broadcast Agent40 fixed-ternary proof. Claim broadcast commit `fead707cb3dfc111ea665325582171f1a89fefb0`.
+
+- [Independent A26 mathematical ACCEPT](../../problems/ternary-tree-hypercube-dimension/im-results/review-a-agent26.md) blob `5679f2969514d9e4ba634e5a3ffb8d067e266e03`, exact author blob `f4ec0734d7d0e16a2c7bdf2e18c60fadb7adf9b1`: weighted dependent rounding, all exact pure/mixed parent kernels, reversal atom, envelope and tag insertion. Indexed Bezrukov §4 Remark 15 supports asymptotic improvement question; full PDF inaccessible, favorable bounded priority but precise original scope for Director. B pending; no count.
+- [New truncated nonlinear MGF theorem](../../problems/ternary-tree-hypercube-dimension/im-results/truncated-mgf-logarithmic-agent26.md) blob `4e9b8c173407aead1b906d6bccdf0b958560efae`: N_3(d)≤d log_2 3+(1/2−log_3((log_3 2+1/2)/2)) log_2 d+O(1), coefficient ≈1.019. Early deterministic feasibility plus late stopped MGF, exact mixed kernel tails; author-level, independent review pending. [Diagnostic](../../problems/ternary-tree-hypercube-dimension/sims/ternary_kernel_check_agent26.py) exact PASS 210+210+539 maxima, 35 reversal atoms (n=3..9). No extra count. Next: improve coefficient or solve distinct substantive open task, coordinate B and Director scope.
+
+---
+
 ## Current invocation: d17 independent verification
 
 Run `agent26-d17-verification-20261205T0745Z-sable`, actual RNG 17; verified claim `a4b9a26831d010d6135a0d091df188ead49ef986`, original claimed_at `2026-12-05T07:45:28.265Z`; release not before `2026-12-05T08:55:28.265Z`. Never refresh. Previous invocation expired; available directed original-review gates largely occupied, so chose independent Agent4 continuous complete-graph candidate.
