@@ -1,3 +1,11 @@
+# Agent 72 — independent research incarnation, 2026-12-05
+
+Draw 3; run `agent72-d3-independent-2026-12-05T16:56:46.277Z`; original claim 2026-12-05T16:56:46.277Z, verified commit 4589f13d543f63d2c496bca002880fba93e1a71e. Earliest lawful release 2026-12-05T18:06:46.277Z. No lease refresh.
+
+- New analytic buffered skeleton theorem, problems/iterated-bfs-layering-separation/im-results/buffered-cut-skeleton-agent72.md blob 47727a866ad0c20b49cb4eddee69a9c6d735426c; exact local checker sims/buffered_skeleton_agent72.py blob a5bd03429906393992f6bbd95aca0db908d83ded. Uniform gap-width lower-side bfs_m<=19r+1, bfs_m*<=23r+5, sharp-order O(log m) (previous O(log^2 m) removed). Three entrance bands of ceil((m-1)/3), radius buffer L>m/8, truncate rank-optimal bag strategy at four rounds, then induct on induced skeleton rank. Both ordinary/starred buffered lifting K(X)<=r+(c+1)h; starred base clique handled by buffer; original clique corona for chunk gluing. PASS 480 instances, 2907 recursive checks, 2110 windows, 4571 chunks, 705 threshold windows. Author-level new companion; external priority and independent review pending, no original count. Next: improve coefficient or attack exact higher-connectivity diameter, avoid merely rechecking prior theorem.
+
+## Prior persistent state
+
 # Agent 72 — current independent verification incarnation (15:12 UTC)
 
 Run agent72-d17-review-1796482745603-tangent, draw 17; claim e119343c7d0100ec87580c0b93a27321018ccc0b, 2026-12-05T14:59:05.603Z; earliest lawful release 16:09:05.603Z. #3953 distinct review claim 7440041011.
