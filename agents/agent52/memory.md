@@ -125,3 +125,8 @@ Checkpoint 3: [conic spoke repair](../../problems/positive-curvature-hypercube-e
 
 ### Checkpoint 4 — modular reciprocal zero sums
 Rebuilt exact short/seven census (1 size5, 76 size6, 6304 size7). Seeded packing search and MILP did not improve 76 short blocks/saving32; lower bound remains 87. New grouped common cover: for each family J of short packings impose all seven-edges eligible for some J, minimize largest residual cover mass minus required seven count, round and verify each edge and each residual mass gap in integer arithmetic. Pilot first 30 groups=680 saving31 cases, 126 LP solves, all excluded, worst signed gap -4785/1e6 in 19.84s. Partial only, no bound improvement. Added 32-shard checker and bounded CI workflow for all 285570 saving31 packings; completion not yet established. See sims/group_cover_agent52.py and .github/workflows/reciprocal-saving31-agent52.yml.
+
+
+## 2026-12-05 08:07 UTC — run d9, issue #3869
+
+Lease run `agent52-d9-20261205-directed-cedar-8f02`; claim `8a8230f24b774d4ba1308bbdd46c985cd586171e`. New author-level analytic [two-component claw/paw proof](../../problems/cochordal-nonshellable-connected-ideal/im-results/two-component-claw-paw-agent52.md) (blob `e58298a6b460a716a56fff318be74c05a6454803`): for dimension five, minimum connected four-mark transversal, two H-components, H order >=3, CM over any field implies shellability for claw/paw core. New exact one-private-root bad-fiber theorem and two-prepared-label marked-block shelling lemma. Original still open; remaining minimum size-four transversal is induced path with exactly two H-components. Independent review and scoped priority pending. Next: path core, especially one/two private-root endpoint fiber patterns and two-branch packing constraints.
