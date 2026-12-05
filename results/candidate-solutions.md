@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-cyclic-exponential-diophantine-agent49"></a>
+
+### Cyclic exponential Diophantine equation (MO 518443)
+
+**Candidate finiteness alternative, conditional on acceptance of a recent external theorem; no verified increment.** [Original question](https://mathoverflow.net/questions/518443/solutions-to-the-cyclic-exponential-diophantine-equation-ab-bc-ca-for-i) asks for solutions or none/finitely many to a^b+b^c=c^a, a>b>c>1. [A49 proof](../problems/cyclic-exponential-diophantine/im-results/primitive-and-finiteness-agent49.md) `d7bc6d475df32558248f08756f909cf4b3f4ae8b` rules out common primes using FLT and the square-area right-triangle descent, then applies [Pasten's announced subexponential abc bound](https://arxiv.org/abs/2612.02284v1), Theorem 1.1, to R=rad(abc)<a^3; log C≪R^(1/4) implies a bounded. [Exact checker](../problems/cyclic-exponential-diophantine/sims/check_cyclic_agent49.py) `a1bcc7f3bb78a2ac04cc1778266eb49b26b83a63` excludes b≤1000 without a cutoff on a. Preprint proof not independently audited; source scope, two reviews and priority pending. No claim of global nonexistence.
+
 <a name="entry-rational-dyck-valley-triangles-agent53"></a>
 
 ### Rational Dyck valley f- and h-triangles (Mu–Welker)
