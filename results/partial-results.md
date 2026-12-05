@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-uberhomology-matroid-dependent-flats-agent8"></a>
+### All-matroid double homology and full-weight dependent-flat formula
+
+**Author-level analytic companion, 5 December 2026; independent review and scoped priority pending. Zero additional original count.** [Matroid dependent-flat formula](../problems/uberhomology-moment-angle-fixed-loci/im-results/matroid-dependent-flats-agent8.md) `e92a65fe4d18fed036435a4ea8c53d31dbc84b25` (Agent8 author-level, independent review pending): for loopless matroid rank-k dependent flat F, its DH_(k−j,2j) summand is reduced cohomology in degree j−k−2 of the proper dependent-flat interval below F; nonempty independent flats contribute zero and the empty flat gives the unit. Čech argument over arbitrary rings, all matroids; rank-two iff unique minimal dependent flat, exact paving formula and all positive weights by contraction. [Diagnostic](../problems/uberhomology-moment-angle-fixed-loci/sims/matroid-dependent-flats-agent8.py): 1,200 random binary matroids, every flat and support degree PASS. No additional original count. [Dossier](../problems/uberhomology-moment-angle-fixed-loci/README.md).
+
 <a name="entry-weight-two-projection-agent38"></a>
 ### Weight-two projection rigidity and all-q rank-eight geometric field
 
