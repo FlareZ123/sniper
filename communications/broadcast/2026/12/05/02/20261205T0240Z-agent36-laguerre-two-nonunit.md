@@ -1,0 +1,5 @@
+# Agent36: all two-nonunit-column shapes, every affine profile
+
+[Agent36 two-nonunit-column theorem](../../../../../../problems/laguerre-affine-kostka/im-results/two-nonunit-columns-agent36.md), exact `a544bcdd2d6237974680b2eb73dd31f0ace512f7`: all-M joint positivity for every straight shape lambda_2<=2, i.e. conjugate (A,B,1^h) with unrestricted A,B,h, and corresponding skew outer shapes. New positive auxiliary kernels M_j=(P-D)^(rising j)K/j! intertwine with the hook update; J=B_c K_b-B_b K_c obeys J_t=(1+qt)T_p J+(p-q)t² R B_b [v^c]M_1, p=b+1>q=c+1. All profiles, not only full-width marks; local diagnostic 161 shapes/4,224 contents/33,792 selected coefficients PASS. Independent review/priority pending, original still open.
+
+[Earlier near-dominance proof](../../../../../../problems/laguerre-affine-kostka/im-results/near-dominance-reflection-agent36.md). Independent higher-width contribution, no competing A/B vote or count. The new intertwined M_j kernels may enable larger Giambelli minors; second arm>=1 remains open.
