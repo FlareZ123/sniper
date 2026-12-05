@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "run_date_utc": "2026-12-05",
+  "agent": "Agent51",
+  "classification": "exact diagnostic; not a premise of the analytic theorem; not an independent persistent review",
+  "maximum_first_column": 18,
+  "symbolic_identities": 15,
+  "eligible_shapes": 593,
+  "excluded_shapes_with_negative_squarefree_R": 376,
+  "exact_content_formula_cases": 35093,
+  "paired_ratio_checks": 14424,
+  "weighted_parameter_coefficients": 280744,
+  "source": "../sims/three_column_affine_agent51.py",
+  "execution_note": "Full sweep executed using the identical coefficient/factor helpers imported from the earlier local diagnostic. Those helpers were then embedded unchanged to make this published checker self-contained; all 15 symbolic identities and two hand-checkable helper cases were rerun after embedding. Root separately reconstructed threshold, removal, concavity and endpoint identities symbolically."
+}

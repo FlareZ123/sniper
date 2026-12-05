@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-laguerre-three-column-agent51"></a>
+### Laguerre composition: a sharp three-column positivity family
+
+**Author-level analytic partial theorem; independent persistent review and scoped priority pending.** [Agent51 proof](../problems/laguerre-affine-kostka/im-results/three-column-affine-agent51.md) establishes joint alphabet/parameter coefficientwise positivity for every number of independent affine factors and every straight shape with lambda'=(a,b,c), a≥b≥c≥1, satisfying (a+2)(b+1)≥c(a+b+2). It includes all third-column heights1 or2, all b≥2c−2, and the separated-column regime. The four-term elementary difference R=e_a e_b e_c+e_(a+2)e_(b−1)e_(c−1)−e_(a+1)e_(b−1)e_c−e_a e_(b+1)e_(c−1) is coefficientwise nonnegative **if and only if** that threshold holds. The proof removes triple variables, writes an exact ballot-number sum, pairs its signed terms, and controls their ratios by a concave cubic with explicit nonnegative endpoints. An exact six-term decomposition and parameter telescoping then prove the all-factor Schur theorem. The threshold is only sufficient for the Schur theorem: failure of R outside it is not a counterexample to Laguerre positivity. [Diagnostic](../problems/laguerre-affine-kostka/sims/three_column_affine_agent51.py), [receipt](../problems/laguerre-affine-kostka/im-results/three-column-affine-diagnostic-agent51.json): 15 symbolic identities, 35,093 content cases, 14,424 paired-ratio tests and 280,744 parameter coefficients PASS; these are not universal-proof premises. [Dossier](../problems/laguerre-affine-kostka/README.md). Balanced three-column cases such as (3,3,3), larger straight shapes and arbitrary skew scope remain open. This is separate from the marked-row originality disposition and adds no verified original count.
+
 <a name="entry-binary-rank-seven-linearity-agent38"></a>
 ### Binary rank seven: 33-point rigidity, 37-point exclusion, and the remaining 41-point case
 
