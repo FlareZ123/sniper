@@ -1,0 +1,423 @@
+{
+  "description": "Independent Agent54 supplementary diagnostic for WOWII 320",
+  "candidate_proof_blob": "a55ffbd8416e9dd509fb27d36d00367ab495a2f1",
+  "author_code_used": false,
+  "generator": {
+    "published_path": "problems/perfect-alpha-three-cops/sims/retrograde_cops54.py",
+    "local_fallback": "review_cops54/retrograde_cops54.py",
+    "resolved_path": "/workspace/scratch/89cc796c5d72/review_cops54/retrograde_cops54.py",
+    "sha256": "15523c6c0e09b950ed6a752b89aced49ed516e9026b6d83207be4aec9c750968",
+    "sha256_verified_before_import": true
+  },
+  "definitions": {
+    "e_max": "maximum number of even-distance vertices, INCLUDING the root at distance zero",
+    "t_min": "minimum sum of distances from a vertex",
+    "gap": "t_min - e_max",
+    "well_total_dominated": "all inclusion-minimal open-neighborhood total dominating sets have the same size",
+    "vertex_numbering": "zero-based"
+  },
+  "summary": {
+    "connected_classes": 995,
+    "equality_classes": 53,
+    "equality_non_well_total_dominated": 0,
+    "gap_one_classes": 78,
+    "gap_one_well_total_dominated": 44,
+    "gap_one_non_well_total_dominated": 34,
+    "minimum_gap_among_non_well_total_dominated": 1,
+    "properties_checked": {
+      "degree_spread_gap_lower_bound": 995,
+      "diameter_at_most_two_exact_gap_formula": 995,
+      "gap_decomposition": 995,
+      "gap_one_iff_universal_and_minimum_degree_two": 995,
+      "gap_zero_exactly_n_minus_one_minimal_total_dominating_sets": 995,
+      "gap_zero_iff_universal_leaf": 995,
+      "gap_zero_minimal_total_domination_sizes_two": 995,
+      "root_excluded_equality_impossible": 995,
+      "universal_extreme_bounds": 995
+    },
+    "violation_count": 0,
+    "gap_histogram": {
+      "0": 53,
+      "1": 78,
+      "2": 304,
+      "3": 256,
+      "4": 233,
+      "5": 54,
+      "6": 13,
+      "7": 2,
+      "8": 1,
+      "9": 1
+    }
+  },
+  "per_order": [
+    {
+      "order": 2,
+      "connected_classes": 1,
+      "equality_classes": 1,
+      "gap_one_classes": 0,
+      "gap_one_well_total_dominated": 0,
+      "gap_one_non_well_total_dominated": 0,
+      "gap_histogram": {
+        "0": 1
+      }
+    },
+    {
+      "order": 3,
+      "connected_classes": 2,
+      "equality_classes": 1,
+      "gap_one_classes": 1,
+      "gap_one_well_total_dominated": 1,
+      "gap_one_non_well_total_dominated": 0,
+      "gap_histogram": {
+        "0": 1,
+        "1": 1
+      }
+    },
+    {
+      "order": 4,
+      "connected_classes": 6,
+      "equality_classes": 2,
+      "gap_one_classes": 1,
+      "gap_one_well_total_dominated": 1,
+      "gap_one_non_well_total_dominated": 0,
+      "gap_histogram": {
+        "0": 2,
+        "1": 1,
+        "2": 3
+      }
+    },
+    {
+      "order": 5,
+      "connected_classes": 21,
+      "equality_classes": 4,
+      "gap_one_classes": 4,
+      "gap_one_well_total_dominated": 3,
+      "gap_one_non_well_total_dominated": 1,
+      "gap_histogram": {
+        "0": 4,
+        "1": 4,
+        "2": 10,
+        "3": 3
+      }
+    },
+    {
+      "order": 6,
+      "connected_classes": 112,
+      "equality_classes": 11,
+      "gap_one_classes": 12,
+      "gap_one_well_total_dominated": 8,
+      "gap_one_non_well_total_dominated": 4,
+      "gap_histogram": {
+        "0": 11,
+        "1": 12,
+        "2": 44,
+        "3": 22,
+        "4": 21,
+        "6": 2
+      }
+    },
+    {
+      "order": 7,
+      "connected_classes": 853,
+      "equality_classes": 34,
+      "gap_one_classes": 60,
+      "gap_one_well_total_dominated": 31,
+      "gap_one_non_well_total_dominated": 29,
+      "gap_histogram": {
+        "0": 34,
+        "1": 60,
+        "2": 247,
+        "3": 231,
+        "4": 212,
+        "5": 54,
+        "6": 11,
+        "7": 2,
+        "8": 1,
+        "9": 1
+      }
+    }
+  ],
+  "equality_class_ids": [
+    "n2-key1",
+    "n3-key6",
+    "n4-key52",
+    "n4-key60",
+    "n5-key840",
+    "n5-key968",
+    "n5-key1000",
+    "n5-key1016",
+    "n6-key26896",
+    "n6-key27536",
+    "n6-key28624",
+    "n6-key30992",
+    "n6-key31632",
+    "n6-key32016",
+    "n6-key32144",
+    "n6-key32528",
+    "n6-key32656",
+    "n6-key32720",
+    "n6-key32752",
+    "n7-key1721376",
+    "n7-key1762336",
+    "n7-key1762848",
+    "n7-key1765152",
+    "n7-key1824288",
+    "n7-key1831968",
+    "n7-key1832480",
+    "n7-key1832736",
+    "n7-key1834784",
+    "n7-key1983520",
+    "n7-key2024480",
+    "n7-key2024992",
+    "n7-key2027296",
+    "n7-key2049056",
+    "n7-key2057248",
+    "n7-key2057760",
+    "n7-key2059552",
+    "n7-key2060064",
+    "n7-key2064288",
+    "n7-key2081824",
+    "n7-key2081888",
+    "n7-key2086432",
+    "n7-key2088480",
+    "n7-key2090016",
+    "n7-key2090528",
+    "n7-key2092832",
+    "n7-key2094112",
+    "n7-key2094624",
+    "n7-key2094880",
+    "n7-key2096160",
+    "n7-key2096672",
+    "n7-key2096928",
+    "n7-key2097056",
+    "n7-key2097120"
+  ],
+  "gap_one_class_ids": [
+    "n3-key7",
+    "n4-key62",
+    "n5-key860",
+    "n5-key988",
+    "n5-key1004",
+    "n5-key1020",
+    "n6-key27544",
+    "n6-key28504",
+    "n6-key28632",
+    "n6-key31640",
+    "n6-key32152",
+    "n6-key32180",
+    "n6-key32529",
+    "n6-key32600",
+    "n6-key32632",
+    "n6-key32664",
+    "n6-key32728",
+    "n6-key32760",
+    "n7-key1723696",
+    "n7-key1758768",
+    "n7-key1760816",
+    "n7-key1762864",
+    "n7-key1764656",
+    "n7-key1765168",
+    "n7-key1769392",
+    "n7-key1797928",
+    "n7-key1799972",
+    "n7-key1824304",
+    "n7-key1826608",
+    "n7-key1831969",
+    "n7-key1832240",
+    "n7-key1832496",
+    "n7-key1832740",
+    "n7-key1832752",
+    "n7-key1834288",
+    "n7-key1834800",
+    "n7-key1985840",
+    "n7-key2020912",
+    "n7-key2022960",
+    "n7-key2025008",
+    "n7-key2026800",
+    "n7-key2027312",
+    "n7-key2028720",
+    "n7-key2031536",
+    "n7-key2051376",
+    "n7-key2057776",
+    "n7-key2059568",
+    "n7-key2060072",
+    "n7-key2060080",
+    "n7-key2062116",
+    "n7-key2063792",
+    "n7-key2064040",
+    "n7-key2064304",
+    "n7-key2081904",
+    "n7-key2084144",
+    "n7-key2084208",
+    "n7-key2084642",
+    "n7-key2086448",
+    "n7-key2088496",
+    "n7-key2088752",
+    "n7-key2090544",
+    "n7-key2092336",
+    "n7-key2092848",
+    "n7-key2094113",
+    "n7-key2094384",
+    "n7-key2094640",
+    "n7-key2094884",
+    "n7-key2094896",
+    "n7-key2094948",
+    "n7-key2096161",
+    "n7-key2096432",
+    "n7-key2096560",
+    "n7-key2096624",
+    "n7-key2096673",
+    "n7-key2096688",
+    "n7-key2096944",
+    "n7-key2097072",
+    "n7-key2097136"
+  ],
+  "gap_one_non_wtd_class_ids": [
+    "n5-key860",
+    "n6-key27544",
+    "n6-key28504",
+    "n6-key32180",
+    "n6-key32529",
+    "n7-key1723696",
+    "n7-key1758768",
+    "n7-key1760816",
+    "n7-key1762864",
+    "n7-key1764656",
+    "n7-key1765168",
+    "n7-key1769392",
+    "n7-key1797928",
+    "n7-key1799972",
+    "n7-key1824304",
+    "n7-key1826608",
+    "n7-key1831969",
+    "n7-key1832240",
+    "n7-key1834288",
+    "n7-key1985840",
+    "n7-key2022960",
+    "n7-key2028720",
+    "n7-key2051376",
+    "n7-key2060072",
+    "n7-key2062116",
+    "n7-key2064040",
+    "n7-key2081904",
+    "n7-key2084144",
+    "n7-key2084208",
+    "n7-key2084642",
+    "n7-key2094113",
+    "n7-key2094948",
+    "n7-key2096161",
+    "n7-key2096673"
+  ],
+  "sharpness_witness": {
+    "description": "K_1 join 2K_2 (two triangles sharing their universal vertex)",
+    "record": {
+      "id": "n5-key860",
+      "order": 5,
+      "canonical_key": 860,
+      "adjacency_masks": [
+        24,
+        20,
+        18,
+        17,
+        15
+      ],
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "degrees": [
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "diameter": 2,
+      "even_distance_counts_including_root": [
+        3,
+        3,
+        3,
+        3,
+        1
+      ],
+      "transmissions": [
+        6,
+        6,
+        6,
+        6,
+        4
+      ],
+      "e_max": 3,
+      "t_min": 4,
+      "gap": 1,
+      "x_transmission_excess": 0,
+      "m_minimum_odd_count": 2,
+      "minimum_degree": 2,
+      "maximum_degree": 4,
+      "universal_vertices": [
+        4
+      ],
+      "leaves": [],
+      "minimal_total_dominating_sets": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "minimal_total_dominating_sizes": [
+        2,
+        4
+      ],
+      "well_total_dominated": false
+    }
+  },
+  "complete_dataset": {
+    "record_count": 995,
+    "sha256": "020de447be65c845d39c8946084d320d4a42108d71d535700e2df78bba378fb2",
+    "canonical_utf8_bytes": 597822,
+    "serialization": "json.dumps(records, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode('utf-8')",
+    "record_order": "increasing order, then increasing canonical_key"
+  },
+  "violations": [],
+  "elapsed_seconds": 1.312368
+}

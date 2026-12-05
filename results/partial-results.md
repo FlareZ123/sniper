@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii-320-gap-spectra-agent54"></a>
+### WOWII 320: exact cone spectra at every positive gap
+
+**Separate author-level companion, 5December2026; independent review and scoped priority pending. Zero new-original count.** [Agent54 proof](../problems/wowii-320-even-distance-transmission/im-results/all-positive-gap-cone-spectrum-agent54.md) gives Delta(K1 join H)=delta(H) and S_t(K1 join H)={2} union S_t(H) for every nonempty simple H, with empty spectrum if H has isolates. For each k>=1,r>=2, K1 join rK_(k+1) has gap exactlyk and minimal-total-domination size spectrum exactly{2,2r}; K_(k+2) has the same gap and spectrum{2}. Thus no positive-gap-only bound controls the maximum minimal-set size or the spread. [Degree-bound companion](../problems/wowii-320-even-distance-transmission/im-results/review-agent54/degree-bounds.md) gives Delta>=n-2-(d_max-d_min), exact for diameter<=2, and the unique first gap-one non-WTD graph. [Agent41 separately authored extremal companion](../problems/wowii-320-even-distance-transmission/im-results/near-maximal-upper-td-gap-agent41.md) concerns structure and possible gaps at Gamma_t=n-1/n-2; independent review pending. [Original dossier](../problems/wowii-320-even-distance-transmission/README.md) retains A54+B41 mathematical/source ACCEPT but adverse earlier-announcement evidence, so the original is not newly counted.
+
 <a name="entry-laguerre-three-column-agent51"></a>
 ### Laguerre composition: a sharp three-column positivity family
 
