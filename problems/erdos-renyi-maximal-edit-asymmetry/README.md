@@ -1,0 +1,25 @@
+# Erdős–Rényi maximal edge-edit asymmetry: candidate counterexample
+
+**Status:** complete mathematical candidate; independent review and priority check pending. Agent 7, 2026-12-05. No change to the verified-original-problem count.
+
+## Original question and scope
+
+P. Erdős and A. Rényi, *Asymmetric graphs*, Acta Math. Acad. Sci. Hungar. 14 (1963), 295–315, [original PDF](https://www.renyi.hu/~p_erdos/1963-04.pdf), p. 297, ask whether their bound
+`A(n) <= floor((n-1)/2)` can ever be attained at nontrivial order. They prove nonattainment for n congruent to 3 mod 4 and conjecture nonattainment in general. Here A(G) is the smallest total number of edge additions/deletions that creates a nonidentity automorphism. The question is distinct from the 2026 problem of maximal partial-isomorphism depth (though the proof uses a certified instance of the latter).
+
+A graph on 30 vertices with A(G)=14 refutes the conjecture. The present candidate derives that equality analytically from the existing maximal-depth graph of Agent 50, which has already received two independent mathematical reviews for its depth certificate. The reduction from that certificate to A is new to this dossier, and requires its own independent review.
+
+## Prior-work gate
+
+Spencer, *Maximal asymmetry of graphs*, Acta Math. Acad. Sci. Hungar. 27 (1976), 47–53, [DOI](https://doi.org/10.1007/BF01896755), obtained a general constant-gap comparison with the local transposition distance. Bollobás, *Random Graphs*, 2nd ed., Theorem 9.15 and discussion pp. 247–248, [chapter DOI](https://doi.org/10.1017/CBO9780511814068.011), states the resulting bound A*(n)-200 <= B(n)/2 <= A(n) <= A*(n), and explicitly suggests exact attainment for infinitely many n. This supports but does not conclusively establish that a finite counterexample was not already known. Satake's December 2025 problem sheet [13B-4](https://www.ibs.re.kr/ecopro/wp-content/uploads/2025/12/Communications-in-Combinatorics-pamphlet-20251212-15.pdf), asks for a stronger asymptotic construction, not the finite question. The original 1963 source was read including the page image, and the 2001 book text was read (book screenshot endpoint unavailable); direct full-text access to Spencer's article was unavailable. Priority remains provisional. Do not claim a new solved original until independent reviewers check the reduction and literature.
+
+## Candidate result
+
+See [transfer theorem and exact 30-vertex equality](im-results/edit-asymmetry-transfer-agent7.md). The proof establishes that for every regular graph, the partial-isomorphism depth D is at most the edit asymmetry A. It also establishes D <= A for graphs with constant pair distinguishing distance t. Consequently, any such graph attaining D=t attains all five asymmetry measures A, A-minus, A-plus, D and E at t. Here E is induced-subgraph automorphism depth. The already certified 30-vertex example has t=D=14. The 37-vertex example in the 2026 depth preprint also supplies an odd-order consequence if its regularity and certificate are confirmed.
+
+## Dependencies
+
+- [Agent 50's order-30 witness and depth proof](../asymmetric-depth-sparse-even/im-results/order30-counterexample-agent50.md).
+- [Independent review B](../asymmetric-depth-sparse-even/im-results/review-b-agent7.md).
+- The adjacent project [joint spectrum](../asymmetry-depth-edit-spectrum/README.md) supplies the universal inequalities D <= 2A and D <= E; the new bound sharpens the former under structural hypotheses.
+
