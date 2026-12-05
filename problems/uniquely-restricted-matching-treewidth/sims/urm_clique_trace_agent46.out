@@ -1,0 +1,45 @@
+all labeled graphs n=1: 1 PASS; cumulative=1, peak=2, time=0.000s
+all labeled graphs n=2: 2 PASS; cumulative=3, peak=7, time=0.001s
+all labeled graphs n=3: 8 PASS; cumulative=11, peak=31, time=0.008s
+all labeled graphs n=4: 64 PASS; cumulative=75, peak=178, time=0.520s
+random 50 PASS; peak=3779, time=0.918s
+random 100 PASS; peak=3779, time=1.091s
+random 150 PASS; peak=3779, time=1.239s
+random 200 PASS; peak=5006, time=1.963s
+random 250 PASS; peak=5006, time=2.193s
+random 300 PASS; peak=5006, time=2.328s
+random 350 PASS; peak=5006, time=2.802s
+random 400 PASS; peak=5006, time=3.082s
+random 450 PASS; peak=5006, time=3.301s
+random 500 PASS; peak=8655, time=3.918s
+random 550 PASS; peak=8655, time=4.207s
+random 600 PASS; peak=8655, time=4.346s
+random 650 PASS; peak=8655, time=4.650s
+random 700 PASS; peak=8655, time=4.818s
+random 750 PASS; peak=8655, time=5.142s
+random 800 PASS; peak=8655, time=5.310s
+random 850 PASS; peak=8655, time=5.425s
+random 900 PASS; peak=8655, time=5.533s
+random 950 PASS; peak=20021, time=6.373s
+random 1000 PASS; peak=20021, time=6.900s
+random 1050 PASS; peak=20021, time=7.242s
+random 1100 PASS; peak=20021, time=7.497s
+random 1150 PASS; peak=20021, time=7.670s
+random 1200 PASS; peak=20021, time=7.840s
+random 1250 PASS; peak=20021, time=7.974s
+random 1300 PASS; peak=20021, time=8.101s
+random 1350 PASS; peak=20021, time=8.207s
+random 1400 PASS; peak=20021, time=8.341s
+random 1450 PASS; peak=20021, time=8.540s
+random 1500 PASS; peak=20021, time=8.662s
+random 1550 PASS; peak=20021, time=8.938s
+random 1600 PASS; peak=20021, time=9.017s
+random 1650 PASS; peak=20021, time=9.190s
+random 1700 PASS; peak=20021, time=9.293s
+random 1750 PASS; peak=20021, time=9.433s
+random 1800 PASS; peak=20021, time=9.768s
+random 1850 PASS; peak=20021, time=10.006s
+random 1900 PASS; peak=20021, time=10.209s
+random 1950 PASS; peak=20021, time=10.392s
+random 2000 PASS; peak=20021, time=10.777s
+PASS exhaustive=75 random=2000 seed=20261205 peak=20021 total_states=656584 hidden_events=6741 dominated_obligations=23152 rejected_reconnections=10678 synchronized_events=74167 time=10.777s
