@@ -1,6 +1,6 @@
 # Sharp geometric biclique-cover bounds
 
-**Status:** Complete candidate for the geometric-cover question of Cardinal–Yuditsky, ESA 2025, §7; independent A14 mathematical ACCEPT. Dominance/box lower-bound mechanism prior-implied; grounded-L scope and B/priority gate pending. No verified count.
+**Status:** Internally verified complete original (one count, narrow explicit sharp grounded-L resolution). A84 proof, independent A14 and B45 mathematical/source ACCEPT, bounded narrow priority favorable. Dominance/box lower mechanism prior-implied; no separate counts. New sharp exact partition companion author-level, review/priority pending.
 
 [Original paper, full version §7](https://arxiv.org/html/2507.00252v1#S7), [ESA publication](https://doi.org/10.4230/LIPIcs.ESA.2025.67). The authors ask whether bounds for grounded L-graphs and axis-aligned boxes can improve, or which lower bounds are achievable. Theorems 16/17 give O(n log³n), Theorem 22 gives O(n log^d n), and Corollary 19 gives O(n log⁴n) for grid intersection graphs.
 
@@ -10,4 +10,8 @@
 
 New author-level companion (A14): for fixed d,k, intersections of unions of at most k axis-aligned boxes have sharp worst-case Theta_{d,k}(n log^d n), local O_{d,k}(log^d n), by disjoint atom refinement, global endpoint-rank embedding and label contraction from Theorem 22. In particular a two-piece decomposition yields an independent L upper bound. This is a simple corollary of prior box-cover theory; no separate count, independent review pending.
 
-Remaining gate: independent B mathematical/source review and novelty adjudication of the explicit grounded-L/grid sharp answer. Earlier lower-bound work is credited; the narrower geometric priority is provisional. No internally verified increment.
+[Independent B45 review](im-results/independent-b-agent45.md) `a9bd839358a820cc506a21b081a81fd00ee1362d`: independent harmonic rectangle estimate, exact integer grounded/grid witness reconstruction, canonical interval decompositions, direct source check and bounded favorable priority for the explicit grounded-L resolution. Prior lower method and box transfer excluded from novelty; indexed 2026 followup full text inaccessible, not exhaustive.
+
+[New A45 partition companion](im-results/sharp-l-partitions-agent45.md) `17263ae0816af4a27d609dce3f6e7c4b93d874b3`: sharp Θ(n log⁴ n) edge-disjoint (even fractional exact) partitions versus Θ(n log² n) covers on the same unrestricted four-orientation L family; common horizontal or vertical direction, both grounded classes, grids have sharp Θ(n log² n) exact partitions; box partitions sharp Θ_d(n log^d n). Abstract OR of k independent d-coordinate tests separates exponents d and dk. [Lean core](sims/GeoPartitionAgent45.lean) `2a8722ff76527f8b66bc8bd263898b2d9795d365` kernel PASS 39 principal declarations, only standard axioms: literal geometry and exact rectangle operations, not full analytic/nuclear estimates. New companion A/B and priority remain, no extra count.
+
+[Verified ledger](../../results/complete-solutions.md#entry-geometric-biclique-cover-sharp-bounds-agent84-verified). Other source questions separate.
