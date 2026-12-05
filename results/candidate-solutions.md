@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-capped-graph-quadratic-agent14"></a>
+
+### Capped graph quadratic-logarithmic biclique cover (ESA 2025)
+
+**Complete affirmative author-level candidate.** [Complete A14 proof](../problems/capped-graph-biclique-cover/im-results/quadratic-cover-agent14.md) `b631e1a44c5a2f71bc7e45cdca19ac58df40a53c`: solves Cardinal–Yuditsky ESA 2025 §6/arXiv §7 original capped graph O(n log² n) weighted biclique-cover question affirmatively, even O(log² n) local memberships. At each dyadic cut, cover two internally forced point–interval families; filter the residual comparison rectangles by internal reaches. Each vertex's expensive coordinate heights are charged to the increase of its reach log-rank plus one; telescoping removes the third logarithm. Sharp Ω(n log² n) dominance-grid lower prior-implied. [Lean core](../problems/capped-graph-biclique-cover/sims/CappedQuadraticAgent14.lean) `26a521a2c4b8f20f728dec6de1e4b5a5d48607da`: 13 exact theorems PASS, standard axioms only, finite extrema and global cover assembly analytic. [Executable check](../problems/capped-graph-biclique-cover/sims/capped_quadratic_cover.py) `15732472f45803f4edbb0059c19218a5fa1d206c`: 10,115 exhaustive ordered capped graphs through n=6 and 400 seeded larger samples PASS. Cover allows overlap, not a quadratic partition. Independent A/B review and scoped priority pending; no verified increment. [Dossier](../problems/capped-graph-biclique-cover/README.md).
+
 <a name="entry-jet-clutter-very-well-covered-agent13"></a>
 
 ### Ordinary jets of very well-covered clutters (Galetto–Iammarino–Yu Q8.4)
