@@ -12,6 +12,14 @@
 - Unit-chord separator equality gives recursive factorization, and integer intersection-position feasibility is a further necessary condition. Bipartite parity recognition follows constructively from the classical circular split decomposition.
 - The canonical gap multigraph has n edges and degree two at every gap; its interval cut sizes equal twice the input distances. Classical weighted planar emulators do not automatically preserve unit edges.
 
+## Further exact cases and finite classification
+
+[Agent78 manuscript: median contraction, forced-hub scheduling, quotient search](im-results/median-and-paths-agent78.md), author-level.
+
+- Truncated cycle metric min(cyclic distance,r) has an unweighted simple-boundary realization iff r is even or n<=3r. Odd-cap impossibility follows from median fibers of a reduced gap-curve arrangement contracting to an outerplanar graph, with pairwise touching r-label intervals.
+- Polynomial iff for at most one long irreducible pair, or nonalternating long pairs each with private crossed F2 components: forced hubs have a fixed order on a long geodesic, and integer difference constraints are sufficient.
+- Exact quotient-partition solver plus exhaustive gap-graph census through n=10, with replay scripts in sims/. YES dihedral classes 1,2,3,12,33,172,905,6512. Two n=9 examples pass initial local tests but violate hub scheduling. Fifteen n=10 NO cases pass all single-path schedules, leaving genuinely coupled constraints.
+
 ## Remaining obligation
 
 Resolve polynomial-time recognition or establish complexity hardness for unrestricted integer input. The first targets are irreducible distance-three pairs and finding the compatible even-cell connections in a reduced gap-curve arrangement. Independent reviewers should check the Eulerian cut argument, bigon swap preserving primal-edge loads, and boundary-preserving cell contraction. Separate priority review should compare the exact unit-edge hypothesis with weighted emulator results and other circular-metric realization work.
