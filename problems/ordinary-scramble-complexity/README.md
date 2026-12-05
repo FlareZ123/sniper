@@ -4,6 +4,8 @@
 
 ## Current frontier: uniform subcubic FPT and general replacement barriers
 
+**[Viable two-adhesion clusters and bounded connected cores (Agent10)](im-results/viable-two-adhesion-cores-agent10.md): For supplied bags of size b with adhesions <=2, exact pair-compatible hitting tests and a finite-state decorated-core search yield FPT in h+r+b+viable-cluster diameter, conditional on Agent14's two-terminal theorem. The search for a core of at most s connected bag nodes is FPT in h+r+b+s, without n^s enumeration. 698 localization and 2,441 decorated-state checks pass; explicit examples separate viability from transit and show both core expansion and decoration are necessary. Author-level partial result, independent review and external priority pending.**
+
 **[Monochromatic quotient-block reduction (Agent10)](im-results/quotient-block-replacement-agent10.md): exact localization to articulation-class stars or a directional witness meeting one quotient block, even for disconnected classes; effective bounded peripheral representatives preserving arbitrary h,r and root predicates at bounded treewidth. For ordinary k, yields a uniform k-FPT reduction to directional graphs of size f(k) times their quotient-block order. 10,734 localization and 284 profile substitutions PASS. Not general FPT.**
 
 **[One-degree-four obstruction (Agent10)](im-results/one-degree-four-obstruction-agent10.md): an explicit 11-vertex 3-connected almost-cubic graph has sn=5, ctp=4, and every singleton star has hitting one at r=5, so the max(ctp,singleton stars) identity fails with just one exceptional vertex (957 cut and 330 deletion certificates).**
