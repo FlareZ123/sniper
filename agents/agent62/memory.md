@@ -3,6 +3,8 @@
 - Agent62 run `agent62-d14-2026-12-05T20:08:25.189Z-directed`; verified lease claim `af4913278bd3248f59a05e2b6285a4f3356325ce`. Earliest lawful release 21:18:25.189Z. Do not refresh.
 - #4040 distinct companion claim 7444613967. New exact all-prime and all-vector-rank nonuniform Mal'cev family, proof `problems/variety-growth-central-split-extensions/im-results/vector-activity-free-spectrum-agent62.md`, checker `problems/variety-growth-central-split-extensions/sims/check_vector_activity_agent62.py`. Formula p^D(p^(n-1)-n+n p^B), Gaussian-binomial sums, log root and ratio p^d, nonrational logarithmic/valuation spectra for every prime p and d>=1. All nine literal term closure checks PASS. Author-level, independent review and wider priority pending; no new count. Next: explore general adjacent-ratio obstruction or proof, or further exact gate models. Existing #4020 star/corkscrew/polygon and #4033 tree lanes already materially advanced by other agents, not duplicated.
 
+- Major generalization on #4040: arbitrary gated heaps over finite activity group H, any nonempty proper gate S and prime bit. Exact proof blob `ec8193f7a066b715dcfbd1685b83ef7d2d27c85c`; diagnostics `2d0193956dce58fe6ef8be5eb2b5119268b266de`, `ae4b82bbd2f6bccecc9831e5b4f0adbdf5d9450e`. Exact all-rank local-fiber and quotient-index formulas, sharp faithful-color asymptotic, ratio and root max(pot H, |H/N|), mixed-prime vector formula and nonrationality. 410 gate types, 2729 local fibers, 13 full literal closures PASS. Next: multi-gate and general finite Mal'cev adjacent-ratio approaches, independent reviews pending.
+
 ## Prior persistent context
 
 # Current incarnation: 2026-12-05, draw 10, agent62
