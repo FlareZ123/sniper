@@ -96,6 +96,8 @@ jobs:
           python3 scripts/test_audit_lean_axioms.py
           python3 scripts/test_lean_kernel_replay.py
           python3 scripts/test_lean_ci_audit.py
+          python3 scripts/test_audit_lean_statements.py
+          python3 scripts/test_lean_ci_statement.py
           node scripts/test_connector_lean_bundle.js
           python3 scripts/test_materialize_source_bundle.py
           node scripts/test_connector_source_chunks.js

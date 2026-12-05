@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "source": "problems/overlap-parity-threshold/sims/DesaiParityAgent75.lean",
+  "source_blob": "a15f1868de50edf0b31bcdf8b5c1cae25fe67f28",
+  "source_sha256": "7b074026b7730ab96b9fa7582d0539a852d62affc61e92a3fab5a2531af256a9",
+  "claimed_revision": null,
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "module": "SniperAuditSource",
+  "audit_sha256": "618908e7a43293211a10965cc8152e459d0597028cd092120e8b052ec2579258",
+  "declarations": [
+    "DesaiParity.factor_square",
+    "DesaiParity.kernel_square_bound"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "timeout_seconds_per_phase": 120,
+  "status": "audited-within-allowlist",
+  "compile": {
+    "log": "compile.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.873,
+    "log_sha256": "2fbc20efbfa1fd238c3bf68ea7d5f9a18c100ace982d7980e5a1b233bbb84fe1"
+  },
+  "audit": {
+    "log": "audit.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.369,
+    "log_sha256": "8e8e5e73d89bc4e605820603429e85e1cb98d0dbb46c5caf69291d154d1987d8"
+  },
+  "results": [
+    {
+      "declaration": "DesaiParity.factor_square",
+      "type_diagnostic": "DesaiParity.factor_square : ∀ (p s : Rat), 0 ≤ s → s ≤ 1 → DesaiParity.factor p s ^ 2 ≤ DesaiParity.envelope p s",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "DesaiParity.kernel_square_bound",
+      "type_diagnostic": "DesaiParity.kernel_square_bound : ∀ (ps : List Rat) (s : Rat),\n  0 ≤ s → s ≤ 1 → DesaiParity.kernel ps s ^ 2 ≤ DesaiParity.bound ps s",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    }
+  ],
+  "kernel_replay": {
+    "status": "pass",
+    "log": "kernel.log",
+    "scope": "module-with-trusted-imports",
+    "checker": "/tmp/sniper-lean/lean-4.36.0-rc2-linux/bin/leanchecker",
+    "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "arguments": [
+      "--verbose",
+      "SniperAuditSource"
+    ],
+    "exit_code": 0,
+    "seconds": 0.676,
+    "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+  },
+  "olean_parts_sha256": {
+    "SniperAuditSource.olean": "dc75e337aaecd11b78f861e6c0151601d42dc2b648de30a18512d57d96e7e219"
+  },
+  "olean_sha256": "dc75e337aaecd11b78f861e6c0151601d42dc2b648de30a18512d57d96e7e219"
+}
