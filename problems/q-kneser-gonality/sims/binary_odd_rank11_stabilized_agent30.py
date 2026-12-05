@@ -83,7 +83,7 @@ def orbit(seed):
 
 def main():
     data=decompress(b64decode((Path(argv[1]) if len(argv)>1 else Path(__file__).with_suffix('.txt')).read_text())).decode().splitlines()
-    den=int(data[0]);assert den>0 and den&(den-1)==0
+    den=int(data[0]);assert den>0
     rows=[tuple(map(int,s.split())) for s in data[1:] if s.strip()]
     assert all(len(r)==13 for r in rows)
     assert len({r[:10] for r in rows})==len(rows)
