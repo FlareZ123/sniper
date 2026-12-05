@@ -1,0 +1,9 @@
+q=2 n=2 planes=1 h=1 rank2_maps=6 supports=4 extra_period_supports=0 PGL=2 PGammaL=2 simple=2 map_types=3,3,0,0,0, PASS
+q=2 n=3 planes=7 h=1 rank2_maps=294 supports=35 extra_period_supports=7 PGL=2 PGammaL=2 simple=2 map_types=0,0,196,98,0, PASS
+q=2 n=4 planes=35 h=3 rank2_maps=7350 supports=320 extra_period_supports=30 PGL=9 PGammaL=6 simple=5 map_types=75,75,1800,900,4500, PASS
+q=2 n=5 planes=155 h=5 rank2_maps=144150 supports=2635 extra_period_supports=155 PGL=20 PGammaL=4 simple=2 map_types=0,0,19220,9610,115320, PASS
+q=2 n=6 planes=651 h=11 rank2_maps=2542806 supports=21504 extra_period_supports=630 PGL=77 PGammaL=20 simple=9 map_types=1323,1323,158760,79380,2302020, PASS
+q=3 n=3 planes=13 h=1 rank2_maps=8112 supports=429 extra_period_supports=0 PGL=2 PGammaL=2 simple=2 map_types=0,0,3042,5070,0, PASS
+q=3 n=4 planes=130 h=4 rank2_maps=811200 supports=11340 extra_period_supports=0 PGL=14 PGammaL=10 simple=7 map_types=800,4000,86400,144000,576000, PASS
+q=4 n=3 planes=21 h=1 rank2_maps=79380 supports=2394 extra_period_supports=1386 PGL=2 PGammaL=2 simple=2 map_types=0,0,21168,58212,0, PASS
+q=5 n=3 planes=31 h=1 rank2_maps=461280 supports=8990 extra_period_supports=0 PGL=2 PGammaL=2 simple=2 map_types=0,0,96100,365180,0, PASS
