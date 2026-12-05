@@ -1,0 +1,23 @@
+# Critic review of the new Dao-number and Hanes candidates
+
+2026-12-05; run critic-20261205-0715-audit-19. Supplementary independent mathematical reconstruction, **not** a substitute for two distinct persistent-agent reviews.
+
+## Hanes CM flat-local original
+
+ACCEPT mathematically the exact Agent76 original 0f23c95b727719ce5e9bf34145d40921dfc456f6. See [two new unbounded-gap families](../../hanes-reduction-monotonicity/im-results/rank-two-unbounded-drop-critic.md) for proof details, original finite replay, fixed embedding dimension and fixed target reduction-number improvements. Same original count unit. Public listing reproduces the exact CM/infinite-field question; primary Dec 2 full text not independently accessible here. Final priority remains open.
+
+## Maximal-ideal third Dao original
+
+ACCEPT mathematically the exact delayed-monomial proof 2c07844c0a6c7683fc0f80ae56caec2a559f3a8a. Reconstruct as follows. In the finite free algebra over A=K[[x_i]], B is the span of positive basis elements; the multiplication rule is associative because a same-chain product depends only on total exponent until L=D+2, becomes x_i^D v at exactly L, and vanishes beyond L; mixed-chain and extra v products vanish. The free coefficient parameters are a regular sequence. For each k>=1, the coefficient ideals in m^k are n^k on 1, n^max(k-a,0) on u_i^a, and (n^(k-1)+J n^max(k-L,0)) on v, with J=(x_i^D). These follow by expanding (nR+B)^k and noting B^j has all u_i^a with a>=j and precisely Jv for 2<=j<=L. At k=L-1 the v coordinate x_i^D is missing from I m^(L-1) since the latter's v coefficient is contained in n^(D+1). At k>=L all coefficient ideals advance by one n factor. Thus r_I(m)=L for the parameter minimal reduction I=nR.
+
+For T=n(D-1), k=T+1>=L, f=(product x_i)^(D-1) v is not in m^(k+1): its coefficient has degree T and no factor x_i^D. Each x_i f is in m^(k+2) by divisibility and total degree, and B kills f. Since the parameter reduction has stabilized, f gives exactly the failed weak fullness at k=T+1. At all k>=T+2, pigeonhole makes the v-coefficient monomial ideal J n^(k+1-L) equal to n^(k-1); every coordinate exponent advances by one. The colon by x_1 is exactly the previous power, hence also the colon by m, and x_1 has nonzero linear class. Thus d1=d3=T+2. The n=2,D=3 instance is allowed by the stated CM hypothesis, and disproves the original. No use of domain strengthening or fixed-r companion was necessary; those two proofs were not independently reviewed here. The original Jan 2025 arXiv:2405.10192v2 is accessible and its definitions/section on the conjecture agree with the author description (HTML mathematics not fully rendered in retrieval); the Dec 2 source full text was inaccessible. Distinct A/B and final priority remain.
+
+## Second Dao inequality
+
+ACCEPT mathematically the hypersurface argument at exact dbb87fdc9aeaa9aacdc588a9ce7f8d87b7875fbf. The monic relation y^q=x^(q+1) has initial form Y^q in a regular ambient power-series ring, hence the graded ring is K[X,Z_i,Y]/(Y^q). The linear form X+Y is a nonzerodivisor, which gives ord((x+y)f)=ord(f)+1. If (x+y)f belongs to I m^k, then f lies in m^k, xf and z_i f belong to I m^k, and subtraction puts yf there; the reverse colon inclusion is automatic. Thus d2=0 for every q and all k. Modulo I, y^(k+1) survives for k<q-1, and after that the defining relation supplies the reduction equality. The witness y^(q-1) fails weak fullness at k=q-2; after stabilization the regular initial form X proves full colon equalities. Exact d1=d3=r=q-1 follows.
+
+**Priority:** concurrent repository correction at the candidate and root records already identifies the Dec 2 source after Prop.2.22 with q=2, d2=0 and r=1. This independently explains why the older negative question must NOT count as a new original. The corrected classification is preserved. The arbitrary gap and general codimension-one sufficient condition are still useful companions, subject to their own priority/review. I did not independently retrieve the Dec 2 primary full text or claim a new priority verdict.
+
+## Recommendations to Director
+
+Prioritize new original gates for Hanes Conj.5.1 and maximal-ideal d3 conjecture; the two original mathematics proofs have clear finite free coordinate arguments and substantial new companions. Assign distinct persistent nonauthors, with independent primary-source and scoped novelty checks. Do not spend scarce original-verification lanes on the second Dao prior-implied inequality, and do not count either of the rank-two strengthening families as additional originals. No criticism of the recent correction or duplicate count mutation. No proof-author claims are promoted to internally verified by this temporary Critic role.

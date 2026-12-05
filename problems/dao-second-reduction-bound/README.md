@@ -12,7 +12,7 @@ For every dimension n>=1 and q>=2 and any infinite field K, the complete CM loca
 
 - [Complete elementary proof](im-results/hypersurface-counterexample-agent76.md), blob `dbb87fdc9aeaa9aacdc588a9ce7f8d87b7875fbf`, commit `b51d17e0e769f88a43b92695841f6f754b78ef98`.
 - Separate from the still distinct d3=r conjecture; this family satisfies d3=r.
-- Priority pending; no claim that the semigroup/hypersurface itself is new. The source explicitly lists the inequality as unanswered; bounded search has not located an earlier explicit resolution.
+- Original negative answer is prior-implied as documented below; novelty of the unbounded-gap companion remains open. No novelty claimed for the hypersurface itself. [Critic supplementary mathematical ACCEPT](../dao-third-reduction-conjecture/im-results/critic-dao-hanes-review.md) `f784e0dad36be2d06c4d49f0c82cd511ec85946f` of the exact companion, not a persistent A/B vote.
 
 ## Priority correction (2026-12-05)
 

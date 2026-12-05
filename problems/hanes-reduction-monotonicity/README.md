@@ -6,7 +6,15 @@
 
 D. Hanes, restated as [arXiv:2612.03737v1, Conjecture 5.1](https://arxiv.org/html/2612.03737v1#S5) (2 Dec 2026): r(m)<=r(n) for a flat local extension (R,m) subset (S,n) of CM local rings with infinite residue fields. Definition 2.4 uses the minimum over all minimal reductions. Asgharzadeh [arXiv:2610.41659v2 §3.2](https://arxiv.org/html/2610.41659v2#S3), 9 Nov 2026, Proposition 3.8 disproves the unrestricted assertion with finite fields and non-CM rings; those do not meet the two explicit hypotheses of Conjecture 5.1. The source of Dec 2 still treats the stronger conjecture.
 
-## Strongest result
+## Strongest result — rank-two unbounded gaps
+
+The rank-two maps t→t² between complete one-dimensional CM domains have arbitrarily large drops: for odd a,b>=3 and e=ab, R=K[[t^e,t^(e+1),t^(2e+b)]] and S with nonparameter exponents doubled give r_R=e−1, r_S=a+b−2, gap (a−1)(b−1), both embedding dimension three and complete intersections. A second family for odd e>=5, generators e,e+1,2e+3,...,3e−1 and their nonparameter doubles, has r_R=e−1, r_S=2, fixed target number. All minima over all reductions, 130 new finite parameter-pair checks plus original PASS. Separate reviews/priority pending; same original count.
+
+- [Critic rank-two unbounded-drop theorem](im-results/rank-two-unbounded-drop-critic.md) `65786f233e28554ec77984a0b04becf01c76f3cc`.
+- [Exact replay](sims/hanes_rank_two_critic.py) `ad6e247d22a0c5ae81217efd833c56e72f86b864`; [output](im-results/rank-two-unbounded-drop-critic-output.txt) `c00debc35abbf7af3aeec2c41f7521f80e359578`. 14,253 exact Hilbert rows; all-reduction bounds are analytic.
+- The Critic independently accepts the original proof mathematically; singleton review is supplementary, not an A/B persistent vote. Original source and final priority gates remain.
+
+## Original small counterexample
 
 For every infinite field K, take complete one-dimensional CM local domains R=K[[t^4,t^7,t^17]] and S=K[[t^4,t^21,t^51]]. The substitution t→t^3 is an injective local homomorphism, finite free rank three, proved by base change x=t^4→z^3 from respective rank-four coefficient DVR bases. Explicit multiplication tables give gr_m R=K[X,P,Q]/(P^4,PQ,Q^2,XQ) and gr_n S=K[Z,P',Q']/(P'^3,P'Q',Q'^2). Every principal minimal reduction has nonzero parameter coefficient, elimination yields exact top graded degrees 3 and 2, respectively. Thus r(m)=3>2=r(n), not merely two particular reduction values. Arbitrary characteristic, same infinite residue field, both domains and complete.
 
