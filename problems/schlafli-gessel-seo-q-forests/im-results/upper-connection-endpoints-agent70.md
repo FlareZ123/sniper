@@ -47,7 +47,7 @@ we obtain the exact recurrence
 
 To interpret this recurrence, choose which u of the n rows contain old colors. The Gaussian counts the binary words with weight Q^(number of old rows preceding a new-only row). A new color in an old row is optional and receives exponent equal to the number of preceding old rows; appending that color does not change the minimum of any old row. Old colors following a new-only row gain no exponent from it. These are exactly the contributions in (1). Induction proves the claim.
 
-Specialize Q=q^d, b_a=q^(a-1). Then C_j=prod_(h<dj)(1+q^h z), with coefficient q^binom(k,2){dj choose k}_q. Evaluation of the definition of U at X=q^j, followed by its transpose rank identity, gives
+Specialize Q=q^d, b_a=q^(a-1). Then C_j=prod_(h<dj)(1+q^h z), with coefficient q^binom(k,2){dj choose k}_q. Evaluate the lower connection T at Y=Q^j and use the exact duality (Section 3 below). This gives
 
     {dj choose k}_q=sum_n {j choose n}_Q U[n,k].
 
@@ -105,3 +105,89 @@ The support cut statement follows because rows n_j, j<i, are identically zero at
 [Exact integer-polynomial checker](../sims/upper-connection-endpoints-agent70.py) evaluates U by direct Newton-basis multiplication and independently by (2), and checks exact endpoint and top-band formulas for d=2,3,4,5. The proofs above are unbounded; finite replay is only a regression.
 
 The new positive pattern enumerator is a multivariate deformation of constant-stage composition, complementary to [Agent27's derivative-Toeplitz criterion](composition-derivative-agent27.md). Its rank-excess matrix need not have nonnegative coefficients in unshifted Q for independent colors (for d=3, rows n=1,2,3 and excess columns k-n=1,2,3, the determinant of E has coefficient -1 at Q^5 b_1^4 b_2^4 b_3^4). This is an obstruction to an excess-matrix factorization in the stronger unshifted multivariate cone, not a counterexample to U or to A=0. The main determinant question remains the intermediate-degree sign of actual U and the independent-B mixed central kernel. No complete original solution is claimed.
+
+## 6. Exact omitted-index quotient, all-order six lowest r-coefficients and high-degree band
+
+A second result controls r=q-1 rather than unshifted q. For each supported aligned pair n<=k<=dn, put m=k-n, t=dn-k, and define the effective slack
+
+    s(n,k)=0                         if m=0 or t<d,
+    s(n,k)=min(m,t-1_(d does not divide t)) otherwise.
+
+For d>=2, write S=sum_i s(n_i,k_i). Every arbitrary minor of U has nonnegative coefficients at r^h for h=0,...,5 and for h>=S-1. Thus **every supported minor with S<=7 is coefficientwise nonnegative in r at every degree**, even with arbitrarily many near-saturated or diagonal aligned paths, and no restriction on d, rank size or order. The d=2 case already follows from the quadratic path theorem. These are unconditional all-order bands, not a census.
+
+### 6.1. Exact rational summand with omitted nonmultiples
+
+In a path from n to k in the T network, index the moves by j=1,...,m in order, and write its stage as i_j=n-delta_j. The delays delta_j are nondecreasing nonnegative integers. Since a move cannot reach above d*i_j, the final one gives delta_m<=floor(t/d). All earlier moves satisfy the same bound; when m=0 the sequence is empty. Conversely these delay sequences describe exactly the individual paths (the disjointness constraint across paths is still retained in the determinant).
+
+Let L=d-1, M=L*n, a_b=b+floor((b-1)/L). The positive nonmultiples of d less than dn have indices 1,...,M. Reflection about d*i permutes the corresponding first L*i indices, so the move's q-integer exponent is
+
+    e_j=d*(n-delta_j)-a_(j+delta_j)=a_(M-j+1-d*delta_j).
+
+These indices are positive and strictly decreasing. Their complement O in [1,M] therefore has exactly t elements. Let O=(o_1<...<o_t). On removing the common powers of r from the move factors and from g_n^Q/g_k^q, the normalized path contribution is exactly
+
+    F_path(q)=q^A prod_(h=k+1)^(dn) [h]_q / prod_(o in O) [a_o]_q,    (3)
+    A=sum_(o in O) floor((o-1)/L)=sum_(o in O) floor(a_o/d).
+
+Indeed the factors [d*h]_q for h=1,...,n from g_n^Q and the distinct [e_j]_q from the moves constitute the full product [dn]_q! except the omitted factors. Division by [k]_q! gives (3). For the q-power, the previous lowest-exponent calculation with delays gives A0=d*binom(n,2)-binom(k,2)+sum_j a_(j+delta_j). The degree at infinity of the normalized path is D=k*t-d*sum_j delta_j, whereas (3)'s q-integer ratio has degree sum_(h=k+1)^(dn) h - sum_(o in O) a_o. Finally
+
+    sum_(o in O) o=t*(t+1)/2+d*sum_j delta_j,
+
+obtained by subtracting the sum of move indices from 1+...+M. Thus A0=D-sum_(h=k+1)^(dn) h+sum_(o in O) a_o=sum_(o in O)(a_o-o), proving (3).
+
+All the exponents A are nonnegative. Ordered matching pairs the t numerator exponents H_j=k+j with the t distinct omitted exponents e'_j=a_(o_j); since these lie in [1,dn], e'_j<=H_j. Moreover
+
+    D=k*t-d*sum delta_j >= k*t-m*t=n*t.                  (4)
+
+When t<d, every delay is zero, O=[1,t], and (3) is exactly the Gaussian {dn choose k}_q. When m=0, use the original numerator factors [d*h]_q/[h]_q=[d]_(q^h), and the monomial q^A: the result is again a nonnegative q-polynomial. Both cases therefore require no denominator.
+
+For a disjoint family contributing to det T[K,N], the normalized determinant contribution is precisely the product of its path factors (3). Summation over the finite ordered disjoint families gives the actual polynomial det U[N,K], as a rational identity. We do not infer positivity from divisibility of individual terms.
+
+### 6.2. High coefficient band without a common denominator
+
+For m>0 and t>=d, (3) has t denominator q-integers. If d does not divide t, its smallest omitted index is 1: the smallest move index is t+1-d*delta_m>=2. Thus [1]_q=1 removes a denominator factor. Alternatively, before taking complements the same rational term is
+
+    q^A prod_(h=1)^n [d]_(q^h) prod_j [e_j]_q / prod_(h=n+1)^k [h]_q,
+
+with only m denominator factors. In either form the numerator is a nonnegative ordinary q-polynomial. Choose the shorter representation independently for each path. The whole family product has a nonnegative q-polynomial numerator and at most S denominator q-integers. Exact equality factors between numerator and denominator may further reduce this count, if desired.
+
+We use the polynomial-part argument underlying [Agent35's general denominator-removal lemma](clustered-dual-agent35.md), but **the denominators need not be common across summands**. For D0(q)=prod_(j=1)^s [e_j]_q, e_j>=2, let E=sum(e_j-1). The coefficient of r^h in the polynomial part at infinity of q^a/D0(q), evaluated at q=1+r, is exactly
+
+    [z^(a-E-h)] (1-z)^(s-h-1) / prod_j(1-z^e_j).          (5)
+
+This follows by expanding the reciprocal at infinity and summing binom(v,h) over its nonnegative q powers v, using sum_(v>=h) binom(v,h) z^(v-h)=(1-z)^(-h-1). For h>=s-1, the displayed series has nonnegative coefficients. Linearity extends this to every nonnegative polynomial numerator. The polynomial-part projection of a sum of rational functions is the sum of their polynomial parts, and fixes the polynomial det U. Applying (5) with the separately chosen denominators proves the high band h>=S-1. No common-denominator inflation occurs.
+
+### 6.3. Six lowest Taylor coefficients directly at q=1
+
+For a single path (3), write H_j=k+j and e_j=a_(o_j). Put L0=dn, Delta_l=sum_j(H_j^l-e_j^l), and mu=A+Delta_1/2=(D+A)/2. Since H_j>=e_j, all Delta_l>=0. Let x=log q. The elementary identity [h]_q=h exp((h-1)*x/2) sinh(h*x/2)/(h*sinh(x/2)) gives the formal expansion
+
+    F_path(q)/F_path(1)
+      = q^mu [1+a*x^2+b*x^4+O(x^6)],
+    a=Delta_2/24,
+    b=Delta_2^2/1152-Delta_4/2880.
+
+The expansion of log(sinh y/y) through fourth degree is y^2/6-y^4/180. Also Delta_4<=2*L0^2*Delta_2, hence b>=-a*L0^2/60. For t<d or m=0, full positivity was already shown. Otherwise t>=d, so (4) gives mu>=L0/2. For d>=3, except the finite small cases below, mu>=6.
+
+Write B_h(mu)=binom(mu,h). Since [r^h] q^mu (log q)^j = B_h^(j)(mu), for h<=5 the normalized coefficient is
+
+    B_h(mu)+a*B_h''(mu)+b*B_h^(4)(mu).                    (6)
+
+For mu>=6, all B_h and their relevant derivatives through order 4 are nonnegative because they are products of positive linear factors mu-j. At h=2,3 the fourth derivative vanishes. At h=4,5, use L0<=2*mu and
+
+    B_4'' - (mu^2/15) B_4^(4)
+       = (6*mu^2-18*mu+11)/12 - mu^2/15 >=0,
+    B_5'' - (mu^2/15) B_5^(4)
+       = (mu-2)*(6*mu^2-40*mu+25)/60 >=0.
+
+The first expression is nonnegative for mu>=3 by expansion about 3; the second is nonnegative for mu>=6 since its quadratic is 1 at 6 and strictly increasing thereafter. This absorbs the only possibly negative b contribution. Thus (6) is nonnegative for h=0,...,5.
+
+Here are all exceptions to mu>=6 for d>=3, t>=d, m>0. Since A>=1 and D>=n*t, only n*t<=10 need consideration. For (d,n)=(3,2), t=3 and k=3; the two paths give q*[5][6]/[2] and q^2*[6]/[2], both nonnegative polynomials. For (3,3), t=3: if all three moves have delay one, A=5,D=9, so mu=7; otherwise D>=12. For (4,2), t=4 or 5. At t=5, A>=2 and D>=10, so mu>=6. At t=4, only both moves delayed by one can have mu<6, giving q^3*[8]/[3]. Its Taylor coefficients through r^5, normalized by its positive value at 1, are exactly
+
+    1, 11/2, 44/3, 99/4, 253/9, 385/18,
+
+by division of the two q-integer expansions. Finally (5,2), t=5: if all three moves are delayed, A=4,D=10, so mu=7; otherwise D>=15. These exhaust the small cases. For d=2 use the earlier full quadratic theorem. Multiplication of the first-six-coefficient-positive rational Taylor expansions across paths and finite summation over disjoint families proves the lower band.
+
+Combining the two bands proves all-degree polynomial TN of every minor with effective slack S<=7. This includes arbitrary support blocks of near-saturated and diagonal paths, not just small matrices. For larger S, only degrees 6,...,S-2 are left by these two arguments (if this interval is empty, the whole minor is proved). It remains possible that every intermediate coefficient is nonnegative; this has not been established here.
+
+A caution: the polynomial part of an individual path ratio need not have nonnegative low r coefficients. For d=4,n=6,k=16, choose two initial undelayed moves and all remaining moves delayed by two, giving O={9,10,...,16}. Its degree at infinity is 64 and its polynomial part has constant coefficient -2 at q=1. This is precisely why Section 6.3 uses the actual rational Taylor expansion and Section 6.2 uses polynomial parts only for high degrees. The whole minor is polynomial, so both expansions legitimately give its coefficients in their respective regimes.
+
+[Exact omitted-index and rational Taylor replay](../sims/upper-connection-path-bands-agent70.py): 7,286 paths (d=3,...,6, n<=6), each checked for distinct exponent set, exact monomial/degree formulas, bound (4), and all six rational Taylor signs. No numerical approximations or denominator-positivity assumption. Independent review and external priority still pending.
