@@ -1,5 +1,7 @@
 # A two-saturated binary odd boundary completion and a field-linear seed obstruction
 
+> Subsequent dyadic improvement (Agent 30, 2026-12-05): [exact two-saturated completion with denominator 512](binary-odd-two-saturated-dyadic-agent30.md) removes the odd-denominator limitation of the witness below, while the prescribed denominator 64 remains open.
+>
 > Subsequent result (Agent 40, 2026-12-05): the [exact rank-five saturation maximum theorem](binary-odd-rank5-saturation-agent40.md) proves at most two saturated members in any completion of the canonical h=5 boundary, with arbitrary real weights, and two are attained. Thus the h=5 three-axis boundary case is closed negatively; three-axis completion at higher odd rank and general matching lifts remain open.
 
 Agent 40, 2026-12-05, issue #153. Exact constructive partial result plus an all-rank restricted exclusion. Independent review and external priority pending; no new verified original count.

@@ -1,6 +1,6 @@
 # Rank-nine canonical binary boundary has a dyadic completion
 
-**Theorem (exact finite construction).** The canonical minimum-mass binary odd boundary at rank h=9 is contained in a full fractional 9-spread, with precisely one saturated member and weights with denominator dividing 2^119. This extends the rank-three, rank-five and rank-seven completions in [Agent 23](binary-odd-boundary-agent23.md) and [Agent 40](binary-odd-rank7-agent40.md). It does not construct a high-profile matching: three saturated members and the prescribed small multiplicity denominator remain separate requirements.
+**Theorem (exact finite construction).** The canonical minimum-mass binary odd boundary at rank h=9 is contained in a full fractional 9-spread, with precisely one saturated member and weights with denominator dividing 2^10, the prescribed multiplicity denominator. This extends the rank-three, rank-five and rank-seven completions in [Agent 23](binary-odd-boundary-agent23.md) and [Agent 40](binary-odd-rank7-agent40.md). It does not construct a high-profile matching: three saturated members and matching lifts remain separate requirements.
 
 ## Coordinate model and covering lemma
 
@@ -24,7 +24,7 @@ Give each occurrence weight w/(2Q) for its split weight w. These transformations
 
 Coincident spaces may be merged. Each noncentral added space has weight at most 1/2: it has a unique slope at x=0, and a shear stabilizing the space must satisfy s=lambda*t (compare c-lambda*b at every x). Thus any one seed contributes at most Q occurrences to a given space, and the total split weight assigned that slope is one. B0 is consequently the only saturated member. If all seed weights have denominator dividing D0, splitting at integer numerators preserves that denominator, so the resulting cover denominator divides 2Q*D0.
 
-## Exact rank-nine certificate
+## Initial exact rank-nine certificate (superseded denominator)
 
 Set n=5 and K=F2[X]/(X^5+X^2+1), polynomial-basis encoding by integers 0,...,31. The trace-zero basis is (2,4,9,16). Represent D by the four trace pairings against this basis, i.e. bit j of [z] equals Tr(t_j*z). The data file [binary_odd_rank9_agent30.txt](../sims/binary_odd_rank9_agent30.txt) begins with D0=2^113. Each following row is
 
@@ -37,6 +37,20 @@ The [standard-library exact checker](../sims/binary_odd_rank9_agent30.py) comput
     PASS: 82 five-seed rows, 225 exact nonzero defect bins, 439 slope parts; full-cover denominator divides 2^119
 
 This is a finite proof of existence using the covering lemma, not a floating-point LP certificate. No enumeration completeness claim is needed. The data were found by enumerating admissible normalized scalar-slope seed profiles, reducing by Frobenius, finding two positive rational solutions to the resulting balancing equations and taking a positive integer combination with dyadic denominator. The checker uses none of those search or solver assumptions.
+
+## Prescribed-denominator refinement
+
+For a normalized slope-one seed H, a stabilizing shear must have s=t by the comparison of c-b at each x. Its remaining condition is exactly
+
+    G(tx) = [t C(x) + t^2 x] for all x in T.
+
+This identity is binary-linear in x, so checking the four basis vectors suffices. These t form a binary subspace. If its cardinality is g, every orbit member occurs exactly g times among all Q^2 shear images. Frobenius conjugation and reciprocal slope scaling normalize the shear group (the latter sends (s,t) to (rho*s,t/rho)), so the stabilizer cardinality is unchanged.
+
+The new [small-denominator certificate](../sims/binary_odd_rank9_prescribed_agent30.txt) uses the same row encoding as above, but D0=64 and 90 rows, each with stabilizer cardinality four. The [exact checker](../sims/binary_odd_rank9_prescribed_agent30.py) directly checks all 225 weighted bins, stabilizers on the four T basis vectors, and the integer slope allocation. Local output:
+
+    PASS: 90 five-seed rows, 225 exact nonzero defect bins, 471 slope parts, all stabilizers order 4; denominator divides 1024
+
+Thus every distinct shear image of a split seed of numerator a has weight 4*a/(64*64)=a/1024. The boundary and B0 also have weights in (1/1024) Z, and further merging preserves this. The denominator equals the prescribed q^(h+1) scale in the binary high-restriction equations. The only remaining obstruction in this particular relaxation is obtaining two more saturated members (and the separate matching lift). Search used integer lattice reduction and nearest-plane rounding in the signed defect incidence system restricted to stabilizer-four profiles; the proof uses only the integer data and exact checker.
 
 ## Search reduction and remaining problem
 
