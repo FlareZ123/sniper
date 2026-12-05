@@ -163,9 +163,126 @@ theorem q_crossing (p : Nat → Nat) (n i j : Nat)
       omega
   exact ⟨hij,hja,hab⟩
 
+/-! The selected P point is the simultaneous northeast row/column minimum. -/
+theorem p_ne_minimal (p : Nat → Nat) (n i j x : Nat)
+    (h : RulesP p n i j) (hx : x<n) (hix : i<x) (hax : p i<p x) :
+    j≤x ∧ p j≤p x := by
+  rcases h with ⟨hij,hjn,hab,h₁,h₂,h₃⟩
+  constructor
+  · by_cases hle : j≤x
+    · exact hle
+    have := h₂ x hix (by omega)
+    omega
+  · by_cases hle : p j≤p x
+    · exact hle
+    have := h₃ x hx hax (by omega)
+    omega
+
+theorem p_transpose (p : Nat → Nat) (n i j : Nat)
+    (h : RulesP p n i j)
+    (hrange : ∀ x, x<n → p x<n)
+    (hinv : ∀ x, x<n → p (p x)=x) : RulesP p n (p i) (p j) := by
+  rcases h with ⟨hij,hjn,hab,h₁,h₂,h₃⟩
+  have hin : i<n := by omega
+  have ha := hrange i hin
+  have hb := hrange j hjn
+  have hi := hinv i hin
+  have hj := hinv j hjn
+  refine ⟨hab,hb,by omega,?_,?_,?_⟩
+  · intro x hx
+    have hxn : x<n := by omega
+    have hp := hrange x hxn
+    have hxp := hinv x hxn
+    by_cases hle : i<p x
+    · omega
+    rcases Nat.lt_or_eq_of_le (show p x≤i by omega) with hlt | heq
+    · have := h₁ (p x) hlt
+      omega
+    · rw [heq] at hxp
+      omega
+  · intro x hax hxb
+    have hxn : x<n := by omega
+    have hp := hrange x hxn
+    have hxp := hinv x hxn
+    have := h₃ (p x) hp (by omega) (by omega)
+    omega
+  · intro x hxn hix hxj
+    have hxp := hinv x hxn
+    have := h₂ (p x) (by omega) (by omega)
+    omega
+
+theorem p_shape (p : Nat → Nat) (n i j : Nat)
+    (h : RulesP p n i j) (hia : i≤p i)
+    (hrange : ∀ x, x<n → p x<n)
+    (hinv : ∀ x, x<n → p (p x)=x) :
+    (j=p j) ∨ (i<j ∧ j<p i ∧ p i<p j) := by
+  have hij := h.1
+  have hjn := h.2.1
+  have hab := h.2.2.1
+  have hin : i<n := by omega
+  have hb := hrange j hjn
+  have hj := hinv j hjn
+  have hi := hinv i hin
+  have hle : j≤p j := by
+    by_cases he : j≤p j
+    · exact he
+    have hh := p_ne_minimal p n i j (p j) h hb (by omega) (by omega)
+    omega
+  by_cases heq : j=p j
+  · exact Or.inl heq
+  right
+  refine ⟨hij,?_,hab⟩
+  by_cases hlt : j<p i
+  · exact hlt
+  rcases Nat.lt_or_eq_of_le (show p i≤j by omega) with hgt | he
+  · have hh := p_ne_minimal p n i j (p j) h hb (by omega) (by omega)
+    omega
+  · rw [he] at hi
+    omega
+
+/-! A closed nonempty proper prefix always gives one Q occurrence. -/
+theorem q_closed_prefix (p : Nat → Nat) (n i : Nat)
+    (hi : i+1<n) (hclose : ∀ x, x≤i → p x≤i)
+    (hrange : ∀ x, x<n → p x<n)
+    (hinv : ∀ x, x<n → p (p x)=x) : RulesQ p n i (p (i+1)) := by
+  have hjn := hrange (i+1) hi
+  have hj := hinv (i+1) hi
+  have hai := hclose i (by omega)
+  have hij : i<p (i+1) := by
+    by_cases hh : i<p (i+1)
+    · exact hh
+    have := hclose (p (i+1)) (by omega)
+    omega
+  refine ⟨hij,hjn,by omega,?_,?_,?_⟩
+  · intro x hx
+    have := hclose x (by omega)
+    omega
+  · intro x hix hxj
+    have hxn : x<n := by omega
+    have hxp := hinv x hxn
+    by_cases hgt : i+1<p x
+    · omega
+    rcases Nat.lt_or_eq_of_le (show p x≤i+1 by omega) with hlt | heq
+    · have := hclose (p x) (by omega)
+      omega
+    · rw [heq] at hxp
+      omega
+  · intro x hxn hax hxb
+    have hxp := hinv x hxn
+    have := hclose (p x) (by omega)
+    by_cases hlt : x<i
+    · exact hlt
+    have he : x=i := by omega
+    rw [he] at hax
+    omega
+
 #print axioms meshP_iff
 #print axioms meshQ_iff
 #print axioms q_first_crossing
 #print axioms q_next_value
 #print axioms q_crossing
+#print axioms p_ne_minimal
+#print axioms p_transpose
+#print axioms p_shape
+#print axioms q_closed_prefix
 end Class69
