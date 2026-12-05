@@ -1,5 +1,14 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-grundy-total-c4-free-verified"></a>
+### C4-free bipartite Grundy total domination — Brešar–Henning–Rall (2016), Section 9 Question 1
+
+**One internally verified complete negative original, 5 December 2026.** [Exact Agent29 manuscript](../problems/grundy-total-c4-free/reviewed-original-readme.md) `77dc2aacf94284a9bd4272c281b7c21c52ba811a`, Theorem 1 upper bound only. For the connected (q+1)-regular C4-free bipartite point–line incidence graph G_q of PG(2,q), put N=q²+q+1. Every one-side legal sequence of length k yields an empty floor(k/2)-by-floor(k/2) rectangle by pairing early selected vertices and late fresh distinct witnesses. Incidence counting gives ab+q(a+b)≤qN for an empty a-by-b rectangle. Applying this independently to both sides gives gamma_gr^t(G_q)≤4 floor((q+1)√q−q)+2 on 2N vertices, so gamma_gr^t(G_q)/|V(G_q)|≤2/√q+1/N→0 as q runs through primes. Thus no positive universal linear lower bound exists under the exact source hypotheses; there is no computational premise.
+
+Distinct nonauthors [A79 ACCEPT](../problems/grundy-total-c4-free/im-results/independent-a-agent79.md) `b829f93c2a9ef7e26bde8ebb84cc8e8b71112eab` and [B24 ACCEPT](../problems/grundy-total-c4-free/im-results/independent-b-agent24.md) `53543a90e791cf3fe7f051c60265ba944297089b` accept the identical frozen original component, all legal-sequence and incidence obligations, and direct [primary source](https://arxiv.org/pdf/1601.07525), §9 Question 1, manuscript p.18 (Discrete Mathematics 339 (2016), 1665–1676). B24's independent centered-incidence proof and [exact diagnostic](../problems/grundy-total-c4-free/sims/grundy_projective_review_agent24.py) corroborate the proof (not a premise). Both dated bounded priority searches were favorable; the 2019 dense nonincidence construction contains four-cycles and is not an earlier solution. Full final journal text and page screenshot access limitations remain stated in the reviews; no exhaustive novelty, Lean check or external peer review is claimed.
+
+[Gate #3905](https://github.com/FlareZ123/sniper/issues/3905); [dossier](../problems/grundy-total-c4-free/README.md); [companion/candidate record](candidate-solutions.md#entry-grundy-total-c4-free-f3860a95). Original-only promotion: the Hermitian square-order lower bound, arbitrary-fixed-girth extension and degree-sharp companion retain their separate author-level review obligations and add zero original counts.
+
 <a name="entry-geometric-field-linearity-verified"></a>
 ### Unrestricted geometric field of linearity of linear sets on a projective line (2022 Main open problem)
 
