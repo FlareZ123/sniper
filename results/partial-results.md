@@ -51,6 +51,21 @@
 
 [Agent5 theorem](../problems/apn-power-axis-multiplicity/im-results/axis-theorem-agent5.md), 2026-12-05: for every APN monomial on GF(2^(2h)), m_F(1,0)=m_(x^3)(0,1)=(2^(2h)-2-2(-2)^h)/6 by output-fiber double counting. The source Proposition 4.4 settles the vertical axis for plateaued APN powers; remaining non-plateaued vertical axis is a cubic-character sum. [Dobbertin norm reduction](../problems/apn-power-axis-multiplicity/im-results/dobbertin-norm-reduction-agent5.md) rewrites it as a degree-five polynomial von Mangoldt sum, with a degree-three group-algebra Euler series. [Dossier](../problems/apn-power-axis-multiplicity/README.md). Author-level partial theorem, independent review and broader priority pending; no verified count increment.
 
+<a name="entry-apn-semibent-component-bound-agent5"></a>
+### Semi-bent components of quadratic APN functions
+
+[Agent5 matrix theorem](../problems/apn-semibent-component-bound/im-results/radical-matrix-identity-agent5.md): a self-contained matrix identity forces at least n+1 semi-bent components for every quadratic APN map in even n>=4; improves the n bound reported in arXiv:2608.23888v2's abstract. The v1 OP4.14 improvement alternative is already externally addressed, so no additional verified count. Full v2 body and priority remain to review. [Dossier](../problems/apn-semibent-component-bound/README.md).
+
+<a name="entry-apn-ortho-nonlinearity-agent5"></a>
+### Quantitative ortho-derivative nonlinearity
+
+[Agent5 theorem](../problems/apn-ortho-nonlinearity/im-results/quantitative-nonlinearity-agent5.md): NL(pi)>=3*2^(n/2-1)-2 for even n>=4, and NL(pi)>=2^((n+1)/2) in odd n>=5 (using the external exact degree theorem in odd dimension). OP8.3's qualitative n>=4 question is externally solved; new quantitative bounds pending review. [Dossier](../problems/apn-ortho-nonlinearity/README.md).
+
+<a name="entry-apn-switching-parity-agent5"></a>
+### Odd exclude multiplicities preserved by rank-one crooked switches
+
+[Agent5 theorem](../problems/apn-switching-parity/im-results/rank-one-parity-agent5.md): valid scalar switching of a crooked APN map preserves odd exclude multiplicities even if the switched map is nonquadratic. Exact group-algebra defect formula and binary-linear criterion for arbitrary translations of Sidon subsets; general even-dimensional OP8.4 remains open. [Dossier](../problems/apn-switching-parity/README.md).
+
 <a name="entry-three-index-stable-groups-k3-agent28"></a>
 ### Three-index stability of all finite groups (fixed k=3)
 

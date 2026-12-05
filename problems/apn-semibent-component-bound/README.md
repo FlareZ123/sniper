@@ -1,0 +1,3 @@
+# Semi-bent component lower bound
+
+**Status:** further author-level improvement over a previously externally improved bound; no new verified count. Carlet–Thornburgh v1 OP4.14 asked for a stronger bound than 5 or an infinite family attaining 5, and v2 abstract reports n. [Matrix identity and self-contained n+1 proof](im-results/radical-matrix-identity-agent5.md). The full v2 body was inaccessible; complete priority and two independent reviews pending. Extremal n+1 implies the explicit simplex-pairing rigidity condition in the proof.

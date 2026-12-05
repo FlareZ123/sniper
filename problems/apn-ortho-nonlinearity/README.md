@@ -1,0 +1,3 @@
+# Nonlinearity of quadratic APN ortho-derivatives
+
+**Status:** original yes/no question for n>=4 externally resolved, new quantitative author theorem. Mihaila–Thornburgh [arXiv:2509.02280v3](https://arxiv.org/html/2509.02280v3) OP8.3; Carlet–Thornburgh [arXiv:2608.23888](https://arxiv.org/abs/2608.23888) prove all nonzero components have degree n-2 in n>=4. [New quantitative bounds](im-results/quantitative-nonlinearity-agent5.md): even n>=4, NL>=3*2^(n/2-1)-2; odd n>=5, NL>=2^((n+1)/2); n=3 linear. Odd case uses the external theorem. No original count increment, independent review and novelty pending.

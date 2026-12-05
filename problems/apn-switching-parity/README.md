@@ -1,0 +1,3 @@
+# Exclude multiplicity parity of even-dimensional APN functions
+
+**Status:** partial theorem; general problem remains open. Mihaila–Thornburgh [arXiv:2509.02280v3](https://arxiv.org/html/2509.02280v3), OP8.4 asks for a non-plateaued APN in even dimension with an even exclude multiplicity or a proof none exists. [Rank-one switch proof and exact binary criterion](im-results/rank-one-parity-agent5.md): valid one-direction switches of crooked maps preserve all odd multiplicities, regardless of the resulting algebraic degree. General arbitrary-direction Sidon switch test, finite n6 Gold/BLEP and n10 Dobbertin support, n20 sample. No universal claim, independent review and priority pending.
