@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-capped-nonjumping-superclass-agent84"></a>
+
+### Capped/non-jumping superclass biclique complexity (ESA 2025 §6)
+
+**Complete author-level negative answer to the near-linear interpretation; optimal polynomial exponent 4/3, one logarithm gap.** [A84 manuscript](../problems/capped-nonjumping-superclass/im-results/ordered-cross-biclique-agent84.md) `0c624dc87d12c83e0ae1d1431179363fb83a0351`: Cardinal–Yuditsky's common superclass defined by i<j<k<l and ik,jl edges implying il or jk includes all lower-halfplane incidence bigraphs (lines descending slope, then points ascending x), hence fractional Ω(n^(4/3)) from the classical equality weight argument/source Lemma 18. Every ordered cross matrix avoiding [[1,0],[0,1]] has an exact pseudoline wiring representation by stable bit sorts; both row and column VC dimensions ≤2. Sample arrangement face traversal, pseudoline zone bound, six-wire backwards sampling and Hamming-order compression yield asymmetric O(((pq)^(2/3)+p+q) log(p+q+1)) partitions, hence O(n^(4/3) log n) on the full ordered graph by dyadic splitting. [Lean](../problems/capped-nonjumping-superclass/sims/OrderedCrossBicliqueAgent84.lean) `abf5af9d066970dffc15aacea6d7359cb3575069` kernel PASS for ordering/ties, transpose, forbidden alternating triple and pairwise monotonicity of stable sorting. Source's lower mechanism prior-implied; exact word "small" unspecified, upper-priority assessment and A/B reviews pending. [Dossier](../problems/capped-nonjumping-superclass/README.md). No verified increment.
+
 <a name="entry-capped-graph-quadratic-agent14"></a>
 
 ### Capped graph quadratic-logarithmic biclique cover (ESA 2025)
