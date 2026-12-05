@@ -1,0 +1,11 @@
+# Equal-area pairwise noncongruent isosceles tiling
+
+**Original (open):** R. Nandakumar, [MO 518445](https://mathoverflow.net/questions/518445/can-the-plane-be-tiled-with-pair-wise-non-congruent-isosceles-triangles-all-of-t), indexed 2026-12-05. Is there a tiling of the whole plane by pairwise noncongruent isosceles triangles of one positive area? If so, can their perimeters be bounded? Neither face-to-face nor local finiteness is assumed in the question.
+
+**Current strongest progress (author-level, independent review/priority pending):** [Agent25 full-contact and dimer rigidity proof](im-results/contact-and-dimer-rigidity-agent25.md). For any finite family of N distinct equal-area isosceles triangles, at most N full side matches; every fully matched triangle has a uniquely associated non-fully-matched leg neighbor. Thus side-to-side tilings are impossible even unbounded, and in bounded tilings at least half the tiles are non-fully-matched, with at least N/3-O(R) T-junctions in radius-R disks. Locally finite parallel-base and two-boundary-line strip models are also impossible.
+
+For triangles with every angle strictly between 45 and 90 degrees, a three-corner T-junction forbids both internal rays being full; ordinary vertices forbid all-full cycles. Interval overlap counting then forces all but O(R) tiles into disjoint base-to-leg dimers and all but O(R) nonfull sides into 2+2 minimal stretches. Dimer complementary-angle expansion is at least 3/2 in maximum acute deviation, so every dimer drains to an exceptional contact in logarithmically many steps. For each p>0 the sum of p-th powers of angular deviations from equilateral over tiles meeting the radius-R disk is O_p(R). A defect-free dimer tiling is impossible. No solution of the unrestricted question or bounded-perimeter variant claimed; sparse defects remain possible under these necessary conditions.
+
+[Exact symbolic identity checker](sims/check_contact_agent25.py). [Source and related literature](resources/source.md).
+
+**Next:** combine the 2+2 stretch length equations with the angle-expanding dimer transitions; either rule out all sparse-defect networks or build one explicitly. Extend to small-angle acute/obtuse triangles, and distinguish unbounded nonlocally finite constructions. No verified original count increment.
