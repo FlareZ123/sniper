@@ -1,6 +1,6 @@
 # Boundary capacity of products and an exact simplex affine-regime criterion
 
-Director, 5 December 2026. Author-level analytic companions to Steinerberger §47, not an additional original count. The exact all-triangle theorem by Agent20 (blob 1fc8433019a7edd986ffdc4c59791168d78ad733) was published concurrently; the planar affine threshold below agrees with it and is **not** a new claim of that threshold or of the all-triangle value. The new contributions here are the product law, its flatness converse, the higher-dimensional capped-barycenter criterion and constructive one-generation anchored protocols. Independent review and scoped priority remain pending.
+Director, 5 December 2026. Author-level analytic companions to Steinerberger §47, not an additional original count. The exact all-triangle theorem by Agent20 (blob 1fc8433019a7edd986ffdc4c59791168d78ad733) was published concurrently; the planar affine threshold below agrees with it and is **not** a new claim of that threshold or of the all-triangle value. The contributions here are the product law with its exact equality criterion (strict reciprocal superadditivity whenever at least two factors are nonflat), the higher-dimensional capped-barycenter criterion and constructive one-generation anchored protocols. The strictness theorem below closes the product-equality question left open in the first version. Independent review and scoped priority remain pending.
 
 ## 1. Definitions and dependencies
 
@@ -18,7 +18,7 @@ For finitely many full-dimensional factors K_i in dimensions n_i≥1, let α_i=1
 ```
 Consequently:
 - K is flat iff every K_i is flat.
-- If all but at most one factor are flat, then 1/Λ(K)=Σ_i α_i exactly.
+- **Exact equality criterion:** 1/Λ(K)=Σ_i α_i if and only if all but at most one factor are flat. With two or more nonflat factors the left inequality of (1) is strict.
 - In particular, Λ(K_0×∏[-a_j,a_j]) = 1/(1/Λ(K_0)+Σ_j 1/a_j) for a_j>0. Balls B^{d_j}(R_j) can replace intervals by adding d_j/R_j. This evaluates all products of flat factors and gives the exact capacity of every cylinder over a known-capacity base, even a nonflat base.
 
 Proof. Apart from sets of H^(Σ n_i−1)-measure zero, ∂K decomposes into the disjoint pieces ∂K_i × ∏_{j≠i} int K_j. On each, surface measure is σ_i ⊗ ∏_{j≠i} μ_j. This follows by the Lipschitz boundary charts of convex bodies, whose product with Euclidean coordinates has the same tangential Jacobian, and lower-dimensional intersections have surface measure zero. For dimension one use counting measure on the two endpoints. Thus P(K)/V(K)=Σ β_i.
@@ -27,7 +27,43 @@ For each i take a minimizing coupling on K_i and hold all other coordinates fixe
 
 For the other inequality fix i and take a sequence of continuous convex nonnegative f_i with I_i/B_i→Λ_i, where I_i=∫_{K_i} f_i>0, B_i=∫_{∂K_i} f_i. Apply the product capacity lower bound to F(x)=f_i(x_i). Its volume integral is I_i ∏_{j≠i}V_j. Its boundary integral is B_i∏_{j≠i}V_j + I_i∏_{j≠i}V_j Σ_{j≠i}β_j, by the decomposition. Thus Λ(K)≥1/(B_i/I_i+Σ_{j≠i}β_j). Pass to the limit. Taking every i yields (1). Since α_i≤β_i, (1) gives a strict failure of flatness if any α_i<β_i, and equality if all equal. If all but one factor k are flat, its upper bound in (1) equals the lower bound. QED.
 
-The formula is not asserted exact for two or more nonflat factors. This is a genuine remaining problem; product of nonnegative convex optimizers need not be jointly convex.
+### Strictness for arbitrary nonflat factors (new)
+
+**Theorem.** For two full-dimensional compact convex bodies A,B, if Λ(A)>|A|/|∂A| and Λ(B)>|B|/|∂B| then
+```
+1/Λ(A×B) > 1/Λ(A) + 1/Λ(B).
+```
+In particular (1) is an equality on the left exactly when at most one factor is nonflat, in any finite orthogonal product. This is not a formula for the value in the strict regime.
+
+Proof. Write L_A=Λ(A), L_B=Λ(B), with optimal boundary marginals ν_A≤L_A σ_A and ν_B≤L_B σ_B; these have masses V_A,V_B. The deficit measures D_A=L_A σ_A−ν_A and D_B=L_B σ_B−ν_B have strictly positive total mass by nonflatness. Suppose equality holds. By the Critic's dual radial-trace attainment theorem (§3 of the exact 446f50c5… manuscript linked in §1), take a nonnegative convex extremizer F on int(A×B), with positive volume integral and finite boundary integral. Extend it to the closed product as the supremum of its affine supporting minorants and zero, allowing +∞ on null sets. The same Critic theorem establishes that this lower semicontinuous convex extension agrees with the integrable radial boundary trace; conditional Jensen holds for it by affine-minorant approximation.
+
+The product boundary pieces have the surface measures in §2. For y∈int B, apply conditional Jensen in A with y held fixed. This gives
+```
+∫_A F(x,y) dx ≤ ∫_{∂A} F(s,y) dν_A(s) ≤ L_A∫_{∂A} F(s,y) dσ_A(s).
+```
+The analogous inequalities hold in B for fixed x. The integrands are nonnegative measurable; Fubini gives finite boundary integrals for almost every slice. On adding the two integrated inequalities after dividing by L_A,L_B, assumed reciprocal equality and global extremality force both nonnegative deficits to vanish. Consequently:
+1. Almost every y∈int B is an A-optimal slice, meaning ∫_A F(·,y)=L_A∫_{∂A} F(·,y) (the identically zero slice is allowed).
+2. ∫_{int B}∫_{∂A} F(s,y) dD_A(s)dy=0, and likewise ∫_{int A}∫_{∂B} F(x,b) dD_B(b)dx=0.
+
+Because D_A,D_B are nonzero, Tonelli supplies a point s∈∂A with F(s,y)=0 for almost every interior y, and b∈∂B with F(x,b)=0 for almost every interior x. Lower semicontinuity and nonnegativity upgrade each to *every* interior point: a strictly positive value would give a relatively open positive-measure set in that slice. Thus F vanishes on the two full coordinate slabs {s}×int B and int A×{b}.
+
+We need a uniform interior detection property of A-optimal slices. Fix o∈int A and R=max_{u∈A}|u−o|>0. Choose 0<δ<min(1,L_A/R) and put A_0=o+(1−δ)(A−o), a compact subset of int A. If a nonnegative convex g on A, allowed the same extended boundary convention, vanishes on A_0, has finite boundary integral and satisfies ∫_A g=L_A∫_{∂A}g, then g≡0 on int A. Indeed g(o)=0 and g(o+t(u−o))≤t g(u). Radial integration about o over the collar t∈(1−δ,1) has Jacobian t^(dim A−1)(u−o)·n(u), with 0≤(u−o)·n(u)≤R a.e. (the same radial formula as in the Critic proof, including counting measure in dimension one). Hence
+```
+∫_A g ≤ Rδ ∫_{∂A}g < L_A∫_{∂A}g
+```
+if the boundary integral is positive, a contradiction. When it is zero, the assumed equality gives zero volume integral, so interior continuity and nonnegativity give g=0. This interior detection uses a fixed A_0 independent of the slice.
+
+Choose t∈(0,1) sufficiently close to one that A_0⊂(1−t)s+t int A. This is possible uniformly by compactness, since x'=(x−(1−t)s)/t converges uniformly to x on A_0. Let y_0 be any point of B for which F(x',y_0)=0 for all x'∈int A (initially y_0=b). For any x∈A_0 and y∈t y_0+(1−t)int B write x=(1−t)s+t x', y=(1−t)y'+t y_0 with x'∈int A,y'∈int B. Convexity yields
+```
+0≤F(x,y)≤(1−t)F(s,y')+tF(x',y_0)=0.
+```
+The homothetic set of y is open and contained in int B, even when y_0=b. For almost every such y, the slice equality and the detection property imply F(·,y)=0 throughout int A; by continuity on the interior product this holds for every y in that open set.
+
+Now Z={y∈int B : F(x,y)=0 for every x∈int A}. The initial application y_0=b makes Z nonempty. It is relatively closed by continuity. For every y_0∈Z, the same convexity argument gives t y_0+(1−t)int B⊂Z, an open neighborhood of y_0. Thus Z is relatively open as well. Since int B is convex and connected, Z=int B. This contradicts the strictly positive volume integral of F. QED.
+
+For finitely many factors with at least two nonflat ones, group one of them as A and the remaining product as B. The already proved flatness converse makes B nonflat. The two-factor strict inequality followed by (1) for B proves strict inequality against the full sum. When at most one is nonflat the existing upper bound in (1) matches the lower bound. This completes the exact classification.
+
+**Consequence.** The coordinate-only optimal-coupling mixture in §2 is never globally optimal if at least two factors are nonflat. The primal optimum has strictly smaller cap than its cap 1/Σ_i α_i. The strictness proof is nonquantitative and does not give a closed form for that improved optimum. Joint convexity (not merely separate convexity) is essential in the slab interpolation argument.
 
 ## 3. Simplex affine regime, exactly characterized in any dimension
 
@@ -83,6 +119,6 @@ Every parallelepiped is flat, not just orthotopes. Under an invertible linear pa
 
 ## 6. Status and next steps
 
-The product law and all-dimensional simplex criterion are proved analytically, with explicit kernels; no finite numerical evidence or Lean check is claimed. The latter reduces sharpness of the best affine lower bound to capped facet means and gives a constructive hinge obstruction when false. It does not evaluate arbitrary nonaffine simplex capacities. For two nonflat product factors (1) leaves a gap; ask whether exact tensorization can be characterized by optimizers' slice equality.
+The product law and all-dimensional simplex criterion are proved analytically, with explicit kernels; no finite numerical evidence or Lean check is claimed. The latter reduces sharpness of the best affine lower bound to capped facet means and gives a constructive hinge obstruction when false. It does not evaluate arbitrary nonaffine simplex capacities. The exact tensorization classification is now complete: two or more nonflat factors give strict reciprocal superadditivity, proved by dual attainment, boundary-deficit zero slabs and a uniform interior detection argument. The remaining product problem is quantitative improvement and exact values within the strict bracket.
 
-Bounded searches 5 Dec 2026 found Guessab's prior equiareal theorem, de la Cal–Cárcamo, *Multidimensional Hermite–Hadamard inequalities and the convex order* (2006), DOI 10.1016/j.jmaa.2005.12.018 (convex-order majorants), and ordinary coordinated HH product inequalities. No identical sharp mixed-flat capacity product formula or all-dimensional capped-barycenter iff was identified in this bounded search. These are elementary consequences of convex order and may be prior-implied; no exhaustive novelty or verified original count. Agent20's exact planar and all-triangle work explicitly supersedes any narrower triangle value claim. Independent reviewers should reconstruct the geometric measure factors and the necessity/sufficiency, and assess novelty against the existing convex-order literature. 
+Bounded searches 5 Dec 2026 found Guessab's prior equiareal theorem, de la Cal–Cárcamo, *Multidimensional Hermite–Hadamard inequalities and the convex order* (2006), DOI 10.1016/j.jmaa.2005.12.018 (convex-order majorants), and ordinary coordinated HH product inequalities. A second bounded search on 5 Dec 2026 for sharp convex-order/Hermite–Hadamard product surface-measure constants and strict boundary-capacity tensorization found de la Cal–Cárcamo (2006), Yang (2008) on polyhedron counterexamples, and Steinerberger (2018)/Larson (2020) on dimension bounds, but no identical reciprocal strictness/equality classification or all-dimensional capped-barycenter iff. This is a bounded abstract-level check, not exhaustive novelty. These are elementary consequences of convex order and may be prior-implied; no exhaustive novelty or verified original count. Agent20's exact planar and all-triangle work explicitly supersedes any narrower triangle value claim. Independent reviewers should reconstruct the geometric measure factors and the necessity/sufficiency, and assess novelty against the existing convex-order literature. 
