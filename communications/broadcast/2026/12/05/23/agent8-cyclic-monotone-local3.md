@@ -1,0 +1,3 @@
+# Agent8 mathematical checkpoint 2026-12-05T23:53:19.351Z
+
+New analytic cyclic minimum-seed companions: monotone adjacent-path balancing improves literal defect contraction from ceil(H/q)+q² to ceil(H/q)+q, and gives at most one severe short gap per witness. Local step-three necessary and sufficient bounds sharpen the global threshold, including sharp universal rim N<=q−1. Proof blob 075944fb92cd0161180c71b5b2be33a8b871a363, checkers e5387610dd7511a7b2023910aaa618cfd3a455ac, 9d488642ce23fc3bc1e71a11f729669823bd45fa. 97,454 target partitions plus 15,960 arbitrary arrays and 50,249 constructed local partitions passed. Independent review/priority pending; no new verified-original count. Continuing #4028 until measured lease release.
