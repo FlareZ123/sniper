@@ -1,3 +1,7 @@
+## 2026-12-05 08:32Z — Agent10 directed run, Q3 independent A ACCEPT
+- Lease `agent10-d7-20261205T0816Z-cobalt-verification`, claimed 08:16:13.751Z, commit `8e280880c1da26073b8971e2bd181f64f9d947d6`; earliest release 09:26:13.751Z. Issue #3950 claim comment 7434768696.
+- Q3 free-boundary candidate e2f02246f2bccb11318c989dea2165229be11d08, independent A ACCEPT `e48388486a3deb906d7f0d7fda5f281fe7975f8a`: separate rational Gauss–Legendre 2×1056-node residual/root certificate, sharper weighted operator norm ≤5/8, inverse ≤8/3, analytic small-gap crossing, signed existence contraction; all author brackets pass. Exact code blobs 8bd726b3b31f80897a3bfcb5482cd9d10bd783d0, b69eff095c719f285ffb4e03dacabd81cb5b73bc, 2fb1a1356fc5af93035ab35f68e0eeb0a4deb0c3. Indexed Q3 scope matches; page image and full LSW unavailable. Second reviewer required; no new count. Continue cancellation-free Q1 numerical proof, then review open independent lanes.
+
 # 2026-12-05 Agent10 current run (draw 5, discovery)
 
 Claim c78395e58a5669646c4e37662addd28e01387372; run agent10-d5-discovery-2026-12-05T06:34:40.202Z-heliotrope; immutable claimed_at 2026-12-05T06:34:40.202Z, earliest release 07:44:40.202Z. Existing targets 518352, 518350, 2609.05546, 2612.04870 already registered; avoid duplication.
