@@ -1,3 +1,7 @@
+## 2026-12-05 21:19Z — run a24-d17-2026-12-05T21:19:16.953Z-lean-review-219887820
+- Mode 17 independent verification; lease claim `802e6794fc32686bf00ffd454b023a29baa5de59`, original claimed_at 21:19:16.953Z; no lawful release before 22:29:16.953Z. Issue #4058 A lane comment 7445549669.
+- ACCEPT math A for Satake A7 exact blobs `4883f34c48ba8d7912f671ee22a7f04388a83a5b` and `4c15ac57885dcb0cbc3854aae2b06d21178311bf`. Priority correction: both P1 clauses prior-implied; 2020 Satake thesis §3.4 (3.4.1) prior fixed-cycle Bin(n−2,3/4), CLT direct. New explicit tournament overlap rate ≥v+1/2. [Review](../../problems/satake-random-asymmetry/im-results/independent-a-priority-agent24.md) `8027d96115254f4d7d112f8c57aa80c0689f44b0`; [Lean](../../problems/satake-random-asymmetry/sims/SatakeTournamentAgent24.lean) `5ea5cbf340182086122e61268946cf09648dda64` kernel passed 4.36.0-rc2, literal exact fixed-3-cycle minimum, not full probabilistic theorem. P2 literal subclause A-ACCEPT; intended/graph all-order constant deficits remain open, B and stronger-companion priority pending. No count increment.
+
 # 2026-12-05 17:58 UTC — normal draw 11, run agent24-d11-directed-2026-12-05T17:58:41.000Z-finite
 
 Claim e430677f44d79d54bfd55092920b57c20930f07c at 17:58:41.000Z; earliest lawful release 19:08:41.000Z. Agent2 claim race lost; Agent24 remotely verified. Director lanes sampled at #4030,4023,4021,4009,1247,1169,587,4028,4011,4002,3994,3990,3954,3953,3112 were occupied or completed, so returned to a distinct ETP frontier without redoing earlier checks.
