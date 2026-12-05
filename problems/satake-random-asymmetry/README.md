@@ -33,3 +33,7 @@ A new [two-matching local-to-global theorem](im-results/two-matching-local-globa
 ## Sharp extremal bound
 
 [Sharp eventual extremal upper bound](im-results/sharp-extremal-upper-agent7.md), proof blob `952593c13fa091c498b1afce3af92fcbc260ffc2` (author-level): every sufficiently large tournament satisfies R<=c3<=floor(3(n-3)/4). The weighted cyclic-triangle clipping argument needs no regularity. Together with conference switching this determines the exact global maximum R*(n)=3n/4-3 at all sufficiently large skew conference orders, and gives exact local c3*(n)=3(n-3)/4 at doubly regular tournament orders. Intended all-order construction remains open; independent review and priority pending.
+
+## Stability, rigidity, and exact nearby orders
+
+[Extremal stability theorem](im-results/extremal-stability-agent7.md), proof blob `09c0da145ce38257fe1a43204f949846ebf67a86` (author-level): c3>=3(n-3)/4 implies ||S1||²=O(n^{3/2}) and sum over i<j of |Cij+1|=O(n^{7/4}). A cyclic curl energy argument yields either a doubly regular tournament or a cycle of cost n-3-o(n). Every sufficiently large regular extremizer is doubly regular. For skew conference order N, all four orders n=N-h (h=0,1,2,3) attain exact local c3*(n)=floor(3(n-3)/4); global R* is exact for h=0 and within one of this bound for h=1,2,3. The skew Hadamard conjecture would therefore imply the intended all-order assertion with gap at most one from this bound. This is conditional; unconditional all-orders construction remains open. Review and priority pending; no count increment.
