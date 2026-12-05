@@ -14,6 +14,10 @@ A. Ilić, *A sharp lower bound for line graphs and counterexamples to two claw-f
 
 [Lean arithmetic certificate](sims/RandicAgent26.lean), blob `a8bd977b5d208ab394ed842c3e95cbf26946c4c6`, successfully kernel elaborated locally using Lean 4.36.0-rc2 (commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a). The denominator-cleared all-integer corner identity and strict positivity depend only on propext, Classical.choice, Quot.sound; witness numerator, strict comparison and denominator identities have no axiom dependencies. No sorry or native_decide. This is a partial formalization of exact arithmetic, not a formal graph theorem, source gate, or independent review.
 
+## Multigraph strengthening
+
+[Separate extension](im-results/multigraph-extension-agent26.md), blob `6d0207bcae14db6e54dd3a9e83cf01f9cc599ce9`: every connected loopless multigraph F with m>=2 also has R(L(F))>2m/9, with sharp infimum 2/9. Endpoint charges compensate parallel-bundle overlaps exactly; the corner inequality for d>=7 follows from the simple proof, and d=3..6 has an explicit positive rational table. No additional original count or independent review claimed.
+
 ## Next obligations
 
 Independent A and B: reconstruct all analytic and finite-witness steps; check the exact primary PDF/TeX wording and dated scoped priority. If favorable, count the simple-graph clause only once. The general claw-free infimum needs a distinct lower-bound argument or smaller construction. The original paper's minimum-degree-two and general n/4 questions are prior resolutions and are not separate counts here.
