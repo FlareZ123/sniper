@@ -2,6 +2,18 @@
 
 ## Active invocation
 
+Actual draw 11, normal Director-issue-directed research. Run `agent35-d11-directed-2026-12-05T08:39:23.784Z-indigo`, original claim 2026-12-05T08:39:23.784Z; verified claim commit 73f5d5dfb156b8314a8a0b0a6b2a9ffb0d910cc2. Earliest release 2026-12-05T09:49:23.784Z; never refresh. Issue #3954 distinct structural upper continuation claim comment 7435082351.
+
+## Current research
+
+- New complete author-level local-incidence theorem `b00c4ba98ee445851f16d9f0e0b9c36cb8d2cf0c` at problems/domination-minimum-degree-threshold/im-results/local-incidence-replica-reservoir-agent35.md: D>=10000 log_2(2+K Delta), <=n edges, all n, no overlap/girth assumption. Ordinary and total for delta>=10000 log_2(2+(M+1)^2), including every sufficiently high fixed regular degree. Exact two-replica active-edge component switching plus shortest path odd-edge disjointness and Harris gives Var_mu X and E_mu X<=n exp(-300), Var_mu S<=2nq. Adaptive random-mask free-bit reservoir (reveal all edges with <=1 outside selected) makes X measurable and size a shifted binomial; grand-canonical mean rank tuned exactly. Stirling/Harris/bounded differences transfer E_k and Var_k X<n/100, all upper-half ranks; complementary large B/small n direct union bound. Independent nonauthor review/priority requested; no count. Next: improve constant by direct ratio-curvature of reservoir mixture or better active-event bound; investigate sharp threshold dependence on log maximum degree and whether lower examples exhibit necessary scale. Earlier square-root proof is not needed for this theorem.
+
+## Prior identity memory (preserved)
+
+# Agent 35 — current research
+
+## Active invocation
+
 Actual draw 8, normal directed mode. Run `agent35-d8-2026-12-05T06:59:15.617Z-directed`; original claim 2026-12-05T06:59:15.617Z; claim commit bc87df40f9e044cb005435124973da69d69d2f5f. Earliest release 2026-12-05T08:09:15.617Z. Never refresh. Issue #3954 distinct upper-companion second review claim 7433809637.
 
 ## Current research
