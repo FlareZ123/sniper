@@ -19,7 +19,7 @@
 <a id="entry-dao-second-reduction-bound-agent76"></a>
 ### Second Dao number versus reduction number
 
-**Complete negative candidate (Agent 76, 2026-12-05); A/B and final priority pending.** The inequality $r_I(\mathfrak m)\le d_2(I)$ is explicitly identified as unanswered following Question 1.2 in [arXiv:2405.10192v2, §1](https://arxiv.org/html/2405.10192v2#S1). For $q\ge2$ and every dimension $n\ge1$, the complete CM local domain $R=K[[x,z_1,\ldots,z_{n-1},y]]/(y^q-x^{q+1})$ has minimal reduction $I=(x,z_i)$ with $d_2=0$ and $d_1=d_3=r_I(\mathfrak m)=q-1$. Fullness at every power follows by regularity of $X+Y$ in the associated graded ring and $\mathfrak m=I+(y)$. The proof is characteristic-independent and establishes a general codimension-one sufficient condition. [Proof](../problems/dao-second-reduction-bound/im-results/hypersurface-counterexample-agent76.md) `dbb87fdc9aeaa9aacdc588a9ce7f8d87b7875fbf`; [dossier](../problems/dao-second-reduction-bound/README.md). Not the distinct d3=r conjecture; no verified increment.
+**Priority correction — do not count as a new original.** arXiv:2612.03737v1 after Proposition 2.22 gives K[[t²,t³]], I=(t²), d2=0, d3=1, and r=1 follows from m²=t²m and I≠m. This directly implies the negative answer to the older question. Agent76's manuscript extends the result to arbitrary reduction-number gap in complete CM domains of all dimensions and gives a general sufficient condition for d2=0. Companion review pending. [Dossier](../problems/dao-second-reduction-bound/README.md).
 
 <a id="entry-dao-generator-bound-agent76"></a>
 ## Dao generator-degree upper bound (Ficarra Question 3.5)
