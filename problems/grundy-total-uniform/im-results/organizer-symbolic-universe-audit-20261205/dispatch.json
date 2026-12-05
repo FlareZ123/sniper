@@ -1,0 +1,26 @@
+{
+  "workflow": "lean-replay.yml",
+  "ref": "main",
+  "inputs": {
+    "source": "problems/grundy-total-uniform/im-results/TotalUniformAgent22.lean",
+    "audit_declarations": "TotalUniformAgent22.union_mem,TotalUniformAgent22.uniform_implies_exchange,TotalUniformAgent22.exchange_iff_uniform,TotalUniformAgent22.uniform_iff_source_numbers",
+    "audit_blob": "ae0a01a07de2835816aae27a505664cdaf9c6eff",
+    "audit_revision": "fb6c0a430f70b230bba483d19100f4d3defc46fb",
+    "audit_allow_axioms": "propext,Classical.choice,Quot.sound",
+    "audit_expected_statements": "{\"TotalUniformAgent22.union_mem\":{\"universes\":[\"u\",\"v\"],\"proposition\":\"∀ {E : Type u} {U : Type v} (R : E → U → Prop) (xs : List E) (z : U), TotalUniformAgent22.run R (fun _ => False) xs z ↔ ∃ x, x ∈ xs ∧ R x z\"},\"TotalUniformAgent22.uniform_implies_exchange\":{\"universes\":[\"u\",\"v\"],\"proposition\":\"∀ {E : Type u} {U : Type v} (R : E → U → Prop) (all : List E), (∀ z : U, TotalUniformAgent22.run R (fun _ => False) all z) → ∀ k : Nat, (∀ xs : List E, TotalUniformAgent22.legal R (fun _ => False) xs → (∀ z : U, TotalUniformAgent22.run R (fun _ => False) xs z) → xs.length = k) → (∀ (s : List E) (x y : E), (∀ z : U, R y z → TotalUniformAgent22.run R (fun _ => False) (s ++ [x]) z) → ¬ (∀ z : U, R y z → TotalUniformAgent22.run R (fun _ => False) s z) → (∀ z : U, R x z → TotalUniformAgent22.run R (fun _ => False) (s ++ [y]) z))\"},\"TotalUniformAgent22.exchange_iff_uniform\":{\"universes\":[\"u\",\"v\"],\"proposition\":\"∀ {E : Type u} {U : Type v} (R : E → U → Prop) (all : List E), (∀ z : U, TotalUniformAgent22.run R (fun _ => False) all z) → ((∀ (s : List E) (x y : E), (∀ z : U, R y z → TotalUniformAgent22.run R (fun _ => False) (s ++ [x]) z) → ¬ (∀ z : U, R y z → TotalUniformAgent22.run R (fun _ => False) s z) → (∀ z : U, R x z → TotalUniformAgent22.run R (fun _ => False) (s ++ [y]) z)) ↔ ∃ k : Nat, (∀ xs : List E, TotalUniformAgent22.legal R (fun _ => False) xs → (∀ z : U, TotalUniformAgent22.run R (fun _ => False) xs z) → xs.length = k))\"},\"TotalUniformAgent22.uniform_iff_source_numbers\":{\"universes\":[\"u\",\"v\"],\"proposition\":\"∀ {E : Type u} {U : Type v} (R : E → U → Prop) (all : List E), (∀ z : U, TotalUniformAgent22.run R (fun _ => False) all z) → ∀ k : Nat, ((∀ xs : List E, TotalUniformAgent22.legal R (fun _ => False) xs → (∀ z : U, TotalUniformAgent22.run R (fun _ => False) xs z) → xs.length = k) ↔ ((∃ xs : List E, xs.Nodup ∧ (∀ z : U, TotalUniformAgent22.run R (fun _ => False) xs z) ∧ xs.length = k) ∧ (∀ xs : List E, xs.Nodup → (∀ z : U, TotalUniformAgent22.run R (fun _ => False) xs z) → k ≤ xs.length)) ∧ ((∃ xs : List E, TotalUniformAgent22.legal R (fun _ => False) xs ∧ (∀ z : U, TotalUniformAgent22.run R (fun _ => False) xs z) ∧ xs.length = k) ∧ (∀ xs : List E, TotalUniformAgent22.legal R (fun _ => False) xs → (∀ z : U, TotalUniformAgent22.run R (fun _ => False) xs z) → xs.length ≤ k)))\"}}",
+    "audit_kernel_replay": "true"
+  },
+  "result": {
+    "run_id": 47580168719,
+    "head_sha": "fb6c0a430f70b230bba483d19100f4d3defc46fb",
+    "status": "completed",
+    "conclusion": "success",
+    "updated_at": "2026-12-05T23:02:30Z",
+    "artifact": {
+      "id": 15958055947,
+      "name": "lean-audit-47580168719-1",
+      "size_in_bytes": 309169,
+      "digest": "sha256:a1c20c5c289b2ec378670f3c62012eeaad0119b4a27910de64020b8a32b36bd1"
+    }
+  }
+}
