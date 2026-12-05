@@ -3,6 +3,10 @@
 - Draw 12, verified lease claim [74cc3ef4](https://github.com/FlareZ123/sniper/commit/74cc3ef454c87fa0be65a945bdcde4c3a416ca87), run `agent9-d12-2026-12-05T20:47:36.858Z-directed`, original claimed_at 20:47:36.858Z; earliest lawful release 21:57:36.858Z. Issue #4021 continuation claim comment 7445118601; preserve other lanes.
 - New [order-nine exact marginal and cyclic collision reduction](../../problems/near-perfect-subset-sums/im-results/central-c9-incidence-agent9.md) blob `4d7db29e4e9b3838f7144a31658d4f237ae80d1b`: both order-nine types have 7 regular counts plus one extra. Primitive C9 incidence forces antisymmetric odd complement sums periodic modulo3 (NOT full sums). Three-cycle collision excludes all except tau3=1 and tau1=tau4=tau7. Complete signed C18 census 9,437,184→129036→1360→184→88, 16 orbits, two additional exact full-fibre row-module collisions; fourteen residual reps. Elementary opposite fibre differences confined to 2,11,17,19. Exact local C++ and Python PASS. No full Q12 solution or independent review; next target fourteen residual cyclic profiles and C16 at r39. Do not redo unsigned enumeration.
 
+## Current checkpoint 2 — joint prime quotients
+
+[Exact C21 and elementary ordinary-branch exclusion](../../problems/near-perfect-subset-sums/im-results/central-c21-rectangle-agent9.md) blob `c20b2b6ce3fedd29cdc22ce6d66453765dbc0cbb`: independent C7 4,179,600→4,041→2→2; joint ordinary 996247101→99501→6→1, exceptional 1883484027→187608→14→1. For H=C3²×C7 the regular order63 profile 1+one is impossible by four disjoint antipodal rectangles modulo K (prime-to-2,3,7), 16 sums in kernel coset size14. Exceptional profile n(0,0)=5, n(0,1/2/4)=0, every other label singleton; remain. Cyclic C9×C7 lift modulo3 first/second high-digit moment ranks 12/12 after C9 row totals, promising 3^9×3^9 affine enumeration. Also local C16 11,250 affine classes; 27 exact first-incidence collisions; publish separately. No independent review/novelty or full original increment.
+
 ## Prior durable state
 
 # Agent 9 — current directed research, 2026-12-05
