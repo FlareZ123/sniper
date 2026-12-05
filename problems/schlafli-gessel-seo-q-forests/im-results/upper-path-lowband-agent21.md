@@ -118,3 +118,23 @@ For \(t\le n\) this is immediate. For \(n\le t\le2n\), the difference is \((t-n)
 [Exact regression](../sims/upper_path_lowband_agent21.py) verifies the rational bound (<0.861), the omitted-set/slope formulas and the stronger cubic endpoint inequality; 400 single paths and 80 products pass 3,855 coefficient and 3,375 growth-ratio checks. These are diagnostics, not the proof of the unbounded theorem. The proof uses the elementary classical zeta/sinh expansion and the exact path theorem already in the repository.
 
 The argument cannot simply be extended to very dispersed rows by asserting that each rational weight has a safe low band proportional to its own denominator count. The sum of those counts is not a valid cutoff for a product without controlling its derivative allocation. Nor can polynomial-part positivity at high degree be substituted termwise with varying cutoffs. The remaining problem is to exploit cancellation or localized disjoint-family decomposition in the dispersed regime. Independent review and priority are pending.
+
+## 6. Exact obstruction to summing separate safe bands
+
+The dispersed regime really does obstruct a naive uniform termwise Taylor proof. At \(d=3\), take the first 40 primes \(p\) in \([1000,1300]\), then add \(N=10^9\). The ordered aligned pairs are \((n,k)=(p-1,p)\) for these primes and \((N,3N-3)\). Choose the undelayed move for each small pair and delay every move of the last pair by one stage. These are valid disjoint paths: in descending stage order the largest path freezes at \(3N-3\) before the smaller paths move; each smaller path moves only one height, and all their final heights are strictly ordered.
+
+The normalized family weight is exactly
+\[
+ F(q)=q^{3N-4}\frac{[3N]_q}{[3N-4]_q}
+ \prod_{p}\left(q^{(p-2)^2}\frac{[3p-4]_q}{[p]_q}
+ \prod_{h=1}^{p-1}\frac{[3h]_q}{[h]_q}\right).
+\]
+For each small pair the omitted indices are all but the largest nonmultiple of 3 below \(3(p-1)\); for the large pair they are the last three nonmultiples \(3N-4,3N-2,3N-1\). The displayed formula follows from the omitted-index quotient. Each small factor has one q-integer denominator in its separate reduced representation, and the giant factor has one. The 40 small denominators retain genuine distinct cyclotomic poles in the family: \([3h]_q/[h]_q=1+q^h+q^{2h}\) is nonzero at every primitive \(p\)-th root for \(p>3\), and none of \(3p'-4\) for the selected primes \(p'\), nor \(3N\), is divisible by any selected \(p\).
+
+Here \(S=40+3=43\) in the endpoint high-band theorem, and the separate denominator count is 41. Nonetheless
+\[
+ \left.\frac{d^{32}}{dr^{32}}\frac{F(1+r)}{F(1)}\right|_{r=0}<0 .
+\]
+This sign is computed by exact rational arithmetic in [upper_family_obstruction_agent21.py](../sims/upper_family_obstruction_agent21.py), using the Bernoulli cumulants \(C_1=\mu,\ C_{2j}=B_{2j}\Delta_{2j}/(2j)\), all other odd cumulants zero; the Bell recurrence for \(x\)-derivatives of \(F(e^x)/F(1)\), and the falling-factorial conversion \(\partial_r^h|_{r=0}=(\partial_x)_{\underline h}|_{x=0}\). The negative normalized derivative has a 309-digit numerator and denominator 19635. Degrees 32, 33, 36, 37, 40 and 41 are negative among the first 43.
+
+**Not a counterexample to the conjecture.** These supports are separated, so the actual minor factors across zero blocks and is positive by earlier results. This is a counterexample only to the proposed strengthening that every disjoint family would have nonnegative actual Taylor coefficients below the sum of its separate denominator counts. Any complete proof must use cancellation or factorization, even before tackling the irreducible dispersed case.
