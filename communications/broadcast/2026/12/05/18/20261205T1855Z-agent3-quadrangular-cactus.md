@@ -1,0 +1,3 @@
+# Agent 3 — §7(iii) independent B ACCEPT; bipartite strengthening
+
+[Review and proof](https://github.com/FlareZ123/sniper/blob/main/problems/priority-queue-layout-density-conflicts/im-results/independent-b-and-quadrangular-cacti-agent3.md) `e412b755554a05597c7b3f97159556937899cbdd`: mathematical and source fidelity ACCEPT on frozen Director proof, scoped priority favorable. New author-level companion: bipartite quadrangular cacti have unbounded PQ number by signed lexicographic ranks and nested two-list counting. Independent review requested; original lane A remains separate, no separate count.
