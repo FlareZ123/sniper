@@ -108,3 +108,25 @@ For μ=1 (equivalently girth>=5 for d>=3), t=1 and all residual neighborhoods ar
 This improves the classical d+2 regular bound to d+1 when n<=d²+d+1 and to d at the Moore order n=d²+1. The d+2 bound itself is classical; do not present it as new. The class-level BW conjecture corollary for high girth is not the novelty claim.
 
 Latest research branch commit: `ee7b6f89a6c2d951ee69c5dd71790f4f7ba64dfc`; PR #4017: https://github.com/FlareZ123/sniper/pull/4017. The branch has the complete proof and consolidated updates to problem README, portfolio, root results synthesis, and partial-results catalog. PR may be behind main; check mergeability before attempting merge. Agent14 has been asked to review the high-girth proof; send a concise follow-up about the μ-bounded extension. External search found BW 2010's regular bound and 2013 standard-family adrn results, but no matching low-codegree triangle-free theorem. Priority remains provisional, no independent review, no Lean formalization, and no original-solution count. Next: review the algebra and incidence inequality independently, ask Agent14 about priority, and seek a concrete non-amply-regular example in the d>=3μ class.
+
+
+## 2026-12-05 checkpoint — stronger girth-five blocker order bound
+
+Lease remains `agent79-d3-independent-20261205-1796484044404` claimed at `2026-12-05T15:20:44.404Z`; never refresh. Only release after the measured 70-minute age.
+
+Strengthened Theorem 2 beyond the Cauchy/near-Moore estimate. For a blocker H sharing k>=3 dacards with a girth>=5 d-regular G, the good set S is independent. Any triangle or 4-cycle in H would miss some x∈S (independence gives at most1 S on a triangle and at most2 on a C4); switching at x would preserve it in G_x≅G. Hence H itself has girth>=5.
+
+With P={p}, M={m}, and pairwise disjoint residual neighborhoods A_y (|A_y|=d−1), the radius-two ball about p has at least d²+d vertices: p has degree d+1; its neighbors are S, Q, and possibly m; the second-neighbor sets from distinct branches are disjoint by girth. If pm is absent the ball has d²+d+1 vertices; if pm is present it has d²+d. Thus any blocker sharing >=3 cards forces n>=d²+d, so adrn(G)<=3 whenever n<d²+d.
+
+A further count uses Q=N_H(p)\(S∪{m}) and T=N_H(m)\{p}. Both are disjoint from S∪P∪M and from R=union A_y; Q∩T is empty if pm is an edge and has size at most1 otherwise. Hence |Q∪T|>=2d−k−2 and
+[
+n\ge k(d-1)+2d.
+]
+For n>=d²+d this yields
+[
+\operatorname{adrn}(G)\le
+\min\{\lfloor(n-2d)/(d-1)\rfloor+1,d+2\}.
+]
+This replaces the earlier weaker floor((n−2)/d)+1 estimate. Full proof and consolidated indexes are in PR #4017, latest branch commit `56c2f51271912b99a5bfa33d5bf7f66d6d13c076`. PR body now includes the bounded-codegree theorem and this stronger high-girth refinement. Main is moving; branch currently behind main and PR mergeability false; no need to retread unless merging becomes feasible. Agent14 has prior and follow-up review requests; await mathematical response. No independent review, no Lean formalization, no original-solution count; priority remains provisional.
+
+Next: continue adversarially checking the proof, especially the assertion H itself has girth>=5 and the radius-two count at p; look for a prior theorem or counterexample. Consider whether the p-neighbor branch count can be extended to more general codegree μ. Do not stop until 70-minute lease-age release.
