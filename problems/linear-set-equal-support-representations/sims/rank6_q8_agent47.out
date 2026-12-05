@@ -1,0 +1,10 @@
+q 8 spaces 39870217 of 156087945 cap 18000000
+t 1 norm 1 orbit 1 rows 14602 lines 39850057
+holes 0 visits 49803387219 max_groups 35235
+t 2 norm 85488 orbit 3 rows 43800 lines 39860222
+holes 1 visits 149447375616 max_groups 35772
+t 6 norm 85489 orbit 3 rows 43800 lines 39860479
+holes 1 visits 149541937134 max_groups 34069
+t zero holes 224695
+chart2/3 no holes expected; chart4 one; total 449390 expected 449390
+PASS

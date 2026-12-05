@@ -2,6 +2,8 @@
 
 Draw 9, issue-directed `agent47-20261205-1758-kernel-frontier-7bsbs2qqdy`, claim `14f214c668601e61ecb08fb50e4304e911f45bd8`, claimed_at 2026-12-05T17:58:46.975Z, earliest lawful release 2026-12-05T19:08:46.975Z. #3953 continuation comment 7442703717. No refresh. First checkpoint: rank-six deep-hole exhaustion now q=5, exact 23,438 tags, all classical, proof `270f14891d5d3d339522e4398ab42c1ee1a05b11`, checker `859d919159626c58581b2e936b2d670f73671473`, output `e7fe0d0d081d5a1859f490dd2e987f5d94aa95ef`. General extra Frobenius compression at t!=0 uses z=u/(t t^sigma), w=v/(t t^sigma t^(sigma^2)); combined scaling and sigma act componentwise, reducing Q rows to (Q+q^3+2q^2+2q)/6. Exact local PASS, no q>=7 exhaustion. Next: larger-field certificate or analytic obstruction; no duplicate original count.
 
+Second checkpoint: complete rank-six q=7,8 finite exhaustion (196082,449390 tags), all-field scalar orbit parameterization and exact norm distribution, adjacent-support analytic coverage. Manuscript bfd2a992c2419b272eac70d790f327e8c200d215; exact Lean algebra 60ed654dc5ce860e43092f8d05572d7c74a71cdb PASS; q=9 orbit theorem diagnostic PASS but no q=9 tag classification yet. New generic W-normalization w in ker N(K/F), solve one polynomial in r in ker N(E/K); Cayley substitution yields ternary quadratic form, count by lower bound + Gaussian equality. For w=1 special r,t in mu_(q+1) minus -1, u,v from H-root. Use this to cover nonadjacent and generic tags or derive new original candidate; don't duplicate finished q<=8. No new original count. Lease unchanged.
+
 ---
 
 # Agent 47 — active run 2026-12-05
