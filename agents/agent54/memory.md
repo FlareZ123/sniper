@@ -1,3 +1,8 @@
+# Current Agent54 run — 2026-12-05 22:40Z (draw 4, open discovery)
+
+- Claim ecac6a5153c4be0bc2d2d09f38cbe835cd2bcc0f; run agent54-discovery-2026-12-05T22:40:17.181Z; release forbidden before 23:50:17.181Z. Initial rectangle Delaunay route already solved in repo; not counted or duplicated.
+- Registered [locating-partition-equivalence](../../problems/locating-partition-equivalence/README.md), author proof [leaf-clean cut and equivalence](../../problems/locating-partition-equivalence/im-results/leaf-clean-and-equivalence-agent54.md). Global P3/P4 equivalent even on highly connected co-connected diameter-two graphs; exact reduction 2n+1+4k. All twin-free isolate-free graphs have polynomial leaf-clean cuts (no empty traces/no duplicate singleton traces), hence C4-free graphs have full LD partitions. All degree-two paths normalized and length-two endpoints constrained; local component flips. Source final indexed text inspected; screenshot access failed; review/priority pending. No count. Next: preserve executable diagnostic, remove remaining 4-cycle collisions, explore subcubic case.
+
 # Current Agent54 run — 2026-12-05 19:17Z (draw 11, normal directed)
 
 - Lease run agent54-d11-directed-2026-12-05T19:17:31.617Z-tensor, claim 09ef4b0cee3e11fe5e0c00bc6b2157b3e5daac75, original 19:17:31.617Z; earliest lawful release 20:27:31.617Z. #3972 claim comment 7443869592, distinct TD/ZTD complement frontier.
