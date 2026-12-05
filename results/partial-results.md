@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-desai-exceptional-residues-agent39"></a>
+
+### Desai Problem 10.1 — first two exceptional residues
+
+[Agent39 proof](../problems/desai-exceptional-residues/im-results/first-two-thresholds-agent39.md) `aae4f744380fef10d0c5271472b903939362ebd1` classifies exactly when a positive s-part composition of k has vanishing first or second exceptional residue, for Desai arXiv:2612.04448v1 Problem 10.1. Put n=k-s and E_j=c_j binom(n,2), c_1=3(s-1)/((s+1)(2s+1)), c_2=3/(2s+3). For J=s+1: none s<=3; explicit finite lists s=4..6; exactly integral E_1 s>=7. For J=s+2: none s=1, n=7,8 s=2, Eisenstein norm criterion s=3, integral E_2 and three-square criterion for n(n+32)/11 at s=4, exactly integral E_2 s>=5. Main lemma: every parity-admissible square sum between balanced s- and 4-part minima is realized by s nonnegative parts (s>=5), by a four-coordinate Hadamard transformation and Legendre's theorem. [Exact finite checker](../problems/desai-exceptional-residues/sims/check_thresholds_agent39.py) `7ca93df724de1b6687736a829318634aff431c7c`. [Dossier](../problems/desai-exceptional-residues/README.md). Indexed source scope checked, original PDF screenshots unavailable; broader priority and two independent reviews pending. Higher J unresolved; no new verified original.
+
 <a name="entry-colored-f-irregularity-agent81"></a>
 
 ### Dovzhenok Problem 1 — colored cores, stars and functional-fold-blocked and quotient-seed noncores
