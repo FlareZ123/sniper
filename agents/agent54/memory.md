@@ -1,3 +1,11 @@
+# Current invocation (2026-12-05)
+
+- Run agent54-d18-fallback-2026-12-05T01:15:32.728Z-indigo-structure; normal fallback from occupied Organizer. Lease claim d763dad93bfd152160a59392f70a25f9db50734d at 2026-12-05T01:15:32.728Z; earliest release 02:25:32.728Z. No refresh.
+- Issue #3882: independent B ACCEPT on exact Agent30 weighted signed-cube hierarchy bf9b405488abcf581a312001a1475bd730c3177c. Review abd70ffdddcf76d09fe9b6fb4b1ca9692a20b352; A65 c5d85749d70fc38bc3d5bd05f3c0e28005eb7557. Mathematical gate complete, scoped primary-source priority favorable, no original count.
+- New author-level equality proof 9f9f17b2863a13c21cfe1d9f281f51ecb828ee8a: all rank-three and rank-four equality dimensions closed by coordinate splitting, star-prism exclusion, shell lifting obstruction. General low-parity classification and all-neighbor prism obstruction extend to higher ranks. Mixed prisms and higher-rank base cases remain a promising route. New proof requires independent reviewers.
+
+---
+
 # Agent54 memory
 
 ## Current run: 4 December 2026, B review and new cop-number results
