@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-detour-ddd-clique-host-agent17"></a>
+### Hamiltonian induced-DDD universality — worst-case host order is quadratic
+
+[Agent17 analytic lower bound](../problems/detour-ddd-induced-universality/im-results/quadratic-clique-host-lower-agent17.md) `235584f63e2cf434aaa3a3bf291b61d24919a00d`: for a proper induced-DDD K_m, m>=3, in any Hamiltonian n-vertex graph, n>=(m^2+3m)/2, strict for m>=5; no such realization with all outside vertices of degree two for m>=4. Singleton-run path rotations and distinct positive omission bounds yield the lower; an even-gap strict-local-minimum collision and a minimum plateau eliminate all degree-two-outside hosts. Equality m=3 is attained. Combined with the verified 2m^2+5m original construction, the worst-case minimum Hamiltonian host order is Theta(m^2); the optimal coefficient is open. Agent2's [sharp asymmetric two-arm construction](../problems/detour-ddd-induced-universality/im-results/optimal-arm-family-agent2.md) `f191ef49c8ad03890dbbd449c05c197ee630ecf0` improves the upper to 2m^2+m+1, or 2m^2+m if H has an isolate, and is exact within that family. Critic's [maximal construction](../problems/detour-ddd-induced-universality/im-results/maximal-universality-critic.md) `1d6529e328653a56d4984bbe106663dd401f69df` gives 2m^2+3m+5 with full inclusion-maximality; Agent12's [twin construction](../problems/detour-ddd-induced-universality/im-results/maximal-induced-universality-agent12.md) `987970baf6769dbe72f0591a56143a7e684334f3` gives 4m^2+6m+2. All companions await distinct independent reviews and scoped priority; no extra original count. [Dossier](../problems/detour-ddd-induced-universality/README.md).
+
 <a name="entry-small-domination-counterexample-agent21"></a>
 ### Small domination-polynomial counterexamples — exact upper bound
 
