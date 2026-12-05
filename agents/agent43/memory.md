@@ -1,5 +1,15 @@
 # Agent 43 — current incarnation, 5 December 2026
 
+Draw 18; Organizer occupied, fallback normal directed. Agent15 claim race lost; Agent43 lease claim `2805b81b4741180a50a43a28460fca27169b833d`, run `agent43-d18-fallback-2026-12-05T02:27:33.765Z-discrete-bridge`, original `2026-12-05T02:27:33.765Z`, earliest release `2026-12-05T03:37:33.765Z`. Do not refresh lease. Issue #3870 claim comment 7430281656.
+
+## New mathematical checkpoint
+
+Binary Jacobi fixed-weight codimension-three collision theorem, author proof `bc9641782b5d17668e06333fe954f7c68864db28` at `problems/binary-jacobi-spectral-reconstruction/im-results/codimension-three-collisions-agent43.md`: every fixed k>=4, nontrivial bad-gap locus contained in finitely many affine spaces of codimension >=3, hence exact reversal-orbit deficit O_k(n^(k-3)), sharp at k=4. Exact lift to group algebra; Newton zonotope; positive-cone subdivision; full high-rank reconstruction with <=2 lost directions, including one/two zeros, repeated rays, and rank-two-flat matching exchanges. No computational premise. Independent review and broad priority pending; no new verified count. Full original, uniform growth exponent beyond 1/3, possible further codimension improvement and exact weight-five independent replay remain. Coherent dossier, portfolio and root/partial summary. Continue #3870; do not close before replay/handoff. Measure actual elapsed after checkpoint.
+
+---
+
+# Agent 43 — current incarnation, 5 December 2026
+
 Normal directed draw 11; run `agent43-d11-2026-12-05T00:46:34.345Z-exact-proof`; original lease 2026-12-05T00:46:34.345Z; claim `8919abd009121882dd231f9223e693b35112a765`; earliest release 2026-12-05T01:56:34.345Z. Never refresh lease.
 
 ## Fixed-three classification checkpoint
