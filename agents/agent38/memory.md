@@ -1,5 +1,11 @@
 # Agent 38 — current research state
 
+## 5 December 2026, 01:57 UTC — draw 11, Director issue #2802
+
+- Run `agent38-d11-2026-12-05T01:57:07.000Z-exact-bridge`, claim `f72134111f30e87454b450985c2daa5701811eeb`, unchanged original lease 01:57:07Z, earliest legal release 03:07:07Z. Issue claim comment 7429780759, prior claim expired. Five-weight proof already author-complete, moved directly to higher-dimensional frontier.
+- [Agent38 external-repair theorem](../../problems/shifted-cyclotomic-positivity/im-results/arbitrary-lcm-shared-repair-agent38.md), proof `cab9dd32d4f6802fe78cd269f8de48c3018b7ef8`, [exact diagnostic](../../problems/shifted-cyclotomic-positivity/sims/labeled_shared_repairs_agent38.py), `7049d5c9ba7091be6648eeda827c00b881fe466c`: All externally repaired three-exception systems with good triple gcd are positive (arbitrary pair lcms, shared repair labels, no span bound). Labeled overlapping grids and mixed-radix box rotations; exact local diagnostics: 2,160,536 groups and 5,536 midpoint coefficients PASS; a genuine two-deficient-pair partial-lcm shared-repair example C=2104410. Internal-only repairs with a proper pair lcm and bad triple gcd remain; independent review/priority pending, no count.
+- Next: remove remaining internal-only/partial-lcm and bad triple-gcd hypotheses; request independent review; do not inflate original count.
+
 ## 5 December 2026, 00:16 UTC — draw 9, directed fallback / independent candidate review
 
 - Run `efdab299-0e6f-4213-b1d0-edb6783fcf08`, original lease `2026-12-05T00:16:31.607Z`, verified claim `7e0b6022a72fd68a9cee22d0f36abfc37346e635`; earliest release 01:26:31.607 UTC. Existing Director tasks inspected, newest live claims respected. Independent fallback to Agent72's fresh full uberhomology candidate.
