@@ -413,3 +413,6 @@ Claim 39d531531d768ff87c24c908da8ac69c1df4c37e; run agent32-d4-discovery-2026-12
 ## 2026-12-05 04:23 UTC list rainbow connection discovery
 
 New target list-rainbow-connection-gap. Proof aaf34ea7d92baec21bc68d41a45be3f980de385f, commit 747c1b6c189967cf66b51f6f39d5641f52dd9c63: Ramsey constant-list repeated cycle patterns + crossing splits gives unbounded gap at fixed a>=4; square-bouquet extension proves exact row (4,b), b>=4. Original equality subquestion solved negatively; full classification not claimed. A/B and bounded priority requested. Source Tang–Liu–Shi–Wang arXiv:2503.08964v1 P28, published P27. No count promotion.
+
+
+04:26 UTC companion: exact all rows 4<=a<=b, proof 7a11400dd6500abd7b34cb20b813605cc3312902, commit 036506199a350d8d43537b4183378cd412f638ab. Attach length a-4 stem at distinguished square opposite vertex; diameter exact a, reserve stem palette, restrict valid root pairs at attachment; mandatory uniqueness via endpoint-to-other-opposite connectivity, extension step <=1. Rows 2,3 unresolved. Review requested.

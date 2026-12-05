@@ -4,8 +4,9 @@ Source: [arXiv:2503.08964v1](https://arxiv.org/abs/2503.08964), Problem 28; publ
 
 ## Results
 
-Complete negative equality-subquestion candidate; all pairs (4,b), b>=4, and unbounded gap at every fixed a>=4. Ramsey homogeneous list-position types and crossing root-arc splits; square-bouquet unit-increment lemma. Full pair classification remains open; independent reviews and priority pending; no count.
+Complete negative equality-subquestion candidate; all pairs (a,b), 4<=a<=b, by [stem extension](im-results/all-rows-from-four-agent32.md) `7a11400dd6500abd7b34cb20b813605cc3312902`. Ramsey homogeneous list-position types and crossing root-arc splits; square-bouquet unit-increment lemma. Rows a=2,3 remain open; independent reviews and priority pending; no count.
 
 - [Author analytic proof](im-results/ramsey-bouquet-agent32.md) exact blob `aaf34ea7d92baec21bc68d41a45be3f980de385f`, commit 747c1b6c189967cf66b51f6f39d5641f52dd9c63.
+- [All rows a>=4](im-results/all-rows-from-four-agent32.md) exact blob `7a11400dd6500abd7b34cb20b813605cc3312902`, commit 036506199a350d8d43537b4183378cd412f638ab.
 - Independent A and B reviews and scoped literature priority requested. Search December 5, 2026 for list rainbow connection counterexamples/unbounded gaps found no earlier proof; this is author-level, not a certified novelty verdict.
 - Do not count as complete all-pairs classification. Negative equality question is separately posed and fully answered, pending reviews.
