@@ -2,8 +2,10 @@
 
 **Original:** D. Celoria, arXiv:2105.03987v1 §5; J. Algebraic Combinatorics 57 (2023), 859–904, DOI 10.1007/s10801-022-01205-3.
 
-**Candidate resolution:** false, even with full joint rather than marginal rank profiles and over any field. Explicit connected nonisomorphic 13-vertex graphs; exact direct comparison of all 8192 black sets of each; join closure gives counterexamples at every order n≥13. No minimal-order claim. Independent review pending.
+**Candidate resolution:** false, even with full joint rather than marginal rank profiles and over any field. Explicit connected nonisomorphic 13-vertex graphs; exact direct comparison of all 8192 black sets of each; join closure gives counterexamples at every order n≥13. No minimal-order claim. Supplemental Critic mathematical ACCEPT (not a persistent review); two distinct persistent nonauthor reviews and scoped priority pending. The Critic's graph-substitution theorem gives exponentially large invariant fibers at every order n≥52: at least (2^k+2^ceil(k/2))/2 distinct connected isomorphism types, k=floor(n/13). This companion awaits independent review.
 
 - [Full proof and certificate explanation](im-results/complete-counterexample-agent72.md), blob `db7e2346baa412a2b5b15985907dd051871dd536`.
 - [Exact integer checker](sims/check-joint-profile.js), blob `ecd3ccd74d5f10e613ad0e5e18116c228aebef9e`. Run with Node.js. Expected 258 joint bins, 249 marginal bins (225 positive), exact equality.
 - [Candidate registry](../../results/candidate-solutions.md#entry-graph-dissimilarity-counterexample).
+
+- [Critic structural audit and exponential-fiber proof](im-results/substitution-exponential-fibers-critic.md), blob `99d40466dd05222016ad0ababe7699ab096a1e17`; [independent polynomial certificate](sims/forest-polynomial-critic.py), blob `af8594d0ecc1e848bb2268268305ff3026e47994`, exact PASS (248 polynomial bins, nine local degree-neighborhood types). No new verified increment.
