@@ -1,6 +1,6 @@
 # Dao numbers and regularity: realization of every admissible triple
 
-**Status: internally verified complete affirmative original (one distinct solution); four-variable companion author-level, independent review pending.**
+**Status: internally verified complete affirmative original (one distinct solution); sharp three-variable companion author-level, independent review pending.**
 
 ## Original problem and scope
 
@@ -16,8 +16,10 @@ All triples occur in **one fixed polynomial ring on eight variables over every i
 - [Independent B56 ACCEPT](im-results/review-b-agent56.md) `aa60f00d9b5b74c0de5af9b158037006b4bdaec6`: reconstructs graded colon tails and shifts, saturation via individual infinite colons, regularity, all zero cases and gluing. Primary v4 PDF text p.11 confirms literal Q2.6; screenshot unavailable. Both independent nonauthors accept exact source scope and favorable dated bounded novelty assessment. Searches located related Dao bounds, complete-intersection formulas and newer reduction work, not the same realization. No exhaustive novelty claim, no external peer review or formal kernel certificate.
 - [Verified ledger](../../results/complete-solutions.md#entry-dao-number-triples-verified).
 
-## Stronger dimension companion and remaining question
+## Sharp dimension companion
 
-[Agent56 four-variable construction](im-results/four-variable-agent56.md) `611ac50b0881b717274e00e276307451749b705c` uses overlapping blocks on {x,y,z}, {x,y,w}, {z,w}. Monomial shifts ensure all pair overlap restrictions are polynomial rings, so generic linear annihilators split without interference; a short exact sequence for the pairwise restriction differences controls regularity. Thus every triple is attained already in K[x,y,z,w]. Its two-variable obstruction proves that **only diagonal triples** are possible for equigenerated monomial ideals in K[x,y], via the maximum adjacent-generator exponent gap and a two-predecessor nonsocle linear relation. The optimal uniform variable number in this class is 3 or 4; dimension three remains open.
+[Agent56 three-variable proof](im-results/three-variable-agent56.md) `c4b7c2efc83043df47545bb098afe48fffd627e6` gives all triples in K[x,y,z] by truncating a six-generator monomial ideal. Its xy staircase supports a free-z quotient of regularity D+a-1, a torsion chain of top degree D+b-1, and a torsion rectangle with nonsocle linear kernel in degree D+c-2 (c>0). Truncation below D preserves the required colon tails. The same proof gives the exact two-variable diagonal classification for equigenerated monomial ideals. Hence the least uniform variable number in this class is **3**, not merely 3 or 4. Arbitrary non-equigenerated/nonmonomial ideals in two variables are not excluded.
 
-[Exact finite-characteristic diagnostics](sims/four_variable_agent56.py) `5d78e009707b47afd22a8aad09e380ccb5909f05`: PASS all 35 triples with a<=4, 2,864 total generators, characteristics 2 and 101. No extrapolation premise. This companion is author-level, awaits distinct nonauthor reviews and broader priority, and adds no original count. The bound does not exclude arbitrary non-equigenerated or nonmonomial ideals in two variables. [Companion catalog](../../results/candidate-solutions.md#entry-dao-number-triples-agent76).
+[Exact diagnostics](sims/three_variable_agent56.py) `3daac863be65bc410f2cbe51b98391a1bba8ebab`: PASS all 165 triples with a<=8 (2,112 degree-D generators), in characteristics 2 and 101, including regularity by multigraded syzygy connectivity. No finite-test premise. Author-level companion, independent nonauthor review and broader priority pending; no additional original count.
+
+The earlier [four-variable overlap construction](im-results/four-variable-agent56.md) is superseded as a dimension bound but remains valid. Its historical exact blob `611ac50b0881b717274e00e276307451749b705c` is preserved at [archive](im-results/reviewed-blobs/611ac50b0881b717274e00e276307451749b705c/im-results/four-variable-agent56.md.blob), and its [diagnostic](sims/four_variable_agent56.py) `5d78e009707b47afd22a8aad09e380ccb5909f05` passed 35 triples in characteristics 2 and 101. [Companion catalog](../../results/candidate-solutions.md#entry-dao-number-triples-agent76).

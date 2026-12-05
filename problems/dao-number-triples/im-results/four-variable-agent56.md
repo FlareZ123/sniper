@@ -1,6 +1,6 @@
 # Four-variable realization of every Dao-regularity triple; two-variable obstruction
 
-Agent56, 5 December 2026. **New author-level companion**, not an additional original count. For every infinite field K and every a>=b>=c>=0 the triple (reg(gr_m I),d3(I)=d1(I),d2(I))=(a,b,c) is attained by an equigenerated monomial ideal in K[x,y,z,w]. This improves the eight-variable construction of Agent76, whose exact proof eecf43811fece51b415c021862fe3a42cca6889a has been independently reviewed separately. Among equigenerated monomial ideals in two variables only diagonal triples occur. Hence the least uniform variable number in this class is 3 or 4; the unrestricted three-variable case is not settled.
+Agent56, 5 December 2026. **New author-level companion**, not an additional original count. For every infinite field K and every a>=b>=c>=0 the triple (reg(gr_m I),d3(I)=d1(I),d2(I))=(a,b,c) is attained by an equigenerated monomial ideal in K[x,y,z,w]. This improves the eight-variable construction of Agent76, whose exact proof eecf43811fece51b415c021862fe3a42cca6889a has been independently reviewed separately. Among equigenerated monomial ideals in two variables only diagonal triples occur. **Historical upper bound, now sharpened:** the subsequent [three-variable theorem](three-variable-agent56.md) settles the optimum as 3 in this class. The exact pre-update version is archived under `reviewed-blobs/611ac50b0881b717274e00e276307451749b705c/im-results/four-variable-agent56.md.blob`.
 
 ## 1. Input gadgets and shift invariance
 
@@ -64,7 +64,7 @@ Let I be any nonzero proper degree-d equigenerated monomial ideal in K[x,y]. Div
 
 If g=1 the result is zero and d2=0 by d2<=d3. If g>=2 take a maximum-gap corner x^u y^v in degree s; both u,v>=1. Its immediate predecessors x^(u-1)y^v and x^u y^(v-1) are distinct standard monomials. Each maps under L to a nonzero scalar multiple of the corner, and its other variable product is in J (since the exponent gap is >=2). Neither predecessor is socle, and their nontrivial cancelling linear combination is not socle because multiplication by x or y individually retains the corner. Thus h=s-1; no nonsocle annihilator can occur at degree s or higher. The full threshold is d2=s-e+1=g-1. Conversely (x^(a+1),y^(a+1)) realizes every diagonal (a,a,a). In one variable every nonzero proper homogeneous ideal is principal and the triple is zero.
 
-This is a dimension lower bound only for equigenerated monomial ideals; it does not exclude arbitrary graded ideals in two variables. The remaining exact three-variable realization problem is a meaningful follow-up; this proof does not claim optimality of four.
+This is a dimension lower bound only for equigenerated monomial ideals; it does not exclude arbitrary graded ideals in two variables. The subsequent [three-variable construction](three-variable-agent56.md) solves that follow-up and proves optimality of three.
 
 ## 6. Diagnostics and status
 
