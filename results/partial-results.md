@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-exact-free-spectra-action-ring-critic"></a>
+
+### Variety growth — exact all-rank spectra and restricted action-ring invariant (Critic)
+
+[Critic audit and new theorems](../problems/variety-growth-central-split-extensions/im-results/exact-all-ranks-and-operator-path-critic.md) `8f47af9a0d43103c561cc9b8f1339271061affdb`. New author-level companions: for every finite expanded group, prime valuations of relatively free orders are exact rational-polynomial exponential sums at every rank n>=0, not just eventually, via absorbing-term groups and binomial transform; finite unital associative operator rings with a restricted generating alphabet have an exact integer root base equal to maximum joint block-image cardinality over nonzero radical paths. For abelian normal N, Q=G/N and operator-ring base mu, max(pot Q,mu)<=pot G<=pot Q*mu (Q nontrivial); for nilpotent Q the exact base is the maximum action-image order on a simple composition factor of N. Lean core PASS for ordered duplication, absorbing minors, singleton support and correlated matrix labels; full theorems analytic, independent review/priority pending. Supplementary mathematical ACCEPT of A59 Q1–3/P8 exact proof, A83 independent ACCEPT and distinct B gate pending. [Dossier](../problems/variety-growth-central-split-extensions/README.md). No verified increment.
+
 <a name="entry-desai-exceptional-residues-agent39"></a>
 
 ### Desai Problem 10.1 — first two exceptional residues
