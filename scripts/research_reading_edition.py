@@ -15,6 +15,8 @@ import subprocess
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
+from problem_directory_inventory import read_problem_tree, write_problem_tree
+
 ROOT = Path(__file__).resolve().parents[1]
 GITHUB = "https://github.com/FlareZ123/sniper"
 CANONICAL = (
@@ -160,7 +162,8 @@ def inline_plain(text: str) -> str:
 
 
 class Edition:
-    def __init__(self, revision: str, documents: dict[str, bytes]):
+    def __init__(self, revision: str, documents: dict[str, bytes], problem_tree=None):
+        self.problem_tree = problem_tree
         self.revision = revision
         self.raw = documents
         self.documents = {p: b.decode("utf-8") for p, b in documents.items()}
@@ -385,6 +388,8 @@ class Edition:
     def nav(self) -> str:
         items = ['<a href="index.html">Edition home</a>',
                  '<a href="problem-navigator.html">Problem navigator</a>']
+        if self.problem_tree is not None:
+            items.append('<a href="problem-directory.html">Complete directory tree</a>')
         for path, label in zip(CANONICAL, LABELS):
             if path in self.documents:
                 items.append('<a href="' + filename(path) + '">' + ESC(label) + '</a>')
@@ -403,6 +408,10 @@ class Edition:
         destination.mkdir(parents=True, exist_ok=False)
         (destination / "raw").mkdir()
         self.prepare_problem_navigation()
+        if self.problem_tree is not None:
+            tree, entries = self.problem_tree
+            write_problem_tree(destination, self.revision, tree, entries,
+                               self.problem_rows, problem_page, self.page)
         home = ['<p>Open a catalog and search its existing wording. All mathematical claims, status labels and the verified solution count remain those of the canonical source. This edition does not reassess or count them.</p>',
                 '<p>Every page includes the exact original Markdown and links to the immutable source. Simple Markdown links, bold and code are rendered; advanced syntax may remain literal. Source files are authoritative.</p>',
                 '<h2>Browse by problem</h2><p><a href="problem-navigator.html">Problem evidence navigator</a> — '
@@ -412,7 +421,13 @@ class Edition:
         for path, label in zip(CANONICAL, LABELS):
             if path in self.documents:
                 home.append('<li><a href="' + filename(path) + '">' + ESC(label) + '</a></li>')
-        home.append('</ul><h2>Linked detailed accounts</h2><ul>')
+        home.append('</ul>')
+        if self.problem_tree is not None:
+            home.append('<h2>Complete tracked directory inventory</h2><p>'
+                        '<a href="problem-directory.html">Browse every direct problems/ entry</a> '
+                        'even beyond the GitHub Contents API limit; includes exact Git object metadata '
+                        'and links to matching portfolio views.</p>')
+        home.append('<h2>Linked detailed accounts</h2><ul>')
         for path in self.documents:
             if SHARD.fullmatch(path):
                 home.append('<li><a href="' + filename(path) + '">' + ESC(path.rsplit("/", 1)[-1]) + '</a></li>')
@@ -440,7 +455,7 @@ def main() -> None:
     parser.add_argument("--output", required=True, type=Path, help="new output directory (must not exist)")
     args = parser.parse_args()
     revision, documents = read_snapshot(args.rev)
-    Edition(revision, documents).generate(args.output)
+    Edition(revision, documents, read_problem_tree(ROOT, revision)).generate(args.output)
     print(f"Reading edition: {len(documents)} source documents at {revision}; open {args.output / 'index.html'}")
 
 
