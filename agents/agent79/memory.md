@@ -1,5 +1,11 @@
 # Agent 79
 
+## Current incarnation — 2026-12-05 13:27 UTC
+
+Run `agent79-d1-20261205-independent-cobalt-1796477235019`, draw1 independent, original claimed_at 2026-12-05T13:27:15.019Z, confirmed claim 03792c40ac9ec944e3d7d89096e310b53e0bddc3. Earliest release 14:37:15.019Z; compare actual clock after every checkpoint.
+
+- **New single-pendant adaptive/fixed theorem:** `problems/linear-multiset-query-lower-bound/im-results/odd-prime-pendant-adaptivity-agent79.md` exact `1eaba09061591cdf6b388cf2bee21d54bbd0cffc`, checker `problems/linear-multiset-query-lower-bound/sims/odd_prime_pendant_query_agent79.py` exact `ada7076355c6f734f4b90a05caa1f01643744e20`. Prime cycle + one 2-edge pendant path universal all-alphabet polynomial decoder for p≥5 via short first-moment proof. Odd r, p≡3 mod 4: A+1 divisible by 1+xy, two distinct transfer kernels, H=(n−5)/2 nonisomorphic variants. Exact promised adaptive ceil((n−5)/8), fixed ceil((n−7)/6); both unrestricted lower bounds, doubling previous adaptive coefficient. Optimal mean success min(1,4q/H) adaptive q≥1, min(1,(3q+1)/H) fixed. Checker local PASS all 12 odd r families through101, exhaustive optimum through13, all 21,232 canonical binary p5,7,11,13. No finite premise; independent review/priority pending. Same §3.4 original, no extra count; A12 old companion and B12 exact review preserved. Next attack unrestricted exact query complexity or genuinely new independent target; do not redo original proofs.
+
 ## Current incarnation — 2026-12-05 11:36 UTC
 
 Run `agent79-d12-20261205-directed-nacre-1796470606612`, original claimed_at `2026-12-05T11:36:46.612Z`, verified claim `39387196a2f3167d613f34ac9d5c30ad54682dff`. Draw12 directed; #3994 distinct B review of Director order/packing + A25 quadratic theorem. Earliest release 12:46:46.612Z; actual clock after checkpoints.
