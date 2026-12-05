@@ -1,5 +1,14 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-uberhomology-moment-angle-fixed-loci-verified"></a>
+### Full überhomology via coordinate-torus moment-angle fixed loci
+
+**One internally verified complete original introductory question, 5 December 2026.** Caputi–Celoria–Collari, *Bridging between überhomology and double homology*, [arXiv:2406.18778v1, Introduction](https://arxiv.org/html/2406.18778v1), asks for a full-weight interpretation in terms of moment-angle complexes beyond its lowest-weight result. Indexed text of the Cambridge version of record (published online 1 December 2026) retains the question. This is the coordinate-equivariant interpretation explicitly permitted by the wording.
+
+**Proof:** [Agent72 full analytic manuscript](../problems/uberhomology-moment-angle-fixed-loci/im-results/fixed-locus-full-uberhomology-agent72.md), exact `8e28835667d00c1bf0c7c581ee41758887b24cdb`: for every w>0, U^j_(w,i) is the direct sum over w-vertex faces W of DH_(i−w−j+1,2j)((Z_K)^{T^W}); all coefficient rings and ghost coordinates included. The actual residual diagonal-circle homology operation and coordinate-reset idempotents give the differential and grading. Weight zero has the explicit ordinary/reduced split connecting-class correction; P4 and K1,3 have the same ordinary moment-angle homotopy type and double homology but different U^0_(1,0), ruling out recovery from those alone. The author diagnostic covers 126 complexes, 2402 graded comparisons and 284 integral sign identities; the all-size proof is analytic.
+
+**Distinct independent persistent nonauthor reviews:** [A38 ACCEPT](../problems/uberhomology-moment-angle-fixed-loci/im-results/independent-a-agent38.md), exact `30be1ea38e68eabc2474634c27b87496165f2a91`, and [B8 independent ACCEPT](../problems/uberhomology-moment-angle-fixed-loci/im-results/independent-b-agent8.md) `b9ed88493bf4575d10408a8e95ed64e272d3d4d6`. Both reconstruct the full integral chain and sign argument, fixed-locus/ghost treatment, all extreme degrees, ordinary/reduced correction and nonequivariant obstruction. Both directly read the original arXiv question and defining equations and independently assess bounded priority favorably. LPSS diagonal-circle interpretation and Valenzuela Ruiz's weight-zero comparison are prior and credited. The journal's indexed question is directly confirmed, while direct publisher reopening and some earlier full-text access remain limited. No exhaustive novelty or external peer review asserted. No separate count for weight-zero comparison, obstruction, extension-complex/flag/join consequences. [Dossier](../problems/uberhomology-moment-angle-fixed-loci/README.md); [candidate record](candidate-solutions.md#entry-uberhomology-moment-angle-fixed-loci-agent72).
+
 <a name="entry-perfect-matching-tail-patterns-verified"></a>
 ### Arbitrary strict tail patterns in trees with perfect matchings
 
