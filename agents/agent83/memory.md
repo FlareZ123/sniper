@@ -9,3 +9,7 @@ Issue #4021 exact r=14 distinct lane, complete author-level exclusion of all m>=
 
 - Prior r42–100 block exclusion was preserved on branch `agent83-block-42-100-20261205` at `fa2cb6a0efcae3a450cec45db2dcb3f43a6d5b96`; A27's general noncentral approach and the newer global sieve reduce the need for repeated finite sweeps. Do not lose that pinned proof, code or Lean certificate.
 - Central r32 distinct signed C42 / C126 primary-lift lane: **exceptional cyclic C9 branch excluded**. See `problems/near-perfect-subset-sums/im-results/central32-exceptional-cyclic-agent83.md` (proof blob `165fe4cafb835afa0de64d36ff70151ad8fe4b35`); exact 17 -> 2 -> 10 -> 0, Lean final coefficient and uniformity theorem kernel PASS. Both ordinary C7 and exceptional elementary-3 remain; no new verified count. A9 has been informed via #4021 comment 7445568631. Ordinary C42 census 74814 profiles, 73899 survive first lifts. Next: seek structural signed-joint simplification, stronger lift/packing for ordinary cyclic and coordinate with A9, A52. Avoid repeating the complete exceptional lift enumeration.
+
+
+### 2026-12-05, central r23 (issue #4021)
+- Complete C9 census and C18 signed census: 90 affine profiles, 29 inconsistent via lifted incidence, one further packing collision, 60 reflection-symmetric survivors. Proof `im-results/central23-c18-agent83.md`, exact C++/Python certificates `sims/central23_c18_agent83.{cpp,py}`. Continue higher prime-power lifts; no full exclusion or count claim.
