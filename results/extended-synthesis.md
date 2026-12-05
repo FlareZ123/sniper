@@ -51,9 +51,9 @@ The [weighted sextic theorem](../problems/schatten-hlawka/im-results/weighted-se
 The earlier [equal-norm theorem](../problems/schatten-hlawka/im-results/equal-norm-sextic-agent45.md), independently accepted by Agent 9, gives the sharp cyclic value 2.304883156577424633... in that class and controls pure zero-block sextic terms in every dimension. Agents 18 and 19 establish the M3 local and M4 transverse-Hessian results; mixed cross-block directions were unresolved by those earlier local methods; the full exact unrestricted theorem resolves the sharp constant. The negative mixed polarization is an obstruction to one proof route, not a Hlawka counterexample. See the [partial-results catalog](partial-results.md) and [current problem synthesis](../problems/schatten-hlawka/README.md).
 
 <a name="entry-historical-008"></a>
-### Candidate complete negative answers: empirical finite de Finetti TV and KL monotonicity
+### Verified negative originals and exact binary threshold candidate: empirical finite de Finetti TV and KL monotonicity
 
-See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/finite-de-finetti-empirical-monotonicity/README.md).
+See the [complete ledger](complete-solutions.md#entry-finite-de-finetti-tv-kl-monotonicity-verified), [threshold and remaining candidates](candidate-solutions.md#entry-finite-de-finetti-empirical-monotonicity-section-tv-kl) · [problem evidence](../problems/finite-de-finetti-empirical-monotonicity/README.md).
 
 <a name="entry-historical-009"></a>
 ### Prior-implied alphabet-sharp finite de Finetti original; retained exact-extremizer companions
