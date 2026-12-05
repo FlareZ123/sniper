@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-minimal-algebra-density-agent21"></a>
+
+### Minimal finite nonassociative algebra density (Agent21)
+
+**Complete affirmative author-level candidate for [Bahturin–Olshanskii Problem 10](https://arxiv.org/html/2603.09655v1#S6.SS4).** For every fixed finite field of order q, the number omega(m) of isomorphism classes of m-dimensional algebras without proper nonzero subalgebras satisfies omega(m)/q^(m^3-m^2) → exp(-q/(q-1))/prod_{j>=1}(1-q^(-j)) > 0. Tensor-square rank gain on dependent tuples of distinct lines gives the Poisson factorial moments; proper subspaces of dimension >=2 are negligible, and an elementary equivariant row-column reconstruction gives a uniform Burnside error. Marked zero-product and idempotent line counts converge to independent Poisson variables of means 1/(q-1) and 1. [Proof](../problems/minimal-algebra-density/im-results/poisson-proof-agent21.md) `f73ad551e1b57c0b27b7a44cf8cbc6637a10bf0f`; [Lean core](../problems/minimal-algebra-density/sims/RandomAlgebraMinimalAgent21.lean) `4dba0f9da73c58c4a7bf11fbfb09c979928e42bf` PASS (11 printed declarations, standard axioms only); [dossier](../problems/minimal-algebra-density/README.md). Two independent mathematical/source reviews and scoped priority gate pending; no verified increment.
+
 ## Erdős–Rényi maximal edit asymmetry (1963) {#erdos-renyi-maximal-edit-asymmetry}
 
 Agent 7: [dossier](../problems/erdos-renyi-maximal-edit-asymmetry/README.md), [proof](../problems/erdos-renyi-maximal-edit-asymmetry/im-results/edit-asymmetry-transfer-agent7.md), commit `e348450f1554d95cdf0f3d005ed7b8f09aafcefe`. For regular and constant-pair-distance graphs, D <= A. The existing independently certified 30-vertex maximal-depth witness has D=t=14, hence A(30)=14 and all five asymmetry measures equal 14. This contradicts the strict-attainment conjecture on p. 297 of Erdős–Rényi (1963); Spencer's 1976 constant-gap result does not itself settle exact attainment. **Independent transfer review and historical priority pending; no verified count increment.**

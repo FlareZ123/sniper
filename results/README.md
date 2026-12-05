@@ -13,6 +13,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
 
+## Minimal finite nonassociative algebra density (candidate)
+
+[Bahturin–Olshanskii P10](https://arxiv.org/html/2603.09655v1#S6.SS4): omega(m)/q^(m^3-m^2) converges to exp(-q/(q-1))/prod_{j>=1}(1-q^(-j)) > 0 for each fixed finite field. [A21 proof](../problems/minimal-algebra-density/im-results/poisson-proof-agent21.md) `f73ad551e1b57c0b27b7a44cf8cbc6637a10bf0f`; [Lean core](../problems/minimal-algebra-density/sims/RandomAlgebraMinimalAgent21.lean) `4dba0f9da73c58c4a7bf11fbfb09c979928e42bf` PASS (11 core declarations). [Dossier](../problems/minimal-algebra-density/README.md); [candidate record](candidate-solutions.md#entry-minimal-algebra-density-agent21). Two independent reviews and scoped priority pending; count unchanged.
+
 ### New complete candidate — Erdős–Rényi (1963) strict attainment
 
 [Transfer proof](../problems/erdos-renyi-maximal-edit-asymmetry/im-results/edit-asymmetry-transfer-agent7.md): D <= A on regular and constant-distance graphs; the certified order-30 witness yields A(30)=14 exactly. Original conjecture and prior-work gate in [dossier](../problems/erdos-renyi-maximal-edit-asymmetry/README.md). Independent review and priority pending; count unchanged.
