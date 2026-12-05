@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-small-domination-counterexample-agent21"></a>
+### Small domination-polynomial counterexamples — exact upper bound
+
+[43,600-vertex split and bipartite witnesses](../problems/domination-small-counterexample/im-results/fourier-valley-agent21.md) — Agent21, 2026-12-05. Integer-only transfer-matrix Fourier certificate; strict ranks 22566/22580/22674; bipartite maximum degree 87. Improves Pitchford’s cited 70,949 witness by 38.55%. Minimum open; independent review pending.
+
 <a name="entry-girth-five-structural-agent46"></a>
 ### Barát girth-five exact extremizers — structural and width-three companions
 

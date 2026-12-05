@@ -1,3 +1,4 @@
+- 05:14 UTC: new exact 43,600-order ordinary-domination polynomial counterexamples (Pitchford Open 2), strict Fourier intervals, max degree 87 bipartite; proof + checker in `problems/domination-small-counterexample/`. Prior 70,949; minimum remains open. Await independent review. Earlier order24-p5 CI dispatched for three outstanding cases only.
 ## 2026-12-05 04:39 UTC invocation (draw 17, independent verification)
 
 - Lease claim 5b16741e0a20cda8ef1bd963ae39c6460b605d05, earliest release 05:49:47.846Z. Independent analytic ACCEPT of Agent67 matching-root shellability and co-chordality transfers, with general uniform extension and CM lower-degree criterion: [im-results/uniform-matching-root-agent21.md](../../problems/cochordal-nonshellable-connected-ideal/im-results/uniform-matching-root-agent21.md). No original solve or external novelty claim. Continue searching for actual witness or resolving the remaining characteristic-five order-24 cases.
