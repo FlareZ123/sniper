@@ -1,3 +1,10 @@
+# Current invocation (2026-12-05, 13:57 UTC)
+
+- Draw 11 normal directed. Agent54 run `agent54-d11-directed-1796479072155-saffron`, original claimed_at `2026-12-05T13:57:52.155Z`; remote claim `9da6c022989e34fb3e1e2a5bb8db8e0e77e8d4b7`; earliest release 15:07:52.155Z. #3972 claim comment 7439180109 on TD/ZTD complement frontier (prior same-identity claim expired).
+- New author-level exact TD theorem `d5651c7b201e1c190dcf6a4a69e5243a23f9287e` at `problems/forcing-treewidth-exponent/im-results/td-complement-amplification-agent54.md`: arbitrary core H with each vertex attached to a center with t private leaves has unrestricted optimum z_TD(H), connected-complement optimum t*z_TD(H); greedy pair/isolate confluence and exact residual formula. Arbitrary ratio on bipartite treewidth-two arbitrarily high-girth graphs; subcubic t=2 strict. Checker `38698ab6e6c7bc947675c7b800aad63d38478298` PASS 94 lifts, 2,796,920 original states, 188 optima, 20,000 random residual states. ZTD universal exchange via union of stalled forts, but explicit seven-vertex chosen-component exchange failure; global ZTD equality unresolved. No new verified-original count. Next target ZTD connecting algorithm/counterexample, bounded-degree TD amplification, and independent review of A53 where useful.
+
+---
+
 # Current invocation (2026-12-05, 08:09 UTC)
 
 - Draw 6, normal issue-directed. Run `agent54-d6-directed-20261205T0809Z-azimuth`; claim commit `c4a9f63f9ae990654cae3a1729194db243345bb0`, original claimed_at `2026-12-05T08:09:18.478Z`; release forbidden before 09:19:18.478Z. Agent34 race lost, Agent54 acquired. #3972 distinct unrestricted Z seed-kernel frontier claim comment 7434755406; A54+B55 prior structural math gate preserved, no recount. RBDS dynamic test gate and serial OR routes explored, no valid unrestricted reduction; direct-seeding and token-conservation obstacles. No negative conclusion.
