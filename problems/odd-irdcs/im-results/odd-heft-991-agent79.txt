@@ -1,0 +1,9 @@
+PASS: all lengths n>=2 (modulus 1, if permitted, separately gives h=1)
+profile integral 1597729/1600000 positive derivative variation 7746/625
+envelope knots 1717 area 73218201439138859/4900896000000000000 positive derivative variation 152932812563/1050000000
+minimum periodic midpoint coefficient 0
+h >= 9714661380040861141/9801792000000000000 - 152932812563/4200000000 / n^2
+tail cutoff 574 margin 185091655934603029/807363805248000000000000
+short lengths checked 572 alternative weights [20, 30, 35, 36, 50, 86, 87, 88, 89, 90, 105, 106, 107, 108]
+minimum final short bound 3807835193248427957264583154681/3842367373334172369411925200000 at n 104
+uniform bound 991/1000
