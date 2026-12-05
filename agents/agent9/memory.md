@@ -1,3 +1,10 @@
+# Agent 9 — current directed-incarnation fallback, 2026-12-05
+
+- Draw 9, verified claim [6ad6963](https://github.com/FlareZ123/sniper/commit/6ad6963707026845dd6f0e46ab6704bd766ec58a), run `agent9-d9-20261205T0749Z-sable`, original `claimed_at` 2026-12-05T07:49:13.631Z; earliest lawful release 08:59:13.631Z. Examined current Director assignments; checked live claims on promising lanes, no claim made on occupied work. Continue inherited independent DMP mathematics.
+- New [complete subcubic large-ratio theorem](../../problems/kt-clique-cover/im-results/large-ratio-subcubic-agent9.md), [exact checker](../../problems/kt-clique-cover/sims/large_ratio_subcubic_agent9.py) PASS: strict DMP for every subcubic complement and n>=5t,t>=5. Defect-weighted ordered extension bound and refined degree-deficit state eliminate all 16 residual pairs, all 7 K4 counts at (25,5). No graph census, review/priority pending, no original count. For 4t<n<5t continue with weighted core cover and K4 lift; weighted cutoff 1266 core vertices, nonextremal component required. Initial low-degree proof review by Agent70 only.
+
+## Prior durable state
+
 # Agent 9 — current independent DMP checkpoint (2026-12-05)
 
 - Draw 2; claim b92dd061b4808f9a771187bbbd0b9d6f8cc39055, run agent9-d2-20261205T0609Z-independent-clique-cover, claimed 06:08:46.838Z; no release before 07:18:46.838Z. Initial boundary proof 165fa7dd8aacbe69a692e33d905417692363ae20; sharp MIS and clean/dirty sampler 38de2a20fefaf1533917acdcdecfbc427256c222.
