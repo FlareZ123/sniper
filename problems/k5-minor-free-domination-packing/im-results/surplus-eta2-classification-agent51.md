@@ -158,3 +158,35 @@ For any given zero endpoint pair {y1,y2}, there cannot be three distinct surplus
 Each allowed zero endpoint pair therefore supports at most two zero stars. If no pair is used, z=0 and the left side of (2) is at least 12, exceeding eight. If only one pair is used, z<=2 and the left side is at least nine, still exceeding eight. If two pairs are used, z<=4 and the left side is at least six; but the certificate forces d>=4, so the right side is at most four. All cases contradict (2).
 
 This completes the H9 exclusion for a>=13,D<=11. The former 1,054 local failures are genuine obstructions to the one-center local relaxation but cannot occur at every surplus center of a minimum residual in this degree range. No original-solution count increment; the loss-one and separator alternatives at eta=2 remain. The profile assertions and overlap correction are the key independent review obligations.
+
+## 7. Elimination of the one-separator, one-slack-one component case
+
+Assume a>=13, D<=11, eta=2, u=T=1, Delta=0. Write the barrier as {w} and K-w as i isolated vertices, t pentagons and one odd factor-critical slack-one graph H of order 7 or 11, with alpha A=3 or 4. Thus i+t=c-2 and i+2t+A=a, giving i=2c-a+A-4 and c>=7. If w touches a pentagon the separator absorption theorem applies (c>=4). Hence assume it does not. Write r for the number of isolated vertices adjacent to w.
+
+If r>=2, then c>=8. For each of these r isolated vertices y, every surplus center c0 must fail the isolate-plus-separator absorption via y: otherwise cover w and y with their common center and absorb all other assigned private marks through their universal components (the slack-one H is universally absorbable by Agent52's uncapped certificate). As in the two-isolate charge theorem, each such y costs at least 11 units of Wgt in its closed original neighborhood. These neighborhoods are disjoint, since the isolated marks form a packing. The sum >=22 contradicts Wgt<=4D-24<=20.
+
+If r=0, w must meet every maximum independent set of H (otherwise adjoin w to a maximum packing of K-w). Thus H+w is connected triangle-free planar with alpha A. For H11 this would have order 12 and alpha 4, violating the strict triangle-free planar independence bound. For H7 an exact small check generates all five factor-critical order-7 triangle-free planar graphs of alpha 3 and tests all nonempty independent neighborhoods of w that meet every maximum independent set, retaining planar extensions. There are zero such extensions.
+
+If r=1, denote the adjacent isolated mark by y. If w has no H-neighbor, K has separate components K2 and H; their universal absorption lemmas, together with the isolate and pentagon lemmas, save a surplus center. Otherwise the entire exceptional component is F=H+w+y, with y a leaf, order 9 or 13 and alpha A+1. Its clique cover number is theta=(|F|+1)/2: match wy and a near-perfect matching of H, and use one singleton. All other components of K are isolates and pentagons. As alpha(K)=a, every outside target is universal for some component. Assign every private mark of a chosen surplus center to one such component. If its F-group is absorbable, the other component lemmas save that center. Therefore every surplus center must give an actual failed F-group.
+
+The same joint checker of Sections 5–6 handles F, with only the factor-criticality assertion disabled (its absorption tests require theta, not factor-criticality). The extended exact generator, blob 78a86d0d7c2764abb4b754cadb953db0de74ba3c, generates H and adds w with a nonempty independent neighborhood and the leaf y; it tests planarity and deduplicates isomorphic extensions. The order-9 family has 46 types and the order-13 family 11. The extended C++ checker, exact locally executed blob 4fc9dd61335673b969a29aac7b046c6e2ade856d, gives:
+
+| F order | Types | Masks | Patterns | Self patterns | Groups | Relaxed failures | Joint failures |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 9 | 46 | 1,058 | 80,863 | 31,073 | 519,434 | 93,819 | 521 |
+| 13 | 11 | 1,035 | 290,550 | 79,817 | 1,231,589 | 0 | 0 |
+
+For F9, all 521 surviving realizations have all star vertices outside W. The verified potential inequalities are: if m=9, corrected phi=phi+l2a/2 <=-3/2; if m>=10, d>=1 and corrected phi<=-1. The proof of the global overlap correction from Section 6 applies unchanged. Since i>=1, A=3 implies c>=8. The base potential W is 36-2m-d. In the first case eight stars cost at least 12, more than the Euler allowance 28-2m-d<=10. In the second case eight stars cost at least 8, more than the allowance <=7. Thus neither F9 nor F13 can obstruct every surplus center.
+
+Replay from this directory (same C++17/Boost and Python/NetworkX requirements):
+
+    python3 surplus_eta2_neartight_graphs_agent51.py 7 separator 0 > noiso.txt
+    python3 surplus_eta2_neartight_graphs_agent51.py 7 separator 1 > sep9.txt
+    python3 surplus_eta2_neartight_graphs_agent51.py 11 separator 1 > sep13.txt
+    g++ -O3 -std=c++17 surplus_eta2_joint_absorption_agent51.cpp -o /tmp/eta2joint
+    /tmp/eta2joint 9 0 100000 separator < sep9.txt
+    /tmp/eta2joint 13 0 100000 separator < sep13.txt
+
+The no-isolate output is empty. The locally executed generation of H11 used its unique tight path-diamond type; the committed generator equivalently generates the complete family by the induced-prefix algorithm, and asserts the exact type counts. No randomness or finite host-order bound is used.
+
+**Conclusion:** for a>=13, D<=11, eta=2, only (i) loss-one, u=0,Delta=1 and (ii) two separators, u=2,T=Delta=0, remain. All positive-slack exceptional component cases have been eliminated. The full problem remains open.
