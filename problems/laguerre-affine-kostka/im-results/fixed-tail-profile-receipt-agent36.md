@@ -67,3 +67,25 @@ Both pass: (8,8,1,1) 421 types x 81 profiles = 34101 polynomial obligations, 230
 At a=(5,5,5,1,1,1), squarefree content, the degree-two procedure finds a negative endpoint value -21524735232, at A=5, ordered node index 34 (zero-based). This is an exact failure of a sufficient condition, not a negative cubic moment. The degree-three spline procedure passes all intervals and lower moments for that content.
 
 No unrestricted solution, external novelty, or independent review is claimed.
+
+## Final same-invocation expansion (uniform pure-cubic checker)
+
+The identical published checker, with content pruning enabled, certified 66 more distinct lower tails, all unrestricted first heights and cubic powers. No code change. Every polynomial passed at the initial shifted Newton basis; no further shifts or additional integer checks. Every content reached a content-specific orthant leaf. Previously certified (9,9,1,1) is not recounted.
+
+| h | b | new pairs | content types | unsafe profiles | polynomial obligations |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 9 (c=3..8) | 6 | 2046 | 265 | 26891 |
+| 2 | 10 | 8 | 3769 | 482 | 75477 |
+| 2 | 11 | 9 | 5273 | 623 | 116938 |
+| 2 | 12 | 10 | 7181 | 788 | 174520 |
+| 2 | 13 | 11 | 9560 | 978 | 252336 |
+| 3 | 6 | 4 | 1141 | 203 | 20196 |
+| 3 | 7 | 5 | 2014 | 305 | 39947 |
+| 3 | 8 | 6 | 3326 | 436 | 72415 |
+| 4 | 5 | 3 | 906 | 184 | 24009 |
+| 4 | 6 | 4 | 1793 | 298 | 51691 |
+| total | | 66 | 37009 | 4562 | 854420 |
+
+All ranges other than c=3..8 use 3<=c<=b. Largest unsafe total mark count 193. Reproduce with --cubic-only on each lower tuple (b,c,1 repeated h times). Balanced (12,12,1,1) used content-index chunks [0,400), [400,800), [800,1168); balanced (13,13,1,1) used [0,120), [120,260), [260,500), [500,1440). All chunks completed and cover exactly the content domain, with profile counts counted once per tail. Incomplete timeout attempts excluded. Other pairs were completed as full runs. All 66 expected distinct tails, 37009 types, and 854420 polynomial obligations covered.
+
+Final range: h=1 or 2 with b<=13, h=3 with b<=8, h=4 with b<=6, unrestricted A and all affine factors. The exact unit-tail lift gives at least one mark >=width-2 for b<=13, >=width-3 for b<=8, >=width-4 for b<=6 at arbitrary longer tails. Independent review and scoped external priority pending.
