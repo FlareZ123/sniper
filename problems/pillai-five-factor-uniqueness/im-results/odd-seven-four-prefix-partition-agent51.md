@@ -10,7 +10,7 @@ Suppose n has seven distinct odd prime factors p1<...<p7, n divides P(n)+1, c=(P
 * hi as the largest integer not exceeding floor((12B-1)/D) with B(2hi-1)^3<cA hi^3;
 * W=hi-lo+1.
 
-Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. For the remaining 2,706 eligible four-prefixes of width >1000000, every fifth prime q with (D/2)*q>=4B is now excluded by the exact upper-half theorem below; the lower-half and normalized CRT/factor hybrids below further restrict the branch to the explicit residual bands at the end, closing 166297/167455 four-prefixes in total.
+Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. For the remaining 2,706 eligible four-prefixes of width >1000000, every fifth prime q with (D/2)*q>=4B is now excluded by the exact upper-half theorem below; the lower-half and normalized CRT/factor hybrids below further restrict the branch to the explicit residual bands at the end, closing 166368/167455 four-prefixes in total.
 
 ## Exact reduction
 
@@ -149,10 +149,38 @@ For direct H mod w, when w fits u64, the exact base-2^64 long division iterates 
 
 The fifteen disjoint CRT bands cover 2,714,415,054 raw q positions and 129,761,561 compatible q, with 125,016,165,175 raw direct positions reduced to 19,265,799,097 tests and 2,001,235,581,991 raw sum positions reduced to 1,065,347,445 tests; zero integral pairs. Together with the complete R<=1 near pole (71,662 raw, 4614 compatible q) and earlier bands, **166297/167455 four-prefixes are fully closed**, retaining just the known witness. The wide-prefix raw residual is 5,936,793,387 of 27,389,104,313, i.e. 78.33% of that original width eliminated; 1,058,168,138 additional compatible q excluded.
 
-Current exact residual, all 1158 still-open prefixes have W>1000000:
+Residual before the partial-factorization extension below, all 1158 then-open prefixes have W>1000000:
 * 1<R<=1000: 0<d/B<1/8192 (1116 prefixes).
 * 1000<R<=10000: 0<d/B<1/256 (32 prefixes).
 * 10000<R<=100000: 0<d/B<1/4 (8 prefixes).
 * R>100000: 0<d/B<2 (2 prefixes).
 No n cutoff. The p_min=17 branch is not fully solved, and neither are p_min=11,13 or c=106,p_min=3. Author-level companion, no original-count increment.
 
+
+## Certified partial-factorization and two complementary divisor progressions
+
+The next exact subdomain is the previously untouched near-pole band 1<R<=10, 0<d/B<1/8192.
+
+**Lemma (partial-factor divisor coverage).** Suppose d is positive odd, gcd(b,d)=1, H=(b²-de)/4>0 is an integer and e=(b+1)/2. Put r=-b/2 mod d, L=(d*x0-b)/2 and U=floor(sqrt(H-1)). Any ordered odd terminal pair gives a divisor w of H in [L,U] with w=r mod d, and its complementary divisor H/w is also r mod d, since H=r² mod d and r is a unit. Let H=S*N with S an arbitrary exactly certified product of prime powers and N an arbitrary positive cofactor, not assumed prime or coprime to S. Every divisor w of H can be written w=u*v with u|S and v|N: allocate each prime exponent of w first to S up to its multiplicity in S and then to N. Enumerate all u|S from the certified factor list. For each u set l=max(1,ceil(L/u)), h=min(N,floor(U/u)); skip l>h. Every possible v lies in [l,h] with v=r/u mod d. Equivalently v'=N/v lies in [ceil(N/h),floor(N/l)] and v'=r/(S/u) mod d. Both intervals have exactly known arithmetic-progression lengths; scan the shorter, checking divisibility of N and reconstructing w, H/w, x=(b+2w)/d and y=(b+2H/w)/d. The scan is complete regardless of the quality of the factor search. If an imposed scan cap is exceeded, explicitly mark that task unresolved. This differs from a full-factor-or-raw-scan method: small certified factors shrink or eliminate the remaining divisor progressions, and no assertion about N's primality is needed.
+
+**Pocklington certificate.** To certify a proposed prime m, it suffices to find a certified prime product F dividing m-1 with F²>m and, for every distinct prime p|F, a base z with z^(m-1)=1 mod m and gcd(z^((m-1)/p)-1,m)=1. For each prime divisor ell of m, the order of the corresponding z modulo ell has the full p-adic exponent of m-1. Thus F divides ell-1 and ell>sqrt(m); m cannot be composite. Recursive certification decreases the integer, with exact trial division or sieve at the base. Probable-prime tests and bounded rho are search only; failure to certify a cofactor does not cause rejection.
+
+**Execution.** [Exact prefix census](../sims/pillai_odd_near_prefix_agent51.cpp) blob `92cf5a3d3fbd441834b6c08657519ff9c6d09c07` independently reproduces all 167455 eligible four-prefixes, 2706 wide prefixes and 1158 with R>1. [Deterministic manifest driver](../sims/pillai_odd_near_driver_agent51.py) uses a complete segmented sieve and exact compatibility tests. [Partial-factor terminal checker](../sims/pillai_odd_near_partial_agent51.cpp) exact blob `be2f3240488660561f95024e5b45f9f3938f43e1` uses GMP integers throughout terminal arithmetic and scans all certified S divisors. Compile and execute:
+```sh
+g++ -O3 -std=c++17 pillai_odd_near_prefix_agent51.cpp -o nearprefix
+./nearprefix > prefixes.txt
+python3 pillai_odd_near_driver_agent51.py prefixes.txt 1 10 8192 > tasks.txt
+g++ -O3 -march=native -std=c++17 -fopenmp pillai_odd_near_partial_agent51.cpp -lgmpxx -lgmp -o nearpartial
+OMP_NUM_THREADS=4 ./nearpartial 100000 200000 < tasks.txt > terminal.out
+python3 pillai_odd_near_driver_agent51.py prefixes.txt 1 10 8192 terminal.out
+```
+The exact 767 prefixes have raw width 84929, compatible fifth primes 5211. The executed terminal run excludes 2857 by complete factorization and 2 by partial-factor progressions; 2352 remain explicitly unresolved. No integral pair or error. Total 328198 progression tests, of which 62877 are on the two completed partial-factor tasks. Input SHA256 `1c695814cce91df953156c77b8a5e8746dc39166073abb673ddacac922a285a1`; output SHA256 `597fdba063bcf4c8b3d1e98cec517729524ed8d6e439cd6b9109ad5e7a28c410`. This closes 71 further whole prefixes, including 7 with no compatible q, and removes 4798 raw positions from the whole-prefix residual. There is no n cutoff or arbitrary terminal-prime bound. The exact unresolved q manifest is obtained by selecting status 0 rows from terminal.out; no capped or unproved task contributes to exclusion.
+
+**Current residual:** 166368/167455 four-prefixes fully closed (sole known witness), 1,058,170,997 additional compatible q excluded among the 2706 wide prefixes, and raw width at most 5,936,788,589 across 1087 still-open prefixes (the raw bound retains already excluded q in partially closed prefixes).
+* 1<R<=10: 696 prefixes, exactly 2352 unresolved compatible q in 0<d/B<1/8192, identified by the manifest above.
+* 10<R<=1000: 349 prefixes, 0<d/B<1/8192.
+* 1000<R<=10000: 32 prefixes, 0<d/B<1/256.
+* 10000<R<=100000: 8 prefixes, 0<d/B<1/4.
+* R>100000: 2 prefixes, 0<d/B<2.
+
+No full p_min=17 solution or original-count increment. Author-level computational evidence; independent persistent review remains outstanding.
