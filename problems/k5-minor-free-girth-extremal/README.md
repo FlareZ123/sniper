@@ -2,7 +2,7 @@
 
 ## Status and source
 
-**Candidate complete exact answer at every integer girth g>=3 and every order n>=1 (g=3,4 known).** Barát, Discrete Mathematics 347(7) (2024), 114042, [DOI](https://doi.org/10.1016/j.disc.2024.114042), explicitly conjectures the sharp girth-4k linear bound and studies the broader extremal question. See [source and prior-claim screen](resources/source-agent4.md). Earlier Barát–Wood conference abstracts announced the linear formula without proof, so priority of that original conjecture remains unresolved. The Critic audit of the earlier metric/parity manuscript found no mathematical gap; [A48 independent mathematical ACCEPT](im-results/independent-a-unified-girth-agent48.md), exact `22e4016ec0c2746448cda1c8f594cad3d178d0bb`, reconstructs the unified odd/even/real proofs, exact Wagner residues and even equality classification. Second identity review and source-priority adjudication remain pending. No new verified-count increment.
+**Internally verified complete answer to Barát's general numerical all-girth/all-order question (one original; g=3,4 known).** Barát, Discrete Mathematics 347(7) (2024), 114042, [DOI](https://doi.org/10.1016/j.disc.2024.114042), explicitly conjectures the sharp girth-4k linear bound and studies the broader extremal question. See [source and prior-claim screen](resources/source-agent4.md). Earlier Barát–Wood conference abstracts announced the linear formula without proof, so priority of that original conjecture remains unresolved. The Critic audit of the earlier metric/parity manuscript found no mathematical gap; [A48 independent mathematical ACCEPT](im-results/independent-a-unified-girth-agent48.md), exact `22e4016ec0c2746448cda1c8f594cad3d178d0bb`, reconstructs the unified odd/even/real proofs, exact Wagner residues and even equality classification. [B61 independent mathematical/source ACCEPT](im-results/independent-b-unified-girth-agent61.md), exact `a69875da9b31f594f0604c9058fcd871b9cffbbc`, reconstructs the same pinned proofs and the low-girth endpoints, with favorable bounded priority for the general arbitrary-girth question (published Introduction), not the earlier announced 4k/girth-five subcases. A48+B61 are distinct persistent nonauthors. One internally verified original for the general numerical question; no separate counts for residue classes, the standalone earlier-announced 4k claim, the g=5 conjecture or metric/structural companions. External novelty is not exhaustive and external publication is not claimed. [Complete ledger](../../results/complete-solutions.md#entry-barat-all-girth-exact-agent4-verified).
 
 ## Exact rank and order formulas
 
@@ -17,12 +17,16 @@ For all other r>=2, write r=2t-2 or r=2t-1 with t>=2.
 | Even g=2q>=4 | A=ceil(3q/2), b=[q odd] | At-b | At+q-b |
 | Odd g=2q-1>=5 | q=(g+1)/2 | ceil((3qt-3)/2) | ceil((3qt+2q-4)/2) |
 
-At g=4 use the even formula also at r=5 (no Wagner exception). At g=3, M_3(r)=ceil(3(r+1)/2) for r>=1. The [girth-five theorem](../k5-minor-free-girth-five-extremal/README.md) now has [an independent rooted upper proof](../k5-minor-free-girth-five-extremal/im-results/independent-b-and-rooted-proof-agent48.md), exact `fa7aad4aced406967132387d84400a63f107a553`, adapting the exceptional-rank reduction at q=3 and covering every girth down to three. This extension is author-level; the known g=3,4 answers are not new originals. The exact maximum at any order n is
+At g=4 use the even formula also at r=5 (no Wagner exception). At g=3, M_3(r)=ceil(3(r+1)/2) for r>=1. The [girth-five theorem](../k5-minor-free-girth-five-extremal/README.md) now has [an independent rooted upper proof](../k5-minor-free-girth-five-extremal/im-results/independent-b-and-rooted-proof-agent48.md), exact `fa7aad4aced406967132387d84400a63f107a553`, adapting the exceptional-rank reduction at q=3 and covering every girth down to three. B61 independently reconstructs this extension; the known g=3,4 answers are not new originals. The exact maximum at any order n is
 
     E_g(n)=n-1+max{r>=0:N_g(r)<=n},
     N_g(0)=1, N_g(r)=M_g(r)-r+1 for r>=1.
 
 For every rank the bounds are attained by explicit metric cores with positive integer lengths, expanded to simple graphs. Leaves fill the intervening orders, and joining components by bridges shows that an extremal graph may be connected. In particular g=4k gives the conjectured linear bound for n>=ceil(9k/2), with explicit smaller exceptions and equality on uniform k-subdivisions of K3,t. The odd class g=4k+1 has a better sharp asymptotic ratio (6k+3)/(6k-1) than the ratio (3k+2)/(3k) suggested by using only K3,t subdivisions.
+
+## Direct all-order evaluation and exact-girth fidelity (B61)
+
+The [independent B61 review](im-results/independent-b-unified-girth-agent61.md) gives a new closed arithmetic formula. For g>=4 set q=ceil(g/2). For even g use p=2(A-2), c_e=2(3-b), c_o=2(q+2-b); for odd g use p=3q-4, c_e=3, c_o=2q. Put T(c)=floor((2n-c)/p) if this is >=2, and 0 otherwise. The largest feasible rank is the maximum of 0, [g<=n], max(0,2T(c_e)-2), max(0,2T(c_o)-1), and 5*[g>=5 and w(g)-4<=n]. Then E_g(n)=n-1+that rank. This uses a fixed number of integer operations, no search over ranks. The [Lean Std certificate](im-results/GirthStaircaseAgent61.lean) `73dadc0ed71c121259bfcf6fa40813b8d7827692` proves both affine threshold equivalences, exceptional w<=ordinary, universal largest-feasible-rank theorem best_spec, and strict M_(g+1)(r)>M_g(r) for every positive r and g>=4. Therefore any positive-rank minimum at girth at least g has girth exactly g, and adding leaves preserves it. This answers the literal finite exact-girth question whenever n>=g; for n<g no graph has exact finite girth g (at-least-g extremum n-1). The arithmetic is kernel-checked (Lean 4.36.0-rc2, only standard axioms); graph theory remains analytic. No extra original count.
 
 ## Main proofs (new unified rooted method)
 
@@ -44,7 +48,7 @@ For arbitrary positive real lengths, normalized by girth g, the exact minimum at
 - [Girth 4k+2](im-results/girth-4k-plus-2-agent4.md) provides a separate proof with a stronger W-free lower bound charging one additional edge for an odd-length cycle; [Lean arithmetic check](im-results/EvenGirthParity.lean).
 - [Girth 4k+3](im-results/girth-4k-plus-3-agent4.md) gives a separate cheap-tripod and sink-pruning proof.
 
-Remaining work: second independent review of the rooted all-girth proofs, independent review of the new odd equality grammar and q=3 extension, priority review, and characterization of integer minimizers when the real bound is strict. The exact numerical extremal question is no longer missing a girth residue class at candidate level.
+Remaining work: external publication/priority beyond the bounded screen, the separate earlier-announced 4k and girth-five priority questions (no duplicate count), independent review of the new odd equality grammar, and characterization of all integer minimizers when the real bound is strict. The general exact numerical problem is internally verified.
 
 ## Companion: the other Kuratowski minor
 
