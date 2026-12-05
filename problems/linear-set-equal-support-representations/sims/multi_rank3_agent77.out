@@ -1,0 +1,4 @@
+r=3 k=1 groups=1 points=49 pairs=1176 mixed_lines=28 extensions=1288 PASS
+r=6 k=2 groups=2 points=3969 pairs=7874496 mixed_lines=56 extensions=222096 PASS
+r=6 k=2 groups=1 points=3969 pairs=7874496 mixed_lines=84 extensions=333144 PASS
+r=7 k=2 groups=2 points=16129 pairs=130064256 mixed_lines=56 extensions=903056 PASS

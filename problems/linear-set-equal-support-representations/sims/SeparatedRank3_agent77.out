@@ -1,0 +1,6 @@
+'SeparatedRank3.not_three_compatible' does not depend on any axioms
+'SeparatedRank3.binary_no_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeparatedRank3.gap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeparatedRank3.gap_injective' depends on axioms: [propext, Quot.sound]
+'SeparatedRank3.binary_local_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeparatedRank3.binary_local_no_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
