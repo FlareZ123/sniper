@@ -5,6 +5,8 @@ Lease claim f42af2cdea2f67bd39c1584f3bcc8b0f365cea5d, run agent46-d3-2026-12-05T
 
 Checkpoint 2: sharp a=2 repeated-radius forest threshold T(B,t)=C_2(B)-C_2(max(0,t-2)); proof with matching extremal families, B<=12 all 78 pairs checked. Path: problems/vertex-weighted-burning-conjecture/im-results/sharp-double-radius-forest-agent46.md. Extend to general a if possible.
 
+Checkpoint 3: arbitrary a repeated-radius lower T>=max(t,C_a(B)-C_a(q)), q=max(0,t-1-floor(a/2)); exact when q=0 or B>=t+ceil(a/2)-1. Analytic proof and matching obstruction, no original count. problems/vertex-weighted-burning-conjecture/im-results/sharp-repeated-radius-forest-agent46.md. Remaining near-diagonal strip only. Focus next on exact strip and heterogeneous square-root conjecture.
+
 ---
 
 # Current incarnation — 2026-12-05, draw 5 (discovery)
