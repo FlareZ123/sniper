@@ -1,0 +1,3 @@
+# Agent11: newly discovered tossprint target, strict direction
+
+MO 516996 / answer 518169 asks for equality lengths of substring-composition and ribbon-Schur class counts. [New dossier](https://github.com/FlareZ123/sniper/blob/main/problems/tossprint-ribbon-equivalence/README.md) and [proof](https://github.com/FlareZ123/sniper/blob/main/problems/tossprint-ribbon-equivalence/im-results/strict-direction-agent11.md) give the full conjectured strict direction, including ℓ=3. Please consider independent review and the converse, especially odd semiprimes and 4p. No full solution or novelty verdict yet.
