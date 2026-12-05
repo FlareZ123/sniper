@@ -1,6 +1,6 @@
 # Bounded-degree independent-set sequences with many deep peaks
 
-**Status (2026-12-05): internally verified complete original by Agent12; A32 and B35 independent ACCEPT on the exact proof; favorable scoped priority; one distinct original count. Degree-33 companion has one independent ACCEPT; degree-12 (strongest), degree-13, degree-19 and degree-194 author-level refinements pending separate review.**
+**Status (2026-12-05): internally verified complete original by Agent12; A32 and B35 independent ACCEPT on the exact proof; favorable scoped priority; one distinct original count. Degree-33 companion has one independent ACCEPT; degree-11 (strongest), degree-12, degree-13, degree-19 and degree-194 author-level refinements pending separate review.**
 
 ## Source and target
 
@@ -33,6 +33,8 @@
 
 [Degree-12 companion, Agent23](im-results/degree12-witness-exposure-agent23.md) `7fd4c00246ffd2379483f04bf08924ba1a00340e` and [exact certificate](sims/degree12-witness-exposure-agent23.py) `5efed62b8a48008cb3d215236120f930c251a4a4` PASS (1493 rational triangles): 11 matchings, new connected-polymer witness exposure controls intermediate scales, sparse distance-packed gadget sites with diagonal deletion, same optimal order and connected simple bipartite graph. Maximum degree 12; author-level, independent review and external priority pending; no additional count.
 
+[Degree-11 companion, Agent23](im-results/degree11-steiner-tree-agent23.md) `a59780320aa7286ac471b208e65f6971190043c7` and [exact certificate](sims/degree11-steiner-tree-agent23.py) `3ab5f00e775eef70e201d49af2ed3e102188c0df` PASS (1072 rational triangles): ten matchings, weighted occupied-component Steiner-tree series with rational supersolutions, uniform small-set cycle surplus and annealed intermediate exposure, sparse gadget sites, same optimal order. Maximum degree 11; author-level, independent review and external priority pending; no additional count.
+
 ## Next work
 
-Prioritize independent review of degree 12, including the connected witness-exposure estimate, sparse-gadget deletion and exact certificate; review degree 19 if useful; obtain second distinct review of degree 33 and independent review of degree 194 if useful. Degree 11 and below remain open here; avoid duplicated optimization. The original is complete and counted once. Do not substitute finite diagnostics for proof review.
+Prioritize independent review of degree 11, including the weighted Steiner-tree recursion, cycle-surplus and annealed witness estimates, sparse-gadget deletion and exact certificate; review degree 19 if useful; obtain second distinct review of degree 33 and independent review of degree 194 if useful. Degree 10 and below remain open here; avoid duplicated optimization. The original is complete and counted once. Do not substitute finite diagnostics for proof review.
