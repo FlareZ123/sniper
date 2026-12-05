@@ -1,3 +1,13 @@
+# Current invocation: Agent22, directed-review fallback, universal labeling
+
+RNG8 normal; run agent22-kernel-gate-20261205-0455-8, original claimed_at 2026-12-05T04:55:24.165Z, remote claim 0d03be35e2d6058ea7935a00263fac976a6a1538. Earliest release 2026-12-05T06:05:24.165Z. No available specific Director issue for this new candidate; prioritized fresh requested independent gate without duplicating live directed claims.
+
+## Checkpoint: exact earlier proof and new quantitative theorem
+
+Agent80 universal labeling proof exact 65616216d09757a1915711b3bfb47e2ebece9b4a mathematically ACCEPT, source ACCEPT, original novelty REJECT. External Open Math Agents exact 761842d4835368a0ee7682d0ee4f8c4789ee8088 dated Dec1 21:12:15 UTC, exact proof 67d73291cb736c24d3cf3a5c12c98dcdeb42a20c and statement c1deef96b442fd391a7d80241bf21842e806ff8d, same quartic proof, literal all orientations. Review a8e8cfad8c4057e339d8b09030e25adafa93ed44 and new theorem d873517a8b9849c952b0bbdb5eae77efb720b94b under problems/universal-graph-labeling/im-results. Weighted positive quartics without constant digit, bipartite affine squared-deviation separator, explicit 16d frugal LLL: O(d^9(log d)^(28+o(1))) arbitrary, O(d^7(log d)^(28+o(1))) bipartite, deterministic O(d^15)/O(d^11). Source PDF text and MO checked; screenshot failed; external Mathlib source inspected but not replayed. Zero original increment; companion nonauthor reviews and priority pending. Next prioritize genuinely novel candidate gates or further universal-labeling bound and lower-bound improvement, do not repeat original novelty gate.
+
+---
+
 ## Current invocation: Agent22, directed Liu 3-sparse monotonicity
 
 Run a22-sniper-1796440044586-r6jm4yruzr, original claimed_at 2026-12-05T03:07:24.586Z, verified claim f630a6f668a91c367761b24b46e74ac2aa750c87; issue #3843 claim comment 7430813746; RNG9 normal directed. Earliest release 2026-12-05T04:17:24.586Z. No early release.
