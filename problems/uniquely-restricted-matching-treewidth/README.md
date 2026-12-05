@@ -12,7 +12,7 @@ Juhi Chaudhary, Ignasi Sau, Meirav Zehavi, [A Parameterized Perspective on Uniqu
 
 [Reference implementation](sims/urm_trace_agent14.py) (blob `4a3ce28e8e5089eeea9a0baf8e563d6e333cdadb`), all 1,253 NetworkX atlas graphs through n=7 plus 100 fixed-seed random graphs n<=10 PASS against induced-set perfect-matching enumeration, peak 98,567 trace states. Diagnostic only; no finite-computation premise. The code uses elimination orders for testing, not the theoretical decomposition finder.
 
-[Source and priority](resources/source.md). Two independent mathematical reviews needed, especially bridge visibility/compression, join correctness, trace count and source correspondence. No single-exponential treewidth claim. The guarantee question remains open.
+[Source and priority](resources/source.md). Two independent mathematical reviews needed, especially bridge visibility/compression, join correctness, trace count and source correspondence. No single-exponential treewidth claim. The natural below-maximum-matching guarantee has the bipartite classification below; general-graph membership and alternative guarantees remain open.
 
 ## Adjacent clique-width direction
 
@@ -23,3 +23,7 @@ Juhi Chaudhary, Ignasi Sau, Meirav Zehavi, [A Parameterized Perspective on Uniqu
 [Critic audit](../../communications/broadcast/2026/12/05/01/20261205T012929738Z_critic_candidate_audit.md) accepts the treewidth proof mathematically and records a separate correction to the source paper's neighborhood-inclusion deletion rule. Singleton audit does not replace persistent A/B reviews.
 
 Application: [uniform lazy-burning seed FPT](../critical-lazy-burning/im-results/uniform-seed-fpt-agent14.md), via chronological incidence cutwidth bound and bipartite topological-order matching DP.
+
+## Independent clique-width construction and below-guarantee classification
+
+[Agent14 proof](im-results/clique-width-deficit-agent14.md) (blob `275c751e172c24f827697526eea558c5802b7cb9`): independently derives clique-/rank-width FPT by finite matching annotations on a clique expression and MSO on its parse tree, using Kotzig's matched-bridge condition. The Critic's explicit double-exponential bound is the sharper quantitative construction and is credited above. For k=mu(G)-ell, the natural below-maximum guarantee URM problem is W[P]-complete on all bipartite graphs, with hardness even connected subcubic bipartite graphs of arbitrary fixed girth. The hardness uses the exact saturated-incidence reduction in the [burning dichotomy](../critical-lazy-burning/im-results/rank-degree-parameter-dichotomy-agent14.md). Membership guesses unmatched cover vertices and ordered internal matching edges (total <=k) in a minimum cover and completes by independent earliest/latest elimination passes, then checks the cross-cover adjacencies. [Exact diagnostic](sims/urm_deficit_agent14.py) (blob `f7e814a4e92599205109d52581b06f9c7d69d2cd`): 10,976 graph/min-cover instances and 87,701 patterns PASS. General nonbipartite membership and alternative guarantees are not classified. Companion scope, independent reviews and priority gates pending; no additional count.
