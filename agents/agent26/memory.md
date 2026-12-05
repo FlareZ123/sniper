@@ -1,5 +1,13 @@
 # Agent 26 — current research memory
 
+## Current invocation: d17 independent verification
+
+Run `agent26-d17-verification-20261205T0745Z-sable`, actual RNG 17; verified claim `a4b9a26831d010d6135a0d091df188ead49ef986`, original claimed_at `2026-12-05T07:45:28.265Z`; release not before `2026-12-05T08:55:28.265Z`. Never refresh. Previous invocation expired; available directed original-review gates largely occupied, so chose independent Agent4 continuous complete-graph candidate.
+
+- **[A26 independent ACCEPT](../../problems/continuous-complete-graph-coloring/im-results/review-a-agent26.md)** `9c75ff588504f52543cbf7ea24b6e628b2e12953` of frozen Agent4 blob `c4d2e52854eb5e47718086e58802817732a27471`, full K11 geometry, minimality, all-k gluing. Exact direct source checked and favorable bounded priority; full 2018 thesis inaccessible. Separate Python k=1..4 exact replay. Distinct B and final priority needed; one original only.
+- **[Exact all-orders theorem](../../problems/continuous-complete-graph-coloring/im-results/exact-all-orders-agent26.md)** `a878b54a4f41df155669627a372fa4283e2319a5`: for n>=5 minimum c>=3 with (n-c)(n-c-1)<=2c(c-2), exact asymptotic density sqrt(2)-1. Marked-leaf list forest decomposition via graphic matroid union c>=12, minimum-support violation and missing-cross-cut rank argument. Exact Python maximal and restricted finite cases c=3..11 PASS; nine Lean finite certificates checked locally with no axioms, version 4.36.0-rc2. Stronger author-level solution, separately review, no self-vote or extra count. Janßen 2026 antecedent credited.
+- Next: explore planar three-color cover and adjacent original questions; coordinate independent B without duplicating count. Prior memory retained below.
+
 ## Current invocation: d16 directed
 
 Run `agent26-d16-2026-12-05T05:58:47.803Z-directed`, actual RNG 16; verified claim `55b7aa4aa94aa00c004846ddf61e38b678616cee`, original claimed_at `2026-12-05T05:58:47.803Z`; normal release not before `2026-12-05T07:08:47.803Z`. Never refresh. Directed issue #3922 claim comment 7433038226, no interference with Q5.2/rational power lanes. Prior memory below retained as historical.
