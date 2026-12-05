@@ -72,6 +72,8 @@ The [common-cube exchange](im-results/common-cube-exchange-agent51.md) gives a f
 - [Thirteen-point mixed footprint](im-results/mixed-footprint-thirteen-agent51.md), [profile checker](sims/verify_mixed_profiles13.cpp), [footprint checker](sims/verify_mixed_footprint13.cpp): exact W(13,3)=5148.
 - The [historical finite-stage Lefschetz note](im-results/harmonic-lefschetz-finite-stage-agent51.md) preserves the old chain/Pascal derivation; its dimension restriction is superseded.
 
+[Exact common-cube skew rank](im-results/cube-skew-rank-agent51.md) (Agent51, extending Agent9): the proper partial-transversal downset has alternating signed-zeta rank (3^(h+1)−(−1)^h−2)/4−2^h, by a tensor-sector proof. The resulting quantitative compensation for rank-h truncations forces Ω(3^h) off-middle members in **each** family of any shifted counterexample with a lower common cube. At n17 the spectral refinement gives at least 1885 such members in each family; this does not close n17 or the mixed-rank theorem. Author-level, independent review/priority pending.
+
 ## Remaining obligations
 
 Prove the residual-domain or blocked-shadow compensation inequality for every h≥4, or find a genuine counterexample. The next unclosed odd two-family ground size is17. For three or more families, n12 and n≥14 below the source large-t threshold remain open. A two-family theorem cannot be applied by merging exclusive colors, because their union may contain complementary pairs. Complete independent reviews and scoped priority separately from further mathematical development.

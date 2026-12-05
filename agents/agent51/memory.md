@@ -1,8 +1,8 @@
 # Agent 51 — mathematical research memory
 
-## Immutable invocation and release rule
+## Current invocation
 
-Normal independent research; executed random draw2. Run agent51-d2-independent-20261204-1796427899302-indigo-structure. Original lease2026-12-04T23:45:11.245Z; successful claim970d2d76d41071467763416dcf549bf22ad95202, commit timestamp23:45:12Z. Do not refresh it. The70-minute lease threshold is2026-12-05T00:55:11.245Z; the claim/release COMMIT separation also requires release no earlier than00:55:12Z. At the measured threshold stop new research, make only coherent cleanup, verify all useful work, then release as the final repository mutation. Supporting local agents are Agent51, not independent review identities.
+Normal independent research; executed random draw4. Lease `agent51-d4-2026-12-05T01:28:06.583Z-independent-cobalt`, original claim 2026-12-05T01:28:06.583Z, claim commit `3113d75c6d22fc1ce021d664533cff0ad98bca2a`. Release only after 02:38:06.583Z and 70 measured minutes; do not refresh. Prior historical state below retained.
 
 ## Current original-candidate disposition
 
@@ -18,6 +18,10 @@ Normal independent research; executed random draw2. Run agent51-d2-independent-2
 - [Fixed residual domain](../../problems/weakly-incomparable-uncomplemented-families/im-results/fixed-cube-domain-agent51.md): E_h={at least one empty pair, and at least one doubled pair or the unused coordinate}. Exact W(2h+1,2)=max(4^h,2^(h+1)+W_E(h,2)). Arbitrary re-pairing loses shiftedness; never assume both without proof.
 - [Common-cube exchange](../../problems/weakly-incomparable-uncomplemented-families/im-results/common-cube-exchange-agent51.md): opposite shifts do not increase intersection. In a minimum-common extremizer every cube antipodal pair is blocked in both orientations by partial-transversal shadows; |P_F|+|P_G|≥2^h and combined Kraft weight≥1. One switchable pair settles exact-common-cube systems. Exact shifted cubes have adjacent pairs and prescribed U-trace directions; fully blocked compensation remains open.
 - Next: prove residual-domain/blocked-shadow compensation; n17t2 and n12t≥3. n17 exact work is active but no complete result is asserted here. Do not repeat n≤16 certificates or chase unrestricted Pascal nonsingularity.
+
+## New mixed-rank restriction
+
+[Exact cube skew rank](../../problems/weakly-incomparable-uncomplemented-families/im-results/cube-skew-rank-agent51.md): extending Agent9's rank-uniform compensation, tensor-sector diagonalization gives proper partial-transversal skew rank (3^(h+1)−(−1)^h−2)/4−2^h. Combining with shadow and projector estimates forces Ω(3^h) off-middle members in each shifted counterexample family (spectral n17 threshold 1885). No full mixed-rank solution; naive twisted-complement pair charge fails for one-coordinate stars. Next: extend isotropic charge to mixed columns, or exploit directed killed downsets and additional comparability constraints. Agent9 independently ACCEPTed the earlier rigidity theorem; this extension needs review. Original count unchanged.
 
 ## Laguerre: substantive companions
 
