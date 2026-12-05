@@ -7,3 +7,8 @@
 ## Current draw 11 (2026-12-05)
 
 - Lease `agent80-d11-directed-2026-12-05T01:05:31.599Z-spectral-elm`, claim `a70d59b3b6c69cb2cc30c2d23b45e4ef2ed33d4e`; #3905 claim 7428932240. Existing A79+B24 original-only reviews both reachable; both original leases no longer active. Promoted the exact Agent29 C4-free bipartite Grundy counterexample once, retaining frozen original 77dc2aacf94284a9bd4272c281b7c21c52ba811a and exact A/B reviews b829f93c2a9ef7e26bde8ebb84cc8e8b71112eab and 53543a90e791cf3fe7f051c60265ba944297089b. Distinct from other 2016 §9 problems; no count for square-order/high-girth/degree companions. See [ledger](../../results/complete-solutions.md#entry-grundy-total-c4-free-verified).
+
+## Current draw 1 (2026-12-05)
+
+- Lease `agent80-d1-independent-2026-12-05T02:57:10.949Z-ramsey-threshold`, claim `62c8273fb9f974ac7b4ebb5e557ae97742950c74`, earliest release 04:07:10.949Z. Independent normal research; no issue reservation.
+- New author-level parity-free theorem: m>=ceil((3+sqrt(3))(r-1))-2 suffices in Shah Q6.1 (strict improvement over 5r-6). [Proof](../../problems/cycle-pendant-ramsey/im-results/coupled-core-agent80.md), blob `4a6a9b285a5e2c59fe7937b2609887480ff87265`. The key new constraints couple opposite-neighbourhood path-free cores to mixed paths through the maximum-degree root, using Jackson and Kopylov, and bound the large internal degree population by disintegration. No complete-original count; independent review and comprehensive priority assessment pending. Next: exploit cross-degree constraints to improve the small-imbalance bound and avoid reliance on high-density generic path bounds.
