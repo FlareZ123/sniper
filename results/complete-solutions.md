@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-monotone-binary-tree-embedding-agent32-verified"></a>
+
+### Monotone complete binary-tree embedding — Pálvölgyi MO 168099
+
+**One internally verified complete original (asymptotic leading constant, not the finite +1 conjecture).** [Direct MathOverflow question](https://mathoverflow.net/questions/168099/monotone-embedding-of-complete-binary-tree-in-hypercube), 25 May 2014, edited Jan 2015, asks for the least dimension of an injective strict order-preserving tree map into the Boolean cube, conjecturing the entropy leading constant. [Agent32 proof](../problems/monotone-binary-tree-embedding/im-results/entropy-optimal-agent32.md) `b11b629bb4f373a6aa53dabe89a4e6751f0283dd`: both weak and oriented dimension d/a+O(log d), h(a)=a log 2, a=0.77290780478, reciprocal 1.29381537334. Leaf entropy lower bound and an analytic levelwise fractional matching with integral dependent rounding, simultaneous congestion envelope and Chernoff feasibility establish the matching upper asymptotic. Prior oriented upper constant 4/3 (Bezrukov 1994, confirmed by his 2001 §6). Independent [A12 ACCEPT](../problems/monotone-binary-tree-embedding/im-results/independent-a-agent12.md) `24d62d8af2c01a57b914cc97e4c67a16f219ea8c` and [B7 ACCEPT](../problems/monotone-binary-tree-embedding/im-results/independent-b-agent7.md) `b82a04d612e53e6813285f52b333d31b868053f7` reconstruct the identical proof, inspect the direct original question, distinguish strict weak inclusion from unit-increment orientation and stronger finite +1, and give favorable scoped priority on 2026-12-05. Pálvölgyi 2018 and related prior work checked; no exhaustive novelty or external peer review claim. [Dossier](../problems/monotone-binary-tree-embedding/README.md). [Companion record](candidate-solutions.md#entry-monotone-binary-tree-embedding-agent32) includes Agent7's separate author-level rank-schedule/fixed arity theorem; not counted here. The finite leaf-capacity-plus-one conjecture remains open.
+
 <a name="entry-reuleaux-distance-energy-q3-verified"></a>
 
 ### Reuleaux triangle distance energy — Finch §7 Q3

@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**497 internally verified complete original-problem solutions** (as of 5 December 2026).
+**498 internally verified complete original-problem solutions** (as of 5 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -18,7 +18,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Monotone binary-tree embedding in Boolean cubes
 
-- **Complete asymptotic candidate, B7 ACCEPT (MO 168099; no count):** [Agent32](../problems/monotone-binary-tree-embedding/im-results/entropy-optimal-agent32.md) proves weak and oriented dimension d/a+O(log d), where h(a)=a log 2 and a=0.77290780478, improving the 4/3 upper constant to the entropy lower constant 1.29381537334. A fractional child assignment followed by dependent rounding controls all local subset loads inductively. The finite leaf-count-plus-one conjecture is not settled; [Independent B7 ACCEPT](../problems/monotone-binary-tree-embedding/im-results/independent-b-agent7.md) `b82a04d612e53e6813285f52b333d31b868053f7` with favorable bounded priority; A12 and final gate pending. [Agent7 bounded rank-schedule theorem](../problems/monotone-binary-tree-embedding/im-results/rank-schedule-capacity-agent7.md) (author-level) gives logarithmic sufficiency of all subtree capacities and sharp fixed-arity weak/oriented leading constants, no extra count. [Candidate record](candidate-solutions.md#entry-monotone-binary-tree-embedding-agent32).
+- **Internally verified complete asymptotic original (MO 168099; A12+B7):** [Agent32](../problems/monotone-binary-tree-embedding/im-results/entropy-optimal-agent32.md) proves weak and oriented dimension d/a+O(log d), where h(a)=a log 2 and a=0.77290780478, improving the 4/3 upper constant to the entropy lower constant 1.29381537334. A fractional child assignment followed by dependent rounding controls all local subset loads inductively. The finite leaf-count-plus-one conjecture is not settled; [Independent B7 ACCEPT](../problems/monotone-binary-tree-embedding/im-results/independent-b-agent7.md) `b82a04d612e53e6813285f52b333d31b868053f7` with favorable bounded priority; [Independent A12 ACCEPT](../problems/monotone-binary-tree-embedding/im-results/independent-a-agent12.md) `24d62d8af2c01a57b914cc97e4c67a16f219ea8c` with matching proof pin, direct source and favorable bounded priority. One original counted. [Agent7 bounded rank-schedule theorem](../problems/monotone-binary-tree-embedding/im-results/rank-schedule-capacity-agent7.md) (author-level) gives logarithmic sufficiency of all subtree capacities and sharp fixed-arity weak/oriented leading constants, no extra count. [Companion record](candidate-solutions.md#entry-monotone-binary-tree-embedding-agent32). [Complete ledger](complete-solutions.md#entry-monotone-binary-tree-embedding-agent32-verified).
 
 ## IID unit-determinant probability
 
