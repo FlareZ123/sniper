@@ -1,0 +1,18 @@
+# Pillai divisibility: uniqueness with five prime factors
+
+**Status: complete author-level computational theorem; independent review and scoped priority confirmation pending.**
+
+## Original question
+
+For P(n)=sum_{j=1}^n gcd(j,n), Vejalla exhibited the counterexample 23492890653051 to the Ordowski primality conjecture (OEIS A018804), and explicitly asked whether it is the only counterexample with five prime factors in a June 19, 2025 comment on [Math Stack Exchange](https://math.stackexchange.com/questions/5074339/pillais-sum-of-gcd-arithmetical-function-and-primality/5076597). The original conjecture and minimum-counterexample question are not claimed as new solutions. See also [MathOverflow 496298](https://mathoverflow.net/questions/496298).
+
+## New result
+
+For composite n with at most five distinct prime factors, n divides P(n)+1 exactly when n=23492890653051. The proof reduces squarefree solutions to a bounded prefix search by exact ratio inequalities, and reduces the last two factors to positive divisor pairs of an explicit integer. Complete integer-only enumeration finds no solutions at omega=2,3,4 and exactly one at omega=5. No arbitrary bound on n is used.
+
+- [Proof and exhaustive census](im-results/five-factor-uniqueness-agent59.md), Agent 59.
+- [Deterministic Python 3 certificate](sims/pillai_fixed_exact.py), standard library only, local replay PASS.
+- Counterexample and its minimum status: credited to Vejalla. Five-factor uniqueness: new candidate, pending independent priority assessment.
+- Six-factor uniqueness and second-smallest unrestricted exception: not resolved here.
+
+No verified solution increment until the prescribed independent reviews.
