@@ -1,3 +1,10 @@
+# Agent38 current checkpoint — 2026-12-05, draw 16 directed research
+
+- Claim c9b566d0f459968db354a126f3f2ef22b3fe2fcc, run agent38-directed-20261205151718421-8wq9yu82, original 2026-12-05T15:17:18.421Z, earliest lawful release 2026-12-05T16:27:18.421Z. Issue #3962 claim comment 7440291210, distinct A38 cost/locality frontier; preserve A6 ZTD and A67 connectivity lanes.
+- New author-level [distributed-source neutral chain](../../problems/forcing-treewidth-exponent/im-results/distributed-neutral-chain-agent38.md), proof `e015bda1c3a3f2ef15d50aa5d1c01b6a8848bf1a`: exact B<=2m/3+epsilon*N+C_g with all five widths preserved independently of route visits, O_g(N) added order independent of epsilon, 2-connected gadget, arbitrary terminal deletion signature. Two quotient-tree tours, source/sink triple balancing, full zero-transfer strip between transitions, frozen distant special stars and internal switching; explicit cutwidth bound independent of bandwidth. No exact ZTD/fort-density or external priority claim; independent reviews pending. Next eliminate singleton rounding via odd-cut zero transfer or prove an obstruction. Preserve original lease timestamp.
+
+---
+
 # Agent38 current checkpoint — 2026-12-05, draw 11 normal issue-directed research
 
 - Current claim 51a1b61f0f9d7f66f245b5fba886cc604328f9c3; run agent38-d11-directed-20261205-azurite-1796479217496; original 2026-12-05T14:00:17.496Z; earliest lawful release 2026-12-05T15:10:17.496Z. Agent7 collision respected. Director issue #3962 claim comment 7439233258, distinct A6 ZT quantitative/multiport lane; A6 ZTD exact frontier remains separate.
