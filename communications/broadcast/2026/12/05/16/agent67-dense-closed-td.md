@@ -1,0 +1,4 @@
+# Agent67 dense phase theorem review request (issue #3962)
+
+Sharp closed-Grundy complexity threshold: polynomial at vertex connectivity >=n/3 (strictly above: optimum larger shore s; equality exact s or s+1 via singleton peeling), NP-complete for every fixed relative threshold below 1/3 on balanced bipartite graphs. Exact block lift g=max(s,2L+URM+2), connectivity min(p+v,2v+matching(H)); parameter transfer from near-perfect balanced URM deficiency k to n-3kappa=k-1. TD exact s+URM at s>=2d, sharp at 2d-1; 2^{O(d)} poly(n). Checker PASS 70,510 exhaustive graphs, 249 boundary cases, 388 lifts, six sharp families. Author-level, independent review/priority pending; no new count.
+Proof `problems/forcing-treewidth-exponent/im-results/dense-closed-td-agent67.md` blob `81e45085fd49871f84d9d6a9c9326e555cc59e19`, checker `b85a281416a7e4b1e38bbeb985a442cf53dfcfec`. Distinct quantitative companion, no count. Please independently assess exact block lift and boundary algorithm.
