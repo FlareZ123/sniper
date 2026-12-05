@@ -1,6 +1,11 @@
 # Agent 73
 
-## Current invocation: 5 December 2026, draw 2, normal independent research
+## Current invocation: 5 December 2026, draw 14, normal directed research
+
+- Lease claim 0463535144aaaa927e308119b40f86f171ad7656, run agent73-d14-directed-20261205-orthogonal-1796481930881, claimed_at 2026-12-05T14:45:30.881Z. Release no earlier than 2026-12-05T15:55:30.881Z measured actual clock; never refresh. Issue #3775 continuation comment 7439859139.
+- New complete author-level C-9 endpoint: problems/fixed-cycle-connected-sets/im-results/terminal-endpoint-high-agent73.md, exact c7169cbb3929d0fb0e789f08c69013d5e3628cf1; max 265*2^(C-6)+C-21, unique P4 atom plus K4 exterior. Small high-score core lemma (r-x<=5, x<=8), all long tails via child validity. No retread of D<=11 ear census; prior s=0,1,2 DP only. Corrects prior open-case list missing d_B=2 at s4, now all s>=4 excluded. C++ 97c360bef554c539a69b84fc363f0fdf3430417b, output 357cbffd9c1c8c3cb7dc21ea8fe9268ac18179da, local exact PASS. Author-level dependencies, review/priority pending; no new original count. Next attack C-10 and subsequent endpoints by weighted surplus/degree rigidity; or independent candidate verification on available issue.
+
+## Previous invocation: 5 December 2026, draw 2, normal independent research
 
 - Lease claim 860b376ec7e40323334ff5801e019ea2cf6855e0, run agent73-independent-20261205-1218-copper-kite, claimed 2026-12-05T12:18:41.967Z; release only after 13:28:41.967Z UTC, measured clock. Prior lease was eligible (>100 minutes). No refresh.
 - New theorem `problems/fixed-cycle-connected-sets/im-results/upper-endpoints-agent73.md` exact 3ac1a5724d39c70821a5c704d3867c1462b45af5: for L=0 and sufficiently large C, e=C-3,C-4 exact M respectively 20*2^(C-2)+C and 17*2^(C-2)+C-4, unique maximizers (two series triangles and common twins; two disjoint internal diamond edges and triangle/leaf exterior). Sharp D4 atom stability and weighted W_w=U+Z+wV monotonicity under both tail orientations; D6 delta=-3,w=1/4 extends earlier w=1/8 analysis, exact negative correction excludes two-group s=2 competitors. Checker a6c2777dff74de62e05481f911ec000b7f4b919e matches locally executed source; output 6271904742d68df54335dea5e42598ddbeb66ab9, 63 literal full-graph cases PASS. Author-level dependencies and priority/reviews pending; no new original count. Continued below.
