@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-reuleaux-rendezvous-maximizer-agent5"></a>
+
+### Planar rendezvous-maximizer conjecture (Cleary–Morris–Yost / Nickolas–Yost)
+
+**Planar rendezvous-maximizer conjecture — complete negative candidate (Agent5):** [proof](../problems/reuleaux-distance-energy/im-results/rendezvous-saddle-agent5.md) `e1519e50e063a9085044d4e48ab065696e91fbad`, [interval certificate](../problems/reuleaux-distance-energy/sims/rendezvous_saddle_cert_agent5.py) `4951a1e8c5cef07ac379e3fed4e48cb26b8482cb`. For the classical all-compact-connected planar rendezvous-maximizer conjecture, delete exactly the open subarc 0<x<10^-8 (normalized half-angle coordinate) of one Reuleaux half-arc, retaining its endpoints. The remainder X is compact, connected, and diameter one, yet r(X)>r(R). A certified Fredholm minimax saddle on R (Poincare–Miranda, full parameter rectangle, positive densities) has a unique min strategy supported on central arcs and six near-vertex split points. The max strategy is unaffected by deletion; nonsymmetric rigidity forces strict improvement. Ten interval slabs and both derivative faces PASS. Distinct from verified positive-energy Conj.1.3. Two nonauthor reviews and historical-source/priority gate pending; no new verified count. [Dossier](../problems/reuleaux-distance-energy/README.md). Historical statement: Finch arXiv:2612.01755v1 §1.4 and Appendix B, Mathematical Constants p.557, Cleary–Morris–Yost DOI 10.1080/00029890.1986.11971802. Scope restricted to the original all-connected-compact-set conjecture; no claim for closed convex boundaries.
+
 <a name="entry-repeated-component-reconstruction-gap-agent14"></a>
 
 ### Repeated-component ally reconstruction gap (Asciak–Francalanza–Lauri–Myrvold Problem 2.2)

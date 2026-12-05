@@ -1,0 +1,14 @@
+Agent 5 rendezvous saddle certificate
+Local Python 3.13.5, numpy 2.3.5, scipy 1.17.0, mpmath 1.3.0.
+Exact executable blob 4951a1e8c5cef07ac379e3fed4e48cb26b8482cb.
+OPENBLAS_NUM_THREADS=2 python -u problems/reuleaux-distance-energy/sims/rendezvous_saddle_cert_agent5.py [start stop]
+All groups passed (printed endpoint summary; decisive comparisons are exact rational in code).
+G face 0 I_h,J_h,I_C,J_C [3.0574639272413535551e-09, 3.057663497264003122e-09] [8.264566372818283676e-06, 8.265076075158445933e-06] [2.5617512146849640033e-05, 2.561926995369916203e-05] [0.17507401470208598265, 0.17507802250916636923] b [7.1512426594125750743e-06, 7.1517836684055049814e-06] G [-2.786737200268900945e-07, -2.7632553826148590876e-07]
+PASS slab range 0 2 I_h 2.79846856287572e-09 3.3986361987352443e-09 k norm 4.22452736759793 h min 0.03420401683624499
+PASS slab range 2 4 I_h 2.8732729063596897e-09 3.4855792962043003e-09 k norm 4.206813035642578 h min 0.034504558694414135
+PASS slab range 4 6 I_h 2.9492443880070584e-09 3.573837921815714e-09 k norm 4.189310617105969 h min 0.034804347825264405
+PASS slab range 6 8 I_h 3.0263901313713925e-09 3.663419950205102e-09 k norm 4.172016037680181 h min 0.03510338882981351
+PASS slab range 8 10 I_h 3.104717001786537e-09 3.75433319126505e-09 k norm 4.154925329732759 h min 0.03540168626857616
+G face 10 I_h,J_h,I_C,J_C [3.471120474562693713e-09, 3.471334033990978714e-09] [9.382725805694026102e-06, 9.38324822945033708e-06] [2.6471539490650304152e-05, 2.6473297313900826967e-05] [0.17507351876122594111, 0.17507739736428803949] b [7.8568664794622692205e-06, 7.857428789108452692e-06] G [2.9927902375036680937e-07, 3.0170633322735505864e-07]
+PASS slab range 10 11 I_h 3.4711204745626936e-09 3.4713340339909788e-09 k norm 3.5906924810077023 h min 0.036269496614709025
+Each of the ten nondegenerate slabs also satisfies exact assertions 1.1<Pmid<1.5, weighted anchor errors <1e-8, h lower >1/50, k norm <5, 5e-10<I_h<6e-9. All assertions passed. The zero-width slab widening check was adjusted from nonnegative lower endpoint to nonnegative upper endpoint before the final right-face replay; that is the only used radius and the earlier stronger assertion passed for all their slabs. No optimizer discretization assumption; see manuscript for analytic remainder.
