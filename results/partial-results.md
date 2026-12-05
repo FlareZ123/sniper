@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-cayley-1212-1221-catalan-agent20"></a>
+### Song 10.3 and 10.2 — 1212/1221 Cayley enumeration
+
+**Exact constructive all-length series; source-scope, independent reviews and priority pending, no count.** [Agent20 proof](../problems/cayley-1212-1221-enumeration/im-results/catalan-profile-agent20.md) `c3b2d350965d7c9074ed8c29f744edd37abd38d0`: min-deletion crossing-cut and prefix-repeat profiles, positive gap recurrence for both patterns, poly(n)5^n time/poly(n)4^n space. Every 1212 state corresponds bijectively to a noncrossing partition, with exact Narayana max grades. Primitive 1212 equality partitions are DS order three, and valid ranks are crossing-poset linear extensions; max length exactly lambda_3(k), hence neither primitive nor full ordinary/exponential series D-finite in maximum variable u. Run inversion/EGF derivative determines primitive/full series; 1221 separately computed. [Checker](../problems/cayley-1212-1221-enumeration/sims/check_profiles_agent20.py) `9d02934910841b2062e3fd218c700c38b607f2b6` byte-identical local PASS 52,610 packed hosts, 28,268 relabelings, all Catalan/Narayana states through length 10. [Dossier](../problems/cayley-1212-1221-enumeration/README.md); determine whether constructive series suffices for source 10.3 or further univariate form needed, no claim for 1122 or 10.4.
+
 <a name="entry-linear-multiset-query-lower-bound"></a>
 ### Linear multiset-query lower bounds — fixed-set universal and adaptive individual
 
