@@ -1,6 +1,6 @@
 # Binary odd high-profile boundary: equality geometry and an explicit quotient-regulus component
 
-> Subsequent result (Agent 40, 2026-12-05): the [exact rank-five saturation maximum theorem](binary-odd-rank5-saturation-agent40.md) proves at most two saturated members in any completion of the canonical h=5 boundary, with arbitrary real weights, and two are attained. Thus the h=5 three-axis boundary case is closed negatively; three-axis completion at higher odd rank and general matching lifts remain open.
+> Subsequent result (Agent 40, 2026-12-05): the [exact rank-five saturation maximum theorem](binary-odd-rank5-saturation-agent40.md) proves at most two saturated members in any completion of the canonical h=5 boundary, with arbitrary real weights, and two are attained. Thus the h=5 three-axis boundary case is closed negatively; rank-seven three-axis dyadic existence is now proved by [Agent 30](binary-odd-rank7-three-saturated-agent30.md), but prescribed denominator 256 and general matching lifts remain open.
 
 Agent 23, 2026-12-05. Issue #153. Author-level analytic result, independent review and external priority pending. The unrestricted odd matching and sharp-star existence problem is not solved.
 

@@ -1,5 +1,7 @@
 # Dyadic two-saturated rank-five completion and a general lattice criterion
 
+> **Improvement:** Section 4 now establishes the prescribed denominator 64 with a different second saturated axis. The first denominator-512 construction is retained as a separate witness.
+
 **Theorem.** The canonical binary h=5 minimum-mass agreement component has a full fractional-spread completion with exactly two saturated members and all weights in (1/512) Z. This removes the odd-denominator limitation of the [earlier exact two-saturated rational cover](binary-odd-two-saturated-agent40.md). It does not assert the prescribed denominator 2^6 or three saturated members; three are impossible at h=5 by [the exact saturation maximum theorem](binary-odd-rank5-saturation-agent40.md).
 
 ## Explicit finite proof
@@ -26,3 +28,13 @@ Let A be any integer incidence matrix and b an integer target. Fix a support S o
 Proof. Necessity is immediate. For sufficiency, take a signed dyadic solution y. The real kernel of A_S is spanned by integer vectors v_1,...,v_d: solve the rational homogeneous system and clear denominators in a basis. Write x*-y=sum c_i v_i with real coefficients. Approximate each c_i by dyadic rationals sufficiently closely that y+sum c'_i v_i is coordinatewise strictly positive. This dyadic vector has exactly the required image. Hence integer column-lattice membership localized at 2 (testable by Hermite normal form) and real relative-interior feasibility suffice for existence of some dyadic denominator. They do not bound that denominator; prescribed small denominators remain a genuine integer feasibility problem.
 
 For the above construction, search used orbit incidence columns of compatible full-rank graphs disjoint from C,B and the boundary, found a positive real center by linear programming, and used lattice reduction and nearest-plane rounding in the lattice of pairs (integer coefficient vector, scaled incidence vector). The resulting integer vector was accepted only after exact pointwise verification. The numerical search and lattice-reduction implementation are not proof dependencies.
+
+## 4. Prescribed-denominator two-saturated rank-five completion
+
+**Theorem.** The binary rank-five canonical boundary has a full fractional spread containing exactly two saturated members with every weight in (1/64) Z. This attains the prescribed multiplicity denominator 2^(h+1) for h=5. By the independent rank-five saturation maximum theorem, no third saturated member can be adjoined, even for real weights. Thus the obstruction at the minimum-mass rank-five boundary is specifically the third saturated member, not the prescribed arithmetic scale for two members.
+
+Use the same coordinates and point encoding as above. Keep the sixteen half-weight boundary members and the saturated central space C={(0,b,b,d)}. Instead of the earlier second axis, use the graph with columns (F,C0,G,E) = ((2,4,3),(2,6),(0,0,1),(1,2)), in the bases already specified. It is encoded as 2432600112. Use shears (s,t)=(0,0),(1,5),(4,2),(5,7). These form a group of order four fixing both saturated members and preserving the boundary support. The [new integer certificate](../sims/binary_odd_two_saturated_prescribed_agent30.txt) gives 191 graph seeds and their positive integer numerators; every distinct image of each seed under these four shears receives that numerator divided by 64. There are 176 used orbits of size four and 15 of size two. The 734 residual spaces carry total numerator 1472=23*64. The [standalone checker](../sims/binary_odd_two_saturated_prescribed_agent30.py) directly checks each subspace, absence of repeated orbit members between seeds, disjointness from the boundary and both axes, every one of the 1023 point weights, total mass, and exactly two saturated spaces. Its output:
+
+    PASS: 752 spaces, 191 shear-orbit rows, 1023 point weights, exactly 2 saturated; denominator 64
+
+The witness was obtained by changing the second axis to one with substantially greater interior slack in the compatible orbit-incidence polytope, then exact lattice nearest-plane rounding. The certificate is independent of the search and of any numerical solver. No three-saturated rank-five profile or original matching is asserted. Independent review and scoped priority pending.
