@@ -101,6 +101,10 @@ Two additional positive witnesses [D450](../sims/binary_odd_rank11_450_agent30.t
 
 This is the conductor of the generated four-denominator semigroup, not necessarily of all feasible denominators. D128/256 remain open, best dyadic denominator 16384 unchanged. D400 near-positive search failed to find a certificate; no exclusion.
 
+## Complete maximal-stabilizer pool
+
+The [new analytic classification and exact enumerator](scalar-shear-stabilizer-classification-agent30.md) obtain all 574 candidate two-spaces directly (567 full-degree and 7 quadratic-subfield), giving 9,968 normalized (C,G) pairs, 1,292 compatible pairs, 45,696 compatible triples, and 2,469 distinct signed profiles. Every representative is checked by direct histogram arithmetic and all 64 shear parameters. This permits less-symmetric integer searches without relying on a sampled column set; no smaller positive denominator is claimed.
+
 ## Remaining
 
 Reduce the denominator to 4096, attain the prescribed three-saturated denominator 256 at rank seven (unrestricted dyadic existence is now proved separately), find two more saturated members at rank eleven, and lift a genuine high profile to a complete matching. The current result proves that dyadic fractional existence itself is not an obstruction in rank eleven.

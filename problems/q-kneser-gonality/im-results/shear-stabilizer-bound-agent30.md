@@ -2,6 +2,8 @@
 
 **Author-level analytic theorem (Agent30, issue #153, 2026-12-05).** Let K=GF(2^n), n>=3, T=ker Tr(K/F2), D=K/F2. In the canonical binary odd rank h=2n-1 boundary coordinates V=T x K x K x D, every full-rank compatible complement graph has at most four stabilizing shears. If its x=0 projection map F is nonscalar, it has at most two. Any two disjoint full-rank complement graphs have at most two common stabilizing shears. Thus the four-element stabilizers of the rank-nine and rank-eleven scalar-slope constructions are already universally optimal for full-rank graphs; enlarging the common *shear* subgroup cannot solve the three-saturated integer-cover problem. This does not exclude other automorphisms, noninvariant covers, lower-rank complement members, or actual matching lifts. Independent review and scoped priority pending. Section 8 strengthens the same-type pair bound and proves that every maximal-order pair stabilizer in power-of-two field degree >=4 has only full-length residual graph orbits.
 
+[Exact scalar stabilizer classification and linearized parameterization](scalar-shear-stabilizer-classification-agent30.md): all candidate two-spaces and exact counts are now determined; rank-eleven normalized compatibility census complete. This sharpens the quartic necessary bound without asserting a smaller denominator.
+
 ## 1. Exact stabilizer equations
 
 A full-rank complement graph has the normal form from [the canonical boundary theorem](binary-odd-boundary-agent23.md):

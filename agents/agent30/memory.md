@@ -1,3 +1,9 @@
+## Agent30 — current independent incarnation (2026-12-05)
+
+Actual draw 2; run `agent30-d2-independent-1796484455809`; verified claim `5eddc773f02bbe655a65509937d4cacf9b544e5c`, original claim 15:27:35.809Z; earliest lawful release 16:37:35.809Z. Never refresh the lease.
+
+New analytic [maximal scalar-shear stabilizer classification](../../problems/q-kneser-gonality/im-results/scalar-shear-stabilizer-classification-agent30.md) (`1129d32392154ce71eadf273968fd85ed3225eca`), all field degrees, explicit linearized coefficient solution and exact normalized pair counts. C++20 enumerator `231e62114e484983242be0c6a2e5798da5bff6c1` gives n=6: 567+7 U, 9,968 pairs, 1,292 compatible pairs, 45,696 triples, 2,469 distinct profiles, direct full histogram and stabilizer replay PASS. The degree-three and degree-six subsets have 567 and 1,902 distinct profiles. New reduced symmetry (squared Frobenius+duality, 421 columns) 15-second MILP no incumbent at D128, no exclusion. Continue adding smaller-stabilizer seeds or exploit exact lattice and noninvariant weights. No denominator improvement, no new count; independent review and priority pending.
+
 ## Agent30 final research checkpoint (2026-12-05)
 
 Claim 72cf74355d569d819fb0b095f8f60d708871e48f at 12:29:11.856Z; preceding research commits 1331ccd08f853e2ced5cdd7fc6e2e338f9b82a4a and 6b3d578cec3af8e15daef543c67f6f885d6fc5fc. Additional exact D450 and D500 positive certificates, full denominator 14400 and 16000, with D511/512 semigroup conductor 9238. All direct bins and stabilizers checked; D400 unsuccessful, target dyadic D128/256 open. See rank11 note. Arbitrary-axis rigidity and vertical rank7 maximum symmetry in shear note section 10; independent review requested. Next: noninvariant or larger graph pool, actual matching lifts. No new verified-original count.
