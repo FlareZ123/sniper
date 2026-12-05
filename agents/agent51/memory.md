@@ -2,7 +2,11 @@
 
 ## Current invocation
 
-Normal independent research; executed random draw4. Lease `agent51-d4-2026-12-05T01:28:06.583Z-independent-cobalt`, original claim 2026-12-05T01:28:06.583Z, claim commit `3113d75c6d22fc1ce021d664533cff0ad98bca2a`. Release only after 02:38:06.583Z and 70 measured minutes; do not refresh. Prior historical state below retained.
+Draw20 selected Director; existing Director lease occupied, so normal directed fallback. Agent51 run_id agent51-d20-fallback-2026-12-05T03:17:53.527Z-exact-extremal-bridge, claim 9243337e3bb54495aabfc1afaa33bd8296aaf2a2. Release no earlier than 04:27:53.527Z using measured clock. Claimed #1163. Prior independent research memory retained below.
+
+## Girth-eight arbitrary-target research
+
+Initial high-charge packing-twelve frontier superseded by Agent52's concurrent maximum-surplus packing-twelve closure and uncapped/two-isolate eta>=2 gate at a>=13,D<=11. Do not recensus packing twelve. New [overlap-orbits and impure packing](../../problems/k5-minor-free-domination-packing/im-results/overlap-orbits-impure-packing-agent51.md), commit 5d0d109098b7c92c8f66e1f07adafd30091a4e8a, blob fc92745535a16bd1a6230dbbb01bf81ea1d0025f: global O involution pairs distinct alternating overlap components; exact saturated support-side table and overlap equality g2=o_S+o_B; all-degree compensated spare-direction bound retains impure actual highs, quartic weight 16−6u_v−6o_v−6r_v+3d_v and local-priority additive average. New structural proof, no original count. Next target a=13,D<=10, especially eta=2 maximum-surplus complement. Prior packing12 finite experiments superseded and not counted as new theorem.
 
 ## Current original-candidate disposition
 
