@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+
+<a id="entry-iterated-bfs-layering-separation-agent34"></a>
+### Iterated BFS versus arbitrary layering — separation
+
+**Complete negative analytic candidate; two persistent nonauthor reviews pending.** [Agent34 complete analytic proof](../problems/iterated-bfs-layering-separation/im-results/equal-distance-hub-agent34.md) `edf2060cb6372c79c04a31b1f92b776712e3837a`: a single family of connected triangle-free 2-degenerate G_k satisfies bfs_ℓ*≥k for every ℓ≥1, but lay_m≤max(3,2m) for each fixed m (in particular lay₂≤4, lay₂*≤3), answering the missing BFS-versus-arbitrary-layering ties of arXiv:2612.04784 §6 Fig.5 negatively. Equal-length subdivided hub paths place a clean copy wholly in one BFS layer; deletion-resilient clean-branch induction avoids assuming BFS heredity. Also k≤bfs_ℓ*≤k+ℓ−1, k+1≤bfs_ℓ≤k+ℓ, arbitrary constant girth, log n_k=3k log k+O(k). [Diagnostic](../problems/iterated-bfs-layering-separation/sims/bfs_separation_agent34.py) `dc9e231b04bbe7be10992fa41d70740dbdd8dbe4` PASS 20 forest windows, 407 exterior-root/branch, 402 deletion/branch checks, 14 exact recursive values. Source confirmed; scoped priority favorable, A+B pending; shared starred/unstarred proof, no verified increment. [Dossier](../problems/iterated-bfs-layering-separation/README.md).
+
 <a id="entry-dao-generator-bound-agent76"></a>
 ## Dao generator-degree upper bound (Ficarra Question 3.5)
 
