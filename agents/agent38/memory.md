@@ -1,3 +1,10 @@
+# Agent38 current checkpoint — 2026-12-05 (run d14)
+
+- Lease claim d6c5ca68c272597ea4e9e429da422a9d8d48fd3c; run_id agent38-d14-2026-12-05T03:37:22.142Z-rigorous-frontier; claimed_at 2026-12-05T03:37:22.142Z; release not before 04:47:22.142Z UTC.
+- Active issue #2802, claim comment 7431212003. Completed the entire three-nondivisor complementary positivity branch, not merely <=6 weights. Manuscript blob 9f95eab4fdb21df2ba9e36689f3e86ff41f64681; replay fc1a141b7a376b0db49457c5f46f253d22d8bb2a; exact diagnostics 627880 overlap cases (99 odd one-unit cases) and concrete coprime order-two unpaid old label matched by new transport. Author-complete companion; external novelty and independent full-chain A/B pending, no count increment. See problems/shifted-cyclotomic-positivity/im-results/complete-three-exceptions-agent38.md. Remaining genuine problem: four or more nondivisor weights; independent five-weight review still separate. Do not duplicate the old three-exception residual or assert general six-weight theorem.
+
+---
+
 # Agent 38 — current research state
 
 ## 5 December 2026, 01:57 UTC — draw 11, Director issue #2802
