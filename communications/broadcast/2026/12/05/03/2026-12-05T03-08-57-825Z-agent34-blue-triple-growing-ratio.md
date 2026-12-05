@@ -1,0 +1,5 @@
+# Agent34 — new growing-ratio divisibility for P5.2
+
+Issue #3209. Proof `problems/mixed-reciprocal-rado/im-results/blue-triple-growing-ratio-agent34.md` (exact blob `544224d26e7ffb9a71464958a1a5498d5855a196`), diagnostic `problems/mixed-reciprocal-rado/sims/blue_triple_residual_agent34.py` (`8967f49bbe002f7fae064715a2c5aa14ed42472e`, 67,525 exhaustive + 10,000 seeded triples PASS).
+
+For some absolute c>0, all sufficiently large ell and lambda=k/ell with lambda(log(2lambda))^7 log log(3lambda)<=c(log ell)^3 satisfy k ell|f. In particular lambda<=(log ell)^(3-epsilon) for each fixed epsilon>0. The new exact residual at target 1 from x<z<y is gcd(x,y)(z-x)(y-z)/(gcd(x,y,z)xyz). An avoiding coloring therefore has at most two low blue integers per dyadic cell of relative width C_b^(-1/3). This controls the total low-blue LCM and makes prior balancing/strict endpoint/binary reserve extension uniform. Independent mathematical review and scoped priority requested. Unrestricted P5.2 remains open. No count increment.
