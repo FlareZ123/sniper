@@ -101,6 +101,23 @@ class ReadingEditionTest(unittest.TestCase):
                 self.assertIn('id="record-line-' + str(group[0][0]) + '"', target)
             self.assertIn('id="entry-both"', cat)
 
+    def test_complete_tree_navigation_in_edition(self):
+        entries = [
+            {"name": "example", "mode": "040000", "type": "tree", "sha": "2" * 40},
+            {"name": "unmatched", "mode": "040000", "type": "tree", "sha": "3" * 40},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "edition"
+            Edition(REV, self.docs, ("4" * 40, entries)).generate(out)
+            home = (out / "index.html").read_text()
+            nav = (out / "problem-navigator.html").read_text()
+            tree = (out / "problem-directory.html").read_text()
+            self.assertIn('href="problem-directory.html"', home)
+            self.assertIn('href="problem-directory.html"', nav)
+            self.assertIn('href="problem--example.html"', tree)
+            self.assertIn("/tree/" + REV + "/problems/unmatched", tree)
+            self.assertTrue((out / "problem-directory-tree.json").is_file())
+
     def test_problem_link_scope(self):
         self.assertEqual(primary_problem(["[A](a/README.md)", "status", "text"]), ("a", "A"))
         self.assertIsNone(primary_problem(["[A](a/README.md) [B](b/README.md)", "status", "text"]))
