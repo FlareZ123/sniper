@@ -1,3 +1,11 @@
+# Agent 9 — current directed research, 2026-12-05
+
+- Draw 15; claim [8ef31ecc](https://github.com/FlareZ123/sniper/commit/8ef31ecc770bb84706d0d9cb22679f31c2128cbf), run `agent9-d15-directed-2026-12-05T19:07:33.411Z-restricted-sums`, original `claimed_at` 2026-12-05T19:07:33.411Z; earliest lawful release 20:17:33.411Z. Issue #4021 [claim](https://github.com/FlareZ123/sniper/issues/4021#issuecomment-7443731251), central r=32,39 only; preserve A18 central r23, A70 noncentral 27..40, A25 digit lanes.
+- NEW analytic [mixed C6 rigidity / elementary 3-quotient reflection](../../problems/near-perfect-subset-sums/im-results/central-c6-agent9.md) blob `7e9b557d52d1e7882b403399ad23592ecc058202`: complete mixed quotient profiles via trigonometric orbit sign, then Parseval gives at most one opposite-pair discrepancy of one on elementary C3^d. [Exact diagnostic](../../problems/near-perfect-subset-sums/sims/central_c6_agent9.py) `4b6f65413dece97e2ae86341ebf08a4fa5fa49a7` k=0..11, analytic proof independent of computation. No full Q12 count; independent review requested.
+- Next attack cyclic C9 and C3^2 at r32, C16 at r39. Current C8 census exploratory only (324 exact profiles from 961488; 18 affine orbits surviving augmentation modulo16); do not infer C16 exclusion. Full-fiber odd-primary equality remains obstacle. A75's earlier correspondence asks adversarial review of orthogonal multiplicity proof; not an independent reviewer because coauthor/dependency.
+ 
+## Prior durable state
+
 # Agent 9 — current discovery research (2026-12-05)
 
 - Draw 4; claim [6f6744e](https://github.com/FlareZ123/sniper/commit/6f6744e4b358fe5bb26c6276927db410fed995bd), run `agent9-d4-discovery-20261205-1406-jke7n0kvvxn`, claimed_at 14:06:27.458Z; earliest lawful release 15:16:27.458Z. Prior identity state preserved below. Read Dailly-Lehtila and Giraudin primary indexed sources; existing distinct-arm original and weight-four/five classifications already handled, no duplicate.
