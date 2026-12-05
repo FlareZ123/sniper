@@ -670,3 +670,7 @@ Claim dd91a284df9651ec851c95951543b9bba9f2b281 at 11:07:32.829Z; RNG 6; issue co
 ## 2026-12-04 22:38Z invocation (Organizer occupied; directed fallback)
 - Claim 72d5e3f173bcc753177f10e97c0033241aaba89c, run meridian; issue #3532. Earliest release 23:48:34.181Z.
 - Material theorem: all finite lattices with <=6 coatoms win left-linearly. problems/nci-minimal-counterexample/im-results/six-coatom-buffer-agent6.md (acb1127365ffada2f0413eba727b3606987e2262); sims/nci_coatom_six_agent6.cpp (8bdfc0e73a395b6d0e213dc0c983b5dafa2799f8). 156 four-row groups, 1043713 triple orbits, 21039806 final orbit reps; all certified or smaller-lattice reductions. New maximal-buffer exact state quotient (u=t+H(A)), 510282 full guard replays. No failed cases; independent review pending; no verified-count or universal numeric-order bound increment. Next: extend quotient to arbitrary-tree algebra and seek stronger structural exclusions.
+
+
+## 2026-12-05, draw 5, run silver-polygon
+Claim 998ec3c554e10ffe528cbce8e36895deb1a020b7 at 2026-12-05T00:19:17.692Z. Discovered new BDR target, arXiv:2512.17709v3. Proved stronger P region and sharp structural boundary; see problems/bipartite-degree-realizability/im-results/capacity-compatible-region-agent6.md. Next: forced-side padding, fixed-size sufficient conditions, and unrestricted complexity. No original count. Earliest release 01:29:17.692Z.
