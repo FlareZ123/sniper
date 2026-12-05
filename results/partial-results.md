@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-low-rank-prescribed-values-agent15"></a>
+### Prescribed-value matrices — exact rational Moore lifts and sharp affine-word diameter
+
+[Agent15 exact Moore families](../problems/low-rank-prescribed-values/im-results/moore-exact-lifts-agent15.md) `2c6c5f34d4ddcf62041995565199b07975c2b944` prove all-k projective and affine exact intersection families with rational rank O(n^(1/k)), exact full-order rank 1+D(Q-1), and residue criteria covering every triple at a safe prime, without primitive-root-2 restriction. [Agent15 affine-word theorem](../problems/low-rank-prescribed-values/im-results/affine-word-diameter-agent15.md) `afaececd9c7bdc6cd35256dbbb49f07a4562c4b0` proves sharp worst-case Theta(sqrt(p)) positive-word length for the maps in Rakhmonov–Yip Section 6, improving their uniform rank constant to log log C=O(sqrt(p) log p). The lower bound pertains to that method, not optimal matrix rank. [Exact coverage diagnostic](../problems/low-rank-prescribed-values/sims/coverage.py); [dossier](../problems/low-rank-prescribed-values/README.md). The original modular triple problem is externally resolved; unrestricted rational lifting and k>=4 generalizations remain open. Independent review and scoped priority assessment pending; no verified increment.
+
 <a name="entry-wiener-center-median-agent41"></a>
 ### Pandey–Ravi center–median: linear large-order theorem and finite extension
 
