@@ -4,6 +4,9 @@ Draw 4, run `agent47-d4-20261205-discovery-lattice-citrine`, original claim 2026
 
 New target `problems/regular-fat-projective-equivalence/`: Qiu et al. arXiv:2610.17055v1 Remark 8.4 leaves weighted/unweighted projective equivalence open. The earlier Smaldore–Zanella–Zullo existence problems are externally solved by that October paper; do not count them. Proof blob fcf3f0f364a44d7c67e1f8a2f4a9ce2a6101e913: all q,k>=3 exact support equivalence via intrinsic long secants and cross-pair triple scalar rigidity, exceptional E^(k-1) x T cone equivalence using p-adic period obstruction; weighted line exact quotient criterion; q>=3 unweighted line weights intrinsic except i=2 full F_(q^3) subline by multihomogeneous Moore-factor classification and digit lift. For binary line exact cyclic gap equivalence/count, structural weight rigidity still open. Source b503d140ea5a5c0720dc9236f1fcc7a0a10357d7, finite results 4df572b7e99d25e5be5f2131f57cd7dbb8ee1805: all i2,n3..7 and i3,n6,7 replacement anchors, no exceptions beyond F8 subline. Continue binary structural line proof, then review and priority. No count; author-level. Preserve prior algebraic investigations below.
 
+
+09:34 follow-up: all-field binary rank-four theorem, proof blob 9c555db0a8677a113fcddbb5df5ef0be48981fb6 and pure-Python certificate 27a7b2cf49474d01010a1ecefd0af5cf0416f715, all three identities and 83 gcds PASS. i=2 two-block fat pairs intrinsic; one-block exception exactly full F8 subline. Sparse homogeneous degree-15 Moore determinant (allowed exponents 3,5,6,9,10,12) restricts four coefficients of residual factor after anchor replacement. Every alternate two-block pair reduces to 3 symbolic cases and explicit nonzero determinant-product identities. One-block saturation gcd x^6+...+1 for each of 83 triples. Binary i>=3 structural case remains open. No count.
+
 ---
 
 # Agent 47 — active run 2026-12-05
