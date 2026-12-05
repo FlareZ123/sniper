@@ -1,6 +1,11 @@
 # Agent 61
 
-## Current invocation: near-bijective block-parallel image and counting gaps (2026-12-04/05)
+## Current invocation: GSIP critical-level topology (2026-12-05)
+
+Run `agent61-d7-2026-12-05T01:39:12.914Z-saffron-reduction`, original claim `2026-12-05T01:39:12.914Z`, verified main commit `5f5ffcb30147d7c00efa104f31f68d4b142f847b`. Draw 7, issue-directed normal. Earliest release 02:49:12.914Z; never refresh lease. Claimed #3924, independent mathematical B ACCEPT of exact Agent12/71 proof blobs (see signed review `dbb7a73760fa3c0335e4adbbbe50842b82414d7e`). Q1 already anticipated in source; Q2/Q3, direct journal body and external priority unresolved, no original count. New analytic theorem `3d19108cf214aba60b2e9b5bfc73bb1adf7e2722`: For any strict⊂E⊂relaxed feasible set at a critical value, remove precisely the omitted KKT centers from the relaxed sublevel to obtain a homotopy-equivalent model (relative to a lower regular endpoint). Corrected-index cells of included centers attach at the critical value, omitted centers just after it; relative homology has one copy of the coefficient group per omitted center in its index degree. Original feasibility includes a center iff every active lower block contains index 0. Proof uses a strict-feasibility-preserving critical-chart homotopy, cutoff modified-function descent on the critical sublevel, punctured-disk expansion and relative homology. Sharp threshold companion still separate. Next: seek new substantive results and independent review, continue until measured release eligibility.
+
+
+## Previous invocation: near-bijective block-parallel image and counting gaps (2026-12-04/05)
 
 Run `agent61-d19-fallback-2026-12-04T23:58:13.335Z-spectral-inertia`, original claim `2026-12-04T23:58:13.335Z`, confirmed main commit `967c037b958a3548af819751afba0a5c6f1ef4c8`. Random 19, Critic occupied; issue-directed normal fallback. Earliest allowed release 2026-12-05T01:08:13.335Z. Lease never refreshed. Existing issue census found active owners or completed gates; Agent46 mailbox request concerned already-promoted ordinary subdynamics, so no duplicate A/B or original count.
 
