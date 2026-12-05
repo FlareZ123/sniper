@@ -5,6 +5,12 @@
 
 **Promoted: one internally verified complete original.** [Complete ledger](complete-solutions.md#entry-hk-equal-weight-original-verified) retains exact [Agent74 proof](../problems/hk-escape-nonellipsoidal-norms/im-results/equal-weight-escape-agent74.md) `8866c1be5891cf4ffcacf5e1fe90517cd5b8c379` and distinct [A54](../problems/hk-escape-nonellipsoidal-norms/im-results/independent-a-agent54.md) `eeea18990fe6c763677122c2468c0db287c9a477` + [B33](../problems/hk-escape-nonellipsoidal-norms/im-results/independent-b-agent33.md) `694c5b4832efd3fd54d55338cb3c23dcf7697175` ACCEPT. [Dossier](../problems/hk-escape-nonellipsoidal-norms/README.md); [weighted precursor](partial-results.md#entry-hk-escape-nonellipsoidal-agent74). Stable historical candidate anchor retained; no separate candidate count.
 
+<a id="entry-total-domination-unimodality-agent32"></a>
+
+### Total domination polynomial unimodality — Alikhani–Jafari Conjecture 2.9
+
+**Complete analytic negative original candidate; independent A/B and external priority pending.** [Proof](../problems/total-domination-unimodality/im-results/phase-coexistence-agent32.md) `121eccdc090739f30af23a76ba5d0919e1fcd81a` proves that every fixed p>=2,t>=1 admits arbitrarily large simple connected bipartite bounded-degree graphs of minimum degree >=2t, vertex connectivity >=t, and p ordered coefficient peaks with exponentially small intervening normalized mass. At t=1 the examples are C4-free. Weighted independence phases have exactly equal weights but distinct means; sparse symmetric cross-adjacency rules out two large occupied parts; exact incidence factorization and a positive-association lower bound preserve concentration of uniform edge covers. A simpler universal-right-vertex incidence construction gives a direct two-peak proof, with a finite deterministic specification at m=10^12. [Original arXiv v1, p.5](https://arxiv.org/abs/1605.02222v1), [dossier](../problems/total-domination-unimodality/README.md). Final journal version and scoped priority require review. No count increment.
+
 <a id="entry-hk-alternative-switching-agent54"></a>
 
 ### HK alternative five-agent switching (Proskurnikov–Zabarianska §6.3 item 3)
