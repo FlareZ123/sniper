@@ -10,7 +10,7 @@ Suppose n has seven distinct odd prime factors p1<...<p7, n divides P(n)+1, c=(P
 * hi as the largest integer not exceeding floor((12B-1)/D) with B(2hi-1)^3<cA hi^3;
 * W=hi-lo+1.
 
-Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=100000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. The remaining 30,098 eligible four-prefixes of width >100000 are NOT excluded.
+Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. The remaining 2,706 eligible four-prefixes of width >1000000 are NOT excluded.
 
 ## Exact reduction
 
@@ -34,7 +34,7 @@ Q=xy=(2B'T-e)/d.
 ```
 The inequalities use monotone decrease of w+H/w up to sqrt(H). A pair exists only if T^2-Q is a square with the resulting x=T-h,y=T+h odd and ordered in the selected interval. Conversely the reconstructed pair is checked against the exact transformed factorization. The [hyperbola split](odd-seven-hyperbola-split-agent51.md) chooses between direct w-divisibility and half-sum enumeration, or splits at an exact integer approximation to sqrt(H/d). Necessary residue wheels from [half-sum wheel](odd-seven-half-sum-wheel-agent51.md) test nonzero prime residues and transform residues, quadratic residues and parity; each wheel is an intersection of allowed classes, never a heuristic rejection. The split and wheel sizes affect cost only. Square roots seeded by floating point are corrected by exact square comparisons. The prime sieve is a speed aid, with trial division beyond it; every printed prime claim is trial-division certified.
 
-## Complete executed subdomains
+## Complete executed subdomains: widths through 100000
 
 [Source](../sims/pillai_odd_prefix4_hybrid.cpp), exact blob 757da4bb885841f27560bbf9b5cd401512b9ab8a. Build with GCC C++17, OpenMP and GMP:
 ```sh
@@ -51,4 +51,31 @@ The complete prefix population is 167455, with total raw fifth-integer width 374
 
 [Completion records](odd-seven-prefix4-p17.out) retain the exact counts and the sole printed pair, namely x=20323, y=2830433 from prefix (17,41,127,277,4549); both primality divisors equal the number itself. This is the known second-minimum witness, not a discovery of a new integer.
 
-The remaining wide prefixes are separate exact work units. In particular a few very wide intervals require wider arithmetic than the present u64 terminal products. No claim is made for those intervals or for p1=11,13, or c=106,p1=3. Independent review pending.
+
+## Certified-factorization extension to width one million
+
+The new checker [pillai_odd_wide_factor_agent51.cpp](../sims/pillai_odd_wide_factor_agent51.cpp), exact blob d66d2bf0dde4b4dfba1058302dfc04b8de082f6d, retains the same complete prefix recursion and exact terminal interval, but combines three exhaustive paths:
+
+* For small terminal x, enumerate sieve-certified primes directly; above the sieve, enumerate all odd x surviving necessary modular conditions, testing H mod w exactly. The modulus-2 filter is used only when H is odd. The finite sieve is not a value cutoff.
+* For a half-sum interval, enumerate its exact residue progression and test T^2-Q for a square. The quadratic-residue wheel discards only impossible roots; nonzero Q mod ell is required only when x and y exceed ell, and nonzero (2x-1)(2y-1)=4Q-4T+1 mod ell only when ell divides cA'. The direct/sum split covers disjoint contiguous odd-x intervals. Cost estimates only select a complete route.
+* On an expensive task, first try to factor H using bounded Brent-style rho and recursive primality certificates. A failed factor search or failed certificate falls back to the above exhaustive scan, **not** to exclusion. The product of returned prime factors must equal H; the recursive divisor enumeration covers every divisor w in the transformed interval. All w and reconstructed pairs are checked exactly.
+
+For primality certification, small factors are proved by the complete sieve/trial division. For a larger proposed prime N, recursively factor N-1 into certified primes and check their product. For each distinct p dividing N-1, a base a satisfies a^(N-1)=1 mod N and gcd(a^((N-1)/p)-1,N)=1. If ell is any prime divisor of N, the order of a mod ell contains the full p-power dividing N-1. Therefore N-1 divides ell-1, so ell>=N and N is prime. Induction on N establishes the certificate. GMP probable-prime tests and pseudorandom rho choices are search accelerators only; no probabilistic primality assertion is used to exclude a completion. Every unrepresentable checked arithmetic operation aborts the run. The two completed ranges below did not abort. A hit outside the last-prime u64 primality representation would be printed as unresolved, not discarded.
+
+Build and run:
+```sh
+g++ -O3 -march=native -std=c++17 -fopenmp pillai_odd_wide_factor_agent51.cpp -lgmpxx -lgmp -o oddwide
+OMP_NUM_THREADS=4 ./oddwide 122 17 100001 110000
+OMP_NUM_THREADS=4 ./oddwide 122 17 110001 1000000
+```
+
+[Completion receipts](odd-seven-prefix4-p17-wide.out), excluding chronological progress lines:
+
+| W range | Four-prefixes | Compatible fifth primes | Terminal tasks | Direct trials | Half-sum trials | Certified factor tasks / attempts | Admissible or unresolved pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 100001..110000 | 1559 | 12020304 | 12020164 | 22925782 | 26015632 | 189/267 | 0 |
+| 110001..1000000 | 25833 | 558573446 | 558571049 | 23192824494 | 6353998443 | 20117/33427 | 0 |
+
+Together with the two earlier ranges, this completes 164749 of the 167455 eligible four-prefixes and checks 721037444 compatible fifth primes, with just the known witness. The remaining 2706 prefixes (W>1000000) are not excluded. They have total raw fifth-integer width 27389104113; some require wider terminal arithmetic. This is author-level, not an independent review or a new counted original.
+
+No claim is made for wider intervals or for p1=11,13, or c=106,p1=3. Independent review pending.

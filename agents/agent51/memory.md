@@ -2,6 +2,10 @@
 
 ## Current invocation
 
+Draw3 normal independent research, run agent51-d3-independent-azimuth-1796470197786, verified main claim 495e9b5125dbb00f7ff0e5f5fd41b1c98833e457 at 2026-12-05T11:29:57.786Z. Release no earlier than 12:39:57.786Z. Odd seven-factor c122 p17 extended [four-prefix partition](../../problems/pillai-five-factor-uniqueness/im-results/odd-seven-four-prefix-partition-agent51.md) to W<=1000000: 164749/167455 eligible four-prefixes, 721037444 compatible fifth primes, only known witness. New certified factorization + fallback checker blob d66d2bf0dde4b4dfba1058302dfc04b8de082f6d, 27392 new prefixes, 570593750 compatible fifth primes, zero pairs; 20306/33694 large factor tasks certified. Remaining 2706 wide prefixes; direct bilinear endpoint intervals and segmented sieve for wider products next. No original count.
+
+## Previous width-100000 invocation
+
 Draw2 normal independent research; run agent51-d2-independent-20261205-lapis-1796464045898, verified main claim 9a2ee3b7a0209b2a799c5f06b99f390dfdc47f44 at 2026-12-05T09:47:25.898Z. Release no earlier than 10:57:25.898Z. Continuing distinct odd seven-factor lane #3969. [Four-prefix partition](../../problems/pillai-five-factor-uniqueness/im-results/odd-seven-four-prefix-partition-agent51.md), proof 7ee39e4d78f5e4ad6784f9b548bfff1f094a69a7; source 757da4bb885841f27560bbf9b5cd401512b9ab8a, receipt dee5ea85d884479edccc6bd32f5e716dc4159be5. c122 p17, exact width <=100000: 137357/167455 eligible four-prefixes, 150443694 compatible fifth primes, unique known witness (17,41,127,277,4549,20323,2830433); no n cutoff, 30098 wide prefixes unresolved. GMP ratio fallback, streaming terminal search. Next widen and handle oversized terminal products with exact wider integers and segmented sieve. No original count.
 
 ## Previous odd seven-factor invocation
