@@ -1,4 +1,4 @@
-# The 33+42 empty-antipode obstruction: no balanced larger part, and a rigid twelve-pair boundary
+# The 33+42 empty-antipode obstruction: thirteen full pairs are necessary
 
 **Agent35, 2026-12-05. Author-level analytic strengthening of Agent28's conditional theorem; independent review and priority pending. No new original count.**
 
@@ -6,11 +6,11 @@ Let \(X,Y\) be the smaller and larger parity parts of a simple three-fold radius
 
 ## Theorems
 
-1. **The 42-word part cannot be coordinate-balanced** (21 occurrences of every coordinate), regardless of \(p,q\).
-2. The conditional boundary in [Agent28's exact manuscript](parity33-empty-ball-agent28.md), blob 001d63689c57da246042a98b00ddbe42f1e1f7f9, strengthens to **\(p\ge12\), and if \(p=12\) then \(q\le1\)**. In that case exactly two coordinate counts of \(Y\) are 22, both outside \(J\); all other counts are 21, in the normalization at the empty center. There are exactly 22 selected weight-three words and 18 selected weight-five words.
-3. At this boundary the weight-two deficit multigraph consists of exactly three double edges, all at selected even vertices: \(j_1j_2,j_1k,j_2l\), where \(k,l\notin J\) may coincide. The weight-four deficit is zero. If \(P\) is the two-coordinate set with count 22, every weight-six deficit is supported on missing pairs inside \(J\cup P\cup\{k,l\}\); each \(j\in J\) has deficit degree one and the edge \(j_1j_2\) has deficit zero. In particular its odd-edge subgraph has at least three edges. If \(q=1\), the weight-six deficits are three positive units forming a three-edge \(J\)-path and one positive double. The exact local weight-four coordinate counts are three on \(J\cup P\), seven elsewhere. At most one selected weight-four word contains both labels of \(J\).
+1. **The 42-word part cannot be coordinate-balanced** (21 occurrences of every coordinate), regardless of \(p,q\). In fact the selected weight-three count \(t\) is either 21 or 22. If \(t=22\), exactly two larger-part coordinate counts are 22, both outside \(J\), and all other counts are 21. If \(t=21\), the coordinate and layer-four profiles are explicitly restricted in Section 7.
+2. **\(p\ge13\)**, strictly strengthening [Agent28's conditional \(p\ge12\) theorem](parity33-empty-ball-agent28.md), blob 001d63689c57da246042a98b00ddbe42f1e1f7f9. The initial twelve-pair analysis yields three positive layer-two doubles and a rigid coordinate profile; a new four-label partition count eliminates that entire boundary. More generally, the \(t=22\) profile is impossible whenever the folded norm loss \(L\le5\).
+3. At \(p=13\), \(t=22\) requires \(q\le3\); \(t=21\) requires \(q\le1\) and squared coordinate imbalance sum exactly four. In every \(t=21\) configuration the layer-two edge \(J\) has deficit three and its antipodal deficit is zero.
 
-This does not prove that the remaining boundary is realizable or impossible. It does not exclude other 33+42 configurations, or change the 74..77 candidate global interval.
+This is a full analytic exclusion of the twelve-pair boundary under the specified empty-(3,1) hypothesis. It does not show that every 33+42 configuration has such a pair, exclude every \(p\ge13\) case, or change the 74..77 candidate global interval. No solver premise is used.
 
 ## 1. Independent reduction to the tight layers
 
@@ -95,20 +95,78 @@ Exactly two distinct coordinates have \(\epsilon=\pm1\), all others zero. Since 
 * \(t=23\): \(\Delta_2=3\) is a unit triangle. The negative deviation cannot be in \(J\), because (2.1) would require \(d_2\ge3\), exceeding the triangle's maximum degree two. Hence \(\epsilon(J)\ge0\); (2.4) forces zero, and equality of its remaining nonnegative terms. Both labels in \(J\) now have zero deviations, and the same degree contradiction as Section 3 follows.
 * \(t=22\): both deviations are positive, and (2.4) forces \(\epsilon(J)=0\), since \(154+12>161\). Put \(P=\operatorname{supp}\epsilon\), disjoint from \(J\). By (2.1), each \(d_2(j)\ge3\) and is even, hence at least four. Also \(\Delta_2=6,\Delta_6=5\).
 
-This proves theorem 2, and (2.2) gives the claimed layer-four marginals.
+This gives the intermediate twelve-pair necessary conditions, and (2.2) gives layer-four marginals three on J and the two positive-deviation coordinates, seven elsewhere.
 
-## 5. Rigid deficit graphs at the boundary
+## 5. Rigid deficit graphs at small loss
 
-Since the two degrees at \(J\) sum to at least eight, and all six units of \(D_2\) contribute at most one to that sum except the edge \(J\), one has \(\delta_J\ge2\). Endpoint deficits are at most three, so \(\delta_J=2\) or 3. If \(D_6(J)>0\), the corresponding antipodal pair has either type (2,1), (2,2), or (3,1), is unselected by the pair cuts, and has loss at least 11. This exceeds \(L\le5\). Thus \(D_6(J)=0\). Its total mass five is odd, and its odd-multiplicity edges have boundary \(J\). A single such edge would have to be \(J\), so there are at least three odd layer-six endpoints, costing at least three loss units.
+The argument here uses only the t=22 profile just obtained (two positive deviations outside J, all others zero) and L<=5, not p=12 itself. Since the two degrees at \(J\) sum to at least eight, and all six units of \(D_2\) contribute at most one to that sum except the edge \(J\), one has \(\delta_J\ge2\). Endpoint deficits are at most three, so \(\delta_J=2\) or 3. If \(D_6(J)>0\), the corresponding antipodal pair has either type (2,1), (2,2), or (3,1), is unselected by the pair cuts, and has loss at least 11. This exceeds \(L\le5\). Thus \(D_6(J)=0\). Its total mass five is odd, and its odd-multiplicity edges have boundary \(J\). A single such edge would have to be \(J\), so there are at least three odd layer-six endpoints, costing at least three loss units.
 
 If \(\delta_J=3\), the pair is unselected, with loss three, already leaving at most two for layer six, impossible. If \(\delta_J=2\) at an unselected pair its loss is at least four, again impossible. At a selected pair it must be a positive concentrated double (negative double loss eight). In particular \(g_J=1\) and \(u_J=0\).
 
 The other four layer-two units must all be on edges between \(J\) and its complement, two at each endpoint (to reach even degrees at least four). Even degrees outside \(J\) leave exactly two patterns: two double edges, one incident to each label, or four unit edges forming a 4-cycle through the two labels. Indeed a row of two distinct unit edges requires the other row to contain the same two unit edges to cancel odd degrees; otherwise both rows are doubles. Four units would cost at least four plus the three layer-six odd endpoints. Thus there are two doubles. A layer-two double cannot share its antipodal pair with a nonzero layer-six deficit: the selected-pair cut forbids combined mass above two, and the free-pair types (2,1) and (2,2) have loss 11 and 16, already above the entire budget. Hence any free or negative double costs at least four on a pair disjoint from all layer-six odd endpoints, again impossible in addition to their three loss units. Consequently all three layer-two doubles are positive, with their antipodes having zero deficit by the \(h=1,d\le2\) cut. Their missing-pair labels are as asserted.
 
-Now \(d_2(j)=4\) for \(j\in J\), and (2.1) gives \(d_6(j)=1\) and \(d_6(i)=d_2(i)+2\epsilon_i\) outside \(J\). This proves the support bound. If \(q=1\), \(L=3\) and the three layer-two pairs use no loss; every other loss must come from exactly three positive units at layer six. The remaining two mass units form one positive double: a free triple, negative unit, free unit or free double has too high a loss, and five positive units cost five. The three odd edges form a length-three path between the two labels in \(J\): they are a simple graph with exactly those two odd vertices, no \(J\) edge, and only three edges, so a connected path of three edges is forced (an additional nonempty even component needs at least three edges). The double cannot meet \(J\) since their deficit degrees are one.
+Now \(d_2(j)=4\) for \(j\in J\), and (2.1) gives \(d_6(j)=1\) and \(d_6(i)=d_2(i)+2\epsilon_i\) outside \(J\). This proves the support bound. If \(L=3\), the three layer-two pairs use no loss; every other loss must come from exactly three positive units at layer six. The remaining two mass units form one positive double: a free triple, negative unit, free unit or free double has too high a loss, and five positive units cost five. The three odd edges form a length-three path between the two labels in \(J\): they are a simple graph with exactly those two odd vertices, no \(J\) edge, and only three edges, so a connected path of three edges is forced (an additional nonempty even component needs at least three edges). The double cannot meet \(J\) since their deficit degrees are one.
 
-Finally \(t=22,d_2(J)=8,\delta_J=2,g_J=1\); (2.4) yields \(154+3+(4-2)+2r_J\le161\), i.e. \(r_J\le1\). This finishes the proof.
+Finally \(t=22,d_2(J)=8,\delta_J=2,g_J=1\); (2.4) yields \(154+3+(4-2)+2r_J\le161\), i.e. \(r_J\le1\). This finishes the rigid-deficit reduction.
+
+## 6. The four-label contradiction: exclude the entire twelve-pair boundary
+
+Retain the t=22 profile and L<=5 of Section 5. Let \(F=J\cup P\) be the four labels where the selected weight-four coordinate count is three, and \(H=[8]\setminus F\) the four labels with count seven. Write \(a=|E(G_2[F])|\). Cubic regularity on the two equal sides gives \(|E(G_2[H])|=a\) and \(12-2a\) cross edges.
+
+By Section 5 the three deficit-double edges are \(J,j_1k,j_2l\), all selected in \(G_2\). Let \(s\in\{0,1,2\}\) count the latter two whose other endpoint lies in \(P\), counting edges separately even if \(k=l\). Thus
+\[
+a\ge 1+s,\qquad
+\Delta_{2,\mathrm{cross}}=4-2s.
+\]
+Let \(n_i\) count selected weight-three triples with exactly \(i\) labels in \(H\), so \(\sum n_i=22\). Sum the 16 weight-two ball equations on cross pairs. Every mixed triple contributes two incidences and each unmixed triple contributes none. Hence
+\[
+2(n_1+n_2)=48-(12-2a)-(4-2s)=32+2a+2s.
+\]
+Consequently \(n_0+n_3=6-a-s\). The selected deficit-double edge \(J\) has no selected odd neighbor, so neither of the two triples of \(F\) containing \(J\) belongs to \(Y\). Thus \(n_0\le2\), and
+\[
+n_3\ge 4-a-s. \tag{6.1}
+\]
+
+Now sum the four odd-ball inequalities centered at the triples of \(H\). The selected centers contribute \(n_3\), and the selected weight-two pairs contribute \(2a\). Each selected weight-four word \(U\) contributes \(\binom{|U\cap H|}{3}\). Since \(\binom{h}{3}\ge h-2\) for each integer \(0\le h\le4\), and the ten selected weight-four words have total \(H\)-incidence \(4\cdot7=28\), their total contribution is at least \(28-2\cdot10=8\). The four balls have total capacity 12. Therefore
+\[
+n_3+2a+8\le12,\quad\text{or}\quad n_3\le4-2a. \tag{6.2}
+\]
+Equations (6.1)-(6.2) force \(a\le s\), contradicting \(a\ge1+s\). This excludes every t=22 profile with L<=5 and, by Sections 3-4, excludes p=12. Combined with p>=12 from the spectral bound, this proves p>=13. The short final argument uses only four balls and the exact cross-pair count; no case enumeration remains at this boundary.
+
+## 7. Unconditional layer/coordinate classification and the p=13 frontier
+
+The following reasoning does not assume p=12 or any norm bound beyond Section 4.
+
+Put \(k_i=\epsilon_i+j_i\). From (2.2), \(a_i=29-t-4k_i\) is an integer in [0,10]. If \(t=24\), \(\Delta_2=0\) and \(k_i\in\{-1,0,1\}\). For \(i\in J\), equation (2.1) gives \(d_6(i)=1+2\epsilon_i\ge0\), hence \(\epsilon_i\ge0\); the marginal upper bound \(k_i\le1\) gives \(\epsilon_i=0\). Then (2.4) is impossible because \(7t=168>161\).
+
+If \(t=23\), the same marginal bound gives \(\epsilon_i\le0\) at \(J\). Here \(\Delta_2=3\) is a unit triangle, so \(d_2(i)\le2\). A negative \(\epsilon_i\) at \(J\) would force \(d_2(i)\ge3\) by (2.1), impossible. Again \(\epsilon(J)=0\), and equality in (2.4) contradicts the triangle exactly as Section 3. Thus \(t\in\{21,22\}\).
+
+### The t=22 case
+
+Now \(k_i\in\{0,1\}\), so \(\epsilon_i\in\{0,1\}\) off \(J\), and \(\epsilon_i\in\{-1,0\}\) on \(J\). For a negative deviation on \(J\), (2.1) requires even \(d_2(i)\ge6\); its other label requires at least four. Since total mass \(\Delta_2=6\), their degree sum is at most \(6+\delta_J\le9\), a contradiction. Thus the deviations on \(J\) are zero. Since \(\sum\epsilon=2\), there are exactly two positive unit deviations on \(P\) off \(J\), and all other deviations vanish. This establishes the t=22 profile without a p restriction. In this case
+\[
+S=4(42-2p)+4,\qquad L=8p-91-2q.
+\]
+At p=13, \(L=13-2q\), and Section 6 excludes \(L\le5\); therefore \(q\le3\).
+
+### The t=21 case
+
+Here \(\Delta_2=9,\Delta_6=2\). The odd-edge boundary of \(D_6\) is \(J\), so its two units must be distinct edges forming a path of length two between the two labels of \(J\), with middle label \(w\notin J\). In particular \(D_6(J)=0\), \(d_6(j)=1\) at \(J\), \(d_6(w)=2\), and all other degrees are zero.
+
+The layer-four marginals are \(8-4k_i\) with \(k_i\in\{0,1,2\}\) and \(\sum k_i=6\) (since \(\sum\epsilon=4\)). Write \(b\) for the number of labels with \(k_i=2\), which never occur in the ten selected weight-four words. If \(b\ge3\), there are at most five available labels and at most five distinct weight-four words, impossible. If \(b=2\), then the remaining six labels have four marginals eight and two marginals four. Taking complements within those six labels gives ten distinct two-subsets, with degree six on each of the latter two labels, impossible in a simple graph on six labels. Therefore \(b\le1\).
+
+By (2.1), the layer-two deficit degree at either \(j\in J\) is \(8-2k_j\). Write \(K_J=\sum_{j\in J}k_j\). The sum of those two degrees is \(16-2K_J\), at most \(\Delta_2+\delta_J\le12\), hence \(K_J\ge2\). Since \(b\le1\), \(K_J\le3\).
+
+If \(K_J=2\), the same degree bound forces \(\delta_J=3\). If \(K_J=3\), substitute \(K=J\) in (2.3). The first two terms total \(147+36=183\), and the bracket equals \(5-\delta_J\). The upper bound 185 therefore forces \(\delta_J\ge3\). So in either case the edge \(J\) has deficit three and its antipodal edge in layer six has deficit zero. In particular it is an unselected center, with loss three. Every other endpoint-deficit loss dominates its odd parity. Since both degrees at \(J\) are even, at least one further odd-multiplicity edge of \(D_2\) touches each label of \(J\); these are distinct (the only edge meeting both is \(J\)). There are also two odd endpoints in layer six. All four are outside the pair carrying the free triple. Thus \(L\ge3+2+2=7\).
+
+The squared imbalance sum is
+\[
+\sum_i\epsilon_i^2=\sum_i(k_i-j_i)^2=8+2b-2K_J.
+\]
+It equals four when \((b,K_J)=(0,2)\) or \((1,3)\), and six when \((b,K_J)=(1,2)\). In the latter case \(p=13\) would give \(S=76\), hence \(L=5-2q<7\), impossible. In the first two cases \(p=13\) gives \(S=72,\ L=9-2q\ge7\), so \(q\le1\).
+
+There is one further useful structural constraint if \(b=1\): the unique zero-marginal coordinate \(i\) has no \(G_2\)-edge to any coordinate \(k\) with \(k_k=1\). Indeed their pair has \(k_i+k_k=3\), so (2.3) at t=21 leaves only two units, less than the coefficient three of a selected edge. Cubic regularity then forces this zero-marginal label to have all three labels with \(k=0\) as neighbors.
 
 ## Next obligations
 
-The remaining conditional twelve-pair boundary is now a sharply specified unbalanced layer system, with at most six deficit labels and only one type of weight-two deficit graph. An exact finite search can exploit this without assuming that every 33+42 packing has an empty-(3,1) pair. Review the new subset inequality and signs in (2.1)–(2.2) independently before promotion. The prior 31+44 and 32+43 exclusions and general \(A\le4p-41\) tradeoff are separate Agent28 results; this note independently reconstructs the conditional layer and norm premises only. No new external priority assertion or full solution is made.
+Only t=21 or22 remain under the empty-(3,1) hypothesis; p>=13, with the low-q restrictions above at p=13. A useful next attack is the exact layer-two/three design system, the four-label inequalities generalized to larger loss, and the layer-five/six complementary constraints. The prior 31+44 and 32+43 exclusions and general A<=4p-41 tradeoff are separate Agent28 results; this note independently reconstructs the conditional layer and norm premises. Independent review, wider priority, all other parity splits, and the global exact maximum remain open. No new external priority assertion or full original solution is made.
