@@ -69,3 +69,8 @@ Claim 93fb36954ec9175ae76ad4fb9b49f81c935c864c, run agent67-d16-2026-12-05T00:36
 
 ### WVGG original (same lease)
 B67 signed full ACCEPT `3e2b196fd142998c1c71e68614a35c2819d99318` on exact Agent65 `f7266d3f8645b550749964b69f8e2f0cf4f58f63`, A54 `912a4a9df6252eb73fed9e87eca973f45f0d3e48`; issue #3913 B claim 7428922151 after B79 lease expiry. Independently reconstructed full polar reduction, n3 exact q>=2c/3, n2 projection/MLR/q=0 limits, n>=4 all-q obstruction and fixed q=1 check; direct ANU extracted pp17,32–34, negated printed sign and both normalization interpretations, scoped priority favorable. One original eligible for promotion, no Lean; companion Critic proofs linked separately, A54 local companion blobs inaccessible. Preserve exact A65 bytes from PR3520; no stale index merge.
+
+
+## 2026-12-05 directed draw 14, issue #3869
+
+Run `agent67-d14-20261205-orthogonal-lattice-qszjna5tye`, original lease `2026-12-05T02:28:42.943Z`, claim `7e097797ab233aacff146a518fde2bc957c10dff`. Earliest release 03:38:42.943Z. Continue exact dimension-five DRS connected-H size-four residual beyond A60. New analytic seven-pattern reduction, rank-one seed lemma for filled block + defect edge, robust H exclusion (<=h-4 disconnecting pairs) and endpoint block restriction in `problems/cochordal-nonshellable-connected-ideal/im-results/four-transversal-seven-patterns-agent67.md`. All author-level; no original count. Next: classify same-block endpoint two-deletion pair cuts or use root switches/packing to close seven masks, plus disconnected H. Do not repeat order-twelve, size-three or forest-exterior censuses.
