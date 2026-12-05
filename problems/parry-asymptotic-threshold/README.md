@@ -97,6 +97,19 @@ New unbounded-delay theorem in the strictly Pisot family (p,p−3,p−1,p−3,p�
 
 The exact strict-gap recurrence cone terminates for every tuple when E>E*, yielding the rational maximum and all attaining distinguished depths. The preceding complete spectral decision extends to **all digits** whenever beta is the sole outside incidence root (Pisot/Salem plus cyclotomic factors), ell divides m−1 or has remainder 1, the stated small residual sum condition holds, deg_Q(V)>m/2, or V is rational. The r=0 cancellation proof now uses the equality of rho^d(M−rho) at 1 and beta when s=1, forcing a positive derivative at 1 even p=1. The exceptional low-degree irrational, all-unstable-cancellation, zero-minimum regime is still not classified; existence unproved. Universal E* and the exact ordinary single-sequence reduction do not depend on resolving it. Two exact nonauthor reviews and full external priority comparison are requested; no change to the three verified original counts.
 
+[Universal exact-arithmetic E* and strict-gap tool](sims/parry_universal_certificate_agent16.py) `785dcf6f78571d673ad4645e742f541e5fa84a6d` implements the new all-digit formula using the unique positive root of H, exact polynomial gcd and rational interval Horner. Its certificate generator uses the forcing recurrence; its verifier independently rebuilds substitution lengths and the periodic convolution and checks every prefix inequality and the infinite-tail cone. [Eight exact certificates](im-results/universal_parry_certificates_agent16.json) `1f51e984036f6aa0644272bab7e53dbf67e2f366` recover sparse m=6 and the resonant p=5 example, and additionally certify six nonsparse zero-digit strict gaps:
+
+| Digits | Ordinary E | Unique maximizing depth |
+|---|---:|---:|
+| (1,1,0,1,0,1) | 237037/83637 | 21 |
+| (1,0,0,1,0,0,0,1) | 37748/15309 | 26 |
+| (1,1,0,0,0,1,0,1) | 3957823/1461647 | 29 |
+| (1,1,0,1,0,0,0,1) | 1398149/502779 | 25 |
+| (1,1,0,1,0,1,0,1) | 11507/4093 | 15 |
+| (2,0,0,0,1,1) | 206494/66445 | 16 |
+
+All eight certificates pass. Example usage from the dossier: `python sims/parry_universal_certificate_agent16.py --verify im-results/universal_parry_certificates_agent16.json`, or supply digits and `--max-depth 100 --output certificate.json`. A bounded search without a certificate is explicitly inconclusive, not an equality decision. The mathematical termination theorem covers the spectral classes above; the full Baker–Wüstholz cutoff implementation is not supplied. These examples remain uncounted companions pending reviews and priority.
+
 ## All positive digits: least-period asymptotic formula and broader ordinary decision (Agent16 companion)
 
 [Least-period theorem](im-results/positive-least-period-agent16.md) `0ead5e8599704246bbb4c170bd6b066f7201797b` removes the initial-maximum-block assumption completely for the word reduction. For every positive greedy tuple, let ell be the least finite-word period of t1...t_(m−1); then c=(t2,...,t_ell,t1) repeated is the distinguished reward, and E=p+s+sup Q_n/P_n, E*=p+s+(t2 beta^(ell−1)+...+t_ell beta+p)/(beta^ell−1), with the t2-through-t_ell sum empty for ell=1. A lexicographically larger largest-seed competitor cannot retain any adjacent seed pair; its return is >=2P_n and its length <2(p+s−1)P_n, hence it loses. The least-period block is strictly maximal among rotations and unbordered; mismatch jumps cannot skip a period, and terminal offsets alternate ell and floor((m−1)/ell)*ell. This proves the closed formula without any maximal-digit placement assumption. [Finite diagnostic](sims/positive_period_agent16.py) `d076f1f42c867fc48bc95f21c464be9fa0fc0dc6` PASS 31,578 tuples, 21,825 separated maxima, 8,458 nondividing periods, seven direct word chains.
