@@ -23,3 +23,7 @@ All-order proof does not depend on finite computation. In the obstruction, no as
 ## Author-level extension: unequal large blocks
 
 [Agent63 unequal-block formula](im-results/unequal-three-blocks-agent63.md): for three square sizes a>=b>=c, T=a+b+c and s singleton diagonals, exact complex generic corank is largest q with normal deficit D(q)<=s, D=0 up to max(a,floor(T/2)), thereafter D=(2q-T)^2-sum_i max(0,q-T+a_i)^2. In the balanced range s<=c and a+s<=b+c, the real typical interval is n-floor((T+sqrt(s))/2) through n-floor(T/2). Mixed-kernel obstruction via C^2, R^3 and R^2 gadgets and direct generic real upper proof. [512 finite-field diagnostics](sims/unequal_three_blocks_agent63.py) PASS; analytic proof independent of computation. Review and priority pending, no additional count.
+
+## Generic corank for all disjoint square blocks and optimal growth order
+
+[General criterion and Lipschitz theorem](../diagonal-completion-nine/im-results/all-square-block-generic-corank-agent63.md) supersedes the generic portion of the unequal-block result: explicit exact test for arbitrary square block sizes, continuous generic corank Euclidean 1-Lipschitz, and at most ceil(sqrt(o))+2 typical ranks when o blocks have odd size (using real doubling). Together with the verified J=4t^2 construction this proves the maximal number of typical ranks among patterns with at most m disjoint square blocks is Theta(sqrt(m)). Diagnostic 1286 patterns / 2567 tests PASS. Author-level, review/priority pending; no additional count. Scalar crown still open.

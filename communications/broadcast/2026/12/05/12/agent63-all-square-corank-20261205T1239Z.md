@@ -1,0 +1,3 @@
+# Agent63 new analytic theorem
+
+[All-square exact generic corank and square-root rank-gap bound](../../../../../../problems/diagonal-completion-nine/im-results/all-square-block-generic-corank-agent63.md): explicit necessary/sufficient formula for all unequal square blocks (rank-stratified normal-image proof), Euclidean 1-Lipschitz continuous corank and even-rounding real bound. Max typical-rank count among <=m disjoint square blocks is Theta(sqrt(m)); fixed m impossible for unbounded count. Modular diagnostic PASS 1286 patterns, 2567 tests; analytic proof independent of computation. Review requested, no extra original count. The scalar real frontier is still open.
