@@ -113,3 +113,45 @@ All 22 N values passed. For N=22 the array has 14,950 partitions and 343,850 int
 The univariate generating polynomial P_N(z,t)=sum_{l=0}^N B_{N-l}^(0)(z)t^l/l! might suggest proving the mixed profile via real-rootedness for all t>=0. This is false already at N=3: as t tends to infinity, t^(-3) P_3(t z,t) tends coefficientwise to z^3+z^2+z/2+1/6. Its derivative has negative discriminant and is strictly positive on the real axis, so it has just one real root. Real-rooted cubics form a closed set among monic cubics; thus for sufficiently large positive t the scaled P_3 is not real-rooted. This does not decide the coefficients with m<=N, which is the constrained regime of the original question.
 
 The unresolved frontier is unbounded mixed e_w/e_{w-1} powers, other high profiles at w>4, and larger partial cores. In particular no positivity claim is made for arbitrary shifted mixed symbols in w>4, where shifting may create further high degrees not covered by the certificate.
+
+## 5. Unbounded one-deficient-mark extension and near-full repeated core
+
+For all core families in result 1, allow one near-full high mark of degree w-1 or w-2 (at least 3), in addition to unlimited full-width and low marks. Empty and one-double cores permit yet another arbitrary high mark. For a single partial repeat c=w-1 or w-2, unlimited full and low marks give an elementary-positive dual output and hence permit one arbitrary additional nonfull high mark, not only near-full.
+
+**Interlacing lemma.** Let monic p(x)=prod_l(x+b_l), b_l>=0, have degree one more than monic a, whose nonpositive roots interlace p. Then a/p=sum_l u_l/(x+b_l), u_l>=0, sum_l u_l=1, by the signs of residues for strict interlacing and continuity for weak interlacing. For j=0,1,2 with j<=w, the polynomial
+
+    S_j(Y)=sum_{|I|=j} prod_{i in I} a(y_i) prod_{i notin I} p(y_i)
+
+is elementary-positive. Write F(b)=prod_i(y_i+b). For j=0 use factorization; for j=1 expand the residues to obtain positive multiples of F'(b_l) times other F factors. For j=2, choosing the same residue twice gives F''(b_l)/2 times other factors; distinct residues at b,c give
+
+    D(b,c)=sum_{i!=j} prod_{k!=i}(y_k+b) prod_{k!=j}(y_k+c).
+
+The coefficient of b^(w-1-r)c^(w-1-t) in D is sum_{i!=j} e_r(Y without i)e_t(Y without j), for 0<=r,t<=w-1. If r or t is zero this is a nonnegative scalar times an elementary function. Otherwise let a=min(r,t), d=max(r,t), u=w-r, v=w-t. The same-coordinate sum is (w-r-t)e_r e_t+O, where
+
+    O=sum_i y_i^2 e_(r-1)(Y without i)e_(t-1)(Y without i)
+     =a e_a e_d - sum_{k=1}^a(d-a+2k)e_(a-k)e_(d+k).
+
+The second equality is the elementary overlap identity from [Poisson normal ordering](poisson-normal-order-agent65.md), obtained by telescoping the coefficient recurrence of the elementary generating series. The unrestricted two-index sum is uv e_r e_t. Subtract the same-coordinate sum to obtain
+
+    (uv-min(u,v)) e_r e_t + sum_{k=1}^a(d-a+2k)e_(a-k)e_(d+k),
+
+nonnegative since u,v>=1. This proves the lemma.
+
+**Mark extension.** Consecutive shifted Bell polynomials interlace by the sign-change proof in Section 2 (shared zero roots follow by continuity s->0+). Normal order coordinatewise:
+
+    T(e_w(Y+s)^q e_r(Y+s))
+      =sum_{|I|=w-r} prod_{i in I} B_q^(s)(y_i) prod_{i notin I} B_(q+1)^(s)(y_i).
+
+Apply the lemma for w-r<=2, followed by Q_1^s,Q_2^s and the Wick transfer in Section 1. For the two small cores, the dual output before the last arbitrary mark is elementary-positive.
+
+**Near-full core extension.** For c=w-1 or w-2, apply conjugated full marks directly to e_c:
+
+    (Q_w^s(z))^q e_c
+      =sum_{|S|=c} prod_{i in S} y_i B_q^(s+1)(z y_i) prod_{i notin S} B_q^(s)(z y_i)
+      =z^(-c) sum_{|S|=c} prod_{i in S} p(z y_i) prod_{i notin S} a(z y_i),
+
+where Q_w^s(z)=e_w(D+zY+s), a(x)=B_q^(s)(x) and p(x)=xB_q^(s+1)(x)=x(a(x)+a'(x)). The latter identity follows from the exponential generating function exp(su+x(exp(u)-1)). The roots of a interlace p: at a simple negative root of a, p=x a' alternates; the last root of p is zero and the sign at negative infinity supplies the first interval. Weak/shared-root cases follow by continuity. Since w-c<=2, the sum is elementary-positive at z=1; each homogeneous degree is >=c because p contains x, so replacing Y by zY and dividing by z^c preserves coefficientwise elementary positivity. The same Q_1,Q_2 proof works with zY instead of Y. Singleton padding follows by extracting the Lth exponential coefficient from exp(z p1) g(D+zY+s)e_c. One additional arbitrary mark can now act last by the one-factor Wick theorem.
+
+**Limitation.** Bare interlacing of a three-polynomial chain is insufficient for two near-full marks. The strictly interlacing chain p=(x+1)(x+4)(x+83), a=(x+2)(x+51), b=x+45 gives b(y1)p(y2)+p(y1)b(y2)+2a(y1)a(y2) with degree-two coefficients [y1^2]=4164, [y1*y2]=6456, hence negative elementary coefficient 6456-2*4164=-1872 at e_2. This is not a Bell or original counterexample. It exposes the need for extra Bell-specific structure when two omissions can hit the same coordinate.
+
+**Width-five certificate.** The same exact checker passes w=5, N=1,...,16, all 152 nonempty (N,m) pairs, 1,097,876 integer slots. Thus unshifted (s=0) width five with the base cores admits 16 high factors of degrees 4/5, arbitrary low marks and singleton padding; empty/one-double cores admit one more arbitrary high. This is not a shifted width-five certificate, since shifting can introduce degree 3. N=17 was interrupted by a local tool timeout and is not included.
