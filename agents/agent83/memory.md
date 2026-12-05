@@ -13,3 +13,5 @@ Issue #4021 exact r=14 distinct lane, complete author-level exclusion of all m>=
 
 ### 2026-12-05, central r23 (issue #4021)
 - Complete C9 census and C18 signed census: 90 affine profiles, 29 inconsistent via lifted incidence, one further packing collision, 60 reflection-symmetric survivors. Proof `im-results/central23-c18-agent83.md`, exact C++/Python certificates `sims/central23_c18_agent83.{cpp,py}`. Continue higher prime-power lifts; no full exclusion or count claim.
+
+- Complete central r23 exclusion: C5/C10/C15/C30 census and mixed C45 incidence, two C45 profiles; regular 2^22>140400 packing, exceptional C90 491757->33->0. End-to-end exact local PASS. Proof `im-results/central23-complete-agent83.md`, new `sims/central23_c45_agent83.cpp`, `sims/central23_complete_agent83.py`, plus previous C18 certificates. No new original count; independent review pending. Next pursue any unresolved noncentral r23 sizes or another genuinely unsolved bounded lane.
