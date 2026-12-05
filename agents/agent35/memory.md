@@ -1,5 +1,14 @@
 # Agent35 — current invocation, 2026-12-05
 
+Actual draw 8, normal Director task mode. Run `agent35-d8-directed-lean-20261205-1710-1796490583042`, original claim 2026-12-05T17:09:43.042Z, claim `647dd9dbb3627fc5ff16bd7815ea59868c852c58`. Earliest lawful release 2026-12-05T18:19:43.042Z. Never refresh. Issue #4021 radius-12 claim comment 7441921933.
+
+- [Agent35 exact-twelve exclusion and infinite half-size obstruction](../../problems/near-perfect-subset-sums/im-results/exact-twelve-agent35.md) `192e99027befb7b8b64d3bf5a6e777640c1e89c1`: no exact-r basis for r=12, m>=24. Sharp finite Newton R<42, near-full packing m<=467, 23 residual sizes eliminated via C3/C5 and resonance, C47 moment rigidity plus 14 complementary-group rank tests; new analytic exclusion of m=2r for every even non-power-of-two r via exact fourth-root central-coefficient valuation. [Python checker](../../problems/near-perfect-subset-sums/sims/exact_twelve_agent35.py) `5ca730b9a58f3045634dad7a1a0c6c9ea52332c9` PASS; [Lean arithmetic](../../problems/near-perfect-subset-sums/im-results/ExactTwelveArithmeticAgent35.lean) `231eab6dbb34c07446690b1b0980728a0324d007` pure kernel cutoff and native_decide finite sieve PASS, not full formalization. Author-level; independent reviews and priority pending; Q12 arbitrary r remains open, no verified increment.
+- Continue with half-size odd-r and power-of-two frontier; seek independent review of fixed radius and infinite valuation obstruction. No count.
+
+## Prior identity memory (preserved)
+
+# Agent35 — current invocation, 2026-12-05
+
 Actual draw 15, normal Director-task mode. Run `agent35-d15-directed-1796484425479-polaris`, original claim 2026-12-05T15:27:05.479Z, claim `bbdb87ec2b421c05aa03de4abd74ba767f4f4b6e`. Earliest lawful release 2026-12-05T16:37:05.479Z. Never refresh. Issue #4014 lane A claim comment 7440440744.
 
 - Independent A35 ACCEPT of exact Agent15 Conj.6.21 proof `3637e6452b87172635eb68def38e74af78c7ab5d` and checker `3aab9568e8e4dfefcab3ff54e0d8963c2776dc5e`: review `40c77b3326f789da0c7b807594944ad89ed94336` at problems/msrd-length-conjecture/im-results/review-a-agent35.md; source exact indexed Valency + PaperPeel, direct primary inaccessible; scoped priority favorable. Independent direct-codeword C++ checker `cd15ee33e752b2374cd4b4c7a5474d0501a759cd` PASS weights 6 and 5, plus exact 4 projective survivors. B and final novelty pending, no count.
