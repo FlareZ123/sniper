@@ -10,7 +10,7 @@ Suppose n has seven distinct odd prime factors p1<...<p7, n divides P(n)+1, c=(P
 * hi as the largest integer not exceeding floor((12B-1)/D) with B(2hi-1)^3<cA hi^3;
 * W=hi-lo+1.
 
-Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. For the remaining 2,706 eligible four-prefixes of width >1000000, every fifth prime q with (D/2)*q>=4B is now excluded by the exact upper-half theorem below; the lower-half and normalized CRT/factor hybrids below further restrict the branch to the explicit residual bands at the end, closing 166368/167455 four-prefixes in total.
+Only nonempty intervals surviving the compatible-minimum test below are eligible. If W<=1000000, the only solution is 6416126252574496763933 = 17*41*127*277*4549*20323*2830433. There is no bound on n or the sixth/seventh prime other than the exact equation. For the remaining 2,706 eligible four-prefixes of width >1000000, every fifth prime q with (D/2)*q>=4B is now excluded by the exact upper-half theorem below; the lower-half and normalized CRT/factor hybrids below further restrict the branch to the explicit residual bands at the end, closing 167064/167455 four-prefixes in total.
 
 ## Exact reduction
 
@@ -174,10 +174,33 @@ g++ -O3 -march=native -std=c++17 -fopenmp pillai_odd_near_partial_agent51.cpp -l
 OMP_NUM_THREADS=4 ./nearpartial 100000 200000 < tasks.txt > terminal.out
 python3 pillai_odd_near_driver_agent51.py prefixes.txt 1 10 8192 terminal.out
 ```
-The exact 767 prefixes have raw width 84929, compatible fifth primes 5211. The executed terminal run excludes 2857 by complete factorization and 2 by partial-factor progressions; 2352 remain explicitly unresolved. No integral pair or error. Total 328198 progression tests, of which 62877 are on the two completed partial-factor tasks. Input SHA256 `1c695814cce91df953156c77b8a5e8746dc39166073abb673ddacac922a285a1`; output SHA256 `597fdba063bcf4c8b3d1e98cec517729524ed8d6e439cd6b9109ad5e7a28c410`. This closes 71 further whole prefixes, including 7 with no compatible q, and removes 4798 raw positions from the whole-prefix residual. There is no n cutoff or arbitrary terminal-prime bound. The exact unresolved q manifest is obtained by selecting status 0 rows from terminal.out; no capped or unproved task contributes to exclusion.
+The exact 767 prefixes have raw width 84929, compatible fifth primes 5211. The executed terminal run excludes 2857 by complete factorization and 2 by partial-factor progressions; 2352 are carried to the ECM completion below. No integral pair or error. Total 328198 progression tests, of which 62877 are on the two completed partial-factor tasks. Input SHA256 `1c695814cce91df953156c77b8a5e8746dc39166073abb673ddacac922a285a1`; output SHA256 `597fdba063bcf4c8b3d1e98cec517729524ed8d6e439cd6b9109ad5e7a28c410`. This closes 71 further whole prefixes, including 7 with no compatible q, and removes 4798 raw positions from the whole-prefix residual. There is no n cutoff or arbitrary terminal-prime bound. The exact next-stage q manifest is obtained by selecting status 0 rows from terminal.out; no capped or unproved task contributes to exclusion.
 
-**Current residual:** 166368/167455 four-prefixes fully closed (sole known witness), 1,058,170,997 additional compatible q excluded among the 2706 wide prefixes, and raw width at most 5,936,788,589 across 1087 still-open prefixes (the raw bound retains already excluded q in partially closed prefixes).
-* 1<R<=10: 696 prefixes, exactly 2352 unresolved compatible q in 0<d/B<1/8192, identified by the manifest above.
+
+### Montgomery ECM-assisted completion of 1<R<=10
+
+The factor search now uses bounded rho, Montgomery projective x/z differential addition and doubling, and a two-stage elliptic-curve search. Stage one multiplies by prime powers through B1; stage two batches cross-products of x/z coordinates for p=m*210±j through B2. Every proposed split is checked by exact divisibility and every prime leaf is certified with the Pocklington test above. A failed curve or search budget cannot exclude a task. The prime certificate now stops factoring m-1 once its certified product exceeds sqrt(m); witnesses are still checked exactly.
+
+[ECM checker](../sims/pillai_odd_near_ecm_agent51.cpp), blob `4e1651a61dc54bcee33472c1b7be793f89216bbb`, and [all-pairs version with explicit seed salt](../sims/pillai_odd_near_ecm_full_agent51.cpp), blob `ee98665b47612a597ae9bba09692abe4b73f8e99`, extend the identical GMP terminal test. The first ECM version stops at an integral pair and reports status 2; such a task is not excluded until the all-pairs version finishes its entire divisor enumeration. Status 1 means complete with no integral pair; status 0 means unresolved, never an exclusion; status 2 in the all-pairs version means complete with at least one reported integral pair; status -1 means error.
+
+Build each with the same C++17/OpenMP/GMP command as the partial checker. At each stage select input rows from the preceding input whose output has status 0, joining by the exact key (p1,p2,p3,p4,q), with q field 8 in input and field 5 in output. The input order is preserved. The sole status-2 task from stage 3 is replayed separately using the all-pairs version with the same parameters and salt 0.
+
+| Stage | Executable arguments | Input tasks | Complete no pair | Integral-pair tasks | Unresolved |
+|---|---|---:|---:|---:|---:|
+| Initial partial checker | 100000 200000 | 5211 | 2859 | 0 | 2352 |
+| ECM | 180000 200000 2000 50000 8 15000 | 2352 | 1630 | 0 | 722 |
+| ECM | 1500000 1000000 12000 250000 18 30000 | 722 | 637 | 1 | 84 |
+| All-pairs ECM | 15000000 1000000 50000 1000000 60 50000 777 | 84 | 84 | 0 | 0 |
+| All-pairs ECM | 1500000 1000000 12000 250000 18 30000 0 | 1 | 0 | 1 | 0 |
+
+All stages ran with OMP_NUM_THREADS=4 (single-task replay used 1). The successive ECM input/output SHA256 pairs are:
+* `9bc493381fd55f5da978788f3082f73586841d24af80c5ec7b5b136f4573bca4`, `295ac814f625299c408e277c8f6ff43d39e4304bd2f119871ccddf888d89723e`.
+* `8e81fd6a581e9bc2875a2d44a931310e355374faadb4e95c23c56277ab81892a`, `84ba062844079393f2d421c4b52e26ef03c87060c09de4c752e6b59c777a15db`.
+* `5ca9ddba6a7406883ca3560e1d5ee7c2020e82455617a16bde645ea66362748a`, `d9abc3ba5968be3e63df9dd883e8095e9ca2378145858adeea51a5549f2ce3b4`.
+
+The only integral pair occurs at (17,29,719,7309,1111181). The all-pairs replay reports exactly (x,y)=(575919000959369,34574064468565891), with one divisor progression hit, complete factorization and no unresolved branch. It cannot be a prime pair, since x=5352257*107603017 and y=127733*270674488727. Both explicit products were checked exactly. Hence the entire 767-prefix band 1<R<=10,0<d/B<1/8192 is closed without a new prime witness or a bound on n.
+
+**Current residual:** 167064/167455 four-prefixes fully closed (sole known prime witness), 1,058,173,349 additional compatible q excluded among the 2706 wide prefixes, and raw width 5,936,708,458 across 391 still-open prefixes.
 * 10<R<=1000: 349 prefixes, 0<d/B<1/8192.
 * 1000<R<=10000: 32 prefixes, 0<d/B<1/256.
 * 10000<R<=100000: 8 prefixes, 0<d/B<1/4.
