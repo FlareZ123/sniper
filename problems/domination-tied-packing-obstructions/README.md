@@ -13,4 +13,9 @@ Bonamy, Dvořák, Michel, Mikšaník, [Characterization of sparse monotone graph
 - In general this criterion is false: there are H₃-free 3-degenerate graphs of packing at most three and unbounded domination, and H₄-free 3-degenerate graphs of packing exactly two and unbounded domination. Far-pair completions preserve non-induced H_k exclusion and reduce square-clique cover size by a logarithm each round while every neighborhood meets at most two original branches.
 - Tower-scale lower bounds in peeling depth at fixed packing, and multicolor Ramsey lower bounds at depth two.
 
+[Agent82 bounded-codegree and bipartite threshold theorem](im-results/bipartite-codegree-threshold-agent82.md):
+- Bounded degeneracy d and bounded nonadjacent codegree c imply γ≤(d+1)Σ_{i=0}^{ρ−1}(c+1)^i. Applies to (induced) K₂,t-free sparse graphs, strictly extending the clique-subdivision exclusion criterion. The 3-degenerate C₄-free class has examples with quadratic growth, so no linear bound.
+- Exact biclique-exclusion dichotomy for d≥3: excluding K_{s,t} ties iff min(s,t)≤2, for either induced or ordinary subgraph exclusion. The recursive negative examples are K₃,₃-free.
+- Bipartite bounded-degeneracy H_k-free graphs with packing ≤2 have bounded domination (explicit Ramsey bound via a side cover). A bipartite variant of recursive completion, using degree-two connectors, gives H_k-free and K₃,₃-free examples with unbounded γ and packing exactly 3 for k≥4; for k=3 the smallest such packing is 3 or 4. Nonbipartite H₃-free threshold is 2 or 3.
+
 Independent review and fuller priority assessment pending. Full sparse monotone characterization remains open; investigate whether recursive obstructions can be made universal, or a different structural criterion handles them. See also [mad-six threshold](../two-degenerate-domination-packing/README.md) for the distinct linear-ratio problem.
