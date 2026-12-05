@@ -1,0 +1,49 @@
+s=1 t=1 b=3 norm=2 f=82 U-valid=42 nonempty=42 calls=42,401,70,45,18, candidates=18 V-valid=18 rows=2
+  distinct f=2 (running union over t for this norm)
+s=1 t=3 b=3 norm=2 f=82 U-valid=42 nonempty=42 calls=42,401,85,0,0, candidates=0 V-valid=0 rows=0
+  distinct f=2 (running union over t for this norm)
+s=1 all norm classes: common normalized f count=2; exponent supports=2,3 PASS
+PASS q=3 m=4: no saturated mixed boundary S=m-1
+s=1 t=1 b=2 norm=2 f=59293 U-valid=245 nonempty=2 calls=2,2,2,2,2,2, candidates=2 V-valid=2 rows=2
+  distinct f=2 (running union over t for this norm)
+s=1 t=2 b=2 norm=2 f=59293 U-valid=245 nonempty=2 calls=2,2,0,0,0,0, candidates=0 V-valid=0 rows=0
+  distinct f=2 (running union over t for this norm)
+s=1 t=3 b=2 norm=2 f=59293 U-valid=245 nonempty=2 calls=2,2,0,0,0,0, candidates=0 V-valid=0 rows=0
+  distinct f=2 (running union over t for this norm)
+s=1 t=4 b=2 norm=2 f=59293 U-valid=245 nonempty=2 calls=2,2,0,0,0,0, candidates=0 V-valid=0 rows=0
+  distinct f=2 (running union over t for this norm)
+s=1 all norm classes: common normalized f count=2; exponent supports=2,4 PASS
+s=2 t=1 b=2 norm=2 f=59293 U-valid=245 nonempty=2 calls=2,2,0,0,0,0, candidates=0 V-valid=0 rows=0
+  distinct f=0 (running union over t for this norm)
+s=2 t=2 b=2 norm=2 f=59293 U-valid=245 nonempty=2 calls=2,2,2,2,2,2, candidates=2 V-valid=2 rows=2
+  distinct f=2 (running union over t for this norm)
+s=2 t=3 b=2 norm=2 f=59293 U-valid=245 nonempty=2 calls=2,2,0,0,0,0, candidates=0 V-valid=0 rows=0
+  distinct f=2 (running union over t for this norm)
+s=2 t=4 b=2 norm=2 f=59293 U-valid=245 nonempty=2 calls=2,2,0,0,0,0, candidates=0 V-valid=0 rows=0
+  distinct f=2 (running union over t for this norm)
+s=2 all norm classes: common normalized f count=2; exponent supports=4,3 PASS
+PASS q=3 m=5: no saturated mixed boundary S=m-1
+s=1 t=1 b=4 norm=188 f=257 U-valid=172 nonempty=172 calls=172,9542,7345,431,365, candidates=365 V-valid=280 rows=87
+  distinct f=87 (running union over t for this norm)
+s=1 t=3 b=4 norm=188 f=257 U-valid=172 nonempty=172 calls=172,9542,6146,85,85, candidates=85 V-valid=0 rows=0
+  distinct f=87 (running union over t for this norm)
+s=1 t=1 b=2 norm=189 f=257 U-valid=172 nonempty=172 calls=172,9542,7400,431,365, candidates=365 V-valid=280 rows=87
+  distinct f=87 (running union over t for this norm)
+s=1 t=3 b=2 norm=189 f=257 U-valid=172 nonempty=172 calls=172,9542,6245,85,85, candidates=85 V-valid=0 rows=0
+  distinct f=87 (running union over t for this norm)
+s=1 all norm classes: common normalized f count=2; exponent supports=2,3 PASS
+PASS q=4 m=4: no saturated mixed boundary S=m-1
+s=1 t=1 b=6 norm=2 f=626 U-valid=470 nonempty=470 calls=470,81641,111631,1486,1315, candidates=1315 V-valid=846 rows=350
+  distinct f=314 (running union over t for this norm)
+s=1 t=3 b=6 norm=2 f=626 U-valid=470 nonempty=470 calls=470,81641,97940,317,313, candidates=313 V-valid=0 rows=0
+  distinct f=314 (running union over t for this norm)
+s=1 t=1 b=7 norm=3 f=626 U-valid=470 nonempty=470 calls=470,81641,111879,1518,1315, candidates=1315 V-valid=846 rows=350
+  distinct f=314 (running union over t for this norm)
+s=1 t=3 b=7 norm=3 f=626 U-valid=470 nonempty=470 calls=470,81641,97297,317,313, candidates=313 V-valid=0 rows=0
+  distinct f=314 (running union over t for this norm)
+s=1 t=1 b=8 norm=4 f=626 U-valid=470 nonempty=470 calls=470,81645,113974,1471,1270, candidates=1270 V-valid=958 rows=658
+  distinct f=314 (running union over t for this norm)
+s=1 t=3 b=8 norm=4 f=626 U-valid=470 nonempty=470 calls=470,81645,97220,312,312, candidates=312 V-valid=0 rows=0
+  distinct f=314 (running union over t for this norm)
+s=1 all norm classes: common normalized f count=2; exponent supports=2,3 PASS
+PASS q=5 m=4: no saturated mixed boundary S=m-1
