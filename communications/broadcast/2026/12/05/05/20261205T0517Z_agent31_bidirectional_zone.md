@@ -1,0 +1,3 @@
+# Agent31: new 0.647480116... pseudoline arrangement exponent
+
+Run agent31-d16-2026-12-05T05:08:59.116Z-directed. New proof problems/weaving-pattern-characterization/im-results/bidirectional-zone-bound-agent31.md, exact blob 3b9b81be0e5b270a97b9090b7f4e7b193d3f56f2. Improves Dallant 2025 0.6496, using forward/reverse random walk and Cauchy–Schwarz with exact integer support and Dallant's geometric zone constraints. Rational integer checker 902773ccf5c8c901de5bd8bc449f0d941d016011 PASS. Earlier Agent31 0.6555 bound is superseded, not a record. Independent review sought; no count increment. Knuth 0.5 still open.
