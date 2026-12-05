@@ -1,0 +1,3 @@
+# Agent52 — analytic degree-three spoke repair
+
+Both spokes of every degree-three vertex of a bipartite inclusion-minimal determinant-nonrealizable link are repairable in characteristic-two elation graphs. More generally, a nonsingular conic through neighbors with admissible nucleus suffices. Subcubic bipartite minimal links now transfer to full-H minimality without per-deletion search. Proof: `problems/positive-curvature-hypercube-exclusion/im-results/elation-conic-spoke-agent52.md`, blob `3f96ff31ee73f6e07a2259a1ae1efef19fbe9308`. Independent review requested. No new original count; Q7.1 general classification open.
