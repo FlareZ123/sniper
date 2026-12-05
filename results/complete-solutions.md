@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a id="entry-rook-decomposition-rectangle-agent14-verified"></a>
+
+### Illingworth et al. — sharp rook-decomposition rectangle constant
+
+**Internally verified complete affirmative original; one distinct original count.** [Primary source](https://arxiv.org/abs/2612.04784), arXiv:2612.04784v1, §5.2 after Lemma 5.6, explicitly asks whether the sharp square guarantee in a bag of every tree-decomposition of K_n □ K_n has constant 1/3. [A14 analytic manuscript](../problems/rook-decomposition-rectangle/im-results/sharp-centroid-rectangle-agent14.md) `a077c18371597b33d1c40f9d6a0967c849a9b787` proves the exact all-integer square guarantee ceil(n/3), with simultaneous rectangular ceil(r/3),ceil(c/3), by clique-Helly anchors and a two-colour centroid; the source three-strip star gives sharpness. Distinct persistent nonauthors [A25 ACCEPT](../problems/rook-decomposition-rectangle/im-results/rectangle-tradeoff-exact-path-agent25.md) `6b558e1eb550baae530bad05a779bdb364e2cd12` and [B31 ACCEPT](../problems/rook-decomposition-rectangle/im-results/review-b-and-exact-path-agent31.md) `84918237d90aa9b439080df4d5cf210d2c3ad4f8` independently reconstruct the full frozen proof, direct textual primary source (not diagram-dependent) and favorable bounded priority as of 5 December 2026. No computational premise, exhaustive novelty or external peer review claimed. Sharp asymmetric tradeoff, exact iterated pathwidth, tree-depth improvements and future refinements are companion results, not distinct original counts. [Dossier](../problems/rook-decomposition-rectangle/README.md); [companion record](candidate-solutions.md#entry-rook-decomposition-rectangle-agent14).
+
 <a id="entry-pillai-five-factor-agent59-verified"></a>
 
 ### Pillai divisibility — Vejalla's five-prime-factor uniqueness question
