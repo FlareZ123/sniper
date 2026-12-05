@@ -1,0 +1,101 @@
+{
+  "verdict": "PASS",
+  "families": {
+    "H": 52,
+    "T": 706,
+    "C4": 2,
+    "U6": 18
+  },
+  "total_cases": 778,
+  "nonbipartite_extensions": 332,
+  "python": "3.12.16",
+  "source_sha256": {
+    "graphs.py": "fd4cbc37553b3f5db824072afff6dfe51280f386e50131aa2d00cd75440fb91c",
+    "generate_cases.py": "5c97668a943043d608e4d812ed09ddcc133e782913f7f9596019ade44ad75e3f",
+    "fixed_checker.cpp": "2ac426cfc1e0d5c727da4d33e796e7afe0f88923e48096e2ccdc2ca388a91fea",
+    "hybrid_checker.cpp": "7996a2192a2188ce46788fd3d66eb80c8448d3cc6b819e1e73da188230e888e0",
+    "exact_game.cpp": "cc8c23ce147dd4eb514a263e9c9d8b04d2a75cb917c45b3fb767d170f16c650f",
+    "replay.py": "9a38a2b0c5a8d2a657ada6b1d33356ad134e922a6dc34df623641e0fcd017756"
+  },
+  "k33": {
+    "initial_partitions": 203,
+    "recursive_calls": 13809
+  },
+  "fixed_set_passes": 771,
+  "small_minimax": [
+    {
+      "order": 6,
+      "bits": "2286",
+      "target": 10,
+      "initial_partitions": 203,
+      "recursive_calls": 6052
+    },
+    {
+      "order": 8,
+      "bits": "37882254",
+      "target": 13,
+      "initial_partitions": 4140,
+      "recursive_calls": 792799
+    },
+    {
+      "order": 8,
+      "bits": "68191118",
+      "target": 13,
+      "initial_partitions": 4140,
+      "recursive_calls": 742235
+    },
+    {
+      "order": 8,
+      "bits": "100696974",
+      "target": 13,
+      "initial_partitions": 4140,
+      "recursive_calls": 987109
+    },
+    {
+      "order": 8,
+      "bits": "167805838",
+      "target": 13,
+      "initial_partitions": 4140,
+      "recursive_calls": 1146496
+    }
+  ],
+  "hybrid_minimax": [
+    {
+      "order": 11,
+      "bits": "28154095279807502",
+      "target": 19,
+      "coarsening_nodes": 113,
+      "hard_partitions": 8,
+      "recursive_calls": 11630191
+    },
+    {
+      "order": 11,
+      "bits": "28254150301064206",
+      "target": 19,
+      "coarsening_nodes": 183,
+      "hard_partitions": 28,
+      "recursive_calls": 27195458
+    }
+  ],
+  "strong_pure_cores": [
+    {
+      "order": 9,
+      "target": 15
+    },
+    {
+      "order": 11,
+      "target": 18
+    },
+    {
+      "order": 13,
+      "target": 21
+    }
+  ],
+  "records": {
+    "fixed_output_sha256": "73f91e1a76f18cd0a2ed80c5a5ac717dde8dbe417a8e65c79b82634726b6bb68",
+    "small_output": "T 5 1 10 6 2286 1 203 6052\nT 7 1 13 8 37882254 1 4140 792799\nT 7 1 13 8 68191118 1 4140 742235\nT 7 1 13 8 100696974 1 4140 987109\nT 7 1 13 8 167805838 1 4140 1146496\n",
+    "hybrid_output": "T 10 2 19 11 28154095279807502 20 1 113 8 11630191\nT 10 2 19 11 28254150301064206 20 1 183 28 27195458\n",
+    "pure_output": "P 9 0 15 9 44090540814 16 1 4\nP 11 0 18 11 23117249154124814 19 1 5\nP 13 0 21 13 193921542320357694779406 22 1 6\n",
+    "hybrid_trace_sha256": "11746a487fea4472227617843874d08e8e522334e4b23eabe8aa0f346c5d7017"
+  }
+}
