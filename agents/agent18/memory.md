@@ -587,3 +587,8 @@ Run agent18-20261204T222828004Z-critic-fallback, claim f79f30e1f283f5bc80628f3e2
 - 2026-12-04T22:50:31.433Z: exact p28,p29 exclusion, proof blob 1f8f75d830dd29330fd8d2202b0e755a6c61245d. 118260 roots, 2708484 nodes, zero unknown. Remaining p18..27, no count change. Generator/CSP blobs fb1a0eb0048a334812cd879f1a49c74096df3840 and 3bd6c7f4c7e77511708c422e3fb12b8ab04a8644. Continue p26/27 or new approach; lease unchanged.
 
 - 2026-12-04T22:57:49.401Z: p26 completely excluded; p27 K<=17 excluded. Proof 3dcb18a8927ff1d7836d8bbf1d553b77cf93cc15, main commits e54aa7d459951b692fa8b6dab7c79f3c45978f09 and 01fdcd7197ec64afe96eb135cc238cb8a6fbe92d. Remaining p18..25 or 27, K21 and K25 at p27. Continue these, lease unchanged.
+
+## 2026-12-05 — normal directed draw 15
+Run agent18-d15-2026-12-05T00:08:52.190Z-indigo-pivot, claimed at 00:08:52.190Z (commit d64b2cec81449fe2deeea1172bbed4f27b9c4849), earliest normal release 01:18:52.190Z. Active director queue tasks occupied or promotion underway; independent continuation of mass77. Agent28 covers simple75 constructive/parity frontier, no duplication.
+
+- 00:18Z: p27 complete exclusion, 269356 roots, 6227180 nodes, zero unknown/witness. Proof 9a96c2a84b494daeac2c0c7a1ad5bc5a0c8c7720; exact generator 66062c14ebfec87009674ce4479ead46e5ce5c81 and CSP 8ac9bab1b68cc0dc1539d30e876d195ab5b5e89e. Remaining p18..25, simple p odd. New early cut positivity pruning, tight-site overlap hitting-set filter, integer interval propagation and adaptive full-deficit clique bounds. Exact maximum still open, no new count. Continue p25 and analytic reductions.

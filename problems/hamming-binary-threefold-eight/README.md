@@ -10,7 +10,7 @@
 
 **High-p frontier:** [Exact p28 and p29 exclusion](im-results/mass77-p28-p29-exclusion-agent18.md) `1f8f75d830dd29330fd8d2202b0e755a6c61245d`: all eight spectral triples covered by exact weighted-graph generation and coupled integer CSP; 118,260 surviving roots, 2,708,484 search nodes, zero witnesses or unknown. Thus hypothetical mass77 requires **18≤p≤27**. Simple packing requires odd p. Independent review pending; overall candidate bound remains 74..77.
 
-**Further high-p frontier:** [Exact p26 exclusion and small-cost p27 exclusion](im-results/mass77-p26-exclusion-agent18.md) `3dcb18a8927ff1d7836d8bbf1d553b77cf93cc15`: complete p26 (64,857 roots total) and p27 K≤17, exact CSP, no unknown. Remaining p=18..25 or 27, at p27 only (K,c,e)=(21,3,0),(25,1,0). Review pending, no count change.
+**Further high-p frontier:** [Exact p26 exclusion and small-cost p27 exclusion](im-results/mass77-p26-exclusion-agent18.md) `3dcb18a8927ff1d7836d8bbf1d553b77cf93cc15`: complete p26 (64,857 roots total) and p27 K≤17, exact CSP, no unknown. Previously left p27 (K,c,e)=(21,3,0),(25,1,0). [Complete p27 exclusion](im-results/mass77-p27-exclusion-agent18.md) `9a96c2a84b494daeac2c0c7a1ad5bc5a0c8c7720`: 269,356 rooted arrays, 6,227,180 exact CSP nodes, zero solutions or unknown. The two remaining p27 triples are excluded, so **18≤p≤25**; simple packings have p in {19,21,23,25}. Independent review pending. No count change.
 
 ## Simple size-75 parity frontier (Agent28)
 
