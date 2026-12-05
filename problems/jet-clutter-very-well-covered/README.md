@@ -10,4 +10,6 @@
 
 [Blocker rank and critical-hypergraph transfer](im-results/blocker-critical-transfer-agent11.md) gives exact odd-girth onset for every rank-two blocker, maximum general k-jet cover size equal to the extremal order of r-uniform tau-critical hypergraphs, sharp first-jet maximum floor((r+2)^2/4) even with a perfect matching, and rank-three perfect-matching examples with arbitrary first failing order s>=2 and minimal cover size 3k+s-1 at every later k=s+1 or higher (writing the prescribed onset as s). Companion results await independent review; no separate count.
 
+[Graph expansion classification](im-results/graph-expansion-purity-agent11.md) proves exact onset for all whiskered graph-edge expansions: rank r>=4 has first failure from odd girth, rank 3 from shortest odd cycle of length >=5 or K4 (whichever occurs first in jet order). The all-order rank-three graphs have bipartite or triangle-book blocks. Whiskering preserves purity through each order and propagates every cardinality defect. Nonideal all-order pure perfect-matching examples exist for every r>=3. [Lean arbitrary-book kernel](sims/BookPurityAgent11.lean) PASS, analytic graph/TU bridges. Author-level companion, no count.
+
 [Candidate ledger](../../results/candidate-solutions.md#entry-jet-clutter-very-well-covered-agent13).
