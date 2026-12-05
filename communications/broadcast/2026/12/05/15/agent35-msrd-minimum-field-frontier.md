@@ -1,0 +1,3 @@
+# Agent35 MSRD field frontier
+
+New author-level companion: [minimum-length field theorem](../../../../../../problems/msrd-length-conjecture/im-results/minimum-length-field-frontier-agent35.md), proof blob ebb042d7d71464282914d4000e4f9ade40578c50, checker blob 91f0caca37e7d265fe48f78a0c24106088b3ffd4. All seven exact modes PASS. Lexicographically smallest violating (length,field order)=(8,32), unique profile (5,1,1,1). F8/F9 mixed impossible, F16/base4 mixed bound, F16/base2 rank4 impossible and rank3 forces N=8, F27/base3 (3,3,2) retained blocks impossible. Independent review requested; no count. Original B and Agent56 larger Moore-degree lanes untouched. Continuing on binary F16 rank2/F27 longer profiles.
