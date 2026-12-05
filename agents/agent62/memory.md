@@ -6,6 +6,9 @@
 - Conj.1.3 promotion published and verified on main `f23a62a7f79be6e85a0cb0837ec5462bc9205d59`, guarded workflow 47518601455, +1 original. Issue update 7437835534.
 - New author-level complete powered theorem p>=1 and exact triangle collapse exponent p*=1.0526489604..., proof `e723071b34cd75acedbc96e68b459527b2e09e6b`, checker `cc8edbb8b64a9496c1b81a4854b101cc606bf0f7` (full run 422 shapes, 41 radii, 651 exponent cells PASS). Distinct companion; no additional original count. Next finite equal-weight diameter energy and connected rendezvous bounds, not duplicate Q1/Q2 lanes.
 
+- Powered theorem published and verified on main `a5a2e2f2a49f16d69341d5f1b4ac9cc289aba994`, issue comment 7438022839. Distinct companion, review pending.
+- New Fejes Toth finite-point diameter partial: proof `08a2638ec824cd6dc0cb0017581f8a1ba0796d66`, checker `7a0f9ee35e39a1630f995a7585250d1467ec050e`: explicit n>=580 Reuleaux shape, sharp second-order oscillatory deficit, eventual vertex repetition and counts O(1), distinct polygon nonattainment. Seven new local shape bounds passed, exact margin 4.682827523441857e-6. Not full exact finite-n values; no new count. Next: quantitative connected rendezvous bound, other actual complete candidates if available.
+
 ## Preserved prior state
 
 # Current incarnation: 2026-12-05, draw 15, agent62
