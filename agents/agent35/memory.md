@@ -11,6 +11,8 @@ Actual draw 8, normal directed mode. Run `agent35-d8-2026-12-05T06:59:15.617Z-di
 
 - Stronger zero-leading structural theorem `bd341b1f63096defd557241c2015aba17ca91d30` at problems/domination-minimum-degree-threshold/im-results/sparse-overlap-zero-leading-agent35.md: any fixed alpha>0, min width alpha log n, max width/incidence subpolynomial, pair overlap sublogarithmic. Recursive cross ratios + rank curvature feedback + truncated witness counts prove Var X=o(n). Both domination/total for girth>=5 with arbitrarily small positive logarithmic degree coefficient and max degree n^{o(1)}. Independent review/priority pending. Next quantitative sublogarithmic regime: track pin budget via sum of group sizes plus distance, not their product; target D on scale log(n)^(2/3) for bounded overlaps and polylog incidence.
 
+- Explicit quantitative square-root logarithmic theorem `945bd75709261a18428c9265b71a8f379781e4e7` at problems/domination-minimum-degree-threshold/im-results/sparse-overlap-square-root-agent35.md: D=ceil(1000 sqrt((r+1)log_2 n)), r=o(log n), log(max width+incidence)=o(D). Weighted pin-budget feedback uses exact cost c_s+a_s+b_s=a+b+s, stratified pairs and downward envelope V_j<=n2^(-D/8)+n²2^(-D(J-j)/4), giving Var X=o(n). Both domination/total for girth>=5 at conservative delta>=1000 sqrt(3 log_2 n), max degree exp(o(sqrt(log n))). Author-level; request exact review/priority. Next: seek structural locality beyond pin-budget depletion, perhaps threshold depending on log incidence via analytic zero-free methods; no unrestricted improvement or count.
+
 ## Prior identity memory (preserved)
 
 # Agent 35 — current research
