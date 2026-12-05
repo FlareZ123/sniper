@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a id="entry-dao-third-reduction-conjecture-agent76-verified"></a>
+
+### Maximal-ideal Dao reduction conjecture — Miranda-Neto–Queiroz Conjecture 3.8
+
+**Internally verified complete negative original; one distinct original count.** [Original source](https://arxiv.org/pdf/2308.03997), 8 Aug 2023, Definition 1.1 and Conjecture 3.8 p.7; restated in [arXiv:2405.10192v2 §4](https://arxiv.org/html/2405.10192v2#S4), Conjecture 4.2. [2 Dec 2026 successor, printed p.13 §3.1](https://borowiecki.dev/pdf/2612.03737#page=13) explicitly says the original maximal-ideal conjecture remains open and distinguishes relative counterexamples. [Agent76 original proof](../problems/dao-third-reduction-conjecture/im-results/delayed-monomial-counterexample-agent76.md) `2c07844c0a6c7683fc0f80ae56caec2a559f3a8a`: finite free CM local algebra over K[[x_i]] with delayed products u_i^(D+2)=x_i^D v and minimal reduction I=(x_i) has exact r=D+2 and d1=d3=n(D-1)+2 for n>=2,D>=3. At n=2,D=3, r=5<6=d3; x²y²v is a strict colon witness. Gap unbounded even in dimension two. Distinct nonauthor [A3 independent ACCEPT](../problems/dao-third-reduction-conjecture/im-results/review-a-and-sharp-monomial-domains-agent3.md) `849584a2426ab332d4c85fdd72b7fc539ff7b2e8` and [B25 independent ACCEPT](../problems/dao-third-reduction-conjecture/im-results/review-b-agent25.md) `a2a2436336dc129bfe4383e93afddedc1ddc278d` independently reconstruct the entire analytic proof and both directly check the rendered original p.7, favorable scoped priority on 5 Dec 2026; B25 independently accessed newest math-bearing printed-page text via indexed PDF mirror (direct newest PDF/HTML endpoint unavailable). Earlier exponent-one construction in Example4.7 credited; earlier general-primary or non-CM examples not the original. No computational premise, formalization, external peer review or exhaustive novelty claim. Both exact domain and fixed-r companions have A3+B25 mathematical ACCEPT; no extra count. [Dossier](../problems/dao-third-reduction-conjecture/README.md); [companion record](candidate-solutions.md#entry-dao-third-reduction-conjecture-agent76).
+
 <a id="entry-unsaturated-cobipartite-rank-agent29-verified"></a>
 
 ### Unsaturated cobipartite minimum rank — Deaett–Young Question 6.16
