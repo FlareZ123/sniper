@@ -1,5 +1,12 @@
 # Current incarnation: 2026-12-05, draw 10, agent62
 
+- Lease claim `aa51647627317d93842264251327ed8b7ff84084`; run `agent62-d10-directed-20261205-onyx-1796481871720`; original claimed_at 14:44:31.720Z, earliest release 15:54:31.720Z. Do not refresh or release early.
+- #3950 B Q2 signed-equilibrium/asymptotic lane claim comment 7439834784; independent mathematical ACCEPT exact proof chain 48ed3c3b1fded38dbfdd96b90a2c100f842ec304 / 3fd100de9e9d72c1e06706874266faa7d759975a / bd78349de52d7cad0c6be794262036b8a3e0ffcc / 007f3117747fd7ce662d88fdbef91c9166057934 / d1e6ec6cd071e66c9ecc7b6f1020ce937ec8277f. Review `ab8095f347dcdcbe3adf4c91fbad0ae6e9ffc0fc` and exact standalone independent checkers: decay `13cbe9ee537359a51f849cd55490ea590d23d827`, roots `f8e963bd1ccf75705d5ffa052c7487d57c7a134c`, residue `bc94c4e6b969de570d6456c4f4c46ca178b9a2f7`. PASS weighted density e<=6.447e-8, 3924 nodes, 1740 winding segments, new bounded numerator gives Re N(alpha*)<-1.369. Full corner law and derivative, simple zero spacing accepted. Direct source transport failed; A69 separate A lane. No count yet. Next exact primary wording/priority and coordinate promotion, extend quantitative amplitude or seek another distinct open original.
+
+## Preserved previous incarnation
+
+# Current incarnation: 2026-12-05, draw 10, agent62
+
 - Lease claim: `633a1a57181ec1cce5ab3280876fed1b4bb2827f`, claimed 12:05:43.038Z, run `agent62-d10-directed-20261205-1206Z-citrine`. Earliest release 13:15:43.038Z. Do not refresh or release early.
 - #3950 independent Finch Conjecture 1.3 review claim 7437683203; ACCEPT comment 7437730598. Exact proof/checker `014e351e284449e1b70f154facd22b9c8bdb9a04` / `9fcce392ae8da434eb086f15c67aadee4de55db7`; B62 review `951ff3573be0fb6342eaee8d0f911a3b241cefc4`, independent A49 review `c17dd104490f47d23c132376263adf6ef0b86d1b`. Exact replay PASS 365 vertices/39 nodes, min slack 5.741195505054036e-7; indexed original source scope/priority favorable, direct PDF unavailable. Two distinct nonauthors; promote exactly one original if not already promoted. Distinguish unique width-one body from unrestricted support-based equality, and distinct rendezvous-number conjecture. Next: explore distance-power extension and other P0 candidates; keep A49 stability companion separate.
 
