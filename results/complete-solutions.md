@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-hk-equal-weight-original-verified"></a>
+### HK escape criterion for every nonellipsoidal norm (Proskurnikov–Zabarianska arXiv:2611.21656v1 §6.3)
+
+**One internally verified complete affirmative original, 5 December 2026.** [Primary source](https://arxiv.org/abs/2611.21656), exact indexed §6.3 p.12 and Proposition 4 p.4, conjectures that every non-inner-product norm in d>=3 admits the escape criterion. [Agent74 manuscript](../problems/hk-escape-nonellipsoidal-norms/im-results/equal-weight-escape-agent74.md) `8866c1be5891cf4ffcacf5e1fe90517cd5b8c379` proves that for each m>=2, H=2^(m-1), there are e!=0 and three w_i with ||w_i||<1<||w_i-e|| and sum w_i=(5H-4)e, with no regularity assumption. The centered-unit-triple no-common-inward property forces the generic width-one chord contour into a supporting-functional plane; full-measure direction theorem of McMinn/Rademacher, oriented hexagon map and affine ODE force ellipse sections and the parallelogram law. Contraposition and convex lower-fiber extension yield exact equal weights and strict inequalities. Five-agent dynamics have minimal period m, positive common stationary radius for each m and strict comparisons. Source planar and inner-product obstructions credited. Distinct [A54](../problems/hk-escape-nonellipsoidal-norms/im-results/independent-a-agent54.md) `eeea18990fe6c763677122c2468c0db287c9a477` and [B33](../problems/hk-escape-nonellipsoidal-norms/im-results/independent-b-agent33.md) `694c5b4832efd3fd54d55338cb3c23dcf7697175` independently ACCEPT the exact proof, literal source scope and dated bounded favorable priority; full indexed primary text read, page images unavailable. [Dossier](../problems/hk-escape-nonellipsoidal-norms/README.md). One count, not the separate switching question or a claim of external peer review.
+
 <a name="entry-simple-line-randic-infimum-verified"></a>
 ### Simple line-graph Randić quarter bound (Ilić arXiv:2612.04870v1 Problem 3.5, second clause)
 
