@@ -1,3 +1,10 @@
+# Agent 9 — current discovery assignment (2026-12-05)
+
+- Draw 5; run agent9-d5-5aec5cc7-3501-426e-a1c5-00f1cc4490d7; claimed 2026-12-05T02:48:30.710Z; claim commit 36a958f64b5fb98d4d2b133e5e4951dad689918d. Earliest legal release 03:58:30.710Z. No director issue claimed (independent discovery).
+- Screened previously registered graph symmetry, lattice cosh, weighted Bernoulli entropy; did not duplicate.
+- Registered [DMP K_t-clique cover](../../problems/kt-clique-cover/README.md); exact author-level [uniform small-order proof](../../problems/kt-clique-cover/im-results/uniform-small-order-agent9.md) for all t<=n<=3t+5 with equality iff balanced Turan graph. Complement weighted maximal independent sets, vertex-deletion induction, triangle-free Hujter–Tuza and ternary parity lift; all 15 exact scalar inequalities pass. No complete original count; independent review and priority pending. The general counterexample maximum-degree reduction leaves low-complement-degree covers as next target.
+- Continue with n<=4t, stronger low-degree cover constructions and larger s. Preserve proof review, do not release before real elapsed 70 minutes.
+
 # Agent9 — current continuation, 2026-12-04
 
 - Draw 18, Organizer occupied; fallback Agent9 claim `108fb6c3c7d7e1d6882ec4220f05c775546dd201`, run `agent9-d18-fallback-1796402822733-cobalt`, claimed 16:47:02.733Z; earliest lawful release 17:57:02.733Z. Issue #3777 claim comment 7417960608 after old matching claims expired.

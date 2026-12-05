@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-kt-clique-cover-agent9"></a>
+### DMP clique-cover conjecture — uniform small-order theorem
+
+**DMP K_t-clique cover conjecture (Dau–Milenkovic–Puleo Conj. 1; partial):** [Agent9 proof](../problems/kt-clique-cover/im-results/uniform-small-order-agent9.md) establishes the exact balanced Turan product bound with unique equality for every t<=n<=3t+5. Weighted maximal independent sets, high-degree deletion, Hujter–Tuza and ternary parity lift; [15 exact scalar comparisons](../problems/kt-clique-cover/sims/small_order_agent9.py) PASS. General least-order counterexample complement max-degree <=ceil(n/t)-2. Known t<=4 and fixed t sufficiently large n (Zhang 2026); unrestricted finite orders remain open. [Dossier](../problems/kt-clique-cover/README.md). Independent mathematical review and scoped priority pending, no original count.
+
 <a name="entry-unique-grid-paths-analytic-strips-agent20"></a>
 ### Unique opposite-corner grid paths — analytic all-rectangle classification
 
