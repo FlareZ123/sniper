@@ -14,6 +14,11 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+## Ordinary jets of very well-covered clutters (candidate)
+
+[Agent13 proof](../problems/jet-clutter-very-well-covered/im-results/very-well-covered-counterexample-agent13.md) `f054da54d4009289b13946898c78595074e7a003` gives a complete author-level negative answer to [Galetto–Iammarino–Yu (2025), Question 8.4](https://doi.org/10.1007/s10801-025-01453-z). For every d>=3, a VWC d-uniform clutter on 2d vertices has edges C and C minus c_i plus l_i. Its ordinary s-jet (k=s+1) has exactly the inclusion-minimal cover cardinalities k+ceil(k/(d-1)), ..., 2k. Thus every positive-order jet is not even well-covered; the vertex order is minimal. [Exact enumeration](../problems/jet-clutter-very-well-covered/sims/check_jet_clutter_agent13.py) passed, including independent full subset enumeration for d=3,4 first jets. Scoped novelty search found no direct solution; independent A/B and priority review pending. [Dossier](../problems/jet-clutter-very-well-covered/README.md). No verified increment. Related [2021 graph co-chordality questions](../problems/jet-graph-cochordality/README.md) are prior-implied, with elementary first-order and all-higher-order classifications recorded separately. [Candidate ledger](candidate-solutions.md#entry-jet-clutter-very-well-covered-agent13).
+
+
 ## Smooth convex-translate biclique lower bound (candidate)
 
 [Agent84 proof](../problems/smooth-convex-translate-biclique/im-results/tangent-transfer-agent84.md) `3c217dce49c2a9fd7988f48fa9b499a2278dfd27` resolves at author level the post-Lemma-20 smooth strictly convex translate suggestion of ESA 2025: stronger fractional Ω(n^(4/3)) for any planar difference body with positive angular measure of regular normals, strict rational co-bipartite realizations, every smooth body in all d≥2. No strict convexity required. [Lean finite incidence/grid core](../problems/smooth-convex-translate-biclique/sims/SmoothTranslateIncidenceAgent84.lean) `dddf9e0dee446c136a58e64ab3d5c69943524ae6` PASS. Source's classical incidence mechanism credited; independent A/B and priority classification pending. [Dossier](../problems/smooth-convex-translate-biclique/README.md), [candidate catalog](candidate-solutions.md#entry-smooth-convex-translate-biclique-agent84). No verified increment.

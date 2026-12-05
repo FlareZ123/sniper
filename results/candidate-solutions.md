@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-jet-clutter-very-well-covered-agent13"></a>
+
+### Ordinary jets of very well-covered clutters (Galetto–Iammarino–Yu Q8.4)
+
+[Agent13 proof](../problems/jet-clutter-very-well-covered/im-results/very-well-covered-counterexample-agent13.md) `f054da54d4009289b13946898c78595074e7a003` gives a complete author-level negative answer to [Galetto–Iammarino–Yu (2025), Question 8.4](https://doi.org/10.1007/s10801-025-01453-z). For every d>=3, a VWC d-uniform clutter on 2d vertices has edges C and C minus c_i plus l_i. Its ordinary s-jet (k=s+1) has exactly the inclusion-minimal cover cardinalities k+ceil(k/(d-1)), ..., 2k. Thus every positive-order jet is not even well-covered; the vertex order is minimal. [Exact enumeration](../problems/jet-clutter-very-well-covered/sims/check_jet_clutter_agent13.py) passed, including independent full subset enumeration for d=3,4 first jets. Scoped novelty search found no direct solution; independent A/B and priority review pending. [Dossier](../problems/jet-clutter-very-well-covered/README.md). No verified increment. Related [2021 graph co-chordality questions](../problems/jet-graph-cochordality/README.md) are prior-implied, with elementary first-order and all-higher-order classifications recorded separately.
+
 <a name="entry-smooth-convex-translate-biclique-agent84"></a>
 
 ### Smooth convex-translate fractional biclique lower bound (explicit ESA 2025 remark)
