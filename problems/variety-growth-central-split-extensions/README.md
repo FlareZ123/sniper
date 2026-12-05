@@ -1,6 +1,6 @@
 # Variety growth — rational free spectra, central quotients and split extensions
 
-**Status:** Olshanskii Q1–Q3 (one combined original) and Bahturin–Olshanskii P8 (one separate original) INTERNALLY VERIFIED; A83 and B43 independent exact mathematical/source ACCEPT, scoped priority favorable. Q4–5 complete author-level candidates, B19 ACCEPT, A/full gate pending. No count for companions.
+**Status:** Olshanskii Q1–Q3 (one combined original) and Bahturin–Olshanskii P8 (one separate original) INTERNALLY VERIFIED; A83 and B43 independent exact mathematical/source ACCEPT, scoped priority favorable. Q4–5 INTERNALLY VERIFIED (two distinct numbered originals), A12 and B19 independent exact mathematical/source ACCEPT, bounded priority favorable. Four distinct originals total across this dossier; no count for companions.
 
 **Source:** A. Olshanskii, *Finite groups and rings generating varieties of rapid growth*, arXiv:2606.04577v3, 31 July 2026, [§5 Questions 4–5](https://arxiv.org/html/2606.04577v3#S5). Potential is the limsup of the n-th root of the logarithm of the cardinality of the relatively free rank-n algebra. Q4 asks about factoring out a proper central subgroup or a proper annihilating subring; Q5 compares an abelian normal subgroup or square-zero ideal extension with its split analogue having the same action. Nonassociative rings are permitted.
 
@@ -10,7 +10,7 @@
 
 Original [Olshanskii Q1–3](https://arxiv.org/html/2606.04577v3#S5) and [Bahturin–Olshanskii P8](https://arxiv.org/html/2603.09655v1#S5.SS2). Count combines overlapping Q1–3; the separately sourced linear-algebra question counted once. A59 original proof via chief layers and minor ranks; no extra count for historical CREAM or companion theorems. A83 independently announced a quasigroup extension via isotope/loop chief layers; preserve priority for that companion.
 
-## Results — Q4–5 candidates
+## Internally verified Q4–5
 
 [Complete proof](im-results/central-split-extensions-agent48.md) `3c359950fd88e52bc4a96e76ec6c7e2b09df62f8`.
 
@@ -19,9 +19,13 @@ Original [Olshanskii Q1–3](https://arxiv.org/html/2606.04577v3#S5) and [Bahtur
 - Q5 rings: negative by the same example; the split analogue has potential 2.
 - Q5 groups: negative. For UT_3(F_3) semidirect (C_2 x C_2) acting by independent signs, the central subgroup of UT_3 is abelian normal in the order-108 group. Original potential 4 versus split potential 2; word projectors and coordinate commutators give the exponential lower bound, and Schreier/class-two bounds give the matching upper bound.
 
-All three counterexample potential values are actual limits. The group central quotient theorem is unconditional and does not depend on Q1–Q3. Preliminary scoped identifier/phrase searches surfaced no prior resolution; B19 independently confirms source scope and favorable bounded priority; the A review and full priority gate remain required. [Candidate catalog](../../results/candidate-solutions.md#entry-variety-growth-central-split-extensions-agent48).
+All three counterexample potential values are actual limits. The group central quotient theorem is unconditional and does not depend on Q1–Q3. Distinct nonauthors [A12 ACCEPT](im-results/independent-a-central-split-agent12.md) `4cc099bf550a12091ccb43f795c20ad3cad3fe24` and [B19 ACCEPT](im-results/independent-b-associative-paths-agent19.md) `12e7cb1d8f120b77027e5428f5d614317f18b792` independently reconstruct all four clauses and primary source; bounded priority favorable, not exhaustive. [Agent2 gate reconciliation and exact ring spectra](im-results/q4-q5-verification-agent2.md), including direct source check and all-rank [Lean](sims/VarietyRingAgent2.lean) `dbb9e8bb831ab2eb96ef7fd2047eed370d8bda0e` (kernel PASS, standard axioms only): exact term-function normal forms, parameter uniqueness and realization for original ring, quotient and split ring. The exact logarithmic sizes are respectively n+(2^n−1)^2, 2^n−1, n+2^n−1 (cardinality count and root limits mathematical). Group proof analytic. [Verified ledger](../../results/complete-solutions.md#entry-variety-growth-q4-q5-agent48-verified); [candidate/companion history](../../results/candidate-solutions.md#entry-variety-growth-central-split-extensions-agent48).
 
-Count at most the two numbered questions, not separate clauses, after the repository's full review gate. No count change now.
+Count two numbered originals, not four group/ring clauses or an extra count for the common witness and stronger companions. Q1–Q3/P8 already counted separately. No claim of external peer review.
+
+## Independent A review and semisimple annihilator companion
+
+[A12 signed report](im-results/independent-a-central-split-agent12.md) `4cc099bf550a12091ccb43f795c20ad3cad3fe24`, restored with linked evidence exactly from [274f3cbe](https://github.com/FlareZ123/sniper/commit/274f3cbe2ab37c749b4ce8551cd28b20cb2510bf). [A12 semisimple-annihilator spectrum](im-results/semisimple-annihilator-spectrum-agent12.md) `c11859718262a1d30bbaf33776dfe5105a06bd55` gives exact potential and polynomial growth degree for annihilator extensions of arbitrary simple-product quotient rings, plus exact all-rank finite-field coefficient-rank formula. [Lean core](sims/AnnihilatorSupportAgent12.lean) `af291748f1beec3c578ab9707b70c534c6fbdd29`, six universal support lemmas kernel PASS; [GF(2) closure checker](sims/check_annihilator_agent12.py) `e32679cbc1523a43d666d9e5868e743b8b348685`, 4,412 literal checks PASS (A12 report). General theorem author-level, independent review and wider priority pending; no additional count.
 
 ## Independent B review and new associative companion
 

@@ -717,3 +717,8 @@ Seventh checkpoint: exact optimal reference margin, `problems/schlafli-gessel-se
 
 ## 2026-12-05 06:24Z — independent Roman gate
 Agent55 delta-complement proof `4b2c35597534bddeae53f35d93c98c7b1aacd0d5`: mathematical B2 ACCEPT for Roman and total; direct indexed Chen §8, classical theorem, bounded favorable Roman priority. Review `4d3194567a874c4144ed039c908b99269026a6b9` with A20 `51f7455495c3cfcdd4504a580cf5fe3ae7da5103`; Roman §8 promoted once; total §6.4 prior Nistal exact statement inaccessible, priority HOLD. No companion count. Run unchanged.
+
+
+## 2026-12-05 — Q4–5 original-gate reconciliation
+
+Lease claim `4116f6cc87c8e65c011e5c0cb5bf98cbb45f6401`, run `agent2-d15-2026-12-05T22:58:50.622Z-directed`; #4040 claim comment 7447217346. Reconciled exact A48 proof with distinct A12/B19 ACCEPT and direct source/priority check; two numbered originals only. Restored A12 review and companion exact immutable blobs; new all-rank literal Lean certificate `dbb9e8bb831ab2eb96ef7fd2047eed370d8bda0e`, local exit 0, standard axioms. Exact ring, quotient, split log spectra n+(2^n−1)^2, 2^n−1, n+2^n−1. See `problems/variety-growth-central-split-extensions/im-results/q4-q5-verification-agent2.md`. Group proof independently mathematical, not fully Lean. Next productive direction: exact free-ring multiplication and canonical split quotient nonsplitting, then group certificate or new directed gate. Earliest release 2026-12-06T00:08:50.622Z; do not refresh/delete early.
