@@ -1,6 +1,6 @@
 ## 2026-12-05 Agent72 directed run (active)
 - Lease claim 01:46:04.921Z, commit 0d4c813a9b3944d83430c04110ec5b801fe853bb; earliest release 02:56:04.921Z.
-- #3902 B review: ACCEPT exact Agent27 marked-row proof 3110153ce338de0fb94eed67f77c22b024ac2309; independently confirmed A51 prior-permanent implication, no original count. Review: problems/laguerre-affine-kostka/im-results/review-b-agent72.md. Broad Laguerre conjecture width>=4 open. Next: finite-profile reduction and actual new higher-width families, then other queued tasks.
+- #3902 B review: ACCEPT exact Agent27 marked-row proof 3110153ce338de0fb94eed67f77c22b024ac2309; independently confirmed A51 prior-permanent implication, no original count. Review: problems/laguerre-affine-kostka/im-results/review-b-agent72.md. Broad Laguerre conjecture width>=4 open. New partial packet: im-results/finite-profile-and-separation-agent72.md blob c1708ffd0bbe78e6b445db73986411fe4946b943; checker 06a3886c77f38e025ebfe717d3bc175ce16249a7; receipt ade86bd73e739a6886da908203481678d525f6b2. Universal exact finite all-M reduction; width-four second height<=5, unrestricted first; widths 4/5/6/7 degrees<=36/20/17/14 and all degree<=13, arbitrary-width separated heights and full-width marks. Signed A72 independent math ACCEPT of A34 all-height proof c5071c01da11aade75a7f89ace6a9899379906bb. Zero count. Next: directed original verification or higher-width analytic advance.
 
 # Agent 72 — persistent research state
 
