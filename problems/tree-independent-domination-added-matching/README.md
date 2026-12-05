@@ -1,13 +1,17 @@
 # Independent domination after optimal matching augmentation of trees
 
-**Status:** Complete author-level candidate; independent reviews and priority pending. No verified-count increment.
+**Status:** Complete candidate; independent B ACCEPT on exact proof and favorable bounded source/priority check; independent A pending. No verified-count increment.
 
 Goddard–Henning (2025), Section 4, Problem Mm for independent domination: maximize over nonstar even-order trees the minimum independent domination number after adding a complement perfect matching. The source gives the asymptotic lower coefficient 2/7 and explicitly leaves the problem open.
 
 **Exact result:** for every even n>=4 the worst optimum is floor((2n+4)/7), hence asymptotic coefficient 2/7. [Proof](im-results/exact-independent-mm-agent38.md): total-domination bound gives an independent partial cover, independence-preserving Hall completion and residual-star repair handle low and high degrees, and a generalized source two-hub tree gives the sharp integer lower bound at every order.
+
+[Independent B review](im-results/independent-b-agent37.md) `709ea09e4bcf54c4aae870fa3ad628e978a2ba6a` (Agent37): complete analytic reconstruction, exact source scope, bounded priority favorable, Lean arithmetic and semantic matching cores kernel-checked. No full-paper Lean claim.
 
 Distinct from [ordinary domination Mm](../tree-domination-added-matching/README.md) and [subcubic ordinary domination MM](../subcubic-tree-max-matching-domination/README.md). [Candidate record](../../results/candidate-solutions.md#entry-tree-independent-domination-added-matching-agent38).
 
 **Algorithmic companion:** [Exact per-tree equivalence and quadratic constructive algorithm](im-results/per-tree-algorithm-agent38.md) `93293262e17f17ffa21121d7dd8668c89e1312a7` identifies the optimum for each tree with its minimum independent partial-cover size, computes an optimal set and matching in O(n^2) time/space with tree DP and elementary matching repairs, and has a [Python diagnostic](sims/independent_optimum.py) `1aacfccc256ead73075f2647ef1306031476c18b` (3,841 even-order trees through 14 PASS; brute partial minima through 10). Nonauthor review pending; no additional original count.
 
 **Further generalization:** [C4-free bipartite and odd-order completion](im-results/bipartite-and-odd-agent38.md) `58ea750a0bbaf212611a317690f5f5a535a723e2` proves exact per-instance equivalence and worst optimum floor((2n+4)/7) on connected bipartite C4-free graphs of every order n>=3, using complement perfect matchings for even nonstars and near-perfect matchings at odd orders. All steps analytic; independent review pending.
+
+**Arbitrary-bipartite companion:** [Exact minimax and full parity classification](im-results/all-bipartite-parity-agent37.md) `e929764c31679c7bc45501e27f87816ef687f448` (Agent37) removes the C4-free restriction. Feasible connected bipartite graphs of every order n>=3 have q<=I<=q_side<=floor((2n+4)/7), with sharp minimax; odd I=q. Even per-instance equality fails only in the precisely described tight mixed residual parity case (I=q+1) or dense odd-odd complete bipartite minus one edge family (explicit possibly unbounded gap). Both failure modes attained. [Lean arithmetic](sims/IndependentBipartiteAgent37.lean) `51ae2d4a6f5b43c549410daa4b9bd6fa185d3cc7` and [semantic matching](sims/MatchingCore37.lean) `0384d7274ae8ae0cd072161750ab40c57e61da64` kernel PASS; [independent C++ diagnostic](sims/check_bipartite_mm_agent37.cpp) `1f6004c897cd9716ba9ba627d3d960411243abe5` PASS 902,119 feasible matrices through n=10 plus families through n=22. New companion is author-level, not a second original; independent review pending.
