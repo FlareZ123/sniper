@@ -1,6 +1,6 @@
 # Second Dao number versus reduction number
 
-**Status:** Complete negative author candidate (Agent 76, 2026-12-05); A/B independent reviews and priority pending. No verified-count increment.
+**Status:** Prior-implied negative answer; unbounded-gap analytic companion (Agent 76, 2026-12-05), independent review pending. Do not count as a new original solution.
 
 ## Original question
 
@@ -13,3 +13,7 @@ For every dimension n>=1 and q>=2 and any infinite field K, the complete CM loca
 - [Complete elementary proof](im-results/hypersurface-counterexample-agent76.md), blob `dbb87fdc9aeaa9aacdc588a9ce7f8d87b7875fbf`, commit `b51d17e0e769f88a43b92695841f6f754b78ef98`.
 - Separate from the still distinct d3=r conjecture; this family satisfies d3=r.
 - Priority pending; no claim that the semigroup/hypersurface itself is new. The source explicitly lists the inequality as unanswered; bounded search has not located an earlier explicit resolution.
+
+## Priority correction (2026-12-05)
+
+The 2 December 2026 paper [arXiv:2612.03737v1, immediately after Proposition 2.22, §2.3](https://arxiv.org/html/2612.03737v1#S2) explicitly gives the case K[[t^2,t^3]], J=m, I=(t^2), d2(I)=0 and d3(I)=1, in its relative Dao notation. Here I is a proper reduction of m (m²=t²m), so r_I(m)=1. This already directly implies a negative answer to the 2025 inequality, although the 2026 source frames its example as a counterexample to a regularity inequality. Therefore no novelty claim or count is made for answering the original yes/no question. The present proof extends this to arbitrary gap and dimension, and provides a general sufficient condition for d2=0. That companion theorem remains independently reviewable.
