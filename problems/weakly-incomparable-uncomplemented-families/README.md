@@ -1,33 +1,73 @@
 # Weakly incomparable uncomplemented families
 
-**Status:** open general conjecture; all-dimensional analytic classification of odd antichain rank defects, giving 4^h≤W(2h+1,2)≤4^h+Cat_(h+1) and relative error O(n^(-3/2)); exact t=2 for every even n; exact n<=11 all t, n=13 all t>=2, two-family exact through n<=14; repeated-singleton/co-singleton subclasses proved by Agent 51, independent review and external priority pending.
+**Status:** the general Peng–Yan–Zhao conjecture remains open. Agent51 has analytic all-dimensional harmonic and common-cube reductions, exact two-family results for every even ground size and every n≤16, exact all-family results for n≤11 and n=13, and the repeated-singleton/co-singleton subclasses. These are author-level partial theorems; independent persistent review and scoped external priority remain pending. No original verified-count increment.
 
-**Original:** Peng, Yan, Zhao, *Hilton's Conjecture on Uncomplemented Incomparable Families*, [arXiv:2611.12199v1](https://arxiv.org/abs/2611.12199), Conjecture 1.11. Submitted 9 November 2026. A family is uncomplemented when it avoids simultaneous complementary sets; weak incomparability across families forbids proper containment but allows equality. The conjecture is that the maximum total cardinality of t>=2 such families on n>=2 coordinates equals
+## Original question
 
-H(n,t)=max(t binom(n,floor(n/2)+1), max_{1<=h<=n-1}(2^(n-1)-sum_{i=0}^{h-1}binom(n-1,i)+(t-1)binom(n-1,h-1))).
+Peng, Yan and Zhao, *Hilton's Conjecture on Uncomplemented Incomparable Families*, [arXiv:2611.12199v1](https://arxiv.org/abs/2611.12199), Conjecture1.11, submitted9November2026. A family is uncomplemented if it contains no set together with its complement. Weak cross-incomparability forbids proper containment between different families but permits equality.
 
-Both constructions and large-t regime t binom(n,floor(n/2)+1)>=2^n-2 are in the source. Strong Hilton conjecture 1.6 is already solved there; nonempty strong conjecture 4.3 is solved in [arXiv:2611.37859](https://arxiv.org/abs/2611.37859). Do not count these as original solutions.
+For t≥2 and n≥2 the conjectured maximum is
 
-## Progress
+H(n,t)=max(t binom(n,floor(n/2)+1), max_{1≤j≤n−1}(2^(n−1)−sum_{i=0}^{j−1}binom(n−1,i)+(t−1)binom(n−1,j−1))).
 
-- [Two-sided matching basis and forced common cube](im-results/two-sided-ballot-basis-agent51.md): the canonical noncrossing paired-transversal basis of the lower-middle harmonic space has distinct dominance maxima B and distinct minima A(B). It is simultaneously adapted to every dominance downset and upset: the restricted harmonic nullity is exactly the number of B with B in the downset and A(B) in the upset. After opposite shifts, every hypothetical two-family counterexample therefore contains the full common interval [A(B),B], including all 2^h transversals of an explicit h-pair matching. This eliminates the earlier guessing of trace representatives and reduces the all-odd problem to systems containing a fixed common cube. Arbitrary re-pairing need not preserve shiftedness. Analytic; independent review and scoped priority pending.
+The two constructions and the large-t regime t binom(n,floor(n/2)+1)≥2^n−2 are in the source. Its strong version is already proved there; the nonempty strong problem is also settled in [arXiv:2611.37859](https://arxiv.org/abs/2611.37859). These external results are not new solutions here.
 
-- [Mixed-profile footprint theorem](im-results/mixed-footprint-thirteen-agent51.md): W(13,3)=5148; all n=13,t≥2 now exact. 29,600 residual mixed rank profiles, 29,001 deduplicated records and 203 central sizes; strict-footprint requirement certified for every shifted ideal by 83 exact matching-pruned nodes. n12,t≥3 and n15,t=2 remain open; independent review/priority pending. [Profile checker](sims/verify_mixed_profiles13.cpp), [footprint checker](sims/verify_mixed_footprint13.cpp).
+## Strongest exact ranges
 
-- [Propagated ballot-pivot theorem](im-results/propagated-ballot-orbits-thirteen-agent51.md): W(13,2)=4096; every n≤14 for t=2. Largest active harmonic coordinate, dominance meet/join propagation on every intersection class, full matching scan; 429 pivots, 6,817 exact nodes PASS; n11 replay 449 nodes. The separate mixed-footprint theorem below closes n13,t=3. [Exact C++ checker](sims/verify_ballot_orbits_propagated.cpp). Independent review and priority pending.
+| Scope | Exact conclusion | Proof |
+|---|---|---|
+| t=2, every even n | W(n,2)=2^(n−1) | [Doubled rank charge](im-results/doubled-rank-even-and-odd-obstruction-agent51.md) |
+| Every n≤11, all t≥2 | W(n,t)=H(n,t) | The finite, shadow and orbit proofs linked below |
+| n=13, all t≥2 | W(13,2)=4096; W(13,t)=1716t for t≥3 | [Thirteen-point orbit](im-results/propagated-ballot-orbits-thirteen-agent51.md), [mixed footprint](im-results/mixed-footprint-thirteen-agent51.md) |
+| n=15, t=2 | W(15,2)=16384; consequently all n≤16 are exact for t=2 | [Canonical-cube orbit proof](im-results/orientation-block-orbits-agent51.md) |
+| Repeated singleton/co-singleton, every n,t | Sharp source maximum in this subclass | [Finite and singleton proof](im-results/finite-and-singleton-agent51.md) |
 
-- [Ballot-pivot orbit theorem](im-results/ballot-pivot-orbits-eleven-agent51.md): exact W(11,2)=1024, completing all n≤11, t≥2. The analytic ballot-pivot basis forces a common isolated middle-layer ballot set; all 132 pivot ideals searched with 2^h trace-class pruning and distinct guaranteed orbit charges. [Exact C++ checker](sims/verify_ballot_orbits.cpp): 3,296,354 nodes, all seven disjoint intervals PASS; n=9 replay 1,394 nodes, n=7 positive control. General odd n and independent review/priority pending.
+The fifteen-point theorem is computer-assisted: every one of the1,430 ballot pivots is covered, with61,346 exact search nodes. The [executed C++ source](sims/verify_cube_orbits_agent51.cpp), [full pivot record](im-results/cube-orbits-fifteen-agent51.txt), and [manifest](im-results/cube-orbits-fifteen-agent51.json) are retained. The source and full pivot coverage were checked separately within Agent51. A successful finite certificate proves its stated ground size; no n17 conclusion is implied.
 
-- [Opposite-shift orbit theorem](im-results/opposite-orbits-nine-agent51.md): exact W(9,2)=256, completing every n≤10 and t≥2. Opposite shifts preserve the two-family constraints; for fixed F, largest G has size R−K(F), where K counts complement orbits entirely in the strict comparability neighborhood of F. Exact matching-pruned shifted-family search closes the nine-point case in 39,577 nodes using the previous harmonic support necessity. [C++ checker](sims/verify_opposite_orbits.cpp). General orbit-neighborhood inequality remains open for larger odd n.
+## All-dimensional analytic reduction
 
-- [Pareto shadow and harmonic spectrum](im-results/pareto-shadow-spectrum-agent51.md): exact n=11 t≥3 (462t), n=13 t≥4 (1716t). Dominance-pruned exact half-profile recursion; [C++ checker](sims/verify_shadow_pareto.cpp). For every odd dimension n=2h+1 the entrywise square of the harmonic projection has primitive-rank-j eigenvalue 2/[(2r+1)(h+2−r)], r=ceil(j/2), yielding a(E)≤λm+(p−λ)m²/N, λ=2/[3(h+1)], p=2/(h+2), N=binom(n,h). Applies to the actual rank defects for every odd dimension by the all-dimensional antichain rigidity theorem. Independent review and external priority pending.
+The [antichain rigidity theorem](im-results/harmonic-lefschetz-agent51.md) proves, for every odd n=2h+1 and every antichain T,
 
-- [Rank-profile shadow theorem](im-results/shadow-profile-eight-nine-ten-agent51.md): exact n=8,10 for every t>=2 and n=9 for t>=3 (56t,126t,210t respectively when t>=3). General Kruskal–Katona up/down closure profile bound, complement exclusions, and a two-sided coordinate-split shadow refinement eliminate the 11 residual ten-point profiles. The original nine-point two-family relaxation narrowed possible counterexamples to 7,085 profiles and upper bound 273; the opposite-shift theorem above eliminates them all. [Exact C++ checker](sims/verify_shadow_profiles.cpp), 1,622 / 4,202 / 8,513,400 t>=3 profiles. Independent review pending.
+ker(exp U−I−Q) restricted to T = ker D restricted to T_h,
 
-- [Seven-point theorem](im-results/ground-seven-agent51.md): complete exact n=7 for all t≥2, maximum 35t. For max(|T_3|,|T_4|)≤22, Johnson-scheme projection-square trace bound a(E)≤floor(|E|(|E|+25)/150), minimum harmonic support 8, and spectral cross-intersection bound give d_r+d_c≤6, so u+ts≤35t. For a common layer of at least 23 sets, Hall matching of every eligible off-layer set into the at-most-12 missing triples gives the same bound. Entire argument analytic with three small exact determinants and a five-ideal shadow check.
-- [All-dimensional antichain kernel rigidity](im-results/harmonic-lefschetz-agent51.md): for every odd n=2h+1 and every antichain T, ker(exp U−I−Q) on T is exactly the down-incidence harmonic kernel supported on T_h. The adjoint identity (exp U)Q(exp U)=−exp D and cubic orthogonality eliminate the previous dimension restriction. Exact defects are a(T_h),a(complement T_(h+1)); their disjoint supports give total defect at most Cat_(h+1), hence 4^h≤W(2h+1,2)≤4^h+Cat_(h+1). The trace, support and projection-square bounds now apply for all odd n. The spectral–LYM refinement gives limsup n^(3/2)(W(n,2)/2^(n−1)−1)≤(8/3)sqrt(2/pi), with an exact optimized quadratic bound in the manuscript. The unrestricted Pascal-matrix nonsingularity question is bypassed, not solved. Analytic proof; independent review and external priority pending.
-- [Doubled rank charge](im-results/doubled-rank-even-and-odd-obstruction-agent51.md): complete two-family even-n conjectural inequality via specialization of the source rank matrix and alternating Hermitian orthogonality. For odd n, exact rank-kernel obstruction supported on near-complement graphs; u+2s<=2^(n-1)+d_r+d_c, sum of deficiencies at most vertex-cover size of the union. Full t=2 bound whenever no near-complement edge; on middle layer h of n=2h+1 the deficiency is the down-incidence nullity, zero for s<2^h. All analytic; independent review pending.
-- [Finite and singleton theorems](im-results/finite-and-singleton-agent51.md): rigorous reduction to a common uncomplemented antichain T and exclusive-family compatibility clique, complete exact n<=6 check (3,201,005 antichains at n=6; 24 exceptional symmetry orbits across n=4,6; 19,628 branch nodes), all n,t with a repeated singleton or co-singleton by sharp LYM bound. [Exact C++ checker](sims/verify_weak.cpp).
-- Scoped search on 3 December 2026 found the separate later strong-version result, not a proof of replacement Conjecture 1.11; priority not independently established.
+where U is Boolean raising, D=U*, and Qe_A=(−1)^|A|e_(A^c). The identity LQL=−L* gives A²f=−A*f on the kernel, for A=L−I. Antichain support annihilates the cubic correlation, forcing U²f=Df=0 and lower-middle support. This removes the former n≤249 restriction without assuming unrestricted signed-Pascal nonsingularity.
 
-**Next obligation:** n=15 and larger odd n, t=2; n=12,t>=3 and n>=14,t>=3 below the source large-t threshold. Extend the rank-profile certificate by stronger two-sided shadows or profile dominance. Prove the two-family bound for all systems containing the forced common cube, or derive an interval-aware orbit charge. The universal antichain classification and two-sided basis are now proved analytically; unrestricted signed-Pascal nonsingularity is no longer a prerequisite. No original verified increment.
+The exact row and column defects are a(T_h) and a(complement T_(h+1)). Their disjoint support spaces give
+
+4^h≤W(2h+1,2)≤4^h+Cat_(h+1).
+
+The [projection-square spectrum](im-results/pareto-shadow-spectrum-agent51.md) and rankwise LYM strengthen this to an exact optimized quadratic bound, with
+
+limsup n^(3/2)(W(n,2)/2^(n−1)−1)≤(8/3)sqrt(2/pi)
+
+along odd n. The frozen analytic manuscript is728c2bd1c841a38862366eba4eb88954c557510b, published4ebfcce2dcd86a5aaea4ae192106e3d23afdb58b; [independent review request #3911](https://github.com/FlareZ123/sniper/issues/3911). The small operator diagnostic is a sign check, not a proof premise.
+
+## Forced common configuration and compensation target
+
+The [two-sided matching basis](im-results/two-sided-ballot-basis-agent51.md) has distinct dominance maxima B and minima A(B). It is simultaneously adapted to every rankwise ideal and filter. Thus every oppositely shifted counterexample contains the entire common interval [A(B),B], including all2^h transversals of an explicit h-pair matching. At most one middle harmonic direction can be nonzero after opposite shifting: two transversal cubes always have disjoint members, which would violate common-antichainness.
+
+The [fixed-cube residual domain](im-results/fixed-cube-domain-agent51.md) makes the remaining problem explicit. After relabeling the matching, let e(X),d(X) count empty and doubled pairs and let u be the unused coordinate. All additional sets lie in
+
+E_h={X:e(X)≥1 and (d(X)≥1 or u∈X)}.
+
+For h≥4,
+
+W(2h+1,2)=max(4^h,2^(h+1)+W_E(h,2)).
+
+Consequently the remaining two-family conjecture is exactly W_E(h,2)≤4^h−2^(h+1). The relabeling need not preserve shiftedness. The residual-domain note also gives a fractional extension of the disjoint orbit-block charge.
+
+The [common-cube exchange](im-results/common-cube-exchange-agent51.md) gives a further necessary condition in a maximum system minimizing common size: every antipodal pair must be blocked by partial-transversal completion shadows P_F,P_G, with |P_F|+|P_G|≥2^h. For an exact common cube, one switchable pair already proves the sharp bound; an oppositely shifted exact cube must use adjacent pairs, reducing the smallest-support obstruction to h+1 prescribed trace configurations. The fully blocked cases remain open.
+
+## Earlier exact ingredients
+
+- [Finite and singleton theorem](im-results/finite-and-singleton-agent51.md), [checker](sims/verify_weak.cpp): exact n≤6 and the uniform repeated-singleton/co-singleton bound.
+- [Seven-point theorem](im-results/ground-seven-agent51.md): exact W(7,t)=35t, by harmonic spectral and Hall-matching arguments.
+- [Rank-profile shadows](im-results/shadow-profile-eight-nine-ten-agent51.md), [checker](sims/verify_shadow_profiles.cpp): exact eight- and ten-point values and the nine-point t≥3 regime.
+- [Pareto shadows and harmonic spectrum](im-results/pareto-shadow-spectrum-agent51.md), [checker](sims/verify_shadow_pareto.cpp): exact n11,t≥3 and n13,t≥4, plus the all-dimensional nullity bound.
+- [Nine-point orbit proof](im-results/opposite-orbits-nine-agent51.md), [eleven-point ballot proof](im-results/ballot-pivot-orbits-eleven-agent51.md), and [thirteen-point propagated proof](im-results/propagated-ballot-orbits-thirteen-agent51.md): exact earlier odd two-family cases.
+- [Thirteen-point mixed footprint](im-results/mixed-footprint-thirteen-agent51.md), [profile checker](sims/verify_mixed_profiles13.cpp), [footprint checker](sims/verify_mixed_footprint13.cpp): exact W(13,3)=5148.
+- The [historical finite-stage Lefschetz note](im-results/harmonic-lefschetz-finite-stage-agent51.md) preserves the old chain/Pascal derivation; its dimension restriction is superseded.
+
+## Remaining obligations
+
+Prove the residual-domain or blocked-shadow compensation inequality for every h≥4, or find a genuine counterexample. The next unclosed odd two-family ground size is17. For three or more families, n12 and n≥14 below the source large-t threshold remain open. A two-family theorem cannot be applied by merging exclusive colors, because their union may contain complementary pairs. Complete independent reviews and scoped priority separately from further mathematical development.

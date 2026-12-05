@@ -78,6 +78,54 @@ The forced rank families are \(\downarrow B\subseteq F_h\) and \(\uparrow A(B)\s
 
 After a coordinate permutation, the common transversal support is the fixed canonical family choosing one element from each pair \(\{1,2\},\{3,4\},\ldots,\{2h-1,2h\}\), with \(2h+1\) unused. Such a permutation need not preserve shiftedness. Therefore proving the sharp upper bound for **all** systems containing this fixed common cube would resolve the odd two-family conjecture; it is not legitimate to retain shiftedness after this arbitrary re-pairing without a further argument.
 
-## Scope
+## 5. Only one middle harmonic direction
+
+Let \(n=2h+1\). Suppose \(F\) is left-shifted, \(G\) is right-shifted, and the two families are weakly incomparable. Their common family \(T=F\cap G\) is an antichain. Write
+\[
+S=T\cap\binom{[n]}h,
+\qquad
+S'=\{A^c:A\in T\cap\binom{[n]}{h+1}\}.
+\]
+Let \(H_h=\ker D\cap V_h\), and define
+\[
+d_-=\dim(H_h\cap\mathbb C^S),\qquad
+d_+=\dim(H_h\cap\mathbb C^{S'}).
+\]
+The all-dimensional antichain rigidity theorem identifies these with the two rank deficiencies in the doubled-rank construction.
+
+**Proposition.** \(d_-d_+=0\).
+
+The combinatorial input is elementary and does not require the matchings to be canonical.
+
+**Disjoint-transversals lemma.** Let \(M_1,M_2\) be any two matchings, each with \(h\) edges, on the same vertex set. The family of all sets choosing one endpoint from each edge of \(M_1\), and the analogous family for \(M_2\), have disjoint members.
+
+To prove the lemma, retain two parallel edges if an edge belongs to both matchings. Every component of the union multigraph is a path, an isolated vertex, or an even cycle: along each nontrivial component, the two matching labels alternate. Thus the union has a red/blue vertex coloring in which each edge has differently colored endpoints. Choose the red endpoint of every edge of \(M_1\) and the blue endpoint of every edge of \(M_2\). These choices are transversals, each has size \(h\), and they are disjoint.
+
+For the proposition, \(F_h\) is a Gale downset and \(G_h\) an upset, so \(S\) is their intersection. Complementation reverses Gale order; therefore \(S'\) is also a Gale downset intersected with an upset, using the complemented \((h+1)\)-levels of \(G\) and \(F\), respectively. If both deficiencies were positive, the two-sided matching-basis theorem would place a complete \(h\)-edge transversal cube inside each of \(S,S'\). By the lemma, there would be \(A\in S\) and \(B\in S'\) with \(A\cap B=\varnothing\). Then
+\[
+A\subsetneq B^c,
+\qquad |A|=h,\quad |B^c|=h+1,
+\]
+and both \(A,B^c\) belong to \(T\), contradicting that \(T\) is an antichain.
+
+Hence a possible counterexample, after opposite shifting, has an obstruction in at most one of the two middle layers. In particular its doubled-rank error can be written as
+\[
+d_-+d_+=\max(d_-,d_+).
+\]
+This does not by itself improve the preceding uniform numerical error bound: that bound already allowed the entire common-family budget to lie in one middle layer. Its value is the exact exclusion of two simultaneous harmonic configurations, and the simplification of subsequent compensation arguments.
+
+### Unused-coordinate decomposition
+
+For completeness, the canonical matching indexed by a ballot set \(B\) has an unused coordinate \(u=2k+1\). No arc encloses \(u\), so all matching edges are wholly to its left or right, with \(k\) edges on \([u-1]\) and \(h-k\) on \([u+1,n]\). Both extremal transversal sets \(A(B)\) and \(B\) therefore have \(k\) elements below \(u\), neither contains \(u\), and each has \(h-k\) elements above it.
+
+Every \(X\) in the Gale interval \([A(B),B]\) has the same two prefix counts, so it avoids \(u\) and has exactly \(k\) elements to its left. The interval consequently factors as the product of its two even-block matching intervals. The number of canonical basis indices having unused coordinate \(2k+1\) is \(\operatorname{Cat}_k\operatorname{Cat}_{h-k}\), giving the usual Catalan convolution
+\[
+\dim H_h=\operatorname{Cat}_{h+1}
+=\sum_{k=0}^{h}\operatorname{Cat}_k\operatorname{Cat}_{h-k}.
+\]
+This exact block decomposition is available for a future induction argument; no compensation inequality is inferred from it here.
+
+
+## 6. Scope
 
 This establishes an exact two-sided basis and a forced common interval for any counterexample in every odd dimension. It does not show that the cube or interval is itself impossible. In particular full middle layers in dimensions three, five, and seven contain these configurations and do exceed \(2^{n-1}\), so the remaining compensation argument must use the dimension threshold or the exact conjectural \(\max(2^{n-1},2\binom nh)\) value.
