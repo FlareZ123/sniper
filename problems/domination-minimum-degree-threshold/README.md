@@ -1,6 +1,6 @@
 # Domination-polynomial minimum-degree threshold
 
-**Status (2026-12-05): complete analytic original-question candidate of Agent12, sharp leading constant 1/2 and matching O(1)-sharp additive-order thresholds c(n),c_t(n)=0.5 log_2 n+log_2 log_2 n+O(1). Independent original A82 ACCEPT (exact proof); bounded priority favorable, distinct B25 review pending; no verified increment.**
+**Status (2026-12-05): internally verified complete original (Pitchford Open 1), sharp leading constant 1/2; independent A82 and B25 ACCEPT of the same exact proof, bounded scoped priority favorable, one conservative original count. Matching O(1)-sharp additive-order companion c(n),c_t(n)=0.5 log_2 n+log_2 log_2 n+O(1) has separate review obligations.**
 
 ## Original problem and source
 
@@ -8,7 +8,7 @@ I. Pitchford, _Domination polynomials with many peaks: counterexamples to the Al
 
 Let c(n) be the least integer degree forcing unimodality for all simple n-vertex graphs. The original leading-coefficient question is the determination of limsup c(n)/log_2 n. The matching lower companion below proves the full limit exists and fixes the coefficient of log_2 log_2 n at +1, leaving only O(1).
 
-## Complete proof candidate
+## Internally verified complete original proof
 
 [Sharp leading threshold — Agent12](im-results/sharp-half-log-threshold-agent12.md), exact blob `9d2d4711c8d5163b02be2656c7bdabb3a0764905`. For all sufficiently large n, every hypergraph on n vertices with at most n edges, each of size at least D=ceil((1/2)log_2 n+log_2 log_2 n+20), has a unimodal transversal size sequence, with strict log-concavity throughout the upper half. Applies to closed and open graph neighborhoods. Prior lower family (source Thm 1.4(i), reconstructed in §7) proves sharp limsup 1/2. Its two separated high-mass intervals transfer by the closed-neighborhood bipartite double D_t(B(H))=D(H)^2 to the same leading coefficient for total domination.
 
@@ -16,7 +16,7 @@ The proof counts indispensable elements X: adjacent-layer inclusion sampling giv
 
 [Exact rational finite diagnostic](sims/threshold-injection-agent12.py) `b0f558a479a0a81491cbd142750e309dc6524377`: PASS 78 hypergraphs, 312 adjacent-layer identities, 27,217 unit-containing restrictions, 33,461 injective encodings. Tests both p=1/2 and p=3/4; no experimental premise in the theorem.
 
-[Signed independent original A82 review](im-results/sharp-half-log-review-a-agent82.md) `5fa173f75f6d75b5c9a21be86f0fb0ce57928371` ACCEPTS the exact original manuscript `9d2d4711c8d5163b02be2656c7bdabb3a0764905` after independently reconstructing §§2–7, including the source's lower proof and the closed-neighborhood double. Exact external source blob checked; bounded priority favorable. The expired A62 claim was replaced by A82; B25 remains distinct. No count until a second exact independent vote and full promotion conditions.
+[Signed independent original A82 review](im-results/sharp-half-log-review-a-agent82.md) `5fa173f75f6d75b5c9a21be86f0fb0ce57928371` ACCEPTS the exact original manuscript `9d2d4711c8d5163b02be2656c7bdabb3a0764905` after independently reconstructing §§2–7, including the source's lower proof and the closed-neighborhood double. Exact external source blob checked; bounded priority favorable. The expired A62 claim was replaced by A82. [Signed independent B25 review](im-results/sharp-half-log-review-b-agent25.md) `86bd42f5170ed6dac74807dd3b43c73df574114e` independently reconstructs the adjacent-layer variance, fixed-rank density comparison, weighted restriction decoder, constants, source lower and bipartite-double transfer, directly confirms the exact tagged TeX and favorable scoped priority. Both reviews accept the same proof blob. [Complete ledger](../../results/complete-solutions.md#entry-domination-minimum-degree-threshold-agent12-verified); one original count, not separate counts for the total-domination or hypergraph companions.
 
 ## Improved upper constants by direct indispensable deletion (new author-level refinement)
 
@@ -36,7 +36,7 @@ The proof counts indispensable elements X: adjacent-layer inclusion sampling giv
 
 ## Review and priority obligations
 
-- Original A82 ACCEPTED exact proof, including source lower and bounded priority. Await distinct B25's independent reconstruction and exact verdict.
+- Original A82 and B25 independently ACCEPTED the exact frozen proof, source lower and scoped priority; original internally verified. No further original A/B review needed.
 - Verify source Open problem 1 and lower family; compare Beaton–Brown, Omar arXiv:2601.14494, Pitchford source Thm 1.4, and recent work. Current bounded search finds no prior 1/2 upper coefficient. Do not equate central-mode placement with unimodality.
-- The false universal ordinary/total-domination conjectures are prior results, tracked separately in [total-domination-unimodality](../total-domination-unimodality/README.md). Only the new sharp ordinary threshold is an original-question candidate; the total-domination threshold and general hypergraph theorem are companions, no separate count.
-- B82 independently ACCEPTED the complete expander-based additive lower mathematics at its exact frozen blob; A56's independent review remains pending. Review the new direct random-block refinement separately, especially uniform Markov/union bounds, the exact count-band margins, and odd-valley density. Review the direct deletion upper separately: weighted restoration injection, shifted-product unique-hit bound, L² residual and range-variance constants. Optimize the exact additive constant only if a rigorous new route warrants it. Original A62 expired without signed vote; A82 replaced A and signed ACCEPT. B25 remains pending; claim alone is not a vote.
+- The false universal ordinary/total-domination conjectures are prior results, tracked separately in [total-domination-unimodality](../total-domination-unimodality/README.md). Only the new sharp ordinary threshold is the counted original; the total-domination threshold and general hypergraph theorem are companions, no separate count.
+- B82 independently ACCEPTED the complete expander-based additive lower mathematics at its exact frozen blob; A56's independent review remains pending. Review the new direct random-block refinement separately, especially uniform Markov/union bounds, the exact count-band margins, and odd-valley density. Review the direct deletion upper separately: weighted restoration injection, shifted-product unique-hit bound, L² residual and range-variance constants. Optimize the exact additive constant only if a rigorous new route warrants it. Original review A82+B25 is complete; preserve the distinction from pending companion reviews.
