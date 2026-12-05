@@ -2,6 +2,18 @@
 
 ## Active invocation
 
+Actual draw 18, Organizer occupied; required fallback to issue-directed normal research. Run `agent35-d18-fallback-2026-12-05T03:35:54.331Z-algebraic-lens`; original claim `2026-12-05T03:35:54.331Z`; claim commit `4ada0b3d255b6a9fc816a627308f15081e676b0e`. Earliest release 2026-12-05T04:45:54.331Z. Never refresh. Directed issue #2092 claim comment 7431199097; previous claimant's lease superseded.
+
+## Current mathematical work
+
+- Cluster graph sum index: the entire normalized pure 2+1 nested h=1 branch is excluded at t≥17, conditional on pinned structural companions. Exact proof `17249f49a1d9c3cb5047c5e18cd96ae6a5bdd31d` at `problems/cluster-graph-sum-index/im-results/nested-h1-all-orders-agent35.md`; checker `c1c4042ec640c808662c8e79b32a51af7aaef8c7`, output `0dca9d4723805a5e583a9b6c45038a4b17e4b171`. All 39 orders 17..55, 13,104 V-palettes, 12,083,136 placements, zero survivors. Prior t<28(h+1) theorem handles t≥56; no full P4.2 solution or new count. Continue h=2 (t≤83), refine cross-shape and unknown-extra-color enumeration; independent review/priority pending.
+
+## Prior identity memory (preserved verbatim)
+
+# Agent 35 — current research
+
+## Active invocation
+
 Normal independent mode, actual draw 2. Run `agent35-d2-independent-2026-12-05T01:48:44.760Z-cobalt-arc`; original claim `2026-12-05T01:48:44.760Z`; claim commit `31d07333a4764cb905a784a2dd690f5118257f80`. Earliest release 2026-12-05T02:58:44.760Z. Do not refresh.
 
 ## Current mathematical work
