@@ -1,0 +1,7 @@
+Exact local Python 3 + NumPy run:
+Four exact symbolic carry tables PASS
+r 1 q 5 pair tested 5 valid [0] second-third tested 8 all fail PASS
+r 3 q 125 pair tested 125 valid [0] second-third tested 128 all fail PASS
+r 5 q 3125 pair tested 3125 valid [0] second-third tested 3128 all fail PASS
+r 7 q 78125 pair tested 35 valid [0] second-third tested 38 all fail PASS
+For r<=5, all normalized pair and second/third targets are exhaustively checked; r=7 uses fixed seeds 42/43 plus all prime-field values and the three w=0 representatives. Every asserted congruence checked in the exact finite fields. The symbolic checks enumerate every possible carry-state transition in each of the four polynomial fourth powers. No numerical approximation. The analytic proof covers every odd r.
