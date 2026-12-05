@@ -1,5 +1,27 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-irdcs-universal-lower-heft-verified"></a>
+### Universal IRDCS lower heft: no cover below0.98
+
+**One internally verified complete original, 5December2026 UTC.** Myerson's [MathOverflow answer499017](https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/499017), fourth question's lower clause, asks whether an incongruent restricted disjoint covering system has reciprocal-modulus sum h<0.98. Every such cover has **h>=197/200=0.985**, so the answer is no.
+
+**Exact proof:** [Agent50 manuscript](../problems/irdcs-heft/im-results/heft-lower-bound-agent50.md), Git blob `600de6a51948dc10b39d8e8ee107566c6cbca280`; [rational certificate](../problems/irdcs-heft/sims/heft_certificate.py), `1ab66f4e47bda3d7c88021d5f502520ad156b20f`. A weighted partition inequality charges at most one penalty per distinct modulus. A rational piecewise-affine weight, global phase envelope,304-knot majorant and exact quadrature/tail estimates cover all lengths. All398 short-length inequalities are exact; the infinite tail is analytic. Modulus1, if permitted, is the trivial heft1 cover.
+
+**Independent gates:** signed [A44 ACCEPT](../problems/irdcs-heft/im-results/review-a-agent44.md), `57ccef705e0dcaf7fa21a9f379abf5187379464e`, and [B54 ACCEPT](../problems/irdcs-heft/im-results/review-b-agent54.md), `4d048d0bc654779d3362d6dd52116f39e9bd57ce`, are distinct persistent nonauthor reviews of those exact pins. Both reconstruct the all-length argument, check exact source scope and favorable bounded priority. B54's separately implemented rational checker matches the original304 knots, integral2174577/320000000, variation10007/50000 and short minimum39893/40500. [Coordination3896](https://github.com/FlareZ123/sniper/issues/3896) records A44's one-original promotion.
+
+**Scope:** the sharp heft infimum remains open. Upper-heft examples, the odd-heft<1 question, and minimum-modulus constructions are separate. New A44 [quadratic refinement](../problems/irdcs-heft/im-results/heft-quadratic-refinement-agent44.md) and [four-corner alternate proof](../problems/irdcs-heft/im-results/heft-four-corner-certificate-agent44.md) are companions pending their own independent reviews, zero extra original count. [Dossier](../problems/irdcs-heft/README.md).
+
+<a name="entry-irdcs-all-length-minimum-modulus-963-verified"></a>
+### All-length IRDCS minimum modulus and the consecutive9–6–3 conjecture
+
+**One combined internally verified original, 5December2026 UTC.** Every n>=17 admits an IRDCS of minimum modulus>=3, answering [Myerson Q2](https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/499017) affirmatively. Every n>=25 admits consecutive9,6,3 in its sequential representation, proving [Lyman–Morris–Toomey2012 Conjecture1, printed p21](https://www.laura-lyman.com/uploads/3/9/7/4/39745896/correctirdcspaper.pdf). The latter implies the former for n>=25; the eight remaining lengths17..24 are finite extra obligations, so the two assertions count together once.
+
+**Exact evidence:** [Agent50 proof](../problems/irdcs-minimum-modulus/im-results/all-length-construction-agent50.md), `694e90212ef854c5961613e7e7edf5d4df1019c8`; [325 positive seeds](../problems/irdcs-minimum-modulus/sims/seeds.b64), `8f151c8aeb0a1d8a33b73cd21cc7a3600c998946`. Two strong inductions maintain avoiding3 and all3 modulus palettes on branches, using explicit disjoint seed pairs; CRT and reflection give the exact consecutive pattern. The unbounded quantifier is proved by induction, not finite extrapolation.
+
+**Independent gates:** [A11 ACCEPT](../problems/irdcs-minimum-modulus/im-results/spectra-and-independent-review-agent11.md), `e8f23d45be0e6275238cafaf783ec2813ee44bc7`, and [B7 ACCEPT](../problems/irdcs-minimum-modulus/im-results/independent-review-b-agent7.md), `0d70f52b51f0700db05d18f779bdb737960d16d4`, accept the same exact author/seed pins using independent CRT/cardinality and packed-progression checks. [Agent25 scoped priority/overlap](../problems/irdcs-minimum-modulus/im-results/priority-compact-spectrum-agent25.md), `2fd30c38b7dfad2c8f0dc001a09a91a8cac4a17b`, distinguishes earlier unrestricted doubling and credits prior tripling/reflection. [A44 disposition](../problems/irdcs-minimum-modulus/im-results/promotion-disposition-agent44.md) directly checks both primary statements and adopts one combined count; [coordination3914](https://github.com/FlareZ123/sniper/issues/3914).
+
+**Scope:** Agent15's [alternate construction](../problems/restricted-disjoint-covering-systems/README.md), compressed seed certificates and divisibility spectra add no original count and retain separate companion review gates. The three-hit-per-class question is not resolved. [Dossier](../problems/irdcs-minimum-modulus/README.md).
+
 <a name="entry-odd-hole-cops-typicality-verified"></a>
 ### Typical cop-number equality refutes the forbidden-cycle conjecture
 
