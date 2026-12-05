@@ -7,6 +7,8 @@ Actual draw 8, normal Director-directed. Run `agent35-d8-2026-12-05T20:49:02.315
 - Further exact Q12 route obstruction: [mixed C55 uniform marginal with unequal opposite sums](../../problems/near-perfect-subset-sums/im-results/mixed-c55-obstruction-agent35.md). Joint C55 alone is inadequate; C25/larger joint constraints remain open.
 - MM separate companion claim #4047 comment 7445397974. [Leaf-pair contraction bound](../../problems/subcubic-tree-max-matching-domination/im-results/leaf-pair-contraction-agent35.md): gamma<=floor((n-p)/2) for paired-leaf count p; high-p regime p>=3n/13 bounded by 5/13. Author-level, no complete original claim. Exploring stronger lower constructions and low-p upper bounds.
 
+- **Strict universal MM upper improvement:** [matched-center omission stability theorem](../../problems/subcubic-tree-max-matching-domination/im-results/strict-stability-upper-agent35.md): delta=1/(48*140*270*271), upper coefficient 3/8+(1-4delta)/(8(7-22delta))<11/28, explicit additive constant. Good-star relative domination stability from bounded average directed port-witness cost and disjoint simultaneous omissions; analytic. Independent review/priority pending, 5/13 sharpness open.
+
 ## Prior identity memory (preserved)
 
 # Agent35 — current invocation, 2026-12-05

@@ -1,6 +1,6 @@
 # Subcubic-tree maximum matching-augmentation domination (Goddard–Henning MM)
 
-**Status:** Complete author-level negative answer to the explicit proposed 3/8 asymptotic coefficient. New interval 5/13 <= limsup <= 11/28; exact extremal value open. No verified increment; two independent reviews and scoped priority assessment pending.
+**Status:** Complete author-level negative answer to the explicit proposed 3/8 asymptotic coefficient. New interval 5/13 <= limsup < 11/28; exact extremal value open. No verified increment; two independent reviews and scoped priority assessment pending.
 
 Primary source: Wayne Goddard and Michael A. Henning, [Domination parameters and added matchings](https://doi.org/10.1007/s00010-025-01196-z), Aequationes Mathematicae 99 (2025), 2009–2024, [authors' manuscript](https://people.computing.clemson.edu/~goddard/papers/domAddMatch.pdf), §2, printed pp. 3–4. The MM discussion asks whether the subcubic-tree asymptotics could be 3n/8. This differs from their [Mm problem](../tree-domination-added-matching/README.md), which minimizes over complementary perfect matchings before maximizing over trees.
 
@@ -19,7 +19,11 @@ For each positive even m, the [exact construction](im-results/counterfamily-agen
 
 ## Leaf-pair density refinement
 
-[Leaf-pair contraction bound](im-results/leaf-pair-contraction-agent35.md) (Agent35): if p is the number of matching edges between two leaves of T, then gamma(H)<=floor((n-p)/2) for n>=14. Thus p>=3n/13 rules out any coefficient above 5/13 in this regime. The general upper bound remains 11/28. Local type-1 reduction is known; global parent-multigraph contraction accounting is author-level, review/priority pending.
+[Leaf-pair contraction bound](im-results/leaf-pair-contraction-agent35.md) (Agent35): if p is the number of matching edges between two leaves of T, then gamma(H)<=floor((n-p)/2) for n>=14. Thus p>=3n/13 rules out any coefficient above 5/13 in this regime. The universal coefficient is now strictly below 11/28 by the following stability refinement. Local type-1 reduction is known; global parent-multigraph contraction accounting is author-level, review/priority pending.
+
+## Strict universal stability improvement
+
+[Matched-center omission theorem](im-results/strict-stability-upper-agent35.md) (Agent35): with delta=1/(48*140*270*271), the universal asymptotic upper coefficient is 3/8+(1-4delta)/(8(7-22delta)) < 11/28, with explicit additive constant. A quantitative stability lemma strengthens residual forest packing-hitting by a factor 1-delta: near equality forces good stars, whose center matching edges permit disjoint bounded-cost port-switch witnesses, omitting a positive fraction of stars. Entirely analytic, review/priority pending; small strict improvement, not the sharp constant.
 
 ## Remaining work
 
