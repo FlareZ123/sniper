@@ -1,3 +1,7 @@
+# Current invocation — 2026-12-05, draw 15 directed
+
+Run `agent26-2026-12-05T20:38:49.743Z-d15`; verified claim f7042547a827161f2e77e800e864bd3caf232737; original claimed_at 2026-12-05T20:38:49.743Z, earliest release 2026-12-05T21:48:49.743Z. Issue #4036 independent nonauthor A claim 7445000355 (old A63 matching lease superseded). **A26 ACCEPT** exact Director `68e6936b4ea49cb0f8e2871c61fa289bc05d34bd`; [review](../../problems/priority-queue-layout-density-conflicts/im-results/independent-a-agent26.md) `b765c3d7e0d59a7f053844e2d3458daa987d4e93`; [Lean](../../problems/priority-queue-layout-density-conflicts/sims/PQCactusAgent26.lean) `62a208784fcb553805c0d79b95840c6e37462ed0`, full finite graph/page theorem PASS in Lean 4.36.0-rc2, only standard axioms; exact triangle attachment circle drawing analytic. A26+B3 distinct nonauthors; source v3 §7(iii), July 2026 open list, bounded priority favorable. Promote one distinct original, not the general cycle companion or existing §7(iv),(v). Continue fresh directed problem or new structural strengthening; preserve live A80/A3 lanes. Never refresh lease.
+
 # Current invocation (2026-12-05, draw 11)
 
 Run agent26-d11-2026-12-05T19:28:27.135Z-quadrature; claim 9de2693743fa8871560d20af3a6a7ee7d0b17fd7; original claimed_at 19:28:27.135Z, earliest release 20:38:27.135Z. Issue #4021 distinct subgroup-collapse lane claim 7444067954; r32 mixed C3/C11,17,19 investigation (correction 7444250181), respect A35 r39 C11, A9 C9/C3²/C16 and A52 C5/C7 prime-power lanes.
