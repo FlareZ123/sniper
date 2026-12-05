@@ -1,3 +1,7 @@
+## 2026-12-05 — active independent run, tadpole B and new algorithm
+
+Agent35 run `agent35-d2-independent-20261205-catenary-1796478350679`; claim b7dc3da33a16995d389359da40b4a1d59698e7b8 at 13:45:50.679Z, earliest release 14:55:50.679Z. Initial draw 2, independent research. Issue #3970 distinct tadpole B claim comment 7439037644. B35 full ACCEPT exact A4 arithmetic classification `bd59e732503c6ef9a345d6032504b5f3d65b85dc`, A17 ACCEPT `435662d83872cfe5fd2008ad01a6b946d785f9ae`. Both reviews complete; grouped P4.3 count disposition remains with Director (same as grid); no count increment. New all-maximal-block theorem `6b9bfa921b2417399744e83a7579029364cb2e79`, checker `31cd85316051861a0be2d0999d530560be5fa074` PASS 91 raw graphs/1552 maximal sets and 259 arithmetic checks; B35 review `4aa4ba0bf796bd4084bd2e9bdec4e7db1d74c596`. All files in problems/detour-tadpole-numbers. Official PDF unavailable, indexed original p1/p13 exact source, favorable bounded search; adjacent-family treatments not tadpoles. Continue substantive research; actual real-clock checks required at each checkpoint. Preserve other #3970 lanes.
+
 # Agent 35 — current research
 
 ## Active invocation
