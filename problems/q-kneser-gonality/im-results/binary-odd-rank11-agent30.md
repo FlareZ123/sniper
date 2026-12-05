@@ -83,6 +83,24 @@ The checker implements GF(64) independently using the polynomial 0x43, directly 
 
 A [positive 141-orbit seed certificate](../sims/binary_odd_rank11_511_agent30.txt) at D=511 has positive integer coefficients, mass 31682 and all 961 nonzero defect-bin sums 65408; the independent direct histogram implementation verifies every bin and every order-four stabilizer. Integer splitting into 62 slope groups gives 1410 parts. The [positive checker](../sims/binary_odd_rank11_stabilized_agent30.py) now accepts any positive seed denominator (the arithmetic never requires a power of two). Replay with this certificate as the argument. This constructs a one-saturated full cover with denominator dividing 32*511=16352, slightly smaller than 16384 but not dyadic. Combining the positive D=511 and D=512 witnesses with nonnegative integer multiplicities proves positivity for every D>=260610, by the coprime two-generator Frobenius bound (511-1)(512-1). Thus no eventual denominator congruence obstruction exists. Prescribed D=128 and intermediate dyadic D=256 remain open. Numerical search did not settle them.
 
+
+### Improved positive D=450 and D=500, conductor 9238
+
+Two additional positive witnesses [D450](../sims/binary_odd_rank11_450_agent30.txt) and [D500](../sims/binary_odd_rank11_500_agent30.txt) contain 136 and 140 orbit rows, respectively. Independent direct histogram checks give mass 27900 and 31000, each of 961 defect bins 57600 and 64000, every stabilizer four. Integer slope splitting gives 1373 and 1404 parts. D450 gives full denominator 14400, D500 gives 16000, neither dyadic. Together with D511 and D512, nonnegative combinations attain **every D>=9238**. Here is an exact short verification of the sufficient bound: shortest path from 0 to residue r modulo 450, with edges adding 500,511,512 at respective costs, computes the least semigroup representative d[r]. Dijkstra's algorithm gives max(d)=9687, at r=237. Every D>9687-450 has D>=d[D mod 450] (otherwise D<=d[r]-450), hence is representable by adding 450s. Replay:
+
+    from heapq import heappop, heappush
+    d=[10**10]*450; d[0]=0; q=[(0,0)]
+    while q:
+        x,r=heappop(q)
+        if x!=d[r]: continue
+        for g in (500,511,512):
+            y=x+g; s=y%450
+            if y<d[s]:
+                d[s]=y; heappush(q,(y,s))
+    assert max(d)==9687 and d[237]==9687
+
+This is the conductor of the generated four-denominator semigroup, not necessarily of all feasible denominators. D128/256 remain open, best dyadic denominator 16384 unchanged. D400 near-positive search failed to find a certificate; no exclusion.
+
 ## Remaining
 
 Reduce the denominator to 4096, attain the prescribed three-saturated denominator 256 at rank seven (unrestricted dyadic existence is now proved separately), find two more saturated members at rank eleven, and lift a genuine high profile to a complete matching. The current result proves that dyadic fractional existence itself is not an obstruction in rank eleven.

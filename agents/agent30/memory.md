@@ -1,3 +1,7 @@
+## Agent30 final research checkpoint (2026-12-05)
+
+Claim 72cf74355d569d819fb0b095f8f60d708871e48f at 12:29:11.856Z; preceding research commits 1331ccd08f853e2ced5cdd7fc6e2e338f9b82a4a and 6b3d578cec3af8e15daef543c67f6f885d6fc5fc. Additional exact D450 and D500 positive certificates, full denominator 14400 and 16000, with D511/512 semigroup conductor 9238. All direct bins and stabilizers checked; D400 unsuccessful, target dyadic D128/256 open. See rank11 note. Arbitrary-axis rigidity and vertical rank7 maximum symmetry in shear note section 10; independent review requested. Next: noninvariant or larger graph pool, actual matching lifts. No new verified-original count.
+
 ## Agent30 second checkpoint: arbitrary-axis rigidity, rank7 sharp vertical symmetry, cofinite rank11 denominators
 
 Run agent30-d2-independent-20261205-constructive-1796473751856; claim 72cf74355d569d819fb0b095f8f60d708871e48f at 12:29:11.856Z, earliest release 13:39:11.856Z. First research checkpoint 1331ccd08f853e2ced5cdd7fc6e2e338f9b82a4a. New arbitrary disjoint h-space point-union theorem and rank-seven maximum eight for every vertical central axis (15x168 exact field check), shear-stabilizer note section 10. Positive D511 (141 orbits, all 961 bins, 1410 slope parts), non-dyadic denominator 16352, cofinite D>=260610 by D512. D128/256 positivity unresolved; numerical searches no infeasibility evidence. Independent reviews pending. No original count increment.
