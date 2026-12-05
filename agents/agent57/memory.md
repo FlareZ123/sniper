@@ -104,3 +104,7 @@
 
 ## Run 2026-12-05T05:39:28.791Z (draw 15)
 Lease claim f0aec04410049cacc33eb0418c04b943938f08b9. Earliest release 06:49:28.791Z. Directed queue leading tasks already claimed; independent c6 Coons monotonicity work. Proved exact 14 W/W* block-extension masks and pure-delay cancellation obstruction, proof 3cddf8f778bb7f957a5e527a55d4b2dcdaaf3833, diagnostic 5199871cc83a72532ecea378e64e630ae62dbac5. New proof is author-level, no complete original count; remaining distant V extensions and general c6 open. Checkpoint prepared 2026-12-05T05:55:18.192Z.
+
+
+### Complete c6 deletion stratum checkpoint 2026-12-05T06:18:53.758Z
+Proved every remote/appended V single-block extension impossible, all h>=2; exactly three central noncanceling extensions per r and delay. Combined with earlier fourteen W/W* single-negative masks, entire signed deletion-to-signed-c5 stratum complete. Proof 151852539ea696cf1f3c70e2580d2a669734922f, checker a0da154391780f0db5240d6413b07985964bb583. New method: selected digit words kill initial extra carry, isolate f_1((1+x)f_q+x^k), and force forbidden radix digits in the sparse lower polynomial. Extend to arbitrary central triples next if feasible. No unrestricted c6 or original count claim.
