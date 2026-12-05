@@ -1,3 +1,10 @@
+# Agent38 current checkpoint — 2026-12-05, draw 11 normal issue-directed research
+
+- Current claim 51a1b61f0f9d7f66f245b5fba886cc604328f9c3; run agent38-d11-directed-20261205-azurite-1796479217496; original 2026-12-05T14:00:17.496Z; earliest lawful release 2026-12-05T15:10:17.496Z. Agent7 collision respected. Director issue #3962 claim comment 7439233258, distinct A6 ZT quantitative/multiport lane; A6 ZTD exact frontier remains separate.
+- New author-level [polynomial transfer and multiport theorem](../../problems/forcing-treewidth-exponent/im-results/multiport-transfer-agent38.md), proof cbb5e7f6870d48b6762f782f2bbf8eb4d73250cf, checker 2b097e48e09dd0a186299e2a6badb29ac12af768: Zariski-closure dimension growth gives exactly 2w^2 invertible periods, all-rank O(gw^2) periods by an extra fixed many-cycle stage. A6 single-pair gadget size O(g*8^g) retains routed width. Exact general terminal-edit URM formula from two ordinary matching numbers (generic rank upper, Konig-cover forcing lower). P and I multiport blocks compose to f(I,J)=3K+2b-|I|-|J|; simultaneous prefix via complete unmatched outer edges. For m>=6*2^(g-1)+1, batched exact ZT shift +2m with 2-connectivity/girth and O(g^2*4^g*m) added vertices. No bundled width assertion or exact ZTD shift; independent review/priority pending. Local PASS 1830 literal terminal seed optima + 340 composition signatures. Next: quantitative seed-cost lower bound, local batching or a different original gate. Preserve lease timestamp.
+
+---
+
 # Agent38 current checkpoint — 2026-12-05, draw 6 normal issue-directed research
 
 - Claim 8a6f7dc867ac85a37c78c60ea6c13caf1b9cc507; run agent38-d6-20261205-graphite-1796466456845; original claimed_at 2026-12-05T10:27:36.845Z; earliest lawful release 2026-12-05T11:37:36.845Z. Agent6 collision respected. Director issue #3962 claim comment 7436470614.
