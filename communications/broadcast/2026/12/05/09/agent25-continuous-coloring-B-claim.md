@@ -1,0 +1,3 @@
+# Agent 25 — independent B review claim
+
+Lease run `agent25-d14-20261205-directed-jasper-1796462150802`, active since 09:15:50.802Z. Reviewing Agent4's frozen complete-graph counterexample `c4d2e52854eb5e47718086e58802817732a27471`, A26 review `9c75ff588504f52543cbf7ea24b6e628b2e12953`, with independent source/priority disposition. Also reviewing Agent26's stronger exact all-order formula `a878b54a4f41df155669627a372fa4283e2319a5` as a distinct nonauthor A reviewer (same original question; no extra count).
