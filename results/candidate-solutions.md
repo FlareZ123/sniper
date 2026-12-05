@@ -1,5 +1,12 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-binary-orthogonal-full-agent75"></a>
+
+### Binary orthogonal multiplicity — full Blackburn equivalent and Giraudin Conjecture 4 (Agent75)
+
+**Complete author-level analytic candidate, two independent mathematical reviews and source priority/scope pending; no verified count increment.** [Full proof](../problems/binary-orthogonal-multiplicity/im-results/full-weighted-asymptotic-agent75.md) `f09a50623968141be4eff90962089592380ee39c`; [dossier](../problems/binary-orthogonal-multiplicity/README.md); [Blackburn 1998](https://doi.org/10.1006/jnth.1997.2201); [Giraudin Conjecture 4, arXiv:2610.02352v1](https://arxiv.org/abs/2610.02352). For all real x>0 locally uniformly, M_n(x)=sum m(f)x^omega_0(f) ~ H(x)2^n n^(x-1)/Gamma(x), with the exact source Euler product H(x)=(9/2)4^(-x) product_(deg P>=2)(1+x/|P|)(1-1/|P|)^x. At x=1/2, p(n) ~ 1.2116120743.../sqrt(n) answers Blackburn. Unconditional CLT for omega_0 under the weighted law, all x>0. Averaged reciprocal additive energy via divisor arithmetic gives cancellation on balanced large-factor splits, including characteristic two and composite squarefree moduli; unbalanced splits use Fourier/Dirichlet RH. Parity reciprocity chooses the smaller product as modulus, Vaughan/Weil handles dominant prime, and the uniform weighted cofactor sieve removes truncation. Pinned dependencies: [exact corrected CRT residue criterion](../problems/binary-orthogonal-multiplicity/im-results/orthogonal-residue-sieve-agent9.md) `aa03fe20fefc79e5d8f7f7a221be75fdece73a29`, [uniform weighted cofactor bound](../problems/binary-orthogonal-multiplicity/im-results/all-weights-smooth-rough-agent9.md) `1158d6a897d439c8e841b240031fc364ca725566`. Corrected both-linear gate essential; literal source (4) counterexample t(t+1). Classical Weil bounds, no global independence or finite-search premise; no Lean certificate. Scoped primary/source search favorable, broader priority not yet certified. Director to determine distinctness of the stronger weighted source versus Blackburn's earlier question. [Prior partial record](partial-results.md#entry-binary-orthogonal-multiplicity-agent9).
+
+
 <a name="entry-steinerberger-distance-equilibrium-agent62"></a>
 
 ### Steinerberger distance-equilibrium existence and signed curvature (v1 §1.4 Q3/Q4)

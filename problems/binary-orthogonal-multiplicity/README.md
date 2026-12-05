@@ -1,6 +1,6 @@
 # Binary orthogonal multiplicity (Blackburn 1998; Giraudin 2026)
 
-**Status:** open exact equivalent; sharp order and exact majority-prime equivalent for **all positive weights**, global logarithmic factor law, and majority-conditioned CLT proved at author level, independent review and broad priority pending. Literal Giraudin (4) has a counterexample and corrected criterion; no verified solution-count change.
+**Status:** complete author-level candidate for Blackburn's exact equivalent and Giraudin Conjecture 4 for **all real x>0**; two independent mathematical reviews (including pinned dependencies) and external priority/scope assessment pending. Literal Giraudin (4) has a counterexample and corrected criterion; no verified solution-count change.
 
 ## Original questions
 
@@ -8,12 +8,25 @@ S. R. Blackburn, [Orthogonal sequences of polynomials over arbitrary fields](htt
 
 D. Niedbala Giraudin, [arXiv:2610.02352v1](https://arxiv.org/abs/2610.02352) (1 Oct 2026), Theorems 2–3 give residue reciprocity and local densities; Conjecture 4 predicts a weighted asymptotic, with B_n ~ L 2^n/sqrt(n) at x=1/2, L=1.2116120743... . The unqualified criterion (4) in section 4 is also left conjectural. Source inspected 2026-12-04; screenshot unavailable, indexed text clear.
 
+## Complete candidate: full weighted equivalent, not just majority primes
+
+[Reciprocal-energy averaging proof](im-results/full-weighted-asymptotic-agent75.md) `f09a50623968141be4eff90962089592380ee39c` (Agent75, 2026-12-05) proves at author level, locally uniformly for real x>0,
+
+    M_n(x) = sum m(f)x^omega_0(f)
+       ~ H(x) 2^n n^(x-1)/Gamma(x),
+    H(x) = (9/2)4^(-x) product_(deg P>=2)
+                   (1+x/|P|)(1-1/|P|)^x.
+
+At x=1/2 this gives precisely Blackburn's requested p(n) ~ 1.2116120743.../sqrt(n). The proof covers *all* factorization strata: use the corrected linear/nonlinear residue gates, parity-complemented large-prime sign patterns, an averaged fourth moment for reciprocal polynomials over arbitrary moduli, Weil completion and a short Vaughan decomposition for a dominant prime, and the previous uniform weighted cofactor sieve to remove small-factor truncation. No odd-characteristic Kloosterman theorem, global independence assumption, numerical premise, or majority restriction is used. The exact equivalent also gives the unconditional Gaussian factor law for every fixed positive x (uniform binary words at x=1, uniform realized polynomials at x=1/2). The previous sharp order and majority coefficient remain valid supporting theorems; their formerly open no-majority stratum is addressed by this manuscript.
+
+[Candidate catalog](../../results/candidate-solutions.md#entry-binary-orthogonal-full-agent75). **Review requested:** two nonauthor reconstructions of the reciprocal-energy and Vaughan estimates, exact sign/gate expansion, weighted tail, and both prior analytic inputs; external priority and whether the stronger weighted source is a distinct original are Director/Reviewer obligations. No promotion or count increment yet.
+
 ## Corrected criterion and original unweighted case
 
 [Proof](im-results/orthogonal-residue-sieve-agent9.md), [exact checker](sims/check_orthogonal.py):
 
 - For every degree and repeated prime factors, realizability is equivalent to all nonlinear traced residues of dt/(t(t+1)f) being zero **and** both linear-place residues being one. The CRT moment equation ell(h+t(t+1)h^2)=tau(h), ell(1)=1 proves the exact criterion and classical multiplicity formula. The literal (4) is refuted by f=t(t+1), which has no nonlinear factors but is missing from length-two continuants. The corrected criterion may have older equivalents; no priority claim for the classical multiplicity formula.
-- Unconditionally B_n=Theta(2^n/sqrt(n)), by Selberg quadratic sieve for upper and Fourier/Weil estimates for lower. Thus Blackburn's order of magnitude is settled, not the exact equivalent.
+- Unconditionally B_n=Theta(2^n/sqrt(n)), by Selberg quadratic sieve for upper and Fourier/Weil estimates for lower. This earlier theorem settled Blackburn's order of magnitude; the full equivalent is now addressed by the candidate above.
 - Exact asymptotic for f with an irreducible factor of degree >n/2: count ~ L log(1+sqrt(2)) 2^n/sqrt(n), i.e. 88.1373587...% of conjectured total. More generally a fixed prime degree >=(1-a)n, 0<a<1/2, gives L artanh(sqrt(a)). This follows from exact CRT unit densities for fixed cofactor, uniform Fourier prime counts, analytic Euler product, and a uniform sieve for the threshold window. No independence assumption over arbitrary f.
 - The [integer spectral companion](../binary-jacobi-spectral-reconstruction/README.md) has at least B_n spectra, exponential growth rate 2, subexponential deterministic inverse-fibre enumeration, and irreducible-mod-2 rigidity.
 
@@ -27,4 +40,4 @@ Exact diagnostics PASS: all 16,382 monic polynomials through degree 13, 4,094 re
 - M_n^>(x) ~ H(x) D_x(1/2) 2^n n^(x-1)/Gamma(x), where H is the source's Euler product and D_x(a)=x integral_0^a t^(x-1)/(1-t) dt. Also exact for each factor degree >=(1-a)n, 0<a<1/2. Uniform cofactor sieve handles the thin threshold window. At x=1/2 this recovers the earlier 88.14%; at x=1, total M_n(1)=2^n classically and the non-majority mass is asymptotic to (1-log 2)2^n.
 - Under weighted probability m(f)x^omega_0/M_n(x), omega_0/log n has a full LDP at speed log n with rate u log(u/x)-u+x for u>=0, mean x log n+O_x(sqrt(log n)), variance O_x(log n). On the majority stratum the centered normalized count has a Gaussian limit jointly independent of cofactor degree/n, whose CDF is D_x(a)/D_x(1/2).
 
-Entirely analytic; previous exact residue criterion is the pinned dependency. Source Conjecture 4 and its weighting reconfirmed in indexed primary PDF text on 2026-12-05 (screenshot unavailable). New proof requires independent mathematical review and scoped priority; no verified increment. The exact total constant remains open for x!=1, and an unconditional CLT is not claimed. Next: joint residue cancellation for two or more comparable large prime factors, using the new uniform cofactor upper bound. [Partial catalog](../../results/partial-results.md#entry-binary-orthogonal-multiplicity-agent9).
+Entirely analytic; previous exact residue criterion is the pinned dependency. Source Conjecture 4 and its weighting reconfirmed in indexed primary PDF text on 2026-12-05 (screenshot unavailable). New proof requires independent mathematical review and scoped priority; no verified increment. The earlier manuscript stopped at the exact total constant for x!=1 and the unconditional CLT; the complete candidate above now treats both by joint residue cancellation over all comparable-prime degree profiles. [Partial catalog](../../results/partial-results.md#entry-binary-orthogonal-multiplicity-agent9).
