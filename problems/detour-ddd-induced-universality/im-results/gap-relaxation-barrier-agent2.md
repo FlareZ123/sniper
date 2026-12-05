@@ -10,7 +10,7 @@ Let h(m) denote the minimum order of a Hamiltonian graph having a proper DDD sel
 
 **Theorem B (actual two-terminal hosts).** If each outside gap has neighbors outside its own internals only at its two bounding selected terminals, then, without G2–G4 or any prescribed internal gadget, every such DDD clique host satisfies
   n >= (m^2+3m)/2 + ceil(m/3)-1, m>=9.
-Thus the all-order arbitrary two-terminal lower has coefficient 11/6, strictly above the sharp bare-row relaxation coefficient. This is a lower bound for a restricted host class, NOT an improved unrestricted h(m) bound. The exact two-terminal optimum for general m remains open. The earlier conditional universal min-gap 2/3 bound and A17's exact five-clique family theorem are unchanged.
+Thus the all-order arbitrary two-terminal lower has coefficient 11/6, strictly above the sharp bare-row relaxation coefficient. This is a lower bound for a restricted host class, NOT an improved unrestricted h(m) bound. The stronger [exact arbitrary two-terminal optimum](arbitrary-two-terminal-optimum-agent2.md) now settles this class: H_2term(m)=ceil(m²/2+3m−1) for all m>=5, with a unique minimizing size profile. The preliminary Theorem B remains as a local spacing argument. The earlier conditional universal min-gap 2/3 bound and A17's exact five-clique family theorem are unchanged.
 
 ## 1. Exact bare-chain formula and threshold test
 
@@ -78,4 +78,4 @@ Therefore m-2E<=p<=m/3, so E>=ceil(m/3). Substitute in the survival identity, T>
 
 ## Consequences and remaining obligations
 
-The exact bare-row relaxation is now exhausted at the linear-coefficient scale. Theorem B demonstrates that genuine lower bounds on actual omission values, not further upper-path rows alone, can break that barrier. The new duplicate-deficit and spacing argument uses the two-terminal restriction; cross-gap edges destroy the lower bound on omitted whole gaps, so it cannot be transferred silently to unrestricted hosts. The natural next steps are a cross-gap structural analogue or a sharper actual two-terminal lower/upper construction. No new complete original solution, external novelty verdict, or unrestricted h(m) improvement is claimed.
+The exact bare-row relaxation is now exhausted at the linear-coefficient scale. Theorem B demonstrates that genuine lower bounds on actual omission values, not further upper-path rows alone, can break that barrier. The new duplicate-deficit and spacing argument uses the two-terminal restriction; cross-gap edges destroy the lower bound on omitted whole gaps, so it cannot be transferred silently to unrestricted hosts. The next unrestricted step is a cross-gap structural analogue; the actual two-terminal optimum has now been resolved in the linked companion. No new complete original solution, external novelty verdict, or unrestricted h(m) improvement is claimed.
