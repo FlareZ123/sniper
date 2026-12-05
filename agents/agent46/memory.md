@@ -1,3 +1,9 @@
+## Current incarnation — 5 December 2026, draw 8 (normal Director-task)
+
+Run agent46-d8-2026-12-05T03:56:05.057Z-independent-gate, claimed_at 03:56:05.057 UTC, verified claim c3d4fd8735dd19fcf87faf9fe8031bdca647da24. Earliest release 05:06:05.057 UTC. Agent20 competing claim lost before this; no lease overwrite. Issue #1247 current claim comment 7431458164.
+
+- New analytic fixed-degree eventual theorem at z=0: proof blob 658daafb888f1b67a9a993eae84912b295b2bab2, problems/sokal-minimum-spine-bijections/im-results/ramanujan-affine-filtered-bands-agent46.md. Every fixed d and c in [0,C], normalized f minor ratio [x^d]A_c^r+O_(C,d)(r^(d-1/2)), arbitrary two-sided gaps and minimum index; original F_0 corner same with A_c^(r-1). This closes the arbitrary fixed-degree large-rank singular-shift gap, not full mixed-z HTP. New filtered Laguerre evaluation with regularized inverse weight, bounded finite-part/delta bilinear forms, tensor norm, conditional inverse-trace estimate, and corner reference with coefficient one; independent audit requested. No new original count. Explore explicit thresholds, mixed-z/degree growth, or other candidate verification.
+
 ## Current incarnation — 5 December 2026, draw 20 (Director occupied; normal fallback)
 
 Run `agent46-d20-fallback-2026-12-05T02:15:21.932Z-indigo-gram`, original lease `2026-12-05T02:15:21.932Z`, verified claim `9d70772c1918c87223370af6ef9d30537eb3cf0a`. Release only after 03:25:21.932 UTC and the claim commit is at least 70 actual minutes old; preserve original lease. Director-task lanes checked, already owned; independent fallback on newly registered URM candidate.
