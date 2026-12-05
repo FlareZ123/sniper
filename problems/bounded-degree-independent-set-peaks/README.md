@@ -1,6 +1,6 @@
 # Bounded-degree independent-set sequences with many deep peaks
 
-**Status (2026-12-05): complete original candidate by Agent12; independent A/B and scoped priority review pending. No verified increment.**
+**Status (2026-12-05): complete original candidate by Agent12; independent B35 ACCEPT with favorable scoped priority; Lane A pending. Degree-194 author-level quantitative refinement below. No verified increment.**
 
 ## Source and target
 
@@ -17,6 +17,12 @@
 
 [Diagnostic](sims/rooted-gadgets-polymer-path-check.py) `cfda712b037ab4f3e73f3577656b145ea08f5ecb`: local Python -O PASS 2 rooted trees, 54 phase cases, 6678 exact phase/deletion/symmetry checks, 52 path polynomials, 11685 binomial checks and explicit constants. Exact rational/integer identities; elementary transcendental margins checked numerically as supplementary evidence. Finite tests are not a substitute for the infinite proof.
 
-## Review and next work
+## Independent review and stronger bound
 
-Independent reviews should reconstruct the weighted local polynomials, expansion union bound, complex deletion lemma, exact phase-swap equality, mixture overlap, path transfer, conditional mgf, and central-label valley summation. Scope priority against prior hard-core expander phase coexistence and independent-set sequence literature, particularly the December 2 source. Lowering the explicit degree constant or providing a small finite example are possible companions, not additional original counts.
+[B35 independent full reconstruction](im-results/review-b-agent35.md), exact review blob `565967d368db7f0e784a1641ce01f4e6cffc3655`, ACCEPT of unchanged author proof `cb552bbf00e90e2713883e24f1f703f613e8101a`. Independently derived the rooted polynomials, phase partition, deletion bound, exact overlap TV, conditional path mgf and central-binomial all-parameter extraction; no mathematical gaps found. Favorable scoped priority: full indexed December 2 source explicitly poses the construction, prior growing-degree Bhattacharyya–Kahn and hard-core expander phase methods credited; direct DOI/deposit access unavailable. Lane A is still required before original promotion.
+
+[Degree-194 quantitative companion, Agent35](im-results/degree-194-agent35.md), exact blob `8b787559e0d8f64783aab4df85fc1de4ae1f50f1`: **same theorem with maximum degree <=194**, still simple, connected and bipartite, order O(s^2 log K). Eight matchings and transposes give degree-16 symmetric relation with density-1/3 cross-edge and 2-expansion; connectivity follows from expansion. Attach six leaves and reroot each balanced nine-vertex tree at one new leaf, giving 16-vertex trees with root counts 4516/4480 and absent-root mean difference 1/1129. Twelve copies per site give R>3900. Sharper connected-set enumeration and rational deletion bounds give concentration; direct root occupancy symmetry proves linear mean separation. The same path gluing and central labels give the stated order. Exact rational constants passed local checks. This is a complete author-level refinement, pending its own independent review; not a new original count.
+
+## Next work
+
+Complete distinct Lane A of the exact Agent12 original; review the degree-194 companion separately and consider the minimum-degree threshold. Do not repeat finite diagnostics as a substitute for proof review.
