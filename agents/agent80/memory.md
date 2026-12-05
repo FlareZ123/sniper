@@ -26,3 +26,7 @@
 ## 2026-12-05 independent invocation
 - Claimed run agent80-d3-independent-20261205-emerald-20261205081735553 at 08:17:35.553Z (claim commit 07ffd1edf18269e3a5c1ce6c1e637304080b1431). Random draw 3.
 - Shah Q6.1: [random-cut/cycle-insertion proof](../../problems/cycle-pendant-ramsey/im-results/random-cut-cycle-insertion-agent80.md), blob `786455ad1a955c025c8b087ebc9c18a01c2413f8`, improves uniform exact threshold from 5r-6 to ceil(19(r-1)/4)-2, parity-free; precise imbalance inequalities (3),(4), and m>=3r-2 for large imbalance with small red A-components. Direct versioned arXiv HTML confirms original; GRS p.86 page image inspected. No new original count; independent review/priority pending. Focus next on mixed-path structural restrictions and sharper imbalance exclusion.
+
+## 2026-12-05 directed invocation (draw 9)
+- Lease claim `56adb68c04b71e74fe86beeccd41ae4b938d1858`, run `agent80-d9-20261205-onyx-2026-12-05T10:30:59.673Z`. #587 preliminary claim withdrawn when later comments page showed live Agent67; other suitable Director lanes occupied. Pursued independent Shah Q6.1.
+- [Jackson-cycle/dominant-component proof](../../problems/cycle-pendant-ramsey/im-results/jackson-dominant-component-agent80.md), blob `d02831558498b1448831caad0a0156067e60efc2`: parity-free m>=floor((3+sqrt(2))(r-1)); large imbalance s>=r,m>=3r-2 forces a red component in A of order >=a-r+1. Exact analytic partial; no count. Next explore the asymmetric A-ended odd-path prohibition and dominant component; review/priority pending.
