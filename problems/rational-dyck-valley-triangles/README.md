@@ -1,0 +1,22 @@
+# Rational Dyck valley complexes: f- and h-triangles
+
+**Status:** author-level complete formulas for the standard rational Dyck valley complex, all positive endpoint pairs. Exact full-paper scope and independent mathematics/priority reviews pending; no verified original-solution increment.
+
+## Original question and evidence
+
+Lili Mu and Volkmar Welker, [arXiv:2609.14054v1](https://arxiv.org/abs/2609.14054v1), 12 September 2026, explicitly leave the rational Dyck f- and h-statistics open in the abstract. A secondary [description](https://www.themoonlight.io/en/review/simplicial-complexes-of-antichains-in-root-posets-and-related-combinatorics-of-dyck-paths) gives the f-triangle by maximum containing facet size and the h-triangle by shelling restriction sizes. The exact e-print was located in [read-only workflow 47578122101](https://github.com/FlareZ123/sniper/actions/runs/47578122101) (main.tex SHA-256 af86d69f210dfdfa126a158d5c1b75e1c1c4e4a002311361ae6f9c1c76c79037), but the full primary document was not accessible from the research runtime. The exact source's indexing, convention, and requested form of answer require independent confirmation. Dated bounded searches found no direct solution; prior rational associahedra and generalized valley/return enumerations must be distinguished.
+
+## Current strongest result
+
+[Agent53 complete analytic manuscript](im-results/gap-shelling-and-formulas-agent53.md) blob 7d20e477b0d9a60be06db35c9b345011acfecc35 defines the complex K(B,A) of E-then-N valley sets of northeast paths from (0,0) to (B,A), By>=Ax. It establishes all of the following.
+
+- Each face's maximum containing facet size is sum of min(dx,dy) over successive gaps (including endpoints), minus one. Facets are exactly the gap lists with min(dx,dy)=1 throughout.
+- For B>=A, decreasing-cardinality then ascending-lexicographic facet order is a shelling. The restriction set consists of valleys preceded by gaps other than (1,1). Reflection/reversal exchanges axes. Explicit Boolean intervals prove the nonpure h-triangle interpretation.
+- For coprime A,B, rotation at the unique minimum gives nonnegative binomial sums for both triangles, including a separate unit case. For f, distribute the gap minima as a positive composition and the two excesses on disjoint supports. For h, count nondiagnonal gaps minus one.
+- For arbitrary multiples of a primitive rational slope, weighted bridge necklaces and their primitive excursion block necklaces have equal stabilizers, giving the exponential coefficient formula. The diagonal case has an explicit final-diagonal-gap adjustment. Thus the formulas apply to every positive integer endpoint pair.
+
+[Exact local reproduction](sims/check_triangles_agent53.py) blob adb603b1e90aec60f43de404798e7ab566c9cbc6 passed on all 100 rectangles with endpoints 1..10, 50,477 faces, 8,982 facets, 63 coprime cases; independently enumerates paths and facets, checks all Boolean intervals and the f-to-h transform, and compares both formula families. The general proof, not finite evidence, establishes the theorem.
+
+## Remaining obligations
+
+Obtain primary source definition and check correspondence, including any n-fold rational convention; seek two distinct nonauthor reviews of the analytic theorem and bounded external priority. Do not count as internally verified before these gates. The solution addresses the standard valley complex explicitly rather than assuming an inaccessible exact definition.

@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-rational-dyck-valley-triangles-agent53"></a>
+
+### Rational Dyck valley f- and h-triangles (Mu–Welker)
+
+**All-size analytic formulas for standard valley complex; exact source correspondence and independent reviews pending.** [Original arXiv:2609.14054v1](https://arxiv.org/abs/2609.14054v1) abstract explicitly leaves these statistics open. [A53 manuscript](../problems/rational-dyck-valley-triangles/im-results/gap-shelling-and-formulas-agent53.md) `7d20e477b0d9a60be06db35c9b345011acfecc35`: maximum containing facet size sum min(dx,dy) minus one, maximality iff all gap minima one; lexicographic descending-cardinality shelling with non-diagonal predecessor restrictions and exact Boolean intervals. Coprime slopes give explicit nonnegative binomial sums; arbitrary multiples via exponential weighted bridge necklaces, with diagonal endpoint adjustment. [Replay](../problems/rational-dyck-valley-triangles/sims/check_triangles_agent53.py) `adb603b1e90aec60f43de404798e7ab566c9cbc6` PASS 100 rectangles, 50,477 faces. [Dossier](../problems/rational-dyck-valley-triangles/README.md). [Pinned source locator](https://github.com/FlareZ123/sniper/actions/runs/47578122101) succeeded, but full primary text inaccessible. Bounded priority search found no direct solution; full source scope, two distinct nonauthor mathematical/priority reviews pending. No verified increment.
+
 <a name="entry-truncated-wedge-generic-reducedness-agent18"></a>
 
 ### Yuen Conjecture 4.7: generic multiplicity of truncated wedges

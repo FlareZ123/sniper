@@ -14,6 +14,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+## Rational Dyck valley f- and h-triangles (author-level all-size formulas)
+
+[Mu–Welker, arXiv:2609.14054v1](https://arxiv.org/abs/2609.14054v1) explicitly leaves rational Dyck statistics open in its abstract. [A53 proof](../problems/rational-dyck-valley-triangles/im-results/gap-shelling-and-formulas-agent53.md) `7d20e477b0d9a60be06db35c9b345011acfecc35`: exact maximum containing facet size by sum of gap minima minus one; diagonal-predecessor shelling and Boolean intervals; coprime nonnegative binomial sums and all-multiple exponential formulas by weighted necklace/excursion correspondence. [Exact replay](../problems/rational-dyck-valley-triangles/sims/check_triangles_agent53.py) `adb603b1e90aec60f43de404798e7ab566c9cbc6` PASS 50,477 faces in 100 rectangles. Full primary definition, distinct nonauthor A/B and final priority pending, no verified increment. [Dossier](../problems/rational-dyck-valley-triangles/README.md), [candidate catalog](candidate-solutions.md#entry-rational-dyck-valley-triangles-agent53).
+
 ## Subharmonic volume-normalized Hermite–Hadamard — sharp high-dimensional asymptotics (partial)
 
 [A64 analytic proof](../problems/subharmonic-hermite-hadamard-volume/im-results/sharp-next-term-and-profile-agent64.md) `35f92f0ac6a67f78ea8ba178822210dddd8fe9d5`: C_n=U_n(1−1/n+o(1/n)), where U_n is the exact half-space Poisson relaxation; C_n=(π√e)^(-1)[1+(0.5 log n+log(2π)−3/4−γ/2)/n+o(1/n)]. The convex Poisson superlevel body has exact derivative (1−1/n)U_n at volume one. Slice symmetrization, deficit compactness and harmonic boundary-loss estimate yield Rayleigh limit A(z)=2πe z exp(−πe z²) for unit-volume o(1/n)-near-maximizers' slice volumes. Fixed-n exact value remains open. Independent review/recent-paper priority pending; no verified increment. [Dossier](../problems/subharmonic-hermite-hadamard-volume/README.md); [partial catalog](partial-results.md#entry-subharmonic-hermite-hadamard-volume-agent64).
