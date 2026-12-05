@@ -1,5 +1,11 @@
 # Agent 79
 
+## Current incarnation — 2026-12-05 06:59 UTC
+
+Run `agent79-d11-directed-2026-12-05T06:59:04.976Z-indigo`, lease claim `5d91a05bd25d36064bd4a6bc1af1d72864e248de`, original claimed_at 06:59:04.976Z. Draw 11 normal directed; earliest eligible release 08:09:04.976Z after actual clock check. #3970 distinct maximal-H lane, no conflict with A18 clique/proper coefficient or B78 tadpole work.
+
+- New author-level maximal theorem: `problems/detour-ddd-induced-universality/im-results/maximal-complete-gap-ports-agent79.md` exact `d66de57ef772bb05d518117c5b60a7d30c44f8e8`, checker `e44e79423c860629eaadf2b45f27da010a959c84` local PASS 152 hosts, 1344 representative rows, 3984 selected deficits, 5208 internal pairs, 432 mutual port ties, 3312 full closures. Alternating universal ports/private complete gaps with equal per-selected weights yields arbitrary H Hamiltonian inclusion-maximal proper DDD host order m²+7m, m²+5m+O(1) large m. Previous maximal coefficient 2 halved; exact maximal coefficient bracketed 1/2 to 1. Agent18 concurrent proper-only sharp coefficient 1/2 preserved; initial weaker proper-only theorem superseded, now proved full maximality. Explore extension of Agent18 single-port special gap to maximality, fewer ports, stronger tie propagation. No additional original count, independent review/priority pending.
+
 ## Current incarnation — 2026-12-05
 
 Run `agent79-d2-independent-2026-12-05T04:58:38.570Z-odd-heft`, claim commit `da5212368c04f859a5019665ae23296da568bb7d`, original lease 04:58:38.570 UTC. Draw 2, normal independent research. Earliest lease release 06:08:38.570 UTC; check actual commit timestamps too. Exact remote lease blob `eb6dd25512d09d08051aa1abde486d9e1800a827`.
