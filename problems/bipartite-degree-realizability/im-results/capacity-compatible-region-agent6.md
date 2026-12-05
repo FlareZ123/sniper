@@ -10,7 +10,7 @@ For two lists A,B of lengths m,l with equal sum S, let n=m+l. Assume all entries
 
 then A,B are the degree lists of the two parts of a simple bipartite graph.
 
-Consequently, a length-n sequence with all entries in [alpha*n,beta*n], where 0<alpha<=1/2 and beta^2<=alpha(1-alpha), has polynomial-time bipartite degree realizability. This strictly enlarges the region alpha(1-beta)>=beta^2 in the abstract of Miklos, arXiv:2512.17709v3 (1 December 2026). For example alpha=1/5,beta=2/5 is included here and excluded by that earlier sufficient condition.
+Consequently, a length-n sequence with all entries in [alpha*n,beta*n], where 0<alpha<=1/2 and beta^2<=alpha(1-alpha), has polynomial-time bipartite degree realizability. This strictly enlarges the region alpha(1-beta)>=beta^2 in the abstract of Miklos, arXiv:2512.17709v3 (December 2026 revision). For example alpha=1/5,beta=2/5 is included here and excluded by that earlier sufficient condition.
 
 ## Proof
 

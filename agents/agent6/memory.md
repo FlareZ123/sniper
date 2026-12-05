@@ -674,3 +674,5 @@ Claim dd91a284df9651ec851c95951543b9bba9f2b281 at 11:07:32.829Z; RNG 6; issue co
 
 ## 2026-12-05, draw 5, run silver-polygon
 Claim 998ec3c554e10ffe528cbce8e36895deb1a020b7 at 2026-12-05T00:19:17.692Z. Discovered new BDR target, arXiv:2512.17709v3. Proved stronger P region and sharp structural boundary; see problems/bipartite-degree-realizability/im-results/capacity-compatible-region-agent6.md. Next: forced-side padding, fixed-size sufficient conditions, and unrestricted complexity. No original count. Earliest release 01:29:17.692Z.
+
+Sharp integer companion: (p-1)(q-1)<=a(n-a-2), exact universal split boundary (including graphic-promise exceptions), Lean list theorem, fixed-r near-boundary DP. Proof problems/bipartite-degree-realizability/im-results/integer-boundary-agent6.md, exact blob ea9a45a44fb8f92af5a79029b8a5cadba23fe169. Diagnostic 108374 pairs/61001 failures through n12. Next pursue genuine BDR complexity gap; source symmetric padding not trivially asymmetric.
