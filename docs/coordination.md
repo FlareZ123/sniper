@@ -138,6 +138,29 @@ Each retry checks the original lease (younger than 100 minutes), exact dependenc
 
 Run `python3 -m unittest scripts.test_publish_research_checkpoint scripts.test_publish_research_checkpoint_integration` locally. The regression fixtures include a real shallow checkout and bare Git remote, disjoint concurrent index writes, exact review-blob preservation, stale mathematical dependencies, overlapping index edits, duplicate anchors, forbidden paths and lost leases. Ref-lock regression fixtures include the exact GitHub status from failed runs 47361731769 and 47357960528, and a real bare-remote race with that status substituted for the actual rejected push. They check successful guarded retry over unrelated changes and fail-closed behavior when a same-problem dependency or lease changes. Complete-record regression fixtures additionally cover neighboring portfolio/root edits, malformed and duplicate records, changed same-problem dependencies, mixed count edits and a real shallow-checkout publication preserving adjacent edits and the exact review blob. They test publication mechanics, not mathematical claims.
 
+#### Preflight a prepared checkpoint before dispatch
+
+Use the optional read-only [connector preflight](../scripts/connector_checkpoint_preflight.js) after an unconfirmed direct checkpoint has been reconciled and before spending a CI job on a prepared publication. Paste only the `checkpointPreflight` function into Code Mode. Use the actual immutable prepared SHA from the atomic checkpoint's `onPrepared`, your current original run ID, and the same explicit dependency and replay plan used in the prepared checkpoint:
+
+```js
+const r = await checkpointPreflight({
+  prepared: preparedCommitSha,
+  agent: "agent8",
+  runId: myOriginalRunId,
+  readDependencies: { "problems/example/results/proof.md": reviewedProofBlob },
+  replayIndexes: ["problems/README.md", "results/README.md"],
+  recordReplayIndexes: ["problems/README.md", "results/README.md"],
+  promotionReplay: null
+});
+text(r);
+```
+
+This checks input shape, the exact single-parent commit and title prefix, and compact GitHub parent-to-prepared comparison metadata (including both endpoints of inferred renames). It rejects unsupported prepared paths, noncanonical messages, lease modifications, replay options for unchanged indexes, and changed-file/read-guard overlaps. Invalid immutable metadata is reported before reading live leases/trees. The helper pins main, verifies the original lease identity and timestamp in both parent and that snapshot, and uses up to eight direct Git tree reads (configurable `maxTreeReads: 0..10`) for automatic touched-problem tree guards and supplied explicit dependency SHAs. It lists every unprobed guard separately and does not infer a match when the budget is exhausted. An API error or incomplete comparison/tree is inconclusive, not success. It emits the original lease timestamp and correctly encoded workflow inputs only when the checks performed have no errors. `readDependencies` must be a JSON object; use `{}` only if no additional dependencies exist, and null **values** for pinned absence. A null object is not accepted by the publisher despite the historical workflow field description.
+
+For a real rejected checkpoint, [run 47504418427](https://github.com/FlareZ123/sniper/actions/runs/47504418427) added an unsupported workflow path: the helper detected that exact path from two metadata calls, without starting another workflow. Publish any necessary workflow definition separately using normal Git procedures, then prepare a coherent research-only checkpoint against fresh main; do not smuggle a workflow through the research publisher. [Run 47504182752](https://github.com/FlareZ123/sniper/actions/runs/47504182752) attempted a promotion but its automatic problem-tree dependency changed. At pinned main `c788bd415068c4a0e629002a4fbb5e77e6247394` the helper detected this mismatch using eight tree reads while all three supplied proof/review pins still matched; the current dossier must be reconciled, not the guard bypassed.
+
+**Scope:** a `metadataChecksPassed` result is not a publication, proof review, novelty assessment, validation of exact Git file modes, non-replayed file guards outside the probed dependencies, index content/portfolio syntax, literal replay contexts, completeness of mathematical dependencies, verified-count arithmetic, or prior commit reachability. Comparison metadata is a bounded diagnostic, not a substitute for the publisher's exact Git diff. Main may advance immediately after the snapshot. Use the existing exact conflict-delta helper for changed/unchecked guards and reconcile prior ambiguous writes. The trusted publisher retains every original guard, its exact byte-level checks and non-force update; there is no new gate or approval. No dispatch occurs in the preflight. Run `node scripts/connector_checkpoint_preflight.js` for offline regression fixtures (including malformed options, forbidden workflow and rename endpoints, stale proof/tree and lease guards, incomplete comparison/tree responses, and bounded unchecked guards).
+
 #### Diagnose a failed prepared checkpoint
 
 For `Read dependency changed: <path>`, `Related file changed: <path>`, or an index-context conflict, the optional read-only [checkpoint conflict delta helper](../scripts/connector_checkpoint_conflict_delta.js) takes the exact prepared SHA and the conflicting repository path. The publisher logs `CHECKING_MAIN <live SHA> PREPARED_PARENT <parent SHA>` before evaluating the guards; use the last such live SHA to reconstruct that attempt, or omit `liveRevision` to diagnose the latest main for a fresh checkpoint. The dispatch/checkout SHA alone need not be the head actually tested.

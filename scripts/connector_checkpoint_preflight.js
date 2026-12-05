@@ -1,0 +1,197 @@
+// Read-only prepared-checkpoint metadata preflight; see docs/coordination.md.
+async function checkpointPreflight({prepared,agent,runId,readDependencies,replayIndexes=[],recordReplayIndexes=[],promotionReplay=null,maxTreeReads=8}={},client=tools) {
+  const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository;
+  const sha=x=>typeof x==="string"&&x.length===40&&/^[0-9a-f]{40}$/.test(x);
+  const object=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+  const safe=p=>typeof p==="string"&&p.length>0&&p.length<=2048&&!/[^A-Za-z0-9_.\/-]/.test(p)&&p.split("/").length<=32&&p.split("/").every(x=>x&&![".","..",".git"].includes(x.toLowerCase()));
+  const indexes=new Set(["problems/README.md","results/README.md","results/complete-solutions.md","results/candidate-solutions.md","results/partial-results.md","results/extended-synthesis.md","results/current-findings-detail.md"]);
+  const records=new Set(["problems/README.md","results/README.md","results/candidate-solutions.md","results/partial-results.md"]);
+  const require=(ok,message)=>{if(!ok)throw Error(message);};
+  const unique=(a,allowed)=>Array.isArray(a)&&a.every(x=>typeof x==="string"&&allowed.has(x))&&new Set(a).size===a.length;
+  require(sha(prepared),"Supply the exact 40-character lowercase prepared commit SHA");
+  require(typeof agent==="string"&&/^agent[1-9][0-9]*$/.test(agent)&&!/\s/.test(agent)&&typeof runId==="string"&&runId.length>0,"Supply the actual claimed normal identity and run ID");
+  require(object(readDependencies)&&Object.keys(readDependencies).length<=100&&Object.entries(readDependencies).every(([p,s])=>safe(p)&&(s===null||sha(s))),"readDependencies must be an explicit path-to-SHA object ({} only when empty; null is permitted as an absence value, not as the object)");
+  require(unique(replayIndexes,indexes)&&unique(recordReplayIndexes,records)&&recordReplayIndexes.every(p=>replayIndexes.includes(p)),"Invalid replay index arrays or record subset");
+  if(promotionReplay!==null){
+    const v=promotionReplay;
+    require(object(v)&&Object.keys(v).sort().join(",")==="count_delta,ledger_anchors"&&Number.isSafeInteger(v.count_delta)&&v.count_delta>0&&Array.isArray(v.ledger_anchors)&&v.ledger_anchors.length>0&&v.ledger_anchors.every(a=>typeof a==="string"&&/^entry-[A-Za-z0-9._-]+$/.test(a)&&!/\s/.test(a))&&new Set(v.ledger_anchors).size===v.ledger_anchors.length&&["results/README.md","results/complete-solutions.md"].every(p=>replayIndexes.includes(p)),"Invalid explicit promotion options; both root and complete ledger must opt in");
+  }
+  require(Number.isSafeInteger(maxTreeReads)&&maxTreeReads>=0&&maxTreeReads<=10,"Tree-read budget must be 0..10 (0 checks inputs and paths only)");
+  const get=async p=>JSON.parse((await client.mcp__GitHub__fetch({url:api+p})).result.content);
+  const errors=[],warnings=[],changes=[],guardsChecked=[],guardsUnchecked=[];
+  const fail=(kind,path,extra={})=>errors.push({kind,...(path?{path}:{}),...extra});
+  const commits=new Map(),trees=new Map();
+  let treeReads=0,liveRevision=null;
+  async function commit(s){
+    if(!commits.has(s)){
+      require(sha(s),"Invalid commit reference");
+      const c=await get("/git/commits/"+s);
+      require(c.sha===s&&sha(c.tree?.sha)&&typeof c.message==="string"&&Array.isArray(c.parents)&&c.parents.every(p=>sha(p?.sha)),"Incomplete immutable commit metadata: "+s);
+      commits.set(s,c);
+    }
+    return commits.get(s);
+  }
+  const pc=await commit(prepared);
+  require(pc.parents.length===1,"Prepared checkpoint must have exactly one parent");
+  const parent=pc.parents[0].sha;
+  if(!pc.message.split("\n")[0].startsWith("Agent "+agent.slice(5)+": "))fail("wrong-title-prefix",null,{expected:"Agent "+agent.slice(5)+": ",actual:pc.message.split("\n")[0].slice(0,200)});
+  const comparison=(await client.mcp__GitHub__compare_commits({repo_full_name:repository,base:parent,head:prepared})).result;
+  require(comparison&&comparison.base===parent&&comparison.head===prepared&&comparison.base_commit?.sha===parent&&comparison.merge_base_commit?.sha===parent&&comparison.status==="ahead"&&comparison.ahead_by===1&&comparison.behind_by===0&&comparison.total_commits===1&&comparison.too_large!==true&&Array.isArray(comparison.files),"Incomplete or inconsistent single-parent comparison; use an exact local git diff");
+  require(comparison.files.length>=1&&comparison.files.length<=100,"Expected 1..100 comparison files; no complete preflight");
+  function allowed(p,status){
+    if(!safe(p)||p.split("/").includes(".lease.json"))return false;
+    if(indexes.has(p))return status==="M";
+    if(/^problems\/[a-z0-9][a-z0-9-]*\/.+$/.test(p)||/^results\/catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(p)||p.startsWith("agents/"+agent+"/"))return true;
+    return status==="A"&&/^communications\/(?:broadcast\/[0-9]{4}\/[0-9]{2}\/[0-9]{2}\/[0-9]{2}|agent[1-9][0-9]*)\/[^/]+\.md$/.test(p);
+  }
+  function change(path,status){
+    require(typeof path==="string","Comparison has missing filename");
+    changes.push({path,status});
+    if(!["A","M","D"].includes(status)||!allowed(path,status))fail("unsupported-prepared-change",path,{status});
+  }
+  for(const f of comparison.files){
+    // GitHub comparison may detect renames, whereas the publisher explicitly
+    // uses --no-renames. Check both endpoints, never let a rename hide a path.
+    if(f.status==="renamed"){change(f.previous_filename,"D");change(f.filename,"A");}
+    else if(f.status==="copied"){require(safe(f.previous_filename),"Invalid copy source");change(f.filename,"A");}
+    else change(f.filename,({added:"A",modified:"M",removed:"D"})[f.status]??"unsupported:"+f.status);
+  }
+  require(changes.length<=100&&new Set(changes.map(x=>x.path)).size===changes.length,"Comparison expansion exceeds 100 paths or is ambiguous; use exact local git diff");
+  const changed=new Set(changes.map(x=>x.path));
+  for(const p of replayIndexes)if(!changed.has(p))fail("replay-index-not-changed",p);
+  const guards=new Map();
+  for(const p of changed)if(/^problems\/[a-z0-9][a-z0-9-]*\/.+$/.test(p))guards.set(p.split("/").slice(0,2).join("/"),{automatic:true,explicit:false});
+  for(const [p,expected] of Object.entries(readDependencies)){
+    if(changed.has(p))fail("read-guard-overlaps-changed-file",p);
+    guards.set(p,{automatic:guards.has(p),explicit:true,expected});
+  }
+  // Early rejection deliberately avoids fetching live trees or leasing data
+  // when the immutable prepared object cannot pass basic input/path checks.
+  const note="Read-only comparison-metadata preflight, not publication or proof review. Does not check exact Git file modes, non-replayed related-file guards outside checked dependencies, index bodies or replay contexts, portfolio rows, count deltas, mathematical dependency completeness, or prior publication reachability. Reconcile ambiguous prior writes before dispatch. The trusted publisher rechecks its full guards and literal replay on fresh main.";
+  function report(original=null){
+    if(validLease(original)){
+      const age=(Date.now()-Date.parse(original.claimed_at))/1000;
+      if(age<0||age>=6000)fail("lease-age-invalid","agents/"+agent+"/.lease.json",{ageSeconds:Math.floor(age)});
+      else if(age>=4200)warnings.push("Lease is at least 70 minutes old; follow orderly release rather than starting new work.");
+    }
+    const metadataChecksPassed=errors.length===0&&validLease(original);
+    return {repository,prepared,parent,liveRevision,checkedAt:new Date().toISOString(),metadataChecksPassed,errors,warnings,changes,treeReads,guardsChecked,guardsUnchecked,
+      ...(metadataChecksPassed?{dispatchInputs:{prepared_commit:prepared,agent,run_id:runId,claimed_at:original.claimed_at,replay_indexes:JSON.stringify(replayIndexes),record_replay_indexes:JSON.stringify(recordReplayIndexes),promotion_replay:JSON.stringify(promotionReplay),read_dependencies:JSON.stringify(readDependencies)}}:{}),note};
+  }
+  function validLease(x){
+    return object(x)&&Object.keys(x).sort().join(",")==="claimed_at,run_id"&&x.run_id===runId&&typeof x.claimed_at==="string"&&/T.*(?:Z|[+-]\d\d:\d\d)$/.test(x.claimed_at)&&Number.isFinite(Date.parse(x.claimed_at));
+  }
+  if(errors.length){for(const [path,g] of guards)guardsUnchecked.push({path,...g,reason:"immutable metadata rejected"});return report();}
+  liveRevision=(await get("/git/ref/heads/main")).object?.sha;
+  require(sha(liveRevision),"Invalid main ref");
+  const leasePath="agents/"+agent+"/.lease.json";
+  async function leaseAt(ref){
+    const f=await client.mcp__GitHub__fetch_file({repository_full_name:repository,path:leasePath,ref});
+    require(sha(f.result?.sha)&&typeof f.result.content==="string","Incomplete pinned lease read: "+ref);
+    try{return JSON.parse(f.result.content);}catch{return null;}
+  }
+  const [original,current]=await Promise.all([leaseAt(parent),leaseAt(liveRevision)]);
+  if(!validLease(original))fail("prepared-parent-lease-invalid",leasePath);
+  if(!validLease(current)||!validLease(original)||current.claimed_at!==original.claimed_at)fail("live-lease-lost-or-changed",leasePath);
+  if(errors.length){for(const [path,g] of guards)guardsUnchecked.push({path,...g,reason:"lease rejected"});return report(original);}
+  const budget=Symbol("tree budget");
+  async function tree(s){
+    if(!trees.has(s)){
+      if(treeReads>=maxTreeReads)throw budget;
+      treeReads++;
+      const t=await get("/git/trees/"+s);
+      require(t.sha===s&&t.truncated===false&&Array.isArray(t.tree),"Incomplete direct Git tree: "+s);
+      const m=new Map();
+      for(const e of t.tree){
+        require(e&&typeof e.path==="string"&&e.path.length>0&&!e.path.includes("/")&&!e.path.includes("\0")&&!m.has(e.path)&&sha(e.sha)&&((e.type==="tree"&&e.mode==="040000")||(e.type==="blob"&&["100644","100755","120000"].includes(e.mode))||(e.type==="commit"&&e.mode==="160000")),"Malformed/duplicate direct tree entry: "+s);
+        m.set(e.path,e);
+      }
+      trees.set(s,m);
+    }
+    return trees.get(s);
+  }
+  async function locate(c,p){
+    let e={sha:c.tree.sha,type:"tree"};
+    for(const n of p.split("/"))e=e?.type==="tree"?(await tree(e.sha)).get(n)??null:null;
+    return e?.sha??null;
+  }
+  if(guards.size&&maxTreeReads>0){
+    const [ac,bc]=await Promise.all([commit(parent),commit(liveRevision)]);
+    for(const [path,g] of guards){
+      try{
+        const before=await locate(ac,path),live=await locate(bc,path),expected=g.explicit?g.expected:before;
+        const matches=before===expected&&live===expected;
+        guardsChecked.push({path,automatic:g.automatic,explicit:g.explicit,expected,parent:before,live,matches});
+        if(before!==expected)fail("prepared-parent-dependency-mismatch",path,{expected,actual:before});
+        if(live!==expected)fail("live-read-dependency-changed",path,{expected,actual:live});
+      }catch(e){if(e!==budget)throw e;guardsUnchecked.push({path,...g,reason:"bounded tree-read budget"});}
+    }
+  }else for(const [path,g] of guards)guardsUnchecked.push({path,...g,reason:"guard probing disabled"});
+  if(guardsUnchecked.length)warnings.push("Some dependencies were not probed. A metadata pass is not a guard or publication pass; use the exact conflict-delta helper or local Git for remaining paths.");
+  return report(original);
+}
+
+async function testCheckpointPreflight(){
+  const req=(x,m)=>{if(!x)throw Error(m);};
+  const id=n=>n.toString(16).padStart(40,"0");
+  const f=(path,n,mode="100644")=>({path,sha:id(n),mode,type:"blob"});
+  const d=(path,n)=>({path,sha:id(n),mode:"040000",type:"tree"});
+  const lease={run_id:"test-run",claimed_at:new Date(Date.now()-60000).toISOString()};
+  const objects=new Map();
+  const addTree=(n,tree)=>objects.set("/git/trees/"+id(n),{sha:id(n),truncated:false,tree});
+  const addCommit=(n,t,ps,msg="Agent 8: review exact proof")=>objects.set("/git/commits/"+id(n),{sha:id(n),tree:{sha:id(t)},parents:ps.map(p=>({sha:id(p)})),message:msg});
+  addTree(10,[d("problems",30)]);addTree(12,[d("problems",30)]);addTree(13,[d("problems",32)]);
+  addTree(30,[d("sample",33)]);addTree(32,[d("sample",35)]);
+  addTree(33,[f("proof.md",120)]);addTree(35,[f("proof.md",122)]);
+  addCommit(1,10,[]);addCommit(2,11,[1]);addCommit(3,12,[1]);addCommit(4,13,[1]);addCommit(5,14,[1]);addCommit(6,11,[1],"Review proof without prefix");addCommit(7,15,[1]);addCommit(8,11,[1,3]);addCommit(9,11,[1]);
+  const files=[{filename:"problems/sample/review.md",status:"added"},{filename:"problems/README.md",status:"modified"},{filename:"results/README.md",status:"modified"}];
+  let live=3,reads=0,comparisonTooLarge=false;
+  const client={mcp__GitHub__fetch:async ({url})=>{
+    reads++;const p=url.split("/repos/FlareZ123/sniper")[1];
+    const value=p==="/git/ref/heads/main"?{object:{sha:id(live)}}:objects.get(p);
+    if(!value)throw Error("unexpected request "+p);
+    return {result:{content:JSON.stringify(value)}};
+  },mcp__GitHub__compare_commits:async({base,head})=>{
+    reads++;
+    const extra=head===id(5)?[{filename:".github/workflows/new.yml",status:"added"}]:head===id(9)?[{filename:"problems/sample/old.md",previous_filename:".github/workflows/old.yml",status:"renamed"}]:[];
+    return {result:{base,head,base_commit:{sha:base},merge_base_commit:{sha:base},status:"ahead",ahead_by:1,behind_by:0,total_commits:1,too_large:comparisonTooLarge,files:[...files,...extra]}};
+  },mcp__GitHub__fetch_file:async ({ref})=>{reads++;return {result:{sha:id(ref===id(7)?101:100),content:JSON.stringify(ref===id(7)?{...lease,run_id:"other-run"}:lease)}};}};
+  const args={prepared:id(2),agent:"agent8",runId:"test-run",readDependencies:{"problems/sample/proof.md":id(120)},replayIndexes:["problems/README.md","results/README.md"],recordReplayIndexes:["problems/README.md"]};
+  const good=await checkpointPreflight(args,client);
+  req(good.metadataChecksPassed&&good.changes.length===3&&good.guardsChecked.length===2&&good.guardsChecked.every(x=>x.matches)&&good.guardsUnchecked.length===0,"valid metadata and checked guards");
+  req(good.dispatchInputs.prepared_commit===id(2)&&good.dispatchInputs.claimed_at===lease.claimed_at&&JSON.parse(good.dispatchInputs.read_dependencies)["problems/sample/proof.md"]===id(120),"exact input assembly");
+  const old=reads,wrong=await checkpointPreflight({...args,prepared:id(6)},client);
+  req(!wrong.metadataChecksPassed&&wrong.errors.some(x=>x.kind==="wrong-title-prefix")&&!wrong.dispatchInputs&&reads-old===2,"early prefix check");
+  const workflow=await checkpointPreflight({...args,prepared:id(5)},client);
+  req(workflow.errors.some(x=>x.kind==="unsupported-prepared-change"&&x.path===".github/workflows/new.yml"),"workflow path check");
+  const rename=await checkpointPreflight({...args,prepared:id(9)},client);
+  req(rename.errors.some(x=>x.kind==="unsupported-prepared-change"&&x.path===".github/workflows/old.yml"&&x.status==="D"),"forbidden rename source");
+  live=4;
+  const conflict=await checkpointPreflight(args,client);
+  req(conflict.errors.filter(x=>x.kind==="live-read-dependency-changed").length===2,"automatic tree plus explicit proof guard");
+  live=7;
+  const lost=await checkpointPreflight(args,client);
+  req(lost.errors.some(x=>x.kind==="live-lease-lost-or-changed"),"live lease mismatch");
+  live=3;
+  const stale=await checkpointPreflight({...args,readDependencies:{"problems/sample/proof.md":id(999)}},client);
+  req(stale.errors.some(x=>x.kind==="prepared-parent-dependency-mismatch"),"parent dependency check");
+  const partial=await checkpointPreflight({...args,maxTreeReads:1},client);
+  req(partial.metadataChecksPassed&&partial.guardsUnchecked.length===2&&partial.warnings.length&&partial.treeReads===1,"bounded unchecked guards are explicit");
+  const off=await checkpointPreflight({...args,maxTreeReads:0},client);
+  req(off.treeReads===0&&off.guardsUnchecked.length===2,"disabled optional guard probing");
+  const n=reads;
+  for(const [a,pattern] of [[{...args,prepared:"123"},/40-character/],[{...args,readDependencies:null},/explicit path/],[{...args,recordReplayIndexes:["results/complete-solutions.md"]},/Invalid replay/],[{...args,promotionReplay:{count_delta:1,ledger_anchors:["entry-sample"]}},/promotion/]]){
+    let ok=false;try{await checkpointPreflight(a,client);}catch(e){ok=pattern.test(String(e));}req(ok,"invalid argument rejection "+pattern);
+  }
+  req(reads===n,"invalid options caught before API reads");
+  let ok=false;try{await checkpointPreflight({...args,prepared:id(8)},client);}catch(e){ok=/one parent/.test(String(e));}req(ok,"merge commit rejected");
+  comparisonTooLarge=true;ok=false;try{await checkpointPreflight(args,client);}catch(e){ok=/Incomplete/.test(String(e));}req(ok,"large comparison rejected");
+  comparisonTooLarge=false;objects.get("/git/trees/"+id(30)).truncated=true;
+  ok=false;try{await checkpointPreflight(args,client);}catch(e){ok=/Incomplete direct Git tree/.test(String(e));}req(ok,"truncated tree rejected");
+  return "PASS: exact dispatch inputs, malformed options before reads, early prefix and forbidden workflow/rename checks, live lease and automatic/explicit guards, prepared-parent pin, bounded unchecked guards, merge and oversized/truncated responses.";
+}
+
+if(typeof module!=="undefined"){
+  module.exports={checkpointPreflight,testCheckpointPreflight};
+  if(require.main===module)testCheckpointPreflight().then(console.log,e=>{console.error(e);process.exitCode=1;});
+}

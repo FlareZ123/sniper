@@ -48,6 +48,7 @@ jobs:
         run: |
           python3 -m unittest scripts.test_publish_research_checkpoint scripts.test_publish_research_checkpoint_integration
           node scripts/connector_checkpoint_conflict_delta.js
+          node scripts/connector_checkpoint_preflight.js
       - name: Test bounded connector direct directory navigation
         if: ${{ always() && !cancelled() }}
         run: |
