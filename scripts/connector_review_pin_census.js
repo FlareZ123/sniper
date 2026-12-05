@@ -67,16 +67,18 @@ function reviewPinDetailLinks(markdown) {
   return links;
 }
 function reviewPinRootDetailLinks(markdown) {
-  // Root records have stable section headings rather than an entry anchor on
-  // every bullet. The exact unique forward-link line identifies the owner.
+  // Root records use their unique leading explicit anchor when present;
+  // otherwise the supported section heading identifies the backlink.
   const headings=new Map([
     ["## Current cross-problem findings","current-cross-problem-findings"],
     ["## What has been achieved","what-has-been-achieved"],
     ["## Important continuing research fronts","important-continuing-research-fronts"]
   ]);
-  const links=new Map(),otherDetailLinks=[],counts=new Map();
+  const links=new Map(),otherDetailLinks=[],counts=new Map(),anchorCounts=new Map();
   let section=null;
   for(const [i,line] of reviewPinVisibleLines(markdown).entries()){
+    for(const a of line.matchAll(/<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"><\/a>/g))anchorCounts.set(a[1],(anchorCounts.get(a[1])||0)+1);
+    const leading=line.match(/^- <a (?:name|id)="(entry-[A-Za-z0-9._-]+)"><\/a> /);
     if(/^##(?: |$)/.test(line)){
       section=headings.get(line.trim())??null;
       if(section)counts.set(section,(counts.get(section)||0)+1);
@@ -93,11 +95,13 @@ function reviewPinRootDetailLinks(markdown) {
       if(!links.has(file))links.set(file,new Map());
       const set=links.get(file), previous=set.get(anchor);
       if(previous&&previous.canonicalLine!==i+1)throw Error("Root detail link has multiple root owners: "+file+"#"+anchor);
-      set.set(anchor,{canonicalAnchor:section,canonicalLine:i+1});
+      set.set(anchor,{canonicalAnchor:leading?.[1]??section,canonicalLine:i+1,section});
     }
   }
-  for(const [file,set] of links)for(const [anchor,owner] of set)
-    if(counts.get(owner.canonicalAnchor)!==1)throw Error("Ambiguous root section: "+file+"#"+anchor);
+  for(const [file,set] of links)for(const [anchor,owner] of set){
+    if(counts.get(owner.section)!==1)throw Error("Ambiguous root section: "+file+"#"+anchor);
+    if(owner.canonicalAnchor!==owner.section&&anchorCounts.get(owner.canonicalAnchor)!==1)throw Error("Ambiguous root record anchor: "+file+"#"+anchor);
+  }
   return {links,otherDetailLinks};
 }
 function reviewPinDetailRecords(source, markdown, canonicalPath, linkedAnchors, hashSyntax="explicit") {

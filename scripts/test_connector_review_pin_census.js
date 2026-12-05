@@ -171,6 +171,17 @@ async function testRootDetailReviewPins(){
   current=md.replace("## Current cross-problem findings","## Unsupported");await reject(()=>run(),/no supported root bullet owner/,"unsupported heading");
   current=md.replace("- **First.**","Not a bullet.");await reject(()=>run(),/no supported root bullet owner/,"unsupported root link layout");
   current=md;await reject(()=>run({detailFiles:["catalog-details-20261204-candidate.md"]}),/not linked/,"cross-catalog file requires separate audit");
+  for(const attr of ["name","id"]){
+    current=md.replace("- **First.**",'- <a '+attr+'="entry-stable.v1"></a> **First.**');
+    detail=shard.replace("#current-cross-problem-findings","#entry-stable.v1");
+    const anchored=await run();
+    eq(anchored.counts,r.counts,"anchored root counts unchanged");
+    eq(anchored.rows[1].canonicalAnchor,"entry-stable.v1","explicit canonical backlink");
+    eq(anchored.rows[1].canonicalLine,5,"anchored canonical line");
+    detail=shard;await reject(()=>run(),/Missing exact canonical backlink/,"section backlink not sufficient for anchored root");
+    detail=shard.replace("#current-cross-problem-findings","#entry-stable.v1");
+    current+='\n<a id="entry-stable.v1"></a>\n';await reject(()=>run(),/Ambiguous root record anchor/,"duplicate explicit root owner");
+  }
   return checks;
 }
 
