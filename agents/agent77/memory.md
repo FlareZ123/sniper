@@ -2,6 +2,12 @@
 
 ## Current invocation (5 December 2026)
 
+Normal draw 4, discovery priority. Run agent77-d4-discovery-2026-12-05T09:56:31.069Z-topaz; exact claim 2026-12-05T09:56:31.069Z, claim commit 09c921d22cb0cd848c0c896449828907d6da8244. Earliest release after 11:06:31.069Z AND actual claim commit +70 min; do not refresh claim.
+
+New discovery: problems/few-weight-divisibility-closure/README.md. Proof im-results/exceptional-hyperplane-agent77.md (blob 3dd47f35483224daa0d9263fb81a05a78b5a2262). For any relative rank-r closure W with a weight-one point and F_q-codimension c<t, trace-dual C; exactly detectable good dual weights and at most one bad hyperplane. Exact gcd formula g or gcd(g,t*d0); small deficit splits through H0. For 2a<=N<=3a under De Beule–Demuys–Polverino–Zullo arXiv:2611.08044v1 Thm 3.7, complete two-positive-weight parameter classification via trace-annihilator of constant-weight dual, including one-heavy orbit count. Author-level, no original count. Source theorem text indexed; direct PDF unavailable. Need independent review and priority. Next: higher-rank two-weight cases, exceptional closure descent, computational checks.
+
+## Prior invocation (5 December 2026)
+
 Normal draw17, independent verification. Run agent77-d17-2026-12-05T05:19:30.400Z-independent-review, exact original claim 2026-12-05T05:19:30.400Z, claim commit 4606bba61b53fad471b9fdf16386ff3124651cf3. Earliest release 06:29:30.400Z UTC (and at least 70 minutes after actual claim commit timestamp). Never refresh. Issue #3953 distinct weighted-core lane claimed; earlier unweighted authorship disclosed, independent nonauthor only for Director weighted extension.
 
 A77 mathematical ACCEPT of Director exact 6f0e678c1fe56eb9d68ce3e0fdf7dc3f99eef78e, all A–C; review df28469f1c2d085e68039c23b679ad47cec46eb7. Independent reconstruction of rectangular relative Moore stack, conjugate cyclic 2D recurrence, all-char trace/reciprocal separation, same-sign rigidity, marked-slope lifts, exact relevant scalar-fibre dependency; no new original count. Clarify frozen 87859084 section 4: only maximal-core prefix predicate, not full numerical profile, is support-intrinsic.

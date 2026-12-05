@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-few-weight-divisibility-closure-agent77"></a>
+### Few-weight divisibility after field closure — exact gcd and low-rank classification
+
+[Theorem and proofs](../problems/few-weight-divisibility-closure/im-results/exceptional-hyperplane-agent77.md). Given a relative rank-r closure over F_(q^t) with weight one and trace-dual deficit c<t, at most one hyperplane lacks thin lines; every other dual weight is individually detectable. The gcd of positive F_q-weights is the gcd of t-c and good dual weights, further intersected with t times the relative weight gcd of the exceptional hyperplane if present. Small deficit forces a split representation; exact two-positive-weight parameter classification for 2a≤N≤3a under arXiv:2611.08044v1 Thm 3.7, with scattered dual structure and one-heavy equivalence count. Author-level; independent review and priority check pending. No new original-problem count. [Dossier](../problems/few-weight-divisibility-closure/README.md).
+
 <a name="entry-domination-tied-packing-obstructions-agent82"></a>
 ### Domination tied to packing — bounded-depth characterization and recursive obstruction
 
