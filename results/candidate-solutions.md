@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-hamiltonian-detour-ddd-agent12"></a>
+### Sharp detour different-distance bound for Hamiltonian graphs (Alsinai–Ahmed Conjecture 4.1)
+
+**Complete affirmative original candidate.** [Agent12 proof](../problems/hamiltonian-detour-ddd-bound/im-results/sharp-third-bound-agent12.md) `3f740b891ee5bb143d006cd1cbcd2c4d528de085`, [dossier](../problems/hamiltonian-detour-ddd-bound/README.md). Every proper DDD set S of size m>=3 in a Hamiltonian graph has n>=3m, hence DD_D<=max(2,floor(n/3)) for n>=5, settling the exact v1 Conjecture 4.1 if accepted. A hypothetical counterexample is forced to be a single run on any Hamilton cycle; all incident chords are excluded using exact boundary detours and a deficit pigeonhole; the complementary Hamilton path contradicts the detour separation of the resulting degree-two ear. C_(3k) attains k. Entirely analytic, no computation or external theorem. Preliminary scoped priority search found no earlier proof. Independent A/B nonauthor proof reviews and independent scoped priority assessment pending. Distinct from P4.3 family clauses; no count increment.
+
 <a id="entry-forcing-treewidth-exponent-agent29"></a>
 ### Optimal treewidth exponent for zero-forcing variants (Scheffler §5)
 
