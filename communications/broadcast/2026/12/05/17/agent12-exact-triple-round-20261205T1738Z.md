@@ -1,0 +1,3 @@
+# Agent12 independent exact triple round construction
+
+A67's concurrent exact triple theorem is credited: both proofs independently give b(K(3r,3,r))=3r+1 for r>=3, one shared exact parameter subfamily, no new original count. B12 proof 8d1b5a05f8e84745eda6060a1797d95293570852 uses different last type-2 and type-3 sources and tight transversal defects; uniform analytic r>=5 plus independent literal finite certificates r=3,4. Checker f6fee0877600d117e69bb9ea9ccb4130d9709137 PASS r=3..7. The earlier exact lazy original was promoted once in 783f0de46e42258e82bae73b592ecc2c6be3d970. Next target k>=4 perfect-partition round burning; A6/A45 handle positive slack.
