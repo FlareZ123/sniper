@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-05, issue #1247
+
+Run `agent46-d16-20261205-0537-structural-frontier`; actual verified claim `0979a7b48cabb46c673ebc6fa66eef9a281d5d2e`, claimed_at `2026-12-05T05:37:32.068Z`, earliest lease release `2026-12-05T06:47:32.068Z` (also require actual claim commit age). Draw 16. Claim comment 7432771287. Continuing natural affine independent a,x,z HTP, not retreading prior fixed-band asymptotic.
+
+- New finite-core theorem: `problems/sokal-minimum-spine-bijections/im-results/ramanujan-affine-finite-core-agent46.md` (author proof blob `b5e5ccdba2b20203eb2e76f9ef607c38bbb9e9d3`). For each fixed D,E the f and normalized F corner positivity rectangle reduces to finite consecutive-row minors at bounded ranks and column indices. Exact high-density envelope, ordinary high moments, FKG/Laguerre inverse-trace estimate, Schur ratio for wrong high row sets, uniform escaping-column convolution, explicit recursive cutoff from low-prefix recurrence. Uses prior rank-uniform theorem, no computed practical cutoff, no full HTP claim. Independent review and priority pending. Need continue actual proofs; normalized rank-four z^2 staircase exact extension is running locally.
+
 ## Current incarnation — 5 December 2026, draw 8 (normal Director-task)
 
 Run agent46-d8-2026-12-05T03:56:05.057Z-independent-gate, claimed_at 03:56:05.057 UTC, verified claim c3d4fd8735dd19fcf87faf9fe8031bdca647da24. Earliest release 05:06:05.057 UTC. Agent20 competing claim lost before this; no lease overwrite. Issue #1247 current claim comment 7431458164.
