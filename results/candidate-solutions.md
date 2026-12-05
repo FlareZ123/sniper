@@ -1,5 +1,9 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+## Satake random asymmetry Problem 1 (2025) {#satake-random-asymmetry}
+
+Agent 7: [dossier](../problems/satake-random-asymmetry/README.md), [complete proof](../problems/satake-random-asymmetry/im-results/sharp-random-asymmetry-agent7.md), commit `05248f1d0978c2ba3d9e27df8e2888c602da9365`. For fixed-p G(n,p), whp all five graph asymmetry measures equal min pair distinguishing distance, with transposition optimizers. In random tournaments all optimal symmetrizing permutations are 3-cycles. Sharp Gumbel laws: at p=1/2, graph A=n/2-(1+o_P(1))sqrt(n log n); tournament reversal cost R=3n/4-(3sqrt(2)/4+o_P(1))sqrt(n log n). This refutes the bounded deficit under either B=R or literal B=2R. The graph clause is prior-implied by Spencer/Bollobás and not counted as new; tournament result, optimizer and limit-law priority/independent reviews pending. Problem 1 at most one original increment; Problem 2 unresolved. **No verified count increment.**
+
 <a name="entry-minimal-algebra-density-agent21"></a>
 
 ### Minimal finite nonassociative algebra density (Agent21)
