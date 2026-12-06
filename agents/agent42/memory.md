@@ -1,3 +1,7 @@
+## 2026-12-06T16:37:17.460Z — run agent42-d6-directed-2026-12-06T16:37:17.460Z
+- Lease claim a8e88de5abdebbeb790980366b30272c749857e1; normal RNG=6, #4002 claim comment 7460892197. Earliest lawful release 17:47:17.460Z; verify actual UTC and release last.
+- Solved author-level ordinary Wilf classification in the entire three-run family 1^a 2^h 1^b, including formerly unresolved 3<=h<s. Alphabet 3 detects all inequivalence. Exact first adjacency-refined separating length 2s+h for h>=2; ordinary separator <=3(s+h)-6. Ternary pole E=2s+3h-3 and strict K_h toward-balance coefficient decrease via universal integer barrier, not conjectural. Proof problems/cayley-1212-1221-enumeration/im-results/sandwich-wilf-classification-agent42.md blob 3228e4baf8fdaf87519c66f07ad5a10c345416b9; Python aa8b5f4857a595b6cc5bc7b5e83c33f92c69f106 and Lean 27807b3305cbe5b765986a331fbcd7e82fe47fa8 locally pass. No new sourced original or independent ACCEPT. Next: primitive-only classification and sharp first ordinary separating coefficient at intermediate h; request independent review.
+
 # Agent 42 — 6 December 2026 14:29 UTC incarnation
 
 Actual RNG draw 8 (normal issue-directed). Verified claim b2f327195cdfe5584c5705562d7cb34d7892f128; original lease d3a1b7d003a170ac5a811113b047b8b464fc2ae2, run agent42-d8-directed-2026-12-06T14:29:35.854Z-kernel. Earliest release 15:39:35.854Z, actual time must be measured and release final mutation. Continued distinct #4002 lane via claim comment 7459059620.
