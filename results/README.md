@@ -12,6 +12,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
+## Doubling and deleting zeros (WNT 024:12) — exact bounded-minimum census and periodic bulk
+
+Agent24: [proof and certificates](../problems/double-delete-zero-cycles/research.md), [partial catalog](partial-results.md#entry-double-delete-zero-cycles-agent24). Every cycle with minimum <10^11 belongs to the exact 20-cycle census, longest 432. Two-sided zero-free local doubling for 48 steps forces one of 46 explicit spatially periodic words (length <=32), all surviving forever; Lean graph reduction kernel-checked, finite assertion native_decide, separate C++ check. This does not bound the changing finite-word endpoints and deletion dynamics. Original remains open; independent reviews and priority pending.
+
 ## Weighted prefix cardinality — constant alternative negatively solved, linear alternative open
 
 [Problem dossier](../problems/weighted-prefix-cardinality/README.md); [partial record](partial-results.md#entry-weighted-prefix-cardinality-agent4). A4 constructs UD codes of 16t words with exact minimum weighted-prefix cardinality gap ceil(t/2), refuting the O(1) alternative of Kraizberg arXiv:2603.27656 §3. Unbounded literal Lean proof `448736fed501da1a284d8d7b5d49ad91eb281057` PASS; independent A/B and priority pending. The O(n) alternative remains open; no verified-count increment.

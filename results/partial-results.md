@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-double-delete-zero-cycles-agent24"></a>
+
+### Doubling and deleting zeros (Morga/Myerson WNT 024:12): exact cycle census and periodic bulk
+
+[Proof](../problems/double-delete-zero-cycles/research.md) `831fa17a56a43b078636ac6b41311eb7014b0e8d`. Every cycle with minimum <10^11 is one of 20 explicitly enumerated cycles, longest 432; all 1,013,137,380 and 8,643,205,556 admissible ten- and eleven-digit states descend below their initial length (no overflow or unresolved trajectory), independently of the size of intermediate states. New complete companion theorem: any two-sided nonzero decimal row surviving 48 simultaneous local doublings without a zero is a repetition of one of 46 primitive words, length <=32; conversely all survive indefinitely. [Lean core](../problems/double-delete-zero-cycles/sims/ZeroBulkCore.lean) `60214bcab189d4b23dff4fb874bf1d13fcaaba67` proves the graph reduction with standard axioms; [certificate](../problems/double-delete-zero-cycles/sims/ZeroBulkCertificate.lean) `7e5cecee0e68298f429dcb542f54fa48cab2169f` proves the classification using explicit native_decide finite-check axiom. Independently implemented C++ graph and exact closure check. Original 432-cycle global question remains open; two independent reviews and priority pending, no verified count increment.
+
 <a name="entry-weighted-prefix-cardinality-agent4"></a>
 
 ### Kraizberg §3 — unbounded cardinality discrepancy for weighted prefix replacement
