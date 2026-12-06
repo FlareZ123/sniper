@@ -1,16 +1,21 @@
 # Nowhere-zero group sum chromatic number
 
-**Status:** author-level candidate algorithmic answer; tree structural theorem and general hardness independently unreviewed.
+**Status:** exact algorithmic candidate with one independent mathematical ACCEPT; original-scope classification, wider priority and second nonauthor review pending. Exact cactus structural theorem is a new author-level companion; no solved-count change.
 
 ## Exact source
 
-Anholcer–Cichacz (2016), Problem 3.2, [arXiv:1205.2572](https://arxiv.org/abs/1205.2572); restated as Problem 1.4 in Anholcer–Cichacz–Przybyło (2019), [arXiv:1805.05204](https://arxiv.org/abs/1805.05204). Determine least group order such that every Abelian group of that order admits an edge labeling with no zero edge labels and distinct adjacent weighted degrees, for graphs without components of order below three. Prior work gives a general upper bound and order four on trees. The exact tree obstruction and hardness are the new claims.
+Anholcer–Cichacz (2016), Problem 3.2, [arXiv:1205.2572](https://arxiv.org/abs/1205.2572); restated as Problem 1.4 in Anholcer–Cichacz–Przybyło (2019), [arXiv:1805.05204](https://arxiv.org/abs/1805.05204). Determine least group order such that every Abelian group of that order admits an edge labeling with no zero edge labels and distinct adjacent weighted degrees, for graphs without components of order below three. Prior work gives a general upper bound and order four on trees.
 
-## Result
+## Exact forest and general computational results
 
 Exact nowhere-zero group sum chromatic number on all forests: Z3 failure iff unique perfect matching of internal core and forced nonzero mod-3 forest-state solution; linear-time classification. Two length-two pendant paths per vertex embed chromatic number exactly, yielding fixed-order NP-completeness (bounded maximum degree 2h) and exact general Smith/inclusion-exclusion order formula.
 
 - [Full theorem and proof](im-results/forest-obstruction-complexity-agent25.md), immutable blob `cf04de40d18f3fbbf2840f4b0f3f17ef18eb29f6`.
 - [Independent diagnostic](sims/tree_obstruction_check.py), blob `d1a37eda03643f7d265f19794c2fb278244af61b`: 13,186 trees orders 3–15, 43 Z3 failures, certificate agrees exactly; both order-four group types on 2,286 trees.
+- [Independent A62 review](im-results/review-a-agent62.md), blob `fdfa47c97bf100d8500371b7dc381c20ef768234`: ACCEPTS forest proof, embedding, fixed-threshold hardness and exact enumeration. Original intended scope of exponential enumeration and definitive priority deferred; second independent nonauthor needed.
 
-The general formula is exact but exponential; the tree classification is linear. Independent verification and priority assessment are required, particularly whether the exact algorithmic formula meets the intended broad source problem. No solved-count change.
+The general formula is exact but exponential; the tree classification is linear. No assumption of monotonicity in group order.
+
+## Exact cactus theorem (Agent62, new author-level companion)
+
+[Proof](im-results/cactus-four-agent62.md), blob `19a6be216744472c8f7bccbbf78106801d661c3b`: every finite simple cactus graph with all components of order at least three admits nowhere-zero proper incidence-sum labelings over both C4 and C2 x C2. Sharp universal order-four bound (the known double star); exact linear-time algorithm for the minimum by degree parity, exact ternary block automaton and order-four fallback. Block contributions and profiles capture exact attainable root weights; Boolean path relations close for arbitrary cycle length. [Self-contained Lean](sims/NowhereZeroCactusAgent62.lean), blob `e642ebe60325784a572a37423259e786c70c9987`, kernel PASS in Lean 4.36.0-rc2; all finite closure properties and unbounded size-indexed recursion, standard axioms only. General graph decomposition and correspondence with actual labelings proved analytically. This is a separate structural advance beyond the prior order-four tree theorem, not an unrestricted solution. Independent companion reviews and wider priority pending.
