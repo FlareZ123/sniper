@@ -15,3 +15,7 @@
 ## What remains
 
 Lemma A is one original problem, shared by MO and the paper. Do not increment the verified count until the independent A/B reviews and priority check have accepted this exact proof. The full Graffiti.pc Conjecture 40 asks for ell+o>=2*tau+1 on connected nontrivial graphs. The source's cycle-erasing descent (SAFE-2-EXISTS or another sufficient F2 proof) remains open, as does its coefficient-one general-to-bipartite lifting. This dossier does not conflate any of them with the resolved candidate.
+
+## Cycle-erasing follow-up (partial)
+
+[Strong deletion criterion and strict-Hall obstruction](im-results/strong-deletion-path-cover-agent5.md) `28c23ace0faa983813a6e2c47e529cb5f5b86f91`. For each incidence lane with label side A and target side B, minimum-FVS optimality implies # labels with at most one neighbor outside Y ≤ |Y| for every Y⊆B, exactly the saturated Lavrov–Vandenbussche (2024) Conjecture 1 condition. Their conjecture would yield all-label acyclic selections with capacity 2; a one-dummy-pair reduction imposes a specified degree≤1 endpoint if every maximal-deficiency subset contains it. Proven path-cover cases yield the corresponding unconditional restricted results. Strict Hall alone fails (explicit 5×6 witness, excluded by the stronger deletion condition). Exhaustive endpoint check: 6,010,649 admissible matrices, 41,994,914 capacity patterns, no failures through 4×6. General endpoint and F2 remain open.
