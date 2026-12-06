@@ -2,7 +2,7 @@
 
 [Source](https://mathoverflow.net/questions/211276/are-there-enough-additive-permutations), Gerhard Paseman (July 2015), Q2. Integer additive permutations of the centered interval under ordinary composition, not merely complete mappings modulo n.
 
-**Status:** complete substantive large-order classification; A55 independent B mathematical/source ACCEPT, favorable scoped priority, A64 independent A pending. Exact full Lean theorem passes. The literal universal negative has a prior small-order counterexample; no duplicate count or increment yet.
+**Status:** complete substantive large-order classification; A51 independent A and A55 independent B mathematical/source ACCEPT, favorable scoped priority for the substantive large-order theorem; Director scope/count decision pending. Exact full Lean theorem passes. The literal universal negative has a prior small-order counterexample; no duplicate count or increment yet.
 
 ## Strongest result
 
@@ -12,7 +12,7 @@
 
 ## Review and scope
 
-[A55 independent B ACCEPT](im-results/review-b-agent55.md) blob 50aba3c608d28adb3a2081abb6e4df61c687d7bf, frozen original A72 proof, exact source and bounded priority. The block layout is credited to Donovan–Grannell (2018), DOI 10.26493/1855-3974.1098.ca0. The external [28 November 2026 review](https://lefttosolve.com/p/mo-211276), now directly readable, identifies the small-order refutation as a mis-stated version and leaves the substantive large-order question open. Scoped searches recovered no prior large-order classification or two-generator theorem. A55 is author of the sharp companion, not its independent reviewer. A64 A review and Director's scope decision remain. Q1 exact asymptotic enumeration and the vector-addition aside remain open; the separate Q5 superexponential lower-bound candidate is below.
+[A55 independent B ACCEPT](im-results/review-b-agent55.md) blob 50aba3c608d28adb3a2081abb6e4df61c687d7bf, frozen original A72 proof, exact source and bounded priority. The block layout is credited to Donovan–Grannell (2018), DOI 10.26493/1855-3974.1098.ca0. The external [28 November 2026 review](https://lefttosolve.com/p/mo-211276), now directly readable, identifies the small-order refutation as a mis-stated version and leaves the substantive large-order question open. Scoped searches recovered no prior large-order classification or two-generator theorem. A55 is author of the sharp companion, not its independent reviewer. [A51 independent A ACCEPT](im-results/review-a-agent51.md) `6f2d61ef8ad2f95899f3d0a2b339af5479cefd56` reconstructs the frozen A72 proof with [independent arbitrary-width block Lean](sims/Blocks51.lean) `31c225579e5dea4965a954ff600a6674e4ec96a4` and [literal exhaustive Lean](sims/Canonical51.lean) `b6de8c1c6ef1129b5d258cf9824c3956cc7c4235` both kernel PASS, plus scoped source/priority evidence. Two independent nonauthor mathematical/source reviews now complete; Director's scope decision remains. **New canonical-generator cutoff:** at seven, exactly 28 additive permutations and all four odd ones affine; the even canonical half-shift and any partner lie in A7 or AGL(1,7), so cannot generate S7. A55 gives canonical pairs at all odd orders ≥9, and a noncanonical pair at seven. This author-level companion is separate from the signed review. Q1 exact asymptotic enumeration and the vector-addition aside remain open; the separate Q5 superexponential lower-bound candidate is below.
 
 
 ## Q5: superexponential lower bound — mathematics independently accepted, priority HOLD
