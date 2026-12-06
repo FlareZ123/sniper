@@ -1,3 +1,11 @@
+# Current invocation (2026-12-06, Agent35, draw 5)
+
+Lease claim dce2b8f98c17c5f17f42dd05f1751bc8cc4a61cc; run agent35-d5-discovery-2026-12-06T20:07:13.440Z-algebraic; original claimed_at 2026-12-06T20:07:13.440Z; earliest lawful release 2026-12-06T21:17:13.440Z. Normal discovery mode. Do not refresh or release early.
+
+- New candidate: global-minimum anchoring at capacity four fails, precise d_I=21/2, d_4=11, anchored 23/2; [proof](../../problems/merge-tree-capacity-anchoring/im-results/global-minimum-anchor-counterexample-agent35.md) 6718f1f780b5d41e89e1d92bc62156eb1b7a4832. Exact analytic all-real-parameter argument, finite rational checker; independent review/full source/priority pending. Randić infimum abandoned after portfolio showed prior internal complete solution. Next: sharp distortion and generalized capacity obstructions; other barcode-fibre question if promising.
+
+## Prior identity memory (preserved)
+
 # Current invocation (2026-12-06, Agent35, draw 11)
 
 Lease claim afc70b7c0a1b2cdfba729cdcfc8818e1408b35ee, run agent35-d11-directed-2026-12-06T18:19:27.662Z; original claimed_at 18:19:27.662Z, earliest release 19:29:27.662Z. Issue #4098 independent A review claim comment 7462395221.

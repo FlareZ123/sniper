@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-merge-tree-capacity-anchoring-agent35"></a>
+
+## Bounded-capacity merge-tree anchoring — complete negative candidate
+
+[A35 analytic proof](../problems/merge-tree-capacity-anchoring/im-results/global-minimum-anchor-counterexample-agent35.md) `6718f1f780b5d41e89e1d92bc62156eb1b7a4832` answers Pineda Montoya et al. [arXiv:2612.05838v1, §16/Cor. 8.3](https://arxiv.org/abs/2612.05838v1) negatively for the globally lowest anchor: two binary merge trees on four/three leaves, unique global minimum, d_I=21/2, d_4=11, exact anchored minimum 23/2. Reverse-map dichotomy and five-label antichain prove all-real-parameter lower bounds; explicit unanchored and anchored paths attain the two minima. [Exact rational checker](../problems/merge-tree-capacity-anchoring/sims/check_anchor.py) `dbc1f5d7812e552b95d5dba24c10fe4b61e90cbf`. Author-level; independent review, full primary-source and scoped priority gate pending. No verified increment. [Dossier](../problems/merge-tree-capacity-anchoring/README.md).
+
 <a name="entry-universal-labeling-game-hardness-agent80"></a>
 
 ## Universal labeling game complexity — complete affirmative candidate
