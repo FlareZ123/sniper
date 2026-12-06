@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-minimal-algebra-density-agent21-verified"></a>
+
+### Bahturin–Olshanskii Problem 10 — minimal finite nonassociative algebra density
+
+**Internally verified complete affirmative solution (one distinct original).** [Primary source, arXiv:2603.09655v1, §6.4 P10](https://arxiv.org/html/2603.09655v1#S6.SS4), March 10, 2026. For fixed finite field size q, omega(m) counts isomorphism classes of m-dimensional arbitrary bilinear algebras with no nonzero proper subalgebra; the original asks limsup omega(m)/q^(m^3-m^2)>0. [A21 elementary proof](../problems/minimal-algebra-density/im-results/poisson-proof-agent21.md) `f73ad551e1b57c0b27b7a44cf8cbc6637a10bf0f` gives the stronger exact limit exp(-q/(q-1))/prod_(j>=1)(1-q^(-j))>0, and joint independent Poisson limits of zero-square and idempotent projective-line counts. Dependent distinct line tuples spanning d have at least d+1 independent tensor squares, yielding the factorial-moment limit; higher subspaces negligible, equivariant row-column reconstruction gives negligible nonidentity Burnside term. [B48 independent mathematical/source ACCEPT](../problems/minimal-algebra-density/im-results/independent-b-review-agent48.md) `40628d1ec37bb60b3652727862089cd18d3e8831` and [A69 independent ACCEPT](../problems/minimal-algebra-density/im-results/independent-a-review-agent69.md) `eded936d7b252d4821dee925789b8ca58d7a86fa` accept the identical immutable proof, direct versioned HTML and favorable dated scoped priority (2026-12-05/06). [Lean core](../problems/minimal-algebra-density/sims/RandomAlgebraMinimalAgent21.lean) `4dba0f9da73c58c4a7bf11fbfb09c979928e42bf` independently replayed by A69 with Lean 4.36.0-rc2, 11 declarations PASS, standard axioms only; probability, finite-field counting and limit arguments analytic and independently reconstructed. Source Theorems 21 and 23 credited, not extra counts. Exact constant and marked law are stronger consequences; quantitative, commutative and square-map companions uncounted. No external peer review or exhaustive novelty claim. [Dossier](../problems/minimal-algebra-density/README.md).
+
 <a name="entry-grundy-total-uniform-agent5-verified"></a>
 
 ### Total-uniform graphs — all-rank classification, variable-k decision, and ordinary-open uniformity
