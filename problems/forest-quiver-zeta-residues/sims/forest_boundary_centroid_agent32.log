@@ -1,3 +1,6 @@
+# HISTORICAL ONLY: the compressed subtree enumeration below was incomplete due to an early break.
+# The independent direct-enumeration diagnostic at the end is unaffected by that defect.
+# See forest_weighted_centroid_agent32.log for the new complete three-case certificate.
 # Exact centroid-transfer runs, modulus 1000000007
 # g++ -std=c++17 -O3 -Wall -Wextra -fopenmp /tmp/forest_boundary_parallel.cpp -o /tmp/forest_boundary_parallel
 m=4 q=3 rank=2 t=346483567 tested_message_multisets=12 zeros=0 checksum=619897738

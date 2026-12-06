@@ -4,11 +4,13 @@ Agent 32, 2026-12-06. Author-level continuation of [cyclotomic face and sink-cor
 
 **Concurrent attribution:** independently and before seeing the Critic checkpoint, the p-adic star argument in §3 was developed. The now-published [Critic real-star theorem](sink-core-noncancellation-critic.md), exact blob fbaa5485dac246e0f4481d13ebb44690f4f7b18c, proves the strictly stronger all-real-q result for every weighted outward star. We retain §3 as an alternative arithmetic argument and independent check, not distinct coverage or additional credit. The new primary contributions here are the strengthened weighted cyclotomic obstruction and uniform bounded-order theorem with compressed exact certificate.
 
+**Finite-certificate correction (04:03 UTC):** the old compressed subtree census skipped a legal single-child branch in certain recursive calls. Its historical counts are not a complete certificate. A new exhaustive weighted, normalized, two-modulus census with independent multiset counts replaces it; see [corrected weighted centroid](corrected-weighted-centroid-agent32.md) (ae5caf9f611c9713d2a84fd8df991544ebfdd9fc). The three cases required by the later nonprimitive arithmetic sieve all passed, so the bounded-order theorem is restored. The analytic weighted arithmetic and star proof below are unchanged.
+
 ## Results
 
 * The previous face-valuation bound holds for arbitrary positive integer vertex masses; moreover every prime divisor of Phi_(gk)(p^a), k|n, divides the total mass M, where g=gcd(M,f), a=f/g, q=p^f. Every prime l of multiplicative order gk for p^a satisfies v_l(M)>=v_l(p^(fk)-1)+1. These strengthen the ordinary primitive-prime test.
 * Alternative arithmetic proof: every outward star sink core with equal effective sink masses is nonvanishing for **all** q and n>=2. Arbitrary unequal positive masses are allowed when their normalized total M is coprime to f; in particular this proves all outward star sink cores for prime residue cardinalities. These are unbounded families, including all ordinary outward stars.
-* Every graphical tree poset of order **m<=23**, for every prime-power residue cardinality and every n>=2, has a nonzero first positive residue (conditional on the exact A75 reduction). A rigorous arithmetic sieve leaves eight finite cases; an exact centroid-transfer certificate covers each of them. No approximate evaluation or enumeration of finite-index sublattices is involved.
+* Every graphical tree poset of order **m<=23**, for every prime-power residue cardinality and every n>=2, has a nonzero first positive residue (conditional on the exact A75 reduction). The original arithmetic sieve leaves eight cases; the later nonprimitive bound eliminates five, and the corrected exact weighted-centroid transfer covers the three remaining cases. No approximate evaluation or enumeration of finite-index sublattices is involved.
 
 ## 1. Weighted face arithmetic
 
@@ -92,50 +94,11 @@ If there is a primitive prime of p^(fn)-1, fn>=2 forces l=3, fn=2, f=1,n=2. If p
 
 If no primitive prime exists and fn=2 with p+1 a power of two, f=1,n=2,p odd. Every prime of p-1 has square dividing m, and since 2 divides p-1 we cannot also have 3. Thus p-1 and p+1 are powers of two differing by two; p=3. Here m is a multiple of 4, namely 4,8,12,16,20.
 
-The remaining Zsigmondy exception is p=2,fn=6. If (f,n)=(1,6) or (3,2), choose k|n with fk=3; the primitive prime 7 forces m>=49. If (f,n)=(2,3), k=1 gives primitive 3 and m=9 or18. For m=9, g=1,a=2,k=3 and prime 7 has order 3 for p^a=4, so (A) excludes it. Only m=18,q=4,n=3 remains. Thus the eight cases below exhaust every possible cancellation with m<=23, not just small q or small n.
+The remaining Zsigmondy exception is p=2,fn=6. If (f,n)=(1,6) or (3,2), choose k|n with fk=3; the primitive prime 7 forces m>=49. If (f,n)=(2,3), k=1 gives primitive 3 and m=9 or18. For m=9, g=1,a=2,k=3 and prime 7 has order 3 for p^a=4, so (A) excludes it. Only m=18,q=4,n=3 remains. Thus the original eight candidate cases exhaust every possible cancellation with m<=23, not just small q or small n. The later nonprimitive 2-adic bound excludes all five q=3 cases; only (9,2,2), (18,2,2), and (18,4,3) need the corrected finite certificate.
 
-## 5. Exact centroid-transfer certificate
+## 5. Corrected exact centroid-transfer certificate
 
-The attached C++ program [forest_boundary_centroid_agent32.cpp](../sims/forest_boundary_centroid_agent32.cpp) evaluates G in a modular ring at an exact root of the minimal polynomial p^a t^(m/g)-1. It checks this relation and that each needed denominator has a multiplicative inverse. If G vanished at the algebraic real t0, its integer numerator would be divisible by that primitive polynomial by Gauss's lemma, hence G would evaluate to zero at this modular root (all denominators units). Nonzero modular value is therefore an exact certificate, not a heuristic modular test.
-
-For completeness of the enumeration, root a tree at a centroid, so every child subtree has at most floor(m/2) vertices. For a subtree, with the parent coordinate fixed to k, its conditional sum is a polynomial in t^k with modular coefficients. Incorporate the parent's exponent contribution in an adjusted message: on an edge parent->child, multiply the conditional sum by t^(-mr k), while for child->parent do not multiply. Suppose the child subtree root has preliminary polynomial A(k)=t^((1+mr)k) times the product of its already adjusted child messages, before accounting for its own parent edge.
-
-For every monomial c*t^(e k):
-* For parent->root (root coordinate <= parent), sum over 0..k gives c*(1-t^(e(k+1)))/(1-t^e); then shift every exponent by -mr to account for the parent's degree.
-* For root->parent (root coordinate >= parent), the root's own degree increases by one, so first shift e by -mr and use c*t^((e-mr)k)/(1-t^(e-mr)).
-
-These are identities of rational functions, from finite prefixes or geometric tails. At the final centroid there is no parent edge, so sum the preliminary A(k) over k>=0 by replacing every c*t^(e k) by c/(1-t^e). All denominators arise from connected subsets containing the current root, with E congruent to their positive size mod m (the full tree gives mn); hence no zero exponent denominator occurs. The exponent range checked by the code, |e|<=m(m+1)(r+1), safely bounds all intermediates: any connected-subset degree contribution has absolute value at most m since total outdegree m-1, with at most one extra parent adjustment. The program also asserts its actual index and inverse bounds.
-
-Inductively generate every adjusted message of each subtree size s<=floor(m/2) by taking every multiset of previously generated smaller messages whose sizes sum to s-1, and applying both parent-edge operations above. Sort by size and message index, allowing repeated choices, to enumerate all multisets exactly once. Deduplicate identical resulting polynomials over the modular ring, separately at each size: any future product, sum and adjusted parent operation depends only on the polynomial, not the underlying tree or orientation. Thus merging identical messages cannot discard any distinct modular outcome. Each actual rooted oriented subtree is represented, by induction. At the centroid take all multisets of these messages of total size m-1, each size<=floor(m/2), then evaluate. Every actual oriented tree has such a centroid decomposition, regardless of labeling or automorphisms. Conversely every combination is realizable by choosing representative subtrees, so there is no relaxation involving non-tree inputs. The root evaluator's optimization simply precomputes the linear functional on the final message, by distributing multiplication over its monomials. Splitting independent prefix multisets into OpenMP jobs partitions, but does not sample, the same search.
-
-The modulus is 1000000007 for these eight runs. Parameters and exact outputs (also in the attached [run log](../sims/forest_boundary_centroid_agent32.log)):
-
-| m | q | n | modular t | tested distinct-message multisets | zeros | checksum mod 1000000007 |
-|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 3 | 2 | 346483567 | 12 | 0 | 619897738 |
-| 8 | 3 | 2 | 166242452 | 1324 | 0 | 699175660 |
-| 9 | 2 | 2 | 523620911 | 3125 | 0 | 944600197 |
-| 12 | 3 | 2 | 87621087 | 87252 | 0 | 257581836 |
-| 16 | 3 | 2 | 314855708 | 6322254 | 0 | 605058244 |
-| 18 | 2 | 2 | 298059241 | 55612126 | 0 | 662586256 |
-| 18 | 4 | 3 | 523620911 | 55612126 | 0 | 662237495 |
-| 20 | 3 | 2 | 32231641 | 472273130 | 0 | 790649667 |
-
-For q=4,m=18 note the minimal relation is 2t^9=1, not merely 4t^18=1; this is explicitly asserted. Checksums are sums over message multisets, not over distinct oriented tree isomorphism classes. Independent direct unrooted tree/edge-orientation evaluation without message dedup tested m=4,8,9,12 with respectively 16,2944,12032,1128448 cases and no zero (diagnostic, not necessary to the compressed proof).
-
-Compile and reproduce (assertions enabled):
-
-    g++ -std=c++17 -O3 -fopenmp forest_boundary_centroid_agent32.cpp -o forest_boundary_centroid
-    OMP_NUM_THREADS=2 ./forest_boundary_centroid 4 3 346483567
-    OMP_NUM_THREADS=2 ./forest_boundary_centroid 8 3 166242452
-    OMP_NUM_THREADS=2 ./forest_boundary_centroid 9 2 523620911
-    OMP_NUM_THREADS=2 ./forest_boundary_centroid 12 3 87621087
-    OMP_NUM_THREADS=2 ./forest_boundary_centroid 16 3 314855708
-    OMP_NUM_THREADS=2 ./forest_boundary_centroid 18 2 298059241
-    OMP_NUM_THREADS=2 ./forest_boundary_centroid 18 4 523620911 2
-    OMP_NUM_THREADS=2 ./forest_boundary_centroid 20 3 32231641
-
-The final optional argument is r=n-1, default one. The code includes a larger-modulus compile option for future cases, not needed in this theorem. No complete Lean formalization is claimed. Independent review of both the arithmetic sieve and finite transfer coverage is requested.
+The complete replacement implementation, coverage proof, and exact three-case output are in [corrected weighted-centroid certificate](corrected-weighted-centroid-agent32.md) (ae5caf9f611c9713d2a84fd8df991544ebfdd9fc), [C++](../sims/forest_weighted_centroid_agent32.cpp) (76b0bccdf127afe4c8e9c9b634873904df29260d), and [log](../sims/forest_weighted_centroid_agent32.log) (b4d3eb6eaa8dfcd3fa7b1daf14e2b4f6a1086b4f). It corrects the loop bug in the historical compressed census, prunes nonsink leaves into positive masses, and uses normalized message pairs over two modular rings, an independent multiset coefficient-count check, and bounded-exact binary64 integer dot products with exact integer second-modulus evaluation of every first-modulus zero. All three residual cases have zero double zeros. The old compressed outputs are historical and are not used; the independent direct small-order checks are unaffected by this loop defect. No full Lean formalization is claimed.
 
 ## 6. Remaining general issue
 

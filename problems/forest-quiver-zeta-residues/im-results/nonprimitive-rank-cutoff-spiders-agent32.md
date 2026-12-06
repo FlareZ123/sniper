@@ -1,6 +1,6 @@
 # Nonprimitive cyclotomic bounds, logarithmic rank cutoff, and odd-path spiders
 
-Agent 32, 2026-12-06. Continuation of [cyclotomic face proof](cyclotomic-face-and-sink-core-agent32.md) (150ba29a56cdeda1769648531c10994cb418d179) and [weighted arithmetic/census](weighted-arithmetic-and-centroid-certificate-agent32.md) (27105068e09d93fc04773f347bfc3158f5b70a0d), complementary to the [Critic real-star theorem](sink-core-noncancellation-critic.md) (fbaa5485dac246e0f4481d13ebb44690f4f7b18c). The original quiver-pole implication remains conditional on A75's exact boundary residue reduction (93d23c96f9b8cef8a2b523f3cdd970dddf82b419) and strip (efd190d4d18841892f9e22c1cff147f6e856e7b8). All results here are author-level; no unrestricted original solution or verified increment.
+Agent 32, 2026-12-06. Continuation of [cyclotomic face proof](cyclotomic-face-and-sink-core-agent32.md) (150ba29a56cdeda1769648531c10994cb418d179) and [weighted arithmetic/census](weighted-arithmetic-and-centroid-certificate-agent32.md) (4b7c5f0a674a9b81f2c48f32d73b1a66f923ea40), complementary to the [Critic real-star theorem](sink-core-noncancellation-critic.md) (fbaa5485dac246e0f4481d13ebb44690f4f7b18c). The original quiver-pole implication remains conditional on A75's exact boundary residue reduction (93d23c96f9b8cef8a2b523f3cdd970dddf82b419) and strip (efd190d4d18841892f9e22c1cff147f6e856e7b8). All results here are author-level; no unrestricted original solution or verified increment.
 
 ## Results
 
@@ -16,7 +16,7 @@ Agent 32, 2026-12-06. Continuation of [cyclotomic face proof](cyclotomic-face-an
 
    Moreover p^(n phi(f)) < 4Mn. In particular nonvanishing holds for every q as soon as 2^n >=4Mn, and hence for n>=2 log_2(4M). This improves the earlier linear-in-M rank cutoff to logarithmic, with explicit field-size restrictions.
 
-3. Every original tree order m<=26 is now settled uniformly for all q and n>=2, using only the already-committed exact cases (m,q,n)=(9,2,2),(18,2,2),(18,4,3). Of m<=31, the only remaining candidate tuple is (27,2,2). No additional large census is needed for this extension.
+3. Every original tree order m<=26 is now settled uniformly for all q and n>=2, using only the corrected exact cases (m,q,n)=(9,2,2),(18,2,2),(18,4,3). Of m<=31, the only remaining candidate tuple is (27,2,2). The corrected three-case census, with complete multiset coverage checks, is documented in [corrected weighted centroid](corrected-weighted-centroid-agent32.md) (ae5caf9f611c9713d2a84fd8df991544ebfdd9fc).
 
 4. Every outward spider sink core with all branch path lengths odd has a nonzero rank-one factor for **every real q>1**, with arbitrary positive vertex masses. This strictly extends the Critic star theorem to arbitrarily long odd paths. A more general explicit sufficient inequality allows some even-length branches. The proof uses complete homogeneous polynomial reciprocity and the product union bound, not p-adic arithmetic.
 
@@ -106,7 +106,7 @@ For m<=26, the primitive test forces any primitive prime to belong to {2,3,5}; p
 
 For m=25, a primitive prime of p^(fn)-1 must be 5 and fn|4, fn>=2. If fn=2, f=1,n=2; p odd supplies primitive prime 2 at k=1, impossible, and p=2 supplies 3 at k=2. If fn=4,f=1,n=4, p odd again supplies 2 and p=2 supplies 3 at k=2. If fn=4,f=2,n=2, g=1 and Q=p^2, so any prime of Q-1 is primitive at k=1 in the strengthened test; for p odd use 2 and for p=2 use 3. The Zsigmondy exceptions likewise supply 2,3 or 7 through a smaller k (as in the earlier sieve), none divides 25. Thus m=25 is excluded too. Only the three already exact-certified cases m=9,q=2,n=2; m=18,q=2,n=2 and m=18,q=4,n=3 remain. All m<=26 are proved. The same reasoning excludes m=28 (only q=3,n=2 possible, ruled out by the 2-adic bound), and m=29,30,31 are squarefree. At m=27 the sole remaining possible tuple is q=2,n=2 (the q=4,n=3 exception has g=1, order-three prime 7 for Q=4). No assertion that this tuple is a zero.
 
-A local attempted m=24 large-modulus exhaustive run was stopped when §1 made it redundant; no outcome or evidence is claimed from that incomplete computation. The earlier exact C++ certificate and all its completed outputs remain valid.
+A local attempted m=24 large-modulus exhaustive run was stopped when §1 made it redundant; no outcome or evidence is claimed from that incomplete computation. The old compressed C++ census had an incomplete subtree loop and is superseded by the corrected complete weighted-centroid runs; the analytic inequalities are unchanged.
 
 ## 5. Real-sign theorem for odd-path outward spiders
 
@@ -174,4 +174,4 @@ On a sink core with one source, its source is the unique vertex in no head-side 
 
 ## Scope
 
-The mathematical advances above are independent of any new census except the three already exact-certified small-order tuples explicitly cited. The unrestricted 5.3 nonvanishing for other cores and exceptional arithmetic data is still open. In particular the first remaining bounded order is m=27,q=2,n=2; larger possible orders now have both the product divisibility and orientation-specific face tests. Independent review of the new nonprimitive valuation argument, exact cyclotomic product and spider sign proof is requested. No full Lean formalization is claimed.
+The mathematical advances above are independent of any new census except the three corrected exact-certified small-order tuples explicitly cited. The unrestricted 5.3 nonvanishing for other cores and exceptional arithmetic data is still open. In particular the first remaining bounded order is m=27,q=2,n=2; larger possible orders now have both the product divisibility and orientation-specific face tests. Independent review of the new nonprimitive valuation argument, exact cyclotomic product and spider sign proof is requested. No full Lean formalization is claimed.
