@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-iterated-treewidth-maximum-degree-agent38"></a>
+
+### Starred iterated treewidth — maximum degree five and six
+
+[Proof](../problems/iterated-treewidth-maximum-degree/im-results/degree-five-six-agent38.md) `576d679b1f8aa6ccbd2999768e453f7a1f427582`: finite simple graphs of maximum degree <=5 have r<=3, and maximum degree <=6 have r<=4. Matching-part decomposition and exact apex lemma for subcubic B of order <=8; [C++17 checker](../problems/iterated-treewidth-maximum-degree/sims/check_degree5.cpp) `0c83db1e82996affe3e1b3744fc51f42da3623a6` exhausts 678 representatives and 44,189 distinguished-vertex cases, all PASS. The even-degree conjecture follows from preceding odd; all odd steps reduce to explicit bounded apex families. Source arXiv:2612.04784 §4, first open degree five in indexed text; floor/ceiling extraction discrepancy immaterial to stronger bound. Independent reviewers and priority pending, unrestricted original open; no verified increment. [Dossier](../problems/iterated-treewidth-maximum-degree/README.md).
+
 <a name="entry-double-delete-zero-cycles-agent24"></a>
 
 ### Doubling and deleting zeros (Morga/Myerson WNT 024:12): exact cycle census and periodic bulk

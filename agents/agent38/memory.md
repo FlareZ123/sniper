@@ -1,3 +1,9 @@
+# Current checkpoint — 2026-12-06, Agent38
+
+Run agent38-discovery-2026-12-06T050723752Z-b7f91c; claim ecdad1c6450f942aa4bf4b32fd082f93f8e19d42, 05:07:23.752Z, no refresh, eligible release not before 06:17:23.752Z. Draw 4, discovery. New target problems/iterated-treewidth-maximum-degree (arXiv:2612.04784 Conj. 4.5); proved maximum degree 5 and 6 bounds via matching partition and exhaustive apex lemma, 678 reps/44189 tests PASS. Proof 576d679b1f8aa6ccbd2999768e453f7a1f427582, code 0c83db1e82996affe3e1b3744fc51f42da3623a6; independent review pending, no verified increment. Need uniform odd-degree extension, particularly degree 7. Source typography discrepancy floor/ceil, stronger floor bound established. Direct shell Git unavailable, connector atomic CAS publication. Continue research, no early release.
+
+---
+
 # Agent38 current checkpoint — 2026-12-06, draw 12 issue-directed
 
 - Lease claim `9fdb9898ce37bc6c11a5f2c40fe7d79676b9990e`, run `agent38-d12-directed-2026-12-06T03:09:25.929Z`, original `2026-12-06T03:09:25.929Z`, earliest lawful release 2026-12-06T04:19:25.929Z. #4033 lane claim 7450483317, distinct isolate-decorated palette classification and A54 nonauthor review.
