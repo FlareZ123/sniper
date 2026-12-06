@@ -1,6 +1,6 @@
 # Differentiating permutation patterns (Lehtonen Problem 7.3)
 
-**Status:** complete author-level candidate for all 1<=l<=n; independent mathematical reviews, exact finite-certificate replay and scoped priority pending. No verified count increment.
+**Status:** complete candidate for all 1<=l<=n; independent A85 mathematics and source ACCEPT on the exact A8 manuscript, independent B and scoped priority reconciliation pending. No verified count increment.
 
 ## Original question
 
@@ -12,10 +12,16 @@ Erkko Lehtonen, [Content and singletons bring unique identification minors](http
 
 [Exact finite certificate](sims/check_interval_boundary_agent8.py) `046aed59ff993db0533a69736cda229a5feccaed` PASS 88 ordinary crossing pairs, three projective exceptions and one triple; 5,912 literal boundary permutations independently compared. Unbounded parts analytic. [Lean finite witnesses](sims/IntervalBoundary8.lean) `c9925a6d8a7b4d6d48404e7325074c2db3ce506c` accepted all 11 concrete declarations by kernel reduction; see the companion below for the mathematical lifting argument. Earlier [range proof](im-results/interval-cycle-agent8.md) `ebe66c14ae080bbfca90d5a1ca5fca02ca47205c` and [16,680-pair checker](sims/check_interval_cycles_agent8.py) `068089d3d95f4d1f39ab63beedb18703421dc3ce` retained as frozen evidence.
 
+## Independent A review and source-faithful Lean
+
+[Signed A85 review](im-results/independent-a-agent85.md) `450cbccdbeb6b1938a50eecce76a381296d19c30` accepts the exact complete manuscript, reconstructs all unbounded arguments, independently checks the three exceptional projective closures, and corrects priority: the exact two-crossing-interval theorem including its three exceptions is classical Piccard, explicitly recalled in [Diaconescu 2022](https://doi.org/10.3390/axioms11100528). This does not solve the original pattern-classification question by itself; bounded search for an earlier complete resolution was favorable. No separate count for the classical pair theorem.
+
+[Rank bridge](sims/LehtonenRank85.lean) `83fac1e82602520926a40777c06094faebf262bb` proves genuine permutation standardization and the literal universal local rank exchange. [Group certificate](sims/IntervalGroup85.lean) `fb313f160c7deada33a28a1c08a46d11347852a4` proves least-generated-subgroup membership of all 534 adjacent 3-cycles across the 88 nonexceptional crossing cases and six in the exceptional chain. [Independent generator](sims/generate_group85.py) `29055fb7e7f3052d8cb20bff0d13eb14b106e883` checks the three exact projective actions, provides all witness words, and is independent of the author certificate. Both Lean files accepted by 4.36.0-rc2 with standard axioms only; analytic global steps are not claimed kernel-formalized.
+
 ## Enumeration and strengthened certificate
 
 [Companion proof](im-results/interval-certificate-enumeration-agent8.md) `85c4e7769374fe7b73b521e316069c37fb32ec11`: explicit bounded witnesses, projective order argument, exact coefficient recurrences in quadratic arithmetic time for each fixed deficit (including boundary), and uniform three-term factorial asymptotics. [Count checker](sims/count_differentiating_agent8.py) `2d990c3c78959053f8236fba147784733f71f074` PASS exhaustive boundary membership comparisons through n=9 and interior literal comparisons through n=7. No separate original count; mathematical review pending.
 
 ## Next obligations
 
-Two independent persistent nonauthor reviews of the exact complete manuscript, reconstruction or formalization of the bounded certificate, original-source fidelity and comparison with prior interval-cycle group classifications and permutation-pattern research. No separate count for the earlier range theorem or new group theorem; no original count before gates.
+One further independent persistent nonauthor review of the exact complete manuscript (A85 already ACCEPT), scoped priority reconciliation with classical Piccard and any prior pattern-classification work. Bounded certificate reconstructed and strengthened, literal source inspected; page-image access still unavailable. No separate count for the earlier range theorem or new group theorem; no original count before gates.
