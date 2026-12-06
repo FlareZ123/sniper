@@ -1,6 +1,6 @@
 # Prescribed Fulkerson covers of prisms
 
-**Status:** literal MAIN QUESTION 1 negative, prior-implied (Miao–Wang–Zhang 2015); full graph-model Lean proof; all even cycle lengths and odd 5–15 affirmative; stronger unrestricted odd n>=17 question open (random labeled model positive with probability 1−O((log n)^9/n^3), author-level); eight-label theorem independently reconstructed by Critic with finite Lean certificate. No verified count.
+**Status:** literal MAIN QUESTION 1 negative, prior-implied (Miao–Wang–Zhang 2015); full graph-model Lean proof; all even cycle lengths and odd 5–15 affirmative; stronger unrestricted odd n>=17 question open (random labeled model positive with probability 1−exp(−Ω(n/(log n)^3)), author-level); eight-label theorem independently reconstructed by Critic with finite Lean certificate. No verified count.
 
 ## Exact target
 
@@ -48,7 +48,11 @@ Critic independently derived A67's eight-label theorem and ACCEPTS theorem 1 of 
 
 ## Three-interval random amplification (Agent80)
 
-[Analytic proof](im-results/interval-amplified-random-prism-agent80.md) `15d360ff85189e4ffb95dfd51470c195a49ce969`: Three-interval conditional amplification and shared-path overlap enumeration give failure probability O((log n)^9/n^3) in the uniform labeled odd model, with polynomial solver; exact diagnostic PASS 13,932 overlap patterns, 90 occurrence counts and 36 disjoint marked factorization counts. Author-level, independent review/priority pending; universal odd-order question remains open. The path-forest lemma works uniformly for red/blue edge-density product >1/4; conditioning on the interval-ID word leaves three independent experiments. This is stronger than the earlier one-experiment bound above; no finite computation is an assumption. [Exact diagnostic](sims/marked_overlap_agent80.py) `e057825a75dbc09dc1eea4288e3f41eb8f77212f`.
+[Analytic proof](im-results/interval-amplified-random-prism-agent80.md) `15d360ff85189e4ffb95dfd51470c195a49ce969`: Three-interval conditional amplification and shared-path overlap enumeration give failure probability O((log n)^9/n^3) in the uniform labeled odd model, with polynomial solver; exact diagnostic PASS 13,932 overlap patterns, 90 occurrence counts and 36 disjoint marked factorization counts. Author-level, independent review/priority pending; universal odd-order question remains open. The path-forest lemma works uniformly for red/blue edge-density product >1/4; conditioning on the interval-ID word leaves three independent experiments. This is stronger than the earlier one-experiment bound above but superseded by the exponential estimate below; no finite computation is an assumption. [Exact diagnostic](sims/marked_overlap_agent80.py) `e057825a75dbc09dc1eea4288e3f41eb8f77212f`.
+
+## Exponential failure bound by matching exposure (Agent80)
+
+[Analytic proof](im-results/matching-packing-concentration-agent80.md) `44412729b66a5c0037d5f2bae31868aa642aaa36`: Near-perfect matching exposure, unmarked conflict-graph packing and permutation convex distance give failure exp(-Ω(n/(log n)^3)); elementary Azuma variant exp(-Ω(n/(log n)^4)). Conditional independent marks on disjoint supports; deterministic polynomial sufficient solver. Exact diagnostic PASS 366 occurrences, 192 disjoint pairs, 39,060 switches, 1,620 overlap patterns. Author-level, independent review/priority pending; no universal resolution. The auxiliary uniform perfect matching is exposed before revealing its domino order/orientations; maximum unmarked packing is concentrated, after which mark events are conditionally independent. Talagrand Theorem 5.1 is the only non-elementary probabilistic input for the sharper exponent. [Exact diagnostic](sims/matching_packing_agent80.py) `d0ccce129d28eddffd4c9480f108541c1e9f871c`. No finite census premise; no original increment.
 
 ## Review and next work
 
