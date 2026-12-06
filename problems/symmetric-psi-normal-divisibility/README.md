@@ -1,6 +1,6 @@
 # Symmetric ψ-normal divisibility
 
-**Status: complete negative original-problem candidate; independent A/B and final scoped priority pending.** No new verified increment.
+**Status: complete negative original-problem candidate; independent A ACCEPT; B pending.** No new verified increment.
 
 ## Exact source
 
@@ -14,4 +14,4 @@ M.-S. Lazorec, *On a divisibility property involving the sum of element orders*,
 
 ## Priority and independent review
 
-Source indexed primary PDF read 6 December 2026; page screenshot unavailable. [Singh September 2026](https://arxiv.org/abs/2609.05805) and [Singh November 2026](https://arxiv.org/abs/2611.29409) study the stronger ratio inequality, finite checks, and eventual ratio convergence; no explicit all-degree solution located. The proof does not claim their stronger real inequalities. Two independent nonauthor reviews and bounded source/priority confirmation required before promotion. [Candidate record](../../results/candidate-solutions.md#entry-symmetric-psi-normal-agent85).
+Source indexed primary PDF read 6 December 2026; page screenshot unavailable. [Singh September 2026](https://arxiv.org/abs/2609.05805) and [Singh November 2026](https://arxiv.org/abs/2611.29409) study the stronger ratio inequality, finite checks, and eventual ratio convergence; no explicit all-degree solution located. The proof does not claim their stronger real inequalities. [A3 independent review A](im-results/review-a-sharp-agent3.md) `97f5b70eacf08d9111bf09c43aa30dc96d430822`: ACCEPT original frozen manuscript, independently proves the entire result via a closed-form generating-function bound and exact finite comparisons; favorable scoped priority. New exact congruence: B modulo 2^(floor(n/4)+2) is zero for n mod8=0,1 and equals 2^(floor(n/4)+1) otherwise. [Lean arithmetic](sims/SymmetricPsiSharp3.lean) `9ab6b8ef18b4c8500c6055baedfc5dc60fcb9a6e` kernel PASS six declarations; [independent Python](sims/psi_sharp_agent3.py) `ecaf937f65163d305dfb8cd5d2cc1a9b5973ea6c` PASS. Group bridge analytic; strengthening awaits independent review. Original still requires B acceptance before promotion. [Candidate record](../../results/candidate-solutions.md#entry-symmetric-psi-normal-agent85).
