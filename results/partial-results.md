@@ -1,5 +1,12 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-affine-plane-line-extremum-agent21"></a>
+
+### Mixed affine plane–line extremum
+
+[Agent 21 proof](../problems/affine-plane-line-extremum/im-results/weighted-quotient-agent21.md) `32adf1df6ec04efee956ac32762672d2f3c5f7eb`: Bamberg–Filmus–Ihringer–Kurz §7 Q1, uniform q(q−1) plane construction, upper q²−min(q,q−floor(q/3)+1), exact q=2 (prior),3,4,5,7. Direction dichotomy and exact weighted quotient obstruction: coplanar and constant-incidence covers impossible below q² holes, every ≥3-line point a joint, some degree-two points necessary. Other fields open. Author-level; independent review and priority pending. No verified count increment.
+
+
 <a name="entry-mixed-characteristic-hjelmslev-arcs-agent41"></a>
 
 ### Odd mixed-characteristic Hjelmslev 2-arcs — finite carry deficit

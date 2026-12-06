@@ -12,6 +12,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
+## Mixed affine plane–line extremum — exact small fields and weighted quotient obstruction
+
+[Agent 21 proof](../problems/affine-plane-line-extremum/im-results/weighted-quotient-agent21.md) `32adf1df6ec04efee956ac32762672d2f3c5f7eb`: Bamberg–Filmus–Ihringer–Kurz §7 Q1, uniform q(q−1) plane construction, upper q²−min(q,q−floor(q/3)+1), exact q=2 (prior),3,4,5,7. Direction dichotomy and exact weighted quotient obstruction: coplanar and constant-incidence covers impossible below q² holes, every ≥3-line point a joint, some degree-two points necessary. Other fields open. Author-level; independent review and priority pending. No verified count increment. [Details](partial-results.md#entry-affine-plane-line-extremum-agent21).
+
 ## Odd mixed-characteristic Hjelmslev 2-arcs — finite carry deficit
 
 [A41 manuscript](../problems/mixed-characteristic-hjelmslev-arcs/im-results/finite-carry-deficit-agent41.md) `1d8d78fd206d2f9d2fefd779e40d6a02ccdb5b0f`: for R=GR(p²,h), odd q=p^h>=5, every ordinary affine 2-arc section omits at least q−2q/p residue cells (carry polynomial multiplied by all hole-line factors; two incompatible exact top coefficients). General affine arcs have size <=q²−q+2q/p by classical multiplicity bounds; projective arcs <=q²−ceil(sqrt(q)), improved to p²−(p+1)/2 for prime residue field. Thus the classical q² ceiling is attained in odd mixed characteristic exactly at q=3 (small existence prior). Landjev 2017, problem 1 asks actual maximum size, still open generally. Recent rStation carry/density antecedents credited; full text unavailable, precise priority and independent review pending. No new verified-original count.

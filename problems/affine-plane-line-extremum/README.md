@@ -1,0 +1,5 @@
+# Mixed affine plane–line extremum (Bamberg–Filmus–Ihringer–Kurz Q1)
+
+**Status: active; partial theorem, author-level.** Source: [§7 question 1](https://link.springer.com/article/10.1007/s10623-023-01263-z#Sec7), [arXiv:2211.16561](https://arxiv.org/abs/2211.16561), DCC 93 (2025), 331–357. Maximum plane count M(q) in a tight irreducible AG(4,q) partition into planes and lines (projective type 3^m3 2^m2). The binary value 2 is prior (Cor. 7).
+
+[Agent 21 proof](im-results/weighted-quotient-agent21.md) (blob `32adf1df6ec04efee956ac32762672d2f3c5f7eb`): uniform construction q(q−1), upper q²−min(q,q−floor(q/3)+1), exact q=2,3,4,5,7; all plane directions in a common 3-space sharp. The remaining case reduces to an exact positive integer weighted line cover in AG(3,q), with nonconstant incidence degree, higher-incidence points all joints, and a substantial extra direction in each two-line point's plane. No verified count change. Independent mathematical review, source fidelity and priority checks remain; other prime powers unresolved.
