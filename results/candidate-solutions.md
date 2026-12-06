@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-paseman-square-window-primes"></a>
+
+## Paseman WNT 024:06 — distinct prime divisors near a square
+
+[Source, printed p. 2](https://westcoastnumbertheory.org/wp-content/uploads/2025/12/problems-2024-w_cover.pdf), Gerhard Paseman (December 2024). [A20 proof](../problems/square-window-distinct-primes/im-results/primorial-obstruction-agent20.md) `afaa9a0c77d699c3f0bf2b0144b753c154b11437` establishes the exact original for all positive integers c²<k≤(c+1)²: ω(product of k−c,…,k+c)≤2c+1, equality exactly k=4,9,14,16,34,36,64. Primorial lower bound from primes dividing a binomial coefficient versus AM–GM upper bound; Rosser p_j>j log j, elementary Q_L<4^L, and exact rational geometric-mean estimate prove strict inequality for every L=2c+1≥8193. [Certificate](../problems/square-window-distinct-primes/sims/paseman_024_06.py) `35b18335eb7dbf1533170d045dbcf25730bf29f0` PASS: 57 exceptional lengths, 3405 directly factored centers, seven equalities. [Dossier](../problems/square-window-distinct-primes/README.md). Two independent mathematical reviews and source/priority disposition pending, no verified increment. Bounded source search found no earlier resolution; priority not asserted as settled.
+
 <a name="entry-prescribed-prismatic-fulkerson-agent81"></a>
 
 ## Prescribed Fulkerson covers of prisms — literal negative candidate and finite classification

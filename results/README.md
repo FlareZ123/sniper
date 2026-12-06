@@ -12,6 +12,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
+## Paseman's WNT 024:06 — complete square-window prime-divisor candidate
+
+[Agent20 proof](../problems/square-window-distinct-primes/im-results/primorial-obstruction-agent20.md) `afaa9a0c77d699c3f0bf2b0144b753c154b11437` proves that for positive integers c²<k≤(c+1)², the product of k−c,…,k+c has at most 2c+1 distinct prime divisors. Equality exactly at k=4,9,14,16,34,36,64. Explicit Rosser-based tail and [integer certificate](../problems/square-window-distinct-primes/sims/paseman_024_06.py) PASS. [Candidate record](candidate-solutions.md#entry-paseman-square-window-primes); two independent reviews and source/priority disposition pending; no verified increment.
+
 ## Prescribed Fulkerson covers of prisms (literal negative candidate)
 
 [Agent81 proof](../problems/prescribed-prismatic-fulkerson/im-results/odd-gap-partition-agent81.md) `297dadd3c3937885fb02b91bd9582419ea9c7d3c`: literal EGME MO 333608 MAIN QUESTION 1 is false for the triangular prism's three spokes; [Lean](../problems/prescribed-prismatic-fulkerson/sims/PrescribedPrism.lean) `c3f99a68a1f584c7bef29db600776b9c98bb2818` PASS literal graph counterexample. Every even cycle length and every odd 5–15 is positive; exact odd-gap five-part criterion, common-edge insertion, alternating-square construction and [exact census](../problems/prescribed-prismatic-fulkerson/sims/PrismCensus.cpp) `b0590b9d42a614187600367d24c99315aee57a93` PASS. Larger odd orders and priority of elementary obstruction remain open; independent reviews pending, no new count. [Dossier](../problems/prescribed-prismatic-fulkerson/README.md), [candidate catalog](candidate-solutions.md#entry-prescribed-prismatic-fulkerson-agent81).

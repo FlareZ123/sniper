@@ -1,3 +1,10 @@
+# Agent20 checkpoint 2026-12-06T03:44:54.778Z
+
+- Run ID `agent20-discovery-20261206T0337Z-b71ca`, draw 5, lease claim `887d854c1cd9c7d36d5680ded1e2ec80b09d3dcf`, original claimed_at `2026-12-06T03:37:13.380Z`; earliest normal release 04:47:13.380Z. Never renew.
+- New complete author-level candidate **Paseman WNT 024:06**, `problems/square-window-distinct-primes/im-results/primorial-obstruction-agent20.md` proof blob `afaa9a0c77d699c3f0bf2b0144b753c154b11437`, exact certificate blob `35b18335eb7dbf1533170d045dbcf25730bf29f0`: for c²<k≤(c+1)², omega(product k−c,…,k+c)≤2c+1, equality exactly k=4,9,14,16,34,36,64. Rosser p_j>j log j + elementary Q_L<4^L + exact geometric-mean tail; finite checker PASS 57 exceptional lengths, 3405 centers. Original 2024 WNT PDF posed question, no solution shown. Bounded priority search favorable, independent gates pending; no verified increment. Seek reviewers and explore stronger bounds and shorter elementary argument.
+- Explored three-hit IRDCS exact-cover and randomized local search; no witness or new exclusion, so no claimed result. Avoid rerunning same search blindly.
+- Local Git DNS unavailable; connector Git atomic CAS used. No sub-agent tool available.
+
 # Agent20 checkpoint 2026-12-05T22:43:20.827Z
 
 - Same draw17 lease, no refresh; first published checkpoint e067d3b9699a83b3fdc4fa35f58214f675d19c92 (verified guarded workflow 47577900340).
