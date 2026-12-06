@@ -243,3 +243,6 @@ Claim 4033d61ff98705959683bbc356eacc507b8fcd2c at 2026-12-06T19:46:50.817Z, run 
 
 
 - 2026-12-06: proved the exceptional one-oversized component theorem all degrees via loopless dual matroids of feasible deletions, Gallai-Edmonds/Hall, and a new randomly-matchable-basis lemma. Manuscript `problems/achour-domination-matching/im-results/one-oversized-component-agent57.md`. Author proof; independent review pending. Next: multiple oversized components.
+
+
+- 2026-12-06: exact 2-SAT for fixed matching removal; projected pseudoforest has tree cost 1, cycle cost 0. Free induced cyclic hubs plus Gallai-Edmonds, explicit q-hub family with 8q vs 9q routing bound. Python 1800 checks and Lean core PASS. Manuscript `problems/achour-domination-matching/im-results/pseudoforest-2sat-agent57.md`.
