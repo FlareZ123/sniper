@@ -86,12 +86,12 @@ def replay(repo, rev, spec, out):
         folder = out / f"case-{i:02d}"
         folder.mkdir()
         log = folder / "output.log"
-        env = dict(os.environ, SNIPER_REPLAY_OUT=str(folder), PYTHONDONTWRITEBYTECODE="1")
+        env = dict(os.environ, SNIPER_REPLAY_OUT=str(folder))
         case.update(status="running", log=str(log.relative_to(out)))
         write_manifest(out, report)
         start = time.monotonic()
         with log.open("wb") as stream:
-            proc = subprocess.Popen([sys.executable, "-u", str(source), *case["args"]], cwd=repo if case["cwd"] == "root" else source.parent, env=env, stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
+            proc = subprocess.Popen([sys.executable, "-E", "-s", "-B", "-u", str(source), *case["args"]], cwd=repo if case["cwd"] == "root" else source.parent, env=env, stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
             try:
                 code = proc.wait(timeout=case["timeout"])
                 status = "pass" if code == 0 else "fail"

@@ -1,9 +1,11 @@
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from replay_pinned_python import replay
 
 
@@ -20,6 +22,7 @@ class ReplayTests(unittest.TestCase):
         (self.repo / 'sims').mkdir()
         self.put('good.py', 'import os, sys\nfrom pathlib import Path\nassert sys.argv[1:] == ["a b", "$(false)"]\nassert Path.cwd().name == "sims"\nPath(os.environ["SNIPER_REPLAY_OUT"], "certificate.txt").write_text("42")\nprint("ok")\n')
         self.put('fail.py', 'raise SystemExit(7)\n')
+        self.put('assertion.py', 'assert False, \"must execute even with inherited optimization\"\n')
         self.put('slow.py', 'import time\ntime.sleep(10)\n')
         self.put('dirty.py', 'from pathlib import Path\nPath("untracked").write_text("oops")\n')
         self.put('data.txt', '42\n')
@@ -51,6 +54,13 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(cases[1]['exit_code'], 7)
         self.assertEqual((self.out / 'case-01/certificate.txt').read_text(), '42')
         self.assertEqual(cases[0]['log_sha256'], hashlib.sha256(b'ok\n').hexdigest())
+
+    def test_inherited_optimization_cannot_disable_assertions(self):
+        with patch.dict(os.environ, {"PYTHONOPTIMIZE": "2"}):
+            rc, cases = self.run_cases(self.case('assertion.py'))
+        self.assertEqual(rc, 1)
+        self.assertEqual(cases[0]['status'], 'fail')
+        self.assertIn("AssertionError", (self.out / "case-01/output.log").read_text())
 
     def test_preflight_bad_pin_and_symlink(self):
         for bad in [dict(self.case('fail.py'), blob='0'*40), self.case('link.py'), self.case('fail.py', dependencies={'sims/data.txt': '0'*40})]:
