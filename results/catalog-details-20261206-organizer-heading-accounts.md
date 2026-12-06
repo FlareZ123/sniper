@@ -6,7 +6,7 @@ These heading-owned accounts continue the root synthesis. They are not additiona
 
 ## Perfect exact-summand bases, Q12
 
-[Return to owning results section](README.md#perfect-exact-summand-bases--linear-size-cutoff-and-fixed-radius-classifications).
+[Return to owning results section](README.md#entry-root-owner-q12-exact-summands).
 
 Review navigation: start with A35's complete classification and coverage; reconstruct the m≤5892 and r≤81 bounds, the low-radius classifications and every fixed-radius certificate, then check both r23 branches and the upper block. The C21 first-incidence and Lucas-compression companions provide alternative checks; their presence does not itself constitute independent acceptance. The literal record below preserves historical intermediate statements; phrases such as 'Q12 open' refer to the checkpoint described, not a competing current classification.
 
@@ -18,7 +18,7 @@ Review navigation: start with A35's complete classification and coverage; recons
 
 ## Sublinear and linear graph-composition reconstruction queries
 
-[Return to owning results section](README.md#sublinear-graph-composition-reconstruction-queries).
+[Return to owning results section](README.md#entry-root-owner-sublinear-and-linear-multiset).
 
 Review navigation: the two original proofs have separate ledgers and independent-review pairs. For companion work, separate the promised-family minimax/fiber results from unrestricted lower bounds; follow A63's mandatory-size and cycle-classification chains and A46's arm/spider criteria separately. This account does not promote any companion or change either original's verification status.
 

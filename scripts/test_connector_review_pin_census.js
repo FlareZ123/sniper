@@ -182,6 +182,17 @@ async function testRootDetailReviewPins(){
     detail=shard.replace("#current-cross-problem-findings","#entry-stable.v1");
     current+='\n<a id="entry-stable.v1"></a>\n';await reject(()=>run(),/Ambiguous root record anchor/,"duplicate explicit root owner");
   }
+  for(const marker of ['<a name="entry-root-owner-topic"></a> **First.**','- <a id="entry-root-owner-topic"></a> **First.**']){
+    current=md.replace("## Current cross-problem findings","## Topic-specific heading").replace("- **First.**",marker);
+    detail=shard.replace("#current-cross-problem-findings","#entry-root-owner-topic");
+    const owned=await run();
+    eq(owned.counts,r.counts,"heading-owned record counts unchanged");
+    eq(owned.rows[1].canonicalAnchor,"entry-root-owner-topic","exact heading-owned backlink");
+    eq(owned.rows[1].canonicalLine,5,"heading-owned line");
+    detail=shard;await reject(()=>run(),/Missing exact canonical backlink/,"heading slug cannot replace exact owner");
+    detail=shard.replace("#current-cross-problem-findings","#entry-root-owner-topic");
+    current+='\n<a id="entry-root-owner-topic"></a>\n';await reject(()=>run(),/Ambiguous root record anchor/,"duplicate heading-owned owner");
+  }
   return checks;
 }
 

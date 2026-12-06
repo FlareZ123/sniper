@@ -67,8 +67,9 @@ function reviewPinDetailLinks(markdown) {
   return links;
 }
 function reviewPinRootDetailLinks(markdown) {
-  // Root records use their unique leading explicit anchor when present;
-  // otherwise the supported section heading identifies the backlink.
+  // Root records in the three legacy synthesis sections use a unique leading
+  // explicit anchor or their heading backlink. A heading-owned paragraph or
+  // bullet elsewhere needs a reserved, unique entry-root-owner-* anchor.
   const headings=new Map([
     ["## Current cross-problem findings","current-cross-problem-findings"],
     ["## What has been achieved","what-has-been-achieved"],
@@ -78,7 +79,8 @@ function reviewPinRootDetailLinks(markdown) {
   let section=null;
   for(const [i,line] of reviewPinVisibleLines(markdown).entries()){
     for(const a of line.matchAll(/<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"><\/a>/g))anchorCounts.set(a[1],(anchorCounts.get(a[1])||0)+1);
-    const leading=line.match(/^- <a (?:name|id)="(entry-[A-Za-z0-9._-]+)"><\/a> /);
+    const leading=line.match(/^(?:- )?<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"><\/a> /);
+    const explicitOwner=!!leading&&/^entry-root-owner-[A-Za-z0-9._-]+$/.test(leading[1])&&line.slice(leading[0].length).startsWith("**");
     if(/^##(?: |$)/.test(line)){
       section=headings.get(line.trim())??null;
       if(section)counts.set(section,(counts.get(section)||0)+1);
@@ -91,15 +93,15 @@ function reviewPinRootDetailLinks(markdown) {
         if(!otherDetailLinks.some(x=>x.file===file&&x.anchor===anchor&&x.line===i+1))otherDetailLinks.push({file,anchor,line:i+1});
         continue;
       }
-      if(!section||!/^[-*] /.test(line))throw Error("Root detail link has no supported root bullet owner: "+file+"#"+anchor);
+      if(!explicitOwner&&(!section||!/^[-*] /.test(line)))throw Error("Root detail link has no supported root bullet owner or explicit heading-owned record: "+file+"#"+anchor);
       if(!links.has(file))links.set(file,new Map());
       const set=links.get(file), previous=set.get(anchor);
       if(previous&&previous.canonicalLine!==i+1)throw Error("Root detail link has multiple root owners: "+file+"#"+anchor);
-      set.set(anchor,{canonicalAnchor:leading?.[1]??section,canonicalLine:i+1,section});
+      set.set(anchor,{canonicalAnchor:leading?.[1]??section,canonicalLine:i+1,section:explicitOwner?null:section});
     }
   }
   for(const [file,set] of links)for(const [anchor,owner] of set){
-    if(counts.get(owner.section)!==1)throw Error("Ambiguous root section: "+file+"#"+anchor);
+    if(owner.section!==null&&counts.get(owner.section)!==1)throw Error("Ambiguous root section: "+file+"#"+anchor);
     if(owner.canonicalAnchor!==owner.section&&anchorCounts.get(owner.canonicalAnchor)!==1)throw Error("Ambiguous root record anchor: "+file+"#"+anchor);
   }
   return {links,otherDetailLinks};

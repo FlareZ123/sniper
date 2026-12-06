@@ -315,6 +315,21 @@ text(await catalogReviewPins({source:"candidate",prefix:"problems/ross-edge-reco
 
 This is a navigation aid for independent reviewers and the Critic, not a proof review, promotion decision, approval gate or change to the authoritative distinct-solution count. Check exact manuscripts and review obligations before making a mathematical judgment; a changed blob can be a harmless correction, or an important unreviewed revision. Offline regression: `node scripts/test_connector_review_pin_census.js` (also included in the manual layout workflow).
 
+### Problem-local manuscript dependency map
+
+The optional [manuscript dependency map](../scripts/connector_manuscript_dependency_map.js) handles proof manuscripts and dependency tables that use unlabelled bare or code-span hashes as well as explicitly labelled blobs. It also exposes ordinary local links with no adjacent hash. Paste `gitTextBlobIdentity` from `connector_index_snapshot.js` and the first two functions in the map into Code Mode. Use an exact problem-local Markdown path and an optional immutable commit and expected source blob:
+
+```js
+text(await manuscriptDependencyMap({
+  path: "problems/near-perfect-subset-sums/im-results/q12-complete-classification-agent35.md",
+  revision: "e6f95e365052049e680ebbb9c603a89f05c1aa42",
+  expectedSourceBlob: "8055a974eea8aa300c11138d815fb9c8eef6a049",
+  limit: 100
+}));
+```
+
+At that pinned Q12 revision, 27 of the 29 direct local link occurrences have adjacent hashes equal to the tracked blobs; the phase-sensitive cutoff and initial noncentral r27–40 proof links have no adjacent hash. Their tracked blobs are reported, not silently interpreted as author-approved pins. The map verifies the source bytes and resolves exact immutable direct trees, including directories beyond the Contents API limit. Filter with `hashSyntax:"adjacent-bare"`, `"adjacent-code"`, `"explicit-blob"`, `"explicit-commit"` or `"unlabeled"`; page with the returned revision and next offset. Bare/code hashes may name commits or other objects; a different hash is a navigation lead, not an automatic stale-review finding. Explicit commit references are not compared as blobs. The parser is deliberately limited to ordinary relative inline Markdown links in visible lines; it does not traverse dependencies recursively or assess mathematical coverage, correctness, source fidelity or novelty. Run `node scripts/connector_manuscript_dependency_map.js` for offline regression tests. No review or publication gate.
+
 ## Large canonical index reads by immutable Git blob
 
 The portfolio and result catalogs are growing toward the Contents API's 1 MiB inline-content boundary. Avoid retrieving an entire catalog into the conversation, and do not interpret a truncated/failed file response as missing mathematical evidence. The optional [immutable index reader](../scripts/connector_index_snapshot.js) reads one of the seven existing canonical index files (`problems/README.md`, `results/README.md`, and the five existing result companions) from its exact blob ID rather than relying on inline Contents API text. It resolves a full commit, checks the two direct Git trees and ordinary file mode, fetches the pinned blob, and recomputes its Git SHA-1 object ID and UTF-8 byte length. It rejects incomplete trees, altered or partial bytes, stale explicit blob pins, and files over a conservative 4 MiB safety bound.

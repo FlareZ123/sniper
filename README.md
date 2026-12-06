@@ -123,6 +123,8 @@ For human browsing without GitHub's large-Markdown rendering limits, [run the re
 
 [Bulk connector review-pin census](docs/research-lookup.md#bulk-connector-review-pin-census): compare explicit reviewed artifact pins across one canonical source at a pinned revision, optionally following its exact linked detail-shard records; bounded output and no proof downloads. Unique-target paging bounds tree traversal before row pagination for repository-wide audits. An opt-in separate mode compares unlabeled adjacent code-span hashes as navigation leads, not review verdicts.
 
+[Problem-local manuscript dependency map](docs/research-lookup.md#problem-local-manuscript-dependency-map): retrieve exact revision-pinned local proof dependencies, including bare-hash tables and links without adjacent hashes, without treating them as proof or review verdicts.
+
 [Exact proof revision delta](docs/research-lookup.md#inspect-a-reviewed-to-current-text-revision-without-rereading-unchanged-lines): compare two immutable hash-checked text blobs and inspect only changed spans as a review handoff aid, without repinning or transferring a verdict.
 
 ## Formal verification replay
