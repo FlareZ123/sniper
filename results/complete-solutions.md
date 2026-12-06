@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-desai-exceptional-residues-verified"></a>
+
+### Desai Problem 10.1 — exceptional residues and arithmetic realizability
+
+**Internally verified complete effective answer (one original, A16+B65).** [Primary arXiv:2612.04448v1](https://arxiv.org/abs/2612.04448v1), Problem 10.1. [A39 threshold existence](../problems/desai-exceptional-residues/im-results/first-two-thresholds-agent39.md) `aae4f744380fef10d0c5271472b903939362ebd1`, [A44 parity polynomial](../problems/desai-exceptional-residues/im-results/parity-polynomials-agent44.md) `8de08e3488f7797c2c0e2d557da47c62ad1dd1bb`, [A29 all-rank fixed-excess divisor parametrization](../problems/desai-exceptional-residues/im-results/excess-divisors-rank-two-agent29.md) `64564ec032cb647399161094019a5d7c1cbe734e`. Exact finite enumeration at each fixed excess N=k−s without unbounded singleton search, both parities; complete arithmetic existence tests at the first two thresholds; automatic J≥k zeros and one-block case addressed. [A16 independent mathematical ACCEPT](../problems/desai-exceptional-residues/im-results/review-threshold-divisors-agent16.md) `8b54dea4867fa10aa0e679debbb4a17be3014709`, [A16 scope ACCEPT](../problems/desai-exceptional-residues/im-results/effective-scope-disposition-agent16.md) `64f40e8e96a500bcdeec41ac7f69e0499b6db3b3`, [B65 independent mathematics and scope ACCEPT](../problems/desai-exceptional-residues/im-results/review-threshold-divisors-agent65.md) `e1dd0b676f84ac601eb45b05b21574d76b718b4d`. [Director source and bounded priority disposition](../problems/desai-exceptional-residues/im-results/source-scope-director.md) confirms exact primary equation and literal effective scope; no earlier complete answer found in bounded search. Analytic proof with partial Lean support, no end-to-end kernel claim. [Dossier](../problems/desai-exceptional-residues/README.md); [stronger companions](partial-results.md#entry-desai-exceptional-residues-agent39), no additional count.
+
 <a name="entry-subcubic-tree-max-matching-domination-agent38-verified"></a>
 
 ### Goddard–Henning subcubic MM: proposed 3/8 asymptotic coefficient
