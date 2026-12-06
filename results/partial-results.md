@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-completely-mobile-torus-agent27"></a>
+
+### Completely mobile general position of tori — full companion classification
+
+[A27 exact classification](../problems/completely-mobile-torus/im-results/exact-torus-agent27.md) `6a408cd90bfcc65d1fa8ba8c69942210a566d1ce`: complete mobility requires each label to visit every vertex. For s>=t>=3, t=3 gives 3 at s=3,4; 4 at s=5,6; 5 otherwise. t=4 gives 4 at s=4,6 and 5 otherwise; t=5 gives 5 at s=5,6 and 6 otherwise; t=6 always 5; t=7 always 6; t>=8 has the published ordinary values (6 when both lengths belong to {8,10,12,14}, 7 otherwise). Antipodal-order compression to even cycle length at most 2k preserves betweenness and perpendicular moves; finite exact obstructions and labeled translation paths with affine tails settle thin cases. [Python](../problems/completely-mobile-torus/sims/torus_certificate.py) `ae4d6cbcdae48189d9121ece02a3d440cf98d3a4` PASS; [Lean](../problems/completely-mobile-torus/sims/Torus27.lean) `f433737502c4fbe2503645f41218cca451d5accf` PASS native_decide finite counts (compiler trust). [Source](https://arxiv.org/abs/2611.41282v1) already gives the ordinary classification, complete (7,7), and implies all t>=8 lower bounds. Natural extension, not an explicitly posed numbered original; independent review and wider priority pending. No verified increment. [Dossier](../problems/completely-mobile-torus/README.md).
+
 <a name="entry-ack-nut-row-space-agent10"></a>
 
 ### ACK row-space conjecture — external disproof and nut-graph restriction
