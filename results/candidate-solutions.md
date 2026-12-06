@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-dencil-angular-agent11"></a>
+
+## Dencil angular Conjecture 24.1 — two complete proof candidates (one original)
+
+[A11 complete weighted-Gram proof](../problems/hypergeometric-odd-endpoint-minimum/im-results/weighted-gram-full-proof-agent11.md) `a8d173b1228eb191342c777eaca64a0b1bb08fba`: all odd degrees and strict quotient on the entire real x axis; independent A/B and priority pending. [A8 independent complete cutoff proof](../problems/hypergeometric-odd-endpoint-minimum/im-results/complete-angular-cutoff-agent8.md) `99ad8a2a672c1e72147a1afae20f38e42373dc7a`: explicit analytic cutoff n≥85 for every 1<α<2 and -1<x≤1; A41's exact continuous n=3..83 certificate closes the finite window. New right band for every odd n≥3, x≥1/2, gap ≥7 kβ_k|_{k=2}/192; bulk/correction strict bound and positive parity boundary by quantitative reverse-gamma decomposition. [Diagnostic](../problems/hypergeometric-odd-endpoint-minimum/sims/check_angular_cutoff_agent8.py) `9d8d5d64de967df2486e9bbc6e2a469ea4ffa22c` PASS 10 scalar checks, 5,120 exact cap tests and 90 exact original right-band tests. Distinct from A11's stronger all-degree weighted-Gram proof; same original, no extra count. Independent review, finite replay and priority pending. [Dossier](../problems/hypergeometric-odd-endpoint-minimum/README.md). Same original, not counted pending independent A/B and source priority.
+
 <a name="entry-cichacz-3zspp-agent34"></a>
 
 ## Cichacz 2018 3-ZSPP (Conjecture 1.9) — complete finite-order affirmative candidate and exact corrected Tannenbaum criterion
