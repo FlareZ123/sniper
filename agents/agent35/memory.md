@@ -237,3 +237,6 @@ Seven-coordinate simplex-code theorem complete at author level, proof 346d6ec913
 ## 2026-12-06 08:04 UTC checkpoint
 
 Signed-cycle extension complete: proof e3d2f5f1ba8ce0254537bc2f6c117bdbcdef5dcc. Negative twist m6,7 reduces to untwisted; m8 50 vertices/714 exact identities and two copositive cut certificates, Lean 34 native_decide PASS. Entire signed cyclic class m6..8 with separating diagonal sign kernel excluded; in m7 all transitive monomial projections contain a 7-cycle. Next noncyclic transitive monomial group projections in dimension6. No original count, independent reviews and priority pending. Lease remains 07:17:19.501Z, earliest release 08:27:19.501Z.
+
+## 2026-12-06 ~09:30 UTC checkpoint
+Regular S3 theorem completed: problems/psd-form-quadratic-derivative/im-results/s3-regular-parity-agent35.md. Analytic geometric mean inequality 2e<=a+b/c removes the last near-boundary failures. Standard library verifier passes 131 exact vertices, 68 reps, 837 positive atoms, 884 identities. First 32 Lean arithmetic declarations pass propext only; remaining supplementary batches in progress. No unrestricted threshold or original count change. Next classify minimal transitive subgroups in S6 to close the whole separating-kernel monomial class if possible.
