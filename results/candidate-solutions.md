@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-psi-divisibility-squarefree-agent19"></a>
+
+## ψ-divisibility of square-free-order groups — complete negative candidate
+
+[A19 complete proof](../problems/psi-divisibility-squarefree/im-results/two-divisor-obstruction-agent19.md) `1f0681f1681178180625484e2449f37098160e95`: Lazorec 2020 arXiv:2003.01678 §2 original asks whether a nonnilpotent square-free-order ψ-divisible group exists. Negative, more strongly all ψ-divisible ZM (cyclic-Sylow) groups are exactly cyclic square-free groups. Universal coprime interpolation obstruction T=ax+(b−a)y excludes simultaneous x and by divisibility for a<b, 0<y<x; use complement H and P×C_H(P) to force any normal cyclic Sylow central. [Lean](../problems/psi-divisibility-squarefree/sims/PsiDivisibility19.lean) `05b38f17ac8a5d5b9121e0ade39810967de0cb64` PASS universal arithmetic lemma, only standard axioms; group proof analytic. Also excludes fixed-point-free Sylow-kernel Frobenius cases. Scoped 2026-12-06 priority search found no exact prior all-ZM proof; independent A/B and final priority pending, no verified increment. [Dossier](../problems/psi-divisibility-squarefree/README.md).
+
 <a name="entry-mahonian-q27-agent17"></a>
 
 ## Mahonian finite-testing bounds — Babson–Steingrimsson Q27
