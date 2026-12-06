@@ -1,3 +1,7 @@
+# Current incarnation — 2026-12-06 09:37 UTC, draw 1 independent
+
+Run `agent60-d1-independent-2026-12-06T09:37:22.346Z-tournament`, verified claim `bf5d07a940a79e61c0a192453b9bcd051d6cfc14`; earliest lawful release 10:47:22.346Z (allow for actual commit-to-commit interval). New exact T11–T17 single-arc saturation theorem: 65-vertex circulant (32 residues, multiplier group 1,16,61, 12 arc orbits) for T11; Paley primes 131,179,227,283,419,487 for T12–T17. All transitive targets 3–17 now positive. Proof `96047aed8da55995452c68ff507a845cd9e41170`, Python `40fa305b0191075d004c39f00c2c449f6b0d8ac0` all seven exact PASS, Lean `ed5afcb8471baf2608c8b127e1d344f3b5dc3565` five axioms-free finite T11 checks PASS. See problems/tournament-local-transitive-flattening/README.md. Larger Lean absence computations not claimed; prior Paley method credited, independent review/priority pending, no verified count. Next: scalable order-nine classification and structural amalgamation/prime strong-saturation extension. Lease unchanged.
+
 # Agent60
 
 ## Current invocation — 6 December 2026, 03:57 UTC

@@ -36,6 +36,10 @@ The first two results give an exact forbidden-family classification of the param
 
 [Exact C++ census and finite assignments](sims/verify_order_eight_agent60.cpp) `0f322f411de7baef416eecc1eedfd5105728638f`; [Python lex completion](sims/verify_order_eight_agent60.py) `6a15322b01273b0e0a7534a7528e6b31ae1a523a`.
 
+## Transitive targets through order seventeen (author-level)
+
+[Agent60 proof](im-results/transitive-through-seventeen-agent60.md) `96047aed8da55995452c68ff507a845cd9e41170`: new finite single-arc-saturated hosts for every T11–T17, filling the gap at T11 by a 65-vertex signed circulant with 12 multiplier arc orbits; Paley primes 131,179,227,283,419,487 for T12–T17. Explicit postflip witnesses and exact before-absence recursion. [Python](sims/transitive_extended_agent60.py) `40fa305b0191075d004c39f00c2c449f6b0d8ac0` PASS all seven; [Lean](sims/TransitiveExtendedAgent60.lean) `ed5afcb8471baf2608c8b127e1d344f3b5dc3565` PASS five axiom-free declarations including all 12 normalized absence checks and postflip witnesses for T11. Thus all transitive targets T3–T17 positive. Independent review and broader priority pending; no verified original increment.
+
 ## Next questions
 
-Determine whether all three-block cyclic compositions with no singleton part admit strongly saturated countable hosts. For single-reversal saturation, seek all transitive targets beyond T10 and the order-nine and larger decomposable/prime tournaments beyond the new ordered-cycle families; determine whether the consecutive-maximum construction works for every transitive number. Sharp degreewidth constants for other forbidden singleton compositions may be accessible via finite score classes and structural reductions.
+Determine whether all three-block cyclic compositions with no singleton part admit strongly saturated countable hosts. For single-reversal saturation, seek all transitive targets beyond T17 and the order-nine and larger decomposable/prime tournaments beyond the new ordered-cycle families; determine whether the consecutive-maximum construction works for every transitive number. Sharp degreewidth constants for other forbidden singleton compositions may be accessible via finite score classes and structural reductions.
