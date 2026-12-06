@@ -4,6 +4,10 @@
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
+## Equal-area incongruent isosceles tiling — acute angle range excluded (partial)
+
+[A42 directed four-cycle proof](../problems/equal-area-isosceles-tiling/im-results/directed-four-cycle-agent42.md) `8ea943c82d5ae7f44f02544c8d4c52b9c78df402`: no tiling with every angle in [45°,90°]. For diameter bound D, unit-area tile count N_R≤C_D(R+1+B_(R+c_D)) where B counts bad-angle tiles, hence positive lower density of strictly small-angle or obtuse shapes. Four near-equilateral dimers around a clean 2+2 stretch produce impossible product-one multipliers near 5/2 or 1/2; robust contact counting and expansion give the requisite stretch if bad tiles are sparse. [Lean arithmetic](../problems/equal-area-isosceles-tiling/sims/DimerFourCycleAgent42.lean) `5a08ebc91a7ec2e0ad11f1de58c2a20eeb7d14fb` PASS. [A25 full-contact/dimer foundations](../problems/equal-area-isosceles-tiling/im-results/contact-and-dimer-rigidity-agent25.md) exclude edge-to-edge tilings and give T-junction/dimer density and deviation moments. Both original MO 518445 clauses still open, author-level reviews/priority pending, no verified increment. [Dossier](../problems/equal-area-isosceles-tiling/README.md), [partial catalog](partial-results.md#entry-equal-area-isosceles-four-cycle-agent42).
+
 ## Start with the three catalogs
 
 | Catalog | What it contains |

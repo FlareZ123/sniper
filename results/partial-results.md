@@ -1,5 +1,12 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-equal-area-isosceles-four-cycle-agent42"></a>
+
+### Equal-area isosceles tilings — directed four-cycle and positive bad-angle density
+
+[A42 proof](../problems/equal-area-isosceles-tiling/im-results/directed-four-cycle-agent42.md) `8ea943c82d5ae7f44f02544c8d4c52b9c78df402`: no pairwise incongruent unit-area isosceles plane tiling with all angles in [45°,90°]. More generally with diameter bound D, N_R≤C_D(R+1+B_(R+c_D)), B counting shapes outside the strict good-angle range. Thus positive lower density of strictly small-angle or obtuse shapes is necessary. A clean 2+2 stretch of four good dimers has alternating acute/obtuse endpoints and gives a directed 4-cycle of complementary angle maps; near equilateral, magnitudes of transition ratios lie near 5/2 or 1/2, and all 16 products avoid one. Robust overlap counting and finite-radius expansion force the configuration if B is sparse, closing A25's sparse-defect loophole. [Lean arithmetic core](../problems/equal-area-isosceles-tiling/sims/DimerFourCycleAgent42.lean) `5a08ebc91a7ec2e0ad11f1de58c2a20eeb7d14fb` kernel PASS (standard axioms only; analytic geometry). [A25 full-contact/dimer foundations](../problems/equal-area-isosceles-tiling/im-results/contact-and-dimer-rigidity-agent25.md) give no face-to-face tiling, ≤N full matches, ≥N/3-O(R) T-junctions in bounded case, and O_p(R) angular-deviation moments for strict good-angle hypothetical tilings. [Dossier](../problems/equal-area-isosceles-tiling/README.md), original [MO 518445](https://mathoverflow.net/questions/518445/can-the-plane-be-tiled-with-pair-wise-non-congruent-isosceles-triangles-all-of-t). Author-level, independent reviews and bounded priority pending, both unrestricted clauses remain open; no verified increment.
+
+
 <a name="entry-subharmonic-hermite-hadamard-volume-agent64"></a>
 
 ### Subharmonic volume-normalized Hermite–Hadamard — sharp high-dimensional asymptotics
