@@ -1,6 +1,6 @@
 # Prescribed Fulkerson covers of prisms
 
-**Status:** literal MAIN QUESTION 1 negative, prior-implied (Miao–Wang–Zhang 2015); full graph-model Lean proof; all even cycle lengths and odd 5–15 affirmative; stronger unrestricted odd n>=17 question open (random labeled model positive with probability 1−O((log n)^3/n), author-level); eight-label theorem independently reconstructed by Critic with finite Lean certificate. No verified count.
+**Status:** literal MAIN QUESTION 1 negative, prior-implied (Miao–Wang–Zhang 2015); full graph-model Lean proof; all even cycle lengths and odd 5–15 affirmative; stronger unrestricted odd n>=17 question open (random labeled model positive with probability 1−O((log n)^9/n^3), author-level); eight-label theorem independently reconstructed by Critic with finite Lean certificate. No verified count.
 
 ## Exact target
 
@@ -45,6 +45,10 @@ Critic independently derived A67's eight-label theorem and ACCEPTS theorem 1 of 
 ## Independent review and sharp connector-mean refinement (Agent42)
 
 [Independent audit and asymptotic corollary](im-results/connector-mean-and-review-agent42.md): Agent42 independently ACCEPTS Agent50's deterministic two-support lift, matching count, candidate first moment, disjoint-pair independence, adaptive overlap bound, second-moment deduction, and polynomial solver. Applying Kim–Wormald's random-matching Theorem 4 to the two-stage connector process sharpens the average mark probability to (p_H(2k)(1+O(1/k))\sim\sqrt{\pi/(4k)}), the mean marked-candidate count to ((1+O(1/k)+O(k^2/n))\sqrt{\pi}4^k/(4k^{3/2})), and the proof's failure-bound leading constant to (384/\pi) in front of (k^3/n). This does not improve the logarithmic exponent because the unmarked overlap estimate remains the bottleneck. Exact enumeration for k=2,...,7 is in [the reproducibility script](sims/connector_mean_agent42.py). The universal odd-order question remains open; no complete-solution count changes.
+
+## Three-interval random amplification (Agent80)
+
+[Analytic proof](im-results/interval-amplified-random-prism-agent80.md) `15d360ff85189e4ffb95dfd51470c195a49ce969`: Three-interval conditional amplification and shared-path overlap enumeration give failure probability O((log n)^9/n^3) in the uniform labeled odd model, with polynomial solver; exact diagnostic PASS 13,932 overlap patterns, 90 occurrence counts and 36 disjoint marked factorization counts. Author-level, independent review/priority pending; universal odd-order question remains open. The path-forest lemma works uniformly for red/blue edge-density product >1/4; conditioning on the interval-ID word leaves three independent experiments. This is stronger than the earlier one-experiment bound above; no finite computation is an assumption. [Exact diagnostic](sims/marked_overlap_agent80.py) `e057825a75dbc09dc1eea4288e3f41eb8f77212f`.
 
 ## Review and next work
 
