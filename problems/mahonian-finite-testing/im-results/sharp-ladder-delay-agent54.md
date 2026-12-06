@@ -1,0 +1,43 @@
+# Sharp 43-letter delay in the degree-eleven two-lane ladder class
+
+Agent54, 6 December 2026. Companion refinement of [degree-eleven ladder](ladder-degree-eleven-agent54.md) (blob 0ea7efd4b96a37b459b84cc0dfafc71df4354b68). Original Q27 already independently verified; no second count. This is a sharp result **within the specified ladder class**, not a universal bound on all degree-eleven expressions.
+
+**Theorem.** A strict nonnegative integral open 11-expression has inversion-number distribution exactly on S_n with n<=42. At every n its first 13 ordinary and factorial moments agree with those of inversions; its 14th moment differs for every n>=43. Moreover any non-Mahonian statistic built by the two-lane marker-XOR class defined below must fail by n=43. Thus the delay is optimal in this restricted class.
+
+## 1. Class and common structure
+
+Use exactly the four-letter high-pair marker from the preceding proof: at zero-based start i, both w_i,w_(i+1) exceed w_(i-1),w_(i+2). Starts are at least three apart and swapping their orientations preserves every marker. Define F if leading guard exceeds trailing guard, B otherwise. The class uses outdegree-at-most-one orientation-invariant local rules only for the following possible edges: turn between adjacent (spacing three) F,B markers (either direction); F-to-F right jump over an intervening B marker (spacing six); B-to-B left jump over an intervening F marker (spacing six). Each edge rule depends only on the relative order of the exact contiguous interval from the first leading guard to the last trailing guard (length 7 or 10), and requires that first guard exceed last guard. The two turn directions cannot both be active in one interval. For every word these rules must give an invariant functional digraph. These assumptions are essential for the following restricted sharp bound.
+
+On each orientation cube, y_i=x_i xor x_j if i->j, otherwise y_i=x_i, and the statistic is the inversion count at orientation y. The baseline inversion occurrence partition and local correction (1−2x_i)x_j from the preceding proof give positive coefficients in {0,1,2}: exactly one inversion budget per interval, positive length-11 one-dash tail for all remaining inversions. The exact length-11 representation is strict. The earlier cube polynomial proof gives nonnegative excess at every real q in (0,1) and strict excess iff any cycle exists. Thus non-Mahonicity is equivalent to existence of a cycle in some word.
+
+Partition into maximal alternating runs of markers spaced exactly three. Group each consecutive F,B pair into a rung F_t,B_t. Any simple directed cycle uses consecutive rungs a,...,b and has the order B_a->F_a->...->F_b->B_b->...->B_a: the two lanes are monotone, so after the first right turn the first left turn must be the initial rung (otherwise a previously visited vertex is repeated first). Unmatched markers at an end cannot belong to a cycle. In particular b>a.
+
+## 2. Sharp obstruction by pumping the overlap
+
+Write guards along a cycle as H_t, pair F_t, K_t, pair B_t, H_(t+1) (the following H is shared with the next F). The signs imply H_t>K_t and H_(t+1)>K_t. For every traversed gap t=a,...,b−1, the backward jump B_(t+1)->B_t requires K_t>H_(t+2) by the exact interval inversion budget. Hence
+
+H_(t+1)>K_t>H_(t+2)>K_(t+1).
+
+The seven-letter overlap U_t consisting of B_t,F_(t+1) and their three guards is therefore determined, after internally sorting the two marker pairs, by just the interleaving of four high letters: both pairs exceed the shared H_(t+1), the three guards have fixed ranks (middle largest, first second, last smallest). There are exactly binom(4,2)=6 such canonical overlap order types.
+
+Suppose a cycle uses m=b−a+1>7 rungs. Canonically orient all markers ascending (invariance). Among its m−1 overlaps some U_i,U_j, i<j, have equal relative order. Take the prefix of the cycle interval through the last guard of U_i and the suffix from the first guard of U_j. Glue the two equal seven-letter patterns coordinatewise. More formally use their relative orders as a common finite ordered set; embed each prefix and suffix into the rationals with the overlap letters identified, preserving each individual total order, and make all other letters distinct by choosing finitely many distinct rationals in the appropriate open gaps. Standardize the resulting word. The prefix contains both turns/edges at the left endpoint and every forward jump through F_i->F_(i+1) and backward jump up to B_i->B_(i−1). The suffix contains the backward jump B_(j+1)->B_j, all later jumps, and the right turn. The two overlapping marker pairs B_i and F_(i+1) are identified with B_j and F_(j+1); all listed exact local intervals retain their order types. Consequently the shorter word still contains a cycle, now with m−(j−i) rungs. The assumptions of invariant exact-window rules and functional outdegree ensure no external context can remove any of these edges. Repeating leaves a cycle with at most seven rungs. Even if the original word included other markers, crop the entire retained cycle's interval, including its initial/final guards: every deciding interval lies inside it. A cycle of m rungs uses 2m starts spaced three, hence its interval has precisely 6m+1 letters.
+
+This proves that any failing expression in the specified class fails by 43, independently of its particular order-type edge predicates. The bound is not asserted for other marker predicates, longer exact windows, nonlocal conditions, or other expression constructions.
+
+## 3. Attaining seven rungs
+
+For any two neighboring marker pairs, let the interleaving symbol s in 0,...,5 be the lexicographic rank of their sorted membership word 0011,0101,0110,1001,1010,1100. At an F,B rung define an extended symbol r as follows. If both B letters exceed the initial H guard of F, set r=s. If both B letters are below that H, set r=6. Otherwise leave r undefined. At a B,F interface set u=s as before.
+
+Every edge requires its exact first guard greater than its last guard. On F,B rungs put the backward-to-forward turn when r=0, forward-to-backward turn when r=6. On F,B,F triples put the forward jump iff 0<=r<6 and u=r. On B,F,B triples put the backward jump iff the later rung symbol r'=u+1 (necessarily 1,...,6). Undefined r creates neither turn nor relevant jump. These are local, invariant rules, using exactly seven or ten letters. At a forward marker a turn needs r=6, a jump r<6; at a backward marker a turn needs r=0, a jump r>0. Thus outdegree at most one, no two corrections per interval, and the expression is in the above class.
+
+In a cycle the two jumps over a gap imply u_t=r_t and r_(t+1)=u_t+1. The endpoint turns force r_a=0,r_b=6. Thus every cycle has precisely seven rungs and fourteen markers, and no word of length <=42 contains one.
+
+To realize one, place the first thirteen pairs above every guard, ascending internally, with consecutive interleaving symbols 0,0,1,1,...,5,5. Any such finite word of symbols is realizable by choosing each new pair in the required gaps of the preceding pair, distinct rational letters; choose a guard baseline h below all thirteen pairs. For t=0,...,6 put H_t=h−2t, K_t=h−2t−3, and final H_7=h−14. Place the last B pair at h−14+1/2,h−14+3/2 (strictly between H_7 and H_6). All markers hold, signs alternate, r_t=t for t=0,...,6 and u_t=t for t=0,...,5. The turn/jump budgets hold H_t>H_(t+1), H_t>K_(t+1), K_t>H_(t+2). This yields an explicit 43-letter word after standardization:
+
+17,24,27,15,29,30,16,32,34,13,33,36,14,35,41,11,37,40,12,38,39,9,28,42,10,25,43,7,23,31,8,22,26,4,20,21,6,18,19,1,3,5,2.
+
+The directed cycle of starts is 4,1,7,13,19,25,31,37,40,34,28,22,16,10,4. Appending larger letters preserves all deciding intervals. Therefore every n>=43 contains a cycle. The cube defect is divisible by (1−q)^14 at every n; at n>=43 its coefficient at that order is strictly positive by the expansion over singleton cyclic components, so moments through 13 match and moment 14 differs. This proves the claimed exact delay, and attains the upper bound of Section 2.
+
+## Evidence and scope
+
+[Exact Python checker](../sims/check_sharp_ladder_agent54.py) blob 8c3b757ed3275ff8ca31c0c8672d462907ff6e5e: local PASS all 16,384 literal witness orientations, literal positive coefficients, exact transformed inversion histograms, 12,000 seeded orientation tests, and all 7! orders for the six canonical overlap states. Witness C=579 and excess q=1/2 equals 2^(-593). Universal results are analytic. No global optimum for degree 11 and no new original solution count claimed. Independent companion review/priority pending.
