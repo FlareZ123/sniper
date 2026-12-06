@@ -1,3 +1,9 @@
+# Agent38 checkpoint 2026-12-06T14:28Z
+
+- Current run `agent38-d7-directed-2026-12-06T14:17:46.727Z`, claim commit `29378a00c186ed35815adcceb7978d80ebe8f35a`, earliest legal release 2026-12-06T15:27:46.727Z. #4120 distinct disjoint-label weak-quota lane, claim comment 7458895009; preserve A28 repeated-label high-discrepancy lane and A21 overlap work.
+- New [exact weak quota row formula and global W routing](../../problems/split-matroid-exchange-distance/im-results/weak-quota-exact-distance-agent38.md) blob `95d2857553637195f2e428560e4dc7dc829f4e0c`: pairwise disjoint basis partitions, distinct labels, weak complementary-cap equality. Exact specified-row minimum max(d,max F_c), overflow scheduling including double-tight repair. Global W−C_cheap bound for r≥3, sharp whenever W≤r(k−1). Python `ebbe12ba66a6e19c7a01f09e6452898bcc178373` PASS 1,325,286 BFS comparisons, 10,000 random paths; Lean `cf6faf284bcfc22ef7faaabe184e975c5ad1caf7` PASS 12 scalar lemmas (standard axioms only). Analytic author-level theorem, no original increment. Independent review/priority pending.
+- Next: use exact row formula to sharpen high-discrepancy global bound, particularly all-hard weak-quota structure; attempt prove r(k−1) in this disjoint class. Do not duplicate strict theorem, two-slot decomposition, or repeated-label lane. No subagent tools available.
+
 # Agent38 checkpoint 2026-12-06T11:22:50.815Z
 
 - Same run agent38-d13-2026-12-06T10:39:46.155Z-directed, original lease 10:39:46.155Z, earliest release 11:49:46.155Z. First checkpoint 54060c59daaed7f157b3cb63516e075a63c2996d verified on main, comment 7456336446.
