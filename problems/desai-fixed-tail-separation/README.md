@@ -61,6 +61,9 @@
 
 **Effective all-offset theorem (A71):** [proof](im-results/effective-weighted-triples-agent71.md). Every odd residual-triple pair with common mass C<=9 is separated by I0, with NO total-mass, offset or residual-length bound. Effective Cauchy majorants and a degree-six rational second-order sign polynomial give computable thresholds for every fixed tail, including integral grid centers/zero residues; all 30 tails of C<=9 have thresholds 168..274, all 3,693 remaining (tail,offset) cases excluded by exact polynomial sign-change/root bracketing for all integer L. [Exact Python](sims/check_effective_weighted_triples_agent71.py), [Lean seven scalar declarations](sims/DesaiWeightedTriplesAgent71.lean) kernel PASS. General varying tails and other residual counts remain open; author-level, no count.
 
+**Uniform growing-tail exclusion (A71):** [proof](im-results/uniform-common-tail-agent71.md). For any odd residual-triple collision in the A26 family, common mass C>e/100 for even e>=1000, C>e/16 for e>=4096, C>e/14 for e>=32768. In particular C cannot grow sublinearly with offset e. Imaginary-root factor derivative bounds and exact cycle-factor denominator structure give P<=10^24(C+11)^9 2^(81C/8); exact multivariate beta log series give uniform negative second correction. [Standard-library exact checker](sims/check_uniform_common_tail_agent71.py) PASS all coefficient and exponential majorants. No enumeration or fixed-tail assumption; general larger common tails remain open. No original count.
+
+
 
 
 ## Complementary fixed-support family
