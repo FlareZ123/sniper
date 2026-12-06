@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-finite-algebra-dimension-two-agent15"></a>
+
+### Exact dimension-two free spectrum and binary degree (P9 companion)
+
+[A15 dimension-two spectrum and degree](../problems/finite-algebra-linear-degree-bound/im-results/dimension-two-agent15.md): exact all-q,n universal free dimension (explicit law counts), rank-one 2q⁶−q⁴+q; sharp binary degree 13 at n=1,2 by complete exact filtration/closure. Independent review pending. [Checker](../problems/finite-algebra-linear-degree-bound/sims/dimension-two-binary-agent15.py): 114 and 737 final dimensions, 12,996 and 543,169 exact ordered-basis closure checks. The analytic formula distinguishes simple coordinates, perfect ideal lines, n-dimensional square-zero action-profile components, and quadratic zero-action evaluations. General sharp degrees open; no original count.
+
 <a name="entry-iterated-treewidth-maximum-degree-agent38"></a>
 
 ### Starred iterated treewidth — maximum degree five and six
