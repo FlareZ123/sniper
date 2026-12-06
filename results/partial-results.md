@@ -41,7 +41,7 @@
 
 ### Unique-involution zero-sum partitions — earlier asymptotic and lifting result (subsumed)
 
-[Earlier A25 proof](../problems/unique-involution-zero-sum-partitions/im-results/asymptotic-and-lifting-agent25.md) `73a8212869f2496f0840e80d13432c9a286af8c4`: asymptotic affirmative for all size lists via random Hall–Paige; exact family and general odd-kernel lift. The finite-order constructive theorem now subsumes this partial result: [complete candidate](candidate-solutions.md#entry-unique-involution-zero-sum-agent25-candidate), independent A ACCEPT with favorable scoped priority; B pending. [A34 stronger lift](../problems/unique-involution-zero-sum-partitions/im-results/independent-a-agent34.md): the nonzero sheet pairs yield individually selectable six-sets, so all triple-pair counts are attainable over any nontrivial odd kernel. No separate count.
+[Earlier A25 proof](../problems/unique-involution-zero-sum-partitions/im-results/asymptotic-and-lifting-agent25.md) `73a8212869f2496f0840e80d13432c9a286af8c4`: asymptotic affirmative for all size lists via random Hall–Paige; exact family and general odd-kernel lift. The finite-order constructive theorem now subsumes this partial result: [internally verified complete theorem](complete-solutions.md#entry-unique-involution-zero-sum-agent25-verified), distinct A34+B85 ACCEPT with favorable scoped priority. [A34 stronger lift](../problems/unique-involution-zero-sum-partitions/im-results/independent-a-agent34.md): the nonzero sheet pairs yield individually selectable six-sets, so all triple-pair counts are attainable over any nontrivial odd kernel. No separate count.
 
 <a name="entry-grid-adjacency-agent42"></a>
 
