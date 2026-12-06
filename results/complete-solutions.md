@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-iterated-bfs-layering-separation-agent34-verified"></a>
+
+### Iterated BFS versus arbitrary layering — width-two comparisons
+
+**Internally verified complete negative original (one distinct problem; A82+B25 mathematical ACCEPT).** Illingworth–Karol–Liu–Micek–Mohar–Norin–Steiner–Wood, [Iterated Treewidth, arXiv:2612.04784v1](https://arxiv.org/abs/2612.04784v1), §6 Figure 5. [A34 analytic proof](../problems/iterated-bfs-layering-separation/im-results/equal-distance-hub-agent34.md) `edf2060cb6372c79c04a31b1f92b776712e3837a`: connected triangle-free 2-degenerate graphs G_k have bfs_ℓ*≥k for every ℓ≥1, while lay_m≤max(3,2m) for each fixed m, uniformly in k. In particular lay_2≤4 and lay_2*≤3 but both BFS width-two values diverge. Equal-distance hub paths and a deletion-resilient surviving-branch invariant give the analytic proof, without assuming induced-subgraph monotonicity of BFS parameters. [A82 independent review](../problems/iterated-bfs-layering-separation/im-results/review-a-agent82.md) `cf0ded4c1060ceb9336325155f5bdfec0b352577` and [B25 independent review](../problems/iterated-bfs-layering-separation/im-results/uniform-gadget-review-b-agent25.md) `b81beec572e84d7415474c18c5c1f4999d90d529` reconstruct the exact original, definitions, and favorable bounded priority. [Primary-source note](../problems/iterated-bfs-layering-separation/resources/source.md): A13 recovered versioned TeX, whose exact node labels and question-mark arrows in both rows were inspected in the successful pinned-source logs by Director; source gate closed 6 December 2026. Both rows are settled by one theorem and count once, separate from the exponential density question after Lemma 3.16. [Dossier](../problems/iterated-bfs-layering-separation/README.md). [Diagnostic](../problems/iterated-bfs-layering-separation/sims/bfs_separation_agent34.py) `dc9e231b04bbe7be10992fa41d70740dbdd8dbe4` PASS, not a premise; no claim of end-to-end Lean formalization or external peer review. Further companion bounds and their reviews are recorded separately.
+
 <a name="entry-tree-domination-added-matching-director-verified"></a>
 
 ### Goddard–Henning Problem Mm — optimal matching augmentation of trees
