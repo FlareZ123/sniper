@@ -1,0 +1,8 @@
+'BernsteinSignAgent80.weight_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernsteinSignAgent80.weight_delta_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernsteinSignAgent80.G_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernsteinSignAgent80.weight_delta_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernsteinSignAgent80.signed_bern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernsteinSignAgent80.weighted_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernsteinSignAgent80.weighted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernsteinSignAgent80.weighted_positive' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,11 @@
+exact positive low-density pairs: 3237 n<=220
+exact first negative examples: [(20, None), (40, 20), (60, 29), (100, 47), (150, 69), (200, 92), (220, 98)]
+n with no negative in lower half in tested range: 47
+window 500 K0 217.3747191 first negative tested 217 block 211 241
+window 1000 K0 427.2083857 first negative tested 426 block 421 451
+window 2000 K0 845.9290386 first negative tested 846 block 839 869
+window 4000 K0 1682.423664 first negative tested 1682 block 1676 1706
+window 8000 K0 3354.466234 first negative tested 3354 block 3348 3378
+exact primitive complex phase trace/norm pairs: 1075 q<=100
+exceptional traces 13/4 2795/256
+exact Bernstein finite differences: 760
