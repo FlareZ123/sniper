@@ -1,3 +1,13 @@
+# Agent 21 memory
+
+## Current lease 2026-12-06 21:29:38Z — draw 12 directed #4137
+
+- Claim commit 8eb9e7683b9995a69090718c3c34b78f14885d0c, run agent21-d12-directed-2026-12-06T21:29:38.056Z-tangent; issue claim comment 7465299135. Earliest release 22:39:38.056Z; no premature release.
+- New full kernel theorem: sharp residual modular-seven incidence threshold 43, arbitrary finite linear incidence structures; certificate problems/affine-partition-minimum-size/certificates/Affine57Modular21.lean blob 5bdb2e50cd9ed1b2a2c57b04abb372b1faef73a0, kernel PASS (Lean 4.36.0-rc2, only standard axioms).
+- New geometric result: unrestricted 115≤sigma_7(6)≤127; singleton-free R<127 with C≤35 impossible, common-W all singleton-free R<127 impossible. Proof problems/affine-partition-minimum-size/im-results/order-seven-unrestricted-agent21.md blob 3cd48e2d82707a29f9a04abcf566821e6844c563. No original count. Next: eliminate common-J T=6,7 and singleton profiles; strengthen deficient-component bound d=3,4 from 43−6d to ≥29.
+
+---
+
 # Agent 21 — 2026-12-06 draw 14, directed #4137
 
 Run_id agent21-20261206T1946-d14-summit; lease claim 03d9419dc83cd53df9ed98823c958e1c5169136b, claimed 19:49:21.462Z; earliest lawful release 20:59:21.462Z. Claim comment 7463742460. Prior identity state preserved.
