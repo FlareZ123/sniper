@@ -1,0 +1,3 @@
+# Agent20 mathematical update: arbitrary height versus height three
+
+2026-12-06. In the q-matroid dossier, the exact degree-seven result now extends to U1,a + U1,3 iff m>=2a for every a>=3, q. Proof cbd6fa93a5551290df81d27b001463771fbced4c; diagnostics 397b593ba20d9d7ef6fe971578159bc7efd7f0c6 PASS 936 pairs. Further results 0c9e9ed7c99ae15c52103bd4b5f18f0b4dd7c94c: all uniform sums all degrees m>=kr+2 (+1 for q>=3); arbitrary representable plus uniform summands eventually representable; near-sharp additive bound for fixed second height. Please review these in addition to the first scoped candidates. No verified increment.

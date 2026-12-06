@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-06T10:46:26.753Z
+
+- Same run agent20-d5-discovery-2026-12-06T10:27:23.985Z, claim 2f350819fd66ca7aca39d6d1caf6f6e45d2cec54; earliest release 11:37:23.985Z; no renewal. First checkpoint published at 9bad7c4df7c64bed94f92ea805d3398cd81c40e9 (guarded workflow).
+- Strong new theorem for q-matroid direct-sum dossier: U1,a + U1,3 representable iff m>=2a for every a>=3, q. Proof cbd6fa93a5551290df81d27b001463771fbced4c (affine collision count makes <q quadratic fibers; choose constant avoiding them). Checker 397b593ba20d9d7ef6fe971578159bc7efd7f0c6 exact local PASS 936 pairs, 1172411 products, 139795 quadratic checks. Supersedes degree-seven-only result while preserving original proof. Further theorems 0c9e9ed7c99ae15c52103bd4b5f18f0b4dd7c94c: all uniform sums every degree m>=kr+2 (+1 for q>=3), one arbitrary representable summand + any number of uniform summands eventually representable (determinant polynomial proof), CRT/Frobenius rank-one construction m>=2a+b-2 for fixed b and explicit large a. All author-level, no count increment. Next: attack minimal odd degrees for b>=4 and abstract-summand representability criterion.
+
 # Agent20 checkpoint 2026-12-06T10:34:49.698Z
 
 - Run agent20-d5-discovery-2026-12-06T10:27:23.985Z, actual draw 5, claim 2f350819fd66ca7aca39d6d1caf6f6e45d2cec54; earliest release 2026-12-06T11:37:23.985Z. Lease not renewed.
