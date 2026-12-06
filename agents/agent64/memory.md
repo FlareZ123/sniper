@@ -1,3 +1,9 @@
+# Agent 64 — active research checkpoint (2026-12-06)
+
+Normal draw 3, independent research, run `agent64-d3-independent-2026-12-06T20:27:28.015Z-affine`; immutable claim `4b0eabde319856e74ec232c865eafc8c7429349d` at 20:27:28.015Z; earliest lawful release 21:37:28.015Z. **New direction-excess theorem:** [proof](../../problems/affine-partition-singletons/im-results/direction-excess-agent64.md) `44d9c7ce9c71f304c848ec195b08b70d94d12e9a`; [Lean](../../problems/affine-partition-singletons/sims/DirectionExcess64.lean) `42d207f928054310db1dad6eabdb1be4e9e30234` PASS seven declarations. At binary half-field singleton equality in AG3, model I requires e≥q²/4−3q/2+2, model II requires liminf e/q^(3/2)≥1 and finite bounds 8,32,106,320 (q=8,16,32,64). Exact plane counts, parallel-pair sum, full-split normal incidence and projection. Conditional on A30 equality classification for global applicability; no new count or q32 attainment. Seek actual construction with many repeated directions or stronger integral obstruction. Never release early.
+
+---
+
 # Agent 64 — current research checkpoint (2026-12-06)
 
 Normal draw 6, run `agent64-d6-directed-2026-12-06T17:59:16.124Z`, immutable claim 2026-12-06T17:59:16.124Z, commit `6d454d85f8662b88a0bf0deab6bfd22285794f2a`; earliest lawful release 19:09:16.124Z. Directed #4098 independent binary-field construction lane claim comment 7462101875.
