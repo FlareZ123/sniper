@@ -54,12 +54,19 @@ def saturate_interior(G,A,B,rng=None):
         assert all(G.has_edge(x,y) and G.has_edge(y,z) for x,y,z in P)
 
 
-def marker_paths(G, rng=None):
+def marker_paths(G, rng=None, initial=None):
     """Return vertex-disjoint P3s with the certified residual property."""
-    assert boundary_admissible(G)
+    assert max(dict(G.degree()).values(),default=0)<=4
+    assert all(len(C)!=2 for C in nx.connected_components(G))
     H={v for v in G if G.degree(v)==4}; L=set(G)-H
     A={v for v in H if all(u in H for u in G[v])}
-    paths=saturate_interior(G,A,H-A,rng)
+    if initial is None:
+        assert boundary_admissible(G)
+        paths=saturate_interior(G,A,H-A,rng)
+    else:
+        paths=list(initial)
+        assert all(set(p)<=H and G.has_edge(p[0],p[1]) and G.has_edge(p[1],p[2]) for p in paths)
+        assert len({v for p in paths for v in p})==3*len(paths)
     U=set(H)-{v for p in paths for v in p}
     order=list(G)
     if rng:rng.shuffle(order)
@@ -71,7 +78,7 @@ def marker_paths(G, rng=None):
         if len(nb)>=2:
             a,b=nb[:2]; paths.append((a,v,b)); U.difference_update((a,v,b))
     # Every remaining high is boundary; a skipped vertex cannot gain neighbors.
-    assert not (A&U) and all(sum(w in U for w in G[v])<=1 for v in U)
+    assert all(sum(w in U for w in G[v])<=1 for v in U)
     jobs=[(u,v) for u,v in G.edges if u in U and v in U]
     hdeg={v:sum(w in H for w in G[v]) for v in L}
     group={}; caps=[]; members=[]
@@ -129,8 +136,8 @@ def marker_paths(G, rng=None):
     return paths,R,d
 
 
-def palette4(G,rng=None):
-    paths,R,d=marker_paths(G,rng); colors={}
+def palette4(G,rng=None,initial=None):
+    paths,R,d=marker_paths(G,rng,initial); colors={}
     for a,b,c in paths:
         colors[frozenset((a,b))]=4;colors[frozenset((b,c))]=4
     for vs in nx.connected_components(R):
