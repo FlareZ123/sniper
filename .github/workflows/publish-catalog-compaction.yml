@@ -42,7 +42,7 @@ jobs:
           python3 - <<'PY'
           import difflib, json, os, posixpath, re, subprocess, time
           from pathlib import Path
-          from scripts.root_compaction_guard import validate_root_record, root_record_body
+          from scripts.root_compaction_guard import validate_root_record, root_record_body, root_record_heading, visible_lines
           from scripts.catalog_compaction_selection import (
               portfolio_columns, portfolio_table_rows,
               select_unchanged_compaction, select_unchanged_portfolio,
@@ -164,16 +164,19 @@ jobs:
                   canonical_anchor = re.compile(r'<a (?:name|id)="(entry-[^"]+)"></a>')
                   require(canonical_anchor.findall(old) == canonical_anchor.findall(new), "Canonical anchors changed")
                   before, after = old.splitlines(keepends=True), new.splitlines(keepends=True)
+                  before_visible, after_visible = visible_lines(before), visible_lines(after)
                   pairs = []
                   for op, i, j, k, l in difflib.SequenceMatcher(None, before, after, autojunk=False).get_opcodes():
                       if op == "equal":
                           continue
                       require(op == "replace" and j-i == l-k, "Expected one-for-one literal record replacements")
                       for offset, (a, b) in enumerate(zip(before[i:j], after[k:l])):
+                          require(before_visible[i + offset] and after_visible[k + offset],
+                                  "Compaction record is fenced or commented")
                           require(len(a.encode()) > len(b.encode()) and len(a) > 600, "Expected a shorter record")
                           if not root_synthesis:
                               require(set(link.findall(a)) <= set(link.findall(b)), "Original inline evidence link removed")
-                          require(set(pin.findall(a)) <= set(pin.findall(b)), "Original exact pin removed")
+                          require(pin.findall(a) == pin.findall(b), "Original exact pin occurrence or order changed")
                           body = root_record_body(a).strip() if root_synthesis else anchor.sub("", a).removeprefix("- ").strip()
                           # Moving a same-file fragment to a separate file changes its implicit target.
                           # The only permitted body rewrite qualifies that original catalog filename.
@@ -191,7 +194,7 @@ jobs:
                           if root_synthesis:
                               validate_root_record(before, i + offset, a, b, section, refs[0])
                               require(a not in root_details, "Duplicate root record")
-                              root_details[a] = (section, refs[0])
+                              root_details[a] = (section, refs[0], root_record_heading(before, i + offset))
                           pairs.append((a, b))
                   require(pairs, "No literal records changed")
                   edits[path] = pairs
@@ -232,7 +235,8 @@ jobs:
               elif skip_stale:
                   fresh = {path: Path(path).read_bytes().decode("utf-8") for path in edits}
                   active_edits, active_detail, skipped = select_unchanged_compaction(
-                      edits, detail, shard, fresh, root_synthesis=root_synthesis)
+                      edits, detail, shard, fresh, root_synthesis=root_synthesis,
+                      root_headings={old: info[2] for old, info in root_details.items()} if root_synthesis else None)
               if skip_stale:
                   print(f"Selected {sum(map(len, active_edits.values()))} unchanged records; skipped {len(skipped)}")
                   for path, anchor, reason in skipped:
@@ -241,9 +245,12 @@ jobs:
                   text = Path(path).read_bytes().decode("utf-8")
                   for old, new in pairs:
                       require(text.count(old) == 1, "Stale or ambiguous literal record: " + path)
-                      if root_synthesis:
+                      if not portfolio:
                           fresh_lines = text.splitlines(keepends=True)
-                          validate_root_record(fresh_lines, fresh_lines.index(old), old, new, *root_details[old])
+                          require(old in fresh_lines and visible_lines(fresh_lines)[fresh_lines.index(old)],
+                                  "Compaction record is no longer a visible whole line: " + path)
+                          if root_synthesis:
+                              validate_root_record(fresh_lines, fresh_lines.index(old), old, new, *root_details[old])
                       text = text.replace(old, new, 1)
                   Path(path).write_bytes(text.encode("utf-8"))
               if shard is not None:

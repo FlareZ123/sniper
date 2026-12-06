@@ -6,36 +6,17 @@ before selection. No writes, mathematical judgments, or research locks.
 import re
 from pathlib import PurePosixPath
 
-from .root_compaction_guard import validate_root_record
+from .root_compaction_guard import validate_root_record, visible_lines
 
 ANCHOR = re.compile(r'<a (?:name|id)="(entry-[A-Za-z0-9_-]+)"></a>')
 STANDALONE = re.compile(r'^<a name="(entry-[A-Za-z0-9_-]+)"></a>\r?$', re.M)
 HEADING = re.compile(r'^ {0,3}#{1,6} ')
-FENCE = re.compile(r'^ {0,3}(`{3,}|~{3,})')
 CATALOGS = {'results/candidate-solutions.md', 'results/partial-results.md'}
 
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
-
-
-def visible_lines(lines):
-    """Exclude fenced examples; preserve indices and literal line endings."""
-    fence = None
-    flags = []
-    for line in lines:
-        m = FENCE.match(line)
-        if fence:
-            flags.append(False)
-            if m and m[1][0] == fence[0] and len(m[1]) >= len(fence) and not line[m.end():].strip():
-                fence = None
-        elif m:
-            fence = m[1]
-            flags.append(False)
-        else:
-            flags.append(True)
-    return flags
 
 
 def catalog_owner(lines, visible, index, owner):
@@ -59,7 +40,7 @@ def catalog_owner(lines, visible, index, owner):
     return i == index and visible[index]
 
 
-def select_unchanged_compaction(edits, detail, shard, fresh, *, root_synthesis=False):
+def select_unchanged_compaction(edits, detail, shard, fresh, *, root_synthesis=False, root_headings=None):
     """Return (literal edits, pruned shard, skipped records), or fail closed.
 
     This is an opt-in replay for independently anchored records only. A stale,
@@ -84,6 +65,9 @@ def select_unchanged_compaction(edits, detail, shard, fresh, *, root_synthesis=F
     require(set(edits) == set(fresh) and bool(edits), 'Missing exact fresh canonical inputs')
     require(set(edits) == {'results/README.md'} if root_synthesis else set(edits) <= CATALOGS,
             'Unsupported replay scope')
+    if root_headings is not None:
+        require(root_synthesis and set(root_headings) == {old for pairs in edits.values() for old, _ in pairs},
+                'Expected exact prepared heading for every root record')
     ref_re = re.compile(re.escape(shard_name) + r'#(entry-[A-Za-z0-9_-]+)\)')
     selected, skipped, used, retained = {}, [], set(), set()
     for path, pairs in edits.items():
@@ -109,12 +93,13 @@ def select_unchanged_compaction(edits, detail, shard, fresh, *, root_synthesis=F
             require(root_synthesis or owner.startswith('entry-'), 'Expected catalog entry backlink')
             hits = [i for i, line in enumerate(lines) if line == old]
             if len(hits) != 1 or fresh[path].count(old) != 1 or not visible[hits[0]]:
-                skipped.append((path, anchor, 'stale, ambiguous or fenced line'))
+                skipped.append((path, anchor, 'stale, ambiguous, fenced or commented line'))
                 continue
             ix = hits[0]
             if root_synthesis:
                 try:
-                    actual = validate_root_record(lines, ix, old, new, section, anchor)
+                    actual = validate_root_record(lines, ix, old, new, section, anchor,
+                                                  None if root_headings is None else root_headings[old])
                 except ValueError:
                     skipped.append((path, anchor, 'root record no longer in its original section'))
                     continue

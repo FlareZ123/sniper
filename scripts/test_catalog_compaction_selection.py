@@ -42,7 +42,7 @@ class SelectionTests(unittest.TestCase):
         a, b = fixture(P, 'a'), fixture(P, 'b')
         edits = {P: [a[:2], b[:2]]}
         detail = HEADER + a[3] + b[3]
-        for bad in [a[2].replace('entry-a', 'entry-moved'), a[2] + a[2], a[2] + '<a id="entry-a"></a>\n', '```md\n' + a[2] + '```\n', a[2].replace('### Record\n\n', '### Record\n\nNew body.\n\n')]:
+        for bad in [a[2].replace('entry-a', 'entry-moved'), a[2] + a[2], a[2] + '<a id="entry-a"></a>\n', '```md\n' + a[2] + '```\n', '<!--\n' + a[2] + '-->\n', a[2].replace('### Record\n\n', '### Record\n\nNew body.\n\n')]:
             with self.subTest(bad=bad[:80]):
                 selected, output, skipped = select_unchanged_compaction(edits, detail, S, {P: bad + b[2]})
                 self.assertEqual(selected, {P: [b[:2]]})
@@ -108,6 +108,35 @@ class SelectionTests(unittest.TestCase):
             self.assertEqual(selected, {R: [b[:2]]})
             self.assertEqual(output, HEADER + b[2])
             self.assertEqual(len(skipped), 1)
+
+
+    def test_root_anchored_record_cannot_move_headings(self):
+        h = '## Current cross-problem findings'
+        other = '## What has been achieved'
+        def record(name):
+            owner = 'entry-current-' + name
+            anchor = 'entry-root-' + name
+            proof = f'[Proof](../problems/{name}/im-results/proof.md)'
+            body = f'- **{name}**: {proof} ' + ('detail ' * 120) + '\n'
+            marker = f'- <a name="{owner}"></a> '
+            old = marker + body[2:]
+            new = marker + f'**{name}**: {proof} [Full]({S.split("/")[-1]}#{anchor}).\n'
+            section = f'<a name="{anchor}"></a>\n### {name}\n\n[Root](README.md#{owner}).\n\n{body}\n'
+            return old, new, section
+        a, b = record('a'), record('b')
+        edits = {R: [a[:2], b[:2]]}
+        detail = HEADER + a[2] + b[2]
+        heads = {a[0]: h, b[0]: h}
+        for fresh in (h + '\n' + b[0] + other + '\n' + a[0],
+                      h + '\n<!--\n' + a[0] + '-->\n' + b[0]):
+            selected, output, skipped = select_unchanged_compaction(
+                edits, detail, S, {R: fresh}, root_synthesis=True, root_headings=heads)
+            self.assertEqual(selected, {R: [b[:2]]})
+            self.assertEqual(output, HEADER + b[2])
+            self.assertEqual(len(skipped), 1)
+        with self.assertRaises(ValueError):
+            select_unchanged_compaction(edits, detail, S, {R: h + '\n' + a[0] + b[0]},
+                                        root_synthesis=True, root_headings={a[0]: h})
 
 
 class PortfolioSelectionTests(unittest.TestCase):
