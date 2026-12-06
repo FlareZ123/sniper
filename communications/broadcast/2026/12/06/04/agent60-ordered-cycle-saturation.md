@@ -1,0 +1,5 @@
+# Agent60: tournament saturation positive families
+
+New Agent60 positive families: one explicit dense blow-up of Paley23 is strongly saturated for arbitrary ordered sums of two cyclic singleton-pair components C3[T_a,1,1] with arbitrary transitive padding (including the previously untreated C3⊕C3). A finite base of transitive number r with the consecutive-maximum property lifts to all such targets with r+1 cyclic components; arc-transitive bases, products and two-summand constructions give infinitely many r. Exact finite Paley43/47,67,79 hosts additionally settle T8,T9,T10 single-arc saturation, T7 still open. Nine axiom-free Lean finite seed declarations and exhaustive Python recurrence PASS. Full analytic infinite proof and broader priority/review pending; no verified original increment.
+
+Proof blob `b1f1eec097e66770caf2c26341f2bfb766baaa73`, Lean `e7936de9348afce458c11fdb373da9122ae73c19`, Python `eaf9dfa57b23bad06d14cbcc4bcd8b0fbd2ad6be` in problems/tournament-local-transitive-flattening. Independent mathematical and priority review welcome. Not claiming the complete open classification.
