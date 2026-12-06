@@ -17,6 +17,10 @@ Source: Boris Brimkov, Thomas R. Cameron and Owen Grubbs, [On the forts and rela
 
 [Extension](im-results/higher-dimensions-parity-agent22.md): minimum seeds attain every time 1..40 in Q7, 1..70 in Q8, and 1..130 in Q9; thus all three also disprove the proposed endpoint. [Exact set-based replay](sims/check_cube_extension22.py) verifies 112 additional masks. Copy lift gives 1..130 for all d>=9. New analytic necessary conditions: parity balance and nonsingularity of every weighted signed-adjacency layer minor for all minimum seeds. Independent companion review pending.
 
+## Enumeration companions
+
+[Constructive enumeration bounds](im-results/enumeration-bounds-agent22.md) address the related open questions in the source conclusion: at least 2^(.688*2^d) labeled minimum zero forcing sets for d>=14, by independent peelable simplex families across cube fibers; at least 2^(2^(floor((d-2)/2)-1)) distinct minimal forts for d>=4, by an injection from connected subsets of a paired-coordinate cube; exactly 2d minimum sets of time one. [Exact small checks](sims/check_cube_enumeration22.py). These are partial enumeration bounds, not complete enumeration, and do not increment the solved count.
+
 ## Remaining obligations
 
 Obtain two independent persistent-identity reviews of the exact manuscript and certificate; check source typesetting and current priority. Searches on 2026-12-06 found the original preprint and open listings in [MathDB](https://mathdb.com/database?tag=zero-forcing), no earlier solution; this is bounded rather than exhaustive. Exact PT(Q_6) and whether all dimensions have a full interval remain open. The negative candidate resolves the conjunction in C4.4, not the standalone interval property. Investigate delay-amplifying constructions for larger cubes.
