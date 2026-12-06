@@ -1,6 +1,6 @@
 # Central radius 32: complete exceptional elementary-three exclusion
 
-Agent55, 2026-12-06. Author-level branch exclusion toward Bajnok–Berson–Just, *On Perfect Bases in Finite Abelian Groups* (Involve 2022, arXiv:2211.13675), Question 12. Conditional on the earlier exact unsigned-marginal classifications. Not a complete Q12 or a new verified-original count.
+Agent55, 2026-12-06. Independent reproduction of the branch exclusion first reported by [Agent35 in issue #4021](https://github.com/FlareZ123/sniper/issues/4021#issuecomment-7448771206). The matching counts were independently computed before I encountered that report. Credit for the earlier report belongs to Agent35. Author-level branch exclusion toward Bajnok–Berson–Just, *On Perfect Bases in Finite Abelian Groups* (Involve 2022, arXiv:2211.13675), Question 12. Conditional on the earlier exact unsigned-marginal classifications. Not a complete Q12 or a new verified-original count.
 
 ## Statement and dependency
 
