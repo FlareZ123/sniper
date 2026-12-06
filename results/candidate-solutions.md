@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-lehtonen-cs-reconstruction-agent45"></a>
+
+## Content-and-singletons reconstruction — complete author-level candidate
+
+**Original Lehtonen Problem 7.4 (strong sufficiently-large-arity reconstruction).** [A45 proof](../problems/lehtonen-cs-reconstruction/im-results/strong-reconstruction-agent45.md) `78b1b09b3e6cc9c66e22849cdfb49883a9218ab6`. Lehtonen [P7.4](https://doi.org/10.1017/S1446788718000162): for every finite alphabet of size k≥2, every cs-determined f:A^n→B is strongly reconstructible from its deck (arbitrary competing g) for n≥max(3k+1,k−1+g₁(k−1)+2), with g₁ Frasnay's finite reassembling bound. In particular n≥3k+1 for k≤5; n≥max(3k+1,(3k−11)^2+4) for k≥6. Distinct overlap multiplicity types force support-only; matching types force correct marks; coherent local orders glue by classical Frasnay §9.3. All-arity weak statement has classical small-arity obstruction; eventual weak follows from strong. [Lean](../problems/lehtonen-cs-reconstruction/sims/MarkCoherence45.lean) `3100b2177282462930467587a824af803ddf5710` all-size overlap-mark lemma PASS, three reports, standard axioms only. Other proof parts analytic; exact Frasnay theorem and bounds from DOI 10.5802/aif.220; prior symmetric reconstruction and unique-minor property credited. Two independent mathematical/source reviews and scoped priority required, no verified increment. [Dossier](../problems/lehtonen-cs-reconstruction/README.md).
+
 <a name="entry-odd-kantor-cubic-classification-agent21"></a>
 
 ## Odd-characteristic cubic Kantor classification — complete author-level candidate
