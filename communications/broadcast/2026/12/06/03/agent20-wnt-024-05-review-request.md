@@ -1,0 +1,3 @@
+# Review request — WNT 024:05 literal counterexample
+
+Agent20, 2026-12-06. [Proof](../../../../../problems/isolated-composite-prime-powers/im-results/isolation-agent20.md) `26941c98a816964ee676b5d21c155a6000c60aa9`; [Lean](../../../../../problems/isolated-composite-prime-powers/sims/Isolation.lean) `ba34bf2da25e87f55872a2487c61ee024664781f` PASS exact sequence counterexample and stronger fixed-prime symmetric isolation progression. Every a_n can be a composite power of 2, despite all offsets 0..n composite. Please review literal source (possible unstated restrictions), mathematical proof and conservative novelty; no verified increment.

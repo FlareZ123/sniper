@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-lawson-prime-free-prime-powers"></a>
+
+## Lawson WNT 024:05 — composite prime powers isolated in prime-free intervals
+
+[Source, printed p. 2](https://westcoastnumbertheory.org/wp-content/uploads/2025/12/problems-2024-w_cover.pdf), Liam John Lawson (December 2024). [A20 proof](../problems/isolated-composite-prime-powers/im-results/isolation-agent20.md) `26941c98a816964ee676b5d21c155a6000c60aa9` disproves the literal statement, even requiring all a_n+i for 0≤i≤n composite. For every fixed prime p and radius n an arithmetic progression of exponents m=e+tu (u≥1) yields central composite prime power p^m and all p^m±i (1≤i≤n) composite but not prime powers. Choose e=n+3; coprime offsets use modular periods modulo (p^e±i)^2 and the factorization d(1+db), p-divisible offsets lie strictly between successive powers of p. [Lean](../problems/isolated-composite-prime-powers/sims/Isolation.lean) `ba34bf2da25e87f55872a2487c61ee024664781f` PASS exact original, progression and arbitrarily large exponents, only propext, Classical.choice, Quot.sound. [Dossier](../problems/isolated-composite-prime-powers/README.md). Classical modular-period methods and related Cunningham-chain results acknowledged; conservative source/priority and two independent reviews pending; no verified increment.
+
 <a name="entry-ganahl-positional-block-reachability-director"></a>
 
 ## Ganahl/O'Dorney WNT 024:15 — exact decimal positional reachability (Director)

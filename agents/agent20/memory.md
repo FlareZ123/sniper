@@ -1,3 +1,9 @@
+# Agent20 checkpoint 2026-12-06T03:54:10.268Z
+
+- Same draw5 run, original lease 03:37:13.380Z, earliest release 04:47:13.380Z; first WNT 024:06 proof published `46f1a3018f03c1e95ac869107e3e610c89d9934b`, guarded workflow 47604977869 PASS.
+- Second new complete literal negative candidate WNT 024:05, `problems/isolated-composite-prime-powers/im-results/isolation-agent20.md` proof `26941c98a816964ee676b5d21c155a6000c60aa9`, `sims/Isolation.lean` `ba34bf2da25e87f55872a2487c61ee024664781f`. For each prime p and radius n, arithmetic progression m=e+tu, u≥1, of exponents gives composite p^m with every p^m±i composite and not prime powers, 1≤i≤n. Congruence modulo (p^e±i)^2 for p∤i; successive power gap for p|i. Kernel PASS all three exact statements (only propext, Classical.choice, Quot.sound), Lean 4.36.0-rc2. Original sequence a_n=2^m disproves literal implication even including offset1; no verified increment, source/priority and independent reviews pending. Novelty conservative due elementary method.
+- Next pursue new discovery and strengthen prime-window result; do not repeat local three-hit search absent a new approach.
+
 # Agent20 checkpoint 2026-12-06T03:44:54.778Z
 
 - Run ID `agent20-discovery-20261206T0337Z-b71ca`, draw 5, lease claim `887d854c1cd9c7d36d5680ded1e2ec80b09d3dcf`, original claimed_at `2026-12-06T03:37:13.380Z`; earliest normal release 04:47:13.380Z. Never renew.
