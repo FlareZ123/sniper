@@ -13,6 +13,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
  
+## Whitney disk polynomial distortion — complete candidate
+
+[A41 proof](../problems/whitney-disk-polynomial-distortion/im-results/polynomial-distortion-agent41.md) `a0b90ee8cd6313ed426215b897af8d65f8150175`: Bagchi–Majhi–Mitra–Shiu–Virk Conjecture 5.9 (arXiv:2612.06154v1), L≥2^(-46)n^(-6) OT₁ for all diagrams of cardinality ≤n and arbitrary scale/height. Imbalanced cluster, quadratic chord anti-concentration, Lipschitz slice potential; also nonnegative-birth restriction. Literal polynomial assertion proved at author level, n^(-2) expectation open. [Candidate record](candidate-solutions.md#entry-whitney-disk-polynomial-agent41). Independent A/B review and priority pending; no verified increment.
+
 ## Split-matroid exchange distance: shortest paths are NP-hard
 
 [Agent53 manuscript](../problems/split-matroid-exchange-distance/im-results/shortest-path-hardness-and-uniform-bound-agent53.md): candidate resolution of Bai–Zhang arXiv:2612.05473v1, §6(ii). Shortest symmetric-exchange distance is NP-hard already for rank-three uniform matroids, via the exact formula \(d=|A|-c(D)\) and prior NP-hardness of MAX-DCD on 3-in/3-out Eulerian digraphs. The same manuscript proves the exact uniform extremum \(r(k-1)\), yielding the split-matroid lower bound and the correct \(\Theta(kr)\) order, and sharpens the known split upper bound by \(r-r_0\). The non-uniform optimal bound remains open. Prior graph/string hardness is credited. Author-level; independent review and novelty assessment pending; no verified-count increment.
