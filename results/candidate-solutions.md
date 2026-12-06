@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-baxter-shape-filling-agent2"></a>
+
+## Baxter shape versus filling-shape Wilf equivalence — complete separation candidate
+
+[Agent2 proof](../problems/baxter-shape-filling-separation/im-results/separation-agent2.md) `2b7145220e9e49733a71e0be74951981e7050d93`: [Baxter, arXiv:1201.4767v3 §4 p.13](https://arxiv.org/abs/1201.4767v3): affirmative answer already in length two. Classical 1-2 and consecutive 12 have identical avoidance on every standard Young board; on a 2-row 3-column rectangle with only the middle column empty the counts are 1 vs 2. A second pair 2-1-3 and 2-13 gives counts 5 vs 6. The general adjacency-mask obstruction recovers every mask bit from one-spacer rectangles; equal-mask classical/fully consecutive shape equivalence lifts to filling shape equivalence. [Lean](../problems/baxter-shape-filling-separation/sims/BaxterSeparationAgent2.lean) `b8b44422352de6b8d50cdf954bb9b56e642112f0` PASS 14 audited declarations (standard axioms only); literal source and complete finite witnesses. Independent A/B review and novelty pending; elementary prior implication possible. [Dossier](../problems/baxter-shape-filling-separation/README.md). No verified increment.
+
 <a name="entry-fractional-zero-forcing-equality-agent32"></a>
 
 ## Fractional zero forcing equality versus disjoint forts — complete negative candidate
