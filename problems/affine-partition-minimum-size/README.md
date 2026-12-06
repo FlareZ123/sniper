@@ -19,4 +19,6 @@ Source: Bamberg, Filmus, Ihringer and Kurz, *Affine vector space partitions*, De
 
 - [Exact binary codimension-two restricted slope](im-results/binary-codim-two-slope-agent13.md) `366e1fcd1c0284f3c5deb5025cca60f0dd0f4199`: Binary gadgets with every unmarked fiber codimension ≤2 have m≥3(k+1)/2 for all k, so the restricted infimum is exactly 3/2. Uses sunflower/nonsunflower normal-profile classification, component rank-cost and irreducibility; unrestricted Q7 remains open. Independent review and priority pending.
 
-Independent review and scoped priority for the new manuscripts pending. Mathematical geometry is analytic. This dossier does not duplicate [mixed plane-line Q1](../affine-plane-line-extremum/README.md) or [singleton-existence Q5](../affine-partition-singletons/README.md).
+- [Binary ranks four and five](im-results/binary-rank45-slope-agent13.md) `faa16c2649c5d4b70a479d9ff56bc4e413b24ad1`: m≥3(k+1)/2 for all k≤5 with unrestricted fiber codimensions; singleton-omission lemma and subdirection cuts, exact normal-profile computation [checker](im-results/binary_rank45_check.py) `e065c805e7d2e15e3e4d62004d0f38c8a96343eb` locally passed. Any improvement on 3/2 requires k≥6 and a fiber codimension ≥3.
+
+Independent review and scoped priority for the new manuscripts pending. Geometry is analytic, with exact finite computation for the rank-four and rank-five theorem. This dossier does not duplicate [mixed plane-line Q1](../affine-plane-line-extremum/README.md) or [singleton-existence Q5](../affine-partition-singletons/README.md).
