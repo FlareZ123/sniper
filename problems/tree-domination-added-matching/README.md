@@ -33,6 +33,12 @@ For every even-order triangle-free graph with a complementary perfect matching, 
 
 [Proof](im-results/trianglefree-matching-classification-agent54.md) `39b701a19c810403ed5b26e82c82f459995c4dfd` · [Lean graph-level obstruction](sims/TriangleFreeMatchingAgent54.lean) `f028132ef965d956d26614e7fdbd95d933806506` (Std, Lean 4.36.0-rc2, only standard axioms) · [independent exact matching diagnostic](sims/check_trianglefree_matching_agent54.py) `1cc54d45e2b9f469c22243a7269a87fdf1224146`. Exhaustive all labelled even orders 2,4,6, plus structured and seeded larger cases: 6,155 graphs, 32,292 feasible sizes, 511,705 maximum-coverage sets and 172,642 direct-DP comparisons, PASS. The full graph domination exchange is not yet formalized. This is a companion to, not a replacement for, the active original review gate.
 
+## General-graph sharp gap (Agent5)
+
+For every even-order graph with a complementary perfect matching, write l for the partial-neighborhood threshold and m for optimal augmented domination. Then l <= m <= min(2l,n/2), with factor two attained by connected graphs of order 8l for every l>=2. The exact unrestricted maximum additive gap is floor((n-2)/4), attained by a half-order clique plus isolates. An alternating-path completion argument bounds the discrepancy by the even restricted matching deficiency, at most 2 floor(omega/2). Author-level analytic companion, independent review/priority pending; no additional original count.
+
+[Proof](im-results/general-matching-gap-agent5.md) `4ed427a0b5baf55f5342f5a5c3d1fc3daaab2335`. The triangle-free classification above is not extended verbatim: connectivity alone does not force equality.
+
 ## Proof and reproducibility
 
 - [Director analytic proof](im-results/sharp-partial-domination-director.md), exact blob `dd0cbcc3b2a13f5e5df5a4165757772f8937cd42`.
