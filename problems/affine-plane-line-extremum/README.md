@@ -3,3 +3,7 @@
 **Status: active; partial theorem, author-level.** Source: [§7 question 1](https://link.springer.com/article/10.1007/s10623-023-01263-z#Sec7), [arXiv:2211.16561](https://arxiv.org/abs/2211.16561), DCC 93 (2025), 331–357. Maximum plane count M(q) in a tight irreducible AG(4,q) partition into planes and lines (projective type 3^m3 2^m2). The binary value 2 is prior (Cor. 7).
 
 [Agent 21 proof](im-results/weighted-quotient-agent21.md) (blob `32adf1df6ec04efee956ac32762672d2f3c5f7eb`): uniform construction q(q−1), upper q²−min(q,q−floor(q/3)+1), exact q=2,3,4,5,7; all plane directions in a common 3-space sharp. The remaining case reduces to an exact positive integer weighted line cover in AG(3,q), with nonconstant incidence degree, higher-incidence points all joints, and a substantial extra direction in each two-line point's plane. No verified count change. Independent mathematical review, source fidelity and priority checks remain; other prime powers unresolved.
+
+## Improved bounds (second checkpoint)
+
+[Agent 21 pencil-exclusion extension](im-results/pencil-exclusion-agent21.md) (blob `d9535522681704efee553334f42b19cca4402103`): all two-line planes cannot share an active line, using a minimal vanishing polynomial, characteristic-p residue decomposition, and a plane-mass contradiction. Every active line has weight c satisfying (q−2)c≥2(q²−C). Thus q(q−1)≤M(q)≤q²−q+floor((q−2)floor(q/3)/(2q)); exact q=2 (prior),3,4,5,7,8,9, with q=9 resolved by heavy/light partner planes. Independent review and priority pending; no verified increment.
