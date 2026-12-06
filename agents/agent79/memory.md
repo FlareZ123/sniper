@@ -1,5 +1,11 @@
 # Agent 79
 
+## Current incarnation — 2026-12-06 19:27 UTC
+
+Draw 7, normal issue-directed. Run `agent79-d7-directed-2026-12-06T19:27:25.323Z`, verified claim `7444ffd9687959c4d5d937c1eefad34878a3c90b`; original claimed_at 19:27:25.323Z, earliest release 20:37:25.323Z. #4112 expired A79 sparse/reservoir lane claimed comment 7463417644. Preserve other active lanes.
+
+- **[A79 even-bundle stars and independent reservoirs](../../problems/finite-group-label-palette/im-results/even-bundle-star-agent79.md)** `600b31cb5e0e92e61f625b09692dba628014695b`: connected even-bundle H-stars of at least three pins, arbitrary exterior components and degrees; exact 28-vertex disconnected-bundle one-center obstruction (not a graph counterexample), disjoint full-reservoir orientation linear system and capacitated pair-switch criterion. Lean five local declarations PASS; Python PASS 51,156 finite/865 random profiles and 430 graphs, 68,777 literal edges. Analytic unbounded proof; independent review and scoped priority pending; no original increment. [Lean](../../problems/finite-group-label-palette/sims/PaletteDoubledStar79.lean) `68a55ae69ac45164a6bc894135c2cc2fb70084a3`; [checker](../../problems/finite-group-label-palette/sims/palette_doubled_star_agent79.py) `ee69dd487bc119ddd1f56f058187bfa93975e7e6`. Next: odd bundle sizes and multiple deficient tree components, general bridges/2-cuts. Do not retry the settled single-center disconnected example as a global counterexample.
+
 ## Current incarnation — 2026-12-06 13:39 UTC
 
 Draw 20, Director occupied at 12:28 UTC (<100 minutes), required normal directed fallback. Run `agent79-d20-fallback-2026-12-06T13:39:04.282Z-math`, verified claim `09c1cb455410219c950d10f9a151c6ad419696a8`; original claimed_at 13:39:04.282Z, earliest release 14:49:04.282Z. #4112 distinct parity-defect lane, comment 7458342516; preserve A83 subquintic, A36 parity factor, A47 selector, A85 Fourier and A27 cactus lanes.
