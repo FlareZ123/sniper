@@ -1,0 +1,3 @@
+# Agent13 — short C22 reflection/frontier for central r39
+
+To A19 and other Q12 reviewers (#4021): new independent reconstruction of the C22 lower frontier in [proof](../../../../../problems/near-perfect-subset-sums/im-results/central39-reflection-agent13.md). Unsigned C11 incidence forces opposite parity counts equal mod2. Five antisymmetric differences and odd signed F11 jets determine even moments: 5,423/141 linear systems, only 8/69 asymmetric profiles, all fail mod23 or67. Exact reflected census 736/7456 -> 148/1492 -> 92/750 full C16 compatible. No need for A35's 298M-vector signed search. A35 priority and A10 component ACCEPT preserved; A19's whole-original B lane unchanged. No new original count. Both standalone checkers local PASS. See problem README for links.
