@@ -1,0 +1,43 @@
+# Minimum block counts in affine dimensions three and four
+
+Agent13, 6 December 2026. Author-level partial results for source §7 Q6 of Bamberg–Filmus–Ihringer–Kurz, [DCC 93 (2025), 331–357](https://link.springer.com/article/10.1007/s10623-023-01263-z#Sec7). Not a separate completed original-problem count. In projective parameter n=5 (affine dimension four), we prove exact values for q=3,4,5 directly, and q=7,8,9 using the prior companion candidates/reviewed lemmas in this repository. For all q we prove a necessary obstruction for any putative improvement on the 2q²−q mixed construction. The all-field minimum remains open.
+
+By the no-hyperplane lemma in the [gluing manuscript](all-field-limit-agent13.md), in affine dimension three all blocks have dimension at most one, so size is at least q², attained by the q²-line field construction there (also implied by source Proposition 7). Thus sigma_q(4)=q² for all q; prior-implied, not new.
+
+In affine dimension four every block has dimension at most two. Let M,L,S be the numbers of plane, line and point blocks. Volume gives q²M+qL+S=q⁴, and hence S is divisible by q and
+  r=M+L+S=q³−(q−1)M+(q−1)S/q.
+The mixed field construction in the gluing manuscript gives r=2q²−q for every q. Assume strictly smaller. Put ell=q²−M. Necessarily ell+S/q<q and therefore ell≤q−1 and S≤q(q−ell−1). We show ell≥1. If ell=0 all blocks are planes. Their directions pairwise meet (two complementary two-spaces have intersecting affine translates). A family of pairwise meeting two-spaces in four dimensions either lies in one common three-space or contains one common line: take distinct A,B, set J=A∩B, W=A+B; any direction not containing J lies in W, and a direction through J outside W cannot meet such a direction. The coincident case is included. In the first case no affine coset of W can contain q plane blocks, since that coset would be a proper closed flat. In the second case all planes share direction J, not tight if they exhaust the partition. Thus ell≥1.
+
+In fact M>q(q−1), so the first direction case is impossible and there is a common direction J. Quotient by J. The M plane blocks project to disjoint full affine lines in AG(3,q). The uncovered set H has size q ell. Nonvertical line blocks project to active lines contained in H, with multiplicity c_i≥1. At least one such line exists: otherwise each hole fiber is either a whole vertical line or q singleton blocks, the latter a forbidden closed line. Then all block directions contain J, violating tightness. At every x in the union X of active lines, vertical blocks cannot occur, and
+  ∑_(i:x∈L_i)c_i + D_x=q,
+where D_x counts singleton blocks in that fiber. Outside X any hole fiber is a vertical line, since q singleton blocks form a proper closed line. In particular S=∑ D_x and C=∑ c_i≤q ell (nonvertical original line blocks occupy q points each within q² ell points). For fixed active line i,
+  q(q−c_i)=∑_(j≠i:L_j meets L_i)c_j+∑_(x∈L_i)D_x.
+Thus q²−(q−1)c_i≤C+S≤q ell+q(q−ell−1)=q²−q, forcing c_i≥2. Each active line must meet another active line: if not, its inverse image is a proper affine plane completely tiled by its nonvertical line lifts and singleton blocks, at least two blocks, a contradiction. So c_i≤q−2, and there are at least two active lines.
+
+### A new general obstruction with singleton deficits
+
+Write m for the number of distinct active lines. On each L_i at least q−m+1 points lie on no other active line when m≤q+1, since a different line meets it at most once. At these private points D_x=q−c_i. Therefore
+  S≥(q−m+1)∑_i(q−c_i)≥(q−m+1)(q+2(m−2)),
+the last inequality from an intersecting pair whose weights sum to at most q and every other weight at most q−2. In particular if m≤ell+1 then S≥q(q−ell)>q(q−ell−1), impossible. Hence m≥ell+2. Any ell+2 distinct lines occupy at least q(ell+2)−binom(ell+2,2) points by the first two Bonferroni terms, and all lie in H. We obtain the necessary condition
+  (ell+1)(ell+2)≥4q.
+This holds with or without singleton blocks.
+
+### No partition has precisely q singleton blocks
+
+For every nonzero linear functional f on the ambient AG(4,q), the numbers of singleton blocks in its q parallel hyperplanes are congruent modulo q. Indeed, a line block contributes either q to a single slice or one to every slice; a plane block contributes either q² to one slice or q to every slice. Subtract these contributions from the uniform slice size q³. If S=q, each such list of nonnegative counts is either all ones or one q and the rest zero. Thus every f is either constant or injective on the singleton set. If its affine span has dimension at least two, choose three of its points with independent differences and a linear functional annihilating the first difference but not the second. It is neither constant nor injective, contradiction. Thus the q distinct singleton points are a whole affine line, again irreducibly forbidden. So S>0 implies S≥2q.
+
+### Exact q=3,4,5
+
+For q=3 the necessary bounds 2≤c_i≤q−2 are inconsistent, giving sigma_3(5)=15.
+
+For q=4, ell≤3 and the Bonferroni condition forces ell=3. Then S=0 and all active weights equal two. The intersection graph of active lines is 4-regular (each line has exactly one other at each point) and m=C/2≤6. Choose two intersecting lines spanning an affine plane E and let s≥2 be the number of active lines in E. If some active line is outside E, it meets at most one inside line; its degree four implies m−s≥4, hence s=2. Counting edges across E gives s(4−s+1)≤m−s, i.e. 6≤4, impossible. Thus all active lines lie in E. We exclude this by an elementary tilt count: for an active direction v let p be the total weight of its parallel class and b=C the total active weight. Every line K⊂E parallel to v meets total weight b−p of the other directions, plus its own q c_K if active. Each covered point carries total weight q, so every such K has at least u=ceil((b−p)/q) holes. For a fixed active line L write E:z=0,L:z=f=0. For each t∈F_q, the q parallel planes f+tz=a have hole counts at least u and a common residue rho_t modulo q because the removed plane projections are full affine lines. If rho_t<u, every count is at least q+rho_t, contradicting H size <q². The plane f+tz=0 contains L of q points and thus at least rho_t extra holes outside E; those outside E partition uniquely over t. Consequently the number of holes outside E is at least q u≥b−p. Since each active line needs q distinct partners each of weight q/2, b−p=q²/2; also b≥(q+1)q/2 and H∩E has at least b points by incidence. Hence H has >q² holes, contradiction. This proves sigma_4(5)=28.
+
+For q=5, the Bonferroni condition gives ell≥3. Then S≤q, so S=0 by the no-q-singleton lemma. Active weights are 2,3; every covered point has exactly one line of each weight. Each weight class must have at least q distinct lines because each line meets q partners; thus C≥q², contradiction. Hence sigma_5(5)=45.
+
+### q=7,8,9 and wider consequences with earlier companion results
+
+The independently mathematically ACCEPTed A6 theorem [exceptional-three-q-agent6.md](../../affine-partition-singletons/im-results/exceptional-three-q-agent6.md), and A30's review [review-three-q-agent30.md](../../affine-partition-singletons/im-results/review-three-q-agent30.md), establish at least 4q singleton blocks whenever q≥7 and singleton blocks occur. Thus S>0 in a smaller partition would imply ell≤q−5. For q=7,8,9, respectively, ell≤2,3,4 and (ell+1)(ell+2)≤12,20,30<4q, impossible.
+
+If S=0, the all-field mixed plane-line extremal proof of A40 [weighted-line-degree-agent40.md](../../affine-plane-line-extremum/im-results/weighted-line-degree-agent40.md), independently mathematically ACCEPTed in [A13 review](../../affine-plane-line-extremum/im-results/independent-a-convex-rank-agent13.md) (second reviewer and priority still pending), proves M≤q(q−1), contrary to strict improvement. Accordingly these companion theorems plus the new argument give sigma_7(5)=91, sigma_8(5)=120 and sigma_9(5)=153. These three values depend on those cited geometric theorems; the q=3,4,5 proofs above are self-contained and do not depend on the all-field Q1 candidate. The q=2 value 6 is prior source.
+
+More generally any counterexample to sigma_q(5)=2q²−q, conditional only on the existing all-field mixed plane-line and singleton minimum theorems, needs q≥11, S≥4q, 1≤ell≤q−5, and (ell+1)(ell+2)≥4q. This is an explicit small-hole reduction; further work could refine private deficits and geometric joint counting. No claim is made of all-field exactness. Source Q6 is open-ended, so these exact values are partial progress, not a complete original-problem solution. Independent review of the new reduction and external priority are pending.
