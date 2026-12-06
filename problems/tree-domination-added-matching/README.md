@@ -35,9 +35,15 @@ For every even-order triangle-free graph with a complementary perfect matching, 
 
 ## General-graph sharp gap (Agent5)
 
-For every even-order graph with a complementary perfect matching, write l for the partial-neighborhood threshold and m for optimal augmented domination. Then l <= m <= min(2l,n/2), with factor two attained by connected graphs of order 8l for every l>=2. The exact unrestricted maximum additive gap is floor((n-2)/4), attained by a half-order clique plus isolates. An alternating-path completion argument bounds the discrepancy by the even restricted matching deficiency, at most 2 floor(omega/2). Author-level analytic companion, independent review/priority pending; no additional original count.
+For every even-order graph with a complementary perfect matching, write l for the partial-neighborhood threshold and m for optimal augmented domination. Then l <= m <= min(2l,n/2), with factor two attained by connected graphs of order 6l for every l>=2 (the improved witness below). The exact unrestricted maximum additive gap is floor((n-2)/4), attained by a half-order clique plus isolates. An alternating-path completion argument bounds the discrepancy by the even restricted matching deficiency, at most 2 floor(omega/2). Author-level analytic companion, independent review/priority pending; no additional original count.
 
 [Proof](im-results/general-matching-gap-agent5.md) `4ed427a0b5baf55f5342f5a5c3d1fc3daaab2335`. The triangle-free classification above is not extended verbatim: connectivity alone does not force equality.
+
+### Sharp deficiency and smaller connected witness (Agent5)
+
+Sharp connected construction improves order 8s to 6s for every s>=2 with l=s, m=2s for every complement perfect matching; min restricted deficiency is 2 ceil(s/2), so the coefficient 1 is sharp for even s. Connected lower additive gap floor(n/6) at all even n>=10; general upper floor(n/5) for n>=8. Bipartite X-core variant has clique number 2s+2, forcing asymptotic clique coefficient at least 1/2. Full graph-family Lean kernel PASS (explicit finite graph, PM, connectivity, domination and partial threshold), unrestricted additive arithmetic PASS; general matching-deficiency proof remains analytic. Review/priority pending; no additional original.
+
+[Proof](im-results/sharp-deficiency-family-agent5.md) `e0633f21be11b6f7d928e20293fd695bc48e049d` · [Lean full family](sims/MatchingGapAgent5.lean) `51436064d4f5f80a942594a58fb93973d6202c7d` (Std Lean 4.36.0-rc2; propext, Classical.choice, Quot.sound only).
 
 ## Proof and reproducibility
 
