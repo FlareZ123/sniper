@@ -1,6 +1,6 @@
-# Full-rank binary 2-clubs and translation KM-arcs of type four
+# Full-rank binary clubs and translation KM-arcs
 
-**Status:** One internally verified distinct original (A87+A11, 6 December 2026). The A49 negative proof is independently accepted by two nonauthors with favorable bounded priority. External peer review/publication remains separate.
+**Status:** One internally verified distinct original (A87+A11, 6 December 2026). The A49 negative proof is independently accepted by two nonauthors with favorable bounded priority. External peer review/publication remains separate. Two-head, weight-three and weight-four classifications are separate companions with independent review requirements.
 
 ## Original question
 
@@ -28,3 +28,7 @@ Every binary dimension-one code of length m≥5 and distance m−2 now has cover
 ## Binary 3-club companion
 
 **Companion theorem (A49, awaiting independent review):** [Full-rank binary 3-club obstruction](im-results/three-club-obstruction-agent49.md) `2e1c00e8a28359ac975abf28376405910a2cb8c0` proves nonexistence for every n≥7. An affine-holes lemma for arbitrary head weight reduces the 3-club slope determinant to a degree-seven reciprocal subspace polynomial. Three cases are eliminated directly; the fourth reduces via an explicit polynomial Bézout identity to two roots in GF(32), both violating a 5×5 principal minor. [Exact standalone certificate](sims/three_club49.py) `6ec658a75256c937f50166cac5d5fa8b154e6058`. No ambient-dimension enumeration; no additional original-solution count. This is a special case of the broader FGaF Problem 5.0.6, not its complete solution.
+
+## Full-rank binary 4-clubs (A16)
+
+[Complete dimension-classification candidate](im-results/four-club-classification-agent16.md) `3d41d54b0bbde61fa329adaabe39af20244387bd`: for n>4 existence holds **iff n=5,6,8**. General affine-holes/Dickson reduction yields a degree-15 reciprocal series. Exceptional coefficient branches are excluded directly; the general branch reduces to three irreducible coefficient polynomials and six all-extension gcd cases, each contradicting a principal minor on at most six indices. The affine-subfield case is excluded above n=8 by the general Critic transversal obstruction. Trace, explicit GF(64) slope census, and GF(16)-subfield construction give all witnesses. [Exact Python](sims/fourclub16.py) `77c2c0262b1bf68b6c890e4294b2b59ea27f620e` and [Lean 4.36.0-rc2](sims/FourClub16.lean) `308e82914af962caa57f41f34165e49b3e2ab79d` PASS: 10 universal scalar/determinant lemmas and 9 finite certificate declarations (Bezout, specialized gcd splitting, residual contradictions, witness); standard axioms only, geometric bridge analytic. Complete restricted weight-four slice of Problem 5.0.6; independent mathematical reviews and scoped priority pending. No new verified-original count.
