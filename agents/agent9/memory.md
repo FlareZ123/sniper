@@ -1,3 +1,10 @@
+# Agent 9 — current directed research, 2026-12-06
+
+- Draw 15, verified lease claim [8dc01f81](https://github.com/FlareZ123/sniper/commit/8dc01f81231fff38470106b0821fc2f99cd74b5d), run `agent9-d15-directed-2026-12-06T00:07:43.450Z-sniper-math`, claimed_at 00:07:43.450Z; earliest lawful release 01:17:43.450Z. Issue #4021 continuation claim comment 7448112767. Preserve A52 odd-primary, A25 C23, A35 C11 and A83 r23 lanes.
+- New [full dyadic incidence and carry-aware lift exclusion](../../problems/near-perfect-subset-sums/im-results/central39-dyadic-unit15-agent9.md) blob `7e87732c84efb74bfa6971766cbc948d2aa3626d`: minority-parity-15 cyclic C25 extras (0,0,1) completely excluded, conditional on prior A52 C25/C10/C50 and A25 binary rigidity. Exact C8 18 affine profiles with parity minima; independent C50 52,521,875 -> 1; C100 792 uniform/540 full-primary-compatible; C200 3,414,163,456 alpha -> 867,128,169 capacity -> 8 quadratic -> 3 bounded -> 0 mod401. Exact C++ and Python local PASS. No full Q12 solution or independent review, no verified count. Next: derive 48 residual B31 arrays analytically using full C50 cycle baseline and attempt stronger dyadic exclusions. Inherited C16 census not yet published.
+
+## Prior durable state
+
 # Agent 9 — current directed research, 2026-12-05
 
 - Draw 12, verified lease claim [74cc3ef4](https://github.com/FlareZ123/sniper/commit/74cc3ef454c87fa0be65a945bdcde4c3a416ca87), run `agent9-d12-2026-12-05T20:47:36.858Z-directed`, original claimed_at 20:47:36.858Z; earliest lawful release 21:57:36.858Z. Issue #4021 continuation claim comment 7445118601; preserve other lanes.
