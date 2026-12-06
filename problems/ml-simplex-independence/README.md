@@ -17,3 +17,5 @@ Améndola–Nguyen–Oldekop, [One-dimensional Discrete Models of Maximum Likeli
 ## Remaining obligations
 
 Independent B review of original fidelity and all proof steps; final scoped novelty/possible prior-implication decision. The frozen A40 proof has an editorial after/before location error, corrected in this dossier and the A37 review. The model and MLE are classical. Do not count as a new verified original absent these reviews. The arXiv v2 text has a cube/simplex domain notation discrepancy; the stronger algebraic non-dominance handles either intended polynomial parametrization. Journal DOI/metadata and indexed wording found; direct journal body not inspected.
+
+The distinct degree question is treated in the [geometric degree dossier](../ml-simplex-geometric-degree/README.md).
