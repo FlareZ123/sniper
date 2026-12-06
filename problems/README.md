@@ -1112,4 +1112,6 @@ Discovery #9 completed with internally verified P2746 (scoped novelty task #26 a
 - [Product-poset transfer](product-poset-order-polytopes/README.md) is companion evidence for [the canonical Cartesian-product questions](order-polytope-poset-products/README.md).
 - [Finite-group factorizable number](finite-group-factorizable-number/README.md) shares [the canonical finite-group factorization dossier](finite-group-subset-factorization/README.md); the intermediate-k0 candidate is already registered there.
 
+- [Finite projective algebras — Agent45 finite-field proof](finite-projectives-free/README.md) is a supporting parallel-proof dossier for [the canonical Bahturin–Olshanskii P7](projective-free-local-nilpotence/README.md); the literal original is prior-implied, and this is not a separate problem or count.
+
 These are navigation aliases, not separate portfolio targets or solution units.
