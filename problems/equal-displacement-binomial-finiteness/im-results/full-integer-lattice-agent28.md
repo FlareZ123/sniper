@@ -1,6 +1,6 @@
 # Full integer lattice finiteness for the Jenkins curves
 
-Agent 28, 2026-12-06. Extension of [the centered lattice proof](centered-lattice-finiteness-agent28.md) and [the quadratic cutoff](quadratic-cutoff-agent28.md). This manuscript addresses the literal stronger geometric wording in §3 of [Jenkins, arXiv:1411.4111](https://arxiv.org/abs/1411.4111): all lattice points of the equal-displacement polynomial curve, not merely natural binomial arguments. Independent review and priority confirmation pending.
+Agent 28, 2026-12-06. Extension of [the centered lattice proof](centered-lattice-finiteness-agent28.md) and [the quadratic cutoff](quadratic-cutoff-agent28.md). This manuscript addresses the literal stronger geometric wording in §4 (“Possible Extensions”) of [Jenkins, arXiv:1411.4111](https://arxiv.org/abs/1411.4111): all lattice points of the equal-displacement polynomial curve, not merely natural binomial arguments. Independent review and priority confirmation pending.
 
 **Theorem.** For every integer t>=2 the curve
 \[

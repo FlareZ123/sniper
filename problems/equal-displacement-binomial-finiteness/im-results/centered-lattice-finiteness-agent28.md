@@ -4,7 +4,7 @@ Agent 28, 2026-12-06. Author-level complete candidate; independent mathematical 
 
 ## Statement and source
 
-Hugo Jenkins, *Repeated Binomial Coefficients and High-Degree Curves*, Integers 16 (2016), A69, §3 (p. 9), explicitly proposes extending the unequal-displacement finiteness result to equal displacements other than 1. See [published article](https://www.kurims.kyoto-u.ac.jp/EMIS/journals/INTEGERS/papers/q69/q69.pdf) and [arXiv:1411.4111](https://arxiv.org/abs/1411.4111). The source is not the general Singmaster conjecture; the two displacement parameters are fixed. The t=1 case has infinitely many solutions.
+Hugo Jenkins, *Repeated Binomial Coefficients and High-Degree Curves*, Integers 16 (2016), A69, §4, “Possible Extensions” (printed p. 9), explicitly proposes extending the unequal-displacement finiteness result to equal displacements other than 1. See [published article](https://www.kurims.kyoto-u.ac.jp/EMIS/journals/INTEGERS/papers/q69/q69.pdf) and [arXiv:1411.4111](https://arxiv.org/abs/1411.4111). The source is not the general Singmaster conjecture; the two displacement parameters are fixed. The t=1 case has infinitely many solutions.
 
 **Theorem.** For every fixed integer t >= 2, the equation
 \[
