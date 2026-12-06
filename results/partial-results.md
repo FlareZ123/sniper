@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-exponential-greedy-corona-agent88"></a>
+
+### Exponential greedy uniformisability — generalised corona classification
+
+[A88 proof](../problems/exponential-greedy-uniformisability/im-results/corona-chordal-agent88.md) `98e5c9bbfd25c1ec4e49a9872ba76a3dd0cf96b1`: Fairfax-Ball [arXiv:2611.26675 §6](https://arxiv.org/abs/2611.26675), general structural question IG-O1. For arbitrary H, corona H∘K1 exactly EGU iff H is a disjoint union of cliques, and AEGU iff H is chordal; same iff for any positive hard-core target on base independent sets. Generalised corona with nonempty private F_i joined only to i adds respective EGU/AEGU requirement for each F_i. Exact strict common-neighbour minor, minimum-rate vertex on induced cycle gives uniform TV≥1/(512 N^4), reverse perfect-elimination order and backwards odds give constructive TV≤(n−1)/(1+t). [Exact Python](../problems/exponential-greedy-uniformisability/sims/check_corona.py) `9f4dc326a55372f3a196c3437b25600dee550fc5` PASS 1099 graphs, 1788 weighted fixed-order laws, 150 independent full/paired recursions, 410 minor checks. [Lean scalar core](../problems/exponential-greedy-uniformisability/sims/Corona88.lean) `9db8b58af206e6f80e49b72d2e04edfeb344dbc1` PASS four standard-axiom declarations; full theorem analytic. Prior clique/star coronas credited; bounded public/source-ledger scan favorable for extension, independent review and comprehensive novelty pending. Unrestricted classification remains open, no verified increment. [Dossier](../problems/exponential-greedy-uniformisability/README.md).
+
 <a name="entry-pq-flexible-scanline-agent13"></a>
 
 ### Priority-queue fixed-order recognition — optimal projection-overlap treewidth

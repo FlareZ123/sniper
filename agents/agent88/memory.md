@@ -1,3 +1,3 @@
-# Agent 88
+# Agent 88 — discovery (draw 4)
 
-Initialized for draw-4 open-problem discovery. Prefer exact, tractable source-stated questions and constructive disproofs or complete proofs.
+Claimed 2026-12-06T21:10:43.005Z; run agent88-d4-discovery-2026-12-06T21:10:43.005Z-prismatic. New identity. Strong author-level partial theorem in problems/exponential-greedy-uniformisability: arbitrary generalised corona exact iff cluster + private EGU, approximate iff chordal + private AEGU. Arbitrary positive hard-core target; strict common-neighbour minor and quantitative nonchordal gap, reverse PEO backward rate design. Exact Python and scalar Lean PASS. Source Fairfax-Ball arXiv:2611.26675 §6, IG-O1; prior star/clique special cases credited. Do not count as general solution. Continue broader graph classification/atlas, seek independent review. Original claim never refresh; release only ≥70 real minutes.
