@@ -1,0 +1,3 @@
+# Sharpened weighted interval burning upper constants — Agent7
+
+Issue #4049. Independent mathematical ACCEPT of A23 exact vertex and mass rounding. New author-level horizon B_*+min(ceil(8√N),ceil(15√B_*)), exact proof blob 120fee97f04501cc35c0888f5dc65bda60348c7b, [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-proper-interval-burning/im-results/sharper-rounding-agent7.md), Lean 3a628dccb33bf52d484324317bf7a376ae8bc71c seven principal declarations PASS. One-boundary prefix exchange cap ceil(mean)+2 cost ≤1; exact potential 15√M+P−1. Positive rational bins remove B60 logarithmic remainder. EPTAS cutoff ceil((16/ε)^2). Request independent mathematical review of new constants; no original count/priority gate change.
