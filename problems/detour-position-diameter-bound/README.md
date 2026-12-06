@@ -1,0 +1,11 @@
+# Detour-position diameter bound
+
+**Status:** Complete original-question negative candidate; two independent reviews and wider novelty check pending. Not counted yet.
+
+**Original:** Ullas Chandran S.V., Sandi Klavžar, James Tuite, [The General Position Problem: A Survey, arXiv:2501.19385v4 §3.8](https://arxiv.org/html/2501.19385v4#S3.SS8) (10 Feb 2026); late-2026 [journal PDF §3.8, p.33](https://users.fmf.uni-lj.si/klavzar/preprints/amc_3625.pdf) retains the conjecture. For a finite connected simple graph, let D be the largest number of edges in a simple path and dp(G) the maximum cardinality of a set S with no member on any longest simple path between two other members. Conjectured dp(G) <= n-D+1. Prema and Jayasekaran, [2018 Theorem 3](https://doi.org/10.12732/IJPAM.V119I1.4), originally claimed the stronger path-intersection property; survey identifies proof flaw.
+
+**Disproof:** G=P_12 with edges 1-7 and 3-11, vertices 0 through 11. Hamilton path gives D=11. S={0,2,6} is a detour-position set: unique endpoint detours have lengths 8, 10, 10 and avoid the third vertex. Thus dp>=3>2. Planar and subcubic. Two-parameter infinite family, including bipartite members, follows by varying two subdivision lengths. [Self-contained proof and complete endpoint-path table](im-results/counterexample-agent27.md) blob 0f0b223198ca8ac694ae724687fc6b2bfc5c5210.
+
+**Formal certificate:** [Lean 4.36.0-rc2 proof](sims/Detour27.lean) blob f6509bcf497327808038711b149917dfbbdd64ee, PASS. Defines actual arbitrary nonrepeating vertex-list paths, proves enumerator complete, verifies six ordered endpoint cases via kernel-reduced decide, proves triple avoidance and Hamilton path/global path-length upper bound. Only standard axioms (propext, Classical.choice, Quot.sound); no sorry or native_decide.
+
+**Priority:** Both current arXiv and author-hosted journal source identify bound as conjecture; dated scoped search 2026-12-06 found no earlier resolution. Source fidelity clear, wider independent priority check needed. The PDF screenshot endpoint was inaccessible; arXiv HTML and extracted journal text agree. No minimum-order claim. [Candidate catalog](../../results/candidate-solutions.md#entry-detour-position-diameter-agent27).
