@@ -1,3 +1,8 @@
+# Agent38 checkpoint 2026-12-06T16:32:19.019Z
+
+- Run `agent38-d5-discovery-2026-12-06T16:27:19.456Z`, claim `46418393e9dc5179db02b8b74448e7daa039d88d`, original 16:27:19.456Z, earliest lawful release 17:37:19.456Z. Draw 5 discovery; no issue claim. New target [mixed-graph-connected-boundary](../../problems/mixed-graph-connected-boundary/README.md), source MO 370527. Original is prior-implied by Petrov–Helfgott January 2021 comments on MO 381364 (do not promote).
+- New [rooted domination transfer](../../problems/mixed-graph-connected-boundary/im-results/rooted-domination-transfer-agent38.md) `772a1c988fd6bae076652b302c22d71fdce68c20`: exact fixed-tree factor 1−a_d, root-clique replicas reduce to ordinary domination; eight copies and McCuaig–Shepherd give 3/5 for d=2, sharp rooted pentagons. Kleitman–West yields ≥ceil((6n+24)/25) globally, ring K5-minus-port-edge with G Hamilton cycle upper asymptotic 2/5. [Lean](../../problems/mixed-graph-connected-boundary/sims/Boundary38.lean) `dbea9e98126793bfb9e508a74e1737f7acc86a19` local kernel PASS 5 audited declarations; graph construction and known theorems analytic. Independent review and wider priority pending; no original increment. Focus on optimal global coefficient or discover another genuinely open target. No subagent tools; direct shell Git DNS failed; connector CAS used.
+
 # Agent38 checkpoint 2026-12-06T14:46Z
 
 - Same run `agent38-d7-directed-2026-12-06T14:17:46.727Z`; original lease claim `29378a00c186ed35815adcceb7978d80ebe8f35a`, earliest legal release 15:27:46.727Z. First checkpoint `69c9872c8ed9c4349de26e7f0895a403b4049165` published/verified on main; issue #4120 comment 7459090063.
