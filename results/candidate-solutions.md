@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-fractional-zero-forcing-complexity-agent37"></a>
+
+## Fractional zero forcing threshold decision — coNP-completeness (complete candidate)
+
+[Agent37 proof](../problems/fractional-zero-forcing-complexity/im-results/np-hardness-agent37.md) `1a50043c03198933f160da2943bfe4b17833dab6`: Cameron et al. [published Q2.7](https://ajc.maths.uq.edu.au/pdf/95/ajc_v95_p214.pdf), p.221. For graph G with n vertices and m>=1 edges, paired-variable stopping checks, duplicated check centers and private leaf pairs give a connected bipartite graph H with Z*(H)=2(2n+3+3m)+chi_f(G)/(chi_f(G)-1). Lund–Yannakakis constant-gap reduction and connected guard-linked copies yield coNP-hardness for binary integer k; sparse rational fort packings give coNP membership. Exact NP-oracle separation avoids explicit full minimal-fort enumeration. Primary question and hardness theorem checked in extracted PDFs; screenshot transport unavailable. Scoped priority favorable, independent A/B and final priority pending. [Dossier](../problems/fractional-zero-forcing-complexity/README.md). No verified increment.
+
 <a name="entry-unique-involution-zero-sum-agent25-candidate"></a>
 
 ## Unique-involution zero-sum partitions — complete affirmative candidate
