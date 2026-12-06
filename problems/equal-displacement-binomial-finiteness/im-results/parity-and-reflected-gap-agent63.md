@@ -29,22 +29,49 @@ For t=2..21, use exact polynomial coefficients in y=3z−2t²≥0. Write Z=y+2t�
 
 The [C++ exact replay](../sims/jenkins_sweep63.cpp) checks every integer t≤350 and z≥t with 3z<2t², tracking the unique first crossing in k using exact products. Complete 9,507,303 z-values, no nontrivial equality. A longer run timed out after finishing 350; no claim through 600.
 
-## 2. Variable displacement: left-half finiteness and reduction of any unbounded family
+## 2. Uniform finiteness with arbitrary varying displacement
 
-**Theorem 2.** Even allowing t≥2 to vary, there are only finitely many natural-domain collisions with k≥1 and k+t≤(n−t)/2. More generally, for every fixed ε in (0,1/3), all sufficiently large n in any remaining collision must cross the middle of the smaller row and satisfy
-k, ℓ= n−2t−k = O_ε(exp((log(2n))^(2/3+ε))), and
-t=n/2−O_ε(exp((log(2n))^(2/3+ε))).
-Here 1≤k<ℓ≤(n−t)/2 are the lower-half indices after reflection.
+**Theorem 2 (all natural nontrivial collisions).** There are only finitely many integer triples (n,k,t) satisfying t>=2, 1<=k<=n-2t and C(n,k)=C(n-t,k+t). Equivalently, all but finitely many solutions in the ordinary domain with t>=2 are the trivial edge triples (2t,0,t). No unproved conjecture is used. This does not classify the finite set of possible nontrivial exceptions.
 
-Proof. Cite Matomäki, Radziwiłł, Shao, Tao, Teräväinen, *Singmaster's conjecture in the interior of Pascal's triangle*, Q. J. Math. 73 (2022), 1137–1177, Proposition 1.10 (https://doi.org/10.1093/qjmath/haac006). For two equal coefficients in the left half, their lower-index gap is O_ε(E), E=exp((log(n+n'))^(2/3+ε)); if both lower indices are at least E, the row gap is also O_ε(E). Take n'=n−t. The bound n<4t²/3+2t implies t≫sqrt(n) for n large, whereas E=n^{o(1)}. For both original entries in the left half their lower-index gap equals t, contradiction for large n.
+We give a general transfer lemma that also works for unequal fixed displacement ratios.
 
-If the first entry were in the right half, its reflected index would be n−k and that of the smaller row would be n−k−2t<n−k, so strict monotonicity of binomial entries in row and lower index excludes equality for k≥1. Thus the first entry has k≤n/2. Reflect the second entry to ℓ≤(n−t)/2. Equality forces ℓ>k since the row is smaller. Proposition 1.10 implies ℓ−k=O(E). If k≥E it also gives t=O(E), impossible for large n. Hence k,ℓ=O(E); since the remaining case is crossed, n=2(n−t)−k−ℓ, giving the displayed reduction. All bounds are effective in principle, with no useful explicit global threshold extracted from Proposition 1.10. This is stronger than fixed-displacement finiteness in the usual left-half convention. It does NOT prove uniform finiteness for arbitrary unreflected entries or Singmaster/de Weger.
+**Lemma 2.1 (smooth consecutive block).** Let u,v be fixed positive integers, t>=1, N=n-ut and 1<=k<ell<=N/2, with k+ell=N-vt and C(n,k)=C(N,ell). Then N=O_{u,v}(ell). In particular every sequence of such identities with unbounded N has ell bounded below by a positive constant times N.
+
+Proof. Put r=min(ell,ceil(u(k+ell)/(u+v))) and Y=(2u+v)ell. Thus u ell/(u+v)<=r<=ell. Factorial cancellation gives
+product_{j=0}^{ell-1}(N-j) = product_{a=k+1}^{ell} a * product_{i=0}^{k-1}(n-i).
+The affine identity vn=(u+v)N-u(k+ell) implies
+(u+v)(N-j)-v(n-i)=u(k+ell)+vi-(u+v)j.
+For 0<=j<r and 0<=i<k the right side is a strictly positive integer less than Y. If a prime p>Y divided any of the first r terms N-j, it would divide the right-hand factorial product. It cannot divide a<=ell, and dividing n-i would force p to divide the displayed nonzero difference less than p. Contradiction. Thus each of the consecutive terms N,N-1,...,N-r+1 has no prime divisor greater than Y.
+
+For each prime p<=Y occurring in the block, choose a term having maximal p-adic valuation and delete the union of all chosen terms (at most pi(Y) deletions). For every exponent e>=1, at most floor((r-1)/p^e)+1 original terms are divisible by p^e. If any occur, the deleted maximal term is among them, so at most floor((r-1)/p^e) surviving terms are divisible by p^e. Summing over e proves that the product of the survivors divides (r-1)!; no primes greater than Y occur. For all sufficiently large ell, pi(Y)=O_{u,v}(r/log r)<=r/2 by the elementary Chebyshev bound pi(x)=O(x/log x) and r>=u ell/(u+v). Write q=pi(Y). Every surviving term is at least N-r+1>=N/2, hence (N-r+1)^(r-q)<=(r-1)!<=r^r. Taking the (r-q)-th root gives
+N-r+1<=r exp((q/(r-q)) log r)=O_{u,v}(r).
+Therefore N=O_{u,v}(ell). Even pi(x)=o(x) alone would give the weaker sufficient estimate N<=2ell^2.
+
+For completeness the Chebyshev upper estimate follows elementarily: write theta(x)=sum_{p<=x} log p. For m=2^j the product of primes m/2<p<=m divides C(m,m/2)<=2^m. Summing these bounds for dyadic m up to the smallest power of 2 at least x gives theta(x)<=4x log 2 for x>=2. Counting primes below and above sqrt(x) separately gives pi(x)<=sqrt(x)+2theta(x)/log x=O(x/log x). No prime number theorem is needed.
+
+If ell is bounded, the same factorial identity gives a uniform bound on N for each k,ell: (N/2)^ell<=N^k(1+u/v)^k product_{a=k+1}^{ell}a, since n<=(1+u/v)N. Thus
+N^(ell-k)<=2^ell(1+u/v)^k product_{a=k+1}^{ell}a,
+and ell-k>=1. Bounded ell therefore implies bounded N, and enlarging the constant yields N=O_{u,v}(ell) for all solutions.
+
+**Theorem 2.2 (polynomial-cutoff transfer).** Fix positive integers u,v. Suppose there exist constants A,D>0 such that every natural-domain collision C(n,k)=C(n-ut,k+vt) in a prescribed range of scales t>=1 satisfies n<=A(1+t)^D. Then only finitely many nontrivial triples in that range exist.
+
+Proof. Exclude coefficient 1 (the only allowed such equality is k=0, n=(u+v)t). Cite Matomäki, Radziwiłł, Shao, Tao, Teräväinen, *Singmaster's conjecture in the interior of Pascal's triangle*, Q. J. Math. 73 (2022), 1137–1177, Proposition 1.10 (https://doi.org/10.1093/qmath/haac006). For two equal coefficients in the left half, their lower-index gap is O_epsilon(E), where E=exp((log(n+n'))^(2/3+epsilon)); if both lower indices are at least E, the row gap is also O_epsilon(E). Fix 0<epsilon<1/3. Then E=n^{o(1)} when n'=N<n. The polynomial cutoff implies t>>n^{1/D} for all sufficiently large n.
+
+If the first entry were in the right half, its reflected index would be n-k and the smaller row's reflected index would be n-k-(u+v)t<n-k. Strict monotonicity of binomial entries in row and lower index excludes equality for coefficient>1. Thus k<=n/2. If the second entry is in its left half, its index is k+vt. The index distance estimate gives vt=O(E), contradicting the polynomial lower bound on t for large n.
+
+In the remaining, strictly crossed case set ell=N-k-vt, so 1<=ell<=N/2 and k+ell=N-vt. Equality forces ell>k: if ell<=k, then C(n,k)>=C(n,ell)>C(N,ell). By Lemma 2.1, for unbounded n (equivalently unbounded N since n<=(1+u/v)N), ell>=c_{u,v}N for a constant c_{u,v}>0. The first distance estimate gives ell-k=O(E), so both k and ell exceed E at sufficiently large n. The second distance estimate now gives ut=O(E), again contradicting t>>n^{1/D}. Therefore n is bounded, and t,k are bounded by the ordinary domain.
+
+Apply Theorem 2.2 with u=v=1, t>=2, using n<4t^2/3+2t from Theorem 1 (even the weaker n<4t^2+2t of Agent 28 suffices). This proves Theorem 2, including all reflected crossings. The only omitted coefficient-1 triples are (2t,0,t): for k=0 the right coefficient is 1 exactly when n-t=t; if k>=1 then k<=n-2t<n makes the left coefficient greater than 1.
+
+A further application at author level is u:v=1:2 or 2:1, t>=2, using Agent 28's [polynomial cubic-norm cutoff](unequal-ratio-cubic-norm-agent28.md), n<5*10^21*t^12 (a harmless additive constant has no effect). The transfer theorem is independent of that cutoff's derivation; these two applications retain the companion's independent-review gate. More generally, any future polynomial-in-scale natural bound for a fixed unequal ratio immediately implies uniform natural finiteness for that ratio.
+
+The qualitative all-variable theorem uses the deep 2022 distance estimate, not the elementary fixed-t proof alone. Both the explicit cutoff and the cited distance estimate are effective in principle (see their Remark 1.7), but we have not extracted a usable global numerical threshold. This is a genuine uniform finiteness conclusion, not an assertion that all nontrivial collisions are impossible. Scoped exact-title/equal-displacement searches on 6 Dec 2026 found no prior statement of this stronger all-variable conclusion; independent priority and review are pending. It is not a second original count, nor a solution of unrestricted Singmaster/de Weger.
 
 ## 3. Reflected gap: a positive Laurent-tail obstruction for any fixed gap
 
 **Theorem 3.** For each fixed d≥1, there are only finitely many crossed collisions with reflected lower-index gap d=ℓ−k. More explicitly, none can have k≥8d and
 2^k > 2 [8(k+1)^2]^{d(d+1)}.
-In particular an unbounded family in the crossing regime has d=Ω(sqrt(k/log(k+1))) (or k bounded, which is incompatible with fixed d).
+In particular, independently of the 2022 distance theorem, any surviving solutions at large k must have d=Ω(sqrt(k/log(k+1))).
 
 Set N=n−t, ℓ=k+d, n=2N−2k−d, N≥2(k+d), k≥1. The equality is
 R(N)= product_{j=0}^{k+d−1}(N−j) / product_{i=0}^{k−1}(N−a_i) = 2^k P,
@@ -59,7 +86,7 @@ It remains to exclude small W for the claimed k range. Let G(N)=log(2^k P/R(N)).
 W G'(N)=−sum_{j=0}^{d−1} W/(W+j)+sum_{i=0}^{k−1} W(b_i−c_i)/[(W−b_i)(W−c_i)].
 Every first summand is nonincreasing, and each nonzero second summand strictly decreases (differentiate: the sign is b_i c_i−W²<0). Hence W G'(N) strictly decreases to −d; G first increases then decreases, or simply decreases. At N=2(k+d), the original ratio C(2k+3d,k)/C(2k+2d,k+d) is at least [2 k²/(k+3d)²]^d>1 for k≥8d. Thus G is positive there and has exactly one zero in the permitted real interval (it tends to minus infinity). At W*= (2C)^{d+1}, which is above the lower boundary, R(N*)≤2(W*)^d by the coefficient bound. Under the displayed condition, this is <2^k≤2^k P; G(N*)>0. Hence any root has W>W*, already ruled out by the Laurent-tail gap.
 
-For fixed d, the exclusion condition holds for all sufficiently large k; for each of the remaining finitely many k the original polynomial in N has degrees k+d and k and is nonzero, giving only finitely many roots. The inequality for any surviving k≥8d, after taking base-two logarithms, gives k≤1+d(d+1) log2(8(k+1)^2), and the other k range has d>k/8. Thus d=Ω(sqrt(k/log(k+1))) as k→∞. Together with Theorem 2 this excludes any unbounded family with bounded reflected index gap. Fixed t and fixed reflected d are different finiteness assertions; the result does not cover simultaneous arbitrary growth.
+For fixed d, the exclusion condition holds for all sufficiently large k; for each of the remaining finitely many k the original polynomial in N has degrees k+d and k and is nonzero, giving only finitely many roots. The inequality for any surviving k≥8d, after taking base-two logarithms, gives k≤1+d(d+1) log2(8(k+1)^2), and the other k range has d>k/8. Thus d=Ω(sqrt(k/log(k+1))) as k→∞. This is a stand-alone elementary exclusion estimate for reflected gap d, useful for explicit searches even though Theorem 2 now rules out simultaneous unbounded growth by a different method.
 
 ## 4. Complete exclusion of reflected gap one
 
@@ -79,4 +106,4 @@ The exact signed product difference at each lower endpoint is positive and at it
 
 ## Remaining work
 
-The original all-lattice fixed-t question is already resolved at A28 author level and A63 independent-review level; B and priority gate remain. The new companions do not add an original count. For the substantially harder variable-t natural problem, any unbounded family must now have crossed entries near the edge, with k and ℓ subpolynomial in n, t near n/2, and reflected gap growing at least as above. Seek stronger Laurent-tail/congruence methods or exact fixed-d classification beyond d=1. The 2022 distance estimate is indispensable to the current all-variable left-half result; the fixed-d crossed theorem and improved cutoff are elementary.
+The original all-lattice fixed-t question is resolved at A28 author and A63 independent-review level and now has a complete Lean kernel proof (JenkinsFull63.lean); B and priority gate remain. The new companions do not add an original count. Theorem 2 proves finiteness of the entire nontrivial natural-domain set even with t varying. Its remaining frontier is classification or outright nonexistence of finite exceptions, not the elimination of an unbounded reflected family. The 2022 distance estimate is essential to this proof of Theorem 2. The elementary cutoff and reflected-gap estimates remain useful for explicit classifications. The general transfer theorem also motivates polynomial-in-scale bounds for other fixed unequal ratios. None of the all-variable theorems is presented as an end-to-end Lean formalization of the 2022 analytic input.
