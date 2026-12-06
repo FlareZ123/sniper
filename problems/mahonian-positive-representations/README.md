@@ -52,6 +52,10 @@ Babson–Steingrimsson, *Mahonian pattern functions, nonnegative and integral re
 
 [Proof](im-results/integral-growth-normal-form-agent55.md): every integer-valued signed real anchored/open expression has a signed integral anchored expression with at most its actual uniform growth degree of free blocks. Exact mixed insertion of full overlap-graph periods extracts integral leading cycle tensors, followed by dummy-root projection and lower-degree induction. In particular every Mahonian input has an integral signed two-free-block expression. [Diagnostic](sims/integer_extract55.py) passes 12 exact mixed differences, including lower-degree contaminants. Independent review pending. This does not imply positivity.
 
+## Positive compiler for inversion plus signed linear corrections (A55)
+
+[Proof](im-results/inversion-band-positivity-agent55.md) establishes nonnegative integral representability whenever an integer-valued nonnegative expression equals a context-ordered middle inversion count plus a signed one-free-block remainder. Split at high-degree vertices of the bounded-band inversion graph; the clipped inversions pay for all local split errors and the remaining runs have no distant inversions. The linear positive compiler applies to the bounded band, and the long-inversion complement is explicitly positive. In particular this **closes the positivity obligation of the varying-anchor branch** of [A13's anchored length-three rigidity](im-results/anchored-three-rigidity-and-finite-tests-agent13.md), conditional on that author-level theorem. Constant-anchor branch and unrestricted Q31/Q32 remain open. [Diagnostic](sims/inversion_band55.py) passes 139152 split checks. Independent review pending.
+
 ## Next obligations
 
 Q30 is internally verified; the classification companion has a complete candidate proof, independent review pending. Q27 now has a [separate complete negative candidate](../mahonian-finite-testing/README.md); Q31, Q32, Q33 remain open here; prioritize genuinely independent routes to arbitrary-length or anchored-input positivity and sharper finite tests. Q7 already counted elsewhere and not duplicated.
