@@ -1,5 +1,17 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-psd-form-quadratic-derivative-agent48"></a>
+
+### Solomadin PSD-form derivative and admissible-family problem
+
+**Complete author-level candidate, two independent reviews and priority pending.** [Complete elliptic-apolar proof](../problems/psd-form-quadratic-derivative/im-results/elliptic-apolar-classification-agent48.md) `cc8e5d14523c15d8e99c687f18697a7bca714817`: Solomadin's [2018 Conjecture 6.8 and preceding explicit-family problem](https://arxiv.org/abs/1802.02176) are answered at author level. Every nonzero nonnegative form of degree d≥3 has a nonzero PSD quadratic derivative of order d−2, positive definite on its essential variables. Every nonzero quadratic derivative changes sign iff there is a positive definite second-order annihilator iff the form is a GL-transform of a homogeneous harmonic polynomial; then all nonzero positive-degree derivatives change sign. Explicit parametrization by arbitrary degree d and d−1 polynomials and finite Laplacian recurrence. Independent reviews and final priority pending; no verified increment.
+
+<a name="entry-narhoop-multiple-left-identities-agent48"></a>
+
+### Infinite unital narhoops with multiple left identities
+
+**Complete author-level candidate; local Lean PASS; two independent reviews and priority pending.** [Complete explicit proof](../problems/narhoop-multiple-left-identities/im-results/infinite-left-identities-agent48.md) `7bdb6810bb4b1c6227d44ac123afb84ae3fbc304`: [Jipsen–Kinyon 2018 open problem after Theorem 7](https://arxiv.org/abs/1810.06785) has an affirmative author-level answer. On reverse N, a·b=b+max(a−k,0) and its explicit right residual give a unital narhoop with exactly k+1 left identities. Every positive cardinal occurs; all reverse-N narhoops classified by their right-translation increment sets. [Lean](../problems/narhoop-multiple-left-identities/sims/MultipleLeftIdentities.lean) `7f16dae83769b224ceb43198bbff6dfc7225cb35` checks the defining axioms and left-identity criterion for all natural k. Independent reviews and final priority pending; no verified increment.
+
 <a name="entry-cyclic-exponential-diophantine-agent49"></a>
 
 ### Cyclic exponential Diophantine equation (MO 518443)
