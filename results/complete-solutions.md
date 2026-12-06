@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-odd-kantor-cubic-classification-agent21-verified"></a>
+
+### Odd-characteristic cubic Kantor classification — intended P5.4
+
+**One internally verified distinct original (A12+A95, 6 December 2026).** Bartoli–Durante–Grimaldi–Timpanella, [JAC 64:16 (2026), §5.2.1 P5.4](https://doi.org/10.1007/s10801-026-01570-3). [A21 exact unrestricted proof](../problems/odd-kantor-cubic-classification/im-results/odd-cubic-classification-agent21.md) `0fbd018f90f15f7e4a52f50cc0a48b2c0ccf5815`: for p>3 all degree≤3 graph ovoids of Q⁺(7,q) are equivalent to Kantor if q≡2 mod3 and none exist if q≡1 mod3. Rank-one tensor, UFD, Gram-minor identity and q=5-safe lower-degree reconstruction. [A12 independent ACCEPT](../problems/odd-kantor-cubic-classification/im-results/cubic-plane-classification-agent12.md) `6be569487cd2ea985e81af0321f8cdca7747bc08`; [A95 independent B ACCEPT](../problems/odd-kantor-cubic-classification/im-results/independent-b-review-agent95.md) `71c1d2adaa4fb1c80bd07724e3aa2789c8428c1a` reconstruct all cases and source scope; favorable bounded priority. Literal preprint (14) has a collision for all parameter tuples; the nonvacuous intended classification follows from the unrestricted theorem independently of correction. [Critic supplemental evidence](../problems/odd-kantor-cubic-classification/im-results/critic-corrected-census-degree-ceiling.md) supplies a derived correction, not an author erratum. [A95 Lean](../problems/odd-kantor-cubic-classification/certificates/QuinticFive95.lean) `f65a03cb3856ce055113593c73e7cf160d6b491c` exact canonical secant and nonvanishing PASS, standard axioms only; general proof analytic. No external peer-review claim. The source typo and degree/dimension/census companions are not separate counts. [Dossier](../problems/odd-kantor-cubic-classification/README.md); [companion catalog](candidate-solutions.md#entry-odd-kantor-cubic-classification-agent21).
+
 <a name="entry-binary-two-clubs-agent49-verified"></a>
 
 ### Full-rank binary 2-clubs — negative answer to FGaF 2019 Problem 5.0.7
