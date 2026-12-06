@@ -7,6 +7,7 @@ Agent 7, 2026-12-06, issue #587. Author-level exact restricted theorem, independ
 * b ≤ 8: the complement of H never has the independence root iφ, φ=(1+√5)/2.
 * b ≤ 9, all separators of size ≤ 7: the same all-orders exclusion.
 * b ≤ 9, arbitrary clique separators: the exact minimum witness order is **235**, attained below.
+* b ≤ 10, arbitrary clique separators: the exact minimum witness order is **49**. Moreover a witness in this class with clique number at most eight is impossible at every order, and with clique number nine requires order at least 60.
 
 This extends the [disjoint-component cap-nine impossibility](golden-component-cap-agent27.md) to arbitrary small-adhesion clique sums. It is distinct from the [cap-11/12 biconnected block minima](golden-component-caps-agent7.md) and from chordal minimum-fill restrictions. It does not assert anything about arbitrary nonclique separators, or clique sums that delete separator edges.
 
@@ -69,7 +70,7 @@ The order is 8+162+9·4+4·3+11+4+2=235. Directly counting each subset of every 
 
 The residue is exactly zero, also checked by summing the displayed increments, p^8 and 162x. Thus its complement attains the bound.
 
-## 5. Reproduction and limits
+## 5. Reproduction (caps eight and nine)
 
 From the problem directory:
 
@@ -82,6 +83,52 @@ Locally executed with assertions enabled:
     EXCLUDED cap=9 adhesion=7 min=1033 seeds=24 edges=85 states=304529
     quotient distance 111958 lower 235
     witness coefficients 1 235 410 988 1311 1095 674 316 89 11
-    PASS
+    PASS cap9
 
-The integer potentials were discovered by LP, but every required inequality and finite graph reachability computation is checked exactly and independently of that optimizer. This resolves the stated restricted extremal question and establishes a structural exclusion for the unrestricted witness search. An extension to cap ten and larger pieces, or general nonclique adhesions, remains open. The unrestricted exact minimum is still in 22–27. Independent nonauthor review and external novelty comparison are outstanding.
+The integer potentials were discovered by LP, but every required inequality and finite graph reachability computation is checked exactly and independently of that optimizer. This resolves the stated restricted extremal question and establishes a structural exclusion for the unrestricted witness search. The next section closes cap ten; extension to larger pieces or general nonclique adhesions remains open. The unrestricted exact minimum is still in 22–27. Independent nonauthor review and external novelty comparison are outstanding.
+
+## 6. Cap ten: exact maximum-clique normalization and sharp minimum 49
+
+The following normalization applies to every cap b, and is stronger than using an arbitrary separator root. Choose a maximum clique K_r of H. It is contained in some bag by the subtree Helly argument in section 1. Reroot the tree there and treat that root as the base p^r plus an increment C_B-p^r (zero if B=K_r). Every nontrivial piece increment z=C_B-p^s has n≤b, ω(B)≤r and 0≤s≤min(ω(B),n−1). Conversely **every** nonnegative integer combination of such increments that sums to −p^r is realizable with a star of bags rooted at K_r: identify a chosen s-clique of each piece with any s-subset of the same original K_r, with other vertices private. This realization has maximum clique r, since every clique belongs to a bag. Its order is r+sum(n−s). Thus this maximum-clique-normalized cone is an exact characterization, not merely a necessary relaxation.
+
+For lower bounds it is convenient to project z to u=(z0,z2,z3), and set c=n−s−z1. If T=−p^r, then sum z1=T1, so a witness of order N satisfies
+
+    sum u = (T0,T2,T3),   N = r + T1 + sum c.
+
+The checker now regenerates the same complete library through n=10 (6,380 additional (clique-number,residue) entries, exactly 274,668 canonical order-nine graphs); its original cap-eight/nine computations are unchanged. Graph codes for order ten have 45 bits.
+
+### Maximum clique at most nine
+
+If r≤3 the nonzero clique polynomial has degree below four and cannot be divisible by f. For 4≤r≤8 the integer direction S=(-15609,6076,-615) has S·u≥0 on every allowed increment with ω(B)≤8. Its values on the five targets (−p^r) projected to coordinates 0,2,3 are respectively −15768,−27751,−36797,−45089,−47853. All inequalities are checked against the complete n≤10 library. Hence such witnesses do not exist at any order.
+
+For r=9 put D9=(17414,-7307,1086), L9=3027. On every increment with ω(B)≤9 the checker verifies L9 c−D9·u≥0. The projected target is (−55,−141,27), D9·target=101839 and r+T1=26. Therefore N≥26+ceil(101839/3027)=60.
+
+### Maximum clique ten
+
+Now T=(-82,-38,-205,-114) and r+T1=−28. For every allowable increment the checker verifies nonnegative integer slack
+
+    slack = 3469 c - D10·u,   D10=(-976,0,-1493).
+
+At target D10·u=250234. Use the additive class
+
+    g(u)=−23 z0 + 75 z3 (mod 6938). The target class is 274. As in section 3, discard class-zero increments and retain the minimum slack for each other class (3,495 finite classes). Exact integer Dijkstra gives distance 16,879. Hence
+
+    N ≥ −28 + ceil((250234+16879)/3469) = 49.
+
+There is no need to assume the projected cone itself is realizable or that all tight columns are independent; the lower bound is necessary for the full cone. Nonnegative slack is checked on every original library entry, not only a selected representative.
+
+### Attaining construction
+
+Start from K10. Attach two ten-vertex pieces along a six-clique of the root, with adjacency codes 32985348831117 and 8796093005790 (same triangular bit convention as section 4). Their clique numbers are seven and six, respectively, and their exact increments are (−32,−35,−84,−61) and (−50,−34,−132,−53). Also attach eleven K2 pieces along one root vertex each, contributing eleven copies of x+x², and twenty isolated vertices. All private vertices are disjoint, and there are no other edges. Thus order=10+4+4+11+20=49, and the residue sum is p^10 plus these increments plus 31x+11x²=0. Independent direct subset enumeration of the two pieces gives total clique coefficients
+
+    [1,49,105,238,349,332,229,121,45,10,1]
+
+which factor as f times [1,49,102,91,42,10,1] in ascending coefficients. This proves sharpness.
+
+The same standalone C++17 checker now also returns
+
+    cap10 omega<=8 impossible; omega9 >=60; omega10 quotient distance 16879 lower 49
+    cap10 witness coefficients 1 49 105 238 349 332 229 121 45 10 1
+    PASS cap10
+
+Both restricted results are author-level; no independent review, external novelty clearance, or unrestricted minimum improvement is claimed.
