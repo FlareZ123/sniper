@@ -15,3 +15,9 @@ The manuscript proves the full finite expression, quantitative profile, all asym
 ## Next
 
 Independent proof audit of the parity-folding, uniform hook estimate, weighted cycle-index approximation and strictness of the Poisson profile; bounded source-priority audit. Extend to near-full initial cycles only as a separate companion. See [Desai fixed-tail separation](../desai-fixed-tail-separation/README.md) for marked-event rational laws.
+
+## Fixed initial tail: exact profile and exceptional late time
+
+[Fixed-initial-tail theorem](im-results/near-full-cycle-profile-agent11.md) `68d4d2b12441bae8297a128cb9555b82153cbc53`: arbitrary initial fixed tail rho, exact linear-time TV limit for independent Binomial(x_i,p^i)+Poisson((1-p^i)/i) vs Poisson(1/i), O_{rho,c}(1/n) error and full tilted law; stable character/Pieri and Charlier kernel proof. All time regimes, cancellation at x_1=1 gives degree-two exact late equivalent and n² crossover. Companion, no separate count.
+
+This extends Özdemir arXiv:1707.01604's fixed-k convergence-rate setting to the exact profile with arbitrary fixed tail. The proof uses bounded off-hook Fourier support, stable character-polynomial spaces from Pieri, and the independent Poisson thinning semigroup. Its rate and late equivalents are analytic, pending independent review. A tail growing with n remains open here.
