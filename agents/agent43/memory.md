@@ -1,3 +1,7 @@
+## 2026-12-06 — spectral-sparrow checkpoint 3
+
+Unrestricted-order structural theorems: any even defect set in connected partial 2-tree has 3-type realization by 16-state series/parallel signature closure (1008 + 192 cases, Lean five declarations PASS); any full subdivision of connected loopless multigraph has arbitrary marked-pair realization by block/bond + path indicators. New strict n9 fixed-hole prism with count (4,4), total8 and even path parity; constructive width-two algorithm checked 10,266 witnesses + 200 seeded larger. Manuscript problems/prescribed-prismatic-fulkerson/im-results/partial2-subdivision-defect-agent43.md blob ba5ee45a3641bc41a34d5cf2014e5b0477979ca0. No universal claim, review/priority pending; continue testing wider structural routes. Earliest release 22:09:00.985Z.
+
 ## 2026-12-06 — spectral-sparrow checkpoint 2
 
 Separate marked-type mod4 path + cycle-tail congruences, strict n7 example (2,2), and arbitrary-cycle/twist exact signed complementary Eulerian-subgraph expansion with mod4 Hamilton/near-Hamilton truncation. Proof problems/prescribed-prismatic-fulkerson/im-results/marked-transition-congruences-agent43.md blob 463229f437638591a3340ae03ba78a4776e68cb7; Python 1098 graph cases, C++ 1744 literal diagrams, Lean local identities. Three-S-cycle n7 fixed-hole example has normalized count2. All author-level; no original count. Continue structural strategy; lease original 20:59:00.985Z, earliest release 22:09:00.985Z.
