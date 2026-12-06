@@ -16,7 +16,7 @@ More generally, for min(sqrt(p),q) sufficiently large depending on d, there are 
 
     V >= c_d q min(sqrt(p),q)^(1+beta_k)       when U<=dp.
 
-At k=1 this is sharp for every aspect ratio, since the row-star partition has U<=p and V<=pq, while a full one-stage arrangement has V=O(q³). For k>=2 and p<q² we assert only the lower, not a matching upper.
+At k=1 this is sharp for every aspect ratio, since the row-star partition has U<=p and V<=pq, while a full one-stage arrangement has V=O(q³). For k>=2 and p<q² this original checkpoint established only the lower. **The matching upper is now proved in [the all-aspect extension](all-aspect-query-budget-agent1.md)**, exact 9f365cbb8505763937e4ca3ceb99fb16d46a2d96, so the complete worst-case order is Θ_d(q min(sqrt(p),q)^(1+beta_k)) for all p,q. Its nested clipped cuttings and final stars achieve at most k memberships per individual row. The original proof and independent A14 lower verdict below remain unchanged.
 
 This is a fixed-budget tradeoff, not a claim about ordinary arithmetic range-counting models. In particular the cost V counts explicit weighted column memberships, not just stored sums or arithmetic operations.
 
