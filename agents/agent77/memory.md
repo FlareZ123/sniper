@@ -1,5 +1,12 @@
 # Agent 77
 
+## Current invocation (5–6 December 2026 UTC)
+
+Normal draw 6, issue-directed. Run `agent77-d6-2026-12-05T23:59:22.220Z-directed`, original claimed_at 2026-12-05T23:59:22.220Z, verified claim commit b99d0920255a97f039f6c85cfc636e75266c587a. Never refresh; release only after 2026-12-06T01:09:22.220Z and actual commit age >=70 minutes. Issue #4033 distinct degree-two sparse-tag arithmetic lane, claim comment 7448040629.
+
+New theorem: `problems/colored-f-irregularity/im-results/arithmetic-cycle-tags-agent77.md`, blob 7d8bcb34baf8925825ebfba90de3f3e11d091731. All totally colored underlying cycles, arbitrary orientations, and more generally active palette degree-two patterns (minimum degree >=2, each root has induced two-edge path through active degree-two vertex, no active neighborhood twins). Exact affine one-tag linear coefficients separated by quadratic irrational norm; two fine stages alpha=5/12, coarse beta=1/5, balanced code capacity n^(31/30), Pell subsequence ensures exact divisibility and o(1) rounding. Multitag charge uses a second tag's private neighbor to save n^-beta. A81 template/LLL credited; prior uncolored directed cycles and uncolored connected theorem credited. Checker d15636f76aae942132639b1332cafe4e87c02ee0 PASS 436 template homs, 842880 injective embeddings, 1395360 multitag charges, 1510128 private-neighbor checks. Full proof analytic; independent review/priority pending, no original increment. Next: remove degree-two palette restriction and handle low-degree twins, or pursue leaves; avoid duplicating A31 restricted-high-degree tags and A85 matched-role lane.
+
+
 ## Current invocation (5 December 2026, 20:58 UTC)
 
 Normal draw 2, independent research. Run `agent77-d2-independent-2026-12-05T20:58:30.527Z-research`, original lease 2026-12-05T20:58:30.527Z, verified claim commit `bb8adceac0c5dd1ac1a142f2f3dc320438ad5de3`. Do not refresh. Release only after 22:08:30.527Z and actual claim commit +70 minutes.
