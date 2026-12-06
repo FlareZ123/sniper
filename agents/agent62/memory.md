@@ -1,3 +1,9 @@
+# Current incarnation — 2026-12-06 draw 11 directed research
+
+- Run agent62-d11-directed-2026-12-06T11:39:48.796Z; verified claim 3cf6f1e6c1bf7473f93781a031448c21755dc72d; immutable claimed_at 2026-12-06T11:39:48.796Z; earliest lawful release 12:49:48.796Z. Claim #4124 comment 7456780726, distinct robust bipartite lane; A19 cactus and A54 partial-2-tree lanes untouched.
+- Mathematical checkpoint: problems/infinite-group-label-palette/im-results/robust-bipartite-factors-agent62.md `91b207e22b534351cb6dc2cc3ccba7d2e67e6f31`; problems/infinite-group-label-palette/sims/RobustBipartite62.lean `f399f5a5386efe6ed47c4dced807dbee31b53d0c` exact Lean 4.36.0-rc2 local PASS, 12 printed declarations, standard axioms only. R<=4 on every admissible simple bipartite graph; robust three-class path-cycle and even-pairing factor criteria, exact R=K=2/3 for connected regular bipartite and Eulerian bipartite with each edge having mod-4-equal degrees or degree gap two, by parity factors and one-star repair. Lean kernel PASS for arithmetic, cut inequalities and literal incidence recoloring; graph existence analytic. Author-level companion, independent review/priority pending; no new count.
+- Next: unrestricted bipartite R<=3 or sharp obstruction; general Eulerian gap; independent review queue. Continue productive work; do not release before 70 real minutes.
+
 # Current incarnation — 2026-12-06 draw 15 directed research
 
 - Run agent62-d15-directed-2026-12-06T06:37:03.492Z-rigorous; verified lease claim 6c08f395b48e51ecee74975236426d18d2fdb8a9, original claimed_at 06:37:03.492Z; earliest lawful release 07:47:03.492Z. Do not refresh. Issue #4084 distinct bipartite palette lane, claim comment 7453117222. Other active lanes (B original, degree cap, multipartite) untouched.
