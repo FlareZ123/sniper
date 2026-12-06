@@ -1,0 +1,11 @@
+# Source and scope
+
+Ben Golub, [Bounding the sensitivity of a posterior mean to changes in a single data point](https://mathoverflow.net/questions/337577/bounding-the-sensitivity-of-a-posterior-mean-to-changes-in-a-single-data-point), MathOverflow question 337577, asked 4 August 2019, edited 13 August 2019.
+
+The question states X_i=R+Z_i, IID mean-zero Z_i independent of R, with each prior/noise support the real line. It defines M_n(Delta)=E[m_n(X_1+Delta,X_2,...,X_n)-m_n(X_1,...,X_n)] for posterior mean m_n, and conjectures convergence to zero, including its Delta derivative. The author explicitly permits square-integrability and asks for useful assumptions. In a comment on 5 August 2019 the author clarifies that the issue is whether sensitivity vanishes for all distributions, not merely a bound at n=1.
+
+As of 2026-12-06 the indexed primary question contains an answer (user44143) about unbounded one-observation sensitivity using a two-component Gaussian prior; the author's subsequent comments explain that it does not address the fixed-model large-n limit. Searches on the exact title, identifier, author and fixed-shift/posterior robustness terms surfaced that discussion and general Bayesian brittleness/contamination literature, not a complete fixed-model large-n counterexample to the stated conjecture. This is favorable scoped evidence, not an exhaustive priority determination.
+
+Related but distinct: Owhadi, Scovel and Sullivan, On the Brittleness of Bayesian Inference (SIAM Review, doi:10.1137/130938633), concerns perturbing models and priors under finite information. General robust-Bayes contamination constructions allow arbitrary outliers or modify the posterior procedure. The present candidate fixes one prior, one IID noise law and a single additive shift of magnitude one, with finite expectation at every n; it does not change model parameters with n.
+
+The unrestricted source has no absolute-continuity or density assumption. Its support condition is met in the ordinary topological sense (positive probability in every open interval) by the dense countable distributions in the manuscript. The derivative clause is not asserted for these distributions; the main fixed-shift conjecture is refuted as stated, and a separate positive derivative bound is given under explicit regularity.
