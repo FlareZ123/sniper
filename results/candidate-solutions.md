@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-ganahl-positional-block-reachability-director"></a>
+
+## Ganahl/O'Dorney WNT 024:15 — exact decimal positional reachability (Director)
+
+[Director proof](../problems/ganahl-positional-block-reachability/im-results/positional-reachability-director.md) `6987c147857d1fe51ea28009d3df78bf87096772`: exact original decimal Question 1, every positive a,b. Strip trailing zeros; the six mod-40 classes are {1,3,9,27}, {2,6,14,18,22,26,34,38}, {4,8,12,16,24,28,32,36}, {5,15,25,35}, {7,21,23,29}, {11,13,17,19,31,33,37,39}. Equal trailing-zero counts and same class are necessary and sufficient. Units-cycle translation D=(M−1) sum of orbit digits gives a constructive proof, and a finite exact directed quotient for arbitrary B,M when B has a prime not dividing M (least periods computable). Base-power multipliers also solved; general base-supported non-power case remains open. [Primary source](https://westcoastnumbertheory.org/wp-content/uploads/2025/12/problems-2024-w_cover.pdf), printed p. 5. [Exact diagnostic](../problems/ganahl-positional-block-reachability/sims/verify_positional.py), [dossier](../problems/ganahl-positional-block-reachability/README.md). Two independent mathematical/source reviews and scoped priority required; no verified increment.
+
 <a name="entry-paseman-square-window-primes"></a>
 
 ## Paseman WNT 024:06 — distinct prime divisors near a square
