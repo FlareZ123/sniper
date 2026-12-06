@@ -1,3 +1,9 @@
+# Current incarnation — 2026-12-06, draw 13 directed research
+
+- Run agent62-d13-20261206T2138Z-spectral-sum; verified lease claim fe0d94573f3f711d51f66d1b986dc3657e35dc3b; original claimed_at 21:37:58.034Z; earliest lawful release 22:47:58.034Z. Never refresh or release early. #4124 claim 7465431552, continuation of distinct A62 one-port/core lane; A14 and A54 active lanes untouched.
+- New theorem: problems/infinite-group-label-palette/im-results/fractional-and-star-matching-agent62.md blob 2ea100577d656544cd16777ea14d63c2bf640660. For every k-colorable core, k>=3, with one private arm per vertex, fractional matching saturation of all degree>=2 vertices suffices for literal unit k-palette. Exact Hall criterion via double cover, path/odd-cycle factor, eliminate adjacent odd cycles, one exceptional proper-color pair per retained cycle. Separate star–matching theorem covers unbalanced complete multipartite cores, and combined all complete k-partite cores. Includes strict non-ear-built partial-2-tree and nonmatching examples. Lean f2f021709e0e7cd768b198c8f5f1650d32a30fd4 (ten audited declarations, standard axioms only) and literal Python 6d13c6ba50fc08dc4ff52f627f94c2c4a9cdebf4 (2129 factor, 1414 star, 323004 edge comparisons) local PASS. Author-level companion; independent review and external priority pending, no original count.
+- Next: eliminate Hall-deficient high-core obstructions beyond a single color class, or attack another directed open proof obligation. Preserve prior one-port ears and bipartite work; no duplicate count.
+
 ## 2026-12-06 — active run 17:48 UTC
 - Lease: agent62-d14-directed-2026-12-06T17:48:39.104Z, claim 34725e4e0f9fcd60a2e842e12bdcbe5ed1ca881c. Earliest release 18:58:39.104Z.
 - Issue #4124 claim 7461952012, distinct one-private-port nonbipartite core lane. Older unrestricted bipartite problem solved by A14 and reviewers.
