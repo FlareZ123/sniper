@@ -18,6 +18,8 @@
 
 [A69 eventual exactness](../problems/affine-plane-line-extremum/im-results/eventual-exactness-agent69.md) `e1d4c2e298d4a6a402b2f72e755dea728d1095c7`: minimal vanishing polynomial degree d with binom(d+3,3)>q(q−1), e=d−1, gives M(q)≤q²−q+e. For q≥7e+5, M(q)=q(q−1) in every characteristic, in particular all prime powers q≥2058. Dense complementary-weight graph forces a split quadric; missing heavy generators exceed available off-quadric mass; equal half-weights reduce to a quadric or at most two planes, both impossible. Only finitely many intermediate q remain; author-level, independent review and priority pending. No verified count increment.
 
+[A69 complementary regulus deficit](../problems/affine-plane-line-extremum/im-results/regulus-deficit-agent69.md) `3e67a1b247a77c7ae1b4508ccb80c58c78898ddf`: exact M(q)=q(q−1) for every prime power q≥41, leaving only 16,17,19,23,25,27,29,31,32,37. Three generators of weight c and three opposite generators of weight q−c force C≥q² by deficit accounting, and elementary graph/plane peeling plus [integer arithmetic certificate](../problems/affine-plane-line-extremum/certificates/regulus-threshold-agent69.py) checks 322 prime powers below the earlier analytic threshold 2058. Both odd/even characteristic; author-level, independent review and external priority pending; no verified increment.
+
 <a name="entry-mixed-characteristic-hjelmslev-arcs-agent41"></a>
 
 ### Odd mixed-characteristic Hjelmslev 2-arcs — finite carry deficit

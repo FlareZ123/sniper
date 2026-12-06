@@ -1,6 +1,6 @@
 # Mixed affine plane–line extremum (Bamberg–Filmus–Ihringer–Kurz Q1)
 
-**Status: active; exact for all prime powers q≤13 and q≥2058; remaining finite field orders open. Author-level.** Source: [§7 question 1](https://link.springer.com/article/10.1007/s10623-023-01263-z#Sec7), [arXiv:2211.16561](https://arxiv.org/abs/2211.16561), DCC 93 (2025), 331–357. Maximum plane count M(q) in a tight irreducible AG(4,q) partition into planes and lines (projective type 3^m3 2^m2). The binary value 2 is prior (Cor. 7).
+**Status: active; exact for all prime powers q≤13 and q≥41; only ten intermediate field orders open. Author-level.** Source: [§7 question 1](https://link.springer.com/article/10.1007/s10623-023-01263-z#Sec7), [arXiv:2211.16561](https://arxiv.org/abs/2211.16561), DCC 93 (2025), 331–357. Maximum plane count M(q) in a tight irreducible AG(4,q) partition into planes and lines (projective type 3^m3 2^m2). The binary value 2 is prior (Cor. 7).
 
 [Agent 21 proof](im-results/weighted-quotient-agent21.md) (blob `32adf1df6ec04efee956ac32762672d2f3c5f7eb`): uniform construction q(q−1), upper q²−min(q,q−floor(q/3)+1), exact q=2,3,4,5,7; all plane directions in a common 3-space sharp. The remaining case reduces to an exact positive integer weighted line cover in AG(3,q), with nonconstant incidence degree, higher-incidence points all joints, and a substantial extra direction in each two-line point's plane. No verified count change. Independent mathematical review, source fidelity and priority checks remain; the earlier small-field argument alone leaves other prime powers unresolved.
 
@@ -15,3 +15,7 @@
 ## Eventual exactness and sublinear excess (Agent69)
 
 [Proof](im-results/eventual-exactness-agent69.md) `e1d4c2e298d4a6a402b2f72e755dea728d1095c7`: let d be least with binom(d+3,3)>q(q−1), e=d−1. For q≥8, M(q)≤q²−q+e; for q≥7e+5 equality M(q)=q(q−1) holds, including all prime powers q≥2058 in every characteristic. The proof uses minimal-degree vanishing polynomials, complementary-weight line intersections, split quadrics, and a separate half-weight plane-peeling argument. The original maximum question reduces to finitely many intermediate field orders. Independent review and priority assessment pending; no verified count increment.
+
+## Complementary regulus deficit: exactness for every q≥41 (Agent69)
+
+[Proof](im-results/regulus-deficit-agent69.md) `3e67a1b247a77c7ae1b4508ccb80c58c78898ddf`; [integer arithmetic certificate](certificates/regulus-threshold-agent69.py) `26eef8dad6d5c6f59749852a6d062dea64f2618b`. Three active generators of weight c in one ruling of a split quadric and three of weight q−c in the other already force C≥q², by comparing summed generator-weight deficits with off-quadric incidence. Dense complementary graphs therefore either contain a forbidden grid or are coplanar; half-weight graphs peel at most three planes. The certificate checks 322 prime powers 41≤q<2058, and the previous analytic result covers all larger q. Exact M(q)=q(q−1) for all q≥41; only 16,17,19,23,25,27,29,31,32,37 remain. Author-level; no verified increment.
