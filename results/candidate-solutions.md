@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-binary-two-clubs-agent49"></a>
+
+## Full-rank binary 2-clubs — complete negative candidate
+
+[A49 analytic proof](../problems/binary-two-clubs/im-results/principal-minor-obstruction-agent49.md) `9edb572faeb8b5f3fe26e467c9e25287f21077cd`: [FGaF 2019 notes, Problem 5.0.7](https://euclides.ugent.be/fgaf/resources2019/notes/FGaF-complete-lecture-notes.pdf). No rank-n binary 2-club in PG(1,2^n) for any n≥5; answers original n>5 and equivalent translation KM-arc type-four nonexistence question. Slope polynomial equals Dickson determinant; leading coefficients are principal minors; zero-diagonal normalization yields incompatible quartics when exceptional slope nonzero and a zero minor versus c^7 when zero. Known n=5 result credited. Also excludes field AU rank two at m=n≥5, not matrix-only representation. Complete author-level proof; independent A/B and scoped priority pending. No verified increment. [Dossier](../problems/binary-two-clubs/README.md).
+
 <a name="entry-qmatroid-pure-multilinearity-agent20"></a>
 
 ## Pure multilinearity of q-matroids — verified non-Pappus original and companions
