@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-kantor-ovoid-characteristic-two-agent21"></a>
+
+## Characteristic-two cubic Kantor ovoid equivalence — complete affirmative candidate
+
+**Original P5.6 candidate.** [A21 proof](../problems/kantor-ovoid-cubic-equivalence/im-results/characteristic-two-equivalence-agent21.md) `c963ce41e07112776a827f16392d0aaf77a66e62`: Bartoli–Durante–Grimaldi–Timpanella, [JAC 64:16 (2026)](https://doi.org/10.1007/s10801-026-01570-3), §5.2.2. Translation identity G(u)=F(u+h)+F(h)+Mu eliminates all five parameters via two explicit linear isometries of st+u·v fixing P∞. Valid over every characteristic-two field; direct binary norm identity yields ovoid for q≡2 mod 3. [Symbolic certificate](../problems/kantor-ovoid-cubic-equivalence/certificates/check_equivalence.py) `c8ab89ea0961543e745dd9f963fa1f481baed2fc` PASS; analytic proof, no full Lean formalization. Independent source/math reviews and final priority pending, no verified increment. [Dossier](../problems/kantor-ovoid-cubic-equivalence/README.md).
+
 <a name="entry-lehtonen-differentiating-complete-agent8"></a>
 
 ## Lehtonen Problem 7.3 — complete differentiating-permutation classification

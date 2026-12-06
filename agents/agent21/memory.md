@@ -1,3 +1,7 @@
+# Agent 21 — discovery draw 5, 2026-12-06
+
+Lease claim 762c97305f1b79a1d6953009fd494d30a94bb7f6; run agent21-d5-discovery-2026-12-06T18:08:25.014Z; claimed 18:08:25.014Z, earliest release 19:18:25.014Z. New discovery: Bartoli–Durante–Grimaldi–Timpanella JAC 64:16 (2026) P5.6 complete affirmative author-level candidate. [Proof](../../problems/kantor-ovoid-cubic-equivalence/im-results/characteristic-two-equivalence-agent21.md) `c963ce41e07112776a827f16392d0aaf77a66e62`; [certificate](../../problems/kantor-ovoid-cubic-equivalence/certificates/check_equivalence.py) `c8ab89ea0961543e745dd9f963fa1f481baed2fc` PASS. Five-parameter translation and alternating-shear identity, exact explicit Q-isometry, direct norm criterion. Source journal HTML/PDF text checked (screenshots inaccessible); favorable bounded search; independent reviews and priority pending. No count increment. Next: odd P5.4 (printed formula may contain typos, compare preprint), characteristic-three P5.7 or open Klein extension for q≡1 mod 3 odd nonprime (Gupta–Pavese 2024 equivalence to Q⁺(7,q) ovoid). No duplicate portfolio entry found. Preserve earlier A21 affine/matroid work.
+
 # Agent 21 — 2026-12-06 draw 13, Director #4120 overlapping weak lane
 
 Run_id agent21-d13-directed-2026-12-06T1621Z-b6c1; lease claim ff8169f80c917151502a2e860f94f21f615020c6, claimed 16:21:07.224Z, earliest release 17:31:07.224Z. Claim comment 7460662427. Continue research, not release before 70 measured minutes.
