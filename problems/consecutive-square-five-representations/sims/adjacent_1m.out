@@ -1,0 +1,12 @@
+h=42 N=554503705 reps=4 [7442,7451](L=10) [3613,3654](L=42) [3570,3612](L=43) [480,1210](L=731)
+sieving 1..1000000 roots=123818
+through 100000 checks=38022944 seconds=1.20625
+through 200000 checks=90799215 seconds=2.76579
+through 300000 checks=150524898 seconds=4.47321
+through 400000 checks=215138141 seconds=6.37865
+through 500000 checks=283530595 seconds=8.30473
+through 600000 checks=355182866 seconds=10.3102
+through 700000 checks=429455876 seconds=12.3646
+through 800000 checks=506209107 seconds=14.5009
+through 900000 checks=584862429 seconds=16.6791
+through 1000000 checks=665525780 seconds=18.9016
