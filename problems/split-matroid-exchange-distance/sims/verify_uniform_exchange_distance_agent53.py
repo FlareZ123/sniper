@@ -86,11 +86,11 @@ def shortest_exchange_distance(k, r, arcs):
 
 def run(name, k, r, arcs):
     c = max_cycle_decomposition(k, arcs)
-    d, states = shortest_exchange_distance(k, r, arcs)
+    d, discovered_before_target = shortest_exchange_distance(k, r, arcs)
     predicted = len(arcs) - c
     print(
         f"{name}: k={k}, r={r}, m={len(arcs)}, max_cycles={c}, "
-        f"BFS_distance={d}, formula={predicted}, states={states}"
+        f"BFS_distance={d}, formula={predicted}, states_discovered_before_target={discovered_before_target}"
     )
     assert d == predicted
     return d

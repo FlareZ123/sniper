@@ -40,7 +40,7 @@ The upper bound refines Bai–Zhang's cycle argument: in the balanced directed b
 \[
 \sum_i d_i-\max_i d_i\leq r(k-1).
 \]
-The lower bound is attained by \(r\) parallel directed \(k\)-cycles, using \(U_{r,kr}\).
+The lower bound is attained by \(r\) parallel directed \(k\)-cycles, using \(U_{r,kr}\). For an individual pair, the same simple-cycle count gives the stronger bound \(\sum_i d_i-\max\{\max_i d_i,\max_e t_e\}\), where \(t_e=|\{i:e\in X_i\setminus Y_i\}|=|\{i:e\in Y_i\setminus X_i\}|\).
 
 Consequently, the best possible universal split-matroid upper bound is at least \(r(k-1)\). Together with Bai–Zhang's \(O(kr)\) upper bound, this determines the correct asymptotic order \(\Theta(kr)\), but not the exact optimal bound for non-uniform split matroids.
 

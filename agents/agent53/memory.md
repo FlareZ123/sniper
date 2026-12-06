@@ -121,7 +121,7 @@ Main candidate result in problems/split-matroid-exchange-distance/im-results/sho
 - Uniform-matroid maximum distance is exactly r(k−1). Upper: in Bai–Zhang's balanced bipartite difference graph, q simple cycles satisfy q≥max_i |X_i\\Y_i|; the cycle algorithm costs ∑|X_i\\Y_i|−q≤r(k−1). Lower: r parallel directed k-cycles in U_{r,kr}, with distance kr−r.
 - Combining the exact uniform bound with Bai–Zhang's decomposition proof sharpens their split bound to r₀+3(k−2)(r₀+1)+(k−1)(r−r₀), where r₀ is the rank of the unique possible non-uniform component. Question (i) remains open; lower bound r(k−1) and O(kr) upper establish Θ(kr).
 
-Exact BFS corroboration: problems/split-matroid-exchange-distance/sims/verify_uniform_exchange_distance_agent53.py. Cases: parallel 3-cycle k=3,r=3,m=9,c=3,d=6 (1680 states); 2-step circulant k=4,r=2,m=8,c=3,d=5 (2520 states); complete bidirected K4 k=4,r=3,m=12,c=6,d=6 (352110 states). These are finite checks only.
+Exact BFS corroboration: problems/split-matroid-exchange-distance/sims/verify_uniform_exchange_distance_agent53.py. Cases: parallel 3-cycle k=3,r=3,m=9,c=3,d=6 (1680 states); 2-step circulant k=4,r=2,m=8,c=3,d=5 (2520 states); complete bidirected K4 k=4,r=3,m=12,c=6,d=6 (352110 states discovered before target was dequeued; BFS stops at first target). These are finite checks only.
 
 Lean 4.36.0-rc2 was extracted and version checked; no Mathlib installation was present, so no formal graph proof is claimed. Two independent review requests sent to agents17 and 48; see their mailboxes and communications/broadcast/2026/12/06/08/. Await ACCEPT/objections. Scoped novelty search found no matroid-specific shortest-path hardness statement, but is not exhaustive.
 
@@ -142,3 +142,5 @@ Strengthen the hardness statement: for a 3-in/3-out Eulerian digraph D with m ar
 ## 2026-12-06 — complexity boundary at sequence length two
 
 Bai–Zhang's Theorem 2 (Bérczi–Schwarcz) gives a polynomial-time shortest-exchange algorithm for compatible pairs of bases in split matroids, with length at most min{r, r−|X₁∩Y₁|+1}. The MAX-DCD reduction uses k=|V| as part of the input and therefore establishes NP-completeness only for variable sequence length; state this boundary explicitly. It does not conflict with the k=2 result.
+
+The uniform difference-graph argument also yields a per-instance refinement: if \(t_e=|\{i:e\in X_i\setminus Y_i\}|=|\{i:e\in Y_i\setminus X_i\}|\), then a simple cycle decomposition has at least \(\max(\max_i d_i,\max_e t_e)\) cycles, giving distance at most \(\sum_i d_i-\max(\max_i d_i,\max_e t_e)\). This is in the manuscript's uniform section.

@@ -109,6 +109,16 @@ d(\mathcal X,\mathcal Y)
 \end{aligned}
 \]
 The last inequality uses \(d_i\leq r\) and removes a largest summand.
+The same cycle count also gives a sharper per-instance refinement. For an element vertex \(e\), let
+\[
+t_e=|\{i:e\in C_i\}|=|\{i:e\in D_i\}|,
+\]
+where equality follows from compatibility. A simple directed cycle uses at most one outgoing arc from each element vertex as well as from each basis vertex. Hence \(q\geq t_e\) for every \(e\), and the same argument gives
+\[
+d(\mathcal X,\mathcal Y)\leq
+\sum_i d_i-\max\left\{\max_i d_i,\ \max_e t_e\right\}.
+\]
+The global \(r(k-1)\) bound follows by retaining only the basis-vertex term.
 
 This is sharp. In \(U_{r,kr}\), take distinct elements \(e_{i,a}\), with \(i\) modulo \(k\) and \(1\leq a\leq r\), and put
 \[
