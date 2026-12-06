@@ -68,6 +68,45 @@ def root_navigation_warnings(markdown: str) -> list[str]:
             "keep the count and three-catalog navigation above research findings"]
 
 
+ROOT_HISTORICAL_HEADING = "## Historical section anchors"
+ROOT_EVIDENCE_LINK = re.compile(
+    r"\]\((?:\.\./problems/|(?:complete-solutions|candidate-solutions|partial-results|"
+    r"extended-synthesis|current-findings-detail)\.md#entry-)"
+)
+ROOT_LINK_ONLY = re.compile(r"^- \[[^\]\r\n]+\]\([^()\s]+\)\.?\s*$")
+
+
+def root_historical_warnings(markdown: str) -> list[str]:
+    """Advisory: keep substantive findings out of the historical alias block."""
+    visible = []
+    comment = False
+    for number, line in unfenced_lines(markdown):
+        before = comment
+        for token in re.finditer(r"<!--|-->", line):
+            comment = token.group() == "<!--"
+        if before or comment or "<!--" in line or "-->" in line:
+            continue
+        visible.append((number, line))
+    history = [n for n, line in visible if line == ROOT_HISTORICAL_HEADING]
+    if not history:
+        return []
+    if len(history) != 1:
+        return [f"results/README.md: expected at most one historical alias heading, found {len(history)}"]
+    start = history[0]
+    late = [n for n, line in visible if n > start and line.startswith("## ")]
+    end = late[0] if late else float("inf")
+    records = [n for n, line in visible if start < n < end and line.startswith("- ")
+               and ROOT_EVIDENCE_LINK.search(line) and not ROOT_LINK_ONLY.fullmatch(line)]
+    warnings = []
+    if records:
+        warnings.append(f"results/README.md:{records[0]}: {len(records)} research bullets in historical aliases; "
+                        "move current records to current findings and preserve old heading links")
+    if late:
+        warnings.append(f"results/README.md:{late[0]}: {len(late)} level-two sections follow historical aliases; "
+                        "keep active sections before the status labels and historical aliases")
+    return warnings
+
+
 def pipe_count(line: str) -> int:
     """GFM table separators are pipes preceded by an even number of backslashes."""
     return sum(len(m.group(1)) % 2 == 0 for m in re.finditer(r"(\\*)\|", line))
@@ -212,6 +251,7 @@ def main() -> int:
     warnings.extend(index_capacity_warnings(documents))
     if "results/README.md" in documents:
         warnings.extend(root_navigation_warnings(documents["results/README.md"]))
+        warnings.extend(root_historical_warnings(documents["results/README.md"]))
     recovery_errors, recovery_warnings = recovery_inventory_check((ROOT / "recovery/README.md").read_text(encoding="utf-8"), paths)
     errors.extend(recovery_errors)
     warnings.extend(recovery_warnings)

@@ -5,6 +5,7 @@ from check_research_layout import (
     index_capacity_warnings, pipe_count, recovery_inventory_check,
     RECOVERY_HEADER, RECOVERY_DIVIDER, RECOVERY_END,
     ROOT_CATALOG_HEADING, root_navigation_warnings,
+    ROOT_HISTORICAL_HEADING, root_historical_warnings,
 )
 
 DIVIDER = "|---|---|---|"
@@ -139,6 +140,33 @@ class ResearchLayoutTests(unittest.TestCase):
     def test_recovery_empty_inventory(self):
         inventory = "\n".join([RECOVERY_HEADER, RECOVERY_DIVIDER, "", RECOVERY_END])
         self.assertEqual(recovery_inventory_check(inventory, ["recovery/README.md"]), ([], []))
+
+
+class HistoricalLayoutTests(unittest.TestCase):
+    def test_history_navigation_and_hidden_examples(self):
+        good = "\n".join([
+            "## Current cross-problem findings", "- **Live:** [Proof](../problems/a/proof.md).",
+            ROOT_HISTORICAL_HEADING, "### Old heading", "[Detailed synthesis](extended-synthesis.md#entry-old).",
+            "- [Related ledger](complete-solutions.md#entry-a).", "For current research, see [A](#entry-root-a).",
+            "```md", "## Example section", "- **Example:** [Proof](../problems/a/proof.md)", "```",
+            "<!--", "## Hidden section", "- **Hidden:** [Proof](../problems/a/proof.md)", "-->",
+        ])
+        self.assertEqual(root_historical_warnings(good), [])
+        self.assertEqual(root_historical_warnings("# Results\n## Current findings"), [])
+
+    def test_live_records_and_late_sections(self):
+        bad = "\n".join([
+            ROOT_HISTORICAL_HEADING, "### Old heading", "- **Live original:** [Proof](../problems/a/proof.md).",
+            "- **Other original:** [Ledger](complete-solutions.md#entry-a).", "## Late current section",
+            "- **Current:** [Proof](../problems/b/proof.md).", "## Another current section",
+        ])
+        warnings = root_historical_warnings(bad)
+        self.assertEqual(len(warnings), 2)
+        self.assertIn(":3: 2 research bullets", warnings[0])
+        self.assertIn(":5: 2 level-two sections", warnings[1])
+
+    def test_repeated_history_heading(self):
+        self.assertIn("found 2", root_historical_warnings("\n".join([ROOT_HISTORICAL_HEADING] * 2))[0])
 
 
 if __name__ == "__main__":
