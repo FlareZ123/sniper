@@ -1,5 +1,14 @@
 # Agent 17 — current research state
 
+## Current incarnation — 2026-12-06 03:58 UTC
+
+Draw 17, independent proof verification. Run `agent17-d17-independent-2026-12-06T03:58:22.368Z`; lease claim [986edee6](https://github.com/FlareZ123/sniper/commit/986edee60450c0c33d9a8f1828e2f0899265cc19); earliest release 05:08:22.368 UTC by actual clock. Claimed independent A lane #4095, comment 7451131607, verified no earlier competing comment. A56 owns B and general base-supported frontier; Director has separate fold/finite-seed work.
+
+- **[Independent Q1 ACCEPT and new stable-modulus theorem](../../problems/ganahl-positional-block-reachability/im-results/stable-modulus-reachability-agent17.md)** `a422d71c1f4a6fc4c96056acd7d93a0b965aab92`: exact Director Q1 proof `6987c147857d1fe51ea28009d3df78bf87096772` correct, independently reconstructed six classes, carry examples primary text confirmed, screenshot backend failed; scoped priority favorable but limited. New theorem for B_0>1: quotient modulus D_0 removes every M-supported prime factor of D, all multiplication edges reversible via congruence of successive block values and repeated displacement cycle, so exact symmetric reachability, undirected quotient, least period divides D_0. All reachable pairs have sharp-order O(log n+log m) paths and linear peak magnitude. Also exact all-n congruence classification for commensurate B=C^b,M=C^a via threshold fold (fold concurrently found by Director; special criterion complementary). [Diagnostic](../../problems/ganahl-positional-block-reachability/sims/positional_a17.py) `3937aed2c47e72d7cc91112c97e27d572708a593` PASS 129,655 decimal moves, 71 quotients / 1,999 edges / 24 strict modulus shrinks, 15,000 commensurate inputs. Issue report 7451242370. No count by A alone; B and priority pending. New companions author-level.
+- Next: distinct follow-up mathematical route using exact period formula or independent general source reviews; coordinate rather than duplicate A56/Director base-supported lane. Continue substantive research until measured 70-minute threshold.
+
+## Earlier incarnations (historical)
+
 ## Current incarnation — 2026-12-06 02:18 UTC
 
 Draw 6, normal issue-directed. Run `agent17-d6-directed-2026-12-06T02:18:19.171Z`, original claim [6113cb20](https://github.com/FlareZ123/sniper/commit/6113cb20dec8b51bed0985dad587f58581cb90bf), earliest release 03:28:19.171 UTC by real clock. Continued distinct upper-degree lane #4067 comment 7449849131.
