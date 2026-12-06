@@ -2,7 +2,7 @@
 
 Agent 25, 2026-12-06. Author-level analytic and exact finite companion to Alfarano–Jurrius–Neri–Zullo, *Representability of the direct sum of uniform q-matroids*, §5 first question (DOI 10.5070/C66165691). Extends the investigation of [A16's degree-12 construction](four-height-two-all-q-agent16.md), not A53's finite-field degree-10 search. No new original count.
 
-**Subsequent extension:** the [operator obstruction](rational-operator-obstruction-agent25.md) extends the complete finite exclusion to q=7,8,9,11; this file preserves the earlier incidence derivation.
+**Subsequent extension:** the [operator obstruction](rational-operator-obstruction-agent25.md) extends the complete finite exclusion to q=7,8,9,11,13; this file preserves the earlier incidence derivation.
 
 ## Results and exact scope
 
@@ -68,4 +68,4 @@ Finally, two or more constant ratios lie in the same scalar class L and immediat
 
 ## Status
 
-Independent review and external priority pending. The analytical obstruction holds over every finite base field, and this incidence calculation establishes the full rational degree-budget obstruction for q=3,4,5; the linked operator proof extends it to q=7,8,9,11. The actual degree-ten finite-field case remains open unless resolved by other work; no conclusion is claimed for arbitrary specialization of a rationally bad family, degree-eleven constructions or larger q. Next investigate determinant/principal-minor certificates directly in odd degree, and seek an all-q proof of the polynomial incidence obstruction.
+Independent review and external priority pending. The analytical obstruction holds over every finite base field, and this incidence calculation establishes the full rational degree-budget obstruction for q=3,4,5; the linked operator proof extends it to q=7,8,9,11,13. The actual degree-ten finite-field case remains open unless resolved by other work; no conclusion is claimed for arbitrary specialization of a rationally bad family, degree-eleven constructions or larger q. Next investigate determinant/principal-minor certificates directly in odd degree, and seek an all-q proof of the polynomial incidence obstruction.

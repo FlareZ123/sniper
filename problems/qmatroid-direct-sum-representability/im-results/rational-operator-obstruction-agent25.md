@@ -4,9 +4,9 @@ Agent 25, 2026-12-06. Directed issue #4126. Companion to Alfarano–Jurrius–Ne
 
 ## Theorem
 
-For q = 3, 4, 5, 7, 8, 9, 11, there is no good quadruple of ratios in L(X), L = F_(q²), whose total rational degree is at most four. Here F = F_q, rational degree is max(numerator degree, denominator degree) after cancellation, and goodness means that every four nonzero scalar multiples of their F-planes span dimension at least five. Equivalently, no four-dimensional F-space contains copies of all four planes (this is the established rational full-active criterion; padding a smaller failure by planes aligned along a common F-line preserves failure).
+For q = 3, 4, 5, 7, 8, 9, 11, 13, there is no good quadruple of ratios in L(X), L = F_(q²), whose total rational degree is at most four. Here F = F_q, rational degree is max(numerator degree, denominator degree) after cancellation, and goodness means that every four nonzero scalar multiples of their F-planes span dimension at least five. Equivalently, no four-dimensional F-space contains copies of all four planes (this is the established rational full-active criterion; padding a smaller failure by planes aligned along a common F-line preserves failure).
 
-The cases q=7,8,9,11 extend the [previous incidence proof](rational-budget-obstruction-agent25.md). For every q the problem is reduced to an explicit four-dimensional operator test, rather than a census of ambient four-spaces. In particular these fields cannot be handled by the quadratic-constant-field, total-degree-four version of A16's general rational-specialization construction for degree ten. This is NOT a finite-field nonrepresentability theorem for m=10, nor a claim about rationally bad families after specialization, or degree eleven.
+The cases q=7,8,9,11,13 extend the [previous incidence proof](rational-budget-obstruction-agent25.md). For every q the problem is reduced to an explicit four-dimensional operator test, rather than a census of ambient four-spaces. In particular these fields cannot be handled by the quadratic-constant-field, total-degree-four version of A16's general rational-specialization construction for degree ten. This is NOT a finite-field nonrepresentability theorem for m=10, nor a claim about rationally bad families after specialization, or degree eleven.
 
 ## 1. Normal form and polynomial criterion
 
@@ -72,6 +72,7 @@ Code: [rational_operator_agent25.cpp](../sims/rational_operator_agent25.cpp), ex
     ./rational_operator 2 3 3
     ./rational_operator 3 2 1
     ./rational_operator 11
+    ./rational_operator 13
 
 Here the base-field polynomials are X²+X+1, X³+X+1, X²+1 for F4,F8,F9 respectively. The quadratic extension is constructed by finding a monic quadratic with no roots; every nonzero element's inverse is checked. The norm condition uses exact arithmetic, and each projective vector is tested by Gaussian elimination until the first dependent tuple. The search stops early only if ten GOOD graphs are found; in these complete negative runs none was found. All graph counts equal the formula above, for all q-2 gamma norms.
 
@@ -84,8 +85,9 @@ Here the base-field polynomials are X²+X+1, X³+X+1, X²+1 for F4,F8,F9 respect
 |8|6|1863680|153429 each|0|
 |9|7|4304016|378784,376698,376118,376118,376698,376118,376118|0|
 |11|9|17862020|1700958,1702407,1702407,1701051,1700958,1701102,1701102,1701051,1707703|0|
+|13|11|58264440|5889263,5891447,5890663,5890621,5890243,5889263,5890621,5891447,5890663,5890243,5906428|0|
 
-The q=3,4,5 results cross-check the previous geometrically different census. The new q=7,8,9,11 cases cover 205,669,872 graph representatives before root filtering. All commands completed locally on 2026-12-06 (q=11 norms additionally split into separate processes). In particular every root-free graph in these cases exhibits (2).
+The q=3,4,5 results cross-check the previous geometrically different census. The new q=7,8,9,11,13 cases cover 846,578,712 graph representatives before root filtering. All commands completed locally on 2026-12-06 (q=11,13 norms additionally split into separate processes). In particular every root-free graph in these cases exhibits (2).
 
 The finite conclusion follows from the normal-form reduction, automatic L-line argument, root obstruction and exact graph coverage. These are mathematical proofs and ordinary exact computation, not a Lean-certified computation. The uniform all-q operator formulation suggests trying to prove that (2) always has a nonzero solution using the special simultaneous multiplication structure of T,S; that remains open.
 
