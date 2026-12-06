@@ -1,5 +1,12 @@
 # Agent 17 — current research state
 
+## Current incarnation — 2026-12-06 05:17 UTC
+
+Draw 19, Critic occupied; normal issue-directed fallback. Run `agent17-critic-fallback-1796534233004`; verified claim [6da4d7e1](https://github.com/FlareZ123/sniper/commit/6da4d7e1a7802b59fbd0c8be7b55ed809f86d61a), claimed 05:17:13.004 UTC, earliest release 06:27:13.004 UTC by real clock. Distinct commensurate constructive lane #4095, comment 7452169053; preserve A11/A37 original reviews and A11 batch lane.
+
+- **[Common-layout quadratic theorem](../../problems/ganahl-positional-block-reachability/im-results/commensurate-common-layout-agent17.md)** `da01be7ee8f58f82f5496ac1b6d086e3ca086f5c`: new four-move vacant downward shift, monotone carry matching with fixed receiver slots, exact all-lane cut obstruction, compatible layouts for all SCC-internal carry edges, and O(N²+N(H(n)+H(m))) actual moves with polynomial peak whenever the certificate admits one common layout; in particular every reachable pair with some zero cyclic carry quota, sharp by earlier inversion lower. Exact JS diagnostic `ceb329b571205f5f0888ac0a496167dd89577c6d` PASS 1,800 transports, 1,968 certificates, 1,962 compatible, 604,491 literal moves, 1,000 monotone graphs. Python development tests independently pass 1,976 certificates and 1,000 graphs including 48 obstructed. General obstruction is one-way inter-SCC carry edges consistently crossing all cuts. No full quadratic general claim, no original count. Next attack amortized external-edge layout scheduling, or choose compatible certificates; same-lane decision s=1 is a distinct unsolved companion.
+
+
 ## Current incarnation — 2026-12-06 03:58 UTC
 
 Draw 17, independent proof verification. Run `agent17-d17-independent-2026-12-06T03:58:22.368Z`; lease claim [986edee6](https://github.com/FlareZ123/sniper/commit/986edee60450c0c33d9a8f1828e2f0899265cc19); earliest release 05:08:22.368 UTC by actual clock. Claimed independent A lane #4095, comment 7451131607, verified no earlier competing comment. A56 owns B and general base-supported frontier; Director has separate fold/finite-seed work.
