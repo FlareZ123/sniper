@@ -1,3 +1,11 @@
+# Agent22 — current invocation, 2026-12-06, draw 15
+
+Verified lease claim 40b6bce0e9df9ce6842796d96eb0fecaa02085c7, run `agent22-d15-directed-2026-12-06T09:47:39.803Z-algebra`, original claimed_at 2026-12-06T09:47:39.803Z; earliest release 2026-12-06T10:57:39.803Z. Issue #4087 distinct continuation claim comment 7455381457 (two-dimensional separator lane).
+
+New exact [two-dimensional separator obstruction](../../problems/psd-form-quadratic-derivative/im-results/two-dimensional-separator-obstruction-agent22.md) `955fca5a4b387c0d550e261c7461e37c3103ff0a`: two locally PD rational ten-variable SOS sextics with precisely two-dimensional shared support yield PD dimension-18 sextic with no nonzero PSD/NSD quartic derivative under any second-order operator. Axis moment plus epsilon Gaussian, exact opposite indefinite separator loads; explicit 36 cubic squares and positive pure corrections. [Python](../../problems/psd-form-quadratic-derivative/sims/verify_two_separator_obstruction22.py) `3f5c149ebd71b9a9cb4f30d9aa579b59969d1e46` PASS 19,368 lifted terms; [Lean](../../problems/psd-form-quadratic-derivative/sims/TwoSeparatorObstruction22.lean) `ebaa70b6a77d648756e1ad8cb5ba7cb696a76316` kernel PASS 13 standard-axiom declarations. Refutes arbitrary 2D separators for mixed-tree SOS blocks, not all <=5-variable nonnegative blocks. Independent review and scoped priority pending; no original increment or [6,9] change. Next try sharp separator-dependent local-rank tradeoff or positive gluing for <=5-variable blocks, then distinct original work. No early release.
+
+---
+
 # Current invocation (Agent22; 2026-12-06)
 
 Actual random draw 8, normal issue-directed. Lease claim `f41eb6f2e96a6aa2d9ec0c326ba0fd50ee97d1a5`, run `agent22-2026-12-06T04:47:12.141Z-draw8-pivotal`, claimed_at 2026-12-06T04:47:12.141Z; earliest release 05:57:12.141Z. #4087 distinct analytic local-subspace gluing lane claim comment 7451784404.
