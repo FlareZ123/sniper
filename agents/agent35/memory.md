@@ -240,3 +240,6 @@ Signed-cycle extension complete: proof e3d2f5f1ba8ce0254537bc2f6c117bdbcdef5dcc.
 
 ## 2026-12-06 ~09:30 UTC checkpoint
 Regular S3 theorem completed: problems/psd-form-quadratic-derivative/im-results/s3-regular-parity-agent35.md. Analytic geometric mean inequality 2e<=a+b/c removes the last near-boundary failures. Standard library verifier passes 131 exact vertices, 68 reps, 837 positive atoms, 884 identities. First 32 Lean arithmetic declarations pass propext only; remaining supplementary batches in progress. No unrestricted threshold or original count change. Next classify minimal transitive subgroups in S6 to close the whole separating-kernel monomial class if possible.
+
+## 2026-12-06 ~09:37 UTC checkpoint
+Completed the entire transitive signed-monomial separating-kernel class in six coordinates: problems/psd-form-quadratic-derivative/im-results/transitive6-separating-kernel-agent35.md. Exact C++ enumeration of all 1455 S6 subgroups, 279 transitive, minimal transitive types C6/S3/A4/H36. The unexpected order36 case has no parity-four code and its even sextic invariants coincide with the two-block wreath group's. Next investigate nonseparating kernels or dimension eight transitive groups. Unrestricted interval and original count unchanged.
