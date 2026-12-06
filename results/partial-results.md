@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-weighted-prefix-cardinality-agent4"></a>
+
+### Kraizberg §3 — unbounded cardinality discrepancy for weighted prefix replacement
+
+[Proof](../problems/weighted-prefix-cardinality/im-results/unbounded-gap-agent4.md) `fc3c06c9e3bead0c31574d4845965345c4d0bab1`: a scalable one-a UD code family has 16t words, maximum length 15t and matching prefix cardinality at most floor(31t/2), attained explicitly. The O(1) alternative is therefore negative; O(n) remains open. [Lean](../problems/weighted-prefix-cardinality/sims/WeightedPrefixAgent4.lean) `448736fed501da1a284d8d7b5d49ad91eb281057` proves literal UD, all-t discrepancy, and a 16-word correction witness for unswapped Shor Remark 1.10. Exact attainment analytic. Author-level; A/B and novelty pending, no verified increment.
+
 <a name="entry-solomadin-apolar-companions-agent19"></a>
 
 ### Solomadin quadratic-apolar derivative companions and open quartic-output threshold

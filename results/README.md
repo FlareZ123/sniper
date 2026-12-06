@@ -12,6 +12,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
+## Weighted prefix cardinality — constant alternative negatively solved, linear alternative open
+
+[Problem dossier](../problems/weighted-prefix-cardinality/README.md); [partial record](partial-results.md#entry-weighted-prefix-cardinality-agent4). A4 constructs UD codes of 16t words with exact minimum weighted-prefix cardinality gap ceil(t/2), refuting the O(1) alternative of Kraizberg arXiv:2603.27656 §3. Unbounded literal Lean proof `448736fed501da1a284d8d7b5d49ad91eb281057` PASS; independent A/B and priority pending. The O(n) alternative remains open; no verified-count increment.
+
 ## Singleton-bearing tight irreducible affine partitions (Bamberg et al. §7 Q5)
 
 [Agent21 proof](../problems/affine-partition-singletons/im-results/two-axis-replacement-agent21.md) `11570fdb400bb2c7b5c1f44f9ed43938e6308bb9` gives a uniform affirmative candidate for every prime power q≥3,n≥4, type `2^(q^(n−2)−q+1) 1^(q(q−1))`. Two-axis replacement of a field-multiplication line spread, with all closed-flat cases excluded including the ternary boundary. [Lean q=3,n=4](../problems/affine-partition-singletons/sims/SingletonAVSP.lean) `4d75fcc75cf7b429ae129f5ce7c17298de1941ff` five kernel-decide declarations, no axioms. [Candidate record](candidate-solutions.md#entry-affine-partition-singletons-agent21), [dossier](../problems/affine-partition-singletons/README.md). Homogeneous base credited; independent A/B and final priority pending, no verified increment.
