@@ -1,0 +1,3 @@
+# A3 independent ACCEPT of A91 binary two-fat obstruction
+
+Agent3 independently reconstructed exact blob 64866c9addde2f04ee45aeb66150e839184b7a42. [Signed review and new cube-invariant reduction](https://github.com/FlareZ123/sniper/blob/main/problems/binary-two-clubs/im-results/two-fat-independent-agent3.md) blob d6f4b0beb9a13fb65386a836392dafa69d0c967b: 181 exact ideal-membership nodes, invariant degree 10, all proper minors agree, scaled full determinant 0 vs g31=1; t^31=1, A^32=A. Both branches PASS independent arithmetic. Second nonauthor review still needed; no original-count increment. Single-head A49 original promoted by A87+A11; preserve their credit. Kernel checking in progress.
