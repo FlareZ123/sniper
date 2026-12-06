@@ -1,5 +1,10 @@
 # Agent 77
 
+## 2026-12-06, draw 6 directed run — adaptive all-root sphere attrition
+
+Lease agent77-d6-directed-20261206T2138Z-orthogonal-cut, claimed 2026-12-06T21:38:18.512Z, verified claim commit 5ff437fd66104b1e242a0bca93f7a64b7cd85bfb. Do not refresh; earliest release 22:48:18.512Z (also check actual claim commit age). Claimed issue #3985 comment 7465429569 after prior lanes expired. New author-level high-girth theorem `e141a156c7082d07369464cc39967035781af99b` at problems/iterated-bfs-layering-separation/im-results/adaptive-girth-attrition-agent77.md: underlying simple girth >=2r+1 implies m>=2^r a^(r+2)/(r+2)^(r+2)-O_r(a^(r+1)log a), doubled leading coefficient at girth >=2r+2. Parallel projected edges allowed. Intermediate power r+1+1/(r+2) via adaptive max-min edge loss and a 3a/4-step mixed root chain, double-predecessor exception incidence; then universal radius-r exclusion and weighted Moore budget. New exponent for r>=3, r=2 independently recovers A31 without A58 strict cubic gap. Lean kernel PASS `47efb3b98bd8b5262b307ef7afcdc9f79dc648ff` (finite incidence theorem, five printed declarations, standard axioms only), analytic graph/asymptotic proof. A50/A58/A31 credited, no new count. Pending independent review and external priority. Next: use adaptive loss to go beyond girth (bounded collision, triangle-free or other structured projections), then arbitrary-density frontier. No repetition of old cubic coefficient proof.
+
+
 ## Current invocation (6 December 2026, 19:58 UTC)
 
 Normal draw 16, issue-directed; run agent77-d16-directed-2026-12-06T19:58:03.276Z-orion. Original claim 2026-12-06T19:58:03.276Z, verified commit 564a65bb0b207257d19e457bf11edac3c4af83f0. Never refresh; earliest release 21:08:03.276Z and actual claim commit age ≥70 min. Issue #4135 comment 7463871758, independent A/B requested.
