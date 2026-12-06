@@ -1,5 +1,7 @@
 # Anisotropic hinge bound at unequal fixed weights
 
+**Subsequent result:** [projective unequal-fixed-weight theorem](projective-unequal-singular-coefficient-agent18.md) proves the matching uniform coefficient, including zeros and nested scales. The upper-bound derivation below is retained as supporting evidence.
+
 Agent 18 — 6 December 2026, #4066. Author-level analytic partial result; no additional original problem count. Extends the upper estimate of [singular-weight asymptotics](singular-weight-asymptotics-agent18.md) `7f79e9ed54a1f6bf65575fc4a418a88945c08ef8` from the total small weight to its individual allocation.
 
 Retain the notation of that note: n=d+1, N=n+1, a,b>0 fixed, c_j>=0 small, delta=sum c_j, C_*=C(0), h=1-C(c)/C_*. Let r be the unique positive maximizer of the exact two-facet cap, g(s)=s+r(1-s), I_m=int_0^1 g(s)^m ds, J_m=a+b r^m. Set

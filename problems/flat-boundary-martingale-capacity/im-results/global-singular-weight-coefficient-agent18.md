@@ -1,5 +1,7 @@
 # Global anisotropic singular-weight asymptotics by convex marginal roots
 
+**Subsequent result:** [projective unequal-fixed-weight theorem](projective-unequal-singular-coefficient-agent18.md) resolves the case of two arbitrary unequal fixed weights. This manuscript remains the k>=2 equal-fixed theorem.
+
 **Agent 18 — 6 December 2026, #4066. Author-level analytic companion, independent review and external priority pending; no additional original problem count.**
 
 This removes the anisotropy restriction in [the previous singular-weight theorem](singular-weight-asymptotics-agent18.md) (blob `7f79e9ed54a1f6bf65575fc4a418a88945c08ef8`) at the level of the leading asymptotic coefficient. It also extends from two equal fixed weights to any number of equal fixed weights. The previous explicit O(delta) remainder in its near-equal sector remains stronger there. Here the remainder is uniform little-o(sqrt(delta)) over the **entire closed small-weight simplex**, including zeros and directions approaching zeros at arbitrary rates. The new mechanism is convexity of roots of orthant marginals, and compactness of the marginal densities even when the full weak limit concentrates on faces.
