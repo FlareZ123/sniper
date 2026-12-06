@@ -55,6 +55,15 @@ def w : List Int :=
 def functional : List Int :=
   List.replicate 10 0 ++ w ++ List.replicate 15 0
 
+def facets (s : Face) : List Face :=
+  (List.range s.length).map s.eraseIdx
+
+theorem literal_closure :
+    tetrahedra.Nodup ∧ triangles.Nodup ∧ edges.Nodup ∧
+    tetrahedra.all (fun s => (facets s).all triangles.contains) = true ∧
+    triangles.all (fun s => (facets s).all edges.contains) = true := by
+  decide
+
 theorem literal_sizes :
     tetrahedra.length = 20 ∧ triangles.length = 40 ∧ edges.length = 27 := by
   decide
