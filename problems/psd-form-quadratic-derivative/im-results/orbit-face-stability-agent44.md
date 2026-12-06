@@ -80,3 +80,16 @@ Write q'=sum_j w_j l_(u_j)^4 with w_j>=0; finite representations suffice by clos
 for B<=eta=1/(2C). Duality of the closed positive sixth-power cone with the cone of nonnegative sextics proves the first assertion. If m(P)>0 the pairing is strict. If m(P)=0 and P is nonzero PSD, it is a positive multiple of F²; harmonicity gives strict pairing as soon as any positive-weight u_j lies off the critical lines. This proves the claimed interior conclusion. In particular no nonzero PD sextic can have (q_v+q')(D)P NSD, since applying SPD A would contradict the positive moment lift.
 
 The result controls a whole neighborhood of the sharp pair-orbit base points in the positive moment cone, including non-symmetric perturbations. It does not settle large mixed-amplitude perturbations in n=8,k=2 or arbitrary mixed types, nor does it improve the unrestricted dimension interval. The real norm and compactness argument is written proof; exact rank and point/weight data are computational certificates, not an end-to-end Lean formalization.
+
+
+## 6. Exact multiplier constraint for arbitrary critical weights
+
+Let q=sum_i w_i l_(v_i)^4 with positive weights and nonzero v_i on critical lines of F. Let K be a quadratic symbol with self-adjoint matrix, L_K=K(D), and E the span of the certified cubature sixth powers. Then qK lies in E iff L_K F vanishes on all v_i. Any qK in C_6 necessarily lies in E. Indeed Section 2 identifies E as the annihilator of F times all cubics G. At critical v_i the product rule gives L_K(FG)(v_i)=(L_K F)(v_i)G(v_i). Choosing G=R L_K F shows necessity by the sum of nonnegative terms w_i ||v_i||² (L_K F(v_i))², and sufficiency follows from the same product rule. If qK is in C_6, it annihilates F² because its Hessian vanishes at critical points. Every positive-weight atom of qK therefore lies in F=0, implying it annihilates FG for every cubic G, hence belongs to E.
+
+For full-span support this says L_K F=0 identically. Write K in blocks on R⊕H_n as [[alpha,u^T],[u,B]], with B extended by zero on the constant vector, and Pi=I-J/n. Direct differentiation gives
+
+    L_K F=(6a alpha+2b tr B) z + <4b u+6c Pi diag B,y>.
+
+Thus alpha=(z0²/t0) tr B, u=−(3c/(2b)) Pi diag B. These are n independent linear constraints; PSD K additionally requires this block matrix PSD. The rank-one harmonic rays K=ww^T are precisely critical directions, by L_K F(x)=2<grad F(w),x>. No claim that these generate the entire harmonic PSD cone.
+
+For rational critical weights this gives a finite sufficient SDP: harmonic PSD K with trace one and nonnegative coefficients on the finite cubature powers representing qK. Failure of this finite SDP does not rule out other cubature atoms. Harmonicity characterizes linear-span membership, not positivity. At uniform weights K=A has positive coefficients on the entire finite spanning set, so a bounded linear right inverse shows that sufficiently small signed critical-weight changes also admit positive representations on that same finite set. Arbitrary large nonuniform weights remain open. No unrestricted [6,9] or count change.
