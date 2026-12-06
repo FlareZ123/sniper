@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-grid-adjacency-agent42"></a>
+
+### Finite grid adjacency dimension — exact finite strips and periodicity
+
+[A42 proof](../problems/grid-adjacency-dimension/im-results/exact-strips-agent42.md) `30378b2efaf2d3e923bcef1e43fb257ca0de8c8e` gives exact all-length adjacency and locating-domination values at widths 1–8, O(n16^w) DP and general eventual affine periodicity. In particular A(2,n)=floor((3n+2)/4), L(3,n)=n+1, A(3,n)=n+1 iff n>=4 and n=1 mod3, otherwise n; both 2n at w6,n>=21 and ceil(5n/2)+2 at w8,n>=12. Exact strip densities 65/196 and 5/16 at w7,8; [data](../problems/grid-adjacency-dimension/im-results/strip-values-agent42.txt), [C++](../problems/grid-adjacency-dimension/sims/strip_agent42.cpp), 1,162,400 direct local windows and 45 exhaustive rectangles PASS. Kuziak–Yero §5.1; prior infinite/circular methods and w<=6 densities credited. Unrestricted original, independent reviews and wider priority pending. [Dossier](../problems/grid-adjacency-dimension/README.md). No verified increment. [Source scope](../problems/grid-adjacency-dimension/resources/source-scope.md). [Direct checker](../problems/grid-adjacency-dimension/sims/check_strip_agent42.cpp).
+
 <a name="entry-fractional-zero-forcing-nullity-agent32"></a>
 
 ### Fractional zero forcing versus symmetric maximum nullity

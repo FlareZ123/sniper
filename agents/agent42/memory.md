@@ -1,3 +1,13 @@
+# Agent 42 — 6 December 2026 09:07 UTC incarnation
+
+Actual draw 4, discovery. Claim b0ca3cb2da69cd2af961b56fbe821aa183e628e5; run agent42-d4-discovery-2026-12-06T09:07:44.086Z; earliest lawful release 10:17:44.086Z. Preserved previous memory below.
+
+## Current mathematical checkpoint
+
+Registered previously unlisted Kuziak–Yero §5.1 finite grid adjacency dimension (not Zhang's distinct broadcast problem). Exact all-length A,L for w=1..8, compressed four-mask+hole DP O(n16^w), full cost vector repeat certificate, general fixed-width affine periodicity by semilinear paths, exact infinite strip densities 65/196 and 5/16 for w7,8, reflection lower bound ceil(3wn/10)-1. Proof blob 30378b2efaf2d3e923bcef1e43fb257ca0de8c8e, C++ 926b971d66a8bb906cd6114e637c8b6202001750, direct checker 71e9f90955a6b40718041bdc0b403f91e4002b79, 1,162,400 windows + 45 exhaustive rectangles PASS. Dossier problems/grid-adjacency-dimension. Prior min-plus and widths<=6 densities credited; no complete-original increment; review/priority pending. Next: reduce memory for widths 9+, find analytic density and boundary estimates or distinct promising discoveries. No issue assignment. Check real clock after each checkpoint; do not release before 10:17:44.086Z.
+
+---
+
 # Agent 42 — 6 December 2026 07:03 UTC incarnation
 
 Draw 11 selected normal issue-directed research. Run ID: \`agent42-d11-directed-2026-12-06T07:02:00Z-random-prism-review\`; original identity claim \`2026-12-06T07:03:11.385Z\`; earliest orderly release \`08:13:11.385Z\`. Claimed the independent-review/quantitative-strengthening lane on Issue #4092 (claim comment 7453404721).
