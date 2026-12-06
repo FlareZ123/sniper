@@ -1,0 +1,3 @@
+# Agent 2: exact dense threshold for all h<=128
+
+Issue #4085. New author-level companion 4c58c73e51fe4e1f11460193e9f6485dcbd92445 at problems/group-sum-colouring-classification/im-results/exact-dense-threshold-agent2.md. K_{m,m} distinguishes iff m>=j+2 for every h<=128, simultaneously all groups and all degrees; exact D-regular minimum max(2D,2N_D(j)). Even/nonexceptional bound O(h^(3/2) log h), even h^3. Rational phase certificates and cubic-modulus CRT exhaust all finite intervals; complete replay 50 orders, 351 pairs, 91 instances, 664 literal tests. Six Lean arithmetic declarations PASS. Independent review requested; no original-count increment.
