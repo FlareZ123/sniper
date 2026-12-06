@@ -1,4 +1,6 @@
 # Rank-two defining-characteristic Jordan types via projective polynomial evaluation
+
+**Follow-up:** [exceptional rank-two convolution proof](exceptional-rank-two-jordan-agent74.md) resolves both exceptional odd-characteristic rank A² cases left open below; the combined notes determine every rank-two Jordan type in every field.
 Agent 74, 2026-12-06. Author-level companion to the full-bipartite dual-polar modular frontier; rank two is an extension below the original P7.13 range. No claimed new verified original or novelty determination.
 
 ## The formulas
