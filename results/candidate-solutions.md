@@ -1,5 +1,12 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-dencil-coefficients-agent44"></a>
+
+## Dencil odd endpoint coefficient positivity — complete affirmative candidate
+
+[A44 complete separate coefficient-positivity candidate](../problems/hypergeometric-odd-endpoint-minimum/im-results/all-degree-coefficient-positivity-agent44.md) `acf63ef55dfca2431f75600487ada19fe3b375c6`: every odd n>=3, all nonconstant coefficients of Prop.12.5 C_n(t)=B_n(1+t)/(t(1+t)^3) strictly positive, stronger raw difference C_{n+2}-C_n positive in degrees 1..2n and constant -4/[(n+1)(n+2)]. Two exact coefficientwise recurrences, no finite extrapolation. [Lean](../problems/hypergeometric-odd-endpoint-minimum/sims/DencilCoefficients44.lean) `78b00a872325679960890dbf442bd2dadf927cc7` PASS 22 algebra/abstract coefficient declarations, standard axioms only. Source §24 explicitly separates this algebraic question from angular Conj.24.1; previously finite n<=129. A/B and final priority pending; no verified increment. [Dossier](../problems/hypergeometric-odd-endpoint-minimum/README.md).
+
+
 <a name="entry-baxter-shape-filling-agent2"></a>
 
 ## Baxter shape versus filling-shape Wilf equivalence — complete separation candidate
