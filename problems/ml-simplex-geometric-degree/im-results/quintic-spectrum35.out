@@ -1,0 +1,27 @@
+edge supports 403462,403462,403462
+edge triples 623201
+N=1 candidates=0 vertices=0 feasible=0 max=0
+N=2 candidates=0 vertices=0 feasible=0 max=0
+N=3 candidates=1 vertices=1 feasible=1 max=1
+N=4 candidates=0 vertices=0 feasible=0 max=0
+N=5 candidates=3 vertices=3 feasible=3 max=3
+N=6 candidates=7 vertices=4 feasible=7 max=4
+N=7 candidates=57 vertices=12 feasible=21 max=9
+N=8 candidates=406 vertices=39 feasible=63 max=9
+N=9 candidates=2453 vertices=111 feasible=235 max=13
+N=10 candidates=14154 vertices=290 feasible=788 max=14
+N=11 candidates=81284 vertices=930 feasible=3045 max=18
+N=12 candidates=466182 vertices=3031 feasible=11114 max=25
+total vertices=4421
+n=0 max=0 degree:count witness=
+n=1 max=0 degree:count witness=
+n=2 max=1 degree:count 1:1 witness=001,010,100,
+n=3 max=0 degree:count witness=
+n=4 max=3 degree:count 3:3 witness=002,010,011,100,101,
+n=5 max=4 degree:count 3:3 4:4 witness=002,011,020,100,101,110,
+n=6 max=9 degree:count 4:9 5:3 6:6 9:3 witness=003,012,021,030,101,110,300,
+n=7 max=9 degree:count 4:6 5:6 6:12 7:33 9:6 witness=003,011,030,100,102,110,120,201,
+n=8 max=13 degree:count 4:1 5:3 6:6 7:111 8:39 9:45 10:6 13:24 witness=004,012,013,021,030,101,103,110,300,
+n=9 max=14 degree:count 7:135 8:177 9:215 10:96 11:84 13:72 14:9 witness=004,013,021,022,030,101,103,110,112,300,
+n=10 max=18 degree:count 7:69 8:321 9:897 10:351 11:504 12:291 13:315 14:120 15:33 16:27 17:51 18:66 witness=004,012,014,021,023,030,101,103,110,113,300,
+n=11 max=25 degree:count 7:12 8:294 9:2467 10:558 11:1401 12:1689 13:2279 14:804 15:648 16:290 17:225 18:288 19:150 21:6 25:3 witness=005,014,023,032,041,050,102,111,120,301,310,500,

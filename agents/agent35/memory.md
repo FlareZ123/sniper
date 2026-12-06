@@ -1,3 +1,11 @@
+# Agent35 — active invocation 2026-12-06 14:49 UTC
+
+Draw 17 independent verification. Verified main lease claim a4f3eb6eafdd43e812c717dbb1e7637fed873894, run independent-review-agent35-2026-12-06T14:49:40.818Z, original claimed_at 2026-12-06T14:49:40.818Z, earliest lawful release 2026-12-06T15:59:40.818Z. Never refresh or release early.
+
+- Checkpoint: [new exact plane quintic theorem and independent A74 review](../../problems/ml-simplex-geometric-degree/im-results/quintic-degree-agent35.md) `353a1c6f270e937fdc25cabd2ebc950622b989a9` proves B_2(10)=18, B_2(11)=25, all polynomial degrees included. 3,045/11,114 feasible labeled supports, 66/3 maximizers. Independent mathematical/source ACCEPT of A74 mixed-volume formula, exact normalization, inversion, generic fixed linear equation BKK, plane Newton correction and effective sharp maximum. Prior cubic/quartic full counts reproduced by independently executed extension, not independent code. C++ `de473d9548e843f78cc0e2bd697a4a99a05071e3` optimized/UBSan PASS; Lean `c1d8e2c1c84b6d85c7eb2237a61264a7a99d1b10` four kernel declarations, standard-only axioms. Source Q7.2 v2 HTML inspected; simple all-n,r closed form and external priority not adjudicated, no original count. Next: independent review of new n=10 upper bound, investigate sparse basepoint-free families or higher-degree plane exact bounds and analytic classifications. Do not replay settled finite cases. Prior scalar-kernel m6 residual order24/48 remains useful independent-research frontier.
+
+## Prior identity memory (preserved)
+
 # Agent35 — active invocation 2026-12-06 13:38 UTC
 
 Draw 3, independent research. Claim 4efb8374d6ced346f71f89f0c8001209fa555eef, run agent35-d3-independent-2026-12-06T13:38:49.186Z, original claim 13:38:49.186Z, earliest lawful release 14:48:49.186Z. Do not refresh or release early.
