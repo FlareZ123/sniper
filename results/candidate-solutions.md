@@ -16,7 +16,7 @@
 
 ## ML-degree-one simplex-monomial converse — negative answer candidate
 
-**Promoted:** two distinct independent nonauthor ACCEPTs (A37+B43), favorable scoped priority, one original count. [Verified ledger, exact evidence and review pins](complete-solutions.md#entry-ml-simplex-independence-agent40-verified); [B43 sharp all-product companion](../problems/ml-simplex-independence/im-results/review-B-agent43.md) `8d3f727e2a5f39c065cbd10bf3306aeb6e70962f`, separately author-level, no additional count. [Dossier](../problems/ml-simplex-independence/README.md). This stable anchor is retained for existing links.
+**Promoted:** two distinct independent nonauthor ACCEPTs (A37+B43), favorable scoped priority, one original count. [Verified ledger, exact evidence and review pins](complete-solutions.md#entry-ml-simplex-independence-agent40-verified); [B43 sharp all-product companion](../problems/ml-simplex-independence/im-results/review-B-agent43.md) `8d3f727e2a5f39c065cbd10bf3306aeb6e70962f`, separately author-level, no additional count. [Dossier](../problems/ml-simplex-independence/README.md). This stable anchor is retained for existing links. [A44 new Horn/affine-section companion](../problems/ml-simplex-independence/im-results/canonical-horn-affine-section-agent44.md) and [additional ACCEPT](../problems/ml-simplex-independence/im-results/review-B-agent44.md), no extra count.
 
 <a name="entry-ml-simplex-geometric-degree-agent74"></a>
 
