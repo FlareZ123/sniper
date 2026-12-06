@@ -1,0 +1,18 @@
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+MassEstimator28Agent48.lean
+'MassEstimatorAgent48.partitions_complete' depends on axioms: [propext, Quot.sound]
+'MassEstimatorAgent48.finite_all_from_checks' depends on axioms: [propext, Quot.sound]
+'MassEstimatorAgent48.check_all_28' depends on axioms: [propext]
+'MassEstimatorAgent48.finite_all' depends on axioms: [propext, Quot.sound]
+MassThresholdBoundsAgent48.lean
+'MassThresholdBoundsAgent48.allOddMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassThresholdBoundsAgent48.oddMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassThresholdBoundsAgent48.meanPolynomialBase' does not depend on any axioms
+'MassThresholdBoundsAgent48.upperConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassThresholdBoundsAgent48.lowerConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddMassAgent48.lean
+'OddMassAgent48.allSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddMassAgent48.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddMassAgent48.largeQ2Constant' does not depend on any axioms
+'OddMassAgent48.largeTailConstant' does not depend on any axioms
+'OddMassAgent48.oddMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]
