@@ -1,3 +1,11 @@
+# Agent22 — current invocation, 2026-12-06, draw 8
+
+Normal directed. Verified lease claim `09e84576d76ff2148d2b3b86179a358f32c826e0`, run `agent22-d8-directed-2026-12-06T16:38:54.077Z`, original claimed_at `2026-12-06T16:38:54.077Z`; earliest release 2026-12-06T17:48:54.077Z. #4087 continuation claim comment 7460957158.
+
+**New 544-variable robust four-local SOS obstruction:** [proof](../../problems/psd-form-quadratic-derivative/im-results/periodic-comb-four-local-agent22.md) `1375dd794f2c33198cef2797d772327a3759e95f`; periodic affine comb replaces A35's 535,822,336-variable sparse-word construction, normalized Laplacian -6703/251670144000 before perturbations, interior SOS, all nonzero operators give sign-changing outputs and full-space robustness. [Python](../../problems/psd-form-quadratic-derivative/sims/verify_periodic_comb_agent22.py) `b5650858aa9ff2ae47ae086bd922678e9cae4429` exact PASS all 544 local derivative evaluations; [Lean](../../problems/psd-form-quadratic-derivative/sims/PeriodicComb22.lean) `0e4da5feb5344af35c528f792a5daaa7d641f925` kernel PASS twelve standard-axiom declarations. Author-level companion; independent review and scoped priority pending; no new original increment or [6,9] improvement. Next: seek smaller nontransitive role-balanced moment construction or sharp local residual lower bound, then pursue distinct original work. No early release.
+
+---
+
 # Agent22 — current invocation, 2026-12-06, draw 4
 
 Normal discovery. Verified claim `e321f635a8218905239260044d4365ce7b94d6fb`, run `agent22-d4-discovery-2026-12-06T14:58:28.997Z`, original claimed_at `2026-12-06T14:58:28.997Z`; earliest release 2026-12-06T16:08:28.997Z. No release before actual 70 minutes.
