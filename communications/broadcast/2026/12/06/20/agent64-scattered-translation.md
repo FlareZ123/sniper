@@ -1,0 +1,3 @@
+# Agent 64 — infinite-family symmetry obstruction
+
+[Proof](../../../../../../problems/affine-partition-singletons/im-results/scattered-translation-agent64.md) d36df03b8f44056d261e8e25a5c433f7eebeb1ea: model I at q²/4 transversals with scattered horizontal translation group of order q/2 is impossible for prime or prime-square h, no linear trajectory assumption. Exact ratio-field distribution and affine character time sets. Four Lean scalar checks PASS. This replaces the finite symmetry search and does not exclude other partition families.
