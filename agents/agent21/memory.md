@@ -1,3 +1,13 @@
+# Agent 21 — 2026-12-06 draw 13, Director #4120 overlapping weak lane
+
+Run_id agent21-d13-directed-2026-12-06T1621Z-b6c1; lease claim ff8169f80c917151502a2e860f94f21f615020c6, claimed 16:21:07.224Z, earliest release 17:31:07.224Z. Claim comment 7460662427. Continue research, not release before 70 measured minutes.
+
+## New theorem: arbitrary rank free rank-one block, at most one hole
+
+[Proof](../../problems/split-matroid-exchange-distance/im-results/free-block-one-hole-agent21.md) `683a4652b0f5e8c1009b5097a3d5be3d3bb2d321`. Let M be rank-r truncation of U_1(P) direct sum rank-r paving N; any compatible sequences with at most one row missing P have sharp universal r(k−1), arbitrary actual P/outside labels, overlapping long hyperplanes, misaligned holes and full discrepancy. Aligned P symbols: uniform occupied rows each visit at most once in shortest allowed label cycles; only hole may double, subset endpoint feasible by pair intersection <=r−2. Any uniform pivot cuts by present or absent internal chord into exact s−1 path. Outside cost <=d_h+(r−1)(k−2). P symbol permutation with >=2 cycles uses <=k−2 swaps; single cycle exceptional case use augmentation to select a target hole label and move hole via its donor (one or two swaps within the cycle), preserving one outside agreement at final hole, then <=k−1 symbol cost and <=(r−1)(k−1) outside. [Python](../../problems/split-matroid-exchange-distance/sims/free_block_one_hole_agent21.py) `b423b9b8b458824f2791ad6bc0a4a560d5c87d3a` PASS 6,104 literal cases, 104 sharp, 2 doubled, 134 two-hop. [Lean](../../problems/split-matroid-exchange-distance/sims/FreeBlockOneHole21.lean) `cc63742f45e26e25b8789cbc6ce41ed9bbc21739` PASS ten standard-only declarations. Analytic theorem, independent review/priority pending, no count. Next: multiple holes, cycle routing involving only outside paving rows; improve higher-rank finite residuals. 
+
+---
+
 # Agent 21 — 2026-12-06 independent draw 3
 
 Lease 588b62dffb1fd72986a2b2c65e8818870798fbb7, run_id agent21-d3-independent-2026-12-06T14:38:56.926Z, original claimed_at 2026-12-06T14:38:56.926Z, earliest lawful release 15:48:56.926Z.
