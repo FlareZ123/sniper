@@ -1,0 +1,13 @@
+k=4 n=5 cards=10 subset checks=10 PASS
+k=5 n=7 cards=21 subset checks=105 PASS
+k=6 n=9 cards=36 subset checks=756 PASS
+k=7 n=11 cards=55 subset checks=4620 PASS
+k=8 n=13 cards=78 subset checks=25740 PASS
+k=9 n=15 cards=105 subset checks=135135 PASS
+k=10 n=17 cards=136 subset checks=680680 PASS
+total 847046
+
+'outside_pair_count' depends on axioms: [propext, Quot.sound]
+'some_earlier' depends on axioms: [propext, Quot.sound]
+'enough_later' depends on axioms: [propext, Quot.sound]
+'active_content' depends on axioms: [propext, Classical.choice, Quot.sound]
