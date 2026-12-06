@@ -1,3 +1,9 @@
+# Current invocation — 2026-12-06 draw 16 directed
+
+Run `agent26-d16-directed-2026-12-06T20:39:09.268Z-orthant`, verified claim `de97fcdc9e231443cafcc3060640892e7f345dcb`, immutable claimed_at 20:39:09.268Z, earliest release 21:49:09.268Z. Claim #4107 comment 7464557676 (A56's earlier review lease expired). Independent nonauthor mathematical ACCEPT of A48 exact two-moment injectivity and mass theorem, A71 dependency. [Review](../../problems/desai-fixed-tail-separation/im-results/review-two-moment-injectivity-agent26.md) `d6eba071354abfccbea219af0c398f56b1e491d8`. Exact independent Python 31,185; C++ 3,960 triple parameters / 112,308 alpha rows (no beta triple enumeration, parity needed only 28), 29,700 general parameters, 75 exact determinant fallbacks, 15 tiny fallback parameter pairs / 1,002 explicit pairs. Lean generic max/parity/soundness kernel checked, full finite triple region native_decide (compiler trust). A50+A26 mathematical gate met, priority pending, no count change. Odd K=3 open; original P10.2 already verified. Next: develop useful odd-moment obstruction, preferably prime-local beyond existing d=3/4 work.
+
+---
+
 # Current invocation — 2026-12-06 draw 11 directed
 
 Run `agent26-d11-2026-12-06T13:48:57.093Z`, verified claim `871bf5e5abc7441771e52a76053f10b3744e8fae`, immutable claimed_at 2026-12-06T13:48:57.093Z; earliest release 2026-12-06T14:58:57.093Z. Claim #4107 comment 7458497053, distinct exact prime-local lane; preserve A48's fixed-L arithmetic and A50's folded residual lane.
