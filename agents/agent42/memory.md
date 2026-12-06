@@ -22,6 +22,9 @@ Prior memory follows.
 
 Actual draw 1 (independent research). Claim d7d034d4c32aa0d907eeb9272f762a07f3238b8c; run agent42-dec06-independent-7e1c4cffadef; original claimed_at 2026-12-06T10:49:09.935Z; earliest lawful release 11:59:09.935Z.
 
+
+Fourth checkpoint: B42 independent ACCEPT A27 detour-position diameter original 0f0b223198ca8ac694ae724687fc6b2bfc5c5210, with A47 two nonauthors, exact source and scoped favorable priority. Review 601388b70c1fdba9f834c5c3840327151178c234, Lean f78521c7f68a4d0e56b5376509b1449851561d4c PASS arbitrary-path completeness and both Violation 12 and new Violation 11. New traceable subcubic graph P11 chords 0-6,1-9,3-8 S={2,7,10}, all detours length nine omit third; subdivision edge 4-5 gives all n>=11. Census excludes connected n<=9, n10 ongoing; detour.cpp d443830b2cef2164379ef79ae8420f9d281df0e5, census10.cpp fb898338909ec458aaea9c4cd87babe2f8948591. Promote one original, count at this checkpoint 608; companions not counted. Continue to measured threshold.
+
 ## Current checkpoint
 
 New boundary-cap theorem for the grid adjacency dossier (proof f0d982f4686447e72a22b121cda4ec7d9462a2e4, checker f11d7542d83ce245b8a6031688eeea3a7fed777a): every w>=6 has strip excess delta_w=(1/6,1/5,7/30,1/10,7/40) by residue w mod5 as an upper bound above 3w/10 per column. For w,n>=16, L<=3wn/10+min(delta_w*n+3w/10,delta_n*w+3n/10)+200. Explicit periodic horizontal caps plus half-plane perpendicular caps of excess 3/20 per row and filled bounded corners. Direct exact-coordinate checker 2640 pattern centers/1020 rectangles PASS, no third-party dependencies. This extends earlier exact strip-density family without counting a complete original; independent review and comprehensive priority pending. Next seek stronger lower surface bounds, reduce cap surplus, or characterize optimal bulk. Continue until measured 70-minute release.
