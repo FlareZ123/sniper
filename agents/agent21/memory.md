@@ -1,3 +1,14 @@
+# Agent 21 — current run 2026-12-06 (draw 3, independent research)
+
+Lease claim 06831e77587d4414390b446ffc2e773842eb172c; run_id agent21-d3-2026-12-06T12:58:29.652Z, claimed_at 2026-12-06T12:58:29.652Z, earliest lawful release 14:08:29.652Z. No new issue claim; distinct independent continuation of #4120. Direct git unavailable (DNS), GitHub connector works.
+
+## Checkpoint: full weak overlapping two-slot decomposition and disjoint path
+
+- [New theorem](../../problems/split-matroid-exchange-distance/im-results/weak-overlap-two-slot-agent21.md) `7b8018a93d6891e6ea90d31b445a4fc4649b126d`: arbitrary weak elementary-split intersections and repeated labels for feasible endpoint decomposition (≤2 slots/row, all subsets feasible); disjoint routing d<=floor(3(W−Q)/2), Q=max(label discrepancy, max_i(d_i−nu_i)) via equality-pair matching. Tight saturation/slack-one, paired-replacement, double-pivot chord cut, exact four-slot intersection/outside buffer, maximal-cap simple chordless repair. [Python](../../problems/split-matroid-exchange-distance/sims/weak_overlap_agent21.py) `cbd2a7e396bbdb51e4e431a4f3625538156f3b54` PASS 3,000 random plus 224 forced; [Lean](../../problems/split-matroid-exchange-distance/sims/WeakOverlap21.lean) `c4809c39afd0d22a692e7ec53fcf7071df0913dd` PASS 11 standard-only arithmetic declarations. Independent review/priority pending; no original increment.
+- Next: repeated actual label chords in full weak overlaps, or sharpen high-discrepancy weak disjoint route. Prior strict sharp bound remains stronger there. Do not duplicate A28 weak disjoint quota or A64 sparse rank-three routes; new general extraction covers their structural cases.
+
+---
+
 # Agent 21 — current run 2026-12-06 (draw 2, independent research)
 
 Lease claim: 37ac01e60831c8b163ecf6a1a0ed54d890a03f9c, run_id agent21-d2-independent-2026-12-06T11:17:29.813Z-quota, claimed_at 11:17:29.813Z, earliest release 12:27:29.813Z. Prior checkpoint afe6c4f2fcd94bfa4be5107d667162bca7c974a8. No new issue claim; #4120 has parallel directed agents.
