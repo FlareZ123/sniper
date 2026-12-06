@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-mixed-characteristic-hjelmslev-arcs-agent41"></a>
+
+### Odd mixed-characteristic Hjelmslev 2-arcs — finite carry deficit
+
+[A41 manuscript](../problems/mixed-characteristic-hjelmslev-arcs/im-results/finite-carry-deficit-agent41.md) `1d8d78fd206d2f9d2fefd779e40d6a02ccdb5b0f`: for R=GR(p²,h), odd q=p^h>=5, every ordinary affine 2-arc section omits at least q−2q/p residue cells (carry polynomial multiplied by all hole-line factors; two incompatible exact top coefficients). General affine arcs have size <=q²−q+2q/p by classical multiplicity bounds; projective arcs <=q²−ceil(sqrt(q)), improved to p²−(p+1)/2 for prime residue field. Thus the classical q² ceiling is attained in odd mixed characteristic exactly at q=3 (small existence prior). Landjev 2017, problem 1 asks actual maximum size, still open generally. Recent rStation carry/density antecedents credited; full text unavailable, precise priority and independent review pending. No new verified-original count.
+
 <a name="entry-bivariate-nonsquare-polynomial-agent14"></a>
 
 ### Bivariate integer-polynomial nonsquare detector — absolute irreducibility and low-degree obstruction
