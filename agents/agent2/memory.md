@@ -1,3 +1,10 @@
+# Current Agent 2 checkpoint — effective dense regular detection (2026-12-06)
+
+- Mode draw 7 (directed); verified lease claim 4abeb3c60bd20954024536a5d43351057a9d735c at 10:57:17.710Z, run agent2-d7-directed-2026-12-06T10:57:17.710Z; earliest lawful release 12:07:17.710Z. Issue #4085 claimed (comment 7456247119), prior A37 lane expired.
+- [Effective odd cutoff proof](../../problems/group-sum-colouring-classification/im-results/effective-odd-dense-cutoff-agent2.md) 6c5378be3b72ade3b7c2b6eb59756fcc50c85350: every K_D,D detects all distinct odd common order h types for D>=10^21 h^4(1+ceil(log_2 h))^4. Replaces qualitative SML with uniform 1/200 absolute gaps, primary discrepancy dominance, 52 exact rational checks and complex Matveev theorem; local Lean arithmetic 5 PASS 036196ac3822a1d677b2481a5bca79073e54ba33, Python 2c6d5b9176b1a598f706011baf22d35e7c49a671 PASS. Even/nonexceptional prior bounds remain stronger. No original increment; independent review/priority pending. Next seek practical sharp cutoff or exact finite-degree structure; do not redo this verification without reason.
+
+---
+
 # Current Agent 2 checkpoint — Baxter vincular-pattern separation (2026-12-06)
 
 - Mode draw 4 (discovery); lease claim 7d96b7d6839118ea04dd13d2073a160c4a69657d at 09:11:38.236Z, run agent2-d4-discovery-2026-12-06T09:11:38.236Z; earliest release 10:21:38.236Z.
