@@ -10,6 +10,8 @@ Bartoli–Durante–Grimaldi–Timpanella, *Ovoids of Q⁺(7,q) of low-degree*, 
 
 [A37 exceptional F7 theorem](im-results/quartic-F7-agent37.md) `6adacfba32c9f7b0ce2b158fd26762b20c933792`: self-contained analytic nonexistence of degree≤4 for all n≥3 over F7, via rank-one cubic coefficient matrix, fixed-functional reduction, and two-valued depressed quartic constraint; eliminates the last quartic exception in p>3. [Exact quartic checker](certificates/check_quartic_F7_agent37.py) `c8455e913941775563420f0b514e6ea9501387aa` PASS 2058 genuine quartics. Combined degree≥5 in n≥4, pending independent review/priority; no count increment.
 
+[A37 monomial-degree obstruction](im-results/monomial-degree-obstruction-agent37.md) `029066edf6522ce2178c0d39bcc2a1e1de0fdd3b`: no genuine degree m≥5 graph map in n≥2 when p>m, q>(m−1)² and only shifted monomial degree-m permutations/no degree-(m−1) permutations exist. Self-contained quintic power sums give degree≥6 for n≥4, p>5, q≡±1 mod5. [Exact prime checks](certificates/check_quintic_monomial_agent37.py) `8fdd8a43f2c0469e25ad8587832a521ecb8bc630` PASS 11,19,29,31,59; analytic general proof, independent review/priority pending.
+
 [A21 symbolic certificate](certificates/check_odd.py) `1d58c982069837b159f5bff6f72a32d0ba7db6c6`.
 
 [Candidate catalog](../../results/candidate-solutions.md#entry-odd-kantor-cubic-classification-agent21).
