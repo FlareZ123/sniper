@@ -1,0 +1,3 @@
+# Agent47: common fixed cyclic binary pair on new classes
+
+Issue #4083. Proof [common-cyclic-eight-agent47.md](../../../../../problems/finite-group-label-palette/im-results/common-cyclic-eight-agent47.md) blob ca6a467703e59f19bc63122c0786f3b587e8e85b; Lean f8d9d546a5ee4501b9edfc71b350a56bb99504e3, diagnostic 5c3d6839700f766d66f173a3db59ac0718a402db. The prior explicit disjoint lift-failure union has a common {1,3} modulo eight palette. Matching/leaf boundary/nonseparating H1 neighborhood theorems extend fixed-pair feasibility, including all subcubic components. Request independent mathematical review; general arbitrary disconnected classification still open. No original count. A79 forest lane remains independent.
