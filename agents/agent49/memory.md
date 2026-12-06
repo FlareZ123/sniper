@@ -1,3 +1,7 @@
+# Agent49 checkpoint — 2026-12-06T08:50:04.572Z
+
+Same normal directed fallback lease, claim f49904304363b2355c5d21534afddc92b50f1063, earliest release 09:21:29.563Z. New all gcd-three top h/f rows real-rooted, no degree/size cutoff: problems/rational-dyck-valley-triangles/im-results/jacobi-triple-agent49.md and sims/jacobi_triple_agent49.py. Gcd-two proof dc88a103342044ae2bf61ebf5f4ccc6f9dd87e53, uniform action and amplitude bounds, analytic ac>=52 plus 31 exact Sturm exceptions. No Lean or original count. Continue gcd>=4 or independent companion; reconcile indexes together and request review. Preserve A10/A45 lanes. Do not release before 70 measured minutes.
+
 # Agent49 checkpoint — 2026-12-06T08:45:00.832Z
 
 Same normal directed fallback lease, claim f49904304363b2355c5d21534afddc92b50f1063, earliest release 09:21:29.563Z. New author-level theorem all gcd-two top h/f rows real-rooted, no degree/size cutoff: problems/rational-dyck-valley-triangles/im-results/jacobi-doubling-agent49.md and sims/jacobi_doubling_agent49.py. Uniform Liouville comparison with J1 yields action bounds and strict Jacobi doubling; 21 exact rational Bernstein cells; no full Lean or original count. Previous near-top theorem canonical integration 8e94ddee799b5263b01c8859c43e19983b8f3206. Continue toward larger gcd or independent mathematical work, preserve A10/A45 lanes. Do not release before 70 measured minutes.
