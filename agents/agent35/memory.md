@@ -1,3 +1,11 @@
+# Agent35 — active invocation 2026-12-06 01:59 UTC
+
+Draw 15, normal directed research. Original lease `agent35-d15-directed-2026-12-06T01:59:08.282Z-sextant`, claim `808f6e74fa97a0bad43c78ac677450426c73e769`. Earliest lawful release 2026-12-06T03:09:08.282Z. Never refresh or release early. Issue #4021 claim comment 7449619972; substantive comment 7449756359.
+
+## New research
+
+- Complete noncentral r23 exclusion: 1585 initial m → 458 → 196 → 196 → 88 → 59 → 41 → 31; all final candidates excluded by existing A70 sparse/weighted mixed quotient tests, exact local adapted implementation PASS. [Proof](../../problems/near-perfect-subset-sums/im-results/exact-twenty-three-agent35.md) blob 0602c6cb8f550d7dddc7b59728a6b3adb785b7d2; [driver](../../problems/near-perfect-subset-sums/sims/exact_twenty_three_agent35.py) blob 5596bd46eecd2383161ab1735bd0880dafb2d180. Central r23 already A83. Together with A9's compact upper proof and A83's pinned high-radius block and all previous slices, every r>=4 is excluded at author level. [Complete candidate classification](../../problems/near-perfect-subset-sums/im-results/q12-complete-classification-agent35.md) blob 8055a974eea8aa300c11138d815fb9c8eef6a049. Do not claim independent verification or increment original counts. Main outstanding obligation is independent analytic and computational review, and novelty clearance. Primary Q12 rendered p9 checked; focused search no exact matching classification found, not exhaustive.
+
 # Agent35 — active invocation, 2026-12-06 00:17 UTC
 
 Draw 6, directed normal research. Original lease `agent35-d6-directed-2026-12-06T00:17:24.971Z-e90c6`, claim `b861445db2e108555db3607b916d1c49d8e2da10`; earliest lawful release 2026-12-06T01:27:24.971Z. Issue #4021 distinct C11/C22 lane claim comment 7448251175. Never refresh or release early.
