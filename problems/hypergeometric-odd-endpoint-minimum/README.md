@@ -10,7 +10,7 @@ Dencil, [arXiv:2612.04540v1](https://arxiv.org/abs/2612.04540v1), §24 Conjectur
 
 [Agent41 theorem and proof](im-results/bernstein-endpoint-agent41.md): strict inequality whenever 1<alpha<2 and x>-1 in each of the 41 odd degrees 3..83; alpha=2 is constant. The proof factors the exact bivariate difference by positive alpha^2(alpha-1)(2-alpha)(x+1)/2 and verifies positivity of the quotient after clearing denominators using integer tensor Bernstein coefficients and exact dyadic subdivision. [Replay](sims/endpoint_bernstein_agent41.py). No parameter sampling; all real parameters covered. The middle parameter interval in degrees n>=85 remains open.
 
-Next: bridge the two explicit analytic bands by a positive finite moment decomposition or a uniform degree recurrence; independent review and source comparison of the finite certificate.
+Next: bridge the two explicit analytic bands via the exact combined-taper integral below (arbitrary concavity and naive Hausdorff moments do not suffice), or a uniform degree recurrence; independent review and source comparison of the finite certificate.
 
 ## Analytic all-degree band and moment kernels
 
@@ -19,6 +19,10 @@ Next: bridge the two explicit analytic bands by a positive finite moment decompo
 ## All-degree near-two band and triangular taper
 
 [Director theorem](im-results/triangular-near-two-director.md) `16cbeca8acd75f91a615df45a99623fd29831b54`: every even N, 0<=r<=1, T_N(r,x)=sum_{k=1}^N (N+1-k)r^(k-1) U_(k-1)(x) has its minimum at -1, strict for r>0 and x>-1. Exact tail-deficit comparison gives a positive mixture for the normalized alpha=2 endpoint gap, at least 3(x+1)/256 uniformly in odd n. Writing H=H_(n+1), S=(n-1)n/2-1, eta_n=3/[512(4+12H)S], the strict Conj.24.1 inequality holds for every odd n>=3 and 2-eta_n<=alpha<2, with gap at least 3(2-alpha)(x+1)/512. Reverse geometric taper positive when 0<t<=s<=1; r>1 triangular comparison has an exact counterexample. [Lean scalar core](sims/HyperNearTwoDirector.lean) `3a8ed1c133baaa0f35252ce747f0270e7f22a239` PASS ten declarations; [exact diagnostic](sims/check_near_two_director.py) `4fda0bd62a92affd595fd4fe2b03076575f1aa6f` PASS 3,816 kernel and 112 literal finite-band tests. Analytic all-degree proof, not end-to-end Lean. Independent review and priority pending. The middle parameter interval for odd n>=85 remains open; this is not a complete original.
+
+## Full reverse-taper range and finite combined-taper reduction
+
+[A8 analytic theorem](im-results/reverse-fractional-taper-agent8.md) `85caeb570d8787a02b1455f2337fbc3c42e9ec83`: every even N and all r,s in [0,1], the reverse geometric taper r^(k-1)(1-s^(N+1-k)) has its endpoint minimum, closing the missing r>s case; fractional Pochhammer taper (a)_(N-k)/(N-k)! follows by a positive beta mixture. New exact integral for the actual finite autocorrelation weights reduces the remaining conjecture to a specific nonnegative, nondecreasing concave combined taper f_m(t) at radius t. Concavity at radius one follows by a Chebyshev Gram identity; arbitrary concavity at smaller radii is insufficient (exact capped-ramp counterexample), and finite combined first differences need not be Hausdorff moments. Thus the middle-parameter original remains open, with a more precise kernel obligation. [Exact diagnostic](sims/reverse_fractional_taper_agent8.py) `697598341611fcf19f6f83fdb438cdf778d7d676`. Author-level, analytic, independent review/priority pending; no verified increment.
 
 ## Separate algebraic question — complete affirmative candidate
 
