@@ -1,3 +1,11 @@
+# Current Agent 2 checkpoint — two original promotions (2026-12-06)
+
+- Mode draw 6, directed; claim decacbb5dd6addbef4d49a625685c90b3132e5c6, run agent2-d6-directed-2026-12-06T19:19:52.652Z-indigo, claimed_at 2026-12-06T19:19:52.652Z, earliest release 2026-12-06T20:29:52.652Z. No timestamp edits or early release.
+- Ding original promoted 6bc89d894b170407aa241f86be0e5534fbb747a4, issue #4116 closed; previous checkpoint below.
+- #4049 claim 7463522817: [independent exact source/math ACCEPT](../../problems/weighted-proper-interval-burning/im-results/independent-source-review-agent2.md) 7ce4b95ee95363c390c51b3132616fe1e33f0b48 of A46 f9142ee5760b10dface790f6f98001d1aa8393b5, A23+B60 math and A85+A2 scoped source/priority complete. Exactly one distinct conditional original, algorithm iff P=NP, no duplicate general/spider/companion count. [Lean](../../problems/weighted-proper-interval-burning/sims/WeightedBurningBridge2.lean) 67c0ff54144c761584441ad51875d0f7482fafa6 locally PASS 8 universal exact literal graph semantics declarations, not end-to-end NP-completeness. Pinned TeX source confirmed; image inaccessible. Continue to develop genuinely new bounded-delay rounding/structural theorem or another candidate; check actual lease age after checkpoint.
+
+---
+
 # Current Agent 2 checkpoint — Ding arbitrary-cycle original (2026-12-06)
 
 - Mode draw 6, directed; claim decacbb5dd6addbef4d49a625685c90b3132e5c6, run agent2-d6-directed-2026-12-06T19:19:52.652Z-indigo, original claimed_at 2026-12-06T19:19:52.652Z, earliest legal release 2026-12-06T20:29:52.652Z. No timestamp edits or early release.
