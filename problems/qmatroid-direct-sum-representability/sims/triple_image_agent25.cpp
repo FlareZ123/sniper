@@ -17,8 +17,15 @@ int a3[3][3]={};vector<pair<int,int>> va;
 void emit3(){off.push_back({a3[0][1],a3[1][0],a3[0][2],a3[2][0],a3[1][2],a3[2][1]});}
 void vals3(int i){if(i==(int)va.size()){emit3();return;}auto [r,c]=va[i];for(int t=1;t<Q;t++){a3[r][c]=t;vals3(i+1);}}
 void gauge3(){for(int z=0;z<64;z++){int parent[]={0,1,2};auto get=[&](int i){while(i!=parent[i])i=parent[i];return i;};memset(a3,0,sizeof(a3));va.clear();for(int e=0;e<3;e++){int s=(z>>(2*e))&3,i=ee[e][0],j=ee[e][1];if(!s)continue;int x=get(i),y=get(j);bool tree=x!=y;if(tree)parent[x]=y;if(s&1){if(tree)a3[i][j]=1;else va.emplace_back(i,j);}if(s&2){if(tree&&!(s&1))a3[j][i]=1;else va.emplace_back(j,i);}}assert(va.size()<=4);vals3(0);}}
+// Compile-time raw polynomial codes; defaults to split quadratic pencil.
+#ifndef QUAD_LOW
+#define QUAD_LOW 1
+#endif
+#ifndef QUAD_HIGH
+#define QUAD_HIGH (Q*Q)
+#endif
 L P3[3],Q3[3];
-void buildDescriptors(L p,L r){auto b=basis({p,r});assert(b.size()==2&&deg(b[1])==3);P3[0]=P3[1]=1;Q3[0]=16;Q3[1]=256;P3[2]=b[0];Q3[2]=b[1];assert(deg(P3[2])<3&&lc(Q3[2])==1);gauge3();byU.resize(N6);L prodp=mul(mul(P3[0],P3[1]),P3[2]);
+void buildDescriptors(L p,L r){auto b=basis({p,r});assert(b.size()==2&&deg(b[1])==3);auto B=basis({pack(QUAD_LOW),pack(QUAD_HIGH)});assert(B.size()==2&&deg(B[1])==2&&gcdp(B[0],B[1])==1);P3[0]=1;Q3[0]=16;P3[1]=B[0];Q3[1]=B[1];P3[2]=b[0];Q3[2]=b[1];assert(deg(P3[2])<3&&lc(Q3[2])==1);gauge3();byU.resize(N6);L prodp=mul(mul(P3[0],P3[1]),P3[2]);
  for(int x=0;x<Q;x++)for(int y=0;y<Q;y++)for(int z=0;z<Q;z++){int d[]={x,y,z};L h[3];for(int i=0;i<3;i++)h[i]=add(Q3[i],sc(P3[i],d[i]));L pr=mul(mul(h[0],h[1]),h[2]);L H[3],D[3];for(int i=0;i<3;i++){int j=(i+1)%3,k=(i+2)%3;H[i]=mul(mul(P3[j],P3[k]),h[i]);D[i]=mul(P3[i],mul(h[j],h[k]));}
  for(auto t:off){int m[3][3]={{0,t[0],t[2]},{t[1],0,t[4]},{t[3],t[5],0}};int pair[3]={t[4]*t[5]%Q,t[2]*t[3]%Q,t[0]*t[1]%Q};int tr=(t[0]*t[4]*t[3]+t[2]*t[5]*t[1])%Q;L U=add(pr,sc(prodp,tr));for(int i=0;i<3;i++)U=sub(U,sc(H[i],pair[i]));assert(deg(U)==6&&lc(U)==1);Mat C{};for(int i=0;i<3;i++){C[3*i+i]=sub(D[i],sc(prodp,pair[i]));for(int j=0;j<3;j++)if(i!=j){int k=3-i-j;C[3*i+j]=sub(sc(prodp,m[i][k]*m[k][j]%Q),sc(H[k],m[i][j]));}}for(L w:C)assert(deg(w)<=5);byU[code(U&M6)].push_back(C);}}
  cerr<<"three-row gauge offdiag="<<off.size()<<" matrices="<<L(off.size())*qp(3)<<" U rows="<<N6<<"\n";}
