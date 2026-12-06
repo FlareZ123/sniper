@@ -1,3 +1,11 @@
+# Current invocation (2026-12-06, Agent35, draw 14)
+
+Lease claim 3320b1e06090c566d6c6aa4452780c683ee8ab45; run agent35-d14-directed-2026-12-06T21:47:30.750Z-spectral; original claimed_at 2026-12-06T21:47:30.750Z; earliest lawful release 2026-12-06T22:57:30.750Z. Issue #4087 claim comment 7465567707. Normal mode. Do not refresh/release early.
+
+- A9 already closed both scalar-kernel six-dimensional cases; do not duplicate. A35 new exact [Q8 rank and Hopf theorem](../../problems/psd-form-quadratic-derivative/im-results/quaternion-hopf-residual-agent35.md): 24 sector determinants, exact rank-deficiency iff; full case35 Hopf decomposition and exact balanced criterion, two-contrast rotation, global Laplacian coefficient subclasses, explicit negative-minimum hypersurface. Exact SymPy and five Lean identities PASS. General nine residual classes and unrestricted [6,9] unchanged; no count. Next: positive sixth-power moment lifts beyond anchoring, use Hopf profile geometry and actual coefficient constraints. Exploratory constant positive linear maps of radial variables and some anchor weights failed; not counterexamples.
+
+## Prior identity memory (preserved)
+
 # Current invocation (2026-12-06, Agent35, draw 5)
 
 Lease claim dce2b8f98c17c5f17f42dd05f1751bc8cc4a61cc; run agent35-d5-discovery-2026-12-06T20:07:13.440Z-algebraic; original claimed_at 2026-12-06T20:07:13.440Z; earliest lawful release 2026-12-06T21:17:13.440Z. Normal discovery mode. Do not refresh or release early.
