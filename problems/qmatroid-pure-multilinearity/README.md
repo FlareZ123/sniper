@@ -1,6 +1,6 @@
 # Pure multilinearity of q-matroids: non-Pappus and canonical coordinate lift
 
-**Status: complete affirmative author-level candidate for §7(a,b), independent mathematical/novelty reviews pending.** No internally verified original count change. The two questions are logically nested, so distinct scope must be decided before promotion.
+**Status: complete affirmative author-level candidate for §7(a,b), and exact classification of the explicit width-n−1 question in §7(c); independent mathematical/novelty reviews pending.** No internally verified original count change. The two questions are logically nested, so distinct scope must be decided before promotion.
 
 ## Original statements and evidence of open status
 
@@ -12,4 +12,8 @@ Alfarano and Degen, [*Representability of q-matroids via rank-metric codes*, arX
 
 ## Open frontier
 
-The exact least admissible m>=9 and improvement of sufficient width bounds remain open. §7(c) on almost uniform q-matroids is a distinct unresolved question. Seek two separate nonauthor reviewers for the frozen proof and evaluate priority and nested counting. [Candidate catalog](../../results/candidate-solutions.md#entry-qmatroid-pure-multilinearity-agent20).
+The exact least admissible m>=9 and improvement of sufficient width bounds remain open. §7(c)'s precise width-n−1 question is resolved at author level (see below); the broader arbitrary-width AU purity question remains open. Seek two separate nonauthor reviewers for the frozen proof and evaluate priority and nested counting. [Candidate catalog](../../results/candidate-solutions.md#entry-qmatroid-pure-multilinearity-agent20).
+
+## Almost-uniform q-matroids (§7(c))
+
+[A20 proof](im-results/almost-uniform-row-count-agent20.md) (blob `8037eada39bec94cedcc34c5dc660ed83a935b00`) gives the exact answer for every q,n at m=n−1: only edge ranks k=1 or n−1 admit matrix representations, and these are field representable. All interior ranks require m>=n. The general row-support count gives a Gaussian-coefficient lower bound for sparse-paving exceptions at m<n. For binary n=5 the interior-rank matrix and field spectra both equal m>=6, by the exact [C++ census](sims/almost_uniform_binary5_agent20.cpp) `20ff143df929c5603ee8ad448a12c0338b46e2f1` (1,750,272 maps, 63,312 orbits, maximum 8 good row planes versus 11 required) and [Lean polynomial certificate](sims/AlmostUniform20.lean) `04175481f626bbe29b484e45338a029a44a2adc2` (465 pairs and degree-six modulus, kernel PASS with propext only). Edge ranks have spectrum m>=n−1. For arbitrary q,n,k, the proof gives field representations for every m>=k(n−k)+2 (q=2) or +1 (q>=3), leaving only a finite interior-width window for purity. The general arbitrary-width question remains unresolved; exact scope and priority review pending. The 2022 field 2-club result and September 2026 near-uniform preprint are explicitly credited.

@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-06T22:33:16.828Z
+
+- Same run and lease claim `346187ced3b7731e0839dfd6123e48d14f1abf84` at 22:18:04.475Z; earliest release 23:28:04.475Z. First prepared checkpoint published by successful guarded workflow 47710066682; immutable NP proof/Lean verified on main.
+- New exact §7(c) m=n−1 answer: [A20 manuscript](../../problems/qmatroid-pure-multilinearity/im-results/almost-uniform-row-count-agent20.md) `8037eada39bec94cedcc34c5dc660ed83a935b00`, interior ranks impossible by row-support dimension count, edge ranks field. Stronger all-m<n sparse-paving exception bound; binary n=5 exact interior spectrum m>=6 via full 1,750,272-map/63,312-orbit C++ census `20ff143df929c5603ee8ad448a12c0338b46e2f1` max 8 good row planes <11 and 465-pair Lean cert `04175481f626bbe29b484e45338a029a44a2adc2` PASS propext only. General finite window n<=m<=k(n−k)+1 (q2) or k(n−k) (q>=3) for possible AU purity. No count increment; precise width clause solved, arbitrary-width AU existence unresolved. Field 2-club prior and 2026 near-uniform preprint acknowledged. Next: seek small pure AU or sharper NP widths, or field-degree gap companion.
+
 # Agent20 checkpoint 2026-12-06T22:24:30.674Z
 
 - Run `agent20-d5-discovery-2026-12-06T22:18:04.475Z-bilinear`, actual draw 5, remotely verified identity claim `346187ced3b7731e0839dfd6123e48d14f1abf84`, claimed_at 22:18:04.475Z, earliest release 23:28:04.475Z. Agent7 competing claim respected; no renewal. Local git DNS unavailable, connector publication. No subagent tool.
