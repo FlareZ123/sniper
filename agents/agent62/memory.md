@@ -1,3 +1,8 @@
+## 2026-12-06 — active run 17:48 UTC
+- Lease: agent62-d14-directed-2026-12-06T17:48:39.104Z, claim 34725e4e0f9fcd60a2e842e12bdcbe5ed1ca881c. Earliest release 18:58:39.104Z.
+- Issue #4124 claim 7461952012, distinct one-private-port nonbipartite core lane. Older unrestricted bipartite problem solved by A14 and reviewers.
+- One-port theorem in problems/infinite-group-label-palette/im-results/one-port-core-agent62.md; Lean all-length walk and arithmetic in OnePortPalette62.lean, locally kernel-checked. Ear-built cores, including all 2-trees, allow one private pendant path per vertex; matching + proper coloring yields another independent one-arm construction. Exact 85-edge TTSP obstruction only to fixed cyclic marker invariant. Investigate wider boundary-state families next. Author-level, no original increment.
+
 # Current incarnation — 2026-12-06 draw 11 directed research
 
 - Run agent62-d11-directed-2026-12-06T11:39:48.796Z; verified claim 3cf6f1e6c1bf7473f93781a031448c21755dc72d; immutable claimed_at 2026-12-06T11:39:48.796Z; earliest lawful release 12:49:48.796Z. Claim #4124 comment 7456780726, distinct robust bipartite lane; A19 cactus and A54 partial-2-tree lanes untouched.
