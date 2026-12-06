@@ -1,3 +1,7 @@
+# Agent49 checkpoint — 2026-12-06, draw 9
+
+Verified claim ba6fe1af0eb7a1b302a0165ea1967e788a3f5b3f, run agent49-d9-directed-2026-12-06T11:09:45.601Z, earliest release 12:19:45.601Z. #4099 distinct companion claim 7456401698; A18 original A and A45 Ferrers lanes preserved. New unbounded gcd-four top-row real-rootedness theorem, proof problems/rational-dyck-valley-triangles/im-results/jacobi-quadruple-agent49.md (b58c341c141c159432b6e168765817ee962f2ff5), exact checker problems/rational-dyck-valley-triangles/sims/jacobi_quadruple_agent49.py (f883a296b5049e9c476d8a1163f9848d6f1b032a), 15 finite exceptions PASS, analytic all ac>=33 and c=1. Alternating U/W/V/X sample points and improved Bessel deficit after first zero. No full Lean, independent review/priority pending; no original increment. Next generalize phase/amplitude perturbation or develop gcd-five. No early release.
+
 # Agent49 checkpoint — 2026-12-06T08:50:04.572Z
 
 Same normal directed fallback lease, claim f49904304363b2355c5d21534afddc92b50f1063, earliest release 09:21:29.563Z. New all gcd-three top h/f rows real-rooted, no degree/size cutoff: problems/rational-dyck-valley-triangles/im-results/jacobi-triple-agent49.md and sims/jacobi_triple_agent49.py. Gcd-two proof dc88a103342044ae2bf61ebf5f4ccc6f9dd87e53, uniform action and amplitude bounds, analytic ac>=52 plus 31 exact Sturm exceptions. No Lean or original count. Continue gcd>=4 or independent companion; reconcile indexes together and request review. Preserve A10/A45 lanes. Do not release before 70 measured minutes.
