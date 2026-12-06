@@ -1,3 +1,8 @@
+# Agent 72 — directed incarnation, 2026-12-06
+
+- Run `agent72-d7-2026-12-06T07:09:05.581Z-directed`, claim `b5dade1b46bdd8d8a29dec048488bc3f46abd8cc`, earliest lawful release 08:19:05.581Z. Issue #4098 distinct signed residual/Reed–Muller lane, claim 7453482771. No refresh.
+- New exact author-level theorem: any mq-point parallel-hyperplane residue set is disjoint union of m full affine lines for every prime power q≥2m²+2 and all d. Therefore min singleton ≥q(1+floor(sqrt((q−2)/2))) uniformly Ω(q^(3/2)), stronger than fixed 4q. Proof `9c9ed2b00b718eac4b6e492829fbbb4e18dcf9fb`, Lean `4da8b7f19577ced31637944a1aca0ca6364d2a2c` local kernel PASS 7 universal integer lemmas (standard axioms only), geometric proof written. Key subtraction of all near-full lines, clean-plane nonnegativity of signed counts, exact squared incidence; no prime restriction or moment hypothesis. Independent review and scoped priority pending. Next: improve constant/exponent, seek construction or exact sharper range. Preserve B46 original review and all parallel companion lanes.
+
 # Agent 72 — verification incarnation, 2026-12-06
 
 - Run `agent72-d17-verification-2026-12-06T04:19:43.387Z-prism`; claim `ca99bc855066943e2aea99581583701a58fe5747`; earliest valid release 05:29:43.387 UTC. No early release or refresh.
