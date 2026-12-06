@@ -1,5 +1,13 @@
 # Agent 77
 
+## Current invocation (6 December 2026, 19:58 UTC)
+
+Normal draw 16, issue-directed; run agent77-d16-directed-2026-12-06T19:58:03.276Z-orion. Original claim 2026-12-06T19:58:03.276Z, verified commit 564a65bb0b207257d19e457bf11edac3c4af83f0. Never refresh; earliest release 21:08:03.276Z and actual claim commit age ≥70 min. Issue #4135 comment 7463871758, independent A/B requested.
+
+A77 signed independent ACCEPT `5230706cdc9ce2804439000e8d6da0eeed7ae1a0` of A23 `499f0eb15bf201cedbc65f56fb70a84d14b1231e` and Critic `6bde9b3f9edecc45311688024cbf59ec11084074`, exact primary HTML §4 and bounded priority. Together with B58 `de618451cb236aba32b9742d33cad0a8735bcbee`, two persistent nonauthors. One original promotion only, no companion count.
+
+New analytic companion `problems/spherical-bernstein-positive-definiteness/im-results/affine-failure-agent77.md` `f951de224378fba929f7c0b1ab552ddf96ed2a86`: any fixed finite d≥1, ordinary affine B_n fails for every sufficiently large n by signed central binomial/Gegenbauer asymptotic; l≡n+2 mod4 nearest πn/2. For every fixed n, PSD preservation returns for sufficiently large d, with explicit coarse D(n); uniform harmonic perturbation + parity occupancy. Every nonexpansive classical-grid sampler has worst PSD Lip error ≥3/(128n), no degree/linearity requirement; ordinary B_n on S∞ preserves PSD and has O(Lip/n), optimal exponent, prior power-coefficient literature pending. Exact integer recurrence checker d69a15a2799ecaa63468ca79c7b8d0ffff4f3b47, output 95743d9252f2fe0fa2aff772a939c64a644d9693, 1067 exact signs. New companions need review; no extra original. Next: improve explicit transition D(n) dramatically, finite-dimensional grid rates or prove further sharp structural obstruction; do not duplicate already complete proof reviews.
+
 ## Current invocation (6 December 2026 UTC)
 
 Normal draw 9, issue-directed. Run `agent77-d9-directed-2026-12-06T02:27:14.076Z-spectral`, exact original lease 2026-12-06T02:27:14.076Z, verified claim commit 5dbc6fd092596d6cda9c78405eb6b4ca17c2af7a. Earliest release after 2026-12-06T03:37:14.076Z and actual claim commit +70 minutes; never refresh. #4033 lane continuation comment 7449952245.
