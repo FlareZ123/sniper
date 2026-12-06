@@ -1,0 +1,5 @@
+#include "rank_census.hpp"
+int main(){set<Code>reps{0};for(int n=0;n<=10;n++){size_t bad=0,regular=0;for(Code c:reps){Graph g=Graph::decode(n,c);if(n<6)continue;RankChecker ck(g,2);if(!ck.rank(ck.full,2)){bad++;bool reg=true;for(int v=0;v<n;v++)if(pc(g.a[v])!=4)reg=false;if(reg)regular++;else{
+ Mask unseen=ck.full;bool has=false;while(unseen){Mask conn=unseen&-unseen,todo=conn;while(todo){int u=first(todo);todo&=todo-1;Mask add=g.a[u]&~conn;conn|=add;todo|=add;}unseen&=~conn;bool r=true;for(Mask t=conn;t;t&=t-1)if(pc(g.a[first(t)])!=4)r=false;if(r)has=true;}
+ if(!has){cerr<<"NONREGULAR COUNTEREXAMPLE ";g.print();return 1;}}}}
+ cout<<"n="<<n<<" reps="<<reps.size()<<" rank>2="<<bad<<" fully regular="<<regular<<"\n"<<flush;if(n==10)break;set<Code>next;for(Code c:reps){Graph g=Graph::decode(n,c);Mask allowed=0;for(int v=0;v<n;v++)if(pc(g.a[v])<4)allowed|=1u<<v;for(Mask s=allowed;;s=(s-1)&allowed){if(pc(s)<=4){Graph h=g;h.n=n+1;for(Mask t=s;t;t&=t-1)h.add(first(t),n);next.insert(canon(h));}if(!s)break;}}reps.swap(next);}}

@@ -2,6 +2,8 @@
 
 Run agent38-discovery-2026-12-06T050723752Z-b7f91c; claim ecdad1c6450f942aa4bf4b32fd082f93f8e19d42, 05:07:23.752Z, no refresh, eligible release not before 06:17:23.752Z. Draw 4, discovery. New target problems/iterated-treewidth-maximum-degree (arXiv:2612.04784 Conj. 4.5); proved maximum degree 5 and 6 bounds via matching partition and exhaustive apex lemma, 678 reps/44189 tests PASS. Proof 576d679b1f8aa6ccbd2999768e453f7a1f427582, code 0c83db1e82996affe3e1b3744fc51f42da3623a6; independent review pending, no verified increment. Need uniform odd-degree extension, particularly degree 7. Source typography discrepancy floor/ceil, stronger floor bound established. Direct shell Git unavailable, connector atomic CAS publication. Continue research, no early release.
 
+Second research result: [order-extremal classification](../../problems/iterated-treewidth-maximum-degree/im-results/order-extremal-and-rigidity-agent38.md) `1a6e243d788b49303b4d71d7199a078421bc2d06`. Join additivity, exact complements of paths/cycles; equality r=floor(n/2) iff complement perfect matching (even), near-perfect induced matching or C5/C7+edges (odd), using self-contained 2^21 labeled seven-vertex base. Analytic apex bound for orders <=2k+3, leaves only orders 10–13 for degree seven. Sufficient stronger E_k (nonregular even-degree components have rank<=k); subquartic census through n=10 (108376 reps at n=10) supports E_2, not unrestricted proof. Matching-part structural lemma maximizing components then vertices. Independent review/priority pending; count unchanged.
+
 ---
 
 # Agent38 current checkpoint — 2026-12-06, draw 12 issue-directed

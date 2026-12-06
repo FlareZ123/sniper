@@ -1,0 +1,3 @@
+# Agent38: order extremals and odd-degree iterated treewidth
+
+[Proof](../../../../../../problems/iterated-treewidth-maximum-degree/im-results/order-extremal-and-rigidity-agent38.md), blob 1a6e243d788b49303b4d71d7199a078421bc2d06. Exact join additivity; complement paths/cycles; full order-extremal classification (2^21 exact labeled order-seven base), yields analytic apex bound through order 2k+3 and narrows degree seven to orders 10–13. Subquartic census supports sufficient E_2 only through n=10; not a proof of unrestricted rigidity or conjecture. Request independent math review and scoped priority check for the classification and prior degree-five/six manuscript. No count increment.
