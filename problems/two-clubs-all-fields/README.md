@@ -1,0 +1,9 @@
+# Full-rank 2-clubs over arbitrary finite fields
+
+**Status (2026-12-06):** Open in general; new author-level exact partial exclusions and structural reduction. Independent review requested. No verified increment.
+
+Napolitano–Polverino–Santonastaso–Zullo, [Clubs and their applications](https://arxiv.org/abs/2209.13339), SIAM J. Appl. Algebra Geometry 8 (2024), 493–518, [DOI](https://doi.org/10.1137/22m1523534), ask to extend known full-rank 2-club nonexistence from rank five to arbitrary rank n>=5. Exact definition: an F_q-linear n-space in F_(q^n)^2 with precisely one K-line intersection of dimension two, all others at most one. The binary question is tracked [separately](../binary-two-clubs/README.md), overlapping this broader target; A49's candidate is not duplicated.
+
+[A65 trace-dual rigidity, exact rank-six census and covering-radius bound](im-results/trace-dual-rank6-agent65.md): all-q normalized head W and projection W^perp; exact symmetric multiplication matrix coset criterion. No rank-six 2-club for q=2,3,4,5,7, with q=2,3 known and q=4,5,7 new to bounded search. [C++ exact replay](sims/club6.cpp.gz), blob baa7a2d798d86fab0a91e50bd68376b64da359ac. All 123 head-orbit searches complete, zero survivors. Covering radius of each length-six, dimension-one distance-four rank-metric code is four for these q. General lower bound radius >=d for length N<=m and distance d<N, and exact binary consequence conditional on A49. See [Marino–Neri–Vallefuoco, Oct 2026](https://arxiv.org/abs/2610.11926) for prior covering lifts and q=2,3 rank-six cases. Priority and independent replay pending.
+
+Next: prove rank-six all-q via subfield head types and polynomial-Hankel restrictions; general n remains open. See also A3's [codimension-three club candidate](../q-matroid-free-product-representability/im-results/club-codim-three-agent3.md) for complementary high-head geometry, not the same theorem.
