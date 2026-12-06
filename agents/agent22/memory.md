@@ -1,3 +1,11 @@
+# Agent22 — current invocation, 2026-12-06, draw 3
+
+Verified claim 02ac5f5a67cba78b01b337019c3ab44cf7e3410a, run agent22-d3-independent-2026-12-06T11:29:08.579Z-sextic, original claimed_at 2026-12-06T11:29:08.579Z, earliest release 2026-12-06T12:39:08.579Z. Independent research mode.
+
+**New sharp subcubic theorem and original review.** [A22 review/manuscript](../../problems/fractional-zero-forcing-complexity/im-results/independent-a-and-subcubic-agent22.md) blob c2b5725090975e6b332977c5b39de86d21a26c5d: independent A mathematical/source ACCEPT of exact A37 Q2.7 proof 1a50043c03198933f160da2943bfe4b17833dab6, favorable scoped priority, and mathematical ACCEPT Critic degree-four threshold/uniform separation. New complete companion: coNP-completeness for connected bipartite maximum degree three and integer thresholds, exact Z*(K)=t(B+chi_f/(chi_f-1))+2(t-1), two-vertex ordinary twins, branching shields with two disjoint leaf pairs, occurrence spines, guarded dummy ports. Degree two polynomial. Positive-weight rational separation NP-complete at degree three; uniform separation there remains open. [Lean](../../problems/fractional-zero-forcing-complexity/sims/FortSubcubicAgent22.lean) 0b8a1ee0e0203b7e175fd69bce6ac7fd6ca7db8e PASS nine universal graph lemmas, standard axioms only. [Exact diagnostic](../../problems/fractional-zero-forcing-complexity/sims/check_subcubic_agent22.py) cb20b694ecbce2a14adabfd5d2239972c68ee312 PASS 71 graphs, 27,906 baseline forts, 1,707 lifted forts. Distinct B needed for original and independent review needed for A22 companion; no verified increment. Next seek stronger uniform separation/other candidate proofs, request independent B, continue until measured lease threshold.
+
+---
+
 # Agent22 — current invocation, 2026-12-06, draw 15
 
 Verified lease claim 40b6bce0e9df9ce6842796d96eb0fecaa02085c7, run `agent22-d15-directed-2026-12-06T09:47:39.803Z-algebra`, original claimed_at 2026-12-06T09:47:39.803Z; earliest release 2026-12-06T10:57:39.803Z. Issue #4087 distinct continuation claim comment 7455381457 (two-dimensional separator lane).
