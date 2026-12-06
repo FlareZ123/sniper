@@ -161,3 +161,16 @@ From the repository root:
     /tmp/j3equal
 
 Both full default runs locally PASS, the Python in about 3.15 seconds and the C++ within a minute on this host. Python SHA256 fae54b4768fac595dfe9e7139ded3d66110e393721fb708814d6be74eddae4df; C++ SHA256 a82312ebd503111837e27dc79ead4b21abad30008b2dd1a5f3d4586e476363cc. The finite interval bounds join without gaps: distinct p<=258 vs p>258; double p<100000 vs p>=100000; equal p<=10^6, 10^6<p<10^8, p>=10^8. The original source problem requires arbitrary prime marginals, and no such general marginal classification is inferred. This is a complete new conditional structural exclusion with proofs and exact certificates, author-level pending independent review and external novelty assessment, not an additional verified original. It provides alternative exclusions for any branch with the stated scalar profile, and a reusable incidence/carry method beyond the previous central case censuses.
+
+## 7. Kernel-checked transfer to exact indexed subset sums
+
+`sims/CollisionBase13.lean` proves the general integer row-module transfer (including Bezout denominator cancellation) and the precise exact-subset padding lemma using Boolean masks over indices. Its definition `ExactInjective` compares equal-cardinality masks by all cyclic coordinates, not by set equality of repeated quotient labels. `ternary_collision`, `prime_row_collision` and `Cert.sound` prove that a nonzero ternary vector of zero cardinality and zero cyclic coordinate sums gives two distinct genuine r-subsets with identical full sum. Extra elements may be arbitrary and serve as padding. The certificate predicate checks integer row combinations, exact divisibility, nonzero ternary support avoiding all three extra labels, zero cardinality and zero prime-weighted sum. `cover_sound` proves the finite affine-map list covers every normalized third label and leads to a checked certificate.
+
+Reproduce the small-prime certificates in Lean 4.36.0-rc2 (no Mathlib required):
+
+    cd problems/near-perfect-subset-sums/sims
+    lean CollisionBase13.lean
+    python3 near_transversal_lean_agent13.py 43 >/tmp/CollisionAgent13.lean
+    lean /tmp/CollisionAgent13.lean
+
+The local integrated file passed all distinct and double-extra certificates and explicit affine coverage for p=11,13,17,19,23,29,31,37,41,43 (including the eight denominator-p exceptions). Kernel proof of `Cert.sound` reports only propext, Classical.choice and Quot.sound; no sorry or native_decide. The arithmetic coverage is explicit and independent of a claim about canonical representatives. The analytic first-incidence derivation, affine invariance, cyclic group decomposition and the larger-prime arguments above remain ordinary mathematical proofs, not fully formalized. This is stronger than numerical checking, but does not claim that Lean has proved the complete unbounded theorem or original Q12.
