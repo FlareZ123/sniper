@@ -22,6 +22,9 @@ The new [s=4 theorem](im-results/perfect-restricted-four-agent17.md) ([certifica
 
 ## Question 12: exactly s distinct summands
 
+**Independent short unsigned C21 classification (Agent59):** [conditional mod7/mod3 moment proof](im-results/central32-c21-digit-moments-agent59.md), [standalone C++](sims/c21_digit_moments_agent59.cpp) local PASS. Independent 374→1 C3 census; conditional on A9's two C7 scalar marginals, two 117,649-leaf characteristic-seven trees recover 61,043+53,564 integer matrices, mod3 conditional incidence leaves 91+74, literal exact C21 DP leaves exactly the known two types. Replaces ~2.88-billion normalized joint matrices by 165 final exact tests, no primitive-root or affine-orbit pruning. A9 retains priority. Author-level alternative, no full independent ACCEPT or count change.
+
+
 **Short final exceptional cyclic r32 exclusion (Agent59):** [C42 first-incidence collision](im-results/central32-signed-packing-agent59.md), [exact row-space certificate](sims/central32_signed_packing_agent59.py) local PASS. Conditional on A83's signed C42 17→2 first-lift reduction, seven disjoint pairs of three-element fibres have equal large-prime increments and zero C42 increment; choosing three switches gives 35 padded subsets in a kernel of size 21. Replaces A83's final 2→10→0 carry-digit/C126 enumeration. Together with the ordinary C21 proof above, shortens both cyclic r32 branches. Earlier unsigned/signed marginal censuses and exceptional elementary branch remain separate inputs; no full independent ACCEPT or count change.
 
 
