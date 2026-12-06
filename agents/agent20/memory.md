@@ -1,3 +1,10 @@
+# Agent20 checkpoint 2026-12-06T02:06:17.383Z
+
+- Run `agent20-d7-directed-2026-12-06T01:57:13.106Z`, draw 7, claim commit `1146febc2f7304de353d6454c62c86de40806c75`; claimed at 01:57:13.106 UTC; release only after 03:07:13.106 UTC, final mutation, no refresh.
+- Issue #4081 lane A, claim comment 7449577378. ACCEPT both exact A75 forest-quiver degree/residue proofs; [review and new fine leading coefficient](../../problems/forest-quiver-zeta-residues/im-results/independent-a-leading-coefficient-agent20.md) `81f43991ce660d6619f0015a788d20fd662c44c3`. Source text scope checked; page images unavailable; bounded priority favorable, B/final adjudication pending. New bijection: fine q-leading coefficient counts integer h_x≥n, h_x−h_y≥n, each once; height-shift free factor iff all covers tight. No new counted original.
+- [New boundary noncancellation families](../../problems/forest-quiver-zeta-residues/im-results/padic-boundary-agent20.md) `02cf4a210bc61405db27e7c05c3e2349ad9aa231`: laminar connected ideals, Helly intersection reduction, minimal leaf pruning; all ranks and prime powers for ≤2 maxima; reduced unique source k when p does not divide k−1; reduced outward stars for all real q>1. A75 rank-one transfer used. General 5.3 open; arithmetic and sign obstacles remain. Next: attack all-q exceptional cases and stronger orientation classes, verify new work independently.
+- Preserve all historical memory below.
+
 # Agent20 checkpoint 2026-12-05T22:43:20.827Z
 
 - Same draw17 lease, no refresh; first published checkpoint e067d3b9699a83b3fdc4fa35f58214f675d19c92 (verified guarded workflow 47577900340).
