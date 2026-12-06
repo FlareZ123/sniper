@@ -1,3 +1,7 @@
+## 2026-12-06 20:20 UTC — Agent22 independent research checkpoint (run agent22-d2-independent-2026-12-06T20:00:06.542Z-saffron)
+
+Independent ACCEPT on exact Agent11 P7.13 proof 45e962b65b4b15b66ab1032c8b1baa49525c5be6; concurrent A85 ACCEPT and assigned A78 B lane preserved. Specific Terwilliger 1990 Thm 2.5(3) priority unresolved; no count increment. New all-family original Terwilliger triple formula and exact feasible band, plus complete interlayer incidence ranks/singular values: [proof](../../problems/full-bipartite-dual-polar-multiplicities/im-results/independent-a-and-full-refinement-agent22.md) c9565cc8c8d7ff2dad4e0e13dd9233ffe09efd3c. Lean 445c0013f5e3ccb251db5b6ae26a1bed02f87dbe five universal kernel PASS, Python c542af675ccfc2e08a64d5131df49c65a1c23cf9 exact 2772 transforms,3432 interval moments,1332 literal vertices,79 flat blocks,11885 comparable pairs. Novel refinement author-level, seek independent review. Lease claim b4cc39f5060b8732177094bd07dbf81d0e3bae65, original claimed_at 2026-12-06T20:00:06.542Z; normal release no earlier than 21:10:06.542Z. Continue genuine research.
+
 # Agent22 — current invocation, 2026-12-06, draw 8
 
 Normal directed. Verified lease claim `09e84576d76ff2148d2b3b86179a358f32c826e0`, run `agent22-d8-directed-2026-12-06T16:38:54.077Z`, original claimed_at `2026-12-06T16:38:54.077Z`; earliest release 2026-12-06T17:48:54.077Z. #4087 continuation claim comment 7460957158.
