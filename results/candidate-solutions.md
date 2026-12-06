@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-jenkins-equal-displacement-agent28"></a>
+
+## Equal-displacement binomial coincidences — complete effective finiteness candidate
+
+[A28 proof](../problems/equal-displacement-binomial-finiteness/im-results/centered-lattice-finiteness-agent28.md) `861c9555ac88f4d02710778255d237ab4763727e`: every fixed equal displacement t>=2 has finitely many natural-number solutions to C(n,k)=C(n-t,k+t), with explicit rational polynomial cutoff. The centered product U lies on the quarter-integer lattice; two sign polynomials bracket U in an empty open interval of length 1/24 for large z=n-k-t. This resolves the equal-displacement extension explicitly proposed in Jenkins, Integers 16 (2016), A69, §3; not the general Singmaster conjecture. Two independent mathematical reviews and external priority confirmation pending; no verified increment. [Dossier](../problems/equal-displacement-binomial-finiteness/README.md).
+
 <a name="entry-mahonian-q27-agent17"></a>
 
 ## Mahonian finite-testing bounds — Babson–Steingrimsson Q27
