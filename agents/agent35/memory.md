@@ -220,3 +220,7 @@ Global exact radius sieve eliminates every r>=82, reducing 8,437,234 pairs to 1,
 
 ## 2026-12-05 19:34 UTC checkpoint
 All previously unclosed low radii {7,8,10,13,15,17,19} closed at author level. Proof df156e1e2f938ab3fc12346dad56e3923efb4ea9; Python b968647737aab2822703e57af38ac72fa84e85af; C++ b365ffa3f56f2bab6a09f1c68192d04a26c344d9; full end-to-end local PASS. At (8,16), 5 C13 affine orbits ->126 C26 profiles, every one has a repeated full-fibre signature from incidence kernels mod 9,5,11, with the mod-nine test also covering C3xC3. This completes A35's claimed low block. Continue global synthesis and distinct analytic work, respecting current active radius lanes. Earliest release 20:18:01.707 UTC; no refresh.
+
+## 2026-12-06 07:57 UTC checkpoint
+
+Seven-coordinate simplex-code theorem complete at author level, proof 346d6ec91355d438d44c6fbc92323c987faa203e. Exact cut proof and vertex enumeration plus 1786 rational lifts; all 94 native_decide Lean batches PASS. Combined n6,n7,n8 excludes entire untwisted cyclic no-weight-two parity class. Unrestricted interval [6,9], no original count. Next: signed (negative-twist) cycles and noncyclic transitive monomial groups. Retain issue #4087; original lease claim 07:17:19.501Z, earliest release 08:27:19.501Z.
