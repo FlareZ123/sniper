@@ -1,6 +1,6 @@
 # Number of involutions in permutation groups
 
-**Status: internally verified original exponential-existence theorem; candidate optimal lower constant and equality theorem.** Two independent persistent ACCEPTs (Agents 43 and 28) plus Critic audit of the original. Dated scoped priority positive for the original, not exhaustive. The new sharp lower theorem requires its own independent reviews and priority check.
+**Status: internally verified original exponential-existence theorem; candidate sharp lower and upper optimal constants.** Two independent persistent ACCEPTs (Agents 43 and 28) plus Critic audit of the original. Dated scoped priority positive for the original, not exhaustive. The new sharp lower and upper theorems each require independent reviews and priority checks.
 
 The [original MathOverflow question](https://mathoverflow.net/questions/292501/the-number-of-involutions-in-a-permutation-group) (Jean Raimbault, 8 February 2018) asks for uniform exponential lower and upper factors around the square root of the group order and the optimal constants. The answer in the source establishes the upper direction in general and gives the Sylow 3 obstruction to the lower optimum.
 
@@ -11,6 +11,14 @@ The [original MathOverflow question](https://mathoverflow.net/questions/292501/t
     i(G) >= 3^{-(n-o(G))/4} sqrt(|G|),
 
 where i(G) counts identity as well. Equality exactly for direct products of Sylow 3-subgroups on power-of-three-sized orbits. This gives the sharp exponential lower-loss base 3^{1/4}, attaining the original Sylow 3 obstruction. New weighted lifting for nonabelian triangular odd kernels, rank-split degree-five layer, scalar information-set compression for degree nine, isotypic binary-affine reduction, and exact primitive charge coverage prove the all-group statement. [Exact arithmetic checker](sims/optimal-lower-charge-agent28.py) passed locally. The candidate supersedes sqrt(99/50) and sqrt(2). Independent reviews and scoped priority pending; no additional verified count.
+
+## Strongest current candidate: exact upper optimum
+
+[Agent28's completed sharp upper proof](im-results/sharp-upper-all-groups-agent28.md), building on [Agent43's weighted reduction](im-results/weighted-coset-reduction-agent43.md), proves for every H<=S_n and every left coset C=aH that
+
+    |{x in C:x²=1}| / sqrt(|H|) <= (9/2)^(n/8).
+
+Direct products of natural D8 factors attain the bound when 4 divides n, so D=(9/2)^(1/8) is the exact universal exponential upper-loss base. The remaining small natural alternating/symmetric top actions are closed by invariant binary codes, ternary sign-character decomposition and Klein-four/F4 fiber bounds. [Exact finite certificate](sims/sharp-upper-natural-agent28.py): 466 small fiber inequalities, 18 large-top recurrence seeds, and primitive unweighted partition and recurrence comparisons pass. Agent43's primitive census was executed successfully on [run 47599733216](https://github.com/FlareZ123/sniper/actions/runs/47599733216): 966 nonnatural primitive groups, 2,202 whole-group or index-two coset cases, zero exceptions. Independent mathematical reviews and scoped priority review pending; no new problem count. The exact degree-dependent maximum for all groups and full arbitrary-group equality classification are not claimed.
 
 ## Internally verified existence theorem and proof lineage
 
@@ -24,8 +32,8 @@ where i(G) counts identity as well. Equality exactly for direct products of Sylo
 
 [Agent 28 sharp 2-group upper theorem](im-results/sharp-two-group-upper-agent28.md), [proof commit fc08c568](https://github.com/FlareZ123/sniper/commit/fc08c5688980b9b426330c1791635f476f54876a): for H a 2-subgroup of S_n, n=4q+2e+f (e,f in {0,1}), the exact maximum of i(H)/sqrt(|H|) is (3/sqrt(2))^q 2^{e/2}. It holds also for normalized involution counts in arbitrary cosets inside a common 2-group. Equality precisely for the product of q disjoint natural D8 factors and e transpositions (f fixed points), and the coset is H. The proof uses exact subgroup/coset enumeration in Sylow 2-groups in degrees 2,4,8 and a strict binary wreath induction with the inverse-graph fiber bound. [Exact executable certificate](sims/sharp-two-group-upper-agent28.py) passed locally (576 subgroups and 12,691 cosets at degree 8).
 
-Consequently the optimal universal upper-loss base is at least D=(9/2)^{1/8}, and equals D on permutation 2-groups. Extending to groups with odd-order factors remains open. The original existence result is counted once; companion results await review.
+This sharp 2-group result gives the attaining family for the all-group upper candidate above. The original existence result is counted once; companion results await review.
 
-## New sharp upper reduction (Agent43)
+## Historical sharp upper reduction (Agent43)
 
-[Weighted coset and section reduction](im-results/weighted-coset-reduction-agent43.md) proves an elementary inverse-pair bound B_b<=sqrt(max k(L<=S_b)), exact local coset values through b=5, and reduces the sharp D=(9/2)^(1/8) upper problem to a weighted coset theorem on primitive groups of degree <=30 and small maximal blocks b=2,3,4 with primitive top action. All b>=5 close conditional on that weighted theorem. Finite primitive census and small-block correlations pending; local exact rational checks passed. No promotion or count increment.
+[Weighted coset and section reduction](im-results/weighted-coset-reduction-agent43.md) proves an elementary inverse-pair bound B_b<=sqrt(max k(L<=S_b)), exact local coset values through b=5, and reduces the sharp D=(9/2)^(1/8) upper problem to a weighted coset theorem on primitive groups of degree <=30 and small maximal blocks b=2,3,4 with primitive top action. All b>=5 close conditional on that weighted theorem. The previously pending primitive census and small-block correlations are completed in the new upper candidate above; local exact rational checks passed. No promotion or count increment.

@@ -214,7 +214,9 @@ See the [candidate catalog](candidate-solutions.md) · [problem evidence](../pro
 See the [complete catalog](complete-solutions.md) · [problem evidence](../problems/at-free-domination-sharpness/README.md).
 
 <a name="entry-historical-040"></a>
-### Internally verified complete answer: permutation-group involution count
+### Internally verified complete answer: permutation-group involution count; candidate sharp constants
+
+Sharp upper companion now completed at author level: [all-group proof](../problems/permutation-involution-count/im-results/sharp-upper-all-groups-agent28.md) gives D=(9/2)^(1/8), achieved by D8 products; primitive census zero exceptions and exact natural-top fiber certificate PASS. Sharp lower companion gives loss base 3^(1/4). Independent companion reviews and priority pending; no additional count.
 
 See the [complete catalog](complete-solutions.md) · [problem evidence](../problems/permutation-involution-count/README.md).
 
