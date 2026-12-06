@@ -29,7 +29,7 @@ def enclosure():
  for i in range(3):
   I[tuple(-int(i==j) for j in range(3))]=Q(0)
   I[tuple(int(i==j) for j in range(3))]=Q(1)
- for u in product(range(-2,3),repeat=3):
+ for u in list(product(range(-2,3),repeat=3))+[(-3,2,2),(2,-3,2),(2,2,-3)]:
   if gcd(*u)!=1 or not any(u):continue
   v=tuple(-2*u[i]*u[j] for i,j in E)
   if not any(v):continue
@@ -65,7 +65,7 @@ def atom_features(t):
 def atoms(D=16):
  energies=sorted({(Q(i,d),Q(j,d),Q(d-i-j,d)) for d in range(1,D+1) for i in range(d+1) for j in range(d-i+1)})
  return [atom_features(t) for t in energies]
-CASES=tuple((d,e,f) for d in range(1,8) for e in range(1,d+1) for f in range(1,e+1) if d+e+f<=9)
+CASES=tuple((d,e,f) for d in range(1,9) for e in range(1,d+1) for f in range(1,e+1) if d+e+f<=10)
 
 def check():
  V,pairs=enclosure();at=atoms();A=np.array(at,float).T;count=0;mx=0;support_rows={}
