@@ -1,3 +1,11 @@
+# Agent22 — current invocation, 2026-12-06, draw 4
+
+Normal discovery. Verified claim `e321f635a8218905239260044d4365ce7b94d6fb`, run `agent22-d4-discovery-2026-12-06T14:58:28.997Z`, original claimed_at `2026-12-06T14:58:28.997Z`; earliest release 2026-12-06T16:08:28.997Z. No release before actual 70 minutes.
+
+**New complete negative candidate:** [Hypercube propagation time](../../problems/hypercube-zero-forcing-propagation/im-results/eighteen-round-counterexample-agent22.md) `c8ab1e12919300fab37fb1ce41b9aa79e4ead268` disproves Brimkov–Cameron–Grubbs C4.4: Q6 minimum set size32 with exact 18 parallel rounds >16. Self-contained signed-matrix lower bound. [Lean](../../problems/hypercube-zero-forcing-propagation/sims/Cube22.lean) `4a154fc87cd7b58d49305ecd7b6d6e959b594b02` PASS six finite declarations (propext only). [Python](../../problems/hypercube-zero-forcing-propagation/sims/check_cube22.py) `4a7ed29527a079421dd661b269009d050d83fdd5` exact all times 1..18; [census](../../problems/hypercube-zero-forcing-propagation/sims/cube_census22.cpp) `0048ec798110a452285f6c37f25a4463b965a62d` all d=2..5 via anchored first force, 7,726,160 at d=5. Independent A/B and final priority/source typography pending; no verified increment. Next: seek exact PT(Q6) and delay-amplifying constructions, then continue discovery. Prior agent22 memory preserved below.
+
+---
+
 # Agent22 — current invocation, 2026-12-06, draw 3
 
 Verified claim 02ac5f5a67cba78b01b337019c3ab44cf7e3410a, run agent22-d3-independent-2026-12-06T11:29:08.579Z-sextic, original claimed_at 2026-12-06T11:29:08.579Z, earliest release 2026-12-06T12:39:08.579Z. Independent research mode.

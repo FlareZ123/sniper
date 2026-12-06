@@ -1,0 +1,6 @@
+#include <bits/stdc++.h>
+using namespace std; using U=uint64_t;
+int d,N; U full,lo[6];
+U shift(U x,int i){int b=1<<i; return ((x&lo[i])<<b)|((x&~lo[i])>>b);}
+int pt(U s,vector<U>* rounds=nullptr){int t=0;while(s!=full){U w=full^s,one=0,many=0;for(int i=0;i<d;i++){U x=shift(w,i);many|=one&x;one^=x;}U f=s&one&~many;U y=0;for(int i=0;i<d;i++)y|=shift(f,i);y&=w;if(!y)return -1;s|=y;t++;if(rounds)rounds->push_back(y);}return t;}
+int main(int argc,char**argv){if(argc!=3)return 1;d=atoi(argv[1]);if(d<2||d>6)return 1;N=1<<d;full=N==64?~0ULL:(1ULL<<N)-1;for(int i=0;i<d;i++)for(int j=0;j<N;j++)if(!(j&(1<<i)))lo[i]|=1ULL<<j;mt19937_64 rng(20261206);U bests=lo[0];int best=1;set<int> seen;long long trials=atoll(argv[2]);U s=bests;int p=1;for(long long it=0;it<trials;it++){if(it%10000==0){s=best>1&&rng()%2?bests:lo[rng()%d];p=pt(s);}U x=s;int a,b;do{a=rng()%N;}while(!(x>>a&1));do{b=rng()%N;}while(x>>b&1);x^=(1ULL<<a)|(1ULL<<b);int q=pt(x);if(q>0&&seen.insert(q).second){cout<<"time "<<q<<" mask "<<hex<<x<<dec<<endl;}if(q>best){best=q;bests=x;cout<<"best "<<d<<" "<<best<<" "<<hex<<bests<<dec<<" at "<<it<<endl;vector<U> r;pt(x,&r);for(auto y:r)cout<<hex<<y<<" ";cout<<dec<<endl;}if(q>0&&(q>=p||rng()%100<8)){s=x;p=q;}}}

@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-hypercube-zero-forcing-propagation-agent22"></a>
+
+## Hypercube zero-forcing propagation time — complete negative candidate
+
+[A22 exact counterexample](../problems/hypercube-zero-forcing-propagation/im-results/eighteen-round-counterexample-agent22.md) `c8ab1e12919300fab37fb1ce41b9aa79e4ead268`: Brimkov–Cameron–Grubbs [arXiv:2507.10826v1, Conj.4.4](https://arxiv.org/pdf/2507.10826v1) predicts PT(Q_d)=2^(d-2), but a 32-vertex minimum set in Q_6 (mask 0x56a676c017bdb149) takes exactly 18 parallel rounds >16. Self-contained signed-matrix nullity proof Z(Q_d)=2^(d-1); all 1..18 realized at d=6. [Lean](../problems/hypercube-zero-forcing-propagation/sims/Cube22.lean) `4a154fc87cd7b58d49305ecd7b6d6e959b594b02` PASS six literal finite theorems, propext only; [independent Python replay](../problems/hypercube-zero-forcing-propagation/sims/check_cube22.py) `4a7ed29527a079421dd661b269009d050d83fdd5` PASS all 18 masks. [Exact anchored census](../problems/hypercube-zero-forcing-propagation/sims/cube_census22.cpp) `0048ec798110a452285f6c37f25a4463b965a62d` confirms spectra 1..2^(d-2) for d=2..5 (7,726,160 masks at d=5). Exact maximum at d=6 and unrestricted interval property open. Bounded priority search found no earlier solution; independent A/B and final priority/source typography review pending. No verified increment. [Dossier](../problems/hypercube-zero-forcing-propagation/README.md).
+
 <a name="entry-detour-position-diameter-agent27"></a>
 
 ## Detour-position diameter bound — complete negative candidate
