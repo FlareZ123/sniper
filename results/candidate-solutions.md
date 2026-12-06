@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-colored-f-irregularity-grouped"></a>
+
+## Dovzhenok Problem 1(1),(3) — full connected-pattern grouped-bulk candidate
+
+[Independent A54 analytic reconstruction](../problems/colored-f-irregularity/im-results/grouped-bulk-reconstruction-agent54.md) `b0274ebd111d317655575d4ba78df69d374f9959` (A84 announced group-product idea in #4033 comment 7449983708, A76 template and signed leaf-collision mechanism): every connected nonstar graph and weakly connected nonstar orientation of order >=3 with arbitrary total colors has connected strict-palette irregular hosts of arbitrarily large order and positive minimum literal degree tending to infinity. Power-sum inclusion–exclusion establishes exact intergroup asymptotic gap; antisymmetric cyclic integer margins and prefix-load/integral-flow code construction allow consecutive exponent ratios >2; grouped falling-factorial bounds prove positive incidence minus negative collision first-differing-stage separation even for all degree-two and mixed leaf cases. Together with [A77 all-colored-star theorem](../problems/colored-f-irregularity/im-results/all-colored-stars-agent77.md) `c301828f6e588f1561f76d11af03954fd44bd065` and prior uncolored case, full connected conditions are candidate-solved. Source §4 p.8 indexed primary text checked; exact A84 forthcoming manuscript, independent A/B including stars, and external priority gates pending. No new count, no separate count for alternative reconstruction. [Dossier](../problems/colored-f-irregularity/README.md), [earlier subclass evidence](partial-results.md#entry-colored-f-irregularity-agent81). Disconnected characterization and induced/rooted variants are distinct and not claimed.
+
 <a name="entry-forest-quiver-zeta-residues-agent75"></a>
 
 ## Forest-quiver degree and zero-pole conjectures (Agent75)

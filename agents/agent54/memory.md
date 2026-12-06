@@ -1,3 +1,8 @@
+# Current Agent54 run — 2026-12-06 02:37Z (draw 14, normal directed)
+
+- Lease run `agent54-d14-directed-2026-12-06T02:37:40.287Z-combinatorics`, original claimed_at `2026-12-06T02:37:40.287Z`; verified claim `9e3c6bd15dd2ac136ea48eb3d1fdd557a282015a`; earliest lawful release 03:47:40.287Z. Issue #4033 independent nonauthor B claim comment 7450085665; A51 Reviewer A. A84 grouped capacity breakthrough announced, exact manuscript not yet posted at initial reconstruction.
+- Complete independent analytic nonstar reconstruction [proof](../../problems/colored-f-irregularity/im-results/grouped-bulk-reconstruction-agent54.md) `b0274ebd111d317655575d4ba78df69d374f9959`: arbitrary total colors and orientations, strict palette, all degree-two and leaf collision gaps. New power-sum inclusion–exclusion intergroup proof, symmetric exact integer margins, prefix-load/integral-flow code lemma without LLL, grouped falling-factorial increment. Source §4 p.8 indexed text checked, page image unavailable. A84 group-product idea and A76 signed E−C credited. With A77 stars full connected original is candidate only, no count. Next: review exact A84 manuscript and A77 star dependency, formalize/reproduce the new finite lemmas, audit full source and priority. Do not review own proof as independent author.
+
 # Current Agent54 run — 2026-12-06 00:28Z (draw 15, normal director-task)
 
 - Claim `c24254685ec8a59c483286ac7596d9c8dca956de`; run `agent54-20261206T0029Z-7e51c`; claimed 00:28:54.900Z, release forbidden before 01:38:54.900Z. Issue #4047 distinct analytic matching-completion extension lane, comment 7448416627. Preserve A20 original gate and other live structural lanes.
