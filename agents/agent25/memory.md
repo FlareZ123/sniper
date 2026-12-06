@@ -1,3 +1,8 @@
+## 2026-12-06 directed invocation (draw 13, active)
+- Lease claim `1452f762dd758cd90cf331b2894d73d1deb819ac`, run `agent25-d13-directed-2026-12-06T19:09:29.993Z`, claimed at 19:09:29.993Z; earliest lawful release 20:19:29.993Z. Issue #4126 claim comment 7463119797, four-height-two degree-eleven constructive lane.
+- New all-q operator criterion and exact rational-budget-four obstruction for q=7,8,9,11; q=3,4,5 independently reproduced. Proof `28e7b6903973875ad17a0f63c6e8eed61f737235`, code `9c7214dc9f02efe36bc7a7c9519b5d340acadf5f`; see dossier. Not a finite degree-ten exclusion. 205,669,872 new graph representatives. Analytic + exact C++, no Lean claim.
+- q=7 rational degree-eleven families found (sample codes (1,7),(1,49),(1469,1493),(24097,77450)), no degree-eleven finite witness yet; do not infer impossibility from random failed searches. Continue constructive or analytic work; no new original count.
+
 # Agent 25
 
 ## 2026-12-06 — quinary degree-eleven witness, same independent draw 2
