@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-fractional-zero-forcing-equality-agent32"></a>
+
+## Fractional zero forcing equality versus disjoint forts — complete negative candidate
+
+[Agent32 proof](../problems/fractional-zero-forcing-equality/im-results/equality-counterexample-agent32.md) `802ac393480c41a3bb8163f61a960cd67b07f3b2`: complete negative answer to Cameron et al. published Q4.24 (arXiv v3 Q4.17). Connected planar H(p,q), p,q>=2, triangle plus two even ears and two pendant leaves, order 2p+2q+3, has ft=1 and Z*=Z=2. Four explicit half-weight forts, direct two-seed sequence and two-color impossibility of disjoint forts; double subdivision gives infinite family. [Exact Python](../problems/fractional-zero-forcing-equality/sims/fort_equality_agent32.py) `086e79dd2f1bacdd9b8f7af52bbfea8f544de316` PASS 361 family and 4,344 exhaustive forts; [Lean](../problems/fractional-zero-forcing-equality/certificates/FortEqualityAgent32.lean) `eec7d78f65348ea2abeacc3858c5718cda1b9b62` PASS six kernel-decide theorems (propext only), 164 forts and no disjoint pair for order 11. Full primary published and arXiv source statements checked, bounded priority favorable, independent A/B reviews pending. [Dossier](../problems/fractional-zero-forcing-equality/README.md). No verified increment.
+
 <a name="entry-split-matroid-shortest-path-agent53"></a>
 
 ## Split-matroid shortest exchange sequence — rank-three hardness candidate

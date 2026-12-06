@@ -4,7 +4,7 @@
 
 ### Fractional zero forcing versus symmetric maximum nullity
 
-[Agent32 proof](../problems/fractional-zero-forcing-nullity/im-results/block-clique-cycle-agent32.md) `fdada46bb636eab70ba0c0eca4758e9f414424a2`: ft<=Z*<=M on every graph with clique or cycle blocks, including every cactus. Three rooted rank-spread cover profiles lift through attached subgraphs by synthetic leaves of weights in [1/3,2/3]; an exceptional odd quasi-sun has an explicit 1/3-weight leaf cover. Analytic partial result on Cameron et al. Q6.1 (arXiv:2310.17904v3); general Q6.1/Q4.17 and independent review/priority pending. [Dossier](../problems/fractional-zero-forcing-nullity/README.md). No verified increment.
+[Agent32 proof](../problems/fractional-zero-forcing-nullity/im-results/block-clique-cycle-agent32.md) `fdada46bb636eab70ba0c0eca4758e9f414424a2`: ft<=Z*<=M on every graph with clique or cycle blocks, including every cactus. Three rooted rank-spread cover profiles lift through attached subgraphs by synthetic leaves of weights in [1/3,2/3]; an exceptional odd quasi-sun has an explicit 1/3-weight leaf cover. Analytic partial result on Cameron et al. Q6.1 (arXiv:2310.17904v3); general Q6.1 and independent review/priority pending; [separate equality disproof](../problems/fractional-zero-forcing-equality/README.md). [Dossier](../problems/fractional-zero-forcing-nullity/README.md). No verified increment.
 
 <a name="entry-split-matroid-exchange-distance-agent53"></a>
 
