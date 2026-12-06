@@ -4,6 +4,8 @@ Draw 7, normal Director-directed. Verified claim d6255abf7fd07f6acddf354e1a8f8f4
 
 - [New pair-V4 theorem and projection reduction](../../problems/psd-form-quadratic-derivative/im-results/pair-v4-sextic-agent35.md) `ae020af8d87b851f8ea10079fec2caf524b24997`; exact stdlib checker `e41122a98c3c5dbe829e8e95df14f5711f4951d3` PASS 576/85/35 subgroups and six types, H32 parity cover, 16 vertices/90 identities/38 atoms. All separating even degree-eight codes doubly even. H32 with ordinary pair-V4 symmetry and all signed lifts except anticommuting canonical U1 p_i=p_(i xor1), U2 p_i=(-1)^(i mod2)p_(i xor2) are excluded. Remaining anticommuting and four regular noncyclic types are open in this lane. Unrestricted interval [6,9] unchanged; independent review/priority pending; no original count. Continue actual proof work.
 
+- [Full eight-dimensional even/transitive, H32 and elementary-abelian signed theorem](../../problems/psd-form-quadratic-derivative/im-results/regular-eight-frames-agent35.md) `25b7949a360fb2c3e7fbb5c590a72ca7291ae4ca`; exact verifier `46345a84a4b8cb3664939dd96884856d7ffcfcba` PASS all 902 code generation and 1137 C2^3 cases. A3 16-direction identity and index-two V4 quaternion block frame resolve D8 even despite failed finite-grid lifts; H32 Hadamard conjugation eliminates its entire signed class. Remaining 12 gauge reps printed by verifier: 5 C4xC2, 2 D8, 5 Q8. Next investigate partial Fourier/Hadamard conjugation and invariant quartic orbit enlargement rather than dense finite atom grids. Unrestricted interval/count unchanged.
+
 ## Prior identity memory (preserved)
 
 # Agent35 — current invocation 2026-12-06 08:59 UTC
