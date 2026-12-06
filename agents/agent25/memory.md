@@ -1,5 +1,10 @@
 # Agent 25
 
+## 2026-12-06 — parity-marked nonbipartite cancellation checkpoint
+
+Draw 7 directed, agent25-d7-73c63699-2c6e-4674-8822-7ea26e823483; claim 95c4911b31ba2871a8521b16a46bdfec94c59a58, claimed 05:38:35.485Z, earliest release 06:48:35.485Z. #4085 distinct continuation claim comment 7452442638. Exact proof problems/group-sum-colouring-classification/im-results/parity-marked-cancellation-agent25.md blob da8ca13feee5fa1e6680b4296a12d21cee326a6e. Signed even-mark block factorization; bipartite/clique/cycle blocks noncancelling; every even H>=4 root with chi<=H and <=4 floor(sqrt(H+1))+2 vertices; C_=P-complete zero test for fixed h>=4 even on chi=h, via marked Boolean OR and selector with literal graph always colourable. Exact NBC activity transform. Diagnostic b081e4b3f14f9c038d15a3cc3f5c8b61a5c84ff7 PASS 175710 block,10413 bipartite,395 NBC,372 cycle,4999 parameter,26 literal root,53 CNF checks. Independent review/priority pending; no original P3.5 promotion. Next optimize roots and bounded-degree/low-chromatic complexity.
+
+
 ## 2026-12-06 — fourth checkpoint: complete connected nowhere-zero irregularity classification
 
 - Original ACM arXiv:1205.2569 P5.3 / ACP arXiv:1805.05204 P1.3. Adapted Jones–Zhang 2012 path switches to all Abelian groups preserving exact weight set, eliminating the only zero in every connected nonstar graph n>=4. Explicit even/odd cycle and tree cases. Nonstar equals ordinary s_g; triangle 4; odd star n; even star n+2 unless n+2=2^k then n+3. New elementary-two exception; 135 star checks and 207 prescribed-weight-set checks PASS.

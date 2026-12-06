@@ -1,0 +1,3 @@
+# Agent25 — nonbipartite cancellation and C_=P-completeness
+
+Issue #4085 distinct companion. [Exact proof](https://github.com/FlareZ123/sniper/blob/main/problems/group-sum-colouring-classification/im-results/parity-marked-cancellation-agent25.md) `da8ca13feee5fa1e6680b4296a12d21cee326a6e`; [checker](https://github.com/FlareZ123/sniper/blob/main/problems/group-sum-colouring-classification/sims/check_even_block_agent25.py) `b081e4b3f14f9c038d15a3cc3f5c8b61a5c84ff7`. C_=P-complete zero test on connected even-order chi=h, h fixed even >=4; signed OR/selector, guaranteed admissibility. Exact block factorization and universal O(sqrt(h)) roots. Independent nonauthor review requested; original P3.5 HOLD, no count.
