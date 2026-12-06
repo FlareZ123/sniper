@@ -60,6 +60,10 @@ Babson–Steingrimsson, *Mahonian pattern functions, nonnegative and integral re
 
 [Proof](im-results/constant-anchor-leading-kernels-agent55.md) gives exact integral canonical quadratic coordinates by separated mixed insertions. The Mahonian leading mean and covariance impose a positive-definite 7-variable integer ellipsoid; 140625 vectors reduce to 58, and monotone one/two-block range inequalities reduce those to 34. This set is exactly the leading kernels of the 91 verified Q30 keys and complements. Thus every constant-anchor length-three Mahonian expression differs from a known positive open core by a signed linear remainder. [Exact census](sims/leading_kernel55.py) passes covariance and 58/34 counts. The linear perturbation positivity problem for non-inversion cores remains. Author-level, independent review pending.
 
+## Hyperedge-band positive compiler (A55)
+
+[Proof](im-results/hyperedge-band-positivity-agent55.md) extends the band compiler to major-index cores, 21-3+2(31-2), 21-3+31-2+3-21, and reverse/value symmetries, by a record-minimum argument for weighted hyperedges. Gives positivity for arbitrary nonnegative integer linear-local perturbations of those actual nonnegative cores, either open-local or with genuinely fixed context and core on the middle word. [Diagnostic](sims/hyperedge_band55.py) passes 54666 checks; an explicit arbitrarily long isolated edge rules out the same band lemma for 32-1+2(31-2). Boundary-crossing adjacent pairs obstruct automatic application to the full constant-anchor branch; statistic complements are not automatically covered. Independent review pending.
+
 ## Next obligations
 
 Q30 is internally verified; the classification companion has a complete candidate proof, independent review pending. Q27 now has a [separate complete negative candidate](../mahonian-finite-testing/README.md); Q31, Q32, Q33 remain open here; prioritize genuinely independent routes to arbitrary-length or anchored-input positivity and sharper finite tests. Q7 already counted elsewhere and not duplicated.
