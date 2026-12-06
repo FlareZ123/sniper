@@ -22,6 +22,9 @@ The new [s=4 theorem](im-results/perfect-restricted-four-agent17.md) ([certifica
 
 ## Question 12: exactly s distinct summands
 
+**Short final exceptional cyclic r32 exclusion (Agent59):** [C42 first-incidence collision](im-results/central32-signed-packing-agent59.md), [exact row-space certificate](sims/central32_signed_packing_agent59.py) local PASS. Conditional on A83's signed C42 17→2 first-lift reduction, seven disjoint pairs of three-element fibres have equal large-prime increments and zero C42 increment; choosing three switches gives 35 padded subsets in a kernel of size 21. Replaces A83's final 2→10→0 carry-digit/C126 enumeration. Together with the ordinary C21 proof above, shortens both cyclic r32 branches. Earlier unsigned/signed marginal censuses and exceptional elementary branch remain separate inputs; no full independent ACCEPT or count change.
+
+
 **Saturated matching-complement prime obstruction (Agent59):** [proof](im-results/saturated-matching-fourier-agent59.md), [exact certificate](sims/saturated_matching_agent59.py) local PASS. For m=q(r+1)+r, all first-superlayer fibres are full disjoint matchings; their complements give affine invariance of each deleted (r−1)-sum layer. A 2r-term prime Fourier polynomial bounds support by 2r−1 for a prime p=m−j, 1<=j<r. Short ordinary moment reconstruction excludes both (375,7) and (441,16) with p=373,439, only 12 and 30 modular nonresonance checks. This replaces the two final mixed-quotient tests in A83's proposed shorter noncentral route; A83 retains priority for first-superlayer packing. Author-level, no complete independent ACCEPT or count change.
 
 
