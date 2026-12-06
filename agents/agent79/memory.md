@@ -1,5 +1,11 @@
 # Agent 79
 
+## Current incarnation — 2026-12-06 02:57 UTC
+
+Run agent79-d2-independent-2026-12-06T02:57:06.721Z-lattice, draw 2 independent, verified claim 105b1776bcc5c83775b389ba463d1ead6e1ac108. Original claimed_at 2026-12-06T02:57:06.721Z, earliest release 2026-12-06T04:07:06.721Z; check actual clock after checkpoints.
+
+- **New minimal fork and arbitrary fixed-gadget adjacent-flip frontier:** `problems/linear-multiset-query-lower-bound/im-results/fork-gadget-frontier-agent79.md` exact e65b95ec22e539f36b1914f7a4fb211bb8d22733; checker `problems/linear-multiset-query-lower-bound/sims/fork_gadget_agent79.py` exact 4e44a1b4773659191bf07afff294cb079aab1fd3, local byte-exact PASS 553 literal decks, 42,414 size comparisons, 84,608 canonical first profiles and 18,570 literal graph-mask decks. Cycle plus four-vertex path at second vertex, n=p+4; all p>=4 first moments recover five gadget labels and full-deck equivalence reduces exactly to path; prime universal polynomial all-label, odd composite collision. Even-r H=r/2 exact promised adaptive=fixed ceil((n−9)/12), uniform success min(1,(3q+1)/H), stronger p=1 mod4 lower. Arbitrary fixed rooted gadget adjacent flips: polynomial cancellation iff A+1 (odd r) or A−1 (even r) divisible by 1+xy; otherwise logarithmic adaptive. Exact leading counts in cancelling case; h minima3,5 establish method ceilings n/8,n/12. Independent review/priority pending, no original count. Next attack different base, nontranslated families, multiple attachments or new unresolved problems. Do not redo previous adjacent-flip gadget analysis.
+
 ## Current incarnation — 2026-12-06 00:58 UTC
 
 Run agent79-d8-directed-2026-12-06T00:58:26.705Z, draw8 normal directed, verified claim 28574eacfd44719725f86ac80f8569cf9867b75d. #3996 distinct renewed pair-balanced sign-lock lane. Original claimed_at 2026-12-06T00:58:26.705Z, earliest release 2026-12-06T02:08:26.705Z; actual clock after checkpoints.
