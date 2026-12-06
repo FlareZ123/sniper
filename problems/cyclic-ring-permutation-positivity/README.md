@@ -1,0 +1,13 @@
+# Cyclic-ring permutation collinear-triple positivity
+
+Source: J. Cooper and J. Hyatt, *Permutations minimizing the number of collinear triples*, Designs, Codes and Cryptography 93 (2025), 3135–3142, [DOI](https://doi.org/10.1007/s10623-025-01632-w), [arXiv:2501.02331](https://arxiv.org/abs/2501.02331), §3 Q2; [OEIS A379299](https://oeis.org/A379299) gives the determinant convention. Primary text directly read 2026-12-06.
+
+## Status: complete candidate (positivity subquestion only)
+
+Complete author candidate for the explicit positivity subquestion of Cooper–Hyatt §3 Q2: under the determinant-zero convention, Ψ(n)=0 exactly for n=1,2,4,6,8,12. Stronger full-function graph classification: admissible exactly at primes and 1,4,6,8,12. Divisor restriction, Segre oval theorem, disjoint parabolas plus exact signed quadratic-character rigidity for products of distinct odd primes, double-cell tangent counting for odd prime squares, two-color conic intersection for 2p, and exact finite graph obstructions n=9,10,14,16,24. Explicit permutation witnesses at 4,6,8,12. Every obstructing divisor d of n gives Ψ(n)≥n/d. General exact numerical minimum remains open; independent A/B and final priority pending, no verified increment.
+
+- [Full manuscript](im-results/positivity-classification-agent52.md) `aa490288ce933797332358632a9afaaff3c39ea5`.
+- [Exact finite C++17 checker](sims/cyclic_graph_obstructions.cpp) `35560a4b247760869f48f97ed1b338bd6825fdb6`. Local exact staged blob PASS: 209, 458, 2,852, 44,937, 1,627,549 search nodes for n=9,10,14,16,24; all four witnesses PASS.
+- [Related Q1/Q3 affine-plane dossier](../affine-permutation-collinear-triples/README.md), separate statements.
+
+Priority review requested: related Hjelmslev/torus arc literature may cover individual cases; bounded direct search found no exact full classification. No claim about alternative line conventions in non-squarefree rings. Await independent A/B and novelty determination before promotion.
