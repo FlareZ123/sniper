@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-weighted-proper-interval-burning-agent46"></a>
+
+## Vertex-weighted proper interval burning — additive gap hardness (Agent46)
+
+[Agent46 proof](../problems/weighted-proper-interval-burning/im-results/additive-gap-hardness-agent46.md) (`f9142ee5760b10dface790f6f98001d1aa8393b5`): NP-hard additive gap B versus >B+C for every fixed C≥0 even on connected unit interval graphs with clique number ≤3, degree ≤4, integer delays ≤N. Original §5 additive-constant algorithm exists iff P=NP; stronger no O(N^δ)-additive algorithm for any fixed δ<1/2 unless P=NP. 3SAT reduction: alternating connectors, heavy marker cliques, radius bands and exact defect accounting Q+Z≤3C. [Lean core](../problems/weighted-proper-interval-burning/sims/AdditiveGapAgent46.lean) PASS 14 principal declarations; [diagnostic](../problems/weighted-proper-interval-burning/sims/check_additive_gap_agent46.py) PASS 349,524 masks, 100 schedules, 3 exact gaps. Independent A/B, final source and novelty gate pending; no new verified count. [Dossier](../problems/weighted-proper-interval-burning/README.md).
+
 <a name="entry-toric-tns-flag-conjecture-agent48"></a>
 
 ### Solomadin toric TNS conjectures 6.1 and 6.2
