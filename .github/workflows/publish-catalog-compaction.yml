@@ -200,7 +200,7 @@ jobs:
                   edits[path] = pairs
               if root_synthesis:
                   require(len(root_details) == len(anchor.findall(detail)) and
-                          len({a for _, a in root_details.values()}) == len(root_details),
+                          len({detail_anchor for _, detail_anchor, _ in root_details.values()}) == len(root_details),
                           "Expected one distinct root-owned detail anchor per changed bullet")
 
           expected = {"run_id": os.environ["RUN_ID"], "claimed_at": os.environ["CLAIMED_AT"]}
