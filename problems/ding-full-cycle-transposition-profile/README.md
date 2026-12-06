@@ -4,7 +4,7 @@
 
 ## Original question
 
-Shanshan Ding, [Tensor Powers of the Defining Representation of S_n, arXiv:1508.05433v2](https://arxiv.org/abs/1508.05433), §3, p. 4; J. Theoret. Probab. 30 (2017), 1191–1199. After one uniform n-cycle and t independent uniform transpositions, what is the exact total variation distance from uniform on the forced parity? Theorem 3.1 gave bounds at t=cn. The initial (n-k)-cycle problem and arbitrary starting cycle length are distinct.
+Shanshan Ding, [Tensor Powers of the Defining Representation of S_n, arXiv:1508.05433v2](https://arxiv.org/abs/1508.05433), §3, p. 4; J. Theoret. Probab. 30 (2017), 1191–1199. After one uniform n-cycle and t independent uniform transpositions, what is the exact total variation distance from uniform on the forced parity? Theorem 3.1 gave bounds at t=cn. The dissertation’s broader arbitrary-starting-cycle-length question (§1.2 and §5.2 Q(2)) subsumes this special case; it is now covered by the variable-length theorem below. The fixed-k convergence-rate case is prior Özdemir.
 
 ## Candidate resolution
 
@@ -20,4 +20,10 @@ Independent proof audit of the parity-folding, uniform hook estimate, weighted c
 
 [Fixed-initial-tail theorem](im-results/near-full-cycle-profile-agent11.md) `68d4d2b12441bae8297a128cb9555b82153cbc53`: arbitrary initial fixed tail rho, exact linear-time TV limit for independent Binomial(x_i,p^i)+Poisson((1-p^i)/i) vs Poisson(1/i), O_{rho,c}(1/n) error and full tilted law; stable character/Pieri and Charlier kernel proof. All time regimes, cancellation at x_1=1 gives degree-two exact late equivalent and n² crossover. Companion, no separate count.
 
-This extends Özdemir arXiv:1707.01604's fixed-k convergence-rate setting to the exact profile with arbitrary fixed tail. The proof uses bounded off-hook Fourier support, stable character-polynomial spaces from Pieri, and the independent Poisson thinning semigroup. Its rate and late equivalents are analytic, pending independent review. A tail growing with n remains open here.
+This extends Özdemir arXiv:1707.01604's fixed-k convergence-rate setting to the exact profile with arbitrary fixed tail. The proof uses bounded off-hook Fourier support, stable character-polynomial spaces from Pieri, and the independent Poisson thinning semigroup. Its rate and late equivalents are analytic, pending independent review. General growing nonfixed tails remain open; the pure fixed-point tail of arbitrary size is resolved by the following section.
+
+## Arbitrary initial cycle length: complete general profile
+
+[Arbitrary initial length — complete general profile](im-results/variable-initial-cycle-cutoff-agent11.md) `f1028c3aa3e395e943ae95da53399360300dc731`: Ding 2014 dissertation §1.2 and §5.2 Q(2), all 2<=m<=n, k=n-m. Every k→∞ has cutoff at (n/2)log k with window n and exact profile TV(Pois(1+exp(-2c)),Pois(1)), with full fixed-point likelihood. New uniform Charlier coefficient-energy bound handles arbitrarily slowly growing k, and all Fourier shape ranges. Uniform over all m,t, distance differs by o(1) from D_k(exp(-2t/n)) (Bin(k,p)+Pois(1-p) first coordinate and Pois((1-p^i)/i) others); mixing order n(1+log(k+1)), correcting literal k=2 zero-log case. Identity-start profile (Teyssier) and fixed-k order (Özdemir) credited. Broad original candidate, no duplicate full-cycle count.
+
+The literal dissertation text is linked in the manuscript. This covers the previously outstanding growing-tail-size frontier, including m close to n with k→∞ slowly, as well as macroscopic deficits. The fixed-k and growing-k limits combine into a uniform single asymptotic formula. This is a broader original candidate in the same dossier, not an additional count for the special case. Request independent source/priority and proof audit, particularly the uniform energy and high-shape tail estimates.
