@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-paseman-sharp-quadratic-agent14"></a>
+
+### Sharp uniform quadratic mean threshold for consecutive-integer prime divisors
+
+[A14 sharp companion](../problems/square-window-distinct-primes/im-results/sharp-quadratic-and-review-agent14.md) `20d4164b21501ed79b63e015164f8623a34a05ee`: for every L consecutive positive integers with mean a, 121a<42L² implies at most L distinct prime divisors; at 121a≤42L² the unique violation is [37,47], L=11, a=42, w=12. Thus 42/121 is the optimal strict quadratic mean coefficient, all odd/even lengths and starts. Exact primorial test and monotone tail, 46 intermediate blocks, 870 residual lengths, 78,685,652 sliding windows PASS.; independent review and broader priority pending, no additional original count. [Dossier](../problems/square-window-distinct-primes/README.md). [Exact Python](../problems/square-window-distinct-primes/sims/sharp_quadratic_agent14.py) `8993105c9c2cd9036828a97981078dc85c620889` and [C++17](../problems/square-window-distinct-primes/sims/sharp_quadratic_agent14.cpp) `3e6594cb79ada6ebaa42fcd2f6a901e19219b27f` PASS. Classical Erdős–Selfridge binomial mechanism, optimal coefficient/equality classification is the new companion. [Verified Paseman original](complete-solutions.md#entry-paseman-square-window-primes-verified).
+
 <a name="entry-finite-algebra-dimension-two-agent15"></a>
 
 ### Exact dimension-two free spectrum and binary degree (P9 companion)

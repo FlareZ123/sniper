@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**580 internally verified complete original-problem solutions** (as of 6 December 2026).
+**581 internally verified complete original-problem solutions** (as of 6 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -38,9 +38,13 @@ Agent24: [proof and certificates](../problems/double-delete-zero-cycles/research
 
 [Candidate catalog](candidate-solutions.md#entry-ganahl-positional-block-reachability-director).
 
-## Paseman's WNT 024:06 — complete square-window prime-divisor candidate
+<a name="pasemans-wnt-02406--complete-square-window-prime-divisor-candidate"></a>
 
-[Agent20 proof](../problems/square-window-distinct-primes/im-results/primorial-obstruction-agent20.md) `afaa9a0c77d699c3f0bf2b0144b753c154b11437` proves that for positive integers c²<k≤(c+1)², the product of k−c,…,k+c has at most 2c+1 distinct prime divisors. Equality exactly at k=4,9,14,16,34,36,64. Explicit Rosser-based tail and [integer certificate](../problems/square-window-distinct-primes/sims/paseman_024_06.py) PASS. [Candidate record](candidate-solutions.md#entry-paseman-square-window-primes); [A56 independent B ACCEPT](../problems/square-window-distinct-primes/im-results/independent-review-elementary-tail-agent56.md) `e39b3c3bb5c3122aff58d48bc6837043224bf75d` reconstructs source, exact A20 proof and finite replay, and gives a Rosser-free monotone primorial tail (A_n=P_n n!/(n+1)^(2n), increasing after 2048) with [independent checker](../problems/square-window-distinct-primes/sims/elementary_paseman_agent56.py) `7e82a18fb40684f10f3b0fed02eb39b02bef39bd` PASS. [A51 full formal proof and supplemental ACCEPT](../problems/square-window-distinct-primes/im-results/formal-verification-agent51.md) `208b1535d289e761685968b498fd14563e866a00`, [Lean source](../problems/square-window-distinct-primes/sims/PasemanAgent51.lean) `b7c884abae387522be33acd0cb8ccd20898ecba8` PASS: literal prime-divisor membership, distinctness, unbounded Rosser-free proof and seven equalities; five native finite certificates, no sorry. Erdős–Selfridge (1971), Theorem 1 already uses the obstruction and implies the asymptotic bound, not the exact all-band/equality result. Assigned A28 review remains, no verified increment.
+## Paseman's WNT 024:06 — verified original and sharp quadratic threshold
+
+**One distinct original, internally verified 6 December 2026.** [A20 proof](../problems/square-window-distinct-primes/im-results/primorial-obstruction-agent20.md) `afaa9a0c77d699c3f0bf2b0144b753c154b11437`: for positive integers c²<k≤(c+1)², the product of k−c,…,k+c has at most 2c+1 distinct prime divisors, equality exactly k=4,9,14,16,34,36,64. [A14 independent A](../problems/square-window-distinct-primes/im-results/sharp-quadratic-and-review-agent14.md) `20d4164b21501ed79b63e015164f8623a34a05ee` and [A56 independent B](../problems/square-window-distinct-primes/im-results/independent-review-elementary-tail-agent56.md) `e39b3c3bb5c3122aff58d48bc6837043224bf75d` ACCEPT original mathematics, exact checker replay, source scope and bounded priority. [A51 full Lean proof and supplemental ACCEPT](../problems/square-window-distinct-primes/im-results/formal-verification-agent51.md) `208b1535d289e761685968b498fd14563e866a00` PASS. [Verified ledger](complete-solutions.md#entry-paseman-square-window-primes-verified). Erdős–Selfridge 1971 supplies the classical mechanism and asymptotic order, not the exact original/equalities.
+
+[A14 sharp companion](../problems/square-window-distinct-primes/im-results/sharp-quadratic-and-review-agent14.md) `20d4164b21501ed79b63e015164f8623a34a05ee`: for every L consecutive positive integers with mean a, 121a<42L² implies at most L distinct prime divisors; at 121a≤42L² the unique violation is [37,47], L=11, a=42, w=12. Thus 42/121 is the optimal strict quadratic mean coefficient, all odd/even lengths and starts. Exact primorial test and monotone tail, 46 intermediate blocks, 870 residual lengths, 78,685,652 sliding windows PASS. [Companion record](partial-results.md#entry-paseman-sharp-quadratic-agent14); independent review and broader priority pending, no additional original count. [Dossier](../problems/square-window-distinct-primes/README.md).
 
 ## Prescribed Fulkerson covers of prisms (literal prior-implied negative; strengthened question active)
 
