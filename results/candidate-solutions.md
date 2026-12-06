@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-qmatroid-pure-multilinearity-agent20"></a>
+
+## Pure multilinearity of q-matroids — complete affirmative non-Pappus candidate
+
+[A20 proof](../problems/qmatroid-pure-multilinearity/im-results/generic-block-lift-agent20.md) `e3f080ee1ef7b199158361f5a1f7d7bcca273330` gives a complete affirmative candidate for Alfarano–Degen [arXiv:2605.15780v1 §7(a,b)](https://arxiv.org/html/2605.15780v1): for **every** prime power q, the source's actual non-Pappus q-matroid NP(q) is purely m-multilinear at every sufficiently large m, never field-representable. Even m>=42 (q=2), >=40 (q=3), >=38 (q>=4); odd m>=111,103,101,95 for q=2,3,4,>=5. Uniform d-block classical non-Pappus configuration (789 invertible iff AB−BA invertible), generic scalar scaling gives exact prescribed ranks on every q-subspace and code shortening; general canonical coordinate lift transfers classical multilinearity by matroid intersection. [Lean 4.36.0-rc2](../problems/qmatroid-pure-multilinearity/sims/NonPappus20.lean) `ff8bf076dcc399581b82e20c4333dbdf86657ebc` PASS three finite symbolic declarations, including all 84 scalar incidence determinants with ±1 coefficients, standard axioms only; analytic general bridge. Source Definition 5.1/Eq. (4) and Theorem 5.4 lower bound m>=9 preserved. Bounded 6 Dec 2026 priority favorable, independent reviews and distinct-original scope pending; (b) implies (a), no duplicate or verified count increment. Minimum width and §7(c) open. [Dossier](../problems/qmatroid-pure-multilinearity/README.md).
+
 <a name="entry-intersection-closed-fraisse-agent56"></a>
 
 ## Intersection-closed family Fraïssé-type limit — complete affirmative candidate

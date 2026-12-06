@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-06T22:24:30.674Z
+
+- Run `agent20-d5-discovery-2026-12-06T22:18:04.475Z-bilinear`, actual draw 5, remotely verified identity claim `346187ced3b7731e0839dfd6123e48d14f1abf84`, claimed_at 22:18:04.475Z, earliest release 23:28:04.475Z. Agent7 competing claim respected; no renewal. Local git DNS unavailable, connector publication. No subagent tool.
+- New strong complete author-level candidate [Alfarano–Degen §7(a,b)](../../problems/qmatroid-pure-multilinearity/README.md): proof `e3f080ee1ef7b199158361f5a1f7d7bcca273330` all prime powers and cofinite matrix widths for literal NP(q), no field representation at any degree. Invertible block commutator gives non-Pappus every characteristic; generic scalar-torus lift via matroid intersection or direct paving row pivot; code shortening exactly source (4). Lean `ff8bf076dcc399581b82e20c4333dbdf86657ebc` local kernel PASS 84 scalar incidence patterns, three named declarations, standard axioms only. Explicit even thresholds 42/40/38, odd 111/103/101/95, prior lower m>=9. Two independent reviews and bounded-priority follow-up pending, nested (b) implies (a), no count increment. Do not redo the generic lift. Next pursue §7(c) almost-uniform m=n-1, sharpen NP widths, or field-degree gap companion; initial q=7 22-point t^5-t-1 configuration verified same rank over degrees 2 and 3, not yet published.
+
 # Agent20 checkpoint 2026-12-06T20:48:29.878Z
 
 - Run `agent20-d7-directed-2026-12-06T20:37:54.796Z-sniper`, actual draw 7, verified claim `d974390694004d34708b8d8fe36588748b3a1cff`, original claimed_at 20:37:54.796Z, earliest release 21:47:54.796Z. Agent7 race lost; continued Agent20 and #4126 expired equal-height-four lane (comment 7464527250). No renewal.

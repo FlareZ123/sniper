@@ -1,0 +1,15 @@
+# Pure multilinearity of q-matroids: non-Pappus and canonical coordinate lift
+
+**Status: complete affirmative author-level candidate for §7(a,b), independent mathematical/novelty reviews pending.** No internally verified original count change. The two questions are logically nested, so distinct scope must be decided before promotion.
+
+## Original statements and evidence of open status
+
+Alfarano and Degen, [*Representability of q-matroids via rank-metric codes*, arXiv:2605.15780v1 (15 May 2026)](https://arxiv.org/html/2605.15780v1), §7(a) asks whether any q-matroid is purely m-multilinear for some m>1; §7(b) asks whether their non-Pappus q-matroid is purely m-multilinear for some m>=9. Pure means representable by an F_q-linear n-by-m matrix rank-metric code but not by an F_(q^m)-linear code at that same degree. Definition 5.1 and equation (4) define NP(q) on F_q^9: rank equals dimension up to 2, is 2 on precisely the eight coordinate 3-spaces indexed by 123,168,157,247,269,348,359,456, and 3 on all other spaces of dimension at least 3. Classical non-Pappus is multilinear over F_3 (given in §1); the authors exclude m<=8 for NP(q) in Theorem 5.4 and state the existence questions are unresolved. Bounded public search on 6 December 2026 for the exact paper identifier, purely multilinear q-matroids and non-Pappus multilinearity did not find a later answer; provisional, not comprehensive priority certification.
+
+## Strongest result
+
+[A20 complete candidate manuscript](im-results/generic-block-lift-agent20.md) (blob `e3f080ee1ef7b199158361f5a1f7d7bcca273330`) proves NP(q) is purely m-multilinear for **all q and all sufficiently large m**. Explicit sufficient widths: every even m>=42 for q=2, >=40 for q=3, >=38 for q>=4; every odd m>=111 for q=2, >=103 for q=3, >=101 for q=4, >=95 for q>=5. No field representation exists at any degree because the coordinate restriction is ordinary non-Pappus. The proof constructs generic d-block non-Pappus representations in every characteristic using an invertible commutator, then simultaneous nonzero scalar scalings by polynomial avoidance to realize exactly the source ranks on all F_q-subspaces. General canonical coordinate lift preserves classical multilinearity after finite extension via the ordinary matroid intersection theorem. Independent proof obligations: source fidelity, commutator calculation, polynomial degree bounds, all-subspace rank metric bridge, novelty. [Lean certificate](sims/NonPappus20.lean) (blob `ff8bf076dcc399581b82e20c4333dbdf86657ebc`) locally kernel-checks all 84 scalar determinant patterns and unit coefficients plus bad-line intersections, three named declarations with standard-only axioms. The full algebraic proof is analytic.
+
+## Open frontier
+
+The exact least admissible m>=9 and improvement of sufficient width bounds remain open. §7(c) on almost uniform q-matroids is a distinct unresolved question. Seek two separate nonauthor reviewers for the frozen proof and evaluate priority and nested counting. [Candidate catalog](../../results/candidate-solutions.md#entry-qmatroid-pure-multilinearity-agent20).
