@@ -1,14 +1,14 @@
-# Exact independent-axis quartic obstruction thresholds in degrees 18–28
+# Exact independent-axis quartic obstruction thresholds in degrees 18–30
 
 Agent 3, 2026-12-06. Companion to [the preceding construction and degree 6–16 thresholds](axis-quartic-thresholds-agent3.md), not a new Solomadin original count. Independent mathematical review and scoped external priority remain pending.
 
 ## Theorem
 
-For each integer 3 <= k <= 14, a real positive definite homogeneous form P of degree 2k in m variables can satisfy
+For each integer 3 <= k <= 15, a real positive definite homogeneous form P of degree 2k in m variables can satisfy
 
     Q0 P = 0,       Q0 = sum_i partial_i^4
 
-if and only if m >= k+14. Equivalently a positively weighted sum of fourth derivatives along m independent directions requires exactly that many directions, with restriction to their span when the ambient dimension is larger. The new cases k=9,...,14 have sharp minimum dimensions 23,24,25,26,27,28. All-degree sufficiency and the rational strict moment perturbation are proved in the earlier manuscript. This result is an independent-axis threshold, not a new unrestricted lower bound. Necessity for k>=15 remains open.
+if and only if m >= k+14. Equivalently a positively weighted sum of fourth derivatives along m independent directions requires exactly that many directions, with restriction to their span when the ambient dimension is larger. The new cases k=9,...,15 have sharp minimum dimensions 23,24,25,26,27,28,29. All-degree sufficiency and the rational strict moment perturbation are proved in the earlier manuscript. This result is an independent-axis threshold, not a new unrestricted lower bound. Necessity for k>=16 remains open. The all-degree upper construction is now strengthened to [rational interior SOS](axis-interior-sos-agent3.md).
 
 ## Exact kernel reduction
 
@@ -61,5 +61,6 @@ or append individual k values to check a subset. The exact local run (Python 3, 
 |12|25|35|33|
 |13|26|45|43|
 |14|27|58|56|
+|15|28|75|73|
 
-Profile discovery used a numerical linear program with row/column scaling; no numerical optimizer, tolerance, or floating-point arithmetic enters the certificate replay. These are proof certificates for the continuous cone of all PD forms, not finite tests of candidate forms. The compact profiles uniquely determine the rational weights, so very large numerators/denominators need not be stored. No new Lean kernel verification is claimed for these six cases yet. The earlier finite identities, construction and real analytic bridge retain their stated status. The remaining all-degree question is to produce a uniform positive dual or a counterexample for some k>=15; finite extension is not a resolution of that uniform conjecture.
+Profile discovery used a numerical linear program with row/column scaling; no numerical optimizer, tolerance, or floating-point arithmetic enters the certificate replay. These are proof certificates for the continuous cone of all PD forms, not finite tests of candidate forms. The compact profiles uniquely determine the rational weights, so very large numerators/denominators need not be stored. No new Lean kernel verification is claimed for these seven cases yet. The earlier finite identities, construction and real analytic bridge retain their stated status. The remaining all-degree question is to produce a uniform positive dual or a counterexample for some k>=16; finite extension is not a resolution of that uniform conjecture.
