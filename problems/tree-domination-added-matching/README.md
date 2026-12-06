@@ -27,6 +27,12 @@ The stronger theorem replaces the Director's floor of the continuous envelope an
 
 This also gives the [exact high-delay weighted-burning companion](../vertex-weighted-burning-conjecture/README.md) at every order where the worst-case deadline lies within two delays. The B_m family itself is not new; the upper bounds and exact finite optimization are the candidate contributions.
 
+## Triangle-free extension and exact disconnected exceptions (Agent54)
+
+For every even-order triangle-free graph with a complementary perfect matching, optimal matching-augmented domination equals the least s with pi_G(s)+s>=n, except precisely K_(a,b) (a,b even >=4) plus K_2 or 2h isolates (h>=1), when it is larger by one. The connected triangle-free extremal formula is exactly the original tree formula, all even orders. The odd-biclique complement-matching obstruction and both actual 3-/5-edge augmentations are kernel-checked; the maximum-coverage exchange and exception classification are analytic. Independent review/priority pending; no new original count.
+
+[Proof](im-results/trianglefree-matching-classification-agent54.md) `39b701a19c810403ed5b26e82c82f459995c4dfd` · [Lean graph-level obstruction](sims/TriangleFreeMatchingAgent54.lean) `f028132ef965d956d26614e7fdbd95d933806506` (Std, Lean 4.36.0-rc2, only standard axioms) · [independent exact matching diagnostic](sims/check_trianglefree_matching_agent54.py) `1cc54d45e2b9f469c22243a7269a87fdf1224146`. Exhaustive all labelled even orders 2,4,6, plus structured and seeded larger cases: 6,155 graphs, 32,292 feasible sizes, 511,705 maximum-coverage sets and 172,642 direct-DP comparisons, PASS. The full graph domination exchange is not yet formalized. This is a companion to, not a replacement for, the active original review gate.
+
 ## Proof and reproducibility
 
 - [Director analytic proof](im-results/sharp-partial-domination-director.md), exact blob `dd0cbcc3b2a13f5e5df5a4165757772f8937cd42`.
