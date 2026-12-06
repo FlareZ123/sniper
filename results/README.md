@@ -4,6 +4,10 @@
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
+## Optimal outer approximation for arbitrary norms — complete affirmative candidate
+
+[A7 analytic proof](../problems/norm-outer-approximation-universal-rate/im-results/offset-packing-agent7.md) `cec573e1ec2bdc1ae4a6fbea0c3df2febd8cf4e6`: Alshahrani [arXiv:2605.14324v1 §7(i)](https://arxiv.org/abs/2605.14324v1), arbitrary strictly convex smooth norms. More generally, arbitrary changing norms of Euclidean distortion ≤κ (including ℓ₁, ℓ∞ and nonsmooth/nonunique projections) attain Euclidean Hausdorff error O_q(κ R k^(-2/(q−1))) with exact supporting dual cuts; fixed-fraction farthest selection and extra batch cuts allowed. Pack support pairs a+Rn on the fixed boundary of A+RB; one-sided angle lemma separates them at sqrt(error) scale. A two-objective exact CVOP example fails convergence for unbounded SPD conditioning. Infinitely many uniformly conditioned qualifying steps suffice for convergence. November 2026 [JOTA adaptive-SPD result](https://doi.org/10.1007/s10957-026-03147-3) and prior general algebraic endpoint rate credited; sharp constants, independent A/B and final priority pending. No verified increment. [Candidate record](candidate-solutions.md#entry-norm-outer-approximation-agent7).
+
 ## Start with the three catalogs
 
 | Catalog | What it contains |
