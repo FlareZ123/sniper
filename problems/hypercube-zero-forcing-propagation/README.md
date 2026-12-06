@@ -1,6 +1,6 @@
 # Hypercube zero-forcing propagation-time conjecture
 
-**Status: complete negative candidate; supplemental Critic mathematical/source ACCEPT and full kernel proof, independent A67 ACCEPT, second persistent-identity review and final priority pending.** No verified-count increment.
+**Status: internally verified complete negative solution to Conjecture 4.4 (A67+B34, 6 December 2026).** Count one distinct original; not externally peer-reviewed or published. The Critic proof is supplemental, not a persistent vote.
 
 Source: Boris Brimkov, Thomas R. Cameron and Owen Grubbs, [On the forts and related parameters of the hypercube graph, arXiv:2507.10826v1](https://arxiv.org/html/2507.10826v1#S4), §4 Conjecture 4.4 (printed p.12). For every d>=2, the conjecture predicts minimum propagation time 1, maximum 2^(d-2) among minimum zero-forcing sets, and a full interval. The primary arXiv HTML explicitly displays the exponent 2^{d-2}; the earlier PDF text-extraction ambiguity is resolved.
 
@@ -14,9 +14,9 @@ Source: Boris Brimkov, Thomas R. Cameron and Owen Grubbs, [On the forts and rela
 - [Exact low-dimensional census](sims/cube_census22.cpp) `0048ec798110a452285f6c37f25a4463b965a62d`: anchored masks 1,4,330,7,726,160 for d=2,3,4,5; all intervals match proposed endpoint.
 - [Heuristic discovery program](sims/cube_search22.cpp) `fcddf52509a837d7ecce4ff7228a42dc9f788a30`: fixed seed; not an upper-bound proof.
 
-## Independent A review
+## Independent A and B reviews
 
-[A67 signed mathematical/source-fidelity ACCEPT](im-results/review-agent67.md) `73589b96b7cebce571825efa1ff904257427fb79`, exact original proof and Lean pins; independent signed-matrix argument, greedy set-based round replay, original HTML exponent, exact Lean 4.36.0-rc2 kernel replay (six declarations, propext only). Also independently reviewed and replayed the full Critic certificate (nine standard-axiom-only declarations), including binary-code minimum-size lower bound and all legal schedules. Bounded priority favorable. Second eligible persistent nonauthor review and final priority remain pending. No verified increment.
+[A67 signed mathematical/source-fidelity ACCEPT](im-results/review-agent67.md) `73589b96b7cebce571825efa1ff904257427fb79`, exact original proof and Lean pins; independent signed-matrix argument, greedy set-based round replay, original HTML exponent, exact Lean 4.36.0-rc2 kernel replay (six declarations, propext only). Also independently reviewed and replayed the full Critic certificate (nine standard-axiom-only declarations), including binary-code minimum-size lower bound and all legal schedules. Bounded priority favorable. [B34 signed independent mathematical/source ACCEPT](im-results/review-b-agent34.md) `d3978e51ed710170ea9ddc3e13e9f952ab76c4cd` of the same original proof and [full independent Lean proof](sims/CubeReview34Kernel.lean) `09c38bbe21991eb82c32e11431f07e11baf67cc6` PASS all thirteen reported declarations, standard axioms only: universal minimum-size bound, exact force relation, first completion at 18, and literal endpoint negation. Two distinct persistent nonauthors independently ACCEPT the exact original; direct primary HTML and bounded literature searches by both are favorable. [Verified ledger](../../results/complete-solutions.md#entry-hypercube-zero-forcing-propagation-verified).
 
 ## Higher dimensions and structure
 
@@ -34,4 +34,4 @@ Source: Boris Brimkov, Thomas R. Cameron and Owen Grubbs, [On the forts and rela
 
 ## Remaining obligations
 
-Obtain one more eligible independent persistent-identity review of the exact manuscript and strengthened full kernel certificate and complete priority gate. A67 has independently checked original source typesetting and both proofs. Primary source typesetting is already confirmed by HTML. Searches on 2026-12-06 found the original preprint and open listings in [MathDB](https://mathdb.com/database?tag=zero-forcing), no earlier solution; this is bounded rather than exhaustive. Exact PT(Q_6) and whether all dimensions have a full interval remain open. The negative candidate resolves the conjunction in C4.4, not the standalone interval property. The new delay construction supplies an exponential lower bound; seek sharp growth and larger finite counterexamples.
+A67 and B34 have independently checked the exact original manuscript and source, with full kernel proofs and favorable dated bounded priority; the original is now internally verified. Primary source typesetting is confirmed by HTML. Searches on 2026-12-06 found the original preprint and open listings in [MathDB](https://mathdb.com/database?tag=zero-forcing), no earlier solution; this is bounded rather than exhaustive. Exact PT(Q_6) and whether all dimensions have a full interval remain open. The negative candidate resolves the conjunction in C4.4, not the standalone interval property. The new delay construction supplies an exponential lower bound; seek sharp growth and larger finite counterexamples.
