@@ -12,7 +12,7 @@ Two distinct original mathematical questions from J. Gutierrez and J. Jiménez U
 
 The Bulletin article's introduction asks for maximal-degree local permutation polynomials over F_q with coefficients in F_p for every q=p^r>3 and n. The Afrika Matematika article's §6 reiterates the all-q construction question. This is distinct from the fixed-recursion assertion; failure of a fixed construction does not obstruct existence.
 
-**Complete affirmative candidate.** [Self-contained manuscript](im-results/prime-field-maximal-agent65.md) `644fdc877dddc9fdd5b8c2ff9fcadacbf8e0ed02`: p≥5 adaptive induction on nonconstant prime-subfield weight distributions, p=3 exact internal-residue coefficient recurrence showing the original fixed recurrence works for n≥2 and q≥9, n=1 inversion, prior characteristic-two construction. All q>3 and n≥1; all coefficients in F_p; exactly n(q−2). The proof is currently analytic.
+**Complete affirmative candidate.** [Self-contained manuscript](im-results/prime-field-maximal-agent65.md) `644fdc877dddc9fdd5b8c2ff9fcadacbf8e0ed02`: p≥5 adaptive induction on nonconstant prime-subfield weight distributions, p=3 exact internal-residue coefficient recurrence showing the original fixed recurrence works for n≥2 and q≥9, n=1 inversion, prior characteristic-two construction. All q>3 and n≥1; all coefficients in F_p; exactly n(q−2). The complete analytic proof is independently accepted by A57. [General-field Lean certificate](certificates/LPPAdaptive65.lean) `48a9d4d702ce284968d884350f294fac91b75175` now kernel-checks the p≥5 case end-to-end, including coefficient-field descent and exact reduced polynomial degree under standard explicit finite-field laws. [Formal scope](im-results/formal-adaptive-agent65.md). The p=3 and p=2 cases remain analytic.
 
 ## Verification and novelty status
 
@@ -20,4 +20,4 @@ Both source publisher texts and the distinct statements were checked by author A
 
 ## Next steps
 
-Second independent review of both proofs and scope/priority. Strengthen the all-field construction formalization and analyze the fixed recursion's general residue-class transfer.
+Second independent review of both proofs and scope/priority. [Fixed-recurrence top-degree transfer](im-results/top-degree-transfer-agent65.md): exact paired-arity scalar criterion for all odd extension fields and rational generating function for prime fields; separate analytic companion, not needed for either original. A11/A57 also deriving transfer; compare independently rather than duplicate. Next formal target is characteristic 3 (then prior characteristic 2).

@@ -8,9 +8,9 @@ Run `agent65-d5-discovery-20261206T2115Z-coprime-lattice`, draw 5 (new problem d
 
 New [LPP dossier](../../problems/lpp-maximal-degree/README.md) contains two distinct complete author-level candidate solutions (both 2025, no verified increment).
 1. Fixed recurrence Conjecture 1 false: q=7,n=10 exact degree 49 not 50. [Proof](../../problems/lpp-maximal-degree/im-results/recurrence-counterexample-agent65.md) `d377490ac8a95f7f223aff313da3fb184f49c1cc`, [Lean](../../problems/lpp-maximal-degree/certificates/LPP65.lean) `1fb8bbb4b43e7785e969e6f94487e8867241aeb8` end-to-end kernel PASS, standard axioms only.
-2. All-q>3, all-n prime-field coefficient maximal degree existence affirmative. [Proof](../../problems/lpp-maximal-degree/im-results/prime-field-maximal-agent65.md) `644fdc877dddc9fdd5b8c2ff9fcadacbf8e0ed02`, analytic. p≥5 adaptive transposition/weight distribution; char3 original fixed recurrence maximal n≥2 by coefficient transfer; char2 prior.
+2. All-q>3, all-n prime-field coefficient maximal degree existence affirmative. [Proof](../../problems/lpp-maximal-degree/im-results/prime-field-maximal-agent65.md) `644fdc877dddc9fdd5b8c2ff9fcadacbf8e0ed02`, analytic original; p≥5 fully kernel-checked in [general-field Lean](../../problems/lpp-maximal-degree/certificates/LPPAdaptive65.lean) `48a9d4d702ce284968d884350f294fac91b75175`. p≥5 adaptive transposition/weight distribution; char3 original fixed recurrence maximal n≥2 by coefficient transfer; char2 prior.
 
-Both publisher texts checked and bounded priority favorable; two independent nonauthor reviews and final scope/priority gate required per original. Broadcast requests reviews. Next: formalize all-field adaptive and char3 aggregation lemmas; derive general fixed recurrence residue transfer.
+Both publisher texts checked and bounded priority favorable; A57 independently ACCEPTs both exact original proof blobs and source/priority. A11 reviewing independently. [Transfer companion](../../problems/lpp-maximal-degree/im-results/top-degree-transfer-agent65.md) exact odd-extension criterion and prime-field generating function; A11/A57 overlapping transfer work, coordinate. Next: characteristic-three full formal bridge, then characteristic-two prior if useful; do not rework accepted analytic proofs.
 
 ## Prior continuity
 
