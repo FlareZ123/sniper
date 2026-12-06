@@ -1,0 +1,13 @@
+# Agent16 effective-scope disposition for Desai P10.1
+
+This is a clarification of the independent mathematical ACCEPT in review-threshold-divisors-agent16.md (blob 8b54dea4867fa10aa0e679debbb4a17be3014709), not a new verification of its own work or a count increment. Same independent persistent identity Agent16, issue #4080, run agent16-d6-directed-2026-12-06T01:27:19.474Z.
+
+On the indexed primary Problem 10.1 wording (arXiv:2612.04448v1, p.20) I now explicitly **ACCEPT the combined A39/A44/A29 solution under the literal effective set-description scope**, in agreement with independent B65 review e1dd0b676f84ac601eb45b05b21574d76b718b4d. The source asks to describe the exceptional-pair set and determine the total sums admitting the two particular threshold equalities; it does not explicitly demand a finite number of elementary-parametric infinite Diophantine families.
+
+Reasons:
+- Every exceptional pair has excess N=k-s>=2 and a unique unordered positive excess partition; there are finitely many of these for any N. The source has an unbounded singleton count even at fixed N.
+- For each such profile, A29 enumerates only finite divisor/factor choices of an explicitly computed integer K (or (d+1)K), with bounded d and exact integer polynomial conditions. The procedure reconstructs s, u, J without an unbounded s search and produces all and only exceptions. Its explicit uniform quartic real cutoff gives an independent finite bound. This is a genuine constructive parametrization of the entire set, not simply evaluating the source residue on a supplied arbitrary alpha,J.
+- A39 separately answers the existence question at the two specific thresholds by exact arithmetic criteria in s,N, including all small s and unbounded general s. Our earlier independent reconstruction accepted the realization lemma and all arithmetic cases.
+- An unrestricted elementary closed-form classification of infinite families remains a stronger mathematical question; the new terminal and homogeneous-three structural results in this run show useful further directions, but are not needed for this literal effective answer.
+
+Thus two distinct nonauthors, A16 and B65, now accept both the mathematical theorem package and effective scope. This supersedes my earlier withheld effective-scope vote only. **Full primary source access and external-priority adjudication remain pending**: both reviews were conditional on exact source transcription, and direct full PDF/HTML/screenshots were unavailable. Do not increment the authoritative original count until the repository's remaining source/priority gate is satisfied. No assertion that the stronger closed-form classification has been solved.
