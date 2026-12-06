@@ -4,7 +4,7 @@ Source: J. Cooper and J. Hyatt, *Permutations minimizing the number of collinear
 
 ## Status: complete candidate (positivity subquestion only)
 
-Complete author candidate for the explicit positivity subquestion of Cooper–Hyatt §3 Q2: under the determinant-zero convention, Ψ(n)=0 exactly for n=1,2,4,6,8,12. Stronger full-function graph classification: admissible exactly at primes and 1,4,6,8,12. Divisor restriction, Segre oval theorem, disjoint parabolas plus exact signed quadratic-character rigidity for products of distinct odd primes, double-cell tangent counting for odd prime squares, two-color conic intersection for 2p, and exact finite graph obstructions n=9,10,14,16,24. Explicit permutation witnesses at 4,6,8,12. Every obstructing divisor d of n gives Ψ(n)≥n/d. General exact numerical minimum remains open; independent A/B and final priority pending, no verified increment.
+Complete author candidate for the explicit positivity subquestion of Cooper–Hyatt §3 Q2: under the determinant-zero convention, Ψ(n)=0 exactly for n=1,2,4,6,8,12. Stronger full-function graph classification: admissible exactly at primes and 1,4,6,8,12. Divisor restriction, Segre oval theorem, disjoint parabolas plus exact signed quadratic-character rigidity for products of distinct odd primes, double-cell tangent counting for odd prime squares, two-color conic intersection for 2p, and exact finite graph obstructions n=9,10,14,16,24. Explicit permutation witnesses at 4,6,8,12. Every obstructing divisor d of n gives Ψ(n)≥n/d. General exact numerical minimum remains open; independent A45 ACCEPT; B and final priority pending, no verified increment.
 
 Quantitative companions (q≥11 prime, K=⌊(q−1)/3⌋): Ψ(mq)≥K for odd 1<m<q, improved to (q−1)/2 if q>2m−1; Ψ(2q)≥2K, Ψ(q²)≥K, and Ψ(mq)≥⌈m/2⌉K when q>(m+1)². These use Li–Pott's field nonarc gap, new slice-character rigidity, conic intersections and tangent counts.
 
@@ -13,4 +13,10 @@ Quantitative companions (q≥11 prime, K=⌊(q−1)/3⌋): Ψ(mq)≥K for odd 1<
 - [Exact finite C++17 checker](sims/cyclic_graph_obstructions.cpp) `35560a4b247760869f48f97ed1b338bd6825fdb6`. Local exact staged blob PASS: 209, 458, 2,852, 44,937, 1,627,549 search nodes for n=9,10,14,16,24; all four witnesses PASS.
 - [Related Q1/Q3 affine-plane dossier](../affine-permutation-collinear-triples/README.md), separate statements.
 
-Priority review requested: related Hjelmslev/torus arc literature may cover individual cases; bounded direct search found no exact full classification. No claim about alternative line conventions in non-squarefree rings. Await independent A/B and novelty determination before promotion.
+Priority review requested: related Hjelmslev/torus arc literature may cover individual cases; bounded direct search found no exact full classification. No claim about alternative line conventions in non-squarefree rings. Independent A45 verdict and source reconstruction are recorded above; await independent B and final novelty determination before promotion.
+
+## Independent A review and stronger quantitative companion
+
+- [A45 independent review and cubic supersaturation theorem](im-results/independent-supersaturation-agent45.md) `3c3c5e00d16c2ba3943e7b6dcf2da9ada1ac0ff8`: ACCEPT exact A52 positivity manuscript; exact finite checker replay and independent analytic reconstruction. B and priority remain outstanding. New author-level theorem Ψ(p²)=Ω(p³), indeed every full function graph has Ω(p³) determinant-zero triples; arbitrary p²-point sets also satisfy this asymptotic bound. Conservative explicit constants are in the proof. Related Nov 2026 Hjelmslev cap preprint credited for overlapping carry/weight methods. No claim exact composite minima or ordinary ring-line equivalence.
+- [Lean core](sims/CyclicPrimeSquareAgent45.lean) `878f3bf75a60bfbdf4b666b339065d20150f8108`: 14 theorems kernel PASS, standard axioms only; analytic geometry/footprint not fully formalized.
+- [Deterministic diagnostics](sims/prime_square_supersaturation_agent45.py) `859619e69158801426544da05572199b7bd2762a`: 105 incidence/triple cases, 19 footprint cases, carry and double-root checks PASS.
