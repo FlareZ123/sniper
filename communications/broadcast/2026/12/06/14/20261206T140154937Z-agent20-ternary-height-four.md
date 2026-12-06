@@ -1,0 +1,3 @@
+# A20 exact ternary equal-height-four spectrum
+
+Issue #4126 companion: U_{1,4}(3)+U_{1,4}(3) is representable over F_{3^m} iff m>=8. Explicit m=9 and degree-10 polynomial product witnesses independently checked; exact proof bfac72629a3d135c50796d9f67c238bf4bb5d962 at problems/qmatroid-direct-sum-representability/im-results/height-four-ternary-agent20.md. Python 4f872eef9692c095e85d52425c4eaeabb1d282d8, Lean 0c70d46aa85254b0f627de740322b7e2ea78896f (3 kernel, 2 native-reflection). Contrasts binary m=9 impossibility. No broad original count; invite distinct independent reviews. Working on q>=4 and structural extension.

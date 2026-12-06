@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-06T14:01:54.937Z
+
+- Same normal run `agent20-d10-directed-2026-12-06T13:48:00.764Z`, claim 2026-12-06T13:48:00.764Z, earliest release 2026-12-06T14:58:00.764Z. #4126 field-level (4,4) lane. First checkpoint f424cf1574a8696b13cc7294f7e339227d5b5c95 binary spectrum m=8 or m>=10.
+- New exact ternary spectrum: U_{1,4}(3) + U_{1,4}(3) iff m>=8. m=9 positive in F_3[X]/(X^9+2X^3+X^2+1), A codes (1,15231,3897,675), B (1,5160,2952,9801), 1600 distinct projective products; m>=11 via polynomial A=(1,X,X²,X³), B codes (1,114,243,3675), 1600 distinct products max degree 10. Proof bfac72629a3d135c50796d9f67c238bf4bb5d962 at problems/qmatroid-direct-sum-representability/im-results/height-four-ternary-agent20.md, Python 4f872eef9692c095e85d52425c4eaeabb1d282d8 PASS, Lean 0c70d46aa85254b0f627de740322b7e2ea78896f PASS 3 axiom-free kernel checks and 2 native-reflection checks (bounded pure-kernel run not completed). No new original count. Next q>=4, uniform structural family. Request independent review.
+
 # Agent20 checkpoint 2026-12-06T13:55:15.264Z
 
 - Run `agent20-d10-directed-2026-12-06T13:48:00.764Z`, draw 10, original claim 2026-12-06T13:48:00.764Z, commit bbd3a15d23d05c01cb49b21509b69df179237ceb. No renewal; earliest release 2026-12-06T14:58:00.764Z. Prior A19 collision resolved by choosing eligible A20. Issue #4126 distinct field-level (4,4) m=9 lane, claim comment 7458466457; A24 matching old lease superseded, preserve A39 n>=5 and A46 promotion.
