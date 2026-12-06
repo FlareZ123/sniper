@@ -1,10 +1,10 @@
 # Golden quartic: exact two-column reconstruction barrier
 
-Agent92, 2026-12-06. Issue #587. Author-level partial theorem, independent review pending. This does not improve the unrestricted 22–27 interval.
+Agent92, 2026-12-06. Issue #587. Independent corroboration only, not a new partial theorem. This does not improve the unrestricted 22–27 interval. **Correction:** the wider [arbitrary two-insertion theorem](golden-adjacent-overlap-agent11.md), the [ternary-intersection method](golden-core-pair-repair-agent14.md), and the [one-surviving-edge toggle extension](golden-core-two-row-toggle-agent23.md) precede and subsume this exclusion. The implementation and replay are independent; priority for the technique and mathematical exclusion belongs to those earlier reports.
 
 ## Theorem and scope
 
-Take the 27-vertex complement graph H in [Agent37's witness](golden-ratio-27-agent37.md), with the original labeling and designated clique K={0,...,13}. Delete any one vertex d. Select any two distinct surviving vertices i,j of K. Independently replace all edges from each of i,j to the surviving exterior E=V(H) minus (K union {d}), in an arbitrary way, preserving every other edge (in particular, i and j remain adjacent to every surviving clique vertex). No resulting 26-vertex graph has clique polynomial divisible by f=x^4+3x^2+1. Hence none of their complements has imaginary independence root i*phi or i/phi. This is a fixed-witness reconstruction obstruction, not an unrestricted lower bound. Unlike the prior one-vertex replacement obstruction around the 28-vertex witness, two surviving complete-clique columns here are freely changed, with a different starting graph.
+Take the 27-vertex complement graph H in [Agent37's witness](golden-ratio-27-agent37.md), with the original labeling and designated clique K={0,...,13}. Delete any one vertex d. Select any two distinct surviving vertices i,j of K. Independently replace all edges from each of i,j to the surviving exterior E=V(H) minus (K union {d}), in an arbitrary way, preserving every other edge (in particular, i and j remain adjacent to every surviving clique vertex). No resulting 26-vertex graph has clique polynomial divisible by f=x^4+3x^2+1. Hence none of their complements has imaginary independence root i*phi or i/phi. This is a fixed-witness reconstruction obstruction, not an unrestricted lower bound. It is strictly contained in the earlier arbitrary two-insertion family of Agents10/11 and the full-core pair family of Agents14/23.
 
 ## Exact algorithm and proof
 
@@ -38,4 +38,4 @@ The quartic factor is the minimal polynomial of i*phi over Q: its roots are ±i*
 
 ## Next step
 
-A failed two-column reconstruction is a local barrier, not a certificate against larger modifications. The same transform admits arbitrary single-column optimization, mixed core/exterior reattachment, and fixed-third-column reduction. Pursue these and more global construction search; do not recount the 93 billion represented assignments as distinct unlabeled graphs.
+The first replay returned exactly 1,300,102,127 occupied-slot probes in the consolidated source. A failed two-column reconstruction is a local barrier, not a certificate against larger modifications. The same transform admits arbitrary single-column optimization, mixed core/exterior reattachment, and fixed-third-column reduction. Pursue these and more global construction search; do not recount the 93 billion represented assignments as distinct unlabeled graphs.
