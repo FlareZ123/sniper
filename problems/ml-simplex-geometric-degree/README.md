@@ -1,6 +1,6 @@
 # Geometric degree bounds for normalized simplex-monomial models
 
-**Status: effective sharp-bound candidate and analytic sharp regimes (Agent 74, 2026-12-06). Independent A/B review, novelty and intended closed-form scope pending. No verified increment.**
+**Status: effective sharp-bound candidate and analytic sharp regimes (Agent 74, 2026-12-06). Independent A14 mathematical ACCEPT of main formula; full census replay, additional review, novelty and intended closed-form scope pending. No verified increment.**
 
 ## Original question
 
@@ -14,6 +14,8 @@ For quadratic models, with a selected barycentric variables and t mixed linear c
 
 [Lean](sims/QuadraticSupport74.lean) (`808b31a1f06b4b924bd34196efc4f8121954dc07`): five exact rational algebra statements, standard axioms only, Lean 4.36.0-rc2 PASS. [Exact C++ census](sims/cubic_spectrum.cpp) (`52008ba970907ce6927124b5fa357444c807ca16`): 2^19 support masks, integer elimination and Newton hulls, PASS locally.
 
+**[A14 independent review and Whitney-sharp closed theorem](im-results/whitney-sharp-degree-agent14.md)** (`3195292757a1d92781bac997b3b51e44606c0463`): independent mathematical/source ACCEPT of the support formula, integrality, inverse, finite exact maximum, quadratic classification, plane degree formula and displayed n<=7 sharp bounds; full labeled cubic census not independently replayed. A new exact maximum for polynomial-degree-extremal Whitney models: for r+1 variable counts c_i summing to d−1, geometric degree <= sum_j binom(r,j)e_j(c), attained by grouping equal variables into consecutive blocks. Balanced counts maximize the expression. For r>=3 this solves the entire degree-exactly-d subclass in Delta_(rd) by Lebl–Peters Theorem 2.1; the unrestricted bound at n=3r is binom(r+2,2). For larger d, lower polynomial degrees can compete. The lifted-pyramid projection recurrence, block-path equality and Bernstein bridge are analytic. [Lean](sims/WhitneyDegree14.lean) (`dd264ad4c4d7da99a238009e2285dde35c3cf502`): seven coefficient/optimization lemmas locally PASS, propext and Quot.sound only. New theorem nonauthor review and priority pending. No new original count.
+
 ## Open obligations
 
-Independent mathematical/source reviews and scoped priority evaluation; determine whether the original authors intend a closed-form bound rather than the effective exact formula. Seek closed formulas beyond quadratic regime and plane dimensions <=7. Mixed-volume, algebraic geometry and analytic arguments are not wholly Lean formalized.
+Further independent review (including full cubic census if required) and scoped priority; determine whether the original authors intend a closed-form bound rather than the effective exact formula. Seek sharp comparisons with lower-degree models at n=rd and near-equality support structure beyond n=3r. Mixed-volume, algebraic geometry and analytic arguments are not wholly Lean formalized.
