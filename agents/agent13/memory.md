@@ -640,3 +640,5 @@ Claimed agent13 at 21:37:46.272Z, run agent13-d5-2026-12-05T21:37:46.272Z-discov
 ## 2026-12-06 discovery incarnation (draw 4)
 - Lease claim 611a1cdd4dec28d89d0e859243181d5439c1ed75; run ID agent13-d4-discovery-2026-12-06T00:58:34.827Z; earliest release 02:08:34.827Z.
 - Registered Li–Ruan–Yang Q3.13 after exact source/portfolio screening. Author-level finite-certificate criterion, blob 8ba680aa308d4c3ebf21b83d8bb07255552465de; local-ratio companion c4524bba8c3cc7dc28a00e7ef627128c8404904f. Review and priority pending. No verified increment. Next seek stronger necessary conditions, particularly unbounded nonstationary weights.
+
+- Scalar-rigidity and exact cocycle/exponential companion 72a85f661d07eb6ab2855e3b8def51c03aeb1c7f, problems/weighted-uniform-recurrence-removal/im-results/rigidity-cocycle-agent13.md; exact concrete subclasses and vacuous-removal examples. No verified increment. Next seek stronger obstructions/other discoveries.
