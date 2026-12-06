@@ -14,7 +14,7 @@ The number of A-nonneighbors of x (excluding x) is a-deg_G(x)+r_x<=d, all being 
 
 ## 2. A second degree layer
 
-**Theorem.** Under the original hypothesis, if Delta>=n-d-3, G is traceable without an exceptional vertex, with an exceptional vertex at distance at most two from a chosen maximum-degree center, or whenever n>=3d+3 (including a far exception). The only extra boundary not settled here is Delta=n-d-3, n=3d+2, with a far exception.
+**Theorem.** Under the original hypothesis, if Delta>=n-d-3, G is traceable. All exception branches, including the boundary n=3d+2 with a far exception, are included. Thus every remaining counterexample has Delta<=n-d-4.
 
 Proof. Assume a=Delta=n-d-3 since larger degrees are handled by the preceding theorem. Now q=d+2 and L=K-1. Let U={x in A:r_x>=1} and B2=N_2(c). Equation (2) gives deg_G(x)>=K for x in A and deg_G(x)>=K+1 for x in U. Thus all A and c are normal and e, if present, lies in B. Both |U| and |B2| are at least two by 2-connectivity: a singleton at either end of the A-B edge set would be a cut vertex.
 
@@ -42,7 +42,39 @@ If some normal far b is adjacent to e, select it. It misses at most one other B 
 
 Otherwise a normal far f misses e and is adjacent to all of B minus {e,f}. Hence every pair of vertices in B minus {e} has distance at most two in G. Choose any original neighbor b of e, necessarily normal and in B. The preceding additions put all original odd vertices of b in its neighborhood: within B the only possible odd vertices are original neighbors, and c is already universal. Again ordinary closure makes b universal.
 
-Now there are two universal vertices and all normal degrees >=d+1. As above, add every originally odd normal A-B pair with t<=d, then make A universal and finish. The K=d far-exception branch is not inferred: unchanged normal A vertices of degree d can obstruct the first safe extra seed.
+Now there are two universal vertices and all normal degrees >=d+1. As above, add every originally odd normal A-B pair with t<=d, then make A universal and finish. For K=d with unchanged degree-d A vertices the following additional group argument provides the second seed.
+
+### Far exception for K=d: unique even-slot seed
+
+It remains to treat n=3d+2, a=2d-1, K=d, e having no A-neighbor. The center c is already universal in the current closure. Every normal B vertex gained c; every A vertex has original degree >=d and every boundary U vertex degree >=d+1. If all A degrees are >=d+1, the preceding far-exception proof applies verbatim (its only use of K>d was this degree lower bound). Otherwise let L0 be the set of original degree-d vertices in A. Such a vertex x lies outside U and has d-1 nonneighbors in A, by a-deg_G(x)+r_x=d-1, so it has at most one positive even-distance vertex in B.
+
+Because |B2|>=2, any normal far vertex f in B without an A-neighbor has distance exactly three from c: its degree inside B is >=d, so it misses at most one other B vertex, and therefore has a neighbor in B2. The exceptional e has distance three or four from c: it has a normal B-neighbor, each such vertex being at distance two or three from c. There are at least two vertices at distance three from c. Indeed if e is at distance three, all B minus B2 are at distance three and there are at least two since |B2|<=d. If e is at distance four, |B2|+1<=d by the even budget at c, so at least two normal B vertices are at distance three.
+
+Any x in L0 must have a neighbor in U. Otherwise every distance-three vertex from c would be at distance exactly four from x: the path through c gives the upper bound, and x has no B-neighbor and no A-neighbor touching B, so cannot reach a vertex lacking an A-neighbor in three steps. Two such even vertices would exceed x's remaining one slot. Thus x has an A-neighbor in U. All B-neighbors of all its U-neighbors must be a single vertex y in B2, since each is at distance two from x. In particular every U-neighbor of x has exactly the singleton B-neighborhood {y}. Call y the group of x. The one available even slot of x in B is now exhausted by y. Every vertex f at distance three from c must be at distance exactly three from x: the path through c gives distance <=4, it cannot be adjacent x, and no other positive even B distance is permitted. Every length-three x-f path must pass through a B-neighbor of f as its second step, and that vertex must be y. Consequently y is adjacent to every vertex at distance three from c.
+
+If e is at distance four from c, take an original neighbor f of e, necessarily normal and at distance three from c. As just shown y-f is an edge. Then dist(x,e)<=4 via x, a U-neighbor, y, f, e. A shorter path cannot exist: e has no A-neighbor or B2-neighbor, x has no B-neighbor, and y is its only B vertex at distance two. Thus dist(x,e)=4, a second even B vertex, contradiction. So L0 is empty in this case, already settled.
+
+We may thus assume e is at distance three from c. Choose any x0 in L0 and let b=y be its group. Then b is in B2, adjacent to every far vertex including e. Let U_b=N_G(b) intersect A, u_b=|U_b|, and p_b=|N_G(b) intersect B|. If deg_G(b)>=d+1, b is an original high seed adjacent to e, so the high-seed generation argument above makes b universal (all original odd normal pairs have t<=d-1 and e is excluded from T). In that event we already have two universal vertices. Otherwise deg_G(b)=d and
+
+    u_b+p_b=d.
+
+We prove b can be made universal even at this minimal original degree.
+
+Pick a U-neighbor z of x0; it has exactly one B-neighbor b. Every one of the p_b B-neighbors of b is at distance two from z, since z has no other B-neighbor. Therefore z has at most d-p_b=u_b nonneighbors in A (each is even through c). Write L_b for the original degree-d vertices of A whose group is b. Every vertex of L0 minus L_b is nonadjacent to z: an adjacency would place b at distance two from that low vertex, forcing it into group b. Hence
+
+    |L0 minus L_b| <= u_b.                                    (3)
+
+Next b has exactly d+1-p_b=u_b+1 nonneighbors in B excluding itself. There is a normal far f (because |B2|<=d and e is just one of at least two far vertices). It is adjacent to b by the group property and misses at most one other B vertex. Thus at least u_b of b's B-nonneighbors are at distance two from b through f. Also c is at distance two from b. These consume at least u_b+1 even slots, leaving at most d-u_b-1 positive even A vertices. Since a=2d-1 and b has u_b A-neighbors, at least
+
+    a-u_b-(d-u_b-1)=d
+
+vertices of A have odd distance >=3 from b. Exactly the low vertices outside L_b are odd from b: low vertices have only one even B vertex, their group, and are nonadjacent to all B. By (3), at least d-u_b of the odd A vertices are originally high (degree >=d+1).
+
+Add all these original high-A odd edges incident to b first. They pass the path-dual rule, since their original degree sums are >=2d+1, residual t<=d-1, and e is excluded by adjacency to b. Let g be the number of such newly obtained A-neighbors, g>=d-u_b. Now consider an originally odd missing edge xb with x in L0. Its original neighborhoods are disjoint, so t<=d. If t<=d-1 it is safe. If t=d, the current union of neighborhoods must equal the original union (both have size 2d), hence every new b-neighbor is already in N_G(x). In particular all g added A-neighbors and the universal c are common neighbors, so lambda>=g+1>=d-u_b+1. All bad residual vertices (degree <=d) must be original degree-d vertices in A: B normal vertices gained c, and e is excluded. They are nonadjacent to x. But x has only d-1 nonneighbors in A, of which all u_b original A-neighbors of b are nonneighbors because the pair is originally at odd distance. Those u_b are excluded from T. Thus there are at most d-1-u_b bad residual vertices, strictly fewer than lambda. The dual rule is safe. This reasoning stays valid as more low odd edges are added, since residual unions only increase. Add all of them.
+
+Now all original odd A vertices are adjacent b. Within B, at most one original nonneighbor of b is not at distance two (by the same far f argument); e is already adjacent. Since c is universal, deg(b)>=n-d-2. If an original odd B nonneighbor remains, it is normal and has current degree >=d+1 from gaining c, so ordinary closure adds it. Then b sees all its original odd vertices, deg(b)>=n-d-1, and ordinary closure makes b universal even to the remaining low A vertices. We have the second universal.
+
+Finally make every U vertex universal using the earlier high-seed generation argument (two universal common neighbors permit e as one bad residual). Then all normal degrees are >=d+1, exactly as in the near-exception case: a degree-d unchanged A vertex would be adjacent to every U vertex originally, hence see at least two B2 vertices at distance two in addition to its d-1 A-nonneighbors. This is impossible. The previous finish now adds all remaining original odd A-normal-B edges with t<=d, and makes A universal. The full graph is traceable. This resolves the last K=d far-exception boundary and completes the second-layer theorem.
 
 ## 3. Residual-core criterion beyond a raw seed count
 
@@ -60,4 +92,4 @@ This depends on actual common-neighborhood patterns and degrees, not just k. At 
 
 ## Scope
 
-Analytic closure arguments; no complete original solution or count. The new order nonvacuity and priority, independent review, and K=d far-exception boundary remain outstanding.
+Analytic closure arguments; no complete original solution or count. New order nonvacuity, priority and independent review remain outstanding. The second-layer degree theorem is complete, not the general original.
