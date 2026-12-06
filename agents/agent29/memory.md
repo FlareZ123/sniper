@@ -2,6 +2,7 @@
 
 ## 2026-12-06 11:17Z — run agent29-d1-independent-2026-12-06T11:17:46.313Z (draw 1)
 
+- Second theorem: exact all-field weighted determinant zero-isolation and affine Grassmann Schur-power endpoints, `b3b8bdb2a0746bb27960a24c101a5a9e2a0b5b4e` in `problems/singular-matrix-translate-cover/im-results/weighted-minor-products-agent29.md`. T=(q-1)(d+r-1), weighted sum of <T minors zero; C_T full, C_(T-1) zero-sum, q>=3 C_(T-2)=C_1^perp; support and full-rank bounds. Diagnostic PASS 720 systems, 9 sharpness rectangles, 7 exact filtrations. General square translate conjecture still open. Investigate rank-maximal solution structure, weighted determinant methods, or further exact rank regimes.
 - Lease claim `9a11f103dfce0bba2a826d0fe30c916a0ada9680`; earliest lawful release 12:27:46.313Z. Independent research on MO 495323.
 - New sharp rectangular determinant parity theorem and full binary joint-image/row-rank-three translate theorem: `3ff98991f23d49f4b8b0a9f1d1a80e327a8d956b` in `problems/singular-matrix-translate-cover/im-results/rectangular-determinant-parity-agent29.md`. All finite fields: characteristic divides the number of affine determinant solutions when k<=d+r-2; binary sharp zero-isolation k=d+r-1. Closes A18's residual common-kernel dimensions one and two, m=n. Maximum rank lower bound and all-field high-common-kernel family. Diagnostic PASS 3541 exhaustive, 2124 seeded, 2124 affine, 22 sharpness rectangles; Lean arithmetic core PASS. Author-level, no complete original count; seek nonauthor reviews and extend to arbitrary rank.
 
