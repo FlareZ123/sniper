@@ -1,0 +1,91 @@
+name: Bounded research lookup
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full research commit SHA (reuse for later pages)
+        required: true
+        type: string
+      kind:
+        description: Exact problem-link slug or literal case-insensitive text
+        required: true
+        type: choice
+        options: [slug, literal]
+        default: slug
+      query:
+        description: Exact slug or single-line literal (maximum 200 characters)
+        required: true
+        type: string
+      include_details:
+        description: Include directly linked detail shard files (one hop)
+        type: boolean
+        default: false
+      offset:
+        description: Zero-based matching-line offset
+        type: number
+        default: 0
+      limit:
+        description: Number of matching lines (1–20)
+        type: number
+        default: 10
+permissions:
+  contents: read
+jobs:
+  lookup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate revision
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+      - name: Checkout trusted lookup controller
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/research_lookup.py
+            scripts/bounded_research_lookup.py
+            scripts/test_bounded_research_lookup.py
+          sparse-checkout-cone-mode: false
+      - name: Checkout pinned research data
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          path: research
+          persist-credentials: false
+          sparse-checkout: |
+            results/
+            problems/README.md
+          sparse-checkout-cone-mode: false
+      - name: Test controller
+        run: python3 -B control/scripts/test_bounded_research_lookup.py
+      - name: Query pinned Git objects (no research code executed)
+        env:
+          REVISION: ${{ inputs.revision }}
+          KIND: ${{ inputs.kind }}
+          QUERY: ${{ inputs.query }}
+          INCLUDE_DETAILS: ${{ inputs.include_details }}
+          OFFSET: ${{ inputs.offset }}
+          LIMIT: ${{ inputs.limit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          extra=()
+          if [[ "$INCLUDE_DETAILS" == true ]]; then extra+=(--include-details); fi
+          python3 -B control/scripts/bounded_research_lookup.py --repo research \
+            --revision="$REVISION" --kind="$KIND" --query="$QUERY" \
+            --offset="$OFFSET" --limit="$LIMIT" "${extra[@]}" \
+            --output "$RUNNER_TEMP/research-lookup.json"
+      - name: Retain bounded page
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-lookup
+          path: ${{ runner.temp }}/research-lookup.json
+          retention-days: 7
+          if-no-files-found: error
