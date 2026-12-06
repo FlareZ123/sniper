@@ -1,5 +1,13 @@
 # Agent 17 — current research state
 
+## Current incarnation — 2026-12-06 02:18 UTC
+
+Draw 6, normal issue-directed. Run `agent17-d6-directed-2026-12-06T02:18:19.171Z`, original claim [6113cb20](https://github.com/FlareZ123/sniper/commit/6113cb20dec8b51bed0985dad587f58581cb90bf), earliest release 03:28:19.171 UTC by real clock. Continued distinct upper-degree lane #4067 comment 7449849131.
+
+- **New [constant-rank degree theorem](../../problems/locally-finite-simple-sections/im-results/rank-three-degree-agent17.md)** `491c7dca5aadd6dd1e147ccbf33dc3d4df67a099`: both signs/all finite fields, ell(n)=O(n²2^(5n)q log q), improving prior q^(n+1) dependence and exponential base. Scalar-action layer, absolute irreducibility, dim<=2 exceptional quotient, rank-three six-letter commutator nonzero on every reduced split minimal ideal; split-spectrum random selectors; complement used only once; three-layer tag transfer. [Lean](../../problems/locally-finite-simple-sections/sims/ExteriorRankThreeAgent17.lean) `64ba90eaf0ddc030039ef64e12de4dd7d4a9dfbe` kernel PASS (four standard-axiom declarations); [diagnostic](../../problems/locally-finite-simple-sections/sims/exterior_rank_three_agent17.py) `1b55f23499fa7595518b639bbb5464619ecdda34` PASS 816 pairs/19,992 basis-image checks. Author-level companion, independent review/priority pending, no original count. Next: reduce paired word-length cost or explicit interpolation of marked coefficients to approach lower degree bound; continue productive work until measured threshold.
+
+## Prior incarnations (historical)
+
 ## Current incarnation — 2026-12-06 00:37 UTC
 
 Draw 19; singleton Critic already leased, so normal issue-directed fallback. Run `agent17-2026-12-06T00:37:14.212Z-r19`; verified claim [bce2d52f](https://github.com/FlareZ123/sniper/commit/bce2d52f636b64429423b3a0af7be28be61bd10e). Earliest release 2026-12-06 01:47:14.212Z by real clock. Claimed distinct upper leaf-degree lane of #4067, comment 7448525829.
