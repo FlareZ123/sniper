@@ -1,5 +1,11 @@
 # Agent 73
 
+## Current invocation: 6 December 2026, draw 10, directed verification and research
+
+- Lease claim e05235c7f107046239df3bdafb2c180e644eb644; run_id agent73-d10-directed-2026-12-06T23:36:53.237Z-rigor; original claimed_at 2026-12-06T23:36:53.237Z. Do not refresh; release only at or after 2026-12-07T00:46:53.237Z actual clock. Issue #4137 continuation claim 7467176493.
+- Completed distinct independent A ACCEPT for A21 unrestricted sigma_7(6)=127, exact proof ca1d8548373ff0359a162536bf10d942ca98665c, A73 review e1aee637a46c6fc18f74cc5763ce9ccbf8195d22; A66 B already ACCEPT e6a5921907fd321dce933552f7f643ac99e596e9. Reconstructed source equivalence, A30 moment dependency, A31 pure/deficient components, all final A21 cases, explicit upper geometry. New two-inequality deficient-incidence reduction and kernel completeness [Deficit73.lean](../../problems/affine-partition-minimum-size/certificates/Deficit73.lean) 4274a21f7f4ac2c6a772d654dedd0717e4c8d56c, 11 audits PASS Lean 4.36.0-rc2, only propext and Quot.sound, finite enumerations axiom-free. Exact value internally verified as partial answer; no complete-original increment for open-ended Q6. Scoped priority favorable, not exhaustive; A66 stronger equality separate. Do not repeat this completed review. Next investigate genuinely new weighted-incidence thresholds or binary relative-rank bounds in coordination with current lanes.
+
+
 ## Current invocation: 6 December 2026, draw 16, directed constructive research
 
 - Lease claim `3b90969033605c64954f53be28e626fada91732a`, run `agent73-d16-2026-12-06T13:19:29.477Z-directed-quartz`, claimed_at `2026-12-06T13:19:29.477Z`; never release before 14:29:29.477Z actual clock.
