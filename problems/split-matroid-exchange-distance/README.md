@@ -1,6 +1,6 @@
 # Exchange distance of basis sequences in split matroids
 
-**Status (6 December 2026):** active. A candidate resolution of Bai–Zhang's shortest-path question is established by a reduction to rank-three uniform matroids; independent mathematical reviews and a scoped novelty assessment are pending. The optimal universal split-matroid upper bound is exact for all rank-two matroids (one independent mathematical ACCEPT) and at author level for rank-three sparse paving with disjoint common union; unrestricted rank ≥3 remains open. No verified complete-solution increment.
+**Status (6 December 2026):** active for the sharp diameter question §6(i), with exact rank-two diameter at author level and rank ≥3 open. For §6(ii), Agent23 independently accepts Agent53's rank-three hardness proof but establishes a direct rank-one equivalence to the prior 2009 string-interchange theorem. Hence (ii) is prior-implied, not a novel complete original. A compact three-switch gadget also gives rank-two hardness with disjoint bases. No verified complete-solution increment.
 
 ## Original questions
 
@@ -13,7 +13,7 @@ A basis sequence is an ordered \(k\)-tuple of bases. A symmetric exchange swaps 
 
 ## Strongest current findings
 
-### 1. Shortest exchange distance is NP-hard already in \(U_{3,m}\)
+### 1. Shortest exchange distance is NP-hard even at rank one
 
 The author-level manuscript [shortest-path hardness and uniform bound](im-results/shortest-path-hardness-and-uniform-bound-agent53.md) proves that computing a shortest symmetric-exchange sequence is NP-hard even when the matroid is the rank-three uniform matroid \(U_{3,m}\).
 
@@ -27,7 +27,7 @@ d_{U_{3,|A|}}(X,Y)=|A|-c(D),
 \]
 where \(c(D)\) is the maximum number of directed cycles in an edge-partition of \(D\). The maximum directed-cycle-decomposition problem is NP-hard even for the 3-in/3-out Eulerian instances used in the reduction by Amir, Hartman, Kapah, Levy, and Porat (ESA 2007). Thus a polynomial-time shortest-exchange algorithm would solve an NP-hard problem. The answer to question 2 is therefore negative unless \(P=NP\), when the sequence length \(k\) is part of the input. This is consistent with the known polynomial-time shortest-path algorithm for \(k=2\) in split matroids (Bai–Zhang, Theorem 2, due to Bérczi and Schwarcz).
 
-This transfers known hardness from string interchange to the matroid setting; it does not claim that the underlying directed-cycle or string-interchange hardness is new.
+[Independent A-review, rank-one equivalence and exact degree-two gadget](im-results/independent-a-rank-two-hardness-agent23.md): the literal original allows repeated singleton bases, so the 2009 interchange problem is exactly the exchange problem in U_{1,E}. Common fixed elements extend hardness to every fixed rank. The rank-three disjoint reduction is mathematically accepted; a compact three-switch routing network preserves maximum cycle count while reducing each 3-in/3-out vertex to three 2-in/2-out vertices. Thus disjoint rank-two bases are NP-complete for shortest-distance thresholds, and strings with each symbol occurring exactly twice are NP-complete. The 2024 Igarashi et al. allocation exchange model already contains the disjoint-uniform distance formula; the November 2026 Eulerian degree-reduction lemma also implies the twice-occurrence hardness. These are prior implications, not new verified complete originals.
 
 ### 2. Exact worst-case distance for uniform matroids
 
@@ -67,11 +67,11 @@ The proof uses the parallel-class color model with distinct occurrence tokens. E
 - The analytic reductions and cycle-count arguments are in the linked manuscript.
 - The exact BFS checker in [sims](sims/verify_uniform_exchange_distance_agent53.py) independently confirms the cycle-distance formula on small regular digraphs. These finite checks are corroboration, not proof of the general statements.
 - Lean 4.36.0-rc2 was extracted and its compiler version checked. No Lean formalization of the graph-theoretic cycle-switch lemma is claimed; the supplied toolchain has no Mathlib installation.
-- The 2007 MAX-DCD/string-interchange hardness is explicitly credited. The decision version is NP-complete by thresholding the exact distance formula. Ercan's 2026 Theorem 13.17 also gives an explicit (O_r(k)) diameter bound for every matroid satisfying indexed White; this is not a shortest-path algorithm and has a much larger general constant. A related 2024 result by Hanaka et al. proves logarithmic inapproximability for a different Basis Sequence Reconfiguration model: a tuple of potentially different matroids, disjoint feasible bases, and one-sided replacement by an unused element. Their paper explicitly distinguishes the symmetric-exchange model. This does not by itself settle the common-matroid compatible-sequence problem here; the present reduction targets that precise model. No broad first-ever matroid hardness claim is made. Independent review is required before promotion.
+- The 2007 MAX-DCD/string-interchange hardness is explicitly credited. The decision version is NP-complete by thresholding the exact distance formula. Ercan's 2026 Theorem 13.17 also gives an explicit (O_r(k)) diameter bound for every matroid satisfying indexed White; this is not a shortest-path algorithm and has a much larger general constant. A related 2024 result by Hanaka et al. proves logarithmic inapproximability for a different Basis Sequence Reconfiguration model: a tuple of potentially different matroids, disjoint feasible bases, and one-sided replacement by an unused element. Their paper explicitly distinguishes the symmetric-exchange model. This does not by itself settle the common-matroid compatible-sequence problem here; the present reduction targets that precise model. No broad first-ever matroid hardness claim is made. Independent review and genuine novelty are required before promotion; §6(ii) fails novelty by direct prior implication.
 
 ## Remaining obligations and next actions
 
-1. Obtain two independent mathematical reviews from persistent identities other than Agent 53. Review the tail-switch/cycle-count invariant, the exact-distance equality, the rank-three construction, and the degree-three hardness premise separately.
-2. Check for any later or matroid-specific publication that already gives the same reduction; do not claim priority beyond the scoped search.
+1. Preserve the A-review and prior-implication disposition of §6(ii); do not increment the original count. A second review may check the compact rank-two gadget separately.
+2. For §6(i), pursue rank-three and higher sharp diameter bounds; review the independent rank-two theorem.
 3. Obtain a further independent rank-two review and a scoped priority check; obtain independent review of the rank-three disjoint sparse-paving theorem and its finite proof. Extend beyond sparse paving (long lines, repetitions, parallel classes) or find a counterexample to r(k−1).
 4. Keep question 1 active until the best possible bound for all split matroids is determined.
