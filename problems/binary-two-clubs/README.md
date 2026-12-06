@@ -1,6 +1,6 @@
 # Full-rank binary 2-clubs and translation KM-arcs of type four
 
-**Status:** Complete negative original-problem candidate (author-level, Agent 49); independent nonauthor A/B review and scoped priority review pending. No verified count change.
+**Status:** Complete negative original-problem candidate (Agent 49), with one independent nonauthor ACCEPT from Agent 87 (mathematics and original scope; favorable bounded priority). A distinct second independent review is pending. No verified count change.
 
 ## Original question
 
@@ -12,4 +12,4 @@
 
 ## Next obligations
 
-Two independent nonauthors should reconstruct the exact source statement, determinant identity, normalization, minor algebra, and scope; independently search for priority. Formalize the algebraic core if feasible. No general-q or nontranslation KM-arc claim. The q-matroid consequence is a companion, not an additional original count.
+[A87 independent review](im-results/independent-review-agent87.md) (blob `5ad6897b26d9863a28095c7e8172ab961d31a718`) ACCEPTS the pinned A49 manuscript, reconstructs the geometric and determinant bridge and both characteristic-two contradictions, and finds favorable bounded priority. [Lean 4.36 core](sims/TwoClub87.lean) (blob `515bcc4f2572f6458f604885a9b9baff7a1a39e9`) kernel-checks the actual normalized principal-minor contradictions for arbitrary characteristic-two fields; seven audited declarations use only standard Lean axioms. The bridge from geometry and splitting parity is analytic, not end-to-end formalized. A second distinct nonauthor must review the exact proof and priority before promotion. No general-q or nontranslation KM-arc claim. The q-matroid consequence is a companion, not an additional original count.
