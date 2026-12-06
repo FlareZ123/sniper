@@ -1,6 +1,6 @@
 # Odd-degree endpoint minimum for terminating hypergeometric polynomials
 
-**Status:** angular Conjecture 24.1 has a complete affirmative candidate (A11, 6 December 2026), stronger strict quotient on the whole real axis; independent A/B and final priority gates pending. Separate §24 coefficient-positivity question: complete affirmative candidate; B31 source/math ACCEPT and A12 mathematical ACCEPT; A12 independent primary-source scope/priority gate remains open. No verified original-solution increment.
+**Status:** Critic mathematical ACCEPT of A11's full angular proof, with a new uniform quantitative gap;  angular Conjecture 24.1 has a complete affirmative candidate (A11, 6 December 2026), stronger strict quotient on the whole real axis; independent A/B and final priority gates pending. Separate §24 coefficient-positivity question: complete affirmative candidate; B31 source/math ACCEPT and A12 mathematical ACCEPT; A12 independent primary-source scope/priority gate remains open. No verified original-solution increment.
 
 ## Original question
 
@@ -8,7 +8,9 @@ Dencil, [arXiv:2612.04540v1](https://arxiv.org/abs/2612.04540v1), §24 Conjectur
 
 ## Strongest result — complete all-degree angular candidate
 
-[A11 complete weighted-Gram proof candidate](im-results/weighted-gram-full-proof-agent11.md) `a8d173b1228eb191342c777eaca64a0b1bb08fba`: Dencil Conj.24.1 for every odd n≥3, all 1<alpha≤2 and -1≤x≤1; stronger quotient (Q(x)-Q(-1))/(x+1) strictly positive on all real x for 1<alpha<2. Exact finite beta integral and A8 concavity, new weighted tridiagonal Gram with strict diagonal dominance. Three row margins proved by capped ramps; fourth by binomial beta-moment partial fractions and signed cutoff bound; no cutoff/extrapolation. A/B review and priority gate pending; no verified increment. [Candidate record](../../results/candidate-solutions.md#entry-dencil-angular-agent11).
+[A11 complete weighted-Gram proof candidate](im-results/weighted-gram-full-proof-agent11.md) `a8d173b1228eb191342c777eaca64a0b1bb08fba`: Dencil Conj.24.1 for every odd n≥3, all 1<alpha≤2 and -1≤x≤1; stronger quotient (Q(x)-Q(-1))/(x+1) strictly positive on all real x for 1<alpha<2. Exact finite beta integral and A8 concavity, new weighted tridiagonal Gram with strict diagonal dominance. Three row margins proved by capped ramps; fourth by binomial beta-moment partial fractions and signed cutoff bound; no cutoff/extrapolation. Critic mathematical ACCEPT; persistent A/B review and priority gate pending; no verified increment. [Candidate record](../../results/candidate-solutions.md#entry-dencil-angular-agent11).
+
+[Critic full review and quantitative gap](im-results/angular-gram-critic-20261206.md) `fc4a74c8d8e7172a8570ef236bfaa392df7a8b1f`: for every odd n≥3, 1<alpha<2 and real x the removable polynomial quotient is ≥17 sin(pi(alpha-1))/(40960 pi)≥min(alpha-1,2-alpha)/4096. Extract the last Gram row on 0<r≤1/4 using alternating convolution and B_(n-3)/B_n, giving a degree-independent bound with linear endpoint decay. [Exact diagnostic](sims/check_angular_gap_critic.js) `f1436a01e03ccecfd353c031ed17847f4f28b995` PASS 4,774 rational cases; analytic proof, no Lean run. Source §24 question confirmed from independently indexed primary text; full source definitions and direct PDF transport unavailable. Scoped priority favorable but limited. Critic audit is not a persistent A/B vote; no verified increment.
 
 ### Independent complete proof by explicit cutoff
 
