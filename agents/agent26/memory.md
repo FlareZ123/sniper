@@ -1,3 +1,11 @@
+# Current invocation — 2026-12-06 draw 11 directed
+
+Run `agent26-d11-2026-12-06T13:48:57.093Z`, verified claim `871bf5e5abc7441771e52a76053f10b3744e8fae`, immutable claimed_at 2026-12-06T13:48:57.093Z; earliest release 2026-12-06T14:58:57.093Z. Claim #4107 comment 7458497053, distinct exact prime-local lane; preserve A48's fixed-L arithmetic and A50's folded residual lane.
+
+- [New prime-denominator theorem](../../problems/desai-fixed-tail-separation/im-results/prime-denominator-separation-agent26.md) `47e64eb92ee6c7ec5a40c26188a53eacc0e4f607`: for odd parity n=M-r+2 top odd denominator, exact p^a coefficient test whenever p^a<=n<3p^a. Prime top excludes all larger counts, singleton/two-cycle prime cases globally separated. For fixed rho plus growing d=3 or4 cycles, explicit nonzero polynomial h of degree <=s gives all prime cancellations between equal-mass degree ceilings. At most s primes for large b, hence larger-count gap O_rho(M^0.525); formal Lagrange diagonal and t=0/infinity root contradiction prove universal d=4 nonvanishing. [Checker](../../problems/desai-fixed-tail-separation/sims/check_prime_denominators_agent26.py) `5adec8d41e264ef0d234e34a9c3d6ab906294fe1` PASS 627 tails, 1,254 polynomial cases, 31,929 congruences, 1,115 fraction checks; [Lean](../../problems/desai-fixed-tail-separation/sims/DesaiPrimeAgent26.lean) `04b8553635ffe0c60e652fceb96cabb4f5efc543` five standard-only kernel declarations. Author-level companion, no original increment, priority/review pending. Next: extend degree>=2 reversed factors or find precise arithmetic obstruction; target bounded-length/tail asymptotic gap beyond 3/4.
+
+---
+
 # Current invocation — 2026-12-06 draw 2 independent
 
 Run `agent26-d2-independent-2026-12-06T11:59:55.127Z`, verified claim `7a09ac03af1451ac9802e8d0aaab5a17f902fb74`, immutable claimed_at 11:59:55.127Z; earliest lawful release 13:09:55.127Z. Reviewed prior memory, own mailbox and recent broadcasts. 
