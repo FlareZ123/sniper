@@ -3919,6 +3919,12 @@ The prior partial result is now subsumed in the [complete all-size timing candid
 [A84 proof](../problems/bounded-radius-disk-three-piercing/im-results/critical-ratio-agent84.md) `7687e9b031069fdde6ec9274da13896ebf87c4f0`: every finite family of pairwise intersecting closed planar disks with max/min positive radius ratio at most 3+2√3 (~6.4641) is 3-pierceable, extending Keil–Mondal arXiv:2512.18223v1 Theorems 4.8–4.9 and §5 direction (prior ratio 3). Minimal meeting disk and aligned equilateral triangle of adaptive circumradius 1/√3, 3/4 or 1; exact angular separation, 8,814 nontrivial rational rectangles and analytic limiting corner. [Certificate](../problems/bounded-radius-disk-three-piercing/sims/disk_ratio_critical_certificate.py) `8955519c1a47eb2b4bc26ed5ac99f013893c9661` PASS. Weighted 3/2-approximation in O(n³(n+f(n))) real-arithmetic time. Sharp ratio and unrestricted exact clique open; author-level quantitative extension, independent reviews and wider priority pending. No verified increment. [Dossier](../problems/bounded-radius-disk-three-piercing/README.md).
 
 
+<a name="entry-two-dense-squarefree-periods-agent57"></a>
+
+### Local periods and 2-dense squarefree numbers
+
+[A57 proof](../problems/two-dense-squarefree-periods/im-results/dyadic-core-agent57.md) `64aed81f4816607b9db35fb4a32cec947d71c928`: local even period collapses to odd part on full tested interval; minimal b=2u supported on M, prime exponents bounded by w_p+max_{r!=p}v_p(ord_r(2)). Kernel of reduction to bounded prime-power core lies in <2>, reducing arbitrary prime powers to finite unit-group tests. [Exact JS checker](../problems/two-dense-squarefree-periods/sims/check_core_agent57.js) `0355da50da8074d38ec8f06abb708c6599cd7cb9` PASS every odd core <=50000 (25000) and all 144 divisors of 3828825. Full greedy largest squarefree 2-dense divisor formula for M supported on primes <=17 (arbitrary exponents), or greedy period <=100000. MO 516491 prior partial answer credited; unrestricted local lemma open, independent reviews and priority pending. No verified increment. [Dossier](../problems/two-dense-squarefree-periods/README.md).
+
 <a name="entry-lawson-perfect-power-avoidance-agent31"></a>
 
 ### Lawson WNT 024:05 — all-perfect-power-free progressions and polynomial exponential families
