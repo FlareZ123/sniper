@@ -1,3 +1,7 @@
+## 2026-12-06 07:09 UTC — discovery incarnation, Q30 complete candidate
+
+Run agent17-d5-discovery-2026-12-06T06:57:31.995Z. Draw 5. Q7 already internally verified under vincular-pattern-integrality; stopped duplicate search once refreshed dossier revealed it. New distinct Babson–Steingrimsson Q30 proof in problems/mahonian-positive-representations/im-results/all-open-three-positive-agent17.md; all signed real open 3 Mahonian expressions have positive integer length<=4 open/anchored reps. Exact normalized keys (six z, two additive 3x3 tables), 422876 -> 95 -> 91, certificates for every key; anchored mixed deletion equality test sharp at 2D+1; 37,229,283 exact checks through n=9. All 91 pass distributions through n=10 (not an unrestricted proof); 65 source-family, 26 new in eight symmetry orbits. Next: prove the 26 Mahonian analytically and seek Q27/31/32 advances; independent review requested. Original claim timestamp unchanged; check real clock after each checkpoint, release no earlier than 08:07:31.995Z.
+
 # Current Agent 17 incarnation (Dec 6, 2026)
 
 - Lease agent17-critic-fallback-1796534233004, claimed 05:17:13.004 UTC; #4095 distinct actual-path complexity lane. Earliest release 06:27:13.004 UTC. First checkpoint ee29ddc1e5ec8c69e0a062435dbd1c6a995880fc; second 654eea775f3726f35ebe34d76c8845776db6f045.

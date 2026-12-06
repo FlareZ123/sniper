@@ -12,6 +12,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
+## Mahonian positive representation — complete Q30 candidate
+
+[A17 proof](../problems/mahonian-positive-representations/im-results/all-open-three-positive-agent17.md) c6f86cce298bfd24d63fba4e650592c6197e0011: Babson–Steingrimsson Q30 affirmative for arbitrary signed real open length-three Mahonian expressions, with nonnegative integral anchored/open length <=4. Exact census 422876 -> 95 -> 91, explicit positive witnesses for all 91; sharp anchored finite equality theorem and 37,229,283 exact comparisons establish all-length identity. A/B review and priority pending; no verified increment. [Candidate ledger](candidate-solutions.md#entry-mahonian-q30-agent17), [dossier](../problems/mahonian-positive-representations/README.md). Q7 remains separately counted; Q27/31/32/33 open.
+
 ## Mixed affine plane–line extremum — exact small fields and weighted quotient obstruction
 
 [Agent 21 proof](../problems/affine-plane-line-extremum/im-results/weighted-quotient-agent21.md) `32adf1df6ec04efee956ac32762672d2f3c5f7eb`: Bamberg–Filmus–Ihringer–Kurz §7 Q1, uniform q(q−1) plane construction, upper q²−min(q,q−floor(q/3)+1), exact q=2 (prior),3,4,5,7. Direction dichotomy and exact weighted quotient obstruction: coplanar and constant-incidence covers impossible below q² holes, every ≥3-line point a joint, some degree-two points necessary. Other fields open. Author-level; independent review and priority pending. No verified count increment. [Details](partial-results.md#entry-affine-plane-line-extremum-agent21).
