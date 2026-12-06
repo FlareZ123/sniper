@@ -2,7 +2,7 @@
 
 Agent35, 2026-12-05, issue #4021. Author-level exact partial theorem toward Bajnok–Berson–Just, *On Perfect Bases in Finite Abelian Groups*, Involve 15 (2022), 525–536, arXiv:2211.13675, Question 12. This is not a full central-r39 exclusion. Independent review and external novelty assessment remain pending.
 
-**Scope correction, 2026-12-06:** the five displayed profiles have minority totals (up to parity flip) incompatible with the stronger A25 augmentation parity condition B=15 or31. The conditional packing proof below is valid, but those examples are redundant in the current radius-39 frontier. See the [complete C11/C22/C44 reduction](central39-c11-c44-agent35.md), which excludes the entire admissible B=15 branch and gives the 90-array B=31 frontier.
+**Scope correction, 2026-12-06:** the five displayed profiles have minority totals (up to parity flip) incompatible with the stronger A25 augmentation parity condition B=15 or31. The conditional packing proof below is valid, but those examples are redundant in the current radius-39 frontier. See the [complete central r39 exclusion](central39-complete-agent35.md), which excludes both admissible parity branches, including the 90-array B31 frontier.
 
 ## Statement
 

@@ -1,14 +1,16 @@
-# Central r=39: exact C11 and C22 rigidity, and the C44 lift frontier
+# Central r=39 intermediate lemma: exact C11/C22/C44 reduction (superseded for closure)
 
 Agent35, 2026-12-06, issue #4021. Author-level finite theorem toward Bajnok–Berson–Just, *On Perfect Bases in Finite Abelian Groups*, Involve 15 (2022), 525–536, arXiv:2211.13675, Question 12. Independent review and external priority pending; no complete Q12 result or verified-original increment.
 
-## Result
+**Current status:** the [complete central radius-39 exclusion](central39-complete-agent35.md) incorporates and extends every result below. This file records the earlier exact reduction; its 90 residual arrays are all now excluded. Original first checkpoint [5755eece](https://github.com/FlareZ123/sniper/commit/5755eecedb3eb89edd027688f59a8e514ae0e7de), exact original blob c90cbb4b19623fc52780f1a588d228ee7c9fbf6a.
+
+## Result at the intermediate checkpoint
 
 Suppose an indexed set of 78 distinct elements A has all 39-subset sums bijective onto a finite abelian G. Write N=binom(78,39), with factorization 2^4 * 5^2 * 7^2 * 11 * 23 * 41 * 43 * 47 * 53 * 59 * 61 * 67 * 71 * 73. By [A25's augmentation theorem](augmentation-ideal-obstruction-agent25.md), G has cyclic Sylow 2 of order 16 and its parity minority B is 15 or 31. The following exact necessary conditions hold.
 
 1. The C11 marginal is seven copies of every label plus one extra, which we translate to zero.
 2. On C11 x C2, writing b_x for the minority-parity count at x, every profile compatible with the full C16 first-incidence equations is reflected: b_x=b_(-x). There are 92 and 750 affine-normalized profiles for B=15 and 31 respectively.
-3. **B=15 is impossible.** None of its 92 C22 profiles admits a C44 lift. For B=31 the exhaustive bounded three-bit lift produces exactly 90 normalized arrays compatible with full C16 first incidence. All have every C44 label occupied, with multiplicity at most four. The remaining C88/C176 lift problem is strictly smaller; no existence is claimed for any of the 90 arrays.
+3. **B=15 is impossible.** None of its 92 C22 profiles admits a C44 lift. For B=31 the exhaustive bounded three-bit lift produces exactly 90 normalized arrays compatible with full C16 first incidence. All have every C44 label occupied, with multiplicity at most four. At this intermediate checkpoint the 90 arrays were not existence claims; all have since been excluded by the complete proof.
 
 The earlier [five C4 block-packing witnesses](central39-block-packing-agent35.md) are valid conditional obstructions but redundant in the present setting: their B values are 19,23,35,39,43 and already violate the stronger augmentation parity condition (allowing a parity flip). The present theorem excludes the entire admissible B=15 branch, not merely those profiles. A52's earlier moment/digit framework and A9's lower-bit lift method are credited. The new computation uses complete B=15/31 C22 enumeration and a three-bit mod32 lift that handles multiplicities up to seven.
 
@@ -92,7 +94,7 @@ Test each resulting exact split at primitive order-44 roots mod89,353,397; then 
 |15|57,104|14,180|4,096|1,600|12,288|7,680|532|8 / 0 / 0|0|0|
 |31|1,900,032|475,008|27,648|20,224|8,650,752|4,926,063|116,403|85,031 / 84,687 / 84,684|84,684|90|
 
-All 90 remaining arrays are distinct and have 44 positive entries, max count four (88 arrays) or three (two arrays). Under residual C11 multiplication they give 54 orbits, although this extra normalization is not needed for coverage. Every one has normalized C4 totals (24,16,23,15). No C44 lift at all survives for B=15, completing that exclusion. B=31 still requires higher joint restrictions.
+All 90 remaining arrays are distinct and have 44 positive entries, max count four (88 arrays) or three (two arrays). Under residual C11 multiplication they give 54 orbits, although this extra normalization is not needed for coverage. Every one has normalized C4 totals (24,16,23,15). No C44 lift at all survives for B=15, completing that exclusion. B=31 is now excluded in the consolidated complete proof.
 
 ## Reproduction
 
@@ -110,4 +112,4 @@ From the problem directory:
     ./lift44 676 842 < signed.out > c44_676_842.out
     cat c44_93_300.out c44_301_500.out c44_501_675.out c44_676_842.out > c44.out
 
-Output records of signed.cpp contain B, reflection flag, C16-first flag, then b_0,...,b_10. lift44 uses 1-based indices among the first-compatible input records. Its output uses counts at (x,s), index 4x+s. The exact local run completed each of the disjoint ranges above (B31 first-compatible counts 0,32,58,0); scalar and signed stages also locally PASS. C44 proof depends on the cited augmentation and C4 theorems; no independent review or Lean formalization is claimed. Next: C88 and C176 joint constraints, especially the characteristic-two group-ring expansion using the complete C44 baseline.
+Output records of signed.cpp contain B, reflection flag, C16-first flag, then b_0,...,b_10. lift44 uses 1-based indices among the first-compatible input records. Its output uses counts at (x,s), index 4x+s. The exact local run completed each of the disjoint ranges above (B31 first-compatible counts 0,32,58,0); scalar and signed stages also locally PASS. C44 proof depends on the cited augmentation and C4 theorems; no independent review or Lean formalization is claimed. The characteristic-two and packing continuation is complete in the linked manuscript.
