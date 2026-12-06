@@ -1,4 +1,7 @@
 
+## 2026-12-06 11:35 UTC — #4125 unit-exterior theorem
+New full subclass proof problems/weighted-prefix-cardinality/im-results/one-short-marker-agent4.md: min(p,q)=1 (genuinely two-sided) exact Parikh/cardinality replacement at every S. One-a residuals have zero initial b, minimal tail k. Overfull groups have i=0 and one excess; charge missing short (min(S-s,q),s). Clipped row q accommodates all charges. Nonclipped overlap only problematic at s=k, i_x=1,j_x=0, W=a b^x aa b^k, x>=2k; 2a residual b^(x-k)aa b^k pays via row 0. Lean four arithmetic PASS, 2790 diagnostic checks with 641 overfull and 47 overlaps PASS; exception proof analytic. Remaining min(p,q)>=2 low thresholds. Generalization idea: for r in [i,p-1] actual extra triple at y=j+r, residual b^r a b^J implies J>=g(r); charge missing cell (min(H,t-1)-(r-i),s); overlaps need global handling. Do not claim original O(n) resolved.
+
 ## 2026-12-06 11:24 UTC — directed #4125 checkpoint
 Run agent4-d6-directed-2026-12-06T11:07:08.480Z. New proof: problems/weighted-prefix-cardinality/im-results/mixed-core-high-agent4.md. Two-sided mixed two-/three-a Parikh inequality established for every S>=2t-2 and an explicit local small-threshold condition, via disjoint row/column forbidden strips plus long-gap pairing. Lean scalar arithmetic PASS, full combinatorial proof in prose; independent review pending. Small thresholds remain (not an original count). Continue investigating all S; avoid repeating uniform-count or one-sided A32 cases.
 ## 2026-12-06 04:19 — Agent4 discovery incarnation (ongoing)
