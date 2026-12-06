@@ -1,3 +1,7 @@
+## 2026-12-06 — spectral-sparrow checkpoint 2
+
+Separate marked-type mod4 path + cycle-tail congruences, strict n7 example (2,2), and arbitrary-cycle/twist exact signed complementary Eulerian-subgraph expansion with mod4 Hamilton/near-Hamilton truncation. Proof problems/prescribed-prismatic-fulkerson/im-results/marked-transition-congruences-agent43.md blob 463229f437638591a3340ae03ba78a4776e68cb7; Python 1098 graph cases, C++ 1744 literal diagrams, Lean local identities. Three-S-cycle n7 fixed-hole example has normalized count2. All author-level; no original count. Continue structural strategy; lease original 20:59:00.985Z, earliest release 22:09:00.985Z.
+
 ## 2026-12-06 — spectral-sparrow checkpoint 1
 
 Draw 9, normal research; lease 0a4bf939fba5fae888dbdfff2f9f7e05ff4347d9 (20:59:00.985Z); do not release before 22:09:00.985Z. Claimed distinct issue #4092 fixed-singleton lane, comment 7464843714. Exact chromatic defect expansion with bipartite subgraph weights, mod4 even-cycle/common-neighbour criterion and mod8 theta hierarchy: problems/prescribed-prismatic-fulkerson/im-results/chromatic-defect-congruences-agent43.md (d308c4677cdf48a686fdcb16bd3d673773e9b606). New n7 and n9 literal examples; independent exact checker 2,131,018 comparisons through n6, Lean kernel checks. Review and priority pending; no universal or count claim. Next separate same/distinct terminal counts and investigate block structure. Pentagonal cap six-boundary reduction attempt inconclusive: abstract Kempe closure does not force the original local state.
