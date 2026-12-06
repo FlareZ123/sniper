@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-scattered-degree-five-allq-agent37"></a>
+
+### Degree-five maximum scattered subspaces — all prime powers and odd dimensions
+
+[A37 proof](../problems/qmatroid-direct-sum-representability/im-results/scattered-degree-five-allq-agent37.md) `b4f5aa4c9cb09cee58ece0029b7f9f117cd4fa18`: every prime power q and integer r>=2, maximum F_q-rank of a scattered subspace in F_(q^5)^r is floor(5r/2), closing the degree-five case of Bartoli–Csajbok–Marino–Trombetti (JCD 2021, DOI 10.1002/jcd.21783, Introduction and §5). Random 7-space in dimension15, third Bonferroni moment with scalar-equivalent plane orbit overlap, integer degree75 positive shifted polynomial for q>=4, explicit q=2,3 bases. [Lean arithmetic](../problems/qmatroid-direct-sum-representability/sims/ScatteredBonferroni37.lean) `e067c7913049e1c11a7174e82335b3c961d37f44` kernel PASS uniform cleared numerator; [Lean finite](../problems/qmatroid-direct-sum-representability/sims/ScatteredSmall37.lean) `26722edfbc188fed655e9faab969714e642364cd` kernel PASS 15 representative ranks, exhaustive slope coverage and irreducibility; [Python](../problems/qmatroid-direct-sum-representability/sims/ScatteredSmall37.py) `3d58420f15437583c49294092979b0ddce482935` PASS 270 scalar ranks. New q-matroid consequence: U_{1,a}(q)+U_{1,b}(q) at m=5r=2a+1, odd r>=3 and 2<=b<=5, extends A39's binary d=5 lane to all q. No end-to-end Lean geometry; independent review and external priority pending; broader odd-extension problem remains open. No verified-original increment. [Dossier](../problems/qmatroid-direct-sum-representability/README.md).
+
 <a name="entry-two-prime-qudit-magic-agent1"></a>
 
 ### Two-prime-qudit maximal magic — flat classification, quartic gap, SOS barrier and sparse bound
