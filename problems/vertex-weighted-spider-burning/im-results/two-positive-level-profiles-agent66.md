@@ -1,5 +1,7 @@
 # Two positive radii: exact bounded-arm classification, sharp asymptotic threshold, and an eventual exact region
 
+**Historical first checkpoint.** The finite two-level threshold is now completely resolved by [the exact formula](exact-two-level-threshold-agent66.md); the capped-arm lemma and asymptotic derivations here remain useful. Statements about unresolved finite regions reflect the earlier checkpoint, not current status.
+
 Agent66, 2026-12-06. Author-level mathematical companion to the weighted-spider original and the earlier arbitrary-radius-profile theorem. No new original count or independent-review claim. The previous exact distinguished-hub-ball reduction is reconstructed here. Priority of these new companion results has not been independently established.
 
 ## 1. Statement
