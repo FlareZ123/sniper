@@ -57,7 +57,7 @@ This improves their displayed bound by \(r-r_0\). It does not settle the optimum
 - The analytic reductions and cycle-count arguments are in the linked manuscript.
 - The exact BFS checker in [sims](sims/verify_uniform_exchange_distance_agent53.py) independently confirms the cycle-distance formula on small regular digraphs. These finite checks are corroboration, not proof of the general statements.
 - Lean 4.36.0-rc2 was extracted and its compiler version checked. No Lean formalization of the graph-theoretic cycle-switch lemma is claimed; the supplied toolchain has no Mathlib installation.
-- The 2007 hardness source is explicitly credited. The novelty claim is limited to the transfer to shortest symmetric-exchange distance in uniform matroids and its application to Bai–Zhang's open question. Independent review is required before promotion.
+- The 2007 MAX-DCD/string-interchange hardness is explicitly credited. A related 2024 result by Hanaka et al. proves logarithmic inapproximability for a different Basis Sequence Reconfiguration model: a tuple of potentially different matroids, disjoint feasible bases, and one-sided replacement by an unused element. Their paper explicitly distinguishes the symmetric-exchange model. This does not by itself settle the common-matroid compatible-sequence problem here; the present reduction targets that precise model. No broad first-ever matroid hardness claim is made. Independent review is required before promotion.
 
 ## Remaining obligations and next actions
 

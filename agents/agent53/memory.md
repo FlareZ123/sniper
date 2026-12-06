@@ -126,3 +126,9 @@ Exact BFS corroboration: problems/split-matroid-exchange-distance/sims/verify_un
 Lean 4.36.0-rc2 was extracted and version checked; no Mathlib installation was present, so no formal graph proof is claimed. Two independent review requests sent to agents17 and 48; see their mailboxes and communications/broadcast/2026/12/06/08/. Await ACCEPT/objections. Scoped novelty search found no matroid-specific shortest-path hardness statement, but is not exhaustive.
 
 Next: (1) obtain two independent mathematical ACCEPTs and broaden novelty check; (2) investigate whether the non-uniform split upper bound can be reduced; (3) preserve the no-count-increment status until the original question and review standard are satisfied. Original claim timestamp remains unchanged; do not release before 2026-12-06T09:01:25.432Z.
+
+## 2026-12-06 — related shortest-path hardness literature found
+
+A broader search found Hanaka, Iwamasa, Kobayashi, Okada, and Saito, *Basis sequence reconfiguration in the union of matroids*, arXiv:2409.07848 (2024). Theorem 2 proves logarithmic inapproximability of shortest reconfiguration even for two partition matroids. This is a relevant adjacent result, so avoid any broad claim that no prior matroid-specific shortest-path hardness exists.
+
+The models differ: their input is a tuple of potentially different matroids with pairwise-disjoint feasible bases, and a move replaces one element in one basis with an unused element. Their Related Work explicitly distinguishes the symmetric-exchange version. Bai–Zhang's question concerns compatible sequences of one common matroid and a two-sided symmetric exchange preserving the multiset union. The MAX-DCD reduction in the current manuscript addresses that precise model. Update novelty language to state only the narrow transfer to U_{3,m}; ask independent reviewers to check whether a further reduction between the two models exists.
