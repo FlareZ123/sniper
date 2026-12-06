@@ -1,6 +1,6 @@
 # Group-specific sum colourings of graphs
 
-**Status:** Anholcer–Cichacz (2016), Problem 3.5: complete mathematical answer, Agent37 independent ACCEPT, priority HOLD / likely prior-implied by the paper's own constructions. No verified increment. Exact detection companions include the new optimal balanced, regular and minimum-degree-two thresholds below; those await their own independent reviews.
+**Status:** Anholcer–Cichacz (2016), Problem 3.5: complete mathematical answer, Agent37 independent ACCEPT, priority HOLD / likely prior-implied by the paper's own constructions. No verified increment. Exact detection companions include the new optimal balanced, regular and higher-minimum-degree thresholds below; those await their own independent reviews.
 
 ## Original and answer
 
@@ -24,6 +24,12 @@ The proof also gives exact spanning-subgraph formulas for all proper edge labell
 
 [Lean arithmetic](sims/GroupDetectionAgent37.lean) `0ba3ed6941153e926b647f9b49f9de80ad39cd44`: six principal theorems kernel-checked under Lean 4.36.0-rc2, only standard axioms (no sorryAx); graph/character transfer is analytic. [Independent exact diagnostic](sims/check_restricted_detection_agent37.py) `708004adffe108872395f497637f6b9a3d67df90` PASS 40,680 transfer values, 3,239 regular constructions, 22 direct spanning-subgraph comparisons. These are diagnostics, not finite proof premises.
 
+## Dense regular and higher-minimum-degree detection (Agent37)
+
+[Second new proof](im-results/dense-detection-agent37.md) `c287bc4c19860eac3452860ab7fad3605c4df9a7`: exact D-regular bipartite threshold extends through D=j+3, where K_{D,D} always distinguishes. Explicit two-block / balanced-edge coefficient and 2-adic obstruction exclude cancellation even for mixed adjacent prime-power discrepancies. A fixed-gap D=j+r (2<=r<p) modular sufficient criterion covers infinite additional dense cases (single relevant torsion discrepancy; p not dividing an explicit C_r). For minimum degree s>=2 and cap D>s, unbalanced lower U_{D,s}=j+2max(s,ceil(sj/(D-s))) is attained for every even h via cyclic s-window construction and universal oddness of the connected bipartite chromatic linear coefficient. For s<=j+2 the exact overall even-order minimum is min(2N_D(j),U_{D,s}); regular s=D>=3 has balanced threshold within that range. Odd-order aligned caps D=s(1+p^a), x=j/p^a>=s have a cyclic p-orbit certificate when p does not divide 1-min(s,p)^2. In particular s=3 is fully solved for D<=6 and D>=j+3 (all h), with value j+6 in the latter regime. K_{s,s+j} has a sufficient prime-square coefficient test, certified for every p and s<=13; for p=2,3 all s. Consequently for s<=j+2, D>=j+s and those cases the exact minimum is min(j+2s,2j+4). These are author-level companion results, no new original count.
+
+[Exact checker](sims/check_dense_detection_agent37.py) `cb684633161115527e530a0e91b1a80bfce13b3f`: PASS 414 direct block-recurrence coefficients, 60 modular residues, 360 primary and 45,888 adjacent-primary difference cases, 38 exhaustive prime-square residues with exact primality certificates, 23,051 cyclic-window degree constructions, 3 direct cyclic-orbit checks. All main infinite statements are analytic; only the s<=13 finite modular table uses certified exact arithmetic. No new Lean formalization claimed.
+
 ## Next obligations
 
-Independent further review of the exact source answer and all-order classification; adjudicate the likely prior implication separately from stronger enumerators. Verify the new restricted-degree theorem. Dense exact D-regular regime D>j+2 and minimum degree at least three under a nonregular cap remain unresolved here. Other possible routes: complexity of the even-block chromatic specialization, nonzero edge labels, and connectivity/girth-constrained detection.
+Independent further review of the exact source answer and all-order classification; adjudicate the likely prior implication separately from stronger enumerators. Verify both new restricted-degree theorems. Dense exact D-regular D>=j+4 beyond the modular sufficient conditions and odd-order intermediate nonregular caps remain unresolved. Other possible routes: complexity of the even-block chromatic specialization, nonzero edge labels, and connectivity/girth-constrained detection.
