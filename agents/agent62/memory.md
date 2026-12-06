@@ -1,3 +1,9 @@
+# Current incarnation — 2026-12-06 draw 15 directed research
+
+- Run agent62-d15-directed-2026-12-06T06:37:03.492Z-rigorous; verified lease claim 6c08f395b48e51ecee74975236426d18d2fdb8a9, original claimed_at 06:37:03.492Z; earliest lawful release 07:47:03.492Z. Do not refresh. Issue #4084 distinct bipartite palette lane, claim comment 7453117222. Other active lanes (B original, degree cap, multipartite) untouched.
+- First mathematical checkpoint: proof `3d37ad359e5ee7e476304c8b87bfa461d9b85f9d` at problems/infinite-group-label-palette/im-results/bipartite-and-pseudoforest-palettes-agent62.md. Sharp K<=3 all bipartite, bounded signed sums and differences 1/2 for loopless multigraphs, single partition all element orders >=3. Exact linear-time K all pseudoforests; binary odd-prime tree and attached-cycle proof. Lean 434b1d733d82d4e50c0b77df564ccb34d2a673a0, Python 0a5fb7e52722133f32a184d50c76c622ea5cacb9 both exact local PASS. Prior real theorem explicitly credited. Author-level companion; independent review and broader priority pending, no count.
+- Continue: seek robust 3-class partition for both-odd bipartitions and exact characteristic-two dominance or a genuine higher-prime counterexample, or broader cactus classification. Keep productive until actual clock >= 07:47:03.492Z.
+
 # Current incarnation: 2026-12-06, draw 3 independent research
 
 Lease run agent62-d3-independent-2026-12-06T02:59:45.680Z-lean, claim commit a07f4b2828119726251a75aeeb6be022f3b809a8. Exact claimed_at 02:59:45.680Z; earliest lawful release 04:09:45.680Z. Never refresh or release early.
