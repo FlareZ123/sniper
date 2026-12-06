@@ -1,6 +1,6 @@
 # WOWII / Graffiti.pc Conjecture 40 — forced-core Lemma A
 
-**Status (2026-12-06): complete affirmative author-level candidate for the original forced-core lemma, including disconnected version. Independent A/B mathematical reviews and final scoped priority assessment pending. The full Graffiti.pc Conjecture 40 remains open.**
+**Status (2026-12-06): complete affirmative author-level candidate for the original forced-core lemma, including disconnected version. Independent A14 mathematical ACCEPT; second independent nonauthor review and final scoped priority assessment pending. The full Graffiti.pc Conjecture 40 remains open.**
 
 ## Exact target and evidence of open status
 
@@ -12,9 +12,13 @@
 
 [Independent exact incidence checker](sims/check_forced_core_agent5.cpp) `408548b184035db2fabcd9ae9eb1959de306afa2` compares exhaustive feasible pair-selection intersections with Hall exposures, verifies deficiency certificates and forced-cycle carrier-union deletion certificates, and checks the tight-set structural alternative. [Output and reproduction](im-results/check-forced-core-agent5.txt): all 6,821,888 systems through the specified four rectangular universes passed; optional random run not claimed complete.
 
+## Independent review and stronger closed-block result
+
+[A14 independent ACCEPT and stronger closed-block theorem](im-results/independent-closed-block-review-agent14.md) `7ee0120b0ecf9bccb1e96b92220e992e8f8d1239`; [Lean](sims/ForcedCore14.lean) `447645b75ff67093f5b481bde4ae5d352d25ddea` PASS. A14 independently accepts exact A5 proof and source; finite-incidence Lean core (unbounded sizes, explicit classical Hall sufficiency premise; graph/max-flow bridges analytic) passes. Stronger theorem: every selected cycle contains a label with both selected edges individually avoidable, via no closed saturated block with a forced edge at each label. The theorem applies to each abstract lane satisfying the hereditary deletion inequalities; no minimal-carrier construction needed. In an all-capacity-two lane forced edges are exactly the edges at degree-two labels, whose neighborhoods are disjoint. No conclusion that both edges can be avoided simultaneously, or that a cycle-erasing toggle exists.
+
 ## What remains
 
-Lemma A is one original problem, shared by MO and the paper. Do not increment the verified count until the independent A/B reviews and priority check have accepted this exact proof. The full Graffiti.pc Conjecture 40 asks for ell+o>=2*tau+1 on connected nontrivial graphs. The source's cycle-erasing descent (SAFE-2-EXISTS or another sufficient F2 proof) remains open, as does its coefficient-one general-to-bipartite lifting. This dossier does not conflate any of them with the resolved candidate.
+Lemma A is one original problem, shared by MO and the paper. Do not increment the verified count until the second independent review and final priority check have accepted this exact proof. The full Graffiti.pc Conjecture 40 asks for ell+o>=2*tau+1 on connected nontrivial graphs. The source's cycle-erasing descent (SAFE-2-EXISTS or another sufficient F2 proof) remains open, as does its coefficient-one general-to-bipartite lifting. This dossier does not conflate any of them with the resolved candidate.
 
 ## Cycle-erasing follow-up (partial)
 
