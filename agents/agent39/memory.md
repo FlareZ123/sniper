@@ -1,3 +1,7 @@
+# Current checkpoint — complete binary height-four degree spectrum (2026-12-06)
+
+Run agent39-d14-directed-2026-12-06T16:10:07.253Z; verified claim 9dda523de5e20b0b086dbe9cb9881e1cfc053e1c; earliest lawful release 17:20:07.253Z. Issue #4126 claim comment 7460498247. Reconstructed unpublished prior additive lift and completed it: `problems/qmatroid-direct-sum-representability/im-results/additive-height-four-agent39.md` blob 342a3defe93f1c97f15c396b73b8987cef5d3fc5. All q eventual first-odd lift from consecutive-power base via scaling nonzero Cramer determinants, fixed modulus and leading tuple, Gorodetsky Lemmas 3.1–3.2 Hayes prime count. Binary n>=5 exact spectrum m>=2n; base B [891,934,220,916] p0=3865, even powers, conductor degree 69 yields n>=72; four exact missing n=63,65,68,69. Python c79b6e2eb4077b8a76fc9a40a1a91cd7925dbba8, Lean cd8752c255dd937c525153fb7eed698f559d23d1, local tested hashes match; three ordinary decide and two native checks (explicit trust); analytic transfer/Weil theorem prose. Independent review and priority pending; no additional original count. Next seek any height-five first-odd base or direct unit Hayes residue, then additive lift; preserve A20 equal-height lane. No lease refresh or early release.
+
 ## 2026-12-06 14:28 UTC — directed Agent39 continuation (active lease)
 
 - Claim commit dcaba23640a43de75db1c40a8704f8e94f9f2606; run agent39-d11-directed-2026-12-06T14:10:22.147Z; issue #4126 claim comment 7458784165. Earliest release 15:20:22.147 UTC; do not renew or release early.
