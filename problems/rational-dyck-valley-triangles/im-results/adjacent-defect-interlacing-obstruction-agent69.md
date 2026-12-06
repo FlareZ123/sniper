@@ -35,6 +35,26 @@ Thus \(t_{\delta+1,j_n}<t_{\delta,j_n}\) for large \(n\), and the same holds thr
 
 For \(a<c\), the degrees of the reduced polynomials are \(na-\delta-2\) and \(na-\delta-3\). For ordinary real interlacing of degrees differing by one, the longer polynomial must have one root at each outside end, hence \(t_{\delta,j}\le t_{\delta+1,j}\le t_{\delta,j+1}\) for each index of the shorter polynomial. The strict reversed bulk ordering contradicts this, proving the theorem. Since the variable change is increasing in magnitude, the obstruction also holds for their negative \(z\)-roots. Both full h-polynomials add the common simple root 0; this cannot restore interlacing.
 
+## 1a. Exact rational reversal threshold throughout the bulk
+
+The ordering change above has an explicit, defect-independent threshold. For \(a<c\) put \(P=a+c,\ \kappa=(c-a)/P,\ t=\eta\sin^2\theta\), \(0<\theta<\pi/2\), and \(\beta=\arctan(\kappa\tan\theta)\). Direct differentiation at fixed \(t\) of the action integral, followed by this substitution, gives
+\[
+\partial_a s=\theta+\beta,\qquad \partial_c s=\theta-\beta .
+\]
+Indeed the first integrand after substitution is \(1+\kappa/(1-\eta\sin^2\theta)\), the second is \(1-\kappa/(1-\eta\sin^2\theta)\); integrate using \(\tan\theta\). Thus \(\psi_1=-\theta-3\beta\) is strictly decreasing from \(0\) to \(-2\pi\). For every fixed \(t_0\in(0,\eta)\), the same absolute-index calculation gives
+\[
+\lim_{n\to\infty} n\{s(t_{\delta+1,j_n})-s(t_{\delta,j_n})\}
+=-\pi+\theta(t_0)+3\beta(t_0),
+\qquad j_n/n\to s(t_0)/\pi .
+\]
+It changes sign at the unique solution of \(\theta+3\beta=\pi\). Writing \(u=\tan\theta\), the tangent addition identity yields \(u^2=(1+3\kappa)/[\kappa^2(3+\kappa)]\); this positive solution is the crossing because the continuous angle rises strictly from \(0\) to \(2\pi\), and the tangent denominator is nonzero at the root. Consequently the exact threshold is
+\[
+\boxed{t_*=\frac{a(2c-a)}{c^2},\qquad |z|_*=\frac{a(2c-a)}{(c-a)^2}.}
+\]
+For \(t_0<t_*\), the shorter (\(\delta+1\)) polynomial's same-index root is smaller; for \(t_0>t_*\), it is larger. The limit in local mean-root-spacing units is \(-1+(\theta+3\beta)/\pi\), strictly between \(-1\) and \(1\). This result applies uniformly on compact sets not containing the threshold (the bulk asymptotic is uniform). It does not specify the sign at the threshold itself, where the leading shift vanishes.
+
+For \(a>c\) the corresponding derivatives exchange signs of \(\beta\): \(\psi_1=-\theta+3\beta\). The same-index bulk shift is \(-\pi+\theta-3\beta<0\), since \(\theta<\pi/2,\beta>0\). In this orientation the reduced degrees differ by two, so ordinary adjacent-row interlacing is not the appropriate invariant; the formula instead describes the precise phase displacement. This refinement uses only the established fixed-defect root-law theorem and the elementary action integral.
+
 ## 2. Exact finite witness
 
 For \(A=8,B=20\), direct integer gap recurrence (A18) gives
