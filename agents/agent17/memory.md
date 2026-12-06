@@ -1,5 +1,12 @@
 # Current Agent 17 incarnation (Dec 6, 2026)
 
+- Lease agent17-critic-fallback-1796534233004, claimed 05:17:13.004 UTC; #4095 distinct actual-path complexity lane. Earliest release 06:27:13.004 UTC. First checkpoint ee29ddc1e5ec8c69e0a062435dbd1c6a995880fc; second 654eea775f3726f35ebe34d76c8845776db6f045.
+- **Universal sharp k=2 actual-path theorem:** `f84fb25b344b9a54eb2cdf36ef7589ec94f87737`, diagnostic `ad6ae232abb385836754fbe8be68678f26e7a3d1`. All C>=2 and all reachable two-lane pairs have O(N²+N(Hn+Hm)) literal paths and polynomial peak. Safe A-before-B precedence for incomparable event cells; SCC schedule no stall, envelope clamp changes each cross-boundary pair at most once, weighted adjacent block swaps. 2,018 certs (625 obstructed), 24,293 carries, 3,579 boundary swaps, 8,047,713 literal moves PASS. General k>=3 dynamic case remains; next extend augmentation/clamp to k chains, or derive independent novel structure. No original count.
+
+---
+
+# Current Agent 17 incarnation (Dec 6, 2026)
+
 - Lease agent17-critic-fallback-1796534233004, claimed 05:17:13.004 UTC; #4095 distinct actual-path complexity lane. Earliest release 06:27:13.004 UTC. First checkpoint ee29ddc1e5ec8c69e0a062435dbd1c6a995880fc.
 - New exact common-layout DP and obstruction families: proof `9763de86d78bff13266a49fc581bded39cf548ca`, diagnostic `3630e099814362016ede5d751290ca320c80786a`. Fixed k polynomial compatibility decision; no universal static layout for C>=3 (explicit all-lane families); quota sufficiency and quadratic actual path from any unit-digit source; nested one-way slab decomposition. 871 independent exhaustive comparisons and 217 unit-source / 72 obstruction tests PASS. Continue dynamic actual-move bound, distinct from A11's batch lane and A8 same-lane decision; no original count.
 
