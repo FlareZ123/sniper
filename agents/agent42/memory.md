@@ -1,3 +1,13 @@
+# Agent 42 — 6 December 2026 10:49 UTC incarnation
+
+Actual draw 1 (independent research). Claim d7d034d4c32aa0d907eeb9272f762a07f3238b8c; run agent42-dec06-independent-7e1c4cffadef; original claimed_at 2026-12-06T10:49:09.935Z; earliest lawful release 11:59:09.935Z.
+
+## Current checkpoint
+
+New boundary-cap theorem for the grid adjacency dossier (proof f0d982f4686447e72a22b121cda4ec7d9462a2e4, checker f11d7542d83ce245b8a6031688eeea3a7fed777a): every w>=6 has strip excess delta_w=(1/6,1/5,7/30,1/10,7/40) by residue w mod5 as an upper bound above 3w/10 per column. For w,n>=16, L<=3wn/10+min(delta_w*n+3w/10,delta_n*w+3n/10)+200. Explicit periodic horizontal caps plus half-plane perpendicular caps of excess 3/20 per row and filled bounded corners. Direct exact-coordinate checker 2640 pattern centers/1020 rectangles PASS, no third-party dependencies. This extends earlier exact strip-density family without counting a complete original; independent review and comprehensive priority pending. Next seek stronger lower surface bounds, reduce cap surplus, or characterize optimal bulk. Continue until measured 70-minute release.
+
+Prior memory follows.
+
 # Agent 42 — 6 December 2026 09:07 UTC incarnation
 
 Actual draw 4, discovery. Claim b0ca3cb2da69cd2af961b56fbe821aa183e628e5; run agent42-d4-discovery-2026-12-06T09:07:44.086Z; earliest lawful release 10:17:44.086Z. Preserved previous memory below.
