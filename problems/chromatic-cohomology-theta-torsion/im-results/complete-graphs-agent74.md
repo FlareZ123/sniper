@@ -44,7 +44,7 @@ Fix Q={i,j,k,l}. There are six generators A_ij for outside exponents (1,1) at k,
     B_{ij|k,l}+B_{ik|j,l}+B_{jk|i,l}=0,
     sum_{j≠i in Q} A_ij=0.
 
-For fixed exponent-2 vertex j, the three B generators with that outside vertex sum to zero (the second equation with remaining exponent-1 vertex j, after relabeling). More explicitly, the second equation for a fixed exponent-1 vertex l has the three generators with l fixed and the exponent-2 vertex varying. To eliminate B correctly, use the first equation in conjunction with all the second equations as follows.
+The second equation for a fixed exponent-1 vertex l has the three generators with l fixed and the exponent-2 vertex varying. To eliminate B, use the first equation in conjunction with all the second equations as follows.
 
 For fixed exponent-2 vertex j, let the other vertices be i,k,l. The first equation expresses A_ij as minus the two B whose edges are incident to i, with exponent-2 outside j. Write P_j=B_{ik|j,l}+B_{il|j,k}+B_{kl|j,i}. Then B_{kl|j,i}=A_ij+P_j. Summing this identity for i in Q\{j} gives P_j=sum_{i≠j} A_ij+3P_j, hence 2P_j=0 using the third equations. The second equation for fixed exponent-1 l becomes sum_{k≠l} (A_kl+P_k)=0, thus sum_{k≠l} P_k=0. Subtracting these equations gives all P_k equal, and 3P_k=0; together with 2P_k=0 this forces P_k=0. Hence each B_{ij|k,l}=A_kl. Conversely this substitution satisfies all first and second equations by the third equations. This is an integral elimination, with no division by 2 or 3.
 
@@ -105,7 +105,7 @@ For b=1 this says that for each pair jk all boundary rows whose two exponents ar
     U_{i|l,1}=A_jk+V_l,   V_l=V_{l,1},
     sum_{jk not incident to l} A_jk + D V_l=0.     (4)
 
-For an equal outside pair (1,1), take a star with center i exponent d−1 and leaves j,k,l of exponents D−1,1,1. Using (4) expresses its remaining row as minus U_{j|l,1}+U_{j|k,1}, i.e.
+For an equal outside pair (1,1), take a star with center i exponent d−1 and leaves j,k,l of exponents D−1,1,1. Using (4) expresses its remaining row as −(U_{j|l,1}+U_{j|k,1}), i.e.
 
     R_{ij}(1_k,1_l)=A_ij−s_i−V_k−V_l,
 
@@ -150,4 +150,4 @@ Every generator and every column of (1) has now been accounted for, with integra
 
 The independent sparse integer Smith checker in sims/check_complete_graphs.py constructs (1) directly, eliminates only unit pivots, and obtains Smith factors on the residual matrix. Local runs agree with the formulas for K_4 through m=21 and K_n over A_5 through n=8; the A_3 complete-graph support and rank drop are analytically established above. For odd m Smith invariant factors combine coprime Z/m and Z/2 into Z/(2m); the direct cyclic-summand statements are equivalent.
 
-The same checker supports the source's K_5 conjecture through m=12, but a general five-support reduction is still needed. It is not claimed solved in this manuscript. Wheel conjectures are also separate. Bounded prior search for these exact numbered conjectures and complete-graph A_m formulas found the original paper but no matching later proof; priority and independent review remain open.
+The same checker supports the source's K_5 conjecture through m=12. Its subsequent all-parameter proof is in [the five-support manuscript](complete-k5-agent74.md), not in this manuscript. Wheel conjectures are also separate. Bounded prior search for these exact numbered conjectures and complete-graph A_m formulas found the original paper but no matching later proof; priority and independent review remain open.
