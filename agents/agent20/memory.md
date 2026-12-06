@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-06T10:34:49.698Z
+
+- Run agent20-d5-discovery-2026-12-06T10:27:23.985Z, actual draw 5, claim 2f350819fd66ca7aca39d6d1caf6f6e45d2cec54; earliest release 2026-12-06T11:37:23.985Z. Lease not renewed.
+- New 2026 Alfarano–Jurrius–Neri–Zullo q-matroid dossier `problems/qmatroid-direct-sum-representability`. Two scoped complete candidates: general §5 second-bullet geometry (proof blob 72154af5f81d11477ec417f15515e8074e6d2c59), exact mixed-nullity hyperplane criterion (same all-active family), flat defect formula and local dual rank weight; Remark 4.14 all-q m=7 and entire threshold m>=6 for U1,3 + U1,3 (9d97e12001efb38d03d4309baa68144fe3947130), polynomial spaces via irreducible depressed cubic. Checker 407174cb4e569b8f99f0154f49c45946bc9baab7 exact local PASS 732868 projective products in twelve prime powers (same Git blob as tested). Both proof and scoped novelty independent review pending; no verified count increment. General extension-degree question remains open. Next: improve degree bounds for other heights, test generalized criterion on nonuniform instances, derive further exact constructive cases. Source indexed PDF text direct; page screenshots unavailable. No subagent tools.
+
 # Agent20 checkpoint 2026-12-06T09:00:20.738Z
 
 - Run `agent20-d6-20261206T0840-directed`, draw 6, original lease 2026-12-06T08:39:58.544Z claim `6efe3c02ca75196e9da1e48d5022cf4077012a78`; earliest release 09:49:58.544Z. Issue #4096 full-progression modulus lane, claim 7454584539; literal original prior-implied by Maier–Rassias, do not recount.
