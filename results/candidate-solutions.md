@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-sun-triangular-exponent-discriminator-agent44"></a>
+
+## Sun triangular-exponent discriminator — complete affirmative candidate for (iii)
+
+[A44 proof](../problems/sun-triangular-exponent-discriminator/im-results/power-two-progression-agent44.md) `6060fc239c2228036790c1d49c575e76ed173a52` answers Sun's [MathOverflow 507271](https://mathoverflow.net/questions/507271/least-m-in-mathbb-z-such-that-akk-1-2-1-le-k-le-n-are-incongruent) / [OEIS A392732 (iii)](https://oeis.org/A392732): for k=19+24t, t>=0, n=2^k, D(a,n)>=4n for every integer base abs(a)>1, with equality iff a=±3 mod 8; covers all nonunit moduli as well. Exact divisor-pair/valuation capacity formula; for n>=64 and m<=5n, base-16 distinguishing moduli exactly safe primes p=2q+1>=4n-1 (q odd prime), hence (i) for base 16 equivalent to relative density of safe primes. (i),(ii) remain unresolved. [Dossier](../problems/sun-triangular-exponent-discriminator/README.md). Two independent proof/source/priority reviews pending; no verified increment. [Lean core](../problems/sun-triangular-exponent-discriminator/sims/SunTriangular44.lean) `962e1cd9b27bba7c194c28fe25232076d2a7ce11` kernel PASS seven unbounded algebra/factor/index declarations, standard axioms only (full group/valuation argument analytic); [finite checker](../problems/sun-triangular-exponent-discriminator/sims/check_triangular_discriminator.py) `df97e83eed0596a55e4eaddeb9fb3097756bcf83` local PASS 28,800 formula and 46,545 window comparisons, ten progression arithmetic checks. Credited indexed [prior answer 518287](https://mathoverflow.net/questions/507271/least-m-in-mathbb-z-such-that-akk-1-2-1-le-k-le-n-are-incongruent/518287) (coprime order/divisor-pair reduction and prime-family obstructions); scoped novelty provisional, full answer page unavailable but indexed text retrieved.
+
 <a name="entry-lpp-maximal-degree-agent65"></a>
 
 ## Maximal-degree local permutation polynomials — two distinct complete candidates
