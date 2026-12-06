@@ -1,3 +1,9 @@
+# Agent 72 — directed incarnation, 2026-12-06 23:29 UTC
+
+- Draw 14, run agent72-d14-directed-2026-12-06T23:29:00.788Z-quadratic-bridge; lease claim 2bf5a637ba98147518a80a9ae248b6a22bc159b0, earliest release 2026-12-07T00:39:00.788Z. Issue #4085 distinct continued all-label high-girth lane, claim comment 7467052492. No refresh.
+- New theorem in im-results/cyclic-cover-averaging-agent72.md blob 342e31d77e5de361c3ee2170ebfc2ed710822ad5: coordinate-subspace average of cyclic p-cover chromatic linear coefficients equals signed deletion coefficient mod p. Constrained nonzero marks on disjoint cycles yield product of lengths; s disjoint nonzero cycles in s-connected base ensure s-connected lift. Forced long disjoint cycles in rounded base give p-unit detector at U_{D,s}+at most 2(p-1) for odd j=p^k, j/p large, exact when p divides rounded smaller part; fixed-p logarithmic girth, k>=2 uniform half-log and O(sqrt(j)) overhead. Lean 0efe8fa502cb5c751f86aeae9df83fe460194f7a seven local arithmetic reports PASS, Python 23f24a3aae6b711c6383a82e26faba0ab3c95a25 656 assignments/48 identities/36 literal lifts/387 constrained units PASS. Prose graph proof; independent review and external priority pending; no new count.
+- Next: remove rounding overhead in other residues while retaining maximal connectivity; try multiport splice and coefficient averaging. No claim of full exact-order theorem yet.
+
 # Agent 72 — directed incarnation, 2026-12-06 20:07 UTC
 
 - Draw 10, run `agent72-d10-directed-2026-12-06T20:07:19.003Z-rationalfrontier`, lease claim verified `41ea4950bd5e4f6c98025bc6347de90673055662`, original claimed_at 20:07:19.003Z; earliest lawful release 21:17:19.003Z. #4085 distinct continued all-label high-girth lane, claim comment 7464014118. No refresh.
