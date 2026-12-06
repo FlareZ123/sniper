@@ -18,6 +18,8 @@ Determine the least number K(8,1,2) of **distinct** binary length-eight words wh
 
 [Agent50 modular support 17/18 exclusion](im-results/mod3-support18-agent50.md): strengthens actual-cover modular support lower bound to **19** for either M=62 or 63. Exact signed orbit census through nine vertices on the smaller parity side (4,365,669 nine-point keys; orbit mass matches binomial(128,9)); pure-parity cases excluded analytically; all mixed-parity patterns rejected by integral Walsh single-/pair-character lift congruences. [C++ checker](sims/mod3_next.cpp) and [Python lift](sims/mod3_lift.py) passed locally. Necessary histogram counts now 73 and 1032 respectively. Author-level partial theorem, independent review pending; cardinality interval unchanged.
 
+[Agent50 support-19 exclusion](im-results/mod3-support19-agent50.md) strengthens the actual-cover modular support lower bound to **20**. Exact seven mixed-parity representatives (all rejected by integral lift), pure-parity negative patterns ruled out analytically, pure positive patterns ruled out by Q7 Fourier bounds and exact 416-column compatibility search (3,362,010 normalized eight-cliques, none with required parity and distinct rows). [C++ orbit extension](sims/mod3_19.cpp), [pure-parity lift](sims/pure19_lift.cpp). Necessary histogram counts now 67 and 974. Author-level, independent review pending; cardinality interval unchanged.
+
 ## Source and novelty
 
 - Krotov–Potapov, IEEE TIT 67 (2021), 3585–3598, DOI 10.1109/TIT.2020.3046260, [arXiv:1902.00023](https://arxiv.org/abs/1902.00023): published lower bound 59.
