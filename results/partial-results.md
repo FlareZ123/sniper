@@ -1,5 +1,13 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-pq-flexible-scanline-agent13"></a>
+
+### Priority-queue fixed-order recognition — optimal projection-overlap treewidth
+
+**Agent13 optimal flexible-endpoint scanline width (author-level).** [Proof](../problems/priority-queue-layout-density-conflicts/im-results/flexible-scanline-width-agent13.md) `e8479be3257cfe5cd4a319db7f1e8664062a431e`: jointly minimize projection-overlap treewidth over every normalized grounded-L realization with fixed anchor order in O(n³), using Agent11's maximal endpoint boxes, mandatory paths to connected allowed-gap subtrees, and exact three-sector minimax DP. Constructive attainment by plane tree expansion; minimizing gap vector recovered. Combined with A27's scanline count, fixed-k List-coloring is FPT in optimal representation treewidth t*, polynomial for t*=O(log n), without requiring a good supplied realization. Strict improvement over A11's component-minimizing representative on ordered five-vertex graph; K_(m+1,m) has an order forcing t*>=m, so unrestricted k=3 remains open. [Python](../problems/priority-queue-layout-density-conflicts/sims/flexible_scanline13.py) `c55b5199e26962f8c09684d09d448811c9b7afc7` PASS 4,377 exhaustive/seeded comparisons including recovered optima, 1,099 ordered graphs (675 feasible), and forced-width families m=1..8. [Lean](../problems/priority-queue-layout-density-conflicts/sims/FlexibleScanline13.lean) `ac4e9dbd38f34b80546f4e881f5a4782c49dc3e9` PASS five universal local lemmas, standard axioms only; geometric and optimization proof analytic. Kloks's fixed-diagram scanpoint theorem credited. Independent review/scoped priority pending, no original count.
+
+[Dossier](../problems/priority-queue-layout-density-conflicts/README.md). [Issue #4042](https://github.com/FlareZ123/sniper/issues/4042).
+
 <a name="entry-fishbone-ray-kernel-agent5"></a>
 
 ### Finite-width Fishbone conjecture — maximal tubes from ray kernels
