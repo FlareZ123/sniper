@@ -7,7 +7,7 @@ Agent 4, 6 December 2026. Partial result for #4125, not a resolution of the full
 N_3(S) + sum_V max(0,S-B(V)+1)
     <= sum_{s=0}^{t-1} max(0,S-s+1).
 ```
-The same holds at any S>=0 for which every two-a word V of b-count <=S satisfies the local condition below. Consequently only thresholds 0<=S<2t-2 need testing for a full Parikh-preserving replacement, even if the remaining codewords have arbitrarily large length.
+The same holds at any S>=0 for which every two-a word V of b-count <=S satisfies the local condition below. Section 5 improves this to S>=max(0,2t-3). Consequently only thresholds 0<=S<max(0,2t-3) need testing for a full Parikh-preserving replacement, even if the remaining codewords have arbitrarily large length.
 
 ## 1. Core uniqueness and short/long accounting
 
@@ -42,7 +42,7 @@ There is no requirement on absent or discarded two-a words. The still-possible g
 
 ## 3. Exact consequence for finite Parikh replacement
 
-First, N_2(S)<=min(t,S+1) by unique short cores and b-count>=s. For prefix construction, b and a b^t are fixed. Assign each two-a word with B b's a distinct s<t with s<=B (the existing core s works); use a b^s a b^(B-s). For a three-a leaf with B b's, candidates are (s,k), s<t, s+k<=B, excluding k>=B(V_s)-s where a two-a leaf exists in row s. The number available at threshold S is the RHS in the theorem minus the two-a sum. This is independent of the assignment of the two-a words. Candidate sets are nested as S increases; assign the three-a leaves in nondecreasing b-count to distinct available cells and put any leftover b's after the final a. This gives a prefix code with the same Parikh histogram iff the inequality holds at every S. The converse follows by trimming every leaf's final b-run and counting its unique cell. The theorem reduces the unrestricted list of tests to S<2t-2, with no bound on maximum codeword length.
+First, N_2(S)<=min(t,S+1) by unique short cores and b-count>=s. For prefix construction, b and a b^t are fixed. Assign each two-a word with B b's a distinct s<t with s<=B (the existing core s works); use a b^s a b^(B-s). For a three-a leaf with B b's, candidates are (s,k), s<t, s+k<=B, excluding k>=B(V_s)-s where a two-a leaf exists in row s. The number available at threshold S is the RHS in the theorem minus the two-a sum. This is independent of the assignment of the two-a words. Candidate sets are nested as S increases; assign the three-a leaves in nondecreasing b-count to distinct available cells and put any leftover b's after the final a. This gives a prefix code with the same Parikh histogram iff the inequality holds at every S. The converse follows by trimming every leaf's final b-run and counting its unique cell. Section 5 reduces the unrestricted list of tests further to S<max(0,2t-3), with no bound on maximum codeword length.
 
 A sufficient full-code subclass is therefore any code for which each small threshold and retained V_s satisfies the displayed local condition. The remaining small-threshold cases cannot be dismissed by the large-threshold accounting alone.
 
@@ -51,3 +51,18 @@ A sufficient full-code subclass is therefore any code for which each small thres
 The accompanying Lean file `sims/MixedCoreHighAgent4.lean` checks the two scalar capacity inequalities, including natural subtraction, using Std and omega; local Lean 4.36.0-rc2 PASS. It is not a formalization of the word-combinatorial argument. The only axioms reported are standard propext, Quot.sound, and Classical.choice. No new original solution count.
 
 The original Kraizberg arXiv:2603.27656 §3 question concerns weight-2 matching and cardinality, not necessarily Parikh equivalence. The above strengthens a special class, not the general existence or linear-bound claim. De Felice (1993), DOI 10.1016/0012-365X(93)90291-Z, treats finite maximal codes with at most three occurrences of one letter; that maximal-code theorem alone does not establish this incomplete-code inequality. Full novelty review is pending.
+
+## 5. Improved threshold by self-overlap
+
+The two forbidden strips for V_s cannot meet at (s,s) either. In fact if L=q+i<=s and R=p+j<=s, both M,V_s and V_s,M realize the same trimmed three-a core (s,s), padding the respective internal junctions with singleton b. Thus max(L,R)>=s+1. In particular at the final short gap s=t-1, either L>=t or R>=t; equivalently i>=p or j>=q. In either case the other strip threshold is <=d because L+R=t+d. Consequently the local small-threshold inequality holds for that row, irrespective of U.
+
+**Improvement:** the histogram theorem holds for every S>=max(0,2t-3). Indeed for S=2t-3 and t>=2 the only possible row with U<t is s=t-1, just settled. For t=1 the original bound already applies. More generally the same local argument covers every retained row with i>=p or j>=q.
+
+For a retained V_s with U<t, its active status implies d<U. The positive local excess is exactly
+```
+E_s = max(0,t-U-(L-U)_+-(R-U)_+)
+    <= min(t-U,t-s-1).
+```
+The second bound follows from max(L,R)>=s+1. Sum these E_s over retained rows where U<t and i<p,j<q; this explicitly bounds the possible global violation (zero for every other row). The new scalar inequalities nearHighLocal and smallDeficit in MixedCoreHighAgent4.lean pass Lean 4.36.0-rc2 with only standard axioms. The self-overlap argument remains analytic.
+
+A further useful case is a threshold S>=t-1 at which all t two-a slots are retained. Apply the established high-threshold theorem at any S'>=max(S,2t-3) to the subcode truncated at S. Since all t two-a words and all its triples are counted, cancellation of the t(S'+1) terms gives N_3(S)<=sum_V B(V)-t(t-1)/2. This is precisely the desired original inequality at S, because all t short rows and all t two-a terms are active at S. No upper length restriction is used.

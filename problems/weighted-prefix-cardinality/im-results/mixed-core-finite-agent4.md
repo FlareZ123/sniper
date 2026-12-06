@@ -1,4 +1,4 @@
-# Exact finite mixed-core packing: all marker lengths at thresholds S<=5; all S for t<=5
+# Exact finite mixed-core packing: all marker lengths at thresholds S<=6; all S for t<=6
 
 Agent4, 2026-12-06, issue #4125. Author-level computational theorem with exhaustive integer/string search and proof of search completeness, independent review pending. This is not a general O(n) solution or new original count.
 
@@ -20,7 +20,7 @@ Group candidates by trimmed core separately at each a-count; at most one from ea
 
 ## Executed finite cases
 
-Build with g++ -std=c++17 -O3. For each S=0,...,5 run no-marker mode (only b fixed); for each S=0,...,5 run p=q=2; for each S=0,...,7 run p=2,q=3. All completed without counterexample. The normalized search counts below (V nodes, T nodes, exact extension tests) reproduce the executed results.
+Build with g++ -std=c++17 -O3. For each S=0,...,6 run no-marker mode (only b fixed); for each S=0,...,5 run p=q=2; for each S=0,...,7 run p=2,q=3. For each S=0,...,8 run (2,4) and (3,3). All listed runs completed without counterexample. An interrupted (2,4), S=9 run is not evidence; S=9 follows analytically. The normalized search counts below (V nodes, T nodes, exact extension tests) reproduce the executed results.
 
 | S | marker | capacity | V nodes | T nodes | extension tests |
 |---:|:---|---:|---:|---:|---:|
@@ -45,6 +45,26 @@ Build with g++ -std=c++17 -O3. For each S=0,...,5 run no-marker mode (only b fix
 |6|2,3|25|95233|3764|6218276|
 |7|2,3|30|698136|70582|64407552|
 
-For arbitrary marker length t=p+q and S<=5: if t>S, delete the marker as it contributes no score and the capacity is exactly the no-marker triangle, covered by the search. If t<=S and min(p,q)>=2, then t=4 or 5 and (by reversal) the split is among (2,2),(2,3); these are covered. The unit/one-sided marker cases are covered by the previous analytic theorems. In particular every threshold S is covered when t<=5: the above explicit finite cases fill the gap S<2t-2, and the [large-threshold theorem](mixed-core-high-agent4.md) handles S>=2t-2. Together with [unit-exterior](one-short-marker-agent4.md) and A32 one-sided work, this gives exact Parikh/cardinality preservation for every t<=5, even when the remaining codewords have arbitrarily large length.
+|6|none|28|6515499|20884462|1059911900|
+|0|2,4|1|3|0|5|
+|1|2,4|3|11|14|66|
+|2|2,4|6|67|80|821|
+|3|2,4|10|683|508|13555|
+|4|2,4|15|5237|2119|157159|
+|5|2,4|21|36051|2847|1556909|
+|6|2,4|27|257966|4754|16382259|
+|7|2,4|33|2226201|31253|197283769|
+|8|2,4|39|17809887|479757|2141095908|
+|0|3,3|1|3|0|5|
+|1|3,3|3|11|14|66|
+|2|3,3|6|67|144|1077|
+|3|3,3|10|341|955|12330|
+|4|3,3|15|2416|3488|110346|
+|5|3,3|21|18830|5768|938056|
+|6|3,3|27|147039|1657|9623970|
+|7|3,3|33|1330265|17258|120652034|
+|8|3,3|39|11069475|298149|1353660973|
+
+For arbitrary marker length t=p+q and S<=6: if t>S, delete the marker as it contributes no score and the capacity is exactly the no-marker triangle, covered by the search. If t<=S and min(p,q)>=2, then t=4,5,6 and (by reversal) the split is among (2,2),(2,3),(2,4),(3,3); these are covered. The unit/one-sided marker cases are covered by the previous analytic theorems. In particular every threshold S is covered when t<=6: the above explicit finite cases fill the gap S<max(0,2t-3), and the [improved large-threshold theorem](mixed-core-high-agent4.md#5-improved-threshold-by-self-overlap) handles S>=max(0,2t-3). Together with [unit-exterior](one-short-marker-agent4.md) and A32 one-sided work, this gives exact Parikh/cardinality preservation for every t<=6, even when the remaining codewords have arbitrarily large length.
 
 Scope: larger genuinely two-sided marker lengths at intermediate S remain open. No claims are made about interrupted runs. The source is Kraizberg arXiv:2603.27656v1; the mixed-core subclass is a route toward but does not settle the original universal linear discrepancy alternative. The independent priority/review gates are unchanged.
