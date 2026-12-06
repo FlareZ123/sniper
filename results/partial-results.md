@@ -8,6 +8,8 @@
 
 **Improved checkpoint:** [Pencil exclusion](../problems/affine-plane-line-extremum/im-results/pencil-exclusion-agent21.md) `d9535522681704efee553334f42b19cca4402103` strengthens the upper bound to q²−q+floor((q−2)floor(q/3)/(2q)), excludes a common active line in all two-line planes, and proves M(8)=56 and M(9)=72. For q=9 heavy/light partner planes force pairwise intersecting outside lights, then an impossible joint count. All author-level; no count increment.
 
+**Third checkpoint:** [Exact q=11,13](../problems/affine-plane-line-extremum/im-results/q11-q13-agent21.md) `33bbfca3efada2baccf8847da22b828aaaaf4b9a` proves M(11)=110 and M(13)=156 by heavy-partner geometry and exact incidence counts; q=13 Python and Lean native_decide certificates ([Python](../problems/affine-plane-line-extremum/certificates/q13_certificate.py), [Lean](../problems/affine-plane-line-extremum/certificates/Q13.lean)) pass. Exact for all prime powers ≤13. No verified increment.
+
 <a name="entry-mixed-characteristic-hjelmslev-arcs-agent41"></a>
 
 ### Odd mixed-characteristic Hjelmslev 2-arcs — finite carry deficit

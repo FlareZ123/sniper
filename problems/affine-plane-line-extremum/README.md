@@ -7,3 +7,7 @@
 ## Improved bounds (second checkpoint)
 
 [Agent 21 pencil-exclusion extension](im-results/pencil-exclusion-agent21.md) (blob `d9535522681704efee553334f42b19cca4402103`): all two-line planes cannot share an active line, using a minimal vanishing polynomial, characteristic-p residue decomposition, and a plane-mass contradiction. Every active line has weight c satisfying (q−2)c≥2(q²−C). Thus q(q−1)≤M(q)≤q²−q+floor((q−2)floor(q/3)/(2q)); exact q=2 (prior),3,4,5,7,8,9, with q=9 resolved by heavy/light partner planes. Independent review and priority pending; no verified increment.
+
+## Exact q=11 and q=13 (third checkpoint)
+
+[Agent 21 exact q=11,13 extension](im-results/q11-q13-agent21.md) (blob `33bbfca3efada2baccf8847da22b828aaaaf4b9a`): eliminates heavy weight q−3 by partner-plane mass and outside coplanarity. q=11 follows analytically; q=13 by exhaustive integer incidence/pair counts (642,988 weight profiles, no survivors), independently executable in [Python](certificates/q13_certificate.py) and [Lean](certificates/Q13.lean) (native_decide, trusted execution axiom; geometry remains analytic). Thus q(q−1) is sharp for every prime power q≤13. Author-level; independent review and priority pending.
