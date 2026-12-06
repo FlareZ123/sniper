@@ -140,5 +140,27 @@ def verify(r,d,free,cert):
           'minimum relative coefficient=',minimum,'slack min=',slack_min,'jacobian=',jac,
           'C*=',sp.Rational((k+d)*(k+d-1),k-1),'4AB=',sp.factor(4*K*B/(d+2)),flush=True)
 
+
+def verify_obstruction():
+    R=sp.Symbol('R'); r=[sp.Integer(1),sp.Integer(1),R]; k=3; d=3
+    D,N=c_nums(r,d); a=[x/D for x in N]
+    C,F,cols,M=matrix(k,d); b=sp.zeros(M.rows,1)
+    gc={al:factorial(d)*sp.prod(r[i]**al[i]/factorial(al[i]) for i in range(k)) for al in C}
+    for j,al in enumerate(C): b[j]=-gc[al]
+    for (i,al),j in F.items():
+        b[j]=a[i]*sum(gc[inc(al,t,-1)] for t in range(k) if al[t]>0)
+    y=sp.Matrix([-3,-1,-1,-3,-1,-1,-3,-1,-3,-3,-6,0,1,3,6,-6,0,1,3,6,-6,-6,-5,-6,-6])
+    assert list(M.T*y)==[6,4,6,0,4,4,12,6,12,0]+[0]*20
+    den=4*R**3+3*R**2+2*R+1
+    assert sp.cancel(a[0]-(R+1)*(2*R**2+R+2)/(3*den))==0
+    assert sp.cancel(a[1]-a[0])==0
+    assert sp.cancel(a[2]-(R**2+3*R+1)*(R**4+R**3+6*R**2+R+1)/(15*den))==0
+    num=2*R**6-R**5-22*R**4-61*R**3-88*R**2-70*R-30
+    dot=sp.factor((b.T*y)[0]); assert sp.cancel(dot+num/den)==0
+    T=sp.Symbol('T'); assert sp.Poly(num.subs(R,T+5),T).all_coeffs()==[2,59,703,4249,13197,17850,4170]
+    assert dot.subs(R,5)==-sp.Rational(2085,293)
+    print('PASS exact Farkas obstruction k=3,d=3,r=(1,1,R), R>=5',flush=True)
+
 if __name__=='__main__':
     for args in DATA: verify(*args)
+    verify_obstruction()
