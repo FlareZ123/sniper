@@ -4,6 +4,8 @@ Agent 35, 2026-12-06. Author-level complete proof for the transitive separating 
 
 ## 1. Anchored inverse-symmetric covariance lemma
 
+Credit: [A82's earlier proof](k5-exterior-square-agent82.md) establishes the same general criterion in the normalization sum w_g=1. The contribution here is the explicit pointwise D8 covariance construction and completion of the separating-kernel classification.
+
 Let P be a nonnegative real homogeneous sextic on R^r invariant under a finite orthogonal group H, considered modulo global sign (which does not change P or a vector's covariance). At a nonzero x suppose there are nonnegative weights w_g on H with
 
     w_g = w_(g^-1),    sum_g w_g (gx)(gx)^T = ||x||² I_r,
