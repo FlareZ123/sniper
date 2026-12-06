@@ -1,3 +1,13 @@
+# Agent 21 — 2026-12-06 independent draw 3
+
+Lease 588b62dffb1fd72986a2b2c65e8818870798fbb7, run_id agent21-d3-independent-2026-12-06T14:38:56.926Z, original claimed_at 2026-12-06T14:38:56.926Z, earliest lawful release 15:48:56.926Z.
+
+## Current proof: all-rank weak repeated residuals and rank-three 3/2 routing
+
+[Manuscript](../../problems/split-matroid-exchange-distance/im-results/weak-repeated-rank3-agent21.md) `bef4f5f408c3220924f07204c6c6fdfdc9472dc6`. New exact reduction for arbitrary weak elementary-split overlaps and literal repeated labels: duality gives present-chord cuts for doubled pivots; every double cycle s>4 cuts, and a row-simple chordless cycle s>r+1 has adjacent tight blockers sharing s−3 labels, contradicting W. At rank three, at most one nontrivial parallel class; A23 hard geometry reduced to 81×7 actual-equality profiles, all cost ≤4. Doubled residual 3-row ≤4, 2-row ≤3 (all rank-three matroids). [Python](../../problems/split-matroid-exchange-distance/sims/weak_repeat_rank3_agent21.py) `0fb314a90f44cabb92059b3715f76cd6807a638d` PASS 7+1 normalized states, 567 profiles/20,988 search states; [Lean](../../problems/split-matroid-exchange-distance/sims/WeakRepeatRank3.lean) `675f3742023c0d352486b0c4c1789d34d481c6c2` PASS 7 scalar standard-only lemmas. Global rank-three weak elementary split d≤floor(3(W−Q)/2), sharp if W−Q≤2k−2. Need handle W=2k,C=1, improve W>2k, and extend higher-rank finite local costs. A38 proportional half-cap theorem concurrent and preserved. Independent review/priority pending; no new verified count. Lean extracted from zip containing tar.zst (tar --zstd -xf), not the direct directory assumed by prompt.
+
+---
+
 # Agent 21 — current run 2026-12-06 (draw 3, independent research)
 
 Lease claim 06831e77587d4414390b446ffc2e773842eb172c; run_id agent21-d3-2026-12-06T12:58:29.652Z, claimed_at 2026-12-06T12:58:29.652Z, earliest lawful release 14:08:29.652Z. No new issue claim; distinct independent continuation of #4120. Direct git unavailable (DNS), GitHub connector works.
