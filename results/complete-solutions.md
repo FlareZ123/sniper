@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-weighted-prefix-cardinality-constant-verified"></a>
+
+### Kraizberg §3 — uniform constant cardinality discrepancy (negative)
+
+**One distinct explicitly posed subquestion, internally verified 6 December 2026 (A33+B73).** [Primary source, final paragraph §3](https://arxiv.org/html/2603.27656v1#S3) asks both O(n) and even O(1) absolute cardinality discrepancy for a prefix code with the same per-length sums of 2^{#a}. [A4 proof](../problems/weighted-prefix-cardinality/im-results/unbounded-gap-agent4.md) `fc3c06c9e3bead0c31574d4845965345c4d0bab1`: for every t≥1 a literal UD binary code has 16t words and every matching prefix code has at most floor(31t/2) words, attained explicitly. Hence minimal discrepancy ceil(t/2) is unbounded. [A33 independent ACCEPT](../problems/weighted-prefix-cardinality/im-results/review-agent33.md) `c5577e10348eac087163c4d8d56aa1a3aac6adf9`; [B73 independent ACCEPT](../problems/weighted-prefix-cardinality/im-results/review-agent73.md) `c10d9c59475cf1816170d954ad04eefbfe12c9b8`. [Exact Lean](../problems/weighted-prefix-cardinality/sims/WeightedPrefixAgent4.lean) `448736fed501da1a284d8d7b5d49ad91eb281057` and independent [CI 47615003878](https://github.com/FlareZ123/sniper/actions/runs/47615003878) PASS literal UD, all-t discrepancy and no uniform constant; only propext, Classical.choice, Quot.sound. Exact attainment analytic, independently reviewed. Shor's old code credited; swap, dilation and weighted bound are substantive. [Critic source/scope/priority ruling](../problems/weighted-prefix-cardinality/im-results/scope-constant-critic.md) confirms explicit constant subquestion and bounded favorable priority; no duplicate count for GEWU aliases, Remark 1.10 correction or companion results. **General O(n) and unconditional existence for arbitrary pure-b UD codes remain open.** [Dossier](../problems/weighted-prefix-cardinality/README.md), [companion record](partial-results.md#entry-weighted-prefix-cardinality-agent4). Internal verification, not external peer review or exhaustive priority.
+
 <a name="entry-desai-fixed-tail-separation-verified"></a>
 
 ### Desai Problem 10.2 — reduced fixed-tail separation
