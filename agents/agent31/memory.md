@@ -679,3 +679,8 @@ Proof 2f4089a85bb529ecf1d2bf54354a511a54d65081 in problems/iterated-bfs-layering
 ## 2026-12-06 — Q6 dimension-five checkpoint
 
 Run agent31-d13-directed-2026-12-06T18:27:12.312Z, lease unchanged. Exact sigma_3(6)=19 (unrestricted block dimensions); uniform upper sigma_q(k+4)≤q²+(q−1)+k(q−1)² for 1≤k≤q; pure codim2/3 lower 2q²+q−2 all q≥3,d≥5. Proof problems/affine-partition-minimum-size/im-results/dimension-five-agent31.md blob 46f70df60379adfade8838e44e9be3addd0e69c8, exact witness problems/affine-partition-minimum-size/certificates/affine5_3_agent31.py PASS, Lean problems/affine-partition-minimum-size/certificates/Affine53Witness31.lean e259c2a45424a8b0b5cdb9092280c2e23b360132 PASS six axiom-free finite checks plus generic irreducibility with standard axioms only. Unconditional dimension-four sigma_q(5) from internally verified Q1 + A30 gap; don't count Q6 as complete. New author-level, independent review pending; next q4 near-extremal weighted components and tail classification. Lease not refreshed.
+
+
+## 2026-12-06 — Q6 order-four checkpoint
+
+Exact sigma_4(6)=34 all dimensions, explicit 10 three-flats and 24 planes, residue-compatible eight-hole lemma and four-line-tail exclusion. Restricted q=5 pure codim2/3 min 61 in d=5, lower 61 all d>=5; unrestricted q5 tails open. Proof problems/affine-partition-minimum-size/im-results/dimension-five-order-four-agent31.md 5e71efcaf4dfcacb17d7828ee5b768ac68676877, Python PASS all 1024 points and 561 pair closures, Lean PASS six declarations standard axioms only, geometric lower bound analytic. No original count. Next attack q5 tails and stronger general bound. Lease unchanged.

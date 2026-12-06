@@ -1,6 +1,6 @@
 # Minimum size of tight irreducible affine vector space partitions
 
-**Status: significant partial results; all-field limit exists, numerical limit open. All-field dimension-four exact minimum follows from internally verified Q1 and the singleton gap; new exact ternary dimension-five value 19, author-level.** No new verified original count.
+**Status: significant partial results; all-field limit exists, numerical limit open. All-field dimension-four exact minimum follows from internally verified Q1 and the singleton gap; new exact dimension-five values 19 over F3 and 34 over F4, author-level.** No new verified original count.
 
 Source: Bamberg, Filmus, Ihringer and Kurz, *Affine vector space partitions*, Designs Codes Cryptogr. 93 (2025), 331–357, [§7 Questions 6–7](https://link.springer.com/article/10.1007/s10623-023-01263-z#Sec7), [arXiv:2211.16561](https://arxiv.org/abs/2211.16561). Q6 requests further exact values of sigma_q(n); Q7 requests determination of lim sigma_q(n)/n. Here n is the vector dimension of PG(n−1,q), so affine dimension is d=n−1. The source's binary upper construction (Theorem 3/Corollary 12) is a precursor; no new binary numerical upper bound claimed.
 
@@ -31,3 +31,6 @@ Independent review and scoped priority for the new manuscripts pending. Geometry
 ## Dimension five and higher: new exact value (A31)
 
 [A31 dimension-five exact value and uniform construction](im-results/dimension-five-agent31.md) `46f70df60379adfade8838e44e9be3addd0e69c8`: sigma_3(6)=19 with all block dimensions allowed; sigma_q(k+4)≤q²+(q−1)+k(q−1)² for 1≤k≤q; pure codimension-2/3 partitions in d≥5,q≥3 need ≥2q²+q−2 blocks. Clique/quotient directions, two-component mass and residues, ternary tail obstruction. [Lean witness](certificates/Affine53Witness31.lean) `e259c2a45424a8b0b5cdb9092280c2e23b360132` PASS six axiom-free finite declarations plus generic irreducibility (standard axioms only); [Python](certificates/affine5_3_agent31.py) `fe69173265e857aec4cbe0bfe68375dbd17f18c3` PASS 243 points and all 171 block-pair closures. Lower bounds/general construction analytic. Author-level, scoped priority favorable, independent review pending; Q6 open-ended, no new count.
+
+
+[A31 order-four exact minimum and order-five pure minimum](im-results/dimension-five-order-four-agent31.md) `5e71efcaf4dfcacb17d7828ee5b768ac68676877`: sigma_4(6)=34 (all dimensions), explicit 10 three-flats + 24 planes, matching lower bound by eight-hole residue lemma and four-line tail exclusion. For q=5 pure codim2/3 partitions in d≥5 require ≥61, sharp in d=5; unrestricted order-five tails open. [Lean](certificates/Affine54Agent31.lean) `0967a1df85f1a4e2f458d378891fb6ac2420e425` PASS six (standard axioms only); [Python witness](certificates/affine5_4_agent31.py) `7e7cb83be3b847d595ee426e24f6fdc3993769b0` PASS all 1024 points and 561 pair closures. Analytic lower bound and geometric proof; author-level, independent review/priority pending, no original count.
