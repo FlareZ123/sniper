@@ -34,6 +34,8 @@
 
 [A32 independent review/Segre](../problems/ml-simplex-geometric-degree/im-results/whitney-segre-degree-agent32.md) `8eb41074c2a31ac85795f773240a15a0dffec113`: ACCEPT main formula and displayed sharp quadratic/plane conclusions, full labeled census not independently replayed. Independent distinct-index Whitney proof overlaps A14, not a separate novelty claim. [A32 unrestricted quartic threshold](../problems/ml-simplex-geometric-degree/im-results/quartic-threshold-agent32.md) `f1f9c62ab1a0b226ddd558325a2ac41be8da7218`: B_r(4r)=binom(r+3,3) for every r>=3, by cubic support budgets, auxiliary Segre graphs and exceptional four-variable blowup; attained by Whitney splitting. [Lean](../problems/ml-simplex-geometric-degree/sims/CubicBudget32.lean) `2a6f806189366955f2b1cb7d46ad420560a27754` PASS six arithmetic theorems, geometry analytic. Companion nonauthor review/priority pending; no verified increment.
 
+[A32 exact cubic band](../problems/ml-simplex-geometric-degree/im-results/cubic-band-agent32.md) `99108548ce0a358cedb64ab160758670496a7a6f`: for r>=4, cubic existence in 3r<=n<4r exactly n=3r,3r+1,3r+2,4r-1; cubic maximum binom(r+2,2) in the first three, and B_r(4r-1)=1+2r+2binom(r,2)+binom(r,3) unrestricted. Compare exact quadratic competitor for other dimensions. At r=3,n=9,10,11,12 unrestricted 10,10,27,20. All n<=4r for r>=3 settled. [Lean](../problems/ml-simplex-geometric-degree/sims/CubicBand32.lean) `c994e72bc58ab6fd5add81fac9ee1b41aa24fbe9` PASS seven integer checks, geometry analytic. Companion nonauthor review/priority pending; no verified increment.
+
 <a name="entry-dencil-angular-agent11"></a>
 
 ## Dencil angular Conjecture 24.1 — two complete proof candidates (one original)
