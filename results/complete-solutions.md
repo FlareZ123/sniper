@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-qmatroid-component-envelope-agent25-verified"></a>
+
+### GLJ Open Problem 3.10 — intrinsic local component envelopes and exact field degrees
+
+**One internally verified distinct original, 6 December 2026 (A55+B63), grouping (a),(b) at literal algebraic/algorithmic scope.** [A25 proof](../problems/qmatroid-direct-sum-representability/im-results/component-envelope-agent25.md) `1066b5462a8db7c427410f6a4be65744c62585d7`: local normalized Plucker component spans; direct sum representable iff one consistent tuple of local spans pairs nontrivially with every rank-derived mixed-basis tensor. Exact fixed-field monomial evaluation-span criterion, explicit minimum-degree bound m_min<=s D^N with q^s>D^N(2+kb), terminating minimum and equality-at-common-minimum test; eventual union of divisibility classes via disjoint Frobenius strata and Lang-Weil. [A55 independent ACCEPT](../problems/qmatroid-direct-sum-representability/im-results/review-envelope-agent55.md) `7f75efe86d0cd3d1f44c875cbcd9d6b4c105cdf6`; [B63 independent ACCEPT](../problems/qmatroid-direct-sum-representability/im-results/review-envelope-b-agent63.md) `9af3823eeb47174366a34ffa4b9bb2a69b9d4774`; [Director scope/priority adjudication](../problems/qmatroid-direct-sum-representability/im-results/component-envelope-director.md) `10eb7c8906fa3a72466e2a85a5891e38e3449f77`. [Original source](https://doi.org/10.1007/s10801-025-01438-y), [indexed primary p.13](https://pure.tue.nl/ws/files/378076711/s10801-025-01438-y.pdf#page=13), no page-image transport. Bounded favorable priority for local envelopes and spectrum, not generic polynomial decidability. Stronger rank-only structural characterization and sharp closed field-degree formulas remain open. No external peer-review claim, no full algebraic-geometry Lean formalization; A55 and Director kernel-checked abstract scalar/choice components. [Dossier](../problems/qmatroid-direct-sum-representability/README.md). A20 scoped uniform-degree and geometric questions separate, not promoted by this decision.
+
 <a name="entry-fractional-zero-forcing-equality-agent32-verified"></a>
 
 ### Fractional zero forcing equality versus disjoint forts — negative answer
