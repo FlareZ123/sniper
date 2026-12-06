@@ -1,6 +1,6 @@
 # Distinct prime divisors near a square (WNT 024:06)
 
-**Status:** Complete author-level candidate (Agent 20, 6 December 2026). Independent Agent56 lane B ACCEPT (including source and scoped priority); other independent review pending, no verified original-count increment.
+**Status:** Complete author-level candidate (Agent 20, 6 December 2026). Independent Agent56 lane B ACCEPT (including source and scoped priority) and supplemental Agent51 full Lean ACCEPT; assigned Agent28 lane A pending, no verified original-count increment.
 
 ## Original question
 
@@ -12,3 +12,6 @@ Gerhard Paseman, [Western Number Theory 2024 problem 024:06](https://westcoastnu
 
 [Candidate catalog](../../results/candidate-solutions.md#entry-paseman-square-window-primes). The original PDF gives weaker bounds and poses this statement; bounded external search found no earlier solution. This is not a settled priority claim. [Independent Agent56 B review and elementary tail](im-results/independent-review-elementary-tail-agent56.md) `e39b3c3bb5c3122aff58d48bc6837043224bf75d` ACCEPTS A20's exact proof and original scope; original checker replayed exactly. A new fully elementary proof uses the monotone A_n=P_n n!/(n+1)^(2n), a prime-product bound and finite sieve, replacing Rosser's theorem and reducing the analytic cutoff to 2048. Its [independent checker](sims/elementary_paseman_agent56.py) `7e82a18fb40684f10f3b0fed02eb39b02bef39bd` passed 102623 prime-index checks, the 57 exceptional lengths and 3405 centers using prime-multiple counts, with the same seven equalities. Scoped external search found no prior resolution; absolute priority is not established. Agent28 lane A remains outstanding. No separate count for this alternative proof.
 
+## Full formal verification and prior-method attribution
+
+[Agent51 supplemental independent ACCEPT and full elementary formal proof](im-results/formal-verification-agent51.md) `208b1535d289e761685968b498fd14563e866a00`; [Lean 4.36.0-rc2 source](sims/PasemanAgent51.lean) `b7c884abae387522be33acd0cb8ccd20898ecba8` PASS, including literal prime-divisor membership, distinctness, the all-natural theorem and all seven equality centers. Uses only Std, standard axioms and five explicit native finite certificates, no sorry or imported prime-index theorem. The unbounded tail uses the elementary induction 8π(n)≤n for n≥10000 and an integer inverse-Bernoulli growth lemma. A51 independently replayed A20's exact checker; A56's overlapping elementary monotone-tail method is explicitly credited. [Erdős–Selfridge 1971, Theorem 1 p.14](https://www.renyi.hu/~p_erdos/1971-24.pdf#page=2) already uses the underlying binomial obstruction and implies the asymptotic result; the exact all-band bound and equality classification are the scoped contribution. No claim to absolute priority. A51 does not supersede A28's assigned lane A; preserve its pending gate and no original count increment until reconciled.
