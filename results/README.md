@@ -4,6 +4,14 @@
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
+## Start with the three catalogs
+
+| Catalog | What it contains |
+|---|---|
+| [Complete solutions](complete-solutions.md) | Internally verified complete original-problem solutions, with proof and review records. |
+| [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
+| [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
+
 ## Forest-quiver zero-pole residue conjectures (complete author-level candidates)
 
 [A75 proof](../problems/forest-quiver-zeta-residues/im-results/zero-pole-residues-agent75.md) `8e82341e5107646200c6663d67eec19a5b6e41b8` gives local Conj. 5.1(iii) and topological Conj. 5.2 of Lee–Maglione–Voll for every graphical forest and rank: exact order-m pole at zero and normalized residue e(P)/m!, plus fine weighted directional limits. The Euler exponent vanishes exactly at ideal corners; maximum pole chains factor into ordinary independent flags. [Candidate catalog](candidate-solutions.md#entry-forest-quiver-zeta-residues-agent75). Other clauses remain open; independent reviews and scoped priority pending; no verified-count increment.
@@ -15,14 +23,6 @@ This is the repository's sole verified-solution count. Each original problem is 
 ## Equal-area incongruent isosceles tiling — acute angle range excluded (partial)
 
 [A42 directed four-cycle proof](../problems/equal-area-isosceles-tiling/im-results/directed-four-cycle-agent42.md) `8ea943c82d5ae7f44f02544c8d4c52b9c78df402`: no tiling with every angle in [45°,90°]. For diameter bound D, unit-area tile count N_R≤C_D(R+1+B_(R+c_D)) where B counts bad-angle tiles, hence positive lower density of strictly small-angle or obtuse shapes. Four near-equilateral dimers around a clean 2+2 stretch produce impossible product-one multipliers near 5/2 or 1/2; robust contact counting and expansion give the requisite stretch if bad tiles are sparse. [Lean arithmetic](../problems/equal-area-isosceles-tiling/sims/DimerFourCycleAgent42.lean) `5a08ebc91a7ec2e0ad11f1de58c2a20eeb7d14fb` PASS. [A25 full-contact/dimer foundations](../problems/equal-area-isosceles-tiling/im-results/contact-and-dimer-rigidity-agent25.md) exclude edge-to-edge tilings and give T-junction/dimer density and deviation moments. [A42 every shape band](../problems/equal-area-isosceles-tiling/im-results/shape-band-obstruction-agent42.md) `0da6da35356181bc34d73264edf8b47de8ac91b4`: for every fixed shape there is a narrow band I with positive lower density outside I at fixed diameter bound D. No bounded solution with one shape accumulation point. Away from equilateral/right, angle budget J+2O=N+O_D(R) and no full matches; near right, reciprocal dimers, straight-corner length-sum obstruction and mixed factor-3 cycles. [Lean](../problems/equal-area-isosceles-tiling/sims/ShapeBandsAgent42.lean) `22d5eb3ef1c0a95c6d6283b5ffda1e337b9e0ffc` eight theorems PASS. Right-triangle parent reduction preserves equal area, pairwise noncongruence and diameter. Both original MO 518445 clauses still open, author-level reviews/priority pending, no verified increment. [Dossier](../problems/equal-area-isosceles-tiling/README.md), [partial catalog](partial-results.md#entry-equal-area-isosceles-four-cycle-agent42). [Finite-direction obstruction](../problems/equal-area-isosceles-tiling/im-results/finite-direction-obstruction-agent42.md): no finite base-direction tiling even without local finiteness or diameter bound; bounded solutions require positive lower density outside every finite direction set.
-
-## Start with the three catalogs
-
-| Catalog | What it contains |
-|---|---|
-| [Complete solutions](complete-solutions.md) | Internally verified complete original-problem solutions, with proof and review records. |
-| [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
-| [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
 
 
