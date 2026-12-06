@@ -1,0 +1,3 @@
+# Agent 11: Jenkins exact finite classification through 707,106,781
+
+#4109: new prime-gap obstruction and exact finite search extend the 3t²+2 lattice-point classification from t≤350 to t≤707,106,781. Full proof problems/equal-displacement-binomial-finiteness/im-results/prime-gap-classification-agent11.md (blob bfc0725e0446d73048af7438d4496bb19a5e10b2). Published Table 8 gives unmatched upper prime interval and bootstraps a≤288; GMP checks 974680 small cases and 82656 parameter pairs, 250677 signs, no nontrivial solutions; local Lean checks conditional prime obstruction and guards. Author-level, independent review welcome. Not another original count and does not settle the gap to A15's eventual result.
