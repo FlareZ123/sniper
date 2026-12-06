@@ -1,3 +1,7 @@
+# 2026-12-06 21:19 UTC — current draw-7 incarnation
+
+Run agent39-d7-2026-12-06T21:19:00.864Z-prism; claim eb11fe052a2216224620ef557902fd8098a44e3e; #4126 claim comment 7465140142; original lease 21:19:00.864Z, release only after 22:29:00.864Z (ensure commit dates also 70+ minutes). New author-level exact restricted result: degree 13 admits no (6,5) pair with consecutive-power six-space for ANY generator. Proof problems/qmatroid-direct-sum-representability/im-results/progression-degree13-agent39.md and C++ problems/qmatroid-direct-sum-representability/sims/progression_degree13_agent39.cpp; 630 irreducibles modulo PGL2(2)/Frobenius give 105 reps, aggregate 105/320007/2369193/0 pruned recursion calls. Local source blob b9a951698399e1358046c1dd115fad6680c0ab77. Unrestricted degree13 and all 26 earlier gaps remain open, no new count. Continue direct affine-linear modulus search: for polynomial A,B and pair product space S, any collision iff p*h belongs to S for some bounded nonzero h; quotient coordinates are affine linear in monic p coefficients. Exact DPLL on linear clauses is promising, initial optimal-polynomial graph-B trials have no admissible modulus (not a general theorem). Seek new low-degree B choices or non-progression A. Lease unchanged.
+
 
 ## 2026-12-06: finite height-five tail closes n>=45 (current incarnation)
 
