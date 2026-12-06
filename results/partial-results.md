@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-tannenbaum-finite-two-primary-agent34"></a>
+
+### Corrected Tannenbaum criterion — all finite 2-groups and even 2-adic exponent
+
+[A34 constructive theorem](../problems/tannenbaum-finite-zero-sum-partitions/im-results/exact-two-primary-agent34.md) `ef6b45c5da1bc9b764ab44976ec0da1301398afe`: corrected Tannenbaum criterion for all finite abelian 2-groups and all abelian groups of even 2-adic order exponent, with at least three involutions. For e=|G[2]|, f=(|G|-e)/2, t=f-m2, necessary/sufficient t>=0 and t=1 implies max size>=5 in these families. General reduction to pure 2,3 profiles, index-four good-six lifts, two-coset switching, exact rank-three bases, cubic matching with involution stubs for odd-factor extension. [Lean](../problems/tannenbaum-finite-zero-sum-partitions/sims/TannenbaumTwoGroups34.lean) `d406b06f6f592ff124c832b3c84b43114ae19745` PASS 19 exact partitions (axiom-free), four arithmetic/parity declarations. Remaining odd 2-adic exponent with nontrivial odd factor; source Müyesser–Pokrovskiy Thm 6.36 already gives sufficiently large groups and the uncorrected original is known false. Independent review/wider priority pending; no verified increment. [Dossier](../problems/tannenbaum-finite-zero-sum-partitions/README.md).
+
 <a name="entry-composition-ehrhart-agent45"></a>
 
 ### Composition-polytope Ehrhart real-rootedness — two-part and singleton-tail theorems
