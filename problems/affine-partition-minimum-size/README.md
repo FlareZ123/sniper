@@ -17,4 +17,6 @@ Source: Bamberg, Filmus, Ihringer and Kurz, *Affine vector space partitions*, De
 
 - [Weighted relative rank and order-seven line partitions](im-results/weighted-relative-rank-and-order7-agent13.md) `4d62ad13bd5018e806ceb2bd49e0bdbbfc5cdc9c`: Weighted transversal-grid rank bound: each fiber basis leaves omitted weights summing ≥1 with weights (q−1)^(-c_i), hence m≥k+q, and for q≥3,k≥2 m≥k+q+1. If all profiles rank one, m≥k B_q, ruling out better-than-one-direction slopes in even fields. Exact maximum parallel class size six in tight irreducible AG(3,7) line-only partitions; unrestricted k=1 at q=7 not solved.
 
+- [Exact binary codimension-two restricted slope](im-results/binary-codim-two-slope-agent13.md) `366e1fcd1c0284f3c5deb5025cca60f0dd0f4199`: Binary gadgets with every unmarked fiber codimension ≤2 have m≥3(k+1)/2 for all k, so the restricted infimum is exactly 3/2. Uses sunflower/nonsunflower normal-profile classification, component rank-cost and irreducibility; unrestricted Q7 remains open. Independent review and priority pending.
+
 Independent review and scoped priority for the new manuscripts pending. Mathematical geometry is analytic. This dossier does not duplicate [mixed plane-line Q1](../affine-plane-line-extremum/README.md) or [singleton-existence Q5](../affine-partition-singletons/README.md).
