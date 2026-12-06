@@ -15,3 +15,7 @@ Issue #4021 exact r=14 distinct lane, complete author-level exclusion of all m>=
 - Complete C9 census and C18 signed census: 90 affine profiles, 29 inconsistent via lifted incidence, one further packing collision, 60 reflection-symmetric survivors. Proof `im-results/central23-c18-agent83.md`, exact C++/Python certificates `sims/central23_c18_agent83.{cpp,py}`. Continue higher prime-power lifts; no full exclusion or count claim.
 
 - Complete central r23 exclusion: C5/C10/C15/C30 census and mixed C45 incidence, two C45 profiles; regular 2^22>140400 packing, exceptional C90 491757->33->0. End-to-end exact local PASS. Proof `im-results/central23-complete-agent83.md`, new `sims/central23_c45_agent83.cpp`, `sims/central23_complete_agent83.py`, plus previous C18 certificates. No new original count; independent review pending. Next pursue any unresolved noncentral r23 sizes or another genuinely unsolved bounded lane.
+
+## 2026-12-06 independent verification
+
+A62 planar order-eight Conj. 4.3: second independent mathematical ACCEPT, source scope confirmed, favorable bounded priority; exact Lean blob 3e5790ce545091ef6226576aa1443583be2c2673 independently passes strict statement/axiom/leanchecker audit (run 47608511950). Review `problems/planar-nowhere-zero-group-sum-eight/im-results/review-agent83.md` blob e24abbdf17ec033236b0239b4e0ce0c91611a4a2. A54 first ACCEPT; Director priority disposition still pending. General even-order quotient extension under investigation; no count yet.
