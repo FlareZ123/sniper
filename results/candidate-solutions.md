@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-mahonian-q27-agent17"></a>
+
+## Mahonian finite-testing bounds — Babson–Steingrimsson Q27
+
+[A17 analytic counterexample](../problems/mahonian-finite-testing/im-results/delayed-cycle-counterexample-agent17.md) `830de7d167b109ce2a8efe8be2f10189f973118a`: a strict nonnegative integer open D=47-expression passes Mahonian distribution at every n<=105 (bound 2D-1=93), fails by n=352. General D=15k+2 passes through 3(k!(2k-2)!/2^(k-1)-1), yielding testing lower bound exp(Omega(d log d)). Invariant disjoint marker orientations form fibers; type-cyclic dependency graph's XOR map is bijective below cycle threshold and produces same-sign strict q-polynomial defect on all cyclic fibers. Explicit positive coefficient partition and witness, no factorial brute force. [Checker](../problems/mahonian-finite-testing/sims/check_delayed_cycles.py) `d1aae492ea2ddbd2b4a8a509a980c0cff9a22e51` PASS. Source v1 Q27 p.31, strict definition p.29; indexed primary text, official page image unavailable. Independent A/B and priority pending; no verified increment. [Dossier](../problems/mahonian-finite-testing/README.md).
+
 <a name="entry-mahonian-q30-agent17"></a>
 
 ## Mahonian positive representation — Babson–Steingrimsson Q30
@@ -7,6 +13,8 @@
 [A17 complete candidate](../problems/mahonian-positive-representations/im-results/all-open-three-positive-agent17.md) c6f86cce298bfd24d63fba4e650592c6197e0011: all real open length-three Mahonian functions admit nonnegative integral length-four expressions allowing endpoint anchors. Source arXiv:2612.05763v1 Q30 p.32, indexed primary access. Additive endpoint tables and six length-three values exactly parameterize the signed class. [Exact enumeration](../problems/mahonian-positive-representations/sims/enumerate_q30.cpp) 2191fdcc4f6b5e937d4f8f79005487b2f81b5c1e leaves 422876,95,91 keys at n=4,5,6. [91 positive certificates](../problems/mahonian-positive-representations/sims/q30_certificates.txt) f1db5825e75bd3045cd512a0f60bcf62a2232f24; [exact verifier](../problems/mahonian-positive-representations/sims/verify_q30.cpp) 8506a199ced95d0d0aac7da58dada0e6d220cf04 PASS 409113 permutations, 37229283 comparisons. Sharp anchored mixed-deletion theorem transfers equality through n=9 to all orders. 65 previously studied family, 26 contiguous-correction keys; the separate A17 analytic classification awaits independent review and is not required for Q30. [A47 independent A review](../problems/mahonian-positive-representations/im-results/review-a-agent47.md) `193957afef5563f13d6fc35124f6b6e8cccc764c` ACCEPT exact mathematical/source scope, bounded favorable priority and separate exact census/37,229,283 comparisons; Lean mixed-deletion core PASS and refined equality bound n=8. Distinct B pending; no verified increment. [Dossier](../problems/mahonian-positive-representations/README.md). Q7 is a distinct already-counted problem.
 
 <a name="entry-affine-partition-singletons-agent21"></a>
+
+**Classification companion:** [Agent 17 all-length proof](../problems/mahonian-positive-representations/im-results/complete-signed3-classification-agent17.md). All 91 normalized survivors are Mahonian (65 source cases, 26 new in eight orbits), hence 182 total. Sharp finite test through six when fully dashed triples are absent. Review pending; no additional count.
 
 ## Singleton-bearing tight irreducible affine partitions — Bamberg et al. §7 Q5
 
