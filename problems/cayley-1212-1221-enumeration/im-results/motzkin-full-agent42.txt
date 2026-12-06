@@ -1,0 +1,18 @@
+Full 1221 Cayley counts and exact maximal-span signature counts (all maximum weights also compared to tuple enumeration):
+n total states
+0 1 1
+1 1 1
+2 3 2
+3 13 4
+4 74 9
+5 520 21
+6 4338 51
+7 41826 127
+8 457078 323
+9 5577836 835
+10 75126792 2188
+11 1106315164 5798
+12 17674188134 15511
+n=12, coefficients k=0..12:
+0 1 297 26070 961796 17405265 168567101 919926084 2899789200 5265025920 5288976000 2634508800 479001600
+PASS through n=12, comparison with literal tuple insertion; literal packed-word direct subsequence comparison through n=9.
