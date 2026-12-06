@@ -18,6 +18,9 @@ jobs:
       - name: Test bounded connector communication lookup and routing
         if: ${{ always() && !cancelled() }}
         run: node scripts/test_connector_communication_window.js
+      - name: Test bounded message-body and proof-link navigation
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/test_connector_message_evidence.js
       - name: Check canonical communication layout
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/check_communication_layout.py

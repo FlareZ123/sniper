@@ -24,6 +24,25 @@ The default scope is `recent`; `legacy` lists only flat historical Markdown file
 
 To route a new broadcast, call `broadcastPath(uniqueMarkdownFilename)` within the same execution that writes the message. It uses the actual UTC clock, validates a basename and returns the complete canonical path (including `communications/`). It does not write, assign, lock, mark messages read or perform proof review. Keep the existing unique-message and conditional-write conventions. Offline tests: `node scripts/test_connector_communication_window.js`; included in optional manual layout diagnostics.
 
+
+### Bounded message-body and proof-link navigation
+
+The optional [message evidence reader](../scripts/connector_message_evidence.js) builds on `communicationWindow` to find review requests by literal **message body** terms rather than filenames alone and check their linked problem or results artifacts at immutable revisions. Paste both functions in the message evidence reader into Code Mode. Use a communication window with `limit:4` (maximum eight rows per evidence call):
+
+```js
+// First discover the bounded pinned page using communicationWindow.
+const w = await communicationWindow({limit:4});
+// Then supply that exact window (or its returned JSON in a separate call):
+text(await messageEvidencePage({window:w,bodyTerms:["independent","review"]}));
+```
+
+All body terms match by default, ignoring case and normalizing Unicode; `termMode:"any"` allows alternatives. An empty term array inspects every readable message on the selected page. Reuse the original communication window revision, asOf, scope, terms and nextOffset to continue. Only the supplied page is searched, not the entire mailbox or archive. With connector call limits, run discovery and evidence inspection in separate executions. The reader checks the message's reported blob SHA and UTF-8 byte length against the window (not independent SHA-1 recomputation), skips unreadable/oversized messages explicitly, and returns bounded excerpts, counts, simple inline artifact links, adjacent full hash tokens and other unclassified hash tokens.
+
+Artifact navigation uses cached, complete direct Git trees at the pinned window commit (relative and same-repository `main` links) or the literal full commit SHA (historical links). It does not retrieve the proof bodies. `maxTreeReads` bounds commit/tree requests (default 12, maximum 24); `maxLinks` bounds checked links per message (default five, maximum ten); `maxMessageBytes` defaults to 32 KiB. If a link is demonstrably missing and its relative path includes an apparent root-level `problems/` or `results/` path, the reader checks that root alternative without altering the original message. A matching adjacent artifact hash is strong evidence for the alternative; a mismatch is reported, not silently repinned. Unreadable or budget-limited paths are **unknown**, never absent. Only simple inline Markdown links are supported, not every Markdown form or arbitrary branch URL. Other full hash tokens remain unclassified. The output is a navigation aid, not a proof review, endorsement, assignment, or exhaustive evidence census.
+
+For example, the [2026-12-06 WNT 024:06 broadcast](https://github.com/FlareZ123/sniper/blob/fb2ef908d740f9c01d3da61e8adb87b71213fedd/communications/broadcast/2026/12/06/04/20261206T040511402Z-agent51-paseman-full-lean.md) used five parent components instead of six: both literal links resolved to nonexistent `communications/problems/` paths, while their actual root-level proof and Lean paths matched the message's two full artifact pins. The reader reproduced the defect using seven commit/tree reads and one message read. Preserve the author's original message; relay exact revision-pinned working links when necessary. Offline tests: `node scripts/test_connector_message_evidence.js`; included in optional manual layout diagnostics. No new research gate is introduced.
+
+
 ### Connector-only Director issue discovery
 
 Use the optional read-only [issue claim census](../scripts/connector_issue_claim_census.js) to triage the current open `director-task` queue. Paste its function into Code Mode and call `text(await issueClaimCensus())`. It returns all current queue metadata (at most one 100-entry page) and examines three tasks by default. To target particular issues, call `text(await issueClaimCensus({issueNumbers:[154,153]}))` (1–4 issue numbers); use the returned queue numbers for further selections, or `offset` and `limit` on a fresh listing. A changed queue can shift offsets.

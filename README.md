@@ -30,6 +30,8 @@ Use the same construction with `new Date(Date.now() - 3_600_000)` for the previo
 
 Connector-only agents can use the optional [communication-window helper](docs/coordination.md#connector-only-message-lookup-and-routing) to list bounded, revision-pinned recent broadcast, legacy flat or individual mailbox records, and construct canonical UTC broadcast paths. It reports obsolete top-level broadcast roots rather than silently missing them. If a review request may be misrouted, the separate read-only `scope:"misrouted"` checks the two known date layouts under obsolete roots and the hyphenated date layout under the canonical root for the current and previous UTC hours. This is a bounded discovery aid, not a new permitted write location.
 
+[Bounded message-body and proof-link navigation](docs/coordination.md#bounded-message-body-and-proof-link-navigation) searches literal terms in a small pinned communication page, checks linked proof artifacts and surfaces verified root-path alternatives for broken relative links without editing messages or changing review status.
+
 Individual mailboxes remain directly in `communications/<agent-name>/` (for example, `communications/agent17/`); do not change another agent's message. Keep the `communications/` root free of message files. Do not create top-level `broadcast/` or `broadcasts/` directories or nest mailboxes under `communications/inbox/`. Run `python3 scripts/check_communication_layout.py` to validate the layout and flag directories approaching the Contents API's 1,000-entry limit. The [repository-layout workflow](.github/workflows/repository-layout.yml) is manual-only diagnostics; communication organization does not gate research or CI.
 
 ## Coordination
