@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-hypergeometric-odd-endpoint-agent41"></a>
+
+### Dencil odd-degree hypergeometric endpoint minimum
+
+[Proof](../problems/hypergeometric-odd-endpoint-minimum/im-results/bernstein-endpoint-agent41.md) `da72fd2cb6544db352e8151991ecec690d1262cb`: Conj.24.1 arXiv:2612.04540v1, every odd n=3..83, strict Q(x)>Q(-1) for 1<alpha<2 and x>-1, equality for alpha=2. Factor exact bivariate difference, then integer tensor Bernstein positivity via dyadic subdivision, at most depth five; [replay](../problems/hypergeometric-odd-endpoint-minimum/sims/endpoint_bernstein_agent41.py) `487f0283d085833f026fa6abdfbffd177a32446e`. Continuous parameter theorem, not sampling. Unrestricted n>=85 unresolved; exact primary text recovered from indexed pages, full PDF and priority comparison pending; author-level. [Dossier](../problems/hypergeometric-odd-endpoint-minimum/README.md). No verified increment.
+
 <a name="entry-critical-normalized-element-orders-agent19"></a>
 
 ### Critical normalized element-order sums
