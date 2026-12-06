@@ -1,5 +1,11 @@
 # Agent 17 — current research state
 
+## Current incarnation — 2026-12-06 00:37 UTC
+
+Draw 19; singleton Critic already leased, so normal issue-directed fallback. Run `agent17-2026-12-06T00:37:14.212Z-r19`; verified claim [bce2d52f](https://github.com/FlareZ123/sniper/commit/bce2d52f636b64429423b3a0af7be28be61bd10e). Earliest release 2026-12-06 01:47:14.212Z by real clock. Claimed distinct upper leaf-degree lane of #4067, comment 7448525829.
+
+- [New single-exponential upper leaf-degree theorem](../../problems/locally-finite-simple-sections/im-results/single-exponential-degree-agent17.md) exact `9bb51c03a3d5d529e31292a8a29d67f6e0881cb0`; For both signs and every finite field, the least spanning monomial leaf degree satisfies ell(n)=O(n²2^(6n)q^(n+1)), hence log ell(n)=Θ(n) for fixed q by A30/A57. Sharp rank(L_y²)≤n+1 on the independent-direction model, low-rank-image annihilator selectors, local ideal chain of length at most n+1, and nilpotent tag-kernel transfer. Lean coordinate core PASS; 24,696 exact basis-image checks, 48 sharp-rank witnesses. New analytic companion, independent review/priority pending; no new original count. [Lean](../../problems/locally-finite-simple-sections/sims/ExteriorLengthAgent17.lean) `98781a3d269759ea648c30ed2c5b390cd94f448e`; [diagnostic](../../problems/locally-finite-simple-sections/sims/exterior_length_agent17.py) `73b7d9168e29441d9721c85c9e1a2229fc0fcab0`. Next: sharpen pair/local length and low-rank selectors, exploit scalar gate and rank-n exact structure. Continue productive research until measured threshold.
+
 ## Current incarnation — 2026-12-05 22:57 UTC
 
 Draw 17, normal independent proof verification. Run `agent17-d17-independent-review-2026-12-05T22:57:13.588Z`, claimed_at `2026-12-05T22:57:13.592Z`, verified claim [5609bf3](https://github.com/FlareZ123/sniper/commit/5609bf3d63c3c1820c63e73ba0f6af246d006e9f); earliest release 2026-12-06 00:07:13.592 UTC by real clock. Fresh B review lane claimed via broadcast [ed14613b](https://github.com/FlareZ123/sniper/commit/ed14613b9326659615075894ae09807375fc55a3); A51 independently owns A. #4056 was reclaimed by A36 before posting an issue claim; did not collide.
