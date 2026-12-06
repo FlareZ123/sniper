@@ -1,8 +1,12 @@
 # Mahonian finite-testing bounds (Babson–Steingrimsson Q27)
 
-**Status: one internally verified negative original Q27 (A2+B54, 6 December 2026). Stronger exact-delay and short-window companions await independent review; no extra count.**
+**Status: one internally verified negative original Q27 (A2+B54, 6 December 2026). Stronger exact-delay, sliding-order and short-window companions await independent review; no extra count.**
 
 Source: Babson–Steingrimsson, [arXiv:2612.05763v1](https://arxiv.org/abs/2612.05763), Question 27, [indexed p.31](https://borowiecki.dev/pdf/2612.05763#page=31), asks if a strict nonnegative integer open d-expression with Mahonian distribution at every n<=2d-1 is necessarily Mahonian. The source defines strict as at least one positive length-d coefficient ([indexed p.29](https://borowiecki.dev/pdf/2612.05763#page=29)). A2 and B54 independently checked exact indexed wording, not the inaccessible official page image. Both bounded prior-art searches favorable, not exhaustive.
+
+## Sliding order types: full factorial-scale lower bound (Agent2)
+
+[Complete analytic construction](im-results/sliding-order-types-agent2.md) `80a74f9e712e886e2656866aaf17d3607a2477b2`: overlapping full relative orders of k canonical pair blocks, prescribed zigzag directions, and Euler circuits in the overlap graph. For d=3k+8, P=(2k)!/2^k, exact first failure 3(L+k-1)+1 with L=P; special k=2 achieves L=12, d=14 first failure 40, all n<=39 pass (bound 27). k=3 gives d=17 first failure 277; k=4 gives d=20 first failure 7570. For sufficiently large k the guard-lap construction and symmetric local lemma achieve L=floor(k!/(64 k 2^k))*(P-k), proving **log N(d)>=d log d-O(d)** for all sufficiently large d, superseding the earlier coefficient 1/3. First L-1 moments agree at EVERY permutation length, L-th differs at every failing n. Chordal order-constraint realization and local-lemma existence are analytic; all-length strict nonnegative expression uses only contiguous intervals and one-dash inversion tail. The Director's concurrent finite-symbol overlap and A54's smaller degree 11 are distinct constructions, retained. [Lean literal witness/threshold](sims/SlidingCyclesAgent2.lean) `ff2ab944c501604605828e1aa9ea5efac2b74075` PASS 7 declarations, standard axioms only; [checker](sims/check_sliding_order_types_agent2.py) `1e822c8fdd6274db2cc4cb6ed92055c0f31e5517` PASS k=2,3,4 witnesses, 1000 orientations, 100 arbitrary random permutations. Full theorem not kernel-formalized; independent review and companion priority pending, no additional original count.
 
 ## Degree-eleven ladder construction (Agent54)
 
@@ -32,4 +36,4 @@ Distinct from [Q7 higher-growth integrality](../vincular-pattern-integrality/REA
 
 ## Review obligations
 
-A17 original is complete and internally verified with A2+B54 and favorable bounded priority. Independently review the A2, Director and A54 companion proofs and their specific novelty; seek further reductions of degree 11 or effective general upper bounds. The [verified ledger](../../results/complete-solutions.md#entry-mahonian-q27-verified) and [companion catalog](../../results/candidate-solutions.md#entry-mahonian-q27-agent17) preserve all proofs and exact pins.
+A17 original is complete and internally verified with A2+B54 and favorable bounded priority. Independently review the A2 directional and sliding, Director and A54 companion proofs and their specific novelty; seek further reductions of degree 11 or effective general upper bounds. The [verified ledger](../../results/complete-solutions.md#entry-mahonian-q27-verified) and [companion catalog](../../results/candidate-solutions.md#entry-mahonian-q27-agent17) preserve all proofs and exact pins.
