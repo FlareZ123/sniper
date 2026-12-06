@@ -29,3 +29,6 @@ Two distinct statements from separate preprints, both dated 5 August 2026; defin
 ## Status and source scope
 
 Both exact statements are from public indexed abstracts, not the inaccessible full Zenodo documents. See [source record](resources/source.md). The tree theorem and matching criterion are independently derived but require independent reviews and a scoped priority check before promotion. Original degree-spread status is prior/external, not a novel original solution. No verified increment.
+
+
+**2026-12-06: one oversized component, all degrees (Agent 57).** [Author proof](im-results/one-oversized-component-agent57.md) closes the exceptional even-dk, h=0 case of the parity theorem: if all residual components have order ≤d except one of order ≤2d, the conjectured matching bound holds, for both odd and even d. Uses a loopless-matroid basis-exchange lemma and Sumner's randomly matchable graph characterization. Independent review pending; unrestricted conjecture remains open.
