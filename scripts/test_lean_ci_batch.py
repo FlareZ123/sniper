@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Offline batch request tests with real historical Git objects."""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from audit_lean_axioms import blob_sha
+from lean_ci_audit import git
+from lean_ci_batch import parse_batch, prepare_batch, run_batch
+
+
+class BatchTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.repo = self.root / "repo"
+        self.repo.mkdir()
+        git(self.repo, "init", "-q")
+        git(self.repo, "config", "user.name", "Test")
+        git(self.repo, "config", "user.email", "test@example.invalid")
+        self.paths = ["problems/a/sims/check.lean", "problems/b/sims/check.lean"]
+        self.data = [b"theorem a : True := True.intro\n", b"theorem b : True := True.intro\n"]
+        for path, data in zip(self.paths, self.data):
+            dest = self.repo / path
+            dest.parent.mkdir(parents=True)
+            dest.write_bytes(data)
+        git(self.repo, "add", ".")
+        git(self.repo, "commit", "-qm", "original")
+        self.rev = git(self.repo, "rev-parse", "HEAD").decode().strip()
+        (self.repo / self.paths[0]).write_bytes(b"theorem changed : True := True.intro\n")
+        git(self.repo, "commit", "-qam", "changed")
+        self.requests = [dict(source=p, revision=self.rev, blob=blob_sha(d), declarations=[n])
+                         for p, d, n in zip(self.paths, self.data, ("a", "b"))]
+        self.requests[1]["expected_statements"] = {"b": "True"}
+        self.prepared = self.root / "prepared"
+        self.out = self.root / "audit"
+
+    def raw(self):
+        return json.dumps(self.requests).encode()
+
+    def prepare(self):
+        return prepare_batch(self.repo, self.prepared, self.raw())
+
+    def test_exact_pins_and_independent_failure(self):
+        m = self.prepare()
+        self.assertEqual(len(m["entries"]), 2)
+        for i, data in enumerate(self.data, 1):
+            self.assertEqual((self.prepared / f"{i:02d}" / "source.lean").read_bytes(), data)
+        self.assertEqual(json.loads((self.prepared / "02" / "expected-statements.json").read_bytes()), {"b": "True"})
+        def fake_run(prepared, out, **kw):
+            out.mkdir()
+            (out / "manifest.json").write_text("{}")
+            self.assertTrue(kw["kernel_replay"])
+            return 2 if prepared.name == "01" else 0
+        with patch("lean_ci_batch.run", side_effect=fake_run) as mock:
+            self.assertEqual(run_batch(self.prepared, self.out), 1)
+            self.assertEqual(mock.call_count, 2)
+        result = json.loads((self.out / "manifest.json").read_bytes())["results"]
+        self.assertEqual([x["status"] for x in result], ["outside-allowlist", "pass"])
+        self.assertTrue(all(len(x["manifest_sha256"]) == 64 for x in result))
+
+    def test_prepare_is_all_or_nothing(self):
+        self.requests[1]["blob"] = "0" * 40
+        with self.assertRaises(ValueError):
+            self.prepare()
+        self.assertFalse(self.prepared.exists())
+
+    def test_tampering_rejected_before_run(self):
+        self.prepare()
+        (self.prepared / "02" / "source.lean").write_text("different")
+        with patch("lean_ci_batch.run") as mock, self.assertRaises(ValueError):
+            run_batch(self.prepared, self.out)
+        mock.assert_not_called()
+        self.assertFalse(self.out.exists())
+
+    def test_exception_and_missing_manifest_do_not_fake_pass(self):
+        self.prepare()
+        with patch("lean_ci_batch.run", side_effect=[ValueError("test failure"), 0]) as mock:
+            self.assertEqual(run_batch(self.prepared, self.out), 1)
+        self.assertEqual(mock.call_count, 2)
+        result = json.loads((self.out / "manifest.json").read_bytes())["results"]
+        self.assertEqual([x["status"] for x in result], ["error", "error"])
+
+    def test_batch_input_bounds_and_strict_kernel(self):
+        raw = self.raw()
+        self.assertEqual(len(parse_batch(raw)), 2)
+        invalid = [b"[]", b"[" + b" " * (60 * 1024) + b"]",
+                   json.dumps([self.requests[0]] * 2).encode(),
+                   json.dumps([self.requests[0]] * 5).encode(),
+                   raw.replace(b'"declarations":', b'"source":"duplicate","declarations":', 1)]
+        for bad in invalid:
+            with self.subTest(bad=bad[:100]), self.assertRaises(ValueError):
+                parse_batch(bad)
+        self.requests[1]["kernel_replay"] = False
+        with self.assertRaises(ValueError):
+            parse_batch(self.raw())
+
+
+if __name__ == "__main__":
+    unittest.main()

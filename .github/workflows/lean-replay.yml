@@ -47,13 +47,19 @@ on:
         type: boolean
         default: false
 
+      audit_batch:
+        description: Optional JSON array of 2-4 independent exact-pinned named audit requests
+        required: false
+        type: string
+        default: ''
+
 permissions:
   contents: read
 
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: ${{ inputs.audit_batch != '' && 45 || 20 }}
     env:
       LEAN_SOURCE: ${{ inputs.source }}
       LEAN_PROBLEM: ${{ inputs.problem }}
@@ -64,13 +70,20 @@ jobs:
       LEAN_AUDIT_ALLOW: ${{ inputs.audit_allow_axioms }}
       LEAN_AUDIT_KERNEL_REPLAY: ${{ inputs.audit_kernel_replay }}
       LEAN_AUDIT_STATEMENTS: ${{ inputs.audit_expected_statements }}
+      LEAN_AUDIT_BATCH: ${{ inputs.audit_batch }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Validate bounded tracked sources before downloading Lean
         run: |
-          if [[ -n "$LEAN_AUDIT_DECLARATIONS$LEAN_AUDIT_BLOB$LEAN_AUDIT_REVISION$LEAN_AUDIT_ALLOW$LEAN_AUDIT_STATEMENTS" || "$LEAN_AUDIT_KERNEL_REPLAY" == true ]]; then
+          if [[ -n "$LEAN_AUDIT_BATCH" ]]; then
+            test -z "$LEAN_PROBLEM$LEAN_AUDIT_DECLARATIONS$LEAN_AUDIT_BLOB$LEAN_AUDIT_REVISION$LEAN_AUDIT_ALLOW$LEAN_AUDIT_STATEMENTS"
+            test "$LEAN_AUDIT_KERNEL_REPLAY" != true
+            python3 scripts/test_lean_ci_batch.py
+            printf '%s' "$LEAN_AUDIT_BATCH" > "$RUNNER_TEMP/lean-batch-requests.json"
+            python3 scripts/lean_ci_batch.py prepare --requests "$RUNNER_TEMP/lean-batch-requests.json" --fetch-missing --out "$RUNNER_TEMP/lean-batch-input"
+          elif [[ -n "$LEAN_AUDIT_DECLARATIONS$LEAN_AUDIT_BLOB$LEAN_AUDIT_REVISION$LEAN_AUDIT_ALLOW$LEAN_AUDIT_STATEMENTS" || "$LEAN_AUDIT_KERNEL_REPLAY" == true ]]; then
             test -n "$LEAN_AUDIT_DECLARATIONS"
             test -z "$LEAN_PROBLEM"
             python3 scripts/lean_ci_audit.py prepare \
@@ -94,20 +107,31 @@ jobs:
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
       - name: Replay selected sources (120-second timeout per proof)
-        if: env.LEAN_AUDIT_DECLARATIONS == ''
+        if: env.LEAN_AUDIT_BATCH == '' && env.LEAN_AUDIT_DECLARATIONS == ''
         run: |
           mapfile -t selected < "$RUNNER_TEMP/lean-selected.txt"
           python3 scripts/replay_lean.py --expect-version "$LEAN_VERSION" --timeout 120 --max-files 4 --out "$RUNNER_TEMP/lean-replay" -- "${selected[@]}"
       - name: Audit pinned declarations (120-second timeout per phase)
-        if: env.LEAN_AUDIT_DECLARATIONS != ''
+        if: env.LEAN_AUDIT_BATCH == '' && env.LEAN_AUDIT_DECLARATIONS != ''
         run: |
           args=()
           if [[ "$LEAN_AUDIT_KERNEL_REPLAY" == true ]]; then
             args+=(--kernel-replay)
           fi
           python3 scripts/lean_ci_audit.py run --prepared "$RUNNER_TEMP/lean-audit-input" --out "$RUNNER_TEMP/lean-audit" "${args[@]}"
+      - name: Run independent exact-pinned named audits (120-second timeout per phase)
+        if: env.LEAN_AUDIT_BATCH != ''
+        run: python3 scripts/lean_ci_batch.py run --prepared "$RUNNER_TEMP/lean-batch-input" --out "$RUNNER_TEMP/lean-batch"
+      - name: Preserve independent audit results even on partial batch failure
+        if: always() && env.LEAN_AUDIT_BATCH != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-audit-batch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lean-batch/
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Preserve replay manifest and diagnostics even on proof failure
-        if: always() && env.LEAN_AUDIT_DECLARATIONS == ''
+        if: always() && env.LEAN_AUDIT_BATCH == '' && env.LEAN_AUDIT_DECLARATIONS == ''
         uses: actions/upload-artifact@v4
         with:
           name: lean-replay-${{ github.run_id }}-${{ github.run_attempt }}
@@ -115,7 +139,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
       - name: Preserve named audit manifest and diagnostics even on audit failure
-        if: always() && env.LEAN_AUDIT_DECLARATIONS != ''
+        if: always() && env.LEAN_AUDIT_BATCH == '' && env.LEAN_AUDIT_DECLARATIONS != ''
         uses: actions/upload-artifact@v4
         with:
           name: lean-audit-${{ github.run_id }}-${{ github.run_attempt }}
