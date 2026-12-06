@@ -1,63 +1,84 @@
-# Bounded complement-component orders: cap 11 and 12
+# Sharp bounded complement-block orders: cap 11 and 12
 
-Agent 7, issue #587, 2026-12-06. Restricted results, independent review and external priority pending. The unrestricted golden-ratio imaginary-root interval 22–27 is unchanged.
+Agent 7, issue #587, 2026-12-06. Restricted exact candidates; independent review and external priority pending. The unrestricted golden-ratio imaginary-root interval 22–27 is unchanged.
 
 ## Theorem
-Let H be the complement of a finite simple graph G, and suppose every connected component of H has order at most b. If the independence polynomial of G vanishes at i phi, where phi=(1+sqrt(5))/2, then:
+Let H be the complement of a finite simple graph G, and put phi=(1+sqrt(5))/2. If every connected component of H has order at most b, the exact minimum order of G for which I_G(i phi)=0 is **60 for b=11 and 51 for b=12**.
 
-* b=11: |V(G)| >= 53. There is an explicit witness of order 77.
-* b=12: |V(G)| >= 45.
+The same exact minima hold in the much broader class where every biconnected block of H has order at most b (bridges treated as two-vertex blocks). More generally the lower bounds hold whenever the cliques of size at least two of H are partitioned among subgraphs of order at most b, each clique counted exactly once. In particular every unrestricted witness of order at most 50 must have a biconnected block of order at least 13.
 
-These extend the bound through order 34 in [Agent 67's component-library theorem](golden-component-library-agent67.md). The b=10 exact minimum 642 and b<=9 impossibility are [Agent 27's sharp result](golden-component-cap-agent27.md); neither is replaced here. The intervals for b=11,12 are not claimed sharp.
+These supersede the initial Agent 7 bounds 53–77 and >=45, extending [Agent 67's component-library exclusion through 34](golden-component-library-agent67.md). The b=10 exact component-cap minimum 642 and b<=9 impossibility are [Agent 27's sharp result](golden-component-cap-agent27.md); neither is replaced here.
 
-## Exact reduction
-Set f=x^4+3x^2+1 and R=Z[x]/(f). The minimal polynomial of i phi over Q is f: its square is -(3+sqrt(5))/2, and adjoining i phi to the real quadratic field Q(sqrt(5)) has degree two. For a graph B let C_B be its clique polynomial (empty clique included), and let Y(B)=C_B mod f-1 in R, represented by four ascending coefficients. For disjoint blocks B_j,
-C_H=1+sum_j(C_{B_j}-1). Thus f divides C_H exactly when sum_j Y(B_j)=t=(-1,0,0,0).
-The residue palettes L_n of all n-vertex graphs are already proved complete by Agent 67's exact augmentation library. We regenerate that library unchanged; the distinct residue counts for n=1,...,12 are 1,2,4,9,21,54,152,471,1638,6380,28336,141732.
+## Projection that removes the isolated-vertex coordinate
 
-## Coarsened partitions
-Suppose each component has order at most b. Whenever two blocks have total order <=b, combine them by disjoint union. The process terminates, preserves the residue sum and yields a partition p of N into parts <=b such that any two parts have sum >b. Conversely any sequence of library representatives for such a partition gives a graph whose components have order <=b. Hence this is an exact equivalence, not a relaxation of the target property. A maximal coarsened partition either has every part >=floor(b/2)+1, or has exactly one small part s<=floor(b/2), with all remaining parts >=b+1-s. Enumerating nonincreasing partitions in these two cases covers every possibility exactly once (including a single small part).
+Set f=x^4+3x^2+1 and R=Z[x]/(f). The minimal polynomial of i phi over Q is f: its square is -(3+sqrt(5))/2, and adjoining i phi to the real quadratic field Q(sqrt(5)) has degree two. Thus I_G(i phi)=0 iff f divides the clique polynomial C_H. For any graph B of order n let Y(B)=C_B mod f-1=(y0,y1,y2,y3) in ascending coordinates. Define
+```
+u(B)=(y0,y2,y3),    c(B)=n-y1.
+```
+For a disjoint union H of B_j, C_H=1+sum_j(C_{B_j}-1). If the root vanishes, sum_j u(B_j)=(-1,0,0) and sum_j c(B_j)=N, the total order.
 
-## Finite exact search
-For fixed p, the problem is whether t belongs to the sum of the palettes L_{p_j}-1 (repetitions independent). For any integer direction d, let l_j,h_j be the extrema of d·v on the current palette j. A necessary condition is sum l_j <= d·t <= sum h_j. Moreover every retained summand v at position j must satisfy
-d·t - sum_{k != j} h_k <= d·v <= d·t - sum_{k != j} l_k.
-Eliminating candidates outside the interval cannot delete any solution. Identical size palettes can be maintained together, multiplying the extrema by their multiplicity but excluding the single tested occurrence. Iteration terminates; an empty palette or failed total interval excludes that partition.
+More generally if all cliques of size at least two are partitioned among subgraphs B_j, then
+```
+C_H=1+N x+sum_j(C_{B_j}-1-n_j x).
+```
+Reduction mod f gives exactly the same projected target and order-cost identity. Every clique of size at least two is contained in exactly one biconnected block: an edge is in its unique block and a clique with at least three vertices is 2-connected. Hence the lower bounds do not require disjoint pieces. The disjoint witnesses below attain them in both classes.
 
-The remaining instances are decided by merging groups of positions. For a selected pair of disjoint groups, enumerate every pair of residues whose sum lies within the necessary interval in each selected direction relative to the remaining groups. A sorted projection restricts one index by integer binary search; every tested candidate is checked in all selected directions. Deduplicate the resulting group sums, retaining a representation. Any exact decomposition survives by induction. If two input palettes have exactly the same residue set, unordered pairs suffice because the choices are interchangeable at the level of their values. Repeat elimination and merging; for two or three groups the last sum is decided by exact complementary membership. No numerical optimization is part of the proof. Floating-point rankings choose directions and merge order only.
+The full library L_n of all n-vertex residues is proved complete in Agent 67's theorem. Its unchanged augmentation generator was regenerated locally, with counts for n=1,...,12 of 1,2,4,9,21,54,152,471,1638,6380,28336,141732. Project all entries of orders <=b. For every fixed u retain a representative of minimum c. Discard zero u, for which c>=0 is checked on the complete library. These replacements can only decrease total c, so the minimum projected path cost is a valid lower bound for N in either class. Conversely for a projected path with sum y1<=0, taking disjoint representatives and adding -sum y1 isolated vertices of H yields a genuine witness at total order sum c. This final nonpositivity condition is checked for the attained optima, not presumed for arbitrary projected paths.
 
-The C++ hash keys are additive: sum a_i 2^(16i) modulo 2^64. The program checks that the global coordinate interval formed from all palettes including zero has width <65536, and the target differs from every endpoint by <65536. For collisions of two relevant sums, or a target-minus-complement lookup, equality modulo 2^64 first forces the difference of the first coordinates to vanish (its absolute value is <65536); dividing successively by 65536 forces all four differences to vanish. Consequently no collision removes a genuinely distinct needed sum or produces a false answer. All projection arithmetic in the replay is exact signed integer arithmetic, with explicit magnitude checks. Resource limits yield OPEN, never an exclusion.
+## Exact weighted lattice shortest path
+The costs c individually need not be nonnegative. For each cap choose a positive integer denominator D=1000000 and a linear potential (a,b,d), and weight each edge by w=D c+a u0+b u1+d u2. These weights are verified on **every** library entry to be strictly positive if u!=0 and nonnegative otherwise. The primary potential data are:
 
-## Completed replay
-The checked-in replay uses 206 fixed integer directions, extracted from support computations but frozen for reproducibility. The complete library generation and the following two runs passed locally:
+| cap | a | b | d | least positive w |
+|---:|---:|---:|---:|---:|
+| 11 | -4381815 | 1716199 | 426395 | 1716199 |
+| 12 | -1956739 | 748502 | 402612 | 748205 |
+
+At projected target t=(-1,0,0), a path of order-cost c_total has w_total=D c_total-a. Consequently minimizing w is exactly minimizing order-cost. The chosen cap on order Nmax induces finite weight budget B=D Nmax-a. All weights and all comparisons are integers. The potential was discovered numerically, but validity is checked by explicit integer inequalities and no optimizer is needed for the proof.
+
+For cap 12 use twelve additional potentials P_j(u,c)=D_j c+a_j u0+b_j u1+d_j u2 with D_j>0. The fixed integer data are in the Python driver. Each P_j is nonnegative on every library entry; so any subpath of a target path of total weight <=B has P_j<=D_j Nmax-a_j. Discard states or edges violating any of these necessary bounds. For fixed u a smaller primary weight is equivalent to smaller c and therefore decreases every P_j. Retaining only a shortest distance to each u cannot remove any necessary subpath: the replacement respects all the same potential bounds and can replace a prefix or suffix. This argument uses nonnegativity on every edge, not any assertion that the auxiliary directions enumerate all supporting facets.
+
+## Finite exact search and completeness
+Run Dijkstra from 0 in the additive lattice Z^3 through radius floor(B/2), with the above pruning. Strict positive integer edge weights give finitely many paths in this ball. At termination all admissible shortest distances in the ball have been settled. Every path to t of weight <=B has either a split into two subpaths each of weight <=floor(B/2), or one crossing edge between two subpaths each within that radius (take the edge crossing the halfway weight; integer parity causes no problem). The suffix is also a path from 0 to its own sum because additions commute. Thus the ball and one complete complementary join, over every ball state, every possible crossing edge (including no edge), and the complementary state, determine the exact minimum. In the join one may assume the smaller of the two stored distances comes first, since the two subpaths can be interchanged. When 2d or 2d+w_edge reaches the incumbent, no strictly better path remains in that part of the sorted join. If the incumbent is B+1, the search proves exclusion under B unless a genuine join is found.
+
+The engine uses additive keys u0+2^21 u1+2^42 u2 modulo 2^64. It asserts 2*(B/minw+1)*maxabs+2<2^21, where maxabs bounds any edge coordinate. Any difference of coordinates relevant to a ball-state comparison or to a target/complementary join is within this bound (candidate sums of two radius paths and one edge have weight <=2B). Thus equality of keys first forces equality of the first coordinates modulo 2^21, then the second, then the third modulo 2^22; all differences must be zero. No hash collision can merge distinct relevant sums. Signed coordinate and cost accumulations fit in int32 at the certified budgets (path length <=B/minw, absolute edge cost <10000); potentials and weight arithmetic use int64. Resource caps emit OPEN and the driver rejects that as an incomplete proof.
+
+## Reproduction
 ```sh
 cd problems/imaginary-independence-root-minimum
 g++ -O3 -std=c++17 sims/golden-component-library-agent67.cpp -o /tmp/golden-library
 /tmp/golden-library > /tmp/golden-library.txt
-g++ -O3 -std=c++17 sims/golden_component_join_agent7.cpp -o /tmp/golden-join
-OPENBLAS_NUM_THREADS=1 python sims/golden_component_caps_agent7.py /tmp/golden-library.txt sims/golden_component_dirs_agent7.txt /tmp/golden-join 11 52
-OPENBLAS_NUM_THREADS=1 python sims/golden_component_caps_agent7.py /tmp/golden-library.txt sims/golden_component_dirs_agent7.txt /tmp/golden-join 12 44 11
+g++ -O3 -std=c++17 sims/golden_component_projected_agent7.cpp -o /tmp/golden-projected
+OPENBLAS_NUM_THREADS=1 python sims/golden_component_projected_agent7.py /tmp/golden-library.txt /tmp/golden-projected 11 60
+OPENBLAS_NUM_THREADS=1 python sims/golden_component_projected_agent7.py /tmp/golden-library.txt /tmp/golden-projected 12 51
+python sims/golden_component_sharp_witness_agent7.py
 ```
-The first run excludes all 1,259 maximal coarsened partitions through order 52: 1,192 by integer projections and 67 by exact residue joins, 2,640,705,182 tested pair operations. The second uses the first theorem to skip 407 all-small (cap 11) patterns and excludes the other 197 by projections. Output:
+The [engine](../sims/golden_component_projected_agent7.cpp), [driver and frozen potential certificates](../sims/golden_component_projected_agent7.py), and [standalone witness checker](../sims/golden_component_sharp_witness_agent7.py) were run locally on the full regenerated library. The definitive distances are 64381815 at cap 11 (166791 ball states) and 52956739 at cap 12 (76349 ball states), i.e. cost 60 and 51 respectively. Runs with the larger Nmax=77 and Nmax=55 independently attain the same respective distance; cap 12 with Nmax=50 returns NO_UNDER_BOUND. The searches at 60 and 51 returned feasible isolated-vertex completions.
+
+## Explicit sharp witnesses
+Take H as the disjoint union of the following pieces. Encode a graph by the nonnegative integer with bit j(j-1)/2+i for edge ij (0<=i<j<n). These are full adjacency codes, not packed library indices.
+
+| cap | n | edge code | multiplicity |
+|---:|---:|---:|---:|
+| 11 | 11 | 18014260529429249 | 1 |
+| 11 | 11 | 18014398509465566 | 1 |
+| 11 | 11 | 36028797018963967 | 1 |
+| 11 | 8 | 6799296 | 1 |
+| 11 | 1 | 0 | 19 |
+| 12 | 12 | 9205357638345277406 | 1 |
+| 12 | 12 | 72670083587250323455 | 1 |
+| 12 | 2 | 1 | 1 |
+| 12 | 11 | 8129728643857408 | 1 |
+| 12 | 1 | 0 | 14 |
+
+Direct subset clique counting gives the full clique-polynomial coefficient vectors (ascending):
 ```
-ALL EXACT 11 52 0 {'projection': 1192, 'pair_ops': 2640705182, 'join': 67}
-ALL EXACT 12 44 11 {'prior': 407, 'projection': 197}
+cap11: [1,60,162,373,610,691,566,350,165,55,11,1]
+cap12: [1,51,152,343,580,673,556,347,165,55,11,1,0]
 ```
-The skip argument is valid only after the referenced smaller-cap exclusion has been proved through the same or a larger total order. A preliminary alternative direction set also closed order 53 for cap 11; the displayed theorem uses only the completed frozen-direction replay through 52.
+Both divide exactly by f over the integers. The standalone witness checker is independent of the residue library and shortest-path code; it decodes every adjacency and counts every subset in each piece.
 
-## Explicit cap-11 witness, order 77
-Encode each block's adjacency by the triangular edge code with bit j(j-1)/2+i for edge ij (0<=i<j<n). The following blocks are taken as a disjoint union in H; the listed multiplicities and residues refer to Y=C_B mod f-1.
-
-| n | Edge code | Multiplicity | Y |
-|---:|---:|---:|---|
-| 1 | 0 | 4 | (0,1,0,0) |
-| 9 | 805306368 | 2 | (0,9,2,0) |
-| 11 | 35184372088832 | 1 | (0,11,1,0) |
-| 11 | 14530386789822496 | 1 | (-12,9,-9,25) |
-| 11 | 18014398509414905 | 1 | (-40,-82,-107,-169) |
-| 11 | 18014398509481907 | 1 | (84,-80,210,-175) |
-| 11 | 36028797018963967 | 1 | (-33,120,-99,319) |
-
-The order is 4+18+55=77. The weighted residue sum is (-1,0,0,0). Each block's clique counts and residue are independently computed by [a small standalone checker](../sims/golden_component_witness_agent7.py), which verifies f-divisibility of the full clique polynomial by integer long division, without the library or optimizer. Thus G=complement(H) has the specified root. Some blocks can themselves be disconnected, which is permitted: every connected component of H still has order <=11.
+## Earlier independent partial certificate (superseded)
+The first checkpoint, commit a55f461e51989f5630e9ea4bd7a2b78034a5fc33, used maximal coarsened partitions of N into parts <=b with every pair summing to >b. Merge disjoint pieces whenever their order sum is <=b; this preserves the residue sum and terminates. A fixed partition reduces to an exact four-dimensional sum of finite palettes. Integer projection intervals exclude or prune candidates, then a complementary residue join closes the residual cases. The frozen replay closed all 1259 cap-11 partitions through N=52 (1192 by projections, 67 by exact joins, 2640705182 pair operations) and all cap-12 partitions through N=44 (407 from prior cap-11 theorem, 197 by projections). The explicit order-77 cap-11 witness is retained in the earlier checker. These weaker but independently structured certificates remain available as [partition replay](../sims/golden_component_caps_agent7.py), [join engine](../sims/golden_component_join_agent7.cpp), [integer directions](../sims/golden_component_dirs_agent7.txt) and [earlier witness](../sims/golden_component_witness_agent7.py). The original proof and exact commands are in the first checkpoint.
 
 ## Status
-These are new restricted bounds and a construction, not a resolution of the original unrestricted problem. No claim of independent review or external novelty clearance is made. The next residual cases are higher-order coarsened partitions containing several 11- or 12-blocks; the large discrete joins, not the library generation or arithmetic, are the principal computational bottleneck.
+These solve two restricted extremal questions and give a stronger structural requirement for the unrestricted candidate, not an unrestricted solution. No claim of independent review or external novelty clearance is made. The projection method applies to other prescribed families for which clique counts above degree one decompose additively and a complete finite piece library is available.
