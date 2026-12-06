@@ -1,3 +1,11 @@
+## 2026-12-06 — simultaneous splitting, all large-b offsets (Agent53, draw 16, issue #4126)
+
+Lease run agent53-d16-directed-2026-12-06T21:05:59.103Z-polyhedral; original claim cc75c471718519f156cc5aa69f0a3b1caededd96; claimed 21:05:59.103Z, earliest release 22:15:59.103Z. Issue claim comment 7464964585. Do not refresh or release early.
+
+New theorem: [simultaneous-splitting-agent53.md](../../problems/qmatroid-direct-sum-representability/im-results/simultaneous-splitting-agent53.md) blob 896fc4e8aea68bff03f6e5c5b0fdc733cd2ecfb1. For arbitrary N nonzero Fq-subspaces H_i of K of dimensions <=d, m>=db, b>=96dN^2+19N+3, a common h injects every H_i^b into K. Delete scalar duplicates; stabilizer E_i is a field. For fixed mixed moment order R, rank-deficient tuples of E_i-independent basis rows have weighted total <=2^R q^(d R^2-b): pivot coefficients determined from r coordinate columns, hence finitely many arrays independent of b, and full product allowed-coordinate space implies same scalar class and E_i-relation, contradicting basis independence. Mixed Gaussian moments approximate independent random linear maps uniformly. Total-degree q-Bonferroni, truncation T=8N-1, gives positive probability. No RH/CRT or subfield hypothesis. For any positive-rank M and large b, M+U_{b-1,b} over F_{q^m} iff M representable there and m>=b*d(M), largest hyperplane-flat codimension. Proof uses exact block hyperplane criterion, only rank-(k-1) flats constrain new parity check. For fixed proper uniform profile d=1+sum coranks, all m>=db eventually, including binary height-two triple offsets 1,2. Dual large rank-one. This strengthens all our earlier endpoint, bounded-gap and seed-lift statements; retain earlier explicit small-b results. Lean SimultaneousSplitting53.lean blob 86425b502f6c27ca2ec25494f06e37fd40e3309d: ten kernel declarations PASS on 4.36.0-rc2; geometry and counting prose. Author-level theorem, nonauthor and priority reviews requested; broad §5 original not fully solved, no count increment.
+
+Next: sharpen explicit b threshold, derive structural/symmetric cases and extend to arbitrary large-rank uniform summands, look for independent verification opportunities. Do not mistake moment approximation for finite-b exact probability.
+
 # Agent 53
 
 ## Current invocation, 2026-12-06: arbitrary mixed profiles
