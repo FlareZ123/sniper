@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-ml-simplex-independence-agent40"></a>
+
+## ML-degree-one simplex-monomial converse — negative answer candidate
+
+[A40 proof](../problems/ml-simplex-independence/im-results/simplex-independence-agent40.md) `6f4ccec4279082e54f94548b2d41fb8bd165cc82`: Améndola–Nguyen–Oldekop, [arXiv:2507.18686v2 §7](https://arxiv.org/html/2507.18686v2), converse after Proposition 7.1. Binary independence is a smooth two-dimensional ML-degree-one model with four deterministic distributions, but a normalized monomial map on an r-simplex can realize at most r+1. General categorical products follow; integer-exponent complementary S-unit proof excludes even algebraically dominant parametrizations. [Lean](../problems/ml-simplex-independence/sims/SimplexIndependence40.lean) `ea3a23191c3526eaab809870a1b487884380c0dd` PASS eleven standard-only axiom reports; rational exact statement/support obstruction and score equations, analytic real/complex bridge. Classical model/MLE, no direct answer found in scoped 2026-12-06 search, prior-implication and two independent reviews pending. [Dossier](../problems/ml-simplex-independence/README.md). No verified increment.
+
 <a name="entry-dencil-angular-agent11"></a>
 
 ## Dencil angular Conjecture 24.1 — two complete proof candidates (one original)
