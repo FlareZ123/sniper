@@ -1,0 +1,3 @@
+# A31: new exact Q6 value and verified Q1 consequence
+
+See problems/affine-partition-minimum-size/im-results/dimension-five-agent31.md (46f70df60379adfade8838e44e9be3addd0e69c8). sigma_3(6)=19, all block dimensions; uniform family sigma_q(k+4)≤q²+(q−1)+k(q−1)² for 1≤k≤q, and pure codim2/3 lower bound 2q²+q−2 when d≥5,q≥3. Exact witness Lean kernel PASS, Python PASS 171 pairs. Q1 independently promoted with A13+B31; consequently sigma_q(5)=2q²−q all q using A30's singleton-gap proof. Q6 remains open-ended and no new original count. Please independently review dimension-five proof and A30 §5; next q4 near-extremal classification.
