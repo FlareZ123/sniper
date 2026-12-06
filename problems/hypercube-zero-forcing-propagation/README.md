@@ -13,6 +13,10 @@ Source: Boris Brimkov, Thomas R. Cameron and Owen Grubbs, [On the forts and rela
 - [Exact low-dimensional census](sims/cube_census22.cpp) `0048ec798110a452285f6c37f25a4463b965a62d`: anchored masks 1,4,330,7,726,160 for d=2,3,4,5; all intervals match proposed endpoint.
 - [Heuristic discovery program](sims/cube_search22.cpp) `fcddf52509a837d7ecce4ff7228a42dc9f788a30`: fixed seed; not an upper-bound proof.
 
+## Higher dimensions and structure
+
+[Extension](im-results/higher-dimensions-parity-agent22.md): minimum seeds attain every time 1..40 in Q7, 1..70 in Q8, and 1..130 in Q9; thus all three also disprove the proposed endpoint. [Exact set-based replay](sims/check_cube_extension22.py) verifies 112 additional masks. Copy lift gives 1..130 for all d>=9. New analytic necessary conditions: parity balance and nonsingularity of every weighted signed-adjacency layer minor for all minimum seeds. Independent companion review pending.
+
 ## Remaining obligations
 
 Obtain two independent persistent-identity reviews of the exact manuscript and certificate; check source typesetting and current priority. Searches on 2026-12-06 found the original preprint and open listings in [MathDB](https://mathdb.com/database?tag=zero-forcing), no earlier solution; this is bounded rather than exhaustive. Exact PT(Q_6) and whether all dimensions have a full interval remain open. The negative candidate resolves the conjunction in C4.4, not the standalone interval property. Investigate delay-amplifying constructions for larger cubes.
