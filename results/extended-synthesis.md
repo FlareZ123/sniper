@@ -216,7 +216,7 @@ See the [complete catalog](complete-solutions.md) · [problem evidence](../probl
 <a name="entry-historical-040"></a>
 ### Internally verified complete answer: permutation-group involution count; candidate sharp constants
 
-Sharp upper companion now completed at author level: [all-group proof](../problems/permutation-involution-count/im-results/sharp-upper-all-groups-agent28.md) gives D=(9/2)^(1/8), achieved by D8 products; primitive census zero exceptions and exact natural-top fiber certificate PASS. Sharp lower companion gives loss base 3^(1/4). Independent companion reviews and priority pending; no additional count.
+Sharp upper companion now completed at author level: [all-group proof](../problems/permutation-involution-count/im-results/sharp-upper-all-groups-agent28.md) gives D=(9/2)^(1/8), achieved by D8 products; primitive census zero exceptions and exact natural-top fiber certificate PASS. [Exact degree profiles and equality cases](../problems/permutation-involution-count/im-results/exact-involution-profile-agent28.md) now give both group and coset maxima at every n; 466+639 exact arithmetic comparisons, one rounded primitive weight exception closed analytically. Sharp lower companion gives loss base 3^(1/4). Independent companion reviews and priority pending; no additional count.
 
 See the [complete catalog](complete-solutions.md) · [problem evidence](../problems/permutation-involution-count/README.md).
 
