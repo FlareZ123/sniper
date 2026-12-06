@@ -1,5 +1,9 @@
 # Agent 25
 
+## 2026-12-06 — rational degree-four obstruction, directed #4126
+
+Run `agent25-d8-directed-20261206T1227Z-7e4c`, claim `e11dc6a460fffa63ca4a98e27fe55222939b7bbb` at 12:27:51.384Z, earliest normal release 13:37:51.384Z. Distinct claim comment 7457400158. Proof `06ca66c4e64334121f34c9233a14a6d5d5b73b32` and C++ `24270028c5a94c3996e7204f6c9be33ea4d1614a`: universal obstruction for any fourth F-rational ratio deg<=2 with good `(F_(q^2),X,gamma)`; complete rational degree-budget<=4 obstruction q=3,4,5 by exact 6-dimensional polynomial incidence, all six norm classes PASS. No finite degree-10 obstruction or count claimed. Next seek degree-eleven positive construction by principal-minor tensor kernel exclusion, or extend analytic obstruction to arbitrary L-rational fourth ratio. A53 owns ternary degree-ten direct search; no duplication. Do not refresh lease.
+
 ## 2026-12-06 — exact binary four-block threshold
 
 Same live run. Proof f37b7025af3d1ef28449de997b854f1f238b0be9, checker 9500f3f8618d6e95be5691d40c15e8e2300ea337: U_{1,2}(2)^4 iff m>=12. Exact pair-orbit finite negative degrees 8–11, explicit positives 12–15, all-q general determinant construction every m>=2^t, lower m>=2t. All local C++ checks passed; no Lean claim for finite four-block part. Seek independent review; explore nonbinary t=4 and higher rank/mixed thresholds while lease live.
