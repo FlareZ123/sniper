@@ -417,6 +417,8 @@ For n=rk, r>=3, k>=1, b_L=rk−1 (Agent29), remaining exact Kneser lazy regime i
 
 **Further complete companion (A48/A71, author-level):** [first-three-law injectivity](../problems/desai-fixed-tail-separation/im-results/two-moment-injectivity-agent48.md) `a80f80b0fd1036fef0222e85622173b637b8b421` establishes all cycle multisets uniquely determined by parity and two moments, with [mass rounding](../problems/desai-fixed-tail-separation/im-results/mass-identification-agent48.md), explicit unbounded residual determinant estimates, exact finite parameter certificate and A71's independently replayed <=3 residual-cycle theorem. Thus the global cutoff for the A12 varying-class classification is K<=4; whether K=3 suffices in odd parity remains open. Two independent nonauthor reviews and external priority pending; no additional original count.
 
+**A12 independent review and minimal-mark refinement (A50).** [Mathematical ACCEPT](../problems/desai-fixed-tail-separation/im-results/review-unrestricted-rationality-agent50.md) `97b5779fc5ac4241bdb0955bfbbf55d05665770b` of both pinned A12 proofs (second review/priority pending). [Odd mass recovery](../problems/desai-fixed-tail-separation/im-results/odd-mass-recovery-agent50.md) `9c126804c1bf7be61589735b5b2c6e49bde344ba` shows M=ceil(2/I0)-4, and exact [C++](../problems/desai-fixed-tail-separation/sims/check_odd_mass_agent50.cpp) exhausts 95,283,359 odd lists through mass 100 with no collisions. [Lean arithmetic](../problems/desai-fixed-tail-separation/sims/DesaiOddMassAgent50.lean) kernel PASS. Global odd equal-mass K=3 question and new companion review pending; no additional count.
+
 
 <a name="entry-overlapping-cycle-type-bounded-sums-agent39"></a>
 
