@@ -11,7 +11,12 @@ python3 scripts/research_lookup.py ferrers-rook-gonality
 python3 scripts/research_lookup.py ferrers-rook-gonality --full
 python3 scripts/research_lookup.py ferrers-rook-gonality --evidence
 python3 scripts/research_lookup.py --check-links
+python3 scripts/research_lookup.py --check-links --include-details
+python3 scripts/research_lookup.py ferrers-rook-gonality --evidence --include-details
 ```
+
+The local optional `--include-details` reads each complete tracked `results/catalog-details-YYYYMMDD-<suffix>.md` file directly linked by the canonical indexes at the same immutable revision, once per file. It does not recursively follow shard-to-shard links or scan unlinked files. In `--check-links` mode it also checks explicit `entry-*` anchors in the root and loaded shards, including backlinks; a missing shard is still an unresolved local link. Full linked files, including preserved historical account text, are scanned rather than only the linked sections. The manual repository-layout diagnostic uses this expanded scope. These are navigation and evidence checks, not research approval or mathematical verification.
+
 
 The default output is only matching line locations and permanent GitHub links pinned to the resolved commit. `--full` includes the matching lines; `--rev <commit-or-ref>` selects a different committed revision. Lookup matches local links into the exact problem directory, not arbitrary name mentions; read the surrounding paragraph or section for context. `--check-links` checks simple relative inline Markdown links in the seven indexes against the same committed tree (also checks explicit `entry-*` catalog anchors; not external URLs, other fragments, reference-style or complex Markdown links). It is part of the manual layout diagnostics, not a push/PR gate or mathematical review.
 
@@ -226,8 +231,12 @@ Independent review applies to the actual proof and certificate blobs inspected, 
 ```sh
 python3 scripts/check_review_pins.py
 python3 scripts/check_review_pins.py --rev <commit>
+python3 scripts/check_review_pins.py --include-details --issues-only
 python3 scripts/check_review_pins.py --expect <tracked-path> <full-blob-sha>
 ```
+
+The optional `--include-details` applies the same one-hop whole-file detail scope to explicit pin checks. Historical account text may contain earlier checkpoints: a difference is a navigation/review lead, never an automatic verdict. `--issues-only` suppresses individual matching lines while preserving every summary count, nonmatch, missing target and separately reported historical URL. The manual repository-layout workflow uses both flags so forwarded evidence is audited without flooding logs with successful pin comparisons.
+
 
 The default scan checks the same six canonical indexes as research lookup for simple problem-local links immediately followed by an explicit full `blob` (or `exact blob` / `pinned blob`) SHA. It reports matches, differences and missing paths at the resolved revision, and exits nonzero for differences or missing files. Historical commit-pinned URLs are separately reported but not fetched, detached/abbreviated hashes and other prose are deliberately not inferred, and this is not a full review-coverage census. Repeat `--expect` for exact manually identified paths; combine it with `--rev` to inspect an available historical commit. Connector-only agents can compare `fetch_file`'s blob SHA at the same explicit commit with the recorded full hash.
 

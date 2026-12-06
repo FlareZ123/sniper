@@ -101,13 +101,34 @@ CATALOG_ANCHOR = re.compile(r'<a name="(entry-[A-Za-z0-9._-]+)"></a>')
 NONCANONICAL_ANCHOR = re.compile(r'<a id="(entry-[A-Za-z0-9._-]+)"></a>')
 CATALOG_FRAGMENT = re.compile(r"entry-[A-Za-z0-9._-]+\Z")
 CATALOGS = frozenset(INDEXES[2:])
+DETAIL_SHARD = re.compile(r"results/catalog-details-[0-9]{8}-[A-Za-z0-9_.-]+\.md\Z")
 
 
-def catalog_anchor_issues(documents: dict[str, str]) -> list[tuple[str, int, str]]:
-    """Check only explicit entry-* anchors in the detailed results catalogs and extended synthesis."""
+def linked_detail_paths(documents: dict[str, str], tracked: set[str]) -> tuple[str, ...]:
+    """Select only directly linked, tracked detail shards; never infer or recurse."""
+    return tuple(sorted({target for source, markdown in documents.items()
+                         if source in INDEXES
+                         for _, target in local_targets(source, markdown)
+                         if DETAIL_SHARD.fullmatch(target) and target in tracked}))
+
+
+def research_documents(rev: str, tracked: set[str], *, include_details: bool = False) -> dict[str, str]:
+    """Load canonical documents and, optionally, complete directly linked shards at one revision."""
+    documents = {p: git("show", f"{rev}:{p}") for p in index_paths(rev)}
+    if include_details:
+        for p in linked_detail_paths(documents, tracked):
+            documents[p] = git("show", f"{rev}:{p}")
+    return documents
+
+
+def catalog_anchor_issues(documents: dict[str, str], *, include_details: bool = False) -> list[tuple[str, int, str]]:
+    """Check explicit entry-* anchors; expanded mode includes root and loaded detail shards."""
+    catalogs = CATALOGS
+    if include_details:
+        catalogs = catalogs | {"results/README.md"} | {p for p in documents if DETAIL_SHARD.fullmatch(p)}
     definitions: dict[tuple[str, str], int] = {}
     issues: list[tuple[str, int, str]] = []
-    for source in sorted(CATALOGS & documents.keys()):
+    for source in sorted(catalogs & documents.keys()):
         for number, line in unfenced_lines(documents[source]):
             for match in NONCANONICAL_ANCHOR.finditer(line):
                 issues.append((source, number, f'noncanonical anchor #{match.group(1)} (use name, not id)'))
@@ -129,7 +150,7 @@ def catalog_anchor_issues(documents: dict[str, str]) -> list[tuple[str, int, str
                     continue
                 resolved = (posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(path.split("?", 1)[0])))
                             if path else source)
-                if resolved in CATALOGS and (resolved, fragment) not in definitions:
+                if resolved in catalogs and (resolved, fragment) not in definitions:
                     issues.append((source, number, f"missing catalog anchor {resolved}#{fragment}"))
     return sorted(issues)
 
@@ -146,6 +167,7 @@ def main() -> int:
     output.add_argument("--full", action="store_true", help="print complete matching lines")
     output.add_argument("--evidence", action="store_true", help="inventory unique linked problem-local evidence, including the problem README")
     parser.add_argument("--check-links", action="store_true", help="audit simple local links and explicit catalog anchors in the research indexes")
+    parser.add_argument("--include-details", action="store_true", help="also read complete tracked detail shards directly linked by the canonical indexes (one hop)")
     args = parser.parse_args()
     if args.check_links == bool(args.slug):
         parser.error("specify exactly one of a problem slug or --check-links")
@@ -158,7 +180,7 @@ def main() -> int:
         paths = set(git("ls-tree", "-r", "--name-only", "-z", rev).split("\0")) - {""}
         if args.slug and not any(p.startswith(f"problems/{args.slug}/") for p in paths):
             parser.error(f"problem directory not tracked at {rev}: {args.slug}")
-        documents = {p: git("show", f"{rev}:{p}") for p in index_paths(rev)}
+        documents = research_documents(rev, paths, include_details=args.include_details)
         if args.evidence:
             problem_readme = f"problems/{args.slug}/README.md"
             if problem_readme in paths:
@@ -166,11 +188,13 @@ def main() -> int:
     except subprocess.CalledProcessError as exc:
         parser.exit(2, f"Unable to read committed indexes: {exc}\n")
     print(f"Revision: {rev}")
+    if args.include_details:
+        print(f"Expanded scope: {sum(bool(DETAIL_SHARD.fullmatch(p)) for p in documents)} directly linked detail shard files; full files, not just linked sections. No recursive shard traversal.")
     if args.check_links:
         missing = audit(documents, paths)
         for source, n, target in missing:
             print(f"{source}:{n}: missing tracked target {target}")
-        anchor_issues = catalog_anchor_issues(documents)
+        anchor_issues = catalog_anchor_issues(documents, include_details=args.include_details)
         for source, n, issue in anchor_issues:
             print(f"{source}:{n}: {issue}")
         print(f"{len(missing)} unresolved simple local links; {len(anchor_issues)} explicit catalog anchor issues. "

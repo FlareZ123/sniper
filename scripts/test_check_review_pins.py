@@ -1,5 +1,5 @@
 import unittest
-from check_review_pins import compare, extract_pins, parse_tree
+from check_review_pins import compare, extract_pins, parse_tree, report_pins
 
 A = "a" * 40
 B = "b" * 40
@@ -29,6 +29,21 @@ class ReviewPinTests(unittest.TestCase):
         self.assertEqual(list(extract_pins("problems/README.md", text)), [
             ("problems/README.md", 1, "problems/a/p q.md", A, "local"),
         ])
+
+    def test_issues_only_keeps_counts_and_nonmatches(self):
+        pins = [
+            ("results/README.md", 1, "problems/a/p.md", A, "local"),
+            ("results/README.md", 2, "problems/a/q.md", A, "local"),
+            ("results/catalog-details-20261206-a.md", 3, "problems/a/missing.md", A, "local"),
+            ("results/catalog-details-20261206-a.md", 4, "historical-url", B, "historical"),
+        ]
+        blobs = {"problems/a/p.md": A, "problems/a/q.md": B}
+        full, concise = [], []
+        self.assertEqual(report_pins(pins, blobs, emit=full.append), 1)
+        self.assertEqual(report_pins(pins, blobs, issues_only=True, emit=concise.append), 1)
+        self.assertEqual(concise, full[1:])
+        self.assertIn("Explicit pin references: 1 match, 1 different, 1 missing, 1 historical", concise)
+        self.assertEqual(report_pins(pins[:1], blobs, issues_only=True, emit=lambda line: None), 0)
 
     def test_tree_and_comparison(self):
         tree = f"100644 blob {A}\tproblems/a/p.md\0" + f"160000 commit {B}\tmodule\0"

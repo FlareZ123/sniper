@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from research_lookup import INDEXES, audit, catalog_anchor_issues, evidence, index_paths, local_targets, lookup
+from research_lookup import INDEXES, audit, catalog_anchor_issues, evidence, index_paths, linked_detail_paths, local_targets, lookup, research_documents
 
 
 class ResearchLookupTests(unittest.TestCase):
@@ -20,6 +20,41 @@ class ResearchLookupTests(unittest.TestCase):
         self.assertEqual(catalog_anchor_issues(docs), [])
         self.assertEqual(lookup("a", "results/extended-synthesis.md", docs["results/extended-synthesis.md"]), [1])
         self.assertEqual(audit(docs, {"results/extended-synthesis.md", "problems/a/proof.md"}), [])
+
+    def test_linked_detail_paths_and_one_hop_loading(self):
+        shard = "results/catalog-details-20261206-a.md"
+        unrelated = "results/catalog-details-20261206-b.md"
+        missing = "results/catalog-details-20261206-missing.md"
+        docs = {
+            "results/README.md": f"[detail]({shard.split('/')[-1]}#entry-a) [again](./{shard.split('/')[-1]})",
+            "results/partial-results.md": f"[missing]({missing.split('/')[-1]})\n```md\n[fenced]({unrelated.split('/')[-1]})\n```",
+            shard: f"[nested]({unrelated.split('/')[-1]})",
+        }
+        self.assertEqual(linked_detail_paths(docs, {shard, unrelated}), (shard,))
+        canonical = {p: docs.get(p, "") for p in INDEXES[:5]}
+        content = canonical | {shard: docs[shard], unrelated: "not reachable"}
+        with patch("research_lookup.index_paths", return_value=INDEXES[:5]), patch(
+            "research_lookup.git", side_effect=lambda *args: content[args[-1].split(":", 1)[1]]
+        ) as git:
+            self.assertEqual(research_documents("rev", set(content)), canonical)
+            loaded = research_documents("rev", set(content), include_details=True)
+            self.assertEqual(loaded, canonical | {shard: docs[shard]})
+            self.assertNotIn(("show", f"rev:{unrelated}"), [c.args for c in git.call_args_list])
+            self.assertIn(("results/partial-results.md", 1, missing), audit(loaded, set(content)))
+
+    def test_expanded_anchor_scope_and_backlinks(self):
+        shard = "results/catalog-details-20261206-a.md"
+        docs = {
+            "results/README.md": '<a name="entry-root"></a> [ok](catalog-details-20261206-a.md#entry-a) [bad](catalog-details-20261206-a.md#entry-absent)',
+            shard: '<a name="entry-a"></a>\n[back](README.md#entry-root)\n[broken](README.md#entry-missing)\n<a id="entry-wrong"></a>\n<a name="entry-a"></a>',
+        }
+        self.assertEqual(catalog_anchor_issues(docs), [])
+        self.assertEqual(catalog_anchor_issues(docs, include_details=True), [
+            ("results/README.md", 1, f"missing catalog anchor {shard}#entry-absent"),
+            (shard, 3, "missing catalog anchor results/README.md#entry-missing"),
+            (shard, 4, "noncanonical anchor #entry-wrong (use name, not id)"),
+            (shard, 5, "duplicate anchor #entry-a (first at line 1)"),
+        ])
 
     def test_exact_slug_and_deduplication(self):
         doc = "\n".join([

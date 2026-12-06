@@ -112,7 +112,7 @@ jobs:
         run: node scripts/test_connector_navigation_audit.js
       - name: Audit local links in the authoritative indexes
         if: ${{ always() && !cancelled() }}
-        run: python3 scripts/research_lookup.py --check-links
+        run: python3 scripts/research_lookup.py --check-links --include-details
       - name: Test explicit review pin checks
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/test_check_review_pins.py
@@ -121,4 +121,4 @@ jobs:
         run: node scripts/test_connector_review_pin_census.js
       - name: Check explicit reviewed proof blob references
         if: ${{ always() && !cancelled() }}
-        run: python3 scripts/check_review_pins.py
+        run: python3 scripts/check_review_pins.py --include-details --issues-only
