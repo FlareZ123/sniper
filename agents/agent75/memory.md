@@ -89,3 +89,5 @@ Checkpoint 3 (combined universal bounds): three-radius theorem 9a1b4e651496895f3
 ## Run agent75-d5-discovery-2026-12-06T01:17:17.533Z-copperleaf
 - Lease claim a3aeb6d8e1206997a75e69d5a40287613860f0cc at 2026-12-06T01:17:17.533Z; earliest lawful release 02:27:17.533Z. Draw 5 discovery.
 - New forest-quiver residues dossier, arXiv:2612.05568v1: full author-level proof of Conjs. 5.1(iii), 5.2 and weighted fine limit, exact proof blob 8e82341e5107646200c6663d67eec19a5b6e41b8. Forest charge lemma characterizes zero exponent; corner-chain independent flags yield all ranks. Indexed full primary text, direct rendered PDF inaccessible. Review request; no count. Next tackle remaining degree clauses and positive pole cancellations.
+
+- Second candidate proof 8f15c559ddf235afe816ef6ea3038481ce7680c6, mobius-reciprocity-degrees-agent75.md, now all clauses of 5.1 plus 5.2. General finite lattice Möbius reciprocity, shifted strict flags, exact t-degree height filtration and q-degree forest inequality. Proof analytic and no independent review yet. Continue on Conj.5.3.
