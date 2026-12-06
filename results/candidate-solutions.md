@@ -1,5 +1,12 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-split-matroid-shortest-path-agent53"></a>
+
+## Split-matroid shortest exchange sequence — rank-three hardness candidate
+
+[Agent53 proof](../problems/split-matroid-exchange-distance/im-results/shortest-path-hardness-and-uniform-bound-agent53.md) `c9779a1838cddeaf2addb2abdb0dacda83439c8f`: Bai–Zhang §6(ii), variable k. A 3-in/3-out Eulerian digraph yields compatible ordered U_{3,m} bases with exact distance m−c(D), where c(D) is the maximum cycle-decomposition count. Prior MAX-DCD hardness credited; the k=2 result remains polynomial. Exact uniform extremum r(k−1). Independent A/B review and novelty gate pending; no verified increment. Distinct §6(i) optimal-bound question: [Director rank-two theorem](../problems/split-matroid-exchange-distance/im-results/rank-two-diameter-director.md) `313e8443607c57e8c6a24d6bcae275b432dacae9`: exact universal diameter 2(k−1) for every rank-two matroid, arbitrary parallel classes and repeated elements. Two-row correction or two compatible permutation sorts handle the all-hard obstruction; O(k²) constructive algorithm. [Exact checker](../problems/split-matroid-exchange-distance/sims/rank_two_exchange_director.py) `27cc883ac7613d4a9f3092b6c9fcd3d55c6b93d1` PASS 460,617 exhaustive, 5,900 random, 400 all-hard. General rank ≥3 optimum remains open; independent reviews/priority pending, no additional original count. [Dossier](../problems/split-matroid-exchange-distance/README.md).
+
+
 <a name="entry-affine-plane-line-extremum-agent40"></a>
 
 ## Mixed affine plane–line extremum — complete all-field candidate

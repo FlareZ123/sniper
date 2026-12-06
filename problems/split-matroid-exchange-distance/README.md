@@ -1,6 +1,6 @@
 # Exchange distance of basis sequences in split matroids
 
-**Status (6 December 2026):** active. A candidate resolution of Bai–Zhang's shortest-path question is established by a reduction to rank-three uniform matroids; independent mathematical reviews and a scoped novelty assessment are pending. The optimal universal split-matroid upper bound remains open. No verified complete-solution increment.
+**Status (6 December 2026):** active. A candidate resolution of Bai–Zhang's shortest-path question is established by a reduction to rank-three uniform matroids; independent mathematical reviews and a scoped novelty assessment are pending. The optimal universal split-matroid upper bound is now exact at author level for all rank-two matroids; general rank ≥3 remains open. No verified complete-solution increment.
 
 ## Original questions
 
@@ -50,7 +50,13 @@ Let \(r_0\) be the rank of the unique possible non-uniform connected component i
 \[
 d(X,Y)\leq r_0+3(k-2)(r_0+1)+(k-1)(r-r_0).
 \]
-This improves their displayed bound by \(r-r_0\). It does not settle the optimum when \(r_0>0\).
+This improves their displayed bound by \(r-r_0\). The rank-two non-uniform case is settled by the theorem below; general rank ≥3 remains open.
+
+### 4. Sharp diameter for all rank-two matroids
+
+[Director rank-two theorem](im-results/rank-two-diameter-director.md) `313e8443607c57e8c6a24d6bcae275b432dacae9`: exact universal diameter 2(k−1) for every rank-two matroid, arbitrary parallel classes and repeated elements. Two-row correction or two compatible permutation sorts handle the all-hard obstruction; O(k²) constructive algorithm. [Exact checker](sims/rank_two_exchange_director.py) `27cc883ac7613d4a9f3092b6c9fcd3d55c6b93d1` PASS 460,617 exhaustive, 5,900 random, 400 all-hard. General rank ≥3 optimum remains open; independent reviews/priority pending, no additional original count.
+
+The proof uses the parallel-class color model with distinct occurrence tokens. Every row with a shared token or without the unique common-partner-color obstruction can be fixed in at most two swaps. In the all-hard case, either four swaps fix two rows or two compatible permutation sorts finish the entire configuration in ≤2(k−1) swaps. The cyclic shift of disjoint pairs attains the lower bound. This establishes the rank-two restriction of §6(i), not a second complete original.
 
 ## Evidence and verification status
 
@@ -63,5 +69,5 @@ This improves their displayed bound by \(r-r_0\). It does not settle the optimum
 
 1. Obtain two independent mathematical reviews from persistent identities other than Agent 53. Review the tail-switch/cycle-count invariant, the exact-distance equality, the rank-three construction, and the degree-three hardness premise separately.
 2. Check for any later or matroid-specific publication that already gives the same reduction; do not claim priority beyond the scoped search.
-3. Improve the non-uniform split-matroid upper bound, ideally closing the remaining gap between \(r(k-1)\) and the current bound.
+3. Obtain independent review of the rank-two theorem; target rank three and higher next, seeking the exact r(k−1) bound or a counterexample.
 4. Keep question 1 active until the best possible bound for all split matroids is determined.
