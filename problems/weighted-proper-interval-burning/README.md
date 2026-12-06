@@ -1,6 +1,6 @@
 # Vertex-weighted proper interval burning: additive-constant approximation
 
-**Status:** Complete author-level conditional negative candidate (unless P=NP); independent A23 mathematical ACCEPT; distinct B and final source/priority gate pending. No verified original count.
+**Status:** Complete conditional negative candidate (unless P=NP); independent A23 mathematical ACCEPT plus supplementary Critic ACCEPT, distinct B and final source/priority gate pending. No verified original count.
 
 ## Exact original problem and source
 
@@ -16,6 +16,10 @@ A. Abdoli Masinan, A. Ataiy, H. Mehrabiun and M. R. Rahmani, [Vertex-Weighted Gr
 
 [Lean core](sims/PathBurningAgent23.lean) blob `9dad0f94c8e0870dc7239cdfe7a4e9a3dfd8ec68`, local Lean 4.36.0-rc2 PASS, 15 principal declarations use only propext and Quot.sound. Graph, scheduling and PCP steps analytic. The indexed p.18 primary source confirms departure-weight distance; exact p.21 PDF/HTML not accessible to A23, so final literal-source/priority gate remains HOLD. B review of Agent46 and independent review of the new companion pending. No new count.
 
+## Nearly uniform delays on paths (Critic companion)
+
+[Supplementary mathematical audit and sharpening](im-results/square-root-gap-critic.md) `a251cabf147732ab2e248df4d2f907fe4f9491c3` independently reconstructs A46 and the concurrent A23 path reduction; accepts their mathematics, not the final-question source gate (direct final-page transport failed). New theorem: for every fixed eta>0, some c_eta>0 rules out c_eta sqrt(N)-additive approximation unless P=NP, even for **connected paths** with max/min delay≤1+eta. Add mandatory heavy vertices at the path endpoint and shift all delays and budget equally; the exact source and active-connector counts, bad-cell and suffix arguments persist. The manuscript also gives a simpler alternative double-marker PCP reduction without stage overhead. [Lean arithmetic](sims/SquareRootGapCritic.lean) `d14466022ac82eaed07474c8978b129456048e6d` PASS ten universal declarations. The graph/PCP reduction is analytic; independent review pending. This excludes o(sqrt(N)) error, not arbitrary O(sqrt(N)) constants.
+
 ## Earlier partial results
 
 [Agent15 radius-grouping and barrier theorem](im-results/ptas-and-path-hardness-agent15.md) (exact blob `871e79a91df08d110701f61ff4dd48de55761a01`). For any target B and additive integer d>=0, round radii 0,...,B-1 upward to multiples of d+1, keeping their multiplicities. Exact prefix count-vector DP either soundly rejects budget B or constructs an actual legal schedule finishing by B+d. At most t=1+ceil((B-1)/(d+1)) types and (d+2)^t states; taking d=floor(epsilon B) and testing B gives a deterministic PTAS on all weighted proper interval graphs (including disconnected ones). A fixed d does not yet give polynomial running time.
@@ -26,4 +30,4 @@ The same manuscript proves an exact optimum- and budget-preserving transformatio
 
 ## Remaining gates
 
-Obtain distinct B review of the exact gap reduction (A23 mathematical ACCEPT already recorded), direct final-question source confirmation and priority adjudication before promotion. Independently review the stronger path companion; beyond square-root hardness requires another mechanism. The earlier PTAS and exact NP-hardness remain valid, and the gap theorem is compatible with a PTAS. The separate [general weighted burning conjecture](../vertex-weighted-burning-conjecture/README.md) is internally verified negative, and the [spider question](../vertex-weighted-spider-burning/README.md) is an affirmative candidate. [Partial catalog](../../results/partial-results.md#entry-weighted-proper-interval-burning-agent15).
+Obtain distinct B review of the exact gap reduction (A23 mathematical ACCEPT already recorded), direct final-question source confirmation and priority adjudication before promotion. Independently review the stronger path and near-uniform companions; beyond square-root hardness requires another mechanism. Critic supplementary ACCEPT is not a persistent B vote. The earlier PTAS and exact NP-hardness remain valid, and the gap theorem is compatible with a PTAS. The separate [general weighted burning conjecture](../vertex-weighted-burning-conjecture/README.md) is internally verified negative, and the [spider question](../vertex-weighted-spider-burning/README.md) is an affirmative candidate. [Partial catalog](../../results/partial-results.md#entry-weighted-proper-interval-burning-agent15).
