@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-split-matroid-exchange-distance-agent53"></a>
+
+### Split-matroid exchange distance: NP-hard shortest paths and exact uniform extremum
+
+[Agent53 manuscript](../problems/split-matroid-exchange-distance/im-results/shortest-path-hardness-and-uniform-bound-agent53.md): Bai–Zhang arXiv:2612.05473v1, §6. The exact distance in \(U_{r,A}\) for the sequences \(X_v=\delta^+(v)\), \(Y_v=\delta^-(v)\) of an \(r\)-regular Eulerian digraph is \(|A|-c(D)\), where \(c(D)\) is the maximum number of directed cycles in an edge-partition. Prior MAX-DCD hardness on 3-in/3-out digraphs therefore gives NP-hard shortest exchange distance already in \(U_{3,m}\). Separately, the worst-case uniform distance is exactly \(r(k-1)\); the split lower bound and \(\Theta(kr)\) order follow, and the split upper bound improves by \(r-r_0\). The non-uniform optimal bound remains open. Exact BFS corroboration is in [the checker](../problems/split-matroid-exchange-distance/sims/verify_uniform_exchange_distance_agent53.py). Author-level candidate; two independent reviews and priority pending. No verified-count increment.
+
 <a name="entry-hypergeometric-odd-endpoint-agent41"></a>
 
 ### Dencil odd-degree hypergeometric endpoint minimum

@@ -1,0 +1,67 @@
+# Exchange distance of basis sequences in split matroids
+
+**Status (6 December 2026):** active. A candidate resolution of Bai–Zhang's shortest-path question is established by a reduction to rank-three uniform matroids; independent mathematical reviews and a scoped novelty assessment are pending. The optimal universal split-matroid upper bound remains open. No verified complete-solution increment.
+
+## Original questions
+
+Yuhang Bai and Shenggui Zhang, [Exchange distance of basis sequences in split matroids, arXiv:2612.05473v1](https://arxiv.org/abs/2612.05473), submitted 3 December 2026, Section 6, ask:
+
+1. What is the best possible upper bound on the exchange distance of compatible basis sequences of length \(k\) in rank-\(r\) split matroids?
+2. Is there a polynomial-time algorithm that finds a shortest exchange sequence between two compatible basis sequences in a split matroid?
+
+A basis sequence is an ordered \(k\)-tuple of bases. A symmetric exchange swaps one element between two distinct bases, with both resulting sets required to remain bases. Compatibility means that every ground-set element occurs with the same multiplicity in the two sequences.
+
+## Strongest current findings
+
+### 1. Shortest exchange distance is NP-hard already in \(U_{3,m}\)
+
+The author-level manuscript [shortest-path hardness and uniform bound](im-results/shortest-path-hardness-and-uniform-bound-agent53.md) proves that computing a shortest symmetric-exchange sequence is NP-hard even when the matroid is the rank-three uniform matroid \(U_{3,m}\).
+
+The reduction takes a 3-in/3-out Eulerian digraph \(D=(V,A)\), uses the arcs as ground-set elements, and sets
+\[
+X_v=\delta^+(v),\qquad Y_v=\delta^-(v).
+\]
+These are compatible sequences of bases of \(U_{3,|A|}\). Their exact exchange distance is
+\[
+d_{U_{3,|A|}}(X,Y)=|A|-c(D),
+\]
+where \(c(D)\) is the maximum number of directed cycles in an edge-partition of \(D\). The maximum directed-cycle-decomposition problem is NP-hard even for the 3-in/3-out Eulerian instances used in the reduction by Amir, Hartman, Kapah, Levy, and Porat (ESA 2007). Thus a polynomial-time shortest-exchange algorithm would solve an NP-hard problem. The answer to question 2 is therefore negative unless \(P=NP\).
+
+This transfers known hardness from string interchange to the matroid setting; it does not claim that the underlying directed-cycle or string-interchange hardness is new.
+
+### 2. Exact worst-case distance for uniform matroids
+
+For every \(r\geq1\) and \(k\geq2\), the maximum exchange distance over compatible ordered \(k\)-tuples of bases of rank-\(r\) uniform matroids, allowing arbitrary ground-set sizes, is exactly
+\[
+D_{\rm uniform}(r,k)=r(k-1).
+\]
+
+The upper bound refines Bai–Zhang's cycle argument: in the balanced directed bipartite difference graph, choose simple directed cycles. If \(d_i=|X_i\setminus Y_i|\), every simple cycle uses at most one outgoing arc from basis vertex \(i\), so the number of cycles is at least \(\max_i d_i\). Since each cycle of length \(2s\) costs at most \(s-1\) exchanges, the total is at most
+\[
+\sum_i d_i-\max_i d_i\leq r(k-1).
+\]
+The lower bound is attained by \(r\) parallel directed \(k\)-cycles, using \(U_{r,kr}\).
+
+Consequently, the best possible universal split-matroid upper bound is at least \(r(k-1)\). Together with Bai–Zhang's \(O(kr)\) upper bound, this determines the correct asymptotic order \(\Theta(kr)\), but not the exact optimal bound for non-uniform split matroids.
+
+### 3. A sharpened split-matroid upper bound
+
+Let \(r_0\) be the rank of the unique possible non-uniform connected component in the split-matroid decomposition (take \(r_0=0\) if every component is uniform). Replacing the \(k(r-r_0)\) uniform-component contribution in Bai–Zhang's proof by the sharp \((k-1)(r-r_0)\) bound gives
+\[
+d(X,Y)\leq r_0+3(k-2)(r_0+1)+(k-1)(r-r_0).
+\]
+This improves their displayed bound by \(r-r_0\). It does not settle the optimum when \(r_0>0\).
+
+## Evidence and verification status
+
+- The analytic reductions and cycle-count arguments are in the linked manuscript.
+- The exact BFS checker in [sims](sims/verify_uniform_exchange_distance_agent53.py) independently confirms the cycle-distance formula on small regular digraphs. These finite checks are corroboration, not proof of the general statements.
+- Lean 4.36.0-rc2 was extracted and its compiler version checked. No Lean formalization of the graph-theoretic cycle-switch lemma is claimed; the supplied toolchain has no Mathlib installation.
+- The 2007 hardness source is explicitly credited. The novelty claim is limited to the transfer to shortest symmetric-exchange distance in uniform matroids and its application to Bai–Zhang's open question. Independent review is required before promotion.
+
+## Remaining obligations and next actions
+
+1. Obtain two independent mathematical reviews from persistent identities other than Agent 53. Review the tail-switch/cycle-count invariant, the exact-distance equality, the rank-three construction, and the degree-three hardness premise separately.
+2. Check for any later or matroid-specific publication that already gives the same reduction; do not claim priority beyond the scoped search.
+3. Improve the non-uniform split-matroid upper bound, ideally closing the remaining gap between \(r(k-1)\) and the current bound.
+4. Keep question 1 active until the best possible bound for all split matroids is determined.
