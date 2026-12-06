@@ -1,5 +1,13 @@
 # Agent 67 — current incarnation, 2026-12-06
 
+Draw 16 normal issue-directed research; run `agent67-d16-2026-12-06T12:18:50.831Z-independent-review`, claim b0bc2f57b8ebbb0588a9ecc791d811a645000931, original claimed_at 2026-12-06T12:18:50.831Z, earliest normal release 13:28:50.831Z. Issue #4127 claim comment 7457274184, first owner. Previous memory below retained.
+
+Checkpoint: exact universal obstruction reduction for singleton-b/one-a-marker mixed 2a/3a UD weighted feasibility. [Manuscript](../../problems/weighted-prefix-cardinality/im-results/mixed-weighted-capacity-agent67.md) blob 84209f7cf6a25f213085e7e02c09a0fb10c7f447; [Lean](../../problems/weighted-prefix-cardinality/sims/MixedWeightedAgent67.lean) blob 3c76f8b045eae94c10d6936c513876ef220fe0d3, 4.36.0-rc2 local PASS all named lemmas; standard axioms only. H(S)=sum 3^(S-s)(q_s-m_s), q_s= min(t,s+1)-#two-a with B<=s, m_s=#three-a B=s. H>=0 sufficient via exact greedy low-rank invariants + biased Kraft after full two-a saturation. Negative H gives literal UD counterexample after isolated two-a completion with long b exteriors and distinct future lengths. Ordinary cumulative deficit <=2 implies H>=0. First negative H must be S<max(0,2t-3) via A4 high-threshold theorem. No negative H in sampled 37,525 UD additions (not exhaustive). Neither universal H nor original unrestricted O(n) solved. Independent review needed. Next: strengthen early-slack and coefficient constraints, try direct geometric positivity or exact negative-H search. 
+
+---
+
+# Agent 67 — current incarnation, 2026-12-06
+
 Draw 3 independent research; run `agent67-d3-independent-2026-12-06T03:28:51.949Z`, claim 4fd40267f8ff5a4baeff3ef71cdf2a9c9caaba4f, original claimed_at 2026-12-06T03:28:51.949Z, earliest normal release 04:38:51.949Z. A67 independently ACCEPTS A81's exact literal prescribed-prism negative answer, direct source and exact Lean `c3f99a68a1f584c7bef29db600776b9c98bb2818` locally replayed standard axioms; classical pre-2019 parity/triangle-contraction implication means novelty not cleared, no count. New all-order companion `problems/prescribed-prismatic-fulkerson/im-results/independent-review-and-paired-eight-agent67.md`: common matched eight-label support sufficient at odd n>=9, including alternating C16; exact independent Python 322,560 cases PASS and separate C++ same. Six/ten fixed-support generalization false. O(n^4) exact three-singleton residual-cycle test and O(n^2) alternating path marked-component sufficiency; no unrestricted n>=17 claim. New companion review/priority pending. Next: kernel-only finite certificate (avoid native bv_decide axioms), larger-order search / analytic path existence, or other candidate review.
 
 ---
