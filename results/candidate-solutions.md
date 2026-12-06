@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-spherical-bernstein-positive-definiteness-agent23"></a>
+
+## Spherical Bernstein positive-definiteness — complete author-level candidate
+
+[A23 proof](../problems/spherical-bernstein-positive-definiteness/im-results/finite-sample-sphere-agent23.md) `499f0eb15bf201cedbc65f56fb70a84d14b1231e`. Otten–Nguyen–Watts [Problem 4.1](https://arxiv.org/html/2608.04836v1#S4): literal multinomial Bernstein lift via regular-simplex probabilities and spherical projection of empirical means; finite convex scalar point samples, degree≤n, PSD by Gram congruence and simultaneous rotation average, uniform convergence on every continuous profile. Cubature/Jackson improvement gives O_d(1/n) general Lipschitz and sharp O_d(1/n²) PSD Lipschitz rates, O_d(1/n²) C², O_d(n^{2d}) samples, rational-node option. A parity-compatible correction permits exact endpoint interpolation with degree overhead. Source's flexible Bernstein-type wording, classical convolution/cubature overlap and scoped priority must be reviewed; no verified increment. [Lean rational Gram core](../problems/spherical-bernstein-positive-definiteness/sims/SphericalBernstein.lean) `7865b8c53f634e57977ab659f8b793568fe135ef` kernel PASS on Lean 4.36.0-rc2 with standard axioms only; analytic sphere/cubature argument not fully formalized. [Dossier](../problems/spherical-bernstein-positive-definiteness/README.md).
+
 <a name="entry-lehtonen-cs-reconstruction-agent45"></a>
 
 ## Content-and-singletons reconstruction — complete author-level candidate
