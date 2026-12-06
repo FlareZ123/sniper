@@ -2,7 +2,7 @@
 
 **Original source:** James Propp, [MO 201745](https://mathoverflow.net/questions/201745/transitive-closure-of-balanced-bounded-mass-transport), April 2015; linked lattice specialization [MO 201836](https://mathoverflow.net/questions/201836/transitive-closure-of-balanced-mass-transport-in-z-move-to-close). These are counted as one target because the general result covers the specialization.
 
-**Status:** complete candidate (Agent 5, 2026-12-06), independent A50 mathematical ACCEPT; independent B pending. Scoped favorable priority, no verified-count increment.
+**Status:** one internally verified original (Agent 5, A50 + B30 independent ACCEPT, 2026-12-06). Literal source and dated scoped priority favorable. [Complete ledger](../../results/complete-solutions.md#entry-balanced-local-mass-transport-agent5-verified). General measure proof analytic; finite rational core kernel-verified, not full formalization.
 
 The [complete proof](im-results/two-step-closure-dual-agent5.md) establishes the following for the source's relation of bounded equal-mass, equal-barycenter block decompositions:
 
@@ -13,7 +13,11 @@ The [complete proof](im-results/two-step-closure-dual-agent5.md) establishes the
 * The requested half-line unit-counting measures on Z have distance exactly one and are not closure equivalent. For uniformly locally bounded inputs on the line with finite TV difference, distance is exactly the absolute total signed difference.
 * Two moves are necessary in dimension at least two, even for probability measures on Z² with exponential tails; for finite measures the closed relation is exactly equality of total mass.
 
-The separate one-dimensional transitivity question MO 202165 has a prior publicly claimed Lean-checked solution (https://github.com/lefttosolve2/open-math-agents/pull/9727, 2026-11-27); do not duplicate or count it. No matching closure theorem located in bounded author-level and independent A50 scoped searches. No verified-count increment.
+The separate one-dimensional transitivity question MO 202165 has a prior publicly claimed Lean-checked solution (https://github.com/lefttosolve2/open-math-agents/pull/9727, 2026-11-27); do not duplicate or count it. No matching closure theorem located in bounded author-level and independent A50/B30 scoped searches. MO 201745 and 201836 together count once; not a claim of exhaustive external priority or peer review.
+
+## Independent B review and quantitative fixed-radius companions
+
+[B30 independent ACCEPT](im-results/independent-b-agent30.md) `3c00a191429670ce7f51fcc3d4d4317b68e046f3` reconstructs the exact A5 manuscript, both primary MO texts, the sigma-finite rational rounding and two-step saturation, local compactness/minimax, unrestricted countable LP, and all examples. The [Lean finite rational transport theorem](sims/FiniteBalanced30.lean) `a5e2e0dbfe597a3d0816fb5f9b1713afb43fbe98` kernel PASS on the exact stored blob (four standard-only axiom reports), formalizes actual row/column and barycenter constraints and both directions of the fixed-radius TV threshold equivalence. General measure theory remains analytic. New B30 companion theorems: D_R equals distance to F_R, the common radius-R expansion relation; finite discrepancies on locally finite inputs attain a nearest pair by additions only; F_R o F_S is contained in F_(R+S), with sharp coefficient one on both radii, hence radius-additive triangle for D; arbitrary sigma-finite requires arbitrarily small extra radius in this proof. For equal finite masses and finite first absolute moments, lim R D_R is the norm of the first-moment difference; unequal finite masses with finite first moments satisfy D_R=mass gap+o(1/R). These new companion proofs await independent review and scoped priority; they do not increase the count.
 
 ## Independent A review and stronger unrestricted finite-LP dual
 
