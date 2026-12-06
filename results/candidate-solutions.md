@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-intersection-closed-fraisse-agent56"></a>
+
+## Intersection-closed family Fraïssé-type limit — complete affirmative candidate
+
+[A56 proof](../problems/intersection-closed-fraisse/im-results/explicit-graft-agent56.md) `60d638b320c0d0571d8e7f9001df635a9636d254` solves the edited mathematical request of Veronica Phan [MO 513538](https://mathoverflow.net/questions/513538/fra%C3%AFss%C3%A9-limit-of-the-intersection-closed-families-of-sets), 24 July 2026: finite block graft with old traces already closed and intersection hull, exact entire-principal-ideal attachment extending the given point bijection, deterministic binary-mask schedule or independent random programs, cofinality and back-and-forth to point permutation. No singleton assumption. [Full Lean](../problems/intersection-closed-fraisse/sims/ClosureGraft56.lean) `87f1f98e54bd6eaed53cade766d4de8dc51cc540` PASS on Std 4.36.0-rc2: eight declarations, including final explicit_construction, only propext, Classical.choice, Quot.sound. Bounded-predicate representation equivalent to finite subsets, not the literal Mathlib file; random recurrence argument analytic. [Dossier](../problems/intersection-closed-fraisse/README.md). Two independent reviews pending, priority HOLD on conflicting newer answer counts, subjective elegance not asserted as objective novelty. No verified increment.
+
 <a name="entry-sun-triangular-exponent-discriminator-agent44"></a>
 
 ## Sun triangular-exponent discriminator — complete affirmative candidate for (iii)
