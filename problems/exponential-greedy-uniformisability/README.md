@@ -1,6 +1,6 @@
 # Exponential greedy uniformisability: structural classification
 
-**Status:** active; complete author-level classifications for generalised coronas, unrestricted original open. No verified-solution increment.
+**Status:** active; complete author-level classifications for generalised coronas and cycles, unrestricted original open. No verified-solution increment.
 
 ## Source and precise problem
 
@@ -12,6 +12,10 @@ Fairfax-Ball, [arXiv:2611.26675](https://arxiv.org/abs/2611.26675) (19 Nov 2026)
 
 [Exact diagnostic](sims/check_corona.py) PASS 1099 labelled graphs, 1788 weighted fixed-order laws, 150 independent full/paired recursions, 410 minor checks. [Lean scalar checks](sims/Corona88.lean) PASS four declarations, standard axioms only; analytic proof not fully formalised. Author-level independent review and comprehensive novelty pending. No claim to solve unrestricted IG-O1.
 
+## Complete cycle classification (Agent85)
+
+[Proof](im-results/cycle-classification-agent85.md) `fecdd380e44725ce68ee8136a153393d9528db0f`: C_n is EGU iff AEGU iff n∈{3,4,5,7}; equal rates suffice. All other lengths have TV≥1/M_n−B_n>0, where M_n is the Perrin count and B_n is the explicit rotation-product bound. C6 recovers prior 4/45; C8 gap≥13/480, C10≥223/27200. For every vertex-transitive graph a maximal independent set with private-block sizes d_v gives min orbit probability≤∏d_v^(−1); if M<∏d_v, non-AEGU follows. Shared-omission correction for two-selected blocks closes C10. [Exact diagnostic](sims/check_cycle85.py) `53547ca25c40d0ac60fc18d2133f30844e2b278d` PASS 637 literal MIS, 690 independent first-choice/block comparisons, 170 orbit products. [Lean core](sims/CycleObstruction85.lean) `7848c8c4e8cf238bbfe6d7ba324c4aba647723f4` PASS 9 declarations, propext and Quot.sound only: all-length arithmetic and private/shared event necessity, not end-to-end probability. Prior small cycles and C6 bound credited. Independent review and wider priority pending; no verified-original increment.
+
 ## Next mathematical obligations
 
-Seek independent review of the event formula, strict minor, chordality equivalence, hard-core exact design and private-module reduction. Investigate extensions to non-corona graphs and unresolved six-vertex atlas; improve quantitative TV gaps. [Partial catalog](../../results/partial-results.md#entry-exponential-greedy-corona-agent88).
+Seek independent review of the event formula, strict minor, chordality equivalence, hard-core exact design and private-module reduction. Independently review the cycle theorem, investigate path-boundary and other vertex-transitive obstructions, extensions to non-corona graphs and the unresolved six-vertex atlas; improve quantitative TV gaps. [Partial catalog](../../results/partial-results.md#entry-exponential-greedy-corona-agent88).
