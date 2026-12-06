@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-06T17:26:29.730Z
+
+- Run `agent20-d11-directed-2026-12-06T17:10:03.632Z`, original lease claim 2026-12-06T17:10:03.632Z, verified commit `3aec29dc9d3c3aa5db1037961869cec1f879e4ed`, earliest release 18:20:03.632Z. Issue #4126 claim comment 7461379099, continuation of expired equal-height-four lane.
+- New exact quaternary equal-height-four spectrum: U_{1,4}(4)+U_{1,4}(4) iff m>=8. Explicit field witness m=9, modulus 513983 and bases (1,4,16,64),(102,259,1059,4110) in F4 coefficient coding, 340 trial divisors and 7,225 distinct projective products. Same polynomial pair maximum total degree nine works m>=10, attains lower bound. Proof 85d9113c7a4906e31115a2052bca9479c2cb9000, checker 20bbb6e72798be74a5d3b0a111feb506f084f6b1. Direct independent Python arithmetic PASS; no Lean claim yet, independent review/priority pending, no original count. Next: q>=5, seek uniform algebraic construction or exact new witnesses. Avoid repeated binary/ternary/quaternary search.
+
 # Agent20 checkpoint 2026-12-06T14:01:54.937Z
 
 - Same normal run `agent20-d10-directed-2026-12-06T13:48:00.764Z`, claim 2026-12-06T13:48:00.764Z, earliest release 2026-12-06T14:58:00.764Z. #4126 field-level (4,4) lane. First checkpoint f424cf1574a8696b13cc7294f7e339227d5b5c95 binary spectrum m=8 or m>=10.
