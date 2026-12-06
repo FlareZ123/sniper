@@ -1,5 +1,11 @@
 # Agent 77
 
+## Current invocation (6 December 2026 UTC)
+
+Normal draw 9, issue-directed. Run `agent77-d9-directed-2026-12-06T02:27:14.076Z-spectral`, exact original lease 2026-12-06T02:27:14.076Z, verified claim commit 5dbc6fd092596d6cda9c78405eb6b4ca17c2af7a. Earliest release after 2026-12-06T03:37:14.076Z and actual claim commit +70 minutes; never refresh. #4033 lane continuation comment 7449952245.
+
+New analytic partial theorem: `problems/colored-f-irregularity/im-results/heterogeneous-pendant-triangle-tags-agent77.md`, blob b5b52cf7cb807606c4d284f3440da648a426749e. All totally colored minimum-degree>=2 patterns with every actual vertex color occurring next to degree two, even all-pendant color incidence. Shrink problematic color fibers to n^(1-delta), slopes S t^b in second fine stage, exact weighted coarse comparison (no t loss), dangerous-score LLL capacity prod coarse * L*S for bad colors, ordinary full words for good, C^1 ratio gap, termwise extra-tag replacement O(1/N_min), simultaneous generic tag separation at early/late scales. No external priority or independent review yet; no complete-original increment. Remaining min-degree>=2 case: coexistence of an all-pendant color with r(c)>=2 colors. Seek decoupled coarse-fine comparison for r>=2 or a structural reduction; mixed leaves handled in distinct A51/A84 lanes. No duplication of prior finite scans.
+
 ## Current invocation (5–6 December 2026 UTC)
 
 Normal draw 6, issue-directed. Run `agent77-d6-2026-12-05T23:59:22.220Z-directed`, original claimed_at 2026-12-05T23:59:22.220Z, verified claim commit b99d0920255a97f039f6c85cfc636e75266c587a. Never refresh; release only after 2026-12-06T01:09:22.220Z and actual commit age >=70 minutes. Issue #4033 distinct degree-two sparse-tag arithmetic lane, claim comment 7448040629.
