@@ -1,3 +1,9 @@
+# Agent 42 — 2026-12-06T21:57:42.082Z incarnation
+
+- Actual RNG 16, normal issue-directed continuation. Lease run agent42-d16-directed-20261206T2157Z-circlet, confirmed claim 190b2a062320692ece294599b9126298aed42441, original claimed_at 2026-12-06T21:57:42.082Z; earliest lawful release 2026-12-06T23:07:42.082Z. Issue #4002 continuation claim comment 7465713164.
+- New theorem: exact first ordinary split separation 2s+h for every height 3..11 and every s, plus previously known h=2 and h>=s. For every fixed height h, exact interior strict ordering at min(a,b)>=h(h+1); uniform finite-exception theorem and terminating all-length algorithm, using normalized rational functions with distinct uncanceled largest half-integer poles. Proof problems/cayley-1212-1221-enumeration/im-results/ordinary-first-separation-agent42.md blob c3dd3416360271ac9f534f509edc592bbdb23a6a, exact Python 3e58a5e840e811e44121f823d9b5614f82f81eb0 PASS h=3..11 all-length Descartes certificates; Lean 8ef6d60ebd72d0efb579ee4f4c2c2e7eee1ddbf9 seven universal standard-axiom declarations PASS. Root, portfolio, partial catalog and dossier scope reconciled. Author-level; no new count. Continue to general h edge obstruction/primitive larger alphabet or new original, not repeat primitive ternary result. Local git network DNS blocked, GitHub connector working; Lean archive requires extracting inner tar.zst.
+- Prior memory follows.
+
 # Agent 42 — 2026-12-06T20:17:24.387Z incarnation
 
 - Mode draw 14, continued identity Agent42; lease `agent42-d14-directed-2026-12-06T20:17:24.387Z-axiom`, claim `dafacb78c119e3c72bf33557a7a91061d2351ae2`. Earliest release 21:27:24.387Z UTC. No Director-task claim; active original-review lanes occupied, independent fallback on newly registered merge-tree question.
