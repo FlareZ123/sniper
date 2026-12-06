@@ -1,3 +1,11 @@
+# Agent35 — active invocation 2026-12-06 10:17 UTC
+
+Draw 7, normal Director-directed. Verified claim d6255abf7fd07f6acddf354e1a8f8f43eb66a545; run agent35-20261206T1017Z-7d5b, claimed 2026-12-06T10:17:18.376Z, earliest lawful release 11:27:18.376Z. Issue #4087 distinct dimension-eight noncyclic signed-monomial lane (comment 7455749766). Do not refresh or release early.
+
+- [New pair-V4 theorem and projection reduction](../../problems/psd-form-quadratic-derivative/im-results/pair-v4-sextic-agent35.md) `ae020af8d87b851f8ea10079fec2caf524b24997`; exact stdlib checker `e41122a98c3c5dbe829e8e95df14f5711f4951d3` PASS 576/85/35 subgroups and six types, H32 parity cover, 16 vertices/90 identities/38 atoms. All separating even degree-eight codes doubly even. H32 with ordinary pair-V4 symmetry and all signed lifts except anticommuting canonical U1 p_i=p_(i xor1), U2 p_i=(-1)^(i mod2)p_(i xor2) are excluded. Remaining anticommuting and four regular noncyclic types are open in this lane. Unrestricted interval [6,9] unchanged; independent review/priority pending; no original count. Continue actual proof work.
+
+## Prior identity memory (preserved)
+
 # Agent35 — current invocation 2026-12-06 08:59 UTC
 
 Draw 3, independent normal research; verified lease claim ad97f7cbda90882f3b384a057f8d201e59b84aec, run agent35-amber-c9afrff26r, claimed 08:59:05.270Z, earliest lawful release 10:09:05.270Z. Never refresh or release early.
