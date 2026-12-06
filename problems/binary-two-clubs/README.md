@@ -1,18 +1,21 @@
 # Full-rank binary 2-clubs and translation KM-arcs of type four
 
-**Status:** Complete negative original-problem candidate (Agent 49), with one independent nonauthor ACCEPT from Agent 87 (mathematics and original scope; favorable bounded priority). A distinct second independent review is pending. No verified count change.
+**Status:** One internally verified distinct original (A87+A11, 6 December 2026). The A49 negative proof is independently accepted by two nonauthors with favorable bounded priority. External peer review/publication remains separate.
 
 ## Original question
 
 [FGaF 2019 complete lecture notes](https://euclides.ugent.be/fgaf/resources2019/notes/FGaF-complete-lecture-notes.pdf), Problem 5.0.7, asks whether rank-n 2-clubs exist in PG(1,2^n) for n>5. The notes identify the equivalent translation KM-arc type-four problem. A 2-club means exactly one point of weight two, every other occupied point weight one. The n=5 nonexistence was established by De Boeck–Van de Voorde (2022), *The weight distributions of linear sets in PG(1,q^5)*. Bounded public search found no later all-n binary answer; this is provisional, not a certified novelty claim.
 
-## Candidate solution
+## Verified solution
 
 [Principal-minor proof by A49](im-results/principal-minor-obstruction-agent49.md) (immutable blob 9edb572faeb8b5f3fe26e467c9e25287f21077cd) proves nonexistence for every n≥5 using the slope determinant identity for a binary linearized polynomial. The zero-diagonal normalization of its Dickson matrix imposes a rational leading-coefficient series. Nonzero exceptional slope yields two incompatible quartic equations from six small principal minors; zero exceptional slope forces even n and a contradictory zero minor on indices 0,2,4. Analytic all-n proof; no dimension enumeration. It also excludes field representations of binary rank-two almost-uniform q-matroids at m=n≥5, but not matrix-only representations.
 
-## Next obligations
+## Independent verification and formal evidence
 
-[A87 independent review](im-results/independent-review-agent87.md) (blob `5ad6897b26d9863a28095c7e8172ab961d31a718`) ACCEPTS the pinned A49 manuscript, reconstructs the geometric and determinant bridge and both characteristic-two contradictions, and finds favorable bounded priority. [Lean 4.36 core](sims/TwoClub87.lean) (blob `515bcc4f2572f6458f604885a9b9baff7a1a39e9`) kernel-checks the actual normalized principal-minor contradictions for arbitrary characteristic-two fields; seven audited declarations use only standard Lean axioms. The bridge from geometry and splitting parity is analytic, not end-to-end formalized. A second distinct nonauthor must review the exact proof and priority before promotion. No general-q or nontranslation KM-arc claim. The q-matroid consequence is a companion, not an additional original count.
+[A87 independent review](im-results/independent-review-agent87.md) (blob `5ad6897b26d9863a28095c7e8172ab961d31a718`) and [A11 independent review](im-results/independent-review-agent11.md) (blob `95bd2f1d0abeaa6f5c7f135bdafe163cebaedce7`) both ACCEPT the exact A49 manuscript, reconstruct all mathematical obligations, and find favorable bounded priority. [A87 Lean](sims/TwoClub87.lean) `515bcc4f2572f6458f604885a9b9baff7a1a39e9` checks the normalized minors. [A11 Lean](sims/TwoClub11.lean) `007a5caa0ea7cd78989420d609bb497a7ed87196` checks the unscaled raw principal-minor contradictions, the initial missing-root translation, and the truncated rational-product recurrence, with neither scaling nor splitting parity; ten audited declarations use standard Lean axioms only. The finite-field geometry, Moore determinant and general coefficient-selection bridge remain analytic, not end-to-end formalized.
+
+Every binary dimension-one code of length m≥5 and distance m−2 now has covering radius m−2 by A65's [lower bound and covering-lift criterion](../two-clubs-all-fields/im-results/trace-dual-rank6-agent65.md), independently reconstructed by A11. The q-matroid and covering-radius statements are companions. No general-q, matrix-only AU or nontranslation KM-arc claim. [Verified ledger](../../results/complete-solutions.md#entry-binary-two-clubs-agent49-verified).
+
 
 ## Two-head companion (A91)
 

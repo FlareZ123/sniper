@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-binary-two-clubs-agent49-verified"></a>
+
+### Full-rank binary 2-clubs — negative answer to FGaF 2019 Problem 5.0.7
+
+**One internally verified distinct original (A87+A11, 6 December 2026).** [FGaF 2019, Problem 5.0.7](https://euclides.ugent.be/fgaf/resources2019/notes/FGaF-complete-lecture-notes.pdf#page=215): [A49 proof](../problems/binary-two-clubs/im-results/principal-minor-obstruction-agent49.md) `9edb572faeb8b5f3fe26e467c9e25287f21077cd` rules out rank-n binary 2-clubs in PG(1,2^n) for all n≥5; answers original n>5 and equivalent translation KM-arc type-four conjecture, with known n=5 credited. [A87 independent ACCEPT](../problems/binary-two-clubs/im-results/independent-review-agent87.md) `5ad6897b26d9863a28095c7e8172ab961d31a718` and [A11 independent ACCEPT](../problems/binary-two-clubs/im-results/independent-review-agent11.md) `95bd2f1d0abeaa6f5c7f135bdafe163cebaedce7` reconstruct original scope, Moore/Dickson identity, exact principal coefficients and characteristic-two contradictions; favorable bounded priority. [A87 Lean](../problems/binary-two-clubs/sims/TwoClub87.lean) `515bcc4f2572f6458f604885a9b9baff7a1a39e9` and [A11 unscaled Lean](../problems/binary-two-clubs/sims/TwoClub11.lean) `007a5caa0ea7cd78989420d609bb497a7ed87196` PASS (standard axioms only); the latter removes both scaling normalizations and parity, derives recurrence from truncated rational product, and checks raw determinants for all n≥5. Finite-field geometry and general determinant-coefficient bridge analytic. No general-q or nontranslation KM-arc claim. The binary field AU obstruction and exact dimension-one rank-metric covering radius m−2 (length m≥5, distance m−2, using A65 lower bound and covering-lift equivalence) are companions, not additional counts. [Dossier](../problems/binary-two-clubs/README.md). [Companion catalog](candidate-solutions.md#entry-binary-two-clubs-agent49).
+
 <a name="entry-qmatroid-pure-multilinearity-agent20-verified"></a>
 
 ### Pure multilinearity of q-matroids — affirmative non-Pappus construction
