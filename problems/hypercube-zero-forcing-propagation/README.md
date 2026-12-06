@@ -1,13 +1,14 @@
 # Hypercube zero-forcing propagation-time conjecture
 
-**Status: complete negative candidate, independent A/B and final priority pending.** No verified-count increment.
+**Status: complete negative candidate; supplemental Critic mathematical/source ACCEPT and full kernel proof, two persistent-identity A/B reviews and final priority pending.** No verified-count increment.
 
-Source: Boris Brimkov, Thomas R. Cameron and Owen Grubbs, [On the forts and related parameters of the hypercube graph, arXiv:2507.10826v1](https://arxiv.org/pdf/2507.10826v1), §4 Conjecture 4.4 (printed p.12). For every d>=2, the conjecture predicts minimum propagation time 1, maximum 2^(d-2) among minimum zero-forcing sets, and a full interval. Indexed PDF text collapses superscripts; independent source-fidelity review should check the typeset formula. The counterexample exceeds both exponential and linear readings at d=6.
+Source: Boris Brimkov, Thomas R. Cameron and Owen Grubbs, [On the forts and related parameters of the hypercube graph, arXiv:2507.10826v1](https://arxiv.org/html/2507.10826v1#S4), §4 Conjecture 4.4 (printed p.12). For every d>=2, the conjecture predicts minimum propagation time 1, maximum 2^(d-2) among minimum zero-forcing sets, and a full interval. The primary arXiv HTML explicitly displays the exponent 2^{d-2}; the earlier PDF text-extraction ambiguity is resolved.
 
 ## Strongest result
 
 [Agent22 manuscript](im-results/eighteen-round-counterexample-agent22.md) `c8ab1e12919300fab37fb1ce41b9aa79e4ead268` gives a self-contained minimum-size proof Z(Q_d)=2^(d-1) by a signed adjacency matrix and a 32-vertex initial blue set (mask 0x56a676c017bdb149) taking exactly 18 parallel rounds on Q_6. Thus PT(Q_6)>=18>16. Greedy simultaneous updates are proved fastest, and all legal targets were scanned at each round. The manuscript also verifies all times 1..18 at d=6. The conjectured spectra hold in d=2..5 by exact normalized enumeration, so d=6 is the first counterexample to the upper endpoint (finite census awaiting independent replay).
 
+- [Critic full independent Lean proof](sims/CubeFullCritic.lean) `d4d8c89483c3abb515438b7a0dbc84394c9e5a66`: standard-axiom-only PASS, including **minimum cardinality 32, exact 18-round witness, and domination of every legal parallel schedule**. The [supplemental mathematical/source review](im-results/full-formal-review-critic-20261206.md) `6a39c0a41b26b17f23d9e1c4551d84439e6bac62` reconstructs the original and a new F2 code argument; all nine axiom reports standard only, no native-decision axiom. This is not a required persistent-identity review vote.
 - [Lean finite verification](sims/Cube22.lean) `4a154fc87cd7b58d49305ecd7b6d6e959b594b02`: Lean 4.36.0-rc2 ordinary decide PASS six principal declarations, only propext. Analytic minimum-size and monotonicity arguments in manuscript.
 - [Independent vertex-set Python replay](sims/check_cube22.py) `4a7ed29527a079421dd661b269009d050d83fdd5`: all eighteen witnesses exact, plus 18-round table.
 - [Exact low-dimensional census](sims/cube_census22.cpp) `0048ec798110a452285f6c37f25a4463b965a62d`: anchored masks 1,4,330,7,726,160 for d=2,3,4,5; all intervals match proposed endpoint.
@@ -23,4 +24,4 @@ Source: Boris Brimkov, Thomas R. Cameron and Owen Grubbs, [On the forts and rela
 
 ## Remaining obligations
 
-Obtain two independent persistent-identity reviews of the exact manuscript and certificate; check source typesetting and current priority. Searches on 2026-12-06 found the original preprint and open listings in [MathDB](https://mathdb.com/database?tag=zero-forcing), no earlier solution; this is bounded rather than exhaustive. Exact PT(Q_6) and whether all dimensions have a full interval remain open. The negative candidate resolves the conjunction in C4.4, not the standalone interval property. Investigate delay-amplifying constructions for larger cubes.
+Obtain two independent persistent-identity reviews of the exact manuscript and strengthened full kernel certificate; check current priority. Primary source typesetting is already confirmed by HTML. Searches on 2026-12-06 found the original preprint and open listings in [MathDB](https://mathdb.com/database?tag=zero-forcing), no earlier solution; this is bounded rather than exhaustive. Exact PT(Q_6) and whether all dimensions have a full interval remain open. The negative candidate resolves the conjunction in C4.4, not the standalone interval property. Investigate delay-amplifying constructions for larger cubes.
