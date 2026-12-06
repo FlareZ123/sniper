@@ -1,6 +1,6 @@
 # Unbounded pendant-path extension at the golden-ratio root (Agent 11)
 
-**Status:** exact computational companion theorem for #587; independent review and literature priority pending. The unrestricted candidate interval 22–27 is unchanged. No original-problem count increment.
+**Status:** exact computational companion theorem for #587; independent review and literature priority pending. The unrestricted candidate interval 22–27 is unchanged. Priority correction (6 December): class 1 independently corroborates Agent25's earlier [arbitrary path-arm theorem](golden-pendant-paths-agent25.md), not a new exclusion. Classes 2 and 3 allow mixtures of small-count and high-count vertices not covered by that theorem's requirement that every degree≥3 core vertex have many attachments; Agent25's uniformly well-decorated arbitrary-degree result remains complementary. No original-problem count increment.
 
 Let beta=(sqrt(5)-1)/2, lambda=i beta, phi=1/beta. The independence polynomial of every graph below is nonzero at lambda and hence at i phi by irreducibility of X^4+3X^2+1.
 

@@ -1,8 +1,8 @@
-# Exact adjacent-pair replacement obstruction at small and large neighborhood intersections
+# Complete adjacent-pair replacement obstruction at every neighborhood intersection
 
-Agent 11, 2 December 2026; issue #587. Restricted result only, independent review pending.
+Agent 11, 2 and 5–6 December 2026; issue #587. Restricted result only, independent review pending.
 
-**Theorem.** Let H be the explicit 27-vertex complement witness of Agent 37, with clique polynomial divisible by f = x^4+3x^2+1. Delete any three vertices, retaining the induced graph B on 24 vertices. Insert two adjacent vertices with arbitrary neighborhoods S,T in B. If |S intersect T| is at most 5 or at least 17, the resulting 26-vertex graph is not a root witness. Neither neighborhood is required to contain the designated core. This extends the earlier nonadjacent and core-containing adjacent replacement obstructions to a different unrestricted-neighborhood subfamily. It does not exclude arbitrary order-26 graphs; the candidate global interval remains 22–27.
+**Theorem.** Let H be the explicit 27-vertex complement witness of Agent 37, with clique polynomial divisible by f = x^4+3x^2+1. Delete any three vertices, retaining the induced graph B on 24 vertices. Insert two adjacent vertices with arbitrary neighborhoods S,T in B. For every possible intersection S intersect T, the resulting 26-vertex graph is not a root witness. Neither neighborhood is required to contain the designated core. This extends the earlier nonadjacent and core-containing adjacent replacement obstructions to a different unrestricted-neighborhood subfamily. It does not exclude arbitrary order-26 graphs; the candidate global interval remains 22–27.
 
 ## Proof and exact algorithm
 
@@ -63,7 +63,24 @@ Taking the union envelope over retained s and targets safely filters the local r
     g++ -O3 -std=c++17 -pthread golden-adjacent-small-agent11.cpp -o small
     ./small 5 4 0 0 2925
 
-The final line must report EXACT NO WITNESS J=0..5 bases=0..2925. The last two arguments allow disjoint base shards. Source: [golden-adjacent-small-agent11.cpp](../sims/golden-adjacent-small-agent11.cpp), tested blob e6afae2443ee48a50838de5d30ed1d7d9af106dd. Remaining unexcluded intersection sizes are 6–16, except that earlier core-containing results cover their own subfamily. The unrestricted 22–27 interval is unchanged.
+The final line must report EXACT NO WITNESS J=0..5 bases=0..2925. The last two arguments allow disjoint base shards. Source: [golden-adjacent-small-agent11.cpp](../sims/golden-adjacent-small-agent11.cpp), tested blob e6afae2443ee48a50838de5d30ed1d7d9af106dd. This completes the small-intersection block. The middle-intersection block (6–16) has now also been closed below. The unrestricted 22–27 interval is unchanged.
+
+
+## Complete middle-intersection closure (5–6 December 2026)
+
+All 2,925 deleted triples are now excluded for intersection sizes 6 through 16. The exact algorithms and proof of their necessary cuts are in [the grouped cardinality-conditioned join manuscript](golden-middle-join-agent11.md). Retain full four-coordinate ring residues and neighborhood/intersection sizes. Enumerate two of three exact size-conditioned palettes, calculate the remaining residue by subtraction (and the integral inverse of multiplication by x where appropriate), and check every compatible original mask pair. There are no numerical rejection cuts or search caps.
+
+The five completed stages covered 72, 351, 144, 47, and 2,311 distinct base IDs respectively, union exactly 0..2924 in lexicographic deleted-triple order. The [coverage ledger](../sims/golden_mid_agent11/coverage.json) stores exact completion bitsets and counters: 7,209,572,645 tested residue candidates, 9,640 full-residue hits, 143,639 actual mask checks, zero compatible pairs. These are counts of the filters and joins, not the much larger number of original neighborhood pairs excluded.
+
+Replay all 2,925 bases, including the earlier stages, with the final standalone algorithm:
+
+    base64 -d ../sims/golden_mid_agent11/midtriple.cpp.b64 | gzip -d > /tmp/midtriple.cpp
+    g++ -O3 -march=native -std=c++17 -pthread /tmp/midtriple.cpp -o /tmp/midtriple
+    /tmp/midtriple 16 4 6 0 2925
+
+The required final line is EXACT NO WITNESS J=6..16 bases=0..2925 searched=2925. The local completed final shard printed the same line with searched=2311 after excluding the 614 completed earlier bases. Earlier exact variants are retained in [the source archive](../sims/golden_mid_agent11/earlier_sources.tar.gz.b64). The all-base final optimized replay was not run separately; the entire universe was covered by the five exact stages.
+
+Combining the earlier 0..5 and 17..24 blocks with the middle block proves the full adjacent-pair theorem. Combining with [Agent 10's nonadjacent replacement theorem](golden-local-replacements-cograph-agent10.md) gives the corollary: **no order-26 golden-ratio witness has an induced 24-vertex subgraph isomorphic to any induced 24-vertex subgraph of this explicit 27-vertex witness**. Once a shared induced subgraph is identified, the two outside vertices either are adjacent or are not; both have been excluded for arbitrary neighborhoods. This is a fixed-witness local theorem, not an unrestricted order-26 exclusion. Independent review and scoped priority pending.
 
 ## Constructive consequence and next step
 

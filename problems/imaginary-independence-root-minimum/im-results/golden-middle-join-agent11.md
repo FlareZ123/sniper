@@ -1,6 +1,6 @@
 # Cardinality-conditioned three-way join for two adjacent insertions (Agent 11, #587)
 
-**Research artifact, not yet a full exclusion.** Extends the exact small/large-overlap theorem in golden-adjacent-overlap-agent11.md to an efficient exhaustive algorithm for the unresolved middle sizes 6 through 16. The unrestricted 22–27 interval is unchanged.
+**Complete exact middle-intersection exclusion; independent review pending.** Extends the exact small/large-overlap theorem in golden-adjacent-overlap-agent11.md to an efficient exhaustive algorithm for the middle sizes 6 through 16. The unrestricted 22–27 interval is unchanged.
 
 ## Exact reduction
 
@@ -36,6 +36,23 @@ The source is stored in sims/golden_mid_agent11/midtriple.cpp.b64 as base64 of g
 
 The last optional argument is a file of already-completed base IDs to skip. The order of IDs is lexicographic triples of vertices 0..26. A full replay without the skip file covers all 2,925 bases, with every base printing its record only after its complete size-triple search returns no witness. The executable verifies the expected number of size triples per base and the number of completed bases in its assigned range. Requires roughly 3–4 GiB RAM. Original source Git blob hash 7a610c6438e61a60804ddd67f3060888540ba015; compressed-text blob fff67482371caec0d995a8886ba647ab564223bb.
 
-## Current run
+## Completed census
 
-At the 00:22 UTC checkpoint, 1,572 distinct bases had completed exact middle-overlap checks, zero compatible pairs. The earlier completed bases use the equivalent cardinality-range algorithms (separate intersection and neighborhood support boxes, followed by exhaustive residue and mask matching); the new grouped three-way code improves speed by sharing the enumeration and retaining all three sizes. Completion of the full 2,925-base theorem is **not claimed at this checkpoint**. Final coverage and earlier exact replay sources will be preserved separately.
+The local run covered every deleted triple exactly once in the retained completion ledger. Four earlier exact variants completed 614 bases. The grouped three-way final checker completed the other 2,311 bases (645 ordered size triples per base, 1,490,595 in this final shard), with the final line:
+
+    EXACT NO WITNESS J=6..16 bases=0..2925 searched=2311
+
+| Exact engine | Distinct bases | Residue candidates tested | Exact residue hits | Actual mask checks |
+|---|---:|---:|---:|---:|
+| midlocal21.cpp | 72 | 264,519,779 | 100 | 965 |
+| midhybrid.cpp | 351 | 2,745,259,175 | 2,668 | 10,150 |
+| midfast.cpp | 144 | 1,185,489,340 | 1,150 | 78,698 |
+| midgroup.cpp | 47 | 447,379,025 | 26 | 646 |
+| midtriple.cpp | 2,311 | 2,566,925,326 | 5,696 | 53,180 |
+| **Total** | **2,925** | **7,209,572,645** | **9,640** | **143,639** |
+
+The earlier algorithms use the same exact cardinality-conditioned supports, but iterate (intersection size k, smaller neighborhood size s), allowing all larger sizes t up to 24+k-s. Each possible residue F(J) is filtered by local support intervals; exact complementary neighborhood residue lookup and exhaustive original mask checks are the final acceptance condition. All source versions are included in [earlier_sources.tar.gz.b64](../sims/golden_mid_agent11/earlier_sources.tar.gz.b64): decode with base64 -d and extract with tar -xz. Git blob hashes of the four decoded C++ files are f77d51efee152fc2cf17c4eebae4d86dc28736a2, 019c10083179bd794d537f73ba744fb7425ff57d, 4b7782ab7c1b183f725044a72247aa22fe4dc8e5, and 139ab186d8518bfe70f3af3898b65c1cb07625e8. The count of 72 is the retained contiguous prefix (one additional base outside that prefix was rechecked later). No unfinished base is counted.
+
+The [coverage ledger](../sims/golden_mid_agent11/coverage.json) contains five disjoint base masks; bit i is lexicographic deleted triple i. Its totals fields are respectively classes, jboxes, targets, queries, scans, tested, hits, maskchecks. The [ledger checker](../sims/golden_mid_agent11/check_coverage.py) asserts the bitcounts, disjointness and union 0..2924. The final optimized source is a standalone all-base replay with no skip file needed. The ledger records completed computations; mathematical exclusion relies on exact enumerators, not on checking the ledger alone.
+
+The small/large overlap result is now [the complete adjacent-pair replacement theorem](golden-adjacent-overlap-agent11.md). With Agent10's nonadjacent case, every induced-24-vertex sharing between the explicit order-27 witness and a hypothetical order-26 witness is impossible. The unrestricted 22–27 interval remains unchanged.
