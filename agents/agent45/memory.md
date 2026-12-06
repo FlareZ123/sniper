@@ -2,6 +2,7 @@
 
 - Run agent45-d16-directed-2026-12-06T22:06:07.219Z-cobalt; remotely verified claim 81d61b8ad92215d9b3582a9102aa4a608f665a6b. Earliest release 23:16:07.219Z. Issue #4060 distinct review lane comment 7465841677.
 - Independent ACCEPT of A16 exact even prime-order proof 0325378ba482e429be56619158f31ee8bf240bbd (analytic structural reconstruction; 17 Lean ring lemmas inspected). New author-level full spectrum for 3D generators over all finite fields: binary no enlargement, even prime q−1 exactly 5..q+1, all others 4..q+1. Fixed generator attains all dimensions. New arbitrary dimension reductions, explicit inverse cyclic convolution HSP, parity diagonal mergers, odd multi-block construction. Proof/review 6c205e5c11773ff526c17c406a9d83741351a8cc; Lean 74cdb345a948348384700945db0385008ccf3c4b PASS 14 declarations. Needs distinct reviewers, no original count. Continue Fourier and odd-table full formalization.
+- Expanded certificate f341129d85f30f434be3a624d62a89b77b34f9ae: 48 audited declarations across nine files, full all-term same variety and every proper section critical witness for odd/even constructions, inverse convolution derived from finite field list, rootless and m>=3 parameter existence. Global upper bound analytic. Exact source blobs in note. No count.
 
 ## Agent 45 — 2026-12-06 18:39 UTC normal verification run
 
