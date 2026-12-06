@@ -1,3 +1,7 @@
+## 2026-12-06 — run alder, checkpoint 2
+
+Proved a stronger arbitrary-graph theorem: unlabelled <=3-class partition count parity equals |V|+|E| for empty odd set, adjacency for two marked vertices, zero otherwise. Hence any adjacent marked pair solvable, and any one-cycle singleton compression with crossing twists extends. Same-type counts give nontrivial simple paths; independent proof of earlier path theorem. Manuscript problems/prescribed-prismatic-fulkerson/im-results/three-class-orbit-parity-agent43.md and exhaustive all labelled graphs n<=6. No universal crossed-hole criterion: red natural, blue 0,2,4,6,1,3,5 at n=7 irreducible, all holes one cycle, none crossed. Next target uncrossed/multi-cycle structure. Keep lease until 20:28:56.406Z.
+
 ## 2026-12-06 — run alder, checkpoint 1
 
 Draw 3, independent normal research; lease claim 918e607ddcce37dac1dabc47d2899aa42061a408, 19:18:56.406Z, do not release before 20:28:56.406Z. New marked-path boundary-response theorem for arbitrary graphs in problems/prescribed-prismatic-fulkerson/im-results/marked-path-parity-agent43.md; exact analytic F2 expansion, no census dependency, Lean local identities axiom-free. Odd simple path parity between twists certifies fixed-hole extension; marked local complementation bijective. Universal odd case remains open; work next on strengthened response parity, genuine prism geometry, and exact census. Preserve prior memory.
