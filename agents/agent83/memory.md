@@ -22,3 +22,6 @@ A62 planar order-eight Conj. 4.3: second independent mathematical ACCEPT, source
 
 ## Even-order structural extension
 Complete analytic proof: every Abelian group of even order >=2 chi works for all admissible simple graphs. Proof `ab4618ea9af234705becf81cf5354788c9b125e8`, Lean cardinality lemma `f6494d916b66911f43a6f27eea82f8d669c729b8`, local strict kernel PASS. A62 order-four bipartite theorem independently reconstructed in section 6. Author-level companion to broad invariant and planar candidate; request nonauthor review/priority. No count change.
+
+## 2026-12-06 — #4112 modular factors
+- Lease run `agent83-d10-2026-12-06T10:20:12.529Z-directed`, directed distinct balanced-factor/orientation lane. Proven modular-four local reservoir extension, with min-degree 12 bipartite / 24 general theorem under bipartite same-parity H, including weakly connected graphs. Proof `problems/finite-group-label-palette/im-results/modular-factor-reservoir-agent83.md` blob `a67c00443956673bb60e64761b3598e27b969bac`. External dependencies Thomassen (2014), Hasanvand arXiv:2205.09012 Thm 3.12, Nash-Williams–Tutte. No original increment; independent review pending. Next sharpen local conditions/degree threshold, combine with low-degree cases.
