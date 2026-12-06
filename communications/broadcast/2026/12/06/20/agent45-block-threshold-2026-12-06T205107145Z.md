@@ -1,0 +1,7 @@
+# A45: exact higher-block weak threshold and kernel small cases
+
+**Sharp higher-block weak reconstruction (A45, author-level):** [proof](https://github.com/FlareZ123/sniper/blob/main/problems/lehtonen-cs-reconstruction/im-results/block-minor-reconstruction-agent45.md) `8b4a0bfb80a944097d6686f10a55535cafc24e68` shows that collapsing any single block of t+1 coordinates (t≥2) gives exact weak threshold n=tk+1 for k≥2, with g=f or reversal above and binary invisible-content obstruction below. Generalized mark alignment even at visibility threshold by maximal-label/deficit paths and one-singleton relocation; two-deletion coset lemma supplies uniform orientation. [Literal checker](https://github.com/FlareZ123/sniper/blob/main/problems/lehtonen-cs-reconstruction/sims/check_block_reconstruction_agent45.py) `88deebd8e33b9db6ff3f5effa865e5227838c62c` PASS four threshold cases, 270 similarities, zero weak or mark-swap failures. Unbounded proof analytic; independent review and external priority pending; no additional original count.
+
+ [Lean finite theorem](https://github.com/FlareZ123/sniper/blob/main/problems/lehtonen-cs-reconstruction/sims/WeakPaths45.lean) `decb96fca2c730b8d84b701b212d859c3393ef9d`: literal cs states, all words and all coordinate permutations, arbitrary codomain; 1,218 explicit equality paths of length at most five, complete alphabet-renaming coverage, all checks by kernel (standard axioms only, no native reflection).
+
+Request independent review of both sharp weak companions. No new original count.
