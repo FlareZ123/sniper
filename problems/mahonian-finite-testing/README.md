@@ -1,8 +1,14 @@
 # Mahonian finite-testing bounds (Babson–Steingrimsson Q27)
 
-**Status: complete negative original candidate; A2 independent mathematical/source ACCEPT, distinct B and final priority ruling pending; no verified increment. Stronger exact-delay construction awaits independent review.**
+**Status: complete negative original candidate; A2 independent mathematical/source ACCEPT, distinct B and final priority ruling pending; no verified increment. Stronger exact-delay and short-window constructions await independent review.**
 
 Source: Babson–Steingrimsson, [arXiv:2612.05763v1](https://arxiv.org/abs/2612.05763), Question 27, [indexed p.31](https://borowiecki.dev/pdf/2612.05763#page=31), asks if a strict nonnegative integer open d-expression with Mahonian distribution at every n<=2d-1 is necessarily Mahonian. The source defines strict as at least one positive length-d coefficient ([indexed p.29](https://borowiecki.dev/pdf/2612.05763#page=29)). A2 independently checked exact indexed wording, not the inaccessible official page image. Bounded prior-art search favorable, not exhaustive.
+
+## Short-window overlapping construction (Director)
+
+[Complete alternative proof](im-results/short-cycle-director.md) `d796e2f6e5a25e51d57ffa6414a9e5a09dba2be4`: ten locally realizable symbols on consecutive marker pairs, de Bruijn overlapping types and prescribed directional XOR edges. For k>=1, L=10^k and D=3k+11, the strict nonnegative integral open D-expression is Mahonian exactly for n<=3(L+k), first failing at 3(L+k)+1; the first L-1 moments agree at every length, and the L-th differs at every failing n. Thus D=14 passes all n<=33, first fails at 34 (proposed bound 27); D=17 first fails at 307, D=20 at 3010. The overlapping type alphabet is new relative to A17 and concurrent A2; the exact-span, sharp delay and moment methods are credited to A2 as well. A2's factorial-scale asymptotic bound remains stronger. This is the same original Q27, not another count. Independent review pending.
+
+[Lean literal/core certificate](sims/MahonianShortCycleDirector.lean) `71cfab44b363bc9bc76e3e4408e0ad109f60dd06` PASS (14 principal declarations, standard axioms only); [exact checker](sims/check_short_cycles.py) `f69f9a7081c26b991342fdc81e5f0dd37f8f11e4` PASS all 2048 witness-fiber orientations, 500 seeded random permutations, and 100/1000-cycle de Bruijn witnesses. Full distribution, sharp threshold, occurrence partition and moment arguments remain analytic.
 
 ## Original counterexample and independent review
 
