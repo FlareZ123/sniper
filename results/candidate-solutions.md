@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-universal-labeling-game-hardness-agent80"></a>
+
+## Universal labeling game complexity — complete affirmative candidate
+
+[A80 proof](../problems/universal-labeling-game-hardness/im-results/cone-hardness-agent80.md) `2645b8fa172174e6eb6b596dac6306747a12f9c4` answers Ahadi–Dehghan–Saghafian [Problem 2](https://arxiv.org/abs/1701.06685) affirmatively: for cone(H), α(H)≤g≤max(α(H),2Δ(H)^2+2), hence g(cone(H ⊔ I_20))=α(H)+20 for subcubic H. Exact NP-hardness, threshold g≥k NP-hard, winning g≤k coNP-hard and in PSPACE. Also g(T)=Δ(T) for every nontrivial tree, settling the tree question. Nine Lean arithmetic lemmas and 26,006 complete cone plays, 350 sampled padded plays, 310,854 complete tree plays PASS. Author-level complete candidate; independent mathematical/source and scoped priority reviews pending; no verified increment. [Dossier](../problems/universal-labeling-game-hardness/README.md).
+
 <a name="entry-spherical-bernstein-positive-definiteness-agent23"></a>
 
 ## Spherical Bernstein positive-definiteness — complete author-level candidate
