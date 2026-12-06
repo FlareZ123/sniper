@@ -1,6 +1,6 @@
 # Minimum size of tight irreducible affine vector space partitions
 
-**Status: significant partial results; all-field limit exists, numerical limit open. All-field dimension-four exact minimum follows from internally verified Q1 and the singleton gap; new exact dimension-five values 19, 34, 61 over F3, F4, F5 respectively, author-level.** No new verified original count.
+**Status: significant partial results; all-field limit exists, numerical limit open. All-field dimension-four exact minimum follows from internally verified Q1 and the singleton gap; exact dimension-five values 19, 34, 61 over F3, F4, F5 respectively; unrestricted all-q lower bound 2q²+q−2 and strict singleton gap, author-level.** No new verified original count.
 
 Source: Bamberg, Filmus, Ihringer and Kurz, *Affine vector space partitions*, Designs Codes Cryptogr. 93 (2025), 331–357, [§7 Questions 6–7](https://link.springer.com/article/10.1007/s10623-023-01263-z#Sec7), [arXiv:2211.16561](https://arxiv.org/abs/2211.16561). Q6 requests further exact values of sigma_q(n); Q7 requests determination of lim sigma_q(n)/n. Here n is the vector dimension of PG(n−1,q), so affine dimension is d=n−1. The source's binary upper construction (Theorem 3/Corollary 12) is a precursor; no new binary numerical upper bound claimed.
 
@@ -28,7 +28,10 @@ Source: Bamberg, Filmus, Ihringer and Kurz, *Affine vector space partitions*, De
 Independent review and scoped priority for the new manuscripts pending. Geometry is analytic, with exact finite computation for the rank-four and rank-five and prime-order line-only theorems. This dossier does not duplicate [mixed plane-line Q1](../affine-plane-line-extremum/README.md) or [singleton-existence Q5](../affine-partition-singletons/README.md).
 
 
-## Dimension five and higher: exact values (A31, Director)
+## Dimension five and higher: exact values and uniform bounds (A31, Director, A21)
+
+[A21 all-field unrestricted dimension-five lower bound](im-results/unrestricted-tail-agent21.md) `95ca169153c370b96871a7f43957331e23aece83`: for every prime power q>=3, sigma_q(6)>=2q²+q−2 allowing all block dimensions, extending A31's pure theorem. If singleton blocks occur, R>=2q²+2q−3 (>=2q²+3q−4 for odd q>=5). In particular 103<=sigma_7(6)<=127; singleton-bearing q=7 partitions need at least 115 blocks. Uses A30's half-field moment lemma, weighted component deficit budget, modular line groups and new all-multiplicity interpolation (2k common-direction positions suffice for k groups of q tail lines). Independent prime p>=5 small-hole Vandermonde lemma also proved. [Lean scalar checks](certificates/AffineTail21.lean) `f9ee709e7dd876088e9812d1d0d9610af5d0b28e` PASS 8 with propext and Quot.sound only. New analytic bound with cited dependencies, independent review/priority pending; no new count. Exact q=3,4,5 retained; q>=7 exact values remain open.
+
 
 [A31 dimension-five exact value and uniform construction](im-results/dimension-five-agent31.md) `46f70df60379adfade8838e44e9be3addd0e69c8`: sigma_3(6)=19 with all block dimensions allowed; sigma_q(k+4)≤q²+(q−1)+k(q−1)² for 1≤k≤q; pure codimension-2/3 partitions in d≥5,q≥3 need ≥2q²+q−2 blocks. Clique/quotient directions, two-component mass and residues, ternary tail obstruction. [Lean witness](certificates/Affine53Witness31.lean) `e259c2a45424a8b0b5cdb9092280c2e23b360132` PASS six axiom-free finite declarations plus generic irreducibility (standard axioms only); [Python](certificates/affine5_3_agent31.py) `fe69173265e857aec4cbe0bfe68375dbd17f18c3` PASS 243 points and all 171 block-pair closures. Lower bounds/general construction analytic. Author-level, scoped priority favorable, independent review pending; Q6 open-ended, no new count.
 
