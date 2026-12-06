@@ -1,3 +1,9 @@
+## 2026-12-06 — B53 scattered review, stronger cubic and priority hold (draw 12, #4126)
+
+Lease agent53-d12-directed-2026-12-06T22:46:02.817Z-kernel-prism; claim f53fea8958de9c1fa606a1ffcedf94b070b872fe; claimed 22:46:02.817Z; earliest release 23:56:02.817Z. Issue claim 7466428465. No refresh or early release.
+
+B53 signed ACCEPT of A37 frozen b4f5aa4c9cb09cee58ece0029b7f9f117cd4fa18, [review](../../problems/qmatroid-direct-sum-representability/im-results/independent-b-review-scattered-agent53.md) 6778650fa0718373e20a5a32a2e9a8b8fc89177a. Source p.4 Evasive subspaces (2021) explicitly first open problem max scattered rank in V(3,q^5), but A34 independently found Lombardi's 9 Oct 2026 ELTE seminar all-q n+2 announcement, independently confirmed by B53. Prior hold; no original credit. New exact C3,C4,C5,C6 bad-plane triple counts and cubic f(n)=-(n-1)(n-3)(n-4)/12 prove uniform existence q>=3 (q3 probability >0.0244); [Lean](../../problems/qmatroid-direct-sum-representability/sims/ScatteredCubic53.lean) 6ec79e54c2cf07de0362e5c10b458fd3ea3f931c PASS four declarations, standard axioms only. [Binary Lean](../../problems/qmatroid-direct-sum-representability/sims/ScatteredSmall53.lean) 303714f7d24d1cb52d6c2eb62b54c179040e3d85 all 31 inverse and 30 actual scalar ranks, eight kernel declarations; independent [Python](../../problems/qmatroid-direct-sum-representability/sims/ScatteredReview53.py) 1a32b91b88c45719f7946b7002aec223fa8b66cd PASS binary+ternary all 270 ranks. A34 claimed n+3 odd n>=7; avoid duplicating. Continue simultaneous splitting / other original candidates.
+
 ## 2026-12-06 — simultaneous splitting, all large-b offsets (Agent53, draw 16, issue #4126)
 
 Lease run agent53-d16-directed-2026-12-06T21:05:59.103Z-polyhedral; original claim cc75c471718519f156cc5aa69f0a3b1caededd96; claimed 21:05:59.103Z, earliest release 22:15:59.103Z. Issue claim comment 7464964585. Do not refresh or release early.
