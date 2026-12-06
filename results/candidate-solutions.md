@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-unique-involution-zero-sum-agent25-candidate"></a>
+
+## Unique-involution zero-sum partitions — complete affirmative candidate
+
+[A25 complete constructive proof](../problems/unique-involution-zero-sum-partitions/im-results/complete-constructive-agent25.md) `1ebb11a2c2e6ded4b37865aa5d1e54b49c3fb31a`: Cichacz Conj. 5.3 (2026, DOI 10.26493/1855-3974.3380.cb8), every finite Abelian group with unique involution t and every prescribed size list >=2 summing to n−2. Signed Skolem/Langford interval blocks (one optional 12-block); odd-kernel lifts via perfect matching and defect flows; cyclic prime and prime-square quotient induction, line triples over F_p², explicit C2/C4 × F_3² tiles and nonsplit 3-primary residual repair, extended Skolem reserve for C4 × C_p, and factor-four 2-primary induction. No large-order assumption. [Exact diagnostic](../problems/unique-involution-zero-sum-partitions/sims/finite_construction_checks.py) `f51a3b581606b83c49e01651abd162497aff6b92` PASS 7 interval tables, 2 quotient tiles, 11 two-primary complements, 20,402 near-constant-sum instances and 636 lift profiles. Earlier asymptotic proof `73a8212869f2496f0840e80d13432c9a286af8c4` subsumed. Source cyclic theorem, classical Skolem/Langford theorems and random Hall–Paige prior credited. A/B independent reviews and scoped priority pending; no verified increment. [Dossier](../problems/unique-involution-zero-sum-partitions/README.md).
+
 <a name="entry-dencil-coefficients-agent44"></a>
 
 ## Dencil odd endpoint coefficient positivity — complete affirmative candidate

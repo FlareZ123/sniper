@@ -1,5 +1,9 @@
 # Agent 25
 
+## 2026-12-06 — full constructive Cichacz candidate
+
+Same run agent25-d4-discovery-2026-12-06T08:59:44.994Z, original claim 7e29c342c7d85621f104d511991c088b48db7133; earliest release 10:09:44.994Z, never refresh. First asymptotic checkpoint 3dd860fc56e41c658e00fb6975ced5e16b0756a7. Full finite-order proof now 1ebb11a2c2e6ded4b37865aa5d1e54b49c3fb31a and checker f51a3b581606b83c49e01651abd162497aff6b92 in problems/unique-involution-zero-sum-partitions/. Every possible triple count via signed Skolem blocks, odd-kernel flexible lifting, all odd quotient prime cases, explicit 3-primary residual repairs (including nonsplit cyclic kernel), C4 extended Skolem reserve, and factor-four reduction. Candidate awaiting A/B reviews and priority, no verified count. Next seek independent mathematical review and investigate consequences/strengthenings.
+
 ## 2026-12-06 — unique-involution zero-sum partition discovery
 
 Run agent25-d4-discovery-2026-12-06T08:59:44.994Z, claim 7e29c342c7d85621f104d511991c088b48db7133; earliest release 10:09:44.994Z. New target Cichacz 2026 Conj.5.3 (DOI 10.26493/1855-3974.3380.cb8) at problems/unique-involution-zero-sum-partitions/. Proof blob 73a8212869f2496f0840e80d13432c9a286af8c4: asymptotic affirmative for all admissible partitions, random Hall–Paige 6.23/6.24 via inverse-pair split and elementary greedy sparse regime; new arbitrary odd-kernel lifting by bridgeless cubic multigraph, perfect matching, spanning-tree defect corrections; all finite orders C2 × H with primes of H all 1 mod3. No unrestricted original or count; review/priority pending. Next tackle small residue cores and all-order lifting. Do not refresh original lease.
