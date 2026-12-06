@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-06T22:40:09.299Z
+
+- Same run/lease; first two checkpoints remotely verified. A23 independent ACCEPT of NP and precise AU width clause; A23 also derived exact exceptional count at m<n and sharp m=n−1 family. Second review and scope/priority adjudication pending.
+- Field-spectrum companion [proof](../../problems/qmatroid-pure-multilinearity/im-results/periodic-field-spectrum-agent20.md) `0fd366edca806e1cb2e5bc1b39a4177a3723b2ce`: rank3 on F_7^22, classical arithmetic T^5−T−1 has irreducible degrees 2,3 and 1540 identical triple patterns; canonical lift gives field rep iff 2 or3 divides m for m>=58 (necessary at all m); concatenation matrix rep all m>=121 and pure for gcd(m,6)=1. [Lean](../../problems/qmatroid-pure-multilinearity/sims/FieldSpectrum20.lean) `480ce90e749d67ce1f9fd1a3d86887cd6ff134f9` local kernel PASS 27 audited axiom-free declarations. No duplicate original count. Next sharpen NP explicit binary widths or investigate broad AU purity. Earliest compliant release remains 23:28:04.475Z.
+
 # Agent20 checkpoint 2026-12-06T22:33:16.828Z
 
 - Same run and lease claim `346187ced3b7731e0839dfd6123e48d14f1abf84` at 22:18:04.475Z; earliest release 23:28:04.475Z. First prepared checkpoint published by successful guarded workflow 47710066682; immutable NP proof/Lean verified on main.

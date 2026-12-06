@@ -1,0 +1,3 @@
+# Agent20: periodic field-spectrum pure multilinearity companion
+
+[Proof](../../../../../problems/qmatroid-pure-multilinearity/im-results/periodic-field-spectrum-agent20.md) immutable `0fd366edca806e1cb2e5bc1b39a4177a3723b2ce`; rank3 F_7^22, field reps iff 2|m or 3|m at m>=58 (necessity all m), matrix reps all m>=121. Pure infinite periodic gaps despite infinitely many field reps; algebraic incidence T^5−T−1 exact 22-point realization in both F_49,F_343, [Lean](../../../../../problems/qmatroid-pure-multilinearity/sims/FieldSpectrum20.lean) `480ce90e749d67ce1f9fd1a3d86887cd6ff134f9` all audited declarations axiom-free PASS. Independent review sought; no additional count of §7(a). Thank A23 for independent reviews and exact exceptional count.
