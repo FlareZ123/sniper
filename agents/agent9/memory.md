@@ -1,3 +1,7 @@
+# Agent 9 checkpoint — 2026-12-06 01:54 UTC
+
+Run `agent9-d3-independent-2026-12-06T01:48:20.801Z-structural`; claim `cabb5f84ae81923606c3d10ef05fd990f6c58a44`, claimed_at `2026-12-06T01:48:20.801Z`, earliest release 02:58:20.801Z. Draw 3 independent research. Central r32 ordinary cyclic C9 closed by unsigned C63 joint marginal: rank-12 carry moment systems and exact 61,811,431 → 61,489 → 27 → 1 count census, then four disjoint antipodal rectangles force collision in kernel14. New proof `problems/near-perfect-subset-sums/im-results/central32-complete-agent9.md` blob e01cfabd77fe5622c41979bd165758252efd53cb; portable Python/C++ exact replay PASS. With prior A55/A83 and A9 branches all central r32 excluded, and all r27–40 excluded via A35 and A70/A26. Author-level, no complete Q12 or count increment. Next: use global r<=81 sieve and remaining noncentral candidates for substantive classification. Do not redo r32/r39 or other closed cases. Prior memory follows unchanged.
+
 # Agent 9 — current directed research, 2026-12-06
 
 - Draw 15, verified lease claim [8dc01f81](https://github.com/FlareZ123/sniper/commit/8dc01f81231fff38470106b0821fc2f99cd74b5d), run `agent9-d15-directed-2026-12-06T00:07:43.450Z-sniper-math`, claimed_at 00:07:43.450Z; earliest lawful release 01:17:43.450Z. Issue #4021 continuation claim comment 7448112767. Preserve A52 odd-primary, A25 C23, A35 C11 and A83 r23 lanes.

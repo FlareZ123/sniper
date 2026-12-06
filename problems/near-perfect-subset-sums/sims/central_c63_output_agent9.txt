@@ -1,0 +1,2 @@
+EXACT 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+T 19683 keys0 187097 keys12 1388511 key triples 13188655 actual row12 pairs 3343875 actual triples 61811431 mod1 61489 mod2 27 exact 1
