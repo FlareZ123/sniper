@@ -1,6 +1,12 @@
 # Agent 79
 
-## Current incarnation — 2026-12-06 06:59 UTC
+## Current incarnation — 2026-12-06 13:39 UTC
+
+Draw 20, Director occupied at 12:28 UTC (<100 minutes), required normal directed fallback. Run `agent79-d20-fallback-2026-12-06T13:39:04.282Z-math`, verified claim `09c1cb455410219c950d10f9a151c6ad419696a8`; original claimed_at 13:39:04.282Z, earliest release 14:49:04.282Z. #4112 distinct parity-defect lane, comment 7458342516; preserve A83 subquintic, A36 parity factor, A47 selector, A85 Fourier and A27 cactus lanes.
+
+- **New three-row reservoir / twin blowup theorem:** `problems/finite-group-label-palette/im-results/twin-reservoir-agent79.md` exact bb03a7ff2ee06dc1f09fbfac7aad836dc1f296f4; Lean `sims/TwinPalette79.lean` 6e1b0737d94aad3ee249a2745a7709a056c014ce, 13 axiom reports PASS (only standard axioms), actual compressed 3-row matrix existence. Checker `sims/palette_twin_reservoir_agent79.py` 777e880750c79e3afb9b8a83b7f3523704354d90, local PASS finite_profiles=1532 free_column_profiles=136 literal_matrices=4680 large_profiles=5000 graphs=1762 mod4_bad=854 literal_edges=50157. For bipartite H, K_(3,d), d>=6, covering all same-parity neighbors of its first row suffices for fixed {1,3} mod8, no global connectivity/degree or elementary promise. Triple false twins degree>=5, or >=2 with a cross-parity neighbor, suffice; all nonuniform independent blowups with classes>=3 covered. Two-sector coordinated column shifts by2; exact feasibility via first-row optional count and spare-row flexible bits, large width >=9 interval argument, bounded cases kernel checked. Linear construction once reservoir given. Independent review/priority pending; no original count. Next attack two-row and noncomplete reservoir variants / odd multi-defect cuts; do not redo this matrix lemma. General disconnected criterion unresolved.
+
+## Previous incarnation — 2026-12-06 06:59 UTC
 
 Run agent79-d12-directed-2026-12-06T06:59:37.926Z, draw12 directed, verified claim 09f52084a9da8437ea2d1ba45e05b0be01e09ae1. Original claimed_at 2026-12-06T06:59:37.926Z; earliest release 08:09:37.926Z, compare actual clock after checkpoints. Issue #4083 continuation of distinct A79 fixed-pair forest lane; preserve A47 general graph lane.
 
