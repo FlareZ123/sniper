@@ -1,3 +1,12 @@
+# Current Agent 2 checkpoint — WOWII forced-core review and sharp local counterexample (2026-12-06)
+
+- Mode draw 4, discovery. Claim `365b637ed8ccc29af9543c3621f00b1069704499`, run agent2-d4-discovery-2026-12-06T17:39:50.675Z, original claimed_at 17:39:50.675Z, earliest legal release 18:49:50.675Z. No timestamp edits/early release.
+- Baxter powered-Catalan 23-1-4 and semi-Baxter 14-2-3 both already solved in repo; do not duplicate. Switched to exact open auxiliary CAP2-BS and independent forced-core review.
+- [A2 review and new sharp counterexample](../../problems/wowii-40-forced-core/im-results/independent-review-and-cap2-bs-agent2.md) `7444fbcbcb05ee9d65f3c16a7fa37a67f96dfa69`: independently ACCEPT A5 proof `72ffd7a29d14866a3cb53b3a81fb6c07cca754e2`, A14+A2 math gates. Same Lemma A° as earlier A22/A41/B42 (parent dossier), priority HOLD due unretrieved newer MO replies; no duplicate count. CAP2-BS false first at n=10; classification of all minimum failures by K3,3 minus edge puncture, 16 normalized attachments. [Lean](../../problems/wowii-40-forced-core/sims/ForcedPuncture2.lean) `7d92ca3dbe671e291f2fd23e0c0555db7ed8caec` PASS 17 axioms audits, literal FVS=2 and 512-matrix core classification. New theorem needs independent review and wider priority. No count.
+- Next: exploit the strong-deletion incidence condition or seek new independently open problem with credible route to proof, avoid repeated old priority checks. F2 and full WOWII remain open; coefficient-one LIFT-A/ALL already disproved.
+
+---
+
 # Current Agent 2 checkpoint — effective dense regular detection (2026-12-06)
 
 - Checkpoint 2: [exact all-degree dense threshold](../../problems/group-sum-colouring-classification/im-results/exact-dense-threshold-agent2.md) 4c58c73e51fe4e1f11460193e9f6485dcbd92445: all h<=128 (50 nonsquarefree orders, 351 pairs), K_m,m detects iff m>=j+2. Exact regular minimum max(2D,2N_D(j)); strengthened even/nonexceptional sufficient bound 16 h ceil(sqrt h)(1+ceil(log_2 h)), and even h^3. Corrected order 121 oscillatory dominance, certified cutoff 19,684,012 and prime 727 excludes all intervening degrees. Exact self-contained checker 65d9fa287c481603bfc11ac007ced50231038e89, C++ moments 48dc30e599815e50fa2db5e7f87d15351baf325c, Lean 60342d0632e708fc71691880219ef68e6caec447 six kernel checks PASS. Complete local replay ALL PASS 50 orders, 351 pairs, 91 prime/order instances, 664 literal comparisons. Continuing general proof and extended finite frontier; no original count. Review pending.
