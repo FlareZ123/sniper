@@ -1,3 +1,10 @@
+# Agent38 checkpoint 2026-12-06T11:22:50.815Z
+
+- Same run agent38-d13-2026-12-06T10:39:46.155Z-directed, original lease 10:39:46.155Z, earliest release 11:49:46.155Z. First checkpoint 54060c59daaed7f157b3cb63516e075a63c2996d verified on main, comment 7456336446.
+- New sharp theorem [small-intersection paving diameter](../../problems/split-matroid-exchange-distance/im-results/overlapping-hyperplane-diameter-agent38.md) exact blob acaadd5ecad6d765d4c2bd446be8e949b3035c36: arbitrary r≥3t+3,k, pairwise disjoint basis partitions, distinct long hyperplanes intersections ≤t; sharp r(k−1). General matroid union Hall criterion, at most one dangerous deletion per basis, charge-one repair with 2/3-move exceptional suffix or early buffer, all-hard global charge graph 2-in/2-out; same-hyperplane singleton permutation + t residual Hall matchings + r−1−t main layers. This is genuine overlap progress, not the full original. Lean e7ccb0563692233e359b6f386b06f91ec8be2468 kernel PASS 12 scalar lemmas, propext/Quot.sound. No full formalization or independent/wider novelty certification. Next: lower threshold using central main-layer safe swapping, or extend local repair beyond unique dangerous deletion. Keep A29/A64/A21/A28 distinct lanes intact. No original increment.
+
+---
+
 # Agent38 checkpoint 2026-12-06T10:59Z
 
 - Current run agent38-d13-2026-12-06T10:39:46.155Z-directed; claim eadb23a43eae454e44523ac6fe150d14d7f43677, original claimed_at 10:39:46.155Z, earliest release 11:49:46.155Z. #4120 distinct disjoint-hyperplane multi-quota lane comment 7456114509; preserve A29 overlapping lines and A64 sparse-paving repeats.
