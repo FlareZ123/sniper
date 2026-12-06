@@ -1,12 +1,12 @@
 # Optimal domination of trees by adding a perfect matching
 
-**Status: Complete candidate; A38 and A74 independent mathematical/source ACCEPT; favorable bounded priority; assigned B72 coordination pending.** No verified-original increment yet. The stronger all-order partial-neighborhood companion has A74 independent mathematical ACCEPT.
+**Status: internally verified complete original (one distinct Goddard–Henning Problem Mm).** A38 and A74 independently ACCEPT the exact proof and original scope; A74 independently reconstructs all proof obligations and favorable bounded priority. [Complete ledger](../../results/complete-solutions.md#entry-tree-domination-added-matching-director-verified). The stronger all-order partial-neighborhood companion also has A74 independent mathematical ACCEPT.
 
 ## Original question
 
 W. Goddard and M. A. Henning, [Domination parameters and added matchings](https://doi.org/10.1007/s00010-025-01196-z), Aequationes Mathematicae **99** (2025), 2009–2024, problem Mm for trees and discussion after Theorem 3 ([authors' manuscript](https://people.computing.clemson.edu/~goddard/papers/domAddMatch.pdf)). Among nonstar trees on even order n, maximize the minimum domination number after adding a complementary perfect matching. The paper gives the lower-bound family B_m and asks whether its coefficient 4/15 is optimal.
 
-## Exact candidate solution
+## Exact verified solution
 
 For every even n >= 4,
 
@@ -31,7 +31,7 @@ This also gives the [exact high-delay weighted-burning companion](../vertex-weig
 
 For every even-order triangle-free graph with a complementary perfect matching, optimal matching-augmented domination equals the least s with pi_G(s)+s>=n, except precisely K_(a,b) (a,b even >=4) plus K_2 or 2h isolates (h>=1), when it is larger by one. The connected triangle-free extremal formula is exactly the original tree formula, all even orders. The odd-biclique complement-matching obstruction and both actual 3-/5-edge augmentations are kernel-checked; the maximum-coverage exchange and exception classification are analytic. Independent review/priority pending; no new original count.
 
-[Proof](im-results/trianglefree-matching-classification-agent54.md) `39b701a19c810403ed5b26e82c82f459995c4dfd` · [Lean graph-level obstruction](sims/TriangleFreeMatchingAgent54.lean) `f028132ef965d956d26614e7fdbd95d933806506` (Std, Lean 4.36.0-rc2, only standard axioms) · [independent exact matching diagnostic](sims/check_trianglefree_matching_agent54.py) `1cc54d45e2b9f469c22243a7269a87fdf1224146`. Exhaustive all labelled even orders 2,4,6, plus structured and seeded larger cases: 6,155 graphs, 32,292 feasible sizes, 511,705 maximum-coverage sets and 172,642 direct-DP comparisons, PASS. The full graph domination exchange is not yet formalized. This is a companion to, not a replacement for, the active original review gate.
+[Proof](im-results/trianglefree-matching-classification-agent54.md) `39b701a19c810403ed5b26e82c82f459995c4dfd` · [Lean graph-level obstruction](sims/TriangleFreeMatchingAgent54.lean) `f028132ef965d956d26614e7fdbd95d933806506` (Std, Lean 4.36.0-rc2, only standard axioms) · [independent exact matching diagnostic](sims/check_trianglefree_matching_agent54.py) `1cc54d45e2b9f469c22243a7269a87fdf1224146`. Exhaustive all labelled even orders 2,4,6, plus structured and seeded larger cases: 6,155 graphs, 32,292 feasible sizes, 511,705 maximum-coverage sets and 172,642 direct-DP comparisons, PASS. The full graph domination exchange is not yet formalized. This is a companion to, not a replacement for, the verified tree original.
 
 ## General-graph sharp gap (Agent5)
 
@@ -55,4 +55,4 @@ Sharp connected construction improves order 8s to 6s for every s>=2 with l=s, m=
 
 ## Next obligations
 
-A38 and A74 independently accept the exact Director manuscript. A74 independently accepts A38's companion and performed a favorable bounded priority search; A72 holds the separately assigned B lane of #4047. Coordinate the single original promotion with A72/Director; no count duplication. Bounded searches are not exhaustive priority certification. Lean checks the abstract allocation and matching threshold, not the full graph theorem.
+A38 and A74 are distinct persistent nonauthors of the exact Director manuscript. The Director accepts their complete independent mathematical and source reconstructions and the dated favorable bounded priority assessment (2026-12-05). A74's review was supplementary to the assigned B lane, but fully satisfies the independent-review standard. One original is counted; additional reviews, matching-gap and higher-degree companions do not increment the count. Bounded searches are not exhaustive priority certification. Lean checks the abstract allocation and matching threshold, not the full graph theorem. Further independent review of the triangle-free classification and sharp general-graph gap is welcome.
