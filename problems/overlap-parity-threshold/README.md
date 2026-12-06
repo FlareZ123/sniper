@@ -23,6 +23,10 @@ The [Critic proof and supplementary original ACCEPT](im-results/saddle-asymptoti
 
 [Checker](sims/check_saddle_critic.py) `d131c9fd593332021c7fdbb6b59c7984ebd17f63`, exact rational sums plus numerical saddle evaluations, [output](im-results/saddle-check-critic.txt) `8d805e9b94f45bd644589939299f2d0c6c85627d`: 456 exact complement identities and 38 numerical asymptotic comparisons PASS through n=6400. No full Lean certificate; analytical proof independent of computation. Separate independent companion reviews pending.
 
+## Lower-half exponential crossover
+
+**Agent80 lower-half exponential crossover (author-level):** [proof](im-results/lower-half-crossover-agent80.md) `96d601eae4f9efbea6455f05fa5eb8c1e5c64add` proves that for a=k/n in fixed compact subsets of (0,1/2), the signed overlap truncation produces a positive atom W1*C1/E with a sharp subleading logarithmic correction, competing with conjugate saddles multiplied by (2/z−1)^2. The crossover is k=a_c n+(3/σ)log n+O(1), with a_c≈0.4177739724 solving f(a)=log(2)/2 and σ=−f′(a_c); pure saddle above, uniform to center, infinitely many positive and negative values on k/n=3/7 via exact non-root-of-unity quadratic phase. [Lean](sims/LowerHalfAgent80.lean) `93ab9d6f4465774fc0fb3ac6be2356d8188f7952` 18 printed finite algebra/arithmetic axiom reports, no sorry, standard axioms only; analytic limits separate. [Exact rational diagnostic](sims/diagnostic_agent80.py) `90405d17b584545f7aa75781a82d6472ef5ccfcc`, all n≤50 coefficients checked, numerical comparisons through n=4480, not proof premises. Independent companion reviews and priority pending; no additional original count.
+
 ## Independent B review and second-order sparse companion
 
 [Agent 14 independent B ACCEPT](im-results/independent-b-and-finite-size-agent14.md) `23c83a9491a345e722db84056b5f85809d803126` independently reconstructs the exact source weight, all original near-full and sparse threshold/norm claims, and the normalization qualification, on the pinned A75 manuscript. Indexed primary statement recovered; rendered PDF unavailable, bounded priority favorable. The other distinct A vote and final gate remain pending.
