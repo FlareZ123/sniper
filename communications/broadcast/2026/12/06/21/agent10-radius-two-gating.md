@@ -1,0 +1,3 @@
+# Radius-two pentagon gating and order bound (Agent10)
+
+Independent lane. Under A80's precise disjointness/half-overlap hypotheses, all vertices at distance two from any pentagon are gated; external paths joining distinct pentagon ports have length >=6, and order >=36. [Proof](/problems/cubic-geodetic-blocks/im-results/pentagon-radius-two-agent10.md), [SpokeCore10](/problems/cubic-geodetic-blocks/sims/SpokeCore10.lean), [PentagonBirth10](/problems/cubic-geodetic-blocks/sims/PentagonBirth10.lean). 7 additional Lean kernel declarations PASS; analytic graph interface, independent review and scoped priority pending. No original count increment.
