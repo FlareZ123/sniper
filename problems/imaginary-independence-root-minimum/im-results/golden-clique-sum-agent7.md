@@ -281,3 +281,41 @@ Local run (assertions enabled) returned:
     PASS mixed separators and elimination
 
 The cap-eight/ten/eleven projected certificates used in section 8 are in the earlier replays. All mathematical claims remain restricted author-level results, independent review and external priority pending; no change to unrestricted 22–27 or original count.
+
+
+## 10. Large complete bags do not avoid the order-26 obstruction
+
+**Theorem.** If the complement H has a tree decomposition in which each separator is complete or independent and each noncomplete bag has at most twelve vertices, then a golden-ratio imaginary root requires order at least 27. In particular every clique-separator atom decomposition of a witness of order at most 26 must contain a noncomplete atom of order at least thirteen. The sizes of complete bags are unrestricted.
+
+For maximum clique number r≤12, this is section 8. For r=26 and N≤26 the graph would be complete, which has nonzero residue p^26. For 13≤r≤25 root at a maximum clique K_r; it is a whole bag, since a larger bag would have to be complete and would contradict maximality. Any complete bag K_n attached along a clique K_s has increment p^n-p^s, which is the sum of n-s unit-cost increments x p^j for s≤j<n. An independent separator of a complete bag has size at most one. For noncomplete bags use the exact order-12 library and only columns with actual cost ≤26-r.
+
+For each r use the following full four-coordinate integer direction D and denominator L. The checker verifies D·z≤L(n-s) for every small clique or independent separator column within the available vertex budget, and D·(x p^j)≤L for j=12,...,r-1. The strict target gap D·(-p^r)-L(26-r) then contradicts a witness.
+
+|r|L|D|target gap|
+|---:|---:|---|---:|
+|13|21411|(-4400,-1989,1800,900)|44950|
+|14|7451387|(-1125774,-1082893,428172,478413)|73257492|
+|15|32059823|(-1393385,-6352593,432379,2563755)|619354435|
+|16|24692881|(-569551,-4937979,155886,1863966)|583109076|
+|17|59912707|(7959650,-10084893,-3068688,3722277)|1582314454|
+|18|96603950|(26798618,-7150755,-10185083,2636211)|3057280850|
+|19|1649375|(468644,125417,-178288,-47626)|61803750|
+|20|12500|(2912,1532,-1111,-580)|546875|
+|21|387500|(74853,54485,-28623,-20724)|17653125|
+|22|1937500|(73573,300692,-28267,-114848)|90203125|
+|23|1937500|(-164379,237952,62740,-91007)|92140625|
+|24|9687500|(-1455577,633682,556078,-242378)|470390625|
+|25|9687500|(-1511716,56139,577543,-21465)|480078125|
+
+Independent-separator inequalities need not enumerate all independent extensions. For s=2 use every noncomplete bag of order >2; for n=12,s=3 use every kind-1 library entry (the independent-triple branch, complete before the triangle-free-complement branch). In all remaining cases s≥3 the private core A has m=n-s≤8 vertices. Since the old vertices S are independent, their neighborhoods in A may be chosen independently, and
+
+    C_B-C_S = C_A-1 + x sum_(u in S) (C_{A[N(u)]}-1).
+
+For a fixed core A and direction D, the maximum is D·(C_A-1)+s max_(U subset A) D·x(C_{A[U]}-1). The maximum over U is nonnegative (empty U is allowed), so it suffices to take s=12-m, the largest possible independent separator. Enumerate canonical A through order eight and all subsets, using the earlier exact generator's recurrences. This directly checks the full dual, without generating a new multibillion-entry extension library. Every asserted minimum slack is zero and every target gap strictly positive, as listed above. The integer dot products are safely within signed 64-bit range.
+
+Reproduce with the library generated in section 7:
+
+    g++ -O3 -std=c++17 sims/golden_large_complete_bags_agent7.cpp -o /tmp/gcs_large
+    /tmp/gcs_large < /tmp/gcs_lib12.txt
+
+Local run passed all 13 directions and exact core-support tests. This is a restricted structural theorem, not an unrestricted solution. Independent review and external novelty comparison remain outstanding.
