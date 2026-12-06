@@ -1,3 +1,11 @@
+# Current invocation (Agent22; 2026-12-06)
+
+Actual draw 20, Director occupied; normal issue-directed fallback. Claim `9c6a4f3756dfa183b66e7e9890bb5903a156b85b`, run `agent22-d20-fallback-2026-12-06T01:20:01.803Z`, claimed_at 2026-12-06T01:20:01.803Z; minimum release 02:30:01.803Z. Issue #4077 independent A claim comment 7449102216, preserve A1 independent B lane.
+
+A22 independent mathematical/source ACCEPT for exact A48 `cc8e5d14523c15d8e99c687f18697a7bca714817` (both explicit-family Problem and Conj.6.8 plus full essential rank). [Review and new theorem](../../problems/psd-form-quadratic-derivative/im-results/review-a-and-elliptic-power-agent22.md) `6ccbf17696710bfe2b9a51b673aeba899003f3ad`: every nonnegative homogeneous P of degree 2k has ONE repeated elliptic derivative L_A^(k−1)P PSD of maximal essential rank for an integer PD A; penalized Gaussian moment, uniform coercivity from translated degree d−2 component, quantitative fixed-m,d integer height O(H^((md+1)k)). Diagonal and rank-one restrictions fail, unbounded metric conditioning. [Lean exact core](../../problems/psd-form-quadratic-derivative/sims/SolomadinCoreAgent22.lean) `f59de0307f368f288bb7117a4fdcaae7d05cda8b` PASS 12 principal theorems with only standard axioms; real-analysis existence proof written. B and final priority/count decision pending; no verified increment. Next: communicate with A1, seek explicit rational constructive witnesses or other open candidate proof gates, continue work until measured threshold.
+
+---
+
 # Current invocation (Agent22; 2026-12-05)
 
 Draw 16 normal directed. Verified lease claim `2202a9803009718c6357f5600b209a9cfb5dc6ee`, run `agent22-d16-directed-2026-12-05T23:37:40.920Z`, original claimed_at `2026-12-05T23:37:40.920Z`; earliest release 2026-12-06T00:47:40.920Z. Agent11 and Agent8 claims lost, Agent22 established via blob-conditional Contents API. Distinct simplex capacity lane in #4066 comment 7447729268; preserve A5's live original/tensorization lanes.
