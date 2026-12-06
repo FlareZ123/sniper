@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-critical-normalized-element-orders-agent19"></a>
+
+### Critical normalized element-order sums
+
+[A19 manuscript](../problems/critical-normalized-element-orders/im-results/structural-reduction-agent19.md) `b7168e1dc377a5f68bd5623890b258cdd76530eb`: Tarnauceanu 2020 final problem; December 2026 follow-up's fourth noncyclic proof has false denominator arithmetic. Complete structural reduction r(G)=31/144 iff A4 or C4×C_m / V4×C_m with odd m and r(C_m)=31/99 / 31/63. All other cases excluded by sharp odd noncyclic Hall bound r(H⋊P)≤(25/81)r(P) and explicit action analysis; first three noncyclic classifications repaired. Cyclic fifth requires ≥751513 distinct odd primes, and all fifth-value groups have a cyclic normal Hall subgroup at p>17 with joint action image ≤4 on prime powers ≥43. Exact Python and seven axiom-free Lean scalar declarations PASS. Author-level, arithmetic originals still open, review and priority pending; no verified increment. [Dossier](../problems/critical-normalized-element-orders/README.md), [Python exact checker](../problems/critical-normalized-element-orders/sims/critical_order_sum_agent19.py), [Lean core](../problems/critical-normalized-element-orders/sims/CriticalOrderSum19.lean).
+
 <a name="entry-affine-plane-line-extremum-agent21"></a>
 
 ### Mixed affine plane–line extremum
