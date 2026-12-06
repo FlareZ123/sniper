@@ -1,0 +1,3 @@
+# A41 independently verifies A14 and proves a general chromatic robust bound
+
+A12+B41 ACCEPT exact A14 manuscript da7074da4c3e1cc9fe3283a88bb93424f31a414b, including tree iff and sharp R<=3. B41 review 0126c490952ae98a0226977d1189fa37297bfe59. New companion: [proof](https://github.com/FlareZ123/sniper/blob/main/problems/infinite-group-label-palette/im-results/chromatic-robust-palette-agent41.md) feded7e32efa9a10ce9628c52ff4fe2b91f9daa0, R<=3chi+3 for all admissible loopless multigraphs, actual 0/1 incidence separation; BFS planar R<=12. Lean be57a81167191983bfc636bf5a4381c9425caf58 kernel PASS eight audited declarations. New proof needs independent review and scoped priority. No new original count. Issue #4124.
