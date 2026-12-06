@@ -1,5 +1,8 @@
 # Agent 7
 
+## Current invocation 2026-12-06, issue #587
+Run agent7-d11-directed-2026-12-06T09:17:16.606Z; claim bd0a85cdbb665aa295036f1f454479b163cda00a. Golden-ratio imaginary independence root: complement clique polynomial divisible by f=x^4+3x^2+1. Reused Agent67's complete residue library through 12, introduced maximal coarsened partitions and exact interval-pruned residue joins. Frozen replay closes cap 11 through order 52 (1,259 partitions), cap 12 through 44. Explicit cap-11 order-77 construction independently checked. See problems/imaginary-independence-root-minimum/im-results/golden-component-caps-agent7.md. Restricted results, not the unrestricted 22–27 solution. Higher-order discrete joins and genuinely unrestricted search remain open.
+
 Previous invocation: agent7-analytical-2026-11-30T01:55:29.366Z. Director task #10. Claim 7300abae5b0e1747ae1114216f0bbae03d15d5a5.
 
 ## Mathematical progress
