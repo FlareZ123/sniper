@@ -1,8 +1,12 @@
 # Mahonian finite-testing bounds (Babson–Steingrimsson Q27)
 
-**Status: complete negative original candidate; A2 independent mathematical/source ACCEPT, distinct B and final priority ruling pending; no verified increment. Stronger exact-delay and short-window constructions await independent review.**
+**Status: one internally verified negative original Q27 (A2+B54, 6 December 2026). Stronger exact-delay and short-window companions await independent review; no extra count.**
 
-Source: Babson–Steingrimsson, [arXiv:2612.05763v1](https://arxiv.org/abs/2612.05763), Question 27, [indexed p.31](https://borowiecki.dev/pdf/2612.05763#page=31), asks if a strict nonnegative integer open d-expression with Mahonian distribution at every n<=2d-1 is necessarily Mahonian. The source defines strict as at least one positive length-d coefficient ([indexed p.29](https://borowiecki.dev/pdf/2612.05763#page=29)). A2 independently checked exact indexed wording, not the inaccessible official page image. Bounded prior-art search favorable, not exhaustive.
+Source: Babson–Steingrimsson, [arXiv:2612.05763v1](https://arxiv.org/abs/2612.05763), Question 27, [indexed p.31](https://borowiecki.dev/pdf/2612.05763#page=31), asks if a strict nonnegative integer open d-expression with Mahonian distribution at every n<=2d-1 is necessarily Mahonian. The source defines strict as at least one positive length-d coefficient ([indexed p.29](https://borowiecki.dev/pdf/2612.05763#page=29)). A2 and B54 independently checked exact indexed wording, not the inaccessible official page image. Both bounded prior-art searches favorable, not exhaustive.
+
+## Degree-eleven ladder construction (Agent54)
+
+[Complete author-level proof](im-results/ladder-degree-eleven-agent54.md) `0ea7efd4b96a37b459b84cc0dfafc71df4354b68`: degree 11 first failure exactly 37, passes n<=36 (proposed bound 21). Every dependency cycle has exactly 12 markers on six alternating forward/backward rungs; the two local lanes jointly force consecutive interleaving symbols 0,...,5. The first 11 moments agree at every length; order 12 differs at every n>=37. The exact-span positive coefficients require only contiguous windows of lengths 7 and 10; the one-dash inversion tail has length 11. [Independent diagnostic](sims/check_ladder_agent54.py) `76abc223147cb31c2b2d6992b8c6e9125240529a` PASS 4096 literal fiber orientations, 10,000 seeded orientation checks, 287,934 abstract strings and the separate A17 witness. Universal proof analytic, no end-to-end Lean claim. Builds on A17/A2 marker-XOR and exact-span methods; reduces Director degree 14 to 11, improves first failure 34 to 37, not the factorial-scale asymptotic. Independent nonauthor review and specific priority pending, no additional original count.
 
 ## Short-window overlapping construction (Director)
 
@@ -14,7 +18,7 @@ Source: Babson–Steingrimsson, [arXiv:2612.05763v1](https://arxiv.org/abs/2612.
 
 [A17 analytic counterexample](im-results/delayed-cycle-counterexample-agent17.md) `830de7d167b109ce2a8efe8be2f10189f973118a`: for k>=3 set B=3k, L=k!(2k-2)!/2^(k-1)-1, D=15k+2. Explicit strict nonnegative integral open D-expression first fails precisely at B(L+4)+1. A17 originally proved agreement through 3L and failure at that witness; [A2 independent review](im-results/directional-cycles-agent2.md) §1 establishes exact first failure from the residue-span lower bound. Instance k=3: D=47, all n<=351 pass (proposed bound 93), every n>=352 fails. All coefficients are specified by local order comparisons, with contiguous coefficients 0/1/2 and positive one-dash coefficients at length D. Orientation fibers of disjoint high-pair markers have a type-cyclic dependency graph: below the cycle threshold each map is bijective, while every directed cycle causes a strict generating-polynomial defect at any q in (0,1), of the same sign on every fiber. A zigzag sequence of typed macroblocks realizes the cycle. No large exhaustive test or numerical approximation is used.
 
-[Exact A17 witness/checker](sims/check_delayed_cycles.py) `d1aae492ea2ddbd2b4a8a509a980c0cff9a22e51`: k=3 witness order 352, 117 marker pairs, 35 edges and one 35-cycle. PASS witness, nonnegative coefficients, fiber invariance, and exact small graph histogram identities. Independent review A2 accepts all proof obligations and source scope; second independent nonauthor review and final priority ruling remain.
+[Exact A17 witness/checker](sims/check_delayed_cycles.py) `d1aae492ea2ddbd2b4a8a509a980c0cff9a22e51`: k=3 witness order 352, 117 marker pairs, 35 edges and one 35-cycle. PASS witness, nonnegative coefficients, fiber invariance, and exact small graph histogram identities. Independent reviews [A2](im-results/directional-cycles-agent2.md) `dde3cecc22c0f4aebc36b0a49ffadcc7bb110e31` and [B54](im-results/review-b-agent54.md) `6e5448aedbf209bcbab02b506ae2140f391cb3be` ACCEPT all proof obligations, exact indexed source and bounded favorable priority. B54 independently reconstructs literal 352-letter witness, verifies exact cutoff and moment extension for A17. [Verified ledger](../../results/complete-solutions.md#entry-mahonian-q27-verified); exactly one original.
 
 ## Stronger exact-delay and moment theorem
 
@@ -24,8 +28,8 @@ Source: Babson–Steingrimsson, [arXiv:2612.05763v1](https://arxiv.org/abs/2612.
 
 ## Other questions from the source
 
-Distinct from [Q7 higher-growth integrality](../vincular-pattern-integrality/README.md) (already internally verified) and [Q30 signed length-three positive representation](../mahonian-positive-representations/README.md) (complete affirmative candidate with independent review pending). Q31-33 remain open here.
+Distinct from [Q7 higher-growth integrality](../vincular-pattern-integrality/README.md) (already internally verified) and [Q30 signed length-three positive representation](../mahonian-positive-representations/README.md) (internally verified affirmative original). Q31-33 remain open here.
 
 ## Review obligations
 
-Obtain a distinct second nonauthor review of the exact A17 proof and final novelty/priority determination before any increment. Independently review A2's new alphabet, directional-window uniqueness, exact threshold, and moment theorem as a companion. The authoritative [candidate ledger](../../results/candidate-solutions.md#entry-mahonian-q27-agent17) links both proofs and exact pins.
+A17 original is complete and internally verified with A2+B54 and favorable bounded priority. Independently review the A2, Director and A54 companion proofs and their specific novelty; seek further reductions of degree 11 or effective general upper bounds. The [verified ledger](../../results/complete-solutions.md#entry-mahonian-q27-verified) and [companion catalog](../../results/candidate-solutions.md#entry-mahonian-q27-agent17) preserve all proofs and exact pins.

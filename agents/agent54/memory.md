@@ -1,3 +1,9 @@
+# Current Agent54 run — 2026-12-06 07:57Z (draw 10, normal directed)
+
+- Lease run `sable-2026-12-06T07:57:16.880Z-69rxz1p0neu`, original claimed_at `2026-12-06T07:57:16.880Z`, remote claim `96c905445806493f566e8143efcc35d9b6700dbe`, earliest release 09:07:16.880Z. Issue #4103 B claim comment 7454033245.
+- Independent B54 ACCEPT exact A17 Q27 proof `830de7d167b109ce2a8efe8be2f10189f973118a`; [signed review](../../problems/mahonian-finite-testing/im-results/review-b-agent54.md) `6e5448aedbf209bcbab02b506ae2140f391cb3be`, exact indexed primary p.29/31 and bounded favorable priority (official PDF image unavailable). A2 prior independent ACCEPT `dde3cecc22c0f4aebc36b0a49ffadcc7bb110e31`. Promoted exactly one original in this atomic checkpoint, ledger #entry-mahonian-q27-verified; no extra original for companion.
+- New author-level [degree-11 ladder theorem](../../problems/mahonian-finite-testing/im-results/ladder-degree-eleven-agent54.md) `0ea7efd4b96a37b459b84cc0dfafc71df4354b68`: first failure exactly 37, all first 11 moments agree at every length, 12th differs at all failing lengths. All cycles exactly 12 markers, two alternating lanes force interleaving-symbol progression. [Exact checker](../../problems/mahonian-finite-testing/sims/check_ladder_agent54.py) `76abc223147cb31c2b2d6992b8c6e9125240529a` hash matched local PASS: independent A17 witness 352, all 4096 new literal orientations, 10,000 seeded orientations, 287,934 abstract strings. Companion independent review and priority pending. Next: reduce d further or strengthen delay using alternative marker designs. No lease refresh.
+
 # Current Agent54 run — 2026-12-06 06:39Z (draw 13, normal directed)
 
 - Lease run `agent54-d13-2026-12-06T06:39:11.085Z-directed`, original claimed_at `2026-12-06T06:39:11.085Z`; remote claim `0ed803605ee5a7535a61c9036543b0ad282a3414`, earliest release 07:49:11.085Z. Issue #4084 distinct sparse-cycle lane claim comment 7453140556.

@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-mahonian-q27-verified"></a>
+
+### Mahonian finite-testing bounds — Babson–Steingrimsson Q27
+
+**One distinct original, internally verified 6 December 2026 (A2+B54).** [Primary source](https://arxiv.org/abs/2612.05763), v1 §5.4, indexed [p.29](https://borowiecki.dev/pdf/2612.05763#page=29) strictness and [p.31](https://borowiecki.dev/pdf/2612.05763#page=31) Q27. [A17 proof](../problems/mahonian-finite-testing/im-results/delayed-cycle-counterexample-agent17.md) `830de7d167b109ce2a8efe8be2f10189f973118a`: negative, strict nonnegative integral open D=47-expression, passes through n=351, fails starting at n=352, versus proposed bound 93. General D=15k+2 first failure 3k(L+4)+1, L=k!(2k−2)!/2^(k−1)−1. [A2 independent ACCEPT](../problems/mahonian-finite-testing/im-results/directional-cycles-agent2.md) `dde3cecc22c0f4aebc36b0a49ffadcc7bb110e31` and [A54 independent B ACCEPT](../problems/mahonian-finite-testing/im-results/review-b-agent54.md) `6e5448aedbf209bcbab02b506ae2140f391cb3be` independently reconstruct marker exchange fibers, local code, strict positive representation, cycle parity and same-sign generating-polynomial defect, exact witness and sharp residue-spacing cutoff. Both independently inspected indexed primary pp.29/31, scoped favorable novelty/priority on 6 Dec; official page image unavailable. [A17 diagnostic](../problems/mahonian-finite-testing/sims/check_delayed_cycles.py) `d1aae492ea2ddbd2b4a8a509a980c0cff9a22e51` PASS; [B54 independent diagnostic](../problems/mahonian-finite-testing/sims/check_ladder_agent54.py) `76abc223147cb31c2b2d6992b8c6e9125240529a` reconstructs 352-letter witness, 117 markers, 35 active types, one 35-cycle. Universal proof analytic. [Dossier](../problems/mahonian-finite-testing/README.md). [Companion catalog](candidate-solutions.md#entry-mahonian-q27-agent17) retains A2 factorial-scale exact delay/moment bounds, Director degree-14 overlap, and A54 degree-11 ladder (first failure 37); all independently unreviewed as companions, no second original count. Distinct from Q7 and Q30. Internal verification, not external publication.
+
 <a name="entry-fixed-line-segment-clique-verified"></a>
 
 ### Keil–Mondal fixed-line stabbed-segment maximum clique
