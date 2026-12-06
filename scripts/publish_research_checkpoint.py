@@ -441,6 +441,65 @@ def make_catalog_replay(old, new, path):
 
 
 @dataclass(frozen=True)
+class CatalogPrependReplay:
+    inserted: bytes
+    entries: tuple
+    slugs: tuple
+
+
+def replay_catalog_prepend(data, plan, path):
+    header = CATALOG_HEADERS[path] + b"\n"
+    require(data.startswith(header) and CATALOG_BOUNDARY.match(data, len(header)),
+            "Live catalog front changed or has no anchored boundary: " + path)
+    counts = anchor_counts(data)
+    for (anchor, _), _span in plan.entries:
+        require(not counts[anchor], "Prepared catalog anchor already exists: " + anchor.decode())
+    for slug in plan.slugs:
+        require(b"/problems/" + slug + b"/" not in data,
+                "Prepared catalog problem already mentioned; reconcile: " + slug.decode())
+    result = header + plan.inserted + data[len(header):]
+    parsed = catalog_records(result, path)
+    require(all(parsed.get(key) == span for key, span in plan.entries),
+            "Catalog prepend changed standalone record boundaries: " + path)
+    return result
+
+
+def make_catalog_prepend(old, new, path):
+    """Only pure front insertions of distinct, previously unmentioned dossiers."""
+    header = CATALOG_HEADERS[path] + b"\n"
+    tail = old[len(header):]
+    if (not old.startswith(header) or not new.startswith(header) or not tail
+            or not new.endswith(tail) or len(new) <= len(old)):
+        return None
+    inserted = new[len(header):len(new)-len(tail)]
+    block = header + inserted
+    try:
+        entries = tuple(sorted(catalog_records(block, path).items(), key=lambda item: item[1]))
+        if not entries or entries[0][1][0] != len(header):
+            return None
+        if anchor_counts(inserted) != collections.Counter(key[0] for key, _ in entries):
+            return None
+        slugs = []
+        for i, (_, (start, end)) in enumerate(entries):
+            stop = entries[i+1][1][0] if i+1 < len(entries) else len(block)
+            separator = block[end:stop]
+            if len(separator) < 2 or separator.strip(b"\n"):
+                return None
+            record = block[start:end]
+            linked = set(re.findall(rb"\]\(\.\./problems/([a-z0-9][a-z0-9-]*)/[^()\s]+\)", record))
+            mentioned = set(re.findall(rb"/problems/([a-z0-9][a-z0-9-]*)/", record))
+            if len(linked) != 1 or linked != mentioned:
+                return None
+            slugs.append(next(iter(linked)))
+        if len(set(slugs)) != len(slugs):
+            return None
+        plan = CatalogPrependReplay(inserted, entries, tuple(slugs))
+        return plan if replay_catalog_prepend(old, plan, path) == new else None
+    except (ValueError, UnicodeError):
+        return None
+
+
+@dataclass(frozen=True)
 class PromotionRootReplay:
     old_count: int
     delta: int
@@ -591,7 +650,16 @@ def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion
                         # so the existing touched-tree guards also protect its
                         # absence on fresh main. No inferred problem identity.
                         hunks = append
+                if hunks is None and path in CATALOG_RECORD_INDEXES:
+                    prepend = make_catalog_prepend(original, revised, path)
+                    if prepend is not None and all(any(
+                            status in {"A", "M"} and changed.startswith("problems/" + slug.decode() + "/")
+                            for status, changed in changes) for slug in prepend.slugs):
+                        # Every inserted record's own dossier participates in the
+                        # normal touched-problem tree guard below. No new lock.
+                        hunks = prepend
                 replay_mode = ("distinct-slug append" if isinstance(hunks, PortfolioAppendReplay)
+                               else "distinct-dossier catalog prepend" if isinstance(hunks, CatalogPrependReplay)
                                else "complete-record" if hunks else "strict-context fallback")
                 print("Index replay mode:", path, replay_mode, flush=True)
             if hunks is None:
@@ -636,6 +704,8 @@ def build_tree(head, specs, guards):
                 revised = replay_ledger_prepend(current, hunks)
             elif isinstance(hunks, CatalogRecordReplay):
                 revised = replay_catalog_records(current, hunks, path)
+            elif isinstance(hunks, CatalogPrependReplay):
+                revised = replay_catalog_prepend(current, hunks, path)
             elif isinstance(hunks, PortfolioAppendReplay):
                 revised = replay_portfolio_append(current, hunks)
             else:

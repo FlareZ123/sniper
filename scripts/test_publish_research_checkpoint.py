@@ -380,6 +380,78 @@ class ExactReplayTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Read dependency changed'):
             p.build_tree(changed, specs, guards)
 
+    def test_distinct_dossier_catalog_prepend(self):
+        for path, prefix in p.CATALOG_HEADERS.items():
+            with self.subTest(path=path):
+                header = prefix + b'\n'
+                def rec(anchor, slug, body=b'Proof.'):
+                    return (b'<a name="entry-' + anchor + b'"></a>\n\n### ' + anchor +
+                            b'\n\n[Proof](../problems/' + slug + b'/proof.md) ' + body + b'\n\n')
+                old = header + rec(b'old', b'old')
+                insert = rec(b'new', b'x') + rec(b'new2', b'y', b'Proof.\n\n**Companion:** Verified lemma.')
+                new = header + insert + old[len(header):]
+                plan = p.make_catalog_prepend(old, new, path)
+                self.assertIsInstance(plan, p.CatalogPrependReplay)
+                live = (header + rec(b'concurrent', b'z') +
+                        old[len(header):].replace(b'Proof.', b'New review.') + rec(b'last', b'last'))
+                self.assertEqual(p.replay_catalog_prepend(live, plan, path),
+                                 header + insert + live[len(header):])
+                for collision in (rec(b'new', b'w'), rec(b'different', b'x')):
+                    with self.assertRaises(ValueError):
+                        p.replay_catalog_prepend(header + collision + live[len(header):], plan, path)
+                for bad in (header + b'Preamble\n\n' + live[len(header):],
+                            live.replace(header, header+b'\n', 1), live+b'\x60\x60\x60\nfence\n\x60\x60\x60\n'):
+                    with self.assertRaises(ValueError):
+                        p.replay_catalog_prepend(bad, plan, path)
+                for malformed in (rec(b'new', b'x', b'Proof.\n\nUnlabeled paragraph.'),
+                                  rec(b'new', b'x') + rec(b'another', b'x'),
+                                  rec(b'new', b'x', b'[Other](../problems/z/p.md)'),
+                                  rec(b'new', b'old'), rec(b'old', b'x'),
+                                  rec(b'new', b'x').rstrip(b'\n')+b'\n',
+                                  rec(b'new', b'x')+b'unanchored\n\n'):
+                    self.assertIsNone(p.make_catalog_prepend(old, header+malformed+old[len(header):], path))
+                self.assertIsNone(p.make_catalog_prepend(old, new.replace(b'entry-old', b'entry-changed'), path))
+                self.assertIsNone(p.make_catalog_prepend(old, old+rec(b'new', b'x'), path))
+
+    def test_catalog_prepend_publication_requires_touched_dossier_and_exact_guards(self):
+        path = 'results/candidate-solutions.md'
+        header = p.CATALOG_HEADERS[path].decode() + '\n'
+        def record(anchor, slug, body):
+            return f'<a name="entry-{anchor}"></a>\n\n### {anchor}\n\n[Proof](../problems/{slug}/proof.md) {body}\n\n'
+        old = record('old', 'old', 'Original evidence.')
+        inserted = record('new', 'x', 'Candidate proof.')
+        self.put(path, header + old)
+        base = self.commit('catalog base')
+        self.put(path, header + inserted + old)
+        unguarded = self.commit('Agent 1: prepared without problem change')
+        specs, _ = p.prepare(base, unguarded, 'agent1', [path], {}, record_replay=[path])
+        self.assertNotIsInstance(specs[path][-1], p.CatalogPrependReplay)
+        self.git('reset', '--hard', base)
+        self.put(path, header + inserted + old)
+        self.put('problems/x/review.md', 'exact independent evidence\n')
+        prepared = self.commit('Agent 1: new candidate record')
+        specs, guards = p.prepare(base, prepared, 'agent1', [path], {}, record_replay=[path])
+        self.assertIsInstance(specs[path][-1], p.CatalogPrependReplay)
+        self.assertEqual(guards['problems/x'], p.obj(base, 'problems/x'))
+        self.git('reset', '--hard', base)
+        concurrent = record('concurrent', 'y', 'Independent candidate.')
+        live = header + concurrent + old.replace('Original evidence.', 'Concurrent review.')
+        self.put(path, live)
+        self.put('problems/y/proof.md', 'independent new proof bytes\n')
+        head = self.commit('concurrent independent candidate')
+        tree = p.build_tree(head, specs, guards)
+        self.assertEqual(p.read(tree, path).decode(), header + inserted + live[len(header):])
+        self.assertEqual(p.obj(tree, 'problems/x/review.md'), p.obj(prepared, 'problems/x/review.md'))
+        self.assertEqual(p.obj(tree, 'problems/y/proof.md'), p.obj(head, 'problems/y/proof.md'))
+        exact_specs, exact_guards = p.prepare(base, prepared, 'agent1', [path],
+                                             {path: p.obj(base, path)}, record_replay=[path])
+        with self.assertRaisesRegex(ValueError, 'Read dependency changed'):
+            p.build_tree(head, exact_specs, exact_guards)
+        self.put('problems/x/proof.md', 'overlapping proof change\n')
+        changed = self.commit('same dossier changed')
+        with self.assertRaisesRegex(ValueError, 'Read dependency changed'):
+            p.build_tree(changed, specs, guards)
+
     def test_explicit_read_pins_on_changed_paths_remain_strict(self):
         proof = 'problems/x/proof.md'
         added = 'problems/x/review.md'

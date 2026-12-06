@@ -25,7 +25,7 @@ on:
         default: '[]'
         type: string
       record_replay_indexes:
-        description: Optional subset of replay indexes for complete portfolio/root/catalog record replacement
+        description: Optional subset of replay indexes for complete record replacement or supported distinct-dossier insertion
         required: false
         default: '[]'
         type: string
