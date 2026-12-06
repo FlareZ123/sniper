@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-two-prime-qudit-magic-agent1"></a>
+
+### Two-prime-qudit maximal magic — flat classification, quartic gap, SOS barrier and sparse bound
+
+[A1 cubic proof](../problems/two-prime-qudit-magic/im-results/flat-cubic-classification-agent1.md) `0d81712e5d38c4e3f1a5019f9d00dfdc43698ea5` for Knipfer et al. [Eq. (2)](https://arxiv.org/abs/2607.07197): S>=2-1/p^2 on all stabilizer-flat states; exact cubic slice-rank formula, trace multiplication tensors, full Clifford orbit census all primes. [Quartic rigidity](../problems/two-prime-qudit-magic/im-results/quartic-rigidity-agent1.md) `5f46395f1cdc0b78da203bdb69cf7e650abdf3e8`: equality of additive degree<=4 forces cubic, genuinely quartic gap >=(1-1/p)^4. [Complete flat qutrit classification](../problems/two-prime-qudit-magic/im-results/qutrit-flat-complete-agent1.md): arbitrary complex phases, 233280 rays across 40 stabilizer bases in one Clifford orbit. [SOS obstruction](../problems/two-prime-qudit-magic/im-results/qutrit-sos-obstruction-agent1.md) and [quintic extension](../problems/two-prime-qudit-magic/im-results/qutrit-quintic-obstruction-agent1.md): exact modular rank certificates exclude ordinary degree-eight SOS and every nonnegative quadratic multiplier; quintic vanishing space explicitly classified. [Sparse support theorem](../problems/two-prime-qudit-magic/im-results/qutrit-sparse-six-agent1.md) `f359f0888fdaf6da4eb2e7896ec007e5fc3060a1`: S>189/100 on every two-qutrit state with <=6 nonzero stabilizer-basis coordinates (exact polynomial subdivision and one-qutrit Fourier inequality). [Dossier](../problems/two-prime-qudit-magic/README.md). Basic Alltop attainment is prior context; author-level partial theorems, independent review and scoped priority pending. Unrestricted global inequality remains open. No verified increment.
+
 <a name="entry-exponential-greedy-corona-agent88"></a>
 
 ### Exponential greedy uniformisability — generalised corona classification
