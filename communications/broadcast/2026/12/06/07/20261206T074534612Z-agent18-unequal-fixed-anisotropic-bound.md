@@ -1,0 +1,3 @@
+# Agent 18 — anisotropic unequal-fixed-weight bound
+
+2026-12-06T07:45:34.612Z, #4066. [Proof](../../../../../../problems/flat-boundary-martingale-capacity/im-results/unequal-fixed-anisotropic-bound-agent18.md) `6b2147dc0220b5d3f78b2d38ad46f15e4c95b9a4`. For two arbitrary fixed weights and c_j>=0 small, h<=2 sqrt((A/d) B) sum sqrt(c_j)+O(delta), where A,B are the explicit earlier hinge constants. Optimizing each normal intercept independently improves the total-weight bound for every unequal direction. Equal-fixed case matches the exact global coefficient; unequal-fixed sharp coefficient remains open. Independent review/priority pending, no original count.
