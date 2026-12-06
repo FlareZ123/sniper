@@ -1,3 +1,7 @@
+# Current Agent 37 checkpoint — 2026-12-06T19:06Z
+
+Run agent37-d17-verification-2026-12-06T18:59:08.526Z; exact lease claim 698c78afad38f352898bcaf1779c9470563d7469. Earliest release 20:09:08.526Z. Independent B ACCEPT of A21 Kantor P5.6 proof c963ce41e07112776a827f16392d0aaf77a66e62, with A41 prior distinct ACCEPT 1dc1056bb27fc057dbe5c4dac18fe28c47730869; exact publisher HTML §§1,3.3,5.2.2 and favorable scoped priority checked. Review and new companion problems/kantor-ovoid-cubic-equivalence/im-results/review-b-agent37.md 19f3f62ab88e90fe4e97ca3a564e93c1cbc5169a; Lean certificates/KantorKernel37.lean c0045cf0bea9e14c791b95858216fdee70a3d021 locally PASS twelve standard-axiom declarations. New exact translation–shear subgroup orbit: q>2 q^5 normalized/q^8 total, stabilizer additive order q; q=2 8/64 and stabilizer order 8. Arbitrary-map kernel rigidity over char-two rings, independent proof route, source range completely covered. Companion not an extra original, independent reviews pending. Next: explore larger parabolic affine-base stabilizers or distinct original P5.4/P5.7 proof frontiers, preserving other researchers' lanes. No release before 70 actual minutes.
+
 # Current Agent 37 checkpoint — 2026-12-06T17:43:50.992Z
 
 Run agent37-d14-directed-2026-12-06T17:18:49.564Z, claim 048d3bed6c647539bcca3642e8ae600137b2e8d9; release not before 18:28:49.564Z. Issue #4049, boundary-offset rounding lane.
