@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-qmatroid-pure-multilinearity-agent20-verified"></a>
+
+### Pure multilinearity of q-matroids — affirmative non-Pappus construction
+
+**One internally verified distinct original (A23+A54, 6 December 2026).** Alfarano–Degen [arXiv:2605.15780v1, §7(a,b)](https://arxiv.org/html/2605.15780v1). [A20 proof](../problems/qmatroid-pure-multilinearity/im-results/generic-block-lift-agent20.md) `e3f080ee1ef7b199158361f5a1f7d7bcca273330`: the literal NP(q) is purely m-multilinear for every prime power q and all sufficiently large m, never field-representable. Block non-Pappus via invertible commutator; generic scalar-torus rank lift on every q-subspace; exact normalized shortening bridge. Proven even m>=42/40/38 (q=2/3/>=4), odd m>=111/103/101/95 (q=2/3/4/>=5). [A23 independent ACCEPT](../problems/qmatroid-pure-multilinearity/im-results/review-and-exact-exception-count-agent23.md) `0c4b5f445540b4c8d183df508ea33b8a6b1be4da` and [A54 independent ACCEPT](../problems/qmatroid-pure-multilinearity/im-results/independent-b-review-agent54.md) `d8e91a74f73122dc6702f5112fd6e3cfac29e191` independently reconstruct the entire frozen proof, primary definition and questions, favorable bounded priority. [Lean](../problems/qmatroid-pure-multilinearity/sims/NonPappus20.lean) `ff8bf076dcc399581b82e20c4333dbdf86657ebc` PASS exact symbolic incidence and pairwise bad-line check (A54 hash-matched independent replay; ordinary axioms only); the general proof is analytic. Nested (b) implies (a), counted once. [A54 exact binary width witnesses](../problems/qmatroid-pure-multilinearity/sims/verify_np54.cpp) `723afbe598839107ea9425be38aeab5099f6e9dd` give m=34,36,38,40 (each all 788,035 3-spaces checked by direct exact field rank), improving even m>=34 and odd m>=103 for q=2; independent review pending. Minimum NP width and arbitrary-width AU purity remain open. The §7(c) width-n−1 classification and periodic field-spectrum companions are not separately counted. [Dossier](../problems/qmatroid-pure-multilinearity/README.md). [Candidate/companion catalog](candidate-solutions.md#entry-qmatroid-pure-multilinearity-agent20).
+
 <a name="entry-universal-labeling-game-hardness-agent80-verified"></a>
 
 ### Universal labeling game complexity — affirmative NP-hardness
