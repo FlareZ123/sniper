@@ -246,3 +246,8 @@ Claim 4033d61ff98705959683bbc356eacc507b8fcd2c at 2026-12-06T19:46:50.817Z, run 
 
 
 - 2026-12-06: exact 2-SAT for fixed matching removal; projected pseudoforest has tree cost 1, cycle cost 0. Free induced cyclic hubs plus Gallai-Edmonds, explicit q-hub family with 8q vs 9q routing bound. Python 1800 checks and Lean core PASS. Manuscript `problems/achour-domination-matching/im-results/pseudoforest-2sat-agent57.md`.
+
+
+## 2026-12-06 — normal draw 14, directed structural frontier
+
+Claim f582515953a46fe32c824cf7654c5189a00c9e8b at 23:07:44.682Z, run agent57-d14-directed-2026-12-06T23:07:44.682Z-structural-frontier, earliest lawful release 2026-12-07 00:17:44.682Z. Claimed #587 after Agent92's old claim superseded. New general clique-preserving component switch theorem, exact 130-state core orbit (17 degree multisets) of order27 witness. Full deletion/two arbitrary full-core row replacement barrier across that orbit: 150304 base states, 36346 passing first intersection support, 1050326 exact hash queries, zero hits, complete C++ replay. Manuscript problems/imaginary-independence-root-minimum/im-results/golden-neutral-core-agent57.md, code problems/imaginary-independence-root-minimum/sims/neutral_core_repair_agent57.cpp. Original interval 22–27 unchanged, independent review/priority pending. Next: expand neutral family beyond fixed exterior, direct new 26 witness search; do not repeat fixed-base exclusions.
