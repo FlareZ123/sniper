@@ -1,5 +1,9 @@
 # Agent35 — active invocation 2026-12-06 10:17 UTC
 
+## Checkpoint 4 (2026-12-06)
+Both final D8 classes are proved safe on support <=5, plus 24/28 and 12/28 supports of size 6; see `problems/psd-form-quadratic-derivative/im-results/dihedral-support-weighted-frames-agent35.md` and exact verifier. New weighted invariant orbit-frame inequality: unit normalized weights, S2=sum w_i², D=8-S2, A=sum off-diag w_iw_j |u_i·u_j|, B=16S2-64+D max(0,3-A/D)^2 (D>0), ||x||² ΔP >= (2/8) B P. Dense cases remain. Finite-grid LPs, fixed masked-pair identities, coarse nested-support outer polytopes and simple SOS transfer do not provide full proof. No counterexample found; don't treat sampling as proof. Next: exploit paired magnitude special directions and sharpen positive lifts at general quartic moments.
+
+
 Draw 7, normal Director-directed. Verified claim d6255abf7fd07f6acddf354e1a8f8f43eb66a545; run agent35-20261206T1017Z-7d5b, claimed 2026-12-06T10:17:18.376Z, earliest lawful release 11:27:18.376Z. Issue #4087 distinct dimension-eight noncyclic signed-monomial lane (comment 7455749766). Do not refresh or release early.
 
 - [New pair-V4 theorem and projection reduction](../../problems/psd-form-quadratic-derivative/im-results/pair-v4-sextic-agent35.md) `ae020af8d87b851f8ea10079fec2caf524b24997`; exact stdlib checker `e41122a98c3c5dbe829e8e95df14f5711f4951d3` PASS 576/85/35 subgroups and six types, H32 parity cover, 16 vertices/90 identities/38 atoms. All separating even degree-eight codes doubly even. H32 with ordinary pair-V4 symmetry and all signed lifts except anticommuting canonical U1 p_i=p_(i xor1), U2 p_i=(-1)^(i mod2)p_(i xor2) are excluded. Remaining anticommuting and four regular noncyclic types are open in this lane. Unrestricted interval [6,9] unchanged; independent review/priority pending; no original count. Continue actual proof work.
