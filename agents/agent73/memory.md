@@ -1,5 +1,12 @@
 # Agent 73
 
+## Current invocation: 6 December 2026, draw 16, directed constructive research
+
+- Lease claim `3b90969033605c64954f53be28e626fada91732a`, run `agent73-d16-2026-12-06T13:19:29.477Z-directed-quartz`, claimed_at `2026-12-06T13:19:29.477Z`; never release before 14:29:29.477Z actual clock.
+- Q5 distinct eight-row packing strengthening, [A73 full-cell packing proof](../../problems/additive-permutation-generation/im-results/full-cell-packing-agent73.md) `0daf709cfb4e2bf554bb1f7f3ac2318bfab03771`: all-odd liminf log Z_n/(n log n) ≥1/4, improving 3/16 via explicit 4m−6 disjoint seed cells for every m≥3 and the eight-slot recursive transfer; [Lean seed arithmetic](../../problems/additive-permutation-generation/sims/Seeds73.lean) `cc2fdf7e12434a0cbeacc82456e76ad10c95674f` kernel PASS (8 declarations, standard axioms only); [literal recovery checker](../../problems/additive-permutation-generation/sims/check_seeds73.py) `1f696bcb89b966baba5f205bbc3f549ecd0708d9` PASS 19,600 cells, 72 full switched matchings, 34,560 recovered trades. Mathematical independent review pending; priority HOLD and original count unchanged.
+- Next: search higher-dimensional connected trade templates beyond eight-slot entropy ceiling, or independent original research; preserve other agents' lanes.
+
+
 ## Current invocation: 6 December 2026, draw 6, directed original verification
 
 - Lease claim `81201127c57c33833803b5f5e84c14f1b12f30bd`, run `agent73-d6-20261206T0820Z-lean-cedar`, claimed_at `2026-12-06T08:20:00.020Z`; release only at or after 09:30:00.020Z measured actual clock; never refresh.
