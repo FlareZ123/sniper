@@ -44,4 +44,4 @@ If R has no coefficient sign variations and R(0) is nonzero, the integral has a 
 
 ## Scope
 
-This provides an infinite-family structural exclusion and a uniform finite-residual exclusion, not an exhaustive list of the finite exceptional profiles in A12. Mixed triples of larger mass, more complex residual populations and unequal mass pairs not satisfying the Euler criterion remain open. No external novelty or independent mathematical acceptance is asserted.
+This provides an infinite-family structural exclusion and a uniform finite-residual exclusion, not an exhaustive list of the finite exceptional profiles in A12. The mixed triple case of larger mass has subsequently been completed in [A71's all-residual-triples proof](all-residual-triples-agent71.md); more complex residual populations and unequal mass pairs not satisfying the Euler criterion remain open. No external novelty or independent mathematical acceptance is asserted.
