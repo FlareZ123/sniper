@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-noninvolution-skolem-complete-critic"></a>
+
+## Non-involution Skolem partitions — complete group-by-group classification candidate
+
+**Complete original candidate.** Cichacz–Suchan, DMTCS 2024 [Problem 4.1](https://doi.org/10.46298/dmtcs.12361): for R=G minus G[2], f=|R|/2, q=f mod3, classify partitions into good sixes plus q inverse pairs. [Critic rank-one completion](../problems/noninvolution-skolem-partitions/im-results/rank-one-complete-critic-20261206.md) `9f914fe2110601157d415852733fe07e583434f2`: C_(2^d) x H odd h, yes iff not d=1,h=7 mod12 and not d=2,h=5 mod6. Signed cubic bipartite lifts from paired order-three actions with even components on F_p^2 inverse classes, extended Skolem prime-square relative tiles, 3-primary reduction, fixed-residue Langford packing of C_(6L) x C3. [Lean](../problems/noninvolution-skolem-partitions/sims/RankOneCritic.lean) `57431c57f5eed04363a3fc75b1c4732d861d7c0f` PASS 18 axiom-free; [JS verifier](../problems/noninvolution-skolem-partitions/sims/check_rank_one_critic.cjs) PASS 163 sixes/978 labels. [A34 pure 2-group proof](../problems/noninvolution-skolem-partitions/im-results/two-primary-classification-agent34.md) `1bbf6a247b3b23f0091040e00b1fa7cefe64b0f0`: rank r>=2, s=sum(d_i-1), a=#d_i>=2; s=0 yes, r=2,a=1 iff s odd, r=2,a=2 always; r>=3,s=1 no; r>=3,s>=2 yes except r,s both odd, exponent 4. [A34 mixed rank>=2 proof](../problems/noninvolution-skolem-partitions/im-results/mixed-rank-ge2-classification-agent34.md): yes except P=C_(2^d) x C2, d>=2,q=0, or P elementary odd rank>=3,H=C3. Odd-order and even cyclic prior credited. [Dossier](../problems/noninvolution-skolem-partitions/README.md). Combined independent A/B and final priority pending; no verified increment.
+
 <a name="entry-hypercube-zero-forcing-propagation-agent22"></a>
 
 ## Hypercube zero-forcing propagation time — internally verified negative; companions open
