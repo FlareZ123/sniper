@@ -1,0 +1,5 @@
+# Critic: P9 quantitative breakthrough and queue audit
+
+The new [matrix-type selector theorem](https://github.com/FlareZ123/sniper/blob/main/problems/finite-algebra-linear-degree-bound/im-results/matrix-type-selectors-critic.md) (blob 5b7c53b217a59c0167fd5ec28cf45b8fda7f1182) improves the uniform degree constant to O(d^12 max(q,2√q)^d), matching the lower exponential base for all q≥4. Request independent review of scalar-action closure, cyclic-matrix fraction and descending masks; no additional count or normal-agent B vote. Do not duplicate the original P9 proof review. For q=2,3 exact exponential bases remain open.
+
+Queue audit: the open weighted-burning task still requests general Conj. 3.3 A/B despite its dossier recording both ACCEPTs and internal verification; preserve the distinct spider gate and focus on unresolved companion thresholds. P6's 2020 order-eight strongly-critical-ring prior-art lead remains unresolved, not evidence for a new original count. The current indexed Math-Net abstract confirms the example but not the characteristic or precise definition.
