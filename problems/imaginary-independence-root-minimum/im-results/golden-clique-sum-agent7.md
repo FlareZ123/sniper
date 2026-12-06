@@ -207,3 +207,77 @@ Their clique numbers are respectively 4,11,8,9,3, verified by direct subset coun
     /tmp/gcs_check < /tmp/gcs_lib12.txt
 
 The local run passed all separating, dual, and quotient assertions and both independent polynomial checks. The new results apply to arbitrary clique-separator decompositions, not only component or biconnected-block decompositions. They do not improve the unrestricted 22–27 interval. No independent review, external novelty clearance, or original-problem count increment is claimed.
+
+
+## 8. Mixed clique/independent separators
+
+The bag-tree identity in section 1 is valid for arbitrary induced intersections S, with p^s replaced by C_S. This follows by the same clique-subtree argument; no clique assumption is used there. Suppose each separator is either complete or edgeless. Then **all the sharp results for caps eight through eleven remain true**, even when independent separators have arbitrary size. Cap twelve still has sharp minimum 37 if nonclique separators have size at most two, and with arbitrary independent separators it excludes all orders through 26. These are necessary obstructions for potential improvements to the unrestricted order-27 witness. We do not assume that independent-separator increments can be attached directly to a clique root.
+
+To prove this, reroot at a maximum clique as before. For an independent S of size s, C_S=1+sx. Its projected increment u=(z0,z2,z3) and projected cost c=n-s-z1 are exactly those of the disjoint increment C_B-1 with cost n-(C_B-1)_1. Thus every projected direction, dual, and quotient certificate for clique separators continues to hold without change. In particular cap ten with r≤8 is impossible at every order (so cap eight is impossible); cap nine must have r=9, hence contains K8. The cap-nine proof in section 3 has D1=L=997, so its slack is exactly a projected-cost slack and its class also ignores coordinate 1. Its sharp 235 bound remains valid. If there are no clique separators of size eight, root at K9, necessarily a whole bag, and every clique-separator increment has s≤7. The additional projected separating direction (-1961,0,786,-221) is nonnegative on all these columns and strictly negative on -p^9. Independent increments agree with s=0 in this projection, proving impossibility even with arbitrarily large independent separators. Cap ten and eleven inherit their projected bounds 49 and 46. The clique-sum attaining examples establish sharpness in the enlarged classes.
+
+For cap twelve, all r≤11 exclusions through 36 in section 7 are projected and therefore persist. For r=12 with nonclique separators of size two, use the full cost direction in section 7. In addition to clique columns, include z=C_B-1-2x, cost n-2, for every noncomplete B of order n>2. This is exactly the possible residue library for independent two-vertex separators. The old dual remains nonnegative, and the bounded quotient at order 36 has unchanged 13,312 arcs and 67,856 reached states, target absent. Thus the exact minimum remains 37.
+
+### Arbitrarily large independent separators: actual-cost lift excludes order 26
+
+For cap twelve and r=12, take projected direction D=(108,0,0,-2027), L=5037, and class g=(-84,0,0,-289) modulo M=55407. The target T=-p^12=(351,-88,936,-220), with base r+T1=-76. All projected slacks are nonnegative by exact library check. At N≤26 the budget is at most B=29926. The class target is 34096 and bounded Dijkstra gives **distance exactly 29926**, with 397 arcs and 1,253 reached states when the target is popped. This alone excludes N≤25, but N=26 needs a new actual-cost argument.
+
+For each projected column u retain a lower bound a on its actual new-vertex cost. A clique separator contributes its exact a=n-s. For an independent separator, s≤n-ω(B)+1, since a clique and an independent set intersect in at most one vertex. Thus a≥max(1,ω(B)-1). If ω(B)≤2, u2 is the number of edges of B (all incident with a new vertex), so a≥ceil(u2/11) as well. In the checker a synthetic linear coordinate z1 is assigned to preserve the projected cost c=a-z1=n-C_B1+s-s=n-C_B1. This is only a lower-bound relaxation on actual cost; it does not assert realizability of the synthetic column. Independent columns never change projected class or slack relative to the s=0 column.
+
+If N=26 then the total slack must equal the shortest quotient distance B. Hence every positive-slack column on a representing path has nonzero class and its class-minimal slack: otherwise removing a positive class-zero edge or replacing a nonminimal edge gives a strictly shorter path. Every zero-slack column has class zero, checked explicitly. All shortest paths can be enumerated backward by predecessor edges satisfying d(x-a)+w(a)=d(x). It suffices to enumerate nondecreasing class sequences backwards, because translation invariance means the edges of a multiset commute, and every order of a minimum-total-weight path has shortest prefixes. Keep every distinct projected increment attaining each class's minimum slack, with the smallest actual cost lower bound for that increment.
+
+There are exactly 39 distinct zero-slack projected columns. Only two have nonzero coordinate 0 or 3: (-319,-837,-99) with actual cost at least 1, and (289,726,-84) with actual cost at least 4. Every other zero-slack column is (0,e,0), with 0≤e≤11a; these inequalities are checked against the full relaxed library. Enumerate all minimum paths as described above, pruning only when the accumulated lower bound exceeds 14=N-r. At each leaf solve the two coordinate equations for multiplicities i,j of the two nonneutral tight columns by exhaustively trying their nonnegative values under the remaining cost bound. If they match, the remaining edge coordinate must satisfy 0≤e≤11(14-a_used-i-4j). All such tests fail. The exact replay visits 817,775 calls and 591,635 leaves. Therefore even the mixed clique/independent separator class with cap twelve admits no witness through 26.
+
+## 9. Arbitrary treewidth and maximum-clique-ending elimination
+
+A different necessary condition covers **arbitrary** separators. Let H have an elimination order ending in a maximum clique K_r, with every earlier vertex having at most b-1 later neighbors. For each earlier v, the cliques for which v is first contribute x C_{J_v}, where J_v is its later-neighbor induced graph. Necessarily |J_v|≤b-1 and ω(J_v)≤r-1. Thus
+
+    Σ_v x C_{J_v} = -p^r = T,   number of summands = N-r.
+
+In particular this applies whenever treewidth(H)≤b-1: root a width-(b-1) tree decomposition at a bag containing a maximum clique (subtree Helly); successively remove all vertices private to leaf bags and suppress empty leaf bags, then remove other root-bag vertices before the clique. When a vertex is removed, all its remaining neighbors are in its current bag, at most b-1. This argument allows completely arbitrary induced bags and intersections, and does not require the later-neighbor sets to be cliques. Equivalently a width-b-1 chordal completion has a perfect elimination order ending in the selected clique, which works as an upper degree cap in H.
+
+Use the complete library of J through size b-1, retaining clique number, plus the empty graph. A separating direction D with D·(x C_J)≥0 and D·T<0 excludes all orders. A direction D and L>0 with D·(x C_J)≤L bounds N≥r+ceil(D·T/L). The same cyclic quotient argument bounds N≥r+ceil((D·T+d(g·T))/L). No joint realization of the J graphs is assumed. The checker uses the following exact directions:
+
+| b | r | separation direction |
+|---:|---:|---|
+|8,9,10,11|4|(1,a,0,0), a=12,18,27,36 respectively|
+|8,9,10,11|5|(-1,0,0,0)|
+|8,9,10|6|(-1,0,0,0)|
+|11|6|(-265,0,40,-16)|
+|8|7|(-111,0,12,-7)|
+|8|8|(-115,0,36,-21)|
+|9|7|(-137,0,32,-16)|
+|10|7|(-341,0,100,-45)|
+
+r≤3 is impossible by degree. Remaining bounds:
+
+|b|r|D|L|bound N|
+|---:|---:|---|---:|---:|
+|9|8|(904,195,-288,144)|195|67|
+|9|9|(-7,23,0,-6)|23|36|
+|10|8|(187,168,-60,27)|168|40|
+|10|9|(-12,43,0,-12)|43|35|
+|10|10|(-42,287,0,-120)|287|34|
+|11|7|(973,34,-315,126)|34|205|
+|11|8|(-33,1690,0,-36)|1690|32|
+|11|9|(-11,42,0,-12)|42|33|
+|11|10|(-95,821,0,-336)|821|30|
+
+The four strengthened quotient rows (b,r)=(9,9),(10,9),(10,10),(11,10) respectively use moduli 368,86,574,821 and directions (7,0,0,6),(1,0,0,1),(-14,0,0,1),(-25,0,0,-2). Their exact distances are 7,51,670,1524. Zero-weight edges are allowed in this Dijkstra proof; no zero-class assumption is required here.
+
+Consequently any golden-ratio witness has complement treewidth at least 8. Treewidth ≤8 requires N≥36; treewidth ≤9 requires N≥34. If N≤29 and treewidth ≤10, the complement must contain a clique of size 11. In particular every potential order-22 witness with complement clique number 10 must have treewidth ≥11. These are bounds, not asserted sharp minima, and distinct from prior exterior-only and bounded-missing-edge elimination restrictions.
+
+### Replay of sections 8–9
+
+Use the section 7 generated library, and compile the following checker in the same directory as the section 7 checker:
+
+    g++ -O3 -std=c++17 sims/golden_clique_independent_separator_agent7.cpp -o /tmp/gcs_mixed
+    /tmp/gcs_mixed < /tmp/gcs_lib12.txt
+
+Local run (assertions enabled) returned:
+
+    independent adhesion<=2 cap12 omega12: excluded through 36, states 67856
+    arbitrary independent adhesion cap12 omega12: excluded through 26, optimal path calls 817775 leaves 591635
+    elimination cap8 impossible, cap9 >=36, cap10 >=34, cap11 omega<=10 >=30
+    PASS mixed separators and elimination
+
+The cap-eight/ten/eleven projected certificates used in section 8 are in the earlier replays. All mathematical claims remain restricted author-level results, independent review and external priority pending; no change to unrestricted 22–27 or original count.
