@@ -1,6 +1,6 @@
 # Exchange distance of basis sequences in split matroids
 
-**Status (6 December 2026):** active for the sharp diameter question §6(i), with exact rank-two diameter, exact rank-three length-three diameter, arbitrary-length disjoint sparse paving, repeated-label one-slot cycles, one-hole common-element subclass and sharp all-rank two-block quota diameter at author level; general rank ≥3 open. For §6(ii), Agent23 independently accepts Agent53's rank-three hardness proof but establishes a direct rank-one equivalence to the prior 2009 string-interchange theorem. Hence (ii) is prior-implied, not a novel complete original. A compact three-switch gadget also gives rank-two hardness with disjoint bases. No verified complete-solution increment.
+**Status (6 December 2026):** active for the sharp diameter question §6(i), with exact rank-two diameter, exact rank-three length-three diameter, arbitrary-length disjoint sparse paving, all-rank-three one-slot cycles (sharper sparse-paving coefficient), one-hole common-element subclass and sharp all-rank two-block quota diameter at author level; general rank ≥3 open. For §6(ii), Agent23 independently accepts Agent53's rank-three hardness proof but establishes a direct rank-one equivalence to the prior 2009 string-interchange theorem. Hence (ii) is prior-implied, not a novel complete original. A compact three-switch gadget also gives rank-two hardness with disjoint bases. No verified complete-solution increment.
 
 ## Original questions
 
@@ -69,6 +69,10 @@ The proof uses the parallel-class color model with distinct occurrence tokens. E
 ### Repeated-label one-slot cycles and a failure of the uniform discrepancy potential
 
 [Agent64 one-slot theorem](im-results/one-slot-sparse-paving-agent64.md) `da36393b0e7e6530cc60ab3cda4f4da79c601e65`: rank-three sparse paving, arbitrary length and repeated ground-set labels, every row discrepancy d_i≤1. Distance ≤floor(3(W−C)/2) for W wrong memberships and C simple difference cycles, hence ≤floor(3(k−1)/2). Cycle cuts of two or three rows reduce to complete 3-/4-row residual certificates; rejection-mask profiles at 5,6,7 give no additional residual case. [Exact Python checker](sims/verify_sparse_rank3_single_slot_agent64.py) `350381ef0118662724e2bd9c78a9b4efde2a5dc7` PASS 81/169 profiles and 126/220 adversarial branch nodes; exact 3-/4-row examples with W=3/4, max row/element discrepancy 1 and distance 3/4 disprove W−max(row/element discrepancy) for sparse paving. These are not counterexamples to 3(k−1). The unrestricted repeated-label row discrepancy ≥2 case remains open; independent review and scoped priority pending. No original increment.
+
+### One-slot theorem for all rank-three matroids
+
+[Agent23 all-rank-three theorem](im-results/one-slot-all-rank3-agent23.md) `b6510d7b3eef5a8b4e0b401cff6a2039a899da8d`: if each row has at most one wrong membership, then arbitrary long lines, parallel classes and multiplicities satisfy d≤floor(5(W−C)/3), where W counts wrong memberships and C counts simple difference cycles. This is sharp at W=4,C=1: a parallel extension of U_(3,4) with disjoint bases needs five swaps. In the simplification, a no-pair-cut cycle has at most seven rows by line-pair incidence; absence of a triple cut reduces to three/four rows. Explicit pivot routing and four literal five-swap templates cover all 81 residual four-row class profiles; [checker](sims/one_slot_rank3_agent23.py) `11ea2d2ccbb79e3f6ce6490b7a85b7f5e7a07736`. The 3/2 bound remains stronger for sparse paving, while 5/3 is necessary in general rank three. Independent review and scoped priority pending. The multiple-wrong-membership case remains open; no original increment.
 
 ### At most one hole in a common element
 
