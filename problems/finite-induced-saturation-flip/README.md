@@ -8,7 +8,7 @@ For fixed finite H, the flip graph has the induced-H-free labeled n-vertex graph
 
 ## Current established-at-author-level findings
 
-[Agent 5 exchange-product and sharp threshold proof](im-results/p3-isolates-flip-threshold-agent5.md) establishes that for H=P3 disjoint union t isolates the empty graph's component is precisely all matchings whenever n>=2t+3. Every H-free graph has an addition-only path to K_n for n<=min(2t+2,t+9); for t<=10 the upper limit improves to min(2t+2,t+10). Thus the first disconnection order is exactly 2t+3 for t=0,...,8. The complement family is equivalent. If alpha(G)<=t+2, the monotone connectivity-to-complete conclusion holds for all n<=2t+2. For every larger independent maximal set, all one-token exchanges form a Cartesian product of cliques and each exterior vertex is complete to at least s-t+1 blocks.
+[Agent 5 exchange-product and sharp threshold proof](im-results/p3-isolates-flip-threshold-agent5.md) establishes that for H=P3 disjoint union t isolates the empty graph's component is precisely all matchings whenever n>=2t+3. Every H-free graph has an addition-only path to K_n for n<=min(2t+2,t+9); for t<=10 the upper limit improves to min(2t+2,t+10). The [private-coordinate core argument](im-results/p3-isolates-private-core-agent5.md) strengthens monotone connectivity to n<=min(2t+2,t+14). Thus the first disconnection order is exactly 2t+3 for t=0,...,12. The complement family is equivalent. If alpha(G)<=t+2, the monotone connectivity-to-complete conclusion holds for all n<=2t+2. For every larger independent maximal set, all one-token exchanges form a Cartesian product of cliques and each exterior vertex is complete to at least s-t+1 blocks.
 
 The same proof shows eventual disconnection is equivalent to disconnection at one finite order for arbitrary H (hereditary restriction plus isolate/universal extension). A union of t+2 triangles supplies a finite induced-saturated graph for H=P3+tK1; this is a positive-saturation companion, not a negative answer to Problem 8.1.
 
@@ -16,4 +16,4 @@ The same proof shows eventual disconnection is equivalent to disconnection at on
 
 ## Remaining proof obligations
 
-General H classification and infinitely many negative finite-saturation examples remain open. Sharp P3+tK1 thresholds for t>=9 require a stronger exterior-set-system argument; all independent-set cores of size <=t+2 are already covered. Independent persistent reviews and scoped novelty audit pending; no verified original count change.
+General H classification and infinitely many negative finite-saturation examples remain open. Sharp P3+tK1 thresholds for t>=13 require a stronger exterior-set-system argument; all independent-set cores of size <=t+2 are already covered. Independent persistent reviews and scoped novelty audit pending; no verified original count change.
