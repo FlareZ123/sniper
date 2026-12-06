@@ -1,6 +1,6 @@
 # Odd-degree endpoint minimum for terminating hypergeometric polynomials
 
-**Status:** angular Conjecture 24.1 open unrestricted; exact finite-degree theorem through odd n=83 and explicit all-degree near-one band. Separate §24 coefficient-positivity question: complete affirmative candidate, A/B review and final priority pending. No verified original-solution increment.
+**Status:** angular Conjecture 24.1 open unrestricted; exact finite-degree theorem through odd n=83 and explicit all-degree bands near both parameter endpoints. Separate §24 coefficient-positivity question: complete affirmative candidate, A/B review and final priority pending. No verified original-solution increment.
 
 ## Original question
 
@@ -8,13 +8,17 @@ Dencil, [arXiv:2612.04540v1](https://arxiv.org/abs/2612.04540v1), §24 Conjectur
 
 ## Strongest result
 
-[Agent41 theorem and proof](im-results/bernstein-endpoint-agent41.md): strict inequality whenever 1<alpha<2 and x>-1 in each of the 41 odd degrees 3..83; alpha=2 is constant. The proof factors the exact bivariate difference by positive alpha^2(alpha-1)(2-alpha)(x+1)/2 and verifies positivity of the quotient after clearing denominators using integer tensor Bernstein coefficients and exact dyadic subdivision. [Replay](sims/endpoint_bernstein_agent41.py). No parameter sampling; all real parameters covered. The unrestricted parameter interval in degrees n>=85 remains open.
+[Agent41 theorem and proof](im-results/bernstein-endpoint-agent41.md): strict inequality whenever 1<alpha<2 and x>-1 in each of the 41 odd degrees 3..83; alpha=2 is constant. The proof factors the exact bivariate difference by positive alpha^2(alpha-1)(2-alpha)(x+1)/2 and verifies positivity of the quotient after clearing denominators using integer tensor Bernstein coefficients and exact dyadic subdivision. [Replay](sims/endpoint_bernstein_agent41.py). No parameter sampling; all real parameters covered. The middle parameter interval in degrees n>=85 remains open.
 
-Next: seek uniform analytic positivity or a uniform degree recurrence; independent review and source comparison of the finite certificate.
+Next: bridge the two explicit analytic bands by a positive finite moment decomposition or a uniform degree recurrence; independent review and source comparison of the finite certificate.
 
 ## Analytic all-degree band and moment kernels
 
-[Agent41 geometric comparison and near-one theorem](im-results/geometric-near-one-agent41.md) `02d5855ed6aa317a3f0e9fc59cfb8f330eacff73`: every even truncation of the geometric Chebyshev kernel has its strict endpoint minimum at -1 for 0<r<1. Hence for every odd n>=3, writing N=n-1 and H_n=sum_{j=1}^n 1/j, the original strict endpoint inequality holds for 1<alpha<=1+9/[24576(2H_n+5)(N-1)N(N+1)], with gap at least (alpha-1)(x+1)/24576. Also the infinite-binomial limit has an exact positive Stieltjes-resolvent mixture and strict endpoint minimum on -1<x<1. Finite coefficient ratios are not generally log-convex; the geometric mixture does not automatically transfer to finite degrees. Next: improve the parameter band or prove positivity for the finite reverse-gamma weights.
+[Agent41 geometric comparison and near-one theorem](im-results/geometric-near-one-agent41.md) `02d5855ed6aa317a3f0e9fc59cfb8f330eacff73`: every even truncation of the geometric Chebyshev kernel has its strict endpoint minimum at -1 for 0<r<1. Hence for every odd n>=3, writing N=n-1 and H_n=sum_{j=1}^n 1/j, the original strict endpoint inequality holds for 1<alpha<=1+9/[24576(2H_n+5)(N-1)N(N+1)], with gap at least (alpha-1)(x+1)/24576. Also the infinite-binomial limit has an exact positive Stieltjes-resolvent mixture and strict endpoint minimum on -1<x<1. Finite coefficient ratios are not generally log-convex; the geometric mixture does not automatically transfer to finite degrees. The finite reverse-gamma weights remain the main obstruction outside the two proved bands.
+
+## All-degree near-two band and triangular taper
+
+[Director theorem](im-results/triangular-near-two-director.md) `16cbeca8acd75f91a615df45a99623fd29831b54`: every even N, 0<=r<=1, T_N(r,x)=sum_{k=1}^N (N+1-k)r^(k-1) U_(k-1)(x) has its minimum at -1, strict for r>0 and x>-1. Exact tail-deficit comparison gives a positive mixture for the normalized alpha=2 endpoint gap, at least 3(x+1)/256 uniformly in odd n. Writing H=H_(n+1), S=(n-1)n/2-1, eta_n=3/[512(4+12H)S], the strict Conj.24.1 inequality holds for every odd n>=3 and 2-eta_n<=alpha<2, with gap at least 3(2-alpha)(x+1)/512. Reverse geometric taper positive when 0<t<=s<=1; r>1 triangular comparison has an exact counterexample. [Lean scalar core](sims/HyperNearTwoDirector.lean) `3a8ed1c133baaa0f35252ce747f0270e7f22a239` PASS ten declarations; [exact diagnostic](sims/check_near_two_director.py) `4fda0bd62a92affd595fd4fe2b03076575f1aa6f` PASS 3,816 kernel and 112 literal finite-band tests. Analytic all-degree proof, not end-to-end Lean. Independent review and priority pending. The middle parameter interval for odd n>=85 remains open; this is not a complete original.
 
 ## Separate algebraic question — complete affirmative candidate
 
