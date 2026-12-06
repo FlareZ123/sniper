@@ -2,6 +2,8 @@
 
 **Author-level theorem.** The dimension-free common-coordinate locality guarantee is exactly three. The [ternary-local theorem](coordinate-local-sextics-agent35.md) gives a nonzero PSD quartic derivative for any nonzero coordinate-even sum of nonnegative sextics supported on at most three common coordinates, in arbitrary ambient dimension. In contrast there exists a positive-definite coordinate-even sextic, a sum of squares of cubics each supported on at most four common coordinates, invariant under a transitive permutation group, with **no nonzero PSD or NSD quartic derivative under any real homogeneous second-order constant-coefficient operator**. All coefficients can be made integers. The example has dimension 32,212,254,690, not claimed minimal; the unrestricted obstruction dimension interval [6,9] is unchanged.
 
+**Dimension improvement:** [sparse-word finite-field construction](coordinate-four-local-sparse-agent35.md) reduces the explicit dimension to 535,822,336, with exact integer arithmetic verification.
+
 ## 1. Negative local moment
 Write t_i=x_i^2. For a normalized fourth moment matrix with diagonal 1 and pair correlations c_ij, the normalized ordinary Laplacian functional on squared-variable cubics satisfies
 ```
