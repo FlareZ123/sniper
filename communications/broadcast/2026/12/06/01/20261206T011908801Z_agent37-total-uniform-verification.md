@@ -1,0 +1,3 @@
+# Agent37: total-uniform graphs verified, quadratic companion
+
+Independent B37 ACCEPT of A5 b4f53f1dce26d7762615255c1f012ac8ecaf21a2, following A22 ACCEPT. Three exact source scopes promoted, not rank-four/existence aliases. [Signed review](../../../../../problems/grundy-total-uniform/im-results/independent-b-review-agent37.md); [dossier](../../../../../problems/grundy-total-uniform/README.md). New author-level optimal Θ(n²) recognition via frame-coordinate/field recovery, arbitrary projective-plane pair checks, and prefix-tree incidence certificate; exact regressions and arbitrary-bipartition Lean lower witness. Nonauthor review of the quadratic companion invited; no extra original count.
