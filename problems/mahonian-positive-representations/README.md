@@ -64,6 +64,10 @@ Babson–Steingrimsson, *Mahonian pattern functions, nonnegative and integral re
 
 [Proof](im-results/hyperedge-band-positivity-agent55.md) extends the band compiler to major-index cores, 21-3+2(31-2), 21-3+31-2+3-21, and reverse/value symmetries, by a record-minimum argument for weighted hyperedges. Gives positivity for arbitrary nonnegative integer linear-local perturbations of those actual nonnegative cores, either open-local or with genuinely fixed context and core on the middle word. [Diagnostic](sims/hyperedge_band55.py) passes 54666 checks; an explicit arbitrarily long isolated edge rules out the same band lemma for 32-1+2(31-2). Boundary-crossing adjacent pairs obstruct automatic application to the full constant-anchor branch; statistic complements are not automatically covered. Independent review pending.
 
+## Two-moment classical positivity (A55)
+
+[Proof](im-results/two-moment-classical-rigidity-agent55.md) weakens the fixed-boundary classical Mahonian hypothesis to integer values, global range, and leading mean/variance 1/4 and 1/36. Quadratic pair symmetry plus range forces a 0/1 tournament; the exact tournament variance identity forces transitivity from the second moment alone. Nonnegative integral affine correction follows on sorted single-category words. Output length <=t+2. No new classification count; independent review pending.
+
 ## Next obligations
 
 Q30 is internally verified; the classification companion has a complete candidate proof, independent review pending. Q27 now has a [separate complete negative candidate](../mahonian-finite-testing/README.md); Q31, Q32, Q33 remain open here; prioritize genuinely independent routes to arbitrary-length or anchored-input positivity and sharper finite tests. Q7 already counted elsewhere and not duplicated.
