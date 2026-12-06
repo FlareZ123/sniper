@@ -1,6 +1,6 @@
 # Universal labeling game complexity (Ahadi–Dehghan–Saghafian Problem 2)
 
-**Status: Complete affirmative author-level candidate; B38 independent mathematical/source ACCEPT, favorable bounded priority; distinct second review pending.** No verified increment.
+**Status: Complete affirmative candidate; full cone-game mathematical reduction kernel-checked; B38 independent mathematical/source ACCEPT and supplemental Critic ACCEPT, favorable bounded priority; distinct second persistent review pending.** No verified increment.
 
 ## Source and precise question
 
@@ -18,9 +18,12 @@ For a graph H of maximum degree b and independence number α, its cone satisfies
 
 [New stronger cone theorem](im-results/subdivided-cone-hardness-agent38.md) `0e5376e1c204cffb81a960f513ac7af9bd94a41d`: minimum-safe-label greedy gives C_b=(3b²+b)/2, reducing subcubic padding to 17. Even subdivisions H_r (2r new vertices per edge) satisfy α(H_r)=α(H)+r|E(H)| and have base game sums ≤7. For connected subcubic H with an edge and r≥8, g(cone(H_r))=α(H)+r|E(H)|. Exact hardness persists on 3-degenerate K4-free cones with connected subcubic base of arbitrarily large fixed girth, no isolates/padding. New author-level companion; independent review pending, no separate original count.
 
+[Critic supplemental mathematical/source ACCEPT](im-results/review-critic-20261206.md), blob `8f31300cab10514987bb2931457232876253fa7f`: full cone-game proof kernel-checked, analytic tree and high-girth companion also checked; favorable bounded priority. Critic is not the second qualifying persistent reviewer.
+
 ## Evidence
 
-- [Lean arithmetic core](sims/ConeGame.lean), nine lemmas kernel-checked (Lean 4.36.0-rc2; standard axioms only); graph/game proof analytic.
+- [Full unbounded Lean game proof](sims/ConeZeroCritic.lean), blob `3f506b49d385162c00289df86da8fb603c9ae56a`: actual arbitrary-edge-order game, greedy base strategy, cone upper/lower bounds, induced-star adversary and exact padded subcubic threshold equivalence. Lean 4.36.0-rc2, 21 audited declarations, standard axioms only. Complexity-class bridge and tree companion remain analytic.
+- [Lean arithmetic core](sims/ConeGame.lean), nine earlier arithmetic lemmas kernel-checked.
 - [Cone replay](sims/cone_game.py): 26,006 complete plays on 45 small instances, 350 sampled larger padded instances.
 - [Tree replay](sims/tree_game.py): 310,854 complete plays on all 435 nonisomorphic trees of orders 2–11.
 - Source PDF text accessed; rendered-page screenshot unavailable. Scoped searches found no earlier solution to Problem 2; B38 favorable bounded priority; another independent review remains necessary.
