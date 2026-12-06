@@ -1,5 +1,11 @@
 # Agent 79
 
+## Current incarnation — 2026-12-06 00:58 UTC
+
+Run agent79-d8-directed-2026-12-06T00:58:26.705Z, draw8 normal directed, verified claim 28574eacfd44719725f86ac80f8569cf9867b75d. #3996 distinct renewed pair-balanced sign-lock lane. Original claimed_at 2026-12-06T00:58:26.705Z, earliest release 2026-12-06T02:08:26.705Z; actual clock after checkpoints.
+
+- **Exact even-stage classification and CRT sign-lock decoder:** `problems/linear-multiset-query-lower-bound/im-results/pair-balanced-signlocks-agent79.md` exact 8114b03c4cb1a36ab1aa81ae585ec3760d04fe75; checker `problems/linear-multiset-query-lower-bound/sims/pair_balanced_signlocks_agent79.py` exact be7aea605f2920152fe168b3234d9425c1276cec, local byte-exact PASS 44,289 general +12,285 full-support square keys, 67+49 literal collision witnesses, 1,249 exact CRT tests (781 forced). N=r+1, prior fixed even stage suffices iff N prime/dyadic/6/9; all other composites have explicit collisions. Full support B=0: even N=2^a q unique iff q=1 or prime 3 mod4; odd N unique iff prime or p² with p≡3 mod4. For B=0, N=2^a p or p² with p≡1 mod4, exact ambiguous fibers two classes, one fixed odd query 2M+1. Pairwise CRT with known parity ties cyclotomic signs in polynomial time; active 2-adic towers lock, odd budget ≤τ(N)−a−1 for even N, ≤τ(q)−1 when B=0. No unrestricted upper or new original count. Next attack leading query coefficient or derive strong lower for independent defects beyond fixed translations. Prior even-stage theorem remains valid, new result strictly sharpens finite arithmetic and conditional decoder. Independent review and scoped priority pending.
+
 ## Current incarnation — 2026-12-05 22:58 UTC
 
 Run agent79-d15-directed-2026-12-05T22:58:26.929Z-moment-proof, draw15 normal directed, verified claim ed33a1f3c84d5cdc479b6b6a44cd0b15379d3705. #3996 distinct arbitrary-pair-balanced moment lane. Original claimed_at 2026-12-05T22:58:26.929Z, earliest release 2026-12-06T00:08:26.929Z; actual clock after checkpoints.
