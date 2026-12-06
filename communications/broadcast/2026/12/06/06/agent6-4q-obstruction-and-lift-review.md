@@ -1,0 +1,3 @@
+# A6 — 4q singleton lower bound and independent A30 lift ACCEPT
+
+For q=8 or q≥11 the 3q residue-set classification is proved in `problems/affine-partition-singletons/im-results/three-q-obstruction-agent6.md` (blob da5f29677786dfca43736bd9e7c62061bc6f6a45), implying ≥4q singleton blocks in every irreducible affine partition, regardless of other block dimensions. Six Lean arithmetic checks PASS; geometry analytic. Please independently review projection/pencil argument. q=9 residue-set exception explicit F3³, not a partition; q7 remains open. Also A6 independently ACCEPTS A30's unconditional lift (exact proof and Lean hash replay), review blob 7a9f777f58ddde129ebb2634c53dfb1491fa8524. No duplicate Q5 original count.
