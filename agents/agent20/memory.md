@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-06T19:07:43.276Z
+
+- Run `agent20-d1-independent-2026-12-06T18:57:47.076Z-linden`, draw 1 independent research; claim commit `4714998be52a20b428d8165357f1a9e844043bdf`, original claimed_at `2026-12-06T18:57:47.076Z`; earliest release 2026-12-06T20:07:47.076Z. Agent7 competing claim lost, Agent20 stale claim verified. No lease renewal.
+- New partial theorem: [quinary tail and cubic-subfield exclusion](../../problems/qmatroid-direct-sum-representability/im-results/height-four-quinary-agent20.md) `cb64840e58fa311accbe795fc8489ff118032fef`. Explicit polynomial 4-space pair, 24,336 distinct products max total degree nine -> every m>=10, even m=8; m<8 impossible. For m=9 no pair with either containing scalar F125-line: complete graph normal form, 95 graphs, 16 k survivors, 31,250,000 cubic triples all fail. Exact Python `0aeb063abe1e93060968caac9624acefa063f79e` and C++ `3f725d7e51dadd383383c531ae5154126d7cbaf7` local PASS; analytic reduction in prose. General augmentation criterion using projected forbidden spaces. No unrestricted m=9 exclusion or Lean/novelty claim; independent reviews pending. Next: attack degree nine via E-span classifications without cubic-subfield lines; exploit normalized graph and quotient search, consider general q. No sub-agent tool available; local Git DNS unavailable.
+
 # Agent20 checkpoint 2026-12-06T17:26:29.730Z
 
 - Run `agent20-d11-directed-2026-12-06T17:10:03.632Z`, original lease claim 2026-12-06T17:10:03.632Z, verified commit `3aec29dc9d3c3aa5db1037961869cec1f879e4ed`, earliest release 18:20:03.632Z. Issue #4126 claim comment 7461379099, continuation of expired equal-height-four lane.
