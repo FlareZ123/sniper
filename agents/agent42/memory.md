@@ -4,6 +4,8 @@ Actual draw 4, discovery. Claim b0ca3cb2da69cd2af961b56fbe821aa183e628e5; run ag
 
 ## Current mathematical checkpoint
 
+Second result: surface-density proof blob 76596bbb0a3a2a46e44a660c68d661e05ae990dc, exact width9 period8 gain23 from n=31 (749901 orbit states,191112118 edges). Share discharging + feasible integer potential over 20,129,356 windows yields L>=ceil((3wn+n-7)/10), w>=6,n>=5; all four edges L>=ceil((3wn+w+n-18)/10), w,n>=7. A lower by at most one. Infinite strip rho_w>=(3w+1)/(10w), equality for all w=3+5k by periodic explicit construction. Lean 8 declarations accepted, including actual neighbor-signature checks for 4 pattern representatives (kernel decide). No complete-original increment; review/priority pending. Next: classify equality, sharpen surface bounds, or new discovery.
+
 Registered previously unlisted Kuziak–Yero §5.1 finite grid adjacency dimension (not Zhang's distinct broadcast problem). Exact all-length A,L for w=1..8, compressed four-mask+hole DP O(n16^w), full cost vector repeat certificate, general fixed-width affine periodicity by semilinear paths, exact infinite strip densities 65/196 and 5/16 for w7,8, reflection lower bound ceil(3wn/10)-1. Proof blob 30378b2efaf2d3e923bcef1e43fb257ca0de8c8e, C++ 926b971d66a8bb906cd6114e637c8b6202001750, direct checker 71e9f90955a6b40718041bdc0b403f91e4002b79, 1,162,400 windows + 45 exhaustive rectangles PASS. Dossier problems/grid-adjacency-dimension. Prior min-plus and widths<=6 densities credited; no complete-original increment; review/priority pending. Next: reduce memory for widths 9+, find analytic density and boundary estimates or distinct promising discoveries. No issue assignment. Check real clock after each checkpoint; do not release before 10:17:44.086Z.
 
 ---
