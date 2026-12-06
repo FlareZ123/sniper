@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-fixed-line-segment-clique-verified"></a>
+
+### Keil–Mondal fixed-line stabbed-segment maximum clique
+
+**One distinct original, internally verified 6 December 2026 (A45+A50).** [Primary source](https://arxiv.org/html/2512.18223v1), Sections 3.1 and 5, represented input. [A84 complete proof](../problems/fixed-line-segment-clique/im-results/slope-signature-agent84.md) `6c7fbf9d6094a1b76923b7ce2f8bb9aaf29994f9`: affirmative, maximum-weight clique in O_k((n+1)^(8k+4)) arithmetic time for any closed segments with endpoints on k lines, without stabbing, all degeneracies. [A45 independent ACCEPT](../problems/fixed-line-segment-clique/im-results/independent-compression-agent45.md) `f4685ee0c8d05d224bec9832f690b97cf6ff6ac2` and [A50 independent B ACCEPT](../problems/fixed-line-segment-clique/im-results/independent-role-compression-agent50.md) `8e4901bfe258a2a65c39f4aa2a0f01b70db008a9` independently reconstruct the sign criterion, extrema/allowed-range signature, collinear overlap, DP correctness and complexity; both inspected the exact primary and favorable scoped priority, grounded Theorem 3.4 and bounded-direction predecessors distinct. [A84 Lean](../problems/fixed-line-segment-clique/sims/FixedLineClique.lean) `a45ec6e6571aec58bdc9f0961fdcdbbd08adb51d` six lemmas PASS; [A50 Lean](../problems/fixed-line-segment-clique/sims/FixedLineRoleAgent50.lean) `3c9998144161bf51d4f2b4091765f90c72cacbea` actual rational segment intersection and new role geometry kernel PASS, standard axioms only; [A50 exact diagnostic](../problems/fixed-line-segment-clique/sims/role_clique_agent50.js) `53be083f04f6b093bca5dba73cd26f7d1a8822b6` PASS 2,002 exact optima and 98,346 literal extension comparisons. [Dossier](../problems/fixed-line-segment-clique/README.md). A45 parallel O_k(n^(2k+2)) and A50 general O_k(n^(4k+1)) faster companions await separate reviews; no double count or claim of external publication.
+
 <a name="entry-acyclic-mixed-nonseparating-agent40-verified"></a>
 
 ### Bang-Jensen–Yeo acyclic orientation completion — non-separating out-branching
