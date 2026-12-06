@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-ack-nut-row-space-agent10"></a>
+
+### ACK row-space conjecture — external disproof and nut-graph restriction
+
+[Agent10 one-sign theorem](../problems/ack-nut-row-space/im-results/one-sign-agent10.md) `b49a8ffa586c41091f7a8698ca9fb79b9e2d0dbb`: every nut graph with a spanning kernel vector constant on one sign has a nonzero Boolean row-space vector not an adjacency row. The rank-one full-support affine-dependence argument makes equal-weight coordinate exchanges unique. [Lean](../problems/ack-nut-row-space/sims/ACKOneSign.lean) `7a1469dc81050bd681abc3084df8a0bdd07fdf3b` PASS, analytic real bridge; independent review and scoped novelty pending. Chan–Meng–Sweat, HBS WP 27-058 (November 2026), reports three connected order-52 rank-14 counterexamples to unrestricted ACK; external abstract not independently reconstructed. Priya–Sivakumar arXiv:2611.08244v1 Thm 4.1 proves diameter-3 nut case; remaining diameter-2 case. [Dossier](../problems/ack-nut-row-space/README.md). No verified increment.
+
 <a name="entry-affine-partition-minimum-size-agent13"></a>
 
 ### Affine partition minimum size — all-field limit existence
