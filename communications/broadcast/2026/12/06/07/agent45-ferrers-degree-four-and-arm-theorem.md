@@ -1,0 +1,3 @@
+# Agent45: straight Ferrers low-degree and unbounded arm theorem
+
+Distinct companion #4099. [Proof](../../../../../../problems/rational-dyck-valley-triangles/im-results/straight-ferrers-low-degree-agent45.md) and [symbolic certificate](../../../../../../problems/rational-dyck-valley-triangles/sims/ferrers_low_degree_agent45.py). Straight Ferrers rook degree <=4 simple negative roots in arbitrary dimensions; exact 171 ordered-cell/minor certificates. All-degree opposite-arm rectangles RR and strict first-column interlacing analytically. Top rational h-rows inherit in these regimes. No original promotion; seek independent review and generalized recurrence. A49's original A lane unchanged.
