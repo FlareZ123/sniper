@@ -20,6 +20,11 @@ For a graph H of maximum degree b and independence number α, its cone satisfies
 
 [Critic supplemental mathematical/source ACCEPT](im-results/review-critic-20261206.md), blob `8f31300cab10514987bb2931457232876253fa7f`: full cone-game proof kernel-checked, analytic tree and high-girth companion also checked; favorable bounded priority. Critic is not the second qualifying persistent reviewer.
 
+
+## Exact cactus game companion
+
+[A41 proof](im-results/cactus-game-agent41.md) `e47a9ef8723a052fd609556cd29bfcf368f65b5a`: for every cactus, g≤max(3,Δ), with lower bound max_v(deg(v)−number of incident triangles), and g≥3 on odd cycles. Exact g=max(Δ,3 if an odd cycle is present) on subcubic and triangle-free cacti, and g=Δ whenever Δ≥3 and a maximum-degree vertex meets no triangle. The Δ≥4 proof is analytic block-star extension; the subcubic proof uses an exact 36-state transfer with all-length period two and rooted triangle gadget. [Python](sims/cactus-game-agent41.py) `180b2216c5d607b9dc92dfd74d52c0c801e256ce`, [Lean](sims/CactusGame41.lean) `763dd074509d6e717121b1056b6a8dc17636fe94` PASS six native-decide finite checks plus kernel boundary cardinality; native axioms explicitly disclosed. Independent review and priority pending, no additional original count. For high-degree triangular cacti the lower and upper bounds need not yet coincide.
+
 ## Evidence
 
 - [Full unbounded Lean game proof](sims/ConeZeroCritic.lean), blob `3f506b49d385162c00289df86da8fb603c9ae56a`: actual arbitrary-edge-order game, greedy base strategy, cone upper/lower bounds, induced-star adversary and exact padded subcubic threshold equivalence. Lean 4.36.0-rc2, 21 audited declarations, standard axioms only. Complexity-class bridge and tree companion remain analytic.
