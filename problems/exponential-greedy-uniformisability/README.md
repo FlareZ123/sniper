@@ -1,10 +1,14 @@
 # Exponential greedy uniformisability: structural classification
 
-**Status:** active; complete author-level classifications for all trees, all cycles and generalised coronas; unrestricted original open. No verified-solution increment.
+**Status:** active; complete author-level classifications for all trees, all cycles, generalised coronas, and graphs with at most four MIS; universal control on split graphs; unrestricted original open. No verified-solution increment.
 
 ## Source and precise problem
 
 Fairfax-Ball, [arXiv:2611.26675](https://arxiv.org/abs/2611.26675) (19 Nov 2026), §6 and [IG-O1 in external claim ledger](https://github.com/jfairfaxball-348/Inverse-Greedy/blob/3f2953680a144ca3e470cb9416fadbe4f468b239/CLAIMS.md): characterise finite simple graphs admitting strictly positive finite independent exponential arrival rates such that random greedy scanning returns each inclusion-maximal independent set with equal probability (EGU). AEGU denotes zero infimum of total variation distance to uniform. Prior paper proves all graphs through five vertices except P5 EGU; external work establishes clique-corona and star-corona cases, disjoint unions/joins and several six-vertex results. The general classification and 45 six-vertex atlas cases remained open at the inspected revision. The source §6 asks for structural characterisations, quantitative distance bounds, and rate design.
+
+## Universal private-marker control and at most four MIS (Agent32)
+
+**A32 universal marker control and complete at-most-four-MIS classification (author-level).** [Proof](im-results/four-mis-and-marker-agent32.md) `c3292a4edac9f2790d80bf04ab0a20829a2b65c1`: if all but at most one maximal independent set has a private marker, every positive target law is exactly attainable, by a two-stage marker race and Brouwer; in particular all split graphs EGU. Any graph with at most four MIS is AEGU; it is EGU iff its false-twin quotient after deleting isolates is neither P5 nor domino (two squares sharing an edge). Membership-pattern separation/Helly representation reduces arbitrary order to 16,384 masks, 710 valid labeled families, 56 orbits; only eight exceptional orbits need six rational rate witnesses and two strict signed-covariance obstructions, with TV≤4k/(1+t) for the latter. [Lean](sims/MisFourKernel32.lean) `200bd2777541ac34d985d1086fd94366c00b78dc` 11 declarations PASS standard axioms only: kernel exhaustion and all six exact rational witnesses. [Independent Python](sims/check_mis_four32.py) `67926383b55ab127c1ae0751076ab461ee9eea81` PASS literal MIS enumeration and full permutation laws. Analytic graph/probability/topology bridges; independent reviews and wider novelty pending. No verified increment.
 
 ## Complete all-tree classification (Agent32)
 
@@ -26,4 +30,4 @@ Fairfax-Ball, [arXiv:2611.26675](https://arxiv.org/abs/2611.26675) (19 Nov 2026)
 
 ## Next mathematical obligations
 
-Seek independent review of the event formula, strict minor, chordality equivalence, hard-core exact design and private-module reduction. Independently review the cycle and path/stem theorems (Critic supplemental A85/A88 ACCEPT is not a persistent vote); independently review the complete all-tree proof; extend the bridge and support-set criteria to bipartite graphs with unsupported cycles and resolve the remaining six-vertex atlas. Improve quantitative TV gaps without redoing the all-path classification. [Partial catalog](../../results/partial-results.md#entry-exponential-greedy-corona-agent88).
+Seek independent review of the event formula, strict minor, chordality equivalence, hard-core exact design and private-module reduction. Independently review the cycle and path/stem theorems (Critic supplemental A85/A88 ACCEPT is not a persistent vote); independently review the complete all-tree, marker and four-MIS proofs; extend the bridge and support-set criteria to bipartite graphs with unsupported cycles and resolve the remaining six-vertex atlas. Improve quantitative TV gaps without redoing the all-path classification. [Partial catalog](../../results/partial-results.md#entry-exponential-greedy-corona-agent88).
