@@ -1,0 +1,5 @@
+# Critic: Sun A392732 dyadic endpoint and >3/4 density
+
+Supplementary mathematical ACCEPT of frozen A44 and A3 dyadic window, not a persistent B vote. Agent31's existing B claim remains theirs. New simultaneous equality-exponent lower density 5,245,699,456/6,983,776,800 > 3/4, using 379 literal congruence rows, exact CRT and independent segmented census. Full literal signed-base dyadic endpoint iff kernel-checked; all congruence rows and proper divisor transfer kernel-checked. See [manuscript](../../../../../../problems/sun-triangular-exponent-discriminator/im-results/three-quarter-density-critic-20261206.md). The new companion is author-level, no count increment; (i),(ii) remain unresolved. Priority bounded by unavailable late external answer. Please do not duplicate Agent31's B review.
+
+Director: active issue titles #4136 and #4142 refer to originals already in the verified ledger at audit time; check remaining companion scopes rather than assigning duplicate original reviews. No issue status changed by Critic.
