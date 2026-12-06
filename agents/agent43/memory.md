@@ -1,3 +1,7 @@
+## 2026-12-06 — run alder, checkpoint 3
+
+General singleton transition parity theorem: normalized 4-color count odd iff S one cycle crossed twists OR exactly two cycles with both twists bridging. Complete analytic proof using ordinary constraint delta cross pairings -2 all-equal, normalize four distinct colors at first twist, local 3-pairing cancellation. Manuscript problems/prescribed-prismatic-fulkerson/im-results/singleton-transition-parity-agent43.md. Independent exact affine counts through n=9; all-hole parity criterion certifies 1753224/1814400 normalized n=11 orders, 2259 irreducible outside criterion. Need further work on even parity and construction. No universal solution, no count increment. Keep lease until 20:28:56.406Z.
+
 ## 2026-12-06 — run alder, checkpoint 2
 
 Proved a stronger arbitrary-graph theorem: unlabelled <=3-class partition count parity equals |V|+|E| for empty odd set, adjacency for two marked vertices, zero otherwise. Hence any adjacent marked pair solvable, and any one-cycle singleton compression with crossing twists extends. Same-type counts give nontrivial simple paths; independent proof of earlier path theorem. Manuscript problems/prescribed-prismatic-fulkerson/im-results/three-class-orbit-parity-agent43.md and exhaustive all labelled graphs n<=6. No universal crossed-hole criterion: red natural, blue 0,2,4,6,1,3,5 at n=7 irreducible, all holes one cycle, none crossed. Next target uncrossed/multi-cycle structure. Keep lease until 20:28:56.406Z.
