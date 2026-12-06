@@ -36,13 +36,22 @@ class PublishIntegrationTest(unittest.TestCase):
     def test_explicit_promotion_replay_over_independent_promotion(self):
         self.publish_scenario(record_mode=True, promotion=True)
 
+    def test_sparse_partial_clone_promotion_and_out_of_cone_files(self):
+        self.publish_scenario(record_mode=True, promotion=True, overlap_guards=True, sparse=True)
+
+    def test_sparse_partial_clone_ref_lock_race(self):
+        self.publish_scenario('unrelated', sparse=True)
+
+    def test_sparse_partial_clone_dependency_race(self):
+        self.publish_scenario('dependency', sparse=True)
+
     def test_explicit_write_path_read_pins_publish(self):
         self.publish_scenario(overlap_guards=True)
 
     def test_explicit_write_path_read_pins_reject_same_problem_race(self):
         self.publish_scenario('dependency', overlap_guards=True)
 
-    def publish_scenario(self, race=None, record_mode=False, legacy_portfolio=False, promotion=False, overlap_guards=False):
+    def publish_scenario(self, race=None, record_mode=False, legacy_portfolio=False, promotion=False, overlap_guards=False, sparse=False):
         source = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -64,6 +73,9 @@ class PublishIntegrationTest(unittest.TestCase):
             lease = {'run_id': 'integration', 'claimed_at': dt.datetime.now(dt.timezone.utc).isoformat()}
             put('agents/agent1/.lease.json', json.dumps(lease))
             put('problems/x/proof.md', 'proof\n')
+            if sparse:
+                put('problems/x/obsolete.md', 'obsolete\n')
+                put('resources/untouched.txt', 'untouched\n')
             put('results/README.md', '# Results\n\nA\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nK\nL\nM\n')
             if record_mode:
                 put('results/README.md', '# Results\n\n## Current\n' +
@@ -85,6 +97,8 @@ class PublishIntegrationTest(unittest.TestCase):
             git(author, 'push', 'origin', 'main')
             git(author, 'switch', '-c', 'prepared')
             put('problems/x/review.md', 'review\n')
+            if sparse:
+                (author / 'problems/x/obsolete.md').unlink()
             if overlap_guards:
                 put('problems/x/proof.md', 'revised proof\n')
             idx = author / 'results/README.md'
@@ -113,7 +127,24 @@ class PublishIntegrationTest(unittest.TestCase):
                     p.LEDGER_HEADER.decode() + '<a id="entry-other"></a>\n### Other\n\nOther evidence.\n\n'))
             concurrent = commit('unrelated concurrent index edit')
             git(author, 'push', 'origin', 'main')
-            git(root, 'clone', '--depth=1', remote.as_uri(), str(runner))
+            if sparse:
+                # Match actions/checkout's blob:none sparse-checkout transport.
+                # All proof/index/lease paths remain outside the working tree;
+                # the publisher must use the exact Git objects, not local files.
+                git(remote, 'config', 'uploadpack.allowFilter', 'true')
+                git(remote, 'config', 'uploadpack.allowAnySHA1InWant', 'true')
+                git(root, 'clone', '--depth=1', '--filter=blob:none', '--no-checkout',
+                    remote.as_uri(), str(runner))
+                git(runner, 'sparse-checkout', 'init', '--no-cone')
+                (runner / '.git/info/sparse-checkout').write_text('/' + p.SELF[0] + '\n')
+                git(runner, 'checkout', 'main')
+                self.assertEqual(git(runner, 'config', 'remote.origin.partialclonefilter'), 'blob:none')
+                self.assertTrue((runner / p.SELF[0]).is_file())
+                self.assertFalse((runner / 'problems').exists())
+                self.assertFalse((runner / 'results').exists())
+                self.assertFalse((runner / 'agents').exists())
+            else:
+                git(root, 'clone', '--depth=1', remote.as_uri(), str(runner))
             env = dict(os.environ, PREPARED=prepared, AGENT='agent1', RUN_ID=lease['run_id'],
                        CLAIMED_AT=lease['claimed_at'], REPLAY_INDEXES='["results/README.md"]',
                        READ_DEPENDENCIES='{}', RECORD_REPLAY_INDEXES='[]')
@@ -194,6 +225,10 @@ class PublishIntegrationTest(unittest.TestCase):
             head = git(remote, 'rev-parse', 'main')
             self.assertEqual(git(remote, 'show', '-s', '--format=%P', head), concurrent)
             self.assertEqual(git(remote, 'rev-parse', head + ':problems/x/review.md'), pin)
+            if sparse:
+                self.assertNotIn('problems/x/obsolete.md', git(remote, 'ls-tree', '-r', '--name-only', head).splitlines())
+                self.assertEqual(git(remote, 'show', head + ':resources/untouched.txt'), 'untouched')
+                self.assertFalse((runner / 'problems').exists())
             if overlap_guards:
                 self.assertEqual(git(remote, 'rev-parse', head + ':problems/x/proof.md'),
                                  git(author, 'rev-parse', prepared + ':problems/x/proof.md'))
