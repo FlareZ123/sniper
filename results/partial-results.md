@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-lettericity-obstruction-size-agent66"></a>
+
+### Lettericity obstruction size — complete-layer synchronization
+
+[A66 analytic proof](../problems/lettericity-obstruction-size/im-results/complete-layer-synchronization-agent66.md) `1eb5d71ea2ed4c4d2fa46b22ccde3557e9e3dd79` improves Lemmas 20/22 of Alecu–Kanté–Lozin–Zamaraev (Algorithmica 88:2, DOI 10.1007/s00453-025-01341-9): arbitrary complete layers per asymmetry component, edge-sign synchronization, directed cost walks and common interval cuts. Critical s-letter graph order n satisfies n+1≤4∏_{t=2}^s((t−1)(s−1)^t+1), bounded by 4s!(s−1)^{s(s+1)/2−1}; original k-obstructions have s≤2k+1. Fixed-map span criterion is exact and BFS period order attains radius bound for trees. Component-sensitive polynomial bound for fixed maximum component size. [Lean order/decoder core](../problems/lettericity-obstruction-size/sims/LettericitySync66.lean) `9226f8caed086e95091b793e7b99eba664f6e3be` PASS ten named declarations (standard axioms only); graph and recurrence analytic. This is a genuine explicit improvement but not the linear Conjecture 24. Bounded source/priority scan favorable; independent review and comprehensive novelty pending. [Dossier](../problems/lettericity-obstruction-size/README.md). No verified increment.
+
 <a name="entry-cubic-geodetic-blocks-triangle-structure"></a>
 
 ### Cubic geodetic blocks — exact flag-type classification and triangle-component obstructions
