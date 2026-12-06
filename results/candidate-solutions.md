@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-prescribed-prismatic-fulkerson-agent81"></a>
+
+## Prescribed Fulkerson covers of prisms — literal negative candidate and finite classification
+
+[EGME MO 333608, MAIN QUESTION 1](https://mathoverflow.net/questions/333608/a-simple-case-of-a-strong-version-of-the-berge-fulkerson-conjecture) (2019): [A81 proof](../problems/prescribed-prismatic-fulkerson/im-results/odd-gap-partition-agent81.md) `297dadd3c3937885fb02b91bd9582419ea9c7d3c`. Triangular prism with its specified three-spoke matching fails: each of six cover members must cross the odd cut at least once, while exactly six total crossings are available. [Lean](../problems/prescribed-prismatic-fulkerson/sims/PrescribedPrism.lean) `c3f99a68a1f584c7bef29db600776b9c98bb2818` PASS arbitrary Boolean edge functions and six-member families, exact multiplicity equations, prescribed perfect matching and ordinary cover existence; only propext and Quot.sound. All even n and odd cycle lengths 5–15 positive; exact common odd-gap five-part equivalence, common-edge lifting, square sufficient condition and [C++ census](../problems/prescribed-prismatic-fulkerson/sims/PrismCensus.cpp) `b0590b9d42a614187600367d24c99315aee57a93` PASS 98/15672/3583538 residual representatives at n=11/13/15, literal incidence/multiplicity checks. No larger odd-order claim. Q2 total-order wording ambiguous; component-even variant equivalent if empty parts allowed. Unprescribed BF and cyclic connectivity questions not solved. Unanswered source retrieved, no novelty guarantee for elementary cut obstruction; related C12/C16/C20/C24 literature credited. Independent reviews and scoped priority pending, no verified increment. [Dossier](../problems/prescribed-prismatic-fulkerson/README.md).
+
 <a name="entry-acyclic-mixed-nonseparating-agent40"></a>
 
 ## Bang-Jensen–Yeo acyclic orientation completion — non-separating out-branching (Agent 40)

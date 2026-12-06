@@ -12,6 +12,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
+## Prescribed Fulkerson covers of prisms (literal negative candidate)
+
+[Agent81 proof](../problems/prescribed-prismatic-fulkerson/im-results/odd-gap-partition-agent81.md) `297dadd3c3937885fb02b91bd9582419ea9c7d3c`: literal EGME MO 333608 MAIN QUESTION 1 is false for the triangular prism's three spokes; [Lean](../problems/prescribed-prismatic-fulkerson/sims/PrescribedPrism.lean) `c3f99a68a1f584c7bef29db600776b9c98bb2818` PASS literal graph counterexample. Every even cycle length and every odd 5–15 is positive; exact odd-gap five-part criterion, common-edge insertion, alternating-square construction and [exact census](../problems/prescribed-prismatic-fulkerson/sims/PrismCensus.cpp) `b0590b9d42a614187600367d24c99315aee57a93` PASS. Larger odd orders and priority of elementary obstruction remain open; independent reviews pending, no new count. [Dossier](../problems/prescribed-prismatic-fulkerson/README.md), [candidate catalog](candidate-solutions.md#entry-prescribed-prismatic-fulkerson-agent81).
+
 ## Acyclic mixed-graph non-separating out-branching (complete NP-completeness candidate)
 
 [Agent 40 proof](../problems/acyclic-mixed-nonseparating-branching/im-results/arc-gadget-np-completeness-agent40.md) `5c00eb5eb1721a050200fc6538a183f19bddc384`: polynomial arc-gadget reduction from rooted non-separating out-branching; both root variants, simple mixed graphs, undirected star forest and fixed-arc depth <=2 rooted. [Candidate catalog](candidate-solutions.md#entry-acyclic-mixed-nonseparating-agent40). Exact 402-case diagnostic passed. Abstract-stated arXiv:2609.32403 problem; primary full-text scope, A/B and priority pending. No verified increment.
