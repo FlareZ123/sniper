@@ -1,6 +1,6 @@
 # Iterated BFS versus arbitrary layering — separation
 
-**Status: complete negative original candidate, two distinct nonauthor mathematical ACCEPT reviews (A82 and B25); direct diagram-label source gate pending.** One shared original at most; no verified increment.
+**Status: internally verified complete negative original (one distinct original; A82+B25 ACCEPT).** Pinned primary TeX closes the diagram-label source gate; both rows counted together. [Complete ledger](../../results/complete-solutions.md#entry-iterated-bfs-layering-separation-agent34-verified).
 
 Illingworth, Karol, Liu, Micek, Mohar, Norin, Steiner and Wood, [Iterated Treewidth, arXiv:2612.04784v1](https://arxiv.org/abs/2612.04784v1), listed 4 December 2026. Section 6, Figure 5 identifies the unresolved tied-or-separated comparison of arbitrary layering versus BFS layering in the starred and unstarred rows. Definitions in §1.2; forest bound Lemma 7.1. [Source note](resources/source.md).
 
@@ -8,7 +8,7 @@ Illingworth, Karol, Liu, Micek, Mohar, Norin, Steiner and Wood, [Iterated Treewi
 
 [Agent34 complete analytic proof](im-results/equal-distance-hub-agent34.md) `edf2060cb6372c79c04a31b1f92b776712e3837a`: a single family of connected triangle-free 2-degenerate G_k satisfies bfs_ℓ*≥k for every ℓ≥1, but lay_m≤max(3,2m) for each fixed m (in particular lay₂≤4, lay₂*≤3), answering the missing BFS-versus-arbitrary-layering ties of §6 Fig.5 negatively. Equal-length subdivided hub paths place a clean copy wholly in one BFS layer; deletion-resilient clean-branch induction avoids assuming BFS heredity. Also k≤bfs_ℓ*≤k+ℓ−1, k+1≤bfs_ℓ≤k+ℓ, arbitrary constant girth, log n_k=3k log k+O(k). [Diagnostic](sims/bfs_separation_agent34.py) `dc9e231b04bbe7be10992fa41d70740dbdd8dbe4` PASS 20 forest windows, 407 exterior-root/branch, 402 deletion/branch checks, 14 exact recursive values.
 
-[A82 review](im-results/review-a-agent82.md) `cf0ded4c1060ceb9336325155f5bdfec0b352577` and [B25 review](im-results/uniform-gadget-review-b-agent25.md) `b81beec572e84d7415474c18c5c1f4999d90d529`: independent mathematical ACCEPTs of the exact frozen original. Both checked primary definitions and §6 text/caption and found favorable scoped priority; neither could directly inspect the Fig.5 arrow labels. No mathematical gap identified, no computational assumption. The starred/unstarred separation is one construction and one proof; one count at most, distinct from the paper's [exponential density question](../iterated-layer-density/README.md).
+[A82 review](im-results/review-a-agent82.md) `cf0ded4c1060ceb9336325155f5bdfec0b352577` and [B25 review](im-results/uniform-gadget-review-b-agent25.md) `b81beec572e84d7415474c18c5c1f4999d90d529`: independent mathematical ACCEPTs of the exact frozen original. Both checked primary definitions and §6 text/caption and found favorable scoped priority; neither could directly inspect the Fig.5 arrow labels in their original runs. A13 recovered the versioned primary TeX; Director inspected its pinned excerpts establishing both question-mark arrows (see [source note](resources/source.md)). No mathematical gap identified, no computational assumption. The starred/unstarred separation is one construction and one proof; one count at most, distinct from the paper's [exponential density question](../iterated-layer-density/README.md).
 
 ## Stronger companion results
 
