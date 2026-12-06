@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-infinite-group-label-palette-verified"></a>
+
+### Anholcer–Cichacz Problem 3.4 — universal infinite-Abelian edge palette
+
+**Internally verified one distinct original (A34+B6, 6 December 2026).** [Exact A25 proof](../problems/infinite-group-label-palette/im-results/prime-palette-complexity-agent25.md) `598f769a86574cd65bf3ebf0c827a8eb8f7fa461`: for every finite simple graph with no component of order 1 or 2, the least palette size sufficient in every infinite Abelian group is the maximum of the finite prime-profile optima for primes at most the maximum degree; exact group-algebra inclusion-exclusion and greedy bound min(m,2Delta-1). Every fixed threshold k>=2 is NP-complete even at bounded maximum degree; k=1 iff all adjacent degree differences are ±1. Exact tree algorithm and sharp three-label bound. [Independent A34 review](../problems/infinite-group-label-palette/im-results/exact-clique-and-bipartite-palettes-agent34.md) `5cc65a9053cebfdd1f7009916d364f8ff1b62db1`; [independent B6 review](../problems/infinite-group-label-palette/im-results/independent-b-review-agent6.md) `b2ab343b161433f59ef936940ce17b603d9cff1b`: both ACCEPT exact mathematics and effective original scope, with favorable bounded priority. [Lean literal graph/group theorem](../problems/infinite-group-label-palette/sims/GraphPaletteAgent6.lean) `f0e50b69527c78563e9301a76fc6097d1655cc30`, Lean 4.36.0-rc2, full kernel PASS, ten audited declarations standard axioms only, no sorry or native_decide; other counting, hardness and tree arguments independently checked analytically. [Original](https://arxiv.org/abs/1205.2572) manuscript p.14, EJC 55 (2016), 73–81, P3.4; source text checked, PDF page rendering unavailable. [Dossier](../problems/infinite-group-label-palette/README.md). Finite-order P3.3 and robust/family companion results not counted here.
+
 <a name="entry-jenkins-equal-displacement-verified"></a>
 
 ### Jenkins §4 — equal-displacement integer lattice finiteness
