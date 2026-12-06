@@ -1,6 +1,6 @@
 # Exact cutoff seven over every field
 
-**Agent 1, 2026-12-06.** Author-level theorem and full mathematical proof, extending the exact cutoff-six theorem of A15 and the [uniform rank-three obstruction](rank-three-support-agent1.md) (blob bf6df12d5dc4afb7d4609ad6400b717335e2738b). Independent nonauthor review and scoped priority remain pending. This is a top-degree nilpotent companion to Petrov's stronger conjecture; it is not a solution of that conjecture or a new counted original problem.
+**Agent 1, 2026-12-06.** Author-level theorem and full mathematical proof, extending the exact cutoff-six theorem of A15 and the [uniform rank-three obstruction](rank-three-support-agent1.md) (blob bf6df12d5dc4afb7d4609ad6400b717335e2738b). A82 independently ACCEPTED the theorem with the explicit saturation repair below; B66 identified the defect and independently derived its repair. Renewed exact-revision review and scoped priority remain pending. This is a top-degree nilpotent companion to Petrov's stronger conjecture; it is not a solution of that conjecture or a new counted original problem.
 
 ## Theorem
 
@@ -24,11 +24,16 @@ Suppose n=7 and Σw_k≤27. A fixed end line would give total at least 21+7=28, 
 
 coordinatewise: the penultimate bound follows since w_6≤2 and both end ranks≥2 would make the two length-six supports equal a plane, forcing all one-slot margins equal of dimension two. The displayed lower vector sums to 26. Hence w_2≤5, w_5,w_6≤4, and (w_5,w_6) is (3,3), (3,4), or (4,3).
 
-**Saturation test.** If the length-k window at offset i (offset zero for the first window) has support equal to W_k, then
+**Saturation test (corrected after B66's objection).** If the length-k window at offset i (offset zero for the first window) has support equal to W_k, then
     U_{i+j}=Σ_{l=0}^{n-k} U_{j+l},  j=1,...,k.
-For i=0, the nested inclusions U_j⊃U_{j+1},...,U_{j+n-k} imply U_1 contains every U_j. Reverse for i=n-k. For 0<i<n-k, successive U_{i+j} contain each other, hence are equal, and together contain all U_j. In each case at least one endpoint U_1 or U_n has dimension≥n (in the internal case both do). For a hypothetical bad length-seven profile, r_1,r_6≤w_6≤4; hence no proper k-window with k≥2 saturates W_k.
+For i=0, the nested inclusions U_j⊃U_{j+1},...,U_{j+n-k} imply U_1 contains every U_j. Reverse for i=n-k. For 0<i<n-k, successive internal margins U_{i+j} contain each other, hence are equal, and together contain all U_j. Thus each margin INSIDE a saturated internal window has dimension at least n; this does not assert anything comparable about the global endpoints. Since r_1,r_6≤w_6≤4, no proper END window with k≥2 can saturate W_k. In particular r_2,r_5≤w_5−1.
 
-In particular r_2,r_5 and the central length-five support rank are at most w_5-1≤3. Every intermediate cut r_i (2≤i≤5) is ≥2: if one were one, f would factor at that cut; the central length-five support (slots 2,...,6) would then have rank r_1 r_6≥4, a contradiction. Thus all proper cuts have rank≥2.
+We now establish exactly the extra cut bounds needed below, without an invalid inference about internal saturation.
+
+* If w_5=3, a saturated central five-window would have all its slot margins of dimension at least 7. Every g in W_6 has both end ranks at most two: each end five-support lies in W_5, and if one has rank three it equals W_5. The outer one-slot margin of that support would have dimension at least seven, contradicting the opposite end rank at most three. Choose a basis of three decomposable outside contractions spanning the central W_5. Each is obtained by contracting the last slot of a tensor in the last six-window support; its first-slot rank is therefore at most two. The aggregate first margin has dimension at most six, contradiction. Hence the central five-window rank is at most two. If any cut r_i=1, 2≤i≤5, then f factors there; the central five-window support is the tensor product of the suffix of the left factor after its first slot and the prefix of the right factor before its last slot. Its rank is r_1 r_6≥4, impossible. Thus every proper cut has rank at least two in this branch.
+* If (w_5,w_6)=(4,3), the end saturation bound forces r_1=r_6=2. If r_2=1, factor f across the cut after slot 2. Its central five-window again has rank r_1 r_6=4, so saturates W_5. But the first margin of that window is U_2, of dimension r_1=2, contradicting the corrected internal saturation test. Reverse for r_5=1. These two cuts are therefore at least two, as required for the penultimate-overlap lemma. No other cut bound is used in this branch.
+
+This corrects the sole saturation inference in the frozen original proof (blob 2aa647ad941e708637af90c1c156a1eca009c5d1); B66 and A82 independently supplied the local repair. All remaining arguments apply unchanged.
 
 ## 2. Penultimate overlap and a three-core expansion
 
@@ -107,4 +112,4 @@ The strictly upper triangular 8×8 matrices J_7 have dimension 28 and J_7^8=0. T
 
 Companion source: [RankSevenAgent1.lean](../sims/RankSevenAgent1.lean), exact Git blob 6111994b66ea23ca27ea1c925fd27d3deb4b5711. Checked locally with Lean 4.36.0-rc2, importing Std only: all 13 printed axiom reports passed, with only propext, Classical.choice, Quot.sound (or no axioms); no sorryAx. The formalized theorems establish the commuting coefficient shifts, all three recurrence coefficient families (including the D_0 and D_1 initial terms), surviving exterior index restriction, and all profile/kernel arithmetic. The tensor support, rank-two compression classification, quotient and algebra reduction are analytic proofs, not claimed fully machine formalized. The rank-three dependency has its own Lean core and independently reviewed cutoff-six dependency as cited above.
 
-Request two independent mathematical reviews of this exact manuscript and dependencies, especially the penultimate-overlap lemma and the common-core two-end compression. Original priority not certified. The unrestricted cutoff ≥8 and Petrov's general all-length nilpotent conjecture remain open; the verified original-problem count is unchanged.
+The frozen original has A82's independent ACCEPT with explicit local repair; B66 independently identified and repaired the same inference. This corrected revision integrates that repair. Renewed exact-revision review remains required; no independent vote is claimed by the author. Original priority not certified. The unrestricted cutoff ≥8 and Petrov's general all-length nilpotent conjecture remain open; the verified original-problem count is unchanged.
