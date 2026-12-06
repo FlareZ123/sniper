@@ -1,6 +1,6 @@
 // Read-only connector audit of one canonical source at a pinned revision.
 // Paste all six functions; call text(await canonicalNavigationAudit({source:"portfolio"})).
-// Optional directory prefix bounds tree reads; treeMode:'linked' avoids the full recursive root. No changes, gates or proof judgments.
+// Optional directory prefix bounds tree reads; targetPath checks one exact linked file/path without recursive trees. No changes, gates or proof judgments.
 function navigationSources() {
   return {portfolio:"problems/README.md",root:"results/README.md",complete:"results/complete-solutions.md",candidate:"results/candidate-solutions.md",partial:"results/partial-results.md",extended:"results/extended-synthesis.md",current:"results/current-findings-detail.md"};
 }
@@ -95,7 +95,7 @@ async function navigationLinkedTree({treeSha,prefix,targets,maxTreeRequests=80},
   return {known,requests,truncated,oversized};
 }
 
-async function canonicalNavigationAudit({source="portfolio",revision=null,prefix=".",offset=0,limit=30,checkAnchors=true,treeMode="auto",maxTreeRequests=80}={},client=tools) {
+async function canonicalNavigationAudit({source="portfolio",revision=null,prefix=".",targetPath=null,offset=0,limit=30,checkAnchors=true,treeMode="auto",maxTreeRequests=80}={},client=tools) {
   const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository, sources=navigationSources();
   const shaOK=s=>typeof s==="string"&&/^[0-9a-f]{40}$/.test(s);
   const detail=typeof source==="string"&&/^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(source);
@@ -104,7 +104,12 @@ async function canonicalNavigationAudit({source="portfolio",revision=null,prefix
   if(typeof prefix!=="string"||(prefix!=="."&&!/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(prefix))||prefix.split("/").some(p=>p===".."||(p==="."&&prefix!==".")))throw Error("Use a canonical directory prefix or '.' for the whole tree");
   if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>50||typeof checkAnchors!=="boolean")throw Error("Use offset >= 0, limit 1..50, boolean checkAnchors");
   if(!["auto","full","linked"].includes(treeMode)||!Number.isSafeInteger(maxTreeRequests)||maxTreeRequests<1||maxTreeRequests>250)throw Error("Use treeMode auto, full or linked and maxTreeRequests 1..250");
-  const inScope=p=>prefix==="."||p===prefix||p.startsWith(prefix+"/");
+  if(targetPath!==null&&(typeof targetPath!=="string"||targetPath.length>2048||
+    !/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(targetPath)||
+    targetPath.split("/").some(p=>p==="."||p==="..")||targetPath.split("/").length>20||
+    prefix!=="."||treeMode!=="auto"))
+    throw Error("Use one exact repository-relative targetPath (maximum 20 components) with default prefix and treeMode");
+  const inScope=p=>targetPath!==null?p===targetPath:prefix==="."||p===prefix||p.startsWith(prefix+"/");
   const get=async suffix=>JSON.parse((await client.mcp__GitHub__fetch({url:api+suffix})).result.content);
   const rev=revision??(await get("/git/ref/heads/main")).object?.sha;
   if(!shaOK(rev))throw Error("Invalid branch revision");
@@ -125,7 +130,7 @@ async function canonicalNavigationAudit({source="portfolio",revision=null,prefix
     if(typeof f.content!=="string"||f.encoding!=="utf-8"||f.git_lfs_pointer||!shaOK(f.sha))throw Error("Cannot read ordinary UTF-8 document: "+path);
     return {parsed:parseCanonicalNavigation(path,f.content),sha:f.sha};
   };
-  const path=detail?"results/"+source:sources[source], main=await read(path), catalogPaths=new Set(Object.values(sources).slice(2));
+  const path=detail?"results/"+source:sources[source], main=await read(path), catalogPaths=new Set(Object.values(sources).slice(1));
   // Explicit entry-* fragments in bounded detail shards have the same navigation
   // semantics as the canonical catalog anchors; do not treat shards as new counts.
   const isCatalogPath=p=>catalogPaths.has(p)||/^results\/catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(p);
@@ -143,7 +148,23 @@ async function canonicalNavigationAudit({source="portfolio",revision=null,prefix
   const selected=main.parsed.links.filter(l=>inScope(l.target));
   const targets=new Set(selected.map(l=>l.target));
   const tracked=new Set(), treeLookup={requested:treeMode,used:prefixExists?"full":"absent-prefix",initialRecursive:null,linkedRequests:0,linkedTruncated:0,linkedOversized:0};
-  if(prefixExists){
+  let targetExists=null;
+  if(targetPath!==null){
+    // Exact-target audit is intentionally independent of the recursive tree
+    // and of unrelated links from the source. Complete direct trees alone
+    // establish presence or absence; an incomplete response still fails closed.
+    treeLookup.used="exact-target";
+    let at=commit.tree.sha, found=true;
+    const components=targetPath.split("/");
+    for(let i=0;i<components.length;i++){
+      const entries=(await treeResponse(at)).tree;
+      const e=entries.find(x=>x.path===components[i]);
+      if(!e||(i<components.length-1&&e.type!=="tree")){found=false;break;}
+      at=e.sha;
+    }
+    targetExists=found;
+    if(found)tracked.add(targetPath);
+  } else if(prefixExists){
     tracked.add(prefix);
     let complete=false;
     if(treeMode!=="linked"){
@@ -175,7 +196,9 @@ async function canonicalNavigationAudit({source="portfolio",revision=null,prefix
   function recordDefinitions(p,doc,report){
     const names=new Map();
     for(const a of doc.parsed.anchors){
-      if(a.kind==="id"){
+      // Root-owned detail planners preserve both existing name and id
+      // anchors. Other catalogs retain the canonical name-only convention.
+      if(a.kind==="id"&&p!==sources.root){
         if(report){counts.noncanonicalAnchor++;issues.push({line:a.line,kind:"noncanonical-anchor",target:p+"#"+a.name});}
       } else if(names.has(a.name)){
         if(report){counts.duplicateAnchor++;issues.push({line:a.line,kind:"duplicate-anchor",target:p+"#"+a.name,firstLine:names.get(a.name)});}
@@ -197,7 +220,7 @@ async function canonicalNavigationAudit({source="portfolio",revision=null,prefix
     }
   }
   issues.sort((a,b)=>a.line-b.line||(a.kind<b.kind?-1:a.kind>b.kind?1:0));
-  return {revision:rev,source,path,sourceBlob:main.sha,prefix,prefixExists,checkAnchors,treeLookup,catalogBlobs,trackedEntries:tracked.size,linksParsed:main.parsed.links.length,linksInScope:selected.length,counts,page:{offset,limit,total:issues.length,nextOffset:offset+limit<issues.length?offset+limit:null},issues:issues.slice(offset,offset+limit),note:"Simple local inline links and explicit entry-* anchors only. Source anchor definitions and malformed encodings are reported irrespective of prefix. In linked mode trackedEntries counts confirmed selected targets plus the prefix, not every repository entry. Other fragments, external URLs, complex Markdown and mathematical claims are not checked."};
+  return {revision:rev,source,path,sourceBlob:main.sha,prefix,prefixExists,targetPath,targetExists,checkAnchors,treeLookup,catalogBlobs,trackedEntries:tracked.size,linksParsed:main.parsed.links.length,linksInScope:selected.length,counts,page:{offset,limit,total:issues.length,nextOffset:offset+limit<issues.length?offset+limit:null},issues:issues.slice(offset,offset+limit),note:"Simple local inline links and explicit entry-* anchors only. Source anchor definitions and malformed encodings are reported irrespective of prefix or targetPath. Root explicit name/id anchors are accepted; other catalogs require name anchors. In exact-target mode trackedEntries is zero or one; in linked mode it counts confirmed selected targets plus the prefix, not every repository entry. Other fragments, external URLs, complex Markdown and mathematical claims are not checked."};
 }
 
 if (typeof module !== "undefined") module.exports={navigationSources,navigationPath,parseCanonicalNavigation,navigationOversize,navigationLinkedTree,canonicalNavigationAudit};

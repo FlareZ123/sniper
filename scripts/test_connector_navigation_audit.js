@@ -122,4 +122,43 @@ async function testDetailShardNavigation(){
   return "PASS: exact detail link, missing fragment/path, linked traversal, path-only scan, shard source and backlink";
 }
 
-testCanonicalNavigationAudit().then(async msg=>{console.log(msg);console.log(`PASS: ${await testNavigationLargeTree()} large-tree regression assertions`);console.log(await testDetailShardNavigation());}).catch(e=>{console.error(e);process.exitCode=1;});
+
+async function testExactTargetAndRootAnchors(){
+  const rev="1".repeat(40),root="2".repeat(40),results="3".repeat(40),a="4".repeat(40),b="5".repeat(40);
+  const name="catalog-details-20261206-organizer-test.md", main="results/README.md", shard="results/"+name;
+  const docs={
+    [main]: '<a id="entry-root-id"></a>\n<a name="entry-root-name"></a>\n<a id="entry-root-name"></a>\n[Good](#entry-root-id) [Missing](#entry-root-absent) [Shard]('+name+'#entry-detail) [Unrelated](../problems/unrelated/README.md)',
+    [shard]:'<a name="entry-detail"></a>\n[Name](README.md#entry-root-name) [Id](README.md#entry-root-id) [Missing](README.md#entry-root-absent) [Other](unrelated.md)'
+  };
+  const entry=(path,sha,type="blob")=>({path,sha,type});
+  let calls=[], reads=[], truncated=false;
+  const mock={async mcp__GitHub__fetch({url}){
+    const p=url.split("/git/")[1];calls.push(p);let x;
+    if(p==="commits/"+rev)x={sha:rev,tree:{sha:root}};
+    else if(p==="trees/"+root)x={sha:root,truncated:false,tree:[entry("results",results,"tree")]};
+    else if(p==="trees/"+results)x={sha:results,truncated,tree:[entry("README.md",a),entry(name,b)]};
+    else throw Error("Unexpected recursive or unrelated request "+url);
+    return {result:{content:JSON.stringify(x)}};
+  },async mcp__GitHub__fetch_file({ref,path}){if(ref!==rev||!(path in docs))throw Error("Unexpected file "+path);reads.push(path);return {result:{content:docs[path],encoding:"utf-8",sha:path===main?a:b}};}};
+  const check=(v,m)=>{if(!v)throw Error(m);};
+  const q=await canonicalNavigationAudit({source:name,revision:rev,targetPath:main},mock);
+  check(q.targetExists===true&&q.treeLookup.used==="exact-target"&&q.linksInScope===3&&q.counts.missingAnchor===1&&q.counts.missingPath===0&&q.catalogBlobs[main]===a&&q.issues[0].target===main+"#entry-root-absent","root-owned shard backlinks, root id/name semantics");
+  check(calls.length===3&&reads.join(",")===shard+","+main,"exact target uses two direct trees and only source/target bodies");
+  calls=[];reads=[];
+  const own=await canonicalNavigationAudit({source:"root",revision:rev,targetPath:main},mock);
+  check(own.counts.duplicateAnchor===1&&own.counts.noncanonicalAnchor===0&&own.counts.missingAnchor===1&&own.linksInScope===2&&reads.length===1,"root same-file fragments, duplicate across id and name, no reread");
+  const absent=await canonicalNavigationAudit({source:name,revision:rev,targetPath:"results/unrelated.md"},mock);
+  check(absent.targetExists===false&&absent.linksInScope===1&&absent.counts.missingPath===1&&absent.counts.missingAnchor===0,"exact missing path is distinct from missing anchor");
+  const unlinked=await canonicalNavigationAudit({source:name,revision:rev,targetPath:shard},mock);
+  check(unlinked.targetExists===true&&unlinked.linksInScope===0,"existence does not imply a backlink");
+  reads=[];
+  const pathOnly=await canonicalNavigationAudit({source:name,revision:rev,targetPath:main,checkAnchors:false},mock);
+  check(pathOnly.counts.missingAnchor===0&&reads.length===1,"path-only exact audit avoids target body");
+  for(const opts of [{targetPath:"../README.md"},{targetPath:main,prefix:"results"},{targetPath:main,treeMode:"full"},{targetPath:"results//README.md"}]){
+    let rejected=false;try{await canonicalNavigationAudit({source:name,revision:rev,...opts},mock);}catch(e){rejected=String(e).includes("targetPath");}check(rejected,"reject ambiguous target scope");
+  }
+  truncated=true;let rejected=false;try{await canonicalNavigationAudit({source:name,revision:rev,targetPath:main},mock);}catch(e){rejected=String(e).includes("Incomplete");}check(rejected,"truncated direct tree cannot certify absence");
+  return "PASS: exact-file scope, root-owned name/id anchors, duplicate root definitions, missing path/fragment, bounded reads, invalid scopes and fail-closed traversal";
+}
+
+testCanonicalNavigationAudit().then(async msg=>{console.log(msg);console.log(`PASS: ${await testNavigationLargeTree()} large-tree regression assertions`);console.log(await testDetailShardNavigation());console.log(await testExactTargetAndRootAnchors());}).catch(e=>{console.error(e);process.exitCode=1;});
