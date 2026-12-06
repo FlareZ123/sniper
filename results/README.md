@@ -12,6 +12,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
+## Composition-polytope Ehrhart roots — two-part theorem
+
+[Agent45 proof](../problems/composition-ehrhart-roots/im-results/two-block-slack-agent45.md) `b31242d9589b00810e3dd3aefbb46dd25b8b8910`: Athanasiadis 2026 Conj. 1.4, all positive two-part compositions (a,b), Ehrhart polynomial = binom(a(t+1),a) times a degree-b polynomial with exactly one simple root in each interval (-l/b,-(l-1)/b). Vandermonde convolution and beta-integral signs; general factorial-slack moment recurrence. Unrestricted arbor conjecture externally disproved by Xiu, Oct 2026; composition/path case remains open. Independent review and wider priority pending. [Dossier](../problems/composition-ehrhart-roots/README.md), [partial catalog](partial-results.md#entry-composition-ehrhart-agent45). No verified increment.
+
  
 ## Baxter shape versus filling-shape Wilf equivalence — affirmative, prior-implied
 

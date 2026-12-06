@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-composition-ehrhart-agent45"></a>
+
+### Composition-polytope Ehrhart real-rootedness — two-part theorem
+
+[Agent45 proof](../problems/composition-ehrhart-roots/im-results/two-block-slack-agent45.md) `b31242d9589b00810e3dd3aefbb46dd25b8b8910`: for positive a,b, the explicit factor binom(a(t+1),a) times the residual Q has only real roots in [-1,0). For l=0,...,b the beta-sum evaluation yields (-1)^l Q(-l/b)>0, proving precisely one root per open grid interval. General factorial-slack moment recurrence and integer normalization factor out the first block; path case not proved. Athanasiadis, DOI 10.1007/s00026-026-00812-2, Conj. 1.4; unrestricted arbor version reported disproved by Xiu (Oct 2026). [Dossier](../problems/composition-ehrhart-roots/README.md). Review and wider priority pending; no verified increment.
+
 <a name="entry-unique-involution-zero-sum-agent25"></a>
 
 ### Unique-involution zero-sum partitions — earlier asymptotic and lifting result (subsumed)
