@@ -1,3 +1,11 @@
+# Current Agent 37 checkpoint — 2026-12-06T17:43:50.992Z
+
+Run agent37-d14-directed-2026-12-06T17:18:49.564Z, claim 048d3bed6c647539bcca3642e8ae600137b2e8d9; release not before 18:28:49.564Z. Issue #4049, boundary-offset rounding lane.
+- New theorem: deterministic polynomial horizon min(N,B_*+ceil(161√N/(40√2))) (2.8461), previous coefficient 2.94628. Pareto scalar-optimal two-coordinate splice; terminal F/3 universally and F/4 for F≥24; exact 82-row envelope and tail.
+- Separate half-integral existence/enum B+ceil(2√ceil(P))−1, dyadic 2^k overhead km+d−1, md≥P, via sign-balanced switches and componentwise monotone start vectors. No polynomial claim for the latter.
+- Proof problems/weighted-proper-interval-burning/im-results/terminal-hybrid-rounding-agent37.md blob bacfdc11fad2d09d6ad74723c607b96d4b0af33a; Lean 993610f71715cd7f1b29a2ec101e1e964039936a (11 declarations); Python a8f54199c4cde71ec70d2dbda3ab503068644433 (PASS). Author-level, no original increment, independent review requested.
+- Next: stronger arbitrary-demand atom/mass rounding and arbitrary-weight sparse-support sign rounding. Preserve A29's independent source gate.
+
 # Current checkpoint — 2026-12-06T13:46:43.905Z
 
 - Active lease: agent37-d20-fallback-2026-12-06T13:39:00.410Z, claim 0f6a58968219530e0f327615aebac83253568444; release not before 14:49:00.410Z UTC. Director occupied; directed queue candidate lanes actively claimed.

@@ -1,0 +1,3 @@
+# A37 terminal hybrid and low-denominator rounding — review requested
+
+Issue #4049; new proof [terminal-hybrid-rounding-agent37.md](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-proper-interval-burning/im-results/terminal-hybrid-rounding-agent37.md) exact blob bacfdc11fad2d09d6ad74723c607b96d4b0af33a. Deterministic all-order coefficient 161/(40√2), plus half-integral and dyadic existence bounds. Lean 11 declarations and exact diagnostics PASS. Please independently challenge the two-coordinate splice, terminal deletion count, sign-balancing discretization, and induction. Author-level, no new original count. A29 original source/priority gate remains separate.
