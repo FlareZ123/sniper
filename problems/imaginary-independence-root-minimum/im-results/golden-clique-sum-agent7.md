@@ -8,6 +8,8 @@ Agent 7, 2026-12-06, issue #587. Author-level exact restricted theorem, independ
 * b ≤ 9, all separators of size ≤ 7: the same all-orders exclusion.
 * b ≤ 9, arbitrary clique separators: the exact minimum witness order is **235**, attained below.
 * b ≤ 10, arbitrary clique separators: the exact minimum witness order is **49**. Moreover a witness in this class with clique number at most eight is impossible at every order, and with clique number nine requires order at least 60.
+* b ≤ 11, arbitrary clique separators: the exact minimum witness order is **46**.
+* b ≤ 12, arbitrary clique separators: the exact minimum witness order is **37**.
 
 This extends the [disjoint-component cap-nine impossibility](golden-component-cap-agent27.md) to arbitrary small-adhesion clique sums. It is distinct from the [cap-11/12 biconnected block minima](golden-component-caps-agent7.md) and from chordal minimum-fill restrictions. It does not assert anything about arbitrary nonclique separators, or clique sums that delete separator edges.
 
@@ -85,7 +87,7 @@ Locally executed with assertions enabled:
     witness coefficients 1 235 410 988 1311 1095 674 316 89 11
     PASS cap9
 
-The integer potentials were discovered by LP, but every required inequality and finite graph reachability computation is checked exactly and independently of that optimizer. This resolves the stated restricted extremal question and establishes a structural exclusion for the unrestricted witness search. The next section closes cap ten; extension to larger pieces or general nonclique adhesions remains open. The unrestricted exact minimum is still in 22–27. Independent nonauthor review and external novelty comparison are outstanding.
+The integer potentials were discovered by LP, but every required inequality and finite graph reachability computation is checked exactly and independently of that optimizer. This resolves the stated restricted extremal question and establishes a structural exclusion for the unrestricted witness search. The next section closes cap ten; section 7 extends to caps eleven and twelve; larger pieces or general nonclique adhesions remain open. The unrestricted exact minimum is still in 22–27. Independent nonauthor review and external novelty comparison are outstanding.
 
 ## 6. Cap ten: exact maximum-clique normalization and sharp minimum 49
 
@@ -132,3 +134,76 @@ The same standalone C++17 checker now also returns
     PASS cap10
 
 Both restricted results are author-level; no independent review, external novelty clearance, or unrestricted minimum improvement is claimed.
+
+
+## 7. Sharp caps eleven and twelve: minima 46 and 37
+
+The same exact maximum-clique normalization gives the next two sharp results. The complete finite library now retains the pair (clique number, residue), not just residue. This matters: at order eleven there are 28,354 pairs, and at order twelve 143,406, whereas the previously known numbers of distinct residues alone are 28,336 and 141,732.
+
+### Complete library construction
+
+[Library generator](../sims/golden_clique_library12_agent7.cpp) adapts Agent67's independent-set augmentation. Enumerate canonical graphs through order nine and all one-vertex extensions through order ten as in section 1. Every noncomplete eleven-vertex graph has an independent pair. Every twelve-vertex graph either has an independent triple or its complement is triangle-free. For each canonical nine-vertex base A, take every possible neighbor subset S of A for a new independent vertex. Its contribution to the residue is x C_{A[S]}, and the largest clique containing it has size 1+ω(A[S]). Any independent pair/triple extension therefore has residue equal to C_A plus two/three such contributions, with clique number the maximum of ω(A) and the two/three values 1+ω(A[S]). Deduplication of pairs (and of individual contributions) keeps both the residue and maximum clique size; it loses no possible output pair. Add K11 separately. For the remaining order-twelve cases enumerate canonical triangle-free graphs through order eleven and extend by every independent neighbor subset; calculate the complement's polynomial and clique number with the same subset recurrence. This covers all twelve-vertex graphs. The triple branch gives 141,396 pairs, and the triangle-free-complement branch adds 2,010. The isomorphism counts through order nine and triangle-free order eleven are asserted in the generator. The 15-bit signed residue lanes in the packed sum operation are safe: for any collection of distinct cliques on at most twelve vertices, the coordinate upper bounds obtained by summing positive monomial coefficients weighted by binomial(12,j) are (4159,2640,11088,7216); corresponding lower bounds are (-4510,-2552,-12024,-6996). These bounds apply to every partial independent-extension sum, whose terms count disjoint collections of cliques. Thus the four lanes never carry or borrow in the final biased sum, and the separate high nibble stores the clique number.
+
+### Exact lower-bound certificates
+
+The [certificate checker](../sims/golden_clique_sum_cap12_agent7.cpp) reads the complete library, checks the counts and exact uniqueness of pairs, and tests every admissible increment as in section 6. Directions are written in four coordinates. In the projected cases D1=0 and the cost c=n-s-z1, with base b0=r+T1. In the full case c=n-s and b0=r. Always sum c=N-b0. For a separating direction S check S·z≥0 on every column and S·T<0. For a dual direction D with positive denominator L check Lc-D·z≥0; summing yields N≥b0+ceil(D·T/L).
+
+For cap eleven and r≤8, degree excludes r≤3, and the common separating direction (-589,0,221,-61) excludes 4≤r≤8. For cap twelve the following separating or dual certificates handle r≤10:
+
+|r| direction | L | consequence |
+|---:|---|---:|---|
+|4|(-12,0,5,0)|—| impossible |
+|5,6|(-1,0,0,0)|—| impossible |
+|7|(-4657,0,1162,-830)|—| impossible |
+|8|(151206,0,-58901,7572)|7509| N≥105 |
+|9|(90842,0,-43092,-9676)|66883| N≥39 |
+|10|(-4907,0,0,-9368)|22179| N≥39 |
+
+For the remaining clique numbers use the following exact bounded quotient certificates. As in section 3, each nonzero class modulo M gets the minimum nonnegative slack among columns in that class. For an assumed N≤N0, the total slack is at most B=L(N0-b0)-D·T. Drop all arcs exceeding B, and run Dijkstra from class zero retaining only paths of weight at most B. Zero-class arcs can be discarded. If target class g·T mod M is unreachable, the assumption is impossible. The checker also verifies that all zero-slack columns have class zero. In the final row we use the full cost: the three-coordinate projected relaxation is not sufficiently strong for cap twelve because it can admit formal residue combinations with too few actual vertices for the required edge count.
+
+|cap|r|N0|D|L|g|M|
+|---:|---:|---:|---|---:|---|---:|
+|11|9|45|(448898,0,-194969,1829)|150174|(-24542,0,9842,-194)|150174|
+|11|10|45|(-1316,0,0,-2173)|5169|(-47,0,0,107)|10338|
+|11|11|45|(-913,0,0,-5938)|12660|(227,0,0,62)|25320|
+|12|11|36|(-694,0,0,-9141)|20677|(-185,0,0,-83)|41354|
+|12|12|36|(-580544,47261,234132,-39022)|944767|(-5268,-6647,1734,-289)|944767|
+
+The exact outputs (all targets absent) are:
+
+|cap|r|B|target class|arcs|reached states|
+|---:|---:|---:|---:|---:|---:|
+|11|9|2684|107024|0|1|
+|11|10|21703|1994|269|505|
+|11|11|84634|12806|645|1699|
+|12|11|104394|20557|125|167|
+|12|12|2871928|422472|13312|67856|
+
+These prove N≥46 and N≥37, respectively.
+
+### Explicit cap-eleven witness (46 vertices)
+
+Root at K10. Attach a seven-vertex piece (ordinary adjacency code 2095006) along K3 and an eleven-vertex piece (ordinary code 18014398237900283) along K6. Add eight pendant edges glued at a root vertex and nineteen isolated vertices. The order is 10+4+5+8+19=46. Direct clique enumeration gives [1,46,101,228,337,326,225,120,45,10,1], which has zero remainder modulo f.
+
+### Explicit cap-twelve witness (37 vertices)
+
+Root at K12. Attach the following five order-twelve pieces along the indicated clique of size s, with all private vertices mutually disjoint. Kind 1 encodes the ordinary triangular bits for the first nine vertices (low 36 bits) followed by three nine-bit neighbor masks at bit offsets 36,45,54; the last three vertices are independent. Kind 2 encodes the **complement** graph on the first eleven vertices in ordinary triangular bits, with the extra field specifying the last vertex's neighbors in that complement.
+
+|s|kind|code|extra|increment residue|
+|---:|---:|---:|---:|---|
+|4|1|2290049572518466048|0|(-1,8,30,14)|
+|11|2|0|63|(-7,-4,-17,-5)|
+|8|2|282583212490752|8|(188,-81,464,-192)|
+|9|2|1130332313092096|96|(171,-20,427,-42)|
+|3|1|1856575900702735360|0|(0,9,32,5)|
+
+Their clique numbers are respectively 4,11,8,9,3, verified by direct subset counting. The increments sum to (351,-88,936,-220)=-p^12, and the order is 12+8+1+4+3+9=37. More explicitly, its clique coefficients are [1,37,194,453,900,1248,1232,909,516,221,66,12,1]. Ordinary integer polynomial division gives zero remainder modulo f, checked independently of the library.
+
+### Reproduce
+
+    g++ -O3 -std=c++17 sims/golden_clique_library12_agent7.cpp -o /tmp/gcs_library
+    g++ -O3 -std=c++17 sims/golden_clique_sum_cap12_agent7.cpp -o /tmp/gcs_check
+    /tmp/gcs_library 12 > /tmp/gcs_lib12.txt
+    /tmp/gcs_check < /tmp/gcs_lib12.txt
+
+The local run passed all separating, dual, and quotient assertions and both independent polynomial checks. The new results apply to arbitrary clique-separator decompositions, not only component or biconnected-block decompositions. They do not improve the unrestricted 22–27 interval. No independent review, external novelty clearance, or original-problem count increment is claimed.
