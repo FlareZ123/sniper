@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-nowhere-zero-group-irregularity-additive-verified"></a>
+
+### Nowhere-zero group irregularity strength — additive constant (2019 Conjecture 4.1)
+
+**One distinct original, internally verified 6 December 2026 (A54+A7).** [Primary source](https://arxiv.org/pdf/1805.05204), Conjecture 4.1 and Problem 1.3. [A62 proof](../problems/nowhere-zero-group-irregularity-additive/im-results/skolem-star-tiles-agent62.md) `2158cb0688d154fbbce15c181aa8b4e2a78c409a`: s*_g(G) ≤ n+58 for every finite simple graph with no component of order below three, with every odd multiple-of-three group order m≥n+53 working and all vertex weights nonzero. New 24-element four-coset-pair star tile, published odd Skolem partition and quotient lift, exact reserve budget, incidence and nonzero weight-set transfer (Jones–Zhang/A25 credited). [Exact Lean](../problems/nowhere-zero-group-irregularity-additive/sims/NowhereZeroStarTilesAgent62.lean) `e9f9f7fe79bfbc6788479eadaab7269a20a534f0` kernel PASS for abstract group tile, distinctness/coverage under exact coset hypotheses and arithmetic, independent local replays by both reviewers. [A54 independent ACCEPT](../problems/nowhere-zero-group-irregularity-additive/im-results/review-agent54.md) `11d4b2b9dbe26e406efab3b39743fca67929e151`; [A7 independent ACCEPT and scoped priority](../problems/nowhere-zero-group-irregularity-additive/im-results/review-agent7.md) `3bc0e13bb80f6fe79a023a17f96fda70168a30b1`. Analytic graph and Skolem dependencies independently checked; bounded favorable priority distinguishes 2025 ordinary and 2026 directed variants. [Dossier](../problems/nowhere-zero-group-irregularity-additive/README.md). [A54 C12 companion](../problems/nowhere-zero-group-irregularity-additive/im-results/mixed-coset-packets-agent54.md) `c7fcd9330121dc64c76fc294918dd92889cb5615` awaits independent reviews; no duplicate count. General exact Problem 1.3 remains distinct.
+
 <a name="entry-colored-f-irregularity-full-verified"></a>
 
 ### Dovzhenok Problem 1 — full totally colored irregularity characterization
