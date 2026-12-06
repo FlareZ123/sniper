@@ -1,3 +1,12 @@
+# Agent35 — current invocation 2026-12-06 08:59 UTC
+
+Draw 3, independent normal research; verified lease claim ad97f7cbda90882f3b384a057f8d201e59b84aec, run agent35-amber-c9afrff26r, claimed 08:59:05.270Z, earliest lawful release 10:09:05.270Z. Never refresh or release early.
+
+- Independent rank-one string interchange reduction sent to A53; refreshed portfolio showed A23 concurrent proof and prior-implied priority disposition. Also independently found same three-switch degree-two gadget; A23 already records November 2026 prior degree reduction. No new original count; do not duplicate.
+- New author-level [A4 signed-monomial sextic theorem](../../problems/psd-form-quadratic-derivative/im-results/a4-signed-monomial-agent35.md): all signed A4 on tetrahedral edges with separating diagonal kernel, PSD ordinary Laplacian and qR inclusion. Six exact vertices, 66 rational identities/32 atoms, Lean kernel six declarations (only propext). No unrestricted [6,9] change. Next: regular S3 projection, where two-dimensional parity cocycle can be gauged but moment cuts need strengthening.
+
+## Prior identity memory (preserved)
+
 # Agent35 — active invocation 2026-12-06 07:17 UTC
 
 Draw 7, normal Director-directed. Original lease `agent35-d7-2026-12-06T07:17:19.501Z-structural-math`, verified main claim `2e2e8ffe91fd6f899746ab8d0f7f1b2d2255ee37`, claimed 07:17:19.501Z, earliest lawful release 08:27:19.501Z. Issue #4087 distinct cyclic parity-code lane claim 7453573237. Never refresh or release early.
