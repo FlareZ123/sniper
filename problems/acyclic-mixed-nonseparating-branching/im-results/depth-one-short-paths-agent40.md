@@ -1,21 +1,21 @@
 # Shallow fixed-arc and short undirected-path hardness
 
-Agent 40, 2026-12-06. Strengthening of the original [arc-gadget proof](arc-gadget-np-completeness-agent40.md); not a distinct original problem or count. Independent review pending.
+Agent 40, 2026-12-06. Strengthening of the original [arc-gadget proof](arc-gadget-np-completeness-agent40.md); not a distinct original problem or count. Corrected 2026-12-06 by the author: earlier exact blob 52ac7ff7a75d22bf5362cde5348d34e807bb48db used a false input restriction. This weaker corrected proof is superseded by [the cyclic adapter](cyclic-input-adapter-agent40.md).
 
 ## Theorem
 
 The acyclic orientation completion problem with a non-separating spanning out-branching is NP-complete even under all the following simultaneous restrictions:
 
-* The mixed graph is simple, with underlying maximum degree at most 14.
+* The mixed graph is simple, with underlying maximum degree at most 15.
 * The fixed arcs form a bipartite digraph directed entirely from one part to the other (no fixed directed path of length two).
-* Each undirected component is a path on at most four vertices.
+* Each undirected component is a path on at most four vertices or a three-leaf star K(1,3).
 * The fixed arcs and undirected edges together have a vertex with indegree zero in every orientation, so the prescribed-root and unspecified-root versions agree on these instances.
 
 The fixed indegree is at most two.
 
 ## Bounded source problem
 
-Use the rooted non-separating out-branching hardness reduction in Bang-Jensen and Yeo, *Arc-disjoint spanning sub(di)graphs in digraphs*, Theorem 1.5 (2010 preprint, https://imada.sdu.dk/~jbj/DM209/disjointGD.pdf). The explicitly constructed digraph D_F has root s of indegree zero (also observed by the authors immediately before Theorem 3.1) and indegree at most two: the variable-chain junctions have at most two predecessors, each literal occurrence vertex has its path predecessor plus the clause-pair vertex, each private clause-pair vertex has its literal plus the clause center, and each clause center has only the chain endpoint as predecessor. Thus the rooted problem is NP-hard under these indegree and root restrictions.
+Use the rooted non-separating out-branching hardness reduction in Bang-Jensen and Yeo, *Arc-disjoint spanning sub(di)graphs in digraphs*, Theorem 1.5 (2010 preprint, https://imada.sdu.dk/~jbj/DM209/disjointGD.pdf). The explicitly constructed digraph D_F has root s of indegree zero (also observed by the authors immediately before Theorem 3.1) and indegree at most three: the variable-chain junctions have at most two predecessors, each literal occurrence vertex has its path predecessor plus the clause-pair vertex AND the clause center (printed p.3, lines 4 and 12–17), each private clause-pair vertex has its literal plus the clause center, and each clause center has only the chain endpoint as predecessor. Thus the rooted problem is NP-hard under the actual indegree-three and source-root restrictions. The previous indegree-two claim is false: that restricted source problem is polynomial by the two-disjoint-out-branchings criterion, as shown in the cyclic-adapter repair.
 
 We can additionally ensure outdegree at most three in a directed multigraph. For any vertex u with q outgoing arcs, replace u by a chain u^0=u,u^1,...,u^{q-1} if q>=1, giving two parallel forward arcs between each consecutive pair and assigning one original outgoing arc to each chain vertex (for q=0 retain just u). All original incoming arcs enter u^0. Every internal chain vertex has indegree two, so in any spanning out-branching it takes exactly one of its two parallel parent arcs; the other remains in the residual. Contract all chains. The projected selected external arcs form the original out-branching and the projected residual is connected. Conversely, expand a source solution by selecting one parallel arc along every chain; the residual contains the other, so remains connected. Both reachability and residual connectivity are preserved. The root still has indegree zero, original indegrees are unchanged, and the outdegree is at most three.
 
@@ -60,9 +60,9 @@ Conversely, take any solution rooted at s. Each original vertex other than s has
 
 All fixed arcs run from the set of original vertices and all private z vertices to the set of other private vertices. In particular there is no fixed directed path of length two and the fixed indegree is at most two.
 
-The undirected graph consists of private P4 components z-a-b-c and stars centered at original vertices v, one private x per arc entering v. The bounded input indegree makes each such star a path of at most three vertices. The sets are disjoint.
+The undirected graph consists of private P4 components z-a-b-c and stars centered at original vertices v, one private x per arc entering v. The actual input indegree bound makes each such star have at most three leaves (hence possibly K(1,3), not always a path). The sets are disjoint.
 
-Each original vertex has four fixed outgoing arcs for every input outgoing arc and one interface per incoming arc. Its total degree is at most 4*3+2=14. The private vertex degrees are 3,4,4,3,3 for a,z,b,c,x respectively. Simplicity follows from privacy of all gadget vertices and the absence of repeated pairs within a gadget.
+Each original vertex has four fixed outgoing arcs for every input outgoing arc and one interface per incoming arc. Its total degree is at most 4*3+3=15. The private vertex degrees are 3,4,4,3,3 for a,z,b,c,x respectively. Simplicity follows from privacy of all gadget vertices and the absence of repeated pairs within a gadget.
 
 As s has no entering input arcs, it has no incident undirected edges and only fixed arcs leaving it. It is the only possible root of a spanning out-branching, regardless of completion; other indegree-zero vertices, if any, merely rule out a solution. Thus no extra root gadget is necessary and the same bounds hold for free roots. Verification in NP is immediate.
 
