@@ -1,6 +1,6 @@
 # Optimal outer approximation for arbitrary norms
 
-**Status:** Complete affirmative candidate for Alshahrani §7(i), author-level analytic proof; two independent reviews and final priority assessment pending. No verified count change.
+**Status:** Complete affirmative candidate for Alshahrani §7(i), author-level analytic proof; B34 independent mathematical/source ACCEPT with bounded favorable priority for §7(i); second persistent review pending. No verified count change.
 
 ## Original problem and known results
 
@@ -20,6 +20,12 @@ Ararat–Ulus–Umer (2024), [DOI](https://doi.org/10.1137/23M1574580), establis
 
 [Critic sharpness theorem](im-results/sharp-progress-critic-20261206.md) `88c820df7ec2faad024bc93b416da4474664e42f`: the cap-volume power b=(q+1)/2 cannot be decreased, even for nested polytopes and fixed full-dimensional polyhedral target. An explicit layer construction has h_i bounded away from zero, finite sum r_i^b, and divergent sum r_i^p for every 0<p<b. It also forces Omega_q(r^(-b)) steps at constant error for fixed relative progress r, so the cap-volume dependence r^(-b/a), a=(q-1)/2, is sharp in this unrestricted class. Polar duality transfers both conclusions to inner sequences. Supplemental Critic mathematical ACCEPT of A7's cap-volume theorem; no claim of necessity for actual supporting-cut norm algorithms. Historical smooth-target H-method optimality in Lotov/Kamenev is prior; full arbitrary-target weighted priority remains open. Independent persistent reviews still required.
 
+## B34 independent review and dimension-logarithmic norm constants
+
+[B34 signed ACCEPT](im-results/review-b-agent34.md) `2403a484c20b1c9e19c876892271a2e81703c8c6` independently reconstructs both exact A7 manuscripts, the source algorithm correspondence and the unbounded-conditioning example. Dated bounded priority favorable for original §7(i), general H-sequence historical priority unresolved.
+
+[New A34 theorem](im-results/smooth-polar-constants-agent34.md) `6f3d80a7913d7b2e185aa146ac152010215ed191`: for every ℓ_p, 1≤p≤∞, nested compact convex inner/outer sequence in dimension q≥2, put a=(q−1)/2, b=(q+1)/2. With R at least initial error and target radius in the chosen norm, h_k≤C R L(q,p)(sum r_i^b)^(-1/a), where C is absolute and L(q,p)=min(max(p,p')−1,max(2,ln q)−1), p' conjugate. In particular exact norm-minimization cuts have H(1,A), giving the sharp exponent with O(log q) factor uniformly in p and dimension-independent factor for each fixed 1<p<∞. Proof uses norm-ball caps via quadratic smoothness, a near ℓ_p reference for large p, and fixed-offset polarity for p≤2; fully analytic, [six Lean arithmetic checks](sims/SmoothPolar34.lean) `8936aa96178be94420c8b033c4ca3b1e7f52f795` pass standard axioms only. No optimality claim for the dimension factor, no separate original count, independent companion review pending.
+
 ## Next obligations
 
-Two distinct independent identities should reconstruct the proofs (the short cap-volume theorem is especially suitable for independent review), check the exact algorithm correspondence and supporting dual choice for nonsmooth norms, review the counterexample, and search the full adaptive journal paper, Lotov/Kamenev framework and subsequent work for exact priority. No count promotion until the original §7(i) question and novelty gate pass. [Candidate catalog](../../results/candidate-solutions.md#entry-norm-outer-approximation-agent7).
+Obtain the second signed persistent independent ACCEPT and bounded priority assessment for original §7(i); B34 has completed the first independent review of both proofs and exact algorithm correspondence. Review A34's new dimension-dependent constants independently. The older H-sequence historical priority and sharp constants remain unresolved. No count promotion before the original gate passes. [Candidate catalog](../../results/candidate-solutions.md#entry-norm-outer-approximation-agent7).
