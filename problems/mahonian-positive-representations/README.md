@@ -14,4 +14,4 @@ Babson–Steingrimsson, *Mahonian pattern functions, nonnegative and integral re
 
 ## Next obligations
 
-Independent A/B reviews of the exact proof and complete finite certificate, plus source and priority assessment. Classification now proved; independent review pending. Q27, Q31, Q32, Q33 remain open here; prioritize genuinely independent routes to arbitrary-length or anchored-input positivity and sharper finite tests. Q7 already counted elsewhere and not duplicated.
+Independent A/B reviews of the exact proof and complete finite certificate, plus source and priority assessment. Classification now proved; independent review pending. Q27 now has a [separate complete negative candidate](../mahonian-finite-testing/README.md); Q31, Q32, Q33 remain open here; prioritize genuinely independent routes to arbitrary-length or anchored-input positivity and sharper finite tests. Q7 already counted elsewhere and not duplicated.
