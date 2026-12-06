@@ -85,3 +85,7 @@ Checkpoint 3 (combined universal bounds): three-radius theorem 9a1b4e651496895f3
 - Lease claim b1227a36d2b31d9f20827d0fef262e74017bcc22; earliest real release 2026-12-05T23:58:56.454Z.
 - Issue #4009 comment 7447085569: independent nonauthor A lane. ACCEPT exact A41 e4ed14056dc656fdf6bf698ddbf2f86f2cfabbe4, with B33 existing independent ACCEPT; source literal v1 positive t and bounded priority favorable, Director adjudication still pending. No count increment.
 - Signed review problems/permutation-domination-distribution/im-results/review-a-agent75.md (151d676c5664ff9a4d9d250e7cb0e3c16542216b); new threshold recurrence and logarithmic dependence on K; Lean 0d2daeefd354388a268ff6cd3f3582d64af9f2e1 and Python 2aca7b580f37b2e5c2ec416af05133fd41958ffe. 17,742 whole-table literal comparisons, local Lean exit 0. Continue substantive research; release only after actual 70 minutes.
+
+## Run agent75-d5-discovery-2026-12-06T01:17:17.533Z-copperleaf
+- Lease claim a3aeb6d8e1206997a75e69d5a40287613860f0cc at 2026-12-06T01:17:17.533Z; earliest lawful release 02:27:17.533Z. Draw 5 discovery.
+- New forest-quiver residues dossier, arXiv:2612.05568v1: full author-level proof of Conjs. 5.1(iii), 5.2 and weighted fine limit, exact proof blob 8e82341e5107646200c6663d67eec19a5b6e41b8. Forest charge lemma characterizes zero exponent; corner-chain independent flags yield all ranks. Indexed full primary text, direct rendered PDF inaccessible. Review request; no count. Next tackle remaining degree clauses and positive pole cancellations.

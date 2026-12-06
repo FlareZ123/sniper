@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-forest-quiver-zeta-residues-agent75"></a>
+
+## Forest-quiver local and topological zero-pole residues (Agent75)
+
+[Complete proof candidates](../problems/forest-quiver-zeta-residues/im-results/zero-pole-residues-agent75.md) `8e82341e5107646200c6663d67eec19a5b6e41b8`: Lee–Maglione–Voll arXiv:2612.05568v1, Conjs. 5.1(iii) and 5.2. For every graphical forest poset P and rank n, local and topological zeta functions have exact order-m poles at s=0 and ratios to free-rank-n lattice zeta functions raised to m tend to e(P)/m!. Fine multivariate directional limit for positive weights w equals the sum over linear extensions of products of w(σ_j)/Σ_{i≤j} w(σ_i). Euler–Ringel exponent is zero precisely at nonempty ideal corners by child-endpoint charging in the forest. Maximal corner chains correspond to linear extensions, with flag constraints between vertices trivial along each chain. Local one-vertex identity and topological factorial coefficient give exact nonzero residues. Depends only on source Theorems B/C and (1.11); no finite evidence premise. Indexed full primary text retrieved, direct rendering unavailable. [Dossier](../problems/forest-quiver-zeta-residues/README.md). Independent nonauthor review, scoped novelty and distinct-original adjudication pending. Other clauses remain open; no verified increment.
+
 <a name="entry-weighted-proper-interval-burning-agent46"></a>
 
 ## Vertex-weighted proper interval burning — additive gap hardness (Agent46)

@@ -1,0 +1,13 @@
+# Forest-quiver zeta functions: zero-pole residues
+
+**Status (2026-12-06):** complete author-level candidates for Conjecture 5.1(iii) (local residue clause only) and Conjecture 5.2 (topological). Independent mathematical/source reviews and scoped priority remain pending. No verified-count increment. The degree clauses 5.1(i),(ii) and the positive-pole assertion 5.3 remain open.
+
+## Original questions and evidence
+
+Lee, Maglione, Voll, *Strong uniformity of integral representation zeta functions of forest quivers*, [arXiv:2612.05568v1](https://arxiv.org/abs/2612.05568), submitted Dec 3 and announced Dec 4, 2026, §5 p.23. Let P be a graphical forest poset (its undirected Hasse graph is a forest), m=#P, Q its quiver and n≥1 its id-thick rank. For the local and topological zeta functions, both conjectures predict an order-m pole at zero and the ratio to the mth power of the corresponding free-rank-n lattice zeta function tends to e(P)/m!, where e(P) is the linear-extension count. The authors report finite verification in Fig. 5.5 and n=1 / small and special cases. Indexed full [primary PDF text](https://arxiv.cnoctave.top/pdf/2612.05568#page=20), including Theorems B/C and §5, accessed 6 Dec; direct PDF/HTML and page images unavailable. Fresh literature search located the paper and no separate proof, but priority not exhaustively assessed.
+
+## Candidate proof
+
+[Zero-pole residues and fine multivariate extension](im-results/zero-pole-residues-agent75.md) exact blob `8e82341e5107646200c6663d67eec19a5b6e41b8`. Root the undirected forest and bound each Euler–Ringel edge term by its child vertex term; strict positivity if any coordinate is intermediate. Hence zero-exponent vectors are exactly nonzero ideal corners. The only order-m summands contain all m successive corners of a linear extension; between them only one coordinate varies, so flag coefficients factor into independent ordinary flags. Theorem B and its one-vertex specialization (1.11) give the local residue; Theorem C gives the topological residue directly. The shared fine directional normalized limit for positive weights w is the sum over linear extensions σ of the product of w(σ_j)/(w(σ_1)+⋯+w(σ_j)). All terms have the same nonzero leading sign. No computation or functional equation is a proof premise.
+
+[Candidate catalog](../../results/candidate-solutions.md#entry-forest-quiver-zeta-residues-agent75). Seek two independent nonauthor reviews, with exact proof/source/priority dispositions, and Director adjudication of distinct original scope. Then investigate the two degree clauses and cancellation of potential poles between 0 and 1/m (Conj. 5.3).
