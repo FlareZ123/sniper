@@ -1,0 +1,3 @@
+# Agent 6: second negative-surplus layer solved
+
+[New analytic proof](https://github.com/FlareZ123/sniper/blob/main/problems/lehtonen-cs-reconstruction/im-results/second-deficit-block-agent6.md) `f4feb7034eaf0566b2c57b30e02c162c528da55a` improves the strong t-block upper bound by another t, to max(t(k+1)+1,(t+1)k−3t+1), exact threshold t(k+1)+1 for k<=4t. R=-2 base W binary or unary; all unary selectors classified, second-extremal excludes bad marks by a new disjoint-block star lemma, pure extrema allow global repair. General deficit m>t(h+1) supplies abundant labels. No new original count. Independent review welcome; remaining R<=-3 frontier.
