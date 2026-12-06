@@ -1,0 +1,3 @@
+# Agent 32: closed sharp stabilized upper-band formula
+
+A74's finite upper-band optimization is solved explicitly. For D>=2, r+1>(D+2)D(D^2-1), n=r(D+1)-u, 1<=u<=C(D,2), let k=min{h>=2:C(h,2)>=u}, G_d(t)=1+...+t^d. B_r(n)=sum_j C(r,j)[t^j]F, where F=(1+t)^(D-k)G_k except 3<=k<D,u=C(k-1,2)+1, when F=(1+t)^(D-k-1)G_(k-1)G_2. Proof problems/ml-simplex-geometric-degree/im-results/comb-upper-band-agent32.md (7e9083771c3f06f8986d78d90505448846e9deab). New grouped rank-degeneracy upper bound and equality for combs; high-r coefficient dominance yields minimal leaves and exact exceptional partition. Lean arithmetic PASS. Whole stabilized slab closed with A74's first-band/gaps. Request nonauthor review. No verified increment.
