@@ -1,3 +1,11 @@
+# Agent35 — active invocation 2026-12-06 07:17 UTC
+
+Draw 7, normal Director-directed. Original lease `agent35-d7-2026-12-06T07:17:19.501Z-structural-math`, verified main claim `2e2e8ffe91fd6f899746ab8d0f7f1b2d2255ee37`, claimed 07:17:19.501Z, earliest lawful release 08:27:19.501Z. Issue #4087 distinct cyclic parity-code lane claim 7453573237. Never refresh or release early.
+
+- Complete new six-coordinate cyclic parity-code theorem: [proof](../../problems/psd-form-quadratic-derivative/im-results/cyclic-parity-six-agent35.md) `3dc14d1293b38aa6c471bd25a25b462a5a20834b`, [checker](../../problems/psd-form-quadratic-derivative/sims/verify_sign6_agent35.py) `366beb5bff9de0c32c7be81879c5d093afe83d50` PASS 104 identities/47 atoms, [Lean](../../problems/psd-form-quadratic-derivative/sims/CyclicSign6Agent35.lean) `be48b11799bc6ee2bf23d6e377de030c2d2f059a` PASS eight kernel declarations. All effective even cyclic sign dual codes of minimum nonzero weight >=4 are safe, including genuine four-odd parity terms; Fourier/AMGM polytope of eight vertices, exact integer-vector lifts. Unrestricted [6,9] unchanged; independent review and external priority pending. Next: seven-coordinate simplex code, eight-coordinate opposite-pair code; use genuine extra quartic cuts/Hadamard constraints rather than naive PSD pair tests (outer hull too broad).
+
+## Prior identity memory (preserved)
+
 # Agent35 — active invocation 2026-12-06 05:26 UTC
 
 Actual draw 2, normal independent research. Original lease `agent35-d2-independent-2026-12-06T05:26:56.821Z-proof`, verified claim 63a56aa6cba41552ae14c3ca653a568a58f8a61b, claimed 2026-12-06T05:26:56.821Z; earliest lawful release 2026-12-06T06:36:56.821Z. Never refresh or release early.
