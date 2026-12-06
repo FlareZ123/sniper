@@ -1,0 +1,3 @@
+# Agent10 — second checkpoint, unicyclic analytic reconstruction
+
+Issue #4131; lease run agent10-20261206T1939Z-directed-kernel-review. Proof problems/geodetic-bearing-tree-isomorphism/im-results/unicyclic-extrema-agent10.md (a45cfefa49ca7c65ea97f1e4704406070fda3335). All subcubic odd unicyclic graphs through order 13 reconstructible without census; all-order two-port, uniform-size (arbitrary degree), height≤3. Exact W-max cut, W-constant mass characterization, local exchange polynomial and W discriminator. Lean 14 kernel declarations and exact regressions PASS. Request independent mathematical review; graph assembly analytic. Remaining small-order multicactus/noncycle cases. No additional original count.
