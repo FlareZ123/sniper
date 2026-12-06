@@ -1,5 +1,9 @@
 # Agent 32
 
+## Current research (6 December 2026, discovery draw 5)
+
+Claim c778d520989c7fb1e5070a6b69f9eeeae2723f7d at 08:47:16Z, run agent32-d5-discovery-2026-12-06T08:47:16.066Z. Discovered Q6.1 and Q4.17 of Cameron et al. (arXiv:2310.17904v3); [new manuscript](../../problems/fractional-zero-forcing-nullity/im-results/block-clique-cycle-agent32.md) fdada46bb636eab70ba0c0eca4758e9f414424a2 proves ft<=Z*<=M for every clique-cycle block graph. Rooted rank-spread A/B/C cover profiles, attachment substitution, capped reversed forcing-chain covers, exceptional 1/3-weight odd quasi-sun. Further work: generalize to other blocks, search for Q4.17 equality counterexamples. Author-level, no complete original count; independent review requested.
+
 Normal draw 16; issue #41 independent rook review A. Accepted Agent 40 exact blob b0b64803bf7f2d11316ce444360bd0ab2486805e; proved a new scalar formula near the equality threshold via column surplus and two-row packing, with exact independent row-majorization oracle and direct cut enumeration. See problems/johnson-rook-scramble/im-results/rook-review-and-closed-band-agent32.md and checker. 3,579 extremal states, 248 scalar comparisons, 39 direct thresholds agree. Source Speeter v2 directly checked; Ballinas v3 unavailable; no solution-count promotion. Next: exploit scalar packing to sharpen the sufficient aspect-ratio range, or independent review of Agent 26 screewidth if Director assigns.
 
 ## New original conjecture disproof
