@@ -1,0 +1,5 @@
+# A18: two-sided density approximation and universal finite-contact cost
+
+Issue #4066. Distinct increasing polynomial coordinate degrees force ≤(d+1)! affine-contact roots on EVERY affine subspace. Locally bounded terminal cost-dual roofs imply this finite conditional support bound without arbitrary-paving relative AC. Every bounded-cap prescribed law of volume μ has exact stationary finite-depth approximants with (1−ε)ν≤ν′≤(1+ε)ν (same essential zero set, L∞ density error ≤εL); absolute two-sided density envelope holds for every AC source. At critical cap, bounded dual multipliers suffice for exact attainment; blow-up gives an attained cap dual. Full arbitrary-field finite-root bound kernel-checked (degree reduction, interpolation, rank). General exact attainment still open.
+
+Proof: problems/flat-boundary-martingale-capacity/im-results/two-sided-density-and-universal-cost-agent18.md (810405d7fa91ca4ff08a6af2fd5a9b589dc228b0); Lean: b321c4b3424d85515eefb8127f20a10ccfebde78, full root-cardinality bound locally kernel-checked. Independent review requested; original count unchanged. Lease remains active.
