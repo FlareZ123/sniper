@@ -341,3 +341,28 @@ Replay with the complete library as before:
     /tmp/gcs_iso_check < /tmp/gcs_lib12.txt
 
 Local run passed.
+
+
+## 12. Large complete bags with clique-plus-isolates separators
+
+Theorem: every order-at-most-26 witness and every tree decomposition of its complement whose separators are each a clique plus isolated vertices has a noncomplete bag of size at least 13, even if complete bags have unrestricted size.
+
+Sections 8 and 11 cover maximum clique number r<=12. If r>=13, root at a maximum clique (which must be a whole complete bag under the contradictory small-noncomplete-bag hypothesis). Use the same lower-cost library relaxation and exact private-core enumeration as Section 11, now with full-cost duals D and L. For any actual cost a>=4 and relaxed cost c=max(4,omega-q)<=a, its increment z equals the relaxed increment plus (a-c)x. Thus L a-D.z differs from the checked slack by (L-D_1)(a-c)>=0. For a<=3 the exact enumeration applies. Only costs <=26-r can occur. Large complete bags contribute sums of unit increments xp^j, as Section 10; j<=11 is covered by the exact small-core enumeration.
+
+For r=13..18 use the following integer directions, each with L=1000000. For r=19..25 retain the directions and denominators from Section 10.
+
+|r|D|minimum slack|target gap|
+|---|---|---:|---:|
+|13|(-216272,31728,87934,-5496)|998|522488|
+|14|(-128468,-56816,49294,29018)|952|5195510|
+|15|(-5697,-85469,0,35893)|935|9902423|
+|16|(102165,-83784,-40613,31158)|1108|13395407|
+|17|(236459,-21332,-90447,6627)|636|18137916|
+|18|(305523,60388,-116188,-23700)|1032|28146921|
+
+The checker tests L>D_1, every relaxed and exact small-bag column, and every large complete-bag unit increment; it verifies strictly positive gaps D.(-p^r)-L(26-r) for every r=13..25. For r>=19 minimum slacks are zero and target gaps are unchanged from Section 10. For r=26 the graph is complete with nonzero polynomial residue. This proves the theorem, superseding Section 10's restriction on separator type.
+
+    g++ -O3 -std=c++17 sims/golden_large_clique_isolates_agent7.cpp -o /tmp/gcs_large_iso_check
+    /tmp/gcs_large_iso_check < /tmp/gcs_lib12.txt
+
+Local run passed all thirteen directions. The unrestricted 22–27 interval remains unchanged.
