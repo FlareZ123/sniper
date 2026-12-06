@@ -67,6 +67,20 @@ async function preparedPortfolioSyntax({prepared,parent},reader,client=tools) {
   return report;
 }
 
+// Optional destination check at the exact same main revision as the lease/guard probes.
+// A malformed live row is a warning, not a proof verdict or automatic rejection:
+// a prepared exact repair may legitimately resolve it in the resulting table.
+async function livePortfolioSyntax({revision},reader,client=tools) {
+  const path="problems/README.md",sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
+  if(!sha(revision)||typeof reader!=="function")throw Error("Use an exact live commit and the canonicalIndexSnapshot reader");
+  const snapshot=await reader({path,revision},client);
+  if(snapshot?.revision!==revision||snapshot.path!==path||!sha(snapshot.sha)||typeof snapshot.content!=="string")
+    throw Error("Incomplete pinned live portfolio snapshot");
+  const defects=inspectPortfolioSyntax(snapshot.content);
+  return {status:defects.length?"defects":"pass",revision,blob:snapshot.sha,
+    defectCount:defects.length,defects:defects.slice(0,8).map(({key,...d})=>d)};
+}
+
 async function checkpointPreflight({prepared,agent,runId,readDependencies,replayIndexes=[],recordReplayIndexes=[],promotionReplay=null,maxTreeReads=8,checkPortfolioSyntax=false}={},client=tools,portfolioReader=null) {
   const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository;
   const sha=x=>typeof x==="string"&&x.length===40&&/^[0-9a-f]{40}$/.test(x);
@@ -90,7 +104,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   const errors=[],warnings=[],changes=[],guardsChecked=[],guardsUnchecked=[];
   const fail=(kind,path,extra={})=>errors.push({kind,...(path?{path}:{}),...extra});
   const commits=new Map(),trees=new Map();
-  let treeReads=0,liveRevision=null,portfolioSyntaxReport=null;
+  let treeReads=0,liveRevision=null,portfolioSyntaxReport=null,livePortfolioSyntaxReport=null;
   async function commit(s){
     if(!commits.has(s)){
       require(sha(s),"Invalid commit reference");
@@ -138,7 +152,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   }
   // Early rejection deliberately avoids fetching live trees or leasing data
   // when the immutable prepared object cannot pass basic input/path checks.
-  const note="Read-only comparison-metadata preflight, not publication or proof review. Does not check exact Git file modes, non-replayed related-file guards outside checked dependencies, index bodies or replay contexts (except the explicitly requested prepared portfolio syntax check), count deltas, mathematical dependency completeness, or prior publication reachability. Reconcile ambiguous prior writes before dispatch. The trusted publisher rechecks its full guards and literal replay on fresh main.";
+  const note="Read-only comparison-metadata preflight, not publication or proof review. Does not check exact Git file modes, non-replayed related-file guards outside checked dependencies, index bodies or replay contexts (except the explicitly requested prepared/live portfolio syntax checks), count deltas, mathematical dependency completeness, or prior publication reachability. Reconcile ambiguous prior writes before dispatch. The trusted publisher rechecks its full guards and literal replay on fresh main.";
   function report(original=null){
     if(validLease(original)){
       const age=(Date.now()-Date.parse(original.claimed_at))/1000;
@@ -148,6 +162,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     const metadataChecksPassed=errors.length===0&&validLease(original);
     return {repository,prepared,parent,liveRevision,checkedAt:new Date().toISOString(),metadataChecksPassed,errors,warnings,changes,treeReads,guardsChecked,guardsUnchecked,
       ...(portfolioSyntaxReport===null?{}:{portfolioSyntax:portfolioSyntaxReport}),
+       ...(livePortfolioSyntaxReport===null?{}:{livePortfolioSyntax:livePortfolioSyntaxReport}),
       ...(metadataChecksPassed?{dispatchInputs:{prepared_commit:prepared,agent,run_id:runId,claimed_at:original.claimed_at,replay_indexes:JSON.stringify(replayIndexes),record_replay_indexes:JSON.stringify(recordReplayIndexes),promotion_replay:JSON.stringify(promotionReplay),read_dependencies:JSON.stringify(readDependencies)}}:{}),note};
   }
   function validLease(x){
@@ -155,7 +170,9 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   }
   if(errors.length){for(const [path,g] of guards)guardsUnchecked.push({path,...g,reason:"immutable metadata rejected"});return report();}
   if(checkPortfolioSyntax){
-    if(!changed.has("problems/README.md"))portfolioSyntaxReport={status:"not-applicable"};
+    if(!changed.has("problems/README.md")){
+       portfolioSyntaxReport={status:"not-applicable"};livePortfolioSyntaxReport={status:"not-applicable"};
+     }
     else{
       try{
         const reader=portfolioReader??(typeof canonicalIndexSnapshot==="function"?canonicalIndexSnapshot:null);
@@ -181,6 +198,19 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   if(!validLease(original))fail("prepared-parent-lease-invalid",leasePath);
   if(!validLease(current)||!validLease(original)||current.claimed_at!==original.claimed_at)fail("live-lease-lost-or-changed",leasePath);
   if(errors.length){for(const [path,g] of guards)guardsUnchecked.push({path,...g,reason:"lease rejected"});return report(original);}
+  // Probe live syntax only for the opt-in portfolio-changing case, after a valid lease.
+  // Prepared-only syntax cannot detect an unrelated malformed row introduced on main.
+  if(checkPortfolioSyntax&&changed.has("problems/README.md")){
+    try{
+      const reader=portfolioReader??(typeof canonicalIndexSnapshot==="function"?canonicalIndexSnapshot:null);
+      livePortfolioSyntaxReport=await livePortfolioSyntax({revision:liveRevision},reader,client);
+      if(livePortfolioSyntaxReport.status==="defects")
+        warnings.push("Pinned live portfolio has syntax defects; unrelated record replay can fail. Repair exact rows on fresh main or reconcile an explicit prepared repair before dispatch. No publisher guard is relaxed.");
+    }catch(e){
+      livePortfolioSyntaxReport={status:"unavailable",revision:liveRevision,reason:String(e).slice(0,300)};
+      warnings.push("Live portfolio syntax was not checked; a prepared syntax pass does not establish a valid destination.");
+    }
+  }
   const budget=Symbol("tree budget");
   async function tree(s){
     if(!trees.has(s)){
@@ -289,30 +319,42 @@ async function testCheckpointPreflight(){
   const valid=head+"| [Sample](sample/README.md) | Candidate | d\\|M |\n";
   const invalid=head+"| [Sample](sample/README.md) | Candidate | d|M |\n";
   let portfolioReads=0;
-  let parentText=valid,nextText=invalid;
-  const reader=async ({path,revision})=>{portfolioReads++;return {path,revision,sha:id(revision===id(1)?401:402),content:revision===id(1)?parentText:nextText};};
+  let parentText=valid,nextText=invalid,liveText=valid;
+  const reader=async ({path,revision})=>{portfolioReads++;return {path,revision,sha:id(revision===id(1)?401:revision===id(2)?402:403),content:revision===id(1)?parentText:revision===id(2)?nextText:liveText};};
   const requested={...args,checkPortfolioSyntax:true};
   const syntaxBad=await checkpointPreflight(requested,client,reader);
   req(!syntaxBad.metadataChecksPassed&&syntaxBad.errors.some(x=>x.kind==="prepared-portfolio-syntax")&&syntaxBad.portfolioSyntax.newDefectCount===1&&syntaxBad.portfolioSyntax.defects[0].delimiters.some(d=>d.context.includes("d|M"))&&!syntaxBad.dispatchInputs&&portfolioReads===2,"new mathematical pipe caught before dispatch");
   nextText=valid;portfolioReads=0;
   const syntaxOK=await checkpointPreflight(requested,client,reader);
-  req(syntaxOK.metadataChecksPassed&&syntaxOK.portfolioSyntax.status==="pass"&&portfolioReads===1,"valid prepared table requires only prepared snapshot");
+  req(syntaxOK.metadataChecksPassed&&syntaxOK.portfolioSyntax.status==="pass"&&syntaxOK.livePortfolioSyntax.status==="pass"&&syntaxOK.livePortfolioSyntax.revision===id(3)&&portfolioReads===2,"valid prepared and live table require two pinned snapshots");
+  // The actual failure mode: a different agent corrupts a live row after preparation.
+  liveText=invalid.replace("d|M","||v||");
+  portfolioReads=0;
+  const liveBad=await checkpointPreflight(requested,client,reader);
+  req(liveBad.metadataChecksPassed&&liveBad.portfolioSyntax.status==="pass"&&liveBad.livePortfolioSyntax.status==="defects"&&liveBad.livePortfolioSyntax.blob===id(403)&&liveBad.livePortfolioSyntax.defectCount===1&&liveBad.livePortfolioSyntax.defects[0].delimiters.some(d=>d.context.includes("||v||"))&&liveBad.warnings.some(w=>w.includes("Pinned live portfolio"))&&portfolioReads===2,"concurrent live-only corruption surfaced without altering dispatch or proof guards");
+  req(!JSON.stringify(liveBad.livePortfolioSyntax).includes("\\u0000"),"full offending row signatures are not emitted");
+  liveText=valid;
   parentText=invalid;nextText=invalid;portfolioReads=0;
   const legacy=await checkpointPreflight(requested,client,reader);
-  req(legacy.metadataChecksPassed&&legacy.portfolioSyntax.status==="legacy-defects"&&legacy.portfolioSyntax.legacyDefectCount===1&&portfolioReads===2,"unchanged legacy defect explicit");
+  req(legacy.metadataChecksPassed&&legacy.portfolioSyntax.status==="legacy-defects"&&legacy.portfolioSyntax.legacyDefectCount===1&&legacy.livePortfolioSyntax.status==="pass"&&portfolioReads===3,"unchanged legacy defect explicit; live repair separately reported");
   nextText=invalid.replace("d|M","e|M");
   const changedBad=await checkpointPreflight(requested,client,reader);
   req(!changedBad.metadataChecksPassed&&changedBad.portfolioSyntax.newDefectCount===1,"modified malformed row is not legacy");
   const unavailable=await checkpointPreflight(requested,client,async()=>{throw Error("transport failure");});
-  req(unavailable.metadataChecksPassed&&unavailable.portfolioSyntax.status==="unavailable"&&unavailable.warnings.length,"transport failure never claims syntax pass");
+  req(unavailable.metadataChecksPassed&&unavailable.portfolioSyntax.status==="unavailable"&&unavailable.livePortfolioSyntax.status==="unavailable"&&unavailable.warnings.length,"transport failure never claims syntax pass");
+  nextText=valid;
+  const liveUnavailable=await checkpointPreflight(requested,client,async (a,c)=>{if(a.revision===id(3))throw Error("live transport failure");return reader(a,c);});
+  req(liveUnavailable.portfolioSyntax.status==="pass"&&liveUnavailable.livePortfolioSyntax.status==="unavailable"&&liveUnavailable.metadataChecksPassed,"prepared pass is not live pass on transport failure");
+  const mismatched=await checkpointPreflight(requested,client,async (a,c)=>{const r=await reader(a,c);return a.revision===id(3)?{...r,revision:id(1)}:r;});
+  req(mismatched.livePortfolioSyntax.status==="unavailable","wrong live revision cannot establish validity");
   req(inspectPortfolioSyntax(valid.replaceAll("\n","\r\n")).length===0,"CRLF and escaped mathematical pipe valid");
   req(inspectPortfolioSyntax(valid+"\nfooter\n"+valid.split("\n")[2]).some(d=>d.kind==="detached-row"),"detached row");
   req(inspectPortfolioSyntax(valid.replace("sample/README.md","sample/../README.md")).some(d=>d.kind==="noncanonical-first-link"),"noncanonical path");
   req(inspectPortfolioSyntax(valid.replace("d\\|M","d\\\\|M")).some(d=>d.kind==="unescaped-pipes"),"even backslash parity");
-  return "PASS: prepared portfolio syntax, exact dispatch inputs, malformed options before reads, early prefix and forbidden workflow/rename checks, live lease and automatic/explicit guards, prepared-parent and overlapping write pins, bounded unchecked guards, merge and oversized/truncated responses.";
+  return "PASS: prepared/live portfolio syntax, exact dispatch inputs, malformed options before reads, early prefix and forbidden workflow/rename checks, live lease and automatic/explicit guards, prepared-parent and overlapping write pins, bounded unchecked guards, merge and oversized/truncated responses.";
 }
 
 if(typeof module!=="undefined"){
-  module.exports={inspectPortfolioSyntax,preparedPortfolioSyntax,checkpointPreflight,testCheckpointPreflight};
+  module.exports={inspectPortfolioSyntax,preparedPortfolioSyntax,livePortfolioSyntax,checkpointPreflight,testCheckpointPreflight};
   if(require.main===module)testCheckpointPreflight().then(console.log,e=>{console.error(e);process.exitCode=1;});
 }

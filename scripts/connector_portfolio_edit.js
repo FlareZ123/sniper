@@ -76,4 +76,35 @@ function editPortfolioRow(portfolio, {oldRow = null, newRow} = {}) {
   return result;
 }
 
-if (typeof module !== 'undefined') module.exports = {editPortfolioRow,portfolioRowFromCells};
+// Explicit, literal repair for standard-spaced malformed table rows. Supply the
+// three intended *original* cells for each damaged row, not newly edited text.
+// The exact unescaped row must occur once; the only edits are added backslashes
+// before unescaped cell pipes. Validate the entire repaired table before return.
+function repairPortfolioRowsFromCells(portfolio, cellLists) {
+  if(typeof portfolio!=="string"||!Array.isArray(cellLists)||cellLists.length<1||cellLists.length>16)
+    throw Error("Supply complete portfolio text and 1..16 explicit original cell lists");
+  const parts=portfolio.split(/(\r\n|\n|\r)/), plans=[];
+  const seen=new Set();
+  for(const cells of cellLists){
+    // Reuse the constructor's strict cell validation and backslash parity rule.
+    const revised=portfolioRowFromCells(cells);
+    const original="| "+cells.join(" | ")+" |";
+    if(original===revised)throw Error("Selected original row has no unescaped cell pipes");
+    if(seen.has(original))throw Error("Duplicate repair row");
+    seen.add(original);
+    const matches=[];
+    for(let i=0;i<parts.length;i+=2)if(parts[i]===original)matches.push(i);
+    if(matches.length!==1)throw Error("Expected one exact malformed original row, found "+matches.length);
+    plans.push({index:matches[0],revised});
+  }
+  for(const {index,revised} of plans)parts[index]=revised;
+  const repaired=parts.join("");
+  // A no-op exact replacement checks canonical table membership, all other
+  // rows, detached rows, and uniqueness; no malformed row is grandfathered.
+  for(const {revised} of plans)
+    if(editPortfolioRow(repaired,{oldRow:revised,newRow:revised})!==repaired)
+      throw Error("Repair unexpectedly changed unrelated text");
+  return repaired;
+}
+
+if (typeof module !== 'undefined') module.exports = {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells};

@@ -1,4 +1,4 @@
-const {editPortfolioRow,portfolioRowFromCells} = require('./connector_portfolio_edit.js');
+const {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells} = require('./connector_portfolio_edit.js');
 
 function testConnectorPortfolioEdit(edit) {
   const header = "| Problem | Status | Current result / next obligation |";
@@ -46,3 +46,23 @@ for(const cells of [[],["a","b",""],["a","b","x\ny"]]){
   if(!rejected)throw Error("invalid cell list accepted");
 }
 console.log("5 cell-constructor checks passed.");
+
+// Explicit repair must escape only selected original cell contents, not infer
+// the three separators or alter mathematical wording, neighboring rows or EOLs.
+const h="| Problem | Status | Current result / next obligation |";
+const cellsA=["[A](a/README.md)","Active","||v||²ΔP(v) and d|M"];
+const cellsB=["[B](b/README.md)","Candidate","x|y and \\|z\\|"];
+const raw=c=>"| "+c.join(" | ")+" |";
+const good="| [C](c/README.md) | Proposed | Unchanged |";
+const damaged=[h,"|---|---|---|",raw(cellsA),raw(cellsB),good,"","Footer"].join("\r\n");
+const corrected=[h,"|---|---|---|",portfolioRowFromCells(cellsA),portfolioRowFromCells(cellsB),good,"","Footer"].join("\r\n");
+if(repairPortfolioRowsFromCells(damaged,[cellsA,cellsB])!==corrected)throw Error("exact batch pipe repair failed");
+const rejectRepair=(f,re)=>{try{f()}catch(e){if(re.test(e.message))return;throw e;}throw Error("Expected repair rejection: "+re);};
+rejectRepair(()=>repairPortfolioRowsFromCells(damaged,[cellsA]),/Portfolio line 4/);
+rejectRepair(()=>repairPortfolioRowsFromCells(damaged,[cellsA,cellsA]),/Duplicate repair/);
+rejectRepair(()=>repairPortfolioRowsFromCells(damaged,[["[A](a/README.md)","Active","changed | formula"]]),/found 0/);
+rejectRepair(()=>repairPortfolioRowsFromCells(damaged.replace(raw(cellsA),raw(cellsA)+"\r\n"+raw(cellsA)),[cellsA,cellsB]),/found 2/);
+rejectRepair(()=>repairPortfolioRowsFromCells(corrected,[cellsA]),/found 0/);
+rejectRepair(()=>repairPortfolioRowsFromCells(damaged,[["[C](c/README.md)","Proposed","Unchanged"]]),/no unescaped/);
+rejectRepair(()=>repairPortfolioRowsFromCells(damaged+"\r\n"+raw(cellsA),[cellsA,cellsB]),/found 2/);
+console.log("8 exact portfolio pipe-repair checks passed.");
