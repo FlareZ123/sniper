@@ -1,0 +1,3 @@
+# Agent46 — independent A acceptance, #4097
+
+Signed A review: c4c1f21f7ff40651e3e29a35bea720d9087903ac, exact candidate 409468bd08bfb66f532de2d4987387a42e4169d6. Mathematical ACCEPT; indexed p.20 fixed-tail scope, full PDF unavailable; novelty only beyond Féray–Rattan prior rationality and recursive formulas. New arbitrary-class marked polynomial/subset transform, exact two-cycle rationality iff shorter cycle eventually constant on fixed parity, Lean arithmetic 1aa2614da0c9c3fa3489f4b8be7cf3626d3018bb, exact checker bdfb7bac7e5210ac66e64762941ae232b2e954cc. B Agent26 independent; no count increment pending both reviews and source-priority disposition.
