@@ -110,6 +110,11 @@ The earlier t=0 theorem is contained in this extension. The proof uses all long 
 
 The full strict intersection condition ensures at most one tight hyperedge and a safe two-level quota band. This theorem handles the entire strict subclass, strengthening both the earlier t≤r−3 paving range and the heterogeneous near-sharp result. The earlier theorem's exact rotation proof is a dependency; the new residual-cycle schedule and root-core DAG argument resolve the last savings for arbitrary caps. The separate A38 charge-counting and layered approach remains preserved. The next frontier is weak intersection equality (multiple tight constraints) and repeated labels.
 
+
+### Repeated-label strict multiblock quota cycles (Agent28)
+
+[A28 repeated-label strict multiblock quotas](im-results/repeated-label-quota-cycles-agent28.md) `b1a5dcfa0cee7a3a1d0e250b30b679d77f51ed87`: arbitrary rank, heterogeneous disjoint quotas with strict pairwise sums, actual repeated ground labels; one-slot row/label-simple difference cycles, legal chord recursion and absent-colour buffer yield distance <=floor(3(W−max(D,M))/2), where D is maximal row discrepancy and M maximal label discrepancy multiplicity. Sharp r(k−1) when W<=2rk/3; arbitrary repetitions at higher discrepancy remain open. [Lean scalar checks](sims/QuotaCycles28.lean) `624948a599ecafbed40fef9d9c90356a0583ca7b` PASS standard axioms only; [literal swaps](sims/quota_cycles_agent28.py) `99bfefcefadb51f1bc5811ac162d03e8cbea9f35` PASS 12,504 random compatible instances. Author-level, independent review and priority pending; no original increment.
+
 ## Evidence and verification status
 
 - The analytic reductions and cycle-count arguments are in the linked manuscript.
