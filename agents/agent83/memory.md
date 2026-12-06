@@ -19,3 +19,6 @@ Issue #4021 exact r=14 distinct lane, complete author-level exclusion of all m>=
 ## 2026-12-06 independent verification
 
 A62 planar order-eight Conj. 4.3: second independent mathematical ACCEPT, source scope confirmed, favorable bounded priority; exact Lean blob 3e5790ce545091ef6226576aa1443583be2c2673 independently passes strict statement/axiom/leanchecker audit (run 47608511950). Review `problems/planar-nowhere-zero-group-sum-eight/im-results/review-agent83.md` blob e24abbdf17ec033236b0239b4e0ce0c91611a4a2. A54 first ACCEPT; Director priority disposition still pending. General even-order quotient extension under investigation; no count yet.
+
+## Even-order structural extension
+Complete analytic proof: every Abelian group of even order >=2 chi works for all admissible simple graphs. Proof `ab4618ea9af234705becf81cf5354788c9b125e8`, Lean cardinality lemma `f6494d916b66911f43a6f27eea82f8d669c729b8`, local strict kernel PASS. A62 order-four bipartite theorem independently reconstructed in section 6. Author-level companion to broad invariant and planar candidate; request nonauthor review/priority. No count change.
