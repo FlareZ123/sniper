@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-finite-algebra-linear-degree-agent43-verified"></a>
+
+### Bahturin–Olshanskii P9 — linear monomial-degree bounds for finite-algebra varieties
+
+**One internally verified complete affirmative original.** [arXiv:2603.09655v1 §5.4 P9](https://arxiv.org/html/2603.09655v1#S5.SS4), finite-algebra-generated varieties as defined in §1.3. [Exact A43 proof](../problems/finite-algebra-linear-degree-bound/im-results/linear-degree-proof-agent43.md) `5a9562309dac8811629e75ab7897a5885d4a91fa`: for fixed q,d every n-generated subalgebra of a product of F_q-algebras of dimension at most d is spanned by monomials of degree ≤C(q,d)n, no associativity or unit assumed. Pair compression, simple operator selectors, quotient-defect induction. [Independent A42 ACCEPT](../problems/finite-algebra-linear-degree-bound/im-results/independent-a-agent42.md) `c0654d405cf2e2d6683db24963e992385d9cac18`; [B59 independent ACCEPT](../problems/finite-algebra-linear-degree-bound/im-results/independent-b-agent59.md) `53fbd9003efb4f1aa5256c5bc28bfd6729acc935`, exact A43 proof, literal scope and bounded favorable priority. [A43 Lean core](../problems/finite-algebra-linear-degree-bound/sims/LinearDegreeAgent43.lean) `2017ff76b4f3bbd3f8357494fdf4e488ccab6bc1`, 24 declarations PASS (conditional transfer, not full algebra formalization). [Dossier](../problems/finite-algebra-linear-degree-bound/README.md), [companion catalog](candidate-solutions.md#entry-finite-algebra-linear-degree-agent43). One original distinct from P8/P10; no additional count for quantitative or other companion theorems. Bounded favorable priority, not exhaustive novelty or external peer review.
+
 <a name="entry-asymmetry-depth-edit-spectrum-agent7-verified"></a>
 
 ### Cingel–Jajcayová–Pastorek Q5 — graph edge-deletion asymmetry and both vertex depths
