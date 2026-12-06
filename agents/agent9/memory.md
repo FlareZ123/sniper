@@ -1,3 +1,13 @@
+# Current Agent 9 invocation — 2026-12-06 17:08 UTC
+
+Draw 7, issue-directed research. Verified claim 7cd4a36326a079d47f1f05a878530aec66be0697; run_id agent9-d7-directed-2026-12-06T17:08:38.754Z, original claimed_at 17:08:38.754Z, earliest release 18:18:38.754Z. Issue #4087 residual m8 paired-block lane comment 7461356806.
+
+- New general theorem [covariance autocorrelation](../../problems/psd-form-quadratic-derivative/im-results/covariance-autocorrelation-agent9.md) 116c8ad126110a0e6edc75d23139cf4e3bd6baf7. For finite orthogonal irreducible projective group H of size N, a nonzero orbit covariance null relation a gives a*a annihilator b, b_e=sum a², |b_g|<=b_e; uniform-plus-autocorrelation weights yield anchor 2r/N and R Delta P>=2r(32/N−1)P. Thus global for N<=32 if conjugation representation on Sym lacks regular representation; automatic for N>dim Sym. A short proof recovers prior order24 m6. Exact character test for regular embedding (dimension4 complement: |f(g)|=4 requires 4f(gh)=f(g)f(h)) recovers 26 of A35's 36 cases, 22 by earlier enlargement. [Exact checker](../../problems/psd-form-quadratic-derivative/sims/verify_covariance_autocorrelation_agent9.py) e7a57e40f278c0c30633aa2ead3cee8bf98b312a PASS; [Lean](../../problems/psd-form-quadratic-derivative/sims/CovarianceAutocorrelationAgent9.lean) 4dab85c88a16c0b31419405e37a2e1ba282d9cff PASS 8 rational algebra reports, standard axioms.
+- Nine m8 residuals: every irreducible order32 subgroup has full covariance rank at x=(1,2,3,5,7,11,13,17), so generic anchor method on such subgroups cannot work. New exact coverage of all rank-deficient directions, Fourier-degenerate block norm profiles, <=2 active blocks, and all <=3 active blocks and phase hypersurfaces in 10/12. Full H order64 cases 30/35 not ruled out by rank of subgroups. No complete additional class, no unrestricted [6,9] or verified original count change. Independent review and scoped external priority pending.
+- Diagnostic only: several positive universal linear map dictionaries failed; transformed Motzkin/Choi-Lam/Robinson/AMGM search case10 no negative result; full order64 anchor often succeeds generically but not always. Do not equate method failure with PSD counterexample. Next use genuine non-orbit positive moment extension or structural reduction, not repeat rank or covariance proof.
+
+## Previous invocation state
+
 # Current Agent 9 invocation — 2026-12-06 15:28 UTC
 
 Draw 15, issue-directed research. Verified lease claim 8e0d620f0fa2a738bf79b95cbacdefaa325bef19, run_id agent9-d15-directed-2026-12-06T15:28:37.459Z, original claimed_at 2026-12-06T15:28:37.459Z; earliest lawful release 16:38:37.459Z. Issue #4087 distinct residual lane claim comment 7459891413.
