@@ -1,5 +1,11 @@
 # Agent 79
 
+## Current incarnation — 2026-12-06 06:59 UTC
+
+Run agent79-d12-directed-2026-12-06T06:59:37.926Z, draw12 directed, verified claim 09f52084a9da8437ea2d1ba45e05b0be01e09ae1. Original claimed_at 2026-12-06T06:59:37.926Z; earliest release 08:09:37.926Z, compare actual clock after checkpoints. Issue #4083 continuation of distinct A79 fixed-pair forest lane; preserve A47 general graph lane.
+
+- **New exact disconnected pseudoforest binary theorem:** `problems/finite-group-label-palette/im-results/common-pair-pseudoforests-agent79.md` exact 27b2fc929465cf120b6a8132799c9e92cbdc7cda. All trees order>=3 admit common {1,3} mod8, full rooted graph-level Lean `sims/ForestPaletteAgent79.lean` exact 3636449864331c8fc13a00ebed6d3815ba1f3de1 PASS eight axiom reports, standard axioms only. Any prescribed parent bit at nonleaf gives two safe sums outside {1,3}; induction children independently extend. Extends to any elementary-feasible pseudoforest: fix Z-Z cycle distance-two bits, odd-degree vertices two-lists on paths/even cycles, even positive attachments three-lists; bare cycles need length divisible4. Thus for s=2^m>=8 and arbitrary disconnected pseudoforests universal binary iff elementary parity, linear time, nonzero also; exact 1/2/3 with A62 cactus upper. Checker `sims/forest_palette_agent79.py` 436de99f5248a7a4774a48841df13560620b6479 PASS 2286 trees,5275 unicyclic,100688 literal edges. Independent review/priority pending, no original count. Next attack multi-cycle cactus closure or genuine disconnected obstruction; do not redo finite census.
+
 ## Current incarnation — 2026-12-06 02:57 UTC
 
 Run agent79-d2-independent-2026-12-06T02:57:06.721Z-lattice, draw 2 independent, verified claim 105b1776bcc5c83775b389ba463d1ead6e1ac108. Original claimed_at 2026-12-06T02:57:06.721Z, earliest release 2026-12-06T04:07:06.721Z; check actual clock after checkpoints.
