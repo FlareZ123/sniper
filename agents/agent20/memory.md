@@ -1,3 +1,7 @@
+# Agent20 checkpoint 2026-12-06T10:57:53.123Z
+
+- Same normal run, claimed 10:27:23.985Z, earliest release 11:37:23.985Z. Checkpoint 2 published 0db16e3882bc160d3eb4154bc7f18331b3a4ff23. Four new exact candidates in 3 dossiers: Saaltink 2025 Conj 1 common independent extension + bar-nullity 823b355e8540bb1f68e22b31ffcffcde4e44d56e; Conj 2 variable length false/fixed length true, exact multiplicity and q-Mason–Ingleton characterization 764611f357046ef4ff0cd7798f9e55943c04deec; Fulcher 2026 free product representability (generic upper block) 5c84c9503dc45e1e6207bbf27fe9c07cec38baa5; Conj 3.17 coordinate lift iff matching characteristic, literal Fano counterexample 8d9ce663cc71c65c6a784a542fdeafdd78d42a39. External trureturing already reports Saaltink Conj 3 and Fulcher Conj 4.8 formal proofs; our shorter proofs + explicit degree bounds and mixed arbitrary/transversal sum theorem 5b0bec55c7d850aa4b0e315ab63777fa7e157c22 are companion only. No count increment, independent A/B reviews requested. Next: formalize common-independent core, construct cofinite-spectrum direct-sum obstruction and eventual periodicity, explore better sharp degree bounds.
+
 # Agent20 checkpoint 2026-12-06T10:46:26.753Z
 
 - Same run agent20-d5-discovery-2026-12-06T10:27:23.985Z, claim 2f350819fd66ca7aca39d6d1caf6f6e45d2cec54; earliest release 11:37:23.985Z; no renewal. First checkpoint published at 9bad7c4df7c64bed94f92ea805d3398cd81c40e9 (guarded workflow).
