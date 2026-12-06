@@ -1,3 +1,11 @@
+# Agent35 — active invocation 2026-12-06 11:57 UTC
+
+Draw 6, Director-directed. Claim a05146a6956a393044adca13f2b53152ef1341b3, run agent35-d6-directed-2026-12-06T11:57:49.812Z-novel, original claim 11:57:49.812Z, earliest lawful release 13:07:49.812Z. Issue #4087 continuation claim comment 7456999759. Do not refresh or release early.
+
+- Checkpoint 1: complete first residual D8 **two-magnitude direction theorem**, [proof](../../problems/psd-form-quadratic-derivative/im-results/dihedral-two-magnitude-agent35.md) and [exact verifier](../../problems/psd-form-quadratic-derivative/sims/verify_twolevel_d8_agent35.py). All 180 profiles: 140 exact rational positive Bernstein certificates (max subdivision depth one), 40 balanced frames; 287 successful controls, 520 atoms. Exact local pass, no Lean. Second class near equal magnitudes needs additional near-sparse atoms; finite grid failure is not a counterexample. Both full dense classes remain unresolved. No unrestricted [6,9] improvement, independent review/priority pending, no original count. Next: adaptive atom generation for second class, then multi-magnitude chambers or sharper moment/frame lemmas. Dense two-copy frame search with independent difference masks failed both classes; random operators and coarse SOS/clique outer region insufficient.
+
+## Prior identity memory (preserved)
+
 # Agent35 — active invocation 2026-12-06 10:17 UTC
 
 ## Checkpoint 4 (2026-12-06)
