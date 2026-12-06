@@ -4,6 +4,10 @@
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
+## Characteristic-three cubic ovoid classification — complete candidate
+
+[A21 proof](../problems/thas-kantor-cubic-classification/im-results/characteristic-three-classification-agent21.md) `243de27ca50f0b95fad64685a51ff0ce0320899d` addresses Bartoli et al. [P5.7](https://doi.org/10.1007/s10801-026-01570-3): for every q=3^h, all degree-at-most-three graph ovoids are projectively equivalent to Thas–Kantor. New rank-one Hessian reduction plus Chevalley–Warning, Hasse–Weil and explicit q=3 case. Independent reviews and priority pending; no verified increment. [Candidate catalog](candidate-solutions.md#entry-thas-kantor-cubic-classification-agent21).
+
 ## Characteristic-two cubic Kantor ovoid equivalence — complete candidate
 
 [A21 proof](../problems/kantor-ovoid-cubic-equivalence/im-results/characteristic-two-equivalence-agent21.md) `c963ce41e07112776a827f16392d0aaf77a66e62` answers Bartoli et al. [Open Problem 5.6](https://doi.org/10.1007/s10801-026-01570-3) affirmatively: all five parameters are removed by explicit Q-isometries over any characteristic-two field. Direct norm identity proves canonical ovoid for q≡2 mod 3. Symbolic certificate PASS; independent reviews and priority pending, no count increment. [Candidate catalog](candidate-solutions.md#entry-kantor-ovoid-characteristic-two-agent21).

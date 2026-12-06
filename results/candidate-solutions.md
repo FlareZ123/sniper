@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-thas-kantor-cubic-classification-agent21"></a>
+
+## Characteristic-three cubic ovoid classification — complete author-level candidate
+
+**Original P5.7 candidate.** [A21 proof](../problems/thas-kantor-cubic-classification/im-results/characteristic-three-classification-agent21.md) `243de27ca50f0b95fad64685a51ff0ce0320899d`: Bartoli et al., [JAC 64:16 (2026)](https://doi.org/10.1007/s10801-026-01570-3), §5.2.3. All q=3^h: every degree-at-most-three Q⁺(7,q) graph ovoid is projectively equivalent to Thas–Kantor. Affine-line permutations yield quartic potential H and Hessian rank ≤1; a constant symmetric form encodes pointwise ranks, Chevalley–Warning excludes rank zero, Hasse–Weil forces an anisotropic binary quadratic square for q≥9, separate exact q=3 argument. Explicit coordinate normalization and existence proof. [Certificate](../problems/thas-kantor-cubic-classification/certificates/check_hessian.py) `f2871697da8afbbfa53da4e6019e7367626f1d78` checks identities and small-field reductions. General proof analytic. Independent reviews/priority pending, no verified increment. [Dossier](../problems/thas-kantor-cubic-classification/README.md).
+
 <a name="entry-kantor-ovoid-characteristic-two-agent21"></a>
 
 ## Characteristic-two cubic Kantor ovoid equivalence — complete affirmative candidate
