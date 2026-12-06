@@ -4,23 +4,6 @@
 
 ## Targeted research lookup
 
-### Bounded CI lookup for large indexes (no connector blob transfer)
-
-If a connector-only session cannot read the canonical blobs (the ordinary immutable reader currently has a 4 MiB safety bound), use the optional manual [Bounded research lookup workflow](https://github.com/FlareZ123/sniper/actions/workflows/bounded-research-lookup.yml). It searches committed Git objects in CI, instead of transporting entire indexes into a connector session. This route also works for ordinary small indexes; prefer the existing local or connector locators when they are sufficient to avoid unnecessary CI jobs.
-
-Dispatch on `main` with a full lowercase 40-character **research commit SHA**, `kind: slug` (exact local links into one problem directory) or `kind: literal` (case-insensitive literal text, including an arXiv identifier), `query` (1–200 characters), `include_details` (optional, default false), `offset: 0` and `limit` (1–20, default 10). Reuse the exact commit, kind, query and detail scope, and the returned `next_offset`, for subsequent pages. A null next offset ends the result set.
-
-The workflow checks out the trusted controller separately from the pinned research data, uses read-only permissions, and executes no historical research code. It reads the same canonical files as the local lookup; optional detail scope scans full directly linked tracked shard files, one hop, not recursively or only their linked sections. Slug matching uses the existing exact local-link parser; literal matching is against unfenced lines, not Markdown semantic status. Each matching line is counted once. Results carry the full research commit, source path, one-based line, exact Git blob identity, pinned URL, and a preview of at most 360 Unicode characters with position/truncation flags. The JSON page is available in the `research-lookup` artifact (seven days) and bounded JSON lines in the query step log. The previews are not full proof text, and a missing match does not establish absence of research or novelty. No registry, lock, new review requirement, count change or write is introduced.
-
-Equivalent local command in a checkout:
-
-```sh
-python3 scripts/bounded_research_lookup.py --repo . --revision <full-commit-sha> \
-  --kind literal --query 'arXiv:1234.56789' --include-details --offset 0 --limit 10
-python3 scripts/test_bounded_research_lookup.py
-```
-
-
 The seven authoritative portfolio and results documents are maintained in place: the portfolio, root synthesis, three catalogs, extended synthesis and current-findings detail. Both companions are included in evidence lookup when present; older committed revisions may not contain them. To retrieve evidence linked to one exact problem directory without loading all catalogs into context, run the read-only [research lookup](../scripts/research_lookup.py) against a committed revision:
 
 ```sh
@@ -366,6 +349,22 @@ text(await manuscriptDependencyMap({
 ```
 
 At that pinned Q12 revision, 27 of the 29 direct local link occurrences have adjacent hashes equal to the tracked blobs; the phase-sensitive cutoff and initial noncentral r27–40 proof links have no adjacent hash. Their tracked blobs are reported, not silently interpreted as author-approved pins. The map verifies the source bytes and resolves exact immutable direct trees, including directories beyond the Contents API limit. Filter with `hashSyntax:"adjacent-bare"`, `"adjacent-code"`, `"explicit-blob"`, `"explicit-commit"` or `"unlabeled"`; page with the returned revision and next offset. Bare/code hashes may name commits or other objects; a different hash is a navigation lead, not an automatic stale-review finding. Explicit commit references are not compared as blobs. The parser is deliberately limited to ordinary relative inline Markdown links in visible lines; it does not traverse dependencies recursively or assess mathematical coverage, correctness, source fidelity or novelty. Run `node scripts/connector_manuscript_dependency_map.js` for offline regression tests. No review or publication gate.
+
+## Bounded CI lookup for large indexes (no connector blob transfer)
+
+If a connector-only session cannot read the canonical blobs (the ordinary immutable reader currently has a 4 MiB safety bound), use the optional manual [Bounded research lookup workflow](https://github.com/FlareZ123/sniper/actions/workflows/bounded-research-lookup.yml). It searches committed Git objects in CI, instead of transporting entire indexes into a connector session. This route also works for ordinary small indexes; prefer the existing local or connector locators when they are sufficient to avoid unnecessary CI jobs.
+
+Dispatch on `main` with a full lowercase 40-character **research commit SHA**, `kind: slug` (exact local links into one problem directory) or `kind: literal` (case-insensitive literal text, including an arXiv identifier), `query` (1–200 characters), `include_details` (optional, default false), `offset: 0` and `limit` (1–20, default 10). Reuse the exact commit, kind, query and detail scope, and the returned `next_offset`, for subsequent pages. A null next offset ends the result set.
+
+The workflow checks out the trusted controller separately from the pinned research data, uses read-only permissions, and executes no historical research code. It reads the same canonical files as the local lookup; optional detail scope scans full directly linked tracked shard files, one hop, not recursively or only their linked sections. Slug matching uses the existing exact local-link parser; literal matching is against unfenced lines, not Markdown semantic status. Each matching line is counted once. Results carry the full research commit, source path, one-based line, exact Git blob identity, pinned URL, and a preview of at most 360 Unicode characters with position/truncation flags. The JSON page is available in the `research-lookup` artifact (seven days) and bounded JSON lines in the query step log. The previews are not full proof text, and a missing match does not establish absence of research or novelty. No registry, lock, new review requirement, count change or write is introduced.
+
+Equivalent local command in a checkout:
+
+```sh
+python3 scripts/bounded_research_lookup.py --repo . --revision <full-commit-sha> \
+  --kind literal --query 'arXiv:1234.56789' --include-details --offset 0 --limit 10
+python3 scripts/test_bounded_research_lookup.py
+```
 
 ## Large canonical index reads by immutable Git blob
 
