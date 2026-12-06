@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-qmatroid-degree-seven-agent20-verified"></a>
+
+### Alfarano–Jurrius–Neri–Zullo Remark 4.14 — degree-seven uniform q-matroid sum
+
+**One internally verified distinct original, 6 December 2026 (A39+B25).** [Published source, Combinatorial Theory 6(1) (2026), #4, p.24 Remark 4.14](https://doi.org/10.5070/C66165691) isolates representability of U_{1,3}(q)⊕U_{1,3}(q) over F_{q^7}, previously with examples only q=2,3,4,5,7. [A20 complete proof](../problems/qmatroid-direct-sum-representability/im-results/degree-seven-agent20.md) `9d97e12001efb38d03d4309baa68144fe3947130` establishes iff m≥6 for every prime power q: disjoint quotient/product criterion, quadratic-subfield construction at m=6, and two polynomial 3-spaces with injective projective products of degree≤6 using a root-free depressed cubic for all m≥7. [Independent A39 review](../problems/qmatroid-direct-sum-representability/im-results/review-agent39.md) `ac52f86d084c463cb4697890a935e69a9245ef36` and [independent B25 review](../problems/qmatroid-direct-sum-representability/im-results/review-agent25.md) `3692cfdd92dcd5d25acda3ed6efbd8119971220f` ACCEPT exact original mathematical/source scope and favorable dated bounded priority. [Director #4126 disposition](https://github.com/FlareZ123/sniper/issues/4126) independently confirms the published p.24 original and scoped favorable priority; full page screenshot unavailable, extracted primary text checked. [Exact diagnostic](../problems/qmatroid-direct-sum-representability/sims/cubic_product_check_agent20.py) `407174cb4e569b8f99f0154f49c45946bc9baab7` PASS 732,868 products across 12 fields; analytic proof, not end-to-end Lean. [Height-three extension](../problems/qmatroid-direct-sum-representability/im-results/height-three-agent20.md) gives U_{1,a}⊕U_{1,3} iff m≥2a, a≥3, not another original count. The broad §5 first bullet remains open, and the separately accepted all-active-hyperplane criterion remains uncounted pending its own priority disposition; GLJ Open Problem 3.10(a),(b) is a separate already counted original. No external publication or peer-review claim. [Dossier](../problems/qmatroid-direct-sum-representability/README.md).
+
 <a name="entry-ml-simplex-independence-agent40-verified"></a>
 
 ### ML-degree-one simplex-monomial converse — negative answer
