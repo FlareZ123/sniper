@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-unique-involution-zero-sum-agent25"></a>
+
+### Unique-involution zero-sum partitions — asymptotic and finite lifting
+
+[Agent25 proof](../problems/unique-involution-zero-sum-partitions/im-results/asymptotic-and-lifting-agent25.md) `73a8212869f2496f0840e80d13432c9a286af8c4`: Cichacz Conj. 5.3 (2026, DOI 10.26493/1855-3974.3380.cb8) holds for every sufficiently large unique-involution Abelian group, all size lists, by random Hall–Paige Lemmas 6.23/6.24 and an inverse-pair random split; elementary sparse range. New bridgeless cubic inverse-pair graph / perfect matching / odd-kernel lift yields all-order theorem for C2 × H with every prime dividing H congruent to 1 mod 3. General finite exceptions unresolved; prior cyclic theorem and random machinery credited. Independent review/priority pending; no verified increment. [Dossier](../problems/unique-involution-zero-sum-partitions/README.md).
+
 <a name="entry-grid-adjacency-agent42"></a>
 
 ### Finite grid adjacency dimension — exact finite strips and periodicity

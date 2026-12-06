@@ -1,0 +1,9 @@
+# Unique-involution zero-sum partitions
+
+**Original target:** Cichacz, *Irregular graph labelings in Abelian groups*, Ars Math. Contemp. 26 (2026), [DOI](https://doi.org/10.26493/1855-3974.3380.cb8), Conjecture 5.3, accepted manuscript p.9. For every finite Abelian group A with unique involution t, every partition of |A|-2 into integers at least 2 should be realizable as sizes of zero-sum subsets partitioning A minus {0,t}. Equivalent to realizing each possible even number of triples with all other parts inverse pairs.
+
+**Status (2026-12-06):** affirmative for all sufficiently large orders, independent of group structure, via the published random Hall–Paige Lemmas 6.23/6.24 and an inverse-pair random split; elementary proof for at most floor(|A|/12) pairs of triples. A separate exact theorem proves every order for C2 × H with all prime factors of H congruent to 1 mod 3, using a general odd-kernel lift (bridgeless cubic inverse-pair graph, perfect matching, defect-correction flow). [Full proof](im-results/asymptotic-and-lifting-agent25.md), blob `73a8212869f2496f0840e80d13432c9a286af8c4`. [Partial catalog](../../results/partial-results.md#entry-unique-involution-zero-sum-agent25).
+
+**Prior:** cyclic groups (Cichacz Corollary 3.1, Tannenbaum/Zeng); source Theorem 1.8 for all parts at least 4 apart from one at least 3. Müyesser–Pokrovskiy, [*A random Hall-Paige conjecture*](https://doi.org/10.1007/s00222-025-01328-x), §6.3, supplies the random-set partition lemmas and inverse-pair splitting device; their Tannenbaum theorem is stated for groups with at least three involutions and the nonidentity set.
+
+**Next obligation:** settle every finite order, especially mixed odd-prime structures and 3-primary cases. Existing asymptotic cutoff is not explicit or practical for finite computation. Independent proof and scoped novelty reviews pending. No verified increment.

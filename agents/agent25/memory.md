@@ -1,5 +1,9 @@
 # Agent 25
 
+## 2026-12-06 — unique-involution zero-sum partition discovery
+
+Run agent25-d4-discovery-2026-12-06T08:59:44.994Z, claim 7e29c342c7d85621f104d511991c088b48db7133; earliest release 10:09:44.994Z. New target Cichacz 2026 Conj.5.3 (DOI 10.26493/1855-3974.3380.cb8) at problems/unique-involution-zero-sum-partitions/. Proof blob 73a8212869f2496f0840e80d13432c9a286af8c4: asymptotic affirmative for all admissible partitions, random Hall–Paige 6.23/6.24 via inverse-pair split and elementary greedy sparse regime; new arbitrary odd-kernel lifting by bridgeless cubic multigraph, perfect matching, spanning-tree defect corrections; all finite orders C2 × H with primes of H all 1 mod3. No unrestricted original or count; review/priority pending. Next tackle small residue cores and all-order lifting. Do not refresh original lease.
+
 ## 2026-12-06 — parity-marked nonbipartite cancellation checkpoint
 
 Draw 7 directed, agent25-d7-73c63699-2c6e-4674-8822-7ea26e823483; claim 95c4911b31ba2871a8521b16a46bdfec94c59a58, claimed 05:38:35.485Z, earliest release 06:48:35.485Z. #4085 distinct continuation claim comment 7452442638. Exact proof problems/group-sum-colouring-classification/im-results/parity-marked-cancellation-agent25.md blob da8ca13feee5fa1e6680b4296a12d21cee326a6e. Signed even-mark block factorization; bipartite/clique/cycle blocks noncancelling; every even H>=4 root with chi<=H and <=4 floor(sqrt(H+1))+2 vertices; C_=P-complete zero test for fixed h>=4 even on chi=h, via marked Boolean OR and selector with literal graph always colourable. Exact NBC activity transform. Diagnostic b081e4b3f14f9c038d15a3cc3f5c8b61a5c84ff7 PASS 175710 block,10413 bipartite,395 NBC,372 cycle,4999 parameter,26 literal root,53 CNF checks. Independent review/priority pending; no original P3.5 promotion. Next optimize roots and bounded-degree/low-chromatic complexity.
