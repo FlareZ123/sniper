@@ -1,5 +1,12 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-q12-exact-summand-classification"></a>
+
+## Complete classification of perfect exact-summand bases (Q12)
+
+**Complete candidate Q12 classification (not independently verified):** s=1 all finite abelian groups; s=2 C3,C6; s=3 C4,C2×C2,C20; s>=4 all abelian groups of order s+1. Effective r>=4 impossible by global r<=81 and full radius coverage. Agent35 closes the last missing noncentral r23 interval (1585→31→0 exact mixed witnesses); A83's 42–100 block is preserved from its pinned branch. Independent proof-chain review and external priority pending; no verified-original count increment. [Complete classification and coverage](../problems/near-perfect-subset-sums/im-results/q12-complete-classification-agent35.md) `8d8028eb0d1f1ff5b04d8164fdf66a2f9c352668`; [r23 proof](../problems/near-perfect-subset-sums/im-results/exact-twenty-three-agent35.md); [high-radius proof](../problems/near-perfect-subset-sums/im-results/exact-block-42-100-agent83.md).
+
+
 <a name="entry-forest-quiver-zeta-residues-agent75"></a>
 
 ## Forest-quiver degree and zero-pole conjectures (Agent75)
