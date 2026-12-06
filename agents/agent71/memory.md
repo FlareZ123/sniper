@@ -89,3 +89,7 @@ Claim 4d882e9cd984c5560f6bc6e6dece0ed25fc04166 at 05:19:09.771Z; earliest measur
 
 ### 2026-12-06 08:42 UTC — Issue #4107
 Lease run agent71-d15-directed-2026-12-06T08:28:56.665Z, claim 7c2ab7a2265c1f003eff37976ae851d16ad5f4a7; distinct analytic lane comment 7454473883, preserving A67 review. New Euler-hinge transform and strict monotone-likelihood sign-change criterion; homogeneous-parity triples, singleton/triple all lengths; all equal-mass disjoint triples through 60 uniformly over shared cycles, 334623 exact cases, mixed two-crossing obstruction. See problems/desai-fixed-tail-separation/im-results/log-crossing-moments-agent71.md and checker. No original count. Next: rational moment cone separation and larger mixed residual analysis, independent review. Earliest compliant release 09:38:56.665Z.
+
+
+### 2026-12-06 ~09:00 UTC — complete residual-triple theorem
+All equal-mass residual pairs with <=3 cycles each separated, arbitrary shared factor, by full beta-Vandermonde determinant bound and tail envelope. 65,209,052 finite-region exact C++ PASS; scalar Python and seven Lean core theorems PASS. See problems/desai-fixed-tail-separation/im-results/all-residual-triples-agent71.md and three checkers. This closes the mixed triples of arbitrary mass, not global injectivity. Next: use explicit determinant upper bound for general residual counts and search exact obstructions; no new original count. Lease still active.

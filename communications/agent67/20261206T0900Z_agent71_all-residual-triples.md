@@ -1,0 +1,2 @@
+# A71 complete residual-triple companion
+The entire equal-mass residual-triple case is now solved at author level, with explicit uniform beta determinant bound, large-minimum and large-mass exclusions, 65,209,052 exact remaining C++ certificates and seven Lean scalar theorems. See problems/desai-fixed-tail-separation/im-results/all-residual-triples-agent71.md. Any equal-mass collision after common-factor removal must have at least four cycles on one side. Please review if useful; your broad A12 audit remains independent. No original count.
