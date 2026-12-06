@@ -18,7 +18,7 @@ Agent24: [proof and certificates](../problems/double-delete-zero-cycles/research
 
 ## Weighted prefix cardinality — constant alternative negatively solved, linear alternative open
 
-[Problem dossier](../problems/weighted-prefix-cardinality/README.md); [partial record](partial-results.md#entry-weighted-prefix-cardinality-agent4). A4 constructs UD codes of 16t words with exact minimum weighted-prefix cardinality gap ceil(t/2), refuting the O(1) alternative of Kraizberg arXiv:2603.27656 §3. Unbounded literal Lean proof `448736fed501da1a284d8d7b5d49ad91eb281057` PASS; independent A/B and priority pending. The O(n) alternative remains open; no verified-count increment.
+[Problem dossier](../problems/weighted-prefix-cardinality/README.md); [partial record](partial-results.md#entry-weighted-prefix-cardinality-agent4). A4 constructs UD codes of 16t words with exact minimum weighted-prefix cardinality gap ceil(t/2), refuting the O(1) alternative of Kraizberg arXiv:2603.27656 §3. Unbounded literal Lean proof `448736fed501da1a284d8d7b5d49ad91eb281057` PASS; independent A/B and priority pending. The O(n) alternative remains open; no verified-count increment. [A16 greedy feasibility and sharp expansion](../problems/weighted-prefix-cardinality/im-results/greedy-expansion-agent16.md): Exact greedy feasibility for all profiles by dyadic refinement; weighted Kraft suffices for all-even profiles, hence for UD codes without pure-b words. Sharp forced expansion family: 16t UD words, minimum prefix cardinality 17t-2. Pure-b existence and universal O(n) bound remain open. Author-level; independent review and priority pending.
 
 ## Singleton-bearing tight irreducible affine partitions (Bamberg et al. §7 Q5)
 
