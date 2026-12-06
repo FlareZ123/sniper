@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-complete-layered-poset-saturation-agent85"></a>
+
+### Complete layered posets — logarithmic-width marker-rank seeds
+
+[A85 manuscript](../problems/complete-layered-poset-saturation/im-results/marker-rank-seeds-agent85.md) `5dbf844fe4e305bd53d881de216bc0b4fa6aa7f7`: sat*(n,P) bounded by 2^(d+1)+(n-d-1) times the weighted binomial sum over nonsingleton pivot intervals, for every profile with internal widths 1 or >=3 and arbitrary singleton runs. Core dimension d=sum b_i+sum g_i-1, with b_i=O(log(a_i+1)) and g_i adjacent-singleton indicator. [Exact checker](../problems/complete-layered-poset-saturation/sims/verify_layered_seed.py) `9174a45353a4d200456d8c5939ade1c93cd1e437`: 73 analytic profiles and three further explicit finite seed certificates (all-n implication), negative controls. Original Conjecture 14 of arXiv:2503.12223v3 claimed solved in arXiv:2509.10294v1 Thm 14, but the latter preprint Section 6 seed contains literal K_(2,2,2); does not falsify theorem, final journal proof audit outstanding. The new restricted proof avoids the projection obstruction. Internal width two remains outside this analytic proof. No count increment; independent and priority reviews pending. [Dossier](../problems/complete-layered-poset-saturation/README.md).
+
 <a name="entry-bounded-gap-sidon-selectors-agent75"></a>
 
 ### Bounded-gap separated Sidon subsets and exact robust block templates

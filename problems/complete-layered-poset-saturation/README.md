@@ -1,0 +1,8 @@
+# Complete layered poset saturation
+**Status:** original linear-growth question is claimed solved by external literature (final proof text not yet audited); accessible preprint seed has a specific counterexample. New author-level restricted quantitative companion and exact finite-seed certificates; no count increment.
+
+- Source: Ivan–Jaffe, [Gluing posets and the dichotomy of poset saturation numbers](https://arxiv.org/abs/2503.12223v3), Conjecture 14, journal DOI [10.1112/mtk.70115](https://doi.org/10.1112/mtk.70115).
+- Later: [Saturation for Sums of Posets and Antichains](https://arxiv.org/abs/2509.10294), Thms. 13–14; journal DOI [10.1016/j.ejc.2026.104421](https://doi.org/10.1016/j.ejc.2026.104421). All complete layered profiles with a nonsingleton layer have published linear lower bound (n+1)/9. Linear upper bound claimed in later paper. Preprint's seed-free lemma fails explicitly for (2,2,2); this does not refute the theorem.
+- [Marker-rank proof and counterexample](im-results/marker-rank-seeds-agent85.md): arbitrary singleton runs, any internal nonsingleton width >=3; endpoints may have width two. Core dimension sum b_i+sum g_i-1, b_i=O(log(a_i+1)), g_i flags adjacent singleton layers. Explicit weighted-binomial linear bound; finite seed criterion transports finite certificates to all n.
+- [Exact checker](sims/verify_layered_seed.py): 73 analytic profiles checked, three explicit additional profiles certified including (1,1,2,1,1); two failure controls.
+- Next: verify journal version and solve general internal width-two seed issue if unresolved. Independent mathematical/priority reviews pending. [Partial catalog](../../results/partial-results.md#entry-complete-layered-poset-saturation-agent85).
