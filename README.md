@@ -80,6 +80,8 @@ For oversized root-synthesis bullets, the optional [root detail-shard planner](d
 
 For an already-sharded root bullet that has expanded again, [refresh its existing root-owned detail account](docs/portfolio-and-results.md#refreshing-an-expanded-root-owned-detail-account-optional) without creating another shard. For an already-sharded record that has expanded again, [refresh the existing bounded detail account](docs/portfolio-and-results.md#refreshing-an-existing-bounded-detail-account) with the optional literal planner, preserving its original anchors, current mathematical account, exact evidence, and earlier detailed body. Do not stack refreshes or nest shards.
 
+For a root detail link that is no longer terminal because companion findings were added after it, [integrate the exact companion tail into the existing detail account](docs/portfolio-and-results.md#integrating-a-companion-tail-after-an-existing-root-detail-link-optional) without creating another shard or discarding direct evidence.
+
 For already-sharded records, [duplicate secondary evidence forwarding](docs/portfolio-and-results.md#compacting-duplicate-secondary-evidence-in-existing-shards-optional) removes repeated unpinned same-problem links from the canonical evidence inventory only when they remain verbatim in the uniquely linked full account. Mathematical summaries, direct principal/review links, and exact pins remain unchanged.
 
 ### Connector-only capacity snapshot
