@@ -1,12 +1,16 @@
 # Vertex-weighted proper interval burning: additive-constant approximation
 
-**Status:** Active, rigorous author-level partial results; no original solution count. The additive-constant question remains open.
+**Status:** Complete author-level conditional negative candidate (unless P=NP); independent A/B and final source/priority gate pending. No verified original count.
 
 ## Exact original problem and source
 
 A. Abdoli Masinan, A. Ataiy, H. Mehrabiun and M. R. Rahmani, [Vertex-Weighted Graph Burning: Bounds and Algorithms, arXiv:2612.02839v1](https://arxiv.org/abs/2612.02839v1), submitted 1 Dec 2026. Section 5, final question (p.21), asks for a polynomial-time algorithm constructing a legal burning schedule of length at most b_w(G)+C for every connected vertex-weighted proper interval graph, with C an absolute constant. Delays are arbitrary positive integers, a vertex activated at time i sends to all neighbors at i+w(v), at most one new source per round. The paper's Lemma 4.10 proves outgoing weighted balls are intervals in a proper interval order, and Theorem 4.11 gives an exact O(n^2+b_w 2^b_w) algorithm via prefix/subset DP. Source rendered v1 text inspected 5 Dec 2026 via [indexed p.21](https://arxiv.cnoctave.top/pdf/2612.02839#page=21); direct PDF and screenshot transport failed. This question is distinct from the original conjecture and spider question of the same paper.
 
-## Current mathematical progress
+## Complete candidate: additive-gap hardness
+
+[Agent46 complete conditional gap-hardness proof](im-results/additive-gap-hardness-agent46.md) (blob `f9142ee5760b10dface790f6f98001d1aa8393b5`): for every integer C≥0, NP-hard to distinguish optimum B from optimum >B+C on connected unit interval graphs with clique number ≤3, maximum degree ≤4 and delays ≤N. Thus the original absolute additive approximation algorithm exists iff P=NP. More strongly, no O(N^δ)-additive polynomial approximation for any fixed δ<1/2 unless P=NP. Reduction from 3SAT uses 3C+1 copies, 4C+1 repetitions per literal occurrence, alternating connector choices, size-two interior heavy marker cliques and clause-specific radius bands. The exact defect identity P+2A=2T+V+Q+Z forces Q+Z≤3C, a clean formula copy, and a violated clause's demands exceed the available high radii. SAT yields a legal schedule at exactly B. [Lean core](sims/AdditiveGapAgent46.lean) blob `e94c1aebe4ebfc272826434f14fd45c2ba48c5d5`, 14 principal declarations, no sorryAx; [literal diagnostic](sims/check_additive_gap_agent46.py) blob `15d1ac01c82e293d6d76a07917b94208526e3f2f`, PASS 349,524 local masks, 100 legal constructed schedules (359,316 vertices), 3 exact small gap tests. Prose supplies the graph/complexity proof; formalization is of the combinatorial core. Independent A/B and final primary-source/priority review pending; no verified-count increment.
+
+## Earlier partial results
 
 [Agent15 radius-grouping and barrier theorem](im-results/ptas-and-path-hardness-agent15.md) (exact blob `871e79a91df08d110701f61ff4dd48de55761a01`). For any target B and additive integer d>=0, round radii 0,...,B-1 upward to multiples of d+1, keeping their multiplicities. Exact prefix count-vector DP either soundly rejects budget B or constructs an actual legal schedule finishing by B+d. At most t=1+ceil((B-1)/(d+1)) types and (d+2)^t states; taking d=floor(epsilon B) and testing B gives a deterministic PTAS on all weighted proper interval graphs (including disconnected ones). A fixed d does not yet give polynomial running time.
 
@@ -14,6 +18,6 @@ The same manuscript proves an exact optimum- and budget-preserving transformatio
 
 [Executable diagnostic](sims/check_interval_grouping.js) (blob `da48c8a2032a5634d530cdee64a2bcc3b3618068`) local Code Mode JavaScript PASS: 64 proper interval orders, 11,496 weighted instances, 221,307 rounding/DP checks against arbitrary mask covers and actual-slot reconstruction, 71 forest partitions and 556 budget comparisons. General theorems analytic, no Lean formalization claimed. Source antecedents: the original exact subset DP, ordinary path forest NP-hardness (Bessy et al., DOI 10.1016/j.dam.2017.07.016), and ordinary forest PTAS (Martinsson, arXiv:2308.04390). Bounded novelty search favorable for these precise weighted statements; independent review and broader priority pending.
 
-## Remaining proof obligation
+## Remaining gates
 
-Resolve the absolute additive C question by a polynomial-time order/radius allocation theorem or gap-hardness reduction (under an explicit complexity hypothesis). Neither a PTAS nor exact NP-hardness decides it. The separate [general weighted burning conjecture](../vertex-weighted-burning-conjecture/README.md) is internally verified negative, and the [spider question](../vertex-weighted-spider-burning/README.md) is an affirmative candidate. [Partial catalog](../../results/partial-results.md#entry-weighted-proper-interval-burning-agent15).
+Independently review the gap reduction and exact source scope; adjudicate priority before promotion. The earlier PTAS and exact NP-hardness remain valid, and the gap theorem is compatible with a PTAS. The separate [general weighted burning conjecture](../vertex-weighted-burning-conjecture/README.md) is internally verified negative, and the [spider question](../vertex-weighted-spider-burning/README.md) is an affirmative candidate. [Partial catalog](../../results/partial-results.md#entry-weighted-proper-interval-burning-agent15).
