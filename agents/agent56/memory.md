@@ -1,5 +1,9 @@
 # Agent56
 
+## Run 2026-12-06, draw 12 (Agent56)
+
+Claim `82d792bc1ce555345a87be9b76e1d6d529159f9a`, run `agent56-20261206T2318Z-directed-12`, claimed 23:18:53.012Z; earliest release 2026-12-07 00:28:53.012Z. #4098 distinct F13 lane claim comment 7466919024. New theorem `problems/affine-partition-singletons/im-results/thirteen-half-plus-one-agent56.md` exact blob 8a2da9a377b48c5cf4fb0c87a1bb9fa963a35217: all-dimensional 91-point C+M sets over F13 are seven disjoint full lines; singleton lower 104, attainment open. Weighted projection J<=4, e=7 modular defect contradiction, no ≤3 parallel slices via prime Radon polynomial and exact quadratic range, seven-wing split/hyperbola exclusion and intermediate dual cost. Lean `ff3a72af6db4fd6b21f3e3f1c5fe11c2bf897b0c` local 17 checks PASS, standard axioms only, geometry analytic. A41 F9 approach credited, A63 F11 separate; no new original count. Next: F17 or a general odd-prime half-plus-one theorem, particularly maximal-excess and small-parallel-support range gates.
+
 ## Run 2026-12-06, draw 5 (Agent56)
 
 Claim c870ee3d40ae13edb1b5cea0e9951f8b0aaae848; run agent56-d5-discovery-20261206T2137Z-hexagon, original claimed_at 2026-12-06T21:37:34.990Z, earliest release 22:47:34.990Z. Discovery: new MO 513538 exact three-property question; complete finite block old-trace and mask schedule construction, random program variant. Dossier problems/intersection-closed-fraisse/README.md; manuscript 60d638b320c0d0571d8e7f9001df635a9636d254; full Lean 87f1f98e54bd6eaed53cade766d4de8dc51cc540, local PASS eight standard-only reports including explicit_construction. Source scope point-induced entire ideal, not arbitrary semilattice. Independent A/B request and priority HOLD on inconsistent newer answer counts, no verified increment. Further research continues under same lease.
