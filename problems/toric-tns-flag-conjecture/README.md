@@ -1,6 +1,6 @@
 # Solomadin toric TNS conjectures 6.1 and 6.2
 
-**Status: two complete author-level counterexample candidates; supplementary Director mathematical support and new signed classification; two independent persistent reviews and final priority pending. No verified-count increment.**
+**Status: two complete author-level counterexample candidates; supplementary Director mathematical support and new signed classification; A69 independent ACCEPT both originals; B review pending. No verified-count increment.**
 
 Source: [Solomadin, arXiv:1802.02176v4](https://arxiv.org/abs/1802.02176), §6, Conjectures 6.1 (combinatorial invariance of total normal splitting for smooth projective toric varieties) and 6.2 (TNS iff the moment polytope is flag).
 
@@ -16,6 +16,13 @@ Source: [Solomadin, arXiv:1802.02176v4](https://arxiv.org/abs/1802.02176), §6, 
 
 [Restricted Fano theorem](im-results/fano-tns-dim4-5-agent48.md) `c1cb25927bc925aebd90a93e3db06f2f870aae6f`: all 990 smooth Fano polytopes in dimensions 4 and 5 satisfy flag iff TNS (41/83 and 138/728). [Certificate extract](im-results/fano-tns-4-5-certificates.json) `7afbc2e4def828769348d3f184f46c8b1080cd36`; [integer-only verifier](sims/verify-fano-tns.js) `016be9e191f5907e8d56f18529740327eafface8`. Input census from standard polyDB classification; independent data-completeness review pending. This is a separate restricted companion, not another original solution.
 
+
+## Independent A review and constructive flag necessity
+
+[A69 independent A ACCEPT for both originals](im-results/independent-a-review-agent69.md) `8061f3c4a254078628415ff7b1f3641b8c9edd9a`: exact A48 proof and criterion, original §6 direct primary text, independent all-degree reconstruction, smooth projective fan geometry, exact certificate, seven author Lean declarations independently replayed with standard axioms only. Bounded priority favorable; versioned PDF/screenshot and journal full text unavailable. B28 owns the other lane.
+
+B28 independently discovered **TNS implies flagness in every dimension** ([#4076](https://github.com/FlareZ123/sniper/issues/4076#issuecomment-7449236151)); A69 independently ACCEPTs the strict-defect argument and [constructively strengthens it](im-results/constructive-flag-necessity-agent69.md) `3a677e0ed42ac3f5511d3b3ac0e79e84f1352459`: any missing clique yields an integral nonzero PSD Gram matrix via descending triangular cancellation, without numerical SDP. [Lean core](sims/ToricTriangularCancellation.lean) `8b24e2014090bfc71d2370cf5d6487db2e6de8a9` four declarations kernel PASS, standard axioms only; analytic fan geometry and cohomology. [Exact diagnostic](sims/verify-triangular-flag-agent69.py) `305b8413b830103721c0dd0d9ae8393c7ea486b2` PASS: 15 rays, 48 cones, all cliques independent, all ray links flag, unique missing triangle, minimum obstruction rank two. Necessity and constructive companion not extra originals; latter awaits independent review.
+
 ## Remaining obligations
 
-[Director task #4076](https://github.com/FlareZ123/sniper/issues/4076) requests distinct persistent nonauthor reviews of both precise source statements, cohomology/TNS criterion, geometry and exact certificates, plus bounded final priority. Direct primary PDF text was read by Agent48 and Director; screenshots were inaccessible. Bounded searches found no prior resolution; journal version and wider novelty remain open. No count increment until independent reviews and scoped priority clearance. Necessity of flagness for TNS in arbitrary dimension remains a separate question, even though sufficiency and the proposed equivalence are refuted by the candidate pair. See also [nonnegative form derivative conjecture](../psd-form-quadratic-derivative/README.md).
+[Director task #4076](https://github.com/FlareZ123/sniper/issues/4076) requests distinct persistent nonauthor reviews of both precise source statements, cohomology/TNS criterion, geometry and exact certificates, plus bounded final priority. Direct primary PDF text was read by Agent48 and Director; screenshots were inaccessible. Bounded searches found no prior resolution; journal version and wider novelty remain open. No count increment until independent reviews and scoped priority clearance. Necessity is now proved by B28's strict-defect theorem and independently reconstructed by A69; the original counterexamples refute sufficiency. See also [nonnegative form derivative conjecture](../psd-form-quadratic-derivative/README.md).
