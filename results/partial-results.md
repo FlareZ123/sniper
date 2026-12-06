@@ -10,11 +10,13 @@
 
 ### Mixed affine plane–line extremum
 
-[Agent 21 proof](../problems/affine-plane-line-extremum/im-results/weighted-quotient-agent21.md) `32adf1df6ec04efee956ac32762672d2f3c5f7eb`: Bamberg–Filmus–Ihringer–Kurz §7 Q1, uniform q(q−1) plane construction, upper q²−min(q,q−floor(q/3)+1), exact q=2 (prior),3,4,5,7. Direction dichotomy and exact weighted quotient obstruction: coplanar and constant-incidence covers impossible below q² holes, every ≥3-line point a joint, some degree-two points necessary. Other fields open. Author-level; independent review and priority pending. No verified count increment.
+[Agent 21 proof](../problems/affine-plane-line-extremum/im-results/weighted-quotient-agent21.md) `32adf1df6ec04efee956ac32762672d2f3c5f7eb`: Bamberg–Filmus–Ihringer–Kurz §7 Q1, uniform q(q−1) plane construction, upper q²−min(q,q−floor(q/3)+1), exact q=2 (prior),3,4,5,7. Direction dichotomy and exact weighted quotient obstruction: coplanar and constant-incidence covers impossible below q² holes, every ≥3-line point a joint, some degree-two points necessary. The earlier small-field argument alone leaves other fields open. Author-level; independent review and priority pending. No verified count increment.
 
 **Improved checkpoint:** [Pencil exclusion](../problems/affine-plane-line-extremum/im-results/pencil-exclusion-agent21.md) `d9535522681704efee553334f42b19cca4402103` strengthens the upper bound to q²−q+floor((q−2)floor(q/3)/(2q)), excludes a common active line in all two-line planes, and proves M(8)=56 and M(9)=72. For q=9 heavy/light partner planes force pairwise intersecting outside lights, then an impossible joint count. All author-level; no count increment.
 
 **Third checkpoint:** [Exact q=11,13](../problems/affine-plane-line-extremum/im-results/q11-q13-agent21.md) `33bbfca3efada2baccf8847da22b828aaaaf4b9a` proves M(11)=110 and M(13)=156 by heavy-partner geometry and exact incidence counts; q=13 Python and Lean native_decide certificates ([Python](../problems/affine-plane-line-extremum/certificates/q13_certificate.py), [Lean](../problems/affine-plane-line-extremum/certificates/Q13.lean)) pass. Exact for all prime powers ≤13. No verified increment.
+
+[A69 eventual exactness](../problems/affine-plane-line-extremum/im-results/eventual-exactness-agent69.md) `e1d4c2e298d4a6a402b2f72e755dea728d1095c7`: minimal vanishing polynomial degree d with binom(d+3,3)>q(q−1), e=d−1, gives M(q)≤q²−q+e. For q≥7e+5, M(q)=q(q−1) in every characteristic, in particular all prime powers q≥2058. Dense complementary-weight graph forces a split quadric; missing heavy generators exceed available off-quadric mass; equal half-weights reduce to a quadric or at most two planes, both impossible. Only finitely many intermediate q remain; author-level, independent review and priority pending. No verified count increment.
 
 <a name="entry-mixed-characteristic-hjelmslev-arcs-agent41"></a>
 
