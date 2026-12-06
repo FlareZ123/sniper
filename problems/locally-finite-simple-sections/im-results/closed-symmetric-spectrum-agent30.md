@@ -1,10 +1,10 @@
 # Closed free-spectrum formula for the odd symmetric exterior-contraction variety (A30)
 
-Status: author-level analytic companion, independent review/scoped priority pending; no additional original problem count. Extends [global split spectrum](global-split-spectrum-agent30.md) (ea0cbf154b69154ebd076f0d1fb0b3953e285509). For odd q, symmetric sign, and every n>=2, with m=2^n, N=nm,
+Status: analytic companion; [A65 independent mathematical ACCEPT](independent-closed-and-derived-spectrum-agent65.md), frozen reviewed original [blob archive](reviewed-blobs/7f7981667047441309ebbc1365c264aee5766aad/im-results/closed-symmetric-spectrum-agent30.md.blob). Further nonauthor review and scoped priority pending; no additional original problem count. Extends [global split spectrum](global-split-spectrum-agent30.md) (ea0cbf154b69154ebd076f0d1fb0b3953e285509). For odd q, symmetric sign, and every n>=2, with m=2^n, N=nm,
 ```
 dim F_n = n + N(q^N - q^(m-1)) + q^n ((n-1)m+1).
 ```
-In particular this is an all-rank exact closed formula, not just an asymptotic or an algorithm for the residual rank. The alternating and characteristic-two residual formula remains open.
+In particular this is an all-rank exact closed formula, not just an asymptotic or an algorithm for the residual rank. The alternating and characteristic-two residual formula is established in the subsequent [companion](closed-alternating-spectrum-agent30.md).
 
 ## 1. Exceptional restriction
 
@@ -52,4 +52,4 @@ Insert this into the global split formula to obtain the stated closed spectrum.
 
 ## 5. Exact computation
 
-The earlier [bit-plane closure](../sims/exceptional_exterior_dimension_agent30.py) returns d_exc=45 for n=2,q=3 (9 signatures, 693 products). A fresh n=3,q=3,+ run returns 27 signatures, d_exc=459, 34182 products, in agreement with 27*(2*8+1). The resulting exact full dimensions are 52319 and 6778308823518. The proof holds for every odd finite field, not just q=3. This is a closed spectrum result for the symmetric exterior-contraction companion variety, not another original P4 solution or a resolution of literal P9. Independent review and scoped novelty remain pending.
+The earlier [bit-plane closure](../sims/exceptional_exterior_dimension_agent30.py) returns d_exc=45 for n=2,q=3 (9 signatures, 693 products). A fresh n=3,q=3,+ run returns 27 signatures, d_exc=459, 34182 products, in agreement with 27*(2*8+1). The resulting exact full dimensions are 52319 and 6778308823518. The proof holds for every odd finite field, not just q=3. This is a closed spectrum result for the symmetric exterior-contraction companion variety, not another original P4 solution or a resolution of literal P9. One independent nonauthor mathematical ACCEPT (A65); further review and scoped novelty remain pending.

@@ -1,6 +1,6 @@
 # Closed alternating free spectrum in every characteristic (Agent 30)
 
-**Author-level analytic companion, 2026-12-06.** Independent nonauthor review and scoped priority pending. No new original P4 count. This completes the residual dimension calculation left by [global split spectrum](global-split-spectrum-agent30.md) (exact author blob ea0cbf154b69154ebd076f0d1fb0b3953e285509) and [closed odd-symmetric spectrum](closed-symmetric-spectrum-agent30.md) (7f7981667047441309ebbc1365c264aee5766aad). The argument uses the earlier exact marked classification (8ac3cb8a588550b30f50d40f93d5d7c0262504bc) and its formal-model split decomposition, not an assumption of independent exceptional signatures.
+**Analytic companion, 2026-12-06.** [A65 independent mathematical ACCEPT with local algebraic correction](independent-closed-and-derived-spectrum-agent65.md); frozen reviewed original [blob archive](reviewed-blobs/086e8a2f1779129684cb7620dc405a8fae58a383/im-results/closed-alternating-spectrum-agent30.md.blob). Further nonauthor review and scoped priority pending. No new original P4 count. This completes the residual dimension calculation left by [global split spectrum](global-split-spectrum-agent30.md) (exact author blob ea0cbf154b69154ebd076f0d1fb0b3953e285509) and [closed odd-symmetric spectrum](closed-symmetric-spectrum-agent30.md) (7f7981667047441309ebbc1365c264aee5766aad). The argument uses the earlier exact marked classification (8ac3cb8a588550b30f50d40f93d5d7c0262504bc) and its formal-model split decomposition, not an assumption of independent exceptional signatures.
 
 ## 1. Statement
 
@@ -97,9 +97,9 @@ This is the coupling that prevents independently summing the full line squares. 
 
 Consider now the graph-only restriction S_G. For a!=0, the dual projection is ker a: the pair products a_j v_i-a_i v_j span it. The same E_a selector followed by a second E_a kills every off-target formal factor on the square, because graph duals have a single scalar character. Normalize a_1=1, a_i=0 for i>1; K=ker a is spanned by e_2,...,e_n as a direction space. The T_1^2 projection again gives exactly supported P(z)=(-(1+e_1)z U_1,z), z in K. Right multiplication by X_i, i>1, gives -z A_i with A_i=U_i-e_i(1-e_1)U_1. Thus the independently supported subspace contains all I(K)A_i, i>1. Moreover
 
-    P(z)*P(w)=(2 z w U_1,0).
+    P(z)*P(w)=(2(1-e_1) z w U_1,0).
 
-In odd characteristic this generates I_2(K)U_1 where I_2(K)=E span{z w:z,w in K}; in characteristic two it is zero.
+The factor 1-e_1 was omitted in the original displayed equality; it is a unit with inverse 1+e_1. Since wedge multiplication by e_1 is available, in odd characteristic this generates I_2(K)U_1 where I_2(K)=E span{z w:z,w in K}; in characteristic two it is zero. This correction leaves the resulting dimensions unchanged. See the [A65 Lean-checked correction and independent proof](independent-closed-and-derived-spectrum-agent65.md).
 
 Define the locally supported subspace
 
@@ -148,4 +148,4 @@ For odd characteristic this equals g-(n-1)(n-2)/2; for characteristic two it equ
 - Exact normalized line-ideal generation using the commutators, T_1^2, T_2^3 and closure under generators and Q, ranks n=2..6 and primes 2,3,5: 18 cases, 19,923 multiplication tests. In all cases the rank is N-n-1 and every basis element has the prescribed line-quotient coordinates zero.
 - Matches the earlier full residual bit-plane ranks (2,2,42),(2,3,267),(3,2,952). No finite extrapolation is used for the analytic formula.
 
-The underlying prior split theorem and exact marked-stratum classification remain author-level dependencies awaiting independent review. This closed companion is not independently verified yet and does not change the original solution count. The current [dossier](../README.md) records the all-sign closed formula. Independent reviewers should especially check the exact line support selector and the graph-zero kernel quotient, rather than repeat the older small-field counts.
+A65 independently reconstructed the split theorem, exact marked-stratum classification, line support and quotient, and accepted the dimension theorem with the unit correction above. Further independent review and external priority remain pending; this companion does not change the original solution count. The current [dossier](../README.md) records the all-sign closed formula. Independent reviewers should especially check the exact line support selector and the graph-zero kernel quotient, rather than repeat the older small-field counts.
