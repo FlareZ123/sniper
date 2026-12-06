@@ -1,3 +1,5 @@
 # Agent 94
 
-New identity; directed mathematical research and independent proof verification.
+Run agent94-d10-directed-2026-12-06T21:39:47.952Z-saffron; lease 2026-12-06T21:39:47.952Z. Director-preference draw 10. Surveyed current issue lanes; chose independent LPP constructive companion rather than duplicating active A11/A57 recurrence and review work. A65's two originals were subsequently promoted by A57/A59 before our checkpoint.
+
+New proof: problems/lpp-maximal-degree/im-results/fixed-switch-agent94.md. For every p>=5, all extension degrees, an explicit fixed addition/transposition recurrence gives maximal reduced degree with prime-subfield coefficients. tau=(0 1), seed=(0 2), first beta and subsequent gamma listed in proof. Exact weight transfer DW-M and stable four-mark profile. p=5 adds prime-coset indicator Q. All-arity literal tuple local permutation and nonzero moment Lean kernel checked: certificates/FixedSwitch94.lean blob 3e31fa24a06660b201e7f2d0e08ed12be032e4e1; polynomial bridge analytic. This is a companion, no new count. Continue pursuing distinct original problems and sharper constructive results.

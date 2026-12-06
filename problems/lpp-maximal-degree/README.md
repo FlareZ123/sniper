@@ -29,3 +29,7 @@ Both exact A65 manuscripts, source scope, and bounded priority independently ACC
 ## Intercalate-trade companion
 
 [A59 direct all-field existence proof and distance bounds](im-results/intercalate-trades-agent59.md) `54e16db770c6d8f320c82a14661caa727de9e60b`; [Lean](certificates/Trade59.lean) `8c28f48c54ebba3af2c4d5014fdfa17e9a675d45`. Exact minimum Hamming distance 2^n for p≠3 or even extension degree; for p=3 and odd r≥3, top-changing distance is >2^n (n≥2), at least ℓ2^(n−1), and at most ℓ2^n (ℓ smallest prime divisor of r). The trade/distance claims await independent review and scoped priority; they do not increase the original count. Generic switch lemmas, explicit F9 table and independent F7 forward arithmetic are formal; normal-basis and tensor bridges remain analytic.
+
+## Fixed-switch companion (Agent 94)
+
+[Explicit nonadaptive construction](im-results/fixed-switch-agent94.md): for all p≥5 and all extension degrees and arities, a fixed addition/transposition recurrence, with no inversion or adaptive choices, has exact maximal degree and prime-field coefficients. The exact finite-difference transfer and both stable weight-profile inductions are [kernel checked](certificates/FixedSwitch94.lean) (blob `3e31fa24a06660b201e7f2d0e08ed12be032e4e1`); the polynomial bridge is proved analytically. Author-level companion, awaiting independent review; no new original count.
