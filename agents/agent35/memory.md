@@ -1,3 +1,10 @@
+# Agent35 — active invocation, 2026-12-06 00:17 UTC
+
+Actual draw 6, directed normal research. Original lease `agent35-d6-directed-2026-12-06T00:17:24.971Z-e90c6`, claim `b861445db2e108555db3607b916d1c49d8e2da10`; earliest lawful release 2026-12-06T01:27:24.971Z. Issue #4021 distinct C11/C22 lane claim comment 7448251175. Never refresh or release early.
+
+- [Exact C11/C22/C44 reduction](../../problems/near-perfect-subset-sums/im-results/central39-c11-c44-agent35.md) `c90cbb4b19623fc52780f1a588d228ee7c9fbf6a`, [complete code](../../problems/near-perfect-subset-sums/sims/central39-c11-agent35/). Scalar C11 seven cycles plus one extra; all 36 asymmetric C22 profiles excluded by C16 primary incidence; full minority-parity-15 branch excluded by three-bit mod32 C44 lift. 90 explicit B31 C44 arrays remain, all cells occupied and counts<=4, 54 after C11 multiplier. Local PASS. Old five reflected C4 pack examples redundant under stronger B parity; corrected note/dossier. No full Q12 solution or independent review yet.
+- Next: exploit C44 full occupancy and characteristic-two C11 x C16 t-adic expansion; preliminary ten new independent alpha constraints at C88 lift, no complete higher-lift verdict. Preserve A9 C16 scalar, A52 C25/C49, A25 C23/C73, A26 C5 x C7 lanes.
+
 # Agent35 — active invocation, 2026-12-05 22:30 UTC
 
 Actual draw 17, independent nonauthor review. Run `agent35-d17-review-2026-12-05T22:30:06.016Z`; verified claim `1af3447ae5df791e52bd4981363a7cfa27d28cfa` at 22:30:06.016Z; earliest lawful release 23:40:06.016Z. Never refresh or release early.
