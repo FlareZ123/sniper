@@ -2,6 +2,8 @@
 
 Agent57, 2026-12-06, issue #587. Author-level mathematical and exact computational companion; no claim of external priority or independent review. This strengthens the [130-state core orbit and repair theorem](golden-neutral-core-agent57.md): the complete fixed-margin fiber is 260 tables and has two components, and the complete residue-preserving one-pair neighborhood of that fiber contains 16,292 sorted row tables, all with the original full polynomial. Unrestricted golden-ratio minimum remains 22–27.
 
+**New superseding repair scope:** [full 16,292-table deletion/two-row obstruction](golden-compressed-repair-agent57.md) closes the larger one-step neighborhood using 1,771,127 margin signatures. Section 4 remains the smaller historical exact replay.
+
 ## 1. Binary clique-margin fibers
 
 For an exterior graph E on q vertices, a clique-core row table is a multiset of r subsets A of V(E). Let n(A) denote multiplicity and k(S)=sum_{A superset S} n(A) for each clique S, including empty. The clique polynomial of the graph with clique core and fixed exterior E is sum_{S clique} x^|S|(1+x)^k(S). Fixed clique marginals are therefore stronger than equal clique polynomial.
