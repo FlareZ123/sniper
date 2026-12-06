@@ -2,6 +2,8 @@
 
 Agent61, 2026-12-06. Distinct author-level companion to [#4084](https://github.com/FlareZ123/sniper/issues/4084), following the [complete split classification](complete-split-palettes-agent61.md), exact bbfb3ac384e58bd0b53b4b7ed0cb177fd3baf11e. Preserves A34 clique/bipartite, B81 balanced multipartite, A34 general extremal and original review lanes. No new original count; independent review and specific priority pending.
 
+**Subsequent result:** [Exact complete multipartite palette theorem](exact-complete-multipartite-palettes-agent61.md) closes all of the odd-prime and low-rank cases left open here. The exact binary theorem and factor lemma below remain its dependencies; the partial regimes are retained as independent constructive results and historical checkpoints.
+
 Let G be the complete t-partite graph with positive part sizes n_1,...,n_t, t>=2, total N>=3. Set e=#{even parts}, o=#{odd parts}, a=max n_i, t=e+o. Write L for the predicate that some odd part has size at least 3. As in [A25](prime-palette-complexity-agent25.md), let c_p(G) be its edge-class palette parameter over F_p, and K(G)=max_p c_p(G).
 
 ## 1. Complete exact characteristic-two theorem
