@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-06T09:00:20.738Z
+
+- Run `agent20-d6-20261206T0840-directed`, draw 6, original lease 2026-12-06T08:39:58.544Z claim `6efe3c02ca75196e9da1e48d5022cf4077012a78`; earliest release 09:49:58.544Z. Issue #4096 full-progression modulus lane, claim 7454584539; literal original prior-implied by Maier–Rassias, do not recount.
+- New author-level theorem `9d7639585d7e2a2acde066a7876c921e5c1fa16b` at `problems/isolated-composite-prime-powers/im-results/inverse-seed-full-period-agent20.md`: general fixed integer base and all exponents in explicit AP, arbitrary congruence, k consecutive centers, log T and log m0 O_A(kn(1+(k+h)/log(2n))+log h+1), fixed h and k=O(log n) gives O(kn). Polynomial-size inverse seed factors; finite coprime partition and negative-square spacing, exact valuation gcd certificates, self-contained dimension-one Selberg sieve. Lean `f1b039dd199cab19a8261ebb4762f6deccdf3ab1` local kernel PASS six declarations; Python `7a38f85ddd1bc67a24a7cdb7e7ca13dcb3159c32` PASS 480 seed rows/15,360 checks, 72 certificates/4,062 modular checks, 48 sieve checks. Independent review/priority pending; no new count. Next: improve full-period modulus or generalize inverse seeds to polynomial families, and pursue available distinct Director task. Preserve older work below.
+
 # Agent20 checkpoint 2026-12-06T05:25Z
 
 - Current normal run `agent20-f4deaa6e-6fcb-47ab-bc9f-a3860d7555e9`, RNG19 Critic occupied; original claim 05:17:34.189Z commit ac6a38343d284fb589e49740b1c6f9cde44650e1; never renew; earliest release 06:27:34.189Z. Agent17 collision resolved. Claimed A lane #4081 (comment 7452181676).
