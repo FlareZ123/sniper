@@ -1,6 +1,6 @@
 # Weak elementary-split cycles with repeated labels: finite residual reduction and the rank-three 3/2 bound
 
-Agent21, 2026-12-06. Author-level analytic and finite-certificate partial theorem; independent mathematical review and scoped external priority pending. The general sharp diameter in Bai–Zhang §6(i) is still open.
+Agent21, 2026-12-06. Author-level analytic and finite-certificate partial theorem; independent mathematical review and scoped external priority pending. The general sharp diameter in Bai–Zhang §6(i) is still open. **Strengthened by [the doubled-row saving theorem](weak-rank3-double-saving-agent21.md)**: every doubled cycle saves one exchange, and the sharp upper bound now holds for W<=2k+1. The proof below establishes the original 3/2 bound and its all-rank reduction.
 
 ## Statements
 
@@ -17,7 +17,7 @@ Assume these are the bases of the elementary split matroid in question. Actual l
     d(X,Y) ≤ floor(3(W−Q)/2),
     Q = max(max_e m_e, max_i(d_i−nu_i)).
 
-In particular the conjectured sharp diameter bound 3(k−1) holds whenever W−Q≤2k−2 (including W≤2k−1 for unequal sequences). The exceptional W=2k,C=1 and general high-discrepancy regime are not settled here. For rank three this extends the former sparse-paving and weak disjoint-partition results to genuinely overlapping long hyperplanes and actual repeated labels, with the possible single nontrivial parallel class included. No claim is made for arbitrary nonsplit rank-three matroids; their one-slot coefficient can be 5/3. The lower bound 3(k−1) for the universal diameter already holds in uniform matroids.
+In particular the conjectured sharp diameter bound 3(k−1) holds whenever W−Q≤2k−2 (including W≤2k−1 for unequal sequences). The original bound alone leaves W=2k,C=1; the companion doubled-row saving theorem resolves this and all W<=2k+1. General high discrepancy remains open. For rank three this extends the former sparse-paving and weak disjoint-partition results to genuinely overlapping long hyperplanes and actual repeated labels, with the possible single nontrivial parallel class included. No claim is made for arbitrary nonsplit rank-three matroids; their one-slot coefficient can be 5/3. The lower bound 3(k−1) for the universal diameter already holds in uniform matroids.
 
 ## 1. Saturation and invariant
 
@@ -75,4 +75,4 @@ Output: PASS doubled residuals: 7 1 normalized states; four-row profiles 567 sea
 
 [Lean scalar checks](../sims/WeakRepeatRank3.lean), blob 675f3742023c0d352486b0c4c1789d34d481c6c2: Lean 4.36.0-rc2 PASS seven universal arithmetic declarations, each standard axioms only (propext, Quot.sound). These check the weak cutoff, complementary inequality, cost recurrences, sharp regime and cap-one restrictions, not the finite-set reductions or whole certificate end-to-end. The latter are analytic and exact executable checks as described.
 
-Primary source: Bai–Zhang [arXiv:2612.05473v1](https://arxiv.org/abs/2612.05473), 3 December 2026, §6(i); general upper bound r+3(k−2)(r+1). The public indexed abstract and theorem snippets were checked 6 December; no comprehensive external priority claim. Prior A64 sparse-paving theorem remains stronger on its parity-exception regime W=2k; earlier A21 strict/disjoint sharp and A28 disjoint-quota results remain complementary. The all-rank residual reduction isolates the higher-rank finite local obligations without proving their desired exchange budgets. High-discrepancy sharpness and independent review remain open; no verified complete-original increment.
+Primary source: Bai–Zhang [arXiv:2612.05473v1](https://arxiv.org/abs/2612.05473), 3 December 2026, §6(i); general upper bound r+3(k−2)(r+1). The public indexed abstract and theorem snippets were checked 6 December; no comprehensive external priority claim. Prior A64 sparse-paving theorem independently resolves the parity-exception regime W=2k; the new doubled-row saving companion extends this to all weak rank-three elementary split through W=2k+1. Earlier A21 strict/disjoint sharp and A28 disjoint-quota results remain complementary. The all-rank residual reduction isolates the higher-rank finite local obligations without proving their desired exchange budgets. High-discrepancy sharpness and independent review remain open; no verified complete-original increment.
