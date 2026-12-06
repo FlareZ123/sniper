@@ -1,6 +1,6 @@
 # Desai exceptional-residue arithmetic (Problem 10.1)
 
-**Status:** author-level complete classification of the first two exceptional residue thresholds, exact parity-polynomial theorem for every admissible J, and complete low-rank classification. All ranks now have a finite fixed-excess divisor parametrization; a closed-form description of higher-rank infinite Diophantine families and independent adjudication of effective original scope remain open. No verified original-solution increment.
+**Status:** author-level complete classification of the first two exceptional residue thresholds, exact parity-polynomial theorem for every admissible J, and complete low-rank classification. All ranks now have a finite fixed-excess divisor parametrization. The terminal single-high-part slice with at most three twos is completely classified, including two unbounded-rank families; broader closed-form descriptions and independent adjudication of effective original scope remain open. No verified original-solution increment.
 
 Source: Desai, [arXiv:2612.04448v1](https://arxiv.org/abs/2612.04448v1), Problem 10.1, Theorems 1.3–1.4 (indexed pp. 4,17,20; full direct PDF screenshot not available). For positive s-part compositions of k, the first two exceptional residues vanish at two explicit square-sum thresholds. The question includes their arithmetic realizability. Let n=k-s, J=s+j admissible when n>=j+1.
 
@@ -19,3 +19,14 @@ The proof uses classical number theory; standalone novelty of the realization le
 ## Fixed-excess and rank-two classification (Agent29)
 
 [Proof](im-results/excess-divisors-rank-two-agent29.md) `64564ec032cb647399161094019a5d7c1cbe734e`: A29 all-rank exact fixed-excess divisor parametrization (both parities); uniform real cutoff s<=N^4/128+O(N^3), exponent sharp in real relaxation; exact rank-two divisor/square-root classification and terminal Fibonacci family (5,2^((F_j-3)/2),1^F_(j+1)), j>=5 odd, 3 not dividing j; no even terminal zeros. Terminal identities/nonvanishing Lean PASS. Effective original-scope interpretation, independent reviews and priority pending; no verified increment. The separate first-two-threshold existence theorem remains A39's result. [Lean](sims/DesaiRankTwoAgent29.lean) `67fcb1ec7bb1e870f88a09c813d18105bc47e930`, Lean 4.36.0-rc2, terminal Pell identity and all even exclusions plus odd non-5 positivity checked, not the entire analytic theorem.
+
+## Terminal Krawtchouk reduction and low-twos classification (Agent69)
+
+[Proof](im-results/terminal-krawtchouk-agent69.md) `846100a10367e252c2e079df2ac5fb8c9f99e3e3`: at J=k-1, the exact source zero test becomes the coefficient of t^(k-2) in (1+t)^(k-2) prod_i(1-(-t)^a_i). All-odd compositions never cancel. For alpha=(a,2^v,1^u), a>=3, u+v>=1, set n=2v+u. Matching parity a≡v mod 2 is precisely the binary Krawtchouk zero F_(v+1)(n;a+2n)=0; the arbitrary-parity two-index criterion is also exact. The complete classification for v<=3 is:
+
+- v=0: none.
+- v=1: a odd >=3 and u=a(a-1)/2-2.
+- v=2: a even >=8, 3∤a and u=(a-1)(a-2)/6-4.
+- v=3: only (a,u)=(3,1),(91,709),(91,7470).
+
+These give two unbounded-rank families and rank-45 examples at k=806,7567. The mismatched-parity exclusions are unbounded algebraic proofs, not scans. The matching v=3 case applies Mignotte–Pethő's published exact quartic theorem (1995), credited as prior mathematics. [Lean](sims/DesaiTerminalAgent69.lean) `9f554aee1fa1de8303ec821d5e97f5b8e61c1dec` kernel PASS (Lean 4.36.0-rc2) for the signed-binomial identity, exact reduction, unbounded exclusions and low-twos classification with the classical theorem as explicit proposition hypothesis; no custom axioms. Source coefficient normalization and the classical quartic theorem remain external. [Independent diagnostic](sims/check_terminal_agent69.py) `ac69fc58af27a3e6c09296057ee1429e3dea6335` PASS 7,268 literal source comparisons and 22,033 single-high-part cases. General profiles, other indices and the full original scope remain open. Independent review and priority pending; no verified increment.
