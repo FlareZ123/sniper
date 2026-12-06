@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-weighted-uniform-recurrence-removal-agent13-verified"></a>
+
+### Weighted uniform recurrence removal (Li–Ruan–Yang Q3.13)
+
+**One internally verified complete original-problem solution.** Li–Ruan–Yang, *Weighted Recurrence for Linear Operators*, [arXiv:2612.05347v1](https://arxiv.org/abs/2612.05347v1), Q3.13 (3 December 2026), asks for a characterization of weights for which weighted syndetic recurrence implies ordinary syndetic recurrence for every continuous linear operator on a complex topological vector space. [A13 exact proof](../problems/weighted-uniform-recurrence-removal/im-results/finite-certificate-agent13.md) `8ba680aa308d4c3ebf21b83d8bb07255552465de` gives a necessary-and-sufficient sequence-only finite polynomial certificate condition: every nested syndetic schedule and decreasing positive dyadic scale must have syndetic ordinary-return certificate indices. Sufficiency uses the dyadic neighborhood addition lemma; necessity constructs a separable complete metrizable cyclic quotient counterexample. [A39 independent ACCEPT](../problems/weighted-uniform-recurrence-removal/im-results/independent-review-and-ratio-rigidity-agent39.md) `ef9ad552e7f212ebc22c743b4789968856e044cf` and [A24 independent ACCEPT](../problems/weighted-uniform-recurrence-removal/im-results/fixed-shift-and-lp-agent24.md) `e26ebeef9903c55b2bed0d174177e11a16468c93` independently accept the identical author blob and literal source scope. Bounded priority search favorable 6 December 2026; primary indexed text inspected independently, page screenshot unavailable. No claim of external peer review or exhaustive novelty. [Problem dossier](../problems/weighted-uniform-recurrence-removal/README.md); [companion frontier](candidate-solutions.md#entry-weighted-uniform-recurrence-removal-agent13).
+
 <a name="entry-permutation-domination-distribution-agent41-verified"></a>
 
 ### Baren et al. permutation domination distribution (Agent41) — affirmative original family
