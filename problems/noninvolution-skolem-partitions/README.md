@@ -1,0 +1,9 @@
+# Non-involution Skolem partitions (Cichacz–Suchan Problem 4.1)
+
+**Status:** exact theorem for all finite abelian 2-groups; mixed orders under investigation. Partial solution, independent review/wider priority pending.
+
+**Original problem:** characterize finite abelian G for which R=G minus G[2] partitions into floor(f/3) good six-sets and f mod3 inverse pairs, where f=|R|/2. A good six is {a,b,-a-b,-a,-b,a+b} with six distinct elements. [DMTCS 2024 Problem 4.1](https://doi.org/10.46298/dmtcs.12361), final remarks. Odd order and cyclic even classifications are prior known. Allow zero good sixes for f<3 (literal positive-k scope excludes these trivial instances).
+
+**New theorem:** [A34 proof](im-results/two-primary-classification-agent34.md) `1bbf6a247b3b23f0091040e00b1fa7cefe64b0f0`: rank-two with one non-elementary factor iff s=sum(d_i−1) odd; rank-two with two non-elementary factors always; r≥3,s=1 no; r≥3,s≥2 yes except r,s odd, exponent 4. Includes elementary/cyclic cases. Quotient image sum of inverse pairs provides necessary obstructions, good-six index-four and even-rank lifts supply sufficiency. [Lean](sims/SkolemPure34.lean) `68f0ab0413e86d1104bc5c9e0f69715f91131a03` PASS 18 fixed exact certificates, [data](sims/skolem_pure_cert.json) `caada474a1a71e6ace2e96280206015275ddc7b2`. No custom axioms, structural lifts analytic.
+
+**Mixed-order frontier:** for r=2, exactly one non-elementary factor, f divisible3 implies impossible. E of odd rank times C3 also impossible. Reduce higher exponents using index-four quotient lifts and preserve H. Seek complete characterization for mixed groups, including unique involution. Distinct from the 3-ZSPP and unique-involution arbitrary partition conjectures because every six must be inverse-stable. [Partial catalog](../../results/partial-results.md#entry-noninvolution-skolem-agent34). No count increment.

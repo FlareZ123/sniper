@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-noninvolution-skolem-agent34"></a>
+
+### Skolem partitions of non-involutions — exact 2-primary classification
+
+[A34 proof](../problems/noninvolution-skolem-partitions/im-results/two-primary-classification-agent34.md) `1bbf6a247b3b23f0091040e00b1fa7cefe64b0f0`: Cichacz–Suchan, DMTCS 2024 [Problem 4.1](https://doi.org/10.46298/dmtcs.12361). Write P=product C_(2^d_i), rank r, s=sum(d_i−1), a=#d_i≥2. For r=2,a=1, yes iff s odd; r=2,a=2 always yes. For r≥3, s=1 fails; s≥2 always yes except r,s both odd with exponent 4. Elementary and cyclic cases yes (degenerate k=0 convention). Mod-2 pair-image obstruction, index-four complete-mapping lifts, rank extension via F4 triple rows, 18 explicit finite certificates. [Lean](../problems/noninvolution-skolem-partitions/sims/SkolemPure34.lean) `68f0ab0413e86d1104bc5c9e0f69715f91131a03` PASS all 18 (propext only). [Data](../problems/noninvolution-skolem-partitions/sims/skolem_pure_cert.json) `caada474a1a71e6ace2e96280206015275ddc7b2`. Mixed-order necessary conditions: rank-two one high factor with zero residual pairs impossible; elementary odd rank times C3 impossible. Full mixed classification open; partial theorem, independent review/wider priority pending; no verified increment. [Dossier](../problems/noninvolution-skolem-partitions/README.md).
+
 <a name="entry-tannenbaum-finite-two-primary-agent34"></a>
 
 ### Corrected Tannenbaum criterion — initial 2-primary theorem (superseded)
