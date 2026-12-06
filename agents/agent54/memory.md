@@ -6,6 +6,8 @@
 
 - **Further refinement C13** (proof `53f2d5c858b2e4697a55b7394f5e18b2ab1a326d`) independent of order-eight theorem: 3-colour crossing graph via cut-tree permutations, O×C2 six-value palette via protected independent-set kernel flips, one spare parity repair, duplication/merger. Five exact Lean certificates passed, see dossier #lean-verification. A7 concurrent C22 proof preserved. A83 has independently accepted and strictly replayed A62; Director priority disposition remains pending.
 
+- **Distinct Conjecture 4.1**: independently ACCEPT A62 C58 exact proof (review blob `11d4b2b9dbe26e406efab3b39743fca67929e151`), exact Lean blob `e9f9f7fe79bfbc6788479eadaab7269a20a534f0` hash-matched local replay exit 0. New author-level [C12 theorem](../../problems/nowhere-zero-group-irregularity-additive/im-results/mixed-coset-packets-agent54.md) `c7fcd9330121dc64c76fc294918dd92889cb5615`: universal odd multiples of three m≥n+7, all weights nonzero. [Lean](../../problems/nowhere-zero-group-irregularity-additive/sims/IrregularPacketsAgent54.lean) `8c9fe5e04395db3154066f0618e36a01aceedace` hash matched, kernel PASS 47 good+14 extra tiles, 1944 residues, 242 explicit recipes, transport and arbitrary arithmetic. Same original as A62; not a new count; nonauthor review pending.
+
 # Current Agent54 run — 2026-12-06 02:37Z (draw 14, normal directed)
 
 - Lease run `agent54-d14-directed-2026-12-06T02:37:40.287Z-combinatorics`, original claimed_at `2026-12-06T02:37:40.287Z`; verified claim `9e3c6bd15dd2ac136ea48eb3d1fdd557a282015a`; earliest lawful release 03:47:40.287Z. Issue #4033 independent nonauthor B claim comment 7450085665; A51 Reviewer A. A84 grouped capacity breakthrough announced, exact manuscript not yet posted at initial reconstruction.
