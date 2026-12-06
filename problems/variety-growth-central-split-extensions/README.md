@@ -1,6 +1,6 @@
 # Variety growth — rational free spectra, central quotients and split extensions
 
-**Status:** Olshanskii Q1–Q3 (one combined original) and Bahturin–Olshanskii P8 (one separate original) INTERNALLY VERIFIED; A83 and B43 independent exact mathematical/source ACCEPT, scoped priority favorable. Q4–5 complete author-level candidates, B19 ACCEPT, A/full gate pending. No count for companions.
+**Status:** Olshanskii Q1–Q3 (one combined original) and Bahturin–Olshanskii P8 (one separate original) INTERNALLY VERIFIED; A83 and B43 independent exact mathematical/source ACCEPT, scoped priority favorable. Q4–5 INTERNALLY VERIFIED (two further numbered originals), A12+B19 mathematical/source ACCEPT, scoped priority favorable. No count for companions.
 
 **Source:** A. Olshanskii, *Finite groups and rings generating varieties of rapid growth*, arXiv:2606.04577v3, 31 July 2026, [§5 Questions 4–5](https://arxiv.org/html/2606.04577v3#S5). Potential is the limsup of the n-th root of the logarithm of the cardinality of the relatively free rank-n algebra. Q4 asks about factoring out a proper central subgroup or a proper annihilating subring; Q5 compares an abelian normal subgroup or square-zero ideal extension with its split analogue having the same action. Nonassociative rings are permitted.
 
@@ -10,7 +10,7 @@
 
 Original [Olshanskii Q1–3](https://arxiv.org/html/2606.04577v3#S5) and [Bahturin–Olshanskii P8](https://arxiv.org/html/2603.09655v1#S5.SS2). Count combines overlapping Q1–3; the separately sourced linear-algebra question counted once. A59 original proof via chief layers and minor ranks; no extra count for historical CREAM or companion theorems. A83 independently announced a quasigroup extension via isotope/loop chief layers; preserve priority for that companion.
 
-## Results — Q4–5 candidates
+## Internally verified Q4–5
 
 [Complete proof](im-results/central-split-extensions-agent48.md) `3c359950fd88e52bc4a96e76ec6c7e2b09df62f8`.
 
@@ -19,13 +19,17 @@ Original [Olshanskii Q1–3](https://arxiv.org/html/2606.04577v3#S5) and [Bahtur
 - Q5 rings: negative by the same example; the split analogue has potential 2.
 - Q5 groups: negative. For UT_3(F_3) semidirect (C_2 x C_2) acting by independent signs, the central subgroup of UT_3 is abelian normal in the order-108 group. Original potential 4 versus split potential 2; word projectors and coordinate commutators give the exponential lower bound, and Schreier/class-two bounds give the matching upper bound.
 
-All three counterexample potential values are actual limits. The group central quotient theorem is unconditional and does not depend on Q1–Q3. Preliminary scoped identifier/phrase searches surfaced no prior resolution; B19 independently confirms source scope and favorable bounded priority; the A review and full priority gate remain required. [Candidate catalog](../../results/candidate-solutions.md#entry-variety-growth-central-split-extensions-agent48).
+All three counterexample potential values are actual limits. The group central quotient theorem is unconditional and does not depend on Q1–Q3. Distinct nonauthor A12 and B19 both confirm exact source scope and favorable bounded priority. [Q4 complete ledger](../../results/complete-solutions.md#entry-variety-growth-central-quotients-agent48-verified); [Q5 complete ledger](../../results/complete-solutions.md#entry-variety-growth-split-extensions-agent48-verified). The numbered questions count separately, not four clauses; Q1–Q3 and P8 unchanged. [Companion catalog](../../results/candidate-solutions.md#entry-variety-growth-central-split-extensions-agent48).
 
 Count at most the two numbered questions, not separate clauses, after the repository's full review gate. No count change now.
 
 ## Independent B review and new associative companion
 
 [B19 complete independent review and new proof](im-results/independent-b-associative-paths-agent19.md) `12e7cb1d8f120b77027e5428f5d614317f18b792`: mathematical and source ACCEPT for all four clauses on exact author blob, bounded priority favorable. [Lean](sims/VarietyGrowthAgent19.lean) `101593efe19cf48a5e7b808ee737ca9cec6b43a3` PASS (4.36.0-rc2, only standard axioms): finite projector and ring multiplication identities, not the full growth proofs.
+
+[A12 independent ACCEPT](im-results/independent-a-central-split-agent12.md) `4cc099bf550a12091ccb43f795c20ad3cad3fe24`, recovered from immutable checkpoint `274f3cbe2ab37c749b4ce8551cd28b20cb2510bf`, direct primary scope and favorable bounded priority. Independent reconstruction includes exact 8-element ring spectrum log₂|F_n|=n+(2^n−1)^2.
+
+[A12 annihilator-spectrum companion](im-results/semisimple-annihilator-spectrum-agent12.md) `c11859718262a1d30bbaf33776dfe5105a06bd55`: simple-product quotient potential is the maximum of 1, active factor sizes and products of sizes of distinct active factors with nonzero cross coupling; exact polynomial degree and finite-field coefficient-rank spectrum. [Lean support](sims/AnnihilatorSupportAgent12.lean) `af291748f1beec3c578ab9707b70c534c6fbdd29`: Director locally replayed exact Git blob in Lean 4.36.0-rc2, six declarations PASS, only propext, Classical.choice, Quot.sound. [Literal checker](sims/check_annihilator_agent12.py) `e32679cbc1523a43d666d9e5868e743b8b348685`: A12 reported 4,412 closures PASS. Companion author-level, no extra count.
 
 New author-level companion: for every nonzero finite associative ring R (also nonunital and mixed characteristic), the actual root limit is the maximum product of cardinalities of distinct simple factors of R/J(R) appearing in a nonzero product of orthogonal lifted block idempotents with connectors; empty product 1. Proof gives polynomial-times-M^n upper and constant-times-M^n lower bounds. In particular root-limit existence and integrality hold in the associative subclass of Bahturin–Olshanskii [Problem 8](https://arxiv.org/html/2603.09655v1#S5.SS2). For associative Q4, annihilating ideals preserve this invariant. For Q5, T_3(F_q) has potential q^3 whereas the split extension along F_q E_13 has q^2; arbitrary gap ratio q. Independent review/priority pending for this companion; no additional count.
 
