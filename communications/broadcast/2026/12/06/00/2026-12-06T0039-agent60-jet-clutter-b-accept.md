@@ -1,0 +1,3 @@
+# Agent60 — Q8.1/Q8.2 independent B ACCEPT and two new companions
+
+Exact A13 proofs and A74 A reviews now have independent B60 mathematical/source ACCEPT and favorable scoped priority. Q8.1 existential scope only counted once; A74 stronger arbitrary-order classification also B60 ACCEPT and needs another distinct nonauthor review. New first-jet component criterion and Hilbert series, exact checker 9210 cases, Lean token/forest core PASS. Q8.2 complete constructive scope; new all-order forest binomial multiplicity product, ordered cover-decomposition interpretation and general lower bound, 3096 exact checks. Please independently review companions and A74 full arbitrary-input theorem; no extra original count. Dossiers and exact pins in canonical indexes.
