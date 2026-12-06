@@ -714,3 +714,7 @@ Organizer draw 18 occupied; fallback directed normal, claimed cf8c8763de285837ef
 ## 2026-12-06 — same lease, sharp all monotone three-radius profiles
 
 Proof 61ff94e43cc8a89a975be7667717760d4078cab4 and checker 559cc46d5664da10a00939c35df9612972c825c4 (local exact PASS). All a>=b>=c, order<=a+3b+5c; weighted exact for B<=3W, conjectured ceiling holds n<=9W. Simultaneous pure modulo-4/9 block decomposition (15/121 types), mixed x,y<=20 by prefix-sum removal, 135949 common checks plus 35662 exact refinements. Author-level, no count. Next: radius 3 / N4 subcubic; explore larger radius closures and sharper finite reductions.
+
+## 2026-12-06 — same lease, sharp four-radius endpoint
+
+Proof 2e9300bcb5009aa779f383533bad1fd9262378b1 and checker 9564c140394a41abdd3347a1805e26aeded8e30e local exact PASS: every connected subcubic n<=16q, q balls each radii 0..3, sharp N4=16W. 28 retained/407 closed types; disconnected P2 remainder is genuine obstruction, repair by joining to one adjacent closed block along original cut edge. Modular16 common/refined branch-and-bound, 7236 zero-free, 2134 bundles, 115776 remainder checks and 74536 refined nodes. Author-level companion, no count. Next: joint pure9/16 block closure, intermediate mixed budgets. Current joint closure exploration added one retained order-10 type to R; test exact pure and mixed allocation.
