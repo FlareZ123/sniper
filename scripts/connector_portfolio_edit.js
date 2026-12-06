@@ -3,6 +3,13 @@
 // verify changed evidence links, then use a non-force ref or blob-SHA update.
 // Omit oldRow for insertion. No network access, writes, status changes or locks.
 
+function portfolioRowFromCells(cells) {
+  // Input is three separate raw Markdown cells, never an already joined row.
+  if(!Array.isArray(cells)||cells.length!==3||cells.some(cell=>typeof cell!=="string"||!cell.trim()||/[\r\n]/.test(cell)))throw Error("Provide exactly three nonempty single-line Markdown cells");
+  const escape=cell=>cell.replace(/(\\*)\|/g,(match,slashes)=>slashes.length%2===0?slashes+"\\|":match);
+  return "| "+cells.map(escape).join(" | ")+" |";
+}
+
 function editPortfolioRow(portfolio, {oldRow = null, newRow} = {}) {
   const HEADER = "| Problem | Status | Current result / next obligation |";
   const DIVIDER = /^\|(?:\s*:?-{3,}:?\s*\|){3}\s*$/;
@@ -69,4 +76,4 @@ function editPortfolioRow(portfolio, {oldRow = null, newRow} = {}) {
   return result;
 }
 
-if (typeof module !== 'undefined') module.exports = {editPortfolioRow};
+if (typeof module !== 'undefined') module.exports = {editPortfolioRow,portfolioRowFromCells};

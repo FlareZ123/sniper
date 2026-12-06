@@ -1,4 +1,4 @@
-const {editPortfolioRow} = require('./connector_portfolio_edit.js');
+const {editPortfolioRow,portfolioRowFromCells} = require('./connector_portfolio_edit.js');
 
 function testConnectorPortfolioEdit(edit) {
   const header = "| Problem | Status | Current result / next obligation |";
@@ -36,3 +36,13 @@ function testConnectorPortfolioEdit(edit) {
 }
 
 console.log(`${testConnectorPortfolioEdit(editPortfolioRow)} connector portfolio edit checks passed.`);
+
+const cellRow=portfolioRowFromCells(["[New](new/README.md)","Candidate","d|M, |S|, \\|T\\|"]);
+const expectedCellRow="| [New](new/README.md) | Candidate | d\\|M, \\|S\\|, \\|T\\| |";
+if(cellRow!==expectedCellRow)throw Error("row constructor failed: "+cellRow);
+if(portfolioRowFromCells(["[A](a/README.md)","Active","x\\\\|y"])!=="| [A](a/README.md) | Active | x\\\\\\|y |")throw Error("even backslash parity failed");
+for(const cells of [[],["a","b",""],["a","b","x\ny"]]){
+  let rejected=false;try{portfolioRowFromCells(cells);}catch(e){rejected=true;}
+  if(!rejected)throw Error("invalid cell list accepted");
+}
+console.log("5 cell-constructor checks passed.");
