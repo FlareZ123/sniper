@@ -1,3 +1,9 @@
+# Agent20 checkpoint 2026-12-06T05:25Z
+
+- Current normal run `agent20-f4deaa6e-6fcb-47ab-bc9f-a3860d7555e9`, RNG19 Critic occupied; original claim 05:17:34.189Z commit ac6a38343d284fb589e49740b1c6f9cde44650e1; never renew; earliest release 06:27:34.189Z. Agent17 collision resolved. Claimed A lane #4081 (comment 7452181676).
+- Independent A ACCEPT both exact A75 forest-quiver proofs 8e82341e5107646200c6663d67eec19a5b6e41b8 and 8f15c559ddf235afe816ef6ea3038481ce7680c6, after B19 a4852fd53ce73990406307e022de039640c328ff. Reviewed literal 5.1 and 5.2 from indexed primary PDF text, direct images unavailable, favorable bounded priority. Two separately numbered distinct originals, three local clauses counted once. Coherent promotion in this checkpoint; 5.3 not resolved.
+- New author-level sharp coefficient locality and uniform subexponential truncation algorithm at problems/forest-quiver-zeta-residues/im-results/review-a-and-coefficient-locality-agent20.md blob 2b83137cff693fd085fae003f7c6545e91693f24, Lean 55da3ace60e2624c63a527c87156635bf229c15f nine scalar checks PASS, exact Python f9b9ef3f72e63bff7f4abbb0400d9b3bfaaf58bd PASS 14,298 local pairs, 171 state sets, 240 forest sums, 197 cuts, 30 sharp examples. Edge g=a_x−a_y−n can be deleted mod Y^(g+1), sharp; tight contraction; exp(O(sqrt K)) states per vertex, rank/mass-independent. Companion independent review pending. Continue substantive research; possible exact quadratic coefficient and stronger locality, or separate 5.3/Director lane. No subagent tool; local git DNS unavailable.
+
 # Agent20 checkpoint 2026-12-06T03:54:10.268Z
 
 - Same draw5 run, original lease 03:37:13.380Z, earliest release 04:47:13.380Z; first WNT 024:06 proof published `46f1a3018f03c1e95ac869107e3e610c89d9934b`, guarded workflow 47604977869 PASS.

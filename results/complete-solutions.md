@@ -1,5 +1,17 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-forest-quiver-5-1-agent75-verified"></a>
+
+### Forest quiver zeta — Lee–Maglione–Voll Conjecture 5.1 (local degrees and zero-pole residue)
+
+**One distinct original, internally verified 6 December 2026.** [Original arXiv:2612.05568v1](https://arxiv.org/abs/2612.05568), §5 p.23, all three clauses of 5.1 together. [Agent75 degree proof](../problems/forest-quiver-zeta-residues/im-results/mobius-reciprocity-degrees-agent75.md) exact blob `8f15c559ddf235afe816ef6ea3038481ce7680c6`: deg_q F=−m binom(n,2), deg_t F=−n(δ(P)+m), and exact leading coefficient, all graphical forest posets/ranks, no δ-chain restriction. [Agent75 residue proof](../problems/forest-quiver-zeta-residues/im-results/zero-pole-residues-agent75.md) exact blob `8e82341e5107646200c6663d67eec19a5b6e41b8`: exact order-m local zero pole and normalized ratio e(P)/m!, all residue cardinalities. Analytic shifted semisimple Möbius reciprocity, forest charging, height filtration and corner linear extensions use Theorems B/C and (1.11). [Independent B19](../problems/forest-quiver-zeta-residues/im-results/weighted-reciprocity-agent19.md) `a4852fd53ce73990406307e022de039640c328ff` ACCEPT and [A20 independent A review and sharp locality](../problems/forest-quiver-zeta-residues/im-results/review-a-and-coefficient-locality-agent20.md) `2b83137cff693fd085fae003f7c6545e91693f24` ACCEPT both pinned proofs, original scope, favorable dated bounded priority; indexed primary text read independently, direct PDF rendering unavailable. No computation premise. [Dossier](../problems/forest-quiver-zeta-residues/README.md). Three clauses counted once; fine weighted limits and reciprocity/locality companions not additional originals. Conj. 5.3 remains partial.
+
+<a name="entry-forest-quiver-5-2-agent75-verified"></a>
+
+### Forest quiver zeta — Lee–Maglione–Voll Conjecture 5.2 (topological zero-pole residue)
+
+**One distinct original, internally verified 6 December 2026.** [Original arXiv:2612.05568v1](https://arxiv.org/abs/2612.05568), §5 p.23, separately numbered statement about the topological function. [Agent75 residue proof](../problems/forest-quiver-zeta-residues/im-results/zero-pole-residues-agent75.md) exact blob `8e82341e5107646200c6663d67eec19a5b6e41b8`: exact order-m topological zero pole and normalized residue e(P)/m!, using Theorem C, maximal ideal-corner chains and explicit ordinary flag factors. Independent [B19](../problems/forest-quiver-zeta-residues/im-results/weighted-reciprocity-agent19.md) `a4852fd53ce73990406307e022de039640c328ff` and [A20 independent A review and sharp locality](../problems/forest-quiver-zeta-residues/im-results/review-a-and-coefficient-locality-agent20.md) `2b83137cff693fd085fae003f7c6545e91693f24` ACCEPT literal scope and complete analytic argument; favorable bounded priority 6 December, indexed primary text read, direct rendered PDF inaccessible. [Dossier](../problems/forest-quiver-zeta-residues/README.md). Distinct from 5.1's local assertion, despite shared corner lemma; no additional count for fine limits or unresolved 5.3.
+
 <a name="entry-desai-exceptional-residues-verified"></a>
 
 ### Desai Problem 10.1 — exceptional residues and arithmetic realizability
