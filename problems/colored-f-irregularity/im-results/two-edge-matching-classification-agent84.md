@@ -24,7 +24,7 @@ The formula follows by summing degrees of x_(n+1-j),...,x_n (the last degree is 
     C(x_i)=D_(i+1)+1 (i<n),
     C(x_n)=D_n+n-1,
     C(y_(n+1))=D_(n-1)+n-2.
-For example x_i (i<n) has i+1 neighbors of degrees n-i,...,n,n-1; the corresponding sum is one smaller than for y_(i+1) since the latter's degrees are n-i+1,...,n+1 with the last decreased by one. Direct summation gives the displayed difference +1. For x_n the neighbors' degrees are 1,...,n; for y_(n+1) the neighbors' degrees are 2,...,n.
+For example x_i (i<n) has i+1 neighbors of degrees n-i+1,...,n,n-1; the corresponding sum is one smaller than for y_(i+1) since the latter's degrees are n-i+1,...,n+1 with the last decreased by one. Direct summation gives the displayed difference +1. For x_n the neighbors' degrees are 1,...,n; for y_(n+1) the neighbors' degrees are 2,...,n.
 
 D_1=M-n>0 and D_(j+1)-D_j=M-n-j-1>=M-2n>n-1 for n>=4. (The last strict inequality is equivalent to n(n-3)>0.) Thus different base ranks cannot collide after adding any offset between 0 and n-1. At one rank, the possible offsets 0,1,n-2 or 0,1,n-1 are distinct. All 2n+1 vertices have distinct positive copy degrees. D_1 grows quadratically with n.
 
