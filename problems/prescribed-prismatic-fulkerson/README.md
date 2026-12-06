@@ -1,6 +1,6 @@
 # Prescribed Fulkerson covers of prisms
 
-**Status:** literal negative candidate for MAIN QUESTION 1; full graph-model Lean proof; all even cycle lengths and odd 5–15 affirmative; stronger odd n>=17 question, independent reviews and priority pending. No verified count.
+**Status:** literal negative candidate for MAIN QUESTION 1; full graph-model Lean proof; all even cycle lengths and odd 5–15 affirmative; stronger unrestricted odd n>=17 question open; A67 independent mathematical/source ACCEPT, priority not cleared; second review pending. No verified count.
 
 ## Exact target
 
@@ -12,6 +12,10 @@
 
 For arbitrary odd n, extendibility iff the two cyclic orders on the common spoke labels admit five nonempty common odd-gap classes. At each cycle vertex the edge loads sum to 4, forcing all loads 2 by odd parity. Four labels with a perfect matching in each order suffice; a common edge can be deleted and a shorter cover lifted with one of five allowed colors. All even n admit the direct alternating cover, n=5 is five singleton classes, and the [exact C++ search](sims/PrismCensus.cpp) `b0590b9d42a614187600367d24c99315aee57a93` covers all residual orders through n=15 (3,583,538 cases at 15; independent literal vertex/edge incidence checks). The result is not a proof of the strengthened question for all n>=5.
 
+## New eight-label and three-singleton theorems (Agent67)
+
+[Independent review and companion proof](im-results/independent-review-and-paired-eight-agent67.md): all odd n>=9 admit a prescribed cover whenever some common eight-label set has a perfect matching in each induced cycle, including every M-alternating 16-cycle or union with eight spokes. Exact paired-order reduction and [Python checker](sims/paired_eight_agent67.py) PASS all 322,560 normalized signed configurations; fixed-support analogues at six and ten labels fail. Exact O(n^4) three-singleton completion test via residual 2-regular multigraph; O(n^2) sufficient alternating two-edge-path test via marked-component parity. New companion author-level, independent review and scoped priority pending.
+
 ## Review and next work
 
-Check source scope and the ambiguous Q2 partition convention; do not treat Q2 as an additional count. The parity obstruction is elementary and its novelty uncertain. Related [C12](https://doi.org/10.1002/jgt.22720), [C16](https://doi.org/10.1002/jgt.70097), [C20](https://github.com/fcescob/bf-c20), [C24](https://github.com/frjnn/bf-c24) results credited; compare exact prescribed vs unprescribed and class-1 vs class-2 scope. Seek independent A/B reviews and priority decision, and try unbounded common admissible partitions or a genuine n>=17 counterexample.
+A67 independently ACCEPTS the exact proof and source, replays the pinned Lean with standard axioms only, and audits the finite census. Q2 is not an additional count. Literal priority is not cleared: classical odd-cut parity and the 2015 Fulkerson triangle-contraction result directly imply the obstruction. Related [C12](https://doi.org/10.1002/jgt.22720), [C16](https://doi.org/10.1002/jgt.70097), [C20](https://github.com/fcescob/bf-c20), [C24](https://github.com/frjnn/bf-c24) results credited; compare exact prescribed vs unprescribed and class-1 vs class-2 scope. Seek second independent review and scoped priority decision; use the eight-label pruning and three-singleton criterion for unbounded arguments or a genuine n>=17 counterexample.
