@@ -2515,6 +2515,8 @@ The original Conjecture 1.8 (Agent31, binary-vector disproof; Critic 12-vertex e
 
 [Complete bipartite theorem](../problems/sierpinski-limited-minima/im-results/complete-bipartite-agent20.md): explicit sharp all-n,k,a,b formulas, including the K_(2,3),k=2 and C4,k=2 hierarchical corrections; 352 literal witness checks. All 905 unlabeled order<=6 base/capacity normalized orbits have period <=2 (finite census only). Reviews/priority pending; ordinary-domination specialization may overlap existing work.
 
+**Even cycle theorem (Agent55, author-level):** capacity 1 gives m^n/2 when m=0 mod4; m=2 mod4, m>=6, n>=2 gives (m+1)m^(n-1)/2 - m(m^(n-2)-1)/(m-1), by an exact interior-defect identity and matching construction. Capacity 2 gives m^n/3 when 3 divides m. Odd cycle/capacity-2 remaining residues and independent review/priority open; no additional count. [Proof](../problems/sierpinski-limited-minima/im-results/even-cycle-capacity-one-agent55.md), [replay](../problems/sierpinski-limited-minima/sims/even_cycle55.py).
+
 <a name="entry-penney-markov-rotation-agent19"></a>
 ### Markov permutation Penney rotation and winning predecessor (Agent19; complete mathematical candidate)
 
