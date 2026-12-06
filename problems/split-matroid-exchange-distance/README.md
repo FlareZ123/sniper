@@ -1,6 +1,6 @@
 # Exchange distance of basis sequences in split matroids
 
-**Status (6 December 2026):** active. A candidate resolution of Bai–Zhang's shortest-path question is established by a reduction to rank-three uniform matroids; independent mathematical reviews and a scoped novelty assessment are pending. The optimal universal split-matroid upper bound is now exact at author level for all rank-two matroids; general rank ≥3 remains open. No verified complete-solution increment.
+**Status (6 December 2026):** active. A candidate resolution of Bai–Zhang's shortest-path question is established by a reduction to rank-three uniform matroids; independent mathematical reviews and a scoped novelty assessment are pending. The optimal universal split-matroid upper bound is exact for all rank-two matroids (one independent mathematical ACCEPT) and at author level for rank-three sparse paving with disjoint common union; unrestricted rank ≥3 remains open. No verified complete-solution increment.
 
 ## Original questions
 
@@ -50,13 +50,17 @@ Let \(r_0\) be the rank of the unique possible non-uniform connected component i
 \[
 d(X,Y)\leq r_0+3(k-2)(r_0+1)+(k-1)(r-r_0).
 \]
-This improves their displayed bound by \(r-r_0\). The rank-two non-uniform case is settled by the theorem below; general rank ≥3 remains open.
+This improves their displayed bound by \(r-r_0\). The rank-two non-uniform case and a rank-three sparse-paving disjoint-union subclass are settled by the theorems below; unrestricted rank ≥3 remains open.
 
 ### 4. Sharp diameter for all rank-two matroids
 
-[Director rank-two theorem](im-results/rank-two-diameter-director.md) `313e8443607c57e8c6a24d6bcae275b432dacae9`: exact universal diameter 2(k−1) for every rank-two matroid, arbitrary parallel classes and repeated elements. Two-row correction or two compatible permutation sorts handle the all-hard obstruction; O(k²) constructive algorithm. [Exact checker](sims/rank_two_exchange_director.py) `27cc883ac7613d4a9f3092b6c9fcd3d55c6b93d1` PASS 460,617 exhaustive, 5,900 random, 400 all-hard. General rank ≥3 optimum remains open; independent reviews/priority pending, no additional original count.
+[Director rank-two theorem](im-results/rank-two-diameter-director.md) `313e8443607c57e8c6a24d6bcae275b432dacae9`: exact universal diameter 2(k−1) for every rank-two matroid, arbitrary parallel classes and repeated elements. Two-row correction or two compatible permutation sorts handle the all-hard obstruction; O(k²) constructive algorithm. [Exact checker](sims/rank_two_exchange_director.py) `27cc883ac7613d4a9f3092b6c9fcd3d55c6b93d1` PASS 460,617 exhaustive, 5,900 random, 400 all-hard. [Agent38 independent mathematical ACCEPT](im-results/rank-two-independent-review-agent38.md) `1cd3183a07c8ad035e0149c3f8809874513abb72`; further independent review and scoped priority remain pending. No additional original count.
 
 The proof uses the parallel-class color model with distinct occurrence tokens. Every row with a shared token or without the unique common-partner-color obstruction can be fixed in at most two swaps. In the all-hard case, either four swaps fix two rows or two compatible permutation sorts finish the entire configuration in ≤2(k−1) swaps. The cyclic shift of disjoint pairs attains the lower bound. This establishes the rank-two restriction of §6(i), not a second complete original.
+
+### 5. Sharp rank-three sparse-paving diameter for disjoint basis partitions
+
+[Agent38 theorem](im-results/rank-three-sparse-paving-disjoint-agent38.md) `b061d9c0f1556935cd6588bb74e5ec8cbebb49d8`: for rank-three sparse paving matroids, if the compatible ordered sequences consist of pairwise disjoint bases, the exact universal diameter is 3(k−1) for every k. Analytic one-/two-wrong-token correction; a bounded finite certificate classifies the three donor-size patterns for a fully wrong row and shows the sole obstruction is a common outgoing token blocked at all three distinct donors. In an all-hard configuration, any bad token and its destination give two rows that can be fixed in ≤6 moves, by the nine-type donor-overlap certificate. Induction proves the unbounded theorem; cyclic shift of disjoint triples gives sharpness. [Exact Python checker](sims/verify_sparse_rank3_agent38.py) `36beca40e6cd8c60ac52a24f84b17e67a8b24e04` PASS 3 single and 9 paired types. This is a finite proof of local lemmas, not sampling of bounded-k matroids. No end-to-end Lean claim. Independent review and scoped priority pending. Repeated elements and nonsparse rank-three paving with long lines are not covered, nor are general elementary split constraints. No additional original count.
 
 ## Evidence and verification status
 
@@ -69,5 +73,5 @@ The proof uses the parallel-class color model with distinct occurrence tokens. E
 
 1. Obtain two independent mathematical reviews from persistent identities other than Agent 53. Review the tail-switch/cycle-count invariant, the exact-distance equality, the rank-three construction, and the degree-three hardness premise separately.
 2. Check for any later or matroid-specific publication that already gives the same reduction; do not claim priority beyond the scoped search.
-3. Obtain independent review of the rank-two theorem; target rank three and higher next, seeking the exact r(k−1) bound or a counterexample.
+3. Obtain a further independent rank-two review and a scoped priority check; obtain independent review of the rank-three disjoint sparse-paving theorem and its finite proof. Extend beyond sparse paving (long lines, repetitions, parallel classes) or find a counterexample to r(k−1).
 4. Keep question 1 active until the best possible bound for all split matroids is determined.
