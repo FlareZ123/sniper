@@ -319,3 +319,25 @@ Reproduce with the library generated in section 7:
     /tmp/gcs_large < /tmp/gcs_lib12.txt
 
 Local run passed all 13 directions and exact core-support tests. This is a restricted structural theorem, not an unrestricted solution. Independent review and external novelty comparison remain outstanding.
+
+
+## 11. Separators that are a clique plus isolated vertices
+
+Suppose each separator is a disjoint union of a clique K_q and t isolated vertices (including the empty and independent cases). Its polynomial is p^q+t x. Therefore replacing it by K_q changes neither the projected residue (coordinates 0,2,3) nor the projected cost n-q-t-z_1. Every projected obstruction from Sections 3–9 still holds. In particular the sharp minima for bag caps 9,10,11 remain 235,49,46 respectively, cap 8 remains impossible, and cap 9 remains impossible if every separator has clique number at most seven. For bag cap 12 the projected certificates give N>=26; the following exact cost lift excludes N=26 as well, even with arbitrarily many isolated separator vertices.
+
+Only maximum clique number r=12 remains, since all other cases were already excluded by projected duals. Root at K12. Use the same quotient as Section 9: L=5037, D=(108,0,0,-2027), g=(-84,0,0,-289), M=55407 and projected slack budget 29926. For a nonroot bag B with private part A of size a, the actual cost is a. If a>=4, then a>=max(4,omega(B)-q), where q is the clique number of the separator (0 for an empty separator). Enumerate all (n,omega,residue) from the complete library, all q<=min(omega,n-1), and use that lower bound on actual cost. Artificially increase the separator's isolated count to n-q-max(4,omega-q) to achieve this lower bound, discarding negative counts. This preserves the projected residue and projected cost exactly. No realizability assertion is made for these relaxed columns.
+
+For a<=3, exhaustively enumerate the graph induced by A and the two multisets of neighbor masks in A, one for vertices of the clique part and one for the isolated part, with total size <=12-a. For each nonempty clique U of A, let d(U) and t(U) count the masks in the two multisets that contain U. Its contribution to C_B-C_S is
+
+    x^|U| [p^d(U) + t(U) x].
+
+Summing over nonempty cliques gives the exact increment, including all possible edges between A and S. This covers all small private cores, including empty clique or isolated portions.
+
+The checker verifies nonnegative slack for all columns. The shortest quotient path to the target has exactly the full budget 29926, with 397 positive-class arcs and 1253 popped states. Consequently every feasible solution must follow a shortest path using minimum-slack increments in its classes. There are 39 tight projected increments, with only two nonneutral ones: (-319,-837,-99) of actual cost at least 1, and (289,726,-84) of actual cost at least 4. Every other tight increment (0,e,0) has 0<=e<=11a for its certified lower cost a. Enumerate shortest paths in nondecreasing class order, and all their minimum-slack increment possibilities, retaining minimum lower cost for each projected increment. At each leaf solve the first and third target-coordinate equations for counts of the two nonneutral tight increments. The middle-coordinate deficit must then lie between zero and eleven times the remaining actual-cost budget. The checker exhausts 1,127,868 calls and 892,364 leaves with no feasible deficit. Thus no witness on at most 26 vertices exists with bag cap 12 and this larger separator class. All claims remain restricted, not an unrestricted solution.
+
+Replay with the complete library as before:
+
+    g++ -O3 -std=c++17 sims/golden_clique_isolates_separator_agent7.cpp -o /tmp/gcs_iso_check
+    /tmp/gcs_iso_check < /tmp/gcs_lib12.txt
+
+Local run passed.
