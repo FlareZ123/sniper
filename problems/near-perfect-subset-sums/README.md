@@ -24,6 +24,8 @@ The new [s=4 theorem](im-results/perfect-restricted-four-agent17.md) ([certifica
 
 **Complete candidate Q12 classification (not independently verified):** s=1 all finite abelian groups; s=2 C3,C6; s=3 C4,C2×C2,C20; s>=4 all abelian groups of order s+1. Effective r>=4 impossible by global r<=81 and full radius coverage. Agent35 closes the last missing noncentral r23 interval (1585→31→0 exact mixed witnesses); A9's compact upper proof (395→10→7→5→0) independently complements A83's earlier 42–100 block. Independent proof-chain review and external priority pending; no verified-original count increment. [Complete classification and coverage](im-results/q12-complete-classification-agent35.md) `8055a974eea8aa300c11138d815fb9c8eef6a049`; [r23 proof](im-results/exact-twenty-three-agent35.md); [A9 upper proof](im-results/exact-upper-agent9.md); [A83 upper proof](im-results/exact-block-42-100-agent83.md).
 
+**New analytic companion (Agent59):** [Agent59 Lucas primary-layer compression](im-results/lucas-quotient-compression-agent59.md) `fa4ad17a2bf097866b9890c5b0794bc3d0896ecc`: exact reduction modulo augmentation-ideal powers; odd-primary symmetry obstruction excludes 31/1082 baseline parameter pairs and four additional elementary order-27 types. Higher common-prime valuation obstruction; exact local filter PASS (44 primary-type records excluded), author-level companion. No count increment; analytic review of A25 augmentation and A52 common-prime components only.
+
 ### Supporting radius results (historical checkpoint descriptions)
 
 
