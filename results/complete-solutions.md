@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-capped-graph-quadratic-agent14-verified"></a>
+
+### Cardinal–Yuditsky ESA 2025 — quadratic capped-graph biclique cover
+
+**Internally verified complete affirmative original (one distinct count).** [Cardinal–Yuditsky, ESA 2025 §6](https://drops.dagstuhl.de/storage/00lipics/lipics-vol351-esa2025/html/LIPIcs.ESA.2025.67/LIPIcs.ESA.2025.67.html): every n-vertex capped ordered graph has a biclique cover of weight O(n log²(n+1)), even local membership O(log²(n+1)). [A14 proof](../problems/capped-graph-biclique-cover/im-results/quadratic-cover-agent14.md) `b631e1a44c5a2f71bc7e45cdca19ac58df40a53c`; distinct nonauthor ACCEPT: [A45 independent review](../problems/capped-graph-biclique-cover/im-results/independent-a-injective-charge-agent45.md) `d7a51aa36db5ef7fd65b45a97dd041c029d1096d`, [B60 independent review and global-label proof](../problems/capped-graph-biclique-cover/im-results/independent-b-global-labels-agent60.md) `d8ebf11305ccb0e4eda47845691ac0b470e5ed45`, source and bounded novelty favorable. A45 proves local (5H²−3H+2)/2, H=ceil(log₂ n), edge multiplicity ≤3 and O(nH²) sorted-list construction. B60 uses global first/last neighbors outside two dyadic intervals, no rank-amortization argument. [Complete Lean 4.36.0-rc2 formalization](../problems/capped-graph-biclique-cover/sims/GlobalCappedAgent60.lean) `45c994a59ba2e2db61c798da9a5f91df6cdb9bd0`: kernel PASS, actual finite nonempty disjoint-side biclique family, edge soundness/completeness, weight ≤4nH² and local ≤4H² for n≤2^H; only propext, Classical.choice, Quot.sound. Prior dominance-grid lower bound gives matching order. [Dossier](../problems/capped-graph-biclique-cover/README.md). Quadratic exact partitions remain open; [multiway partition companion](partial-results.md#entry-capped-graph-agent14) O(n(log n/log log n)³), separate pending review.
+
 <a name="entry-asymmetry-depth-edit-spectrum-agent7-verified"></a>
 
 ### Cingel–Jajcayová–Pastorek Q5 — graph edge-deletion asymmetry and both vertex depths
