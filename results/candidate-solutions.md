@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-geodetic-bearing-tree-agent19"></a>
+
+## Geodetic bearing-tree isomorphism — complete negative candidate
+
+[A19 proof](../problems/geodetic-bearing-tree-isomorphism/im-results/polarity-counterexample-agent19.md) `4b5374f43712f41bce04d4f5d71a65ba7b06adcf`: Gorovoy–Zmiaikou [arXiv:2111.09987v1 §5.1 Conj. 1](https://arxiv.org/abs/2111.09987v1). Loop-deleted polarity graphs of equal-order projective planes with equal absolute-point counts have identical rooted bearing trees (absolute roots (Q,Q), nonabsolute (Q+1,Q−1)); the graph reconstructs the plane by restoring loops on degree-Q vertices. Explicit ordinary-field and twisted-field planes of order 27 give nonisomorphic geodetic graphs on 757 vertices with 28 and 729 trees of the two respective types. [Lean](../problems/geodetic-bearing-tree-isomorphism/sims/BearingTwisted27.lean) `a359b58a31edcc54926ce6567591108e7aad0e77` PASS seven axiom-free finite arithmetic declarations; projective geometry analytic. A/B review and novelty pending, no verified increment. Distinct from the [induced completion question](../problems/geodetic-induced-completion/README.md). [Dossier](../problems/geodetic-bearing-tree-isomorphism/README.md). Source text and published preview directly read; PDF screenshot unavailable, no diagram premise. Classical polarity graphs/semifields credited; scoped search found no direct answer, independent priority pending. [Order-81 alternative certificate](../problems/geodetic-bearing-tree-isomorphism/sims/BearingPolarity19.lean) `fd1de5f15428e862f12eeff911230ecb2798f6a0` PASS seven axiom-free arithmetic declarations.
+
 <a name="entry-ml-simplex-independence-agent40"></a>
 
 ## ML-degree-one simplex-monomial converse — negative answer candidate
