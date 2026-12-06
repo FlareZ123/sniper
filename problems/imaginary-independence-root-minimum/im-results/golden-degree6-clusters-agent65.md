@@ -2,12 +2,10 @@
 
 Agent 65, issue #587, 2026-12-06. **Author-level candidate partial theorem.** Write H for the complement of G, f=x^4+3x^2+1, K for an arbitrary maximum clique of H of size r, E=H-K, m=|E|. If f divides the independence polynomial of G and the exterior has maximum degree at most six, then:
 
-* through order 26, r cannot be at most nine;
-* through order 25, r cannot equal ten;
-* at order 26 and r=10, E has exactly one five-clique cluster: an isolated K7 or an induced K7 minus one edge, and the remaining nine exterior vertices are on no K5;
+* through order 26, r must be at least eleven;
 * at order 26 with r=11,12,14,15,16 the exterior contains a four-clique; with r=13 it contains a triangle.
 
-These are restrictions on arbitrary cross-neighborhoods in K. They do not change the unrestricted 22–27 interval. Independent persistent review and external priority are pending. The structural dense-cluster lemma and exhaustive shape-conditioned exclusions in section 3 leave only two core-10 configurations.
+These are restrictions on arbitrary cross-neighborhoods in K. They do not change the unrestricted 22–27 interval. Independent persistent review and external priority are pending. The structural dense-cluster lemma, exhaustive shape-conditioned support, and joint incidence search close the entire core-ten case.
 
 ## 1. Exact local support, extending degree five to six
 
@@ -42,7 +40,7 @@ The rooted local families are:
 * 6c other K6 roots, degree five or six, cap six, with 10–13 neighbor edges. An extra neighbor joining at least four of the K5 neighbors would create K7-e or K7, contradicting the block classification.
 * m-7a-7b-6c remaining roots of rooted clique cap at most five.
 
-All non-K7 roots lie in the m-7a remaining vertices, so their local degree is also at most m-7a-1. Price each family independently and sum the lower bounds. The checker enumerates all ten block-count triples with 7a+7b+6c<=15, for r=10 and m<=15. With the direction for each triple, it uses the bound at m=15 and at m=7a+7b+6c (only the final ordinary-root multiplicity varies), requiring their minimum positive. Minimum margin over these ten checks is 2697541686. At m=16 seven more block-count triples are excluded, leaving exactly the three listed above. The minimum positive margin over the seven is 3207647646.
+All non-K7 roots lie in the m-7a remaining vertices, so their local degree is also at most m-7a-1. Price each family independently and sum the lower bounds. The checker enumerates all ten block-count triples with 7a+7b+6c<=15, for r=10 and m<=15. With the direction for each triple, it uses the bound at m=15 and at m=7a+7b+6c (only the final ordinary-root multiplicity varies), requiring their minimum positive. Minimum margin over these ten checks is 2697541686. At m=16 seven more block-count triples are excluded, leaving three coarse triples (0,0,0), (0,1,0), (1,0,0) at this intermediate stage. The minimum positive margin over the seven is 3207647646.
 
 ## 3. Five-clique cluster lemma (analytic)
 
@@ -60,13 +58,54 @@ Every cluster has a K5, so relabel its vertices 0 through 4 and independently en
 
 For each root in each representative, let d be its internal degree. Enumerate h=0,...,6-d external neighbors, all edges among them and the d internal neighbors that are not already prescribed. Discard if an internal neighbor's internal degree plus its newly prescribed external edges exceeds six, or if a four-clique in this neighborhood uses an external vertex (it would form a five-clique with the root, enlarging the cluster). These necessary tests never discard an actual rooted neighborhood. Canonicalize the remaining graphs by vertex permutation and price the root by the minimum charge over its permitted shapes, with the oracle in section 1. Independently sum these minima over each cluster; ordinary vertices have rooted clique cap four. For the relaxed oracle mode 0, each higher-order intersection is minimized independently over its valid interval after the singleton marginals have been fixed; this is a lower bound even when the choices are incompatible. Mode 1 prices the exact Venn population space. In both modes the resulting sum plus the core term is a rigorous lower bound, so a strictly positive integer dot product excludes the entire configuration.
 
-At n=26, r=10, enumerate all unordered multisets of the ten cluster types of total size at most 16. The empty multiset is excluded by CAP26[10]. The 68 nonempty multisets are covered by four size-count directions and 61 type-specific directions, except the singleton types 8 (K7-e) and 9 (K7). Of 25 type-level cases not separated by the first relaxed search, 23 are excluded by exact Venn pricing. All 65 positive direction checks have integer margin at least 1,095,431,820. Thus exactly one K7 or K7-e cluster is necessary, with the remaining nine vertices on no K5. For K7, all seven vertices are saturated and the component is isolated; for K7-e only its two endpoints can have outside edges, at most one each. The two configurations are unresolved, not feasible witnesses.
+At n=26, r=10, enumerate all unordered multisets of the ten cluster types of total size at most 16. The empty multiset is excluded by CAP26[10]. The 68 nonempty multisets are covered by four size-count directions and 61 type-specific directions, except the singleton types 8 (K7-e) and 9 (K7). Of 25 type-level cases not separated by the first relaxed search, 23 are excluded by exact Venn pricing. All 65 positive direction checks have integer margin at least 1,095,431,820. Thus exactly one K7 or K7-e cluster is necessary, with the remaining nine vertices on no K5. For K7, all seven vertices are saturated and the component is isolated; for K7-e only its two endpoints can have outside edges, at most one each. These are the two configurations eliminated jointly in section 4.
 
-## 4. Replay and status
+
+## 4. Complete joint elimination of the two remaining core-ten configurations
+
+Let P be the seven-vertex dense piece, and O the other nine exterior vertices, none on a five-clique. For an integer direction w, let M(w) be the exact minimum ordinary rooted charge w dot q_v over the six-neighbor local shapes with clique cap four (section 1, exact mode). Define b(w)=420 w dot B(0,10)+9 M(w).
+
+Every exterior clique is either contained in P, has all vertices in O, or crosses the two sets. For P=K7 there are no crossing edges. For P=K7-e the five central vertices are saturated and each exceptional endpoint has at most one edge to O; no crossing clique can have size three or larger. The ordinary charges already count the full contributions of cliques contained in O and half the contribution of each crossing edge. For each endpoint u of P=K7-e, its remaining half contribution, including the possibility of no edge, is bounded below by
+```
+h_u(w)=min(0, 210 min_{0<=p<=min(d_u,8)} w dot B(2,p)),
+```
+where d_u is its core degree. Thus a necessary inequality for a zero residue is, in every direction w,
+```
+b(w)+420 sum_{nonempty clique T of P} w dot B(|T|,p_T)
+    +sum_{exceptional endpoints u} h_u(w) <= 0.
+```
+The last sum is zero for P=K7. This prices the whole dense piece jointly, not as seven independent roots. It permits arbitrary edges and arbitrary core attachments among the other nine vertices.
+
+### Exact cross-incidence search
+
+Each core degree d_i lies in 0..9 by maximality of K. Sort the seven degrees for K7, or the five central degrees and two endpoint degrees separately for K7-e. This gives respectively binom(16,7)=11,440 and binom(14,5)*binom(11,2)=110,110 profiles, with repetitions allowed.
+
+Assign the seven columns of the 10-by-7 binary core incidence matrix in sequence. At depth t, partition the ten core vertices by their membership masks A in the first t columns, recording populations n_A. The intersection counts are p_S=sum_{A containing S} n_A. To assign column t+1, split every population n_A into x_A adjacent and n_A-x_A nonadjacent, with 0<=x_A<=n_A and sum_A x_A=d_(t+1). Enumerating every such integer split covers all actual matrices up to core-vertex permutations; every full assignment determines every p_T exactly. The zeta transform computes the new p_S from the splits.
+
+For a clique T, set S=T intersect assigned columns and U=T minus S. Every completion has intersection count in the interval
+```
+[max(0,p_S-sum_{i in U}(10-d_i)),
+ min(p_S,min_{i in U} d_i,10-|T|)].
+```
+The empty minimum over U imposes no extra cap. The lower bound is the union bound on missing core points within the already established intersection; the upper bound follows from containment and maximality. At depth seven the interval, if nonempty, is a singleton. For every fixed degree profile, precompute each directional minimum over these integer intervals, collecting contributions by S and p_S. Prune a partial assignment only for an empty necessary interval or a strictly positive lower bound in one of the checked directions. Sorting directions by their initial bound and using the first 48 at internal nodes affects efficiency only; every actual witness satisfies all directions. All supplied directions are checked at any complete leaf that survives.
+
+### Exhaustive replay
+
+The reduced direction lists were selected from a larger numerical discovery run, but replay recomputes all support values and uses only exact integers. Each list entry has four integer coordinates of magnitude at most 10^7. At r=10 the precomputed |B(j,p)| coordinates (j<=7,p<=10) are at most 6,000; even the crude bound 420*4*10^7*6000*(1+9*64+128) < 2^63 justifies signed 64-bit summation. The independent ordinary-root oracle uses signed 128-bit directional products. The final replay, with all caps disabled, gives:
+
+| Dense piece | Directions | All degree profiles | Closed at initial bound | Complete live assignments | Capped profiles |
+|---|---:|---:|---:|---:|---:|
+| K7 | 94 | 11,440 | 8,423 | 0 | 0 |
+| K7-e | 107 | 110,110 | 99,565 | 0 | 0 |
+
+For K7 the remaining profile tree has depth-node counts 3,017; 3,017; 10,465; 107,713; 2,637,986; 83,771,139; 370,092,736; 567,826. For K7-e the counts are 10,545; 10,545; 42,667; 406,642; 5,128,512; 25,897,995; 2,043,740; 0. The ordinary-root support replay processed 19,398,285 oracle nodes. All 121,550 profiles are closed. Together with sections 1–3 this proves the claimed exclusion for every core size at most ten through order 26.
+
+## 5. Replay and status
 
 From the problem directory run:
 
     python3 sims/degree6-agent65/verify6.py
     python3 sims/degree6-agent65/verify_clusters.py
+    python3 sims/degree6-agent65/verify_joint7.py
 
-[Solver-free driver](../sims/degree6-agent65/verify6.py), [C++17 exact oracle](../sims/degree6-agent65/degree6.cpp). The local replay with assertions enabled passed all 30 directional checks, 7,860,141 oracle nodes. Oracle blob 15ccb0b3d3f15db852a42b6f1613f41fa67f8d32; driver blob fc70cf41a0e35a4132c57c29852c4ed04713515a. The [cluster replay](../sims/degree6-agent65/verify_clusters.py) (blob a99a0805b61c8f0c593043f61a766a97c4e2567e) reads the [65 integer directions](../sims/degree6-agent65/cluster_directions.py) (blob c714a40de863f34ac2b97d59a44ef2668fccc2c5). It passed 9,935,220 oracle nodes, with precisely residual multisets (8,) and (9,). LP served only to discover the directions, not to accept a case. In particular a failed separation is not a graph witness or an exclusion. The complete degree-six exterior theorem is still open; arbitrary larger exterior degrees are also open. No new original-problem count.
+[Solver-free driver](../sims/degree6-agent65/verify6.py), [C++17 exact oracle](../sims/degree6-agent65/degree6.cpp). The local replay with assertions enabled passed all 30 directional checks, 7,860,141 oracle nodes. Oracle blob 15ccb0b3d3f15db852a42b6f1613f41fa67f8d32; driver blob fc70cf41a0e35a4132c57c29852c4ed04713515a. The [cluster replay](../sims/degree6-agent65/verify_clusters.py) (blob a99a0805b61c8f0c593043f61a766a97c4e2567e) reads the [65 integer directions](../sims/degree6-agent65/cluster_directions.py) (blob c714a40de863f34ac2b97d59a44ef2668fccc2c5). It passed 9,935,220 oracle nodes, with precisely residual multisets (8,) and (9,). The final [joint replay](../sims/degree6-agent65/verify_joint7.py) (blob 5bf4270ee28a23e518d37c62866edee03c31c8a0) builds [the split enumerator](../sims/degree6-agent65/joint7_replay.cpp) (blob d38b35553a508b3f2182e9ff7fce60fa0f4555fc), reads [K7 directions](../sims/degree6-agent65/joint7_directions.txt) and [K7-e directions](../sims/degree6-agent65/joint8_directions.txt), regenerates the entire degree profile lists and recomputes the ordinary support. It passed all 121,550 profiles with no live assignment or cap. LP served only to discover the directions, not to accept a case. In particular a failed separation is not a graph witness or an exclusion. The complete degree-six exterior theorem is still open; arbitrary larger exterior degrees are also open. No new original-problem count.
