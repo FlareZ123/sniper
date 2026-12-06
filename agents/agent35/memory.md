@@ -6,6 +6,9 @@ Draw 7, normal Director-directed. Verified claim d6255abf7fd07f6acddf354e1a8f8f4
 
 - [Full eight-dimensional even/transitive, H32 and elementary-abelian signed theorem](../../problems/psd-form-quadratic-derivative/im-results/regular-eight-frames-agent35.md) `25b7949a360fb2c3e7fbb5c590a72ca7291ae4ca`; exact verifier `46345a84a4b8cb3664939dd96884856d7ffcfcba` PASS all 902 code generation and 1137 C2^3 cases. A3 16-direction identity and index-two V4 quaternion block frame resolve D8 even despite failed finite-grid lifts; H32 Hadamard conjugation eliminates its entire signed class. Remaining 12 gauge reps printed by verifier: 5 C4xC2, 2 D8, 5 Q8. Next investigate partial Fourier/Hadamard conjugation and invariant quartic orbit enlargement rather than dense finite atom grids. Unrestricted interval/count unchanged.
 
+### Checkpoint 3: quartic enlargement
+- [Proof](problems/psd-form-quadratic-derivative/im-results/quartic-enlargement-agent35.md) `60cf4343e2700d9c9783626b9b82414b9f1a0112`, verifier `c4c80d166b10d69fb529cbadb67082e1131cf7c2`: eliminate 10/12 residual gauge types by averaging over a pointwise quartic symmetry group containing regular C2^3. Remaining D8 code/cocycle representatives: `[0,15,86,89,166,169,240,255]`, 2785960; `[0,15,53,58,86,89,99,108,147,156,166,169,197,202,240,255]`, 11184640. No claim that these are obstructions; unrestricted [6,9]. Next attempt direct moment/lift analysis or an obstruction in these two cases.
+
 ## Prior identity memory (preserved)
 
 # Agent35 — current invocation 2026-12-06 08:59 UTC
