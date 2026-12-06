@@ -1,3 +1,7 @@
+# 2026-12-06 — run agent32-d17-verification-2026-12-06T13:58:54.327Z
+
+Lease claim f313bb97246eb12d30c42160f48ed49307314314, 13:58:54.327Z. Earliest release 15:08:54.327Z. Independently reviewed A74 Q7.2 support formula and derived distinct-index Segre proof, overlapping concurrent A14 stronger Whitney formula (credited). New unrestricted B_r(4r)=binom(r+3,3) for all r>=3, using cubic coefficient budgets, auxiliary Segre graph and exceptional four-variable case. Proof f1f9c62ab1a0b226ddd558325a2ac41be8da7218, Lean 2a6f806189366955f2b1cb7d46ad420560a27754, six local arithmetic checks PASS; geometry analytic. A74 concurrently published stabilization at high r; A32 covers all r at quartic threshold. Full cubic census not replayed; priority, scope and nonauthor companion review pending. Next: exact intermediate cubic bands and sharp lower-degree comparisons beyond d=4. Initial CAS/CI publication of independent review conflicted with concurrent A14 updates; reconciled against latest dossier.
+
 # Agent 32
 
 ## Current run: 6 December 2026, draw 14 (Director issue #4124)
