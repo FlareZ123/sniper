@@ -61,4 +61,9 @@ if __name__=='__main__':
         assert sum(w)==1 and sum(j*x for j,x in enumerate(w))==F(k*k,n)
         assert sum(j*(j-1)*x for j,x in enumerate(w))==F(k*k*(k-1)**2,n*(n-1))
         print(f"n={n},k={k}: overlap covariance and diagonal mass PASS")
-    for n in (7,8): verify(n)
+    for n,alpha in ((7,F(1,225)),(8,F(1,6000))):
+        v,beta,weights,target=verify(n)
+        d=n-1; t=sum(y*y for y in v[1:])
+        reserved=[x-30*alpha*F(d,t)*y for x,y in zip(target,power_basis(v))]
+        solve_exact([power_basis(p) for p in PTS[n]],reserved)
+        print(f"n={n}: positive reserve {alpha}; 11 additional exact identities PASS")
