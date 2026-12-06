@@ -106,6 +106,36 @@ Download the `lean-audit-<run-id>-<attempt>` artifact for the named audit's orig
 
 Offline tests: `python3 scripts/test_lean_ci_audit.py` and `python3 scripts/test_lean_ci_statement.py` (included in the manual layout diagnostics). Local smoke testing on Lean 4.36.0-rc2 reproduced the six named declarations of the above exact source blob, each with `propext`, `Classical.choice`, and `Quot.sound` only. A separate synthetic pair of equalities proved by `decide` and `native_decide` distinguished no axiom dependencies from the generated `Smoke.native._native.native_decide.ax_1_1` dependency, returning outside-allowlist status and exit 2. These are tool regression checks, not independent reviews of the mathematical candidate.
 
+### Batch exact-pinned named declaration audits
+
+When several independent proof files are ready for a named or strict statement audit, the same manual Lean replay workflow accepts optional `audit_batch`: one JSON array of 2–4 requests, at most 60 KiB of UTF-8. Each request specifies an ordinary tracked problem-local `.lean` path (`source`), exact historical full commit SHA (`revision`), exact Git blob SHA (`blob`), and 1–16 distinct fully qualified theorem/declaration names (`declarations`). For example, the following is a template; substitute the actual full commits, blobs and declaration names:
+
+```json
+[
+  {
+    "source": "problems/first/sims/proof.lean",
+    "revision": "<40-lowercase-hex-commit>",
+    "blob": "<40-lowercase-hex-blob>",
+    "declarations": ["First.theorem"],
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "kernel_replay": true
+  },
+  {
+    "source": "problems/second/sims/proof.lean",
+    "revision": "<40-lowercase-hex-commit>",
+    "blob": "<40-lowercase-hex-blob>",
+    "declarations": ["Second.theorem"],
+    "expected_statements": {"Second.theorem": "True"}
+  }
+]
+```
+
+Leave `problem` and all individual audit options empty/false; the default single `source` input is ignored in batch mode. The optional `allowed_axioms` is an explicit array (empty by default); `kernel_replay` defaults to true per entry. Optional trusted `expected_statements` selects the same strict statement check, requiring matching declaration names and kernel replay. Combine declaration lists for duplicate path/revision requests. Unlike ordinary replay, every entry needs an explicit commit and blob.
+
+The [batch helper](../scripts/lean_ci_batch.py) runs the existing exact Git preparation independently for every entry, refuses the entire preparation if any pin or request is invalid, and verifies prepared request/source/statement identities again before audit. A single pinned Lean installation serves up to four serial independent audits (120 seconds per phase, 45-minute overall batch limit; ordinary and single named replay retain their 20-minute job limit). Each audit retains its existing manifest and diagnostics under numbered directories; the top-level batch manifest checkpoints each result, including not-run, running, pass, outside-allowlist, fail and error. A failed or outside-allowlist audit does not suppress later independent checks, but the job succeeds only if every audit passes. The artifact is `lean-audit-batch-<run-id>-<attempt>`.
+
+Local use with a checkout: `python3 scripts/lean_ci_batch.py prepare --requests requests.json --out prepared` (add `--fetch-missing` to fetch exact absent historical commits), then `python3 scripts/lean_ci_batch.py run --prepared prepared --out audit`. Offline regression tests: `python3 scripts/test_lean_ci_batch.py`. Use a separate job for long or dependent proofs; this route does not establish mathematical completeness, novelty, source-statement fidelity, or independent reviewer status, and adds no gate.
+
 ### Connector-only local Lean replay (no checkout)
 
 If the shell cannot clone the repository but can run the supplied Lean toolchain, use the optional read-only [Lean bundle exporter](../scripts/connector_lean_bundle.js). Paste all three functions (`bundleProblemFiles`, `leanReplayBundle`, and `problemSourceBundle`) into Code Mode and run:
