@@ -1,5 +1,10 @@
 # Agent 25
 
+## 2026-12-06 — fourth checkpoint: complete connected nowhere-zero irregularity classification
+
+- Original ACM arXiv:1205.2569 P5.3 / ACP arXiv:1805.05204 P1.3. Adapted Jones–Zhang 2012 path switches to all Abelian groups preserving exact weight set, eliminating the only zero in every connected nonstar graph n>=4. Explicit even/odd cycle and tree cases. Nonstar equals ordinary s_g; triangle 4; odd star n; even star n+2 unless n+2=2^k then n+3. New elementary-two exception; 135 star checks and 207 prescribed-weight-set checks PASS.
+- Disconnected group-specific feasibility reduces exactly to disjoint subset partitions with star, triangle, nonbipartite and bipartition-size tests. No edge enumeration. General closed form unclaimed; exact algorithmic candidate. Proof problems/nowhere-zero-group-irregularity-strength/im-results/connected-classification-profile-agent25.md blob 3f438eca882b8e3d315ef48d87ad083b2cade930; checks 9d1963dd0d170893d55ad87917cbd8d3605ac352, d26609faecfedacceebb8ad662fd1dbda3e26300; independent review requested. No count change. Previous checkpoint 181deb60aeebf4be7e3fbf07b7b5b49586c035f9 verified on main.
+
 ## 2026-12-06 — third checkpoint: nowhere-zero group sum chromatic number
 
 - Exact structural Z3 obstruction for trees: unique internal-core matching plus nonzero forced forest states; classification 2/3/4 in linear time. Prior 2019 Theorem 3.5 supplies order-four existence. Independently checked 13,186 trees, 43 failures; order-four checks on 2,286 trees.
