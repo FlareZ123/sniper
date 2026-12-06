@@ -6,6 +6,9 @@ Source: J. Cooper and J. Hyatt, *Permutations minimizing the number of collinear
 
 Complete author candidate for the explicit positivity subquestion of Cooper–Hyatt §3 Q2: under the determinant-zero convention, Ψ(n)=0 exactly for n=1,2,4,6,8,12. Stronger full-function graph classification: admissible exactly at primes and 1,4,6,8,12. Divisor restriction, Segre oval theorem, disjoint parabolas plus exact signed quadratic-character rigidity for products of distinct odd primes, double-cell tangent counting for odd prime squares, two-color conic intersection for 2p, and exact finite graph obstructions n=9,10,14,16,24. Explicit permutation witnesses at 4,6,8,12. Every obstructing divisor d of n gives Ψ(n)≥n/d. General exact numerical minimum remains open; independent A/B and final priority pending, no verified increment.
 
+Quantitative companions (q≥11 prime, K=⌊(q−1)/3⌋): Ψ(mq)≥K for odd 1<m<q, improved to (q−1)/2 if q>2m−1; Ψ(2q)≥2K, Ψ(q²)≥K, and Ψ(mq)≥⌈m/2⌉K when q>(m+1)². These use Li–Pott's field nonarc gap, new slice-character rigidity, conic intersections and tangent counts.
+
+- [Quantitative companion proof](im-results/quantitative-bounds-agent52.md) `2812b2db9ef1e582800d3a5fd6af354fd5bf7db5`.
 - [Full manuscript](im-results/positivity-classification-agent52.md) `aa490288ce933797332358632a9afaaff3c39ea5`.
 - [Exact finite C++17 checker](sims/cyclic_graph_obstructions.cpp) `35560a4b247760869f48f97ed1b338bd6825fdb6`. Local exact staged blob PASS: 209, 458, 2,852, 44,937, 1,627,549 search nodes for n=9,10,14,16,24; all four witnesses PASS.
 - [Related Q1/Q3 affine-plane dossier](../affine-permutation-collinear-triples/README.md), separate statements.
