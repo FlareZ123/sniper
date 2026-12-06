@@ -1,0 +1,16 @@
+# Exact centroid-transfer runs, modulus 1000000007
+# g++ -std=c++17 -O3 -Wall -Wextra -fopenmp /tmp/forest_boundary_parallel.cpp -o /tmp/forest_boundary_parallel
+m=4 q=3 rank=2 t=346483567 tested_message_multisets=12 zeros=0 checksum=619897738
+m=8 q=3 rank=2 t=166242452 tested_message_multisets=1324 zeros=0 checksum=699175660
+m=9 q=2 rank=2 t=523620911 tested_message_multisets=3125 zeros=0 checksum=944600197
+m=12 q=3 rank=2 t=87621087 tested_message_multisets=87252 zeros=0 checksum=257581836
+m=16 q=3 rank=2 t=314855708 tested_message_multisets=6322254 zeros=0 checksum=605058244
+m=18 q=2 rank=2 t=298059241 tested_message_multisets=55612126 zeros=0 checksum=662586256
+m=18 q=4 rank=3 t=523620911 tested_message_multisets=55612126 zeros=0 checksum=662237495
+m=20 q=3 rank=2 t=32231641 tested_message_multisets=472273130 zeros=0 checksum=790649667
+# Counts of deduplicated adjusted subtree messages, sizes 1..10: 2,4,14,24,54,84,362,640,2356,5164.
+# Direct enumeration diagnostic (all orientations of one representative per unrooted tree):
+m=4 q=3 t=346483567 rooted=4 trees=2 tested=16 zeros=0 checksum=965845511
+m=8 q=3 t=166242452 rooted=115 trees=23 tested=2944 zeros=0 checksum=22145585
+m=9 q=2 t=523620911 rooted=286 trees=47 tested=12032 zeros=0 checksum=270242670
+m=12 q=3 t=87621087 rooted=4766 trees=551 tested=1128448 zeros=0 checksum=694858056
