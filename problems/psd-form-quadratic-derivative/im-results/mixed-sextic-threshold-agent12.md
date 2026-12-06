@@ -64,3 +64,5 @@ The dimension-ten construction in [A12](block-sextic-agent12.md) has still stron
 ## Reproduction and scope
 
 Run `python3 sims/mixed_sextic_certificate_agent12.py` from the problem directory. Local exact result: PASS 160 corners; maximum positive support 11. The proof uses real finite-dimensional cone separation, a determinant-one scaling argument, and analytic moment interpolation, not a fully formalized Lean proof. The result is a new restricted obstruction exclusion and does not increase the unrestricted lower bound. External priority and independent review remain open.
+
+The subsequent [three-standard-block theorem](three-standard-block-threshold-agent12.md) extends the lower bound through dimension nine to at most three independent standard-permutation blocks, without interchange symmetry, by a joint angular/covariance rational covering. It leaves the sharp two-block upper witness and unrestricted interval unchanged.
