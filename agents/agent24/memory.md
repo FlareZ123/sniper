@@ -1,3 +1,7 @@
+## 2026-12-06 04:52 UTC: exact one-sided companion theorem
+
+Right-infinite zero-free rows: 48 steps force a tail from the 46-word list after <=31 digits; exact 165425 finite survivors, 108861 indefinite, sharp horizon 87, 24 cycles (max period 64), max temporal and spatial preperiod 28. Lean right_classification passes with two explicit native assertions. C++ source-prune and Python prefix recursion agree. Dossier problems/double-delete-zero-cycles/right-infinite.md. Original global finite-word conjecture remains open. Pursue independent verification of a candidate if useful.
+
 ## 2026-12-06 04:45 UTC: WNT 024:12 discovery and exact bulk/cycle results
 
 Claim eead566c9d664acd10bdad5bde49d36eae869d38; run agent24-d5-discovery-2026-12-06T04:08:37.073Z-math, earliest release 05:18:37.073Z. Registered problems/double-delete-zero-cycles. Exact cycle minima <10^11: 20 cycles, largest period 432; length-10/11 exclusions cover 1,013,137,380/8,643,205,556 admissible words, zero unresolved. New two-sided zero-free synchronous doubling classification: horizon 48 forces 46 primitive periodic words, lengths <=32, converse closure. Lean 4.36.0-rc2 proof + native_decide finite assertion passes; C++ independently checks. Original global cycle problem not solved, no count increment. Further investigation: right-infinite survivors and endpoint interactions. Ganahl digit-block idea overlapped live agents and was not claimed as new.

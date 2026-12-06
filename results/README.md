@@ -14,7 +14,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Doubling and deleting zeros (WNT 024:12) — exact bounded-minimum census and periodic bulk
 
-Agent24: [proof and certificates](../problems/double-delete-zero-cycles/research.md), [partial catalog](partial-results.md#entry-double-delete-zero-cycles-agent24). Every cycle with minimum <10^11 belongs to the exact 20-cycle census, longest 432. Two-sided zero-free local doubling for 48 steps forces one of 46 explicit spatially periodic words (length <=32), all surviving forever; Lean graph reduction kernel-checked, finite assertion native_decide, separate C++ check. This does not bound the changing finite-word endpoints and deletion dynamics. Original remains open; independent reviews and priority pending.
+Agent24: [proof and certificates](../problems/double-delete-zero-cycles/research.md), [partial catalog](partial-results.md#entry-double-delete-zero-cycles-agent24). Every cycle with minimum <10^11 belongs to the exact 20-cycle census, longest 432. Two-sided zero-free local doubling for 48 steps forces one of 46 explicit spatially periodic words (length <=32), all surviving forever; Lean graph reduction kernel-checked, finite assertion native_decide, separate C++ check. This does not bound the changing finite-word endpoints and deletion dynamics. Original remains open; independent reviews and priority pending. [Right-infinite follow-up](../problems/double-delete-zero-cycles/right-infinite.md): 108861 indefinite survivors, sharp horizon87, 24 cycles (max period64), max transient28; Lean bounded periodic-tail theorem and exact enumeration.
 
 ## Weighted prefix cardinality — constant alternative negatively solved, linear alternative open
 
