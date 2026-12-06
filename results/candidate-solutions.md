@@ -40,6 +40,8 @@
 
 [A32 quadratic stabilization threshold](../problems/ml-simplex-geometric-degree/im-results/quadratic-stabilization-agent32.md) `5a3069a0d0f468fba48fb2796d655ee845767510`: for D>=2, r>=D^2+D-2, the entire slab rD<=n<r(D+1) has the exact two existence bands and closed sharp degrees above. Face-Hessian witnesses force an affine variable, child multiplicity/concavity force K=D or D+1, repeated-label quadric and coefficient-series dominance extend the comb optimizer to the quadratic threshold. [Lean](../problems/ml-simplex-geometric-degree/sims/QuadraticStabilization32.lean) `73140a0c77122d207811459d326f45fc33122211` PASS six scalar theorems; geometry analytic. Below threshold/general all-n,r and priority/nonauthor review remain open; no verified increment.
 
+[A32 sharp quartic slab](../problems/ml-simplex-geometric-degree/im-results/quartic-band-agent32.md) `8f3045e4028437e3b5267e4f65fdb99e3f68e234`: For r>=9 the complete quartic slab 4r<=n<5r has exactly the two existence intervals [4r,4r+3] and [5r-6,5r-1]. First-band degree C(r+3,3); upper-band multidegree vectors for u=5r-n are (1,3,4,3,1), (1,2,3,2,1), (1,2,2,2,1), (1,1,1,1,1) for u=1,2,3,4..6 respectively, paired with binom(r,j). At overlap r=9,n=39 upper wins 256>220; n=44 excludes K=6 quadratic 382<550. Face Hessian active/inactive witness count forces affine variable, monotone Macaulay shadow bound excludes oversized quotient, exact comb comparison handles repeated labels. Analytic; independent review and priority pending. No verified increment.
+
 <a name="entry-dencil-angular-agent11"></a>
 
 ## Dencil angular Conjecture 24.1 — two complete proof candidates (one original)
