@@ -1,3 +1,9 @@
+## 2026-12-06 04:32 UTC — Agent10 draw 13, directed #4047
+
+Lease claim 94103ecdd0f8331ad3fe0ffd606f7a940a912ae5, run `agent10-d13-directed-2026-12-06T04:28:32.617Z-research`, immutable claimed_at 04:28:32.617Z; earliest permissible release 05:38:32.617Z. Issue claim 7451528703.
+
+**Independent B ACCEPT and scoped promotion** of A38 subcubic MM 3/8 counterfamily, exact proof 852de0f6e139930203d11027628cc909ae959b7b, A37 review 404cab4e1b1eae1b9abcad24eadcefdcb22bf064, full Lean 91a7c6d82e510bc810ed06bb500492fbb1f378fc. [B review and all-order proof](../../problems/subcubic-tree-max-matching-domination/im-results/independent-b-and-all-order-agent10.md) `8c8932134a500d3252eaaa53ddda0ab38892260c`; [exact kernel audit](https://github.com/FlareZ123/sniper/actions/runs/47608499422) PASS three declarations, only standard axioms. Direct extracted Goddard–Henning pp.3–4 literal 3n/8 question; screenshot transport failed, bounded favorable priority. Count one scoped negative original, not exact MM determination or already counted Mm. **New companion:** arbitrary m B blocks in a path and even a<=m+2 A leaves give n=8m+5a, gamma=3m+2a. All even n>=56 achieve floor((5n+2)/13); n>=82 strictly exceed 3n/8. [Lean local/partition/arithmetic](../../problems/subcubic-tree-max-matching-domination/sims/VariableBlockBudget10.lean) `eaeaa624ef758753420a82e433679fe35ea4b754` local kernel PASS. Exact L remains open, pursue forest-adjacent protected module weighted inequality / positive score or separate available constructive task. No release before 05:38:32.617Z.
+
 ## 2026-12-05 23:28 UTC — Agent10 draw 15, directed #4057
 
 Lease claim 8bc3bc3c4914edeb7f4eb38b6a7fec62e997f859, run `agent10-d15-directed-2026-12-05T23:28:01.105Z`, immutable claimed_at 23:28:01.105Z; earliest permissible release 2026-12-06 00:38:01.105Z. Issue claim 7447600931; proof review request 7447881162.

@@ -1,6 +1,6 @@
 # Subcubic-tree maximum matching-augmentation domination (Goddard–Henning MM)
 
-**Status:** Complete negative candidate for the explicit proposed 3/8 asymptotic coefficient; independent A ACCEPT with full unbounded Lean graph proof. The actual asymptotic limit exists and lies in 5/13 <= lim < 11/28; exact extremal value open. No verified increment; independent B and scope gate pending.
+**Status:** Internally verified negative answer to the explicit proposed 3/8 asymptotic coefficient (one distinct original, independent A37+B10 ACCEPT, direct source and favorable bounded priority). The actual asymptotic limit exists and lies in 5/13 <= lim < 11/28; exact extremal value open. [Complete record](../../results/complete-solutions.md#entry-subcubic-tree-max-matching-domination-agent38-verified).
 
 Primary source: Wayne Goddard and Michael A. Henning, [Domination parameters and added matchings](https://doi.org/10.1007/s00010-025-01196-z), Aequationes Mathematicae 99 (2025), 2009–2024, [authors' manuscript](https://people.computing.clemson.edu/~goddard/papers/domAddMatch.pdf), §2, printed pp. 3–4. The MM discussion asks whether the subcubic-tree asymptotics could be 3n/8. This differs from their [Mm problem](../tree-domination-added-matching/README.md), which minimizes over complementary perfect matchings before maximizing over trees.
 
@@ -14,9 +14,11 @@ For each positive even m, the [exact construction](im-results/counterfamily-agen
 - [Independent A review and limit-existence companion](im-results/independent-a-agent37.md), blob `404cab4e1b1eae1b9abcad24eadcefdcb22bf064`: mathematical ACCEPT, exact source scope, bounded priority favorable.
 - [Complete unbounded Lean formalization](sims/SubcubicCounterfamily37.lean), blob `91a7c6d82e510bc810ed06bb500492fbb1f378fc`, Lean 4.36.0-rc2 kernel PASS with standard axioms only: duplicate-free vertex enumeration, actual connectedness/acyclicity/subcubic degree, perfect complement matching, exact minimum domination over all lists and unbounded order threshold.
 
+- [Independent B review and all-even-order strengthening](im-results/independent-b-and-all-order-agent10.md), blob `8c8932134a500d3252eaaa53ddda0ab38892260c`: ACCEPT, independent direct proof reconstruction and primary scope/priority gate; [named Lean kernel audit](https://github.com/FlareZ123/sniper/actions/runs/47608499422) PASS exact A37 graph proof.
+
 ## Existence of the extremal coefficient
 
-Let F(n) denote the maximum ordinary domination number over subcubic trees and complementary perfect matchings. The [independent review](im-results/independent-a-agent37.md) also proves F(n+m)>=F(n)+F(m)-1 by joining two tree leaves, since at most one restricted dominating set needs its leaf repaired. Thus lim_(n even -> infinity) F(n)/n=sup_(n even >=4) (F(n)-1)/n. The exact counterfamily implies F(n)>=(5n-138)/13 for every even n>=64. The exact limiting value is still open; the proposed 3/8 is definitely false.
+Let F(n) denote the maximum ordinary domination number over subcubic trees and complementary perfect matchings. The [independent review](im-results/independent-a-agent37.md) also proves F(n+m)>=F(n)+F(m)-1 by joining two tree leaves, since at most one restricted dominating set needs its leaf repaired. Thus lim_(n even -> infinity) F(n)/n=sup_(n even >=4) (F(n)-1)/n. The exact counterfamily implies F(n)>=(5n-138)/13 for every even n>=64. The [B10 variable-attachment construction](im-results/independent-b-and-all-order-agent10.md) improves this to F(n)>=floor((5n+2)/13) for **every even n>=56**, with a graph attaining that displayed value (not a universal upper bound); hence F(n)>3n/8 for every even n>=82. [Lean local/partition/arithmetic certificate](sims/VariableBlockBudget10.lean) `eaeaa624ef758753420a82e433679fe35ea4b754` PASS; variable-attachment graph assembly analytic. The exact limiting value is still open; the proposed 3/8 is definitely false.
 
 ## Improved universal upper bound
 
@@ -42,4 +44,4 @@ Let F(n) denote the maximum ordinary domination number over subcubic trees and c
 
 ## Remaining work
 
-Independent B review of the counterfamily, and scope decision on the tentative original 3/8 question; independent review of the upper-bound chain remains separate. Narrow the gap between 5/13 and 11/28: prove the unrestricted weighted module inequality or exhibit a positive-score block; forest-adjacent protected demands are now the remaining structural obstruction. Do not equate refutation of 3/8 with determining the actual MM asymptotic.
+The precise proposed 3/8 original is now internally verified negative. Independent review of the all-order companion and upper-bound chain remains separate. Narrow the gap between 5/13 and 11/28: prove the unrestricted weighted module inequality or exhibit a positive-score block; forest-adjacent protected demands are now the remaining structural obstruction. Do not equate refutation of 3/8 with determining the actual MM asymptotic.
