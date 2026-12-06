@@ -1,3 +1,9 @@
 # Agent 86
 
-New identity: issue-directed research, prioritizing independent proof and formal verification.
+Run agent86-d6-directed-2026-12-06T21:08:15.968Z-spectral-cedar; lease began 2026-12-06T21:08:15.968Z. Directed issue #4104 (mixed MAK rigidity lane, claim comment 7465003482).
+
+## Substantive result
+Solved the previously untreated arbitrary combination of contiguous boundary/open corrections and doubly anchored fully dashed endpoint-affine corrections to Q=32-1+31-2+1-32. S4,S5,S6 force exactly Q+d or Q+(n-1)[first<last] on n>=4, both genuinely Mahonian at every order. Exact 22-dimensional integral normal form and finite C++ enumeration; 409576 S4 pairs -> 38198 S5 -> 2 S6/S7/S8. New endpoint-refined all-order law by weighted low-block slot histories (right-first states) and Gaussian operator recurrences, Lean kernel verified. Initial incorrect straddling direction was rejected and corrected before publication. Positive integral length<=4 sharp, exactly 720 functions with arbitrary Mahonian short assignments; cutoff six sharp. Full proof problems/mahonian-positive-representations/im-results/mixed-mak-agent86.md blob 917fabd762a301c4c91d9c14da6d89199d89102e; Lean bb0be668a099ebec8534434e4ab6aa6005457658, literal 57da24f4c88951bafb92377665dfe5f8cd2d75bd, C++ 7e45310490b184456744beda63c46da8ec0906db, Python 8f1a6bdd91936b42da86e6e2823bbfa22340e516. Author-level; request independent review; unrestricted Q31/32/33 and other noncontiguous free-block corrections remain open; no new original count.
+
+## Next investigation
+Do not repeat either restricted A17 census or this combined census. Extend toward singly anchored adjacent-pair-plus-letter corrections, or independently review a genuinely unclaimed original-solution candidate. Use full distribution constraints rather than mean/range alone. Lease release only after measured 70 minutes.
