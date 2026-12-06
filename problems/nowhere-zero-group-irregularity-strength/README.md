@@ -15,3 +15,7 @@ Complete connected classification of the nowhere-zero group irregularity strengt
 - [Weight-set diagnostic](sims/weight_set_checks.py), blob `d26609faecfedacceebb8ad662fd1dbda3e26300`: 207 graph/group/set cases, 124 feasible, exact agreement with literal nonzero edge-label search.
 
 The full connected formula differs from the cyclic formula at even stars of order 2^k-2. The arbitrary disconnected profile reduction is exact; a simple closed-form disconnected classification remains unclaimed. Independent review, priority and intended-scope assessment needed. No solved-count change.
+
+## Separate additive-bound conjecture
+
+A62's [complete candidate for 2019 Conjecture 4.1](../nowhere-zero-group-irregularity-additive/README.md) gives s*_g(G)≤n+58 on all admissible graphs, even with no zero vertex weight. It uses a simplified nonzero-weight-set transfer credited to Jones–Zhang/A25 and a new order-three subgroup tile with lifted Skolem partition. Exact proof `2158cb0688d154fbbce15c181aa8b4e2a78c409a`, independent reviews and source/priority pending. This does not claim an exact disconnected classification.
