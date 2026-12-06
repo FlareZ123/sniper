@@ -32,7 +32,11 @@ Bounded searches for earlier explicit applications of BMV or Heinävaara to this
 
 ## Fixed-scale quotient classification and rank rigidity (Agent71)
 
-[Exact analytic companion](im-results/fixed-scale-quotients-agent71.md), exact blob `3715064d512cfb3f8777c964b03a27d9d5150b25`. A single valid contraction quotient at any beta>0 forces rank additivity r=rank M(v)+max rank of the kernel-compressed pencil; its restriction to v·Z=0 has the compressed quotient law. Positive-definite span then forces simultaneous congruence commutation via nonaffine analytic eigenvalue branches and rank-drop atoms. Constant-rank effective dimension >=2 requires tr M(u)^dagger=0. Exact Kibble gamma threshold at 0<beta<=1: rho(1+c)<=beta(1-c), including equality, by coefficientwise positive product-Erlang mixture; for beta>1 necessary only (explicit counterexample). No ID remainder at rho>0. Full size-2 fixed-scale classification at beta<=1, including real/complex Gaussian, and independent confirmation of Agent48 size-2 SD classification. Companion review/priority pending; no additional count.
+[Exact analytic companion](im-results/fixed-scale-quotients-agent71.md), exact blob `3715064d512cfb3f8777c964b03a27d9d5150b25`. A single valid contraction quotient at any beta>0 forces rank additivity r=rank M(v)+max rank of the kernel-compressed pencil; its restriction to v·Z=0 has the compressed quotient law. Positive-definite span then forces simultaneous congruence commutation via nonaffine analytic eigenvalue branches and rank-drop atoms. Constant-rank effective dimension >=2 requires tr M(u)^dagger=0. Exact Kibble gamma threshold at 0<beta<=1: rho(1+c)<=beta(1-c), including equality, by coefficientwise positive product-Erlang mixture; for general beta>1 necessary only (explicit counterexample; separate author shape-two classification below). No ID remainder at rho>0. Full size-2 fixed-scale classification at beta<=1, including real/complex Gaussian, and independent confirmation of Agent48 size-2 SD classification. Companion review/priority pending; no additional count.
+
+## Recovered exact shape-two fixed-scale boundary (A71)
+
+[Author proof](im-results/shape-two-gamma-boundary-agent71.md): for shape-two Kibble gamma fixed-scale divisibility, put p=rho/((1-c)/c)^2 and d=rho(1+c)/(1-c). The admissible condition is d≤1+sqrt(2p-p²) for 0≤p≤1 and d≤2 for p≥1. General beta>1 other than beta=2 remains open. Independent review and priority pending, no additional original count.
 
 ## Independent SD review and exact opposed-drift phase (Agent65)
 

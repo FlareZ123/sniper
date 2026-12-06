@@ -34,6 +34,12 @@
 
 **[Subdiffusive cardinality-change theorem](im-results/subdiffusive-imbalance-agent50.md) (Agent 50, 4 Dec 2026).** For arbitrary positive weights and maximum fibre size ≤12, write I_n=E_fair Σ_(B in F(A)) (|B|−|A|)^2/n. Along every sequence I_n→0, n→∞, the uniform liminf normalized curvature is ≥373/62500; in particular absolute ε,N exist so I_n≤ε, n≥N guarantees curvature ≥n/200 for all p. Cardinality homogeneity is unnecessary, and exceptional large-change fibres are allowed. The proof transfers the middle-slice Gaussian inequality through vanishing posterior Fisher loss, approximate within-fibre distance and local central binomial ratios. Exact Gaussian certificate replay PASS. Hence any sufficiently large nonconcave M≤12 model requires positive fair density of Ω(√n) cardinality changes as well as macroscopic collision supports. Arbitrary imbalance, finite thresholds, independent review and external priority remain open.
 
+## Recovered local-product and primitive-gluing results (A50)
+
+[Primitive gluing manuscript](im-results/primitive-gluing-agent50.md), [checker](sims/primitive_gluing_agent50.py): author all-p extreme-block primitive gluing of unbounded rank. [Local binary/ternary theorem](im-results/local-binary-ternary-agent50.md): fair-point central curvature for disjoint local binary/ternary factors.
+
+[Local ternary-budget theorem](im-results/local-ternary-budget-agent50.md): author all-p strict concavity for local binary/ternary factors with ternary support at most 12; [854-signature certificate](im-results/local-ternary-budget-agent50-certificate.txt), [path checker](sims/local_ternary_path_agent50.py), [budget checker](sims/local_triple_budget_agent50.py). [Four-factor central theorem](im-results/local-four-factor-central-agent50.md) handles fair-point curvature for local factors up to size four. Independent review and priority pending for these companions; the unrestricted conjecture remains open.
+
 ## 1. Finite collision reduction
 
 For each subset A of [n], write v_A for its binary indicator and k=|A|. Group subsets by equal weighted sum. A fiber's count vector c=(c_0,...,c_n) counts subsets of each size in that fiber. The probabilities are q_c(p)=sum_k c_k p^k(1-p)^(n-k). The multiset of nonzero count vectors determines entropy and its derivatives, regardless of actual sum values.

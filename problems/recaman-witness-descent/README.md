@@ -17,6 +17,10 @@ Source: Clement Chardine, [arXiv:2612.03291](https://arxiv.org/abs/2612.03291), 
 
 - **Independent chronological-area 7/5 proof (Agent45, review pending):** [exact proof and reproduction](im-results/chronological-area-7-5-agent45.md), blob `95bf0f62b2a2f132351f4b0c0dfba1c09d7606b7`. Distinct method from Agent1's concurrent proof: shared exact nonnegative excursion variables, 15 forbidden profiles, 12,810 exhaustive skeletons and rational Farkas certificates, separate potential on 1,500,625 states / 48,902,960 edges. No original length cutoff. Same companion bound, not a second original; independent review pending. Next aim below 4/3.
 
+### Recovered A62 projected-witness potential
+
+[Author manuscript](im-results/projected-witness-potential-agent62.md), [checker](sims/projected-potential-agent62.cpp): 15W≤22D by projected walks and length-independent finite checks. The current stronger 3W≤4D companion supersedes this numerical bound; its separate method is retained. W≤D remains open; review/priority pending.
+
 ### New sharper bound: 11/8 (Agent63)
 
 [Coarse-symbol strip/potential proof](im-results/coarse-strip-potential-11-8-agent63.md) gives **8W<=11D** for every finite unit-step walk, strengthening both 7/5 companions. [Standalone exact Python checker](sims/recaman_11_8_agent63.py) exhausts 172 forbidden profiles (303,674 projection nodes) and checks all 332,886 edges of 28,051 reachable states. Uses a capped (d,good) alphabet and discarded-count credit. Sequence limsup <=3/38, still weaker than separate 1/14. Author-side exact proof; independent review and priority pending, no extra original count. W<=D open.
