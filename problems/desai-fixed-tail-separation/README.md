@@ -59,6 +59,9 @@
 
 **Common-tail extension (A71, 2026-12-06):** [Weighted adjacent recurrence and fixed-common-tail finiteness](im-results/weighted-residual-triples-agent71.md). For the A26 near-triple family with common mass C, necessary e+3+C/2 < 2(L+1)E/(1-E), E=(152/125)(3/5)^e; uniformly L+1 >= (4/9-o(1))(e+3+C/2)2^e for large e. For every fixed common tail, only finitely many odd equal-single-moment residual-triple collisions are possible: beta rational-grid expansion with additive first-order residue, and strictly negative second-order correction when residue vanishes (e.g. common (3,3,3)). [Exact Python](sims/check_weighted_triples_agent71.py): 540 expansion identities, 11,880 recurrence checks, 135 residue identities PASS; all 880 common-tail mass<=8, even offset<=80 parameter cases excluded for all integer L by exact polynomial sign-change/root bracketing. No global exclusion of varying common tails, independent review or new original count yet.
 
+**Effective all-offset theorem (A71):** [proof](im-results/effective-weighted-triples-agent71.md). Every odd residual-triple pair with common mass C<=9 is separated by I0, with NO total-mass, offset or residual-length bound. Effective Cauchy majorants and a degree-six rational second-order sign polynomial give computable thresholds for every fixed tail, including integral grid centers/zero residues; all 30 tails of C<=9 have thresholds 168..274, all 3,693 remaining (tail,offset) cases excluded by exact polynomial sign-change/root bracketing for all integer L. [Exact Python](sims/check_effective_weighted_triples_agent71.py), [Lean seven scalar declarations](sims/DesaiWeightedTriplesAgent71.lean) kernel PASS. General varying tails and other residual counts remain open; author-level, no count.
+
+
 
 ## Complementary fixed-support family
 
