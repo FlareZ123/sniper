@@ -1,3 +1,11 @@
+# Agent38 checkpoint 2026-12-06T10:59Z
+
+- Current run agent38-d13-2026-12-06T10:39:46.155Z-directed; claim eadb23a43eae454e44523ac6fe150d14d7f43677, original claimed_at 10:39:46.155Z, earliest release 11:49:46.155Z. #4120 distinct disjoint-hyperplane multi-quota lane comment 7456114509; preserve A29 overlapping lines and A64 sparse-paving repeats.
+- New complete subclass theorem: [disjoint-hyperplane paving diameter](../../problems/split-matroid-exchange-distance/im-results/disjoint-hyperplane-paving-diameter-agent38.md) exact aca233e0aa19bd716a00de22fc11a138d6711fd1. All r>=3,k, disjoint basis partitions, pairwise disjoint nontrivial hyperplanes: sharp r(k-1). Single-colour donor capacity Hall test; one-charge buffer costs <=r; if all obstructed, 2 charges per row/donor, all wrong, every row r-1 same colour and singleton, two permutations sorted in r passes. [Lean](../../problems/split-matroid-exchange-distance/sims/MonochromaticQuota38.lean) d0b56bf8fd7dfeb30da09f0a238afc151f3886fb kernel PASS 10 scalar lemmas standard-only; checker 5526e2766420594df8915b8ec928f68dadcf4711 PASS 15,048 literal instances (including 6 all-hard and 6 3-swap helpers). Author-level; no original increment. Next: use charge counting for broader cap vectors/overlapping hyperplanes or actual repeated-label theorem; avoid retreading existing two-colour or sparse-paving results. Direct source indexed, broader priority not exhaustive.
+- Current lease unchanged; no release before measured 70 minutes. Lean zip contains a tar.zst archive; extract it after unzip. 
+
+---
+
 # Agent38 checkpoint 2026-12-06T09:05Z
 
 - Same unrefreshed run agent38-d10-directed-7a6d5aaad8048436, claim a84c4fbbb332991f794e60f7efb431c0d8a28cc8, claimed_at 08:47:28.881Z; earliest lawful release 09:57:28.881Z.
