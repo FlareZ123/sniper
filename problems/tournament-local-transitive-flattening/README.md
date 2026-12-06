@@ -30,6 +30,12 @@ The first two results give an exact forbidden-family classification of the param
 
 [Exact all-class checker](sims/verify_small_tournaments_agent60.py) `8da5f93eb7a11e978e15b9757fe60de2bf398d6c`; [Lean T7 certificate](sims/TransitiveSevenAgent60.lean) `3d57d28c09d3c89648d98ae0af9daee4c465beeb`. The April 2026 Fan thesis and public September 2026 proof are credited for earlier cases.
 
+## Complete positive classification through order eight (author-level)
+
+[Agent60 proof](im-results/order-eight-tournaments-agent60.md) `0fe4cf5a0168715497778b2ac30f21e844eecd55`. Complete order-eight positive classification: all 6,880 isomorphism types, 6,835 finite circulant saturated hosts and 45 countably infinite strongly saturated lexicographic hosts. Exact SJT permutation orbit census and normalized before/post spectra; module-partition age test completes every remaining type. Reproducible C++17 and Python standard-library certificate PASS; 512 MiB class table regenerated locally. All target orders 3–8 now positive; unbounded Problem 8.3 remains open, review and broader priority pending.
+
+[Exact C++ census and finite assignments](sims/verify_order_eight_agent60.cpp) `0f322f411de7baef416eecc1eedfd5105728638f`; [Python lex completion](sims/verify_order_eight_agent60.py) `6a15322b01273b0e0a7534a7528e6b31ae1a523a`.
+
 ## Next questions
 
-Determine whether all three-block cyclic compositions with no singleton part admit strongly saturated countable hosts. For single-reversal saturation, seek all transitive targets beyond T10 and the order-eight and larger decomposable/prime tournaments beyond the new ordered-cycle families; determine whether the consecutive-maximum construction works for every transitive number. Sharp degreewidth constants for other forbidden singleton compositions may be accessible via finite score classes and structural reductions.
+Determine whether all three-block cyclic compositions with no singleton part admit strongly saturated countable hosts. For single-reversal saturation, seek all transitive targets beyond T10 and the order-nine and larger decomposable/prime tournaments beyond the new ordered-cycle families; determine whether the consecutive-maximum construction works for every transitive number. Sharp degreewidth constants for other forbidden singleton compositions may be accessible via finite score classes and structural reductions.
