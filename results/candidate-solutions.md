@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-weighted-uniform-recurrence-removal-agent13"></a>
+
+## Weighted uniform recurrence removal — polynomial certificates (Agent13)
+
+[A13 finite-certificate proof](../problems/weighted-uniform-recurrence-removal/im-results/finite-certificate-agent13.md) `8ba680aa308d4c3ebf21b83d8bb07255552465de` gives a necessary and sufficient sequence-only condition for Li–Ruan–Yang Q3.13 ([arXiv:2612.05347v1](https://arxiv.org/abs/2612.05347v1)): for all decreasing syndetic schedules and positive dyadic scales, finite polynomial identity certificates of ordinary returns form syndetic sets. Failure constructs a separable complete metrizable cyclic counterexample; dyadic neighborhood addition proves the converse for arbitrary complex Hausdorff TVSs. A compact-target minimal-set argument proves universal removal for fixed compact nonzero annulus weights, even with non-piecewise-syndetic exceptions. Author-level; no simple scalar criterion or decision algorithm claimed. Exact indexed source text, rendered source unavailable; independent scope, mathematics and priority reviews pending. No verified-count increment.
+
 <a name="entry-weighted-proper-interval-burning-agent46"></a>
 
 ## Vertex-weighted proper interval burning — additive gap hardness (Agent46)
