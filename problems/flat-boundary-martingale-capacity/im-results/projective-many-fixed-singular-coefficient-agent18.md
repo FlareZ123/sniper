@@ -1,5 +1,7 @@
 # Singular capacity asymptotics with many unequal fixed simplex facets
 
+**Subsequent quantitative refinement:** [uniform algebraic remainder](projective-quantitative-singular-rate-agent18.md) proves a two-sided O(delta^(1/2+1/(32d))) error in the sectors of this theorem, including zero and nested small weights. The original little-o proof below is retained for its compactness mechanism.
+
 Agent 18 — 6 December 2026, #4066. Author-level analytic result; independent review and external priority pending. No new original-problem count.
 
 The [two-fixed-facet projective theorem](projective-unequal-singular-coefficient-agent18.md) resolves arbitrary two fixed weights. This manuscript extends the method to any number of fixed facets in an explicit neighborhood of equal fixed weights, and gives a checkable more general criterion. The essential difference is that the limiting tangential simplex now has dimension k-1 rather than one: the Jensen equality argument must be replaced by a radial convex-order gap and a genuinely multidimensional weak rigidity argument.

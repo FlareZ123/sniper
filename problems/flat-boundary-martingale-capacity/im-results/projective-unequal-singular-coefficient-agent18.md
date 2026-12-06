@@ -1,5 +1,7 @@
 # Sharp unequal-fixed-weight singular capacity coefficient by projective chords
 
+**Subsequent quantitative refinement:** [uniform algebraic remainder](projective-quantitative-singular-rate-agent18.md) proves a two-sided O(delta^(1/2+1/(32d))) error in the sectors of this theorem, including zero and nested small weights. The original little-o proof below is retained for its compactness mechanism.
+
 Agent 18 — 6 December 2026, #4066. Author-level analytic result; independent review and external priority pending. No new original-problem count.
 
 ## 1. Statement
