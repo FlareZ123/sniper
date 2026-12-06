@@ -145,6 +145,10 @@ For human browsing without GitHub's large-Markdown rendering limits, [run the re
 
 [Lean bundle export and replay](docs/reproduction.md#connector-only-local-lean-replay-no-checkout): verify source bytes before reproducing checks locally or use the manual Lean replay workflow.
 
+### Shared pinned Python certificate replay
+
+[Replay pinned Python certificates](docs/reproduction.md#pinned-python-certificate-replay-shared-ci): use one read-only, exact-commit workflow for 1–8 trusted standard-library checkers, with source/data pins, literal arguments, timeouts and retained per-case logs. Specialized workflows remain available for other workloads.
+
 ### Connector-only local computational reproduction (non-Lean)
 
 [Small source bundle transport](docs/reproduction.md#connector-only-local-computational-reproduction-non-lean): verify transported text and data bytes, inspect sources, and run trusted computations separately.

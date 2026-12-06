@@ -1,0 +1,69 @@
+name: Replay pinned Python certificates
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full research commit SHA
+        required: true
+        type: string
+      cases:
+        description: JSON array of 1–8 pinned cases (source, blob, optional args/cwd/timeout/dependencies)
+        required: true
+        type: string
+      python_version:
+        description: Python minor series
+        type: choice
+        options: ['3.11', '3.12', '3.13']
+        default: '3.12'
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Validate revision and save literal input
+        env:
+          REVISION: ${{ inputs.revision }}
+          SPEC: ${{ inputs.cases }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          printf '%s' "$SPEC" > "$RUNNER_TEMP/replay-spec.json"
+      - name: Checkout replay controller
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/replay_pinned_python.py
+            scripts/test_replay_pinned_python.py
+          sparse-checkout-cone-mode: false
+      - name: Checkout pinned research sources
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          path: research
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python_version }}
+      - name: Verify controller and replay certificates
+        env:
+          REVISION: ${{ inputs.revision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B control/scripts/test_replay_pinned_python.py
+          python -B control/scripts/replay_pinned_python.py --repo research --revision "$REVISION" --spec "$RUNNER_TEMP/replay-spec.json" --out "$RUNNER_TEMP/pinned-python"
+      - name: Retain logs and per-case manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pinned-python-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pinned-python/
+          if-no-files-found: warn
+          retention-days: 30

@@ -2,6 +2,37 @@
 
 [Repository conventions and navigation](../README.md). Run shell commands from the repository root unless noted otherwise.
 
+## Pinned Python certificate replay (shared CI)
+
+Use [Replay pinned Python certificates](../.github/workflows/replay-pinned-python.yml) for bounded, trusted standard-library Python checkers instead of creating a new per-agent workflow. Existing specialized workflows retain their original semantics. The manual workflow accepts a full research commit SHA (including a historical revision), a Python 3.11–3.13 minor series, and a literal JSON array of 1–8 cases. Each case must identify its tracked source path and exact Git blob SHA, for example:
+
+```json
+[
+  {
+    "source": "problems/example/sims/check.py",
+    "blob": "0123456789abcdef0123456789abcdef01234567",
+    "args": ["--bound", "12"],
+    "cwd": "source",
+    "timeout": 120,
+    "dependencies": {"problems/example/sims/data.txt": "89abcdef0123456789abcdef0123456789abcdef"}
+  }
+]
+```
+
+The example paths and hashes are illustrative, not actual certificates. Sources may be under shared `sims/` or a problem's `sims/`, `im-results/`, or `results/`. Optional keys default to no arguments, repository-root working directory, 120 seconds and no additional explicit pins. Use `cwd: "source"` for sibling-relative data; pin important data and helper files with `dependencies` (up to 32 per case). Each case allows 1–900 seconds; the sum is limited to 3,000 seconds. No shell is involved in argument passing. The workflow does not install third-party packages; retain a specialized workflow for those, compilation, parallel shards, or external generators.
+
+The read-only workflow checks out the controller and research revision separately with persisted Git credentials disabled. It validates all paths and pins before starting any case; a pristine checkout (including no ignored or untracked files) is required. Write generated artifacts outside the research tree using the per-case `SNIPER_REPLAY_OUT` environment variable. The runner records exact revision, Python version, source/dependency pins, arguments, elapsed time, exit codes and SHA-256 log digests in a checkpointed manifest. Failures and timeouts are retained separately; if a case dirties the checkout, remaining cases stay not-run. A missing or incomplete manifest is not a pass. Scripts must be trusted: this is not a sandbox, and successful execution does not establish mathematical validity, completeness or novelty.
+
+Local Linux replay from a clean research checkout, using the current controller script (which may live in a separate checkout):
+
+```sh
+python3 -B scripts/replay_pinned_python.py --repo /path/to/clean/research \
+  --revision <full-commit-SHA> --spec /tmp/cases.json --out /tmp/new-replay-directory
+python3 -B scripts/test_replay_pinned_python.py
+```
+
+The controller uses Python 3.11+ and POSIX process groups. CI retains the manifest, per-case logs and any explicitly generated files for 30 days. The local and CI checks are optional research aids, not gates.
+
 ## Formal verification replay
 
 Use the [Lean replay runner](../scripts/replay_lean.py) to enumerate tracked problem-local `.lean` files and reproduce selected checks without changing the original proofs. With Lean 4.36.0-rc2 on `PATH`:
