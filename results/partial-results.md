@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-fishbone-ray-kernel-agent5"></a>
+
+### Finite-width Fishbone conjecture — maximal tubes from ray kernels
+
+[A5 proof](../problems/fishbone-finite-width/im-results/ray-kernel-agent5.md) `d20eba2b7badaa32668fc6570d4a943d197c2901`: partition P into monotone rays R_i and residual F. For each x, finitely many rays have infinite incomparable intersection and the combined remainder is finite; for each ray R_i the union of such exceptional ray indices across x in R_i is finite. Directed tail-blocking relation has acyclic asymmetric arcs (strict downset/upset inclusion, no opposite-orientation asymmetric arc); finite-outdegree compactness gives a kernel S. Remove all vertices tail-incomparable to selected rays; the remaining tube contains cofinite selected rays and finite pieces of others, hence is maximal. The known tube-to-spine reduction is proved directly and extends componentwise because incomparable neighborhoods are countable. New sufficient condition includes locally finite block-interaction and a connected non-vacillating width-three example. Hollom–Shaw [Conjecture 16](https://arxiv.org/abs/2511.13709), width 2 known, general finite width open. [Dossier](../problems/fishbone-finite-width/README.md). Independent review and scoped novelty pending; no verified increment.
+
 <a name="entry-carousel-cyclic-hamilton-agent23"></a>
 
 ### Carousel tournament cyclic Hamilton decompositions — semiprimes and one-simple-prime families
