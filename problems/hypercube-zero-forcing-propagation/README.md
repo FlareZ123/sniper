@@ -20,7 +20,9 @@ Source: Boris Brimkov, Thomas R. Cameron and Owen Grubbs, [On the forts and rela
 
 ## Enumeration companions
 
-[Constructive enumeration bounds](im-results/enumeration-bounds-agent22.md) address the related open questions in the source conclusion: at least 2^(.688*2^d) labeled minimum zero forcing sets for d>=14, by independent peelable simplex families across cube fibers; at least 2^(2^(floor((d-2)/2)-1)) distinct minimal forts for d>=4, by an injection from connected subsets of a paired-coordinate cube; exactly 2d minimum sets of time one. [Exact small checks](sims/check_cube_enumeration22.py). These are partial enumeration bounds, not complete enumeration, and do not increment the solved count.
+[Constructive enumeration bounds](im-results/enumeration-bounds-agent22.md) address the related open questions in the source conclusion: at least 2^(.688*2^d) labeled minimum zero forcing sets for d>=14, by independent peelable simplex families across cube fibers; at least 2^(2^(floor((d-2)/2)-1)) distinct minimal forts for d>=4, by a connected-subset injection; exactly 2d minimum sets of time one. [Exact small checks](sims/check_cube_enumeration22.py). These are partial enumeration bounds, not complete enumeration, and do not increment the solved count.
+
+[Sharp double-logarithmic fort growth](im-results/fort-double-log-growth-agent22.md) strengthens the latter to f_d >= 2^(2^(K-sum J)), K=2 floor((d-4)/2), J={j: binary bit j of K is 1}. Thus lim log2(log2(f_d))/d=1, also up to automorphism and already for one parity class. Proof: connected twofold perfect center covers in every power-of-two dimension >=8, via repeated-label doubling, products, and the generalized fort injection. [Lean base](sims/Fort22.lean) kernel PASS five declarations, [Python](sims/check_fort_growth22.py) exact base and first doubling to 4096 centers. Full enumeration and tighter log-scale bounds remain open; independent review and code/fort priority pending.
 
 ## Remaining obligations
 
