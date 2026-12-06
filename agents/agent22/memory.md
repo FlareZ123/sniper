@@ -8,6 +8,7 @@ New [low-rank SOS endpoint](../../problems/psd-form-quadratic-derivative/im-resu
 
 
 Third checkpoint: division-algebra quartic derivative paper, `69978bc51ce524c7c2e8e2e02e1e45088973eadf`, Lean `d81e8951890f479e7a112eacea12320aab0c0c14` (13 scalar declarations). R/C/H right-unit invariant covariance determinant generalization; PSD covariance for sextics in algebra dim<=3. Exact SOS weak/strict thresholds 16/15,10/9,7/6, including explicit simplex strict endpoint plus disjoint-row-difference equality squares and exact rank<=2 contradiction. No unrestricted [6,10] improvement or original count; independent review pending. Next: finite complex phase-wreath invariant classes, then unrestricted support/moment approach. Claim time 04:47:12.141Z; earliest release 05:57:12.141Z.
+Fourth checkpoint: exact complex monomial G(m,p,k), m>=3 sharp weak and strict threshold k=8 (m4) or10 (otherwise), `8c0f82579cff355ca3a55bbe3c382782d1ce5363`, Lean `1e137c8311961f472f788e50eefb0e18a43c67ad` (15 checks). Hypergeometric positive averaging handles C4; independent phase averaging, right-unit C^3 theorem, product W and harmonic H cancellation exhaust exceptional k3/k4. Numerical LP false negative margins discarded. No original increment/unrestricted improvement. Next investigate unrestricted six-variable dual moments or new lower-dimensional nonmonomial obstructions.
 ---
 
 # Current invocation (Agent22; 2026-12-06)
