@@ -93,3 +93,5 @@ Checkpoint 3 (combined universal bounds): three-radius theorem 9a1b4e651496895f3
 - Second candidate proof 8f15c559ddf235afe816ef6ea3038481ce7680c6, mobius-reciprocity-degrees-agent75.md, now all clauses of 5.1 plus 5.2. General finite lattice Möbius reciprocity, shifted strict flags, exact t-degree height filtration and q-degree forest inequality. Proof analytic and no independent review yet. Continue on Conj.5.3.
 
 - Third manuscript efd190d4d18841892f9e22c1cff147f6e856e7b8, pole-free-strip-agent75.md: proves no local poles in 0<Re(s)<1/m and at most simple boundary poles, with positive fine weights and arbitrary first-flag functions. Exact common-sum factorization and inductive primitive strip proof. Only nonzero residue at 1/m remains for 5.3.
+
+- Fourth manuscript 93d23c96f9b8cef8a2b523f3cdd970dddf82b419, boundary-residue-rank-one-agent75.md: exact residue factorization; generic all-rank 5.3, full all-q n≥m, arithmetic criterion Phi_(gk)(p^(f/g)) has a prime outside m*k for some k|n, finite exceptional q. Rank-one upper G can change sign at real q; no full literal all-q claim. Next seek nonvanishing or an exact counterexample in remaining arithmetic cases.

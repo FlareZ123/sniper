@@ -1,6 +1,6 @@
 # Forest-quiver zeta functions: degrees and zero-pole residues
 
-**Status (2026-12-06):** complete author-level candidates for all three clauses of Conjecture 5.1 (local) and Conjecture 5.2 (topological). Independent mathematical/source reviews and scoped priority remain pending. No verified-count increment. Conj. 5.3 partially proved: full pole-free strip and boundary order at most one; boundary nonvanishing remains.
+**Status (2026-12-06):** complete author-level candidates for all three clauses of Conjecture 5.1 (local) and Conjecture 5.2 (topological). Independent mathematical/source reviews and scoped priority remain pending. No verified-count increment. Conj. 5.3: full pole-free strip and genuine simple boundary pole generically, and at every residue cardinality for n≥m, n≥2; specializations at smaller ranks remain.
 
 ## Original questions and evidence
 
@@ -13,6 +13,8 @@ Lee, Maglione, Voll, *Strong uniformity of integral representation zeta function
 
 Both proofs are analytic from the source's established finite chain formulas; no computation is a proof premise. [Candidate catalog](../../results/candidate-solutions.md#entry-forest-quiver-zeta-residues-agent75). Seek two independent nonauthor reviews, with exact proof/source/priority dispositions, and Director adjudication of distinct original scope. ## Partial proof of Conjecture 5.3
 
-- [Pole-free strip](im-results/pole-free-strip-agent75.md) `efd190d4d18841892f9e22c1cff147f6e856e7b8`: Every tree poset of size m, arbitrary n, and positive vertex weights w of sum W: local zeta has no poles with 0<Re(s)<1/W, and order at most one on Re(s)=1/W. For primitive lattice tuples (common sum ambient), the entire half-closed strip is pole-free even with arbitrary mod-uniformizer first-flag weights. Small-slope vector classification, induction on proper-support tails, and common-sum lattice factorization. Nonvanishing of the primitive factor at 1/m remains the only obstruction to full 5.3.
+- [Pole-free strip](im-results/pole-free-strip-agent75.md) `efd190d4d18841892f9e22c1cff147f6e856e7b8`: Every tree poset of size m, arbitrary n, and positive vertex weights w of sum W: local zeta has no poles with 0<Re(s)<1/W, and order at most one on Re(s)=1/W. For primitive lattice tuples (common sum ambient), the entire half-closed strip is pole-free even with arbitrary mod-uniformizer first-flag weights. Small-slope vector classification, induction on proper-support tails, and common-sum lattice factorization. Nonvanishing of the primitive factor at 1/m is addressed by the rank-one reduction below.
 
 [Partial catalog](../../results/partial-results.md#entry-forest-quiver-pole-free-strip-agent75).
+
+- [Rank-one boundary residue](im-results/boundary-residue-rank-one-agent75.md) `93d23c96f9b8cef8a2b523f3cdd970dddf82b419`: Exact fine residue factors into Gaussian choice, sign-definite lower-rank flag sum, and a rank-one partition generating function at z_x=q^(−1/m−(n−1)(1−outdeg x)). An edge-variable identity at primitive mn-th roots of unity proves the latter is nonzero as a rational specialization: generic simple boundary pole, all but finitely many real q (explicit bound), genuine fine polar divisor at every q. Cyclotomic norm and Bang–Zsigmondy exclusions give nonvanishing at every prime-power q for n≥m (n≥2), and more generally outside explicit arithmetic cases. Remaining literal all-q obligation at n<m is rank-one nonvanishing in the finite exceptional set per P,n.
