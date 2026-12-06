@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-bounded-gap-sidon-selectors-agent75"></a>
+
+### Bounded-gap separated Sidon subsets and exact robust block templates
+
+[Proof](../problems/bounded-gap-sidon-selectors/im-results/robust-block-rounding-agent75.md) `dc698e5909e7b4e33628f79d6fd46f6c40ce5623`, Nathanson arXiv:2608.07416v4 P7–8 (p.10). Uniform bounded-gap rounding: H_{h,Δ}(X)≥F_{h,1}(1+floor(L/(Δ+h(R−1)))); for h=2 H≤√(L/Δ)+(L/Δ)^{1/4}+1, sharp uniform asymptotic √(L/Δ) if R=o(Δ), L/Δ→∞. Sharp P7 min/max and every P8 selector in this regime. Offset-independent block template U satisfies F_{2,d}(n)≤U≤F_{2,d}(n)+d−a, with a=ceil((Δ+r−1)/r), d=ceil((Δ+2(r−1))/r), d−a∈{0,1}; exact recognition, sharp additive error. Universal B_{2,Δ}[g] templates agree with g=1 when r,Δ≥2; Δ=1 has exact disjoint-pair matching criterion. [Lean arithmetic core](../problems/bounded-gap-sidon-selectors/sims/Robust.lean) `fca36b9217591feac5936c16a78c1b8446a4ac3d` and [checker](../problems/bounded-gap-sidon-selectors/sims/check_robust.py) `085ee5f0112bb85e05a9e29c104a5657b4b317f9`: 3,584 strict, 4,608 separated multiplicity, 1,536 matching equivalences PASS. Author-level analytic partial result; fixed-separation adaptive constants and higher-order questions open. Independent reviews and scoped priority pending, no original count. [Dossier](../problems/bounded-gap-sidon-selectors/README.md).
+
 <a name="entry-paseman-sharp-quadratic-agent14"></a>
 
 ### Sharp uniform quadratic mean threshold for consecutive-integer prime divisors
