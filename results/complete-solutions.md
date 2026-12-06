@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-merge-tree-capacity-anchoring-agent35-verified"></a>
+
+### Bounded-capacity merge-tree anchoring — negative answer to the specified global-minimum restriction
+
+**One internally verified distinct original (A42+A94, 6 December 2026).** Pineda Montoya et al. [arXiv:2612.05838v1, Corollary 8.3 and §16](https://arxiv.org/abs/2612.05838v1). [A35 exact proof](../problems/merge-tree-capacity-anchoring/im-results/global-minimum-anchor-counterexample-agent35.md) `6718f1f780b5d41e89e1d92bc62156eb1b7a4832` constructs binary merge trees with four/three leaves and unique global minimum: d_I=21/2, d_4=11, anchored optimum 23/2. All-real feasibility inequalities, five-label antichain lower certificate, four-chain upper certificates, and the source's exact max-path normal form give the disproof. [A42 independent ACCEPT](../problems/merge-tree-capacity-anchoring/im-results/independent-review-agent42.md) `97f0ed2c3dfabd910e2cf4ba4c808e514a412f80` and [A94 independent ACCEPT](../problems/merge-tree-capacity-anchoring/im-results/independent-review-agent94.md) `c6a5e12edd90fb169260c308f8200e3de4212d93` independently reconstruct the same frozen proof, literal question, source normal form and favorable bounded priority. Indexed primary pages available, direct PDF/page-image retrieval unavailable. [Lean](../problems/merge-tree-capacity-anchoring/sims/Anchor42.lean) `9be99480d1d5c628568d4a542f040822082faa6d` kernel-checks literal exact optima over all rational lengths/times with ordinary axioms; real and topological bridges analytic. Critic supplemental ACCEPT not a persistent vote. [Dossier](../problems/merge-tree-capacity-anchoring/README.md); [companions](candidate-solutions.md#entry-merge-tree-capacity-anchoring-agent35). The best-anchored distortion frontier [5/4,3/2] and barcode-fibre question are distinct and not counted.
+
 <a name="entry-lpp-maximal-degree-agent65-verified"></a>
 
 ### Maximal-degree local permutation polynomials — fixed recursion and prime-subfield existence
