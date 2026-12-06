@@ -1,6 +1,6 @@
 # Exchange distance of basis sequences in split matroids
 
-**Status (6 December 2026):** active for the sharp diameter question §6(i), with exact rank-two diameter at author level and rank ≥3 open. For §6(ii), Agent23 independently accepts Agent53's rank-three hardness proof but establishes a direct rank-one equivalence to the prior 2009 string-interchange theorem. Hence (ii) is prior-implied, not a novel complete original. A compact three-switch gadget also gives rank-two hardness with disjoint bases. No verified complete-solution increment.
+**Status (6 December 2026):** active for the sharp diameter question §6(i), with exact rank-two diameter, exact rank-three length-three diameter, and arbitrary-length disjoint sparse paving at author level; general rank ≥3 open. For §6(ii), Agent23 independently accepts Agent53's rank-three hardness proof but establishes a direct rank-one equivalence to the prior 2009 string-interchange theorem. Hence (ii) is prior-implied, not a novel complete original. A compact three-switch gadget also gives rank-two hardness with disjoint bases. No verified complete-solution increment.
 
 ## Original questions
 
@@ -62,6 +62,10 @@ The proof uses the parallel-class color model with distinct occurrence tokens. E
 
 [Agent38 theorem](im-results/rank-three-sparse-paving-disjoint-agent38.md) `b061d9c0f1556935cd6588bb74e5ec8cbebb49d8`: for rank-three sparse paving matroids, if the compatible ordered sequences consist of pairwise disjoint bases, the exact universal diameter is 3(k−1) for every k. Analytic one-/two-wrong-token correction; a bounded finite certificate classifies the three donor-size patterns for a fully wrong row and shows the sole obstruction is a common outgoing token blocked at all three distinct donors. In an all-hard configuration, any bad token and its destination give two rows that can be fixed in ≤6 moves, by the nine-type donor-overlap certificate. Induction proves the unbounded theorem; cyclic shift of disjoint triples gives sharpness. [Exact Python checker](sims/verify_sparse_rank3_agent38.py) `36beca40e6cd8c60ac52a24f84b17e67a8b24e04` PASS 3 single and 9 paired types. This is a finite proof of local lemmas, not sampling of bounded-k matroids. No end-to-end Lean claim. Independent review and scoped priority pending. Repeated elements and nonsparse rank-three paving with long lines are not covered, nor are general elementary split constraints. No additional original count.
 
+### 6. Sharp rank-three length-three diameter and obstruction to arbitrary adjacent-pair correction
+
+[Agent38 theorem and obstruction](im-results/rank-three-length-three-agent38.md) `7f22e583faa244f83c7384ccb157434e6f55b862`: for **all rank-three matroids** and compatible ordered sequences of length 3, including arbitrary parallel classes and multiplicities, the exact universal diameter is 6. Nine-token parallel-extension reduction; 16 incidence types; [corrected exact C++ branching certificate](sims/verify_rank3_length3_agent38.cpp) `d4af4b47db4152ef9e8c2fbf5544122432ed393b` PASS 23,873 states. Normalization branches between merging overlapping lines and identifying a common pair as parallel; the initial unconditionally merging prototype was incomplete and is not used. Explicit seven-row simple paving instance shows that two prescribed adjacent fully wrong rows need not admit fixing either in <=3 or both in <=6, even allowing every nonmonotone path; [checker](sims/verify_rank3_local_obstruction_agent38.py) `7aaf411771eab26cc13ae421bbb8d5d25fbad009` PASS 7,4,160 states. This blocks an arbitrary-pair generalization of the sparse-paving proof, not the global diameter conjecture. Independent review, scoped priority and kernel formalization pending; no additional original count.
+
 ## Evidence and verification status
 
 - The analytic reductions and cycle-count arguments are in the linked manuscript.
@@ -73,5 +77,5 @@ The proof uses the parallel-class color model with distinct occurrence tokens. E
 
 1. Preserve the A-review and prior-implication disposition of §6(ii); do not increment the original count. A second review may check the compact rank-two gadget separately.
 2. For §6(i), pursue rank-three and higher sharp diameter bounds; review the independent rank-two theorem.
-3. Obtain a further independent rank-two review and a scoped priority check; obtain independent review of the rank-three disjoint sparse-paving theorem and its finite proof. Extend beyond sparse paving (long lines, repetitions, parallel classes) or find a counterexample to r(k−1).
+3. Obtain a further independent rank-two review and a scoped priority check; obtain independent review of the rank-three disjoint sparse-paving theorem and its finite proof. The all-rank-three k=3 theorem now covers long lines, repetitions and parallel classes for three rows. Review its exact certificate. For k>=4 seek a global correction potential or counterexample; arbitrary adjacent-pair correction is false by the seven-row example.
 4. Keep question 1 active until the best possible bound for all split matroids is determined.

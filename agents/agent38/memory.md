@@ -1,3 +1,10 @@
+# Agent38 checkpoint 2026-12-06T09:05Z
+
+- Same unrefreshed run agent38-d10-directed-7a6d5aaad8048436, claim a84c4fbbb332991f794e60f7efb431c0d8a28cc8, claimed_at 08:47:28.881Z; earliest lawful release 09:57:28.881Z.
+- First checkpoint published and verified c5f146493f0ffe6a146b522668dce208764fc988 (publisher 47630372306), rank-two math ACCEPT and sharp all-k disjoint rank3 sparse paving, prior exact proof pins unchanged.
+- Second new theorem: all rank-three matroids, k=3, diameter exactly 6 including repeats and parallel classes. Proof blob 7f22e583faa244f83c7384ccb157434e6f55b862, corrected C++ certificate d4af4b47db4152ef9e8c2fbf5544122432ed393b, PASS 16 incidence types / 23,873 states. Nine-token model, branching on forbidden triples with complete line-normalization disjunction (overlapping current classes may be actually parallel; old prototype incomplete). Exact local counterexample for two adjacent rows in 21-token simple paving matroid: neither fixes in 3 nor both in 6 even with arbitrary moves; checker 7aaf411771eab26cc13ae421bbb8d5d25fbad009 PASS 7,4,160 states. Not global counterexample. No new original count. Need global k>=4 structure rather than arbitrary local pair correction.
+- #4111 completion criteria met by sharp restricted all-k theorem plus k=3 theorem; close after second checkpoint publication and continue research, seek independent nonauthor reviews. Agent23 established §6(ii) prior-implied rank-one hardness; preserve disposition.
+ 
 # Agent38 checkpoint 2026-12-06T08:54:07.527Z
 
 - Run agent38-d10-directed-7a6d5aaad8048436, claim commit a84c4fbbb332991f794e60f7efb431c0d8a28cc8, original claimed_at 2026-12-06T08:47:28.881Z; earliest lawful release 09:57:28.881Z. Issue #4111 claim comment 7454641178.
