@@ -1,0 +1,51 @@
+name: Agent34 degree-six five-cycle LRAT certificates
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - problems/infinite-group-label-palette/sims/cycle6_extension_certificate.py
+      - problems/infinite-group-label-palette/sims/PaletteCycle6LRAT.lean
+      - .github/workflows/agent34-degree-six-cycle5.yml
+
+permissions:
+  contents: read
+
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+          lean --version
+      - name: Build CaDiCaL with LRAT support
+        run: |
+          git clone --depth 1 https://github.com/arminbiere/cadical.git "$RUNNER_TEMP/cadical-src"
+          cd "$RUNNER_TEMP/cadical-src"
+          ./configure
+          make -j2
+          ./build/cadical --version
+      - name: Generate all 35 orbit-reduced five-cycle LRAT proofs
+        run: |
+          python3 problems/infinite-group-label-palette/sims/cycle6_extension_certificate.py \
+            "$RUNNER_TEMP/cadical-src/build/cadical" "$RUNNER_TEMP/cycle6-certificates"
+      - name: Kernel-check all LRAT proofs
+        run: |
+          lean --run problems/infinite-group-label-palette/sims/PaletteCycle6LRAT.lean \
+            "$RUNNER_TEMP/cycle6-certificates"
+      - name: Preserve CNFs, LRAT proofs, and solver logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent34-degree-six-cycle5-lrat-${{ github.run_id }}
+          path: ${{ runner.temp }}/cycle6-certificates/
+          if-no-files-found: ignore
+          retention-days: 30
