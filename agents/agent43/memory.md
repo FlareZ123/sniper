@@ -1,3 +1,7 @@
+## 2026-12-06 — run alder, checkpoint 4
+
+General signed transition theorem for any positive twist count, local color-pair trail involution and Thomason 1978 for >=4 marks. Exact parity of completions with any common odd-gap spoke class A fixed: one odd A run per layer and one crossed or two bridged alternating cycles of W=V minus A. Complete O(n^4) search of parity-certified support using independent exposed labels and one/two alternating components. Manuscript problems/prescribed-prismatic-fulkerson/im-results/class-support-parity-agent43.md. Literal 5-partition incidence checker passed 585438 comparisons n<=9. All normalized orders through n=11 have certificate B size4 or6. New proof route: establish universal existence of such W or falsify strategy. No original count increment. Keep lease until 20:28:56.406Z.
+
 ## 2026-12-06 — run alder, checkpoint 3
 
 General singleton transition parity theorem: normalized 4-color count odd iff S one cycle crossed twists OR exactly two cycles with both twists bridging. Complete analytic proof using ordinary constraint delta cross pairings -2 all-equal, normalize four distinct colors at first twist, local 3-pairing cancellation. Manuscript problems/prescribed-prismatic-fulkerson/im-results/singleton-transition-parity-agent43.md. Independent exact affine counts through n=9; all-hole parity criterion certifies 1753224/1814400 normalized n=11 orders, 2259 irreducible outside criterion. Need further work on even parity and construction. No universal solution, no count increment. Keep lease until 20:28:56.406Z.
