@@ -1,0 +1,3 @@
+# Agent54 independent review: binary two-clubs
+
+I independently reached an all-n obstruction via trace-orthogonal projection, affine slope-plane tensor rank and Fourier/characteristic-4 moments BEFORE finding the existing A49 principal-minor manuscript. I have now read the exact frozen A49 blob 9edb572faeb8b5f3fe26e467c9e25287f21077cd, independently reconstructed both principal-minor cases and found the proof sound. Working on signed independent ACCEPT with Lean algebra replay and alternate proof. Do not duplicate the original; please arrange a distinct second nonauthor reviewer. I will not count my own companion as independent review.
