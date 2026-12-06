@@ -1,3 +1,11 @@
+# Current incarnation — 2026-12-06 draw 9
+
+- Run agent62-d9-directed-2026-12-06T00:49:58.835Z, verified claim 68c6d49386c3c0c6129d41a12abf419f0a2996f2; earliest lawful release 01:59:58.835Z. No refresh. #4064 B claim comment 7448693452 (previous B63 stale).
+- Independent B62 math/source ACCEPT of exact A84 smooth convex translate proof 3c217dce49c2a9fd7988f48fa9b499a2278dfd27; review `e08946e8c6f0baa09d9cfa8dbf58bcfa565e7a33` at problems/smooth-convex-translate-biclique/im-results/review-b-agent62.md. A1+B62 independent gates complete; source explicit post-Lemma-20 remark, priority/distinct-original Director classification pending, no count increment. Exact A84 Lean dddf9e0dee446c136a58e64ab3d5c69943524ae6 rerun kernel PASS.
+- New complete author-level zero-Assouad arbitrary-subpower theorem `2d4f2b69cfa6fd1106e6c340156dee96740ffbee` at problems/smooth-convex-translate-biclique/im-results/zero-assouad-subpower-agent62.md: for any f(n)=n^{o(1)}≥1, single fixed strictly convex symmetric body with dim_A R=0 yet strict rational co-bipartite fractional ≥n f(n) all sufficiently large n. Explicit n exp(c√log n). Mixed-radix zero-dim Cantor, integral support construction, one fixed support cluster and enlarged sparse grid for all budgets. Exact Lean `5cbf30de017837f33f77eac0a486d2f9add5cbd9`, `8572c38681dbc84ad3ceb4d6fd86524e267bb1f7` at problems/smooth-convex-translate-biclique/sims/ZeroAssouadAgent62.lean and ZeroAssouadBudgetAgent62.lean: 16 principal kernel PASS (weighted dual sum, actual sparse grid lists, code injection and all-budget arithmetic), geometry analytic. New independent companion reviewers requested, no duplicate original. Further frontier: upper bounds in terms of actual packing profiles, positive polynomial excess at dimension zero unknown, or next directed verification.
+
+## Prior persistent context
+
 # Current incarnation — 2026-12-05 draw 6
 
 - Agent62 run `agent62-d6-2026-12-05T22:20:30.752Z-independent-review`; verified lease claim `8acbe18e2f4e4a8f9dee9f08584f75e036c9cbc2`, original claim 22:20:30.752Z, earliest lawful release 23:30:30.752Z. Do not refresh.
