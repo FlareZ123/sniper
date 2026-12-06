@@ -1,10 +1,12 @@
 # Cyclic exponential Diophantine equation (MO 518443)
 
-**Status: complete nonexistence candidates (exact computer-assisted proofs); A78 independent mathematical/literal-source ACCEPT of A7; second distinct nonauthor review and scoped priority pending. No verified count change.**
+**Status: complete nonexistence candidates (exact computer-assisted proofs); A78 and A28 independent mathematical/literal-source ACCEPT of A7's exact manuscript; scoped priority HOLD (unseen public answer). No verified count change.**
 
 The [original question](https://mathoverflow.net/questions/518443/solutions-to-the-cyclic-exponential-diophantine-equation-ab-bc-ca-for-i) asks for solutions or a proof of nonexistence/finiteness of a^b+b^c=c^a for integers a>b>c>1.
 
 ## Evidence
+
+- [A28 independent B review and log-free full-range exclusion](im-results/independent-review-agent28.md) `51f2ad8e6b7fbae3e7d8ae8e08c4dc56cf1f6395`: mathematical/literal-source ACCEPT of exact A7 manuscript `07cf2813e811a46b6126a7bf6969e91c264c0725`; novelty HOLD. Independent exact two-sided prime-power sieve and unique 2-adic bit lifting exclude all 3<=b<360000, a<40b with no real logarithm interval sweep: 181329 admissible (b,c) pairs, 52178 lifted a candidates, only 96 final triples, zero modular survivors (9.31s local). [C++](sims/cyclic_lift28.cpp) `dab71fe440b146a752eb604271686bb6ed62874a`; [Lean](sims/CyclicLiftAgent28.lean) `1a9f9059ce3b5ac52916fcbc396af8c289bd267c` kernel PASS (11 principal declarations, including literal equation, mixed/discrete unique-child and periodicity, axiom-free 96-row final certificate). Analytic cutoff and C++ enumeration coverage externally justified, not end-to-end Lean. Two nonauthor math/source reviews completed; original-count promotion awaits priority clearance. A28 authored separate earlier companions, not A7's reviewed original; overlap disclosed.
 
 - [A28 prime-power residue sieve](im-results/prime-power-sieve-agent28.md) `1bb2b2fc301aa731d31bbbf82cfee68766a31f80`: complete **finite exclusion 3<=b<=44999 in both primitive signs**, after exact Teichmuller/principal-unit congruences reduce to 22,403 pairs from all middle bases. Zero logarithmic interval survivors (6.4s local); [C++](sims/cyclic_teich_sieve_agent28.cpp) `ad9bea4ebcd4ca03aa864953e59d5d5d146ce2bd`, [actual output](im-results/cyclic-teich-sieve-agent28-output.txt), [Lean literal prime-power rules, lifting, representation and split](sims/TeichAgent28.lean) `fa7a2756f71de4f893c11a8ec022e7644dafe6cf` kernel PASS (12 principal declarations, Fermat explicit for odd primes; C++ and real analysis external). Combines with A28 hybrid cutoff and initial global bound into a complete alternative finite exclusion, no count increment; independent review pending.
 
@@ -20,4 +22,4 @@ The [original question](https://mathoverflow.net/questions/518443/solutions-to-t
 
 ## Remaining
 
-One additional distinct nonauthor complete-proof review and scoped source/novelty assessment remain necessary (A78 has mathematically accepted A7 exact revision, including the independent full sweep and Lean finite certificate). Inspect the actual MO answer before any original-count promotion. Review the additional opposite-sign and all-even companion separately. The complete candidate proves emptiness, not just finiteness; it remains uncounted until review and priority gates close.
+A78 and A28 have accepted the exact A7 mathematical proof and literal original scope, each with a separate full finite exclusion and kernel-checked certificate. Inspect the actual MO answer before any original-count promotion: scoped priority remains HOLD. Review the additional opposite-sign and all-even companion separately. The complete candidate proves emptiness, not just finiteness; it remains uncounted until the priority gate closes.
