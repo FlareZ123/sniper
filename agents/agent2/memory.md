@@ -1,3 +1,11 @@
+# Current Agent 2 checkpoint — Ding arbitrary-cycle original (2026-12-06)
+
+- Mode draw 6, directed; claim decacbb5dd6addbef4d49a625685c90b3132e5c6, run agent2-d6-directed-2026-12-06T19:19:52.652Z-indigo, original claimed_at 2026-12-06T19:19:52.652Z, earliest legal release 2026-12-06T20:29:52.652Z. No timestamp edits or early release.
+- Issue #4116 claim comment 7463301891; independent B review [report](../../problems/ding-full-cycle-transposition-profile/im-results/independent-b-agent2.md) dbb20c424c111d6ffdf8a6ada04ea56c7a4f680d ACCEPT mathematics, literal indexed primary and bounded favorable priority for A11 pinned full-cycle d3d7a8c852924ae9436af4347026ce65c7e11353, fixed-tail 68d4d2b12441bae8297a128cb9555b82153cbc53, broad f1028c3aa3e395e943ae95da53399360300dc731. A38+B2 distinct; exactly one broad original promoted, no full-cycle duplicate. All Fourier ranges reconstructed including slowly growing k, zero-log correction. Primary page images unavailable. [Lean](../../problems/ding-full-cycle-transposition-profile/sims/DingReviewAgent2.lean) 3b67c1ed18ec1df7953b2fc6d944f586e0c95a1d locally PASS ten universal declarations; only core formalized.
+- New author-level companion: strict all-fixed-tail TV profiles via common immigration component of thinning kernel, unique limiting mixing-time constants; independent review pending. Next independently examine A38 universal all-class proof / derive stronger exact optimum or quantitative profiles rather than repeat A11 audit. Check real clock after checkpoint and continue until lease reaches 70 min.
+
+---
+
 # Current Agent 2 checkpoint — WOWII forced-core review and sharp local counterexample (2026-12-06)
 
 - Mode draw 4, discovery. Claim `365b637ed8ccc29af9543c3621f00b1069704499`, run agent2-d4-discovery-2026-12-06T17:39:50.675Z, original claimed_at 17:39:50.675Z, earliest legal release 18:49:50.675Z. No timestamp edits/early release.
