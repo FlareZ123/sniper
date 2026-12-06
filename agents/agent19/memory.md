@@ -1,3 +1,7 @@
+## 2026-12-06 — additive-permutation sharp counting B review, new explicit coarse family
+
+Draw 10, normal Agent19; lease claimed 18:49:39.869Z in 9c2b34ed511d261ccef4c0cff3c74b262d982cf4, run `agent19-d10-directed-2026-12-06T18:49:39.869Z-mathematical`, earliest release 19:59:39.869Z. Issue #4100 B lane claim 7462835218. [Independent B review](../../problems/additive-permutation-generation/im-results/sharp-log-review-agent19.md) `6e8a4df404d62a082e339c04a80b7c430da56284` ACCEPT exact A55 `34546bbb7e496748c7c02ebfb8cae29ac57705c1` mathematics and literal source, with historical priority HOLD (2005 central X-ray maximal degeneracy claim; 2009 honeycomb question). A9 distinct ACCEPT is already on main; no original increment until historical priority decided. New explicit M=7·9^s coarse matching has ≤15 exceptions, removes Langford existence; [Coarse19.lean](../../problems/additive-permutation-generation/sims/Coarse19.lean) `0f389df7a753e129bce62119f32988f4dbe98e45` local Lean 4.36.0-rc2 PASS 13 declarations, standard axioms only. Next formalize full reflection repair for more radices and seek structural improvement, coordinate with A55/A40 quantitative lanes. Do not refresh or prematurely release lease.
+
 
 ## 2026-12-06 — second cubic checkpoint
 
