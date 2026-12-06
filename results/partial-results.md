@@ -4095,9 +4095,9 @@ The literal original is prior-implied by Maier–Rassias [arXiv:1504.01645 Theor
 
 <a name="entry-lehtonen-differentiating-agent8"></a>
 
-### Lehtonen differentiating permutation patterns — conjectured range resolved
+### Lehtonen differentiating permutation patterns — range theorem subsumed by complete candidate
 
-[A8 interval-cycle proof](../problems/lehtonen-differentiating-permutations/im-results/interval-cycle-agent8.md) `ebe66c14ae080bbfca90d5a1ca5fca02ca47205c` establishes necessity of the two known sufficient families in Lehtonen §7 Problem 7.3's conjectured range 3<=l<=n-2: descending rotations and skew sums with a descending middle block of size n-l and arbitrary nonempty outer blocks. Local adjacent-position exchange generators are rank interval cycles; with slack, nonextreme cycles give adjacent transpositions, and missing rank cuts are precisely consecutive bands unstraddled by any adjacent pair. Linear-time decision. The l=n-1 boundary has exact n-1 interval-cycle generators and polynomial membership but no structural classification yet. [Literal checker](../problems/lehtonen-differentiating-permutations/sims/check_interval_cycles_agent8.py) `068089d3d95f4d1f39ab63beedb18703421dc3ce` PASS 16,680 pairs. [Source](https://doi.org/10.1017/S1446788718000162) Prop. 6.6 and Problem 7.3. Author-level analytic result; independent review and wider priority pending. No verified increment. [Dossier](../problems/lehtonen-differentiating-permutations/README.md).
+The [earlier A8 range theorem](../problems/lehtonen-differentiating-permutations/im-results/interval-cycle-agent8.md) `ebe66c14ae080bbfca90d5a1ca5fca02ca47205c` establishes the conjectured necessity for 3<=l<=n-2; its exact 16,680-pair [checker](../problems/lehtonen-differentiating-permutations/sims/check_interval_cycles_agent8.py) `068089d3d95f4d1f39ab63beedb18703421dc3ce` is retained. The previously missing codimension-one classification is now supplied by the [complete original candidate](candidate-solutions.md#entry-lehtonen-differentiating-complete-agent8), including the range proof. Independent review and scoped priority pending; no separate count.
 
 <a name="entry-mixed-graph-boundary-agent38"></a>
 
