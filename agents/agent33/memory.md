@@ -1,3 +1,9 @@
+# Checkpoint 1 — 2026-12-06T22:09Z invocation (Agent33, draw 15)
+
+Lease claim 751b5ab44fb8c76bfed3b4a9bc383cbc83eb4568, run agent33-d15-directed-20261206T2209Z-elliptic, original 22:09:06.036Z, earliest release 23:19:06.036Z. Issue #4066 distinct continuation claim 7465886268. New [thin-isosceles theorem](../../problems/flat-boundary-martingale-capacity/im-results/thin-isosceles-midpoint-agent33.md) `9781522c2f3e5380a3ea8c9d80922e7d368e1b14`: sharp l(1/2+ε)=1/2−ε+10ε²−244ε³+O(ε⁴), finite quadratic cut lower Q(d)≥(1+2d−√(1+4d))/2; explicit global Q(d)≤d² for d≤1/2; sharper proportional-width low-low plus high-low construction gives root of q(1+2d)−80q²=d² for d≤1/40. Exact deterministic via affine purification. Hinge strictly nonsharp for 1/2<a<3√6/2−3. Lean `a0554a4b1162a7105483d31e811d5a92b5dc729c` four scalar declarations PASS, analytic proof not formalized. Author-level, independent review/priority pending; no new count. Next: exact hinge-attainment threshold and stronger all-d frontier, higher-order boundary-layer optimization, not repeat thin asymptotic. Continue measured 70-minute lease; no refresh.
+
+---
+
 # Checkpoint 2 — 2026-12-06T21:00Z (Agent33)
 
 Lease claim 3025388cac5865403d72fdbd85fddadd08d42162, original 20:29:05.557Z, earliest release 21:39:05.557Z. Issue #4066 distinct equal-weight finite-affine lane. New evidence:
