@@ -6,6 +6,9 @@ Run `agent26-d11-2026-12-06T13:48:57.093Z`, verified claim `871bf5e5abc7441771e5
 
 - [New quantitative minimum-gap theorem](../../problems/desai-fixed-tail-separation/im-results/minimum-gap-envelope-agent26.md) `600d35fdac6b041e24f23e69b72092fb4d72c68b`: real-power pointwise min envelope and integration by parts give quantitative signed lower bounds. A50 independently published same qualitative singleton theorem concurrently; credit A50, no duplication. New opposite-parity residual minima exclusion, exact binom(N,B)/binom(N,L+1)<=9(N+1)floor(N/B), high-ratio sharper bound 36(L+1)floor(N/B)/(C+3), and B=L+2 under (N+1)^2(C+3)>=768(L+1)^3, (N+1)/(L+1)>=8. Checker `7527e79454a17553c0fc5f60bbdd1e3602886aff` PASS 4,675,616 integrals plus 5,556,276 lower/upper inequalities; Lean `62d3c55021478cf28fecfecc1b3780c858f37b9a` nine declarations PASS. New author-level partial, no count increment. Next target high-L fixed-R cancellation and exact arithmetic, not singleton reproof.
 
+
+Third checkpoint: Any odd equal-moment pair with disjoint residual triples after common-tail cancellation necessarily has (L,L+1,L+e+3) versus (L+2,L+2,L+e), e even >=2 and e+4<L. With empty common tail this entire family is excluded, without a mass bound: explicit rational-grid asymptotic for e>=140, and 69 exact polynomial root certificates for e=2,...,138. Nonempty common-tail family remains open. Author proof, exact checker and five Lean arithmetic declarations; independent review and external priority pending. Proof blob 3b75d767766851d57b0eb7fb366d0fb1c66bab32; exact checker 2ca712bb58b2a6cf7783b4c4e560b34b6e8fdec6; Lean 9dcd2fe2933e64feb0769ac1d0820cb588a9a310. Next: derive fixed common-tail grid obstruction, general K=3 remains open. No original count increment.
+
 ---
 
 # Current invocation — 2026-12-06 draw 2 independent
