@@ -20,7 +20,6 @@ jobs:
         run: |
           set -euo pipefail
           cat >/tmp/rank3.gp <<'GP'
-          default(parisizemax, 1000000000);
           P=x^3+x^2-2*x-1;
           T=thueinit(P,1);
           print("Certified thueinit(P,1); polynomial=", P);
