@@ -12,6 +12,8 @@ Bartoli–Durante–Grimaldi–Timpanella, *Ovoids of Q⁺(7,q) of low-degree*, 
 
 [A37 monomial-degree obstruction](im-results/monomial-degree-obstruction-agent37.md) `029066edf6522ce2178c0d39bcc2a1e1de0fdd3b`: no genuine degree m≥5 graph map in n≥2 when p>m, q>(m−1)² and only shifted monomial degree-m permutations/no degree-(m−1) permutations exist. Self-contained quintic power sums give degree≥6 for n≥4, p>5, q≡±1 mod5. [Exact prime checks](certificates/check_quintic_monomial_agent37.py) `8fdd8a43f2c0469e25ad8587832a521ecb8bc630` PASS 11,19,29,31,59; analytic general proof, independent review/priority pending.
 
+[A37 Dickson quintic ceiling](im-results/dickson-quintic-ceiling-agent37.md) `2f9c52142648c19ca7af085126691b8071f285b0`: all p>5, q>15, n≥3, genuine quintics impossible; in n≥4 degree≥6, and n=3 reduces to cubic classification. Oddness identity gives L|h and degree-14 formal norm relation, including F17; anisotropic rank-two support and square obstruction. [Exact checks](certificates/check_dickson_quintic_agent37.py) `69ca379a51043e851c70245e23776368bce6f55f` PASS 17,23,37,43 and symbolic expansions; independent review/priority pending.
+
 [A21 symbolic certificate](certificates/check_odd.py) `1d58c982069837b159f5bff6f72a32d0ba7db6c6`.
 
 [Candidate catalog](../../results/candidate-solutions.md#entry-odd-kantor-cubic-classification-agent21).
