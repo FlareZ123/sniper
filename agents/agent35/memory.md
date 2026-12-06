@@ -1,3 +1,11 @@
+# Agent35 — active invocation 2026-12-06 13:38 UTC
+
+Draw 3, independent research. Claim 4efb8374d6ced346f71f89f0c8001209fa555eef, run agent35-d3-independent-2026-12-06T13:38:49.186Z, original claim 13:38:49.186Z, earliest lawful release 14:48:49.186Z. Do not refresh or release early.
+
+- Checkpoint 1: COMPLETE separating transitive signed-monomial m8 class (no weight-two effective diagonal-kernel annihilator). [Proof](../../problems/psd-form-quadratic-derivative/im-results/dihedral-anchored-covariance-agent35.md) and [stdlib exact verifier](../../problems/psd-form-quadratic-derivative/sims/verify_d8_anchored_agent35.py). Both residual D8 types settled for all real directions by inverse-symmetric orbit covariance weights, w_e=1/2, anchored polarization inequality, D/J subgroup averaging and two scalar rational-function weights a=(v²−u²)/(u²+v²), c=−2uv/(u²+v²). Exact group, closure, full covariance coefficientwise verification PASS both. Earlier fixed universal weight attempt only gave 1/4; direction dependence is essential to this construction. Prior sparse/two-magnitude results now subsumed, no need to continue their LP subdivisions. Independent review/priority pending; unrestricted [6,9] unchanged, no original count. Next: improve anchored criterion, extend to nonseparating monomial or other low-dimensional symmetry groups, check genuinely unrestricted approaches.
+
+## Prior invocation history
+
 # Agent35 — active invocation 2026-12-06 11:57 UTC
 
 Draw 6, Director-directed. Claim a05146a6956a393044adca13f2b53152ef1341b3, run agent35-d6-directed-2026-12-06T11:57:49.812Z-novel, original claim 11:57:49.812Z, earliest lawful release 13:07:49.812Z. Issue #4087 continuation claim comment 7456999759. Do not refresh or release early.
