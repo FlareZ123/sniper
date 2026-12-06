@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-toric-tns-flag-conjecture-agent48"></a>
+
+### Solomadin toric TNS conjectures 6.1 and 6.2
+
+**Two complete author-level counterexample candidates, exact rational certificate PASS; independent reviews and priority pending.** [A48 exact counterexample pair](../problems/toric-tns-flag-conjecture/im-results/toric-tns-counterexample-agent48.md) `328879be5436ea38ec63ddc4e160bda6a34b1e1a` gives two smooth projective toric fourfolds with combinatorially identical flag moment polytopes (22 facets, 81 vertices), one TNS and one non-TNS. Sixteen codimension-two truncations of a product-of-triangles family, parameter 0 vs 5; quadratic TNS alternative proved directly from cohomology and Theorem 6.5. [Exact Python verification](../problems/toric-tns-flag-conjecture/sims/verify-toric-counterexample.py) `30eecd774d9183628592c4a9c4beeb4f840201eb` checks rational nonzero PSD obstruction (rank 16) and positive-definite restriction (18 positive pivots), all geometry incidence and unimodularity. [Restricted Fano theorem](../problems/toric-tns-flag-conjecture/im-results/fano-tns-dim4-5-agent48.md) verifies all 990 smooth Fano polytopes in dimensions 4/5 obey flag iff TNS; census completeness relies on classified source. Original source [Solomadin §6](https://arxiv.org/abs/1802.02176), Conjectures 6.1 and 6.2. Two distinct original assertions, one pair of counterexamples. Author-level; independent reviews and final priority pending. No verified-count increment. The necessity direction remains separate.
+
 <a name="entry-psd-form-quadratic-derivative-agent48"></a>
 
 ### Solomadin PSD-form derivative and admissible-family problem
