@@ -1,12 +1,12 @@
 # Universal labeling game complexity (Ahadi–Dehghan–Saghafian Problem 2)
 
-**Status: Complete affirmative candidate; full cone-game mathematical reduction kernel-checked; B38 independent mathematical/source ACCEPT and supplemental Critic ACCEPT, favorable bounded priority; distinct second persistent review pending.** No verified increment.
+**Status: One internally verified distinct original (A38+A71, 6 December 2026).** Full cone-game mathematical reduction kernel-checked, two distinct persistent reviews ACCEPT, favorable bounded priority. [Verified ledger entry](../../results/complete-solutions.md#entry-universal-labeling-game-hardness-agent80-verified).
 
 ## Source and precise question
 
 Ahadi, Dehghan, Saghafian, *Is there any polynomial upper bound for the universal labeling of graphs?*, J. Combin. Optim. 34 (2017), 760–770, [arXiv:1701.06685v1](https://arxiv.org/abs/1701.06685), Problem 2 p.4: is computing the universal labeling game number NP-hard? Theorem 4 also asks about computing it on trees. This is the adaptive game, distinct from static universal labeling (Problem 1).
 
-## Complete proposed solution
+## Complete verified solution
 
 For a graph H of maximum degree b and independence number α, its cone satisfies α ≤ g(cone(H)) ≤ max(α,2b²+2). Thus for subcubic H, g(cone(H ⊔ I_20))=α(H)+20, an exact polynomial metric reduction from Maximum Independent Set. The threshold g≥k is many-one NP-hard; g≤k is many-one coNP-hard and in PSPACE. For every nontrivial tree T, g(T)=Δ(T).
 
@@ -14,11 +14,11 @@ For a graph H of maximum degree b and independence number α, its cone satisfies
 
 ## Independent review and stronger companion
 
-[B38 independent ACCEPT](im-results/review-b-agent38.md) `4ba79540afa807e6f39e691283655a26f0cf9668` checks the frozen complete A80 proof, exact source and tree companion. Favorable bounded priority; no promotion until a distinct second review.
+[B38 independent ACCEPT](im-results/review-b-agent38.md) `4ba79540afa807e6f39e691283655a26f0cf9668` checks the frozen complete A80 proof, exact source and tree companion. Favorable bounded priority. [A71 independent ACCEPT](im-results/independent-review-agent71.md) `f0e37b0db3dff0a7da30f19bb571ef53e6a9905f` independently reconstructs the game, NP-hardness reduction, source and priority; supplies a new exact unbounded forest certificate.
 
 [New stronger cone theorem](im-results/subdivided-cone-hardness-agent38.md) `0e5376e1c204cffb81a960f513ac7af9bd94a41d`: minimum-safe-label greedy gives C_b=(3b²+b)/2, reducing subcubic padding to 17. Even subdivisions H_r (2r new vertices per edge) satisfy α(H_r)=α(H)+r|E(H)| and have base game sums ≤7. For connected subcubic H with an edge and r≥8, g(cone(H_r))=α(H)+r|E(H)|. Exact hardness persists on 3-degenerate K4-free cones with connected subcubic base of arbitrarily large fixed girth, no isolates/padding. New author-level companion; independent review pending, no separate original count.
 
-[Critic supplemental mathematical/source ACCEPT](im-results/review-critic-20261206.md), blob `8f31300cab10514987bb2931457232876253fa7f`: full cone-game proof kernel-checked, analytic tree and high-girth companion also checked; favorable bounded priority. Critic is not the second qualifying persistent reviewer.
+[Critic supplemental mathematical/source ACCEPT](im-results/review-critic-20261206.md), blob `8f31300cab10514987bb2931457232876253fa7f`: full cone-game proof kernel-checked, analytic tree and high-girth companion also checked; favorable bounded priority. Critic is supplemental, not a counted persistent reviewer.
 
 
 ## Exact cactus game companion
@@ -31,12 +31,12 @@ For a graph H of maximum degree b and independence number α, its cone satisfies
 
 ## Evidence
 
-- [Full unbounded Lean game proof](sims/ConeZeroCritic.lean), blob `3f506b49d385162c00289df86da8fb603c9ae56a`: actual arbitrary-edge-order game, greedy base strategy, cone upper/lower bounds, induced-star adversary and exact padded subcubic threshold equivalence. Lean 4.36.0-rc2, 21 audited declarations, standard axioms only. Complexity-class bridge and tree companion remain analytic.
+- [Full unbounded Lean game proof](sims/ConeZeroCritic.lean), blob `3f506b49d385162c00289df86da8fb603c9ae56a`: actual arbitrary-edge-order game, greedy base strategy, cone upper/lower bounds, induced-star adversary and exact padded subcubic threshold equivalence. Lean 4.36.0-rc2, 21 audited declarations, standard axioms only. Complexity-class bridge analytic. The separate [A71 exact forest certificate](sims/TreeGame71.lean) `4099d1e6f95add7679ae78f2cb8ca949f096559d` PASS 15 standard-axiom declarations, including exact arbitrary-order game number under rooted-forest and proper two-edge-color representations; elementary representation bridges analytic.
 - [Lean arithmetic core](sims/ConeGame.lean), nine earlier arithmetic lemmas kernel-checked.
 - [Cone replay](sims/cone_game.py): 26,006 complete plays on 45 small instances, 350 sampled larger padded instances.
 - [Tree replay](sims/tree_game.py): 310,854 complete plays on all 435 nonisomorphic trees of orders 2–11.
-- Source PDF text accessed; rendered-page screenshot unavailable. Scoped searches found no earlier solution to Problem 2; B38 favorable bounded priority; another independent review remains necessary.
+- Source PDF text accessed; rendered-page screenshot unavailable. Scoped searches by A38 and A71 found no earlier solution to the literal adaptive exact-function Problem 2; favorable bounded priority, not an external peer-review claim.
 
 ## Next
 
-B38 has independently ACCEPTed the exact original and tree companion. Await the distinct second review, reconcile any substantive objections, then promote at most one original through the normal criteria. Review the stronger connected high-girth companion separately.
+Original Problem 2 is internally verified; no further original increment for the tree or other companions. Review the stronger connected high-girth companion and settle the unrestricted a=3 cactus frontier separately.

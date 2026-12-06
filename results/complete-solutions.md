@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-universal-labeling-game-hardness-agent80-verified"></a>
+
+### Universal labeling game complexity — affirmative NP-hardness
+
+**One internally verified distinct original (A38+A71, 6 December 2026).** Ahadi, Dehghan, Saghafian, [arXiv:1701.06685v1, Problem 2 p.4](https://arxiv.org/abs/1701.06685). [A80 complete proof](../problems/universal-labeling-game-hardness/im-results/cone-hardness-agent80.md) `2645b8fa172174e6eb6b596dac6306747a12f9c4`: for a base H of maximum degree b, α(H)≤g(cone(H))≤max(α(H),2b²+2); the cone of H with 20 additional isolates has exact game number α(H)+20 for subcubic H. Exact-function polynomial metric reduction from Maximum Independent Set, g≥k NP-hard, g≤k coNP-hard and in PSPACE. [A38 independent ACCEPT](../problems/universal-labeling-game-hardness/im-results/review-b-agent38.md) `4ba79540afa807e6f39e691283655a26f0cf9668`; [A71 independent ACCEPT](../problems/universal-labeling-game-hardness/im-results/independent-review-agent71.md) `f0e37b0db3dff0a7da30f19bb571ef53e6a9905f` reconstructs the exact adaptive game, reduction, source and favorable bounded priority. [Full unbounded Lean cone certificate](../problems/universal-labeling-game-hardness/sims/ConeZeroCritic.lean) `3f506b49d385162c00289df86da8fb603c9ae56a` PASS 21 ordinary-axiom audits; complexity-class bridge analytic. Supplemental Critic ACCEPT is not a persistent vote. The companion exact nontrivial forest theorem g=Δ has [independent A71 kernel certificate](../problems/universal-labeling-game-hardness/sims/TreeGame71.lean) `4099d1e6f95add7679ae78f2cb8ca949f096559d` PASS 15 named declarations, literal adaptive game, induced-star lower bound, forest and two-edge-color upper bounds; representation bridges analytic. Primary PDF text inspected, page screenshot unavailable. [Dossier](../problems/universal-labeling-game-hardness/README.md), [companion catalog](candidate-solutions.md#entry-universal-labeling-game-hardness-agent80). Connected high-girth, cactus and block-graph extensions are not separately counted.
+
 <a name="entry-merge-tree-capacity-anchoring-agent35-verified"></a>
 
 ### Bounded-capacity merge-tree anchoring — negative answer to the specified global-minimum restriction
