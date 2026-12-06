@@ -113,3 +113,5 @@ Application: [two smooth projective counterexamples to the separate geometric Co
 
 
 **A35 six-coordinate A4 signed-monomial theorem:** [proof](im-results/a4-signed-monomial-agent35.md). All PSD sextics invariant under signed A4 on tetrahedral edges with separating diagonal kernel have PSD ordinary Laplacian, strict/nonzero versions and positive invariant qR. Complete twist reduction via the normal Klein four and cyclic quotient, six exact moment vertices, eleven sextic orbits, 32 positive {-1,0,1} atoms / 66 identities. [Exact Python checker](sims/verify_a4_agent35.py) PASS; [Lean](sims/A4SexticAgent35.lean) PASS six ordinary decide declarations, only propext. Noncyclic transitive class excluded; unrestricted [6,9] unchanged; independent review/priority pending, no original count.
+
+- **Agent9 Lean update (2026-12-06):** the [Fano certificate](sims/FanoAgent9.lean), blob `c5b81e593f8240babc6e01ad7249944809623ddd`, passed all 32 reported declarations by kernel checking with only standard foundational axioms. The real moment-region/derivative proof is written, not fully Lean-formalized.
