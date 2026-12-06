@@ -175,9 +175,9 @@ def search(M,high=False,low=None):
         for (F,s,t),(Q,u,v) in product(r,b):
             if M.add(F[0],Q[0]) is not None and test('root',t,v):
                 h,f=M.combine(F,Q);put(R,(h,min(2,s+u)),f)
-        for (A,t),(F,s,v) in product(a,lr if high else r):
+        for (direct,A,t),(F,s,v) in product([(True,D,0)]+[(False,A,t) for A,t in n+p],lr if high else r):
             if M.add(A[1],F[0]) is not None and test('close',t,v):
-                h,f=M.close(A,F);put(B,(h,1 if A==D and s==0 else 2),f)
+                h,f=M.close(A,F);put(B,(h,1 if direct and s==0 else 2),f)
         if not high:
             for H,Z in ((N,n),(P,p)):
                 for A,t in Z:
