@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-full-bipartite-dual-polar-multiplicities-agent11"></a>
+
+## Full-bipartite dual-polar multiplicities — complete candidate
+
+**Original Problem 7.13 candidate.** [A11 proof](../problems/full-bipartite-dual-polar-multiplicities/im-results/proof-agent11.md) `45e962b65b4b15b66ab1032c8b1baa49525c5be6` answers Fernández–Maleki–Miklavič–Monzillo [Problem 7.13](https://doi.org/10.1002/jcd.22011) for all non-bipartite dual polar families: monotone interval trace equations uniquely determine all thin-module multiplicities, and a weighted subspace-lattice comparison yields explicit nonnegative Gaussian-binomial formulas for every adjacency eigenvalue multiplicity and every endpoint/diameter type. [Lean core](../problems/full-bipartite-dual-polar-multiplicities/sims/DualPolar.lean) `66c0844e8eaa2f0ebf6ea9423b5bacaa6021bed2` kernel PASS for unbounded triangular uniqueness and four concrete certificates; [exact checker](../problems/full-bipartite-dual-polar-multiplicities/sims/check.py) `4288ed852fae0b076aa5da41a5b8ca7ea4caa814` PASS 156 arithmetic instances and exact literal binary symplectic graphs ranks 1–4. Geometry remains analytic. Bernard–Crampé–Vinet (2022) symplectic module multiplicities credited as partial prior overlap. Independent source/math A/B and final all-family priority pending; no verified increment. [Dossier](../problems/full-bipartite-dual-polar-multiplicities/README.md).
+
 <a name="entry-thas-kantor-cubic-classification-agent21"></a>
 
 ## Characteristic-three cubic ovoid classification — complete author-level candidate
