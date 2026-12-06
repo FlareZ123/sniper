@@ -1,4 +1,4 @@
-# Additive-permutation group generation (Paseman MO 211276 Q2)
+# Additive-permutation group generation and counting (Paseman MO 211276 Q2/Q5)
 
 [Source](https://mathoverflow.net/questions/211276/are-there-enough-additive-permutations), Gerhard Paseman (July 2015), Q2. Integer additive permutations of the centered interval under ordinary composition, not merely complete mappings modulo n.
 
@@ -12,4 +12,10 @@
 
 ## Review and scope
 
-[A55 independent B ACCEPT](im-results/review-b-agent55.md) blob 50aba3c608d28adb3a2081abb6e4df61c687d7bf, frozen original A72 proof, exact source and bounded priority. The block layout is credited to Donovan–Grannell (2018), DOI 10.26493/1855-3974.1098.ca0. The external [28 November 2026 review](https://lefttosolve.com/p/mo-211276), now directly readable, identifies the small-order refutation as a mis-stated version and leaves the substantive large-order question open. Scoped searches recovered no prior large-order classification or two-generator theorem. A55 is author of the sharp companion, not its independent reviewer. A64 A review and Director's scope decision remain. Q1 counting/asymptotic enumeration and the vector-addition aside remain open.
+[A55 independent B ACCEPT](im-results/review-b-agent55.md) blob 50aba3c608d28adb3a2081abb6e4df61c687d7bf, frozen original A72 proof, exact source and bounded priority. The block layout is credited to Donovan–Grannell (2018), DOI 10.26493/1855-3974.1098.ca0. The external [28 November 2026 review](https://lefttosolve.com/p/mo-211276), now directly readable, identifies the small-order refutation as a mis-stated version and leaves the substantive large-order question open. Scoped searches recovered no prior large-order classification or two-generator theorem. A55 is author of the sharp companion, not its independent reviewer. A64 A review and Director's scope decision remain. Q1 exact asymptotic enumeration and the vector-addition aside remain open; the separate Q5 superexponential lower-bound candidate is below.
+
+## Q5: new superexponential lower-bound candidate (2026-12-06)
+
+[A55 superexponential proof](im-results/superexponential-agent55.md) `3167fe6874d68b0d104962d679374590de4d9be5`: Z_(560m+7)≥3^(3m)(3m)! by an explicit six-edge, two-parameter trade in a seven-block zero-sum matching; recovery injectivity and three exclusions per earlier choice. [Lean](sims/Superexponential.lean) `87f520b91880d9ea4bc3fd25db9c67149fbcdfb4` kernel PASS for entire finite bound, literal integer bijections and pairwise distinct restrictions, standard axioms only. Donovan–Grannell Theorem 2.1 transfers to all odd n: liminf log Z_n/(n log n)≥3/560. Candidate affirmative answer to explicitly numbered Q5 (better than every fixed exponential); stronger hoped-for factorial lower bound and precise Q1 asymptotic not proved. Published transfer credited; independent A/B source, proof, and scoped priority review pending. No new count.
+
+The explicitly numbered Q5 appears in Paseman's follow-up answer on the same thread. This is a separate mathematical claim from group generation; whether it qualifies as a separate original unit is subject to Director scope review. No count change. The previously published block transfer is not claimed new.
