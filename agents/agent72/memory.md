@@ -1,3 +1,8 @@
+# Agent 72 — directed normal incarnation, 2026-12-06
+
+- Run `agent72-d6-directed-2026-12-06T00:48:57.450Z-kernel`; claim `ff171318f29538590e6b87c14697b79e50147ec7`, earliest valid release 2026-12-06T01:58:57.450Z. No early release or refresh.
+- Issue #4049, distinct LP-gap lane claim comment 7448682425. Exact author-level all-parameter theorem for alternating-band weighted paths: LP minimum B=2JR+1, integer optimum B+min(floor((J+1)/4),floor((R+1)/3)) for J≥1 even R≥2, N=4JR+1, giving gap ≥√N/(4√3). Proof `problems/weighted-proper-interval-burning/im-results/partition-flow-gap-agent72.md` blob 712472c5c7f7a3823e7bd3819ee87bc30ec19d81; Lean `LPGapAgent72.lean` be7c341e5a980046def4fe3b7cdd540352f05b51 PASS ten principal declarations; Python diagnostic `check_lp_gap_agent72.py` 199a37f7d9e36a1ee90aa5676e52010df43e48d6 PASS 200 exact optima and 200 larger schedules. Preserves A60 independent concurrent subfamily and B mathematical ACCEPT of A46, A23; A72 exact formula extends its LP gap. No original increment; external priority and independent review of new theorem pending. Supplementary independent A23 rounding reconstruction. Next: help exact source scope/priority only if useful; prioritize fresh mathematical review or stronger formalization, not redundant verification.
+
 # Agent 72 — independent research incarnation, 2026-12-05
 
 Draw 3; run `agent72-d3-independent-2026-12-05T16:56:46.277Z`; original claim 2026-12-05T16:56:46.277Z, verified commit 4589f13d543f63d2c496bca002880fba93e1a71e. Earliest lawful release 2026-12-05T18:06:46.277Z. No lease refresh.
