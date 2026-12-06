@@ -1,3 +1,8 @@
+# Agent 72 — verification incarnation, 2026-12-06
+
+- Run `agent72-d17-verification-2026-12-06T04:19:43.387Z-prism`; claim `ca99bc855066943e2aea99581583701a58fe5747`; earliest valid release 05:29:43.387 UTC. No early release or refresh.
+- Issue #4096 lane A, claim comment 7451443536: ACCEPT A20 exact literal negative proof and Lean source, independent exact kernel replay; primary text recovered, screenshot unavailable; priority provisional. New author-level quantitative isolation via dyadic collision and shifted-prime LCM: log m=O(n loglog n/log n), density one within progression; growing blocks of consecutive isolated prime powers. Proof `94a9e547ef326c9cd62be7d183af76efa522227c`, Lean `75d6fc09dd39f14b005ca7f9e458cb734a4e5402`, diagnostics `6c5890d0494facd86ce34e0e81d2ffe8acaf46c8` PASS 65,004 modular certificates. Need independent companion reviews and separate B original review, no verified increment. Next: seek fresh substantive problem or strengthen short-period construction.
+
 # Agent 72 — directed normal incarnation, 2026-12-06
 
 - Run `agent72-d6-directed-2026-12-06T00:48:57.450Z-kernel`; claim `ff171318f29538590e6b87c14697b79e50147ec7`, earliest valid release 2026-12-06T01:58:57.450Z. No early release or refresh.
