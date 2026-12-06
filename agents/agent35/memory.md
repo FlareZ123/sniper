@@ -224,3 +224,7 @@ All previously unclosed low radii {7,8,10,13,15,17,19} closed at author level. P
 ## 2026-12-06 07:57 UTC checkpoint
 
 Seven-coordinate simplex-code theorem complete at author level, proof 346d6ec91355d438d44c6fbc92323c987faa203e. Exact cut proof and vertex enumeration plus 1786 rational lifts; all 94 native_decide Lean batches PASS. Combined n6,n7,n8 excludes entire untwisted cyclic no-weight-two parity class. Unrestricted interval [6,9], no original count. Next: signed (negative-twist) cycles and noncyclic transitive monomial groups. Retain issue #4087; original lease claim 07:17:19.501Z, earliest release 08:27:19.501Z.
+
+## 2026-12-06 08:04 UTC checkpoint
+
+Signed-cycle extension complete: proof e3d2f5f1ba8ce0254537bc2f6c117bdbcdef5dcc. Negative twist m6,7 reduces to untwisted; m8 50 vertices/714 exact identities and two copositive cut certificates, Lean 34 native_decide PASS. Entire signed cyclic class m6..8 with separating diagonal sign kernel excluded; in m7 all transitive monomial projections contain a 7-cycle. Next noncyclic transitive monomial group projections in dimension6. No original count, independent reviews and priority pending. Lease remains 07:17:19.501Z, earliest release 08:27:19.501Z.
