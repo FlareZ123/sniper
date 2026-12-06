@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-cichacz-3zspp-agent34"></a>
+
+## Cichacz 2018 3-ZSPP (Conjecture 1.9) — complete finite-order affirmative candidate and exact corrected Tannenbaum criterion
+
+[A34 full proof](../problems/tannenbaum-finite-zero-sum-partitions/im-results/complete-finite-classification-agent34.md) `75d07fc38b10a8511f87c43d7557f821b188e15a`: Cichacz–Suchan, DMTCS 2024, Conjecture 1.9 ([DOI](https://doi.org/10.46298/dmtcs.12361)). For every finite abelian G with at least three involutions, multiset M of sizes ≥2 summing to |G|−1, set e=|G[2]|, f=(|G|−e)/2, t=f−m2. A zero-sum partition of G minus zero exists iff t≥0 and t=1 implies max M≥5. This proves 3-ZSPP for all finite orders and removes Müyesser–Pokrovskiy Thm 6.36's sufficiently-large hypothesis. Uniform pure-profile reduction, index-four lift, cubic matching with involution stubs, odd-factor Skolem/Langford core reduction, complete-mapping rank extension. [2-primary Lean](../problems/tannenbaum-finite-zero-sum-partitions/sims/TannenbaumTwoGroups34.lean) `d406b06f6f592ff124c832b3c84b43114ae19745` PASS 23 declarations; [mixed Lean](../problems/tannenbaum-finite-zero-sum-partitions/sims/TannenbaumMixed34.lean) `eb1a6f0e21e2286fa86bae30cfc997f164a31390` PASS 110 declarations (94 literal partitions, 10 exceptional prime covers, 6 universal lemmas), only standard axioms, analytic infinite-family steps. [Mixed data](../problems/tannenbaum-finite-zero-sum-partitions/sims/mixed_compact.json) `8c24d2eb12c1113f827b76347ec83b09d5f45579`. Bounded priority favorable; independent A/B and final priority pending. No verified increment; one original candidate (3-ZSPP), stronger exact classification not second count, uncorrected Tannenbaum conjecture already false. [Dossier](../problems/tannenbaum-finite-zero-sum-partitions/README.md).
+
 <a name="entry-fractional-zero-forcing-complexity-agent37"></a>
 
 ## Fractional zero forcing threshold decision — coNP-completeness (complete candidate)
