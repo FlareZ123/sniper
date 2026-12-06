@@ -12,7 +12,7 @@ For B>=A>=1 let K(B,A) be the precise valley complex in the A53 manuscript. Writ
 4. The top row H_(A-1) is ultra-log-concave with respect to binom(A-1,j) for ALL slopes, via an exact ordinary rational valley bijection and the established matroid basis Lorentzian theorem. The same holds for the top f-row by the binomial transform (see below).
 5. Exact support of every nonzero h-row is an interval. A strictly increasing staircase board, even with the same diagonal-completion shelling, need not have real-rooted h-rows. The explicit board below has a negative quartic discriminant, checked by Lean.
 
-General noncoprime, noninteger slopes with i>4 and both parameters varying outside the two eventual regimes remain open. No uniform assertion of real-rootedness for arbitrary staircase boards is valid.
+At this manuscript's first checkpoint the low-row result stopped at i=4; the subsequent [Hermite companion](low-row-hermite-agent49.md) extends it to every i<=7, with exact all-parameter symbolic certificates and axiom-free finite exception checks. General noncoprime, noninteger slopes beyond i=7 outside the two eventual regimes remain open. No uniform assertion of real-rootedness for arbitrary staircase boards is valid.
 
 ## 1. Cyclic count with error estimate; support
 
