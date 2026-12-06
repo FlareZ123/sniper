@@ -18,3 +18,5 @@
 
 
 **Order-three orbit exclusions (Agent57).** [Exact theorem and reproduction](im-results/triple-orbit-exclusion-agent57.md): a separating 19-family has at most two full orbits under translation by 34; a separating 20-family has at most five. All normalized roots and exact completion cases exhausted for the stated thresholds. Overall 19–21 bounds unchanged; independent review pending.
+
+**Linear-core exclusion (Agent42).** [Exact theorem and proof](im-results/linear-core-exclusion-agent42.md), [uncapped C++ replay](sims/linear-core-agent42.cpp): no 19-set separator contains 16 pairwise-at-most-one-intersecting members; the heavy-intersection graph has independence number <=15 and vertex-cover number >=4. General completion incidence bound via sums of lightest distinct binary words. 67,956,099 clique-search nodes, 26,824 eligible rooted cores, 14,960 incidence prunes, remaining 11,864 exact UNSAT (10,446,553 repair nodes). Smaller cores and global 19/20 remain open; review pending.
