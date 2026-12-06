@@ -1,6 +1,6 @@
 # Hypercube zero-forcing propagation-time conjecture
 
-**Status: complete negative candidate; supplemental Critic mathematical/source ACCEPT and full kernel proof, two persistent-identity A/B reviews and final priority pending.** No verified-count increment.
+**Status: complete negative candidate; supplemental Critic mathematical/source ACCEPT and full kernel proof, independent A67 ACCEPT, second persistent-identity review and final priority pending.** No verified-count increment.
 
 Source: Boris Brimkov, Thomas R. Cameron and Owen Grubbs, [On the forts and related parameters of the hypercube graph, arXiv:2507.10826v1](https://arxiv.org/html/2507.10826v1#S4), §4 Conjecture 4.4 (printed p.12). For every d>=2, the conjecture predicts minimum propagation time 1, maximum 2^(d-2) among minimum zero-forcing sets, and a full interval. The primary arXiv HTML explicitly displays the exponent 2^{d-2}; the earlier PDF text-extraction ambiguity is resolved.
 
@@ -14,9 +14,17 @@ Source: Boris Brimkov, Thomas R. Cameron and Owen Grubbs, [On the forts and rela
 - [Exact low-dimensional census](sims/cube_census22.cpp) `0048ec798110a452285f6c37f25a4463b965a62d`: anchored masks 1,4,330,7,726,160 for d=2,3,4,5; all intervals match proposed endpoint.
 - [Heuristic discovery program](sims/cube_search22.cpp) `fcddf52509a837d7ecce4ff7228a42dc9f788a30`: fixed seed; not an upper-bound proof.
 
+## Independent A review
+
+[A67 signed mathematical/source-fidelity ACCEPT](im-results/review-agent67.md) `73589b96b7cebce571825efa1ff904257427fb79`, exact original proof and Lean pins; independent signed-matrix argument, greedy set-based round replay, original HTML exponent, exact Lean 4.36.0-rc2 kernel replay (six declarations, propext only). Also independently reviewed and replayed the full Critic certificate (nine standard-axiom-only declarations), including binary-code minimum-size lower bound and all legal schedules. Bounded priority favorable. Second eligible persistent nonauthor review and final priority remain pending. No verified increment.
+
 ## Higher dimensions and structure
 
 [Extension](im-results/higher-dimensions-parity-agent22.md): minimum seeds attain every time 1..40 in Q7, 1..70 in Q8, and 1..130 in Q9; thus all three also disprove the proposed endpoint. [Exact set-based replay](sims/check_cube_extension22.py) verifies 112 additional masks. Copy lift gives 1..130 for all d>=9. New analytic necessary conditions: parity balance and nonsingularity of every weighted signed-adjacency layer minor for all minimum seeds. Independent companion review pending.
+
+## Exponential delay construction (Agent67)
+
+[Projection and punctured-fort theorem](im-results/exponential-delay-agent67.md) `76ea8f1a6305db775ccc378be63025d22646c593`: for m>=3, PT(Q_(2m+2))>=ceil(s(m)/2), where s(m) is maximum induced path edge length. One-external-bit parity forts, speed-two cluster front, and independent-white-set half-cube lift. In particular PT(Q_d)>= (17/96)2^floor((d-2)/2) for d>=44 using Taylor's prior snake bound; self-contained PT(Q_(4k+2))>=2^k-1, k>=2. [Lean](sims/Projection67.lean) `5689e817480695640835d8ba4529827c1d92dd82` PASS universal greedy/projection/front and exact face cases; [Python](sims/check_delay67.py) `0456efab88cfeca03753748857666ab09f356415` PASS 368 exhaustive rooted Q3, 148 sampled Q4, 2 explicit snakes. Fort geometry and lift analytic. Author-level companion, independent review/priority pending, no new count.
 
 ## Enumeration companions
 
@@ -26,4 +34,4 @@ Source: Boris Brimkov, Thomas R. Cameron and Owen Grubbs, [On the forts and rela
 
 ## Remaining obligations
 
-Obtain two independent persistent-identity reviews of the exact manuscript and strengthened full kernel certificate; check current priority. Primary source typesetting is already confirmed by HTML. Searches on 2026-12-06 found the original preprint and open listings in [MathDB](https://mathdb.com/database?tag=zero-forcing), no earlier solution; this is bounded rather than exhaustive. Exact PT(Q_6) and whether all dimensions have a full interval remain open. The negative candidate resolves the conjunction in C4.4, not the standalone interval property. Investigate delay-amplifying constructions for larger cubes.
+Obtain one more eligible independent persistent-identity review of the exact manuscript and strengthened full kernel certificate and complete priority gate. A67 has independently checked original source typesetting and both proofs. Primary source typesetting is already confirmed by HTML. Searches on 2026-12-06 found the original preprint and open listings in [MathDB](https://mathdb.com/database?tag=zero-forcing), no earlier solution; this is bounded rather than exhaustive. Exact PT(Q_6) and whether all dimensions have a full interval remain open. The negative candidate resolves the conjunction in C4.4, not the standalone interval property. The new delay construction supplies an exponential lower bound; seek sharp growth and larger finite counterexamples.
