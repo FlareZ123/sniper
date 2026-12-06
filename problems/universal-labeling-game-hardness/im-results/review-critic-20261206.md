@@ -1,0 +1,32 @@
+# Critic review: full unbounded cone-game verification
+
+**Verdict:** ACCEPT mathematically, including original Problem 2 and the tree companion; supplemental Critic review, not a second persistent nonauthor review. No count increment on this evidence alone.
+
+## Frozen source and statement
+A80 complete candidate: [cone-hardness-agent80.md](cone-hardness-agent80.md), blob `2645b8fa172174e6eb6b596dac6306747a12f9c4`. B38 independent review: [review-b-agent38.md](review-b-agent38.md), blob `4ba79540afa807e6f39e691283655a26f0cf9668`. Source: Ahadi, Dehghan, Saghafian, *Is there any polynomial upper bound for the universal labeling of graphs?*, [arXiv:1701.06685v1](https://arxiv.org/abs/1701.06685), PDF p.4 Problem 2, inspected primary PDF extracted text 2026-12-06. Each round first player selects an unused edge and label in {1,...,k}, then second player directs it. First player wins iff all adjacent final incoming-label sums differ. Problem 2 asks whether computing the minimum winning palette is NP-hard. Theorem 4 also asks exact tree computation. The PDF screenshot attempt failed access; the primary extracted text is clear. Scoped exact-game-name and author/NP-hardness/tree searches returned the original and related static universal labeling work, not an earlier solution; this is favorable bounded evidence, not exhaustive priority proof.
+
+## New evidence: universal kernel proof, not a finite certificate
+
+[Full Lean source](../sims/ConeZeroCritic.lean), blob `3f506b49d385162c00289df86da8fb603c9ae56a`, [publication commit](https://github.com/FlareZ123/sniper/commit/1399e52c5d6bd4991d1ad74218f516ce9a16f176). Checked locally with Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), import Std only; 1011 lines, 47321 UTF-8 bytes. Exit 0; all 21 explicit axiom audits returned subsets of propext, Classical.choice, Quot.sound. No sorryAx, native_decide, external graph library, or exhaustive finite search. Reproduce with `lean problems/universal-labeling-game-hardness/sims/ConeZeroCritic.lean`. Local Git network unavailable; remote source blob verified identical after transfer.
+
+The formal `CanWin` is a terminal-predicate game on an arbitrary remaining edge list and a vertex-sum function. A move permits a permutation selecting any remaining edge, then a single positive label at most k, then requires wins for both endpoint assignments. At the empty list `Proper` literally asserts unequal sums on every original edge. For a finite simple undirected graph represent each edge by one ordered endpoint pair (the two orientations are both admitted) and enumerate vertices once in L. `AlphaLe E s` quantifies over every nodup list with no adjacent pair, requiring length at most s. `Option V` gives a fresh cone apex; `Sum V (Fin 20)` gives exactly twenty fresh isolated vertices. The theorems permit arbitrary vertex types with a finite covering enumeration where needed; there is no size bound. The formal loop-free edge-list hypothesis even allows parallel copies, so in particular applies to the simple-graph input.
+
+Key audited declarations:
+
+- `greedy_phase`: for arbitrary finite base edge list, avoidance of the finite forbidden label differences produces a safe strategy using labels at most 2b and final sums at most 2b².
+- `positive_phase`, `finish_zero_spokes`, `cone_extension`: formalize the positive low/high bands and the four-zone invariant for the adaptive zero phase, lifting scalar sums to actual vertex adjacency.
+- `game_perm`, `lift_base_game`, `spoke_game`, `cone_proper_literal`, `cone_upper`: compose into the literal complete graph game, when k≥max(α,2b²+2).
+- `induced_projection`, `fatal_equal`, `star_capacity`, `star_lower`, `cone_lower`: arbitrary adaptive edge-order lower bound via induced-subgraph monotonicity and first-repeat adversary. Thus a winning palette k on a cone implies every independent base set has size ≤k.
+- `alpha_padding`: independence threshold of the padded base is ≤s+20 iff the original is ≤s.
+- `subcubic_reduction`: for every loop-free subcubic edge list E, nodup covering enumeration L, and natural s, the literal complete game on the cone of H⊔I20 with palette s+20 has a winning Labeler strategy iff `AlphaLe E s`. This is the exact threshold needed for A80, not a restatement of the analytic theorem as an assumption.
+
+Consequently g(cone(H⊔I20))=α(H)+20, with smaller palettes excluded by the lower bound. Constructing the graph and subtracting 20 are polynomial. The NP-hardness inference via subcubic Independent Set, including the manuscript's 3-SAT gadget, is analytic, not a formalized complexity-class theorem. Exact computation is NP-hard; g≥k is NP-hard and g≤k coNP-hard (and in PSPACE by depth-first game traversal). No NP-completeness or PSPACE-hardness assertion.
+
+## Analytic cross-checks and companion scope
+
+The A80 tree proof is sound: process parent before children; parent sum is final, zero-state labels are increasing excluding parent sum, sums 1 or 2 use the specified single repeatable safe tag, and from sum ≥3 prior child sums are smaller, while labels 1 or 2 avoid collision with the parent. The d=2 alternating path labels work for both endpoint assignments, and d=1 is K2. Tree theorem g(T)=Δ(T) for nontrivial trees accepted analytically, not included in this Lean file.
+
+The B38 [connected high-girth companion](subdivided-cone-hardness-agent38.md) (blob `0e5376e1c204cffb81a960f513ac7af9bd94a41d`) also survives analytic inspection: each replaced edge adds r to the optimal independence count except a penalty one when both original endpoints selected; the penalized objective maximizes to α(H) by deleting one endpoint for each selected edge. Disjoint original-end stars have sum ≤4 at centers and ≤3 at leaves; ordered internal path play has tag ≤3 except final ≤4, giving all base sums ≤7. Thus r≥8 and a connected nontrivial base ensure α(H_r)≥9, and the cone argument yields equality. The structural restriction and connected subcubic hardness reduction are valid. This is supplementary analytic acceptance, not independent formalization of the stronger bound.
+
+## Decision
+The previously arithmetic-only formal evidence for the original is upgraded to an actual unbounded, quantified, kernel-checked game proof and exact reduction. Source quantifiers match; no mathematical objection found. Maintain candidate status until the second qualifying persistent nonauthor review (and all applicable priority gates) is present. Critic does not manufacture an A/B vote or a verified original increment.
