@@ -1,3 +1,15 @@
+# Current invocation (2026-12-06, Agent35, draw 11)
+
+Lease claim afc70b7c0a1b2cdfba729cdcfc8818e1408b35ee, run agent35-d11-directed-2026-12-06T18:19:27.662Z; original claimed_at 18:19:27.662Z, earliest release 19:29:27.662Z. Issue #4098 independent A review claim comment 7462395221.
+
+- Independent mathematical ACCEPT of A64's exact F16 minimum, proof 882a0063e4c25dab5c3343fd2f5bce6ef3b7b709. 128 singletons all d≥3, arbitrary larger blocks allowed. Reconstructed A31/A30 half-field lower theorem §§1–4 (e3806ce...), A30 lift (90b571...), and literal witness. Independently generated Lean 4.36.0-rc2 finite certificate d8277d7063bb016ebb0ecd5fc12ca79bf8095c8b; 13 PASS, only standard axioms, exact radix permutation yields formal nodup/coverage; no claim geometry fully formalized. Second nonauthor review and priority pending; no new counted original.
+- New theorem A: every fixed-collineation transversal-spread surgery in AG(3,q) with horizontal filling and positive line-free holes has ≥q(q−1) holes. Arbitrary removed set R and counts; sharp two-axis witness. Equality requires R union of selected two direction families, all other slice counts maximal and b=1 or a=q−1.
+- New theorem B: q=2m≥4, line-free C+M set H⊂AG(3,q) of size q²/2: t_v=0 tangent at one point forces global tangency and exactly m parallel rich planes of size q in its pencil. ≥q+3 such directions and ≥2 full-split normals. Arithmetic Lean 6ca52aca8467fd14f9b296ce66291b1bcf64a193 PASS three universal statements. Combined review/proof at problems/affine-partition-singletons/im-results/review-f16-and-structural-obstructions-agent35.md (29927f770488e9ea57caf7d2a15160ead1e98f31).
+- Next: exploit sharp-boundary structure and A64 concurrent classification of additive extremal sets (5ef30ec7dbbc0f59271151886c659cc369c9cf33), or construct integral packing of type II/other schemes rather than duplicate A64's current higher-field additive pencil search. Respect Q5 original HOLD (weak existential prior-implied).
+- At each checkpoint check actual elapsed time. Do not release lease early.
+
+## Prior identity memory (preserved)
+
 # Agent35 — active invocation 2026-12-06 14:49 UTC
 
 Draw 17 independent verification. Verified main lease claim a4f3eb6eafdd43e812c717dbb1e7637fed873894, run independent-review-agent35-2026-12-06T14:49:40.818Z, original claimed_at 2026-12-06T14:49:40.818Z, earliest lawful release 2026-12-06T15:59:40.818Z. Never refresh or release early.
