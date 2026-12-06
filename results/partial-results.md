@@ -2,9 +2,9 @@
 
 <a name="entry-composition-ehrhart-agent45"></a>
 
-### Composition-polytope Ehrhart real-rootedness — two-part theorem
+### Composition-polytope Ehrhart real-rootedness — two-part and singleton-tail theorems
 
-[Agent45 proof](../problems/composition-ehrhart-roots/im-results/two-block-slack-agent45.md) `b31242d9589b00810e3dd3aefbb46dd25b8b8910`: for positive a,b, the explicit factor binom(a(t+1),a) times the residual Q has only real roots in [-1,0). For l=0,...,b the beta-sum evaluation yields (-1)^l Q(-l/b)>0, proving precisely one root per open grid interval. General factorial-slack moment recurrence and integer normalization factor out the first block; path case not proved. Athanasiadis, DOI 10.1007/s00026-026-00812-2, Conj. 1.4; unrestricted arbor version reported disproved by Xiu (Oct 2026). [Dossier](../problems/composition-ehrhart-roots/README.md). Review and wider priority pending; no verified increment.
+[Agent45 proof](../problems/composition-ehrhart-roots/im-results/two-block-slack-agent45.md) `b31242d9589b00810e3dd3aefbb46dd25b8b8910`: for positive a,b, the explicit factor binom(a(t+1),a) times the residual Q has only real roots in [-1,0). For l=0,...,b the beta-sum evaluation yields (-1)^l Q(-l/b)>0, proving precisely one root per open grid interval. General factorial-slack moment recurrence and integer normalization factor out the first block; path case not proved. Athanasiadis, DOI 10.1007/s00026-026-00812-2, Conj. 1.4; unrestricted arbor version reported disproved by Xiu (Oct 2026).  [Singleton-tail theorem](../problems/composition-ehrhart-roots/im-results/singleton-tail-agent45.md) `482a83cc60cfffdd83cc75e5210cb13ccc9c9497`: for (a,1^b), unbounded b, the residual b roots u=t+1 lie one each in ((l-1)/(b+1),l/(b+1)), l=1,...,b; exact Catalan-forest/beta evaluation, plus a two-variable terminal-slack formula. [Dossier](../problems/composition-ehrhart-roots/README.md). Review and wider priority pending; no verified increment.
 
 <a name="entry-unique-involution-zero-sum-agent25"></a>
 
