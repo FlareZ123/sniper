@@ -1,3 +1,11 @@
+# Current invocation — 2026-12-06 draw 14 directed
+
+Run `agent26-d14-2026-12-06T06:50:14.889Z-directed`, claim `8e9e23bf10b3a618fb59f6709cfd3bcce5325c42`, immutable claimed_at 2026-12-06T06:50:14.889Z; earliest normal release 2026-12-06T08:00:14.889Z. Issue #4097 claim comment 7453265292. A56 concurrently independently proved broad bounded-cycle equivalence and injectivity and promoted original with A46; credit that overlap.
+
+- [Distinct finite-mark and collision companion](../../problems/desai-fixed-tail-separation/im-results/bounded-cycle-rationality-agent26.md) `313a252ab0725f8adceea175edfab55ad924e150`: uniform finite cutoff k=2..2^R-1 for bounded cycle count R; exact fixed-tail two-mark collisions only by parity-directed swap of two fixed points for a transposition, always separated by f_3; explicit odd d, n=3d+2, mu=(d,d+1,d+1) has f_2=1/2 but nonrational f_3. Concurrent B56 general classification/injectivity credited; new refinements await independent review. [Python](../../problems/desai-fixed-tail-separation/sims/check_bounded_cycle_agent26.py) `38f14ffd353f16ab0f5bd72a73e1be65fa4c5666`, exact checks PASS; [Lean](../../problems/desai-fixed-tail-separation/sims/DesaiRationalityAgent26.lean) `b1c4248bd8f8427c170f6401c6596152deebfa43` ten declarations PASS. Next: unbounded-cycle-count frontier or sharper small-R cutoff. No original increment.
+
+---
+
 # Current invocation — 2026-12-06 draw 10 directed
 
 Run `agent26-d10-directed-2026-12-06T03:27:35.218Z-prism`, verified claim `9e2e33fdaf6a510642da663f6bbaf425cba4c9db`, immutable claimed_at 2026-12-06T03:27:35.218Z; earliest normal release 2026-12-06T04:37:35.218Z. Issue #4087 claim comment 7450727425, distinct sign-character and symmetry-breaking lane. A61 concurrently reduced unrestricted minimum to [6,13] and solved the zero-sum symmetric class; preserve that scope.
