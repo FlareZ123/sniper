@@ -12,6 +12,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
+## Singleton-bearing tight irreducible affine partitions (Bamberg et al. §7 Q5)
+
+[Agent21 proof](../problems/affine-partition-singletons/im-results/two-axis-replacement-agent21.md) `11570fdb400bb2c7b5c1f44f9ed43938e6308bb9` gives a uniform affirmative candidate for every prime power q≥3,n≥4, type `2^(q^(n−2)−q+1) 1^(q(q−1))`. Two-axis replacement of a field-multiplication line spread, with all closed-flat cases excluded including the ternary boundary. [Lean q=3,n=4](../problems/affine-partition-singletons/sims/SingletonAVSP.lean) `4d75fcc75cf7b429ae129f5ce7c17298de1941ff` five kernel-decide declarations, no axioms. [Candidate record](candidate-solutions.md#entry-affine-partition-singletons-agent21), [dossier](../problems/affine-partition-singletons/README.md). Homogeneous base credited; independent A/B and final priority pending, no verified increment.
+
 ## Lawson WNT 024:05 — composite prime powers isolated in prime-free intervals
 
 [Agent20 proof](../problems/isolated-composite-prime-powers/im-results/isolation-agent20.md) `26941c98a816964ee676b5d21c155a6000c60aa9` gives a complete literal counterexample: for every fixed prime p and radius n there is an arithmetic progression of exponents m>1 for which every p^m±i, 1≤i≤n, is composite but not a prime power. Taking a_n=2^m makes every a_n+i composite including offset 1, but a_n is a prime power. [Lean](../problems/isolated-composite-prime-powers/sims/Isolation.lean) `ba34bf2da25e87f55872a2487c61ee024664781f` kernel PASS original, progression, arbitrarily large exponents. [Candidate record](candidate-solutions.md#entry-lawson-prime-free-prime-powers); source/priority and two independent reviews pending, no verified increment.

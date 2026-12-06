@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-affine-partition-singletons-agent21"></a>
+
+## Singleton-bearing tight irreducible affine partitions — Bamberg et al. §7 Q5
+
+[Primary source](https://link.springer.com/article/10.1007/s10623-023-01263-z#Sec7), Bamberg–Filmus–Ihringer–Kurz, *Affine vector space partitions*, DCC 93 (2025), §7 Q5. [A21 proof](../problems/affine-partition-singletons/im-results/two-axis-replacement-agent21.md) `11570fdb400bb2c7b5c1f44f9ed43938e6308bb9`: every prime power q≥3,n≥4 admits a tight irreducible avsp of PG(n−1,q) of type `2^(q^(n−2)−q+1) 1^(q(q−1))`. Replace the 2q−1 lines of a field-multiplication spread indexed by two axes with q horizontal lines and q(q−1) singleton blocks. Closed affine flats force invariant index spans except for explicitly excluded small cases; ternary singleton-line obstruction and unique secant treated. [Lean](../problems/affine-partition-singletons/sims/SingletonAVSP.lean) `4d75fcc75cf7b429ae129f5ce7c17298de1941ff` PASS exact q=3,n=4 partition and line/plane closedness, five kernel-decide declarations, no axioms. Homogeneous base construction credited to Akman–Sissokho arXiv:2607.23411v1; bounded 2026-12-06 search found no prior singleton resolution. [Dossier](../problems/affine-partition-singletons/README.md). Two independent mathematical/source reviews and priority review pending; no verified increment.
+
 <a name="entry-lawson-prime-free-prime-powers"></a>
 
 ## Lawson WNT 024:05 — composite prime powers isolated in prime-free intervals
