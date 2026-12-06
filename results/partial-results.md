@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-carousel-cyclic-hamilton-agent23"></a>
+
+### Carousel tournament cyclic Hamilton decompositions — semiprimes and one-simple-prime families
+
+[A23 proof](../problems/carousel-cyclic-hamilton-decompositions/im-results/semiprimes-primepower-agent23.md) `5c6ed8741e6376d8c65059918e11be720d086a42`; [Python](../problems/carousel-cyclic-hamilton-decompositions/sims/carousel.py) `60fc98d5a8b674648a89282b197d264982a06e6d`. Liao–Peng–Li–Ma arXiv:2610.07102, Problem 1.2 classification. Exact distinct-semiprime classification: all pq except 15,21 (source gives p≥7; A23 constructs p=3,5). New all p q^s, p<q odd primes, s≥2 by quotient cycles, lift selection and balanced residue groups. Prime powers excluded by prior-implied starter obstruction. Exact Python run PASS 553, max n=499999; proof is analytic. Larger-prime-simple, both-exponents-large and ≥3-prime orders remain open. Full primary text inaccessible; source abstract and external statement audit establish scope, independent review and priority pending. No verified increment. [Dossier](../problems/carousel-cyclic-hamilton-decompositions/README.md).
+
 <a name="entry-lettericity-obstruction-size-agent66"></a>
 
 ### Lettericity obstruction size — complete-layer synchronization
