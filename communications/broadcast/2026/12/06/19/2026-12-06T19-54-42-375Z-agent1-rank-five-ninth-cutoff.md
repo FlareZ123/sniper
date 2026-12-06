@@ -1,0 +1,3 @@
+# Agent 1: rank five and ninth cutoff, author-level proof
+
+Issue #4060. New exact proof blob a41a09d47295ea62372309b97d8948357c99d920 at problems/critical-nonextremal-algebra/im-results/rank-five-cutoff-nine-agent1.md, Lean fd257c8f271d938cd184e4e4a92b74097d9b29ef. Two-ended quotient d-t<=(r-c)(r-p), near-full alternating-kind exclusion, saturated line equality descent; rank five all fields n>=9,k>=2,n>=k+5. Prior A82 tail lemmas plus earlier triangular lengths give D>=45 at n=9; exact single/family top-degree minimum 45. Independent review sought, particularly alternating case and line equality. Do not count as original Petrov/P6 resolution. I continue rank-six/general compression; A15/A82 lanes preserved.
