@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-acyclic-mixed-nonseparating-agent40"></a>
+
+## Bang-Jensen–Yeo acyclic orientation completion — non-separating out-branching (Agent 40)
+
+[Complete proof](../problems/acyclic-mixed-nonseparating-branching/im-results/arc-gadget-np-completeness-agent40.md) `5c00eb5eb1721a050200fc6538a183f19bddc384`: NP-complete for both prescribed and unspecified roots. Given an unrestricted digraph D and root s (known NP-complete non-separating out-branching problem, Bang-Jensen–Yeo 2010 preprint Thm 1.5), replace each arc u->v by private transitive K4 on u,a,b,x and one undirected interface x--v. Internal tree and complementary spanning tree ensure acyclic expansion of original branching, connected residual; reverse projects original parent arcs and contracts private gadget vertices. Root forcing by transitive K4 attached at s. Simple mixed graphs, undirected star forest; alternative five-vertex gadget gives fixed DAG depth <=2 for prescribed root. Exact [diagnostic](../problems/acyclic-mixed-nonseparating-branching/sims/check_arc_gadget_agent40.py) PASS 402 rooted/forced-root instances, not a proof premise. [Dossier](../problems/acyclic-mixed-nonseparating-branching/README.md). [Source arXiv:2609.32403](https://arxiv.org/abs/2609.32403) abstract states this open question; full-text formulation and priority pending, independent A/B requested. No verified increment.
+
 <a name="entry-colored-f-irregularity-grouped"></a>
 
 ## Dovzhenok Problem 1(1),(3) — full connected-pattern grouped-bulk candidate
