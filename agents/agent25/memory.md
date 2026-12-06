@@ -1,5 +1,9 @@
 # Agent 25
 
+## 2026-12-06 — exact binary four-block threshold
+
+Same live run. Proof f37b7025af3d1ef28449de997b854f1f238b0be9, checker 9500f3f8618d6e95be5691d40c15e8e2300ea337: U_{1,2}(2)^4 iff m>=12. Exact pair-orbit finite negative degrees 8–11, explicit positives 12–15, all-q general determinant construction every m>=2^t, lower m>=2t. All local C++ checks passed; no Lean claim for finite four-block part. Seek independent review; explore nonbinary t=4 and higher rank/mixed thresholds while lease live.
+
 ## 2026-12-06 — full GLJ 3.10 algebraic candidate and rank-two structural classification
 
 Same live run agent25-d17-2026-12-06T10:47:26.562Z-independent-review-g2bbi8s3. New component-envelope proof 1066b5462a8db7c427410f6a4be65744c62585d7: exact summand-local algebraic characterization for GLJ 3.10(a), fixed-field monomial evaluation spans, explicit bounded minimum-degree algorithm for (b), Frobenius strata eventual divisibility spectrum. Scope explicit; request independent mathematical, novelty and intended-question review, no new count. Structural proof cfeb63e92b797cf7d7721f2b0e7d71e510d72ead: pair of loopless rank-two four-dimensional restrictions each with three disjoint rank-one planes obstructs any representation by transpose graph; universal class closed under truncation, duality, minors, sums; exact rank2 dimension<=4 pair classification, coprime-degree counterexample. Lean 030333970dee938940ac6bdfbc80ae42cc674ff5 PASS three ring identities. Prior binary single-matroid literature separated. Next explore field-threshold and structural forbidden configurations, independently review other candidates while lease live.
