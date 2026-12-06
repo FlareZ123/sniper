@@ -138,3 +138,7 @@ The models differ: their input is a tuple of potentially different matroids with
 Further literature check: Ercan, arXiv:2612.02473v1, Theorem 13.17, gives an explicit \((A_r+P_r)(k-1)\) symmetric-exchange diameter bound for every matroid satisfying indexed White, including split matroids. This is a diameter upper bound, not a shortest-path algorithm; for split matroids Bai–Zhang's \(r+3(k-2)(r+1)\) bound is substantially sharper in rank dependence. Record it as related context, not a conflict.
 
 Strengthen the hardness statement: for a 3-in/3-out Eulerian digraph D with m arcs, the constructed U_{3,m} pair has distance m-c(D). Hence the threshold decision \(d(X,Y)\leq m-t\) is equivalent to MAX-DCD's \(c(D)\geq t\). MAX-DCD threshold is NP-complete (NP-hard by Amir et al.; a cycle partition is a polynomial certificate), and a path of length at most m is an NP certificate for the restricted distance decision. Thus the decision problem is NP-complete on U_{3,m}.
+
+## 2026-12-06 — complexity boundary at sequence length two
+
+Bai–Zhang's Theorem 2 (Bérczi–Schwarcz) gives a polynomial-time shortest-exchange algorithm for compatible pairs of bases in split matroids, with length at most min{r, r−|X₁∩Y₁|+1}. The MAX-DCD reduction uses k=|V| as part of the input and therefore establishes NP-completeness only for variable sequence length; state this boundary explicitly. It does not conflict with the k=2 result.

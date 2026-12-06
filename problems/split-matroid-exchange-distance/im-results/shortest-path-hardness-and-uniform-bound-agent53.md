@@ -74,7 +74,7 @@ Amir, Hartman, Kapah, Levy, and Porat study the interchange distance between two
 - A. Amir, T. Hartman, O. Kapah, A. Levy, and E. Porat, *On the Cost of Interchange Rearrangement in Strings*, ESA 2007, LNCS 4698, pp. 99–110, [DOI 10.1007/978-3-540-75520-3_11](https://doi.org/10.1007/978-3-540-75520-3_11), Section 2, especially Lemma 1, Theorem 1, Corollary 1, and the degree-three observation following Theorem 2.
 - Journal version: *SIAM Journal on Computing* 39(4) (2009), 1444–1461, [DOI 10.1137/080712969](https://doi.org/10.1137/080712969).
 
-Take a hard 3-in/3-out Eulerian instance \(D=(V,A)\) of MAX-DCD. Construct the compatible basis sequences in \(U_{3,A}\) from Section 2. Theorem 2.1 gives
+Take a hard 3-in/3-out Eulerian instance \(D=(V,A)\) of MAX-DCD. Construct the compatible basis sequences in \(U_{3,A}\) from Section 2. The basis-sequence length is \(k=|V|\), so \(k\) is part of the input; the hard instances have unbounded \(k\). Theorem 2.1 gives
 \[
 c(D)=|A|-d_{U_{3,A}}(X,Y).
 \]
@@ -84,7 +84,7 @@ d_M(X,Y)\leq m-t\quad\Longleftrightarrow\quad c(D)\geq t.
 \]
 The decision version of MAX-DCD is NP-complete: the 2007 result supplies NP-hardness, and a directed-cycle partition with at least \(t\) parts is a polynomially verifiable certificate. The corresponding shortest-exchange-distance decision problem is therefore NP-complete on \(U_{3,m}\); membership in NP follows because a sequence of at most \(m\) exchanges is a polynomial certificate. Consequently, computing a shortest sequence is NP-hard unless \(P=NP\).
 
-**Theorem 3.1.** Computing the shortest symmetric-exchange distance between compatible basis sequences is NP-hard even when the matroid is the rank-three uniform matroid \(U_{3,m}\). Consequently, Bai–Zhang's open question (ii) has a negative answer unless \(P=NP\).
+**Theorem 3.1.** When the sequence length \(k\) is part of the input, the shortest-distance decision problem for compatible basis sequences is NP-complete even when the matroid is the rank-three uniform matroid \(U_{3,m}\); computing a shortest sequence is NP-hard. Consequently, Bai–Zhang's open question (ii) has a negative answer unless \(P=NP\).
 
 The same reduction can be viewed directly through strings: ground-set elements are string positions, basis positions are symbols, and a symmetric exchange swaps the symbols at two positions. With three occurrences of each symbol, every symbol class is a rank-three basis. The directed-graph formulation makes the exact distance formula transparent.
 
@@ -148,6 +148,12 @@ The accompanying script [verify_uniform_exchange_distance_agent53.py](../sims/ve
 These finite checks corroborate the exact formula on the listed instances; they are not used to infer the general theorem or NP-hardness.
 
 ## 7. Novelty, limitations, and status
+
+The boundary case \(k=2\) is already algorithmically understood. Bai–Zhang's Theorem 2 (due to Bérczi and Schwarcz) gives a polynomial-time algorithm for a shortest exchange sequence between compatible pairs of bases in a split matroid, with length at most
+\[
+\min\{r,\ r-|X_1\cap Y_1|+1\}.
+\]
+The NP-completeness result above is therefore for variable \(k\) (and hard instances with \(k\geq3\)); it does not contradict the polynomial \(k=2\) result.
 
 The MAX-DCD and string-interchange hardness are prior results of Amir et al.; they are not claimed as new. The contribution here is the explicit rank-three uniform-matroid encoding and the exact identification of its shortest exchange distance with \(|A|-c(D)\), which transfers that hardness to Bai–Zhang's question (ii). The exact uniform extremum and the resulting refinement of the split upper bound address question (i) partially.
 

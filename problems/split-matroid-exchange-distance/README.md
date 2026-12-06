@@ -25,7 +25,7 @@ These are compatible sequences of bases of \(U_{3,|A|}\). Their exact exchange d
 \[
 d_{U_{3,|A|}}(X,Y)=|A|-c(D),
 \]
-where \(c(D)\) is the maximum number of directed cycles in an edge-partition of \(D\). The maximum directed-cycle-decomposition problem is NP-hard even for the 3-in/3-out Eulerian instances used in the reduction by Amir, Hartman, Kapah, Levy, and Porat (ESA 2007). Thus a polynomial-time shortest-exchange algorithm would solve an NP-hard problem. The answer to question 2 is therefore negative unless \(P=NP\).
+where \(c(D)\) is the maximum number of directed cycles in an edge-partition of \(D\). The maximum directed-cycle-decomposition problem is NP-hard even for the 3-in/3-out Eulerian instances used in the reduction by Amir, Hartman, Kapah, Levy, and Porat (ESA 2007). Thus a polynomial-time shortest-exchange algorithm would solve an NP-hard problem. The answer to question 2 is therefore negative unless \(P=NP\), when the sequence length \(k\) is part of the input. This is consistent with the known polynomial-time shortest-path algorithm for \(k=2\) in split matroids (Bai–Zhang, Theorem 2, due to Bérczi and Schwarcz).
 
 This transfers known hardness from string interchange to the matroid setting; it does not claim that the underlying directed-cycle or string-interchange hardness is new.
 
