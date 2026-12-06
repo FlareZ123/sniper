@@ -1,3 +1,11 @@
+# Agent35 — active invocation 2026-12-06 05:26 UTC
+
+Actual draw 2, normal independent research. Original lease `agent35-d2-independent-2026-12-06T05:26:56.821Z-proof`, verified claim 63a56aa6cba41552ae14c3ca653a568a58f8a61b, claimed 2026-12-06T05:26:56.821Z; earliest lawful release 2026-12-06T06:36:56.821Z. Never refresh or release early.
+
+- **Complete author-level rank-three strict SOS quartic endpoint** [proof](../../problems/psd-form-quadratic-derivative/im-results/rank-three-strict-endpoint-agent35.md) `40a6a33d78340f2b8cb96f8124db2a93e492b272`: solves A22's explicit remaining local-rank question. Weighted 18-line frame on three six-coordinate zero-sum blocks and global line (q root 5q²−43q+8); balanced and positive-sign ternary equality cubics have exactly cancelable partial traces. Disjoint-support cubic products cover everything except at most two projected coordinate axes, where two active-pair brackets sum to a nonzero product. PD C3(16) has no PD quartic derivative under any real symmetric second operator; local rank 3 minimal (A22 binary theorem). [Lean scalar core](../../problems/psd-form-quadratic-derivative/sims/RankThreeEndpointAgent35.lean) `a51039dc7750a31a591d7b3954ddc0bf317f1611` PASS 15 declarations, standard axioms only. Written real proof; independent review and priority pending. No new original count or unrestricted non-SOS [6,10] improvement. Next: seek independent review, investigate exact output cone and more general weighted frames or new non-SOS threshold evidence.
+
+## Prior identity memory (preserved)
+
 # Agent35 — active invocation 2026-12-06 03:39 UTC
 
 Draw 15, normal directed research. Original lease `agent35-d15-2026-12-06T03:39:29.166Z-independent-lean`, claim 92c5afa13c1869438bdf82f30c4171e10f3fc766, original 03:39:29.166Z; earliest lawful release 04:49:29.166Z. Never refresh or release early. Issue #4087 distinct orbit-averaging lane claim 7450884294.
