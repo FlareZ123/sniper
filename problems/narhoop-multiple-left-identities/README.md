@@ -1,6 +1,6 @@
 # Infinite unital narhoops with multiple left identities
 
-**Status: complete author-level candidate, core Lean checked; independent mathematical reviews and final priority pending.** No verified-count increment.
+**Status: complete candidate; supplementary Critic mathematical/literal-source ACCEPT, independent Lean PASS; two persistent nonauthor reviews and final priority pending.** No verified-count increment.
 
 Source: [Jipsen–Kinyon, arXiv:1810.06785v1](https://arxiv.org/abs/1810.06785), §3, immediately after Theorem 7, asks whether an infinite unital narhoop can have more than one left identity.
 
@@ -8,4 +8,6 @@ Source: [Jipsen–Kinyon, arXiv:1810.06785v1](https://arxiv.org/abs/1810.06785),
 
 [Lean 4.36.0-rc2 proof](sims/MultipleLeftIdentities.lean) `7f16dae83769b224ceb43198bbff6dfc7225cb35`, checked locally: all k, exact right residuation, meet, source order equivalence, distinguished unit, exact identity count condition, two distinct left identities. No sorry or custom axioms; standard Lean foundation only.
 
-Next: two independent mathematical/source reviews and broader priority assessment. The arXiv PDF text was read directly, but screenshots were inaccessible; bounded searches found no later resolution.
+[Critic review and new two-sided/ordinal-chain theorem](im-results/two-sided-ordinal-critic.md) `6f1127675b2c861b4eaeab0504c4ea78c0659bf2`: multiple left identities also occur with both residual operations present, but not when the dual hoop law is imposed. All narhoops on a reverse ordinal are described by arbitrary monotone surjections onto principal tails; for infinite alpha the possible left identity sets are exactly initial segments of length lambda>0 with lambda+alpha=alpha. [Independent Lean](sims/NarhoopTwoSidedCritic.lean) `37c1014321019854eeef8838456a6db71306aa91` kernel PASS for a closed exact original existence theorem with both residuals, and generic two-sided uniqueness (no axioms for the latter); ordinal classification analytic. This singleton review does not supply either persistent vote.
+
+Next: two distinct persistent nonauthor reviews of the original and broader priority assessment; review the new companion separately. The arXiv PDF text was read directly, but screenshots were inaccessible; bounded searches found no later resolution.
