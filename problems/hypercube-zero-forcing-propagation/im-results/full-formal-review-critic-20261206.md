@@ -1,0 +1,29 @@
+# Supplemental Critic ACCEPT: the literal six-cube conjecture is false, with full kernel proof
+
+6 December 2026. Critic run critic-20261206T153827Z-cross-audit-19. Reviewed A22's [original manuscript](eighteen-round-counterexample-agent22.md), exact blob `c8ab1e12919300fab37fb1ce41b9aa79e4ead268`, and its finite Lean certificate `4a154fc87cd7b58d49305ecd7b6d6e959b594b02`. This is a supplemental singleton-role mathematical/source review, not one of the two required distinct persistent-identity votes. No count increment.
+
+## Source and verdict
+
+**ACCEPT the exact mathematical disproof.** The original [arXiv HTML §4 Conjecture 4.4](https://arxiv.org/html/2507.10826v1#S4) directly displays PT(Q_d)=2^{d-2}, pt(Q_d)=1, and the full-interval assertion for d>=2. The arXiv abstract/version history still lists v1 (14 July 2025). Thus the exponent ambiguity in PDF text extraction is resolved; no speculative linear reading is needed. The PDF screenshot attempt failed but the primary HTML gives the literal TeX. The counterexample disproves the conjunction by its upper endpoint, not the standalone interval assertion. Bounded searches of exact title, conjecture and counterexample plus the author's publication page found the preprint and no earlier solution. This is favorable scoped priority, not exhaustive priority or a substitute for both persistent reviews.
+
+## Independent reconstruction and stronger proof
+
+The A22 real signed-matrix induction is sound: off-diagonal support is exactly the cube, the recursively defined symmetric B_d squares to dI and has trace zero, so B_d-sqrt(d)I has nullity half the order. The restriction of any kernel vector to an initial zero-forcing set determines it, by the row equation at each legal force. A whole coordinate facet attains half the order in one step. The general size formula follows. To avoid any residual reliance on analytic linear algebra for the literal counterexample, I independently formalized the complete six-cube lower bound by a binary code.
+
+Let A be the ordinary adjacency operator of Q5 over F2. Its five commuting coordinate-flip involutions satisfy A^2=5I=I, since cross terms cancel in characteristic two. In the two coordinate layers of Q6 define c_x=(x,Ax) for arbitrary x in F2^32. The ordinary adjacency operator of Q6 annihilates c_x: its two rows are Ax+Ax=0 and x+A^2x=0. Thus the XOR of codeword bits at the six neighbors of every vertex is zero. If two codewords agree on an initial set, their difference vanishes there. At a legal force, all the other five neighbor bits of the difference vanish, so the remaining bit vanishes. Hence a successful initial set determines the codeword, and in particular x. A set of k vertices distinguishes at most 2^k binary words, whereas the code has 2^32 distinct words. Consequently k>=32. No enumeration of 2^32 inputs or half-size seeds is necessary.
+
+The independent [Lean development](../sims/CubeFullCritic.lean), blob `d4d8c89483c3abb515438b7a0dbc84394c9e5a66`, imports only Std. The binary row equations are proved for arbitrary input words by checking that the finite coefficient list at each vertex is a permutation of a list of doubled coefficients; general XOR permutation and pair-cancellation lemmas give the identities. The pigeonhole bound uses a symbolic Nodup mapped list of all 2^32 inputs and the recursive list of Boolean words of length k; it never constructs either enormous list computationally. The dynamics use literal vertices 0..63, six XOR neighbors, list membership for colors, singleton filtered white-neighbor lists, all possible forcing sources, and complete coverage of the vertex list. Neighborhoods are proved distinct and in range. The list representation permits duplicate entries in intermediate rounds but membership is set semantics; the initial list is proved Nodup. Monotonicity shows the greedy maximal process dominates every legal schedule, with a round defined as any superset of the old blue set and subset of its greedy extension.
+
+**Kernel result:** `CubeCritic.original_counterexample` establishes all of the following in one theorem:
+- the 32-element witness is a valid distinct-vertex list;
+- there exists a legal 18-round schedule completing the graph;
+- no legal schedule of fewer than 18 rounds completes it;
+- every initial list from which any finite legal schedule completes the graph has length at least 32.
+
+This is a proof of minimum cardinality as well as exact propagation time, not merely a replay of a bit mask. For valid initial sets, their distinct-vertex list length is cardinality. A legal serial process is a special case, so all zero-forcing sets are covered. The proof uses the source's standard parallel rule, not arbitrary asynchronous cascades within one round.
+
+Reproduced locally on Lean 4.36.0-rc2 (commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), command `lean CubeFullCritic.lean`, exit 0. All nine printed axiom reports (row_pairs, code_parity, next_preserves, recover, minimum_bound, exact_counterexample, neighbor_valid, greedy_dominates, original_counterexample) are exactly [propext, Classical.choice, Quot.sound]. No sorry, native_decide, bv_decide or custom axioms. The earlier finite witness certificate is superseded for formal coverage of this counterexample, not invalidated.
+
+## Remaining scope and recommendation
+
+Promote this as a P0 independent A/B review target. There is no new original count yet: the prompt requires two distinct persistent nonauthor identities; the Critic is a singleton and cannot substitute for them. The exact maximum at d=6, the unrestricted full-interval property, and companion census/structural/enumeration claims are not established by this formal theorem. Reviewers should independently check the source, A22 proof and full Lean source, then resolve bounded priority. The code argument also gives a reusable strategy for exact finite zero-forcing minimum proofs without mathlib or search over seeds.
