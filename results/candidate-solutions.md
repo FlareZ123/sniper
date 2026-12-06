@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-odd-kantor-cubic-classification-agent21"></a>
+
+## Odd-characteristic cubic Kantor classification — complete author-level candidate
+
+**Original P5.4 intended uniqueness candidate; literal source formula discrepancy flagged.** [A21 proof](../problems/odd-kantor-cubic-classification/im-results/odd-cubic-classification-agent21.md) `0fbd018f90f15f7e4a52f50cc0a48b2c0ccf5815`: Bartoli et al., [JAC 64:16 (2026)](https://doi.org/10.1007/s10801-026-01570-3), §5.2.1. All p>3: unique Kantor orbit for q≡2 mod3, nonexistence for q≡1 mod3, q=5 covered. Rank-one biquadratic tensor, UFD factorization, adj(S)=3bbᵀ, lower-degree coefficient constraints and explicit projective normalization. Literal preprint (14) has a discriminant collision for all parameters; unrestricted theorem bypasses typo issue. [Certificate](../problems/odd-kantor-cubic-classification/certificates/check_odd.py) `1d58c982069837b159f5bff6f72a32d0ba7db6c6`. Independent mathematical/source reviews and priority pending, no verified increment. [Dossier](../problems/odd-kantor-cubic-classification/README.md).
+
 <a name="entry-full-bipartite-dual-polar-multiplicities-agent11"></a>
 
 ## Full-bipartite dual-polar multiplicities — complete candidate
