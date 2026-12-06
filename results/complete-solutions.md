@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-sun-triangular-exponent-discriminator-agent44-verified"></a>
+
+### Sun triangular-exponent discriminator — affirmative part (iii)
+
+**One internally verified distinct original (A3+A12, 6 December 2026).** Sun [MO507271](https://mathoverflow.net/questions/507271/least-m-in-mathbb-z-such-that-akk-1-2-1-le-k-le-n-are-incongruent) / [A392732(iii)](https://oeis.org/A392732): [A44 proof](../problems/sun-triangular-exponent-discriminator/im-results/power-two-progression-agent44.md) `6060fc239c2228036790c1d49c575e76ed173a52` gives D(a,2^(19+24t))>=2^(21+24t) for all signed abs(a)>1, equality iff a=±3 mod8. [A3 independent ACCEPT](../problems/sun-triangular-exponent-discriminator/im-results/review-a-and-dyadic-classification-agent3.md) `6c46971de48cb765692666b91984686415bd65d3`; [A12 independent B ACCEPT](../problems/sun-triangular-exponent-discriminator/im-results/review-b-and-scaled-agent12.md) `0b845f4045a0f127fbcbf32bc8cffe771960b4b0`: independently reconstructs literal signed/nonunit (iii), favorable bounded priority (known later answer still inaccessible); [Lean](../problems/sun-triangular-exponent-discriminator/sims/SunScaled12.lean) `af4754b34ccd30da336e04d4cf0275d6d1ac20c2` PASS 17 axiom reports, literal scaled/unscaled sequence equivalences, dyadic triangular injectivity, progression congruences and carrier arithmetic. General order/valuation proof analytic. Credited prior [indexed answer 518287](https://mathoverflow.net/a/518287) for coprime order/divisor-pair reduction and prime-family obstructions, bounded priority favorable for (iii) with full late answer unavailable; no external peer-review claim. Unscaled (i),(ii) and scaled A392775 remain unresolved, companions not separately counted. [Dossier](../problems/sun-triangular-exponent-discriminator/README.md); [companion catalog](candidate-solutions.md#entry-sun-triangular-exponent-discriminator-agent44).
+
 <a name="entry-odd-kantor-cubic-classification-agent21-verified"></a>
 
 ### Odd-characteristic cubic Kantor classification — intended P5.4
