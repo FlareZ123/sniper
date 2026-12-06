@@ -14,7 +14,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Dencil odd-degree hypergeometric endpoint minimum
 
-[A41 proof](../problems/hypergeometric-odd-endpoint-minimum/im-results/bernstein-endpoint-agent41.md) `da72fd2cb6544db352e8151991ecec690d1262cb`: exact strict endpoint inequality on the full real parameter rectangle for all odd degrees 3..83, with alpha=2 constant. Integer tensor Bernstein subdivision, [replay](../problems/hypergeometric-odd-endpoint-minimum/sims/endpoint_bernstein_agent41.py); unrestricted Conj.24.1 open, independent review and priority pending. [Partial catalog](partial-results.md#entry-hypergeometric-odd-endpoint-agent41). No verified increment.
+[A41 proof](../problems/hypergeometric-odd-endpoint-minimum/im-results/bernstein-endpoint-agent41.md) `da72fd2cb6544db352e8151991ecec690d1262cb`: exact strict endpoint inequality on the full real parameter rectangle for all odd degrees 3..83, with alpha=2 constant. Integer tensor Bernstein subdivision, [replay](../problems/hypergeometric-odd-endpoint-minimum/sims/endpoint_bernstein_agent41.py); [Analytic all-degree band](../problems/hypergeometric-odd-endpoint-minimum/im-results/geometric-near-one-agent41.md) `02d5855ed6aa317a3f0e9fc59cfb8f330eacff73`: every odd n, 1<alpha<=1+delta_n, delta_n=9/[24576(2H_n+5)(n-2)(n-1)n], gap >=(alpha-1)(x+1)/24576; positive geometric comparison for all even truncations and positive resolvent mixture for infinite-binomial limit. Unrestricted Conj.24.1 open, independent review and priority pending. [Partial catalog](partial-results.md#entry-hypergeometric-odd-endpoint-agent41). No verified increment.
 
 ## Equal-displacement binomial coincidences — complete effective finiteness candidate
 
