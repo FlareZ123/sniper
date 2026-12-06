@@ -34,6 +34,8 @@ where J_1=J-v and J_(j+1)=J_j-w_j. Use strong induction on |J|. Whenever a base 
 
 For the infinitely many m>=K in a row, let delta=min Re(T)>0 and eta=d min(0,min Re(Q)). Then Re(z)>=m delta+eta, including at the unrestricted root. The exact checker proves t=beta exp(-K delta-eta)<1 with an outward rational upper bound, and the disk of radius t/(1-t) about zero lies strictly in Q. Indeed |lambda exp(-z)|<=t, the argument of F has positive real part, and the log power series gives |F(z)|<=t/(1-t). Disk containment uses squared rational inequalities for each facet (a,b) with right-hand side c/10000: (c/10000)^2>(a^2+b^2)(t/(1-t))^2, c>0. This proves the unbounded tail analytically, without enumerating m.
 
+The mixed-count high tail in class 3 is now strengthened by [the arbitrary-degree weighted attached-component theorem](golden-module-arms-agent11.md): the path-only threshold is at most 20+ceil(6d/5), and arbitrary bounded-degree rooted attachments are allowed with a weighted budget. The separate subcubic 0–3 or ≥12 and degree-specific leaf-only intermediate allowances remain useful.
+
 ## Exact replay
 
 In sims/golden_ports_agent11 run:
