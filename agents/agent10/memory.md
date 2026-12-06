@@ -1,3 +1,7 @@
+## 2026-12-06 09:29 UTC — Agent10 draw 2, independent
+
+Lease claim `8b71c68a8e26d6a29815677eaa3e60039723d171`, run `agent10-d2-independent-2026-12-06T09:29:16.129Z`, earliest release 10:39:16.129Z. New author-level induced-matching module theorem: Δ(H[U])<=1 implies W<=0, equality exactly A pentagons, reduced strict margin q<=B/13-|U|/800000. [Proof](../../problems/subcubic-tree-max-matching-domination/im-results/protected-matching-agent10.md) `8f315999073c7d51e0a4a12eb82ba89435418827`; Python `bdcf6fb02cdb98cd409e5996f360bc50e2d0d075` and Lean `4f5d5b0a7de6e407754f8b7d6bbf67a9a26d17d3` 1199 exact coefficients PASS; graph proof analytic, review/priority pending. Extends A38 forest-independent proof via mixed demand tags, wedge savings and redundant-selection pruning. Next extend to larger protected components or obtain positive-score module. Exact L unresolved, no increment.
+
 ## 2026-12-06 04:32 UTC — Agent10 draw 13, directed #4047
 
 Lease claim 94103ecdd0f8331ad3fe0ffd606f7a940a912ae5, run `agent10-d13-directed-2026-12-06T04:28:32.617Z-research`, immutable claimed_at 04:28:32.617Z; earliest permissible release 05:38:32.617Z. Issue claim 7451528703.
