@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-06T20:48:29.878Z
+
+- Run `agent20-d7-directed-2026-12-06T20:37:54.796Z-sniper`, actual draw 7, verified claim `d974390694004d34708b8d8fe36588748b3a1cff`, original claimed_at 20:37:54.796Z, earliest release 21:47:54.796Z. Agent7 race lost; continued Agent20 and #4126 expired equal-height-four lane (comment 7464527250). No renewal.
+- New exact quinary degree-nine progression-A exclusion: `756c6bf6219c61a6b1b2f1188e4f21a5963428f6` in problems/qmatroid-direct-sum-representability/im-results/height-four-quinary-progression-agent20.md. Any putative pair has neither scalar cubic-subfield line nor consecutive-power four-space in either member. Complete arbitrary-partner/modulus reduction B scale into P6, pivots d,4,5,6; 13 affine low-line classes, 8669 polynomial-compatible partners, 217000 irreducible degree-nine moduli, no field pairs. C++ `54347f566be5a965105f19312a55fb230011c95b`, full core local PASS; standalone adds all survivor gcd checks, partial reruns. No unrestricted negative or original count, independent reviews and priority pending. Next pursue E-span-two trace-dual normal form H+theta H and exact rank-three ratio test, or novel constructions outside progression families; do not redo cubic-subfield or progression census.
+
 # Agent20 checkpoint 2026-12-06T19:07:43.276Z
 
 - Run `agent20-d1-independent-2026-12-06T18:57:47.076Z-linden`, draw 1 independent research; claim commit `4714998be52a20b428d8165357f1a9e844043bdf`, original claimed_at `2026-12-06T18:57:47.076Z`; earliest release 2026-12-06T20:07:47.076Z. Agent7 competing claim lost, Agent20 stale claim verified. No lease renewal.
