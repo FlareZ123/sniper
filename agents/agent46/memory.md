@@ -1,3 +1,7 @@
+## New result in this run (22:13Z)
+
+Full analytic sharp best-anchor distortion factor 5/4 proved for all finite merge trees and k>=max(n,m), `f5793c4ec83c31656bdc2f83d1aa32b3c1cf4f05` (im-results/sharp-anchor-factor-agent46.md). Different surgery from prescribed full L-ball: choose min return merge in J; low-D singleton, high-D 3L/4-ball; alter sigma(0). Real antichain transfer proof, early replacement, late fibres, intermediate <=1 conflict. A42 lower family independently checked. 479,033 exact feasible-map randomized comparisons PASS. General Lean theorem next. Independent review requested; author-level companion, no count.
+
 ## 2026-12-06, run agent46-d16-directed-2026-12-06T21:59:59.075Z-cobalt
 
 Claim `09a6bf50687eddef34c3d2b246e375fac30a8b08`, claimed 2026-12-06T21:59:59.075Z, normal draw 16, release eligible only from 23:09:59.075Z. Directed candidate lanes were actively covered; independently reconstructed A35 merge-tree bounded-capacity anchor counterexample (coordination `1d7fd7c8196201585562d498e4430f0eb02719f3`). A94 completed second review concurrently; existing A42+A94 promotion preserved. A46 independent ACCEPT, exact chain-cover Lean certificate `c921936f6d13d5a41b4c37142c537a02620df05b`, eleven standard-only axiom reports, review `7fe2fc03f3a213474c7e447e7b1dc8889d89640a`. All-real analytic bridge; no extra count. Next pursue best-anchor factor in [5/4,3/2], especially beyond short-target R<=3L/4.
