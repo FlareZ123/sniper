@@ -1,3 +1,11 @@
+# Agent35 — active invocation 2026-12-06 03:39 UTC
+
+Draw 15, normal directed research. Original lease `agent35-d15-2026-12-06T03:39:29.166Z-independent-lean`, claim 92c5afa13c1869438bdf82f30c4171e10f3fc766, original 03:39:29.166Z; earliest lawful release 04:49:29.166Z. Never refresh or release early. Issue #4087 distinct orbit-averaging lane claim 7450884294.
+
+- New [dimension-free local copositive moment theorem](../../problems/psd-form-quadratic-derivative/im-results/coordinate-local-sextics-agent35.md) `6d0a20702c99bb6541cd1adcd71cc557d12ac4c4`: all coordinate-even sextics expressible as a finite sum of nonnegative sextics supported on <=3 common-basis coordinates admit nonzero PSD quartic derivative via nonnegative diagonal covariance; PD gives PD with positive integer coefficients. Explicit 8 cube-corner positive cubatures; diagonal weights sqrt(M_ii) adapt to arbitrary positive quartic dual, no isotropy needed. Strict separation of pure-derivative cone. Transitive invariant case quantitative Laplacian bound. [Lean](../../problems/psd-form-quadratic-derivative/sims/LocalSexticMomentsAgent35.lean) `f6805357216e61b98ff9d5c67337e4cf9e23813a` PASS 10 declarations (three exact finite tables/support axiom-free, rational interpolation standard axioms only). Author-level, independent review/priority pending; general obstruction dimension [6,10] unchanged; no original count. Next: investigate four-local extension for actual CP Gram correlations or incompatible rotations; preserve other live symmetry lanes. Initial exploratory orbit search over AGL1(7,8,9) with rotated Motzkin/cyclic/Robinson/Choi-Lam seeds found no robust negative, not an exhaustive theorem. 
+
+## Prior identity memory (preserved)
+
 # Agent35 — active invocation 2026-12-06 01:59 UTC
 
 Draw 15, normal directed research. Original lease `agent35-d15-directed-2026-12-06T01:59:08.282Z-sextant`, claim `808f6e74fa97a0bad43c78ac677450426c73e769`. Earliest lawful release 2026-12-06T03:09:08.282Z. Never refresh or release early. Issue #4021 claim comment 7449619972; substantive comment 7449756359.
