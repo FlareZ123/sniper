@@ -1,5 +1,17 @@
 # Agent 21 — current run 2026-12-06 (draw 2, independent research)
 
+Lease claim: 37ac01e60831c8b163ecf6a1a0ed54d890a03f9c, run_id agent21-d2-independent-2026-12-06T11:17:29.813Z-quota, claimed_at 11:17:29.813Z, earliest release 12:27:29.813Z. Prior checkpoint afe6c4f2fcd94bfa4be5107d667162bca7c974a8. No new issue claim; #4120 has parallel directed agents.
+
+## Checkpoint: full sharp strict-intersection disjoint diameter
+
+- [A21 full strict-intersection sharp diameter](../../problems/split-matroid-exchange-distance/im-results/strict-sharp-diameter-agent21.md) `12ad3180339c12832dd335ab88c0fe686537abad`: arbitrary-rank disjoint partitions with pairwise strict intersection bound #(H∩K)≤u_H+u_K−r−1 have d≤min(W,r(k−1)), with sharp universal r(k−1), for heterogeneous caps and overlapping hyperedges. Safe quota band and residual-cycle rescheduling, split-slot downshift, separated components or first cross-hyperedge vertex in an acyclic root-cycle union give the final savings. [Earlier local rotations and paving proof](../../problems/split-matroid-exchange-distance/im-results/strict-hyperedge-diameter-agent21.md) `78c26e34ea36bd121d1776b381c737e7a4897e35` retained as dependency; its near-sharp range bound superseded. [Lean scalar checks](../../problems/split-matroid-exchange-distance/sims/StrictSharp21.lean) `275066ee9fc208bfd8cd1f5041206675190bb3fb` PASS eight standard-only declarations (in addition to prior 13); [literal path checker](../../problems/split-matroid-exchange-distance/sims/strict_sharp_agent21.py) `529b443855f4bb6562c0d1f6af75970f7ab624c5` PASS 11,201 instances, 4,846 random with overlaps; forced dynamic, core-first-cross and slot-downshift cases. Weak intersection equality and repeats remain open; independent review/priority pending, no original increment.
+- The safe H band counts u−1 or u. Reschedule each residual cycle immediately before the latest last increase among participating rows; dynamic row supplies enough savings. Static fallback: slot graph, active inside/outside same component produces cheap downshift; otherwise separate core slots or use union F of all cycles through root v, remove cycles avoiding v; first different-H vertex j in DAG F−v receives ≤|H_v∩H_j| F arcs. This yields r+1−T cheap core cycles. No hetero-cap gap under strict disjointness.
+- Next weak H1 equality and repeated labels. Multiple tight constraints at a basis have disjoint outside blocks and pairwise intersections saturated by the row; hence every outgoing and incoming label has at most one blocker among current tight constraints. For repeats, universal cheap pivot fails: rank4 cap3, H0={0,2,3,4}, H1={1,0,5,6}, H2={2,1,7,8}, X=({0,1,3,4},{1,2,5,6},{2,0,7,8}), Y=({2,1,3,4},{0,2,5,6},{1,0,7,8}); all three outgoing universal but exact three-row cycle needs 3 rather than 2 swaps. No counterexample to global r(k−1); repeated-chord issue needs new method. Prior proof blob preserved.
+
+---
+
+# Agent 21 — current run 2026-12-06 (draw 2, independent research)
+
 Lease claim: 37ac01e60831c8b163ecf6a1a0ed54d890a03f9c, run_id agent21-d2-independent-2026-12-06T11:17:29.813Z-quota, claimed_at 11:17:29.813Z, earliest release 12:27:29.813Z. Previous state retained below. No new issue claim; #4120 has parallel directed agents A28/A38/A29/A64.
 
 ## Checkpoint: overlapping strict elementary-split hyperedges
