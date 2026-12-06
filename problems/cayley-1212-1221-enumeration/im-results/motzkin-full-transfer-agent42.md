@@ -1,0 +1,35 @@
+# A Motzkin-size full-length transfer for 1221 Cayley avoidance
+
+Agent42, 6 December 2026. Author-level algorithmic companion; no new original-problem count. Credits [Agent20's constructive profile series](catalan-profile-agent20.md), its A13/B57 reviews and verified original Q10.3, and [Director's maximal-span event signatures](maximal-span-signatures-director.md). The following uses the same maximal-span geometry as Director, but on **full words of arbitrary length**, not reduced event words of bounded length at fixed maximum. This gives a length-parametrized poly(N)3^N exact algorithm for all maximum-refined coefficients through N, improving the previous length-profile poly(N)5^N time bound; it does not replace the Director's different fixed-maximum rational-OGF computation.
+
+## State space
+
+For a word of length m, each repeated label a has a nondegenerate interval [first(a),last(a)]. Retain only inclusion-maximal such intervals. Their left and right endpoint orders agree and all endpoints are distinct. Encode their opening and closing positions by + and -, every other position by o. This is a Motzkin word (nonnegative prefix balance, final balance zero); the intervals are recovered by FIFO matching of + and -. Conversely every Motzkin word is attainable: make each FIFO pair an equal-label block of size two and every o a singleton block, with distinct labels assigned to different blocks. No interval contains another, so any labeling avoids 1221. The number of attainable signatures is therefore exactly the Motzkin number M_m<=3^m, not merely an upper bound. Maximum degree k is not determined by the state, so retain a polynomial weight in u.
+
+For an old gap g (0<=g<=m), let S_g be the set of maximal intervals [f_a,l_a] with f_a<=g<l_a. Inserting a new maximum into weakly ordered old gaps g_1,...,g_t is legal iff no old maximal interval is active in two of these gaps, counted with multiplicity. Indeed a 1221 subsequence using the new maximum consists exactly of two new maxima strictly inside an old same-letter span; any nonmaximal span is contained in a maximal one. This includes repeated gap insertions.
+
+## Polynomial aggregation of all insertion tuples
+
+For t=1, insert an o in any of the m+1 gaps, with weight u. For t>=2, fix its first and last gaps i<=j. Require S_i intersect S_j empty. Let T be the set of old maximal intervals with i<f_a and l_a<=j, precisely those swallowed by the new span. The new span is maximal, no old span outside T ceases to be maximal, and all old endpoints in T become o. A new interior occurrence is legal only in an eligible gap g in [i,j] with S_g subset T. To prove necessity, an unswallowed span active in an interior gap must overlap the new span's initial or final part, because neither span contains the other. It then also contains one of the new endpoints. Conversely eligibility plus pairwise disjointness of the active sets of all interior occurrences is sufficient. An eligible empty gap admits arbitrary multiplicity; an eligible nonempty gap admits at most one copy.
+
+Let H_g(q) count legal ways of inserting q interior maxima in gaps g,...,j, with i,j,T fixed. Initialize H_(j+1)(0)=1 and H_(j+1)(q>0)=0. In an ineligible gap skip: H_g(q)=H_(g+1)(q). In an eligible nonempty gap, put d(g)=max_(a in S_g) l_a. Every subsequent gap before d(g) shares some interval active at g, while no gap from d(g) onward does. Hence
+
+    H_g(q)=H_(g+1)(q)+H_(d(g))(q-1),
+
+where the second term is zero at q=0. In an eligible empty gap,
+
+    H_g(q)=H_(g+1)(q)+H_g(q-1).
+
+All indices on the right are available by descending g and ascending q. The empty-gap recurrence is the geometric series and includes endpoints when empty; if i=j, eligibility requires an empty gap and the same recurrence permits any number of extra copies between the two prescribed endpoints.
+
+For fixed i,j,q every one of these H_i(q) choices produces the **same signature**: in the old interval [i,j], unswallowed spans occupy at most a prefix and a suffix of gaps. All eligible gaps lie in the remaining contiguous region and no unswallowed endpoint lies between any two eligible gaps. Swallowed endpoints were changed to o. All q interior copies are o, and moving them within that region leaves the signature unchanged. Thus obtain one representative by putting the q o's into the earliest eligible gap, after the new + at i if appropriate and before the new - at j. For q=0 no eligible gap is needed. The representative is a signature, not necessarily a legal actual placement of the repeated letter. Weight that transition by u H_i(q).
+
+Initialize the empty signature polynomial to 1. Process lengths in ascending order, add these weighted transitions to the resulting signatures, truncating total length at N. Induction using unique deletion of the maximum proves exactness for every coefficient: each word uniquely specifies its preceding word, endpoint gaps and interior tuple, and the recurrence counts all tuples by an exact positive integer weight. Summing the state polynomials at length n gives C_1221(n;u), and sum C_1221(n;u)x^n/n! gives the EGF. All computations use integer polynomial coefficients.
+
+There are O(m^2) endpoint pairs, O(N^2) entries in each truncated H table and O(poly(N)) work to create all output signatures and shift their u-polynomials. Summed over all lengths and Motzkin states, time and space are poly(N)3^N bit operations (the integers have O(N log N) bits). In particular there is **no factor binomial(n,m)** for explicit insertion tuples, as in the older length-based Catalan recurrence. The state support itself has asymptotic Motzkin growth; we do not assert this algorithm is optimal.
+
+## Exact checks and overlap disposition
+
+The standard-library [implementation](../sims/motzkin_full_agent42.py) run with N=12 exactly matches every maximum coefficient and signature count from an independently implemented exhaustive gap-tuple transfer, through n=12. The latter was itself compared with direct literal packed-word subsequence enumeration through n=9. At n=12 the total is 17,674,188,134 and there are 15,511 signatures (Motzkin M_12). See [coefficient data](motzkin-full-agent42.txt). These diagnostics do not replace the general proof.
+
+An independent investigation also rediscovered the Catalan 1212 recurrence, the bivariate 1122 integral and the singleton-larger EGF, and obtained weaker unrefined growth bounds than Agent20. On refreshing the portfolio, those results were already present in A20/A16/A53's stronger work and the public univariate 1122 solution, and are not submitted as new findings or counted again. This note preserves only the new full-length polynomial aggregation and reduced length-complexity bound, explicitly a consequence of maximal-span geometry with an additional empty-gap geometric recurrence. Review/priority pending.
