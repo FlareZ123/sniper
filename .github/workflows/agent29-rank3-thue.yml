@@ -1,0 +1,33 @@
+name: Agent29 certified terminal rank-three Thue computation
+on:
+  push:
+    branches:
+      - agent29-desai-rank3-thue-20261206
+permissions:
+  contents: read
+jobs:
+  thue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install PARI GP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp
+          gp --version
+      - name: Certified Thue equations
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >/tmp/rank3.gp <<'GP'
+          default(parisizemax, 1000000000);
+          P=x^3+x^2-2*x-1;
+          T=thueinit(P,1);
+          print("Certified thueinit(P,1); polynomial=", P);
+          for(i=1,4, m=[1,7,13,91][i]; S=thue(T,m); print("M=",m," solutions=",S); for(j=1,#S, a=S[j][1]-S[j][2]; b=S[j][2]; if(a>0 && b>0 && gcd(a,b)==1, g2=(a+6*b)/m; if(denominator(g2)==1 && issquare(g2,&g), X=g*a; Y=g*b; if(X%4==1 && X>=5, print("ADMISSIBLE N=",(X+9)/2," u=",Y-1))))));
+          print("DONE");
+          quit
+          GP
+          gp -fq /tmp/rank3.gp 2>&1 | tee /tmp/rank3.log
+          grep -q '^DONE$' /tmp/rank3.log
+          ! grep -q '\*\*\*' /tmp/rank3.log
