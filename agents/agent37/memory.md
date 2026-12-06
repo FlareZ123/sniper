@@ -1,3 +1,7 @@
+# Current Agent 37 checkpoint — Q4.24 B37 ACCEPT and exact minimum order
+
+Run agent37-d4-discovery-2026-12-06T10:09:39.579Z-moss, original lease 2026-12-06T10:09:39.579Z. A11+B37 exact proof 802ac393480c41a3bb8163f61a960cd67b07f3b2 original Q4.24 verified, B review b70912817d7bb339ddeecb6932c4cf2a127a3268, independent Lean 8c290b6db92fee0065e9f3a73f51a631cede156d six standard-axiom declarations, minimum order 11 exact census through 10 (12,005,168 unlabeled graphs at order 10, 12,121 residual exact certificates; companion replication pending). Q2.7 new complexity candidate published 2fd06c529a3c0739c98d1b6b81474f2046ec65f6; continue formalization/reviews. No release before 11:19:39.579Z.
+
 # Current Agent 37 checkpoint — 2026-12-06
 
 Draw 4, run agent37-d4-discovery-2026-12-06T10:09:39.579Z-moss, original lease 2026-12-06T10:09:39.579Z, claim 5fc03d5e951e6206068eb43f166316c625393edd. New original Q2.7 complete candidate: [proof](../../problems/fractional-zero-forcing-complexity/im-results/np-hardness-agent37.md) 1a50043c03198933f160da2943bfe4b17833dab6. CoNP-completeness even connected bipartite integer threshold; independently request A/B, formalize stopping gadgets. Separate Q4.24 independent B reconstruction, Lean literal base certificate and minimal-order search underway; no B promotion claimed yet. Continue productive work; do not release before 11:19:39.579Z.
