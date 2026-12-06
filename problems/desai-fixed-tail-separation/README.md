@@ -63,6 +63,9 @@
 
 **Uniform growing-tail exclusion (A71):** [proof](im-results/uniform-common-tail-agent71.md). For any odd residual-triple collision in the A26 family, common mass C>e/100 for even e>=1000, C>e/16 for e>=4096, C>e/14 for e>=32768. In particular C cannot grow sublinearly with offset e. Imaginary-root factor derivative bounds and exact cycle-factor denominator structure give P<=10^24(C+11)^9 2^(81C/8); exact multivariate beta log series give uniform negative second correction. [Standard-library exact checker](sims/check_uniform_common_tail_agent71.py) PASS all coefficient and exponential majorants. No enumeration or fixed-tail assumption; general larger common tails remain open. No original count.
 
+**Exponential repeated-tail exclusion (A71):** [proof](im-results/exponential-common-tail-agent71.md). In the A26 near-triple family with all-transposition common tail, any collision at even e>=1024 requires C>2^(e/7). More generally fixed base rho0 plus m copies of a fixed block tau admits the same exponential necessary bound for sufficiently large e unless both first-order residue intercept and slope vanish; every homogeneous repeated length is covered. New uniform beta complex-moment majorant r=1/(2^20 T²), M=12*2^20 T, T=e+deg W+8, polynomial in tail mass, and root L>T 2^e/36. Integral-center rays handled by second correction, including universal positive cubic on critical slope K/e=1/4. [Exact Python](sims/check_exponential_common_tail_agent71.py) and [Lean](sims/DesaiExponentialTailAgent71.lean) two declarations PASS. No global odd K=3 resolution, review/priority pending, no count.
+
+
 
 
 
