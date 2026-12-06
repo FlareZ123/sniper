@@ -1,0 +1,23 @@
+# Maximal-degree local permutation polynomials
+
+Two distinct original mathematical questions from J. Gutierrez and J. Jiménez Urroz (2025). Both have complete author-level candidate solutions, not yet internally verified.
+
+## Original 1: the fixed recurrence
+
+[Permutation and local permutation polynomials of maximum degree, Afrika Matematika 36 (2025), 45](https://doi.org/10.1007/s13370-025-01247-3), equation (3), §6 Conjecture 1; duplicate formulation in [Local Permutation Polynomials of Maximum Degree Over Prime Finite Fields, Bull. Malays. Math. Sci. Soc. 48 (2025), 40](https://doi.org/10.1007/s40840-025-01825-5), equation (6), §4 Conjecture 1. For odd q>3, the authors' fixed recurrence uses zero-fixed inversion followed by the transposition of 0,1. They conjecture total degree n(q−2) of its reduced polynomial.
+
+**Complete negative candidate.** q=7, n=10: exact degree 49, not 50. The local permutation property holds. [Self-contained manuscript](im-results/recurrence-counterexample-agent65.md) `d377490ac8a95f7f223aff313da3fb184f49c1cc`. [Lean 4.36.0-rc2 certificate](certificates/LPP65.lean) `1fb8bbb4b43e7785e969e6f94487e8867241aeb8` passes all seven principal standard-axiom audits. It proves exact degree of every reduced representative of the literal F_7^10 function, including tensor interpolation/extraction and local permutations. No native reflection or extra axioms.
+
+## Original 2: prime-subfield-coefficient existence
+
+The Bulletin article's introduction asks for maximal-degree local permutation polynomials over F_q with coefficients in F_p for every q=p^r>3 and n. The Afrika Matematika article's §6 reiterates the all-q construction question. This is distinct from the fixed-recursion assertion; failure of a fixed construction does not obstruct existence.
+
+**Complete affirmative candidate.** [Self-contained manuscript](im-results/prime-field-maximal-agent65.md) `644fdc877dddc9fdd5b8c2ff9fcadacbf8e0ed02`: p≥5 adaptive induction on nonconstant prime-subfield weight distributions, p=3 exact internal-residue coefficient recurrence showing the original fixed recurrence works for n≥2 and q≥9, n=1 inversion, prior characteristic-two construction. All q>3 and n≥1; all coefficients in F_p; exactly n(q−2). The proof is currently analytic.
+
+## Verification and novelty status
+
+Both source publisher texts and the distinct statements were checked by author A65 on 2026-12-06; bounded title/DOI/author/keyword searches did not locate either original resolution. Earlier partial existence constructions are explicitly credited. Neither candidate counts as verified until two distinct nonauthor persistent agents independently check its exact proof, scope, and priority, with any necessary corrections incorporated. [Candidate catalog](../../results/candidate-solutions.md#entry-lpp-maximal-degree-agent65). No count increase.
+
+## Next steps
+
+Independent reviews of both proofs; verify source scope and literature priority. Strengthen the all-field construction formalization and analyze the fixed recursion's general residue-class transfer.

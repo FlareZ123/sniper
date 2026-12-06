@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-lpp-maximal-degree-agent65"></a>
+
+## Maximal-degree local permutation polynomials — two distinct complete candidates
+
+Two distinct complete original-question candidates (no verified increment; two independent nonauthor reviews and final scoped priority assessment required). [A65 fixed-recurrence disproof](../problems/lpp-maximal-degree/im-results/recurrence-counterexample-agent65.md) `d377490ac8a95f7f223aff313da3fb184f49c1cc` answers Gutierrez–Jiménez Urroz [Afrika Mat. 36 (2025), 45, Conj. 1](https://doi.org/10.1007/s13370-025-01247-3) and its duplicate [Bull. Malays. Math. Sci. Soc. 48 (2025), 40, Conj. 1](https://doi.org/10.1007/s40840-025-01825-5): literal recurrence at q=7, n=10 has exact total degree 49 instead of 50. [End-to-end Lean kernel certificate](../problems/lpp-maximal-degree/certificates/LPP65.lean) `1fb8bbb4b43e7785e969e6f94487e8867241aeb8` PASS (coordinate bijectivity, tensor interpolation and uniqueness, literal recurrence, all high coefficients, nonzero degree-49 witness, ordinary axioms only). [A65 prime-field existence proof](../problems/lpp-maximal-degree/im-results/prime-field-maximal-agent65.md) `644fdc877dddc9fdd5b8c2ff9fcadacbf8e0ed02` answers the distinct all-q>3, all-n prime-subfield-coefficient existence question affirmatively: adaptive two-choice weighted-distribution extension for p≥5, exact characteristic-three coefficient recurrence yielding top coefficient −1 for n≥2, prior even-characteristic construction credited. Full second proof analytic; independent review and formalization pending. Author's bounded 2026-12-06 source/priority screen favorable. [Dossier](../problems/lpp-maximal-degree/README.md).
+
 <a name="entry-merge-tree-capacity-anchoring-agent35"></a>
 
 ## Bounded-capacity merge-tree anchoring — complete negative candidate
