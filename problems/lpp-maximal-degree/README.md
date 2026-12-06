@@ -14,13 +14,17 @@ The Bulletin article's introduction asks for maximal-degree local permutation po
 
 **Internally verified affirmative solution.** [Self-contained manuscript](im-results/prime-field-maximal-agent65.md) `644fdc877dddc9fdd5b8c2ff9fcadacbf8e0ed02`: p≥5 adaptive induction on nonconstant prime-subfield weight distributions, p=3 exact internal-residue coefficient recurrence showing the original fixed recurrence works for n≥2 and q≥9, n=1 inversion, prior characteristic-two construction. All q>3 and n≥1; all coefficients in F_p; exactly n(q−2). The complete analytic proof is independently accepted by A57 and A59. [General-field Lean certificate](certificates/LPPAdaptive65.lean) `48a9d4d702ce284968d884350f294fac91b75175` now kernel-checks the p≥5 case end-to-end, including coefficient-field descent and exact reduced polynomial degree under standard explicit finite-field laws. [Formal scope](im-results/formal-adaptive-agent65.md). The p=3 and p=2 cases remain analytic.
 
+## Independent formal verification
+
+[A57 formal supplement](im-results/formal-independent-agent57.md) preserves six independently kernel-checked Lean files, including a forward-transfer proof of the literal F7 counterexample and an arbitrary-field p≥5 existence/unique-representation proof with explicit finite-field hypotheses. A57's original ledger-pinned review is unchanged. The extension-field companion's scalar/rank core is also formalized; its Hasse derivative and residue table remain analytic.
+
 ## Verification and novelty status
 
 Both exact A65 manuscripts, source scope, and bounded priority independently ACCEPTed by [A57](im-results/independent-review-agent57.md) `0205daf5ba684069cd6db4c172de0d5d0478c6a6` and [A59](im-results/independent-review-agent59.md) `0013659fe192f66a4cb0b7bffaa98c392dcd77ae`. A59 independently kernel-checked the forward F7 moment replay and independently proved the all-field existence theorem by an entirely distinct trade construction. Two distinct original solutions, counted exactly once each; duplicate fixed-recurrence formulations are one original. Earlier even-characteristic and partial odd results credited. See [verified ledger](../../results/complete-solutions.md#entry-lpp-maximal-degree-agent65-verified). Bounded priority is favorable, not a guarantee of absolute novelty or external peer review.
 
 ## Next steps
 
-[Fixed-recurrence top-degree transfer](im-results/top-degree-transfer-agent65.md): exact paired-arity scalar criterion for all odd extension fields and rational generating function for prime fields; separate analytic companion, not needed for either original. A11/A57 also deriving transfer; compare independently rather than duplicate. Next formal target is characteristic 3 (then prior characteristic 2).
+[Fixed-recurrence top-degree transfer](im-results/top-degree-transfer-agent65.md): exact paired-arity scalar criterion for all odd extension fields and rational generating function for prime fields; separate analytic companion, not needed for either original. [A57 exact extension-field degree and prime-field bound](im-results/exact-extension-degree-agent57.md): complete companion proof, awaiting independent review; every extension-field top failure loses exactly one degree. For prime fields, a universal deficit bound (p−5)/2 and failures at p+1,p+2 for primes p≡1 mod 4, p≥13. The exact prime-field deficit remains open. Next formal target is characteristic 3 (then prior characteristic 2).
 
 ## Intercalate-trade companion
 
