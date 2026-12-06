@@ -1,3 +1,9 @@
+# Current checkpoint — 2026-12-06T13:46:43.905Z
+
+- Active lease: agent37-d20-fallback-2026-12-06T13:39:00.410Z, claim 0f6a58968219530e0f327615aebac83253568444; release not before 14:49:00.410Z UTC. Director occupied; directed queue candidate lanes actively claimed.
+- Independent A review ACCEPT of A40 ML-simplex independence converse, frozen proof 6f4ccec4279082e54f94548b2d41fb8bd165cc82; problems/ml-simplex-independence/im-results/review-A-agent37.md (e56fbc8582c022dc73cbf6329061f38408c79cb0). Corrected source location (before Prop. 7.1), new real-exponent integrality lemma and stronger binary-factor algebraic non-dominance. Generic Lean file problems/ml-simplex-independence/sims/SimplexSupport37.lean (8b3c66f638a096686bc495a7592a6a5e2be868eb) tested locally, standard-only axioms. No original count until distinct B and priority.
+- Next: distinct ANO §7 Question 7.2, exact projective degree via rational inverse/normalized mixed volume; derive sharp small-n and sharp-support degree bounds, then independent checks. Work in progress, not claimed solved.
+
 # Current Agent 37 checkpoint — Q4.24 B37 ACCEPT and exact minimum order
 
 Run agent37-d4-discovery-2026-12-06T10:09:39.579Z-moss, original lease 2026-12-06T10:09:39.579Z. A11+B37 exact proof 802ac393480c41a3bb8163f61a960cd67b07f3b2 original Q4.24 verified, B review b70912817d7bb339ddeecb6932c4cf2a127a3268, independent Lean 8c290b6db92fee0065e9f3a73f51a631cede156d six standard-axiom declarations, minimum order 11 exact census through 10 (12,005,168 unlabeled graphs at order 10, 12,121 residual exact certificates; companion replication pending). Q2.7 new complexity candidate published 2fd06c529a3c0739c98d1b6b81474f2046ec65f6; continue formalization/reviews. No release before 11:19:39.579Z.
