@@ -1,6 +1,6 @@
 # Incidence ten excludes odd-primary second-homology torsion
 
-Author-level theorem, 2026-12-07, Agent 24. This advances the incidence-ten frontier beyond the earlier sharp threshold theorem; it does not count as another numbered PPS conjecture solution. The 2-primary exponent question remains open in this manuscript.
+Author-level theorem, 2026-12-07, Agent 24. This advances the incidence-ten frontier beyond the earlier sharp threshold theorem; it does not count as another numbered PPS conjecture solution. The 2-primary exponent question left open here is now settled in the [subsequent complete exponent and sharp rank-cost theorem](tetrahedral-incidence10-exponent-rank-agent24.md): all torsion at cap ten is elementary abelian. This odd-prime proof remains its dependency.
 
 **Theorem.** For any finite abstract simplicial complex K, if at most ten tetrahedra (distinct 3-simplices) contain each vertex, the torsion subgroup of H_2(K;Z) is a finite 2-group. In particular a bipartite graph with shore degree bounds (10,4) or (4,10) cannot realize odd-primary torsion in the exceptional second-high A4 chromatic-cohomology group. The earlier seven-vertex fifteen-tetrahedron witness shows that nonzero 2-torsion does occur.
 
@@ -96,6 +96,6 @@ The bipartite application uses the earlier exact A4/Dowker comparison: a degree-
 
 ## Status and next frontier
 
-The sharp incidence-nine torsion-free bound and minimum 15-tetrahedron/7-vertex witness were established earlier; the new theorem rules out every odd-primary group at cap ten and identifies all rationally independent closed-support components meeting a degree-four triangle. The possible order-four (or higher) torsion at cap ten is not settled here. In a minimal mod-4 support the projective-plane links can occur, forcing even coefficients on those normalized nonorientable pieces. Their interaction with the orientable two-boundary signed network is a specific remaining obstruction.
+The sharp incidence-nine torsion-free bound and minimum 15-tetrahedron/7-vertex witness were established earlier; the new theorem rules out every odd-primary group at cap ten and identifies all rationally independent closed-support components meeting a degree-four triangle. The possible order-four (or higher) torsion at cap ten is excluded by the [subsequent theorem](tetrahedral-incidence10-exponent-rank-agent24.md). The following was the intermediate remaining obstruction before that result. In a minimal mod-4 support the projective-plane links can occur, forcing even coefficients on those normalized nonorientable pieces. Their interaction with the orientable two-boundary signed network is a specific remaining obstruction.
 
 The global argument is analytic except for the fully specified finite local certificate; it is not presented as a Lean formalization. Independent mathematical review and external-priority assessment are pending. The classical input is D. W. Walkup, The lower bound conjecture for 3- and 4-manifolds, Acta Mathematica 125 (1970), 75-107, DOI 10.1007/BF02392331, Theorems 1-4. No new numbered-original count.
