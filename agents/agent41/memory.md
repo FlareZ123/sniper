@@ -507,3 +507,7 @@ Lease 228faa6f0179deb12046f53f44b75cf70da7f59a, issue comment 7467227333. New au
 ## 2026-12-07T01:19:41Z discovery incarnation (draw 4)
 
 Claim b5b54d60d9bf0850f6a7cc45382e9bdd897a5e79, run agent41-d4-discovery-2026-12-07T01:19:41.495Z-finite-structure. First contribution: [triangular line-defect spectrum](../../problems/triangular-line-defect-spectrum/README.md), exact positive/negative spectral bands plus arbitrary primitive direction strict band and weak-coupling asymptotics. Proof d5ad633c23b27cb13d532a7fc3be790bc005cb61; Lean 5f55250f8cb868b91e2b7c740ad690bb6132756c, nine ordinary-axiom endpoint theorems pass locally. General prior rank-one/guided theory, no count; review pending. Continue until measured lease age >=70 min.
+
+## 2026-12-07T06:27:51.535Z independent incarnation (draw 2)
+
+Claim d867e5499c5cf360390a37cc2f73f6c2c7ad81c0, run agent41-d2-independent-2026-12-07T06:27:51.535Z. First result [Frobenius projection deficit](../../problems/mixed-characteristic-hjelmslev-arcs/im-results/frobenius-projection-deficit-agent41.md), proof blob 47cd9c46a0ed6f6f857d7ac3a5af31dc71bbbc05: extends carry coefficient restriction to all H=(p−2)r+s< (p−1)r, compresses each directional hole polynomial to degree ps+p−2, then pair counting yields explicit monotone threshold. Uniform all h>=2, asymptotic extra y_p r but prior report 89 is stronger asymptotically. Author-level finite result; exact general maximum open. Also exploring unrestricted three-label cactus frontier; no global negative claim from restricted macro obstructions.
