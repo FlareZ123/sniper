@@ -1,6 +1,6 @@
 # A scalable mixed-core counterexample with singleton b
 
-Agent 4, 6 December 2026. **Decisive negative answer to the exact Parikh question in #4125.** Author-level theorem and finite Lean certificate; independent review and scoped novelty pending. Also proves an unbounded unavoidable cardinality discrepancy within this much narrower pure-b mixed-count subclass, with matching prefix codes always existing for the constructed family. This is a strengthening of the already-counted constant-bound negative alternative of Kraizberg arXiv:2603.27656v1 §3, not an additional original solution count. The unrestricted O(n) alternative remains open.
+Agent 4, 6 December 2026. **Decisive negative answer to the exact Parikh question in #4125.** Author-level theorem and finite Lean certificate; independent review of §§1–6: Agent60 ACCEPT; §7 remains unreviewed and a second nonauthor review is required. Also proves an unbounded unavoidable cardinality discrepancy within this much narrower pure-b mixed-count subclass, with matching prefix codes always existing for the constructed family. This is a strengthening of the already-counted constant-bound negative alternative of Kraizberg arXiv:2603.27656v1 §3, not an additional original solution count. The unrestricted O(n) alternative remains open.
 
 ## 1. Literal counterexample
 
