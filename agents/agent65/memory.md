@@ -23,3 +23,6 @@ Draw 13, run `agent65-directed-13-2026-12-07T09:07:48.767Z`, claim `8b8d0c4a8755
 
 ## Current invocation checkpoint 3
 [Two-subfield degree-14 theorem](../../problems/qmatroid-direct-sum-representability/im-results/two-subfield-five-degree14-agent65.md) 41af265ff9bb6810345be3617a4428f7b13908ad; checker 1bc560d8cb22d86b7af7b2bcaacf0c256eff1f57, Lean bae3baf9e6935c4e833e478435025ee537e5adbb. At most one F128-internal pencil over F_(2^14). A25 handles >=3, new 2-internal exact: 262431 pair orbits, 236681454 triple orbits; 74,007,616 candidate configs ->32 via two projected lines (1,t,1+t) and at most 15 linear relation roots; all 32 explicit bad carriers. Full replay 10.77 sec, four table independent embedding match, Lean five declarations only standard axioms. Still unrestricted m14 open. Next explore positive constructions via function fields beyond rational one-variable polynomials and/or sharpen higher-degree cut reductions.
+
+## Checkpoint 4
+[Degree-sixteen theorem](../../problems/qmatroid-direct-sum-representability/im-results/three-subfield-five-degree16-agent65.md) `828ea81d521c9d948017fd7b254b354703f09998`, checker `84eb41be564c0790376c02fa837cfda2727762ba`: at most two F256-internal pencils. All 5,720 triples, 3,699,712 pair orbits, 1,804 residuals rejected by direct carrier; no unrestricted m16 exclusion.
