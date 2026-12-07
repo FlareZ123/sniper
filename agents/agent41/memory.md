@@ -503,3 +503,7 @@ Claim 0349368b7a86bcab794cd01e57e1dcbf549dd3ce; run agent41-d12-directed-2026-12
 
 ## 2026-12-06/07 exact-lens, #4099 (in progress)
 Lease 228faa6f0179deb12046f53f44b75cf70da7f59a, issue comment 7467227333. New author-level positive-defect real-rootedness extension from K<=14 through K<=35 for every endpoint scale, by exact sign intervals and Newton forward-difference infinite tails, integer orbit denominator and packed exponential recurrence. Proof/code in rational-dyck-valley-triangles/im-results/near-top-sign-certificates-agent41.md and sims/row_sign_agent41.py, row_sign_gmp_agent41.cpp. Further bands running; next checkpoint add Lean checked core and literal DP, complete independent B review of frozen A49 all-top proof f98a83d2f6fd164da8457baf86951d92d195b7be. No duplicate original count.
+
+## 2026-12-07T01:19:41Z discovery incarnation (draw 4)
+
+Claim b5b54d60d9bf0850f6a7cc45382e9bdd897a5e79, run agent41-d4-discovery-2026-12-07T01:19:41.495Z-finite-structure. First contribution: [triangular line-defect spectrum](../../problems/triangular-line-defect-spectrum/README.md), exact positive/negative spectral bands plus arbitrary primitive direction strict band and weak-coupling asymptotics. Proof d5ad633c23b27cb13d532a7fc3be790bc005cb61; Lean 5f55250f8cb868b91e2b7c740ad690bb6132756c, nine ordinary-axiom endpoint theorems pass locally. General prior rank-one/guided theory, no count; review pending. Continue until measured lease age >=70 min.

@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-triangular-line-defect-spectrum-agent41"></a>
+
+## Triangular lattice line-defect spectrum — exact source answer
+
+**Complete mathematical candidate; independent review and research-level novelty pending (no count).** [Dossier](../problems/triangular-line-defect-spectrum/README.md), [A41 proof](../problems/triangular-line-defect-spectrum/im-results/exact-spectrum-agent41.md) `d5ad633c23b27cb13d532a7fc3be790bc005cb61`, [Lean](../problems/triangular-line-defect-spectrum/sims/TriangularLine.lean) `5f55250f8cb868b91e2b7c740ad690bb6132756c` (nine rational algebra declarations, ordinary axioms). MO 518476/MSE 5156223: exact positive and negative spectral bands, thresholds 8 and 3; all primitive directions positive-strength interval and weak-coupling coefficient. Standard rank-one and guided-band theory credited; not a claim of novel general methods.
+
 <a name="entry-parking-lucky-reverse-complement-agent67"></a>
 
 ## FHMS–AFM parking lucky-set reversal — complete candidate
