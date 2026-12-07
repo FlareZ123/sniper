@@ -112,7 +112,163 @@ The conditional terminal law converges in total variation to Y(R), with heavy ta
                     y^(p-3/2) phi(d-y) dy] / phi(d).        (9)
 Proof: multiply the conditional mass expression by l^p. After using Pr(Y=l)~c l^(-3/2), the numerator of the conditional expectation is a Riemann sum at l/s=y. On epsilon<=y<=M the local CLT applies uniformly, and after division by s^(p-3/2) the sum tends to c times the displayed integral on that interval. Small l<epsilon s contributes O(epsilon^(p-1/2)) after the same division, using the local supremum bound and Pr(Y=l)<=C(1+l)^(-3/2); l=0 contributes zero. Large l>Ms contributes an arbitrarily small amount by the local estimate (5), which bounds its summands by a constant times l^(p-3/2) s^(-1) exp(-c_2(l/s-d)^2). This justifies letting epsilon decrease to zero and M increase to infinity. The denominator is asymptotic to phi(d)/s, proving (9). In particular E L is of order h^(1/4) even though L is tight, and E K~mu(q) E L by the square mean estimate E[K|L]=mu(q)L+O(1). There is no claim here that every sequence with h/n->gamma_c falls into the bounded-d window; outside it different moderate-deviation crossover scales may occur.
 
-## 7. Typical word versus mean antichain size
+
+## 7. Full moderate-deviation completion of the critical window
+
+The bounded-\(d\) theorem above leaves open sequences with
+\[
+\Delta_n=n-a h,\qquad s_n=\sqrt{h v},\qquad d_n=\Delta_n/s_n,
+\]
+for which \(|d_n|\to\infty\), while \(h/n\to\gamma_c=1/a\). These sequences have a genuine two-sided asymmetry. On the negative side the terminal block remains in its heavy-tailed endpoint phase, with an exponentially cut off tail. On the positive side there are two competing contributions: a bounded terminal block accompanied by a collective upper deviation of the Borel--Tanner sum, and a terminal block of length close to the entire excess \(\Delta_n\), accompanied by a central Borel--Tanner sum. Their balance creates a second, logarithmically displaced transition.
+
+Write
+\[
+q_\ell=b_\ell R^\ell,\quad B_*=\sum_{\ell\ge0}q_\ell,\quad
+q_\ell\sim A\ell^{-3/2},\quad
+c=\frac{A}{B_*}=\sqrt{\frac{\tau}{2\pi(1-\tau)}}=\sqrt{\frac{a}{2\pi}}.
+\]
+Let \(Y\) have law \(\Pr(Y=\ell)=q_\ell/B_*\). Let \(S_h=X_1+\cdots+X_h\) with the critical Boltzmann law from §3, and write \(p_h(k)=\Pr(S_h=k)\). Lagrange inversion gives the exact Borel--Tanner mass
+\[
+p_h(k)=e^{-h\tau}\frac{h(h+k)^{k-1}}{k!}R^k,\qquad k\ge0,
+\]
+where the factor \(h(h+k)^{k-1}\) is interpreted as \(1\) at \(k=0\). The exact conditional law is
+\[
+\Pr(L=\ell\mid S_h+L=n)
+=\frac{q_\ell p_h(n-\ell)}
+{\sum_{j=0}^nq_jp_h(n-j)}.
+\]
+
+For saddlepoint control, put \(K(\theta)=T(Re^\theta)-\tau\). If \(t=T(Re^\theta)\), then
+\[
+K'(\theta)=\frac{t}{1-t},\qquad K''(\theta)=\frac{t}{(1-t)^3},
+\qquad \theta=\log(t/\tau)-t+\tau.
+\]
+The unique tilt making \(S_h\) have mean \(n\) is therefore
+\[
+t_n=\frac{n}{n+h},\qquad
+\theta_n=\log(t_n/\tau)-t_n+\tau.
+\]
+Since \(h/n\to\gamma_c\), \(t_n\to\tau\) and
+\[
+\theta_n\sim\frac{\Delta_n}{h v}=\frac{\Delta_n}{s_n^2}.
+\]
+The tilted Borel--Tanner laws have uniformly bounded local-CLT ratios near this sequence of tilts.
+
+**Theorem 7.1 (negative moderate deviations).** Suppose \(\Delta_n<0\), \(d_n\to-\infty\), and \(h/n\to\gamma_c\). Define
+\[
+r_n=\frac1{|\theta_n|}\sim\frac{s_n^2}{|\Delta_n|}\longrightarrow\infty.
+\]
+Then \(\mathcal L(L\mid S_h+L=n)\) converges in total variation to \(\mathcal L(Y)\). Nevertheless, its high moments grow: for \(p>1/2\),
+\[
+\mathbb E[L^p\mid S_h+L=n]
+\sim c\,\Gamma(p-\tfrac12)\,r_n^{p-1/2},
+\]
+while
+\[
+\mathbb E[L^{1/2}\mid S_h+L=n]\sim c\log r_n,
+\qquad
+\mathbb E[L^p\mid S_h+L=n]\longrightarrow\mathbb E[Y^p]
+\quad(0\le p<1/2).
+\]
+More precisely, vaguely on \((0,\infty)\),
+\[
+\sqrt{r_n}\Pr(L/r_n\in dy\mid S_h+L=n)
+\ \longrightarrow\ c\,y^{-3/2}e^{-y}\,dy.
+\]
+
+**Theorem 7.2 (positive two-saddle crossover).** Suppose \(\Delta_n>0\), \(d_n\to+\infty\), and \(h/n\to\gamma_c\). Set
+\[
+p_n=p_h(n),\qquad
+\lambda_n=\frac{A\Delta_n^{-3/2}}{B_*p_n}
+=\frac{c\Delta_n^{-3/2}}{p_n}.
+\]
+Then the convolution normalizer has the two-term asymptotic
+\[
+\sum_{\ell=0}^nq_\ell p_h(n-\ell)
+\sim B_*p_n+A\Delta_n^{-3/2}
+=B_*p_n(1+\lambda_n).
+\]
+For every fixed \(0<\varepsilon<1\), the two terms are separated by \(L\le\varepsilon\Delta_n\) and \(L>\varepsilon\Delta_n\):
+\[
+\Pr(L\le\varepsilon\Delta_n\mid S_h+L=n)
+\sim\frac1{1+\lambda_n},\qquad
+\Pr(L>\varepsilon\Delta_n\mid S_h+L=n)
+\sim\frac{\lambda_n}{1+\lambda_n}.
+\]
+Conditioned on the first event, \(L\) converges in total variation to \(Y\). Conditioned on the second event,
+\[
+\frac{L-\Delta_n}{s_n}\ \Longrightarrow\ N(0,1).
+\]
+Thus \(\lambda_n\to0\) gives the endpoint law, \(\lambda_n\to\infty\) gives the Gaussian/macroscopic-block law, and \(\lambda_n\to\lambda\in(0,\infty)\) gives a genuine two-scale mixture with weights \(1/(1+\lambda)\) and \(\lambda/(1+\lambda)\).
+
+The moment transition is also explicit. If \(0<p<1/2\), with \(\mu_p=\mathbb E[Y^p]<\infty\), then
+\[
+\mathbb E[L^p\mid S_h+L=n]
+\sim\frac{\mu_p+\lambda_n\Delta_n^p}{1+\lambda_n}.
+\]
+For \(p\ge1/2\), the macroscopic saddle dominates the numerator:
+\[
+\mathbb E[L^p\mid S_h+L=n]
+\sim\frac{\lambda_n}{1+\lambda_n}\Delta_n^p.
+\]
+In particular, even when \(\lambda_n\to0\) and the unscaled law converges to \(Y\), every moment of order at least \(1/2\) is governed by the rare macroscopic branch. This is a non-uniform-integrability effect, not a contradiction.
+
+**Location and width of the second transition.** In the crossover regime \(\lambda_n\to\lambda\in(0,\infty)\), necessarily \(d_n=O(\sqrt{\log s_n})\). Exponential tilting and the local CLT give
+\[
+p_n\sim \frac{\phi(d_n)}{s_n},
+\qquad
+\lambda_n\sim
+\sqrt a\,s_n^{-1/2}d_n^{-3/2}e^{d_n^2/2}.
+\]
+Consequently,
+\[
+d_n^2=\log s_n+3\log d_n-\log a+2\log\lambda+o(1).
+\]
+Since \(s_n\sim\sqrt n/(1-\tau)\), the leading location is
+\[
+\Delta_n\sim\frac{\sqrt{n\log n}}{\sqrt2(1-\tau)}.
+\]
+For \(q=1\), the existing numerical value \(\tau\approx0.40352331\) gives the illustrative leading constant \(1/(\sqrt2(1-\tau))\approx1.18547\). The exact centering and the \(3\log d_n\) correction above, rather than this decimal, specify the crossover.
+
+**Proof.** The exact conditional convolution is displayed above. Exponential tilting at \(\theta_n\) writes
+\[
+\frac{p_h(n-\ell)}{p_h(n)}
+=e^{\theta_n\ell}
+\frac{p_{h,\theta_n}(n-\ell)}{p_{h,\theta_n}(n)},
+\]
+where the tilted sum has mean \(n\), variance \(hK''(\theta_n)\sim s_n^2\), a local central limit theorem, and a uniformly bounded ratio of its local masses to the mass at its mean.
+
+If \(\Delta_n<0\), then \(\theta_n<0\). For each fixed \(\ell\), the local-mass ratio tends to \(1\), and it is uniformly bounded. Since \(\sum q_\ell=B_*<\infty\), dominated convergence gives the denominator \(B_*p_n(1+o(1))\) and total-variation convergence to \(Y\). On the moment scale \(\ell=O(r_n)\), one has \(r_n/s_n\to0\), so the local-mass ratio is uniformly \(1+o(1)\) and the remaining factor is \(e^{-\ell/r_n}\). The regularly varying sum
+\[
+\sum_{\ell\ge1}\ell^{p-3/2}e^{-\ell/r_n}
+\sim \Gamma(p-\tfrac12)r_n^{p-1/2}
+\]
+gives the \(p>1/2\) moment formula; the borderline harmonic sum gives \(c\log r_n\), and summability gives the \(p<1/2\) limit. The vague limit follows from the same Riemann sum.
+
+If \(\Delta_n>0\), there are two separated saddle regions. For bounded \(\ell\), \(p_h(n-\ell)/p_n\to1\), and summability of \(q_\ell\) gives the endpoint contribution \(B_*p_n\). In the central region \(\ell=\Delta_n+O(s_n)\), the Borel--Tanner local CLT gives
+\[
+p_h(n-\ell)=s_n^{-1}
+\phi((\Delta_n-\ell)/s_n)(1+o(1)),
+\qquad
+q_\ell=A\Delta_n^{-3/2}(1+o(1)).
+\]
+Summing over this region gives \(A\Delta_n^{-3/2}\), and its normalized profile is Gaussian. For an intermediate location \(\ell=t\Delta_n\), \(0<t<1\), the Borel--Tanner rate-function loss relative to the central saddle is
+\[
+-\tfrac12(1-t)^2d_n^2(1+o(1));
+\]
+the corresponding contribution is negligible. The analogous estimate controls \(\ell>\Delta_n\) outside the central window. This proves the two-term normalizer and the two-scale conditional law. Applying the same split after multiplying by \(\ell^p\) gives the moment formulas: the endpoint moment is summable exactly for \(p<1/2\), while the central saddle contributes \(A\Delta_n^{p-3/2}\).
+
+Finally, in the balanced regime \(\lambda_n\asymp1\), the displayed two-term balance forces \(d_n^2=\log s_n+O(\log\log s_n)\). The saddlepoint rate expansion is then
+\[
+hI(a+\Delta_n/h)=d_n^2/2+O(d_n^3/\sqrt h)
+=d_n^2/2+o(1),
+\]
+and the tilted local CLT yields \(p_n\sim\phi(d_n)/s_n\). Substituting \(c=\sqrt{a/(2\pi)}\) gives the stated \(\lambda_n\) and transition location. \(\square\)
+
+**Literature boundary and novelty classification.** The competition between a collective Gaussian deviation and a one-big-jump contribution, including logarithmically displaced transition scales, is classical Nagaev/Rozovskii territory; it is not claimed here as a new general probability principle. Berger, Birkner and Yuan, *Collective vs. individual behaviour for sums of i.i.d. random variables: appearance of the one-big-jump phenomenon*, Annales de la Faculté des Sciences de Toulouse 33(5) (2024), 1413–1485, DOI [10.5802/afst.1802](https://doi.org/10.5802/afst.1802), treat integral and local deviations and conditional largest-summand behavior for i.i.d. sums in stable domains of attraction. Their setup is not the present one-heavy-terminal-component/Borel--Tanner convolution. The contribution claimed here is the exact Naples terminal-block specialization: its Borel--Tanner saddlepoint, the explicit \(A/B_*\) constant, the negative-side truncated-tail law, and the positive two-scale local conditional mixture. This is an author-level companion theorem; independent mathematical review and a bounded comparison against the precise local-convolution literature remain required. It does not increment the count of original Naples problems.
+
+
+## 8. Typical word versus mean antichain size
 
 For uniform words and any h/n->gamma>0 finite, x_n=t_n exp(-t_n) tends to x_0<1/e, even if x_0 is beyond the singularity R of B. Replace Y with the Boltzmann law from U (Section 2), which has exponential tails at x_0<1/e. The same saddlepoint convolution argument in Section 5 proves that the terminal length in a uniform word converges in total variation to the U-Boltzmann distribution at x_0, with uniform exponential tails. Conditional on l its terminal word is uniform on [l]^l. By the fixed-word theorem the random minimum count M(a) therefore converges in distribution to M(A_L), where L has this limiting law and A_L is a uniform square word of length L. It is finite almost surely for every positive gamma.
 
@@ -123,7 +279,7 @@ The exponential base is strictly larger than one below gamma_c: its log is g tau
 
 At q=1 the numerical estimates tau=0.40352331036 and R=0.26953842151 from the square theorem give gamma_c about 1.47817158, or total spaces/cars ratio about 2.47817158. Exact constants are the implicit ODE ones; numerical values are not certified.
 
-## 8. Diagnostics and scope
+## 9. Diagnostics and scope
 
 The standard-library [rectangular checker](../sims/naples_rectangular79.py) independently enumerates every canonical nearest-free outcome and globally Pareto-filters budgets, with no reverse-threshold theorem in its literal side. For n<=5, max(n,1)<=m<=8 it compares the complete sets of (minimal vector, actual final holes) against the fixed-word reduction, and weighted counts at q=0,1,2,3,7 against (2). Local PASS: 70,684 exhaustive words, 78,131 minima, plus 2,000 seeded random words with up to 10 cars and up to 8 extra spots. Finite tests are diagnostics, not the proof. The analytic asymptotic regimes are proved above. No new local Lean verification: the supplied split archive does not reconstruct a valid ZIP (previous checkpoints).
 
