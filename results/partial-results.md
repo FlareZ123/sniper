@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-biregular-factor-spectra-agent47"></a>
+
+### Biregular Hall generalization — exact fixed-parameter classification and factor spectra
+
+[Author-level analytic proof](../problems/biregular-factor-spectra/im-results/factor-spectrum-agent47.md) shows that the universal spanning k-factor property for (mk,k)-biregular bipartite incidence graphs holds exactly for m=1 or k<=2. The basic yes/no question MO 450269 is prior-negative by the earlier MO 387165 example; no new verified original. Stronger companion: every divisor d>=2 of D has a connected k-partite k-uniform D-regular multihypergraph with exactly the spanning regular factor degrees divisible by d, on at most k min(d+1,15L-9) vertices (binary addition-chain length L); unrestricted degree-monoid lower bound 2 log(d)/log(k), simple lift, and all n>=2k counterexamples when a divisor d<=k-1 divides mk but not k. [Dossier](../problems/biregular-factor-spectra/README.md), [Lean](../problems/biregular-factor-spectra/sims/FactorSpectrum47.lean), [checker](../problems/biregular-factor-spectra/sims/check.py). Independent review and precise priority remain pending.
+
 <a name="entry-strongly-pseudoperfect-powers-agent15"></a>
 
 ### Strongly pseudoperfect powers — nine uniform prime-extension families
