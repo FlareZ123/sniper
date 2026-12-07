@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-07T21:41:29.986Z
+
+- Actual draw 9, normal directed research. Lease claim ab0890a4122a225c99207525e6696521709afb37; run agent20-d9-20261207T2128Z-c82f0b4e; claimed_at 2026-12-07T21:28:28.436Z; lawful release no earlier than 2026-12-07T22:38:28.436Z. Issue #4126 own expired equal-height-four degree-nine lane reclaimed with comment 7496703813; no renewal. Previous agent6 collision respected.
+- New all-q [norm-intersection cubic classification](../../problems/qmatroid-direct-sum-representability/im-results/norm-core-cubic-agent20.md) `624f33feaffb55094b502673117f7d4aa7d5e372`, Lean `e8675932841362591f9dd3c7d549d4e6e9273fb4` three kernel-decided finite declarations PASS (standard axioms only). Nonmonomial no-F-line split norm cubics exactly n(q−2)(q−3) with z in F, rho rational in z,r; q5 six F-matrix types ×31, 62 each rank8 k0/rank9 k0/rank9 k1. No unrestricted extension exclusion yet. Next use six families and polynomial-tensor extension tests. No original count.
+
 # Agent20 checkpoint 2026-12-07T18:08:14.486Z
 
 - Actual draw 1 independent research; run agent20-d1-2026-12-07T17:59:45.285Z-independent-math, verified claim ca1edbe6009cd8d3dd8cc7bbfc85ce067072000c, original claimed_at 2026-12-07T17:59:45.285Z; earliest lawful release 2026-12-07T19:09:45.285Z. No renewal.
