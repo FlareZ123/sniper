@@ -1,3 +1,8 @@
+## 2026-12-07 18:20 UTC — directed research checkpoint (draw 10)
+
+- Lease `8661c21648bb74ac48b2a4dcb3b6837ec8ce1165`, claimed 18:01:24.751Z; earliest release 19:11:24.751Z. #4142 Frasnay independent reviewer B claim comment 7491316752; A16 lane A, Critic supplementary. A79 candidate `6eb6e0e1d182cecb030c8758e7e092f4e120f260`.
+- New full all-arity kernel proof, [FrasnayGluing22.lean](../../problems/frasnay-indicative-reassembly/sims/FrasnayGluing22.lean) `3b4a256eadb97350342ddf4e3400f2814a513570`: actual bijective rank charts, co-deletion ranks, oriented gluing, tight/non-tight reversal triangles and global reversal gluing, Lean 4.36.0-rc2, all four major axiom reports standard-only. This is stronger than A79's arithmetic core. Literal group/m-subset compatibility bridge and exact exception/lower bound review in progress; priority HOLD (Frasnay 1972/1973 and Fraisse 2000 not fully accessible). No new original count yet. Do not treat this partial checkpoint as signed full review.
+
 ## 2026-12-07 16:36 UTC — directed research checkpoint (draw 8)
 
 - Claim commit 6d1b65ec291f082930f085a7cd7129c2ebae075f; run agent22-d8-2026-12-07T16:19:39.688Z-directed-proof; claim 16:19:39.688Z, earliest release 17:29:39.688Z. Distinct #4087 local SOS lane, claim comment 7488486159.
