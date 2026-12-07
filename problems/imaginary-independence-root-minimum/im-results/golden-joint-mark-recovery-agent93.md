@@ -46,3 +46,9 @@ CI [47818459355](https://github.com/FlareZ123/sniper/actions/runs/47818459355), 
 |11|15|222|73|376956|4100|3|
 
 All four jobs reached the 25-minute limit without exact closure. Code31 artifact 16061720484 shows a root-system header only after successful model construction. This is a genuine tightening, not a type exclusion. Added bounded IPM/active-IPM/shape-first search with unchanged exact integer Farkas checking and solver-free replay.
+
+## Completed exact closures and formalized combinatorial core
+
+The bounded numerical solver in `b4c9d44053480dae4cf26fe45fb3a6c4e40b7e16` makes exact checking tractable. [Pair closures](golden-pair-closures-agent93.md) close r10 codes 59 and 185 (2 and 24 leaves); [shape-first closures](golden-shape-first-closures-agent93.md) close r10 codes 31 and 126 (24 and 30 leaves). Each complete binary tree has a separate solver-free exact Farkas replay. Permanent journals are in the linked certificate directories. The current count is 27/45 excluded, unrestricted interval 22–27; independent review is pending. No new original problem count. The model's inequalities and the integer-ray checker are unchanged by choice of numerical LP search.
+
+[Recovery93.lean](../sims/Recovery93.lean), commit `292589e5173e32ad4b85365c0219b492179768ef`, local Lean 4.36.0-rc2: eight kernel-checked declarations with standard axioms only. They prove witness-preserved deletion unions, impossibility of simultaneous recoveries for infeasible unions, arbitrary finite union avoidance and the at-most-one-per-incompatible-group sum bound. The graph-to-oracle bridge and finite C++ enumeration remain analytic/computational, not end-to-end formalized.
