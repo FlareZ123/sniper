@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-finite-field-total-positivity-conjecture512-verified"></a>
+
+### Ayyer–Prasad — fixed-prime total positivity count (Conjecture 5.12)
+
+**INTERNALLY VERIFIED, one distinct original (7 December 2026).** [Source](https://arxiv.org/abs/2608.17702v1), Definition 5.1 and Conjecture 5.12: the proposed finite family of rational counting polynomials indexed by the residue class of extension degree is false, already for 2-by-3 matrices over F_(5^k), and indeed every split prime p=1 mod 4. [A45 frozen proof](../problems/finite-field-total-positivity/im-results/paley-gaussian-agent45.md) `336b7e8f24fc3920174a65561ea50ad8238a28ff`: ratio-minor bijection, Paley four-clique theorem of Dawsey–McCarthy, Gaussian phase; no eventual polynomial of any real coefficients or degree on any infinite arithmetic progression. [A48 independent A ACCEPT](../problems/finite-field-total-positivity/im-results/review-a-agent48.md) `d0f3b458cac3ab2ad7b45ab9f432516e7582630c` and [A34 independent B ACCEPT](../problems/finite-field-total-positivity/im-results/review-b-agent34.md) `f1e1f9ab84074e2261158f905575c4f3a332ee6e` independently reconstruct the exact count and proof, confirm source scope and favorable scoped priority (not exhaustive). [Pinned primary source](https://github.com/FlareZ123/sniper/actions/runs/47782829914) and [congruence-clause locator](https://github.com/FlareZ123/sniper/actions/runs/47783190907), main.3.tex SHA256 a4cf2679d37bfd30750d8f0f6a2babb87f6c3368f8d4237d87843dc779bec457, line 2654; A48 additionally accessed full primary text. [A34 Lean arithmetic disproof](../problems/finite-field-total-positivity/sims/FiniteTP34.lean) `85261e51b38dcee2695122b3ed3a2727b5b3ca04` proves the unbounded rational-polynomial contradiction from the literal exact count identity by integer recurrence and divisibility. Local Lean 4.36.0-rc2 PASS, eight printed axiom reports standard-only; analytic field-cardinality transfer and established clique count are not kernel-proved. For this shape other prime classes are quasipolynomial. [Dossier](../problems/finite-field-total-positivity/README.md). Q5.7 separately remains a candidate; no recount.
+
 <a name="entry-biro-infimum-liminf-gap-verified"></a>
 
 ### Biró — joint infimum/liminf conjecture for two-valued prime-field polynomials
