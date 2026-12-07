@@ -7,12 +7,12 @@
 Set k = 12, w = k - 1 = 11, and g = w - 2 = 9. Use
 
 - nu = 2^i;
-- K = nu^14;
-- E = nu^151 / 128;
-- old-set size o <= nu^15;
-- Lambda = 2^151 and D = 2^15.
+- K = nu^16;
+- E = nu^172 / 128;
+- old-set size o <= nu^17;
+- Lambda = 2^172 and D = 2^17.
 
-Let KappaSet be the set of numeric group sums and write r = |KappaSet| for its cardinality; an individual group sum is denoted kappa. A level contains at most gamma + 1 = 152 phases. Since each phase adds at most wK labels, the one-level output is bounded by 152 * 11K = 1672K, before the usual fixed constants are absorbed by the one-exponent gap D/K = 2.
+Let KappaSet be the set of numeric group sums and write r = |KappaSet| for its cardinality; an individual group sum is denoted kappa. Let KappaSet be the set of numeric group sums and write r = |KappaSet| for its cardinality; an individual group sum is denoted kappa. A level contains at most gamma + 1 = 173 phases. Since each phase adds at most wK labels, the one-level output is bounded by 173 * 11K = 1903K, before the usual fixed constants are absorbed by the one-exponent gap D/K = 2.
 
 ## The six exponent constraints
 
@@ -20,11 +20,11 @@ Specializing the displayed order-17 estimates to w = 11 gives the following suff
 
 | Estimate | Exponent condition | At (beta, theta, gamma) = (14, 15, 151) |
 |---|---:|---:|
-| N1: 8(o + wK + 1)^10 <= E | gamma >= 10 theta + 1, theta >= beta + 1 | 151 >= 151; 15 >= 15 |
-| N2: 32 K^(w-1) <= E | gamma >= beta(w-1) + 2 | 151 >= 142 |
-| N4: 32 nu x <= K^w, x <= hi(i) | beta w >= gamma + 2 | 154 >= 153 |
-| N5/N6: pair-of-equations count | 2 gamma >= beta(2w-1) + 2 | 302 >= 296 |
-| N7: 32(o + x + g r + 1)^10 <= lo(i) | gamma >= 10 beta + 1 | 151 >= 141 |
+| N1: 8(o + wK + 1)^10 <= E | gamma >= 10 theta + 1, theta >= beta + 1 | 172 >= 171; 17 >= 17 |
+| N2: 32 K^(w-1) <= E | gamma >= beta(w-1) + 2 | 172 >= 162 |
+| N4: 32 nu x <= K^w, x <= hi(i) | beta w >= gamma + 2 | 176 >= 174 |
+| N5/N6: pair-of-equations count | 2 gamma >= beta(2w-1) + 2 | 344 >= 338 |
+| N7: 32(o + x + g r + 1)^10 <= lo(i) | gamma >= 10 beta + 1 | 172 >= 161 |
 | N8: 32(o+1)^(w+2)(x+1)^(w-1)(g r+1)^w <= lo(i) | gamma >= beta(w-1) + 2 | 151 >= 142 |
 
 The N7/N8 bounds use the small-set hypothesis C1(1+o)^(w+2)(1+r)^w <= nu. With x <= C_w K, the exponent beta dominates the small-set exponents in N7, while the combined o/r factor in N8 contributes at most one extra power of nu. The constants in the estimates depend on w and are absorbed by choosing i sufficiently large; the displayed inequalities are the exponent conditions, not a complete constant-by-constant proof. The stage estimates also require gamma to dominate 2 theta and theta to dominate beta; both have large slack here.
@@ -55,3 +55,8 @@ The order-12 target has 13 slots. The residue argument in the original p3_code p
 ## What is not yet proved
 
 The argument above does not establish that the full BEL/LEV/LOW phase, P1/P2/P3 probability bounds, or stage/start-state induction have been generalized correctly. In particular, all hard-coded order-17 slot types and every use of 16/17/18 in the source proof must be audited, not merely textually replaced. The next decisive task is to write a parameterized order-12 version of the phase and stage lemmas, then check it end-to-end.
+
+
+## Explicit planting probability budget
+
+Writing r for the number of group sums, the P1/P2/P3 bad-event counts are respectively r, (o+x+9r+1)^10, and (o+1)^13(x+1)^10(9r+1)^11. With Q' >=128r and L >=256r, P1 is at most 1/32; after multiplying by 32Q'L, this is the integer inequality 64rL + 128rQ' <= Q'L, verified in Lean. Choosing L at least 32 times each of the latter two counts makes P2 and P3 at most 1/8 each. Total bad probability is at most 9/32 <1. Constant dependencies still need to be propagated through the stage construction.

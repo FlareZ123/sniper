@@ -26,7 +26,7 @@ Write w = k - 1 = 11 and use planted groups of size g = w - 2 = 9.
 1. **Planting interval.** For a target group sum κ satisfying 127L/2 ≤ κ ≤ 129L/2, choose the eight free labels in J = (13L/2, 7L] and define the ninth as κ minus their sum. The eight free labels sum to (52L, 56L]; hence the last label lies in [15L/2, 25L/2). All nine labels therefore lie in (4L, 13L], the same admissible range used by the order-17 construction. For even L, |J| = L/2.
 2. **B5 collision avoidance (P2).** Each of the two words has five slots. If the signed multiplicity difference were a nonzero constant on all nine labels of one group, one word would have to contain all nine labels, impossible with five slots. Thus some free coordinate has nonzero coefficient in the planted-sum equation. The resulting bad-event probability is at most 1/|J|. This sharpens the published coarse 14 > 10 count and is kernel-checked in the accompanying Lean file.
 3. **No 13-sum (P3).** The residue argument gives at least two old slots, so at most eleven of the thirteen slots are planted. If planted multiplicities are constant within every nine-label group, a nonzero group uses nine slots; since 18 > 11, at most one group can occur, with multiplicity one. Exactly four slots remain, and the R4 obstruction rules out that representation. The arithmetic core is kernel-checked.
-4. **Exponent choice.** A candidate choice is beta = 14, theta = 15, gamma = 151, with K = nu^beta, old-set bound nu^theta, and E = nu^gamma / 128. It satisfies the six exponent inequalities obtained by specializing the displayed N1, N2, N4, N5/N6, N7 and N8 counting bounds to w = 11:
+4. **Exponent choice.** A candidate choice is beta = 16, theta = 17, gamma = 172, with K = nu^beta, old-set bound nu^theta, and E = nu^gamma / 128. It satisfies the six exponent inequalities obtained by specializing the displayed N1, N2, N4, N5/N6, N7 and N8 counting bounds to w = 11:
    - theta >= beta + 1;
    - gamma >= 10 theta + 1;
    - beta w >= gamma + 2;
@@ -39,7 +39,7 @@ Write w = k - 1 = 11 and use planted groups of size g = w - 2 = 9.
 
 - Generalize the BEL/LEV/LOW coverage argument from 15 small rows and 16 labels to 10 small rows and 11 labels, including all collision, congruence, and missed-target estimates.
 - Complete the P1/P2/P3 finite counting with the nine-label planting group, the new interval J, and explicit constants.
-- Generalize the start-state and stage induction with D = 2^15, Lambda = 2^151, and 152 phases per level; check every threshold and every use of the order parameter.
+- Generalize the start-state and stage induction with D = 2^17, Lambda = 2^172, and 173 phases per level; check every threshold and every use of the order parameter.
 - Produce one self-contained proof of the order-12 statement, formalize the construction end-to-end where practical, and obtain two independent persistent-identity reviews before calling it internally verified.
 
 The accompanying Lean files formalize the exact order-12 statement and the finite counting sublemmas only. They do **not** formalize the residue-trap construction or establish an order-12 counterexample.

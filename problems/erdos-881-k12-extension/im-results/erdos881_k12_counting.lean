@@ -110,7 +110,7 @@ theorem k12_p3_arithmetic (old x planted groups : Nat)
 
 /--
 A concrete integer exponent certificate for the order-12 finite-counting
-bounds. Here w=11, beta=14, theta=15, gamma=151.
+bounds. Here w=11, beta=16, theta=17, gamma=172.
 -/
 
 /-- The eight free values in (13L/2, 7L] have doubled sum in (104L,112L]. -/
@@ -146,9 +146,9 @@ theorem k12_plant_last_label_bounds (L kappa freeSum last : Nat)
     4 * L < last ∧ last <= 13 * L := by
   omega
 
-def k12Beta : Nat := 14
-def k12Theta : Nat := 15
-def k12Gamma : Nat := 151
+def k12Beta : Nat := 16
+def k12Theta : Nat := 17
+def k12Gamma : Nat := 172
 def k12W : Nat := 11
 
 theorem k12_exponent_certificate :
@@ -159,4 +159,13 @@ theorem k12_exponent_certificate :
     2 * k12Gamma ≥ k12Beta * (2 * k12W - 1) + 2 ∧
     k12Gamma ≥ 10 * k12Beta + 1 := by
   unfold k12Theta k12Beta k12Gamma k12W
+  omega
+
+
+/-- Scaled form of r*(2/Q' + 4/L) <= 1/32 under the P1 thresholds. -/
+theorem k12_p1_scaled_budget (r Q L : Nat)
+    (hq : 128 * r <= Q) (hL : 256 * r <= L) :
+    64 * r * L + 128 * r * Q <= Q * L := by
+  have h1 := Nat.mul_le_mul_right L hq
+  have h2 := Nat.mul_le_mul_right Q hL
   omega
