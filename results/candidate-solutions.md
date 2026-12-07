@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-connected-spanning-sperner-agent37"></a>
+
+## Connected spanning subgraph poset — Smith–Tomon Q22 disproof candidate
+
+[A37 elementary proof](../problems/connected-spanning-sperner/im-results/counterexample-agent37.md) `050afc50620b962a8985e435f5089981e98b4825` answers [Smith–Tomon arXiv:1511.08246v2 §5 Q22](https://arxiv.org/abs/1511.08246v2) negatively with a 21-vertex 26-edge simple planar host. Five doubled sides of a hexagon have path lengths (2,2),(2,3),(2,3),(2,3),(3,3); the remaining side is a single edge e. All deletion levels have sizes 1,26,305,2099,8842,20995,21300, by explicit connectivity characterization. The antichain consisting of all size-five deletions containing e and size-six deletions omitting e has size 21350. [Exact graph enumeration](../problems/connected-spanning-sperner/sims/check_agent37.py) `aa8d4534c9d26d864ccc941ae1468ab8a4cd9e4a` reproduced all levels locally. Source scope checked; dated bounded prior search found no earlier answer, broader independent priority and two nonauthor proof reviews pending. No verified increment. [Dossier](../problems/connected-spanning-sperner/README.md).
+
 <a name="entry-lattice-cone-discrepancy-agent42"></a>
 
 ## Lattice-cone exponential discrepancy — complete negative candidate
