@@ -213,6 +213,8 @@ For \(p\ge1/2\), the macroscopic saddle dominates the numerator:
 \]
 In particular, even when \(\lambda_n\to0\) and the unscaled law converges to \(Y\), every moment of order at least \(1/2\) is governed by the rare macroscopic branch. This is a non-uniform-integrability effect, not a contradiction.
 
+Together with the finite-\(d\) theorem in §6, Theorems 7.1--7.2 give a complete subsequential classification for every sequence with \(h/n\to\gamma_c\): from any subsequence one can extract a further subsequence on which \(d_n\) converges to a finite real number or tends to one of the two infinities; in the positive infinite case one can further extract \(\lambda_n\to\lambda\in[0,\infty]\). Thus no additional critical-density scaling regime is being silently omitted.
+
 **Location and width of the second transition.** In the crossover regime \(\lambda_n\to\lambda\in(0,\infty)\), necessarily \(d_n=O(\sqrt{\log s_n})\). Exponential tilting and the local CLT give
 \[
 p_n\sim \frac{\phi(d_n)}{s_n},
