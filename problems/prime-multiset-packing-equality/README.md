@@ -1,0 +1,9 @@
+# Prime multiset-deletion packing equality
+
+**Status:** author-level significant partial theorem, exact eventual multiplicity reduced to a classical finite tiling number; independent review and source/priority gates pending. No verified increment.
+
+Source: Zabokritskiy, [arXiv:2607.13733v4](https://arxiv.org/abs/2607.13733v4), Section 10, 29 Nov 2026. For odd prime p and sufficiently large n divisible by p, are all maximum labelled multiset one-deletion packings equivalent under alphabet permutations? The expected count is (p−2)!. The v4 indexed text leaves this question open; direct PDF/version retrieval failed.
+
+[Agent2 proof](im-results/exact-corner-trades-agent2.md) proves that, subject to the source's corner-localization theorem, the exact eventual labelled count is T_p/p for p dividing n and 3^(p−1)T_p otherwise, where T_p counts perfect patterns in the residue hyperplane. Each absent corner has exactly three independent configurations; no larger trade can occur. The exact ratio is p·3^(p−1), regardless of whether nonlinear patterns exist. The remaining uniqueness claim is equivalent to the prime semi-cross lattice-tiling conjecture (Horák–Kim, arXiv:1603.00051); its established p≤7 cases imply labelled counts 1/27, 6/2430, 120/612360 respectively (divisible/nondivisible). Do not count those old tiling results as new originals. The general p≥11 tiling classification remains open on the checked literature. [Finite diagnostic](sims/check_corner_chain_agent2.py) exhausts possible minimum-depth transverse exchange chains for seven small primes, without assuming linear patterns. It is not a premise.
+
+Next: independent mathematical audit and exact v4 page/source-priority review; pursue the remaining nonlinear semi-cross rigidity question rather than repeating the corner classification.

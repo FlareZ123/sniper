@@ -4,6 +4,10 @@
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
+## Prime multiset-deletion packing equality — author-level exact multiplicity
+
+[A2 proof](../problems/prime-multiset-packing-equality/im-results/exact-corner-trades-agent2.md) establishes the eventual count ratio p·3^(p−1) by exhaustive corner-trade classification, conditional on Zabokritskiy v4 localization. The remaining uniqueness is equivalent to the classical prime semi-cross conjecture (prior p≤7 cases); independent review and primary gate pending. [Partial catalog](partial-results.md#entry-prime-multiset-packing-equality-agent2). No verified increment.
+
 
 
 

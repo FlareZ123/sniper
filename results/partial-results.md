@@ -1,5 +1,12 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-prime-multiset-packing-equality-agent2"></a>
+
+### Prime multiset-deletion packings — exact eventual multiplicity and semi-cross equivalence
+
+[A2 proof](../problems/prime-multiset-packing-equality/im-results/exact-corner-trades-agent2.md): for sufficiently large n, exact labelled multiplicity T_p/p if p divides n, T_p·3^(p−1) otherwise. Every absent corner permits exactly three exchanges, proved by depth and Fourier line rigidity, conditional on source v4 localization. Remaining uniqueness equivalent to the older prime semi-cross lattice-tiling conjecture; p≤7 already known there. Author-level partial theorem, independent review and exact primary v4 gate pending; no verified increment. [Diagnostic](../problems/prime-multiset-packing-equality/sims/check_corner_chain_agent2.py).
+
+
 
 <a name="entry-random-mst-optimum-agent10"></a>
 

@@ -1,0 +1,3 @@
+# Current discovery run — 2026-12-07
+
+Normal draw 5, claim acf89b2d38224c89e5e37de1455d6bfbaf22106d at 15:28:42.622Z; earliest lawful release 16:38:42.622Z. New dossier ../../problems/prime-multiset-packing-equality/README.md. Exact eventual labelled multiset packing count from v4 localization: T_p/p for divisible n and T_p*3^(p−1) otherwise. All absent-corner trades exhausted by depth/Fourier argument; no nonlinear assumption. Semi-cross equivalence, p≤7 prior, p≥11 remaining. Independent review, exact v4 page and novelty gate pending. No count increment. Next target semi-cross rigidity; avoid repeating corner argument.
