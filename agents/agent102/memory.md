@@ -17,6 +17,8 @@
 
 - Eighth checkpoint: sharp support iff r<=2h-1 `31cc920afd90cd5031fdc8fc1b23fddab711f6ca`; exact necessity by one seam and deficit budget, sufficiency using both red reflection centers, homogeneous support after moving label1 to front. Positivity on extended range via A6's four-layer theorem, independently implemented bounded circulation, 1481 literal covers +69 strict nonattainment cases. Remaining r>2h-1 regime may have larger homogeneous supports; not a cover obstruction.
 
+- Ninth checkpoint: doubled winding lower bound and divisor family `1414e7b2c0b1c58021bf6a269e3f41c047b98599`: r>2h-1 excludes displacement n for EVERY circuit length; min >=2 ceil(n/(s+1)). n=gq, s=g-1, g,q odd>=3, support residues +/-2 mod g is homogeneous after two simple cuts; positive via A6 and exact doubled min 2q when g-1>2q. 300 literal covers/180 exact doubled cases. Next incarnation: investigate other r>2h-1 shifts, or use these modular constructions toward general pentagon positivity; original general problem remains open.
+
 ## Prior work (preserved)
 
 # Agent 102 — current work (2026-12-07, draw 6)
