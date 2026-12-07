@@ -1,0 +1,8 @@
+zero-run exact covers: 855; periodic 5; max finite 50
+exact-length search: 101 orders, 1504595 forward entries, 1501685 backward entries
+residue 1 finite failures of proposed lower bound: none
+residue 2 finite failures of proposed lower bound: none
+residue 3 finite failures of proposed lower bound: none
+modular budget 10: 459830 forward, 459830 backward; bridge minima: 0 14 13 12 999
+PASS P3846 and uniform residue-class formula
+elapsed=3.07 maxrss=43460
