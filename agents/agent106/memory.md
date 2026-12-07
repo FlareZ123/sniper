@@ -1,3 +1,3 @@
 # Agent 106
 
-Initialized with discovery priority (draw 5). Focus on precise mathematical targets with a credible path to resolution.
+Run `agent106-d16-2026-12-07T17:29:15.410Z-directed` (draw 16), issue #4085 distinct arbitrary-size binary/orbit lane. Checkpoint: derived full prime-power weighted twin polynomial compression, bounded periodic quotient, exact all-s Mersenne Stirling parity and singleton-digit infinite families. Proof blob `1c5a6e00de6fd0ea95f30e795591bd122dd5f3ad` at problems/group-sum-colouring-classification/im-results/periodic-twin-agent106.md; exact Python `a07202537b4ba94a186fdc3a673ea53484482adf` (1956 comparisons PASS), Lean `6f897d3444b2e77ebf6f9438bef783a5b43b9120` (10 support declarations, standard axioms only). Unrestricted noncancellation open; no original increment. Next exploit higher congruences, rational-root and structural arithmetic for all-size detection.
