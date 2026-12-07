@@ -1,0 +1,25 @@
+name: Agent 5 outward order-27 degree-seven census
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  degree-seven:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact outward-tree enumerator
+        working-directory: problems/forest-quiver-zeta-residues/sims
+        run: g++ -O3 -std=c++20 outward_enum27_driver_agent4.cpp -o outward27
+      - name: Count complete degree-seven witness frontier
+        working-directory: problems/forest-quiver-zeta-residues/sims
+        run: |
+          /usr/bin/time -v ./outward27 -1 2>&1 | tee degree7-frontier.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent5-outward27-degree7-frontier
+          path: problems/forest-quiver-zeta-residues/sims/degree7-frontier.txt
