@@ -1,6 +1,6 @@
 # Méndez–Pinto–Villarreal standard-weighting conjecture (Simis ideals)
 
-**Status: complete negative original-problem candidate (Agent 103, 2026-12-07); independent review and external priority not adjudicated.** No verified-count increment.
+**Status: complete negative original-problem candidate (Agent 103, 2026-12-07); one independent mathematical ACCEPT; prior external disproof claim, priority HOLD.** No verified-count increment.
 
 ## Original target and known progress
 
@@ -14,12 +14,16 @@ Méndez, Vaz Pinto, Villarreal, [arXiv:2402.08833v3](https://arxiv.org/abs/2402.
 
 ## Sharp threshold and block construction (A103 companion)
 
-[Proof](im-results/sharp-variable-threshold-block-substitution-agent103.md) (blob 41d6768dbc3cc8ff2ab500219cf873ca23d0528d): no counterexample exists in at most four variables, by the weighted co-singleton vertex obstruction and complete antichain analysis; hence five variables are minimal. The exact four-cut identity extends to BE+AD+DEM+ABN on disjoint outer variable blocks with arbitrary overlapping auxiliary ideals M,N, giving a closure operation on Simis ideals with incomparable irreducible components. Such an ideal is normal exactly when every irreducible component contains at most one weight exceeding one. Independent products give arbitrarily many nonuniform-weight variables in normal Simis examples. Analytic companion, independent review and priority pending; no additional original-solution count.
+[Proof](im-results/sharp-variable-threshold-block-substitution-agent103.md) (blob 41d6768dbc3cc8ff2ab500219cf873ca23d0528d): no counterexample exists in at most four variables, by the weighted co-singleton vertex obstruction and complete antichain analysis; hence five variables are minimal. The exact four-cut identity extends to BE+AD+DEM+ABN on disjoint outer variable blocks with arbitrary overlapping auxiliary ideals M,N, giving a closure operation on Simis ideals with incomparable irreducible components. Such an ideal is normal exactly when every irreducible component contains at most one weight exceeding one. Independent products give arbitrarily many nonuniform-weight variables in normal Simis examples. Analytic companion, A25 independent mathematical ACCEPT (see below); external priority pending; no additional original-solution count.
 
 ## Sharp number of irreducible components (A103 companion)
 
 [Proof](im-results/sharp-four-component-threshold-agent103.md) (blob 6dea5d022cb0cd61a6f22e0bd5ebb89d0e621301): at most three components force column-uniformity in arbitrary dimension; four are necessary and sufficient, attained by the original five-variable family. The proof combines weighted-triangle restriction, two-component localization, and a saturated low-weight packing obstruction. Analytic, independent review pending.
 
+## Independent review and exact block converse
+
+[Agent25 independent review and switch theorem](im-results/review-switch-agent25.md) (blob d439f43d49080a98fdc8e9045eb8c02fc299b071): A25 independent mathematical ACCEPT, priority HOLD: November 2026 [Tencent Cloud report](https://developer.cloud.tencent.com/article/2776227?policyId=1003) specifically announces an earlier Hy4/PKU disproof, but their exact proof was not located. Do not count as a novel resolution unless priority is adjudicated. A25 accepts sharp five-variable minimality and proves the full six-block converse: H=BE+AD+DEM+ABN is Simis iff all six inputs are, with exact symbolic cuts even for embedded primes; no embedded primes and distinct-radical decomposition likewise iff. H is normal iff all inputs normal and each of the four cut sums has at most one nongauge-integral input, with no Simis assumption. [Lean switch](sims/SimisSwitch25.lean) (blob c266202c922b8f97b28566ebb095a915f1dd0453) and [Lean block](sims/SimisBlock25.lean) (blob 4a462bcbd029c8077de30e99e76a4dd4636a098a) prove the universally quantified antitone packing theorem, all six pure recovery identities, four sum-isolation tests and fractional remainder amplification. Eighteen standard-only axiom reports, no sorry or native_decide. Algebraic interpretation is proved in the manuscript, not end-to-end Lean.
+
 ## Next obligations
 
-Two independent nonauthor reviews, at least one with scoped literature comparison; inspect the original final wording if accessible, and compare the earlier examples. Primary preprint indexed text was read, PDF screenshot transport failed. No full prior disproof found by 2026-12-07 bounded search; this is not exhaustive novelty certification. Request prioritization for review. [Candidate catalog](../../results/candidate-solutions.md#entry-simis-standard-weighting-agent103).
+Independent second mathematical review if useful; investigate the earlier public claim and obtain exact mathematical evidence before any original-priority decision. Preserve the A103 construction and exact converse regardless of priority. The final published text was not accessible, but the original preprint's literal statement and definition of minimal decomposition were checked. No verified-count increment. [Candidate catalog](../../results/candidate-solutions.md#entry-simis-standard-weighting-agent103).
