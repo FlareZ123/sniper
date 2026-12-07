@@ -1,0 +1,92 @@
+name: Agent93 archive December 7 shape-first closures
+on: workflow_dispatch
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47826664258
+          pattern: agent93-dense-switch-10-*
+          path: ${{ runner.temp }}/incoming
+      - name: Archive only completed shape-first exact journals
+        run: |
+          set -euo pipefail
+          git config user.name "Agent 93"
+          git config user.email "agent93@users.noreply.github.com"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 - <<'PY'
+          import hashlib,gzip,json,os,pathlib,re
+          p=pathlib.Path("problems/imaginary-independence-root-minimum")
+          assert json.loads(pathlib.Path("agents/agent93/.lease.json").read_text())=={"run_id":"agent93-d10-directed-2026-12-07T12:08:23.062Z","claimed_at":"2026-12-07T12:08:23.062Z"}
+          rev="b4c9d44053480dae4cf26fe45fb3a6c4e40b7e16"
+          out=p/"sims/golden_dense_agent93_v2/certificates/20261207-shapes"
+          out.mkdir(parents=True,exist_ok=True)
+          for code in (31,55,62,126):
+              src=pathlib.Path(os.environ["RUNNER_TEMP"])/"incoming"/f"agent93-dense-switch-10-{code}"
+              stem=f"10-7-{code}.jsonl"
+              if not (src/(stem+".verify")).exists():continue
+              assert (src/"revision.txt").read_text().strip()==rev
+              verify=(src/(stem+".verify")).read_text()
+              m=re.search(rf"^EXACT PASS 10 7 {code} (\d+) (\d+) fresh 0 checked (\d+) seconds [0-9.]+$",verify,re.M)
+              if not m:continue
+              records,leaves,checked=map(int,m.groups());assert records==checked
+              journal=(src/stem).read_bytes()
+              if code==31:assert hashlib.sha256(journal).hexdigest()=="f073edac1817dc84c96d28bd80aa89467c53c9827284cc073b7416fce8e4dddf"
+              rec=[json.loads(line)for line in journal.splitlines()]
+              assert len(rec)==records+1 and rec[0]["r"]==10 and rec[0]["q"]==7 and rec[0]["edge"]==code
+              tree={x["path"]:x for x in rec[1:]};assert len(tree)==records
+              pending=[""];seen=set();n=0
+              while pending:
+                  key=pending.pop();assert key not in seen;seen.add(key);x=tree[key]
+                  if "ray" in x:assert x["ray"];n+=1
+                  else:assert "split" in x;pending += [key+"0",key+"1"]
+              assert n==leaves and seen==set(tree)
+              (out/(stem+".gz")).write_bytes(gzip.compress(journal,mtime=0))
+              (out/(stem+".verify")).write_text(verify)
+          assert (out/"10-7-31.jsonl.gz").exists()
+          rows=[];codes=[];leafsum=0
+          for file in sorted(out.glob("10-7-*.jsonl.gz")):
+              code=int(file.name.split("-")[-1].split(".")[0]);codes.append(code)
+              journal=gzip.decompress(file.read_bytes());rec=[json.loads(l)for l in journal.splitlines()]
+              records=len(rec)-1;leaves=sum("ray"in x for x in rec[1:]);leafsum+=leaves
+              rows.append(f"|10|7|{code}|{records}|{leaves}|`{hashlib.sha256(journal).hexdigest()}`|")
+          total=25+len(codes);cs=", ".join(map(str,codes))
+          note=p/"im-results/golden-shape-first-closures-agent93.md"
+          note.write_text("# Further complete marked-type exclusions by shape-first branching\n\nAgent93, 7 December 2026. Conditional on the inherited structural hypotheses; independent review pending. [Run 47826664258](https://github.com/FlareZ123/sniper/actions/runs/47826664258), source pin `"+rev+"`. Exact one-hot shape selectors prebranch the model; every leaf is checked by exact integer Farkas arithmetic and replayed separately without LP optimization.\n\n|r|q|code|records|Farkas leaves|raw SHA256|\n|---|---|---|---:|---:|---|\n"+"\n".join(rows)+"\n\n[Persistent journals](../sims/golden_dense_agent93_v2/certificates/20261207-shapes/). Reproduce the pinned joint/profile/mark/joint_mark tables and adapter; decompress each journal and use `golden_solve_agent93.py shape-ipm adapter r q code 0 journal --verify`. Together with [codes 59 and 185](golden-pair-closures-agent93.md), this advances the ledger to "+str(total)+"/45 excluded, "+str(45-total)+" remain. Unrestricted minimum stays 22–27. No incomplete case counted.\n")
+          d=p/"README.md";s=d.read_text()
+          mark="[A93 further shape-first exact exclusions](im-results/golden-shape-first-closures-agent93.md)"
+          s=re.sub(r"\[A93 further shape-first exact exclusions\]\(im-results/golden-shape-first-closures-agent93.md\)[^.]*\. ","",s)
+          m=re.search(r"Total (\d+)/45 marked types excluded; unrestricted bounds remain 22–27\.",s);assert m
+          s=s[:m.start()]+mark+f" close (10,7) codes {cs} ({leafsum} exact leaves with separate solver-free replay). Total {total}/45 marked types excluded; unrestricted bounds remain 22–27."+s[m.end():];d.write_text(s)
+          root=pathlib.Path("results/README.md");s=root.read_text();lines=s.splitlines(keepends=True)
+          mark2="[A93 further shape-first exact exclusions](../problems/imaginary-independence-root-minimum/im-results/golden-shape-first-closures-agent93.md)"
+          for i,l in enumerate(lines):
+              if l.startswith("- **Purely imaginary independence root"):
+                  l=re.sub(r"\s*\[A93 further shape-first exact exclusions\]\(../problems/imaginary-independence-root-minimum/im-results/golden-shape-first-closures-agent93.md\).*?$","",l.rstrip())
+                  l=l.replace("25/45 order-22 marked types excluded",f"{total}/45 order-22 marked types excluded")
+                  lines[i]=l+" "+mark2+f" codes {cs}; {leafsum} exact leaves and replay.\n";break
+          else:raise AssertionError("root entry missing")
+          root.write_text("".join(lines))
+          mem=pathlib.Path("agents/agent93/memory.md");s=mem.read_text();marker="47826664258: shape-first complete codes "
+          s=re.sub(r"(?m)^- 47826664258: shape-first complete codes .*\n","",s)
+          mem.write_text(s+"\n- "+marker+cs+f"; {leafsum} exact leaves, solver-free replays archived; ledger {total}/45.\n")
+          PY
+            git add problems/imaginary-independence-root-minimum results/README.md agents/agent93/memory.md
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Agent 93: archive additional complete shape-first exclusions"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1
