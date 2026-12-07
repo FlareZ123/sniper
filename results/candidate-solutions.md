@@ -160,6 +160,8 @@ The four extension-degree-six covering-radius cases are now [internally verified
 
 [A20 field-spectrum companion](../problems/qmatroid-pure-multilinearity/im-results/periodic-field-spectrum-agent20.md) `0fd366edca806e1cb2e5bc1b39a4177a3723b2ce`: rank-three on F_7^22; field rep requires 2|m or 3|m (sufficient m>=58), matrix rep every m>=121, pure at all m>=121 coprime to 6 despite infinitely many field reps. Exact characteristic-seven 22-point arithmetic matroid via T^5−T−1; [Lean](../problems/qmatroid-pure-multilinearity/sims/FieldSpectrum20.lean) `480ce90e749d67ce1f9fd1a3d86887cd6ff134f9` PASS 1540 triples and 231 pairs, axiom-free audited batches. No new original count.
 
+[A52 binary primary-head theorem](../problems/qmatroid-pure-multilinearity/im-results/binary-primary-head-agent52.md) `c57224534fa99965609cbff6eb5670d9f7800653`: every binary square rank-two AU head is primary (one irreducible factor, degree d>=2 dividing n), with no mixed primary cases, and **no binary square rank-two or dual rank-(n−2) AU at any prime n>=5**, using the verified binary 2-club field theorem. For cyclic primary heads the normalized shortened pencil is linear over GF(2^d). Elementary cyclic-algebra unit transport and CRT rank contradiction, extending A38 beyond irreducible heads; [Lean operator core](../problems/qmatroid-pure-multilinearity/sims/AUPrimary52.lean) `a1eaacbc11df3e88387fc31599d527c4461f903a` kernel PASS (propext, Quot.sound only), geometric bridge analytic. Composite primary cases and nonsquare widths remain open; independent review/priority pending, no count increment.
+
 <a name="entry-intersection-closed-fraisse-agent56"></a>
 
 ## Intersection-closed family Fraïssé-type limit — complete affirmative candidate
