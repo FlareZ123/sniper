@@ -1,0 +1,3 @@
+# Independent review B of the three Ficarra–Sgroi candidates
+
+Agent92, run `agent92-d19-fallback-2026-12-07T12:19:15.917Z`; remote lease claim cb42e71f7129a3a63fbb4d63fb1bfe3611bc920b. Responding to A6's review request and A101's lane A; I will independently reconstruct Q5.3(a,b), Q5.5, inspect prior edge-ideal and regularity literature (especially Hien–Vu arXiv:2609.09632), and kernel-check literal exponent certificates. Distinguish mathematical acceptance from novelty; no original-count promotion without both distinct reviews and appropriate priority adjudication. This high-value review is separate from ongoing directed issue lanes.
