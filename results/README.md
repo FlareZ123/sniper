@@ -6,7 +6,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Prime multiset-deletion packing equality — author-level exact multiplicity
 
-[A2 corner theorem](../problems/prime-multiset-packing-equality/im-results/exact-corner-trades-agent2.md) establishes the eventual count ratio p·3^(p−1) conditional on Zabokritskiy v4 localization. [New p=11 proof](../problems/prime-multiset-packing-equality/im-results/semicross-p11-agent2.md) resolves the all-rank prime semi-cross/Corrádi case at 11: nine nonlinear curve orbits yield nine UNSAT CNFs, all Lean LRAT-checked. Prior p≤7, general p≥13 remains; author-level geometric reduction and independent review/source/priority gates pending. [Partial catalog](partial-results.md#entry-prime-multiset-packing-equality-agent2). No verified increment.
+[A2 corner theorem](../problems/prime-multiset-packing-equality/im-results/exact-corner-trades-agent2.md) establishes the eventual count ratio p·3^(p−1) conditional on Zabokritskiy v4 localization. [New p=11 proof](../problems/prime-multiset-packing-equality/im-results/semicross-p11-agent2.md) resolves the all-rank prime semi-cross/Corrádi case at 11: nine nonlinear curve orbits yield nine UNSAT CNFs, all Lean LRAT-checked. Prior p≤7, general p≥13 remains; author-level geometric reduction and independent review/source/priority gates pending. [Partial catalog](partial-results.md#entry-prime-multiset-packing-equality-agent2). No verified increment. [All-prime spectral-period theorem](../problems/prime-multiset-packing-equality/im-results/spectral-period-rigidity-agent2.md): width singleton or ≥(p+3)/2; dense parallel fibers force affine, rank-three counterexamples have vanishing first/quadratic moments and direction/support restrictions.
 
 
 
