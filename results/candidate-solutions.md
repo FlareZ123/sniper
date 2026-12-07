@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-cardon-diagonal-strip-contraction"></a>
+
+### Cardon Problem 6.2 — exact diagonal strip-width classification
+
+[Primary source](https://arxiv.org/abs/1401.0237v3), [dossier](../problems/cardon-diagonal-strip-contraction/README.md), [complete analytic proof](../problems/cardon-diagonal-strip-contraction/im-results/exact-width-agent44.md) `ee6244cd7e0d485f1b9f2c820e655eccc6bbfd44`. Finite output width at any positive radius forces a first-kind multiplier sequence. For normalized exponential generating symbol C w^m exp(a w) prod(1+lambda_j w), consecutive rank <=2 has width zero; finite rank >=3 has unbounded width even at fixed input degree; infinite rank has exact width r/a (infinity if a=0). Therefore strict uniform decrease holds precisely for rank <=2 or infinite rank with a>1. The proof transfers to real extended LP inputs; complex inputs lose the rank-two exception. Infinite-rank argument closely related to Brändén–Chasse Prop. 2.8; priority and independent reviews pending. No verified-count increment.
+
 <a name="entry-matroid-strong-arboricity"></a>
 
 ### Strong arboricity of simple matroids — complete author-level candidate
