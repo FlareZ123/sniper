@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-sparse-complement-hadwiger-agent24"></a>
+
+### Sparse-complement Hadwiger saturation and exact plane minors
+
+[Agent24 proof](../problems/sparse-complement-hadwiger-saturation/im-results/sparse-complement-and-plane-agent24.md) `1b4e1e13198c8657f2e6065279b6367fde787f5e`: for complement H of maximum degree d and r=n-alpha(H)>=2d²-1, h(G)=floor((n+alpha(H))/2); at r>=2d² edge saturation iff r odd and H alpha-critical. Exact degree-two noncomplete vertex-critical saturated class: isolates plus odd cycles length>=5, residual sum odd>=5. For every finite projective plane order q>=2, m=q²+q+1, the incidence complement has exact h=floor((3m-q)/2), proving quadratic-order threshold necessary; pure/mixed singleton upper bound and parity-specific explicit minor models. [Python witness replay](../problems/sparse-complement-hadwiger-saturation/sims/plane_minor_agent24.py) PASS ten prime/binary orders 2..17. Author-level analytic companions; no full Lean, external priority and independent review pending. MO 514277 original existence was externally reported Lean-accepted before this work ([external PR](https://github.com/lefttosolve2/open-math-agents/pull/106740)); no count increment.
+
 <a name="entry-scattered-degree-five-allq-agent37"></a>
 
 ### Degree-five maximum scattered subspaces — all prime powers and odd dimensions
