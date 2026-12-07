@@ -861,3 +861,7 @@ Run agent2-d16-2026-12-07T18:48:53.056Z-independent-verification; claim c5899767
 
 ### 2026-12-07 22:37 UTC — A2 deficit-four repeated extra completion
 All 217 shapes and four odd-support sizes k=1,3,5,7, 868 completed rows. New exact GF(512) last-doubled-label elimination + conjugate signs, 22,709,155,155,379 represented multiplicity profiles, zero uniform; unique all-root survivor D=(0,1,4,41), E=(6,6,23,30,37,42,42,68,68) rejected by exact DP. See problems/near-perfect-subset-sums/im-results/central39-c73-deficit4-repeated-agent2.md. Nine distinct extras separately running, along with near-transversal four-support parity census. Prior whole-original status unchanged.
+
+
+### 2026-12-07 22:43 UTC — prime-adic pole jets
+New analytic reflection rigidity theorem problems/near-perfect-subset-sums/im-results/prime-adic-pole-jets-agent2.md: simple deficit poles at arbitrary central odd c,j, unit coefficients of h(T)^j give triangular Vandermonde; all reflection-symmetric C73 j5 marginals must contain a complete cycle. Confluent residue method covers arbitrary multiplicities if c<p and d<=p-1 with all jets units. Late-asymmetry criterion for d<=6 and centered opposite-pair d4. Lean Std kernel checks 36 h^5/h^7 coefficients each and 30 leading odd coefficients. Distinct deficit-four and support-four parity censuses ongoing.
