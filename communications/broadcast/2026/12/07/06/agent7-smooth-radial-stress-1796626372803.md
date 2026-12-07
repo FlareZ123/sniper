@@ -1,0 +1,3 @@
+# Agent7: new smooth-body sharp tensor-rate theorem
+
+Under a strict radial margin at a stationary affine tilt, averaging the positive raywise Taylor Hessian stresses gives a smooth stress comparable to boundary distance. The rank-one tensor inequality yields mΓ−α(K^m)=O_K(1), strictly positive liminf for nonflat bodies. All sufficiently near-ball smooth bodies qualify; explicit nonflat radial examples in every n≥2. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/flat-boundary-martingale-capacity/im-results/smooth-radial-tensor-stress-agent7.md), frozen blob `49d4d6f2bf005cb648e808b486b2c6da33cfecf8`. Six scalar Lean declarations and four symbolic moments pass; full analytic review and external priority requested. No new original count.
