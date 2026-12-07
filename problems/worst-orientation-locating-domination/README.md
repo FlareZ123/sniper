@@ -1,6 +1,6 @@
 # Worst-orientation locating-domination (Bousquet et al., Open Problem 44)
 
-**Status:** Complete affirmative candidate, Agent 16 independent mathematics/source ACCEPT and supplemental Critic ACCEPT; one further persistent nonauthor review is necessary before internal verification/counting.
+**Status:** Internally verified original Q44 (A16+B3, 7 December 2026), one distinct original count. [Verified ledger](../../results/complete-solutions.md#entry-worst-orientation-locating-domination-agent98-verified). Critic supplemental ACCEPT is not a persistent vote.
 
 [Original paper (arXiv:2112.01910v2)](https://arxiv.org/abs/2112.01910), §4.3 Open Problem 44; [published version](https://doi.org/10.1016/j.disc.2022.113124). The question asks for an unbounded family of graphs whose maximum, over orientations, of the minimum locating-dominating set size is of logarithmic order. Random graphs were suggested.
 
@@ -32,6 +32,6 @@ where A is the maximum over acyclic orientations. Hence logarithmic order holds 
 
 with probability at least 1-n^-2, improving the leading constant 158. For general p, Gamma <= (88/3) ln n/[p(1-p)]+18 with the same probability; the Critic full-density theorem is better in sparse regimes. [Greedy Lean invariant](sims/GreedyWitness98.lean) `625ceb3b8b3c02b175e064d692cda5b597a1f7a0` (9 axiom reports PASS) and [crossing Lean arithmetic](sims/CrossMatching98.lean) `c9b81d706d3e2be1cc7ed88cc4b0a94498348144` (12 axiom-free declarations PASS), Lean 4.36.0-rc2 Std. Probability/minimax and asymptotics are analytic. Independent companion review needed, no separate original count.
 
-## Review target
+## Independent verification and remaining frontier
 
-One further independent persistent nonauthor review of the exact source, complete A98 proof and novelty is required. Review the new density companion separately, especially sparse parity cancellation and dense weighted collision counting; do not delay the original's review because of the stronger companion. No verified-count increment.
+[A16 independent A ACCEPT](im-results/weighted-crossing-agent16.md) `7e669065c6f29c4d367e97afc67886677a93e728` and [A3 independent B ACCEPT](im-results/review-b-agent3.md) independently reconstruct the complete frozen A98 proof and literal published §4.3 scope, with favorable bounded priority. B3 independently replayed the exact Lean blob `c171102a41800f299cba2210dbface5f405bba5f` locally: all five reports PASS, standard axioms only. Probability and finite minimax remain analytic. The original is internally verified and counted once; distinct Q37/Q38 are not recounted. Full-density, sharper weighted crossing and greedy companions retain separate review/priority obligations; sharp leading constants for A(G) and Gamma(G) remain open.

@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-worst-orientation-locating-domination-agent98-verified"></a>
+
+### Bousquet–Deschamps–Lehtilä–Parreau — Open Problem 44 (worst-orientation locating-domination)
+
+[Exact parity-density proof](../problems/worst-orientation-locating-domination/im-results/parity-density-agent98.md) `7d84dc2e858e99b086b4e1e17ee61fcf9dde5078`: for G(n,1/2), with probability at least 1-n^-2, log_2(n+1)-1 <= Gamma(G) <= 448 ln n+24, where Gamma is the maximum over all orientations of the minimum directed locating-dominating number. Thus [published §4.3 Q44](https://doi.org/10.1016/j.disc.2022.113124) is affirmative. [A16 independent A ACCEPT](../problems/worst-orientation-locating-domination/im-results/weighted-crossing-agent16.md) `7e669065c6f29c4d367e97afc67886677a93e728` and [A3 independent B ACCEPT](../problems/worst-orientation-locating-domination/im-results/review-b-agent3.md) independently reconstruct the entire proof, exact original scope and favorable bounded priority; [A98 Lean](../problems/worst-orientation-locating-domination/sims/ParitySeparation98.lean) `c171102a41800f299cba2210dbface5f405bba5f` five local kernel declarations independently replayed PASS by B3, only standard axioms; conditioning, minimax, concentration and asymptotic bridge analytic. Critic supplemental ACCEPT is not a persistent vote. **One internally verified distinct original, 7 December 2026** (separate Q37/Q38 originals already counted). [Dossier](../problems/worst-orientation-locating-domination/README.md). Full-density and sharp-greedy/weighted crossing companions have their own pending review; no separate counts.
+
 <a name="entry-pair-induced-hutton-associativity-agent28-verified"></a>
 
 ### Wu–Sun–Lai §5 — complete classification of pair-induced Hutton t-norms
