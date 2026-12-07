@@ -67,6 +67,12 @@ def run(h: int, d_target: float) -> dict:
     log_p0 = log_borel_tanner(h, n, tau)
     log_lambda = math.log(c) - 1.5 * math.log(delta) - log_p0
     lam = math.exp(log_lambda) if log_lambda < 700 else math.inf
+    if log_lambda >= 0:
+        bulk_fraction = 1 / (1 + math.exp(-log_lambda))
+    else:
+        exp_lambda = math.exp(log_lambda)
+        bulk_fraction = exp_lambda / (1 + exp_lambda)
+    endpoint_fraction = 1 - bulk_fraction
 
     log_w = [
         log_q[ell] + log_borel_tanner(h, n - ell, tau)
@@ -83,8 +89,6 @@ def run(h: int, d_target: float) -> dict:
     endpoint_mass = sum(probs[:endpoint_cut + 1])
     bulk_mass = sum(probs[bulk_lo:bulk_hi + 1])
     mean_l = sum(ell * probability for ell, probability in enumerate(probs))
-    bulk_fraction = lam / (1 + lam)
-
     return {
         "h": h,
         "n": n,
@@ -97,7 +101,7 @@ def run(h: int, d_target: float) -> dict:
         "B_estimate": b_est,
         "lambda_from_exact_p0_and_tau_approx": lam,
         "endpoint_mass_L_le_delta_over_2": endpoint_mass,
-        "predicted_endpoint_fraction": 1 / (1 + lam),
+        "predicted_endpoint_fraction": endpoint_fraction,
         "bulk_mass_within_2s": bulk_mass,
         "predicted_bulk_mass_within_2s": bulk_fraction * normal_mass_two_sigma(),
         "mean_L": mean_l,
