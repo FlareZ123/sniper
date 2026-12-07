@@ -221,17 +221,22 @@ Conditioned on the first event, \(L\) converges in total variation to \(Y\). Con
 \]
 Thus \(\lambda_n\to0\) gives the endpoint law, \(\lambda_n\to\infty\) gives the Gaussian/macroscopic-block law, and \(\lambda_n\to\lambda\in(0,\infty)\) gives a genuine two-scale mixture with weights \(1/(1+\lambda)\) and \(\lambda/(1+\lambda)\).
 
-The moment transition is also explicit. If \(0<p<1/2\), with \(\mu_p=\mathbb E[Y^p]<\infty\), then
+The moment transition is also explicit. Put \(r_n=1/\theta_n\sim s_n^2/\Delta_n\). If \(0<p<1/2\), with \(\mu_p=\mathbb E[Y^p]<\infty\), then
 \[
 \mathbb E[L^p\mid S_h+L=n]
 \sim\frac{\mu_p+\lambda_n\Delta_n^p}{1+\lambda_n}.
 \]
-For \(p\ge1/2\), the macroscopic saddle dominates the numerator:
+At the borderline \(p=1/2\), the endpoint's logarithmic divergence and the macroscopic saddle both matter:
+\[
+\mathbb E[L^{1/2}\mid S_h+L=n]
+\sim\frac{c\log r_n+\lambda_n\Delta_n^{1/2}}{1+\lambda_n}.
+\]
+For \(p>1/2\), the macroscopic saddle dominates the numerator:
 \[
 \mathbb E[L^p\mid S_h+L=n]
 \sim\frac{\lambda_n}{1+\lambda_n}\Delta_n^p.
 \]
-In particular, even when \(\lambda_n\to0\) and the unscaled law converges to \(Y\), every moment of order at least \(1/2\) is governed by the rare macroscopic branch. This is a non-uniform-integrability effect, not a contradiction.
+The separate \(p=1/2\) formula is essential when \(d_n\to\infty\) very slowly: the endpoint term \(c\log r_n\) need not be negligible compared with \(\lambda_n\Delta_n^{1/2}\). This is another non-uniform-integrability effect, not a contradiction.
 
 Together with the finite-\(d\) theorem in §6, Theorems 7.1--7.2 give a complete subsequential classification for every sequence with \(h/n\to\gamma_c\): from any subsequence one can extract a further subsequence on which \(d_n\) converges to a finite real number or tends to one of the two infinities; in the positive infinite case one can further extract \(\lambda_n\to\lambda\in[0,\infty]\). Thus no additional critical-density scaling regime is being silently omitted.
 
