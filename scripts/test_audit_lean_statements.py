@@ -47,7 +47,8 @@ class StatementTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 parse_dependency_markers(bad, locations)
         for bad in ({**graph, "frontier": ["C"]}, {**graph, "direct": ["A", "A"]},
-                    {**graph, "direct": []}, {**graph, "nodes": {"A": graph["nodes"]["A"]}}):
+                    {**graph, "direct": []}, {**graph, "nodes": {"A": graph["nodes"]["A"]}},
+                    {**graph, "nodes": {"A": {"kind": [], "local_edges": []}}}):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 validate_inventory(bad)
         bounded = {"direct": ["n0"], "nodes": {

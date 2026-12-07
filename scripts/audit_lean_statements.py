@@ -203,7 +203,7 @@ def validate_inventory(graph):
     edges = {}
     for name, node in nodes.items():
         if (not isinstance(node, dict) or set(node) != {"kind", "local_edges"}
-                or node["kind"] not in kinds):
+                or not isinstance(node["kind"], str) or node["kind"] not in kinds):
             raise ValueError("invalid statement dependency node")
         edges[name] = names(node["local_edges"])
         if not edges[name] <= known:
