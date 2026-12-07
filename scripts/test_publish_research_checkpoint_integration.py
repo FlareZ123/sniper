@@ -356,7 +356,13 @@ class ConflictReportTest(unittest.TestCase):
 
     def test_diagnostic_failure_does_not_change_guard(self):
         with mock.patch.object(p, 'report_dependency_conflict', side_effect=RuntimeError('test')), contextlib.redirect_stdout(io.StringIO()) as buffer:
-            with self.assertRaisesRegex(ValueError, '^original guard    unittest.main()
+            with self.assertRaisesRegex(ValueError, '^original guard
+                p.checked_conflict(False, 'original guard', 'problems/x', 'live', ('parent', 'prepared'))
+            self.assertIn('CHECKPOINT_CONFLICT_UNAVAILABLE RuntimeError', buffer.getvalue())
+
+
+if __name__ == '__main__':
+    unittest.main()
 ):
                 p.checked_conflict(False, 'original guard', 'problems/x', 'live', ('parent', 'prepared'))
             self.assertIn('CHECKPOINT_CONFLICT_UNAVAILABLE RuntimeError', buffer.getvalue())
