@@ -66,6 +66,8 @@ The mod-(3) universal coefficient sequence forces 3-torsion in (H_2) or (H_3). T
 
 If (1\to P\to G\to Q\to1) has (P) a finite (p)-group and (q\ne p), then inflation (H^*(Q;\mathbb F_q)\to H^*(G;\mathbb F_q)) is an isomorphism: (H^j(P;\mathbb F_q)=0) for (j>0), so the Lyndon-Hochschild-Serre spectral sequence collapses to the (j=0) row. Thus a low-degree (q)-primary class of (Q) survives extensions by (p)-groups. This may help analyze solvable radicals, although it does not by itself control a radical involving all primes supporting low-degree classes.
 
+**Minimal-counterexample consequence.** If (G) were a smallest finite perfect counterexample to a proposed uniform bound and its solvable radical were nontrivial, it would contain a minimal normal subgroup (P\cong(C_p)^a). The quotient (Q=G/P) is again nontrivial and perfect. Any low-degree class (H^i(Q;\mathbb F_q)\ne0) with (q\ne p) survives inflation to (G). Hence such a minimal counterexample would require all low-degree mod-prime detection for (Q) to be concentrated at the single prime (p). A useful stronger route would be a two-prime detection theorem for smaller finite perfect groups: if (Q) has low-degree classes at two distinct primes, one survives every elementary-abelian (p)-kernel. This is a reduction strategy, not an established theorem.
+
 ### Best currently reported lower bound: Lyons group
 
 A recent [MathOverflow answer](https://mathoverflow.net/questions/52552/nontrivial-finite-group-with-trivial-group-homologies/518276) reports that the sporadic Lyons group (Ly), of order (2^8 3^7 5^6 7\cdot11\cdot31\cdot37\cdot67), satisfies

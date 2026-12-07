@@ -243,3 +243,9 @@ Claim 819a0be568e68e24b426747381729766aee65b54; original time 01:15:31.507Z; RNG
 - The same family has a cyclic Sylow-3 subgroup in one of the tori of order (2^r\pm1), with Weyl inversion. The cyclic-Sylow lemma gives (H^3(G;\mathbb F_3)\ne0), hence (H_2) or (H_3) has 3-torsion and (d(G)\leq3). This shows why all primes must be considered.
 - The dossier now replaces the invalid mod-2-only route with this rigorous family analysis and records the p-group extension inflation lemma.
 - New detailed proof note: `problems/finite-group-homology-gap/im-results/psl2-even-mod2-gap.md`.
+
+
+## 2026-12-07 extension reduction checkpoint — 2026-12-07T13:54:10.903Z
+
+- Added a minimal-counterexample consequence of the p-group extension inflation lemma: if a smallest perfect counterexample has nontrivial solvable radical, choose a minimal normal elementary-abelian p-subgroup P. The quotient Q=G/P is again nontrivial perfect; any low-degree q-primary cohomology class of Q with q != p survives in G. Thus Q would need all low-degree detection concentrated at p. A two-prime detection theorem would eliminate this case.
+- This is a proposed route only; it does not handle trivial solvable radical or prove the two-prime hypothesis.
