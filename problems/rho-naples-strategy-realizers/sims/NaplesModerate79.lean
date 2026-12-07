@@ -9,10 +9,15 @@ def fact : Nat -> Nat
 
 /-- Numerator of the Lagrange coefficient at degree k+1:
     h (h+k+1)^k / (k+1)!. -/
-def btNum (h k : Nat) : Nat := h * (h + k + 1)^k
+def btNum {R : Type} [CommSemiring R] (h k : Nat) : R :=
+  (h : R) * ((h + k + 1 : Nat) : R)^k
+
+/-- Numerator of the Boltzmann-weighted coefficient, with activity r. -/
+def btWeightNum {R : Type} [CommSemiring R] (h k : Nat) (r : R) : R :=
+  btNum h k * r^(k+1)
 
 /-- Equality of two non-reduced rational presentations, by cross multiplication. -/
-def FracEq (a b c d : Nat) : Prop := a * d = c * b
+def CrossEq {R : Type} [Mul R] (a b c d : R) : Prop := a * d = c * b
 
 theorem fact_pos (n : Nat) : 0 < fact n := by
   induction n with
@@ -21,18 +26,17 @@ theorem fact_pos (n : Nat) : 0 < fact n := by
 
 theorem fact_succ (n : Nat) : fact (n+1) = (n+1) * fact n := rfl
 
-/-- Numerator of the Boltzmann-weighted Borel--Tanner coefficient, with a
-formal natural activity r in place of the analytic radius R. -/
-def btWeightNum (h k r : Nat) : Nat := btNum h k * r^(k+1)
-
-/-- Exact adjacent-degree ratio for
-h(h+k)^(k-1) R^k/k!, cross-multiplied so no division is hidden.
-The statement is an algebraic certificate for the coefficient ratio; it does
-not formalize Lagrange inversion or any asymptotic/local-limit argument. -/
-theorem borel_tanner_weight_adjacent (h k r : Nat) :
-    FracEq (btWeightNum h (k+1) r * ((k+2) * btNum h k)) (fact (k+2))
-           (btWeightNum h k r * (r * btNum h (k+1))) (fact (k+1)) := by
-  simp [FracEq, btWeightNum, btNum, fact, Nat.add_assoc, Nat.add_comm,
+/-- Exact adjacent-degree Borel--Tanner coefficient ratio, cross-multiplied
+in every commutative semiring (hence also for real Boltzmann activity r).
+This checks only the algebraic ratio; it does not formalize Lagrange inversion
+or any asymptotic/local-limit argument. -/
+theorem borel_tanner_weight_adjacent {R : Type} [CommSemiring R]
+    (h k : Nat) (r : R) :
+    CrossEq (btWeightNum h (k+1) r * ((k+2 : Nat) * btNum h k))
+      (fact (k+2) : R)
+      (btWeightNum h k r * (r * btNum h (k+1)))
+      (fact (k+1) : R) := by
+  simp [CrossEq, btWeightNum, btNum, fact, Nat.add_assoc, Nat.add_comm,
     Nat.add_left_comm, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm, Nat.pow_succ]
 
 end NaplesModerate79
