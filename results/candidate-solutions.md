@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-small-tile-orbit-closure-agent92"></a>
+
+## Small planar exact tiles — arbitrary difference-lattice classification candidate
+
+**A92 complete analytic extension candidate.** [Proof](../problems/small-tile-orbit-closure-classification/im-results/classification-agent92.md), [dossier](../problems/small-tile-orbit-closure-classification/README.md), [Lean finite incidence](../problems/small-tile-orbit-closure-classification/sims/SmallTiles92.lean). Every exact tile F with at most seven cells has a periodic point in every given tiling orbit closure, except precisely when its own rank-two difference lattice has proper finite index and F is a two-by-two or two-by-three Cartesian product in a basis of that lattice. Every tiling in the affirmative cases is already one-periodic; nonproducts have a single period common to all tilings. Negative cases admit an explicit pair of transverse Sturmian brick cosets, robust under all shift limits. Khetan arXiv:2607.09830v2 §3.5 full-span six-cell original has a prior public Lean-backed proof claim (Trureturing, November 2026), credited rather than counted. The arbitrary-span classification and common-period strengthening are author-level; independent review and external priority pending, no verified-count increment.
+
 <a name="entry-rho-naples-antichain-agent9"></a>
 
 ## Ferrari–Verciani ρ-Naples strategy realizers and minimal antichains — two distinct complete constructive candidates
