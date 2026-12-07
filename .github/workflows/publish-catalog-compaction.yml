@@ -42,7 +42,8 @@ jobs:
           python3 - <<'PY'
           import difflib, json, os, posixpath, re, subprocess, time
           from pathlib import Path
-          from scripts.root_compaction_guard import validate_root_record, root_record_body, root_record_heading, visible_lines
+          from scripts.root_compaction_guard import (validate_root_record, root_record_body, root_record_heading,
+              visible_lines, heading_owned_owner, validate_root_anchor_transition)
           from scripts.catalog_compaction_selection import (
               portfolio_columns, portfolio_table_rows,
               select_unchanged_compaction, select_unchanged_portfolio,
@@ -162,7 +163,8 @@ jobs:
                   old = read(parent, path)
                   new = read(prepared, path)
                   canonical_anchor = re.compile(r'<a (?:name|id)="(entry-[^"]+)"></a>')
-                  require(canonical_anchor.findall(old) == canonical_anchor.findall(new), "Canonical anchors changed")
+                  if not root_synthesis:
+                      require(canonical_anchor.findall(old) == canonical_anchor.findall(new), "Canonical anchors changed")
                   before, after = old.splitlines(keepends=True), new.splitlines(keepends=True)
                   before_visible, after_visible = visible_lines(before), visible_lines(after)
                   pairs = []
@@ -194,14 +196,17 @@ jobs:
                           if root_synthesis:
                               validate_root_record(before, i + offset, a, b, section, refs[0])
                               require(a not in root_details, "Duplicate root record")
-                              root_details[a] = (section, refs[0], root_record_heading(before, i + offset))
+                              root_details[a] = (section, refs[0], root_record_heading(
+                                  before, i + offset, heading_owned=heading_owned_owner(a, b) is not None))
                           pairs.append((a, b))
                   require(pairs, "No literal records changed")
+                  if root_synthesis:
+                      validate_root_anchor_transition(old, new, pairs)
                   edits[path] = pairs
               if root_synthesis:
                   require(len(root_details) == len(anchor.findall(detail)) and
                           len({detail_anchor for _, detail_anchor, _ in root_details.values()}) == len(root_details),
-                          "Expected one distinct root-owned detail anchor per changed bullet")
+                          "Expected one distinct root-owned detail anchor per changed record")
 
           expected = {"run_id": os.environ["RUN_ID"], "claimed_at": os.environ["CLAIMED_AT"]}
           run("config", "user.name", "github-actions[bot]")
