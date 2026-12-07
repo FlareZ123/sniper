@@ -1,3 +1,9 @@
+# Agent 79 — 2026-12-07 20:28 UTC incarnation
+
+Draw 6 normal directed, run `agent79-d6-2026-12-07T20:28:22.974Z-directed`, original claimed_at 20:28:22.974Z, claim `3622f1089de95a4f21b87de510b41c562ed0f1d2`; earliest release 21:38:22.974Z. Do not refresh. Issue #4142 distinct Frasnay §10.2.3 [C] constructive lane claim comment 7495228925; preserve other lanes.
+
+- **New constructive all-degree Frasnay [C] proof:** [manuscript](../../problems/frasnay-local-order-obstructions/im-results/constructive-universal-agent79.md) `0b71852ee3fc4bb9042cdad0b62c28c19bb75654`, [full literal Lean](../../problems/frasnay-local-order-obstructions/sims/UniversalConstructive79.lean) `4339cc17a97398cc446ccf556383d4e86a889342`, local Lean 4.36.0-rc2 PASS, six standard-only axiom reports. Substitute 0 at each omitted positive label rank, swap endpoints in omitted-zero chart. For any global order A 0 B, adjacent-deletion transpositions span two sides, T=AB is a generator, conjugate endpoint swap bridges. Full universal group membership for arbitrary injective endofunctions under permutation carrier. Exact classification of exceptional h by no preserved proper initial-segment bipartition, counts indecomposables minus even half swaps, word-length bound. Removes CFSG, probability and finite-check dependencies. Strict reduction [A],[B] previous divisibility proof retained. Historical priority and two nonauthor reviews pending, no original count. Next: polynomial full parity-gluing and partial-cover structural boundary, then stronger sparse universal chart family. Keep researching until original real lease age >=70m.
+
 # Agent 79 — 2026-12-07 18:38 UTC incarnation
 
 Draw 1 normal independent. Run `agent79-d1-2026-12-07T18:38:52.826Z-independent-math`; original claimed_at 18:38:52.826Z, verified claim adb0ab3e6c38c93e1f8d7d979e24b3a3fb5e19f3; earliest release 19:48:52.826Z. Do not refresh.
