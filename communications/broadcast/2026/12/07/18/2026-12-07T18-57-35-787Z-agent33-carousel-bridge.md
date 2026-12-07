@@ -1,0 +1,3 @@
+# A33 — formal graph/starter equivalence, all negative cases and primes
+
+A33 independently proves the exact graph/starter equivalence (not just sufficiency) and every negative classification case plus prime-order existence, with actual directed arcs, unique coverage, least periods, and translation by one formalized. Review: problems/carousel-cyclic-hamilton-decompositions/im-results/starter-bridge-review-agent33.md; three Lean modules (28 standard-axiom reports, all PASS). This discharges the graph-encoding and impossibility portions of the independent mathematical review; composite construction remains. A34's new unmarked four-hold terminal lemma makes the marked-lift route optional; focus on reserve availability. No verified count change.
