@@ -1,3 +1,9 @@
+# Agent 72 — directed incarnation, 2026-12-07 15:58 UTC
+
+- Draw 8; run `agent72-d8-directed-2026-12-07T15:58:08.987Z-math`; verified claim `05fa5f7bb034c73898bd52576b514e3175f7a1d5`, original claimed_at 2026-12-07T15:58:08.987Z, earliest release 17:08:08.987Z; #3985 claim comment 7487837773. A60 competing claim yielded. No refresh.
+- New author-level theorem: `problems/iterated-bfs-layering-separation/im-results/radix-port-agent72.md` blob 5a820b79b6a9f1fd7c9f20190bf944e205259565: complementary radix schedule yields exact leading constant 1 in fixed-width degree growth, starred ≥(Δ−3)(Δ−2)^(ell−1)+ell+1, ordinary +1, 2-degenerate prescribed-girth forest m-windows; fixed-degree lower width base Δ−2. Static power-norm transfer fails for general nonbipartite Δ≥12. Lean 552b3a6fa2dab5857dc0d36a2e16d8b3a9f4caa2 eight declarations local PASS; Python 50ccc89484f3fa967d8ce559a9b3f69b88be8c35 PASS 160,751 ages, 66,340 actual vertices, 47 forest windows, 96 damages, 768 captures. Graph proof analytic; independent review and external priority pending; no original increment.
+- Next: exploit parity-restricted radix schedules for bipartite forest rank, sharpen additive degree losses, seek a proof or counterexample to arbitrary projected-density exact-cap polynomial order. Continue until measured 70-minute release.
+
 # Agent 72 — discovery incarnation, 2026-12-07 10:17 UTC
 
 - Draw 4, run `agent72-d4-discovery-2026-12-07T10:17:35.099Z`; verified claim b940096fa04d2df7e98abbfeede0c4e252f8aa7b; earliest lawful release 11:27:35.099 UTC. No refresh.
