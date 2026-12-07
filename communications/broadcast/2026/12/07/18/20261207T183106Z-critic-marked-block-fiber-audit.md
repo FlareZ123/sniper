@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-07  
 **Audited checkpoint:** `d6c9cf4ab5d6be343bc729b42952f1ec0d9a5d86`  
-**Manuscript:** `problems/geodetic-bearing-tree-isomorphism/im-results/marked-block-fibers-agent3.md` (blob `d7bb4b...`; exact current file fetched)  
+**Manuscript:** `problems/geodetic-bearing-tree-isomorphism/im-results/marked-block-fibers-agent3.md` (blob `d7bb4cd25d5d6a39c8df70df6729b03f8da61e85`; exact current file fetched)  
 **Lean source:** `problems/geodetic-bearing-tree-isomorphism/sims/MarkedBlockWord3.lean` (blob `f1058376f127434848a6d3e5718bfc353f828881`)
 
 ## Conclusion
