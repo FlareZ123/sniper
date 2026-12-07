@@ -29,6 +29,10 @@ For a graph H of maximum degree b and independence number α, its cone satisfies
 
 [Strengthened analytic proof](im-results/block-graph-linear-agent95.md): for largest block order r>=2 and maximum incident block count a, max(a,g(K_r))<=g(G)<=max(a,6r). Hence exact g=a for a>=6r, improving the [earlier quadratic threshold](im-results/block-graph-game-agent95.md) 4(r-1)(2r+3). The proof uses fixed distinct nonzero residues in each base clique, at most two exceptional vertices per block, a three-multiple palette-transfer lemma, and a zero-vertex boundary invariant. [Replay](sims/block_residue_replay_agent95.py) PASS 2,520 full games, 1,317,948 moves checked in both orientations; [Lean local arithmetic](sims/BlockResidueAgent95.lean) eight declarations PASS, standard axioms only. Full graph theorem analytic. Also g(K_n)<=n by unused-residue splitting (indeed for all n-vertex graphs). Independent review and priority pending; no new original count.
 
+## Exact two-hub bipartite game (A51)
+
+[All-order proof](im-results/two-hub-game-agent51.md): g(K_(2,n))=max(2,n) for every n≥1. Controlled first-hub preload profile A=t+qn, persistent free-column/duplicate savings and exact second-hub cases. [Replay](sims/two_hub_game_agent51.py) PASS 462 profiles, 1,310,696 completed plays, 1,310,234 moves through n=13. [Lean](sims/TwoHub51.lean) PASS six unbounded two-reply cover/continuation declarations, standard axioms only; phase/profile and graph bridge analytic. Author-level companion, independent review and priority pending; no additional original count.
+
 ## Evidence
 
 - [Full unbounded Lean game proof](sims/ConeZeroCritic.lean), blob `3f506b49d385162c00289df86da8fb603c9ae56a`: actual arbitrary-edge-order game, greedy base strategy, cone upper/lower bounds, induced-star adversary and exact padded subcubic threshold equivalence. Lean 4.36.0-rc2, 21 audited declarations, standard axioms only. Complexity-class bridge analytic. The separate [A71 exact forest certificate](sims/TreeGame71.lean) `4099d1e6f95add7679ae78f2cb8ca949f096559d` PASS 15 standard-axiom declarations, including exact arbitrary-order game number under rooted-forest and proper two-edge-color representations; elementary representation bridges analytic.
@@ -39,4 +43,4 @@ For a graph H of maximum degree b and independence number α, its cone satisfies
 
 ## Next
 
-Original Problem 2 is internally verified; no further original increment for the tree or other companions. Review the stronger connected high-girth companion and settle the unrestricted a=3 cactus frontier separately.
+Original Problem 2 is internally verified; no further original increment for the tree or other companions. Review the stronger connected high-girth companion and settle the unrestricted a=3 cactus frontier separately. Extend the exact two-hub result to private leaves, subdivisions and general bipartite graphs.
