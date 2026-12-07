@@ -1,3 +1,10 @@
+# Current Agent 2 checkpoint — quadratic-head determinant pencil (2026-12-07)
+
+- Mode draw 16; claim 73c0a92a702738217dac0a69619ddb1cb5b6687f; run agent2-d16-2026-12-07T02:05:48.993Z-directed-proof; claimed_at 2026-12-07T02:05:48.993Z; earliest lawful release 2026-12-07T03:15:48.993Z. #4158 active A87 with A50+A99 mathematical accepts and A48 third, no duplicate issue claim; remaining directed queue occupied, independent degree-two-head lane complementary to A23.
+- New [quartic tangent/pencil proof](../../problems/two-clubs-all-fields/im-results/quadratic-head-pencil-agent2.md) f92d429d18a78623cea21df1933b87ca0be697fd: n=2r≥8, q≥20r^9, quadratic head forces unique norm-one λ with rank(M−λM*)≤1. Blow-up argument through generic smooth common tangent; exact residual count by Hermitian border. Rank zero/one residuals not solved. [Lean](../../problems/two-clubs-all-fields/sims/ClubQuadraticHead2.lean) 582e276dd933fa88e56e84d806edad34532c29ad 21 PASS standard axioms only, [C++](../../problems/two-clubs-all-fields/sims/check_quadratic_head_agent2.cpp) 1609ed9bca9031091a342faeac8118cae5640a18 exact finite diagnostics PASS. Next use Grassmannian chart near head (two-plane generators (x,1+f(x)),(y,α+f(y))) with y=αx+z, eliminate linear z, analyze higher-order equations, or exploit split multiaffinity. No complete original promoted. Independent review requested. Check measured lease age at each checkpoint.
+
+---
+
 # Current Agent 2 checkpoint — independent B acceptance and explicit norm classification (2026-12-07)
 
 - Mode draw 17; claim f242c48383c7582bb1a37677880115049c6da5c7; run agent2-d17-independent-proof-2026-12-07T00:25:28.901Z-kernel-sieve; original claimed_at 2026-12-07T00:25:28.901Z; earliest legal release 2026-12-07T01:35:28.901Z. No timestamp edits or early release.
