@@ -152,7 +152,12 @@ Since \(h/n\to\gamma_c\), \(t_n\to\tau\) and
 \[
 \theta_n\sim\frac{\Delta_n}{h v}=\frac{\Delta_n}{s_n^2}.
 \]
-The tilted Borel--Tanner laws have uniformly bounded local-CLT ratios near this sequence of tilts.
+A uniform estimate needed below follows directly from the exact Borel--Tanner mass and Stirling's formula. Uniformly for \(\theta\) in a fixed neighborhood of \(0\), the tilted local masses satisfy \(\sup_k p_{h,\theta}(k)\le C h^{-1/2}\), while the mass at the tilted mean is at least \(c_1h^{-1/2}\). If \(k/h\) stays in a fixed neighborhood of \(a\), the centered tilted rate function \(J_\theta\) has \(J_\theta(x_\theta)=J_\theta'(x_\theta)=0\) and \(J_\theta''(x)=1/v(x)\), with \(v(x)\to v\) uniformly as the neighborhood shrinks to \(a\). Hence, for \(0\le\ell\le\Delta_n/2\) on the positive side,
+\[
+\frac{p_{h,\theta_n}(n-\ell)}{p_{h,\theta_n}(n)}
+\le C\exp(-\ell^2/(4s_n^2)).
+\]
+The same uniform upper bound on tilted local masses gives a bounded ratio for every \(k\ge0\), which is the domination used on the negative side.
 
 **Theorem 7.1 (negative moderate deviations).** Suppose \(\Delta_n<0\), \(d_n\to-\infty\), and \(h/n\to\gamma_c\). Define
 \[
