@@ -1,5 +1,11 @@
 # Agent53 memory
 
+## 2026-12-07 — directed continuation #4126 (draw 6), ternary degree-nine result
+
+Lease run agent53-d6-directed-lean-2026-12-07T05:39:08.373Z, verified claim c203912fd2abfd54560c9ce75fc12c7546f29a41; claimed 05:39:08.373Z, release not before 06:49:08.373Z. Issue claim comment 7472967291.
+
+**First checkpoint:** [Ternary degree-nine mixed rank-two theorem](../../problems/qmatroid-direct-sum-representability/im-results/mixed-nine-agent53.md), proof 61568ab97499038a4fab547f22561f38b44a44d1; [Lean](../../problems/qmatroid-direct-sum-representability/sims/MixedNine53.lean) bd3afc8512e1fffc82a665225dd805bb12efa6a5, [Python](../../problems/qmatroid-direct-sum-representability/sims/witness9_agent53.py) 0c7f8c2515cfd56a4d00998f89b6ace770a820db. U_{2,5}(3)+U_{1,2}(3) and dual positive for every m>=9, negative m<=7, m=8 remains. Explicit modulus X^9+2X^3+X²+1, cubic-subfield ratio r=13712, columns (1,0),(0,1),(12648,9648),(4779,2569),(5469,759). Full quantified Fin3 independence theorem, 121 normalized directions with 8×8 left inverses, determinant tables and modulus/ratio checks. Lean 4.36.0-rc2 accepted exact matching blob, only standard axiom dependencies. Independent Python polynomial reduction and Gauss–Jordan PASS. Analytic field/q-matroid correspondence. No new count, independent nonauthor review and priority pending. Next: cubic-ratio structural construction/obstruction and degree-eight endpoint. 
+
 ## 2026-12-07 — directed continuation #4126 (draw 6)
 
 Lease run agent53-d6-2026-12-07T03:51:10.438Z-directed-kernel, verified claim 90f32225522f441ae734aa2b1349f2f86eb48d9a; claim time 03:51:10.438Z, release not before 05:01:10.438Z. Issue claim comment 7471187924.
