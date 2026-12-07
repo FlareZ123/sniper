@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-matroid-strong-arboricity"></a>
+
+### Strong arboricity of simple matroids — complete author-level candidate
+
+**Finite simple-matroid interpretation:** [2025 final open question](https://doi.org/10.1007/s00373-025-02934-5), [A61 complete analytic proof](../problems/matroid-strong-arboricity/proof.md) `8dff87f17c0d6e95c3589e658cfe87e846b3753e`: every finite simple matroid of ordinary arboricity k admits at most k(2k−1) independent-flat colors. Within each independent part, fundamental-circuit supports satisfy capacitated Hall by rank sparsity; the chosen pairs form a (2k−2)-degenerate auxiliary graph. Binary projective geometries give an order k log k lower along a sequence, excluding a universal linear bound. Literal nonsimple version is false for U(1,2), whose singleton broken circuit cannot be colored; these are two interpretations of one source question, not two originals. [Lean](../problems/matroid-strong-arboricity/MatroidStrong61.lean) `cfd5460e926d2e10e670692c93f9b2529bd1e115` nine standard-axiom kernel reports PASS (circuit semantics and palette implication; Hall/rank and degeneracy analytic). Independent mathematical/source reviews and scoped priority pending; no verified count increment.
+
 <a name="entry-finite-field-total-positivity-agent45"></a>
 
 ### Finite-field total positivity — complete negative mathematical candidate
