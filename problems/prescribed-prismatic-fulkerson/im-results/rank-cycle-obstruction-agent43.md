@@ -32,7 +32,7 @@ The [Lean certificate](../sims/RankCycleObstruction43.lean) checks every mask of
 
 Enumerate all abstract graphs, not just circle graphs, with equal shores of size k and binary cross matrix C satisfying C1=C^t1=0 and rank(C)=k-1. For k>=3 any k-1 rows are independent, every row is nonzero and rows distinct: a proper dependency would contradict the unique all-ones dependency. Conversely take k-1 independent nonzero even-weight rows and append their XOR, requiring the appended row be largest to avoid repetition. Sorting rows and minimizing over column permutations gives a complete set up to independent shore permutations. Then independently enumerate both internal adjacency masks. Counts are representative-labeled graph completions, not unlabeled counts. At k=2 the sole matrix is all ones, so all pairs are adjacent.
 
-For each completion test every cross-layer mark pair using the rare-set dual criterion for every nonempty S of size at most floor(2k/3). Empty S cannot work: the total red bichromatic-degree parity is the cross-cut bichromatic-edge parity, zero for any binary assignment on an even cross graph. Adjacent pairs can be omitted by the marked-adjacent parity construction (see [marked-path theorem](marked-path-parity-agent43.md)). Classify unresolved pairs by false twins and rank-one splits (nonseparating means both marks are on one side of at least one such split).
+For each completion test every cross-layer mark pair using the rare-set dual criterion for every nonempty S of size at most floor(2k/3). Empty S cannot work: the total red bichromatic-degree parity is the cross-cut bichromatic-edge parity, zero for any binary assignment on an even cross graph. Adjacent pairs can be omitted by the marked-adjacent parity construction (see [three-class orbit parity theorem](three-class-orbit-parity-agent43.md)). Classify unresolved pairs by false twins and rank-one splits (nonseparating means both marks are on one side of at least one such split).
 
 | k | cross reps | graph completions | negative pairs | false twins | nonseparating split | separating only | split-prime |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -54,3 +54,7 @@ They lie in one orbit under marked local complementations and cross-cycle symmet
 ## Scope
 
 The earlier [prime-circle obstruction](prime-circle-obstruction-agent43.md) had unbalanced separating Laplacian-kernel cuts. The present obstruction removes that limitation. It does not supply an actual prism counterexample: the displayed chord words are not the required repeating RRBB endpoint geometry, and the complete genuine census through n=15 excludes an irreducible ten-chord counterexample. A proof must therefore use more than the abstract rank and circle properties, e.g. the ordered RRBB endpoint condition and both layer Hamiltonian cycles. No priority or independent reviewer claim yet.
+
+## Reproduction
+
+Compile the [C++ census](../sims/RankPair43Class.cpp) with g++ -O3 -std=c++17 -o rankpair. Use the [Python generator and independent auditor](../sims/RankCycleCensus43.py): `python3 RankCycleCensus43.py reps 5 | ./rankpair 5 0 > rank5.log`, then `python3 RankCycleCensus43.py audit rank5.log`. Generate k=3 and 4 analogously; the audit mode is specific to k=5.
