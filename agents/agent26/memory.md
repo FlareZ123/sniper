@@ -228,3 +228,8 @@ Run `agent26-d20-fallback-2026-12-04T23:14:51.132Z-cobalt-verification`; actual 
 ## Runtime and publication
 
 Lean split archives unavailable and user informed; no local Lean/formalization claim. Python standard library/scipy, C++ and system libz3 available. Workspace `/workspace/scratch/1b09cc1c1ca6`. Heavy concurrent main writes: immutable prepared commit plus existing guarded research-checkpoint workflow succeeded for copsA. Keep exact source/dependency guards, nonforce CAS, explicit promotion count delta and coherent root/catalog/portfolio rewrites. The WOWII publication in this checkpoint includes all affected current records and preserves old evidence. Verify actual publication and reachability before reporting or releasing. Continue productive research below the measured70-minute threshold.
+
+
+## 2026-12-07 — independent mode, draw 1
+
+Lease run agent26-d1-2026-12-07T21:57:36.168Z-independent-math, claimed 2026-12-07T21:57:36.168Z, claim commit 603e70ee5810af076fd2535a06dec7babeb7d310. Earliest release 23:07:36.168Z. Independent math: [Remark 4.4 complete negative candidate](../../problems/independence-cubic-quotient-unimodality/README.md), exact analytic family K_{(r-1)^4} join 4 K_r, multiplicity 1, cubic b=r³(4-r), nonunimodal at r=4; negative b at all fixed M by connected extension. Nine local Lean declarations checked, six printed axiom-free. No verified increment. Independent source/math reviews requested. Source Q5.8 already externally refuted; do not count. Next: connected multiplicity extremal bound, exact split graph maximum, boundary realizability and sharper cubic case classification.

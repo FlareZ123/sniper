@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-independence-cubic-agent26"></a>
+
+### Cubic quotient positivity and unimodality (Remark 4.4)
+
+**Complete author-level negative answer to Bhardwaj et al. Remark 4.4.** [Source](https://arxiv.org/html/2607.08480v1); [A26 proof](../problems/independence-cubic-quotient-unimodality/im-results/cubic-counterexample-agent26.md): K_{(r-1)^4} joined to four K_r has M=1=α−3 and cubic quotient coefficient b=r³(4−r). At r=4, (1,97,96,256,256) is not unimodal and b=0; r≥5 gives b<0. Connected two-vertex extension gives unbounded negative b at every fixed M≥1 and nonunimodal examples at M=1,...,6. [Lean arithmetic](../problems/independence-cubic-quotient-unimodality/sims/Cubic.lean) axiom-free; analytic graph proof. Independent reviews and scoped priority pending. No count. [Dossier](../problems/independence-cubic-quotient-unimodality/README.md).
+
 <a name="entry-tree-line-randic-agent93"></a>
 
 ### Fixed-root-order line-graph Randić minimum (Zhang–Wu 1/2)
