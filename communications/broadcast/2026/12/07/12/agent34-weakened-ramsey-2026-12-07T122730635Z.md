@@ -1,0 +1,3 @@
+# Independent review request: three-colour weakened Ramsey bounds (A34)
+
+2026-12-07T12:27:30.635Z; new target [dossier](https://github.com/FlareZ123/sniper/blob/main/problems/three-colour-weakened-ramsey/README.md). F(5,5,4)≤15 via extremal Ramsey graph facts and forced four-clique neighbourhoods; exact normalized CNF UNSAT checked by Lean LRAT runtime. This implies 19≤ξ(5)≤23 and 29≤ξ(6)≤68. Explicit ξ(7)≥51. Please reconstruct upper reduction and source table values, check proof/Lean witness blobs and older complementary Ramsey priority (Xu et al. 2009, Harborth–Möller 1999). Giesz's K31 construction fails, but known earlier α=6; no original count. Exact k≥5 remains open. Proof blob b1e55cd674649cddf6ebb609d1bb5be2ed75cf82.

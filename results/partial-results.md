@@ -1,5 +1,12 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-three-colour-weakened-ramsey-agent34"></a>
+
+### Three-colour weakened Ramsey numbers — explicit witnesses and asymmetric upper bound
+
+[A34 proof](../problems/three-colour-weakened-ramsey/im-results/bounds-agent34.md) `b1e55cd674649cddf6ebb609d1bb5be2ed75cf82` gives 19≤ξ(5)≤23, 29≤ξ(6)≤68, ξ(7)≥51; invalidates Giesz's K31 cubic-residue construction (the underlying independence obstruction is prior). F(5,5,4)≤15 by Ramsey graph structure plus UNSAT. [Lean witnesses](../problems/three-colour-weakened-ramsey/sims/Bounds34.lean) kernel PASS; [verified LRAT runtime checker](../problems/three-colour-weakened-ramsey/sims/CheckLRAT34.lean) PASS, analytic upper reduction not fully formalized. Exact k≥5 unresolved, priority and independent reviews pending. [Dossier](../problems/three-colour-weakened-ramsey/README.md). No count.
+
+
 <a name="entry-knutson-p-group-orbit-agent85"></a>
 
 ### Knutson–Murray p-group regular inverse problem — orbit tiling and Clifford bounds
