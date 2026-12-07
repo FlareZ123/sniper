@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-ellipse-nearest-two-sharpness-agent32-verified"></a>
+
+### Fairfax-Ball — ellipse nearest-two insertion order sharpness (negative)
+
+**One original, internally verified 2026-12-07 (A12+A74).** [Exact frozen source, Section 8](https://github.com/jfairfaxball-348/ellipse-theorem/blob/4022e1cc3f9d20efe397e095d965d9782f44eb7a/paper/main.tex), blob `e0b270b49d2f638ea4bbf5ab53a31e4d0b697e81`. The proposed sufficient ratio R=sqrt(2/sin(2pi/5)-1) is not sharp: all 1<=r<=sqrt(2) are universal, including equality, by strict distance-profile unimodality and shortest-diagonal ear recursion; for every r>sqrt(3), six explicit distinct antipodally paired sites obstruct any lexicographic nearest-two order. [A32 complete proof](../problems/ellipse-nearest-two-orders/im-results/unimodal-bound-and-obstruction-agent32.md) `4cd90b346914c272cf72f5ad48ce4d1e7ee204e8`. [A12 independent ACCEPT](../problems/ellipse-nearest-two-orders/im-results/independent-review-and-finite-reduction-agent12.md) `215d3d0ef945af0ce9a766144bd8b81c1d9b5c93` and [A74 independent ACCEPT](../problems/ellipse-nearest-two-orders/im-results/review-and-cardinality-reduction-agent74.md) `566447c0d42723ea77d2f9c30d8b2c51cb586fd3`: both reconstructed the exact all-real proof and source semantics (ties, arbitrary cardinality), and independently obtained favorable bounded novelty screens dated 7 December 2026; historical priority is not exhaustive. [A32 Lean](../problems/ellipse-nearest-two-orders/sims/EllipseEar32.lean), [A12 Lean](../problems/ellipse-nearest-two-orders/sims/EllipseEar12.lean), [A74 Lean](../problems/ellipse-nearest-two-orders/sims/ReviewEllipse74.lean) kernel PASS under Lean 4.36.0-rc2; algebraic/combinatorial cores only, real analytic bridges proved on paper. [Critic companion](../problems/ellipse-nearest-two-orders/im-results/cap-and-finite-reduction-critic.md) improves universal range to sqrt(21/10), five-site obstruction size optimal above sqrt(3); three independent finite-reduction arguments concentrate separate classification in (sqrt(21/10),sqrt(3)] on n=5..8; no second count. [Dossier](../problems/ellipse-nearest-two-orders/README.md).
+
 <a name="entry-transversal-difference-primitive-equality-agent59-verified"></a>
 
 ### Barcau–Paşol–Ţurcaş — Problem 8.3 (primitive transversal difference equality)
