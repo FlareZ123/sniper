@@ -1,5 +1,17 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-random-non-hitting-op3"></a>
+
+### Random non-hitting index — OP3
+
+[Source](https://arxiv.org/html/2510.04675v2) §5 OP3; [A52 proof](../problems/random-non-hitting-index/im-results/moments-agent52.md) a7038d96ef0071018f4548f79b4b77f71e441762 gives normalized expected constant 2/e in both uniform models, exact first and second moments, L² limit. [A69 independent review and universal covariance companion](../problems/random-non-hitting-index/im-results/independent-review-covariance-agent69.md) 052ae3dfd8a4703331872c1c2f4b5464dd259514: math and v2-source ACCEPT, full fixed-coordinate Poisson histogram covariance with three deterministic moment constraints removed; finite submatrices positive definite. Second nonauthor and journal/priority clearance pending. No count increment. [Dossier](../problems/random-non-hitting-index/README.md).
+
+<a name="entry-two-line-intersection-op5"></a>
+
+### Intersecting two-line polynomial classification — OP5
+
+[Source](https://arxiv.org/html/2510.04675v2) §5 OP5 and Construction 4.8; [A52 proof](../problems/two-line-intersection-polynomials/im-results/classification-agent52.md) 3647fb8847e9a30f72056aada515591e72829cbd gives complete literal polynomial classification, exact degree lower-bound equality. [A69 independent review and degree/orbit companions](../problems/two-line-intersection-polynomials/im-results/independent-review-degree-orbits-agent69.md) f5772c2c79824a12c5af9d90e8b88854c0013a2b: math and v2-source ACCEPT, odd-q rigidity below ceil((2q+1)/3), sharp characteristic-two gap, exact counts and projective equivalence classes. [Lean](../problems/two-line-intersection-polynomials/sims/Research69.lean) 3f8bdcc1738656070534d2fb3495b161f2e8c51d: 9 axiom reports PASS, literal nondegenerate function classification and algebraic cores. Second nonauthor review and journal/priority gate pending (parallel indicator already in source). No count. [Dossier](../problems/two-line-intersection-polynomials/README.md).
+
 <a name="entry-connected-spanning-sperner-agent37"></a>
 
 ## Connected spanning subgraph poset — Smith–Tomon Q22 disproof candidate
