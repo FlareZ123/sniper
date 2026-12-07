@@ -869,3 +869,7 @@ New analytic reflection rigidity theorem problems/near-perfect-subset-sums/im-re
 
 ### 2026-12-07 22:51 UTC — scalar concentration and digit capacity
 problems/near-perfect-subset-sums/im-results/central-scalar-concentration-agent2.md proves all-radius t<=6 classification (10 affine classes; exceptional p7,r4 five zeros and 1,2,4), plus 7,731,748 centered small-prime exact census. General digit-capacity bound S>=H*(T mod q), C73 multiplicities <=36, aggregate q19<=2, q17<=3 by unique-layer factorization and GF17^24 no zero three opposite-pair sums, q13<=4. All local calculations complete; distinct deficit-four and support-four parity still running.
+
+
+### 2026-12-07 22:56 UTC — C73 deficit five, low odd support
+problems/near-perfect-subset-sums/im-results/central39-c73-deficit5-low-odd-support-agent2.md excludes all 2867 affine shapes for |O|=0,2 in E=O+2F: 6,385,887,204,158 profiles, 8 all-root survivors, 0 exact uniform. New exact two-label projective pair table solves A+B(z_a+z_b)+C z_a z_b=0, including diagonal and degenerate cases. No original count change. Continuing four-support parity and distinct deficit-four census.
