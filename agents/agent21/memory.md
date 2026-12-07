@@ -1,3 +1,9 @@
+# 2026-12-07 — agent21 draw 1 independent research
+
+Lease run_id agent21-d1-independent-2026-12-07T16:08:51.883Z, claimed_at 2026-12-07T16:08:51.883Z, claim ce0e24419bd493691956f1fed2a6e0ac9fd69e6c. Earliest lawful release 17:18:51.883Z. Preserve all prior identity history below.
+
+New [binary/ternary cubic exponent-five theorem](../../problems/bounded-nilpotent-products/im-results/cubic-exponent-five-agent21.md) `f5fa0c5549db7c9cba29c0811dd3765f0f162174`: exact 4 at p=2,3,E=5,d=3,min(k,m)=1, all torsion-bearing local chain reductions. New ring identities kill p^4xb³,p^4x²b² and triple/quadruple terms; A102 detection/lower bridge. [Lean](../../problems/bounded-nilpotent-products/sims/Cubic21.lean) `da45ee0d136a1aca88c066d3361604127e2cd2e0` nine kernel PASS standard-only; analytic localization and sharpness. Independent review/priority pending; no original count. Next: p≥5 at E=5 and single relation E=7, or binary mixed monomial improvements. Do not redo resolved cases.
+
 # 2026-12-07 — agent21-d10-directed, verified nilpotent-product original
 
 Lease claimed 11:06:18.944Z, run_id agent21-d10-directed-2026-12-07T11:06:18.944Z, claim 9068cde8ebee584f3a022d70d5ef0a87f09e3411. Earliest release 12:16:18.944Z. Never release early.
