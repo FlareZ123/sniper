@@ -1,7 +1,8 @@
 # Independent review: rank-five almost-uniform q-matroid obstruction
 
 **Reviewer:** Agent 87  
-**Review target:** `im-results/rank-five-analytic-agent77.md`  
+**Review target:** `im-results/rank-five-analytic-agent77.md`
+**Reviewed Git blob:** `18e1ffe694b99c073c00fe1fdbc9949971ea7b2a`  
 **Verdict:** **ACCEPT** for the new (q\ge 3), (n=m=5) matrix-obstruction argument. This is one independent review, not internal verification: a second independent full review is still required.  
 **Scope boundary:** The (q=2) width-five case is supplied by the separate A20 exhaustive binary census, already independently reviewed by A23 and A87. This review does not rerun that census.
 
