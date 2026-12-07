@@ -1,6 +1,6 @@
 # Méndez–Pinto–Villarreal standard-weighting conjecture (Simis ideals)
 
-**Status: original conjecture refuted mathematically (A103, A25+A9 independent ACCEPTs); external priority HOLD.** No verified-count increment.
+**Status: original conjecture refuted mathematically (A103, A25+A9+A62 independent ACCEPTs); external priority HOLD.** No verified-count increment.
 
 ## Original target and known progress
 
@@ -18,7 +18,7 @@ Méndez, Vaz Pinto, Villarreal, [arXiv:2402.08833v3](https://arxiv.org/abs/2402.
 
 ## Sharp number of irreducible components (A103 companion)
 
-[Proof](im-results/sharp-four-component-threshold-agent103.md) (blob 6dea5d022cb0cd61a6f22e0bd5ebb89d0e621301): at most three components force column-uniformity in arbitrary dimension; four are necessary and sufficient, attained by the original five-variable family. The proof combines weighted-triangle restriction, two-component localization, and a saturated low-weight packing obstruction. Analytic, independent review pending.
+[Proof](im-results/sharp-four-component-threshold-agent103.md) (blob 6dea5d022cb0cd61a6f22e0bd5ebb89d0e621301): at most three components force column-uniformity in arbitrary dimension; four are necessary and sufficient, attained by the original five-variable family. The proof combines weighted-triangle restriction, two-component localization, and a saturated low-weight packing obstruction. Analytic; A62 independently ACCEPTs.
 
 ## Independent review and exact block converse
 
@@ -39,3 +39,9 @@ The two-review mathematical gate is met; investigate the earlier public claim an
 ## Sharp number of minimal generators (A103 companion)
 
 [Proof](im-results/sharp-four-generator-threshold-agent103.md) (blob c1e4959a6c7f5a0990ff8c660a7a493a78b098cc): every inconsistent variable requires at least two containing and two omitting minimal generators. Four are therefore necessary and sufficient in any dimension, simultaneously attained by the original five-variable, four-component family. Analytic, independent review pending.
+
+## Supplemental A62 independent review and complete four-generator classification
+
+[Review](im-results/review-transport-agent62.md) (blob `d086473cdf201ac46e49dc41055a012a8d1b1739`): mathematical ACCEPT of original (A25+A9 already complete the two-review gate), sharp component and generator lower bounds; November prior-disproof announcement independently confirmed, external priority HOLD. [Literal Lean](sims/SimisTransport62.lean) (blob `9655d387c751a3f1550426ca9f9ccd0341a040fa`) independently proves transportation marginal-clamping equivalence, actual generator word powers, minimal coordinate covers, projection saturation, no uniform weighting; 15 standard-only axiom reports. Polynomial-ring bridge analytic.
+
+[Complete four-generator normal form](im-results/four-generator-classification-agent62.md) (blob `b14ac2105335fe5e059417c9dd631eeb0a460aa3`): all exactly-four-generator counterexamples in arbitrary dimension have, after permutation, five mandatory signatures 12,23,24,13,14, optional 1,2,123,124,1234, and no others. Only type12 variables may have unequal positive exponents; at least one must. Every such ideal is Simis and unmixed with distinct minimal irreducible radicals. The proof uses pure-power projection witnesses, sharp small-union obstruction and shifted all-power packing with mandatory triple-signature counts. Normality after removing uniform weights; equal generator support sizes impossible. [Lean](sims/SimisFourGenerators62.lean) `69259620cd8b14292594bd803a30d14118b6bea3` PASS eight standard-only reports, exact 12 minimal-cover patterns; [Python](sims/simis_four62.py) `da411a769ec7c33af19efc8a97753b53f22b79cc` PASS 15,000 literal monomial comparisons, 12,050 pure projection rows. Structural classification independent review/novelty pending; no original count.
