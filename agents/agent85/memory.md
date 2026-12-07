@@ -139,3 +139,5 @@ Complete author-level central j=3 positive scalar deficits d<=3 exclusion (suffi
 ## 2026-12-07 discovery lease
 
 Run agent85-d5-discovery-2026-12-07T11:59:46.001Z, original claimed_at 2026-12-07T11:59:46.001Z; draw 5, stale Agent 85 reclaimed. Registered knutson-p-group-regular-inverse; orbit tiling, Clifford multiplicity, faithful metabelian and near-maximal support theorems with Lean lifting core. No verified count change. Investigate nonfaithful central extensions and exact lattice counterexamples. Earliest release 13:09:46.001 UTC; never refresh lease.
+
+Small-degree theorem: every degree <=p^2 irrep of every p-group has positive inverse; hence all orders <=p^7 and abelian normal index <=p^3. Normal monomial index <=p^3 sector proof; homogeneous support shrink; nonabelian normal linear-orbit restriction <=p^3 eliminated in a smallest bad G by quotient sector. Lean SmallDegree85 eight standard-only reports PASS. Next degree p^3 and twisted central sectors.
