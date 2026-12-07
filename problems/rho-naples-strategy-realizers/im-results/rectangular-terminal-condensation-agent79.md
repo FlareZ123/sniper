@@ -110,7 +110,7 @@ At x=R the uniform local CLT gives s Pr(S_h=n-l)->phi(d) for every fixed l and a
 The conditional terminal law converges in total variation to Y(R), with heavy tail c l^(-3/2). It is tight, but its positive moments of order >1/2 diverge. More precisely, for every fixed real p>1/2,
     E[L^p] ~ c s^(p-1/2) [integral_0^infty
                     y^(p-3/2) phi(d-y) dy] / phi(d).        (9)
-Proof: multiply the conditional mass expression by l^p. After using Pr(Y=l)~c l^(-3/2), the numerator of the conditional expectation is a Riemann sum at l/s=y. On epsilon<=y<=M the local CLT applies uniformly, and after division by s^(p-3/2) the sum tends to c times the displayed integral on that interval. Small l<epsilon s contributes O(epsilon^(p-1/2)) after the same division, using the local supremum bound and Pr(Y=l)<=C(1+l)^(-3/2); l=0 contributes zero. Large l>Ms contributes an arbitrarily small amount by the local estimate (5), which bounds its summands by a constant times l^(p-3/2) s^(-1) exp(-c_2(l/s-d)^2). This justifies letting epsilon decrease to zero and M increase to infinity. The denominator is asymptotic to phi(d)/s, proving (9). In particular E L is of order h^(1/4) even though L is tight, and E K~mu(q) E L by the square mean estimate E[K|L]=mu(q)L+O(1). There is no claim here that every sequence with h/n->gamma_c falls into the bounded-d window; outside it different moderate-deviation crossover scales may occur.
+Proof: multiply the conditional mass expression by l^p. After using Pr(Y=l)~c l^(-3/2), the numerator of the conditional expectation is a Riemann sum at l/s=y. On epsilon<=y<=M the local CLT applies uniformly, and after division by s^(p-3/2) the sum tends to c times the displayed integral on that interval. Small l<epsilon s contributes O(epsilon^(p-1/2)) after the same division, using the local supremum bound and Pr(Y=l)<=C(1+l)^(-3/2); l=0 contributes zero. Large l>Ms contributes an arbitrarily small amount by the local estimate (5), which bounds its summands by a constant times l^(p-3/2) s^(-1) exp(-c_2(l/s-d)^2). This justifies letting epsilon decrease to zero and M increase to infinity. The denominator is asymptotic to phi(d)/s, proving (9). In particular E L is of order h^(1/4) even though L is tight, and E K~mu(q) E L by the square mean estimate E[K|L]=mu(q)L+O(1). The bounded-d window is not the whole critical regime: §7 completes the two remaining cases d->-infinity and d->+infinity, including the second positive-side transition at Delta of order sqrt(n log n).
 
 
 ## 7. Full moderate-deviation completion of the critical window
@@ -256,7 +256,12 @@ Summing over this region gives \(A\Delta_n^{-3/2}\), and its normalized profile 
 \[
 -\tfrac12(1-t)^2d_n^2(1+o(1));
 \]
-the corresponding contribution is negligible. The analogous estimate controls \(\ell>\Delta_n\) outside the central window. This proves the two-term normalizer and the two-scale conditional law. Applying the same split after multiplying by \(\ell^p\) gives the moment formulas: the endpoint moment is summable exactly for \(p<1/2\), while the central saddle contributes \(A\Delta_n^{p-3/2}\).
+the corresponding contribution is negligible. The analogous estimate controls \(\ell>\Delta_n\) outside the central window. To cover the remaining range \(\ell\to\infty\) with \(\ell/\Delta_n\to0\), put \(r_n=s_n^2/\Delta_n\). For \(r_n\lesssim\ell\le\varepsilon\Delta_n\), a dyadic split and the saddlepoint bound
+\[
+\frac{p_h(n-\ell)}{p_n}
+\le C\exp\!\left(\ell/r_n-c_0\ell^2/s_n^2\right)
+\]
+show that the intermediate contribution is \(o(B_*p_n+A\Delta_n^{-3/2})\); the range \(\ell=o(r_n)\) is the endpoint contribution by summability of \(q_\ell\). The same split after multiplication by \(\ell^p\) justifies the stated moment asymptotics. This proves the two-term normalizer and the two-scale conditional law. Applying the same split after multiplying by \(\ell^p\) gives the moment formulas: the endpoint moment is summable exactly for \(p<1/2\), while the central saddle contributes \(A\Delta_n^{p-3/2}\).
 
 Finally, in the balanced regime \(\lambda_n\asymp1\), the displayed two-term balance forces \(d_n^2=\log s_n+O(\log\log s_n)\). The saddlepoint rate expansion is then
 \[
