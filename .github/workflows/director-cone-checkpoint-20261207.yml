@@ -1,0 +1,82 @@
+name: Director guarded cone checkpoint 20261207
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Replay only exact guarded records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "sniper Director"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib, subprocess, time
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+          def blob(sha):
+              data=json.loads(subprocess.check_output(["gh","api","repos/"+os.environ["GITHUB_REPOSITORY"]+"/git/blobs/"+sha]))
+              b=base64.b64decode(data["content"])
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha
+              return b
+          paths=["results/README.md","results/candidate-solutions.md","problems/README.md"]
+          prefixes=["## Lattice-cone exponential discrepancy — complete negative candidate"]*2+["| [Lattice-cone exponential discrepancy]"]
+          def record(data,i):
+              a=data.decode().split("\n")
+              ids=[k for k,x in enumerate(a) if x.startswith(prefixes[i])]
+              assert len(ids)==1, (i,ids)
+              k=ids[0]
+              return (a[k] if i==2 else "\n".join(a[k:k+3])).encode()
+          oldroot=blob("4558a91b5afed1b52d767c1d92387df9ce62d0c9")
+          newroot=blob("07d34a63245b77585eb72db48b724a5564264bc9")
+          oldport=blob("ef093473274ba9dc579079322f536da35cba0260")
+          newport=blob("279390c8732ced0d33ceb02763f87d6b3ac4f63f")
+          old=[record(oldroot,0),record(oldroot,1),record(oldport,2)]
+          new=[record(newroot,0),record(newroot,1),record(newport,2)]
+          p="problems/lattice-cone-exponential-discrepancy/"
+          fixed={
+              p+"README.md":"8986742ec10fa9dbf4ef1cf2bfe815fed50d11ee",
+              p+"im-results/boundary-asymptotic-director.md":"5c38d3894f66dd4ec22d8babcb36ad252a6d1fa2",
+              p+"sims/ConeBoundaryDirector.lean":"04f5a58ddca5f69f3acbb49cf312da5e3bd23c6e",
+              p+"sims/check_cone_boundary_director.py":"a7e326efc9d59ed1d0363307aebc136516f018f0",
+          }
+          payload={path:blob(sha) for path,sha in fixed.items()}
+          allpaths=paths+list(fixed)
+          for attempt in range(12):
+              git("fetch","origin","main","--depth=1")
+              git("reset","--hard","origin/main")
+              assert git("rev-parse","HEAD:agents/director/.lease.json")=="08be3481b6f6bd4d1eec37d1fdb11387ac632e44", "lost Director lease"
+              assert git("rev-parse","HEAD:"+p.rstrip("/"))=="ee9bb490eff5d68ddb65363780856c155ee69aa7", "cone subtree changed; manual reconciliation required"
+              for i,path in enumerate(paths):
+                  f=pathlib.Path(path); data=f.read_bytes()
+                  assert record(data,i)==old[i] and data.count(old[i])==1, ("record changed",path)
+                  f.write_bytes(data.replace(old[i],new[i],1))
+              for path,data in payload.items():
+                  f=pathlib.Path(path); f.parent.mkdir(parents=True,exist_ok=True)
+                  if not path.endswith("/README.md"):
+                      assert not f.exists(), ("new path exists",path)
+                  f.write_bytes(data)
+              git("add","--",*allpaths)
+              assert set(git("diff","--cached","--name-only").splitlines())==set(allpaths)
+              for path,sha in fixed.items():
+                  assert git("rev-parse",":"+path)==sha
+              git("commit","-m","Director: exact linear boundary asymptotic and nonresonant cone counterexample")
+              commit=git("rev-parse","HEAD")
+              if subprocess.run(["git","push","origin","HEAD:main"]).returncode==0:
+                  print("Published "+commit, flush=True)
+                  pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("Published atomic checkpoint: `"+commit+"`\n")
+                  break
+              time.sleep(2+attempt)
+          else:
+              raise RuntimeError("non-fast-forward retries exhausted")
+          PY
