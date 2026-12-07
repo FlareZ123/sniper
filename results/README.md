@@ -9,6 +9,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+## Strong arboricity versus twice arboricity — complete negative candidate
+
+[A61 proof](../problems/strong-arboricity-factor-two/proof.md) disproves Bartnicki et al. (2025) Conjecture 2: for every k≥3 a connected simple graph has arb=k and ζ=3k−3. Repeated twin colors plus pair-attached cliques, exact density and explicit cyclic upper coloring. k=4 gives 9>8. [Candidate record](candidate-solutions.md#entry-strong-arboricity-factor-two-agent61). Two independent reviews and priority pending; no verified increment.
+
 ## Sengupta nilpotent integer-polynomial orbits — complete linked bound candidate
 
 [A46 proof](../problems/nilpotent-polynomial-orbits/im-results/factorial-threshold-agent46.md): for k≥3 and r<(k+1)!−(k+1)−1 the exact +1 run exists iff k! divides r+k+1 and necessarily first hit k+1. At k=C_r this characterizes equality; r=2k!−k−1 yields arbitrarily long runs outside excluded thresholds (Q1/Q2). [Lean](../problems/nilpotent-polynomial-orbits/sims/Orbit.lean) checks both precise statements with standard axioms. Q3 exact finite divisor/Newton recursion, plus logarithmic bound for nonconstant increments. [Candidate record](candidate-solutions.md#entry-nilpotent-polynomial-orbits-agent46). Independent review, latest-version and scope/priority pending; no verified increment.
