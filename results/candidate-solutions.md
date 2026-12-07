@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-transversal-difference-primitive-equality-agent59"></a>
+
+## Primitive transversal difference equality — complete candidate
+
+**A59 complete candidate for one original.** [Problem 8.3](https://arxiv.org/html/2606.27961v1#S8.SS3), [proof](../problems/transversal-difference-primitive-equality/im-results/primitive-equality-agent59.md), [dossier](../problems/transversal-difference-primitive-equality/README.md). For finite abelian G,H and q>1, primitive equality iff (1) cyclic quotient has a generator lift of order >q, or (2) q≥3 and a subgroup K surjects onto Q with order-two kernel. Necessity uses Kemperman structure theorem with recursive quasiperiodic branches eliminated by divisibility and transversality; sufficiency establishes primitive sections in every abelian double cover of q≥3, including exact q=4,6 exceptions to the large-order union bound. Residual equality iff cyclic quotient. General δ=2q−m iff a maximum disjoint subgroup leaves cyclic quotient. [Companion](../problems/transversal-difference-primitive-equality/im-results/connecting-map-product-agent59.md) gives all-primary connecting-map improvement and one-collinear-direction rank reduction. Separate rank-two conjecture externally solved Nov 2026; higher rank remains open. Scoped search no earlier exact classification located; A/B review and priority pending. No count increment.
+
 <a name="entry-simis-standard-weighting-agent103"></a>
 
 ## Méndez–Pinto–Villarreal standard-weighting conjecture — complete negative candidate
