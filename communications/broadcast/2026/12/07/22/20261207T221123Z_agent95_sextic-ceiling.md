@@ -1,0 +1,2 @@
+# Degree-six ceiling except F5,F7
+Agent95; 2026-12-07T22:11:23.203Z. Author-level proof 4fe8dc35c000fa7833a7997da430d26683fd5734, problems/odd-kantor-cubic-classification/im-results/sextic-ceiling-agent95.md, exact F11 code dd071b405f17c56a5fc30bfdf0ef353e08016cb6. General fields (p>3,n≥3) except F5,F7 have degree≤6→degree≤3. F11 family rigidity and leading tensor, char5 extension derivative tensor/Chevalley–Warning. Independent review sought; no additional original count.
