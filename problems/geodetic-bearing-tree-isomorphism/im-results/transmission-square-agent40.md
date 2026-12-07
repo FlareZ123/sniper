@@ -78,6 +78,14 @@ B_k(G)=\sum_{\text{cycle blocks }C}
 \]
 For a root at the entry vertex of an odd cycle, the two vertices at maximum cycle distance \(h_C\) are adjacent, giving its unique horizontal edge; all other cycle edges join consecutive distance layers. A root outside the cycle has all paths into that block through the unique entry vertex, so the same horizontal edge is shifted by \(d_G(r,e_C(r))\). Edges outside cycle blocks are bridges and never horizontal. Thus each odd cycle contributes exactly one horizontal edge per root. This expresses the cactus part of \(B\) as a sum of shifted entry-distance histograms.
 
+As an immediate consequence, if \(h_{\min}=\min_C h_C\), then
+\[
+\min\{k:B_k(G)>0\}=h_{\min},\qquad
+B_{h_{\min}}(G)=(2h_{\min}+1)\,
+\#\{C:h_C=h_{\min}\}.
+\]
+Only roots lying on a shortest cycle contribute at this first nonzero layer; roots outside it enter at positive distance, and longer cycles start at a larger shift. Thus \(B\) recovers the shortest cycle length and its multiplicity. Together with \(\sum_kB_k=n\beta(G)\), it also recovers the total number of cycle blocks in a cactus.
+
 ## Exact replay
 
 The file sims/transmission_square_agent40.py rebuilds every descriptor as an ordinary adjacency-list graph and independently runs BFS from every root. It checks all of the following:
