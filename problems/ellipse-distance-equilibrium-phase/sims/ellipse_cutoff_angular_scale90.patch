@@ -1,0 +1,76 @@
+--- ellipse_cutoff_monotone_agent90.cpp
++++ ellipse_cutoff_angular_tight_agent90.cpp
+@@ -117,6 +117,62 @@
+ }
+ I integrate(I k,SM m){double c=mid(k);I err=I(mag(k-I(c)))*m.absM;return I(c)*m.m+I(-err.h,err.h);}
+ I taylor(I kv,I deriv,SM m,double h){double s=mid(deriv);I err=I(mag(deriv-I(s)))*I(h/2)*m.absM;return kv*m.m+I(s)*m.m1+I(-err.h,err.h);}
++// A second-order interval jet for the normalized endpoint ratio.  The signed
++// extension is used because only y<=x contributes at an actual cutoff.
++template<class U>U d1T(U x,U y){U X=rt(x),Y=rt(y);return (x+X*Y+y)/(x*X*y*Y*(X+Y));}
++template<class U>U ratioangularT(U l,U q,U p){
++ U C=1+q*p,P=1-q*p,Q=q+p,Dif=q-p;
++ U A1=l*sq(C)+sq(Dif),A2=l*sq(P)+sq(Q),A3=l*sq(Dif)+sq(C),A4=l*sq(Q)+sq(P);
++ U B=(-(1-p)*cubeinv(A4)+(1+p)*cubeinv(A3))/(1+q)+(1-l)*(1-sq(p))*(Q*d1T(A1,A4)-Dif*d1T(A2,A3));
++ U A=rt(l+sq(q)),D0=rt(1+l*sq(q)),X=l+(2-l)*sq(q),Y=q*(l*sq(q)+2-l);
++ return A*D0*(X*D0+Y*A)*B/(l*(1+sq(q)));
++}
++template<class U>U signedratio(U l,U x,U y,int branch){
++ if(!branch){U z=2.5*x,w=2.5*y;return 2.5*kerT(l,z,w,z-w)/svT(l,z).v;}
++ return ratioangularT(l,x,y);
++}
++struct Field{I d,dx,dl;};
++Field field(I l,I x,int branch){
++ if(!branch)return {I(6.25)*sq(x)*x/I(3),I(6.25)*sq(x),I(0)};
++ // Exact upper bound atan(x)<= sum_{k=0}^{10} (-1)^k x^(2k+1)/(2k+1).
++ // Its derivative is (1+x^22)/(1+x^2). Horner interval evaluation.
++ I x2=sq(x),at=I(1)/I(21),x22=x2;
++ for(int k=9;k>=0;--k)at=I((k&1)?-1:1)/I(2*k+1)+x2*at;
++ for(int k=1;k<11;++k)x22=x22*x2;
++ at=x*at;I d=(I(1)+x2)*at/(I(2)*l);
++ return {d,(I(2)*x*at+I(1)+x22)/(I(2)*l),-d/l};
++}
++J ratiojet(I l,I x,I y,int branch,int b){
++ Field f=field(l,x,branch);
++ J lj(l,I(1),I(b==1)),xj(x,f.d,I(b==2),b==1?f.dl:b==2?f.dx:I(0)),yj(y,I(0),I(b==3));
++ J rat=signedratio(lj,xj,yj,branch);
++ // Intersect with the unfactored signed formula wherever it is well-defined.
++ if(branch){J sv=svxT(lj,xj,branch).v;
++  if(sv.v.l>0){J C=1+xj*yj,P=1-xj*yj,Q=xj+yj,Dif=xj-yj,DD=sq(Dif);
++   J raw=(1+sq(xj))/(2*lj)*(Q*cubeinv(sq(C)+DD/lj)-Dif*cubeinv(sq(P)+sq(Q)/lj)+P*cubeinv(DD+sq(C)/lj)-C*cubeinv(sq(Q)+sq(P)/lj))/sv;
++   rat={meet(rat.v,raw.v),meet(rat.a,raw.a),meet(rat.b,raw.b),meet(rat.ab,raw.ab)};}}
++ return rat;
++}
++// Sign at a possible cutoff.  Integrate a fixed, signed approximate density
++// and its sensitivity at the centre, then bound variations via interval jets.
++// This avoids O(h) dependency inflation in the source coordinate.
++struct RootSign{I r,sign;};
++RootSign endpoint_sign(int i,double lc,I ell,double h,int branch,const vector<I>&xx,const vector<MM>&mm,const vector<SM>&sm,const vector<I>&diff,const vector<I>&mismatch,const vector<I>&activeerr){
++ double xc=(i+.5)*h;I r0(1),s0(0),rl(0),rx(0),sl(0),sx(0),er(0),es(0);
++ for(int j=0;j<=i;++j){double yc=(j+.5)*h;J base=ratiojet(I(lc),I(xc),I(yc),branch,3),ys=ratiojet(I(lc),I(xc),xx[j],branch,3);
++  SM fm{mm[j].m,mm[j].m1,mm[j].m};
++  r0=r0-taylor(base.v,ys.b,fm,h);
++  s0=s0-taylor(base.a,ys.ab,fm,h)-taylor(base.v,ys.b,sm[j],h);
++  J le=ratiojet(ell,xx[i],xx[j],branch,1),xe=ratiojet(ell,xx[i],xx[j],branch,2);
++  rl=rl-le.b*mm[j].m;rx=rx-xe.b*mm[j].m;
++  sl=sl-le.ab*mm[j].m-integrate(le.b,sm[j]);sx=sx-xe.ab*mm[j].m-integrate(xe.b,sm[j]);
++  er=er-le.v*(I(h)*diff[j]);
++  es=es-le.a*(I(h)*diff[j])-le.v*mismatch[j]-le.v*(I(h)*activeerr[j]);
++ }
++ I dr=I(mag(rl))*I(mag(ell-I(lc)))+I(mag(rx))*I(h/2);
++ I ds=I(mag(sl))*I(mag(ell-I(lc)))+I(mag(sx))*I(h/2);
++ return {r0+I(-dr.h,dr.h)+er,s0+I(-ds.h,ds.h)+es};
++}
+ struct Ans{double minsign,rho,fwid,dwid;int rootlo,roothi;};
+ Ans test(int n,I ell,int branch,bool verbose){
+  if((n&(n-1))!=0)throw runtime_error("n not dyadic");
+@@ -177,8 +233,8 @@
+  for(int j=0;j<n;++j){activeerr[j]=pre[j].h<0?I(0):pre[j].l>0?errW[j]:hull0(errW[j]);der[j]=errW[j];}
+  double mn=INFINITY,dwid=0;for(int i=0;i<n;++i)dwid=max(dwid,der[i].h-der[i].l);
+  int rf=n,rl=-1,ex=0;
+- for(int i=first;i<=last;++i){if(pre[i].l>0||pre[i].h<0)continue;I q(0),R(1);for(int j=0;j<=i;++j){D rr=ratiox(l,xx[i],xx[j],branch);q=q-rr.d*mass[j]-integrate(rr.v,sm[j])-rr.v*mismatch[j]-rr.v*(H*activeerr[j]);R=R-rr.v*mass[j];}if(R.l>0||R.h<0){++ex;continue;}rf=min(rf,i);rl=max(rl,i);mn=min(mn,q.l);}if(rf==n)throw runtime_error("no normalized root");
+- if(verbose)printf("n=%d ell=[%.10f,%.10f] b=%d root=[%g,%g] filtered=[%g,%g] rho=%g E=%g ew=%g dw=%g sign=%g\n",n,ell.l,ell.h,branch,first*h,(last+1)*h,rf*h,(rl+1)*h,rho,E,fwid,dwid,mn);
++ for(int i=first;i<=last;++i){if(pre[i].l>0||pre[i].h<0)continue;RootSign q=endpoint_sign(i,lc,ell,h,branch,xx,mm,sm,diff,mismatch,activeerr);if(q.r.l>0||q.r.h<0){++ex;continue;}rf=min(rf,i);rl=max(rl,i);mn=min(mn,q.sign.l);}if(rf==n)throw runtime_error("no normalized root");
++ if(verbose)printf("n=%d ell=[%.10f,%.10f] b=%d root=[%g,%g] filtered=[%g,%g] rho=%g E=%g ew=%g dw=%g sign=%g\n",n,ell.l,ell.h,branch,first*h,(last+1)*h,rf*h,(rl+1)*h,rho,E,fwid,dwid,mn);fflush(stdout);
+  return {mn,rho,fwid,dwid,rf,rl};}
+ // Canonical exact dyadic coverage:
+ // branch 0: i=0,...,263, ell in [i/2048,(i+1)/2048], z=(5/2)x;
