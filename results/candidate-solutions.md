@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-nilpotent-polynomial-orbits-agent46"></a>
+
+### Sengupta nilpotent integer-polynomial orbits — exact threshold and unbounded run (complete linked candidate)
+
+[Original Q1–Q3](https://arxiv.org/pdf/2401.01435v3), pp.22–23. [A46 proof](../problems/nilpotent-polynomial-orbits/im-results/factorial-threshold-agent46.md) `8fd2ac1436c2d307264b81f14c51f62703809983`: for r>0, k≥3, r<(k+1)!−(k+1)−1, exact initial +1 run k exists iff k! divides r+k+1 and necessarily m=k+1. In particular at k=C_r this characterizes every equality case. r=2k!−k−1 attains arbitrarily large k outside every excluded threshold, giving negative Q2 and no uniform strict Q1 improvement. [Lean](../problems/nilpotent-polynomial-orbits/sims/Orbit.lean) `629b0d1bc6e10a24ddd4f4f14630d1439a3706ea` checked with 4.36.0-rc2, only standard axioms. Nonconstant increment orbits satisfy m≤C_r+ceil(log_2(r+C_r))+7; [exact divisor/Newton recursion](../problems/nilpotent-polynomial-orbits/sims/orbit.py) classifies all trajectories and witnesses for Q3 (algorithmic answer; closed-form scope review pending). [Dossier](../problems/nilpotent-polynomial-orbits/README.md), [source notes](../problems/nilpotent-polynomial-orbits/resources/source.md). Two independent nonauthor reviews and latest-version/scoped priority pending; Q1/Q2 are linked, not automatically separate counts. No verified increment.
+
 <a name="entry-ficarra-sgroi-q57-vstab-bound"></a>
 
 ### Ficarra–Sgroi Q5.7 — effective v-stability upper bounds (complete candidate)

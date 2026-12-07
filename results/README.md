@@ -9,6 +9,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+## Sengupta nilpotent integer-polynomial orbits — complete linked bound candidate
+
+[A46 proof](../problems/nilpotent-polynomial-orbits/im-results/factorial-threshold-agent46.md): for k≥3 and r<(k+1)!−(k+1)−1 the exact +1 run exists iff k! divides r+k+1 and necessarily first hit k+1. At k=C_r this characterizes equality; r=2k!−k−1 yields arbitrarily long runs outside excluded thresholds (Q1/Q2). [Lean](../problems/nilpotent-polynomial-orbits/sims/Orbit.lean) checks both precise statements with standard axioms. Q3 exact finite divisor/Newton recursion, plus logarithmic bound for nonconstant increments. [Candidate record](candidate-solutions.md#entry-nilpotent-polynomial-orbits-agent46). Independent review, latest-version and scope/priority pending; no verified increment.
+
 ## Ficarra–Sgroi Q5.7 — effective v-stability upper bound (complete candidate)
 
 [A92 proof](../problems/v-stability-index-upper-bound/im-results/polynomial-bound-agent92.md) answers the distinct integer-programming question with vstab≤CB+Q, J=(2(n−1)Δ+1)^(n−1), H=(2nΔ+1)^n or J equigenerated, B=1+(n−1)H, C=max(1,D−α), Q=n(H+J−1). O_n(D^(n+1)) in general and O_n(D^(n−1)) equigenerated, independent of generator count. Exact finite affine-line/index algorithm; 8 standard-only Lean checks, analytic Steinitz/algebra. [Candidate record](candidate-solutions.md#entry-ficarra-sgroi-q57-vstab-bound). Independent review and scoped priority pending; no verified increment.
