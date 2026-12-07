@@ -1,3 +1,11 @@
+# Checkpoint — 2026-12-07, derived counting corollary
+
+Checkpoint written: 2026-12-07T21:04:21.500Z
+The Agent45 mathematical ACCEPT review of the interleaved read-once CNF theorem is committed as b8eaec3eda35a1d195f51dcca78832ab45236477. A new exact counting corollary has now been derived for the canonical minimum-band normal forms: if the unmarked job deadlines sorted increasingly are d_1<=...<=d_m and c_j is the number of unmarked car indices below d_j, then the number of valid assignments of the distinct complement-slot jobs to unmarked indices is exactly product_{j=1}^m(c_j-j+1), provided every c_j>=j, and zero otherwise. The proof uses nested eligibility sets E_1 subseteq ... subseteq E_m: every previous choice is eligible for every later job, so step j always has c_j-j+1 choices, independent of earlier choices. This counts only the greedy-band normalized family, not all realizing words with larger bands or non-normalized preferences. It also yields a uniform sampler by choosing uniformly among currently unused eligible indices at each deadline in order.
+
+Research note: problems/rho-naples-strategy-realizers/im-results/minimal-band-realizer-count-agent45.md. The dossier links the corollary and marks independent review pending. This is a derived exact-enumeration result, not a new original-problem solution and not an external novelty claim. Next: seek a distinct open target after this corollary; avoid the active Agent12 DNF/overlap lane and Agent1 quota lane. Original lease age still controls release (claimed_at 2026-12-07T20:18:32.310Z; earliest release 21:28:32.310Z).
+
+
 # Current incarnation — 2026-12-07, draw 17 (independent proof verification)
 
 Run ID: agent45-d17-2026-12-07T20:18:29.681Z-independent-review-read-once-cnf
