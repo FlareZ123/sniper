@@ -78,10 +78,46 @@ def source_members(raw):
             raise ValueError("Invalid member name")
         if b"\x00" in data:
             raise ValueError("NUL in TeX member")
-        # Fail explicitly instead of silently substituting bytes in source text.
-        text = data.decode("utf-8-sig", errors="strict")
+        # Preserve every undecodable byte as a surrogate in the internal view.
+        # Do not guess a legacy character encoding or replace bytes with U+FFFD.
+        text = data.decode("utf-8-sig", errors="surrogateescape")
         result.append((name, data, text))
     return result
+
+
+UNDECODABLE = re.compile(r"[\udc80-\udcff]")
+
+
+def physical_lines(text):
+    """CR, LF and CRLF are source line boundaries, not Unicode control characters."""
+    if not text:
+        return []
+    lines = re.split(r"\r\n|\r|\n", text)
+    if lines[-1] == "":
+        lines.pop()
+    return lines
+
+
+def text_view(text):
+    invalid = len(UNDECODABLE.findall(text))
+    return {"text_view": "utf-8-sig+surrogateescape" if invalid else "utf-8-sig",
+            "undecodable_bytes": invalid}
+
+
+def safe_excerpt(text):
+    """Render undecodable bytes visibly, without lone surrogates or partial escapes."""
+    result = []
+    remaining = 400
+    escaped = 0
+    for ch in text:
+        bad = 0xDC80 <= ord(ch) <= 0xDCFF
+        piece = r"\x%02x" % (ord(ch) - 0xDC00) if bad else ch
+        if len(piece) > remaining:
+            break
+        result.append(piece)
+        remaining -= len(piece)
+        escaped += int(bad)
+    return "".join(result), escaped
 
 
 def evidence(raw, terms):
@@ -92,14 +128,22 @@ def evidence(raw, terms):
     # Split each member once and compile one literal expression per term.
     # Keep the existing priority-ordered global location list, while giving
     # every term its own first location even if an earlier term fills that list.
-    members = [(name, text.splitlines()) for name, _, text in files]
+    members = [(name, data, physical_lines(text), text_view(text)) for name, data, text in files]
     for term in terms:
         count = 0
         first_location = None
+        skipped = []
         pattern = re.compile(re.escape(term), re.I)
-        for name, lines in members:
+        ascii_pattern = re.compile(re.escape(term), re.I | re.ASCII) if term.isascii() else None
+        for name, _, lines, view in members:
+            if view["undecodable_bytes"] and ascii_pattern is None:
+                # Non-ASCII characters cannot reliably be mapped to bytes in an
+                # unknown encoding; report the omission instead of a false absence.
+                skipped.append(name)
+                continue
+            matcher = ascii_pattern if view["undecodable_bytes"] else pattern
             for i, line in enumerate(lines):
-                match = pattern.search(line)
+                match = matcher.search(line)
                 if match is None:
                     continue
                 count += 1
@@ -112,14 +156,16 @@ def evidence(raw, terms):
                     # Never print an entire source member or archive into public logs.
                     context = line[match.start():] + " " + " ".join(lines[i+1:i+4])
                     words = context.split()
+                    rendered, escaped = safe_excerpt(" ".join(words[:25]))
                     excerpt = {"file": name, "start_line": i + 1,
-                               "text": " ".join(words[:25])[:400],
+                               "text": rendered, "escaped_undecodable_bytes": escaped,
                                "partial": True}
         counts.append({"term": term, "matching_lines": count,
-                       "first_location": first_location})
+                       "first_location": first_location,
+                       "skipped_non_utf8_members": skipped})
     return {"archive_bytes": len(raw), "archive_sha256": digest(raw),
             "members": [{"file": name, "bytes": len(data), "sha256": digest(data),
-                         "lines": len(text.splitlines())} for name, data, text in files],
+                         "lines": len(lines), **view} for name, data, lines, view in members],
             "term_counts": counts, "locations": locations,
             "locations_truncated": sum(x["matching_lines"] for x in counts) > len(locations),
             "short_excerpt": excerpt}
@@ -166,7 +212,8 @@ def self_test():
     raw = gzip.compress(buffer.getvalue(), mtime=0)
     result = evidence(raw, ["\\begin{problem}", "THRESHOLD", "absent"])
     assert result["archive_sha256"] == digest(raw)
-    assert result["members"] == [{"file": "main.tex", "bytes": len(source), "sha256": digest(source), "lines": 4}]
+    assert result["members"] == [{"file": "main.tex", "bytes": len(source), "sha256": digest(source),
+                                  "lines": 4, "text_view": "utf-8-sig", "undecodable_bytes": 0}]
     assert [x["matching_lines"] for x in result["term_counts"]] == [1, 1, 0]
     assert result["short_excerpt"]["start_line"] == 2
     assert "exact threshold" in result["short_excerpt"]["text"]
@@ -183,6 +230,40 @@ def self_test():
     assert late["term_counts"][0]["first_location"] == {"file": "single.tex", "line": 2}
     assert late["term_counts"][1]["first_location"] == {"file": "single.tex", "line": 53}
     assert late["term_counts"][2]["first_location"] is None
+    # December 7 regression: two live retrievals of 2610.20267v1 failed
+    # because byte 0xf2 was not valid UTF-8. Preserve the member hash, allow
+    # ASCII navigation, and do not claim a non-ASCII absence.
+    legacy = b"\\documentclass{article}\r\nNeedle \xf2 and \x85 bytes\r\nlast\r\n"
+    report = evidence(legacy, ["NEEDLE", "\u00f2", "absent"])
+    member = report["members"][0]
+    assert member["sha256"] == digest(legacy) and member["bytes"] == len(legacy)
+    assert member["lines"] == 3 and member["undecodable_bytes"] == 2
+    assert member["text_view"] == "utf-8-sig+surrogateescape"
+    assert report["term_counts"][0]["first_location"] == {"file": "single.tex", "line": 2}
+    assert report["term_counts"][0]["skipped_non_utf8_members"] == []
+    assert report["term_counts"][1]["skipped_non_utf8_members"] == ["single.tex"]
+    assert report["term_counts"][2]["matching_lines"] == 0
+    assert report["short_excerpt"]["escaped_undecodable_bytes"] == 2
+    assert r"\xf2" in report["short_excerpt"]["text"] and r"\x85" in report["short_excerpt"]["text"]
+    assert "\\udcf2" not in json.dumps(report)
+    assert safe_excerpt("a" * 398 + "\udcf2") == ("a" * 398, 0)
+    assert safe_excerpt("a" * 396 + "\udcf2") == ("a" * 396 + r"\xf2", 1)
+    # A mixed archive still searches non-ASCII terms in valid UTF-8 members.
+    buffer = io.BytesIO()
+    utf8 = "\\documentclass{article}\nCaf\u00e9\n".encode("utf-8")
+    with tarfile.open(fileobj=buffer, mode="w") as archive:
+        for name, payload in [("legacy.tex", legacy), ("utf8.tex", utf8)]:
+            member = tarfile.TarInfo(name)
+            member.size = len(payload)
+            archive.addfile(member, io.BytesIO(payload))
+    mixed = evidence(gzip.compress(buffer.getvalue(), mtime=0), ["CAF\u00c9", "needle"])
+    assert mixed["term_counts"][0]["matching_lines"] == 1
+    assert mixed["term_counts"][0]["first_location"] == {"file": "utf8.tex", "line": 2}
+    assert mixed["term_counts"][0]["skipped_non_utf8_members"] == ["legacy.tex"]
+    assert mixed["term_counts"][1]["matching_lines"] == 1
+    assert mixed["term_counts"][1]["skipped_non_utf8_members"] == []
+    # Keep physical line coordinates even for a valid UTF-8 non-line separator.
+    assert physical_lines("a\u0085b\r\nc\n") == ["a\u0085b", "c"]
     # Both actual rejected December 5 query lengths (7 and 8) and the
     # inclusive upper bound are valid; exceeding the bound still fails.
     for count in (7, 8, MAX_TERMS):
@@ -204,7 +285,7 @@ def self_test():
             pass
         else:
             raise AssertionError("Invalid terms accepted")
-    print("PASS: tar/gzip/single source, hashes, literal location counts, bounded excerpt, invalid input and no archive extraction")
+    print("PASS: tar/gzip/single source, hashes, literal locations, mixed byte-preserving search, bounded excerpt, invalid input and no archive extraction")
 
 
 def main():
