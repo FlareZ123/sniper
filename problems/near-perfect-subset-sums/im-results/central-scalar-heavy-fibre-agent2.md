@@ -85,3 +85,48 @@ All contain one full cycle, so uniformity also follows directly from the primiti
     python3 sims/concentrated_layer_agent2.py 9 /tmp/layer
 
 The Python driver uses the optimized C++ checker only for p>=19, otherwise literal indexed-subset counts. The code checks class counts 8,7,12. For t>9 the sieve is a reusable reduction, not a completed classification. The general theorems (A),(B) and congruence criterion do not require a finite computation. Independent review and external priority confirmation remain appropriate.
+
+## 4. Complement-pair refinement and t=10 partial completion
+
+For any odd-order abelian quotient H, let S be the sum of the t nonzero indexed labels. The complement involution on indexed subsets takes residue y to S-y and preserves folded size. Thus their layer-count vectors are identical. There is a unique fixed residue S/2; every layer count there is even, since no indexed subset equals its complement for t>0. This forces the scaled uniform target T' to be even, and at least one feasible layer vector to have every coordinate even.
+
+When the smallest layer has positive weight (so all layers do), refine as follows. If S=0, its two patterns, the empty and full sets, are at the center, with c_0=2. The center has c_1=0 since all individual labels are nonzero and the complements of singletons sum to their negatives. If S!=0, the zero-residue vector a has a_0=1, a_1=mult(S) (only complements of singletons can sum to zero); the center vector b has b_0=0 and b_1=2 mult(S/2). Since S and S/2 are distinct, a_1+b_1/2<=t. Therefore either there is a feasible even vector with c0=2,c1=0, or there are feasible a,b with those stated constraints and b even. This is a label-independent exact necessary test. Zero-weight layers are simply omitted; no constraints on them are inferred.
+
+At t=10 the previous arithmetic sieve leaves 70 pairs; complement-center parity and the empty/full test reduce these to 47:
+
+    3:6,7,8,14,15,16,20,45,56,126
+    5:8,9,14,15,16,40
+    7:6,40
+    11:6,7,8,9,10,21,28
+    13:7,8,9,10,20,21,36
+    17:9,10,12
+    19:10,12,14
+    23:12,15,16
+    29:15,16
+    31:16,18
+    37:21
+    41:21
+
+Run the exact half-subset C++ census for all surviving primes <=31. The complete results are:
+
+|p|Raw normalized-with-1 multisets|Pass exact zero|Canonical pass|Chosen-label solutions|Affine classes|
+|---:|---:|---:|---:|---:|---:|
+|3|10|1|1|1|1|
+|5|220|8|2|0|0|
+|7|2002|161|31|22|12|
+|11|48620|3560|592|5|5|
+|13|167960|4846|751|0|0|
+|17|1307504|4333|624|0|0|
+|19|3124550|6804|927|0|0|
+|23|14307150|16263|2167|0|0|
+|29|94143280|23955|2911|0|0|
+|31|163011640|3517|466|0|0|
+
+There are 18 affine classes with exactly ten outside a chosen label in this completed prime range. Seven are new relative to t<=9: p3,r8 (5,5,6); p7,r6 (1,1,2,2,2,2,2); and p11,r=6,7,8,9,10, each with ten labels of multiplicity one and the other of multiplicity 2r-10. Thus through t<=10 and p<=31 there are exactly 32 affine classes, still only the original C7,r4 exceptional profile lacking a full cycle. The two remaining t=10 parameter pairs (37,21) and (41,21) have NOT been exhaustively checked; the all-prime ten-index classification is incomplete.
+
+Reproduce the refined sieve and exact completed range:
+
+    g++ -O3 -march=native -std=c++17 sims/concentrated_layer_agent2.cpp -o /tmp/layer
+    python3 sims/concentrated_layer_center_agent2.py /tmp/layer
+
+This is additional author-level partial evidence, not a new original count.
