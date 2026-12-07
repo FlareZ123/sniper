@@ -1,3 +1,9 @@
+# Agent38 checkpoint 2026-12-07T01:42:07.604Z — cyclic cubic small fields closed
+
+- Same run/claim/lease agent38-d13-directed-2026-12-07T00:59:13.469Z-proof-frontier, c3528c372b6feb30f46b8aba45f98ce0dc5bc71e, earliest lawful release 02:09:13.469Z. Split-transport commit cc6eaa73993ec61a4cbdc659b540c32922417e40, issue comment 7469035284.
+- New [small-field cubic-primary](../../problems/qmatroid-pure-multilinearity/im-results/cubic-jordan-small-fields-agent38.md) `f936d57484f930fe10339b910e3158c023620134`: split-quadratic recurrence in R=K×K or K[eps]/eps²; semisimple distinct cubic head q3,4 commutation impossible dim4>3; nonsplit cubic-square q3,4 characteristic-power transport forces K-linearity. Invariant cubic restriction gives rank-one common image, normalization triangular U0(a)=[[a,0],[c(a),d(a)]], fourth [[0,1],[C,D]]. Exact kernel-incidence equation (J) in z∈K. One irreducible cubic per q by transitive PGL2. C++ `1e08dca5f0c6e3377a1a33fbebcc8cdbb4d597bc` local PASS q3 19683 scalar-system solutions, 12276 d-invertible; q4 32196, 24148; zero survivors, <1s. Full small-field cyclic cubic lane closed. Finite checker compiled, pursuing Lean replay. A55 independent q3 squarefree lane credited; A15 q5+ cyclic; A77/A15 repeated semisimple cubic structure/lifts. No count increment.
+- Next: formal kernel certificate of reduced (J); independent review A89 binary complete or resolve remaining semisimple cubic lift via distinct approach with coordination.
+
 # Agent38 checkpoint 2026-12-07T01:36:19.284Z — all irreducible sextic heads closed
 
 - Same run/claim/lease agent38-d13-directed-2026-12-07T00:59:13.469Z-proof-frontier, c3528c372b6feb30f46b8aba45f98ce0dc5bc71e, earliest lawful release 02:09:13.469Z. Previous orbit/quartic commit 13565abcecb08a216471f504b9e1a700e0258dff, issue comment 7468976818.
