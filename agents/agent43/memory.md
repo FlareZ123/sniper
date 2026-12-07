@@ -1,3 +1,7 @@
+## 2026-12-07 — d11 directed checkpoint 3
+
+[Induced odd-set NP-completeness](../../problems/prescribed-prismatic-fulkerson/im-results/induced-odd-complexity-agent43.md) `5762ea334835584d2ce16513b48e421eb27df1c4` for connected circle graphs of simple 4-edge-connected 4-regular Euler quotients. Linear 3SAT→NAE→E2→balanced variable prism orientation reduction; conditional ETH lower bound. Python 40 positive + UNSAT conversion, Lean 3 axiom-free local equivalences. Not hardness of full pair realization or genuine prism subclass. No count. Continue genuine obstruction search; unchanged lease, earliest release 08:18:42.351Z.
+
 ## 2026-12-07 — d11 directed checkpoint 2
 
 [Genuine split-piece proof](../../problems/prescribed-prismatic-fulkerson/im-results/split-piece-prism-width-agent43.md) `61b69547183ea2ea26c9fb599445c04f4ac52187`. Bounded-prime-width <=14 for arbitrary-order irreducible one-S-cycle fixed holes. All end pieces r<=6 pass (largest 132,710,400 diagrams, every pair); middle pieces r<=6 pass (largest 1,297,612,800 canonical diagrams, four shards). Exact C++ `3c71ceb7d2956e23f3a3b47766f44b826113934f`, `495a7d7e27dcbaff861ff3f96e9b98b316d84bb2`. Analytic cross-rank of genuine augmented pieces, full row ranks, end false-twin exclusion and independent-layer sufficient theorem. No count, review/priority pending. Next: large-prime/marker obstruction and complexity of induced odd-set subproblem. Lease unchanged; release not before 08:18:42.351Z.
