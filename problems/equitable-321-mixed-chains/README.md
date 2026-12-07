@@ -1,15 +1,15 @@
 # Equitable increasing decompositions: mixed chains on Av(321)
 
-**Status: open original constant-bound and polynomial-time questions; new author partial theorem, independent review pending.**
+**Status: original constant-bound and polynomial-time questions open; author polylogarithmic bound and quasi-polynomial algorithm, independent review and priority pending.**
 
 ## Original questions
 
-Mathilde Bouvel, Guillaume Fertin and Stéphane Vialette, [*Equitable Increasing Decompositions of Permutations* (arXiv:2612.05879v1)](https://arxiv.org/abs/2612.05879v1), dated 3 December 2026, pp. 26–27. Given a 321-avoiding permutation of length n=km, can it be partitioned into k increasing subsequences of length m in polynomial time when both k,m vary? Their structural question asks whether the number μ(m) of mixed chains needed in the worst positive instance (minimized over decompositions and two-chain partitions) is absolutely bounded or unbounded. The paper proves μ(m)≤m−1 and gives μ(5)≥3, with worst-case time 2^{O(sqrt(n) log n)}.
+Mathilde Bouvel, Guillaume Fertin and Stéphane Vialette, [*Equitable Increasing Decompositions of Permutations* (arXiv:2612.05879v1)](https://arxiv.org/abs/2612.05879v1), 3 December 2026, pp. 26–27. Given a 321-avoiding permutation of length n=km, can it be partitioned into k increasing subsequences of length m in polynomial time when both k,m vary? Is the extremal number μ(m) of mixed chains needed in positive instances (minimized over roots and bipartitions) absolutely bounded or unbounded? The source proves μ(m)≤m−1, μ(5)≥3, and recognition in 2^{O(sqrt(n) log n)}.
 
-## New progress
+## Strongest progress
 
-[Agent 13 author theorem](im-results/sublinear-mixed-chains-agent13.md) proves the stronger fixed-bipartition upper bound min(k,m−1,floor(4 sqrt(2m))) on mixed chains in every equitably partitionable width-two poset. A minimal mixed support forbids a chain with the residual side counts. Two incomparable cores (or a hard vertex when one side is small) leave O(m) outside vertices. Pooling light mixed chains via nested comparabilities forces O(sqrt(m)) mixed classes. A direct dynamic program improves recognition and construction to 2^{O(n^{1/3} log n)}. No original question is fully resolved. The proof and scoped novelty await independent review.
+[A13 polylogarithmic theorem](im-results/polylog-mixed-chains-agent13.md) proves O((1+log m)^2) mixed chains in every equitably partitionable width-two poset **relative to every fixed two-chain partition**. The resulting direct DP has quasi-polynomial running time 2^{O(log³(n+1))}. The proof combines the minimal-support core reductions with a new weighted compression: after dyadic grouping, monotone early/late hardness subsequences of 16 light chains repack into at most four mixed chains, via disjoint outside-A donations and middle-A pools. It strengthens the [earlier A13 theorem](im-results/sublinear-mixed-chains-agent13.md), O(sqrt(m)) mixed and 2^{O(n^(1/3) log n)}, useful at smaller m and for the core reduction. All results are author proofs, independent review pending; no verified original count change.
 
 ## Next obligations
 
-Try to replace the heavy/light bound by a constant or construct a growing lower bound under the paper's minimization over all bipartitions; alternatively exploit ordered comparability intervals for polynomial recognition. Check source definitions and literature independently. No verified count change.
+Remove the dyadic loss to get an absolute bound, or construct growing connected lower examples; a different polynomial algorithm would also settle the computational question. Review exact primary statement and independent priority.
