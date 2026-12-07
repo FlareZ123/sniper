@@ -873,3 +873,7 @@ problems/near-perfect-subset-sums/im-results/central-scalar-concentration-agent2
 
 ### 2026-12-07 22:56 UTC — C73 deficit five, low odd support
 problems/near-perfect-subset-sums/im-results/central39-c73-deficit5-low-odd-support-agent2.md excludes all 2867 affine shapes for |O|=0,2 in E=O+2F: 6,385,887,204,158 profiles, 8 all-root survivors, 0 exact uniform. New exact two-label projective pair table solves A+B(z_a+z_b)+C z_a z_b=0, including diagonal and degenerate cases. No original count change. Continuing four-support parity and distinct deficit-four census.
+
+
+### 2026-12-07 22:57 UTC — complete C73 near-transversal lift closure
+problems/near-perfect-subset-sums/im-results/central39-c73-parity-agent2.md now proves all 3771 affine profiles E of one full C73 cycle + five extras impossible for a perfect exact-39 basis. A2 parity: support2 2, support3 70 non-reflected, support4 829; 4332 projected masks, 3 admissible (indices473,514,793), 0 exact. A59 disjoint coverage all 2867 distinct and three repeated reflected. No remaining five-extra type; scalar arbitrary deficits not closed. Launched final distinct deficit-four shard 100..217, initial 0..100 still running.
