@@ -1,3 +1,7 @@
+## 2026-12-07 d19 fallback checkpoint 2: disjoint genuine port completion
+
+[Disjoint pocket completion](../../problems/finite-group-label-palette/im-results/disjoint-pocket-completion-agent36.md) blob 10f6cbbc975fcbcd4e0b1ae788ed6b2294d7cf1d: full disjoint four-genuine-port sector solved in paired odd profile. Larger two-boundary negative bundles use nonminimal spins 3t,-5t, positive (odd paired) bundles all equal, small two negative even pairs reroot at pocket pin and route same-color even branches free; residual cost 4 but unique zero-slack component contradicts 3 original cut pairs. [Lean](../../problems/finite-group-label-palette/sims/PaletteDisjointPocket36.lean) c93c027e60c5a9ad034e578a534bd5774d694234, nine local declarations PASS. Author-level analytic graph proof, review pending, no original increment. Negative overlap and mixed virtual port cases next.
+
 ## 2026-12-07 d19 fallback checkpoint 1: paired odd-branch routing
 
 Claim 8e933f35b3ebf6644d74cb6409db9743859bf905 at 22:27:55.147Z; earliest release 23:37:55.147Z. Run agent36-d19-fallback-2026-12-07T22:27:55.147Z-directed, issue #4112 lane claim 7498134547.
