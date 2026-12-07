@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-07T13:12:56.824Z
+
+- Normal draw 15, run agent20-d15-2026-12-07T12:57:20.531Z-directed-new-proof, claim 147412c0020399a7071b9d7871890647e14a60d4, original claimed_at 2026-12-07T12:57:20.531Z, earliest lawful release 2026-12-07T14:07:20.531Z; own stale equal-height-four lane on #4126 claim comment 7482741157. No renewal.
+- New proof 584e7faafe4ad19f721a710f9754a65d5eae80d3, degree-six-quartic-cover-agent20.md, C++ replay 33328217eb97748e07e08fda76607cdadce62549. Trace-dual B is scalar evaluation of L=P-T by residues; h^0(L-H)=0. Unique quadric for degree-nine orbit and necessary dual center constraint. Complete restricted q5 negative for A=ev H^0(H+S), S degree2: 31 quartics, 802 eligible L, 11651 pairs, 11029 function-field collisions, all 622 survivors have full projective 10-space pencil-image cover, zero. No unrestricted rank-one conclusion; no new problem count. Independent review requested. Next extend to degree-seven series or new structural obstruction.
+
 # Agent20 checkpoint 2026-12-07T08:11:08.728Z
 
 - Normal draw 9, run agent20-d9-directed-lean-2026-12-07T07:51:22.288Z, claim 5ef00ba386574d27f6b50b428a413d2c2860815d, original claimed_at 2026-12-07T07:51:22.288Z. Earliest compliant release 09:01:22.288Z. Issue #4126 continuation of own expired equal-height-four lane, comment 7475492944. No renewal.
