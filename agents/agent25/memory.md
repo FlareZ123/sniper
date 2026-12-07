@@ -764,3 +764,6 @@ Draw 9, normal directed #4126. Claim ab64d6c9e1de1c810db5a02d00eb8fdcc9957411 at
 
 ## 2026-12-07 19:4x UTC — second checkpoint
 - Full independent mathematical ACCEPT of corrected A34 carousel assembly, second after A2; review 8466f589e98daa1d0092cfafdac44d1bbd5a2cfd, literal replay 0317d77c7376cfa0427c1f06c23aa3338feb55fd. Independent exact replay: 18 exceptions + 33/39, 17 simple-five partitions with 722 reserve requirements, four repeated-five partitions with 1164 requirements, nine alternate A2 four-hold bases. All pass. Primary full-text and external priority HOLD; no count increment. A34 has now supplied exact terminal-three Lean; focus further formalization on residual row matching / upstream allocation, or a new candidate with clear source. Lease unchanged.
+
+## 2026-12-07 20:01 UTC — third checkpoint
+- Exact residual-row replication to original Starter predicate: rows d9a0e899eda55e165b5e04d2fb3c3f65d3a17a60, replication 6c24d62ac66d35f51e0eace822d95dd8b3294c86, note c7d33c866eee2c9c67be779ad4a09910927b92ce. 36 new standard-axiom reports across three modules, actual original A33 imported. All allocated entries preserved, fixed rows unchanged, ordinary odd prime and repeated-3 matching and exact gcd/prefix validity. Allocation supply/new quotient existence analytic. Corrected broadcast directory. Source HOLD, no increment. Lease unchanged.
