@@ -1,0 +1,219 @@
+import Std
+
+/-! Independent rank-lattice lemmas for the C55 extension. The geometric
+and cardinality arguments are in the accompanying manuscript, not assumed
+here to be end-to-end formalized. -/
+namespace C55FieldExtension101
+
+structure RankSpace (S : Type) where
+  le : S -> S -> Prop
+  dim : S -> Nat
+  rank : S -> Nat
+  join : S -> S -> S
+  meet : S -> S -> S
+  perp : S -> S
+  top : S
+  bot : S
+  refl : forall a, le a a
+  trans : forall a b c, le a b -> le b c -> le a c
+  antisymm : forall a b, le a b -> le b a -> a = b
+  dimMono : forall a b, le a b -> dim a <= dim b
+  dimStrict : forall a b, le a b -> dim a = dim b -> a = b
+  rankMono : forall a b, le a b -> rank a <= rank b
+  rankBound : forall a, rank a <= dim a
+  growth : forall a b, le a b -> rank b + dim a <= rank a + dim b
+  submod : forall a b, rank (join a b) + rank (meet a b) <= rank a + rank b
+  modular : forall a b, dim (join a b) + dim (meet a b) = dim a + dim b
+  joinL : forall a b, le a (join a b)
+  joinR : forall a b, le b (join a b)
+  joinLeast : forall a b c, le a c -> le b c -> le (join a b) c
+  meetL : forall a b, le (meet a b) a
+  meetR : forall a b, le (meet a b) b
+  meetGreatest : forall a b c, le c a -> le c b -> le c (meet a b)
+  topGreatest : forall a, le a top
+  botLeast : forall a, le bot a
+  botDim : dim bot = 0
+
+variable {S : Type} (M : RankSpace S)
+
+def Indep (a : S) : Prop := M.rank a = M.dim a
+
+def Circuit (a : S) : Prop := M.rank a < M.dim a /\
+  forall b, M.le b a -> b ≠ a -> Indep M b
+
+def Cocircuit (a : S) : Prop := M.rank (M.perp a) < M.rank M.top /\
+  forall b, M.le b a -> b ≠ a -> M.rank (M.perp b) = M.rank M.top
+
+def NoOne : Prop := forall c d, Circuit M c -> Cocircuit M d ->
+  M.dim (M.meet c d) ≠ 1
+
+def Related (x y : S) : Prop := x = y \/
+  exists c, Circuit M c /\ M.le x c /\ M.le y c
+
+def C55 : Prop := NoOne M -> forall x y z,
+  M.dim x = 1 -> M.dim y = 1 -> M.dim z = 1 ->
+  Related M x y -> Related M y z -> Related M x z
+
+def Flat (f : S) : Prop := forall a, M.le f a -> M.rank f = M.rank a -> f = a
+
+def Nullity (a : S) : Nat := M.dim a - M.rank a
+
+theorem nullity_mono {a b : S} (h : M.le a b) : Nullity M a <= Nullity M b := by
+  have hg := M.growth a b h
+  have ha := M.rankBound a
+  have hb := M.rankBound b
+  unfold Nullity
+  omega
+
+theorem independent_down {a b : S} (h : M.le a b) (hb : Indep M b) : Indep M a := by
+  have hg := M.growth a b h
+  have ha := M.rankBound a
+  unfold Indep at *
+  omega
+
+theorem circuit_not_independent {a : S} (h : Circuit M a) : Not (Indep M a) := by
+  intro hi
+  have hd := h.1
+  unfold Indep at hi
+  omega
+
+-- A nullity-one space cannot contain two distinct circuits.
+theorem unique_circuit_nullity_one {x c d : S}
+    (hx : Nullity M x = 1) (hc : Circuit M c) (hd : Circuit M d)
+    (hcx : M.le c x) (hdx : M.le d x) : c = d := by
+  classical
+  by_cases he : c = d
+  · exact he
+  · exfalso
+    have hne := he
+    have hmc : M.meet c d ≠ c := by
+      intro h
+      have hl := M.meetR c d
+      rw [h] at hl
+      exact circuit_not_independent M hc (hd.2 c hl hne)
+    have hi := hc.2 (M.meet c d) (M.meetL c d) hmc
+    have hs := M.submod c d
+    have hm := M.modular c d
+    have hj := nullity_mono M (M.joinLeast c d x hcx hdx)
+    have hc' := hc.1
+    have hd' := hd.1
+    have hr := M.rankBound (M.join c d)
+    unfold Indep at hi
+    unfold Nullity at hx hj
+    omega
+
+-- If all circuits of X are in Z, and I is an independent rank-basis
+-- of Z, adjoining a complement J of Z cannot create a circuit.
+theorem cyclic_core_rank {x z i j : S}
+    (hzx : M.le z x) (hiz : M.le i z) (hjx : M.le j x)
+    (hi : Indep M i) (hbi : M.dim i = M.rank z)
+    (hjz : M.meet z j = M.bot) (hjxz : M.join z j = x)
+    (hij : M.meet (M.join i j) z = i)
+    (hcore : forall c, Circuit M c -> M.le c x -> M.le c z)
+    (hex : forall a, M.rank a < M.dim a -> exists c, Circuit M c /\ M.le c a) :
+    M.rank x + M.dim z = M.rank z + M.dim x := by
+  classical
+  have hl := M.joinLeast i j x (M.trans i z x hiz hzx) hjx
+  have hmeet : M.meet i j = M.bot := by
+    have h := M.meetGreatest z j (M.meet i j)
+      (M.trans (M.meet i j) i z (M.meetL i j) hiz) (M.meetR i j)
+    rw [hjz] at h
+    exact M.antisymm _ _ h (M.botLeast _)
+  have hinds : Indep M (M.join i j) := by
+    by_cases hn : Indep M (M.join i j)
+    · exact hn
+    · exfalso
+      unfold Indep at hn
+      have hb := M.rankBound (M.join i j)
+      obtain ⟨c, hc, hcl⟩ := hex (M.join i j) (by omega)
+      have hcz := hcore c hc (M.trans c _ x hcl hl)
+      have hci := M.meetGreatest (M.join i j) z c hcl hcz
+      rw [hij] at hci
+      exact circuit_not_independent M hc (independent_down M hci hi)
+  have hdim := M.modular z j
+  rw [hjxz, hjz, M.botDim] at hdim
+  have hdim' := M.modular i j
+  rw [hmeet, M.botDim] at hdim'
+  have hg := M.growth z x hzx
+  have hr := M.rankMono (M.join i j) x hl
+  unfold Indep at hinds
+  omega
+
+-- The cyclic-core rank formula forces a large rank-one quotient flat
+-- to be generated by F and its cyclic core.
+theorem large_quotient_generated {f g z : S}
+    (hf : Flat M f) (hfg : M.le f g) (hzg : M.le z g)
+    (hr : M.rank g = M.rank f + 1)
+    (hd : M.dim f + 2 <= M.dim g)
+    (hcore : forall y, M.le z y -> M.le y g ->
+      M.rank y + M.dim g = M.rank g + M.dim y)
+    (hhyper : forall w, M.le w g -> w ≠ g ->
+      exists y, M.le w y /\ M.le y g /\ M.dim y + 1 = M.dim g) :
+    M.join f z = g := by
+  classical
+  by_cases hn : M.join f z = g
+  · exact hn
+  · exfalso
+    obtain ⟨y, hwy, hyg, hdy⟩ := hhyper _ (M.joinLeast f z g hfg hzg) hn
+    have hfy := M.trans f (M.join f z) y (M.joinL f z) hwy
+    have hzy := M.trans z (M.join f z) y (M.joinR f z) hwy
+    have hry := hcore y hzy hyg
+    have he : M.rank f = M.rank y := by omega
+    have hy := hf y hfy he
+    have hh := congrArg M.dim hy
+    omega
+
+-- General circuit-hole bound, stated without relying on a choice of field.
+theorem hole_bound {t s : S} (_hts : M.le t s) (d : Nat)
+    (hmin : forall c, Circuit M c -> M.le c s -> d <= M.dim c)
+    (havoid : forall c, Circuit M c -> M.le c s -> M.dim (M.meet c t) = 0)
+    (hchoose : M.dim t > M.rank s + 1 - d -> M.rank s < M.dim s ->
+      exists y, M.le y s /\ M.rank s < M.dim y /\
+        forall c, M.le c y -> d <= M.dim c -> 0 < M.dim (M.meet c t))
+    (hex : forall a, M.rank a < M.dim a -> exists c, Circuit M c /\ M.le c a)
+    (hdep : M.rank s < M.dim s) :
+    M.dim t <= M.rank s + 1 - d := by
+  classical
+  by_cases hn : M.dim t <= M.rank s + 1 - d
+  · exact hn
+  · exfalso
+    have hgt : M.dim t > M.rank s + 1 - d := by omega
+    obtain ⟨y, hys, hy, hdim⟩ := hchoose hgt hdep
+    have hry := M.rankMono y s hys
+    obtain ⟨c, hc, hcy⟩ := hex y (by omega)
+    have hcs := M.trans c y s hcy hys
+    have h0 := havoid c hc hcs
+    have hpos := hdim c hcy (hmin c hc hcs)
+    omega
+
+-- The two counts in the rank-one partition argument differ by the
+-- number of blocks. This avoids any assumption of a uniform block size.
+theorem finite_partition_one (blocks a q : Nat)
+    (hq : 1 < q) (ha : 1 <= a)
+    (s : Nat) (hout : (q - 1) * s = (q - 1) * a)
+    (hin : s - blocks = a - 1) (hbs : blocks <= s) : blocks = 1 := by
+  have hp : 0 < q - 1 := by omega
+  have he : s = a := Nat.eq_of_mul_eq_mul_left hp hout
+  omega
+
+-- Classification-to-original statement, both point restrictions explicit.
+theorem c55_of_partition_or_trivial
+    (h : NoOne M ->
+      (forall x y, M.dim x = 1 -> M.dim y = 1 -> Related M x y) \/
+      (forall x y, M.dim x = 1 -> M.dim y = 1 -> Related M x y -> x = y) \/
+      (exists label : S -> S, forall x y, M.dim x = 1 -> M.dim y = 1 ->
+        (Related M x y <-> label x = label y))) : C55 M := by
+  intro hn x y z hx hy hz hxy hyz
+  rcases h hn with hu | he | ⟨l, hl⟩
+  · exact hu x z hx hz
+  · exact Or.inl ((he x y hx hy hxy).trans (he y z hy hz hyz))
+  · exact (hl x z hx hz).2 (((hl x y hx hy).1 hxy).trans ((hl y z hy hz).1 hyz))
+
+#print axioms nullity_mono
+#print axioms unique_circuit_nullity_one
+#print axioms cyclic_core_rank
+#print axioms large_quotient_generated
+#print axioms hole_bound
+#print axioms finite_partition_one
+#print axioms c55_of_partition_or_trivial
+end C55FieldExtension101
