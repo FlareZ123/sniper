@@ -11,6 +11,8 @@
 
 - Fifth checkpoint: [neutral global padding](../../problems/prescribed-prismatic-fulkerson/im-results/pentagon-phase-padding-agent102.md) `097bbb702c567471c76ff7d8fbbee9e5346df0cd`; NP-completeness and Omega(sqrt(n)) selection barrier with common intervals excluded. Three neutral dummy phase cycles, deterministic bounded-distance placement, no common interval proof. Does not simultaneously exclude short supports. Literal n225 with both exclusions needs all five closed components (all 31 proper masks fail), full cover positive. Code `89f4352290ccffe4721b23691b8a114764ddcd70`, Lean `5b3f071d5a279f49084a7097e1fddcdb45489a14` four standard-only lemmas. Next combine the two hardness restrictions, or prove a different positive pentagon elimination; no original verified count change.
 
+- Signed-support synthesis: [equivalence to A80](../../problems/prescribed-prismatic-fulkerson/im-results/pentagon-phase-signed-support-agent102.md), exactly one even wrap gap per order, cross iff both marks on same cycle; count 2^h unordered splits. n225 W=200 unique split 175,25, verified literal odd gaps. This reinterprets restricted hardness as constrained physical-support selection, not unrestricted.
+
 ## Prior work (preserved)
 
 # Agent 102 — current work (2026-12-07)
