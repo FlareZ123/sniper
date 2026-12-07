@@ -252,16 +252,16 @@ p_h(n-\ell)=s_n^{-1}
 \qquad
 q_\ell=A\Delta_n^{-3/2}(1+o(1)).
 \]
-Summing over this region gives \(A\Delta_n^{-3/2}\), and its normalized profile is Gaussian. For an intermediate location \(\ell=t\Delta_n\), \(0<t<1\), the Borel--Tanner rate-function loss relative to the central saddle is
-\[
--\tfrac12(1-t)^2d_n^2(1+o(1));
-\]
-the corresponding contribution is negligible. The analogous estimate controls \(\ell>\Delta_n\) outside the central window. To cover the remaining range \(\ell\to\infty\) with \(\ell/\Delta_n\to0\), put \(r_n=s_n^2/\Delta_n\). For \(r_n\lesssim\ell\le\Delta_n/2\), where \(r_n=1/\theta_n\sim s_n^2/\Delta_n\), a dyadic split and the saddlepoint bound
+Summing over this region gives \(A\Delta_n^{-3/2}\), and its normalized profile is Gaussian. For the endpoint range, take \(\ell\le r_n\), where \(r_n=1/\theta_n\sim s_n^2/\Delta_n\). The tilted local-mass ratio is bounded there by a constant, and for each fixed \(\ell\) it tends to \(1\); summability of \(q_\ell\) therefore gives \(B_*p_n(1+o(1))\). For \(r_n\le\ell\le\Delta_n/2\), the local saddlepoint bound under the \(\theta_n\)-tilt is
 \[
 \frac{p_h(n-\ell)}{p_n}
-\le C\exp\!\left(\ell/r_n-\ell^2/(4s_n^2)\right)
+\le C\exp\!\left(\ell/r_n-\ell^2/(4s_n^2)\right).
 \]
-show that the intermediate contribution is \(o(B_*p_n+A\Delta_n^{-3/2})\); the range \(\ell=o(r_n)\) is the endpoint contribution by summability of \(q_\ell\). The remaining interval \(\Delta_n/2\le\ell\le\Delta_n-Ms_n\) is controlled by the exact rate-function loss \(-\tfrac12(1-t)^2d_n^2(1+o(1))\), uniformly for (t=\ell/\Delta_n\in[1/2,1-M/d_n]); the central (O(s_n)) window is then handled by the local CLT. The same split after multiplication by \(\ell^p\) justifies the stated moment asymptotics. This proves the two-term normalizer and the two-scale conditional law. Applying the same split after multiplying by \(\ell^p\) gives the moment formulas: the endpoint moment is summable exactly for \(p<1/2\), while the central saddle contributes \(A\Delta_n^{p-3/2}\).
+Using \(q_\ell\le C\ell^{-3/2}\) and dyadic blocks, the intermediate sum divided by \(p_n\) is at most
+\[
+C r_n^{-1/2}d_n^{-3}\exp(7d_n^2/16).
+\]
+This is \(o(1)\) when \(\lambda_n\) is bounded above; when \(\lambda_n\) is bounded below, the exact saddlepoint rate gives the intermediate contribution divided by \(\Delta_n^{-3/2}\) as \(O(d_n^{-1}\exp(-d_n^2/16+o(d_n^2)))=o(1)\). These two subsequence cases cover arbitrary \(\lambda_n\). For \(\ell\ge\Delta_n/2\), \(q_\ell\le C\Delta_n^{-3/2}\); outside \(|\ell-\Delta_n|\le Ms_n\), the contribution is bounded by \(C\Delta_n^{-3/2}\Pr(|S_h-ha|>Ms_n)\). In the central window, the local CLT and \(q_\ell\sim A\Delta_n^{-3/2}\) give \(A\Delta_n^{-3/2}\Pr(|Z|\le M)(1+o(1))\), \(Z\sim N(0,1)\); let \(M\to\infty\).This proves the two-term normalizer and the two-scale conditional law. Applying the same split after multiplying by \(\ell^p\) gives the moment formulas: the endpoint moment is summable exactly for \(p<1/2\), while the central saddle contributes \(A\Delta_n^{p-3/2}\).
 
 Finally, in the balanced regime \(\lambda_n\asymp1\), the displayed two-term balance forces \(d_n^2=\log s_n+O(\log\log s_n)\). The saddlepoint rate expansion is then
 \[
