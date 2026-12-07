@@ -217,6 +217,25 @@ class PublishIntegrationTest(unittest.TestCase):
                     self.assertEqual(len(pushes), 1)
                     self.assertEqual(git(remote, 'rev-parse', 'main'), raced[0])
                     self.assertNotIn('PUBLISHED', output)
+                    if race == 'dependency':
+                        report = [json.loads(line.split(' ', 1)[1]) for line in output.splitlines()
+                                  if line.startswith('CHECKPOINT_CONFLICT ')]
+                        entries = [json.loads(line.split(' ', 1)[1]) for line in output.splitlines()
+                                   if line.startswith('CHECKPOINT_CONFLICT_ENTRY ')]
+                        self.assertEqual(len(report), 1)
+                        self.assertEqual(report[0]['parent'], base)
+                        self.assertEqual(report[0]['prepared'], prepared)
+                        self.assertEqual(report[0]['live'], raced[0])
+                        self.assertTrue(report[0]['guard_still_fails'])
+                        self.assertEqual(report[0]['leaf_changes'], 1)
+                        self.assertEqual(len(entries), 1)
+                        item = entries[0]
+                        path = 'problems/x/proof.md'
+                        self.assertEqual(item['path'], path)
+                        self.assertEqual(item['parent']['sha'], git(author, 'rev-parse', base + ':' + path))
+                        self.assertEqual(item['live']['sha'], git(author, 'rev-parse', raced[0] + ':' + path))
+                        self.assertEqual(item['prepared']['sha'], git(author, 'rev-parse', prepared + ':' + path))
+                        self.assertEqual(item['relation'], 'different-at-path' if overlap_guards else 'unchanged-at-path')
                     return
                 self.assertEqual(len(pushes), 2)
                 concurrent = raced[0]
@@ -251,6 +270,74 @@ class PublishIntegrationTest(unittest.TestCase):
                 self.assertEqual(ledger.count('entry-new'), 1)
             self.assertEqual(git(remote, 'show', head + ':agents/agent1/.lease.json'), json.dumps(lease))
             self.assertNotEqual(base, head)
+
+
+class ConflictReportTest(unittest.TestCase):
+    def test_literal_bounded_conflict(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = os.getcwd()
+            try:
+                os.chdir(tmp)
+                def git(*args):
+                    return subprocess.check_output(['git', *args], stderr=subprocess.PIPE).decode().strip()
+                def put(name, data):
+                    path = Path(name)
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(data)
+                def commit(msg):
+                    git('add', '-A')
+                    git('commit', '-qm', msg)
+                    return git('rev-parse', 'HEAD')
+                git('init', '-b', 'main')
+                git('config', 'user.name', 'Test')
+                git('config', 'user.email', 'test@example.invalid')
+                for name in ('change', 'delete', 'equal', 'literal[1]', 'mode'):
+                    put('problems/x/' + name + '.md', 'original')
+                parent = commit('base')
+                git('switch', '-c', 'prepared')
+                put('problems/x/change.md', 'prepared')
+                put('problems/x/equal.md', 'same')
+                prepared = commit('prepared')
+                git('switch', 'main')
+                put('problems/x/change.md', 'live')
+                Path('problems/x/delete.md').unlink()
+                put('problems/x/equal.md', 'same')
+                put('problems/x/literal[1].md', 'live')
+                put('problems/x/added\n::error::not-a-command.md', 'added')
+                Path('problems/x/mode.md').chmod(0o755)
+                for i in range(20):
+                    put(f'problems/x/z{i:02}.md', 'new')
+                put('problems/y/outside.md', 'outside')
+                live = commit('live')
+                buffer = io.StringIO()
+                with contextlib.redirect_stdout(buffer), self.assertRaisesRegex(ValueError, 'guard remains'):
+                    p.checked_conflict(False, 'guard remains', 'problems/x', live, (parent, prepared))
+                lines = buffer.getvalue().splitlines()
+                header = json.loads(lines[0].split(' ', 1)[1])
+                self.assertEqual(header['leaf_changes'], 26)
+                self.assertEqual(header['shown'], 12)
+                self.assertTrue(header['guard_still_fails'])
+                rows = {r['path']: r for r in (json.loads(line.split(' ', 1)[1]) for line in lines[1:])}
+                self.assertEqual(len(rows), 12)
+                self.assertEqual(rows['problems/x/change.md']['relation'], 'different-at-path')
+                self.assertEqual(rows['problems/x/equal.md']['relation'], 'same-as-prepared-at-path')
+                self.assertIsNone(rows['problems/x/delete.md']['live'])
+                self.assertEqual(rows['problems/x/literal[1].md']['prepared']['sha'],
+                                 git('rev-parse', prepared + ':problems/x/literal[1].md'))
+                self.assertEqual(rows['problems/x/mode.md']['live']['mode'], '100755')
+                self.assertIsNone(rows['problems/x/added\n::error::not-a-command.md']['parent'])
+                self.assertTrue(all(line.startswith('CHECKPOINT_CONFLICT') for line in lines))
+                self.assertEqual(git('rev-parse', 'HEAD'), live)
+                self.assertEqual(git('status', '--porcelain'), '')
+            finally:
+                os.chdir(cwd)
+
+    def test_diagnostic_failure_does_not_change_guard(self):
+        with mock.patch.object(p, 'report_dependency_conflict', side_effect=RuntimeError('test')), contextlib.redirect_stdout(io.StringIO()) as buffer:
+            with self.assertRaisesRegex(ValueError, '^original guard    unittest.main()
+):
+                p.checked_conflict(False, 'original guard', 'problems/x', 'live', ('parent', 'prepared'))
+            self.assertIn('CHECKPOINT_CONFLICT_UNAVAILABLE RuntimeError', buffer.getvalue())
 
 
 if __name__ == '__main__':

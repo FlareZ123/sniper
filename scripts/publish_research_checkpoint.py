@@ -683,17 +683,61 @@ def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion
     return specs, guards
 
 
-def build_tree(head, specs, guards):
+def report_dependency_conflict(parent, prepared, head, path):
+    """Print at most 12 literal leaf changes; never authorize guard replay."""
+    parts = git("--literal-pathspecs", "diff-tree", "--no-commit-id", "-r", "--raw",
+                "--no-abbrev", "--no-renames", "-z", parent, head, "--", path).stdout.split(b"\0")
+    if parts.pop() != b"" or len(parts) % 2:
+        raise ValueError("Malformed conflict delta")
+    count = len(parts) // 2
+    limit = 12
+    print("CHECKPOINT_CONFLICT " + json.dumps({"path": path, "parent": parent,
+          "prepared": prepared, "live": head, "leaf_changes": count,
+          "shown": min(count, limit), "guard_still_fails": True}), flush=True)
+    def entry(mode, sha):
+        return None if mode == "000000" else {"mode": mode, "sha": sha}
+    for i in range(0, min(len(parts), 2 * limit), 2):
+        oldmode, newmode, oldsha, newsha, status = parts[i].decode("ascii").removeprefix(":").split()
+        name = parts[i+1].decode("utf-8", errors="surrogateescape")
+        old, live = entry(oldmode, oldsha), entry(newmode, newsha)
+        raw = git("--literal-pathspecs", "ls-tree", "-z", "--full-tree", prepared, "--", name).stdout
+        intended = None
+        if raw:
+            header, sep, matched = raw[:-1].partition(b"\t")
+            if not sep or matched != parts[i+1] or not raw.endswith(b"\0") or raw.count(b"\0") != 1:
+                raise ValueError("Ambiguous prepared conflict entry")
+            pmode, _, psha = header.decode("ascii").split()
+            intended = entry(pmode, psha)
+        relation = ("unchanged-at-path" if old == intended else
+                    "same-as-prepared-at-path" if live == intended else "different-at-path")
+        print("CHECKPOINT_CONFLICT_ENTRY " + json.dumps({"path": name, "status": status,
+              "parent": old, "live": live, "prepared": intended, "relation": relation}), flush=True)
+
+
+def checked_conflict(ok, message, path, head, diagnostic_revisions):
+    if not ok and diagnostic_revisions is not None:
+        try:
+            report_dependency_conflict(*diagnostic_revisions, head, path)
+        except Exception as exc:
+            # Diagnostic failure must not mask or weaken the original guard.
+            print("CHECKPOINT_CONFLICT_UNAVAILABLE " + type(exc).__name__, flush=True)
+    require(ok, message)
+
+
+def build_tree(head, specs, guards, *, diagnostic_revisions=None):
     for path, expected in guards.items():
         current = obj(head, path)
-        require(current == expected,
-                f"Read dependency changed: {path} (expected {expected}, live {current}, at {head})")
+        checked_conflict(current == expected,
+                         f"Read dependency changed: {path} (expected {expected}, live {current}, at {head})",
+                         path, head, diagnostic_revisions)
     staged = {}
     git("read-tree", head)
     for path, (old, new, m0, m1, hunks) in specs.items():
-        require(mode(head, path) == m0, "File mode or presence changed: " + path)
+        checked_conflict(mode(head, path) == m0, "File mode or presence changed: " + path,
+                         path, head, diagnostic_revisions)
         if hunks is None:
-            require(obj(head, path) == old, "Related file changed: " + path)
+            checked_conflict(obj(head, path) == old, "Related file changed: " + path,
+                             path, head, diagnostic_revisions)
             if path == "problems/README.md":
                 record_lines(git("cat-file", "blob", new).stdout, path)
         else:
@@ -784,7 +828,7 @@ def main():
         print("CHECKING_MAIN", head, "PREPARED_PARENT", parent, flush=True)
         check_lease(head, agent, lease)
         require(all(obj(head, p) == s for p, s in trusted_blobs.items()), "Publication infrastructure changed")
-        tree = build_tree(head, specs, guards)
+        tree = build_tree(head, specs, guards, diagnostic_revisions=(parent, prepared))
         commit = out("commit-tree", tree, "-p", head, "-m", message)
         print("PREPARED", commit, "against", head, flush=True)
         push = git("push", "--porcelain", "origin", commit + ":refs/heads/main", check=False)
