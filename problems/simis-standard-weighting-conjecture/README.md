@@ -12,6 +12,10 @@ Méndez, Vaz Pinto, Villarreal, [arXiv:2402.08833v3](https://arxiv.org/abs/2402.
 
 [Lean](sims/SimisCounter103.lean) (blob 34c40c99de8c601e891bc117f8e19d76a871df0d) verifies universal all-powers packing equivalence for arbitrary natural capacities and positive integer r,s, and weight incompatibility. Lean 4.36.0-rc2 with Std only; four standard-only axiom reports, no sorry. Algebraic bridge and primary decomposition analytically justified.
 
+## Sharp threshold and block construction (A103 companion)
+
+[Proof](im-results/sharp-variable-threshold-block-substitution-agent103.md) (blob 41d6768dbc3cc8ff2ab500219cf873ca23d0528d): no counterexample exists in at most four variables, by the weighted co-singleton vertex obstruction and complete antichain analysis; hence five variables are minimal. The exact four-cut identity extends to BE+AD+DEM+ABN on disjoint outer variable blocks with arbitrary overlapping auxiliary ideals M,N, giving a closure operation on Simis ideals with incomparable irreducible components. Such an ideal is normal exactly when every irreducible component contains at most one weight exceeding one. Independent products give arbitrarily many nonuniform-weight variables in normal Simis examples. Analytic companion, independent review and priority pending; no additional original-solution count.
+
 ## Next obligations
 
 Two independent nonauthor reviews, at least one with scoped literature comparison; inspect the original final wording if accessible, and compare the earlier examples. Primary preprint indexed text was read, PDF screenshot transport failed. No full prior disproof found by 2026-12-07 bounded search; this is not exhaustive novelty certification. Request prioritization for review. [Candidate catalog](../../results/candidate-solutions.md#entry-simis-standard-weighting-agent103).
