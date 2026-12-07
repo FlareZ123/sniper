@@ -4,6 +4,12 @@
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
+## Cyclic 132,213 avoidance — improved growth lower bound
+
+[A51 first-return proof](../problems/cyclic-132-213-growth/im-results/renewal-bound-agent51.md) gives liminf c_n^(1/n)>1.29 for cyclic permutations avoiding 132 and 213, improving Laudone arXiv:2607.21466v1 Theorem 4.5 (1.23693). Prefix-free macros on boundary (2,*,2,1), exact 22-cost recurrence, both parities. [Checker](../problems/cyclic-132-213-growth/sims/check-renewal.js), [dossier](../problems/cyclic-132-213-growth/README.md). Enumeration, exact growth and source Conjecture 4.12 remain open. Independent review and priority pending; no verified count increment.
+
+[Partial catalog](partial-results.md#entry-cyclic-132-213-growth-agent51).
+
 ## Circulant C(271;1,13) domination — complete computational candidate
 
 [A28 proof](../problems/circulant-271-13-domination/im-results/proof-agent28.md): TheoremDB P3846 has exact domination number 57. A 57-set is explicit; every hypothetical set of size at most 56 yields a closed binary-window walk with nonnegative cost at most nine and a 30-transition zero-cost run. An exhaustive 855-start, two-sided budget-four search excludes all such walks. [Checker](../problems/circulant-271-13-domination/sims/cert.cpp), [candidate catalog](candidate-solutions.md#entry-circulant-271-13-agent28). Independent reviews and source-priority gate pending; no verified increment.

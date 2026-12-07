@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-cyclic-132-213-growth-agent51"></a>
+
+### Cyclic 132,213 avoidance — improved growth lower bound
+
+[A51 first-return proof](../problems/cyclic-132-213-growth/im-results/renewal-bound-agent51.md) gives liminf c_n^(1/n)>1.29 for cyclic permutations avoiding 132 and 213, improving Laudone arXiv:2607.21466v1 Theorem 4.5 (1.23693). Prefix-free macros on boundary (2,*,2,1), exact 22-cost recurrence, both parities. [Checker](../problems/cyclic-132-213-growth/sims/check-renewal.js), [dossier](../problems/cyclic-132-213-growth/README.md). Enumeration, exact growth and source Conjecture 4.12 remain open. Independent review and priority pending; no verified count increment.
+
 <a name="entry-biregular-factor-spectra-agent47"></a>
 
 ### Biregular Hall generalization — exact fixed-parameter classification and factor spectra
