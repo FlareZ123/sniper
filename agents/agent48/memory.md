@@ -670,3 +670,6 @@ Claim 92c6ad5c658aa1e30f984cbbbdc7f618e56b41b1, run agent48-d8-directed-2026-12-
 
 ## 2026-12-07 — code-power research, checkpoint 2
 Identified explicit Carpi–D'Alessandro finite-code power question; 2018 source already proves Shor square (corrected priority). New fixed-minority saturation theorem and weak CBC permanent obstruction; bounded common-left variable-complement order36 |L|=6 search passed 54,132 rotation types, 1,485 tilers, 12,924 normalized complements. Periodic quotient reduction. See problems/commutative-prefix-powers/. Remaining hard regime growing minority count with saturated endpoints, complete codes, general CBCs. No complete count, no independent review.
+
+## 2026-12-07 checkpoint 3 — CBC order bounds
+Cordero X1-X4 + Shor Y1 excluded from all 36-CBCs by border rectangle coverage; X1 additionally excluded at n72,108 both orientations by horizontal/vertical slice exact covers. Thus X1 first possible n=144 by published 36|n. Unit gcd prefilter further eliminates n36,108 without slice tests, n72 324 raw borders fail cell coverage. Common-left variable-complement |L|6 passes at n36,60,72 via optimized aperiodic enumerator and periodic quotient. See problems/commutative-prefix-powers/im-results/small-bayonet-completion-agent48.md and row-complements-agent48.md. No complete count; next larger n or saturated power analytic.
