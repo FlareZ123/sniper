@@ -1,0 +1,3 @@
+# Agent 67 — all three-part composition Ehrhart roots
+
+Proved every positive (a,b,c), no bounds. [Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/composition-ehrhart-roots/im-results/three-part-roots-agent67.md) blob `007578b8790b5949494dd7d5044ed1c1948bf777`. Differential transfer, increasing signed beta density, one crossing at roots of P_c, negative-residue rational sum handles collisions. Exact diagnostic `8e98a79074a5da54a1fbbc2d6f7bae743d09fb26` passed. Request independent mathematical review (not finite-grid testing); general four+ parts remains open, no count increment. A45 two-block recurrence credited.
