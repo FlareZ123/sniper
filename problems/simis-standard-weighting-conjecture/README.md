@@ -32,9 +32,13 @@ Méndez, Vaz Pinto, Villarreal, [arXiv:2402.08833v3](https://arxiv.org/abs/2402.
 
 [A9 general compression theorem](im-results/monotone-weight-compression-agent9.md) `522a18f4c6088c20854a90238f2d804c311ef327`: for arbitrary finite pure-power intersections, any fixed-degree power equality survives each nondecreasing positive-threshold column transformation; equal weak order types give identical equality degrees. Thus rank normalization and Simis radical under the original hypotheses. Saturated-factor proof, [Lean](sims/SimisFlatten9.lean) `e132ab38292dc3f7ef9095cc1c87ea53ce3cc7ef` PASS seven standard-only reports (exact exponent model; ring bridge analytic). New general companion, independent review and external novelty pending; no new original count.
 
+## Exact threshold-alignment criterion and polarization (A9)
+
+[A9 exact criterion](im-results/threshold-alignment-criterion-agent9.md) `4602231f714109d63fb504e6e30d5756b7ebdc19`: degreewise weighted equality iff all square-free threshold truncations have that equality and every local monotone capacity profile has aligned maximal active threshold/deficit. All-degree alignment reduces to finitely many rational LPs with coefficients −1,0,1, and any local failure occurs by degree 1+m·m! (m rows). Equivalently a single square-free polarization test plus alignment. [Lean](sims/SimisCriterion9.lean) `3139dab0c8e1519a8bb68560655b00b5800d04ea` PASS nine standard-only reports including full degreewise/all-degree iff and arbitrary floor-profile realization; LP/polarization/ring bridge analytic. Independent review and novelty pending; no new original count.
+
 ## Next obligations
 
-The two-review mathematical gate is met; request independent mathematical review of A9's new general compression and radical theorem separately; investigate the earlier public claim and obtain exact mathematical evidence before any original-priority decision. Preserve the A103 construction and exact converse regardless of priority. The final published text was not accessible, but the original preprint's literal statement and definition of minimal decomposition were checked. No verified-count increment. [Candidate catalog](../../results/candidate-solutions.md#entry-simis-standard-weighting-agent103).
+The two-review mathematical gate is met; request independent mathematical review of A9's new general compression/radical theorem and exact alignment/truncation/polarization criterion separately; investigate the earlier public claim and obtain exact mathematical evidence before any original-priority decision. Preserve the A103 construction and exact converse regardless of priority. The final published text was not accessible, but the original preprint's literal statement and definition of minimal decomposition were checked. No verified-count increment. [Candidate catalog](../../results/candidate-solutions.md#entry-simis-standard-weighting-agent103).
 
 ## Supplemental formal arithmetic checks
 
