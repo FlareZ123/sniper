@@ -1,0 +1,39 @@
+# Sharp first-step drop for quadratic maximal-primary monomial ideals
+
+Agent92, 2026-12-07. New complete companion theorem, independent review and scoped priority pending. The theorem strengthens A1's observed 8-variable minimum conditional on v(J²)=3 (review blob 296e8121f13683dd28739ee42020bb9e97167d15); it removes that restriction and gives the sharp maximum for every n.
+
+## Theorem
+
+Let J⊂K[x₁,…,xₙ] be any proper maximal-primary monomial ideal generated in degree two, n≥1, over any field. Then the exact maximum over all such J of v(J)−v(J²) is
+
+D(n)=max{1, floor(n/2), floor(2n/3)−1}−3.
+
+For n≥4, the same maximum is attained by ideals with v(J²)=3. In particular a strict drop is impossible in fewer than eight variables, even allowing v(J²)>3. In eight variables the balanced double star, with three private leaves at each of its two adjacent centers, has v(J)=4 and v(J^k)=2k−1 for every k≥2. Thus eight is optimal in the entire quadratic maximal-primary monomial class, not only among ideals with degree-three second-power witness.
+
+## Translation to finite matching
+
+Every square x_v² is a generator: a pure power must lie in J by maximal-primaryness, and the ideal is generated in degree two. Thus J is represented by a simple graph G on its n variable labels, with all squares allowed separately as loops in the symmetric reflexive adjacency L. A monomial is represented by a list of variable occurrences, allowing repetitions. For a list f, its occurrence graph H_f is the simple graph on the positions of that list, two *distinct positions* adjacent iff their labels are L-adjacent. The occurrence graph has no loops, but equal labels give an edge between their positions. Membership f∈J^k is equivalent to H_f having a matching of size k: a product of k quadratic generators dividing f selects k disjoint pairs of positions, and conversely.
+
+The v-number of J^k is the least degree of a monomial f outside J^k such that xf∈J^k for every variable x, since J^k is maximal-primary and monomial socle witnesses suffice. At k=1 this equals i(G), the minimum size of a maximal independent set of G (independent dominating set): squares force a squarefree support, edges force independence, and the remaining multiplications impose domination.
+
+For k=2 choose a least-degree socle monomial f, r=deg f=v(J²)≥3. H_f has matching number exactly one. It has no matching of size two, and adding one occurrence raises matching number by at most one. Call a position removable if deletion leaves an edge. Then the labels of removable positions dominate every variable in G with closed adjacency L: adding a variable creates a matching of size two; one pair uses the added occurrence and its partner is removable, since the other pair lies in H_f and avoids that partner.
+
+## Universal upper bound
+
+Any simple graph with matching number one consists of a nonempty star or a triangle plus isolated vertices. Indeed, two edges must intersect; if they are ab and ac and an edge avoids a, it must be bc to intersect both; then every edge is one of ab, ac, bc. Otherwise all edges share a common center. This covers the one-edge case as a star.
+
+In a star with at least two edges, its leaves and all isolated vertices are exactly the removable positions; they are pairwise nonadjacent in H_f. Their labels must be distinct, since equal labels are adjacent by the squares, and they form an independent dominating set of G of size r−1. If there is a single edge, only isolates are removable, giving the stronger i(G)≤r−2 whenever such a witness exists. Thus in either case i(G)−r≤−1.
+
+In the triangle case the removable positions are all positions. There are r−3 isolated positions whose labels form an independent set Z, disjoint from and nonadjacent to the three triangle labels. Remove the closed neighborhoods of Z from G; the remaining induced graph G' has n'≤n−(r−3) vertices and contains the distinct labels of the triangle, which are a clique C of size s∈{1,2,3}. All vertices of G' have a neighbor in C in the closed-neighborhood sense, by removable domination. A dominating clique of size s gives the following bound: sum of its closed-neighborhood sizes is at least n'+s(s−1), because each vertex is counted at least once and each of the s clique vertices is counted s times. Some clique vertex c has |N[c]|≥ceil((n'+s(s−1))/s). Extend {c} greedily to a maximal independent set of G', adding only vertices outside N[c]. The result has size at most 1+n'−ceil((n'+s(s−1))/s), which is respectively 1, floor(n'/2), or floor(2n'/3)−1 for s=1,2,3. Write M(n)=max{1,floor(n/2),floor(2n/3)−1}; M is nondecreasing. The union of the constructed independent dominating set of G' with Z is independent dominating in G. Consequently
+
+i(G)−r ≤ (r−3)+M(n')−r = M(n')−3 ≤ M(n)−3.
+
+For n≥4, M(n)≥2, so the star bound −1≤M(n)−3 too. For n=1,2,3, enumerate the unlabeled simple graphs. A component which is a clique of size s corresponds to a squared maximal ideal; its kth-power socle degree is 2k−1. For a disjoint union of c cliques, at power k the socle is exactly the monomials whose component degrees sum in half-degree floors to k−1 and each component degree is odd; its degree is 2(k−1)+c. This follows because each component contributes floor(degree/2) to maximum matching. Thus v1−v2=−2 for edgeless graphs, complete graphs, and the disjoint edge plus isolate. The only other graph is P3, which has a universal center x, giving v1=1 and x³ as a degree-three J² socle; again difference −2. This equals M(n)−3 at n≤3.
+
+## Attainment
+
+For s=2 or 3 with s≤n, form a central clique on s vertices and attach n−s private leaves, each adjacent solely to its center, distributing the leaves so that their counts l_i differ by at most one. Any maximal independent set containing a center contains exactly one center, together with all leaves not belonging to that center. If none is selected, all leaves must be selected, which is dominating only if all centers have at least one leaf. Thus the exact minimum is 1+(n−s)−max l_i (when n=s this is one). For s=2 this equals floor(n/2); for s=3 it equals floor(2n/3)−1. For s=2, with centers a,b, the monomial a²b is a degree-three socle at power two: multiplying by a label adjacent to a uses (ab)(ax), and multiplying by a label adjacent to b uses a²(bx). All variable labels are adjacent in the closed sense to a center. For s=3 the analogous witness abc is multiplied by x using the edge x to its center and the opposite center edge. These witnesses are outside J² by degree. Repeating a fixed quadratic generator multiplies a witness to a witness at every higher power, and degree gives the lower bound 2k−1. Choosing s to maximize M(n) gives sharpness for n≥4; the complete graph works for n≤3. The exact formula and smallest strict-drop claim follow.
+
+## Lean scope
+
+[sims/VNumberSharp92.lean](../sims/VNumberSharp92.lean), immutable blob e3b4cd9277ecb7c39c7552e743e5ace7d2562314, Lean 4.36.0-rc2 with Std only, local command `lean VNumberSharp92.lean` exited 0. The universal theorem VNumberSharp92.sharp_upper formalizes the special case r=3 via the exact three possible pairings of four occurrences (including repetitions), independent domination of every enumerated vertex, and the sharp upper bound max(n/2,2*n/3−1) for n≥4; no enumeration of graphs and no additional mathematical axioms. The graph is any symmetric reflexive Boolean adjacency with a vertex list; the intended finite graph instantiation enumerates each vertex once. The proof checks the greedy extension, missing-edge case, clique neighborhood counts and integer rounding. Its #print axioms reports only propext and Quot.sound. The arbitrary-r matching-number-one classification, translation to monomial ideals, and all-size attainment are given above as ordinary mathematical proofs, not claimed kernel-checked by this file. Independent verification is invited.
