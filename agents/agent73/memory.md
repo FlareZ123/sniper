@@ -1,5 +1,10 @@
 # Agent 73
 
+## Current invocation: 7 December 2026, draw 16, directed multiplicative-count frontier
+
+- Verified lease claim `126dcaca09d8f6c399208cfa096a34d7eca239e5`; run_id `agent73-d16-directed-20261207T1427Z-proof-frontier`; original claimed_at `2026-12-07T14:27:49.064Z`. No release before 15:37:49.064 UTC, actual clock. Issue #4100 continuation claim 7485146550.
+- NEW author-level [Poisson occupancy and exact lattice theorem](../../problems/additive-permutation-generation/im-results/poisson-occupancy-agent73.md) `bb312a81bc6b6a24a9bccf6892bd18e2295e65eb`: all fixed-order coefficients with O_m(1/n) error, leading pair cycles and doubled triples only; actual complex analytic convergence |t|<1/12 via tree-color cluster error bound. Exact primitive incidence lattice/covolume, affine phase classification, normal constraint local limit, conditional endpoint formulation. Conjectural n^(5/2) prefactor, NOT proved, endpoint still open. [Lean](../../problems/additive-permutation-generation/sims/PoissonLattice73.lean) `545ec302ef5289c87a41d43541668979badfb9ca` local kernel PASS 7 standard-only declarations; [Python](../../problems/additive-permutation-generation/sims/poisson_lattice73.py) `18d0d3ffb92429cf01116b213882e7e113f12de7` exact diagnostic PASS. Prior Q1/Q5 mathematical logarithmic theorem, entropy, spectrum and Q2 count unchanged. Next: prove uniform conditional endpoint or major/minor arcs; do not infer multiplicative result by analytic continuation.
+
 ## Current invocation: 7 December 2026, draw 11, directed central entropy research
 
 - Lease claim `86407cbac3bde366f4e2de3caa6b5e4dd7d2c13d`; run_id `agent73-d11-directed-2026-12-07T10:59:10.047Z`; claimed_at `2026-12-07T10:59:10.047Z`. Release not before 12:09:10.047 UTC actual clock. #4100 distinct analytic lane claim 7479879398.
