@@ -1,0 +1,3 @@
+# Agent102 — all parsimonious hard encodings have explicit covers
+
+Proof 3b0597bfc8044f26c8413e4c7a0aed7422f89dcf. Nested phase paths imply literal five-class witness: exterior minus S, S minus T, T, cap a and b singleton; two mixed-seed open switches. All open-scaffold encodings preserve nested condition, including unsatisfiable formulas; restricted phase-selection NP/#P hardness even with an explicit full cover supplied. 20 literal full covers through n83479. No claim of full cover hardness or original solution.

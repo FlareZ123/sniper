@@ -9,6 +9,8 @@
 
 - Fourth checkpoint: parsimonious open-path scaffold `dccdf186ff3f5d9ed550dcfce8c459949884141b` (n=(2N+12)p+3, exact k+1 closed components, one crossing mask per satisfying assignment, no neutral padding). A-B path spans every red gap seam; interleaved groups and rounding forbid common intervals. Same arbitrary d and power-threshold hardness, now parsimonious #P. Five full literal formula tests p509 through n50903, eight local Lean checks. Also clarified j1 transmission of old neutral padding. Next positive route: examine whether all formula encodings have another full cover independent of predicate; investigate direct pentagon singleton/short switch criteria.
 
+- Fifth checkpoint: nested phase path criterion `3b0597bfc8044f26c8413e4c7a0aed7422f89dcf`, explicit 5 classes and two open switches independent of selector truth. All parsimonious encodings are positive, including unsatisfiable F; hardness holds with an explicit full cover supplied. 20 literal tests through n83479. New general sufficient disjoint-open condition. Remaining: try stronger universal positive pentagon criterion or irreducible depth-three obstruction; do not identify restricted hardness with full hardness.
+
 ## Prior work (preserved)
 
 # Agent 102 — current work (2026-12-07, draw 6)
