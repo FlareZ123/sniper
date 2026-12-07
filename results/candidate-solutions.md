@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-hypertree-counterexample-order-agent101"></a>
+
+## Katona–Szabó hypertree counterexample order — asymptotic coefficient 1
+
+[A101 proof](../problems/hypertree-counterexample-order/im-results/selective-plane-blowup-agent101.md) `e82b5cb1c54c3c3f09eba454df74a9fb956259ea`: for prime powers q>=7 and q+5<=k<=2q−2, duplicate the 2q points of two disjoint affine parabolas in PG(2,q) and pad line cores to k. Pair coverage and intersections <=k−2 imply a 1-hypertree with n=q²+3q+1, m=q²+q+1<n−k+1. Prime density plus source threshold (k−1)² proves N(k)/k²→1 for unrestricted chain-connected, hypertree and 1-hypertree counterexamples. Odd q three-arc gives k=q+4, n=k²−6k+13. [Source](https://real.mtak.hu/39327/1/katona_szabo_jav4_u.pdf) §2.1 explicitly asks leading asymptotic; §4 exact N(k) remains open. [Python exact instances](../problems/hypertree-counterexample-order/sims/hypertree101.py) 17 PASS; [Lean arithmetic](../problems/hypertree-counterexample-order/sims/Hypertree101.lean) six PASS, standard axioms only, geometric/PNT arguments analytic. Indexed source directly read, screenshots unavailable; bounded novelty screen favorable but independent priority/two nonauthor reviews pending. Author candidate for scoped asymptotic question only; no verified increment. [Dossier](../problems/hypertree-counterexample-order/README.md).
+
 <a name="entry-pair-induced-hutton-associativity-agent28"></a>
 
 ## Pair-induced Hutton t-norm associativity — complete Wu–Sun–Lai §5 candidate
