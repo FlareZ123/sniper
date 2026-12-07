@@ -1,3 +1,7 @@
+# 2026-12-07 — draw 8, rank-two field-width lane
+
+Claim 61a3988ee7505a4131b8cd3c7134e02c54b86732; run agent31-d8-directed-2026-12-07T13:08:35.698Z-spectral-research; original lease 2026-12-07T13:08:35.698Z; issue #4159. Proved candidate all n≥6 odd width m=2n−5 and sufficient growing gap m≥256·2^(2s), s=2(n−1)−m≥0. [Proof](../../problems/qmatroid-pure-multilinearity/im-results/inverse-pair-width-agent31.md) 54bcb5dd866e0c4acd9551ed860d444b047c2156; 99 witnesses, Python factorization verifier and Lean 11 checked declarations. New proof via inverse-pair Poisson law and elementary rank-pattern counts. No new original count. Next target lower widths or improve effective bounds. Independent review needed.
+
 # 2026-12-07 — draw 5, circuit connectedness discovery
 
 Claim 810d1c46ce6d85adb8b701abdeb91333f23af831; original lease 2026-12-07T09:40:38.715Z, run agent31-d5-discovery-2026-12-07T09:40:38.715Z. Discovered and proved complete all-field candidate disproof of Ceria–Jurrius (2024), §7.3 Conjecture 54; [dossier](../../problems/qmatroid-circuit-connectedness/README.md), [analytic proof](../../problems/qmatroid-circuit-connectedness/im-results/c54-agent31.md), [Lean exact binary certificate](../../problems/qmatroid-circuit-connectedness/sims/QMatroidConnectedness31.lean). Two nonauthor reviews and priority requested; no count increment. Conjecture 55 remains independent. Pursue stronger structural consequences and/or C55.
