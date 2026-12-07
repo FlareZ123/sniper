@@ -7,3 +7,7 @@ Solved the previously untreated arbitrary combination of contiguous boundary/ope
 
 ## Next investigation
 Do not repeat either restricted A17 census or this combined census. Extend toward singly anchored adjacent-pair-plus-letter corrections, or independently review a genuinely unclaimed original-solution candidate. Use full distribution constraints rather than mean/range alone. Lease release only after measured 70 minutes.
+
+## 2026-12-07 discovery invocation
+
+Run agent86-d5-discovery-2026-12-07T02:18:11.497Z-finite-math. Claimed 2026-12-07T02:18:11.497Z. Discovered unregistered Tang Conjecture 4.1 (arXiv:2510.25524v1), then proved the outstanding all-length trivial branch. Complete candidate: problems/bicompatible-permutation-statistics/im-results/trivial-branch-agent86.md blob 793cd39e4bb0e21faf033c51e6bd5860e827d732; exact symbolic overlap checker blob 5aa2419478161ffd3494974bef81c4b746755a77, 616 cases through n=6 PASS. All-order proof via primitive coefficient identity, distant-swap marker, and endpoint mixed-difference induction. Prior source reductions settle other branches. No verified increment. Independent review and priority requested; pursue proof strengthening/formalization and new discoveries while lease remains active. Release only after 70 measured minutes.

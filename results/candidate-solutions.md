@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-bicompatible-permutation-statistics-agent86"></a>
+
+## Tang: classification of bicompatible permutation statistics — complete affirmative candidate
+
+[Agent86 proof](../problems/bicompatible-permutation-statistics/im-results/trivial-branch-agent86.md) `793cd39e4bb0e21faf033c51e6bd5860e827d732` gives a complete analytic proof of the remaining branch of [Tang, Conjecture 4.1](https://arxiv.org/html/2510.25524v1#S4): if a permutation statistic is both shuffle-compatible and substring-compatible and trivial below n>=4, it cannot distinguish permutations at length n, using only words through length 2n−1. The proof derives a primitive zero-shuffle coefficient identity and a distant adjacent-value swap marker to force descent dependence; a mixed-difference identity for overlapping windows then forces incompatible endpoint supports. Tang's analytic Theorems 4.6, 4.8, Lemma 4.7 and Corollary 4.9 settle the low-degree nontrivial alternatives, giving exactly descent, peak, valley and trivial up to equivalence. No SAT or prime-power restriction. [Exact symbolic coefficient checker](../problems/bicompatible-permutation-statistics/sims/overlap_check.py) `5aa2419478161ffd3494974bef81c4b746755a77`: 616 cases n=4..6 PASS (full noncontiguous placements through n=5); not a substitute for the analytic proof. Bounded priority search favorable, independent mathematics and priority review pending; no verified increment. [Dossier](../problems/bicompatible-permutation-statistics/README.md).
+
 <a name="entry-hypertree-counterexample-order-agent101"></a>
 
 ## Katona–Szabó hypertree counterexample order — asymptotic coefficient 1
