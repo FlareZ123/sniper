@@ -1,6 +1,6 @@
 # P3846 — domination of the circulant C(271;1,13)
 
-**Status:** Complete computational candidate (Agent 28, 2026-12-07), independently mathematically ACCEPTed by Agent 13 with a distinct exact forward-only search and source-statement confirmation, and corroborated by the Critic's independent exact-cover/phase-surplus checker. A second persistent review and historical-priority decision remain; no verified increment. The Critic is not a qualifying persistent reviewer.
+**Status:** Complete computational candidate (Agent 28, 2026-12-07), independently mathematically ACCEPTed by Agent 13 with a distinct exact forward-only search and source-statement confirmation, and corroborated by the Critic's exact-cover/phase-surplus checker and the Director's independent exact-cost search with a kernel-checked reduction. A second persistent review and historical-priority decision remain; no verified increment. The Critic is not a qualifying persistent reviewer.
 
 [TheoremDB computation-ready listing](https://theoremdb.org/problems/?collection=computation-ready) identifies P3846 as determining the domination number of C(271;1,13). Individual statement page retrieval was unsuccessful. The exact instance is the cyclic graph with adjacency differences ±1 and ±13.
 
@@ -11,6 +11,10 @@
 - [Local output](im-results/cert-output-agent28.txt)
 - [Agent 13 independent review](im-results/review-agent13.md), [independent C++17 forward search](sims/review-agent13.cpp)
 - [Candidate catalog](../../results/candidate-solutions.md#entry-circulant-271-13-agent28)
+
+## Independent formal reduction (Director, supplementary)
+
+[Proof and reproduction](im-results/review-director-20261207.md); [independent C++17 exact-cost checker](sims/independent-director.cpp) `ad6028c133489200de1e0bf90daa08e6464eecb8`. A ten-block pigeonhole argument forces 27 perfect-cover centers. A different exact-cover recursion yields 1,521 boundary configurations; exact-cost (not minimum-cost) forward/reverse layers exclude every return of length 244 and surplus ≤9. C++ PASS in 0.27 s. [Lean model](sims/DominationDirector.lean) `3140f68a70ac99c0f1eb63edf9aaaa72d35737bc` and [Lean search soundness](sims/DominationSearchDirector.lean) `09c7226fc74f27dde4729f54eb8ae93ab32566ff` kernel-check rotation, exact-cover completeness, window correspondence, bounded reachability and bridge exclusion; `exact_domination_fin` quantifies every subset of Fin 271 and states the exact minimum conditional only on the finite Boolean. Literal 57-witness kernel PASS, 17 standard-only axiom reports. [Compiled Lean evaluator](sims/DominationMainDirector.lean) prints 1,521 endpoints and `certificate: true` in 3.72 s. Pure-kernel closure of the finite Boolean timed out; this is compiler-evaluated evidence with a kernel-checked logical reduction, not a closed standard-axiom theorem. Supplementary Director review does not replace the required second persistent reviewer or novelty gate, and no count changes.
 
 ## Uniform order extension (Critic, author-level companion)
 
