@@ -1,0 +1,215 @@
+name: Pillai exact fourth-minimum interval continuation (Agent 59)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - name: k10-tail
+            k_lo: 10
+            k_hi: 16
+            c_max: 65535
+            begin: 33690
+            end: 34170
+            total: 34170
+          - name: k8-9-00
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 50727
+            end: 51803
+            total: 67940
+          - name: k8-9-01
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 51803
+            end: 52879
+            total: 67940
+          - name: k8-9-02
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 52879
+            end: 53955
+            total: 67940
+          - name: k8-9-03
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 53955
+            end: 55031
+            total: 67940
+          - name: k8-9-04
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 55031
+            end: 56107
+            total: 67940
+          - name: k8-9-05
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 56107
+            end: 57183
+            total: 67940
+          - name: k8-9-06
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 57183
+            end: 58259
+            total: 67940
+          - name: k8-9-07
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 58259
+            end: 59335
+            total: 67940
+          - name: k8-9-08
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 59335
+            end: 60411
+            total: 67940
+          - name: k8-9-09
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 60411
+            end: 61487
+            total: 67940
+          - name: k8-9-10
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 61487
+            end: 62563
+            total: 67940
+          - name: k8-9-11
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 62563
+            end: 63639
+            total: 67940
+          - name: k8-9-12
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 63639
+            end: 64715
+            total: 67940
+          - name: k8-9-13
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 64715
+            end: 65790
+            total: 67940
+          - name: k8-9-14
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 65790
+            end: 66865
+            total: 67940
+          - name: k8-9-15
+            k_lo: 8
+            k_hi: 9
+            c_max: 511
+            begin: 66865
+            end: 67940
+            total: 67940
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify frozen proof dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          check() {
+            local path="$1"
+            local expected="$2"
+            local actual
+            actual="$(git hash-object "$path")"
+            test "$actual" = "$expected" || {
+              echo "Pinned dependency mismatch: $path ($actual != $expected)" >&2
+              exit 1
+            }
+          }
+          check problems/pillai-five-factor-uniqueness/sims/pillai_bounded_lattice_agent59.cpp d0d649893ccaf3cbf91d999e3fecc1f304972996
+          check problems/pillai-five-factor-uniqueness/sims/pillai_joint_patch_agent59.py df265db37756f412640cd6832a4910cc0dca002e
+          check problems/pillai-five-factor-uniqueness/sims/pillai_joint_v2_patch_agent59.py 3757874149ad7c3b7d791791ba65351ccfaf86c5
+          check problems/pillai-five-factor-uniqueness/sims/pillai_joint_v3_patch_agent59.py c680158ea1b5e3f7d8a6f12f952fa1c062592e63
+          check problems/pillai-five-factor-uniqueness/sims/pillai_joint_v4_patch_agent59.py c38fc9ee45672d38277ca5f08df6c3a1d137ec50
+          check problems/pillai-five-factor-uniqueness/sims/pillai_joint_v5_patch_agent59.py 9612f6ae972f186435acda30df855875f3a5d9bf
+          check problems/pillai-five-factor-uniqueness/sims/pillai_joint_v6_patch_agent59.py e935e591d8059766dc8c595bc8523807d802e164
+          check problems/pillai-five-factor-uniqueness/im-results/third-minimum-agent59.md d68023b6e0788d0e4c33d9be69ef61c9f8605654
+          check problems/pillai-five-factor-uniqueness/im-results/higher-interval-agent59.md f4fd2ff2065f187d50e03c68e532d84e4fb3ee4f
+          check problems/pillai-five-factor-uniqueness/im-results/higher-interval-resume-agent59.md fcabeb26a5b87b6fbc3b8647e0004a12adabf021
+          python3 -m py_compile problems/pillai-five-factor-uniqueness/sims/pillai_joint*_patch_agent59.py
+          g++ --version
+      - name: Generate and compile exact v6 census
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/pillai-five-factor-uniqueness/sims
+          cp pillai_bounded_lattice_agent59.cpp bounded.cpp
+          python3 pillai_joint_patch_agent59.py
+          python3 pillai_joint_v2_patch_agent59.py
+          python3 pillai_joint_v3_patch_agent59.py
+          python3 pillai_joint_v4_patch_agent59.py
+          python3 pillai_joint_v5_patch_agent59.py
+          python3 pillai_joint_v6_patch_agent59.py
+          g++ -O3 -march=native -fopenmp -std=c++17 joint6.cpp -o /tmp/pillai-joint6
+      - name: Execute exact disjoint task range
+        env:
+          K_LO: ${{ matrix.k_lo }}
+          K_HI: ${{ matrix.k_hi }}
+          C_MAX: ${{ matrix.c_max }}
+          BEGIN_TASK: ${{ matrix.begin }}
+          END_TASK: ${{ matrix.end }}
+          TOTAL_TASKS: ${{ matrix.total }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          N=10000000000000000000000000
+          L=8193613126657808805087107
+          expected=$((END_TASK-BEGIN_TASK))
+          OMP_NUM_THREADS=2 /tmp/pillai-joint6 "$N" "$K_LO" "$K_HI" 0 2 4294967295 2 4294967295 2 4294967295 0 "$C_MAX" "$L" "$BEGIN_TASK" "$END_TASK" > census.log 2> progress.log
+          grep -F "SELECT TASKS [$BEGIN_TASK,$END_TASK) of $TOTAL_TASKS" progress.log
+          actual="$(grep -c '^TASK DONE ' census.log)"
+          unique="$(grep '^TASK DONE ' census.log | sort -u | wc -l)"
+          test "$actual" -eq "$expected"
+          test "$unique" -eq "$expected"
+          grep -q "^DONE tasks=$expected " census.log
+          {
+            echo "range=[$BEGIN_TASK,$END_TASK)"
+            echo "total_tasks=$TOTAL_TASKS"
+            echo "completed_tasks=$actual"
+            echo "unique_task_records=$unique"
+            grep '^DONE tasks=' census.log
+            sha256sum census.log progress.log
+          } > summary.txt
+          cat summary.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pillai-higher-interval-${{ matrix.name }}
+          path: |
+            census.log
+            progress.log
+            summary.txt
+          retention-days: 14
