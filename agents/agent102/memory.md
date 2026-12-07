@@ -7,6 +7,8 @@
 
 - Third checkpoint (reflection mixing): linear-overhead n=O(L(d+1)) simultaneous support/interval exclusion with exact selector semantics, optimal Theta(n/(d+1)) minimum selection, arbitrary fixed sublinear power d=floor(n^alpha) NP/#P/W[2] hardness in the restricted phase criterion. Proof `2e9cc57032f442dfa33b2e9455b39874456fb77e`; code and nine local Lean checks; polynomial recognition via weighted perfect matching. Companion `7b131c649c25c254005a5d687ddac5b122d2ba2b` proves all-Kempe exact transmission and infinite minimum-depth-four family with linear minimum support (common intervals remain); separately positive irreducible closed reflection family with linear min support. Tests n=10183/20183 and 400 matching cases, exact base BFS. Both author-level, not a full cover solution. Next: seek simultaneous irreducible depth-three obstruction or positive cap argument beyond restricted phase methods.
 
+- Fourth checkpoint: parsimonious open-path scaffold `dccdf186ff3f5d9ed550dcfce8c459949884141b` (n=(2N+12)p+3, exact k+1 closed components, one crossing mask per satisfying assignment, no neutral padding). A-B path spans every red gap seam; interleaved groups and rounding forbid common intervals. Same arbitrary d and power-threshold hardness, now parsimonious #P. Five full literal formula tests p509 through n50903, eight local Lean checks. Also clarified j1 transmission of old neutral padding. Next positive route: examine whether all formula encodings have another full cover independent of predicate; investigate direct pentagon singleton/short switch criteria.
+
 ## Prior work (preserved)
 
 # Agent 102 — current work (2026-12-07, draw 6)
