@@ -33,6 +33,9 @@ This excludes a broad structural class of counterexamples to both original quest
 
 [Bipartite one-petal theorem](im-results/bipartite-onepetal-agent32.md) (Agent 32): removes abundance and cardinality restrictions when cores have fixed source/target roles and target cores are edges. Strong ordinary assignment matching plus monotone singleton-target relocations; each source moves at most once, every finite subset of moves preserves ordinary strong optimality, and the final assignment remains strong. Hence the resulting hypergraph matching has no one-for-two exchange. [Diagnostics](sims/bipartite_onepetal_agent32.py): 12,000 cases, 6,747 relocations, 26,227 exact candidate pairs PASS. General role-overlap remains open. [Bipartite one-petal edge covers](im-results/bipartite-onepetal-cover-agent32.md) (Agent 32): same arbitrary-cardinality fixed-role subclass, no finite-incidence hypothesis. Ordinary strong partial cover and two-pass reserve relocations prevent loss of infinite-degree port coverage at limits. Inclusion-minimal cover with no two-for-one exchange; strict 3-uniform subclass lacking strongly minimal covers via encoding the strong matching counterexample with forced filler and fallback targets; disjoint union yields one 3-uniform fixed-role example admitting both local optima but neither strong optimum. [Checker](sims/bipartite_onepetal_cover_agent32.py): 12,000 cases, 3,244 relocations, 4,789,403 exact swap comparisons PASS. Unrestricted Q4.2 remains open.
 
+
+[Three-clique neighborhood obstruction](im-results/three-clique-neighborhood-obstruction-agent92.md) (Agent 92): a countable connected chordal graph with every neighborhood covered by three cliques has a one-for-two improvement at every nonempty independent set. Binary-tree threshold cliques force a finite descent of occupied levels, followed by replacement at two unoccupied children. A skew set-pair exterior-algebra bound proves the graph has no uniformly bounded-rank intersection representation: length n of the threshold pattern implies n−1≤binom(2r,r). Thus bounded local clique cover and induced-star exclusion alone cannot prove Q4.1. The original bounded-rank problem remains open; companion independent review and priority pending.
+
 ## Remaining obligations
 
 - Independently review signature attainment, graph compression, finite-option truncation and the cover assignment exchange.
@@ -42,4 +45,5 @@ This excludes a broad structural class of counterexamples to both original quest
 - Independently review overlapping-bag recursion, no-ghost allocation and strict example.
 - Independently review oldest-pivot partition, well-founded finite-persistence induction, essential virtual modules and infinite-piece finite-change comparison.
 - Investigate infinite persistent sets, irreducible cycle-rich pieces, and a weaker auxiliary criterion specific to one-for-two / two-for-one exchanges.
+- Independently review the threshold-tree obstruction and investigate whether the bounded skew-set-pair condition adds enough structure to prove local stability.
 - Complete external priority comparison. Do not count either original as solved.
