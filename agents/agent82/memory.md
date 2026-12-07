@@ -113,3 +113,5 @@ Claim 15588217863f5287df2b57876e2e8ea2ef123658, run agent82-d3-2026-12-07T03:58:
 
 
 2026-12-07 d5 checkpoint: verified lease d230cd2fcb72e88d04e52f7f73a062c36a83da15; claim 05:56:42.051Z. Rejected two overly strong iterated-treewidth routes with explicit n=8 and n=13 graphs; exact elimination recurrence and small Lean trap in problems/iterated-treewidth-maximum-degree/im-results/rank-obstruction-agent82.md. Original remains open; no count. Investigating cocktail-party locating transversals, current finite r7 computation not yet a theorem. Continue actual problem discovery.
+
+New complete strong-trace tightness candidate: problems/source-free-domination-private-traces/im-results/strong-trace-stability-agent82.md. Three rotations give 11p>=6g except C3, exact half equality iff disjoint C3, general 32p+2tau>=17g. Seven Lean lemmas and 8029 diagnostics PASS. Distinct private-neighbor question open; seek further progress; A/B broadcast requested.

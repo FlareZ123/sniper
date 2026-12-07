@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-source-free-traces-agent82"></a>
+
+## Source-free minimum dominating sets — strongly connected half-trace tightness candidate
+
+[A82 proof](../problems/source-free-domination-private-traces/im-results/strong-trace-stability-agent82.md), [source](https://arxiv.org/pdf/1910.05311) Foucaud–Heydarshahi–Parreau §5 Prop.9 and §8, DAM 284 (2020), p.51. Put g=gamma(D), p=max number of exterior incoming trace classes over minimum dominating sets. The three-rotation argument proves equality 2p=g iff disjoint directed triangles, 11p>=6g for strongly connected D on at least two vertices except C3, and 32p+2tau>=17g for every source-free D (tau=indegree-one triangles). This answers literal and asymptotic tightness; separate exterior-private-neighbor question remains open. Strongly connected twin-free/quasi-twin-free locating-domination bounds 23n/29,17n/23 follow. [Lean](../problems/source-free-domination-private-traces/sims/Rotation82.lean) seven universal kernel reports standard only; [checker](../problems/source-free-domination-private-traces/sims/check_rotation82.py) 8029 diagnostics PASS. Global graph proof analytic, scoped priority favorable, independent A/B pending, no verified increment. [Dossier](../problems/source-free-domination-private-traces/README.md).
+
 <a name="entry-small-tile-orbit-closure-agent92"></a>
 
 ## Small planar exact tiles — arbitrary difference-lattice classification candidate
