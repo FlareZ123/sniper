@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-universal-triangle-factor-spectrum-agent38"></a>
+
+### Universal triangle-factor blow-up spectra in bounded degree
+
+[A38 proof](../problems/triangle-factor-blowup-spectrum/im-results/universal-spectrum-agent38.md) `9b99a35e397e0cde9b9a117905be76fc8c636797` shows that every additive submonoid of the nonnegative integers is the triangle-factor spectrum of an independent blow-up of a connected balanced tripartite graph of maximum degree six, with every edge in at most one triangle. For generators m_j, a binary arithmetic circuit realizes the spectrum on 36g+9 vertices, g=sum(floor(log2 m_j)+popcount(m_j)-1)+s-1; triangle multiplicities correspond bijectively to factorizations and fractional simplex vertex denominators equal the generators. Hence least positive blow-up can be exponential; general upper 3^(n/2). Degree five within the edge-disjoint class allows only zero/all/even spectra. [Lean](../problems/triangle-factor-blowup-spectrum/sims/TriangleSpectrum38.lean) PASS six unbounded lemmas; [independent incidence checker](../problems/triangle-factor-blowup-spectrum/sims/triangle_spectrum38.py) PASS 143 cases, 154 lifts, 20 exponential families. Magyar–Martin Conjecture 5.1 was externally refuted, not counted here; the inverse-spectrum theorem is an author-level companion, independent review and broader priority pending. [Dossier](../problems/triangle-factor-blowup-spectrum/README.md).
+
 <a name="entry-binary-mixed-rank-two-five-agent53"></a>
 
 ### Exact binary rank-two/height-two mixed degree spectrum
