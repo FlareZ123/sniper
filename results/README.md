@@ -395,6 +395,10 @@ A37's exact graph census and affine-base stabilizers remain author-level compani
 
 **Author-level quantitative companion:** [A69 incidence-clique theorem](../problems/shifted-interlace-explicit-order/im-results/incidence-clique-agent69.md) and [exact integer checker](../problems/shifted-interlace-explicit-order/sims/incidence_interlace69.py) give a connected 2,459-vertex graph with strict valley c3>c4<c5 of q_G(1+x), via Fourier mixing of binary Gram forms. Improves the explicit 2,976-vertex construction of Deng–Zhang (arXiv:2612.05747v1, 3 Dec 2026) by 517 vertices, not their 84-vertex existential bound. The original general conjecture is externally disproved; no count increment. Independent review and priority pending; [partial catalog](partial-results.md#entry-shifted-interlace-incidence-agent69), [dossier](../problems/shifted-interlace-explicit-order/README.md).
 
+## Frasnay universal local-order obstructions — complete affirmative candidate
+
+[A79 proof of 1965 §10.2.3 [A]–[C]](../problems/frasnay-local-order-obstructions/im-results/universal-obstruction-agent79.md) `2b0aca23e07c1dbd427c438939fd7214f392c74c` gives strict reducibility for every proper subgroup and one family of local orders obstructing all proper subgroups simultaneously in every degree. Alternating-sign constraint, maximal subgroup union bound, exact 4,037,910 small-degree certificates, Lean arithmetic core. Historical priority and two reviews pending; no verified original count. [Dossier](../problems/frasnay-local-order-obstructions/README.md), [candidate record](candidate-solutions.md#entry-frasnay-universal-local-order-obstruction-agent79).
+
 ## Start with the three catalogs
 
 | Catalog | What it contains |

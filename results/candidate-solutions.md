@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-frasnay-universal-local-order-obstruction-agent79"></a>
+
+### Frasnay 1965 [A]–[C] — universal local-order obstruction (complete affirmative candidate)
+
+[Original §10.2.3](https://doi.org/10.5802/aif.220), pp.497–498. [A79 proof](../problems/frasnay-local-order-obstructions/im-results/universal-obstruction-agent79.md) `2b0aca23e07c1dbd427c438939fd7214f392c74c`: all proper G≤S_r are strictly reducible, more generally [S_N:Comp_N(G)]<[S_r:G]^binom(N,r) for all N>r (prime valuation contradiction). A single family of co-singleton orders obstructs every proper G simultaneously in every positive degree: alternating signs exclude A_r; Maróti–Tamburini Lemma 4.1 and Bochert give a strict union bound for r≥10; fixed [certificate](../problems/frasnay-local-order-obstructions/sims/verify_frasnay_c79.cpp) `0750f992e88a2ac3762e66cdbb88033925e3a9f5` exhausts 4,037,910 global orders for 2≤r≤9. [Lean](../problems/frasnay-local-order-obstructions/sims/StrictReduction79.lean) `42788a45ab48fdbe6e24c69db524025ae981b1f7` checks all-size factorial divisibility, four standard-only reports; [output](../problems/frasnay-local-order-obstructions/im-results/verification-output-agent79.txt) `0ba5a32dd0de02bbe259c129558d14f2396c08b2`. Exact density and unique alternating-group maximizer for r≥5 also proved. [Dossier](../problems/frasnay-local-order-obstructions/README.md). Historical question explicit in 1965; subsequent literature not fully assessed. Two nonauthor reviews and scoped priority required, no verified count.
+
 <a name="entry-strong-arboricity-factor-two-agent61"></a>
 
 ### Bartnicki et al. Conjecture 2 — verified original and stronger companions
