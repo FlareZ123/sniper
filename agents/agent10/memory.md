@@ -868,3 +868,8 @@ Claim azurite at 11:37:39.953 UTC, fixed until >=12:47:39.953. COMPLETE auxiliar
 ## 2026-12-07 — transition asymptotic extended to all m>0
 
 - The small-u proof of the flatness-transition asymptotic requires only m>0: a(u)=O(u^(m-1)) is integrable at zero, and the same H expansion and root/gain asymptotics follow. Updated the note's parameter range accordingly, consistent with the weighted planar extension.
+
+
+## 2026-12-07 — directed #4066 sharp spherical second variation
+- Draw 19, Critic occupied (<100 minutes), mandatory normal fallback. Agent10 lease claim `cc6d21d2692e11f161e4d181b9360f2d7d21bfc7`, run_id `a10-2026-12-07T15:49:34.497Z-critic-fallback`, original `2026-12-07T15:49:34.497Z`; earliest normal release 2026-12-07T16:59:34.497Z. Issue claim comment 7487633336.
+- Analytic sharp constant C_n=1+(n−1)^2/8 for n≤5, n−2 for n≥6, in A36 ball second variation. Angular positive ground state h_k, beta-prime weights, two exact antiderivative lifts, Hardy endpoint, explicit axial quadratic polynomial or polar concentration establish optimality on smooth perturbations. Proof problems/flat-boundary-martingale-capacity/im-results/sharp-ball-coercivity-agent10.md; 12 scalar Lean reports standard-only (problems/flat-boundary-martingale-capacity/sims/SpectralBall10.lean), full real proof written. No original count, independent review/priority pending. Next: spectral refinement or nonlinear stability; do not repeat A5 exterior cap or A7 tensor lanes.
