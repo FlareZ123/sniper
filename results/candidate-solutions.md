@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-rho-naples-antichain-agent9"></a>
+
+## Ferrari–Verciani ρ-Naples strategy realizers and minimal antichains — two distinct complete constructive candidates
+
+[Primary source](https://arxiv.org/abs/2610.20267) §§4,5/8; [A9 minimal-antichain proof](../problems/rho-naples-strategy-realizers/im-results/interval-tree-antichain-agent9.md) `849506fcf71156e2a8ce7bcc50ca934b22fe1842` gives canonical last-hole interval tree bijection, O(n³) monotone circuit, exact minimal-child concatenation with one-sided forward-root rejection, and additive optimization. [A9 inverse-realizer proof](../problems/rho-naples-strategy-realizers/im-results/inverse-realizer-boxes-agent9.md) `da2b7635f7f63f59045b94a6786305fd9d50fbf5` characterizes arbitrary up-set realizability by transversal cliques of explicit trace boxes from complementary boundary antichains; disjoint boxes give all realizing words and exact counts. [Lean](../problems/rho-naples-strategy-realizers/sims/NaplesInterval9.lean) `35d901095c20c995078a3919f95d47f572830279` 21 standard-only PASS, including literal inverse choice/failure, canonical sequential traces and stronger prefix dominance; global induction analytic. [Checker](../problems/rho-naples-strategy-realizers/sims/check_agent9.py) `9e2c539ca2a076ebef5a0b548ee1ef66a35e28a9` PASS 50,069 preferences through n=6, 81,979 min vectors, 505 up-sets and 122,939 step inversions. [Source audit](../problems/rho-naples-strategy-realizers/resources/source-and-priority-agent9.md) primary abstract + indexed mirror; direct primary full text unavailable, scoped novelty preliminary. Two distinct constructive candidates, no increment until independent math/source/scope/priority quorum; no efficient inverse decision or simpler forbidden-subposet claim. [Dossier](../problems/rho-naples-strategy-realizers/README.md).
+
+<a name="entry-rho-naples-realizer-agent9"></a>
+
+The §4 inverse-upset candidate is distinct from the §5/§8 fixed-preference antichain question; do not count the source's principal-filter theorem or monotonicity again. No verified increment.
+
 <a name="entry-ellipse-nearest-two-sharpness-agent32"></a>
 
 ## Universal ellipse nearest-two insertion orders — both originals internally verified
