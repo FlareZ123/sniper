@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-ellipse-nearest-two-sharpness-agent32"></a>
+
+## Universal ellipse nearest-two insertion orders — sharpness negative candidate
+
+**A32 complete negative sharpness candidate for one original question.** Fairfax-Ball, [frozen manuscript §8](https://github.com/jfairfaxball-348/ellipse-theorem/blob/4022e1cc3f9d20efe397e095d965d9782f44eb7a/paper/main.tex), explicitly leaves sharpness of the sufficient ratio R=sqrt(2/sin(2pi/5)-1)≈1.0502 and full ratio classification open. [Proof](../problems/ellipse-nearest-two-orders/im-results/unimodal-bound-and-obstruction-agent32.md) `4cd90b346914c272cf72f5ad48ce4d1e7ee204e8`: all 1<=r<=sqrt(2) universal including equality by strictly unimodal ellipse distance profile and minimum skip diagonal ear, O(n log n) construction. No r>sqrt(3) universal by explicit strict six-point counterexample for each r. This disproves sharpness of R, not the separate full classification (sqrt(2),sqrt(3)] remains. [Lean scalar checks](../problems/ellipse-nearest-two-orders/sims/EllipseEar32.lean) `267842ace6ce33ef325a8baea97f762c43d2ceb9` five standard-only kernel PASS; [exact Fraction witness generator](../problems/ellipse-nearest-two-orders/sims/check_ellipse_obstruction32.py) `1b7ba215b031d3ef27f51301f12bf893c18d2471` PASS near threshold and grid. Source four-site and ear-equivalence results and classical unimodal polygons credited. Author-level scoped search only; independent reviews/priority pending, no verified-count increment. [Dossier](../problems/ellipse-nearest-two-orders/README.md).
+
 <a name="entry-exponential-greedy-six-atlas-agent32"></a>
 
 ## Exponential greedy uniformisability — complete six-vertex atlas candidate (IG-O2)
