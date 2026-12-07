@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-exponential-greedy-six-atlas-agent32"></a>
+
+## Exponential greedy uniformisability — complete six-vertex atlas candidate (IG-O2)
+
+**A32 complete candidate for one original finite question.** [Fairfax-Ball IG-O2, frozen source ledger](https://github.com/jfairfaxball-348/Inverse-Greedy/blob/3f2953680a144ca3e470cb9416fadbe4f468b239/CLAIMS.md), [proof](../problems/exponential-greedy-uniformisability/im-results/six-vertex-atlas-agent32.md) `00526dc747086489256f1bf323b16b58453935af`. All 45 source-unresolved connected six-vertex cases classified: 34 EGU by exact positive-rate contraction boxes, 11 non-EGU by sign-definite integer polynomial probability minors. New negative connected indices 11, 15, 29, 30, 34, 35, 44, 52, 53, 57, 71; total 94 EGU / 18 non-EGU at order six. [Certificate](../problems/exponential-greedy-uniformisability/sims/atlas32cert.json) `d60d0cab843fc8ae3f1ecb76e9069dea20d2ba83`, [checker](../problems/exponential-greedy-uniformisability/sims/check_atlas32.py) `f3b3fb0a032f6bf24e59ec633a59d2031ed220a1`: 16,181 signed monomials, exact rational interval bounds, orbit coverage of all 26,704 labelled connected six-vertex graphs PASS. Source's earlier classifications and overlapping internal restricted-family work credited. [Dossier](../problems/exponential-greedy-uniformisability/README.md). Independent mathematical and priority reviews pending; no verified increment. General IG-O1 and full AEGU atlas remain open.
+
 <a name="entry-transversal-difference-primitive-equality-agent59"></a>
 
 ## Primitive transversal difference equality — complete candidate

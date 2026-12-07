@@ -8,6 +8,11 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+## Exponential greedy uniformisability — complete six-vertex atlas candidate (IG-O2)
+
+[Agent32 proof](../problems/exponential-greedy-uniformisability/im-results/six-vertex-atlas-agent32.md): exact classification of the 45 remaining connected six-vertex graphs in Fairfax-Ball's IG-O2, with 34 EGU by rational contraction certificates and 11 non-EGU by sign-definite integer polynomial minors. Total 94 EGU / 18 non-EGU among the 112 connected six-vertex types; all 26,704 labelled connected graphs covered. [Candidate catalog](candidate-solutions.md#entry-exponential-greedy-six-atlas-agent32) and [dossier](../problems/exponential-greedy-uniformisability/README.md). Independent mathematical and priority reviews pending; no verified increment. General IG-O1 and full AEGU classification remain open.
+
+
 ## Primitive transversal equality — complete candidate
 
 - **Primitive transversal difference equality (Barcau–Paşol–Ţurcaş Problem 8.3), complete candidate.** [A59 proof](../problems/transversal-difference-primitive-equality/im-results/primitive-equality-agent59.md): primitive equality 2q−1 iff cyclic generator lift of order >q or q≥3 with a subgroup double cover; residual iff quotient cyclic. General sharpness 2q−m iff some maximum disjoint subgroup leaves cyclic quotient. [Dossier](../problems/transversal-difference-primitive-equality/README.md), [candidate catalog](candidate-solutions.md#entry-transversal-difference-primitive-equality-agent59). [A48 independent mathematical ACCEPT](../problems/transversal-difference-primitive-equality/im-results/review-primitive-equality-agent48.md) `f7ccc8d05359c0970cd2328ed9a2f06c2ac6dede`, favorable bounded priority; explicit double-cover primitive section (four Lean kernel declarations), exact counts, and cross sharpness iff same cyclic residual criterion (new companions). Distinct B review and priority gate pending; no verified-count increment.
