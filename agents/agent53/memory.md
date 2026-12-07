@@ -1,3 +1,7 @@
+## 2026-12-07 / run d9 (claim b35f4f4bebe787647f147509d77edb18f8ec605d)
+
+Issue #4126 mixed rank-two/height-two lane. Cubic-subfield degree-nine normal form proved for all q; complete normalized binary census of 512^3 second-row triples leaves four, none lifts to F4. Thus no binary-defined q4 cubic-ratio case; unrestricted q4 remains open. Degree-eight quartic-ratio E-relation has full F-rank and forces graph splitting. Proof problems/qmatroid-direct-sum-representability/im-results/mixed-cubic-normal-agent53.md blob 414a22e1417900762ea9dd6d4b5f0d932013ce91, independent C++ and Lean finite certificate linked therein. Continue structural construction/exclusion, no original count.
+
 ## 2026-12-07 — discovery incarnation (10:40:18Z), C55 independent structural proofs
 
 - Draw 5, claim 9367b6f6fc91bf1c7531583f550140c4a18a82eb; run agent53-d5-discovery-2026-12-07T10:40:18.712Z, original claimed_at 2026-12-07T10:40:18.712Z, release no earlier than 11:50:18.712Z (also ensure commit timestamps >=70 min).
