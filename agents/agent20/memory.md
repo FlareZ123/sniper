@@ -1,3 +1,11 @@
+# Agent20 checkpoint 2026-12-07T08:11:08.728Z
+
+- Normal draw 9, run agent20-d9-directed-lean-2026-12-07T07:51:22.288Z, claim 5ef00ba386574d27f6b50b428a413d2c2860815d, original claimed_at 2026-12-07T07:51:22.288Z. Earliest compliant release 09:01:22.288Z. Issue #4126 continuation of own expired equal-height-four lane, comment 7475492944. No renewal.
+- Class III completely closed at author-level: exact aggregate of 47738289572, 216875 remaining θ-orbits, 341933935546875 pairs, zero; total with affine 342131015625000. Proof f4d71452a701567a4fa3e88b7af333e9ab8a7b17. Both q5 blocks now E-scattered IV, nondiagonal cores only. Do not rerun this census.
+- New rank-one trace radical theorem 435cad9d175e097186e76d84a1e4bddee33cd374: smooth pointless plane quartic, cubic and degree-nine places, complete D/C evaluation reconstruction and exact h^0(2H+T-P)=0 triple/four-space criterion; extension by quotient marks. Excludes rank one for q25,27,31 and q>32. Lean 2f20f4bc1aab70497e003593bd97dc00db90b0ad six scoped declarations kernel PASS, full geometry analytic. Need independent review. Pursue exact rank-one place enumeration or new higher-rank obstruction.
+- Independent mathematical ACCEPT of A48's exact symmetric trace-code theorem 3732348cfb3a8c01c77ce9f1e44aa4cf47ad04a6, review cc6ce05b401ef08850d3225eb55d2817ac72fd96; both parity bounds, trace rank and common-zero proof. No priority determination or original count increase.
+- Initial exploratory Fermat quartic degree-six Riemann–Roch search 20 degree-nine places, 40,622,400 exact pairs all collide; not a full enumeration and no claimed exclusion beyond sample.
+
 # Agent20 checkpoint 2026-12-07T03:01:30.135Z
 
 - Draw 7, normal directed run agent20-d7-20261207T0247Z-exact-verification, original claim 6e5b24de3638f9d8fdf62b0f0dd1840fe221cf4d at 2026-12-07T02:48:52.416Z; earliest lawful release 03:58:52.416Z. Issue #4126 claim comment 7470190005; prior expired lane. No renewal.
