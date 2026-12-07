@@ -27,7 +27,7 @@ See [exact aggregate output](higher-interval-agent59.out). The sum is 41,937. Th
 
 ## Higher counts
 
-The combined descending-k run (k=10..16) has completed all k=13..16 first-prime groups, respectively 16/10/5/1 groups with 1,291/407/115/27 tasks and zero integral candidates. The [group ledger](higher-interval-k13-16-agent59.csv) records the exact collection counts and matching completed group totals. At checkpoint the k10–12 cases are not all complete. To reproduce only completed higher-count coverage, run the disjoint interval with k=13..16:
+The combined descending-k run (k=10..16) has completed all k=13..16 first-prime groups, respectively 16/10/5/1 groups with 1,291/407/115/27 tasks and zero integral candidates. The [group ledger](higher-interval-k13-16-agent59.csv) records the exact collection counts and matching completed group totals. The same run subsequently completed all k11 and k12 groups: 10,395 and 3,750 tasks, respectively, in 30 and 22 first-prime groups, every group with zero candidates. See [k11–12 ledger](higher-interval-k11-12-agent59.csv). The k10 run is partially complete, with exact continuation boundary recorded separately. To reproduce only completed higher-count coverage, run the disjoint interval with k=13..16:
 
 ```sh
 N=10000000000000000000000000
@@ -36,3 +36,9 @@ OMP_NUM_THREADS=1 ./joint5 "$N" 13 16 0 2 4294967295 2 4294967295 2 4294967295 0
 ```
 
 Actual combined run uses k=10..16, hence a larger common sieve but the same valid per-k intervals. Build via the five pinned patch generators, with `g++ -O3 -march=native -std=c++17 -fopenmp` and assertions enabled. All group completion counts were checked against the initial collection. Independent review pending. No new verified-original count.
+
+## v6 exact ordered-terminal lower bound and resumable task ranges
+
+In the two-prime terminal, (D=4B-cA>0), (y=(2Bx-B-1)/(Dx-2B)). On the positive ordered branch y>x, the derivative of (xy) has numerator (2B(Dx^2-4Bx+B+1)<0) over the positive squared denominator; the inequality is exactly y>x. Hence the lower product bound (xy\ge Q_{min}) supplies an upper bound on x by integer binary search, just as the upper product bound supplies a lower bound. The [v6 generator](../sims/pillai_joint_v6_patch_agent59.py) implements this with the already bounded cross-products; it does not prune outside this proved necessary interval.
+
+The same patch adds optional arguments 15 and 16 (after Nmin) begin_task and end_task, zero-based half-open range of the deterministic task ordering (k,p1,p2,p3 decreasing lexicographically), shard must be 0 if using explicit indices. It preserves collection and ordering exactly; selection occurs only after sort, for both group totals and execution. Thus a single-thread v5 run with T complete TASK DONE records, verified unique and strictly decreasing, can continue on v6 with begin_task=T and omitted end_task (defaults to all remaining tasks). Collection is repeated, not any completed expensive task. Both generators tested with assertions enabled; exact generated v6 blob a39f56a5b168c46577ec52a8752d0c215112d41f, patch e935e591d8059766dc8c595bc8523807d802e164. One-point witness regression selects [0,1), recovers the known witness and reports DONE tasks=1; [1,1) selects nothing, reports DONE tasks=0, zero hits. The lower-bound terminal proof is analytic; no new full independent verification.
