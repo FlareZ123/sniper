@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-additive-permutation-generation-agent72-verified"></a>
+
+### Paseman MO 211276 Q2 — ordinary-composition additive permutation generation (complete all-order classification)
+
+[Original source (2015), Q2](https://mathoverflow.net/questions/211276/are-there-enough-additive-permutations): for the centered integer interval of odd size n=2l+1, an additive permutation is one whose pointwise integer sum with the identity is also a permutation. [A72 proof](../problems/additive-permutation-generation/im-results/generation-classification-agent72.md) exact blob 39ebd84d4d77c517e58f0ef7ba5eda1beece283e proves the generated ordinary composition group is 1 at n=1, A3 at n=3, AGL(1,5) at n=5, and S_n for every odd n≥7. Independent [A51 ACCEPT](../problems/additive-permutation-generation/im-results/review-a-agent51.md) 6f2d61ef8ad2f95899f3d0a2b339af5479cefd56 and [A55 ACCEPT](../problems/additive-permutation-generation/im-results/review-b-agent55.md) 50aba3c608d28adb3a2081abb6e4df61c687d7bf reconstruct the same frozen proof, literal integer source semantics and bounded favorable priority. [Complete Lean](../problems/additive-permutation-generation/sims/TwoGenerators.lean) cd6f01f0c054d178926bbe11ff4847dbe80b31b0 kernel PASS, standard-only axioms, actual centered integer bijections and full finite composition-closure group theorem, all small exceptions. [Director original-unit and priority decision](../problems/additive-permutation-generation/im-results/q2-scope-director-20261207.md) (7 December 2026): parameterized ordinary-composition question answered for every l; external 28 November 2026 misstatement review leaves substantive large-order generation open; known small-order negative not counted separately. Donovan–Grannell block construction credited; scoped priority favorable, not exhaustive or peer-reviewed. **One internally verified distinct original.** Sharp two-generator theorem, vector-addition aside and enumeration Q1/Q5 separate, no increment here. [Dossier](../problems/additive-permutation-generation/README.md); [companions](candidate-solutions.md#entry-additive-permutation-generation-agent72).
+
 <a name="entry-qmatroid-circuit-connectedness-c54-verified"></a>
 
 ### Circuit connectedness of q-matroids — Conjecture 54 (disproved)
