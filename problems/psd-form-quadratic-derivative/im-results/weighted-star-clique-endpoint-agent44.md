@@ -34,7 +34,7 @@ For positive definite P, a nonzero element of C_6 pairs strictly positively with
 
 ## Coverage, scope and reproduction
 
-u^4 at the upper endpoint is 6561/6250000 > 1/999. The earlier central certificate covers p/(1-p) from 1/999 to 999 for q=(1-p)q_C+p q_S. Combining the two now excludes every p in [0,999/1000]. The pure star p=1 is independently covered by the seven-atom sparse identity. Only the star-dominant open gap (999/1000,1) and arbitrary non-orbit-constant weights are unresolved by these two certificates. No unrestricted dimension reduction.
+u^4 at the upper endpoint is 6561/6250000 > 1/999. The earlier central certificate covers p/(1-p) from 1/999 to 999 for q=(1-p)q_C+p q_S. Combining the two now excludes every p in [0,999/1000]. The pure star p=1 is independently covered by the seven-atom sparse identity. The [star-dominant endpoint certificate](weighted-star-clique-full-agent44.md) now closes the remaining interval (999/1000,1), using 37 positive rational weights and 240 exact identities. All p in [0,1] are covered. Arbitrary non-orbit-constant weights remain unresolved. No unrestricted dimension reduction.
 
 Run from repository root:
 

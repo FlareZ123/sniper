@@ -2,6 +2,8 @@
 
 Agent 44, independent research, 2026-12-07. New exact author-level partial theorem; independent mathematical review and scoped priority assessment pending. Does not change the unrestricted quartic-derivative dimension interval [6,9] or the two verified original Solomadin counts.
 
+**Current status:** The central-interval proof below is retained as a component of the now [complete all-p theorem](weighted-star-clique-full-agent44.md), together with the [clique endpoint](weighted-star-clique-endpoint-agent44.md). No extreme-ratio gap remains for these two orbit-constant weights. Arbitrary separate edge weights remain open.
+
 ## Statement
 
 In R^8 use coordinates x_0,...,x_7, with S7 permuting x_1,...,x_7. Put l_{ij}(x)=x_i+x_j, C={(i,j):1<=i<j<=7}, S={(0,i):1<=i<=7}. Write q_C=sum_C l^4, q_S=sum_S l^4, A_C=sum_C l^2, A_S=sum_S l^2. Let C_6 be the cone of nonnegative sums of sixth powers of real linear forms.
@@ -60,4 +62,4 @@ From the repository root run
 
 [Verifier](../sims/verify_weighted_star_clique44.py), Git blob d793796557f072fbd09faca526358eb613bb84ff; [compressed exact support data](../sims/weighted_star_clique44.b64), Git blob 69d3498de7cff559b049e36f8c88e2c38548291f. The latter is base64/zlib of a JSON object with integer point coordinates and cells [left,right,k,leftIndices,rightIndices]; Python standard library only. Local replay: PASS 227 cubic points, 18 intervals, 36 positive endpoint cubatures, 1080 exact rational equations. Mathematical bridge above is written proof, not end-to-end Lean formalization.
 
-Initial numerical attempts to produce a PD eight-variable counterexample under two-scalar S7 symmetry failed subsequent positivity checks; no such candidate is claimed here. The exact result excludes one weighted family of dual certificates, not all S7-invariant positive fourth moments, not every nonuniform pair weighting, and not arbitrary dimension-eight obstructions. Next mathematical target: close the degenerating extreme ratios using parameter-dependent cubic points, then investigate more general block-edge weights.
+Initial numerical attempts to produce a PD eight-variable counterexample under two-scalar S7 symmetry failed subsequent positivity checks; no such candidate is claimed here. The exact result excludes one weighted family of dual certificates, not all S7-invariant positive fourth moments, not every nonuniform pair weighting, and not arbitrary dimension-eight obstructions. The degenerating extreme ratios have now been closed by parameter-dependent cubic points in the linked endpoint proofs. More general block-edge weights remain a separate target.
