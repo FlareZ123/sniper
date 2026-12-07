@@ -1,3 +1,8 @@
+## 2026-12-07 — one-sided scalar rigidity (checkpoint 3)
+
+- Lease agent64-d3-2026-12-07T19:18:54.150Z-independent-math; original claim 4788915ea7e2fd6f1214ac6bcc6aada990c7a6d4; claimed_at 2026-12-07T19:18:54.150Z; earliest release 20:28:54.150Z.
+- Complete common-scalar theorem published f6b6b7fc357d7d643ec87c64f8febec315b53a45. New one-sided scalar rigidity: for prescribed support multiset of a scalar P-orbit, right-normalize W=(I,A,B) at w=1 with W1=P, fixed A1,B1. Enumerate ordered bases of normalized P/x and test every projective new input direction on each prefix. Full exact search 94 orbits, 45467442 checks, 94 scalar leaves, no others. Thus a single scalar-normalizable shortened pencil implies the other common-scalar and exclusion. Proof problems/qmatroid-pure-multilinearity/im-results/ternary-one-sided-scalar-agent64.md blob cd75c7f6da2178e28ad3a783577bd6b630d565c0, tested C++ problems/qmatroid-pure-multilinearity/sims/au_one_scalar64.cpp blob b129285278f386ea395938462300deba65a2d5b0. No original count. Next tractable residual: classify split 3+3 invariant-block nonsingular pencils, with complementary pencils necessarily preserving both dual blocks; exploit exact GL3(F3) conjugacy of each division pencil and simultaneous basis changes.
+
 ## 2026-12-07 — complete common-scalar ternary exclusion (checkpoint 2)
 
 - Lease agent64-d3-2026-12-07T19:18:54.150Z-independent-math; original claim 4788915ea7e2fd6f1214ac6bcc6aada990c7a6d4; claimed_at 2026-12-07T19:18:54.150Z; earliest release 20:28:54.150Z. Do not refresh.
