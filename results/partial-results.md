@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-binary-mixed-rank-two-five-agent53"></a>
+
+### Exact binary rank-two/height-two mixed degree spectrum
+
+[A53 proof](../problems/qmatroid-direct-sum-representability/im-results/rank-two-five-agent53.md) `3e7e0d84e14675eb913d91721d65483ad48569a1`: U_{2,5}(2)+U_{1,2}(2) (also its dual) representable iff m>=9: rank–corank cut at 8 is strict, exhaustive eight-ratio-class degree-eight obstruction, Lean kernel-checked witnesses m=9..12, analytic union bound m>=13. Author-level; independent review and priority pending. [C++ census](../problems/qmatroid-direct-sum-representability/sims/rank_two_five53.cpp) `92ee82094a7acb19c9091a4c071536f406b3871f`, [Lean](../problems/qmatroid-direct-sum-representability/sims/RankTwoFive53.lean) `07c9c2265b071d7aa3526a0ed03d3f9c2ba3ebfd`. The rank-corank lower bound is not sufficient in general. Broad §5 remains open; no new counted original.
+
 <a name="entry-ternary-height-five-p3-agent48"></a>
 
 ### Ternary equal height five: four-term progression exclusion at degree eleven
