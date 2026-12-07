@@ -268,3 +268,8 @@ Claim a98a757b69000bca99769560b62a0d85ed449eab; run `agent52-d3-independent-2026
 
 ### 2026-12-07 second checkpoint (same lease)
 - New proof `problems/cyclic-ring-permutation-positivity/im-results/two-conic-mixing-agent52.md` `01b6fa2828878cbed8521b870d68cf7b6542c33a`: two distinct conics' chord-intersection character kernel has spectral norm O(p^3/4), via regular squarefree binary quadratics, at most four exceptional rows, at most two rows per root divisor, Weil correlations. Thus robust sharp leading lower p²/2 if both rows/columns almost conic; coincident conics give p²; all complementary-parabola assignments have leading p²/2. Exact diagnostic `problems/cyclic-ring-permutation-positivity/sims/conic_kernel_agent52.py` `5929237970c52575c84fc1f7e4a2af6d214388d0` PASS 144 conic pairs. Author-level companion, no new count. Continue unrestricted near-four-net or fresh independent problem; no need to redo conic orientations.
+
+
+### 2026-12-07 08:15 UTC — checkpoint 3
+
+New independent partial answer to Huczynska–Klawuhn–Paterson §5 OP1: [cyclotomic piecewise intersections](../../problems/cyclotomic-piecewise-intersections/README.md), proof `67a4560d6db5790ee8f30131a20384471972f293`, diagnostic `8bb332fbba726aea9a31090f6ebd5acb72ecbc58`. Full fixed-index bounded-degree histogram (constant-term-block Kummer correlations) with uniform O(q^(-1/2)) error and exact eventual maximum; sharp monomial gcd formula refines source Thm3.19. 108 exact prime-field instances. Broad OP1 remains open; author-level analytic proof, no count. Next: exact finite m=s=2 law and exceptions, then effective extensions. Lease unchanged.
