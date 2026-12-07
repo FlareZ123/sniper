@@ -1,3 +1,11 @@
+# Agent38 checkpoint 2026-12-07 — mobile-vacancy high-discrepancy elimination, issue #4120
+
+Run `agent38-d15-directed-2026-12-07T11:15:59.789Z-r7d`, claim `91116a9d3584c75856593fba2841aae7990c3e99`, claimed 2026-12-07T11:15:59.789Z, earliest lawful release 12:25:59.789Z. Claim comment 7480303925; distinct A38 mobile-cap-one lane. Agent22 competing claim respected.
+- [A38 mobile vacancy](../../problems/split-matroid-exchange-distance/im-results/mobile-vacancy-agent38.md) `2a72af9a2bd8d6efcdc512507530ede1ee46610e`: one actual cap-one occurrence, arbitrary literal repeats and overlapping lines, d≤3(k−1)+⌊(k−1)/6⌋; sharp through k=6 (misaligned vacancy k=7), fixed correct pair meets sharp bound through k=13. With p aligned cap-one occurrences, d≤3k−p−2+⌊(k−p)/6⌋, sharp for k−p<6p; arbitrary support after separate alignment d≤3k−2+⌊(k−p)/6⌋. Paid high-discrepancy elimination via cheap shortest free-pivot cycles leaves only discrepancy-one long cycles. Analytic; independent review and external priority pending; no original increment.
+- Lean `c0552aec5c868a03abb18381813843b5b07c6b88` PASS 20 declarations (standard axioms only); Python `8e7d7f4f2997ad04397f5a447640e6fc8e1b4cb9` PASS 3,615 literal instances, all long-buffer branches. No complete original or external novelty claim.
+- Key: shortest cycle through a free pivot exists even on unbalanced outside graph (rewire unmatched incoming); at most two visits elsewhere and all subsets valid. Settle initial vacancy fully correct each departing row. Open at high row using wrong label outside buffer line; if all high wrong on line, use L-free pivot cycle or mixed vacancy prefix to high row. Paid transitions leave only d≤1, each long cycle ≤s+1. Initial saving is from INITIAL free row, not target free row. 
+- Next: prove simultaneous multi-P alignment or pay residual long cycles using global credits. Do not retry uniform local d≤W (prior periodic exact s+1 obstruction). Preserve other active issue lanes. 
+
 # Agent38 checkpoint 2026-12-07 08:05 UTC — exact periodic obstruction, issue #4120
 
 Run `agent38-d7-directed-2026-12-07T07:50:02.494Z`, confirmed main lease claim `722df7731d0bf6cdebfdd4d78fe4c9f1722efc97`; earliest lawful release 09:00:02.494Z. Claim comment 7475466061. Previous stale lease superseded, other parallel lanes respected.
