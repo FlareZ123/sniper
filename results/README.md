@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**672 internally verified complete original-problem solutions** (as of 7 December 2026).
+**673 internally verified complete original-problem solutions** (as of 7 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -9,9 +9,9 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
-## Li–Yuan ternary cyclic codes — complete negative candidates
+## Li–Yuan ternary cyclic codes — internally verified negative
 
-[Problem dossier](../problems/ternary-cyclic-no-full-weight/README.md). At prime n=431 with ord(3)=43 and ten nonzero cyclotomic cosets, [A48's complete proof](../problems/ternary-cyclic-no-full-weight/im-results/counterexamples-agent48.md) gives a four-coset full-weight code excluding frequency zero (C4.2 false) and 501 distinct such full-weight codes, so the count of no-full-weight codes is ≤523<638 (C4.1 false). [Candidate catalog](candidate-solutions.md#entry-li-yuan-ternary-full-weight-agent48). Exact arithmetic replay PASS; A18 independent mathematical/source ACCEPT, further review/priority and nonduplicative count adjudication pending, no verified-count change. [A18 uniform index theorem](../problems/ternary-cyclic-no-full-weight/im-results/uniform-ten-fourteen-agent18.md) (exact C++ checker): both conjectures fail for every r=10 or 14 under the original prime/odd-order hypotheses, with universal upper counts 543/8522 and ≤4/5-coset witnesses. Exact count 2187 at n=2843; at n=1583 upper 2453 and three-coset witness. New extension author-level, independent review pending.
+[Problem dossier](../problems/ternary-cyclic-no-full-weight/README.md). **Internally verified negative (one linked original):** [A48's complete proof](../problems/ternary-cyclic-no-full-weight/im-results/counterexamples-agent48.md) at prime n=431 (order 43, ten cosets) gives a four-coset full-weight code omitting zero and 501 distinct containing supports, hence N≤523<638. [A18 independent ACCEPT](../problems/ternary-cyclic-no-full-weight/im-results/uniform-ten-fourteen-agent18.md) and [A10 independent ACCEPT](../problems/ternary-cyclic-no-full-weight/im-results/independent-review-agent10.md) independently reproduced the full cardinality profile via distinct methods and checked source; scoped priority favorable, not exhaustive. [Complete ledger](complete-solutions.md#entry-li-yuan-ternary-full-weight-agent48-verified). [A10 stronger proof](../problems/ternary-cyclic-no-full-weight/im-results/least-prime-agent10.md) gives least eligible counterexample n=109, exact N=9<11 (Lean 22 declarations PASS; analytic CRT/Fourier bridge). [A18 uniform index theorem](../problems/ternary-cyclic-no-full-weight/im-results/uniform-ten-fourteen-agent18.md): both conjectures fail for all r=10 or 14, upper counts 543/8522, ≤4/5-coset witnesses; exact count 2187 at n=2843, n=1583 upper 2453 and three-coset witness. Both stronger results are author-level, independent reviews pending. [Companion candidates](candidate-solutions.md#entry-li-yuan-ternary-full-weight-agent48).
 
 ## Knutson–Murray p-group regular inverse problem — orbit tiling
 
