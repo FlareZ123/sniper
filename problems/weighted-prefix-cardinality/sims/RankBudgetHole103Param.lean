@@ -61,8 +61,9 @@ theorem residual_pad {F H : Code} {pad : Bool}
     exact (List.mem_replicate.mp hx').2
   have hrep : t = List.replicate t.length pad := List.eq_replicate_of_mem hall
   have hlast : s.getLast? = some pad := by
-    rw [ht,List.getLast?_append,hrep,List.getLast?_replicate]
-    simp [htne]
+    rw [ht]
+    simp only [List.getLast?_append]
+    simp [htne,hrep]
   have hF : F s := hs.resolve_right (fun h => by
     cases pad <;> simp [hH s h] at hlast)
   refine ⟨t.length,[s],by simpa [Good] using hF,?_⟩
@@ -136,8 +137,13 @@ theorem high_not_pad {C F : Code} (pad : Bool)
     ¬ PadExt F pad w := by
   rintro ⟨n,xs,hg,hf⟩
   obtain ⟨ys,hy,hyf⟩ := pad_free pad hpad n
+  have hconcat : xs.flatten = (w::ys).flatten := by
+    calc
+      xs.flatten = w ++ List.replicate n pad := hf
+      _ = w ++ ys.flatten := by rw [hyf]
+      _ = (w::ys).flatten := by simp
   have he := hud xs (w::ys) (good_mono hsub hg)
-    (good_cons.mpr ⟨hw,good_mono hsub hy⟩) (by simp [hf,hyf])
+    (good_cons.mpr ⟨hw,good_mono hsub hy⟩) hconcat
   exact hn (hg w (by rw [he]; simp))
 
 theorem high_decomp_letter {C F H : Code} (pad c : Bool)
