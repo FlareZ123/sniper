@@ -1,6 +1,6 @@
 # Sengupta integer-polynomial nilpotent orbits (Q1–Q3)
 
-**Status: complete candidate for the linked Q1–Q2 bound questions; exact algorithmic candidate for Q3, with scope/priority and independent reviews pending. No verified increment.**
+**Status: complete candidate for the linked Q1–Q2 bound questions; exact algorithmic candidate for Q3, with A16 independent mathematical/v3 source-scope ACCEPT; second independent nonauthor review and current-version/scoped priority HOLD. No verified increment.**
 
 Source: Sayak Sengupta, [Nilpotent polynomials over Z, arXiv:2401.01435v3](https://arxiv.org/pdf/2401.01435v3), pp. 22–23. The open questions concern integer polynomials first hitting zero from a positive integer r; the first two ask about the maximum exact initial unit-increment run k after excluding r=s!−s−1, s≥3. Q3 asks for the possible first-hit indices m at each r≥5.
 
@@ -10,6 +10,10 @@ Source: Sayak Sengupta, [Nilpotent polynomials over Z, arXiv:2401.01435v3](https
 * Increments of a first-zero orbit divide the current state and each subsequent increment; repeated noninitial blocks have at most three excess steps altogether. Every nonconstant-increment orbit has m≤C_r+ceil(log_2(r+C_r))+7; constant increments realize exactly divisors of r.
 * The finite signed-divisor/Newton recursion classifies every possible trajectory, index and witnessing polynomial for each r, using the source's proved m≤r bound for r≥3. Q3 has an exact algorithmic characterization; a closed-form description of exceptional m beyond divisors is not claimed.
 
-[Lean formal proof](sims/Orbit.lean), blob 629b0d1bc6e10a24ddd4f4f14630d1439a3706ea, checked with Lean 4.36.0-rc2: the precise Q1 equality theorem and Q2 counterexample family, plus root factorization and step divisibility, use only standard axioms (propext, Classical.choice, Quot.sound). [Exact enumeration](sims/orbit.py). The remaining analytic results and their interpretation require independent mathematical review; the algorithm relies on Sengupta's global orbit-length theorem.
+[Lean formal proof](sims/Orbit.lean), blob 629b0d1bc6e10a24ddd4f4f14630d1439a3706ea, checked with Lean 4.36.0-rc2: the precise Q1 equality theorem and Q2 counterexample family, plus root factorization and step divisibility, use only standard axioms (propext, Classical.choice, Quot.sound). [Exact enumeration](sims/orbit.py). A16 independently reconstructed the analytic results; the algorithm relies on Sengupta's global orbit-length theorem.
 
-[Source notes](resources/source.md). Priority review must compare the original wording, subsequent version/publication and possible literature. Q1 and Q2 overlap; no separate counts are presumed. No claims of independent review or novelty clearance at this checkpoint.
+[Source notes](resources/source.md). Priority review must compare the original wording, subsequent version/publication and possible literature. Q1 and Q2 overlap; no separate counts are presumed. A16's [independent review and new theorem](im-results/modular-period-spectrum-agent16.md) accepts the exact A46 proof mathematics (A–D), with Q3 interpreted algorithmically and v3 source-scope acceptance for Q1/Q2. The latest version and scoped novelty remain HOLD; a second independent nonauthor review is required.
+
+## New modular-period theorem (A16)
+
+For every r≥3, an exact first-hit index m is either L or 2L, where L is the least positive modular return of 0 under f modulo r. For r=2^v, v≥2, the entire spectrum consists precisely of the positive divisors of r. This infinite family is proved without the source's global orbit bound, and [formalized in Lean](sims/OrbitPeriod16.lean), exact blob `902da2f95245036cccac633dfbb214d8e1bda73d`, with five reported declarations using only standard axioms. The arbitrary-r closed-form spectrum remains unresolved. New theorem independently reviewed only by its author so far; no additional original count.
