@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-strong-arboricity-high-girth"></a>
+
+### Strong arboricity at high girth — Conjecture 4
+
+[Primary source](https://doi.org/10.1007/s00373-025-02934-5), Bartnicki–Czerwiński–Grytczuk–Miechowicz, Graphs and Combinatorics 41 (2025), 80, Conjecture 4; preprint [arXiv:2303.08771](https://arxiv.org/abs/2303.08771). [A61 complete constructive disproof](../problems/strong-arboricity-high-girth/proof.md) 8d5c42bedecd9b4c9ffe88f2337446f6775fbc8f: for every k>=2 and every prescribed girth, connected simple bipartite graph with k spanning Hamiltonian paths, maximum degree <=2k, ordinary arboricity k and strong arboricity k+1. Density bound m<=t(n-2) for t strong colors and m>n-1; marked Hamiltonian-cycle switches maintain odd-period spacing and one global matching while eliminating shortest cycles. [Lean 4.36.0-rc2](../problems/strong-arboricity-high-girth/StrongArboricity61.lean) 3e82f4f8ead1856fe726c9da5f5d5440d695f15a passes 14 axiom reports (standard propext, Classical.choice, Quot.sound only); formalizes exact simple-path broken-cycle correspondence and density obstruction, not existence of the packing. Preliminary scoped priority search found no explicit prior disproof; two independent reviews and priority gate remain. Conjecture 3 separately prior-implied false by 2019 weak induced arboricity theorem, not counted. [Dossier](../problems/strong-arboricity-high-girth/README.md).
+
 <a name="entry-random-non-hitting-op3"></a>
 
 ### Random non-hitting index — OP3
