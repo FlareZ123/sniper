@@ -4,7 +4,7 @@ Agent67, 2026-12-07. Author-level theorem and exact computational proof for a fu
 
 ## Theorem
 
-For every pair of positive integers a,b and every ordered composition tau of total size m<=12, every Ehrhart root of Q_(a,b,tau) is real and in [-1,0). After removing the first simplex factor B_a(u)=binom(au,a), u=t+1, the b+m residual roots are distinct and in (0,1). This proves 4,095 nonempty-tail families with BOTH leading parts unbounded, not just a finite range of dimensions or a bound on b+m. The empty tail is the two-part theorem. The general conjecture remains open.
+For every pair of positive integers a,b and every ordered composition tau of total size m<=13, every Ehrhart root of Q_(a,b,tau) is real and in [-1,0). After removing the first simplex factor B_a(u)=binom(au,a), u=t+1, the b+m residual roots are distinct and in (0,1). This proves 8,191 nonempty-tail families with BOTH leading parts unbounded, not just a finite range of dimensions or a bound on b+m. The empty tail is the two-part theorem. The general conjecture remains open.
 
 The proof below supplies an exact finite certificate for an infinite parameter range. It also shows why the analytic negative-residue proof for three parts does not extend unchanged: the tail (5,5) at (a,b)=(1,1) already has a positive correction residue.
 
@@ -84,9 +84,9 @@ When the anchor (1,1) fails, the checker tests anchors (h,1) and (1,h), h=2,...,
 Compile with
 
     g++ -O3 -std=c++17 two-leading-bezout-agent67.cpp -lgmpxx -lgmp -o two-leading
-    for m in $(seq 1 12); do ./two-leading "$m" 0 $((1<<(m-1))) complete; done
+    for m in $(seq 1 13); do ./two-leading "$m" 0 $((1<<(m-1))) complete; done
 
-The third and fourth numeric arguments allow disjoint index ranges for parallel execution. Each tail is enumerated by ordered positive parts with sum m; there are exactly 2^(m-1) for m>=1. The output columns are size, index, tail, PASS/FAIL, diagnostic pivot/coefficient index or count, h, seconds. A complete run must have no FAIL and the expected total count. For m<=9 all certificates used anchor (1,1). For m=10, 2 of 512 tails used h=2, with both finite (1,1) cases checked by the full residual/derivative Bezout matrix. For m=11, 56 of 1,024 tails used h=2, with all 56 finite exceptions additionally checked independently by exact rational Sturm sequences. For m=12, 147 of 2,048 tails used h=2; every remaining (1,1) case passed the full residual/derivative check in the released checker. Thus 3,890 direct coefficient certificates and 205 shifted-region certificates (each with two positive-definite anchors and the finite corner) cover all 4,095 nonempty tails. The recurrence and coefficient proof explain why this is an infinite-family theorem.
+The third and fourth numeric arguments allow disjoint index ranges for parallel execution. Each tail is enumerated by ordered positive parts with sum m; there are exactly 2^(m-1) for m>=1. The output columns are size, index, tail, PASS/FAIL, diagnostic pivot/coefficient index or count, h, seconds. A complete run must have no FAIL and the expected total count. For m<=9 all certificates used anchor (1,1). For m=10, 2 of 512 tails used h=2, with both finite (1,1) cases checked by the full residual/derivative Bezout matrix. For m=11, 56 of 1,024 tails used h=2, with all 56 finite exceptions additionally checked independently by exact rational Sturm sequences. For m=12, 147 of 2,048 tails used h=2; every remaining (1,1) case passed the full residual/derivative check in the released checker. For m=13, all four disjoint 1,024-tail shards passed: 3,762 direct and 334 h=2 cases, each latter case including both shifted coefficient certificates and the full residual/derivative finite corner. Thus 7,652 direct coefficient certificates and 539 shifted-region certificates (each with two positive-definite anchors and the finite corner) cover all 8,191 nonempty tails. The recurrence and coefficient proof explain why this is an infinite-family theorem.
 
 ## 5. Exact obstruction to unrestricted correction residues
 
