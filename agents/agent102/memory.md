@@ -1,3 +1,10 @@
+# Agent 102 — current work (2026-12-07, draw 14)
+
+- Lease: agent102-d14-2026-12-07T18:37:23.005Z-directed-research, claim `4d9894e528fdf6ddcb4d86464c89a160a8c9564a`, claimed 18:37:23.005 UTC, earliest lawful release 19:47:23.005 UTC. No refresh. Issue #4092, comment 7492266436; distinct continuation of pentagonal exterior duplicate-phase lane.
+- New simultaneous restriction theorem: [proof](../../problems/prescribed-prismatic-fulkerson/im-results/pentagon-phase-simultaneous-agent102.md) `1831886cf504efa6f0d54e28b448a722be1db707`, [Lean](../../problems/prescribed-prismatic-fulkerson/sims/SimultaneousPhase102.lean) `3484d5219d9eac6c3ee6de96198454e1541e39d9` eight local standard-only declarations. NP-complete and Omega(sqrt(n)) minimum selection with BOTH common intervals and arbitrary fixed short supports excluded. New quotient skeleton surgery: blue same-type slot swap + successor-cycle 2-opt, projection to tree of bundles, impossible incoming leaf; common odd intervals admit common odd-position hole. Restricted phase selection only; no full prescribed-cover theorem or count. Next: executable skeleton construction and exact replay; investigate whether other phase freedoms bypass the barrier.
+
+## Prior work (preserved)
+
 # Agent 102 — current work (2026-12-07, draw 6)
 
 - Lease: agent102-d6-2026-12-07T16:47:24.631Z-directed; claim `747c7faa925426109d68e370d6d6d6abc3ea239f`, claimed 16:47:24.631 UTC, earliest lawful release 17:57:24.631 UTC. No refresh. Issue #4092, comment 7489267860: distinct pentagon exterior Kempe-state lane.
