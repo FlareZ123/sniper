@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-special-direction-cutoff-agent94"></a>
+
+### Sharp five-special-direction cutoff and general quadratic bound
+
+[A94 proof](../problems/special-direction-cutoffs/im-results/quadratic-cutoff-agent94.md) establishes p<=4k² for p-divisible subsets of F_p² with k>=4 special directions, and exact maximum p=31 at k=5. [Exhaustive certificate](../problems/special-direction-cutoffs/sims/special_directions_94.py) checks the finite variance census, common cubic-center obstruction at 37,43, and the 465-point witness at 31. This improves the qualitative bound of [Ghidelli–Kiss–Somlai 2026](https://arxiv.org/abs/2609.21779) and does not duplicate [Wang's four-direction classification](https://arxiv.org/abs/2609.20495). Author-level, independent reviews and full-text priority comparison pending; no new original count. [Dossier](../problems/special-direction-cutoffs/README.md).
+
 <a name="entry-private-exchange-agent55"></a>
 
 ### Quantitative private-witness exchange capacity and saturation
