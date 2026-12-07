@@ -1,0 +1,8 @@
+# Source and priority record — 2026-12-07
+
+* I. Buczek, A. Grzesik, P. Kuc, arXiv:2611.07082v1, submitted Nov 4, 2026, [source](https://arxiv.org/abs/2611.07082). Indexed primary page 4 returned Conjecture 2.3: D^b_(2,infinity)(G)<=425 n^2/6498+o(n^2) for K4-free G. The surrounding text explains the balanced C5-blowup plus independent-set construction and the two competing partitions. [Indexed secondary assessment](https://pith.science/paper/2611.07082) reproduces the abstract and describes Theorems 1.7,1.8,2.2. The abstract reports upper 0.0671 n^2+o(n^2), and sharp conjectured constant. Theorem 1.8 is computer-assisted; this dossier does not independently certify its flag algebra calculation. Direct arXiv abs and PDF opens failed; the PDF itself was not read. No full solution was located by scoped title/conjecture searches; external priority and exact original-source checks remain pending.
+* A. Razborov, [More about sparse halves in triangle-free graphs](https://arxiv.org/abs/2104.09406), Sb. Math. 213:1 (2022), DOI 10.1070/SM9615. Abstract explicitly states universal bound 27/1024 n^2 on induced edges in a half.
+* W. Bedenknecht, G. O. Mota, C. Reiher, M. Schacht, [On the local density problem for graphs of given odd-girth](https://arxiv.org/abs/1609.05712), abstract explicitly states 1/50 sparse-half conjecture holds for triangle-free graphs with minimum degree >10n/29, or >n/3 if 3-colorable.
+* J. Balogh, F. C. Clemen, B. Lidicky, [10 problems for partitions of triangle-free graphs](https://arxiv.org/abs/2203.15764), broader context.
+
+The sharp C5 construction itself is prior art; the regular-core theorem, exact optimization reduction and stability bounds are this invocation's partial results, not claimed novel worldwide pending review.

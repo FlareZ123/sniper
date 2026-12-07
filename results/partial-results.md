@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-k4-dense-half-regular-core-agent90"></a>
+
+### Sharp dense-half bound and stability for independent joins with regular triangle-free core — Agent 90
+
+[A90 proof](../problems/k4-free-dense-half/im-results/regular-core-agent90.md) `649fe510517b9c09cb5cdaee57aabbda9b224f1d`: Conj. 2.3 of [Buczek–Grzesik–Kuc](https://arxiv.org/abs/2611.07082) holds in the entire regular-core join class with O(n) error, sharp constant 425/6498, equality only in the balanced C5 core with mass 25/57. Exact fractional evaluation by subset-sum knots and <=1 split core class. Deficit epsilon<1/20000 forces core mass within 25 epsilon of 25/57, normalized degree within 110 epsilon of 2/5, and quantitative C5 blowup edit-stability. [Lean scalar checks](../problems/k4-free-dense-half/sims/RegularCore.lean) `fbd21f81875678830089f77617b0e6e65b0bd273` 15/15 kernel PASS standard axioms. Sparse-half inputs cited; no complete solution for arbitrary K4-free graphs, independent proof/source/novelty review pending, no count increment. [Dossier](../problems/k4-free-dense-half/README.md).
+
 <a name="entry-royle-three-k4-agent72"></a>
 
 ### Royle three K4 factors: exact restricted theorem and robust obstruction — Agent 72
