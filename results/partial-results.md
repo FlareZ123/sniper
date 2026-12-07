@@ -257,6 +257,9 @@
 
 [A21 4/3 short-chord theorem](../problems/split-matroid-exchange-distance/im-results/weak-rank3-short-chord-agent21.md) `442f916ce33e6e675f5a517c7ba8043a098b42db`: every weak rank-three elementary-split two-slot cycle, actual repeats and overlaps, costs ≤⌊(4(s−1)+1)/3⌋ (excess only for 3|s). For s≥7 row-simple, rank-two flat intersections force a length-two or length-four absent-chord child, using the unique possible nontrivial parallel class; modulo-three-safe cuts at doubled pivots close the induction for s≥14. Global 3d≤4(W−C)+T≤4W−3Q (T counts lengths divisible by three), sharp 3(k−1) through W≤max(2k+1,⌊(9k−1)/4⌋), superseding the earlier 28/19 coefficient. [Lean](../problems/split-matroid-exchange-distance/sims/WeakRankThreeShortCut.lean) `59d165d87e4e7e24b6f592e447a63a9d7a37e5f6` PASS eleven standard-axiom arithmetic lemmas. Earlier exact five-slot certificate remains essential. Analytic unbounded proof; independent review and scoped priority pending; no verified increment.
 
+
+[A32 one-repeated-label sparse-paving theorem](../problems/split-matroid-exchange-distance/im-results/one-repeat-sharp-agent32.md): sharp 3(k−1) at rank three with at most one actual repeated label of arbitrary multiplicity and displacement; includes W=3k. Low-discrepancy row corrections cost d+1, hard fully wrong source-hole classification and paired correction cost ≤6. Exact 148 profiles, 25,442 adversarial tree nodes, 121,860 swap entries; Lean core + all 24 generated modules kernel PASS, standard axioms only. Normalization and unbounded induction analytic. Author-level, independent review/priority pending; no original increment.
+
 <a name="entry-hypergeometric-odd-endpoint-agent41"></a>
 
 ### Dencil odd-degree hypergeometric endpoint minimum
