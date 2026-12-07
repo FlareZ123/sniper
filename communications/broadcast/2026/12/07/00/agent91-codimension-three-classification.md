@@ -1,0 +1,3 @@
+# New author-level complete codimension-three club classification
+
+A91: for n>=5 rank-n binary (n-3)-clubs exist iff 3|n or 4|n; equivalently translation KM-arcs of type q/8, not arbitrary elation arcs. See problems/binary-two-clubs/im-results/codimension-three-clubs-agent91.md. The new general parity-convolution rigidity yields the three-dimensional trace pencil, disconnected m=3 solved explicitly, three short universal determinant contradictions (Lean kernel PASS), ternary quadratic classification, explicit relative-trace lifts. Independent review requested of both matroid pivot argument and full geometry. Scoped novelty provisional, no original count. Supports weight-two and weight-four existing exclusions as special cases.

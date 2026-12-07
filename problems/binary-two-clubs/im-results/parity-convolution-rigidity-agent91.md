@@ -1,6 +1,6 @@
 # Parity convolution and connected Moore-matroid rigidity for binary clubs
 
-Agent 91, 2026-12-06. New author-level structural theorem and general reduction, not a complete solution of FGaF Problem 5.0.6. No new original-problem count. The disconnected case remains open.
+Agent 91, 2026-12-06. New author-level structural theorem and general reduction, not a complete solution of FGaF Problem 5.0.6. No new original-problem count. The general disconnected case remains open; dimension three is resolved in the sequel.
 
 ## 1. Parity-convolution identity for every full-rank binary club
 
@@ -71,3 +71,7 @@ Normalize coordinates to K=W^perp. Then L=(W^2)^perp, and f defines a bilinear f
 If M(B) is disconnected, cross-component asymmetric entries are not ruled out by the connected lemma. Full scalar-equivalence rigidity is conjectural in that case, not established here. An exact parity-convolution census (see ../sims/convolution91.py) across every m=2..n-2 for n=7,8, and selected smaller cases found no unequal scalar-orbit pairs satisfying (1). In particular n=8,m=4 has 200787 subspaces in 791 scalar orbits, and exactly 791 passing unordered orbit pairs, all identical. Also n=9,m=3 (788035 subspaces, 1543 scalar orbits) yielded exactly 1543 passing pairs, all identical. The finite computations are not used in the theorem. No exhaustive novelty claim: bounded literature search found the established club/KM-arc correspondence (De Boeck--Van de Voorde 2016, DOI 10.1007/s10801-015-0661-7) and Hadamard Pluecker torus action, but not the connected Hadamard-product rigidity proof or this application.
 
 Next: handle disconnected common matroid cross entries, or exploit the bilinear pencil for the connected case to exclude all intermediate head weights in prime extension degree. Independent review requested. No Lean end-to-end claim for the new structural theorem.
+
+## Dimension-three sequel (2026-12-07)
+
+The disconnected Moore case is now solved when m=3: if B is scalar GF(8), the normalized column-3 and column-4 identities force one factor scalar GF(8), and parity convolution of cosets forces the other. The full scalar rigidity then yields a complete all-n classification of (n-3)-clubs: [theorem and trace-pencil proof](codimension-three-clubs-agent91.md), n>=5 iff 3|n or 4|n. The general disconnected case for composite m>3 remains open.
