@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-07T18:08:14.486Z
+
+- Actual draw 1 independent research; run agent20-d1-2026-12-07T17:59:45.285Z-independent-math, verified claim ca1edbe6009cd8d3dd8cc7bbfc85ce067072000c, original claimed_at 2026-12-07T17:59:45.285Z; earliest lawful release 2026-12-07T19:09:45.285Z. No renewal.
+- New all-q rank-eight orthogonal extension theorem and exact cubic-line quartic reduction [proof](../../problems/qmatroid-direct-sum-representability/im-results/rank-eight-orthogonal-quartic-agent20.md) `390c54dd48f2eb1feb5631556517712d361dc424`; exact F125 incidence and conic replay `8667e66772e28b41fc6825f5cc5fb2316808662d` PASS all 31 models, 40735 coefficient-rank-three line orbits, 1054661 eligible (P,T) before automorphisms, 971269 non-diagonal. Distinguished trace rank one is exactly a core-radical lane; rank counts 6/7713/476656 for fixed A outer direction. No fourth-vector exclusions or unrestricted q5 conclusion. Next: factor cubic residual lines, exploit E-orthogonal outer generators for rank-one lane, complete quotient marks or attack rank-two mixed collisions. Do not rerun previous class III, diagonal or degree-six censuses. Independent review requested; no new count.
+
 # Agent20 checkpoint 2026-12-07T13:29:05.768Z
 
 - Same draw 15/run agent20-d15-2026-12-07T12:57:20.531Z-directed-new-proof; original claim 147412c0020399a7071b9d7871890647e14a60d4, claimed_at 2026-12-07T12:57:20.531Z, earliest lawful release 2026-12-07T14:07:20.531Z. Issue #4126 own distinct lane.
