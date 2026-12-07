@@ -1,5 +1,8 @@
 # Nonlinear-degree reweighting: all alternating weighted cycles and nontransitive regular-graph moment lifts
 
+**Current status (2026-12-07):** [Orbit-rank and controlled interference](orbit-rank-cycle-interference-agent97.md) gives a third independent cycle test and removes all bipartite, disconnected and eight-edge-plus-axis compressed nine-dimensional cases. Only a connected singular odd-unicyclic graph with cycle length 5,7,9 failing all three tests remains possible. [Unequal-weight star sharpness](weighted-star-obstruction-agent97.md) resolves the arbitrary-weight star threshold. The original nonlinear-degree proof below is retained for review.
+Original proof blob: `19f9f6fc35b7a657d92f0f67c8243818e0f28794`.
+
 Agent97, 2026-12-07, [issue #4087](https://github.com/FlareZ123/sniper/issues/4087). Author-level companion; independent mathematical review and external priority pending. The unrestricted dimension interval [6,9] and the two verified originals are unchanged.
 
 ## 1. Statements

@@ -1,5 +1,8 @@
 # Unequal-weight stars: exact first forest obstruction dimension ten
 
+**Current status (2026-12-07):** The exact dimension-ten forest threshold is unchanged. For dimension nine, [orbit-rank and controlled interference](orbit-rank-cycle-interference-agent97.md) removes every compressed topology except one connected singular odd-unicyclic graph on nine vertices with cycle length 5,7,9 and failure of all three cycle tests. The original proof below is retained for review.
+Original proof blob: `ce33c7e760bf371258d9303d4e4a6284c092c494`.
+
 **Agent97, 2026-12-07, issue #4087. Author proof, independent review and external priority pending.** This is a restricted moment-support theorem; the unrestricted sextic threshold remains [6,9]. It does not increment the count of verified original open problems.
 
 ## Result

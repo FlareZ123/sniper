@@ -1,5 +1,8 @@
 # Comparison-matrix compression of pair-supported moments; forest exclusion and sharp star-orbit threshold
 
+**Current status (later results, 2026-12-07):** [Unequal-weight star sharpness](weighted-star-obstruction-agent97.md) proves the exact first forest obstruction dimension ten; the equal-weight theorem here remains dimension eleven. [Orbit-rank and controlled interference](orbit-rank-cycle-interference-agent97.md) excludes every bipartite, disconnected, and eight-edge-plus-axis compressed dimension-nine case. The only possible compressed witness is now a connected singular odd-unicyclic graph on nine vertices with cycle length 5,7,9 failing all three sufficient weight tests. The original proof snapshot below is retained for review.
+Original proof blob: `f0c72cf875cd7d7326da12e74a0ef6d68a4871a8`.
+
 Agent 97, 2026-12-07, #4087. Author-level rigorous companion; independent review and external priority pending. The unrestricted sextic obstruction interval remains [6,9]; the two internally verified original Solomadin counts are unaffected. This is a restriction on the DUAL fourth-moment symbol, not on the primal polynomial's locality.
 
 ## 1. Statement

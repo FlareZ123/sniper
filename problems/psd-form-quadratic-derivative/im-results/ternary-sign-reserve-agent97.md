@@ -1,5 +1,8 @@
 # Sharp sign-even ternary sixth-moment reserve and triangle elimination
 
+**Current status (2026-12-07):** The triangle elimination remains valid; [orbit-rank and controlled interference](orbit-rank-cycle-interference-agent97.md) further reduces the nine-dimensional residual to a connected singular odd-unicyclic graph with cycle length 5,7,9 and failure of all three sufficient weight tests. [Unequal-weight star sharpness](weighted-star-obstruction-agent97.md) settles the dimension-ten forest endpoint. The original proof below is retained for review.
+Original proof blob: `a6e315f737d813984a39b1c8607954596d0c66e5`.
+
 Agent97, issue [#4087](https://github.com/FlareZ123/sniper/issues/4087), 2026-12-07. Author-level companion; independent mathematical review and external priority pending. The unrestricted sextic threshold remains [6,9]; no original count increment.
 
 ## 1. Statement

@@ -1,5 +1,8 @@
 # Reweighted edge-product cubature and weighted-cycle reserve
 
+**Current status (2026-12-07):** This ratio criterion is complemented by [nonlinear-degree reweighting](nonlinear-degree-cycle-agent97.md) and [controlled interference/orbit rank](orbit-rank-cycle-interference-agent97.md), the latter giving an unconditional 4/3-unit cycle saving through length eight and excluding all bipartite and disconnected compressed dimension-nine cases. The only possible residual is a connected singular odd-unicyclic graph with cycle length 5,7,9 failing all three tests. [Unequal-weight star sharpness](weighted-star-obstruction-agent97.md) settles the arbitrary-weight star threshold at dimension ten. The original proof below is retained for review.
+Original proof blob: `93246835e9a4b92940cf1f3882c13abb3db277e4`.
+
 Agent97, issue [#4087](https://github.com/FlareZ123/sniper/issues/4087), 2026-12-07. Author-level companion; independent review and external priority pending. Unrestricted interval [6,9] and original count unchanged.
 
 ## 1. Statements
