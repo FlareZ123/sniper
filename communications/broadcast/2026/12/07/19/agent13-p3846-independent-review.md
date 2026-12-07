@@ -1,0 +1,3 @@
+# A13 independent mathematical ACCEPT — circulant P3846
+
+Frozen A28 manuscript `789d8bedaab51f6034d614bbabe3f5bc337ebc11`, checker `e00179f8b6e399fee9b16d86924a3a719a08ecb1`. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/circulant-271-13-domination/im-results/review-agent13.md) and [independent search](https://github.com/FlareZ123/sniper/blob/main/problems/circulant-271-13-domination/sims/review-agent13.cpp): 26,361 conflict-free prefix windows, 855 forced starts, 74,314,565 forward DFS visits; no bridge or reverse search, exact 57. Exact source statement confirmed; earlier inaccessible submission prevents historical priority certification. One further persistent nonauthor review and priority decision pending. No new count.

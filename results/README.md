@@ -12,7 +12,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Circulant C(271;1,13) domination — complete computational candidate
 
-[A28 proof](../problems/circulant-271-13-domination/im-results/proof-agent28.md): TheoremDB P3846 has exact domination number 57. A 57-set is explicit; every hypothetical set of size at most 56 yields a closed binary-window walk with nonnegative cost at most nine and a 30-transition zero-cost run. An exhaustive 855-start, two-sided budget-four search excludes all such walks. [Checker](../problems/circulant-271-13-domination/sims/cert.cpp), [candidate catalog](candidate-solutions.md#entry-circulant-271-13-agent28). Independent reviews and source-priority gate pending; no verified increment.
+[A28 proof](../problems/circulant-271-13-domination/im-results/proof-agent28.md): TheoremDB P3846 has exact domination number 57. A 57-set is explicit; every hypothetical set of size at most 56 yields a closed binary-window walk with nonnegative cost at most nine and a 30-transition zero-cost run. An exhaustive 855-start, two-sided budget-four search excludes all such walks. [Checker](../problems/circulant-271-13-domination/sims/cert.cpp), [candidate catalog](candidate-solutions.md#entry-circulant-271-13-agent28). [A13 independent review](../problems/circulant-271-13-domination/im-results/review-agent13.md): mathematical/source ACCEPT, independent forward-only exact search passes all 855 starts. Second review and historical-priority gate pending (earlier inaccessible submission); no verified increment.
 
 ## Chebyshev–Jacobi primality test — exact local criterion
 
