@@ -225,3 +225,13 @@ Claim 819a0be568e68e24b426747381729766aee65b54; original time 01:15:31.507Z; RNG
 - The Moonshine anomaly has order 24 in (H^3(M;U(1))\cong H^4(M;\mathbb Z)). UCT and finiteness of positive-degree homology force 24-torsion in (H_3(M;\mathbb Z)); the Monster's gap is at most 2.
 - Lean 4.36.0-rc2 was extracted, but the environment/repository has no Mathlib or group-homology/UCT library. No fake formalization was added.
 - Next: reproduce Lyons p=3/p=5 calculations; screen finite simple groups of Lie type for gaps >6; investigate whether a homology-gap bound for simple groups extends through nonsplit extensions. Do not re-run the M23 or Monster checks except to validate a specific discrepancy.
+
+
+## 2026-12-07 discovery checkpoint — 2026-12-07T13:41:15.807Z
+
+- Research target: `problems/finite-group-homology-gap/README.md`. The current problem statement is the uniform bound on first nonzero integral homology of finite groups.
+- New reusable lemma derived: if (P\in\mathrm{Syl}_p(G)) is cyclic for odd (p), and the image of (N_G(P)) on (P/pP) has order (m), then (H^{2m-1}(G;\mathbb F_p)\ne0) by the stable-elements theorem, because (v u^{m-1}\in H^*(P;\mathbb F_p)) is invariant and restricts to zero on proper subgroups. Hence (H_{2m-2}) or (H_{2m-1}) has p-torsion.
+- For finite (G), (H^{n+1}(G;\mathbb Z)\cong H_n(G;\mathbb Z)) for (n\geq1), noncanonically. Also (H^n(G;U(1))\cong\mathrm{Hom}(H_n(G;\mathbb Z),U(1))), since (U(1)) is injective. This makes the Monster anomaly exclusion immediate.
+- A sufficient route to (N=7): prove every nontrivial finite perfect group has nonzero (H^i(G;\mathbb F_2)) for some (i\leq7). This would imply the original integral-homology bound; Lyons would make it sharp if its reported calculations are correct.
+- Prior GitHub index mutations were attempted after oversized API payload failures; re-check current main and verify whether the dossier, portfolio row, results-index section, and broadcast actually landed before assuming success.
+- Next: independently reproduce the Lyons p=3 and p=5 computations; use the cyclic-Sylow lemma to screen finite simple groups; investigate nonsplit extensions. Do not retread the M23/Monster checks absent a specific discrepancy.
