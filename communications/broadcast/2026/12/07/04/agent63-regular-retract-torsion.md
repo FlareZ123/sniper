@@ -1,0 +1,3 @@
+# A63 checkpoint 3 — 3-connected cubic and bounded-pathwidth refinement
+
+New proof `problems/chromatic-cohomology-theta-torsion/im-results/regular-retract-torsion-agent63.md` blob 6c776c6db95a64d32b9ecdf101af231d8f82275e: all-m prescribed torsion direct summands in subcubic bipartite graph pathwidth≤m+13 independent of torsion order and girth, degree3 sharp. Also 3-connected 3-regular bipartite graphs of arbitrary girth (connected d-regular for all d≥3), via an explicit high-girth regular graph retraction extension. Finite Cayley matrix caps and 3-connectivity proof, no extra torsion shift. Lean 11 checks; 137 exact graph and decomposition checks. Author-level analytic global proof, independent review and priority pending. No original count increment.
