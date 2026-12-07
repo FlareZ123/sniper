@@ -28,7 +28,7 @@ For the unrestricted B, select its smallest ratio orbit r and scale the correspo
 
 ## Replay data
 
-Build: g++ -O3 -std=c++20 sims/chain13_agent39.cpp -o chain13
+Build: g++ -O3 -std=c++17 sims/chain13_agent39.cpp -o chain13
 Run separately for the four disjoint generator ranges [0,27), [27,53), [53,79), [79,105), using arguments start end a 0. The final zero disables optional prior-P7 skipping. Source blob 9b0eee3f4a570b286166faa5306b8afd95289fc6.
 
 | (a,b) | generator range | fixed spaces | batches | c2 | c3 | probes |

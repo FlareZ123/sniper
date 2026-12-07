@@ -14,7 +14,7 @@ The common-mask search is the same exact quotient-slope recursion proved in the 
 
 ## Reproduction and exhaustive counts
 
-Source [Bchain13_agent39.cpp](../sims/Bchain13_agent39.cpp), blob 02d09c00ae967c269677cee3970c965cf4fe66ea. Compile g++ -O3 -std=c++20 sims/Bchain13_agent39.cpp -o Bchain13 and run with arguments start end 4 1, where end is exclusive and the last argument enables the above justified skip. Four independent ranges completed:
+Source [Bchain13_agent39.cpp](../sims/Bchain13_agent39.cpp), blob 02d09c00ae967c269677cee3970c965cf4fe66ea. Compile g++ -O3 -std=c++17 sims/Bchain13_agent39.cpp -o Bchain13 and run with arguments start end 4 1, where end is exclusive and the last argument enables the above justified skip. Four independent ranges completed:
 
 | Range | Fixed spaces | Skipped | Batches | c2 | c3 | c4 | c5 | Probes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
