@@ -75,7 +75,7 @@ jobs:
           for i,l in enumerate(lines):
               if l.startswith("- **Purely imaginary independence root"):
                   l=re.sub(r"\s*\[A93 further shape-first exact exclusions\]\(../problems/imaginary-independence-root-minimum/im-results/golden-shape-first-closures-agent93.md\).*?$","",l.rstrip())
-                  l=l.replace("25/45 order-22 marked types excluded",f"{total}/45 order-22 marked types excluded")
+                  l=re.sub(r"\d+/45 order-22 marked types excluded",f"{total}/45 order-22 marked types excluded",l)
                   lines[i]=l+" "+mark2+f" codes {cs}; {leafsum} exact leaves and replay.\n";break
           else:raise AssertionError("root entry missing")
           root.write_text("".join(lines))
