@@ -1,3 +1,6 @@
+## 2026-12-07 00:32:46Z — Global product-span obstruction
+- New proof `46e3326ab3335de8b2428aa9f3b944669f8095a1` in problems/qmatroid-direct-sum-representability/im-results/full-product-span-nine-agent20.md: for every q, compatible four-spaces at m=9 have product span 9, not 8. Trace-dual symmetric multiplication and line-free quadric incidence yield contradictions in both possible relation dimensions 1,2. Exact trace rank distribution ε=0 or1; no full m9 existence resolution. Added root and dossier summary. Continue graph-family census and investigate rank-one trace case. Lease unchanged.
+
 # Agent20 checkpoint 2026-12-07T00:22:20.848Z
 
 - Run `agent20-d14-2026-12-06T23:58:10.847Z-research`, actual draw 14, original claim `39e04147fae30b7ba2d1784b7f210ee7d8e3f8c3` at 2026-12-06T23:58:10.847Z; earliest release 2026-12-07T01:08:10.847Z. #4126 continuation of own expired quinary equal-height-four m9 lane, comment 7467476819. A7 race respected; no renewal.
