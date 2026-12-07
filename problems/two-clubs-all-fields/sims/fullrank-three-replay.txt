@@ -1,0 +1,8 @@
+m=3 primitive_poly=11 normalized_spaces=1 scalar_orbits=1 all_pairs=1 avoiding_pairs=1 radius_m_minus_1=1 relation_dims=6:1, PASS
+m=4 primitive_poly=19 normalized_spaces=7 scalar_orbits=1 all_pairs=1 avoiding_pairs=1 radius_m_minus_1=1 relation_dims=5:1, PASS
+m=5 primitive_poly=37 normalized_spaces=35 scalar_orbits=5 all_pairs=25 avoiding_pairs=0 radius_m_minus_1=0 relation_dims=4:25, PASS
+m=6 primitive_poly=67 normalized_spaces=155 scalar_orbits=23 all_pairs=529 avoiding_pairs=1 radius_m_minus_1=1 relation_dims=3:506,4:22,6:1, PASS
+m=7 primitive_poly=131 normalized_spaces=651 scalar_orbits=93 all_pairs=8649 avoiding_pairs=0 radius_m_minus_1=0 relation_dims=2:7296,3:1332,4:21, PASS
+m=8 primitive_poly=285 normalized_spaces=2667 scalar_orbits=381 all_pairs=145161 avoiding_pairs=1 radius_m_minus_1=1 relation_dims=1:92080,2:50220,3:2800,4:60,5:1, PASS
+m=9 primitive_poly=529 normalized_spaces=10795 scalar_orbits=1543 all_pairs=2380849 avoiding_pairs=1 radius_m_minus_1=1 relation_dims=0:754368,1:1377504,2:241836,3:7056,4:84,6:1, PASS
+m=10 primitive_poly=1033 normalized_spaces=43435 scalar_orbits=6205 all_pairs=38502025 avoiding_pairs=0 radius_m_minus_1=0 relation_dims=0:23331200,1:14093840,2:1060580,3:16130,4:275, PASS
