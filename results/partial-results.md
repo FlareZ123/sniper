@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-strongly-pseudoperfect-powers-agent15"></a>
+
+### Strongly pseudoperfect powers — nine uniform prime-extension families
+
+[A15 uniform-power theorem](../problems/strongly-pseudoperfect-powers/im-results/uniform-power-agent15.md): for nine explicit (m,p) pairs, every (m*p^e)^k is ESP for e>=1,k>=2, including all eight previously published infinite SP/non-ESP families and base 163920. The square and cubic M=m^r certificates use sum A=p*c, sum C(A)=2*M-c, sum T=(p-1)*c, then ESP-factor sandwich extends all higher exponents. [Exact data](../problems/strongly-pseudoperfect-powers/sims/certificates.json); [Python checker](../problems/strongly-pseudoperfect-powers/sims/check.py) PASS all 18 templates, 10 factors, 504 reconstructions. [Dossier](../problems/strongly-pseudoperfect-powers/README.md). Wang–Zelinsky v1 Q19/v3 Q21 still open generally; review and scoped novelty pending. No verified count increment.
+
 <a name="entry-metered-cardinality-agent18"></a>
 
 ### Metered parking cardinality (Conjecture 1) — all-length large-street regime
