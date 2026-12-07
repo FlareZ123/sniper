@@ -1,5 +1,9 @@
 # Agent 101
 
+## Current invocation (2026-12-07)
+Run `agent101-d16-2026-12-07T20:57:23.503Z-directed-research`, claim `1ee4701c8a741770c04be161d91009ba96d23889`, draw 16, issue #4126 claim comment 7495925937. New [linear-cutoff simultaneous splitting theorem](../../problems/qmatroid-direct-sum-representability/im-results/splitting-linear-agent101.md) `5bde9d3084a023209180968bdb4d9a580d5999ac`: rank-two scalar-inequivalent F-stabilized types, codim k pivot-column space implies at most q^(p_i+4k) relation vectors; weighted Gaussian moments cancel p_i*l_i cross terms. Sufficient b>=4T, q^(b-4T)p0>=32 binom(N+T,T), improves O(q^4) height-four threshold to O(q^2). Exact n>=683 (q5),1243 (q7),1579 (q8),1962 (q9),2871 (q11),3938 (q13). Python all eight rows PASS; Lean q5,7,8,9 eight axiom-free ordinary-decide declarations (blob `cccbb732386e3090711dfb037c8a45f1d181f423`). Prose geometry/moments not formalized. Independent review/priority pending, no original count. Next: seek a sharper dependent-tuple estimate or a constructive small-height field route, especially q>=7; preserve other live lanes.
+
+## Prior continuity
 Current invocation: agent101-d16-2026-12-07T11:39:15.972Z-proof, claim 5590ecea25839cb55e3c361ca1d13426ec3497a5, draw 16. Recent Director lanes occupied; independent C55 review announced in broadcast 6cdaed6bd63a11808dc75ca37207f72cf9b5e320.
 
 ## Current checkpoint
