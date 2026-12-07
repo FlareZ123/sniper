@@ -1,5 +1,5 @@
 // Optional literal refresh of expanded root-owned detail accounts; no writes or mathematical verdicts.
-function planRootExistingDetailRefresh({root,details,edits,maxShardBytes=131072,allowAnchoredOwners=false}={}){
+function planRootExistingDetailRefresh({root,details,edits,maxShardBytes=131072,allowAnchoredOwners=false,allowAdjacentListItems=false}={}){
   // Literal inequalities (e.g. b<a and ...) are not HTML anchor markup.
   const anchorMarkup=/<a(?:\s+[\w:.-]+)*(?:\s+[\w:.-]+\s*=|\s*\/?>)/i;
  const sections={"## What has been achieved":"what-has-been-achieved","## Current cross-problem findings":"current-cross-problem-findings","## Important continuing research fronts":"important-continuing-research-fronts"};
@@ -11,7 +11,7 @@ function planRootExistingDetailRefresh({root,details,edits,maxShardBytes=131072,
  const eq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
  function parse(f){if(!f||!/^[0-9a-f]{40}$/.test(f.sha)||typeof f.content!=="string"||/\r(?!\n)/.test(f.content)||(/\r\n/.test(f.content)&&/(?<!\r)\n/.test(f.content)))throw Error("Missing pinned ordinary text or mixed line endings");const nl=f.content.includes("\r\n")?"\r\n":"\n";return {sha:f.sha,original:f.content,nl,lines:f.content.split(nl)}}
  function visible(lines){let fence=null,comment=false;return lines.map(l=>{const m=l.match(/^ {0,3}(`{3,}|~{3,})/);if(fence){if(m&&m[1][0]===fence[0]&&m[1].length>=fence.length&&!l.slice(m[0].length).trim())fence=null;return false}if(comment||l.includes("<!--")){let start=comment?0:l.indexOf("<!--")+4;comment=l.indexOf("-->",start)<0;return false}if(m){fence=m[1];return false}return true})}
- if(typeof allowAnchoredOwners!=="boolean"||!Array.isArray(edits)||!edits.length||!details||!Number.isSafeInteger(maxShardBytes)||maxShardBytes<1||maxShardBytes>131072)throw Error("Invalid refresh inputs");
+ if(typeof allowAnchoredOwners!=="boolean"||typeof allowAdjacentListItems!=="boolean"||allowAdjacentListItems&&!allowAnchoredOwners||!Array.isArray(edits)||!edits.length||!details||!Number.isSafeInteger(maxShardBytes)||maxShardBytes<1||maxShardBytes>131072)throw Error("Invalid refresh inputs");
  const r=parse(root),orig=r.lines.slice(),rv=visible(orig),work=new Map(),used=new Set(),changed=[],guards={"results/README.md":r.sha};
  for(const {oldLine,summary} of edits){
   if(typeof oldLine!=="string"||oldLine.length<601||/[\r\n]/.test(oldLine)||typeof summary!=="string"||!summary.trim()||anchorMarkup.test(summary)||/[\r\n]|<!--|\]\(|\b[0-9a-f]{40}\b/i.test(summary))throw Error("Invalid literal edit");
@@ -26,7 +26,22 @@ function planRootExistingDetailRefresh({root,details,edits,maxShardBytes=131072,
   let heading=null;for(let j=0;j<i;j++)if(rv[j]&&/^ {0,3}#{1,6} /.test(orig[j]))heading=orig[j];
   let section;
   if(leading){
-   if(anchors(r.original).filter(a=>a===leading[3]).length!==1||!heading||orig[i-1]?.trim()||orig[i+1]?.trim())throw Error("Ambiguous or non-isolated explicit root owner");
+   // A top-level dash item can be a single-line record even when the next
+   // sibling is not separated by a blank. Opt in only at unambiguous
+   // visible dash-item boundaries; never accept an indented continuation,
+   // lazy continuation, nested list, fenced/commented or raw block sibling.
+   const separated=!orig[i-1]?.trim()&&!orig[i+1]?.trim();
+   const siblingBoundary=j=>{
+    if(j<0||j>=orig.length||!orig[j].trim())return true;
+    if(!rv[j]||!orig[j].startsWith("- "))return false;
+    const body=orig[j].slice(2).replace(/^<a (?:name|id)="entry-[A-Za-z0-9._-]+"><\/a> /,"");
+    return !!body&&body.trim()===body&&!/^(?:#|>|<|\x60{3,}|~{3,}|[-*+] |\d+[.)] |\[[^\]]+\]:|\$\$|\|)/.test(body);
+   };
+   const adjacent=allowAdjacentListItems&&leading[1]==="- "&&siblingBoundary(i-1)&&siblingBoundary(i+1);
+   // A continuation after blank lines may still belong to this list item.
+   let following=i+1;while(following<orig.length&&!orig[following].trim())following++;
+   const continuation=following>i+1&&following<orig.length&&/^[ \t]/.test(orig[following]);
+   if(anchors(r.original).filter(a=>a===leading[3]).length!==1||!heading||(!separated&&!adjacent)||(!separated&&continuation))throw Error("Ambiguous or non-isolated explicit root owner");
    section=leading[3];
   }else{
    // Preserve the previous legacy scope semantics (nearest level-one/two heading).
@@ -103,4 +118,22 @@ function testAnchoredRootExistingDetailRefresh(){
  }
  return "PASS: explicit anchored paragraphs, bullets, id/name, isolated later siblings, exact owner preservation, duplicate/hidden/non-isolated/wrong-backlink/already-refreshed/multiple-reference rejection";
 }
-if(typeof module!=="undefined"){module.exports={planRootExistingDetailRefresh,testRootExistingDetailRefresh,testAnchoredRootExistingDetailRefresh};if(require.main===module){console.log(testRootExistingDetailRefresh());console.log(testAnchoredRootExistingDetailRefresh());}}
+function testAdjacentRootExistingDetailRefresh(){
+ const name="catalog-details-20261207-adjacent-fixture.md",a="entry-root-test",owner="entry-root-owner-test",pin="1234567890abcdef1234567890abcdef12345678",f=(content,n="1")=>({content,sha:n.repeat(40)});
+ const line='- <a name="'+owner+'"></a> **Example:** '+ "α".repeat(1500)+" [Proof](../problems/example/im-results/proof.md) "+String.fromCharCode(96)+pin+String.fromCharCode(96)+". [Full account]("+name+"#"+a+").";
+ const shard=f("# Accounts\n\n<a name=\""+a+"\"></a>\n\n### Example\n\n[Return](README.md#"+owner+").\n\nEarlier proof text.\n","2");
+ const header="# Root\n\n**676 internally verified complete original-problem solutions**\n\n## Existing heading\n\n";
+ const left="- **Unchanged sibling:** exact text.",right="- <a name=\"entry-root-owner-other\"></a> **Other sibling:** exact text.";
+ function options(body){return {root:f(header+body+"\n"),details:{[name]:shard},edits:[{oldLine:line,summary:"Current partial result; independent review pending."}],allowAnchoredOwners:true,allowAdjacentListItems:true}}
+ for(const body of [line+"\n"+right,left+"\n"+line,left+"\n"+line+"\n"+right]){
+  const opts=options(body),p=planRootExistingDetailRefresh(opts),next=p.files["results/README.md"];
+  if(p.savedBytes<1000||p.changed.length!==1||p.changed[0].pins!==1||!next.includes(pin)||!next.includes("**676 internally verified")||body.includes(left)&&!next.includes(left)||body.includes(right)&&!next.includes(right)||!p.files["results/"+name].includes("Earlier proof text."))throw Error("Adjacent sibling positive fixture failed");
+  let refused=false;try{planRootExistingDetailRefresh({...opts,allowAdjacentListItems:false})}catch(e){refused=true}if(!refused)throw Error("Adjacent mode was not opt-in");
+ }
+ const invalid=[line+"\n  continuation",line+"\nlazy continuation",line+"\n  - nested item",line+"\n+ other marker",line+"\n- > quote",line+"\n- <div>",line+"\n- <!-- hidden -->",left+"\n"+line+"\n\n  continuation",left+"\n"+line+"\n- "+String.fromCharCode(96).repeat(3),"- paragraph\ntext\n"+line];
+ for(const [i,body] of invalid.entries()){let refused=false;try{planRootExistingDetailRefresh(options(body))}catch(e){refused=true}if(!refused)throw Error("Unsafe adjacent fixture accepted "+i)}
+ const para=line.slice(2),paraOpts=options(left+"\n"+para);paraOpts.edits[0].oldLine=para;
+ let refused=false;try{planRootExistingDetailRefresh(paraOpts)}catch(e){refused=true}if(!refused)throw Error("Adjacent paragraph accepted");
+ return "PASS: opt-in single-line anchored dash items adjacent to visible ordinary siblings; exact sibling/count/pin preservation and continuation/nested/block/paragraph refusal";
+}
+if(typeof module!=="undefined"){module.exports={planRootExistingDetailRefresh,testRootExistingDetailRefresh,testAnchoredRootExistingDetailRefresh,testAdjacentRootExistingDetailRefresh};if(require.main===module){console.log(testRootExistingDetailRefresh());console.log(testAnchoredRootExistingDetailRefresh());console.log(testAdjacentRootExistingDetailRefresh());}}
