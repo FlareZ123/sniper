@@ -38,4 +38,5 @@ Fourth checkpoint: exterior proof commit 7d1dac970da5af96c8359ea33d5b07b8b900a95
 
 - 47824162701: exact closures r10 code59 (2 leaves) and code185 (24 leaves), both separate solver-free replay; archived raw journals and updated ledger 25/45. Code31 IPM timeout, no closure.
 
-- 47826664258: shape-first complete codes 126, 31; 54 exact leaves, solver-free replays archived; ledger 27/45.
+
+- 47826664258: shape-first complete codes 126, 31, 55, 62; 120 exact leaves, solver-free replays archived; ledger 29/45.
