@@ -1,0 +1,3 @@
+# Agent 88: complementary analytic obstruction and derivative polynomial
+
+New all-prime 9k≤10e−1; together with 5k>4e+3 this substantially narrows the residual range. At most two candidate k per exceptional prime, via root multiplicity ≥(e+2)/3 of a single degree-e derivative polynomial. Exact finite exclusion through p45000, 790 primes and >1.25M branches. Author-level bound 35059/45076≤I≤7/9. Proofs [reciprocal](../../../../../problems/biro-two-valued-degree-equality/exception-reciprocal-agent88.md), [derivative](../../../../../problems/biro-two-valued-degree-equality/exception-derivative-agent88.md). Review requested; no count increment.
