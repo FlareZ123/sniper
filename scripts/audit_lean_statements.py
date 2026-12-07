@@ -14,12 +14,58 @@ MAX_UNIVERSES = 16
 UNIVERSE_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_']*")
 CHECK_FILE = "SniperStatementCheck.lean"
 MARKER = "SNIPER_STATEMENT_OK "
+DEPENDENCY_MARKER = "SNIPER_STATEMENT_DEPS "
+DEPENDENCY_LIMIT = 256
 TEMPLATE = '''import Lean
 import SniperAuditSource
 
 open Lean Elab Command Term Meta
 set_option Elab.async false
 set_option debug.skipKernelTC false
+
+private def localConstant (env : Environment) (name : Name) : Bool :=
+  match env.getModuleIdxFor? name with
+  | some idx => env.header.moduleNames[idx]! == `SniperAuditSource
+  | none => false
+
+private def dependencyKind : ConstantInfo → String
+  | .axiomInfo _ => "axiom"
+  | .defnInfo _ => "definition"
+  | .thmInfo _ => "theorem"
+  | .opaqueInfo _ => "opaque"
+  | .quotInfo _ => "quotient"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+
+-- Statement-scope diagnostic, not a proof-body or imported-library audit.
+private def localEdges (env : Environment) (info : ConstantInfo) : Array Name :=
+  let body := match info with
+    | .inductInfo i => i.ctors.toArray
+    | _ => (info.value?).map Expr.getUsedConstants |>.getD #[]
+  (info.type.getUsedConstants ++ body).filter (localConstant env)
+
+private def dependencyInventory (env : Environment) (ty : Expr) : Json := Id.run do
+  let direct := ty.getUsedConstants.filter (localConstant env)
+  let mut pending := direct
+  let mut seen : NameSet := {}
+  let mut nodes : Array (String × Json) := #[]
+  while !pending.isEmpty && nodes.size < 256 do
+    let name := pending.back!
+    pending := pending.pop
+    if seen.contains name then continue
+    seen := seen.insert name
+    match env.find? name with
+    | none => nodes := nodes.push (name.toString, Json.mkObj [("kind", toJson "missing"), ("local_edges", toJson (#[] : Array String))])
+    | some info =>
+      let edges := localEdges env info
+      pending := pending ++ edges
+      let edgeNames := (edges.map Name.toString).qsort (· < ·)
+      nodes := nodes.push (name.toString, Json.mkObj [("kind", toJson (dependencyKind info)), ("local_edges", toJson edgeNames.toList.eraseDups)])
+  let frontier := (pending.filter (fun n => !seen.contains n)).map Name.toString
+  return Json.mkObj [("frontier", toJson ((frontier.qsort (· < ·)).toList.eraseDups)),
+    ("direct", toJson ((direct.map Name.toString).qsort (· < ·)).toList.eraseDups),
+    ("nodes", Json.mkObj (nodes.qsort (fun a b => a.1 < b.1)).toList)]
 
 private def checkStatement (name : Name) (levels : List Name) (expected : Syntax) : CommandElabM Unit := do
   let env ← getEnv
@@ -31,7 +77,7 @@ private def checkStatement (name : Name) (levels : List Name) (expected : Syntax
     throwError "universe parameter count differs: {name} (source: {info.levelParams}, requested: {levels})"
   unless levels.eraseDups.length == levels.length do
     throwError "duplicate reviewer universe parameters"
-  liftTermElabM do
+  let reviewer ← liftTermElabM do
     let ty ← elabType expected
     synthesizeSyntheticMVarsNoPostponing
     let ty ← instantiateMVars ty
@@ -44,6 +90,8 @@ private def checkStatement (name : Name) (levels : List Name) (expected : Syntax
     -- parameters in declaration order. No specialization or proof elaboration.
     let witness := name ++ `sniperStatementWitness
     Lean.addDecl (.thmDecl {name := witness, levelParams := levels, type := ty, value := mkConst name (levels.map Level.param)})
+    return dependencyInventory env ty
+  logInfo m!"SNIPER_STATEMENT_DEPS {(Json.mkObj [(\"declaration\", toJson name.toString), (\"source\", dependencyInventory env info.type), (\"reviewer\", reviewer)]).compress}"
   logInfo m!"SNIPER_STATEMENT_OK {name}"
 
 elab "#sniper_statement " id:ident " : " expected:term : command =>
@@ -132,6 +180,72 @@ def check_markers(raw, locations):
         raise ValueError("missing statement markers")
 
 
+def validate_inventory(graph):
+    """Validate a bounded source-local expression graph, including unfinished frontier."""
+    kinds = {"axiom", "definition", "theorem", "opaque", "quotient",
+             "inductive", "constructor", "recursor", "missing"}
+
+    def names(value):
+        if (not isinstance(value, list) or not all(isinstance(n, str) and n for n in value)
+                or len(set(value)) != len(value)):
+            raise ValueError("invalid statement dependency names")
+        return set(value)
+
+    if not isinstance(graph, dict) or set(graph) != {"direct", "nodes", "frontier"}:
+        raise ValueError("invalid statement dependency graph")
+    nodes = graph["nodes"]
+    if not isinstance(nodes, dict) or len(nodes) > DEPENDENCY_LIMIT or not all(nodes):
+        raise ValueError("invalid statement dependency nodes")
+    direct, frontier = names(graph["direct"]), names(graph["frontier"])
+    known = set(nodes) | frontier
+    if set(nodes) & frontier or not direct <= known or (frontier and len(nodes) != DEPENDENCY_LIMIT):
+        raise ValueError("inconsistent statement dependency frontier")
+    edges = {}
+    for name, node in nodes.items():
+        if (not isinstance(node, dict) or set(node) != {"kind", "local_edges"}
+                or node["kind"] not in kinds):
+            raise ValueError("invalid statement dependency node")
+        edges[name] = names(node["local_edges"])
+        if not edges[name] <= known:
+            raise ValueError("missing statement dependency edge")
+    # Reject disconnected nodes/frontier, while allowing recursive references.
+    pending, reached = list(direct), set()
+    while pending:
+        name = pending.pop()
+        if name not in reached:
+            reached.add(name)
+            pending.extend(edges.get(name, ()))
+    if reached != known:
+        raise ValueError("unreachable statement dependency node")
+
+
+def parse_dependency_markers(raw, locations):
+    observed = {}
+    for line in raw.splitlines():
+        msg = json.loads(line)
+        if not isinstance(msg, dict) or msg.get("severity") == "error":
+            raise ValueError("unexpected or erroneous dependency diagnostic")
+        data = msg.get("data")
+        if not isinstance(data, str) or not data.startswith(DEPENDENCY_MARKER):
+            continue
+        pos = msg.get("pos")
+        if msg.get("severity") != "information" or not isinstance(pos, dict) or type(pos.get("line")) is not int:
+            raise ValueError("invalid dependency marker position")
+        n = pos["line"]
+        dep = json.loads(data[len(DEPENDENCY_MARKER):], object_pairs_hook=unique_object)
+        if (not isinstance(dep, dict) or set(dep) != {"declaration", "source", "reviewer"}
+                or n in observed or not isinstance(dep["declaration"], str)
+                or locations.get(n) != MARKER + dep["declaration"]):
+            raise ValueError("unexpected or duplicate dependency marker")
+        validate_inventory(dep["source"])
+        validate_inventory(dep["reviewer"])
+        observed[n] = dep
+    if set(observed) != set(locations):
+        raise ValueError("missing statement dependency markers")
+    return {entry["declaration"]: {k: entry[k] for k in ("source", "reviewer")}
+            for entry in observed.values()}
+
+
 def strict_audit(source, raw, out, *, expected_blob, lean="lean", expect_version=DEFAULT_VERSION,
                  timeout=120, revision=None, source_label=None, allow=()):
     statements = parse_statements(raw)
@@ -196,13 +310,15 @@ def strict_audit(source, raw, out, *, expected_blob, lean="lean", expect_version
         checkpoint(out, record)
         return 1
     try:
-        check_markers((proof_dir / "statement-check.log").read_bytes(), locations)
+        raw_log = (proof_dir / "statement-check.log").read_bytes()
+        check_markers(raw_log, locations)
+        dependencies = parse_dependency_markers(raw_log, locations)
     except (ValueError, UnicodeError) as exc:
         record.update(status="statement-check-unparsed", error=str(exc))
         checkpoint(out, record)
         return 1
     record.update(status="statements-match-within-allowlist" if code == 0 else "statements-match-outside-allowlist",
-                  matched_declarations=list(statements))
+                  matched_declarations=list(statements), statement_dependencies=dependencies)
     checkpoint(out, record)
     return code
 

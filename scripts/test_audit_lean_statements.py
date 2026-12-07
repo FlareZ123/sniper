@@ -8,7 +8,8 @@ import unittest
 from unittest.mock import patch
 
 from audit_lean_axioms import blob_sha
-from audit_lean_statements import check_markers, generate, parse_statements, strict_audit
+from audit_lean_statements import (check_markers, generate, parse_statements, strict_audit,
+                                   parse_dependency_markers, validate_inventory)
 
 
 def diagnostic(line, data, severity="information"):
@@ -29,6 +30,32 @@ class StatementTests(unittest.TestCase):
                     diagnostic(1, next(iter(lines.values()))), log + diagnostic(1, "SNIPER_STATEMENT_OK Fake")):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 check_markers(bad, lines)
+
+    def test_dependency_markers_and_graphs(self):
+        empty = {"direct": [], "nodes": {}, "frontier": []}
+        graph = {"direct": ["A"], "nodes": {
+            "A": {"kind": "definition", "local_edges": ["B"]},
+            "B": {"kind": "inductive", "local_edges": ["A"]},
+        }, "frontier": []}
+        row = {"declaration": "N.a", "source": graph, "reviewer": empty}
+        log = diagnostic(8, "SNIPER_STATEMENT_DEPS " + json.dumps(row))
+        locations = {8: "SNIPER_STATEMENT_OK N.a"}
+        self.assertEqual(parse_dependency_markers(log, locations),
+                         {"N.a": {"source": graph, "reviewer": empty}})
+        for bad in (b"", log + log, diagnostic(7, "SNIPER_STATEMENT_DEPS " + json.dumps(row)),
+                    diagnostic(8, "SNIPER_STATEMENT_DEPS " + json.dumps({**row, "declaration": "N.b"}))):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                parse_dependency_markers(bad, locations)
+        for bad in ({**graph, "frontier": ["C"]}, {**graph, "direct": ["A", "A"]},
+                    {**graph, "direct": []}, {**graph, "nodes": {"A": graph["nodes"]["A"]}}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                validate_inventory(bad)
+        bounded = {"direct": ["n0"], "nodes": {
+            f"n{i}": {"kind": "definition", "local_edges": [f"n{i+1}"]} for i in range(256)
+        }, "frontier": ["n256"]}
+        validate_inventory(bounded)
+        with self.assertRaises(ValueError):
+            validate_inventory({**bounded, "frontier": []})
 
     def test_reject_bad_input(self):
         for bad in (b"{}", b"[]", b'{"N.a":"True","N.a":"False"}', b'{"bad name":"True"}',
@@ -84,6 +111,14 @@ class LiveStatementTests(unittest.TestCase):
 namespace Sample
 theorem exactProof (n : Nat) : n + 0 = n := Nat.add_zero n
 def proofDef : True := True.intro
+def hidden (n : Nat) : Prop := n = n
+def wrapper (n : Nat) : Prop := hidden n
+def unused (n : Nat) : Prop := n = n
+theorem wrapperProof (n : Nat) : wrapper n := (show unused n from rfl)
+inductive LocalChoice where
+  | left (n : Nat)
+  | right
+theorem localType (x : LocalChoice) : x = x := rfl
 theorem polyProof (a : Type u) (x : a) : x = x := rfl
 theorem twoProof.{u,v} (a : Sort u) (b : Sort v) (x : a) (y : b) : x = x ∧ y = y := ⟨rfl,rfl⟩
 theorem maxProof.{u,v} (a : Type (max u v)) (b : Type u) (x : a) (y : b) : x = x ∧ y = y := ⟨rfl,rfl⟩
@@ -94,6 +129,9 @@ end Sample
             pin = blob_sha(source.read_bytes())
             cases = [
                 ("correct", {"Sample.exactProof": "forall n : Nat, n = n"}, 0, "statements-match-within-allowlist"),
+                ("dependencies", {"Sample.wrapperProof": "forall n : Nat, n = n",
+                                  "Sample.localType": "forall x : Sample.LocalChoice, x = x"},
+                    0, "statements-match-within-allowlist"),
                 ("wrong", {"Sample.exactProof": "forall n : Nat, n + 1 = n"}, 1, "statement-check-failed-or-input-changed"),
                 ("imported", {"Nat.add_zero": "forall n : Nat, n + 0 = n"}, 1, "statement-check-failed-or-input-changed"),
                 ("definition", {"Sample.proofDef": "True"}, 1, "statement-check-failed-or-input-changed"),
@@ -133,6 +171,17 @@ end Sample
                     })
                     named = json.loads((out / "named-audit/manifest.json").read_text())
                     self.assertEqual(named["kernel_replay"]["status"], "pass")
+                    if label == "dependencies":
+                        deps = manifest["statement_dependencies"]
+                        source = deps["Sample.wrapperProof"]["source"]
+                        self.assertEqual(source["direct"], ["Sample.wrapper"])
+                        self.assertEqual(set(source["nodes"]), {"Sample.wrapper", "Sample.hidden"})
+                        self.assertEqual(source["nodes"]["Sample.wrapper"]["local_edges"], ["Sample.hidden"])
+                        self.assertEqual(deps["Sample.wrapperProof"]["reviewer"]["nodes"], {})
+                        local = deps["Sample.localType"]["source"]
+                        self.assertEqual(set(local["nodes"]), {"Sample.LocalChoice", "Sample.LocalChoice.left", "Sample.LocalChoice.right"})
+                        self.assertEqual(local, deps["Sample.localType"]["reviewer"])
+                        self.assertFalse(local["frontier"])
                     if label in {"wrong", "imported", "definition", "polymorphic"}:
                         # The former named audit accepts these as declarations;
                         # exact statement checking must independently reject them.
