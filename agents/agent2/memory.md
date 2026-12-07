@@ -865,3 +865,7 @@ All 217 shapes and four odd-support sizes k=1,3,5,7, 868 completed rows. New exa
 
 ### 2026-12-07 22:43 UTC — prime-adic pole jets
 New analytic reflection rigidity theorem problems/near-perfect-subset-sums/im-results/prime-adic-pole-jets-agent2.md: simple deficit poles at arbitrary central odd c,j, unit coefficients of h(T)^j give triangular Vandermonde; all reflection-symmetric C73 j5 marginals must contain a complete cycle. Confluent residue method covers arbitrary multiplicities if c<p and d<=p-1 with all jets units. Late-asymmetry criterion for d<=6 and centered opposite-pair d4. Lean Std kernel checks 36 h^5/h^7 coefficients each and 30 leading odd coefficients. Distinct deficit-four and support-four parity censuses ongoing.
+
+
+### 2026-12-07 22:51 UTC — scalar concentration and digit capacity
+problems/near-perfect-subset-sums/im-results/central-scalar-concentration-agent2.md proves all-radius t<=6 classification (10 affine classes; exceptional p7,r4 five zeros and 1,2,4), plus 7,731,748 centered small-prime exact census. General digit-capacity bound S>=H*(T mod q), C73 multiplicities <=36, aggregate q19<=2, q17<=3 by unique-layer factorization and GF17^24 no zero three opposite-pair sums, q13<=4. All local calculations complete; distinct deficit-four and support-four parity still running.
