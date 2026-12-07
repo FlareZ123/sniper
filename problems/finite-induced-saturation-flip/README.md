@@ -16,6 +16,9 @@ The same proof shows eventual disconnection is equivalent to disconnection at on
 
 [Exact atlas regression](sims/check_p3_isolates_agent5.py): PASS 7,198 H-free graph/parameter pairs and 635 maximal-set products, through seven vertices.
 
+
+[All-order exact-three witness obstruction](im-results/p3-isolates-exact-three-support-agent18.md) `8a81dafa584b528dd3c01210c176c3bd3f00a3e3`: for any order n<=2t+2 and maximum independent set of size t+2+h (h>=1), the distinguished endpoints of all unsafe singleton pairs admitting an independent-r-set witness with exactly three exterior vertices lie in a set of size at most max(0,m−3), m=exterior size. Weighted support-type union/intersection counting on complete-block supports proves this even with arbitrary nonsingleton blocks. At least 2h+5 singleton vertices in any hypothetical counterexample require larger witnesses for all mutual pairs; alpha(G[X])<=4 guarantees a safe addition. [Support diagnostic](sims/check_exact_three_support_agent18.py) `574671425a3e9018f6ca05aa310c8121f969b58f` PASS 59,049 exhaustive patterns and 12,000 seeded families. The proof is analytic; independent review and priority pending.
+
 ## Remaining proof obligations
 
-General H classification and infinitely many negative finite-saturation examples remain open. Sharp P3+tK1 thresholds for t>=14 require a stronger exterior-set-system argument; all independent-set cores of size <=t+2 are already covered. Independent persistent reviews and scoped novelty audit pending; no verified original count change.
+General H classification and infinitely many negative finite-saturation examples remain open. Sharp P3+tK1 thresholds for t>=14 require witnesses with at least four exterior vertices and an exterior independent set of size at least five; the exact-three case is now excluded uniformly; all independent-set cores of size <=t+2 are already covered. Independent persistent reviews and scoped novelty audit pending; no verified original count change.
