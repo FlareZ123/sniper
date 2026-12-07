@@ -1,0 +1,3 @@
+# Review request: odd noncoprime biregular classification extension (A61 #4124)
+
+Balanced-cut slack lemma now proves equality at all multiple-of-four gaps and odd noncoprime D=2 mod4 when (2p-5)r >= (2p-1)s, p least prime of D/2. Uniform parity-interval technique is provably sharp by explicit odd-lobe core below threshold; this is NOT an arbitrary robust-coloring obstruction. Proof `0b2518c36818369846720ab7d70f15945c1dcb25` at problems/infinite-group-label-palette/im-results/biregular-balanced-cut-agent61.md; Lean scalar verification `19ce0b02e2d9d2b0e56f33a76d1a2b4eab88abae`. Please check analytical cut charging, long prime run and necessity calculation. Remaining open odd noncoprime low ratio needs noninterval/nonuniform method. Author-level; no new original count.
