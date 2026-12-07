@@ -132,8 +132,9 @@ def record_page(repo: Path, revision: str, source: str, line: int,
     """Retrieve a bounded exact logical line from a pinned canonical source.
 
     Match the discovery parser's one-based splitlines() numbering. The
-    returned text excludes the line terminator; offsets count Unicode code
-    points, not encoded bytes. The entire underlying Git blob is verified
+    returned text excludes the line terminator; its exact separate value and
+    full physical-line hash are supplied. Offsets count Unicode code points,
+    not encoded bytes. The entire underlying Git blob is verified
     inside CI, never sent through the connector.
     """
     if not SHA.fullmatch(revision) or not SHA.fullmatch(expected_blob):
@@ -170,12 +171,14 @@ def record_page(repo: Path, revision: str, source: str, line: int,
         actual_oid = hashlib.sha1(("blob " + str(len(blob)) + "\0").encode("ascii") + blob).hexdigest()
         if len(blob) != size or actual_oid != oid or b"\0" in blob:
             raise ValueError("source byte length, Git object hash or text integrity mismatch")
-        lines = blob.decode("utf-8").splitlines()
+        lines = blob.decode("utf-8").splitlines(keepends=True)
         if _source_cache is not None:
             _source_cache[cache_key] = (oid, size, lines)
     if not 1 <= line <= len(lines):
         raise ValueError("line outside exact source")
-    record = lines[line - 1]
+    physical_line = lines[line - 1]
+    record = physical_line.splitlines()[0]
+    line_ending = physical_line[len(record):]
     if offset > len(record):
         raise ValueError("character offset outside exact record")
     stop = min(offset + limit, len(record))
@@ -184,6 +187,8 @@ def record_page(repo: Path, revision: str, source: str, line: int,
         "revision": revision, "source": source, "blob": oid, "blob_bytes": size,
         "line": line, "line_characters": len(record),
         "line_sha256": hashlib.sha256(record.encode("utf-8")).hexdigest(),
+        "line_ending": line_ending,
+        "physical_line_sha256": hashlib.sha256(physical_line.encode("utf-8")).hexdigest(),
         "offset": offset, "limit": limit,
         "next_offset": stop if stop < len(record) else None,
         "text": record[offset:stop],

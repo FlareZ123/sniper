@@ -51,6 +51,100 @@ class ExactReplayTest(unittest.TestCase):
         self.git('reset', '--hard', self.parent)
         return prepared, specs, guards
 
+    def test_literal_index_patch_boundaries_and_exact_utf8(self):
+        data = "α\r\nA\r\nAA\r\nlast😀".encode()
+        edits = [{"old": "A\r\n", "new": "β\r\n"},
+                 {"old": "last😀", "new": "new final\n"}]
+        self.assertEqual(p.apply_literal_index_patches(data, edits),
+                         "α\r\nβ\r\nAA\r\nnew final\n".encode())
+        for original, patches in (
+            (b"A\nA\n", [{"old": "A\n", "new": "B\n"}]),
+            (b"AA\n", [{"old": "A\n", "new": "B\n"}]),
+            (b"A\nB\n", [{"old": "A\n", "new": "B"}]),
+            (b"A\nB\n", [{"old": "A\nB\n", "new": "C\n"},
+                         {"old": "B\n", "new": "D\n"}]),
+            (b"A\n", [{"old": "A\n", "new": "A\n"}]),
+            (b"A\n", [{"old": "A\n", "new": ""}]),
+            (b"A\n", [{"old": "A\n", "new": "N\0\n"}]),
+        ):
+            with self.subTest(patches=patches), self.assertRaises(ValueError):
+                p.apply_literal_index_patches(original, patches)
+
+    def test_patch_manifest_schema_fails_closed(self):
+        valid = {"version": 1, "indexes": [{"path": self.index,
+                 "base_blob": p.obj(self.parent, self.index),
+                 "edits": [{"old": "G\n", "new": "G reviewed\n"}]}]}
+        self.assertEqual(p.parse_index_patch_manifest(json.dumps(valid).encode()), valid["indexes"])
+        variants = [
+            {**valid, "version": True},
+            {**valid, "indexes": [valid["indexes"][0]] * 2},
+            {**valid, "indexes": [{**valid["indexes"][0], "path": ".github/workflows/x.yml"}]},
+            {**valid, "indexes": [{**valid["indexes"][0], "base_blob": "main"}]},
+            {**valid, "indexes": [{**valid["indexes"][0], "edits": []}]},
+            {**valid, "indexes": [{**valid["indexes"][0], "edits": valid["indexes"][0]["edits"] * 65}]},
+        ]
+        for invalid in variants:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                p.parse_index_patch_manifest(json.dumps(invalid).encode())
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            p.parse_index_patch_manifest(b'{"version":1,"version":1,"indexes":[]}')
+        with self.assertRaisesRegex(ValueError, "1 MiB"):
+            p.parse_index_patch_manifest(b" " * (p.PATCH_MANIFEST_LIMIT + 1))
+
+    def test_patch_commit_removes_transport_and_uses_existing_guards(self):
+        manifest = "agents/agent1/" + p.PATCH_MANIFEST
+        base_blob = p.obj(self.parent, self.index)
+        new_data = p.read(self.parent, self.index).replace(b"G\n", b"G reviewed\n")
+        expected = p.git("hash-object", "-w", "--stdin", data=new_data).stdout.decode().strip()
+        item = {"path": self.index, "base_blob": base_blob, "expected_blob": expected,
+                "edits": [{"old": "G\n", "new": "G reviewed\n"}]}
+        self.put(manifest, json.dumps({"version": 1, "indexes": [item]}))
+        self.put("problems/x/review.md", "review bytes\n")
+        transport = self.commit("Agent 1: patch transport")
+        self.assertEqual(p.obj(transport, self.index), base_blob)
+        with self.assertRaisesRegex(ValueError, "Unsupported prepared change"):
+            p.prepare(self.parent, transport, "agent1", [], {})
+        expanded = p.expand_index_patch_commit(self.parent, transport, "agent1",
+                                               "Agent 1: patch transport")
+        self.assertIsNone(p.obj(expanded, manifest))
+        self.assertEqual(p.obj(expanded, self.index), expected)
+        self.assertEqual(p.obj(expanded, "problems/x/review.md"),
+                         p.obj(transport, "problems/x/review.md"))
+        specs, guards = p.prepare(self.parent, expanded, "agent1", [self.index], {manifest: None})
+        self.git("reset", "--hard", self.parent)
+        # Expansion stages Git objects but does not touch the working tree.
+        # Remove the now-untracked transport fixture before simulating main.
+        Path(manifest).unlink(missing_ok=True)
+        self.put(self.index, Path(self.index).read_text().replace("M\n", "M concurrent\n"))
+        live = self.commit("concurrent")
+        tree = p.build_tree(live, specs, guards)
+        self.assertEqual(p.read(tree, self.index), new_data.replace(b"M\n", b"M concurrent\n"))
+        self.assertIsNone(p.obj(tree, manifest))
+        self.put(manifest, "unexpected tracked transport on main\n")
+        leaked = self.commit("transport leaked on main")
+        with self.assertRaisesRegex(ValueError, "Read dependency changed: agents/agent1/"):
+            p.build_tree(leaked, specs, guards)
+        self.git("reset", "--hard", live)
+        self.put("problems/x/proof.md", "changed dependency\n")
+        changed = self.commit("changed dependency")
+        with self.assertRaisesRegex(ValueError, "Read dependency changed"):
+            p.build_tree(changed, specs, guards)
+
+    def test_patch_commit_rejects_direct_overlap_and_wrong_output(self):
+        manifest = "agents/agent1/" + p.PATCH_MANIFEST
+        item = {"path": self.index, "base_blob": p.obj(self.parent, self.index),
+                "edits": [{"old": "G\n", "new": "G reviewed\n"}]}
+        self.put(manifest, json.dumps({"version": 1, "indexes": [item]}))
+        self.put(self.index, "direct conflicting edit\n")
+        transport = self.commit("Agent 1: direct overlap")
+        with self.assertRaisesRegex(ValueError, "direct edit"):
+            p.expand_index_patch_commit(self.parent, transport, "agent1", "Agent 1: direct overlap")
+        self.git("reset", "--hard", self.parent)
+        self.put(manifest, json.dumps({"version": 1, "indexes": [{**item, "expected_blob": "0"*40}]}))
+        transport = self.commit("Agent 1: wrong output")
+        with self.assertRaisesRegex(ValueError, "blob mismatch"):
+            p.expand_index_patch_commit(self.parent, transport, "agent1", "Agent 1: wrong output")
+
     def test_exact_replay_preserves_disjoint_changes_and_proof_bytes(self):
         prepared, specs, guards = self.prepare()
         self.put(self.index, Path(self.index).read_text().replace('M\n', 'M concurrent\n'))
