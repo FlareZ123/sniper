@@ -1,0 +1,20 @@
+literal order 0: 1 words, all survival cuts and mean PASS; path product PASS
+literal order 1: 1 words, all survival cuts and mean PASS; path product PASS
+literal order 2: 3 words, all survival cuts and mean PASS; path product PASS
+literal order 3: 15 words, all survival cuts and mean PASS; path product PASS
+literal order 4: 105 words, all survival cuts and mean PASS; path product PASS
+literal order 5: 945 words, all survival cuts and mean PASS; path product PASS
+literal order 6: 10395 words, all survival cuts and mean PASS; path product not run
+literal order 7: 135135 words, all survival cuts and mean PASS; path product not run
+n=1: p_last=1.000000000000, E[L_n]/n=1.000000000000
+n=2: p_last=0.666666666667, E[L_n]/n=0.833333333333
+n=3: p_last=0.533333333333, E[L_n]/n=0.733333333333
+n=5: p_last=0.440211640212, E[L_n]/n=0.623280423280
+n=10: p_last=0.372031668213, E[L_n]/n=0.507570588797
+n=20: p_last=0.338552825049, E[L_n]/n=0.428666133785
+n=40: p_last=0.322344693760, E[L_n]/n=0.378413653773
+n=60: p_last=0.317079794964, E[L_n]/n=0.358682609384
+n=80: p_last=0.314480690081, E[L_n]/n=0.347909260088
+n=100: p_last=0.312933224905, E[L_n]/n=0.341049433789
+n=120: p_last=0.311906979814, E[L_n]/n=0.336268357657
+limiting value 1-ln(2)=0.306852819440
