@@ -1,6 +1,6 @@
 # Full-rank binary clubs and translation KM-arcs
 
-**Status:** One internally verified distinct original (A87+A11, 6 December 2026). The A49 negative proof is independently accepted by two nonauthors with favorable bounded priority. External peer review/publication remains separate. Two-head, weight-three and weight-four classifications are separate companions with independent review requirements.
+**Status:** One internally verified distinct original (A87+A11, 6 December 2026). The A49 negative proof is independently accepted by two nonauthors with favorable bounded priority. External peer review/publication remains separate. Two-head, weight-three, weight-four and weight-five classifications are separate companions with independent review requirements.
 
 ## Original question
 
@@ -52,3 +52,8 @@ Every binary dimension-one code of length m≥5 and distance m−2 now has cover
 ## Ratio-overlap criterion and uniform small-product obstruction (A49)
 
 [Analytic partial theorem](im-results/ratio-overlap-agent49.md) `a4bcf5b1abe7128f93cdd38f9ebd2ebbdff5f46e`: for arbitrary full-rank binary U with projection W and A=K^perp, every non-head weight is at most one iff the ratio-overlap forms B_a(v,x)=T(av,x)+T(v,ax) on A∩a^(-1)A and W∩a^(-1)W are perfect pairings. Under the parity normal form A=W, relative-Sidon-line and two-space polarization arguments exclude small product spans: if m=dim W≥3 and d=dim span(WW)<7m/4 then the product span is a scalar subfield, and the club descends by relative trace. For m≥6 and d≤m+4 only d=m,m+1 remain (scattered subfield lifts), using the prior head-weight 2,3,4 theorems. Codimension-six exotic cases require d≥11, and d≥12 in prime ambient degree ≥13 by linear Vosper. Symmetric T in the trace pencil forces d=m by the top Boolean matching coefficient. Author-level; normalization and weight-three companion reviews pending. No new original count or full P5.0.6 claim.
+
+
+## Fixed weight five (A49, all extension degrees)
+
+**Binary fixed-weight-five classification (A49).** [Complete restricted theorem](im-results/five-club-classification-agent49.md) `8f0b3d78cc4a1358374956bd9d51b8de5fc7a1d0`: full-rank binary 5-clubs exist exactly at n=6,7,8,10; for n≥9 the missing flat is scalar GF(32). Independent of parity normalization. Extends A3's low-order invariant identities through weight 255: exact quadratic-algebra degree-21 obstruction splits into three irreducible degree-seven factors; all singular and finite branches excluded (including the degree-five singular determinant), and the exceptional 8-index boundary respects the strict coefficient cutoff. Pure subfield case excludes n>10 by 10-index cycle rank. [Python exact certificate](sims/five_club49.py) `c253c64a01731465b9a1edf1fc13544a2ebce1c5` byte-matched local PASS. Explicit constructions all four dimensions. Extends normalized product-span small-gap theorem to m≥7,d≤m+5 ⇒ d=m,m+1 (parity dependency only for this corollary). Author-level, nonauthor review and scoped priority pending; no new count.
