@@ -257,9 +257,24 @@ def parse_dependency_markers(raw, locations):
             for entry in observed.values()}
 
 
+def statement_audit_scope(statements, named_declarations=None):
+    """Default: exact coverage. Explicit mixed scope: strict proper subset."""
+    if named_declarations is None:
+        return list(statements)
+    if (not isinstance(named_declarations, (list, tuple))
+            or not 1 <= len(named_declarations) <= 16
+            or not all(isinstance(n, str) and NAME.fullmatch(n) for n in named_declarations)
+            or len(set(named_declarations)) != len(named_declarations)
+            or not set(statements) < set(named_declarations)):
+        raise ValueError("mixed statement audit requires a nonempty proper subset of distinct named declarations")
+    return list(named_declarations)
+
+
 def strict_audit(source, raw, out, *, expected_blob, lean="lean", expect_version=DEFAULT_VERSION,
-                 timeout=120, revision=None, source_label=None, allow=()):
+                 timeout=120, revision=None, source_label=None, allow=(), named_declarations=None):
     statements = parse_statements(raw)
+    declarations = statement_audit_scope(statements, named_declarations)
+    mixed = named_declarations is not None
     if not SHA.fullmatch(expected_blob):
         raise ValueError("strict audit requires an exact lowercase Git blob SHA")
     data = source.read_bytes()
@@ -273,12 +288,15 @@ def strict_audit(source, raw, out, *, expected_blob, lean="lean", expect_version
     proof_dir = out / "named-audit"
     record = {"schema": "sniper-lean-statement-audit-v1", "source": source_label or str(source),
               "source_blob": expected_blob, "source_sha256": sha256(data), "claimed_revision": revision,
-              "expected_statements_sha256": sha256(raw), "declarations": list(statements),
+              "expected_statements_sha256": sha256(raw), "declarations": declarations,
               "universe_parameters": {name: statement_parts(value)[0] for name, value in statements.items()},
               "status": "named-auditing", "named_audit": "named-audit/manifest.json",
               "statement_check": None}
+    if mixed:
+        record.update(statement_scope="proper-subset", statement_declarations=list(statements),
+                      named_only_declarations=[n for n in declarations if n not in statements])
     checkpoint(out, record)
-    code = audit(source, statements, proof_dir, expected_blob=expected_blob, lean=lean,
+    code = audit(source, declarations, proof_dir, expected_blob=expected_blob, lean=lean,
                  expect_version=expect_version, timeout=timeout, revision=revision,
                  source_label=source_label, allow=allow, kernel_replay=True)
     audit_manifest = (proof_dir / "manifest.json").read_bytes()
@@ -307,7 +325,7 @@ def strict_audit(source, raw, out, *, expected_blob, lean="lean", expect_version
                     sha256((proof_dir / "SniperAxiomAudit.lean").read_bytes()) == manifest["audit_sha256"] and
                     all(sha256((proof_dir / manifest[phase]["log"]).read_bytes()) == manifest[phase]["log_sha256"]
                         for phase in ("compile", "kernel_replay", "audit")) and
-                    manifest["source_blob"] == expected_blob and manifest["declarations"] == list(statements))
+                    manifest["source_blob"] == expected_blob and manifest["declarations"] == declarations)
         except (OSError, ValueError, KeyError):
             return False
     if not unchanged():
@@ -328,8 +346,9 @@ def strict_audit(source, raw, out, *, expected_blob, lean="lean", expect_version
         record.update(status="statement-check-unparsed", error=str(exc))
         checkpoint(out, record)
         return 1
-    record.update(status="statements-match-within-allowlist" if code == 0 else "statements-match-outside-allowlist",
-                  matched_declarations=list(statements), statement_dependencies=dependencies)
+    status = ("subset-statements-match" if mixed else "statements-match") + (
+        "-within-allowlist" if code == 0 else "-outside-allowlist")
+    record.update(status=status, matched_declarations=list(statements), statement_dependencies=dependencies)
     checkpoint(out, record)
     return code
 
@@ -338,6 +357,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source", type=Path)
     p.add_argument("--statements", type=Path, required=True, help="trusted reviewer JSON mapping theorem names to closed Lean proposition terms")
+    p.add_argument("--named-declaration", action="append", default=None,
+                   help="explicit mixed scope: repeat for ALL named declarations, including the strict proper subset")
     p.add_argument("--expected-blob", required=True)
     p.add_argument("--revision")
     p.add_argument("--source-label")
@@ -352,7 +373,8 @@ def main():
             raw = stream.read(MAX_JSON_BYTES + 1)
         return strict_audit(a.source, raw, a.out, expected_blob=a.expected_blob, lean=a.lean,
                             expect_version=a.expect_version, timeout=a.timeout, revision=a.revision,
-                            source_label=a.source_label, allow=a.allow_axiom)
+                            source_label=a.source_label, allow=a.allow_axiom,
+                            named_declarations=a.named_declaration)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         p.error(str(exc))
 
