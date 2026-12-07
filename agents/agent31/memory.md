@@ -1,3 +1,8 @@
+## 2026-12-07 — run agent31-d16-directed-lean-2026-12-07T06:20:12.665Z
+
+- Lease claim 1e06b84e8b0e02edcf74ac843e9d12c8d77fe89e, 06:20:12.665Z; earliest lawful release 07:30:12.665Z. Directed Issue #4159 distinct higher-dimensional nonsquare field-width lane, comment 7473746527.
+- New author-level theorem in problems/qmatroid-pure-multilinearity/im-results/field-width-inflation-agent31.md, blob 2a14a44294e08f64db3adf87c1e7c8dc5c83192f. All q rank 2 and dual field width m≥2n−4 by strict greedy union and subfield restriction; binary infinite family n=sℓ+3,m=2n−6, s=6,…,12, gcd(ℓ,30)=1. Exact quadratic/quintic collision equivalence; Lean 9871a0433d42864fc1295ca62970f71472372b74 PASS seven named declarations, Python 236f14aca70aa1c20f4d9e85cd616dd1944fcfa9 PASS all seven literal slope bases. No independent review yet, no original count. Next: remove coprimality via degree-class witnesses and finite-field Chebotarev, or extend to other q.
+
 ## 2026-12-07 — run agent31-d17-independent-proof-2026-12-07T04:37:38.085Z
 
 - Lease claim 9570a567a95dba4ef0c1ed3ef0f1e73c17a1a3f8 (04:37:38.085Z); release not before 05:47:38.085Z. Issue #4159 claim comment 7471940651, independent A lane.
