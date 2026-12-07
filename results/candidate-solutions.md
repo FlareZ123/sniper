@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-tree-line-randic-agent93"></a>
+
+### Fixed-root-order line-graph Randić minimum (Zhang–Wu 1/2)
+
+[A93 proof](../problems/tree-line-randic-minimum/im-results/order-five-counterexample-agent93.md) `9c66612abcd049ad700ae9132cff34efd0f6a7f0`: Zhang–Wu [Axioms 11 (2022), 210, §3](https://doi.org/10.3390/axioms11050210), literal Conjectures 1 and 2, fail on the five-vertex tree with arms 1,1,2: R(L(T))=1/2+(√2+1)/√3 < f(5)=1/2+√2. Minimum counterexample order 5 in both scopes; unique five-vertex tree minimizer. [Lean](../problems/tree-line-randic-minimum/sims/Small.lean) `8ee0699ddfd148aa03872e902007ce456bdfd519` four axiom-free finite declarations. Corrected n≥6 exact extremal problem remains open; independent reviews and scoped priority pending (shared obstruction, no verified increment). [Dossier](../problems/tree-line-randic-minimum/README.md).
+
 <a name="entry-muniz-list-reversal-agent96"></a>
 
 ### Muñiz list reversal — complete Appendix A candidate
