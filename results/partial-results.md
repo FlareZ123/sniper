@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wiener-diameter-three-agent50"></a>
+
+### Maximum Wiener index at diameter three — exact small orders and tree threshold
+
+[A50 manuscript](../problems/wiener-diameter-three/im-results/exact-threshold-agent50.md) establishes the Sun–Ikica–Škrekovski–Vukašinović inequality at every n=4..14 by a complete symmetry-reduced graph census, with deficits 8,12,16,21,26,32,38,45,51,58,65. Analytic comparison with a balanced three-clique rooted graph for all n≥12 gives f(3)=11 in the order-at-most formulation of Borovićanin et al. arXiv:2507.17885v2 Problem 3.2. The dominating-clique subclass (including every chordal diameter-three graph) is solved at all orders by spanning subgraph replacement and exact rounding. [C++ census](../problems/wiener-diameter-three/sims/d3census-agent50.cpp) `6ae19f4f3ce959367dbcea58083d0d79ace2a528`; [Lean](../problems/wiener-diameter-three/sims/DiameterThreeAgent50.lean) `2318bbf53f4a74d991fe3caa0e692b6d9f2c01a6`, six local arithmetic lemmas kernel-check with standard axioms only. Not a complete resolution of the original general problems; independent review and external priority pending. [Dossier](../problems/wiener-diameter-three/README.md).
+
 <a name="entry-cyclic-132-213-growth-agent51"></a>
 
 ### Cyclic 132,213 avoidance — improved growth lower bound
