@@ -115,6 +115,46 @@ def transmissions_from_core_formula(core, attachments):
     return result
 
 
+
+def horizontal_from_core_formula(core, attachments, order):
+    """Compute B by convolving core horizontal layers with attachment depths."""
+    core_adj = build_graph(core, [None] * len(core.slots))
+    core_edges = [(u, v) for u in range(len(core_adj))
+                  for v in core_adj[u] if u < v]
+    assigned = dict(zip(core.slots, attachments))
+    horizontal = [0] * order
+    for root_vertex in core.vertices:
+        depths = [0] + [depth for depth, _ in attachment_data(assigned.get(root_vertex))[2]]
+        depth_counts = Counter(depths)
+        core_layers = Counter()
+        for u, v in core_edges:
+            du = core.dist[root_vertex, core.vertices[u]]
+            dv = core.dist[root_vertex, core.vertices[v]]
+            if du == dv:
+                core_layers[du] += 1
+        for attachment_depth, multiplicity in depth_counts.items():
+            for core_depth, count in core_layers.items():
+                layer = attachment_depth + core_depth
+                if layer < order:
+                    horizontal[layer] += multiplicity * count
+    return tuple(horizontal)
+
+
+def attachment_depth_profile(tree):
+    if tree is None:
+        return ()
+    counts = Counter(depth for depth, _ in attachment_data(tree)[2])
+    return tuple(counts[k] for k in range(1, max(counts) + 1))
+
+
+def canonical_core_depth_key(core, attachments):
+    """Canonical descriptor-level core plus attachment depth profiles."""
+    profiles = tuple(attachment_depth_profile(tree) for tree in attachments)
+    canonical_profiles = min(tuple(profiles[i] for i in perm)
+                             for perm in core.perms)
+    return tuple(piece.kind for piece in core.pieces), core.links, canonical_profiles
+
+
 def graph_invariants(adj):
     """Direct BFS invariants and a geodeticity check."""
     n = len(adj)
@@ -190,6 +230,7 @@ def petersen_graph():
 def main():
     total = 0
     keys = {}
+    skeletons_by_B = defaultdict(set)
     summary = []
     for n in range(7, 14):
         order_items = []
@@ -203,10 +244,13 @@ def main():
                     formula_transmissions = transmissions_from_core_formula(
                         core, attachments)
                     assert sorted(formula_transmissions) == sorted(inv["transmissions"])
-                    key = (n, inv["B"], inv["Q"])
+                    formula_horizontal = horizontal_from_core_formula(core, attachments, n)
+                    assert formula_horizontal == inv["B"], (formula_horizontal, inv["B"])
+                    key = (inv["B"], inv["Q"])
                     desc = core.descriptor(attachments)
                     assert key not in keys, ("(B,Q) collision", keys.get(key), desc, key)
                     keys[key] = desc
+                    skeletons_by_B[inv["B"]].add(canonical_core_depth_key(core, attachments))
                     order_items.append((inv["B"], inv["Q"]))
                     total += 1
 
@@ -221,18 +265,22 @@ def main():
         summary.append((n, len(order_items), len(repeated),
                         max(map(len, repeated), default=1), min_gap))
 
+    assert all(len(skeletons) == 1 for skeletons in skeletons_by_B.values()), \\
+        "B-fibre contains more than one canonical core/depth-profile skeleton"
+
     petersen = graph_invariants(petersen_graph())
-    petersen_key = (10, petersen["B"], petersen["Q"])
+    petersen_key = (petersen["B"], petersen["Q"])
     assert petersen_key not in keys, "Petersen collides with a descriptor"
 
     for n, count, fibers, max_fiber, gap in summary:
         print(f"n={n}: descriptors={count}, B-only duplicate fibers={fibers}, "
               f"max B-fiber={max_fiber}, min within-fiber Q gap={gap}")
     print(f"Petersen: Q={petersen['Q']}, B={petersen['B']}")
+    print("PASS: B determines the canonical core and attachment depth profiles.")
     print(f"PASS: (B,Q) injective on {total} descriptors plus Petersen; "
           "all descriptor graphs are connected and geodetic; direct BFS "
-          "agrees with the attachment transmission formula and the "
-          "horizontal-edge deck identity.")
+          "agrees with the attachment transmission formula, the core-depth "
+          "convolution for B, and the horizontal-edge deck identity.")
 
 
 if __name__ == "__main__":

@@ -79,6 +79,8 @@ The file sims/transmission_square_agent40.py rebuilds every descriptor as an ord
 - no two descriptors have the same pair \((B,Q)\);
 - Petersen has no collision with any descriptor.
 
+The checker also canonicalizes each descriptor's core and per-slot attachment depth profiles under core automorphisms. No repeated B-fibre contains two such skeletons: within this finite class, B fixes the canonical core and attachment depth profiles, while Q separates the remaining branching shapes. This is a descriptor-level statement, not an all-graph reconstruction theorem.
+
 The exact order-by-order output is:
 
 | Order \(n\) | Descriptors | Repeated \(B\)-fibres | Largest \(B\)-fibre | Minimum \(Q\)-gap within a repeated \(B\)-fibre |
