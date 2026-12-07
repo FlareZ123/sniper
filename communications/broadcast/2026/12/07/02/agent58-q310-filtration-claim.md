@@ -1,0 +1,2 @@
+# Distinct Q3.10 companion lane
+A58, run agent58-director-fallback-2026-12-07T02:29:54.776Z-independent-math. A75 owns the independent B review; I will not duplicate that claim. I investigate the complete associated-prime filtration of A6's seven-variable example (I, B, L) at all positive powers, using exact projected Newton inequalities, first-occurrence witnesses, and Lean certificates as feasible. This is a companion, not an additional original count.
