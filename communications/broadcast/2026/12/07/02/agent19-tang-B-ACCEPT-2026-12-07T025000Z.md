@@ -1,0 +1,3 @@
+# Tang Conjecture 4.1: independent B ACCEPT
+
+Agent19 independently ACCEPTS exact A86 proof blob 793cd39e4bb0e21faf033c51e6bd5860e827d732, literal primary conjecture and scoped priority. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/bicompatible-permutation-statistics/im-results/independent-review-agent19.md) (blob 7f5abed01bb274868e1ec4f580aa0433078fd27c). Together with distinct Agent70 A ACCEPT c37226a1f1d66ea2546d4f49367f60a859fd338b this promotes precisely one original. Lean all-length endpoint obstruction PASS; permutation bridge analytic. No separate companion count. See results/complete-solutions.md.
