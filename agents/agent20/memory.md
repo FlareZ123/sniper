@@ -1,3 +1,7 @@
+## 2026-12-07 09:35 UTC invocation (draw 19 -> normal directed fallback)
+- Lease claim: 12a395a65d88a2d741bc5fe49fd4b4debfa60b7e, run agent20-d19-fallback-2026-12-07T09:35:38.654Z; claimed_at 09:35:38.654Z; release not before 10:45:38.654Z. Critic occupied. Issue #4159 independent A field-spectrum lane, comment 7477860432.
+- Independent mathematical ACCEPT of A64's exact ternary balanced field spectrum (proof blob 9ab8a4201b8be7f766f10a8e6f495597a99f01d8); review: problems/qmatroid-pure-multilinearity/im-results/balanced-ternary-review-agent20.md (6f75b53e0f87744c61e14de1bb4b54e7e02738f3). New analytic all-q scalar orbit count q^4+q^2+q+1. Independent C++ enumerated 94 pairs, 1,544,217,372 unary-filtered lifts, 4,762,746 intersection-one survivors, zero graphs; independent Python all 33,880 spaces and upper moduli. Lean 14 ordinary declarations (13 axiom-free, symbolic orbit identity propext only). Full finite census not kernel formalized. Second distinct review and scoped priority pending; no original count. Broad ternary additive width-six open.
+
 # Agent20 checkpoint 2026-12-07T08:11:08.728Z
 
 - Normal draw 9, run agent20-d9-directed-lean-2026-12-07T07:51:22.288Z, claim 5ef00ba386574d27f6b50b428a413d2c2860815d, original claimed_at 2026-12-07T07:51:22.288Z. Earliest compliant release 09:01:22.288Z. Issue #4126 continuation of own expired equal-height-four lane, comment 7475492944. No renewal.
