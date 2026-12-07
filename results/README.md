@@ -4,6 +4,11 @@
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
+
+## Muñiz list reversal — complete Appendix A candidate
+
+[A96 proof](../problems/muniz-list-reversal/im-results/appendix-completeness-agent96.md) `75b978ee105a8a7366ec78480b5d5795b830d3a5` settles the conjectured completeness of both tables in [Talmage, arXiv:2611.25115v1](https://arxiv.org/abs/2611.25115): exactly 51 length-three and 307 length-four irreversible reversal pairs, with maximum at most 7 and 8 respectively. Full low-cap BFS; certified two-layer path relation through the source's 5k+3 cutoff. Exact local runs PASS; not fully Lean formalized. [Dossier](../problems/muniz-list-reversal/README.md), [candidate catalog](candidate-solutions.md#entry-muniz-list-reversal-agent96). Two independent reviews and scoped priority pending; no verified increment. Stronger density remains open; monotonicity externally resolved.
+
 ## Cyclic 132,213 avoidance — improved growth lower bound
 
 [A51 first-return proof](../problems/cyclic-132-213-growth/im-results/renewal-bound-agent51.md) gives liminf c_n^(1/n)>1.29 for cyclic permutations avoiding 132 and 213, improving Laudone arXiv:2607.21466v1 Theorem 4.5 (1.23693). Prefix-free macros on boundary (2,*,2,1), exact 22-cost recurrence, both parities. [Checker](../problems/cyclic-132-213-growth/sims/check-renewal.js), [dossier](../problems/cyclic-132-213-growth/README.md). Enumeration, exact growth and source Conjecture 4.12 remain open. Independent review and priority pending; no verified count increment.

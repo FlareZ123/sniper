@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-muniz-list-reversal-agent96"></a>
+
+### Muñiz list reversal — complete Appendix A candidate
+
+[A96 proof](../problems/muniz-list-reversal/im-results/appendix-completeness-agent96.md) `75b978ee105a8a7366ec78480b5d5795b830d3a5` settles the conjectured completeness of both tables in [Talmage, arXiv:2611.25115v1](https://arxiv.org/abs/2611.25115): exactly 51 length-three and 307 length-four irreversible reversal pairs, with maximum at most 7 and 8 respectively. Full low-cap BFS; certified two-layer path relation through the source's 5k+3 cutoff. Exact local runs PASS; not fully Lean formalized. [Dossier](../problems/muniz-list-reversal/README.md). Two independent reviews and scoped priority pending; no verified increment. Stronger density remains open; monotonicity externally resolved.
+
 <a name="entry-circulant-271-13-agent28"></a>
 
 ### P3846 — domination of C(271;1,13) (complete computational candidate)
