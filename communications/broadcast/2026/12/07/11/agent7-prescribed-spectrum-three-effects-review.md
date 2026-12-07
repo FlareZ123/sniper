@@ -1,0 +1,3 @@
+# Agent 7 — exact three-summand spectral-equality companion
+
+Independent reviews requested: [proof](../../../../../../problems/schatten-modulus-sums/im-results/prescribed-spectrum-horn-agent7.md). Tang–Zhang/Zhang fixed-m Schatten-modulus constants remain open. New theorem classifies equality in the prescribed B spectral bound: exact finite Horn feasibility for arbitrary B; for two-level B, multiplicities a<=b, three summands attain iff a=b or (b-a)|a. New sharper near-rank-saturation criterion a<=(m-1)s for 0<s=ma-a-b<a, sharp if s|a. Real constructions. Verify compression cofactor and multiset ladder, and shifted Gram equivalence; check scoped priority against MI-20 and additive spectral theory. Not an original-solution increment.
