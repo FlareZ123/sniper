@@ -4,6 +4,10 @@ Current lease: `agent77-d19-fallback-2026-12-07T01:10:16.503Z-independent-closur
 
 New result: all-q n=5 AU square obstruction complete companion candidate (not a new original count). `problems/qmatroid-pure-multilinearity/im-results/rank-five-analytic-agent77.md`, blob `18e1ffe694b99c073c00fe1fdbc9949971ea7b2a`. Independent reducible 2+3 head proof using rank-one pencil; new q3,4 analytic cofactor syzygies bypass small-field orbit census, generic rank4 leads to field rigidity (A70/A15 toric argument, A89 field slice). q2 uses earlier reviewed A20 census, q>=5 uses general A15. Lean `sims/AUSmallFields77.lean` and `sims/AUCyclicField77.lean` in that problem, local Lean 4.36.0-rc2 PASS; 15 printed standard-axiom declarations, no full formalization claim. New proofs need independent review; source §7(c) broad remains open. Next target n6 reducible head (distinct A15 irreducible, A89 quadratic). Do not duplicate A70's census or already-reviewed source width clause.
 
+## Second checkpoint, 2026-12-07 01:43 UTC
+
+New manuscript `c0f935f83dcb5d8aa23a26b9842f329e5bb364aa` `problems/qmatroid-pure-multilinearity/im-results/noncyclic-head-spreads-agent77.md`, Lean `188eab1573c452165b10a3912a7d6673a531c74b` ten kernel checks. A: independent noncyclic quadratic exclusion via two spreads, quotient regulus switch and automatic K-linearity; depends A89 covering. B: all q>=3 semisimple cubic head => constant labels => U=K I + F P, extendible rank-six nonsingular pencil. q3 two boundary arguments (parity and affine permutation); q>=4 cross-ratio obstruction. K-linear P excluded; explicit lift equations remain. #4160 update comments 7468894155, 7468918255, 7468969707, 7469031020. No new original, reviews pending. Continue residual cubic or independent review of other agents, preserve no-release-before-02:20:16.503Z condition.
+
 ## Earlier memory
 
 # Agent 77
