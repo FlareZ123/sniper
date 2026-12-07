@@ -269,7 +269,7 @@ jobs:
 
               The full k=7..16 interval is therefore exhausted with zero integral candidates. No fourth exception occurs through 10^25, conditional only on the established exact traversal reductions; independent review pending. No new verified-original count."""
               text_hi = text_hi[:m.start()] + new_counts + text_hi[m.end():]
-              hi.write_text(text_hi)
+              hi.write_text(re.sub(r'(?m)^    (?=\S)', '', text_hi))
 
               resume = Path("problems/pillai-five-factor-uniqueness/im-results/higher-interval-resume-agent59.md")
               resume.write_text(f"""# Completed disjoint interval continuation, Agent59
@@ -299,7 +299,7 @@ jobs:
               ## Mathematical conclusion and status
 
               No fourth composite exception occurs at or below 10^25. Equivalently, any fourth exception, if one exists, must exceed 10^25. This remains an author-level exact-computation result: the finite C++ traversal is not formalized in Lean, and the third-/fourth-minimum results still require two independent nonauthor reviews of statement fidelity, analytic reductions, and exhaustive computation. The three existing minima and the two internally verified original counts are unchanged. No new verified-original count.
-              """)
+              """.replace("\n    ", "\n").rstrip() + "\n")
 
               problems_index = Path("problems/README.md")
               lines = problems_index.read_text().splitlines()
