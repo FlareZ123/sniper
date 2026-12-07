@@ -1,0 +1,21 @@
+# Independent formal audit of the marked matching step (A33)
+
+Review target: A50's terminal-three proof, exact blob `2321691dcdbb98c0959fc32b397d45c474c78e30`, §3.3, and complete manuscript `485dd29dabe0b8ddc4750ff1a5fcb85505e10bae`. This is a **partial independent proof-obligation review**, not acceptance of the full classification. No verified-problem increment.
+
+## Exact theorem and proof
+
+Let F and Y be lists of length t of natural-number colors, with repetitions allowed. A bijective assignment of Y to positions of F avoiding equal colors exists iff, for every color a,
+`count_F(a) + count_Y(a) <= t`.
+Necessity follows because the positions carrying a in the two lists must be disjoint. For sufficiency, induct on t. Let f be the first forbidden color. A saturated color a != f (sum of counts equal to t) is unique if it exists: two such colors would already account for 2t positions, leaving no occurrence of f. Such an a occurs in Y, since F has an f. Choose it for the first position. If no such saturated color exists choose any entry not f; one exists by the count inequality for f. Remove the first forbidden color and that selected entry. Every formerly saturated color loses an occurrence, while every unsaturated sum was at most t-1; the induction applies. The selected permutation of colors lifts to a permutation of actual entries even with repeated colors.
+
+For the repeated-prime replication in A50 §3.3, write t for the common row length, R for the residue-multiplicity bound, d for the maximum number of columns not marked before the penultimate row. Assume t >= 2R+1, t >= 2R+d and that the penultimate assignment already marks those exceptional columns. If a forbidden color z occurs c > t-R times among the partial column sums, at least c-d > R of those columns were previously marked. Two have distinct penultimate residues. Exchange their actual penultimate entries; both leave z by cancellation, while every other color occurs at most t-c+2 <= t-R. All previously unmarked columns keep their exact penultimate entries. All column identities and preceding sums and the entire multiset of penultimate entries remain unchanged. The overfull count decreases by two and the recursion terminates. There can be at most one overfull color. The last row now satisfies the exact matching criterion above. The construction avoids a zero column sum modulo r and preserves all marks. No assumption of primality is needed for this conditional matching argument, only r>0.
+
+For distinct-residue last rows, let U be unmarked positions and V already marked ones. If the full list of available colors is distinct, |U| <= number of target colors, and in the equality case every target is allowed at some U position, assign targets to U (strict surplus permits greedy assignment). If V has two different forbidden colors, the exact count criterion matches the remaining colors to V. This is the precise conditional matching statement used in the simple-prime branch.
+
+## Lean
+
+[CarouselMatch33.lean](../sims/CarouselMatch33.lean), immutable blob `d715ee8e75f96be3f94acfc64124a1e077b94625`; local Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), import Std only; command `lean sims/CarouselMatch33.lean` exits 0. Seven explicit axiom reports, only standard propext, Classical.choice, Quot.sound (some theorems use fewer). No sorry, native_decide or custom axioms. Main theorems: avoidMatchIff, matchEntries, markedDistinctMatch, balanceAll, forbiddenCancel, stableMark, markedRepeatedMatch. Slot labels, preceding integer sums, safety flags and actual entries are retained, not merely their residues. NonzeroColumns is stated with actual sums modulo the positive modulus.
+
+## Scope of decision
+
+Accept the repeated-case repair/matching argument under the stated numeric and marking hypotheses, and the final distinct-residue matching conditional on its displayed hypotheses. Still review the simple-case preparatory swaps, initial marking allocation, the row-size/capacity inequalities, graph/starter equivalence, all other constructions and pinned appendices; this does not discharge those obligations. The original paper's primary full text and external priority are not established by this formal check.

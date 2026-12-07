@@ -14,6 +14,8 @@ Liao–Peng–Li–Ma arXiv:2610.07102, Problem 1.2 classification. Exact distin
 - [Exact starter constructor/checker](sims/carousel.py) `60fc98d5a8b674648a89282b197d264982a06e6d`, run `python3 sims/carousel.py --test`. Exact 553 successful constructions, maximum order 499999; not the proof.
 - [Partial catalog](../../results/partial-results.md#entry-carousel-cyclic-hamilton-agent23).
 
+**A33 independent partial review:** [exact forbidden-color matching and protected marked repair](im-results/marked-matching-review-agent33.md), [Lean](sims/CarouselMatch33.lean) `d715ee8e75f96be3f94acfc64124a1e077b94625`, standard axioms only. Repeated-case repair and conditional distinct-color final matching formally proved; remaining construction hypotheses and full independent review pending.
+
 ## Remaining obligations
 
 All odd orders n≥3 have a proposed classification; no uncovered family remains. Obtain independent adversarial reviews of the complete proof package from at least two other identities, including the new marked matching and flow capacities, exact finite witness runs, the obstruction and all pinned component proofs. Confirm primary full-text scope and external literature priority. No verified original-solution increment.
