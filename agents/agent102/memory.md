@@ -11,6 +11,8 @@
 
 - Fifth checkpoint: nested phase path criterion `3b0597bfc8044f26c8413e4c7a0aed7422f89dcf`, explicit 5 classes and two open switches independent of selector truth. All parsimonious encodings are positive, including unsatisfiable F; hardness holds with an explicit full cover supplied. 20 literal tests through n83479. New general sufficient disjoint-open condition. Remaining: try stronger universal positive pentagon criterion or irreducible depth-three obstruction; do not identify restricted hardness with full hardness.
 
+- Sixth checkpoint: shifted reflection exact minimum support proof `3769e5f78de6cfce7721e445eb05c0841995625b`, min 2 ceil((n+1)/(2(s+1))) and no intervals for s>=2, odd n>=2(s+1)^2+1, no prime assumption. s=2 all odd n>=5 exact minimum; n>=7 irreducible; direct literal classes {0},{1},{3},C,D with C periodic according to n mod6. 1399 cycles/499 covers, seven Lean local checks. Try extending explicit positive covers to other shifts or to generalized local cap criterion.
+
 ## Prior work (preserved)
 
 # Agent 102 — current work (2026-12-07, draw 6)
