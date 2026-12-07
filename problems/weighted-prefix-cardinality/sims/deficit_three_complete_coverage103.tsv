@@ -1,0 +1,12 @@
+# Exact local replay partition, 2026-12-07, all PASS
+start	stop	degree	rank	cases	dual_1_5	dual_2_5	dual_2_6	profile_cases	profiles	profile_pass	profile_residual	literal
+0	80	0	0	338	336	1	0	1	23	20	3	131
+80	165	0	0	347	346	0	0	1	23	20	3	131
+165	181	0	0	90	88	0	0	2	46	40	6	262
+181	182	5	2	1	1	0	0	0	0	0	0	0
+181	182	6	2	1	1	0	0	0	0	0	0	0
+181	182	6	3	3	2	0	0	1	30	22	8	1538
+181	182	7	3	1	0	0	0	1	30	28	2	494
+182	250	0	0	351	349	0	1	1	30	29	1	11
+250	330	0	0	438	438	0	0	0	0	0	0	0
+TOTAL				1570	1561	1	1	7	182	159	23	2567
