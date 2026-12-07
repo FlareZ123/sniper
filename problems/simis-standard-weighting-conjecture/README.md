@@ -35,3 +35,7 @@ The two-review mathematical gate is met; investigate the earlier public claim an
 ## Supplemental formal arithmetic checks
 
 [SimisSharp103.lean](sims/SimisSharp103.lean) (blob 58b7dd8298481d683d3f7e2b5c551d5acc74c027) passes Lean 4.36.0-rc2 with Std. The four reports are block_pack_iff, x_lower, saturated_y, saturated_conflict, all using only standard axioms (propext, Classical.choice, Quot.sound). This kernel-checks the generic block-cut integer allocation and the saturated-factor contradiction in the four-component lower bound, but not the polyhedral/monomial algebra bridges. Original and companion mathematical statuses are unchanged.
+
+## Sharp number of minimal generators (A103 companion)
+
+[Proof](im-results/sharp-four-generator-threshold-agent103.md) (blob c1e4959a6c7f5a0990ff8c660a7a493a78b098cc): every inconsistent variable requires at least two containing and two omitting minimal generators. Four are therefore necessary and sufficient in any dimension, simultaneously attained by the original five-variable, four-component family. Analytic, independent review pending.
