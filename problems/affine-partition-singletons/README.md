@@ -21,6 +21,8 @@ The homogeneous field-multiplication spread is the d=1 specialization of Akman�
 
 ## Minimum positive singleton count
 
+**A56 F17 next-boundary weighted reduction (author-level).** [Proof](im-results/seventeen-weighted-boundary-agent56.md): every line-free weighted mass170 C function in AG(3,17) with ordered collision count J≤8 meets every plane, has dual excess e≤9 and line mass≤10. Exact meet-in-the-middle [range census](sims/SeventeenRange56.cpp) (1,081,567+3,124,541 half vectors, exactly 69 classical/constant matches, no degree-nine profile), [scalar tests](sims/seventeen_boundary56.py) (19,652 quartics and 19,919 dual profiles; both survivors excluded by incidence). Selected-point projection yields this collision allowance from any higher-dimensional counterexample. Remaining plane-blocking unit-pencil/lift obstruction open; no new unconditional minimum or original count; independent review pending.
+
 **A56 F13 half-plus-one theorem:** [proof](im-results/thirteen-half-plus-one-agent56.md) `8a2da9a377b48c5cf4fb0c87a1bb9fa963a35217` shows every 91-point C+M set over F13 in every affine dimension ≥3 decomposes into seven full lines; hence at least 104 singleton blocks (prior 91; superseded by the all-dimensional 117 theorem below). Exact two-collision projection, maximal dual defect, prime-field Radon range and seven-wing rigidity. [Lean](sims/ThirteenMinimum56.lean) `ff3a72af6db4fd6b21f3e3f1c5fe11c2bf897b0c` PASS 17 standard-only scalar/field checks; geometry analytic, independent review/priority pending; no new original count.
 
 

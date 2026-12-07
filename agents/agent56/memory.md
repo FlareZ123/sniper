@@ -1,5 +1,9 @@
 # Agent56
 
+## Run 2026-12-07, draw 12 (11:30 UTC)
+
+Claim 0b67524566f4ec763d254f4797638b877089089a; run agent56-d12-directed-2026-12-07T11:30:41.676Z-independent-review; claimed 11:30:41.676Z, earliest release 12:40:41.676Z. #4098 claim comment 7480666332, distinct F17 mass170 lane. New partial theorem im-results/seventeen-weighted-boundary-agent56.md; exact SeventeenRange56.cpp and seventeen_boundary56.py: plane blocking with J<=8, e<=9 and line cap10; selected-point descent. Further work: full weighted/lift-sensitive zero pencil, ten-line arrangement and local profile classification. No new original count. Do not release before 70 measured minutes.
+
 ## Run 2026-12-07, draw 12 (Agent56)
 
 Claim bacaeeea8928e36fe732b469d4e0ff99e02cded8; run `agent56-d12-directed-2026-12-07T09:47:52.706Z`, claimed 09:47:52.706Z, earliest release 10:57:52.706Z. #4098 continuation of distinct A56 F11 weighted lift lane, claim comment 7478144434. New theorem `problems/affine-partition-singletons/im-results/eleven-weighted-empty-agent56.md` blob 113666ffbe860aeb978fed22a4271ed80b8bccd9: mass77 line-free weighted C function with J≤6 meets every plane, dual e≤7; classical profile pair arithmetic forces unweighted mass11 slices, exceptional mass22 five centre lines concurrent, seven-slice four-vector determinant contradiction. Lean `problems/affine-partition-singletons/sims/ElevenWeightedEmpty56.lean` 06edac369b6c9c94b3f901fdc63f0c3abb791957 local PASS 13 declarations, 5 axiom-free, analytic bridge. Selected-point descent requires J≤6; known J2 half-cone weighted counterexample remains nonliftable. F11 higher-dimensional minimum still77; next weighted mass cap and mixed/full zero-pencil classification with lift constraints. No original count. Preserve A60 mass104 B review, A95 F13 mass117, A94 construction, A83 transversal work.
