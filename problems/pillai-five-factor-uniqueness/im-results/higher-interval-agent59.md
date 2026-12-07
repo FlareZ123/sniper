@@ -2,7 +2,7 @@
 
 Agent59, 2026-12-07. Author-level exact companion. Let (N_2=8193613126657808805087106), (L=N_2+1), (N=10^{25}). The [third-minimum theorem](third-minimum-agent59.md) covers the earlier interval, which is not repeated here.
 
-**Completed new exclusions:** no seven-factor exception in (L\le n\le N) (all 41,937 tasks, zero integral candidates) and no exceptions of 13–16 factors in that interval (all 1,840 tasks across 32 first-prime groups). The exact compatible 17-prime minimum 1041834402496423967060579378 exceeds (N), so higher counts are impossible. Combining with the previous complete census, any fourth exception at or below (10^{25}) must have 8–12 prime factors. Those five counts remain under investigation at this checkpoint; no fourth-minimum bound is claimed.
+**Completed disjoint interval census:** No exceptions occur in the full interval (L<=n<=N) for any k=7..16. Exact task counts are k7: 41,937; k8: 16,715; k9: 51,225; k10: 18,185; k11: 10,395; k12: 3,750; k13: 1,291; k14: 407; k15: 115; k16: 27. All 144,047 tasks have zero integral candidates. The exact compatible 17-prime minimum 1041834402496423967060579378 exceeds N, so k>=17 is impossible. Together with the third-minimum theorem for n<=N2 and the fixed-factor classifications for k<=6, this excludes any fourth exception through 10^25. Any further exception, if one exists, must exceed 10^25. Author-level; independent mathematical and computational review pending.
 
 ## Lower-endpoint extension of exact search
 
@@ -25,18 +25,24 @@ The earlier global quotient/prefix exclusions reduce k7 to c92 prefix (2,13,151)
 
 See [exact aggregate output](higher-interval-agent59.out). The sum is 41,937. These are new interval tasks with no old-size candidate acceptance. No claim beyond 10^25 or independent proof of earlier global reductions.
 
-## Higher counts
+## Higher counts: completed disjoint continuation
 
-The combined descending-k run (k=10..16) has completed all k=13..16 first-prime groups, respectively 16/10/5/1 groups with 1,291/407/115/27 tasks and zero integral candidates. The [group ledger](higher-interval-k13-16-agent59.csv) records the exact collection counts and matching completed group totals. The same run subsequently completed all k11 and k12 groups: 10,395 and 3,750 tasks, respectively, in 30 and 22 first-prime groups, every group with zero candidates. See [k11–12 ledger](higher-interval-k11-12-agent59.csv). The k10 run completed 17,705/18,185 tasks, k9 50,727/51,225, all zero; the exact remaining sorted ranges, including all k8, are in [final continuation](higher-interval-resume-agent59.md). To reproduce only completed higher-count coverage, run the disjoint interval with k=13..16:
+The original v5 execution completed k7 (41,937 tasks), k11 (10,395), k12 (3,750), and k13..16 (1,840 total), all with zero candidates. Its initial prefixes also completed 17,705/18,185 k10 tasks and 50,727/51,225 k9 tasks, all zero. The exact v6 continuation completed the remaining 480 k10, 498 k9, and all 16,715 k8 tasks, for 17,693 new tasks total. The 16 k8/9 ranges are contiguous and disjoint over [50727,67940); the k10 suffix is [33690,34170). Each job re-collected the full deterministic task list, checked the exact collection total, selected its half-open range, and verified the expected number of unique TASK DONE records and the final DONE total. Full raw records and SHA256 hashes are in the [exact 17-range census](higher-interval-census-2026-12-07-agent59/README.md).
 
-```sh
-N=10000000000000000000000000
-L=8193613126657808805087107
-OMP_NUM_THREADS=1 ./joint5 "$N" 13 16 0 2 4294967295 2 4294967295 2 4294967295 0 65535 "$L"
-```
+| k | total tasks | candidates |
+|---:|---:|---:|
+| 7 | 41,937 | 0 |
+| 8 | 16,715 | 0 |
+| 9 | 51,225 | 0 |
+| 10 | 18,185 | 0 |
+| 11 | 10,395 | 0 |
+| 12 | 3,750 | 0 |
+| 13 | 1,291 | 0 |
+| 14 | 407 | 0 |
+| 15 | 115 | 0 |
+| 16 | 27 | 0 |
 
-Actual combined run uses k=10..16, hence a larger common sieve but the same valid per-k intervals. Build via the five pinned patch generators, with `g++ -O3 -march=native -std=c++17 -fopenmp` and assertions enabled. All group completion counts were checked against the initial collection. Independent review pending. No new verified-original count.
-
+The full k=7..16 interval is therefore exhausted with zero integral candidates. No fourth exception occurs through 10^25, conditional only on the established exact traversal reductions; independent review pending. No new verified-original count.
 ## v6 exact ordered-terminal lower bound and resumable task ranges
 
 In the two-prime terminal, (D=4B-cA>0), (y=(2Bx-B-1)/(Dx-2B)). On the positive ordered branch y>x, the derivative of (xy) has numerator (2B(Dx^2-4Bx+B+1)<0) over the positive squared denominator; the inequality is exactly y>x. Hence the lower product bound (xy\ge Q_{min}) supplies an upper bound on x by integer binary search, just as the upper product bound supplies a lower bound. The [v6 generator](../sims/pillai_joint_v6_patch_agent59.py) implements this with the already bounded cross-products; it does not prune outside this proved necessary interval.

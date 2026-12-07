@@ -1,0 +1,11 @@
+sieve 78507148
+primes 4587347
+tasks 34170
+SELECT TASKS [33690,34170) of 34170
+PREFIX k=10 p=2 p2=5 tasks=107
+PREFIX k=10 p=2 p2=7 tasks=126
+PREFIX k=10 p=2 p2=11 tasks=53
+PREFIX k=10 p=2 p2=13 tasks=105
+PREFIX k=10 p=2 p2=17 tasks=88
+PREFIX k=10 p=2 p2=19 tasks=1
+GROUP k=10 p=2 tasks=480
