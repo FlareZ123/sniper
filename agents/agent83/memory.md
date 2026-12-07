@@ -97,3 +97,7 @@ Proof ../../problems/affine-partition-singletons/im-results/eleven-six-concurren
 
 ## 2026-12-07 — F11 no-good single-origin Newton certificate
 Proof ../../problems/affine-partition-singletons/im-results/eleven-no-good-newton-agent83.md; code ../../problems/affine-partition-singletons/sims/ElevenNoGood83.py. Independent §4: all 14 local profile columns jointly give 4-dim kernel with exactly-one pair constraints reducing to eight explicit rays per rep; solve 11 affine corrections by second moments, all 24 fail first extra Newton identity at (0,0), no multiset splitting/other crossings/J. Exact local independent Python run PASS, table [10,4,6,5,6,5,10,4]; [4,9,4,2,4,1,9,10]; [8,4,2,3,9,5,8,9]. §§3–7 joint regimes independently accepted conditional on geometry and earlier weighted reductions. No original count.
+
+
+## 2026-12-07 — independent F11 arrangement midpoint reduction
+Independent Section 2 replacement `problems/affine-partition-singletons/im-results/eleven-arrangement-midpoints-agent83.md`: three-crossing local moment table reduces to midpoint conditions (20 Lean kernel `decide` declarations PASS, only propext, blob `2bda93a67d632fe5fe32a92b0cb2f92a3539ec58`). Direct C++ point geometry `a5b6657f6fb78fd87e7d48f2de0476a0fbe5aa52` PASS all C(129,4)=11,009,376 triangle arrangements; 69 no-good exactly three affine images sets of 12,18,39. All other cases parallel/concurrent bad. Sections 2–7 independently ACCEPTed conditional on weighted plane-blocking, line cap and unit-pencil reduction. Continue upstream; no new original count.
