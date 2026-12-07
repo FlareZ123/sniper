@@ -2,6 +2,9 @@
 """Exercise real Git objects, historical pins, scope and bounded pagination."""
 from pathlib import Path
 import hashlib
+import json
+import sys
+from unittest import mock
 import subprocess
 import tempfile
 import unittest
@@ -175,6 +178,76 @@ class TestBoundedLookup(unittest.TestCase):
         new_pin = self.git("rev-parse", rev + ":" + source)
         with self.assertRaises(ValueError):
             bounded.record_page(self.repo, rev, source, 1, new_pin)
+
+
+    def test_batch_mixed_pages_share_snapshot_and_record_source(self):
+        found = self.page("literal", "needle")["rows"][1]
+        source, line, pin = found["source"], found["line"], found["blob"]
+        cases = [
+            {"kind": "slug", "query": "alpha", "limit": 1},
+            {"kind": "record", "query": source, "line": line, "expected_blob": pin, "limit": 1200},
+            {"kind": "literal", "query": "CAFÉ", "limit": 2},
+            {"kind": "record", "query": source, "line": line, "expected_blob": pin,
+             "offset": 1200, "limit": 1200},
+            {"kind": "slug", "query": "alpha", "offset": 1, "limit": 1},
+        ]
+        original = subprocess.check_output
+        with mock.patch.object(lookup, "research_documents", wraps=lookup.research_documents) as load:
+            with mock.patch.object(subprocess, "check_output", wraps=original) as git:
+                result = bounded.batch_page(self.repo, self.rev, json.dumps(cases), include_details=True)
+                self.assertEqual(load.call_count, 1)
+                self.assertEqual(sum(call.args[0] == ["git", "cat-file", "blob", pin]
+                                     for call in git.call_args_list), 1)
+        self.assertEqual(result["case_count"], 5)
+        self.assertEqual([c["index"] for c in result["cases"]], list(range(5)))
+        pages = [c["page"] for c in result["cases"]]
+        self.assertEqual(pages[0], self.page("slug", "alpha", limit=1, include_details=True))
+        self.assertEqual(pages[2], self.page("literal", "CAFÉ", limit=2, include_details=True))
+        self.assertEqual(pages[4], self.page("slug", "alpha", offset=1, limit=1, include_details=True))
+        for index, offset in ((1, 0), (3, 1200)):
+            self.assertEqual(pages[index], bounded.record_page(self.repo, self.rev, source, line, pin,
+                                                               offset=offset, limit=1200))
+        self.assertEqual(pages[1]["next_offset"], 1200)
+        self.assertEqual(pages[1]["line_sha256"], pages[3]["line_sha256"])
+
+    def test_batch_limits_and_invalid_inputs(self):
+        valid = {"kind": "literal", "query": "needle", "limit": 1}
+        invalid = [
+            "[]", "{}", "not JSON", json.dumps([valid] * 9),
+            json.dumps([dict(valid, offset=True)]),
+            json.dumps([dict(valid, extra=1)]),
+            json.dumps([dict(valid, kind="batch")]),
+            json.dumps([dict(valid, query=5)]),
+            json.dumps([dict(valid, limit=20)] * 3),
+            json.dumps([{"kind": "record", "query": "results/README.md",
+                         "line": 1, "expected_blob": "0" * 40}]),
+            '[{"kind":"literal","query":"needle","query":"other"}]',
+        ]
+        for query in invalid:
+            with self.subTest(query=query), self.assertRaises(ValueError):
+                bounded.batch_page(self.repo, self.rev, query)
+        # Exact record-only batch also validates the real source pin.
+        pin = self.git("rev-parse", self.rev + ":results/README.md")
+        case = {"kind": "record", "query": "results/README.md", "line": 1,
+                "expected_blob": pin, "limit": 10}
+        result = bounded.batch_page(self.repo, self.rev, json.dumps([case]))
+        self.assertEqual(result["cases"][0]["page"]["text"], "x" * 10)
+
+    def test_batch_cli_artifact_and_log_case_numbers(self):
+        query = json.dumps([{"kind": "slug", "query": "alpha", "limit": 1},
+                            {"kind": "literal", "query": "not found", "limit": 1}])
+        output = self.repo / "batch.json"
+        command = [sys.executable, bounded.__file__, "--repo", str(self.repo),
+                   "--revision", self.rev, "--kind", "batch", "--query", query,
+                   "--output", str(output)]
+        logs = [json.loads(line) for line in subprocess.check_output(command, text=True).splitlines()]
+        artifact = json.loads(output.read_text(encoding="utf-8"))
+        self.assertEqual(artifact["case_count"], 2)
+        self.assertEqual([row["case"] for row in logs[1:]], [0, 0, 1])
+        self.assertEqual(logs[2]["row"], artifact["cases"][0]["page"]["rows"][0])
+        failed = subprocess.run(command + ["--offset", "1"], capture_output=True, text=True)
+        self.assertEqual(failed.returncode, 2)
+        self.assertIn("per-case paging", failed.stderr)
 
 
 if __name__ == "__main__":

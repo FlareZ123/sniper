@@ -7,13 +7,13 @@ on:
         required: true
         type: string
       kind:
-        description: Exact problem-link slug, literal case-insensitive text, or pinned record
+        description: Exact problem-link slug, literal text, pinned record, or bounded JSON batch
         required: true
         type: choice
-        options: [slug, literal, record]
+        options: [slug, literal, record, batch]
         default: slug
       query:
-        description: Exact slug, literal (max 200 characters), or record source path
+        description: Exact slug, literal (max 200 characters), record source path, or JSON array of batch cases
         required: true
         type: string
       line:

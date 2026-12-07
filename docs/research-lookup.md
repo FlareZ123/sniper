@@ -379,6 +379,30 @@ python3 scripts/bounded_research_lookup.py --repo . --revision <full-commit-sha>
   --offset 0 --limit 1200
 ```
 
+### Combine independent lookups or record pages in one dispatch
+
+For several independent evidence leads or consecutive slices of a long pinned line, use the same workflow with `kind: batch`. Set `query` to a JSON array of 1–8 objects; each object has `kind` (`slug`, `literal`, or `record`), `query`, optional `offset` and `limit`, and for record mode only, required `line` and `expected_blob`. All cases share the top-level exact revision and optional `include_details` scope; leave top-level `offset`, `limit`, `line` and `expected_blob` at their defaults. Search limits default to 10 rows (1–20), record limits to 1200 code points (1–2000); the sum of requested search limits times 360 plus record limits must not exceed 16000 Unicode characters. Unknown fields, duplicate JSON keys, recursive batches, noninteger paging fields and malformed pins are rejected. A failure prevents a successful batch artifact; no partial result is silently accepted.
+
+For example, set the workflow's `query` to the following (replace the example search terms):
+
+```json
+[
+  {"kind":"slug","query":"example-problem","limit":5},
+  {"kind":"literal","query":"arXiv:1234.56789","limit":5}
+]
+```
+
+A batch of record slices uses the exact same source path, line and blob from discovery for each slice, with explicit offsets (for example 0, 2000, 4000) and limits. Do not request offsets beyond the returned line length. Compare the returned full-line hashes and concatenate contiguous slices without separators; use each case's own `next_offset` to continue. Cases are returned in input order as `cases: [{"index":0,"page":{...}}, ...]` with the original single-query or exact-record page schema unchanged. Logs retain separate ASCII JSON case headers and row records labeled by zero-based `case`; use the retained artifact if the log consumer truncates any page.
+
+A batch shares one trusted checkout, one pinned research checkout, and one canonical/detail corpus load for all discovery requests; adjacent slices of the same exact record source reuse one byte/hash-checked source read. These are structural savings, not measured CI speedups. The workflow retains its read-only permissions and existing discovery scope; no new lock, assignment, approval, proof verdict or write is introduced.
+
+Equivalent local example:
+
+```sh
+python3 scripts/bounded_research_lookup.py --repo . --revision <full-commit-sha> \
+  --kind batch --query '[{"kind":"slug","query":"example-problem","limit":5},{"kind":"literal","query":"arXiv:1234.56789","limit":5}]'
+```
+
 ## Large canonical index reads by immutable Git blob
 
 The portfolio and result catalogs are growing toward the Contents API's 1 MiB inline-content boundary. Avoid retrieving an entire catalog into the conversation, and do not interpret a truncated/failed file response as missing mathematical evidence. The optional [immutable index reader](../scripts/connector_index_snapshot.js) reads one of the seven existing canonical index files (`problems/README.md`, `results/README.md`, and the five existing result companions) from its exact blob ID rather than relying on inline Contents API text. It resolves a full commit, checks the two direct Git trees and ordinary file mode, fetches the pinned blob, and recomputes its Git SHA-1 object ID and UTF-8 byte length. It rejects incomplete trees, altered or partial bytes, stale explicit blob pins, and files over a conservative 4 MiB safety bound.
