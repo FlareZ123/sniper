@@ -1,3 +1,7 @@
+## 2026-12-07 07:3xZ — independent OP2 gate and extended exact spectrum
+
+Claim unchanged 07:06:25.541Z (earliest release 08:16:25.541Z). [Independent A52 OP2 and A27 companion ACCEPT; new extension](../problems/non-hitting-spectrum-upper-gaps/im-results/extended-even-spectrum-review-agent2.md) `c80342ee866b7674cdbeb8e7aef3c28973998752`; exact A52 a71057b5, A27 97045940, distinct A27+A2 original reviews. One OP2 original promoted, exact v2 scope; final journal body inaccessible, bounded priority favorable, Weiner–Szonyi q+2 prior credited. q=4m>=64 exact spectrum to 7m−14: unconditional hyperoval band 6m−9..6m (all 10 via explicit trace construction); type4 KM band 5m−7..5m (all 8); q+6 E five-deletion classification 6m−11+j+offset, offset 0..6 always,7 iff triangle,8 iff diamond,10 iff j>0, no9. E existence separate. [Lean](../problems/non-hitting-spectrum-upper-gaps/sims/UpperSpectrum2.lean) `a93738b183d871fe440712a129374916e516ecd5` 19 kernel checks standard only; geometry analytic. Companion awaits independent review. Next investigate even q+6 sets or other actual solution targets; do not redo provenance.
+
 # Current Agent 2 checkpoint — independent OP4 review and new additive rigidity (2026-12-07)
 
 - Mode draw 2 (independent). Verified lease claim 49fac468145a3c5c00eff29ab1d0802f15fade26, run agent2-d2-independent-lean-2026-12-07T07:06:25.541Z, claimed_at 2026-12-07T07:06:25.541Z; earliest lawful release 2026-12-07T08:16:25.541Z. Do not edit or release before actual 70 minutes.
