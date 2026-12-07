@@ -1,0 +1,89 @@
+name: Agent93 golden dense switch exact journals
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: JSON list of objects with r and e
+        required: true
+        type: string
+      seconds:
+        description: Per-case soft branching seconds (1 through 900)
+        default: "720"
+        type: string
+      proof_ref:
+        description: Source revision
+        default: main
+        type: string
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJSON(inputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.proof_ref }}
+          persist-credentials: false
+      - run: python3 -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Shape-conditioned exact model and replay
+        env:
+          R: ${{ matrix.r }}
+          E: ${{ matrix.e }}
+          SECONDS_LIMIT: ${{ inputs.seconds }}
+          AGENT51_CANONICAL: "0"
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: |
+          set -euo pipefail
+          [[ "$R" == 10 || "$R" == 11 ]]
+          [[ "$E" =~ ^[0-9]+$ ]]
+          [[ "$SECONDS_LIMIT" =~ ^[0-9]+$ ]]
+          (( SECONDS_LIMIT >= 1 && SECONDS_LIMIT <= 900 ))
+          cd problems/imaginary-independence-root-minimum/sims
+          mkdir -p "$RUNNER_TEMP/points" "$RUNNER_TEMP/cert" "$RUNNER_TEMP/agent93"
+          export AGENT17_HULL_POINTS="$RUNNER_TEMP/points" PYTHONPATH="$PWD"
+          cat golden_dense_agent93_v2/archive.part{00,01,02,03} > "$RUNNER_TEMP/agent93.tar.gz"
+          echo "f25a49755fd6d2b8e5a59a7b3b3408a85b6daa52b56bb39948d6f278c158e100  $RUNNER_TEMP/agent93.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/agent93.tar.gz" -C "$RUNNER_TEMP/agent93"
+          g++ -O3 -std=c++17 "$RUNNER_TEMP/agent93/lattice_profile.cpp" -o "$RUNNER_TEMP/lattice93"
+          export AGENT93_LATTICE_EXE="$RUNNER_TEMP/lattice93"
+          tar -xzf golden_component_lattice_agent17.tar.gz -C "$RUNNER_TEMP"
+          g++ -O3 -std=c++17 "$RUNNER_TEMP/lattice-src/lattice_component17.cpp" -o "$RUNNER_TEMP/lattice17"
+          export AGENT17_COMPONENT_EXE="$RUNNER_TEMP/lattice17"
+          g++ -O3 -std=c++17 golden_recovery_component_agent17.cpp -o "$RUNNER_TEMP/recovery17"
+          export AGENT17_RECOVERY_EXE="$RUNNER_TEMP/recovery17"
+          g++ -O3 -std=c++17 golden_local_hull_agent17.cpp -o "$RUNNER_TEMP/golden_hull"
+          t=$((22-R-7))
+          "$RUNNER_TEMP/golden_hull" "$t" 7 "$E" > "$AGENT17_HULL_POINTS/$t-$E.txt"
+          j="$RUNNER_TEMP/cert/$R-7-$E.jsonl"
+          script="$RUNNER_TEMP/agent93/golden_order22_dense_agent93.py"
+          set +e
+          python3 -u "$script" "$R" 7 "$E" "$SECONDS_LIMIT" "$j" > "$j.log" 2>&1
+          rc=$?
+          set -e
+          tail -30 "$j.log"
+          if [[ "$rc" == 0 ]]; then
+            grep -q '^EXACT PASS' "$j.log"
+            python3 -u "$script" "$R" 7 "$E" 0 "$j" --verify > "$j.verify" 2>&1
+            tail -15 "$j.verify"
+            grep -q '^EXACT PASS' "$j.verify"
+            echo "EXACTLY CLOSED $R 7 $E" >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$rc" == 2 ]]; then
+            echo "Unclosed $R 7 $E" >> "$GITHUB_STEP_SUMMARY"
+          else
+            exit "$rc"
+          fi
+          git rev-parse HEAD > "$RUNNER_TEMP/cert/revision.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent93-dense-switch-${{ matrix.r }}-${{ matrix.e }}
+          path: ${{ runner.temp }}/cert/
+          retention-days: 30
