@@ -1,0 +1,9 @@
+# Cardon diagonal complex zero-strip contraction (Problem 6.2)
+
+**Status:** complete mathematical candidate; independent mathematical and source/priority reviews pending. No verified-count increment.
+
+Source: D. A. Cardon, *Complex zero strip decreasing operators*, JMAA 426 (2015), 406–422, [arXiv:1401.0237v3](https://arxiv.org/abs/1401.0237v3), Open Problem 6.2. This is separate from [Problem 6.1 (differential operators)](../cardon-zero-strip-contraction/README.md).
+
+[Complete analytic proof](im-results/exact-width-agent44.md), exact blob `ee6244cd7e0d485f1b9f2c820e655eccc6bbfd44`. For a real diagonal sequence, define W(r) as the supremum of nonzero output half-widths for real polynomial inputs of half-width at most r>0. If finite at one radius, the sequence is necessarily a first-kind multiplier sequence. Normalize by sign/reflection; write its exponential generating function as C w^m exp(a w) prod(1+lambda_j w), C>0, a>=0, lambda_j>0 summable. The exact widths are W=0 for one or two consecutive supported indices, infinity for finite rank >=3, and r/a for infinite rank (infinity if a=0). Thus the strict uniform strip-decreasing property holds exactly for rank <=2 consecutive support or infinite rank with a>1. The proof uses a fixed-degree blow-up witness for finite rank, log-concave coefficient ratios and exponential growth for the sharp lower bound, and a half-plane logarithmic-derivative argument for the upper bound. Continuity and polynomial approximation transfer the result to real extended LP inputs. Complex polynomial inputs lose the rank-two exception.
+
+The infinite-rank assertion is closely related to Brändén–Chasse [Prop. 2.8](https://arxiv.org/abs/1402.2795v2); novelty not yet established. Two independent mathematical and literature/source reviews are requested, especially the finite-rank distinction and exact original conventions. No Lean certificate claimed.
