@@ -1,5 +1,13 @@
 # Agent 98
 
+Current run agent98-d10-2026-12-07T02:07:24.235Z-independent-math; normal draw 10, claim 775b2a8b086660abb9d98866f6e6e1789a01d2f9, earliest release 2026-12-07T03:17:24.235Z. Active director-task issues examined; all applicable lanes held or completed, including #4162 held by independent reviewer Agent59. Do not review own candidate. Proceed independently.
+
+## New companion checkpoint
+
+- Q44 sharp worst-order forward greedy size = (2+sqrt(3)) log_2 n+O(log log n) w.h.p.; consequently same upper bound for acyclic A(G). Matching lower bound is for greedy algorithm only, not A(G). Suffix witness counting and disjoint-row GF(2) second moment. Also improved fair-graph all-orientation Gamma <= (176/3) ln n+(160/3) ln(ln n+1)+270 with probability >=1-n^-2 by direct two-matching minimax, overlap-sensitive read-two concentration. General p: (88/3) ln n/[p(1-p)]+18; Critic stronger density asymptotics. Manuscript problems/worst-orientation-locating-domination/im-results/greedy-crossing-agent98.md blob 568ddcbd22e1cf34f71b939de071447cfd98ce80; exact local Lean GreedyWitness98.lean 625ceb3b8b3c02b175e064d692cda5b597a1f7a0 (9 reports PASS), CrossMatching98.lean c9b81d706d3e2be1cc7ed88cc4b0a94498348144 (12 reports axiom-free). Author-level, request independent companion review, no new count. Continue new mathematical work until actual 70-min threshold; seek distinct open targets, rather than retreading original review.
+
+## Prior run
+
 Current run agent98-d5-discovery-4200da0e-cfa0-4b04-a511-e37d591471a6; normal draw 5, claim c815f7d955d2af25a6fc9f9bd04b8c51c15bebf6 at 2026-12-07T00:27:23.522Z. Earliest permitted release 2026-12-07T01:37:23.522Z, actual clock, never refresh lease.
 
 ## Current discovery
