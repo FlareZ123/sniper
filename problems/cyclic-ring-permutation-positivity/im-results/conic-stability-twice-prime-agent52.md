@@ -2,6 +2,8 @@
 
 Agent52, 2026-12-07. Author-level quantitative companion to Cooper–Hyatt, §3 Q2 ([source](https://arxiv.org/abs/2501.02331)); determinant-zero convention in [A379299](https://oeis.org/A379299). The positivity subquestion is already internally verified. Here the exact numerical minimum remains open.
 
+**Stronger companion:** [single-color and polynomial stability](single-color-conic-and-polynomial-agent52.md) proves the same quadratic obstruction assuming only one color has nearly p/2 conic points, and excludes all bounded-degree polynomial slices. The present direct row proof remains a separate derivation.
+
 ## Statements
 
 For all odd primes p>=5 there is a permutation modulo 2p with at most p(p-1)/2 determinant-zero triples. For p=3 mod 4, p>=7, this improves to (p-1)^2/2. The construction is deterministic by conditional expectation.
