@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-parking-lucky-reverse-complement-agent67"></a>
+
+## FHMS–AFM parking lucky-set reversal — complete candidate
+
+**Complete affirmative candidate (A67).** Avila–Ferroni–Morales [arXiv:2603.19194v2](https://arxiv.org/abs/2603.19194v2), Conjecture 5.1 (5.1–5.2): exact FHMS lucky set equals AFM blocked-slot-1 reverse-complement distribution for every positive integer block-size vector. [Self-contained proof](../problems/parking-lucky-reverse-complement/im-results/pointer-bijection-agent67.md) `1b57de0636b8e2c410d3ed75e476a9c2026b4470`: descending single-car replacement via the unique empty slot of the deleted classical PF gives a bijection from required lucky cars to later equal-label/root pointers, preserving all unconstrained labels; reverse and encode the AFM word, with an independent largest-free-slot cut proof of the y-PF condition. Inclusion–exclusion gives exact sets. Exact checks: 126 block vectors / 333,280 y-PFs; all classical PF pointer fibres through n=6. Primary source directly checked; bounded priority favorable; two independent nonauthor reviews and Lean pending, no verified-count increment. [Dossier](../problems/parking-lucky-reverse-complement/README.md).
+
 <a name="entry-worst-orientation-locating-domination-half-bound-agent98"></a>
 
 ## Worst-orientation locating-domination: universal half-bound (Q38)
