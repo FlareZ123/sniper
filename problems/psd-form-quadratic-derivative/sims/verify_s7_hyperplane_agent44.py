@@ -15,6 +15,10 @@ B=((6,0,0,0,0,0),(4,1,0,0,0,0),(3,0,1,0,0,0),
  (2,2,0,0,0,0),(2,0,0,1,0,0),(1,1,1,0,0,0),(1,0,0,0,1,0),
  (0,3,0,0,0,0),(0,1,0,1,0,0),(0,0,2,0,0,0),(0,0,0,0,0,1))
 SMALL=(49,-330,414,489,718,-1515,-1484,26,-238,2000,537)
+OLD=(196192,-1350458,1751613,2072032,2696453,-6515526,-5573536,91315,-857125,8241432,1970274)
+# A12's corrected rational polynomial, multiplied by a common positive denominator.
+_corr=list(map(Q,OLD));_corr[0]+=Q(97813571872,253440027);_corr[7]+=Q(173043696245,261954972)
+_den=math.lcm(*(x.denominator for x in _corr));CORR=tuple(int(x*_den) for x in _corr)
 Z=(0,)*5
 ONE={Z:1}
 X=[{tuple(int(i==j) for j in range(5)):1} for i in range(5)]
@@ -95,10 +99,17 @@ def positive(b):
 def quartic(c,line=False):
  n=0;dep=0
  if line:
-  # The dummy t is absent; add t^4 only for homogeneous projective checking.
-  # Thus positivity of the augmented polynomial is equivalent to positivity
-  # of the actual binary quartic on its own unit circle.
-  c=c.copy();assert all(not x for e,x in zip(E4,c) if e[1]);c[E4.index((0,4,0))]=max(abs(x) for x in c)
+  assert all(not x for e,x in zip(E4,c) if e[1])
+  for o in (0,2):
+   A=np.zeros(5,dtype=object)
+   for e,x in zip(E4,c):A[e[o]]+=x
+   todo=[(T@A,0)]
+   while todo:
+    B,d=todo.pop();n+=1;dep=max(dep,d)
+    if min(B)>0:continue
+    assert B[0]>0 and B[4]>0 and d<18,'unproved binary box'
+    todo.extend([(L@B,d+1),(R@B,d+1)])
+  return n,dep
  for ch in range(3):
   o=[i for i in range(3) if i!=ch];A=np.zeros((5,5),dtype=object)
   for e,x in zip(E4,c):A[e[o[0]],e[o[1]]]+=x
@@ -138,4 +149,12 @@ def replay(records,coeffs=SMALL,line=False):
 if __name__=='__main__':
  data=Path(sys.argv[1] if len(sys.argv)>1 else Path(__file__).with_name('s7_hyperplane_agent44.b64'))
  rec=json.loads(zlib.decompress(base64.b64decode(data.read_text())),parse_float=Q)
- replay(rec)
+ if isinstance(rec,list):replay(rec)
+ else:
+  for name,co,li in [('old_hyper',OLD,False),('old_hyper',CORR,False),('small_line',SMALL,True),('old_line',OLD,True),('old_line',CORR,True)]:
+   print('replay',name,'corrected',co==CORR,flush=True);replay(rec[name],co,li)
+  # H7 itself: no scalar coordinates; a positive angular Laplacian suffices.
+  for co in (SMALL,OLD,CORR):
+   for k in (1,2,3):
+    A,_=features(0,k,co);assert A[3,E4.index((0,0,4)),0,0]>0
+  print('PASS: H7 angular-only restrictions')
