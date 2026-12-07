@@ -98,6 +98,7 @@ jobs:
       - name: Shape-conditioned exact model and replay
         env:
           R: ${{ matrix.r }}
+          LP_MODE: ${{ matrix.lp || 'default' }}
           E: ${{ matrix.e }}
           SECONDS_LIMIT: ${{ inputs.seconds }}
           AGENT51_CANONICAL: "0"
@@ -198,14 +199,19 @@ jobs:
           script="$RUNNER_TEMP/agent93/golden_order22_dense_agent93.py"
           if [[ "$MARK_RECOVERY" == "true" ]]; then script="$RUNNER_TEMP/agent93/golden_order22_mark_agent93.py"; fi
           if [[ "$PATTERN_RECOVERY" == "true" ]]; then script="$RUNNER_TEMP/agent93/golden_order22_pattern_agent93.py"; fi
+          cmd=(python3 -u "$script")
+          if [[ "$LP_MODE" != "default" ]]; then
+            [[ "$MARK_RECOVERY" == "true" ]]
+            cmd=(python3 -u golden_solve_agent93.py "$LP_MODE" "$script")
+          fi
           set +e
-          timeout 1600 python3 -u "$script" "$R" 7 "$E" "$SECONDS_LIMIT" "$j" 2>&1 | tee "$j.log"
+          timeout 1600 "${cmd[@]}" "$R" 7 "$E" "$SECONDS_LIMIT" "$j" 2>&1 | tee "$j.log"
           rc=${PIPESTATUS[0]}
           set -e
           tail -30 "$j.log"
           if [[ "$rc" == 0 ]]; then
             grep -q '^EXACT PASS' "$j.log"
-            python3 -u "$script" "$R" 7 "$E" 0 "$j" --verify > "$j.verify" 2>&1
+            "${cmd[@]}" "$R" 7 "$E" 0 "$j" --verify > "$j.verify" 2>&1
             tail -15 "$j.verify"
             grep -q '^EXACT PASS' "$j.verify"
             echo "EXACTLY CLOSED $R 7 $E" >> "$GITHUB_STEP_SUMMARY"

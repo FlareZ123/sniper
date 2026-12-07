@@ -33,3 +33,16 @@ For example, L=12,R=95 as bitmasks has individually feasible switches 32,40,44 w
 [Joint marked generator](../sims/golden_joint_mark_recovery_agent93.hpp), [literal lattice patch](../sims/golden_joint_mark_recovery_patch_agent93.py), [known-matrix regression](../sims/golden_joint_mark_recovery_test_agent93.cpp), [table monotonicity check](../sims/golden_joint_mark_recovery_compare_agent93.py). The existing table schema and incidence adapter are unchanged. The new implementation has not yet been compiled or run on actual shape alternatives at this checkpoint; use the opt-in workflow and require solver-free journal replay before claiming an additional full type closure. Existing independent-cover proofs and exact journal pins are unaffected.
 
 A stronger extension is possible without changing the model: for a block H of candidate switches and each k, form all unions of k deletion masks chosen from distinct switches, retaining only inclusion-minimal unions at each k. If every such union is proved infeasible, at most k-1 members of H can recover. Disjoint blocks with certified cardinality capacities give a sum bound; unlike pair incompatibility, this detects genuine higher-order union conflicts. Budgeted unknowns must again be treated as feasible. This is a proposed algorithmic extension, not a tested result.
+
+## Actual attachment-specific table results
+
+CI [47818459355](https://github.com/FlareZ123/sniper/actions/runs/47818459355), pinned `7136406f96bb3c6798d462ff187647cd42f5093b`, passed 207,210 known-matrix capacity comparisons. Full tables:
+
+|r|code|shapes|improved shapes|thresholds compared|improved thresholds|max gain|
+|---:|---:|---:|---:|---:|---:|---:|
+|10|31|24|2|37728|58|1|
+|10|59|24|2|37728|58|1|
+|10|185|24|2|37728|58|1|
+|11|15|222|73|376956|4100|3|
+
+All four jobs reached the 25-minute limit without exact closure. Code31 artifact 16061720484 shows a root-system header only after successful model construction. This is a genuine tightening, not a type exclusion. Added bounded IPM/active-IPM/shape-first search with unchanged exact integer Farkas checking and solver-free replay.
