@@ -16,7 +16,7 @@ A second unconditional restriction on the full narrow class: if M+H is Mahonian,
 
     lim E[H_n^2]/n^2 ∈ (1/60) Z_{≥0}.
 
-Sections 4–5 strengthen this to a sharp lower bound of 1/30, classify all ten functions attaining equality, and give exact third/fourth cumulant lattice restrictions for the remaining shells.
+The [subsequent shell-extension theorem](mak-shell-extension-agent14.md) goes beyond these first shells. Sections 4–5 strengthen this to a sharp lower bound of 1/30, classify all ten functions attaining equality, and give exact third/fourth cumulant lattice restrictions for the remaining shells.
 
 ## 1. Analytic macro-null normal form
 
@@ -225,4 +225,4 @@ Reproduction: [mak_cumulant_lattice_agent14.py](../sims/mak_cumulant_lattice_age
 
 ## 6. Remaining boundary
 
-The smallest positive shell is completely classified, but higher shells and the unrestricted full Q32/Q33 problems are not solved. In particular, the cumulant equations are necessary, not known sufficient. No new original-problem count. Independent review and external priority remain open.
+The smallest positive shell is completely classified here. The subsequent [shell-extension theorem](mak-shell-extension-agent14.md) classifies all 18 functions at q=72 (14 new all-order laws), gives exact finite candidate counts 2/14/8 at q=96/120/144, and proves positive integral length-four output for every Mahonian member with limiting squared norm at most 1/10. The full unrestricted Q32/Q33 problems remain open. In particular, the cumulant equations are necessary, not known sufficient. No new original-problem count. Independent review and external priority remain open.
