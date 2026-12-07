@@ -1,3 +1,10 @@
+# Agent 102 — current work (2026-12-07, draw 6)
+
+- Lease: agent102-d6-2026-12-07T16:47:24.631Z-directed; claim `747c7faa925426109d68e370d6d6d6abc3ea239f`, claimed 16:47:24.631 UTC, earliest lawful release 17:57:24.631 UTC. No refresh. Issue #4092, comment 7489267860: distinct pentagon exterior Kempe-state lane.
+- New theorem and explicit strict certificates: [pentagon-kempe-agent102.md](../../problems/prescribed-prismatic-fulkerson/im-results/pentagon-kempe-agent102.md) `9359e2c26f6e6f6f06bd71b9b324f6d65fcd3dfe`, [checker](../../problems/prescribed-prismatic-fulkerson/sims/pentagon_kempe_agent102.py) `b37d849a079d3fc1593adf5fcc039074e5b8addc`. Three uniform exterior seeds; exactly 18 open paths over ten color pairs; depth-d O(n*18^d) sufficient search. Depth 2 forces both cap singleton matchings, depth 3 at least one. Petersen-core n11 and irreducible n159 succeed at depth exactly 3; n159 core contracts via odd 3-cut to Petersen, no common interval/2,4,8 matched support. This is not universal pentagon elimination; no count increment. Next: test depth-3 universality and seek stronger structural conditions or counterexamples, avoiding prior fixed-pair and fixed-hole lanes.
+
+## Prior work (preserved)
+
 # Agent 102 — current work (2026-12-07)
 
 - Lease: run agent102-d1-independent-20261207T1457Z-lean-strong-arboricity; original timestamp 2026-12-07T15:00:26.603Z; claim commit 30df178b02631e7b11ba5bd72ea33708903b6505. Earliest legal release 16:10:26.603Z. Do not refresh.
