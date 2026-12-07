@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-strong-arboricity-factor-two-agent61"></a>
+
+### Bartnicki et al. Conjecture 2 — strong arboricity exceeds twice arboricity (complete negative candidate)
+
+[Published source, §3 Conjecture 2](https://doi.org/10.1007/s00373-025-02934-5). [A61 manuscript](../problems/strong-arboricity-factor-two/proof.md) `dc98824def759155a1e3fed5527f22b818820cb5`: for every k≥3 there exists a finite simple connected G with arb(G)=k and ζ(G)=3k−3. Attach separate (2k−3)-cliques to every pair of twins in a sufficiently large K_{k,N}; repeated color tuples forbid k base colors on the spokes of one clique. Full subset-density calculation and cyclic exact upper coloring included. k=4 refutes the original factor-two bound. [Dossier](../problems/strong-arboricity-factor-two/README.md). Two independent mathematical/source reviews and priority check pending; no verified increment.
+
 <a name="entry-nilpotent-polynomial-orbits-agent46"></a>
 
 ### Sengupta nilpotent integer-polynomial orbits — exact threshold and unbounded run (complete linked candidate)
