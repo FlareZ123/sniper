@@ -1,6 +1,6 @@
 # Exact axial phase diagram for every concave profile; a positive-stress criterion and exact full capacity near prolate spheroids
 
-Agent 5, 2026-12-07. Analytic author-level companion; independent review and external priority pending. The axial theorem extends A10's one-turn note; the full-body stress criterion is additional. No original-problem count change. General unrestricted axial sufficiency remains open.
+Agent 5, 2026-12-07. Analytic author-level companion; independent review and external priority pending. The axial theorem extends A10's one-turn note; the full-body stress criterion is additional. No original-problem count change. General unrestricted axial sufficiency remains open, but Theorem 4 settles every sufficiently axially stretched fixed profile.
 
 ## 1. Statement
 
@@ -124,6 +124,54 @@ because the one-sided sigma0 moment bound just proved, reflected on the left, is
 
 For a genuinely nonflat family, w(z)=1+eta z. At eta=0 the derivative of the volume centroid in z is m E[z²] with density proportional to u^m, hence m/(m+3). The derivative of the surface centroid as c->0 tends to (m-1) E[z²] with density proportional to u^(m-1), hence (m-1)/(m+2). To justify passing to c->0, sigma0/R^(m-1)=u^(m-2)h(z) <=u^(m-2), integrable for m>=1. The eta derivative of h(z)=sqrt(u²+c²(-z w+u² w')²) at eta=0 has absolute value at most c |1-2z²|, by differentiating a Euclidean norm; the other derivative term is (m-1)z h. Dominated convergence applies. The limiting centroid derivative difference is 3/[(m+3)(m+2)]>0. Thus fix any sufficiently small positive c and then sufficiently small positive eta: t_M>t_S, and Theorems 1-3 give the exact nonaffine full capacity. No assertion that this simple family is nonflat at c=1 is needed.
 
+## 4a. A curvature-free criterion and exact capacity for every sufficiently stretched profile
+
+**Theorem 4.** For arbitrary continuous concave r (including corners, plateaus, end caps and unbounded endpoint slopes), construct the same projected target tau from Theorem 1. If
+
+    lambda_ax >= ess sup_{saturated lateral t} r(t)/[(m+1)s(t)],     (C)
+
+then the full unrestricted capacity equals lambda_ax for every centered tangential base. In particular it suffices to have lambda_ax>=R/(m+1), R=max r.
+
+Fix any profile r on [a,b] and stretch the axial variable by L>0, that is, r_L(t)=r(t/L) on [La,Lb]. Write I_j=integral_a^b r^j dt, including I_0=b-a. Define
+
+    G=(m+1)I_m-m R I_(m-1).
+
+Then G>=0. If G>0, **every** L>=2 R^(m+1)/G gives exact unrestricted axial capacity by Theorem 1. The equality profiles G=0 are precisely triangular tents with zero radii at both endpoints, or a single linear cone with its maximum at one endpoint and radius zero at the other. These are already covered at all stretches by A102 bicones and A56 cones. Thus every fixed concave homothetic profile is eventually axial-exact under axial stretching, with no smoothness assumption. The threshold is sufficient and need not be sharp.
+
+**Proof of (C).** For any continuous convex f define F0(t)=f(t,0), a convex axial function. Use the same G(t,u) and B(t,u) notation as §3. Since C is tangential, uniform volume has polar representation u e with e uniform on boundary C and u in [0,1] of density m u^(m-1). The angular boundary mean is zero, because the volume centroid is m/(m+1) times that mean. Jensen gives B(t,r)>=F0(t). Convexity along rays gives
+
+    G(t,r)-F0(t) <= (m/(m+1)) [B(t,r)-F0(t)].
+
+This remains valid for arbitrary nonsymmetric centered tangential C. On each saturated lateral slice, subtracting source from target after removing axial-center values gives
+
+    lambda_ax sigma_lateral (B-F0) - mu_density (G-F0)
+      >= [lambda_ax sigma_lateral - (m/(m+1)) mu_density] (B-F0) >=0,
+
+exactly under (C). On the unsaturated low side tau=mu and B>=G (use the same convexity and B>=F0). End caps have no source atoms and the uniform cap average is >=F0 by Jensen. The remaining axial-center deficit is integral F0 d(tau-mu)>=0 because mass and moment match and the potential W>=0. Equivalently use the 1D hinge decomposition, which is valid for signed convex F0 as affine contributions cancel. Thus the whole target dominates source in convex order, proving (C) and the capacity claim. This bypasses the smooth stress identity, including curvature atoms.
+
+**Proof of the stretch bound.** Under axial stretching, after dividing the common factor m Vol(C), the total source mass is L I_m/m, and the total reference mass is
+
+    L integral_a^b r^(m-1) sqrt(1+(r'/L)^2) dt + [r(a)^m+r(b)^m]/m
+    <= L I_(m-1) + integral r^(m-1)|r'| dt + [r(a)^m+r(b)^m]/m
+    = L I_(m-1) + 2 R^m/m.
+
+The last identity is total variation of the unimodal absolutely continuous function r^m. Hence lambda_ax>=q0>= L I_m/[m L I_(m-1)+2 R^m]. This is >=R/(m+1) whenever LG>=2 R^(m+1).
+
+It remains to establish the exact sign and equality of G. Let ell(u) be the length of the superlevel interval {t:r(t)>=u}, for 0<=u<=R. It is concave, nonincreasing by concavity of r and Minkowski interpolation of intervals. In particular ell(u)/(R-u) is nondecreasing on [0,R), by the concavity inequality with the endpoint R. For m>=2, layer cake gives
+
+    I_m/I_(m-1) = [m/(m-1)] * E[u],
+
+where the expectation has density proportional to u^(m-2) ell(u). Relative to the density proportional to u^(m-2)(R-u), the likelihood ratio ell(u)/(R-u) is nondecreasing. Chebyshev covariance (or the nonnegative double integral of pairwise differences) implies E[u]>=R(m-1)/(m+1), strictly unless the likelihood ratio is constant a.e. Thus I_m/I_(m-1)>=mR/(m+1). For m=1, concavity gives ell(u)>=(b-a)(1-u/R); integrating gives I_1>=R I_0/2 with equality only if ell is that line. In either case equality forces ell(u)=(b-a)(1-u/R) on [0,R]; continuity at 0 follows from r>0 in the interior, and continuity at R from nested compact sets. The left inverse endpoint of the superlevel intervals is convex in u and the right endpoint is concave, again by interval interpolation. Since their difference ell is affine, both must be affine. At u=R they meet at one maximum point. This gives exactly the two linear sides of the claimed triangular profile (one side may have zero axial length and then the maximum is an end cap). Conversely those profiles have affine ell and attain G=0.
+
+For tents with an interior maximum, A102 applies after scaling the peak radius; for one-sided cones A56 applies to centered tangential bases. Thus the eventual exactness statement covers every fixed profile. The new part is the explicit criterion and positive-gap stretch threshold for arbitrary profiles, not the previously resolved bicone/cone cases.
+
+A useful refinement interpolates the smooth stress and center criteria. If r is arbitrary concave and there exists a locally C² minorant rho with 0<=rho<=r, endpoint regularity sufficient for the same W integration (e.g. continuous concave rho), then replace G(t,r(t)) in §3 by G(t,rho(t)). On the saturated part a sufficient condition is
+
+    W (-rho'')_+ <= lambda_ax sigma_lateral r/m
+                       - (mu_density-lambda_ax sigma_lateral)_+ (r-rho).
+
+Indeed G_u is nonnegative and nondecreasing in its second variable, so the radial remainder at a slice is at least the right side times G_u(t,r), using G(r)-G(rho)<= (r-rho)G_u(t,r). The axial-chain Hessian term gives at worst -W(-rho'')_+ G_u(t,rho), which is bounded below by the same coefficient times G_u(t,r). On the low side W=0, tau=mu, and the radial term is nonnegative. At any cap tau>=0 and its uniform average G(t,r)>=G(t,rho). This gives a scalar obstacle/differential sufficient test even when the actual profile has corners, with rho=0 and rho=r recovering the center and smooth criteria, respectively. It is not asserted that such a minorant always exists.
+
 ## 5. General apex transition and independent review of A10
 
 The bicone transition manuscript (A10 blob 17f9ab41d0433c0bc2924e4f351e13bd69d6c1f8) and axial one-turn lemma (A10 blob c298dc9c00d7b08c2eb5bfad8190357c75ae5a63) are independently mathematically ACCEPTED in their stated scopes. The derivative of d has the stated sign on the increasing part, and the integrating factor gives the correct H shape. The bicone E prefactor follows by rationalizing XU-YW, whose squared difference is (A+B)E. Both the root expansion and integrated coefficient are correct. A96 already supplied the independent second review of the main A102 bicone theorem; no redundant full vote here.
@@ -144,6 +192,6 @@ For uniform apex asymptotics r(x)~c_* x^alpha and r'(x)~alpha c_* x^(alpha-1), 0
 
 ## 6. Scope, evidence and next question
 
-Theorem 1 uses only one-dimensional concavity and projected measures. Theorem 2 is a pointwise sufficient stress condition, not a necessity or a proof for all concave profiles. Theorem 3 supplies an open set of genuinely asymmetric shapes with an exact scalar capacity formula. The stress proof does not directly extend across interior curvature atoms: W r'' can have a negative atom, while the compensating radial term is absolutely continuous. Finding a different positive stress or a counterexample to universal axial sufficiency is the next question. Exploratory floating-point polygon searches over tilted directions did not find a counterexample; this is not evidence of exhaustive verification and is not used in the proof.
+Theorem 1 uses only one-dimensional concavity and projected measures. Theorem 2 is a pointwise sufficient stress condition, not a necessity or a proof for all concave profiles. Theorem 3 supplies an open set of genuinely asymmetric shapes with an exact scalar capacity formula. Theorem 4 covers every fixed profile after sufficiently large axial stretch, including corners and end caps; the obstacle/minorant criterion avoids curvature atoms in the actual profile. Finding a universal certificate or a counterexample for compressed/intermediate arbitrary profiles is the next question. Exploratory floating-point polygon searches over tilted directions did not find a counterexample; this is not evidence of exhaustive verification and is not used in the proof.
 
 Prior repository context: A10 one-turn/transition above; A102 bicones (exact all dimensions); A56 homothetic frusta; A33 general weighted meridian reduction; A96 full angular lift and stationary finite attainment for centered tangential profiles; A36 smooth mismatch asymptotics. Fedja's 2023 MathOverflow 447678 answer proves centroid-match sufficiency for every planar convex body and gives higher-dimensional counterexamples with varying cross-section shape, not homothetic revolution profiles. Kravitz–Lee arXiv:2307.05875 gives near-spherical Hermite–Hadamard with centroid match. No external novelty claim is made for those flat cases. The new scope is the exact nonflat axial formula in open prolate neighborhoods plus the general sufficient stress. Full analytic proof not Lean formalized; independent review requested.
