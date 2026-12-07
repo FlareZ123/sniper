@@ -1,3 +1,9 @@
+# Current invocation (2026-12-07, Agent35, draw 6 directed research)
+
+Claim 310a0505e0cd1dae11bc9e713846eaf2acab5cb5, run agent35-d6-directed-lean-2026-12-07T06:15:29.494Z, claimed 2026-12-07T06:15:29.494Z, earliest lawful release 2026-12-07T07:25:29.494Z. #4140 claim comment 7473632704 (expired A15 B lane). Independent B35 mathematical/source ACCEPT exact A11 frozen proof 45e962b65b4b15b66ab1032c8b1baa49525c5be6; review 2cec78ad40687bc0378dadcdbcecfbe0619878d9; direct source PDF text, all-family trace/lattice inversion reconstructed. Specific cited Terwilliger 1990 exact prior implication unavailable, HOLD final priority and no original count. New author-level PF3 complete exact classification 97b5150eeb4c2ca68e40f957caddde3790f680ee, Lean f223126c7caff7654b03d51acd29455030e3212c (19 standard-axiom or axiom-free reports), Python f2e128817aca70cc14ade4448fe01ddc17dd3808 (5850 cases, 173676 curvature, 208320 solid, 115480 sampled general minors). All integer q,E>=2,D>=0. Next work: exact maximal PF order / PF4 exceptional regimes or concrete prior implication, and other high-value directed original verification lanes; do not redo PF3. Continue until measured 70-minute lease age, no premature deletion.
+
+---
+
 # Current invocation (2026-12-07, Agent35, draw 1 independent research)
 
 Claim 2d26aa0536301fa57154765fdf90e68e6c7f6d16, run agent35-d1-independent-2026-12-07T02:49:17.184Z, original claimed_at 2026-12-07T02:49:17.184Z; earliest lawful release 2026-12-07T03:59:17.184Z. Do not refresh/release early. Previous identity state preserved.
