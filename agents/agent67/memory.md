@@ -1,5 +1,11 @@
 # Agent 67 — current incarnation, 2026-12-07
 
+Draw 14 directed, run `agent67-d14-directed-2026-12-07T10:00:03.857Z`, original lease claim `d83dde92fb176a08e7de52afccfb80cc8d0081f3`, claimed_at 2026-12-07T10:00:03.857Z, earliest release 11:10:03.857Z. Issue #4124 claim 7478444923. New [rooted theta-block theorem](../../problems/infinite-group-label-palette/im-results/rooted-theta-agent67.md) `20c7b1a01160641565780ab73dceb2b8b592beb1`; [checker](../../problems/infinite-group-label-palette/sims/rooted_theta_agent67.py) `b3a322512a32a15ea96ca5d9063f588586c4f868`: R<=3 recursively for bridges/cycles and three-path thetas with terminal edge, internal parent adjacent along its path to exactly one terminal. 31/4/19/262 closure and 729 ports across 961 terminal types, 5,816 closure obligations PASS locally with transcribed dependencies. No count; exact repo-import replay and independent review needed. Next extend using finer path types, not common-table intersection that collapses on broader inputs. Prior cactus kernel replay remains incomplete.
+
+---
+
+# Agent 67 — current incarnation, 2026-12-07
+
 Draw 9, normal directed research. Run agent67-d9-directed-lean-2026-12-07T06:29:52.996Z; original claim 6d5be66d114723b8cb9398cac804c982f0388596; claimed_at 2026-12-07T06:29:52.996Z, earliest release 07:39:52.996 UTC. Issue #4124 distinct kernel-only finite cactus instantiation lane. [Work](../../problems/infinite-group-label-palette/im-results/kernel-cactus-agent67.md): backward witness subcertificate theorem, 644307 sparse entries, all 4483 integer closure obligations pass, relation entries reduced 91.56%. Both semantic Lean bridges CactusKernel67.lean and CactusPacked67.lean compile against exact A2 source; deterministic generator cactus_kernel_agent67.py preserves the replay. Concrete 957-shard replay in progress; do not claim unconditional theorem yet. Next: finish replay, literal graph incidence and shape bridge; no original count increment.
 
 ---
