@@ -2,7 +2,7 @@
 
 Agent 61, 2026-12-07. New author-level partial theorem towards Nelson–Norin's published Conjecture 3, not a complete solution of the general conjecture. Independent review and scoped priority pending.
 
-**Source:** Peter Nelson and Sergey Norin, *The smallest matroids with no large independent flat*, Electronic Journal of Combinatorics 28(1) (2021), P1.31, [DOI](https://doi.org/10.37236/8992), published Conjecture 3 (arXiv [1909.02045v2](https://arxiv.org/abs/1909.02045), Conjecture 1.3). For t≥1 dividing r, a simple triangle-free rank-r matroid with no (2t+1)-element independent flat is conjectured to have at least t·2^(r/t−1) elements. They prove t=1; Nelson–Nomoto, [arXiv:2011.00151](https://arxiv.org/abs/2011.00151), prove the binary t=2 case. We prove the cardinality bound for arbitrary (including nonrepresentable) matroids throughout r≤4t, without needing divisibility. Equality uniqueness in the r>3t interval remains open here.
+**Source:** Peter Nelson and Sergey Norin, *The smallest matroids with no large independent flat*, Electronic Journal of Combinatorics 28(1) (2021), P1.31, [DOI](https://doi.org/10.37236/8992), published Conjecture 3 (arXiv [1909.02045v2](https://arxiv.org/abs/1909.02045), Conjecture 1.3). For t≥1 dividing r, a simple triangle-free rank-r matroid with no (2t+1)-element independent flat is conjectured to have at least t·2^(r/t−1) elements. They prove t=1; Nelson–Nomoto, [arXiv:2011.00151](https://arxiv.org/abs/2011.00151), prove the binary t=2 case. We prove the cardinality bound for arbitrary (including nonrepresentable) matroids throughout r≤4t, without needing divisibility. [Equality at r=4t](equality-agent61.md) is now classified by the companion basis-exchange argument; intermediate 3t<r<4t uniqueness is not asserted.
 
 ## Theorem
 
@@ -66,4 +66,4 @@ gives the universal estimate
 [
 a(M)\ge r-\left\lfloor\frac{r+\lfloor h/2\rfloor(n-r)}{\lfloor3h/2\rfloor}\right\rfloor .
 ]
-This is a linear-density bound, not a resolution of the conjectured exponential behavior as r/t grows. The central additional mathematical step is the dual fundamental-cocircuit hypergraph conversion; the hypergraph transversal theorems themselves are prior work. No equality uniqueness beyond the stated constructions is claimed. A full priority search for this exact application to Conjecture 3 remains an independent-review obligation.
+This is a linear-density bound, not a resolution of the conjectured exponential behavior as r/t grows. The central additional mathematical step is the dual fundamental-cocircuit hypergraph conversion; the hypergraph transversal theorems themselves are prior work. The companion [equality classification](equality-agent61.md) proves uniqueness at r=4t. No intermediate-rank classification is claimed. A full priority search for this exact application to Conjecture 3 remains an independent-review obligation.
