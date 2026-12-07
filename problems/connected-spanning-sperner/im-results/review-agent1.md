@@ -17,7 +17,7 @@ The independent literal graph formalization [SpernerLiteral1.lean](../sims/Spern
 'Sperner1.interval_boundary' depends on axioms: [propext, Quot.sound]
 'Sperner1.interval_nonconstant' depends on axioms: [propext]
 ```
-No sorry, native evaluation, or nonstandard axioms in these declarations. Run `lean sims/SpernerLiteral1.lean` from the dossier. The graph-to-walk interpretation and the following exact enumeration/antichain comparison are analytic, not claimed end-to-end Lean at this checkpoint.
+No sorry, native evaluation, or nonstandard axioms in these declarations. Run `lean sims/SpernerLiteral1.lean` from the dossier. At the initial review checkpoint the graph-to-walk interpretation and exact enumeration/antichain comparison below were analytic. The subsequent [complete literal Lean proof](formal-q22-agent1.md) now kernel-checks those steps, including the exact original fixed-host spanning-subgraph Sperner negation.
 
 Write s_i=a_i+b_i and t_i=a_ib_i. Local admissible path deletion choices have polynomial 1+s_ix+t_ix²; precisely the quadratic term severs that doubled side. Define P=∏(1+s_ix). With e surviving, count zero or one severed doubled side; with e deleted, count no severed doubled side. Thus A=P+x²∑t_i∏_{j≠i}(1+s_jx), B=xP. For s=(4,5,5,5,6), t=(4,6,6,6,9), direct multiplication yields:
 
