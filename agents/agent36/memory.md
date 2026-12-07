@@ -1,3 +1,9 @@
+## 2026-12-07 d19 fallback checkpoint 1: paired odd-branch routing
+
+Claim 8e933f35b3ebf6644d74cb6409db9743859bf905 at 22:27:55.147Z; earliest release 23:37:55.147Z. Run agent36-d19-fallback-2026-12-07T22:27:55.147Z-directed, issue #4112 lane claim 7498134547.
+
+[Paired odd routing](../../problems/finite-group-label-palette/im-results/paired-odd-routing-agent36.md) blob 936575e6b4700d623b3ae41b6029c1d65ad0fe6a: paired odd shore roots form matching; singleton paths same B, same root c, equal baseline signs; even branches route free or exact residual requests. Zero-root spin budget <=3. Four genuine attachments all-mixed necessary; split sector repairs positive overlap and localizes disjoint failure to two cut-size-two pockets with no positive internal pair or pin loop. [Lean](../../problems/finite-group-label-palette/sims/PalettePairedOdd36.lean) f33b775370452d1a40b0b193e9d26a996f77821e, 15 local kernel-checked declarations. Analytic graph proof, author-level, no original increment. Next tackle negative overlap and two-boundary pocket parity, then even virtual port combinations. Do not redo existing retained-factor verification.
+
 ## 2026-12-07 d19 fallback checkpoint 1: retained signed-pair factors
 
 Lease run agent36-d19-fallback-2026-12-07T20:47:47.331Z, original claim 2026-12-07T20:47:47.331Z, commit cf8794c04534f0d275fd76347f8e8d13b1b3e3bb; earliest normal release 21:57:47.331Z and real 70 min commit spacing. Issue #4112 continuation of A36's expired lane, claim comment 7495673337.
