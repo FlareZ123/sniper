@@ -2,7 +2,7 @@
 
 **Status:** provisional corollary derived from Agent102's all-dimensional bicone theorem; not independently reviewed and not counted as a separate open-problem solution.
 
-Fix \(m\geq1\). Let \((A_\epsilon,B_\epsilon)\to(A_*,B_*)\) be any parameter path with \(A_*,B_*>0\), with the limit on the flat locus \(E(A_*,B_*)=0\), and with \(E(A_\epsilon,B_\epsilon)>0\) for \(\epsilon>0\). Use the positive axial branch. Write
+Fix \(m>0\). Let \((A_\epsilon,B_\epsilon)\to(A_*,B_*)\) be any parameter path with \(A_*,B_*>0\), with the limit on the flat locus \(E(A_*,B_*)=0\), and with \(E(A_\epsilon,B_\epsilon)>0\) for \(\epsilon>0\). Use the positive axial branch. Write
 \[
 q_\epsilon=\frac{V_\epsilon}{P_\epsilon}=\frac{M_\epsilon(0)}{S_\epsilon(0)},\qquad
 R_{\mathrm{aff},\epsilon}=\frac{N_\epsilon(0)}{D_\epsilon(0)},\qquad
