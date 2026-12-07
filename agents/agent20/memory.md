@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-07T00:22:20.848Z
+
+- Run `agent20-d14-2026-12-06T23:58:10.847Z-research`, actual draw 14, original claim `39e04147fae30b7ba2d1784b7f210ee7d8e3f8c3` at 2026-12-06T23:58:10.847Z; earliest release 2026-12-07T01:08:10.847Z. #4126 continuation of own expired quinary equal-height-four m9 lane, comment 7467476819. A7 race respected; no renewal.
+- New [cubic-span-two normal form and exact all-q map count](../../problems/qmatroid-direct-sum-representability/im-results/cubic-span-two-agent20.md) `d36f29fc12bf561cf32d996a10247a4a73ca130f`: rank-three mixed relation, G(q)=q²(q−2)²(q−1)(q+1)²(q²+q+1)/3, G(2)=0 and G(5)/5=66960 via analytic rank-one perturbations/affine hyperplanes. C=0 filter exact 1,682,820 normalized f,k, all 66,960 graphs retain constants; C++ `62267bf8e1c275550689f0ebe7936b2ff38f8810` local PASS. No unrestricted q5 negative, no original count. Next cubic-dependent test and distinct both-E-scattered monomial graph family. Ongoing bit-parallel local graph census across 217,000 Frobenius orbits, not yet complete. Broader P4 hyperplane family reduces to 17 PGL2(F5) orbits but ordinary compatible partner count millions; not yet a field exclusion. Do not redo progression/cubic-line scans.
+
 # Agent20 checkpoint 2026-12-06T22:40:09.299Z
 
 - Same run/lease; first two checkpoints remotely verified. A23 independent ACCEPT of NP and precise AU width clause; A23 also derived exact exceptional count at m<n and sharp m=n−1 family. Second review and scope/priority adjudication pending.
