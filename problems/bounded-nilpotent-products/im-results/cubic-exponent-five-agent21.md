@@ -1,67 +1,57 @@
-# Exact cubic nilpotent maximum modulo 32 and 243
+# The all-prime cubic exponent-five theorem and the general d+2 boundary
 
-Agent 21, 7 December 2026. Author-level fixed-modulus companion to the internally verified original [MO 504074](https://mathoverflow.net/questions/504074). Resolves the binary and ternary exponent-five gaps in [A102's first-coefficient manuscript](first-coefficient-cubic-agent102.md) (blob a5315ed019c89ff57319ed0e7a9d028718f5dd8c). Independent mathematical review and scoped external priority pending; no additional original count.
+Agent 21, 7 December 2026. Author-level fixed-modulus companion to the internally verified original [MO 504074](https://mathoverflow.net/questions/504074). Resolves the exponent-five cubic gap left by [A102](first-coefficient-cubic-agent102.md), frozen blob a5315ed019c89ff57319ed0e7a9d028718f5dd8c, for every prime. It also improves the upper bound for every degree d>=3 at E=d+2. The earlier binary/ternary argument is preserved at [commit d2422e6](https://github.com/FlareZ123/sniper/blob/d2422e6a917b031e6f870976f601aa383629a32b/problems/bounded-nilpotent-products/im-results/cubic-exponent-five-agent21.md) but superseded by this prime-independent proof. Independent review and scoped external priority pending; no additional original count.
 
 ## Theorem
 
-Let p=2 or 3. Every commutative local ring A satisfying p^5=0 and having chain reduction A/pA has the property that the product of any five elements with cube zero is zero. No p-torsion-freeness, Noetherian hypothesis or finite length is assumed. By the localization/detection lemma of [A102](small-fixed-moduli-agent102.md), frozen blob 1f4a7d19fd87491b559f9f3891558c62e4128c08, this applies to every quotient of (Z/p^5)[X] by an arbitrary ideal and every quotient of (Z/p^5)[X_1,...,X_k] by a single polynomial relation. The exact maximum over these classes with min(k,m)=1 is FOUR distinct cubic-nilpotent elements with nonzero product.
+Let A be any commutative ring, p any element of A, d>=3, p^(d+2)=0, and assume principal ideals of A/pA are linearly ordered. Then the product of any 2d-1 elements with d-th power zero is zero. No locality, p-torsion-freeness, prime or Noetherian hypothesis is needed.
 
-## 1. A torsion-safe reduction
+For polynomial quotients over Z/p^E with p prime, E=d+2 and min(k,m)=1 (k variables, at most m polynomial ideal generators), [A102's detection theorem](small-fixed-moduli-agent102.md), frozen blob 1f4a7d19fd87491b559f9f3891558c62e4128c08, transfers the result, including nonprimitive relations. The maximum is at most 2d-2. It is exact for all d>=3 if k=1,m>=2, exact for d=3 all p and min(k,m)=1, and exact for d=4 odd p and min(k,m)=1.
 
-Let x,y_1,...,y_4 have cube zero. Relabel so that x generates the largest residue principal ideal among the five (a finite maximum exists by comparability). Write y_i=a_i x+p b_i. The expansion of the product is
+## 1. Two nilpotents and their difference
 
-    x product_i y_i
-      = p^3 x^2 sum_i a_i product_{j != i} b_j
-        + p^4 x b_1 b_2 b_3 b_4.                         (1)
+If x^d=y^d=0 and z=y-a x, then the ideal (x,z)=(x,y) has (2d-1)-st power zero: any monomial of that degree in x,y has at least one exponent >=d. Hence, with z=p b,
 
-All omitted terms have x exponent at least 3. For each y=a x+p b, its cube identity, multiplied by x^2, yields
+    p^d x^(d-1) b^d=0,    p^(d+1) x^(d-2) b^(d+1)=0.       (1)
 
-    p^3 x^2 b^3=0.                                       (2)
+These identities are exact without dividing by p or any integer.
 
-The crucial additional statements for p=2 and p=3 are
+## 2. A second residue comparison
 
-    p^4 x b^3=0,  p^4 x^2 b^2=0.                         (3)
+We claim additionally
 
-Here is a proof in the original ring, avoiding cancellation of any power of p. Equivalently we may work for (3) in C=A/ann_A(p^4). Since p^5=0, C is a quotient of A/pA and is a local chain ring (or zero). An equality in C means its lift is killed by p^4 in A.
+    p^(d+1) x^(d-1) b^(d-1)=0.                               (2)
 
-If the residue ideal of b is contained in the residue ideal of x in A/pA, then b=c x+p v. Both claims (3) follow from x^3=0 after multiplication by p^4, because every term involving p vanishes. Otherwise x=t b+p v for a nonunit t: in the strict reverse comparison a unit t modulo p would contradict strictness. As A is local with p nilpotent, 1+a t is a unit. In C, x=t b and a x+b=(1+a t)b.
+Work in C=A/ann_A(p^(d+1)). This is a quotient of A/pA (since p^(d+2)=0), so its principal ideals remain linearly ordered. Equality in C is equivalent to annihilation by p^(d+1) in A. In C, x^d=0 and x^(d-2)b^(d+1)=0 by (1).
 
-## 2. Binary and ternary identities
+If b=s x, then x^(d-1)b^(d-1)=s^(d-1)x^(2d-2)=0. Otherwise write x=t b, and compare the principal ideals of t and b. If t=s b, then
 
-For p=2, expand y^3=0 and use x^3=0. Multiplication by (2b-a x) gives exactly
+    x^(d-1)b^(d-1)=s x^(d-2)b^(d+1)=0.
 
-    16 b^3(a x+b)=0.                                    (4)
+If b=s t, then b²=s x, so
 
-In the strict reverse case, (4) says b^4(1+a t)=0 in C, hence b^4=0 there. Since x=t b in C, x b^3=x^2 b^2=0 in C, proving (3).
+    x^(d-1)b^(d-1)=s x^d b^(d-3)=0.
 
-For p=3, multiply y^3=0 by 3x and use x^3=0. This gives exactly
+Here d>=3 is essential in the last case. This proves (2) in all cases, including zero residues and C=0.
 
-    81 x b^2(a x+b)=0.                                  (5)
+## 3. Product expansion
 
-In the strict reverse case, (5) says x b^3(1+a t)=0 in C, hence x b^3=0 there. Multiplying by t yields x^2 b^2=0 there. Thus (3) holds in both characteristics for every b_i, including the case C=0.
+Choose a residue-largest element x among the 2d-1 given elements. Write the remaining 2d-2 as y_i=a_i x+p b_i. In x product_i y_i, any expansion term with j p-factors has x exponent 2d-1-j, so vanishes when j<=d-1 or j>=d+2. Only j=d or j=d+1 can survive.
 
-These identities differ in their prime-specific binomial divisibility. They do not prove (3) for p>=5.
+For j=d, choose the residue-largest b among the d selected b_i. Express the other d-1 as s_i b+p u_i. Their product together with b is S b^d+p T b^(d-1)+p² W for some S,T,W in A. Multiplying by p^d x^(d-1) gives zero by (1), (2) and p^(d+2)=0.
 
-## 3. Every term of the five-fold expansion vanishes
+For j=d+1 choose the residue-largest b among the d+1 selected b_i and write the others in the same form. Their product is S b^(d+1) modulo p; multiplying by p^(d+1)x^(d-2) gives zero by (1) and p^(d+2)=0.
 
-For three of the b_i, choose the residue-largest among them, say b, and write the other two as c=s b+p u and d=t b+p v. Then
+The terms are therefore all zero. This proves the claimed list bound, hence the distinct-set bound.
 
-    p^3 x^2 b c d
-      = st p^3 x^2 b^3
-        + p^4 x^2 b^2(s v+t u)
-        + p^5 x^2 b u v
-      = 0
+## 4. Sharpness and scope
 
-by (2),(3), and p^5=0. This handles all four terms of the first sum in (1). For the second term, choose the residue-largest among any three of b_1,...,b_4, say b, and similarly expand c,d; let e be the fourth. Then
+For k=1,m>=2, use the two relations p^d and X^d. A list with d-1 copies of p and d-1 copies of X has product p^(d-1)X^(d-1) nonzero. The monic-tag list-to-set conversion of [A75](frobenius-tensor-resolution-agent75.md), as used by A102, preserves one variable and the two generator budget. Equivalently replace X by X^M for sufficiently large M, and multiply the factors by distinct powers of X so the total tagging exponent is below M; the product remains nonzero modulo X^(d M). This attains 2d-2 for every prime.
 
-    p^4 x b c d e=st e p^4 x b^3=0
+For d=3, E=5 and ell=min(k,m)=1, A102's first-coefficient reciprocal-root construction has B=ceil(E/d)=2, s=1, c=1, t=1, with cB+ts=3<5 and c+ell(d-1)+t=4. It uses only one ordinary monomial relation, extends to any k,m with ell=1, and attains four distinct factors. Thus exact maximum FOUR at E=5 for **every** prime, including the formerly open p>=5 cases.
 
-because all corrections carry p^5 and (3) holds. This proves the claimed upper bound for lists, allowing repetitions. The transfer to arbitrary ideals in one variable and to one polynomial relation in arbitrary dimension uses the exact A102 detection proof (Section 2), which covers nonprimitive relations and coefficient torsion.
-
-## 4. Sharpness
-
-The lower bound follows directly from A102's first-coefficient reciprocal-root construction, with d=3, E=5, ell=1, B=ceil(5/3)=2, s=1, c=1 and t=1: cB+ts=3<5, and c+ell(d-1)+t=4. It uses only one ordinary monomial relation in one variable and the monic-tag list-to-set conversion preserving those counts. The same witness extends to any k,m with min(k,m)=1. This gives the exact maximum 4 for p=2 and 3. E=5 for p>=5 and E=7 for a single polynomial relation remain open here; the latter is already known exact 5 for k=1,m>=2 via the E=6 witness and a second coefficient relation. No extra original-problem count.
+For d=4, E=6, p odd, use B=2,s=1,c=2,t=1; cost 5<6, count 6. This gives exact six for ell=1. The p=2, d=4 one-relation case is not settled by that construction (s=2, cost=6). For general d>=5 and one relation the upper need not yet be sharp. The remaining cubic E=7 gap for a single polynomial relation is not resolved here; for k=1,m>=2 it was already exact five via the E=6 witness and a second coefficient relation. No extra original-problem count.
 
 ## 5. Formal evidence
 
-[Lean core](../sims/Cubic21.lean), blob da45ee0d136a1aca88c066d3361604127e2cd2e0, locally kernel-checked with Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a). Nine named axiom reports PASS, all standard-only [propext, Classical.choice, Quot.sound], no sorryAx. The formal theorems use an abstract commutative ring, explicit residue divisibility witnesses, finite chain comparison, and strong-chain witnesses giving an actual inverse of 1+a t in the strict reverse branch. They prove the exact prime-specific residual identities, their p^4 consequences, the triple and quadruple product annihilations and the full five-fold result once x is the residue-largest factor. The selection of x, local-chain/ideal detection bridge, and sharp A102 construction are analytic, not claimed end-to-end formalized. The checked source is identical to the Git blob (git hash-object matched). No independent acceptance or exhaustive novelty search has yet been obtained for this companion.
+[Lean universal cubic core](../sims/CubicUniversal21.lean), blob 717b45117f4492061a41bf28c28a4ddd3e294f6c, checked locally with Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), six named axiom reports PASS, standard-only [propext, Classical.choice, Quot.sound], no sorryAx. It verifies the d=3 identities (1), the mixed comparison (2), the triple/quadruple annihilations and the full five-factor ring theorem once x is residue-largest. It uses explicit comparability modulo p, not locality or a field or invertibility. The exact source hash matches the checked file. The general d ideal-power proof, finite maximum selection, detection and sharpness bridges are analytic, not claimed end-to-end formalized. [Earlier special-prime Lean](../sims/Cubic21.lean), blob da45ee0d136a1aca88c066d3361604127e2cd2e0, is retained as historical evidence, nine kernel PASS. No independent review or exhaustive novelty search has yet been obtained for these new companion results.
