@@ -289,6 +289,12 @@ theorem local_packing_param {I : Type} {C F : Code} (pad : Bool)
           rfl
         · exact False.elim (hpairs i j h hc)
 
+theorem count_bool_sum (w : W) : w.count true + w.count false = w.length := by
+  induction w with
+  | nil => simp
+  | cons b w ih =>
+    cases b <;> simp [List.count_cons] <;> omega
+
 theorem rank_budget_packing_param {I : Type} {C F H : Code}
     (pad c : Bool)
     (hud : Decipherable C) (hsub : ∀ w, F w → C w)
@@ -328,31 +334,49 @@ theorem rank_budget_packing_param {I : Type} {C F H : Code}
       Wd i = (U i).flatten ++ K i ++ V i := (hd i).1
   have hFpf : PrefixFree F := fun u v hu hv hc =>
     hp u v (Or.inl hu) (Or.inl hv) hc
-  apply local_packing_param pad hud hsub hpad hFpf
-    (fun w h => hne w (Or.inl h)) U K V Wd hdf hC hNF hinj
-    (fun i => (hd i).2.1)
-  · intro i j hc
-    exact hp _ _ (Or.inr ((hd i).2.2.1)) (Or.inr ((hd j).2.2.1)) hc
-  · intro i w hw hc
-    have he := hp _ _ (Or.inr ((hd i).2.2.1)) (Or.inl hw) hc
-    exact hdis _ ((hd i).2.2.1) (he ▸ hw)
-  · intro i j _ t ht
-    have hi := (hd i).2.2.2
-    have hj := (hd j).2.2.2
-    have ht' : t.count c < q := by
-      rcases ht with ht | ht
-      · change (V j).count c < q at hj
-        rw [ht,List.count_append] at hj
-        omega
-      · change (V i).count c < q at hi
-        rw [ht,List.count_append] at hi
-        omega
-    exact small_pad pad c q hne hH hres ht'
-  · intro i
-    have hh := hb i
-    rw [hdf i] at hh
-    simp only [List.length_append] at hh
-    omega
+  have hlocal : ∃ P : I → W,
+      (∀ i, (P i).length = (Wd i).length ∧
+        (P i).count true = (Wd i).count true) ∧
+      (∀ i j, i ≠ j → ¬ comp (P i) (P j)) ∧
+      (∀ i w, F w → ¬ comp (P i) w) ∧
+      PrefixFree (fun w => F w ∨ ∃ i, P i = w) := by
+    apply local_packing_param pad hud hsub hpad hFpf
+      (fun w h => hne w (Or.inl h)) U K V Wd hdf hC hNF hinj
+      (fun i => (hd i).2.1)
+    · intro i j hc
+      exact hp _ _ (Or.inr ((hd i).2.2.1)) (Or.inr ((hd j).2.2.1)) hc
+    · intro i w hw hc
+      have he := hp _ _ (Or.inr ((hd i).2.2.1)) (Or.inl hw) hc
+      exact hdis _ ((hd i).2.2.1) (he ▸ hw)
+    · intro i j _ t ht
+      have hi := (hd i).2.2.2
+      have hj := (hd j).2.2.2
+      have ht' : t.count c < q := by
+        rcases ht with ht | ht
+        · change (V j).count c < q at hj
+          rw [ht,List.count_append] at hj
+          omega
+        · change (V i).count c < q at hi
+          rw [ht,List.count_append] at hi
+          omega
+      exact small_pad pad c q hne hH hres ht'
+    · intro i
+      have hh := hb i
+      rw [hdf i] at hh
+      simp only [List.length_append] at hh
+      omega
+  obtain ⟨P,hm,hpairs,hdis',hpf⟩ := hlocal
+  refine ⟨P, ?_, hpairs, hdis', hpf⟩
+  intro i
+  obtain ⟨hlen,htrue⟩ := hm i
+  constructor
+  · exact hlen
+  · cases c with
+    | false =>
+      have hP := count_bool_sum (P i)
+      have hW := count_bool_sum (Wd i)
+      omega
+    | true => exact htrue
 
 #print axioms residual_pad
 #print axioms small_pad
