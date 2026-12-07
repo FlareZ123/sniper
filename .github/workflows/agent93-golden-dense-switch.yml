@@ -22,6 +22,10 @@ on:
         description: Joint-cover degree-conditioned mixed-rank envelopes (requires joint)
         default: false
         type: boolean
+      mark_recovery:
+        description: Whole-family marked recovery incidence (requires profile)
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -47,6 +51,7 @@ jobs:
           AGENT51_CANONICAL: "0"
           JOINT: ${{ inputs.joint }}
           PROFILE: ${{ inputs.profile }}
+          MARK_RECOVERY: ${{ inputs.mark_recovery }}
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
           MKL_NUM_THREADS: "1"
@@ -65,6 +70,7 @@ jobs:
           g++ -O3 -std=c++17 "$RUNNER_TEMP/agent93/lattice_profile.cpp" -o "$RUNNER_TEMP/lattice93"
           export AGENT93_LATTICE_EXE="$RUNNER_TEMP/lattice93"
           if [[ "$PROFILE" == "true" && "$JOINT" != "true" ]]; then exit 2; fi
+          if [[ "$MARK_RECOVERY" == "true" && "$PROFILE" != "true" ]]; then exit 2; fi
           if [[ "$JOINT" == "true" ]]; then
             python3 golden_joint_patch_agent93.py "$RUNNER_TEMP/agent93/lattice_profile.cpp" "$RUNNER_TEMP/agent93/lattice_joint.cpp"
             g++ -O3 -std=c++17 -I "$PWD" "$RUNNER_TEMP/agent93/lattice_joint.cpp" -o "$RUNNER_TEMP/lattice93joint"
@@ -81,6 +87,16 @@ jobs:
               python3 golden_joint_compare_agent93.py "$R" "$RUNNER_TEMP/cert/lattice-joint.tsv" "$RUNNER_TEMP/cert/lattice-profile.tsv" | tee "$RUNNER_TEMP/cert/lattice-profile-compare.txt"
               cat "$RUNNER_TEMP/cert/lattice-profile.log"
               export AGENT93_LATTICE_EXE="$RUNNER_TEMP/lattice93profile"
+              if [[ "$MARK_RECOVERY" == "true" ]]; then
+                python3 golden_mark_recovery_patch_agent93.py lattice "$RUNNER_TEMP/agent93/lattice_profile_joint.cpp" "$RUNNER_TEMP/agent93/lattice_mark.cpp"
+                g++ -O3 -std=c++17 -I "$PWD" "$RUNNER_TEMP/agent93/lattice_mark.cpp" -o "$RUNNER_TEMP/lattice93mark"
+                export AGENT93_MARK_RECOVERY_CODE="$E" AGENT93_MARK_RECOVERY_TABLE="$RUNNER_TEMP/cert/mark-recovery.tsv"
+                export AGENT93_LATTICE_EXE="$RUNNER_TEMP/lattice93mark"
+                "$RUNNER_TEMP/lattice93mark" "$R" "${shape[@]}" > "$RUNNER_TEMP/cert/lattice-mark.tsv" 2> "$RUNNER_TEMP/cert/lattice-mark.log"
+                cmp "$RUNNER_TEMP/cert/lattice-profile.tsv" "$RUNNER_TEMP/cert/lattice-mark.tsv"
+                cat "$RUNNER_TEMP/cert/lattice-mark.log"
+                python3 golden_mark_recovery_patch_agent93.py adapter "$RUNNER_TEMP/agent93/golden_order22_dense_agent93.py" "$RUNNER_TEMP/agent93/golden_order22_mark_agent93.py"
+              fi
             fi
           fi
           tar -xzf golden_component_lattice_agent17.tar.gz -C "$RUNNER_TEMP"
@@ -93,6 +109,7 @@ jobs:
           "$RUNNER_TEMP/golden_hull" "$t" 7 "$E" > "$AGENT17_HULL_POINTS/$t-$E.txt"
           j="$RUNNER_TEMP/cert/$R-7-$E.jsonl"
           script="$RUNNER_TEMP/agent93/golden_order22_dense_agent93.py"
+          if [[ "$MARK_RECOVERY" == "true" ]]; then script="$RUNNER_TEMP/agent93/golden_order22_mark_agent93.py"; fi
           set +e
           python3 -u "$script" "$R" 7 "$E" "$SECONDS_LIMIT" "$j" > "$j.log" 2>&1
           rc=$?
