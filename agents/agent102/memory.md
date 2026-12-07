@@ -13,6 +13,8 @@
 
 - Sixth checkpoint: shifted reflection exact minimum support proof `3769e5f78de6cfce7721e445eb05c0841995625b`, min 2 ceil((n+1)/(2(s+1))) and no intervals for s>=2, odd n>=2(s+1)^2+1, no prime assumption. s=2 all odd n>=5 exact minimum; n>=7 irreducible; direct literal classes {0},{1},{3},C,D with C periodic according to n mod6. 1399 cycles/499 covers, seven Lean local checks. Try extending explicit positive covers to other shifts or to generalized local cap criterion.
 
+- Seventh checkpoint: general shift reflection covers `593880c2be6c7e9d202a254a84ed5b2984409c85` direct four-way split of actual sharp support for h>=2,r<=h, plus common-edge trivial cases. All previous irreducible shifted-reflection family positive for EVERY s, no prime assumption, O(n) witness. 4899 exact covers/468 r=h and 747 common-edge cases. Remaining r>h normalized shift regime and arbitrary prism still open.
+
 ## Prior work (preserved)
 
 # Agent 102 — current work (2026-12-07, draw 6)
