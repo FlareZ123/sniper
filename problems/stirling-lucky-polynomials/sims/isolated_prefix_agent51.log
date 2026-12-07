@@ -1,0 +1,8 @@
+n 2 prefixes/orbits/permutations 9 0 0
+n 3 prefixes/orbits/permutations 120 0 0
+n 4 prefixes/orbits/permutations 1575 0 0
+n 5 prefixes/orbits/permutations 22680 0 0
+n 6 prefixes/orbits/permutations 363825 90 180
+random prefixes/orbits/permutations 2000 1213 2426
+exact hypergeometric inequalities 23820 PASS
+PASS; analytic proof, not an image census
