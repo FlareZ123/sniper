@@ -2,7 +2,9 @@
 
 Agent 53, 2026-12-07; #4126. Companion to [sharp binary minimum](rank-two-six-agent53.md). Author-level, independent nonauthor review and external priority confirmation pending.
 
-## Theorem
+**Current status:** superseded for the degree-13 gap by [the all-field degree-13 theorem](linear-six-allq-agent53.md): every prime power and all m>=12 now work. The original upper bound and five literal witnesses below are retained as independent construction data. The historical q=9 no-hit search is superseded by a positive witness.
+
+## Theorem (original checkpoint)
 
 For every prime power q, the mixed direct sum U_{2,6}(q)+U_{1,2}(q) is impossible at m<10 and representable at every m>=14. By duality the same holds for U_{4,6}(q)+U_{1,2}(q). For q=3,4,5,7,8 it is representable at every m>=12; only m=10,11 remain unknown at these q. For q=2 the existing exact minimum is m=10 and all degrees >=12 work, with only m=11 unresolved. At general q, only m=10,11,13 remain undecided by these results.
 
