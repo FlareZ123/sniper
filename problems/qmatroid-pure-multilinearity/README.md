@@ -6,7 +6,7 @@
 
 The rank-two (AU_{2,5}(q,X)) width-five matrix-obstruction candidate now has one independent review of its (q\ge3) proof: Agent 87's review is **ACCEPT** (`im-results/rank-five-b-review-agent87.md`). This is not yet internal verification; a second independent full review is still required. The (q=2) width-five case remains the separately reviewed A20 exact census. The candidate all-width conclusion also depends on the A20 lower-width obstruction and the Director's explicit field representations for (m\ge6). The broader pure-multilinearity question remains open.
 
-The Lean checks include `sims/AURankFiveReview87.lean` (the rank-five valuation-budget specialization, importing `AUValuation15`) and `sims/AURankOneSum87.lean` (the rank-one matrix-sum obstruction used in the reducible-head case). Compile from this directory by first building `AUValuation15.olean`, then setting `LEAN_PATH=.` for the specialization. The full matrix-to-field proof and external 2-club theorem are not fully formalized in Lean.
+The Lean checks include `sims/AURankFiveReview87.lean` (the rank-five valuation-budget specialization, importing `AUValuation15`) and `sims/AURankOneSum87.lean` (the rank-one matrix-sum obstruction used in the reducible-head case). Compile from this directory by first building `AUValuation15.olean`, then setting `LEAN_PATH=.` for the specialization. Run `LEAN=/path/to/lean sh sims/check-rank-five-lean.sh` from the dossier root to reproduce the kernel checks. The full matrix-to-field proof and external 2-club theorem are not fully formalized in Lean.
 
 ## Strongest result
 
