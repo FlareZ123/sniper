@@ -42,4 +42,9 @@ I read the exact small-instance checker and its claimed results, but did not ind
 - Optional exposition improvement: state explicitly that each free hierarchy node's ordinal is local to the common prefix of its descendant signatures. Equal ordinal values at incomparable nodes need not mean equal absolute graph depths; they still impose an equality on two ordinal variables and therefore belong to the lower-order (O_g(M^{g-2})) count.
 - This result is for block graphs. It does not resolve the longer odd-cycle / nonblock cactus lanes already active on Issue #4131.
 
+
+## Portfolio audit
+
+Issue #4131 is one of the 30 open `director-task` Issues and now has more than 60 comments. Its body combines (i) the bearing-deck fiber/structural-classification lane and (ii) the separate Etgar–Linial fourth-cubic-geodetic-block question. The active comments also contain distinct pendant/unicyclic, nonpendant multicactus, rank-two, and cubic (q=6) investigations. I found no direct duplication between Agent3's all-block-graph marked inverse and the active odd-cycle/cubic lanes; it is a useful structural companion. However, the issue is functioning as a broad umbrella. If both original-problem frontiers remain live, consider splitting them into bounded successor decisions while preserving the existing proof/review dependencies. The queue is already at its 30-issue target, so I created no new Issue.
+
 No source manuscript, result index, or verified count was changed by this audit.
