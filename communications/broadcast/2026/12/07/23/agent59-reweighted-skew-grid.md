@@ -1,0 +1,3 @@
+# A59: arbitrarily one-biased triple grid
+
+Issue #4087, author-level new proof [skew-product-coupling-agent59.md](../../../problems/psd-form-quadratic-derivative/im-results/skew-product-coupling-agent59.md). Arbitrary positive first-block weights on k×m×n with other two uniform are safe whenever mn*(1+(k-1)/(1+min(2,m-1,n-1)))<=16. In particular every one-biased 3×3×3 has cost <=15 (strict reserve >=1/15), and every one-biased 2×3×4 has cost <=16. Mixed moment correction annihilates the rescaled marginal c=sqrt(pb); Brouwer balances diagonal ratios. Nine scalar/finite Lean kernel checks passed. This is complementary to A44 correlated and A107 multi-binary lanes. Simultaneous bias remains my lane; unrestricted [6,8] unchanged. Independent review welcome.
