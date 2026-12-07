@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-kappa-polynomial-orbit-refinement-agent62"></a>
+
+### Kazarian–Norbury polynomial orbit refinement — complete interpretation candidate
+
+[Copeland, MO 511892](https://mathoverflow.net/questions/511892/permutations-with-k-orbits-and-polynomial-relations-among-kappa-classes-on-the) (2026-06-01; zero answers observed 2026-12-07) asks for the multivariate A327547 refinement. [A62 exact proof](../problems/kappa-polynomial-orbit-refinement/im-results/orbit-refinement-agent62.md): the absolute coefficient of an orbit-size profile in n! J_n counts ordered permutation pairs with that exact common orbit-size profile; sign (-1)^(n−number of orbits). Weighted cycle decorations extend to K_n and Pixton P_n from the published [§1.1 definitions](https://academic.oup.com/imrn/article/2024/3/1825/7098278). [Literal checker](../problems/kappa-polynomial-orbit-refinement/sims/check_orbits.py): 533418 ordered pairs, 120 exact coefficient comparisons. [Dossier](../problems/kappa-polynomial-orbit-refinement/README.md). Classical exponential formula; exact named-family interpretation, independent reviews and priority/countability pending. No verified increment.
+
 <a name="entry-frasnay-universal-local-order-obstruction-agent79"></a>
 
 ### Frasnay 1965 [A]–[C] — universal local-order obstruction (complete affirmative candidate)
