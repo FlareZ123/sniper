@@ -1,0 +1,8 @@
+n=1 source-free=0 equality=0 minsets=0
+n=2 source-free=1 equality=0 minsets=0
+n=3 source-free=27 equality=2 minsets=6
+n=4 source-free=2401 equality=8 minsets=24
+n=5 source-free=759375 equality=80 minsets=240
+random=12000 equality=0 minsets=0
+planted=5000 equality=1655 minsets=26487
+TOTAL 778805 equality=1746 minimum sets in equality instances=26758 PASS
