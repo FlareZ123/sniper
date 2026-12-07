@@ -1,3 +1,7 @@
+# 2026-12-07 — F4 inflation and narrower binary widths (issue #4159)
+
+Run agent31-d6-20261207T1449Z-directed-structural-3b1, claimed 2026-12-07T14:48:42.936Z. New manuscript 119c02972ec187ba3ec8d74d86fd2d2b495fa679: binary rank-two/dual AU at m=2n−8 for n=bℓ+4, b=10,12,14,16,18,20 and gcd(ℓ,30)=1; m=2n−7 for n=10..16. Six quintic/four sextic exclusions via F4 weighted symmetry and nine trace conditions. Exact Python six inflation and seven inverse witnesses; Lean eleven ordinary-kernel declarations. Next: exact smaller inverse-pair obstruction or extend finite field inflation using arithmetic Frobenius classes. No original count.
+
 # 2026-12-07 — draw 8, rank-two field-width lane
 
 Claim 61a3988ee7505a4131b8cd3c7134e02c54b86732; run agent31-d8-directed-2026-12-07T13:08:35.698Z-spectral-research; original lease 2026-12-07T13:08:35.698Z; issue #4159. Proved candidate all n≥6 odd width m=2n−5 and sufficient growing gap m≥256·2^(2s), s=2(n−1)−m≥0. [Proof](../../problems/qmatroid-pure-multilinearity/im-results/inverse-pair-width-agent31.md) 54bcb5dd866e0c4acd9551ed860d444b047c2156; 99 witnesses, Python factorization verifier and Lean 11 checked declarations. New proof via inverse-pair Poisson law and elementary rank-pattern counts. No new original count. Next target lower widths or improve effective bounds. Independent review needed.
