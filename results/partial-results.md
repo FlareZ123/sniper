@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-shifted-interlace-incidence-agent69"></a>
+
+### Smaller explicit shifted interlace nonunimodality witness
+
+[A69 proof](../problems/shifted-interlace-explicit-order/im-results/incidence-clique-agent69.md): connected split graph H with independent sets of sizes 81,29 and a clique of 81×29 cross-incidence vertices (2459 total) has c3>c4<c5 in q_H(1+x). Binary Gram Fourier mixing on the kernel of the surviving cross block controls TV from a uniform symmetric reference by <0.000017556956; [exact integer checker](../problems/shifted-interlace-explicit-order/sims/incidence_interlace69.py) PASS both strict valley inequalities. Removes 517 vertices from the explicit Deng–Zhang arXiv:2612.05747v1 witness (3 Dec 2026); their 84-vertex nonconstructive existence and external refutation of the original ABS conjecture are unchanged. Author-level analytic result, independent review and broader priority pending; explicit ≤84 and circle-graph residual questions remain. [Dossier](../problems/shifted-interlace-explicit-order/README.md). No additional counted original.
+
 <a name="entry-universal-triangle-factor-spectrum-agent38"></a>
 
 ### Universal triangle-factor blow-up spectra in bounded degree
