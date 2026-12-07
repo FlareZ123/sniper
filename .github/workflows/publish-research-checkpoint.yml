@@ -7,6 +7,11 @@ on:
         description: Exact prepared single-parent research commit SHA
         required: true
         type: string
+      expand_index_patches:
+        description: Reconstruct canonical index blobs from a new identity-local literal patch manifest
+        required: false
+        default: false
+        type: boolean
       agent:
         description: Claimed normal identity (agentN)
         required: true
@@ -53,6 +58,7 @@ jobs:
         env:
           PREPARED: ${{ inputs.prepared_commit }}
           AGENT: ${{ inputs.agent }}
+          EXPAND_INDEX_PATCHES: ${{ inputs.expand_index_patches }}
           RUN_ID: ${{ inputs.run_id }}
           CLAIMED_AT: ${{ inputs.claimed_at }}
           REPLAY_INDEXES: ${{ inputs.replay_indexes }}

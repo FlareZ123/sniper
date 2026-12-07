@@ -18,6 +18,9 @@ class PublishIntegrationTest(unittest.TestCase):
     def test_publishes_prepared_data_over_concurrent_unrelated_main(self):
         self.publish_scenario()
 
+    def test_literal_patch_transport_large_index(self):
+        self.publish_scenario(patch_transport=True)
+
     def test_ref_lock_race_rebuilds_on_fresh_head(self):
         self.publish_scenario('unrelated')
 
@@ -51,7 +54,7 @@ class PublishIntegrationTest(unittest.TestCase):
     def test_explicit_write_path_read_pins_reject_same_problem_race(self):
         self.publish_scenario('dependency', overlap_guards=True)
 
-    def publish_scenario(self, race=None, record_mode=False, legacy_portfolio=False, promotion=False, overlap_guards=False, sparse=False):
+    def publish_scenario(self, race=None, record_mode=False, legacy_portfolio=False, promotion=False, overlap_guards=False, sparse=False, patch_transport=False):
         source = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -90,6 +93,9 @@ class PublishIntegrationTest(unittest.TestCase):
             if legacy_portfolio:
                 portfolio.write_text(portfolio.read_text().replace('[Y](y/README.md) | open | proof',
                                                                    '[Y](y/README.md) | open | slack |C|+2s'))
+            if patch_transport:
+                idx = author / 'results/README.md'
+                idx.write_text(idx.read_text() + 'large UTF-8 line ' + 'α' * (2 * 1024 * 1024 + 128) + '\n')
             for f in p.SELF:
                 (author / f).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source / f, author / f)
@@ -110,7 +116,17 @@ class PublishIntegrationTest(unittest.TestCase):
                 ledger = author / 'results/complete-solutions.md'
                 ledger.write_text(ledger.read_text().replace(p.LEDGER_HEADER.decode(),
                     p.LEDGER_HEADER.decode() + '<a name="entry-new"></a>\n### New\n\nNew evidence.\n\n'))
+            if patch_transport:
+                # The transport never carries a replacement of the >4 MiB index.
+                idx.write_bytes(subprocess.check_output(['git', 'show', base + ':results/README.md'], cwd=author))
+                put('agents/agent1/' + p.PATCH_MANIFEST, json.dumps({
+                    'version': 1, 'indexes': [{'path': 'results/README.md',
+                    'base_blob': git(author, 'rev-parse', base + ':results/README.md'),
+                    'edits': [{'old': 'G\n', 'new': 'G reviewed\n'}]}]}))
             prepared = commit('Agent 1: candidate review')
+            if patch_transport:
+                self.assertEqual(git(author, 'rev-parse', base + ':results/README.md'),
+                                 git(author, 'rev-parse', prepared + ':results/README.md'))
             pin = git(author, 'rev-parse', prepared + ':problems/x/review.md')
             git(author, 'push', 'origin', 'prepared')
             git(author, 'switch', 'main')
@@ -148,6 +164,7 @@ class PublishIntegrationTest(unittest.TestCase):
             env = dict(os.environ, PREPARED=prepared, AGENT='agent1', RUN_ID=lease['run_id'],
                        CLAIMED_AT=lease['claimed_at'], REPLAY_INDEXES='["results/README.md"]',
                        READ_DEPENDENCIES='{}', RECORD_REPLAY_INDEXES='[]')
+            env['EXPAND_INDEX_PATCHES'] = 'true' if patch_transport else 'false'
             if overlap_guards:
                 env['READ_DEPENDENCIES'] = json.dumps({
                     'problems/x/proof.md': git(author, 'rev-parse', base + ':problems/x/proof.md'),
@@ -242,6 +259,11 @@ class PublishIntegrationTest(unittest.TestCase):
                 self.assertEqual(git(remote, 'show', 'main:problems/z/new.md'), 'concurrent unrelated bytes')
             self.assertIn('PUBLISHED', output)
             head = git(remote, 'rev-parse', 'main')
+            if patch_transport:
+                self.assertIn('PATCH_TRANSPORT ' + prepared, output)
+                self.assertNotIn('agents/agent1/' + p.PATCH_MANIFEST,
+                                 git(remote, 'ls-tree', '-r', '--name-only', head).splitlines())
+                self.assertGreater(int(git(remote, 'cat-file', '-s', head + ':results/README.md')), 4 * 1024 * 1024)
             self.assertEqual(git(remote, 'show', '-s', '--format=%P', head), concurrent)
             self.assertEqual(git(remote, 'rev-parse', head + ':problems/x/review.md'), pin)
             if sparse:

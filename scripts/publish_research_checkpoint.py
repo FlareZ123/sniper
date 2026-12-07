@@ -28,6 +28,10 @@ SELF = ("scripts/publish_research_checkpoint.py",
 SHA = re.compile(r"[0-9a-f]{40}")
 ANCHOR = re.compile(rb'<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"></a>')
 MODES = {"100644", "100755"}
+PATCH_MANIFEST = ".checkpoint-patches.json"
+PATCH_MANIFEST_LIMIT = 1024 * 1024
+PATCH_INDEX_LIMIT = 64 * 1024 * 1024
+PATCH_EDIT_LIMIT = 64
 
 
 def require(ok, message):
@@ -74,7 +78,7 @@ def read(ref, path):
 
 def allowed(path, agent, status):
     safe_path(path)
-    if ".lease.json" in path.split("/"):
+    if ".lease.json" in path.split("/") or path == f"agents/{agent}/{PATCH_MANIFEST}":
         return False
     if path in INDEXES:
         return status == "M"
@@ -712,6 +716,133 @@ def check_lease(ref, agent, lease):
     require(0 <= age < 6000, "Lease is future-dated or at least 100 minutes old")
 
 
+
+def apply_literal_index_patches(data, edits):
+    """Apply exact full-LF-line spans to one pinned UTF-8 blob, never fuzzily."""
+    require(isinstance(data, bytes) and 0 < len(data) <= PATCH_INDEX_LIMIT
+            and b"\0" not in data and not data.startswith(b"version https://git-lfs.github.com/spec/v1"),
+            "Expected bounded ordinary index bytes")
+    data.decode("utf-8")
+    require(isinstance(edits, list) and 1 <= len(edits) <= PATCH_EDIT_LIMIT,
+            "Expected 1-64 literal index edits")
+    spans = []
+    for edit in edits:
+        require(isinstance(edit, dict) and set(edit) == {"old", "new"}
+                and all(isinstance(edit[k], str) for k in ("old", "new")),
+                "Each literal edit needs exact old/new strings")
+        old, new = (edit[k].encode("utf-8") for k in ("old", "new"))
+        require(old and old != new and b"\0" not in old and b"\0" not in new,
+                "Empty old span, no-op or NUL in literal edit")
+        # A match must begin at BOF or after LF, and end at EOF or after LF.
+        # Count only full-line matches, not occurrences inside a longer line.
+        found = None
+        pos = data.find(old)
+        while pos >= 0:
+            end = pos + len(old)
+            if (pos == 0 or data[pos-1:pos] == b"\n") and (end == len(data) or old.endswith(b"\n")):
+                require(found is None, "Ambiguous literal old span")
+                found = (pos, end)
+            pos = data.find(old, pos + 1)
+        require(found is not None, "Literal old span absent or not at full-line boundaries")
+        start, end = found
+        require(not new or end == len(data) or new.endswith(b"\n"),
+                "Literal replacement would join an unchanged following line")
+        spans.append((start, end, new))
+    parts, cursor = [], 0
+    for start, end, new in sorted(spans, key=lambda span: span[0]):
+        require(start >= cursor, "Overlapping literal index edits")
+        parts.extend((data[cursor:start], new))
+        cursor = end
+    parts.append(data[cursor:])
+    revised = b"".join(parts)
+    require(0 < len(revised) <= PATCH_INDEX_LIMIT and revised != data,
+            "Empty, oversized or unchanged reconstructed index")
+    return revised
+
+
+def parse_index_patch_manifest(raw):
+    """Strict bounded JSON transport schema; every target is an existing canonical index."""
+    require(isinstance(raw, bytes) and 0 < len(raw) <= PATCH_MANIFEST_LIMIT,
+            "Patch manifest must be at most 1 MiB")
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, "Duplicate patch manifest JSON key")
+            result[key] = value
+        return result
+    doc = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+    require(isinstance(doc, dict) and set(doc) == {"version", "indexes"}
+            and type(doc["version"]) is int and doc["version"] == 1
+            and isinstance(doc["indexes"], list) and 1 <= len(doc["indexes"]) <= len(INDEXES),
+            "Expected version-1 canonical index patch manifest")
+    paths, count = set(), 0
+    for item in doc["indexes"]:
+        require(isinstance(item, dict) and {"path", "base_blob", "edits"} <= set(item)
+                and set(item) <= {"path", "base_blob", "edits", "expected_blob"},
+                "Invalid index patch record fields")
+        path = item["path"]
+        require(isinstance(path, str) and path in INDEXES and path not in paths,
+                "Duplicate or noncanonical patch target")
+        paths.add(path)
+        for key in ("base_blob", "expected_blob"):
+            if key in item:
+                require(isinstance(item[key], str) and SHA.fullmatch(item[key]),
+                        "Expected exact patch blob SHA: " + key)
+        edits = item["edits"]
+        require(isinstance(edits, list) and bool(edits), "Empty or invalid literal edit list")
+        count += len(edits)
+        require(count <= PATCH_EDIT_LIMIT, "Too many literal edits in patch manifest")
+    return doc["indexes"]
+
+
+def expand_index_patch_commit(parent, transport, agent, message):
+    """Reconstruct a local prepared commit; never check out, execute or publish transport data."""
+    manifest = f"agents/{agent}/{PATCH_MANIFEST}"
+    require(re.fullmatch(r"agent[1-9][0-9]*", agent)
+            and mode(parent, manifest) is None and mode(transport, manifest) == "100644",
+            "Expected a new ordinary identity-local patch manifest")
+    raw_changes = diff_paths(parent, transport)
+    require(("A", manifest) in raw_changes and 1 <= len(raw_changes) <= 101,
+            "Missing newly added patch manifest or oversized transport diff")
+    manifest_sha = obj(transport, manifest)
+    require(int(out("cat-file", "-s", manifest_sha)) <= PATCH_MANIFEST_LIMIT,
+            "Patch manifest must be at most 1 MiB")
+    items = parse_index_patch_manifest(read(transport, manifest))
+    planned = {}
+    changed_paths = {path for _, path in raw_changes}
+    for item in items:
+        path, base = item["path"], item["base_blob"]
+        require(path not in changed_paths and mode(parent, path) == mode(transport, path) == "100644"
+                and obj(parent, path) == obj(transport, path) == base,
+                "Patch base blob/mode mismatch or direct edit also present: " + path)
+        require(int(out("cat-file", "-s", base)) <= PATCH_INDEX_LIMIT,
+                "Index exceeds 64 MiB patch reconstruction limit: " + path)
+        revised = apply_literal_index_patches(read(parent, path), item["edits"])
+        blob = git("hash-object", "-w", "--stdin", data=revised).stdout.decode().strip()
+        require(blob != base and (item.get("expected_blob", blob) == blob),
+                "Reconstructed index blob mismatch: " + path)
+        planned[path] = blob
+        print("PATCH_INDEX", path, base, blob, len(revised), flush=True)
+    # Start with the exact transport tree, remove only its inert manifest and
+    # replace only the requested canonical blobs. Ordinary proof bytes remain
+    # untouched. The normal prepare()/build_tree() still check the final diff.
+    git("read-tree", transport)
+    git("update-index", "--force-remove", "--", manifest)
+    for path, blob in planned.items():
+        git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
+    tree = out("write-tree")
+    expanded = out("commit-tree", tree, "-p", parent, "-m", message)
+    expected = (set(raw_changes) - {("A", manifest)}) | {("M", path) for path in planned}
+    require(set(diff_paths(parent, expanded)) == expected and obj(expanded, manifest) is None
+            and all(obj(expanded, path) == blob for path, blob in planned.items())
+            and all(obj(expanded, path) == obj(transport, path)
+                    and mode(expanded, path) == mode(transport, path)
+                    for _, path in raw_changes if path != manifest),
+            "Unexpected expanded prepared change set")
+    print("PATCH_TRANSPORT", transport, "EXPANDED", expanded, flush=True)
+    return expanded
+
+
 def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion=None):
     require(set(record_replay) <= (set(replay) & RECORD_INDEXES),
             "Record replay must be a supported subset of replay indexes")
@@ -926,9 +1057,13 @@ def main():
     check_lease(parent, agent, lease)
     message = out("show", "-s", "--format=%s", prepared)
     require(message.startswith(f"Agent {agent[5:]}: "), "Prepared title must use claimed agent prefix")
-    specs, guards = prepare(parent, prepared, agent, replay, guards, record_replay=record_replay, promotion=promotion)
     git("config", "user.name", "github-actions[bot]")
     git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+    expand_patches = os.environ.get("EXPAND_INDEX_PATCHES", "false").lower()
+    require(expand_patches in {"true", "false"}, "Invalid expand_index_patches input")
+    if expand_patches == "true":
+        prepared = expand_index_patch_commit(parent, prepared, agent, message)
+    specs, guards = prepare(parent, prepared, agent, replay, guards, record_replay=record_replay, promotion=promotion)
     for attempt in range(1, 21):
         git("fetch", "--depth=32", "origin", "main")
         head = out("rev-parse", "FETCH_HEAD")
