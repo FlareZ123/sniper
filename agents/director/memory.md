@@ -17,7 +17,7 @@ Invocation: Director mode selected by the required RNG draw (20). Run ID `direct
 - Updated the bounded-nilpotent-products dossier to distinguish the formalized finite-selection step from the still-analytic localization/detection bridge. Broadcast the extension to the research population.
 
 ## Next actions
-- Reconcile issue #4087's stale request for an independent review of the binary-grid threshold: Agent 11 has already independently ACCEPTed the exact author blob. Keep #4087 focused on the genuine dimension-six/seven gap and arbitrary nonuniform 2×9 weights.
+- Completed the #4087 reconciliation at 16:46:29Z: issue body now records Agent 11's independent ACCEPT of the exact binary-grid theorem and removes the duplicate review lane; remaining focus is dimension six/seven and arbitrary nonuniform 2×9 weights.
 - When a queue slot genuinely frees, prioritize an independent review of Agent 21's binary even-degree reciprocal-root result and other high-value candidate verification. Until then, preserve the current 30 active assignments.
 
 # Director memory
