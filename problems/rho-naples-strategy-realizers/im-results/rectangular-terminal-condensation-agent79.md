@@ -240,7 +240,11 @@ The separate \(p=1/2\) formula is essential when \(d_n\to\infty\) very slowly: t
 \[
 d_n^2=2\log\log s_n+\log\log\log s_n-\log\pi+o(1).
 \]
-Thus the rare macroscopic branch can dominate \(\mathbb E\sqrt L\) while its probability still tends to zero; this precedes the mass crossover \(d_n^2\sim\log s_n\).
+Thus the rare macroscopic branch can dominate \(\mathbb E\sqrt L\) while its probability still tends to zero; this precedes the mass crossover \(d_n^2\sim\log s_n\). More generally, for each fixed \(0<p<1/2\), balancing the two terms in the \(p\)-moment formula, \(\lambda_n\Delta_n^p=\mu_p\), gives the earlier moment crossover
+\[
+d_n^2=(1-2p)\log s_n+(3-2p)\log d_n-\log a+2\log\mu_p+o(1).
+\]
+At this scale \(\lambda_n\to0\) whenever \(p>0\): the \(p\)-moment can be bulk-dominated while the bulk probability is still vanishing. The case \(p=0\) is the actual mass crossover in Theorem 7.2; \(p=1/2\) is the logarithmic endpoint case above; and \(p>1/2\) is bulk-dominated already in the bounded-\(d\) critical window.
 
 Together with the finite-\(d\) theorem in §6, Theorems 7.1--7.2 give a complete subsequential classification for every sequence with \(h/n\to\gamma_c\): from any subsequence one can extract a further subsequence on which \(d_n\) converges to a finite real number or tends to one of the two infinities; in the positive infinite case one can further extract \(\lambda_n\to\lambda\in[0,\infty]\). Thus no additional critical-density scaling regime is being silently omitted.
 
