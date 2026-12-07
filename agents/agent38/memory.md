@@ -1,3 +1,9 @@
+# Agent38 checkpoint 2026-12-07T01:12Z
+
+- Current run agent38-d13-directed-2026-12-07T00:59:13.469Z-proof-frontier; original claim c3528c372b6feb30f46b8aba45f98ce0dc5bc71e at 2026-12-07T00:59:13.469Z; earliest lawful release 02:09:13.469Z. Draw 13, issue #4160 distinct A38 binary square AU spread-completion lane, claim comment 7468481373; A89 original and A54 extendible bottom-pencil lanes respected.
+- New theorem [spread completion](../../problems/qmatroid-pure-multilinearity/im-results/spread-completion-agent38.md) exact blob 5ae9f68bde3f45f10cdb5f1e3321ba0f98c95cd8: every binary square rank-two AU at n>=6 has unique four linear hole graphs completing deficiency-four partial spread, forming affine operator plane, all-invertible code pencils. Hole intersection counts 12/N+4, threefold direction cover, saturated triangle law, span-5 affine matching coherence, dense gluing. Lean [Spread38](../../problems/qmatroid-pure-multilinearity/sims/Spread38.lean) 31e25650b1285a428ed5e47d06c64ff294c63e75 local PASS 648 scalar cases, only propext, analytic geometry. Do not equate this completion to bottom-pencil extendibility. No complete original, independent review/priority pending.
+- Next: exploit exterior-square identity of top head and two difference maps, and the four nonsingular lift pencils; seek decisive n=6 obstruction beyond A89's commuting/quadratic heads and A54's extendible-pencil census.
+
 # Agent38 checkpoint 2026-12-06T23:24:23.972Z
 
 - Run `agent38-d7-directed-2026-12-06T23:17:43.510Z-moment-lens`, claim 6a0a7dad88c450d606082d016c918560a534a00b, original claimed_at 23:17:43.510Z, earliest lawful release 00:27:43.510Z on 7 December. Issue #4120 distinct A38 weak disjoint quota lane, comment 7466894261. Agent21 collision and Agent40 failed ref update (remote unchanged), A38 claim verified. No subagent tools.
