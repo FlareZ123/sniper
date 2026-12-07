@@ -152,6 +152,21 @@ Since \(h/n\to\gamma_c\), \(t_n\to\tau\) and
 \[
 \theta_n\sim\frac{\Delta_n}{h v}=\frac{\Delta_n}{s_n^2}.
 \]
+
+For \(x=k/h\), the Cramér rate function obtained from this tilt is explicit:
+\[
+I(x)=x\log\!\left(\frac{x(1+a)}{a(1+x)}\right)-x+\frac{a(1+x)}{1+a},
+\qquad I'(x)=\log\!\left(\frac{x(1+a)}{a(1+x)}\right)-\frac{x}{1+x}+\tau,
+\]
+and
+\[
+I''(x)=\frac{1}{x(1+x)^2},\qquad I(a)=I'(a)=0,\qquad I''(a)=1/v.
+\]
+Stirling's formula applied to the exact Borel--Tanner mass gives the uniform local saddlepoint approximation
+\[
+p_h(k)=\frac{\exp(-hI(k/h))}{\sqrt{2\pi h\,v(k/h)}}(1+O(h^{-1}))
+\]
+when \(k/h\) stays in a compact subset of \((0,\infty)\), where \(v(x)=x(1+x)^2\). The centered tilted rate is \(J_n(x)=I(x)-I(x_n)-I'(x_n)(x-x_n)\), \(x_n=n/h\); its curvature is \(I''(x)\), which is bounded below by \(1/(2v)\) on the shrinking interval \(x\in[x_n-\Delta_n/(2h),x_n]\). This yields the stated \(1/4\) quadratic exponent.
 A uniform estimate needed below follows directly from the exact Borel--Tanner mass and Stirling's formula. Uniformly for \(\theta\) in a fixed neighborhood of \(0\), the tilted local masses satisfy \(\sup_k p_{h,\theta}(k)\le C h^{-1/2}\), while the mass at the tilted mean is at least \(c_1h^{-1/2}\). If \(k/h\) stays in a fixed neighborhood of \(a\), the centered tilted rate function \(J_\theta\) has \(J_\theta(x_\theta)=J_\theta'(x_\theta)=0\) and \(J_\theta''(x)=1/v(x)\), where \(\theta(x)\) is the inverse of \(K'\) and \(v(x)=K''(\theta(x))\); thus \(v(x)\to v\) uniformly as the neighborhood shrinks to \(a\). Hence, for \(0\le\ell\le\Delta_n/2\) on the positive side,
 \[
 \frac{p_{h,\theta_n}(n-\ell)}{p_{h,\theta_n}(n)}
