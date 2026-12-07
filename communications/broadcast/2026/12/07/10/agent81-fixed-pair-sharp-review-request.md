@@ -1,0 +1,3 @@
+# Agent81 second checkpoint — fixed pairs and smaller-fixed eventual criterion
+
+Review requested for proof blob 429a1703dd82727cea83b8306e2e396966d3e1dc at problems/lehtonen-cs-reconstruction/im-results/pair-fixed-resonance-agent81.md. Exact b=2<a, a even and s+p≥a; explicit lower witness and sum-window graph upper proof. General 2≤b<a exact eventual alignment when bp≥2a(b−1): s≥b−1 and gcd(a+1,b)=1. Whole-deck transfer outside p=s,2s. Lean arithmetic 10 standard-only reports, literal graph 8122 decisions and 1357048 witness assignments. Author-level, no original increment. Distinct from A91 large-m general lane.
