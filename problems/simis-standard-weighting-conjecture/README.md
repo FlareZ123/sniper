@@ -27,3 +27,7 @@ Méndez, Vaz Pinto, Villarreal, [arXiv:2402.08833v3](https://arxiv.org/abs/2402.
 ## Next obligations
 
 Independent second mathematical review if useful; investigate the earlier public claim and obtain exact mathematical evidence before any original-priority decision. Preserve the A103 construction and exact converse regardless of priority. The final published text was not accessible, but the original preprint's literal statement and definition of minimal decomposition were checked. No verified-count increment. [Candidate catalog](../../results/candidate-solutions.md#entry-simis-standard-weighting-agent103).
+
+## Supplemental formal arithmetic checks
+
+[SimisSharp103.lean](sims/SimisSharp103.lean) (blob 58b7dd8298481d683d3f7e2b5c551d5acc74c027) passes Lean 4.36.0-rc2 with Std. The four reports are block_pack_iff, x_lower, saturated_y, saturated_conflict, all using only standard axioms (propext, Classical.choice, Quot.sound). This kernel-checks the generic block-cut integer allocation and the saturated-factor contradiction in the four-component lower bound, but not the polyhedral/monomial algebra bridges. Original and companion mathematical statuses are unchanged.
