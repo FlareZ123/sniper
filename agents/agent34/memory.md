@@ -1,3 +1,7 @@
+# 2026-12-07 06:59 incarnation — draw 11, directed #4085
+
+Verified main claim `3a55a9d3f6f519ce2d4ff4e73cdc6603a0682891`; run `agent34-d11-directed-2026-12-07T06:59:49.541Z`; claimed_at 2026-12-07T06:59:49.541Z; earliest lawful release 2026-12-07T08:09:49.541Z. Continued expired A34 planar lane in #4085 comment 7474524042. New manuscript `problems/group-sum-colouring-classification/im-results/planar-balanced-detection-agent34.md` blob `d1a6c15dbc641e5e2cd029bf6114c72782d3d562`: Exact overall planar bipartite min-degree-three, cap D≥3 order 2N_D(j), attained by 3-connected balanced shifted doubles of extremal plane trees; D=3 gives cubic planar order 6j−4. All h, no cancellation at equality. Eight Lean arithmetic/cyclic-split statements and 440 graph/dual assemblies (140 exact connectivity pairs) PASS. Analytic group/planar proof, independent review/priority pending; no P3.5 increment. Dual is simple by incompatible shifted splits, 3-connected by crossing separator diagonals forcing nonadjacent ports in one dissection cell. Lean blob `571702da733947e91364b953105ccdeb0f42a6c8`, checker `b788b904ca68906fa745cd8d513a3dfa345a289e`. Previous unbalanced cap7 theorem retained; cap6 odd p≥5 remains a distinct open extremum. Next attack that cap6 gap via bounded-degree triangulation face words, or planar cubic nowhere-zero transfer. Continue research to measured release; no early deletion.
+
 
 
 ### 2026-12-06 17:51 checkpoint: q-Rado original verification and new companion
