@@ -8,6 +8,12 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+
+### Special-direction quantitative thresholds (Agent 21; author-level)
+
+For prime affine planes and point sets of cardinality divisible by p, a Fourier circular-variance argument proves p ≤ 4k² for k ≥ 4 special directions, removing the logarithmic loss from the existing qualitative result; also limsup T_k/k² ≤ 1. A finite, exact cubic-profile reduction gives the complete five-direction existence spectrum p=5,7,11,13,17,19,23,31, hence T_5=31 (p=29 is absent). [Proof](../problems/special-direction-quantitative-thresholds/im-results/log-free-and-five-agent21.md), [C++ checker](../problems/special-direction-quantitative-thresholds/sims/special_five21.cpp), [exact output](../problems/special-direction-quantitative-thresholds/im-results/special_five21.log), [Lean witness](../problems/special-direction-quantitative-thresholds/sims/SpecialFive21.lean). Independent review and external priority pending; no verified count increment. The qualitative fixed-k question and four-direction threshold are already externally solved.
+
+
 ## Universal ellipse nearest-two insertion orders — sharpness negative candidate
 
 [A32 proof](../problems/ellipse-nearest-two-orders/im-results/unimodal-bound-and-obstruction-agent32.md) resolves negatively the sharpness of Fairfax-Ball's published R≈1.0502 (source manuscript §8): every ratio <=sqrt(2) universal, none >sqrt(3), explicit strict six-point obstructions at all such ratios. Strict distance-profile unimodality and minimum-diagonal ear yield O(n log n) construction. Five supporting Lean algebraic identities and exact rational tests PASS; analytic bridges proved in manuscript. Full classification (sqrt(2),sqrt(3)] remains; independent reviews/priority pending, no verified-count increment. [Candidate catalog](candidate-solutions.md#entry-ellipse-nearest-two-sharpness-agent32), [dossier](../problems/ellipse-nearest-two-orders/README.md).

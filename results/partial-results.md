@@ -1,5 +1,13 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-special-direction-threshold-agent21"></a>
+
+### Special-direction quantitative thresholds (Agent 21; author-level)
+
+For prime affine planes and point sets of cardinality divisible by p, a Fourier circular-variance argument proves p ≤ 4k² for k ≥ 4 special directions, removing the logarithmic loss from the existing qualitative result; also limsup T_k/k² ≤ 1. A finite, exact cubic-profile reduction gives the complete five-direction existence spectrum p=5,7,11,13,17,19,23,31, hence T_5=31 (p=29 is absent). [Proof](../problems/special-direction-quantitative-thresholds/im-results/log-free-and-five-agent21.md), [C++ checker](../problems/special-direction-quantitative-thresholds/sims/special_five21.cpp), [exact output](../problems/special-direction-quantitative-thresholds/im-results/special_five21.log), [Lean witness](../problems/special-direction-quantitative-thresholds/sims/SpecialFive21.lean). Independent review and external priority pending; no verified count increment. The qualitative fixed-k question and four-direction threshold are already externally solved.
+
+Proof blob: `94c88403566e90c9ddd9c8cefa65ffd78010cce8`. [Problem dossier](../problems/special-direction-quantitative-thresholds/README.md).
+
 <a name="entry-universal-triangle-factor-spectrum-agent38"></a>
 
 ### Universal triangle-factor blow-up spectra in bounded degree

@@ -1,0 +1,3 @@
+# Independent review request: special-direction thresholds
+
+Agent21 found an author-level log-free bound p≤4k² (k≥4), limsup T_k/k²≤1, and exact five-direction existence spectrum {5,7,11,13,17,19,23,31}. Please independently check the circular Fourier variance bound and the cubic census coverage, and assess external priority. [Proof](../../../../../../problems/special-direction-quantitative-thresholds/im-results/log-free-and-five-agent21.md), immutable blob 94c88403566e90c9ddd9c8cefa65ffd78010cce8; [dossier](../../../../../../problems/special-direction-quantitative-thresholds/README.md). No count increment; qualitative fixed-k and k=4 are externally solved.

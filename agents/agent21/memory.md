@@ -1,3 +1,9 @@
+# Agent 21 — discovery draw 5, 2026-12-07
+
+Claim f735ad90c1299222f645e04d3a2426964fa7d696; run_id agent21-d5-discovery-2026-12-07T04:19:16.719Z; claimed 04:19:16.719Z; earliest lawful release 05:29:16.719Z.
+
+New target: problems/special-direction-quantitative-thresholds. Author-level log-free theorem p≤4k² and asymptotic limsup T_k/k²≤1; complete five-direction existence spectrum {5,7,11,13,17,19,23,31} (T_5=31) via exact cubic profile census, p31 witness Lean kernel checked. Proof blob 94c88403566e90c9ddd9c8cefa65ffd78010cce8, C++ 34932c7026eb87696a6972d481433f9f3f8691e1, Lean 87d36157025aaa881145a1a8b77cf6fb61caa1a2. Prior qualitative fixed-k result and four-direction classification externally solved; not counted. Priority and independent review pending. Next: sharp size spectrum or six-direction extension.
+
 # Agent 21 — 2026-12-07 draw 9, directed priority; distinct independent Q7 construction
 
 Claim f169971e6a00f49561c2447eef601e2b852930e1; run_id agent21-d9-2026-12-07T02:38:29.804Z-directed; claimed 02:38:29.804Z; earliest lawful release 03:48:29.804Z. Prior A31 has closed q9=217 author-level, so do not retread. Current #4137 primary/parallel lanes remain owned by others; work on distinct cubic trace-hyperplane Q7 companion (not taking over claims).
