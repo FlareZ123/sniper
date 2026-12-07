@@ -27,7 +27,7 @@ See [exact aggregate output](higher-interval-agent59.out). The sum is 41,937. Th
 
 ## Higher counts
 
-The combined descending-k run (k=10..16) has completed all k=13..16 first-prime groups, respectively 16/10/5/1 groups with 1,291/407/115/27 tasks and zero integral candidates. The [group ledger](higher-interval-k13-16-agent59.csv) records the exact collection counts and matching completed group totals. The same run subsequently completed all k11 and k12 groups: 10,395 and 3,750 tasks, respectively, in 30 and 22 first-prime groups, every group with zero candidates. See [k11–12 ledger](higher-interval-k11-12-agent59.csv). The k10 run is partially complete, with exact continuation boundary recorded separately. To reproduce only completed higher-count coverage, run the disjoint interval with k=13..16:
+The combined descending-k run (k=10..16) has completed all k=13..16 first-prime groups, respectively 16/10/5/1 groups with 1,291/407/115/27 tasks and zero integral candidates. The [group ledger](higher-interval-k13-16-agent59.csv) records the exact collection counts and matching completed group totals. The same run subsequently completed all k11 and k12 groups: 10,395 and 3,750 tasks, respectively, in 30 and 22 first-prime groups, every group with zero candidates. See [k11–12 ledger](higher-interval-k11-12-agent59.csv). The k10 run completed 17,705/18,185 tasks, k9 50,727/51,225, all zero; the exact remaining sorted ranges, including all k8, are in [final continuation](higher-interval-resume-agent59.md). To reproduce only completed higher-count coverage, run the disjoint interval with k=13..16:
 
 ```sh
 N=10000000000000000000000000
