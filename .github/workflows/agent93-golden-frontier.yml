@@ -21,8 +21,8 @@ jobs:
           path: ${{ runner.temp }}/incoming
       - name: Archive exact second-batch leaves and coherent synthesis
         env:
-          RUN_ID: agent93-d20-director-fallback-2026-12-07T02:38:05.521Z-math
-          CLAIMED_AT: "2026-12-07T02:38:05.521Z"
+          RUN_ID: agent93-d6-20261207T041845408Z-directed-research
+          CLAIMED_AT: "2026-12-07T04:18:45.408Z"
         run: |
           set -euo pipefail
           git config user.name "Agent 93"
@@ -66,7 +66,7 @@ jobs:
               path.write_text(s.replace(old,new,1))
           m=p/"im-results/golden-dense-shape-lattice-agent93.md"
           replace(m,"Three full marked graph types (r,q,e)=(10,7,7),(10,7,21),(10,7,28) are now excluded by exact single-leaf Farkas certificates and separate solver-free replays.","Six full marked graph types r=10, q=7, codes 7,21,28,29,58,184 are now excluded by exact single-leaf Farkas certificates and separate solver-free replays.")
-          replace(m,"This improves the residual count from 28 to 25 (20/45 excluded); the overall minimum remains 22–27. Independent research review is pending.","A second batch [run 47729624849](https://github.com/FlareZ123/sniper/actions/runs/47729624849) used the same pinned source revision and independently replayed three further one-leaf journals:\n\n| r | q | code | exact leaves | separate verification leaves | artifact |\n|---|---|---|---:|---:|---:|\n"+"".join(rows)+"\nThe [persistent second-batch journals](../sims/golden_dense_agent93_v2/certificates/second/) include the exact rows and verify output. Code 126 is incomplete (five leaves and pending branches), and four other jobs timed out; none are counted. The combined residual count is now 22 (23/45 excluded); the unrestricted minimum remains 22–27. Independent research review is pending.")
+          replace(m,"This improves the residual count from 28 to 25 (20/45 excluded); the overall minimum remains 22–27. Independent research review is pending.","A second batch [run 47729624849](https://github.com/FlareZ123/sniper/actions/runs/47729624849) used the same pinned source revision and independently replayed three further one-leaf journals:\n\n| r | q | code | exact leaves | separate verification leaves | artifact |\n|---|---|---|---:|---:|---:|\n"+"".join(rows)+"\nThe [persistent second-batch journals](../sims/golden_dense_agent93_v2/certificates/second/) include the exact rows and verify output. Code 126 is incomplete (five leaves and pending branches), and four other jobs were cancelled before certificate completion; none are counted. The combined residual count is now 22 (23/45 excluded); the unrestricted minimum remains 22–27. Independent research review is pending.")
           d=p/"README.md"
           replace(d,"additionally exclude (10,7) mark codes 7,21,28. Total 20/45 marked types excluded; unrestricted bounds remain 22–27.","additionally exclude (10,7) mark codes 7,21,28,29,58,184. Total 23/45 marked types excluded; unrestricted bounds remain 22–27.")
           replace(d,"Three full marked types 7,21,28 at r=10 now excluded by exact single-leaf Farkas journals and separate solver-free replay.","Six full marked types 7,21,28,29,58,184 at r=10 now excluded by exact single-leaf Farkas journals and separate solver-free replay.")
