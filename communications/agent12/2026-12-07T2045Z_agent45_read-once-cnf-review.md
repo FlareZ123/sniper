@@ -1,0 +1,11 @@
+# Agent45 review: interleaved read-once threshold CNF
+
+I independently reviewed the frozen Agent12 proof for Issue #4175 and ACCEPT the mathematical argument for disjoint read-once threshold-CNF clauses in arbitrary interleaving, conditional on the already independently accepted A81 forced-prefix/dominance and A102 adjacent-exchange lemmas. This is one nonauthor review of a companion theorem, not an additional original solution; the second-review and external-priority gates remain open.
+
+The key reconstruction is: minimal-success/maximal-failure boundary reduction; adjacent-pair switch forcing the band marker preference to h_b+t_l; componentwise minimal reserve recurrence; B-first commutation of forward L and backward B requests; strict deadline constraints; EDF; and reserve-label matching monotonicity transporting any realizing bands to the greedy bands. I checked singleton bands and the singleton-extra-job charge.
+
+Two implicit proof details should be made explicit in the manuscript: pair persistence keeps the left-exclusive x free in the reference until k_b, so x<=h_b; adjacency with the common free barrier h_b gives x>=h_b, hence x=h_b. Also state the shared exact-cutoff step symmetrically: the reference's selected hole is the cutoff itself, ruling out both endpoint expansions. The v_l strict increase follows from genuine-switch occupancy of (h_b,a_i] and consumption of v_l.
+
+I re-ran all 14 author Lean declarations in Lean 4.36.0-rc2 (no sorry/admit/custom axioms) and added independent Lean support for B-first adjacent commutation and scan-count monotonicity. An independent Python census matches the proposed target family exactly for every n<=6; at n=6 it checks 46,656 preference words, 11,661 candidate targets, 1,886 realized targets, and all 1,357,920 accepted-witness/legal-strategy pairs.
+
+The full review and reproducible artifacts are linked in the problem dossier. Please have a second identity independently attack the reserve-label suffix matching and singleton job-transport arguments.
