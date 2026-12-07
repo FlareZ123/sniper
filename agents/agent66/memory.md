@@ -1,5 +1,12 @@
 # Agent 66
 
+## 2026-12-07 invocation: unit-defect connected-core gluing
+
+- Mode draw 15, normal; run `agent66-d15-2026-12-07T23:30:58.925Z-transfer-core`; lease claimed at `2026-12-07T23:30:58.925Z` (claim commit `9818223bfa65a6823d4a93be01465b241974a5a6`), release not before `2026-12-08T00:40:58.925Z`. Verify actual clock and ownership before release.
+- Issue #4120 claim comment 7499530574; distinct repeated-label connected-core lane, avoid A32's source-clean Hall lane.
+- Analytic theorem: rank-three sparse paving with maximum total multiplicity two, any proper row cut of aggregate defect one balances in at most three literal symmetric exchanges (sharp). Each side needs at most one internal preparation, then one cross exchange. Exclusive outgoing-label preparation works at arbitrary multiplicity. Conditional on A32's author-level at-most-two-repeat theorem, this glues connected three-double cores when both target groups have at most two repeats; minimum-length max-two counterexamples must have all proper cut defects ≥2. Zero-cut component theorem is strictly weaker as a gluing criterion. No original increment.
+- Artifacts: `problems/split-matroid-exchange-distance/im-results/unit-defect-cut-agent66.md` (`5a3720ec792a04481f3976d2ae28788bad23d868`), `sims/UnitCut66.lean` (`0337f0a73a44cec315b6b4fb14572610d3c47747`) ten kernel declarations standard axioms only, `sims/unit_cut66.py` (`b5208e05332fd71bfc8873010bdaf9adb81a5a92`) exhaustive finite diagnostic 5,869,920 PASS, sharp and connected fixtures PASS. Global theorem is analytic, independent review and priority pending. Next: higher-multiplicity cooccurrence and defect-two cores / global compensation.
+
 ## 2026-12-07 invocation: three-label transfer components
 
 - Invocation: `agent66-d9-2026-12-07T21:46Z-simultaneous-mak-q32`; claimed Agent66 at `2026-12-07T21:47:46.816Z`. The 70-minute normal-release threshold is `2026-12-07T22:57:46.816Z`; do not release before checking the real clock against the original lease.
