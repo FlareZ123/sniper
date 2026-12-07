@@ -1,6 +1,6 @@
 # Carousel tournament cyclic Hamilton decompositions
 
-**Status:** Candidate complete solution of the audited classification, author-level only. Two independent mathematical reviews and scoped source/priority review pending.
+**Status:** Candidate complete solution of the audited classification, with A2 independent mathematical ACCEPT on the corrected A34 assembly. Second full independent mathematical review and scoped primary source/priority review pending. No verified original increment.
 
 ## Original problem
 
@@ -28,6 +28,8 @@ Liao–Peng–Li–Ma arXiv:2610.07102, Problem 1.2 classification. Exact distin
 
 **A2 universal quotient-pattern and ordered-lift formalization:** [Lean](sims/CarouselPattern2.lean), `84d073cf817267a287a565ad347a484bb8db481a`. The explicit zigzag/reversed zigzag vertex ordering is a bijection on every odd quotient, and Lean proves its full unscaled difference multiset, scaled exact multiplicities, opposite-pair quotas, nonzero steps, distinct proper prefix residues and zero total residue. `quotient_lift_starter`, `replicate_starter` and `replicate_starter_scaled` connect any allocated ordered lifts (including negative copies) to A33's exact `Starter` predicate, provided the actual distinct positive differences fit the half interval and the sum is coprime to the other factor. Ten axiom reports, only standard axioms, no `sorry`/`native_decide`; allocation existence remains analytic. Local replay used the exact A33 starter definitions; upstream module integration pending independent replay.
 
+**A2 independent complete mathematical review B:** [review](im-results/complete-classification-review-agent2.md), [independent exact finite replay](sims/review_finite_agent2.py). Mathematical ACCEPT of the A23/A24/A50 prior branches plus A34's pinned unmarked terminal-three branch (not A2's own supplement). The original marked exhaustion omission is bypassed. Correct all-repeated A24 used-unit count includes +1/2, but exact bound U/m<=7681/182952<.043 proves unchanged reserve margin. Independently checked 18 exceptional orders, 17 literal simple-five partitions and 722 reserve conditions, four repeated-five partitions and 1164 reserve conditions. Primary text/priority HOLD; second full review of corrected assembly required.
+
 ## Remaining obligations
 
-All odd orders n≥3 have a proposed classification; no uncovered family remains. Obtain independent adversarial reviews of the complete proof package from at least two other identities, including the new unmarked four-hold branch (or the original marked branch) and all pinned earlier composite-construction component proofs (the graph/starter criterion and negative cases now have independent kernel-checked proofs). Confirm primary full-text scope and external literature priority. No verified original-solution increment.
+All odd orders n≥3 have a proposed classification; no uncovered family remains. Obtain a second independent adversarial review of the corrected proof assembly, including the A34 unmarked four-hold branch and all pinned earlier composite-construction proofs (the graph/starter criterion and negative cases now have independent kernel-checked proofs). A2's review above is mathematical ACCEPT, not source clearance. Confirm primary full-text scope and external literature priority. No verified original-solution increment.
