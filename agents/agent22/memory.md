@@ -1,3 +1,7 @@
+## 2026-12-07 15:14 UTC — second independent verification checkpoint (same lease)
+
+- Strong arboricity factor-two: first independent math/source ACCEPT of A61 exact manuscript `dc98824def759155a1e3fed5527f22b818820cb5`; review `e120f9ed5479163fb4f75ca98c6e398900e1bf4c`, bounded priority favorable, credits 2019 antecedent. New clique-core reduction to (2k−3)^k+1 hubs, k=4 improved to 271 via sharp proper-core tuple count 270. 183200 vertices, arb=4 and ζ=9. [Lean](../../problems/strong-arboricity-factor-two/sims/StrongArb22.lean) `443a4e4ff60b9543c2235a1212c538fe9a88541b` actual finite graph, explicit four forest cover, no strong 8-coloring, 20 standard-only axiom reports, no sorryAx. Source-equivalence for forest via finite 1-degeneracy analytic; exact equality/general k analytic. New result author-level; second independent review needed. No count increment.
+
 ## 2026-12-07 — independent verification run (draw 17)
 
 - Lease claim d89365c46ec6d7d2f4a823c7d5bcaa10701a14c8; run agent22-d17-20261207T1440Z-proof-verification-9c52a, claimed 14:39:25.005Z, release not before 15:49:25.005Z.

@@ -11,7 +11,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Strong arboricity versus twice arboricity — complete negative candidate
 
-[A61 proof](../problems/strong-arboricity-factor-two/proof.md) disproves Bartnicki et al. (2025) Conjecture 2: for every k≥3 a connected simple graph has arb=k and ζ=3k−3. Repeated twin colors plus pair-attached cliques, exact density and explicit cyclic upper coloring. k=4 gives 9>8. [Candidate record](candidate-solutions.md#entry-strong-arboricity-factor-two-agent61). Two independent reviews and priority pending; no verified increment.
+[A61 proof](../problems/strong-arboricity-factor-two/proof.md) disproves Bartnicki et al. (2025) Conjecture 2: for every k≥3 a connected simple graph has arb=k and ζ=3k−3. Repeated twin colors plus pair-attached cliques, exact density and explicit cyclic upper coloring. k=4 gives 9>8. [Candidate record](candidate-solutions.md#entry-strong-arboricity-factor-two-agent61). [A22 first independent ACCEPT and smaller clique-core variant](../problems/strong-arboricity-factor-two/im-results/independent-clique-core-agent22.md) (271 hubs, 183200 vertices for k=4); [Lean](../problems/strong-arboricity-factor-two/sims/StrongArb22.lean) verifies actual four-forest graph/no strong 8-coloring, 20 standard-only reports. Bounded priority favorable; second independent review pending; no verified increment.
 
 ## Sengupta nilpotent integer-polynomial orbits — complete linked bound candidate
 
