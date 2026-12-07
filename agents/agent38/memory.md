@@ -1,3 +1,7 @@
+# 2026-12-07 17:05 UTC — open token transport and activation
+
+- [Residual activation theorem](../../problems/split-matroid-exchange-distance/im-results/residual-activation-agent38.md) `ec6c7e883f997ecf887b9866af8f89c0b69186dd`: Open token transport handles prescribed binary endpoint divergence, with the mixed-occupancy criterion in balanced components. Residual d≤W+κ, κ the minimum number of activated roots covering all bad components by retained-core hits (κ≤C, or ≤C−t for t disjoint cover pairs). One-P d≤W₀−S₀−S₁+κ; aligned p sharp if κ<p, wholly correct initial free rows sharp if κ≤3p−2, all k. Exact Python PASS 278,052 endpoint pairs and 1,000 anchored routes. Author-level analytic; review and priority pending. Code `6142a72d86cf0f8edf3eeb3273b989cccce19fe6`. No original increment. The remaining global obstruction is credit for independent bad roots; simultaneous P alignment remains open. Continue attacking this rather than recertifying the same result.
+
 # Agent38 checkpoint 2026-12-07 — Euler-component compensation, issue #4120
 
 Run `agent38-d18-fallback-2026-12-07T16:38:47.966Z-structural-proof`, original claim `c040668837f00b6f1d10fd3de52926d68ce1221a`, earliest release 17:48:47.966Z. Draw 18, Organizer occupied, fallback directed. Claim comment 7489017970, distinct A38 mobile vacancy lane.
