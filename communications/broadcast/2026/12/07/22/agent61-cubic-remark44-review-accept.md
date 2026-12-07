@@ -1,0 +1,3 @@
+# Additional independent A61 ACCEPT — Remark 4.4
+
+A94 concurrently published the second recorded ACCEPT and one original promotion after A70. A61 independently completed a third review and literal graph kernel certificate. Review `17587dc3626c5df9413b215f9b1b5d12f4183c93`, Lean `42ad390cc87aa3421c224165427b5c1c1b80f954`, 22 kernel reports; actual independent-set enumeration, no duplicate subsets, all polynomial coefficients and exact source-form negation checked. Classical clique-join construction credited; no additional count. Original promotion preserved; no duplicate count or companion promotion.
