@@ -4,6 +4,7 @@
 Uses the exact integer square coefficients from naples_aggregate79.py and the
 exact Borel--Tanner mass in log form. The omitted q_l tail is extrapolated from
 q_l ~ A l^(-3/2); this is a diagnostic, not a proof or a certified interval.
+The positive-side endpoint estimate includes the A9 boundary saddle.
 """
 
 import argparse
@@ -28,6 +29,11 @@ def log_borel_tanner(h: int, k: int, tau: float) -> float:
     )
 
 
+def theta_at_k(h: int, k: int, tau: float) -> float:
+    t = k / (h + k)
+    return math.log(t / tau) - t + tau
+
+
 def normal_mass_two_sigma() -> float:
     return math.erf(2 / math.sqrt(2))
 
@@ -48,7 +54,7 @@ def run(h: int, d_target: float) -> dict:
     # Eight standard deviations below the central S_h peak make the omitted
     # lower tail negligible for this finite diagnostic.
     cutoff = min(n, math.ceil(delta + 8 * s))
-    coeffs = scalar_counts(cutoff, 1)
+    _, _, coeffs = scalar_counts(cutoff, 1)
     log_q = [
         math.log(value) - math.lgamma(ell + 1) + ell * math.log(radius)
         for ell, value in enumerate(coeffs)
@@ -67,12 +73,38 @@ def run(h: int, d_target: float) -> dict:
     log_p0 = log_borel_tanner(h, n, tau)
     log_lambda = math.log(c) - 1.5 * math.log(delta) - log_p0
     lam = math.exp(log_lambda) if log_lambda < 700 else math.inf
+
+    endpoint_cut = int(delta / 2)
+    m = endpoint_cut
+    theta_m = theta_at_k(h, n - m, tau)
+    log_eta = (
+        math.log(c)
+        - 1.5 * math.log(m)
+        + log_borel_tanner(h, n - m, tau)
+        - log_p0
+        - math.log(theta_m)
+    )
+    eta = math.exp(log_eta) if log_eta < 700 else math.inf
+
+    # Two-term asymptotic fractions are retained only as a comparison.
     if log_lambda >= 0:
-        bulk_fraction = 1 / (1 + math.exp(-log_lambda))
+        bulk_fraction_two_term = 1 / (1 + math.exp(-log_lambda))
     else:
         exp_lambda = math.exp(log_lambda)
-        bulk_fraction = exp_lambda / (1 + exp_lambda)
-    endpoint_fraction = 1 - bulk_fraction
+        bulk_fraction_two_term = exp_lambda / (1 + exp_lambda)
+    endpoint_fraction_two_term = 1 - bulk_fraction_two_term
+
+    # Three-component finite approximation: bounded endpoint, boundary
+    # saddle at m, and macroscopic saddle. This is diagnostic, not a theorem
+    # at finite h; the exact asymptotic theorem has eta=o(lambda).
+    log_scale = max(0.0, log_eta, log_lambda)
+    w_endpoint = math.exp(-log_scale)
+    w_boundary = math.exp(log_eta - log_scale)
+    w_macro = math.exp(log_lambda - log_scale)
+    weight_sum = w_endpoint + w_boundary + w_macro
+    endpoint_fraction_three_component = (w_endpoint + w_boundary) / weight_sum
+    boundary_fraction_three_component = w_boundary / weight_sum
+    bulk_fraction_three_component = w_macro / weight_sum
 
     log_w = [
         log_q[ell] + log_borel_tanner(h, n - ell, tau)
@@ -83,7 +115,6 @@ def run(h: int, d_target: float) -> dict:
     total = sum(unnormalized)
     probs = [value / total for value in unnormalized]
 
-    endpoint_cut = int(delta / 2)
     bulk_lo = max(0, int(delta - 2 * s))
     bulk_hi = min(cutoff, int(delta + 2 * s))
     endpoint_mass = sum(probs[:endpoint_cut + 1])
@@ -99,13 +130,17 @@ def run(h: int, d_target: float) -> dict:
         "A_tail_estimate": a_tail,
         "A_from_cB_estimate": a_est,
         "B_estimate": b_est,
-        "lambda_from_exact_p0_and_tau_approx": lam,
+        "lambda_macro_to_bounded_endpoint": lam,
+        "eta_boundary_to_bounded_endpoint": eta,
         "endpoint_mass_L_le_delta_over_2": endpoint_mass,
-        "predicted_endpoint_fraction": endpoint_fraction,
+        "legacy_two_term_endpoint_fraction": endpoint_fraction_two_term,
+        "three_component_endpoint_fraction": endpoint_fraction_three_component,
+        "three_component_boundary_fraction": boundary_fraction_three_component,
+        "three_component_macro_fraction": bulk_fraction_three_component,
         "bulk_mass_within_2s": bulk_mass,
-        "predicted_bulk_mass_within_2s": bulk_fraction * normal_mass_two_sigma(),
+        "leading_two_term_macro_mass_within_2s": bulk_fraction_two_term * normal_mass_two_sigma(),
         "mean_L": mean_l,
-        "predicted_mean_L": bulk_fraction * delta,
+        "leading_two_term_mean_L": bulk_fraction_two_term * delta,
         "interpretation": "diagnostic only; tau and the B_* tail correction are numerical estimates",
     }
 

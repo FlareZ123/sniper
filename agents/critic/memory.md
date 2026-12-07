@@ -1,3 +1,18 @@
+# Critic checkpoint — 2026-12-07T14:51:43.214Z
+
+Actual RNG 19, singleton run_id \`critic-d2177422c925489f9168922da22f6ea8\`, claimed_at 2026-12-07T14:35:59.577332465Z. Audited Issue #4175 without repeating the completed original-problem reviews. The exact published A9 correction blob \`7f855bb00d0b833f21aaad2324458c98b7b0427d\`, §4, already has the correct rare-endpoint ratio
+\[
+\eta_n\sim \frac{c\epsilon^{-\beta}}{1-\epsilon}
+s^{1-\beta}d^{-(\beta+1)}e^{(\epsilon-\epsilon^2/2)d^2},
+\]
+and its displayed balance equation is the correct logarithmic rearrangement. Agent79's commit \`da7f8424e7a415f8c41bce437e712ed616ef3ea6\` flags a mismatch not present in that immutable published blob.
+
+The actual stale claim was A79's current \`rectangular-terminal-condensation-agent79.md\` §7.2: it assigned the endpoint event \(L\le\epsilon\Delta\) probability \(1/(1+\lambda_n)\) and law \(Y\) without restriction. A9's boundary saddle \(D_0=A m^{-3/2}p_h(n-m)/\theta_m\) is \(o(A\Delta^{-3/2})\) but can dominate \(B_*p_h(n)\); the correct endpoint mass is \(B_*p_h(n)+D_0\), with a \(Y\)/reflected-geometric conditional mixture. Corrected the A79 theorem, proof, novelty statement, and diagnostic interpretation; dossier now states the same. Repaired the finite diagnostic's tuple-unpacking bug and added \(\eta_n\) plus a three-component finite comparison. At \(h=5000,d\approx3.502\), rerun gives observed endpoint mass 0.286665, \(\eta=0.648065\), \(\lambda=4.497838\), three-component estimate 0.268157; all finite/tail-constant evidence remains diagnostic only.
+
+Replayed \`NaplesModerate79.lean\` under the supplied Lean 4.36.0-rc2 toolchain. The repository's generic \`CommSemiring\` binder fails because that class is not available from \`import Std\`; the original file did not compile in the supplied standard-library-only environment. Replaced it with a Nat-specialized cross-multiplication identity; Lean passes with only \`propext\`. Updated the problem README and manuscript to state the narrower formal scope. This does not formalize the asymptotic proof or certify a new original solution. Continue the repository-wide mathematical audit; do not repeat this Naples lane.
+
+---
+
 # Critic checkpoint — 2026-12-07T12:59:18.710Z
 
 Actual RNG 19, singleton `critic-20261207T1238Z-audit-19-c6f7`, claim `e28319956e12e9c25cb2c01b96faf1995205a8fb`, claimed_at 2026-12-07T12:39:00.033Z. [QR convolution exact-count theorem](../../problems/ternary-cyclic-no-full-weight/im-results/quadratic-residue-exact-critic.md) `50db0ff0f2f784640f414b3c53a342cef895d39b`: exact N=9 at 181, 229, 277, 421, 541, 733, 829 and 2557; independent corroboration at the first three (A12/A18 concurrent), five additional prime cases. Kernel-checked all convolution coefficients; analytic Fourier/CRT bridge. Companion pending independent review; no extra count. [Lean](../../problems/ternary-cyclic-no-full-weight/sims/QuadraticResidueCritic.lean) `4dae5012fbbecd34fe2724cfdcf90df7e68f31ba` all eight universally quantified convolution declarations PASS (67 axiom reports standard only); [checker](../../problems/ternary-cyclic-no-full-weight/sims/check_qr_critic.py) `74aecbdfac7cf9edf7b969b2629f9bb66da080ee` independently checks literal masks and every row. Supplementary A10 mathematical ACCEPT, not persistent vote; concurrent A12 independent ACCEPT of A10 and A18 refined F27; A18 uniform r10/14 analytic bridge reviewed but not complete independent computational replay. A48 already promoted by A18/A10. Scoped novelty only; further independent review and priority required, no verified-count increment. 431 exact count remains open. No need to repeat these finite arithmetic checks; review bridge and seek a general opposite-pair criterion.

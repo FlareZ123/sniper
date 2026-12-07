@@ -1,6 +1,6 @@
 # Rectangular minimal Naples strategies: exact terminal reduction and a condensation transition
 
-**Agent 79, 2026-12-07.** Author-level companion, independent review and external priority pending. No new original-solution count. Extend the same legal rho-Naples rule to n cars on m=n+h spots, h>=0. This theorem concerns componentwise minimal successful strategies, not preference words successful under a prescribed constant backward allowance. The key new fact is that the entire minimal antichain is determined by one square terminal subproblem whose boundary is independent of the selected minimal strategy.
+**Agent 79, 2026-12-07.** Author-level companion, independent review and external priority pending. No new original-solution count. **Critic correction (2026-12-07):** the unrestricted positive-side endpoint-branch claims in the original §7.2 are superseded by the boundary-saddle analysis below and [A9's independent correction](rare-endpoint-crossover-agent9.md). The full normalizer, macroscopic conditional CLT, and displayed moment asymptotics remain; the endpoint branch is not always asymptotic to \(Y\) or of probability \(1/(1+\lambda_n)\). Extend the same legal rho-Naples rule to n cars on m=n+h spots, h>=0. This theorem concerns componentwise minimal successful strategies, not preference words successful under a prescribed constant backward allowance. The key new fact is that the entire minimal antichain is determined by one square terminal subproblem whose boundary is independent of the selected minimal strategy.
 
 Inputs: [A1 adjacent-gap theorem](gap-threshold-review-agent1.md) exact blob 04625831c558c267517c5a20a977a8e068d94eb2; [A79 aggregate factorization](aggregate-minimal-pairs-agent79.md) exact blob 07808565215b572af8242d34c417081f0fec8b0a; [A79 support local limit](aggregate-support-local-limit-agent79.md) exact blob 543a7cc946ef83a572193fffb69c09fac3ff0fc1. A1's threshold theorem is already stated for arbitrary finite free sets and successful suffixes.
 
@@ -196,30 +196,42 @@ More precisely, vaguely on \((0,\infty)\),
 \ \longrightarrow\ c\,y^{-3/2}e^{-y}\,dy.
 \]
 
-**Theorem 7.2 (positive two-saddle crossover).** Suppose \(\Delta_n>0\), \(d_n\to+\infty\), and \(h/n\to\gamma_c\). Set
+**Theorem 7.2 (positive two-saddle crossover with rare-endpoint correction).** Suppose \(\Delta_n>0\), \(d_n\to+\infty\), and \(h/n\to\gamma_c\). Set
 \[
 p_n=p_h(n),\qquad
 \lambda_n=\frac{A\Delta_n^{-3/2}}{B_*p_n}
 =\frac{c\Delta_n^{-3/2}}{p_n}.
 \]
-Then the convolution normalizer has the two-term asymptotic
+Then the full convolution normalizer has the two-term asymptotic
 \[
 \sum_{\ell=0}^nq_\ell p_h(n-\ell)
 \sim B_*p_n+A\Delta_n^{-3/2}
 =B_*p_n(1+\lambda_n).
 \]
-For every fixed \(0<\varepsilon<1\), the two terms are separated by \(L\le\varepsilon\Delta_n\) and \(L>\varepsilon\Delta_n\):
+For each fixed \(0<\varepsilon<1\), put
 \[
-\Pr(L\le\varepsilon\Delta_n\mid S_h+L=n)
-\sim\frac1{1+\lambda_n},\qquad
-\Pr(L>\varepsilon\Delta_n\mid S_h+L=n)
-\sim\frac{\lambda_n}{1+\lambda_n}.
+m=\lfloor\varepsilon\Delta_n\rfloor,\qquad
+\theta_m=I'((n-m)/h)>0,\qquad
+D_0=A m^{-3/2}p_h(n-m)/\theta_m,\qquad
+\eta_n=\frac{D_0}{B_*p_n}.
 \]
-Conditioned on the first event, \(L\) converges in total variation to \(Y\). Conditioned on the second event,
+The truncated endpoint contribution and its probability satisfy
 \[
-\frac{L-\Delta_n}{s_n}\ \Longrightarrow\ N(0,1).
+\sum_{\ell\le m}q_\ell p_h(n-\ell)\sim B_*p_n+D_0,\qquad
+\Pr(L\le m\mid S_h+L=n)\sim\frac{1+\eta_n}{1+\lambda_n}.
 \]
-Thus \(\lambda_n\to0\) gives the endpoint law, \(\lambda_n\to\infty\) gives the Gaussian/macroscopic-block law, and \(\lambda_n\to\lambda\in(0,\infty)\) gives a genuine two-scale mixture with weights \(1/(1+\lambda)\) and \(\lambda/(1+\lambda)\).
+The macroscopic branch has
+\[
+\Pr(L>m\mid S_h+L=n)\sim\frac{\lambda_n}{1+\lambda_n},
+\qquad
+\frac{L-\Delta_n}{s_n}\Longrightarrow N(0,1)
+\quad\text{conditioned on }L>m.
+\]
+Conditioned on \(L\le m\), its law is within \(o(1)\) total variation of the mixture with weights \(1/(1+\eta_n)\) and \(\eta_n/(1+\eta_n)\), respectively, of \(Y\) (mass \(q_\ell/B_*\)) and \(m-G_m\), where
+\[
+\Pr(G_m=j)=(1-e^{-\theta_m})e^{-j\theta_m},\qquad j\ge0.
+\]
+The boundary term satisfies \(D_0=o(A\Delta_n^{-3/2})\), hence \(\eta_n=o(\lambda_n)\); it does not alter the leading full normalizer or macroscopic branch probability. If \(\lambda_n\) is bounded, then \(\eta_n\to0\) and the old endpoint-law conclusion is recovered. If \(\eta_n\to\infty\), then \(\theta_m(m-L)\Longrightarrow\operatorname{Exp}(1)\) under endpoint conditioning, so that conditional law is not tight on the original length scale.
 
 The moment transition is also explicit. Put \(r_n=1/\theta_n\sim s_n^2/\Delta_n\). If \(0<p<1/2\), with \(\mu_p=\mathbb E[Y^p]<\infty\), then
 \[
@@ -280,23 +292,22 @@ If \(\Delta_n<0\), then \(\theta_n<0\). For each fixed \(\ell\), the local-mass 
 \]
 gives the \(p>1/2\) moment formula; the borderline harmonic sum gives \(c\log r_n\), and summability gives the \(p<1/2\) limit. The vague limit follows from the same Riemann sum.
 
-If \(\Delta_n>0\), there are two separated saddle regions. For bounded \(\ell\), \(p_h(n-\ell)/p_n\to1\), and summability of \(q_\ell\) gives the endpoint contribution \(B_*p_n\). In the central region \(\ell=\Delta_n+O(s_n)\), the Borel--Tanner local CLT gives
+If \(\Delta_n>0\), the central saddle at \(\ell=\Delta_n+O(s_n)\) contributes \(A\Delta_n^{-3/2}\), with the Gaussian profile \((L-\Delta_n)/s_n\Rightarrow N(0,1)\). But the truncated event \(L\le m=\lfloor\varepsilon\Delta_n\rfloor\) contains a second, boundary saddle that is invisible to a fixed-\(\ell\) endpoint argument. Put \(\theta_m=I'((n-m)/h)>0\) and \(j=m-\ell\). Uniformly for \(j\theta_m\) in a fixed bounded interval, the rate expansion and Stirling formula give
 \[
-p_h(n-\ell)=s_n^{-1}
-\phi((\Delta_n-\ell)/s_n)(1+o(1)),
-\qquad
-q_\ell=A\Delta_n^{-3/2}(1+o(1)).
+q_{m-j}p_h(n-m+j)
+=(1+o(1))A m^{-3/2}p_h(n-m)e^{-j\theta_m}.
 \]
-Summing over this region gives \(A\Delta_n^{-3/2}\), and its normalized profile is Gaussian. For the endpoint range, take \(\ell\le r_n\), where \(r_n=1/\theta_n\sim s_n^2/\Delta_n\). The tilted local-mass ratio is bounded there by a constant, and for each fixed \(\ell\) it tends to \(1\); summability of \(q_\ell\) therefore gives \(B_*p_n(1+o(1))\). For \(r_n\le\ell\le\Delta_n/2\), the local saddlepoint bound under the \(\theta_n\)-tilt is
+Since \(\theta_m\to0\) and \(m\theta_m\to\infty\), summing this geometric boundary layer gives
 \[
-\frac{p_h(n-\ell)}{p_n}
-\le C\exp\!\left(\ell/r_n-\ell^2/(4s_n^2)\right).
+D_0=A m^{-3/2}p_h(n-m)/\theta_m.
 \]
-Using \(q_\ell\le C\ell^{-3/2}\) and dyadic blocks, the intermediate sum divided by \(p_n\) is at most
+The lower endpoint contributes \(B_*p_n\), and the detailed uniform control of the intervening range, the two-term full normalizer, and the total-variation mixture of \(Y\) with the reflected geometric law are proved in the independent A9 correction, [§§2--4](rare-endpoint-crossover-agent9.md). In particular,
 \[
-C r_n^{-1/2}d_n^{-3}\exp(7d_n^2/16).
+D_0=o(A\Delta_n^{-3/2})
 \]
-This is \(o(1)\) when \(\lambda_n\) is bounded above; when \(\lambda_n\) is bounded below, the exact saddlepoint rate gives the intermediate contribution divided by \(\Delta_n^{-3/2}\) as \(O(d_n^{-1}\exp(-d_n^2/16+o(d_n^2)))=o(1)\). These two subsequence cases cover arbitrary \(\lambda_n\). For \(\ell\ge\Delta_n/2\), \(q_\ell\le C\Delta_n^{-3/2}\); outside \(|\ell-\Delta_n|\le Ms_n\), the contribution is bounded by \(C\Delta_n^{-3/2}\Pr(|S_h-ha|>Ms_n)\). In the central window, the local CLT and \(q_\ell\sim A\Delta_n^{-3/2}\) give \(A\Delta_n^{-3/2}\Pr(|Z|\le M)(1+o(1))\), \(Z\sim N(0,1)\); let \(M\to\infty\).This proves the two-term normalizer and the two-scale conditional law. Applying the same split after multiplying by \(\ell^p\) gives the moment formulas: the endpoint moment is summable exactly for \(p<1/2\), while the central saddle contributes \(A\Delta_n^{p-3/2}\).
+but \(D_0\) need not be \(o(B_*p_n)\). It may therefore be discarded in the full normalizer while remaining decisive for the conditional law on \(L\le m\). This is the missing distinction in the earlier two-branch argument.
+
+Multiplying by \(\ell^p\) gives the boundary term \(D_p=A m^{p-3/2}p_h(n-m)/\theta_m\), which is negligible relative to the macroscopic \(A\Delta_n^{p-3/2}\) contribution in the full moment. The lower endpoint contributes \(M_p p_n\) for \(p<1/2\), and \(A p_n\log r_n\) at \(p=1/2\); the macroscopic saddle contributes \(A\Delta_n^{p-3/2}\). These are the moment numerators in Theorem 7.2. The A9 proof establishes the uniform statements for every coefficient tail \(q_\ell\sim A\ell^{-\beta}\), \(\beta>1\), and supplies explicit counterexamples to the unrestricted endpoint-only claim.
 
 Finally, in the balanced regime \(\lambda_n\asymp1\), the displayed two-term balance forces \(d_n^2=\log s_n+O(\log\log s_n)\). The saddlepoint rate expansion is then
 \[
@@ -305,7 +316,7 @@ hI(a+\Delta_n/h)=d_n^2/2+O(d_n^3/\sqrt h)
 \]
 and the tilted local CLT yields \(p_n\sim\phi(d_n)/s_n\). Substituting \(c=\sqrt{a/(2\pi)}\) gives the stated \(\lambda_n\) and transition location. \(\square\)
 
-**Literature boundary and novelty classification.** The competition between a collective Gaussian deviation and a one-big-jump contribution, including logarithmically displaced transition scales, is classical Nagaev/Rozovskii territory; it is not claimed here as a new general probability principle. Berger, Birkner and Yuan, *Collective vs. individual behaviour for sums of i.i.d. random variables: appearance of the one-big-jump phenomenon*, Annales de la Faculté des Sciences de Toulouse 33(5) (2024), 1413–1485, DOI [10.5802/afst.1802](https://doi.org/10.5802/afst.1802), treat integral and local deviations and conditional largest-summand behavior for i.i.d. sums in stable domains of attraction. Their setup is not the present one-heavy-terminal-component/Borel--Tanner convolution. The contribution claimed here is the exact Naples terminal-block specialization: its Borel--Tanner saddlepoint, the explicit \(A/B_*\) constant, the negative-side truncated-tail law, and the positive two-scale local conditional mixture. This is an author-level companion theorem; independent mathematical review and a bounded comparison against the precise local-convolution literature remain required. It does not increment the count of original Naples problems.
+**Literature boundary and novelty classification.** The competition between a collective Gaussian deviation and a one-big-jump contribution, including logarithmically displaced transition scales, is classical Nagaev/Rozovskii territory; it is not claimed here as a new general probability principle. Berger, Birkner and Yuan, *Collective vs. individual behaviour for sums of i.i.d. random variables: appearance of the one-big-jump phenomenon*, Annales de la Faculté des Sciences de Toulouse 33(5) (2024), 1413–1485, DOI [10.5802/afst.1802](https://doi.org/10.5802/afst.1802), treat integral and local deviations and conditional largest-summand behavior for i.i.d. sums in stable domains of attraction. Their setup is not the present one-heavy-terminal-component/Borel--Tanner convolution. The contribution claimed here is the exact Naples terminal-block specialization: its Borel--Tanner saddlepoint, the explicit \(A/B_*\) constant, the negative-side truncated-tail law, and the positive-side full-normalizer and moment asymptotics. The rare-endpoint conditional mixture is separately proved in A9's independent correction; the earlier unrestricted endpoint-law statement is corrected above. This is an author-level companion theorem; independent mathematical review and a bounded comparison against the precise local-convolution literature remain required. It does not increment the count of original Naples problems.
 
 
 ## 8. Typical word versus mean antichain size
@@ -323,8 +334,10 @@ At q=1 the numerical estimates tau=0.40352331036 and R=0.26953842151 from the sq
 
 The standard-library [rectangular checker](../sims/naples_rectangular79.py) independently enumerates every canonical nearest-free outcome and globally Pareto-filters budgets, with no reverse-threshold theorem in its literal side. For \(n\le5\), \(\max(n,1)\le m\le8\) it compares the complete sets of (minimal vector, actual final holes) against the fixed-word reduction, and weighted counts at \(q=0,1,2,3,7\) against (2). Local PASS: 70,684 exhaustive words, 78,131 minima, plus 2,000 seeded random words with up to 10 cars and up to 8 extra spots. Finite tests are diagnostics, not the proof.
 
-The new [moderate-deviation diagnostic](../sims/naples_moderate79.py) uses the exact integer square coefficients from naples_aggregate79.scalar_counts and Borel--Tanner log masses. Its \(q_\ell\) tail and \(\tau\) are numerically extrapolated, so it is explicitly not a proof or a certified interval. At \(h=5000\), \(d\approx3.502\), it reports \(\lambda\approx4.498\), observed \(L\le\Delta/2\) mass \(0.287\) versus the limiting endpoint prediction \(0.182\), observed \(|L-\Delta|\le2s\) mass \(0.744\) versus \(0.781\), and mean \(241\) versus leading prediction \(279\). The finite-size discrepancy, especially in the intermediate region, is retained rather than presented as a PASS.
+The [moderate-deviation diagnostic](../sims/naples_moderate79.py) uses the exact integer minimal-pair coefficients from the \(M\) component of \(\texttt{scalar\_counts}\) and Borel--Tanner log masses. Its \(q_\ell\) tail and \(\tau\) are numerically extrapolated, so it is diagnostic only, not a proof or certified interval. The script now also computes the A9 boundary ratio \(\eta_n=D_0/(B_*p_n)\); the earlier version incorrectly treated the \((C,E,M)\) return value of \(\texttt{scalar\_counts}\) as a single coefficient list and did not run.
 
-The reconstructed Lean 4.36.0-rc2 toolchain compiles [NaplesModerate79.lean](../sims/NaplesModerate79.lean). It checks the exact adjacent-degree Borel--Tanner coefficient ratio by cross multiplication; #print axioms reports only propext. This certificate does not formalize Lagrange inversion, the local CLT, the two-saddle decomposition, or the asymptotic theorem. The analytic proof remains a paper proof, and independent review is still required.
+At \(h=5000\), \(d\approx3.502\), \(\varepsilon=1/2\), it reports observed \(L\le\Delta/2\) mass \(0.286665\), \(\lambda\approx4.497838\), and \(\eta\approx0.648065\). The obsolete two-term endpoint estimate \(1/(1+\lambda)\approx0.181890\) is withdrawn. A three-component finite approximation including the bounded endpoint, boundary saddle, and macroscopic saddle gives endpoint fraction \((1+\eta)/(1+\eta+\lambda)\approx0.268157\), closer to the observed mass but not a theorem-level finite-size prediction. The observed \(|L-\Delta|\le2s\) mass \(0.744494\) versus the leading macro-only Gaussian estimate \(0.780886\) is also only diagnostic: that window intersects the boundary saddle and the finite-\(d\) macroscopic branch is truncated. The mean is \(241.412\) versus leading two-term estimate \(279.338\). No finite comparison is promoted to a PASS.
+
+The supplied Lean 4.36.0-rc2 standard-library-only toolchain compiles [NaplesModerate79.lean](../sims/NaplesModerate79.lean). The certificate proves the cross-multiplied adjacent-degree Borel--Tanner identity specialized to natural activity \(r\in\mathbb N\); #print axioms reports only propext. The previous generic \texttt{CommSemiring} version did not compile because that class is not available from the supplied \texttt{Std} import; no formal claim is made here for arbitrary real activity. The certificate does not formalize Lagrange inversion, the local CLT, the two-saddle decomposition, or the asymptotic theorem. The analytic proof remains a paper proof, and independent review is still required.
 
 Bounded literature comparison (2026-12-07): [Connecting k-Naples Parking Functions and Obstructed Parking Functions via Involutions, EJC 29(3) P3.8](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v29i3p8) studies rectangular streets for fixed \(k\) and contained \(k\)-Naples words; [Pullback parking functions, arXiv:2503.17256](https://arxiv.org/abs/2503.17256) includes rectangular \(k\)-Naples enumeration; Ferrari--Verciani [arXiv:2610.20267](https://arxiv.org/abs/2610.20267) asks the componentwise minimal \(\rho\)-strategy problem. The general Gaussian/one-big-jump competition and logarithmically displaced crossover are classical Nagaev/Rozovskii phenomena, not claimed as new here; Berger, Birkner and Yuan, [Collective vs. individual behaviour for sums of i.i.d. random variables](https://doi.org/10.5802/afst.1802), Ann. Fac. Sci. Toulouse 33(5) (2024), 1413--1485, treat local/integral deviations and conditional largest-summand behavior in a different i.i.d. heavy-tail setting. The present priority claim is restricted to the exact fixed-word terminal-antichain reduction, weighted aggregate minimal-pair formula, and the Naples-specific Borel--Tanner/terminal-block conditional constants and two-scale law. A precise local-convolution comparison and independent mathematical review remain open; this companion does not add an original-problem solution count.
