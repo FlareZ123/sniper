@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-geometric-grid-catropy-agent9"></a>
+
+### Geometric grid catropy — strict growth gap and equality classification
+
+A9 proves all finite signed-grid permuton catropies exist and equal iid trace entropy with uniform error d log(m+1)/m; an exponentially convergent renewal formula on positive masses yields real analyticity. For any connected noncomplete dependence graph, guarded equal-count trace switches force strict entropy gap from log growth, also uniformly over the closed simplex. The global grid supremum equals log growth iff a star row-column component has maximal growth; attained at positive masses iff all component maxima agree (sharp equality attained iff all components are equal-size stars). Each connected component has a positive optimizer. Countable finite-label-entropy grids have finite catropy; the L grid exhibits local enumeration at full growth but strictly smaller iid catropy. [Proof](../problems/geometric-grid-catropy/im-results/trace-entropy-agent9.md) `8735a99dec65fe660ae14e662738be66d55a06e0`; [Lean dependent-pair trace iff](../problems/geometric-grid-catropy/sims/TracePairs9.lean) `9215b0b3ca7814f5f7a43533e2c31b3a25ea30ae` three standard-only reports; [Python](../problems/geometric-grid-catropy/sims/check_catropy9.py) `3427ec05ac6079741f53431c3bda7217b6ee08f7` exact diagnostics PASS. Borga–Féray–Winkler [arXiv:2611.12104v1](https://arxiv.org/abs/2611.12104v1) Problem (8) grid clause; general LDP/singular questions remain open. Independent reviews, source scope and priority pending; no verified increment.
+
 <a name="entry-permuton-geometric-hall-agent9"></a>
 
 ### Exact supports of permutons — geometric Hall chains
