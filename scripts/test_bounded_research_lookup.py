@@ -114,6 +114,8 @@ class TestBoundedLookup(unittest.TestCase):
             pieces.append(result["text"])
             self.assertEqual(result["line_sha256"], hashlib.sha256(expected.encode()).hexdigest())
             self.assertEqual(result["line_characters"], len(expected))
+            self.assertEqual(result["line_ending"], "\n")
+            self.assertEqual(result["physical_line_sha256"], hashlib.sha256((expected + "\n").encode()).hexdigest())
             self.assertEqual(result["blob"], pin)
             self.assertLessEqual(len(result["text"]), 1200)
             offset = result["next_offset"]
@@ -159,6 +161,10 @@ class TestBoundedLookup(unittest.TestCase):
                                               offset=1, limit=1)["text"], "😀")
         self.assertEqual(bounded.record_page(self.repo, rev, source, 2, new_pin)["text"], "")
         self.assertEqual(bounded.record_page(self.repo, rev, source, 3, new_pin)["text"], "z")
+        for line, physical, ending in ((1, "a😀\r\n", "\r\n"), (2, "\r\n", "\r\n"), (3, "z", "")):
+            page = bounded.record_page(self.repo, rev, source, line, new_pin, limit=1)
+            self.assertEqual(page["line_ending"], ending)
+            self.assertEqual(page["physical_line_sha256"], hashlib.sha256(physical.encode()).hexdigest())
         for kwargs in ({"offset": -1}, {"offset": 3}, {"limit": 0}, {"limit": 2001}):
             with self.assertRaises(ValueError):
                 bounded.record_page(self.repo, rev, source, 1, new_pin, **kwargs)
