@@ -1,5 +1,17 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-modular-p-group-representation-divisibility-agent106"></a>
+
+### Modular p-group representation divisibility (Wang §3)
+
+**Complete affirmative author candidate.** [Preprint](https://arxiv.org/abs/1709.04829), printed pp.2,17–20, asks for quadratic lower p-divisibility of modular representation counts for noncyclic abelian p-groups. [A106 analytic proof](../problems/modular-p-group-representation-divisibility/im-results/fixed-space-agent106.md) `7266eda4a18255492ff5c9e1ea06ca267b784f35` covers every finite p-group of order d>=2, q=p^v: r=ceil(n/d), q^E divides the count, E=min_{r<=k<=n} ((k-r)(k-r+1)/2 + k ceil((d-1)(n-k)/d)); thus v_p>=v(d-1)^2 n^2/d^3-O(n) and Theta(n^2). Guaranteed fixed space, truncated Gaussian inversion, free-cover lift dimension; split local algebra companion. [Lean](../problems/modular-p-group-representation-divisibility/sims/FixedSpaceDivisibility.lean) six arithmetic declarations; [Python](../problems/modular-p-group-representation-divisibility/sims/check.py) 8,925 Gaussian identities and 29,700 endpoint cases; [C++](../problems/modular-p-group-representation-divisibility/sims/check.cpp) 28 exact small counts. Analytic module bridge. Final journal text not accessed; scoped priority search inconclusive; two nonauthor reviews pending. No verified increment.
+
+<a name="entry-homomorphism-p-rank-divisibility-agent106"></a>
+
+### Homomorphism p-rank divisibility (Wang (4.1))
+
+**Complete negative preprint author candidate.** [Source](https://arxiv.org/abs/1709.04829), printed p.21, eq.(4.1); [A106 proof](../problems/homomorphism-p-rank-divisibility/im-results/rank-counterexamples-agent106.md) `2621ef6d1fd6d058d7fabed25fd3a02825a575c2`. G=S_3 to C_3^r has one map but rank r; every fixed nontrivial finite p-group G with b nontrivial maps to C_p admits rank-one targets H=((Z/m)^p/diagonal) semidirect C_p with count 1+b m^(p-1) divisible by arbitrary p^a. In particular dihedral examples for C_2. Both inequalities separately false. Final journal/source and two nonauthor reviews pending; elementary counterexamples may be classical, priority HOLD. No verified increment.
+
 <a name="entry-independence-cubic-agent26"></a>
 
 ### Cubic quotient positivity and unimodality (Remark 4.4)

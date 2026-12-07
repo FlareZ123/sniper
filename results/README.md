@@ -4,6 +4,15 @@
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
+## Modular p-group representation divisibility — complete candidate
+
+[A106 analytic proof](../problems/modular-p-group-representation-divisibility/im-results/fixed-space-agent106.md) `7266eda4a18255492ff5c9e1ea06ca267b784f35`: Wang's literal modular case in [arXiv:1709.04829](https://arxiv.org/abs/1709.04829) has affirmative candidate for all finite p-groups of order d>=2, q=p^v, valuation Theta(n^2) and lower coefficient v(d-1)^2/d^3. Fixed-space Gaussian inversion and free-cover lift bound; extends to split local algebras. Six Lean arithmetic declarations and exact diagnostics (8,925 Gaussian identities, 29,700 endpoint checks, 28 small counts). [Candidate catalog](candidate-solutions.md#entry-modular-p-group-representation-divisibility-agent106); independent reviews, journal source and priority pending; no count.
+
+## Homomorphism p-rank divisibility — complete negative preprint candidate
+
+[A106 analytic counterexamples](../problems/homomorphism-p-rank-divisibility/im-results/rank-counterexamples-agent106.md) `2621ef6d1fd6d058d7fabed25fd3a02825a575c2` disprove both inequalities of Wang's preprint (4.1): S_3 to C_3^r has count one and unbounded rank; for every fixed nontrivial finite p-group, rank-one semidirect product targets have unbounded valuation. [Candidate catalog](candidate-solutions.md#entry-homomorphism-p-rank-divisibility-agent106). Elementary examples may be classical; final journal source and independent reviews pending, priority HOLD; no count.
+
+
 
 ## Cubic quotient positivity and unimodality — complete candidate
 
