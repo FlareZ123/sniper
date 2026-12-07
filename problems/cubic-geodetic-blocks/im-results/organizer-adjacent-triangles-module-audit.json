@@ -1,0 +1,26 @@
+{
+  "revision": "96dd1743ec252abc91a6cbd3fb9e56438742b7e7",
+  "modules": [
+    {
+      "source": "problems/cubic-geodetic-blocks/sims/CubicTriangle19.lean",
+      "blob": "fb5635edd0b99bd05777c55e0ea7befd95be9ab3"
+    },
+    {
+      "source": "problems/cubic-geodetic-blocks/sims/AdjacentTriangles19.lean",
+      "blob": "94e8e2ebd4c329c5cf030e519f3e3542070d82e3"
+    }
+  ],
+  "declarations": [
+    "CubicTriangle19.AdjPair.disjointJunction",
+    "CubicTriangle19.AdjPair.pairedJunction"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "expected_statements": {
+    "CubicTriangle19.AdjPair.disjointJunction": "∀ {V : Type} {G : CubicTriangle19.Geo V} (P : CubicTriangle19.AdjPair G) {x : V}, (G.d x P.a = G.d x P.b ∧ G.d x P.a = G.d x P.c) → (G.d x P.u = G.d x P.v ∧ G.d x P.u = G.d x P.w) → False",
+    "CubicTriangle19.AdjPair.pairedJunction": "∀ {V : Type} {G : CubicTriangle19.Geo V} (P : CubicTriangle19.AdjPair G) {e r : V}, (G.d e P.a = G.d e P.b ∧ G.d e P.a = G.d e P.c) → (G.d e P.u = G.d e P.v + 1 ∧ G.d e P.w = G.d e P.v + 1) → 3 ≤ G.d e P.a → G.adj e r → (G.d r P.a = G.d r P.b + 1 ∧ G.d r P.c = G.d r P.b + 1) → G.d r P.b + 1 = G.d e P.a → (G.d r P.u = G.d r P.v + 1 ∧ G.d r P.w = G.d r P.v + 1) ∧ G.d r P.b = G.d r P.v ∧ ∃ f, G.adj r f ∧ (G.d f P.u = G.d f P.v ∧ G.d f P.u = G.d f P.w) ∧ (G.d f P.a = G.d f P.b + 1 ∧ G.d f P.c = G.d f P.b + 1) ∧ G.d f P.u = G.d e P.a ∧ G.d f P.b + 1 = G.d r P.b"
+  }
+}
