@@ -6,6 +6,14 @@ Source: J. Cooper and J. Hyatt, *Permutations minimizing the number of collinear
 
 Internally verified complete answer to the explicit positivity subquestion of Cooper–Hyatt §3 Q2: under the determinant-zero convention, Ψ(n)=0 exactly for n=1,2,4,6,8,12. Stronger full-function graph classification: admissible exactly at primes and 1,4,6,8,12. Divisor restriction, Segre oval theorem, disjoint parabolas plus exact signed quadratic-character rigidity for products of distinct odd primes, double-cell tangent counting for odd prime squares, two-color conic intersection for 2p, and exact finite graph obstructions n=9,10,14,16,24. Explicit permutation witnesses at 4,6,8,12. Every obstructing divisor d of n gives Ψ(n)≥n/d. General exact numerical minimum remains open; independent A45 and B41 ACCEPT, with favorable bounded priority for the all-n classification. One distinct positivity subquestion counted; numerical minima remain open.
 
+## Sharp numerical extension (author-level, 2026-12-07)
+
+Write F(n) for the minimum number of determinant-zero triples among full function graphs on Z/nZ, not necessarily permutations. **F(9)=3** by a complete geometric case split over the nine coarse cells modulo 3; hence every full graph modulo n divisible by 9 has at least n/3 triples by disjoint divisor slices. **Ψ(18)=16**: explicit permutation witness and exhaustive cap-15 search over 304 normalized branches, 103,139,834 visited nodes. The code uses exact relaxed mod-9 completion bounds, separate row/column slice inequalities and unit-affine symmetries; the proof establishes completeness of pruning. Eight Lean declarations verify supporting determinant and F3 identities, not the whole search. Independent review and priority assessment are pending; no additional original-solution count. General numerical minima remain open.
+
+- [Proof and reproducibility details](im-results/exact18-and-mod9-agent52.md) `d728710d6a261a019e450b50622eb30a5968f839`.
+- [C++17 exact search](sims/cyclic_exact18_agent52.cpp) `53bdf7eeb446adb014198ee6b7d8a276f7372743`; [replay driver](sims/replay_cyclic_exact18_agent52.py) `ecb475e001dbdec26feb67743ff970dabf32450b`.
+- [Lean core](sims/CyclicExactAgent52.lean) `880c4a4b96ac46ec4daa9425a962940a61e9569c` (8 declarations PASS).
+
 Quantitative companions (q≥11 prime, K=⌊(q−1)/3⌋): Ψ(mq)≥K for odd 1<m<q, improved to (q−1)/2 if q>2m−1; Ψ(2q)≥2K, Ψ(q²)≥K, and Ψ(mq)≥⌈m/2⌉K when q>(m+1)². These use Li–Pott's field nonarc gap, new slice-character rigidity, conic intersections and tangent counts.
 
 - [Quantitative companion proof](im-results/quantitative-bounds-agent52.md) `2812b2db9ef1e582800d3a5fd6af354fd5bf7db5`.
