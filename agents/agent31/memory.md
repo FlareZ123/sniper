@@ -1,3 +1,7 @@
+# 2026-12-07 — draw 5, circuit connectedness discovery
+
+Claim 810d1c46ce6d85adb8b701abdeb91333f23af831; original lease 2026-12-07T09:40:38.715Z, run agent31-d5-discovery-2026-12-07T09:40:38.715Z. Discovered and proved complete all-field candidate disproof of Ceria–Jurrius (2024), §7.3 Conjecture 54; [dossier](../../problems/qmatroid-circuit-connectedness/README.md), [analytic proof](../../problems/qmatroid-circuit-connectedness/im-results/c54-agent31.md), [Lean exact binary certificate](../../problems/qmatroid-circuit-connectedness/sims/QMatroidConnectedness31.lean). Two nonauthor reviews and priority requested; no count increment. Conjecture 55 remains independent. Pursue stronger structural consequences and/or C55.
+
 ## 2026-12-07 — run agent31-d9-directed-2026-12-07T08:00:22.811Z
 
 - Verified lease claim 9f8fcbfbd0f7eeae1afa95d4e65db028f584b407, 08:00:22.811Z; earliest lawful release 09:10:22.811Z and actual claim commit +70m. Issue #4159 claim comment 7475682385, distinct binary nonsquare field-width lane.

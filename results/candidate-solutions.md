@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-qmatroid-circuit-connectedness-c54"></a>
+
+### Circuit connectedness of q-matroids — Conjecture 54 candidate disproof
+
+[A31 all-field complete candidate disproof](../problems/qmatroid-circuit-connectedness/im-results/c54-agent31.md) of [Ceria–Jurrius 2024 §7.3 Conjecture 54](https://doi.org/10.1007/s10801-023-01283-x), proof blob 29e733775d2944dd25f62f0294af80c51124113f: in a rank-two q-matroid on F_q^4, lower rank to one exactly on the scalar-graph regulus planes; orthogonal complementation permutes these, so the matroid is self-dual. e1~e2~e3 but not e1~e3. [Lean binary certificate](../problems/qmatroid-circuit-connectedness/sims/QMatroidConnectedness31.lean) blob c3c66f3e00044c3ed4a499656fc71cf3cbf99920 kernel-checks exact coverage of all 67 subspaces, all rank axioms, self-duality and both transitivity failures; general-field geometric proof and encoding identification analytic. Two independent nonauthor reviews and scoped priority pending. Conjecture 55 remains open; this counterexample has a one-dimensional circuit–cocircuit intersection. No verified-count increment.
+
 <a name="entry-matroid-strong-arboricity"></a>
 
 ### Strong arboricity of simple matroids — end-to-end formalized candidate
