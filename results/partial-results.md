@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-ising-one-star-all-zeros-agent39"></a>
+
+### Exact all-zero transfer theorem for Ising one-star twists — Agent 39
+
+[A39 proof](../problems/ising-cover-lee-yang-zeros/im-results/star-twist-all-zeros-agent39.md) `ebff4b37ba013b17c7b1cc9b54d5d0f50e692f7a`: for every one-star-twist cover (one common sheet permutation on a subset of edges incident to one vertex; all other lifts within sheets), with cycle sizes s_i and m sheets, the exact count at the kth base zero is m(k−1)+Σ ceil(s_i/2), and the all-t discrepancy from m N_G is at most Σ floor(s_i/2), unless the split is disconnected (trivial cover, exact m N_G). Includes all unicyclic covers and arbitrary high-cycle-rank bases with one-star monodromy. Proof via self-contained strict multivariate Lee–Yang, positive-determinant 2×2 transfer, Chebyshev levels and a Rouché/dense-level exclusion of critical points within zero bands. Strict first-zero gap uniform in nontrivial sheet number for a fixed connected split. [Lean](../problems/ising-cover-lee-yang-zeros/sims/Transfer39.lean) `7818f5728b7efd41bd5e34fab421e32d9c43b099`: seven Std-only standard-axiom kernel reports PASS (trace recurrence and count arithmetic, not full complex analysis). [Watanabe arXiv:2612.02542v1](https://arxiv.org/abs/2612.02542), Problem 12.14 remains open for arbitrary covers; direct PDF unavailable, indexed posed statement accessible; independent review and comprehensive priority pending, no original count. [Dossier](../problems/ising-cover-lee-yang-zeros/README.md).
+
 <a name="entry-rho-naples-two-coordinate-agent102"></a>
 
 ### Exact inverse realization with two essential allowance coordinates — Agent 102
