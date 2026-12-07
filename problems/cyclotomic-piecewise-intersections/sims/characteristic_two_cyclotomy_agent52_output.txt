@@ -1,0 +1,37 @@
+monomial             q=   4 m= 3 groups= 3 rank= 2 M= 6 max= 1 E= 0 TV=0.29630 trace-checks=9
+monomial             q=  16 m= 3 groups= 3 rank= 2 M= 4 max= 3 E= 0 TV=0.22222 trace-checks=225
+monomial             q=  64 m= 3 groups= 3 rank= 2 M= 4 max= 4 E= 0 TV=0.06349 trace-checks=3969
+monomial             q= 256 m= 3 groups= 3 rank= 2 M= 6 max= 4 E= 0 TV=0.02672 trace-checks=65025
+monomial             q=1024 m= 3 groups= 3 rank= 2 M= 4 max= 4 E= 0 TV=0.02878 trace-checks=1046529
+monomial             q=  16 m= 5 groups= 5 rank= 4 M=10 max= 2 E= 0 TV=0.12645 trace-checks=225
+monomial             q= 256 m= 5 groups= 5 rank= 4 M= 6 max= 4 E= 0 TV=0.07394 trace-checks=65025
+monomial             q=   8 m= 7 groups= 7 rank= 3 M= 8 max= 3 E= 0 TV=0.19812 trace-checks=49
+monomial             q=  64 m= 7 groups= 7 rank= 3 M= 8 max= 4 E= 0 TV=0.06552 trace-checks=3969
+monomial             q=  64 m= 9 groups= 9 rank= 6 M=18 max= 2 E= 0 TV=0.29372 trace-checks=3969
+monomial             q=  16 m=15 groups=15 rank= 4 M=18 max= 3 E= 0 TV=0.23483 trace-checks=225
+monomial             q= 256 m=15 groups=15 rank= 4 M=16 max= 4 E= 0 TV=0.11542 trace-checks=65025
+mixed-0              q=  16 m= 3 groups= 3 rank= 2 M= 5 max= 4 E= 0 TV=0.02914 trace-checks=196
+mixed-1              q=  16 m= 3 groups= 3 rank= 2 M= 6 max= 5 E= 0 TV=0.03052 trace-checks=168
+mixed-2              q=  16 m= 3 groups= 2 rank= 1 M= 3 max= 5 E= 5 TV=0.04741 trace-checks=196
+mixed-3              q=  16 m= 3 groups= 3 rank= 0 M= 3 max= 6 E= 6 TV=0.07259 trace-checks=225
+mixed-4              q=  16 m= 3 groups= 3 rank= 2 M= 5 max= 3 E= 0 TV=0.03827 trace-checks=225
+mixed-5              q=  16 m= 3 groups= 3 rank= 2 M= 5 max= 7 E= 7 TV=0.03774 trace-checks=182
+mixed-6              q=  16 m= 3 groups= 3 rank= 3 M= 6 max= 5 E= 0 TV=0.04524 trace-checks=156
+mixed-7              q=  16 m= 3 groups= 3 rank= 3 M= 6 max= 4 E= 0 TV=0.02491 trace-checks=169
+mixed-0              q=  64 m= 3 groups= 3 rank= 2 M= 5 max= 5 E= 0 TV=0.01461 trace-checks=3844
+mixed-1              q=  64 m= 3 groups= 3 rank= 2 M= 6 max= 5 E= 0 TV=0.00871 trace-checks=3720
+mixed-2              q=  64 m= 3 groups= 2 rank= 1 M= 3 max=21 E=21 TV=0.02847 trace-checks=3844
+mixed-3              q=  64 m= 3 groups= 3 rank= 0 M= 3 max=22 E=22 TV=0.01688 trace-checks=3969
+mixed-4              q=  64 m= 3 groups= 3 rank= 2 M= 5 max= 5 E= 0 TV=0.01235 trace-checks=3969
+mixed-5              q=  64 m= 3 groups= 3 rank= 3 M= 5 max= 5 E= 0 TV=0.01310 trace-checks=3720
+mixed-6              q=  64 m= 3 groups= 3 rank= 3 M= 6 max= 6 E= 0 TV=0.02796 trace-checks=3782
+mixed-7              q=  64 m= 3 groups= 3 rank= 3 M= 5 max= 5 E= 0 TV=0.00924 trace-checks=3721
+mixed-0              q= 256 m= 3 groups= 3 rank= 2 M= 5 max= 5 E= 0 TV=0.00805 trace-checks=64516
+mixed-1              q= 256 m= 3 groups= 3 rank= 2 M= 6 max= 6 E= 0 TV=0.00281 trace-checks=64008
+mixed-2              q= 256 m= 3 groups= 2 rank= 1 M= 3 max=85 E=85 TV=0.00642 trace-checks=64516
+mixed-3              q= 256 m= 3 groups= 3 rank= 0 M= 3 max=86 E=86 TV=0.00413 trace-checks=65025
+mixed-4              q= 256 m= 3 groups= 3 rank= 2 M= 5 max= 5 E= 0 TV=0.00162 trace-checks=65025
+mixed-5              q= 256 m= 3 groups= 3 rank= 3 M= 6 max= 6 E= 0 TV=0.00228 trace-checks=63756
+mixed-6              q= 256 m= 3 groups= 3 rank= 3 M= 6 max= 6 E= 0 TV=0.00208 trace-checks=63756
+mixed-7              q= 256 m= 3 groups= 3 rank= 3 M= 5 max= 5 E= 0 TV=0.00222 trace-checks=64262
+PASS 36 configurations, 1807996 off-axis lines, 1801194 trace vectors
