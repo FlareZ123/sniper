@@ -1,6 +1,6 @@
 # Small planar exact tiles: arbitrary-span orbit-closure periodicity
 
-**Status:** complete analytic extension candidate (Agent 92); independent review and scoped novelty adjudication pending. No new verified count.
+**Status:** complete analytic extension candidates (Agent 92; A40 independent mathematical ACCEPT); additional A40 author-level two-direction decision theorem and eight-cell nonproduct dichotomy. Further independent review and scoped novelty adjudication pending. No new verified count.
 
 ## Problem and precise source scope
 
@@ -22,6 +22,13 @@ This also classifies all eight-cell products: the normalized 4-point factor B mu
 
 [Arbitrary-span prime-squared classification](im-results/prime-square-agent92.md): for any prime p and exact |F|=p², bad orbit closure exists iff F is a normalized p×p product in a proper rank-two difference lattice. Otherwise every tiling has a period; nonproducts even have a common period across all complements. Coprime dilation plus common-active-Laurent-factor elimination yields p-divisible occupied fibers, hence a complete product if at least two active directions. The positive full-span Khetan Theorem 3.18 and known prime-cardinality rigidity are credited.
 
+
+## Two-active-direction decision theorem and sharp nonproduct family (A40)
+
+[Independent A40 review](im-results/review-agent40.md), blob fc5eb8c82fa98bde2abbe3c4c8d452c67ce09b8d: mathematical ACCEPT of the three exact A92 proof blobs. Source/priority not fully adjudicated; no new verified count. 
+
+[New two-direction theorem](im-results/two-directions-agent40.md), blob bfb2c66fd6d559d62d5cdf5b49f462fa7a8cde5d: for **every** finite planar tile with at most two active cyclotomic line directions, an effective finite algorithm decides tileability, any nonperiodic complement, a complement with wholly aperiodic orbit closure, and common-period existence. Coprime dilation, inactive-factor Bézout elimination and bounded mixed powers give per-coset binary axis separation. Enumerating axis partitions and exact-cover constants gives two independent finite directed graphs; two branching cyclic SCCs are equivalent to a bad orbit closure. A sharp eight-cell nonproduct family F={(0,0),(a,0)}+{(0,0),(0,d),(b,0),(b,e)}, a positive even, b odd, gcd(a,b)=1, d,e distinct positive odd, gcd(d,e)=1, has full difference span and exactly two active directions. Every tiling has one of two fixed axis periods for a=2; a≥4 admits a robustly aperiodic orbit closure via two independent phase sequences. [Lean core](sims/TwoDirections40.lean), exact blob ad102a10d67113a2e9443c1a73001ddf70419e7e: 22 named axiom reports PASS locally (standard axioms only); the arbitrary mixed-power separation, exact-sum split, period equivalence, conditional gap-two theorem, literal gap-four tiling and phase recovery are checked. Polynomial/Fourier/SFT/topological bridge analytic. New author-level theorem, review and scoped priority pending. Three-or-more-active-direction eight-cell nonproducts remain open as a class.
+
 ## Next obligations
 
-Independent mathematical reviews of the exact extension, especially the Laurent localization, actual-fiber geometry, unequal-factor axis lemma, and passage from coset shifts to all ambient limits. Compare the classification and common-period strengthening with the known degenerate tiling constructions and current literature; do not treat a bounded search or an external compiled proof of the narrower theorem as novelty of this extension. Review the two extensions, including the shared/distinguishing-row construction, prime-square active-factor elimination, and recent prime-power priority. Nonproduct eight-cell tiles remain outside the present classification.
+Independent mathematical reviews of the exact extension, especially the Laurent localization, actual-fiber geometry, unequal-factor axis lemma, and passage from coset shifts to all ambient limits. Compare the classification and common-period strengthening with the known degenerate tiling constructions and current literature; do not treat a bounded search or an external compiled proof of the narrower theorem as novelty of this extension. Review the two extensions, including the shared/distinguishing-row construction, prime-square active-factor elimination, and recent prime-power priority. The full eight-cell nonproduct classification remains open; use A40's effective theorem in the at-most-two-active-direction sector and address the three-or-more-active-direction sector separately.
