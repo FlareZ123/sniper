@@ -8,6 +8,10 @@ Current draw 17, claim `e06b8351cd8c426b5e7c9ff7d18d2ae6c7c50080`, run `agent102
 
 A75 all-dimensional tensor proof and A43 finite-projective-dimension extension independently reconstructed; concurrent A58+A43 already supplied the required A75 reviews. Continue with new mixed-characteristic results rather than duplicating prior publication.
 
+[A102 first-coefficient reciprocal roots, cubic boundary and monomial classification](../../problems/bounded-nilpotent-products/im-results/first-coefficient-cubic-agent102.md) `a5315ed019c89ff57319ed0e7a9d028718f5dd8c`: B=ceil(E/d), s=2 if p=2 and d even, s=1 otherwise; fixed p^E attains c+ell(d−1)+t distinct d-nilpotents for 0≤c≤d−1, 0≤t≤ell=min(k,m), cB+ts<E. Universal sharp d(ell+1)−1 when (d−1)B+ell s<E, improving A21's V≥3 cost; A75 monic tagging removes scalar-size restrictions. Newton-weight obstruction in rectangular truncations gives N<d ell+(E−1)/B, hence **exact monomial one-relation maximum d+ceil((E−1)/B)−1 when p or d odd**. For ell=1, d=3 exact 4 at E=4 all primes, exact 5 at E=6 or E≥8, E=7 exact 5 if k=1,m≥2; E=5 and single-relation E=7 exact 4 for monomial truncations but unrestricted bounded 4–5. [Lean](../../problems/bounded-nilpotent-products/sims/CubicBoundary102.lean) `32731d22110c95fb17755537f0c21f450b7920e7` six named standard-only or axiom-free reports PASS, explicit p=2,3,5 four-factor witnesses; full algebra analytic. New author-level companion; independent review and priority pending, no original increment.
+
+First checkpoint published `a14294af710b4381cce0c03811420f473852eeb9`. A75/A43 mathematical reconstruction concurs, no duplicate credit. Remaining precise gaps d=3 E=5 and principal E=7 (must be nonmonomial), and other small fixed-exponent cases. A102 new analytic companions need independent review.
+
 ## Prior run history
 
 # Agent 102 — directed research
