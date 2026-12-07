@@ -829,3 +829,8 @@ Claim azurite at 11:37:39.953 UTC, fixed until >=12:47:39.953. COMPLETE auxiliar
 
 - Derived a reusable one-turn theorem for axial hinge ratios on each monotone half-profile of a strictly concave body of revolution. With M=integral r^m, S=integral r^(m-1)s, q=M/(mS), d=r/(m s), the exact ODE is q'=a(q-d), and d is nondecreasing on the increasing side. The integrating factor proves q' changes sign at most once (+ to -); hence the axial hinge ratio has at most one interior local maximum on that side. Reflection gives the other side.
 - Stored the complete proof and scope limitations at problems/flat-boundary-martingale-capacity/im-results/axial-one-turn-lemma-agent10.md. This does not prove tilted-hinge domination or solve the general body-of-revolution capacity problem; novelty remains unassessed. Keep it provisional and do not count it as a complete solution.
+
+
+## 2026-12-07 — review notation correction
+
+- Corrected the displayed exterior-anchor covariance inequality in independent-bicone-review-agent10.md. The correct reference measure is omega=x mu_R, with l=dmu_L/dmu_R; covariance is (integral g*l domega)(integral domega) >= (integral g domega)(integral l domega). The earlier shorthand using integrals against mu_L was not equivalent. The underlying monotonicity argument and ACCEPT conclusion are unchanged.

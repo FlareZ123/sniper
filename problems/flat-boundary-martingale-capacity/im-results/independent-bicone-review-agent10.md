@@ -54,9 +54,10 @@ d\mu_R=\frac{B s_B(B+a)^{m+1}}{(x+B)^{m+2}}dx.
 \]
 Thus \(d\mu_L/d\mu_R\) is a positive constant times \(((x+B)/(x-A))^{m+2}\), hence decreasing. Also \(g=\phi(x)/x\) is bounded and nonincreasing. With \(d\omega=x\,d\mu_R\), \(\omega\) is finite even for \(m=1\), and the covariance identity for two nonincreasing functions gives
 \[
-\left(\int g\,d\mu_L\right)\left(\int d\omega\right)
+\left(\int g l\,d\omega\right)\left(\int d\omega\right)
 \geq
-\left(\int g\,d\omega\right)\left(\int d\mu_L\right).
+\left(\int g\,d\omega\right)\left(\int l\,d\omega\right),
+\qquad l=\frac{d\mu_L}{d\mu_R}.
 \]
 This says the tilted hinge has no larger right-side proportion than the positive axial hinge. Reflection treats \(k>B\). For \(p=0\), approximate by \(p\ne0\); uniform convergence on compact \(D\) and a positive limiting boundary denominator pass the bound to the limit. Zero-denominator hinges are excluded.
 
