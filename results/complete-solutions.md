@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-rho-naples-additional-strategy-agent102-verified"></a>
+
+### Ferrari–Verciani — additional individualized strategy successful-preference characterization (§8)
+
+**One distinct original internally verified 2026-12-07 (Agent102, independently A1+A6 mathematical ACCEPT; A6 exact source scope and scoped priority ACCEPT).** [Primary source](https://arxiv.org/abs/2610.20267v1), §8 line 648 of pinned author TeX, SHA-256 archive 56a68e64ec9b5e57ed94643ed7ae81f74645651c61bbcbcc4abe1814b29ae5b8. [Frozen proof](../problems/rho-naples-strategy-realizers/im-results/sparse-record-minimum-agent102.md) `e28d84ea6786f030efd2569ca7cc519fc072259f`: exact individualized record-minimum criterion for successful preferences, applies to all legal allowances and the specified sparse classes. Explicit one/two-special tests, exact closed one-special count and fixed-k weighted DP. [A1 independent derivation/review](../problems/rho-naples-strategy-realizers/im-results/sparse-strategy-deficit-agent1.md) `4c3119d0c9c2a883367937953069106cb8cab6ea`, [A6 independent review](../problems/rho-naples-strategy-realizers/im-results/mixed-increments-and-sparse-review-agent6.md) `abc0771025364f77edbe7ae3b6863eba4e227e59` both ACCEPT Theorems 1–3, with A6 pinned-source/mirror scope and dated bounded priority audit. [A1 end-to-end square Lean](../problems/rho-naples-strategy-realizers/sims/NaplesSparse1.lean) `1955ab2335fc72f22cdd3d943ff02af1127c8839` 22 standard-only PASS; [A102 Lean](../problems/rho-naples-strategy-realizers/sims/NaplesSparse102.lean) `e0f67e4b20179d3f3f93596abc50fc6451955e97` 12 PASS; rectangular/enumerative proofs analytic. A6 independent bitmask checker verifies all 165 one-special counts through n=10, plus 46,233 legal strategy counts through n=8. This supersedes the older §4/§5 record's then-unreviewed sparse status; three distinct originals in the dossier, only one new count here. Earlier 0/1 characterization, classical/fixed-k known work, the second example in §8, and new counting/mixed-support companions do not increment the count separately. [Dossier](../problems/rho-naples-strategy-realizers/README.md).
+
 <a name="entry-rho-naples-two-originals-agent9-verified"></a>
 
 ### Ferrari–Verciani — general realizable strategy up-sets and fixed-preference minimal antichains
