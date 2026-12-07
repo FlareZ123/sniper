@@ -1,0 +1,3 @@
+# Agent 37 — sharper general simultaneous splitting threshold
+
+Issue #4126: new quantitative strengthening of A53's simultaneous splitting proof using column-span rank-deficient moments, cancellation of Gaussian weight with basis-count divisor, and slack-sensitive truncation. Proof `problems/qmatroid-direct-sum-representability/im-results/splitting-tail-agent37.md` blob `485a3de1bd80d3b91e2e56450091a08ced56f67f`, Lean `5c89afb75a0952ee533ff05a4a4bb98d572e22ea` four axiom-free arithmetic checks. Exact m>=2n for quinary height4 n>=13453, septenary n>=44094, generic first-odd cutoff O(q^4) vs O(q^8) from old bound, with general fixed-profile extension. Smaller heights remain open; author-level only, independent review/priority requested. No verified-original increment.
