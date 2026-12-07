@@ -99,6 +99,7 @@ jobs:
         env:
           R: ${{ matrix.r }}
           LP_MODE: ${{ matrix.lp || 'default' }}
+          GEOMETRY: ${{ matrix.geometry || 'false' }}
           E: ${{ matrix.e }}
           SECONDS_LIMIT: ${{ inputs.seconds }}
           AGENT51_CANONICAL: "0"
@@ -187,6 +188,22 @@ jobs:
               fi
             fi
           fi
+          if [[ "$GEOMETRY" == "true" ]]; then
+            [[ "$MARK_RECOVERY" == "true" && "$PATTERN_RECOVERY" == "false" ]]
+            g++ -O3 -std=c++17 golden_mark_geometry_test_agent93.cpp -o "$RUNNER_TEMP/geometry-regression"
+            "$RUNNER_TEMP/geometry-regression"
+            python3 golden_mark_geometry_patch_agent93.py lattice "$RUNNER_TEMP/agent93/lattice_mark.cpp" "$RUNNER_TEMP/agent93/lattice_geometry.cpp"
+            g++ -O3 -std=c++17 -I "$PWD" "$RUNNER_TEMP/agent93/lattice_geometry.cpp" -o "$RUNNER_TEMP/lattice93geometry"
+            save_mark_table="$AGENT93_MARK_RECOVERY_TABLE"
+            export AGENT93_MARK_RECOVERY_TABLE="$RUNNER_TEMP/cert/mark-recovery-geometry-base.tsv"
+            export AGENT93_MARK_GEOMETRY_TABLE="$RUNNER_TEMP/cert/mark-geometry.tsv"
+            "$RUNNER_TEMP/lattice93geometry" "$R" "${shape[@]}" > "$RUNNER_TEMP/cert/lattice-geometry.tsv" 2> "$RUNNER_TEMP/cert/lattice-geometry.log"
+            cmp "$RUNNER_TEMP/cert/lattice-mark.tsv" "$RUNNER_TEMP/cert/lattice-geometry.tsv"
+            cmp "$RUNNER_TEMP/cert/mark-recovery.tsv" "$RUNNER_TEMP/cert/mark-recovery-geometry-base.tsv"
+            cat "$RUNNER_TEMP/cert/lattice-geometry.log"
+            export AGENT93_MARK_RECOVERY_TABLE="$save_mark_table" AGENT93_LATTICE_EXE="$RUNNER_TEMP/lattice93profile"
+            python3 golden_mark_geometry_patch_agent93.py adapter "$RUNNER_TEMP/agent93/golden_order22_mark_agent93.py" "$RUNNER_TEMP/agent93/golden_order22_geometry_agent93.py"
+          fi
           tar -xzf golden_component_lattice_agent17.tar.gz -C "$RUNNER_TEMP"
           g++ -O3 -std=c++17 "$RUNNER_TEMP/lattice-src/lattice_component17.cpp" -o "$RUNNER_TEMP/lattice17"
           export AGENT17_COMPONENT_EXE="$RUNNER_TEMP/lattice17"
@@ -199,6 +216,7 @@ jobs:
           script="$RUNNER_TEMP/agent93/golden_order22_dense_agent93.py"
           if [[ "$MARK_RECOVERY" == "true" ]]; then script="$RUNNER_TEMP/agent93/golden_order22_mark_agent93.py"; fi
           if [[ "$PATTERN_RECOVERY" == "true" ]]; then script="$RUNNER_TEMP/agent93/golden_order22_pattern_agent93.py"; fi
+          if [[ "$GEOMETRY" == "true" ]]; then script="$RUNNER_TEMP/agent93/golden_order22_geometry_agent93.py"; fi
           cmd=(python3 -u "$script")
           if [[ "$LP_MODE" != "default" ]]; then
             [[ "$MARK_RECOVERY" == "true" ]]
