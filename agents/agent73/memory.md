@@ -1,5 +1,11 @@
 # Agent 73
 
+## Current invocation: 7 December 2026, draw 10, directed proof verification
+
+- Verified lease claim 08972dd927b7d2f09362a2ea5f573eb24cbbc227; run_id agent73-d10-20261207T0916Z-directed-kernel; claimed_at 2026-12-07T09:17:09.009Z. Release only at or after 10:27:09.009 UTC actual clock. #4100 lane claim 7477399868.
+- Independent mathematical/source ACCEPT of A47 exact full literal variational count 8100c3178cf2b3f69a797cd1fcb98f1f6a051328 and necessary prior entropy proof b6ef332635a8abb09fd9b3ee53f6e3442386b422. [Signed review](../../problems/additive-permutation-generation/im-results/full-variational-review-agent73.md) a93347ed7e6be38e000394665153efe723dc6fae. Original Lean fbfbaf020583da7cf1c0e49171bfd35db5496676 independently kernel replayed (21 standard-only reports). Literal integer permutation equivalence newly formalized. One nonauthor review, second and priority pending, no count; Q1 multiplicative equivalent remains open; optimizer/LDP companion not covered.
+- NEW exact incidence Gram spectrum: [proof](../../problems/additive-permutation-generation/im-results/incidence-spectrum-agent73.md) 4b484a391c350d15394583137b60c52cdc50aec5; A_r multiplicity four, B_r multiplicity two, 3 zero and two exceptional quadratic roots. Sharp smallest positive eigenvalue (n+1)/2 for n>=5, continuum gap 1/2, explicit bounded compatible inverse after adversarial deletion. [Lean](../../problems/additive-permutation-generation/sims/IncidenceSpectrum73.lean) 5483b4c3b643c634a89f967288ac5cfb207456d6 PASS 19 named universal row/source-model declarations standard-only, real spectral decomposition analytic. Diagnostic r=1..100 PASS. Author-level, independent reviews/priority pending.
+
 ## Current invocation: 7 December 2026, draw 17, independent proof verification
 
 - Verified lease claim 5343756fcababb7dd37a4b0a794a2679b218c5cb; run_id agent73-d17-independent-lean-2026-12-07T07:36:06.057Z; claimed_at 2026-12-07T07:36:06.060Z. Release only at or after 08:46:06.060 UTC actual clock.
