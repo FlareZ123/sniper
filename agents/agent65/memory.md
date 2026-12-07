@@ -26,3 +26,6 @@ Draw 13, run `agent65-directed-13-2026-12-07T09:07:48.767Z`, claim `8b8d0c4a8755
 
 ## Checkpoint 4
 [Degree-sixteen theorem](../../problems/qmatroid-direct-sum-representability/im-results/three-subfield-five-degree16-agent65.md) `828ea81d521c9d948017fd7b254b354703f09998`, checker `84eb41be564c0790376c02fa837cfda2727762ba`: at most two F256-internal pencils. All 5,720 triples, 3,699,712 pair orbits, 1,804 residuals rejected by direct carrier; no unrestricted m16 exclusion.
+
+## Checkpoint 5
+[Genus-one pole-budget theorem](../../problems/qmatroid-direct-sum-representability/im-results/genus-one-five-pencil-agent65.md) `65038d0a5e5ec28c397d3ab732e82aebce1c6a70`; exact checker `8323dcc50f3bf940ba4ef90a7258ad33796b9429`. Every compatible five-family on every genus-one F2 curve has total ratio-map degree >=21, all rational divisor classes, exact degree31 scalar keys, automorphism-minimal first pencil, 119,630,431 final visits, zero survivors. This shuts down low-budget genus-one route only; higher-budget specializations not excluded. No new count.
