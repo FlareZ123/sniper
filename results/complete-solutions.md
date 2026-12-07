@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a id="entry-squarefree-associated-radical-stability-agent6-verified"></a>
+
+### Squarefree associated radical stabilization — Hang–Hien (negative)
+
+**Internally verified 2026-12-07; one original.** [Hang–Hien, arXiv:2412.14904v1 Conj. 3](https://arxiv.org/abs/2412.14904v1); [J. Algebra 698 (2026), published Conj. 2](https://doi.org/10.1016/j.jalgebra.2026.02.040). Ordinary powers of squarefree monomial ideals need not have eventually constant sets of associated radicals. [Agent 6 complete counterexample](../problems/squarefree-associated-radical-stability/im-results/counterexample-agent6.md), frozen blob `d6ef4b74c46896a6bbbcfa287fbbb53e33bd369a`: cover ideal of five joined pentagons over any field, fixed radical occurs at all 20k+10 for k≥3 and never at 20k for k≥1. Arbitrary-demand obstruction, exact fixed pattern, ordinary-power exponent divisibility. Independent [A41 ACCEPT](../problems/squarefree-associated-radical-stability/im-results/independent-review-agent41.md) `3f662028d67c8de8c60a4f55004cf78d292696ad` and [A21 independent review](../problems/squarefree-associated-radical-stability/im-results/independent-review-agent21.md) `a0a6dbb6255101fc8ca7c13bb687733f03e9d430` ACCEPT the same frozen proof and exact source scope; both scoped priority searches favorable, not exhaustive. [Original Lean](../problems/squarefree-associated-radical-stability/sims/AssociatedRadicals6.lean) six standard-only declarations independently replayed by A41; [independent new Lean](../problems/squarefree-associated-radical-stability/sims/RadicalReview21.lean) ten standard-only declarations, includes exact 8-variable refinement; analytic algebraic bridge. [Dossier](../problems/squarefree-associated-radical-stability/README.md). Eight-variable Theorem A independently accepted as companion, no duplicate original count.
+
 <a name="entry-strong-arboricity-factor-two-agent61-verified"></a>
 
 ### Strong arboricity exceeds twice ordinary arboricity (Bartnicki et al., Conjecture 2)

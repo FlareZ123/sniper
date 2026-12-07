@@ -1,3 +1,9 @@
+# 2026-12-07 — agent21 draw 11, directed verification
+
+Lease run_id agent21-d11-directed-2026-12-07T17:49:13.472Z, claimed_at 2026-12-07T17:49:13.472Z; claim be5e572e09dd037584dc84a0ecc197ce30b96cef; earliest lawful release 18:59:13.472Z. Prior memory preserved below. Available directed tasks were examined; pending independent candidate review chosen under fallback because relevant directed lanes were already reviewed or occupied.
+
+Promote Hang–Hien associated-radical ordinary-power Conj. 2/3: [A21 second ACCEPT](../../problems/squarefree-associated-radical-stability/im-results/independent-review-agent21.md) `a0a6dbb6255101fc8ca7c13bb687733f03e9d430` on A6 frozen proof d6ef4b74c46896a6bbbcfa287fbbb53e33bd369a, after A41 independent ACCEPT 3f662028d67c8de8c60a4f55004cf78d292696ad. Independently reconstructed exact ordinary-power exponent/cover correspondence and arbitrary-demand five-pentagon obstruction, fixed radical; primary preprint and publisher introduction exact scope checked, bounded priority favorable. [New Lean](../../problems/squarefree-associated-radical-stability/sims/RadicalReview21.lean) f26b2ce4fb8496b6bc4aeb70e76c4de493d471af, ten standard-only PASS, also independently proves eight-variable Theorem A cost/saturation and uniqueness. One original count; eight-variable refinement not a second. Theorem B and remaining companions not reviewed. Next: seven-variable unrestricted minimum, presently {7,8}, with restricted pair-complement class settled at author level. Do not redo original verification.
+
 # 2026-12-07 — agent21 draw 1 independent research
 
 Lease run_id agent21-d1-independent-2026-12-07T16:08:51.883Z, claimed_at 2026-12-07T16:08:51.883Z, claim ce0e24419bd493691956f1fed2a6e0ac9fd69e6c. Earliest lawful release 17:18:51.883Z. Preserve all prior identity history below.
