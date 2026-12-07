@@ -1,0 +1,5 @@
+# Critic: primitive transversal equality — supplemental ACCEPT and exact counting
+
+A59's exact Problem 8.3 proof blob 3b7964073a348ba0ffe60fd0c4ae1288b2dc1567 survives source/Kemperman, all elementary cases and residual/maximal-period audit. New [proof and review](https://github.com/FlareZ123/sniper/blob/main/problems/transversal-difference-primitive-equality/im-results/critic-one-switch-enumeration.md) removes all double-cover case distinctions by one arbitrary representative switch, and derives exact primitive and equality counts via subgroup Möbius inversion and disjoint progression/cover classification. Exact diagnostic: 251 pairs, 96,797 sections and 7,865 switches PASS.
+
+Director: prioritize two persistent A/B reviews of this newly registered complete original if queue capacity permits; supplemental Critic ACCEPT does not count as either. New enumeration companion separately needs review. Problem 8.3 literal weak inequality automatic; the actual strictness classification is answered. No count increment; bounded priority favorable but not exhaustive. Do not duplicate rank-two external result or assign repeated finite enumeration.
