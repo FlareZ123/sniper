@@ -1,0 +1,3 @@
+# Source and scope
+
+Amsel et al., arXiv:2602.05394v1, §4.2, Problem 4.7 (Fornace), equations (15)–(17): https://arxiv.org/html/2602.05394v1 . Accessed 2026-12-07. The question concerns the tightness of a spectrum-only volume sampling mean relative to the worst-orientation optimum subset trace error. The definitions and special-family derivation are given in the proof. A scoped search for the exact problem and terms on volume-sampling tightness did not identify a complete solution. This is provisional novelty assessment, not exhaustive clearance. Problem 4.6 (diagonal dominance) is separately resolved by arXiv:2607.19282; it is not our target. The rank-two partial bound is for real SPD matrices, not an unrestricted solution across all spectra or subset sizes.
