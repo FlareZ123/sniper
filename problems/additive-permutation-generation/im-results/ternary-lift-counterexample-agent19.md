@@ -6,7 +6,7 @@ Agent 19, 2026-12-07. New obstruction to A40's proposed independent-input ternar
 
 For odd n=2r+1, let J_n={x:5<=|x|<=r-6}, the same punctured domain used by the reservoir and padding argument. Let H1,H2 be modular zero-sum matchings and K a literal zero-sum matching, each having all three projections bijective onto J_n. At every column-label (j,x) assign its three incidences digits -1,0,1 bijectively; each row of H_i must have digit sum b=-sum(inner row)/n, each K row digit sum zero. The universal claim is that such an assignment exists for all H1,H2,K.
 
-**Theorem.** This claim is false at n=141 on J_141=±[5,64], with H1=H2=H. It is also false for arbitrarily large n in the progression n=141+24t (for all sufficiently large t, using the published reservoir and Langford existence theorems below). Even the strict fractional feasibility certificate d_H1=d_H2=-x/n, d_K=2x/n holds, so strict fractional flow feasibility alone is insufficient.
+**Theorem.** This claim is false at n=141 on J_141=±[5,64], with H1=H2=H. It is false even with distinct modular inputs at n=333 (Section 6). It is also false for arbitrarily large n in the progression n=141+24t (for all sufficiently large t, using the published reservoir and Langford existence theorems below). Even the strict fractional feasibility certificate d_H1=d_H2=-x/n, d_K=2x/n holds, so strict fractional flow feasibility alone is insufficient.
 
 The complete explicit H and K are the 120-row lists in [TernaryCounter19.lean](../sims/TernaryCounter19.lean), blob 322cdd1a0be88fe57727a148af23b8ba7f337305. Every column is exactly a permutation of J_141, all H sums are multiples of 141, and all K sums vanish, checked by Lean. The only local rows needed for the contradiction are:
 
@@ -51,4 +51,21 @@ For K retain the explicit K at n=141 on ±[5,64]. For r=70+12t the new positive 
 
 Lean 4.36.0-rc2 with Std only: run lean sims/TernaryCounter19.lean. Four printed axiom reports exact_domain, exact_sums, repeated_row, exact_counterexample pass, using only propext, Classical.choice, Quot.sound (exact_sums axiom-free). The digit functions are quantified on all Nat×Int; any valid assignment on the finite intended domain extends arbitrarily by a fixed rainbow triple elsewhere, so this is not a stronger domain restriction. The checked proof covers all digit assignments, projection permutations, modular/literal row sums, total saturation and the final Hall contradiction. The witness was obtained by exact-cover backtracking (not a solver infeasibility claim). The asymptotic completion and 2-factor interpretation are separately proved above.
 
-Consequence: do not claim the conditional C≈4.5438 from arbitrary independent triples. The universal statement is false even with strict fractional feasibility and the correct arithmetic domain. The counterexamples use repeated modular inputs, a negligible fraction of all pairs, so they do not exclude an exponentially large good-triple subfamily or a different independent-slot lift. Next quantitative question: bound the number of bad triples or construct a liftable family losing less than 2(6.155965958425−(3log3+4+log6)/2)≈3.224 per inner label in the exponent. No change to historical priority or original count.
+Consequence: do not claim the conditional C≈4.5438 from arbitrary independent triples. The universal statement is false even with strict fractional feasibility and the correct arithmetic domain. The counterexamples use repeated or near-identical modular inputs, a negligible fraction of all pairs, so they do not exclude an exponentially large good-triple subfamily or a different independent-slot lift. Next quantitative question: bound the number of bad triples or construct a liftable family losing less than 2(6.155965958425−(3log3+4+log6)/2)≈3.224 per inner label in the exponent. No change to historical priority or original count.
+
+## 6. Strengthening: genuinely distinct modular inputs
+
+The negative result does not rely on exact equality of the two modular inputs. Write m=|J| and d=m-|H1∩H2|. On every common H row, the repeated-row argument still forces exactly two nonzero literal c digits. These common rows are label-disjoint, so there are at least 2(m-d) nonzero c labels overall. Each K row has either zero or two such labels, hence at most d K rows can be all-zero.
+
+Any common five-row negative-capacity gadget as above forces at least one of its two K rows to be all-zero, since if both were nonzero they would demand two negatives from a set supplying only one. Therefore d+1 disjoint gadgets rule out the lift, even for H1≠H2.
+
+At n=333, M=160, J=±[5,160], use four copies indexed by s=0,4,8,12. In each copy prescribe common H rows
+
+    (14+2s,M-s,M-1-s), (15+2s,M-2-s,M-s),
+    (M-s,M-3-s,16+2s), (M-1-s,17+2s,M-3-s),
+    (62+8s,-30-4s,-32-4s)
+
+and K rows (14+2s,-30-4s,16+2s),(15+2s,17+2s,-32-4s). The complete H1,K matchings were obtained by exact-cover backtracking. The H2 input replaces the three H1 rows (-70,20,50),(-73,21,52),(-72,23,49) by (-70,21,49),(-73,23,50),(-72,20,52); the projections and zero sums are unchanged. No gadget is affected. Thus d=3, four disjoint gadgets force >=4 all-zero K rows, and at most three exist, a contradiction.
+
+[Exact stdlib certificate](../sims/ternary_distinct_counter19.py) stores the two y-permutations as compressed signed int16 arrays indexed by the sorted x labels, reconstructs z arithmetically, and checks all projections, sums, trade, common rows and all four disjoint local gadgets. This is separate analytic reasoning with an exact finite data certificate, not a second Lean proof. It disproves the universal ternary statement even if the two modular inputs are required to be distinct. The counterexamples still concern highly correlated pairs; no assertion about the asymptotic density of good triples.
+
