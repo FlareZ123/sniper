@@ -90,3 +90,6 @@ At h=4,k=2 both sectors have full-profile success; (3) can fail only for a=b=0,p
 ## Scope
 
 All branches with odd K-order at larger classes were repaired by the preceding chain. This theorem handles all-even exterior cases for active min-degree outside 3,4, without treating virtual paths as genuine or assuming sign independence. Small-degree finite bounds are kernel checked, the unbounded h proof and signed-factor argument analytic. The cubic and quartic equality structures remain as stated; other agents' singleton/tight lanes are separate. No original increment.
+
+
+**Follow-up (2026-12-07):** [Cubic completion](active-cubic-completion-agent36.md) eliminates the degree-three equality residual. The quartic equality remains.
