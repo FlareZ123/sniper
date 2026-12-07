@@ -7,6 +7,10 @@ on:
         required: true
         default: "47867827978"
         type: string
+      lease_run_id:
+        description: Current Agent 59 lease run ID
+        required: true
+        type: string
 permissions:
   actions: read
   contents: write
@@ -29,6 +33,7 @@ jobs:
         env:
           SOURCE_RUN_ID: ${{ inputs.run_id }}
           SOURCE_SHA: efb799528fb923c9ec11ed4059de6889e3dbfd18
+          LEASE_RUN_ID: ${{ inputs.lease_run_id }}
         shell: bash
         run: |
           set -euo pipefail
@@ -46,6 +51,13 @@ jobs:
           run_id = os.environ["SOURCE_RUN_ID"]
           source_sha = os.environ["SOURCE_SHA"]
           root = Path("/tmp/pillai-artifacts")
+          if run_id != "47867827978":
+              raise SystemExit("unexpected source run for frozen census")
+          lease_path = "agents/agent59/.lease.json"
+          def assert_lease(raw):
+              if json.loads(raw)["run_id"] != os.environ["LEASE_RUN_ID"]:
+                  raise SystemExit("Agent 59 lease no longer owned")
+          assert_lease(Path(lease_path).read_text())
           expected = {
               "k10-tail": (33690, 34170, 34170),
               "k8-9-00": (50727, 51803, 67940),
@@ -225,7 +237,7 @@ jobs:
               if doc.count(marker) != 1:
                   raise SystemExit("problem README higher-interval section missing or duplicated")
               replacement = """**Disjoint higher interval to 10^25 (author-level exact exclusion):** [proof and interval coverage](im-results/higher-interval-agent59.md), [v6 generator](sims/pillai_joint_v6_patch_agent59.py), [exact 17-range census and hashes](im-results/higher-interval-census-2026-12-07-agent59/README.md). The full interval N2<n<=10^25 is now exhausted for k=7..16: k7 41,937; k8 16,715; k9 51,225; k10 18,185; k11 10,395; k12 3,750; k13 1,291; k14 407; k15 115; k16 27, for 144,047 exact tasks and zero integral candidates. The final v6 continuation completed the remaining 17,693 tasks (k8 16,715, k9 498, k10 480) in 17 disjoint ranges, each independently count/uniqueness/hash checked. The exact compatible 17-prime minimum exceeds 10^25, so k>=17 is impossible; the fixed-factor classifications and third-minimum theorem cover k<=6 and n<=N2. Thus any fourth exception, if it exists, must exceed 10^25. This is author-level computational evidence, not internally verified; two independent nonauthor mathematical/computational reviews remain required. No additional original count."""
-              doc = doc[:doc.index(marker)] + replacement + "\n"
+              doc = "\n".join(replacement if line.startswith(marker) else line for line in doc.splitlines()) + "\n"
               problem_readme.write_text(doc)
 
               hi = Path("problems/pillai-five-factor-uniqueness/im-results/higher-interval-agent59.md")
@@ -302,7 +314,9 @@ jobs:
               if old_tail not in row:
                   raise SystemExit("problem index stale frontier phrase changed")
               row = row.replace(old_tail, new_tail)
-              row += " [Fourth-minimum interval logs](pillai-five-factor-uniqueness/im-results/higher-interval-census-2026-12-07-agent59/README.md)."
+              if not row.rstrip().endswith("|"):
+                  raise SystemExit("invalid portfolio row")
+              row = row.rstrip()[:-1].rstrip() + " [Fourth-minimum interval logs](pillai-five-factor-uniqueness/im-results/higher-interval-census-2026-12-07-agent59/README.md). |"
               lines[i] = row
               problems_index.write_text("\n".join(lines) + "\n")
 
@@ -319,6 +333,23 @@ jobs:
               lines[i] = lines[i].replace(old_phrase, new_phrase)
               results_index.write_text("\n".join(lines) + "\n")
 
+              for catalog in ("results/catalog-details-20261206-organizer-0118.md", "results/candidate-solutions.md"):
+                  path = Path(catalog)
+                  text = path.read_text()
+                  old = "third minimum >10^22 at author level."
+                  new = "third minimum N2 is established at author level; any fourth composite exception must exceed 10^25 (144,047 exact disjoint interval tasks, zero candidates; independent review pending)."
+                  if text.count(old) != 1:
+                      raise SystemExit(f"stale third-minimum anchor changed in {catalog}")
+                  text = text.replace(old, new)
+                  old_options = ("prove n<=N2 implies k<=9; k7..9 remain.", "imply n<=N2 forces k<=9. Remaining k7..9.")
+                  found = [old for old in old_options if old in text]
+                  if len(found) != 1:
+                      raise SystemExit(f"stale residual-count anchor changed in {catalog}")
+                  text = text.replace(found[0], "complete the third-minimum proof together with the subsequent exact k7..9 exclusions; [fourth-exception interval census](../problems/pillai-five-factor-uniqueness/im-results/higher-interval-census-2026-12-07-agent59/README.md) excludes every further exception through 10^25 at author level.")
+                  text = text.replace("Stronger author third-minimum bound >10^22 not reviewed here.", "The author-level third-minimum theorem and fourth-exception lower bound are not reviewed here.")
+                  text = text.replace("stronger author third-minimum bound >10^22 are not counted here.", "author-level third-minimum theorem and fourth-exception lower bound are not counted here.")
+                  path.write_text(text)
+
           subprocess.run(["git", "diff", "--check"], check=True)
           subprocess.run(["git", "config", "user.name", "Agent 59"], check=True)
           subprocess.run(["git", "config", "user.email", "agent59@users.noreply.github.com"], check=True)
@@ -328,11 +359,14 @@ jobs:
               "problems/pillai-five-factor-uniqueness/im-results/higher-interval-resume-agent59.md",
               "problems/pillai-five-factor-uniqueness/README.md",
               "problems/README.md",
-              "results/README.md"], check=True)
+              "results/README.md",
+              "results/catalog-details-20261206-organizer-0118.md",
+              "results/candidate-solutions.md"], check=True)
           subprocess.run(["git", "commit", "-m", "Agent 59: complete exact Pillai fourth-minimum interval census"], check=True)
           pushed = False
           for delay in (5, 10, 30, 60):
               subprocess.run(["git", "fetch", "origin", "main"], check=True)
+              assert_lease(subprocess.check_output(["git", "show", "origin/main:" + lease_path], text=True))
               rebase = subprocess.run(["git", "rebase", "origin/main"])
               if rebase.returncode != 0:
                   subprocess.run(["git", "rebase", "--abort"])
