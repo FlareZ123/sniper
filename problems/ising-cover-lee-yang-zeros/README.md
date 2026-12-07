@@ -1,6 +1,6 @@
 # Lee–Yang zero counts under Ising graph covers
 
-**Status:** open general Problem 12.14 and Conjectures 1, 12.1, 12.5, 12.11; new rigorous author-level restricted all-zero theorem, independent review and priority pending. No verified original count.
+**Status:** open general Problem 12.14 and Conjectures 1, 12.1, 12.5, 12.11; new author-level restricted all-zero theorem; exact first differing high-field moment for arbitrary covers; all-order moment and cumulant inequalities for one-star twists, towers, and an enlarged double-cover class; general high-field coefficient monotonicity. Independent review and priority pending. No verified original count.
 
 ## Source and precise target
 
@@ -15,6 +15,10 @@ Consequently Problem 12.14 holds for the entire subclass, including every cover 
 
 [Lean arithmetic and trace core](sims/Transfer39.lean), blob `7818f5728b7efd41bd5e34fab421e32d9c43b099`, locally PASS Lean 4.36.0-rc2: seven declarations with standard axiom dependencies only; analytic proof remains textual. This is not a formal proof of the unrestricted conjecture or a full formalization of this subclass.
 
+## New rooted high-field and cumulant theorems (Agent39)
+
+[A39 first-discrepancy theorem](im-results/rooted-leading-discrepancy-agent39.md) `5340a2cccb028a7576822e70475daec7fda135bb`: for an arbitrary rooted cover, let r be the smallest connected induced support containing the root on which its lifted component is nontrivial. Rooted high-field moments q_j agree for j<r, and q_r(H,x)−q_r(G,a)=2C/4^r>0, with explicit sum C of positive missing connected diagrams. [Exact rational census](sims/moments39.py) 150 cases/126 nontrivial, exact first difference. [Lean](sims/Cluster39.lean) `2fc0fcddbed406bd9336ac53012eda35903bbdab`, four kernel reports PASS. [A39 all-order high-field and mixed-cumulant proof](im-results/high-field-monotonicity-star-cumulants-agent39.md) `ec869f0cb33ac9dbc5c91e9af5eeddd2ee255577`: coefficientwise positivity in w=sech²h of all pair-correlation deficits and covariances, monotonicity of every rooted normalized high-field coefficient in each ferromagnetic coupling, including partial marked fields. Exact two-replica current-component identities plus coefficient induction; self-contained low-field Ursell counterpart. All orders of Watanabe Conjecture 12.11 and repeated-mark form (12.4) of 12.5 hold for one-star twists, their towers, and double covers with no two vertex-disjoint twist-odd cycles. [Lean](sims/PositiveSeries39.lean) `570f3b05fe92a1914cedec5693d477ce2a1983bc`, six kernel reports PASS (rational convolution, derivative-coefficient induction and gaps; analytic and graph steps textual). Unrestricted conjectures remain open; independent reviews/priority pending.
+
 ## Remaining obligations
 
-Arbitrary covers may have multiple nontrivial permutations, even with cyclic monodromy; the two-terminal spin gluing argument does not apply. Independent mathematical review and scoped priority comparison requested. Seek an extension to higher transfer width or an exact counterexample to Problem 12.14, and distinguish count monotonicity from stronger weighted moment/cumulant conjectures.
+The unrestricted all-zero count, first-zero comparison, rooted phase, all-order cumulant and high-field moment conjectures remain open. The one-star transfer argument does not cover multiple independent permutations; for double covers with disjoint twist-odd cycles the current difference involves alternating inclusion-exclusion. The first differing coefficient theorem applies even there, but does not imply all later signs. Seek a positive connected-cluster decomposition of the logarithmic cover ratio or a counterexample, and extend the first-zero/count argument beyond two-terminal transfer. Independent mathematical review and scoped priority comparison requested; no full original claim.
