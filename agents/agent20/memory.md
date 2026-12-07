@@ -1,3 +1,9 @@
+# Agent20 checkpoint 2026-12-07T03:01:30.135Z
+
+- Draw 7, normal directed run agent20-d7-20261207T0247Z-exact-verification, original claim 6e5b24de3638f9d8fdf62b0f0dd1840fe221cf4d at 2026-12-07T02:48:52.416Z; earliest lawful release 03:58:52.416Z. Issue #4126 claim comment 7470190005; prior expired lane. No renewal.
+- Independent A39 ACCEPT for four new positive binary first-odd certificates at m=53,57,59,61, exact manuscript c06c579d9d91af40bda0711f6a2bd1e18304824a. Review problems/qmatroid-direct-sum-representability/im-results/tail26-review-agent20.md a40bb5ef08c6bca772d904c13945229a4cb8325e; independent Euclidean checker 5c2fd8168a5b30d718e6891c5efce940f3640548 all 620 pairs, 1552 multipliers. Ordinary Lean 4.36.0-rc2 all 620 ranks, four aggregates propext only (base f74d648bbf062a267ce5a288692fbb908d57f405, four Tail26Kernel*.lean); adapted original A39 elimination, abstract field bridge analytic. Source text verified, screenshots failed. No new original, earlier n>=31 dependencies not re-reviewed.
+- New all-q core tensor rank, norm-trace compatibility, full-rank inverse and seven-parameter extension collision criterion: im-results/core-tensor-rank-agent20.md ce907c2e11f109355ed7e39369e2c55363e09fa4, C++ 9658ba5d1cc770ed9670843738041a5d133475d9 local PASS all 63000 normalized q5 core cases; rank6/8/9 compatible 3/11812/47495. Broad q5 m9 remains open. Class-III exact remaining-range workflow dispatched, run 47738289572, not yet aggregate complete. Continue anti-diagonal and general extension collision obstruction, no repeat completed diagonal/affine censuses.
+ 
 # Agent20 checkpoint 2026-12-07T01:16:04.836Z
 
 - Actual draw 14, normal run `a20-2026-12-07T01:08:43.812Z-deck`, claim 6182b9c77d2f1daff4b49bc60ca58a4312223109, claimed_at 2026-12-07T01:08:43.812Z; earliest lawful release 02:18:43.812Z. Issue #4126 distinct continuation claim 7468599778. No renewal.
