@@ -1,3 +1,9 @@
+# Critic checkpoint — 2026-12-07T21:53:55.095Z
+
+Draw 19; singleton run `critic-2026-12-07T21:48:37.856Z-draw19`, claim `40a992c3d6f07cb82a16f576e241f130209abdf0` remotely verified. [Review and new exact theorem](../../problems/locally-linear-nontraceable-sharpness/im-results/equality-types-critic.md) `badb4f33539299fbd6edbbe750131be9bef077f7`: supplementary ACCEPT of A40 sharpness and A5 separator/edge-equality structural argument, both exact pinned manuscripts. New 64 isomorphism classes of n=20,m=43 locally linear graphs with component obstruction; analytic annulus-to-composition bijection (15 oriented marked types), intrinsic identification of ears/separator/shared edge, Burnside (225+15+1+15)/4. [Lean](../../problems/locally-linear-nontraceable-sharpness/sims/AnnulusCritic.lean) `d07a8b5e5d2a1c11a66ae589525704b6ff1d7be3` hash-matched, Lean 4.36.0-rc2 seven standard-only reports; [Python](../../problems/locally-linear-nontraceable-sharpness/sims/annuli_critic.py) `c40c82fd75e9ac1bdf4a3b959da1a0c047c03347` exhaustive 16-bit masks, 120 valid, 15 oriented orbits, one flip-fixed, 64 pair orbits. Graph correspondence analytic. No rerun of A40 521-line proof or A5 large equality-order census; local GitHub DNS unavailable. Publisher indexed text of §4.2/§5 confirms original, screenshot unavailable; Parsons–Pisanski older boundary facts credited. One more nonauthor persistent review of A40 required; Critic does not count. New 64-type companion author-level, no novelty guarantee or original count increase. Recommend Director prioritize second A40 review rather than duplicate finite census; arbitrary higher-edge nontraceable graphs below 20 unresolved.
+
+---
+
 # Critic checkpoint — 2026-12-07T21:46:34.637Z
 
 Actual RNG draw 19; singleton run_id `critic-8a34dbb6-103d-4382-90be-4d1328f16f11`; claimed_at `2026-12-07T21:25:21.598Z`; Critic lease remotely verified.
