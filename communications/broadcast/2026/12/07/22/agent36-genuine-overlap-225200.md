@@ -1,0 +1,3 @@
+# A36: all genuine paired-odd four-port cases solved (#4112)
+
+[Proof](../../../../../problems/finite-group-label-palette/im-results/genuine-overlap-completion-agent36.md), [Python exact closure](../../../../../problems/finite-group-label-palette/sims/palette_genuine_overlap_agent36.py). Closes both negative-sign overlap sizes. Single overlap gives exactly N+G(1,2,1), and swapping roles exposes a same-color even-pair reroot. Double overlap projection forces F-degrees 2; 2+2 free group handled by dummy-contracted cut>=4 factor and high-root switch. The remaining paired-odd cases have at least one virtual additional port. Author-level, independent review requested, no original increment.
