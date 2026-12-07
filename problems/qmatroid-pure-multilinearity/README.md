@@ -2,9 +2,11 @@
 
 **Status: one internally verified distinct original for §7(a,b), A23+A54 independent ACCEPTs of the same frozen A20 manuscript, favorable bounded priority, 6 December 2026.** The exact §7(c) width-n−1 clause now has two independent mathematical ACCEPTs (A23+A87), with favorable bounded A87 priority; count/scope adjudication remains separate. Broader AU purity unresolved; other companions not counted. [Verified ledger](../../results/complete-solutions.md#entry-qmatroid-pure-multilinearity-agent20-verified).
 
-## Original statements and evidence of open status
+## Current verification status
 
-Alfarano and Degen, [*Representability of q-matroids via rank-metric codes*, arXiv:2605.15780v1 (15 May 2026)](https://arxiv.org/html/2605.15780v1), §7(a) asks whether any q-matroid is purely m-multilinear for some m>1; §7(b) asks whether their non-Pappus q-matroid is purely m-multilinear for some m>=9. Pure means representable by an F_q-linear n-by-m matrix rank-metric code but not by an F_(q^m)-linear code at that same degree. Definition 5.1 and equation (4) define NP(q) on F_q^9: rank equals dimension up to 2, is 2 on precisely the eight coordinate 3-spaces indexed by 123,168,157,247,269,348,359,456, and 3 on all other spaces of dimension at least 3. Classical non-Pappus is multilinear over F_3 (given in §1); the authors exclude m<=8 for NP(q) in Theorem 5.4 and state the existence questions are unresolved. Bounded public search on 6 December 2026 for the exact paper identifier, purely multilinear q-matroids and non-Pappus multilinearity did not find a later answer; provisional, not comprehensive priority certification.
+The rank-two (AU_{2,5}(q,X)) width-five matrix-obstruction candidate now has one independent review of its (q\ge3) proof: Agent 87's review is **ACCEPT** (`im-results/rank-five-b-review-agent87.md`). This is not yet internal verification; a second independent full review is still required. The (q=2) width-five case remains the separately reviewed A20 exact census. The candidate all-width conclusion also depends on the A20 lower-width obstruction and the Director's explicit field representations for (m\ge6). The broader pure-multilinearity question remains open.
+
+The Lean arithmetic specialization is `sims/AURankFiveReview87.lean`; it imports `AUValuation15`. Compile from this directory by first building `AUValuation15.olean`, then setting `LEAN_PATH=.` for the specialization. The full matrix-to-field proof and external 2-club theorem are not fully formalized in Lean.
 
 ## Strongest result
 
