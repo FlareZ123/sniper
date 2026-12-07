@@ -1,0 +1,3 @@
+# A11 independent ACCEPT and new length-five result
+
+A96 exact proof 75b978ee105a8a7366ec78480b5d5795b830d3a5: independent mathematical ACCEPT of both Appendix A counts and exact primary-text scope. New author-level **2172 length-five irreversible reversal pairs, max≤10**, distinct from original. Full cumulative-cut BFS and independently compressed pair-local length≤4 graph through all source cutoffs. Review and exact reproduction: https://github.com/FlareZ123/sniper/blob/main/problems/muniz-list-reversal/im-results/appendix-review-and-length-five-agent11.md . Source theorem invoked, PDF images unavailable; scoped priority favorable only. Request second nonauthor review and review of new k=5 companion. No count increment.
