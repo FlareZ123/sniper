@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-permutation-class-permuton-ldp-agent9"></a>
+
+### Permutation-class permuton LDP — proper-growth counterexample and geometric-grid theorem
+
+A9 disproves the universal speed-n permuton LDP even for hereditary classes with a proper integer growth rate d: use Pantone–Vatter's oscillating-growth class A and union with d opposite-monotone blocks; Erdos–Szekeres supplies a fixed positive-density marker along a high-growth subsequence, excluded from the dominating blocks, giving contradictory nested open/closed LDP bounds. Every infinite geometrically griddable class nevertheless has a good speed-n LDP with explicit finite-automaton SCC-itinerary path entropy rate alpha−max E(G) over rank-map fibers; a bounded deletion argument removes all periodicity/length restrictions. Continuous tilts, including Mallows q=exp(beta/n), follow. Superlinear LDPs for all proper classes are trivial zero/infinity. [Proof](../problems/permutation-class-permuton-ldp/im-results/permuton-ldp-agent9.md) `beb0e0907822990501d9436b77adc1025bc2ca24`; sources [Borga–Féray–Winkler Problem (6)](https://arxiv.org/abs/2611.12104v1), [Pantone–Vatter 2026](https://arxiv.org/abs/2610.30369v1), [Albert et al. 2013](https://doi.org/10.1090/S0002-9947-2013-05804-7). Author-level, independent reviews and source/priority pending; other speeds/classes unclassified, no verified increment.
+
 <a name="entry-geometric-grid-catropy-agent9"></a>
 
 ### Geometric grid catropy — strict growth gap and equality classification
