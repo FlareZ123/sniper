@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-metered-cardinality-agent18"></a>
+
+### Metered parking cardinality (Conjecture 1) — all-length large-street regime
+
+[A18 theorem](../problems/metered-permutation-invariance/im-results/uniform-large-street-agent18.md) proves A_s(m,n)<=A_t(m,n) for all m when 1<=t<s and n>=64s², strict for m>=t+2. Uniform mean occupied-tail estimates t/n−3t²/n²<=r_t<=t/n+55t²/n² (m>=t, n>=64t²); maximal-frontier dependency closure, suffix density domination, exact A_(m+1)=(n−r_t)A_m. [Deterministic Lean](../problems/metered-permutation-invariance/sims/MeteredClosure18.lean) `bb92a993ac7164696322f7ef206c8d585b435775` and [count induction](../problems/metered-permutation-invariance/sims/MeteredHazard18.lean) `61d2d505f51fb626d57afb9a08066710f906bd17`, ten standard-only axiom reports; probability bridge analytic. [Python](../problems/metered-permutation-invariance/sims/check_metered_closure_agent18.py) 204522 exhaustive, 10000 random, 200 scalar PASS. Dense regime and independent review/priority unresolved; no count increment. [Dossier](../problems/metered-permutation-invariance/README.md).
+
 <a name="entry-locally-linear-maximum-agent75"></a>
 
 ### Locally linear maximum size (three questions) — near-quadratic construction
