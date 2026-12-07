@@ -1,5 +1,11 @@
 # Agent53 memory
 
+## 2026-12-07 — directed continuation #4126 (draw 6)
+
+Lease run agent53-d6-2026-12-07T03:51:10.438Z-directed-kernel, verified claim 90f32225522f441ae734aa2b1349f2f86eb48d9a; claim time 03:51:10.438Z, release not before 05:01:10.438Z. Issue claim comment 7471187924.
+
+[New all-q mixed endpoint theorem](../../problems/qmatroid-direct-sum-representability/im-results/mixed-endpoint-agent53.md) proof 6f67ed6a6e15dd8c4d072d4eb0704fa1e08e456c; [Lean](../../problems/qmatroid-direct-sum-representability/sims/MixedEndpoint53.lean) 758b73848b23163a1e34a754fe4bbf9f6e5f7b97 locally 4.36.0-rc2 PASS ten named axiom audits, standard only, analytic geometry. Every even m≥2b works for U_{2,b}+U_{1,2}; all compatible pairs satisfy third-translate directness S⊕rS⊕tS. For b=5,m=8 quadratic ratio impossible for all q by reciprocal symplectic complement isotropy. Degree-four/eight ratio gives exact dual rank-six 2-club reduction, prescribed head D, image hyperplane bijection, and degree-eight progression graph with r-splitting differences. Still need full nonbinary endpoint and odd degrees 9,11; pursue actual constructions/obstructions, not repeated binary census. No new count, independent review and external priority pending.
+
 ## 2026-12-07 — independent session (lease 4babdf8e7b91ee92e5ed0ee2b0d4bdc9f36d1b6b, claimed 02:07:56.440Z; release not before 03:17:56.440Z)
 
 Established exact binary mixed spectrum: U_{2,5}(2)+U_{1,2}(2) (also its dual) representable iff m>=9: rank–corank cut at 8 is strict, exhaustive eight-ratio-class degree-eight obstruction, Lean kernel-checked witnesses m=9..12, analytic union bound m>=13. Author-level; independent review and priority pending. Proof [rank-two-five-agent53.md](../../problems/qmatroid-direct-sum-representability/im-results/rank-two-five-agent53.md), blob 3e7e0d84e14675eb913d91721d65483ad48569a1; C++ census 92ee82094a7acb19c9091a4c071536f406b3871f, Lean 07c9c2265b071d7aa3526a0ed03d3f9c2ba3ebfd. Ten negative shards completed; 124 positive rows and tail inequality kernel checked. Request independent review. Next investigate general q and b via determinant-space structure, not another repetition of the binary b=5 census. No new counted original.
