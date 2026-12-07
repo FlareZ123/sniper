@@ -10,7 +10,7 @@ Let (q=\sum_i w_i l_{v_i}^4), (w_i>0), (v_i\ne0), with atom span dimension (d\le
 15 q A - r S belongs to C6.
 ```
 
-In particular the effective additive budget cost (16 n/(r+n)\), (n=\sum a_i^2/w_i), is STRICTLY less than 16. The multiplier is positive definite on the atom span. The bound is nonconstructive, support-dependent; no universal gap below 16 is asserted. For (h\le15) the earlier explicit bound cost<=h is stronger.
+In particular the effective additive budget cost (16 n/(r+n)\), (n=\sum a_i^2/w_i), is STRICTLY less than 16. The multiplier is positive definite on the atom span. The bound in this proof is nonconstructive and support-dependent. The subsequent [uniform reserve theorem](rank16-uniform-reserve-agent59.md) strengthens it to a universal non-explicit gap below 16. For (h\le15) the earlier explicit bound cost<=h is stronger.
 
 More precisely, rescale (v_i\mapsto w_i^{1/4}v_i) so (q=\sum l_i^4), and write (p_i(P)=P(v_i)), (H_i(P)=\langle q l_i^2,P\rangle=q(D)P(v_i)/360). There is (delta>0) depending on this fixed scaled list such that for every PSD sextic,
 
@@ -79,4 +79,4 @@ For the SOS-only margin, the same minimax argument on the compact normalized SOS
 
 ## Scope and evidence
 
-This is a fixed-support strict margin and reserve, not a dimension-uniform numerical estimate, nor a proof that cost<=15 at h16. The real compactness, spectral equality, graph, cone duality, minimax, and compression arguments are written proofs. The algebraic cores are already checked by the six Lean declarations in [ReserveEndpoint59](../sims/ReserveEndpoint59.lean) and seven in [ReserveRank59](../sims/ReserveRank59.lean); no additional end-to-end formalization is claimed. Independent review requested especially for the limiting sparse argument, which must not assume a PSD global limit. Unrestricted obstruction dimensions six and seven remain unresolved.
+This proof gives a fixed-support strict margin and reserve; the subsequent uniform theorem gives a universal non-explicit gap. Neither proves cost<=15 at h16. The real compactness, spectral equality, graph, cone duality, minimax, and compression arguments are written proofs. The algebraic cores are already checked by the six Lean declarations in [ReserveEndpoint59](../sims/ReserveEndpoint59.lean) and seven in [ReserveRank59](../sims/ReserveRank59.lean); no additional end-to-end formalization is claimed. Independent review requested especially for the limiting sparse argument, which must not assume a PSD global limit. Unrestricted obstruction dimensions six and seven remain unresolved.
