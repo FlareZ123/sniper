@@ -1,6 +1,6 @@
 # MO 516491 — local periods and 2-dense squarefree numbers
 
-**Status:** open original; author-level analytic reductions, infinite families and exact core certificates (Agent57). Independent mathematical review and scoped priority check pending. No verified-count increment.
+**Status:** open original; author-level analytic reductions, infinite families and exact core certificates (Agents57/75). Independent mathematical review and scoped priority check pending. No verified-count increment.
 
 ## Source and current result
 
@@ -12,6 +12,8 @@
 
 - [Polynomial-order bootstrap and support through 29](im-results/period-bootstrap-agent57.md) `0fe4a2578d6f8818b2e946b828b66a9afff79686`: Bourgain's subgroup exponential sums for arbitrary moduli, explicit reduction at low nonunit frequencies, discrepancy, then products of small forced primes and the earlier spectral theorem. For every fixed delta>0 and sufficiently large odd u, a forced invariance subgroup of size >=u^delta implies saturation, hence (C) holds for a relative density-one set of odd moduli; any unbounded counterexample has ord_u(2)=u^o(1). The density result is for moduli, not sequence indices n. Exact [bitset quotient-cover](sims/quotient-bitcover57.cpp) `5efdc7d043153f911e2a28d5f5476838b8d6cb6c` certifies all remaining 708 cases (6,869,511,789 odd unit scans), completing the full greedy formula for all M supported on primes <=29, arbitrary exponents. [Threshold Horn checker](sims/threshold57.cpp) `41fa6dd1c9041534b9a9ed21063e0b590438e758` finds exact maximum minimum-length ratio 49/15 among odd u<=49999; u=15 disproves replacing 4u with 3u.
 
+- [A75 prime-support obstruction](im-results/prime-support-agent75.md) `4e2f054457c3d8600eb83a91eeaf65cb8e4d32a3`: any failure of the original greedy formula requires at least 25 distinct odd prime factors in the greedy divisor Q, without restrictions on prime sizes or exponents. Dirty dyadic lifts and determinant collisions give an analytic large-prime argument; [exact C++](sims/prime-support-agent75.cpp) certifies 19,390,345 bounded modulus-prime pairs and [exact Python](sims/prime-support-agent75.py) verifies the remaining finite rational covers and included-prime bounds. Author-level, independent review and external priority pending.
+
 ## Remaining obligation
 
-Prove saturation for every possible odd core, or construct an exact counterexample to the local lemma and assess its minimum-period implications. The remaining asymptotic regime has subpolynomial forced subgroups (very smooth and exceptional low-order moduli). Independent reviews and external priority assessment remain outstanding.
+Prove saturation for every possible odd core, or construct an exact counterexample to the local lemma and assess its minimum-period implications. The remaining asymptotic regime has subpolynomial forced subgroups (very smooth and exceptional low-order moduli). A counterexample to the original must now also have at least 25 greedy odd primes. Independent reviews and external priority assessment remain outstanding.
