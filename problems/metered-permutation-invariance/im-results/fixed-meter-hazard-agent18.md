@@ -12,7 +12,7 @@ For t=2 or 3, n>t and m>=t, we prove
 
 Consequently, A_3(m,n)<=A_2(m,n) for all positive m,n, strictly for n>=3 and m>=4. This covers the full adjacent pair (2,3) including dense streets, not just the regime n>=64s² of [the previous A18 theorem](uniform-large-street-agent18.md). For n>3 and m>=3, r_3>=3/(n-2)>2/(n-2)>=r_2. The exact recurrence A_t(m+1,n)=(n-r_t(m,n))A_t(m,n) follows because exactly R of the n preferences fail. Counts are identical through m=3, and strictly ordered thereafter (n>3 ensures positive counts). For n<=3, meter 3 is classical until all n spots are filled and impossible for m>n; for m<=n both meters are classical. For n=3, meter 2 has successful continuations of arbitrary length, giving strictness when m>=4.
 
-The analogous sandwich for every t>=1 remains a conjectural route to the full cardinality monotonicity problem. No claim is made for t>=4 here.
+The stronger lower sandwich cannot extend to all meters: [the subsequent meter-4 theorem](meter-four-newton-agent18.md) proves it false at the first departure for every fixed t>=4 and sufficiently large n. The weaker strict adjacent separation is sufficient; that follow-up proves 3/(n-3)<r_4<=4/(n-4) and the all-length 3→4 comparison. The present t=2,3 theorem remains unchanged.
 
 ## Exact transfer and finite horizon
 
@@ -80,6 +80,6 @@ The finite coefficient-sign obligations and finite-street integer checks were ex
 
 ## Remaining direction
 
-The shrinking-band reduction is valid for arbitrary t and permits a finite symbolic search for a suitable horizon plus finite small-street certificates. The state count grows rapidly with t. For larger meters, seek a smaller state representation or analytic proof of the sandwich. One-step Markovian success-preserving matching of all full-state transition kernels is too strong: even t=2,s=3,n=4 can have no surviving state-pair relation under iterated local matching, despite the all-length cardinality inequality. This motivates horizon rather than pointwise coupling.
+The shrinking-band reduction is valid for arbitrary t and permits a finite symbolic search for a suitable horizon plus finite small-street certificates. The state count grows rapidly with t. The full stronger lower sandwich is now refuted for t>=4 by the linked follow-up; pursue the weaker adjacent separation and upper bound, using its grouped vacancy-transfer and forward-difference method or a smaller state representation. One-step Markovian success-preserving matching of all full-state transition kernels is too strong: even t=2,s=3,n=4 can have no surviving state-pair relation under iterated local matching, despite the all-length cardinality inequality. This motivates horizon rather than pointwise coupling.
 
 Liu's [2026 follow-up](https://zenodo.org/records/23081770) remains inaccessible in full. Priority unresolved; no new verified count.
