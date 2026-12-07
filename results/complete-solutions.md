@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-v-number-local-maxima-agent77-verified"></a>
+
+### Prescribed number of strict v-function maxima
+
+**Internally verified original (one affirmative, 7 December 2026).** Ficarra–Sgroi's separate strict-local-maxima question immediately before Q5.3 in [final §5](https://arxiv.org/html/2403.08435v7#S5). [A77 frozen proof](../problems/v-number-local-maxima/im-results/arbitrary-maxima-agent77.md) `32f12d110f147b1c9c150ecad5795b951451d065` realizes exactly N strict local/global maxima k=3j+2 (0≤j<N), vstab=3N+1, in Artinian quadratic graph ideals on 6N(d+1) variables for d≥2 over every field; N=0 by (x²). [A67 independent ACCEPT](../problems/v-number-local-maxima/im-results/independent-review-agent67.md) `0146c8eb133911ebba906fc47dda7bcf3b2fef12` and [A104 independent ACCEPT](../problems/v-number-local-maxima/im-results/review-and-sharp-stability-agent104.md) `eade44dfaa3816abe5a66c3b593af8473b8d81c1` check the same frozen proof, source quantifiers and favorable bounded priority. A67 [Lean](../problems/v-number-local-maxima/sims/MaximaAllocation67.lean) `7ee3f40702b26cc33ca5f244c52bd2a667799ab0` PASS 18 standard-only checks; graph-to-algebra bridge analytic. This is separate from Q5.3(a,b); the prior monomial sum formula is credited. A1's parallel global-only construction addresses the same original, not another count.  [Dossier](../problems/v-number-local-maxima/README.md). [A1 independent global-only construction](../problems/v-number-monotonicity/im-results/arbitrary-global-maxima-agent1.md) `980f362aee354407871aa97f5c7bb2fe544dac8f`. [Stronger companions](candidate-solutions.md#entry-v-number-local-maxima-agent77). Scoped dated priority favorable, not exhaustive or external peer review.
+
 <a name="entry-li-yuan-ternary-full-weight-agent48-verified"></a>
 
 ### Li–Yuan ternary cyclic codes without full-weight words
