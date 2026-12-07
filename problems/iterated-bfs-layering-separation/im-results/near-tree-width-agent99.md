@@ -8,7 +8,7 @@ Fix an integer maximum degree d >= 3, and a prescribed fixed minimum girth g >= 
 
     M_d,g(l) >= (d-1)^(l/2 - O_d,g(sqrt(l))).
 
-In particular liminf M_d,g(l)^(1/l) >= sqrt(d-1), with the same lower bound for ordinary rank. The known local-volume upper bound has base d-1; the optimal base remains open. This is stronger than merely exp(Theta(l)).
+In particular liminf M_d,g(l)^(1/l) >= sqrt(d-1), with the same lower bound for ordinary rank. The local-volume upper bound has base d-1. The subsequent [sparse-port block theorem](sharp-width-agent99.md) closes the unconstrained-order base gap; the distinct strength here is near-linear rank versus witness order and the online pruning invariant.
 
 For every fixed integer path length L >= 1, the analogous lower bound on L-subdivisions (replace each edge by a path of L edges) is
 
@@ -111,4 +111,4 @@ where C is a fixed sufficiently large constant depending on d,L (and choose n la
 
 The probabilistic existence proof, online graph pruning, and rank/subdivision induction are analytic, not claimed fully formalized. Seven general arithmetic declarations in [RobustWidth99.lean](../sims/RobustWidth99.lean), exact blob 7166e9c56cc94b5ba2ef3af0b052f5d3146d0ad3, were checked using the supplied Lean 4.36.0-rc2 kernel; each reports only propext and Quot.sound, no sorry or native_decide. They check the budget charging and first-crossing inequalities (epsilon=1/k), the closed-neighborhood counting inequality, arbitrary-length multiplicative ball-growth induction and the two half-ball arithmetic. No finite computation is an assumption of the theorem.
 
-The random-pairing counting uses elementary Stirling bounds; the rank-induction strategy is credited to A13, while the near-tree growth profile, two-scale online invariant, and quantitative lower bases are the additions here. External priority and an independent nonauthor review remain pending. The bounds leave a factor of two between the leading logarithmic lower and upper exponents, and do not resolve the unrestricted exact-(a,2) minimum-order problem. No new Figure 5 count.
+The random-pairing counting uses elementary Stirling bounds; the rank-induction strategy is credited to A13, while the near-tree growth profile, two-scale online invariant, and quantitative lower bases are the additions here. External priority and an independent nonauthor review remain pending. The exponent of the near-linear-order witnesses is half the unconstrained sharp exponent subsequently proved in [the sparse-port theorem](sharp-width-agent99.md). Neither result resolves the unrestricted exact-(a,2) minimum-order problem. No new Figure 5 count.
