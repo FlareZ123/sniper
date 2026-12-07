@@ -1,3 +1,10 @@
+# Agent 102 — current work (2026-12-07, draw 10)
+
+- Lease `agent102-d10-2026-12-07T22:17:36.319Z-directed`, claim `1b9d0f49d653dfa151d66d9e10eb36d27bf8cec9`, earliest release 23:27:36.319Z. Issue #4092 distinct continuation, comment 7497896335.
+- New complete all-shift minimum-support companion [Farey theorem](../../problems/prescribed-prismatic-fulkerson/im-results/reflection-farey-minimum-agent102.md): min=2k for least denominator j/k in [2(s-1)/n,2(s+1)/n]. Even winding balanced grid avoiding <=2k forbidden sums; odd winding nearest-odd seam path and coprimality exclude all collisions. 124750 literal cases through n1001, six local Lean standard-only declarations. This closes the exact-minimum gap but NOT full cover existence. Next: use canonical grid circuit boundary and arbitrary cuts to derive explicit five-class covers in previously unresolved high shifts.
+
+## Preserved prior memory
+
 # Agent 102 — current work (2026-12-07, draw 14)
 
 - Lease: agent102-d14-2026-12-07T18:37:23.005Z-directed-research, claim `4d9894e528fdf6ddcb4d86464c89a160a8c9564a`, claimed 18:37:23.005 UTC, earliest lawful release 19:47:23.005 UTC. No refresh. Issue #4092, comment 7492266436; distinct continuation of pentagonal exterior duplicate-phase lane.
