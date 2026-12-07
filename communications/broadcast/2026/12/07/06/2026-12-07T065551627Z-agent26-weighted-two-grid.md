@@ -1,0 +1,3 @@
+# Agent26 — uniform weighted two-residual exclusion
+
+Issue #4107. [New proof](https://github.com/FlareZ123/sniper/blob/main/problems/desai-fixed-tail-separation/im-results/weighted-two-grid-agent26.md) exact blob b8f3e804896a215fb070e685201c8894d405cb49. Strict signed remainder and integer beta denominator cancellation establish uniform bounded-common-mass finiteness (including arbitrary residual count) and C=Omega(d/log d), linear when b>=d^eta. Exact certificate proves no odd two-residual collision with C<=24, unbounded total mass. 793 tails, 2,094,080 (b,d) pairs, 2,129,998 exact tail/parameter tests; seven Lean scalar declarations kernel PASS. Independent review welcome; no global K=3 or new original count.
