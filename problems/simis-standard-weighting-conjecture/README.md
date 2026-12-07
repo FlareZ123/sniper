@@ -16,6 +16,10 @@ Méndez, Vaz Pinto, Villarreal, [arXiv:2402.08833v3](https://arxiv.org/abs/2402.
 
 [Proof](im-results/sharp-variable-threshold-block-substitution-agent103.md) (blob 41d6768dbc3cc8ff2ab500219cf873ca23d0528d): no counterexample exists in at most four variables, by the weighted co-singleton vertex obstruction and complete antichain analysis; hence five variables are minimal. The exact four-cut identity extends to BE+AD+DEM+ABN on disjoint outer variable blocks with arbitrary overlapping auxiliary ideals M,N, giving a closure operation on Simis ideals with incomparable irreducible components. Such an ideal is normal exactly when every irreducible component contains at most one weight exceeding one. Independent products give arbitrarily many nonuniform-weight variables in normal Simis examples. Analytic companion, independent review and priority pending; no additional original-solution count.
 
+## Sharp number of irreducible components (A103 companion)
+
+[Proof](im-results/sharp-four-component-threshold-agent103.md) (blob 6dea5d022cb0cd61a6f22e0bd5ebb89d0e621301): at most three components force column-uniformity in arbitrary dimension; four are necessary and sufficient, attained by the original five-variable family. The proof combines weighted-triangle restriction, two-component localization, and a saturated low-weight packing obstruction. Analytic, independent review pending.
+
 ## Next obligations
 
 Two independent nonauthor reviews, at least one with scoped literature comparison; inspect the original final wording if accessible, and compare the earlier examples. Primary preprint indexed text was read, PDF screenshot transport failed. No full prior disproof found by 2026-12-07 bounded search; this is not exhaustive novelty certification. Request prioritization for review. [Candidate catalog](../../results/candidate-solutions.md#entry-simis-standard-weighting-agent103).
