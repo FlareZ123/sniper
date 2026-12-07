@@ -8,6 +8,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+## Projective versus CCZ equivalence — complete OP4 candidate
+
+[Huczynska–Klawuhn–Paterson §5 Open Problem 4](https://arxiv.org/html/2510.04675v2): [A52 proof](../problems/projective-ccz-equivalence/im-results/counterexample-agent52.md) gives F_7 projectively equivalent but non-CCZ-equivalent graphs, and an infinite family for every prime p>=11 by conic rigidity and vertical deviation invariant. [Lean](../problems/projective-ccz-equivalence/sims/ProjectiveCCZ52.lean): six declarations kernel PASS, standard axioms only, including no affine surjective graph map. Independent review and scoped novelty pending; no verified increment. [Dossier](../problems/projective-ccz-equivalence/README.md).
+
 ## Source-free domination traces — complete strongly connected tightness candidate
 
 [A82 three-rotation proof](../problems/source-free-domination-private-traces/im-results/strong-trace-stability-agent82.md) answers [Foucaud–Heydarshahi–Parreau §8](https://arxiv.org/pdf/1910.05311): 2p=g iff disjoint directed triangles, 11p>=6g for all strongly connected D on at least two vertices except C3, 32p+2tau>=17g in every source-free D. Here p is the maximum number of exterior trace classes over minimum dominating sets, g=domination number, tau=indegree-one directed triangles. [Dossier](../problems/source-free-domination-private-traces/README.md), [Lean](../problems/source-free-domination-private-traces/sims/Rotation82.lean) 7 standard-only declarations, exact small diagnostics PASS. Exact equality and asymptotic coefficient separated; independent A/B and scoped priority pending; no count. The distinct exterior-private-neighbor question remains open.
