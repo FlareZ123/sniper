@@ -292,6 +292,79 @@ class ExactReplayTest(unittest.TestCase):
         self.assertIsNone(p.make_record_replay(old, new, 'results/candidate-solutions.md'))
 
 
+
+    def test_root_heading_accounts_preserve_adjacent_promotion(self):
+        # Shape of run 47771199429: two independently updated candidate
+        # summaries in one heading account; the next heading was promoted.
+        old = (b'# Results\n\n**10 internally verified complete original-problem solutions**\n\n'
+               b'## OP2 candidate\n\n[OP2](../problems/a/README.md): proof.\n\n'
+               b'## OP3 and OP5 candidates\n\n[OP3](../problems/b/README.md): proof.\n\n'
+               b'[OP5](../problems/c/README.md): proof.\n\n'
+               b'## OP4 candidate\n\n[OP4](../problems/d/README.md): proof.\n\n')
+        new = old.replace(b'b/README.md): proof.', b'b/README.md): reviewed.')
+        new = new.replace(b'c/README.md): proof.', b'c/README.md): reviewed.')
+        live = old.replace(b'**10 ', b'**11 ').replace(
+            b'## OP4 candidate', b'## OP4 verified').replace(
+            b'd/README.md): proof.', b'd/README.md): verified proof.')
+        with self.assertRaisesRegex(ValueError, 'index context'):
+            p.replay_hunks(live, p.make_hunks(old, new, p.ROOT), p.ROOT)
+        plan = p.make_root_heading_replay(old, new)
+        self.assertIsInstance(plan, p.RootHeadingReplay)
+        self.assertEqual(len(plan.edits), 1)
+        self.assertEqual(p.replay_root_heading_sections(live, plan),
+                         live.replace(b'b/README.md): proof.', b'b/README.md): reviewed.')
+                             .replace(b'c/README.md): proof.', b'c/README.md): reviewed.'))
+        # Concurrent target changes, aliases, nested headings, and additional
+        # wrapped text must not be silently accepted.
+        for bad in (live.replace(b'b/README.md): proof.', b'b/README.md): changed.'),
+                    live.replace(b'## OP3 and OP5 candidates', b'## Other title'),
+                    live + b'## OP3 and OP5 candidates\n\n[Duplicate](x): proof.\n',
+                    live.replace(b'[OP5]', b'### Nested\n\n[OP5]'),
+                    live.replace(b'[OP5]', b'wrapped continuation\n\n[OP5]'),
+                    live + b'\n~~~\n## fake\n~~~\n'):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                p.replay_root_heading_sections(bad, plan)
+        for unsupported in (new.replace(b'## OP3 and OP5 candidates', b'## Renamed'),
+                            new.replace(b'[OP5]', b'## New section\n\n[OP5]'),
+                            new.replace(b'[OP5]', b'Unlabelled addition.\n\n[OP5]'),
+                            new.replace(b'[OP5]', b'<a name="entry-extra"></a>\n\n[OP5]'),
+                            new.replace(b'**10 ', b'**11 ')):
+            self.assertIsNone(p.make_root_heading_replay(old, unsupported))
+        # Explicit promotion remains separately guarded; the heading body
+        # transport cannot infer a count change.
+        promotion = p.make_promotion_root(old, new.replace(b'**10 ', b'**11 '), 1, True)
+        self.assertIsInstance(promotion.body, p.RootHeadingReplay)
+        self.assertEqual(p.replay_promotion_root(live, promotion),
+                         p.replay_root_heading_sections(live, plan).replace(b'**11 ', b'**12 '))
+
+    def test_root_heading_accounts_prepare_and_stage_exact_bytes(self):
+        old = ('# Results\n\n## First\n\n[One](../problems/y/proof.md): proof.\n\n'
+               '## Target\n\n[Two](../problems/x/proof.md): proof.\n\n'
+               '**Companion:** exact statement.\n\n## Last\n\n[Three](z): proof.\n')
+        self.put(self.index, old)
+        parent = self.commit('heading-account parent')
+        new = old.replace('x/proof.md): proof.', 'x/proof.md): reviewed proof.')
+        self.put(self.index, new)
+        self.put('problems/x/review.md', 'exact independent review\n')
+        prepared = self.commit('Agent 1: prepared heading-account review')
+        specs, guards = p.prepare(parent, prepared, 'agent1', [self.index], self.guards,
+                                  record_replay=[self.index])
+        self.assertIsInstance(specs[self.index][-1], p.RootHeadingReplay)
+        self.git('reset', '--hard', parent)
+        live = old.replace('## First', '## First verified').replace(
+            '## Last', '## Last updated').replace('[Three](z): proof.', '[Three](z): newer.')
+        self.put(self.index, live)
+        head = self.commit('unrelated concurrent heading changes')
+        tree = p.build_tree(head, specs, guards)
+        self.assertEqual(p.read(tree, self.index), live.replace(
+            'x/proof.md): proof.', 'x/proof.md): reviewed proof.').encode())
+        self.assertEqual(p.obj(tree, 'problems/x/review.md'),
+                         p.obj(prepared, 'problems/x/review.md'))
+        self.put('problems/x/proof.md', 'changed target proof\n')
+        conflict = self.commit('concurrent target evidence')
+        with self.assertRaisesRegex(ValueError, 'Read dependency changed'):
+            p.build_tree(conflict, specs, guards)
+
     def test_catalog_record_replay_preserves_prepend_append_and_neighbor_edits(self):
         path = 'results/candidate-solutions.md'
         header = p.CATALOG_HEADERS[path] + b'\n'

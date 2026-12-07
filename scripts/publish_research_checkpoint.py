@@ -283,6 +283,102 @@ def make_record_replay(old, new, path):
 
 
 
+
+@dataclass(frozen=True)
+class RootHeadingReplay:
+    edits: tuple
+
+
+# The root synthesis also contains simple level-two accounts instead of
+# bold-led bullets. A whole heading account, never an individual paragraph,
+# is the guarded record. The restricted grammar excludes lists, nested
+# headings, wrapped prose and unlabelled continuations.
+ROOT_SECTION_HEADING = re.compile(rb"(?m)^#{1,6} [^\n]+\n")
+ROOT_SECTION_LABEL = re.compile(
+    rb"(?:\[[^\]\n]+\]\([^()\n]+\)|\*\*[^*\n]+\*\*)(?:[ \t:.,;]|$)")
+
+
+def root_heading_sections(data):
+    data.decode("utf-8")
+    require(b"\r" not in data and data.startswith(b"# ") and
+            not re.search(rb"(?m)^[ \t]*(?:\x60{3}|~{3})", data) and
+            b"<!--" not in data, "Unsupported root heading-account syntax")
+    headings = list(ROOT_SECTION_HEADING.finditer(data))
+    require(sum(h.group().startswith(b"# ") for h in headings) == 1,
+            "Expected one root title")
+    counts = collections.Counter(h.group() for h in headings)
+    records = {}
+    for i, h in enumerate(headings):
+        key = h.group()
+        if (not key.startswith(b"## ") or counts[key] != 1 or
+                h.start() < 2 or data[h.start()-2:h.start()] != b"\n\n"):
+            continue
+        following = headings[i+1] if i+1 < len(headings) else None
+        # A nested heading belongs to this account and is not supported.
+        if following and not following.group().startswith(b"## "):
+            continue
+        stop = following.start() if following else len(data)
+        raw = data[h.end():stop]
+        if (not raw.startswith(b"\n") or not raw.endswith(b"\n") or
+                (following and not raw.endswith(b"\n\n"))):
+            continue
+        body = raw[1:].rstrip(b"\n")
+        paragraphs = body.split(b"\n\n")
+        if (not body or COUNT.search(body) or any(
+                b"\n" in p or not ROOT_SECTION_LABEL.match(p)
+                for p in paragraphs)):
+            continue
+        # Leave the live blank-line separator outside the guarded span.
+        records[key] = (h.start(), h.end()+1+len(body))
+    return records
+
+
+def replay_root_heading_sections(data, plan):
+    records = root_heading_sections(data)
+    edits = []
+    last = -1
+    for key, old, new in plan.edits:
+        span = records.get(key)
+        require(span is not None and span[0] > last and
+                data[span[0]:span[1]] == old,
+                "Changed, moved or ambiguous root heading account")
+        last = span[1]
+        edits.append((*span, new))
+    result = data
+    for start, end, new in reversed(edits):
+        result = result[:start] + new + result[end:]
+    after = root_heading_sections(result)
+    require(all(key in after and result[after[key][0]:after[key][1]] == new
+                for key, _, new in plan.edits),
+            "Root heading replay changed account structure")
+    require(anchor_counts(result) == anchor_counts(data),
+            "Root heading replay changed explicit catalog anchors")
+    return result
+
+
+def make_root_heading_replay(old, new):
+    """Select only exact whole-account replacements with stable headings."""
+    try:
+        a, b = root_heading_sections(old), root_heading_sections(new)
+        edits = []
+        for key, (start, end) in a.items():
+            if key not in b:
+                continue
+            left = old[start:end]
+            i, j = b[key]
+            right = new[i:j]
+            if left != right:
+                if anchor_counts(left) != anchor_counts(right):
+                    return None
+                edits.append((key, left, right))
+        if not edits:
+            return None
+        plan = RootHeadingReplay(tuple(edits))
+        return plan if replay_root_heading_sections(old, plan) == new else None
+    except (ValueError, UnicodeError):
+        return None
+
+
 @dataclass(frozen=True)
 class PortfolioAppendReplay:
     rows: tuple
@@ -544,6 +640,8 @@ def make_promotion_root(old, new, delta, record_mode=False):
     neutral = set_count(new, m, before)
     require(old != neutral, "Prepared promotion must also update root synthesis")
     body = make_record_replay(old, neutral, ROOT) if record_mode else None
+    if body is None and record_mode:
+        body = make_root_heading_replay(old, neutral)
     if body is None:
         body = make_hunks(old, neutral, ROOT)
     plan = PromotionRootReplay(before, delta, suffix, body)
@@ -558,8 +656,12 @@ def replay_promotion_root(data, plan):
             "Live count metadata changed or count decreased; reconcile promotion")
     neutral = set_count(data, m, plan.old_count)
     body = plan.body
-    revised = (replay_records(neutral, body, ROOT) if isinstance(body, RecordReplay)
-               else replay_hunks(neutral, body, ROOT))
+    if isinstance(body, RootHeadingReplay):
+        revised = replay_root_heading_sections(neutral, body)
+    elif isinstance(body, RecordReplay):
+        revised = replay_records(neutral, body, ROOT)
+    else:
+        revised = replay_hunks(neutral, body, ROOT)
     m, count_after, suffix_after = count_line(revised)
     require(count_after == plan.old_count and suffix_after == plan.suffix,
             "Root replay unexpectedly modified authoritative count line")
@@ -640,6 +742,8 @@ def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion
             elif path in record_replay:
                 hunks = (make_catalog_replay(original, revised, path) if path in CATALOG_RECORD_INDEXES
                          else make_record_replay(original, revised, path))
+                if hunks is None and path == ROOT:
+                    hunks = make_root_heading_replay(original, revised)
                 if hunks is None and path == "problems/README.md":
                     append = make_portfolio_append(original, revised)
                     if append is not None and all(
@@ -660,6 +764,7 @@ def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion
                         hunks = prepend
                 replay_mode = ("distinct-slug append" if isinstance(hunks, PortfolioAppendReplay)
                                else "distinct-dossier catalog prepend" if isinstance(hunks, CatalogPrependReplay)
+                               else "whole-heading account" if isinstance(hunks, RootHeadingReplay)
                                else "complete-record" if hunks else "strict-context fallback")
                 print("Index replay mode:", path, replay_mode, flush=True)
             if hunks is None:
@@ -746,6 +851,8 @@ def build_tree(head, specs, guards, *, diagnostic_revisions=None):
                 revised = replay_promotion_root(current, hunks)
             elif isinstance(hunks, LedgerPrependReplay):
                 revised = replay_ledger_prepend(current, hunks)
+            elif isinstance(hunks, RootHeadingReplay):
+                revised = replay_root_heading_sections(current, hunks)
             elif isinstance(hunks, CatalogRecordReplay):
                 revised = replay_catalog_records(current, hunks, path)
             elif isinstance(hunks, CatalogPrependReplay):
