@@ -90,3 +90,6 @@ Therefore a survivor has T even expanded K-order, R even as well. The core itsel
 ## Scope
 
 All arguments above concern the exceptional paired odd branch profile in a larger four-edge class. Together with the all-genuine theorem, they reduce the entire paired-odd lane to the repeated mixed genuine/negative-virtual pocket and its precise second two-group obstruction of even expanded T and odd R0. Other even-only class issues and the full disconnected common-pair conjecture remain open. The graph arguments are analytic; the finite relation table and scalar core extensions have exact companion checks. Independent mathematical review and scoped priority pending. No new original increment.
+
+
+**Subsequent completion (same day):** [Final paired-odd theorem](paired-odd-final-agent36.md) repairs the final repeated mixed/two-group residual, so the entire paired-odd obstruction at classes with at least three originals is now eliminated. The statement above records the intermediate necessary profile used in that proof.
