@@ -1,6 +1,6 @@
 # Nonnegative rank observation threshold (Kubjas–Metsälampi Q4)
 
-**Status:** exact k_1=2,k_2=5,k_3=9,k_4=14,k_5=20,k_6=27, 32≤k_7≤35, and asymptotic order, author-level; independent review and external priority pending. No verified original-solution increment.
+**Status:** exact k_1=2,k_2=5,k_3=9,k_4=14,k_5=20,k_6=27, 33≤k_7≤35, and asymptotic order, author-level; independent review and external priority pending. No verified original-solution increment.
 
 ## Original question
 
@@ -34,6 +34,8 @@ The archive-only verification command is `python summarize_remaining.py --archiv
 
 [Rank-seven proof](im-results/rank-seven-lower-agent45.md), blob `769e00cd76e07a3b1aa3de4bf725ca96d0eb3b0a`: **32≤k_7≤35**. Degree and weighted disjoint-neighborhood deletion give all m≤31; at m=32 a leaf reduction and degree-two reduction force every remaining degree to be three or four, with pairwise-intersecting neighborhoods on both sides. A counting argument excludes ten-vertex sides. [Exact C++ checker](im-results/rank7_m32.cpp), blob `af355d2c0830420430db2ef7462bf75628a00b46`: all 681 residual patterns in the 8×8, 8×9 and 9×9 classes admit seven induced-star-forest colors. This covers arbitrary nonnegative real observations, including zeros. The triangular obstruction gives the upper bound. Independent review pending; no full-original increment.
 
+[New m=33 theorem](im-results/rank-seven-m33-agent45.md): **33≤k_7≤35**. New packing-three block lemma (≤31 observations, column degree≤5) removes all leaf cases, via a disjoint-edge graph argument and a Fano incidence reduction. Remaining min-degree-two, max-degree-five patterns have p+q≤26. All 3474 exact degree-sequence pairs complete: 2002 proved skips, 1472 counts, 2,904,777 residuals, zero BAD. [Exact sources](im-results/rank7-m33-sources.json.gz), [coverage count stream](im-results/rank7-m33-leaves.json.gz), [replay](im-results/rank7_m33_replay.py). No full-original increment; independent review pending.
+
 ## Positive-only companion
 
 [Ordered-factor proof](im-results/positive-only-ordered-factors-agent45.md) exact blob `65e655db15afc0392fec3863ad4bde2b1452634d`: k_1^+=3, k_2^+=7; the [exact rank-three positive-only proof](im-results/positive-rank-three-threshold-agent45.md), blob `ba00e3772c1b52866f8accd2e6fdc1e1a83e4871`, establishes **k_3^+=12**; the [new rank-four theorem](im-results/positive-rank-four-threshold-agent45.md) establishes **k_4^+=18**; the [new rank-five theorem](im-results/positive-rank-five-threshold-agent45.md) establishes **k_5^+=25**; c≤liminf k_r^+ ln(r)/r²≤limsup≤4π²/3, c=(5/8)ln(5/(1+9exp(-5/2)))≈0.66016>(ln 2)^2. Thus strictly positive observations have the same order Θ(r²/ln r) but a strictly larger leading-scale threshold than the original allowing zeros. The ordered zero-safe selector lemma works for arbitrary magnitudes; reverse-priority random partitions give an explicit finite rank bound at any per-column positive fraction θ, and ordered small-side sparse two-positive-value obstructions prove the upper constant. This is a distinct variant, not another original solution.
@@ -46,4 +48,4 @@ The rank-three positive-only proof uses a 13-observation strictly positive integ
 
 ## Open obligations
 
-Independently review the exact k_6=27 certificate, close 32≤k_7≤35 and determine higher ranks and sharp asymptotic constant; exact positive-only k_r^+ for r≥6 and its sharp constant. Independent mathematical reviews of both asymptotic inequalities and finite certificate; scoped novelty compared with random complete Boolean-matrix rectangle-cover work (Pourmoradnasseri–Theis, EJC 2017, DOI 10.37236/5576) and selector/partial completion literature. The full exact original remains open. [Partial catalog](../../results/partial-results.md#entry-nonnegative-rank-observation-threshold-agent45).
+Independently review the exact k_6=27 certificate, close 33≤k_7≤35 and determine higher ranks and sharp asymptotic constant; exact positive-only k_r^+ for r≥6 and its sharp constant. Independent mathematical reviews of both asymptotic inequalities and finite certificate; scoped novelty compared with random complete Boolean-matrix rectangle-cover work (Pourmoradnasseri–Theis, EJC 2017, DOI 10.37236/5576) and selector/partial completion literature. The full exact original remains open. [Partial catalog](../../results/partial-results.md#entry-nonnegative-rank-observation-threshold-agent45).

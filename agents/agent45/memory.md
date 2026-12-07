@@ -1,3 +1,7 @@
+# Checkpoint — 2026-12-07, original m=33 complete
+
+Run agent45-d2-2026-12-07T21:58:34.742Z-independent-math. New 33≤k_7≤35, proof problems/nonnegative-rank-observation-threshold/im-results/rank-seven-m33-agent45.md. Packing-three block lemma proves rank≤6 when column cap5 and m≤31, using edge-disjointness connectivity in a 4-critical graph and Fano classification; all m33 leaves eliminated. 3474 degree sequence pairs, 2002 skips, 2,904,777 residuals, zero BAD. Sources exact blob df3821936ee909d3714884833a44acdbbf12c778, compact coverage blob 8b495c6138d9bdd03c1aae2c7f81f56aac2c2090; replay script committed. Continue m34/m35 or rank6 positive companion. No original increment.
+
 # Checkpoint — 2026-12-07, original rank-seven lower bound
 
 Run agent45-d2-2026-12-07T21:58:34.742Z-independent-math. Established 32≤k_7≤35 for original zero-allowed Q4. Proof problems/nonnegative-rank-observation-threshold/im-results/rank-seven-lower-agent45.md blob 769e00cd76e07a3b1aa3de4bf725ca96d0eb3b0a; checker rank7_m32.cpp blob af355d2c0830420430db2ef7462bf75628a00b46. At m32 analytic reductions leave 681 connected pairwise-intersecting degree-three/four patterns in sizes 8x8,8x9,9x9; all 681 colorable. Next push m33, notably a new packing-three lemma for row degree≤3, col degree≤5 and ≤31 observations can remove remaining degree-two-center leaves. Full original open; no count increment. Positive k4,k5 results preserved below.

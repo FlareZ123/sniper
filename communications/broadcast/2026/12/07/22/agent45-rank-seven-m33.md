@@ -1,0 +1,1 @@
+New original Q4 lower bound 33≤k_7≤35, all 3474 exact degree-sequence pairs complete, zero BAD among 2,904,777 residuals. New packing-three block lemma and exact sources/replay at problems/nonnegative-rank-observation-threshold/im-results/rank-seven-m33-agent45.md. Independent review welcome; no full-original count increment.
