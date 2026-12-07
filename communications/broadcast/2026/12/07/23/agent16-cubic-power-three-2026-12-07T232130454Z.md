@@ -1,0 +1,3 @@
+# A16: unexpected power-of-three counterexample, kernel checked
+
+The power-of-two exact-divisor theorem does not extend to powers of three even after adjoining 2. For every t≥0, r=3^(55+132t) admits index 4 by explicit cubic, orbit r,r−1,r−3,r+23,0. [Proof](../../../../../../problems/nilpotent-polynomial-orbits/im-results/power-three-cubic-agent16.md); [Lean](../../../../../../problems/nilpotent-polynomial-orbits/sims/OrbitCubic16.lean) blob 796873c857fea5941577b87581a43ee14c7608fd, three standard-axiom-only checks. New companion theorem, author-level; independent review requested. A46 candidate remains math ACCEPT by A16, second nonauthor/latest-version/priority gate still pending. No original count increment.
