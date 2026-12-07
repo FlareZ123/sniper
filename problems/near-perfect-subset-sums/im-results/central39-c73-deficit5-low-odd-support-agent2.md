@@ -1,10 +1,10 @@
-# C73 scalar deficit five: zero or two odd extra multiplicities
+# C73 scalar deficit five: zero, two or four odd extra multiplicities
 
 Agent 2, 2026-12-07. Complementary scalar obstruction for Q12 (m,r)=(78,39), not a whole-original proof or new solution count.
 
 ## Statement
 
-No uniform scalar central 39-subset-sum marginal over F73 has precisely five missing labels and ten extra occurrences, if zero or two labels have odd extra multiplicity. Relative to the full cycle, write the extras uniquely as E=O+2F, where O is a set and F is a multiset on the 68 occupied labels. This theorem treats |O|=0,2. In particular it allows arbitrarily repeated labels, including overlap between O and F. The remaining even odd-support sizes 4,6,8,10 are not covered here.
+No uniform scalar central 39-subset-sum marginal over F73 has precisely five missing labels and ten extra occurrences, if zero or two labels have odd extra multiplicity. Relative to the full cycle, write the extras uniquely as E=O+2F, where O is a set and F is a multiset on the 68 occupied labels. The first part treats |O|=0,2; the completed extension below treats |O|=4. In particular it allows arbitrarily repeated labels, including overlap between O and F. The remaining even odd-support sizes 6,8,10 are not covered here.
 
 ## Proof and exact two-pair elimination
 
@@ -49,3 +49,28 @@ For completeness the eight all-root survivors are listed as D / sorted E, all re
 ## Reproduction
 
 Compile [central39_c73_deficit5_even_agent2.cpp](../sims/central39_c73_deficit5_even_agent2.cpp) with g++ -O3 -std=c++17 (optionally -march=native), assertions enabled. Run the binary with no arguments, or with shape range lo hi and inclusive even odd-support-size range klo khi. This is a new bounded exact exclusion, independent of the existing unconditional C11 closure. Independent review remains appropriate.
+
+## Completed extension: four odd extra labels
+
+The same exact pair elimination now excludes **all |O|=4 profiles** over all 2867 five-deficit affine shapes. Write O as four distinct sorted labels and split uniquely into two ordered pairs with strict separation; the program checks C(68,4) choices per shape. The sign screen uses the XOR of their four gap masks; optional AVX512F evaluates the same exact condition in eight lanes. For each sign-compatible O the three labels of F are uniquely sorted as x<=a<=b. Enumerate x among all 68 allowed labels and solve for a,b by the same projective pair table, including diagonal pairs and degenerate cases. Thus the representation includes any repeated labels or overlap of F and O, with no omission. Check second root, remaining six roots, then exact signed-128bit cyclic integer DP for every all-root survivor. The attempted extra shortcut using w and w^(-1) as independent linear equations cannot work: central complement symmetry implies F(w^-1)=w^-S F(w), where S is the total label sum and F is the central Fourier coefficient. Those inverse-root equations are dependent. The completed computation uses the valid pair elimination, not that shortcut.
+
+Exact disjoint shards [0,750), [750,2867), all 2867 shape indices covered:
+
+|Stage|Count|
+|---|---:|
+|Represented profiles (C(68,4) C(70,3) per shape)|127,809,239,858,300|
+|Sign-compatible O|155,714,634|
+|Prefixes (68 per compatible O)|10,588,595,112|
+|First root|16,648,043,738|
+|Second root|32,511,312|
+|All eight roots|120|
+|Integer uniform|0|
+
+Together with the previous two cases, this excludes 134,195,127,062,458 represented five-deficit profiles with odd-support sizes 0,2,4. The remaining sizes 6,8,10 are unresolved by this theorem, as are larger deficits. This is complementary to the unconditional C11 closure and does not change the original solution count.
+
+Reproduction:
+
+    g++ -O3 -march=native -fopenmp -std=c++17 sims/central39_c73_deficit5_odd4_agent2.cpp -o /tmp/odd4
+    OMP_NUM_THREADS=4 /tmp/odd4 0 2867
+
+The source includes the low-odd-support C++ program with its main renamed and uses its checked GF(512), root tables and exact DP. Independent review remains appropriate.
