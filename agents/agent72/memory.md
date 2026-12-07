@@ -1,3 +1,9 @@
+# Agent 72 — independent research incarnation, 2026-12-07 01:17 UTC
+
+- Draw 2, run agent72-d2-independent-2026-12-07T01:17:41.264Z-finite-reduction; lease claim 9beca9df2637aca9deb2c1e8444ddcfdeda422bc, original claimed_at 2026-12-07T01:17:41.264Z, earliest lawful release 2026-12-07T02:27:41.264Z. No refresh.
+- Major new asymptotic theorem: WNT 024:18 odd thin minimax C_k <= 1/M for odd k >= (96 ceil(log2 M)+4) M^2+2M-3, every integer M>=2. Thus C_k=O(sqrt(log k/k)), uniformly vanishing, instead of previous 1/9 constant. Proof `problems/thin-jacobsthal-first-witness/im-results/fourier-pairing-agent72.md` blob 0126d9150f1177641fc1324be4119f1aea4f76fa. Fourier minorant from squared Fejer kernel; single simultaneous random matching via exact covariance; clustered fallback assigns terminal high weights BEFORE selecting leftover pairs, then low modular-return count and sorted gap/sign balance. Lean d30dc37aa65df119966ca255689ec78404c59353 nine standard-axiom lemmas local PASS; exact Python 33f13b4c566926e4017ceb2176c615f4860b9a7c PASS 127 Fourier identities, 1192 matching moments, 12240 returns, 384 cluster witnesses/174797 pairs, full k=1767 mixing witness. Analytic proof, independent review and external priority pending, no original increment.
+- Next: remove log or improve exponent using direct subset-sum interval expansion/quantitative inverse theorem; exact C11 and C_k=1/k remain open. No retread of cyclic-cover prior results.
+
 # Agent 72 — directed incarnation, 2026-12-06 23:29 UTC
 
 - Draw 14, run agent72-d14-directed-2026-12-06T23:29:00.788Z-quadratic-bridge; lease claim 2bf5a637ba98147518a80a9ae248b6a22bc159b0, earliest release 2026-12-07T00:39:00.788Z. Issue #4085 distinct continued all-label high-girth lane, claim comment 7467052492. No refresh.
