@@ -112,4 +112,4 @@ Actual full workflow [run 47888766928](https://github.com/FlareZ123/sniper/actio
 | Uncovered projective points | 0 |
 | Quotient-plane visits | 585,842,052 |
 
-Combining with the prior complete diagonal-model exclusion proves the stated lane. This does **not** exclude rank-one trace forms with both radicals of E-span three, or rank-two distinguished traces. It is an author-level exact finite theorem, independent review and external priority pending, with no additional original count.
+Combining with the prior complete diagonal-model exclusion proves the stated lane. This section alone does not exclude rank-one trace forms with both radicals of E-span three; the subsequent [complete residual census](quartic-rankone-census-agent20.md#5-complete-residual-census-and-rank-one-exclusion-7-december-2026) closes that branch at q=5. Rank-two distinguished traces remain open. It is an author-level exact finite theorem, independent review and external priority pending, with no additional original count.

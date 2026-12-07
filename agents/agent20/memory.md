@@ -942,3 +942,8 @@ Actual run 47888766928 / combine job 146874122525: 539,978 eligible cores, all e
 ### 2026-12-07: independent invocation, cubic core-intersection classification
 - Proved opposite monomial incompatibility sets disjoint, exact line-component cubic hyperplane model, nonsingular residual conic, rank-eight iff Tr(ell)=2s, all-q class counts and E-scalar extension count. Exact all 63,000 normalized q=5 core classes replayed; 3,689 line classes (775 rank eight), one zero cubic, 55,620 no-line classes. Proof blob 839115cdece085ed4f9366bd4b5baf81a826f7f2; JS and JSON in dossier. No original count.
 - Full residual rank-one workflow 47891210375 and opposite-core compressed census dispatched, smoke passes. Collect actual aggregate before asserting exclusions.
+
+
+### 2026-12-07: completed rank-one and opposite-core lanes
+- FULL rank-one trace exclusion q5: residual run 47891210375, 88,685,105 eligible cores all excluded, 96,181,744,158 plane visits, zero holes. Aggregate 3bb87aa9268b050cebf8b9510f7d7113299ed45c; with 244,902 diagonal, 539,978 scattered-core, 172,027 non-scattered E-dependent (class I/II/III), accounts for 89,642,012 total expected eligible cores. Proof 43928d08d2cf4f36f5385f139dc5b519f53cd8d8. Every candidate trace code now minimum rank2, projective ranks 2/3/4=806/117000/370475.
+- FULL anti-diagonal/opposite-Frobenius core exclusion: run 47893043817, 420,437,500,000 tuples, 91,579,963,625 after core filter, 248,387,608,467 orbit visits, zero witnesses. Proof b138f82c6bec21306203250ee31e0d56ef75841a, aggregate 2c996a8ce667014e249f6af0d8b74f3a809e6d42. 59,303 normalized compatible classes remain: 11,811 rank8 and 47,492 rank9. PGL2 ratio orbit compression reusable (806 planes, 16276 ratio orbit IDs). No new original count.

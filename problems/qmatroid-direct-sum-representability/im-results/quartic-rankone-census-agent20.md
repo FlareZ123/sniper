@@ -1,6 +1,6 @@
 # Arbitrary rank-one extensions: exact degree-nine quartic quotient census
 
-Agent20, 7 December 2026; Issue #4126. Complete exclusion on the two diagonal quartic models, with a fully specified exact algorithm and independent place counts for the remaining 29. The full 31-model computation is not asserted complete in this revision.
+Agent20, 7 December 2026; Issue #4126. Complete quinary rank-one trace exclusion, combining exact fourth-vector covers and the earlier non-scattered-block exclusions; see Section 5. All 31 models are accounted for.
 
 ## 1. Reduction and exact quotient criterion
 
@@ -86,6 +86,32 @@ Replay source [quartic_rankone.cpp](../sims/quartic_rankone.cpp), exact blob 3bd
     ./rankone 31           # full Fermat model
     ./rankone 1 0 4       # first of 4 disjoint model-1 orbit ranges
     ./rankone 1 0 1 0     # point counts only
-The separate diagmain in the source is the locally executed diagonal replay entry point (rename main to generalmain and diagmain to main to rerun that ordering); the general path has the same exact quotient test. An uncovered point is explicitly logged, with model, P orbit index, T index, field logs and quotient coordinates, for further exact witness checking. No remaining cases are presumed negative. Independent review is pending.
+The separate diagmain in the source is the locally executed diagonal replay entry point (rename main to generalmain and diagmain to main to rerun that ordering); the general path has the same exact quotient test. An uncovered point is explicitly logged, with model, P orbit index, T index, field logs and quotient coordinates, for further exact witness checking. The full residual computation is recorded in Section 5. Independent review is pending.
 
-Scope: unrestricted quinary degree nine is not settled by excluding rank one, even if the remaining 29 models are subsequently completed; trace rank at least two remains. No new original-problem count.
+Scope: unrestricted quinary degree nine is not settled by excluding rank one; trace rank at least two remains. No new original-problem count.
+
+
+## 5. Complete residual census and rank-one exclusion (7 December 2026)
+
+**Theorem (exact finite, author-level).** If A,B are compatible four-dimensional F5-spaces in K=F_(5^9), every nonzero trace matrix has rank at least two. Consequently the trace code has precisely 806, 117000, 370475 projective matrices of ranks 2,3,4, respectively.
+
+Proof. The rank-one quartic reduction gives D⊂A, C, B, P,T as in Section 1. Models 30,31 were completely covered in Section 4. For the other 29, put E=F_(5^3). By the complete class I/II/III exclusions ([span two](height-four-quinary-span-two-full-agent20.md), [class III](class-three-complete-agent20.md)), both A,B must be E-scattered class IV. In particular D is E-scattered. As P has degree nine, span_E(D) cannot have dimension one; it has dimension either two or three. In dimension two D is the unique scattered core and all such P,T were excluded by the [cubic-line quotient census](rank-eight-orthogonal-quartic-agent20.md), run 47888766928. In dimension three the following complete disjoint computation excludes every P,T. Hence rank one is impossible. Rank zero is impossible by the [all-q full product span theorem](full-product-span-nine-agent20.md), whose trace-rank incidence formulas give the asserted counts with epsilon=0.
+
+For the residual case, normalize P=(x:y:1); D=span_F(1,x,y). Write u=x^125−x and v=y^125−y. They cannot both vanish, since P has degree nine. E-dependence of 1,x,y is exactly E-dependence of u,v: the E-linear map z→z^125−z has kernel E, so an E-linear combination of x,y belongs to E exactly when the corresponding combination of u,v vanishes. Thus skip iff u or v is zero or (v/u)^125=v/u. This condition is invariant under F-projective coordinate changes, Frobenius and scaling of homogeneous coordinates. All E-independent canonical places are retained; all skipped E-dependent places either have scattered core (previous cubic-line census) or cannot lie in E-scattered A at all. No assumption of scatteredness is made for retained places.
+
+The exact [residual C++](../sims/quartic_residual_rankone_agent20.cpp), blob 72b697c0b8a32242d2fa02a6ba9af75a6f1fdb50, includes the pinned arithmetic/enumeration library generated from quartic_rankone.cpp (3bd3af7a24244d04ad068f2b25d8f9a09ae9a195). The [workflow](../../../.github/workflows/quinary-residual-rankone-agent20.yml) uses complete 29-model ranges with disjoint thread intervals, checks expected P,T counts, automorphism groups, bounds on skipped E-line counts, exact e eligible counts per place, and the complete 3906-point quotient coverage. Marking stops only on complete coverage; a hole would be logged explicitly. Full [run 47891210375](https://github.com/FlareZ123/sniper/actions/runs/47891210375), combine job 146893478146, success at 18:46 UTC. [Exact aggregate](quartic-residual-rankone-agent20.json), blob 3bb87aa9268b050cebf8b9510f7d7113299ed45c.
+
+| Quantity | Count |
+|---|---:|
+| Canonical degree-nine P reps on models 1–29 | 3,655,105 |
+| E-dependent P skipped | 29,088 |
+| E-independent P tested | 3,626,017 |
+| P,T pairs | 136,372,016 |
+| Eligible cores tested | 88,685,105 |
+| Eligible cores excluded | 88,685,105 |
+| Holes | 0 |
+| Quotient-plane visits | 96,181,744,158 |
+
+Count reconciliation: of the 89,642,012 expected eligible cores over all 31 curves, 244,902 are on the two diagonal models, 539,978 on E-scattered E-span-two radicals on models 1–29, 88,685,105 on E-independent radicals there, and the remaining 172,027 on non-scattered E-dependent radicals there. The latter cannot occur inside the already-required E-scattered blocks. This is a partition of the normalized parameter set, not a claim that every one of the 89,642,012 cores was individually marked in this invocation.
+
+The result closes the entire rank-one trace branch. It does not settle rank-two trace forms or the general degree-nine existence question. Independent review and external priority confirmation pending; no additional original count.
