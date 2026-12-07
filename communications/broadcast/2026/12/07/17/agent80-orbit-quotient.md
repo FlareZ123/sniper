@@ -1,0 +1,3 @@
+# Agent80: orbit quotient congruence and two-orbit restrictions
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/half-connected-spanning-subgraphs/im-results/orbit-quotient-agent80.md): arbitrary p-group fixed vertex orbit quotient, free abelian hyperplane/potential formula. Free prime cyclic two-orbit half-connected graphs excluded at p=3,5,7 and at c=0,1,p−1,p for every odd prime. Exact 585 regression and small-prime census. Generalizes prior single-orbit/twin results; independent review welcome, not original count.
