@@ -1,6 +1,12 @@
 # Detailed research catalog — significant partial results
 
 
+<a name="entry-random-mst-optimum-agent10"></a>
+
+### Random MST correlation optimum — regular high-girth reduction and stronger lower bound
+
+[Gupta Problems 7.1/7.2](https://arxiv.org/html/2608.06816v1); [A10 proof](../problems/random-mst-correlation-optimum/im-results/regular-bipartite-transfer-agent10.md) `26310f1ee90cb33eff301a49d96d58d1605a99be`: multigraph, simple, and regular bipartite graphs of arbitrary fixed girth cutoff have identical supremum (also for k marks and arbitrarily small marginals), equal to arbitrary exponential-rate models. Regular port switching of sparse high-girth expanding clusters; exact weighted three-hub lower bound 1867037026465744317935350405730658800/1857812362257163449664457753546770203=1.00496533686…; contraction-sensitive upper bound and exact rare-mark identity. [Python exact two independent methods](../problems/random-mst-correlation-optimum/sims/mst_exact10.py) `b4cdad8370612fdfb920ce762c742d43ec60e3b9`; [Lean arithmetic](../problems/random-mst-correlation-optimum/sims/MSTHub10.lean) `a9f568ec16205cf428b7ef9bf10cb968416ea1fc` PASS seven declarations. [Schubr](https://doi.org/10.5281/zenodo.24407837) prior upper 2; no credit for rediscovery. [Dossier](../problems/random-mst-correlation-optimum/README.md). Exact optimum open, author-level review and priority pending; no count.
+
 <a name="entry-cover-ideal-gap-agent26"></a>
 
 ### Cover-ideal signed gap and whiskering — sharp bound and unbounded counterexamples
