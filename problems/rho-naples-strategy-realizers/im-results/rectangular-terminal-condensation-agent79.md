@@ -256,12 +256,12 @@ Summing over this region gives \(A\Delta_n^{-3/2}\), and its normalized profile 
 \[
 -\tfrac12(1-t)^2d_n^2(1+o(1));
 \]
-the corresponding contribution is negligible. The analogous estimate controls \(\ell>\Delta_n\) outside the central window. To cover the remaining range \(\ell\to\infty\) with \(\ell/\Delta_n\to0\), put \(r_n=s_n^2/\Delta_n\). For \(r_n\lesssim\ell\le\varepsilon\Delta_n\), a dyadic split and the saddlepoint bound
+the corresponding contribution is negligible. The analogous estimate controls \(\ell>\Delta_n\) outside the central window. To cover the remaining range \(\ell\to\infty\) with \(\ell/\Delta_n\to0\), put \(r_n=s_n^2/\Delta_n\). For \(r_n\lesssim\ell\le\Delta_n/2\), where \(r_n=1/\theta_n\sim s_n^2/\Delta_n\), a dyadic split and the saddlepoint bound
 \[
 \frac{p_h(n-\ell)}{p_n}
-\le C\exp\!\left(\ell/r_n-c_0\ell^2/s_n^2\right)
+\le C\exp\!\left(\ell/r_n-\ell^2/(4s_n^2)\right)
 \]
-show that the intermediate contribution is \(o(B_*p_n+A\Delta_n^{-3/2})\); the range \(\ell=o(r_n)\) is the endpoint contribution by summability of \(q_\ell\). The same split after multiplication by \(\ell^p\) justifies the stated moment asymptotics. This proves the two-term normalizer and the two-scale conditional law. Applying the same split after multiplying by \(\ell^p\) gives the moment formulas: the endpoint moment is summable exactly for \(p<1/2\), while the central saddle contributes \(A\Delta_n^{p-3/2}\).
+show that the intermediate contribution is \(o(B_*p_n+A\Delta_n^{-3/2})\); the range \(\ell=o(r_n)\) is the endpoint contribution by summability of \(q_\ell\). The remaining interval \(\Delta_n/2\le\ell\le\Delta_n-Ms_n\) is controlled by the exact rate-function loss \(-\tfrac12(1-t)^2d_n^2(1+o(1))\), uniformly for (t=\ell/\Delta_n\in[1/2,1-M/d_n]); the central (O(s_n)) window is then handled by the local CLT. The same split after multiplication by \(\ell^p\) justifies the stated moment asymptotics. This proves the two-term normalizer and the two-scale conditional law. Applying the same split after multiplying by \(\ell^p\) gives the moment formulas: the endpoint moment is summable exactly for \(p<1/2\), while the central saddle contributes \(A\Delta_n^{p-3/2}\).
 
 Finally, in the balanced regime \(\lambda_n\asymp1\), the displayed two-term balance forces \(d_n^2=\log s_n+O(\log\log s_n)\). The saddlepoint rate expansion is then
 \[
