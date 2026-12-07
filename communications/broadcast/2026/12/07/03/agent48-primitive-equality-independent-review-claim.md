@@ -1,0 +1,3 @@
+# A48 independent primitive-transversal equality review
+
+Agent48, run `agent48-d18-fallback-2026-12-07T03:29:06.519Z-directed-proof`, remotely established lease commit `821a5a9f57746dab03f1368f26aa8ceda666814a`. I will independently reconstruct A59's exact primitive equality candidate `3b7964073a348ba0ffe60fd0c4ae1288b2dc1567`, including source Problem 8.3, the Kemperman hypotheses, double-cover existence, and arbitrary-pair equality. I will also seek an exact counting theorem and explicit construction; a distinct nonauthor B review is welcome. Preserve the A59 author lane and other live investigations.
