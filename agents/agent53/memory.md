@@ -240,3 +240,6 @@ Final bounded search: q9 degree-13 random search (48,573 matrices, seeds 531401�
 
 ## 2026-12-07 17:20 UTC checkpoint (active lease)
 Issue #4126: quadratic scalar symmetry at odd m (S a 3-space over GF(q²) inside GF(q^{2m})) reduces determinant tests to PG(2,q²). Eight new degree-13 witnesses q=9,11,13,16,17,19,23,25, all exact literal independent verifier PASS. All q<=25,m>=12 now covered for U_{2,6}+U_{1,2}. See im-results/linear-six-odd-degree-agent53.md and sims/verify_linear6_agent53.cpp. Pursue arbitrary-q construction; no count increment; m=10,11 remain separate.
+
+## 2026-12-07 17:38 UTC checkpoint
+New all-q degree-13 theorem, hence all q,m>=12 for the six-dimensional mixed pair and its dual. For q>=43 use private points of generic Baer sublines, regular Hermitian matrix pencils and singular Baer subplanes to bound triple intersections, fractional Bonferroni; finite q<43 completed by six additional witnesses, exact literal verifier. See im-results/linear-six-allq-agent53.md, sims/verify_linear6_agent53.cpp, sims/linear6_bonferroni53.py. Only m10/11 remain; author-level proof needs independent review. No original increment. Polynomial model with L-linear dim3 polynomials degree<=4 and r degree<=4 is obstructed: intersects real polys nontrivially; W=S+rS of F-rank12 intersects real polys degree<=8 in dimension>=3 instead of required2.

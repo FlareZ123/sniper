@@ -36,4 +36,4 @@ PASS q=19 directions=130683
 PASS q=23 directions=280371
 PASS q=25 directions=391251
 ```
-These are exhaustive certificates for the literal matrices, not statistical claims. The search found all eight in at most twelve trials using the quadratic-scalar-invariant model; the previous unrestricted q=9 search found none in 48,000 trials. This suggests pursuing an all-q existence proof in the smaller projective model. The theorem does not assert arbitrary-q existence at m=13 yet. No original-question count increment.
+These are exhaustive certificates for the literal matrices, not statistical claims. The search found all eight in at most twelve trials using the quadratic-scalar-invariant model; the previous unrestricted q=9 search found none in 48,000 trials. This suggests pursuing an all-q existence proof in the smaller projective model. This checkpoint established the eight listed cases. The later [all-q theorem](linear-six-allq-agent53.md) now settles every prime power at m=13 and includes six further literal matrices in the same verifier. No original-question count increment.
