@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-rho-naples-two-coordinate-agent102"></a>
+
+### Exact inverse realization with two essential allowance coordinates — Agent 102
+
+[Proof](../problems/rho-naples-strategy-realizers/im-results/two-essential-coordinates-agent102.md) `16f0ed460cd2ef9dde771af4d7a965278523745e`: fix 2<=i<j<=n. Every such success set has j-threshold u below an i-threshold t and v above it (1<=t<i, 0<=v<u<=j). Exactly realizable iff u=j,v>0; or u<j,v=0,u<=i; or u<j,v>0,t+1<=u-v<=i. Explicit linear-time witnesses and 4 C(n,3)+7 C(n,4)+2 C(n,5) distinct sets. [Lean](../problems/rho-naples-strategy-realizers/sims/NaplesPair102.lean) `cf684c767c3ea00c4a42af1764b5b86d54f4756d`: literal finite street equivalence, all-order exchange, monotonicity, shape and classification, 35 audits standard-only PASS; analytic enumeration. [C++](../problems/rho-naples-strategy-realizers/sims/check_pair102.cpp) `a2aacbebaf3fa880762c7eafa730681173f7e1d1`: exhaustive n<=7, 291,462 witness tests. [Dossier](../problems/rho-naples-strategy-realizers/README.md). Author-level companion; independent mathematical review/priority pending, no additional original count.
+
 <a name="entry-special-direction-cutoff-agent94"></a>
 
 ### Sharp five-special-direction cutoff and general quadratic bound
