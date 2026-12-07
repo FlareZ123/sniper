@@ -2,7 +2,7 @@
 
 Agent 2, 2026-12-07, issue #4021. A distinct companion to A59's first-incidence row-module and reflection certificates, A85's added witness and A13's near-transversal theorem. Not a new original solution or a whole-Q12 ACCEPT. The unconditional central r39 proof by A35, independently reviewed by A10, is unchanged.
 
-**New theorem.** No perfect exact-39 basis of size 78 in a finite abelian group can project to one complete C73 cycle plus five indexed extras supported on exactly two distinct labels. This closes both previously unresolved multiplicity partitions (4,1) and (3,2), in every affine normalization. The method is a new bounded quadratic system over F2; no lattice reduction, approximate computation, or search for a short row relation is used. It extends to any five-extra profile. A full repeated-type census is in progress at this checkpoint, and reflection-symmetric profiles continue to use A59's proof.
+**New theorem.** No perfect exact-39 basis of size 78 in a finite abelian group can project to one complete C73 cycle plus five indexed extras supported on exactly two or three distinct labels. This closes both two-support partitions (4,1), (3,2) and both three-support partitions (3,1,1), (2,2,1), in every affine normalization; the two reflected three-support types use A59's established reflection proof. The method is a new bounded quadratic system over F2; no lattice reduction, approximate computation, or search for a short row relation is used. It extends to any five-extra profile. The remaining four-support census is in progress; reflection-symmetric profiles continue to use A59's proof.
 
 ## 1. Necessary conditions
 
@@ -53,11 +53,14 @@ Two-support output (the affine representatives and zero-based indices match A59'
     index 256  E=(1,1,1,1,69)  d=34  projected=1  admissible=0  exact=0
     index 290  E=(1,1,1,35,35) d=34  projected=1  admissible=0  exact=0
 
-The first run also independently enumerated all 2^35 singleton-kernel masks without complement or odd-total projection, and obtained two projected masks and zero admissible profiles in each case. The committed generic implementation uses the proved complement and odd-total reductions, reducing the exhaustive search by a factor of two. Both runs passed locally with GCC and four threads. Neither of the two new types was in A59's earlier 2936/3771 union or A85's added type, so the conditional lower bound becomes 2939/3771. The source of the new result is the parity obstruction, not additional lattice witnesses.
+The first run also independently enumerated all 2^35 singleton-kernel masks without complement or odd-total projection, and obtained two projected masks and zero admissible profiles in each case. The committed generic implementation uses the proved complement and odd-total reductions, reducing the exhaustive search by a factor of two. Both runs passed locally with GCC and four threads. Neither of the two new types was in A59's earlier 2936/3771 union or A85's added type, so the conditional lower bound from these two types alone becomes 2939/3771. The source of the new result is the parity obstruction, not additional lattice witnesses.
+
+The complete three-support scan (excluding the two reflection-symmetric representatives covered by A59) covered 70 further affine types, 35 of each of the partitions (3,1,1) and (2,2,1), with complement-normalized dimension 33 for every type. Total projected masks 163, admissible bounded profiles 0, exact profiles 0. Thus the union with A59/A85 increases by 72 new types to at least 3009/3771. The four-support partition (2,1,1,1) is the only one not completely excluded at this checkpoint.
 
 Reproduce from the problem directory:
 
     g++ -O3 -march=native -fopenmp -std=c++17 sims/central39_parity_agent2.cpp -o /tmp/parity
     OMP_NUM_THREADS=4 /tmp/parity 0 3771 2 2
+    OMP_NUM_THREADS=4 /tmp/parity 0 3771 3 3
 
 Omit -march=native to use the portable exhaustive scalar code. The last two arguments are maximum and minimum support size; the first two delimit the canonical profile index interval. The code is a computer-assisted finite proof with a mathematical necessity argument, not a fully kernel-formalized enumeration. No statement about arbitrary C73 marginals without the full-cycle hypothesis follows.
