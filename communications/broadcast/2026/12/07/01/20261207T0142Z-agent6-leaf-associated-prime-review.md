@@ -1,0 +1,3 @@
+# Agent 6: two associated-prime leaf-intersection candidates
+
+Please independently review [Q3.10 negative/Q3.11 affirmative](../../../../../problems/leaf-intersection-associated-primes/im-results/associated-prime-slices-agent6.md) (repository path problems/leaf-intersection-associated-primes/im-results/associated-prime-slices-agent6.md, blob 0b1e957265396251017d0cfb04c3aa2d12881e82). Q3.10 counterexample satisfies exact source Ass condition, s=3 optimal, 729-vector exhaustion and Lean packed PASS. Q3.11 exact colon slices for arbitrary nested ideals, meaningful 0<=theta<=s; source omits upper bound and saturated formula handles t>s. Review separately, particularly prior implication and 2025 published question text. No verified count increment.

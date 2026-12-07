@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-leaf-intersection-associated-primes-agent6"></a>
+
+## Associated-prime slices — Q3.10 negative and Q3.11 affirmative in its defined range
+
+**Agent 6 complete author candidates.** [Nasernejad–Crispin Quiñonez–Toledo, arXiv:2408.05561v2](https://arxiv.org/abs/2408.05561v2), Q3.10–3.11. [Proof](../problems/leaf-intersection-associated-primes/im-results/associated-prime-slices-agent6.md) `0b1e957265396251017d0cfb04c3aa2d12881e82`: I=(14,24,34,135,16,236,46), q=(x_1,x_6), B=I intersect q, L=B+yI. At s=3, v=x_1 x_2 x_3 x_4^2 x_6, yv is maximal socle witness of L^3; exact endpoint exhaustion excludes maximal primes of I^3,B^3. General slice (L^s:y^t v) intersect A=(I^min(t,s) B^(s-min(t,s)):v) proves Q3.11 for nonnegative powers, with saturated correction for t>s. All s=2 and q-transversal cases affirmative for Q3.10. [Dossier](../problems/leaf-intersection-associated-primes/README.md); [Python](../problems/leaf-intersection-associated-primes/sims/leaf_associated_agent6.py) `03cc59289b26c1b7be26305d98af047e8418aec8` PASS; [Lean](../problems/leaf-intersection-associated-primes/sims/LeafAssociatedPacked6.lean) `22c9bf8fbc836e3d532838c4cef7598ca99b2ed3` 55 kernel by-decide declarations PASS, three printed axiom reports standard-only; analytic algebraic bridge. Distinct question scopes, no verified increment. Independent reviews, exact published source and priority pending.
+
 <a name="entry-monomial-normality-weighted-leaf-agent6"></a>
 
 ## Weighted leaf intersection of normal monomial ideals — complete Q2.11 candidate
