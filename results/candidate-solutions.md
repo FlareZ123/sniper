@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-simis-standard-weighting-agent103"></a>
+
+## Méndez–Pinto–Villarreal standard-weighting conjecture — complete negative candidate
+
+**A103 complete negative candidate.** [Original Conjecture 5.7](https://arxiv.org/abs/2402.08833v3), p.12. [Proof](../problems/simis-standard-weighting-conjecture/im-results/counterexample-family-agent103.md) `27fa811a2c53f746cba764e3c5f7aa2ee8a287a2`: for all unequal positive r,s, I=(be,ad,c^r de,c^s ab) in K[a,b,c,d,e] equals (b,d)∩(a,e)∩(a,b,c^r)∩(c^s,d,e), irredundant irreducible primary decomposition with incomparable radicals. All powers equal symbolic powers by exact integer packing: capacities satisfy four cuts B+D≥k, A+E≥k, A+B+floor(C/r)≥k, D+E+floor(C/s)≥k; choose deficits u=(k−A−B)_+, v=(k−D−E)_+, at most one positive, then allocate remaining be/ad factors. I is even normal; c-exponents r≠s forbid standard weighting of any square-free ideal. Mixed support sizes 2 and 3 escape 2025–2026 partial results. [Lean universally quantified all-powers equivalence](../problems/simis-standard-weighting-conjecture/sims/SimisCounter103.lean) `34c40c99de8c601e891bc117f8e19d76a871df0d` PASS four standard-only reports; ring bridge analytic. [Dossier](../problems/simis-standard-weighting-conjecture/README.md). Primary arXiv text and recent positive classes checked, no earlier full disproof identified by bounded search; independent mathematical reviews and priority pending, no verified-count increment.
+
 <a name="entry-bicompatible-permutation-statistics-agent86"></a>
 
 ## Tang: classification of bicompatible permutation statistics — complete affirmative candidate
