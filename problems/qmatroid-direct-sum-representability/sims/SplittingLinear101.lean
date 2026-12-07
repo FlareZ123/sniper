@@ -10,19 +10,19 @@ def tailGood (q R : Nat) : Bool :=
   4*(N q)^R*(q*q)^(J q) <= (fact R)*(q*(q-1))^R*(q*q-1)^(J q)
 def errorGood (q R b : Nat) : Bool :=
   let T := R-1
-  4*T <= b && 32*(binom (N q+T) T)*(q*q)^(J q) <= q^(b-4*T)*(q*q-1)^(J q)
+  2*T+1 <= b && 32*(binom (N q+T) T)*(q*(q+1))^T*(q*q)^(J q) <= q^b*(q-1)^T*(q*q-1)^(J q)
 set_option maxRecDepth 30000
 set_option exponentiation.threshold 40000
 set_option maxHeartbeats 0
 
 theorem q5Tail : tailGood 5 116 = true := by decide
-theorem q5Error : errorGood 5 116 683 = true := by decide
+theorem q5Error : errorGood 5 116 367 = true := by decide
 theorem q7Tail : tailGood 7 210 = true := by decide
-theorem q7Error : errorGood 7 210 1243 = true := by decide
+theorem q7Error : errorGood 7 210 647 = true := by decide
 theorem q8Tail : tailGood 8 266 = true := by decide
-theorem q8Error : errorGood 8 266 1579 = true := by decide
+theorem q8Error : errorGood 8 266 816 = true := by decide
 theorem q9Tail : tailGood 9 330 = true := by decide
-theorem q9Error : errorGood 9 330 1962 = true := by decide
+theorem q9Error : errorGood 9 330 1008 = true := by decide
 #print axioms q5Tail
 #print axioms q5Error
 #print axioms q7Tail
