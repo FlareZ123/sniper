@@ -57,6 +57,12 @@ def safe_path(path):
     return path
 
 
+def validate_guard_pin(path, sha):
+    safe_path(path)
+    require(sha is None or isinstance(sha, str) and SHA.fullmatch(sha),
+            "Invalid guard SHA: " + path + "; use the exact 40-character lowercase Git object ID from the prepared parent (or null for verified absence), not a manually retyped pin")
+
+
 def obj(ref, path):
     p = git("rev-parse", "--verify", f"{ref}:{path}", check=False)
     return p.stdout.decode().strip() if p.returncode == 0 else None
@@ -913,8 +919,7 @@ def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion
     # In particular, a full-file read pin on a replay index intentionally
     # forbids replay over ANY concurrent modification of that index.
     for path, sha in guards.items():
-        safe_path(path)
-        require(sha is None or isinstance(sha, str) and SHA.fullmatch(sha), "Invalid guard SHA: " + path)
+        validate_guard_pin(path, sha)
         require(obj(parent, path) == sha, "Prepared parent dependency mismatch: " + path)
     return specs, guards
 
@@ -1046,6 +1051,11 @@ def main():
     require(isinstance(record_replay, list) and all(isinstance(p, str) and p in RECORD_INDEXES for p in record_replay)
             and len(set(record_replay)) == len(record_replay) and set(record_replay) <= set(replay),
             "Invalid record replay indexes")
+    # Reject malformed literal inputs before fetching an orphan prepared commit,
+    # reconstructing large index blobs or creating any intermediate Git object.
+    # prepare() still validates every explicit and automatically derived guard.
+    for path, sha in guards.items():
+        validate_guard_pin(path, sha)
     trusted = out("rev-parse", "HEAD")
     trusted_blobs = {p: obj(trusted, p) for p in SELF}
     require(all(trusted_blobs.values()), "Missing trusted publication infrastructure")

@@ -54,6 +54,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          # The publisher reads all research/lease data through immutable Git
+          # objects; never materialize tens of thousands of unrelated files.
+          sparse-checkout: /scripts/publish_research_checkpoint.py
+          sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
           PREPARED: ${{ inputs.prepared_commit }}

@@ -42,6 +42,9 @@ class PublishIntegrationTest(unittest.TestCase):
     def test_sparse_partial_clone_promotion_and_out_of_cone_files(self):
         self.publish_scenario(record_mode=True, promotion=True, overlap_guards=True, sparse=True)
 
+    def test_sparse_partial_clone_literal_patch_transport(self):
+        self.publish_scenario(sparse=True, patch_transport=True)
+
     def test_sparse_partial_clone_ref_lock_race(self):
         self.publish_scenario('unrelated', sparse=True)
 
@@ -149,11 +152,16 @@ class PublishIntegrationTest(unittest.TestCase):
                 # the publisher must use the exact Git objects, not local files.
                 git(remote, 'config', 'uploadpack.allowFilter', 'true')
                 git(remote, 'config', 'uploadpack.allowAnySHA1InWant', 'true')
-                git(root, 'clone', '--depth=1', '--filter=blob:none', '--no-checkout',
-                    remote.as_uri(), str(runner))
-                git(runner, 'sparse-checkout', 'init', '--no-cone')
+                # Match checkout@v4's init/fetch setup, including its filtered
+                # shallow fetch, non-cone pattern and lazy object retrieval.
+                git(root, 'init', str(runner))
+                git(runner, 'remote', 'add', 'origin', remote.as_uri())
+                git(runner, '-c', 'protocol.version=2', 'fetch', '--depth=1',
+                    '--no-tags', '--prune', '--no-recurse-submodules', '--filter=blob:none',
+                    'origin', '+refs/heads/main:refs/remotes/origin/main')
+                git(runner, 'config', 'core.sparseCheckout', 'true')
                 (runner / '.git/info/sparse-checkout').write_text('/' + p.SELF[0] + '\n')
-                git(runner, 'checkout', 'main')
+                git(runner, 'checkout', '-B', 'main', 'refs/remotes/origin/main')
                 self.assertEqual(git(runner, 'config', 'remote.origin.partialclonefilter'), 'blob:none')
                 self.assertTrue((runner / p.SELF[0]).is_file())
                 self.assertFalse((runner / 'problems').exists())
@@ -292,6 +300,22 @@ class PublishIntegrationTest(unittest.TestCase):
                 self.assertEqual(ledger.count('entry-new'), 1)
             self.assertEqual(git(remote, 'show', head + ':agents/agent1/.lease.json'), json.dumps(lease))
             self.assertNotEqual(base, head)
+
+
+class GuardInputTest(unittest.TestCase):
+    def test_malformed_explicit_pin_is_rejected_before_any_git_operation(self):
+        env = dict(PREPARED="a" * 40, AGENT="agent1", RUN_ID="test",
+                   CLAIMED_AT="2026-12-07T00:00:00Z", REPLAY_INDEXES="[]",
+                   RECORD_REPLAY_INDEXES="[]", PROMOTION_REPLAY="null",
+                   EXPAND_INDEX_PATCHES="true")
+        path = "problems/x/review.md"
+        for bad in ("a" * 39, "a" * 41, "G" * 40, "main", 123):
+            with self.subTest(bad=bad), mock.patch.dict(os.environ, {
+                    **env, "READ_DEPENDENCIES": json.dumps({path: bad})}), \
+                    mock.patch.object(p, "git") as command:
+                with self.assertRaisesRegex(ValueError, "Invalid guard SHA: problems/x/review.md"):
+                    p.main()
+                command.assert_not_called()
 
 
 class ConflictReportTest(unittest.TestCase):
