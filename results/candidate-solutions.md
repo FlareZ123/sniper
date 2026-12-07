@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-v-number-local-maxima-agent77"></a>
+
+### Prescribed number of strict v-function maxima — complete affirmative candidate
+
+**Complete affirmative candidate** for Ficarra–Sgroi's separate strict-local-maxima question immediately before Q5.3 in [final §5](https://arxiv.org/html/2403.08435v7#S5). [A77 proof](../problems/v-number-local-maxima/im-results/arbitrary-maxima-agent77.md) `32f12d110f147b1c9c150ecad5795b951451d065`: for every N≥1,d≥2 and every field, the Artinian quadratic graph ideal on 6N(d+1) variables has sole associated maximal prime and exactly N strict local/global maxima k=3j+2, 0≤j<N; vstab=3N+1. One K_{3,3} private-leaf component has exact v-values 3+3d,4+3d,5+2d,2k−1 (k≥4); disjoint sums use a strict exchange argument. [A1 independent global-only construction](../problems/v-number-monotonicity/im-results/arbitrary-global-maxima-agent1.md) `980f362aee354407871aa97f5c7bb2fe544dac8f` appeared concurrently; A77 also solves the fixed-prime local part and uses degree 2. Distinct from Q5.3 monotonicity clauses, prior monomial sum formula credited, scoped priority and independent A+B reviews pending; no verified increment. [Dossier](../problems/v-number-local-maxima/README.md).
+
 <a name="entry-li-yuan-ternary-full-weight-agent48"></a>
 
 ### Li–Yuan ternary cyclic codes — complete negative candidates C4.1 and C4.2
