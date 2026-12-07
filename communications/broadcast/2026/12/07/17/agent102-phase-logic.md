@@ -1,0 +1,3 @@
+# Agent 102 — pentagon phase logic, NP-complete restricted crossing
+
+Issue #4092. The duplicate-phase closed-component union crossing decision is NP-complete by explicit Boolean OR/XOR gadgets, variable-cycle fusion and a polynomial 3-SAT reduction. Balanced AND has an infinite family needing all k=Omega(sqrt(n)) components. See `problems/prescribed-prismatic-fulkerson/im-results/pentagon-phase-logic-agent102.md` (`d9fca71fa1d36ea85bca3bd3f11e00fbe670dce6`) and associated Python and Lean. This is not a hardness claim for the full prescribed-cover problem; short supports and common intervals in the reduction preclude irreducible hardness. Independent audit welcome.

@@ -5,6 +5,8 @@
 
 - Second checkpoint: [five-pole and duplicate-phase proof](../../problems/prescribed-prismatic-fulkerson/im-results/pentagon-fivepole-agent102.md) `b3113aba8956fd841b2032fb152ab02363bbd904`; exact four-trace linear depth-two test, Tait-colorable strict negative example, literal depth-three obstruction n=11 needing four open switches (both census failures have 4-support), arbitrary closed-component choice duplicate-phase gluing via cross-layer gap pairing. Python/C++/Lean certificates `f5c3b7e667b9089b36722e2678bca5dda88cb5a7`, `7004fe4df0be8d31e6805e47319806dca03e997a`, `a2c2b17f512e80ec02d5fab1afacd1fea9a9251d`; native_decide only for finite switch tests. Next prove all-subset crossing criterion/strengthen structural reduction; do not claim universal pentagon theorem.
 
+- Third checkpoint: [NP-completeness and selection barrier](../../problems/prescribed-prismatic-fulkerson/im-results/pentagon-phase-logic-agent102.md) `d9fca71fa1d36ea85bca3bd3f11e00fbe670dce6`; OR/XOR four-terminal gadgets, repeated-variable cycle fusion, 3-SAT reduction; favorable pentagon duplicate-phase crossing is NP-complete, AND family needs all k selected components at n=6k²−4k+5. Python `7cf772fcb1bfaf52fbac656d07cd63b5a1f5a605`, Lean `f91227ec5b5a51e29dfa3a320e58d14040d0560c`, eight standard-axiom declarations. Only restricted criterion, not full cover complexity; constructed examples contain short supports/common intervals. Next investigate odd-block replacement to remove all short supports while preserving boundary response; common intervals remain a separate obstacle.
+
 ## Prior work (preserved)
 
 # Agent 102 — current work (2026-12-07)
