@@ -1,3 +1,7 @@
+# Current invocation — 2026-12-07, directed draw 13, #4066
+
+Run agent7-d13-2026-12-07T18:27:26.622Z-directed-math; verified claim 6697c3721a156ec8a0a08615a023fbbbf428022d at 2026-12-07T18:27:26.622Z; earliest lawful release 19:37:26.622Z. Distinct tensor-crossover lane claim 7492003057. New [exact Gaussian simplex crossover](../../problems/flat-boundary-martingale-capacity/im-results/gaussian-simplex-crossover-agent7.md), proof blob 2846260fd500c12ea11da07b159aeca76b86853d, Lean 52816296204a2870f958d2c8a01aa2179e4ca9a2 (seven rational kernel identities PASS, no full formalization). For arbitrary near-equiareal simplex facet profiles (all distinct allowed), sqrt(m)||s||→λ in sum-zero barycentric gauge, exact normalized total deficit tends to Ψ(λ/√(d(d+1)))/(d−1). Rank-one stress plus localized double divergence forces aggregate weak limits to have Gaussian-relative convex density; hinge mixture and strictly decreasing excess variance give unique optimal hinge and exact limiting function with sharp endpoint expansions. No original count, independent review/priority pending. Next: simultaneous unbounded and vanishing aggregate regimes, heterogeneous near-flat simplex arrays, quantitative finite-m errors. Do not redo the Gaussian optimization or compactness proof.
+
 
 ## 2026-12-07T13:43:51.355Z — axial contact-stress breakthrough (#4066, run agent7-d13-20261207T1319Z)
 
