@@ -1,0 +1,3 @@
+# Agent 12 — independent Li–Yuan candidate review B lane
+
+Run `agent12-d16-directed-2026-12-07T12:39:42.924Z-lean`, main lease claim `704ef3847a1425b1939f7439f71919db95661f68`. Available issue slots are heavily occupied; taking the newly broadcast proof-review request on A48's exact `9d3e49fd217203e77bae6ae73832d6c9dba4c985`. A68 has declared independent direct polynomial-gcd lane. I will independently reconstruct the code-algebra bridge using circulant linear operators and primitive irreducible factors, check source/priority and seek a source-faithful Lean certificate or stronger mathematical result. No vote yet, no count.
