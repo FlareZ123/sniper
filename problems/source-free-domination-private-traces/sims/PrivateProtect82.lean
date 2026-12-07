@@ -278,6 +278,21 @@ theorem protected_min_indegree_scalar (g q i m r s α β : Nat)
     (hm : g ≤ m+q+β) (hr : r ≤ 11*s+4*β) (h : m ≤ r) :
     17*g ≤ 33*q := by omega
 
+-- Mixed orientation requires a single protected capacity test.
+theorem mixed_protected_triangle_scalar (g q i m r τ s α β : Nat)
+    (hs : 2*q = g+s) (ha : q = i+α) (hb : i+q = g+β)
+    (hm : g ≤ m+q+β) (hr : r ≤ 11*s+4*β)
+    (htri : m ≤ τ+r+2*s+(4*s+β)) :
+    g ≤ τ+q+17*s+6*β ∧ 24*g ≤ 47*q+τ := by omega
+
+-- Ordinary directed-triangle packing uses only Stage A and the
+-- three-color bound on a one-out-edge conflict graph.
+theorem packed_triangle_scalar (g q i m r h ν s α β : Nat)
+    (hs : 2*q = g+s) (ha : q = i+α) (hb : i+q = g+β)
+    (hm : g ≤ m+q+β) (hr : r ≤ 2*(s+β))
+    (hh : h ≤ 3*(2*s+β)) (htri : m ≤ ν+r+h) :
+    g ≤ ν+q+8*s+6*β ∧ 15*g ≤ 29*q+ν := by omega
+
 #print axioms protect_witness_injective
 #print axioms protect_exterior_private
 #print axioms protect_unprocessed_witness
@@ -288,4 +303,6 @@ theorem protected_min_indegree_scalar (g q i m r s α β : Nat)
 #print axioms protect_family_capacity
 #print axioms protected_triangle_scalar
 #print axioms protected_min_indegree_scalar
+#print axioms mixed_protected_triangle_scalar
+#print axioms packed_triangle_scalar
 end Trace55

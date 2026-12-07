@@ -10,14 +10,19 @@ Let D be a finite loopless source-free digraph, g its domination number, q the m
 
 Then alpha,beta are nonnegative, alpha+beta=s, and
 
-    tau >= g-q-21s-7beta,                                     (1)
-    29g <= 57q+tau.                                           (2)
+    tau >= g-q-17s-6beta,                                     (1)
+    24g <= 47q+tau.                                           (2)
 
-In particular every strongly connected digraph of order at least two other than the directed triangle has q/g >= 29/57 = 1/2+1/114. This replaces the earlier 69/137 uniform coefficient of [A55](private-uniform-stability-agent55.md). In addition, if every vertex has indegree at least two, then
+In particular every strongly connected digraph of order at least two other than the directed triangle has q/g >= 24/47 = 1/2+1/94. This improves our [first 29/57 bound](https://github.com/FlareZ123/sniper/blob/f732dcee500ac491271fcc2993bc47713619670f/problems/source-free-domination-private-traces/im-results/protected-triangle-stability-agent82.md), which replaced the earlier 69/137 uniform coefficient of [A55](private-uniform-stability-agent55.md). In addition, if every vertex has indegree at least two, then
 
     17g <= 33q.                                               (3)
 
-No optimality claim for these constants is made. The estimates are structural: the proof finds at least g-q-21s-7beta disjoint indegree-one directed triangles, not merely a bound on a number of vertices. The exact equality classification of A46/A33 and the stronger, separate distinct-trace stability theorem are unchanged.
+Let nu be the largest number of vertex-disjoint directed 3-cycles (not necessarily induced). Then
+
+    nu >= g-q-8s-6beta,
+    15g <= 29q+nu.                                           (5)
+
+In particular q/g >= 15/29 for digraphs with no directed 3-cycle. No optimality claim for these constants is made. The estimates are structural: the proof finds at least g-q-17s-6beta disjoint indegree-one directed triangles, not merely a bound on a number of vertices. The exact equality classification of A46/A33 and the stronger, separate distinct-trace stability theorem are unchanged.
 
 ## 1. Exchange setup and the deficit budgets
 
@@ -84,21 +89,39 @@ Proof. Put a conflict edge j,k if f_j hits w_k or f_k hits w_j, j != k. For a ma
 
 This lemma is robust to repeated alternatives, additional arcs outside the protected vertices, arbitrary order of clean exchanges and possible skipped swaps. Its all-size formal statement `Trace55.protect_family_capacity` in [PrivateProtect82.lean](../sims/PrivateProtect82.lean) is `card R + 5*card T <= 9*q + card (Inners arc T)` under the exact graph hypotheses just stated. The Lean proof imports A55's proved clean exchange and prescribed saturation, constructs a largest directed matching by finite cardinal maximization, proves its unmatched remainder conflict-free by a literal one-edge extension, and proves both capacity bounds by injections into the exceptional-internal or noninternal-private sets. The protected-private and clean-demotion run invariants are kernel proved, rather than treated as assumptions.
 
-## 4. Apply protection twice rather than repeat all pruning
+## 4. Apply protection once in a mixed-orientation state
 
-Starting from S and all M4 indices, prescribe b_j->y_j. In the first terminal optimal set T1, at least |M4|-s have been processed. For these, c_j is noninternal and y_j is its retained internal sole witness. The exterior b_j has global unique predecessor y_j.
+Classify the M4 indices into good (both c_j and y_j have global indegree one), type C (c_j has indegree greater than one), and type Y (c_j has indegree one but y_j has indegree greater than one). All good indices already give distinct indegree-one directed triangles. Let L be the number of bad indices, of either type.
 
-For every such c_j of global indegree greater than one choose an alternative f_j != b_j. It cannot equal any protected b_k: the original S-trace of c_j is exactly {b_j}. Thus all hypotheses of the protected-triple lemma hold for the indices with extra predecessors, in T1, with x=c, w=y, z=b. At most 4s+beta of them have global indegree greater than one. This argument uses a separate experimental rotation from T1; it does not alter T1 for the next step.
+Starting from S, prescribe b_j->y_j on all bad indices only. In the first terminal optimal set T1, at least L-s have been processed. The corresponding c_j are noninternal and y_j have sole selected predecessor c_j. From T1, prescribe c_j->b_j **only on the actually first-processed type Y indices**. At most s further skips occur. Call the second terminal optimal set T*.
 
-Now starting afresh from T1, prescribe c_j->b_j on every actually first-processed index. At most s further skips occur. In the second terminal optimal set T2, on every double-processed index y_j is noninternal (its original S-trace was {c_j}, no selected alternative b_k hits it and distinct Y sets are anticomplete), and b_j is its internal sole witness by global indegree one. Retain only the indices whose c_j already has global indegree one. For each such y_j with extra predecessors choose f_j != c_j. It cannot equal any other protected c_k because the original S-trace of y_j is exactly {c_j}. Apply the protected-triple lemma in T2 with x=y, w=b, z=c. At most 4s+beta further indices have global indegree greater than one at y_j.
+We now use one protected family in T*. For each first-processed type C index, take x=c_j, w=y_j, z=b_j. The second experiment retained c_j and y_j. The former remained noninternal by the prescribed exchange invariant; the latter still has sole selected predecessor c_j, because the only new insertions in the second experiment are original b_k of other indices, and its S-trace was {c_j}. The exterior b_j has global unique predecessor y_j. Choose any alternative predecessor f_j != b_j of c_j. Since the S-trace of c_j was {b_j}, f_j lies outside the original S.
 
-Every remaining index therefore provides a distinct indegree-one directed triangle. Combining the losses yields
+For each double-processed type Y index, take x=y_j, w=b_j, z=c_j. Immediately before its second swap c_j->b_j, y_j still has sole predecessor c_j by the same trace argument. The successful clean swap demotes y_j, which stays noninternal throughout the remaining second swaps. The retained b_j has global unique predecessor y_j; the exterior c_j has global unique predecessor b_j by the definition of type Y. Choose any alternative predecessor f_j != c_j of y_j. Since its S-trace was {c_j}, again f_j lies outside the original S.
 
-    tau >= m-r-2s-2(4s+beta)
-        >= g-q-21s-7beta.
+All triples are disjoint. Every protected exterior vertex z_j belongs to the original S, whereas all alternative f_j lie outside it. Thus the hypotheses of the protected-triple capacity lemma hold **simultaneously** for this mixed family. Its size is at least L-2s, so L<=6s+beta. Combining the losses yields
 
-This is (1). Since beta<=s and 2q=g+s, it implies 2tau>=g-57s, equivalently (2). In a strongly connected digraph an indegree-one directed triangle has no incoming arc from outside, so it must be the entire graph and, by the indegrees, exactly the directed triangle. Otherwise tau=0, proving the uniform gap. The empty graph satisfies all non-ratio inequalities.
+    tau >= m-r-L
+        >= g-q-17s-6beta.
+
+This is (1). Since beta<=s and 2q=g+s, it implies 2tau>=g-47s, equivalently (2). In a strongly connected digraph an indegree-one directed triangle has no incoming arc from outside, so it must be the entire graph and, by the indegrees, exactly the directed triangle. Otherwise tau=0, proving the uniform gap. The empty graph satisfies all non-ratio inequalities.
+
+## 5. A stronger ordinary directed-triangle packing inequality
+
+Return to the indices M1 after Stage A alone. Mark j in M1 if there is no y in Y_j with c_j->y. Each unmarked index yields a directed triangle b_j->c_j->y->b_j, with distinct triangles disjoint by disjointness of the original pairs and the Y sets. We bound the marked set H.
+
+For every j in H choose an arbitrary y_j in Y_j. Its original selected predecessor set contains some vertex d_j other than b_j, since b_j is nonprivate and y_j is exterior. By the marking condition d_j != c_j. If d_j belongs to another pair with index k in H, put an undirected edge jk. Otherwise put no edge. Each j creates at most one edge. Every induced subgraph of this undirected graph has at most as many edges as vertices: each edge comes from a distinct generating source in that subgraph, because each source generated at most one. Every nonempty induced subgraph therefore has a vertex of degree at most two. Deleting these recursively and greedily coloring in reverse order gives a proper three-coloring.
+
+Choose a largest color class R, of size at least |H|/3, and prescribe b_j->y_j for j in R. No d_j is removed: if it lies in a marked pair, that pair cannot have its index in R, and otherwise its pair is not processed anyway. The retained d_j is not among the processed c_k, for the same reason. Hence every actual insertion y_j is not good in the Stage A counting fact. There are at least |R|-s actual insertions but at most L0 bad ones. It follows |H|<=3(s+L0)<=6s+3beta. Thus
+
+    nu >= |M1|-|H|
+       >= m-2(s+beta)-3(s+L0)
+       >= g-q-8s-6beta.
+
+Since beta<=s, this gives 2nu>=g-29s, equivalently (5). This packing theorem needs neither the merged contamination stages B-D nor the protected-triple capacity lemma.
 
 ## Verification and novelty scope
 
-The new protection lemma (all graph semantics, maximal matching, conflict-free saturation, both cardinal capacities) and the two final scalar inequalities are formally verified in `PrivateProtect82.lean` using the exact Git blobs Trace55.lean `86b03f2b609edaabd5434444f7b890b87e5667cd`, PrivateExchange55.lean `abc850997b00a88800337298daa995bb8048444d`, PrivateFixed55.lean `1bd1255e937ba9cb7f73d8acc871ae5e858bdcf0`. Build in sims with Lean 4.36.0-rc2: `lean -o Trace55.olean Trace55.lean; LEAN_PATH=. lean -o PrivateExchange55.olean PrivateExchange55.lean; LEAN_PATH=. lean -o PrivateFixed55.olean PrivateFixed55.lean; LEAN_PATH=. lean PrivateProtect82.lean`. Ten new printed axiom reports PASS, only standard propext, Classical.choice, Quot.sound or subsets thereof; no sorry/native_decide. The merged pruning and graph applications in Sections 2 and 4 are written proofs, not claimed end-to-end Lean formalized. The new quantitative coefficient and min-indegree consequence are companions, with independent review and wider external priority pending. A55's older bound is credited; the improvement is the merged contamination/local-defect experiments and the protected-triple capacity eliminating the expensive repeated global pruning. No original count change.
+The new protection lemma (all graph semantics, maximal matching, conflict-free saturation, both cardinal capacities) and the final scalar inequalities are formally verified in `PrivateProtect82.lean` using the exact Git blobs Trace55.lean `86b03f2b609edaabd5434444f7b890b87e5667cd`, PrivateExchange55.lean `abc850997b00a88800337298daa995bb8048444d`, PrivateFixed55.lean `1bd1255e937ba9cb7f73d8acc871ae5e858bdcf0`. Build in sims with Lean 4.36.0-rc2: `lean -o Trace55.olean Trace55.lean; LEAN_PATH=. lean -o PrivateExchange55.olean PrivateExchange55.lean; LEAN_PATH=. lean -o PrivateFixed55.olean PrivateFixed55.lean; LEAN_PATH=. lean PrivateProtect82.lean`. Twelve printed axiom reports PASS, only standard propext, Classical.choice, Quot.sound or subsets thereof; no sorry/native_decide. The merged pruning and graph applications in Sections 2, 4 and 5 are written proofs, not claimed end-to-end Lean formalized. The new quantitative coefficient and min-indegree consequence are companions, with independent review and wider external priority pending. A55's older bound is credited; the improvement is the merged contamination/local-defect experiments and the protected-triple capacity eliminating the expensive repeated global pruning. No original count change.
+
+The finite diagnostic `check_protected82.py` checks the actual randomized-order exchange paths, mixed family capacity, and directed-triangle packing certificate on all source-free labelled digraphs through order four and seeded larger examples. This is diagnostic corroboration, not a proof premise.
