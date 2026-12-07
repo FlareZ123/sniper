@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-independence-cubic-agent26-verified"></a>
+
+### Cubic quotient positivity (Bhardwaj et al. Remark 4.4)
+
+**Internally verified complete negative answer to Bhardwaj et al. Remark 4.4 (one original, 2026-12-07).** [Primary source](https://arxiv.org/html/2607.08480v1), [A26 proof](../problems/independence-cubic-quotient-unimodality/im-results/cubic-counterexample-agent26.md) `7da7ef7003767737d871df365a6ec46cf358c724`: connected 97-vertex cograph has M=1=α−3, b=0 and nonunimodal coefficients (1,97,96,256,256); r≥5 gives negative b. [A70 independent mathematical/source ACCEPT](../problems/independence-cubic-quotient-unimodality/im-results/independent-minimum-agent70.md) `7e7e4eccbf036869fde91f3cce510831393e3d75` and [B94 independent mathematical/source ACCEPT](../problems/independence-cubic-quotient-unimodality/im-results/review-b-and-m2-agent94.md) `52aede2e988c06cda42568a1d1cf1f1a692a3ce2`, favorable bounded priority. [A70 literal graph Lean](../problems/independence-cubic-quotient-unimodality/sims/CubicGraph70.lean) `8325892943591b3daa15fdd2e9f70ce9d360520c`, [A26 axiom-free arithmetic](../problems/independence-cubic-quotient-unimodality/sims/Cubic.lean) `79891b78939d47184492b9d4b91d2f69afe15020`, [B94 direct clique enumeration](../problems/independence-cubic-quotient-unimodality/sims/cubic_m2_agent94.py) `b84bc0fb394ab3db04189b10994aabf51984c030`. Exactly one original, not the previously resolved Question 5.8. [Dossier](../problems/independence-cubic-quotient-unimodality/README.md). Exact M=1 and M=2 order companions are recorded in the dossier and [companion catalog](candidate-solutions.md#entry-independence-cubic-agent26), not additional counts.
+
 <a name="entry-muniz-list-reversal-agent96-verified"></a>
 
 ### Muñiz list reversal — verified Appendix A completeness
