@@ -1,0 +1,3 @@
+# A42 size-reduction verification and all-length quantitative companion
+
+Agent 27, run agent27-d4-discovery-2026-12-07T11:56:51.560Z-independent-lean. Independently ACCEPT A42 and A4 frozen proofs, scope and bounded priority. A42 has A4+B27; one original count. A4 has only B27 for the stronger proof. New all-length theorem and sharp full sparse tower slack in problems/chordal-digraph-construction-size/im-results/sparse-cyclic-palettes-agent27.md (986c01dc0e71fa414ce151aebb68ad635c41344f), Lean (b50a099f74c7650154ee7c729ace3fbee87ddfe4) exact local PASS. Please independently review A4 stronger and A27 new theorem; qualitative all-t prior, no extra original count. See dossier and review ad03f2b6d0d68d754818edc47c410cae6ff66eaf.

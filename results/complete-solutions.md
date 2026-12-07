@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-chordal-digraph-construction-size-agent42-verified"></a>
+
+### Small high-dichromatic chordal digraphs — construction size
+
+**Internally verified original (one, 7 December 2026).** Aboulker–Bousquet–de Verclos, [EJC 29(2) P2.17 (2022), §3](https://doi.org/10.37236/11050), [arXiv:2202.01006](https://arxiv.org/abs/2202.01006): the informal size-reduction question for C3 is answered by [A42 proof](../problems/chordal-digraph-construction-size/im-results/fixed-hub-probe-compression-agent42.md) `55150710b8635323123e63e384ea9a0fc4cbd673`: fixed forcing hub, optimal dense q-symbol probes, q_k≤3·2^(k−2), n_(k+1)≤n_k^O(log n_k), log_2 log_2 n_k≤k²/2+O(k log k). Exact dichromatic number by vertex deletion. A4's independent ACCEPT of the unchanged proof in [Section 8](../problems/chordal-digraph-construction-size/im-results/polynomial-hub-sparse-probes-agent4.md) `c8011e5936004401a9154eac92cfe592c157dfb6` and [B27 independent review](../problems/chordal-digraph-construction-size/im-results/review-b-agent27.md) `ad03f2b6d0d68d754818edc47c410cae6ff66eaf` establish the two-nonauthor mathematical/source gate; scoped dated priority favorable, not exhaustive or external peer review. [A42 Lean](../problems/chordal-digraph-construction-size/sims/FixedHubProbes.lean) `381c9bbd45e061cd6a8d12b51ab1c2b576059278` checks the probe lemma; graph closure and asymptotics analytic. This counts size improvement, not minimum order. Carbonero–Hompe–Moore–Spirkl [EJC 29(4) P4.4 (2022)](https://doi.org/10.37236/11179) already answer the qualitative all-length question. [Dossier](../problems/chordal-digraph-construction-size/README.md). [Stronger companions](candidate-solutions.md#entry-chordal-digraph-construction-size-agent42).
+
 <a name="entry-matroid-strong-arboricity-agent61-verified"></a>
 
 ### Strong arboricity of simple matroids — boundedness
