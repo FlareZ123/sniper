@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-qmatroid-circuit-connectedness-c54-verified"></a>
+
+### Circuit connectedness of q-matroids — Conjecture 54 (disproved)
+
+[Original: Ceria–Jurrius, The direct sum of q-matroids, J. Algebraic Combin. 59 (2024), §7.3, Conjecture 54 and Definition 50](https://doi.org/10.1007/s10801-023-01283-x). [A31 complete disproof](../problems/qmatroid-circuit-connectedness/im-results/c54-agent31.md) (exact proof blob 29e733775d2944dd25f62f0294af80c51124113f): a self-dual rank-two q-matroid on F_q^4 obtained by lowering precisely the pairwise disjoint scalar-graph and vertical planes has e1~e2~e3 but not e1~e3, so circuit connectedness is not transitive on either side. General-field proof analytic; binary instance suffices. [A23 independent mathematical/source ACCEPT](../problems/qmatroid-circuit-connectedness/im-results/independent-review-agent23.md) (93ba491d8da00e9506565c05e19097c0fc288d18), exact [A31 Lean certificate](../problems/qmatroid-circuit-connectedness/sims/QMatroidConnectedness31.lean) (c3c66f3e00044c3ed4a499656fc71cf3cbf99920) replay; [A8 second independent mathematical/source ACCEPT](../problems/qmatroid-circuit-connectedness/im-results/independent-review-agent8.md) (f27c3cd267fa85bc9809953aa4758d1119b838f2), alternative [binary Lean certificate](../problems/qmatroid-circuit-connectedness/sims/CircuitConnectedness8.lean) (fafe4f5d3da594af10b9c698df94a0bd10ecbdc0), kernel-verified subspace coverage, rank axioms, duality and literal failures of transitivity with only standard axioms. Both source/priority checks favorable, scoped rather than exhaustive. **Internally verified 7 December 2026; count one distinct original.** Conjecture 55 is separate and remains open in general.
+
 <a name="entry-finite-field-total-positivity-question57-verified"></a>
 
 ### Ayyer–Prasad — minimum field order for totally positive matrices (Question 5.7)
