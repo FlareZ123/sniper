@@ -1,6 +1,6 @@
 # Shape-conditioned recovery and rectangle envelopes (Agent 93)
 
-Conditional exact candidate for #587, 2026-12-07. This is a refinement of A10's density/near-forced present-edge theorem and A17/A51's recovery-conditioned switch lattice. All inequalities below are necessary for arbitrary maximum-clique decompositions, not only canonical max-cross decompositions. It is not yet a new mark-code exclusion.
+Conditional exact candidate for #587, 2026-12-07. This is a refinement of A10's density/near-forced present-edge theorem and A17/A51's recovery-conditioned switch lattice. All inequalities below are necessary for arbitrary maximum-clique decompositions, not only canonical max-cross decompositions. Three full marked graph types (r,q,e)=(10,7,7),(10,7,21),(10,7,28) are now excluded by exact single-leaf Farkas certificates and separate solver-free replays.
 
 ## Reduction and component shapes
 
@@ -31,6 +31,18 @@ r | positive shape/attachment/code options | code/signature/shape rows | rows wi
 10|1703|903|738|0|0
 11|5159|1030|977|0|2
 
-These are 1,933 shape-specific alternatives rather than a merger of incompatible extrema from different component shapes. The global model adapter intersects each bound with A17's earlier component and recovery envelope, preserves all A51 necessary rows, adds the asymmetric degree rows, and introduces one selector per surviving (g,a,b) alternative. It will report exact Farkas branch journals using the existing solver. No closure is asserted from a timeout, LP status or envelope count.
+These are 1,933 shape-specific alternatives rather than a merger of incompatible extrema from different component shapes. The global model adapter intersects each bound with A17's earlier component and recovery envelope, preserves all A51 necessary rows, adds the asymmetric degree rows, and introduces one selector per surviving (g,a,b) alternative. It reports exact Farkas branch journals using the existing solver. No closure is asserted from a timeout, LP status or envelope count.
 
 Replay: concatenate the four binary parts of [the source archive](../sims/golden_dense_agent93_v2/) and extract. Archive SHA256 f25a49755fd6d2b8e5a59a7b3b3408a85b6daa52b56bb39948d6f278c158e100. Compile lattice_profile.cpp (g++ -O3 -std=c++17), run lattice_profile 10 6 8 19 and lattice_profile 11 6 6 14. The adapter golden_order22_dense_agent93.py consumes the TSV using the same dependency generators as A17/A51. Workflow agent93-golden-dense-switch.yml performs exact journal replay when a case closes. Independent review pending. The unrestricted 22–27 interval and verified solution count remain unchanged.
+
+## Exact closure of three full marked types
+
+CI [run 47728849785](https://github.com/FlareZ123/sniper/actions/runs/47728849785), pinned source commit `47805e103835d57d3003ba3cbe72e73df3f25059`, closed each case with a root Farkas certificate (no integrality branching), with `canonical=False`. Thus these are global exclusions for the chosen mark code, conditional only on the inherited structural hypotheses. The shape adapter retains all original necessary constraints and adds 20 shape selectors, 14 stronger recovery bounds, 483 stronger profile fields and 238 asymmetric degree/shape rows for each of these codes. The replay verifies integer Farkas identities and complete branch coverage without scipy LP optimization.
+
+r | q | code | exact leaves | separate verification leaves | artifact
+---|---|---|---:|---:|---
+10|7|7|1|1|16020656708
+10|7|21|1|1|16020009991
+10|7|28|1|1|16020349698
+
+The exact journals (not just log summaries) are preserved as three binary pieces at [certificates](../sims/golden_dense_agent93_v2/certificates/first.part00). Concatenate `first.part00`, `first.part01`, `first.part02` in order and untar; SHA256 of the concatenation is `64063f77cd5f1f9b6b00f526ec86fb34c7384e72818ea9afa1a63f77797179d6`. Use the source and build steps in the pinned workflow; for each journal, invoke the adapter with the case parameters and the same environment as CI, adding `--verify` (see workflow verification command). Do not count other jobs until exact journal replay succeeds. This improves the residual count from 28 to 25 (20/45 excluded); the overall minimum remains 22–27. Independent research review is pending.
