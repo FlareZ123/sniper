@@ -1,0 +1,12 @@
+Lean 4.36.0-rc2; exit status 0. Three deprecation warnings for if_pos/if_neg only.
+'ClusterNoImport19.gap_monotone' depends on axioms: [propext, Quot.sound]
+'ClusterNoImport19.selected_cut' depends on axioms: [propext, Quot.sound]
+'ClusterNoImport19.deletion_monotone' depends on axioms: [propext, Quot.sound]
+'ClusterNoImport19.birth_monotone' depends on axioms: [propext, Quot.sound]
+'ClusterNoImport19.import_monotone' depends on axioms: [propext, Quot.sound]
+'ClusterNoImport19.frame_balance' depends on axioms: [propext, Quot.sound]
+'ClusterNoImport19.tree_cut_slots' depends on axioms: [propext, Quot.sound]
+'ClusterNoImport19.complete_length' depends on axioms: [propext, Quot.sound]
+'ClusterNoImport19.capacity_bound' depends on axioms: [propext, Quot.sound]
+'ClusterNoImport19.ratio_bound' depends on axioms: [propext, Quot.sound]
+'ClusterNoImport19.factorial_ratio_factor' depends on axioms: [propext, Quot.sound]
