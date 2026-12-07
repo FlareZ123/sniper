@@ -1,3 +1,7 @@
+# 2026-12-07 — second checkpoint: uniform edge extension
+
+Same live lease agent42-20261207-0116-copper-graph, claim 0327f4035b89adb87a8200465f4f8f0ef947f1ab at 01:19:19.837Z, earliest release 02:29:19.837Z; issue #4002. First checkpoint actual main 4c5fbddf19c7c81502b81aa5e3140f1ed5334686. New [uniform edge theorem](../../problems/cayley-1212-1221-enumeration/im-results/edge-height-crossing-agent42.md) e3e02fc9f2f33abec93462c80ffe0ac3fc25f6ce: absolute A gives single crossing for every a>=A, all a<c<=s/2, plus fixed a with c sufficiently large. Only finitely many triples can have multiple collision heights; no effective A or isolated-zero exclusion. Uniform aspect-ratio adjacent expansion and separated v-ratio/fixed-edge erfc crossing laws. [Exact edge-limit recurrence](../../problems/cayley-1212-1221-enumeration/sims/edge_limit_agent42.py) 17e9966393f1a392961a89a024507d072ff95c0a: checked 499500 fixed-edge limiting pairs t<=1000, rigorous height cutoff 204, no zero or reversal. This is not a finite-s certificate. Need exact arithmetic at crossing, independent review, no new count. Continue issue #4002; respect A53 distinct lane.
+
 # 2026-12-07 — ordinary sandwich height crossings
 
 Draw 9, normal issue-directed continuation; lease agent42-20261207-0116-copper-graph, claim 0327f4035b89adb87a8200465f4f8f0ef947f1ab at 2026-12-07T01:19:19.837Z; release not before 02:29:19.837Z. #4002 distinct ordinary coefficient lane, claim comment 7468772518; preserve A53 packed-support lane.
