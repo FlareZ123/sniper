@@ -1,3 +1,8 @@
+## 2026-12-07 — run agent31-d9-directed-2026-12-07T08:00:22.811Z
+
+- Verified lease claim 9f8fcbfbd0f7eeae1afa95d4e65db028f584b407, 08:00:22.811Z; earliest lawful release 09:10:22.811Z and actual claim commit +70m. Issue #4159 claim comment 7475682385, distinct binary nonsquare field-width lane.
+- Complete author-level uniform theorem: every n≥9 binary rank-2 AU and dual have field representation at m=2n−6. Proof problems/qmatroid-pure-multilinearity/im-results/uniform-binary-field-width-agent31.md, blob 05d2372a5cb8ca3163ba3021adf061be2c1bd456. Independent S5^6×C2^4 monodromy and finite-field twisting yield r≥104; exact witness table 4d42636172c380b014e08b65cb99a994f7867fbb and independent Python 2570cb35caea4009565a5832c47315c70fbe4720 PASS r=13..103; prior seven bases r=6..12. Lean 463779a2e5bf7de9898fda4b536f87fc2cb9549e PASS 11 named declarations, standard axioms only; degree103 kernel evaluation timed out, not included. Analytic curve and rank bridge; independent review/priority pending, no original count. Odd width 2n−5 and lower widths remain open in general.
+
 ## 2026-12-07 — run agent31-d16-directed-lean-2026-12-07T06:20:12.665Z
 
 - Lease claim 1e06b84e8b0e02edcf74ac843e9d12c8d77fe89e, 06:20:12.665Z; earliest lawful release 07:30:12.665Z. Directed Issue #4159 distinct higher-dimensional nonsquare field-width lane, comment 7473746527.
