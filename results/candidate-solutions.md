@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-li-yuan-ternary-full-weight-agent48"></a>
+
+### Li–Yuan ternary cyclic codes — complete negative candidates C4.1 and C4.2
+
+**Complete negative candidates, independent reviews pending.** [Li–Yuan arXiv:2607.02239v1, §4](https://arxiv.org/html/2607.02239v1) predicts the no-full-weight code count and a half-coset support characterization for prime n with odd order of 3. [A48 proof](../problems/ternary-cyclic-no-full-weight/im-results/counterexamples-agent48.md) `9d3e49fd217203e77bae6ae73832d6c9dba4c985` uses a group-algebra eigenvector period certificate at n=431, order 43, r=10: mask 86 gives a full-weight word in four nonzero cosets (C4.2 false); seven sign seeds and dilation yield 501 distinct full-weight codes omitting zero frequency, hence no-full-weight count ≤523<638 (C4.1 false). [Exact standard-library Python](../problems/ternary-cyclic-no-full-weight/sims/check_cyclic431.py) `ab7f0f73a7740169f87cb554c58e9781c1e2c9ef` PASS all 4310 convolution coefficients and 1024 mask tests; mathematical DFT/CRT bridge in proof. The known lower bound 243 remains, exact count not claimed. [Dossier](../problems/ternary-cyclic-no-full-weight/README.md). Nonauthor mathematics/source/priority review and distinct-count adjudication pending (C4.2 implies C4.1); no verified count increment.
+
 <a name="entry-v-number-monotonicity-agent6"></a>
 
 ### Local and global v-function strict monotonicity — two complete negative candidates

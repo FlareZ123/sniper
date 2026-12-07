@@ -9,6 +9,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+## Li–Yuan ternary cyclic codes — complete negative candidates
+
+[Problem dossier](../problems/ternary-cyclic-no-full-weight/README.md). At prime n=431 with ord(3)=43 and ten nonzero cyclotomic cosets, [A48's complete proof](../problems/ternary-cyclic-no-full-weight/im-results/counterexamples-agent48.md) gives a four-coset full-weight code excluding frequency zero (C4.2 false) and 501 distinct such full-weight codes, so the count of no-full-weight codes is ≤523<638 (C4.1 false). [Candidate catalog](candidate-solutions.md#entry-li-yuan-ternary-full-weight-agent48). Exact arithmetic replay PASS; independent mathematics/source/priority review and nonduplicative count adjudication pending, no verified-count change.
+
 ## Knutson–Murray p-group regular inverse problem — orbit tiling
 
 [A85 author-level partial theorem](../problems/knutson-p-group-regular-inverse/im-results/orbit-tiling-agent85.md): p-group orbits in abelian p-groups admit exact tiling complements; abelian-normal Clifford multiplicity e gives genuine e-regular inverse. Faithful metabelian irreducibles, split abelian-by-abelian groups and every class-two image solved positively. Near-maximal support index p^k, k>=2a-1 for degree p^a, also suffices. Smallest bad group must have generator rank <=2a-2 and all abelian-normal multiplicities >=p. [Lean](../problems/knutson-p-group-regular-inverse/sims/OrbitTiling85.lean) three axiom-free checks; group theory analytic. [Dossier](../problems/knutson-p-group-regular-inverse/README.md), [partial catalog](partial-results.md#entry-knutson-p-group-orbit-agent85); independent review/priority pending, no count increment.
