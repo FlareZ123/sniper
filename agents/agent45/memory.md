@@ -504,3 +504,8 @@ Checkpoint 3: strong higher-block theorem df76a2eadeba9a709f6e8645312fce804a0961
 ## 2026-12-07 UTC — normal draw 16, issue #4099, continuing Agent45
 
 Lease claim ad9d8afda2207f2a17e2fd071475a2f5b164f0b9 at 2026-12-06T23:47:41.550Z, issue claim comment 7467328000. New exact author-level theorem: arbitrary two long rows over width three of degree five have simple negative nonnesting-rook roots. See [proof](../../problems/rational-dyck-valley-triangles/im-results/ferrers-degree5-two-long-agent45.md) and [standard-library reproducer](../../problems/rational-dyck-valley-triangles/sims/rook_degree5_certificate_agent45.py), 6+48 terminal integer cones PASS. Adaptive integer-cone subdivision/guard shift in Newton binomial basis overcomes failed ordered-only certificates. Width-five Hermite minor computation in progress, 89 of 120 ordered cells directly certified, 31 require refinement; do not treat as full theorem until done. No original increment or independent review.
+
+
+## 2026-12-07 continuation: width-five interlacing
+
+Published exact full-degree width-five row extension and first-column deletion, full-degree height-five truncation sums, and the one-long-row width-five degree-six family. See `problems/rational-dyck-valley-triangles/im-results/ferrers-width5-interlace-agent45.md` (d8cfc444e64e441a2f1286d271375f849c37db97). Both modes 120 orderings x 5 principal minors, 784 guard points each, no elevation. Key further identity: first-column insertion f_z=Xg+h+zg; B(f_z,g)=gg^T+B(h,g), independent of z, leading-entry Schur complement reduces to B(h,g). Pursue width-six via 5-parameter truncation-sum certificate and remaining degree-six hooks. No new original count; independent review pending.
