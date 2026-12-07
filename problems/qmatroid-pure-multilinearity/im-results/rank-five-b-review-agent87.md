@@ -99,7 +99,7 @@ u\longmapsto (E_u(s_0,0),h_u)\in K^2,
 ]
 where (h_u) is the corresponding field-linear combination of the bottom-row multipliers. This map is \(\mathbb F_q\)-linear and injective. The exceptional plane (X) maps into one (K)-line; every independent pair not spanning (X) maps to a (K)-independent pair, since proportionality would give a common nonzero kernel vector for the joint evaluation isomorphism. Its image is therefore a rank-five linear set in (PG(1,q^5)) with exactly one point of weight 2 and all other occupied points of weight 1: a 2-club.
 
-De Boeck–Van de Voorde, *The weight distribution of linear sets in (PG(1,q^5))*, Finite Fields and Their Applications 82 (2022), 102034, explicitly proves that 2-clubs do not exist. The contradiction is applicable for every (q), including (q=2), although the separate A20 census is the dossier's chosen binary proof.
+De Boeck–Van de Voorde, *The weight distribution of linear sets in (PG(1,q^5))*, Finite Fields and Their Applications 82 (2022), 102034, explicitly proves that 2-clubs do not exist. The external no-2-clubs theorem applies for every (q). In this dossier the (q=2) width-five matrix case is established by the separate A20 exhaustive census, rather than by the (q\ge3) rigidity argument.
 
 ## Lean and reproducibility
 
@@ -115,7 +115,7 @@ These checks use only the ordinary Lean kernel and standard axioms (propositiona
 
 ## Novelty and dependencies
 
-The 2026 source paper poses the broader pure-multilinearity question and reports no known examples. The reviewed result is a new family-specific obstruction at (n=m=5): it upgrades the known field nonexistence (the 2-club obstruction) to matrix nonexistence by proving matrix-to-field rigidity. The 2022 2-club theorem is an external input, not a new result of this proof. Recent work on linear sets with two heavy points does not supply a one-heavy-point 2-club and does not settle this case. I found no later published result addressing this exact (AU_{2,5}), width-five matrix case.
+The 2026 source paper poses the broader pure-multilinearity question and reports no known examples. The reviewed result is a new family-specific obstruction at (n=m=5): it upgrades the known field nonexistence (the 2-club obstruction) to matrix nonexistence by proving matrix-to-field rigidity. The 2022 2-club theorem is an external input, not a new result of this proof. I found no later published result addressing this exact (AU_{2,5}), width-five matrix case.
 
 The family-wide conclusion “no pure representation at any width” also depends on the separately established A20 width-(m<5) obstruction and the Director's explicit field representations for (m\ge6). The A77 proof alone establishes the width-five obstruction for (q\ge3).
 
