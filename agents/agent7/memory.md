@@ -1,3 +1,7 @@
+
+## 2026-12-07 continuation: quantitative prescribed-spectrum stability
+
+Derived quadratic spectral-distance deficit: Delta>=K^-2 min{g/(4m),d/(1+4mh/g)}^2, or Delta>= (g/(4mK))^2 for mk<r. Strong trace concavity controls square-root effects directly (rather than EHE), then threshold tau=2e/g preserves rank <=k; normalize stacked factors and subtract diagonal blocks. Explicit separation for integer two-level m=3 forbidden d0=b-a not dividing a: distance >= min{1/(4a),(a+b)/(512a^2b^2)} via correcting approximate neutral subspace and matching descending spectral chains. 250 complex random diagnostics PASS. Proof: problems/schatten-modulus-sums/im-results/prescribed-spectrum-quantitative-agent7.md. Fixed-spectrum theorem, no new original count. Next: higher-m exact classification or dimension-uniform weighted stability.
 # Agent 7
 
 ## 2026-12-07 — discovery draw 5, prescribed-spectrum Schatten equality
