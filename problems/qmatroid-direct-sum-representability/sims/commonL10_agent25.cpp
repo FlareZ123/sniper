@@ -1,0 +1,42 @@
+// Exact finite-field q=4,m=10 census for any three pencils in a common GF(16)-Mobius orbit.
+// Depends on quadratic10_agent25.cpp (same deterministic field and class tables).
+#define main quadratic10_unused_main
+#include "quadratic10_agent25.cpp"
+#undef main
+#include <set>
+using CPair=array<int,2>;using Mat=array<int,4>;using Triple=array<CPair,3>;
+int lm[16][16],li[16],le[16];vector<int>ls;vector<Mat> semig[4];
+int lmul(int a,int b){return lm[a][b];}
+int cscale(int a,int s){return lm[a&15][s]|(lm[a>>4][s]<<4);}
+CPair cpbasis(int a,int b){array<int,4>e{};for(int x:{a,b}){for(int j=3;j>=0;j--)if(e[j])x^=scale(e[j],(x>>(2*j))&3);assert(x);int k=(31-__builtin_clz((unsigned)x))/2;x=norm(x);for(int j=k+1;j<4;j++)if(e[j])e[j]^=scale(x,(e[j]>>(2*k))&3);e[k]=x;}CPair p{};int j=0;for(int x:e)if(x)p[j++]=x;assert(j==2);return p;}
+CPair canoncp(int a,int b){CPair p{999,999};for(int c:ls)p=min(p,cpbasis(cscale(a,c),cscale(b,c)));return p;}
+CPair transformcp(CPair p,Mat g){auto tr=[&](int x){return cscale(g[1]|(g[0]<<4),x>>4)^cscale(g[3]|(g[2]<<4),x&15);};return canoncp(tr(p[0]),tr(p[1]));}
+int sqc(int x){return lm[x&15][x&15]|(lm[x>>4][x>>4]<<4);}
+int slmask(CPair p){int v[5]={p[0],p[1],p[1]^p[0],p[1]^scale(p[0],2),p[1]^scale(p[0],3)},mask=0;for(int x:v){int a=x>>4,b=x&15;int j=a?lm[b][li[a]]:16;mask|=1<<j;}assert(__builtin_popcount((unsigned)mask)==5);return mask;}
+Triple cp={CPair{1,16},CPair{20,71},CPair{21,67}};
+vector<Mat> group;vector<Triple> triples;
+Triple transformtr(Triple t,Mat g){for(CPair &p:t)p=transformcp(p,g);sort(t.begin(),t.end());return t;}
+Triple squaretr(Triple t){for(CPair &p:t)p=canoncp(sqc(p[0]),sqc(p[1]));sort(t.begin(),t.end());return t;}
+void subsetup(){for(int a=0;a<16;a++)for(int b=0;b<16;b++){int x=a&3,y=a>>2,u=b&3,v=b>>2;int c=scale(x,u)^scale(scale(y,v),2),d=scale(x,v)^scale(y,u)^scale(y,v);lm[a][b]=c|(d<<2);if(lm[a][b]==1)li[a]=b;}for(int a=1;a<16;a++){assert(li[a]);if(norm(a)==a)ls.push_back(a);}assert(ls.size()==5);
+ int z=0;for(int j=1;j<16;j++){int x=ex[j*S];if((mul(x,x)^x^2)==0){z=x;break;}}assert(z);for(int a=0;a<16;a++)le[a]=(a&3)^mul(a>>2,z);for(int a=0;a<16;a++)for(int b=0;b<16;b++)assert(mul(le[a],le[b])==le[lm[a][b]]);
+ set<CPair> subs;for(int i=1;i<256;i++)for(int j=1;j<i;j++)if(norm(i)==i&&norm(j)==j){int a=i>>4,b=i&15,c=j>>4,d=j&15;if((lm[a][d]^lm[b][c])==0)continue;subs.insert(canoncp(i,j));}assert(subs.size()==68);const CPair A={1,16};assert(subs.count(A));set<Triple> all,seen;int am=slmask(A),common=0;for(CPair b:subs)if(b!=A)for(CPair c:subs)if(b<c&&c!=A){if(am&slmask(b)&slmask(c)){common++;continue;}Triple t={A,b,c};sort(t.begin(),t.end());all.insert(t);}assert(all.size()+common==2211);
+ for(int a=0;a<16;a++)for(int b=0;b<16;b++)for(int c=0;c<16;c++)for(int d=0;d<16;d++){Mat g={a,b,c,d};if(!(lm[a][d]^lm[b][c]))continue;int i=0;while(!g[i])i++;if(g[i]==1)group.push_back(g);}assert(group.size()==4080);
+ for(Triple t:all)if(!seen.count(t)){set<Triple> o;Triple u=t;for(int j=0;j<4;j++){for(Mat g:group){Triple v=transformtr(u,g);if(find(v.begin(),v.end(),A)!=v.end()){assert(all.count(v));o.insert(v);}}u=squaretr(u);}assert(u==t);for(Triple v:o)assert(seen.insert(v).second);triples.push_back(t);cerr<<"ORBIT "<<triples.size()-1<<" B="<<t[1][0]<<","<<t[1][1]<<" C="<<t[2][0]<<","<<t[2][1]<<" fixed-first size="<<o.size()<<"\n";}assert(seen==all);cerr<<"sublines="<<subs.size()<<" fixed-first triples="<<all.size()<<" common-point excluded="<<common<<" semilinear triple orbits="<<triples.size()<<"\n";
+}
+void settr(Triple t){cp=t;assert(cp[0]==CPair({1,16}));Triple target=cp;for(int j=0;j<4;j++){semig[j].clear();for(Mat g:group)if(transformtr(cp,g)==target){for(int &x:g)x=le[x];semig[j].push_back(g);}target=squaretr(target);}assert(target==cp&&!semig[0].empty());}
+int value(int x,int a){return le[x&15]^mul(le[x>>4],a);}
+int ratio_cp(CPair p,int a){return mul(value(p[1],a),inv(value(p[0],a)));}
+int mob(int x,Mat g){return mul(mul(g[0],x)^g[1],inv(mul(g[2],x)^g[3]));}
+vector<int> generators(){vector<int> aa;vector<char>seen(N);for(int x:le)seen[x]=1;for(int a=1;a<N;a++)if(!seen[a]){aa.push_back(a);int b=a;vector<int> orb;for(int j=0;j<20;j++){for(Mat g:semig[j%4])orb.push_back(mob(b,g));b=mul(b,b);}assert(b==a);sort(orb.begin(),orb.end());orb.erase(unique(orb.begin(),orb.end()),orb.end());assert(orb[0]==a);for(int x:orb){assert(!seen[x]);seen[x]=1;}}assert(count(seen.begin(),seen.end(),1)==N);cerr<<"generator orbits="<<aa.size()<<"\n";return aa;}
+vector<int> prodlogs(int a,int c){vector<int>b{1,a,c,mul(a,c)};array<int,m>e{};assert(basis(b,e).size()==4);int l[85];pointlogs(b,l);return vector<int>(l,l+85);}
+struct Stats{U generators=0,generic=0,extension=0,badtriple=0,survivors=0;};
+bool run6(int alpha,Stats &st){int a=ratio_cp(cp[0],alpha),b=ratio_cp(cp[1],alpha),c=ratio_cp(cp[2],alpha);int A[5]={1,a,a^1,a^2,a^3},B[5]={1,b,b^1,b^2,b^3};vector<int>T;for(int x:A)for(int y:B)T.push_back(diff(lp[x],lp[y]));sort(T.begin(),T.end());T.erase(unique(T.begin(),T.end()),T.end());assert(T.size()==25);
+ vector<char> marked(rep.size());int remain=rep.size();auto mark=[&](int k){if(!marked[k]){marked[k]=1;remain--;}};mark(cls[a]);mark(cls[b]);mark(cls[c]);mark(Lid);
+ auto visit=[&](const vector<int>&w){int l[85];pointlogs(w,l);for(auto ij:lines[4]){int k=quot[diff(l[ij[0]],l[ij[1]])];assert(k>=0);mark(k);}return !remain;};
+ vector<vector<int>>exbs;for(int t:T){int u=ex[t];array<int,m>e{};auto bs=basis({1,a,u,mul(u,b)},e);assert(bs.size()==3);auto inc=incident(bs);if(binary_search(inc.begin(),inc.end(),cls[c])){st.badtriple++;return true;}exbs.push_back(bs);}
+ auto ac=prodlogs(a,c),bc=prodlogs(b,c);vector<int>R;R.reserve(85*85);for(int x:ac)for(int y:bc)R.push_back(diff(x,y));sort(R.begin(),R.end());R.erase(unique(R.begin(),R.end()),R.end());for(int t:R)if(!binary_search(T.begin(),T.end(),t)){int u=ex[t];st.generic++;if(visit({1,a,u,mul(u,b)}))return true;}
+ int C[5]={c,inv(c),inv(c^1),inv(c^2),inv(c^3)};for(auto bs:exbs){int l[21];pointlogs(bs,l);for(int w:l)for(int r:C){int x=ex[w+lp[r]];auto v=bs;v.push_back(x);st.extension++;if(visit(v))return true;}}
+ st.survivors+=remain;for(int i=0;i<(int)marked.size();i++)if(!marked[i])cout<<"WITNESS alpha="<<alpha<<" a="<<a<<" b="<<b<<" c="<<c<<" d="<<rep[i]<<"\n";return !remain;}
+int polyprod(int a,int b){int z=0;for(int i=0;a;a>>=4,i++)for(int j=0,c=b;c;c>>=4,j++)z^=lm[a&15][c&15]<<(4*(i+j));return z;}
+int ranktr(Triple t){array<int,8>e{};int n=0;for(int a:t[0])for(int b:t[1])for(int c:t[2]){int x=polyprod(polyprod(a,b),c);for(int k=7;k>=0;k--)if(e[k])x^=scale(e[k],(x>>(2*k))&3);if(x){int k=(31-__builtin_clz((unsigned)x))/2;e[k]=norm(x);n++;}}return n;}
+int main(int argc,char**argv){setup();subsetup();int shard=argc>1?stoi(argv[1]):0,shards=argc>2?stoi(argv[2]):1;bool invmode=shard<0;assert(invmode||(shard>=0&&shard<shards));int from=argc>3?stoi(argv[3]):0,to=argc>4?stoi(argv[4]):triples.size();assert(0<=from&&from<=to&&to<=(int)triples.size());Stats total;U allgens=0;auto start=chrono::steady_clock::now();for(int k=from;k<to;k++){settr(triples[k]);auto a=generators();allgens+=a.size();cout<<"INVENTORY orbit="<<k<<" rank="<<ranktr(cp)<<" stab="<<semig[0].size()<<","<<semig[1].size()<<","<<semig[2].size()<<","<<semig[3].size()<<" generators="<<a.size()<<endl;if(invmode)continue;Stats st;auto ts=chrono::steady_clock::now();for(int i=shard;i<(int)a.size();i+=shards){run6(a[i],st);st.generators++;if(st.generators%1000==0)cerr<<"PROGRESS orbit="<<k<<" i="<<i<<" generic="<<st.generic<<" extension="<<st.extension<<" badtriple="<<st.badtriple<<" survivors="<<st.survivors<<" sec="<<chrono::duration<double>(chrono::steady_clock::now()-ts).count()<<"\n";}cout<<"ORBITDONE orbit="<<k<<" shard="<<shard<<" of="<<shards<<" generators="<<st.generators<<" generic="<<st.generic<<" extension="<<st.extension<<" badtriple="<<st.badtriple<<" survivors="<<st.survivors<<" sec="<<chrono::duration<double>(chrono::steady_clock::now()-ts).count()<<endl;total.generators+=st.generators;total.generic+=st.generic;total.extension+=st.extension;total.badtriple+=st.badtriple;total.survivors+=st.survivors;}cout<<"DONE "<<from<<":"<<to<<" of "<<triples.size()<<" shard="<<shard<<" of="<<shards<<" allgens="<<allgens<<" generators="<<total.generators<<" generic="<<total.generic<<" extension="<<total.extension<<" badtriple="<<total.badtriple<<" survivors="<<total.survivors<<" sec="<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<endl;return total.survivors?1:0;}
