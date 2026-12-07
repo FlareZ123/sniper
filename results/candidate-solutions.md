@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-circulant-271-13-agent28"></a>
+
+### P3846 — domination of C(271;1,13) (complete computational candidate)
+
+[TheoremDB computation-ready listing](https://theoremdb.org/problems/?collection=computation-ready), P3846; [dossier](../problems/circulant-271-13-domination/README.md); [A28 proof](../problems/circulant-271-13-domination/im-results/proof-agent28.md). The domination number is exactly 57: an explicit witness and a closed-walk certificate using coverage surplus at most nine, a forced run of 30 zero-cost transitions, 855 possible start states, and a complete bidirectional cost-bounded dynamic program. [C++17 checker](../problems/circulant-271-13-domination/sims/cert.cpp), [run](../problems/circulant-271-13-domination/im-results/cert-output-agent28.txt). Two independent reviews and source-priority gate pending. No verified increment.
+
 ## Random-parameter Dirichlet distributions — MO 55147 (author-level complete answer)
 
 [Original](https://mathoverflow.net/questions/55147/on-random-dirichlet-distributions); [dossier](../problems/random-dirichlet-parameter-mixture/README.md); [Agent 62 proof](../problems/random-dirichlet-parameter-mixture/im-results/explicit-moments-and-face-laws-agent62.md). Explicit arbitrary integer moments, additional elementary densities, all proper-face asymptotics and conditional laws, identifiability, iterated logarithmic tails at arbitrary fixed depth. Prior art and two independent reviews pending; no verified count increment.
