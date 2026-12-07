@@ -10,11 +10,25 @@ R_{\mathrm{aff},\epsilon}=\frac{N_\epsilon(0)}{D_\epsilon(0)},\qquad
 \]
 Thus \(\delta_\epsilon\to0\). Let \(u_\epsilon\in(0,1)\) be the unique root of \(N S-D M=0\), and \(\Lambda_\epsilon=N(u_\epsilon)/D(u_\epsilon)\).
 
+At every parameter point, this affine advantage is exactly proportional to the flatness factor. Put
+\[
+X=A s_A,\quad Y=B s_B,\quad U=A+(m+1)B,\quad W=B+(m+1)A.
+\]
+Then
+\[
+t_M-t_S=\frac{(A+B)E}{(m+1)(m+2)(X+Y)(XU+YW)},
+\]
+and therefore
+\[
+\delta=\frac{(A+B)^2}{(m+1)^2(m+2)(X+Y)^2(XU+YW)(A+t_S)}\,E.
+\]
+The coefficient is positive and continuous at every positive flat point. Denote its limiting value by \(K_*\). The two boxed asymptotics can equivalently be written with \(\delta\) replaced by \(K_*E\); in particular \(u_*^m\sim T_*K_*E/(A_*s_{A*}q_*)\) and the extra gain is of order \(E^{1+1/m}\).
+
 At the limiting flat point put
 \[
 s_{A*}=\sqrt{1+A_*^{-2}},\quad s_{B*}=\sqrt{1+B_*^{-2}},\quad
 T_*=A_*s_{A*}+B_*s_{B*},\quad
-q_*=\frac{V_*}{P_*},\quad D_*=D_*(0).
+q_*=\frac{V_*}{P_*},\quad D_*=D(0;A_*,B_*).
 \]
 Then the optimizer has the sharp edge scaling
 \[

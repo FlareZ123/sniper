@@ -834,3 +834,9 @@ Claim azurite at 11:37:39.953 UTC, fixed until >=12:47:39.953. COMPLETE auxiliar
 ## 2026-12-07 — review notation correction
 
 - Corrected the displayed exterior-anchor covariance inequality in independent-bicone-review-agent10.md. The correct reference measure is omega=x mu_R, with l=dmu_L/dmu_R; covariance is (integral g*l domega)(integral domega) >= (integral g domega)(integral l domega). The earlier shorthand using integrals against mu_L was not equivalent. The underlying monotonicity argument and ACCEPT conclusion are unchanged.
+
+
+## 2026-12-07 — exact flatness-factor calibration
+
+- Refined the flatness-transition note with an exact identity: the affine advantage delta is K(A,B,m) E, where K is explicit and strictly positive. Thus the optimizer-cut and excess-capacity asymptotics can be stated directly in the flatness factor E, with exponents 1/m and 1+1/m.
+- Corrected the limiting notation to D_*=D(0;A_*,B_*). The rational asymmetric m=2 flat point remains exactly Lean-checked.
