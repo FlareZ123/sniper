@@ -1,0 +1,28 @@
+from pathlib import Path
+s=Path('joint4.cpp').read_text()
+def replace(a,b,n=1):
+ global s
+ assert s.count(a)==n,(a,s.count(a),n)
+ s=s.replace(a,b)
+replace('U N; V cap;', 'U N,Nmin=1; V cap;')
+replace('argc>=4&&argc<=13', 'argc>=4&&argc<=14')
+replace('if(argc>=13)cmax=parse(argv[12]);', 'if(argc>=13)cmax=parse(argv[12]);if(argc>=14)Nmin=parse(argv[13]);assert(Nmin>0&&Nmin<=N);')
+replace('N<=parse("8193613126657808805087106")', 'N<=parse("10000000000000000000000000")')
+replace('assert(cap<UINT32_MAX);', 'assert(cap<=UINT32_MAX/2);')
+replace('assert(y>x&&A*x*y<=N&&','assert(y>x&&A*x*y>=Nmin&&A*x*y<=N&&')
+replace('st.known++;if(Q<=1','st.known++;if(Q<cd(Nmin,A)||Q<=1')
+replace('st.terminal++;if(low>high||qlo>qhi)return;', 'st.terminal++;qlo=max(qlo,cd(Nmin,A));if(low>high||qlo>qhi)return;')
+replace('void dfs(U A,U B,int r,size_t lo,U inL,U inH,U qmax){', 'void dfs(U A,U B,int r,size_t lo,U inL,U inH,U qmax){\n U QminN=cd(Nmin,A);if(qmax<QminN)return;')
+replace('terminal(A,B,c,V(l),V(h),1,qmax);return;', 'terminal(A,B,c,V(l),V(h),QminN,qmax);return;')
+replace('if(minN<=den/(den-rem))hh++;','if(max(minN,Nmin)<=den/(den-rem))hh++;')
+replace('if(qmax<Q){st.empty++;return;}','if(qmax<max(Q,QminN)){st.empty++;return;}')
+replace('if(qmax<Q)return;cp=root(qmax,r);','if(qmax<max(Q,QminN))return;cp=root(qmax,r);')
+replace('directlo(A,B,L,r,Q,qmax,cp)', 'directlo(A,B,L,r,max(Q,QminN),qmax,cp)',2)
+replace('directlo(A,B,c,r,Q,qhi,cp)', 'directlo(A,B,c,r,max(Q,QminN),qhi,cp)',2)
+replace('V q=P[i],t=2*q-1;if(!comp(A,B,q)', 'V q=P[i],t=2*q-1;assert(t<=UINT32_MAX);if(!comp(A,B,q)')
+Path('joint5.cpp').write_text(s)
+# Extend the existing proven compatible prefix bounds to the full k<=16 domain.
+replace('hi<=12&&lo<=hi', 'hi<=16&&lo<=hi')
+replace('"52095645047843390"};array<U,13> amin{};for(int i=0;i<=12;i++)', '"52095645047843390","5261660149832182390","668230839028687163530","66329305564170367801654","7495211528751251561586902"};array<U,17> amin{};for(int i=0;i<=16;i++)')
+replace('160,310,598,1178,2336};', '160,310,598,1178,2336,4630,9200,18252,36202};')
+Path('joint5.cpp').write_text(s)
