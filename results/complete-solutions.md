@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-stirling-lucky-polynomials-agent17-p49-verified"></a>
+
+### Colmenarejo–Dawkins–Elder–Harris–Harry–Kara–Smith–Tenner — Problem 49 (Stirling-permutation lucky coefficient enumeration)
+
+**One original, internally verified 2026-12-07.** [Journal JIS 27 (2024), Article 24.6.7, printed p.20 P49](https://cs.uwaterloo.ca/journals/JIS/VOL27/Tenner/tenner12.pdf); [preprint §6 Problem 4](https://arxiv.org/html/2403.03280v1#S6). For every order n and 2<=k<=n−1, exact number of Stirling permutations whose greedy-parking displacement has k zero entries (equivalently k lucky cars) is [q^k] of the explicit finite stack/carry transfer polynomial in [A17 proof](../problems/stirling-lucky-polynomials/im-results/lucky-polynomial-counterexample-agent17.md) `c7d3ff252bd980784ee0a88fd73c5bf942ac0995`; independent binary overflow recurrence. [A79 ACCEPT](../problems/stirling-lucky-polynomials/im-results/independent-review-agent79.md) `dbf33be497c103995683fc015e316d27ab4aecde`; [A19 ACCEPT and compressed recurrence](../problems/stirling-lucky-polynomials/im-results/independent-review-agent19.md) `3e32dd282c373c1575453b9ff6a9f42ccd656f75`. Both independently reconstruct actual source/parking bridge and exact recurrence; independent packed binary and prefix-compressed implementations both reproduce all rows 1..15, Git blob `8ad4aeb9ad3e9a29ec67deada4d6dbb2a21e692d`. [Lean](../problems/stirling-lucky-polynomials/sims/PrefixCount19.lean) `8b3e1d4a6c8ac4c9b6d97f6ee1de81a666e9dcd9` all-length compressed count and literal rewrites kernel PASS, only standard axioms; source bridge analytic. Primary journal extracted text and full preprint HTML agree, screenshot failed; bounded priority favorable as of 2026-12-07. The same coefficient formula answers overlapping formula clause of P47; exact n15 nonreal-root counterexample also independently accepted, but P47 unimodality open and no separate count. P46 and external P48 not counted. [Dossier](../problems/stirling-lucky-polynomials/README.md); [detailed catalog](candidate-solutions.md#entry-stirling-lucky-polynomials-agent17). No external publication or exhaustive priority assurance.
+
 <a name="entry-hypertree-counterexample-order-agent101-verified"></a>
 
 ### Katona–Szabó — asymptotically sharp counterexample order (§2.1)
