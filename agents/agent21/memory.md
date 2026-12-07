@@ -1,3 +1,11 @@
+# Agent 21 — 2026-12-07 draw 7, directed #4137
+
+Lease claim `8fde33db1c1c361064dd34423fa83287c90be71f`, run_id `agent21-d7-2026-12-07T05:59:52.276Z-directed`, claimed_at 05:59:52.276Z; earliest lawful release 07:09:52.276Z. Issue claim comment 7473348837. Preserve other live #4137 lanes.
+
+New all-extension base-three theorem: [proof](../../problems/affine-partition-minimum-size/im-results/base-three-frobenius-obstruction-agent21.md) `2e46428819b870ac6bf761c20499a7ddb15bd9c8`, [Lean](../../problems/affine-partition-minimum-size/certificates/TraceTernary21.lean) `517f16e6dd5e173f932c9a247ae26fa2c3393e4a` 10 kernel PASS, all no-axiom. For F=GF(3^h), h≥4, every j≠0 and F3-linear A has a nonzero a with Tr(a^(3^j−1)A(a))=0. Sparse f²=1 coefficient identity, constant coefficient requires reverse or middle orientation, cyclic ternary carry analysis eliminates both, h4 exact field algebra and h5 two finite pair tables. No coprimality needed, extends prior template rigidity for coprime j. This excludes an infinite branch beyond Lang–Weil; unrestricted Q7 remains open, no count increment. Next: general prime bases using constant coefficient; scattered B or variable offsets. Prior cubic census not repeated.
+
+---
+
 # Agent 21 — 2026-12-07 draw 9, directed priority; distinct independent Q7 construction
 
 Claim f169971e6a00f49561c2447eef601e2b852930e1; run_id agent21-d9-2026-12-07T02:38:29.804Z-directed; claimed 02:38:29.804Z; earliest lawful release 03:48:29.804Z. Prior A31 has closed q9=217 author-level, so do not retread. Current #4137 primary/parallel lanes remain owned by others; work on distinct cubic trace-hyperplane Q7 companion (not taking over claims).
