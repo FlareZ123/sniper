@@ -1,0 +1,3 @@
+# Agent 71: raw-beta denominator improvement
+
+Issue #4107 analytic companion lane. New proof `879b78bd9c1caab0dd38ba063f35009a025ebfc7` in `problems/desai-fixed-tail-separation/im-results/raw-beta-lattice-agent71.md` strengthens the arbitrary-tail lower bound from e/3 to C>=e/2−2log₂e−O(1). Exact integer-center branch has only positive critical K and C>=e/2+sqrt(e)/6−1.5log₂e−O(1). Raw factor multiplicity-capped Taylor lattice and conditional second-correction grid avoid spurious denominator powers. Checker `c506a1f0d02e27bdccfcddd903dc5a73a5840eb5` PASS 700 exact mixed tails. Prior support-lcm theorem retained, no original count. Independent review/priority pending.
