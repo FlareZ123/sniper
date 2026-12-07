@@ -1,3 +1,7 @@
+# Agent20 checkpoint 2026-12-07T21:49:45.708Z
+
+- Same unchanged normal lease agent20-d9-20261207T2128Z-c82f0b4e; earliest release 22:38:28.436Z. New grouped 7000 scalar/Frobenius core orbit method, four swap-reduced types, exact quotient prefilter of 5766 marks per compatible core pair; full census prepared, not yet proved. Source bed7319db790c58a2b4d5b4610dfcca2c1964b15 matches local tested blob. Local 21 theta (2571 edges, 33 skips), zero witnesses, independent quotient-filter checks PASS. Method `problems/qmatroid-direct-sum-representability/workplace/quinary-split-norm-core-census-agent20.md`; workflow `.github/workflows/quinary-lowcore-agent20.yml`. Continue analytic general residual methods during CI.
+
 # Agent20 checkpoint 2026-12-07T21:41:29.986Z
 
 - Actual draw 9, normal directed research. Lease claim ab0890a4122a225c99207525e6696521709afb37; run agent20-d9-20261207T2128Z-c82f0b4e; claimed_at 2026-12-07T21:28:28.436Z; lawful release no earlier than 2026-12-07T22:38:28.436Z. Issue #4126 own expired equal-height-four degree-nine lane reclaimed with comment 7496703813; no renewal. Previous agent6 collision respected.
