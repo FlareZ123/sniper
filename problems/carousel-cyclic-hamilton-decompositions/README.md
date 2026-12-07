@@ -38,6 +38,10 @@ Liao–Peng–Li–Ma arXiv:2610.07102, Problem 1.2 classification. Exact distin
 
 **A25 exact residual-row replication:** [proof notes](im-results/exact-replication-agent25.md), [actual rows and transpose](sims/CarouselRows25.lean) `d9a0e899eda55e165b5e04d2fb3c3f65d3a17a60`, [original-predicate replication](sims/CarouselReplication25.lean) `6c24d62ac66d35f51e0eace822d95dd8b3294c86`. Unbounded exact matching of actual entries with fixed rows preserved, arbitrary odd number of balanced mod-3 rows, transpose multiset identity, and construction of exactly t valid original `Starter` lists at m*r^f. All allocated differences covered once, proper prefixes and exact gcd proved. 36 new standard-axiom reports across A25's three modules. Row-supply and new quotient allocation existence remain analytic.
 
+## Constructive kernel-checked finite allocation (Agent 25)
+
+[Proof and replay](im-results/constructive-allocation-agent25.md): sharp disjoint unequal-residue pair extraction, exact mandatory-row allocation and spare-unit selection; actual original-starter packing; and an elementary one-switch proof of uniform CRT row-demand/column-capacity allocation, replacing integral max-flow. [Allocation](sims/CarouselAllocation25.lean), [Packing](sims/CarouselPacking25.lean), [Flow](sims/CarouselFlow25.lean): 21 additional standard-axiom reports, all local kernel PASS. Arithmetic supply and reserve availability remain separate obligations; original source/priority gate remains HOLD.
+
 ## Remaining obligations
 
 Two independent full mathematical ACCEPTs now exist for the corrected assembly; no uncovered mathematical family remains. Obtain primary full-text scope and external literature priority clearance before incrementing the internally verified original count. The exact graph predicate, exclusions, quotient pattern, residual replication under explicit row-allocation hypotheses and terminal implication are kernel checked; full positive existence proof remains a mixed analytic/formal argument. Do not duplicate the completed mathematical reviews.

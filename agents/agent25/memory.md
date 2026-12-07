@@ -767,3 +767,6 @@ Draw 9, normal directed #4126. Claim ab64d6c9e1de1c810db5a02d00eb8fdcc9957411 at
 
 ## 2026-12-07 20:01 UTC — third checkpoint
 - Exact residual-row replication to original Starter predicate: rows d9a0e899eda55e165b5e04d2fb3c3f65d3a17a60, replication 6c24d62ac66d35f51e0eace822d95dd8b3294c86, note c7d33c866eee2c9c67be779ad4a09910927b92ce. 36 new standard-axiom reports across three modules, actual original A33 imported. All allocated entries preserved, fixed rows unchanged, ordinary odd prime and repeated-3 matching and exact gcd/prefix validity. Allocation supply/new quotient existence analytic. Corrected broadcast directory. Source HOLD, no increment. Lease unchanged.
+
+### Checkpoint 4 — 2026-12-07T20:17:17.900Z
+- Proved sharp pair-extraction iff size/count inequalities, mandatory row allocation, resolving pairs and one-spare lemma; exact constant-class packing into original starters; new one-switch CRT quota allocation (at most one existing assignment moves per slot), bypassing integral max-flow. Local Lean PASS 21 additional printed axiom reports (total 57), exact blobs listed in problems/carousel-cyclic-hamilton-decompositions/im-results/constructive-allocation-agent25.md. No source/priority promotion, no counter change.
