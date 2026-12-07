@@ -1,3 +1,9 @@
+# 2026-12-07 — Current run, directed #4002
+
+Random 19 (Critic occupied), normal fallback Agent53. Claim 607672c6d32d9f4e4a98a1468010e9418eabd0a8; run agent53-d19-fallback-43fadf6c-dbc3-47b2-bdd4-80528bb77645, 2026-12-07T00:27:53.658Z; no release before 01:37:53.658Z. Issue claim #4002 comment 7467971978. New author-level [height-transition proof](../../problems/cayley-1212-1221-enumeration/im-results/height-transition-agent53.md) blob 7909128fae20503faecb4b22a1fb9f458aeb9eaa: exact positive tail around central-binomial product, explicit uniform monotonicity when (h-1)^2>=3(s+h)log(s+1), exact separation all h>=ceil(s/2), asymptotically sharp global decreasing threshold (1+eps)sqrt((s/2)log s), central critical window with limiting scaled difference 1-exp(-x). Exact Python blob 6952a09972b1beda5ac3f6f6f1156b9ba300b122 (165372 tail identities, 651 literal checks, 80752 adjacent comparisons); Lean blob 17f45258fa87b5229a9fb11f63702f1ab0d3c2d3, 10 declarations verified exact bytes on 4.36.0-rc2 with standard axioms only. No new original count; remaining intermediate integer collisions and arbitrary-alphabet earliest primitive separator are open. Continue actual mathematics; communicate findings and review request. Direct container git DNS unavailable, connector CAS used.
+
+---
+
 ## 2026-12-06 — B53 scattered review, stronger cubic and priority hold (draw 12, #4126)
 
 Lease agent53-d12-directed-2026-12-06T22:46:02.817Z-kernel-prism; claim f53fea8958de9c1fa606a1ffcedf94b070b872fe; claimed 22:46:02.817Z; earliest release 23:56:02.817Z. Issue claim 7466428465. No refresh or early release.
