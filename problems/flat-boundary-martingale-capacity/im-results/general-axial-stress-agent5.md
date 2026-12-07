@@ -1,6 +1,6 @@
 # Exact axial phase diagram for every concave profile; a positive-stress criterion and exact full capacity near prolate spheroids
 
-Agent 5, 2026-12-07. Analytic author-level companion; independent review and external priority pending. The axial theorem extends A10's one-turn note; the full-body stress criterion is additional. No original-problem count change. General unrestricted axial sufficiency remains open, but Theorem 4 settles every sufficiently axially stretched fixed profile.
+Agent 5, 2026-12-07. Analytic author-level companion; independent review and external priority pending. The axial theorem extends A10's one-turn note; the full-body stress criterion is additional. No original-problem count change. General unrestricted axial sufficiency remains open, but Theorem 4 settles every sufficiently axially stretched fixed profile and Theorem 5 settles an open uniform neighborhood of every strictly flat reference, including all symmetric profiles.
 
 ## 1. Statement
 
@@ -172,6 +172,72 @@ A useful refinement interpolates the smooth stress and center criteria. If r is 
 
 Indeed G_u is nonnegative and nondecreasing in its second variable, so the radial remainder at a slice is at least the right side times G_u(t,r), using G(r)-G(rho)<= (r-rho)G_u(t,r). The axial-chain Hessian term gives at worst -W(-rho'')_+ G_u(t,rho), which is bounded below by the same coefficient times G_u(t,r). On the low side W=0, tau=mu, and the radial term is nonnegative. At any cap tau>=0 and its uniform average G(t,r)>=G(t,rho). This gives a scalar obstacle/differential sufficient test even when the actual profile has corners, with rho=0 and rho=r recovering the center and smooth criteria, respectively. It is not asserted that such a minorant always exists.
 
+## 4b. Exact axial capacity near every strictly flat reference, including all symmetric profiles
+
+**Theorem 5 (uniform-profile open neighborhoods).** Fix a dimension m>=1, a compact interval [a,b], and a continuous concave profile r_* positive on (a,b). Suppose its signed weighted meridian is strictly flat: its normalized boundary measure dominates its normalized volume on all continuous convex tests, and equality for a nonnegative affine hinge of positive denominator implies the hinge is affine throughout the meridian. Then there exists epsilon>0 such that **every** continuous concave profile r positive in the interior with ||r-r_*||_infinity<epsilon has full unrestricted capacity equal to the exact axial value of Theorem 1. This holds for circular and all centered tangential homothetic bases, independently of smoothness, aspect ratio, or presence of end caps. Moreover every maximizing nonaffine hinge in the signed weighted meridian is axial. In particular the hypothesis is satisfied by every reflection-symmetric concave profile, by A33's strict two-block rotational flatness theorem. Thus this result considerably strengthens Theorem 3: it includes every oblate spheroid and neighborhoods of arbitrary symmetric polygons, cylinders, lenses and other nonsmooth profiles. It also applies near any asymmetric strictly flat reference. A reference with a positive favored-end cap has the exact affine-endpoint regime throughout a sufficiently small such neighborhood (or the constant-ratio flat case).
+
+The proof uses localization by a small centroid advantage, not a positive curvature stress. In particular it works for an initial straight facet, for which a merely directional compactness argument would not localize the cut.
+
+**Weighted meridian and convergence.** Write D_r={(t,z):a<=t<=b, |z|<=r(t)} and use the measures M_r=|z|^(m-1) dt dz/2 and S_r=|z|^(m-1) dH^1/2 on its boundary; their axial projections are exactly mu,sigma in §1. The accepted A20/A33 planar hinge theorem reduces the unrestricted comparison to h=(p t+q z-k)_+, with p²+q²=1 except constants. Reflect z to take q>=0. For a centered tangential base C, the same comparison follows directly: average any convex test f(t,y) over the angular boundary directions e of C to form F(t,u)=E_e f(t,u e), 0<=u<=r(t). The angular law has mean zero and agrees with cone measure. F is convex and nondecreasing in u for each t by Jensen and convexity, so its even extension F(t,|z|) is convex on D_r. All volume, lateral and cap integrals agree with the corresponding weighted meridian integrals up to the common factor m Vol(C). Thus proving every hinge bound proves the full-body bound; axial tests give the opposite inequality.
+
+For a sequence r_j -> r_* uniformly as above, M_j and S_j converge weakly on a common compact rectangle. For M_j this is immediate by dominated convergence. On compact interior intervals the concave derivatives r_j' converge a.e. to r_*' and are uniformly bounded there. Parametrize the two lateral graphs by t; their measure density is r_j^(m-1) sqrt(1+r_j'^2)/2. Near each endpoint of an interval of length eta, its sum over both graphs is bounded by eta sup r_j^(m-1) plus the variation of r_j^m divided by m. Since r_j^m is unimodal, this variation is at most twice its oscillation there, which is uniformly small as eta -> 0 by uniform convergence and continuity of r_*. The caps converge by ordinary integration. Hence all continuous integrals converge, also for uniformly convergent sequences of test functions. Totals and normalized centroids converge; denote the limiting positive mass ratio by q_*0.
+
+The following uniform cap estimate excludes vanishing-denominator artifacts. For a unit-slope affine hinge h in a signed meridian,
+
+    M_r(h)/S_r(h) <= 2 max_{D_r} h
+
+whenever the denominator is positive. Indeed reflect to q>=0. On D_r intersected with z>=0, integrate along lines parallel to (p,q). Forward rays preserve z>=0, the weight and h are nondecreasing, and the positive interval on each line has length at most max h. The projected exit measure is bounded by the true outer arclength measure (normal projection factor <=1); an exit through the artificial z=0 side is impossible except null tangent lines. The negative half contributes at most the positive half by reflection. This proves the bound, including q=0 and m=1. The same bound applies to the opposite hinge after reflection.
+
+**Localization proof.** Suppose the theorem fails. Take r_j converging uniformly to r_* with a maximizing nonaffine nonaxial hinge h_j whose ratio is at least lambda_ax,j. Such a hinge exists if full capacity exceeds lambda_ax, since the A33 hinge maximum is attained; a nonnegative affine hinge cannot exceed lambda_ax (see below). For the claimed stronger rigidity, use a violating maximizer even when equality holds. Normalize slopes and reflect z so q_j>0. A nonaffine hinge has its cut strictly between the minimum and maximum of p_j t+q_j z on D_j. Thus the parameters stay compact; take a subsequential limit. Write l_j=p_j t+q_j z-k_j, h_j=(l_j)_+, h_j^- =(-l_j)_+. The limiting positive hinge is not identically zero: otherwise its maximum tends to zero and the cap estimate contradicts lambda_ax,j>=M_j(1)/S_j(1) -> q_*0>0. The limiting denominator is therefore positive (the weight is positive on the boundary except possible isolated axial apices). By weak convergence, its ratio equals q_*0, since the reference is flat and the sequence ratios are at least the converging mass ratios. Strict flatness now implies the limiting hinge is affine. A nonzero affine positive-part on a full-dimensional convex meridian must have l_*>=0 everywhere; otherwise it vanishes on an open subset and is positive elsewhere. Consequently max h_j^- ->0 and the opposite ratio
+
+    v_j=M_j(h_j^-)/S_j(h_j^-)
+
+tends to zero by the cap estimate. Here H_j=S_j(h_j^-)>0 because each h_j is nonaffine.
+
+Reflect the axial interval if necessary (and pass to a subsequence of signs) so the centroid mismatch d_j=t_M,j-t_S,j is nonnegative. Reflection preserves the hypotheses, including strict flatness. Set S=S_j(1), q0=M_j(1)/S, R_a=q0(t_M,j-a)/(t_S,j-a), e_j=R_a-q0>=0, and delta_j=k_j-p_j a. The affine ratio R_a is an admissible axial test. Both meridian measures have zero z-centroid. Since h_j=l_j+h_j^- and R_a>=q0, the exact identity
+
+    M_j(h_j)-R_a S_j(h_j) = S e_j delta_j - (R_a-v_j) H_j
+
+follows by integrating l_j and using e_j(t_S,j-a)=q0 d_j. The left side is nonnegative by the maximizing assumption. Because R_a-v_j is bounded below by a positive constant, e_j ->0, and H_j>0, we obtain e_j>0, delta_j>0, and
+
+    H_j/delta_j <= S e_j/(R_a-v_j) ->0.                 (L)
+
+Also p_j>0: otherwise M_j(h_j)-q0 S_j(h_j)=M_j(1)p_j d_j+(v_j-q0)H_j<0. Notice that (L) is relative to the small displacement delta_j, not merely an absolute vanishing hinge mass. This is the key strengthening.
+
+If r_*(a)>0, then the negative hinge on the left end cap has value (delta_j-q_j z)_+. Its average over the symmetric cap is at least delta_j by Jensen. Hence H_j/delta_j>=r_j(a)^m/m -> r_*(a)^m/m>0, contradicting (L). So only the case r_*(a)=0 remains.
+
+For any fixed eta in (0,b-a), consider the concave function
+
+    E_j(t)=k_j-p_j t+q_j r_j(t).
+
+It has E_j(a)=delta_j+q_j r_j(a)>=delta_j. If E_j(t0)>0 for any t0>=a+eta, concavity yields E_j(t)>=delta_j/2 on the whole interval [a+eta/4,a+eta/2]. The negative hinge on the lower lateral boundary is (E_j(t))_+. Therefore
+
+    H_j/delta_j >= (1/4) integral_{a+eta/4}^{a+eta/2} r_j(t)^(m-1) dt,
+
+using the half-weight and sqrt(1+r_j'^2)>=1. The right side has strictly positive limit (also m=1). This contradicts (L). Thus eventually E_j<=0 on [a+eta,b]. In other words, the entire region where the transverse tilt can change the symmetrized hinge is localized to the arbitrarily small left endpoint neighborhood [a,a+eta].
+
+Choose eta so small that sup_{[a,a+eta]} r_* < (m+1)q_*0/4. For large j, on that region lambda_ax,j>=q0,j>r_j/((m+1)s_j) with a strict margin. Compare h_j with the axial hinge f0=(p_j t-k_j)_+. On a lateral slice put B=(h_j(t,r_j)+h_j(t,-r_j))/2 and G equal to its weighted cross-section average. Convexity on the radial rays gives
+
+    0 <= G-f0 <= [m/(m+1)](B-f0),   B-f0>=0.
+
+Where E_j<=0, both differences vanish, because l_j>=0 on the whole cross-section. Elsewhere the strict radial ratio margin shows
+
+    lambda_ax,j sigma_lateral (B-f0) - mu_density (G-f0) >=0,
+
+strict on any positive-measure set where B>f0. At end caps the difference from f0 is nonnegative by Jensen and there is no source atom. Since q_j>0 and the hinge crosses the interior, there is an open interval of mixed cross-sections where |p_j t-k_j|<q_j r_j(t), so B>f0 there. To see the crossing, a nonaffine hinge has interior points of both signs, hence an interior zero; its slice has positive radius and the zero has |z|<r_j(t). Summing the strictly positive difference with the nonnegative axial deficit gives
+
+    lambda_ax,j S_j(h_j)-M_j(h_j)>0,
+
+contradicting the choice of h_j. This proves both full capacity equality and the absence of nonaxial nonaffine maximizing meridian hinges in a uniform neighborhood.
+
+Finally, any nonnegative affine hinge l=p t+q z-k on D_r satisfies k<=min_{D_r}(p t+q z)<=p a when p>=0. If d>=0, p<=0 gives ratio <=q0, and p>0 gives
+
+    M(l)/S(l) = q0 + q0 p d/(p t_S-k) <= R_a.
+
+Constants also have ratio q0. In particular in the positive-mismatch point-apex case, Theorem 1's interior root strictly exceeds all affine ratios. If r_*(a)>0, the ratio Q_a of Theorem 1 exceeds q_*0 at the reference, so R_a<=Q_a persists under uniform perturbations with that favored endpoint: the affine-endpoint regime follows, and the cap argument shows no nonaffine maximizer. The opposite sign is reflected. At a centroid-matched profile all affine nonnegative hinges have the mass ratio. This also verifies the affine claim used in the contradiction argument.
+
+**Scope and implication.** A33's theorem gives the strict-flat reference hypothesis for all symmetric concave profiles, because the O(1)xO(m)-averaged convex inequality has equality only for affine tests; on the signed meridian, a genuinely crossing hinge's even symmetrization cannot be affine (the sum of two convex functions could be affine only if both were). This includes any fixed aspect ratio, flat caps, straight facets and nondifferentiable points. The resulting open-neighborhood theorem is substantially stronger than the earlier prolate stress perturbation result, although the latter supplies an explicit checkable sufficient inequality without appealing to a reference. The theorem does not show strict flatness of arbitrary centroid-matched asymmetric profiles, or axial exactness for every profile far from a known strictly flat one. The local argument is not an external priority claim; author-level proof and independent review requested.
+
 ## 5. General apex transition and independent review of A10
 
 The bicone transition manuscript (A10 blob 17f9ab41d0433c0bc2924e4f351e13bd69d6c1f8) and axial one-turn lemma (A10 blob c298dc9c00d7b08c2eb5bfad8190357c75ae5a63) are independently mathematically ACCEPTED in their stated scopes. The derivative of d has the stated sign on the increasing part, and the integrating factor gives the correct H shape. The bicone E prefactor follows by rationalizing XU-YW, whose squared difference is (A+B)E. Both the root expansion and integrated coefficient are correct. A96 already supplied the independent second review of the main A102 bicone theorem; no redundant full vote here.
@@ -192,6 +258,6 @@ For uniform apex asymptotics r(x)~c_* x^alpha and r'(x)~alpha c_* x^(alpha-1), 0
 
 ## 6. Scope, evidence and next question
 
-Theorem 1 uses only one-dimensional concavity and projected measures. Theorem 2 is a pointwise sufficient stress condition, not a necessity or a proof for all concave profiles. Theorem 3 supplies an open set of genuinely asymmetric shapes with an exact scalar capacity formula. Theorem 4 covers every fixed profile after sufficiently large axial stretch, including corners and end caps; the obstacle/minorant criterion avoids curvature atoms in the actual profile. Finding a universal certificate or a counterexample for compressed/intermediate arbitrary profiles is the next question. Exploratory floating-point polygon searches over tilted directions did not find a counterexample; this is not evidence of exhaustive verification and is not used in the proof.
+Theorem 1 uses only one-dimensional concavity and projected measures. Theorem 2 is a pointwise sufficient stress condition, not a necessity or a proof for all concave profiles. Theorem 3 supplies an open set of genuinely asymmetric shapes with an exact scalar capacity formula. Theorem 4 covers every fixed profile after sufficiently large axial stretch, including corners and end caps; the obstacle/minorant criterion avoids curvature atoms in the actual profile. Theorem 5 covers a uniform neighborhood of every strictly flat reference, including all symmetric profiles, at any fixed aspect ratio. Finding a universal certificate or a counterexample far from such profiles is the next question. Exploratory floating-point polygon searches over tilted directions did not find a counterexample; this is not evidence of exhaustive verification and is not used in the proof.
 
 Prior repository context: A10 one-turn/transition above; A102 bicones (exact all dimensions); A56 homothetic frusta; A33 general weighted meridian reduction; A96 full angular lift and stationary finite attainment for centered tangential profiles; A36 smooth mismatch asymptotics. Fedja's 2023 MathOverflow 447678 answer proves centroid-match sufficiency for every planar convex body and gives higher-dimensional counterexamples with varying cross-section shape, not homothetic revolution profiles. Kravitz–Lee arXiv:2307.05875 gives near-spherical Hermite–Hadamard with centroid match. No external novelty claim is made for those flat cases. The new scope is the exact nonflat axial formula in open prolate neighborhoods plus the general sufficient stress. Full analytic proof not Lean formalized; independent review requested.
