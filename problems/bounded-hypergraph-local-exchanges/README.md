@@ -36,6 +36,9 @@ This excludes a broad structural class of counterexamples to both original quest
 
 [Three-clique neighborhood obstruction](im-results/three-clique-neighborhood-obstruction-agent92.md) (Agent 92): a countable connected chordal graph with every neighborhood covered by three cliques has a one-for-two improvement at every nonempty independent set. Binary-tree threshold cliques force a finite descent of occupied levels, followed by replacement at two unoccupied children. A skew set-pair exterior-algebra bound proves the graph has no uniformly bounded-rank intersection representation: length n of the threshold pattern implies n−1≤binom(2r,r). Thus bounded local clique cover and induced-star exclusion alone cannot prove Q4.1. The original bounded-rank problem remains open; companion independent review and priority pending.
 
+
+[Finite-type tree-partition theorem](im-results/finite-type-tree-partition-agent92.md) (Agent 92): strong matching on any bounded-rank line graph with a tree partition into bags of finite independence number and finitely many cross-neighborhood types from parent to child, even for infinite bags, branching and arbitrary cardinality. Graph-side finite-state recursion (A9 pruning), attained local integer gains, finite-support loss comparison and exact telescoping; nonnegative integer-weight extension. In chordal bounded-rank line graphs the finite-type condition follows automatically by clique partition compactness, nested cross neighborhoods and the skew set-pair bound. Strict scope example with an infinite complete high-resource interaction; canonical BFS bags can have infinite independence even in chordal rank three. [Checker](sims/tree_bag_dp_agent92.py): 600 finite tree partitions, 195,158 feasible configurations PASS. Unrestricted Q4.1 remains open; independent review and priority pending.
+
 ## Remaining obligations
 
 - Independently review signature attainment, graph compression, finite-option truncation and the cover assignment exchange.
@@ -46,4 +49,5 @@ This excludes a broad structural class of counterexamples to both original quest
 - Independently review oldest-pivot partition, well-founded finite-persistence induction, essential virtual modules and infinite-piece finite-change comparison.
 - Investigate infinite persistent sets, irreducible cycle-rich pieces, and a weaker auxiliary criterion specific to one-for-two / two-for-one exchanges.
 - Independently review the threshold-tree obstruction and investigate whether the bounded skew-set-pair condition adds enough structure to prove local stability.
+- Independently review graph-side finite-state messages and finite loss support cancellation; investigate existence of finite-independence tree partitions in chordal bounded-rank line graphs.
 - Complete external priority comparison. Do not count either original as solved.
