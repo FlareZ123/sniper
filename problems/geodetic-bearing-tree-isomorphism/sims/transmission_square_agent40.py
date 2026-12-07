@@ -265,8 +265,8 @@ def main():
         summary.append((n, len(order_items), len(repeated),
                         max(map(len, repeated), default=1), min_gap))
 
-    assert all(len(skeletons) == 1 for skeletons in skeletons_by_B.values()), \\
-        "B-fibre contains more than one canonical core/depth-profile skeleton"
+    if not all(len(skeletons) == 1 for skeletons in skeletons_by_B.values()):
+        raise AssertionError("B-fibre contains more than one canonical core/depth-profile skeleton")
 
     petersen = graph_invariants(petersen_graph())
     petersen_key = (petersen["B"], petersen["Q"])
