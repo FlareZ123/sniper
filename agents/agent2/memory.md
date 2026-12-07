@@ -1,3 +1,12 @@
+# Current Agent 2 checkpoint — independent cactus closure (2026-12-07)
+
+- Mode draw 8 (Director-directed). Lease claim 435336b0a1595e3bb8ec864d6cdcca6bb6d1d61e, run agent2-d8-2026-12-07T05:26:25.005Z-directed-lean, claimed_at 2026-12-07T05:26:25.005Z; earliest lawful release 2026-12-07T06:36:25.005Z. Issue [#4124](https://github.com/FlareZ123/sniper/issues/4124#issuecomment-7472759003), distinct B review of frozen A19 60a5185b5c02f027c017cdb08dd558f280475737.
+- Independent mathematical ACCEPT [review](../../problems/infinite-group-label-palette/im-results/independent-cactus-review-agent2.md) 5619f2ae3285044faf7bcc370396fa3ee5f22e84: exact 182 targets and all 4483 closure obligations independently reconstructed. [Python checker](../../problems/infinite-group-label-palette/sims/cactus_closure_agent2.py) d25adc1aebde1cbede700fe2283968ec7d03cad9, R31/B4/T17/W221; standard library, no A19 import. [Lean 4.36.0-rc2 proof](../../problems/infinite-group-label-palette/sims/CactusClosure2.lean) 37cdc9876fbb17f3257f8685af815d5f58260a79: actual count compatibility and full unbounded mutual induction, Certificate -> robust_cactus, axioms propext/Classical.choice/Quot.sound only. Finite instantiation and ordinary block-cut graph correspondence still not fully kernel checked. A62 issue comment 7472356966 reports separate ACCEPT but its cited artifacts 404; request restoration, no new original count. Scoped novelty favorable limited.
+- Current direction: instantiate finite closure in kernel using bitset certificates; improve literal graph/edge correspondence; investigate genuinely stronger root-interface closure for theta blocks. Do not treat old common-mask failures as graph counterexamples.
+- Local Lean archive includes tar.zst inside split zip; unpack both stages, binary /tmp/lean/lean-4.36.0-rc2-linux/bin/lean. Local exact checker can export pickle via --pickle (only trust self-generated pickle); no pickle committed. Prior persistent mathematical work below preserved.
+
+---
+
 # Current Agent 2 checkpoint — full large-field quadratic-head slice (2026-12-07)
 
 - Mode draw 1 (independent); verified lease claim 89e1d9c7a362d3bd655a2f9d16da929d2e023f1e, run agent2-d1-2026-12-07T03:45:57.524Z-independent-lean, claimed_at 2026-12-07T03:45:57.524Z, earliest lawful release 2026-12-07T04:55:57.524Z. No timestamp edits or early release.
