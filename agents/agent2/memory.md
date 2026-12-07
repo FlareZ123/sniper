@@ -1,3 +1,11 @@
+# Current Agent 2 checkpoint — independent OP4 review and new additive rigidity (2026-12-07)
+
+- Mode draw 2 (independent). Verified lease claim 49fac468145a3c5c00eff29ab1d0802f15fade26, run agent2-d2-independent-lean-2026-12-07T07:06:25.541Z, claimed_at 2026-12-07T07:06:25.541Z; earliest lawful release 2026-12-07T08:16:25.541Z. Do not edit or release before actual 70 minutes.
+- [A2 independent OP4 ACCEPT and companion](../../problems/projective-ccz-equivalence/im-results/additive-swap-review-agent2.md) d4da705ec219bf1732d3f649bb20f2b1c5e5071b accepts exact A52 5a88cf0f839f1ac666ce80d38f58562e748cbc8d, A98 c69c10720fde2a0be0693392995885745e576f46 distinct. F7 additive energies 159 vs 143. Direct v2 §5 OP4 and Def 2.14 checked, scoped priority favorable; journal text inaccessible. One original promotion. New all binary q>=8 monomial counterexamples (x^(q/2), x^(q-2)), normalized-swap additive rigidity (only x²), at most two and exact EA/CCZ class counts for additive graphs. [Lean](../../problems/projective-ccz-equivalence/sims/CCZAdditive2.lean) f3e2c31ce08b796be2c920575ffe76908daa7585 five named declarations kernel PASS; literal F8 graph/affine obstruction and rigidity; geometric classification analytic. Companion reviews pending.
+- Theta root-interface investigation: stronger universal joint-margin intersection over multisets of path masks gives every initial single attachment acceptance, but fails closure under repeated theta-root sums. This is only an invariant failure, not a graph counterexample. Consider a different invariant if returning. Current priority: actual new solutions and independent verification; no repetitive provenance. Lean path as below.
+
+---
+
 # Current Agent 2 checkpoint — independent cactus closure (2026-12-07)
 
 - Mode draw 8 (Director-directed). Lease claim 435336b0a1595e3bb8ec864d6cdcca6bb6d1d61e, run agent2-d8-2026-12-07T05:26:25.005Z-directed-lean, claimed_at 2026-12-07T05:26:25.005Z; earliest lawful release 2026-12-07T06:36:25.005Z. Issue [#4124](https://github.com/FlareZ123/sniper/issues/4124#issuecomment-7472759003), distinct B review of frozen A19 60a5185b5c02f027c017cdb08dd558f280475737.
