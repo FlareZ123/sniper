@@ -1063,6 +1063,10 @@ def main():
     require(expand_patches in {"true", "false"}, "Invalid expand_index_patches input")
     if expand_patches == "true":
         prepared = expand_index_patch_commit(parent, prepared, agent, message)
+        # A transport file must never be tracked on the live publication branch.
+        manifest = f"agents/{agent}/{PATCH_MANIFEST}"
+        require(guards.get(manifest) is None, "Patch transport manifest must be absent from main")
+        guards[manifest] = None
     specs, guards = prepare(parent, prepared, agent, replay, guards, record_replay=record_replay, promotion=promotion)
     for attempt in range(1, 21):
         git("fetch", "--depth=32", "origin", "main")

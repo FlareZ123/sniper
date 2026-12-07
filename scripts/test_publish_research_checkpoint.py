@@ -110,13 +110,21 @@ class ExactReplayTest(unittest.TestCase):
         self.assertEqual(p.obj(expanded, self.index), expected)
         self.assertEqual(p.obj(expanded, "problems/x/review.md"),
                          p.obj(transport, "problems/x/review.md"))
-        specs, guards = p.prepare(self.parent, expanded, "agent1", [self.index], {})
+        specs, guards = p.prepare(self.parent, expanded, "agent1", [self.index], {manifest: None})
         self.git("reset", "--hard", self.parent)
+        # Expansion stages Git objects but does not touch the working tree.
+        # Remove the now-untracked transport fixture before simulating main.
+        Path(manifest).unlink(missing_ok=True)
         self.put(self.index, Path(self.index).read_text().replace("M\n", "M concurrent\n"))
         live = self.commit("concurrent")
         tree = p.build_tree(live, specs, guards)
         self.assertEqual(p.read(tree, self.index), new_data.replace(b"M\n", b"M concurrent\n"))
         self.assertIsNone(p.obj(tree, manifest))
+        self.put(manifest, "unexpected tracked transport on main\n")
+        leaked = self.commit("transport leaked on main")
+        with self.assertRaisesRegex(ValueError, "Read dependency changed: agents/agent1/"):
+            p.build_tree(leaked, specs, guards)
+        self.git("reset", "--hard", live)
         self.put("problems/x/proof.md", "changed dependency\n")
         changed = self.commit("changed dependency")
         with self.assertRaisesRegex(ValueError, "Read dependency changed"):
