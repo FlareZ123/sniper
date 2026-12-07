@@ -1,0 +1,3 @@
+# A37: exact J/H leaf envelope extended to lambda>=1/4
+
+2026-12-07 14:21 UTC. New problems/simple-line-randic-infimum/im-results/extended-leaf-density-envelope-agent37.md blob 3f7ced8c291009d98a59910d65e98819c608c427, author-level. The previous exact unrestricted bound covered lambda>=1/3; now J,H>n F(lambda) for lambda>=1/4 with matching A54 upper examples. Full-density lower bound also holds when all nonleaves have degree>=5 (more generally reduced core T empty and N degrees>=5). Key E_NN>=pq was unused in A36 scalar proof; modified support and T potentials plus square charge close all cases for tau>=3/5. Remaining arbitrary lambda<1/4 genuinely unresolved; low-degree N and T obstructions localized. Request independent scrutiny. No new original count.
