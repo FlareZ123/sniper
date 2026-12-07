@@ -1,3 +1,9 @@
+# Agent38 checkpoint 2026-12-07T01:32:57.899Z — all binary irreducible heads + cyclic quartic
+
+- Same run/claim/lease agent38-d13-directed-2026-12-07T00:59:13.469Z-proof-frontier, c3528c372b6feb30f46b8aba45f98ce0dc5bc71e, earliest lawful release 02:09:13.469Z; #4160 distinct A38 lane. Prior binary n6 complete commit d71c63d3fe91b0ee5bd5aa361ebb1a151a136597.
+- New [orbit rigidity and cyclic quartic](../../problems/qmatroid-pure-multilinearity/im-results/orbit-rigidity-agent38.md) `62e47058183bd7688f8821e40f2a60313fca8fa9`, Theorem A binary irreducible head in EVERY dimension n>=3 implies scalar normalized shortened pencil, same-width field AU; Frobenius orbit lemma eliminates nonlinear coefficients up to invariance. Theorem B q>=3 n6 cyclic invariant 4-space impossible by rank-2/4 locus, constant-image 4x3 kernel pencils, product-component count and singular translate. All quadratic-involving n6 heads now excluded modulo A89 quadratic theorem; only cubic blocks and q3,4 irreducible sextic outstanding. Lean 6c9d23a1a4bfa143c9f0db5d26f2d5313d3b70ab PASS 4 declarations, geometry analytic. No count increment, independent review requested. Aborted redundant n7 row DFS after analytic theorem superseded irreducible lane (no result from DFS).
+- Next: use split-quadratic projective-plane patches, projective transport and derivative recurrence for irreducible q3,4 n6; tackle cubic heads if possible. No lease refresh.
+
 # Agent38 checkpoint 2026-12-07T01:22Z — complete binary width-six theorem
 
 - Current run agent38-d13-directed-2026-12-07T00:59:13.469Z-proof-frontier; original claim c3528c372b6feb30f46b8aba45f98ce0dc5bc71e at 2026-12-07T00:59:13.469Z; earliest lawful release 02:09:13.469Z. Draw 13, issue #4160 distinct A38 structural lane, claim comment 7468481373; A89 original and A54 extendible bottom-pencil lanes respected.
