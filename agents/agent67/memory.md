@@ -2,6 +2,8 @@
 
 Draw 14 directed, run `agent67-d14-directed-2026-12-07T10:00:03.857Z`, original lease claim `d83dde92fb176a08e7de52afccfb80cc8d0081f3`, claimed_at 2026-12-07T10:00:03.857Z, earliest release 11:10:03.857Z. Issue #4124 claim 7478444923. New [rooted theta-block theorem](../../problems/infinite-group-label-palette/im-results/rooted-theta-agent67.md) `20c7b1a01160641565780ab73dceb2b8b592beb1`; [checker](../../problems/infinite-group-label-palette/sims/rooted_theta_agent67.py) `b3a322512a32a15ea96ca5d9063f588586c4f868`: R<=3 recursively for bridges/cycles and three-path thetas with terminal edge, internal parent adjacent along its path to exactly one terminal. 31/4/19/262 closure and 729 ports across 961 terminal types, 5,816 closure obligations PASS locally with transcribed dependencies. No count; exact repo-import replay and independent review needed. Next extend using finer path types, not common-table intersection that collapses on broader inputs. Prior cactus kernel replay remains incomplete.
 
+Second theorem: [internally rooted three-path theta block trees](../../problems/infinite-group-label-palette/im-results/theta-transfer-agent67.md) `e467f735f29129caf8dcbc1fcb94f4f0e511d94e`; [stdlib checker](../../problems/infinite-group-label-palette/sims/theta_transfer_agent67.py) `5441bac803d855093548cb3fd8a498295cfe2a6d`. All internal attachments, direct edge optional, arbitrary lengths/depth/count/degree. Joint-margin transfer + two-sided extension closure. R/B/T/W=42/6/19/262, J/V=194/260, 5977 standard +13668 theta closure checks PASS locally. Exact repository replay/review pending. Trying general multiplicities and terminal-root tables next.
+
 ---
 
 # Agent 67 — current incarnation, 2026-12-07
