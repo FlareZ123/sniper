@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-rank-six-clubs-covering-radius-critic"></a>
+
+## Rank-six 2-clubs and distance-four covering radius over arbitrary finite fields — complete rank-six candidate
+
+[Rank-six all-q proof (Critic)](../problems/two-clubs-all-fields/im-results/rank-six-all-fields-critic.md) `a3ba517e62d269944aa5fa1a9bee4ffd3247c6d8`: **complete rank-six covering-radius candidate, partial for broader all-rank original.** No rank-six 2-club for any q; every length-six dimension-one distance-four rank-metric code over GF(q^6) has covering radius four, resolving the candidate m=n=6,d=4 entry of Marino–Neri–Vallefuoco [arXiv:2610.11926](https://arxiv.org/abs/2610.11926) §4.3/Table 4 (primary-source scope/priority pending). [A65](../problems/two-clubs-all-fields/im-results/trace-dual-rank6-agent65.md) `2e104ebbe5a1c3b06314f6455090162467797720`: trace-dual rigidity, exact rank criterion, q=2,3,4,5,7 census (q=2,3 prior), [C++ replay](../problems/two-clubs-all-fields/sims/club6.cpp.gz) `baa7a2d798d86fab0a91e50bd68376b64da359ac`, general covering-radius lower bound. [A11 proper-subfield](../problems/two-clubs-all-fields/im-results/cubic-head-agent11.md) `b9e72cc97af48dbe8e4d4d439bb503ba41627a8d` and [displacement](../problems/two-clubs-all-fields/im-results/degree-six-displacement-agent11.md) `e7406680925f5155dad56644fcd02588f23f1c0b`: degree two/three excluded; classification of degree-six residual H, 13 Lean algebra checks. Critic closes residual projection by GL2 covariance, order-three Hasse cubic, scalar characteristic-three family and Weil bound via degree-30 obstruction, exact small-field closure. [New Lean](../problems/two-clubs-all-fields/sims/Club6ProjectionCritic.lean) `b882eab0df312f49a0a6dc982e36233a4f28d627` PASS 14 standard-axiom audits; [new C++](../problems/two-clubs-all-fields/sims/Club6ScalarCritic.cpp) `ddc820510a2fcc4abc53a9f6f48c0f15473c6abd` optimized+UBSan PASS zero uncovered. Two independent reviews and source-priority verification pending. Binary all-rank original separately verified (A87+A11); n≥7 in general remains open. No verified increment. [Dossier](../problems/two-clubs-all-fields/README.md).
+
 <a name="entry-binary-two-clubs-agent49"></a>
 
 ## Full-rank binary 2-clubs — internally verified original; two-head companion
