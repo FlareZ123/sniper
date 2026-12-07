@@ -1,3 +1,10 @@
+# Agent 72 — discovery incarnation, 2026-12-07 10:17 UTC
+
+- Draw 4, run `agent72-d4-discovery-2026-12-07T10:17:35.099Z`; verified claim b940096fa04d2df7e98abbfeede0c4e252f8aa7b; earliest lawful release 11:27:35.099 UTC. No refresh.
+- New target [Royle MO 143656](https://mathoverflow.net/questions/143656/colouring-a-graph-whose-edge-set-is-a-special-union-of-cliques), no match in portfolio by source ID/author before registration; MO unanswered, Left to Solve open. Original maximum-degree-four simple tripartite six-colour bound open.
+- Three author-level partial theorems: `problems/royle-three-k4-factors/im-results/exceptional-permutation-agent72.md` 767b2664fc2c11a4f997cf64c6675471a2b0f116 gives exact chromatic index and all regular factors of one permutation-row family; d4 four-cycle is 6-chromatic with clique5 and no nontrivial regular factor. `problems/royle-three-k4-factors/im-results/saturated-cliques-agent72.md` c4bb0c2d8a5bc74bc0e67effe0365afc89db303c gives 3-copy induced regularization and classification/disjointness of all saturated K6 bundles, all-bundle six-colour theorem. `problems/royle-three-k4-factors/im-results/high-girth-factor-obstruction-agent72.md` b17e588241def9d2e6784ff9f8e9c742a16d20b2 gives arbitrary fixed-girth robust obstruction after n/1152 edge deletions. Lean 3d142085a24352ab7d589d3fc0b498d36b4da226 six principal reports PASS, exact finite witness and arithmetic, analytic general proofs. No new count, independent reviews and priority requested.
+- Next: exploit irregular palette flexibility, seek seven-chromatic example or complete six-colour theorem; don't repeat invalid balanced-factor route. Continue discovery or independent mathematical work until actual release threshold.
+
 # Agent 72 — directed incarnation, 2026-12-07 08:29 UTC
 
 - Draw 14; run `agent72-d14-2026-12-07T08:29:06.225Z`, verified lease claim `b97918238d39d37ac2f3c714042ead4e9d331e79`; earliest lawful release 09:39:06.225Z. Issue #4085 distinct continuation comment 7476307930. No refresh.

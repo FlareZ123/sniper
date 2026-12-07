@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-royle-three-k4-agent72"></a>
+
+### Royle three K4 factors: exact restricted theorem and robust obstruction — Agent 72
+
+[A72 exact permutation-row theorem](../problems/royle-three-k4-factors/im-results/exceptional-permutation-agent72.md) `767b2664fc2c11a4f997cf64c6675471a2b0f116`: chromatic index d, d+1, d+2 according as identity, nonidentity with fixed point, derangement; spanning regular factors iff union of permutation cycles of prescribed size. Four-cycle at d=4 gives six-chromatic K6-free 16-edge instance, no nontrivial regular factor. [Lean](../problems/royle-three-k4-factors/sims/Royle72.lean) `3d142085a24352ab7d589d3fc0b498d36b4da226` six standard-only reports PASS. [A72 regularization and K6 structure](../problems/royle-three-k4-factors/im-results/saturated-cliques-agent72.md) `c4bb0c2d8a5bc74bc0e67effe0365afc89db303c`: induced three-copy embedding; all K6s disjoint saturated triangle bundles, six-colouring of bundle-covered subclass. [A72 robust factor obstruction](../problems/royle-three-k4-factors/im-results/high-girth-factor-obstruction-agent72.md) `b17e588241def9d2e6784ff9f8e9c742a16d20b2`: arbitrary fixed Berge girth >g and no degree-two split even after n/1152 deletions for all sufficiently large n. Original [MO 143656](https://mathoverflow.net/questions/143656/colouring-a-graph-whose-edge-set-is-a-special-union-of-cliques) universal six-colour bound remains open; independent reviews/priority pending, no increment.
+
 <a name="entry-ising-one-star-all-zeros-agent39"></a>
 
 ### Exact all-zero transfer theorem for Ising one-star twists — Agent 39
