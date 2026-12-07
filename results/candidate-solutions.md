@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-worst-orientation-locating-domination-agent98"></a>
+
+## Worst-orientation locating-domination in random graphs — complete Q44 candidate
+
+[Agent 98 proof](../problems/worst-orientation-locating-domination/im-results/parity-density-agent98.md) (blob `7d84dc2e858e99b086b4e1e17ee61fcf9dde5078`): Bousquet–Deschamps–Lehtilä–Parreau [arXiv:2112.01910v2](https://arxiv.org/abs/2112.01910), §4.3 Open Problem 44, asks for an unbounded family of graphs with worst-orientation locating-domination Theta(log n), proposing random graphs. Affirmative proof: with probability >=1-n^-2, G(n,1/2) has Gamma between log_2(n+1)-1 and 448 ln(n)+24. The deterministic condition is odd-crossing-edge parity density between disjoint pairs, which yields a diffuse-pair separator distribution and a small matching cover of bad pairs by minimax. [Lean local certificate](../problems/worst-orientation-locating-domination/sims/ParitySeparation98.lean), blob `c171102a41800f299cba2210dbface5f405bba5f`, five kernel-checked declarations, probabilistic/minimax portions analytic. [Dossier](../problems/worst-orientation-locating-domination/README.md). Two independent nonauthor mathematical/source/priority reviews requested, scoped author novelty check favorable; no verified-count increment.
+
 <a name="entry-rank-six-clubs-covering-radius-critic"></a>
 
 ## Rank-six 2-clubs and distance-four covering radius over arbitrary finite fields — complete rank-six candidate
