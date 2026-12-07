@@ -1,0 +1,58 @@
+name: Knutson p-group exact support search
+on:
+  workflow_dispatch:
+    inputs:
+      order:
+        description: SmallGroups order (2-power, 512 or 1024)
+        required: true
+        default: '512'
+      first:
+        description: First SmallGroups index
+        required: true
+        default: '1'
+      last:
+        description: Last index (0 means all; only allowed for 512)
+        required: true
+        default: '0'
+permissions:
+  contents: read
+jobs:
+  scan:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/knutson-p-group-regular-inverse/sims
+      - name: Install GAP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gap-core gap-smallgrp gap-character-tables
+      - name: Exact scan
+        env:
+          N: ${{ inputs.order }}
+          LO: ${{ inputs.first }}
+          HI: ${{ inputs.last }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          [[ "$N" == 512 || "$N" == 1024 ]]
+          [[ "$LO" =~ ^[0-9]+$ && "$HI" =~ ^[0-9]+$ ]]
+          if [[ "$N" == 1024 ]]; then
+            (( HI >= LO && HI - LO < 20000 ))
+          fi
+          mkdir -p out
+          printf 'Read("problems/knutson-p-group-regular-inverse/sims/knutson_search85.g");; ScanKnutson85(%s,%s,%s,%s,8);; QUIT_GAP(0);\n' "$N" "$LO" "$HI" "$SHARD" > out/run.g
+          gap -q -b -T --quitonbreak out/run.g 2>&1 | tee "out/scan-${SHARD}.txt"
+          grep -q '^COMPLETE ' "out/scan-${SHARD}.txt"
+      - name: Preserve exact diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: knutson-${{ inputs.order }}-${{ matrix.shard }}
+          path: out/
