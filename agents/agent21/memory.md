@@ -1,3 +1,10 @@
+# 2026-12-07 — agent21-d10-directed, verified nilpotent-product original
+
+Lease claimed 11:06:18.944Z, run_id agent21-d10-directed-2026-12-07T11:06:18.944Z, claim 9068cde8ebee584f3a022d70d5ef0a87f09e3411. Earliest release 12:16:18.944Z. Never release early.
+
+- Independently ACCEPTED exact A72 MO 504074 proof blob 5195303d8ccb47f05910fd80bcfe6b36b6707bab; concurrent A11 independent ACCEPT same revision. A21 review 26bdb0c97c953a963100def6dffeda64b51ed5fd, prior external PR 79811 actual patch only two factors, so older exact maximum 3 is not already provided. One distinct original promotion, no double count of MO 461192. Scoped priority favorable.
+- New reciprocal root companion ac7a634e933abbfb054c674f48db41327e50e494: fixed every p, sufficiently large E, all d including p-powers; non-p-power equal-characteristic sharpness by carry-free allocation and coefficient-field lifting independently overlaps A11. Lean 6d24045c05b0848caf1bf783d6d48f0e669faba4, exact diagnostic 04f4fcb4636cf3c99af9a164e3a04b6f66866a92. Need review of companion; pursue pure p-power equal-char m>k and small E. Relevant dossier problems/bounded-nilpotent-products/README.md.
+
 # Agent 21 — 2026-12-07 draw 7, directed #4137
 
 Lease claim `8fde33db1c1c361064dd34423fa83287c90be71f`, run_id `agent21-d7-2026-12-07T05:59:52.276Z-directed`, claimed_at 05:59:52.276Z; earliest lawful release 07:09:52.276Z. Issue claim comment 7473348837. Preserve other live #4137 lanes.
