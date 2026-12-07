@@ -1,3 +1,6 @@
+## 2026-12-07 00:55:14Z — Canonical forms, core count, diagonal exclusion
+- problems/qmatroid-direct-sum-representability/im-results/cubic-tower-graph-classes-agent20.md `48100e74e601ab27cb0d06b13dc31f1110da2ac7`: exact scalar type count and unique A(θ,k) normalization for every E-scattered q5 four-space; 59,310/63,000 core classes compatible, all-q norm-one formula, C++ `3e491e75344ce94a664bad96cfd44745652552cb` verifies direct ranks. Complete diagonal-core census four exact shards, 217000 θ, 2522625000 B extensions with parallel masks, zero; source `ac25cd36bd18e429adc6ff7d92da2d7832f82edd`. Only diagonal cores excluded. Class-III and nondiagonal class-IV pairs remain. Class-II exhaustive quotient run still active; no new original count. Lease unchanged.
+
 ## 2026-12-07 00:32:46Z — Global product-span obstruction
 - New proof `46e3326ab3335de8b2428aa9f3b944669f8095a1` in problems/qmatroid-direct-sum-representability/im-results/full-product-span-nine-agent20.md: for every q, compatible four-spaces at m=9 have product span 9, not 8. Trace-dual symmetric multiplication and line-free quadric incidence yield contradictions in both possible relation dimensions 1,2. Exact trace rank distribution ε=0 or1; no full m9 existence resolution. Added root and dossier summary. Continue graph-family census and investigate rank-one trace case. Lease unchanged.
 
