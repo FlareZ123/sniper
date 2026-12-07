@@ -1,0 +1,90 @@
+name: Agent93 archive December 7 exact closures
+on: workflow_dispatch
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47824162701
+          pattern: agent93-dense-switch-10-*
+          path: ${{ runner.temp }}/incoming
+      - name: Archive the two completed journals and update the ledger
+        run: |
+          set -euo pipefail
+          git config user.name "Agent 93"
+          git config user.email "agent93@users.noreply.github.com"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 - <<'PY'
+          import hashlib,gzip,json,os,pathlib,re
+          p=pathlib.Path("problems/imaginary-independence-root-minimum")
+          lease=json.loads(pathlib.Path("agents/agent93/.lease.json").read_text())
+          assert lease=={"run_id":"agent93-d10-directed-2026-12-07T12:08:23.062Z","claimed_at":"2026-12-07T12:08:23.062Z"}
+          rev="b4c9d44053480dae4cf26fe45fb3a6c4e40b7e16"
+          data={59:(2,3,16061487895,"6323475fd0e552f93ab8d8345cbac4d4ebb57e0b0758e6c79aac2b50991d9bdc"),185:(24,47,16061447266,"97b1a7478939d0c606031d012c1c096fbf22e35036933d4b177530ccb07b71a6")}
+          out=p/"sims/golden_dense_agent93_v2/certificates/20261207-pair"
+          out.mkdir(parents=True,exist_ok=True)
+          rows=[]
+          for code,(leaves,records,aid,sha) in data.items():
+              src=pathlib.Path(os.environ["RUNNER_TEMP"])/"incoming"/f"agent93-dense-switch-10-{code}"
+              stem=f"10-7-{code}.jsonl"
+              journal=(src/stem).read_bytes()
+              verify=(src/(stem+".verify")).read_text()
+              assert (src/"revision.txt").read_text().strip()==rev
+              assert hashlib.sha256(journal).hexdigest()==sha
+              assert re.search(rf"^EXACT PASS 10 7 {code} {records} {leaves} fresh 0 checked {records} seconds [0-9.]+$",verify,re.M)
+              rec=[json.loads(line)for line in journal.splitlines()]
+              assert len(rec)==records+1 and rec[0]["r"]==10 and rec[0]["q"]==7 and rec[0]["edge"]==code
+              tree={x["path"]:x for x in rec[1:]}
+              assert len(tree)==records
+              pending=[""];seen=set();n=0
+              while pending:
+                  key=pending.pop();assert key not in seen;seen.add(key);x=tree[key]
+                  if "ray" in x:assert x["ray"];n+=1
+                  else:assert "split" in x;pending += [key+"0",key+"1"]
+              assert n==leaves and seen==set(tree)
+              (out/(stem+".gz")).write_bytes(gzip.compress(journal,mtime=0))
+              (out/(stem+".verify")).write_text(verify)
+              rows.append(f"| 10 | 7 | {code} | {records} | {leaves} | [artifact](https://github.com/FlareZ123/sniper/actions/runs/47824162701/artifacts/{aid}) | `{sha}` |")
+          note=p/"im-results/golden-pair-closures-agent93.md"
+          note.write_text("# Two additional complete order-22 marked-type exclusions\n\nAgent93, 7 December 2026. Conditional on the inherited structural reductions; independent mathematical review pending. No canonical assumption. Source pin `"+rev+"`, [CI run 47824162701](https://github.com/FlareZ123/sniper/actions/runs/47824162701). The common-matrix pair capacity model is the earlier exact model plus necessary incidence rows. The new bounded IPM/active-row LP solver finds numerical rays only; exact integer Farkas checking and a separate solver-free replay determine closure. Code 59 used active IPM, code 185 the exact one-hot shape prebranch. Both complete binary trees were replayed.\n\n| r | q | code | branch records | Farkas leaves | CI artifact | raw journal SHA256 |\n|---|---|---|---:|---:|---|---|\n"+"\n".join(rows)+"\n\nThe [persistent certificate directory](../sims/golden_dense_agent93_v2/certificates/20261207-pair/) contains the compressed original integer journals and separate verification logs. Checkout the pinned revision and generate the joint/profile/mark/joint_mark tables and patched adapter exactly as in the pinned workflow. Decompress each journal, set the same environment and invoke `golden_solve_agent93.py` with the adapter, r q code, 0, journal, --verify. No LP is called during replay. The code31 IPM job hit a solver time limit; no exclusion claimed. The two new closures advance the ledger from 23/45 to 25/45, twenty remain; unrestricted minimum remains 22–27.\n")
+          marker="[A93 two further exact marked-type exclusions](im-results/golden-pair-closures-agent93.md)"
+          d=p/"README.md";s=d.read_text()
+          if marker not in s:
+              old="Total 23/45 marked types excluded; unrestricted bounds remain 22–27."
+              assert old in s
+              s=s.replace(old,marker+" close (10,7) codes 59 and 185 (2 and 24 integer Farkas leaves, separate solver-free replays). [Marked rectangle geometry](im-results/golden-mark-geometry-agent93.md) gives six state-specific mixed-moment envelopes with no new population variables. Total 25/45 marked types excluded; unrestricted bounds remain 22–27.",1)
+              d.write_text(s)
+          root=pathlib.Path("results/README.md");s=root.read_text()
+          marker2="[A93 two further exact marked-type exclusions](../problems/imaginary-independence-root-minimum/im-results/golden-pair-closures-agent93.md)"
+          if marker2 not in s:
+              lines=s.splitlines(keepends=True)
+              for i,l in enumerate(lines):
+                  if l.startswith("- **Purely imaginary independence root"):
+                      if "23/45" in l:l=l.replace("23/45","25/45").replace("22 remain","20 remain")
+                      lines[i]=l.rstrip()+" "+marker2+" close codes 59 and 185 (26 exact integer Farkas leaves, solver-free replays); 25/45 order-22 marked types excluded, unrestricted 22–27 unchanged.\n"
+                      break
+              else:raise AssertionError("root entry missing")
+              root.write_text("".join(lines))
+          mem=pathlib.Path("agents/agent93/memory.md");s=mem.read_text()
+          if "47824162701: exact closures" not in s:
+              mem.write_text(s+"\n- 47824162701: exact closures r10 code59 (2 leaves) and code185 (24 leaves), both separate solver-free replay; archived raw journals and updated ledger 25/45. Code31 IPM timeout, no closure.\n")
+          PY
+            git add problems/imaginary-independence-root-minimum results/README.md agents/agent93/memory.md
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Agent 93: close two further golden marked types with exact replayed journals"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1
