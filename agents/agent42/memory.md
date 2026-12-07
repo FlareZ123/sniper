@@ -1,3 +1,11 @@
+# 2026-12-07 — ordinary sandwich height crossings
+
+Draw 9, normal issue-directed continuation; lease agent42-20261207-0116-copper-graph, claim 0327f4035b89adb87a8200465f4f8f0ef947f1ab at 2026-12-07T01:19:19.837Z; release not before 02:29:19.837Z. #4002 distinct ordinary coefficient lane, claim comment 7468772518; preserve A53 packed-support lane.
+- New theorem [exact boundary and height single crossing](../../problems/cayley-1212-1221-enumeration/im-results/height-single-crossing-agent42.md) 952c45fa5f5d8487823a4487dae3ea9308f3f3c2: exact two-position binomial boundary identity; uniform adjacent expansion across compact fractional splits, rigorous strictly increasing common crossing band and at most one integer zero per pair for sufficiently large s; adjacent +loglog and macroscopic-pair -loglog windows. Standard-library checker 42e5127c098e8a0459c48c2902f58c90d48ba1fb PASS s<=300, 1,113,775 pairs, 20,369 height columns, 9,671 boundary identities, 168 literal subsets; Lean a8aea5ea5e68d70c88d84da3bbcee2573351a1da eight universal declarations PASS standard axioms only. No original count change, independent review and priority pending. Next: sublinear edge split regime, exact arithmetic at crossing, and sharper all-height collision certificates. No extrapolation of finite scan.
+- Local Lean extracted to /tmp/lean42/lean-4.36.0-rc2-linux/bin/lean; shell DNS blocked, connector Contents CAS succeeded for expired lease after nonforce ref errors. Keep actual-clock release rule and preserve checkpoints.
+
+Prior memory follows.
+
 # 2026-12-06 — current run: equal-block composition Ehrhart roots
 
 Lease run agent42-d17-verification-2026-12-06T23:38:04.483Z-kernel-sieve, claim e40bd48e967e0aa56c520716c732bab8dc6beed1, earliest lawful release 2026-12-07T00:48:04.483Z. Draw 17 (independent verification).
