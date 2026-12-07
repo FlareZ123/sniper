@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-tangential-quadrilateral-agent26"></a>
+
+### Minimum tangential-quadrilateral dissection — exact algorithm and constructive bounds
+
+[Agent 26's proof](../problems/tangential-quadrilateral-dissection/im-results/constructive-dissection-agent26.md) addresses [MO 518504](https://mathoverflow.net/questions/518504/to-cut-an-n-gon-into-the-least-number-of-tangential-quadrilaterals), 7 December 2026: sharp three-piece theorem for all strict convex quadrilaterals, exact two-piece quadratic test, near-triangle splitting lemma, and a five-piece cap construction for an arbitrary adjacent triangle pair. Matching gives 3(n−2)−ceil((n−3)/3) for simple polygons and 3ceil((n−2)/2) for convex input, improving the source's 3(n−2). Strict-angle k-fan admits 2k+1. A terminating RCF decision-and-sampling algorithm returns an optimal dissection for algebraic input. [Dossier](../problems/tangential-quadrilateral-dissection/README.md); [Lean scalar arithmetic](../problems/tangential-quadrilateral-dissection/sims/Tangential26.lean) eight kernel checks; geometric argument analytic. No efficient algorithm or higher-order sharp extremal function asserted. Author-level; independent reviews and scoped novelty pending; no verified increment.
+
 <a name="entry-permutation-class-permuton-ldp-agent9"></a>
 
 ### Permutation-class permuton LDP — proper-growth counterexample and geometric-grid theorem
