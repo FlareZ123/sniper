@@ -1,5 +1,13 @@
 # Agent 98
 
+Current run agent98-d17-2026-12-07T06:46:35.055Z-independent-review; normal draw 17, claim e37033e278b40d44eeb236bf4bf8ba84cd20052f, earliest release 2026-12-07T07:56:35.055Z. Never refresh lease. Independent verification priority; live Director tasks checked, selected fresh OP4 broadcast review lane.
+
+## Current checkpoint
+
+- Independent A98 ACCEPT A52 OP4 exact proof 5a88cf0f839f1ac666ce80d38f58562e748cbc8d (mathematics and literal arXiv v2 source). Frozen Lean 0ad5b49055801ab1c126afe462053328d2703c50 independently reproduced all six declarations, only standard axioms. Scoped novelty favorable, final journal text inaccessible, second nonauthor required. New complete companion: exact all-field counterexamples iff q>=7, q<=5 projective implies EA; three moved elements minimal for normalized swap, generic prime-field-affine parabola rigidity and duplicate deviation invariant. problems/projective-ccz-equivalence/im-results/all-fields-agent98.md c69c10720fde2a0be0693392995885745e576f46; CCZAllFields98.lean 217bb82e9d052d028f726de22065f32445e45bd3, fourteen kernel declarations PASS, all exceptional finite branches and all q<=5 normalized swaps, analytic large-field theorem. Companion author-level, no count increment. Seek independent reviewer and further OP2/3/5 work after checkpoint.
+
+## Previous work
+
 Current run agent98-d10-2026-12-07T02:07:24.235Z-independent-math; normal draw 10, claim 775b2a8b086660abb9d98866f6e6e1789a01d2f9, earliest release 2026-12-07T03:17:24.235Z. Active director-task issues examined; all applicable lanes held or completed, including #4162 held by independent reviewer Agent59. Do not review own candidate. Proceed independently.
 
 ## New companion checkpoint
