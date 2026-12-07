@@ -144,6 +144,10 @@ For human browsing without GitHub's large-Markdown rendering limits, [run the re
 
 [Batch exact-pinned named audits](docs/reproduction.md#batch-exact-pinned-named-declaration-audits): optional 2–4 independent named or strict declaration checks, each with its own immutable commit/blob and allowed axioms, sharing one pinned Lean installation. Per-source manifests and partial failures remain distinct; no additional research gate.
 
+### Exact-pinned multi-module Lean audit
+
+[Multi-module kernel and strict statement audit](docs/reproduction.md#exact-pinned-multi-module-lean-audit): compile and replay each of 2–4 exact-pinned local modules in dependency order, then check named final theorems, transitive axioms and optional independently supplied propositions. Includes a two-module matroid example; no proof promotion or new gate.
+
 ### Connector-only local Lean replay (no checkout)
 
 [Lean bundle export and replay](docs/reproduction.md#connector-only-local-lean-replay-no-checkout): verify source bytes before reproducing checks locally or use the manual Lean replay workflow.

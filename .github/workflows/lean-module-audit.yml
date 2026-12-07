@@ -1,0 +1,51 @@
+name: Audit exact-pinned Lean module bundle
+on:
+  workflow_dispatch:
+    inputs:
+      request:
+        description: JSON revision, ordered modules (source/blob), declarations, optional allowed_axioms and expected_statements
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      REQUEST: ${{ inputs.request }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - name: Validate exact pins without executing proof sources
+        run: |
+          printf '%s' "$REQUEST" > "$RUNNER_TEMP/module-request.json"
+          python3 scripts/audit_lean_module_bundle.py prepare --request "$RUNNER_TEMP/module-request.json" --fetch-missing --out "$RUNNER_TEMP/module-prepared"
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Regress standalone and multi-module audit paths
+        run: |
+          python3 scripts/test_audit_lean_axioms.py
+          python3 scripts/test_audit_lean_statements.py
+          python3 scripts/test_lean_module_audit.py
+      - name: Audit each pinned module and exact target declarations
+        run: python3 scripts/audit_lean_module_bundle.py run --prepared "$RUNNER_TEMP/module-prepared" --out "$RUNNER_TEMP/module-audit"
+      - name: Preserve audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-module-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/module-prepared/
+            ${{ runner.temp }}/module-audit/
+          if-no-files-found: ignore
+          retention-days: 30

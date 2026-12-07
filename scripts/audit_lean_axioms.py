@@ -51,19 +51,19 @@ def execute(lean, arguments, out, log_name, timeout):
     return result
 
 
-def compiled_hashes(out):
+def compiled_hashes(out, module=MODULE):
     """Include split private/server OLean parts, not just the public file."""
-    files = sorted(out.glob(MODULE + ".olean*"))
-    if not any(p.name == MODULE + ".olean" for p in files):
+    files = sorted(out.glob(module + ".olean*"))
+    if not any(p.name == module + ".olean" for p in files):
         raise ValueError("missing compiled OLean")
     if any(p.is_symlink() or not p.is_file() for p in files):
         raise ValueError("non-ordinary compiled OLean part")
     return {p.name: sha256(p.read_bytes()) for p in files}
 
 
-def kernel_recheck(lean, out, timeout):
+def kernel_recheck(lean, out, timeout, *, module=MODULE, log_name="kernel.log"):
     """Replay this module into the standard kernel with its imports trusted."""
-    log = out / "kernel.log"
+    log = out / log_name
     result = {"status": "running", "log": log.name, "scope": "module-with-trusted-imports"}
     start = time.monotonic()
     try:
@@ -75,13 +75,13 @@ def kernel_recheck(lean, out, timeout):
         if not checker.is_file():
             raise OSError("leanchecker missing beside Lean; select the official distribution binary")
         result.update(checker=str(checker), checker_sha256=sha256(checker.read_bytes()),
-                      arguments=["--verbose", MODULE])
+                      arguments=["--verbose", module])
         env = dict(os.environ, LEAN_PATH=str(out), PATH=str(bindir) + os.pathsep + os.environ.get("PATH", ""))
         with log.open("wb") as stream:
-            proc = subprocess.run([str(checker), "--verbose", MODULE], cwd=out, env=env,
+            proc = subprocess.run([str(checker), "--verbose", module], cwd=out, env=env,
                                   stdout=stream, stderr=subprocess.STDOUT, timeout=timeout)
         # Fail closed if no exact target replay is reported, even on exit zero.
-        expected = ("replaying " + MODULE).encode()
+        expected = ("replaying " + module).encode()
         status = "pass" if proc.returncode == 0 and expected in log.read_bytes().splitlines() else "fail"
         result.update(status=status, exit_code=proc.returncode)
     except subprocess.TimeoutExpired:
@@ -103,7 +103,7 @@ def inputs_match(out, copy, data, audit_source, record):
         return False
 
 
-def parse_audit(raw, names, allowed):
+def parse_audit(raw, names, allowed, *, first_line=2):
     """Require the standard Lean JSON information at each generated command line."""
     info = {}
     for line in raw.splitlines():
@@ -122,7 +122,7 @@ def parse_audit(raw, names, allowed):
             info.setdefault(pos["line"], []).append(msg["data"])
     entries = []
     for index, name in enumerate(names):
-        check, axioms = info.get(2 + 2*index, []), info.get(3 + 2*index, [])
+        check, axioms = info.get(first_line + 2*index, []), info.get(first_line + 1 + 2*index, [])
         if len(check) != 1 or len(axioms) != 1:
             raise ValueError("missing or ambiguous diagnostics for " + name)
         prefix = f"'{name}' depends on axioms: ["

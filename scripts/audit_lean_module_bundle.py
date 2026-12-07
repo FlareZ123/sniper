@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""Read-only, exact Git-pinned named/strict audit of a small flat Lean module bundle."""
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+
+from audit_lean_axioms import (NAME, SHA, DEFAULT_VERSION, blob_sha, sha256, checkpoint,
+                              compiled_hashes, execute, kernel_recheck, parse_audit)
+from audit_lean_statements import (unique_object, parse_statements, generate,
+                                   check_markers, parse_dependency_markers)
+from replay_lean import SOURCE_PATH
+from lean_ci_audit import git
+
+SCHEMA = "sniper-lean-module-audit-v1"
+MAX_REQUEST = 65536
+MAX_SOURCE = 2 * 1024 * 1024
+MODULE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+RESERVED = {"Init", "Lean", "Std", "SniperBundleAudit", "SniperStatementCheck", "SniperAuditSource"}
+
+
+def names(values, minimum):
+    if (not isinstance(values, list) or not minimum <= len(values) <= 16
+            or not all(isinstance(n, str) and NAME.fullmatch(n) for n in values)
+            or len(set(values)) != len(values)):
+        raise ValueError("use distinct qualified declaration or axiom names")
+    return values
+
+
+def parse_request(raw):
+    if len(raw) > MAX_REQUEST:
+        raise ValueError("request exceeds 64 KiB")
+    obj = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+    required = {"revision", "modules", "declarations"}
+    if not isinstance(obj, dict) or not required <= set(obj) <= required | {"allowed_axioms", "expected_statements"}:
+        raise ValueError("invalid bundle request fields")
+    rev, entries = obj["revision"], obj["modules"]
+    if not isinstance(rev, str) or not SHA.fullmatch(rev):
+        raise ValueError("revision must be one full lowercase commit SHA")
+    if not isinstance(entries, list) or not 2 <= len(entries) <= 4:
+        raise ValueError("supply 2-4 modules in dependency order; last is the theorem module")
+    modules, slugs, seen = [], set(), set()
+    for entry in entries:
+        if not isinstance(entry, dict) or set(entry) != {"source", "blob"}:
+            raise ValueError("each module requires exact source and blob")
+        path, blob = entry["source"], entry["blob"]
+        if (not isinstance(path, str) or len(path) > 1024 or not SOURCE_PATH.fullmatch(path)
+                or not isinstance(blob, str) or not SHA.fullmatch(blob)):
+            raise ValueError("invalid problem-local Lean path or blob pin")
+        name = Path(path).stem
+        if not MODULE_NAME.fullmatch(name) or name in RESERVED or name in seen:
+            raise ValueError("flat module names must be distinct and non-reserved: " + name)
+        seen.add(name)
+        slugs.add(path.split("/")[1])
+        modules.append(dict(source=path, blob=blob, module=name))
+    if len(slugs) != 1:
+        raise ValueError("modules must belong to one problem")
+    declarations = names(obj["declarations"], 1)
+    allowed = names(obj.get("allowed_axioms", []), 0)
+    statements = None
+    if "expected_statements" in obj:
+        if not isinstance(obj["expected_statements"], dict):
+            raise ValueError("expected_statements must be a JSON object")
+        statements = parse_statements(json.dumps(obj["expected_statements"], ensure_ascii=False,
+                                                  allow_nan=False).encode("utf-8"))
+        if set(statements) != set(declarations):
+            raise ValueError("statement names must exactly cover declarations")
+    return rev, modules, declarations, allowed, statements
+
+
+def source_bytes(root, rev, spec):
+    path, blob = spec["source"], spec["blob"]
+    entry = git(root, "ls-tree", "-z", rev, "--", path)
+    header, sep, observed = entry[:-1].partition(b"\t")
+    if entry.count(b"\0") != 1 or not sep or observed != path.encode("ascii"):
+        raise ValueError("source not uniquely tracked: " + path)
+    mode, kind, actual = header.decode("ascii").split()
+    if mode not in {"100644", "100755"} or kind != "blob" or actual != blob:
+        raise ValueError("source not ordinary or pin mismatch: " + path)
+    if int(git(root, "cat-file", "-s", blob)) > MAX_SOURCE:
+        raise ValueError("source exceeds byte limit: " + path)
+    data = git(root, "cat-file", "blob", blob)
+    validate_bytes(data, spec)
+    return data
+
+
+def validate_bytes(data, spec):
+    if (len(data) > MAX_SOURCE or b"\0" in data
+            or data.startswith(b"version https://git-lfs.github.com/spec/v1\n")
+            or blob_sha(data) != spec["blob"]):
+        raise ValueError("invalid or mismatched source bytes: " + spec["source"])
+    data.decode("utf-8")
+
+
+def read_request(path):
+    with path.open("rb") as stream:
+        return stream.read(MAX_REQUEST + 1)
+
+
+def prepare(root, request, out, *, fetch_missing=False):
+    raw = read_request(request)
+    rev, modules, _, _, _ = parse_request(raw)
+    try:
+        kind = git(root, "cat-file", "-t", rev)
+    except subprocess.CalledProcessError:
+        if not fetch_missing:
+            raise
+        git(root, "fetch", "--no-tags", "--depth=1", "origin", rev)
+        kind = git(root, "cat-file", "-t", rev)
+    if kind != b"commit\n":
+        raise ValueError("revision is not a commit")
+    sources = [source_bytes(root, rev, spec) for spec in modules]
+    if sum(map(len, sources)) > MAX_SOURCE:
+        raise ValueError("bundle exceeds aggregate 2 MiB limit")
+    out.mkdir(parents=True, exist_ok=False)
+    (out / "request.json").write_bytes(raw)
+    for spec, data in zip(modules, sources):
+        (out / (spec["module"] + ".lean")).write_bytes(data)
+    return modules
+
+
+def ordinary_bytes(path, bounded=True):
+    if path.is_symlink() or not path.is_file() or (bounded and path.stat().st_size > MAX_SOURCE):
+        raise ValueError("not a bounded ordinary input: " + str(path))
+    return path.read_bytes()
+
+
+def audit_source(target, declarations):
+    lines = ["import Lean", "import " + target]
+    for name in declarations:
+        lines.extend([f"#check @{name}", f"#print axioms {name}"])
+    lines += [
+        "open Lean Elab Command",
+        'elab "#sniper_bundle_theorem " id:ident : command => do',
+        "  let env ← getEnv",
+        "  let name := id.getId",
+        '  let some (.thmInfo _) := env.find? name | throwError "not an exact theorem: {name}"',
+        '  let some idx := env.getModuleIdxFor? name | throwError "missing theorem module: {name}"',
+        "  unless env.header.moduleNames[idx]! == " + chr(96) + target + " do",
+        '    throwError "not from target module: {name}"',
+    ]
+    lines.extend("#sniper_bundle_theorem " + name for name in declarations)
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def run(prepared, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=120):
+    raw = read_request(prepared / "request.json")
+    rev, modules, declarations, allowed, statements = parse_request(raw)
+    if timeout <= 0:
+        raise ValueError("positive per-phase timeout required")
+    lean = str(Path(lean).resolve()) if "/" in lean else lean
+    version = subprocess.check_output([lean, "--version"], text=True, timeout=15).strip()
+    if f"(version {expect_version}," not in version:
+        raise ValueError("unexpected Lean version: " + version)
+    prefix = Path(subprocess.check_output([lean, "--print-prefix"], text=True, timeout=15).strip())
+    if not (prefix / "lib" / "lean").is_dir():
+        raise ValueError("missing Lean library prefix")
+    sources = {}
+    for spec in modules:
+        module = spec["module"]
+        if (prefix / "lib" / "lean" / (module + ".olean")).exists():
+            raise ValueError("module shadows official library: " + module)
+        path = module + ".lean"
+        data = ordinary_bytes(prepared / path)
+        validate_bytes(data, spec)
+        sources[path] = data
+    if sum(map(len, sources.values())) > MAX_SOURCE:
+        raise ValueError("bundle exceeds aggregate 2 MiB limit")
+    out = out.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    (out / "request.json").write_bytes(raw)
+    target = modules[-1]["module"]
+    sources["SniperBundleAudit.lean"] = audit_source(target, declarations)
+    if statements is not None:
+        strict, locations = generate(statements, module=target,
+                                     local_modules=[m["module"] for m in modules])
+        sources["SniperStatementCheck.lean"] = strict
+    for name, data in sources.items():
+        (out / name).write_bytes(data)
+    record = dict(schema=SCHEMA, revision=rev, request_sha256=sha256(raw), lean_version=version,
+                  target_module=target, declarations=declarations, allowed_axioms=allowed,
+                  modules=[dict(spec, source_sha256=sha256(sources[spec["module"] + ".lean"]),
+                                compile=None, kernel_replay=None) for spec in modules],
+                  generated_sources={n: sha256(v) for n, v in sources.items() if n.startswith("Sniper")},
+                  status="compiling", audit=None, statement_check=None, results=[])
+    parts = {}
+
+    def stable():
+        try:
+            actual = {p.name: sha256(ordinary_bytes(p, False)) for p in out.glob("*.olean*")}
+            return (actual == parts and (out / "request.json").read_bytes() == raw
+                    and all(ordinary_bytes(out / n) == data for n, data in sources.items()))
+        except (OSError, ValueError):
+            return False
+
+    def save():
+        checkpoint(out, record)
+
+    def fail(status, error=None):
+        record["status"] = status
+        if error is not None:
+            record["error"] = str(error)
+        save()
+        return 1
+
+    save()
+    for item in record["modules"]:
+        module = item["module"]
+        item["compile"] = execute(lean, ["-o", module + ".olean", module + ".lean"],
+                                  out, module + ".compile.log", timeout)
+        if item["compile"]["status"] != "pass":
+            return fail("compile-failed")
+        try:
+            compiled = compiled_hashes(out, module)
+        except (OSError, ValueError) as exc:
+            return fail("compile-failed", exc)
+        parts.update(compiled)
+        item["olean_parts_sha256"] = compiled
+        if not stable():
+            return fail("compiled-input-changed")
+        save()
+    record["status"] = "kernel-replaying"
+    save()
+    for item in record["modules"]:
+        module = item["module"]
+        item["kernel_replay"] = kernel_recheck(lean, out, timeout, module=module,
+                                               log_name=module + ".kernel.log")
+        if item["kernel_replay"]["status"] != "pass" or not stable():
+            return fail("kernel-replay-failed-or-input-changed")
+        save()
+    record["status"] = "auditing"
+    save()
+    record["audit"] = execute(lean, ["SniperBundleAudit.lean"], out, "audit.log", timeout)
+    if record["audit"]["status"] != "pass" or not stable():
+        return fail("audit-failed-or-input-changed")
+    try:
+        record["results"] = parse_audit((out / "audit.log").read_bytes(),
+                                        declarations, set(allowed), first_line=3)
+    except ValueError as exc:
+        return fail("audit-unparsed", exc)
+    outside = any(item["outside_allowlist"] for item in record["results"])
+    if statements is not None:
+        record["status"] = "statement-checking"
+        save()
+        record["statement_check"] = execute(lean, ["SniperStatementCheck.lean"], out,
+                                             "statement-check.log", timeout)
+        if record["statement_check"]["status"] != "pass" or not stable():
+            return fail("statement-check-failed-or-input-changed")
+        try:
+            log = (out / "statement-check.log").read_bytes()
+            check_markers(log, locations)
+            record["statement_dependencies"] = parse_dependency_markers(log, locations)
+        except ValueError as exc:
+            return fail("statement-check-unparsed", exc)
+        record["matched_declarations"] = list(statements)
+    record["status"] = ("statements-match" if statements is not None else "audited") + (
+        "-outside-allowlist" if outside else "-within-allowlist")
+    save()
+    return 2 if outside else 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("prepare")
+    p.add_argument("--root", type=Path, default=Path.cwd())
+    p.add_argument("--request", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--fetch-missing", action="store_true")
+    p = sub.add_parser("run")
+    p.add_argument("--prepared", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--lean", default="lean")
+    p.add_argument("--expect-version", default=DEFAULT_VERSION)
+    p.add_argument("--timeout", type=int, default=120)
+    a = parser.parse_args()
+    try:
+        if a.command == "prepare":
+            print(json.dumps(prepare(a.root, a.request, a.out, fetch_missing=a.fetch_missing), indent=2))
+            return 0
+        code = run(a.prepared, a.out, lean=a.lean, expect_version=a.expect_version, timeout=a.timeout)
+        report = json.loads((a.out / "manifest.json").read_text(encoding="utf-8"))
+        print(json.dumps({"status": report["status"], "modules": [
+            {"module": m["module"], "compile": m["compile"], "kernel_replay": m["kernel_replay"]}
+            for m in report["modules"]], "results": report["results"],
+            "matched_declarations": report.get("matched_declarations")}, indent=2))
+        return code
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

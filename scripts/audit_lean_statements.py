@@ -141,8 +141,19 @@ def statement_parts(value):
     return (value["universes"], value["proposition"]) if isinstance(value, dict) else ([], value)
 
 
-def generate(statements):
-    source = TEMPLATE
+def generate(statements, *, module=MODULE, local_modules=None):
+    """Generate an exact theorem check for a standalone or pinned bundle target."""
+    local_modules = [module] if local_modules is None else list(local_modules)
+    if (module not in local_modules or len(set(local_modules)) != len(local_modules)
+            or not all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", m) for m in local_modules)):
+        raise ValueError("invalid flat Lean module names")
+    source = TEMPLATE.replace("import SniperAuditSource\n", f"import {module}\n")
+    local_test = " || ".join(f"env.header.moduleNames[idx]! == `{m}" for m in local_modules)
+    source = source.replace("| some idx => env.header.moduleNames[idx]! == `SniperAuditSource",
+                            "| some idx => " + local_test)
+    source = source.replace("unless env.header.moduleNames[idx]! == `SniperAuditSource do",
+                            f"unless env.header.moduleNames[idx]! == `{module} do")
+    source = source.replace("theorem is not from SniperAuditSource:", f"theorem is not from {module}:")
     locations = {}
     for name, value in statements.items():
         levels, ty = statement_parts(value)

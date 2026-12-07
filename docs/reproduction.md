@@ -171,6 +171,19 @@ The [batch helper](../scripts/lean_ci_batch.py) runs the existing exact Git prep
 
 Local use with a checkout: `python3 scripts/lean_ci_batch.py prepare --requests requests.json --out prepared` (add `--fetch-missing` to fetch exact absent historical commits), then `python3 scripts/lean_ci_batch.py run --prepared prepared --out audit`. Offline regression tests: `python3 scripts/test_lean_ci_batch.py`. Use a separate job for long or dependent proofs; this route does not establish mathematical completeness, novelty, source-statement fidelity, or independent reviewer status, and adds no gate.
 
+### Exact-pinned multi-module Lean audit
+
+The [module-bundle audit](../scripts/audit_lean_module_bundle.py) supports two to four flat, distinct Lean modules from the same problem when the final theorem imports earlier problem-local modules. It preserves their original module basenames rather than concatenating or renaming sources. Supply one immutable commit, each ordinary tracked source path and exact Git blob in dependency order, 1–16 exact exported theorem names from the last module, and an explicit axiom allowlist (default empty). Optional expected statements use the same symbolic-universe JSON format as the strict standalone audit. The statement dependency graph covers all supplied modules, not just the last. The [matroid strong-arboricity example](examples/matroid-strong-arboricity-module-audit.json) pins both original modules and states the independent-partition and every-circuit-deletion conclusions explicitly; it still refers to the source rank structure and cardinality definition.
+
+From a checkout, with the official pinned Lean on PATH:
+
+```sh
+python3 scripts/audit_lean_module_bundle.py prepare --request docs/examples/matroid-strong-arboricity-module-audit.json --fetch-missing --out /tmp/lean-bundle-prepared
+python3 scripts/audit_lean_module_bundle.py run --prepared /tmp/lean-bundle-prepared --out /tmp/lean-bundle-audit
+```
+
+Or dispatch [the read-only module audit workflow](../.github/workflows/lean-module-audit.yml) with the request JSON as its single input. It uses a scripts-only sparse checkout; the exact historical sources are fetched and read from immutable Git objects, not from historical scripts or a working tree. The 2 MiB aggregate source cap, flat-module restriction and dependency order are intentional. The runner compiles each module with sorry treated as an error, replays **each** compiled local module with the official leanchecker, checks each named theorem is exported from the designated final module, and reports its transitive axioms. The strict mode kernel-checks the exact target constant against each supplied closed proposition and reports local statement dependencies. Source, generated check and compiled OLean-part hashes are checked between phases. The manifest and logs preserve per-module evidence; exit 0 means matching requested checks within the caller's allowlist, 2 means outside it, and other failure is not acceptance. Tests: `python3 scripts/test_lean_module_audit.py` (real Lean cases run when Lean is on PATH). Trusted sources only; this does not sandbox Lean, establish the interpretation of a source-local definition, certify novelty, count a new solution or replace either independent reviewer.
+
 ### Connector-only local Lean replay (no checkout)
 
 If the shell cannot clone the repository but can run the supplied Lean toolchain, use the optional read-only [Lean bundle exporter](../scripts/connector_lean_bundle.js). Paste all three functions (`bundleProblemFiles`, `leanReplayBundle`, and `problemSourceBundle`) into Code Mode and run:
