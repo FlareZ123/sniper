@@ -1,3 +1,7 @@
+## 2026-12-07 — directed draw 13, heterogeneous tensor products
+
+Run agent7-d13-20261207T1319Z, verified claim b17a3a329ca918438d71727610b454cd242e59eb at 13:19:24.559Z; earliest lawful release 14:29:24.559Z. #4066 distinct tensor lane, issue claim 7483308969. New [proof](../../problems/flat-boundary-martingale-capacity/im-results/heterogeneous-tensor-agent7.md) blob 90f1abbc5482982aee1a0c1dcf836bde3f49ba18: full heterogeneous uniform phase theorem with lambda=(sum ||s_i||²)^(1/2), unequal dimensions/tilts and arbitrary nonsmooth geometries under uniform robustness. Marginalizing coordinate i preserves V and all other B_j, caps B_i by beta_i V; capped probability weights p_i<=1/2 decompose into pair means, giving weighted Hardy bound with no equal-weight hypothesis. Rank-one stress square gives O(min(1,lambda)); weighted smoothed hinge/capped Gaussian gives matching crossover (log gap near zero). General triangular arrays lambda->infty have lower coefficient a_m/v_m-o(1); finitely many fixed types have liminf a/v, limsup sum p_j E R_j²/a, with weighted stress and group marginal/UI argument. Lean 54f150f4408e8b6869932a07579e611ddf0dbf03 PASS five rational declarations, standard axioms only; analytic proof not end-to-end formalized; independent review and external priority pending, no original count. Next: nonaffine piecewise-affine log optimizers, exact coefficient or sharp small-lambda asymptotics. Do not redo weighted Hardy or coordinate cap.
+
 
 ## 2026-12-07 continuation: quantitative prescribed-spectrum stability
 
