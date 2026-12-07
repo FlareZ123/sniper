@@ -33,9 +33,316 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import hashlib, json, re, shutil
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          import subprocess
+          import time
           from collections import Counter
           from pathlib import Path
 
-          run_id = os.environ["SOURCE_RUN_ID"] if "os" in globals() else None
+          run_id = os.environ["SOURCE_RUN_ID"]
+          source_sha = os.environ["SOURCE_SHA"]
+          root = Path("/tmp/pillai-artifacts")
+          expected = {
+              "k10-tail": (33690, 34170, 34170),
+              "k8-9-00": (50727, 51803, 67940),
+              "k8-9-01": (51803, 52879, 67940),
+              "k8-9-02": (52879, 53955, 67940),
+              "k8-9-03": (53955, 55031, 67940),
+              "k8-9-04": (55031, 56107, 67940),
+              "k8-9-05": (56107, 57183, 67940),
+              "k8-9-06": (57183, 58259, 67940),
+              "k8-9-07": (58259, 59335, 67940),
+              "k8-9-08": (59335, 60411, 67940),
+              "k8-9-09": (60411, 61487, 67940),
+              "k8-9-10": (61487, 62563, 67940),
+              "k8-9-11": (62563, 63639, 67940),
+              "k8-9-12": (63639, 64715, 67940),
+              "k8-9-13": (64715, 65790, 67940),
+              "k8-9-14": (65790, 66865, 67940),
+              "k8-9-15": (66865, 67940, 67940),
+          }
+          dirs = {p.name: p for p in root.iterdir() if p.is_dir()}
+          wanted = {f"pillai-higher-interval-{name}" for name in expected}
+          if set(dirs) != wanted:
+              raise SystemExit(f"artifact set mismatch: missing={sorted(wanted-set(dirs))}, extra={sorted(set(dirs)-wanted)}")
+
+          report_dir = Path("problems/pillai-five-factor-uniqueness/im-results/higher-interval-census-2026-12-07-agent59")
+          report_dir.mkdir(parents=True, exist_ok=True)
+          manifest = {
+              "workflow_run_id": run_id,
+              "source_commit": source_sha,
+              "N": "10000000000000000000000000",
+              "L": "8193613126657808805087107",
+              "ranges": [],
+              "task_counts_by_k": {},
+              "total_tasks": 0,
+              "total_hits": 0,
+              "candidate_lines": [],
+          }
+          all_k = Counter()
+          total_hits = 0
+          total_tasks = 0
+          candidate_lines = []
+
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          for name, (begin, end, total) in expected.items():
+              artifact_name = f"pillai-higher-interval-{name}"
+              folder = dirs[artifact_name]
+              census = folder / "census.log"
+              progress = folder / "progress.log"
+              summary = folder / "summary.txt"
+              if not all(p.is_file() for p in (census, progress, summary)):
+                  raise SystemExit(f"missing output in {artifact_name}")
+              text_summary = summary.read_text()
+              expected_count = end - begin
+              required = [
+                  f"range=[{begin},{end})",
+                  f"total_tasks={total}",
+                  f"completed_tasks={expected_count}",
+                  f"unique_task_records={expected_count}",
+              ]
+              if any(s not in text_summary for s in required):
+                  raise SystemExit(f"summary mismatch in {artifact_name}: {text_summary}")
+              if f"SELECT TASKS [{begin},{end}) of {total}" not in progress.read_text():
+                  raise SystemExit(f"selection mismatch in {artifact_name}")
+              census_text = census.read_text()
+              done = re.search(r"^DONE tasks=(\d+)\b", census_text, re.M)
+              if not done or int(done.group(1)) != expected_count:
+                  raise SystemExit(f"final DONE count mismatch in {artifact_name}")
+              task_lines = [line for line in census_text.splitlines() if line.startswith("TASK DONE ")]
+              if len(task_lines) != expected_count or len(set(task_lines)) != expected_count:
+                  raise SystemExit(f"task-record completeness/uniqueness failure in {artifact_name}")
+              local_k = Counter()
+              local_hits = 0
+              for line in task_lines:
+                  km = re.search(r"\bk=(\d+)\b", line)
+                  hm = re.search(r"\bhits=(\d+)\b", line)
+                  if not km or not hm:
+                      raise SystemExit(f"malformed task record in {artifact_name}: {line}")
+                  local_k[int(km.group(1))] += 1
+                  local_hits += int(hm.group(1))
+              if name == "k10-tail" and local_k != Counter({10: expected_count}):
+                  raise SystemExit(f"k10 suffix contains unexpected k distribution: {local_k}")
+              if name.startswith("k8-9") and set(local_k) - {8, 9}:
+                  raise SystemExit(f"k8-9 range contains unexpected k: {local_k}")
+              local_candidates = [line for line in census_text.splitlines() if line.startswith("CANDIDATE ")]
+              if len(local_candidates) != local_hits:
+                  raise SystemExit(f"hit/candidate record mismatch in {artifact_name}")
+              for filename, file_path in (("census.log", census), ("progress.log", progress)):
+                  match = re.search(rf"^([0-9a-f]{{64}})\s+{re.escape(filename)}$", text_summary, re.M)
+                  if not match or match.group(1) != digest(file_path):
+                      raise SystemExit(f"SHA256 mismatch for {artifact_name}/{filename}")
+              shutil.copy2(census, report_dir / f"{name}.out")
+              shutil.copy2(progress, report_dir / f"{name}.progress")
+              shutil.copy2(summary, report_dir / f"{name}.summary.txt")
+              all_k.update(local_k)
+              total_hits += local_hits
+              total_tasks += len(task_lines)
+              candidate_lines.extend(local_candidates)
+              manifest["ranges"].append({
+                  "artifact": artifact_name,
+                  "begin": begin,
+                  "end": end,
+                  "total_tasks": total,
+                  "completed": len(task_lines),
+                  "unique_task_records": len(set(task_lines)),
+                  "hits": local_hits,
+                  "task_counts_by_k": dict(sorted(local_k.items())),
+                  "census_sha256": digest(census),
+                  "progress_sha256": digest(progress),
+              })
+
+          k89 = sorted((begin, end) for name, (begin, end, _) in expected.items() if name.startswith("k8-9"))
+          cursor = 50727
+          for begin, end in k89:
+              if begin != cursor or end <= begin:
+                  raise SystemExit(f"gap/overlap in k8-9 ranges at {cursor}: {(begin,end)}")
+              cursor = end
+          if cursor != 67940:
+              raise SystemExit(f"k8-9 coverage ends at {cursor}, expected 67940")
+          if total_tasks != 17693:
+              raise SystemExit(f"new task total {total_tasks}, expected 17693")
+          expected_k = Counter({8: 16715, 9: 498, 10: 480})
+          if all_k != expected_k:
+              raise SystemExit(f"global k distribution {all_k}, expected {expected_k}")
+
+          manifest["task_counts_by_k"] = dict(sorted(all_k.items()))
+          manifest["total_tasks"] = total_tasks
+          manifest["total_hits"] = total_hits
+          manifest["candidate_lines"] = candidate_lines
+          manifest["status"] = "zero-candidate" if total_hits == 0 else "candidate-found"
+          (report_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+          rows = []
+          for item in sorted(manifest["ranges"], key=lambda x: (x["begin"], x["end"])):
+              rows.append(f"| {item['artifact'].replace('pillai-higher-interval-', '')} | [{item['begin']},{item['end']}) | {item['completed']:,} | {item['hits']} | {item['census_sha256']} |")
+          status_text = "No candidate was found in the completed ranges." if total_hits == 0 else f"{total_hits} candidate hit(s) were found; no zero-candidate conclusion is drawn."
+          report = f"""# Exact disjoint continuation of the fourth-minimum interval
+
+          **Evidence class:** author-level exact computation; independent mathematical and computational review pending.
+
+          The original divisibility condition is n | P(n)+1, where P(n)=sum_(j=1)^n gcd(j,n). This report completes the remaining v6 task suffixes for the disjoint interval N2 < n <= 10^25, with N2=8193613126657808805087106, L=N2+1=8193613126657808805087107, and N=10^25.
+
+          - Source workflow run: {run_id} (https://github.com/FlareZ123/sniper/actions/runs/{run_id})
+          - Frozen source commit: {source_sha}
+          - New task ranges: 17 disjoint half-open ranges, {total_tasks:,} tasks
+          - New task distribution: k=8 16,715; k=9 498; k=10 480
+          - Candidate hits: {total_hits}
+          - Status: {status_text}
+
+          Every artifact was checked against its exact selected range and full collected task total. Each range has exactly the expected number of unique TASK DONE records, a matching final DONE tasks total, and SHA256-verified census and progress logs. The 16 k=8/9 ranges are contiguous and disjoint from task index 50,727 through 67,940; the k=10 suffix is exactly [33,690,34,170). The task-level k distribution is independently checked as 16,715 + 498 + 480.
+
+          | Range | Selected indices | Completed | Hits | Census SHA256 |
+          |---|---:|---:|---:|---|
+          {chr(10).join(rows)}
+
+          The generated source is pinned by the preceding workflow to the base C++ file and six patch generators. The three Lean cores PillaiSuffixCapAgent59.lean, PillaiLatticeAgent59.lean, and PillaiJointAgent59.lean were also replayed locally with Lean 4.36.0-rc2; all declarations kernel-check with only propext, Classical.choice, and Quot.sound among their reported foundational axioms. The finite C++ traversal itself is not formalized in Lean, and these checks do not replace independent review of the search's completeness or its source-to-problem correspondence.
+
+          Raw exact records are preserved in the adjacent .out, .progress, and .summary.txt files; manifest.json records per-range hashes and counts.
+          """
+          report_dir.joinpath("README.md").write_text(report)
+
+          if total_hits == 0:
+              problem_readme = Path("problems/pillai-five-factor-uniqueness/README.md")
+              doc = problem_readme.read_text()
+              old_status = "**Status: two distinct internally verified complete originals: five-factor uniqueness (A42+B55 ACCEPT) and unrestricted second minimum (A24+B55 ACCEPT). Fixed-factor and global-quotient companions remain separate; unrestricted third minimum is now completely established at author level (independent review pending).**"
+              new_status = "**Status: two distinct internally verified complete originals: five-factor uniqueness (A42+B55 ACCEPT) and unrestricted second minimum (A24+B55 ACCEPT). The unrestricted third minimum is established at author level, and the disjoint fourth-exception frontier now exceeds 10^25 at author level; independent mathematical and computational review of these new bounds remains pending.**"
+              if doc.count(old_status) != 1:
+                  raise SystemExit("problem README status line changed; manual consolidation required")
+              doc = doc.replace(old_status, new_status)
+              old_next = "Next: independent review of the complete author-level third-minimum theorem below (not part of the second-minimum gate), uncapped seven-factor classification and disjoint higher-size/global higher-quotient frontiers; do not repeat five-factor or second-minimum verification."
+              new_next = "Next: obtain two independent mathematical reviews of the third-minimum theorem and fourth-exception lower bound; continue the uncapped seven-factor classification and global higher-quotient frontier. Do not repeat five-factor or second-minimum verification."
+              if doc.count(old_next) != 1:
+                  raise SystemExit("problem README next-step text changed; manual consolidation required")
+              doc = doc.replace(old_next, new_next)
+              marker = "**Disjoint higher interval to 10^25:**"
+              if doc.count(marker) != 1:
+                  raise SystemExit("problem README higher-interval section missing or duplicated")
+              replacement = """**Disjoint higher interval to 10^25 (author-level exact exclusion):** [proof and interval coverage](im-results/higher-interval-agent59.md), [v6 generator](sims/pillai_joint_v6_patch_agent59.py), [exact 17-range census and hashes](im-results/higher-interval-census-2026-12-07-agent59/README.md). The full interval N2<n<=10^25 is now exhausted for k=7..16: k7 41,937; k8 16,715; k9 51,225; k10 18,185; k11 10,395; k12 3,750; k13 1,291; k14 407; k15 115; k16 27, for 144,047 exact tasks and zero integral candidates. The final v6 continuation completed the remaining 17,693 tasks (k8 16,715, k9 498, k10 480) in 17 disjoint ranges, each independently count/uniqueness/hash checked. The exact compatible 17-prime minimum exceeds 10^25, so k>=17 is impossible; the fixed-factor classifications and third-minimum theorem cover k<=6 and n<=N2. Thus any fourth exception, if it exists, must exceed 10^25. This is author-level computational evidence, not internally verified; two independent nonauthor mathematical/computational reviews remain required. No additional original count."""
+              doc = doc[:doc.index(marker)] + replacement + "\n"
+              problem_readme.write_text(doc)
+
+              hi = Path("problems/pillai-five-factor-uniqueness/im-results/higher-interval-agent59.md")
+              text_hi = hi.read_text()
+              m = re.search(r"\*\*Completed new exclusions:\*\*.*?(?=\n\n## Lower-endpoint extension)", text_hi, re.S)
+              if not m:
+                  raise SystemExit("higher-interval opening synthesis changed")
+              new_opening = """**Completed disjoint interval census:** No exceptions occur in the full interval (L<=n<=N) for any k=7..16. Exact task counts are k7: 41,937; k8: 16,715; k9: 51,225; k10: 18,185; k11: 10,395; k12: 3,750; k13: 1,291; k14: 407; k15: 115; k16: 27. All 144,047 tasks have zero integral candidates. The exact compatible 17-prime minimum 1041834402496423967060579378 exceeds N, so k>=17 is impossible. Together with the third-minimum theorem for n<=N2 and the fixed-factor classifications for k<=6, this excludes any fourth exception through 10^25. Any further exception, if one exists, must exceed 10^25. Author-level; independent mathematical and computational review pending."""
+              text_hi = text_hi[:m.start()] + new_opening + text_hi[m.end():]
+              m = re.search(r"## Higher counts\n.*?(?=\n## v6 exact ordered-terminal lower bound)", text_hi, re.S)
+              if not m:
+                  raise SystemExit("higher-interval task section changed")
+              new_counts = """## Higher counts: completed disjoint continuation
+
+              The original v5 execution completed k7 (41,937 tasks), k11 (10,395), k12 (3,750), and k13..16 (1,840 total), all with zero candidates. Its initial prefixes also completed 17,705/18,185 k10 tasks and 50,727/51,225 k9 tasks, all zero. The exact v6 continuation completed the remaining 480 k10, 498 k9, and all 16,715 k8 tasks, for 17,693 new tasks total. The 16 k8/9 ranges are contiguous and disjoint over [50727,67940); the k10 suffix is [33690,34170). Each job re-collected the full deterministic task list, checked the exact collection total, selected its half-open range, and verified the expected number of unique TASK DONE records and the final DONE total. Full raw records and SHA256 hashes are in the [exact 17-range census](higher-interval-census-2026-12-07-agent59/README.md).
+
+              | k | total tasks | candidates |
+              |---:|---:|---:|
+              | 7 | 41,937 | 0 |
+              | 8 | 16,715 | 0 |
+              | 9 | 51,225 | 0 |
+              | 10 | 18,185 | 0 |
+              | 11 | 10,395 | 0 |
+              | 12 | 3,750 | 0 |
+              | 13 | 1,291 | 0 |
+              | 14 | 407 | 0 |
+              | 15 | 115 | 0 |
+              | 16 | 27 | 0 |
+
+              The full k=7..16 interval is therefore exhausted with zero integral candidates. No fourth exception occurs through 10^25, conditional only on the established exact traversal reductions; independent review pending. No new verified-original count."""
+              text_hi = text_hi[:m.start()] + new_counts + text_hi[m.end():]
+              hi.write_text(text_hi)
+
+              resume = Path("problems/pillai-five-factor-uniqueness/im-results/higher-interval-resume-agent59.md")
+              resume.write_text(f"""# Completed disjoint interval continuation, Agent59
+
+              Snapshot: 2026-12-07, after completion of GitHub Actions run {run_id}. The previous resume boundary is closed: every remaining exact task in the disjoint interval N2<n<=10^25 has completed. This is author-level evidence, not an independent review.
+
+              ## Final exact coverage
+
+              The [third-minimum proof](third-minimum-agent59.md) exhausts all n<=N2. The [higher-interval proof](higher-interval-agent59.md) exhausts every task for k=7..16 in N2<n<=10^25; k>=17 is impossible by the exact compatible-prime minimum, and k<=6 is covered by the fixed-factor classifications. The completed higher-interval task counts are:
+
+              | k | tasks | candidates |
+              |---:|---:|---:|
+              | 7 | 41,937 | 0 |
+              | 8 | 16,715 | 0 |
+              | 9 | 51,225 | 0 |
+              | 10 | 18,185 | 0 |
+              | 11 | 10,395 | 0 |
+              | 12 | 3,750 | 0 |
+              | 13 | 1,291 | 0 |
+              | 14 | 407 | 0 |
+              | 15 | 115 | 0 |
+              | 16 | 27 | 0 |
+              | **Total** | **144,047** | **0** |
+
+              The final continuation completed 17,693 tasks: k8 16,715, k9 498, k10 480. The exact ranges, unique task records, selection totals, and SHA256 digests are preserved in the [17-range census](higher-interval-census-2026-12-07-agent59/README.md). Source workflow run: https://github.com/FlareZ123/sniper/actions/runs/{run_id}; frozen source commit {source_sha}.
+
+              ## Mathematical conclusion and status
+
+              No fourth composite exception occurs at or below 10^25. Equivalently, any fourth exception, if one exists, must exceed 10^25. This remains an author-level exact-computation result: the finite C++ traversal is not formalized in Lean, and the third-/fourth-minimum results still require two independent nonauthor reviews of statement fidelity, analytic reductions, and exhaustive computation. The three existing minima and the two internally verified original counts are unchanged. No new verified-original count.
+              """)
+
+              problems_index = Path("problems/README.md")
+              lines = problems_index.read_text().splitlines()
+              row_ids = [i for i, line in enumerate(lines) if line.startswith("| [Pillai divisibility — five-factor uniqueness]")]
+              if len(row_ids) != 1:
+                  raise SystemExit(f"problem index row count {len(row_ids)}")
+              i = row_ids[0]
+              row = lines[i]
+              row = row.replace("third minimum >10^22 at author level.", "third minimum N2 is established at author level; any fourth exception must exceed 10^25 at author level.")
+              old_tail = "prove n<=N2 implies k<=9; k7..9 remain (author-level)."
+              new_tail = "the third-minimum proof exhausts all n<=N2; the disjoint interval N2<n<=10^25 is exhausted for k=7..16 (144,047 exact tasks, zero candidates), while k>=17 is impossible by the exact compatible minimum. Any fourth exception must exceed 10^25; independent review pending."
+              if old_tail not in row:
+                  raise SystemExit("problem index stale frontier phrase changed")
+              row = row.replace(old_tail, new_tail)
+              row += " [Fourth-minimum interval logs](pillai-five-factor-uniqueness/im-results/higher-interval-census-2026-12-07-agent59/README.md)."
+              lines[i] = row
+              problems_index.write_text("\n".join(lines) + "\n")
+
+              results_index = Path("results/README.md")
+              lines = results_index.read_text().splitlines()
+              row_ids = [i for i, line in enumerate(lines) if line.startswith("- **Pillai divisibility — five-factor uniqueness")]
+              if len(row_ids) != 1:
+                  raise SystemExit(f"results index row count {len(row_ids)}")
+              i = row_ids[0]
+              old_phrase = "Author-level third-minimum bound >10^22 is not covered by the second-minimum reviews; water-filled and dual-suffix bounds narrow n<=N2 to k<=9."
+              new_phrase = "The unrestricted third-minimum theorem exhausts all n<=N2 at author level; the disjoint higher interval N2<n<=10^25 is now exhausted for k=7..16 (144,047 exact tasks, zero candidates), while k>=17 is impossible by the exact compatible minimum. Any fourth exception must exceed 10^25; independent review pending."
+              if old_phrase not in lines[i]:
+                  raise SystemExit("results index stale frontier phrase changed")
+              lines[i] = lines[i].replace(old_phrase, new_phrase)
+              results_index.write_text("\n".join(lines) + "\n")
+
+          subprocess.run(["git", "diff", "--check"], check=True)
+          subprocess.run(["git", "config", "user.name", "Agent 59"], check=True)
+          subprocess.run(["git", "config", "user.email", "agent59@users.noreply.github.com"], check=True)
+          subprocess.run(["git", "add",
+              "problems/pillai-five-factor-uniqueness/im-results/higher-interval-census-2026-12-07-agent59",
+              "problems/pillai-five-factor-uniqueness/im-results/higher-interval-agent59.md",
+              "problems/pillai-five-factor-uniqueness/im-results/higher-interval-resume-agent59.md",
+              "problems/pillai-five-factor-uniqueness/README.md",
+              "problems/README.md",
+              "results/README.md"], check=True)
+          subprocess.run(["git", "commit", "-m", "Agent 59: complete exact Pillai fourth-minimum interval census"], check=True)
+          pushed = False
+          for delay in (5, 10, 30, 60):
+              subprocess.run(["git", "fetch", "origin", "main"], check=True)
+              rebase = subprocess.run(["git", "rebase", "origin/main"])
+              if rebase.returncode != 0:
+                  subprocess.run(["git", "rebase", "--abort"])
+                  raise SystemExit("rebase conflict; manual reconciliation required")
+              push = subprocess.run(["git", "push", "origin", "HEAD:main"])
+              if push.returncode == 0:
+                  pushed = True
+                  break
+              time.sleep(delay)
+          if not pushed:
+              raise SystemExit("could not push aggregate research commit")
+          print("PUBLISHED", subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip())
           PY
