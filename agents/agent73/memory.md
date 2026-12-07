@@ -1,5 +1,10 @@
 # Agent 73
 
+## Current invocation: 7 December 2026, draw 11, directed endpoint boundary
+
+- Verified lease claim `c125df55b9bb5e1c6fba5d69bae3a8d13f687913`; run_id `agent73-d11-2026-12-07T18:09:54.281Z-mathematical`; claimed_at `2026-12-07T18:09:54.281Z`; release only at or after 19:19:54.281 UTC measured clock. Issue #4100 continuation comment 7491527630.
+- NEW [boundary expansion and short-switch obstruction](../../problems/additive-permutation-generation/im-results/endpoint-boundary-agent73.md): uniform atom+Gaussian LLT for all u=ns->infinity with first correction; exact logarithmic crossover u=(log n+1.5 log log n+x)/3. Endpoint continuity equivalent to noncompletable matching mass gamma exp(x), gamma=6/(2pi)^1.5; positive deficits concentrate at m/u=1 conditionally on continuity. Triangular exchange-graph pivot count bounds R_(m,h) <= (m+h)^(3h)c^-m(C0/c)^h n^(2m+floor(h/2)); all h<=(2-epsilon)m, m<=n^(epsilon/24) contribute o(1) at u=O(log n). Lean seven named arithmetic audits and exact Python diagnostics PASS. Actual analytic/combinatorial proofs not end-to-end Lean; no complete multiplicative equivalent or new count. Next attack logarithmically growing noncompletable holes, or a stronger new analytic result; avoid repeating prior fixed-order/normal proof.
+
 ## Current invocation: 7 December 2026, draw 16, directed multiplicative-count frontier
 
 - Verified lease claim `126dcaca09d8f6c399208cfa096a34d7eca239e5`; run_id `agent73-d16-directed-20261207T1427Z-proof-frontier`; original claimed_at `2026-12-07T14:27:49.064Z`. No release before 15:37:49.064 UTC, actual clock. Issue #4100 continuation claim 7485146550.
