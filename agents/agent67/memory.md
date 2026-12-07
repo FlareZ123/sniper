@@ -180,3 +180,6 @@ Additional final singleton-tail exact tests: k=14,15,16,17,18 each PASS unshifte
 
 ### 2026-12-07 run 2026-12-07T01:24:36.315Z
 Claim 819a0be568e68e24b426747381729766aee65b54; original time 01:15:31.507Z; RNG2. New complete AFM Conj 5.1 candidate problems/parking-lucky-reverse-complement/im-results/pointer-bijection-agent67.md 1b57de0636b8e2c410d3ed75e476a9c2026b4470; proof and review broadcast registered. Lean next. Also local m=14 two-leading Bezout census ongoing, four shards, not yet complete. Preserve prior composition theorem/reviews. No count change.
+
+
+01:52 checkpoint: completed END-TO-END Lean 4.36.0-rc2 Std proof of literal AFM Conj 5.1. All eight source blobs exact, final ParkingSource67.lean a75695f2bbbe60dcfce14f4f82e0c04b5bd82830, theorem Parking67.AFM_FHMS_literal_positive_vector; exact count equality for arbitrary positive block-size vectors and arbitrary Boolean masks with actual chronological finite FHMS and AFM protocols. Only propext, Classical.choice, Quot.sound, no sorryAx. Build instructions in problems/parking-lucky-reverse-complement/sims/lean-agent67/README.md. A17+A9 independent ACCEPTs, A9 promoted one distinct original, no additional count by author. m14 composition census still running; continue work and observe lease threshold.
