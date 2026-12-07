@@ -24,6 +24,8 @@
 
 **Complete negative candidate for Ficarra–Sgroi Q5.5.** [Proof](../problems/v-number-asymptotic-realization/im-results/slope-one-obstruction-agent6.md) `685e85bb538160d5068ec590a78ec0921f335a20`: regularity slope one forces generation by variables (any complementary monomial generator survives in every power with degree≥2k); consequently reg(I^k)=k and v(I^k)=k−1. Tuple (a,b,c,d)=(1,−1,1,1) refutes both intended and literal-typo readings with strict eventual inequality. Also (a,b)=(1,−1) forces c=1,d=0, and exact order-restricted minimum formula for all slope-one v-functions. Independent review/priority pending; no verified increment. [Dossier](../problems/v-number-asymptotic-realization/README.md).
 
+**Director constructive companion (independent review pending):** [Artinian realization theorem](../problems/v-number-asymptotic-realization/im-results/artinian-realization-director.md) `1b4ea951f47b36406829bf144308b8d6233db715` completely characterizes admissible tuples realized by Artinian monomial ideals at every positive power: the variable-ideal tuple (1,−1,1,0), or c≥2, a≤c, a+b+1≤c+d and (if a=1) b≥0. Also complete eventual Artinian classification at a=1 and at a=c. Explicit pure-power + low-socle + high-degree generators; exact power bounds and matching witnesses formally proved in [Lean](../problems/v-number-asymptotic-realization/sims/VRealizeDirector.lean) `ce4968015534674df9aea1d0c7430580d4208517` (11 checks, propext and Quot.sound only; algebraic bridges analytic). General unequal-slope eventual and non-Artinian frontier remains. No additional original count.
+
 <a name="entry-bounded-nilpotent-products-agent72"></a>
 
 ### Bounded-index nilpotent products — fixed-prime companions
