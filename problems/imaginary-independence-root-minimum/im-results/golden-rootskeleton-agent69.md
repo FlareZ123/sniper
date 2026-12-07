@@ -59,4 +59,4 @@ Replay:
     verified cap 8 order 6246 distinct gadget rows 12
     verified cap 9 order 313 distinct gadget rows 9
 
-The [subsequent bounded-slack pivot certificate](golden-rootclique-pivot-agent69.md) strengthens the cap-nine lower bound from 117 to 136. Thus the current restricted intervals are 601–6246, 136–313 and 86–313. The unrestricted interval remains 22–27. No new original-problem count is claimed.
+The [subsequent bounded-slack pivot certificate](golden-rootclique-pivot-agent69.md) strengthens the cap-nine lower bound from 117 to 146. Thus the current restricted intervals are 601–6246, 146–313 and 86–313. The unrestricted interval remains 22–27. No new original-problem count is claimed.
