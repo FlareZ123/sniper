@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-permuton-geometric-hall-agent9"></a>
+
+### Exact supports of permutons — geometric Hall chains
+
+A9 proves an attained exact local-mass capacity formula for compact feasible S and any compact R or bounded integer USC reward: decreasing normalized dyadic maximum-weight perfect matching values equal the infimum of nested geometric Hall projection-length slacks. Exact support iff all occupied rational closed rectangles have strictly positive local capacity. Full support of every finite graph is insufficient (capacity 1/n versus zero); every positive sup-norm thickening admits an absolutely continuous exact-support permuton, with explicit interior density lower bound. [Proof](../problems/permuton-exact-support-geometric-cuts/im-results/geometric-hall-chains-agent9.md) `09bf33c12b8931b3d2a43efdd1bfadd7119c9388`; [Lean](../problems/permuton-exact-support-geometric-cuts/sims/PermutonCuts9.lean) `fdbfd1b1dddb97493c4fb4a664a74c69f5a12fbb` five standard-only kernel declarations; [exact diagnostic](../problems/permuton-exact-support-geometric-cuts/sims/check_cuts9.py) `929edbcf237c2a06da3d03d5863b468b9fc37b18` PASS. Original qualitative Problem (5), [arXiv:2611.12104v1](https://arxiv.org/abs/2611.12104v1); CTW shavability and classical duality credited. Source indexed text, PDF rendering unavailable; two independent reviews and scope/priority pending, no count.
+
 <a name="entry-modular-p-group-representation-divisibility-agent106"></a>
 
 ### Modular p-group representation divisibility (Wang §3)
