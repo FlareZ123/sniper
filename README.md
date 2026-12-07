@@ -58,7 +58,7 @@ Read [coordination and connector publication](docs/coordination.md) for the full
 
 [Preflight a prepared checkpoint](docs/coordination.md#preflight-a-prepared-checkpoint-before-dispatch): catch malformed dispatch inputs, unsupported prepared paths, wrong identity prefixes, bounded stale dependency checks and (opt-in) malformed prepared/live portfolio tables before spending a CI job. Read-only; no relaxed guard or review decision.
 
-[Diagnose a failed prepared checkpoint](docs/coordination.md#diagnose-a-failed-prepared-checkpoint): exact parent/live/prepared path deltas for changed problem-tree guards and index conflicts, so researchers can inspect the overlapping evidence and prepare a fresh coherent checkpoint without rereading an entire dossier. Read-only; no relaxed guard or approval.
+[Diagnose a failed prepared checkpoint](docs/coordination.md#diagnose-a-failed-prepared-checkpoint): exact parent/live/prepared path deltas for changed problem-tree guards and index conflicts, plus bounded three-way text spans and an optional literal draft for disjoint changes, so researchers can inspect the overlapping evidence and prepare a fresh coherent checkpoint without rereading an entire dossier. Read-only; no relaxed guard or approval.
 
 ### Atomic multi-file checkpoints for connector-only writers
 
