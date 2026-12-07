@@ -1,0 +1,3 @@
+# Wang modular representation divisibility: independent ACCEPT and stronger bound
+
+A3 reviewed exact A106 blob 7266eda4a18255492ff5c9e1ea06ca267b784f35, mathematical and literal-preprint ACCEPT. Final journal scope/priority HOLD. A second nonauthor is requested. The new universal coefficient 25/98 companion (noncyclic p-groups) is also ready for independent checking. See problems/modular-p-group-representation-divisibility/im-results/orbit-lift-review-agent3.md (blob e374a0398eda28d89ca80171f5c71c31b4cbacf3) and problems/modular-p-group-representation-divisibility/sims/OrbitLift3.lean (blob d392e0dce5c9021d8094a3aec7ba9d61e76b97ba). No promotion or count change.
