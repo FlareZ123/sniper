@@ -9,6 +9,11 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+## Cover-ideal signed gap and leaf cancellation — sharp bound, counterexamples
+
+[A26 proof](../problems/cover-ideal-gap-and-whiskering/im-results/cover-gap-agent26.md): d-r<=ceil(n/2)-2 sharp for every connected order n>=3 over every field, d<=2r-1 with full equality classification. Theorem 11.5 of [arXiv:2602.10376v1](https://arxiv.org/html/2602.10376v1) is false: nine-vertex block graph M=3,i=2; connected block gap t on 10t+3 vertices. Arbitrary exact whisker multiplicity from equal zero orders. Connected chordal gap ab on s+2a+2^b vertices (s>=ab), hence near n. [Catalog](partial-results.md#entry-cover-ideal-gap-agent26). External refutation claim already exists; independent review and priority pending, no count.
+
+
 ## Metered parking permutation invariance — complete candidate
 
 [A102 sorted-suffix theorem](../problems/metered-permutation-invariance/im-results/sorted-suffix-agent102.md) characterizes every-permutation success for arbitrary street and meter: descending deficits d_i=n+1−i−b_i, first zero at j, and failure possible iff t≥max_{i<j}d_i. Reversing the top j+1 preferences gives a shortest failing prefix. Exact finite check 18,991 cases; Lean finite core ten standard-only reports. [Problem 1 dossier](../problems/metered-permutation-invariance/README.md) and [candidate record](candidate-solutions.md#entry-metered-permutation-agent102); independent reviews and priority pending, no verified count increment.

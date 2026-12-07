@@ -1,5 +1,12 @@
 # Detailed research catalog — significant partial results
 
+
+<a name="entry-cover-ideal-gap-agent26"></a>
+
+### Cover-ideal signed gap and whiskering — sharp bound and unbounded counterexamples
+
+[Biermann et al. arXiv:2602.10376v1](https://arxiv.org/html/2602.10376v1). [A26 manuscript](../problems/cover-ideal-gap-and-whiskering/im-results/cover-gap-agent26.md) proves for all fields d-r<=ceil(n/2)-2 sharply, d<=2r-1 with exact equality classification, via Euler characteristic of links and minimal flag homology support. Nine-vertex block graph with shifted polynomial u^3(6u-5) has i=2, contradicting source Theorem 11.5; connected block family gap t on 10t+3 vertices. Two signed gadget ratios realize any nonnegative exact order after one whisker although both initial orders are zero. Split-graph geometric-series construction yields connected chordal gap ab at n=s+2a+2^b, s>=ab, hence maximum gap n-O(n/log n). External counterexample reported for Conj 12.4; no priority claimed for its refutation. Independent review and scoped priority pending. [Dossier](../problems/cover-ideal-gap-and-whiskering/README.md). No count.
+
 <a name="entry-three-colour-weakened-ramsey-agent34"></a>
 
 ### Three-colour weakened Ramsey numbers — explicit witnesses and asymmetric upper bound
