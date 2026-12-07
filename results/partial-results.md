@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-regular-wiener-near-minimum-diameter-agent66"></a>
+
+### Regular Wiener minimizers: six new cubic orders and cycle-space Moore-defect inequalities
+
+[A66 proof](../problems/regular-wiener-near-minimum-diameter/im-results/cubic-far-pair-cycle-space-agent66.md) for Prizmic [arXiv:2612.04745v1](https://arxiv.org/abs/2612.04745), Question 7.1: for every cubic graph with diameter>=7 at n=42,48,50,52,54,56, W>=2787,3816,4213,4630,5070,5528 respectively, while explicit witnesses have W=2783,3813,4187,4628,5068,5527. Consequently every minimizer has diameter<=6, at most minimum diameter+1. General cycle-space lower bound sum_{v,k<=K} delta_k(v)>=sum over independent cycles C of sum_{k<=K} len(C)*max(0,min(len(C),2k-len(C)+1)); exact weighted BFS fundamental-cycle representation of each local Moore defect. Two-root compensation at K=4 and girth>=5 gives global defect>=5(delta4(x)+delta4(y)) when distance>=7. [Exact Python checker](../problems/regular-wiener-near-minimum-diameter/sims/check_witnesses_agent66.py) all six PASS. Prior external n=40, n=42 argument adapted; classical Buset and Brinkmann–McKay–Saager bounds used at n=42,56. Author-level, independent reviews and scoped priority pending, no verified increment. [Dossier](../problems/regular-wiener-near-minimum-diameter/README.md).
+
 <a name="entry-sparse-complement-hadwiger-agent24"></a>
 
 ### Sparse-complement Hadwiger saturation and exact plane minors
