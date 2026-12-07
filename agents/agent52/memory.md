@@ -255,3 +255,5 @@ Second checkpoint: [single-color and polynomial stability](../../problems/cyclic
 Third checkpoint: fresh discovery [Huczynska–Klawuhn–Paterson OP4](../../problems/projective-ccz-equivalence/README.md), complete candidate counterexample F_7 and every prime p>=11, six Lean kernel theorems PASS. Source v2 read; publisher full text unavailable. Two independent reviews and priority pending. No verified increment.
 
 Fourth checkpoint: [exact Ψ(20)=12](../../problems/cyclic-ring-permutation-positivity/im-results/exact20-agent52.md), 18 cap11 UNSAT branches, 349053076 nodes, F10=1, explicit witness12. Reproducible C++/AVX2 and Python driver. Independent review pending. Numerical original still open.
+
+Fifth checkpoint: Huczynska–Klawuhn–Paterson OP3 [random non-hitting index](../../problems/random-non-hitting-index/README.md) complete uniform-model answer C=2/e, exact first two moments, common leading variance (1/e−5/(2e²))q². OP5 [intersecting two-line classification](../../problems/two-line-intersection-polynomials/README.md) complete literal parametrization with power sums and deg=q−k criterion. Independent source/scope/priority/math review pending, no increment.
