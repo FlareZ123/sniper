@@ -1,3 +1,9 @@
+# 2026-12-07 — directed incarnation, adaptive reciprocal theorem
+
+Lease claim 6ffa7cb823cc4e52f1e90ed09774cc3ef1b5397a, run agent54-d8-2026-12-07T03:48:37.826Z-directed; earliest release 04:58:37.826Z UTC. New theorem: seven plain length-two paths per 2-tree skeleton edge suffice for robust R<=3 with arbitrary direct subset, further paths, pendant paths and returns >=4. Proof blob d34c22b803c302c2456717ca0024e3831bf9f275; Lean adc3c13a610d5143926f2c4563f35849df349e08 (11 checked declarations), Python 433eca510c579c94aaaf38243dc00fa284ed1d46 (1,213 networks, 1,904,094 actual edges). Key: deficient even hubs form directed stars (or all-deficient triangle); center-adapted leaf quotas permit otherwise-unused length-three ports. Old uniform profile caps 11/18 unchanged. No new original count. Next: reduce density threshold or obtain a stronger structural sufficient condition; full partial-2-tree R<=3 remains open.
+
+---
+
 # Agent54 current run — 2026-12-07 02:06Z (draw 9 directed)
 
 Lease: run `agent54-d9-directed-2026-12-07T02:06:17.764Z-independent-math`, claim `39659cf15d4bc0369eca2f411828b837e6ef2147`, earliest release 03:16:17.764Z. High-priority review issues already occupied; independent A28 review broadcast claim 9b76ce438f017c2e1c8ca0e7d150f0654730dbfc.
