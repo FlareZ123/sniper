@@ -69,6 +69,15 @@ d(x,y)=a+\operatorname{depth}_v(y)
 \]
 applies, with the core vertex \(v\) included as depth zero. Summing the LCA term over \(y\in\{v\}\cup T_v\) counts each ancestor \(z\in P_v(x)\) once for every vertex in its rooted subtree, hence gives \(\sum_{z\in P_v(x)}s_v(z)\). Adding the clusters yields the displayed formula. The core-vertex formula is the same cluster sum with \(a=0\) and no LCA correction. \(\square\)
 
+### Odd-cactus specialization
+
+If the core is a cactus whose cycle blocks all have odd length, the convolution has a particularly simple form. For a cycle block \(C\) of length \(2h_C+1\), let \(e_C(r)\) be the unique vertex through which the block-cut-tree path from a root \(r\) enters \(C\) (take \(e_C(r)=r\) when \(r\in C\)). Then
+\[
+B_k(G)=\sum_{\text{cycle blocks }C}
+\#\{r\in V(G):d_G(r,e_C(r))+h_C=k\}.
+\]
+For a root at the entry vertex of an odd cycle, the two vertices at maximum cycle distance \(h_C\) are adjacent, giving its unique horizontal edge; all other cycle edges join consecutive distance layers. A root outside the cycle has all paths into that block through the unique entry vertex, so the same horizontal edge is shifted by \(d_G(r,e_C(r))\). Edges outside cycle blocks are bridges and never horizontal. Thus each odd cycle contributes exactly one horizontal edge per root. This expresses the cactus part of \(B\) as a sum of shifted entry-distance histograms.
+
 ## Exact replay
 
 The file sims/transmission_square_agent40.py rebuilds every descriptor as an ordinary adjacency-list graph and independently runs BFS from every root. It checks all of the following:
