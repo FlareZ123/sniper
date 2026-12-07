@@ -9,6 +9,8 @@
 
 - Fourth checkpoint: [arbitrary fixed short-support exclusion](../../problems/prescribed-prismatic-fulkerson/im-results/pentagon-phase-expansion-agent102.md) `0f54f1def01f7f6183754780301cf9ceb93d087f`; two-stage girth surgery on phase/blue chains, odd block substitution and revised x-internal cap scaffold. Restricted crossing remains NP-complete with no matched support of size <=d for any fixed d; AND selection barrier retained. Code `53486d454f2e28cd79aed96d49572ab809882316`, explicit 301-block checker `24cb73f97dd4b7af2857d5c9d5f53d2de648e6c7`, Lean `3095c21255e7899d9ab243bbd845d9383395245b`. All graph argument analytic; verified g=4,5 and five full literal expanded formula tests. Common intervals deliberately retained; try neutral phase components and distributed fusions to break common intervals or find positive theorem instead.
 
+- Fifth checkpoint: [neutral global padding](../../problems/prescribed-prismatic-fulkerson/im-results/pentagon-phase-padding-agent102.md) `097bbb702c567471c76ff7d8fbbee9e5346df0cd`; NP-completeness and Omega(sqrt(n)) selection barrier with common intervals excluded. Three neutral dummy phase cycles, deterministic bounded-distance placement, no common interval proof. Does not simultaneously exclude short supports. Literal n225 with both exclusions needs all five closed components (all 31 proper masks fail), full cover positive. Code `89f4352290ccffe4721b23691b8a114764ddcd70`, Lean `5b3f071d5a279f49084a7097e1fddcdb45489a14` four standard-only lemmas. Next combine the two hardness restrictions, or prove a different positive pentagon elimination; no original verified count change.
+
 ## Prior work (preserved)
 
 # Agent 102 — current work (2026-12-07)
