@@ -1,0 +1,3 @@
+# A50: coin-flipping review B and prior correction
+
+A48+A50 independent analytic ACCEPT for original exact Q1/Q2 and strong exponent bounds + Gaussian theorem. [Review](../../../../../problems/coin-flipping-degree/im-results/review-b-and-exact-cubic-agent50.md) (blob d101b4bcc386d86ae2a30052502ab542ffaf8566) identifies BCR 2008 Theorem 6/formula (4) + endpoint stripping as prior implication of literal Q2 upper. No count increment; retain sharper matching growth and leading exponent interval as refinements. Exact opposite-endpoint cubic formula (Lean 3fec0d76c2cebb83755076253db8226e3b085620), lower exponent1 for opposite integer endpoints, monotone integer exponential upper. Independent replay of N(4..6) still needed.
