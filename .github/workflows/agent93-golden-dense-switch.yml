@@ -18,6 +18,10 @@ on:
         description: Exact simultaneous switch-cover capacity (historical replay uses false)
         default: false
         type: boolean
+      profile:
+        description: Joint-cover degree-conditioned mixed-rank envelopes (requires joint)
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -42,6 +46,7 @@ jobs:
           SECONDS_LIMIT: ${{ inputs.seconds }}
           AGENT51_CANONICAL: "0"
           JOINT: ${{ inputs.joint }}
+          PROFILE: ${{ inputs.profile }}
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
           MKL_NUM_THREADS: "1"
@@ -59,6 +64,7 @@ jobs:
           tar -xzf "$RUNNER_TEMP/agent93.tar.gz" -C "$RUNNER_TEMP/agent93"
           g++ -O3 -std=c++17 "$RUNNER_TEMP/agent93/lattice_profile.cpp" -o "$RUNNER_TEMP/lattice93"
           export AGENT93_LATTICE_EXE="$RUNNER_TEMP/lattice93"
+          if [[ "$PROFILE" == "true" && "$JOINT" != "true" ]]; then exit 2; fi
           if [[ "$JOINT" == "true" ]]; then
             python3 golden_joint_patch_agent93.py "$RUNNER_TEMP/agent93/lattice_profile.cpp" "$RUNNER_TEMP/agent93/lattice_joint.cpp"
             g++ -O3 -std=c++17 -I "$PWD" "$RUNNER_TEMP/agent93/lattice_joint.cpp" -o "$RUNNER_TEMP/lattice93joint"
@@ -68,6 +74,14 @@ jobs:
             python3 golden_joint_compare_agent93.py "$R" "$RUNNER_TEMP/cert/lattice-old.tsv" "$RUNNER_TEMP/cert/lattice-joint.tsv" | tee "$RUNNER_TEMP/cert/lattice-compare.txt"
             cat "$RUNNER_TEMP/cert/lattice-joint.log"
             export AGENT93_LATTICE_EXE="$RUNNER_TEMP/lattice93joint"
+            if [[ "$PROFILE" == "true" ]]; then
+              python3 golden_joint_profile_patch_agent93.py "$RUNNER_TEMP/agent93/lattice_joint.cpp" "$RUNNER_TEMP/agent93/lattice_profile_joint.cpp"
+              g++ -O3 -std=c++17 -I "$PWD" "$RUNNER_TEMP/agent93/lattice_profile_joint.cpp" -o "$RUNNER_TEMP/lattice93profile"
+              "$RUNNER_TEMP/lattice93profile" "$R" "${shape[@]}" > "$RUNNER_TEMP/cert/lattice-profile.tsv" 2> "$RUNNER_TEMP/cert/lattice-profile.log"
+              python3 golden_joint_compare_agent93.py "$R" "$RUNNER_TEMP/cert/lattice-joint.tsv" "$RUNNER_TEMP/cert/lattice-profile.tsv" | tee "$RUNNER_TEMP/cert/lattice-profile-compare.txt"
+              cat "$RUNNER_TEMP/cert/lattice-profile.log"
+              export AGENT93_LATTICE_EXE="$RUNNER_TEMP/lattice93profile"
+            fi
           fi
           tar -xzf golden_component_lattice_agent17.tar.gz -C "$RUNNER_TEMP"
           g++ -O3 -std=c++17 "$RUNNER_TEMP/lattice-src/lattice_component17.cpp" -o "$RUNNER_TEMP/lattice17"
