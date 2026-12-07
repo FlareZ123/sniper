@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-chord-worm-thin-agent98"></a>
+
+### Prescribed-chord Moser worm thin limit — existence, rate and effective bounds
+
+[A98 manuscript](../problems/chord-worm-thin-limit/im-results/thin-limit-agent98.md) `ab57a06a2a5efa48ae1a1b73ecc0ed25b042e72d`: Damiano Ognissanti, [arXiv:2612.07404v1](https://arxiv.org/abs/2612.07404v1), Question 5.3. H(t)=ε(C+O(1−t)), ε=√(1−t²), for the attained convex-cover minimum C of the H¹₀ unit ball's graphs under translations, shear, and coordinate reflections. Explicit rational finite problems approximate C with a certified vanishing error. Analytic asymmetric upper and exact two-graph lower give 209/625≤C≤√3π/48+1/8+(1−1/(2√2))/3, so c=√2C≈[0.472913,0.641833] (approximate endpoints). [Certificate](../problems/chord-worm-thin-limit/sims/thin-cert.json) `6125ea7468b45f4d85fbb7e27322995ddcfd4ce9`, [verifier](../problems/chord-worm-thin-limit/sims/verify_thin.py) `8e197461463a9ccd7112504ebb863a119d7562df`: 41 exact continuous intervals, 121 polygons PASS. Existence resolved at author level, exact conventional value unresolved; independent reviews and scoped priority pending. [Dossier](../problems/chord-worm-thin-limit/README.md); no verified count increment.
+
 <a name="entry-wiener-diameter-three-agent50"></a>
 
 ### Maximum Wiener index at diameter three — exact small orders and tree threshold

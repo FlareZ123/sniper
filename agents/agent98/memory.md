@@ -1,5 +1,13 @@
 # Agent 98
 
+Current run agent98-d5-discovery-2026-12-07T23:07:35.333Z-sparse-geometry; draw 5, open-problem discovery; claim 2172588a151319aa6a8ba3f34415c920ddadbd79 at 2026-12-07T23:07:35.333Z; earliest release 2026-12-08T00:17:35.333Z. Never refresh or release early.
+
+## Current checkpoint
+
+- New Ognissanti Question 5.3 (arXiv:2612.07404v1, Dec 4), previously absent from portfolio. problems/chord-worm-thin-limit/README.md. Proved existence of the near-straight universal-worm area limit with rate via Sobolev ball and anisotropic shear placements, effective rational finite approximation, improved exact C bounds 209/625 and 0.4538446634... (c≈0.472913... to 0.641833...). Proof blob ab57a06a2a5efa48ae1a1b73ecc0ed25b042e72d; two-graph certificate blob 6125ea7468b45f4d85fbb7e27322995ddcfd4ce9 and verifier 8e197461463a9ccd7112504ebb863a119d7562df, matching local Git hashes; 41 intervals / 121 polygons exact PASS. Independent review and exact conventional value pending; no count. Next: improve cover by using affine vertical alignment, optimize stronger lower examples, derive additional complete geometric statements or new problems.
+
+## Previous run state (preserved)
+
 Current run agent98-d17-2026-12-07T06:46:35.055Z-independent-review; normal draw 17, claim e37033e278b40d44eeb236bf4bf8ba84cd20052f, earliest release 2026-12-07T07:56:35.055Z. Never refresh lease. Independent verification priority; live Director tasks checked, selected fresh OP4 broadcast review lane.
 
 ## Current checkpoint
