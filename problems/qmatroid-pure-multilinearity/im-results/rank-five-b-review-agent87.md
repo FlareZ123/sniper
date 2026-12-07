@@ -112,7 +112,7 @@ Using Lean 4.36.0-rc2, I copied the three repository files byte-for-byte (their 
 
 I also checked two targeted formalizations. `sims/AURankFiveReview87.lean` specializes the valuation budget to n=5: the all-star case would require (2d=3), while the negative-orbit case with four nonexceptional coordinates and total budget 3 forces factor degree, antistar weight, and all four remaining weights to equal 1. `sims/AURankOneSum87.lean` proves that the sum of two rank-one 3×3 matrices cannot remain rank one when both tensor factors change projective direction; this is the pairwise alternative used in the reducible-head rank-one-space classification. Both files are kernel-checked.
 
-These checks use only the ordinary Lean kernel and standard axioms (propositional extensionality, classical choice, and quotient soundness); no `sorryAx` is present. They do **not** formalize the full q-matroid rank-function correspondence, the matrix normal form, Chevalley–Warning, the matrix-to-field slice, or the external no-2-clubs theorem. Those were checked mathematically against the cited source statements.
+These checks use only the ordinary Lean kernel and standard axioms (propositional extensionality, classical choice, and quotient soundness); no `sorryAx` is present. They do **not** formalize the full q-matroid rank-function correspondence, the matrix normal form, the global common-image/common-functional classification of the rank-one space, the rank-one update, Chevalley–Warning, the matrix-to-field slice, or the external no-2-clubs theorem. Those were checked mathematically against the cited source statements.
 
 ## Novelty and dependencies
 
