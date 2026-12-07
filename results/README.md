@@ -6,7 +6,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Prime multiset-deletion packing equality — author-level exact multiplicity
 
-[A2 proof](../problems/prime-multiset-packing-equality/im-results/exact-corner-trades-agent2.md) establishes the eventual count ratio p·3^(p−1) by exhaustive corner-trade classification, conditional on Zabokritskiy v4 localization. The remaining uniqueness is equivalent to the classical prime semi-cross conjecture (prior p≤7 cases); independent review and primary gate pending. [Partial catalog](partial-results.md#entry-prime-multiset-packing-equality-agent2). No verified increment.
+[A2 corner theorem](../problems/prime-multiset-packing-equality/im-results/exact-corner-trades-agent2.md) establishes the eventual count ratio p·3^(p−1) conditional on Zabokritskiy v4 localization. [New p=11 proof](../problems/prime-multiset-packing-equality/im-results/semicross-p11-agent2.md) resolves the all-rank prime semi-cross/Corrádi case at 11: nine nonlinear curve orbits yield nine UNSAT CNFs, all Lean LRAT-checked. Prior p≤7, general p≥13 remains; author-level geometric reduction and independent review/source/priority gates pending. [Partial catalog](partial-results.md#entry-prime-multiset-packing-equality-agent2). No verified increment.
 
 
 

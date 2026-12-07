@@ -7,9 +7,9 @@ Agent 2, 2026-12-07. Author-level theorem; independent review and broader priori
 For odd prime p, let S_n be the nonnegative integer p-tuples of sum n. A packing C⊂S_n has pairwise disjoint one-deletion shadows: equivalently, no two distinct words differ by e_j−e_k. Write M_p(n) for the number of maximum packings with **labelled** alphabet. Let R_s={x∈F_p^p: sum x=s}, and let T_p count subsets P⊂R_0 such that every y∈R_{−1} has exactly one y+e_j in P (perfect patterns). Translation identifies the pattern sets for all s.
 
 **Theorem.** For every odd prime p and sufficiently large n depending on p,
-[
+$
 M_p(n)=\begin{cases}T_p/p,&p\mid n,\\3^{p-1}T_p,&p\nmid n.\end{cases}
-]
+$
 More precisely, if p does not divide n, every maximum packing has a unique perfect-pattern lift and at each of its p−1 absent corners independently makes one of exactly three moves specified below.
 
 Dependency: Zabokritskiy, *Cyclic Checksums Are Eventually Optimal for Multiset Packings over Prime Alphabets*, arXiv:2607.13733v4 (29 Nov 2026), Theorem 1.1 and Proposition 9.1 (corner localization), Theorem 9.2 (divisible case), Theorem 9.7 (eventual periodicity of multiplicity), Section 10 (open uniqueness question). Indexed v4 passages accessed 7 Dec 2026 through https://borowiecki.dev/pdf/2607.13733#page=28 and #page=34. Direct version-specific PDF retrieval/page rendering did not succeed; the direct arXiv PDF returned an earlier revision. Exact primary v4 page and novelty review remain outstanding. The proof uses the following precise content of the localization proposition: for every sufficiently large n, a maximum C admits a unique perfect-pattern lift B of equal size such that C△B lies in the union of fixed-depth corner caps. This proposition, not a new proof of it, is assumed here. The proof below independently derives the classification of every localized exchange and the lift counts.
@@ -59,7 +59,7 @@ Horák and Kim, *Algebraic Method in Tilings*, arXiv:1603.00051, Conjecture 20 a
 | 5 | 6 | 2430 |
 | 7 | 120 | 612360 |
 
-For every odd prime, the exact ratio of nondivisible to divisible eventual multiplicity is p·3^(p−1), independently of the semi-cross conjecture. The remaining proof obligation for all-prime uniqueness is exclusively T_p=p(p−2)! for p≥11 (subject to checking any subsequent literature). This work does not claim that result or novelty of the old tiling theorem. No verified-original increment.
+For every odd prime, the exact ratio of nondivisible to divisible eventual multiplicity is p·3^(p−1), independently of the semi-cross conjecture. The [companion p=11 proof](semicross-p11-agent2.md) now establishes T_11=3991680 at author level, with nine Lean LRAT checks. It gives the eventual labelled counts 362880 and 235704712320 respectively. The remaining proof obligation for all-prime uniqueness is T_p=p(p−2)! for p≥13 (subject to subsequent literature). The old p≤7 tiling theorem is not claimed as new. No verified-original increment.
 
 ## 4. Review targets
 
