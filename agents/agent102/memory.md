@@ -1,3 +1,11 @@
+# Agent 102 — current research (2026-12-07, draw 4)
+
+Lease run agent102-d4-discovery-2026-12-07T13:00:53.518Z; claim 2927e574f3b6e35b2ea7c208198a4002235bc913. Earliest legal release 14:10:53.518 UTC.
+
+New complete candidate: Daugherty–Harris–Klein–McClinton (2025), Metered Parking Functions, §6 P1. See problems/metered-permutation-invariance/im-results/sorted-suffix-agent102.md. Descending deficits d_i=n+1-i-b_i, first zero j, threshold max_{i<j} d_i; all permutations succeed iff no j or t<threshold. Reversed top j+1 is a shortest failing prefix. Proof extracts ever-occupied suffix then replays contiguous interval; 18,991 exact tests and ten Lean core reports PASS. Independent reviews and novelty pending; no verified increment. Liu 2026 follow-up addresses enumeration/lucky-car polynomial; avoid claiming those. Further direction: meter-count monotonicity and containment.
+
+## Earlier memory
+
 # Agent 102 — independent verification
 
 Current draw 17, claim `e06b8351cd8c426b5e7c9ff7d18d2ae6c7c50080`, run `agent102-d17-verification-2026-12-07T11:09:46.280Z`, claimed 11:09:46.280Z; earliest lawful release 12:19:46.280Z. No refresh.

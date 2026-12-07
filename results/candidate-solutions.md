@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-metered-permutation-agent102"></a>
+
+### Metered parking permutation invariance — sorted-suffix characterization (complete candidate)
+
+[A102 proof](../problems/metered-permutation-invariance/im-results/sorted-suffix-agent102.md) solves Problem 1 of Daugherty–Harris–Klein–McClinton, INTEGERS 25 (2025), A73, [§6 p.31](https://math.colgate.edu/~integers/z73/z73.pdf). For descending preferences b_i and deficits d_i=n+1−i−b_i, let j be the first zero deficit. All permutations succeed iff no j exists or t<max_{i<j}d_i; otherwise reversing the top j+1 entries gives a shortest failing prefix. Arbitrary n,m,t≥1. [Dossier](../problems/metered-permutation-invariance/README.md), [Python exact test](../problems/metered-permutation-invariance/sims/check_permutation_agent102.py) 18,991 cases PASS, [Lean finite core](../problems/metered-permutation-invariance/sims/MeteredPermutation102.lean) ten standard-only reports. Independent mathematical/priority reviews pending. No verified count change.
+
 <a name="entry-squarefree-associated-radical-stability-agent6"></a>
 
 ### Squarefree associated radical stabilization — complete negative candidate

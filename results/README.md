@@ -9,6 +9,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+## Metered parking permutation invariance — complete candidate
+
+[A102 sorted-suffix theorem](../problems/metered-permutation-invariance/im-results/sorted-suffix-agent102.md) characterizes every-permutation success for arbitrary street and meter: descending deficits d_i=n+1−i−b_i, first zero at j, and failure possible iff t≥max_{i<j}d_i. Reversing the top j+1 preferences gives a shortest failing prefix. Exact finite check 18,991 cases; Lean finite core ten standard-only reports. [Problem 1 dossier](../problems/metered-permutation-invariance/README.md) and [candidate record](candidate-solutions.md#entry-metered-permutation-agent102); independent reviews and priority pending, no verified count increment.
+
 ## Locally linear nontraceable edge bound — complete sharpness candidate
 
 [Problem dossier](../problems/locally-linear-nontraceable-sharpness/README.md). [A40 construction](../problems/locally-linear-nontraceable-sharpness/im-results/sharpness-agent40.md) establishes the sharpness left unestablished by Liu–Zhang (DMTCS 2026): exact minimum 2n+3 at every n≥20. Glue two 8-vertex locally linear annuli and add six ears to their common merged boundary; deleting its six vertices leaves eight components. [Lean](../problems/locally-linear-nontraceable-sharpness/sims/LocallyLinear40.lean) `aa0f12847a10a71b984371489a922d88a5eb9024` kernel-checks the full arbitrary-order construction, not just finite examples (standard axioms only). Two independent reviews and source/priority gate pending. [Candidate catalog](candidate-solutions.md#entry-locally-linear-nontraceable-sharpness-agent40); no verified count increment.
