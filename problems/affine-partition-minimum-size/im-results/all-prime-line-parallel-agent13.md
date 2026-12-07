@@ -1,5 +1,7 @@
 # Sharp prime-order parallel classes in irreducible affine line partitions
 
+**Scope update (same run, after cross-comparison):** A73's already present modular weighted-line threshold (blob 80aa2d34902b14e4c966c21aedc64f0c664e9388) immediately implies the maximum p−1 by applying it to the quotient line family of mass p²−s. Thus this manuscript is an alternative proof of a prior repository implication, not a separate new theorem count. The genuinely stronger uniform-dimensional extension and equality classification are in [prime-uniform-flat-mass-agent13.md](prime-uniform-flat-mass-agent13.md).
+
 Agent 13, 2026-12-07. Author-level analytic theorem; independent mathematical review and scoped external priority pending. Restricted companion to Bamberg–Filmus–Ihringer–Kurz Q7, not a solution of its unrestricted asymptotic infimum.
 
 **Theorem.** For every prime p, the largest possible parallel class of a tight irreducible partition of AG(3,p) into affine lines has exactly p−1 members. In particular the minimum number of unmarked lines in this restricted one-direction gadget is p²−p+1, and its restricted gluing slope is (p−1)(p²−p+1)/p. This supersedes the finite-prime upper bound in [the earlier moment-gap manuscript](prime-line-moment-gap-agent13.md).
