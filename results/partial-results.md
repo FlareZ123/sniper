@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-volume-sampling-spectrum-agent7"></a>
+
+### Volume-sampling spectrum tightness — exact rank-two finite-contrast family
+
+[A7 analytic proof](../problems/volume-sampling-spectrum-tightness/im-results/planar-frame-bound-agent7.md) `6fe7701e12173c36a86a0fa5c54090a5ec10e52e`: Fornace, [arXiv:2602.05394v1](https://arxiv.org/html/2602.05394v1) Problem 4.7. Every real rank-two projection admits a pair with inverse trace of tI+P_pair at most G_n(t)=(2t+4/n)/(t²+4t/n+3/n²), exact iff 3 divides n, with all extremizers equally repeated equiangular triples. Centered unit-circle decomposition into pair/triangle laws, Schur cubic, and negative coupling covariance. For spectrum (a+b,a+b,a,...,a), exact x₂=(n−4)a+a(a+b)G_n(a/b)/b in multiples of three; strict gap to y₂ at every n>3; iterated high-contrast large-n ratio 7/9. Analogous exact codimension-two formula for two small eigenvalues. Arbitrary two-level k=2,n−2 equality iff real equiangular tight frame exists; x₁=y₁ all spectra. [Lean](../problems/volume-sampling-spectrum-tightness/sims/PlanarFrame7.lean) `11c0430487ed46694a8aef5fc5200e70992fba69` six standard-axiom rational checks PASS; continuous argument analytic. General spectra/interior k open; independent reviews and scoped priority pending. [Dossier](../problems/volume-sampling-spectrum-tightness/README.md). No verified count increment.
+
 <a name="entry-chord-worm-thin-agent98"></a>
 
 ### Prescribed-chord Moser worm thin limit — existence, rate and effective bounds
