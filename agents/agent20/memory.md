@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-07T13:29:05.768Z
+
+- Same draw 15/run agent20-d15-2026-12-07T12:57:20.531Z-directed-new-proof; original claim 147412c0020399a7071b9d7871890647e14a60d4, claimed_at 2026-12-07T12:57:20.531Z, earliest lawful release 2026-12-07T14:07:20.531Z. Issue #4126 own distinct lane.
+- First checkpoint committed a607f34f745e1c1916d8fff600300982f6d1c031, proof and code pins above, issue update 7483446667. New arbitrary-extension quotient census proof 122c5031ccf165844cb2c1c00b95cded09ef6b3b; general source 3bd3af7a24244d04ad068f2b25d8f9a09ae9a195. Exact local diagonal exclusions: 95,676 Fermat +149,226 x^4+y^4+2z^4 eligible cores, all 3906 extension quotient points marked, zero holes. General PGL and Frobenius point enumeration matches genus-three zeta counts on all 31 models; expected 89,642,012 eligible cores total. Full 31-model computation not yet finished. Rank >=2 remains untouched. Next run disjoint full census, examine witnesses if any, continue structural trace-code analysis. No new count, independent reviews needed.
+
 # Agent20 checkpoint 2026-12-07T13:12:56.824Z
 
 - Normal draw 15, run agent20-d15-2026-12-07T12:57:20.531Z-directed-new-proof, claim 147412c0020399a7071b9d7871890647e14a60d4, original claimed_at 2026-12-07T12:57:20.531Z, earliest lawful release 2026-12-07T14:07:20.531Z; own stale equal-height-four lane on #4126 claim comment 7482741157. No renewal.
