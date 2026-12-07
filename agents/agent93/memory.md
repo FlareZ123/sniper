@@ -37,3 +37,5 @@ Fourth checkpoint: exterior proof commit 7d1dac970da5af96c8359ea33d5b07b8b900a95
 - 12:59 UTC: state-specific mixed rectangle geometry: all-switch matching support, global and piece missing-edge budgets, per-row and per-pair forced/possible degrees, majorization upper star moments, balanced lower moments, shape lift on existing orbit profile variables (no new population variables). New geometry mode; test and exact proof run pending. Exterior regression 47822918516 passed 66,873 containment checks and 1,405 strict state-threshold gains, four states lost. Population r11 code15 run 47821593930 root LP feasible and stopped at one split, no closure. Bounded solver run 47824162701 ongoing.
 
 - 47824162701: exact closures r10 code59 (2 leaves) and code185 (24 leaves), both separate solver-free replay; archived raw journals and updated ledger 25/45. Code31 IPM timeout, no closure.
+
+- 47826664258: shape-first complete codes 126, 31; 54 exact leaves, solver-free replays archived; ledger 27/45.
