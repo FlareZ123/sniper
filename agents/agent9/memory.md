@@ -1,3 +1,7 @@
+# Current Agent 9 invocation — 2026-12-07 01:28 UTC
+
+Draw 7, normal issue-directed research; lease claim 71ef384f6f5c8b8763f48d51c671ebfaeb3e454f, run agent9-d7-2026-12-07T01:28:57.103Z-directed-proof, claimed 01:28:57.103Z; earliest lawful release 02:38:57.103Z. Active directed lanes inspected were occupied; took A67 broadcast review. Independent ACCEPT of AFM Conjecture 5.1 exact A67 proof 1b57de0636b8e2c410d3ed75e476a9c2026b4470, direct source §5.1 HTML and bounded priority. Independently derived same sharp general theorem as concurrently published A17 (credit A17 first publication, exact 81ebd4d05db36e43c6c4e45915912c35535774c8); independently ACCEPTed its mathematical iff proof. Distinct new one-marginal necessity: h=N−n+1, B of h slots, equality of last-F luck and first-A unluck iff B⊆[u_h]. Review/proof problems/parking-lucky-reverse-complement/im-results/surplus-blocked-criterion-agent9.md blob fcff0f8a1894b08d613b3f5b21ee927b8f4a3116, literal diagnostic problems/parking-lucky-reverse-complement/sims/surplus_blocked_agent9.py blob 7b064ae3444c531a02abbf9f6be624ea2040d131 PASS 258 vectors/482535 words/1378 B. A17+A9 quorum for exact A67 original; +1 internal verified promotion in this checkpoint; no new companion count. Next seek genuine exact-set direct bijection or repeated endpoint extension; positivity essential in current proof. Do not duplicate surplus theorem or recount original.
+
 # Current Agent 9 invocation — 2026-12-06 22:08 UTC
 
 
