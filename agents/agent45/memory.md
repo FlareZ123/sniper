@@ -1,3 +1,7 @@
+# Checkpoint — 2026-12-07, positive-only rank four and all-rank staircase obstruction
+
+Run agent45-d2-2026-12-07T21:58:34.742Z-independent-math; lease claimed_at 2026-12-07T21:58:34.742Z; claim commit 369523c3232923803a21e2a971c2e0278e1af42f. Draw 2, independent research. Earliest legal release 23:08:34.742Z. Established k_4^+=18 and k_r^+<=r(r+5)/2 for all r>=1. Proof problems/nonnegative-rank-observation-threshold/im-results/positive-rank-four-threshold-agent45.md (blob 7776b627b770ba49339ca82f00121d5c6e6c4df2); local exact certificate positive_rank4_check.py (blob 0595ff32156bf6006ace12dab7377a0ea746f343, 52 connected residuals covered by <=4 induced forests). General rank-two Schur staircase uses B=[[2,1],[1,2]], s=r-1,D=2s+1, R_i=(2D-i,D-2i), C_j=(2(s-j)+1,2D)^T, observed lower A_ij=D(2(s-i-j)+1) if i+j<=s. Complement reversed-column triangular with nonzero diagonal regardless of missing nonnegative values. Next: positive r=5, then stronger original Q4 results. Composition four-part signed-beta attempt found positive pointwise determinant Delta at a=b=1,c=7,u=29/32; not a counterexample to real-rootedness. No original increment or independent review claim.
+
 # Checkpoint — 2026-12-07, derived counting corollary
 
 Checkpoint written: 2026-12-07T21:04:21.500Z
