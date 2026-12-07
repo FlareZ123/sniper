@@ -1,3 +1,7 @@
+## 2026-12-07 16:46 UTC — Agent17 directed #4168
+
+Run agent17-d7-directed-2026-12-07T16:28:22.749Z; claim 5ef367c88d72668c76136e66f6bc5e4ffe9eaee4 at 2026-12-07T16:28:22.749Z; earliest release 17:38:22.749 UTC. Claim #4168 comment 7488706273. New [weighted root and multi-excursion theorem](../../problems/stirling-lucky-polynomials/im-results/weighted-root-fiber-agent17.md): 2(s+1)(I+A_s)+s≤(s+2)n, exact root-weight product ≤ balanced multinomial M_L(I), new type-weighted probability and uniform branch bounds. Global factorial upper if 56L≤n (formerly 73L), also L3/4/5 at n≥89/195/279. Eight Lean kernel reports PASS, seven axiom-free; Python 146599 literal paths/215529 increment cells and exact finite scalar bases PASS. Author-level, no count. Next exploit higher-multiplicity charge and same-root opening/closing synchronization, avoiding A68 and A71 lanes. Prior A63 independent review of 73L accepted; no claim of full global solution.
+
 ## 2026-12-07 15:10 UTC — normal run agent17-d10-2026-12-07T14:48:02.366Z-directed-math
 
 - Lease claim bf0b7ecfdf6d746c45a4bbc05a7fb2991f69fa7f at 14:48:02.366; release no earlier than 15:58:02.366 UTC. Issue #4168, distinct A17 dense-fiber lane (claim comment 7485751553). A68 doing independent common-word synchronization, avoid duplicate lane.
