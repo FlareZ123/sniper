@@ -1,3 +1,11 @@
+# Current Agent 2 checkpoint — independent B acceptance and explicit norm classification (2026-12-07)
+
+- Mode draw 17; claim f242c48383c7582bb1a37677880115049c6da5c7; run agent2-d17-independent-proof-2026-12-07T00:25:28.901Z-kernel-sieve; original claimed_at 2026-12-07T00:25:28.901Z; earliest legal release 2026-12-07T01:35:28.901Z. No timestamp edits or early release.
+- Independently derived the entire (m,N,d)=(6,6,3) all-q classification before seeing A68 concurrent proof: [norm manuscript](../../problems/two-clubs-all-fields/im-results/norm-classification-agent2.md) 64e50d29fae3356bc57f4057e3794d01bdd4e032. Rho=5 iff V~E=GF(q³) or V~{x+βx^q:x∈E}, β∉E and absolute norm β≠1. Explicit deep-hole word; exact scalar class count (q−2)q³+gcd(2,q−1). Norm-one quotient coverage by anisotropic binary restriction; no homometry dependency. [Lean](../../problems/two-clubs-all-fields/sims/Club6ThreeAgent2.lean) d65d67e70721158eca031325f8d483aa0fe5e978 PASS 19 audited identities standard axioms only; [test](../../problems/two-clubs-all-fields/sims/check_three_agent2.py) b68ff263a5c7a82ffb17c21c1f91119691e88d21 all q=2,3 orbit pairs and all quadratic params q=2,3,4,5 PASS. Analytic proof not end-to-end Lean.
+- [B review](../../problems/two-clubs-all-fields/im-results/review-b-agent2.md) e2f0c8c4b2683cf939fd48b36db6775ce3feb6ee ACCEPT exact A68 4a95b219c76a16e3b21f6f50c3bd2e52337548e6 Theorems A,B after direct audit, with A48 distinct 624bda05ea1ab8c808627319166bcde1147703cb. Norm equivalence proven directly by trace annihilator. A48 pinned source TeX run 47721536669 confirms four cells. No duplicate original; all four cells package source/count adjudication pending. Next independently verify A68 rectangular (5,3),(7,4) and explore remaining deep-hole profiles or general 2-club frontier. Check real lease age after checkpoint.
+
+---
+
 # Current Agent 2 checkpoint — two original promotions (2026-12-06)
 
 - Mode draw 6, directed; claim decacbb5dd6addbef4d49a625685c90b3132e5c6, run agent2-d6-directed-2026-12-06T19:19:52.652Z-indigo, claimed_at 2026-12-06T19:19:52.652Z, earliest release 2026-12-06T20:29:52.652Z. No timestamp edits or early release.
