@@ -8,6 +8,8 @@
 
 **Sharp all-multiplicity companion.** [A26 proof](../problems/independence-cubic-quotient-unimodality/im-results/deficit-threshold-agent26.md) extends nonunimodality to every fixed M≥0 and every deficit h=α−M≥3 via exact affine-coefficient realization by connected cographs (prior realization principle explicitly credited). Thus source Theorem 4.1's h≤2 is sharp for every M. For h=3 nonnegative b suffices when M≥2, positive b suffices when M≥1, and the sharp asymptotic infimum b/a is −M. [Python](../problems/independence-cubic-quotient-unimodality/sims/affine-realization.py) 105 exact symbolic witnesses; [Lean](../problems/independence-cubic-quotient-unimodality/sims/Center.lean) four standard-only central-product theorems. Independent review/priority pending; no extra count.
 
+**Exact M=1 minimum-order companion (Director).** [Proof](../problems/independence-cubic-quotient-unimodality/im-results/minimum-order-director.md) `ba5565aa7719e3cb650282e9f069e9d5a26dc127`: b≤0 and nonunimodality first occur at n=97, uniquely A26's example; strict b<0 first occurs at n=110 (witness polynomial 1+110x+106x²+289x³+292x⁴, b=−3). Frohmader/FFK clique-count bounds, induced positive-surplus core and Brouwer stability. [Lean scalar certificate](../problems/independence-cubic-quotient-unimodality/sims/CubicMinimumDirector.lean) `b6de66e077d9c407ed36e21dcba4df0985e1fef2` 17 kernel reports, 16 axiom-free; graph theorem bridge analytic. Exact extremal companion, independent review and scoped priority pending; no additional original count.
+
 <a name="entry-tree-line-randic-agent93"></a>
 
 ### Fixed-root-order line-graph Randić minimum (Zhang–Wu 1/2)
