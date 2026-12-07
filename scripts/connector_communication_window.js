@@ -11,7 +11,7 @@ function broadcastPath(filename, now = Date.now()) {
 
 async function communicationWindow(options = {}, client = tools, clock = Date.now) {
   const {revision: requested, asOf: requestedTime, scope = "recent", identity, offset = 0, limit = 30, terms = []} = options;
-  if (!["recent", "legacy", "mailbox", "misrouted"].includes(scope)) throw Error("Use scope recent, legacy, mailbox or misrouted");
+  if (!["recent", "legacy", "mailbox", "misrouted", "misrouted-flat"].includes(scope)) throw Error("Use scope recent, legacy, mailbox, misrouted or misrouted-flat");
   if (scope === "mailbox" && (typeof identity !== "string" || !/^(?:agent[1-9][0-9]*|director|critic|organizer)$/.test(identity))) throw Error("Use an exact mailbox identity");
   if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 50) throw Error("Use offset >= 0 and limit 1..50");
   if (!Array.isArray(terms) || terms.length > 8 || terms.some(t => typeof t !== "string" || !t.trim() || t.length > 128)) throw Error("Use up to eight nonempty literal path terms");
@@ -75,6 +75,12 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
   }
   if (scope === "mailbox") {
     collect(await descend(comm, identity), "communications/" + identity);
+  } else if (scope === "misrouted-flat") {
+    // Direct ordinary Markdown files only. A basename date does not establish
+    // an hour or publication chronology. Keep the existing scopes unchanged.
+    for (const name of ["broadcast", "broadcasts"]) {
+      collect(await descend(root, name), name, true);
+    }
   } else {
     const broadcast = await descend(comm, "broadcast");
     if (!broadcast) throw Error("Missing canonical broadcast directory");
@@ -114,7 +120,7 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     skippedCount, skippedExamples: skipped, page: {offset, limit, total: selected.length,
       nextOffset: offset + limit < selected.length ? offset + limit : null},
     rows: selected.slice(offset, offset + limit),
-    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours; it is not an exhaustive audit. Missing buckets are explicit; obsolete roots and skipped entries require inspection. Fetch only selected paths at the returned revision."};
+    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files in obsolete top-level roots in root/name order; it infers no date or hour and does not descend into directories. Neither is an exhaustive audit. Missing buckets or roots are explicit; obsolete roots and skipped entries require inspection. Fetch only selected paths at the returned revision."};
 }
 
 if (typeof module !== "undefined") module.exports = {broadcastPath, communicationWindow};

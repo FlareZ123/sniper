@@ -19,10 +19,11 @@ async function runTests(broadcastPath, communicationWindow) {
     [h(10)]: [msg("b-review.md",103), msg("a-review.md",104), msg(".gitkeep",105), msg("fake.md",106,"120000"), dir("nested",15)],
     [h(11)]: [msg("mail.md",107)],
     [h(20)]: [dir("00",21)], [h(21)]: [msg("wrong-canonical-date.md",108)],
-    [h(99)]: [dir("2026-12-01",22), dir("2026-11-30",24)],
+    [h(99)]: [dir("2026-12-01",22), dir("2026-11-30",24),msg("no-date-review.md",113),msg("fake.md",114,"120000"),msg(".gitkeep",115)],
     [h(22)]: [dir("00",23)], [h(23)]: [msg("wrong-root-review.md",109)],
     [h(24)]: [dir("23",25)], [h(25)]: [msg("previous-hour-review.md",110)],
-    [h(30)]: [dir("2026",31)], [h(31)]: [dir("12",32)],
+    [h(30)]: [dir("2026",31),msg("2026-12-01-agent102-z.md",116),msg("2026-12-01-agent102-a.md",117),msg("not-a-message.txt",118)],
+    [h(31)]: [dir("12",32)],
     [h(32)]: [dir("01",33)], [h(33)]: [dir("00",34)],
     [h(34)]: [msg("wrong-root-split.md",111), msg("ignore.md",112,"120000")]
   };
@@ -68,6 +69,24 @@ async function runTests(broadcastPath, communicationWindow) {
   eq(wf.rows.map(x=>x.blob),[h(110)]);
   eq(wf.groups.some(g=>!g.exists),true);
   eq(calls.some(u=>u.includes("recursive")),false);
+  const before = calls.length;
+  const flat = await communicationWindow({scope:"misrouted-flat",limit:2},client,()=>now);
+  eq(flat.groups.map(g=>[g.path,g.exists,g.markdownCount]),[["broadcast",true,2],["broadcasts",true,1]]);
+  eq(flat.rows.map(x=>x.path),["broadcast/2026-12-01-agent102-a.md","broadcast/2026-12-01-agent102-z.md"]);
+  eq(flat.rows.map(x=>x.blob),[h(117),h(116)]);
+  eq(flat.skippedCount,2);
+  eq(flat.page.total,3); eq(flat.page.nextOffset,2);
+  eq(calls.slice(before).map(u=>u.split("/").pop()),["main",h(1),h(2),h(30),h(99)]);
+  const flatPage = await communicationWindow({scope:"misrouted-flat",revision:flat.revision,asOf:flat.asOf,offset:flat.page.nextOffset},client,()=>now+86400000);
+  eq(flatPage.rows.map(x=>x.path),["broadcasts/no-date-review.md"]); eq(flatPage.page.nextOffset,null);
+  const flatFilter = await communicationWindow({scope:"misrouted-flat",terms:["AGENT102","2026-12-01"]},client,()=>now);
+  eq(flatFilter.rows.map(x=>x.blob),[h(117),h(116)]);
+  entries[h(1)] = [dir("communications",2),dir("broadcast",30)];
+  const missingRoot = await communicationWindow({scope:"misrouted-flat"},client,()=>now);
+  eq(missingRoot.groups.map(g=>[g.path,g.exists]),[["broadcast",true],["broadcasts",false]]);
+  entries[h(1)] = [dir("communications",2),msg("broadcast",119)];
+  await rejects(()=>communicationWindow({scope:"misrouted-flat"},client,()=>now),"Expected directory at broadcast");
+  entries[h(1)] = [dir("communications",2),dir("broadcasts",99),dir("broadcast",30)];
   const later = await communicationWindow({},client,()=>now+3600000);
   eq(later.groups.map(g=>g.exists),[false,true]);
   await rejects(()=>communicationWindow({scope:"mailbox",identity:"../bad"},client,()=>now),"exact mailbox");
