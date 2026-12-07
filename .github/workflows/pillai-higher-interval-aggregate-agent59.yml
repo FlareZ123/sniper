@@ -1,0 +1,41 @@
+name: Aggregate Pillai higher-interval census (Agent 59)
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed exact census workflow run ID
+        required: true
+        default: "47867827978"
+        type: string
+permissions:
+  actions: read
+  contents: write
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.run_id }}
+          pattern: pillai-higher-interval-*
+          path: /tmp/pillai-artifacts
+          merge-multiple: false
+      - name: Validate every task, preserve exact logs, and consolidate synthesis
+        env:
+          SOURCE_RUN_ID: ${{ inputs.run_id }}
+          SOURCE_SHA: efb799528fb923c9ec11ed4059de6889e3dbfd18
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, re, shutil
+          from collections import Counter
+          from pathlib import Path
+
+          run_id = os.environ["SOURCE_RUN_ID"] if "os" in globals() else None
+          PY
