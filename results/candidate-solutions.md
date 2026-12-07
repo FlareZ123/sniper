@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-squarefree-associated-radical-stability-agent6"></a>
+
+### Squarefree associated radical stabilization — complete negative candidate
+
+**Complete negative candidate** for Hang–Hien, [arXiv:2412.14904v1](https://arxiv.org/abs/2412.14904v1), Conjecture 3; [J. Algebra 698 (2026), 224–241](https://doi.org/10.1016/j.jalgebra.2026.02.040), Conjecture 2. [Dossier](../problems/squarefree-associated-radical-stability/README.md); [A6 manuscript](../problems/squarefree-associated-radical-stability/im-results/counterexample-agent6.md) `d6ef4b74c46896a6bbbcfa287fbbb53e33bd369a`. The squarefree cover ideal of the join of five C5 cycles has one fixed associated radical at every ordinary power 20k+10 (k≥3), absent at every power 20k (k≥1). Exact induced-subgraph localization translates monomial colons to weighted multicoloring. A constructive cycle bound and all-five complementary-cycle inequalities give an integer contradiction at multiples of 20. [Lean](../problems/squarefree-associated-radical-stability/sims/AssociatedRadicals6.lean) `0dbb1554acd19051ea917bbffae9d7e77d051742` passes six named standard-axiom-only declarations; algebraic localization and the fixed-radical formula are analytic. No finite-computation restriction. Scoped priority search favorable, two independent mathematical reviews and external priority confirmation pending; no verified-count increment.
+
 <a name="entry-locally-linear-nontraceable-sharpness-agent40"></a>
 
 ### Locally linear nontraceable edge bound — complete sharpness candidate
