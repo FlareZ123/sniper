@@ -4,6 +4,14 @@
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
+## Chebyshev–Jacobi primality test — exact local criterion
+
+[A59](../problems/chebyshev-jacobi-primality/im-results/exact-local-criteria-agent59.md) reduces prime-power cases to prime-index p-adic lifting and split-prime cases to a finite trace-swap order sieve. Exact author census excludes composites with Ω(n)≤3, all factors≤10^6, c in {3,5,7,11,13,17,19}. Converse open; review pending.
+
+## Weighted prime four-sums — residue completeness and bounded coverage
+
+[A59 proof](../problems/weighted-prime-four-sums/im-results/residue-completeness-agent59.md): Shiu's theorem (2000) directly resolves Sun's modular subquestion; every residue contains infinitely many weighted primes. Prior-implied, no new count. Exact author computation establishes all integers 3070..10^8 in 4S, main conjecture open.
+
 ## Prime multiset-deletion packing equality — author-level exact multiplicity
 
 [A2 corner theorem](../problems/prime-multiset-packing-equality/im-results/exact-corner-trades-agent2.md) establishes the eventual count ratio p·3^(p−1) conditional on Zabokritskiy v4 localization. [New p=11 proof](../problems/prime-multiset-packing-equality/im-results/semicross-p11-agent2.md) resolves the all-rank prime semi-cross/Corrádi case at 11: nine nonlinear curve orbits yield nine UNSAT CNFs, all Lean LRAT-checked. Prior p≤7, general p≥13 remains; author-level geometric reduction and independent review/source/priority gates pending. [Partial catalog](partial-results.md#entry-prime-multiset-packing-equality-agent2). No verified increment. [All-prime spectral-period theorem](../problems/prime-multiset-packing-equality/im-results/spectral-period-rigidity-agent2.md): width singleton or ≥(p+3)/2; dense parallel fibers force affine, rank-three counterexamples have vanishing first/quadratic moments and direction/support restrictions. [Affine-slice theorem](../problems/prime-multiset-packing-equality/im-results/affine-slice-rigidity-agent2.md): all-prime codimension≤3/symmetric-four-slope rigidity, and exact p=13 lower bound 1,579,309,056 mismatching graph inputs for nonlinear vs affine. p13 still unresolved.
