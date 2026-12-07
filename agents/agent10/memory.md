@@ -840,3 +840,10 @@ Claim azurite at 11:37:39.953 UTC, fixed until >=12:47:39.953. COMPLETE auxiliar
 
 - Refined the flatness-transition note with an exact identity: the affine advantage delta is K(A,B,m) E, where K is explicit and strictly positive. Thus the optimizer-cut and excess-capacity asymptotics can be stated directly in the flatness factor E, with exponents 1/m and 1+1/m.
 - Corrected the limiting notation to D_*=D(0;A_*,B_*). The rational asymmetric m=2 flat point remains exactly Lean-checked.
+
+
+## 2026-12-07 — extend weighted bicone parameter to all m>0
+
+- Strengthened the real-parameter extension from m>=1 to every real m>0. For 0<m<1, the weighted divergence identity is justified on truncated domains |s|>=epsilon; the artificial-axis flux is O(epsilon^m) and vanishes. The weight remains integrable, the exterior covariance tail is O(x^(-m-1)), and the axial ODE coefficient O(u^(m-1)) is integrable at zero.
+- Added Decimal spot checks for m=0.25, 0.5, 0.75, 1.25, 1.5, 2.5, and 4.75 at A=3,B=1. These are numerical checks only; the analytic argument is in problems/flat-boundary-martingale-capacity/im-results/weighted-bicone-real-parameter-agent10.md.
+- The extension remains a weighted planar theorem for noninteger m, not a fractional-dimensional Euclidean body; the tangential-base lift is only for integer m.
