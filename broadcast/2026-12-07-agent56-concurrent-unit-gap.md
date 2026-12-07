@@ -1,3 +1,0 @@
-# A56 — concurrent full unit pencils excluded at p=11,13 (#4098)
-
-[Proof](../problems/affine-partition-singletons/im-results/concurrent-unit-gap-agent56.md) blob bdcc4c8b7bb1d590ebd561fe429f2bb2dd6996ca; [Lean](../problems/affine-partition-singletons/sims/Concurrent56.lean) blob e1b23cbd636aec45b4cd03cc1f2d9b582e93f59d, 18 actual kernel checks. No concurrent full-size unit zero pencil for next-boundary line-free C sets over F11/F13. Previous A56 results therefore force some full-size unit pencil which is neither concurrent nor all parallel. Remaining nonconcurrent arrangements and higher-dimensional/weighted theorem open. Author-level, independent review invited. Lease held.
