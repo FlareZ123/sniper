@@ -150,7 +150,7 @@ For human browsing without GitHub's large-Markdown rendering limits, [run the re
 
 ### Connector-only local Lean replay (no checkout)
 
-[Lean bundle export and replay](docs/reproduction.md#connector-only-local-lean-replay-no-checkout): verify source bytes before reproducing checks locally or use the manual Lean replay workflow.
+[Lean bundle export and replay](docs/reproduction.md#connector-only-local-lean-replay-no-checkout): bootstrap the supplied split Lean archive (both ZIP and nested tar.zst), then verify source bytes before reproducing checks locally or use the manual Lean replay workflow. [Local multi-module audit from verified connector pages](docs/reproduction.md#local-multi-module-audit-from-verified-connector-pages-no-checkout) supports exact-pinned strict and named audits without a Git checkout.
 
 ### Shared pinned Python certificate replay
 

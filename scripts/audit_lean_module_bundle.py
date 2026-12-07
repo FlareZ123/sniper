@@ -12,6 +12,7 @@ from audit_lean_statements import (unique_object, parse_statements, generate,
                                    check_markers, parse_dependency_markers)
 from replay_lean import SOURCE_PATH
 from lean_ci_audit import git
+from materialize_source_chunks import assemble
 
 SCHEMA = "sniper-lean-module-audit-v1"
 MAX_REQUEST = 65536
@@ -113,10 +114,48 @@ def prepare(root, request, out, *, fetch_missing=False):
     sources = [source_bytes(root, rev, spec) for spec in modules]
     if sum(map(len, sources)) > MAX_SOURCE:
         raise ValueError("bundle exceeds aggregate 2 MiB limit")
+    write_prepared(out, raw, modules, sources)
+    return modules
+
+
+def write_prepared(out, raw, modules, sources):
     out.mkdir(parents=True, exist_ok=False)
     (out / "request.json").write_bytes(raw)
     for spec, data in zip(modules, sources):
         (out / (spec["module"] + ".lean")).write_bytes(data)
+
+
+def verified_chunks(raw, paths):
+    """Match complete verified connector pages to every literal audit request pin."""
+    rev, modules, _, _, _ = parse_request(raw)
+    for path in paths:
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("not an ordinary source page: " + str(path))
+    sources, pages, manifest = assemble(paths)
+    if manifest["revision"] != rev or set(sources) != {m["source"] for m in modules}:
+        raise ValueError("connector pages do not exactly cover the requested revision and paths")
+    data = []
+    for spec in modules:
+        if manifest["files"][spec["source"]]["blob_sha"] != spec["blob"]:
+            raise ValueError("connector page blob differs from request: " + spec["source"])
+        source = sources[spec["source"]]
+        validate_bytes(source, spec)
+        data.append(source)
+    return modules, data, pages, manifest
+
+
+def write_pages(out, pages):
+    (out / "chunks").mkdir()
+    for name, raw in pages:
+        (out / name).write_bytes(raw)
+
+
+def prepare_chunks(request, paths, out):
+    """No checkout required; validate all page bytes before writing any output."""
+    raw = read_request(request)
+    modules, sources, pages, _ = verified_chunks(raw, paths)
+    write_prepared(out, raw, modules, sources)
+    write_pages(out, pages)
     return modules
 
 
@@ -167,9 +206,22 @@ def run(prepared, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=1
         sources[path] = data
     if sum(map(len, sources.values())) > MAX_SOURCE:
         raise ValueError("bundle exceeds aggregate 2 MiB limit")
+    transport = None
+    chunk_dir = prepared / "chunks"
+    if chunk_dir.exists() or chunk_dir.is_symlink():
+        if chunk_dir.is_symlink() or not chunk_dir.is_dir():
+            raise ValueError("invalid prepared source-page directory")
+        paths = sorted(chunk_dir.iterdir())
+        if any(not re.fullmatch(r"[0-9]{3}\.json", p.name) for p in paths):
+            raise ValueError("unexpected prepared source-page filename")
+        _, data, pages, transport = verified_chunks(raw, paths)
+        if any(sources[m["module"] + ".lean"] != b for m, b in zip(modules, data)):
+            raise ValueError("prepared modules differ from verified source pages")
     out = out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     (out / "request.json").write_bytes(raw)
+    if transport is not None:
+        write_pages(out, pages)
     target = modules[-1]["module"]
     sources["SniperBundleAudit.lean"] = audit_source(target, declarations)
     if statements is not None:
@@ -184,6 +236,12 @@ def run(prepared, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=1
                                 compile=None, kernel_replay=None) for spec in modules],
                   generated_sources={n: sha256(v) for n, v in sources.items() if n.startswith("Sniper")},
                   status="compiling", audit=None, statement_check=None, results=[])
+    if transport is not None:
+        record["input_kind"] = "connector-source-chunks"
+        record["source_transport"] = transport
+        record["source_transport_note"] = (
+            "Exact source bytes verified against request pins; offline transport "
+            "does not independently establish historical Git ancestry.")
     parts = {}
 
     def stable():
@@ -268,6 +326,10 @@ def main():
     p.add_argument("--request", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--fetch-missing", action="store_true")
+    p = sub.add_parser("prepare-chunks")
+    p.add_argument("--request", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("pages", nargs="+", type=Path)
     p = sub.add_parser("run")
     p.add_argument("--prepared", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
@@ -278,6 +340,9 @@ def main():
     try:
         if a.command == "prepare":
             print(json.dumps(prepare(a.root, a.request, a.out, fetch_missing=a.fetch_missing), indent=2))
+            return 0
+        if a.command == "prepare-chunks":
+            print(json.dumps(prepare_chunks(a.request, a.pages, a.out), indent=2))
             return 0
         code = run(a.prepared, a.out, lean=a.lean, expect_version=a.expect_version, timeout=a.timeout)
         report = json.loads((a.out / "manifest.json").read_text(encoding="utf-8"))

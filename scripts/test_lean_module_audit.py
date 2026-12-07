@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Regression checks for exact-pinned flat module bundles."""
+import base64
 import json
 from pathlib import Path
 import shutil
@@ -8,7 +9,8 @@ import tempfile
 import unittest
 
 from audit_lean_axioms import blob_sha
-from audit_lean_module_bundle import parse_request, prepare, run
+from audit_lean_module_bundle import parse_request, prepare, prepare_chunks, run
+from materialize_source_chunks import CHUNK, SCHEMA, REPO
 
 
 class BundleTest(unittest.TestCase):
@@ -46,6 +48,68 @@ class BundleTest(unittest.TestCase):
         out = self.root / (label + "-prepared")
         prepare(self.repo, request, out)
         return out
+
+    def chunk_inputs(self, label):
+        request = self.root / (label + ".json")
+        request.write_text(json.dumps(self.request), encoding="utf-8")
+        pages = []
+        for j, spec in enumerate(self.request["modules"]):
+            data = (self.repo / spec["source"]).read_bytes()
+            total = max(1, (len(data) + CHUNK - 1) // CHUNK)
+            for i in range(total):
+                page = self.root / f"{label}-{j}-{i}.json"
+                page.write_text(json.dumps(dict(schema=SCHEMA, repository=REPO,
+                    revision=self.request["revision"], path=spec["source"],
+                    blob_sha=blob_sha(data), size=len(data), chunk_bytes=CHUNK,
+                    index=i, total_chunks=total,
+                    content_base64=base64.b64encode(data[i*CHUNK:(i+1)*CHUNK]).decode())),
+                    encoding="utf-8")
+                pages.append(page)
+        return request, pages
+
+    def test_connector_chunk_preparation(self):
+        request, pages = self.chunk_inputs("pages")
+        good = self.root / "connector-prepared"
+        prepare_chunks(request, pages[::-1], good)
+        self.assertEqual(len(list((good / "chunks").glob("*.json"))), len(pages))
+        for spec in self.request["modules"]:
+            self.assertEqual((good / Path(spec["source"]).name).read_bytes(),
+                             (self.repo / spec["source"]).read_bytes())
+        for label, inputs in (("missing", pages[:1]), ("duplicate", pages + pages[:1])):
+            out = self.root / label
+            with self.assertRaises(ValueError):
+                prepare_chunks(request, inputs, out)
+            self.assertFalse(out.exists())
+        request_data = json.loads(request.read_text())
+        request_data["revision"] = "1" * 40
+        request.write_text(json.dumps(request_data))
+        with self.assertRaises(ValueError):
+            prepare_chunks(request, pages, self.root / "wrong-revision")
+        request_data["revision"] = self.request["revision"]
+        request_data["modules"][0]["blob"] = "2" * 40
+        request.write_text(json.dumps(request_data))
+        with self.assertRaises(ValueError):
+            prepare_chunks(request, pages, self.root / "wrong-blob")
+
+    @unittest.skipUnless(shutil.which("lean"), "real Lean not installed")
+    def test_real_connector_kernel_and_statement(self):
+        request, pages = self.chunk_inputs("real-chunks")
+        prepared, out = self.root / "chunk-prepared", self.root / "chunk-audit"
+        prepare_chunks(request, pages, prepared)
+        self.assertEqual(run(prepared, out), 0)
+        record = json.loads((out / "manifest.json").read_text())
+        self.assertEqual(record["status"], "statements-match-within-allowlist")
+        self.assertEqual(record["input_kind"], "connector-source-chunks")
+        self.assertEqual(record["source_transport"]["revision"], self.request["revision"])
+        self.assertEqual([x["kernel_replay"]["status"] for x in record["modules"]], ["pass", "pass"])
+        self.assertEqual(len(list((out / "chunks").glob("*.json"))), len(pages))
+        # A corrupt page must fail even with unchanged flat module copies.
+        first = next((prepared / "chunks").glob("*.json"))
+        first.write_text("{}")
+        rejected = self.root / "chunk-rejected"
+        with self.assertRaises(ValueError):
+            run(prepared, rejected)
+        self.assertFalse(rejected.exists())
 
     def test_exact_pins(self):
         self.prepared("good")

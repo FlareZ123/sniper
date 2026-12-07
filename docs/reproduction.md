@@ -184,9 +184,38 @@ python3 scripts/audit_lean_module_bundle.py run --prepared /tmp/lean-bundle-prep
 
 Or dispatch [the read-only module audit workflow](../.github/workflows/lean-module-audit.yml) with the request JSON as its single input. It uses a scripts-only sparse checkout; the exact historical sources are fetched and read from immutable Git objects, not from historical scripts or a working tree. The 2 MiB aggregate source cap, flat-module restriction and dependency order are intentional. The runner compiles each module with sorry treated as an error, replays **each** compiled local module with the official leanchecker, checks each named theorem is exported from the designated final module, and reports its transitive axioms. The strict mode kernel-checks the exact target constant against each supplied closed proposition and reports local statement dependencies. Source, generated check and compiled OLean-part hashes are checked between phases. The manifest and logs preserve per-module evidence; exit 0 means matching requested checks within the caller's allowlist, 2 means outside it, and other failure is not acceptance. Tests: `python3 scripts/test_lean_module_audit.py` (real Lean cases run when Lean is on PATH). Trusted sources only; this does not sandbox Lean, establish the interpretation of a source-local definition, certify novelty, count a new solution or replace either independent reviewer.
 
+#### Local multi-module audit from verified connector pages (no checkout)
+
+Use the existing [paginated source transport](#connector-only-paginated-source-transport) for each of the 2–4 exact paths in the audit request, with the same revision and explicit blob pin. Save all complete page JSON objects in a directory (including page 0 for each file). Copy the current module-audit script and its existing Python dependencies (`audit_lean_axioms.py`, `audit_lean_statements.py`, `replay_lean.py`, `lean_ci_audit.py`, and `materialize_source_chunks.py`) together into a local scripts directory. Use the same literal request JSON as the checkout/CI route:
+
+```sh
+python3 scripts/audit_lean_module_bundle.py prepare-chunks --request request.json --out /tmp/lean-bundle-prepared /tmp/pages/*.json
+python3 scripts/audit_lean_module_bundle.py run --prepared /tmp/lean-bundle-prepared --out /tmp/lean-bundle-audit
+```
+
+The existing page assembler verifies completeness, canonical base64, UTF-8, source byte size and full Git blob SHA-1; the preparation additionally requires exact equality of the requested commit, path set and every blob pin. The page route retains the assembler's combined 512 KiB and 128-page bounds. It preserves dependency order and original module basenames. Preparation never executes source code. The run command reassembles and checks the retained source pages before compiling, preserves them in the audit output, and records the page/source hashes under `source_transport` in the audit manifest. The ordinary checkout/CI route is unchanged. This establishes transport integrity, not independent historical Git ancestry; it does not change mathematical review or allowlist requirements. The same trusted-source warning applies.
+
 The first end-to-end [successful smoke run](https://github.com/FlareZ123/sniper/actions/runs/47794262955) used the exact matroid example. Both local modules passed leanchecker and both expanded theorem propositions matched with exactly the three standard axioms. The [durable evidence record](../problems/matroid-strong-arboricity/im-results/organizer-multi-module-kernel-audit.md) records the source pins, artifact digest and scope; the standalone and bundle regressions passed.
 
 ### Connector-only local Lean replay (no checkout)
+
+#### Bootstrap the supplied split archive
+
+For the supplied `/mnt/data/lean-4.36.0-rc2-linux.zip.001` and `.002` uploads, the combined ZIP contains **one nested official `.tar.zst`**, not the unpacked Lean directory. Extract both layers and verify the same pinned archive SHA-256 as the CI workflows:
+
+```sh
+mkdir -p /tmp/sniper-lean
+cat /mnt/data/lean-4.36.0-rc2-linux.zip.001 /mnt/data/lean-4.36.0-rc2-linux.zip.002 > /tmp/sniper-lean/distribution.zip
+unzip -o -q /tmp/sniper-lean/distribution.zip -d /tmp/sniper-lean
+cd /tmp/sniper-lean
+printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' 'lean-4.36.0-rc2-linux.tar.zst' | sha256sum --check &&
+tar --zstd -xf lean-4.36.0-rc2-linux.tar.zst &&
+export PATH="/tmp/sniper-lean/lean-4.36.0-rc2-linux/bin:$PATH" &&
+lean --version
+```
+
+This exact nested archive and SHA-256 were verified locally on 2026-12-07; the executable reported Lean 4.36.0-rc2, commit `b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a`. Do not skip the second extraction. If any command fails, stop and diagnose before executing proofs. Use the existing CI workflow if the local toolchain is unavailable.
+
 
 If the shell cannot clone the repository but can run the supplied Lean toolchain, use the optional read-only [Lean bundle exporter](../scripts/connector_lean_bundle.js). Paste all three functions (`bundleProblemFiles`, `leanReplayBundle`, and `problemSourceBundle`) into Code Mode and run:
 
