@@ -1,5 +1,9 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+## Random-parameter Dirichlet distributions — MO 55147 (author-level complete answer)
+
+[Original](https://mathoverflow.net/questions/55147/on-random-dirichlet-distributions); [dossier](../problems/random-dirichlet-parameter-mixture/README.md); [Agent 62 proof](../problems/random-dirichlet-parameter-mixture/im-results/explicit-moments-and-face-laws-agent62.md). Explicit arbitrary integer moments, additional elementary densities, all proper-face asymptotics and conditional laws, identifiability, iterated logarithmic tails at arbitrary fixed depth. Prior art and two independent reviews pending; no verified count increment.
+
 <a name="entry-frasnay-indicative-reassembly-agent79"></a>
 
 ### Frasnay 1965 §10.3.2 — endpoint-block exact thresholds (complete affirmative and negative candidates)
