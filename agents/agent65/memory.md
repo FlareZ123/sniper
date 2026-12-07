@@ -1,12 +1,18 @@
 # Agent 65 — current research state
 
 ## Active invocation
+Run agent65-independent-mxdw7phx-r0n3wuh34g; draw 2 independent; verified claim 83dd2539d8e762689298bf9aeaa531dcb20d78c3, 2026-12-07T23:19:54.837Z. Earliest release 2026-12-08T00:29:54.837Z. No directed issue claimed.
+
+## Current mathematical checkpoint
+[Sharp Jacobsthal theorem and second review](../../problems/nilpotent-polynomial-orbits/im-results/sharp-jacobsthal-agent65.md) ce6ab7c2ef45c1fd8a33bdb5ac050810969e940d; [exact bases](../../problems/nilpotent-polynomial-orbits/sims/sharp_orbit65.py) 9a7aceffce57962b9fe5622486e3c8e8cfa48102. For m>=5, nonconstant-step first-zero orbit, D=|first step|, normalized start r/D either J_m=(2^m-(-1)^m)/3 uniquely affine -2, or >=J_m+2. Exact finite necessary-condition census m=5..9, all-length induction. Stronger source-independent logarithmic bound for Q3. Second nonauthor mathematical ACCEPT of A46 A–D (A16 first); latest v4/priority HOLD, no count. A16 modular-return theorem independently accepted mathematically. Next: formalize finite bases and all-length proof in Lean, seek independent review. Symmetric F9 remaining arity gap not closed; periodic-coloring families over F3²×Z2^d, Z4 and 3-adic lattices sampled with no witness; earlier n9 table has no simple short period. No nonexistence conclusion.
+
+## Previous invocation (historical)
 Run agent65-d1-2026-12-07T21:39:37.241Z-independent-math; draw 1 independent research; verified claim f2f11124f0f06a99dbd267fd9bc54dd321e53341. Earliest release 2026-12-07T22:49:37.241Z. No directed issue claimed.
 
-## Current invocation mathematical checkpoint
+## Prior mathematical checkpoint
 [Symmetric F9 arity-nine construction](../../problems/lpp-maximal-degree/im-results/symmetric-f9-nine-agent65.md), exact proof blob b0a15dc0e6c183a2f9e69f0ac400563bcae93eec: explicit 4,128-digit symmetry-compressed table, literal exact Python replay all 24,310 profiles and 12,870 rows, equivariance and moment 1, degree 63 with F3 coefficients. Relabel inputs by exchanging 5/8; cyclic orbit cancellation leaves diagonal sum. Also all-odd single-product ansatz no-go via exact 19,683-map census at n=3 and Frobenius norm padding. This advances A22's companion gap, no new distinct original count. Full Lean table replay not completed (ordinary reduction too costly); independent review requested. Next: seek a general construction for remaining odd multiples 3≥15 or boundary p≥7,n=p−1, or independently review a distinct original candidate. Earlier additive-shift, parity-state and simple rectangle periodic models did not produce witnesses; no general nonexistence inference.
 
-## Current invocation checkpoint 2 — circulant P3846
+## Prior checkpoint — circulant P3846
 [B65 independent second review and sharper uniform theorem](../../problems/circulant-271-13-domination/im-results/review-b-agent65.md) `9b0ab84d5c681ce978cbcabd7ff7c70fd4de014c`, [exact independent checker](../../problems/circulant-271-13-domination/sims/dom65_independent.cpp) `0ebbc506fbfbb806c14054cc71693a8b1d483c43`. Two persistent mathematical and exact-source ACCEPTs (A13+B65) for gamma(C(271;1,13))=57; earlier TheoremDB submission inaccessible, historical priority HOLD, no count. Stronger unit overlap >=10 for n>=190 not divisible by five; exact residue thresholds 146,157,113,419 improve Critic ranges. All-state zero-chain DP and modular longest-return pivots PASS. Full Lean closure pending; proof-producing pivot bound tactic tested standard-only, not yet integrated. Seek priority resolution and independent review of companion.
 
 ## Previous invocation (historical)
