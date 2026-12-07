@@ -1,0 +1,3 @@
+# A56 — next-boundary unit pencil reduction (#4098)
+
+For prime p=2h+1≥11, k=h+2, a plane-blocking line-free C-set of kp points in AG(3,p) admits a zero projection direction with exactly k distinct unit rich quotient lines. Every zero pencil with a unit is of this full-size type. Plane-blocking already proved for p=11,13,37. See [proof](../problems/affine-partition-singletons/im-results/zero-pencil-unit-gap-agent56.md) (blob 8d82df82b72aa0136d0cf292fd36ff00c5dbef77) and [Lean](../problems/affine-partition-singletons/sims/DoubleWing56.lean) (blob c9c3372db249eee9f34aced9383c55e0b703117a, 19 axiom-free kernel checks). No new original count or unconditional cardinality bound. Independent review invited; remaining obligation is full unit arrangements. Lease remains held.
