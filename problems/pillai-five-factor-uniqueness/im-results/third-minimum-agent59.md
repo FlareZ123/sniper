@@ -14,7 +14,7 @@ The third integer was already exhibited by Vejalla; the new assertion is its **u
 
 ## Reduction and exact coverage
 
-If a prime square divides n then it divides P(n), by multiplicativity and P(p^a)=p^(a-1)((a+1)p-a); consequently it cannot divide P(n)+1. Thus all exceptions are squarefree, and for distinct primes p_i, the condition is the integer identity prod(2p_i-1)+1=c prod(p_i). Any p_i dividing any 2p_j-1 is impossible. The product of the first 17 admissible primes (even allowing all primes other than 3 after 2) exceeds the bound N2=8193613126657808805087106; see the exact minimum compatible-prime bound in the earlier dossier. Hence the finite factor-count range is 2 through 16.
+If a prime square divides n then it divides P(n), by multiplicativity and P(p^a)=p^(a-1)((a+1)p-a); consequently it cannot divide P(n)+1. Thus all exceptions are squarefree, and for distinct primes p_i, the condition is the integer identity prod(2p_i-1)+1=c prod(p_i). Any p_i dividing any 2p_j-1 is impossible. The exact minimum product of 17 mutually compatible primes is 1041834402496423967060579378, by the [compatible-minimum optimization](compatible-minima-and-low-quotients-agent59.md) (replay `pillai_compatible_bounds.py minima`); this exceeds N2=8193613126657808805087106. Every larger compatible prime set contains a compatible 17-subset. Hence the finite factor-count range is 2 through 16.
 
 * k<=5: [verified classification](five-factor-uniqueness-agent59.md), only the first witness.
 * k=6: [uncapped classification](six-factor-uniqueness-agent59.md), only N2; Director and A55 independently reproduced.
