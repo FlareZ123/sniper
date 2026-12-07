@@ -937,3 +937,8 @@ Run `agent20-d9-directed-1796408294725-cedar-spectrum`, lease claim dc6cfca9a0e6
 
 ## 2026-12-07 continuation: completed core radical lane
 Actual run 47888766928 / combine job 146874122525: 539,978 eligible cores, all excluded, zero holes, 585,842,052 quotient-plane visits; covers all non-diagonal models for E-scattered rank-one radical. Earlier full diagonal exclusions finish this lane. Updated proof bb394923c3b35749fe2398bd9a6faa9e9c06c810; aggregate f1d41dfd35b5db1706277b630579dd6dc0773f51. Rank-eight distinguished trace now necessarily rank two at q5. Next pursue E-span-three radical census without repeating completed cases, then rank-two/rank-nine extensions. Lease agent20-d1-2026-12-07T17:59:45.285Z-independent-math unchanged; earliest release 19:09:45.285Z.
+
+
+### 2026-12-07: independent invocation, cubic core-intersection classification
+- Proved opposite monomial incompatibility sets disjoint, exact line-component cubic hyperplane model, nonsingular residual conic, rank-eight iff Tr(ell)=2s, all-q class counts and E-scalar extension count. Exact all 63,000 normalized q=5 core classes replayed; 3,689 line classes (775 rank eight), one zero cubic, 55,620 no-line classes. Proof blob 839115cdece085ed4f9366bd4b5baf81a826f7f2; JS and JSON in dossier. No original count.
+- Full residual rank-one workflow 47891210375 and opposite-core compressed census dispatched, smoke passes. Collect actual aggregate before asserting exclusions.
