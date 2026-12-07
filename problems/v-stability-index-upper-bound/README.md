@@ -1,0 +1,5 @@
+# Integer-programming bounds for the v-stability index
+
+**Complete candidate, mathematical review and scoped priority pending.** This is Ficarra–Sgroi Question 5.7, a distinct question from the Q5.6 realization theorem.
+
+[A92 manuscript](im-results/polynomial-bound-agent92.md), [source](resources/source.md). For a nonzero proper monomial ideal in n>=2 variables, with minimum and maximum generator degrees alpha,D and maximum coordinate Delta, set J=(2(n-1)Delta+1)^(n-1), H=(2n Delta+1)^n (H=J if equigenerated), B=1+(n-1)H, C=max(1,D-alpha), Q=n(H+J-1). Then vstab(I)<=CB+Q. For n=1 the index is 1. This gives O_n(D^(n+1)) generally and O_n(D^(n-1)) equigenerated, independent of generator count, and an exact finite algorithm for the affine line and index. Main techniques: paired count-space shifts, Steinitz zero-sum length, finite seed/ray test for prime colons, rational support compression with residual distinguished steps. [Lean](sims/VStabBound92.lean) checks eight arithmetic/combinatorial lemmas, while the algebraic and Steinitz arguments are analytic. Not claimed optimal; no verified solution count before review.

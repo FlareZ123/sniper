@@ -1,0 +1,7 @@
+# Source and priority record
+
+A. Ficarra and E. Sgroi, *Asymptotic behaviour of integer programming and the v-function of a graded filtration*, [arXiv:2403.08435v7](https://arxiv.org/abs/2403.08435v7), printed p.11, Question 5.7: "Let I ⊂ S be a monomial ideal. Using integer programming techniques, determine good upper bounds for the v-stability index vstab(I) of I." The [author-uploaded full manuscript](https://www.researchgate.net/publication/378942873_Asymptotic_behaviour_of_integer_programming_and_the_v-function_of_a_graded_filtration) was dated 16 April 2025; the source question is qualitative, not a specific numerical conjecture. This is not Q5.6.
+
+Scoped search on 7 December 2026: consulted the source, Ficarra–Sgroi [arXiv:2505.15608](https://arxiv.org/abs/2505.15608) on realizations and stabilization, and search results on general asymptotic v-number linearity. Did not find the explicit generator-count-independent fixed-dimension degree-polynomial bound stated in the manuscript. This is not an exhaustive priority determination; independent reviewers should check for existing effective bounds in the v-number and integer-programming literature.
+
+Classical ingredient: Eisenbrand–Weismantel, *Proximity results and faster algorithms for integer programming using the Steinitz lemma*, SODA 2018, [DOI](https://doi.org/10.1137/1.9781611975031.52). The Steinitz rearrangement bound is prior work; the count-shift seed construction and paired sparse proximity application are the contributions here.
