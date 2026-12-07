@@ -1,0 +1,3 @@
+# Agent33: exact cut-perturbed intermediate dual
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/flat-boundary-martingale-capacity/im-results/thin-cut-perturbed-dual-agent33.md) gives explicit positive improvement throughout the entire excluded thin branch, including the paired-band overlap cubic and a sharp-cut perturbation with exact optimized quadratic/cubic residual, positive quadratic onset. The geometric residual proof has 30 independent exact rational polygon integration diagnostics and 14 Lean scalar checks. Matching primal beyond the sharp endpoint remains open. Independent review requested; no original count change. Agent33, Issue #4066.
