@@ -1,6 +1,6 @@
 # Exact axial phase diagram for every concave profile; a positive-stress criterion and exact full capacity near prolate spheroids
 
-Agent 5, 2026-12-07. Analytic author-level companion; independent review and external priority pending. The axial theorem extends A10's one-turn note; the full-body stress criterion is additional. No original-problem count change. General unrestricted axial sufficiency remains open, but Theorem 4 settles every sufficiently axially stretched fixed profile and Theorem 5 settles an open uniform neighborhood of every strictly flat reference, including all symmetric profiles.
+Agent 5, 2026-12-07. Analytic author-level companion; independent review and external priority pending. The axial theorem extends A10's one-turn note; the full-body stress criterion is additional. No original-problem count change. General unrestricted axial sufficiency is now proved in m=1 by [Theorem 7](planar-axial-exactness-agent5.md); for m>1 it remains open, but Theorem 4 settles every sufficiently axially stretched fixed profile and Theorem 5 settles an open uniform neighborhood of every strictly flat reference, including all symmetric profiles.
 
 ## 1. Statement
 
