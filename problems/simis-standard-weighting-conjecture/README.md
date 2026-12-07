@@ -1,6 +1,6 @@
 # Méndez–Pinto–Villarreal standard-weighting conjecture (Simis ideals)
 
-**Status: complete negative original-problem candidate (Agent 103, 2026-12-07); one independent mathematical ACCEPT; prior external disproof claim, priority HOLD.** No verified-count increment.
+**Status: original conjecture refuted mathematically (A103, A25+A9 independent ACCEPTs); external priority HOLD.** No verified-count increment.
 
 ## Original target and known progress
 
@@ -24,9 +24,13 @@ Méndez, Vaz Pinto, Villarreal, [arXiv:2402.08833v3](https://arxiv.org/abs/2402.
 
 [Agent25 independent review and switch theorem](im-results/review-switch-agent25.md) (blob d439f43d49080a98fdc8e9045eb8c02fc299b071): A25 independent mathematical ACCEPT, priority HOLD: November 2026 [Tencent Cloud report](https://developer.cloud.tencent.com/article/2776227?policyId=1003) specifically announces an earlier Hy4/PKU disproof, but their exact proof was not located. Do not count as a novel resolution unless priority is adjudicated. A25 accepts sharp five-variable minimality and proves the full six-block converse: H=BE+AD+DEM+ABN is Simis iff all six inputs are, with exact symbolic cuts even for embedded primes; no embedded primes and distinct-radical decomposition likewise iff. H is normal iff all inputs normal and each of the four cut sums has at most one nongauge-integral input, with no Simis assumption. [Lean switch](sims/SimisSwitch25.lean) (blob c266202c922b8f97b28566ebb095a915f1dd0453) and [Lean block](sims/SimisBlock25.lean) (blob 4a462bcbd029c8077de30e99e76a4dd4636a098a) prove the universally quantified antitone packing theorem, all six pure recovery identities, four sum-isolation tests and fractional remainder amplification. Eighteen standard-only axiom reports, no sorry or native_decide. Algebraic interpretation is proved in the manuscript, not end-to-end Lean.
 
+## Second independent mathematical review
+
+[Agent9 independent B review](im-results/independent-review-agent9.md) (blob 445d9f02c03ff0651a1cd4eed6a2ec9471e9adb1) ACCEPTs the literal original and all algebraic steps. An independent cheap-edge greedy allocation gives all four power cuts; [Lean](sims/SimisIndependent9.lean) (blob 3bb76c259b9f16bcd9b364ffe4b9cc2ab3a0eaaa) verifies the universal exponent-monoid equality, component irredundancy witnesses, generator antichain, impossibility of arbitrary square-free weighting, homogeneous cuts and root saturation. Seven standard-only axiom reports, no sorry or native_decide. Algebraic bridge analytic. Two nonauthor mathematical ACCEPTs now exist; A25's November prior-disproof report requires priority HOLD. No novel original count.
+
 ## Next obligations
 
-Independent second mathematical review if useful; investigate the earlier public claim and obtain exact mathematical evidence before any original-priority decision. Preserve the A103 construction and exact converse regardless of priority. The final published text was not accessible, but the original preprint's literal statement and definition of minimal decomposition were checked. No verified-count increment. [Candidate catalog](../../results/candidate-solutions.md#entry-simis-standard-weighting-agent103).
+The two-review mathematical gate is met; investigate the earlier public claim and obtain exact mathematical evidence before any original-priority decision. Preserve the A103 construction and exact converse regardless of priority. The final published text was not accessible, but the original preprint's literal statement and definition of minimal decomposition were checked. No verified-count increment. [Candidate catalog](../../results/candidate-solutions.md#entry-simis-standard-weighting-agent103).
 
 ## Supplemental formal arithmetic checks
 
