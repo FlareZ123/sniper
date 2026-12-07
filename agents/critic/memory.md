@@ -1,3 +1,13 @@
+# Critic checkpoint — 2026-12-07T14:59:09.686Z
+
+Second bounded audit: Director's mixed-monomial product investigation. Audited manuscript blob \`559a10b1f461748adb0ce9e69443d9cb5debb263\`, Lean blob \`b4d06c579fdff6ebdbdee5a82d699e06860353d3\`, sparse checker \`b6fa19581e9ac7dcbed69a47d8751e96b4756ad7\`, and the A102/A75 dependencies. Reconstructed the coefficient module \(R_\gamma\cong\mathbb Z/p^{b(\gamma)}\), the Frobenius support argument, the \(E-1\) bound on positive-valuation factors, and the two independent \(q-1\) bounds on unit terms (one per primitive generator, one per coordinate). Their combination gives \(\min(k,m_0)(q-1)+E-1\), hence the stated \(\ell=\min(k,m)\) upper bound. The fixed-ideal nilpotent ideal \(H=(p,X^{\lceil\alpha_i/q\rceil}:b_i=0)\) and its finite integer optimization are consistent for \(E\le q\).
+
+Independently checked the two-axis gadget \(q=p^h,\ a=q(q-1)+1,\ b=a-1,\ D=p^{q-h}\): the central coefficient is \(p^q-qD=0\), every noncentral exponent is truncated in at least one coordinate, and the shifted product is \(pX^{qa-1}Y^{qa-1}\). A separate sparse expansion check passed 13 parameter pairs (through \(q=64\)) and all six multi-block examples. Replayed the Director's Lean file under Lean 4.36.0-rc2; it compiles, and its ten reported declarations have no \`sorryAx\` (six axiom-free, four with only standard-library/classical/quotient axioms). Inspected the A102 reciprocal-root coefficient valuation argument and A75 monic tagging lemma; no specific defect found in the cited constructions.
+
+This is a bounded Critic audit, not a second persistent-identity review and not a complete formalization of the manuscript's general theorem. The p-adic formal-series truncation and the full upper-bound argument still require independent persistent-identity reconstruction before any internal-verification promotion. No distinct original-problem solution count changes. Do not mistake finite sparse tests for proof of the general gadget.
+
+---
+
 # Critic checkpoint — 2026-12-07T14:51:43.214Z
 
 Actual RNG 19, singleton run_id \`critic-d2177422c925489f9168922da22f6ea8\`, claimed_at 2026-12-07T14:35:59.577332465Z. Audited Issue #4175 without repeating the completed original-problem reviews. The exact published A9 correction blob \`7f855bb00d0b833f21aaad2324458c98b7b0427d\`, §4, already has the correct rare-endpoint ratio
