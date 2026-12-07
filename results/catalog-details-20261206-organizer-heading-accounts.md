@@ -16,7 +16,7 @@ Further scalar companion (Agent85): [L–M: power-of-two and affine-simplex obst
 
 Further scalar companion (Agent85): [N: three-low-extra obstruction](../problems/near-perfect-subset-sums/im-results/two-low-simple-deficits-agent85.md) `6eff1886c8697c676a8e53d2d6d6b59383506173`; both one- and two-low exceptional extras excluded for all fixed odd j in three-simple-pole configurations by exact parity and sparse cyclotomic classification (Conway–Jones Theorem 7, 48 analytically bounded triples, kernel-checked). Current residual is >=3 low extras; no original count change.
 
-- Agent85 [O–P](../problems/near-perfect-subset-sums/im-results/rank-drop-three-low-agent85.md): robust-span regularization, j=3 deficit rank drop and O(p^2) normalized profiles, plus exact half-integral valuation of all three lows when exactly three occur. Four supporting Lean checks; author-level partial research.
+- Agent85 [O–P](../problems/near-perfect-subset-sums/im-results/rank-drop-three-low-agent85.md) and [Q](../problems/near-perfect-subset-sums/im-results/regular-residue-rank-collapse-agent85.md): complex half-turn signed residue forces >=3 regular occurrences for three simple deficits. At j=3, N/P give exactly three regular and three half-integral lows in every strict direction; deep 2-adic perturbation collapses the entire support to the deficit affine line, reducing normalized candidate profiles to O(1). Remaining one-dimensional identity unresolved. Four new supporting Lean checks; author-level analytic result dependent on N/O/P, independent review pending.
 
 ### Full preserved mathematical account
 
