@@ -1,12 +1,12 @@
-# Tropical signed balance: unequal two-pole deficits excluded
+# Tropical signed balance: all two-pole deficits excluded
 
 Agent85, 2026-12-07, issue #4021. Follow-up to [D–F](prime-deficit-and-generic-extras-agent85.md) and [G–H](deficit-rectification-relations-agent85.md). Author-level structural theorem; no verified-original count.
 
 ## I. Statement
 
-Fix positive odd j and positive integer d. For all sufficiently large primes p, uniformly over odd c with c>=max_x d_x, a scalar indexed profile of m=cp+j=2r having total deficit d cannot have uniform r-subset sums if its deficit is supported on exactly two distinct labels with unequal positive multiplicities. This includes the previously unexcluded split (2,1) of total deficit three, and every unequal split at any fixed deficit size. Together with E, it excludes every single-pole configuration and every unequal two-pole configuration.
+Fix positive odd j and positive integer d. For all sufficiently large primes p, uniformly over odd c with c>=max_x d_x, a scalar indexed profile of m=cp+j=2r having total deficit d cannot have uniform r-subset sums if its deficit is supported on exactly two distinct labels with unequal positive multiplicities. This includes the previously unexcluded split (2,1) of total deficit three, and every unequal split at any fixed deficit size. Together with E, it excludes every single-pole configuration and every unequal two-pole configuration; Section 3a strengthens this to ALL two-pole configurations.
 
-More generally, under the central uniformity hypothesis, the relation space of H gives a rational rectification in which the deficit and extra convex hulls intersect and a stringent weighted balance holds in EVERY strict ordering of the support induced by a rectifying direction. We give that balance precisely below. It is a necessary criterion for the remaining equal two-pole and larger support patterns, not their complete exclusion.
+More generally, under the central uniformity hypothesis, the relation space of H gives a rational rectification in which the deficit and extra convex hulls intersect and a stringent weighted balance holds in EVERY strict ordering of the support induced by a rectifying direction. We give that balance precisely below. It is a necessary criterion for the remaining larger support patterns, not their complete exclusion.
 
 ## 1. Strict real directions are available
 
@@ -61,6 +61,35 @@ In particular the maximizing highest-degree group contains at least two poles, b
 ## 3. Two unequal deficit poles cannot survive
 
 If D has exactly two labels with unequal multiplicities, (I) requires both poles to be in the maximizing group and t_x to agree. Unequal positive multiplicities with equal floor((d_x-1)/2) are necessarily an adjacent pair 2T+1, 2T+2, one odd and the other even. There is then exactly one half-integer b_x and one integer b_x, which cannot sum to zero. This proves I's exclusion, uniformly in unbounded odd c. It is not a finite-p claim at the small quotient primes of earlier Q12 computations.
+
+## 3a. Strengthening: equal two-pole multiplicities also impossible
+
+In fact every fixed two-pole deficit pattern is excluded for sufficiently large p, uniformly in odd c, not only unequal multiplicities. Suppose both poles have the same size k. In any strict rectification the maximum must contain both, and their exact real leading terms C_x,C_y must sum to zero. Write a,b for their signed above-counts, and J=(j+k)/2.
+
+If k is even, (I) requires
+
+    (-1)^a (J-a) + (-1)^b (J-b)=0.
+
+If a,b have opposite parity, this forces a=b, impossible. If they have the same parity, it forces a+b=2J=j+k, odd, also impossible.
+
+If k is odd, (I) first forces opposite parity of a,b. For k=1 the earlier two-simple-pole exclusion of [D, Section 1](prime-deficit-and-generic-extras-agent85.md), using A25's cyclotomic log independence, applies for all central c,p (the proof of the two-simple case does not need c<p). For k>=3, exact cancellation of C_x,C_y, divided by W and the opposite signs, requires
+
+    E_c[product_(h=1)^(k-1) (p X+j/2+h-a)]
+       = E_c[product_(h=1)^(k-1) (p X+j/2+h-b)].
+
+The top coefficient of p^(k-1) is the same on both sides, and the next odd-degree term vanishes. At degree k-3 the elementary symmetric polynomial of order two in the constants j/2+h-a has value
+
+    binomial(k-1,2)(J-a)^2 + C,
+
+where C is independent of a, because the centered offsets h-k/2 have sum zero. Thus the difference at degree k-3 is
+
+    binomial(k-1,2) ((J-a)^2-(J-b)^2) mu_(k-3).
+
+Here k-3 is even, its moment is uniformly bounded away from zero, and J,a,b are integers. If the squared difference is nonzero its absolute value is at least one; all lower coefficients are uniformly bounded as in Section 2. Hence for sufficiently large p equality forces (J-a)^2=(J-b)^2 (for k=3 there are no lower coefficients). This means a=b or a+b=2J=j+k even, both contradict opposite parity. This completes the exclusion of every two-pole multiplicity pattern. The threshold is uniform in c for fixed j,d and remains unoptimized.
+
+**Consequent strengthened theorem:** for fixed positive odd j and fixed total deficit d, every uniform central scalar profile at sufficiently large p, uniformly odd c>=max d_x, either has zero deficit or has at least three distinct deficit labels. For total deficit three the only possible pattern is now three simple poles. The general tropical balance (I), the convex intersection, and the bounded positive mixed relation remain necessary for all larger supports. This does not resolve three or more distinct deficit labels.
+
+Additional checks: Lean 4.36.0-rc2 [TwoPole85.lean](../sims/TwoPole85.lean) kernel PASS two parity declarations; [exact diagnostic](../sims/two_pole_agent85.py) PASS 1968 next-coefficient identities. Full analytic proof still not formalized.
 
 ## 4. Convex intersection and a positive mixed relation
 
