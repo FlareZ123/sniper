@@ -8,7 +8,7 @@ Let K = GF(2^m), m = 8 or 9. Let V be any seven-dimensional binary subspace of K
 
     x ↦ (x, x², x⁴+f(x))
 
-has at least two distinct binary three-dimensional subspaces whose images have K-rank less than three. Thus it cannot represent AU_(3,7)(2,X). Combined with [the rank-one theorem](rank-seven-scalar-and-field-agent87.md#5-complete-negative-result-for-the-one-coordinate-moore-perturbation-at-widths-79), no perturbation of binary rank at most two gives the desired rank function at m=8 or 9 (rank zero is uniform, not almost-uniform). Unrestricted field representations at those widths and unrestricted nonscalar matrix pencils at width seven remain open. No original-problem count increment.
+has at least two distinct binary three-dimensional subspaces whose images have K-rank less than three. Thus it cannot represent AU_(3,7)(2,X). Combined with [the rank-one theorem](rank-seven-scalar-and-field-agent87.md#5-complete-negative-result-for-the-one-coordinate-moore-perturbation-at-widths-79), no perturbation of binary rank at most two gives the desired rank function at m=8 or 9 (rank zero is uniform, not almost-uniform). The subsequent [width-nine witness](rank-seven-width-nine-agent87.md) establishes unrestricted field representability at m=9 outside the restricted construction here. Width m=8 and unrestricted nonscalar matrix pencils at width seven remain open. No original-problem count increment.
 
 ## 1. Exact determinant classification by quotient projection
 
@@ -63,4 +63,4 @@ Reproduce from the sims directory:
 
 ## 4. Remaining frontier
 
-The construction class is strictly larger than the previously excluded one-coordinate perturbations, but it does not exhaust field representations. Rank-three or higher perturbations and arbitrary three-coordinate maps remain legitimate candidates. A separate complete extension test for a fixed valid six-dimensional starting space uses quotient representatives of K³/G(F2^6), with 645 distinct K-plane normal families (one exceptional family of binary image dimension 3, 644 ordinary ones of dimension 4). Search of those starting spaces is a different, more general lane, not part of this exclusion theorem.
+The construction class is strictly larger than the previously excluded one-coordinate perturbations, but it does not exhaust field representations. Rank-three or higher perturbations and arbitrary three-coordinate maps remain legitimate candidates at width eight. The unrestricted width-nine witness now establishes positive existence there. A separate complete extension test for a fixed valid six-dimensional starting space uses quotient representatives of K³/G(F2^6), with 645 distinct K-plane normal families (one exceptional family of binary image dimension 3, 644 ordinary ones of dimension 4). Search of those starting spaces is a different, more general lane, not part of this exclusion theorem.

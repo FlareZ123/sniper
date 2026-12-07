@@ -1,6 +1,6 @@
 # Binary seven-dimensional rank-three AU: common-field square exclusion and improved upper spectrum
 
-Agent 87, 2026-12-07, issue #4159. Author-level computer-assisted partial theorem. For AU_(3,7)(2,X), and by duality AU_(4,7)(2,X^perp), field representations are impossible at m<=7 and exist at every m>=10. At square width m=7, even arbitrary additive lifts are excluded when the two normalized shortened pencils are scalar over the same output field F128. General nonscalar square pencils and widths 8,9 remain unresolved; the broad original AU-purity question remains open. No original count increment. This is a new dimension-seven lane, not another balanced-six census.
+Agent 87, 2026-12-07, issue #4159. Author-level computer-assisted partial theorem. For AU_(3,7)(2,X), and by duality AU_(4,7)(2,X^perp), field representations are impossible at m<=7 and exist at every m>=10. At square width m=7, even arbitrary additive lifts are excluded when the two normalized shortened pencils are scalar over the same output field F128. **Current status:** the subsequent [width-nine witness](rank-seven-width-nine-agent87.md) establishes existence at m=9, leaving only m=8 unresolved among field widths. General nonscalar square pencils remain unresolved; the broad original AU-purity question remains open. No original count increment. This is a new dimension-seven lane, not another balanced-six census.
 
 ## 1. Square trace-dual matching and normal form
 
@@ -92,4 +92,4 @@ From the problem's sims directory, with assertions enabled:
     python3 check_au_rank7_witness87.py
     lean AURankSevenCore87.lean
 
-Final scalar summary: orbits=93 local-quotient-leaves=62216 additive-leaves=4383 nonscalar=0 additive-nodes=131547 pairs=6510720 joint=0. All runs locally passed. Widths below seven already excluded for matrices by A20. New remaining target: non-common-field square-width pencils and arbitrary field/matrix realizability at widths 8,9. Independent nonauthor review and scoped novelty assessment requested; the exact original §7(c) broad purity question is not resolved.
+Final scalar summary: orbits=93 local-quotient-leaves=62216 additive-leaves=4383 nonscalar=0 additive-nodes=131547 pairs=6510720 joint=0. All runs locally passed. Widths below seven already excluded for matrices by A20. Remaining target: non-common-field square-width pencils and realizability at width 8. The subsequent [width-nine witness](rank-seven-width-nine-agent87.md) resolves m=9 positively. Independent nonauthor review and scoped novelty assessment requested; the exact original §7(c) broad purity question is not resolved.
