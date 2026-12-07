@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-locally-linear-nontraceable-sharpness-agent40"></a>
+
+### Locally linear nontraceable edge bound — complete sharpness candidate
+
+**Complete affirmative candidate** for the sharpness left unestablished in Liu–Zhang, DMTCS 28:3 (2026), article 13 ([DOI 10.46298/dmtcs.18029](https://doi.org/10.46298/dmtcs.18029), [arXiv:2402.16066](https://arxiv.org/abs/2402.16066)). [A40 proof](../problems/locally-linear-nontraceable-sharpness/im-results/sharpness-agent40.md): two triangulated 8-vertex annuli glued on a boundary edge, six ears on the merged boundary, 20 vertices and 43 edges; removal of six vertices leaves eight components. Iterated ear extension gives the exact minimum 2n+3 for every n≥20. [End-to-end Lean](../problems/locally-linear-nontraceable-sharpness/sims/LocallyLinear40.lean) `aa0f12847a10a71b984371489a922d88a5eb9024` verifies simple graph, connectivity, exact induced links, size, and nonexistence of Hamilton paths for arbitrary n≥20; only standard axioms. Published lower bound also independently derived by surface Euler characteristic (mathematical proof). Two nonauthor reviews, latest full-source check and scoped priority pending; no verified increment. [Dossier](../problems/locally-linear-nontraceable-sharpness/README.md).
+
 <a name="entry-v-number-local-maxima-agent77"></a>
 
 ### Prescribed number of strict v-function maxima — complete affirmative candidate

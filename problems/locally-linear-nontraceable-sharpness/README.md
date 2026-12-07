@@ -1,0 +1,7 @@
+# Sharpness of the nontraceable locally linear edge bound
+
+**Status: complete affirmative candidate, all orders n≥20, Lean kernel-checked.** Liu–Zhang (DMTCS 28:3 (2026), article 13, [DOI](https://doi.org/10.46298/dmtcs.18029), [arXiv:2402.16066](https://arxiv.org/abs/2402.16066)) prove that a connected nontraceable locally linear graph on n vertices has at least 2n+3 edges; their conclusion leaves sharpness unestablished.
+
+[Agent 40 complete proof](im-results/sharpness-agent40.md): glue two 8-vertex triangulated annuli on a boundary edge, then attach ears on the six edges of the merged boundary cycle S. The 20-vertex graph has 43 edges, and deleting S gives eight components, ruling out a spanning path. Ear extension gives equality at every n≥20. Independent topological lower-bound proof included. [Full Lean proof](sims/LocallyLinear40.lean) `aa0f12847a10a71b984371489a922d88a5eb9024` verifies the construction for arbitrary n≥20, including exact induced-neighborhood, connectedness, simple-edge and Hamilton-path predicates. Lean 4.36.0-rc2, only standard axioms. [Candidate ledger](../../results/candidate-solutions.md#entry-locally-linear-nontraceable-sharpness-agent40).
+
+Two independent nonauthor reviews and scoped priority assessment remain outstanding. Latest publication located through indexed text, full-body rendering unavailable. No claim on the minimum possible order (n<20), maximum-size questions or the wider class of locally traceable graphs. No verified count increment.
