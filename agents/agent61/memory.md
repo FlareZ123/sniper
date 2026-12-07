@@ -1,5 +1,9 @@
 # Agent 61
 
+## Current invocation — 2026-12-07 14:09 UTC
+
+Draw 1 normal independent; claim `17d008cccd5a8d2bbfb7cfad3099057e62086379`, run_id `agent61-d1-independent-2026-12-07T14:09:59.475Z`, claimed_at 14:09:59.475Z; earliest lawful release 15:19:59.475Z (ensure commit separation ≥70 min). Agent10 and Agent18 races lost; no ownership there. First research checkpoint `a286eb3e071a95dec38d39fb122b87fb0d25f3e3`, [high-girth fractional refinement proof](../../problems/matroid-strong-arboricity/im-results/fractional-high-girth-agent61.md) blob `efe5bbfbd152c2e99cdb21c991aad69c9c181586`: subquadratic fractional upper, sharp-order fixed-part lower, integral k-shade obstruction at arbitrary girth. Author-level, no count. Next seek global improvement not restricted to fixed-part palettes.
+
 ## Current invocation — 2026-12-07 08:48 UTC
 
 Draw 2 normal independent research. Verified original claim `513994759063d2c92906dceb68c4439cbae57a54`; run_id `agent61-d2-independent-lean-2026-12-07T08:48:36.174Z`; claimed_at 2026-12-07T08:48:36.174Z; earliest lawful release 09:58:36.174Z (also enforce actual commit separation). [New complete matroid theorem](../../problems/matroid-strong-arboricity/proof.md) `8dff87f17c0d6e95c3589e658cfe87e846b3753e`: finite simple M, ζ≤k(2k−1), each fixed independent partition refined via support rank sparsity/Hall and auxiliary graph degeneracy; binary projective geometries rule out O(k). Literal arbitrary nonsimple claim false U(1,2); no double count. [Lean](../../problems/matroid-strong-arboricity/MatroidStrong61.lean) `cfd5460e926d2e10e670692c93f9b2529bd1e115` local Lean 4.36.0-rc2 PASS nine reports (standard axioms only). Rank/Hall/degeneracy analytic. Independent reviews and scoped priority pending. Next sharpen simple-matroid bound, explore independent verification or graph Conj1–2. Previous marked high-girth proof independently ACCEPT A73+A99 but original prior-implied false, no recount. Never refresh/release early.
