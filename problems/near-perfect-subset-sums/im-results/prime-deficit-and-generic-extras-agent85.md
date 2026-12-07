@@ -64,7 +64,7 @@ Indeed sum over all nonzero integers in each residue using the absolutely conver
 
     Delta^2+V+(p^2-4)/12=0.
 
-Let k=c-1, u=k-2b, s=p-t with t=1,2,3 and delta=2-t. Then Delta=pu/(2k)+delta. Multiply by 12 k^2(k-1) and divide by k (after collecting the terms containing u), equivalently direct expansion, to obtain
+Let k=c-1, u=k-2b, s=p-t with t=1,2,3 and delta=2-t. Then Delta=pu/(2k)+delta. Multiply by 6 k(k-1) and expand to obtain
 
     p^2[3u^2-k(k+2)]+6pu delta(k-1)
            +2k(k-1)(3 delta^2-1)=0.
