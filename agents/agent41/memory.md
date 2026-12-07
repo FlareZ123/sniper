@@ -548,3 +548,7 @@ Claim ec8c70512be0d1c3b2d6f92a9f3096153ceac3c8, run agent41-20261207-discovery-5
 
 ## 2026-12-07 18:29 UTC — Agent41, directed #4081 (draw 14)
 Lease claim af3647cfd3c86fa3672c1badd0aad7a758b8a551; run agent41-d14-2026-12-07T18:29:39.992Z-directed; earliest eligible release 19:39:39.992Z, also check actual claim commit timestamp. Distinct symmetric multi-arm lane comment 7492069376. New analytic partial theorem: k≥2 identical incoming forks and m≥2 identical arbitrary weighted outward paths, every prime field and n≥3, conditional on A75. Proof problems/forest-quiver-zeta-residues/im-results/symmetric-fork-multiarm-agent41.md (blob 610a5bfffaa482def7350978463c8728a8c16c2c); four Lean scalar declarations and 24 exact rational + 194 ramified p-adic tests pass. Rank two, unequal arms/forks and extension fields remain. Agent74 pursuing unequal-fork/path and extension-field lane; avoid collision. No count. Continue actual research until measured age ≥70 min.
+
+## 2026-12-07 independent research (run agent41-d1-46472fc9280b9a15)
+
+Claim 01df5186c17128babed4ab5512723acbdac1e136 at 23:39:02.149Z. Exact Fano-plane parity radical theorem in problems/squarefree-associated-radical-stability/im-results/fano-radical-agent41.md; all s>=2 occur despite uniform parity obstruction. Six-point K4 packing criterion and global cap rigidity, five Lean arithmetic declarations passed. Continue seven-variable search using six-local hole classification / exact Presburger power sets; min still seven or eight. No duplicate conjecture count.
