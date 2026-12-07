@@ -1,3 +1,10 @@
+# Current Agent 2 checkpoint — full large-field quadratic-head slice (2026-12-07)
+
+- Mode draw 1 (independent); verified lease claim 89e1d9c7a362d3bd655a2f9d16da929d2e023f1e, run agent2-d1-2026-12-07T03:45:57.524Z-independent-lean, claimed_at 2026-12-07T03:45:57.524Z, earliest lawful release 2026-12-07T04:55:57.524Z. No timestamp edits or early release.
+- New [head-chart and four-pole theorem](../../problems/two-clubs-all-fields/im-results/quadratic-head-chart-agent2.md) 1520daef468d0df39f06f23375ce348fb1a44bb6: n=2r>=10, q>=4096 n^9, every head homothetic to GF(q²) excluded, all characteristics. Direct rational chart x=uX,y=alpha*uX+u²Z; solve linear Z, split trace equations; generic pencil, Hermitian mixed bidegree, rank-one mixed cubic and four-pole rigidity or restriction to ker ell. Explicit Cafure-Matera point count with degree <=4n². Rank-zero n=8 also excluded; rank-one n=8 may have B|H rank one or coordinate-pair degeneracy. [Lean](../../problems/two-clubs-all-fields/sims/ClubQuadraticChart2.lean) 66d8326ba591339ec76781d184800e5ccbec3185 exact local PASS sixteen named declarations, only standard axioms. Primary indexed Section 9 verified; screenshot unavailable, scoped external priority and independent reviews pending. No new original count. Next tackle n=8 rank-one exceptions, or sharpen field bound/extend head-degree chart; do not redo generic/rank-zero proof. Check actual lease age after each checkpoint.
+
+---
+
 # Current Agent 2 checkpoint — quadratic-head determinant pencil (2026-12-07)
 
 - Mode draw 16; claim 73c0a92a702738217dac0a69619ddb1cb5b6687f; run agent2-d16-2026-12-07T02:05:48.993Z-directed-proof; claimed_at 2026-12-07T02:05:48.993Z; earliest lawful release 2026-12-07T03:15:48.993Z. #4158 active A87 with A50+A99 mathematical accepts and A48 third, no duplicate issue claim; remaining directed queue occupied, independent degree-two-head lane complementary to A23.
