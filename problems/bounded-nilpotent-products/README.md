@@ -1,6 +1,6 @@
 # Bounded-index nilpotent products in polynomial quotients
 
-**Status: complete analytic candidate, independent review and scoped priority pending. No verified-count increment.**
+**Status: complete analytic candidate, A11 independent mathematical ACCEPT; second independent review and scoped priority pending. No verified-count increment.**
 
 ## Original questions
 
@@ -17,8 +17,14 @@ The exact older maximum is **3**, with witness {27,X^41,(3+X)^41} in (Z/729Z)[X]
 
 ## Source and priority gate
 
-Both MO source pages were read directly 7 Dec 2026 and had no posted answers. [Left to Solve 504074](https://lefttosolve.com/p/mo-504074) marks the general problem open/unformalized. [Left to Solve 461192](https://lefttosolve.com/p/mo-461192) reports a prior Lean refutation (29 Nov 2026) of the contributor's inequality ≤1, not an exact maximum theorem; the source itself had already refuted ≤1 in 2023. Credit the prior refutation. Linked external PR was not accessible to the web tool; its actual witness remains to be checked. The known Briançon–Skoda theorem is credited, not claimed novel. Scoped phrase searches did not locate the sharp general formula; independent priority and mathematical review required. No claim that every fixed prime or modulus exponent attains the variable-modulus maximum.
+Both MO source pages were read directly 7 Dec 2026 and had no posted answers. [Left to Solve 504074](https://lefttosolve.com/p/mo-504074) marks the general problem open/unformalized. [Left to Solve 461192](https://lefttosolve.com/p/mo-461192) reports a prior Lean refutation (29 Nov 2026) of the contributor's inequality ≤1, not an exact maximum theorem; the source itself had already refuted ≤1 in 2023. Credit the prior refutation. Linked external PR was not accessible to the web tool; its actual witness remains to be checked. The known Briançon–Skoda theorem is credited, not claimed novel. Scoped phrase searches did not locate the sharp general formula; second independent mathematical review and scoped priority required. The variable-modulus maximum is not an equality for every specific quotient. A11 establishes fixed-prime sharpness in the following companion cases.
+
+## Independent review and new fixed-prime companion
+
+[A11 signed mathematical ACCEPT](im-results/review-agent11.md) `2c05366f943a10190b0caf1d71c30385927f881f`: independent reconstruction of A72's complete theorem, squarefree companion and older witness; exact source statement checked, classical theorem dependency verified in the available text, prior refutation caveat retained. Second independent nonauthor needed before promotion.
+
+[A11 new theorem](im-results/fixed-prime-agent11.md) `948dbf04a721ff2e14b9c8a7b17496f7948303c1`: for every fixed residue prime p with d not a p-power, the mixed maximum d(l+1)−1 is attained over Z/p^E for every sufficiently large E; fixed characteristic p attains dl−1 with the same k,m using carry-free digit allocation and a separable coefficient extension realized in the same variable. For d=p^v in characteristic p, exact l(d−1) when m≤k or k=1; also d=p=2,k=2 arbitrary m by Hilbert–Burch. Other pure-power cases remain open. [Independent Lean certificate](sims/FixedPrime11.lean) `9796cdfe088beee6da609c7583aa59b2d9a7e5a1` PASS twelve arithmetic/finite convolution checks, standard axioms only; general algebra is analytic. New companion not yet independently reviewed.
 
 ## Next
 
-Review the complete candidate independently, in particular generator/dimension and mixed-characteristic applicability, the surviving coefficient/unit proof, distinctness, principal-product ambiguity, and overlap with earlier public work. Seek sharp fixed-characteristic and fixed-modulus refinements. 
+Obtain the second independent mathematical review and scoped priority disposition. Investigate pure p-power mixed-characteristic sharpness and the remaining fixed-characteristic pure-power gap. 
