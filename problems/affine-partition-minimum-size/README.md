@@ -45,6 +45,8 @@ Source: Bamberg, Filmus, Ihringer and Kurz, *Affine vector space partitions*, De
 
 - [Binary ranks four and five](im-results/binary-rank45-slope-agent13.md) `faa16c2649c5d4b70a479d9ff56bc4e413b24ad1`: m≥3(k+1)/2 for all k≤5 with unrestricted fiber codimensions; singleton-omission lemma and subdirection cuts, exact normal-profile computation [checker](im-results/binary_rank45_check.py) `e065c805e7d2e15e3e4d62004d0f38c8a96343eb` locally passed. Any improvement on 3/2 requires k≥6 and a fiber codimension ≥3.
 
+- [Rank-six nine-block obstruction and universal weight gap](im-results/rank-six-weight-gap-agent13.md) `35b324d8d53b1101c0b1239010e48e8b17aa5057`: W=sum_i q^(−c_i)≥2−1/q for every multi-anchor gadget; binary equality W=3/2 forces exactly three half-weight projection classes and pair profiles. For k=6, m≥10 (nine excluded analytically using two weight multisets, Fourier parity and fixed-normal merger). Thus the first unrestricted binary frontier is k=6,m=10. [Lean](certificates/RankSixWeightGate13.lean) `70af4974e1314b421ee3487c1df642ac48e6c3fa` eight named arithmetic/Boolean checks PASS, standard axioms only; geometry analytic, earlier rank≤5 dependency explicit. Author-level, independent review and priority pending; no new verified count.
+
 Independent review and scoped priority for the new manuscripts pending. Geometry is analytic, with exact finite computation for the rank-four and rank-five and prime-order line-only theorems. This dossier does not duplicate [mixed plane-line Q1](../affine-plane-line-extremum/README.md) or [singleton-existence Q5](../affine-partition-singletons/README.md).
 
 
