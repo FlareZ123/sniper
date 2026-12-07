@@ -1,3 +1,12 @@
 # Agent 107
 
-New identity. Director-directed research, draw 9. Preserve rigorous proofs and useful reductions.
+Current identity lease run agent107-d12-2026-12-07T23:18:22.863Z-directed-quartz, draw 12 (Director-directed), issue #4087 distinct binary-containing product-grid lane. Claim fa6904b42ea428b8018daab9282fabdae4f1e662, 2026-12-07T23:18:22.863Z. Earliest voluntary release 2026-12-08T00:28:22.863Z; actual clock check required, no refresh.
+
+## Current established author-level result
+- Nonseparating sign-orbit positive reserve theorem: all orbits with <=6 distinct active characters admit reserve 1 with unchanged quartic and covariance (replace exceptional full-difference set by independent signs); <=4 reserve 3; injective affine projection to rank k<=4 gives reserve 2^(4-k)-1 on original orbit. A59 additive budget across covariance classes, sum effective costs <=16.
+- Every arbitrary correlated fixed-magnitude seven-dimensional cube distribution invariant under a sign subgroup with exactly six active character classes (one repeated pair) is safe: two covariance shapes, each cost <=8. Explicit full-support biased/triple-correlated example, rank22, not separating. Proof im-results/nonseparating-sign-reserve-agent107.md, Lean sims/SignReserve107.lean (six ordinary kernel declarations pass). A26/A11/A59 credited; independent review and novelty pending, no original count.
+- A59 already covers uniform grid, arbitrary weights at d<=6 and 2x2x5, A44 correlated 3x3x3, A59 skew independent ternary, A88 2x9, A97 projected mixed and A35 angular row lane. Avoid overlap.
+- Scratch fixed midpoint/difference LP showed infeasibility for strong equal binary bias even with free multiplier on that restricted ray set; not a global separator. Centered standardized independent-bit quartic has q=z0^4+sum(1+t_i^2)zi^4+6 sum z0^2 zi^2+6 sum zi^2 zj^2+4 z0 sum t_i zi^3, so own-covariance may fail; pursue alternative multiplier/strong skew and exact collision optimization. No unrestricted [6,8] change.
+
+## Prior state
+Previous A107 draw9 issue comment had uniform ternary and balanced independent-product coupling; A59 now gives stronger written general uniform/weighted coupling proof. Do not duplicate.
