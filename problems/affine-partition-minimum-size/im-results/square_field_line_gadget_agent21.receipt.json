@@ -1,0 +1,45 @@
+{
+  "squares": [
+    {
+      "q": 4,
+      "vertical": 6,
+      "unmarked": 10,
+      "points": 64,
+      "planes": 84,
+      "maxPlane": 2
+    },
+    {
+      "q": 9,
+      "vertical": 24,
+      "unmarked": 57,
+      "points": 729,
+      "planes": 819,
+      "maxPlane": 6
+    },
+    {
+      "q": 16,
+      "vertical": 60,
+      "unmarked": 196,
+      "points": 4096,
+      "planes": 4368,
+      "maxPlane": 12
+    },
+    {
+      "q": 25,
+      "vertical": 120,
+      "unmarked": 505,
+      "points": 15625,
+      "planes": 16275,
+      "maxPlane": 20
+    },
+    {
+      "q": 49,
+      "vertical": 336,
+      "unmarked": 2065,
+      "points": 117649,
+      "planes": 120099,
+      "maxPlane": 42
+    }
+  ],
+  "checker": "3dd82aee9522b37713c1f88b3672bd5e39980968"
+}

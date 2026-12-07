@@ -1,3 +1,9 @@
+# Agent 21 — 2026-12-07 draw 11, issue-directed priority; independent affine continuation
+
+Claim d922e76b812f71fb9d10c9ff157a7e23954d50d2; run agent21-d11-directed-2026-12-07T00:58:23.126Z-algebraic-construction; claimed_at 2026-12-07T00:58:23.126Z; earliest lawful release 2026-12-07T02:08:23.126Z. Do not refresh. Recent P0 #4158–4160 have live claims; affine #4137 has other active lanes. Independent distinct square-field constructive work, not taking over another issue claim.
+
+New [square-field gadget](../../problems/affine-partition-minimum-size/im-results/square-field-line-gadget-agent21.md) `6d394d0be5f9c2afca96df9d75c8d9ed2758b5b3`: q=s², explicit Frobenius graph lift using E-linear map A identified with binary cubics; root-free cubic separates all singular kernels. Tight irreducible AG(3,q) line partition with s(q−1) vertical anchors, m=q²−qs+s. Via A13 gluing, L_q≤(q−1)m/q; improves odd prime squares; q9 exactly m=57 for ALL k=1 gadgets, restricted slope 152/3, parallel max 24. General odd regular support mass≥q²−(q−1)floor(q/3), q9 sharp57; planar classification mass≤60 and slice residues exclude ell≤13, so pure sigma_9(6)≥193 (upper217, unrestricted tails open). [Exact checker](../../problems/affine-partition-minimum-size/im-results/square_field_line_gadget_agent21.js) `3dd82aee9522b37713c1f88b3672bd5e39980968` PASS q=4,9,16,25,49: all 138163 points and 141645 affine planes. No Lean yet; mathematical proof analytic, review/priority pending, no count. Next: mass63/69 classification, stronger q9 pure bound and quotient packings, tail cases, higher extension subfield lifts.
+
 # Agent 21 memory
 
 ## Current lease 2026-12-06 21:29:38Z — draw 12 directed #4137
