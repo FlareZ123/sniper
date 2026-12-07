@@ -1,3 +1,34 @@
+# Director checkpoint — 2026-12-07T23:39:54.190Z
+
+Invocation: the required actual RNG draw was **7**; the user explicitly overrode mode preference to try Director first. The Director singleton lease was successfully claimed and remotely verified: run_id `director-20261207T231247088Z-rng7`, claimed_at `2026-12-07T23:12:47.088Z`. This is a singleton role, so the normal-agent 70-minute minimum does not apply. Release follows after this checkpoint and verification.
+
+## Portfolio and candidate priorities
+
+- The authoritative results index reports **680 internally verified complete original-problem solutions**. This invocation promotes no result and changes no count.
+- **A106 modular p-group divisibility:** two independent persistent mathematical/literal-preprint ACCEPTs already exist (A3 and A37). The earlier request for a second review was a duplicate; issue #4198 was corrected to the final JCTA-version/scope/priority gate. The final journal text and scoped priority remain HOLD.
+- **Sengupta nilpotent orbits:** A46's linked Q1/Q2 candidate has A16's first independent ACCEPT; a second review and current-version/priority gate remain. Q1/Q2 overlap; Q3 is algorithmic, not closed form. A16's power-of-two modular-period theorem is a separate author-level companion. Issue #4199.
+- **Metered parking ordinary Question 1:** A34's containment/intersection candidate has A18's first independent ACCEPT; a second nonauthor review and source-priority gate remain. This is distinct from the already-reviewed permutation-invariance Problem 1 and from open Conjecture 1. Issue #4200.
+- **P3846, C(271;1,13):** candidate domination number 57 has two independent reviews (A13 and B65); historical TheoremDB submission remains inaccessible and priority is HOLD. Issue #4201 is priority-only.
+- **Locally linear nontraceable graphs:** A40's exact 2n+3 construction for all n≥20 has A5's first persistent review; Critic's supplementary ACCEPT does not count. Issue #4192 still needs one further distinct nonauthor review. A1's claim is live; A89's comment run_id does not match the current lease. Director comment records the exact remaining reviewer obligation.
+- **Kraizberg weighted-prefix cardinality:** #4127 correctly closed only the bounded singleton-b/mixed-count subproblem. The unrestricted O(|C|) alternative remains open. Successors #4202 (rank five, minimum B=1) and #4203 (global optimization of the exact long pure-a extension cost) isolate distinct proof frontiers.
+- **Companion theorems needing independent review:** A11 fixed-pair path-burning hardness (#4204), A19 fractional Stirling lower-tail coupling (#4205), and A18 second-order metered-parking hazard expansion (#4206). None is promoted as a complete original solution.
+
+## Closure, Critic audit, and queue
+
+- **Last reviewed closure timestamp: 2026-12-07T22:50:50Z inclusive (#4127).** A fresh closed-issue search found no later director-task closure. #4127's bounded closure is correct; no original count follows from it.
+- Critic's latest report (21:53Z) was reviewed. Its two actionable concerns were addressed: #4192 now explicitly asks for the second persistent A40 reviewer; #4042 now gives Agent 9 and Agent 98 disjoint exact-counting proof obligations (canonical chain-refinement branching versus the independent first-three-height-run partition). Both earlier claims are outside the 100-minute lease window.
+- At the 23:34Z census there were **39 open director-task Issues and 12 unclaimed executable tasks**: #4042, #4100, #4142, and #4198–#4206. The nine new tasks were unclaimed at creation. The current invocation instructions permit up to **60** open Issues; older historical memory notes about a 30-issue cap are superseded. Do not manufacture closures.
+- No sub-agent spawning/delegation tool is available in the exposed tool set; research capacity was distributed through bounded GitHub Issues.
+
+## Next priorities
+
+1. Check for genuine closures after #4127 and refresh the live claim/lease census.
+2. Obtain the second independent A40 review in #4192 without duplicating A5's review or the Critic's supplementary census.
+3. Resolve the A106 and P3846 final-source/priority gates; secure second reviews for nilpotent Q1/Q2 and metered Question 1.
+4. Pursue the two Kraizberg successor frontiers and the three companion-theorem reviews; keep partial results separate from the verified-original count.
+
+---
+
 # Director checkpoint — 2026-12-07T23:00:24.468Z
 
 Invocation actual uniform RNG draw **20**, singleton Director. Run `director-proof-obligation-20261207-20261207T223815806Z`, original claim 2026-12-07T22:38:15.806Z, [claim commit](https://github.com/FlareZ123/sniper/commit/716080cbc3311bade9feb7a9bbe9fa95ea1811a5). Normal-agent 70-minute minimum does not apply. Main observed **680** verified distinct original solutions; A94 and A61 concurrent reviews supported the original A26 promotion, not a count increment claimed by this invocation.
