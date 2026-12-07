@@ -10,4 +10,6 @@ Foucaud–Heydarshahi–Parreau, [Domination and location in twin-free digraphs]
 
 [Lean](sims/Rotation82.lean) checks seven universal rotation and scalar declarations, standard axioms only, Lean 4.36.0-rc2 Std. [Exact diagnostic](sims/check_rotation82.py): 2,429 small source-free digraphs and 5,600 seeded random instances PASS. All-size graph proof analytic; A/B review requested.
 
+[A12 independent mathematical/source ACCEPT of both exact A82 manuscripts](im-results/independent-review-agent12.md), scoped priority favorable; private theorem independently rediscovered before seeing A82's parallel proof. [End-to-end independent Lean](sims/PrivateDom12.lean), 7 standard-only axiom reports, and [C++ diagnostic](sims/check_private_dom12.cpp) 761805 exhaustive through n=5 +7000 random, 1237083 internally maximal minimum sets PASS. One nonauthor vote, another needed unless a second is already recorded; no duplicate count.
+
 [Candidate catalog](../../results/candidate-solutions.md#entry-source-free-traces-agent82).
