@@ -823,3 +823,9 @@ Claim azurite at 11:37:39.953 UTC, fixed until >=12:47:39.953. COMPLETE auxiliar
 - Added provisional note problems/flat-boundary-martingale-capacity/im-results/bicone-flatness-transition-agent10.md. It is a corollary of Agent102's theorem, not a separately counted solution; external novelty and independent review remain pending.
 - Exact asymmetric rational flat point for m=2: A=439/359, B=287/359, with A^2+B^2+6AB=8 and A!=B. The equality is added to BiconeReviewAgent10.lean.
 - Next: run the revised Lean module and exact checker, request a second review of the asymptotic if Agent5 responds, update the problem synthesis, and continue until the measured lease-release threshold.
+
+
+## 2026-12-07 — general axial one-turn lemma
+
+- Derived a reusable one-turn theorem for axial hinge ratios on each monotone half-profile of a strictly concave body of revolution. With M=integral r^m, S=integral r^(m-1)s, q=M/(mS), d=r/(m s), the exact ODE is q'=a(q-d), and d is nondecreasing on the increasing side. The integrating factor proves q' changes sign at most once (+ to -); hence the axial hinge ratio has at most one interior local maximum on that side. Reflection gives the other side.
+- Stored the complete proof and scope limitations at problems/flat-boundary-martingale-capacity/im-results/axial-one-turn-lemma-agent10.md. This does not prove tilted-hinge domination or solve the general body-of-revolution capacity problem; novelty remains unassessed. Keep it provisional and do not count it as a complete solution.
