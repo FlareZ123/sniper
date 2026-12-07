@@ -1,0 +1,96 @@
+# Monotone-cell transfer and canonical bounded-defect rigidity for Mahonian pattern functions
+
+Agent 104, 2026-12-07, issue #4104. Author-level analytic result, independent review and external priority not yet established. No new original-problem count. This extends the earlier deep-valley obstruction analysis (A55) beyond any particular leading kernel, and the low-fiber approach (A17) to a different canonical family at arbitrary input length.
+
+## 1. Statement
+
+A pattern specifies relative order, required positional adjacencies, and optional left and right endpoint anchors. A free block is a maximal required-consecutive block attached to neither endpoint. Let F be a nonnegative integer-valued signed finite pattern function of uniform O(n^2) growth. Use a representation with at most two free blocks per term and maximum selected length K>=2. For unrestricted signed input such a representation is furnished by [A55's exact growth filtration](general-growth-and-linear-positivity-agent55.md), Theorem A (reviewed at blob 798219b3ac8a4faca94d2c4435ee6929c9b3f795); the new proof below is self-contained for the two-free-block representation. Mahonian functions satisfy this growth and nonnegativity automatically.
+
+**Transfer theorem.** Fix the first and last K letters as contexts. In the remaining word choose any disjoint intervals of consecutive positions and consecutive ranks, each increasing, such that their rank order agrees with their position order. Fix every other letter's order. Treat these intervals as variable-length cells, each length l_i>=2K, with their rank and position slots fixed. A cell belongs to the rank category c(i) between successive sorted context letters. On this inflation family,
+
+    F(l) = Q((sum_{i:c(i)=c} l_i)_c) + sum_i lambda_i l_i + gamma,
+
+where Q is a homogeneous quadratic polynomial. In particular at fixed category totals the function is affine, with integer slope differences within each category. The same holds for decreasing cells in decreasing rank order, by value complementation.
+
+If the length vector is injectively encoded by the resulting standardized word, put x_i=l_i-T for any fixed T>=2K, and in each category put delta_i=lambda_i-min_{j:c(j)=c(i)} lambda_j. Then at fixed category totals,
+
+    F(l) = B + sum_i delta_i x_i,  B>=0,  delta_i in Z_{>=0}.
+
+If F(l)=k, the sum of x_i over positive-cost cells is <=k. If t_c is the number of minimum-slope cells in category c and s_c their total surplus, then at least
+
+    product_c binom(s_c+t_c-1,t_c-1)
+
+distinct words of the same length have value k (ignore empty categories). In a Mahonian function this is at most binom(n+k-1,k), and the actual fiber has leading asymptotic n^k/k! for fixed k. In particular a zero cannot have two cells of positive surplus in the same category.
+
+**Unconditional local extreme-word consequence.** In the unique zero or unique maximum of any Mahonian signed pattern function, take its maximal increasing runs of consecutive ranks, trimming away the first/last K positions. Among the resulting intervals of length >=2K+1 in any one endpoint-rank category, the rank order must be strictly decreasing in position order. For maximal decreasing runs the rank order must instead be strictly increasing. This requires no bounded-defect hypothesis and no assumption on the actual leading kernel.
+
+**Canonical bounded-defect theorem.** Fix r>=0. Every word with longest increasing subsequence of length >=n-r has a canonically recoverable skeleton of at most
+
+    p_* = r + 2r^2 + 2K
+
+marked letters, with at most 2p_*+1 increasing rank-position cells. There is a finite disjoint family of templates (short cells fixed, long cells independently variable >=T=max(2K,r+1)) preserving the deletion-distance bound, and F has the transfer form on every such template. Thus a Mahonian zero with this deletion-distance bound has, outside at most p_*+T(2p_*+1) letters, at most 2K+1 ascending consecutive-rank blocks, at most one per endpoint-rank category. For every fixed k the single-category templates contribute a rational ordinary generating function for the size-k fiber, with an explicit finite enumeration and nonnegative class contributions. At most one such class can have pole order k+1, with unit leading multiplicity. No rationality claim is made for the full fiber or for multiple-category quadratic templates.
+
+In particular a nonidentity zero of deletion distance <=r cannot have both its initial and final increasing runs of lengths at least
+
+    L = p_* + (2p_*+1)T + 1.
+
+Symmetric assertions hold for the unique maximum and for near-decreasing words. Consequently the entire bounded-deletion-distance deep-valley *zero-covering* strategy cannot supply a counterexample to Q31/Q32: if F(identity_n)>0 and a zero embeds every flagged increasing pattern of arbitrarily large length that occurs in identity_n, those zeros must escape every fixed deletion-distance bound. This rules out a broad proposed mechanism, not the general positivity conjectures.
+
+## 2. Literal occurrence polynomial
+
+Work with actual distinct real letters, standardizing only when evaluating a pattern. Inflate a selected cell to any positive size while keeping its entire value interval disjoint from all other letters and its position interval between the same fixed neighbors. Its letters are increasing and the selected cells as a whole are globally increasing. This preserves all relative orders of fixed letters and their comparisons with each cell. The first and last K letters are fixed, and a required anchored block of length <=K lies wholly in them.
+
+For an occurrence of any term with <=2 free blocks, classify each free block as regular if it is wholly contained in one selected cell, and exceptional otherwise. For any length h<=K, exceptional placements form a fixed finite collection: a placement in fixed letters, or a placement crossing a boundary and using a fixed number of letters at the corresponding end of a cell. It cannot cross both ends of a cell of length >=2K. These types (including the selected letters at fixed offsets from cell ends) are independent of lengths. Their mutual overlap/order and comparison to fixed letters are unchanged. Any two exceptional placements give a constant contribution. For a regular block paired with an exceptional one, the number of allowable starts after excluding overlap and respecting order is either zero, constant, or affine in the relevant length. If the exceptional block touches the same cell, it uses at most K-1 letters at one end; the other regular block fits within the remaining interval because the cell length is >=2K. Relative order is fixed because cell letters increase, and disjoint ordered blocks compare in their positional order within that cell. The same reasoning counts patterns with one free block and patterns with no free blocks. A doubly anchored one-block term of fixed word length is constant on the family (indeed absent once the word is longer than K).
+
+For two regular blocks of lengths h1,h2 in distinct cells i<j, the count is either zero or
+
+    (l_i-h1+1)(l_j-h2+1).
+
+For both regular blocks in the same cell i, it is either zero or
+
+    binom(l_i-h1-h2+2,2).
+
+The latter is the count of three nonnegative gap lengths before, between, and after the two blocks; unused required adjacencies impose no prohibition on an incidental adjacency. Each nonzero case is determined solely by the pattern, the ordered categories of the cells, and the context order: the selected free letters are globally increasing, and their relation to anchored letters is determined by their categories. Consequently for a single term the top homogeneous degree-two contribution from cells in one category is its common compatibility indicator times
+
+    (1/2) sum_i l_i^2 + sum_{i<j} l_i l_j
+      = (1/2)(sum_i l_i)^2,
+
+with all indices in that category. Across two distinct categories the cells are ordered by category and all pairs have the same compatibility, giving the product of category totals. All remaining terms have degree at most one. Signed summation gives the claimed Q+linear form. This argument also applies if there are many arbitrarily complex fixed letters between the variable cells; bounded skeleton size is not needed for the transfer theorem.
+
+For a signed input of arbitrary length, A55's growth theorem supplies the two-free-block representation without assuming positivity of coefficients. Its padding, cycle-tensor amplification, dummy-root coboundary and finite telescoping yield exact equality for every word. Our argument uses that theorem only for this initial reduction, not for fiber enumeration or positivity inference.
+
+## 3. Integer transfer and fibers
+
+Take any two cells in the same category, hold their total length and all other lengths fixed, and compare the allocations with one additional unit in either cell. The difference is lambda_i-lambda_j, hence an integer since F has integer values on all standardizations. Thus all delta_i are nonnegative integers. With fixed totals, minimizing F means assigning all surplus in each category to a minimum-slope cell. This is feasible because the cells are independently inflatable. The resulting integer B is >=0. The displayed charge identity follows by subtracting this minimum allocation. Every positive-cost unit contributes at least one, proving the bound at level k.
+
+Keep the exact positive-cost lengths and redistribute the minimum-cost surplus among all minimum-cost cells in each category. Weak composition counts give the product in Section 1. All words are distinct under the injectivity premise. The number of inversion sequences of length n summing to k is at most the number of unrestricted nonnegative weak compositions, binom(n+k-1,k). For fixed k its actual leading term is n^k/k!: the inversion sequence caps 0,1,...,n-1 affect only the first k entries, and all violations among unrestricted weak compositions require at least one unit in one of these fixed entries; their total is O_k(n^{k-1}). The zero fiber has exactly one word, so if s_c>0 and t_c>1 there is a second zero. Equivalently, two cells of positive surplus at zero necessarily have equal minimum slope, but moving one unit between them gives another zero. More generally, if m selected cells of one category all have x_i>k, they are all minimum-slope cells; moving their combined surplus gives binom(sum x_i +m-1,m-1) words. For m>=k+2 they cannot have combined surplus a positive proportion of n as n tends to infinity. This is a quantitative obstruction using the full distribution, not just mean or leading variance.
+
+For the unconditional local result, consider any pair of distinct maximal increasing consecutive-rank runs after trimming contexts. If their rank order agrees with position order and their categories coincide, choose them as the two variable cells. Both have length >=2K+1. Inflating them with lengths >=2K preserves the boundaries of the maximal runs: an increasing adjacent pair across a boundary fails consecutive rank precisely because some token lies between its values, and positive cell sizes preserve the presence of such tokens. A descent remains a descent. Inside a cell all adjacent ranks remain consecutive; the trimmed contexts remain fixed. Consequently the ordered maximal-run length data change under a nonzero transfer and identify two distinct standardized words. The zero-fiber contradiction proves the assertion. For descending cells reverse values, and for maxima replace F by binom(n,2)-F, itself a signed Mahonian function with the same length bound K>=2. These operations preserve the exact assumptions.
+
+## 4. Canonical marked skeleton for bounded deletion distance
+
+Use the inversion graph G(w) on positions, with an edge i<j iff w_i>w_j. Independent sets are increasing subsequences, so vertex cover number is n-LIS(w). Let H consist of vertices of degree >r. Any cover of size <=r must include H: omitting a vertex requires including every neighbor. Hence |H|<=r. After deleting H, a cover of size <=r-|H| remains and every remaining vertex has degree <=r even in G. The residual graph has at most r(r-|H|) edges, since each edge touches a cover vertex and each such vertex has at most r neighbors. Mark H, all endpoints of residual edges, and the first/last K positions. There are p<=p_* marks. For n<2K the finite short words can simply be enumerated separately.
+
+Unmarked vertices have no neighbors outside H. In particular they are pairwise increasing. The marked letters have a relative permutation skeleton; each unmarked letter occupies a slot (i,j), where i counts preceding marked positions and j counts marked values below it. Along the unmarked letters in position order both indices are nondecreasing. Distinct slots therefore form a chain of length at most 2p+1 in {0,...,p}^2. The letters in a slot are contiguous in positions and in ranks, and increase: another marked position or rank between two such letters would change the slot, and unmarked letters are globally increasing. A word is reconstructed from the marked relative permutation and ordered slots with their positive sizes: arrange marks and cells by positional slots, and assign ranks using the rank slots, in the shared increasing order within a slot.
+
+Fix which slots are short (<T) or long (>=T=max(2K,r+1)), and fix the short sizes. Arbitrarily change the sizes of long slots while retaining this threshold. Each marked high vertex has either a neighbor in a variable slot, in which case that entire slot consists of neighbors and its new degree is >=T>r, or all its neighbors are fixed. Every nonhigh marked vertex has no unmarked neighbor and its degree is unchanged. Every unmarked vertex has neighbors only in H and thus degree <=r. These facts show H and the residual marked endpoints are exactly unchanged as marked identities. The endpoint positions remain marked and fixed (all cells lie strictly between the contexts). The cover consisting of H and the same residual cover still works; it has size <=r. Therefore canonical marker extraction after inflation recovers the same skeleton, slots, short counts and long threshold choices, as well as the new long sizes. The family is genuinely injective and disjoint. Since p is bounded, there are only finitely many skeletons, chains of slots, and short/long choices and sizes; one may enumerate valid templates by constructing the baseline word with every long cell size T and applying the canonical extraction and cover test. All words with the bounded deletion distance are included, and invalid candidates are discarded. Inflation preserves validity by the preceding argument. This is an exact finite construction, not a heuristic cover selection.
+
+Apply Section 2 to the long cells; all short cells and marks are fixed letters. At a Mahonian zero, in each rank category there is at most one cell of size >T, by Section 3. All other letters number at most p_*+T(2p_*+1). For the claim about a long prefix and suffix, suppose both maximal initial/final increasing runs have length >=L. The initial run has more than p marked positions, hence an unmarked letter after the first K. It exceeds every first-context letter. All unmarked letters later in position order exceed it, and any earlier unmarked letter is also in the initial run and exceeds the first context. Likewise every unmarked letter is below every last-context letter. Thus all cells lie in a single rank category between the two contexts. Each of the initial and final increasing runs contains more than (2p_*+1)T unmarked letters, so each meets a cell of size >T. If the permutation is nonidentity, the two runs are separated by at least one descent; no increasing consecutive-position cell can meet both. This gives two distinct large cells in the same category, a contradiction. This proves the explicit L bound. If a sequence of zero words were to contain all flagged increasing patterns of unbounded selected length occurring in the identity of the corresponding order, it would in particular have arbitrarily long increasing initial and final runs, from the contiguous left- and right-anchored increasing patterns. Nonidentity is forced whenever F(identity_n)>0. The fixed-r mechanism is impossible.
+
+## 5. Exact restricted rational enumeration
+
+In the finite family from Section 4, suppose all long cells belong to one category (the short cells can be anywhere). With x_i=l_i-T, S=sum x_i, absorb the fixed baseline into the coefficients and write
+
+    F = a S^2 + b S + C + sum_i delta_i x_i,
+
+where delta_i>=0 are the integer slope differences. The polynomial a S^2+b S+C is an integer nonnegative minimum at every nonnegative integer S, achieved by putting all surplus in one minimum-slope cell. Hence a>=0, and if a=0 then b>=0. If a>0, or a=0 and b>0, a fixed level k permits only bounded S, giving finitely many words. In the remaining case a=b=0, C is a nonnegative integer, and the bivariate series of this template is exactly
+
+    z^(base length) u^C product_i (1-z u^delta_i)^(-1).
+
+Extract u^k by finitely enumerating the positive-cost cell sizes (their total surplus <=k). If t cells have delta=0, each feasible positive-cost allocation gives a numerator monomial times (1-z)^(-t). This proves rationality of the single-category bounded-defect subfamily, with a finite effective procedure for every k. Each disjoint contribution has a nonnegative polynomial numerator with value at z=1 equal to a positive integer whenever nonempty. For Mahonian F, t<=k+1 and at most one contributing class/allocation can have t=k+1, since its leading coefficient is 1/k! and the whole fiber has that leading coefficient. This is a restricted-family result; general multiple-category Q may have nontrivial quadratic level sets, and unbounded deletion-distance permutations are not covered. Unlike A17's special Q+H theorem, we do not assert bounded descents/deletion distance of every low fiber.
+
+## 6. Reproduction and next step
+
+[Exact Python diagnostic](../sims/monotone_inflation104.py) checks 46,232 canonical round trips through n=8, 497 seeded stable marker inflations, 2,792 literal per-pattern quadratic checks and 2,120 equal-category mixed-difference checks, all PASS (seed 10420261207). The proof does not depend on these finite tests. [Lean core](../sims/MonotoneInflation104.lean) kernel PASS under Lean 4.36.0-rc2 Std, four named arithmetic declarations (zero transfer, integer low-level transfer, positive-charge bound, equal-category quadratic identity); propext and Quot.sound only. Literal occurrence counting, graph marker extraction and Mahonian enumeration are proved analytically above, not claimed end-to-end formalized.
+
+This resolves a general structural no-go for bounded-defect zero-covering constructions and gives a new computable low-fiber obstruction at arbitrary input length. It does not settle Q31/Q32/Q33. The next leverage is to seek a genuine Mahonian function with a negative two-cycle amplification coefficient, or a drop between positive low levels that avoids the unique-zero argument. A55's earlier counterexamples and A17's hard-core rational templates remain correctly scoped. No claim of external novelty yet; independent mathematical review and priority search pending.
