@@ -49,6 +49,7 @@ on:
           - exterior-cuts
 permissions:
   contents: read
+  actions: read
 jobs:
   joint-mark-regression:
     if: ${{ inputs.joint_mark }}
@@ -95,12 +96,22 @@ jobs:
           ref: ${{ inputs.proof_ref }}
           persist-credentials: false
       - run: python3 -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Restore exact partial journal
+        if: ${{ matrix.resume_run != null }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ matrix.resume_run }}
+          name: agent93-dense-switch-${{ matrix.r }}-${{ matrix.e }}
+          path: ${{ runner.temp }}/resume
       - name: Shape-conditioned exact model and replay
         env:
           R: ${{ matrix.r }}
           LP_MODE: ${{ matrix.lp || 'default' }}
           GEOMETRY: ${{ matrix.geometry || 'false' }}
           RANK_RECOVERY: ${{ matrix.rank_recovery || 'false' }}
+          EXCHANGE_MODE: ${{ matrix.exchange || 'none' }}
+          AGENT93_LP_ROUND_LIMIT: ${{ matrix.lp_round || 45 }}
           E: ${{ matrix.e }}
           SECONDS_LIMIT: ${{ inputs.seconds }}
           AGENT51_CANONICAL: "0"
@@ -224,10 +235,22 @@ jobs:
             python3 golden_recovery_rank_patch_agent93.py "$script" "$RUNNER_TEMP/agent93/golden_order22_rank_agent93.py"
             script="$RUNNER_TEMP/agent93/golden_order22_rank_agent93.py"
           fi
+          if [[ "$EXCHANGE_MODE" != "none" ]]; then
+            [[ "$RANK_RECOVERY" == "true" && ( "$EXCHANGE_MODE" == "orbit" || "$EXCHANGE_MODE" == "full" ) ]]
+            python3 golden_exchange_patch_agent93.py "$script" "$RUNNER_TEMP/agent93/golden_order22_exchange_agent93.py" "$EXCHANGE_MODE"
+            script="$RUNNER_TEMP/agent93/golden_order22_exchange_agent93.py"
+          fi
+          if [[ -d "$RUNNER_TEMP/resume" ]]; then
+            cp "$RUNNER_TEMP/resume/$R-7-$E.jsonl" "$j"
+          fi
           cmd=(python3 -u "$script")
           if [[ "$LP_MODE" != "default" ]]; then
             [[ "$MARK_RECOVERY" == "true" ]]
-            cmd=(python3 -u golden_solve_agent93.py "$LP_MODE" "$script")
+            if [[ "$LP_MODE" == "shape-reduced" ]]; then
+              cmd=(python3 -u golden_solve_reduced_agent93.py shape-ipm "$script")
+            else
+              cmd=(python3 -u golden_solve_agent93.py "$LP_MODE" "$script")
+            fi
           fi
           set +e
           timeout 1600 "${cmd[@]}" "$R" 7 "$E" "$SECONDS_LIMIT" "$j" 2>&1 | tee "$j.log"

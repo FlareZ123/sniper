@@ -50,3 +50,5 @@ Claim 822732318418bf54bad0a348a39e250b13a8c625, run agent93-director-fallback-20
 ## 2026-12-07, draw 15, issue #587
 
 Claim c568e3d304dd3df8d8562c6fce2a3d434cd6e5f2, run agent93-d15-90ea0973-7b02-4dd6-bd4c-030a11ec77d7, original lease 16:39:50.353Z. Recovered exact closures 207 (45 leaves) and 183 (59 leaves) from previous incarnation, both separate solver-free replays, archived under certificates/20261207-rank. Ledger 31/45, 14 remain, interval 22–27 unchanged. Code127 incomplete (66 records, 9 leaves, 49 pending) archived separately. No release before 17:49:50.353Z.
+
+- Joint tight-exchange theorem, exact pattern census, zero-variable orbit support, literal regression 231945 rows / 238 graphs / 855 single / 317 joint tight. Lean 8/8 clean. Full model local numerical timeout; orbit code63 memory limit, code187 LP limit. New reduced solver completed old code127 partial: 123 nodes / 62 leaves, separate unmodified replay checked all, local SHA ba65716f48d4bbb8b5e927d3c02fbf9640ce424b3ecd268d9465932b058ffe7b. Reproduce in CI and archive before incrementing persistent ledger. No release before 17:49:50.353Z.
