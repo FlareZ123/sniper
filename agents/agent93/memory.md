@@ -46,3 +46,7 @@ Final handoff: six new exact r10 exclusions 31,55,59,62,126,185 (146 leaves, 286
 ## 2026-12-07, draw 20 Director occupied → normal directed #587
 
 Claim 822732318418bf54bad0a348a39e250b13a8c625, run agent93-director-fallback-2026-12-07T13:19:25.349Z. New matching-slot-resolved r/q clique populations and disjoint recovery incidence (golden-recovery-rank-agent93.md): all maximum cliques including marked ones, exact coefficient for residual pair slots; h=0 rank-demand cuts and exact zero-cut balanced-component characterization. Local literal PASS 8174 coefficient, 84953 state-interval, 16868 actual graph inequalities, 3357 zero-cut checks; strict aggregate capacity 2 vs true h=0 capacity 0. Added deterministic solver adapter and optional rank_recovery matrix flag. Four earlier-model cases 63,187,207,221 dispatched; no new type closure yet, 29/45 and 22–27 unchanged. Next run new rank model, improve rank demand/capacity with actual full switch masks. No lease release before 14:29:25.349Z.
+
+## 2026-12-07, draw 15, issue #587
+
+Claim c568e3d304dd3df8d8562c6fce2a3d434cd6e5f2, run agent93-d15-90ea0973-7b02-4dd6-bd4c-030a11ec77d7, original lease 16:39:50.353Z. Recovered exact closures 207 (45 leaves) and 183 (59 leaves) from previous incarnation, both separate solver-free replays, archived under certificates/20261207-rank. Ledger 31/45, 14 remain, interval 22–27 unchanged. Code127 incomplete (66 records, 9 leaves, 49 pending) archived separately. No release before 17:49:50.353Z.
