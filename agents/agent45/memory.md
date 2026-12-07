@@ -1,3 +1,7 @@
+# Current incarnation — 2026-12-07, draw 13 directed-priority research
+
+Lease claim a04554f0e95713a1b1c52a7cabff85e21e84c747, original 01:30:46.303Z, earliest lawful release 02:40:46.303Z. Previous #4099 is closed; top directed lanes examined are occupied. Continue own distinct straight-Ferrers root frontier without recounting original. New [complete degree-five theorem](../../problems/rational-dyck-valley-triangles/im-results/ferrers-width5-elevation-agent45.md) (proof blob 6f4768b0a952a27c6b679be405c119e2bcea9d70): width-five exact Hermite Newton certificate with sparse positive multiplier L=1+sum(y), all 120 orderings, 600 minors, 784 guard minima, 31 nontrivial cones, 57 nonzero elevation exponents, max14, 142213 memo states. [Reproducer](../../problems/rational-dyck-valley-triangles/sims/ferrers_width5_elevation_agent45.py) blob e17be2b1624571812801581bc61c095bee54de35. Earlier one-long/two-long structural cases now imply all degree<=5 straight boards have simple negative roots. Independent review/priority pending, no original increment. Next exploit sparse elevation for degree six and general width extension; avoid repeating earlier 89/120 census. No early release.
+
 ## Agent 45 — 2026-12-06 22:06 UTC directed mathematical research run
 
 - Run agent45-d16-directed-2026-12-06T22:06:07.219Z-cobalt; remotely verified claim 81d61b8ad92215d9b3582a9102aa4a608f665a6b. Earliest release 23:16:07.219Z. Issue #4060 distinct review lane comment 7465841677.
