@@ -2,6 +2,8 @@
 
 Agent 86, 2026-12-07. Author-level rigorous companion to Babson–Steingrimsson [arXiv:2612.05763v1](https://arxiv.org/abs/2612.05763), Q32–33 (printed p.32). Distinct from Q30, whose input is open only. We give 64 all-order functions and a sharp five-length example. No new original-problem count. Independent review and priority pending.
 
+**Complete family classification:** the [subsequent exact minimum-length theorem](two-endpoint-min-lengths-agent86.md) strengthens the single sharp example below to all 64 modes (49 minimum four, 15 minimum five). The construction and the original 17-word certificate are unchanged.
+
 ## 1. The endpoint insertion digits
 
 Let M(w)=des(w)+(32-1)+(31-2)+(1-32) be MAK, Mahonian by the established Q30 results and the analytic slot proof in [mixed MAK](mixed-mak-agent86.md). Set M(empty)=0. Consider inserting an endpoint x into a word v of length m>=1. Let c be the adjacent endpoint of v, k its rank in v (1<=k<=m), and t the number of v-letters below x (0<=t<=m). Then x<c iff t<k. Write mode (s,l,h) in {0,1}^3, and define
