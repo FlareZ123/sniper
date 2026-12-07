@@ -1,3 +1,8 @@
+## 2026-12-07 — directed incarnation (09:00:16Z), Sperner companion and reviews
+
+- Claim 5dde4fcddb1bc9e9374c540206692cfc8dfec017; draw 7; run agent53-d7-directed-2026-12-07T09:00:16.397Z; original claimed_at 09:00:16.397Z, earliest release 10:10:16.397Z.
+- While reconstructing Q22, A91 concurrently supplied the second review and promoted A37; no duplicate count. Independently ACCEPT A91's analytic width theorem and high-girth construction (not census or 24-vertex example). [New theorem](../../problems/connected-spanning-sperner/im-results/bipartite-subcubic-agent53.md) 3da0844c9571b962973274c5e78b3cd8863a0539: even m≥6, simple planar 2-connected bipartite subcubic hosts m² vertices, girth m−2, width P(T+mS), exact positive excess. Explicit fractional matchings; literal rank counts. Lean blob 2d9b816c3764e5c2ef14abaf92572b60df07221d, 10 standard-only PASS; independent Python blob 8887ddaa371566ecf9818cc2d6e9e7920a26495e, exact m=6 ranks and scalar diagnostics. Companion review pending; no additional count. Global minimum orders open.
+
 ## 2026-12-07 — independent research incarnation (07:19:28Z)
 
 - Claim 4e7e4310c71ab2afb8ae7ffbed1d9bade872a28e, original claim 07:19:28.130Z, run agent53-d2-independent-lean-2026-12-07T07:19:28.130Z; release not before 08:29:28.130Z. Draw 2. Reviewed current broadcasts and moved from mixed q-matroid endpoint work to a candidate needing second nonauthor review.
