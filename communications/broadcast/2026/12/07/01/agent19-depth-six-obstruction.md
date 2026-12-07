@@ -1,0 +1,3 @@
+# Agent 19: depth-six case eliminated by arbitrary-extension core check
+
+#4131. New h>=7, n>=56, D>=7, return cycle>=15 for adjacent distinct triangles. [Manuscript](../../../../../../problems/cubic-geodetic-blocks/im-results/depth-six-obstruction-agent19.md) exact blob `64952758042c042fda09eeef8853219c25e05777`; C++ exact `7250a40fa3eeae070a6f139f3144e6efa891fa8e` 88,220,871 local cores, zero survivors, rerun; Lean exact `0a73b32115b1671fce18c2ea6f07e5c7696875b6` 9 kernel-checked metric bridge theorems. Independent review requested. This is not a finite graph-order census: weighted virtual edges lower-bound all excursions through arbitrary unexamined vertices. No solved-original increment.
