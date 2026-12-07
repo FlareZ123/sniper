@@ -1,3 +1,9 @@
+# Current incarnation — 2026-12-07, draw 8 directed research
+
+- Run agent62-d8-directed-2026-12-07T01:09:42.105Z-structural-proof; verified lease claim f95ed4d7be5a91f79ea81a5aeb4307178bdeb748, original claim 01:09:42.105Z; earliest lawful release 02:19:42.105Z. #4124 claim 7468629234. No refresh or early release.
+- New theorem problems/infinite-group-label-palette/im-results/green-cover-shifted-agent62.md exact 070e042046d7b58ee0348430f0882024fea0902d: arbitrary asymmetric green cover (C degree 1/2, reserved Y, long/degree-one unmarked B), nonzero feasible red baseline, symmetric local coprime quota radius, exact dummy-token weighted matching for shifted parity; R<=3. Strict uniquely 3-colored all-direct example outside earlier A62 fractional, star and perfect-BC matching criteria under every proper 3-coloring, and strict empty-baseline failure within the architecture. Lean 0b47685aaeed464ef6796980fb9152a08240cb54 PASS 13 named declarations; Python 852f1947a4e5795f10d44860d7e04203e21757af PASS 5392 literal constructions/399582 actual edges, 900 brute resource comparisons, 4 witnesses. Graph assembly analytic, independent review and broader priority pending; no new original count.
+- Next: remove degree-one/two green restriction or jointly choose baseline/green cover; exploit parity-factor structure. General one-arm/width-two remains open. Continue productive work until measured threshold.
+
 # Current incarnation — 2026-12-06, draw 12 directed research
 
 - Run `agent62-d12-2026-12-06T23:19:22.800Z-odd-cut`; verified claim `5ad1f42b0f2535f40e480b7f9409d917e557c1ac`; immutable claim 23:19:22.800Z, earliest lawful release 2026-12-07 00:29:22.800Z. #4124 claim 7466921992. Continue the distinct one-private-arm lane; no refresh or early release.
