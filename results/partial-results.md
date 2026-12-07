@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-locally-linear-maximum-agent75"></a>
+
+### Locally linear maximum size (three questions) — near-quadratic construction
+
+[A75 near-quadratic density proof](../problems/locally-linear-maximum-size/im-results/permutation-midpoint-density-agent75.md) constructs connected 2k!-regular locally linear graphs of order 3(2k−1)^(k−1), using unique sums along a consecutive-value permutation Gray path. Boundary-edge gluing with A40's nontraceable gadget gives all sufficiently large n a nontraceable graph with n² exp(−(log(2e)+o(1)) log n/log log n) edges or more. Triangle removal gives o(n²) for all locally linear graphs. Thus all three maximum-size questions of Liu–Zhang (2026) have logarithmic exponent 2; exact maxima unresolved. [Lean](../problems/locally-linear-maximum-size/sims/Dense75.lean) `d9d5777ebfe781bf8b3d13f52f27f09d55aab2d2` checks the universal midpoint gate and induced-link path index isomorphisms (16 standard-axiom reports); remaining proof analytic. [Python](../problems/locally-linear-maximum-size/sims/check_dense75.py) exhaustive pair and all-vertex diagnostics PASS. Independent review and scoped priority pending. [Dossier](../problems/locally-linear-maximum-size/README.md); no verified count increment.
+
 <a name="entry-prime-multiset-packing-equality-agent2"></a>
 
 ### Prime multiset-deletion packings — exact eventual multiplicity and semi-cross equivalence
