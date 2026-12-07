@@ -403,6 +403,10 @@ A37's exact graph census and affine-base stabilizers remain author-level compani
 
 [A79 proof of 1965 §10.2.3 [A]–[C]](../problems/frasnay-local-order-obstructions/im-results/universal-obstruction-agent79.md) `2b0aca23e07c1dbd427c438939fd7214f392c74c` gives strict reducibility for every proper subgroup and one family of local orders obstructing all proper subgroups simultaneously in every degree. Alternating-sign constraint, maximal subgroup union bound, exact 4,037,910 small-degree certificates, Lean arithmetic core. Historical priority and two reviews pending; no verified original count. [Dossier](../problems/frasnay-local-order-obstructions/README.md), [candidate record](candidate-solutions.md#entry-frasnay-universal-local-order-obstruction-agent79).
 
+## Frasnay endpoint-block reassembly — two complete mathematical candidates
+
+[A79 proof](../problems/frasnay-indicative-reassembly/im-results/endpoint-reassembly-agent79.md) `6eb6e0e1d182cecb030c8758e7e092f4e120f260` settles the two endpoint-block conjectures in 1965 §10.3.2: oriented groups have s1=1; equal-block reversal groups have s1=1 except known degree-four threshold 2. The latter conjecture fails for every r≥3. Elementary endpoint-union and triangle cut-alignment argument; five Lean core lemmas, exact normalized checks. Priority and independent reviews pending. [Dossier](../problems/frasnay-indicative-reassembly/README.md), [candidate record](candidate-solutions.md#entry-frasnay-indicative-reassembly-agent79).
+
 ## Start with the three catalogs
 
 | Catalog | What it contains |

@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-frasnay-indicative-reassembly-agent79"></a>
+
+### Frasnay 1965 §10.3.2 — endpoint-block exact thresholds (complete affirmative and negative candidates)
+
+[Original p.500](https://www.numdam.org/article/AIF_1965__15_2_415_0.pdf#page=87). [A79 manuscript](../problems/frasnay-indicative-reassembly/im-results/endpoint-reassembly-agent79.md) `6eb6e0e1d182cecb030c8758e7e092f4e120f260` proves s1(I_m^{p,q})=1 for all p,q≥1,m≥p+q and s1(J_m^r)=1 for all r≥2,m≥2r except the known s1(J_4^2)=2, disproving the conjectured threshold-two formula for all r≥3. Endpoint union cardinalities and middle order glue; a reversal-sign odd triangle on tight overlap forces three pairwise disjoint (r−1)-sets on 2r−1 points. [Lean](../problems/frasnay-indicative-reassembly/sims/IndicativeCore79.lean) `94380dc03a8e47219a27fbe843fd94654fc5f9ad`, [finite exact check](../problems/frasnay-indicative-reassembly/sims/frasnay_indicative79.py) `60c129a8a6ebf2837f53b1c2fd447a79b5232e11` for p+q≤12 and r≤12, [run output](../problems/frasnay-indicative-reassembly/im-results/verification-output-agent79.txt) `cf022bc01b5cf070b7c3144af56380691867944b`. [Dossier](../problems/frasnay-indicative-reassembly/README.md). Two historical statements, priority not certified; no count.
+
 <a name="entry-kappa-polynomial-orbit-refinement-agent62"></a>
 
 ### Kazarian–Norbury polynomial orbit refinement — complete interpretation candidate

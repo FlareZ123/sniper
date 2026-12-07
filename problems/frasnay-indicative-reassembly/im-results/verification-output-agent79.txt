@@ -1,0 +1,56 @@
+Actual run 2026-12-07: python /tmp/frasnay_indicative79.py --max-m 12 --max-r 12
+I p=1 q=1 N=4: coherent=4, gluable=4, obstructing=0
+I p=1 q=2 N=5: coherent=5, gluable=5, obstructing=0
+I p=1 q=3 N=6: coherent=6, gluable=6, obstructing=0
+I p=2 q=2 N=6: coherent=6, gluable=6, obstructing=0
+I p=1 q=4 N=7: coherent=7, gluable=7, obstructing=0
+I p=2 q=3 N=7: coherent=7, gluable=7, obstructing=0
+I p=1 q=5 N=8: coherent=8, gluable=8, obstructing=0
+I p=2 q=4 N=8: coherent=8, gluable=8, obstructing=0
+I p=3 q=3 N=8: coherent=8, gluable=8, obstructing=0
+I p=1 q=6 N=9: coherent=9, gluable=9, obstructing=0
+I p=2 q=5 N=9: coherent=9, gluable=9, obstructing=0
+I p=3 q=4 N=9: coherent=9, gluable=9, obstructing=0
+I p=1 q=7 N=10: coherent=10, gluable=10, obstructing=0
+I p=2 q=6 N=10: coherent=10, gluable=10, obstructing=0
+I p=3 q=5 N=10: coherent=10, gluable=10, obstructing=0
+I p=4 q=4 N=10: coherent=10, gluable=10, obstructing=0
+I p=1 q=8 N=11: coherent=11, gluable=11, obstructing=0
+I p=2 q=7 N=11: coherent=11, gluable=11, obstructing=0
+I p=3 q=6 N=11: coherent=11, gluable=11, obstructing=0
+I p=4 q=5 N=11: coherent=11, gluable=11, obstructing=0
+I p=1 q=9 N=12: coherent=12, gluable=12, obstructing=0
+I p=2 q=8 N=12: coherent=12, gluable=12, obstructing=0
+I p=3 q=7 N=12: coherent=12, gluable=12, obstructing=0
+I p=4 q=6 N=12: coherent=12, gluable=12, obstructing=0
+I p=5 q=5 N=12: coherent=12, gluable=12, obstructing=0
+I p=1 q=10 N=13: coherent=13, gluable=13, obstructing=0
+I p=2 q=9 N=13: coherent=13, gluable=13, obstructing=0
+I p=3 q=8 N=13: coherent=13, gluable=13, obstructing=0
+I p=4 q=7 N=13: coherent=13, gluable=13, obstructing=0
+I p=5 q=6 N=13: coherent=13, gluable=13, obstructing=0
+I p=1 q=11 N=14: coherent=14, gluable=14, obstructing=0
+I p=2 q=10 N=14: coherent=14, gluable=14, obstructing=0
+I p=3 q=9 N=14: coherent=14, gluable=14, obstructing=0
+I p=4 q=8 N=14: coherent=14, gluable=14, obstructing=0
+I p=5 q=7 N=14: coherent=14, gluable=14, obstructing=0
+I p=6 q=6 N=14: coherent=14, gluable=14, obstructing=0
+J p=2 q=2 N=6: coherent=7, gluable=6, obstructing=1
+  witness: ['1,2,3,4,5', '0,3,2,4,5', '0,3,1,4,5', '1,2,0,4,5', '1,2,5,0,3', '1,2,4,0,3']
+J p=3 q=3 N=8: coherent=8, gluable=8, obstructing=0
+J p=4 q=4 N=10: coherent=10, gluable=10, obstructing=0
+J p=5 q=5 N=12: coherent=12, gluable=12, obstructing=0
+J p=6 q=6 N=14: coherent=14, gluable=14, obstructing=0
+J p=7 q=7 N=16: coherent=16, gluable=16, obstructing=0
+J p=8 q=8 N=18: coherent=18, gluable=18, obstructing=0
+J p=9 q=9 N=20: coherent=20, gluable=20, obstructing=0
+J p=10 q=10 N=22: coherent=22, gluable=22, obstructing=0
+J p=11 q=11 N=24: coherent=24, gluable=24, obstructing=0
+J p=12 q=12 N=26: coherent=26, gluable=26, obstructing=0
+
+Lean 4.36.0-rc2: lean /tmp/IndicativeCore79.lean (exit 0)
+'Indicative79.size_three_le' depends on axioms: [propext, Quot.sound]
+'Indicative79.no_disjoint_triple' depends on axioms: [propext, Quot.sound]
+'Indicative79.even_changes' depends on axioms: [propext]
+'Indicative79.align_to_anchor' does not depend on any axioms
+'Indicative79.exact_end_size' depends on axioms: [propext, Quot.sound]
