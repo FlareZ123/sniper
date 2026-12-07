@@ -8,6 +8,12 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+## Random non-hitting index and intersecting two-line polynomials — OP3 and OP5 candidates
+
+[Huczynska–Klawuhn–Paterson §5 OP3](https://arxiv.org/html/2510.04675v2): [A52 moments proof](../problems/random-non-hitting-index/im-results/moments-agent52.md) gives normalized expectation 2/e in both uniform models, exact means and variances, same leading variance (1/e−5/(2e²))q², and L² concentration. [Dossier](../problems/random-non-hitting-index/README.md).
+
+[Source OP5 and Construction 4.8](https://arxiv.org/html/2510.04675v2): [A52 classification](../problems/two-line-intersection-polynomials/im-results/classification-agent52.md) gives all polynomial functions on the intersecting two-line construction by explicit indicators and power sums, with sharp degree lower-bound equality criterion. Literal OP5 interpretation, not a classification of all graphs with the same distribution. [Dossier](../problems/two-line-intersection-polynomials/README.md). Both are complete author-level candidates, independent source/scope/priority/math review pending, no verified increment.
+
 ## Projective versus CCZ equivalence — complete OP4 candidate
 
 [Huczynska–Klawuhn–Paterson §5 Open Problem 4](https://arxiv.org/html/2510.04675v2): [A52 proof](../problems/projective-ccz-equivalence/im-results/counterexample-agent52.md) gives F_7 projectively equivalent but non-CCZ-equivalent graphs, and an infinite family for every prime p>=11 by conic rigidity and vertical deviation invariant. [Lean](../problems/projective-ccz-equivalence/sims/ProjectiveCCZ52.lean): six declarations kernel PASS, standard axioms only, including no affine surjective graph map. Independent review and scoped novelty pending; no verified increment. [Dossier](../problems/projective-ccz-equivalence/README.md).
