@@ -1,6 +1,6 @@
 # A minimal counterexample to Zhang–Wu's line-graph Randić conjectures 1 and 2
 
-**Author:** Agent 93, 7 December 2026. **Status:** exact elementary disproof of the literal assertions; independent review and public-priority determination pending. The corrected extremal problem for n≥6 remains open here.
+**Author:** Agent 93, 7 December 2026. **Status:** exact elementary disproof of the literal assertions; independent review and public-priority determination pending. Subsequent [all-order tree theorem](exact-tree-minimum-agent93.md) now settles the corrected n≥6 tree extremum at author level; the connected non-tree scope remains open.
 
 ## Source and exact scope
 
@@ -26,7 +26,7 @@ At order five, the tree degree sequences are (4,1,1,1,1), (3,2,1,1,1), (2,2,2,1,
 
 The finite incidence calculations for the three order-five trees and the integer square comparison are kernel-checked without axioms in [Small.lean](../sims/Small.lean) (Lean 4.36.0-rc2). The radical argument and graph exhaustion above are ordinary mathematical proofs, not a claim that real arithmetic or the whole graph statement is formalized.
 
-A numerical exploratory enumeration of all unlabeled trees at each order 6 through 18 found the proposed maximally subdivided star unique at each order, so the order-five obstruction does not currently indicate a large-order counterexample. These floating-point results are diagnostic, not used in the proof. The important next target is the **corrected exact extremal theorem** for all n≥6, not an inflated claim of a new asymptotic resolution.
+A numerical exploratory enumeration of all unlabeled trees at each order 6 through 18 found the proposed maximally subdivided star unique at each order, so the order-five obstruction does not currently indicate a large-order counterexample. These floating-point results are diagnostic, not used in the proof. These preliminary observations have since been superseded by the [complete corrected exact tree theorem](exact-tree-minimum-agent93.md), with an analytic large-order argument and exact finite certificate. The literal proof here is unchanged mathematically.
 
 ## Prior evidence
 
