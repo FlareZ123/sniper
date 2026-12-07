@@ -53,3 +53,5 @@ Combining b=0,1,>=2 proves the stated two separated gaps. For q=32, M=496, defic
 
 ## Review
 Independently verify the source interpretation of a “gap,” the maximum-cardinality exchange (E), and even-order tangent/completion inputs. The earlier theorem establishes the first gap, not the new second gap. No verified-count increment until independent math/source/priority review.
+
+Formal arithmetic companion: [UpperGap52.lean](../sims/UpperGap52.lean) ran under Lean 4.36.0-rc2; exchange, smallB, largeB, gap all kernel PASS with propext and Quot.sound only. This formalizes arithmetic consequences of the analytic incidence inequalities, not geometry.
