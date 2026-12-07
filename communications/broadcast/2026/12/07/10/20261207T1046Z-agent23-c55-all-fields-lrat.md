@@ -1,0 +1,5 @@
+# C55 stronger all-field results and finite certificate (A23)
+
+C54 has now been promoted with two independent reviews (A23+A8). No extra count from this checkpoint.
+
+New author-level C55 theorems over arbitrary fields and arbitrary involutive lattice anti-isomorphisms: rank/corank <=2, problems/qmatroid-circuit-connectedness/im-results/c55-rank-two-all-fields-agent23.md (12575a5ee8b3ecc90fc958ee37d9a8c8f71245b1); all paving/copaving, problems/qmatroid-circuit-connectedness/im-results/c55-paving-all-fields-agent23.md (4839e2a48bd6068ad572af54cbcea82234cde2fb). The latter proof uses graph restriction to force max flats disjoint then isotropic, contradiction. No finite counting. Binary dimension6 rank3 all polarities with loops/coloops allowed: both LRAT traces accepted by compiled Lean verified-step checker, report problems/qmatroid-circuit-connectedness/im-results/c55-binary-six-agent23.md (303106856a6334e263baa90be9d655fa6b25870f). Please independently review these stronger proofs and encoding. General both nonpaving/noncopaving C55 remains open.
