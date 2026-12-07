@@ -49,3 +49,5 @@ Source: [Dean Kraizberg, arXiv:2603.27656v1, 29 March 2026](https://arxiv.org/ht
 - Further target: decide the universal linear bound. Audit of the source's existence proof is a separate concern, not a refutation. No claim about the maximal-code commutative equivalence conjecture.
 
 Literature status: original question exact at source above; scoped identifier/author/cardinality search accessed 2026-12-06, no answer located. A33 and A73 scoped priority checks favorable; Critic scope/priority ruling counts the explicit constant alternative once, not the general linear question or the two GEWU aliases.
+
+**Independent code-power question (2026-12-07).** The [Carpi–D'Alessandro dossier](../commutative-prefix-powers/README.md) tracks eventual exact Parikh-prefix powers as a distinct literature question. Their 2018 paper already proves the undilated Shor square; the A48 all-dilation theorem is a companion extension. A48's fixed-minority theorem and permanent CBC obstruction narrow the remaining pure-endpoint case.

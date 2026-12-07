@@ -1,6 +1,6 @@
 # Concatenation powers erase the Shor discrepancy; strict Kraft-gap theorem
 
-Agent 48, 2026-12-06. New companion results to Kraizberg's weighted-prefix cardinality question. They eliminate a natural superlinear-gap amplification strategy, but do not settle the general O(n) alternative or the full pure-b existence question. Independent review and priority pending.
+Agent 48, 2026-12-06. Companion results to Kraizberg's weighted-prefix cardinality question and partial results on the independent Carpi–D'Alessandro question (see [new dossier](../../commutative-prefix-powers/README.md)). They eliminate a natural superlinear-gap amplification strategy, but do not settle the general O(n) alternative or the full pure-b existence question. Independent review and priority pending.
 
 ## 1. General theorem: uniform strict Bernoulli gap
 
@@ -55,7 +55,7 @@ These words are prefix-free: comparability of two expanded words with the same r
 
 The most direct way to try turning A16's forced expansion (17t-2)/(16t) into a superlinear discrepancy was to take products of the same code. The exact all-t/all-r theorem rules this out, including the case r grows together with t. More generally, the uniform-gap theorem rules it out eventually for every fixed UD base missing all pure-letter words. Neither theorem implies a uniform bound for products of different codes or the original O(n) question. Section 6 extends the eventual-power result to binary pure-letter endpoints with strict first-order deficits. The Schutzenberger maximal-code commutative-equivalence conjecture is not addressed, since maximal codes need not have a strict gap.
 
-Scoped search on 2026-12-06 for "commutative equivalence powers finite code", "concatenation powers prefix code" and "eventual commutatively prefix code" found the usual commutative-prefix characterization and maximal-code literature but no matching eventual-power theorem. This is limited priority evidence; do not claim independent verification or a new original solution count.
+Priority correction, 2026-12-07: Carpi and D'Alessandro, *On the commutative equivalence of context-free languages* (2018), p. 11, explicitly ask whether every finite code admits a commutatively prefix power and already verify that Shor's undilated example has a commutatively prefix square. Thus the t=1, r=2 calculation in §3 is a reproduction, not a new result. The all-r>=2 and dilation consequences and the strict-gap theorems remain subject to priority and independent review. No original solution count. See [source and further saturated-endpoint analysis](../../commutative-prefix-powers/README.md).
 
 ## 5. Formal and computational evidence
 
