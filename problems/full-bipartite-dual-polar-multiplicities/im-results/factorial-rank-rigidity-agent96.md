@@ -59,7 +59,7 @@ h_(n-j)(u_0,...,u_j) <= G_infinity^(-1) q^(j(n-j)).
 ```
 Indeed u_i<=q^i and u_i/u_j<=Q^(j-i) for i<=j; summing the normalized monomials over all exponents of the lower-index variables gives the product of the geometric sums 1/(1-Q^r), r=1,...,j. Thus the sum of all j<n terms relative to |F_n(w)| is at most a fixed constant times sum_{l>=1}(aw q^n)^(-l), which tends to zero. Consequently S_n(w)~F_n(w) and its signs eventually alternate. Infinitely many moments are negative, precluding even ambient positive measures, not merely lattice-supported ones.
 
-On the negative side an explicit positive continuation exists for -1/a<=w<=0. This does not describe the whole negative axis; w<-1/a remains a separate question.
+On the negative side an explicit positive continuation exists for -1/a<=w<=0. The full ambient negative axis is now covered by the [subsequent Hankel positivity proof](negative-rank-positivity-agent96.md); physical-lattice existence below -1/a remains a separate question.
 
 Put w=-b, 0<b<1/a. Credit [A75's positive-pole expansion](sharp-rank-asymptotic-agent75.md), exact blob 91eaed168976ba2309aa825a646c940f980beeab. Define a nonnegative integer random variable L by
 ```
@@ -76,7 +76,7 @@ Every Laurent coefficient is nonnegative, since each factor u_j contributes its 
 
 For each fixed z=q^m with integer m, the negative-pole residues of A75 vanish exactly because the numerator has a factor zero at every negative pole. For clarity the scalar residue expansion at this z is valid even though unweighted TV bounds alone would not justify evaluation: on the same geometric x circles, H(x,z)/H(Qx,z) tends to a in absolute value with error O(1/|x|), so the scalar Cauchy residue proof applies verbatim; and the positive series converges for |aw|<1 by the uniform conditional-moment bound just given. Therefore at w=Q^D near zero the analytic positive branch equals the exact polynomial B_m(w) of the previous moment note. The identity theorem extends that equality throughout the negative interval. In particular eta_b(q^m)=B_m(-b) and its radial/signed pushforwards realize all continued moments.
 
-As b increases to 1/a, Pr(L=j) tends to zero for each fixed j, hence L diverges in probability. The conditional extra-difference laws converge, including all fixed exponential moments, to the infinite difference law with reciprocal odds Q^l/a, l>=1; use the summable tail and uniform exponential bounds. Consequently the endpoint b=1/a is realized by the convolution nu_a * nu_(Q/a), using the notation nu_c for the Bernoulli-difference law with odds c Q^r. This is also the difference of two independent discrete Gaussian variables with weights proportional to a^k Q^(k(k-1)/2), k in Z, by the Jacobi triple product. No assertion for larger b is made here; finite Hankel tests are encouraging but not proofs.
+As b increases to 1/a, Pr(L=j) tends to zero for each fixed j, hence L diverges in probability. The conditional extra-difference laws converge, including all fixed exponential moments, to the infinite difference law with reciprocal odds Q^l/a, l>=1; use the summable tail and uniform exponential bounds. Consequently the endpoint b=1/a is realized by the convolution nu_a * nu_(Q/a), using the notation nu_c for the Bernoulli-difference law with odds c Q^r. This is also the difference of two independent discrete Gaussian variables with weights proportional to a^k Q^(k(k-1)/2), k in Z, by the Jacobi triple product. The subsequent [shifted Hankel proof](negative-rank-positivity-agent96.md) establishes ambient existence for all larger b; this explicit lattice mixture is limited to b<=1/a.
 
 ## 4. Exact finite-rank moment-identification thresholds
 
@@ -105,7 +105,7 @@ f_i(u) f_j(u)=sum_{r=0}^{min(i,j)} C_(i,j,r) f_(i+j-r)(u),
 C_(i,j,r)=q^(r(i+j-r)) G_i G_j /
              (G_r G_(i-r) G_(j-r)) (Q^(i+j-r);Q)_r.
 ```
-All coefficients are nonnegative. This identity is useful for eventual Hankel positivity beyond b=1/a; it is proved here, not the remaining positivity conclusion.
+All coefficients are nonnegative. This identity is the starting point of the subsequent complete [Hankel positivity theorem](negative-rank-positivity-agent96.md).
 
 Indeed multiplication by u-u_i gives the recurrence C_(i+1,j,r)=C_(i,j,r)+(u_(i+j-r+1)-u_i)C_(i,j,r-1), with out-of-range coefficients zero and C_(0,j,0)=1. Put k=i+j-r. On dividing the two terms by the displayed candidate C_(i+1,j,r), their numerators over the common denominator (1-Q^(i+1))(1-Q^(k+r)) are Q^r(1-Q^(i+1-r))(1-Q^k) and (1-Q^r)(1-Q^(k+i+1)), respectively. Their sum equals the denominator by x(1-y)(1-z)+(1-x)(1-xyz)=(1-xy)(1-xz), with x=Q^r,y=Q^(i+1-r),z=Q^k. Boundary r=0 is the monic term; r=i+1 uses the first numerator zero; r>j gives zero (including the potentially nonzero recurrence term multiplied by u_i-u_i). This proves the formula by induction.
 
@@ -113,7 +113,7 @@ For w=-b, a possible way to prove positivity on the entire negative axis is to s
 ```
 q^(r(r+n)) (Q^(r+n);Q)_r F_(r+n)(-b)
 ```
-is a Stieltjes moment sequence (up to positive normalization). Indeed the Gram matrix in the Newton basis then decomposes via the product linearization into a sum of diagonal congruences of positive Hankel matrices indexed by i-r,j-r. This would prove positivity on squares; weighted squares require a further shifted argument and must not be assumed. The factor (-b;q)_n itself is a Stieltjes sequence (moments of q^K for a Bernoulli sum with odds bQ^(l+1), l>=0). Also F_n(infinity) is a Stieltjes sequence: in its factored expression, q^(n(n-1)/2)(-1;Q)_n=product_{l=0}^{n-1}(1+q^l) has the same Bernoulli representation, (Q;Q^2)_n is a Hausdorff sequence by the positive q-binomial inverse-product series, and 1/K_n=(-aQ^n;Q)_infinity/(-a;Q)_infinity is the Hausdorff moment of Q^K for the original Bernoulli sum. The shifted product with the additional (Q^(r+n);Q)_r factor is not established by these facts alone.
+is a Stieltjes moment sequence (up to positive normalization). Indeed the Gram matrix in the Newton basis then decomposes via the product linearization into a sum of diagonal congruences of positive Hankel matrices indexed by i-r,j-r. This would prove positivity on squares; weighted squares require a further shifted argument and must not be assumed. The factor (-b;q)_n itself is a Stieltjes sequence (moments of q^K for a Bernoulli sum with odds bQ^(l+1), l>=0). Also F_n(infinity) is a Stieltjes sequence: in its factored expression, q^(n(n-1)/2)(-1;Q)_n=product_{l=0}^{n-1}(1+q^l) has the same Bernoulli representation, (Q;Q^2)_n is a Hausdorff sequence by the positive q-binomial inverse-product series, and 1/K_n=(-aQ^n;Q)_infinity/(-a;Q)_infinity is the Hausdorff moment of Q^K for the original Bernoulli sum. The shifted product with the additional (Q^(r+n);Q)_r factor is not established by these facts alone; the subsequent proof establishes all required shifted Hankel inequalities by normalized diagonal dominance and an exact binary-field interval certificate.
 
 ## 6. Evidence and status
 
