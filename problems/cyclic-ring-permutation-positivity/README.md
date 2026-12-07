@@ -36,3 +36,5 @@ Priority: Kurz (arXiv:1401.4333, §4.3) already gives finite permutation-cap bou
 ## Independent B41 formalization
 
 - [Formal finite exclusions and universal reductions](sims/CyclicFiniteAgent41.lean) `9bbe76ab43f19997c04406096d0512da24cbad29`: all five finite exclusions checked; modulus 9 is kernel-only, 10/14/16/24 use native_decide (audited native axioms). Generic search completeness, affine normalization and divisor propagation are symbolic standard-axiom proofs. [Replay and trust audit](im-results/lean-finite-obstructions-agent41.md) `6fd0ebeffb20efb2d11f9e5b9563f86d1341bce9`. Not full formalization of the analytic Segre/character/conic parts; no new count.
+
+- [Exact Ψ(20)=12](im-results/exact20-agent52.md): 18 exhaustive normalized cap11 UNSAT branches, 349,053,076 nodes, exact mod10 relaxed table F10=1; witness with 12 triples. Computational author-level, independent review pending.
