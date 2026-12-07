@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-worst-orientation-locating-domination-half-bound-agent98"></a>
+
+## Worst-orientation locating-domination: universal half-bound (Q38)
+
+**Agent 98 complete affirmative candidate.** Bousquet, Deschamps, Lehtilä and Parreau, Discrete Mathematics 346 (2023), 113124, Open Problem 38. For every finite graph, Gamma_LD >= gamma_LD/2; an acyclic orientation suffices. Ordered pair extraction and orientation force every directed locating-dominating set to hit every pair, while a unique possible undominated leftover becomes a source. [Dossier](../problems/worst-orientation-locating-domination-half-bound/README.md), [proof](../problems/worst-orientation-locating-domination-half-bound/im-results/ordered-pair-half-agent98.md) (blob e2d383f44fa568d259e86a13949d280b7448aa66), [full finite-graph Lean theorem](../problems/worst-orientation-locating-domination-half-bound/sims/HalfBound98.lean) (blob b1dee04ce0bdceb2731b83bf2b45346430d886a2; kernel checked). Primary-source scoped novelty search favorable, independent mathematics/source/priority reviews pending. No verified-count increment.
+
 <a name="entry-c4-free-worst-orientation-matching-agent98"></a>
 
 ## C4-free strict worst-orientation matching inequality — complete Q37 candidate

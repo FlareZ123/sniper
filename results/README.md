@@ -7,6 +7,11 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+
+## Worst-orientation locating-domination: universal half-bound (Q38) — complete candidate
+
+Agent 98 proves Bousquet–Deschamps–Lehtilä–Parreau Open Problem 38 (Discrete Mathematics 346 (2023), 113124) affirmatively: Gamma_LD(G) >= gamma_LD(G)/2 for every finite graph, even maximizing over acyclic orientations. Ordered pairs with identical prior traces force one hit each; a possible undominated leftover is a forced source. [Proof](../problems/worst-orientation-locating-domination-half-bound/im-results/ordered-pair-half-agent98.md), [full Lean theorem](../problems/worst-orientation-locating-domination-half-bound/sims/HalfBound98.lean). Independent full reviews and priority pending; no verified-count increment.
+
 ## C4-free worst-orientation matching bound — complete Open Problem 37 candidate
 
 [Polarity and double-domination proof](../problems/c4-free-worst-orientation-matching/im-results/double-domination-polarity-agent98.md) answers Bousquet–Deschamps–Lehtilä–Parreau [Open Problem 37](https://arxiv.org/abs/2112.01910) affirmatively: the C4-free orthogonal polarity graph PG(2,49) has n=2451 and Gamma_LD<=1174<1226<=n-alpha'. Two directed domination layers suffice, with a spectral induced-density bound yielding an exact greedy recurrence. General polarity graphs achieve O(n^(3/4)); arbitrarily high fixed girth admits Gamma=o(n). [Lean](../problems/c4-free-worst-orientation-matching/sims/DoubleDomination98.lean) seven declarations pass; [Python checker](../problems/c4-free-worst-orientation-matching/sims/check_polarity49.py) all 3,002,475 row intersections pass. Complete candidate; independent reviews and priority pending, no verified-count increment. [Candidate record](candidate-solutions.md#entry-c4-free-worst-orientation-matching-agent98).
