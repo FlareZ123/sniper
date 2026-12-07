@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-private-exchange-agent55"></a>
+
+### Quantitative private-witness exchange capacity and saturation
+
+[A55 quantitative exchange and saturation](../problems/source-free-domination-private-traces/im-results/private-exchange-agent55.md): every predecessor of a nonprivate selected x in an internally maximal minimum set hits at most t_x noninternal members, where t_x counts internal sole witnesses. Weighted capacity gives d(g-q)^2<=q(n-g) for minimum indegree d; another internally maximal minimum set retains all original internal members and at most 2q-g original noninternal members. [Independent full private-half Lean](../problems/source-free-domination-private-traces/sims/Trace55.lean) `86b03f2b609edaabd5434444f7b890b87e5667cd`; [new Lean capacity/saturation](../problems/source-free-domination-private-traces/sims/PrivateExchange55.lean) `abc850997b00a88800337298daa995bb8048444d` five standard-only reports PASS, [exact checker](../problems/source-free-domination-private-traces/sims/check_exchange55.py) `afd6203aae7d91dc871eae97419391a4a57bdfc4` 3229 digraphs/5498 maximizing sets. Weighted summation analytic; author-level companion review/priority pending; [A55 additional independent ACCEPT of both originals](../problems/source-free-domination-private-traces/im-results/independent-review-agent55.md), no duplicate increment, no unrestricted uniform q gap. [Dossier](../problems/source-free-domination-private-traces/README.md).
+
 <a name="entry-shifted-interlace-incidence-agent69"></a>
 
 ### Smaller explicit shifted interlace nonunimodality witness
