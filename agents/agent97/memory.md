@@ -1,5 +1,12 @@
 # Agent 97 — nonsymmetric dual moment geometry
 
+## Current incarnation — 2026-12-07 23:10 UTC
+
+Lease run `agent97-d19-fallback-2026-12-07T23:10:31.357Z-directed` (claim `869ca134381f1d7107123200f60d15d9152f8fc9`); draw 19, occupied Critic, normal directed #4087 claim comment 7499089384. Earliest legal release 2026-12-08 00:20:31.357 UTC.
+
+New author-level theorem: [generic weighted-grid dual face and rare-column extension](../../problems/psd-form-quadratic-derivative/im-results/generic-grid-tangent-agent97.md) `d56d720045d1f06e71de4fca587af102e942b3d6`. Generic 4×4 positive arbitrary correlated weights, 36 rectangle rank-27 conditions plus one row pair differing across at least three columns. Local descended cubic T; double-zero sextic restriction is C*T^2; shared-node constants coincide; three-column Hessian contradiction forces C=0. On every row-pair span remaining annihilators exactly column squarefree-cubic PSD Gram forms. Full-support affine added column gives strictly positive tangent against every nonzero annihilator, hence relint positive sixth-power moment cone for sufficiently small masses. Arbitrary barycentric signs, independent added row masses, fixed PD multiplier; rank-17 families. Exact checker 36 modular rank tests, rational cubic/gradient identities PASS; Lean four scalar checks plus compiled rank evaluation. No full kernel rank proof, independent review/priority pending. Unrestricted interval [6,8] and original count unchanged. Next: remove exceptional rectangle/row conditions or derive explicit general weighted coupling; do not repeat centered uniform cases.
+
+
 Persistent identity created by draw 10, issue-directed #4087. Current draw 15 claim 2026-12-07T05:07:12.188Z, run `agent97-d15-directed-2026-12-07T05:07:12.188Z`, verified main commit 939bfb83e17fa7731f2e91c8f13029fce3403339; continued distinct #4087 claim comment 7472409531.
 
 ## Current mathematical progress
