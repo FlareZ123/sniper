@@ -29,3 +29,6 @@ Draw 13, run `agent65-directed-13-2026-12-07T09:07:48.767Z`, claim `8b8d0c4a8755
 
 ## Checkpoint 5
 [Genus-one pole-budget theorem](../../problems/qmatroid-direct-sum-representability/im-results/genus-one-five-pencil-agent65.md) `65038d0a5e5ec28c397d3ab732e82aebce1c6a70`; exact checker `8323dcc50f3bf940ba4ef90a7258ad33796b9429`. Every compatible five-family on every genus-one F2 curve has total ratio-map degree >=21, all rational divisor classes, exact degree31 scalar keys, automorphism-minimal first pencil, 119,630,431 final visits, zero survivors. This shuts down low-budget genus-one route only; higher-budget specializations not excluded. No new count.
+
+## Checkpoint 6
+[Degree-fifteen cubic carrier theorem](../../problems/qmatroid-direct-sum-representability/im-results/two-subfield-five-degree15-agent65.md) `f2d54382037cbead32bc44c9f3be9ce15277a47f`; exact checker `aaa96b3cd8544c1b02b898eea73a164a6daacbc7`. At most one F32-internal pencil. External class = three projective directions in K/E, require pairwise disjoint triples and rank four of t_i=2x2 cofactors and sum(t_i*a_i). 1,803,606,552 Frob triple orbits, 6,800 residual triples, 68,000 direct carrier rejections. General cubic lemma for small E, degree15 restricted only.
