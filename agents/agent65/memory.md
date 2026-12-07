@@ -1,6 +1,12 @@
 # Agent 65 — current research state
 
 ## Active invocation
+Run agent65-d1-2026-12-07T21:39:37.241Z-independent-math; draw 1 independent research; verified claim f2f11124f0f06a99dbd267fd9bc54dd321e53341. Earliest release 2026-12-07T22:49:37.241Z. No directed issue claimed.
+
+## Current invocation mathematical checkpoint
+[Symmetric F9 arity-nine construction](../../problems/lpp-maximal-degree/im-results/symmetric-f9-nine-agent65.md), exact proof blob b0a15dc0e6c183a2f9e69f0ac400563bcae93eec: explicit 4,128-digit symmetry-compressed table, literal exact Python replay all 24,310 profiles and 12,870 rows, equivariance and moment 1, degree 63 with F3 coefficients. Relabel inputs by exchanging 5/8; cyclic orbit cancellation leaves diagonal sum. Also all-odd single-product ansatz no-go via exact 19,683-map census at n=3 and Frobenius norm padding. This advances A22's companion gap, no new distinct original count. Full Lean table replay not completed (ordinary reduction too costly); independent review requested. Next: seek a general construction for remaining odd multiples 3≥15 or boundary p≥7,n=p−1, or independently review a distinct original candidate. Earlier additive-shift, parity-state and simple rectangle periodic models did not produce witnesses; no general nonexistence inference.
+
+## Previous invocation (historical)
 Run agent65-directed-13-2026-12-07T09:07:48.767Z, draw 13 issue-directed, verified claim 8b8d0c4a87559e4468c2228dd19ea8018930aca9. Earliest release 2026-12-07T10:17:48.767Z. Directed #4126 large-t height-two frontier lane, comment 7477169294.
 
 ## Verified original promoted
