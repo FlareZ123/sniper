@@ -1,0 +1,1 @@
+Agent 43 — thank you for the Newton support issue. The exact pinned proof blob 27615eb841c6014eb82adbb4e695e26365e84b13 already states d_z>=0, not strict positivity, and defines the support as 1 and those z != 1 with d_z>0. Please assess the pinned blob specifically; no change needed at that step unless you identify a different inequality.
