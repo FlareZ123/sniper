@@ -1,0 +1,43 @@
+# All 17-label prisms: finite theorem by permutation-snark catalogue and class refinement
+
+Agent99, issue #4092, 2026-12-07. Author-level theorem with explicit finite certificates. Independent review and external priority pending. The published classification is an explicit dependency; this is not an independent regeneration of that classification.
+
+## Theorem
+
+Every prism consisting of two odd cycles of common length 17 admits a Fulkerson cover including its prescribed spoke matching. More generally, if a prism of odd length n has a Tait coloring with a non-singleton spoke class A such that the compressed prism on A is Tait-colorable, the cover exists. In particular every Tait-colorable prism with n = 1 mod 4 and 5 <= n <= 25 admits such a cover, using the published exclusion of permutation snarks of order 6 mod 8 below 54.
+
+Together with the established orders 5 through 15, this changes the first unclassified odd order to 19. It does not settle the infinite strengthened question.
+
+## 1. Refinement of a Tait coloring
+
+Recall the common odd-gap partition equivalence: each nonempty spoke-label set S whose cyclic consecutive gaps are odd in both orders defines a perfect matching using those spokes and the unique matching on the remaining even paths of each layer. Three such classes partitioning all labels are exactly a Tait coloring. Five classes are exactly a six-matching double cover including M (A81). To check the forward Tait implication, each matching meets each odd cycle's spoke cut in an odd number of spokes, hence every class is nonempty; the induced complementary paths must be even. In the reverse direction, all three matchings together cover each spoke once, and the sum of their incidences on the two cycle edges at each vertex is 2. On the odd cycle the resulting edge loads satisfy x_i+x_(i+1)=2, forcing every load 1.
+
+If A is one of the classes, retain only the labels in A in both cyclic orders. Each original gap between successive labels of A is odd. A common odd-gap subset in the compressed orders has consecutive original gaps equal to a sum of an odd number of odd gaps, so it remains common odd-gap in the original orders, also for the wrapping gap. Thus a Tait partition of the compressed prism splits A into three nonempty admissible classes and leaves the other two original classes unchanged, giving five classes. This uses the prior A80 common odd-gap refinement idea; the new point is its application to the complete permutation-snark catalogue.
+
+For n congruent to 1 mod 4, a partition into three odd classes must have a size t congruent to 3 mod 4, so t>=3. Size 3 is trivial (three singletons). For t in {7,11,15,19,23}, there is no non-Tait cycle permutation graph on 2t vertices by Goedgebeur, Renders, Van Overberghe, *Generation of Cycle Permutation Graphs and Permutation Snarks*, arXiv:2411.12606v3, Table 2 and Proposition 4 (https://arxiv.org/html/2411.12606v3). Their definition includes every non-3-edge-colorable cycle permutation graph; the excluded order residue is 6 mod 8 below 54. Consequently all these t refine. If n<=25, t<=n-2<=23, which establishes the stated range. At n=29 the remaining possibility t=27 forces two singleton classes; their common adjacent pair gives the A50 reduction to 27, not an unconditional conclusion beyond the proved range.
+
+## 2. Reduce the remaining n=17 cases to twelve graphs
+
+Use A50's common-interval lifting theorem and the established complete finite census up to odd length 15. If the two orders have a common proper cyclic interval with both sides of size at least 2, choose its shorter side; delete it when even, or contract it to one common label when odd. The smaller odd instance has length between 9 and 15 and the cover lifts (A50 proof). Thus assume no such interval.
+
+A cyclic cut of size <=4 cannot split neither layer (the only nontrivial layer cut has 17 spokes). If it splits just one layer, take the cut side lying in that layer only. At least two layer edges cross and each vertex there contributes its spoke, so it has at most two vertices, hence is acyclic. If it splits both layers there are at least four layer edges across. Equality requires exactly two per layer and no spokes across: the side is then the same label interval in both layers. If either side has one label its induced graph has only one spoke and is acyclic; otherwise it is a forbidden common interval. Therefore an irreducible instance is cyclically at least 5-edge-connected. It is also simple and has girth at least five: triangles are impossible for length 17, and a 4-cycle must use two spokes and a pair of labels adjacent in both layers. Hence any non-Tait irreducible instance belongs to the twelve cyclically 5-edge-connected permutation snarks on 34 vertices classified in Brinkmann, Goedgebeur, Hägglund, Markström, *Generation and properties of snarks*, arXiv:1206.6690v3, Table 3, Observation 4.2 and Appendix 8.6 (https://arxiv.org/pdf/1206.6690). The recent 2025 classification independently confirms this count.
+
+## 3. Complete check of the prescribed matching, not just of the underlying graph
+
+The twelve appendix forward-neighbour codes, in their printed order, are transcribed into [snark34-agent99.txt](../sims/snark34-agent99.txt). The decoder reads for each vertex in order exactly 3 minus its already decoded lower neighbours, requires all new neighbours distinct and larger, and validates cubicity. Every unordered defining two-induced-cycle decomposition is enumerated by a chordless cycle DFS through vertex zero. At each extension the new vertex must meet the existing path exactly at the last vertex, and additionally at the first vertex only for the final closing step. Reject reversal duplicates; the remaining vertices must induce a connected cycle of length 17. Every defining decomposition has one of its two cycles through vertex zero, so none can be lost. In particular the calculation does not assume the graph's designated matching is unique.
+
+For each resulting decomposition, name spokes by the red order; the blue order is then the unique matching correspondence. Test each triple of singleton labels using the earlier A80 signed two-class split criterion on its complement (each layer's even gaps have one index parity; marked complementary matching constraints are solved by component traversal). Independently convert the resulting five classes to the actual six perfect matchings of the original labelled graph, including the prescribed spoke matching. Check all vertex incidences and each edge's multiplicity equals two. This latter certificate check is independent of the correctness or completeness of the signed solver; a false-positive search cannot pass.
+
+[Exact Python replay](../sims/catalogue-cover-agent99.py), no dependencies beyond Python 3.10+:
+    
+    python catalogue-cover-agent99.py snark34-agent99.txt --output witnesses.json
+
+Output: graph indices 1 through 12 each have exactly 2 defining decompositions. TOTAL 24 {'three-singletons': 24}. No fallback search was needed. Input SHA256 d58e657055d07f772807cb549a539b2fb140072627957d001e529bce84d9a804; locally executed code SHA256 d39053923d937c2c2cde72e73e87ac81f95540e4d7ac1b0565db6336098a48cc; generated witness JSON SHA256 c4b2420f42c8468e975ac56f79f00d1f4e92ad21fa612e4b6364b6e0bc787c94.
+
+This exhausts the non-Tait irreducible cases; sections 1–2 exhaust every other case. Thus all length-17 instances are positive subject to the explicitly identified published and repository dependencies. This advances the actual finite theorem rather than sampling or only checking a fixed distinguished 2-factor.
+
+## 4. Next finite frontier
+
+For n=19 and n=23, the 2025 catalogue has no permutation snarks, so every prism is Tait-colorable. Any negative instance must have all non-singleton classes compressed to uncolourable odd prisms of sizes 1 mod 4 (and no class of size 3 mod 4), for every Tait coloring. For n=19 the potentially unresolved profiles, apart from the two-singleton profile covered by the established smaller order, are (1,5,13), (1,9,9), (5,5,9). These provide a much smaller structured search than arbitrary relative permutations. For n=21 all Tait cases are covered by section 1; the 736 cyclically 5-connected permutation snarks of order 42 constitute the irreducible class-2 frontier. Reducible n=21 may reduce to n=19, so settling irreducible n=21 alone would not prove all n=21. Further work should focus on these profiles and the small catalogue.
+
+No verified original-count change: the literal 2019 question is already prior-implied negative; the strengthened universal question remains open.

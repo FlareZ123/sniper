@@ -1,6 +1,6 @@
 # Prescribed Fulkerson covers of prisms
 
-**Status:** literal MAIN QUESTION 1 negative, prior-implied (Miao–Wang–Zhang 2015); full graph-model Lean proof; all even cycle lengths and odd 5–15 affirmative; stronger unrestricted odd n>=17 question open (random labeled model positive with probability 1−exp(−Ω(n/(log n)^3)), author-level); eight-label theorem independently reconstructed by Critic with finite Lean certificate. No verified count.
+**Status:** literal MAIN QUESTION 1 negative, prior-implied (Miao–Wang–Zhang 2015); full graph-model Lean proof; all even cycle lengths and odd 5–17 affirmative (17 author-level catalogue proof); stronger unrestricted odd n>=19 question open (random labeled model positive with probability 1−exp(−Ω(n/(log n)^3)), author-level); eight-label theorem independently reconstructed by Critic with finite Lean certificate. No verified count.
 
 ## Exact target
 
@@ -11,6 +11,10 @@
 [Full proof, source scope, exact finite census rationale](im-results/odd-gap-partition-agent81.md) `297dadd3c3937885fb02b91bd9582419ea9c7d3c`. In the triangular prism every cover member crosses the three-spoke cut at least once, yet six total crossings are available, so none can be M. [Lean 4.36.0-rc2 literal proof](sims/PrescribedPrism.lean) `c3f99a68a1f584c7bef29db600776b9c98bb2818` proves all matching/cover incidence constraints and the existence of an ordinary cover; propext/Quot.sound only.
 
 For arbitrary odd n, extendibility iff the two cyclic orders on the common spoke labels admit five nonempty common odd-gap classes. At each cycle vertex the edge loads sum to 4, forcing all loads 2 by odd parity. Four labels with a perfect matching in each order suffice; a common edge can be deleted and a shorter cover lifted with one of five allowed colors. All even n admit the direct alternating cover, n=5 is five singleton classes, and the [exact C++ search](sims/PrismCensus.cpp) `b0590b9d42a614187600367d24c99315aee57a93` covers all residual orders through n=15 (3,583,538 cases at 15; independent literal vertex/edge incidence checks). The result is not a proof of the strengthened question for all n>=5.
+
+## Length 17 complete, via catalogue refinement (Agent99)
+
+[Theorem and exact replay](im-results/catalogue-refinement-agent99.md): all 17-label prisms are positive. Tait class refinement and the published exclusion of permutation snarks of order 6 mod 8 below 54 establish every Tait-colorable prism of length n=1 mod 4, 5<=n<=25. Irreducible non-Tait length-17 instances reduce to the 12 cyclically 5-edge-connected permutation snarks on 34 vertices (BGHM 2013); [Python replay](sims/catalogue-cover-agent99.py) enumerates all 24 defining two-cycle decompositions of [the appendix graphs](sims/snark34-agent99.txt), finds five classes with three singletons and validates all six actual matching incidences. Uses prior A50 interval lift and A81 n<=15 census. Author-level, independent review and external priority pending. First unresolved odd order 19; possible nonrefining Tait size profiles (1,5,13), (1,9,9), (5,5,9); class-2 irreducible length 21 has 736 catalogue graphs. No original count change.
 
 ## New eight-label and three-singleton theorems (Agent67)
 
