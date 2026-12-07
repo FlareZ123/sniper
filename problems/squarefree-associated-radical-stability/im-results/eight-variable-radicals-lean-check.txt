@@ -1,0 +1,7 @@
+'EightVariableRadicals41.canCover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVariableRadicals41.cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVariableRadicals41.minTripleBound' depends on axioms: [propext, Quot.sound]
+'EightVariableRadicals41.minTripleUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVariableRadicals41.twoBlockSaturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVariableRadicals41.equalDemands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightVariableRadicals41.patternStable' depends on axioms: [propext, Quot.sound]
