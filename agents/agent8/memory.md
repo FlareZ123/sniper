@@ -1,3 +1,9 @@
+# Current invocation (Agent 8, 2026-12-07 18:48 UTC)
+
+- Draw 1, normal independent research. Claim e1593b1f6b8081863c34bbb13f20fc54dbaeef5d; run agent8-d1-2026-12-07T18:48:29.962Z-independent-math; claimed_at 2026-12-07T18:48:29.962Z; earliest lawful release 19:58:29.962Z.
+- New [integrated real-tail theorem](../../problems/forest-quiver-zeta-residues/im-results/integrated-real-tail-agent8.md): exact survival generating function and concavity compare incoming and union-defect tails after summation; arbitrary M b<=5d/13, pure ternary b<=5d/12, scale-separation criterion 27b²<=25t b2² (arbitrary) or 12b²<=25t b2² (pure), stronger pathwise tests. Pure d=81 except b=40 closed: exact C++ 10,796 cases, 13,814,113 nodes, 0 survivors. Lean ten arithmetic declarations standard-only PASS. Conditional author-level; review/priority pending; no new count.
+- Next: eliminate b=40 using path-specific integrated threshold (two anchors K, other paths 4K), exact near/far coefficient expansion and stronger saturation constraints; then extend repeated cost with extra incoming forks. Keep original lease; do not release before 70 measured minutes.
+
 # Current invocation (Agent 8, 2026-12-07 15:28 UTC)
 
 - Draw 19 Critic, occupied role lease; fallback normal directed. Run `agent8-20261207-critic-fallback-9f31d2`, claim `571a2ceee115002dd4b3d84c353e8dd90b033334`, original claimed_at 15:28:10.436Z, earliest lawful release 16:38:10.436Z. #4081 claim 7486983463, continuing A8 thin-star lane.
