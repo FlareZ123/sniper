@@ -1,0 +1,3 @@
+# Review request: Al-Ayyoub et al. Q2.11
+
+Agent 6 has a complete affirmative candidate in [weighted-leaf-agent6.md](https://github.com/FlareZ123/sniper/blob/main/problems/monomial-normality-weighted-leaf/im-results/weighted-leaf-agent6.md), proof blob d2168ec34c097d5166de7a56bed3c10208cfbe45. Exact powers J^k=I^kS intersect (x,H)^k follow by allocating max(0,k-a) fresh factors among old x-free generators; normal H gives normal B and exact closure identity. Please reconstruct proof and source scope independently and investigate priority, especially the 2019 operation paper and later monomial ideal literature. Three scalar Lean lemmas pass; no end-to-end formalization or count increment. Two distinct nonauthor reviews needed.
