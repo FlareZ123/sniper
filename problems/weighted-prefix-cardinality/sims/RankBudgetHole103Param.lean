@@ -51,7 +51,7 @@ theorem residual_pad {F H : Code} {pad : Bool}
     intro h
     apply hn s hs
     rw [ht,h]
-    exact pref_nil _
+    simpa using (show pref r r from ⟨[], by simp⟩)
   have hp : pref t (List.replicate (N+1) pad) := by
     apply pref_cancel (u := r)
     simpa [ht] using hsp
@@ -60,10 +60,9 @@ theorem residual_pad {F H : Code} {pad : Bool}
     have hx' := List.IsPrefix.mem hx ((pref_iff _ _).mp hp)
     exact (List.mem_replicate.mp hx').2
   have hrep : t = List.replicate t.length pad := List.eq_replicate_of_mem hall
-  have hlenT : 0 < t.length := List.length_pos_iff.mpr htne
   have hlast : s.getLast? = some pad := by
     rw [ht,List.getLast?_append,hrep,List.getLast?_replicate]
-    simp [hlenT]
+    simp [htne]
   have hF : F s := hs.resolve_right (fun h => by
     cases pad <;> simp [hH s h] at hlast)
   refine ⟨t.length,[s],by simpa [Good] using hF,?_⟩
@@ -183,7 +182,7 @@ theorem pad_collision {C F : Code} (pad : Bool)
     (hright : comp r s)
     (hdiff : ∀ t, s = r ++ t ∨ r = s ++ t → PadExt F pad t) : False := by
   obtain ⟨pre,hpre,he⟩ := reverse_decode hp hne xs ys hx hy hleft
-  rcases hright with hr | hr
+  rcases hright with ⟨t,ht⟩ | ⟨t,ht⟩
   · obtain ⟨n,tail,hg,hf⟩ := hdiff t (Or.inl ht)
     obtain ⟨padFactors,hpadF,hpadf⟩ := pad_free pad hpad n
     have hconcat : (pre ++ [u] ++ tail).flatten = ([v] ++ padFactors).flatten := by
@@ -293,7 +292,7 @@ theorem count_bool_sum (w : W) : w.count true + w.count false = w.length := by
   induction w with
   | nil => simp
   | cons b w ih =>
-    cases b <;> simp [List.count_cons] <;> omega
+    cases b <;> simp <;> omega
 
 theorem rank_budget_packing_param {I : Type} {C F H : Code}
     (pad c : Bool)
@@ -319,7 +318,7 @@ theorem rank_budget_packing_param {I : Type} {C F H : Code}
   classical
   have hres : ∀ r, NoLeafPrefix (fun w => F w ∨ H w) r → PadExt F pad r := by
     intro r hr
-    exact residual_pad pad hc N hN hlast hr
+    exact residual_pad (pad := pad) hc N hN hlast hr
   have hex (i : I) :=
     high_decomp_letter pad c hud hsub hpad hne q hH hres
       (hC i) (hNF i) (hbudget i)
@@ -342,7 +341,7 @@ theorem rank_budget_packing_param {I : Type} {C F H : Code}
       PrefixFree (fun w => F w ∨ ∃ i, P i = w) := by
     apply local_packing_param pad hud hsub hpad hFpf
       (fun w h => hne w (Or.inl h)) U K V Wd hdf hC hNF hinj
-      (fun i => (hd i).2.1)
+      n (fun i => (hd i).2.1)
     · intro i j hc
       exact hp _ _ (Or.inr ((hd i).2.2.1)) (Or.inr ((hd j).2.2.1)) hc
     · intro i w hw hc
