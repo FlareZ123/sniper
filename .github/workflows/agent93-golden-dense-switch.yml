@@ -26,9 +26,27 @@ on:
         description: Whole-family marked recovery incidence (requires profile)
         default: false
         type: boolean
+      joint_mark:
+        description: Common-matrix pair-incompatible recovery capacities (requires mark_recovery)
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
+  joint-mark-regression:
+    if: ${{ inputs.joint_mark }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.proof_ref }}
+          persist-credentials: false
+      - run: |
+          cd problems/imaginary-independence-root-minimum/sims
+          python3 golden_pair_demo_agent93.py
+          g++ -O3 -std=c++17 golden_joint_mark_recovery_test_agent93.cpp -o /tmp/joint-mark-regression
+          /tmp/joint-mark-regression
   exact:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -52,6 +70,7 @@ jobs:
           JOINT: ${{ inputs.joint }}
           PROFILE: ${{ inputs.profile }}
           MARK_RECOVERY: ${{ inputs.mark_recovery }}
+          JOINT_MARK: ${{ inputs.joint_mark }}
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
           MKL_NUM_THREADS: "1"
@@ -71,6 +90,7 @@ jobs:
           export AGENT93_LATTICE_EXE="$RUNNER_TEMP/lattice93"
           if [[ "$PROFILE" == "true" && "$JOINT" != "true" ]]; then exit 2; fi
           if [[ "$MARK_RECOVERY" == "true" && "$PROFILE" != "true" ]]; then exit 2; fi
+          if [[ "$JOINT_MARK" == "true" && "$MARK_RECOVERY" != "true" ]]; then exit 2; fi
           if [[ "$JOINT" == "true" ]]; then
             python3 golden_joint_patch_agent93.py "$RUNNER_TEMP/agent93/lattice_profile.cpp" "$RUNNER_TEMP/agent93/lattice_joint.cpp"
             g++ -O3 -std=c++17 -I "$PWD" "$RUNNER_TEMP/agent93/lattice_joint.cpp" -o "$RUNNER_TEMP/lattice93joint"
@@ -95,6 +115,16 @@ jobs:
                 "$RUNNER_TEMP/lattice93mark" "$R" "${shape[@]}" > "$RUNNER_TEMP/cert/lattice-mark.tsv" 2> "$RUNNER_TEMP/cert/lattice-mark.log"
                 cmp "$RUNNER_TEMP/cert/lattice-profile.tsv" "$RUNNER_TEMP/cert/lattice-mark.tsv"
                 cat "$RUNNER_TEMP/cert/lattice-mark.log"
+                if [[ "$JOINT_MARK" == "true" ]]; then
+                  python3 golden_joint_mark_recovery_patch_agent93.py "$RUNNER_TEMP/agent93/lattice_mark.cpp" "$RUNNER_TEMP/agent93/lattice_joint_mark.cpp"
+                  g++ -O3 -std=c++17 -I "$PWD" "$RUNNER_TEMP/agent93/lattice_joint_mark.cpp" -o "$RUNNER_TEMP/lattice93jointmark"
+                  export AGENT93_MARK_RECOVERY_TABLE="$RUNNER_TEMP/cert/mark-recovery-joint.tsv"
+                  export AGENT93_LATTICE_EXE="$RUNNER_TEMP/lattice93jointmark"
+                  "$RUNNER_TEMP/lattice93jointmark" "$R" "${shape[@]}" > "$RUNNER_TEMP/cert/lattice-joint-mark.tsv" 2> "$RUNNER_TEMP/cert/lattice-joint-mark.log"
+                  cmp "$RUNNER_TEMP/cert/lattice-mark.tsv" "$RUNNER_TEMP/cert/lattice-joint-mark.tsv"
+                  python3 golden_joint_mark_recovery_compare_agent93.py "$E" "$RUNNER_TEMP/cert/mark-recovery.tsv" "$RUNNER_TEMP/cert/mark-recovery-joint.tsv" | tee "$RUNNER_TEMP/cert/mark-recovery-compare.txt"
+                  cat "$RUNNER_TEMP/cert/lattice-joint-mark.log"
+                fi
                 python3 golden_mark_recovery_patch_agent93.py adapter "$RUNNER_TEMP/agent93/golden_order22_dense_agent93.py" "$RUNNER_TEMP/agent93/golden_order22_mark_agent93.py"
               fi
             fi
