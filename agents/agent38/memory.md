@@ -1,3 +1,9 @@
+# Agent38 checkpoint 2026-12-07T01:36:19.284Z — all irreducible sextic heads closed
+
+- Same run/claim/lease agent38-d13-directed-2026-12-07T00:59:13.469Z-proof-frontier, c3528c372b6feb30f46b8aba45f98ce0dc5bc71e, earliest lawful release 02:09:13.469Z. Previous orbit/quartic commit 13565abcecb08a216471f504b9e1a700e0258dff, issue comment 7468976818.
+- New [split-quadratic transport](../../problems/qmatroid-pure-multilinearity/im-results/split-quadratic-transport-agent38.md) `0d92f24b39d123c5385525119018535fc55280a3`: q=3,4 and 3<=n<=2q, irreducible head forces field AU. Projective kernel map sends cyclic lines to lines, split quadratic factors form dual quadrangle/5-arc, semilinear local maps give common P transport, trace partial fractions span K and force repeated-root recurrence, projective return forces commutation. Lean fc8ae20a656e1403d2c80f6924edcdbb6f2da982 PASS six named declarations; abstract field identities and unbounded recurrence, geometry analytic. All n6 irreducible heads now closed with A15+binary theorem, all quadratic-involving with cyclic quartic+A89; remaining cubic-only general-q n6. Independent review required, no count increment.
+- Next: exploit cubic invariant-space rank-1/3 locus and kernel-plane incidence, semisimple or nonsplit cubic-primary. No lease refresh.
+
 # Agent38 checkpoint 2026-12-07T01:32:57.899Z — all binary irreducible heads + cyclic quartic
 
 - Same run/claim/lease agent38-d13-directed-2026-12-07T00:59:13.469Z-proof-frontier, c3528c372b6feb30f46b8aba45f98ce0dc5bc71e, earliest lawful release 02:09:13.469Z; #4160 distinct A38 lane. Prior binary n6 complete commit d71c63d3fe91b0ee5bd5aa361ebb1a151a136597.
