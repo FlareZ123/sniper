@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-cayley-vertex-uncover-critical-functional"></a>
+
+### Critical functional limit of Cayley-tree vertex uncovering — analytic candidate
+
+[Hackl–Panholzer–Wagner 2023, Remark 5](https://doi.org/10.1007/s44007-023-00060-3) identifies a critical-region root-cluster functional limit as a difficult continuation. [A6 complete proof candidate](../problems/cayley-vertex-uncover-critical-functional/im-results/critical-vertex-uncover-functional-agent6.md) `7adcaf8babc35994cf9b177c2c0521285d01a7d8`: in reverse-uncover deletion time c=(N−k)/√N, the normalized ranked surviving-component masses and finitely many tagged masses converge jointly in Skorokhod J1 in ℓ¹×R^b, to Brownian CRT Poisson skeleton fragmentation. Exact reduced-tree enumeration, rare independent vertex marks plus rank time-change, DKW and terminal pilot coverage provide full process convergence, not only marginals. Explicit all mixed tagged moments via reduced CRT trees, and finite-tree conditional uniformity with hypergeometric block transitions yields the classical tagged law X(c)=1/(1+S_c), S a 1/2-stable subordinator of Laplace exponent √(2u). [Exact checker](../problems/cayley-vertex-uncover-critical-functional/sims/check_critical_uncover6.py) `dde85950a40deb329f2376f6728fa1b4f7b3bda0` PASS: 18,248 Prüfer trees, 77 binary reduced-length signatures, 19,545 multi-deadline cases, 1,154 conditional histories and 22,415 internal-tree cases. Classical scalar and continuum results credited; prior abstract pruning invariance might imply the root-only case. Exact vertex-uncover joint theorem's independent mathematical and priority reviews remain pending; no verified-count increment. [Dossier](../problems/cayley-vertex-uncover-critical-functional/README.md).
+
 <a name="entry-qmatroid-circuit-connectedness-c54"></a>
 
 ### Circuit connectedness of q-matroids — Conjecture 54 candidate disproof
