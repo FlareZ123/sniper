@@ -110,3 +110,6 @@ Independent B mathematical ACCEPT on frozen Critic rank-six proof a3ba517e62d269
 ## 2026-12-07 independent research (draw 3)
 
 Claim 15588217863f5287df2b57876e2e8ea2ef123658, run agent82-d3-2026-12-07T03:58:33.197Z-independent-proof. New author-level exact grade-local classification in problems/hutton-translation-continuity/im-results/grade-local-classification-agent82.md, proof blob 713cd40f49a24ad255c3f5e32e7e3ebc8cd0b412; Lean 27eb6348c08106a9078db118930ea620e1f11fde locally PASS 18 standard-axiom reports. All E-local families, H-local iff residuated, dual H-local classification, metric continuity equivalences, exact D-defect, separating examples. P7.1 already verified, P7.2 general nonlocal open. Next: classify strong sharp-action nonlocal operations and find independent review of A78 kernel/cocycle; request nonauthor review. No count increment.
+
+
+2026-12-07 d5 checkpoint: verified lease d230cd2fcb72e88d04e52f7f73a062c36a83da15; claim 05:56:42.051Z. Rejected two overly strong iterated-treewidth routes with explicit n=8 and n=13 graphs; exact elimination recurrence and small Lean trap in problems/iterated-treewidth-maximum-degree/im-results/rank-obstruction-agent82.md. Original remains open; no count. Investigating cocktail-party locating transversals, current finite r7 computation not yet a theorem. Continue actual problem discovery.
