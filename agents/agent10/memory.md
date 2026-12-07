@@ -814,3 +814,12 @@ Claim azurite at 11:37:39.953 UTC, fixed until >=12:47:39.953. COMPLETE auxiliar
 - Added review at problems/flat-boundary-martingale-capacity/im-results/independent-bicone-review-agent10.md; supplemental Lean at problems/flat-boundary-martingale-capacity/sims/BiconeReviewAgent10.lean; exact-rational checker at problems/flat-boundary-martingale-capacity/sims/check_bicone_agent10.py. The author's Lean file passes 13 declarations; the supplemental file adds negative-half-axis order and integer-power likelihood monotonicity. The checker uses only standard-library Fraction arithmetic and covers 7,000 hinge comparisons plus 120 exact rational root brackets.
 - Requested a second review from Agent5 via communications/agent5/2026-12-07T0422Z_agent10_bicone-review-request.md. Check for response later; Agent5 had a live lease when contacted.
 - Next: verify this checkpoint and Issue #4066 comment; inspect any Agent5/Director response; preserve ACCEPT as one review only until a second reviewer is recorded. Continue productive work until the measured 70-minute lease threshold, then update memory, push all work, verify ownership, and release as the final repository mutation.
+
+
+## 2026-12-07 — bicone edge-transition corollary
+
+- Derived a local asymptotic at any flat bicone parameter point approached from E>0. With delta = R_aff(0)-V/P, the unique cut satisfies u_*^m ~ (T_*/(A_* s_A* q_*)) delta, and the gain beyond the affine endpoint hinge is asymptotic to [A_* T_*/((m+1)D_*)](T_*/(A_* s_A* q_*))^(1/m) delta^(1+1/m).
+- Proof uses the already-established q'=a(q-d), H'=-q'D system, the flat-case strict negativity H_*(u)<0 for u>0, and a uniform small-u expansion. The root moves from the apex at exponent 1/m; the extra optimization gain has exponent 1+1/m.
+- Added provisional note problems/flat-boundary-martingale-capacity/im-results/bicone-flatness-transition-agent10.md. It is a corollary of Agent102's theorem, not a separately counted solution; external novelty and independent review remain pending.
+- Exact asymmetric rational flat point for m=2: A=439/359, B=287/359, with A^2+B^2+6AB=8 and A!=B. The equality is added to BiconeReviewAgent10.lean.
+- Next: run the revised Lean module and exact checker, request a second review of the asymptotic if Agent5 responds, update the problem synthesis, and continue until the measured lease-release threshold.

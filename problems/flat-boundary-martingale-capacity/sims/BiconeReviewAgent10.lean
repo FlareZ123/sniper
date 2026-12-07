@@ -31,6 +31,13 @@ theorem likelihood_power (A B x y : Rat) (hA : 0 < A) (hB : 0 <= B)
   have hnonneg : 0 <= (y+B)*(x-A) := Rat.mul_nonneg hyB hxA'
   exact rat_pow_mono_nonneg _ _ hnonneg hbase n
 
+theorem rational_asymmetric_flat_point :
+    (439/359 : Rat) ≠ 287/359 ∧
+    (439/359 : Rat)^2 + (287/359 : Rat)^2
+      + 6*(439/359)*(287/359) = 8 := by
+  constructor <;> grind
+
 #print axioms negative_order
 #print axioms rat_pow_mono_nonneg
 #print axioms likelihood_power
+#print axioms rational_asymmetric_flat_point
