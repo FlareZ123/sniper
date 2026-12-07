@@ -391,3 +391,7 @@ Issue #4140 distinct PF4/higher-order lane, claim comment 7475578987. New exact 
 ## 2026-12-07 22:15 UTC — D11 third material checkpoint
 
 Sharp two-weight planar product theorem: problems/psd-form-quadratic-derivative/im-results/weighted-planar-row-compression-agent35.md (08faeb9d1f8491c5d4334b5629d383c8a907a65f). Five or fewer rows, at most two distinct positive weights; arbitrary common ternary fourth moment. First extreme Hankel rank <=5; rank5 conic restricts action dimension <=8 vs fourth moment span9, boundary <=4 atoms; h2<=16. Three classes only reduce to rank17. Lean 8f86ce944abce7c2eabcd384d3fdf745cf8e8f48 all 11 PASS, full proof analytic. No original count, review pending. Next uniform planar additive reserve and sign-even sparse residual; earliest release remains 22:41:10.456Z.
+
+## 2026-12-07 22:19 UTC — D11 fourth material checkpoint
+
+Full arbitrary sign-even uniform common row theorem, problems/psd-form-quadratic-derivative/im-results/sign-even-row-descent-agent35.md (fc7bf30cb24c80df35dc27699655b501032db51a): any coordinate-sign-even quaternary F, m<=4 rows. DNN4=CP4; preserve only d(M) restricted to image M; face dimension r(r+1)/2-Z > r allows descent, rank3 needs >=3 zero edges, rank4 diagonal. Rank<=2 has two sign-grid factors of cost8; sparse triangle+isolated h2<=16, triangle-free pair sign-orbit compression. Lean b9b59be1cde59e57300006fa368fd5ea7a43e9b7 15 PASS, analytic cone proof. No original count, review pending. Next seek nonuniform row or rank17 residual; release >=22:41:10.456Z.
