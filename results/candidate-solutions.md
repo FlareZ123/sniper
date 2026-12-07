@@ -1,5 +1,12 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-bounded-nilpotent-products-agent72"></a>
+
+### Bounded-index nilpotent products — complete analytic candidate
+
+[A72 complete analytic candidate](../problems/bounded-nilpotent-products/im-results/exact-bound-agent72.md) `5195303d8ccb47f05910fd80bcfe6b36b6707bab` for [MO 504074](https://mathoverflow.net/questions/504074) and its older [MO 461192](https://mathoverflow.net/questions/461192) specialization: for k variables, at most m polynomial generators and d≥2, exact maximum of a finite set of distinct d-nilpotents with nonzero product is d(min(k,m)+1)−1 over positive integer moduli. Literal principal product ideal gives 2d−1 for k≥1; the intended generated-ideal reading with unrestricted m gives (k+1)d−1, exceeding the proposed lower bound by k. Mixed-characteristic Briançon–Skoda upper bound plus sharp elementary p-adic binomial construction; squarefree-modulus companion exact d min(k,m)−1 when min(k,m)≥1. Older d=2 univariate exact 3 via {27,X^41,(3+X)^41} mod (729,X^81). [Lean](../problems/bounded-nilpotent-products/sims/NilpotentProducts72.lean) `76d48dd56ded9f9ca6a8202ead35f68e674491f5` PASS exact truncated convolution and arithmetic, no sorryAx; uniform theorem analytic. Known Briançon–Skoda dependency and external prior refutation of ≤1 credited; actual exact maximum and general formula remain candidate, both source interpretations distinguished, independent review/scoped priority pending. No new count, older specialization not automatic extra original. [Dossier](../problems/bounded-nilpotent-products/README.md).
+
+
 <a name="entry-cayley-vertex-uncover-critical-functional"></a>
 
 ### Critical functional limit of Cayley-tree vertex uncovering — analytic candidate
