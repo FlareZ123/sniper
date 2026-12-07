@@ -1,0 +1,35 @@
+BUILD AGENT17 10 7 59 vars 833 base 41229 added 40302 rules 1204
+MATCHING PROFILE 10 7 59 vars 2752 extra rows 6696
+GLOBAL MATCHING 10 7 59 pair types 544 vars 6252 extra rows 10577 rules 1690
+MARK TABLE code=59 shapes=24 options=33 coverTests=2192 coverGood=1154 refinedSwitches=1
+STATS r=10 minb=6 mina=8 cycles=19 posets=101660 weights=13793 shapes=112 patterns=232 codeTests=1834 accepted=1703 rejects=131,0 jointCalls=294 jointNodes=445 jointReject=0 jointTighten=0 profileCalls=731 profileReject=0 profileLo=1126 profileHi=225 profileFront=857 profilePairs=55013 profileCapped=0
+COMPARE removed=0 tighter_missing_lo=0 tighter_missing_hi=0 positive_demands=738 shape_signatures=903
+CODE 7 w=2 shape_signatures=20
+CODE 21 w=2 shape_signatures=20
+CODE 28 w=2 shape_signatures=20
+CODE 29 w=2 shape_signatures=23
+CODE 31 w=3 shape_signatures=24
+CODE 55 w=3 shape_signatures=40
+CODE 58 w=2 shape_signatures=23
+CODE 59 w=3 shape_signatures=24
+CODE 62 w=2 shape_signatures=23
+CODE 63 w=3 shape_signatures=40
+CODE 126 w=2 shape_signatures=27
+CODE 127 w=3 shape_signatures=52
+CODE 183 w=3 shape_signatures=52
+CODE 184 w=3 shape_signatures=24
+CODE 185 w=3 shape_signatures=24
+CODE 187 w=3 shape_signatures=40
+CODE 191 w=3 shape_signatures=57
+CODE 207 w=3 shape_signatures=40
+CODE 221 w=3 shape_signatures=40
+CODE 223 w=3 shape_signatures=52
+CODE 254 w=3 shape_signatures=52
+CODE 255 w=3 shape_signatures=57
+CODE 495 w=3 shape_signatures=57
+CODE 511 w=3 shape_signatures=72
+r=10 q=7 N=11 cycles=2 w=3 b0=0 old_signatures=1643 new_signatures=1643 removed=0 edge_min_stronger=0 edge_max_stronger=0 demand_stronger=249 total_stronger=249 any=249 old_posets=103200 new_posets=103200 cap_rejections=0
+PARAM 10 7 11 2 0 3 NATURAL 101660 WEIGHTED 139388 RECOVERY 139388 ACCEPTED 103200 SIGNATURES 1833 -> 1643 GONE 190 ACTIVE 1388 -> 1200 ACTIVE_GONE 188 EDGE_STRONG 1039 SUM_GAIN 1696 MAX_GAIN 5
+MARK RECOVERY 10 7 59 shapes 24 hit rows 0 groups 26 incidence vars 37 incidence rows 116 total new rows 153
+DENSE SHAPE COVER 10 7 59 mark omega 3 canonical False shape signatures 24 strongD 17 strongP 640 extra rows 419
+EXACT PASS 10 7 59 3 2 fresh 0 checked 3 seconds 11.71
