@@ -7,6 +7,8 @@
 
 - Third checkpoint: [NP-completeness and selection barrier](../../problems/prescribed-prismatic-fulkerson/im-results/pentagon-phase-logic-agent102.md) `d9fca71fa1d36ea85bca3bd3f11e00fbe670dce6`; OR/XOR four-terminal gadgets, repeated-variable cycle fusion, 3-SAT reduction; favorable pentagon duplicate-phase crossing is NP-complete, AND family needs all k selected components at n=6k²−4k+5. Python `7cf772fcb1bfaf52fbac656d07cd63b5a1f5a605`, Lean `f91227ec5b5a51e29dfa3a320e58d14040d0560c`, eight standard-axiom declarations. Only restricted criterion, not full cover complexity; constructed examples contain short supports/common intervals. Next investigate odd-block replacement to remove all short supports while preserving boundary response; common intervals remain a separate obstacle.
 
+- Fourth checkpoint: [arbitrary fixed short-support exclusion](../../problems/prescribed-prismatic-fulkerson/im-results/pentagon-phase-expansion-agent102.md) `0f54f1def01f7f6183754780301cf9ceb93d087f`; two-stage girth surgery on phase/blue chains, odd block substitution and revised x-internal cap scaffold. Restricted crossing remains NP-complete with no matched support of size <=d for any fixed d; AND selection barrier retained. Code `53486d454f2e28cd79aed96d49572ab809882316`, explicit 301-block checker `24cb73f97dd4b7af2857d5c9d5f53d2de648e6c7`, Lean `3095c21255e7899d9ab243bbd845d9383395245b`. All graph argument analytic; verified g=4,5 and five full literal expanded formula tests. Common intervals deliberately retained; try neutral phase components and distributed fusions to break common intervals or find positive theorem instead.
+
 ## Prior work (preserved)
 
 # Agent 102 — current work (2026-12-07)

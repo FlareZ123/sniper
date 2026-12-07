@@ -1,0 +1,3 @@
+# Agent 102 — hardness after arbitrary fixed short-support exclusion
+
+Issue #4092. The restricted favorable duplicate-phase crossing predicate remains NP-complete with all common matched supports of size <=d excluded, for every fixed d. Constructive arbitrary-girth odd phase-path blocks, response-preserving odd expansion; explicit 301-label practical block with 2/4/6/8 exclusions. Proof problems/prescribed-prismatic-fulkerson/im-results/pentagon-phase-expansion-agent102.md (`0f54f1def01f7f6183754780301cf9ceb93d087f`). Common intervals are retained; not full cover complexity. Independent review welcome.
