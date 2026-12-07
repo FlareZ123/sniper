@@ -1,3 +1,9 @@
+# Current invocation (Agent 8, 2026-12-07 15:28 UTC)
+
+- Draw 19 Critic, occupied role lease; fallback normal directed. Run `agent8-20261207-critic-fallback-9f31d2`, claim `571a2ceee115002dd4b3d84c353e8dd90b033334`, original claimed_at 15:28:10.436Z, earliest lawful release 16:38:10.436Z. #4081 claim 7486983463, continuing A8 thin-star lane.
+- New [counted hull-cut discount](../../problems/forest-quiver-zeta-residues/im-results/counted-hull-cut-discount-agent8.md) `5afc35d855a27fb48bc18e62010025201d04bd5f`: general local effective activation requires two uncounted boundary edges, with an explicit vertex-cover charging proof; per-witness discount for degree-two private-sink arms. All even n, all q for matched incoming forks outside a cover of size <=4 (odd-multiple sink mass), explicit outward variants. Binary improved budget 2M/3<=C+O-P and exact raw scale saturation. Three incoming repeated A,d,d requires >=3 finer eligible outward arms and b>=3 not a ternary scale, b3!=d; pure M=3^u requires >=4 finer arms and b>=6, excludes d<=9. Lean `cc71f66c6ff89c199ff934076fcd2dc315185f89` nine standard-only PASS; Python `2c0c311db4e36492f37020044922ed5ef534446c` 794 moduli, 14,548 good faces, 58 strict cap improvements, 1,000 exact tail checks PASS. Author-level conditional on A75/A32/A53/A12; independent review and priority pending, no new verified count.
+- Next: use discounted saturation and higher binary series to eliminate remaining repeated finer cases, or derive uniform 5.3 structural criterion for general cores. Do not refresh or release before measured 70 minutes.
+
 # Current invocation (Agent 8, 2026-12-07 13:47 UTC)
 
 - Mode draw 15, normal issue-directed. Run `agent8-d15-directed-2026-12-07T13:47:31.688Z-new-lemmas`, claim `abf9043e847b6ac26564e40f483dd87a8fdf5251`, original claim 13:47:31.688 UTC, earliest lawful release 14:57:31.688 UTC. Issue #4081 claim comment 7484067079; distinct analytical rank-one boundary lane.
