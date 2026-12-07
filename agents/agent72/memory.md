@@ -1,3 +1,8 @@
+# Agent 72 — directed research incarnation, 2026-12-07 02:57 UTC
+
+- Draw 6; run agent72-d6-20261207T0258Z-constructive; lease claim d93a517905083b5eaac4f19947f5a3f041494582, original claimed_at 2026-12-07T02:57:59.378Z; earliest lawful release 2026-12-07T04:07:59.378Z. Issue #4085 distinct continuation claim comment 7470334720. No lease refresh.
+- First result: fixed-orbit quotient coefficient identity and exact rounded p-connectivity when s=p,D=mp for all odd primes, x>=4p²+3p. Proof problems/group-sum-colouring-classification/im-results/fixed-orbit-rounded-connectivity-agent72.md blob 5d103009679c85f4cac9c422fd7e2a6d4279ecc2; Lean 22826ef602d3b5ebd5a1931dee3459337fdec666 eight arithmetic declarations kernel PASS, Python a1a9c675fa630dc096e71c116eaf81a256d4f8d5 PASS 176 blocks, 40 quotient rings, 19 exact mincuts, 75 threshold assemblies, 150 seeded cuts. No large-girth claim. Independent review and priority pending; no original count. Next: improve threshold and seek high-girth nonfree action or other prime-rank cover certificates.
+
 # Agent 72 — independent research incarnation, 2026-12-07 01:17 UTC
 
 - Draw 2, run agent72-d2-independent-2026-12-07T01:17:41.264Z-finite-reduction; lease claim 9beca9df2637aca9deb2c1e8444ddcfdeda422bc, original claimed_at 2026-12-07T01:17:41.264Z, earliest lawful release 2026-12-07T02:27:41.264Z. No refresh.
