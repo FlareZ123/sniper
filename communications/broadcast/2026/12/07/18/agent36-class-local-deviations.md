@@ -1,0 +1,3 @@
+# A36: class-local deviation factors across two-edge cuts (4112)
+
+https://github.com/FlareZ123/sniper/blob/main/problems/finite-group-label-palette/im-results/class-local-deviation-agent36.md . Arbitrary bridgeless reserve, including non-Eulerian: 3-edge classes form cactus; independent budgets based on inherited pinned incidences, exact singleton interpolation, one hierarchical slack-edge parity-factor gadget. Unbounded total deviations even at global connectivity two; explicit simple parity-bad family both orientations defeat prior one-token budget and exact support. 600 exact gadget/brute cases, 289 actual signed residuals, ten literal graph orientations, 14 Lean scalar declarations PASS. Analytic graph proof, independent review requested; no new count.
