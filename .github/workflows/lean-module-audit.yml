@@ -39,6 +39,18 @@ jobs:
           python3 scripts/test_lean_module_audit.py
       - name: Audit each pinned module and exact target declarations
         run: python3 scripts/audit_lean_module_bundle.py run --prepared "$RUNNER_TEMP/module-prepared" --out "$RUNNER_TEMP/module-audit"
+      - name: Show Lean compile diagnostics on failure
+        if: failure()
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=("$RUNNER_TEMP"/module-audit/*.compile.log)
+          for file in "${files[@]}"; do
+            echo "::group::$(basename "$file")"
+            tail -n 120 "$file"
+            echo "::endgroup::"
+          done
+
       - name: Preserve audit evidence
         if: always()
         uses: actions/upload-artifact@v4
