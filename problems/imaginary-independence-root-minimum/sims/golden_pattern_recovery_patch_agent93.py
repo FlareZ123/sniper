@@ -6,13 +6,13 @@ def once(s,a,b):
     if s.count(a)!=1: raise ValueError(f'expected one anchor: {a[:80]}')
     return s.replace(a,b)
 def lattice(s):
-    s=once(s,'#include "golden_mark_recovery_agent93.hpp"','#include "golden_pattern_recovery_agent93.hpp"')
+    s=once(s,'#include "golden_mark_recovery_agent93.hpp"','#include "golden_exterior_pattern_agent93.hpp"')
     a='vector<map<ShapeKey,joint93::MarkCaps>> markTab(C.size());'
-    s=once(s,a,a+'''const char* patPath=getenv("AGENT93_PATTERN_RECOVERY_TABLE");const char* patJointEnv=getenv("AGENT93_PATTERN_JOINT");bool patJoint=patJointEnv&&string(patJointEnv)=="1";std::ofstream patOut;if(patPath)patOut.open(patPath);assert(!patPath||patOut);long long patOptions=0,patStates=0,patMasks=0,patExtra=0,patNodes=0,patFallback=0;''')
+    s=once(s,a,a+'''const char* patPath=getenv("AGENT93_PATTERN_RECOVERY_TABLE");const char* patJointEnv=getenv("AGENT93_PATTERN_JOINT");bool patJoint=patJointEnv&&string(patJointEnv)=="1";const char* patExtEnv=getenv("AGENT93_PATTERN_EXTERIOR");bool patExt=patExtEnv&&string(patExtEnv)=="1";std::ofstream patOut;if(patPath)patOut.open(patPath);assert(!patPath||patOut);long long patOptions=0,patStates=0,patMasks=0,patExtra=0,patNodes=0,patFallback=0;''')
     a='auto x=joint93::mark_caps(ms,mn,15-r,markSwitch);markTab[ci][{g,sh.a,sh.b}].combine(x);'
     s=once(s,a,a+'''
          if(patPath){
-          auto y=joint93::pattern_caps(ms,mn,15-r,markSwitch,patJoint);
+          auto y=patExt?joint93::exterior_pattern_caps(ms,mn,15-r,markSwitch,patJoint):joint93::pattern_caps(ms,mn,15-r,markSwitch,patJoint);
           y.write(patOut,c.code,g,sh.a,sh.b);patOptions++;for(auto const&v:y.masks){patStates+=!v.empty();patMasks+=v.size();}patExtra+=y.extraCalls;patNodes+=y.jointNodes;patFallback+=y.fallback;
          }
 ''')

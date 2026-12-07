@@ -45,6 +45,8 @@ on:
         options:
           - population
           - cuts
+          - exterior-population
+          - exterior-cuts
 permissions:
   contents: read
 jobs:
@@ -76,6 +78,9 @@ jobs:
           python3 golden_pattern_demo_agent93.py
           g++ -O3 -std=c++17 golden_pattern_recovery_test_agent93.cpp -o /tmp/pattern-regression
           /tmp/pattern-regression
+          python3 golden_exterior_pattern_demo_agent93.py
+          g++ -O3 -std=c++17 golden_exterior_pattern_test_agent93.cpp -o /tmp/exterior-pattern-regression
+          /tmp/exterior-pattern-regression
   exact:
     runs-on: ubuntu-latest
     timeout-minutes: 38
@@ -166,7 +171,9 @@ jobs:
                   save_mark_table="$AGENT93_MARK_RECOVERY_TABLE"
                   export AGENT93_MARK_RECOVERY_TABLE="$RUNNER_TEMP/cert/mark-recovery-pattern-base.tsv"
                   export AGENT93_PATTERN_RECOVERY_TABLE="$RUNNER_TEMP/cert/pattern-recovery.tsv"
-                  export AGENT93_PATTERN_JOINT=0 AGENT93_PATTERN_MODE="$PATTERN_MODE"
+                  export AGENT93_PATTERN_JOINT=0 AGENT93_PATTERN_EXTERIOR=0
+                  if [[ "$PATTERN_MODE" == exterior-* ]]; then export AGENT93_PATTERN_EXTERIOR=1; fi
+                  export AGENT93_PATTERN_MODE="${PATTERN_MODE#exterior-}"
                   [[ "$PATTERN_JOINT" != "true" ]] || export AGENT93_PATTERN_JOINT=1
                   "$RUNNER_TEMP/lattice93pattern" "$R" "${shape[@]}" > "$RUNNER_TEMP/cert/lattice-pattern.tsv" 2> "$RUNNER_TEMP/cert/lattice-pattern.log"
                   cmp "$RUNNER_TEMP/cert/lattice-mark.tsv" "$RUNNER_TEMP/cert/lattice-pattern.tsv"

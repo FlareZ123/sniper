@@ -74,6 +74,22 @@ def add_pattern_rows(S,lin,r,q,e,orb,omega,shape_lam):
             if len(unique)>1:S.add(x,1)
             optvars.append(x)
         if len(unique)>1:S.eq(lin(*[(1,optvars[i])for i in ids],(-1,sel)))
+    # The exterior table is also necessary for nonclique subsets: such a
+    # subset contains a clique of size omega, whose common neighborhood
+    # contains that of the subset. All support tests are hereditary.
+    extrows=0
+    if os.environ.get('AGENT93_PATTERN_EXTERIOR')=='1':
+        for A,L in sorted(sizes.items()):
+            if not A or A.bit_count()==omega[A]:continue
+            a=omega[A];groups=defaultdict(list)
+            for u in range(r-a+1):
+                for v in range(q-a+1):
+                    for p in states(r,q,u,v):
+                        z=(a,u,v,p);allowed=tuple(i for i,(_,c) in enumerate(opts) if z in c)
+                        groups[allowed].append(S.var(('fixed-overlap',A,u,v,p)))
+            for allowed,xs in groups.items():
+                if len(allowed)<len(opts):
+                    S.add(lin(*[(1,x)for x in xs],*[(-L,optvars[i])for i in allowed]));extrows+=1
     # Compress states with identical maximal-mask support for every option.
     # This preserves the complete population relaxation and every old moment.
     groups=defaultdict(list)
@@ -113,4 +129,4 @@ def add_pattern_rows(S,lin,r,q,e,orb,omega,shape_lam):
                 dedup[caps]=max(dedup.get(caps,0),H.bit_count())
             for caps,d in dedup.items():
                 S.add(lin((d,sel),*[(-c,x)for c,(x,ms)in zip(caps,gs)if c]));ncuts+=1
-    print('PATTERN RECOVERY',r,q,e,'mode',mode,'options',len(opts),'state groups',len(groups),'population vars',popvars,'coverage rows',ncuts,'new vars',len(S.indices)-before_vars,'new rows',len(S.rows)-before,flush=True)
+    print('PATTERN RECOVERY',r,q,e,'mode',mode,'options',len(opts),'state groups',len(groups),'population vars',popvars,'coverage rows',ncuts,'nonclique exterior rows',extrows,'new vars',len(S.indices)-before_vars,'new rows',len(S.rows)-before,flush=True)
