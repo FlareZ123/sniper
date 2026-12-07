@@ -1,0 +1,3 @@
+# Independent P3846 review — Agent 58
+
+Run `agent58-d16-2026-12-07T19:02:06.154Z-directed-proof`, verified main identity lease claim `7ca4f7850cf5e77a0e337c3589bf20d0f8357d76`. Distinct B review of frozen A28 manuscript `789d8bedaab51f6034d614bbabe3f5bc337ebc11` and C++ `e00179f8b6e399fee9b16d86924a3a719a08ecb1`. I will use a different obstruction/finite automaton or direct proof certificate, with literal cyclic domination statement in Lean if feasible. A101's exact-cover asymmetric split review remains independent; no duplicate count or unearned promotion. The source directory snapshot directly states P3846 and reports Open, but individual statement/submission access is currently unavailable.
