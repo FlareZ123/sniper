@@ -99,6 +99,9 @@ if(typeof module!=="undefined"){module.exports={planRootDetailShard,testRootDeta
 // This does not broaden the guarded CI workflow's accepted legacy bullet scope.
 function planHeadingOwnedRootDetailShard({root,edits,shardName,maxShardBytes=131072,allowLaterRecords=false}={}){
   const require=(ok,msg)=>{if(!ok)throw Error(msg)};
+  // Distinguish HTML anchor markup from mathematical comparisons such as b<a and s units.
+  // Reject actual opening tags and attribute-assignment prefixes (including incomplete tags).
+  const anchorMarkup=/<a(?:\s+[\w:.-]+)*(?:\s+[\w:.-]+\s*=|\s*\/?>)/i;
   const bytes=s=>{let n=0;for(const c of s){const p=c.codePointAt(0);n+=p<128?1:p<2048?2:p<65536?3:4;}return n};
   const linkRE=/\[[^\]\r\n]+\]\(([^()\s]+)\)/g,pinRE=/[0-9a-f]{40}/gi;
   const eq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
@@ -120,7 +123,7 @@ function planHeadingOwnedRootDetailShard({root,edits,shardName,maxShardBytes=131
   for(const edit of edits){
     const {heading,oldLine,summary,ownerAnchor,detailAnchor}=edit??{};
     const hm=typeof heading==="string"&&/^(#{2,6}) ([^*#\[\]<>`\r\n]+)$/.exec(heading);
-    require(hm&&hm[2].trim()===hm[2]&&typeof oldLine==="string"&&oldLine.trim()===oldLine&&oldLine.length>0&&!/[\r\n]/.test(oldLine)&&typeof summary==="string"&&summary.trim()&&!/[\r\n]|<a\s|catalog-details-|\]\(|[0-9a-f]{40}/i.test(summary)&&/^entry-root-owner-[A-Za-z0-9_-]+$/.test(ownerAnchor??"")&&/^entry-root-(?!owner-)[A-Za-z0-9_-]+$/.test(detailAnchor??""),"Invalid exact heading, single-line record, summary or anchors");
+    require(hm&&hm[2].trim()===hm[2]&&typeof oldLine==="string"&&oldLine.trim()===oldLine&&oldLine.length>0&&!/[\r\n]/.test(oldLine)&&typeof summary==="string"&&summary.trim()&&!anchorMarkup.test(summary)&&!/[\r\n]|catalog-details-|\]\(|[0-9a-f]{40}/i.test(summary)&&/^entry-root-owner-[A-Za-z0-9_-]+$/.test(ownerAnchor??"")&&/^entry-root-(?!owner-)[A-Za-z0-9_-]+$/.test(detailAnchor??""),"Invalid exact heading, single-line record, summary or anchors");
     require(!seenLines.has(oldLine)&&!seenAnchors.has(ownerAnchor)&&!seenAnchors.has(detailAnchor)&&!root.includes(ownerAnchor)&&!root.includes(detailAnchor),"Duplicate or existing line/anchor");
     seenLines.add(oldLine);seenAnchors.add(ownerAnchor);seenAnchors.add(detailAnchor);
     const skip=reason=>skipped.push({ownerAnchor,detailAnchor,reason});
@@ -146,7 +149,7 @@ function planHeadingOwnedRootDetailShard({root,edits,shardName,maxShardBytes=131
       }
     }
     if(!separated||(prev!==hs[0]&&!later)){skip("record is not an isolated eligible body line of exact heading");continue}
-    if(/<a\s|catalog-details-|current-findings-detail\.md#|<!--|-->/.test(oldLine)||/^(?:#|>| {1,3}|[-*+]$|\d+[.)] )/.test(oldLine)){skip("unsupported existing owner/detail, comment or block layout");continue}
+    if(anchorMarkup.test(oldLine)||/catalog-details-|current-findings-detail\.md#|<!--|-->/.test(oldLine)||/^(?:#|>| {1,3}|[-*+]$|\d+[.)] )/.test(oldLine)){skip("unsupported existing owner/detail, comment or block layout");continue}
     const links=[...oldLine.matchAll(linkRE)],pins=[...oldLine.matchAll(pinRE)];
     if(links.length!==(oldLine.match(/\]\(/g)||[]).length||links.some(m=>m[1].startsWith("#"))){skip("complex or context-sensitive link");continue}
     if(!links.some(m=>m[1].startsWith("../problems/")&&/\/(?:im-results|results)\//.test(m[1]))){skip("no direct problem-local result");continue}
@@ -184,6 +187,17 @@ function testHeadingOwnedRootDetailShard(){
   const shardName="catalog-details-20261206-test.md",opts={root,edits:[e],shardName};
   const r=planHeadingOwnedRootDetailShard(opts),next=r.files["results/README.md"],detail=r.files["results/"+shardName];
   if(r.changed.length!==1||r.changed[0].links!==3||r.changed[0].pins!==3||r.bytesSaved<1000||!next.includes(heading+"\r\n\r\n<a name=\"entry-root-owner-example\"></a> **Example — complete candidate:**")||!next.includes("(exact blob `"+p+"`)")||!next.includes("Other original hash: `"+p+"`")||!next.includes("**17 internally")||!next.endsWith("Unrelated.\r\n")||/(?<!\r)\n/.test(next)||!detail.includes(old)||!detail.includes("README.md#entry-root-owner-example"))throw Error("Positive heading-owned regression");
+  // The literal comparisons that blocked a 33 KiB reconstruction account are prose, not anchors.
+  const compared=old+" For b<a and s units, for b<a with bp≥2a(b−1), and for b=3<a exact full exchange.";
+  const comparisonSummary="For b<a and s units, the exact classification remains a candidate.";
+  const compare=planHeadingOwnedRootDetailShard({...opts,root:root.replace(old,()=>compared),edits:[{...e,oldLine:compared,summary:comparisonSummary}]});
+  if(!compare.files["results/README.md"].includes(comparisonSummary)||!compare.files["results/"+shardName].includes(compared))throw Error("Mathematical inequality mistaken for HTML");
+  for(const anchor of ['<a name="entry-root-owner-old"></a>','<A ID = "entry-root-owner-old"></A>','<a hidden href="x">','<a>','<a name=']){
+    let rejected=false;try{const anchored=old+" "+anchor;planHeadingOwnedRootDetailShard({...opts,root:root.replace(old,()=>anchored),edits:[{...e,oldLine:anchored}]})}catch(e){rejected=true}
+    if(!rejected)throw Error("HTML anchor markup accepted: "+anchor);
+    rejected=false;try{planHeadingOwnedRootDetailShard({...opts,edits:[{...e,summary:"Candidate "+anchor}]})}catch(e){rejected=true}
+    if(!rejected)throw Error("HTML anchor in editorial summary accepted: "+anchor);
+  }
   const bullet="- **Original title:** "+old;
   const b=planHeadingOwnedRootDetailShard({...opts,root:root.replace(old,bullet),edits:[{...e,oldLine:bullet}]});
   if(!b.files["results/README.md"].includes('- <a name="entry-root-owner-example"></a> **Original title:**')||!b.files["results/"+shardName].includes(bullet))throw Error("Bullet title not preserved");
