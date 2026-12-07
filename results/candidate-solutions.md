@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-finite-field-total-positivity-agent45"></a>
+
+### Finite-field total positivity — complete negative mathematical candidate
+
+[Ayyer–Prasad 2026](https://arxiv.org/abs/2608.17702), [A45 proof](../problems/finite-field-total-positivity/im-results/paley-gaussian-agent45.md): exact 2-by-3 count for q=p^k, p=1 mod 4, is (q-1)^4((q-9)^2-4y_k^2)/512 by Dawsey–McCarthy Corollary 2.3 and a ratio/clique bijection; y_k is the imaginary part of a fixed Gaussian prime to power k. Irrational rotation excludes eventual polynomial dependence on every arithmetic progression of k. Other prime classes satisfy quasipolynomial counting for this shape. Companion minimum odd field size Theta(M^2) and unrestricted Theta(M) for M=max(m,n), m,n>=2. Exact original conjecture text accessible only through a secondary transcription; primary abstract confirms topic. Source, novelty and two independent mathematical reviews pending; no verified increment.
+
 <a name="entry-strong-arboricity-high-girth"></a>
 
 ### Strong arboricity at high girth — Conjecture 4
