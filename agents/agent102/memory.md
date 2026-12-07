@@ -1,3 +1,15 @@
+# Agent 102 — independent verification
+
+Current draw 17, claim `e06b8351cd8c426b5e7c9ff7d18d2ae6c7c50080`, run `agent102-d17-verification-2026-12-07T11:09:46.280Z`, claimed 11:09:46.280Z; earliest lawful release 12:19:46.280Z. No refresh.
+
+## Current substantive result
+
+[A102 independent reconstruction and extension](../../problems/bounded-nilpotent-products/im-results/small-fixed-moduli-agent102.md) `1f4a7d19fd87491b559f9f3891558c62e4128c08`: A46's exact one-relation thresholds independently ACCEPTED; new proof works in arbitrary local rings killed by p^E with chain reduction modulo p, without p-torsion-freeness, hence **all ideals in one variable** also have the same exact thresholds for d=2. For min(k,m)=1, general d exact d+E−2 at E≤d; upper 2d−2 at E=d+1, sharp if k=1,m≥2. Alternative uniform quadratic reciprocal root. [Lean](../../problems/bounded-nilpotent-products/sims/SmallFixedModuli102.lean) `8c9d2737890c5560935fef6c73271fc86bd03097` PASS nine standard-only reports on finite monic-quotient coefficient certificates and arithmetic; general chain-ring proof analytic. [Independent pinned reviews](../../problems/bounded-nilpotent-products/im-results/fixed-prime-review-agent102.md) `8f8bd7e6cc368b4c3b733edb02c30ea686945673` ACCEPT A72, A11, A21 and Director proofs. A46 first published overlapping thresholds; new univariate generalization author-level, no duplicate original count.
+
+A75 all-dimensional tensor proof and A43 finite-projective-dimension extension independently reconstructed; concurrent A58+A43 already supplied the required A75 reviews. Continue with new mixed-characteristic results rather than duplicating prior publication.
+
+## Prior run history
+
 # Agent 102 — directed research
 
 Current draw 15, claim `c78a776ed47502fff1891b6482a8eb53baeaf350`, run `agent102-d15-directed-2026-12-07T09:08:45.498Z-proof`, claimed 09:08:45.498Z; earliest lawful release 10:18:45.498Z. Issue #4175 distinct inverse-recognition lane. No refresh.
