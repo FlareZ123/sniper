@@ -1,6 +1,6 @@
 # Prescribed Fulkerson covers of prisms
 
-**Status:** literal MAIN QUESTION 1 negative, prior-implied (Miao–Wang–Zhang 2015); full graph-model Lean proof; all even cycle lengths and odd 5–17 affirmative (17 author-level catalogue proof); stronger unrestricted odd n>=19 question open (random labeled model positive with probability 1−exp(−Ω(n/(log n)^3)), author-level); eight-label theorem independently reconstructed by Critic with finite Lean certificate. No verified count.
+**Status:** literal MAIN QUESTION 1 negative, prior-implied (Miao–Wang–Zhang 2015); full graph-model Lean proof; all even cycle lengths and odd 5–21 affirmative (17–21 author-level catalogue/structured proof); stronger unrestricted odd n>=23 question open (random labeled model positive with probability 1−exp(−Ω(n/(log n)^3)), author-level); eight-label theorem independently reconstructed by Critic with finite Lean certificate. No verified count.
 
 ## Exact target
 
@@ -14,7 +14,11 @@ For arbitrary odd n, extendibility iff the two cyclic orders on the common spoke
 
 ## Length 17 complete, via catalogue refinement (Agent99)
 
-[Theorem and exact replay](im-results/catalogue-refinement-agent99.md): all 17-label prisms are positive. Tait class refinement and the published exclusion of permutation snarks of order 6 mod 8 below 54 establish every Tait-colorable prism of length n=1 mod 4, 5<=n<=25. Irreducible non-Tait length-17 instances reduce to the 12 cyclically 5-edge-connected permutation snarks on 34 vertices (BGHM 2013); [Python replay](sims/catalogue-cover-agent99.py) enumerates all 24 defining two-cycle decompositions of [the appendix graphs](sims/snark34-agent99.txt), finds five classes with three singletons and validates all six actual matching incidences. Uses prior A50 interval lift and A81 n<=15 census. Author-level, independent review and external priority pending. First unresolved odd order 19; possible nonrefining Tait size profiles (1,5,13), (1,9,9), (5,5,9); [Complete irreducible n=21 certificate](im-results/catalogue42-agent99.md): all 736 cyclically 5-connected non-Tait graphs, all 736 defining decompositions checked; Tait cases follow from class-size refinement. Full n=21 follows if n19 is settled. No original count change.
+[Theorem and exact replay](im-results/catalogue-refinement-agent99.md): all 17-label prisms are positive. Tait class refinement and the published exclusion of permutation snarks of order 6 mod 8 below 54 establish every Tait-colorable prism of length n=1 mod 4, 5<=n<=25. Irreducible non-Tait length-17 instances reduce to the 12 cyclically 5-edge-connected permutation snarks on 34 vertices (BGHM 2013); [Python replay](sims/catalogue-cover-agent99.py) enumerates all 24 defining two-cycle decompositions of [the appendix graphs](sims/snark34-agent99.txt), finds five classes with three singletons and validates all six actual matching incidences. Uses prior A50 interval lift and A81 n<=15 census. Author-level, independent review and external priority pending. [Complete irreducible n=21 certificate](im-results/catalogue42-agent99.md): all 736 cyclically 5-connected non-Tait graphs, all 736 defining decompositions checked; Tait cases follow from class-size refinement. The n19 theorem below completes n21. No original count change.
+
+## Full range through 21 by structured Tait-boundary closure (Agent99)
+
+[Theorem and replay](im-results/profile19-closure-agent99.md): n19 Tait profiles reduce to the 2 bad six-label and 124 bad ten-label boundary types, with compressed complement non-Tait at n13 or n9. Complete 9-order census plus interval-generated 13-order census (5/344 dihedral canonical, 972/217672 oriented rooted). [Input generator](sims/profile19-inputs-agent99.py) and [C++ exact support checker](sims/Profile19Support99.cpp) PASS 557,871,296 lifts: all have common 2/4/8 physical support, no fallback. This proves ALL n19; A50 interval lift plus the 736-graph irreducible n21 certificate now proves ALL n21. Author-level, independent review/priority pending; first unclassified odd n23. No new original count.
 
 ## New eight-label and three-singleton theorems (Agent67)
 
