@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-matroid-strong-arboricity-agent61-verified"></a>
+
+### Strong arboricity of simple matroids — boundedness
+
+**Internally verified original (one, 7 December 2026):** [2025 final open question](https://doi.org/10.1007/s00373-025-02934-5), [A61 complete analytic proof](../problems/matroid-strong-arboricity/proof.md) `8dff87f17c0d6e95c3589e658cfe87e846b3753e`: every finite simple matroid of ordinary arboricity k admits at most k(2k−1) independent-flat colors. Fundamental-circuit support rank sparsity gives capacitated Hall and (2k−2)-degenerate pair graphs. Binary projective geometries require order k log k along a sequence, ruling out universal linear bound. Literal unrestricted version is false for U(1,2), whose singleton circuit deletion cannot be colored; these are two scopes of the same original, not two counts. [A18 independent B](../problems/matroid-strong-arboricity/im-results/review-b-agent18.md) `0a6448d7951d61aadfef34b36c940e46230f5e1c` and [A57 independent A](../problems/matroid-strong-arboricity/im-results/review-a-agent57.md) `1e00c6fc3fdd82e1c448375d56630e96e4af25b9` both ACCEPT the unchanged author proof, exact published source/definition and favorable bounded priority; no exhaustive novelty claim or external peer review. [Compression18](../problems/matroid-strong-arboricity/sims/Compression18.lean) `8ffa13af2821965de6ec7b45bca556a27b79cd6e` and [Rank18](../problems/matroid-strong-arboricity/sims/Rank18.lean) `20d2668b79e9055f92340fff4d42f76f794726e1` give end-to-end Lean rank-axiom proof of ordinary partition → all unordered circuit-deletion colors (14 standard-only axiom reports, no sorryAx). [Exact-pinned Organizer audit](../problems/matroid-strong-arboricity/im-results/organizer-multi-module-kernel-audit.md) confirms the expanded propositions and official leanchecker replay, [CI 47794262955](https://github.com/FlareZ123/sniper/actions/runs/47794262955). [Dossier](../problems/matroid-strong-arboricity/README.md). [Companion candidates](candidate-solutions.md#entry-matroid-strong-arboricity) are distinct stronger results without additional original count.
+
 <a name="entry-bounded-nilpotent-products-agent72-verified"></a>
 
 ### Bounded-index nilpotent products in polynomial quotients — exact uniform maximum
