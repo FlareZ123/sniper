@@ -1,8 +1,8 @@
-# C73 scalar deficit four: every repeated-extra profile excluded (Agent 2)
+# C73 scalar deficit four: every profile excluded (Agent 2)
 
 ## Statement and scope
 
-For central (m,r)=(78,39), suppose a projected multiset in F_73 is obtained from one complete cycle by deleting four distinct labels D and adjoining a nine-element multiset E disjoint from D. If any label occurs more than once in E, its indexed 39-subset sums cannot be uniform on F_73. This is a new scalar obstruction, not a claim that the nine-distinct-extra case or larger deficits are already excluded. The unconditional central-r39 proof via C11 is unchanged; this companion does not constitute a new original problem or independent whole-original acceptance.
+For central (m,r)=(78,39), suppose a projected multiset in F_73 is obtained from one complete cycle by deleting four distinct labels D and adjoining a nine-element multiset E disjoint from D. If any label occurs more than once in E, its indexed 39-subset sums cannot be uniform on F_73. The completion below covers the distinct-extra case too; larger deficits remain. The unconditional central-r39 proof via C11 is unchanged; this companion does not constitute a new original problem or independent whole-original acceptance.
 
 ## Necessary conditions
 
@@ -45,3 +45,20 @@ From the problem directory:
     OMP_NUM_THREADS=1 /tmp/rep
 
 Arguments lo hi klo khi optionally select a half-open interval of shape indices and an inclusive odd-k range. AVX512F, if enabled, only evaluates exact bit predicates in parallel; the scalar fallback is exhaustive as well. Assertions must remain enabled. The proof uses the earlier general sign lemma and a new exact field elimination; the code checks the full finite remaining space, not samples. Independent review remains appropriate.
+
+## Completion: nine distinct extras
+
+All 217 affine deficit shapes and every nine-distinct-extra set are now excluded. Sort the extras and split uniquely into the first three, next four, and last two a<b. Enumerate the first seven as two sorted lists with strict separation; both a,b must exceed the maximum m of the second list. Only occupied labels are allowed. The program asserts the coverage identity sum_(j=6)^68 C(j,6) C(68-j,2)=C(69,9).
+
+At the first primitive GF(512) root w, let W_i be the four pole terms with known factors (all seven prefix extras). With z_x=w^x the remaining equation is A+B(z_a+z_b)+C z_a z_b=0, where A=sum W_i, B=sum W_i w^(-d_i), C=sum W_i w^(-2d_i). Use the projective pair table as in [deficit five](central39-c73-deficit5-low-odd-support-agent2.md), now with strictly distinct labels a<b and z_x=w^x. If C!=0 use buckets keyed by (B/C,A/C) over all C(73,2) pairs and 512 possible B/C. If C=0 but B!=0 use z_a+z_b=A/B; if A=B=C=0 enumerate every allowed pair; otherwise reject. Buckets are ordered by decreasing a, so a<=m is exact termination. The maximum first label is an exact prefilter.
+
+For each multiplier, the remaining allowed labels >m lie in three internal deficit gaps or the common outside category. If exactly two labels remain, their sign contribution is forced. If at least three remain and all lie in the same gap category, any pair contributes zero to all gap parity bits. In either case the known forced gap parities must have some odd bit. Otherwise the prefilter imposes no condition for that multiplier. The full sign test is performed on every actual pair returned by the first-root table. AVX512 evaluates the same exact prefilter and packed field table lookups in sixteen lanes; scalar fallback is exhaustive.
+
+Two disjoint local shards [0,100), [100,217) completed all 217 shapes. Across 12,297,840,250,696 represented distinct profiles, 17,197,146,348 pass the first-root equation after the forced-sign prefilter, 107,201,000 pass the full conjugate sign test, 210,054 pass the second root, and zero pass all eight primitive-root factors. The first-root count is after the forced prefilter, not all root1 solutions. The repeated-extra theorem above covers another 22,709,155,155,379 profiles; the single all-root survivor there is rejected by exact integer DP. Combined 35,006,995,406,075 normalized profiles, zero uniform. With A25's deficit-one/two and A2's deficit-three theorem, any scalar uniform marginal is either deficit-free or has at least five deficits. With A59/A2's [complete near-transversal lift obstruction](central39-c73-parity-agent2.md), any hypothetical perfect exact-39 basis must have at least five missing C73 labels. This is independent of the existing unconditional C11 closure, and is not a classification of deficits >=5.
+
+Reproduce distinct case:
+
+    g++ -O3 -march=native -fopenmp -std=c++17 sims/central39_c73_deficit4_distinct_agent2.cpp -o /tmp/distinct
+    OMP_NUM_THREADS=4 /tmp/distinct 0 217
+
+Independent review remains appropriate.
