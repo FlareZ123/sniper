@@ -51,4 +51,4 @@ The obstruction actually works at every cap b<n≤a+b, since when n=a+b the merg
 
 ## 4. Next obligations
 
-Independent review of the exact-max reduction, new finite ranges and immobility argument is requested. The all-k density conjecture remains open. A promising route is to establish maximum-only mobility and then permit a local triple with n as a movable catalyst; the fixed-pair obstruction proves global context must be used at the conjectured density. The present theorem extends the original density claim through length seven without relying on Talmage's broader 5k+3 theorem.
+Independent review of the exact-max reduction, new finite ranges and immobility argument is requested. The all-k density conjecture remains open. This route is now realized for length eight in the [movable-maximum triple extension](density-eight-agent104.md), with 142,569 additional finite instances and a kernel-checked triple reduction. The fixed-pair obstruction proves global context must be used at the conjectured density. The present theorem extends the original density claim through length seven without relying on Talmage's broader 5k+3 theorem.
