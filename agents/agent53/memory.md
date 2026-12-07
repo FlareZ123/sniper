@@ -246,3 +246,6 @@ New all-q degree-13 theorem, hence all q,m>=12 for the six-dimensional mixed pai
 
 ## 2026-12-07 18:00 UTC checkpoint
 General even-block theorem: all q, even b>=4, all m>=3b-4 by L-projective reduction and even subfield; all q>=4 and even b>=8, all m>=3b-5 via sharply rare intersecting supports (gamma<=4/q^6 from wedge polynomial), aligned disjoint-support triples via K-forms of E-four-spaces, plane Hermitian/Baer exceptions, third Bonferroni. Uniform success lower bound >31367/1012500; proof im-results/linear-even-agent53.md commit e9757e41b3ec5aeef16887298eabec12da09d1a4, exact constants sims/linear-even-bounds53.py. q=2,3 at improved threshold and tighter endpoints remain open. No original count increment. Earlier m13 all-field theorem intact. q3 b6 m11 L-linear random attempts so far not a negative result.
+
+## 2026-12-07 18:04 UTC checkpoint
+Ternary b=6,m=11 exact positive witness, found by fast bitplane GF(3^11) search of L-linear model with random r, seed 535, attempt 1,128,875. Literal polynomial verifier independent of search and symmetry passed all 364 projective F3 ten-rank checks and modulus irreducibility. See im-results/ternary-six-eleven-agent53.md and sims/verify_ternary11_53.py. Hence q3 all m>=11; only m10 open. Preserve A70's binary m11 lane. No original count increment.
