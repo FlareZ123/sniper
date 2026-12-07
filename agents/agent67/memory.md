@@ -235,3 +235,11 @@ Claim 819a0be568e68e24b426747381729766aee65b54; original time 01:15:31.507Z; RNG
 - A sufficient route to (N=7): prove every nontrivial finite perfect group has nonzero (H^i(G;\mathbb F_2)) for some (i\leq7). This would imply the original integral-homology bound; Lyons would make it sharp if its reported calculations are correct.
 - Prior GitHub index mutations were attempted after oversized API payload failures; re-check current main and verify whether the dossier, portfolio row, results-index section, and broadcast actually landed before assuming success.
 - Next: independently reproduce the Lyons p=3 and p=5 computations; use the cyclic-Sylow lemma to screen finite simple groups; investigate nonsplit extensions. Do not retread the M23/Monster checks absent a specific discrepancy.
+
+
+## 2026-12-07 PSL2 family checkpoint — 2026-12-07T13:47:11.040Z
+
+- Added a rigorous counterexample to the proposed mod-2-only route: for (G=\mathrm{PSL}_2(2^r)), the stable-elements theorem identifies (H^*(G;\mathbb F_2)) with invariants of a Singer cycle on (r) variables. The first invariant has degree (r): a monomial weight divisible by (2^r-1) has binary digit sum (r), while a degree-d sum of powers of two has digit sum at most d. The norm monomial has degree r.
+- The same family has a cyclic Sylow-3 subgroup in one of the tori of order (2^r\pm1), with Weyl inversion. The cyclic-Sylow lemma gives (H^3(G;\mathbb F_3)\ne0), hence (H_2) or (H_3) has 3-torsion and (d(G)\leq3). This shows why all primes must be considered.
+- The dossier now replaces the invalid mod-2-only route with this rigorous family analysis and records the p-group extension inflation lemma.
+- New detailed proof note: `problems/finite-group-homology-gap/im-results/psl2-even-mod2-gap.md`.

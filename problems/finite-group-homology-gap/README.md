@@ -18,17 +18,17 @@ Equivalently, is \(\sup_{1\ne G\text{ finite}}d(G)\) finite, where \(d(G)=\min\{
 
 ### Integral cohomology is shifted integral homology
 
-For a finite group (G), every (H_i(G;\mathbb Z)), (i>0), is finite. The universal coefficient sequence and (operatorname{Hom}(A,\mathbb Z)=0) for finite (A) give
+For finite (G), positive-degree integral homology groups are finite. The universal coefficient sequence gives, for (n\geq1),
 \[
 H^{n+1}(G;\mathbb Z)\cong
 \operatorname{Ext}(H_n(G;\mathbb Z),\mathbb Z)
-\cong H_n(G;\mathbb Z),\qquad n\geq1,
+\cong H_n(G;\mathbb Z)
 \]
-noncanonically. Thus the original question is equivalently a uniform bound on the first nonzero positive-degree integral cohomology of finite groups.
+noncanonically. Thus the question is equivalently a uniform bound on the first nonzero positive-degree integral cohomology of finite groups.
 
 ### Reusable local obstruction: cyclic Sylow subgroups
 
-Let (p) be odd, let (P\in\operatorname{Syl}_p(G)) be cyclic of order (p^a), and let
+Let (p) be odd, (P\in\operatorname{Syl}_p(G)) cyclic of order (p^a), and
 \[
 m=\left|\operatorname{im}\left(N_G(P)\longrightarrow
 \operatorname{Aut}(P/pP)\cong\mathbb F_p^\times\right)\right|.
@@ -39,13 +39,32 @@ H^{2m-1}(G;\mathbb F_p)\ne0,
 \]
 so at least one of (H_{2m-2}(G;\mathbb Z)) and (H_{2m-1}(G;\mathbb Z)) has (p)-torsion. In particular (d(G)\leq2m-1).
 
-**Proof.** The cohomology ring of (P\cong C_{p^a}) is
-\[
-H^*(P;\mathbb F_p)=\mathbb F_p[u_2]\otimes\Lambda(v_1).
-\]
-The normalizer image acts on (v) and its Bockstein (u) by the same faithful character (chi:N_G(P)/C_G(P)\to\mathbb F_p^\times), of order (m). Hence (v u^{m-1}) is a nonzero normalizer-invariant class of degree (2m-1). It restricts to zero on every proper subgroup of (P), since (v\in H^1(P;\mathbb F_p)) restricts to zero on every proper subgroup of a cyclic (p)-group. Therefore it satisfies the stable-element condition for every intersection (P\cap gPg^{-1}): proper intersections give zero on both sides, and equality of Sylow subgroups reduces to normalizer invariance. The stable-elements theorem lifts it to a nonzero class in (H^{2m-1}(G;\mathbb F_p)). The universal coefficient sequence with (mathbb F_p) coefficients then forces (p)-torsion in homology degree (2m-2) or (2m-1). (square)
+**Proof.** (H^*(P;\mathbb F_p)=\mathbb F_p[u_2]\otimes\Lambda(v_1)). The normalizer image acts on (v) and its Bockstein (u) by the same faithful character (chi) of order (m), so (v u^{m-1}) is a nonzero invariant of degree (2m-1). It restricts to zero on every proper subgroup of (P), since (v\in H^1(P;\mathbb F_p)) does. It therefore satisfies the stable-element condition: proper intersections give zero on both sides, while equality of Sylow subgroups reduces to normalizer invariance. The stable-elements theorem lifts it to (H^{2m-1}(G;\mathbb F_p)\ne0). The mod-(p) universal coefficient sequence forces (p)-torsion in homology degree (2m-2) or (2m-1). (square)
 
-This gives a quick screen: (m=2) forces (d(G)\leq3), (m=3) forces (d(G)\leq5), and (m=4) forces (d(G)\leq7). The cyclic-Sylow part of the recent Lyons argument uses large normalizer images for (p=7,11,31,37,67); its remaining difficult primes are (2,3,5).
+Thus (m=2,3,4) force (d(G)\leq3,5,7), respectively. The cyclic-Sylow part of the reported Lyons argument uses large normalizer images for (p=7,11,31,37,67); its difficult primes are (2,3,5).
+
+### Why a mod-2-only bound cannot work
+
+For (G=\operatorname{PSL}_2(2^r)), (r\geq2), the Sylow-2 subgroup (P\cong(C_2)^r) is the unipotent subgroup, and distinct Sylow-2 subgroups intersect trivially. Its normalizer is (P\rtimes C_{2^r-1}), with the cyclic complement acting as a Singer cycle. Stable elements identify
+\[
+H^*(G;\mathbb F_2)\cong
+\mathbb F_2[x_1,\ldots,x_r]^{C_{2^r-1}}.
+\]
+Over the algebraic closure, the weights are (1,2,\ldots,2^{r-1}) modulo (2^r-1). A monomial of degree (d) is invariant only if its weight sum is a positive multiple (k(2^r-1)). For (1\leq k<2^r),
+\[
+k(2^r-1)=(k-1)2^r+(2^r-k)
+\]
+has exactly (r) binary ones, whereas a sum of (d) powers of two has at most (d) ones after carrying. Hence no nonconstant invariant has degree below (r); the product of all (r) weight variables is invariant in degree (r). Thus the first nonzero mod-2 cohomology degree is (r), which is unbounded.
+
+Nevertheless, exactly one of (2^r-1) and (2^r+1) is divisible by (3). The corresponding cyclic torus contains a Sylow-3 subgroup, and its Weyl involution acts by inversion. The cyclic-Sylow lemma has (m=2), so
+\[
+H^3(\operatorname{PSL}_2(2^r);\mathbb F_3)\ne0.
+\]
+The mod-(3) universal coefficient sequence forces 3-torsion in (H_2) or (H_3). Thus (d(\operatorname{PSL}_2(2^r))\leq3), despite the unbounded mod-2 gap. This family rules out a mod-2-only strategy, not the original uniform integral-homology conjecture. Full proof: [PSL2 even-characteristic note](im-results/psl2-even-mod2-gap.md).
+
+### Extension principle
+
+If (1\to P\to G\to Q\to1) has (P) a finite (p)-group and (q\ne p), then inflation (H^*(Q;\mathbb F_q)\to H^*(G;\mathbb F_q)) is an isomorphism: (H^j(P;\mathbb F_q)=0) for (j>0), so the Lyndon-Hochschild-Serre spectral sequence collapses to the (j=0) row. Thus a low-degree (q)-primary class of (Q) survives extensions by (p)-groups. This may help analyze solvable radicals, although it does not by itself control a radical involving all primes supporting low-degree classes.
 
 ### Best currently reported lower bound: Lyons group
 
@@ -57,15 +76,6 @@ If correct, this forces every universal (N\geq7). The argument checks (H^i(Ly;\m
 
 **Evidence status:** detailed, recent, computer-assisted argument, but not internally verified here. The (p=3) and (p=5) rank calculations have not been independently reproduced, and no repository-ready source script is supplied. Do not count this as an internally verified theorem or complete solution.
 
-### A focused sufficient route to (N=7)
-
-Every nontrivial finite perfect group has even order. Therefore a sufficient (stronger) statement for (N=7) would be:
-\[
-\forall,G\ne1\text{ finite perfect},\quad
-\exists,i\leq7:\ H^i(G;\mathbb F_2)\ne0.
-\]
-Indeed, the mod-2 universal coefficient sequence would force 2-torsion in (H_{i-1}(G;\mathbb Z)) or (H_i(G;\mathbb Z)), so homology cannot vanish through degree 7. The Lyons calculation suggests that 7 could be sharp. This sufficient statement is a research target, not a theorem.
-
 ### Mathieu group (M_{23}): exact indexing
 
 The [GAP HAP tutorial](https://gap-packages.github.io/hap/tutorial/chap9_m23.pdf) gives
@@ -73,7 +83,7 @@ The [GAP HAP tutorial](https://gap-packages.github.io/hap/tutorial/chap9_m23.pdf
 H_1=H_2=H_3=H_4=0,\quad H_5\cong\mathbb Z/7,\quad
 H_6\cong\mathbb Z/2,\quad H_7\cong\mathbb Z/240.
 \]
-Thus its first nonzero homology is in degree (5), a gap of four vanishing degrees. The tutorial notes that computations through degree (6) were first obtained by Milgram using theoretical arguments.
+Its first nonzero homology is in degree (5), a gap of four vanishing degrees. The tutorial notes that computations through degree (6) were first obtained by Milgram using theoretical arguments.
 
 ### The Monster is not a high-gap candidate
 
@@ -81,19 +91,19 @@ The Moonshine Anomaly paper proves that the Monster (M) has a class of order (24
 \[
 H^3(M;U(1))\cong\operatorname{Hom}(H_3(M;\mathbb Z),U(1)).
 \]
-An order-24 character forces 24-torsion in (H_3(M;\mathbb Z)). Hence (d(M)\leq3); the Monster's large order does not make it a high-gap candidate. This deduction is established here.
+An order-24 character forces 24-torsion in (H_3(M;\mathbb Z)). Hence (d(M)\leq3). This deduction is established here.
 
 ## What remains open
 
 1. Does a universal (N) exist, or can finite groups have arbitrarily long initial integral-homology gaps?
 2. If a bound exists, what is the least possible (N)? The Lyons answer gives the current reported lower bound (N\geq7).
 3. Can the Lyons (p=3) and (p=5) spectral-sequence/rank computations be independently reproduced from the displayed matrices and subgroup data?
-4. Can one prove the sufficient mod-2 detection statement above, or construct a family of finite perfect groups with growing gaps?
-5. How do homology gaps behave under nonsplit extensions and passage to composition factors? No reduction from arbitrary finite perfect groups to simple groups is established here.
+4. Can finite simple groups of Lie type be uniformly screened, and can a simple-group bound be extended through nonsplit extensions?
+5. Can the extension principle above be strengthened to control finite perfect groups with solvable radicals whose prime divisors overlap those of the simple quotient?
 
 ## Formalization and verification boundary
 
-The statement fixes the coefficient ring, quantifiers, and degree range. No Lean file is claimed: the available local Lean installation is core-only, and the repository has no Mathlib/group-homology/UCT dependency. An abstract placeholder for group homology would not verify the actual problem. The perfect/solvable reduction, cyclic-Sylow obstruction, shifted UCT identity, and Monster deduction are given as mathematical arguments; the Lyons calculation remains reported rather than internally verified.
+The statement fixes the coefficient ring, quantifiers, and degree range. No Lean file is claimed: the available local Lean installation is core-only, and the repository has no Mathlib/group-homology/UCT dependency. An abstract placeholder for group homology would not verify the actual problem. The perfect/solvable reduction, cyclic-Sylow obstruction, PSL2 family argument, extension principle, and Monster deduction are written out; the Lyons calculation remains reported rather than internally verified.
 
 ## Sources
 
