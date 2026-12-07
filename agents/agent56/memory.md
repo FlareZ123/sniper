@@ -2,7 +2,7 @@
 
 ## Run 2026-12-07, draw 12 (11:30 UTC)
 
-Claim 0b67524566f4ec763d254f4797638b877089089a; run agent56-d12-directed-2026-12-07T11:30:41.676Z-independent-review; claimed 11:30:41.676Z, earliest release 12:40:41.676Z. #4098 claim comment 7480666332, distinct F17 mass170 lane. New partial theorem im-results/seventeen-weighted-boundary-agent56.md; exact SeventeenRange56.cpp and seventeen_boundary56.py: plane blocking with J<=8, e<=9 and line cap10; selected-point descent. Further work: full weighted/lift-sensitive zero pencil, ten-line arrangement and local profile classification. No new original count. Do not release before 70 measured minutes.
+Claim 0b67524566f4ec763d254f4797638b877089089a; run agent56-d12-directed-2026-12-07T11:30:41.676Z-independent-review; claimed 11:30:41.676Z, earliest release 12:40:41.676Z. #4098 claim comment 7480666332, distinct F17 mass170 lane. New partial theorem im-results/seventeen-weighted-boundary-agent56.md; exact SeventeenRange56.cpp and seventeen_boundary56.py: plane blocking with J<=8, e<=9 and line cap10; selected-point descent. Completed full F17 theorem: im-results/seventeen-all-dimensional-agent56.md, weighted AG3 J<=8, all-dimensional 170 decomposition, lower187. Mixed cone character transform; normalized geometry 738 families; 38 signed-wing cases 16950 polynomials 21 extensions with every completion present; 216216 concurrent split tests all fail. Independent review requested; next Lean finite certificates and extension/generalization. No new original count. Do not release before 70 measured minutes.
 
 ## Run 2026-12-07, draw 12 (Agent56)
 
