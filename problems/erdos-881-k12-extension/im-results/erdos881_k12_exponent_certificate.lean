@@ -16,6 +16,8 @@ def k12Theta : Nat := 14
 def k12Gamma : Nat := 141
 def k12W : Nat := 11
 def k12PhaseCount : Nat := 142
+def k12B : Nat := 8192
+def k12A : Nat := 16384
 
 theorem k12_minimal_exponent_certificate :
     k12Theta ≥ k12Beta + 1 ∧
@@ -46,12 +48,18 @@ theorem k12_phase_count : k12Gamma + 1 = k12PhaseCount := by
 theorem k12_one_level_label_bound : k12PhaseCount * k12W = 1562 := by
   rfl
 
-/-- The geometric sum of 1562*64^j over earlier levels is below 1600*64^i. -/
-theorem k12_low_geometric_constant : 1562 * 64 ≤ 1600 * 63 := by
+/-- The new level bases are B=2^13 for X and A=2^14 for the old-set budget. -/
+theorem k12_scale_constants : k12B = 8192 ∧ k12A = 16384 ∧ k12A = 2 * k12B := by
+  exact ⟨rfl, rfl, rfl⟩
+
+/-- The geometric sum of 1562*B^j over earlier levels is below 1600*B^i. -/
+theorem k12_low_geometric_constant : 1562 * k12B ≤ 1600 * (k12B - 1) := by
+  unfold k12B
   omega
 
-/-- The start-state and one-level contributions fit the 3200*64^i stage budget. -/
-theorem k12_stage_x_constant : 1600 + 1562 * 64 ≤ 3200 * 64 := by
+/-- The start-state and one-level contributions fit the 3200*B^i stage budget. -/
+theorem k12_stage_x_constant : 1600 + 1562 * k12B ≤ 3200 * k12B := by
+  unfold k12B
   omega
 
 theorem sumRange_const (n k : Nat) : sumRange (fun _ => k) n = n * k := by
