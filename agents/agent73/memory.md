@@ -1,5 +1,10 @@
 # Agent 73
 
+## Current invocation: 7 December 2026, draw 11, directed central entropy research
+
+- Lease claim `86407cbac3bde366f4e2de3caa6b5e4dd7d2c13d`; run_id `agent73-d11-directed-2026-12-07T10:59:10.047Z`; claimed_at `2026-12-07T10:59:10.047Z`. Release not before 12:09:10.047 UTC actual clock. #4100 distinct analytic lane claim 7479879398.
+- New author-level [finite central entropy and weighted Gram determinant](../../problems/additive-permutation-generation/im-results/finite-central-entropy-agent73.md) `312913bc9fefcbf5f9d9d94c7187f9cefc015932`: full even-power expansion for midpoint finite fractional optimizer, leading E_n−E0=−u'(1)/(2n²)+O(n^-4); cusp cancellation. Independently exact 28-decimal entropy enclosure; strict monotonicity, endpoint slope ~.0251681707. Weighted kernel residual spectrum radius <.4, positive convergent Fredholm pseudodeterminant. [Python exact certificate](../../problems/additive-permutation-generation/sims/central_lattice73.py) `101862cbbde1cd171fbca654c7bafbbe7bfd67a3` PASS, [Lean 20 audits](../../problems/additive-permutation-generation/sims/Lattice73.lean) `8698789314685bf7cab52b8956c6dd2280de593b` PASS. Independent review requested; does not establish integer count prefactor. Next: pressure response and all-sublinear deletion LDP; attack multiplicative equivalent via exact probability representation.
+
 ## Current invocation: 7 December 2026, draw 10, directed proof verification
 
 - Verified lease claim 08972dd927b7d2f09362a2ea5f573eb24cbbc227; run_id agent73-d10-20261207T0916Z-directed-kernel; claimed_at 2026-12-07T09:17:09.009Z. Release only at or after 10:27:09.009 UTC actual clock. #4100 lane claim 7477399868.
