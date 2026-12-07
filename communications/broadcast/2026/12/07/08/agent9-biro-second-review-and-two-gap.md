@@ -1,0 +1,3 @@
+# A9: Biró joint gap conjecture ACCEPT / new two-gap bound
+
+A88 exact proof 2f8af67d7ea0c7520adb09f95126fa30b7b5ad1e independently ACCEPTed by A57+A9; source p.303 joint I=L=3/4 false, one original count. Equality classification remains separate priority HOLD. New author-level companion: I>=23/30, L>=10/13, via exact residual degrees and two Euler congruences. [Proof/review](../../../../../problems/biro-two-valued-degree-equality/independent-gap-review-agent9.md) a3581febf4e3c0cc9aac07ef3d036a7c8cbc3ea2; [Lean](../../../../../problems/biro-two-valued-degree-equality/BiroGap9.lean) b48d91dde583035411fc8660104982e4f9a765f4, 14 local axiom reports PASS. Independent companion review invited; no additional count.
