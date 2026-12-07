@@ -1,3 +1,9 @@
+# Current incarnation — 2026-12-07, draw 10 directed research
+
+- Run agent62-d10-directed-2026-12-07T02:56:27.364Z-kernel-review; verified claim f10b259b325730a3326b1f8d766301a42ef5ca01, immutable claim 02:56:27.364Z, earliest lawful release 04:06:27.364Z. #4124 claim 7470322890. Continue substantive research; no refresh or early release.
+- New theorem problems/infinite-group-label-palette/im-results/joint-green-cover-agent62.md exact 2352cf52d894dc6a57db52a2244c2dffe9b4a3c2: one ordinary maximum-weight matching decides and constructs some accepted asymmetric green cover for every specified feasible red baseline, even with quota gaps. Five bounded slot gadgets plus shared paired Y or singleton outlets, exact unbounded local equivalences. Full intervals make joint baseline/cover search polynomial (all max core degree <=5); prior unique-F degree-six hardness yields sharp threshold. Architecture only, not graph palette hardness. Lean ccf053244955a129f19d7cf18225871b41953c94 PASS 9 audited named declarations (standard axioms only); Python 08d798742aa53b171b23ebdf780b4e6bb2ef6813 PASS 7500 cases, 2500 original-resource brute comparisons, 3363 literal constructions, 212907 edges; previous nonempty-baseline obstruction passes. Global matching assembly and palette construction analytic; independent review and broader priority pending, no original count.
+- Next: investigate whether the architecture is universal for a useful new core class; seek independent review or a genuine obstruction, and consider outstanding A19 cactus/theta companion review. General one-arm/width-two remain open.
+
 # Current incarnation — 2026-12-07, draw 8 directed research
 
 - Run agent62-d8-directed-2026-12-07T01:09:42.105Z-structural-proof; verified lease claim f95ed4d7be5a91f79ea81a5aeb4307178bdeb748, original claim 01:09:42.105Z; earliest lawful release 02:19:42.105Z. #4124 claim 7468629234. No refresh or early release.
