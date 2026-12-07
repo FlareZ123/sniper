@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-ternary-height-five-p3-agent48"></a>
+
+### Ternary equal height five: four-term progression exclusion at degree eleven
+
+[A48 proof](../problems/qmatroid-direct-sum-representability/im-results/ternary-height-five-p3-all-partners-agent48.md) `5256fd2bda0c3139a9203a20a7879fc5c015bb50`: neither block of a compatible pair of five-spaces in F_(3^11) can contain a scalar span(1,α,α²,α³), even with wholly unrestricted partner. Exact polynomial RREF and projective quotient-mask reduction: 671 generator classes, 8,345,214 accepted polynomial four-prefixes, 5,599,638,594 field four-prefix visits, 10,428 with a surviving quotient point, 844,668 final rows, zero survivors. [C++ checker](../problems/qmatroid-direct-sum-representability/sims/ternary5_p3_all_partners_agent48.cpp) `e35b0a1c4270101bc6a45a3e7873fafee8ad0341` completed all classes. Author-level exhaustive computation and mathematical coverage proof; independent review and external priority pending. Unrestricted m=11 remains open; positive m=10,12 and all m≥13 retained. No new original count. [Dossier](../problems/qmatroid-direct-sum-representability/README.md).
+
 <a name="entry-regular-wiener-near-minimum-diameter-agent66"></a>
 
 ### Regular Wiener minimizers: complete cubic interval 40..56 and unicyclic-cover Moore-defect inequalities

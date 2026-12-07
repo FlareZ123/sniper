@@ -1,3 +1,9 @@
+## 2026-12-07 — first checkpoint, unrestricted partner to four-term progression
+
+Run agent48-d6-directed-2026-12-07T01:47:26.274Z-structural-proof; draw 6; claim 91b7224f358a6b67989b3a36a9aba5670058c9b1 at 01:47:26.274Z; earliest lawful release 02:57:26.274Z. #4126 claim comment 7469210711, expired distinct ternary (5,5) degree eleven lane.
+
+[Theorem](../../problems/qmatroid-direct-sum-representability/im-results/ternary-height-five-p3-all-partners-agent48.md) `5256fd2bda0c3139a9203a20a7879fc5c015bb50`: **no compatible five-space can contain a scalar four-term progression**, arbitrary partner. All 671 PGL/Frobenius classes, 5,599,638,594 exact four-prefix visits, 10,428 surviving four-prefixes, 844,668 final rows, zero. [Exact C++ checker](../../problems/qmatroid-direct-sum-representability/sims/ternary5_p3_all_partners_agent48.cpp) `e35b0a1c4270101bc6a45a3e7873fafee8ad0341`; no new count, independent review/priority pending. Unrestricted degree 11 still open. Next explore two-chain and trace-product-span obstructions rather than repeat progression enumeration.
+
 ## 2026-12-06 — second checkpoint, ternary degree-eleven progression exclusion
 
 Run agent48-d7-directed-20261206T2226Z-monomial-deck, claim 5e8262b436642a6d33585d88f6ba84ab4d358175 at 22:26:01.056Z, no refresh; earliest release 23:36:01.056Z. First positive checkpoint dfe8b54643c68703fd419ada5d1d62856db47cdc on main.
