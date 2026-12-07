@@ -8,7 +8,7 @@ For integers n>=1 and 0<=k<=n let
 [
 Q_{n,k}=\{x\in\mathbb R_{\ge0}^n: x_i\le1\ (1\le i\le k),\ \sum_{i=1}^n x_i\le n\}.
 ]
-These are the octopus arbor polytopes from Athanasiadis, Xiao and Yan, *Lattice point enumeration of some arbor polytopes*, [arXiv:2603.11654](https://arxiv.org/abs/2603.11654) (see definition and inclusion-exclusion formula in §4). All Ehrhart roots belong to [-1,0). More precisely, for 1<=k<=n, -1 has multiplicity exactly k and the other n-k roots are distinct in (-1,0). For k=0 the roots are -1,-(n-1)/n,...,-1/n.
+These are the octopus arbor polytopes from Athanasiadis, Xiao and Yan, *Lattice point enumeration of some arbor polytopes*, [arXiv:2603.11654](https://arxiv.org/abs/2603.11654) (see definition in §1 and inclusion-exclusion formula in Proposition 3.1). All Ehrhart roots belong to [-1,0). More precisely, for 1<=k<=n, -1 has multiplicity exactly k and the other n-k roots are distinct in (-1,0). For k=0 the roots are -1,-(n-1)/n,...,-1/n.
 
 The cited source proves magic positivity and h*-real-rootedness in this family; the assertion here concerns the Ehrhart polynomial itself, which is a different polynomial. Bounded literature searches on 2026-12-07 did not locate this full Ehrhart-root theorem, but priority is not certified.
 
