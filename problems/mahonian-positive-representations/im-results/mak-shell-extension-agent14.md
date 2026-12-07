@@ -164,3 +164,19 @@ For all-order equality use the separated deletion lemma: for a signed anchored/o
 ## 8. Scope and next obligations
 
 This strengthens the unconditional simultaneous MAK program from the smallest positive macro shell to the exact third-shell distribution classification and nonnegative integral output for every Mahonian narrow correction through macro norm 1/10. The next positive shells and the unrestricted full Q32/Q33 remain open. Larger-shell finite survivors must not be called Mahonian without an all-order law; positive output can nevertheless be certified without that sufficiency. No new original-problem count. Independent review of the analytic slot arguments, the complete enumeration and the certificate table is requested.
+
+## 8. Exact minimum positive lengths
+
+For the 52 positive-shell functions (restricted to n≥4), the minimum length of a nonnegative real expression equals that of a nonnegative integral expression. The exact counts are:
+
+| q | minimum 3 | minimum 4 |
+|---:|---:|---:|
+|48|10|0|
+|72|9|9|
+|96|0|2|
+|120|5|9|
+|144|0|8|
+|Total|24|28|
+
+**Proof.** No signed expression of length at most two can represent any F=M+H with H=O(n) uniformly. Only the two unrestricted dashed unanchored pair types can contribute quadratically; evaluating on increasing and decreasing words forces their coefficients to be 0 and 1, respectively. All other terms are O(n). But on the two increasing blocks (k+1,...,2k,1,...,k), M=k whereas inv=k², a contradiction as k→∞. Thus every minimum is at least three. For 24 functions, [certificate table](../sims/minimum3_certificates.txt) provides explicit positive integer length-three formulas. The exact checker verifies them literally at n=4,...,7; the separated-deletion proof in §7 with four marked positions 1,3,5,7 and their fixed successors extends equality to every n≥4. For each of the other 28 functions, the same table gives an integer linear functional ℓ on evaluations on specific permutations from S4 through S7. The verifier checks ℓ(P)≥0 for **every** one of the 116 flagged pattern counts of length one, two or three (all masks and endpoint flags, including fully open cubics and short-only patterns), and ℓ(F)<0. Therefore no real nonnegative combination of these counts equals F. The length-four upper bound follows from §7. This establishes exact minima without relying on a solver's infeasibility status. Run [verify_minimum14.py](../sims/verify_minimum14.py): PASS 52 candidates, 116 pattern types, 5904 permutations, 24 positive triples, 28 exact separators (largest coefficient 1919). The optimization used only to discover the certificates is not part of the proof. The minimum statement concerns long functions, not arbitrary independently prescribed short-order values; padding gives a length-four upper bound for those as before.
+
