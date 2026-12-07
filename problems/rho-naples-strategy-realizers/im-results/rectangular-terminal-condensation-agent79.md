@@ -236,7 +236,11 @@ For \(p>1/2\), the macroscopic saddle dominates the numerator:
 \mathbb E[L^p\mid S_h+L=n]
 \sim\frac{\lambda_n}{1+\lambda_n}\Delta_n^p.
 \]
-The separate \(p=1/2\) formula is essential when \(d_n\to\infty\) very slowly: the endpoint term \(c\log r_n\) need not be negligible compared with \(\lambda_n\Delta_n^{1/2}\). This is another non-uniform-integrability effect, not a contradiction.
+The separate \(p=1/2\) formula is essential when \(d_n\to\infty\) very slowly: the endpoint term \(c\log r_n\) need not be negligible compared with \(\lambda_n\Delta_n^{1/2}\). This is another non-uniform-integrability effect, not a contradiction. In fact this borderline moment has its own earlier crossover. When \(d_n^2=O(\log\log s_n)\), one has \(\lambda_n\to0\), \(r_n\sim s_n/d_n\), and \(\lambda_n\Delta_n^{1/2}\sim\sqrt a\,e^{d_n^2/2}/d_n\). Balancing this against \(c\log r_n\sim\sqrt{a/(2\pi)}\log s_n\) gives
+\[
+d_n^2=2\log\log s_n+\log\log\log s_n-\log\pi+o(1).
+\]
+Thus the rare macroscopic branch can dominate \(\mathbb E\sqrt L\) while its probability still tends to zero; this precedes the mass crossover \(d_n^2\sim\log s_n\).
 
 Together with the finite-\(d\) theorem in §6, Theorems 7.1--7.2 give a complete subsequential classification for every sequence with \(h/n\to\gamma_c\): from any subsequence one can extract a further subsequence on which \(d_n\) converges to a finite real number or tends to one of the two infinities; in the positive infinite case one can further extract \(\lambda_n\to\lambda\in[0,\infty]\). Thus no additional critical-density scaling regime is being silently omitted.
 
