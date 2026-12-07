@@ -7,6 +7,7 @@ must be from a trusted checkout; the target repository contributes Git data only
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -106,30 +107,95 @@ def lookup_page(repo: Path, revision: str, kind: str, query: str, *,
         lookup.ROOT = previous_root
 
 
+
+def record_page(repo: Path, revision: str, source: str, line: int,
+                expected_blob: str, *, offset: int = 0, limit: int = 1200) -> dict:
+    """Retrieve a bounded exact logical line from a pinned canonical source.
+
+    Match the discovery parser's one-based splitlines() numbering. The
+    returned text excludes the line terminator; offsets count Unicode code
+    points, not encoded bytes. The entire underlying Git blob is verified
+    inside CI, never sent through the connector.
+    """
+    if not SHA.fullmatch(revision) or not SHA.fullmatch(expected_blob):
+        raise ValueError("record mode requires exact lowercase commit and source blob SHAs")
+    if source not in lookup.INDEXES and not lookup.DETAIL_SHARD.fullmatch(source):
+        raise ValueError("record mode requires an exact canonical index or direct detail-shard path")
+    if not 1 <= line <= 1_000_000 or offset < 0 or not 1 <= limit <= 2000:
+        raise ValueError("record mode requires line 1..1000000, offset >= 0 and limit 1..2000")
+    def git_bytes(*args):
+        return subprocess.check_output(["git", *args], cwd=repo)
+    actual = git_bytes("rev-parse", "--verify", "--end-of-options",
+                       revision + "^{commit}").decode("ascii").strip()
+    if actual != revision:
+        raise ValueError("requested SHA does not identify that exact commit")
+    entry = git_bytes("ls-tree", "-z", revision, "--", source).decode("utf-8")
+    fields = entry.rstrip("\0").split("\t")
+    if len(fields) != 2 or fields[1] != source:
+        raise ValueError("missing or ambiguous exact source path")
+    mode, kind, oid = fields[0].split()
+    if mode not in ("100644", "100755") or kind != "blob" or oid != expected_blob:
+        raise ValueError("source is not an ordinary file at the expected blob pin")
+    size = int(git_bytes("cat-file", "-s", oid))
+    if not 0 <= size <= 64 * 1024 * 1024:
+        raise ValueError("source exceeds the 64 MiB CI record-read safety bound")
+    blob = git_bytes("cat-file", "blob", oid)
+    actual_oid = hashlib.sha1(("blob " + str(len(blob)) + "\0").encode("ascii") + blob).hexdigest()
+    if len(blob) != size or actual_oid != oid or b"\0" in blob:
+        raise ValueError("source byte length, Git object hash or text integrity mismatch")
+    lines = blob.decode("utf-8").splitlines()
+    if not 1 <= line <= len(lines):
+        raise ValueError("line outside exact source")
+    record = lines[line - 1]
+    if offset > len(record):
+        raise ValueError("character offset outside exact record")
+    stop = min(offset + limit, len(record))
+    return {
+        "schema": "sniper-pinned-research-record-v1",
+        "revision": revision, "source": source, "blob": oid, "blob_bytes": size,
+        "line": line, "line_characters": len(record),
+        "line_sha256": hashlib.sha256(record.encode("utf-8")).hexdigest(),
+        "offset": offset, "limit": limit,
+        "next_offset": stop if stop < len(record) else None,
+        "text": record[offset:stop],
+        "url": "https://github.com/FlareZ123/sniper/blob/" + revision + "/" +
+               quote(source, safe="/") + "#L" + str(line),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=lookup.ROOT)
     parser.add_argument("--revision", required=True)
-    parser.add_argument("--kind", choices=("slug", "literal"), required=True)
+    parser.add_argument("--kind", choices=("slug", "literal", "record"), required=True)
     parser.add_argument("--query", required=True)
     parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--limit", type=int, default=10)
+    parser.add_argument("--line", type=int, default=0)
+    parser.add_argument("--expected-blob", default="")
     parser.add_argument("--include-details", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
-        result = lookup_page(args.repo, args.revision, args.kind, args.query,
-                             offset=args.offset, limit=args.limit,
-                             include_details=args.include_details)
+        if args.kind == "record":
+            result = record_page(args.repo, args.revision, args.query, args.line,
+                                 args.expected_blob, offset=args.offset, limit=args.limit)
+        else:
+            result = lookup_page(args.repo, args.revision, args.kind, args.query,
+                                 offset=args.offset, limit=args.limit,
+                                 include_details=args.include_details)
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         parser.exit(2, f"Lookup failed: {exc}\n")
     if args.output:
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # Each record is one ASCII JSON line, not arbitrary Markdown or a GitHub
     # workflow command. Keep logs bounded even when the matched line is huge.
-    print(json.dumps({k: v for k, v in result.items() if k != "rows"}, ensure_ascii=True))
-    for row in result["rows"]:
-        print(json.dumps(row, ensure_ascii=True))
+    if args.kind == "record":
+        print(json.dumps(result, ensure_ascii=True))
+    else:
+        print(json.dumps({k: v for k, v in result.items() if k != "rows"}, ensure_ascii=True))
+        for row in result["rows"]:
+            print(json.dumps(row, ensure_ascii=True))
     return 0
 
 

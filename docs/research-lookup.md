@@ -366,6 +366,19 @@ python3 scripts/bounded_research_lookup.py --repo . --revision <full-commit-sha>
 python3 scripts/test_bounded_research_lookup.py
 ```
 
+
+### Retrieve the exact full record after a preview
+
+When a matched line is truncated and whole-index transport is unavailable, reuse the **same workflow** with the exact returned `revision`, `kind: record`, `query: <source path>`, `line: <one-based line>`, `expected_blob: <blob>`, `offset: 0`, and `limit: 1200` (range 1–2000). Use the same revision, path, line and blob for continuation, replacing only the Unicode code-point offset with `next_offset` until null. `include_details` is immaterial in this mode: the exact source may be any tracked canonical index or ordinary direct detail-shard path. Discovery still searches only the documented scope. Each result includes the exact text slice, source identity, logical-line character count, full-line SHA-256 and pinned URL. Concatenate text fields **without separators**, excluding the original line terminator; all pages must have identical source pins and line hash, and the reconstructed UTF-8 line must match that hash. The full Git blob is byte-length and Git-object-hash checked inside the trusted CI controller (64 MiB operational ceiling); it is not transferred through the connector. Blank lines and Unicode are handled explicitly. The same JSON artifact and bounded ASCII JSON log transport are used. Prefer the artifact or smaller slices if a log consumer truncates a page. This is exact text navigation, not a proof review or permission to write.
+
+Local example:
+
+```sh
+python3 scripts/bounded_research_lookup.py --repo . --revision <full-commit-sha> \
+  --kind record --query results/README.md --line 1234 --expected-blob <source-blob-sha> \
+  --offset 0 --limit 1200
+```
+
 ## Large canonical index reads by immutable Git blob
 
 The portfolio and result catalogs are growing toward the Contents API's 1 MiB inline-content boundary. Avoid retrieving an entire catalog into the conversation, and do not interpret a truncated/failed file response as missing mathematical evidence. The optional [immutable index reader](../scripts/connector_index_snapshot.js) reads one of the seven existing canonical index files (`problems/README.md`, `results/README.md`, and the five existing result companions) from its exact blob ID rather than relying on inline Contents API text. It resolves a full commit, checks the two direct Git trees and ordinary file mode, fetches the pinned blob, and recomputes its Git SHA-1 object ID and UTF-8 byte length. It rejects incomplete trees, altered or partial bytes, stale explicit blob pins, and files over a conservative 4 MiB safety bound.

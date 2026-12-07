@@ -116,7 +116,7 @@ For human browsing without GitHub's large-Markdown rendering limits, [run the re
 [Revision-pinned review navigation and cached index sessions](docs/research-lookup.md#reuse-one-verified-index-snapshot-across-review-lookups): locate exact catalog anchor backlinks and reuse verified canonical text across repeated lookups.
 
 
-[Bounded CI lookup for oversized canonical indexes](docs/research-lookup.md#bounded-ci-lookup-for-large-indexes-no-connector-blob-transfer): exact-revision slug or literal-text lookup, with bounded previews, pinned source/blob links and paging, even when whole-index connector transport is unavailable. Read-only and optional.
+[Bounded CI lookup for oversized canonical indexes](docs/research-lookup.md#bounded-ci-lookup-for-large-indexes-no-connector-blob-transfer): exact-revision slug or literal-text lookup, with bounded previews, pinned source/blob links and paging; the same workflow retrieves an exact long record in bounded character pages even when whole-index connector transport is unavailable. Read-only and optional.
 
 ## Proof revision checks
 

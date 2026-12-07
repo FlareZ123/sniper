@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise real Git objects, historical pins, scope and bounded pagination."""
 from pathlib import Path
+import hashlib
 import subprocess
 import tempfile
 import unittest
@@ -96,6 +97,84 @@ class TestBoundedLookup(unittest.TestCase):
             self.page("literal", "a", offset=-1)
         with self.assertRaises(ValueError):
             bounded.lookup_page(self.repo, "HEAD", "literal", "a")
+
+
+    def test_exact_record_reconstruction_and_historical_pin(self):
+        found = self.page("literal", "needle")["rows"][1]
+        source, line, pin = found["source"], found["line"], found["blob"]
+        expected = "x" * 1500 + " Needle " + "y" * 1500 + " [Alpha](../problems/alpha/README.md)"
+        pieces = []
+        offset = 0
+        while offset is not None:
+            result = bounded.record_page(self.repo, self.rev, source, line, pin,
+                                         offset=offset, limit=1200)
+            pieces.append(result["text"])
+            self.assertEqual(result["line_sha256"], hashlib.sha256(expected.encode()).hexdigest())
+            self.assertEqual(result["line_characters"], len(expected))
+            self.assertEqual(result["blob"], pin)
+            self.assertLessEqual(len(result["text"]), 1200)
+            offset = result["next_offset"]
+        self.assertEqual("".join(pieces), expected)
+        self.write(source, "replacement\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "changed source")
+        self.assertEqual(bounded.record_page(self.repo, self.rev, source, line, pin)["text"],
+                         expected[:1200])
+        with self.assertRaises(ValueError):
+            bounded.record_page(self.repo, self.git("rev-parse", "HEAD"), source, line, pin)
+
+    def test_record_beyond_connector_ceiling(self):
+        source = "results/README.md"
+        text = "x" * (4 * 1024 * 1024 + 1) + " suffix😀"
+        self.write(source, text + "\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "oversized canonical source")
+        rev = self.git("rev-parse", "HEAD")
+        pin = self.git("rev-parse", rev + ":" + source)
+        page = bounded.record_page(self.repo, rev, source, 1, pin,
+                                   offset=len(text)-8, limit=8)
+        self.assertGreater(page["blob_bytes"], 4 * 1024 * 1024)
+        self.assertEqual(page["text"], " suffix😀")
+        self.assertEqual(page["line_sha256"], hashlib.sha256(text.encode()).hexdigest())
+        self.assertIsNone(page["next_offset"])
+
+    def test_record_unicode_empty_and_invalid_inputs(self):
+        source = "results/catalog-details-20261206-fixture.md"
+        pin = self.git("rev-parse", self.rev + ":" + source)
+        record = "[Alpha](../problems/alpha/README.md) needle café"
+        result = bounded.record_page(self.repo, self.rev, source, 1, pin,
+                                     offset=len(record)-4, limit=4)
+        self.assertEqual(result["text"], "café")
+        self.assertIsNone(result["next_offset"])
+        # CRLF, non-BMP text, an empty line, and no trailing newline.
+        (self.repo / source).write_bytes("a😀\r\n\r\nz".encode())
+        self.git("add", ".")
+        self.git("commit", "-qm", "unicode")
+        rev = self.git("rev-parse", "HEAD")
+        new_pin = self.git("rev-parse", rev + ":" + source)
+        self.assertEqual(bounded.record_page(self.repo, rev, source, 1, new_pin,
+                                              offset=1, limit=1)["text"], "😀")
+        self.assertEqual(bounded.record_page(self.repo, rev, source, 2, new_pin)["text"], "")
+        self.assertEqual(bounded.record_page(self.repo, rev, source, 3, new_pin)["text"], "z")
+        for kwargs in ({"offset": -1}, {"offset": 3}, {"limit": 0}, {"limit": 2001}):
+            with self.assertRaises(ValueError):
+                bounded.record_page(self.repo, rev, source, 1, new_pin, **kwargs)
+        for args in ((rev, source, 0, new_pin), (rev, source, 4, new_pin),
+                     (rev, source, 1, pin), ("HEAD", source, 1, new_pin),
+                     (rev, "problems/alpha/README.md", 1, new_pin),
+                     (rev, "results/../results/README.md", 1, new_pin),
+                     (rev, "results/catalog-details-20261206-missing.md", 1, new_pin)):
+            with self.assertRaises(ValueError):
+                bounded.record_page(self.repo, *args)
+        # A tracked symlink is a blob but not an ordinary research source.
+        (self.repo / source).unlink()
+        (self.repo / source).symlink_to("README.md")
+        self.git("add", ".")
+        self.git("commit", "-qm", "symlink")
+        rev = self.git("rev-parse", "HEAD")
+        new_pin = self.git("rev-parse", rev + ":" + source)
+        with self.assertRaises(ValueError):
+            bounded.record_page(self.repo, rev, source, 1, new_pin)
 
 
 if __name__ == "__main__":

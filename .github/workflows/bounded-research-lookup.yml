@@ -7,25 +7,33 @@ on:
         required: true
         type: string
       kind:
-        description: Exact problem-link slug or literal case-insensitive text
+        description: Exact problem-link slug, literal case-insensitive text, or pinned record
         required: true
         type: choice
-        options: [slug, literal]
+        options: [slug, literal, record]
         default: slug
       query:
-        description: Exact slug or single-line literal (maximum 200 characters)
+        description: Exact slug, literal (max 200 characters), or record source path
         required: true
         type: string
+      line:
+        description: Record mode only, one-based source line from lookup
+        type: number
+        default: 0
+      expected_blob:
+        description: Record mode only, exact source blob SHA from lookup
+        type: string
+        default: ''
       include_details:
         description: Include directly linked detail shard files (one hop)
         type: boolean
         default: false
       offset:
-        description: Zero-based matching-line offset
+        description: Zero-based matching-line offset (record mode uses Unicode character offset)
         type: number
         default: 0
       limit:
-        description: Number of matching lines (1–20)
+        description: Matching lines (1–20), or record characters (1–2000)
         type: number
         default: 10
 permissions:
@@ -70,6 +78,8 @@ jobs:
           REVISION: ${{ inputs.revision }}
           KIND: ${{ inputs.kind }}
           QUERY: ${{ inputs.query }}
+          LINE: ${{ inputs.line }}
+          EXPECTED_BLOB: ${{ inputs.expected_blob }}
           INCLUDE_DETAILS: ${{ inputs.include_details }}
           OFFSET: ${{ inputs.offset }}
           LIMIT: ${{ inputs.limit }}
@@ -80,7 +90,7 @@ jobs:
           if [[ "$INCLUDE_DETAILS" == true ]]; then extra+=(--include-details); fi
           python3 -B control/scripts/bounded_research_lookup.py --repo research \
             --revision="$REVISION" --kind="$KIND" --query="$QUERY" \
-            --offset="$OFFSET" --limit="$LIMIT" "${extra[@]}" \
+            --offset="$OFFSET" --limit="$LIMIT" --line="$LINE" --expected-blob="$EXPECTED_BLOB" "${extra[@]}" \
             --output "$RUNNER_TEMP/research-lookup.json"
       - name: Retain bounded page
         uses: actions/upload-artifact@v4
