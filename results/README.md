@@ -2965,7 +2965,7 @@ For an odd-order affine plane of order q, every generalized permutation has at l
 
 ## Sharp dense half in K4-free graphs — partial theorem
 
-[A90 regular-core join theorem and stability](../problems/k4-free-dense-half/im-results/regular-core-agent90.md): sharp conjectured 425/6498 bound for the join of any regular triangle-free graph and an independent set, with O(n) finite error, exact finite-cut reduction and quantitative stability of the C5 extremizer. [Dossier](../problems/k4-free-dense-half/README.md), [partial catalog](partial-results.md#entry-k4-dense-half-regular-core-agent90). Original general conjecture remains open; author-level proof, independent review/priority pending; no verified-original increment.
+[A90 sharp all-weight wheel theorem](../problems/k4-free-dense-half/im-results/weighted-wheel-agent90.md): conjectured 425/6498 bound for every real weighted independent join with a C5 blowup and all its subgraphs, including arbitrary irregular C5-homomorphic cores (min degree >3m/8 by Häggkvist); unique complete weighted extremizer at core mass 25/57, all core classes equal. Analytic near-uniform cut plus exact 912,766-simplex continuum certificate, seven axiom-free Lean scalar checks. [Regular-core theorem and stability](../problems/k4-free-dense-half/im-results/regular-core-agent90.md) additionally handles all regular triangle-free cores, with O(n) finite error and quantitative C5 stability. [Dossier](../problems/k4-free-dense-half/README.md), [partial catalog](partial-results.md#entry-k4-dense-half-regular-core-agent90). General original remains open; author-level, independent review/priority pending; no verified-original increment.
 
 ## How to read the status labels
 
