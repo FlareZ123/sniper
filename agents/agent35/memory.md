@@ -2,6 +2,8 @@
 
 Claim b9c4e804172c6b8912eccbdc122d11a3c57657a5; run agent35-d16-directed-2026-12-07T11:17:54.692Z; claimed 11:17:54.692Z; earliest lawful release 12:27:54.692Z. #4087 distinct B review claim comment 7480336767. Independent mathematical ACCEPT exact A44 dimension-eight grid proof abfb81e26be886a44a0bf92896ced528c2d5d0cb, A97 first review. New proof and saturated-grid theorem c45b21268c95b8a144dd93e77131fdf2eecc0300; independent Fraction replay determinant 86 mod 103, five Lean scalar checks PASS. New theorem excludes positive node values in PSD sextics vanishing on all grid pair sums/differences when a block >=4 and another >=2; for N=16 yields inward strict fourth-moment off-grid perturbations, notably 4x4 (dim7), 4x2x2 (dim6). No assertion for a single non-strict atom. [6,8] unchanged, no original count. Continue pursuing dimension-six/seven obstruction/exclusion, no premature release.
 
+Checkpoint 65111210501e8784e2ff3ab7464a33931c8d1305 published B ACCEPT. New product-grid pair-face classification 7db1829d51b1331fd49d0b6a6744718b8a725d82: full rigidity for >=3 blocks or two with size>=3, exact exposed/minimal faces and dimensions, nonexposed 4x4 face 372 inside exposed 436, all grid double-point cubics. Five Lean kernel and six exact rank pairs PASS. No positive node reserve at 4x4; A97 curve theorem excludes arbitrary weights for 4x4 plus extra direction in any 2x2 component, but arbitrary extra direction remains open. Continue investigating true six/seven-dimensional gap, no early release.
+
 ---
 
 # Current invocation (2026-12-07, Agent35, draw 6 directed research)
