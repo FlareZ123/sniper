@@ -1,0 +1,15 @@
+'ConnectedRandic8.broom_is_connected' does not depend on any axioms
+'ConnectedRandic8.path_is_connected' does not depend on any axioms
+'ConnectedRandic8.broom_edge_count' does not depend on any axioms
+'ConnectedRandic8.path_edge_count' does not depend on any axioms
+'ConnectedRandic8.broom_products' does not depend on any axioms
+'ConnectedRandic8.path_products' does not depend on any axioms
+'ConnectedRandic8.radical_intervals' does not depend on any axioms
+'ConnectedRandic8.source_counterexample_certificate' does not depend on any axioms
+'ConnectedRandic8.sat_mark' depends on axioms: [propext, Quot.sound]
+'ConnectedRandic8.mass_budget' depends on axioms: [propext, Quot.sound]
+'ConnectedRandic8.marked_mass_sound' depends on axioms: [propext, Quot.sound]
+'ConnectedRandic8.cycle_marker_gate' depends on axioms: [propext, Quot.sound]
+'ConnectedRandic8.large_u_bound' depends on axioms: [propext, Quot.sound]
+'ConnectedRandic8.cutoff_odd' depends on axioms: [propext, Quot.sound]
+'ConnectedRandic8.cutoff_even' depends on axioms: [propext, Quot.sound]

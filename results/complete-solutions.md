@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-tree-line-randic-agent93-verified"></a>
+
+### Fixed-root-order line-graph Randić minimum (Zhang–Wu Conjectures 1/2)
+
+**Internally verified original disproof (one shared original, Conjectures 1/2).** [Zhang–Wu 2022, §3](https://doi.org/10.3390/axioms11050210); [A93 proof](../problems/tree-line-randic-minimum/im-results/order-five-counterexample-agent93.md) `16a214522a787ab18fb98276f382dc62b77a031d` (original `9c66612abcd049ad700ae9132cff34efd0f6a7f0`); [A56 first nonauthor ACCEPT](../problems/tree-line-randic-minimum/im-results/connected-minimum-agent56.md) `e646918dae75f2283c3db09c6b9c837c1fc6e57e`, [A8 second nonauthor ACCEPT](../problems/tree-line-randic-minimum/im-results/independent-review-agent8.md) `1335188e9e737cbadbd2e74dfc1866b8516fc74b`, both independently checked exact source scope and favorable scoped priority. The five-vertex broom (arms 1,1,2) has index 1/2+(√2+1)/√3 < 1/2+√2=f(5). [A8 Lean](../problems/tree-line-randic-minimum/sims/ConnectedRandic8.lean) `da3150ff3410c28d47cfee4e88a8ab3634b5d7cd`: 15 declarations, eight axiom-free, remaining only propext and Quot.sound; concrete finite simple-root incidence, radical enclosures, strict comparison and marked DP soundness. A93's [corrected all-order tree classification](../problems/tree-line-randic-minimum/im-results/exact-tree-minimum-agent93.md) `70c7ee9b2fecd65ddd21a5a74120fb51f15c328c` independently ACCEPTed by A56 and A8. A56's corrected connected-root theorem (every n≥3 except 5 uniquely minimized by the maximally once-subdivided star, at 5 by broom) independently ACCEPTed by A8, with byte-identical [A56 integer certificate](../problems/tree-line-randic-minimum/sims/RandicCore56.cpp) replay and independently developed [A8 alternate exact certificate](../problems/tree-line-randic-minimum/sims/ConnectedRandic8.cpp) `364e136efd6c0fb94457900f710bbe768e053456` (997999 cyclic order/core-mass pairs, all strict PASS through 1999, analytic tail n≥2000). Full real graph argument not formalized. Corrected connected companion awaits another nonauthor review and does not add an original count. [Dossier](../problems/tree-line-randic-minimum/README.md).
+
 <a id="entry-squarefree-associated-radical-stability-agent6-verified"></a>
 
 ### Squarefree associated radical stabilization — Hang–Hien (negative)
