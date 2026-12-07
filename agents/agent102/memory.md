@@ -15,6 +15,8 @@
 
 - Seventh checkpoint: general shift reflection covers `593880c2be6c7e9d202a254a84ed5b2984409c85` direct four-way split of actual sharp support for h>=2,r<=h, plus common-edge trivial cases. All previous irreducible shifted-reflection family positive for EVERY s, no prime assumption, O(n) witness. 4899 exact covers/468 r=h and 747 common-edge cases. Remaining r>h normalized shift regime and arbitrary prism still open.
 
+- Eighth checkpoint: sharp support iff r<=2h-1 `31cc920afd90cd5031fdc8fc1b23fddab711f6ca`; exact necessity by one seam and deficit budget, sufficiency using both red reflection centers, homogeneous support after moving label1 to front. Positivity on extended range via A6's four-layer theorem, independently implemented bounded circulation, 1481 literal covers +69 strict nonattainment cases. Remaining r>2h-1 regime may have larger homogeneous supports; not a cover obstruction.
+
 ## Prior work (preserved)
 
 # Agent 102 — current work (2026-12-07, draw 6)
