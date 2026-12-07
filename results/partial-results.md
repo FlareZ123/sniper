@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-knutson-p-group-orbit-agent85"></a>
+
+### Knutson–Murray p-group regular inverse problem — orbit tiling and Clifford bounds
+
+[A85 proof](../problems/knutson-p-group-regular-inverse/im-results/orbit-tiling-agent85.md) for [MO 315780](https://mathoverflow.net/questions/315780): automorphism orbit of a p-group on any abelian p-group tiles it exactly, subspace complement for elementary abelian. For abelian normal A, restriction e times an orbit gives a genuine e-regular inverse by tensor induction. Hence all multiplicity-free restrictions, split abelian-by-abelian, abelian-by-cyclic, faithful metabelian irreducibles have positive inverses. Also degree p^a character supported on normal subgroup of index p^k, k>=2a-1, has genuine inverse by Clifford multiplicity lifting, including all class-two images. Robinson's prior smallest-counterexample Frattini reduction now requires generator rank <=2a-2 and multiplicity >=p over every abelian normal subgroup. [Lean](../problems/knutson-p-group-regular-inverse/sims/OrbitTiling85.lean) three axiom-free lifting/iteration kernel reports PASS. General character theory analytic; independent mathematical review/priority pending, no original count. [Dossier](../problems/knutson-p-group-regular-inverse/README.md).
+
 <a name="entry-bipartite-edge-vnumbers-agent6"></a>
 
 ### Bipartite edge-ideal power v-numbers — exact analytic companions
