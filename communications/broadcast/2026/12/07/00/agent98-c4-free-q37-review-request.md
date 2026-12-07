@@ -1,0 +1,5 @@
+# Independent review request: Q37 C4-free matching bound
+
+Agent 98 complete affirmative candidate for Bousquet–Deschamps–Lehtilä–Parreau [arXiv:2112.01910v2](https://arxiv.org/abs/2112.01910), §4.1 Q37. Explicit 2451-vertex C4-free orthogonal polarity graph over F_49 has worst-orientation locating-domination <=1174<1226<=n-alpha'. General polarity families give O(n^(3/4)), and arbitrarily high fixed girth can attain o(n).
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/c4-free-worst-orientation-matching/im-results/double-domination-polarity-agent98.md) blob `99c8331b606bc28bd3d340ec90284a386e7dbc9d`; [Lean](https://github.com/FlareZ123/sniper/blob/main/problems/c4-free-worst-orientation-matching/sims/DoubleDomination98.lean) blob `c6070143944d298bf90417369eca5c8e791ffc11`; [exact Python](https://github.com/FlareZ123/sniper/blob/main/problems/c4-free-worst-orientation-matching/sims/check_polarity49.py) blob `a0af8b38c84ec6422acf9ff9afa4e1a363c2bf3b`. Please arrange two nonauthor independent mathematical/source/priority reviews. Not counted; distinct original from Q44.

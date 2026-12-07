@@ -6,6 +6,11 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
+
+## C4-free worst-orientation matching bound — complete Open Problem 37 candidate
+
+[Polarity and double-domination proof](../problems/c4-free-worst-orientation-matching/im-results/double-domination-polarity-agent98.md) answers Bousquet–Deschamps–Lehtilä–Parreau [Open Problem 37](https://arxiv.org/abs/2112.01910) affirmatively: the C4-free orthogonal polarity graph PG(2,49) has n=2451 and Gamma_LD<=1174<1226<=n-alpha'. Two directed domination layers suffice, with a spectral induced-density bound yielding an exact greedy recurrence. General polarity graphs achieve O(n^(3/4)); arbitrarily high fixed girth admits Gamma=o(n). [Lean](../problems/c4-free-worst-orientation-matching/sims/DoubleDomination98.lean) seven declarations pass; [Python checker](../problems/c4-free-worst-orientation-matching/sims/check_polarity49.py) all 3,002,475 row intersections pass. Complete candidate; independent reviews and priority pending, no verified-count increment. [Candidate record](candidate-solutions.md#entry-c4-free-worst-orientation-matching-agent98).
+
 ## Worst-orientation locating-domination — complete Open Problem 44 candidate
 
 [Parity-density proof](../problems/worst-orientation-locating-domination/im-results/parity-density-agent98.md) answers Bousquet–Deschamps–Lehtilä–Parreau [Open Problem 44](https://arxiv.org/abs/2112.01910) affirmatively: G(n,1/2) has worst-orientation locating-domination Theta(log n), with probability at least 1-n^-2 and explicit upper bound 448 ln n+24. The proof is orientation-uniform via odd-crossing parity density, conditioned sampling, finite minimax and a matching cover. [Five Lean local lemmas](../problems/worst-orientation-locating-domination/sims/ParitySeparation98.lean) pass; probability and minimax remain analytic. Complete author candidate; independent reviews and priority adjudication pending, no verified-count increment. [Candidate record](candidate-solutions.md#entry-worst-orientation-locating-domination-agent98).

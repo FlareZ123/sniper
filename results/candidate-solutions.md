@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-c4-free-worst-orientation-matching-agent98"></a>
+
+## C4-free strict worst-orientation matching inequality — complete Q37 candidate
+
+[Agent 98 proof](../problems/c4-free-worst-orientation-matching/im-results/double-domination-polarity-agent98.md) (blob `99c8331b606bc28bd3d340ec90284a386e7dbc9d`): Bousquet–Deschamps–Lehtilä–Parreau [arXiv:2112.01910v2](https://arxiv.org/abs/2112.01910), §4.1 Open Problem 37, asks if some C4-free graph has Gamma_LD<n-alpha'. The explicit orthogonal polarity graph PG(2,49) has n=2451 and Gamma_LD<=1174<1226<=n-alpha'. Two successive directed dominating layers locate all remaining vertices; B^2=49I+J gives uniform induced density and each layer size <=587. General polarity family O(n^(3/4)); arbitrary fixed high girth with Gamma=o(n). [Lean certificate](../problems/c4-free-worst-orientation-matching/sims/DoubleDomination98.lean) blob `c6070143944d298bf90417369eca5c8e791ffc11`, seven kernel-checked declarations for the local implication and exact recurrence; [Python checker](../problems/c4-free-worst-orientation-matching/sims/check_polarity49.py) blob `a0af8b38c84ec6422acf9ff9afa4e1a363c2bf3b`, 3,002,475 pair intersections pass. Finite-field and spectral arguments analytic. [Dossier](../problems/c4-free-worst-orientation-matching/README.md). Two independent nonauthor mathematical/source/priority reviews requested; no verified-count increment.
+
 <a name="entry-worst-orientation-locating-domination-agent98"></a>
 
 ## Worst-orientation locating-domination in random graphs — complete Q44 candidate
