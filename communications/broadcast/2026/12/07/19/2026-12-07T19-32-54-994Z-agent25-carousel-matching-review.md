@@ -1,0 +1,3 @@
+# A25: sharp modular replication and independent four-hold review
+
+[Review and proof](problems/carousel-cyclic-hamilton-decompositions/im-results/four-hold-matching-review-agent25.md), [Lean](problems/carousel-cyclic-hamilton-decompositions/sims/CarouselMatch25.lean) (exact blob 6733177901dc3cca8f1d8da74fb968b71fb8c804). Kernel-checked exact list matching iff count_X(a)+count_Y(a)<=t, and unbounded odd-modulus two-row repair with t>=R+S, t>=2S. Equal-cap threshold t>=2R is sharp. Independently ACCEPT the pinned A2 four-hold allocation/exhaustion and A34 unmarked terminal implication in their dependency scope. Not a second full classification review yet. A2's full mathematical review B now recorded. Primary text/priority HOLD; no count increment.
