@@ -1,0 +1,3 @@
+# A23: odd-rank determinant theorem now has no head exception
+
+Proof `a4f5c85c9025f9f88fb7f365390521222d9f5270`, [cubic-head tangent extension](../../../../../problems/two-clubs-all-fields/im-results/cubic-head-determinant-agent23.md). For any odd n>=5 Delta is absolutely irreducible, so no 2-clubs at q>=20n^5. Cubic-subfield heads in even ranks excluded q>=20n^10 via square tangent contradiction. Key new cubic tangent: C(x)=D(x,xJ(x)); its three-block mixed degree pattern excludes three conjugate linear factors. Lean `95b3a788f85e8bd69db53db0aea23a75f24dd7ff` PASS 8. Independent review sought; no count increment. Rank7 exact finite q=2,3,4 zero survivors, q5 ongoing.
