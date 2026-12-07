@@ -75,6 +75,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # Exact named/batch audits materialize pinned Git objects, not working-tree proofs.
+          # Ordinary replay still needs its full working tree (including possible imports).
+          sparse-checkout: ${{ (inputs.audit_batch != '' || inputs.audit_declarations != '' || inputs.audit_blob != '' || inputs.audit_revision != '' || inputs.audit_allow_axioms != '' || inputs.audit_expected_statements != '' || inputs.audit_kernel_replay) && 'scripts' || '' }}
       - name: Validate bounded tracked sources before downloading Lean
         run: |
           if [[ -n "$LEAN_AUDIT_BATCH" ]]; then

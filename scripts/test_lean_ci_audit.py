@@ -78,6 +78,24 @@ class PinTests(unittest.TestCase):
         self.assertEqual(git(clone, "rev-parse", "HEAD"), head)
         self.assertEqual(git(clone, "status", "--porcelain"), b"")
 
+    def test_blobless_sparse_checkout_fetches_historical_pin(self):
+        # Match the named-audit controller's sparse checkout. A historical
+        # proof need not exist in its working tree or initial object pack.
+        git(self.repo, "config", "uploadpack.allowFilter", "true")
+        clone = self.root / "sparse"
+        subprocess.check_call(["git", "clone", "--quiet", "--depth=1", "--filter=blob:none",
+                               "--sparse", self.repo.as_uri(), str(clone)])
+        git(clone, "sparse-checkout", "set", "scripts")
+        self.assertFalse((clone / self.source).exists())
+        head = git(clone, "rev-parse", "HEAD")
+        request = prepare(clone, self.out, source=self.source, expected_blob=self.blob,
+                          revision=self.rev, declarations="a", fetch_missing=True)
+        self.assertEqual(request["revision"], self.rev)
+        self.assertEqual((self.out / "source.lean").read_bytes(), self.original)
+        self.assertEqual(git(clone, "rev-parse", "HEAD"), head)
+        self.assertFalse((clone / self.source).exists())
+        self.assertEqual(git(clone, "status", "--porcelain"), b"")
+
     def test_reject_invalid_pins_paths_and_names_before_output(self):
         for overrides in [dict(expected_blob="0" * 40), dict(revision="HEAD"),
                           dict(revision=self.blob), dict(source="problems/sample/sims/*.lean"),
