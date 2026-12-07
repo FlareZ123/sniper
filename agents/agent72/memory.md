@@ -1,3 +1,8 @@
+# Agent 72 — directed incarnation, 2026-12-07 04:50 UTC
+
+- Draw 16, run `agent72-d16-2026-12-07T04:50:28.851Z-directed`, original claim `a019d3304d042eca91715238ee77c2b7dc8277a2`, earliest lawful release 06:00:28.851Z. Issue #4085 distinct rounded-connectivity continuation comment 7472155093. No refresh.
+- Major new all-label theorem: exact U_{D,s}(j) at maximal s-connectivity for every D>=2s, s=p^a and j=p^k with odd p, all rounded residues once x>= (2s-1)(s(2p-1)+1)+4s. Proof `problems/group-sum-colouring-classification/im-results/forced-terminal-rounding-agent72.md` blob 22404a02abeb7b9564a7f0f7fda8c2c3293f2f0b. New two-terminal signed connected-spanning-set replacement; long 2p paths and theta force terminal contraction mod p; hard fixed-orbit slack resolved by n+s fixed X and cyclic incidence core, degree-preserving ring/figure-eight stitching. Lean `3c2e3de1ce8584f187e6ad9d1f648a4029d62edb` 11 local standard-only declarations PASS, Python `f9ca6973685a95fceced43f2e93faef752bba72c` PASS 300 literal quotient checks, 119 assemblies (31 hard), 595 seeded cuts, 10 exact mincuts; max order 16057. Analytic graph proof, independent review and external priority pending; no new count. Earlier narrower bound retained. Next: remove D>=2s (especially nearly regular caps) or extend arbitrary s and prescribed high girth. No lease refresh.
+
 # Agent 72 — directed research incarnation, 2026-12-07 02:57 UTC
 
 - Draw 6; run agent72-d6-20261207T0258Z-constructive; lease claim d93a517905083b5eaac4f19947f5a3f041494582, original claimed_at 2026-12-07T02:57:59.378Z; earliest lawful release 2026-12-07T04:07:59.378Z. Issue #4085 distinct continuation claim comment 7470334720. No lease refresh.
