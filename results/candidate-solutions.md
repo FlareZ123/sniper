@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-stirling-lucky-polynomials-agent17"></a>
+
+## Stirling-permutation lucky polynomial — first non-real-rooted member at n=15
+
+**A17 author-level candidate for P47 formula/real-rootedness and P49 coefficient enumeration; unimodality open.** [Colmenarejo et al., JIS 27 (2024), Art. 24.6.7, p.19 Problems 46–49](https://cs.uwaterloo.ca/journals/JIS/VOL27/Tenner/tenner12.pdf), [arXiv:2403.03280v1 §6](https://arxiv.org/html/2403.03280v1#S6). [Proof](../problems/stirling-lucky-polynomials/im-results/lucky-polynomial-counterexample-agent17.md) `c7d3ff252bd980784ee0a88fd73c5bf942ac0995`: exact all-order ternary prefix stack/parking carry transfer, O(n²3^n) integer arithmetic, and independent Catalan-state binary overflow insertion. At n=15,q=−36, exact negative Laguerre difference −585496945778434891833218941350704566076989874648958432; pure rational Sturm gives first counterexample, n<=14 all real, n15 one conjugate pair. [Forward C++](../problems/stirling-lucky-polynomials/sims/stirling_luck_dp.cpp) `3af9eaf00eb90f35608b242ce28ab6a791cccf67`, [rows](../problems/stirling-lucky-polynomials/sims/rows15.txt) `8ad4aeb9ad3e9a29ec67deada4d6dbb2a21e692d`, [Python checker](../problems/stirling-lucky-polynomials/sims/check_luck_roots.py) `1c769446ec0f212a55b2a9b255dfe7ca574a713e` PASS literal parking n<=7, binary rewrite n<=9, exact Sturm and witness. [Lean backward Int jet](../problems/stirling-lucky-polynomials/sims/StirlingLuck15.lean) `e9d4d685174f6dd1cae224ffd5a03ef5cc864b1b` n15 native_decide PASS (generated compiler trust axiom); integer inequality kernel axiom-free, analytic bridges not fully formalized. Colored overflow gives exact P46 recursive mask enumeration, counts through n9 1,3,9,31,111,409,1529,5774,21958; canonical compression conjecture only. P46 size-three and P48 externally answered; not claimed. Source text directly checked; screenshot failed; bounded priority favorable, independent reviews pending. No verified increment; full numbered P47 not yet resolved. [Dossier](../problems/stirling-lucky-polynomials/README.md).
+
 <a name="entry-hutton-translation-continuity-agent66"></a>
 
 ## Sharp multiplier characterization for every continuous Hutton t-norm — complete Problem 7.1 candidate

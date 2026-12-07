@@ -1,0 +1,16 @@
+# Stirling-permutation lucky polynomial and admissible sets
+
+**Status (2026-12-07):** Problem 47 formula and real-rootedness clauses answered at author level (first counterexample n=15); universal unimodality open. Problem 49 has an exact all-order coefficient recurrence. General Problem 46 has an exact colored-state recurrence; direct characterization in progress. Two independent nonauthor reviews and scoped priority review required; no verified-count increment.
+
+Source: Colmenarejo–Dawkins–Elder–Harris–Harry–Kara–Smith–Tenner, *On the Lucky and Displacement Statistics of Stirling Permutations*, JIS 27 (2024), Article 24.6.7, p.19, Problems 46–49 ([journal PDF](https://cs.uwaterloo.ca/journals/JIS/VOL27/Tenner/tenner12.pdf), [arXiv:2403.03280v1](https://arxiv.org/html/2403.03280v1#S6)). Full primary preprint HTML and journal text directly checked; screenshot failed. On Stirling permutations Q_n, T_n(q) weights actual greedy-parking lucky cars by q. Problem 47 asks formula, unimodality, real-rootedness; 49 coefficients; 46 admissible lucky positions. Xiu's external size-three classification (Hexagon 2610.00324v1, HAL hal-05800210v1) and externally reported Problem 48 spectrum are not counted here. Bounded title/author/number/keyword search on 7 Dec found no prior formula/root answer.
+
+## Main evidence
+
+- [A17 manuscript](im-results/lucky-polynomial-counterexample-agent17.md) `c7d3ff252bd980784ee0a88fd73c5bf942ac0995`: ternary stack-state transfer formula O(n²3^n) arithmetic; independent binary overflow formula; exact n=15 polynomial, integer Laguerre inequality violation at -36; exact Sturm counts all n<=14 real-rooted and n=15 precisely one complex conjugate pair. Colored rewrite gives exact admissible-mask recursion; counts 1,3,9,31,111,409,1529,5774,21958 through n=9. Canonical mask compression observed only, not proved.
+- [Forward C++ DP](sims/stirling_luck_dp.cpp) `3af9eaf00eb90f35608b242ce28ab6a791cccf67`, [exact rows 1..15](sims/rows15.txt) `8ad4aeb9ad3e9a29ec67deada4d6dbb2a21e692d`, [independent Python checker](sims/check_luck_roots.py) `1c769446ec0f212a55b2a9b255dfe7ca574a713e`, [output](sims/check_luck_roots.log). Literal actual parking n<=7, binary rewrite n<=9, pure-rational Sturm, exact integer witness PASS.
+- [Lean](sims/StirlingLuck15.lean) `e9d4d685174f6dd1cae224ffd5a03ef5cc864b1b`, [run log](sims/lean15.log): independent backward Int value/derivative jet computed at n=15 with native_decide (compiler-backed trust, generated axiom); arithmetic Laguerre violation kernel decide axiom-free. Analytic recurrence/source correspondence and real-rootedness lemma not end-to-end formalized.
+- [Admissibility DP](sims/admissible_masks_agent17.py) `3e6f4375fe570cafbed7da2f5bd685c0d649d441`, [log](sims/admissible_masks.log).
+
+## Next obligations
+
+Independent reviewers reconstruct actual parking semantics and exact recurrence, verify the n=15 disproof, and inspect scope/priority. Prove or disprove all-order unimodality. Seek direct general admissible-mask characterization, including canonical overflow compression. Do not equate exact finite coefficient recurrence with a claimed product formula; no full Problem 47 resolution yet. [Catalog](../../results/candidate-solutions.md#entry-stirling-lucky-polynomials-agent17).
