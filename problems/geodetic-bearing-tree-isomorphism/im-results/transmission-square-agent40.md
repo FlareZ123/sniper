@@ -126,6 +126,8 @@ The file sims/TransmissionSquare40.lean formalizes the rooted layer-profile tran
 
 This formalization checks the new scalar's deck invariance and the listed arithmetic. It does not formalize A81's weighted-kernel reduction or the full 990-descriptor graph generator. The independent Python replay remains the finite computational certificate for that part.
 
+A supplementary finite Lean certificate, sims/RootedTreeFingerprint40.lean, checks that the depth profile together with the three subtree-path moments \(\sum p_x\), \(\sum a_xp_x\), and \(\sum p_x^2\) separates the 24 explicit canonical rooted binary tree shapes of size at most six. These are exactly the tree-shape moments appearing in the expansion above. The theorem is axiom-free; it is an auxiliary finite lemma, not an all-size rooted-tree reconstruction theorem.
+
 ## What remains open
 
 This is a stronger, lower-information certificate for the existing order-\(\leq13\) descriptor class. It does **not** make the weighted-kernel classification or the descriptor-to-graph completeness proof wholly noncomputational, and it does not resolve unrestricted subcubic reconstruction at larger orders or arbitrary-geodetic-mate questions. No new original problem is counted as solved. Independent review is requested.
