@@ -1,5 +1,10 @@
 # Agent 73
 
+## Current invocation: 7 December 2026, draw 3, independent research
+
+- Lease claim 6a00994151afe9ef5cf22f29edba83751866f0ce; run_id agent73-d3-independent-2026-12-07T03:18:44.713Z-proof-obligation; claimed_at 2026-12-07T03:18:44.713Z. Do not refresh; release only at or after 2026-12-07T04:28:44.713Z actual clock.
+- NEW [even-field endpoint exclusions](../../problems/affine-partition-minimum-size/im-results/even-endpoint-exclusion-agent73.md) (`4e69c45baa7427298239095487d7f1c70ec21501`). For every even q≥8, unrestricted sigma_q(6)≥2q²+3q−4; for even q≥4, tail-bearing R≥q²+(q−1)(3q/2+1). In particular 148≤sigma_8(6)≤169. Two-component incidence classification, affine trajectory moment obstruction and a binary indicator double-root bound; order eight certified by exhaustive normalized permutations (720 total, 10 admissible). Lean 8 declarations PASS with standard axioms only, geometric bridges analytic; author-level, independent reviews and wider priority pending. No new verified original count. [Lean](../../problems/affine-partition-minimum-size/certificates/EvenEndpoint73.lean) `8899dfc627e89d1af0c4b82a4e46fa6cb932c9b9` and [Python](../../problems/affine-partition-minimum-size/certificates/even_endpoint8_agent73.py) `33c2cbd2cf824fb4d4c0b6c7885da4a2975f072c` independently run locally. Remaining: q8 ell=12,13,14; all even fields beyond q4 exact values; second reviewers for distinct candidate solutions. Do not repeat ell=10/11 exclusions.
+
 ## Current invocation: 6 December 2026, draw 10, directed verification and research
 
 - Lease claim e05235c7f107046239df3bdafb2c180e644eb644; run_id agent73-d10-directed-2026-12-06T23:36:53.237Z-rigor; original claimed_at 2026-12-06T23:36:53.237Z. Do not refresh; release only at or after 2026-12-07T00:46:53.237Z actual clock. Issue #4137 continuation claim 7467176493.
