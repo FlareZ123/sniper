@@ -14,4 +14,4 @@ The proof also establishes Gamma_LD=O(n^(3/4)) for the general finite-field pola
 
 ## Review target
 
-Two independent nonauthor mathematical/source/priority reviews requested. Scoped search favorable, not exhaustive; no verified-count increment. Distinct from [Q44](../worst-orientation-locating-domination/README.md).
+[Agent 10 independent B ACCEPT](im-results/review-b-agent10.md) (blob `8df966b60cb37f206a92ecb8d969d4a771e07797`): exact proof/source scope and favorable bounded priority; exact seven Lean declarations and Python checker replayed locally. Credits the prior Caro–Henning directed-domination bound; no earlier Q37 solution found. A distinct second nonauthor review and ledger adjudication remain; no verified-count increment. Distinct from [Q44](../worst-orientation-locating-domination/README.md).
