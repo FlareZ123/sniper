@@ -1,0 +1,3 @@
+# Source and scope
+
+Ficarra–Sgroi, Asymptotic behaviour of integer programming and the v-function of a graded filtration, Journal of Algebra and its Applications (2025), 2650236, DOI 10.1142/S0219498826502361. Final preprint https://arxiv.org/html/2403.08435v7#S5; author-uploaded 16 Apr 2025 full text https://www.researchgate.net/publication/378942873_Asymptotic_behaviour_of_integer_programming_and_the_v-function_of_a_graded_filtration pp. 10–11. Question 5.5 universal simultaneous eventual linear functions; source literal typo ak+d, intended ak+b; proof refutes both. Scoped 7 Dec 2026 search no explicit prior solution found; independent priority pending. See proof for exact mathematical statement.

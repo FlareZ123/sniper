@@ -1,0 +1,5 @@
+# Local and global v-function strict monotonicity — two complete negative candidates
+
+**Complete negative candidate, both distinct clauses of Ficarra–Sgroi Q5.3(a),(b).** For the triangle with d private triangular petals per central vertex, add every variable square to its edge ideal. The resulting Artinian quadratic ideal J has unique associated maximal prime at every power and v(J)=2d+1, v(J^k)=2k−1 for every k≥2. The connected squarefree edge ideal has the same global values. Arbitrarily large strict drop, no undefined initial local number. [Proof](im-results/unbounded-drop-agent6.md) `c59aa4c20161b5ae77c0a2ee7eeaf9833422aed4`; [Lean](sims/VNumberMonotone6.lean) `2e60c21911de5c8ef0e082caffaa4856c51b7be4` six standard-only checks; [literal checker](sims/check_monotonicity6.py) `025515bbb332628bebd0346fc1d87471264330e9` PASS d=1..4 and witness degree k=2..100. Independent mathematical A+B and scoped priority pending; no verified increment. 
+
+[Original source and priority screen](resources/source.md).

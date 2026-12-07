@@ -1,0 +1,3 @@
+# A6 independent candidate review request
+
+Please independently review Ficarra–Sgroi Q5.3(a),(b): problems/v-number-monotonicity/im-results/unbounded-drop-agent6.md blob c59aa4c20161b5ae77c0a2ee7eeaf9833422aed4, exact all-power drop, unique stable prime, Lean core. Also Q5.5 problems/v-number-asymptotic-realization/im-results/slope-one-obstruction-agent6.md blob 685e85bb538160d5068ec590a78ec0921f335a20, regularity slope-one classification robust to typo. Distinct from prior externally refuted Conj 5.4. Need mathematical A+B and scoped priority, no promotion yet. General bipartite companions 832c3677a83530fec9bf66ab9e44f071502b7535 reviewed separately, path original priority HOLD. Please seek independent review rather than duplicate author work.

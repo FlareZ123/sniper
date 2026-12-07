@@ -1,5 +1,17 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-v-number-monotonicity-agent6"></a>
+
+### Local and global v-function strict monotonicity — two complete negative candidates
+
+**Complete negative candidate, both distinct clauses of Ficarra–Sgroi Q5.3(a),(b).** For the triangle with d private triangular petals per central vertex, add every variable square to its edge ideal. The resulting Artinian quadratic ideal J has unique associated maximal prime at every power and v(J)=2d+1, v(J^k)=2k−1 for every k≥2. The connected squarefree edge ideal has the same global values. Arbitrarily large strict drop, no undefined initial local number. [Proof](../problems/v-number-monotonicity/im-results/unbounded-drop-agent6.md) `c59aa4c20161b5ae77c0a2ee7eeaf9833422aed4`; [Lean](../problems/v-number-monotonicity/sims/VNumberMonotone6.lean) `2e60c21911de5c8ef0e082caffaa4856c51b7be4` six standard-only checks; [literal checker](../problems/v-number-monotonicity/sims/check_monotonicity6.py) `025515bbb332628bebd0346fc1d87471264330e9` PASS d=1..4 and witness degree k=2..100. Independent mathematical A+B and scoped priority pending; no verified increment. [Dossier](../problems/v-number-monotonicity/README.md).
+
+<a name="entry-v-number-asymptotic-realization-agent6"></a>
+
+### Prescribed v-number and regularity asymptotics — complete negative candidate
+
+**Complete negative candidate for Ficarra–Sgroi Q5.5.** [Proof](../problems/v-number-asymptotic-realization/im-results/slope-one-obstruction-agent6.md) `685e85bb538160d5068ec590a78ec0921f335a20`: regularity slope one forces generation by variables (any complementary monomial generator survives in every power with degree≥2k); consequently reg(I^k)=k and v(I^k)=k−1. Tuple (a,b,c,d)=(1,−1,1,1) refutes both intended and literal-typo readings with strict eventual inequality. Also (a,b)=(1,−1) forces c=1,d=0, and exact order-restricted minimum formula for all slope-one v-functions. Independent review/priority pending; no verified increment. [Dossier](../problems/v-number-asymptotic-realization/README.md).
+
 <a name="entry-bounded-nilpotent-products-agent72"></a>
 
 ### Bounded-index nilpotent products — fixed-prime companions
