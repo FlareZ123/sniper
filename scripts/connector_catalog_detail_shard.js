@@ -1,5 +1,7 @@
 // Optional pure planner for bounded catalog detail shards. No writes or mathematical review.
 function planCatalogDetailShard({catalogs,edits,shardName,maxShardBytes=131072}){
+  // Literal inequalities (e.g. b<a and ...) are not HTML anchor markup.
+  const anchorMarkup=/<a(?:\s+[\w:.-]+)*(?:\s+[\w:.-]+\s*=|\s*\/?>)/i;
   const validCatalog=n=>n==="candidate-solutions.md"||n==="partial-results.md"||n==="current-findings-detail.md";
   const validAnchor=a=>typeof a==="string"&&/^entry-[A-Za-z0-9_-]+$/.test(a);
   const bytes=s=>{let n=0;for(const c of s){const p=c.codePointAt(0);n+=p<128?1:p<2048?2:p<65536?3:4}return n};
@@ -24,7 +26,7 @@ function planCatalogDetailShard({catalogs,edits,shardName,maxShardBytes=131072})
   for(const e of edits){
     const {catalog,anchor,oldLine,summary}=e;
     if(!validCatalog(catalog)||!validAnchor(anchor)||typeof oldLine!=="string"||oldLine.length<=600||/[\r\n]/.test(oldLine)||
-       typeof summary!=="string"||!summary.trim()||/[\r\n]|<a\s|catalog-details-/.test(summary)||
+       typeof summary!=="string"||!summary.trim()||anchorMarkup.test(summary)||/[\r\n]|catalog-details-/.test(summary)||
        summary.includes("]("))throw Error("Invalid literal edit (summary is one line, without links or anchors)");
     const key=catalog+"#"+anchor;if(seen.has(key))throw Error("Duplicate catalog record: "+key);seen.add(key);
     if(!work.has(catalog)){
@@ -92,7 +94,7 @@ function testPlanCatalogDetailShard(){
   const oldLine="[Proof](../problems/example/proof.md) blob `"+pin+"`: "+"α".repeat(900)+". [Review](../problems/example/review.md) ACCEPT.";
   const old2="- "+marker2+" **Second theorem.** [Proof](../problems/second/proof.md) "+"B".repeat(900)+"; priority pending.";
   const c=marker+"\r\n### Example theorem\r\n\r\n"+oldLine+"\r\n\r\n"+old2+"\r\nUnrelated text.\r\n";
-  const opts={catalogs:{"candidate-solutions.md":c},edits:[{catalog:"candidate-solutions.md",anchor:"entry-test",oldLine,summary:"Candidate theorem; ACCEPT, priority pending."},{catalog:"candidate-solutions.md",anchor:"entry-second",oldLine:old2,summary:"Partial result; priority pending."}],shardName:"catalog-details-20261204-test.md"};
+  const opts={catalogs:{"candidate-solutions.md":c},edits:[{catalog:"candidate-solutions.md",anchor:"entry-test",oldLine,summary:"For b<a and s units, candidate theorem; ACCEPT, priority pending."},{catalog:"candidate-solutions.md",anchor:"entry-second",oldLine:old2,summary:"Partial result; priority pending."}],shardName:"catalog-details-20261204-test.md"};
   const r=planCatalogDetailShard(opts), out=r.files["results/candidate-solutions.md"],detail=r.files["results/"+opts.shardName];
   if(r.changed.length!==2||!out.includes(pin)||!out.includes("- "+marker2+" **Second theorem.**")||!out.endsWith("\r\nUnrelated text.\r\n")||!detail.includes(oldLine)||!detail.includes(old2.replace(marker2,"").replace(/^- /,"").trim())||r.savedBytes<1000||r.shardBytes<2700)throw Error("Positive regression failed");
   const currentName="current-findings-detail.md", currentAnchor="entry-current-example", currentMarker='<a name="entry-current-example"></a>';
@@ -125,7 +127,14 @@ function testPlanCatalogDetailShard(){
     {...opts,catalogs:{"candidate-solutions.md":c.replace(oldLine,oldLine+" [Complex](https://example.org/a(b))")},edits:[{...opts.edits[0],oldLine:oldLine+" [Complex](https://example.org/a(b))"}]}
   ];
   for(const [i,bad] of rejects.entries()){let rejected=false;try{planCatalogDetailShard(bad)}catch(e){rejected=true}if(!rejected)throw Error("Unsafe plan accepted: "+i)}
-  return "PASS: exact scoped lines, inline and heading anchors, current companion forwarding, same-file fragment relocation, UTF-8 bytes, CRLF, evidence links/pins, unrelated text, stale/ambiguous/overlapping/nested/complex/oversize/fenced/alternate-anchor rejection";
+  
+  // Fail closed on real markup while the positive fixture exercises literal b<a.
+  for(const markup of ['<A ID = "entry-embedded"></A>','<a hidden href="x">','<a>','<a name=']){
+    let rejected=false;try{planCatalogDetailShard({...opts,edits:[{...opts.edits[0],summary:"Candidate "+markup}]})}catch(e){rejected=/Invalid (?:literal|reviewed)/.test(String(e))}
+    if(!rejected)throw Error("HTML anchor markup in summary accepted: "+markup);
+  }
+  
+  return "PASS: literal mathematical inequalities and real-anchor refusal; exact scoped lines, inline and heading anchors, current companion forwarding, same-file fragment relocation, UTF-8 bytes, CRLF, evidence links/pins, unrelated text, stale/ambiguous/overlapping/nested/complex/oversize/fenced/alternate-anchor rejection";
 }
 
 if(typeof module!=="undefined"){module.exports={planCatalogDetailShard,testPlanCatalogDetailShard};if(require.main===module)console.log(testPlanCatalogDetailShard());}

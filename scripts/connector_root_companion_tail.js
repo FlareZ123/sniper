@@ -1,5 +1,7 @@
 // Optional literal repair of root-owned detail accounts with nonterminal links. No writes or mathematical verdicts.
 function planRootCompanionTail({root,details,edits,maxShardBytes=131072}={}){
+  // Literal inequalities (e.g. b<a and ...) are not HTML anchor markup.
+  const anchorMarkup=/<a(?:\s+[\w:.-]+)*(?:\s+[\w:.-]+\s*=|\s*\/?>)/i;
   const sections={"## What has been achieved":"what-has-been-achieved","## Current cross-problem findings":"current-cross-problem-findings","## Important continuing research fronts":"important-continuing-research-fronts"};
   const marker="**Current companion frontier.**";
   const detailMarker="**Detailed current companion findings and evidence.**";
@@ -51,7 +53,7 @@ function planRootCompanionTail({root,details,edits,maxShardBytes=131072}={}){
   const ownership=new Map();
   for(const l of orig)for(const m of refs(l))if(m[1].startsWith("catalog-details-"))ownership.set(m[1],(ownership.get(m[1])??0)+1);
   for(const {oldLine,summary} of edits){
-    require(typeof oldLine==="string"&&oldLine.startsWith("- **")&&!/[\r\n]|<!--|-->|<a\s/.test(oldLine)&&typeof summary==="string"&&summary.trim()&&!/[\r\n]|<!--|-->|<a\s|\]\(|\b[0-9a-f]{40}\b/i.test(summary),"Invalid literal record or editorial summary");
+    require(typeof oldLine==="string"&&oldLine.startsWith("- **")&&!anchorMarkup.test(oldLine)&&!/[\r\n]|<!--|-->/.test(oldLine)&&typeof summary==="string"&&summary.trim()&&!anchorMarkup.test(summary)&&!/[\r\n]|<!--|-->|\]\(|\b[0-9a-f]{40}\b/i.test(summary),"Invalid literal record or editorial summary");
     const hits=orig.flatMap((l,i)=>l===oldLine?[i]:[]);
     require(hits.length===1&&rv[hits[0]]&&r.lines[hits[0]]===oldLine,"Stale, ambiguous, or hidden root record");
     const i=hits[0],title=oldLine.match(/^- \*\*[^*\r\n]+\*\*(?:[.:])?\s*/)?.[0];
@@ -109,10 +111,10 @@ function testRootCompanionTail(){
   const pin="1234567890abcdef1234567890abcdef12345678",other="abcdef1234567890abcdef1234567890abcdef12";
   const name="catalog-details-20261206-fixture.md",a="entry-root-example",ref="[Full account]("+name+"#"+a+")";
   const title="- **Example (partial):** ",prefix=title+"[Principal proof](../problems/example/proof.md) "+pin+".";
-  const tail="[Companion](../problems/example/im-results/companion.md) (exact `"+other+"`): "+"α".repeat(900)+". [Same](#related). [Companion](../problems/example/im-results/companion.md). Other hash `"+pin+"`.";
+  const tail="[Companion](../problems/example/im-results/companion.md) (exact `"+other+"`): "+"α".repeat(900)+". For b<a and s units, [Same](#related). [Companion](../problems/example/im-results/companion.md). Other hash `"+pin+"`.";
   const line=prefix+" "+ref+". "+tail,doc="# Results\n\n**607 internally verified complete original-problem solutions**\n\n## Current cross-problem findings\n\n"+line+"\n\n- Unrelated.\n";
   const section='<a name="'+a+'"></a>\n\n### Example\n\n[Return](README.md#current-cross-problem-findings).\n\nPrior detailed evidence.\n';
-  const f=(content,c="1")=>({content,sha:c.repeat(40)}),base={root:f(doc),details:{[name]:f(section,"2")},edits:[{oldLine:line,summary:"Companion theorem; independent review pending."}]};
+  const f=(content,c="1")=>({content,sha:c.repeat(40)}),base={root:f(doc),details:{[name]:f(section,"2")},edits:[{oldLine:line,summary:"For b<a and s units, companion theorem; independent review pending."}]};
   const p=planRootCompanionTail(base),r=p.files["results/README.md"],d=p.files["results/"+name];
   if(p.savedBytes<1000||!r.includes(prefix)||!r.includes("607 internally")||!r.includes("[Same](#related)")||!r.includes("(exact `"+other+"`)")||!r.endsWith("- Unrelated.\n")||!r.includes(ref+".\n")||!d.includes(tail.replace("](#related)","](README.md#related)"))||!d.endsWith("Prior detailed evidence.\n")||p.changed[0].pins!==2||p.guards["results/"+name]!=="2".repeat(40))throw Error("Positive fixture failed");
   const bad=[
@@ -137,7 +139,16 @@ function testRootCompanionTail(){
   const secondSection=section.replaceAll("Example","Second").replaceAll(a,"entry-root-second");
   const multi=planRootCompanionTail({root:f(doc.replace(line+"\n",line+"\n"+secondLine+"\n").replaceAll("\n","\r\n")),details:{[name]:f(section+secondSection,"2")},edits:[base.edits[0],{oldLine:secondLine,summary:"Second companion; review pending."}]});
   if(multi.changed.length!==2||/(?<!\r)\n/.test(multi.files["results/README.md"])||!multi.files["results/"+name].includes("entry-root-second"))throw Error("Shared shard / CRLF fixture failed");
-  return "PASS: exact tail relocation, root link/hash order, adjacent pins, relative fragments, prior body, count, 14 rejection fixtures, CRLF and shared shard";
+  
+  // Fail closed on real markup while the positive fixture exercises literal b<a.
+  for(const markup of ['<A ID = "entry-embedded"></A>','<a hidden href="x">','<a>','<a name=']){
+    let rejected=false;try{planRootCompanionTail({...base,edits:[{...base.edits[0],summary:"Candidate "+markup}]})}catch(e){rejected=/Invalid (?:literal|reviewed)/.test(String(e))}
+    if(!rejected)throw Error("HTML anchor markup in summary accepted: "+markup);
+  }
+  const anchoredLine=line.replace("For b<a and s units,",'<A ID = "entry-embedded"></A>');
+  let refusedAnchor=false;try{planRootCompanionTail({...base,root:f(doc.replace(line,()=>anchoredLine)),edits:[{...base.edits[0],oldLine:anchoredLine}]})}catch(e){refusedAnchor=String(e).includes("Invalid literal record")}
+  if(!refusedAnchor)throw Error("HTML anchor markup in source record accepted");
+  return "PASS: literal mathematical inequalities and real-anchor refusal; exact tail relocation, root link/hash order, adjacent pins, relative fragments, prior body, count, 14 rejection fixtures, CRLF and shared shard";
 }
 
 if(typeof module!=="undefined"){module.exports={planRootCompanionTail,testRootCompanionTail};if(require.main===module)console.log(testRootCompanionTail());}

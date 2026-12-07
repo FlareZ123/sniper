@@ -1,6 +1,8 @@
 // Optional pure planner for expanded catalog records already linked to bounded detail accounts.
 // This is structural maintenance, not mathematical review or a research gate. No writes.
 function planExistingDetailRefresh({catalogs,details,edits,maxShardBytes=131072}={}){
+  // Literal inequalities (e.g. b<a and ...) are not HTML anchor markup.
+  const anchorMarkup=/<a(?:\s+[\w:.-]+)*(?:\s+[\w:.-]+\s*=|\s*\/?>)/i;
   const validCatalog=n=>["candidate-solutions.md","partial-results.md","current-findings-detail.md"].includes(n);
   const validShard=n=>typeof n==="string"&&/^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(n);
   const validAnchor=a=>typeof a==="string"&&/^entry-[A-Za-z0-9._-]+$/.test(a);
@@ -40,7 +42,7 @@ function planExistingDetailRefresh({catalogs,details,edits,maxShardBytes=131072}
   for(const e of edits){
     const {catalog,anchor,oldLine,summary}=e;
     if(!validCatalog(catalog)||!validAnchor(anchor)||typeof oldLine!=="string"||oldLine.length<601||/[\r\n]/.test(oldLine)||
-       typeof summary!=="string"||!summary.trim()||/[\r\n]|<a\s|catalog-details-|\]\(/.test(summary))throw Error("Invalid reviewed literal edit");
+       typeof summary!=="string"||!summary.trim()||anchorMarkup.test(summary)||/[\r\n]|catalog-details-|\]\(/.test(summary))throw Error("Invalid reviewed literal edit");
     const key=catalog+"#"+anchor;if(seen.has(key))throw Error("Duplicate catalog edit: "+key);seen.add(key);
     const c=load(catalog,catalogs),orig=c.initial,vis=visible(orig),pos=orig.flatMap((l,i)=>l===oldLine?[i]:[]);
     if(pos.length!==1||!vis[pos[0]]||c.lines[pos[0]]!==oldLine)throw Error("Stale, ambiguous or fenced catalog line: "+key);
@@ -106,7 +108,7 @@ function testExistingDetailRefresh(){
   const line2='- <a id="'+b+'"></a> **Second theorem.** '+ "β".repeat(1400)+". [Proof](../problems/second/proof.md). [Full account]("+s+"#"+db+").";
   const cat=['<a name="'+a+'"></a>','### First theorem','','An untouched first paragraph.','',line,'',line2,'','Unrelated text.',''].join("\r\n");
   const detail=['# Earlier details','','<a name="'+da+'"></a>','### First theorem','','[Canonical]('+p+'#'+a+').','','Earlier proof account with exact text.','','<a name="'+db+'"></a>','### Second theorem','','[Canonical]('+p+'#'+b+').','','Earlier second account.',''].join("\n");
-  const base={catalogs:{[p]:f(cat)},details:{[s]:f(detail,"2")},edits:[{catalog:p,anchor:a,oldLine:line,summary:"Current result; independent review pending."},{catalog:p,anchor:b,oldLine:line2,summary:"Second result; priority pending."}]};
+  const base={catalogs:{[p]:f(cat)},details:{[s]:f(detail,"2")},edits:[{catalog:p,anchor:a,oldLine:line,summary:"For b<a and s units, current result; independent review pending."},{catalog:p,anchor:b,oldLine:line2,summary:"Second result; priority pending."}]};
   const r=planExistingDetailRefresh(base),c=r.files["results/"+p],d=r.files["results/"+s];
   if(r.changed.length!==2||r.savedBytes<2000||!c.includes(pin)||!c.includes('[Earlier account]('+s+'#'+da+')')||!c.includes('- <a id="'+b+'"></a> **Second theorem.**')||!c.endsWith("\r\nUnrelated text.\r\n")||!d.includes("Earlier proof account with exact text.")||!d.includes("Earlier second account.")||!d.includes("]("+p+"#entry-two)")||d.includes("](#entry-two)")||d.includes("[Earlier account]("+s+"#"+da+")")||r.guards["results/"+s]!=="2".repeat(40)||r.shardSizes["results/"+s]<3000)throw Error("Positive fixture failed");
   const reject=[
@@ -129,7 +131,14 @@ function testExistingDetailRefresh(){
     {...base,details:{[s]:f(detail.replace("Earlier proof account with exact text.","Earlier proof account.\n[Duplicate]("+p+"#"+a+")."),"2")}}
   ];
   for(const [i,x] of reject.entries()){let ok=false;try{planExistingDetailRefresh(x)}catch(e){ok=true}if(!ok)throw Error("Unsafe fixture accepted: "+i)}
-  return "PASS: two existing accounts, exact prior detail, pins/links/anchors, second paragraph, fragment relocation, Unicode/CRLF, immutable guards, and 17 rejection fixtures";
+  
+  // Fail closed on real markup while the positive fixture exercises literal b<a.
+  for(const markup of ['<A ID = "entry-embedded"></A>','<a hidden href="x">','<a>','<a name=']){
+    let rejected=false;try{planExistingDetailRefresh({...base,edits:[{...base.edits[0],summary:"Candidate "+markup}]})}catch(e){rejected=/Invalid (?:literal|reviewed)/.test(String(e))}
+    if(!rejected)throw Error("HTML anchor markup in summary accepted: "+markup);
+  }
+  
+  return "PASS: literal mathematical inequalities and real-anchor refusal; two existing accounts, exact prior detail, pins/links/anchors, second paragraph, fragment relocation, Unicode/CRLF, immutable guards, and 17 rejection fixtures";
 }
 
 if(typeof module!=="undefined"){module.exports={planExistingDetailRefresh,testExistingDetailRefresh};if(require.main===module)console.log(testExistingDetailRefresh());}

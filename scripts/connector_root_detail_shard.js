@@ -1,5 +1,7 @@
 // Optional pure root-owned detail-shard planner. No repository writes or mathematical review.
 function planRootDetailShard({root,edits,shardName,maxShardBytes=131072}={}){
+  // Literal inequalities (e.g. b<a and ...) are not HTML anchor markup.
+  const anchorMarkup=/<a(?:\s+[\w:.-]+)*(?:\s+[\w:.-]+\s*=|\s*\/?>)/i;
   const require=(ok,msg)=>{if(!ok)throw Error(msg)};
   const bytes=s=>{let n=0;for(const c of s){const p=c.codePointAt(0);n+=p<128?1:p<2048?2:p<65536?3:4;}return n};
   const owners=new Map([["## Current cross-problem findings","current-cross-problem-findings"],["## What has been achieved","what-has-been-achieved"],["## Important continuing research fronts","important-continuing-research-fronts"]]);
@@ -23,7 +25,7 @@ function planRootDetailShard({root,edits,shardName,maxShardBytes=131072}={}){
   const changed=[],skipped=[],seenLines=new Set(),seenAnchors=new Set(),sections=[];
   for(const e of edits){
     const {oldLine,summary,detailAnchor}=e??{};
-    require(typeof oldLine==="string"&&!/[\r\n]/.test(oldLine)&&oldLine.startsWith("- ")&&typeof summary==="string"&&summary.trim()&&!/[\r\n]|<a\s|catalog-details-|\]\(|[0-9a-f]{40}/.test(summary)&&/^entry-root-[A-Za-z0-9_-]+$/.test(detailAnchor??""),"Invalid literal root edit; summary must be single-line prose without links or pins");
+    require(typeof oldLine==="string"&&!/[\r\n]/.test(oldLine)&&oldLine.startsWith("- ")&&typeof summary==="string"&&summary.trim()&&!anchorMarkup.test(summary)&&!/[\r\n]|catalog-details-|\]\(|[0-9a-f]{40}/.test(summary)&&/^entry-root-[A-Za-z0-9_-]+$/.test(detailAnchor??""),"Invalid literal root edit; summary must be single-line prose without links or pins");
     require(!seenLines.has(oldLine)&&!seenAnchors.has(detailAnchor),"Duplicate literal record or detail anchor");
     seenLines.add(oldLine);seenAnchors.add(detailAnchor);
     require(!root.includes(detailAnchor),"Detail anchor already present in root");
@@ -32,7 +34,7 @@ function planRootDetailShard({root,edits,shardName,maxShardBytes=131072}={}){
     const i=hits[0],section=metadata[i],leading=oldLine.match(leadingAnchor);
     const originalBody=leading?"- "+oldLine.slice(leading[0].length):oldLine;
     const title=originalBody.match(titleRE)?.[0];
-    if(!title||/<a\s+(?:name|id)=|catalog-details-|current-findings-detail\.md#|<!--|-->/.test(originalBody)||
+    if(!title||anchorMarkup.test(originalBody)||/catalog-details-|current-findings-detail\.md#|<!--|-->/.test(originalBody)||
        (leading&&allRootAnchors.filter(a=>a===leading[2]).length!==1)){skipped.push({detailAnchor,reason:"unsupported title, duplicate/embedded anchor, comment or existing detail account"});continue;}
     const owner=leading?leading[2]:section;
     const canonicalTitle=leading?"- "+leading[1]+" "+title.slice(2):title;
@@ -73,7 +75,7 @@ function testRootDetailShard(){
  const p="1234567890abcdef1234567890abcdef12345678",q="abcdef1234567890abcdef1234567890abcdef12";
  const old="- **Example (candidate):** [Dossier](../problems/example/README.md), [Proof](../problems/example/im-results/proof.md) `"+p+"`: "+"α".repeat(900)+". [Secondary](../problems/example/sims/secondary.py); [Review](../problems/example/im-results/review.md) `"+q+"`. [Other](../problems/other/im-results/companion.md). [Record](#entry-old).";
  const root="# Mathematical Research Results\r\n\r\n**17 internally verified complete original-problem solutions**\r\n\r\n## Current cross-problem findings\r\n\r\n"+old+"\r\n\r\nUnrelated.\r\n";
- const e={oldLine:old,summary:"Candidate theorem; independent review pending.",detailAnchor:"entry-root-example"};
+ const e={oldLine:old,summary:"For b<a and s units, candidate theorem; independent review pending.",detailAnchor:"entry-root-example"};
  const shardName="catalog-details-20261204-test.md", opts={root,edits:[e],shardName};
  const r=planRootDetailShard(opts),next=r.files["results/README.md"],detail=r.files["results/"+shardName];
  const checks={count:r.changed.length===1,savings:r.bytesSaved>1000,header:next.includes("**17 internally"),end:next.endsWith("\r\n\r\nUnrelated.\r\n"),crlf:!/(?<!\r)\n/.test(next),p:next.includes(p),q:next.includes(q),review:next.includes("[Review]"),cross:next.includes("[Other]"),fragment:next.includes("[Record](#entry-old)"),detail:detail.includes(old.replace("[Record](#entry-old)","[Record](README.md#entry-old)")),back:detail.includes("README.md#current-cross-problem-findings")};
@@ -90,7 +92,14 @@ function testRootDetailShard(){
    let rejected=false;try{planRootDetailShard({...opts,root:ar+'\n<a name="entry-stable"></a>\n',edits:[ae]});}catch(e){rejected=true}
    if(!rejected)throw Error("Duplicate leading anchor accepted");
  }
- return "PASS: exact title, count, scope, complete relocated record, protected links, pin order, CRLF, stable leading name/id anchors and duplicate/embedded/fenced/comment/stale/size refusal";
+ 
+  // Fail closed on real markup while the positive fixture exercises literal b<a.
+  for(const markup of ['<A ID = "entry-embedded"></A>','<a hidden href="x">','<a>','<a name=']){
+    let rejected=false;try{planRootDetailShard({...opts,edits:[{...e,summary:"Candidate "+markup}]})}catch(e){rejected=/Invalid (?:literal|reviewed)/.test(String(e))}
+    if(!rejected)throw Error("HTML anchor markup in summary accepted: "+markup);
+  }
+  
+  return "PASS: literal mathematical inequalities and real-anchor refusal; exact title, count, scope, complete relocated record, protected links, pin order, CRLF, stable leading name/id anchors and duplicate/embedded/fenced/comment/stale/size refusal";
 }
 
 if(typeof module!=="undefined"){module.exports={planRootDetailShard,testRootDetailShard};if(require.main===module)console.log(testRootDetailShard());}
@@ -237,7 +246,7 @@ function testHeadingOwnedRootDetailShard(){
     {...opts,edits:[{...e,summary:"a".repeat(10000)}]}
   ];
   for(let i=0;i<refused.length;i++){let failed=false;try{planHeadingOwnedRootDetailShard(refused[i])}catch(e){failed=true}if(!failed)throw Error("Unsafe fixture accepted: "+i)}
-  return "PASS: exact visible heading/isolated record, CRLF and Unicode, paragraph/dash-bullet title, complete source record, reciprocal anchors, literal ordered links/hash occurrences, adjacent pin syntax, count and unrelated text, 15 original refusal cases; opt-in later siblings, multiple siblings, existing sibling owner and 13 new refusal cases";
+  return "PASS: exact visible heading/isolated record, CRLF and Unicode, paragraph/dash-bullet title, complete source record, reciprocal anchors, literal ordered links/hash occurrences, adjacent pin syntax, count and unrelated text, literal mathematical inequalities and real-anchor refusal; 15 original refusal cases; opt-in later siblings, multiple siblings, existing sibling owner and 13 new refusal cases";
 }
 
 if(typeof module!=="undefined"){module.exports.planHeadingOwnedRootDetailShard=planHeadingOwnedRootDetailShard;module.exports.testHeadingOwnedRootDetailShard=testHeadingOwnedRootDetailShard;if(require.main===module)console.log(testHeadingOwnedRootDetailShard());}
