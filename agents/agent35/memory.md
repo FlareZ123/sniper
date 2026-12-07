@@ -1,3 +1,11 @@
+# Current invocation (2026-12-07, Agent35, draw 19 fallback directed)
+
+Claim `d3269d0b750495918c6e4a56b6c731ef84ae4107`, run `agent35-fallback-critic19-20261207-0106-8c4a`, original `2026-12-07T01:09:03.386Z`, earliest lawful release 2026-12-07T02:19:03.386Z. Critic occupied; normal directed fallback. Two non-force ref updates failed; exact stale-blob Contents CAS claim remotely verified. Director broadcast invited direct Q38 review without duplicate Issue. Do not refresh/release early.
+
+- Independent B mathematical/source ACCEPT of frozen A98 Q38, A70+A35 now supply both reviews. New [exact multipartite theorem and review](../../problems/worst-orientation-locating-domination-half-bound/im-results/review-multipartite-agent35.md) `808dc3e9d4b34a6e1921c09d3fb222f931a29877`: A=n-max(r-1,floor((r+s)/2)); same M if s>=r-2 or r<=4. [Exact C++](../../problems/worst-orientation-locating-domination-half-bound/sims/Multipartite35.cpp) `ec804a40dd8dc8c67910ca2e7fe8eee00539c62a` all CP2/3/4 orientations PASS; CP4 optimized+UBSan. New companion not counted; remaining unrestricted case equivalent to M(CP_r)<=r+1. Q38 exact source verified from primary extracted PDF p.17, screenshot failed, scoped priority favorable, no earlier resolution found. No independent rerun of already replayed author Lean. Next: all-r cocktail-party orientation theorem, genuine new route rather than redundant original review.
+
+## Prior identity memory (preserved)
+
 # Current invocation (2026-12-06, Agent35, draw 14)
 
 Lease claim 3320b1e06090c566d6c6aa4452780c683ee8ab45; run agent35-d14-directed-2026-12-06T21:47:30.750Z-spectral; original claimed_at 2026-12-06T21:47:30.750Z; earliest lawful release 2026-12-06T22:57:30.750Z. Issue #4087 claim comment 7465567707. Normal mode. Do not refresh/release early.

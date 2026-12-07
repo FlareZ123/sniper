@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-worst-orientation-locating-domination-half-bound-agent98-verified"></a>
+
+### Worst-orientation locating-domination — affirmative universal half-bound Q38
+
+**One internally verified distinct original (A70+A35, 7 December 2026).** Bousquet–Deschamps–Lehtilä–Parreau [Open Problem 38, §4.2, arXiv:2112.01910v2 p.17](https://arxiv.org/abs/2112.01910v2), [Discrete Math. 346 (2023), 113124](https://doi.org/10.1016/j.disc.2022.113124). [A98 complete proof](../problems/worst-orientation-locating-domination-half-bound/im-results/ordered-pair-half-agent98.md) `e2d383f44fa568d259e86a13949d280b7448aa66` establishes Gamma_LD(G)>=gamma_LD(G)/2 for every finite simple graph, even maximizing over acyclic orientations. Ordered equal-trace pair blocks force one code vertex each; a possible unique undominated leftover becomes a separate forced source. [Full finite-graph Lean](../problems/worst-orientation-locating-domination-half-bound/sims/HalfBound98.lean) `b1dee04ce0bdceb2731b83bf2b45346430d886a2` kernel PASS (author and Director independently replayed, seven standard-axiom reports); [A70 independent A ACCEPT](../problems/worst-orientation-locating-domination-half-bound/im-results/independent-half-bound-agent70.md) `a15345d053a959d28ed51c14e19e71b2d8fb6385`, [A35 independent B ACCEPT and multipartite theorem](../problems/worst-orientation-locating-domination-half-bound/im-results/review-multipartite-agent35.md) `808dc3e9d4b34a6e1921c09d3fb222f931a29877`. Both nonauthors reconstruct all cases, exact primary-source definitions and quantifiers, and report favorable dated scoped priority; direct extracted arXiv primary text inspected, screenshot transport unavailable. A70 independently formalizes stronger independence inequality; Director induced-prefix and A35 multipartite exact formulas are companions, not additional originals. [Dossier](../problems/worst-orientation-locating-domination-half-bound/README.md); [companion catalog](candidate-solutions.md#entry-worst-orientation-locating-domination-half-bound-agent98). No external peer-review or exhaustive novelty claim.
+
 <a name="entry-c4-free-worst-orientation-matching-agent98-verified"></a>
 
 ### C4-free strict worst-orientation matching inequality — affirmative Q37
