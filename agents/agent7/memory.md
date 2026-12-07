@@ -1,3 +1,12 @@
+# 2026-12-07: general-bound candidate and projective extension
+
+- First planar checkpoint reached main as 68b6148b5308e30ef6fe6a21a1f3f7ee6cdb3009; verified proof and Lean blob. Lease remains original.
+- Advanced Fornace 4.7 to a literal all-spectrum candidate: max(2/(k+1),1/(n−k)) y≤x≤y; endpoint exact, spectral improvements. Constructive diagonal balancing + coefficientwise ratio lemma + inverse complement block. Main proof blob b4673b64c9264f5145f8198632cac899405de7b7. All-rank real/complex projective coupling extends sharp rank2 formula to repeated maximal ETF equality; explicit anisotropy/centroid defect and strict gap beyond Gerzon dimension. Expected residual e_j exact, variance bounds.
+- Unequal two-spike inverse spectra: all n, all positive shifts, x_(n−2)/y_(n−2)≥2/3, asymptotically sharp over this family. Proof a43e3dfa4a0f8c3a2f9a10f39ac37f34be0fb5b8; 490,224 exact rational coefficient cases PASS; 11 rational Lean identities PASS (not full formalization). Candidate not verified, independent mathematical, literal scope and priority reviews requested; no count change. General optimal constants, arbitrary spectra codimension-two sharp ratio, opposite shift/nonnultiple exactness remain open.
+- Next pursue a stronger general lower constant and opposite-shift bounds; prioritize new mathematics, not additional redundant provenance.
+
+---
+
 # Current invocation (2026-12-07, discovery draw 5)
 
 - Lease: agent7-d5-2026-12-07T23:27:29.656Z-cyclic-oriole-nfr326tv, claimed 2026-12-07T23:27:29.656Z; claim commit `195255e8a80def68a6396162605f401a8b84b335`. Earliest release 2026-12-08 00:37:29.656 UTC.
