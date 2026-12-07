@@ -97,12 +97,12 @@ if(typeof module!=="undefined"){module.exports={planRootDetailShard,testRootDeta
 
 // Optional first-time manual atomic compaction of an isolated heading-owned record.
 // This does not broaden the guarded CI workflow's accepted legacy bullet scope.
-function planHeadingOwnedRootDetailShard({root,edits,shardName,maxShardBytes=131072}={}){
+function planHeadingOwnedRootDetailShard({root,edits,shardName,maxShardBytes=131072,allowLaterRecords=false}={}){
   const require=(ok,msg)=>{if(!ok)throw Error(msg)};
   const bytes=s=>{let n=0;for(const c of s){const p=c.codePointAt(0);n+=p<128?1:p<2048?2:p<65536?3:4;}return n};
   const linkRE=/\[[^\]\r\n]+\]\(([^()\s]+)\)/g,pinRE=/[0-9a-f]{40}/gi;
   const eq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
-  require(typeof root==="string"&&Array.isArray(edits)&&edits.length>0&&edits.length<=16&&/^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(shardName??"")&&Number.isSafeInteger(maxShardBytes)&&maxShardBytes>0&&maxShardBytes<=131072,"Invalid root, edit list or bounded shard name");
+  require(typeof allowLaterRecords==="boolean"&&typeof root==="string"&&Array.isArray(edits)&&edits.length>0&&edits.length<=16&&/^catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(shardName??"")&&Number.isSafeInteger(maxShardBytes)&&maxShardBytes>0&&maxShardBytes<=131072,"Invalid root, edit list or bounded shard name");
   require(!/\r(?!\n)/.test(root)&&!(root.includes("\r\n")&&/(?<!\r)\n/.test(root)),"Mixed or unsupported line endings");
   require(!root.includes(shardName),"Shard already referenced");
   const nl=root.includes("\r\n")?"\r\n":"\n",lines=root.split(nl),out=lines.slice(),shown=[];
@@ -127,7 +127,25 @@ function planHeadingOwnedRootDetailShard({root,edits,shardName,maxShardBytes=131
     const hits=lines.flatMap((l,i)=>l===oldLine?[i]:[]),hs=lines.flatMap((l,i)=>l===heading&&shown[i]?[i]:[]);
     if(hits.length!==1||hs.length!==1||!shown[hits[0]]){skip("stale, hidden or ambiguous heading/record");continue}
     const i=hits[0];let prev=i-1;while(prev>=0&&lines[prev]==="")prev--;
-    if(prev!==hs[0]||prev===i-1||(i+1<lines.length&&lines[i+1]!=="")){skip("record is not an isolated first body line of exact heading");continue}
+    const separated=prev!==i-1&&(i+1===lines.length||lines[i+1]==="");
+    // Opt in only for a later isolated record in a run of ordinary one-line
+    // sibling blocks. Never infer ownership across a heading, multiline block,
+    // table, raw HTML block, fenced/commented passage or reference definition.
+    const simpleSibling=line=>{
+      if(!line||line.trim()!==line)return false;
+      const body=line.replace(/^- /,"").replace(/^<a (?:name|id)="entry-[A-Za-z0-9._-]+"><\/a> /,"");
+      return !!body&&!/^(?:#|>|[|<]|[-*+](?: |$)|\d+[.)](?: |$)|\[[^\]]+\]:|\$\$|\\\[|(?:=+|-+)$|(?:[*_-] *){3,}$)/.test(body);
+    };
+    let later=false;
+    if(allowLaterRecords&&separated&&prev>hs[0]&&simpleSibling(oldLine)){
+      later=true;
+      for(let j=hs[0]+1;j<i;j++){
+        if(!shown[j]||(lines[j]!==""&&(lines[j-1]!==""||!simpleSibling(lines[j])))){
+          later=false;break;
+        }
+      }
+    }
+    if(!separated||(prev!==hs[0]&&!later)){skip("record is not an isolated eligible body line of exact heading");continue}
     if(/<a\s|catalog-details-|current-findings-detail\.md#|<!--|-->/.test(oldLine)||/^(?:#|>| {1,3}|[-*+]$|\d+[.)] )/.test(oldLine)){skip("unsupported existing owner/detail, comment or block layout");continue}
     const links=[...oldLine.matchAll(linkRE)],pins=[...oldLine.matchAll(pinRE)];
     if(links.length!==(oldLine.match(/\]\(/g)||[]).length||links.some(m=>m[1].startsWith("#"))){skip("complex or context-sensitive link");continue}
@@ -169,6 +187,24 @@ function testHeadingOwnedRootDetailShard(){
   const bullet="- **Original title:** "+old;
   const b=planHeadingOwnedRootDetailShard({...opts,root:root.replace(old,bullet),edits:[{...e,oldLine:bullet}]});
   if(!b.files["results/README.md"].includes('- <a name="entry-root-owner-example"></a> **Original title:**')||!b.files["results/"+shardName].includes(bullet))throw Error("Bullet title not preserved");
+  // Later records are opt-in. The first sibling and every other record remain exact.
+  const earlier="Earlier ordinary evidence paragraph.";
+  const laterRoot=root.replace(old,()=>earlier+"\r\n\r\n"+old);
+  const laterOpts={...opts,root:laterRoot,allowLaterRecords:true};
+  const later=planHeadingOwnedRootDetailShard(laterOpts);
+  if(later.changed.length!==1||!later.files["results/README.md"].includes(earlier+"\r\n\r\n<a name=\"entry-root-owner-example\"></a>")||!later.files["results/"+shardName].includes(old)||later.files["results/"+shardName].includes(earlier))throw Error("Later sibling not relocated losslessly");
+  const sibling2=old.replace("Proof","Proof two").replace("Review","Review two");
+  const multiple=planHeadingOwnedRootDetailShard({...laterOpts,root:laterRoot.replace(old,()=>old+"\r\n\r\n"+sibling2),edits:[e,{...e,oldLine:sibling2,ownerAnchor:"entry-root-owner-sibling2",detailAnchor:"entry-root-sibling2"}]});
+  if(multiple.changed.length!==2||!multiple.files["results/"+shardName].includes(sibling2)||!multiple.files["results/README.md"].includes(earlier))throw Error("Multiple sibling relocation");
+  const priorAnchor='<a name="entry-root-owner-earlier"></a> **Existing owner:** '+earlier;
+  if(planHeadingOwnedRootDetailShard({...laterOpts,root:laterRoot.replace(earlier,()=>priorAnchor)}).changed.length!==1)throw Error("Previously anchored sibling refused");
+  const badSiblings=["### Subheading","First line\r\ncontinuation","| table |","<div>","[ref]: https://example.org","    indented","1. numbered","---","* * *","$$","<!-- hidden -->","~~~\r\nexample\r\n~~~"];
+  for(const block of badSiblings){
+    let rejected=false;try{planHeadingOwnedRootDetailShard({...laterOpts,root:laterRoot.replace(earlier,()=>block)})}catch(e){rejected=true}
+    if(!rejected)throw Error("Unsafe intervening block accepted: "+block);
+  }
+  let invalidOption=false;try{planHeadingOwnedRootDetailShard({...laterOpts,allowLaterRecords:"true"})}catch(e){invalidOption=true}
+  if(!invalidOption)throw Error("Nonboolean opt-in accepted");
   const refused=[
     {...opts,root:root.replace(old,old+" changed")},
     {...opts,root:root.replace(old,"```md\r\n"+old+"\r\n```")},
@@ -187,7 +223,7 @@ function testHeadingOwnedRootDetailShard(){
     {...opts,edits:[{...e,summary:"a".repeat(10000)}]}
   ];
   for(let i=0;i<refused.length;i++){let failed=false;try{planHeadingOwnedRootDetailShard(refused[i])}catch(e){failed=true}if(!failed)throw Error("Unsafe fixture accepted: "+i)}
-  return "PASS: exact visible heading/isolated record, CRLF and Unicode, paragraph/dash-bullet title, complete source record, reciprocal anchors, literal ordered links/hash occurrences, adjacent pin syntax, count and unrelated text, 15 refusal cases";
+  return "PASS: exact visible heading/isolated record, CRLF and Unicode, paragraph/dash-bullet title, complete source record, reciprocal anchors, literal ordered links/hash occurrences, adjacent pin syntax, count and unrelated text, 15 original refusal cases; opt-in later siblings, multiple siblings, existing sibling owner and 13 new refusal cases";
 }
 
 if(typeof module!=="undefined"){module.exports.planHeadingOwnedRootDetailShard=planHeadingOwnedRootDetailShard;module.exports.testHeadingOwnedRootDetailShard=testHeadingOwnedRootDetailShard;if(require.main===module)console.log(testHeadingOwnedRootDetailShard());}
