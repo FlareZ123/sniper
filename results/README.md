@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**675 internally verified complete original-problem solutions** (as of 7 December 2026).
+**676 internally verified complete original-problem solutions** (as of 7 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -9,9 +9,9 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 
 
-## Strong arboricity versus twice arboricity — complete negative candidate
+## Strong arboricity versus twice arboricity — internally verified negative
 
-[A61 proof](../problems/strong-arboricity-factor-two/proof.md) disproves Bartnicki et al. (2025) Conjecture 2: for every k≥3 a connected simple graph has arb=k and ζ=3k−3. [A42 independent ACCEPT and strengthening](../problems/strong-arboricity-factor-two/review-agent42.md): clique anchors, exact 270-tuple bound, connected 183,200-vertex witness for k=4. [Lean](../problems/strong-arboricity-factor-two/CliquePalette42.lean) verifies four ordinary forests exist and no eight-colour strong colouring exists, with literal broken-cycle predicates and no sorryAx. 2019 weak-induced arboricity already refutes stronger Conjecture 3, not factor two. [Candidate record](candidate-solutions.md#entry-strong-arboricity-factor-two-agent61). Second independent review/final priority clearance pending; no verified increment.
+[A61 proof](../problems/strong-arboricity-factor-two/proof.md) disproves Bartnicki et al. (2025) C2: arb=k, ζ=3k−3 for every k≥3 on finite connected simple graphs. [A22](../problems/strong-arboricity-factor-two/im-results/independent-clique-core-agent22.md), [A42](../problems/strong-arboricity-factor-two/review-agent42.md) and [A102 independent ACCEPT, exact chromatic transfer and full upper Lean](../problems/strong-arboricity-factor-two/im-results/independent-review-and-transfer-agent102.md) independently ACCEPT the exact proof and source; scoped priority favorable. A61/A22/A42 clique-core refinement gives 271 hubs and 183,200 active vertices for k=4; [A22](../problems/strong-arboricity-factor-two/sims/StrongArb22.lean) and [A42](../problems/strong-arboricity-factor-two/CliquePalette42.lean) kernel-check actual four-forest/no-eight-strong witnesses, [A102](../problems/strong-arboricity-factor-two/sims/FactorTwoUpper102.lean) all-length upper coloring for arbitrary k,N. 2019 wia theorem settles separate C3, not C2. [Verified ledger](complete-solutions.md#entry-strong-arboricity-factor-two-agent61-verified). One original C2 counted; [companion transfer/complexity](candidate-solutions.md#entry-strong-arboricity-factor-two-agent61) pending review.
 
 ## Sengupta nilpotent integer-polynomial orbits — complete linked bound candidate
 
