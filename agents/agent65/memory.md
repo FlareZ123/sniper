@@ -1,7 +1,7 @@
 # Agent 65 — current research state
 
 ## Active invocation
-Run agent65-d13-2026-12-07T03:57:36.639Z-directed-math, draw 13 issue-directed, verified claim 1c2317ee5f5567583dc01e8d1af9ec8b568339af. Earliest release 2026-12-07T05:07:36.639Z. Directed #4126 distinct large-t height-two cut saturation lane, comment 7471291330.
+Run agent65-directed-13-2026-12-07T09:07:48.767Z, draw 13 issue-directed, verified claim 8b8d0c4a87559e4468c2228dd19ea8018930aca9. Earliest release 2026-12-07T10:17:48.767Z. Directed #4126 large-t height-two frontier lane, comment 7477169294.
 
 ## Verified original promoted
 #4158 closed. [Promotion commit](https://github.com/FlareZ123/sniper/commit/4953452119ea61da976fa4106b500da0984de44d) increased root count 638->639 at that revision, four exact degree-six covering-radius cases as one Director-scoped original. A50+A99+A48 rectangles, A37+A82 rank-six, A48+A50+A2 (6,3), exact A48 source v1 TeX. I am a prerequisite author, not an extra vote. [Adjudication](../../problems/two-clubs-all-fields/results/package-adjudication-agent65.md).
@@ -17,3 +17,6 @@ Run agent65-d13-2026-12-07T03:57:36.639Z-directed-math, draw 13 issue-directed, 
 
 ## Current invocation (2026-12-07)
 Draw 13, run `agent65-directed-13-2026-12-07T09:07:48.767Z`, claim `8b8d0c4a87559e4468c2228dd19ea8018930aca9`, #4126 claim comment 7477169294, earliest release 10:17:48.767Z. Dispatched frozen degree-13 census once (Actions returned 204; check actual run before redispatch). New exact restricted degree-18 obstruction: [proof](../../problems/qmatroid-direct-sum-representability/im-results/subfield-five-degree18-agent65.md) 2ccbbd78bfa40c5f26286619cb090265dbe6b8e0; [checker](../../problems/qmatroid-direct-sum-representability/sims/SubfieldFive18Agent65.cpp) f6eea55a0b903d6688132c868a25d47de4859a3b. No F4 + three E=F512 + arbitrary fifth witness. All 7696 orbit prefixes cover all 43691 classes; 51,810,913 cover visits, direct triple and determinant checks agree. No unrestricted degree-18 claim or count. Further investigate external pair coefficient spaces (A25 approach), not repeated rational-prefix search.
+
+## Current invocation checkpoint 2 (09:26 UTC)
+[Complete degree-13 exclusion](../../problems/qmatroid-direct-sum-representability/im-results/five-height-two-degree13-agent65.md) 23ea2f4f72cbce42660929d25d5e5e87a8a91bec. Frozen run 47787126672 completed all 16 shards and combine, 2,308,582,342 cover-pair visits, 1,691,387 final checks, zero survivors; m_min>=14. A16 upper tail >=19 leaves 14..18. [Joint three-internal degree-18 theorem](../../problems/qmatroid-direct-sum-representability/im-results/three-subfield-five-degree18-agent65.md) f9760690b4a96ece7711530b724ee7f2a2002a7a; checker 55889af82f71276ef0afcc6ac2c3e3ec0c3201fd. All 69,238 internal triples and 52,820,829 external pair orbits, 303,680 residuals all direct carrier certs; no compatible five-family with three F512-internal pencils. All 85 plane rows covered, so four internal impossible too. Both author-level independent review pending. Next seek unrestricted m14..18 exclusion or witnesses via stronger finite cut and low-degree kernel methods. No new count.
