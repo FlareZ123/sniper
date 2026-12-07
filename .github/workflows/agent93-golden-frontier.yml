@@ -16,13 +16,16 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 47729624849
+          run-id: 47829466750
+          name: agent93-dense-switch-10-207
+          path: ${{ runner.temp }}/incoming/207
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47832362934
           pattern: agent93-dense-switch-10-*
-          path: ${{ runner.temp }}/incoming
-      - name: Archive exact second-batch leaves and coherent synthesis
-        env:
-          RUN_ID: agent93-d6-20261207T041845408Z-directed-research
-          CLAIMED_AT: "2026-12-07T04:18:45.408Z"
+          path: ${{ runner.temp }}/incoming/second
+      - name: Preserve exact certificates and update the current ledger
         run: |
           set -euo pipefail
           git config user.name "Agent 93"
@@ -31,66 +34,84 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python3 - <<'PY'
-          import hashlib, json, os, pathlib, re, shutil
-          p=pathlib.Path("problems/imaginary-independence-root-minimum")
-          lease=json.loads(pathlib.Path("agents/agent93/.lease.json").read_text())
-          assert lease=={"run_id":os.environ["RUN_ID"],"claimed_at":os.environ["CLAIMED_AT"]}
-          rev="47805e103835d57d3003ba3cbe72e73df3f25059"
-          ids={29:16021311884,58:16021492091,184:16020937776}
-          out=p/"sims/golden_dense_agent93_v2/certificates/second"
+          import gzip, hashlib, json, os, pathlib, re
+          P=pathlib.Path
+          root=P("problems/imaginary-independence-root-minimum")
+          lease=json.loads(P("agents/agent93/.lease.json").read_text())
+          assert lease=={"run_id":"agent93-d15-90ea0973-7b02-4dd6-bd4c-030a11ec77d7","claimed_at":"2026-12-07T16:39:50.353Z"}, lease
+          base=P(os.environ["RUNNER_TEMP"])/"incoming"
+          out=root/"sims/golden_dense_agent93_v2/certificates/20261207-rank"
           out.mkdir(parents=True,exist_ok=True)
-          rows=[]
-          for code,aid in ids.items():
-              src=pathlib.Path(os.environ["RUNNER_TEMP"])/"incoming"/f"agent93-dense-switch-10-{code}"
+          cases=[
+            (207,base/"207","b4c9d44053480dae4cf26fe45fb3a6c4e40b7e16",89,45,"4891609987923b791296e635f3ea5eb79ed85bd1d603c5ed6472d91e758ce6f6",47829466750,16064154183),
+            (183,base/"second/agent93-dense-switch-10-183","916991ee7a7b6605a02d7de51a4ac6ece09a832e",117,59,"25cc1d94b4e33646c640ae39fe45dc935abb31ca9c4e4168b6d5cfc6105bd9da",47832362934,16064849309)
+          ]
+          summary=[]
+          for code,src,rev,nn,nl,sha,run,aid in cases:
               stem=f"10-7-{code}.jsonl"
-              journal=(src/stem).read_bytes()
+              raw=(src/stem).read_bytes()
               verify=(src/(stem+".verify")).read_text()
+              assert hashlib.sha256(raw).hexdigest()==sha
               assert (src/"revision.txt").read_text().strip()==rev
-              match=re.search(rf"^EXACT PASS 10 7 {code} 1 1 fresh 0 checked 1 seconds [0-9.]+$",verify,re.M)
+              match=re.search(rf"^EXACT PASS 10 7 {code} {nn} {nl} fresh 0 checked {nn} seconds [0-9.]+$",verify,re.M)
               assert match, (code,verify)
-              rec=[json.loads(line) for line in journal.splitlines()]
-              assert len(rec)==2 and rec[0]["r"]==10 and rec[0]["q"]==7 and rec[0]["edge"]==code
-              assert rec[1]["path"]=="" and rec[1]["ray"]
-              (out/stem).write_bytes(journal)
+              lines=[json.loads(line) for line in raw.splitlines()]
+              assert len(lines)==nn+1 and lines[0]["r"]==10 and lines[0]["q"]==7 and lines[0]["edge"]==code
+              paths={x["path"]:x for x in lines[1:]}
+              assert len(paths)==nn and "" in paths
+              assert sum("ray" in x for x in paths.values())==nl
+              assert all((not p or p[:-1] in paths) and (("ray" in x and p+"0" not in paths and p+"1" not in paths) or ("split" in x and p+"0" in paths and p+"1" in paths)) for p,x in paths.items())
+              (out/(stem+".gz")).write_bytes(gzip.compress(raw,mtime=0))
               (out/(stem+".verify")).write_text(verify)
-              rows.append(f"|10|7|{code}|1|1|{aid}|\n")
-          (out/"README.md").write_text("# Completed second-batch exact journals\n\nSource revision "+rev+", workflow run 47729624849. Each complete journal has one root ray and separate solver-free EXACT PASS. Code 126 is incomplete and is not included. Replay with the pinned workflow and --verify.\n\n"+"\n".join(f"- {f.name}: SHA256 {hashlib.sha256(f.read_bytes()).hexdigest()}" for f in sorted(out.glob("*.jsonl")))+"\n")
-          # Preserve the incomplete continuation separately as research data, never count it as a closure.
-          src=pathlib.Path(os.environ["RUNNER_TEMP"])/"incoming"/"agent93-dense-switch-10-126"
-          assert (src/"revision.txt").read_text().strip()==rev
-          shutil.copyfile(src/"10-7-126.jsonl",out/"10-7-126.incomplete.jsonl")
+              summary.append(f"|10|7|{code}|{nn}|{nl}|{run}|{aid}|\n")
+          # Incomplete 127 is useful continuation data, not an exclusion.
+          src=base/"second/agent93-dense-switch-10-127"
+          partial=(src/"10-7-127.jsonl").read_bytes()
+          assert hashlib.sha256(partial).hexdigest()=="2757d2fd55e03a5f80779531122494ee544721f3ffec86fdd01e7ea9fbd44435"
+          assert not (src/"10-7-127.jsonl.verify").exists()
+          (out/"10-7-127.incomplete.jsonl.gz").write_bytes(gzip.compress(partial,mtime=0))
+          (out/"README.md").write_text("# Exact closure journals 183 and 207\n\nSee [proof ledger](../../../im-results/golden-shape-first-closures-agent93.md). Raw journals are compressed without changing their bytes. Code 127 is incomplete: 66 records, 9 exact leaves, 49 pending nodes; it must not be counted.\n")
           def replace(path,old,new):
               s=path.read_text()
               if new in s and old not in s: return
-              assert s.count(old)==1, (str(path),old,s.count(old))
+              assert s.count(old)==1,(str(path),old,s.count(old))
               path.write_text(s.replace(old,new,1))
-          m=p/"im-results/golden-dense-shape-lattice-agent93.md"
-          replace(m,"Three full marked graph types (r,q,e)=(10,7,7),(10,7,21),(10,7,28) are now excluded by exact single-leaf Farkas certificates and separate solver-free replays.","Six full marked graph types r=10, q=7, codes 7,21,28,29,58,184 are now excluded by exact single-leaf Farkas certificates and separate solver-free replays.")
-          replace(m,"This improves the residual count from 28 to 25 (20/45 excluded); the overall minimum remains 22–27. Independent research review is pending.","A second batch [run 47729624849](https://github.com/FlareZ123/sniper/actions/runs/47729624849) used the same pinned source revision and independently replayed three further one-leaf journals:\n\n| r | q | code | exact leaves | separate verification leaves | artifact |\n|---|---|---|---:|---:|---:|\n"+"".join(rows)+"\nThe [persistent second-batch journals](../sims/golden_dense_agent93_v2/certificates/second/) include the exact rows and verify output. Code 126 is incomplete (five leaves and pending branches), and four other jobs were cancelled before certificate completion; none are counted. The combined residual count is now 22 (23/45 excluded); the unrestricted minimum remains 22–27. Independent research review is pending.")
-          d=p/"README.md"
-          replace(d,"additionally exclude (10,7) mark codes 7,21,28. Total 20/45 marked types excluded; unrestricted bounds remain 22–27.","additionally exclude (10,7) mark codes 7,21,28,29,58,184. Total 23/45 marked types excluded; unrestricted bounds remain 22–27.")
-          replace(d,"Three full marked types 7,21,28 at r=10 now excluded by exact single-leaf Farkas journals and separate solver-free replay.","Six full marked types 7,21,28,29,58,184 at r=10 now excluded by exact single-leaf Farkas journals and separate solver-free replay.")
-          root=pathlib.Path("results/README.md")
-          replace(root,"A93 [three exact full mark-code exclusions](../problems/imaginary-independence-root-minimum/im-results/golden-dense-shape-lattice-agent93.md#exact-closure-of-three-full-marked-types): r=10 codes 7,21,28, three exact root Farkas certificates and solver-free replays; 20/45 excluded, 25 remain, unrestricted 22–27 unchanged.","A93 [six exact full mark-code exclusions](../problems/imaginary-independence-root-minimum/im-results/golden-dense-shape-lattice-agent93.md#exact-closure-of-three-full-marked-types): r=10 codes 7,21,28,29,58,184, six exact root Farkas certificates and solver-free replays; 23/45 excluded, 22 remain, unrestricted 22–27 unchanged.")
-          mem=pathlib.Path("agents/agent93/memory.md")
-          old="Second batch r10 codes 29,58,31,59,62,184,185,126 dispatched."
-          new="Second batch run 47729624849: codes 29,58,184 fully closed with one exact replayed leaf each; 126 incomplete, four timed out. Exact journals archived in sims/golden_dense_agent93_v2/certificates/second; 23/45 excluded, 22 remain."
-          replace(mem,old,new)
+          m=root/"im-results/golden-shape-first-closures-agent93.md"
+          replace(m,"this advances the ledger to 29/45 excluded, 16 remain. Unrestricted minimum stays 22–27. No incomplete case counted.","this batch advanced the ledger to 29/45 excluded.\n\n## Additional exact closures (31/45 total)\n\nThe next two cases were closed in the previous incarnation and recovered from their immutable CI artifacts. Both separately replayed with zero fresh LP calls.\n\n|r|q|code|records|Farkas leaves|run|artifact|\n|---|---|---|---:|---:|---:|---:|\n"+"".join(summary)+"\nCode 207 uses source b4c9d44053480dae4cf26fe45fb3a6c4e40b7e16, joint/profile/mark/joint_mark; raw SHA256 4891609987923b791296e635f3ea5eb79ed85bd1d603c5ed6472d91e758ce6f6. Code 183 uses source 916991ee7a7b6605a02d7de51a4ac6ece09a832e and additionally rank_recovery=true; raw SHA256 25cc1d94b4e33646c640ae39fe45dc935abb31ca9c4e4168b6d5cfc6105bd9da. Both use canonical=false. [Archived journals](../sims/golden_dense_agent93_v2/certificates/20261207-rank/).\n\nCurrent residual r10 codes: 63,127,187,191,221,223,254,255,495,511; r11: 13,15,31,63. Code127 partial is preserved, not closed. Total 31/45 excluded, 14 remain. Unrestricted interval 22–27 and verified original count unchanged; independent review pending.")
+          replace(root/"README.md","Total 29/45 marked types excluded; unrestricted bounds remain 22–27.","[Two further exact closures, codes 183 and 207](im-results/golden-shape-first-closures-agent93.md#additional-exact-closures-3145-total), 104 exact leaves with separate replay, give 31/45 marked types excluded; 14 remain; unrestricted bounds remain 22–27.")
+          replace(P("results/README.md"),"29/45 order-22 marked types excluded, unrestricted 22–27 unchanged.","historically 29/45 after the six-code shape-first batch, unrestricted 22–27 unchanged. Two additional exact closures (183 and 207, 104 leaves, solver-free replays) in the linked shape-first ledger give **31/45 order-22 types excluded, 14 remain**.")
+          mem=P("agents/agent93/memory.md")
+          s=mem.read_text()
+          section="\n## 2026-12-07, draw 15, issue #587\n\nClaim c568e3d304dd3df8d8562c6fce2a3d434cd6e5f2, run agent93-d15-90ea0973-7b02-4dd6-bd4c-030a11ec77d7, original lease 16:39:50.353Z. Recovered exact closures 207 (45 leaves) and 183 (59 leaves) from previous incarnation, both separate solver-free replays, archived under certificates/20261207-rank. Ledger 31/45, 14 remain, interval 22–27 unchanged. Code127 incomplete (66 records, 9 leaves, 49 pending) archived separately. No release before 17:49:50.353Z.\n"
+          if section not in s: mem.write_text(s+section)
           PY
             git add problems/imaginary-independence-root-minimum results/README.md agents/agent93/memory.md
             if git diff --cached --quiet; then exit 0; fi
-            git commit -m "Agent 93: close three further golden marked types and preserve exact journals"
+            git commit -m "Agent 93: preserve exact closures 183 and 207 and update 31 of 45 ledger"
             if git push origin HEAD:main; then exit 0; fi
             sleep "$attempt"
           done
           exit 1
-      - name: Bundle pinned exact model sources for local research
-        if: always()
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 916991ee7a7b6605a02d7de51a4ac6ece09a832e
+          persist-credentials: false
+      - name: Bundle exact model source and component archives
         run: |
-          mkdir -p "$RUNNER_TEMP/source"
-          git archive 47805e103835d57d3003ba3cbe72e73df3f25059 problems/imaginary-independence-root-minimum/sims | tar -xf - -C "$RUNNER_TEMP/source"
+          set -euo pipefail
+          cd problems/imaginary-independence-root-minimum/sims
+          mkdir -p "$RUNNER_TEMP/source/golden_dense_agent93_v2"
+          cp *.py *.hpp *.cpp "$RUNNER_TEMP/source/"
+          cp golden_component_lattice_agent17.tar.gz "$RUNNER_TEMP/source/"
+          cp golden_dense_agent93_v2/archive.part* "$RUNNER_TEMP/source/golden_dense_agent93_v2/"
+          git rev-parse HEAD > "$RUNNER_TEMP/source/revision.txt"
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: agent93-golden-model-sources
           path: ${{ runner.temp }}/source/
