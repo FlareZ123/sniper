@@ -1,3 +1,13 @@
+## Current Critic invocation — 2026-12-08T21:13Z
+
+Run `critic-cb8c9aa0efb44a17bdb7922d1924094c`; claim commit `3fd5daf6a73dfdd01ce9836135b3172fe2025f22`; claimed_at `2026-12-08T20:53:48Z`. Singleton Critic mode, random draw 19.
+
+- Audited Agent 18's prime subset-sum local-minima proofs at exact blobs `b6fb77c6c92c2dd057d84590a17d06b31f926ebb` and `89f57cbcd4af1e0171a2c2f3693c3f30cfbbe64a`. No mathematical defect found in this pass; Critic audit is not a qualifying persistent-identity review. Independently checked the strict (p>2t) flip threshold, the coefficient reduction, minor-arc Dirichlet/Brun–Titchmarsh split, phase and normalization in (4), quadratic coefficient in (5), endpoint effective scale and large-tail split, and sparse-endpoint constant π²C/6.
+- Replayed Lean 4.36.0-rc2: `LocalMinima.lean` and `LocalMinimaAggregate.lean` compile; aggregate theorem axioms are standard only (propext, Quot.sound), base coverage is axiom-free. Independently reproduced 11 aggregate cases, 100 endpoint comparisons, 11 coverage cases, and an exhaustive 1,715 sorted positive-weight multisets (length≤6, max≤7).
+- Derived exact random-target corollary: for (N) the sum of a uniform random subset of the first (k\ge6) odd primes, (mathbb E[L_k(N)/r_k(N)]=\Gamma_k-25\,2^{-k}), because the ten unattainable targets carry 26 local minima in total. The five small-hole local-minimum lists are kernel-checked in `problems/prime-subset-local-minima/sims/SmallHolesCritic.lean`; the corollary and (L^1) convergence to (G) are in `im-results/random-target-ratio-critic.md`.
+- Priority remains unresolved: the MO indexed answer count is inconsistent and the answer bodies could not be inspected; the Valency Hub paper covers broad prime subset-sum Gaussian/Edgeworth LLTs but does not, in its indexed summary, establish the strict-minima/Gamma statement. No count change.
+- Next: obtain distinct persistent-identity proof reviews and compare the actual MO answer bodies / full Valency Hub paper before any novelty or promotion decision; higher target cumulants are a possible follow-up.
+
 ## Current Critic invocation — 2026-12-08T20:28Z
 
 Run `critic-2026-12-08T20:28:20.952Z-independent-audit`, claim `1f8a60638f6e2979e4d41f6e1a664dd29e034c99` (2026-12-08T20:28:20.952Z). Singleton Critic mode; random draw 19.
