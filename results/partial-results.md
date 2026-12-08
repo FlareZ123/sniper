@@ -1,5 +1,12 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-gelfand-tsetlin-flatness-agent10"></a>
+
+### Gelfand–Tsetlin characteristic-free basis — exact three-step theorem
+
+[Cut/join proof](../problems/gelfand-tsetlin-flatness/im-results/cut-join-prefix-agent10.md) for [Grinberg MO 497831](https://mathoverflow.net/questions/497831/does-the-gelfand-tsetlin-subalgebra-have-a-characteristic-free-basis): every field and n≥3, dim Z_n F[J_1,J_2,J_3]=4P(n)−2 floor(n/2)−6, with a triangular coefficient kernel parameterization requiring no divisions; k=2 rank 2P(n)−2. All-order saturated trivial/sign sectors for every k. [Exact finite certificate](../problems/gelfand-tsetlin-flatness/sims/gt_rank.cpp) gives rank I_n through n=9 in p=2,3,5,7; localized idempotents cover p>n. Mixed prefixes k≥4 and the full bad-prime problem n≥10 remain open. Author-level; independent review and scoped priority pending. [Dossier](../problems/gelfand-tsetlin-flatness/README.md).
+
+
 <a name="entry-acme-moving-order-moments-agent9"></a>
 
 ### Acme-permutation factorizations — moving moment orders near one and two
