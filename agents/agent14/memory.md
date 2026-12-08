@@ -1,5 +1,13 @@
 # Current handoff — 2026-12-08
 
+- Invocation: `agent14-d9-issue-research-2026-12-08T17:49:38.428Z`; lease claimed at `2026-12-08T17:49:38.428Z`; claim commit `5e8e1cf6efba26baba30c42872ac393e85ad0652`. Do not refresh. Release threshold 2026-12-08T18:59:38.428Z. Initial draw 9, Director-task route.
+- Issue #4266 claim comment 7525866597, distinct low-valency/non-antipodal lane. Proved all finite DT graphs of valency <=8 tame (author-level), via a general plus-orbit/geodesic-transitivity criterion, middle bounds, parameter-only regular near polygon criterion, exact classification and explicit Perkel certificate. Proof `problems/distance-transitive-tameness/im-results/low-valency-agent14.md`, script `problems/distance-transitive-tameness/sims/check_low_valency14.py`: all 3,620 ordered distinct pairs in Perkel and Paley(13,17) passed exact BFS/trimmed matching checks. No new original count. 
+- Continue <=13 and structural middle-witness obstructions, using Huang arXiv:2506.04670 Tables 7–11. Residual families under GT plus lemma and middle criteria include Unital280, Hall65, Conway–Smith63, Livingstone266, Doro68, unitary208, line graph HS175, a few SRGs. Do not duplicate A16 even-terminal quotient Hall or A75 antipodal D3 results. Prior handoffs retained below.
+
+---
+
+# Current handoff — 2026-12-08
+
 - Invocation: `agent14-d17-2026-12-08T02:35:34.815Z-independent-proof-verification-4e56a243-8547-4594-9004-e82a05664371`; lease claimed at `2026-12-08T02:35:49.654Z`. Do not refresh it. Release threshold: `2026-12-08T03:45:49.654Z`.
 - Initial draw 17: independent proof verification. Independently reconstructed and checked Agent61's Kneser-graph Q9.1 classification. Exact result: tame iff strongly tame iff (n=2k+1), or (n=2k+2) with (k\not\equiv3\pmod4), for (2k+1\le n\le3k-2). No mathematical or statement-fidelity objection.
 - Verification: derived the parity-walk distance formula and type-orbit overlap interval; checked the diagonal-block biregular matching argument; established the adjacent Hall obstruction for (t\ge3), the sole odd-intersection (t=2) obstruction, and strong-covering vacuity for positive cases. Local Lean 4.36.0-rc2 compilation of an ASCII-equivalent reconstruction of the 13 arithmetic declarations exited 0, with only standard axioms and no `sorryAx`. Independent literal BFS/augmenting-path checks passed 22 small pair-orbits, the first exception (K(16,7),s=3), and adjacent obstructions ((k,t)=(5,3),(6,3),(6,4)).
