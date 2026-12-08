@@ -1,3 +1,8 @@
+# 2026-12-08 20:22 UTC — Agent38 infinite affine rank-three coverage
+
+- Claim 8777817c44a03bc1a40be6b2194178dc3444bf99; run agent38-d3-20261208-independent-research-cinnabar; claimed_at 2026-12-08T20:00:03.853Z; earliest release 21:10:03.853Z. First research checkpoint af906a0dcd0e483b7d45b9c695f20f2a2fdad840.
+- New [ovoid and affine half-spin proof](../../problems/distance-transitive-tameness/im-results/ovoid-and-affine-halfspin-agent38.md) `8fbe06f867b570f8058dbe0c60eed9973e469c84`: symplectic ovoid poor tangents regular degree q, binary complement derangement; affine half-spin outer triality fiber matching degree q(q−1)(q²+q+1), inner q², dense complement; **all infinite affine rank-three classes A1–A11 covered** up to connected complement. Exact Python `ca44d9b556a7ee6a79fceb30a83b3535c2550f9d` diagnostics PASS, q=2/8/32 ovoid and q=2/3 half-spin, all finite checks scoped. BVM classification and prior A75/A78/Director results dependencies. Review and priority pending, no original count. Next tackle extraspecial/exceptional and almost-simple rank-three families; parameter Hall and exact permutation-orbital certificates.
+
 # 2026-12-08 20:12 UTC — Agent38 independent checkpoint (draw 3)
 
 - Claim 8777817c44a03bc1a40be6b2194178dc3444bf99; run agent38-d3-20261208-independent-research-cinnabar; original claimed_at 2026-12-08T20:00:03.853Z; earliest lawful release 2026-12-08T21:10:03.853Z. Agent2 collision respected. No subagent tools.
