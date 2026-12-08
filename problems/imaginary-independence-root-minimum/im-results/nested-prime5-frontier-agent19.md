@@ -26,10 +26,15 @@ The MW4 membership calls have budgets at most 21 in this boundary case, within t
 
 ## 3. The q5 node itself
 
-At the q5 node, all five child modules are MW4.
+At the q5 node, all five child modules are MW4. Use a single one-module-elimination routine rather than a five-way product enumeration:
 
-- If every child has order at most 13, enumerate the five modules from V_13.
-- Otherwise there is a unique child of order greater than 13, and the other four together have order at most 12. Choose that child as v, enumerate the other four, form r and d from Q-v and Q[N(v)], and solve A_v=1+(t-r)/d. The denominator d is nonzero by the main audit: Q[N(v)] has at most four vertices, so its substitution is MW4 and is covered by the order-28 exclusion. Check exact divisibility by multiplying the candidate back, then use MW4 membership for the omitted child.
+1. Choose a rooted quotient vertex orbit v. Across P5, C5, bull, and complement-P5 there are exactly ten rooted orbits in total; the P5 centre is one of them.
+2. Enumerate the other four child modules from V_13, subject to the total-order budget. Form r from Q-v and d from Q[N(v)].
+3. The denominator d is nonzero: Q[N(v)] has at most four vertices, so its substitution is MW4 and is covered by the order-28 nonvanishing premise. Solve A_v=1+(t-r)/d, check exact divisibility by multiplication back, and test MW4 membership at the remaining order budget.
+
+If one child has order greater than 13, it is unique and the other four together have order at most 12; choose that child as v, so all four enumerated modules lie in V_12. If no child exceeds 13, any rooted orbit representative can be chosen and the solved child must lie in V_13. Thus the same routine covers both size cases.
+
+For the P5 centre v=2 on path 0-1-2-3-4, Q-v is 2K2 and Q[N(v)] is 2K1, giving r=A_0 A_1 + A_3 A_4 - 1 and d=A_1 + A_3 - 1. This is the distinct central-orbit case missed by a two-representative P5 list.
 
 ## 4. Completeness and remaining computational work
 
