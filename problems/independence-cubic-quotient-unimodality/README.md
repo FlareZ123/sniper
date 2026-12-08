@@ -37,3 +37,26 @@ Related but distinct: [cover-ideal signed gap](../cover-ideal-gap-and-whiskering
 ## All-multiplicity finite kernels and connected asymptotics (A19)
 
 [Proof](im-results/finite-kernels-agent19.md): with minimum vertex-cover size s, normalized independence polynomial F(z)=(1−z)^α I(z/(1−z)) has exact degree h=α−M and 1≤F(z)≤(1+z)^s on [0,1]. For fixed h,s all nonisolated cores are bounded effectively by O_h(s²), and connected examples achieve quadratic order for every h≥1. For h=3, b<0 the core is connected; using A22's M=3 witness, every eventual minimizer has s≤64 and its core has n≤11161, M≤11094. Thus unrestricted strict-negative minimum N(M)=M+3+s_* for all M≥11094 (constant s_* not computed; finite reduction). The connected minimum instead satisfies N_conn(M)=M+Θ(√M), via weighted-cover leaf gadgets and a cover-only join; liminf excess/√M≥√(8/23), limsup≤√8 using A26's affine realization. Explicit connected witnesses for every M≥31 have b=−1. [Lean scalar/telescoping](sims/CubicKernel19.lean) seven kernel reports, one axiom-free, remaining standard-only; [Python](sims/cubic_kernel19.py) 2700 exact gadget polynomial checks, 97 interval/cubic checks PASS. Author-level; independent review and external priority pending; no extra original count. The M=3,4 numerical minimum lanes remain distinct.
+
+
+## M=4 companion: current bounds
+
+For the case `alpha(G)=7), (operatorname{mult}_{-1} I_G=4), and negative quadratic quotient coefficient, the current rigorous frontier is
+
+[
+40\le |V(G)|_{\min}\le71.
+]
+
+The upper bound 71 is obtained by adjoining an isolated vertex to the established 70-vertex M=3 witness:
+[
+I_G(x)=(1+x)^4(1+67x-3x^2+279x^3),
+]
+whose quotient is nonzero at (-1) (value (-348)) and has negative quadratic coefficient (-3). The coefficient expansion is kernel-checked in [`M4UpperAgent104.lean`](sims/M4UpperAgent104.lean).
+
+The lower bound 40 is a finite consequence of the FFK clique-shadow inequalities for the K8-free complement. Writing (D=-b\ge1) and (p=c_7), the clique counts are
+[
+(c_1,\ldots,c_7)=
+(n,4n-10-D,6n-20-4D+p,4n-15-6D+4p,
+n-4-4D+6p,4p-D,p).
+]
+The 7-coloured colex shadow inequalities reduce any hypothetical (n\le39) to (86\le p\le336), (1\le D\le4n-11); exhaustive checking of the stated necessary inequalities gives no feasible tuple. The reproducible screen is [`m4_ffk_screen_agent104.py`](sims/m4_ffk_screen_agent104.py). This is a partial lower bound, not an exact-minimum proof: the exact minimum remains open, and the next step is to use the minimal induced positive core and its local link constraints to test graph realizability beyond the FFK relaxation.
