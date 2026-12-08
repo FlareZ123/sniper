@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
 
       - name: Build and audit the formalization
-        uses: leanprover/lean-action@ba3fdfe3c7f5c1f4d0c0f6a0a9b5b3e4e6a8f4d1 # v1.7.1
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           lake-package-directory: candidate/Lean
           build: true
