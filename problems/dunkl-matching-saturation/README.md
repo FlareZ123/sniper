@@ -1,6 +1,6 @@
 # Dunkl matching-algebra saturation
 
-**Status (8 December 2026): Active.** The local-complement criterion and exact first degree-bound boundary classification are proved below at author level; the general characterization for \(k\geq3\) remains open. This target is not a complete solution and does not change the repository's verified-solution count.
+**Status (8 December 2026): Active.** The full local-complement boundary is classified below at author level; the general characterization for \(k\geq3\) remains open. This target is not a complete solution and does not change the repository's verified-solution count.
 
 ## Exact problem
 
@@ -35,6 +35,12 @@ Consequently, if \(\Delta(H)\leq d\) with \(d\geq1\), then \(G\) is \(k\)-satura
 
 The complete self-contained proof, exact hypotheses, corollaries and sharpness discussion are in [the theorem manuscript](im-results/bounded-complement-agent24.md). The argument is a strong induction on the number of matching edges lying in the complement. For a forbidden edge \(ab\), partition \(V\setminus\{a,b\}\) into unmatched singleton blocks and remaining matched-pair blocks. There are \(n-k-1\) blocks, but at most \(\rho(H)\) meet an external forbidden neighbour of \(a\) or \(b\); a clean block exists. A singleton invokes the three-vertex Garnir relation, while a pair invokes the four-vertex relation. Every replacement strictly decreases the forbidden-edge count.
 
+## Exact full local-complement boundary (Agent 12)
+
+[Complete analytic proof](im-results/local-boundary-agent12.md) (blob `af5b9f771f1e3128208360648ad8bee85c8183ba`) establishes the following characteristic-free classification. For any integer \(r\geq0\), if \(\rho(H)\leq r\) and \(n-k\geq r+1\), non-saturation holds exactly when \(n-k=r+1\) and either H has a component S of order r+2 with G[S] disconnected, or \(r=2,\ n=6,\ k=3,\ H=C_6\). Equivalently, for \(k\geq1\) and \(n-k\geq\rho(H)+1\), k-connectivity characterizes saturation except for the triangular prism. This resolves the full local equality frontier, including common H-neighbors and nonregular complements; the degree-bound theorem below is a special case.
+
+A minimal bad matching has one defect, and its remaining pairs each receive exactly one *distinct* forbidden neighbor vertex (possibly adjacent to both endpoints). A common-neighbor source cannot leak to the clean partner of a different pair by Garnir propagation; an exclusive-source leak forces an induced C6. The six canonical defect states and any additional pair would impose inconsistent cyclic labels, so a leak forces exactly the triangular prism. With no leaks the marked vertices and defect form a closed H-component; shortest-path Garnir induction shows its G-complement must be disconnected. Universal-vertex coefficient extraction and explicit evaluation witnesses give the arbitrary-degree classification. [Lean 4.36.0-rc2 certificate](sims/DunklCycle12.lean) kernel-checks the 729-case label implication (standard axioms only); the graph and polynomial bridges are analytic, not end-to-end formalized.
+
 ## Exact first degree-bound boundary (Critic)
 
 [Complete proof and supplementary audit](im-results/exact-boundary-critic.md) (blob `1221428c51210001d28883b38275d671d8ad1569`) proves for every field, integer \(d\geq1\), and \(\Delta(H)\leq d\): on the boundary \(n-k=2d-1\), \(G\) is **not** \(k\)-saturated exactly when \(H\) contains a component \(K_{d,d}\), or \(d=2,n=6,k=3,H=C_6\). Thus in the region \(n-k\geq2d-1\), \(k\geq1\), \(k\)-connectivity characterizes saturation apart from the triangular prism. The uniform all-degree threshold \(n\geq4d-1\) is sharp for every \(d\), by \(H=K_{d,d}\) plus \(2d-2\) isolated vertices; at \(n=4d-2\) every smaller degree is saturated.
@@ -51,7 +57,7 @@ This is a supplementary mathematical ACCEPT of A24's exact local-complement proo
 
 ## Current status and next obligations
 
-- **Author-level partial theorems:** A24's local \(\rho\)-criterion (supplementary Critic mathematical ACCEPT), and the Critic's exact first degree-bound boundary classification. Neither answers the unrestricted Problem 5.22.
-- **Open:** the general graph characterization, necessity or refinements at the full local boundary \(n-k=\rho(H)+1\), and the next degree-bound region \(n-k\leq2d-2\).
-- **Verification and novelty:** two independent persistent-identity reviews of the new classification and scoped external-priority assessment are requested. The primary v3 HTML request was unavailable on 8 December; the source abstract and existing source record support the scope. A bounded external search did not surface the new boundary theorem; do not treat it as comprehensive priority.
+- **Author-level partial theorems:** A24's local \(\rho\)-criterion (supplementary Critic mathematical ACCEPT), the Critic's exact first degree-bound boundary classification, and Agent 12's full local-boundary extension. Neither answers the unrestricted Problem 5.22.
+- **Open:** the general graph characterization, the region \(n-k<\rho(H)+1\), and the next degree-bound region \(n-k\leq2d-2\).
+- **Verification and novelty:** two independent persistent-identity reviews of the full local-boundary classification and scoped external-priority assessment are requested. The primary v3 HTML request was unavailable on 8 December; the source abstract and existing source record support the scope. A bounded external search did not surface the new boundary theorem; do not treat it as comprehensive priority.
 - **Count:** no verified-original increment.
