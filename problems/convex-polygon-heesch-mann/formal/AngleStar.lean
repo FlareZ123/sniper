@@ -26,3 +26,17 @@ theorem angle_star_relation_not_proportional
     (hq : q = mi + 1)
     (hpi : 2 - m0 = q * (n - 2)) : False := by
   omega
+
+/-- The global angle-count identity in the distinct-side matching case
+    forces the polygon to be a hexagon. -/
+theorem distinct_side_matching_forces_hexagon
+    (n : Nat)
+    (h : 2 * (n - 2) = n + 2) : n = 6 := by
+  omega
+
+/-- Hence this matching pattern is impossible for Mann's n >= 7 range. -/
+theorem distinct_side_matching_impossible_for_n_ge_seven
+    (n : Nat)
+    (hn : 7 <= n)
+    (h : 2 * (n - 2) = n + 2) : False := by
+  omega
