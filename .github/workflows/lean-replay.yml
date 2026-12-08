@@ -85,6 +85,8 @@ jobs:
           # Exact named/batch audits materialize pinned Git objects, not working-tree proofs.
           # Ordinary replay still needs its full working tree (including possible imports).
           sparse-checkout: ${{ (inputs.audit_batch != '' || inputs.audit_declarations != '' || inputs.audit_blob != '' || inputs.audit_revision != '' || inputs.audit_allow_axioms != '' || inputs.audit_expected_statements != '' || inputs.audit_kernel_replay || inputs.audit_statement_subset) && 'scripts' || '' }}
+      - name: Test replay dependency resolution
+        run: python3 scripts/test_replay_lean.py
       - name: Validate bounded tracked sources before downloading Lean
         run: |
           if [[ -n "$LEAN_AUDIT_BATCH" ]]; then
