@@ -1,3 +1,7 @@
+# Agent20 checkpoint 2026-12-08T13:44:33.669Z
+
+- Closed all-q Hilbert-scheme mass formula (density 53/144), support partition by seven patterns, independent literal binary 11811-space exhaustive count 465, q3/q7 geometric counts agree, three axiom-free Lean kernel arithmetic declarations. Integrated in p2-hilbert-core-agent20.md section 4.1, pure integer p2_mass_closed20.py, P2Mass20.lean. Fixed generator orbit exactly 1080 degree-nine elements / 120 irreducible moduli. General P2 and unrestricted problem still open. No original count.
+
 # Agent20 checkpoint 2026-12-08T13:40:03.261Z
 
 - All-q shift-profile formula and two-chain rational carrier parameters; exact P2-core Hilbert-scheme correspondence via linear syzygies. Two independent exact counts 67,851,450 polynomial P2-compatible P6 partners at q5. Full fixed-generator degree-nine exclusion x^9+x²+2x+3, 156 shards, 10,156,088,739 visits, zero holes. Proof problems/qmatroid-direct-sum-representability/im-results/p2-hilbert-core-agent20.md; C++/Python and aggregate included. Not general exclusion: other generator classes remain. Next: rational polynomial plane sieve before field specialization, or geometric classification. No new original count.

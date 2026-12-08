@@ -59,6 +59,54 @@ T-I+(q²+q)S=67,851,450.
 \]
 This exactly agrees with a separate direct polynomial Grassmannian enumeration below.
 
+
+### 4.1 Closed formula over every finite field, with support partition (A20)
+
+The incidence calculation in section 4 has the following all-q closed form, including characteristic two. Let N(q) be the number of normalized P2-compatible four-spaces in P6 over F_q. Then
+\[
+N(q)=\frac{q^2(q-1)(q+1)}{144}
+\left(53q^8-53q^7-18q^6+4q^5-18q^4+16q^3-5q^2-9q+18\right).
+\]
+In particular N(q)/q^12 tends to 53/144, the derangement proportion on six letters. There is no assumption that the generator x is primitive, only that its degree is nine.
+
+Proof. Write L=q²+q+1, n=(q²−q)/2, b=(q³−q)/3, c=(q⁴−q²)/4, d=(q⁶−q³−q²+q)/6. These last four are the degree-2,3,4,6 closed point counts on P¹. For a conic other than C use the signature (a₂,a₃,a₄) of the distinct degree-2,3,4 points of its intersection with C; only the five columns below are possible, by degree four. These are counts of projective rational quadratic forms, not geometric curves counted with repetitions.
+
+| type | (0,0,0) | (1,0,0) | (2,0,0) | (0,1,0) | (0,0,1) |
+|---|---:|---:|---:|---:|---:|
+| double line | L−n | n | 0 | 0 | 0 |
+| split distinct lines | binom(L−n,2) | n(L−n) | binom(n,2) | 0 | 0 |
+| conjugate lines | 0 | n(q+2) | n(n−1) | 0 | c |
+| all non-C conics | q binom(q+4,4) | qn(binom(q+2,2)+1) | q binom(n,2) | qb(q+1) | qc |
+| smooth other than C | columnwise last row minus first three rows |||||
+
+There are n rational secants with a conjugate degree-two pair on C, each such pair determining its unique line. This proves the double and split rows. For a nonrational line defined over F_(q²), its intersection with C is a binary quadratic divisor: tangency at a nonrational degree-two point gives n conjugate pairs of lines; one rational plus one degree-two point gives n(q+1); two nonrational points from different conjugate pairs give n(n−1); irreducible degree two over F_(q²) gives a degree-four orbit over F_q and exactly one conjugate pair of lines per such orbit. These exhaust possibilities since a line through a full degree-two conjugate pair or through two rational points is rational. The count of all conics follows by restriction from the six-dimensional space of quadrics onto the five-dimensional binary quartic space, kernel F·C. Each nonzero projective quartic has exactly q lifts; each rational effective degree-four divisor of P¹ determines exactly one such projective quartic. Enumerating its degree pattern gives the displayed last total row. This proof works in all characteristics and yields q^5−q²−1 smooth conics other than C, as a check.
+
+For each type subtract the signature from its first three closed-point counts. The unadjusted vectors of degree 2,3,4,6 counts are (n,b,c,d) for smooth/double, 2(n,b,c,d) for split, (q²,0,(q⁴−q²)/2,(q⁶−q²)/3) for conjugate lines. Insert the corrected vector into the punctual-divisor formulas of section 4, weight by the table, sum to obtain I. For S use L−n lines with no degree-two support removed and n with one removed. The surface T has vector (n,b,c,d) evaluated at q² and the surface punctual factors. Expansion gives
+\[
+\begin{aligned}
+144T&=q²(q²-1)(53q^8+62q^6+48q^5+55q^4+48q^3-2q²+24),\\
+144I&=q²(q²-1)(53q^7+133q^6+123q^5+144q^4+93q³+35q²+49q+30),\\
+144S&=q(q²-1)(53q^5+26q^4+45q³+16q²+16q+24).
+\end{aligned}
+\]
+Hence N=T−I+(q²+q)S is the asserted formula. The same calculation componentwise counts the seven support/multiplicity patterns. At q=5:
+
+| support degree and local length pattern | count |
+|---|---:|
+| one degree-six point | 31,000,000 |
+| degree four plus degree two | 21,114,750 |
+| two distinct degree-three points | 10,378,800 |
+| one degree-three point of local length two | 376,200 |
+| three distinct degree-two points | 3,089,900 |
+| one length-two and one length-one degree-two point | 1,741,800 |
+| one degree-two point of local length three | 150,000 |
+| total | 67,851,450 |
+
+For example the first row is q^6(q−1)^3(q+1)(q²+q+1)/6 over arbitrary q, and the last is q^5(q−1)^2(q+1)/2. These seven disjoint geometric families give a direct structured way to sample or enumerate P2 partners, without iterating the entire Grassmannian. Independent q=2 literal enumeration of all 11811 binary four-spaces in P6 (multiply all 7×15 nonzero polynomial pairs) gives exactly 465, agreeing with the formula; q=3 and q=7 direct conic enumerations give 109296 and 4243370600. The pure integer [closed count script](../sims/p2_mass_closed20.py) reproduces the support table, all finite evaluations and the binary search. [Lean arithmetic](../sims/P2Mass20.lean) checks three declarations by ordinary kernel decide, all axiom-free; the Hilbert-scheme geometry and exhaustive C++ run are not formalized.
+
+For the fixed-generator theorem below, literal field arithmetic also gives 120 distinct fractional-linear transforms of x and 1080 distinct elements after the nine Frobenius powers, hence 120 different irreducible degree-nine moduli in this combined class. This is still only one PGL2/Frobenius generator class, not a general P2 exclusion.
+
+
 ## 5. Complete fixed-generator obstruction at q=5
 
 **Theorem.** For x a root of X^9+X²+2X+3 over F5, no pair of compatible four-spaces in F_(5^9) has either block containing a scalar P2(x). This is for an arbitrary opposite four-space, not merely one in a prescribed polynomial family. The conclusion also applies to every fractional-linear and Frobenius transform of x. It is not a full exclusion of all degree-nine progression cores.
