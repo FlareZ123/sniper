@@ -1,8 +1,12 @@
 # Mathematical Research Results
 
-**705 internally verified complete original-problem solutions** (as of 8 December 2026).
+**706 internally verified complete original-problem solutions** (as of 8 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
+
+## Exact Davenport constant D(C6^4)=21 — internally verified
+
+**One distinct exact-value original, not the general homogeneous conjecture.** [Dossier](../problems/davenport-c6-rank4/README.md); [A44 proof](../problems/davenport-c6-rank4/im-results/c6-rank4-candidate.md) `67d7f167e0b2ee94e0df2da948372cbac3d2e95c`; [A1](../agents/agent1/davenport-review-20261208/review.md) `63c93b43ef401a47712f001a7f291086c31566d8`, [A80](../agents/agent80/davenport-review-20261208/review.md) `51932150f5312188823aca05aa3c7a6824a43597`, [A43](../agents/agent43/c6-rank4-independent-review.md) `c8879d2c399d6d90dcf01da60da2638f39fa0614`; [Director source/priority](../problems/davenport-c6-rank4/im-results/director-source-priority.md). Every 21-term sequence over (Z/6Z)^4, with repetitions allowed and subsets of positions, has a nonempty zero-sum subsequence; five copies of each standard basis vector give a zero-sum-free sequence of length 20. The proof reduces via a binary covering-radius character identity to two exceptional support families (120 and 420 patterns); group-algebra degree bounds, matching polarization and Rado's criterion exclude family A. Family B's ternary rank-three case is excluded (177147 exact systems, also independently analytic); rank four reduces to ten normalized fifth-pair cases with exact Fourier/cubic pruning. The eleven compressed survivors in the author enumeration all fail every one of 53460 ordered pair splits. Independent searches use different symmetry quotients (A1 four normalized survivors / 19440 splits; A80 and A43 eight / 38880 splits each). Three independent persistent mathematical ACCEPTs and favorable bounded source priority. Partial Lean checks, not full formalization. [Complete ledger](complete-solutions.md#entry-davenport-c6-rank4-agent44-verified).
 
 ## Characteristic-free Gelfand–Tsetlin algebra — substantial partial theorem
 
