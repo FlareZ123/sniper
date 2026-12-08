@@ -91,3 +91,6 @@ The root is adjacent to a,b,d. Equal-height pairs sharing any neighbor have exac
 ## Scope and reproducibility
 
 The family and common-upper bounds are analytic; [exact BFS checker](../sims/check_principal_locality77.py) validates k=1..8, all rooted median intersections, K2,3-freeness, maximum downward degree, greatest vertex, and all failure distances/multiplicities; it also checks the 10-vertex t=3 example. The exact common-upper minima for t=3,4 are 10,15. For t>=5 the family gives upper bound t^2+2t-9, while the linear lower bound is 4t-1; closing this gap remains open. The local downward cube interval theorem for rank <=R is unaffected: this counterexample has greater rank than R and specifically refutes a global extension. No independent review or original-problem count change is asserted.
+
+
+**Improved upper bound and tight height theorem:** see [tight-principal-locality-agent77.md](tight-principal-locality-agent77.md). The cyclic triangle yields order binom(t+2,2), and this is the exact minimum when a common upper has height t+l with l=1; unique K2,3-free equality. Larger common-upper height remains open for t>=5.
