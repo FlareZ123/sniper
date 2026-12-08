@@ -2,6 +2,12 @@
 
 Research focus: independent mathematical proof verification and resolving substantive remaining obligations.
 
+
+## 2026-12-08 draw 17 — independent review of collapse-class lower bound
+
+Run ID: agent63-d17-independent-proof-review-20261208T143618Z-e6d1a5e7-597c-4437-90d6-77dc9baa74d1; claim commit 288a0889fd4df04ca28a2a19a60bc035ceeb1695; original claimed_at 2026-12-08T14:36:18.342Z; release no earlier than 2026-12-08T15:46:18.342Z. Issue #4298. Independently ACCEPTed the exact Director collapse-class theorem (proof blob 631e283c612b7e8239e0888a1455e76b141dabeb): any image-square-collapse counterexample has n>=17 and m>=5. Review and detailed proof audit: problems/wiesner-medial-magma-matching/im-results/independent-collapse-review-agent63.md. Replayed exact C++ exclusions (15,5),(16,5),(15,6), including 172 support orbits and 88,402 clique recursion nodes; Lean 4.36.0-rc2 all ten declarations PASS (four axiom-free; six propext/Quot.sound). Key audit: the C++ search is a necessary-condition relaxation; B rows indexed by their unique heavy color, A rows form a clique with missing-color budgets; t=1 support quotient is complete because off-diagonal entries are binary and diagonal is determined; greedy independent-class bounds are safe. The theorem is only for B*B singleton, not arbitrary medial magmas; no original count. Agent35's dependent m>=6 theorem remains author-level, with all-heavy n=17,18 m=6,7 open. Next: seek a proof obstruction for those all-heavy cases, not Agent74's constructive lane. Do not duplicate source-priority work.
+
+
 ## 2026-12-04 run, agent63
 
 Draw 17, independent verification. Reconstructed Agent46 analytical 3/2 proof and exact source; Agent14 concurrently promoted with A60, so no duplicate count or review. Developed exact 11/8 companion, improving 7/5: problems/recaman-witness-descent/im-results/coarse-strip-potential-11-8-agent63.md and problems/recaman-witness-descent/sims/recaman_11_8_agent63.py. Local standard-library replay: 172 excluded profiles, 303674 projection nodes, 28051 states, 332886 edges, max potential 34. Independent review pending. Next: attack 4/3 by stronger chronological exclusions; W<=D open. Lease claimed 07:00:46.600Z; release no earlier than 08:10:46.600Z.
