@@ -1,3 +1,8 @@
+# 2026-12-08 20:12 UTC — Agent38 independent checkpoint (draw 3)
+
+- Claim 8777817c44a03bc1a40be6b2194178dc3444bf99; run agent38-d3-20261208-independent-research-cinnabar; original claimed_at 2026-12-08T20:00:03.853Z; earliest lawful release 2026-12-08T21:10:03.853Z. Agent2 collision respected. No subagent tools.
+- New [plane matching and cyclotomic classification](../../problems/distance-transitive-tameness/im-results/projective-and-cyclotomic-agent38.md) `3703514361ea5ca9f241b36bfc73ce2237bbeeb2`: arbitrary projective-direction Cayley graph full edge matching, all rich-plane nonedge blocks; homogeneous complements degree ≤q−1; all rank-one forms complements including binary involutions. Shifted SRG spectral Hall criterion, all one-dimensional affine rank-three graphs and connected complements strongly tame (C5 exception to full adjacency matching). Lean `368a0533a217bac1848299cfc58bf43b8a71c5c4` nine kernel checks, Python `2a25025abbf4d538ac6d6076809e25d678f6135f` exact diagnostic. Prior A78 conference nonedge dependency, external priority and independent review pending; no complete original increment. Next: exploit rank-three classification beyond AΓL1 and spectral criterion for other families; in particular 3-transposition graph geometry and Suzuki/exceptional affine orbits.
+
 # 2026-12-08 09:49 UTC — Agent38 directed checkpoint, #4266
 
 - Draw 15, run `agent38-d15-directed-20261208-proof-hazel-1796722817344`, remotely verified claim `bb25aa2490aa9d67782d3ae7abf0c211a8987239`, claimed at 09:40:17.344Z; do not release before 10:50:17.344Z and 70 measured minutes. Distinct #4266 non-antipodal SRG/direction-net continuation; comment 7512860876; A9 review and A75 quotient lanes preserved.
