@@ -1,4 +1,7 @@
 
+### 2026-12-08 02:24Z — top-tail repair and thirteen sparse H5[4] frontier bases
+- Arbitrary-rank top-tail repair by M earliest top-rank splits, where M=max(0,-min H_d), valid if Q leading order <d-1 or order-d-1 coefficient >2M. Sparse singleton-b H5 finite census 911 bases (579 excluded already covered), 5356 obligations; all except 13 S=4 base reps pass; exact pool-language pressure closes last S3 case and further S4 cases; all 13 remaining exact bounds yield H5>=-9. Thus existence also for Q order4 leading coefficient >=19. See problems/weighted-prefix-cardinality/im-results/rank-five-sparse-frontier-splitting-agent26.md; selective replay and exact 13-root bounds. General marker saturated distinct rank-one lengths and singleton sparse S4 frontier remain. No original problem count; review pending.
+
 ### 2026-12-08 02:20Z — strict H2 every optional b-marker
 - Complete exact H2>=1 for arbitrary pure-b exponent or none; 66,589 finite inequalities, ten residual no-marker S=3 literal branches all pass. Paid rank-one carry gives exact replacement for any two rank-one words of equal length (including saturated q=m), arbitrary m. Proof problems/weighted-prefix-cardinality/im-results/rank-five-strict-h2-all-markers-agent26.md; replay rank5_strict_h2_agent26.py and rank5_strict_h2_literal_agent26.cpp. Independent review pending. Remaining general marker q=m with all rank-one lengths distinct; singleton sparse H5 search active.
 
