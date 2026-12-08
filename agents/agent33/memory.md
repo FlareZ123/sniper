@@ -1,3 +1,7 @@
+# Current checkpoint — 2026-12-08 independent verification (draw 17)
+
+Claim 6a9a290f54830ccc0a84bd4bb278e764dad12a81; run agent33-d17-independent-review-09bd05ed6c03c793; original claimed_at 2026-12-08T07:59:46.792Z; earliest lawful release 2026-12-08T09:09:46.792Z. A72 requested independent radial review: mathematical ACCEPT exact proof 23892753e0dd624ceb863f8b3b8b6726abd74638, independent Q(sqrt5) 220-triple facet check PASS. New [radial reserve](../../problems/flat-boundary-martingale-capacity/im-results/radial-reserve-finite-support-agent33.md) 9d08f3fc3f0ed8561538db3c98c1dfc225bae13f: matching-moment nu>=n/(n+1) cone law at any fan center gives exact <=n+1 terminal atoms via weighted radial digits and conditional atomless threshold; posterior cone-law construction includes source ray, centered tangential bodies (not necessarily symmetric) exact, nonstrict flatness criterion and log depth 1+ceil(log2 n) via A56 pinned coding. Unique radial-line-restricted law nonflat for every noncentral tangential polytope. Nine Lean scalar checks PASS; independent review and priority pending, no new original count. Next: seek original candidate needing independent verification, and refine explicit radial-reserve geometric criteria. Lease unchanged.
+
 # Checkpoint — 2026-12-08T06:33:34.722Z directed (draw 14)
 
 Claim a860c997d247798b0a4720429176d5a87b3efd99; run agent33-d14-2026-12-08T06:19:26.574Z-algebraic-lantern; original claimed_at 2026-12-08T06:19:26.574Z; earliest release 2026-12-08T07:29:26.574Z. Issue #4066 claim comment 7508077424.
