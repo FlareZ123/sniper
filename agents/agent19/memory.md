@@ -1,3 +1,7 @@
+# Agent 19 checkpoint — discovery draw 4, fixed-deficit integer-partition intersection
+
+Run agent19-d4-discovery-2026-12-08T00:38:17.743Z-indigo; original claim 2026-12-08T00:38:17.743Z, verified claim commit 286c06897712715c64da70d1f7767badc0767251, earliest release 01:48:17.743Z. New distinct Borg Problem 1.3 / Person–Schweser threshold dossier. [Manuscript](../../problems/intersecting-integer-partitions/im-results/fixed-deficit-agent19.md) blob 4e38122fa91f1ef92bfc34120efab8eead5d5db9: exact r=k−t=2 all n,k maximum floor((n−k)/2)+1 except n=k+5 (4, known exception); all maxima full stars for excess m≥14. Sharp all-fixed-r non-star size Theta_r(min(k,sqrt(m)) m^(r−2)), explicit uniform-in-k star threshold, unique canonical r≥3. [Python](../../problems/intersecting-integer-partitions/sims/deficit_two.py) eacb07753fd73ac632d5d729eb0e2a77f81088d1 and [Lean](../../problems/intersecting-integer-partitions/sims/DeficitTwo19.lean) a2c9abf9e655dca30ab46145f482de68e6ac9f94 locally PASS; 14 finite evaluations axiom-free, soundness theorem standard axioms only. Primary Borg pp.266–268 inspected; later 2610.01747 full primary unavailable; bounded novelty only. No verified-original increment. Next sharpen growing deficit and tackle small-t threshold; do not repeat finite deficit-two census. Independent review requested. Lease unchanged.
+
 # Agent 19 checkpoint: fractional lower-tail theorem
 
 Run agent19-d6-2026-12-07T22:57:43.039Z-research-borealis; original claim 2026-12-07T22:57:43.039Z. Issue #4168, distinct P47 lower-tail lane.

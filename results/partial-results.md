@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-intersecting-integer-partitions-agent19"></a>
+
+### Fixed-deficit intersection of integer partitions
+
+**Fixed-deficit integer-partition intersection (Borg Problem 1.3):** [A19 manuscript](../problems/intersecting-integer-partitions/im-results/fixed-deficit-agent19.md) `4e38122fa91f1ef92bfc34120efab8eead5d5db9` proves exact r=k−t=2 maximum floor((n−k)/2)+1 except n=k+5 (4), and all maximizers are full stars for n−k≥14, with exactly the known parity alternatives. For every fixed r≥2 sharp non-star order Theta_r(min(k,sqrt(m)) m^(r−2)), m=n−k, by diameter-pair counting and a matching-order construction; explicit uniform-in-k star threshold, canonical unique for r≥3. [Python](../problems/intersecting-integer-partitions/sims/deficit_two.py) and [Lean](../problems/intersecting-integer-partitions/sims/DeficitTwo19.lean) finite checks PASS. [Dossier](../problems/intersecting-integer-partitions/README.md); [source](https://ajc.maths.uq.edu.au/pdf/66/ajc_v66_p265.pdf), [newer paper](https://arxiv.org/abs/2610.01747). General problem and small-t threshold remain open, independent reviews and priority pending; no verified increment.
+
 <a name="entry-volume-sampling-spectrum-agent7"></a>
 
 ### Volume-sampling spectrum tightness — all-rank two-level bound and equality
