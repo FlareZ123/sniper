@@ -117,3 +117,51 @@ In particular no product of an F-linear form and a degree-five form can be a hol
 |13|62748517|1860|130284|132144|0|
 
 Compile g++ -O3 -march=native -std=c++17 -fopenmp -DPRIME=q triple_holes.cpp -o holes; OMP_NUM_THREADS=2 ./holes. [Lean](../sims/TripleHoles25.lean) checks four ordinary scalar identities with only propext, Classical.choice, Quot.sound. The geometric descent, finite-field counting and tensor incidence arguments are analytic. No unrestricted m=11 solution or new count is claimed; independent review and literature priority remain pending.
+
+## 9. Quadratic base-change theorem and exact balanced ranks of completely anisotropic four-tensors
+
+**Theorem.** Every completely anisotropic four-tensor over F_q (every nonzero double contraction invertible) has exact minimal determinant-realization field F_(q^2). In particular all such tensors are obstructions to even base extension of a multiplication kernel, even when their balanced flattenings all have rank >=3. For any fixed balanced cut, define
+
+    H2=(q-1)+(q^2-1)*(q-2)/2,
+    H3=(q^2-1)*(q+1)*(q-2-e)/2, e=q mod 2,
+    H4=H(q)-H2-H3,
+    A=|GL2(q)|*q^2*(q-1)^2/2.
+
+Then exactly q*A*Hr completely anisotropic four-tensors have flattening rank r=2,3,4, and none have rank one. This includes every characteristic.
+
+Proof. Choose one fourth-mode slice K and normalize as in Section 2; write the second slice T in parameters a,b,c,d. The complete anisotropy condition is precisely the hole condition for T mod FK. The Laurent-root proof gives beta=a+u with bar(u)=-u and
+
+    d*bar(c)=b*u,
+    N(c)+N(d)=N(a)-N(beta).
+
+This holds even when b=0: then choose either constant characteristic root beta, so its trace equals that of a, its norm equals N(a)-N(c)-N(d), and c*d=0. Extend scalars to E and use the two embeddings of E to diagonalize multiplication. The (output,x)|(z,fourth) flattening maps an arbitrary four-vector (X0,X1,X2,X3), in column order (z0*s0,z1*s0,z0*s1,z1*s1), to the following matrix:
+
+    [ X0+a*X2+b*X3,          c*X2+d*X3        ]
+    [ bar(d)*X2+bar(c)*X3,    X1+bar(b)*X2+bar(a)*X3 ].
+
+Put D(X)=X0*X3-X1*X2 (the input determinant). Its output determinant satisfies the polynomial identity
+
+    det(Tflat*X)-u*D(X)
+      = (X0+(a+u)*X2+b*X3)*(X1+bar(b)*X2+(bar(a)-u)*X3).
+
+This follows directly by comparing coefficients; see [Lean](../sims/AnisotropicBasechange25.lean) for the universal ring identity, kernel PASS. If u!=0, the [exact quadratic-pencil criterion](flattening-quadratic-pencil-agent25.md) gives a determinant realization over E. If u=0, the two equalities above give d*bar(c)=0 and N(c)+N(d)=0, forcing c=d=0. The displayed flattening then has rank two, already known to be geometrically determinant-realizable over E. Conversely complete anisotropy rules out determinant realizability over F since every nonzero one-mode contraction of a determinant four-tensor is a determinant three-tensor (or zero), whereas all such slices here are anisotropic. Odd extensions cannot realize it by the [all-order descent theorem](determinant-descent-counts-agent25.md), and all even extensions do. This proves the claimed exact field.
+
+For the balanced rank, the first two columns are the two diagonal matrix units, and the off-diagonal parts of the last two columns form the 2x2 matrix with rows (c,d),(bar(d),bar(c)). Thus the rank is 2 if c=d=0, 3 if c,d!=0 and N(c)=N(d), 4 otherwise. It is independent of the q lifts a -> a+lambda. For c=d=0 the counts in Sections 4-5 give H2=q-1+B.
+
+For rank three the case b=0 is impossible (one of c,d is zero). In odd characteristic the repeated-root case in the norm-pair count is N(b)+delta*s^2=0, where s=k-v/2. Such s exist iff chi(N(b))=chi(-delta); there are then exactly two. Each is distinct from k by the hole criterion. For each of the (q-1)/2 eligible nonzero norms n, there are q+1 choices of b and (q-3)/2 choices of k with n+delta*k^2 nonsquare: this follows from two zeros and sum_k chi(n+delta*k^2)=1. Each of the two repeated-root choices gives q+1 choices of c and determines d. Hence H3=(q^2-1)*(q+1)*(q-3)/2. In even characteristic each pair (b,t) counted by B has exactly one repeated-root case u=t!=0, giving q+1 choices of c; hence H3=B*(q+1). For q=2 the b!=0 branch is empty. This gives the uniform H3 above, and subtraction gives H4. Counting the first slice in A ways, the quotient second slice in Hr ways, and its lift in q ways gives the asserted tensor counts. Every balanced cut has the same counts by permuting the modes.
+
+The updated [independent literal checker](../sims/triple_holes.cpp) also constructs the 4x4 flattening in the original F-basis and performs Gaussian elimination for every hole. All ranks agree with the formulas, in addition to the earlier eigenvalue tests:
+
+| q | H2 | H3 | H4 |
+|---:|---:|---:|---:|
+|2|1|0|0|
+|3|6|0|8|
+|4|18|75|30|
+|5|40|144|360|
+|7|126|768|3312|
+|8|196|1701|7182|
+|9|288|2400|14960|
+|11|550|5760|47160|
+|13|936|11760|119448|
+
+This strengthens the earlier rank-two-only base-change obstruction. A base-defined completely anisotropic four-tensor lying in the multiplication kernel necessarily destroys compatibility after any even extension, including rank-four cases where balanced rank alone detects nothing. It does not imply that every nondeterminantal tensor is of this type, nor settle the unrestricted four-block field-degree problem. Independent review/priority pending.
