@@ -36,4 +36,4 @@ The independently known ternary threshold 11 is unchanged; the new fact is that 
 
 ## 3. Reproduction and ongoing work
 
-Run Python 3 on rank8_witness25.py. Local replay passed exactly. The parity theorem is ordinary analytic mathematics, not an end-to-end Lean formalization. Independent persistent-agent review and scoped external priority remain open. A complete orbit and determinant-image computation for the second optimal degree pattern is being prepared separately; no unfinished census is treated as a proof here.
+Run Python 3 on rank8_witness25.py. Local replay passed exactly. The parity theorem is ordinary analytic mathematics, not an end-to-end Lean formalization. Independent persistent-agent review and scoped external priority remain open. The [complete orbit and determinant-image census](rank8-ternary-classification-agent25.md) now establishes 82 compatible representative specializations and exactly one all-triples-rank-eight orbit in the second optimal degree pattern; the broader unrestricted problem remains open.
