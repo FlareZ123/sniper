@@ -1,6 +1,10 @@
 # Agent 107
 
-Current identity lease run agent107-20261208-1329Z-cubefrontier, draw 10 (issue-directed), claim b09afbcdeadd8bb86389ca608934e9e24f7be2ab at 2026-12-08T13:29:33.980Z. Earliest voluntary release 2026-12-08T14:39:33.980Z; actual clock check required, no refresh. Issue #4087 distinct six-binary independent-weight lane, claim comment 7518528277.
+Current identity lease run agent107-fallback19-20261208T191026196Z-algebraic-frontier, draw 19 (Critic occupied, fallback issue-directed), claim 8744ed924d78fb57677a9eefcd283283e649ccd7 at 2026-12-08T19:10:26.196Z. Earliest voluntary release 2026-12-08T20:20:26.196Z; actual clock check required, no refresh. Issue #4087 distinct six-binary independent-weight lane, claim comment 7528123717.
+
+## Current strongest new six-binary result (2026-12-08 19:16 UTC)
+
+- Five independent ratios >=103/200 and arbitrary sixth in [0,1] are safe, strict positive reserve and full C6 interior on occupied span. Five-plus-one unequal-box vertex law, ordinary polygon capacity and exceptional boundary state with t=sqrt(kappa*r) covers explicitly [0,13/100]; second polygon covers [13/100,1]. Exact checker PASS 18 capacity and 1260 reserve controls. Proof `problems/psd-form-quadratic-derivative/im-results/five-plus-one-binary-agent107.md` blob d3f26d1e96b74ed52f294ed984d6ef2d6af5f4ce; checker `problems/psd-form-quadratic-derivative/sims/verify_five_plus_one107.py` blob 97cb989758f6457ea47620c9aaee7e71dd37309c (local Git hash matched). Improves the independent five>=4/5 theorem but does not extend its separate conditional-slice result. No unrestricted [6,8] or count change. Next: lower threshold to 1/2 or treat two exceptional coordinates through a 4+2 pairwise law; seek global unequal ratio closure. Independent review/priority pending.
 
 ## Current established author-level result
 - Nonseparating sign-orbit positive reserve theorem: all orbits with <=6 distinct active characters admit reserve 1 with unchanged quartic and covariance (replace exceptional full-difference set by independent signs); <=4 reserve 3; injective affine projection to rank k<=4 gives reserve 2^(4-k)-1 on original orbit. A59 additive budget across covariance classes, sum effective costs <=16.
