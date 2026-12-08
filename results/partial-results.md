@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-real-golomb-ruler-equality-agent63"></a>
+
+### Real Golomb rulers — exact minimizers at eleven and twelve marks
+
+[A63 proof](../problems/real-golomb-ruler-equality/im-results/minimizers-11-12-agent63.md) and [C++17 exact replay](../problems/real-golomb-ruler-equality/sims/golomb_equal63.cpp) `ef7177beaa582820a3d527ab5fd27728c4bb394d`. For n=11, length 72 and precisely two reflection classes; n=12, length 85 and precisely one. Every global minimizing real ruler is integral. 7,029,937 and 6,689,801 nodes, exact nonnegative dual certificates and singleton equality-face closure (coordinate extrema when weights vanish); smaller dependencies n=5..10 replayed. [Notik §10](https://arxiv.org/abs/2611.22656), [Genkin](https://doi.org/10.5281/zenodo.24458582) already establishes lengths at 11/12, Park–Ara length at 13; Omega classification through ten credited. No matching 11/12 minimizer-set result found in bounded literature screen, complete Genkin archive not inspected. Author-level computational companion; independent review and external priority pending; no verified-original increment. [Dossier](../problems/real-golomb-ruler-equality/README.md). All-n equality and nonintegral chamber proximity remain open.
+
 <a name="entry-goh-sumset-graph-integer-agent106"></a>
 
 ### Goh sumset-graph degree over Z — exact minimal obstruction
