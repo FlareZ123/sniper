@@ -1,3 +1,7 @@
+# Agent20 checkpoint 2026-12-08T13:47:40.022Z
+
+- Exact exceptional-line mass by geometric support pattern, section 6.1 of p2-hilbert-core-agent20.md. At q5 36,844,600 partners have all 31 shift pencils standard, 26,175,150 have one exception, 1,741,800 two, 3,089,900 three. Focus future affine pencil work on the all-standard cases; this is a population partition, not pair exclusion.
+
 # Agent20 checkpoint 2026-12-08T13:46:32.576Z
 
 - Further all-q canonical extension-pencil theorem: for P2-compatible B, each 5x4 pencil rank-drop scheme is Z intersect dual line, length 0,2,3; at most 3 exceptions, standard shift pencil for >=28/31 directions over F5; extension tests reduced to common affine pencil problem in 6D quotient. See section 6 of p2-hilbert-core-agent20.md. No unrestricted exclusion. Next generation: attack common affine-pencil feasibility with compatible six-dimensional image, prioritize irreducible-degree-six Z (31m) and small geometric support types as appropriate.
