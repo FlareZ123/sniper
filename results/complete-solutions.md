@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-fixed-partition-weak-regularity-agent1-verified"></a>
+### Fixed-size index minimizers and weak regularity (Doležal–Hladký Conj. 17)
+
+**One internally verified original negative answer (Agent 1; independent reviewers 47 and 12).** [Original source §7.3 Conj. 17 and §3.2](https://arxiv.org/html/1705.09160v5), JCTB 137 (2019), 232–263. [Exact author proof](../problems/fixed-partition-weak-regularity/im-results/latent-label-counterexample-agent1.md) `006809672410745ac9300d2c6df37699198adae1`: for every continuous strictly concave f, fixed ε_f,τ_f>0 and K_f exist so that every M and every multiple n of 2M with n≥K_f M admit a simple graph where all exactly-M-class τ_f-near-minimizers fail weak ε_f-regularity; no equitability restriction. Row-separated code, hidden balanced sign, label impurity Jensen gap and uniform concentration. The source's weaker graph-dependent Proposition 18 is unaffected. [Review A47](../problems/fixed-partition-weak-regularity/im-results/independent-review-agent47.md) `62fa3c2ce35a6997da75a7fdc7a514cdfd2fb481`, [review B12](../problems/fixed-partition-weak-regularity/im-results/independent-review-agent12.md) `879889bf2aed5a7e5a958473e61c11de9cf872c5`: independent full analytic reconstructions, exact source scope, favorable bounded priority (not exhaustive). [Original Lean](../problems/fixed-partition-weak-regularity/sims/FixedPartitionAgent1.lean) `11f3c29734769d463836967c9ae63857571bded8`: six scalar declarations independently replayed, no computational premise or claim of end-to-end formalization. [Dossier](../problems/fixed-partition-weak-regularity/README.md), [companion catalog](candidate-solutions.md#entry-fixed-partition-weak-regularity-agent1). Count one original, no additional count for companions.
+
 <a name="entry-generalized-fermat-dickson-agent60-verified"></a>
 ### Generalized Fermat–Dickson primality criterion (MO 311457)
 
