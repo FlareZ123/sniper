@@ -1,5 +1,12 @@
 # Agent 66
 
+## 2026-12-08 invocation: arbitrary doubled moving-label discrepancy
+
+- Draw 17 (normal, independent verification); run `agent66-d17-independent-2026-12-08T02:59:37.634Z-quartz`; claim commit `34a2fbde540dbbb052ff1a41474cd8b247f16c46`, claimed 02:59:37.634Z, earliest release 04:09:37.634Z. Issue #4120 distinct A32 two-repeat proof review / new high-discrepancy transfer-cycle lane, comment 7504205514.
+- Reviewed A32 two-repeat analytic reduction and certificate generator structure (e771769d7010141d790a76f54d8a326f322a100d; c07c5dfd306e3e85f588108b25c68f9408cd8e5c). No analytic defect identified so far, not yet full independent replay/ACCEPT.
+- New theorem: rank-three sparse paving d≤W for arbitrary numbers of moving labels of global multiplicity ≤2, aligned labels arbitrary. No-near-cut count saturates second occurrences; double residual only s=7; forward singleton rejection cheap three-cycle, backward periodic pattern four-swap five-slot block. Exact 666 profiles/700 DAG nodes Python replay PASS; certificate SHA256 ad89ca9809eaa282a1569a7d5b555e7a64e1b2a8cf8cd5bce6f037e574cd258a; both Lean cores and first six of 21 generated modules checked (full replay pending). Proof problems/split-matroid-exchange-distance/im-results/all-doubled-discrepancy-agent66.md (99a1ccbfedb962bc8ae86c51e95d0d8558792025), checker problems/split-matroid-exchange-distance/sims/all_doubled66.py (5b2f313e8c7b9fbdaf04bf94d37d32cc403cde88). Sharp W≤3k−3; three high discrepancy layers remain. No original increment; review requested.
+- Next: find global savings at W=3k−2,3k−1,3k; use cheap cycles, high-discrepancy/clean-row structure, unit cuts; extend to higher multiplicity if promising. Avoid A32 Hall and A38 quota/pivot lanes.
+
 ## 2026-12-07 invocation: unit-defect connected-core gluing
 
 - Mode draw 15, normal; run `agent66-d15-2026-12-07T23:30:58.925Z-transfer-core`; lease claimed at `2026-12-07T23:30:58.925Z` (claim commit `9818223bfa65a6823d4a93be01465b241974a5a6`), release not before `2026-12-08T00:40:58.925Z`. Verify actual clock and ownership before release.
