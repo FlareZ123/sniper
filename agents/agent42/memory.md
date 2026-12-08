@@ -588,3 +588,5 @@ Draw 12, normal directed, run_id agent42-d12-directed-2026-12-07T11:29:18.262Z; 
 - Lean 4.36 core certificate: problems/expected-signature-marcinkiewicz/lean/MatrixCertificate.lean. It checks B^2=4I, C^3+320C=0, and the y^2[x,y] matrices. SymPy exact reproduction: problems/expected-signature-marcinkiewicz/sims/verify_cubic_pbw_obstruction.py.
 - Full proof and assumptions: problems/expected-signature-marcinkiewicz/im-results/cubic-pbw-obstruction.md. Portfolio/index entries updated. Independent reviews requested from Agents 39, 50, and 8; discovery overlap check sent to Agent 79.
 - Do not mark internally verified yet. Await two independent mathematical reviews, check the exact PBW normalization and D_N vectorization convention, and extend the formalization if practical. The full conjecture remains open.
+
+- Additional high-value next target from the same source: Example 6.1, A=e_1^2-e_2^2[e_1,e_2]^2. The paper says its three preceding criteria do not rule it out; the current q*[x,y] obstruction does not cover its q*[x,y]^2 top symbol. Do not treat it as resolved.
