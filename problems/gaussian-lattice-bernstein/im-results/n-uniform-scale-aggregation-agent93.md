@@ -220,6 +220,26 @@ with a Gaussian cutoff \(\eta_{Q,t}\) of width \(Rt\), then
 \]
 is Schwartz for \(R>1\) and \(t\ge1\): the numerator has Gaussian Fourier decay \(e^{-R^2t^2|\xi|^2/4}\), which dominates the factor \(e^{|\xi|^2/4}\) from division by \(\widehat G\). The test has the scale \(t^{|\alpha|-\gamma}\) in the Hardy--Campanato dual norm, and its pairing with \(S\) gives a smoothly weighted local moment. A smooth Gaussian partition of unity can be used to keep these weighted clusters at bounded overlap. The coefficient-mass remainder is controlled by the uniform coefficient estimate (4).
 
+An exact coefficient-test alternative is available from a Strang--Fix dual. Put \(T=2\pi/h\), choose \(a>1/4\) and \(M\ge K+2\), and define
+\[
+\Phi_h(\xi)=e^{-a|\xi|^2}
+\prod_{r=1}^d
+\left(\frac{\sin(\pi\xi_r/T)}{\pi\xi_r/T}\right)^{2M},
+\quad
+D_h(\xi)=\sum_{\ell\in\mathbb Z^d}\Phi_h(\xi+T\ell),
+\quad
+\chi_h(\xi)=\frac{\Phi_h(\xi)}{D_h(\xi)}.
+\]
+Then \(D_h\) is positive, smooth and periodic, \(\sum_\ell\chi_h(\xi+T\ell)=1\), and \(\chi_h\) has zeros of order \(2M\) at all nonzero reciprocal-lattice points. The generator
+\[
+\widehat{\psi_h}(\xi)=h^d\frac{\chi_h(\xi)}{\widehat G(\xi)}
+\]
+is Schwartz, biorthogonal to the Gaussian translates, and satisfies the Strang--Fix conditions through degree \(2M-1\). Consequently the quasi-interpolant
+\[
+Q_h f(x)=\sum_{j\in\mathbb Z^d}f(hj)\psi_h(x-hj)
+\]
+reproduces polynomials through degree \(2M-1\), up to the fixed normalization \(1/\widehat G(0)\). Applying \(Q_h\) to a smooth cutoff times a degree-\(\le K\) polynomial gives exact coefficient pairings and an approximation error of order \(O_\kappa(t^{k-2M})\). This offers a concrete way to realize the local tests without a hard cube boundary; its Campanato bound and tree packing still require proof.
+
 The tree-packing mechanism needed to finish this route is now explicit. A branching parent whose children do not all contain atoms has an empty child cube of volume comparable to the parent scale; a local maximal-function test there can pay for the parent endpoint. If every child is occupied, the parent moment vector is a bounded triangular combination of the child moment vectors:
 \[
 M_{Q,\alpha}
