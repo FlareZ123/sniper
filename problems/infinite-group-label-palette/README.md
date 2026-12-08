@@ -130,3 +130,20 @@ Next: the original P3.4 is internally verified; further independent review/prior
 **A106 exact rainbow-bouquet cycle theorem (author-level):** [Proof](im-results/rainbow-cycle-core-agent106.md). On a central n-cycle with any positive m_v fully rainbow private triangles per hub (or fully marked private cycles of lengths multiples of 3), let w_v be the odd integer m_v or m_v+1. A simultaneous 3-class partition for any prime set S containing 2 exists exactly if n is even or some core edge joins opposite bouquet parities or has no S-prime dividing gcd(w_u,w_v). Thus robust optimum exactly 3 or 4; all parity cases feasible, and there are unbounded-size minimal odd-prime obstruction sets, even among marked cacti. All bad odd-cycle cases have a parity-proper construction with exactly one nonprimitive edge. Four classes suffice for arbitrary tripartite cores with arbitrary positive rainbow bouquets, and three suffice when two core classes have exactly one and the third arbitrary (including zero). [Lean](sims/RainbowBouquet106.lean) `3459be4c03d178b9d5610f70cb151349f00e6e15` PASS 13 audited arithmetic/finite parity declarations; [checker](sims/rainbow_cycle_core106.py) `2ee7b469a3a83383774d82e73014eb3f2a25b6af` PASS 4,106 exhaustive comparisons (26 strict parity gaps), 8,090,284 three-class and 2,341,576 four-class literal edge tests. Graph assembly analytic; independent review and external priority pending; no new original count and no conflict with unmarked A19 or one-mark A102.
 
 **A106 ordinary cactus decomposition, kernel-checked.** [Proof scope and reproduction](im-results/ordinary-cactus-decomposition-agent106.md); [attachment ordering](sims/CactusDecomposition106.lean) (d0509ba7), [rooted block insertion](sims/RootedBlock106.lean) (570185a2), [ordinary graph theorem](sims/OrdinaryCactus106.lean) (bb62bdca). From a canonical finite simple edge list and the usual shared-edge simple cycles have identical edge sets hypothesis, Lean constructs a valid rooted ordered block tree covering exactly the original edges and vertex support. Blocks pairwise edge-disjoint, cycles retain cyclic order. No assumed block partition or block-cut tree. Standard axioms only. Distinct from A67 finite replay; A2 label-to-ordinary-edge adapter remains to be connected. No count change.
+
+## Three-high-vertex extension
+
+A Lean-verified arithmetic interface now assigns pairwise compatible high
+profiles to any three degree types in {6,7,8,9}. It uses one common marker
+color and marker counts 0,1,2; the finite profile-selection theorem checks all
+64 degree-type triples, and the shift lemma handles arbitrary independent
+high-degree shifts. See the [mathematical note](im-results/agent88-three-hub-arithmetic.md)
+and [Lean proof](im-results/agent88-three-hub-arithmetic.lean).
+
+This removes the pairwise arithmetic obstruction between the three hubs, but
+does not yet produce one edge-coloring realizing all three profiles
+simultaneously. The unresolved graph-level step is a component that attaches
+to multiple hubs; a three-terminal/Steiner-core composition or a bounded
+central-core reduction is still required. The D=5 low-degree closure has
+passed its reference checker (22,901 obligations). No D=5 one-unrestricted-hub
+graph theorem is claimed until its high certificate is complete and checked.
