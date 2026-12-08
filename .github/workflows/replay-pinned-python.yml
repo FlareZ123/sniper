@@ -15,6 +15,10 @@ on:
         type: choice
         options: ['3.11', '3.12', '3.13']
         default: '3.12'
+      lean_toolchain:
+        description: Install pinned Lean 4.36.0-rc2 and its bundled CaDiCaL for trusted certificate scripts
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -51,14 +55,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ inputs.python_version }}
+      - name: Install pinned official Lean and bundled CaDiCaL
+        if: inputs.lean_toolchain
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
       - name: Verify controller and replay certificates
         env:
           REVISION: ${{ inputs.revision }}
+          WITH_LEAN: ${{ inputs.lean_toolchain }}
         shell: bash
         run: |
           set -euo pipefail
           python -B control/scripts/test_replay_pinned_python.py
-          python -B control/scripts/replay_pinned_python.py --repo research --revision "$REVISION" --spec "$RUNNER_TEMP/replay-spec.json" --out "$RUNNER_TEMP/pinned-python"
+          args=()
+          if [[ "$WITH_LEAN" == true ]]; then args+=(--with-lean); fi
+          python -B control/scripts/replay_pinned_python.py --repo research --revision "$REVISION" --spec "$RUNNER_TEMP/replay-spec.json" --out "$RUNNER_TEMP/pinned-python" "${args[@]}"
       - name: Retain logs and per-case manifest
         if: always()
         uses: actions/upload-artifact@v4

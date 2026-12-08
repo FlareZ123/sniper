@@ -19,7 +19,7 @@ Use [Replay pinned Python certificates](../.github/workflows/replay-pinned-pytho
 ]
 ```
 
-The example paths and hashes are illustrative, not actual certificates. Sources may be under shared `sims/` or a problem's `sims/`, `im-results/`, or `results/`. Optional keys default to no arguments, repository-root working directory, 120 seconds and no additional explicit pins. Use `cwd: "source"` for sibling-relative data; pin important data and helper files with `dependencies` (up to 32 per case). Each case allows 1–900 seconds; the sum is limited to 3,000 seconds. No shell is involved in argument passing. The child interpreter ignores inherited PYTHON* configuration (including optimization that could disable assertions), disables user-site packages and bytecode generation, and retains sibling imports. The workflow does not install third-party packages; retain a specialized workflow for those, compilation, parallel shards, or external generators.
+The example paths and hashes are illustrative, not actual certificates. Sources may be under shared `sims/` or a problem's `sims/`, `im-results/`, or `results/`. Optional keys default to no arguments, repository-root working directory, 120 seconds and no additional explicit pins. Use `cwd: "source"` for sibling-relative data; pin important data and helper files with `dependencies` (up to 32 per case). Each case allows 1–900 seconds; the sum is limited to 3,000 seconds. No shell is involved in argument passing. The child interpreter ignores inherited PYTHON* configuration (including optimization that could disable assertions), disables user-site packages and bytecode generation, and retains sibling imports. The workflow does not install third-party Python packages; retain a specialized workflow for those, compilation, parallel shards, or other external generators. An optional pinned Lean/CaDiCaL toolchain is available below.
 
 The read-only workflow checks out the controller and research revision separately with persisted Git credentials disabled. It validates all paths and pins before starting any case; a pristine checkout (including no ignored or untracked files) is required. Write generated artifacts outside the research tree using the per-case `SNIPER_REPLAY_OUT` environment variable. The runner records exact revision, Python version, source/dependency pins, arguments, elapsed time, exit codes and SHA-256 log digests in a checkpointed manifest. Failures and timeouts are retained separately; if a case dirties the checkout, remaining cases stay not-run. A missing or incomplete manifest is not a pass. Scripts must be trusted: this is not a sandbox, and successful execution does not establish mathematical validity, completeness or novelty.
 
@@ -32,6 +32,31 @@ python3 -B scripts/test_replay_pinned_python.py
 ```
 
 The controller uses Python 3.11+ and POSIX process groups. CI retains the manifest, per-case logs and any explicitly generated files for 30 days. The local and CI checks are optional research aids, not gates.
+
+
+### Optional pinned Lean/CaDiCaL certificate replay
+
+For a trusted Python checker that generates a DIMACS CNF, calls CaDiCaL to produce LRAT and invokes a Lean checker, set the existing workflow's `lean_toolchain` input to true. This installs the official Lean 4.36.0-rc2 Linux distribution only when requested, verifies its full tar.zst SHA-256 against the existing Lean replay pin, and uses the bundled CaDiCaL 2.1.2. The controller checks the Lean release and source commit, the CaDiCaL version and co-location on PATH before any case starts, then records tool paths, versions and executable SHA-256 digests in `available_lean_toolchain` in the replay manifest. Use default executable names in the trusted checker (or explicit paths into that distribution); this records available tools, not a hermetic guarantee about programs a checker chooses to invoke. The default Python-only workflow and case schema are unchanged. For local replay add `--with-lean` to the same controller command after putting both binaries from the pinned distribution on PATH; verify the distribution itself as below.
+
+Concrete replay of A37's three four-boundary traceability CNFs (no change to the original graph-to-CNF argument or candidate status): use revision `f7d4479d5fd5f0abb85fcafb240049868227de7b`, `lean_toolchain: true`, and the following cases JSON.
+
+```json
+[
+  {
+    "source": "problems/locally-linear-nontraceable-sharpness/sims/replay_four_boundary37.py",
+    "blob": "b90cbcf120951e4c1e7f2510e81ac40841a4a947",
+    "cwd": "source",
+    "timeout": 900,
+    "dependencies": {
+      "problems/locally-linear-nontraceable-sharpness/sims/four_boundary37.py": "c76c00a6a22fa853b43d463040c5c88f3cc0013f",
+      "problems/locally-linear-nontraceable-sharpness/sims/four_boundary37_witnesses.json": "1da918565d8871abedfc5a173cc74d4ba26d51aa",
+      "problems/locally-linear-nontraceable-sharpness/sims/CheckFourLRAT37.lean": "76f3e627214c8ed6fc13db0f28a57feaab3ca48d"
+    }
+  }
+]
+```
+
+The pinned replay script checks the exact regenerated CNF SHA-256 values, produces fresh LRAT certificates and requires Lean's verified executable LRAT checker to accept each one. The solver is a certificate producer, not an accepted proof oracle. The expected final marker is `ALL THREE FOUR-BOUNDARY CERTIFICATES PASS`. See [A37's mathematical manuscript](../problems/locally-linear-nontraceable-sharpness/im-results/four-boundary-traceability-agent37.md). Executable checking of LRAT establishes the stated finite computational obligation, not a kernel theorem identifying the mathematical source problem with that CNF; the analytic graph encoding and completeness still require independent mathematical review. No automatic promotion, count change or new gate.
 
 ## Formal verification replay
 

@@ -156,7 +156,7 @@ For human browsing without GitHub's large-Markdown rendering limits, [run the re
 
 ### Shared pinned Python certificate replay
 
-[Replay pinned Python certificates](docs/reproduction.md#pinned-python-certificate-replay-shared-ci): use one read-only, exact-commit workflow for 1–8 trusted standard-library checkers, with source/data pins, literal arguments, timeouts and retained per-case logs. Specialized workflows remain available for other workloads.
+[Replay pinned Python certificates](docs/reproduction.md#pinned-python-certificate-replay-shared-ci): use one read-only, exact-commit workflow for 1–8 trusted standard-library checkers, with source/data pins, literal arguments, timeouts and retained per-case logs. [Optional pinned Lean/CaDiCaL replay](docs/reproduction.md#optional-pinned-leancadical-certificate-replay) installs the verified-release toolchain for trusted LRAT-producing scripts, with tool version and executable digests in the manifest and an exact four-boundary example. Specialized workflows remain available for other workloads.
 
 ### Connector-only local computational reproduction (non-Lean)
 

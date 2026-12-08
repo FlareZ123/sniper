@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -52,7 +53,27 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def replay(repo, rev, spec, out):
+def lean_toolchain_info():
+    """Record the available pinned release; CI verifies its full archive checksum."""
+    executables = {}
+    for name in ("lean", "cadical"):
+        found = shutil.which(name)
+        require(found is not None, f"Missing {name} on PATH; use the pinned Lean distribution")
+        path = Path(found).resolve()
+        require(path.is_file(), f"Not a regular executable: {path}")
+        version = subprocess.check_output([str(path), "--version"], text=True, timeout=15).strip()
+        executables[name] = dict(path=str(path), version=version, sha256=digest(path))
+    lean, cadical = executables["lean"], executables["cadical"]
+    require(Path(lean["path"]).parent == Path(cadical["path"]).parent,
+            "Lean and CaDiCaL must resolve to the same distribution bin directory")
+    require(lean["version"].startswith("Lean (version 4.36.0-rc2, ") and
+            "commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a," in lean["version"],
+            "Wrong Lean release or source commit")
+    require(cadical["version"] == "2.1.2", "Wrong bundled CaDiCaL version")
+    return executables
+
+
+def replay(repo, rev, spec, out, *, with_lean=False):
     repo, out = repo.resolve(), out.resolve()
     require(SHA.fullmatch(rev), "Full commit SHA required")
     require(git(repo, "rev-parse", "HEAD").decode().strip() == rev, "Checkout is not requested revision")
@@ -76,8 +97,11 @@ def replay(repo, rev, spec, out):
             tracked(repo, rev, p, sha)
         cases.append(dict(source=path, blob=blob, args=args, cwd=cwd, timeout=timeout, dependencies=deps, status="not-run"))
     require(sum(c["timeout"] for c in cases) <= 3000, "Total timeout exceeds 3000 seconds")
+    toolchain = lean_toolchain_info() if with_lean else None
     out.mkdir(parents=True, exist_ok=False)
     report = dict(schema=1, revision=rev, python=sys.version, cases=cases)
+    if toolchain is not None:
+        report["available_lean_toolchain"] = toolchain
     write_manifest(out, report)
     for i, case in enumerate(cases, 1):
         source = tracked(repo, rev, case["source"], case["blob"])
@@ -121,9 +145,10 @@ def main():
     parser.add_argument("--revision", required=True)
     parser.add_argument("--spec", required=True, type=Path, help="JSON array of exact replay cases")
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--with-lean", action="store_true", help="Require and record the pinned Lean/CaDiCaL tools on PATH")
     a = parser.parse_args()
     try:
-        return replay(a.repo, a.revision, json.loads(a.spec.read_text(encoding="utf-8")), a.out)
+        return replay(a.repo, a.revision, json.loads(a.spec.read_text(encoding="utf-8")), a.out, with_lean=a.with_lean)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         print(f"Replay error: {error}", file=sys.stderr)
         return 2

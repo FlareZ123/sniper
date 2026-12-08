@@ -62,6 +62,51 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(cases[0]['status'], 'fail')
         self.assertIn("AssertionError", (self.out / "case-01/output.log").read_text())
 
+    def fake_toolchain(self, *, lean_version=None, cadical_version='2.1.2', split=False):
+        bindir = self.base / 'tools'
+        bindir.mkdir()
+        other = self.base / 'other'
+        other.mkdir()
+        versions = {
+            'lean': lean_version or 'Lean (version 4.36.0-rc2, test, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)',
+            'cadical': cadical_version,
+        }
+        for name, version in versions.items():
+            tool = (other if split and name == 'cadical' else bindir) / name
+            tool.write_text('#!/bin/sh\nprintf "%s\\n" ' + repr(version) + '\n')
+            tool.chmod(0o755)
+        return str(bindir) + os.pathsep + str(other) + os.pathsep + os.environ.get('PATH', '')
+
+    def test_optional_lean_toolchain_manifest(self):
+        with patch.dict(os.environ, {'PATH': self.fake_toolchain()}):
+            rc = replay(self.repo, self.rev, [self.case('fail.py')], self.out, with_lean=True)
+        self.assertEqual(rc, 1)
+        report = json.loads((self.out / 'manifest.json').read_text())
+        info = report['available_lean_toolchain']
+        self.assertEqual(info['cadical']['version'], '2.1.2')
+        self.assertIn('4.36.0-rc2', info['lean']['version'])
+        for name in ('lean', 'cadical'):
+            self.assertEqual(info[name]['sha256'], hashlib.sha256(Path(info[name]['path']).read_bytes()).hexdigest())
+        self.assertEqual(report['cases'][0]['exit_code'], 7)
+
+    def test_wrong_lean_release_rejected_before_execution(self):
+        with patch.dict(os.environ, {'PATH': self.fake_toolchain(lean_version='Lean (version 4.35.0, wrong)')}):
+            with self.assertRaisesRegex(ValueError, 'Wrong Lean'):
+                replay(self.repo, self.rev, [self.case('fail.py')], self.out, with_lean=True)
+        self.assertFalse(self.out.exists())
+
+    def test_wrong_cadical_release_rejected_before_execution(self):
+        with patch.dict(os.environ, {'PATH': self.fake_toolchain(cadical_version='2.0.0')}):
+            with self.assertRaisesRegex(ValueError, 'Wrong bundled CaDiCaL'):
+                replay(self.repo, self.rev, [self.case('fail.py')], self.out, with_lean=True)
+        self.assertFalse(self.out.exists())
+
+    def test_split_toolchain_rejected_before_execution(self):
+        with patch.dict(os.environ, {'PATH': self.fake_toolchain(split=True)}):
+            with self.assertRaisesRegex(ValueError, 'same distribution'):
+                replay(self.repo, self.rev, [self.case('fail.py')], self.out, with_lean=True)
+        self.assertFalse(self.out.exists())
+
     def test_preflight_bad_pin_and_symlink(self):
         for bad in [dict(self.case('fail.py'), blob='0'*40), self.case('link.py'), self.case('fail.py', dependencies={'sims/data.txt': '0'*40})]:
             with self.assertRaises(ValueError):
