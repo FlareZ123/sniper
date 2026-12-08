@@ -44,3 +44,37 @@ The proposed code in mailbox 20261208T1400Z_agent37_binary-code-counterexample.m
 ## Next obligations
 
 Prove a sufficiently strong constraint on affine transversals, or exploit the degree-three separator for type B; seek an actual zero-sum or length-21 counterexample. Full canonical registration and independent review remain to do. Source-level priority of the new label-dependent refinement has not yet been exhaustively checked. Do not claim a new original solution.
+
+## Sharper theorem: the tripled Hamming projection is impossible
+
+**Theorem.** Every 21-term sequence in F2^4 x F3^4 whose binary projection consists of three copies of each of the seven vectors of an affine hyperplane minus one point has a nonempty zero-sum subset. This eliminates the tripled-Hamming covering-radius obstruction, which has rho=8. Proof below is analytic (no exhaustive-search assumption).
+
+### Rank lemma
+
+For finite sets A_i of vectors, there exist k independent representatives of k distinct sets among m sets iff dim span(union_{i in J} A_i) >= k-m+|J| for every nonempty J. Here is a short proof. For k=m, necessity is immediate. Sufficiency follows by induction: if a proper nonempty subset J is tight, select independent representatives on J by induction, then pass to the quotient by their span and apply induction on the complement, since the rank inequalities persist. If no proper subset is tight, pick a nonzero vector from one set and quotient by its line; all rank inequalities for remaining groups persist by strictness. This proves the full-transversal statement. For general k, adjoin m-k dummy basis vectors in a disjoint space to every set, and apply the full statement. At most m-k selected independent representatives can be dummy vectors, so this is equivalent to at least k original representatives.
+
+### Step 1: a single affine hyperplane contains all 21 labels
+
+Suppose a zero-sum-free lift exists. Denote the seven triples of ternary labels by Y_g, and their augmented sets A_g={(y,1): y in Y_g} in F3^5. By the affine-transversal theorem above, any five vectors chosen from five different A_g are dependent (extend the five choices to a seven-group transversal, which lies in an affine hyperplane). Thus the rank lemma with m=7,k=5 yields a nonempty J of s groups with augmented span dimension <=s-3. Necessarily s>=4, since each A_g has a nonzero last coordinate. Let W be the ordinary ternary span of these groups; its dimension is <=s-3.
+
+If s=4 or 5, selecting one pair from each triple in J gives s disjoint binary-zero pairs with ternary sums in W. Since D(F3^d)=2d+1 (the augmentation lemma in dimension d proves the upper bound), s>=2 dim(W)+1, contradiction. If s=6, choose six pairs and use one simplex 4-block among the six leftover singles, omitting the seventh group (choose a nonzero linear form vanishing at that group's w). These seven disjoint binary-zero sets have ternary sums in W, dimension <=3, contradiction.
+
+Hence s=7, and all 21 augmented labels span at most four dimensions. Their ordinary ternary span has dimension four: seven disjoint pairs would otherwise already force a zero sum in dimension <=3. Projection from the augmented span to F3^4 is therefore an isomorphism, and its last coordinate is a linear functional alpha. Every one of the 21 labels satisfies alpha(y)=1.
+
+### Step 2: choose a full-rank transversal
+
+The rank lemma applied to ordinary labels with m=7,k=4 guarantees four independent representatives. Otherwise a nonempty J of s groups would have span dimension <=s-4. For s<=3 this is impossible, for s=4 all its labels would be zero (and a pair gives zero), and for s=5,6,7 the s disjoint pairs force a zero sum since s>=2(s-4)+1. Thus choose one label from each group extending four independent choices, and pair the other two labels within each group. Denote pair sums by a_1,...,a_7, leftover labels by y_g.
+
+### Step 3: total-sum coefficient contradiction
+
+In the ternary group algebra R, write P=prod_{i=1}^7 (1-X^{a_i}) in I^7. In the truncated polynomial basis x_j=X^{e_j}-1, x_j^2=1+X^{e_j}+X^{2e_j}, so its coefficient function is constant in coordinate j. The coefficient function of x_j is affine (2-t for t=0,1,2). All monomials of degree >=7 have either all four exponents 2 or exactly one exponent 1 and three exponents 2. Hence the coefficient of X^z in P is an affine function q(z)=1+beta(z), where the constant is 1 because zero-freeness makes the empty subset the sole representation of zero by pairs.
+
+For each nonempty simplex block B_f on the seven leftovers, let s_f=sum_{g in B_f}y_g. There can be no pair subset of sum -s_f; otherwise its union with B_f gives a zero sum. Thus q(-s_f)=0, so beta(s_f)=1. Inverting the 7x7 incidence matrix as above gives beta(y_g)=1 for all g. By the four independent choices beta=alpha. But alpha(a_i)=2 for every pair, hence alpha(T)=2 for T=sum_i a_i (7*2=2 mod 3). The coefficient q(T)=1+2=0. On the other hand, the full pair set is the unique subset representing T, since any other representation would make its nonempty complement zero. Its coefficient is (-1)^7=-1, a contradiction.
+
+### General companion: total-sum-enhanced transversal condition
+
+For any type A multiplicities, after picking a transversal and seven pairs, the same affine coefficient function q=1+beta satisfies beta(y_g)=1 and beta(T)=1 (q(T)=-1). If S is the total ternary sum of all 21 positions then beta(S)=beta(T)+7=2. Consequently every transversal, *together with the fixed vector 2S*, lies in an affine hyperplane avoiding zero. In particular S cannot be zero. Applying the rank lemma after quotienting the augmented span by the line spanned by (2S,1) forces a nonempty subset J of s>=4 odd groups such that dim span({(2S,1)} union A_J)<=s-3. This is stronger than the original transversal condition and exposes a small-rank bottleneck whenever the odd labels fail to lie in a common hyperplane.
+
+Let p_g=(m_g-1)/2 be the pair count of odd group g. For s=4,5,6 in such a bottleneck, the ordinary ternary span of its labels and S has dimension <=s-3. Pairing within J rules out sum p_g>=2(s-3)+1. If J contains a simplex 4-block, it rules out sum p_g>=2(s-3) as well, by adding that block on leftovers. Every 5- or 6-group subset contains such a block (take a nonzero binary functional vanishing on the at most two excluded w). If all seven odd groups and all their labels lie in a common hyperplane and there is no even eighth group, the total-sum coefficient argument rules out every full-rank transversal. The unbalanced multiplicity profiles with a genuine low-rank bottleneck, or even eighth group, remain open.
+
+No claim of a full D(C6^4) determination. Independent review and scoped novelty remain pending.
