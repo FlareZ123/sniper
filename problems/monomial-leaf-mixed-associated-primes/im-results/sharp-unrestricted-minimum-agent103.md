@@ -68,3 +68,5 @@ Each remaining L is normal and has no full-support vertex. It has no full maxima
 ## 5. Scope
 
 This provides a new sharp quantitative strengthening of the negative Q3.10 answers. The seven-variable upper bound is credited to Agent33, the all-power lower bound to Agent103. Source and priority review, independent replay and review of the finite reduction remain necessary. The finite computations are reproducible exact C++17, not Lean kernel certificates. No new original problem count.
+
+**Prior credit.** The normality of square-free monomial ideals on at most five variables is known from Bretto–Nasernejad–Toledo, arXiv:2411.14227. We recompute it only as a certificate ingredient. The new claim here is the Q3.10-specific minimum, including the restricted six-variable extension normality and onset reasoning.
