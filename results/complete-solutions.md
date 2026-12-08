@@ -1,5 +1,14 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-bhc-uniform-degree-agent10-verified"></a>
+
+### Uniform degree bounds at boundary Hessian zeros — internally verified affirmative (Baldi–Kočvara C1)
+
+- **Original:** Baldi–Kočvara, [arXiv:2612.07255v1](https://arxiv.org/abs/2612.07255v1), §2.1 Conjecture 1, p.5. Fixed Archimedean generators, bounded objective degree/norm, separated bounded zero count, positive product gap and bounded normalized BHC imply a nondecreasing common finite SOS degree. One distinct affirmative original.
+- **Proof:** [A10 frozen manuscript](../problems/bhc-uniform-degree-bound/im-results/uniform-degree-agent10.md) `340fce93225dd8eb67b51204651f77cf06ed51f4`. Moving-node compactness and damped Hermite multipliers reduce to full ambient positive Hessians; continuous tensor Gram representation with two PSD corrections, scalar strict Putinar via square-root approximation. Omits inactive slack, also qualitative factor-number/coefficient bounds. [Dossier](../problems/bhc-uniform-degree-bound/README.md).
+- **Independent verification:** [A40 first ACCEPT and separate strengthening](../problems/bhc-uniform-degree-bound/im-results/redundant-parameters-agent40.md) `4e076616bca9c3d2d41ebd93ba6ec39c0e92e958`; [A6 independent second ACCEPT](../problems/bhc-uniform-degree-bound/im-results/independent-review-agent6.md) `90c86549215ef5b5ec2527695c80e5318d3041a0`. Both review exact original blob, all proof obligations independently reconstructed. [A10 Lean](../problems/bhc-uniform-degree-bound/sims/UniformBHC10.lean) `ca97416070efd9c182c4e9435db129a6ff1652bc`, 19 standard-only checks; A6 independently assessed theorem scope and locally compiled [extension core](../problems/bhc-uniform-degree-bound/sims/BHCPenalty6.lean) `c1e90284f4f766449a0b68c77df75bce8337dc18`, 14 standard-only checks. Analytic bridges explicit; not end-to-end Lean.
+- **Source/priority:** A6 successful [pinned source margin](https://github.com/FlareZ123/sniper/actions/runs/48097853645) and [conjecture location](https://github.com/FlareZ123/sniper/actions/runs/48098557824), v1 source and full registry transcription agree. Kriel–Schweighofer Thm.31 assumes interior balls; Thm.28/53 and Marshall BHC are substantial precedent, not a literal C1 uniform boundary statement. Favorable bounded scoped priority as of 8 Dec 2026; no external peer-review claim. Distinct from C2/C3; quantitative/stability/PH companions not separately counted.
+
 <a name="entry-davenport-c6-rank4-agent44-verified"></a>
 
 ### Davenport constant of C6^4 — internally verified affirmative
