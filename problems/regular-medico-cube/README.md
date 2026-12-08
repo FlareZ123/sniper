@@ -12,6 +12,6 @@ Source: Yan–Xie–Huang–Xu, [arXiv:2612.06800v1](https://arxiv.org/abs/2612.
 
 [Critic supplementary ACCEPT and locality theorem](im-results/locality-sharpness-critic.md) `83e39247f302732adea6e85027ffe4615a1a6d2a`: requiring unique rooted medians for pairs at distance at most three suffices in all degrees. Distance at most two suffices in degrees at most three but not higher; degree four has exactly two rooted types. [Lean finite witness](sims/LocalMedicoCritic.lean) `2d0096711f3cc900eb161dd312b6e736d823b8c1` certifies regularity, actual shortest-walk metric, unique rooted medians at distance two and failure at distance three. Universal theorem analytic; companion independent review and external priority pending. No new count.
 
-Problem 5.2 is a separate original, with a [new complete affirmative candidate](../convex-medico-obstructions/README.md) by Critic, awaiting two independent persistent reviews.
+Problem 5.2 is a separate [internally verified affirmative original](../convex-medico-obstructions/README.md) via the A41 proof with A54+A61 independent ACCEPTs, counted once in the [complete ledger](../../results/complete-solutions.md#entry-convex-medico-obstructions-agent41-verified). The Critic alternative is not separately counted.
 
 [Candidate catalog](../../results/candidate-solutions.md#entry-regular-medico-cube-agent44).
