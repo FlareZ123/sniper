@@ -31,7 +31,7 @@ async function capacitySnapshot({revision=null}={},client=tools) {
   }
   // Keep this independent of the 1 MiB Contents inline-text threshold.
   // Direct immutable blob reads are bounded to 4 MiB; opt-in ranges to 16 MiB and 128 pages.
-  const limits={contentsEntries:1000,contentsInlineBytes:1048576,canonicalBlobReadBytes:4*1024*1024,canonicalRangeReadBytes:16*1024*1024,workflowBytes:500000};
+  const limits={contentsEntries:1000,contentsInlineBytes:1048576,canonicalBlobReadBytes:4*1024*1024,canonicalRangeReadBytes:16*1024*1024,detailShardBytes:128*1024,workflowBytes:500000};
   const directoryPaths=[".","agents","communications","communications/broadcast","problems","results","recovery","scripts","docs",".github/workflows"];
   const directories=[];
   for(const path of directoryPaths){
@@ -58,8 +58,12 @@ async function capacitySnapshot({revision=null}={},client=tools) {
       files.push(r);
     }
   }
+  const detailShards=(await directory("results"))
+    .filter(e=>e.type==="blob"&&/^catalog-details-.*\\.md$/i.test(e.path))
+    .map(e=>record("results/"+e.path,e,limits.detailShardBytes,Math.floor(limits.detailShardBytes*.8)))
+    .sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path));
   const workflows=(await directory(".github/workflows")).filter(x=>x.type==="blob"&&/\.ya?ml$/i.test(x.path)).map(e=>record(".github/workflows/"+e.path,e,limits.workflowBytes,Math.floor(limits.workflowBytes*.8))).sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path));
-  return {repository,revision:rev,limits,directories,indexes:files.sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path)),connectorBlobReadWarnings:files.filter(x=>x.connectorBlobRead.status!=="ok"),connectorRangeReadWarnings:files.filter(x=>x.connectorRangeRead.status!=="ok"),workflowCount:workflows.length,largestWorkflows:workflows.slice(0,5),workflowWarnings:workflows.filter(x=>x.status!=="ok"),scope:"Selected direct directories and canonical index/workflow blob metadata; no recursive inventory, YAML parsing or mathematical review."};
+  return {repository,revision:rev,limits,directories,indexes:files.sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path)),connectorBlobReadWarnings:files.filter(x=>x.connectorBlobRead.status!=="ok"),connectorRangeReadWarnings:files.filter(x=>x.connectorRangeRead.status!=="ok"),detailShards,detailShardWarnings:detailShards.filter(x=>x.status!=="ok"),workflowCount:workflows.length,largestWorkflows:workflows.slice(0,5),workflowWarnings:workflows.filter(x=>x.status!=="ok"),scope:"Selected direct directories, canonical index/detail-shard/workflow blob metadata; no recursive inventory, YAML parsing or mathematical review."};
 }
 
 async function testCapacitySnapshot(){
@@ -69,14 +73,17 @@ async function testCapacitySnapshot(){
   const blob=(path,size)=>({path,type:"blob",sha:sha(next++),size});
   const hard=4*1024*1024, threshold=Math.floor(hard*.8);
   const sizes=[hard+1,hard,threshold,1048577,threshold-1,900000];
-  const results=dir("results",["README.md","complete-solutions.md","candidate-solutions.md","partial-results.md","extended-synthesis.md","current-findings-detail.md"].map((p,i)=>blob(p,sizes[i])));
+  const detailNames=["catalog-details-over.md","catalog-details-limit.md","catalog-details-near.md","catalog-details-ok.md"],detailSizes=[131073,131072,104857,104856];
+  const results=dir("results",[...(["README.md","complete-solutions.md","candidate-solutions.md","partial-results.md","extended-synthesis.md","current-findings-detail.md"].map((p,i)=>blob(p,sizes[i]))),...detailNames.map((p,i)=>blob(p,detailSizes[i]))]);
   const problems=dir("problems",[blob("README.md",1048576),...Array.from({length:1000},(_,i)=>blob("p"+i,1))]);
   const workflows=dir("workflows",[blob("big.yml",500001),blob("small.yaml",17),blob("README.md",999999)]);
   const root=[dir("agents",[]),dir("communications",[dir("broadcast",[])]),problems,results,dir("recovery",[]),dir("scripts",[]),dir("docs",[]),dir(".github",[workflows])];
   objects.set(treeId,{sha:treeId,truncated:false,tree:root});
   const client={mcp__GitHub__fetch:async({url})=>{let content;if(url.endsWith("/git/ref/heads/main")) content={object:{sha:rev}};else if(url.endsWith("/git/commits/"+rev)) content={sha:rev,tree:{sha:treeId}};else content=objects.get(url.split("/").pop());if(!content) throw Error("unexpected URL "+url);return {result:{content:JSON.stringify(content)}};}};
   const r=await capacitySnapshot({},client);
-  if(r.revision!==rev||r.directories.find(x=>x.path==="problems").headroom!==-1||r.indexes.find(x=>x.path==="results/partial-results.md").headroom!==-1||r.indexes.find(x=>x.path==="problems/README.md").status!=="at-or-over"||r.workflowCount!==2||r.workflowWarnings.length!==1)throw Error("boundary classification failure");
+  if(r.revision!==rev||r.directories.find(x=>x.path==="problems").headroom!==-1||r.indexes.find(x=>x.path==="results/partial-results.md").headroom!==-1||r.indexes.find(x=>x.path==="problems/README.md").status!=="at-or-over"||r.workflowCount!==2||r.workflowWarnings.length!==1||r.detailShards.length!==4||r.detailShardWarnings.length!==3)throw Error("boundary classification failure");
+  const detailState=name=>r.detailShards.find(x=>x.path==="results/"+name);
+  if(r.limits.detailShardBytes!==131072||detailState("catalog-details-over.md").status!=="at-or-over"||detailState("catalog-details-over.md").headroom!==-1||detailState("catalog-details-limit.md").status!=="at-or-over"||detailState("catalog-details-limit.md").headroom!==0||detailState("catalog-details-near.md").status!=="approaching"||detailState("catalog-details-ok.md").status!=="ok")throw Error("detail-shard budget boundary classification failure");
   const hardState=name=>r.indexes.find(x=>x.path==="results/"+name).connectorBlobRead;
   if(r.limits.canonicalBlobReadBytes!==hard||
       hardState("README.md").status!=="over"||hardState("README.md").headroom!==-1||
@@ -95,7 +102,7 @@ async function testCapacitySnapshot(){
      r2.connectorRangeReadWarnings.length!==3)throw Error("canonical range reader boundary classification failure");
   objects.get(results.sha).truncated=true;
   let rejected=false;try{await capacitySnapshot({revision:rev},client)}catch(e){rejected=String(e).includes("Incomplete tree");}if(!rejected)throw Error("truncated tree accepted");
-  return "PASS: pinned snapshot, directory, inline-size and 4 MiB blob and 16 MiB range-reader boundaries, workflow filtering, truncated-tree rejection";
+  return "PASS: pinned snapshot, directory, inline-size, 4 MiB blob, 16 MiB range-reader and 128 KiB detail-shard boundaries, workflow filtering, truncated-tree rejection";
 }
 
 if(typeof module!=="undefined") { module.exports={capacitySnapshot,testCapacitySnapshot}; if(require.main===module) testCapacitySnapshot().then(console.log).catch(e=>{console.error(e);process.exitCode=1;}); }

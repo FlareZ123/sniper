@@ -20,6 +20,8 @@ API_LIMIT = 1000
 # Advisory budgets, not platform hard limits or research approval gates.
 INDEX_WARN_BYTES = 400 * 1024
 PORTFOLIO_ROW_WARN_BYTES = 2 * 1024
+DETAIL_SHARD_WARN_BYTES = 128 * 1024
+DETAIL_SHARD_EARLY_WARN_BYTES = int(DETAIL_SHARD_WARN_BYTES * 0.8)
 
 
 def index_capacity_warnings(documents: dict[str, str]) -> list[str]:
@@ -46,6 +48,26 @@ def index_capacity_warnings(documents: dict[str, str]) -> list[str]:
         )
         for size, number, label in sorted(oversized, reverse=True)[:10]:
             warnings.append(f"problems/README.md:{number}: {size:,} bytes — {label}")
+    return warnings
+
+
+def detail_shard_capacity_warnings(shard_sizes: dict[str, int]) -> list[str]:
+    """Report root detail shards approaching or exceeding the 128 KiB target."""
+    warnings = []
+    for path, size in sorted(shard_sizes.items()):
+        posix = PurePosixPath(path)
+        if posix.parent != PurePosixPath("results") or not posix.name.startswith("catalog-details-") or posix.suffix != ".md":
+            continue
+        if size > DETAIL_SHARD_WARN_BYTES:
+            warnings.append(
+                f"{path}: {size:,} bytes (exceeds {DETAIL_SHARD_WARN_BYTES:,}-byte detail-shard target); "
+                "compact or split independent accounts into bounded same-directory shards while preserving anchors and evidence"
+            )
+        elif size >= DETAIL_SHARD_EARLY_WARN_BYTES:
+            warnings.append(
+                f"{path}: {size:,} bytes (approaching {DETAIL_SHARD_WARN_BYTES:,}-byte detail-shard target); "
+                "keep the account bounded"
+            )
     return warnings
 
 
@@ -249,6 +271,16 @@ def main() -> int:
         if (ROOT / path).is_file()
     }
     warnings.extend(index_capacity_warnings(documents))
+    detail_shard_sizes = {
+        path: (ROOT / path).stat().st_size
+        for path in paths
+        if PurePosixPath(path).parent == PurePosixPath("results")
+        and PurePosixPath(path).name.startswith("catalog-details-")
+        and PurePosixPath(path).suffix == ".md"
+        and (ROOT / path).is_file()
+        and not (ROOT / path).is_symlink()
+    }
+    warnings.extend(detail_shard_capacity_warnings(detail_shard_sizes))
     if "results/README.md" in documents:
         warnings.extend(root_navigation_warnings(documents["results/README.md"]))
         warnings.extend(root_historical_warnings(documents["results/README.md"]))

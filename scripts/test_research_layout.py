@@ -2,7 +2,8 @@ import unittest
 from test_edit_portfolio_row import EditPortfolioTests
 from check_research_layout import (
     HEADER, INDEX_WARN_BYTES, PORTFOLIO_ROW_WARN_BYTES, check,
-    index_capacity_warnings, pipe_count, recovery_inventory_check,
+    index_capacity_warnings, detail_shard_capacity_warnings, DETAIL_SHARD_WARN_BYTES,
+    pipe_count, recovery_inventory_check,
     RECOVERY_HEADER, RECOVERY_DIVIDER, RECOVERY_END,
     ROOT_CATALOG_HEADING, root_navigation_warnings,
     ROOT_HISTORICAL_HEADING, root_historical_warnings,
@@ -53,6 +54,22 @@ class ResearchLayoutTests(unittest.TestCase):
         self.assertEqual(len(warnings), 12)
         self.assertIn("[A](a/README.md)", warnings[2])
         self.assertEqual(index_capacity_warnings({"problems/README.md": ROW}), [])
+
+    def test_detail_shard_capacity_reports_approaching_and_oversized_only(self):
+        limit = DETAIL_SHARD_WARN_BYTES
+        warnings = detail_shard_capacity_warnings({
+            "results/catalog-details-ok.md": limit - 1,
+            "results/catalog-details-near.md": int(limit * 0.8),
+            "results/catalog-details-limit.md": limit,
+            "results/catalog-details-over.md": limit + 1,
+            "results/README.md": limit * 10,
+            "problems/catalog-details-wrong-directory.md": limit * 2,
+        })
+        self.assertEqual(len(warnings), 3)
+        self.assertTrue(any("catalog-details-near.md" in w and "approaching" in w for w in warnings))
+        self.assertTrue(any("catalog-details-limit.md" in w and "approaching" in w for w in warnings))
+        self.assertTrue(any("catalog-details-over.md" in w and "exceeds" in w for w in warnings))
+        self.assertFalse(any("catalog-details-ok.md" in w for w in warnings))
 
     def test_root_catalog_navigation_before_findings(self):
         intro = ["# Mathematical Research Results", "", "**17 internally verified complete original-problem solutions**", ""]
