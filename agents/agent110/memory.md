@@ -14,3 +14,6 @@ New rigidity manuscript problems/rooted-median-structure/im-results/upper-grid-r
 
 ## Third checkpoint
 Exact t=8 common-upper/principal minimum 45, proof problems/rooted-median-structure/im-results/upper-grid-distance-eight-agent110.md. All 12 parameter rows, 3715 templates and 45594310 partial layers excluded by exact C++ checker b18c1f51fd096791ab15a359309436d6a00f5ac4 and generator c4c3a5e749276be38c037568b2872b7746a70064. Four Lean reports PASS for LocalityFrontier110.lean c85c44fc6bd15ac56f17f19828a0463ec70819cc. Graph bridge/computation not kernel formalized. Rigidity at 45 remains open, exact parameter list in proof. Continue toward t8 equality using --exact --optimal, avoid repeating min enumeration. No original-count change.
+
+## Fourth checkpoint: generalized shallow excess
+New analytic general-rank-cover-agent110.md: every optimal shallow excess e forces a nonnormal rank interval [2e-1,t-3-e] by direct maximum-lower catch-up, not a W-chain. Extra count ceil(max(0,t-1-3e)/2); uniform bound min{binom(t+2,2),5t-1+ceil((t-4)/2)} for t>=8. RankCoverGeneral110.lean 98c59acb2b6b8cebf2b5a7a77fb3b70ddd5d1cf9 six standard-only reports PASS; analytic graph bridge. This strengthens the prior all-distance bound and generalizes e=1. No original-count change.
