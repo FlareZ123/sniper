@@ -21,7 +21,8 @@ Define a good triple of distinct original binary types to be either three in one
 For every {h,k} in B_g,
 
     Theta_i(y_g,x,y_h,y_k)
-      = Theta_i(y_g,a_i-x,y_h,y_k) = c.                     (C)
+      = Theta_i(y_g,a_i-x,y_h,y_k)
+      = Theta_i(x,a_i-x,y_h,y_k) = c.                     (C)
 
 Here y_J supplies the three arguments in any order. Consequently, before searching any endpoint, reject (i,g) whenever (A) fails or
 
@@ -31,7 +32,7 @@ Every possible split endpoint lies in the affine space
 
     y_g + K_ig,   K_ig = intersection_{J in L_g} ker Theta_i(-,y_J),
 
-and its companion must also lie there, subject to (C) and the true subset-sum exclusion. **If K_ig=0, split realizability is exactly a_i=2y_g, provided the compressed sequence is minimal zero-sum.** In that case the split with two identical y_g endpoints works. Thus rank-four cases need no endpoint enumeration at all.
+and its companion must also lie there, subject to all three bilinear equations (C) and the true subset-sum exclusion. **If K_ig=0, split realizability is exactly a_i=2y_g, provided the compressed sequence is minimal zero-sum.** In that case the split with two identical y_g endpoints works. Thus rank-four cases need no endpoint enumeration at all.
 
 ## 2. Proof
 
@@ -41,7 +42,7 @@ Suppose a valid split exists. Keep the 12 original singletons, add just one endp
 
     f(z) = q_i(-sum_{h=1}^{13} z_h Y_h)
 
-is exactly delta_empty: the empty subset gives q_i(0)=1, and any nonempty binary-zero subset admitting a pair subset of the opposite sum would be a forbidden zero sum. Reduce f to a squarefree polynomial of degree at most four. For every character chi_J(z)=(-1)^{sum_{j in J}z_j} restricted to C, the Fourier coefficient of delta_empty is 1/512 in F_p. Characters are indexed by cosets of the binary rowspace D=C^perp. If a four-set J is the unique member of weight <=4 in its coset, substitution z_j=(1-chi_j)/2 shows that its squarefree monomial coefficient in f is 16/512=1/32. This coefficient is Theta_i(Y_J). The same argument applies when keeping the other endpoint instead.
+is exactly delta_empty: the empty subset gives q_i(0)=1, and any nonempty binary-zero subset admitting a pair subset of the opposite sum would be a forbidden zero sum. Reduce f to a squarefree polynomial of degree at most four. For every character chi_J(z)=(-1)^{sum_{j in J}z_j} restricted to C, the Fourier coefficient of delta_empty is 1/512 in F_p. Characters are indexed by cosets of the binary rowspace D=C^perp. If a four-set J is the unique member of weight <=4 in its coset, substitution z_j=(1-chi_j)/2 shows that its squarefree monomial coefficient in f is 16/512=1/32. This coefficient is Theta_i(Y_J). The same argument applies when keeping the other endpoint instead. It also applies when omitting the original singleton at g and keeping both endpoints (still 13 columns and a proper zero-sum-free subsequence). Thus all three pairs of distinct positions among y_g, x, a_i-x obey (C).
 
 ## 3. The 49 useful unique quartets, with an analytic enumeration
 

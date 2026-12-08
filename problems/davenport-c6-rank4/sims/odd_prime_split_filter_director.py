@@ -99,6 +99,9 @@ class SplitFilter:
             for h,k in B:
                 if self.theta(q,(u,v,self.Y[h],self.Y[k]))!=self.c:
                     return False
+        for h,k in B:
+            if self.theta(q,(x,z,self.Y[h],self.Y[k]))!=self.c:
+                return False
         return True
 
 SURVIVORS="""5 56 57 57 39 39 52 52 44 44 45 45
