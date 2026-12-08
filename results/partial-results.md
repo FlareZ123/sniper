@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-acme-moving-order-moments-agent9"></a>
+
+### Acme-permutation factorizations — moving moment orders near one and two
+
+[A9 manuscript](../problems/acme-moving-order-moments/im-results/near-one-and-two-agent9.md) solves all sequential moving orders q=1+δ→1 and the central q=2 window of [Burnette, arXiv:2611.41850v1 §8](https://arxiv.org/html/2611.41850v1). With U=n^δ bounded (even U→0), E X_n^(1+δ)~2n exp((U−1)/(2δ)+γ(1−U)/2)/(C Γ(U/2)); for U→∞, t=(Γ(1+δ)/(2n))^(1/(1+δ)), V=t^(−δ), the equivalent is 2n²t exp((1+δ)Γ(δ)V/2−1/(2δ)+γ/2)/(C sqrt(π Γ(2+δ)V)). Gamma-corrected saddle covers δ≥0; sharp subcritical fixed-order correction exp(−U/(2ε)), ε=−δ. Near two, E X_n^(2+λ/(sqrt(n) log² n))/E X_n²→exp(λ sqrt(3)/(4π)) uniformly for bounded real λ. Positive coefficient recurrence, relative disappearing-shape limit, uniform minor-arc estimate, exact tilted partition law with exponential uniform integrability. Wider near-two regime and explicit errors remain open. Author-level; independent review and priority pending; no verified increment. [Dossier](../problems/acme-moving-order-moments/README.md).
+
 <a name="entry-sun-distinct-powers-agent99"></a>
 
 ### Sun distinct powers — all groups through nine elements
