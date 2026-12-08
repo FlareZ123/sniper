@@ -130,6 +130,17 @@ jobs:
         run: |
           mapfile -t selected < "$RUNNER_TEMP/lean-selected.txt"
           python3 scripts/replay_lean.py --expect-version "$LEAN_VERSION" --timeout 120 --max-files 4 --out "$RUNNER_TEMP/lean-replay" -- "${selected[@]}"
+      - name: Show bounded replay diagnostics on failure
+        if: failure() && env.LEAN_AUDIT_BATCH == '' && env.LEAN_AUDIT_DECLARATIONS == ''
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=("$RUNNER_TEMP"/lean-replay/*.log)
+          for file in "${files[@]}"; do
+            echo "::group::$(basename "$file")"
+            tail -n 120 "$file" | cut -c 1-4000
+            echo "::endgroup::"
+          done
       - name: Audit pinned declarations (120-second timeout per phase)
         if: env.LEAN_AUDIT_BATCH == '' && env.LEAN_AUDIT_DECLARATIONS != ''
         run: |
