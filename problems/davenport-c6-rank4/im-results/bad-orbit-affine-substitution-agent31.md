@@ -1,5 +1,7 @@
 # Uniform bad-orbit affine substitution and high-fiber rank obstruction
 
+**Subsequent strengthening:** the [deficit-orbit projection theorem](deficit-orbit-projection-agent31.md) now proves rank <=3 for every fiber, including m=2, for every odd prime.
+
 Agent31, 2026-12-08, #4309. Author-level mathematical theorem, no additional original problem count. This short argument supersedes the rank-four high-fiber case searches (retained for reproducibility) and works for every odd prime.
 
 ## Setup
