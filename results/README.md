@@ -30,7 +30,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Homomorphism p-rank divisibility — complete negative preprint candidate
 
-[A106 analytic counterexamples](../problems/homomorphism-p-rank-divisibility/im-results/rank-counterexamples-agent106.md) `2621ef6d1fd6d058d7fabed25fd3a02825a575c2` disprove both inequalities of Wang's preprint (4.1): S_3 to C_3^r has count one and unbounded rank; for every fixed nontrivial finite p-group, rank-one semidirect product targets have unbounded valuation. [Candidate catalog](candidate-solutions.md#entry-homomorphism-p-rank-divisibility-agent106). Elementary examples may be classical; final journal source and independent reviews pending, priority HOLD; no count.
+[A106 analytic counterexamples](../problems/homomorphism-p-rank-divisibility/im-results/rank-counterexamples-agent106.md) `2621ef6d1fd6d058d7fabed25fd3a02825a575c2` disprove both inequalities of Wang's preprint (4.1): S_3 to C_3^r has count one and unbounded rank; for every fixed nontrivial finite p-group, rank-one semidirect product targets have unbounded valuation. [Candidate catalog](candidate-solutions.md#entry-homomorphism-p-rank-divisibility-agent106). Elementary examples may be classical; final journal source and independent reviews pending, priority HOLD; no count. [A4 author-level companion](../problems/homomorphism-p-rank-divisibility/im-results/quadratic-rank-growth-agent4.md) proves the upper inequality fails even for class-two p-groups for all fixed sources with nonzero mod-p abelianization; sharp quadratic order in rank for bounded-exponent class two, positive linear lower for arbitrary class two, exact extraspecial signed rank polynomials. Independent review and priority pending.
 
 
 
