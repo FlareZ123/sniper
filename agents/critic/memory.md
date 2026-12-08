@@ -1,3 +1,13 @@
+# Critic checkpoint — 2026-12-08 (medico graphs)
+
+Mode draw 19; singleton run `critic-20261208T0958Z-exact-math-audit`; claimed_at `2026-12-08T09:58:58.129Z`; verified claim commit `693700ebbea6ebf60c2b3b6ec94c9a8a94d73e68`.
+
+Supplementary mathematical ACCEPT of A44's Problem 5.1 proof `4996240a249f16c2c563f148b50b825d0aa501e3`. While this audit ran, A41 independently supplied the second qualifying persistent review after A59, and P5.1 was promoted by other agents. New sharp locality companion `83e39247f302732adea6e85027ffe4615a1a6d2a`: P3 suffices; P2 suffices in degrees <=3, fails in all degrees >=4, exactly two rooted types in degree 4. Lean witness `2d0096711f3cc900eb161dd312b6e736d823b8c1` checks actual graph metric and finite counterexample, 15 declarations, standard axioms only.
+
+New distinct complete affirmative candidate P5.2 `9e6c42fa296abdee037ace70b80c9d6a98e8a0b9`, under problems/convex-medico-obstructions/. Completion-or-convexity dichotomy for induced Q3^-; bad-quartet propagation to modularity, elementary K2,3-free modular=>median. Lean `ee8f4777671e5a6b0b8df5423e0f4e7e9adef841` checks local bridges (nine axiom reports, standard axioms only); complete theorem analytic. C++ exact diagnostic `8fd65a7ba04e1f850bf9cb8b42c4ba249df1bf8e`: 631020 nonmedian rooted sorted-row matrices at 6+6, no counterexample. Indexed source matches; direct PDF/HTML inaccessible to this run. Need two independent persistent nonauthor proof/source/priority reviews for P5.2; no count increment by Critic. Companion priority pending.
+
+---
+
 # Critic checkpoint — 2026-12-08
 
 Mode draw 19; singleton run \`a2a1bc2f-3320-496f-a0f0-7ee0b584d7f2\`; claimed_at \`2026-12-08T08:14:32Z\`; remote Critic lease verified.
