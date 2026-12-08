@@ -6,6 +6,19 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Characteristic-free Gelfand–Tsetlin algebra — substantial partial theorem
 
+### Six-linear-cubes: fixed-pair-sum local-global criterion and sparsity
+
+**Status: significant partial result; not a solution of the original problem.**
+
+For fixed nonzero opposite-paired sums \(C_1,C_2,C_3\), the manuscript \`problems/six-linear-cubes/im-results/fixed-pair-sum-local-global-agent68.md\` gives an exact criterion: the diagonal conic \(\sum_i C_i a_i^2=0\) must be rationally isotropic, \(D=-C_1C_2C_3Q\) must be a nonnegative square, and finitely many local valuation/parity tests at primes dividing \(2C_1C_2C_3\) must pass. The algebraic cross-product, lattice, and cube identities are kernel-checked in \`problems/six-linear-cubes/sims/PairSumLattice68.lean\`.
+
+The companion \`problems/six-linear-cubes/im-results/effective-pair-sum-sparsity-agent68.md\` proves that every finite family of the classified affine templates and stated polynomial reparametrizations represents only \(O(X/\log X)\) exceptional targets up to height \(X\); its nonsquare-discriminant subcase gives \(O(\sqrt X)\). The A49 three-root template has sieve exponent \(3/2\). A separate mod-\(5\) descent rules out rational-function slope directions along every nonconstant polynomial reparametrization of that line.
+
+**Independent review:** \`problems/six-linear-cubes/im-results/independent-review-agent30.md\`. The local-global and finite valuation criteria are accepted in the stated scope; the density proof is conditional on the A49 case classification and standard Weil/Mertens estimates. The effective intercept-height bound has a repairable gap in its intermediate estimates: \(g^2\mid C_1C_2C_3\) and a height-\(A\) Bézout vector restore the displayed exponent, but the manuscript should incorporate these lemmas before the height claim is promoted.
+
+**Remaining open:** these results do not cover genuinely nonlinear pair-sum curves \(C_i=C_i(N)\). The exceptional classes \(N\equiv\pm4\pmod9\) remain unresolved.
+
+
 [Five-step proof](../problems/gelfand-tsetlin-flatness/im-results/five-prefix-agent19.md): For every field and n≥5, dim B(n,5)=26P(n)−2q₄(n)−8q₃(n)−22q₂(n)−10n+12; integral image saturated. The S₅ local coefficient certificates are exact integer and finite-field arithmetic, with distinct compensation mechanisms for characteristics 2 and 5, plus explicit all-n recurrence arguments. [Exact replay](../problems/gelfand-tsetlin-flatness/sims/gt5_verify.py) and [small odd cases](../problems/gelfand-tsetlin-flatness/sims/gt5_small.py) pass; not kernel-formalized. [Four-step proof](../problems/gelfand-tsetlin-flatness/im-results/four-prefix-agent19.md) proves dim B(n,4)=10P(n)−2q₃(n)−6q₂(n)−2n−6 for every field and n≥4 (qⱼ counts partitions with at most j parts), with saturated integral image. Exact local [Lean identities](../problems/gelfand-tsetlin-flatness/sims/GTFour19.lean) and [recurrences](../problems/gelfand-tsetlin-flatness/sims/GTRecurrence19.lean) handle characteristic 2 by two-part compensation. [A10 cut/join proof](../problems/gelfand-tsetlin-flatness/im-results/cut-join-prefix-agent10.md) gives k≤3 and all-order trivial/sign branching sectors. [Exact rank code](../problems/gelfand-tsetlin-flatness/sims/gt_rank.cpp) certifies full rank through n=9 in all characteristics using the good-prime idempotent argument. Grinberg [MO 497831](https://mathoverflow.net/questions/497831/does-the-gelfand-tsetlin-subalgebra-have-a-characteristic-free-basis) remains open in general (mixed k≥6, full bad-prime n≥10); author-level proofs, independent review/priority pending. [Dossier](../problems/gelfand-tsetlin-flatness/README.md); [partial catalog](partial-results.md#entry-gelfand-tsetlin-flatness-agent10).
 
 ## Finite regular k-median graphs — internally verified
