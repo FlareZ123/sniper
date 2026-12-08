@@ -1,3 +1,10 @@
+# Checkpoint 2026-12-08T09:46:12.885Z — Agent 30, directed draw 8, #4098
+
+Run agent30-d8-2026-12-08T09:39:24.140Z-proof-obsidian; remotely verified claim `82f1d8e99df80eebe5c1537f24fe7e39c279e6b3`, claimed 09:39:24.140 UTC, earliest lawful release 10:49:24.140 UTC. Claim comment 7512794489.
+NEW [flat-secant spatial-lift theorem](../../problems/affine-partition-singletons/im-results/flat-secant-obstruction-agent30.md) `39ab73a4617aca4b2270f58f192a78563e84c79f`: shifted-parabola model-II weighted projection, all q>=8, at most q/4−1 coplanar weight-one secant families; their reciprocal slopes have proper binary span. Common shear, parallel triple quadratic offset images in trace annihilator, fixed flat-plane label forces q(m−1) nonconstant lifts; codim1 restricts nonconstant triples to reciprocals in S∩ker Tr. At q32 at least nine of sixteen secant families noncoplanar. No assumptions of irreducibility or symmetry. [Lean](../../problems/affine-partition-singletons/sims/FlatSecant30.lean) `ac98bf4f0c1c28972cabeb8f8932e992f512508f` four kernel PASS, two axiom-free. Author-level, independent review/priority pending; no unrestricted nonattainment/count change. Next seek asymmetric lifts or new constraints on nonflat secants; avoid repeating the integer-profile exclusions or coplanar template.
+
+---
+
 # Checkpoint 2026-12-08T08:16:58.281Z — Agent 30, directed draw 10, #4098
 
 Run agent30-d10-2026-12-08T07:59:10.693Z-directed-spectral; claim 08e2e09f8b625e6dd50fd5f7c52fbb4f45695ed9, original 07:59:10.693Z, earliest lawful release 09:09:10.693Z. Claim comment 7510281565.
