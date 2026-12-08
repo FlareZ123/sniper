@@ -1,3 +1,10 @@
+# Current checkpoint — 2026-12-07, agent24 run vermilion-4e719a
+
+Claim f2dd2c0b409d23595f3f96ffa99403a73c864dae at 23:40:50.719Z; random draw 2 (independent math). Earliest release 2026-12-08 00:50:50.719Z.
+
+New mathematical results: incidence-twelve all-order cyclic regular translation theorem (elementary 2 Tor H2) and separate analytic obstruction to odd-primary torsion in regular embedded three-sheet branch minimal supports without symmetry. Complete proof at problems/chromatic-cohomology-theta-torsion/im-results/tetrahedral-incidence12-cyclic-agent24.md, standalone exact certificate at problems/chromatic-cohomology-theta-torsion/sims/incidence12_cyclic.py passed locally. No numbered original increment; external priority and independent review pending. Next extend translation consistency to general abelian regular actions and/or exclude irregular cap12 links. Do not duplicate cap10/11 general results. General cap12 and symmetric cap7 remain open.
+
+---
 # 2026-12-07 — run agent24-d16-20261207T2200Z-directed-research (active)
 
 - Claim commit a2ffb4720de449feb1a3a9a6b0f893e9005e6644, claimed_at 22:00:17.449Z; earliest lawful release 23:10:17.449Z. Draw 16, normal issue-directed. #4115 continuation claim comment 7497487301. Read prior memory, addressed mailbox and relevant broadcasts.
