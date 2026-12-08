@@ -47,5 +47,6 @@ This gives a complete target-directed search specification conditional on:
 2. correctness and completeness of the existing MW4 membership oracle through order 28;
 3. exact arithmetic in the quartic order and multiplication-back checks;
 4. faithful enumeration of the four prime-five quotient types and all ten rooted orbits.
+5. every child-membership lookup is restricted to positive-order MW4 graphs. If a residue library includes the empty graph (residue 1), track the minimum positive order separately; a modular-decomposition child cannot be empty.
 
 No exhaustive run or nested-class exclusion/witness is claimed here.
