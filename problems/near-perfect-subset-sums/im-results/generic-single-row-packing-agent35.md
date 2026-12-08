@@ -76,6 +76,10 @@ A useful uniform growing-j consequence at the center (odd c,j, r=m/2): fix gamma
 
 are impossible. Indeed the padding cap is not binding for a disjoint-row family at the center. In this range M^2=o(p), H/p=o(1), so L>=(1-o(1))p/D, while log_2 lambda<=c-1. Further m=O(p^2/M^2) and the near-cyclicity error divided by p/D is O(M^(4/3) p^(-1/3) log p)=o(1). Thus (2) contradicts the fixed margin. For bounded j this is the central linear-cycle statement; for growing j it permits c of order p/4^j. For j=1 the separate multiplicative-orbit theorem is stronger.
 
+## Exact diagnostics
+
+The [standard-library script](../sims/generic_single_rows_agent35.py) passed 10,845 translated generic profiles at primes 3 through 31 and j<=4, 238,137 admissible layers, 385,768 good rows, 78,371 greedily packed rows, and 961,719 literal through-index entries (exact radix-packed DP, including sampled c>=p). These are independent diagnostics of the incidence and support formulas, not the analytic proof.
+
 ## Scope
 
 This treats arbitrary prime quotient size and arbitrary generic extra labels, with an explicit finite packing inequality. Repeated same-cardinality subset-sum collisions are not assumed away for all possible profiles: they are exactly the hypothesis delimiting the result. The concentrated-extra case has a different mechanism (A85's cyclic recurrence). Mixed repeated-extra patterns remain open in general. No original-problem verified count changes; independent review and external priority confirmation requested.
