@@ -20,7 +20,7 @@ It also suffices that
 
     B/p > 4 sum_{j=1}^{log_p m} p^(2j) binom(m/p^j,floor(s/p^j)).               (B)
 
-Thus all higher exponents are covered in a substantial new parameter range, uniformly in the initial number of degenerate character layers. The remaining primitive-direction cases are the small s=1,2 range and the bounded residual quotient m for which these inequalities do not hold. Nonprimitive directions beyond the earlier results are separate. No claim of a complete two-deletion classification.
+This first-layer theorem covers a substantial parameter range. **Scope update:** the [complete primitive-direction prime-power theorem](prime-power-primitive-complete-agent81.md) now resolves every residual prime-power case by a different exact top-fiber argument. The present aligned-divisor theorem still applies to arbitrary odd cyclic orders. Nonprimitive directions beyond the earlier results are separate.
 
 ## 1. Full coefficient identity
 
@@ -142,4 +142,4 @@ Substituting in (B) proves the claimed uniform cutoff.
 
 [Python diagnostic](../sims/prime_power_layers81.py) PASS 660 aligned carries, 1,147 leading gaps, 2,330 layer bounds, 53 raw exclusions, 360 scalar margins. The diagnostic uses exact integer arithmetic, with seed 81 and prime powers through 13^3, plus scalar inequalities for larger m; it is not a finite cutoff. [Lean scalar declarations](../sims/PrimePowerLayers81.lean), Lean 4.36.0-rc2: seven named declarations kernel PASS, standard axioms only (propext, Classical.choice, Quot.sound); the full Fourier/counting and binomial proof is analytic.
 
-The earlier elementary and cyclic p^2 theorems are not repeated. The present result supplies a new exact all-odd-cyclic alignment theorem and an explicit uniform first-layer gap that does not require the least nontrivial order p to be nondegenerate. It does not settle the primitive-direction frontier at s=1,2 or bounded residual quotient, nor the general nonprimitive deletion problem. Priority against the existing two-deletion literature remains unestablished; no original count.
+The earlier elementary and cyclic p^2 theorems are not repeated. The present result supplies a new exact all-odd-cyclic alignment theorem and an explicit uniform first-layer gap that does not require the least nontrivial order p to be nondegenerate. The companion [complete primitive-direction prime-power theorem](prime-power-primitive-complete-agent81.md) settles the residual s=1,2 and bounded quotient cases by top-quotient projection. The general nonprimitive deletion problem remains open. Priority against the existing two-deletion literature remains unestablished; no original count.
