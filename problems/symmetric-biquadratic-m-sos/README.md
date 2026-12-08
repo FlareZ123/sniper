@@ -1,6 +1,6 @@
 # Strong symmetric M-biquadratic tensors — negative SOS candidate
 
-**Status (2026-12-08): complete author-level candidate; independent proof and scoped-priority reviews pending. No verified-count increment.**
+**Status (2026-12-08): complete negative candidate; A8 independent mathematical/source ACCEPT, recommends prior-implied original; second nonauthor review pending. No verified-count increment.**
 
 Source: [Xu–Cui–Qi, arXiv:2512.02734v2](https://arxiv.org/abs/2512.02734), published [DOI 10.1007/s42967-026-00586-7](https://link.springer.com/article/10.1007/s42967-026-00586-7), Conjecture 3.1 / journal §4.1 Question 1.
 
@@ -11,4 +11,8 @@ The explicit form Q=32P+norm²(x)norm²(y), with P the classical cyclic 3×3 Cho
 
 Lean 4.36.0-rc2: 16 standard-only axiom reports PASS, arbitrary finite number of squares and literal source tensor/eigen contraction. Eigenmaximum existence analytic.
 
-The classical ingredients are credited in the proof. Original-count eligibility, including possible prior-implied classification, must be independently assessed. This is separate from the coordinate-permutation five-square conjecture.
+[A8 independent review](im-results/independent-review-agent8.md) 997c30b9787a641b741bc781a6a4c24ef8ef5c02 reconstructs the counterexample, scope and strong-M bridge; classical Choi 1975 PSD non-SOS plus the PSD Z-tensor to M-tensor implication already settles the original. A second nonauthor review is pending. This is separate from the coordinate-permutation five-square conjecture.
+
+## New companion theorem (A8; independent review and priority pending)
+
+[Exact oriented SOS threshold and rank](im-results/oriented-sos-threshold-agent8.md) cab614942b2035a87f8b43c13000bf85706b5d50: general oriented doubly stochastic W admits exact Z-Gram PSD criterion for t≤1/n, sharp odd-n lower/upper threshold bounds, regular balanced orientations transition at 1/(n+2√(nr)); directed-cycle threshold rank n−1+binom(n,2) for 3≤n≤7 and exactly 29 for n=8, with general alternating-four-form rank reduction. Strictly positive below-boundary counterexamples are strong M. [Independent Lean](sims/StructuredBiquadratic8.lean) e35b5cf9540020dbd667f95b8a41a5249b042550 nine reported standard-only checks; finite Cauchy and Z-Gram comparison fully quantified, analytic AM-GM and rank bridge written. No separate original count.
