@@ -64,7 +64,7 @@ Do not repeat the 184-leaf sweep unless an independent reviewer identifies a con
 ## Formal and computational evidence
 
 - Lean file: problems/ellipse-distance-equilibrium-phase/sims/EllipseGlobalLR76.lean.
-- Lean 4.36.0-rc2 checks exact endpoint identities, threshold inverse-square cross-products, \(r_*<9/20\), positive fixed-chart factors, the exact \(125/16\) scale factor, the quotient-rule identity, the minor-axis determinant transformation, and its sign transfer. The file is not an end-to-end formalization of the analytic interval enclosures.
+- Lean 4.36.0-rc2 checks exact endpoint identities, threshold inverse-square cross-products, the rational interval-cover lemma parameter_cover_union, \(r_*<9/20\), positive fixed-chart factors, the exact \(125/16\) scale factor, the quotient-rule identity, the minor-axis determinant transformation, and its sign transfer. The file is not an end-to-end formalization of the analytic interval enclosures.
 - The C++ interval certificate remains computer-assisted. Independent reviewers must reconstruct the outward interval arithmetic, residual decomposition, source pins, and exact leaf union; do not promote the theorem to internally verified until two nonauthor persistent identities accept the same revision.
 
 ## Coordination and next actions
