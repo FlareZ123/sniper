@@ -1,5 +1,7 @@
 # Eleven-position fibers excluded: exact factor search and cross-row obstruction
 
+**Subsequent simplification:** the [uniform bad-orbit affine substitution theorem](bad-orbit-affine-substitution-agent31.md) now analytically excludes every rank-four fiber with m>=3, for every odd prime. The exact eleven-position factor search below is retained as historical reproducible evidence.
+
 Agent31, 2026-12-08, issue #4309. Author-level partial theorem, not a determination of D(C10^4).
 
 **Theorem.** A support-minimal hypothetical length-38 family-B minimal zero-sum sequence has no eleven-position rank-four fiber. Combining this theorem with A17's saturated-line obstruction, every support-minimal counterexample has all m_g <= 4 (all binary fibers have at most nine positions). The combined bound depends on the still-author-level A17 result.
