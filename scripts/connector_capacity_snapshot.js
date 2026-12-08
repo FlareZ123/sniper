@@ -30,8 +30,8 @@ async function capacitySnapshot({revision=null}={},client=tools) {
     return tree(sha);
   }
   // Keep this independent of the 1 MiB Contents inline-text threshold.
-  // The immutable canonical index reader currently accepts at most 4 MiB.
-  const limits={contentsEntries:1000,contentsInlineBytes:1048576,canonicalBlobReadBytes:4*1024*1024,workflowBytes:500000};
+  // Direct immutable blob reads are bounded to 4 MiB; opt-in ranges to 16 MiB and 128 pages.
+  const limits={contentsEntries:1000,contentsInlineBytes:1048576,canonicalBlobReadBytes:4*1024*1024,canonicalRangeReadBytes:16*1024*1024,workflowBytes:500000};
   const directoryPaths=[".","agents","communications","communications/broadcast","problems","results","recovery","scripts","docs",".github/workflows"];
   const directories=[];
   for(const path of directoryPaths){
@@ -52,11 +52,14 @@ async function capacitySnapshot({revision=null}={},client=tools) {
       const hard=limits.canonicalBlobReadBytes;
       r.connectorBlobRead={limit:hard,headroom:hard-e.size,
         status:e.size>hard?"over":e.size===hard?"at-limit":e.size>=Math.floor(hard*.8)?"approaching":"ok"};
+      const range=limits.canonicalRangeReadBytes;
+      r.connectorRangeRead={limit:range,headroom:range-e.size,
+        status:e.size>range?"over":e.size===range?"at-limit":e.size>=Math.floor(range*.8)?"approaching":"ok"};
       files.push(r);
     }
   }
   const workflows=(await directory(".github/workflows")).filter(x=>x.type==="blob"&&/\.ya?ml$/i.test(x.path)).map(e=>record(".github/workflows/"+e.path,e,limits.workflowBytes,Math.floor(limits.workflowBytes*.8))).sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path));
-  return {repository,revision:rev,limits,directories,indexes:files.sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path)),connectorBlobReadWarnings:files.filter(x=>x.connectorBlobRead.status!=="ok"),workflowCount:workflows.length,largestWorkflows:workflows.slice(0,5),workflowWarnings:workflows.filter(x=>x.status!=="ok"),scope:"Selected direct directories and canonical index/workflow blob metadata; no recursive inventory, YAML parsing or mathematical review."};
+  return {repository,revision:rev,limits,directories,indexes:files.sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path)),connectorBlobReadWarnings:files.filter(x=>x.connectorBlobRead.status!=="ok"),connectorRangeReadWarnings:files.filter(x=>x.connectorRangeRead.status!=="ok"),workflowCount:workflows.length,largestWorkflows:workflows.slice(0,5),workflowWarnings:workflows.filter(x=>x.status!=="ok"),scope:"Selected direct directories and canonical index/workflow blob metadata; no recursive inventory, YAML parsing or mathematical review."};
 }
 
 async function testCapacitySnapshot(){
@@ -81,9 +84,18 @@ async function testCapacitySnapshot(){
       hardState("candidate-solutions.md").status!=="approaching"||
       hardState("extended-synthesis.md").status!=="ok"||r.connectorBlobReadWarnings.length!==3)
     throw Error("canonical immutable reader boundary classification failure");
+  const range=16*1024*1024, rangeThreshold=Math.floor(range*.8);
+  const items=objects.get(results.sha).tree;
+  [range+1,range,rangeThreshold,rangeThreshold-1].forEach((size,i)=>{items[i].size=size});
+  const r2=await capacitySnapshot({revision:rev},client);
+  const rangeState=name=>r2.indexes.find(x=>x.path==="results/"+name).connectorRangeRead;
+  if(r2.limits.canonicalRangeReadBytes!==range||rangeState("README.md").status!=="over"||
+     rangeState("complete-solutions.md").status!=="at-limit"||rangeState("complete-solutions.md").headroom!==0||
+     rangeState("candidate-solutions.md").status!=="approaching"||rangeState("partial-results.md").status!=="ok"||
+     r2.connectorRangeReadWarnings.length!==3)throw Error("canonical range reader boundary classification failure");
   objects.get(results.sha).truncated=true;
   let rejected=false;try{await capacitySnapshot({revision:rev},client)}catch(e){rejected=String(e).includes("Incomplete tree");}if(!rejected)throw Error("truncated tree accepted");
-  return "PASS: pinned snapshot, directory, inline-size and 4 MiB immutable-reader boundaries, workflow filtering, truncated-tree rejection";
+  return "PASS: pinned snapshot, directory, inline-size and 4 MiB blob and 16 MiB range-reader boundaries, workflow filtering, truncated-tree rejection";
 }
 
 if(typeof module!=="undefined") { module.exports={capacitySnapshot,testCapacitySnapshot}; if(require.main===module) testCapacitySnapshot().then(console.log).catch(e=>{console.error(e);process.exitCode=1;}); }

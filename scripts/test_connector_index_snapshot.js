@@ -161,4 +161,72 @@ async function testPinnedTextBlobPage(fn) {
   return checks;
 }
 
-Promise.all([testCanonicalIndexSnapshot(api),testPinnedTextBlobPage(api.pinnedTextBlobPage)]).then(([a,b])=>console.log(`${a+b} checks passed`)).catch(e=>{console.error(e);process.exitCode=1;});
+async function testRangeIndexSnapshot(api) {
+  const {gitTextBlobIdentity,canonicalIndexSnapshot,canonicalIndexReader}=api;
+  const path="results/README.md",revision="1".repeat(40),root="2".repeat(40),dir="3".repeat(40);
+  let checks=0;
+  const check=(condition,label)=>{if(!condition)throw Error("Range test failed: "+label);checks++};
+  async function rejects(action,pattern){
+    let rejected=false;try{await action()}catch(e){if(!pattern.test(String(e)))throw e;rejected=true}
+    check(rejected,"expected failure "+pattern);
+  }
+  function fixture(s,{size=null,alter=null,badSha=false,mode="100644",short=false}={}){
+    const id=gitTextBlobIdentity(s,{maxBytes:16*1024*1024});
+    // Model the measured endpoint: split LF lines and omit the terminal separator.
+    const lines=s===""?[]:(s.endsWith("\n")?s.slice(0,-1):s).split("\n"), calls=[];
+    return {id,calls,
+      async mcp__GitHub__fetch({url}){
+        let data;
+        if(url.endsWith("/git/commits/"+revision))data={sha:revision,tree:{sha:root}};
+        else if(url.endsWith("/git/trees/"+root))data={sha:root,truncated:false,tree:[{path:"results",type:"tree",mode:"040000",sha:dir}]};
+        else if(url.endsWith("/git/trees/"+dir))data={sha:dir,truncated:false,tree:[{path:"README.md",type:"blob",mode,sha:id.sha,size:size??id.size}]};
+        else throw Error("Unexpected immutable metadata URL "+url);
+        return {result:{content:JSON.stringify(data)}};
+      },
+      async mcp__GitHub__fetch_file(args){
+        check(args.ref===revision&&args.path===path&&args.encoding==="utf-8","range fixed to requested commit/path");
+        calls.push([args.start_line,args.end_line]);
+        let chunk=lines.slice(args.start_line-1,args.end_line).join("\n");
+        if(short&&calls.length===1)chunk=chunk.split("\n")[0];
+        if(alter&&calls.length===1)chunk=alter(chunk);
+        return {result:{content:chunk,encoding:"utf-8",sha:badSha?"f".repeat(40):id.sha}};
+      },
+      async mcp__GitHub__fetch_blob(){throw Error("range transport must not read whole blob")}
+    };
+  }
+  for(const s of ["","x","x\n","\n","\n\n","\n\n\n","a\n\nb\n","a\nb","a\nb\n","a\nb\n\n","π—😀\n\nβ\n終","a\r\nb\r\n"]){
+    const f=fixture(s);
+    // For fixture CRLF the literal CR is retained in each returned line.
+    const got=await canonicalIndexSnapshot({path,revision,transport:"ranges",rangeLines:2},f);
+    check(got.content===s&&got.sha===f.id.sha&&got.size===f.id.size,"exact reconstruction "+JSON.stringify(s));
+  }
+  const large=("π".repeat(3000)+"\n").repeat(720);
+  const largeF=fixture(large);
+  check(largeF.id.size===4320720&&largeF.id.sha==="5fa053c62af422db9fba65a768d233a125de004c","independent Python hashlib identity of >4 MiB fixture");
+  await rejects(()=>gitTextBlobIdentity(large),/4 MiB/);
+  const result=await canonicalIndexSnapshot({path,revision,transport:"ranges",rangeLines:128},largeF);
+  check(result.content===large&&result.sha===largeF.id.sha&&largeF.calls.length===6,"large fixture exact reconstruction in six pinned pages");
+  const adapted=fixture("a\nb\nc\n");
+  const reader=canonicalIndexReader(adapted,{transport:"ranges",rangeLines:2});
+  const adapterArgs={repository_full_name:"FlareZ123/sniper",path,ref:revision};
+  const adaptedResult=await reader.mcp__GitHub__fetch_file(adapterArgs);
+  check(adaptedResult.result.content==="a\nb\nc\n"&&adaptedResult.result.sha===adapted.id.sha&&adapted.calls.length===2,"adapter uses verified range route");
+  check(!("mcp__GitHub__create_tree" in reader),"range adapter remains read-only");
+  const tooLarge=fixture("x",{size:16*1024*1024+1});
+  await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"ranges"},tooLarge),/16 MiB/);
+  check(tooLarge.calls.length===0,"over-limit tree rejected before transport");
+  const stale=fixture("a\nb");
+  await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"ranges",expectedBlob:"f".repeat(40)},stale),/changed/);
+  check(stale.calls.length===0,"stale pin rejected before transport");
+  await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"ranges",rangeLines:2},fixture("a\nb\nc\n",{short:true})),/Short range/);
+  await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"ranges",rangeLines:2},fixture("a\nb",{badSha:true})),/wrong-blob/);
+  await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"ranges",rangeLines:2},fixture("a\nb",{alter:x=>x.replace("a","c")})),/hash mismatch/);
+  await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"ranges",rangeLines:2},fixture("a\nb",{alter:x=>x+"\n"})),/too many lines/);
+  await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"ranges",rangeLines:2},fixture("a\nb",{alter:x=>x+"x"})),/exceeds pinned/);
+  await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"ranges",rangeLines:2},fixture("x\n".repeat(260))),/page budget/);
+  await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"ranges",rangeLines:1},fixture("a")),/rangeLines/);
+  await rejects(()=>gitTextBlobIdentity("a",{maxBytes:16*1024*1024+1}),/Invalid/);
+  return checks;
+}
+
+Promise.all([testCanonicalIndexSnapshot(api),testPinnedTextBlobPage(api.pinnedTextBlobPage),testRangeIndexSnapshot(api)]).then(([a,b,c])=>console.log(`${a+b+c} checks passed`)).catch(e=>{console.error(e);process.exitCode=1;});

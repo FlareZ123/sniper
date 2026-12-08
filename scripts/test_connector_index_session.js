@@ -74,6 +74,9 @@ async function testIndexSessionAndBacklinks({canonicalIndexSessionPaths,openCano
   const s5=await openCanonicalIndexSession({revision:rev,transport:"contents"},f5,canonicalIndexReader);
   await rejects(()=>read(s5,paths.root),/hash mismatch/);
   check(s5.stats().cachedEntries===0,"unverified bytes never cached");
+  const rangeSession=await openCanonicalIndexSession({revision:rev,transport:"ranges"},f,
+    (client,opts)=>{check(client===f&&opts.transport==="ranges","session passes range transport");return canonicalIndexReader(client,{transport:"contents"});});
+  check(rangeSession.stats().transport==="ranges","range session reports selected transport");
   await rejects(()=>openCanonicalIndexSession({revision:"main"},f,canonicalIndexReader),/full lowercase/);
   await rejects(()=>openCanonicalIndexSession({revision:rev,cacheBytes:17*1024*1024},f,canonicalIndexReader),/cacheBytes/);
   return checks;

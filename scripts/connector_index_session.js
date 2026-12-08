@@ -17,7 +17,7 @@ async function openCanonicalIndexSession({revision=null,cacheBytes=8*1024*1024,t
   const sha=s=>typeof s==="string"&&/^[0-9a-f]{40}$/.test(s);
   if(revision!==null&&!sha(revision))throw Error("Session revision must be a full lowercase commit SHA");
   if(!Number.isSafeInteger(cacheBytes)||cacheBytes<0||cacheBytes>16*1024*1024)throw Error("cacheBytes must be 0..16 MiB");
-  if(!["auto","blob","contents"].includes(transport)||typeof readerFactory!=="function")
+  if(!["auto","blob","contents","ranges"].includes(transport)||typeof readerFactory!=="function")
     throw Error("Include canonicalIndexReader from connector_index_snapshot.js and a valid transport");
   const rev=revision??JSON.parse((await client.mcp__GitHub__fetch({url:api+"/git/ref/heads/main"})).result.content).object?.sha;
   if(!sha(rev))throw Error("Invalid resolved session revision");

@@ -142,10 +142,12 @@ indexReaderFactory=typeof canonicalIndexReader==="function"?canonicalIndexReader
   }
   for(const c of changes) if(!c||paths.has(c.path))throw Error("Index paths may not also be whole-file changes");
   for(const d of readDependencies??[]) if(!d||paths.has(d.path))throw Error("Use an in-index guard, not a duplicate whole-file dependency");
-  if(!["auto","contents","blob"].includes(indexReadMode))throw Error("indexReadMode must be auto, contents or blob");
+  if(!["auto","contents","blob","ranges"].includes(indexReadMode))throw Error("indexReadMode must be auto, contents, blob or ranges");
   if(!["auto","inline","staged"].includes(blobMode))throw Error("blobMode must be auto, inline or staged");
   if(indexReadMode==="blob"&&typeof indexReaderFactory!=="function")
     throw Error("Blob mode requires canonicalIndexReader from connector_index_snapshot.js");
+  if(indexReadMode==="ranges"&&typeof indexReaderFactory!=="function")
+    throw Error("Ranges mode requires canonicalIndexReader from connector_index_snapshot.js");
   // Reuse immutable metadata across files and retries, but never give the
   // read-only adapter to the checkpoint writer or ancestry comparison.
   // Legacy pasted snippets without the companion reader retain their old

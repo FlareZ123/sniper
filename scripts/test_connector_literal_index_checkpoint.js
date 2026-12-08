@@ -234,6 +234,25 @@ async function runBlobIndexTests(commit, indexReader, identity) {
   const corrupt={...client,mcp__GitHub__fetch_blob:async()=>({result:{content:before+"end\n"}})};
   await rejects(()=>commit(opts,corrupt,noWrite,null,indexReader),"Blob size or Git object hash mismatch");
   await rejects(()=>commit(opts,client,noWrite,null,null),"Blob mode requires");
+  await rejects(()=>commit({...opts,indexReadMode:"ranges"},client,noWrite,null,null),"Ranges mode requires");
+  const rangedClient={...client,
+    async mcp__GitHub__fetch_blob(){throw Error("range mode must not read whole blobs");},
+    async mcp__GitHub__fetch_file(args){
+      const body=args.ref===R?original:args.ref===S?remote:null;
+      if(body===null||args.path!==path||args.start_line!==1||args.end_line!==512)
+        throw Error("unexpected range request");
+      return {result:{content:body.slice(0,-1),sha:args.ref===R?B.sha:D.sha,encoding:"utf-8"}};
+    }
+  };
+  let rangeWrites=0;
+  const rangeResult=await commit({...opts,indexReadMode:"ranges"},rangedClient,async(args,writeClient)=>{
+    const first=++rangeWrites===1;
+    check(writeClient===rangedClient,"ranges keep raw writer client");
+    check(args.changes[0].expectedBlob===(first?B.sha:D.sha),"range retry uses exact live pin");
+    check(args.changes[0].content===(first?original:remote).replace(before,after),"range retry preserves unrelated text");
+    return first?{status:"conflict",stage:"before-write",head:S}:{status:"published",revision:S};
+  },null,indexReader);
+  check(rangeResult.status==="published"&&rangeResult.rebases===1&&rangeWrites===2,"range literal retry uses unchanged writer guards");
   await rejects(()=>commit({...opts,indexReadMode:"invalid"},client,noWrite,null,indexReader),"indexReadMode must");
   return n;
 }
