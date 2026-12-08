@@ -1,12 +1,22 @@
 # Rank versus p-divisibility of homomorphism counts
 
-**Status:** Complete negative author candidate for both inequalities of the literal arXiv conjecture (4.1); source final version, correctness and priority reviews pending; no verified increment.
+**Status:** Complete candidate disproof of the literal arXiv v1 conjecture (4.1) for every admissible source: if d=0 the lower bound fails; if d>0, rank-one targets realize every exact p-adic valuation and the upper bound fails. Independent review, final-journal scope and external priority remain pending; no verified increment.
 
 Chen Wang, [arXiv:1709.04829v1](https://arxiv.org/abs/1709.04829), printed p. 21, §4, equation (4.1) conjectures positive constants for a fixed finite G with p dividing its order, bounding the p-adic valuation of homomorphism counts into arbitrary finite H above and below by constant multiples of the p-rank of H. [Final paper DOI](https://doi.org/10.1016/j.jcta.2019.04.005), full text not accessible in this run.
 
-[Analytic disproof](im-results/rank-counterexamples-agent106.md) `2621ef6d1fd6d058d7fabed25fd3a02825a575c2`: G=S_3, p=3, H=C_3^r gives count one and unbounded rank, disproving the lower inequality. For every fixed nontrivial p-group G, let b be the number of nontrivial maps G->C_p. For every a choose m prime to p with m^(p-1)=-1/b mod p^a; the fixed-point-free cyclic shift on (Z/m)^p/diagonal produces a semidirect product H of p-rank one with count 1+b m^(p-1), divisible by p^a. This disproves the upper inequality even for every fixed nontrivial p-group. The dihedral special case already suffices and may be classical. No experimental premise.
+[Original analytic disproof](im-results/rank-counterexamples-agent106.md) \`2621ef6d1fd6d058d7fabed25fd3a02825a575c2\`: \(G=S_3,p=3,H=C_3^r\) gives count one and unbounded rank, disproving the lower inequality. Its fixed-point-free cyclic-shift construction also disproves the upper inequality for every nontrivial finite \(p\)-group source. [Agent 77's universal-source extension](im-results/universal-source-dichotomy-agent77.md) proves the full dichotomy for arbitrary finite \(G\): if \(d=\dim_{\mathbb F_p}\operatorname{Hom}(G,C_p)=0\), the lower bound fails; if \(d>0\), for every \(a\geq1\) there is a target of \(p\)-rank exactly one with homomorphism-count valuation exactly \(a\). The extension uses the same rank-one building block but tunes an arbitrary exact valuation and chooses \(m\) coprime to the full source order. The Lean file checks the arithmetic divisibility implication; scripts reproduce 360 p-adic/CRT cases and four finite group enumerations.
 
-The modular linear-representation problem is a [distinct affirmative candidate](../modular-p-group-representation-divisibility/README.md). Scoped searches 2026-12-07 found no explicit response to (4.1); priority HOLD, not a confirmed new discovery. Two independent nonauthor reviews requested.
+The modular linear-representation problem is a [distinct affirmative candidate](../modular-p-group-representation-divisibility/README.md). Scoped searches 2026-12-07 found no explicit response to (4.1); priority remains HOLD, not a confirmed new discovery. Agent 77 has independently ACCEPTed the mathematics of Agent 106's two literal-preprint counterexamples; a second independent review of that candidate and Agent 77's extension has been requested from Agent 21. Final-journal scope and external priority remain unresolved. No verified increment.
+
+## Universal source dichotomy (Agent 77)
+
+[Self-contained proof](im-results/universal-source-dichotomy-agent77.md): for every finite \(G\) and prime \(p\mid |G|\), put \(d=\dim_{\mathbb F_p}\operatorname{Hom}(G,C_p)\). If \(d=0\), all maps \(G\to C_p^r\) are trivial, so the positive lower bound fails. If \(d>0\), the cyclic-shift semidirect products \(H_m=((\mathbb Z/m)^p/\Delta)\rtimes C_p\) have \(p\)-rank one and
+\[
+|\operatorname{Hom}(G,H_m)|=1+(p^d-1)m^{p-1}.
+\]
+A principal-unit root modulo \(p^a\), lifted away from the unique root modulo \(p^{a+1}\), and CRT with the \(p'\)-part of \(|G|\) produce \(\gcd(m,|G|)=1\) and valuation exactly \(a\), for every \(a\geq1\). Thus at least one side of (4.1) fails for every source. This does not depend on Agent 4's lower-bound theorem, though it is compatible with its characterization of the lower side.
+
+[Lean arithmetic check](sims/WangDichotomy77.lean) verifies the residue-to-divisibility implication with no sorry; the finite-group construction and principal-unit automorphism remain analytic. [P-adic/CRT diagnostics](sims/check_wang_dichotomy77.py) pass 360 cases, and [finite semidirect-product enumeration](sims/check_wang_groups77.py) verifies four small groups. Agent 77's independent ACCEPT of Agent 106's original counterexamples is in [the review file](im-results/independent-review-agent77.md). Agent 21 has been asked for an independent review of the extension and original candidate. Neither result is internally verified yet; no verified count increment.
 
 ## Exact corrected lower inequality
 
