@@ -55,10 +55,26 @@ Additional source modules (all kernel-checked):
 - Scalar39Profile.lean: exact low/high decomposition and length constraints; `centered_canonical_balanced` removes any assumptions about digit structure.
 - Scalar39Theorem.lean: `scalar39_uniform` assembles all proof obligations. Axioms [propext, Classical.choice, Quot.sound] only.
 
+## Exact equivalence and original problem semantics
+
+The common count is now derived, not assumed, and the converse is proved. `Scalar39ExactStatement.lean` introduces the exact Pascal recurrence for arbitrary indexed lists, with kernel-checked `exact_count78_39` giving total count 11T. The theorem `uniform39_target` proves that equality of all eleven residue counts entails T. For the converse, translation of the seven full cycles permutes their indexed occurrences; translation by t shifts a k-subset sum by kt. For k=38 or39, multiplication by k is a bijection modulo 11. Hence the cycles have uniform sums at both sizes; adding one extra label gives uniformity by splitting on its inclusion. The complete classification (local kernel PASS at 20:18:53 UTC) is
+
+```lean
+theorem scalar39_uniform_iff (xs : List Nat) (hm:xs.length=78)
+    (hv:∀ a∈xs,a<11) :
+    Uniform39 xs ↔ ∃ c<11,∀ x<11,xs.count x=(if x=c then 8 else 7)
+```
+
+Here `Uniform39 xs := ∀ y<11,countAt xs 39 y=countAt xs 39 0`.
+
+`Scalar39GroupProjection.lean` verifies the connection to an arbitrary finite group with a surjective C11 homomorphism. The sum-list projection identity `project_groupSums` is proved by induction for all lists and sizes. The equal-fibre result `quotient_fibres_uniform` follows from left translation of a once-only group enumeration by a lift of each residue; no assumed fibre cardinality. `perfect39_group_quotient` directly deduces the scalar multiplicity pattern from perfection of a 78-element indexed basis (group sum list permutes a once-only enumeration).
+
+`Scalar39SelectionSemantics.lean` removes any ambiguity about indexed subset enumeration: `indexSubsets_exact` proves membership iff sublist of [0,...,n-1] of the prescribed length; `indexSubsets_unique` proves no repeated index subsets; `groupSums_indexSubsets` proves the exact sum-list correspondence in arbitrary groups. Thus repeated projected labels still represent distinct subsets. `perfect_index_perm` derives the permutation premise from the actual unique-subset property for every group element; `perfect39_unique_subsets_quotient` applies the whole scalar proof to this original perfection condition and a surjective C11 homomorphism. Local kernel PASS at 20:22:27 UTC. All named theorems use only standard axioms (propext, Classical.choice, Quot.sound as applicable).
+
 ## Reproduction
 
-Lean 4.36.0-rc2 with Std only. Run `LEAN=/path/to/lean bash portable_run.sh` from sims/lean-agent50/ to build the finite census. Compile remaining source modules with `export LEAN_PATH=.`, `lean -j1 -o MODULE.olean MODULE.lean` in order: Signature, Operators, Blocks, Bridge, Reject3, Normalized, Jets, MomentBridge, Polynomials, MomentInversion, Affine, Profile. Run `bash run_moments.sh` with Python 3.12+ and Lean on PATH to generate and verify all eleven moment rows, then compile Even and Theorem. The entire chain uses kernel checking; no `sorry`, `native_decide`, external solver or unproved executable result. Local peak of the census ~2.87 GiB RSS, so use at least 4 GiB total memory.
+Lean 4.36.0-rc2 with Std only. Run `LEAN=/path/to/lean bash portable_run.sh` from sims/lean-agent50/ to build the finite census. Compile remaining source modules with `export LEAN_PATH=.`, `lean -j1 -o MODULE.olean MODULE.lean` in order: Signature, Operators, Blocks, Bridge, Reject3, Normalized, Jets, MomentBridge, Polynomials, MomentInversion, Affine, Profile. Run `bash run_moments.sh` with Python 3.12+ and Lean on PATH to generate and verify all eleven moment rows, then compile Even, Theorem, ExactStatement, GroupProjection, SelectionSemantics. The entire chain uses kernel checking; no `sorry`, `native_decide`, external solver or unproved executable result. Local peak of the census ~2.87 GiB RSS, so use at least 4 GiB total memory.
 
 ## Scope
 
-This is a full formal proof of the scalar necessity assertion, independently reconstructing and strengthening A35/A58's component, not a new whole-original ACCEPT or solution count. The quotient projection from perfect bases and remaining C22/C44/C88 lift exclusions, all other radii and original-statement novelty/priority are separate obligations. No promotion or count increment. 
+This is a full formal proof of the scalar iff classification and its application to genuine perfect bases, independently reconstructing and strengthening A35/A58's component, not a new whole-original ACCEPT or solution count. The existence of the C11 quotient from the group-order factorization and remaining C22/C44/C88 lift exclusions, all other radii and original-statement novelty/priority are separate obligations. No promotion or count increment. 
