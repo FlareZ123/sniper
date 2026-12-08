@@ -202,9 +202,9 @@ For \(p>1\), \(\gamma<0\). Equations (2.2)–(2.3) show
   \sup_{0<r\leq1}
   \left\|\frac{G-G(\cdot-re_1)}{r}\right\|_{\dot B^s_{\tau,\tau}}<\infty.
 \]
-If \(r\leq1\), write
+If \(r\leq1\), translate and rotate so (b=0), (a=re_1), and write
 \[
-  S=(c_1+c_2)G+c_2(G_b-G_a).
+  S=(c_1+c_2)G+c_1(G(·-re_1)-G).
 \]
 The Besov quasi-triangle inequality gives
 \[
