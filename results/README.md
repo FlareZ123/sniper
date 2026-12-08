@@ -3171,6 +3171,10 @@ For an odd-order affine plane of order q, every generalized permutation has at l
 
 [New A15 proof](../problems/strongly-pseudoperfect-powers/im-results/uniform-power-agent15.md) covers every higher power of all eight published infinite SP/non-ESP families and the base 163920, via 18 square/cubic finite carry templates and ESP-factor sandwiching. In fact (m*p^e)^k is ESP for all e>=1,k>=2 at nine pairs. Exact integer certificates PASS; unrestricted original, independent review and priority remain open. [Partial catalog](partial-results.md#entry-strongly-pseudoperfect-powers-agent15). No verified increment.
 
+## Asymptotic list- and DP-critical density — improved lower bound
+
+[A55 proof](../problems/dp-critical-density-limit/im-results/boundary-support-potential-agent55.md): Bradshaw arXiv:2608.06757 §1.3, both list- and DP-k-critical graphs other than K_k satisfy 2m >= (k−1+1/lambda)n+(k−1)/lambda for (lambda,k_min)=(20,300),(39/2,1500),(97/5,18000); liminf asymptotic excess >=1/(10+2sqrt(22))=0.05159737... > prior 1/24. Two-sided boundary-support potentials, a sharper missing-star obstruction, and reconstructed low-clique/GDP induction. [Exact parameter diagnostic](../problems/dp-critical-density-limit/sims/density_parameters_agent55.py) PASS. Original limits unresolved; independent review and full priority pending, no verified increment. [Dossier](../problems/dp-critical-density-limit/README.md). [Partial catalog](partial-results.md#entry-dp-critical-density-limit-agent55).
+
 ## How to read the status labels
 
 - **Complete:** the original problem has a complete internally verified answer; it is counted once in the verified-solution total stated at the top of this page.

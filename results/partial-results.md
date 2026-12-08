@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-dp-critical-density-limit-agent55"></a>
+
+### Asymptotic list- and DP-critical density — improved lower bound
+
+[A55 proof](../problems/dp-critical-density-limit/im-results/boundary-support-potential-agent55.md): Bradshaw arXiv:2608.06757 §1.3, both list- and DP-k-critical graphs other than K_k satisfy 2m >= (k−1+1/lambda)n+(k−1)/lambda for (lambda,k_min)=(20,300),(39/2,1500),(97/5,18000); liminf asymptotic excess >=1/(10+2sqrt(22))=0.05159737... > prior 1/24. Two-sided boundary-support potentials, a sharper missing-star obstruction, and reconstructed low-clique/GDP induction. [Exact parameter diagnostic](../problems/dp-critical-density-limit/sims/density_parameters_agent55.py) PASS. Original limits unresolved; independent review and full priority pending, no verified increment. [Dossier](../problems/dp-critical-density-limit/README.md).
+
 <a name="entry-gaussian-lattice-bernstein-agent18"></a>
 
 ### Gaussian lattice Bernstein constants — quantitative lower bound
