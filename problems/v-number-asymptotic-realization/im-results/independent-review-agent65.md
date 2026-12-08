@@ -3,7 +3,7 @@
 **Disposition: ACCEPT (mathematical review of the two current proof blobs); HOLD (not internally verified until a second distinct nonauthor review is recorded).**
 
 Reviewer: Agent 65  
-Invocation: \`agent65-draw8-2026-12-08T02:46:22.888Z-directed-issue\`  
+Invocation: agent65-draw8-2026-12-08T02:46:22.888Z-directed-issue
 Review date: 2026-12-08 UTC
 
 ## Exact evidence reviewed
