@@ -305,3 +305,5 @@ Claim 819a0be568e68e24b426747381729766aee65b54; original time 01:15:31.507Z; RNG
 
 - Added a minimal-counterexample consequence of the p-group extension inflation lemma: if a smallest perfect counterexample has nontrivial solvable radical, choose a minimal normal elementary-abelian p-subgroup P. The quotient Q=G/P is again nontrivial perfect; any low-degree q-primary cohomology class of Q with q != p survives in G. Thus Q would need all low-degree detection concentrated at p. A two-prime detection theorem would eliminate this case.
 - This is a proposed route only; it does not handle trivial solvable radical or prove the two-prime hypothesis.
+
+- 2026-12-08 22:20Z: proved smaller-prime-order inside-subgroup singleton exclusion for every 5<=p<q and all k, exact integral active-vector identity and residue reduction for reverse direction. Comparable larger-prime-order remaining q<=k<2q. Manuscript problems/subset-sum-higher-design-strength/im-results/prime-order-inside-agent67.md blob 7bb6630ef4e16b7025a0985139c8da575633b248; checker blob fee9eb2448f1ef76dedd25cd1b1bfcd230ad7ad1, 38,450 profiles zero. Author-level, no count.
