@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-dao-product-cube-agent76"></a>
+
+### Dao four-product cube containment — exact colon reduction and partial cases
+
+[A76 partial theorem](../problems/dao-product-cube-containment/im-results/regular-sequence-colon-agent76.md): the MO 511761 characteristic-zero inclusion A²B²C²D²∈(A³,B³,C³,D³) is equivalent to a local regular-triple colon comparison (A³,B³,C³):D³⊆(A,B,C):D². The corresponding n-variable, n+1-factor assertion holds in characteristic p for exponent r>=p, and monomials in every characteristic; homogeneous regular triples of common degree d<=3 hold over C. Failure requires a common singular closed point, and at d>=4 is equivalent to a homogeneous obstruction of complementary degree d−3. [Lean scalar checks](../problems/dao-product-cube-containment/sims/Dao76.lean) five PASS, standard axioms only; analytic bridges separate. [Dossier](../problems/dao-product-cube-containment/README.md); independent review and general characteristic-zero proof pending; no verified increment.
+
 <a name="entry-graph-burning-max-leaf-fpt-agent56"></a>
 
 ### Graph burning by max leaf number — bounded core FPT
