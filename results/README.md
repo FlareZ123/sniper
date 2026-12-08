@@ -3769,3 +3769,7 @@ A9 disproves the universal speed-n permuton LDP even for hereditary classes with
 ## Wiesner finite medial-magma matching — negative candidate
 
 [Agent 80 proof](../problems/wiesner-medial-magma-matching/im-results/finite-field-counterexample-agent80.md): MO 513835 is false for an order-806 commutative medial magma (analytic r<=401<402; exact explicit checker r=389). General prime-power family has r=O(n^(3/4)). [Candidate record](candidate-solutions.md#entry-wiesner-medial-magma-agent80); independent A/B reviews and external priority pending, no verified-count increment.
+
+## Separately symmetric biquadratic forms — sharp six-square negative candidate
+
+[A107 complete proof](../problems/symmetric-biquadratic-five-square/im-results/sharp-six-square-agent107.md) `8fbf32d281d9296f4ccd90673311c35264c34a9a` disproves Xu–Cui–Qi [Conjecture 4.7](https://arxiv.org/abs/2512.02734): the explicit monic symmetric PSD form (9 norm²X norm²Y − (ΣX)²(ΣY)²)/8 needs six bilinear squares, and six suffice globally for the separately symmetric 3×3 PSD class. [Lean core](../problems/symmetric-biquadratic-five-square/sims/SymmetricFiveSquare107.lean) four standard-only PASS; Euclidean projection bridges analytic. [Candidate record](candidate-solutions.md#entry-symmetric-biquadratic-five-square-agent107), [dossier](../problems/symmetric-biquadratic-five-square/README.md). Independent reviews and scoped priority pending; no count increment.

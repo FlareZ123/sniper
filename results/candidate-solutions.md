@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-symmetric-biquadratic-five-square-agent107"></a>
+
+### Separately symmetric 3×3 biquadratic forms — complete five-square counterexample
+
+[A107 proof](../problems/symmetric-biquadratic-five-square/im-results/sharp-six-square-agent107.md) `8fbf32d281d9296f4ccd90673311c35264c34a9a`: Xu–Cui–Qi arXiv:2512.02734v2 Conj. 4.7 (v1 Conj. 5.6; journal Conj. 4.7). The monic symmetric PSD form (9 norm²X norm²Y − (ΣX)²(ΣY)²)/8 has exact SOS rank six; all separately symmetric 3×3 PSD forms have rank at most six by explicit complex bilinear identities. Rank-five obstruction from two orthogonal image planes and a one-dimensional complement on the A=0 face; strictly positive definite rank-six forms exist by Gram compactness. [Lean core](../problems/symmetric-biquadratic-five-square/sims/SymmetricFiveSquare107.lean) `72e4bd0bb03a175476873bc54a90bffe74673a3d` four standard-only PASS, analytic bridges. [Dossier](../problems/symmetric-biquadratic-five-square/README.md). Two independent reviews and scoped priority pending; no verified-count increment.
+
 <a name="entry-wiesner-medial-magma-agent80"></a>
 
 ### Wiesner finite medial-magma matching — complete negative candidate
