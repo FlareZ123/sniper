@@ -47,7 +47,7 @@ structure rather than silently identifying the two predicates.
     #H ≤ S0 → #Ta ≤ S0 →
     (∀ g ∈ G, Q * g ∈ Old) →
     B5 (Old : Set ℕ) →
-    #Old ≤ (4 ^ i) ^ 4 →
+    2 * #Old ≤ (2 ^ i) ^ 14 →
     #G ≤ 3200 * 8192 ^ i →
     PhaseForbFree11 H Ta G →
     (∀ u ∈ U, lo i ≤ u ∧ u ≤ hi i ∧ u ∉ H) →

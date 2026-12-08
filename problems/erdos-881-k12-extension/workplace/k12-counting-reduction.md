@@ -76,9 +76,9 @@ Consequently, a stage-to-phase lemma using the special residue-trap state is req
 
 ## Remaining work
 
-1. Prove the stage-to-phase `PhaseForbFree11` bridge with all exceptional old-term cases explicit.
-2. Reconcile the BEL and planting/stage size scales and prove the exact BEL input bounds at each phase.
-3. Finish P1/P2/P3 probability estimates with explicit constants and connect them to the stage transition.
+1. Port the new range-gap and half-budget lemmas to the source project's Finset/Multiset types and verify that the concrete stage defines H and Ta exactly as assumed.
+2. Integrate the provisional planting/stage scale with the BEL phase scale; prove all finite-counting hypotheses, constants, and stage transitions.
+3. Finish P1/P2/P3 probability estimates and independently audit the 11-slot coefficient-vector and two-coordinate anti-concentration arguments.
 4. Generalize the start-state and stage induction; then formalize the complete construction and obtain two independent reviews.
 
 No complete order-12 result should be claimed until these dependencies are resolved.
