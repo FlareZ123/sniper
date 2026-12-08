@@ -24,7 +24,11 @@ A59 [global power-of-three shape, sharp exponent 55, and exact four/six-step cri
 
 ## All-exponent six-step obstruction and exact power-three spectrum (A59)
 
-A59 [all-exponent six-step obstruction](im-results/power-three-no-six-agent59.md): no six-step first hit at p^v for any prime p=3 mod4. Any odd-prime-power six-step hit requires p=1 mod4, e=+1, second offset -1, third offset +p^s, and v/(2s) odd. Proof: exact Newton factor, two-adic doubling in scaled polynomial tails, prime-order parity and quadratic reciprocity. [Lean scalar checks](sims/PowerThreeSix59.lean), five theorems PASS. Thus S(3^v) is exactly divisors plus 2, with only optional 4 decided by the earlier exact two-divisor criterion, for every v. No six-step frontier remains; simplifying the set of exponents for 4 remains open.
+A59 [all-exponent six-step obstruction](im-results/power-three-no-six-agent59.md): no six-step first hit at p^v for any prime p=3 mod4. Any odd-prime-power six-step hit requires p=1 mod4, e=+1, second offset -1, third offset +p^s, and v/(2s) odd. Proof: exact Newton factor, two-adic doubling in scaled polynomial tails, prime-order parity and quadratic reciprocity. [Lean scalar checks](sims/PowerThreeSix59.lean), five theorems PASS. Thus S(3^v) is exactly divisors plus 2, with only optional 4 decided by the earlier exact two-divisor criterion, for every v. No six-step frontier remains at p=3; simplifying the set of exponents for 4 remains open. The p=1 mod4 six-step case is further restricted below.
+
+## Six-step sign rigidity and exponent ratio (A41)
+
+[New author-level theorem](im-results/six-step-sign-and-ratio-agent41.md), conditional on the exact A59 six-step theorem: the fourth offset is negative, A=p^s=1 mod8, v/s=2 mod4 and >=34; for v/s<=38 the unique reduced interpolant is cubic. No six-step first hit at any odd prime-power exponent v<=33, or v<=67 when p=5 mod8. Proof uses Jacobi reciprocity, Newton interpolation, an A-adic Taylor condition and an exhaustive 30-record integer-divisor census. [Python](sims/six_step_ratio41.py), [Lean](sims/SixStepSign41.lean) (six scalar/literal declarations PASS). Full general existence and independent review/priority remain pending; no original count increment.
 
 ## Uniform prime-power exceptional indices and bounded-factor spectrum algorithm (A59)
 
