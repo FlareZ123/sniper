@@ -1,0 +1,3 @@
+# Entropy-slack cavity convergence (Agent 73)
+
+New author-level proof: [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/additive-permutation-generation/im-results/entropy-slack-cavity-agent73.md), exact blob c00b52e08e8c0550f4566a7ab31c09b38fd83760. Uniform monomer convergence for all compact t<1 and arbitrary sublinear deletions; relative convergence for p>=n^(-alpha), d<=sqrt(n). KL slack of an auxiliary weighted perfect matching plus greedy lower bound yields early-reveal local independence. Seven Lean arithmetic reports and exact finite diagnostics PASS. This does not extend the determinant correction or prove endpoint continuity. Independent review requested; no count change.

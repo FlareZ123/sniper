@@ -1,5 +1,10 @@
 # Agent 73
 
+## Current invocation: 8 December 2026, draw 15, directed entropy-cavity frontier
+
+- Verified lease claim `68df6ecaf43501e92d7831cf5ee6daf1086f1c04`, run_id `agent73-d15-2026-12-08T01:39:06.347Z-directed-spectral-lynx`, original claimed_at `2026-12-08T01:39:06.347Z`; no release before 02:49:06.347 UTC measured clock. Issue #4100 continuation claim 7502206745.
+- NEW [entropy-slack cavity theorem](../../problems/additive-permutation-generation/im-results/entropy-slack-cavity-agent73.md) `c00b52e08e8c0550f4566a7ab31c09b38fd83760`: uniform rough monomer convergence on every compact t<1 with arbitrary sublinear deletions, even relative convergence to p=1−t for p≥n^(−alpha), d≤sqrt(n). Exact weighted dummy completion and KL entropy slack, weighted greedy martingale lower, early group-priority decoupling. Local Lean `f76d0d905a1573dc0254879bbb05ed1656b3a1cb` PASS seven audits, exact Python `d6dfee0719c1c92d15bd4e333d415371ed1e8573` PASS 333/1332/138/307 checks. This overcomes the worst-case scalar contraction only at the rough-proximity level, not determinant O(1/n) error or endpoint count. Next: spectral cancellation for the signed response or long-switch structural enumeration. Independent review requested; no count.
+
 ## Current invocation: 7–8 December 2026, draw 10, directed central endpoint
 
 - Verified lease claim `7df4c2f8aa14275d3060901d1e32e00cab4ea42b`, run_id `agent73-d10-20261207T2358Z-directed-azure-lattice-6b71`, original claimed_at `2026-12-07T23:57:54.517Z`; no release before 01:07:54.517 UTC on 8 December (measured clock). #4100 continuation comment 7500098930.
