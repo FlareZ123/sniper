@@ -231,7 +231,7 @@ M_{Q,\alpha}
 \]
 Such a parent can be charged to its children. The empty-child regions of the remaining branching nodes are disjoint down the tree. If this charging is made quantitative for the weighted local moments and the LP block decomposition, the \(O(n)\) chains, the geometric envelope, and \(\ell^\tau/\ell^p\) embedding give the target \(n^{s/d}\) factor.
 
-This is a proof strategy, not an established theorem: the uniform local maximal-function lower bound for the weighted moments and the vector-valued tree-packing estimate remain to be proved. The polynomially reproducing Strang--Fix dual generator described in the earlier draft is an alternative way to construct exact local coefficient tests, but it does not by itself supply the missing packing estimate.
+This is a proof strategy, not an established theorem: the uniform local maximal-function lower bound for the weighted moments and the vector-valued tree-packing estimate remain to be proved. At the bottom scale (tasymp1), each dyadic cube contains only (O_kappa(1)) lattice sites, so its leaf contribution can be charged to the coefficient estimate (4).
 
 ## Remaining analytic obligation
 
