@@ -592,3 +592,5 @@ Draw 12, normal directed, run_id agent42-d12-directed-2026-12-07T11:29:18.262Z; 
 - Additional high-value next target from the same source: Example 6.1, A=e_1^2-e_2^2[e_1,e_2]^2. The paper says its three preceding criteria do not rule it out; the current q*[x,y] obstruction does not cover its q*[x,y]^2 top symbol. Do not treat it as resolved.
 
 - Tried the simple representation M=diag(1,-1), N=[[0,1],[1,0]] on the source's Example 6.1 symbol y^2[x,y]^2. It gives B=-8I and C spectrum {-128,-64,-64,0}; the necessary inequality holds for both signs, so this test does not rule out the example. Exact derivation is preserved in problems/expected-signature-marcinkiewicz/im-results/example6-1-simple-matrix-failure.md.
+
+- Completed and closed discovery Issue #4221 after registering the expected-signature Marcinkiewicz target, preserving the candidate partial theorem, and posting the remaining Example 6.1 question. The issue closure explicitly says this is not a complete solution and that independent reviews remain pending.
