@@ -17,6 +17,7 @@ from materialize_source_chunks import assemble
 SCHEMA = "sniper-lean-module-audit-v1"
 MAX_REQUEST = 65536
 MAX_SOURCE = 2 * 1024 * 1024
+MAX_MODULES = 8
 MODULE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 RESERVED = {"Init", "Lean", "Std", "SniperBundleAudit", "SniperStatementCheck", "SniperAuditSource"}
 
@@ -39,8 +40,8 @@ def parse_request(raw):
     rev, entries = obj["revision"], obj["modules"]
     if not isinstance(rev, str) or not SHA.fullmatch(rev):
         raise ValueError("revision must be one full lowercase commit SHA")
-    if not isinstance(entries, list) or not 2 <= len(entries) <= 4:
-        raise ValueError("supply 2-4 modules in dependency order; last is the theorem module")
+    if not isinstance(entries, list) or not 2 <= len(entries) <= MAX_MODULES:
+        raise ValueError(f"supply 2-{MAX_MODULES} modules in dependency order; last is the theorem module")
     modules, slugs, seen = [], set(), set()
     for entry in entries:
         if not isinstance(entry, dict) or set(entry) != {"source", "blob"}:
@@ -139,7 +140,7 @@ def verified_chunks(raw, paths):
     for path in paths:
         if path.is_symlink() or not path.is_file():
             raise ValueError("not an ordinary source page: " + str(path))
-    sources, pages, manifest = assemble(paths)
+    sources, pages, manifest = assemble(paths, max_files=MAX_MODULES)
     if manifest["revision"] != rev or set(sources) != {m["source"] for m in modules}:
         raise ValueError("connector pages do not exactly cover the requested revision and paths")
     data = []

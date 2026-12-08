@@ -9,8 +9,8 @@ import tempfile
 import unittest
 
 from audit_lean_axioms import blob_sha
-from audit_lean_module_bundle import parse_request, prepare, prepare_chunks, run
-from materialize_source_chunks import CHUNK, SCHEMA, REPO
+from audit_lean_module_bundle import MAX_MODULES, parse_request, prepare, prepare_chunks, run
+from materialize_source_chunks import CHUNK, SCHEMA, REPO, assemble
 
 
 class BundleTest(unittest.TestCase):
@@ -110,6 +110,65 @@ class BundleTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             run(prepared, rejected)
         self.assertFalse(rejected.exists())
+
+    def extend_fixture(self, count):
+        """Create a real transitive dependency chain of the requested length."""
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(self.repo), *args]).decode().strip()
+        modules = self.request["modules"]
+        prev = "BundleFinal"
+        for i in range(2, count):
+            name = f"BundleLink{i}"
+            previous_theorem = "final" if i == 2 else f"link{i - 1}"
+            data = (f"import {prev}\nnamespace BundleFixture\n"
+                    f"theorem link{i} (n : Nat) : P n := {previous_theorem} n\n"
+                    "end BundleFixture\n").encode()
+            path = "problems/fixture/sims/" + name + ".lean"
+            (self.repo / path).write_bytes(data)
+            modules.append(dict(source=path, blob=blob_sha(data)))
+            prev = name
+        git("add", ".")
+        git("commit", "-qm", "extend module chain")
+        self.request["revision"] = git("rev-parse", "HEAD")
+        theorem = f"BundleFixture.link{count - 1}"
+        self.request["declarations"] = [theorem]
+        self.request["expected_statements"] = {theorem: "forall n : Nat, n = n"}
+
+    def test_extended_module_bounds_and_pages(self):
+        self.extend_fixture(MAX_MODULES)
+        self.prepared("eight")
+        request, pages = self.chunk_inputs("eight-pages")
+        # Ordinary source materialization keeps its original four-file bound.
+        with self.assertRaises(ValueError):
+            assemble(pages)
+        out = self.root / "eight-prepared-pages"
+        prepare_chunks(request, pages[::-1], out)
+        self.assertEqual(len(list(out.glob("*.lean"))), MAX_MODULES)
+        self.request["modules"].append(dict(
+            source="problems/fixture/sims/BundleExtra.lean", blob="0" * 40))
+        with self.assertRaises(ValueError):
+            parse_request(json.dumps(self.request).encode())
+
+    @unittest.skipUnless(shutil.which("lean"), "real Lean not installed")
+    def test_real_five_module_chain(self):
+        self.extend_fixture(5)
+        request, pages = self.chunk_inputs("five-pages")
+        prepared, out = self.root / "five-prepared", self.root / "five-audit"
+        prepare_chunks(request, pages, prepared)
+        self.assertEqual(run(prepared, out), 0)
+        record = json.loads((out / "manifest.json").read_text())
+        self.assertEqual(record["status"], "statements-match-within-allowlist")
+        self.assertEqual(len(record["modules"]), 5)
+        self.assertTrue(all(x["compile"]["status"] == x["kernel_replay"]["status"] == "pass"
+                            for x in record["modules"]))
+        self.assertEqual(record["results"][0]["axioms"], [])
+        self.assertEqual(record["target_module"], "BundleLink4")
+        # Omit an interior dependency: no successful audit or silent fallback.
+        self.request["modules"].pop(2)
+        rejected = self.root / "missing-interior-audit"
+        self.assertEqual(run(self.prepared("missing-interior"), rejected), 1)
+        self.assertEqual(json.loads((rejected / "manifest.json").read_text())["status"],
+                         "compile-failed")
 
     def test_exact_pins(self):
         self.prepared("good")

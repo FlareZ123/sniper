@@ -62,8 +62,10 @@ def load_page(path):
     return (rev, name, blob, size, total, index, data, raw)
 
 
-def assemble(paths):
-    """Validate every page and the full Git blob before creating output."""
+def assemble(paths, *, max_files=4):
+    """Validate every page and full Git blob; module audits may select up to eight files."""
+    if type(max_files) is not int or not 1 <= max_files <= 8:
+        raise ValueError("invalid source file limit")
     if not 1 <= len(paths) <= MAX_PAGES:
         raise ValueError("supply 1-128 pages")
     groups, revision = {}, None
@@ -76,8 +78,8 @@ def assemble(paths):
         if group["pin"] != (blob, size, total) or index in group["pages"]:
             raise ValueError("mixed metadata or duplicate chunk: " + name)
         group["pages"][index] = (data, raw)
-    if not 1 <= len(groups) <= 4 or len({n.split("/")[1] for n in groups}) != 1:
-        raise ValueError("require 1-4 files from one problem")
+    if not 1 <= len(groups) <= max_files or len({n.split("/")[1] for n in groups}) != 1:
+        raise ValueError(f"require 1-{max_files} files from one problem")
     if sum(g["pin"][1] for g in groups.values()) > MAX_BYTES:
         raise ValueError("combined source bytes exceed 512 KiB")
     if any(b.startswith(a + "/") for a in groups for b in groups if a != b):

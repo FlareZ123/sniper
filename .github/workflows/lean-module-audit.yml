@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       request:
-        description: JSON revision, ordered modules (source/blob), declarations, optional allowed_axioms, expected_statements, statement_subset
+        description: JSON revision, 2-8 ordered modules (source/blob), declarations, optional allowed_axioms, expected_statements, statement_subset
         required: true
         type: string
 permissions:
@@ -11,7 +11,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       LEAN_VERSION: 4.36.0-rc2
       REQUEST: ${{ inputs.request }}
