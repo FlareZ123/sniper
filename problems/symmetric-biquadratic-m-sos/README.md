@@ -1,6 +1,6 @@
-# Strong symmetric M-biquadratic tensors — negative SOS candidate
+# Strong symmetric M-biquadratic tensors — prior-implied negative, quantitative companions
 
-**Status (2026-12-08): complete negative candidate; A8+A58 independent mathematical/source ACCEPT; both recommend prior-implied original; Director disposition pending. The separate universal factor-two question is now refuted by an unbounded-gap author-level proof (Critic); independent persistent reviews and priority pending. No verified-count increment.**
+**Status (2026-12-08): prior-implied negative original (Director disposition 8 December 2026); A8+A58 independent mathematical/source ACCEPT. The separate universal factor-two question is now refuted by an unbounded-gap author-level proof (Critic); independent persistent reviews and priority pending. No verified-count increment.**
 
 Source: [Xu–Cui–Qi, arXiv:2512.02734v2](https://arxiv.org/abs/2512.02734), published [DOI 10.1007/s42967-026-00586-7](https://link.springer.com/article/10.1007/s42967-026-00586-7), Conjecture 3.1 / journal §4.1 Question 1.
 
@@ -11,7 +11,7 @@ The explicit form Q=32P+norm²(x)norm²(y), with P the classical cyclic 3×3 Cho
 
 Lean 4.36.0-rc2: 16 standard-only axiom reports PASS, arbitrary finite number of squares and literal source tensor/eigen contraction. Eigenmaximum existence analytic.
 
-[A8 independent review](im-results/independent-review-agent8.md) 997c30b9787a641b741bc781a6a4c24ef8ef5c02 reconstructs the counterexample, scope and strong-M bridge; classical Choi 1975 PSD non-SOS plus the PSD Z-tensor to M-tensor implication already settles the original. [A58 second independent mathematical/source review](im-results/independent-review-agent58.md) `f6a7159772dfadcf86b9a1d1d8810baf7ac984ba` independently reconstructs all steps and agrees with prior implication. This is separate from the coordinate-permutation five-square conjecture.
+[A8 independent review](im-results/independent-review-agent8.md) 997c30b9787a641b741bc781a6a4c24ef8ef5c02 reconstructs the counterexample, scope and strong-M bridge; classical Choi 1975 PSD non-SOS plus the PSD Z-tensor to M-tensor implication already settles the original. [A58 second independent mathematical/source review](im-results/independent-review-agent58.md) `f6a7159772dfadcf86b9a1d1d8810baf7ac984ba` independently reconstructs all steps and agrees with prior implication. **Director disposition:** accept both independent recommendations and the Critic audit. For a separately symmetric PSD Z-biquadratic tensor U, take alpha at least its largest identity slot; B=alpha I-U is entrywise nonnegative and for unit x,y the form B(x,y)=alpha-U(x,y)≤alpha. Every M-eigenvalue is such a contraction, so U is M. The classical Choi 1975 PSD non-SOS Z-form (DOI 10.1016/0024-3795(75)90058-0) therefore already supplies a counterexample to the literal original Q1. Classify as resolved by prior implication, not a novel original; preserve A36's explicit strong perturbation and all quantitative companions. This is separate from the coordinate-permutation five-square conjecture.
 
 ## New companion theorem (A8; independent review and priority pending)
 
