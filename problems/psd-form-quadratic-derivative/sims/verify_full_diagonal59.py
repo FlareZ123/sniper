@@ -90,6 +90,8 @@ def main():
     orbits=sorted(set(orbit(e) for e in comps(6,7)))
     assert len(orbits)==62 and len(supports)==9
     assert all(len(v)==7 and any(v) and all(type(x)==int for x in v) for v in rays)
+    assert all(all(v[1+2*i]*v[2+2*i]*(v[0]-v[1+2*i]-v[2+2*i])==0 for i in range(3)) for v in rays)
+    assert len(supports[3])==len(supports[8])==42  # full invariant-face rank, by the minor check below
     T=target(orbits)
     cols=[[sum(prod(x**k for x,k in zip(v,e)) for e in o) for o in orbits] for v in rays]
     ncoeff=0;npositive=0
