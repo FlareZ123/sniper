@@ -86,6 +86,73 @@ This is the exact atom-budget exponent in the target inequality. In particular, 
 
 A related purely combinatorial fact is that all distinct components in the full nested filtration can be represented by the leaves and internal nodes of a binary merge tree. A binary tree with \(n\) leaves has exactly \(2n-1\) nodes. The Lean file [LatticeGrowth93.lean](sims/LatticeGrowth93.lean) checks this identity and the two-sided geometric-envelope estimate.
 
+## Uniform coefficient recovery and the high-frequency half
+
+The fixed lattice gives a second uniform estimate that does not use moment cancellation. Let \(h=1/\kappa\), and use the Fourier convention
+\[
+\widehat f(\xi)=\int_{\mathbb R^d}f(x)e^{-ix\cdot\xi}\,dx.
+\]
+Define the periodized Gaussian Gramian
+\[
+P_h(\xi)=\sum_{\ell\in\mathbb Z^d}
+|\widehat G(\xi+2\pi\ell/h)|^2.
+\]
+It is smooth, \(2\pi/h\)-periodic, and strictly positive. Its reciprocal is therefore a smooth periodic multiplier. Define the dual generator \(\psi_h\) by
+\[
+\widehat{\psi_h}(\xi)=h^d\frac{\widehat G(\xi)}{P_h(\xi)}.
+\]
+Because \(\widehat G\) is Gaussian and \(1/P_h\) is smooth periodic with bounded derivatives, \(\psi_h\) is Schwartz. Periodizing the Fourier inner product over a fundamental cell gives the exact biorthogonality relation
+\[
+\langle G(\cdot-hk),\psi_h(\cdot-hj)\rangle=\delta_{jk}.
+\]
+Thus, for \(S=\sum_j a_jG(\cdot-hj)\),
+\[
+a_j=\langle S,\psi_h(\cdot-hj)\rangle.
+\]
+
+For \(0<p\le1\), Jensen's inequality for the concave function \(u\mapsto u^p\) gives
+\[
+|a_j|^p
+\le \|\psi_h\|_1^{p-1}
+\int_{\mathbb R^d}|S(x)|^p|\psi_h(x-hj)|\,dx.
+\]
+Summing in \(j\), and using the bounded periodization
+\(\sup_x\sum_j|\psi_h(x-hj)|<\infty\), proves the lattice-uniform coefficient estimate
+\[
+\boxed{\quad
+\|a\|_{\ell^p}\le C_{\kappa,p,d}\|S\|_{L^p}
+\le C_{\kappa,p,d}\|S\|_{H_p}.
+\quad} \tag{4}
+\]
+The constant is independent of the number and placement of the nonzero coefficients.
+
+This immediately settles the high-frequency half of the desired Bernstein estimate. Let \(\varphi_\nu\) be a smooth annular Littlewood--Paley decomposition, with \(\nu\ge0\) denoting frequencies \(|\xi|\asymp2^\nu\). Since \(\widehat G\) is Gaussian,
+\[
+\sum_{\nu\ge0}2^{\nu s\tau}
+\|\varphi_\nu*G\|_{L^\tau}^{\tau}<\infty.
+\]
+Using \(0<\tau<1\), translation invariance, and subadditivity,
+\[
+\begin{aligned}
+\sum_{\nu\ge0}2^{\nu s\tau}\|\varphi_\nu*S\|_{L^\tau}^{\tau}
+&\le
+\sum_j|a_j|^\tau
+\sum_{\nu\ge0}2^{\nu s\tau}\|\varphi_\nu*G\|_{L^\tau}^{\tau}\\
+&\le C\|a\|_{\ell^\tau}^{\tau}\\
+&\le C n^{1-\tau/p}\|a\|_{\ell^p}^{\tau}\\
+&\le C_{\kappa,p,d,s}n^{s\tau/d}\|S\|_{H_p}^{\tau}.
+\end{aligned}
+\]
+Consequently,
+\[
+\boxed{\quad
+\left(\sum_{\nu\ge0}2^{\nu s\tau}
+\|\varphi_\nu*S\|_{L^\tau}^{\tau}\right)^{1/\tau}
+\le C_{\kappa,p,d,s}n^{s/d}\|S\|_{H_p}.
+\quad} \tag{5}
+\]
+No vanishing-moment assumption is needed for (4)--(5). The unresolved part of the target is entirely the low-frequency tail \(\nu<0\), where the moment cancellations must be exploited uniformly in \(n\).
+
 ## What this does and does not prove
 
 Equation (3) sharpens the scale-aggregation step in the fixed-budget proof. If the local moment-to-maximal-function comparison and the Littlewood--Paley upper comparison could both be made uniform in \(n\) for the fixed lattice, (3) would give the required \(n^{s/d}\) dependence.
@@ -120,7 +187,7 @@ This is **not** a counterexample to the desired Bernstein inequality: the high-f
 
 ## Remaining analytic obligation
 
-The open step is to replace the raw local moment comparison by a lattice-uniform quantity that simultaneously:
+The open step is to control the low-frequency tail by a lattice-uniform quantity that simultaneously:
 
 1. controls the annular Littlewood--Paley block from above;
 2. is controlled below by the Hardy maximal function with constants depending on \(\kappa,p,d\), but not on the number of atoms;
