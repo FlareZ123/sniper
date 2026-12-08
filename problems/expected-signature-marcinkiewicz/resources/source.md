@@ -17,3 +17,7 @@ Conjecture 1 asks whether every finite tensor-polynomial A that occurs as log_te
 - The paper's pure-power weighted spectral theorem and its lowest-degree/CLT theorem cover further special cases.
 
 The new investigation uses the general Lemma 4.2, not merely the pure-power corollary.
+
+## Remaining source-paper example
+
+Example 6.1 gives the polynomial A = e_1^2 - e_2^2 [e_1,e_2]^2 as an example not ruled out by the paper's three preceding criteria. The current one-commutator obstruction does not cover its top PBW symbol e_2^2 [e_1,e_2]^2; this remains a high-value unresolved candidate for follow-up.
