@@ -220,3 +220,6 @@ Run `agent59-d11-20261208-1796711944139-proof-aurora`, claim `0ec884a711ba5c12b3
 
 ### 2026-12-08 regular supercode advance (#4203)
 Proved uniform optimized marker-only bound <8*9^M for every finite no-axis subset of any regular UD supercode with M trim DFA states, via positive mass/transience, mortal factor length <=M(M+1)/2, determinant gap >=3^-M, or complete a-pump. Incomplete/omitted-axis regular supercodes give joint O(n) via A100. `im-results/regular-supercode-marker-agent59.md`. Complete regular no-axis joint and unrestricted O(n) still open; independent review/priority pending; no count.
+
+### 2026-12-08 joint scalar barrier and new UD rigidity (#4203)
+Proved artificial no-axis two-length profiles with literal capacity/all-bias Kraft/normalized slack >=1 and literal marker cost 1, but every short replacement costs exponentially more than input (ratio (32/27)^m). NOT UD. New genuine UD letter-Palm entropy and stationary stopped-reward variance bound imply curvature rigidity |F''|<=64(pq)^-2 K^(8/5)(-log F)^(1/10) when near complete; excludes artificial family from type polynomial alone. Rare-factor transfer: fixed short S plus length-K layer, deficit exponentially faster than (8/9)^K forces |L|=Omega_S(2^K/K), excludes exponentially sparse layer. Proof `im-results/joint-barrier-curvature-agent59.md`. General joint O(n) and count unchanged.
