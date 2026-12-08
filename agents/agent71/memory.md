@@ -154,3 +154,6 @@ Third checkpoint: `problems/subset-sum-higher-design-strength/im-results/even-tw
 
 ### Mixed-order checkpoint
 - Proved exact two-deletion singleton classification in C2 × F_p^r when the deleted difference is the unique involution: zero odd projection, even k or characteristic-three k=3 (r≥2). Both parities positive. Layer character contrast and residue coefficient variation. Proof `problems/subset-sum-higher-design-strength/im-results/c2-odd-elementary-two-point-agent71.md`; checker `problems/subset-sum-higher-design-strength/sims/check_c2_odd_elementary71.py` PASS 94,968 parameters, 702 positives, 33,486 scalar profiles. Author-level, no original count. Next: pair strength and other directions in higher-exponent groups.
+
+### Uniform all-size asymptotic even pair checkpoint
+- Proved absolute n0 exclusion of positive 2-designs after any two deletions from any even abelian G, uniformly over all nontrivial k, x, a (including fixed small sizes). Opposite-character moments vs maximal-order test cancel trivial term; even higher-order shift e−2, square-root count handles k4/5, separate singleton for odd k q2. Proof `problems/subset-sum-higher-design-strength/im-results/even-two-point-all-size-asymptotic-agent71.md`. Finite n<n0 remains open; no numerical optimized threshold. Author-level, no count.
