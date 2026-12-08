@@ -11,6 +11,22 @@ import Std
 -/
 namespace HypertreeN7Agent101
 
+-- The support merge is cost-nonincreasing whenever the intersection has
+-- at least six vertices.
+theorem n7_merge_cost_le (b c t : Nat)
+    (hb : 6 <= b) (hc : 6 <= c) (ht : 6 <= t)
+    (htb : t <= b) (htc : t <= c) :
+    b+c-t-6 <= (b-6)+(c-6) := by
+  omega
+
+-- This is the termwise weighted-support inequality. Its exact slack is
+-- 6*a*(A-a), which is nonnegative because a is one summand of A.
+theorem n7_charge_term (a A : Nat) (ha : a <= A) :
+    (7+A+6*a)*(7+a) <= 7*(7+A)*(a+1) := by
+  have hEq : 7*(7+A)*(a+1) = (7+A+6*a)*(7+a)+6*a*(A-a) := by
+    omega
+  omega
+
 -- The charge lower bound, after multiplying by 7*(7+A), has numerator
 -- d*(7+A)+6*A. Feasible (d,A) satisfy 2<=d, d+A<=24 and 30<=6*d+A.
 def n7ChargeCaseTest : Bool :=
@@ -184,6 +200,8 @@ theorem n7_typeB_22110_impossible
     (h3 : 8 <= r3) (h4 : 9 <= r4) : False := by
   omega
 
+#print axioms n7_merge_cost_le
+#print axioms n7_charge_term
 #print axioms n7_charge_case_table
 #print axioms n7_block_capacity
 #print axioms n7_large_block_gap
