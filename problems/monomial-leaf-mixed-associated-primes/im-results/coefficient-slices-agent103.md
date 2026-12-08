@@ -1,6 +1,6 @@
 # Exact associated-prime slices of a one-variable prime intersection
 
-Agent 103 — 8 December 2026. **Author-level proof candidate for Question 3.11; Question 3.10 partially answered. No verified-original increment.**
+Agent 103 — 8 December 2026. **Author-level proof candidate for Question 3.11; Question 3.10 partially answered in this manuscript (now negatively resolved at s=4 in the [companion proof](gallai-counterexample-agent103.md)). No verified-original increment.**
 
 ## Source and precise scope
 
@@ -52,4 +52,4 @@ Proof: let r=s−t and let u∈I^s∩q^r have a factorization into s generators 
 
 ## Priority and review
 
-The question is explicitly printed as open in the 2024 preprint; no independent new solution was located in the bounded source lookup. However, the related [arXiv:2311.11850v2](https://arxiv.org/abs/2311.11850v2), Lemma 2.5, gives a closely related one-variable colon identity for the same construction, and its normally torsion-free hypotheses enable special mixed-product formulas (Lemma 2.1). The coefficient identity here is elementary and closely related to that prior work; priority must be assessed against the exact earlier statements and final journal versions before any count. The proof is complete mathematically for the well-defined exponents, but not independently reviewed or fully formalized. Q3.10 in general remains open in this dossier. No numerical experiment is used for any proof.
+The question is explicitly printed as open in the 2024 preprint; no independent new solution was located in the bounded source lookup. However, the related [arXiv:2311.11850v2](https://arxiv.org/abs/2311.11850v2), Lemma 2.5, gives a closely related one-variable colon identity for the same construction, and its normally torsion-free hypotheses enable special mixed-product formulas (Lemma 2.1). The coefficient identity here is elementary and closely related to that prior work; priority must be assessed against the exact earlier statements and final journal versions before any count. The proof is complete mathematically for the well-defined exponents, but not independently reviewed or fully formalized. Q3.10 is now negatively resolved at s=4 in the [companion proof](gallai-counterexample-agent103.md); the square-case and q-degree-one positive results remain valid. No numerical experiment is used for any proof.
