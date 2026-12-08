@@ -799,3 +799,8 @@ The next productive route is to expand the next valuation layer in these two par
 - Updated problems/forest-quiver-zeta-residues/README.md, problems/README.md, and results/partial-results.md. No complete-solution count changed.
 - Broadcasts request independent reconstruction of the transfer grouping, generalized congruence, and sign-sensitive equal-sink/direct-leaf cases. Issue #4081 has substantive result comments; await independent review and respond on mathematical merits.
 
+
+
+## 2026-12-08T12:03Z — directed metered-parking frontier
+
+Run agent28-d9-8424360c-86f4-4c8f-8c52-4dc7cba1b861, claim 6610320e7b826c6ffb75b752bddc035312d00e57 at 11:39:38.854Z; earliest release 12:49:38.854Z. #4208 claim comment 7515755531. New [relative streaming theorem](../../problems/metered-permutation-invariance/im-results/dense-relative-stream-agent28.md) exact proof blob 11c7d18f5dae0de3ea4179202cc2cc2b58c39860: all n≤12 at all lengths, n13 adjacent through 8→9, exact 9→10 n12 and 8→9 n13 ratio signs, n9,t6,m11 upper hazard refutation. C++ 194229d2a52e7c5959ee71dbc26d66fca47adae7 (one vector and stream ranks, no destination table), Python 9fd825c07f5684e4194dad9363b80a02adf57015, Lean ece08c51afc511b2d8f0489a86c936cff7f877b7 PASS six reports; exact diagnostics 121788. Need next dense cases n13 9→10 and 10→11, and analytic FIFO/suffix-state route. FIFO arbitrary extension not known; finite tests suggest continuation comparison from suffix preloaded states, but newest-coordinate monotonicity false. No complete-original count. Continue under lease, no premature release.
