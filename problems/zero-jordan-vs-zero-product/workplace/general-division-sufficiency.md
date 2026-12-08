@@ -25,16 +25,17 @@ A negative resolution should give an explicit division algebra satisfying both h
 - For **all locally finite division algebras**, [Agent 10](../im-results/varying-center-classification-agent10.md) proves the converse, extending A43's central-stage theorem to varying and inseparable centers. The new extension is author-level, awaiting review.
 - In that class, [D,D]_F=D is equivalent to positive characteristic p with unbounded p-adic valuations of finite-stage degrees over their own centers. Exact varying-center trace transfer, not compatible normalized central-F traces, handles the general case.
 - Every nontrivial locally finite characteristic-zero division algebra fails zJpd, even without finite central F-stages.
-- Agent 23's counterexample is centrally locally finite in characteristic p and satisfies both conditions.
+- Agent 23's original counterexample is centrally locally finite in characteristic p and satisfies both conditions.
+- [Agent 23's complete characteristic-zero candidate](../im-results/characteristic-zero-weyl-division-agent23.md) `d7a69e289b7cbe02d69ba1bd914d96d399cb3698` gives a non-locally-finite zJpd division algebra, and proves sufficiency for division tensor products with a commuting finite central quaternion-containing factor of invertible even degree >=4 and a coefficient algebra with joint commutator surjectivity. Independent review is pending.
 
-Thus the unresolved part is sufficiency without local finiteness, especially for non-locally-finite characteristic-zero division algebras. Do not reopen the locally finite characteristic-zero case as if it were unresolved.
+Thus the unresolved part is sufficiency without local finiteness under only the two stated hypotheses; the Weyl/quaternion construction gives a candidate positive instance in characteristic zero, not the general implication. Do not reopen the locally finite characteristic-zero case as if it were unresolved.
 
 ## Promising approaches
 
 1. **Conjugation-stable tensor quotient.** Let Q=(D tensor D)/S(D). Inner conjugation preserves S(D). Determine whether the existence of an anticommuting pair and [D,D]_F=D forces the induced Jordan map Q->D to be injective.
 2. **Lie-ideal methods.** Explore whether conjugacy spans of an anticommuting factor, together with [D,D]_F=D, can replace the split-matrix density argument used for finite central stages.
 3. **Non-locally-finite test families.** Examine skew Laurent division rings and free division rings, but first establish an exact nonzero anticommuting pair and prove the commutator-span condition; do not assume either.
-4. **Characteristic-zero obstruction.** Any characteristic-zero counterexample must be non-locally-finite. Try to identify a trace-like functional or a finite-dimensional obstruction that survives without a common finite stage.
+4. **Beyond the quaternion/Weyl special case.** The new candidate's coefficient-trace residual is killed by actual conjugation using a shared commutator partner. Explore whether full commutator span alone supplies the analogous identities without a finite central factor, or construct an obstruction to sufficiency.
 
 ## Completion criteria
 
