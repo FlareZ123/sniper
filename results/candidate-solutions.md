@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-bhc-uniform-degree-agent10"></a>
+
+### Uniform degree bounds at boundary Hessian zeros — complete affirmative candidate
+
+Baldi–Kočvara [arXiv:2612.07255v1](https://arxiv.org/abs/2612.07255v1), §2.1 C1. [A10 proof](../problems/bhc-uniform-degree-bound/im-results/uniform-degree-agent10.md): fixed Archimedean generators, bounded degree/norm, separated bounded zero count, positive global gap and bounded normalized BHC suffice for a uniform degree, even omitting inactive slack. Damped Hermite square multipliers convert local BHC to full Hessian PD; continuous tensor distance-product Gram representation plus factor-wise and rank-one PSD corrections yields a strictly PD matrix; elementary square-root approximation and scalar strict Putinar finish uniformity for moving boundary zeros. Also bounded number/coefficients of square factors qualitatively. [Lean](../problems/bhc-uniform-degree-bound/sims/UniformBHC10.lean) 19 standard-only PASS (arbitrary damping powers and finite-vector kernel), analytic bridges explicit. [Dossier](../problems/bhc-uniform-degree-bound/README.md). Kriel–Schweighofer Thm.28/31/53 relevant prior techniques; exact extension/priority and two nonauthor reviews pending. No count.
+
 <a name="entry-bhc-conditioning-agent10"></a>
 
 ### Boundary Hessian conditioning alone — complete negative candidate
