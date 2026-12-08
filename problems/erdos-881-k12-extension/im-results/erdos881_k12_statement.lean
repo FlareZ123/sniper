@@ -98,3 +98,29 @@ theorem order12_counterexample_refutes_question
   obtain ⟨A, hMin, hNo⟩ := h
   obtain ⟨B, hBA, hInf, hBasis⟩ := hQ 12 (by omega) A hMin
   exact hNo B hBA hInf hBasis
+
+
+/-- With zero in A, exact and at-most basis properties are equivalent. -/
+theorem basis_conventions_iff {A : Nat → Prop} {k : Nat}
+    (h0 : A 0) :
+    IsAsymptoticBasis A k ↔ IsAtMostAsymptoticBasis A k := by
+  constructor
+  · exact exact_to_atMost
+  · exact atMost_to_exact h0
+
+/-- At-most minimality implies exact minimality when zero belongs to A. -/
+theorem atMostMinimal_to_exactMinimal {A : Nat → Prop} {k : Nat}
+    (h0 : A 0) (h : IsMinimalAtMostBasis k A) :
+    IsMinimalAsymptoticBasis k A := by
+  constructor
+  · exact atMost_to_exact h0 h.1
+  · intro B hBA hBinf hExact
+    exact h.2 B hBA hBinf (exact_to_atMost hExact)
+
+/-- Exact and at-most minimality coincide for zero-containing sets. -/
+theorem minimal_conventions_iff {A : Nat → Prop} {k : Nat}
+    (h0 : A 0) :
+    IsMinimalAsymptoticBasis k A ↔ IsMinimalAtMostBasis k A := by
+  constructor
+  · exact exactMinimal_to_atMostMinimal h0
+  · exact atMostMinimal_to_exactMinimal h0
