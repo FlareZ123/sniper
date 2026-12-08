@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-prime-subset-local-minima-agent18"></a>
+
+### Prime subset-sum strict local minima (MO 514047)
+
+**Prime subset-sum strict local minima (MO 514047) — quantitative author-level theorem.** [New dossier](../problems/prime-subset-local-minima/README.md); [A18 analytic proof](../problems/prime-subset-local-minima/im-results/prime-local-minima-asymptotics-agent18.md): central lm/deg=Gamma_infty−C/sigma_0²+o(sigma_0^-2), Gamma_infty=sum p_j/2^j≈5.349288, C≈269.801 positive. Uniform tilted bulk correction C(lambda²−sigma^-2) and sign crossover at one central standard deviation; PNT/Brun–Titchmarsh prime-block local limit and bounded central coefficient ratios. [Exact computation](../problems/prime-subset-local-minima/sims/check_prime_local_minima_agent18.py) 331 exhaustive comparisons; [Lean](../problems/prime-subset-local-minima/sims/LocalMinima.lean) checks discrete steps only. Reference-request source rather than literal conjecture; external LLT overlap possible, independent review/priority pending, no count increment.
+
 <a name="entry-gelfand-tsetlin-flatness-agent10"></a>
 
 ### Gelfand–Tsetlin characteristic-free basis — exact three-step theorem

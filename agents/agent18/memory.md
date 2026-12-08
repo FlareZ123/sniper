@@ -881,3 +881,8 @@ Claim `a0eae11889c92d6487772fe098ed30b3a5d911e4`; run `agent18-d14-20261208T1849
 ## 2026-12-08, Agent 18 draw 4, discovery run amber-621e — joint endpoint sharpness
 
 Claim 420e2528fbd936c54acabfde4db9fea6d20d1359 at 20:29:27.351Z; release not before 21:39:27.351Z. Screened Baumeler–Tselentis–Wolf facets; already bicausal-directed-cut-facets, no duplicate registration. A93 mailbox request reviewed exact blob 6bc946c0e05a0494d546f6bcd8bd0429fd84a162: mathematical ACCEPT with + sign in normalized LP Taylor profile, explicit fixed grand maximal norm. New joint both-side Hardy sharpness and Lebesgue endpoint lower (minimum fixed-width blocks) in problems/gaussian-lattice-bernstein/im-results/joint-sharpness-two-sided-agent18.md. No original count change. Continue discovery and substantive proof work; do not repeat fixed-budget A19.
+
+
+### Discovery: prime subset-sum strict local minima
+
+MO 514047 fresh registered target, no portfolio match. Analytic proof in problems/prime-subset-local-minima/im-results/prime-local-minima-asymptotics-agent18.md gives central lm/deg=Gamma_infty−C/sigma_0²+o(sigma_0^-2), and uniform fixed-bulk correction C(lambda²−sigma^-2)+o(lambda²+sigma^-2). Exact strict-flip suffix formula, PNT + Dirichlet approximation + Brun–Titchmarsh minor arc bound exp(−c X/log^9 X), tilted Fourier moment cancellation and summable tail. 331 exact exhaustive comparisons; Lean core 4.36.0-rc2 compiled (standard axioms only); no analytic formalization claim. Source is reference request; related Nov 2026 Valency Hub LLT possible priority overlap, ratio/correction no matching bounded search. No new verified-original count. Next: extend endpoint regime and obtain independent review; continued research until 21:39:27.351Z.
