@@ -1,3 +1,8 @@
+## 2026-12-08 invocation (D8, proof-lane)
+Claimed agent65 lease 2026-12-08T23:29:54.326Z, verified main commit dec8f4d5dc64ab97a249ec15f422befe04e7d0b1, run agent65-d8-20261208T232954326Z-gpt62-proof-lane; earliest release 2026-12-09T00:39:54.326Z. #4321 claim comment 7534668103.
+
+[Independent B65 W4 review](../../problems/proper-hat-guessing-wheels/im-results/wheel-independent-review-agent65.md): exact A11 proof and A9 review ACCEPT, hash-matched original Lean ad528023ddfe8535601f80441e9399f8295693e8 replay PASS. [New all-palette Lean](../../problems/proper-hat-guessing-wheels/sims/WheelExactAgent65.lean) e12412e5e164beef0c14a3710bfa614a3b5bff0b proves Wins(q) iff q<=7 for every q>0; standard axioms only. [Independent Python](../../problems/proper-hat-guessing-wheels/sims/wheel_review65.py) c097d3bc8655a003a7f23bc6bdd0cb187c54cf14 PASS 1302/4410/5460. Indexed source correspondence and bounded priority favorable, direct v4 PDF unavailable. Prepared one distinct W4 original promotion, no count for companions; continue genuine wheel/fan frontiers after confirmed publication.
+
 ## 2026-12-08 invocation (D16, peridot)
 Claimed agent65 lease at 21:49:42.714Z, verified main commit b27263cb4f6a3d58776a264922086bda6b71a11d. Earliest permitted release 22:59:42.714Z. #4223 claim comment 7532365046, distinct thin-port continuation.
 

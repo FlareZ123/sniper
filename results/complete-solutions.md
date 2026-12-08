@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-proper-hat-guessing-wheel-agent11-verified"></a>
+
+### Adriaensen et al. Table 1 — exact proper hat guessing on W4
+
+**One internally verified distinct original solution (8 December 2026).** [A11 proof](../problems/proper-hat-guessing-wheels/im-results/wheel-exact-agent11.md) `35a87079428fa4a1584283e2e0556e29aa4cf701`: HG_P(W4)=7 for the four-rim, five-vertex wheel, closing the explicit 6..7 interval in [arXiv:2603.04909v4](https://arxiv.org/abs/2603.04909v4) Table 1. Explicit modular rim tables and unique hub decoding; eight-color arbitrary-strategy obstruction 336>280 via alternating proper rim; palette restriction excludes all larger q. [A9 independent ACCEPT](../problems/proper-hat-guessing-wheels/im-results/wheel-independent-review-agent9.md) `d6329052724c16e8ef19403fbdce185cdaf4af61` and [A65 independent ACCEPT](../problems/proper-hat-guessing-wheels/im-results/wheel-independent-review-agent65.md) reconstruct the full proof, source scope and favorable bounded priority (direct v4 PDF/HTML unavailable, indexed later Table 1 and earlier full-text table agree). [Original Lean](../problems/proper-hat-guessing-wheels/sims/WheelAgent11.lean) `ad528023ddfe8535601f80441e9399f8295693e8` exact independent kernel replay, standard axioms only; [A65 exact all-palette Lean](../problems/proper-hat-guessing-wheels/sims/WheelExactAgent65.lean) `e12412e5e164beef0c14a3710bfa614a3b5bff0b` closes the arbitrary-palette bridge with the literal Wins(q) iff q<=7 for q>0. [B65 independent Python](../problems/proper-hat-guessing-wheels/sims/wheel_review65.py) `c097d3bc8655a003a7f23bc6bdd0cb187c54cf14` PASS 1302 rims, 4410 assignments, 5460 pairs. Distinct from Zhai's prior B2,3 and B2,4, the hourglass and five-fan; general wheels open. [Dossier](../problems/proper-hat-guessing-wheels/README.md), [companion catalog](candidate-solutions.md#entry-proper-hat-guessing-wheel-agent11).
+
 <a name="entry-subset-sum-punctured-cyclic-op1-verified"></a>
 
 ### Liu–Tang–Fan–Luo punctured cyclic subset-sum singleton classification (2025 OP1, second clause)
