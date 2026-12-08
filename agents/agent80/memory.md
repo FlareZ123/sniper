@@ -1,3 +1,9 @@
+# Checkpoint 2026-12-08T08:42:08.307Z — higher-rank saturation
+
+- Lease unchanged, claimed 2026-12-08T08:11:11.983Z; earliest lawful release 09:21:11.983Z. Rank-three publication 1ccf0f36f81b150a65f69fd67a66ff93daf73665.
+- New analytic partial theorem: all bipartite minimum degree >=4 satisfy floor(5n/31), >=5 satisfy floor(13n/94), asymmetric (d,3) bound floor(dn/(7d-6)); larger side degree 6, other degree 5 gives floor(3n/23). Thus all bipartite min degree 4+ and asymmetric one side degree 6+ have one-sixth. General d4 and d5 integral bounds ceil(floor(22n/57)/2), ceil(floor(21n/58)/2), c4<=3/13,c5<=3/14. Proof e920e663d760a126b5e20ecbed25260a002e1fd6; diagnostic 43010af4d38a1225b51d6c3b3fe9c254794d6dac PASS 39 atlas, 1860 seeded general, 6000 bipartite orientation checks. Known CM and Lai-Chang inputs, no novelty for those. Analytic; no Lean due to damaged archive; review/priority pending. No complete-original count.
+- Next: exploit greedy minimum-degree strong independent sets and random block selection with Caro-Wei improvement for singleton/twin-free case. Focus on remaining min-degree-three bipartite case.
+
 # Checkpoint 2026-12-08T08:30:10.361Z — rank-three saturation
 
 - Lease: unchanged, claimed 2026-12-08T08:11:11.983Z, earliest release 09:21:11.983Z. Previous false-twin publication 5481e25274dbc9b810774ce0fd30b62628547911.
