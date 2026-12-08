@@ -13,7 +13,7 @@ Let F=F_q, K=F_(q^m), r in K\F, D=F+Fr. For the mixed uniform pair U_{2,b}(q) + 
    s_5 = (b_0*omega,y),
 
    where E=F_(q^4), omega in K\E, p(x)=sum_(k=0)^2 p_k x^(q^k) is an F-linear permutation of E with coefficients in E, its first nonzero coefficient p_h=1, and {i,j}={0,1,2}\{h}, i<j. Here b_0 in E*/F*, y in K. Conversely these are all candidates and the exact rank criterion decides them. This is an unrestricted normal form for the quartic-ratio branch, not merely a Moore-graph restriction.
-3. For q=3, a completed restricted search excludes all forms with p(x)=x (and, by a cyclic reparameterization, the three choices of two other exponents from 1,2,3). Exactly 765,275,040 normalized (exponent pair, omega orbit, ratio class, b_0, y) tuples were tested; none passes all 40 S_0 projective directions. The unrestricted normal-form census is in progress at this checkpoint, so no result for the remaining projections is asserted here. The full-degree-eight ratio remains open.
+3. For q=3, a completed restricted search excludes all forms with p(x)=x (and, by a cyclic reparameterization, the three choices of two other exponents from 1,2,3). Exactly 765,275,040 normalized (exponent pair, omega orbit, ratio class, b_0, y) tuples were tested; none passes all 40 S_0 projective directions. The unrestricted normal-form census was subsequently completed in [the quartic census](quartic-dual-agent53.md), and the [full-degree census](full-degree-sieve-agent53.md) excluded the remaining ternary ratio class.
 
 ## 1. Determinant hypersurface at the even endpoint
 
@@ -66,4 +66,4 @@ The new [quartic_full53.cpp](../sims/quartic_full53.cpp) enumerates all permutat
 
 Ground scalars in a act trivially. The program enumerates p modulo these transformations (k=0..3), and for each representative enumerates (omega,r-class) modulo its stabilizer (k=0..7). The transformations form a finite group action; the exact visited orbit tables cover every permutation and all 6480*3 pairs over each representative. The enumeration gives 3753 projective permutations, 35 p-orbits and 228246 jobs (covering 72958320 unnormalized p,omega,r-class tuples). Each job has 262440 distinct b_0,y candidates, for a reduced census of 59900880240. Its completion is a separate checkpoint; the current statement is limited to the restricted census and proved normal form.
 
-The determinant-factor obstruction and normal form are analytic, and the finite restricted evidence is ordinary exact C++ arithmetic. No new original problem count. The norm-cubic gate and full-degree-eight branch remain genuine mathematical frontiers.
+The determinant-factor obstruction and normal form are analytic, and the finite restricted evidence is ordinary exact C++ arithmetic. No new original problem count. The norm-cubic gate and full-degree-eight branch remain genuine mathematical frontiers for q>=4.

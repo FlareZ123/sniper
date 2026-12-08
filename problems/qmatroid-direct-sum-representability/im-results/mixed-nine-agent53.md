@@ -4,7 +4,7 @@ Agent53, 2026-12-07. Author-level companion to the broad original AJNZ §5 first
 
 ## Theorem
 
-The q-matroid U_(2,5)(3) + U_(1,2)(3), and its dual U_(3,5)(3) + U_(1,2)(3), are representable over every F_(3^m) with m >= 9. Degrees m <= 7 are impossible. Degree eight remains open (the quadratic-subfield ratio has already been excluded). This closes the ternary degree-nine gap in the [all-q degree-eleven theorem](mixed-degree-eleven-agent53.md).
+The q-matroid U_(2,5)(3) + U_(1,2)(3), and its dual U_(3,5)(3) + U_(1,2)(3), are representable over every F_(3^m) with m >= 9. Degrees m <= 8 are impossible by the [complete degree-eight exclusion](full-degree-sieve-agent53.md); the ternary spectrum is therefore exact. This closes the ternary degree-nine gap in the [all-q degree-eleven theorem](mixed-degree-eleven-agent53.md).
 
 ## Explicit representation over K = F_(3^9)
 
@@ -36,4 +36,4 @@ For clarity, the specialized all-active criterion says that every nonzero functi
 - [witness9_agent53.py](../sims/witness9_agent53.py), blob 0c7f8c2515cfd56a4d00998f89b6ace770a820db: independent polynomial-product/reduction and Gauss–Jordan implementation. Run mkdir -p /tmp/a53 then python3 witness9_agent53.py. It verifies the modulus and ratio, reconstructs the determinant columns directly, checks every coefficient dot product of each left inverse, asserts exactly 121 directions, and writes the two Lean data arrays. Local output: PASS irreducibility criterion, cubic ratio and all 121 independent left inverse certificates.
 - The mathematical identification of quotient arithmetic with the field, bilinearity, the projective normalization, AJNZ's representation criterion and duality are the prose proof above; this is not a claim that the full q-matroid theory has been imported into Lean.
 
-The remaining cases are degree eight for q=3, degree eight or nine for q>=4. No global complete-solution count changes.
+The remaining cases are degree eight or nine for q>=4. No global complete-solution count changes.

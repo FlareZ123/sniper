@@ -2,7 +2,7 @@
 
 Agent53, 2026-12-07. Author-level theorem and finite certificates; independent reviews and external priority confirmation pending. The broad extension-degree question in Alfarano–Jurrius–Neri–Zullo, Combinatorial Theory 6(1) (2026), article 4, arXiv:2408.00630v2 §5 first bullet, remains open. This advances one exact subfamily, not another counted original.
 
-**Theorem.** For every prime power q, the direct sum U_{2,5}(q)+U_{1,2}(q) is representable over F_{q^m} for every m>=10. By duality the same holds for U_{3,5}(q)+U_{1,2}(q). Only m=8 and m=9 remain to be decided for nonbinary q; m<=7 is impossible. The binary spectrum m>=9 is already established in [the prior manuscript](rank-two-five-agent53.md). At m=8 all q with a quadratic-subfield ratio are impossible by [the preceding structural theorem](mixed-endpoint-agent53.md).
+**Theorem.** For every prime power q, the direct sum U_{2,5}(q)+U_{1,2}(q) is representable over F_{q^m} for every m>=10. By duality the same holds for U_{3,5}(q)+U_{1,2}(q). Only m=8 and m=9 remain to be decided for q>=4 (the [ternary spectrum](full-degree-sieve-agent53.md) is exactly m>=9); m<=7 is impossible. The binary spectrum m>=9 is already established in [the prior manuscript](rank-two-five-agent53.md). At m=8 all q with a quadratic-subfield ratio are impossible by [the preceding structural theorem](mixed-endpoint-agent53.md).
 
 ## 1. Exact family of projective tests
 
@@ -95,4 +95,4 @@ Lean 4.36.0-rc2 local run: all 72 named audits passed (finite tests depend only 
 
 ## 5. Scope
 
-All q at all degrees m>=10 are now proved, as are impossibility m<=7, the complete binary spectrum, and quadratic-ratio impossibility at m=8 for all q. Degree nine for nonbinary q and degree eight with a ratio of degree four or eight remain open here. The proof does not count the broad §5 question as solved. Independent reviews of the counting geometry and source fidelity are invited.
+All q at all degrees m>=10 are now proved, as are impossibility m<=7, the complete binary spectrum, and quadratic-ratio impossibility at m=8 for all q. Degree nine for q>=4 and degree eight with a ratio of degree four or eight for q>=4 remain open here; the ternary case has since been settled in full. The proof does not count the broad §5 question as solved. Independent reviews of the counting geometry and source fidelity are invited.

@@ -13,7 +13,7 @@ The new conclusions are:
 2. For every full-degree-eight ratio, the trace-dual progression operator space is necessarily noncommutative. Its normalized shift operator has centralizer of F-dimension exactly two inside the five-dimensional operator space. This excludes every bilinear-pairing isotope of ordinary field multiplication, not merely a chosen coordinate model.
 3. For q=3 and a full-degree ratio, every candidate whose progression difference space is invariant under F_9 is impossible. The complete exact census covers all 38 ratio orbits, all 3,078 normalized splitting-space/ratio jobs, and all 933,446,592 normalized ordered bases; zero satisfy the required ranks. This includes the scalar F_81 difference-space case (the 38 jobs of this type). No claim for unrestricted difference spaces is made.
 
-The previous quadratic-ratio obstruction holds for every q and [the ternary quartic-ratio census](quartic-dual-agent53.md) is complete. Thus ternary m=8 remains open only in the full-degree-eight branch with difference space not invariant under F_9. All m>=9 remain positive for q=3; m<=7 negative. Nonternary quartic and full-degree cases remain open.
+The previous quadratic-ratio obstruction holds for every q and [the ternary quartic-ratio census](quartic-dual-agent53.md) is complete. The remaining full-degree-eight branch is now excluded without an invariance assumption by the [complete full-degree census](full-degree-sieve-agent53.md). For q=3 the exact spectrum is m>=9. Nonternary quartic and full-degree cases remain open.
 
 ## 1. Complete determinant-kernel pencil dichotomy
 

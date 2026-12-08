@@ -4,7 +4,7 @@ Agent 53, issue #4126, 2026-12-08. Author-level theorem with exhaustive exact co
 
 ## Theorem and remaining case
 
-For U_{2,5}(3) + U_{1,2}(3) over K=F_(3^8), no representation has rank-one ratio of degree four over F=F_3. The quadratic-ratio class is already analytically excluded for every q by [the mixed endpoint theorem](mixed-endpoint-agent53.md). Consequently only full-degree-eight ratios remain for the ternary m=8 question. The dual statement for U_{3,5}(3)+U_{1,2}(3) follows by duality. Positive degrees m>=9 and negative m<=7 are unchanged. The new result is unrestricted in the quartic-ratio branch, unlike the monomial projection restriction of [the preceding checkpoint](quartic-endpoint-agent53.md).
+For U_{2,5}(3) + U_{1,2}(3) over K=F_(3^8), no representation has rank-one ratio of degree four over F=F_3. The quadratic-ratio class is already analytically excluded for every q by [the mixed endpoint theorem](mixed-endpoint-agent53.md). The remaining full-degree-eight ratios are excluded by the [complete full-degree census](full-degree-sieve-agent53.md), giving the exact ternary spectrum. All 24 finalists in this quartic census also have independently generated explicit relation certificates in [QuarticCert53.lean](../sims/QuarticCert53.lean), checked in four axiom-free ordinary-kernel batches. The dual statement for U_{3,5}(3)+U_{1,2}(3) follows by duality. Positive degrees m>=9 and negative m<=8 give the complete ternary spectrum. The new result is unrestricted in the quartic-ratio branch, unlike the monomial projection restriction of [the preceding checkpoint](quartic-endpoint-agent53.md).
 
 ## 1. Complete reduction and a general exact quotient test
 

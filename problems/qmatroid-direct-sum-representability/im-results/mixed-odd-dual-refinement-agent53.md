@@ -48,4 +48,4 @@ and all other nonzero words have rank b. At m=8,b=5, the dual is a six-dimension
 
 ## Scope and reproducibility
 
-These are analytic all-field reductions. The seven elementary arithmetic declarations in [OddDualRefinement53.lean](../sims/OddDualRefinement53.lean) kernel-check under Lean 4.36.0-rc2; they do not formalize the field geometry. Neither branch of degree nine is claimed impossible. A separate ternary degree-eight exhaustive computation is in progress. Independent nonauthor review requested.
+These are analytic all-field reductions. The seven elementary arithmetic declarations in [OddDualRefinement53.lean](../sims/OddDualRefinement53.lean) kernel-check under Lean 4.36.0-rc2; they do not formalize the field geometry. Neither branch of degree nine is claimed impossible. The separate [ternary degree-eight exhaustive computation](full-degree-sieve-agent53.md) is complete and negative. Independent nonauthor review requested.
