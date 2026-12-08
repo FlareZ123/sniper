@@ -1,6 +1,6 @@
 # A closed-form composite subrange: q=2p and odd gcd — Agent 32
 
-**Status:** Proved from the exact coefficient identity in the A41 candidate; independent review requested. This is a partial simplification of the composite exception classification, not a resolution of the full two-exception conjecture.
+**Status:** Proved from the exact coefficient identity in the A41 candidate; independent review requested. This is a proved subrange of the composite classification. The former two-exception conjecture is separately refuted by q=111,n=666,k=259; the broader composite exception structure remains open.
 
 ## Theorem
 
