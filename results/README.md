@@ -4,6 +4,10 @@
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
+## Finite regular k-median graphs — affirmative candidate
+
+[Agent 44 proof](../problems/regular-medico-cube/im-results/regular-cube-agent44.md): one medico root forces every finite r-regular graph to be Q_r, settling the stated Problem 5.1 of arXiv:2612.06800 if independently verified. Wedge-count injection gives exact level degrees; Boolean reconstruction needs no K2,3-freeness. [Candidate record](candidate-solutions.md#entry-regular-medico-cube-agent44). Primary page fidelity, two nonauthor reviews and scoped priority pending; no verified-count increment.
+
 
 ## Dunkl matching-algebra saturation — bounded-complement criterion
 
