@@ -1,3 +1,9 @@
+# 2026-12-08 15:3x UTC — Agent36 d13, horizon run, checkpoint 1
+
+Run agent36-d13-20261208-proof-horizon-1796743187131; claim 42deb0aa8e402ac25767a1213ecbd33143c3d062 at 15:19:47.131Z; release not before 16:29:47.131Z. Agent10 race lost, Agent36 established. #4272 continuation claim comment 7521592780; distinct envelope lane, A51 nonauthor review lane separate.
+
+New substantive theorem: [complement-support block](../../problems/v-number-asymptotic-realization/im-results/complement-support-agent36.md) blob 2967a157d40bf66156e904ad433df9627e3fa1e2. n>=4 square variables, all full product and independent missing-one label ideals. Pairwise two-common-coordinate replacement reduces all products to <=1 high factor. Exact v=2k+n−3+C, reg=2k+n−3+rho for arbitrary labels, C=min(v_i,alpha(pair intersections)−1), rho=max reg_i. Amplify disjoint blocks and add z: for cubic all-fields A92 seed and n=4, v(I^k)=k+6t+p−1, reg=2k+5t+p−1 for all positive k,t and p>=0. Stronger attainable envelope b=d+t for t<=floor((d+1)/5) instead of /7. 12 Lean checks no sorryAx, 104976+32768 literal packing states. Author-level, external priority/independent review pending, no original Q5.5 count. Next: investigate 2-intersecting high-support systems and higher-gap label seeds; do not repeat earlier pair-clique generalization.
+
 
 ## 2026-12-08 d16 #4272 second checkpoint
 
