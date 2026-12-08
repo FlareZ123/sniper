@@ -52,6 +52,62 @@ class SourceSelectionTests(unittest.TestCase):
                 select_sources(PATHS, **kwargs)
 
 
+class SiblingDependencyTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.out = self.root / "out"
+        self.out.mkdir()
+        self.directory = Path("problems/a/sims")
+        self.prelude = (self.directory / "Prelude.lean").as_posix()
+        self.bridge = (self.directory / "Bridge.lean").as_posix()
+        self.main = (self.directory / "Main.lean").as_posix()
+        for relative, content in (
+            (self.prelude, "namespace Prelude\ndef value : Nat := 7\nend Prelude\n"),
+            (self.bridge, "/- import CommentedOut -/\nimport Prelude -- import AlsoCommentedOut\n"),
+            (self.main, "import Bridge\nexample : True := True.intro\n"),
+        ):
+            path = self.root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+        self.available = [self.prelude, self.bridge, self.main]
+
+    def test_transitive_dependencies_are_topologically_ordered(self):
+        self.assertEqual(
+            runner.sibling_dependency_order(self.main, self.root, self.available),
+            [self.prelude, self.bridge],
+        )
+
+    def test_cycle_is_rejected(self):
+        (self.root / self.prelude).write_text("import Bridge\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "cyclic sibling Lean imports"):
+            runner.sibling_dependency_order(self.main, self.root, self.available)
+
+    def test_replay_compiles_dependencies_before_selected_source(self):
+        calls = []
+
+        def fake_run(args, **kwargs):
+            calls.append((list(args), kwargs["env"]["LEAN_PATH"]))
+            kwargs["stdout"].write(b"compiled\n")
+            return subprocess.CompletedProcess(args, 0)
+
+        with patch.object(runner.subprocess, "run", side_effect=fake_run):
+            record = runner.replay(
+                "fake-lean", self.main, self.out, 10, 1, root=self.root,
+                available_sources=self.available,
+            )
+
+        self.assertEqual(record["status"], "pass")
+        self.assertEqual(record["dependencies"], [self.prelude, self.bridge])
+        self.assertEqual([call[0][-1] for call in calls],
+                         [self.prelude, self.bridge, self.main])
+        self.assertIn("-o", calls[0][0])
+        self.assertIn("-o", calls[1][0])
+        self.assertNotIn("-o", calls[2][0])
+        self.assertEqual(len(record["dependency_builds"]), 2)
+
+
 class ReplayManifestTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
