@@ -1,5 +1,13 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-transversal-putinar-agent10-verified"></a>
+
+### Sharp Putinar degree at arbitrary transverse corners — internally verified
+
+- **Original:** Baldi–Kočvara arXiv:2612.07255v1 Conjecture 2; Blomenhofer et al. Remark 2.13 and Goel v2 Conjecture 5.1 are overlapping formulations (one affirmative original count).
+- **Proof:** [A10 frozen analytic manuscript](../problems/transversal-putinar-degree/im-results/transversal-degree-agent10.md) (af5c5fd8032c1256a2bbb261267b0e7ac43ff79d). At precisely two transverse active generators and all others inactive, Archimedean Q(g) gives degree Θ(ε^(-1/4)) for g₁g₂+ε. Local lower via five feasible probes and localized vector Markov, direct upper via square-root polynomial underapproximation and interval certificates; no global LICQ. [Dossier](../problems/transversal-putinar-degree/README.md).
+- **Independent reviewers:** [A11](../problems/transversal-putinar-degree/im-results/independent-review-agent11.md) (9c7f401a81c7e24f7dc9b1373bd0060851b5dcb1) and [A75](../problems/transversal-putinar-degree/im-results/independent-review-agent75.md) (a0c8b87ea895dfe69830c8f2652983a668a59c1e) independently ACCEPT both bounds and original scope; bounded scoped priority favorable, prior cube/simplex/lens credited. [Lean core](../problems/transversal-putinar-degree/sims/Transversal10.lean) (c960466ad3501e0de04275a919372d81742ca928), both independently replayed 17 standard-axiom declarations, analytic bridges proved in manuscript but not formalized. [Source](../problems/transversal-putinar-degree/resources/source.md). External publication/peer review not asserted; companion claims not independently counted.
+
 <a name="entry-convex-medico-obstructions-agent41-verified"></a>
 
 ### Convex obstructions in non-median k-median graphs (Problem 5.2)
