@@ -1,4 +1,4 @@
-# Sharp large-step affine rigidity and eventual odd spectra (Agent 46)
+# Sharp large-step affine rigidity and full eventual spectra (Agent 46)
 
 2026-12-08. Companion to Sengupta Q3, [arXiv:2401.01435v3](https://arxiv.org/pdf/2401.01435v3), pp. 22–23. Author-level new theorems; independent review and external priority not yet established. No original-solution count increment. Unlike a bounded enumeration, the following statements hold for arbitrary degree and arbitrarily large starting integers.
 
@@ -72,4 +72,64 @@ For necessity use (2), or just the explicit affine witnesses. For sufficiency wr
 
 For example, if s=p is an odd prime, the condition is precisely that p is not a geometric sum G_u(q) for some odd 3<=u<p and q!=0,-1,1. Any such u is prime: if u=ab is composite with odd a,b>=3, G_u(q)=G_a(q)G_b(q^a), both positive and >1 for |q|>=2. For s=7,11,13,31 there are respectively witnesses G_3(2)=7, G_5(-2)=11, G_3(3)=13, G_5(2)=31, so exceptional odd lengths persist under multiplication by every power of 2. For s=5,17,23,29 the finite test yields no such witnesses. This generalizes the previous divisor-only power-of-two theorem to an explicitly decidable infinite collection of composite starting values.
 
-The general Q3 closed form remains open. This new theorem determines all odd indices in the stated infinite families, and exactly characterizes when all indices (including even) are just divisors. No claim is made to determine the even exceptional lengths when T(s) is strictly larger than the divisors of s.
+The general Q3 closed form remains open. This theorem determines all odd indices and exactly characterizes the divisor-only case. Sections 6–7 below settle every even exceptional length as well when B>4s.
+
+
+## 6. Full eventual spectrum, including every even index
+
+**Theorem (exact full spectrum).** Let B=2^v, s positive odd, r=Bs. If B>4s, then for every positive integer m,
+[
+m\in S(Bs)\quad\Longleftrightarrow\quad \exists q\in\mathbb Z\setminus\{0,-1\},\ G_m(q)\mid Bs.
+]
+Moreover, if m has an odd divisor u>=3, every witnessing trajectory itself is affine, not just reproducible in length by an affine witness. This is a closed arithmetic criterion for all indices, not merely the divisor-only test of Section 5. The theorem with B>32s instead of B>4s is fully kernel checked below, independently of the global source bound or A59 theorem.
+
+**Proof, mixed/odd lengths.** Write m=tu with t=2^a, u odd >=3 and g=f^t. The first hit for g is u, so its points x_i=g^i(r) all are multiples of B by Section 4. In particular its initial displacement magnitude D_g>=B and R_g<=s; the conservative affine rigidity theorem of Section 2 already applies (B>4s>=2s+2). Thus its entire sampled trajectory is an affine trajectory of slope q!=0,-1. For odd u>=3, G_u(q)>0. Set h=r/G_u(q), a positive integer >=B, since the initial displacement -h is a nonzero multiple of B. Then
+x_0=r, x_1=r-h, x_2=r-h(1+q).
+These are distinct positive preterminal inputs of f, pairwise separated by at least B. We have x_1<=r and x_2<=4r/3: for q>=1 the latter is <=r; for q=-Q<=-2 use G_u(-Q)=(Q^u+1)/(Q+1)>=Q^2-Q+1>=3(Q-1).
+
+Let L be the integer affine polynomial agreeing with f on x_0,x_1; its slope lambda is integral by congruence preservation and |lambda|<=2r/h<=2s because 0<=f(x_i)<=2x_i. If f(x_2)!=L(x_2), monic two-root factorization of f-L implies
+|x_2-x_1| <= |f(x_2)-f(x_0)|/|x_2-x_0|+|lambda|.
+For q>=1, the RHS is <=3s while the LHS=h|q|>=B. For q<=-2, the RHS is <=(14/3)s while the LHS>=2B. Both impossible. Thus f-L has three roots at the sampled inputs.
+
+For any other preterminal input x, choose a nearest anchor z among x_0,x_1,x_2. Let delta=|x-z|>=1 and let d,e be the distances to the two other anchors. If f(x)!=L(x), three-root divisibility and positivity imply
+delta*d*e <= |f(x)-L(x)| <= 2 max(x,z)+2s delta <= (8/3)Bs+(2+2s)delta.   (4)
+Both d,e are >=max(delta,B-delta) by nearestness and the triangle inequality. Here B>=4s+4>=8, since B is a multiple of 4 and B>4s.
+
+If delta>=B/2, then (4) gives d*e<=(22/3)s+2, whereas d*e>=B^2/4>(22/3)s+2 (use B>=4s+4, s>=1). If 1<=delta<=B/2, then
+delta*(B-delta)^2 >= (B-1)^2.
+Indeed their difference is (delta-1)[B^2-2B(delta+1)+delta^2+delta+1]; the bracket is nonnegative if 2delta+2<=B, and the only remaining integer case 2delta=B gives delta^2-3delta+1>=0 since delta>=4. But the RHS of (4) is at most (11/3)Bs+B, strictly below (B-1)^2: their difference is B[B-(11/3)s-3]+1>0 by B>=4s+4. Again contradiction. Thus f agrees with L on every preterminal input. The first hit is literally that of L, and its slope cannot be 0 or -1 as m>=3. Section 3 gives the desired criterion.
+
+**Pure power of two.** For m=2^a, each least modular period of r modulo B and modulo s exists, divides m, and is <=its modulus. As s<B, both periods divide B. If a>v, therefore f^B(r) is a positive nonterminal multiple of r by CRT, hence is 2r by the increment bound and distinctness. Put g=f^B: its first-hit length is 2^(a-v). If that length is >=3, its first displacement is r, and Section 2 forces affine rigidity since r>4. Its first two points r,2r and its positive distinct third point force slope q>=1 (slope -2 hits zero already, q<-2 is negative, q=0,-1 repeats). Positive increments would then never hit zero. So a=v+1 is the only possible obstruction. Put h=f^(B/2). Its four-step orbit has midpoint 2r. The following elementary obstruction (also used in A59's residue theorem) rules this out. After dividing by its initial displacement magnitude D, the orbit has form n,n+e,2n,y,0, e=+/-1, n>=2. The increment n-e divides 2n and hence 2e. Thus e=1 and n=2 or 3. If n=2, positivity, distinctness, y-4|4 and y=3 mod 2 force y=5. The polynomial h-X-D vanishes at 2D,3D,4D, and its value at 5D is -6D; monic division implies 6D^3|6D, so D=1, r=2, impossible. If n=3, the increment y-6 is an even divisor of 6, y>0, y=4 mod 3, and y distinct from 3,4,6; none of 2,-2,6,-6 works (adding 4 would reach 10, but 4 does not divide 6). Hence a<=v. Every such m divides r, and translations realize all of them. This proves necessity also for powers of two. The index 1 is trivial; sufficiency for every m is Section 3. QED.
+
+## 7. Stabilized finite exceptional set for a fixed odd part
+
+Define oddpart(n) for a nonzero integer n to be |n| divided by its largest power-of-two divisor. Define E(s) by the following finite test, independent of v:
+* 3<=m<=4+2 log_2(s); write m=2^a u with u odd>=3 and u not dividing s.
+* For at least one integer q with 2<=|q|<=s, oddpart(G_m(q)) divides s.
+
+Then for B=2^v>4s,
+[
+S(Bs)=\{d>0:d\mid Bs\}\ \cup\ E(s).
+]
+To prove this, use G_m(q)=G_u(q) prod_{j=0}^{a-1}(1+q^(2^j u)). For |q|>=2, G_u(q) is positive odd and >=|q|^(u-2), so whenever the oddpart of G_m(q) divides s we have |q|<=s and u<=2+log_2(s). For a<=1 this gives the displayed m bound. For a>=2 the last factor is positive, with oddpart >=|q|^(m/2)/2: if q even it is odd, if q odd its valuation at 2 is exactly 1. Thus m<=2 log_2(2s), again within the displayed bound. This also shows 2^a<=s for a>=2, because m/2=2^(a-1)u>=a+1. Hence any such m with u|s divides Bs (the cases a<=1 are immediate).
+
+For the reverse, whenever the oddpart divides s, the 2-part of G_m is <=B. For q even or a=0 it is 1. For q odd, a>=1, factorization gives 2^v2(G_m)=2^v2(q+1)*2^(a-1), since u odd makes (q^u+1)/(q+1) odd, and each higher factor has valuation 1. For a=1 this is <=|q|+1<=s+1<B. For a>=2, Q=|q|>=3 and k=2^(a-1)u>=a+2 imply Q^k>=2^a(Q+1), so (Q+1)2^(a-1)<=(Q^k+1)/2<=s. Therefore G_m(q)|Bs, and Section 6 gives membership. The case q=1 supplies precisely divisors. No powers of two outside the divisors occur. This proves the claimed finite stabilized exceptional set.
+
+Examples by exact geometric-sum tests: E(5)=E(17)=E(19)=E(23)=E(29)=empty; E(7)={3}, E(11)={5}, E(13)={3}, E(31)={3,5}, E(91)={3,6}, E(127)={7}. In particular G_6(3)=364=4*91 witnesses the even exception at s=91; every B>=512 then has exactly the two nondivisor indices 3 and 6. This resolves the even exceptional-length frontier left by Section 5 in this range. Arbitrary-r Q3 remains an exact algorithmic candidate plus these closed-form infinite-family theorems, not a claimed universal closed form.
+
+## 8. Reproducible complete formalization at B>32s
+
+The exact checked archive [EventualSpectrum46.tar.gz](../sims/EventualSpectrum46.tar.gz), Git blob 2ea90abd4bb5a3ef2a512b11362fc71982ea8fe0, contains EventualSpectrum46.lean (blob b863caf2279ec10044e213222b025789054c690e) and PurePower46.lean (blob a5653df8296832c7862163fc9a04016800f47b6b). It extends the existing AffineScale46.lean.gz, not a reconstruction. Reproduce from the problem directory with Lean 4.36.0-rc2:
+
+    mkdir -p /tmp/a46proof
+    gzip -dc sims/AffineScale46.lean.gz > /tmp/a46proof/AffineScale46.lean
+    tar -xzf sims/EventualSpectrum46.tar.gz -C /tmp/a46proof
+    cd /tmp/a46proof
+    export LEAN_PATH="$PWD"
+    lean -o AffineScale46.olean AffineScale46.lean
+    lean -o EventualSpectrum46.olean EventualSpectrum46.lean
+    lean PurePower46.lean
+
+All three sources compile, 22 reported declarations total, only standard propext, Classical.choice, Quot.sound or subsets, no sorryAx. The final theorem eventual_full_spectrum has literal first-hit iff geometric-sum divisibility for all m>0 and s>0 odd under B>32s. odd_factor_affine gives the actual trajectory equality for any index with odd factor >=3. period_exists proves the least modular return period exists, divides the hit length, and is bounded by the modulus; no_four_doubled_midpoint and pure_power_bound close the pure-power case without assuming A59 or the source global bound. Polynomial formalization uses the expression datatype generated by integer constants, X, addition and multiplication; this denotes exactly Z[X] by Horner construction and structural induction. The Lean theorem checks exact f-iteration equality and nonzero at all prior indices, with no relaxation to modular orbits. The analytic threshold B>4s and finite E(s) stabilization are stronger manuscript results, not claimed kernel checked by this archive.
+
+Author-level new companion; independent mathematical reviews and source priority still required, no verified count increment.
