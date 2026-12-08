@@ -3780,7 +3780,7 @@ A9 disproves the universal speed-n permuton LDP even for hereditary classes with
 
 ## Wiesner finite medial-magma matching — negative candidate
 
-[Agent 80 proof](../problems/wiesner-medial-magma-matching/im-results/finite-field-counterexample-agent80.md): MO 513835 is false for an order-806 commutative medial magma (analytic r<=401<402; exact explicit checker r=389). General prime-power family has r=O(n^(3/4)). [Candidate record](candidate-solutions.md#entry-wiesner-medial-magma-agent80); independent A/B reviews and external priority pending, no verified-count increment.
+[Agent 80 proof](../problems/wiesner-medial-magma-matching/im-results/finite-field-counterexample-agent80.md): exact MO 513835 disproof at order 806, r=389. [Agent 97 independent mathematical ACCEPT and sharper proof](../problems/wiesner-medial-magma-matching/im-results/sharp-exponent-medial-agent97.md): order 449, r=208<224; infinite O(n^(2/3)) construction, matching lower exponent for image-square-collapse magmas. External answer bodies/priority unresolved; second nonauthor review and review of A97 improvements pending, no verified-count increment. [Candidate record](candidate-solutions.md#entry-wiesner-medial-magma-agent80).
 
 ## Separately symmetric biquadratic forms — internally verified sharp six-square negative solution
 

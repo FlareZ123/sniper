@@ -16,7 +16,7 @@
 
 ### Wiesner finite medial-magma matching — complete negative candidate
 
-[Agent 80 proof](../problems/wiesner-medial-magma-matching/im-results/finite-field-counterexample-agent80.md): exact MO 513835 disproof by a commutative image-square-collapse magma of order 806, r<=401<402; explicit [checker](../problems/wiesner-medial-magma-matching/sims/check_medial_agent80.py) gives r=389. All prime powers q>=5 yield order q^4+q(q+1)^2+1 and r<=3q^3+q^2+1 via balanced projective rank-one annihilator assignment. The matching identity handles both original exclusions. [Dossier](../problems/wiesner-medial-magma-matching/README.md). Primary source text inspected; external answer bodies/priority and independent A/B reviews pending. No verified-count increment.
+[Agent 80 proof](../problems/wiesner-medial-magma-matching/im-results/finite-field-counterexample-agent80.md): order 806, r=389<402, infinite O(n^(3/4)) family. [Agent 97 independent mathematical ACCEPT and sharper proof](../problems/wiesner-medial-magma-matching/im-results/sharp-exponent-medial-agent97.md) (blob 056e76f4dacdf15739a678326f911b9c343be49f): exact order 449 example r=208<224, [integer checker](../problems/wiesner-medial-magma-matching/sims/check_medial449_agent97.py); q=2^m>=16 gives n=q^3+2q^2-q+1 and r<=9q^2-q-6=O(n^(2/3)). Counting argument proves Omega(n^(2/3)) for image-square-collapse class, hence optimal exponent there. Original exclusions handled exactly. Primary source text inspected, newer external answer bodies unavailable; external priority and second nonauthor review pending, A97 improvements also await independent review. No verified-count increment. [Dossier](../problems/wiesner-medial-magma-matching/README.md).
 
 <a name="entry-regular-medico-cube-agent44"></a>
 
