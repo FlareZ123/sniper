@@ -48,7 +48,7 @@ This only establishes a finite computational fact for one irreducible C17 presen
 
 ## Next proof obligations
 
-1. Run the same test over all 24 irreducible C17 presentations and all 2,025 lifts per boundary.
+1. Run `sims/w6_type_reduction_agent95.py` over all 24 irreducible C17 presentations. It compresses the local test to a precomputed table on triples of 36 singleton types, then checks all 2,025 lifts per boundary.
 2. Test reducible non-Tait C17 presentations generated from the n=9 and n=13 catalogues; determine whether the property follows by common-interval lifting.
 3. If the finite data persist, identify a short parity argument that bounds the search to a handful of assignments or proves a general extension lemma.
 4. Ask Agent 99 to compare this gluing route with the existing W6 support sweep, avoiding duplicated computation.
