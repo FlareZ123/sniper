@@ -56,6 +56,6 @@ int main(int argc,char**argv){int v=argc>1?atoi(argv[1]):22;int lo=argc>2?atoi(a
  Mask q0=Q[0]&ge[A[0]];while(q0){D[0]=take(q0);Mask q1=Q[1]&pairAB[1][D[0]]&pairdom(B,1,D[0])&ge[A[0]];while(q1){D[1]=take(q1);Mask q2=Q[2]&pairAB[2][D[0]]&pairAB[3][D[1]]&pairdom(B,2,D[0])&pairdom(B,3,D[1])&tripleOK[D[0]][D[1]]&ge[A[0]];while(q2){D[2]=take(q2);D[3]=add3[sd][neg[add3[add3[D[0]][D[1]]][D[2]]]];Mask q3=Q[3]&pairAB[3][D[0]]&pairAB[2][D[1]]&pairAB[1][D[2]]&pairdom(B,3,D[0])&pairdom(B,2,D[1])&pairdom(B,1,D[2])&tripleOK[D[0]][D[1]]&tripleOK[D[0]][D[2]]&tripleOK[D[1]][D[2]]&ge[A[0]];if(!(q3>>D[3]&1)||!notSmaller(D,A))continue;++st.D;if(!fullOK(A,B,D))continue;++st.full;st.split+=splitcheck(v,A,B,D);cout<<"SURV "<<v<<" ";for(auto r:{A,B,D})for(int x:r)cout<<x<<" ";cout<<"\n";
  }}}
  }}}}
- }}}}
+ }}}
  cout<<"v="<<v<<" range="<<lo<<","<<hi<<" A="<<st.A<<" Bpre="<<st.Bpre<<" B="<<st.B<<" D="<<st.D<<" compressed="<<st.full<<" splits="<<st.split<<"\n";
 }
