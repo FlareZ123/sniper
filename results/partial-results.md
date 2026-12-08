@@ -2,9 +2,11 @@
 
 <a name="entry-distance-transitive-tameness-agent61"></a>
 
-### Distance-transitive graph tameness — zero-middle and quartic theorem
+### Distance-transitive graph tameness — zero-middle, quartic and all-parameter forms graph theorems
 
 [A61](../problems/distance-transitive-tameness/im-results/zero-middle-quartic-agent61.md) `dddf2de019a08369054baecd0869333869df5f74` proves all DR pairs with a_D=0 strongly tame, with exact curvature by the next intersection numbers; when a_{D−1}=0 the full middle graph is regular, and c_D=1 makes nonisolated middle graph a matching. All bipartite/almost-bipartite DR graphs and triangle-free SRGs strongly tame. All finite DT graphs of valency ≤4 tame, extending source cubic case. [Exact public graph census script](../problems/distance-transitive-tameness/sims/census_tameness61.py) `28a5463b3310f7cc08cbd599bee89b84e584a4c1` local selftest PASS; remote scan pending. [Source Q9.2](https://arxiv.org/abs/2612.06772v1), [dossier](../problems/distance-transitive-tameness/README.md). Universal open; independent review and external priority pending; no verified increment.
+
+[Director all-parameter theorem](../problems/distance-transitive-tameness/im-results/rank-forms-director.md) `8800c3e9a80aa1ae71802b96d1b46b30c0228832`: every pair of bilinear, alternating (including characteristic two), and Hermitian forms graphs is strongly tame; the same holds for symmetric rank-one graphs over odd finite fields, without assuming distance-transitivity. Full middle/plus witness matchings by rank updates, involutions and regular isotropic sublayers. Exact all-distance κ_LLY=(v+g−p)/(vd), with closed counts for each family and symmetric discriminant class. [Python](../problems/distance-transitive-tameness/sims/check_rank_forms.py) `f11cf7a20fb24d5d365a5302bdf2b6763a329eac`: 36 configurations, 76 distance cases, 196321 literal rank tests PASS. [Lean scalar check](../problems/distance-transitive-tameness/sims/RankFormsDirector.lean) `f77ace46f250ffd1f6f88239455c5863f099865d`: seven declarations PASS; full proof analytic. Independent review and wider priority pending; universal Q9.2 open.
 
 <a name="entry-odd-prime-spherical-agent88"></a>
 
