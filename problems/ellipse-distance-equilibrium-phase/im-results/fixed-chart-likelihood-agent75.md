@@ -1,20 +1,14 @@
-# Fixed ordinary-angle charts, centered obstacle residuals, and new certified likelihood-ratio slabs
+# Fixed ordinary-angle charts, centered obstacle residuals, and the global likelihood-ratio bridge
 
-Agent 75, 8 December 2026; #4030. **Conditional author-level companion theorem** (independent review and external priority not yet assessed). Does not change the original-problem count. The conditional inputs are the all-aspect two-tip topology, obstacle equation, analytic dependence/strict support contraction and positivity in A84/A90. The point of this construction is new sign coverage, not another proof of the already verified phase theorem.
+Agent 75, 8 December 2026; #4030. **Conditional author-level companion, rigorous partial cover pending completion of the global replay** (independent review and external priority not yet assessed). Does not change the original-problem count. The conditional inputs are the all-aspect two-tip topology, obstacle equation, analytic dependence/strict support contraction and positivity in A84/A90. The point of this construction is new sign coverage, not another proof of the already verified phase theorem.
 
-## Statement (initial checkpoint)
+## Statement and corrected checkpoint
 
-Write `ell=a^(-2)`, where `a>1` is the major/minor semiaxis ratio. Let `f_a(t)` denote the folded ordinary-angle probability density of the Euclidean-distance energy maximizer, on the positive half of a major-tip arc, `0<t<beta(a)`. For every pair of distinct aspects whose inverse squares lie in any one of the following **closed parameter intervals**, the strict ordinary-angle likelihood-ratio order holds on the common active support:
+Write `ell=a^(-2)`, where `a>1` is the major/minor semiaxis ratio. Let `f_a(t)` denote the folded ordinary-angle probability density of the Euclidean-distance energy maximizer, on the positive half of a major-tip arc, `0<t<beta(a)`. For every pair of distinct aspects whose inverse squares lie in one connected component of a certified parameter cover below, the strict ordinary-angle likelihood-ratio order holds on the common active support: for `a2>a1`, the ratio `f_(a2)(t)/f_(a1)(t)` decreases strictly on `0<t<beta(a2)` (and vanishes beyond the smaller support, where the denominator is positive). This does not assert an interior density-equality crossing; the unique sign change may occur by a jump at the cutoff.
 
-- `[255/8192, 1/32]`;
-- `[255/4096, 1/16]`;
-- `[765/8192, 3/32]`;
-- `[4599/32768, 9/64]`;
-- `[129542/1048576, 1/8]`.
+The corrected sources have already certified the closed parameter intervals `[0,9/512]` (interpreted as positive finite inverse squares) and `[4845/32768,19/128]` on their supercritical portions. The latter crosses the exact threshold and thus establishes an explicit overlap with the subcritical order. The entire intermediate cover is still in replay; no uncompleted slab is represented as accepted.
 
-In particular, for `a2>a1` in one interval, `f_(a2)(t)/f_(a1)(t)` decreases strictly on `0<t<beta(a2)` (and vanishes beyond the smaller support, where the denominator is positive). This is a continuum statement, not a sampled numerical sign assertion. It extends A84's terminal theorem `ell<=1/2048` and isolated `[132/2048,133/2048]` slab into several previously uncertified intermediate ranges. The global intermediate bridge, and its overlap with A84's nonexplicit threshold neighborhood, are not yet established. The final support edge can jump, so an interior density-equality crossing is not claimed.
-
-The proof below introduces three complementary improvements: a fixed ordinary-angle coordinate eliminating cancellation of third spatial derivatives from the interior sign, a second-order parameter-centered residual for the moving-cutoff obstacle and its sensitivity, and an active-side anchored determinant estimate at the moving edge. The exact local checker is [ellipse_likelihood75_centered.cpp](../sims/ellipse_likelihood75_centered.cpp), Git blob `ba52ca3a509252fd39c14d6be50752139e23d3ea`.
+**Correction to initial checkpoint `95a87b0bfe0d807a535c452a76f7ed88bbb7f889`.** The previous source sometimes multiplied a sum of a nonnegative residual mass and a signed pointwise residual enclosure by a single interval kernel. A signed total mass is not sufficient for variable-weight integration. In every derivative and sensitivity enclosure the corrected checkers now separately bound the nonnegative remainder, signed pointwise correction, signed-mask mismatch, and pointwise sensitivity error. Their sum is taken only after multiplication by the appropriate kernel enclosure. Earlier acceptances are not used in the corrected cover. The analytical residual decompositions remain unchanged. The new sources are [fixed chart](../sims/ellipse_likelihood75_centered.cpp) `835b907bac4b0f693f26d472ca537b4cce9f646c`, [aspect family](../sims/ellipse_likelihood75_family.cpp) `0e9a541602aa5b959a25380c0362f61c28343317`, and [minor-axis certificate](../sims/ellipse_likelihood75_minor.cpp) `7aa3860d24302f1f70ff4a7e8e83de54922d93cb`.
 
 ## Inputs and notation
 
@@ -107,7 +101,7 @@ For affine p,q on source cells, the masses and first centered moments of F0=p_+ 
 
     int v h0 in v(y0)m0+s m1+[-1,1]*(sup|J-s|)*h*M0/2.
 
-This is the fundamental theorem of calculus after subtracting the affine approximation to v. A simpler range-times-mass bound is also used and intersected; signed masses are handled with absolute-mass error (never multiply a signed total mass by an interval kernel as though the integrand had a constant sign). The diagonal-containing source cell instead uses both regular one-sided derivative ranges. At target nodes the source cells are wholly on one side of the diagonal.
+This is the fundamental theorem of calculus after subtracting the affine approximation to v. A simpler range-times-mass bound is also used and intersected; signed masses are handled with absolute-mass error (never multiply a signed total mass by an interval kernel as though the integrand had a constant sign). In the residual terms the nonnegative r has mass in [0,R], so its weighted integral lies in K_box*[0,R]. The signed d has a pointwise enclosure D, so its weighted integral lies in h*K_box*D. **Add these two integral enclosures separately**, rather than multiplying K_box by their summed masses. Likewise bound the signed mask mismatch by its L1 mass, then add the separately bounded pointwise masked sensitivity error. When both true and center sources are identically inactive, their combined correction is identically zero; setting both correction enclosures to zero in that case is an exact simplification of the total integrand. The diagonal-containing source cell instead uses both regular one-sided derivative ranges. At target nodes the source cells are wholly on one side of the diagonal.
 
 At the center parameter, evaluate R0,R1 at all target nodes by this quadrature. Inside a target cell their piecewise-affine proposal components have zero second derivative, and the interpolation error from these nodes is bounded by h^2 sup|R''|/8. This follows by the usual linear-interpolation remainder and is also valid for C^1 functions with a.e. bounded second derivative (integrate the Green kernel); R1 has this regularity even at the masked center cutoff. Include the exact diagonal cusp term below when bounding those second derivatives. This yields the entire-cell R0,R1 required by (1),(2). The solver uses 24 interval intersections for each error; convergence is not an assumption.
 
@@ -154,21 +148,121 @@ The important new edge step uses a **certified active anchor** x0 at a mesh node
 
 Enclose N_x only for the active portion of each traversed subcell. If the subcell is entirely traversed for all targets, multiply by its full length; otherwise multiply its interval hull with zero by the full length. This gives a valid lower and upper bound independent of where the cutoff falls. It is not necessary to certify a potentially inactive midpoint as active or analytically continue a derivative through the edge. Intersect with the direct determinant interval. A certified inactive cell and every cell after it can be skipped because the positive set is a prefix. A failed bound never proves a counterexample.
 
-## Reproduction of the initial checkpoint
+## A two-parameter chart that includes the parabolic limit
 
-Compile:
+The fixed-chart method alone requires multiplicative subdivision as ell approaches zero. The following independent family of charts allows absolute dyadic slabs, including a slab whose lower endpoint is zero. At each base parameter H>0 define
 
-    g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math -frounding-math ellipse_likelihood75_centered.cpp -o lr75
+    ell = H lambda, C = (25/4)H,
+    R = (25/4)/lambda, M = (25/4) H^2 lambda,
+    sqrt(M) = (5/2)H sqrt(lambda).
 
-Accepted direct commands (H, n, lambda_lo, lambda_hi, tipCells, maxdepth):
+The chart is fixed when differentiating in lambda; H is a separate direction that changes the chart itself. At lambda=1, C=25H/4 and z=(5/2)x. The strict support bound z<5/2 applies whenever H<=33/256; continuity of the strict bound gives a local lambda-neighborhood of each positive H at fixed chart. Thus W=partial_lambda P(H,1) differentiates in the original angle, and W_x and W_xx give the same determinant N as above. The radical formulas are smooth functions of H at H=0 because sqrt(M) is replaced by the explicit linear-in-H formula, rather than differentiated as a radical at zero. No finite ellipse or equilibrium at H=0 is needed: interval enclosures over a closed slab containing zero apply to its strictly positive H.
 
-    ./lr75 0.03125 256 0.99609375 1 4 2
-    ./lr75 0.0625 256 0.99609375 1 4 2
-    ./lr75 0.09375 256 0.99609375 1 4 2
-    ./lr75 0.140625 256 0.998046875 1 4 2
+For clarity distinguish the two sensitivities. Let Hc be the exact floating-point center of an H slab, delta=H-Hc; p,v,q are independent piecewise-affine numerical proposals for P, partial_H P at lambda=1, and W=partial_lambda P at lambda=1 at Hc, respectively. Define
 
-All four PASS. The minimum reported interior lower bounds respectively are 0.0004025786, 0.00027032026, 0.00016719668, 0.000042794821. These printed values are rounded summaries of strict positive interval endpoint comparisons, not standalone bounds. The adaptive driver [ellipse_likelihood75_cover.py](../sims/ellipse_likelihood75_cover.py) also accepted the first three adjacent intervals descending from 1/8, with endpoints (units of 2^-20) 131072,130560,130050,129542. Their union is the fifth interval in the theorem. Further coverage is being investigated; no uncompleted slab is represented as accepted.
+    F0=p_+, uH=chi0 v, uW=chi0 q,
+    r=(p+delta v)_+-F0-delta uH, e=P-p-delta v,
+    d=(p+delta v+e)_+-(p+delta v)_+,
+    F=F0+delta uH+r+d, U=uW+m+chi(W-q),
+    m=(chi-chi0)q.
 
-## Scope and next work
+All localization and positivity estimates for r,d,m are as above, with delta v in the positive-part expansion. The P residual (1) holds with H in place of lambda and uH in place of u0. Its center first derivative is g_H-K_H F0-K uH-v. The W residual has a different first-order term:
 
-This supplies a new validated sign method and intermediate continuum slices. It does not certify the entire compact intermediate range, the threshold degeneracy at the minor axis, or any result in an interval not covered by an accepted slab. The major-tip and moving support edge arguments are analytic; the remaining interior positivity tests are validated computation. Independent verification of the full conditional framework and this new checker is welcome. No additional original solution is counted.
+    RW = (g_lambda-K_lambda F0-K uW-q)|_(Hc,1),
+    Z = g_(H lambda)-K_(H lambda)F0-K_lambda uH-K_H uW,
+    W-q in RW + delta Z - K_lambda r - K_lambda d
+                      - K m - K(chi(W-q)).                (3)
+
+Here Z is an interval enclosure over the H slab, with lambda=1. Equation (3) follows by the mean-value theorem on g_lambda-K_lambda F0 and K uW, and the exact delta K_lambda uH term; each of the three derivatives in Z can be bounded independently. In particular it does not differentiate the cutoff indicator in H. The W error is bounded by the same contraction and 24 cellwise intersections. The center residual RW is enclosed by nodal values and the exact cusp-corrected spatial second derivative as above.
+
+For spatial derivatives of order j, apply the same P expansion with regular kernel derivatives, and use (3) with regular j-th spatial derivatives, without the proposal -q term when bounding W_j itself. Include the same cusp terms with W always the lambda sensitivity. The family code uses three center proposals and jets carrying H,H or lambda,H directions; its quadrature jets instead carry H,y or lambda,y directions. Every accepted H slab is therefore an actual interval certificate of the original-angle mixed derivative for every positive H in the slab, not a limit interpolation.
+
+## The minor-axis normalization at the transition
+
+The full ordinary chart C=1 reaches the minor axis x=1. A direct determinant loses its margin near the phase transition because density and its spatial derivative can vanish there. The change
+
+    r=(1-x)/(1+x)=tan((pi/2-t)/2), x=(1-r)/(1+r)
+
+makes the required determinant have an explicit factor r. Use a fixed H0 and ell=H0 lambda as in the original fixed chart. Let k^+ denote the branch of k with |x-y| replaced by x-y everywhere, and write
+
+    B(r)=g(x(r))-int k^+(x(r),y) F(y)dy,
+    D(r)=partial_lambda B(r)
+        =g_lambda-int k^+_lambda F-int k^+ U.
+
+All integrals in these two definitions run over 0<=y<=1 in the original x-chart; r affects only the target. Define P0=1+r, Q0=1-r and E=sqrt((1-r^2)^2+4 ell r^2). Direct substitution in the radicals gives
+
+    g(x(r)) = [P0(ell P0^2+(2-ell)Q0^2)/sqrt(ell P0^2+Q0^2)
+               -Q0(ell Q0^2+(2-ell)P0^2)/sqrt(ell Q0^2+P0^2)]/(4E).
+
+For a source y put P1=1+y, Q1=1-y and
+
+    c=P1+Q1 r, d=Q1-P1 r, e=Q1+P1 r, f=P1-Q1 r.
+
+Then the full smooth branch is
+
+    k^+(x(r),y) = ell (1+r^2)^2/E [
+         f/(ell c^2+d^2)^(3/2) - c/(ell f^2+e^2)^(3/2)
+        +e/(ell d^2+c^2)^(3/2) - d/(ell e^2+f^2)^(3/2)].
+
+These are equivalent to the original formulas (the rationalized g identity can first be unrationalized). Under r -> -r, P0 and Q0 exchange, c and f exchange, d and e exchange, and E remains unchanged. Thus g and k^+ are odd in r; B,D are odd analytic functions in a neighborhood of r=0 and B''(0)=D''(0)=0. Unlike composing the ordinary chart with a rational map inside interval jets, these formulas have quadratic radical arguments and retain the useful derivative cancellation.
+
+For y>x, the actual kernel is k^+ - 2b(x,y)(y-x), where b is the positive coefficient of |x-y|. Transform this portion of the integral with v=(1-y)/(1+y). The exact Volterra correction, using F(v) and U(v) for compositions with x(v), is
+
+    P(r)=B(r)+int_0^r (r-v)L(r,v)F(v)dv,
+    W(r)=D(r)+int_0^r (r-v)[L_lambda(r,v)F(v)+L(r,v)U(v)]dv,
+    L(r,v)=8b(x(r),x(v))/((1+r)(1+v)^3)>=0.
+
+Indeed y-x=2(r-v)/((1+r)(1+v)) and |dy/dv|=2/(1+v)^2. In particular P(0)=W(0)=0. The regularity of P,W needed here follows also directly from these integral formulas (their first derivatives are continuous; second derivatives at the cutoff are interpreted from the active side).
+
+Let 0<=v<=r<=R, and define
+
+    A1=L+(r-v)L_r, A2=2L_r+(r-v)L_rr.
+
+Use B3,D3 interval enclosures of B''',D''' throughout [0,R], and center enclosures B1=B'(0), D1=D'(0). By oddness,
+
+    B''(r)/r in B3, D''(r)/r in D3,
+    B'(r) in B1+[0,R^2/2]*B3=:BP,
+    D'(r) in D1+[0,R^2/2]*D3=:DP.
+
+Write a1=sup|A1|, a1e=sup|partial_lambda A1| over the triangle, and d0=1-a1 R^2/2. If d0>0, the first derivative integral formulas imply
+
+    sup|P_r| <= MP := sup|BP|/d0,
+    sup|W_r| <= MW := (sup|DP|+a1e MP R^2/2)/d0,
+
+since 0<=F(v)<=MP v and |U(v)|<=MW v (P,W vanish at zero). Thus
+
+    P_r in PR := BP+[-1,1]*a1 MP R^2/2,
+    W_r in WR := DP+[-1,1]*(a1e MP+a1 MW)R^2/2.
+
+For r>0 on the active interval differentiate the Volterra integral again:
+
+    P_rr/r = B''/r+L(r,r) F(r)/r + (1/r)int_0^r A2 F,
+    W_rr/r = D''/r+L_lambda(r,r) F(r)/r+L(r,r) U(r)/r
+                         +(1/r)int_0^r (A2_lambda F+A2 U).
+
+The first diagonal contribution is nonnegative, so use [0,sup L*MP]. For the other diagonal/integral terms use F(v)/v in [0,MP], U(v)/v in [-MW,MW], and (1/r)int_0^r v dv=r/2<=R/2. If WR has positive lower bound then W(v)>=0 from W(0)=0 and U(v)/v in [0,MW]. This yields enclosures P2 and W2 for the two divided second derivatives. By the prior active density positivity P_r>=0, the required *normalized* determinant lies in
+
+    (W_r P_rr-P_r W_rr)/r in WR*P2 - [0,max(0,sup PR)]*W2.
+
+The sign is correct because r decreases with original angle and f_a(t)=(1+r^2)P_r. A positive lower bound proves the desired sign for every positive active r<=R, with no division by a vanishing density or r in the computation. The checker uses regular smooth-branch spatial derivative jets and the original center residual bounds to enclose B1,D1,B3,D3, then subrectangles of the Volterra triangle to enclose L and derivatives. It applies the standard active-side certificate outside the last minorCells mesh cells. The minor chart overlaps the ordinary chart at the exact mesh endpoint x=1-minorCells/n, and R is rounded up from (1-x)/(1+x).
+
+## Corrected continuum replay (in progress)
+
+Compile the three sources with
+
+    g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math -frounding-math SOURCE.cpp -o CHECKER
+
+The initial corrected family run uses n=256, tipCells=4, maxdepth=2, with exact dyadic arguments:
+
+    family 256 0x0.0p+0 0x1.0000000000000p-10 4 2
+    ... consecutive [i/1024,(i+1)/1024] slabs ...
+
+The first 18 complete slabs i=0,...,17 have passed, giving ell in (0,9/512]. Adaptive splitting and n=512 fallback are available for the remaining slabs. The following corrected full-angle check also passes:
+
+    minor 0x1.3000000000000p-3 256 0.99609375 1 4 2 16 32
+
+This is exactly ell in [4845/32768,19/128]. Its diagnostic lower bounds are 1.6671787e-6 for the ordinary-chart interior and 0.00471475 for the divided minor-axis determinant. They are summaries of interval endpoint comparisons, not standalone exact lower bounds. The known threshold a_* in (2.60011967505960,2.60011967505963) has inverse square strictly between these endpoints, so there is no nonexplicit threshold-neighborhood gap on this end. On a_* itself use the prior limiting density and subcritical theorem, not an assertion that the moving-edge derivative must exist there.
+
+## Scope
+
+All conclusions are conditional on the cited support topology, positive density and analytic sensitivities. The checked arithmetic plus the analytic argument yields continuum sign on accepted slabs. The full cover is in progress. No extra original-problem count, no external novelty claim, no independent acceptance yet. The initial checker was superseded by the corrected integral arithmetic above.

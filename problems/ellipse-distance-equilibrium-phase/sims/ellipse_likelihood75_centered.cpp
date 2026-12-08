@@ -146,7 +146,7 @@ Obstacle solve(int n,I lam){
   I len(0,h);if(pp0[j].l>amp||pp0[j].h<-amp)len=I(0);else if(P[j+1]!=P[j])len=meet(len,I(0,(I(2)*I(amp)*H/ab(I(P[j+1])-I(P[j]))).h));mismatch[j]=sym((I(mag(qrange[j]))*len).h);
  }
  double mx=0;
- for(int i=0;i<n;++i){I pert(0);for(int j=0;j<n;++j)pert=pert-B[i*n+j]*extra[j]-A[i*n+j]*mismatch[j];rw[i]=R1[i]+dl*(H2[i]-I(2)*H1u[i])+pert;mx=max(mx,mag(rw[i]));}
+ for(int i=0;i<n;++i){I pert(0);for(int j=0;j<n;++j)pert=pert-B[i*n+j]*rpos[j]-B[i*n+j]*(H*diff[j])-A[i*n+j]*mismatch[j];rw[i]=R1[i]+dl*(H2[i]-I(2)*H1u[i])+pert;mx=max(mx,mag(rw[i]));}
  double M=(I(mx)/(I(1)-I(rho))).h;for(int i=0;i<n;++i)errW[i]=sym(M);
  for(int it=0;it<24;++it){for(int j=0;j<n;++j)activeerr[j]=pre[j].h<0?I(0):pre[j].l>0?errW[j]:hull0(errW[j]);for(int i=0;i<n;++i){I q=rw[i];for(int j=0;j<n;++j)q=q-A[i*n+j]*(H*activeerr[j]);v[i]=meet(errW[i],q);}errW.swap(v);}
  for(int j=0;j<n;++j)activeerr[j]=pre[j].h<0?I(0):pre[j].l>0?errW[j]:hull0(errW[j]);
@@ -168,11 +168,11 @@ template<int N> Der deriv(const Obstacle&o,I X,I px,I wx,bool tight){
   int side=X.l>=o.xx[j].h?1:X.h<=o.xx[j].l?-1:0;
   auto a=kernel(sJ,xJ,T<N,J>(o.xx[j]),side);auto val=kernel(s0,x0,T<N,D>(o.xx[j]),side);
   bool smooth=tight&&side!=0;T<N,J> v;T<N,D> vc;if(smooth){v=kernel(sC,xC,T<N,J>(J(o.xx[j],I(0),I(1))),side);vc=kernel(s0,x0,T<N,D>(I((j+.5)*o.h)),side);}
-  SM fmom{o.mm[j].m,o.mm[j].m1,o.mm[j].m};I uerr=o.mismatch[j]+I(o.h)*o.activeerr[j];
+  SM fmom{o.mm[j].m,o.mm[j].m1,o.mm[j].m};
   for(int k=1;k<=N;k++){
    I f0=val.c[k].v*o.mm[j].m,f1=val.c[k].d*o.mm[j].m,u0=integrate(val.c[k].v,o.sm[j]);
    if(smooth){f0=meet(f0,taylor(vc.c[k].v,v.c[k].b,fmom,o.h));f1=meet(f1,taylor(vc.c[k].d,v.c[k].ab,fmom,o.h));u0=meet(u0,taylor(vc.c[k].v,v.c[k].b,o.sm[j],o.h));}
-   p0[k]=p0[k]-f0;w0[k]=w0[k]-f1-u0;h2[k]=h2[k]-a.c[k].ab*o.mm[j].m;h1u[k]=h1u[k]+integrate(a.c[k].a,o.sm[j]);pe[k]=pe[k]-a.c[k].v*o.extra[j];we[k]=we[k]-a.c[k].a*o.extra[j]-a.c[k].v*uerr;
+   p0[k]=p0[k]-f0;w0[k]=w0[k]-f1-u0;h2[k]=h2[k]-a.c[k].ab*o.mm[j].m;h1u[k]=h1u[k]+integrate(a.c[k].a,o.sm[j]);pe[k]=pe[k]-a.c[k].v*o.rpos[j]-a.c[k].v*(I(o.h)*o.diff[j]);we[k]=we[k]-a.c[k].a*o.rpos[j]-a.c[k].a*(I(o.h)*o.diff[j])-a.c[k].v*o.mismatch[j]-a.c[k].v*(I(o.h)*o.activeerr[j]);
   }
  }
  for(int k=1;k<=N;k++){p[k]=p0[k]+o.dl*w0[k]+sq(o.dl)*(h2[k]/I(2)-h1u[k])+pe[k];w[k]=w0[k]+o.dl*(h2[k]-I(2)*h1u[k])+we[k];}
