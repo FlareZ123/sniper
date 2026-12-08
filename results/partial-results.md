@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-dunkl-matching-bounded-complement-agent24"></a>
+
+### Dunkl matching saturation — local-complement criterion (Agent 24)
+
+[Self-contained proof](../problems/dunkl-matching-saturation/im-results/bounded-complement-agent24.md): for \(H=\overline G\), define \(\rho(H)=\max_{ab\in E(H)}|(N_H(a)\cup N_H(b))\setminus\{a,b\}|\), with \(\rho=0\) when \(H\) is empty. If \(n-k\geq\rho(H)+2\), then \(G\) is \(k\)-saturated. Thus \(\Delta(H)\leq d\) and \(n-k\geq2d\) suffice; \(n\geq4d-1\) gives all degrees. The proof is a strong induction using a clean singleton/pair block and the three-/four-vertex Garnir relations. Exact rational diagnostics: triangular prism rank \(4<5\), and all 29 seven-vertex atlas classes with \(\Delta(\overline G)\leq2\) pass. [Lean block-count kernel](../problems/dunkl-matching-saturation/sims/DunklSaturation24.lean); [exact diagnostic](../problems/dunkl-matching-saturation/sims/check_bounded_complement_agent24.py). Source: [Grinberg–Kirillov–Shapiro, arXiv:2609.34260v3, Problem 5.22](https://arxiv.org/abs/2609.34260v3). Author-level partial theorem; independent reviews and priority assessment pending; no verified count increment. General characterization remains open.
+
 <a name="entry-partial-permutohedron-integrality-agent22"></a>
 
 ### Ferrers permutation graphs — joint weighted integral spectrum and exact gap
