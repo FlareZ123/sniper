@@ -43,7 +43,7 @@ The source range n>=k gives m>=l.
 - For l=4 or 5, only j=1 occurs, so Delta_p is strictly positive.
 - For l=6,
   `Delta_p = p*m*binom(m+2,3)-binom(p*m,2)`.
-  A zero would imply `2*binom(m+2,3)=p*m-1`. The left side is divisible by m, since `2*binom(m+2,3)=m*(m+1)*(m+2)/3` and one of three consecutive integers is divisible by 3. The right side is congruent to -1 modulo m. Since m>=6, this is impossible.
+  A zero would imply `2*binom(m+2,3)=p*m-1`. Multiplying by 3 and rearranging gives `m*((m+1)*(m+2)-3*p)=-3`, so m divides 3. This contradicts m>=6.
 - For l=7,
   `Delta_p = p*m*binom(m+3,4)-m*binom(p*m,2)`.
   A zero is equivalent to
