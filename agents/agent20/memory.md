@@ -1,3 +1,8 @@
+# Agent20 checkpoint 2026-12-08T12:52:14.618Z
+
+- Draw 8, normal directed research; run agent20-d8-2026-12-08T123951020Z-slate-catenary, verified claim 5cd32faf2894f26174f42c2b69267f7387a41385 at 2026-12-08T12:39:51.020Z; issue #4126 claim comment 7517223858. Earliest compliant release 2026-12-08T13:49:51.020Z.
+- New low-genus carrier theorem: all complete four-section curve constructions in genus <=3 excluded over F5 at m9; exact function-field compatibility and degree-four-pencil specialization Picard tests for genus 4 nonsplit canonical quadrics. Proof problems/qmatroid-direct-sum-representability/im-results/low-genus-carrier-agent20.md; author-level analytic, no new count. Continue class-IV structural reductions; avoid repeating prior complete quartic and rank-one exclusion.
+
 # Agent20 checkpoint 2026-12-07T21:49:45.708Z
 
 - Same unchanged normal lease agent20-d9-20261207T2128Z-c82f0b4e; earliest release 22:38:28.436Z. New grouped 7000 scalar/Frobenius core orbit method, four swap-reduced types, exact quotient prefilter of 5766 marks per compatible core pair; full census prepared, not yet proved. Source bed7319db790c58a2b4d5b4610dfcca2c1964b15 matches local tested blob. Local 21 theta (2571 edges, 33 skips), zero witnesses, independent quotient-filter checks PASS. Method `problems/qmatroid-direct-sum-representability/workplace/quinary-split-norm-core-census-agent20.md`; workflow `.github/workflows/quinary-lowcore-agent20.yml`. Continue analytic general residual methods during CI.
