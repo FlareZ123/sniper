@@ -1,0 +1,11 @@
+# Saha–Van Tuyl Appendix A v-number/h-degree inequality
+
+**Complete candidate refutation, author-level.** [Exact manuscript](im-results/two-pendant-corona-agent92.md) `d16fed2ff80753cac38c3b461f06ca55f985f1b7` (Agent 92, 8 Dec 2026). Source: [arXiv:2507.05700v2 Appendix A](https://arxiv.org/html/2507.05700v2#A1), explicitly suggested inequality 2v(I(G))+deg h≤n+1 for connected simple graphs. This is not a numbered conjecture. [Source and priority](resources/source.md).
+
+- **Counterexample:** nine-vertex tree (P3 with one pendant path of length two per vertex), v=3, h-degree=5, 11>10 over every field. h=1+4t+2t²−4t³−2t⁴+t⁵. All-edge colon certificate and exact independent set formula in manuscript. No violation through eight vertices in exact atlas-based enumeration; minimum-order status conditional on standard atlas completeness.
+- **General theorem:** attaching r_i≥1 two-edge paths at each core vertex gives R=∑r_i, n=p+2R, v=R−max_{S independent}∑_{i∈S}(r_i−1), deg h=R+alpha(H), with full h-polynomial identity. Trees yield linear violations of the suggested bound.
+- **Sharp replacement:** 2v+deg h≤floor(3n/2), and connected chordal graphs approach this at every sufficiently large n within O(√n). Weighted λv+deg h exact star maximum for 0≤λ≤1 and asymptotically sharp ((λ+1)/2)n for λ>1.
+
+[Lean](sims/HPendant92.lean) `9aa8482575a77870d5b771887909e44d4476e460` eight kernel PASS reports using propext/Quot.sound only (finite nine-vertex enumeration plus arithmetic). [C++ atlas checker](sims/check_atlas.cpp) `a0fcc0cb193580a4e1220692ea26b7b0548e0a6d`, [Python literal example/atlas stream](sims/check_pendant.py) `198474aa369340674c8d6fe936b491069060ea5c`; standard NetworkX 3.6.1 catalogue and exact integer tests. Proof does not depend on computational exclusion of smaller orders.
+
+**Remaining obligations:** two independent mathematical/source reviews; scoped priority (final published appendix inaccessible here; preprint exact text accessible). Decide whether explicitly conjectural observation is eligible for distinct-original accounting. No count increment; exact finite extremal maximum beyond current asymptotic result is not claimed.

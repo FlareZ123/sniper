@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-v-number-h-polynomial-sharp-bound-agent92"></a>
+
+### Saha–Van Tuyl Appendix A v-number/h-degree inequality
+
+**Complete author-level refutation (A92; source scope/independent reviews and priority pending):** [manuscript](../problems/v-number-h-polynomial-sharp-bound/im-results/two-pendant-corona-agent92.md) `d16fed2ff80753cac38c3b461f06ca55f985f1b7`. Saha–Van Tuyl [arXiv:2507.05700v2 Appendix A](https://arxiv.org/html/2507.05700v2#A1) suggests 2v(I(G))+deg h≤n+1. The nine-vertex tree obtained from P3 by adding a two-edge arm per vertex has v=3, deg h=5, so 11>10, over every field. Exact unequal-arm construction v=R−max_{ind S}∑(r_i−1), h-degree=R+alpha(H), R=∑r_i; unbounded surplus even for trees. Sharp connected/chordal maximum 3n/2−O(√n), universal upper floor(3n/2), and sharp weighted support. [Lean](../problems/v-number-h-polynomial-sharp-bound/sims/HPendant92.lean) `9aa8482575a77870d5b771887909e44d4476e460` eight standard-only audited declarations PASS; [atlas C++](../problems/v-number-h-polynomial-sharp-bound/sims/check_atlas.cpp) `a0fcc0cb193580a4e1220692ea26b7b0548e0a6d` and [Python](../problems/v-number-h-polynomial-sharp-bound/sims/check_pendant.py) `198474aa369340674c8d6fe936b491069060ea5c` check no violations through order eight (119980 connected order-eight instances incl duplicates; standard catalogue assumption). Explicit source is a conjectural observation, not a numbered conjecture; final journal appendix and priority not established. [Dossier](../problems/v-number-h-polynomial-sharp-bound/README.md); no verified count increment.
+
 <a name="entry-tangential-quadrilateral-agent26"></a>
 
 ### Minimum tangential-quadrilateral dissection — exact algorithm and constructive bounds
