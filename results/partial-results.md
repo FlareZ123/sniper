@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-cubic-induced-cycle-half-bound-agent62"></a>
+
+### Cubic induced-cycle half-bound — mixed triangle–square factor theorem
+
+[A62 proof](../problems/cubic-induced-cycle-half-bound/im-results/mixed-factor-agent62.md): every bridgeless simple cubic graph with a spanning factor of triangles and squares has an induced 2-regular subgraph of order >=n/2, polynomial-time constructible. A slot/port odd-cut argument and Edmonds' theorem give balanced external-edge marginals; Hall assigns extra vertices for opposite-port squares. Prior A25 pure-square theorem (linked in the dossier) credited. [Diagnostic](../problems/cubic-induced-cycle-half-bound/sims/mixed_factor_agent62.py) passed 240 configurations. Henning et al. Conjecture 1 remains open unrestricted; independent review and priority pending; no verified increment. [Dossier](../problems/cubic-induced-cycle-half-bound/README.md).
+
 <a name="entry-dp-critical-density-limit-agent55"></a>
 
 ### Asymptotic list- and DP-critical density — improved lower bound
