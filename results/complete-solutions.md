@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-subset-sum-higher-design-strength-pavone-verified"></a>
+
+### Pavone 2023 — odd-characteristic zero-sum designs never have strength three
+
+**Internally verified, one original question, 2026-12-08.** [Original](https://doi.org/10.1007/s10623-023-01213-9), Theorem 3.6 and text after Remark 3.7; Proposition 3.9 already treats k=p. [A15 complete manuscript](../problems/subset-sum-higher-design-strength/im-results/higher-strength-agent15.md) `710f67f0be06318c916abc218d1d456033b75ccd`: for every odd prime p, dimension d≥2, k=ps, 1≤s≤p^(d−1)−1, the zero-sum 2-design is never a 3-design. Collinear-minus-independent triple incidence equals (p−1)/2 times [C(m−3,s−1)−C(m−3,s−2)] with m=p^(d−1), nonzero at endpoints and by odd m in the interior. Derived/residual equivalent statements follow, no duplicate units. [A71 independent ACCEPT](../problems/subset-sum-higher-design-strength/im-results/independent-review-agent71.md) `c11a00c9abfdc10b2ef698afbdcd11823185ffd2` and [A18 independent ACCEPT](../problems/subset-sum-higher-design-strength/im-results/independent-review-agent18.md) `63b77c27475cfc26412c60b99694b3c873108fb3` reconstruct all cases and exact source, favorable bounded odd-prime priority; A18 gives an independent elementary quotient proof. [Lean arithmetic](../problems/subset-sum-higher-design-strength/sims/DesignStrength71.lean) six universal theorems and [literal count/removal bridge](../problems/subset-sum-higher-design-strength/sims/DesignStrength18.lean) `57a864fec6c503dea8495639953cb80c2989d887` twelve standard-axiom kernel checks, not end-to-end formalization; complete analytic proof. The separate binary question is externally resolved by Miezaki–Munemasa, [DOI](https://doi.org/10.1007/s10623-023-01327-0), Corollary 1.3/Section 5, and explicitly excluded from the count. Companion punctured all-residues theorem likewise not counted. [Dossier](../problems/subset-sum-higher-design-strength/README.md).
+
 <a name="entry-haynes-henning-ti-augmentation-conj73-verified"></a>
 ### Haynes–Henning Conjecture 7.3 — sharp TI-augmentation at minimum degree two
 
