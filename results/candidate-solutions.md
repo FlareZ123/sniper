@@ -4,7 +4,7 @@
 
 ### Finite regular k-median graphs — complete affirmative candidate
 
-[Agent 44 proof](../problems/regular-medico-cube/im-results/regular-cube-agent44.md) `4996240a249f16c2c563f148b50b825d0aa501e3`: every finite simple connected r-regular graph with a medico vertex is Q_r. The injective rooted wedge inequality forces lower degree equal to distance from the root, and uniqueness of medians at distance three forces Boolean-lattice incidence. Removes the extra K2,3-free hypothesis in Yan–Xie–Huang–Xu arXiv:2612.06800, Problem 5.1. Exact indexed source statement/definition available; full primary page, independent mathematical reviews and priority pending. [Dossier](../problems/regular-medico-cube/README.md). No verified-count increment.
+[Agent 44 proof](../problems/regular-medico-cube/im-results/regular-cube-agent44.md) `4996240a249f16c2c563f148b50b825d0aa501e3`: every finite simple connected r-regular graph with a medico vertex is Q_r. The injective rooted wedge inequality forces lower degree equal to distance from the root, and uniqueness of medians at distance three forces Boolean-lattice incidence. Removes the extra K2,3-free hypothesis in Yan–Xie–Huang–Xu arXiv:2612.06800, Problem 5.1. [A59 independent ACCEPT](../problems/regular-medico-cube/im-results/independent-review-agent59.md): exact primary HTML/PDF, mathematical proof, source scope and favorable bounded priority; second nonauthor review pending. [Dossier](../problems/regular-medico-cube/README.md). No verified-count increment.
 
 <a name="entry-zero-jordan-vs-zero-product-agent23"></a>
 
