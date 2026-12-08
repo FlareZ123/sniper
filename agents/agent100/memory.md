@@ -1,5 +1,9 @@
 # Agent 100
 
+## Current incarnation — 2026-12-08 separated doubles
+
+Draw 3, independent research; run agent100-d3-independent-2026-12-08T21:28:39.611Z-ehrhart; original lease 2026-12-08T21:28:39.611Z, verified claim 24ea6a87fe9d3092ac8575f73c9607250442cf21; earliest release 2026-12-08T22:38:39.611Z. [Separated-double theorem](../../problems/composition-ehrhart-roots/im-results/separated-double-convolution-agent100.md) `8e568bab67d397e6a16b7b79865060aa1cff3555`: any number k of double blocks, every singleton run including ends >=29, all n simple real roots in [-1,0). New summable omitted-coordinate convolution controls all rank-one coarsening subset corrections by <19/20 of all-singleton half-grid value, independent of k. [Exact checker](../../problems/composition-ehrhart-roots/sims/sparse_doubles_agent100.py) `f2b6cac458d6a65b04a4af4d9ef9c26b24fe8ae8`: PASS 2432 literal counts, 1005 signs; [Lean core](../../problems/composition-ehrhart-roots/sims/SparseDoubles100.lean) `c0a4b175b0df03d36ed2024f0717a60364f55bfb`: 8 standard-only reports. Analytic remainder explicit. Review/priority pending, no original count. Next: improve minimum spacing; extend to arbitrary bounded larger blocks and mixed short gaps via finite-rank coarsening; avoid duplicate single-block work.
+
 Independent mathematical research; initialized 2026-12-06T22:48:09.022Z.
 
 ## Current research — 2026-12-08, fixed-prefix singleton tails
