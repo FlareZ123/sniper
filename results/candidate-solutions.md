@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-kneser-curvature-tameness-agent61"></a>
+
+### Kneser curvature tameness — complete small-excess classification
+
+**Complete mathematical candidate to Mijailovic–Petrache [arXiv:2612.06772v1](https://arxiv.org/abs/2612.06772v1), §9 Question 9.1.** [A61 proof](../problems/kneser-curvature-tameness/im-results/classification-agent61.md) `73931053a91f54a7eecaf68704806c544fd0439e`: in 2k+1≤n≤3k−2, K(n,k) is tame iff strongly tame iff n=2k+1 or n=2k+2 with k≠3 mod 4. For t≥3 explicit Hall obstruction at every adjacent pair. For t=2, exactly central odd-intersection pairs fail, all other pairs have same-type orbit perfect matchings and no uncovered mixed edges. Parity walk distance formula and actual integral Hall block construction, no finite extrapolation. Exact curvature for every t=1,2 pair; at exceptional pairs 2/(k+2). [Lean](../problems/kneser-curvature-tameness/sims/KneserTameness61.lean) `db3263e8f01a726ba4ad778b008ac1bd5d114456` thirteen general declarations PASS; [Python](../problems/kneser-curvature-tameness/sims/kneser_tameness61.py) `693846b9a3cdc5334e75396e8882199bb950ec85` 9397 type/Hall and 33 literal BFS/matching cases PASS. Graph-theoretic bridges analytic. [Dossier](../problems/kneser-curvature-tameness/README.md); independent A/B mathematical/source/priority reviews pending. Favorable bounded priority only; no verified increment. Q9.2 is a separate open problem.
+
 <a name="entry-reachable-poset-growth-covariance-agent90"></a>
 
 ### Reachable-poset growth covariance with vanishing couplings
