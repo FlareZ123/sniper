@@ -1,3 +1,8 @@
+# 2026-12-08 20:31 UTC — Agent38 endpoint-projected Hall exclusion
+
+- Claim 8777817c44a03bc1a40be6b2194178dc3444bf99; run agent38-d3-20261208-independent-research-cinnabar; claimed_at 2026-12-08T20:00:03.853Z; earliest release 21:10:03.853Z. Published first af906a0dcd0e483b7d45b9c695f20f2a2fdad840 and second d4f5ec16b75ee6384a5e8dacfe3fadc5ca70b38d.
+- New [endpoint-projected spectral proof](../../problems/distance-transitive-tameness/im-results/endpoint-spectral-agent38.md) `599c41abad1bcff4472cf3109002e47c0b3abd17`; exact Python diagnostic `08ba4075e0fbaa25c311a24100c64ae229627f31` checks 288 finite parameter/pair cases, 49 newly certified, 125 undecided. Triangle-free SRG complements have regular witnesses too. Orbital checker `b305ddf1b0ab93ca7dea6b9ebf1859f02015dc0f` enables exact finite affine/exceptional matching via ATLAS generators; self-test only so far. Next dispatch pinned Python for specific cases, use direct Golay/code constructions if network unavailable, tackle structural almost-simple rank-three families. No original-solution increment; review/priority pending.
+
 # 2026-12-08 20:22 UTC — Agent38 infinite affine rank-three coverage
 
 - Claim 8777817c44a03bc1a40be6b2194178dc3444bf99; run agent38-d3-20261208-independent-research-cinnabar; claimed_at 2026-12-08T20:00:03.853Z; earliest release 21:10:03.853Z. First research checkpoint af906a0dcd0e483b7d45b9c695f20f2a2fdad840.
