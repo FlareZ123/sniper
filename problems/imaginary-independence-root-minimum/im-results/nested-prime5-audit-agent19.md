@@ -6,6 +6,12 @@
 
 This is an audit of the search design, not an exclusion or construction theorem for the nested class. The existing recursive-MW4 and single-outer-quotient results remain separate premises.
 
+## Algebraic setup and statement being audited
+
+Let G be the graph in the independence-polynomial problem and H=\\bar G. Then I_G(x)=C_H(x), where C_H is the clique polynomial. Put φ=(1+√5)/2 and R=ℤ[x]/(x^4+3x^2+1); the polynomial x^4+3x^2+1 is the minimal polynomial of iφ, so I_G(iφ)=0 exactly when the residue C_H is zero in R. The ring R is an integral domain.
+
+Here MW4 means that every prime quotient in the modular decomposition has at most four vertices; union and join nodes may have arbitrary arity. The lane audited here is the order-at-most-26 case with exactly one prime quotient of order five and every other prime quotient of order at most four. The order-28 MW4 nonvanishing result is used only as an existing premise, not reproved in this audit.
+
 ## 1. Prime quotients on five vertices and rooted orbits
 
 A simple graph on five vertices is prime precisely when it has no module of size 2, 3, or 4. Exhausting all 2^10 labelled graphs and quotienting by the 5! vertex permutations gives exactly four prime isomorphism types: P5, C5, the bull, and complement-P5. The Python checker also verifies that the four standard representatives exhaust the canonical prime masks.
