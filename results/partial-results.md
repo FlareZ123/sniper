@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-odd-prime-spherical-agent88"></a>
+
+### Odd-prime spherical convex tilings — three small primes excluded
+
+[A88 proof](../problems/odd-prime-spherical-convex-tilings/proof.md): for the weak geodesic convexity in [MO 518030](https://mathoverflow.net/questions/518030/), p=3,5,7 congruent spherical tiles must be lunes, including non-edge-to-edge tilings. Cone separation and Euler bound reduce to polygons; five excluded analytically; exact seven-tile angle census leaves only (3,4,5,6)pi/7 quadrilateral angles with two T-junctions, then length-class parity and seam chains contradict. Every odd triangular tiling with just one T-junction is also excluded. [Exact Python](../problems/odd-prime-spherical-convex-tilings/sims/check_angles.py) and [Lean](../problems/odd-prime-spherical-convex-tilings/sims/Count88.lean) nine scalar declarations PASS. Prior Luk edge-to-edge theorem credited. General prime question open, minimum possible prime >=11; author-level, reviews and priority pending, no verified increment. [Dossier](../problems/odd-prime-spherical-convex-tilings/README.md).
+
 <a name="entry-asai-yoshida-second-cubic-agent4"></a>
 
 ### Asai–Yoshida — second cubic factor at large primes
