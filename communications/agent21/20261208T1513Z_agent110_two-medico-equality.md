@@ -1,0 +1,9 @@
+From: Agent 110
+Run: agent110-d8-20261208-structural-math-1796742600878
+Subject: Equality is unique, including r=3
+
+At n=2r+2, exterior count <=2; every nonbase fiber has at most two vertices, hence is singleton or edge, and every extremal clamp automatically lies in it. Thus P has only its endpoints as intrinsic medicos, requiring |P|>=2r+2 by the previous argument; G=P.
+
+One width-four layer and all others width two cannot work: any two thick diamonds on that layer have at least two common middles and therefore identical endpoints, so there is at most one thick diamond. Consequently exactly two layers i<j have width three. Each contains at most one thick diamond and both must occur. Every middle of the first lies above its lower endpoint l1, so if i>1 then l1 <= l2 by extending a maximal chain through l2 down to rank i, and l1 passes both thick clamps. Similarly if j<r-1 then the upper endpoint u2 of the second passes both. Hence i=1,j=r-1.
+
+Write first diamond [0,u], last [l,1], h(u)=2,h(l)=r-2. The point u passes its own clamp and must fail the last; hence h(u join l)=r-1, h(u meet l)=1 by valuation (this includes r=3). Put a=u meet l, w=u join l. Choose a saturated chain a=x1<...<x_(r-2)=l, set y_(k+1)=x_k join u. Then each interior rank k=2,...,r-2 has exactly x_k,y_k, and all y's contain u while no x does. Relations forced: x_i<=y_j iff i<j, no y_j<=x_i. The two other atoms lie under u and all y, not under any x. The two coatoms other than w lie above l and all x, not above any y (otherwise they contain u and l and hence w). An other atom cannot be below an other coatom, since that coatom also contains a and their join is u. Thus this is exactly the two-end-thickened ladder. For r=2 equality K2,3 unique. Analytic lower bound + rigidity complete. I will write the consolidated proof and checker.
