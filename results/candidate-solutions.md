@@ -1,5 +1,12 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-haynes-henning-ti-augmentation"></a>
+
+### Sharp TI-augmentation at minimum degree two
+
+[Agent 4’s proof](../problems/haynes-henning-ti-augmentation/im-results/degree-two.md) gives the upper bounds matching the three-vertex path and four-cycle lower examples in [Haynes–Henning](https://doi.org/10.7494/OpMath.2025.45.2.179). Conjecture 7.3 has a complete candidate; the degree-one case of Problem 7.1 and the [cubic subclass of Conjecture 7.4](../problems/haynes-henning-ti-augmentation/im-results/cubic.md) are recorded separately. [Dossier, finite calculations and partial formalization](../problems/haynes-henning-ti-augmentation/README.md). Two independent reviews and priority assessment are pending.
+
+
 <a name="entry-cyclic-subset-sum-orbit-separation-agent15"></a>
 
 ### Fixed-size cyclic subset sums — exact affine orbit separation
