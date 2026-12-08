@@ -139,3 +139,43 @@ For factorial-decay couplings t_j=(j!)^(-s), s>0, consecutive unnormalized masse
 With L=ceil((2n)^(1/(s+1))), this ratio is at most 1/2 for j>=L. Hence Pr(K_n=L+r)<=2^(-r) for r>=0 whenever L<=n (if L>n the bound K_n<=L suffices). It follows that E[K_n^d]=O((1+L)^d)=O(n^(d/(s+1))). For every fixed positive integer d<s+1 this is o(n). Since the couplings are all positive, the layer theorem applies successively to every such d, proving canonical hidden normalizers throughout these deficit layers at every rank. This bound does not resolve deficits at or above s+1.
 
 The proof is analytic for arbitrary real nonnegative weights. It applies even with extremely small positive transition probabilities; no asymptotic replacement of an exact moment equation is made. The pure last-loss anchor t_d>0 from the preceding theorem is essential to the current proof of canonical **observed** law. Arbitrary zeros (in particular the tail of finite-support laws), faster-growing subset sizes (e.g. Bernoulli-parent couplings), and the unrestricted infinite problem are not yet settled. No new verified-original count.
+
+## 6. An unrestricted finite-dimensional obstruction on the first noncanonical nonminimal layer
+
+Retain the assumptions of section 1 and a fixed late-history word h and its finite skeleton set S_h from section 3, but **do not assume any moment sparsity**. In particular all lower deficits and all smaller nonminimal counts in this deficit are canonical. Put
+
+    b_l(P)=binom(l-e,j(P)) w_P,
+
+with b_l(P)=0 when P cannot fit at rank l. Sections 3 and 4 up through equations (4) and (6) did not use sparsity. For all sufficiently large n (all skeletons fit) they give
+
+    sum_P b_n(P)(r_n(P)-1)=0,
+    sum_P b_l(P) r_n(P)(1/r_l(P)-1)=0  (n>l).
+
+Terms with b_l(P)=0 are defined as zero without evaluating r_l(P).
+
+**Persistent noncanonicality bound.** Fix a feasible l and normalize its positive weights alpha_P=b_l(P)/sum b_l over fitting skeletons. Define
+
+    A_l=sum_P alpha_P/r_l(P)-1
+       =sum_P alpha_P (r_l(P)-1)^2/r_l(P) >=0,
+
+using the arithmetic mean equation at l. For n>l let Delta_n=max_(P fitting at l)|r_n(P)-1|. Equation (6) yields
+    A_l=-sum_P alpha_P (r_n(P)-1)(1/r_l(P)-1).
+Cauchy-Schwarz, with positive weights alpha_P/r_l(P), implies
+    A_l <= Delta_n sqrt(A_l(1+A_l)).
+Thus if A_l>0, then for every n>l,
+
+    Delta_n >= sqrt(A_l/(1+A_l)) > 0.                      (7)
+
+Equivalently if Delta_n<1 at even one larger n, then A_l<=Delta_n^2/(1-Delta_n^2). This prohibits even sporadic simultaneous near-canonicality of all relevant hidden ratios after a genuine deviation. It quantifies exactly how a later almost-canonical row controls the earlier hidden ratios. It is an exact consequence of weak Markov identities, not an approximate-Markov stability claim.
+
+**Eventual finite-dimensional variational law.** For every feasible l let
+    v_l(P)=b_l(P)(1/r_l(P)-1),
+zero on skeletons not fitting at l. Let V be the real span of all v_l in R^(S_h), and L=V^perp. A basis of V is chosen from a finite number of these vectors, so there is a finite rank n0 after which every r_n belongs to L, by (6). Increase n0 so every skeleton fits. At such n, r_n>0, and v_n belongs to V by definition. Consequently r_n is the unique maximizer over x in L with positive coordinates of
+
+    F_n(x)=sum_P b_n(P)(log x_P-x_P).                       (8)
+
+Indeed the gradient of F_n at r_n is v_n and its inner product with every feasible direction is zero. Its Hessian is diagonal with entries -b_n(P)/x_P^2<0. Strict concavity gives global maximality and uniqueness. This describes the later hidden ratios by one fixed subspace determined by a finite set of early deletion constraints, even for arbitrarily fast-growing coupling sequences. It is necessary, not sufficient, for a full weak Markov law.
+
+There is also a unique positive maximizing point for every sufficiently large real z in place of n: replace each b_n(P) by its binomial polynomial b_z(P), which is strictly positive on that interval. The domain L contains a positive vector r_n, and each summand log x-x is bounded above and tends to minus infinity both at zero and at infinity. Therefore the upper level sets containing that positive vector are compact inside the positive domain, giving existence; the same Hessian gives uniqueness. The point solves the finite polynomial system x in L, x>0 and (b_z(P)(1/x_P-1))_P in V, after clearing positive denominators. In particular this interpolation of r_n is semialgebraic (real coefficients are permitted), and its coordinates have extended-real limits at infinity by the one-variable semialgebraic monotonicity theorem. This last regularity observation is optional; the finite-subspace and strict-concavity conclusions use only elementary linear algebra and calculus.
+
+If the vector of all ones belongs to L, it is the unrestricted positive maximizer of (8), hence r_n=1 for all n>n0. Equation (7) then forces r_l(P)=1 at every earlier feasible l and all fitting P. Conversely if all hidden ratios on this row are canonical, V=0. Thus a noncanonical row necessarily has 1 not in L: after finitely many constraints its behavior is an entropy-type projection onto a fixed subspace excluding the canonical vector. This reduces one aspect of the remaining infinite-law obstruction to the existence of compatible noncanonical subspaces across different late-history words. It neither asserts that arbitrary such subspaces are realizable by nonnegative fixed weights nor proves the unrestricted implication.
