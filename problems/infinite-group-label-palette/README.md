@@ -133,17 +133,26 @@ Next: the original P3.4 is internally verified; further independent review/prior
 
 ## Three-high-vertex extension
 
-A Lean-verified arithmetic interface now assigns pairwise compatible high
-profiles to any three degree types in {6,7,8,9}. It uses one common marker
-color and marker counts 0,1,2; the finite profile-selection theorem checks all
-64 degree-type triples, and the shift lemma handles arbitrary independent
-high-degree shifts. See the [mathematical note](im-results/agent88-three-hub-arithmetic.md)
-and [Lean proof](im-results/agent88-three-hub-arithmetic.lean).
+The earlier [pairwise common-marker arithmetic](im-results/agent88-three-hub-arithmetic.md)
+and [Lean proof](im-results/agent88-three-hub-arithmetic.lean) check 64 degree-type
+triples, but the common-marker architecture cannot extend to all graphs.
+[A88's new obstruction and variable-marker theorem](im-results/agent88-variable-marker-odd-core.md)
+proves that any odd cycle of odd-degree hubs with sufficiently many private
+leaves defeats every fixed bound on a common marker count and the two
+nonmarker counts' imbalance. For B=2,Z=4, a triangle with nine private
+leaves per vertex (30 vertices) suffices. This is a model obstruction, not
+a graph counterexample.
 
-This removes the pairwise arithmetic obstruction between the three hubs, but
-does not yet produce one edge-coloring realizing all three profiles
-simultaneously. The unresolved graph-level step is a component that attaches
-to multiple hubs; a three-terminal/Steiner-core composition or a bounded
-central-core reduction is still required. The D=5 low-degree closure has
-passed its reference checker (22,901 obligations). No D=5 one-unrestricted-hub
-graph theorem is claimed until its high certificate is complete and checked.
+The same proof gives explicit simultaneously realizable variable-marker
+targets: on every properly three-colored core with odd total hub degrees
+d(v)>=2 deg_core(v)+5 after adding private leaves, choose each hub's marker
+from its proper core color, give it exactly one marker incidence, and use
+nonmarker imbalance in {-2,4}. A cycle-rooted edge selection (or a tree root
+with opposite parity type) yields a robust three-class partition, with
+sharper local reserves in the proof. In particular all three-odd-hub
+triangle obstructions admit the replacement profiles. The result is
+analytic and author-level; independent review and external priority
+remain pending, with no change to the original-problem count. General
+mixed parity and multi-hub shared low-degree networks remain open.
+The D=5 low-degree closure passed 22,901 obligations; the D=5
+one-unrestricted-hub certificate remains unfinished.

@@ -65,20 +65,17 @@ high-degree shifts within the chosen affine profile classes.
 
 ## What this establishes, and what it does not
 
-Established: there is no remaining *pairwise arithmetic* obstruction to
-assigning three high vertices mutually compatible target profiles using one
-common marker color and marker counts 0, 1, and 2. This removes a key concern
-for the three-hub extension.
+The formal pairwise arithmetic lemma remains valid. However, the subsequent
+[common-marker obstruction](agent88-variable-marker-odd-core.md) proves
+that even an odd triangle of leaf-rich high vertices cannot realize any
+common-marker family with bounded marker count and bounded nonmarker
+imbalance. Thus the pairwise compatible choices above are insufficient
+for a graph-level three-high theorem, regardless of the composition
+grammar. The same work gives a variable-marker replacement and explicit
+realization on properly three-colored odd-degree cores with sufficient
+private leaves. General shared low-degree networks and mixed parity remain
+open.
 
-Not established: a single edge-coloring of an arbitrary partial 2-tree that
-realizes all three selected hub profiles simultaneously. A low-degree
-component can interact with more than one hub; the one-hub closure cannot be
-applied independently to such components. The remaining graph-level task is
-to build a three-terminal/Steiner-core composition, or prove a decomposition
-into two-terminal networks with a bounded central core, while preserving the
-selected root profiles.
-
-The D=5 low-degree closure (all vertices degree at most 5) independently
-closed and its checker reported 22,901 obligations. The D=5 one-unrestricted-hub
-high closure is a separate running experiment; until its certificate is
-completed and independently checked, no one-hub D=5 graph theorem is claimed.
+The D=5 low-degree closure independently passed 22,901 obligations.
+The D=5 one-unrestricted-hub certificate remains unfinished; no
+one-hub D=5 graph theorem is claimed.
