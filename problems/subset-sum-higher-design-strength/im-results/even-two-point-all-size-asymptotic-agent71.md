@@ -13,7 +13,7 @@ Normalize the deleted points to {0,a}, put U=G\{0,a}, v=n−2, N=n/2, H=2G, h=|H
 The following elementary observation makes all ensuing big-O estimates uniform in k. Let b≥3, c≥0, t≥0, P≥0 be fixed integers, with
     M=floor(n/b), i=floor((k−c)/b),
     J=floor((k−d)/2), D=binom(N−t,J),
-where d=1 or 2. Restrict to 4≤k≤N−1 (or to 5≤k≤N−1 as appropriate), with i≥0. Suppose J−i≥d0≥0 throughout the range. Then
+where d=1 or 2. Restrict to 4≤k≤N−1 (or to odd 5≤k≤N−1 as appropriate), with i≥0. Suppose J−i≥d0≥0 throughout the range. Then
     (k+1)^P binom(M,i)/D = O(n^(−d0))                 (1)
 uniformly as n→∞. Constants depend only on the fixed integers.
 
