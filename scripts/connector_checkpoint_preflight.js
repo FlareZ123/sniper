@@ -111,9 +111,10 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     require(pin.size>0&&pin.sha===raw.sha,"Patch manifest Git blob mismatch");
     const doc=JSON.parse(raw.content);
     // JSON.parse alone silently accepts duplicate keys, unlike the publisher.
-    const stack=[];
-    for(const token of raw.content.matchAll(/"(?:\\[\s\S]|[^"\\])*"|[{}\[\]:,]|[^\s{}\[\]:,"]+/g)){
-      const t=token[0];
+    const stack=[];let versionToken=null;
+    const tokens=[...raw.content.matchAll(/"(?:\\[\s\S]|[^"\\])*"|[{}\[\]:,]|[^\s{}\[\]:,"]+/g)];
+    for(let i=0;i<tokens.length;i++){
+      const token=tokens[i],t=token[0];
       if(t==="{")stack.push(new Set());
       else if(t==="[")stack.push(null);
       else if(t==="}"||t==="]")stack.pop();
@@ -121,9 +122,10 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
         const keys=stack[stack.length-1],key=JSON.parse(t);
         require(keys instanceof Set&&!keys.has(key),"Duplicate patch manifest JSON key");
         keys.add(key);
+        if(stack.length===1&&key==="version")versionToken=tokens[i+2]?.[0];
       }
     }
-    require(object(doc)&&Object.keys(doc).sort().join(",")==="indexes,version"&&doc.version===1&&Array.isArray(doc.indexes)&&doc.indexes.length>=1&&doc.indexes.length<=indexes.size,"Expected version-1 canonical index patch manifest");
+    require(versionToken==="1"&&object(doc)&&Object.keys(doc).sort().join(",")==="indexes,version"&&doc.version===1&&Array.isArray(doc.indexes)&&doc.indexes.length>=1&&doc.indexes.length<=indexes.size,"Expected version-1 canonical index patch manifest");
     const seen=new Set();let count=0;
     for(const item of doc.indexes){
       require(object(item)&&["base_blob,edits,path","base_blob,edits,expected_blob,path"].includes(Object.keys(item).sort().join(","))&&indexes.has(item.path)&&!seen.has(item.path),"Duplicate or noncanonical patch target or invalid fields");
@@ -268,7 +270,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
           // A transport leaves its target unchanged. Validate the actual
           // literal reconstructed portfolio against the pinned parent.
           require(typeof reader==="function","Paste canonicalIndexSnapshot for portfolio syntax check");
-          const path="problems/README.md",before=await reader({path,revision:parent,expectedBlob:portfolioPatch.base_blob},client);
+          const path="problems/README.md",before=await reader({path,revision:parent},client);
           require(before?.revision===parent&&before.path===path&&sha(before.sha)&&typeof before.content==="string","Incomplete pinned patch parent portfolio");
           try{
             require(before.sha===portfolioPatch.base_blob&&gitTextBlobIdentity(before.content,{maxBytes:16*1024*1024}).sha===before.sha,"Patch base blob mismatch");
@@ -478,6 +480,12 @@ async function testCheckpointPreflight(){
   manifestText=JSON.stringify(patch()).replace('"version":1','"version":1,"version":1');
   const dup=await checkpointPreflight(transportArgs,client);
   req(dup.errors.some(e=>e.kind==="invalid-or-unavailable-patch-manifest"&&e.reason.includes("Duplicate")),"duplicate JSON key rejected");
+  manifestText=JSON.stringify(patch()).replace('"version":1','"version":1.0');
+  const floatVersion=await checkpointPreflight(transportArgs,client);
+  req(floatVersion.errors.some(e=>e.kind==="invalid-or-unavailable-patch-manifest"),"noninteger version token rejected like publisher");
+  const wrongBase=patch();wrongBase.indexes[0].base_blob=id(999);manifestText=JSON.stringify(wrongBase);
+  const baseMismatch=await checkpointPreflight({...transportArgs,checkPortfolioSyntax:true},client,transportReader);
+  req(baseMismatch.errors.some(e=>e.kind==="invalid-portfolio-patch"&&e.reason.includes("base blob mismatch")),"wrong transported parent blob rejected");
   manifestText=JSON.stringify(patch());transportFiles.push(files[1]);
   const doubleWrite=await checkpointPreflight(transportArgs,client);
   req(doubleWrite.errors.some(e=>e.kind==="invalid-or-unavailable-patch-manifest"&&e.reason.includes("also edited directly")),"direct and transported index collision rejected");
