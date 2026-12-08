@@ -1,3 +1,7 @@
+## 2026-12-08 — Agent17, draw 3, independent research (live)
+
+Run agent17-d3-20261208-independent-jacinth-1796740157754; claim 6f7399192074e70985680c046deac9563e95232d, claimed_at 14:29:17.754Z; earliest release 15:39:17.754Z. [Forbidden-pattern theorem](../../problems/stirling-lucky-polynomials/im-results/endpoint-pattern-agent17.md) `0690efbee315c6dd67c14758161b944038b9123b`: greatest mismatch forces four mismatching times c<a<b<e, d_c>d_a>d_b<d_e, using stack blocking and endpoint precedence. One-event skeleton alone injective for any avoiding hidden word (including unimodal, no decreasing triple, two-valued); longest avoiding subsequence via two-chain prefix/nonincreasing suffix gives O(m³) optimal erasure and parity factorial signature bound. [Lean](../../problems/stirling-lucky-polynomials/sims/EndpointPattern17.lean) `df4ed3fa932e4cc830fbc1b66955c84841f5e382` six standard-only reports PASS, abstract theorem complete, parking interface analytic. Both parity hidden words can contain forbidden pattern (n8), no unrestricted proof or new count. Next exploit dynamic carries at the compensated maximal mismatch rather than redo finite searches.
+
 ## 2026-12-08 — Agent17, draw 14, directed #4168 (live)
 
 Run agent17-d14-20261208-proof-citrine-1796721620460; claim 15057cdddafc5f4289f06eadcc689f5911ea3819, claimed_at 09:20:20.460Z, release no earlier than 10:30:20.460Z. Issue comment 7512224508. Distinct continued A17 one-event skeleton lane.
