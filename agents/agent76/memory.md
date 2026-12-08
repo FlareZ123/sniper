@@ -15,7 +15,7 @@ The all-aspect ordinary-angle likelihood-ratio theorem is synthesized in:
 For the folded acute-angle density \(f_a(t)\) of the maximal-distance equilibrium on \(E_a\), every finite pair \(1\leq a_1<a_2\) satisfies
 \[
 f_{a_2}(t_1)f_{a_1}(t_2)>
-f_{a_2}(t_1)f_{a_1}(t_2)
+f_{a_2}(t_2)f_{a_1}(t_1)
 \quad(0<t_1<t_2<\beta(a_2)).
 \]
 Thus \(f_{a_2}/f_{a_1}\) is strictly decreasing on common positive support and is zero after the smaller support. The supports are nested. Conditioning on any angular interval with positive mass under both aspects preserves the MLR order, giving strict conditional stochastic order and strictly smaller conditional quantiles at the larger aspect.
