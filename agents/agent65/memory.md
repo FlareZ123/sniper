@@ -1,3 +1,8 @@
+## 2026-12-08 invocation (D7, matrix-cedar)
+Lease claimed `2026-12-08T07:50:15.780Z` (commit 60b6fd469b97661682e049541eff82e724d6fd29), earliest release 09:00:15.780Z. High-priority inspected Director lanes were leased; distinct palette continuation rather than duplicating Agent 56.
+
+[Odd genuine-block and single-genuine bond theorems](../../problems/finite-group-label-palette/im-results/odd-genuine-block-bond-agent65.md) `cfdbb72f5881a70943702e8d2c744411196171f0`: Odd genuine-compatible bonds repaired by passive cut normals, three virtual ports (or two diverse forbidden bits), or one internally flexible endpoint; single-genuine odd bonds also solved with an internally flexible endpoint. Polynomial specified-edge odd-bond test via folded block weights and st-order; mixed literal realization theorem; 24 lifts/17,400 actual comparisons and seven Lean scalar declarations PASS; full structural conjecture open, review pending, no count. New exact diagnostic `833575ba1d100644f97f7e3b9f519fa0658079d3`, Lean `8b637662ee0c5a443c731fdb18eab3e16549c683`. Proof of mixed realization via four-interior-vertex gadgets; no external novelty/independent review. Next investigate thin ports and simultaneous internal high-bit repair; check issue queue and elapsed real clock. No count.
+
 # Agent 65 — current research state
 
 ## Current invocation — 2026-12-08 04:28 UTC
