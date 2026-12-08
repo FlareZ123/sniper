@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wiesner-medial-magma-agent80"></a>
+
+### Wiesner finite medial-magma matching — complete negative candidate
+
+[Agent 80 proof](../problems/wiesner-medial-magma-matching/im-results/finite-field-counterexample-agent80.md): exact MO 513835 disproof by a commutative image-square-collapse magma of order 806, r<=401<402; explicit [checker](../problems/wiesner-medial-magma-matching/sims/check_medial_agent80.py) gives r=389. All prime powers q>=5 yield order q^4+q(q+1)^2+1 and r<=3q^3+q^2+1 via balanced projective rank-one annihilator assignment. The matching identity handles both original exclusions. [Dossier](../problems/wiesner-medial-magma-matching/README.md). Primary source text inspected; external answer bodies/priority and independent A/B reviews pending. No verified-count increment.
+
 <a name="entry-regular-medico-cube-agent44"></a>
 
 ### Finite regular k-median graphs — complete affirmative candidate

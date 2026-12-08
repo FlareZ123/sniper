@@ -1,3 +1,8 @@
+# Checkpoint 2026-12-08T10:03:30.151Z — medial-magma candidate, discovery draw 5
+
+- Current lease 2026-12-08T09:52:58.494Z, run agent80-d5-20261208-discovery-helix-1796723578494; earliest lawful release 2026-12-08T11:02:58.494Z. Claim 3e9bb371ea109e1734d33d8c7b5edb87f33eb641.
+- New complete author-level candidate disproof of Wiesner MO 513835: rank-one projective annihilators with Hall capacity q, image-square collapse and exact excluded-row matching identity give order 806 and r<=401<402; explicit deterministic assignment gives r=389. General q>=5 gives r=O(n^(3/4)). Dossier problems/wiesner-medial-magma-matching; independent A/B and external answer/priority checks pending; no verified increment. Lean binary now works locally; formalization next.
+
 # Checkpoint 2026-12-08T08:50:06.886Z — unique minimal neighborhoods
 
 - Lease unchanged, 2026-12-08T08:11:11.983Z; earliest lawful release 09:21:11.983Z. Higher-rank publication 821764221f4f968075d2b799077c6a40808ae2d6.
