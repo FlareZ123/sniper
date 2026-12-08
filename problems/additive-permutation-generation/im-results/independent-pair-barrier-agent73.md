@@ -37,7 +37,7 @@ If b<=B and 2B lambda/e<=1-delta, split the final power into its first k-1 facto
 
 ## 2. A deterministic local-support obstruction
 
-Fix k>=2 and integer B>=0. Suppose a deterministic symmetric reservoir T has at most a pairs per part and repairs every balanced zero-sum k-request disjoint from T with a matching using at most B pairs per part (possibly with extra terminal-free components). Then for an absolute positive constant depending on k,B,
+Fix k>=2 and integer B>=0. Suppose a deterministic symmetric reservoir T has at most a pairs per part and repairs every balanced zero-sum k-request disjoint from T with a matching using at most B pairs per part (possibly with extra terminal-free components). If B>=k, then for an absolute positive constant depending on k,B,
 
     a >= c_(k,B) n^((3k-1)/(B+2k)).                           (3)
 

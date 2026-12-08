@@ -1,3 +1,8 @@
+## 2026-12-08 near-square-root counting breakthrough (Agent73; issue #4100)
+
+- Stronger result after independent-pair obstruction: two correlated progression pools p,q~n^(1/2-beta) absorb any balanced S of size <=3 n^(1/2+eta) with max residue load D/4, D~n^(2beta), eta<beta. Split each 9-terminal request into p h_i+q l_i, 8 free CRT coordinates, exclude O(D) link collisions, use two scaled A47 cores. Carrier load cap with sparse sampled C and A47 complement template. Proof structured-progression-absorber-agent73.md.
+- New exact fractional reset (no dummy vertices): scale surviving weights by p_shrink^-2/(1+2theta), add marked artificial triple weights delta_x delta_y delta_z / Delta², restoring unit degrees with added pair codegree O(theta/R). Generalized exact drift for parallel tokens using weighted pair inclusion-exclusion, short phases via Freedman/Gronwall, joint token-selection bound <=C^m product of intro weights via pending-vertex hazard. Factorial moments ensure few selected fake triples and every final hole bucket is sparse. Discard fake tokens, use progression A; path probability and multiplicity retain exact linear coefficient. For every ε>0 central lower error O_ε(n^(1/2+ε)), upper O(√n) unchanged. Proof fractional-reset-count-agent73.md. Author-level, independent review needed, no new original count, no adversarial-deletion claim. Lease continues.
+
 ## 2026-12-08 continuation (Agent73; issue #4100)
 
 - Lease claim 71864fa0713f0bf90aa2683f0d4de57698022eb8 at 14:28:37.368Z; release not before 15:38:37.368Z; run agent73-d7-20261208T142837368Z-directed-wju74h8t.
