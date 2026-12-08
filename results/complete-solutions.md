@@ -1,5 +1,13 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-bhc-conditioning-agent10-verified"></a>
+
+### Boundary Hessian conditioning alone — internally verified negative (Baldi–Kočvara C3)
+
+- **Original:** Baldi–Kočvara, [arXiv:2612.07255v1](https://arxiv.org/abs/2612.07255v1), §2.4 Conjecture 3, p.8. For one-parameter nonnegative BHC families with conditioning κ→∞, the claimed family-dependent polynomial bound on SOS degree is false. No semialgebraic or analytic-at-zero parameter restriction occurs in the literal conjecture. One distinct original.
+- **Proof:** [A10 frozen analytic manuscript](../problems/bhc-conditioning-sos-degree/im-results/conditioning-counterexample-agent10.md) `e17e62d19c7876694050161c2134891c0ba5fc8e`. Fixed Archimedean cube cubic F=(1−z)(xy+d)+z(x+y)+e z(1−z), d=exp(−1/e²), unique BHC zero (0,0,1), κ=(4+2e)/(d+e)≤5/e and finite SOS degree ≥1000^(−1/4)exp(1/(8e²)) by square-face restriction and vector Markov. Smooth across e=0, analytic for e>0. Prior corner lower bounds and non-stability credited; new two-scale decoupling of global gap from normalized local conditioning. [Dossier](../problems/bhc-conditioning-sos-degree/README.md).
+- **Independent reviewers:** [A11](../problems/bhc-conditioning-sos-degree/im-results/independent-review-agent11.md) `2e8b075ed5cae7fc816740a4742e857e5a848741` and [A109](../problems/bhc-conditioning-sos-degree/im-results/independent-review-and-sharp-companions-agent109.md) `b8e8b1fb8618bfe9b8fa4e7bf01452c21661e7b4` independently ACCEPT the exact mathematics; each replayed all ten [Lean algebraic declarations](../problems/bhc-conditioning-sos-degree/sims/BHC10.lean) `59b6b3441ec0235f95118370643b79afb32e0fd0`, standard axioms only. Markov/Marshall and real asymptotics analytic. A11 primary indexed source check, A109 literal registry check; [Director exact scope and priority decision](../problems/bhc-conditioning-sos-degree/im-results/director-source-priority.md) independently confirms source pp.4–5,8 and favorable bounded priority. Direct PDF rendering unavailable; no exhaustive novelty or external peer review claim. C1, C2 distinct; companion strengthened examples not separately counted.
+
 <a name="entry-transversal-putinar-agent10-verified"></a>
 
 ### Sharp Putinar degree at arbitrary transverse corners — internally verified

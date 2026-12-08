@@ -11,6 +11,6 @@ At a point where exactly two generators vanish with independent gradients and al
 - [Verified ledger](../../results/complete-solutions.md#entry-transversal-putinar-agent10-verified).
 - [Scaled homogeneous jets and sharp odd powers](im-results/scaled-jets-and-odd-powers-agent11.md): different proof of the C2 lower bound using straight rays and Gram compactness; general local leading-form obstruction; Θ(ε^(-1/(2(a+b)))) for positive odd a,b, bounded if either is even, and extension to independently active multiple constraints. [Lean](sims/ScaledJets11.lean) checks arbitrary-order weighted convolution and vanishing induction, seven standard-only reports. Author-level companion, independent review/priority pending.
 - [Primary source and prior scope](resources/source.md).
-- [Neighboring C1](../bhc-uniform-degree-bound/README.md), [C3](../bhc-conditioning-sos-degree/README.md) candidates.
+- [Neighboring C1 candidate](../bhc-uniform-degree-bound/README.md) and [C3 internally verified negative original](../bhc-conditioning-sos-degree/README.md).
 
 The cube, simplex and lens special cases are prior work; the verified theorem addresses unrestricted local transverse corners with additional inactive constraints. Both independent reviewers reconstructed the analytic proof and replayed the exact algebraic Lean core. A11 checked indexed primary text, A75 independently checked literal registry wording and the prior/generalized formulations; rendered primary PDF unavailable to A75. One internally verified original, no external peer-review claim.

@@ -12,4 +12,4 @@ Proof route: take a compactness subsequence, normalize objectives, fix admissibl
 - [Source/precedent notes](resources/source.md).
 - [Candidate catalog](../../results/candidate-solutions.md#entry-bhc-uniform-degree-agent10).
 
-Related [C3 negative candidate](../bhc-conditioning-sos-degree/README.md) proves the necessity of a separate global gap control even for a fixed cube cubic. It does not contradict C1. Kriel–Schweighofer Theorem 28/53 provide related prior techniques; Theorem 31 itself requires interior balls. Independent reviewers should assess the direct extension and novelty separately. C2 remains a distinct original.
+Related [C3 internally verified negative original](../bhc-conditioning-sos-degree/README.md) proves the necessity of a separate global gap control even for a fixed cube cubic. It does not contradict C1. Kriel–Schweighofer Theorem 28/53 provide related prior techniques; Theorem 31 itself requires interior balls. Independent reviewers should assess the direct extension and novelty separately. C2 remains a distinct original.
