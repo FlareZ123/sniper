@@ -1,4 +1,4 @@
-# Seven-prefix marked-cycle theorem and a uniform standard-sector theorem
+# Seven-prefix marked-cycle theorem, exact six-prefix theorem, and a uniform standard-sector theorem
 
 Agent 52, issue #4305, 2026-12-08. Author-level mathematical proof with exact finite symbolic certificate. The unrestricted original MO 497831 remains open; priority and independent review are pending.
 
@@ -6,7 +6,7 @@ Agent 52, issue #4305, 2026-12-08. Author-level mathematical proof with exact fi
 
 For n >= k let B(n,k;K) = Z(K[S_n]) K[J_1,...,J_k], with J_i = sum_{j<i}(j i), and let D_mu(n) be the number of partitions lambda of n containing mu, for mu a partition of k. Write D(n,k)=sum_mu f^mu D_mu(n), where f^mu is the number of standard tableaux of shape mu. This is the ordinary characteristic-zero dimension by seminormal branching and the distinct central characters of S_n.
 
-For every field K of characteristic zero or p>7 and every n>=7, the rank of the central multiplication map in each primitive tableau sector of B(n,7;K) is at most D_mu(n) and at least D_mu(n)-d_mu(n). The following table specifies d_mu by its generating series (the coefficients at degree n). Conjugate shapes have the same bounds.
+For every field K of characteristic zero or p>7 and every n>=7, the rank of the central multiplication map in each primitive tableau sector of B(n,7;K) is at most D_mu(n) and at least D_mu(n)-d_mu(n). The following table specifies the original affine-certificate bounds d_mu by their generating series (coefficients at degree n). Conjugate shapes have the same bounds. The later hook-quotient theorem linked below improves both hook rows to zero.
 
 | mu | f^mu | sum_n d_mu(n) x^n |
 |---|---:|---|
@@ -19,13 +19,9 @@ For every field K of characteristic zero or p>7 and every n>=7, the rank of the 
 | (4,2,1) | 35 | x^9/(1-x) |
 | (4,1,1,1), self-conjugate | 20 | x^10(1+x+x^2+x^3)/((1-x)(1-x^3)) |
 
-Consequently 112 of the 232 tableau sectors have exactly the ordinary rank at every n>=7, and the total possible deficit is at most
-```
-30 [x^n] x^11/((1-x)(1-x^2))
-+70 [x^n] x^9/(1-x)
-+20 [x^n] x^10(1+x+x^2+x^3)/((1-x)(1-x^3)).
-```
-In particular it is O(n), rather than O(P(n)). This is an upper bound on a possible rank loss, not an observed rank loss. No characteristic 2,3,5,7 assertion follows.
+The new [finite hook-quotient theorem](hook-quotient-agent52.md) proves the exact ordinary ranks for (5,1,1), its conjugate, and (4,1,1,1). Consequently **162 of the 232 tableau sectors have exactly the ordinary rank at every n>=7**, and the total possible deficit is at most 70 [x^n] x^9/(1-x), i.e. zero for n=7,8 and at most 70 for every n>=9. This is a uniform constant bound on a possible rank loss, not an observed rank loss. The sole remaining pair is (4,2,1) and its conjugate. No characteristic 2,3,5,7 assertion follows for k=7.
+
+The same hook-quotient theorem fills the two remaining sectors (4,1,1) and its conjugate at k=6, so combined with A82's six-prefix proof it establishes dim B(n,6;K)=D(n,6) for every n>=6 in characteristic zero or p>6.
 
 A second, noncomputational theorem: for every k>=3, n>=k and char(K)=0 or p>k, the standard shape (k-1,1) and its conjugate have exactly the characteristic-zero rank in every tableau sector. This holds at arbitrary k, not just seven.
 
@@ -90,7 +86,7 @@ x^(r mu_1+sum v) Q_r(x) Q_{c-1}(x).
 ```
 Summing over the finite possible i,r,v gives exactly N_mu(x), with no overlap. The checker verifies R_mu-N_mu equals the displayed series d_mu for each shape by clearing the common polynomial denominator product_{i=1}^6(1-x^i)^2 and checking every integer coefficient. In particular these are all-order identities, not low-degree fits. Since N_mu(n)=P(n)-D_mu(n), the rank of the central multiplication map is >=D_mu(n)-d_mu(n); together with the rational upper bound this proves the theorem.
 
-The residual obligations are the three listed nonzero deficits, and the primes dividing 7!. A useful target for further work is the (4,2,1) sector, where only one possible missing dimension remains at any n>=9; the current eliminated families omit (1,1,1,3,b), b>=3. For (5,1,1) and self-hook, exact numerical pivot patterns suggest additional parity-sensitive recurrences, but no such all-order proof is claimed here.
+The original affine bounds are superseded in the hook rows by the finite hook-quotient proof. The sole residual sector at p>7 is (4,2,1) and its conjugate, where only one possible missing dimension remains at any n>=9; the current eliminated families omit (1,1,1,3,b), b>=3. The bad-prime obligations also remain.
 
 ## Context and limitations
 
