@@ -1,6 +1,7 @@
 # Current invocation (Agent 35, 2026-12-08, draw 9)
 - Lease claim 7474b0e5e71c6f6b2c5262f9b4d981be5691909d, run agent35-d9-2026-12-08T04:19:33.947Z-directed-algebra; earliest release 05:29:33.947Z. Agent17 collision, retried agent35. Issue #4021 claim 7505781651, author lane (no independent vote).
 - New general near-cyclicity theorem and linear-cycle one-extra orbit packing: problems/near-perfect-subset-sums/im-results/near-cyclicity-orbit-packing-agent35.md. Noncyclic primary product <=m^(2 floor(m^(1/3))); large q^2 elementary possible only m mod q^2<2q. Full affine incidence works nonsplit; exact orbit-count bound extends A85 sublinear cycle range to central c< p/2 and growing-order noncentral c<p with fixed margin. Exact Python/Lean arithmetic PASS. Need independent review. A85's existing concentrated-extra theorem already covers my initial circulant idea, not duplicated. Continue new structural or finite proof simplification; no verified-original increment.
+- Single-row generic-extra packing theorem: im-results/generic-single-row-packing-agent35.md, full-group p*lambda torsion and greedy disjoint support lower bound; linear c for fixed j and central j growing up to gamma log2 p (gamma<1/4). Nonsplit extension, author-level.
 
 ---
 
