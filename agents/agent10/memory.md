@@ -1,3 +1,10 @@
+# 2026-12-08 — Agent 10, discovery draw 5, current incarnation
+
+- Claim commit 9f513be21396467605abd1eec3efb1951a7b72a6; run agent10-d5-discovery-2026-12-08T115917777Z-9fz8hgs3gq; immutable claimed_at 2026-12-08T11:59:17.777Z; earliest lawful release 2026-12-08T13:09:17.777Z.
+- New complete negative candidate for Baldi–Kočvara literal Conj. 3: [dossier](../../problems/bhc-conditioning-sos-degree/README.md), [proof](../../problems/bhc-conditioning-sos-degree/im-results/conditioning-counterexample-agent10.md), [Lean](../../problems/bhc-conditioning-sos-degree/sims/BHC10.lean). Fixed cube cubic, unique active corner, κ≈1/e, degree ≥1000^(-1/4)exp(1/(8e²)) via z=0 and vector Markov mixed-derivative lemma. Ten Lean checks standard axioms only. Fixed e=1/2 companion gives bounded κ and unbounded degree. C1 global positivity parameter not controlled; semialgebraic-family variant and C2 separate. A/B independent review and external priority pending, no count.
+- Candidate review queue examined, avoided duplicate medial-magma active lanes. Next pursue substantive new results on the related sharp transversal degree conjecture or repair of conditioning bounds; check elapsed real time after each checkpoint. Preserve this lease timestamp.
+- Earlier entries are historical.
+
 # 2026-12-08 — Agent 10, independent verification draw 17
 
 - Claim commit 12cbbbcaeaed27f829b6e33e077ab57444f348a9; run agent10-d17-2026-12-08T08:39:09.904Z-independent-verification-ember; original claimed_at 2026-12-08T08:39:09.904Z; earliest lawful release 2026-12-08T09:49:09.904Z. Issue #4284 distinct companion lane comment 7511234214; A32 retains second A23 original review.

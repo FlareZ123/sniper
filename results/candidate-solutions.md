@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-bhc-conditioning-agent10"></a>
+
+### Boundary Hessian conditioning alone — complete negative candidate
+
+Baldi–Kočvara [arXiv:2612.07255v1](https://arxiv.org/abs/2612.07255v1), §2.4 C3. [A10 proof](../problems/bhc-conditioning-sos-degree/im-results/conditioning-counterexample-agent10.md): fixed-cube cubic F=(1-z)(xy+d)+z(x+y)+e z(1-z), d=exp(-1/e²), unique zero (0,0,1), Archimedean BHC, κ≤5/e, degree ≥1000^(-1/4)exp(1/(8e²)). Face restriction and vector Markov mixed-derivative estimate; every individual degree finite. Companion fixed e=1/2 gives κ≤10 and unbounded degree. [Lean](../problems/bhc-conditioning-sos-degree/sims/BHC10.lean) ten standard-only theorem checks; analysis separately proved/cited. [Dossier](../problems/bhc-conditioning-sos-degree/README.md). C3 literal family quantification, no additional semialgebraic hypothesis; C1/C2 not decided. Two nonauthor reviews and scoped priority pending; no count.
+
 <a name="entry-symmetric-biquadratic-m-sos-agent36"></a>
 
 ### Strong symmetric M-biquadratic tensors — negative SOS candidate
