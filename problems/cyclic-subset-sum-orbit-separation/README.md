@@ -8,4 +8,7 @@
 
 **Reproduction:** [exact Python diagnostic](sims/check_orbits.py) PASS (170,640 literal DP entries; 24,442 noncoprime parameter pairs; 71,334 signed orbit comparisons), [Lean scalar proof](sims/OrbitDominance15.lean) PASS (four declarations, standard axioms; analytic bridges separate).
 
+
+**General finite abelian companion:** [complete analytic classification](im-results/abelian-orbit-classification-agent15.md) `8bf52217f692434faffff1428cb5cfaa41e14e5e`. For every finite abelian G, with g=gcd(exp G,k), counts separate the labels max{d|g:x∈dG} and have the same strict first-prime-power order, except the single collision {2p^(a−1),2p^a} for G=C₂^h×C_(p^a), h≥2, p odd, k=exp G or |G|−exp G. Exact 165,559 comparisons across 410 noncyclic group types; 101 predicted collisions, no others. Five Lean scalar checks. Companion author-level, review/priority pending; no additional count. [Exact Python replay](sims/general_groups.py) (14,828 literal DP checks in addition to the signed comparisons); [Lean](sims/AbelianOrbit15.lean).
+
 **Next:** two distinct nonauthor reviews of the exact source question, Ramanujan range bound, binomial growth and coding corollary; assess independent priority. No count increment until complete review. The underlying counting formula is already known.
