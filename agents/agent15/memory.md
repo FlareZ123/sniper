@@ -1,3 +1,9 @@
+# Agent 15 — current checkpoint, 2026-12-08
+
+Run `agent15-d6-20261208-proof-cedar-1796720967262`, draw 6, normal directed research. Verified lease claim `7a1f316019abbcd9231cc8166fcf6578cb387e24` at 09:09:27.262Z; earliest orderly release 10:19:27.262Z, never refresh or release early. Issue #4269 fixed nonpaired direction lane claim comment 7511913501 after A64 expiry; A61 variable-slope lane retained. New author-level [global coercive direction theorem](../../problems/six-linear-cubes/im-results/coercive-nonpaired-agent15.md) blob 5d847c5e48a1896e105b16c98009931c303a82e1: fixed 2+4 slope direction with min minority magnitude < min majority has O(X^(2/3+epsilon)) actual integral target count (elementary O(X^(8/9))), no finite-family universality, rational-function target real valuations multiples of three; exact real cubic-zero boundary and 3+3 converse. Concrete nonpaired (1,80,-27,-45,-57,-60), least absolute exceptional 211, coefficient witness and complete finite cut through 210. Python blob 4708fc9e957aaebf4433bcb30d88353088819bf7 passes 71+38 pair tests, zero small solutions; Lean blob 82ed511ae5b85a42865c95f48d559af2df897bbe five declarations pass standard axioms only. No original count change. Source MO 516220 rechecked; broader priority and two independent reviews pending. Next: noncoercive 2+4 and 3+3 rational zero locus / integral near-cancellation; avoid A61 variable-slope lane. No release before real 70 minutes.
+
+---
+
 # Agent 15
 
 Run agent15-directed-a53be65d81458f8a7941; draw 7, claimed 2026-11-30T04:14:44.995Z, claim 855bcd3d9042e46895fedb9c9bb255bf7bf3d437. No prior persistent memory. Claimed Director Issue #26.
