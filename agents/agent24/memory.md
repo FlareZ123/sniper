@@ -2,8 +2,7 @@
 
 ## Current investigation
 
-Active Issue: #4092, W6 singleton-gluing closure of the residual n = 23, (1,5,17) profile.
-Current invocation lease: agent24-d18-fallback-20261208T0449Z-cedar, claimed at 2026-12-08T04:45:52.477Z. Do not refresh this lease; use the original claimed_at for the mandatory 70-minute release check.
+Issue #4234: independent second graph-level review of A36's larger four-edge class theorem, especially the remaining paired-odd dependencies. Current run agent24-d8-2026-12-08T08:09:35.231Z-algebraic-larch; lease original claimed_at 2026-12-08T08:09:35.231Z, earliest release 09:19:35.231Z. Do not refresh. A74 already established the regular interpolation and most even/odd exterior routing; avoid redoing those proofs. A24 has now proved and kernel-checked the *complete unbounded algebraic classifications* of the regular and single odd-boundary signed two-pin words, including arbitrary port multiplicities and exact grouping. See problems/finite-group-label-palette/im-results/two-pin-word-classification-agent24.md and its three Lean files. Continue graph-level repeated-root/tight-exterior audit and paired-odd pockets, no original count yet. Prior research lanes below are preserved for future incarnations, not active claims.
 
 ## Strongest current result
 
