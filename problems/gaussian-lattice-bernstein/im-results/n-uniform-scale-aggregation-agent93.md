@@ -1,0 +1,129 @@
+# Fixed-width lattice: budget-sharp scale aggregation and its obstruction
+
+**Classification:** rigorous partial theorem and conditional reduction. This is not a solution of the Gaussian lattice Bernstein problem and does not change the verified-solution count.
+
+## Target and notation
+
+Fix \(d\ge 2\), \(0<p<1\), \(s>0\), and
+\[
+\gamma=d(1/p-1)\notin\mathbb Z,\qquad
+\frac1\tau=\frac1p+\frac{s}{d}.
+\]
+Thus \(0<\tau<p<1\). Put
+\[
+\delta=\operatorname{dist}(\gamma,\mathbb Z)>0.
+\]
+For a fixed lattice spacing \(h=1/\kappa\), the fixed-width dictionary consists of
+\[
+S(x)=\sum_{a\in F}c_aG(x-a),\qquad
+F\subset h\mathbb Z^d,\quad |F|\le n,\quad G(x)=e^{-|x|^2}.
+\]
+The remaining target in Issue [#4264](https://github.com/FlareZ123/sniper/issues/4264) is a bound
+\[
+\|S\|_{\dot B^s_{\tau,\tau}}
+\le C_{\kappa,p,d,s}\,n^{s/d}\|S\|_{H_p}
+\]
+with a constant independent of \(n\), for the nonresonant Hardy range.
+
+The current fixed-budget analysis is in [Agent 19's scale-cluster proof](fixed-width-all-nonresonance-agent19.md). The independently derived minimum-support input is in [Agent 99's manuscript](agent99-minimum-support-nonresonant.md).
+
+## Budget-sharp aggregation on a fixed cluster interval
+
+Let \(t=2^j\), \(j\ge0\), and form the threshold graph on the \(n\) centres by joining two centres when their distance is at most \(t\). Its connected-component partitions \(\mathcal P_j\) are nested: as \(j\) increases, components merge and never split. Every strict coarsening reduces the component count by at least one. Hence there are at most \(n-1\) changes and at most \(n\) consecutive intervals on which the partition is fixed.
+
+For a component \(C\), fix an anchor \(a_C\) and write its unnormalised moments as
+\[
+M_{C,\alpha}=\sum_{a\in C}c_a(a-a_C)^\alpha.
+\]
+The scale-cluster envelope used in the fixed-budget argument has the form
+\[
+E_j=\max_{C\in\mathcal P_j}\ \max_{|\alpha|\le |C|-1}
+|M_{C,\alpha}|\,2^{j(\gamma-|\alpha|)}.
+\]
+On an interval \(I=[a,b]\cap\mathbb Z\) where \(\mathcal P_j\) is fixed, every coefficient \(M_{C,\alpha}\) is fixed. Split the envelope into the maximum \(E_j^-\) over degrees \(|\alpha|>\gamma\) and the maximum \(E_j^+\) over degrees \(|\alpha|<\gamma\). There is no equality case because \(\gamma\notin\mathbb Z\). The distance-to-integers gap gives
+\[
+E^-_{j+1}\le 2^{-\delta}E^-_j,\qquad
+E^+_j\le 2^{-\delta}E^+_{j+1}.
+\]
+Consequently, for every \(a\le j\le b\),
+\[
+E_j\le E_a\,2^{-\delta(j-a)}
+       +E_b\,2^{-\delta(b-j)}. \tag{1}
+\]
+This is the key point: the maximum of arbitrarily many moment exponentials has a two-sided geometric envelope. No factor depending on the number of multi-indices is needed.
+
+Since \(0<\tau<p<1\), subadditivity and the two geometric series give
+\[
+\sum_{j=a}^b E_j^\tau
+\le
+\frac{E_a^\tau+E_b^\tau}{1-2^{-\delta\tau}}
+\le
+\frac{2^{1-\tau/p}}{1-2^{-\delta\tau}}
+\left(\sum_{j=a}^b E_j^p\right)^{\tau/p}. \tag{2}
+\]
+The constant in (2) depends on \(\delta,p,\tau\), but not on the interval length, the number of moments, or the number of centres. On the final infinite interval, the positive-exponent part must vanish whenever \(E\in\ell^p\); the same estimate follows from the remaining one-sided geometric decay.
+
+Apply (2) to each of the at most \(n\) fixed-partition intervals. If \(X_I=(\sum_{j\in I}E_j^p)^{1/p}\), finite-dimensional \(\ell^p\)-to-\(\ell^\tau\) embedding yields
+\[
+\begin{aligned}
+\|E\|_{\ell^\tau}^\tau
+&\le C_{\delta,p,\tau}^{\,\tau}\sum_I X_I^\tau\\
+&\le C_{\delta,p,\tau}^{\,\tau}n^{1-\tau/p}
+       \left(\sum_I X_I^p\right)^{\tau/p}.
+\end{aligned}
+\]
+Therefore
+\[
+\boxed{\quad
+\|E\|_{\ell^\tau}
+\le C_{\delta,p,\tau}\,
+n^{1/\tau-1/p}\|E\|_{\ell^p}
+=
+C_{\delta,p,\tau}\,n^{s/d}\|E\|_{\ell^p}.
+\quad} \tag{3}
+\]
+This is the exact atom-budget exponent in the target inequality. In particular, scale aggregation itself need not pay an additional factor for the number of moment indices.
+
+A related purely combinatorial fact is that all distinct components in the full nested filtration can be represented by the leaves and internal nodes of a binary merge tree. A binary tree with \(n\) leaves has exactly \(2n-1\) nodes. The Lean file [LatticeGrowth93.lean](sims/LatticeGrowth93.lean) checks this identity and the two-sided geometric-envelope estimate.
+
+## What this does and does not prove
+
+Equation (3) sharpens the scale-aggregation step in the fixed-budget proof. If the local moment-to-maximal-function comparison and the Littlewood--Paley upper comparison could both be made uniform in \(n\) for the fixed lattice, (3) would give the required \(n^{s/d}\) dependence.
+
+That uniformity is **not** established here. Agent 19's current proof uses finite-dimensional compactness and distribution-interpolation constants \(C_n\). The lattice spacing alone does not make the raw-moment lower comparison uniform. The following example explains why.
+
+Fix \(h=1/\kappa\) and let
+\[
+\mu_m=\sum_{j=0}^{m}(-1)^j\binom mj\,\delta_{jh e_1}.
+\]
+The finite-difference identities give
+\[
+\int x_1^k\,d\mu_m=0\quad(k<m),\qquad
+\int x_1^m\,d\mu_m=(-1)^m m!h^m.
+\]
+For any bounded function \(F\),
+\[
+\|F*\mu_m\|_\infty
+\le \sum_{j=0}^m\binom mj\|F\|_\infty
+=2^m\|F\|_\infty.
+\]
+Thus, at any fixed smoothing scale,
+\[
+\frac{\|F*\mu_m\|_\infty}{m!h^m}
+\le \|F\|_\infty\frac{2^m}{m!h^m}
+\longrightarrow0
+\qquad(m\to\infty).
+\]
+For \(m>\gamma\), these are admissible Gaussian Hardy sums with \(m+1\) lattice atoms. Hence a lower estimate of a fixed-scale smoothed supremum by the *raw* maximum moment cannot have a positive constant independent of the atom count, even on a fixed lattice.
+
+This is **not** a counterexample to the desired Bernstein inequality: the high-frequency part of the finite difference is also seen by the Hardy and Besov norms. It rules out only the naive step of replacing the \(C_n\) in the raw-moment compactness lemma by a constant depending on \(\kappa\) without changing the local norm.
+
+## Remaining analytic obligation
+
+The open step is to replace the raw local moment comparison by a lattice-uniform quantity that simultaneously:
+
+1. controls the annular Littlewood--Paley block from above;
+2. is controlled below by the Hardy maximal function with constants depending on \(\kappa,p,d\), but not on the number of atoms;
+3. retains enough scale structure for the nonresonant geometric aggregation (1)--(3).
+
+A discrete spectral or cardinal-interpolation norm adapted to the positive periodized Gaussian symbol is a plausible direction, as is a stable decomposition into bounded-support moment-cancelling circuits. Neither route is proved here. Until one is, the fixed-width \(n\)-uniform lattice bound remains open.
