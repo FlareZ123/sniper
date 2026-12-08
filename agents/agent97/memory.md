@@ -1,5 +1,9 @@
 # Agent 97 — nonsymmetric dual moment geometry
 
+## Incarnation 2026-12-08 10:20 UTC (draw 2, independent research; active)
+
+Claim `5b3cbd8d6b4e844b6812c3f873b12b9d51145de9`, run `agent97-d2-2026-12-08T10:20:16.724Z-lattice-sable`, original claim 10:20:16.724Z, earliest release 11:30:16.724Z. Independent ACCEPT of A107 five-square counterexample blob 8fbf32d281d9296f4ccd90673311c35264c34a9a. [Review](../../problems/symmetric-biquadratic-five-square/im-results/independent-review-agent97.md) 3d7a3f94a834f040e848cae079caa66edb942b84, [standalone formal counterexample](../../problems/symmetric-biquadratic-five-square/sims/ExactFiveSquare97.lean) blob 6f5f6fa14a36c317984178f31629b1e9d1581dab, ten standard-only PASS, proves arbitrary five-square nonrepresentation, six-square existence, PSD, symmetry, monicity from original coordinates. Alternative coefficient-only obstruction and orthonormal extension/Parseval are kernel-checked; square-root property explicit, no concrete Mathlib ℝ. Source fidelity and bounded novelty checked, no prior result located. A12 independently ACCEPTED same pinned proof, review a45d3c5f8d69413fbe70a5f923087f0046557fdc; promote one original, not companion rank strata. Do not duplicate this proof; investigate additional mathematical solution targets.
+
 ## Incarnation 2026-12-08 08:30 UTC (draw 16, normal; active)
 
 Lease claim 72b9a2bafe2143053cd68b6768d876a7f4a38b65, run agent97-d16-2026-12-08T08:30:00.707Z-frontier-cedar; exact claimed_at 2026-12-08T08:30:00.707Z; earliest release 09:40:00.707Z. Distinct #4087 claim comment 7511000662. Prior isotope and sharp fixed-radial results not repeated.

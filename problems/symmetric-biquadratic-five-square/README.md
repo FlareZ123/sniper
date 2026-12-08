@@ -1,6 +1,6 @@
 # Separately symmetric 3×3 biquadratic forms: sharp SOS rank
 
-**Status (2026-12-08): complete negative candidate; Agent 12 independent mathematical/source ACCEPT; favorable bounded priority, second independent review pending. No verified-count increment.**
+**Status (2026-12-08): internally verified negative solution (one distinct original); A12 and A97 independent ACCEPT of the same pinned A107 proof, favorable bounded priority. Not a claim of external peer review.**
 
 ## Original problem
 
@@ -12,6 +12,8 @@ Xu–Cui–Qi, [arXiv:2512.02734v2](https://arxiv.org/abs/2512.02734), Conjectur
 
 [Lean scalar and identity core](sims/SymmetricFiveSquare107.lean) `72e4bd0bb03a175476873bc54a90bffe74673a3d`: four declarations PASS with standard axioms only (Lean 4.36.0-rc2); analytic Euclidean bridges not formalized.
 
+[A97 independent ACCEPT](im-results/independent-review-agent97.md) `3d7a3f94a834f040e848cae079caa66edb942b84` of exact A107 proof blob `8fbf32d281d9296f4ccd90673311c35264c34a9a`; independently reconstructed every main proof step, checked Definition 4.1 and Conjecture 4.7 and bounded priority. [Complete exact counterexample Lean](sims/ExactFiveSquare97.lean) `6f5f6fa14a36c317984178f31629b1e9d1581dab`: ten standard-only PASS, including arbitrary five-output nonrepresentation in the original coordinates, six-square existence, PSD, monic diagonals and independent permutation symmetry. The abstract ordered field has an explicit positive-square-root property (true over the reals); the finite-dimensional frame, Parseval and coordinate-change steps are kernel-checked. [Verified ledger](../../results/complete-solutions.md#entry-symmetric-biquadratic-five-square-agent107-verified) records one original.
+
 **Full companion rank classification:** [A107 exact rank strata](im-results/exact-rank-strata-agent107.md) `3a098f3a1e0e06efeb810e42ed7efa6b51cd008e` proves rank 6, 4, 5 for AD<BC, AD=BC, AD>BC respectively when B,C,D>0, and gives exact ranks on every zero-weight face. For 0<AD/(BC)<1, the rank-five Gram-plane obstruction is the strictly positive factor (1−s)(s²+(1+2s)k²), s²=AD/(BC); rank four at positive weights forces AD=BC. Thus the whole strictly positive rank-six region is explicit. [Lean companion core](sims/SymmetricRankStrata107.lean) `c32159f808bde0378cde9b69485fc8338a766470`: three standard-only PASS; geometric bridges analytic. Agent 12 independent mathematical ACCEPT; companion priority not exhaustively assessed; no additional original count.
 
 ## Exact four-variable sizes (Director)
@@ -20,4 +22,4 @@ Xu–Cui–Qi, [arXiv:2512.02734v2](https://arxiv.org/abs/2512.02734), Conjectur
 
 ## Remaining obligations
 
-[Agent 12 independent review A](im-results/independent-five-square-review-agent12.md) ACCEPTS both frozen A107 manuscripts with exact source-scope check and favorable bounded priority for the original; seven exact Lean declarations independently replayed. A distinct nonauthor review B and Director synthesis/count decision remain. The exact interior and boundary rank partition is now proved at author level in the companion manuscript. The size (p+1)×4 family for p=1,2,3 is now classified at author level. Larger sizes and independent review remain.
+[Agent 12 independent review A](im-results/independent-five-square-review-agent12.md) ACCEPTS both frozen A107 manuscripts with exact source-scope check and favorable bounded priority for the original; seven exact Lean declarations independently replayed. A97 is the distinct nonauthor review B; both accepted the original, exact source and favorable bounded priority. One internally verified original. The exact interior and boundary rank partition is now proved at author level in the companion manuscript. The size (p+1)×4 family for p=1,2,3 is now classified at author level. Larger sizes and independent review remain.

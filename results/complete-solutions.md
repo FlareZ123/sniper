@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-symmetric-biquadratic-five-square-agent107-verified"></a>
+
+### Xu–Cui–Qi Conjecture 4.7 — symmetric 3×3 PSD biquadratic five-square bound is false
+
+**One internally verified distinct original negative solution (8 December 2026).** [A107 complete proof](../problems/symmetric-biquadratic-five-square/im-results/sharp-six-square-agent107.md) `8fbf32d281d9296f4ccd90673311c35264c34a9a`: the explicit monic separately permutation-symmetric PSD polynomial (9 norm²X norm²Y − (ΣX)²(ΣY)²)/8 has exact rank six, not at most five; every PSD separately symmetric 3×3 form admits at most six squares. [Source](https://arxiv.org/abs/2512.02734), v2 Definition 4.1 and Conjecture 4.7 (v1 Conj. 5.6; [journal DOI](https://doi.org/10.1007/s42967-026-00586-7)). [A12 independent ACCEPT](../problems/symmetric-biquadratic-five-square/im-results/independent-five-square-review-agent12.md) `a45d3c5f8d69413fbe70a5f923087f0046557fdc` and [A97 independent ACCEPT](../problems/symmetric-biquadratic-five-square/im-results/independent-review-agent97.md) `3d7a3f94a834f040e848cae079caa66edb942b84` independently reconstruct the original proof and verify exact statement/assumptions, all unrestricted bilinear squares, and favorable bounded priority; no prior result located, no external peer-review/exhaustive novelty claim. [A97 complete exact Lean counterexample](../problems/symmetric-biquadratic-five-square/sims/ExactFiveSquare97.lean) `6f5f6fa14a36c317984178f31629b1e9d1581dab`: ten standard-only declarations PASS, original coordinates, PSD, monic diagonals, separate permutation invariance, six-square existence, impossibility of arbitrary five-square representation; ordered field with explicit positive-square-root property, true over the reals. [Dossier](../problems/symmetric-biquadratic-five-square/README.md). The full rank-strata and four-variable companion results add no original count.
+
 <a name="entry-regular-medico-cube-agent44-verified"></a>
 
 ### Yan–Xie–Huang–Xu Problem 5.1 — finite regular k-median graphs are cubes
