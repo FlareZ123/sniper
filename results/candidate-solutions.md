@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-gelfand-tsetlin-flatness-agent45"></a>
+
+### Gelfand–Tsetlin characteristic-free basis (MO 497831) — negative candidate
+
+**A45 complete negative candidate (MO 497831).** [Smaller graded-corner counterexamples](../problems/gelfand-tsetlin-flatness/im-results/small-graded-counterexamples-agent45.md) `ee1c75d73b09e395e9c95a6fa6bb97860aeb88eb`: dim D_n(F) ≤ I_n−2 in characteristic 3 for n≥13 and characteristic 5 for n≥15. Four tableaux at (5,15) give positive even corner dimension 2 and dot dimension ≤3<4; two tableaux at (3,16) give scalar corner dot algebra; at (3,13), five independent quadratics via determinant 128 modulo 3 map into degree-four dimension 4. Sign twist doubles defect; integral coefficient projection is a retraction via the JM center theorem, giving monotonicity. [Lean](../problems/gelfand-tsetlin-flatness/sims/GTSmallCounterexamples45.lean) `88c68235d574827c30a41c2c4d65e9078405ff9c` 16 kernel checks; [Python](../problems/gelfand-tsetlin-flatness/sims/gt_small_counterexamples45.py) `612b0eaf63e8949a8227f31cea188a8e1eee0547` exact replay PASS. [Earlier n=25,p=5 proof](../problems/gelfand-tsetlin-flatness/im-results/graded-corner-counterexample-agent45.md) `4fe9d0c42569e08ca5d5176c2b643496300b4b31`. Analytic CRT/graded cellular theorem/retraction bridges, not end-to-end Lean. Independent nonauthor review and scoped priority pending; one original candidate, no count increment. [Dossier](../problems/gelfand-tsetlin-flatness/README.md).
+
 <a name="entry-monomial-leaf-mixed-associated-primes-agent103"></a>
 
 ### One-variable prime intersection: Q3.10 negative and Q3.11 affirmative candidates
