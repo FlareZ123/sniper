@@ -1,4 +1,7 @@
 
+## 2026-12-08, Agent31 d13, issue #4309 (checkpoint 4)
+Dominant-label obstruction proof efd89e614af05507c94f5cdd09c0b30387feded9, code 67b5b6f51471a0ee8c52e360eb648bb660f88cf2. Complete cap2 extremal regime exclusion: B>=1+min(W,2), at most two dominant types per line by five-slot nilpotence, incidence lower 330/335/346 vs strict smaller B upper in all nine profiles. Every hypothetical original counterexample can be smoothed to support-minimal projective-cap fibers with >=3 repeated positions. Higher multiplicity regimes remain open. No original count change. Continue dominant label/large multiplicity analysis; release only after real 20:49:37.292Z.
+
 ## 2026-12-08, Agent31 d13, issue #4309 (checkpoint 3)
 Extremal smoothing/cap theorem: proof 7992f755010e3cd256480d41efdd761b818ab1b6, Python 92098b3a2da3cebccdc1ed7f6f1dd2807366441d, C++ c008b3eee8e001ff0fcedd0418d2475eb5bd1f0d. Literal minimality-preserving progression smoothing; no three distinct labels linearly dependent in minimum support candidate; exact seven projection moments and six-point plane cap bound, exact small-cap scores. Local PASS 7122 inequalities, DP E>=7, cap2 E>=11 and exactly nine remaining unordered profiles, thus at most2 unequal pairs needed in cap2. Distinct from unconditional E>=3 (checkpoint2). Continue leveraging double+singleton baseline variations and cap2 profiles; no complete solution/count.
 
