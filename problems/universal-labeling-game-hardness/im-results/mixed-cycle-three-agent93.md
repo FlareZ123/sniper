@@ -2,6 +2,8 @@
 
 8 December 2026. **Author-level unbounded companion theorem, exact finite local certificate; independent review and external priority pending. No new original-problem count.** This removes the prohibition on mixed triangular and nontriangular cycle articulations in a substantial rooted subclass of the earlier [three-label theorem](three-label-cactus-agent93.md).
 
+**Subsequent strengthening:** [arbitrary bridge ingress](spine-cycle-three-agent93.md) removes this paper's rooted-entry condition under its remaining structural assumptions. The present cycle transfer is retained as its base theorem.
+
 ## Theorem
 
 Write t(v) for the number of triangular blocks at v in a finite simple cactus G and a(v)=deg(v)-t(v). Assume a=max a(v)<=3. A long cycle is a block of length >=4. A triangular component is a nonempty connected component of the union of all triangle edges.
