@@ -1,6 +1,6 @@
 /* Exact determinant-tensor recognition by split members of a quadratic pencil.
    Generic finite-field arithmetic: compile -DPRIME=3,5,7 (prime fields),
-   or -DPRIME=4,8,9 (quadratic/cubic extension fields).
+   or -DPRIME=4,8,9,16,25,27 (extension fields).
    This header has no dependency on the principal-minor enumeration. */
 #pragma once
 #include <bits/stdc++.h>
@@ -9,16 +9,16 @@
 #endif
 namespace FG {
 constexpr int q=PRIME;
-constexpr int p=q==4||q==8?2:q==9?3:q;
-constexpr int e=q==4||q==9?2:q==8?3:1;
-// x^2+x+1, x^3+x+1, x^2+1, respectively.
-constexpr int modulus=q==4?3:q==8?3:q==9?1:0;
+constexpr int p=q==4||q==8||q==16?2:q==9||q==27?3:q==25?5:q;
+constexpr int e=q==4||q==9||q==25?2:q==8||q==27?3:q==16?4:1;
+// For q=4,8,9,16,25,27 respectively: x^2+x+1, x^3+x+1, x^2+1, x^4+x+1, x^2+2, x^3+2*x+2.
+constexpr int modulus=q==4?3:q==8?3:q==9?1:q==16?3:q==25?2:q==27?8:0;
 using Mat=std::array<std::array<int,4>,4>;
 struct FF{
  int a[q][q],m[q][q],n[q],iv[q],root[q][q][q];
  FF(){for(int x=0;x<q;x++)for(int y=0;y<q;y++){
    if(e==1){a[x][y]=(x+y)%p;m[x][y]=x*y%p;continue;}
-   int xx[3]={},yy[3]={},z[5]={},v=x,w=y,t=1;for(int i=0;i<e;i++){xx[i]=v%p;yy[i]=w%p;v/=p;w/=p;;}
+   int xx[4]={},yy[4]={},z[7]={},v=x,w=y,t=1;for(int i=0;i<e;i++){xx[i]=v%p;yy[i]=w%p;v/=p;w/=p;;}
    int sum=0;for(int i=0;i<e;i++){sum+=t*((xx[i]+yy[i])%p);t*=p;for(int j=0;j<e;j++)z[i+j]+=xx[i]*yy[j];}
    for(int i=2*e-2;i>=e;i--){int c=z[i]%p,b=modulus;for(int j=0;j<e;j++){z[i-e+j]=(z[i-e+j]+p*p-c*(b%p))%p;b/=p;}}
    int prod=0;t=1;for(int i=0;i<e;i++)prod+=t*(z[i]%p),t*=p;a[x][y]=sum;m[x][y]=prod;
