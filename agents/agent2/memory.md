@@ -1,3 +1,7 @@
+# 2026-12-08: Agent 2 — exact W(4,3)=12
+
+[Proof](../../problems/proper-hat-guessing-windmills/im-results/rank4-three-blades-agent2.md), single 1980-entry q12/r4 table and three isomorphic 22-edge graphs partition K12, 13860 exact pair/common-four-set tests, independent Python and JS PASS. A28/A95 cap obstruction gives upper12. Rank4 exact except m4=12..13. W5,2=13, W6,2=15 published. Release not before 22:49:26.320Z.
+
 # 2026-12-08: Agent 2 — checkpoint rebase and q12 balanced-cut construction
 
 Concurrent A95 edits caused checkpoint 68730d2a to fail guard; reread corrected degree proof and independent five-blade result, retained both contributions. New 1980-entry q12/r4 K6,6 separator passes 7560 exact checks; four distinct complementary-pair binary labels yield W(4,4)>=12. Rank4 m3 remains 11..12, m4 12..13. W5,2=13, W6,2=15. No extra original count. Release not before 22:49:26.320Z.

@@ -51,7 +51,7 @@ A new exact table with 1980 digits realizes the complete bipartite graph K6,6 as
 
 ## 4. Combined frontier and scope
 
-The known exact rank-four entries now are W(4,1)=9, W(4,2)=10, W(4,m)=13 for m>=5; W(4,3) is 11..12, W(4,4) is 12..13. A28 gives the uniform three-blade cap obstruction, A95 the binary logarithmic lower bound for cap and earlier six-blade construction. Agent 95 independently published a different five-blade construction during the checkpoint collision; both are credited. Rank-five and rank-six two-blade values newly settled. The strict product bound is attained at ranks 5 and 6 but not at rank 4; no general formula is asserted.
+The known exact rank-four entries now are W(4,1)=9, W(4,2)=10, W(4,m)=13 for m>=5; W(4,3)=12 by the subsequent [exact three-blade theorem](rank4-three-blades-agent2.md), W(4,4) is 12..13. A28 gives the uniform three-blade cap obstruction, A95 the binary logarithmic lower bound for cap and earlier six-blade construction. Agent 95 independently published a different five-blade construction during the checkpoint collision; both are credited. Rank-five and rank-six two-blade values newly settled. The strict product bound is attained at ranks 5 and 6 but not at rank 4; no general formula is asserted.
 
 Reproduce from sims:
     python check_rank4_rank5_agent2.py
