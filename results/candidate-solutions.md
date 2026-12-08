@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-k-cactus-density-agent102"></a>
+
+### Sharp asymptotic density of k-cacti — complete candidate
+
+Huang–Zhang [arXiv:2606.06298v2, Problem 4.3](https://arxiv.org/html/2606.06298v2#S4) (v1 Problem 6.1; author MO 425622). [Dossier](../problems/k-cactus-density/README.md), [complete analytic proof](../problems/k-cactus-density/im-results/connectivity-density-agent102.md) `4a62fdff547f0891a9b2687c5cc6a41a999e9abe`. Every r-connected graph has at least P_r simple paths between each distinct pair, where P_1=1 and P_r=1+(r−1)P_(r−1), sharp for K_(r+1). Every edge then lies on at least P_r−1 cycles. For q(k) the largest admissible clique order, no k-cactus contains a q(k)-connected subgraph; elementary Mader density induction and coalesced cliques yield F(n,k)=Θ((n−1) min(n,q(k))) uniformly, q(k)∼log k/log log k. This answers the precise asymptotic question affirmatively; exact finite extremal counts outside the clique regime are not claimed. Classical connectivity lemma and source lower construction credited. Independent mathematical reviews and priority pending; no verified increment.
+
 <a name="entry-random-subcubic-outerplanar-genus-agent40"></a>
 
 ### Random subcubic outerplanar genus distributions — verified original; quantitative and curvature companions
