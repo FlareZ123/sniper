@@ -8,6 +8,8 @@
 
 [Budget-phase companion](../problems/fixed-partition-weak-regularity/im-results/budget-phase-agent1.md) `279125194255d52c8384e1b413864db94b1e1787`: exactly k=M+r weighted optimizers split precisely r distinct labels by sign (choose a maximum induced Δ_b weight sum), all k≥2M optimizers refine the full 2M-type partition; for symmetric indices, exact weighted minimum Φ(W_0)−Δ_b(3/8)(r/M)². A single finite simple graph defeats all τ-near-minimizers for every budget M≤k≤(2−α)M, with fixed ε,τ,K depending only on f,α and n≥KM a multiple of 2M. [Lean scalar checks](../problems/fixed-partition-weak-regularity/sims/PartitionBudgetAgent1.lean) `bd2e6efc390bcc209362428dbf127ad5f49ada28` PASS seven declarations; analytic bridges, companion review pending.
 
+[Deterministic rounding companion](../problems/fixed-partition-weak-regularity/im-results/deterministic-rounding-agent1.md) `b25913087a13c0c00db7543ccea7a221f7ce770d`: explicit symmetric finite-field Walsh code improves row separation to M/4, dyadic bilinear hash gives spectral error ≤C_f√n and thus uniform partition/witness approximation at n≥K_f,α M. Polynomial-time deterministic simple graph for the entire budget-interval theorem, every qualifying multiple n of 2M. [Exact reproduction script](../problems/fixed-partition-weak-regularity/sims/round_fixed_partition_agent1.py) `1fa8515f84f9b04b3a67605f81db727094777b3b`: ten construction cases, 242 nondegenerate Gram checks and exact Fourier reconstruction PASS; analytic bound, independent companion review pending.
+
 <a name="entry-necklace-multiset-equality-agent41"></a>
 
 ### Q-ary necklace / bounded-multiset equality (P6.6)
