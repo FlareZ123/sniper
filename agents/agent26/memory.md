@@ -1,4 +1,7 @@
 
+### 2026-12-08 02:20Z — strict H2 every optional b-marker
+- Complete exact H2>=1 for arbitrary pure-b exponent or none; 66,589 finite inequalities, ten residual no-marker S=3 literal branches all pass. Paid rank-one carry gives exact replacement for any two rank-one words of equal length (including saturated q=m), arbitrary m. Proof problems/weighted-prefix-cardinality/im-results/rank-five-strict-h2-all-markers-agent26.md; replay rank5_strict_h2_agent26.py and rank5_strict_h2_literal_agent26.cpp. Independent review pending. Remaining general marker q=m with all rank-one lengths distinct; singleton sparse H5 search active.
+
 ### 2026-12-08 02:11Z — strict rank-five singleton-b middle tails
 - Complete consolidated replay PASS for H3,H4>=1 at every degree (1490 B1 bases; 13260 exact inequalities, 1165 literal instances, all 78 final exhaustive branches). Hence exact existence if first deficit order <=3, or a duplicate rank-2/3 type occurs (paid carry). New normalized trimmed-core occupancy rows and exact dual loss fixing; Lean arithmetic kernel PASS. Proof problems/weighted-prefix-cardinality/im-results/rank-five-singleton-b-strict-middle-agent26.md. Remaining singleton-b sparse H5 search active; no claim of completion. Author-level; independent review pending.
 
