@@ -22,8 +22,7 @@ positive rescaling leaves cone membership unchanged.
 The box permits different parameters in all three blocks, including
 dominant/rare probability ratios up to 9, beyond the square-root
 triangle condition (which in this orientation requires t_i>=1/2).
-The diagonal result permits ratio (50/13)^2. This does not settle
-arbitrary unequal within-block masses or the limit t -> 0.
+The diagonal Bernstein result permits ratio (50/13)^2. The subsequent [hierarchical binary lift](hierarchical-skew-grid-agent59.md) covers the entire diagonal 0<=t<=9/100 and arbitrary independently unequal rare-to-dominant masses <=1/256; the Bernstein theorem itself remains unchanged.
 
 ## Exact coefficient functional
 
@@ -108,10 +107,4 @@ grid preserve the conclusion for nonzero q.
 
 ## Remaining work
 
-The simultaneous extremely skew endpoint is not yet resolved:
-fixed-ray control certificates necessarily degenerate at t=0,
-where the target is supported on fewer directions. Moving-ray
-and variable-multiplier identities are promising but require
-exact coefficient positivity; no extrapolation from numerical
-feasibility is asserted. General correlated weights are a separate
-lane (A44).
+The simultaneous extremely skew endpoint is now analytically resolved by [hierarchical binary lifts](hierarchical-skew-grid-agent59.md) for identical t<=9/100 and more general independently concentrated weights. The remaining diagonal gap is (9/100,13/50); variable-multiplier fixed-ray interval identities are the next target. General unequal within-block weights outside the existing Gram/strong-skew regimes remain open. General correlated weights are a separate lane (A44).

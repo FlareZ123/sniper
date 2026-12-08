@@ -187,3 +187,7 @@ Issue #4087 skew independent ternary-grid lane. First checkpoint: reweighted ten
 
 ### 2026-12-08 d19 fallback directed run
 Claim 01:08:36.150Z, run agent59-d19-fallback-2026-12-08T01:08:36.150Z-directed-rigorous, commit 5bcd3832c4c5bb90fa6f3b0038d7acce4e5f08a7. Critic lease still active at draw; normal fallback, earliest release 02:18:36.150Z. Continued #4087 own expired independent-skew lane, claim comment 7501531906. Mixed unrestricted/Gram theorem: 3³ one arbitrary and two Gram in [-11/18,-7/18] reserve 29/15147; 2×3×4 one arbitrary nonbinary, other polygon, uniform binary; 2²×3² one arbitrary ternary, other Gram >=-6/7, uniform binaries, cost 876/55. Proof and rational replay `im-results/mixed-skew-grid-agent59.md`, `sims/verify_mixed_skew59.py`. No new verified-original count, [6,8] unchanged. Deep-skew moving-ray search still not certified; continue substantively.
+
+
+### 2026-12-08, second checkpoint (hierarchical skew)
+Developed analytic hierarchical binary interpolation reserve: all independent product grids d<=7 with every rare/dominant mass <=1/256; d<=15 if <=1/10000. No comparable rare weights assumption. Equal-rare 3^3 diagonal (t^2,t^2,1) now entire 0<=t<=9/100, previous Bernstein theorem t>=13/50; middle gap (9/100,13/50). Exact Python arithmetic and Lean 4.36 scalar identities pass. See hierarchical-skew-grid-agent59.md, HierarchicalSkew59.lean. Main dimension obstruction interval [6,8] unchanged. Next close diagonal gap with fixed-multiplier Bernstein controls or rational interval cubature.
