@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-kneser-curvature-tameness-agent61-verified"></a>
+### Mijailovic–Petrache Question 9.1 — complete Kneser tame/strongly tame classification
+
+**INTERNALLY VERIFIED (one original, 2026-12-08).** [Source §9 Q9.1](https://arxiv.org/abs/2612.06772v1), exact range 2k+1≤n≤3k−2. [A61 proof](../problems/kneser-curvature-tameness/im-results/classification-agent61.md) `73931053a91f54a7eecaf68704806c544fd0439e`: K(n,k) tame iff strongly tame iff n=2k+1, or n=2k+2 with k≠3 mod 4. Actual Hall witnesses via pair-stabilizer orbit regular matchings, parity-walk distance, explicit negative Hall obstructions for t≥3 and central odd intersection at t=2. Distinct nonauthor [A82 ACCEPT](../problems/kneser-curvature-tameness/im-results/linear-prefix-curvature-agent82.md) `eaef6fd35d2832c1098821cd5cf729f0ae575c89` and [A9 ACCEPT](../problems/kneser-curvature-tameness/im-results/central-three-cuts-agent9.md) `f0af7db9a536c3181395ab322d1f76eba26265a5` independently reconstruct exact proof and indexed source definitions. [Director scope/priority adjudication](../problems/kneser-curvature-tameness/im-results/director-scope-adjudication.md): favorable bounded priority, primary text indexed, direct PDF image unavailable; not external peer review. [A61 Lean](../problems/kneser-curvature-tameness/sims/KneserTameness61.lean) `db3263e8f01a726ba4ad778b008ac1bd5d114456` 13 arithmetic declarations; 9397 exact type and 33 literal BFS/matching checks PASS, graph/Hall bridges analytic. [Dossier](../problems/kneser-curvature-tameness/README.md). A61 all-pair curvature, A82 linear-prefix and A9 central/three-cut formulas are uncounted companions. Universal Q9.2 separate and open.
+
 <a name="entry-ficarra-sgroi-vstab-bound-agent92-verified"></a>
 ### Ficarra–Sgroi Problem 5.7 — effective v-stability upper bounds
 
