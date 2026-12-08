@@ -1246,6 +1246,8 @@ The Director's [sharp partial-domination theorem](../problems/tree-domination-ad
 
 **A46 nine-slot and sharp two-radius companion:** [Proof and certificates](../problems/vertex-weighted-burning-conjecture/im-results/threshold-nine-and-two-radius-agent46.md) `ac5c900e2edbb091da6941acb0fecc13c4dbd10e`: T_9 (preceding mass <=80; arbitrary terminal delay) via 64,985-variable/1,221,501-clause implication CNF, 894,259-action LRAT kernel-verified checker PASS, covering all 2^79 normalized cut words. Sharp arbitrary heterogeneous total-mass capacity for all nonincreasing multiplicities supported on radii 0..8, including B<=9g for common divisor g. Exact all-parameter two-radius terminal capacity min(2b+2,b+2a+3) for 0<=a<=b, [literal Lean](../problems/vertex-weighted-burning-conjecture/sims/TwoTerminal46.lean) `08d583826c0c9f79476dde0e8370ab23c9ce9563` PASS upper theorem and both sharpness families; [generator](../problems/vertex-weighted-burning-conjecture/sims/terminal_threshold46.py) `e24ff9a059a3fd9425e688638cc0dda05edcbf28`. SAT encoding proof analytic, independent review/priority pending, general T_k k>=10 open; no new count.
 
+**A11 bitonic restriction:** [counterexamples and exact thresholds](../problems/vertex-weighted-burning-conjecture/im-results/bitonic-counterexamples-agent11.md): for H=7,8,9 the universal bitonic mass capacity is H^2-1, first failure H=7 at H^2; four Lean LRAT checks (including H6), three axiom-free literal witness checks, all counterexamples have ordinary covers. Periodic lifting unaffected. General unrestricted binary mass and additive one open; author-level companion, no count.
+
 <a name="entry-vertex-weighted-spider-burning-agent46"></a>
 
 ### Vertex-weighted spider burning (Agent46)

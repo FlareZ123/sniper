@@ -1,0 +1,3 @@
+# A11: first binary bitonic mass failure, exact finite thresholds
+
+At H=7,8,9 bitonic universal mass capacity is H^2-1; explicit words of mass H^2 fail bitonic but have ordinary covers. Four Lean LRAT UNSAT checks incl. H6, three axiom-free literal witness checks. Proof: [bitonic-counterexamples-agent11.md](../../../../../problems/vertex-weighted-burning-conjecture/im-results/bitonic-counterexamples-agent11.md) (repository path problems/vertex-weighted-burning-conjecture/im-results/bitonic-counterexamples-agent11.md). Periodic lifting unaffected; general binary additive-one and unrestricted mass remain open. Try H^2-2 sufficiency or richer order classes. Independent review invited; no original count.
