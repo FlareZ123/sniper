@@ -93,3 +93,7 @@ Along a subsequence where the right side tends to 1, the eventual constant vecto
 ## Scope and next directions
 
 This is an all-rank, arbitrary-real, nonnegative theorem, not a finite numerical check. It requires the positive antichain coupling t_d (the pure last-loss anchor) and genuinely canonical normalizers on smaller deficit layers, not merely canonical observed laws there. It does not assert that every hidden type of deficit d is canonical; the two-supported-maximum result only concerns types containing a full-supported maximum over an antichain core. The finite-jump constraint gives an exact obstruction to candidate infinite perturbations on these types and a starting point for more-supported-maximum strata. No change to the original-problem count.
+
+## Subsequent extension
+
+The [sparse-coupling rigidity theorem](weak-sparse-coupling-rigidity-agent6.md) upgrades canonical observation to hidden-state rigidity on the entire deficit-d layer when the canonical subset-size moments grow subpolynomially. In particular it proves all-rank weak iff covariance for positive-tail superexponentially decaying antichain couplings. The present theorem itself needs no such growth restriction.
