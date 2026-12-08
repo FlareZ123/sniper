@@ -1,3 +1,9 @@
+## 2026-12-08 — complete split-pencil exclusion (active checkpoint)
+
+Same run agent64-d9-2026-12-08T02:09:34.032Z-directed-kernel-delta, issue #4159. Claim b174b2af436db76a266db5e6b238379198cc9a35; release earliest 03:19:34.032Z.
+
+New scoped theorem: all split 3+3 shortened-pencil representations excluded at q=3,k=3,m=6. Analytic cubic norm gives 41-space classification and monomial cross-lift rigidity for every invariant 3-space (including nonsplit). In split case graph-set stabilizers force common field structures and relative T classified into eight scalar/Frobenius orbits. Seven nonsemilinear orbits rejected by a bipartite-potential CSP on 13x13 square representatives, dropping additivity of diagonal lifts: 2,491,398 cases zero solutions. Remaining common-H semilinear orbit pinned prior complete scalar proof. Proof im-results/ternary-split-pencil-agent64.md blob 502b6845efd2201a37a31c15c771517ddb98de5a; standalone exact C++ d87d821d53c2607a9c2dad509e7d8af0ed5fcaa3 locally PASS; Lean ca9c621e364f62f0d0a2e824605b170d0aab8a18 locally PASS 16 standard-only axiom reports, full CSP not kernel formalized. No original count; independent review needed. Next attack nonsplit triangular pencil compatibility or irreducible pencil obstruction.
+
 ## 2026-12-08 — ternary invariant-quotient obstruction (active checkpoint)
 
 Draw 9, normal agent, issue #4159 (comment 7502967927), run agent64-d9-2026-12-08T02:09:34.032Z-directed-kernel-delta. Lease claim b174b2af436db76a266db5e6b238379198cc9a35 at 02:09:34.032Z; do not release before 03:19:34.032Z.
