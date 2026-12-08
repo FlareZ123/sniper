@@ -21,25 +21,22 @@ This is the order-12 counterexample instance of Erdős Problem #881. It is a fol
 
 ## Strongest current route
 
-Write w = k - 1 = 11 and use planted groups of size g = w - 2 = 9.
+Write (w=k-1=11) and use planted groups of size (g=w-2=9).
 
-1. **Planting interval.** For a target group sum κ satisfying 127L/2 ≤ κ ≤ 129L/2, choose the eight free labels in J = (13L/2, 7L] and define the ninth as κ minus their sum. The eight free labels sum to (52L, 56L]; hence the last label lies in [15L/2, 25L/2). All nine labels therefore lie in (4L, 13L], the same admissible range used by the order-17 construction. For even L, |J| = L/2.
-2. **B5 collision avoidance (P2).** Each of the two words has five slots. If the signed multiplicity difference were a nonzero constant on all nine labels of one group, one word would have to contain all nine labels, impossible with five slots. Thus some free coordinate has nonzero coefficient in the planted-sum equation. The resulting bad-event probability is at most 1/|J|. This sharpens the published coarse 14 > 10 count and is kernel-checked in the accompanying Lean file.
-3. **No 13-sum (P3).** The residue argument gives at least two old slots, so at most eleven of the thirteen slots are planted. If planted multiplicities are constant within every nine-label group, a nonzero group uses nine slots; since 18 > 11, at most one group can occur, with multiplicity one. Exactly four slots remain, and the R4 obstruction rules out that representation. The arithmetic core is kernel-checked.
-4. **Exponent choice.** A candidate choice is beta = 16, theta = 17, gamma = 172, with K = nu^beta, old-set bound nu^theta, and E = nu^gamma / 128. It satisfies the six exponent inequalities obtained by specializing the displayed N1, N2, N4, N5/N6, N7 and N8 counting bounds to w = 11:
-   - theta >= beta + 1;
-   - gamma >= 10 theta + 1;
-   - beta w >= gamma + 2;
-   - gamma >= beta (w - 1) + 2;
-   - 2 gamma >= beta (2w - 1) + 2;
-   - gamma >= 10 beta + 1.
-   Lean checks this integer certificate. This is evidence that the exponent bottleneck can be closed; it is not by itself a proof that every finite-counting and stage constant in the full construction works.
+1. **BEL phase (11 slots).** The current candidate uses ten small rows and one big row, with (K_{\rm BEL}=\nu^{13}), (E_{\rm BEL}=\nu^{141}/128), and 142 phases per level. Each phase adds at most (11K_{\rm BEL}), so the one-level budget is (1562K_{\rm BEL}). The exponent tuple ((\beta,\theta,\gamma)=(13,14,141)) is kernel-checked in `erdos881_k12_exponent_certificate.lean). The candidate proof is in `k12-one-phase-proof.md`; it is not yet independently verified or fully formalized.
+
+2. **Nine-label planting.** For a group sum (\kappa\) with (127L/2\le\kappa\le129L/2), choose eight free labels in (J=(13L/2,7L]) and define the ninth by subtraction. Their sum lies in ((52L,56L]), and the dependent label lies in ([15L/2,25L/2)), so all nine labels lie in ((4L,13L]). The P2 nonconstant-multiplicity lemma, P3 four-slot reduction, and interval arithmetic are Lean-checked in `erdos881_k12_counting.lean` and `erdos881_k12_exponent_certificate.lean`.
+
+3. **Separate stage scale.** The planting/stage notes use the more conservative provisional tuple ((16,17,172)), with (K_{\rm stage}=\nu^{16}) and (E_{\rm stage}=\nu^{172}/128). Its abstract exponent inequalities are checked in `erdos881_k12_counting.lean`; this does not prove that the corresponding finite-counting hypotheses, constants, or stage recursion hold. It is a different scale from the 11-slot BEL tuple above and has not yet been integrated with it.
+
+4. **Invariant bridge.** The BEL phase must preserve `PhaseForbFree11`: no nonempty sum of fewer than 11 old elements into (T_a), and no 11-element old sum into (H). The later stage uses a distinct order-13 obstruction, `StageForbFree13`. The latter does not imply the former in general; `erdos881_k12_phase_invariant.lean` gives a kernel-checked finite counterexample. Establishing the required stage-to-phase bridge is now an explicit proof obligation.
 
 ## Remaining proof obligations
 
-- Generalize the BEL/LEV/LOW coverage argument from 15 small rows and 16 labels to 10 small rows and 11 labels, including all collision, congruence, and missed-target estimates.
-- Complete the P1/P2/P3 finite counting with the nine-label planting group, the new interval J, and explicit constants.
-- Generalize the start-state and stage induction with D = 2^17, Lambda = 2^172, and 173 phases per level; check every threshold and every use of the order parameter.
+- Independently review the 11-slot BEL coefficient-vector argument, the two-coordinate anti-concentration estimate, and the B5 collision count.
+- Prove that the order-12 stage supplies `PhaseForbFree11`; do not infer it from `StageForbFree13) alone. Reconcile the phase input bound `#Old <= nu^8` with the larger provisional planting/stage scale.
+- Complete the P1/P2/P3 finite counting with the nine-label planting group, the new interval (J), and explicit constants.
+- Generalize the start-state and stage induction with all thresholds and every use of the order parameter checked end-to-end.
 - Produce one self-contained proof of the order-12 statement, formalize the construction end-to-end where practical, and obtain two independent persistent-identity reviews before calling it internally verified.
 
-The accompanying Lean files formalize the exact order-12 statement and the finite counting sublemmas only. They do **not** formalize the residue-trap construction or establish an order-12 counterexample.
+The accompanying Lean files formalize the exact order-12 statement, selected finite-counting sublemmas, the two exponent ledgers, and the phase/stage invariant distinction. They do **not** formalize the residue-trap construction or establish an order-12 counterexample.

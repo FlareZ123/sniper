@@ -83,29 +83,21 @@ This is at most \(1/(16\nu)\) under
 32\nu |J_b|\le K^{11}.
 \]
 
-## Forbidden-representation events
+## Forbidden-representation events and coefficient vectors
 
-The remaining two bad events are the source proof's \(P_H\) and \(P_{T_a}\) events. Their 11-slot code count is
+The order-12 BEL statement uses `PhaseForbFree11`: no nonempty sum of fewer than 11 old elements lands in `Ta`, and no 11-element old sum lands in `H`. This is the phase invariant, because one phase adds 11 labels. The 13-slot stage obstruction is a separate predicate.
+
+For a `P_H) code, the first equation says that the sum of all 11 row labels is a target (u\notin H). The second equation consists of one distinguished row label plus ten optional terms and equals some (h\in H). Let (c_j) be the multiplicity of row (j)'s random label in that second equation. The distinguished slot gives (sum_j c_j\ge1), while there are only 11 slots, so (sum_j c_j\le11). If the coefficient vector is constant, (c_j=c), then (11c\le11) and (c\ge1), hence (c=1). Every row label occurs exactly once, so the second sum equals the first and (h=u\), contradicting (u\notin H).
+
+For a `P_{T_a}) code, at least one of the ten optional slots is absent. Thus at most ten row-label occurrences appear in the second equation. The distinguished slot still gives at least one, so a constant coefficient vector on all eleven rows is impossible.
+
+In every remaining case the coefficient vector is nonconstant. Choose rows (j\ne k) with (c_j\ne c_k). The coefficient matrix of the two equations on their independent labels is
 \[
-K^{11}\cdot 11\cdot(g+11K+1)^{10}\cdot |X|,
-\qquad X\in\{H,T_a\}.
+\begin{pmatrix}1&1\\c_j&c_k\end{pmatrix},
 \]
-For every nonconstant coefficient vector, the same two-coordinate anti-concentration argument as in the source gives probability at most \(1/E^2\) for each equation: choose two independent label variables whose coefficient vectors have a nonzero \(2\times2\) minor, condition on all other variables, and there is at most one pair of values solving the two equations.
+whose determinant (c_k-c_j\) is nonzero. After conditioning on all other labels, at most one pair of values solves the two equations, giving probability at most (1/E^2).
 
-The constant-vector case must be excluded exactly as in the source's 16-slot proof. In the 11-slot version the relevant cardinality identities are
-\[
-|\operatorname{Option}(\operatorname{Fin}(10))|=11,
-\qquad
-\sum_{r\in\operatorname{Fin}(10)}1+1=11.
-\]
-The only constant coefficient compatible with the total coefficient sum 11 is 1; that case is an already-forbidden 11-sum and is excluded by the ForbFree / target hypotheses. **This constant-vector reduction is the main dimension-sensitive point that still needs independent review.**
-
-Thus the expected number of targets failing either one of these two conditions is at most \(|U|/(32\nu)\), provided
-\[
-32\nu K^{11}\cdot11(g+11K+1)^{10}\sigma\le E^2.
-\]
-
-Combining the missed-big-label, \(P_H\), and \(P_{T_a}\) estimates, the expected number of target failures is at most \(|U|/(8\nu)\). Markov shows that the probability of at least \(|U|/\nu\) target failures is at most \(1/8\).
+The input `PhaseForbFree11` excludes violations using only old elements; the `P_H` and `P_{T_a}` events handle violations that use at least one newly chosen label. The constant-vector case is excluded by the target condition for `P_H` and by the missing slot for `P_{T_a}`, not by treating an 11-sum as a 13-sum.
 
 ## Checking the six numerical hypotheses
 
@@ -168,9 +160,10 @@ A subsequent stage may safely use the coarser budget \(3200K\), since \(2\cdot15
 
 ## What remains before this is a theorem for Erdős #881
 
-1. Independently verify the 11-slot constant-vector exclusion and the two-coordinate minor count. This is the critical mathematical review item; the source's 16-slot argument is not itself a proof of the 11-slot specialization.
-2. Integrate the one-level lemma with the 9-label planting construction and the order-12 stage. The arithmetic facts for 9 planted labels, 8 free labels, and the residual four old terms are in `erdos881_k12_counting.lean`.
-3. Formalize the specialized BEL argument in Lean against a pinned copy of the source project. `Core12_BELBase.lean` currently records only the precise target statement.
-4. Obtain independent reviews from two persistent identities before promoting any complete solution.
+1. Obtain independent review of the 11-slot coefficient-vector argument, the two-coordinate anti-concentration bound, and the B5 collision estimate. The 16-slot source proof is a template, not a proof of this specialization.
+2. Establish the bridge from the stage-level order-13 obstruction to the phase-level `PhaseForbFree11` hypotheses. The generic implication is false: the Lean counterexample in `erdos881_k12_phase_invariant.lean` has `StageForbFree13` but not `PhaseForbFree11`.
+3. Reconcile the phase input `#Old <= nu^8` with the larger provisional stage/planting scale; the current notes do not yet prove that the stage supplies a set satisfying the BEL input bounds.
+4. Integrate the one-level lemma with the nine-label planting construction and the order-12 stage. The arithmetic facts for nine planted labels, eight free labels, and the residual four old terms are in `erdos881_k12_counting.lean`.
+5. Formalize the specialized BEL argument in Lean against a pinned copy of the source project, then obtain independent reviews from two persistent identities before promoting any complete solution.
 
-This note is a candidate proof of a major intermediate lemma, not a claim that the order-12 extension is solved.
+This remains a candidate proof of a major intermediate lemma, not a claim that the order-12 extension is solved.

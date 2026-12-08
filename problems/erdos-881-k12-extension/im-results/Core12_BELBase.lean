@@ -10,7 +10,7 @@ open Finset
 
 namespace Erdos881No
 
-/-- The order-12 level interval, with the boundary exponent gamma = 141. -/
+/-- The order-12 level interval, with the BEL phase boundary exponent gamma = 141. -/
 @[expose] def lo (i : ℕ) : ℕ := 2 ^ (141 * i)
 
 /-- The next level endpoint. -/
@@ -21,17 +21,25 @@ namespace Erdos881No
 /-- An allowed label avoids the forbidden residue class modulo Q'. -/
 @[expose] def Al (Q Q' b' z : ℕ) : Prop := ¬ Q * z ≡ b' [MOD Q']
 
-/-- No nonempty multiset of fewer than 13 elements of G sums into Ta,
-and no 13-element multiset of G sums into H. -/
-@[expose] def ForbFree (H Ta G : Finset ℕ) : Prop :=
+/--
+Phase-level invariant for the 11-slot BEL step: no nonempty sum of fewer than
+11 elements of G lands in Ta, and no 11-element sum of G lands in H.
+This is the invariant preserved by one phase adding 11 labels.
+-/
+@[expose] def PhaseForbFree11 (H Ta G : Finset ℕ) : Prop :=
+  ∀ s : Multiset ℕ, s ≠ 0 → (∀ x ∈ s, x ∈ G) →
+    (s.card < 11 → s.sum ∉ Ta) ∧ (s.card = 11 → s.sum ∉ H)
+
+/--
+Stage-level order-13 obstruction. It is a different invariant from
+PhaseForbFree11; the stage must establish the phase invariant by additional
+structure rather than silently identifying the two predicates.
+-/
+@[expose] def StageForbFree13 (H Ta G : Finset ℕ) : Prop :=
   ∀ s : Multiset ℕ, s ≠ 0 → (∀ x ∈ s, x ∈ G) →
     (s.card < 13 → s.sum ∉ Ta) ∧ (s.card = 13 → s.sum ∉ H)
 
-/-- The set Old union Q times X. -/
-@[expose] def oldU (Q : ℕ) (Old X : Finset ℕ) : Finset ℕ :=
-  Old ∪ X.image (Q * ·)
-
-/-- One order-12 phase at level i: 10 small rows and one big row. -/
+/-- One order-12 BEL phase at level i: 10 small rows and one big row. -/
 @[expose] def BELStmt : Prop :=
   ∀ (Q Q' b' i S0 : ℕ) (H Ta Old G U : Finset ℕ),
     1 ≤ Q → Nat.Coprime Q Q' → 1024 ≤ Q' →
@@ -41,13 +49,13 @@ and no 13-element multiset of G sums into H. -/
     B5 (Old : Set ℕ) →
     #Old ≤ (4 ^ i) ^ 4 →
     #G ≤ 3200 * 8192 ^ i →
-    ForbFree H Ta G →
+    PhaseForbFree11 H Ta G →
     (∀ u ∈ U, lo i ≤ u ∧ u ≤ hi i ∧ u ∉ H) →
     ∃ V Bad : Finset ℕ,
       (∀ z ∈ V, lo i < 64 * z ∧ z ≤ hi i ∧ Al Q Q' b' z) ∧
       #V ≤ 11 * 8192 ^ i ∧
       B5 (oldU Q Old V : Set ℕ) ∧
-      ForbFree H Ta (G ∪ V) ∧
+      PhaseForbFree11 H Ta (G ∪ V) ∧
       Bad ⊆ U ∧ 2 ^ i * #Bad ≤ #U ∧
       ∀ u ∈ U, u ∉ Bad → IsSum 11 (V : Set ℕ) u
 

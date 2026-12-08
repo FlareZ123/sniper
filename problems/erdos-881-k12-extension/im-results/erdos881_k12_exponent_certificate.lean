@@ -1,12 +1,14 @@
 import Lean
 
 /-!
-# Order-12 residue-trap: minimal exponent and planting certificates
+# Order-12 residue-trap: BEL phase exponent and planting certificates
 
-This file uses Lean core only. It formalizes the numerical feasibility of the
-nine-label (w = 11) adaptation, the P3 constant-multiplicity reduction, and the
-one-level size arithmetic. It does not formalize the full probabilistic phase
-or the stage recursion.
+This file uses Lean core only. The tuple (beta, theta, gamma) = (13, 14, 141)
+and the 142-phase budget belong to the 11-slot BEL one-phase argument. The
+separate provisional planting/stage tuple (16, 17, 172) is recorded in
+`erdos881_k12_counting.lean`. This file also formalizes the P3
+constant-multiplicity reduction and planting interval arithmetic; it does not
+formalize the full probabilistic phase or the stage recursion.
 -/
 
 def sumRange (f : Nat → Nat) (n : Nat) : Nat := ((List.range n).map f).sum
