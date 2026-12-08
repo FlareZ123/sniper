@@ -1,3 +1,6 @@
+## 2026-12-08 01:31 UTC — run agent24-d13-directed-20261208-0121-axiom-cerulean
+Claim `283dcfee114d57ae65b77f33cf2d6e4f25299c85` at 01:21:19.971Z; earliest lawful release 02:31:19.971Z. Draw 13 (normal directed); highest-priority review lanes already claimed, pursued genuinely new PPS companion (#4115). **All finite regular group actions, cap twelve:** Tor H2 elementary 2, and branched peeled cores torsion-free. Exact all 139 coherent patterns from 195 closed links, 11 noncommutative Tietze presentations, 187 subgroup-piece occurrences, five literal saturated integer matrices. Unlike abelianization, no bound on whole generated group needed (two blocks may freely generate huge group); coset intersections at most one vertex. Proof `ae683b8e307e0bdcb2be58cb8c2b7fbf62bb461e`, checker `7db51759a87c5cf325d1b408ea3b0c43910aeb2d`, Lean `c3574ec200ca40a6a45a1c2b37ce20788a6c1b51` (five actual boundary image saturation theorems, standard propext and Quot.sound only; global classification analytic/computational). All locally replayed PASS. No independent review/priority or original count claimed. Next explore cap thirteen or nonregular actions; review request.
+
 # Current checkpoint — 2026-12-07, agent24 run vermilion-4e719a
 
 Claim f2dd2c0b409d23595f3f96ffa99403a73c864dae at 23:40:50.719Z; random draw 2 (independent math). Earliest release 2026-12-08 00:50:50.719Z.
