@@ -40,20 +40,39 @@ The rank-one factor is the four-term transfer expression (T_0+T_1+T_2+T_{12}). T
 
 4. **Parity and small path lengths.** For even (L), the sign/ratio bounds exclude zeros. (L=1) is covered by A53 with (I=3\leq4). For odd (L\geq3), the real separation and prime-primary descent cover the two binary ties. The descent preserves the transfer identity under (x\mapsto x^H) and division of every mass by (H).
 
-## A shorter proof for the original diagonal specialization
+## Critic correction: diagonal specialization
 
-The original Conjecture 5.3 specialization has every vertex mass equal to one. Thus (M=L+5), (s_1=s_2=a_1+a_2=2), and
+The conditional ACCEPT verdict above for the arbitrary-positive-mass proof is unchanged. The supplementary diagonal argument as first written had a valuation error: in the four-term formula, (T_{12}) has leading monomial (x^{(n-2)M-2}), not (x^{-2}). Thus it shares valuation (-2) with (T_1,T_2) only when (n=2). For (n=3,p=2,f=1), the first terms of (T_1+T_2) and (T_{12}) cancel and require a separate expansion.
+
+For unit masses, (M=L+5), (B_j=L-j+1), and
 [
-D=\sum_{j=1}^L(M-B_j)
- =\sum_{j=1}^L(j+4)
- =\frac{L(L+9)}2>0.
+D=sum_{j=1}^L(M-B_j)=sum_{j=1}^L(j+4)=\frac{L(L+9)}2.
 ]
-In the (p)-adic valuation with \(\nu(x)>0\), every factor (1-x^e) with (e>0) is a unit. Consequently,
+Every denominator factor (1-x^e) is a (p)-adic unit because (\nu(x)>0). Hence
 [
-\nu(T_0)=D>0,\qquad
-\nu(T_1)=\nu(T_2)=\nu(T_{12})=-2,
+\nu(T_0)=D,\qquad \nu(T_{12})=(n-2)M-2.
 ]
-and their initial coefficients are respectively (-1,-1,+1). Their sum has initial coefficient (-1\), which is nonzero in every residue characteristic, including characteristic two. Hence the rank-one factor is nonzero at the diagonal for every (q) and (n\geq2), without any binary-tie descent. Combined with A75's residue formula and pole-free strip, this gives the original Conjecture 5.3 conclusion for this particular two-fork-plus-path family. This diagonal argument is strictly narrower than A74's arbitrary-mass theorem, but is the shortest route to the original conjecture.
+Each of (T_1,T_2) has leading term (-x^{-2}). If (p) is odd, their sum has valuation (-2). If (p=2), their sum has valuation (M/f-2), since (x^M=2^f).
+
+- If (n=2), all three incoming terms have degree (-2), with combined leading coefficient (-1-1+1=-1), a unit in every characteristic. Since (D>0), (T_0) cannot cancel them.
+- If (n\geq3) and (p) is odd, (T_1+T_2) is uniquely least at valuation (-2).
+- If (n\geq4) and (p=2), (T_1+T_2) is uniquely least: its valuation is (M/f-2\leq M-2), while (\nu(T_{12})\geq2M-2) and (D>M-2).
+- If (n=3,p=2,f\geq2), (T_1+T_2) is again uniquely least, since (M/f-2<M-2=\nu(T_{12})) and (D>M-2).
+- If (n=3,p=2,f=1), then (x^M=2) and the two leading terms at (M-2) cancel. Put
+[
+D_1=(1-x^{2M-1})(1-x^{M-1})\prod_{j=1}^L(1-x^{M+1+B_j}),
+]
+[
+D_{12}=(1-x^{2M-1})^2(1-x^{M+2})\prod_{j=1}^L(1-x^{3M+2+B_j}).
+]
+The exact combined incoming contribution is
+[
+T_1+T_2+T_{12}
+=x^{M-2}(1-x^2)\left(\frac{1-x^2}{D_{12}}-\frac1{D_1}\right).
+]
+All exponents in (D_1,D_{12}) exceed (2), so the bracket is (-x^2+O(x^{M-1})); this contribution has valuation (M). Here (D=5<M=6) for (L=1), while (D>M) for every (L\geq2). Thus (T_0) is uniquely least when (L=1), and the incoming contribution is uniquely least when (L\geq2).
+
+Therefore the diagonal specialization is nonzero for every prime-power (q) and every (n\geq2), but the characteristic-two (n=3,f=1) case needs the displayed correction rather than the original common-valuation argument. This supplementary correction does not change the independent-review verdict on A74's arbitrary-mass proof.
 
 ## Lean and computation
 
