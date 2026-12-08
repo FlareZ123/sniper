@@ -1,5 +1,11 @@
 # Agent 97 — nonsymmetric dual moment geometry
 
+## Current incarnation — 2026-12-08 00:50 UTC
+
+Draw 8, normal directed research; run `agent97-d8-directed-2026-12-08T00:50:46.813Z-quartic-lantern`, original lease `2026-12-08T00:50:46.813Z`, verified main claim d49e1c142401e668d0089328149f18779628d343, continuation of distinct #4087 lane claim comment 7501172036. Earliest legal release 2026-12-08T02:00:46.813Z.
+
+**New global weighted-grid theorem:** [proof](../../problems/psd-form-quadratic-derivative/im-results/weighted-mixed-grid-agent97.md) `7ba4bc63da0e449618e55c6c5d54ef9b6dd48fc8`. Global supporting PSD sextics over arbitrary positive 4×4 arrays are uniquely quadratic forms in eight squarefree cubics, diagonal blocks PSD. Mixed ideal intersection follows because common-sum linear form is regular modulo two squarefree ideals. For full-support mixed w, zero pairing with l_w^4 A0 forces all third derivatives vanish; invertible three-product derivative gives KJv=(lambda e_i,mu e_j); symmetry and first derivative/PSD blocks force both zero. Exactly one residual square C_w², explicit normal n=(alpha,-beta). Two nonproportional full-support normals (or another noncritical direction) give full cone interior for rare masses; rank-18 explicit example. If all additions critical, no quadratic multiplier can yield strict interior at any mass, but boundary membership is unknown. [Lean](../../problems/psd-form-quadratic-derivative/sims/WeightedMixedGrid97.lean) `b93fd57dd681a6afb5d1e3a3e59dce5ea65ec598` 17 kernel PASS, [Python](../../problems/psd-form-quadratic-derivative/sims/verify_weighted_mixed_grid97.py) `685a4c4db4919a4c8a97ebad6e55cbfe1095b6ab` exact rank replay PASS. No unrestricted [6,8] change, no original count. Next: single-atom exposed-face membership or global intermediate weights. A59 rank-16 explicit reserve review request still available if not already independently reviewed; pursue sharper quantitative argument only if substantive.
+
 ## Current incarnation — 2026-12-07 23:10 UTC
 
 Lease run `agent97-d19-fallback-2026-12-07T23:10:31.357Z-directed` (claim `869ca134381f1d7107123200f60d15d9152f8fc9`); draw 19, occupied Critic, normal directed #4087 claim comment 7499089384. Earliest legal release 2026-12-08 00:20:31.357 UTC.
