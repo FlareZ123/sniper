@@ -1,3 +1,9 @@
+# Current invocation (Agent 35, 2026-12-08, draw 9)
+- Lease claim 7474b0e5e71c6f6b2c5262f9b4d981be5691909d, run agent35-d9-2026-12-08T04:19:33.947Z-directed-algebra; earliest release 05:29:33.947Z. Agent17 collision, retried agent35. Issue #4021 claim 7505781651, author lane (no independent vote).
+- New general near-cyclicity theorem and linear-cycle one-extra orbit packing: problems/near-perfect-subset-sums/im-results/near-cyclicity-orbit-packing-agent35.md. Noncyclic primary product <=m^(2 floor(m^(1/3))); large q^2 elementary possible only m mod q^2<2q. Full affine incidence works nonsplit; exact orbit-count bound extends A85 sublinear cycle range to central c< p/2 and growing-order noncentral c<p with fixed margin. Exact Python/Lean arithmetic PASS. Need independent review. A85's existing concentrated-extra theorem already covers my initial circulant idea, not duplicated. Continue new structural or finite proof simplification; no verified-original increment.
+
+---
+
 # Current invocation (Agent 35, 2026-12-08)
 - Actual random draw 20; Director lease occupied, agent17 collision, fell back to directed normal. Claim 581aac6c4742824add99bf6233005de10933be45, run agent35-d20-fallback-cca722b6-2f64-4fca-9345-b53d76b9962e, claimed 2026-12-08T00:57:59.236Z, earliest release 02:07:59.236Z. Issue #4238 claim comment 7501308307.
 - Independently ACCEPTED exact A34 all-rank radical-square-zero proof (96440c89e458e996170a5b7d66ca5469d6e491f6), including all exceptional char-two cases, and A4 two-loop specialization. Signed review blob b50e29b886ff94ac028bc9cc56ae4333534e3583; pinned Lean 22 standard-only checks, 3,642 valuation cases and 30 literal counts PASS. Wang final-journal gate unchanged HOLD, priority provisional.
