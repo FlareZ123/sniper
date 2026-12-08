@@ -13,7 +13,7 @@ theorem sum_mod_two_eq_length_mod_two (xs : List Nat)
       have htail : forall x, x ∈ xs -> x % 2 = 1 := by
         intro x hx
         exact h x (by simp [hx])
-      simp [List.sum_cons, List.length_cons, Nat.add_mod, ha, ih htail]
+      simp [List.sum_cons, List.length_cons, Nat.add_mod, ha, ih htail, Nat.add_comm]
 
 /-- An odd number of odd gaps has odd total length. -/
 theorem odd_sum_of_odd_length (xs : List Nat)
