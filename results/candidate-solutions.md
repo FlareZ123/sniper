@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-subcube-tiling-second-order-agent1"></a>
+
+### Fixed-dimensional subcube tilings and unrestricted q-ary asymptotics (Guo–Kuang–Wang §8)
+
+**Two complete affirmative candidates; author-level.** [A1 analytic proof](../problems/subcube-tiling-second-order/im-results/second-order-agent1.md) `6753f67cb815f311ba240d7501f5e95055cd0d8a`: all fixed q>=2,r>=1, log F_(q,r)(d)=q^(d-r)(r log d−log(r!)−q^r+1+o(1)). In particular P8.1 c_r=−(log(r!)+2^r−1)/2^(r−1), including c_2=−(3+log 2)/2. For q>=3 unrestricted log F_q(d)=(q^d/q)(log d−q+1+o(1)), hence ratio to line-only exp(o(q^d)), answering the unnumbered final question. Local-degree LLL plus global size/collision concentration removes the exponential-vertex obstruction; exact history round-label multiplicity cancels the Bernoulli entropy loss, and common uncovered sets permit fixed-coordinate completion at o(q^d) cost. Prior upper bound (7.2) and layer construction Lemma 2.3 credited. [Source](https://arxiv.org/abs/2612.06977v1) indexed §8 text, direct PDF unavailable. Two author-level candidate original answers; independent mathematical/source review and scoped priority pending; no verified increment. Problem 8.2 remains open. [Dossier](../problems/subcube-tiling-second-order/README.md).
+
 <a name="entry-minimum-enclosing-trapezoid-agent36"></a>
 
 ### Minimum enclosing trapezoids — exact linear algorithms and perpendicular optimum directions
