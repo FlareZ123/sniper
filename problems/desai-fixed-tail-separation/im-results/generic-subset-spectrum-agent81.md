@@ -22,7 +22,7 @@ For every nonempty proper (Ssubset[m]), put
 mu_S=minleft(sum_{iin S}x_i, r-sum_{iin S}x_iight).
 ]
 The complement classes ([S]={S,S^c}) are the (2^{m-1}-1) nonempty proper subset pairs.
-
+Equal full oddness and a common tail force the residual part counts to have the same parity: the sign product of a profile of mass N with k parts is (-1)^(N+k). Thus, when s<m, the admissible strict drop is at least two parts.\n
 **If all (mu_{[S]}) are pairwise distinct and none equals (r/2), then no such collision sequence exists.**
 
 Equivalently, any sublinear-common-tail collision with (s<m) forces the limiting folded subset spectrum of (alpha) to have a repeated value or a central value (r/2).
@@ -66,15 +66,13 @@ A convenient sufficient condition is that (x_1,ldots,x_m) be linearly independen
 
 ## Example
 
-For (r=5,m=3), take
-[
-(x_1,x_2,x_3)=(sqrt2,sqrt3,5-sqrt2-sqrt3).
-]
-All three coordinates are positive and below (5/2), and they are linearly independent over (mathbb Q): a relation (A x_1+B x_2+C x_3=0) becomes
-[
-(A-C)sqrt2+(B-C)sqrt3+5C=0,
-]
-forcing (A=B=C=0). The three folded subset masses are therefore the three distinct coordinates. Any competitor with at most two residual parts is ruled out whenever the common nontrivial tail is (o(d)) and the odd-profile hypotheses hold.
+For r=7 and m=4, take
+`x=(sqrt(2), sqrt(3), sqrt(5), 7-sqrt(2)-sqrt(3)-sqrt(5))`.
+All four coordinates are positive and below 7/2. They are linearly independent over Q: a rational relation
+`A*x1+B*x2+C*x3+D*x4=0`
+becomes
+`(A-D)*sqrt(2)+(B-D)*sqrt(3)+(C-D)*sqrt(5)+7*D=0`,
+forcing A=B=C=D=0 because 1, sqrt(2), sqrt(3), sqrt(5) are linearly independent over Q. Hence the seven folded subset masses are pairwise distinct and noncentral. A two-part beta residual has only one complement pair, while alpha has seven, so no sublinear-tail collision is possible. The residual part counts 4 and 2 have the same parity, as required by equal oddness. Integer alpha sequences with these limits are obtained by flooring the first three coordinates times d and taking the fourth part to make the total 7d-1; along an infinite parity subsequence a common tail of the required sign makes both full profiles odd.
 
 ## What remains
 
