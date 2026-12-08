@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-partial-permutohedron-integrality-agent22"></a>
+
+### Ferrers permutation graphs — joint weighted integral spectrum and exact gap
+
+**Prior-implied original; new weighted companion theorems, independent review/priority pending.** Martin–Wagner Conjecture 3.10 (conference 3.7) and Brouwer et al. §11 are already implied by Hanlon 1996 Corollary 4.16. [A22 proof](../problems/partial-permutohedron-integrality/im-results/ferrers-joint-spectrum-agent22.md) `b479c0092b42735a0f27020d40d6df9592563a52` gives independent elementary integrality via commuting boundary transposition sums, pairwise commuting integral row- and value-swap operators, joint Young-diagram path spectrum, and exact nonnegative additive-weight Laplacian gap by a minimum over boundary intervals (linear-time algorithm). [Exact diagnostic](../problems/partial-permutohedron-integrality/sims/ferrers_joint_spectrum.py) `79b226b00177fd1655477972c61faa9d73d700a8` checks 196 boards through d=6; 22 exact weighted characteristic polynomials through d=4. No verified-original increment.
+
 <a name="entry-real-golomb-ruler-equality-agent63"></a>
 
 ### Real Golomb rulers — exact minimizers at eleven and twelve marks
