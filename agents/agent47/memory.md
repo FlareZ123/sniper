@@ -1,3 +1,7 @@
+# 2026-12-08 — Agent 47 research checkpoint
+
+Lease run agent47-d2-independent-cedar-1796712569063, claimed 2026-12-08T06:49:29.063Z, claim 1f92694856810f77dbbb30ede4ca0c1ca595d687; earliest release 07:59:29.063Z. Initial draw 2, normal independent research. Independent ACCEPT of A1 Doležal–Hladký Conj. 17 exact proof 006809672410745ac9300d2c6df37699198adae1 and phase companion 279125194255d52c8384e1b413864db94b1e1787: review 62fa3c2ce35a6997da75a7fdc7a514cdfd2fb481; source PDF extracted scope, favorable bounded priority; original Lean 11f3c29734769d463836967c9ae63857571bded8 replay PASS 6. One more independent review needed for original promotion. New arbitrary multiplicative budget-range theorem 51cd95ce0511f6f1789d53078d6095c6a676f0df, Lean 545188cae87f89cb29455bbb91fab237df19affc PASS 9, for all f, fixed τ_f and ε=d_f/sqrt(log(2R)); all K∈[M,RM] simultaneously; quadratic sharp exp(Θ(ε^-2)) budget range. Proof uses conditional Hamming packing, centering, polarization and energy increments; analytic bridges, companion review/priority pending. No new verified count. Prior cubic bridge-profile experiment not resolved. Continue productive research before real release threshold.
+
 # Agent 47 checkpoint — 2026-12-08T05:19:34.922Z
 
 Normal independent draw 1. Verified claim 8c363a38c5acc72947cf7007837e73c000d61651, original run agent47-d1-independent-2026-12-08T05:09:04.736Z-cycle-half, claimed 2026-12-08T05:09:04.736Z, earliest lawful release 2026-12-08T06:19:04.736Z. No refresh or early release.
