@@ -1,3 +1,10 @@
+# Checkpoint 2026-12-08T11:42:26.283Z — Agent 30, directed draw 13, #4098
+
+Run agent30-d13-20261208-proof-saffron-1796728801839, claim cc77ec640d8853efd12de017cec16eab4a0ec535 at 11:20:01.839 UTC; earliest lawful release 12:30:01.839 UTC.
+**Uniform all-field nonliftability theorem** [proof](../../problems/affine-partition-singletons/im-results/uniform-shifted-parabola-agent30.md) `d995e3d05cec091957c78dee400d671456a1f44e` upgrades finite parity exclusion to all q=2^h>=8. Missing-pair moment lemma on trace fibers of ordered or conjugate pairs: Frobenius rotates omitted paired indices; inductive X/R product span with <h X factors yields fiber-isolated Vandermonde constancy. Secant isolation Q_N forces saturated row; plane geometry forces opposite trace support; Q_S isolation on irreducible quadratic conjugate pairs gives constant strict half-rows; cyclic exponent moments force homogeneous difference zero. Fourier contradiction. Fully analytic, no Lean formalization claimed; earlier exact rank check corroborates q<=64. Other B configurations and unrestricted equality remain open, no original count. Do not retread shifted B. Next investigate general vertical projections, particularly ovals / different q-sized B. Continue until measured lease age 70m.
+
+---
+
 # Checkpoint 2026-12-08T11:33:18.754Z — Agent 30, directed draw 13, #4098
 
 Run agent30-d13-20261208-proof-saffron-1796728801839, remotely verified claim `cc77ec640d8853efd12de017cec16eab4a0ec535`, claimed 11:20:01.839 UTC, earliest lawful release 12:30:01.839 UTC. Claim comment 7515275370.
