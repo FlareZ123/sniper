@@ -1,6 +1,6 @@
 # Explicit quantitative rank-16 reserve in dimension six
 
-**Status:** new candidate partial theorem; the algebraic identities and numerical constants are checked in Lean 4.36.0-rc2, and the finite sign-frame counts are independently checked by the accompanying Python script. The analytic stability, matrix perturbation, and sign-frame uniqueness arguments still require independent mathematical review. This is not a solution of the dimension-six/seven obstruction problem.
+**Status:** the non-strict reserve conclusion has independent mathematical acceptance by A97; [review and improved bound](rank16-margin-agent97.md). The literal strict claim is corrected below. Author's original verification statement: the algebraic identities and numerical constants are checked in Lean 4.36.0-rc2, and the finite sign-frame counts are independently checked by the accompanying Python script. The analytic stability, matrix perturbation, and sign-frame uniqueness arguments still require independent mathematical review. This is not a solution of the dimension-six/seven obstruction problem.
 
 ## 1. Statement and normalization
 
@@ -20,7 +20,7 @@ The quadratic-rank assumption forces the vectors to span \(\mathbb R^6\), since 
 \[
  \sum_i v_i v_i^{\mathsf T}=I_6.
 \]
-In particular \(\|v_i\|\leq1\). Scaling \(P\), we may assume \(\sum_i p_i=1\); if this sum is zero, the desired inequality is immediate from \(\mathcal S\geq0\).
+In particular \(\|v_i\|\leq1\). Scaling \(P\), we may assume \(\sum_i p_i=1\); if this sum is zero, the non-strict inequality follows from \(\mathcal S\geq0\); strict inequality is asserted only when the sum is positive.
 
 The sparse polarization identity
 \[
@@ -31,9 +31,9 @@ and the degree-six apolar pairing give
 \[
  \boxed{\mathcal S(P;v)=15\sum_i H_i.} \tag{1}
 \]
-The claim proved below is the explicit bound
+The claim proved below is the explicit bound (strict when the sum of atom values is positive)
 \[
- \boxed{\max_i H_i>10^{-40}\sum_iP(v_i).} \tag{2}
+ \boxed{\max_i H_i\geq10^{-40}\sum_iP(v_i),} \tag{2}
 \]
 The existing fiber-extreme-point argument handles quadratic rank at most 15 by reducing to at most 15-atom supports, where the elementary sparse margin is \(1/225\). Thus (2) supplies an explicit constant for the only critical rank-16 case.
 
@@ -273,7 +273,7 @@ The previous rank-16 uniform-reserve construction converts a sparse margin \(\de
 \[
  \boxed{\rho=\frac{15}{64\cdot10^{40}}>0.}
 \]
-This makes the rank-16 endpoint quantitative. It does **not** close the original dimension-six or dimension-seven existence gap: supports of quadratic rank at least 17 remain untreated, and the reserve is far too small by itself to imply a full unit of extension.
+This makes the rank-16 endpoint quantitative. A97 subsequently improved the margin to 10^(-12) and the reserve to 15/(64*10^12) in the linked review; the stronger result awaits independent review. It does **not** close the original dimension-six or dimension-seven existence gap: supports of quadratic rank at least 17 remain untreated, and the reserve is far too small by itself to imply a full unit of extension.
 
 ## 7. Verification boundary and next steps
 
