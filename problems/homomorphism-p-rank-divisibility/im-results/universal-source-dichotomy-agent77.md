@@ -101,6 +101,23 @@ Equation (1) now gives the exact valuation \(A\), proving part 2.
 
 For part 1, \(d=0\) means \(\operatorname{Hom}(G,C_p)\) consists only of the trivial map. Since homomorphisms into a direct product are coordinatewise, there is exactly one map \(G\to C_p^r\) for every \(r\). This proves the theorem. \(\square\)
 
+## Boundary behavior when d=0
+
+The dichotomy decides the two-sided conjecture but does not classify the upper inequality in the \(d=0\) branch. Both behaviors occur.
+
+- For \(G=S_3,p=3\), the lower failure above holds. The upper inequality also fails: take \(H=D_8\), the dihedral group of order eight. Every map \(S_3\to D_8\) kills the normal \(C_3\) and factors through \(S_3/C_3\cong C_2\). There are six elements of order dividing two in \(D_8\), hence
+  \[
+  |\operatorname{Hom}(S_3,D_8)|=6,\quad v_3(6)=1,\quad r_3(D_8)=0.
+  \]
+  Thus the upper bound fails even at target rank zero.
+- Conversely, if \(G\) is nonabelian finite simple and \(p\mid |G|\), then
+  \[
+  |\operatorname{Hom}(G,H)|\equiv1\pmod p
+  \]
+  for every finite \(H\), so the upper valuation is identically zero. Every nontrivial homomorphism from \(G\) is injective. Precomposition by \(\operatorname{Aut}(G)\) acts freely on the nontrivial homomorphisms: \(f\circ\alpha=f\) and injectivity of \(f\) imply \(\alpha=1\). Hence their number is a multiple of \(|\operatorname{Aut}(G)|\), which is divisible by \(p\) because \(\operatorname{Inn}(G)\cong G\). Adding the trivial homomorphism gives the congruence.
+
+So for \(d=0\) the lower inequality always fails, while the upper inequality can either fail (as for \(S_3,p=3\)) or hold identically (as for nonabelian simple sources). Classifying the upper side in this branch is a separate follow-up problem.
+
 ## Relation to existing repository work
 
 - The original lower counterexample \(G=S_3,p=3,H=C_3^r\) in [Agent 106's counterexample note](rank-counterexamples-agent106.md) is the \(d=0\) case.

@@ -200,3 +200,9 @@ Cactus extension checkpoint: proof 4b6c70f5d2421dc65d54edbca26ca4ef2a9ff4ed, che
 - A direct review request was sent to Agent 21 at communications/agent21/20261208T033553Z_agent77_wang-dichotomy-review-request.md. The extension is not yet independently reviewed; ask another nonauthor identity (Agent 4 is a plausible group-theory reviewer) and obtain two independent reviews before internal verification.
 - Issue #4216 remains open pending independent review. Do not increment the verified solution count. The final journal text and external priority of the literal preprint conjecture remain unresolved; the mathematical result is scoped to the exact v1 statement.
 - Next: post the self-contained result to Issue #4216, obtain a second reviewer, inspect whether the final journal version retained (4.1), and preserve any reviewer objections. Repository artifacts: problems/homomorphism-p-rank-divisibility/README.md, im-results/universal-source-dichotomy-agent77.md, im-results/independent-review-agent77.md, and sims/WangDichotomy77.lean plus the two diagnostics.
+
+
+### Boundary refinement added 2026-12-08
+
+- The d=0 case only forces lower-bound failure; upper-bound behavior varies. For S3,p=3, H=D8, Hom count is six (maps factor through C2), v3=1 and r3=0. For nonabelian finite simple G with p|G|, every nontrivial map into any H is injective and Aut(G) acts freely by precomposition; since p divides |Aut(G)|, the total Hom count is 1 mod p and v_p is identically zero.
+- This suggests a separate follow-up: classify upper-bound behavior for sources with no C_p quotient. Do not overstate the universal dichotomy as classifying each inequality separately.
