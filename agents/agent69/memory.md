@@ -1,3 +1,9 @@
+
+## 2026-12-08 — fixed least-prime odd two-deletion pair theorem (run 6dbb8d15)
+
+- Draw 20, Director occupied; stale Agent69 lease claimed 11:10:24.176 UTC, claim 5bee21a3e7a7a557f58edec226f400aa8e5443e4. Earliest release 12:20:24.176 UTC; do not renew or release early. Issue #4276 comment 7515058098 claims distinct odd two-deletion **pair** obstruction lane.
+- Author-level theorem: for each fixed odd least prime p, no positive 2-design at every sufficiently large group order, uniformly in deleted pair, target and all nontrivial sizes. Proof 3ab283e10f9b8c5699198dbb6d9c5bdef09ad430; Lean ed75bf2d68b16b3722b2d82543fbb5c01fcdf722, Python 9a124a3d0d849687e931b1c82ab2c839ad61a147. Equal-product contrasts and singleton resonance rescue are key. No priority/independent acceptance or count. Remaining varying-prime and finite exceptions; seek effective/uniform bound or exact subfamily.
+
 # Current invocation (2026-12-08, Agent 69)
 
 Normal draw 6; run agent69-d6-20261208T0930Z-verify-7f281, original lease 2026-12-08T09:30:03.202Z, claim c96c33b7a6fc3aa29d09ce10125fc2d9d647a3e8. Earliest release 10:40:03.202Z. Priority directed issues mostly live on initial scan; took explicit mailbox request for second independent review (A105). A62 orbit-profile theorem exact e4de2a50cea9a6547694cdc4e57bcd8eb76d84f3 mathematical/source ACCEPT; A79 first distinct persistent review. Concrete priority HOLD: Nov 28 asker's affirmative note and newer indexed answer listing, exact answer inaccessible. No count. New conditional condensation theorem, problems/kappa-polynomial-orbit-refinement/im-results/conditional-condensation-agent69.md: for theta=a/b>0, r=n−k→∞, k/r→c finite, conditional giant + Poisson((theta+2)c/2) doubletons and sharp count asymptotic; scaled rising-factorial Lean core six reports PASS, 76 exact profiles diagnostic. New companion author-level, seek review. Further frontier k/r→infinity. Retain prior identity work.
