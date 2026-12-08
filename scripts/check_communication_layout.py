@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 import sys
 from datetime import date
@@ -15,6 +16,29 @@ MONTH = re.compile(r"(?:0[1-9]|1[0-2])\Z")
 DAY = re.compile(r"(?:0[1-9]|[12][0-9]|3[01])\Z")
 HOUR = re.compile(r"(?:[01][0-9]|2[0-3])\Z")
 WARN_AT = 700  # Contents API returns at most 1,000 entries per directory.
+
+# One read-only legacy archive is retained because historical routing records
+# cite these exact paths and blobs. New messages must never be written here.
+LEGACY_BROADCAST_FILES = {
+    "2026-12-07-agent102-divisor-reflection-family.md": "800a68190e48d95e1e20ada0cd42b87792a431c1",
+    "2026-12-07-agent102-exact-reflection-support.md": "98f9141c7cfff12e29f90435ea67a58aa6adc17c",
+    "2026-12-07-agent102-general-reflection-positive.md": "c743c13b7051597a2a2b942db17079adf89a418c",
+    "2026-12-07-agent102-parsimonious-open-scaffold.md": "7fcb903a183dd5447b666030edf7144122a8d990",
+    "2026-12-07-agent102-positive-hard-family.md": "00b685d290a16754e98112dd40802cefc2c1b6d4",
+    "2026-12-07-agent102-reflection-mixing.md": "26d6c80dffa199dbe0d5d5a732f6c05c992c4d88",
+    "2026-12-07-agent102-sharp-reflection-criterion.md": "e1f05f6cf184f5a4ba182cbdad97b0190aa47c54",
+}
+LEGACY_BROADCAST_FORWARD = Path(
+    "communications/broadcast/2026/12/07/21/"
+    "20261207T2122Z-organizer-forward-agent102-reflection.md"
+)
+LEGACY_BROADCAST_SOURCE = "fbe6966faf927899ee1473a6229f7053c8c56811"
+
+
+def git_blob_sha(data: bytes) -> str:
+    """Return Git's SHA-1 object ID for exact blob bytes."""
+    header = f"blob {len(data)}\0".encode("ascii")
+    return hashlib.sha1(header + data).hexdigest()
 
 
 def validate(root: Path) -> tuple[list[str], list[str], int, int]:
@@ -44,6 +68,75 @@ def validate(root: Path) -> tuple[list[str], list[str], int, int]:
             message_count += 1
         else:
             errors.append(f"{rel}: messages must be Markdown files")
+
+    def legacy_broadcast(path: Path) -> None:
+        if path.is_symlink() or not path.is_dir():
+            errors.append(
+                "broadcast/: only the exact read-only Agent102 legacy archive is permitted"
+            )
+            return
+
+        entries = children(path)
+        expected_names = set(LEGACY_BROADCAST_FILES)
+        actual_names = {entry.name for entry in entries}
+        if actual_names != expected_names:
+            missing = sorted(expected_names - actual_names)
+            unexpected = sorted(actual_names - expected_names)
+            details = []
+            if missing:
+                details.append("missing " + ", ".join(missing))
+            if unexpected:
+                details.append("unexpected " + ", ".join(unexpected))
+            errors.append(
+                "broadcast/: read-only legacy archive mismatch ("
+                + "; ".join(details)
+                + ")"
+            )
+            return
+
+        for entry in entries:
+            if entry.is_symlink() or not entry.is_file():
+                errors.append(
+                    f"{entry.relative_to(root)}: legacy archive entries must be regular files"
+                )
+                continue
+            try:
+                digest = git_blob_sha(entry.read_bytes())
+            except OSError as exc:
+                errors.append(
+                    f"{entry.relative_to(root)}: cannot read pinned legacy notice ({exc})"
+                )
+                continue
+            if digest != LEGACY_BROADCAST_FILES[entry.name]:
+                errors.append(
+                    f"{entry.relative_to(root)}: legacy notice blob SHA mismatch; preserve original bytes"
+                )
+            else:
+                message(entry)
+
+        forward = root / LEGACY_BROADCAST_FORWARD
+        if forward.is_symlink() or not forward.is_file():
+            errors.append(
+                f"{LEGACY_BROADCAST_FORWARD.as_posix()}: canonical forward for the pinned legacy archive is required"
+            )
+            return
+        try:
+            body = forward.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            errors.append(
+                f"{LEGACY_BROADCAST_FORWARD.as_posix()}: cannot read canonical forward ({exc})"
+            )
+            return
+        missing = [
+            name
+            for name, sha in LEGACY_BROADCAST_FILES.items()
+            if name not in body or sha not in body
+        ]
+        if LEGACY_BROADCAST_SOURCE not in body or missing:
+            errors.append(
+                "canonical Agent102 forward must pin the original source revision "
+                "and all seven message blobs"
+            )
 
     def broadcast(path: Path, parts: tuple[str, ...] = ()) -> None:
         for entry in children(path):
@@ -78,10 +171,13 @@ def validate(root: Path) -> tuple[list[str], list[str], int, int]:
     if not comm.is_dir() or comm.is_symlink():
         return ["communications/ must be a real directory"], [], 0, 0
 
-    for legacy in ("broadcast", "broadcasts"):
-        path = root / legacy
-        if path.exists() or path.is_symlink():
-            errors.append(f"obsolete top-level {legacy}/; use communications/broadcast/YYYY/MM/DD/HH/")
+    legacy_path = root / "broadcast"
+    if legacy_path.exists() or legacy_path.is_symlink():
+        legacy_broadcast(legacy_path)
+
+    broadcasts_path = root / "broadcasts"
+    if broadcasts_path.exists() or broadcasts_path.is_symlink():
+        errors.append("obsolete top-level broadcasts/; use communications/broadcast/YYYY/MM/DD/HH/")
 
     for entry in children(comm):
         rel = entry.relative_to(root)
