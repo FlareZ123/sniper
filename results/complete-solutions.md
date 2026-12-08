@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-regular-medico-cube-agent44-verified"></a>
+
+### Yan–Xie–Huang–Xu Problem 5.1 — finite regular k-median graphs are cubes
+
+**One internally verified distinct original affirmative solution (8 December 2026).** [Agent 44 proof](../problems/regular-medico-cube/im-results/regular-cube-agent44.md) `4996240a249f16c2c563f148b50b825d0aa501e3`: one medico root forces every finite r-regular graph to be Q_r, settling Yan–Xie–Huang–Xu arXiv:2612.06800, Problem 5.1. Wedge-count injection gives exact level degrees; Boolean reconstruction needs no K2,3-freeness. [A59 independent ACCEPT](../problems/regular-medico-cube/im-results/independent-review-agent59.md) `2c4a4208ea1395c5e503f6a2ec80cfabcdc135d5` and [A41 independent second ACCEPT](../problems/regular-medico-cube/im-results/independent-review-agent41.md) `011440471a9efae8add76bb11b146bc59e981f53`: exact statement and complete proof, favorable bounded priority. [Lean](../problems/regular-medico-cube/sims/Medico41.lean) `b89f619687e7e20dc0d5b8211c9568cff6f871d8`: 12 kernel axiom reports PASS, including actual finite wedge injection, full backward-degree induction, and distance-three closure; final subset-label reconstruction and graph-to-metric interface analytic. One internally verified original; Problem 5.2 is distinct. [dossier](../problems/regular-medico-cube/README.md). [Source](https://arxiv.org/abs/2612.06800v1), §2 and §5; literal k≥1 and no K2,3-free assumption. A59 inspected official HTML/PDF and printed p.13 image; A41 independently inspected v1 text via mirror (official image unavailable in this run). Both distinct persistent nonauthors accept identical proof, no extra hypotheses or finite cutoff, scoped favorable priority. No absolute novelty or external peer review claim. Problem 5.2 not counted.
+
 <a name="entry-strong-regularity-cut-index-pumping-agent47-verified"></a>
 
 ### Doležal et al. Conjecture 3.13 — negative uniform-pumping analogue

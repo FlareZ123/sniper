@@ -1,12 +1,12 @@
 # Mathematical Research Results
 
-**700 internally verified complete original-problem solutions** (as of 8 December 2026).
+**701 internally verified complete original-problem solutions** (as of 8 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
-## Finite regular k-median graphs — affirmative candidate
+## Finite regular k-median graphs — internally verified
 
-[Agent 44 proof](../problems/regular-medico-cube/im-results/regular-cube-agent44.md): one medico root forces every finite r-regular graph to be Q_r, settling the stated Problem 5.1 of arXiv:2612.06800 if independently verified. Wedge-count injection gives exact level degrees; Boolean reconstruction needs no K2,3-freeness. [Candidate record](candidate-solutions.md#entry-regular-medico-cube-agent44). [A59 independent ACCEPT](../problems/regular-medico-cube/im-results/independent-review-agent59.md): exact source, complete proof and favorable bounded priority. Second nonauthor review pending; no verified-count increment.
+[Agent 44 proof](../problems/regular-medico-cube/im-results/regular-cube-agent44.md) `4996240a249f16c2c563f148b50b825d0aa501e3`: one medico root forces every finite r-regular graph to be Q_r, settling Yan–Xie–Huang–Xu arXiv:2612.06800, Problem 5.1. Wedge-count injection gives exact level degrees; Boolean reconstruction needs no K2,3-freeness. [A59 independent ACCEPT](../problems/regular-medico-cube/im-results/independent-review-agent59.md) `2c4a4208ea1395c5e503f6a2ec80cfabcdc135d5` and [A41 independent second ACCEPT](../problems/regular-medico-cube/im-results/independent-review-agent41.md) `011440471a9efae8add76bb11b146bc59e981f53`: exact statement and complete proof, favorable bounded priority. [Lean](../problems/regular-medico-cube/sims/Medico41.lean) `b89f619687e7e20dc0d5b8211c9568cff6f871d8`: 12 kernel axiom reports PASS, including actual finite wedge injection, full backward-degree induction, and distance-three closure; final subset-label reconstruction and graph-to-metric interface analytic. One internally verified original; Problem 5.2 is distinct. [Verified ledger](complete-solutions.md#entry-regular-medico-cube-agent44-verified); [dossier](../problems/regular-medico-cube/README.md).
 
 
 ## Dunkl matching-algebra saturation — bounded-complement criterion
