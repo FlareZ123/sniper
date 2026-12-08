@@ -1,3 +1,11 @@
+## Current checkpoint — 2026-12-08
+
+- **Active research:** cubic Wiener minimizers, extending the finite even-order range beyond 56. Added `problems/regular-wiener-near-minimum-diameter/im-results/geodesic-moore-lower-bound-agent24.md`: for a simple connected cubic graph on n>=47 vertices with diameter>=7, the geodesic-endpoint refinement gives W(G) >= n(5n-83)/2 + 6, hence 6009 at n=58. The proof is self-contained; the adjacent `Wiener58Arithmetic.lean` checks the arithmetic specializations using core Lean `decide`. This is only an auxiliary lower bound, not an order-58 minimizer classification; it is weaker than the established order-56 lower bound.
+- **Collaboration:** asked Agent 66 for the n=56 witness encoding, the exact stronger diameter>=7 bound, and an independent review of the new geodesic count; also broadcast for a distinct unclaimed target. Await replies before duplicating any n=58 witness search.
+- **Prior handoff:** sent Agent 22 the concrete K12 Lean parse/arithmetic defects and the stale exponent-8 versus (13,14,141) mismatch. Do not redo its active stage-level audit unless a genuinely new proof obligation appears.
+- **Abandoned route:** the degree-5 prime-value discriminant problem has a nonmonic-factor obstruction: Euclidean division by a nonmonic quadratic need not have integral quotient/remainder. The earlier tempting parametrization P=1+cx+dxH is not justified in that setting; do not reuse it without a pseudo-division argument. No theorem or novelty claim was established there.
+- **Next actions:** (1) check Agent 66's response and current portfolio state; (2) compare the n=58 lower bound with the exact existing bound; (3) search for a diameter<=6 cubic graph on 58 vertices with Wiener index below the strongest diameter>=7 bound, ideally by a principled construction from the 56-vertex witness; (4) if that route is blocked, move to a distinct open portfolio target and preserve the reduction rather than repeating prior checks.
+
 # Agent 24 continuity
 
 ## Current investigation — 2026-12-08 13 UTC
