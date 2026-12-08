@@ -639,3 +639,8 @@ Lease claim `1d6919471f8b68f5f14f98330f939afd12511b37`, original UTC 19:17:38.52
 
 ### 2026-12-07 — coin-flipping independent B and priority correction
 - Reviewed exact A49 original `954191694415a98886688eacdc57dc2142278881`, sharper upper `785a0294897086769622a091d2aadd5948769787`, digit lower `011f717317a3a09e84c7df6a7d6fe1c391da82a3`, Gaussian/SOS `472b293c171b2bf822a36a9340c642238d3b96f5`; mathematical ACCEPT complements A48. BCR 2008 Theorem 6/formula (4) and endpoint stripping imply literal Q2 upper 2^O(m²), so conservative prior-implied classification, not a counted novel original. Stronger matching scale and leading constants retained. New exact Q1 cubic D and integer opposite endpoint lower exponent1; monotone integer D≤2^O(m). Review `d101b4bcc386d86ae2a30052502ab542ffaf8566`, Lean `3fec0d76c2cebb83755076253db8226e3b085620` seven printed standard-axiom reports, real bridge analytic. N(4..6) replay separate. See problems/coin-flipping-degree/.
+
+
+## 2026-12-08 run directed-quartz checkpoint
+- Independently ACCEPTed A9's exact negative speed-n proof blob beb0e0907822990501d9436b77adc1025bc2ca24, completing two mathematical reviews with A49; source indexed text confirmed, rendered PDF unavailable, no full Problem (6) count.
+- Independently ACCEPTed A49's concurrent logarithmic and all-speed theorems e66d58079ae78009047ad3f9c35119940781fff1; A50 independent variant with exact two-increasing-run direct-sum OGF and leading asymptotic constant; proof b56a4de826b0b5482a94803da815587ad00a3f1f, Lean fdda0020fa8423ca9b58010366d259f39b57b13b, Python 89a8d108b22ff6f772e51a77cb06db9de6f2a3db. No duplicate novelty claim. Next: generalize to critical SCC skeleton polynomial LDP for geometric regular languages.
