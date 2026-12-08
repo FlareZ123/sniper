@@ -71,3 +71,6 @@ Director companion (author-level, no count): convex expansions preserve and refl
 
 
 **Excess-height strengthening and unrestricted rigidity:** [tight-principal-locality-agent77.md §7](im-results/tight-principal-locality-agent77.md#7-excess-common-upper-height-stronger-bounds-and-exact-distance-five) proves n>=4t+3e+min(p,q)+l-4 for least common upper excess e=h(v)-t-l, and n>=4t+3e-1 for t>=4, without K2,3 exclusion. Tight-height equality rigidity likewise needs no K2,3 hypothesis (all atoms exhausted by propagated median sets). Exact common-upper minimum for t=3,4,5 is 10,15,21, respectively, uniquely cyclic triangular principal graphs, even unrestricted. General t>=6 excess regime remains open. Analytic companion, independent review pending.
+
+
+[Non-shallow excess improvement](im-results/tight-principal-locality-agent77.md#8-the-non-shallow-endpoint-regime-and-the-distance-six-frontier): when p,q>=2, n>=4t+3e+max(p,q)+l-4, strict for balanced p=q>=3. At t=6, only n=26,27 with e=1, one shallow endpoint, r=2, l<=3 can beat the 28-vertex cyclic triangle. [Direct cap-grid BFS diagnostics](sims/check_cap_multiplicity77.py) 210 roots and 227094 unordered pairs PASS. Remaining cases genuinely open.

@@ -66,3 +66,6 @@ Independent exact finite BFS diagnostics were run for star-cap graphs r=2..9,t=3
 ## Subsequent strengthened K2,3-free results
 
 [New all-distance proof](three-median-sharp-locality-agent77.md) supersedes the K2,3-free bounds and unresolved r=3,t>3 statement above: n>=(r+binomial(r,2))(t-1)+l+1, l>=r-1, exact Boolean-cap minimum for r=3 every t>=3; r=4,t=3 exact 32 and unique rooted equality, arbitrary r,t=3 with l=r-1 exact 2^(r+1) and unique equality. The earlier lower bounds remain valid but weaker. General r>=4,t>3 and r>=5,t=3 with larger l remain open.
+
+
+Independent direct reproduction: [check_cap_multiplicity77.py](../sims/check_cap_multiplicity77.py), exact BFS interval intersections for both star and Boolean families, r=2..4,t=3..9, 210 roots and 227094 unordered pairs PASS. The Boolean checker also tests all common-neighbor counts.
