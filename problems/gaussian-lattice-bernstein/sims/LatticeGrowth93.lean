@@ -102,7 +102,7 @@ def geomSum (r : Rat) (n : Nat) : Rat :=
 theorem reverse_geometric_sum (r : Rat) (n : Nat) :
     (∑ j ∈ Finset.range (n + 1), r ^ (n - j)) = geomSum r n := by
   unfold geomSum
-  simpa using (Finset.sum_range_reflect (f := fun j => r ^ j) n)
+  simpa using (Finset.sum_range_reflect (f := fun j => r ^ j) (n + 1)).symm
 
 theorem geomSum_mul (r : Rat) (n : Nat) :
     (1 - r) * geomSum r n = 1 - r ^ (n + 1) := by
@@ -145,6 +145,7 @@ theorem envelope_sum_le (A B r : Rat) (hA : 0 <= A) (hB : 0 <= B)
         (A + B) * geomSum r n := by
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
       reverse_geometric_sum]
+    simp only [geomSum]
     ring
   have hgeom := geomSum_le r hr0 hr1 n
   have hfactor : 0 <= A + B := by omega
