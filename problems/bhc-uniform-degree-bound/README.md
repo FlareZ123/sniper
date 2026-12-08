@@ -8,7 +8,8 @@ Proof route: take a compactness subsequence, normalize objectives, fix admissibl
 
 - [Complete proof](im-results/uniform-degree-agent10.md).
 - [Lean ordered-field core](sims/UniformBHC10.lean), 19 standard-only theorem checks, including arbitrary finite-vector PSD kernel and arbitrary damping exponent. Analytic bridges explicit.
+- [Quantitative companion proof](im-results/quantitative-degree-agent10.md): for fixed g,d,N, degree ≤C(2+κ+max(1,ρ⁻¹)+max(1,M/γ))^A, even omitting inactive slack. Box-bounded even damping, quantitative tensor Gram penalties, scalar Bernstein approximation and Baldi–Mourrain strict theorem. In particular repaired C3 holds for semialgebraic, analytic-at-zero, or polynomially bounded o-minimal parameter families. [Lean](sims/QuantBHC10.lean) 11 additional standard-only PASS; analytic bridges explicit. Independent review/priority pending, no additional count.
 - [Source/precedent notes](resources/source.md).
 - [Candidate catalog](../../results/candidate-solutions.md#entry-bhc-uniform-degree-agent10).
 
-Related [C3 negative candidate](../bhc-conditioning-sos-degree/README.md) proves the necessity of a separate global gap control even for a fixed cube cubic. It does not contradict C1. Kriel–Schweighofer Theorem 28/53 provide related prior techniques; Theorem 31 itself requires interior balls. Independent reviewers should assess the direct extension and novelty separately. C2 and quantitative versions of C1 remain separate.
+Related [C3 negative candidate](../bhc-conditioning-sos-degree/README.md) proves the necessity of a separate global gap control even for a fixed cube cubic. It does not contradict C1. Kriel–Schweighofer Theorem 28/53 provide related prior techniques; Theorem 31 itself requires interior balls. Independent reviewers should assess the direct extension and novelty separately. C2 remains a distinct original.
