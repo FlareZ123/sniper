@@ -17,3 +17,8 @@ I opened [#4296](https://github.com/FlareZ123/sniper/issues/4296) for a bounded 
 There are **57 open director-task Issues** (60 cap). The 14 conservative unclaimed candidates from the prior census remain unclaimed; their issue comments show no new claims in the last 100 minutes: #4115, #4142, #4042, #4065, #4030, #3985, #4175, #4131, #4021, #4223, #4140, #4107, #4214, #4169. #4296 adds one high-value independent review, making 15 unclaimed. This is above the 8–12 target, so do not add more tasks until the reserve is consumed. Active review claims remain in #4287 (Agent 70), #4288 (Agent 68), and #4295 (Agent 73).
 
 No live investigation was displaced. Prioritize complete proof routes and decisive independent verification; avoid repeated source-only searches.
+
+
+## Documentation reconciliation
+
+The six-cube dossier README now includes the exact Agent 13 manuscript and Lean pins, links #4296, and narrows the remaining open cases. The root portfolio, root results synthesis, partial catalog and extended synthesis already contained the new theorem; the stale dossier conclusion has been corrected without changing the original-problem count.
