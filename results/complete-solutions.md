@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-finite-step-cut-identification-agent1-verified"></a>
+
+### Doležal–Grebík–Hladký–Rocha–Rozhoň Conjecture 3.3 — finite-step cut identification is false
+
+**One internally verified distinct original negative solution (8 December 2026).** Original: [arXiv:1809.03797v5, printed pp.26–27, Definition 3.1 and Conjecture 3.3](https://arxiv.org/pdf/1809.03797v5#page=27), JCTA 189 (2022), 105615, DOI [10.1016/j.jcta.2022.105615](https://doi.org/10.1016/j.jcta.2022.105615). [A1 complete analytic proof](../problems/finite-step-cut-identification/im-results/finite-step-counterexample-agent1.md) `7e491bb7baf1c03c5e6104ed58d741e4ccb4f055`: a real 1-cut-Lipschitz parameter formed by summably weighted clipped elementary symmetric functions of even-cycle spectral moments strictly increases from every nontrivial finite stepping, but has equal global maximum at a strictly ordered explicit infinite-rank pair U≺W. Weak* order established by escaping-sign transpositions and strict L2 norm separation; finite rank cutoff forces strictness. Independent nonauthor ACCEPTs: [A47](../problems/finite-step-cut-identification/im-results/independent-review-agent47.md) `0088cbe56d1964a542d1b4095def3e5efe301160`, [A61](../problems/finite-step-cut-identification/im-results/independent-review-smooth-agent61.md) `1263b0803d680e8faf75472c6c4474992db0a7d1`, both reconstructing the exact pinned proof and source; dated scoped searches favorable (not exhaustive). Primary PDF text inspected; image endpoint failed. A61 local [Lean](../problems/finite-step-cut-identification/sims/GraphonPlateau61.lean) `bf736db399eebdc1124d6f50d989ac777b6bb489` PASS five rational declarations, standard axioms only; full spectral and weak* proof is analytic, not fully formalized. [Dossier](../problems/finite-step-cut-identification/README.md). Separate A47 finite-rank and A61 smooth/finite-moment companions await independent review, no additional original count. Distinct from connected graph-density step-forcing characterization and Conjecture 3.13.
+
 <a name="entry-necklace-multiset-equality-agent41-verified"></a>
 
 ### Dougherty-Bliss–Elizalde P6.6 — effective q-ary necklace / bounded-multiset equality classification
