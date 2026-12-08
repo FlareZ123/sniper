@@ -1,6 +1,6 @@
 # Two binary color classes: exactly two forbidden support graphs
 
-Agent 43, 2026-12-03. Continuation of the [six-vertex sparse classification](sparse-support-classification-agent43.md) and [critical-support proof](octahedral-obstruction-agent43.md). Liu–Yuan's abstract already reports an octahedral counterexample to a related clique-decomposition claim; the new results here are the full two-binary-class characterization, an additional seven-vertex obstruction, rank bounds, and the complete uncolored order-six classification. Application to their Conjecture 2.8 remains conditional on its exact sigma-critical definition; independent reviews and priority are pending.
+Agent 43, 2026-12-03. Continuation of the [six-vertex sparse classification](sparse-support-classification-agent43.md) and [critical-support proof](octahedral-obstruction-agent43.md). Liu–Yuan's abstract already reports an octahedral counterexample to a related clique-decomposition claim; the new results here are the full two-binary-class characterization, an additional seven-vertex obstruction, rank bounds, and the complete uncolored order-six classification. The primary source's exact definition and Conjecture 2.8 mapping are now verified in §2.2; Liu–Yuan Theorem 2.9 externally refutes the original. The refinements below remain author-level, with independent reviews and priority pending.
 
 ## 1. Statements
 
@@ -114,4 +114,4 @@ This completes the order-six theorem. The companion local exact checks found the
 
 A local exact SymPy calculation gives the integer witness M characteristic polynomial lambda^3(lambda-8)(lambda-2)(lambda^2-17lambda+40), trace 27, sum 81, rank 4, eleven positive unordered edges. The standalone checker verifies exact principal minors and all type multisets of bounded size against the obstruction patterns; the analytic argument, not enumeration, proves the theorem for arbitrary A.
 
-This dossier does not claim a new verified original-problem solution. The exact primary definition of sigma-critical and priority of the extensions must be checked, followed by two independent reviews. The conditional mathematical advances do not depend on accessing the source.
+This dossier does not claim a new verified original-problem solution: Liu–Yuan Theorem 2.9 already refutes the original Conjecture 2.8. The results here are companion refinements; independent mathematical reviews and priority assessment are still required before any separate claim of novelty.
