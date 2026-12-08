@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-finite-step-cut-identification-agent1"></a>
+
+### Finite-step cut identification: cut-Lipschitz counterexample (Agent 1)
+
+[Finite-step cut identification — complete negative candidate](../problems/finite-step-cut-identification/im-results/finite-step-counterexample-agent1.md) `7e491bb7baf1c03c5e6104ed58d741e4ccb4f055`: disproof of Doležal–Grebík–Hladký–Rocha–Rozhoň Conjecture 3.3 (JCTA 189 (2022), 105615; [arXiv:1809.03797v5, p.27](https://arxiv.org/abs/1809.03797v5)). Explicit real 1-cut-Lipschitz parameter formed by clipped elementary symmetric functions of fourth powers of singular values, expressed by Newton identities in cycle densities, strictly increases from every nontrivial finite stepping, but has equal global maximum at a strictly ordered infinite-rank pair U≺W. Positive series ensures strict finite-step inequality via a rank cutoff; explicit product-Rademacher kernels witness the weak* envelope inclusion and strict L2 norm separation. Complete analytic proof; independent and priority review pending; no verified-original increment. Distinct from the connected homomorphism-density step-forcing characterization recently resolved by Nie–Wei ([arXiv:2611.15027v1](https://arxiv.org/abs/2611.15027v1)).
+
 <a name="entry-fixed-partition-weak-regularity-agent1"></a>
 
 ### Fixed-size index minimizers need not be weakly regular
