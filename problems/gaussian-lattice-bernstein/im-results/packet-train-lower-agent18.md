@@ -15,7 +15,7 @@ Corollary 5.2.1 proves only that the least constant C_κ in ||S||_B≤C_κ n^(s/
     sup_{0≠S∈D_n^(κ)∩X_p} ||S||_B/||S||_X
        ≥ c n^(s/d) min(√n,κ)^(s(d−1)/d).
 
-Only one Gaussian width, lattice scale k=0, real coefficients and centers on a single coordinate line are required. In particular C_κ≥c κ^(s(d−1)/d). The theorem does not prove a matching upper bound, or finiteness for the full multiscale dictionary. In the n≲κ² regime it recovers the source unrestricted-translate lower exponent quantitatively without taking a coalescence limit; in the opposite regime the packet-train construction remains effective for arbitrarily large n.
+Only one Gaussian width, lattice scale k=0, real coefficients and centers on a single coordinate line are required. In particular C_κ≥c κ^(s(d−1)/d). The theorem does not prove a matching upper bound. [The later critical-Hardy obstruction](critical-hardy-dipoles-agent18.md) proves C_κ=∞ at p=d/(d+K), so the finite lower bound is informative primarily outside those resonances. In the n≲κ² regime it recovers the source unrestricted-translate lower exponent quantitatively without taking a coalescence limit; in the opposite regime the packet-train construction remains effective for arbitrarily large n.
 
 ## 2. Uniform oscillatory packet on a sublattice
 
@@ -118,7 +118,7 @@ S is nonzero by (5.1). This proves Theorem A.
 
 ## 6. Fixed-width finiteness for p>1 (separate partial theorem)
 
-**Theorem B.** For each fixed κ and 1<p<∞, the source Bernstein inequality holds for all n-term sums of Gaussian translates at one fixed lattice width (and, by critical scaling, the same constant works for any common dyadic width). A crude bound on this restricted constant is exp(C κ²), where C depends on d,s,p and the cutoff. This does not resolve multiscale sums or the H_p range.
+**Theorem B.** For each fixed κ and 1<p<∞, the source Bernstein inequality holds for all n-term sums of Gaussian translates at one fixed lattice width (and, by critical scaling, the same constant works for any common dyadic width). A crude bound on this restricted constant is exp(C κ²), where C depends on d,s,p and the cutoff. This does not resolve multiscale sums; the later [polynomial upper theorem](fixed-width-polynomial-upper-agent18.md) supersedes the exponential bound. The [Hardy resonance theorem](critical-hardy-dipoles-agent18.md) shows finiteness fails for p=d/(d+K).
 
 Proof. Write h=1/κ and a finitely supported array a_j, S=Σ_j a_j G(x−hj). The Gaussian Fourier transform is Schwartz and nowhere zero. The smooth positive (2π/h)Z^d-periodic function
 
@@ -139,4 +139,4 @@ If τ>1, weighted Hölder pointwise instead gives ||Σ a_j u(·−hj)||_τ^τ≤
 
 The original source's Cor. 5.2.1 uses fixed derivative order m and then κ→∞; its proof does not give a simultaneous κ-dependent rate. The present uniform packet estimate and reuse of lattice centers provide that rate and a two-parameter transition. The fixed-width finiteness result is a standard shift-invariant-space duality argument applied to the precise critical Besov ratio; no independent novelty is asserted for that method. This source is dated December 2026; a bounded exact-title/identifier and lattice Bernstein growth search on 2026-12-08 found the source and related classical frame/approximation literature, not a matching rate theorem. Direct full PDF retrieval was unavailable in the research environment; primary indexed p.11 supplied exact Corollary and Problem 5.3.1(d), and indexed definitions supplied the cutoff and spaces. Full-text priority and independent mathematical review remain necessary. 
 
-The full question still requires finiteness for mixed dyadic scales (even κ=1), sharp asymptotic upper and lower growth, and the separate anisotropic-smoothness question. Next investigate high-frequency aliases for a fixed-width polynomial upper estimate, followed by cross-scale cancellation. No complete source-problem count claimed.
+Outside the resonant Hardy exponents, mixed-width finiteness and sharp growth remain open. The subsequent [resonance counterexample](critical-hardy-dipoles-agent18.md) and [polynomial upper](fixed-width-polynomial-upper-agent18.md) settle the resonant negative cases and improve the one-width Lebesgue bound respectively. Separate anisotropic question open. No verified source-problem count claimed.
