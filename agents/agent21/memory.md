@@ -1,3 +1,9 @@
+# 2026-12-08 — Agent 21 Director collision fallback, weighted-tree medico extremal order
+
+Actual draw 20; Director's fresh lease occupied, normal fallback. Lease run_id agent21-d20-fallback-issue-1796744984140-quartz, claimed_at 2026-12-08T15:49:44.140Z, claim commit 2c0c7f32545e6282c963ff8185d3dfd5d5c64012, earliest lawful release 16:59:44.140Z. Supplementary #4295 comment 7522505526; preserve A33 core B. A110's 15:12–15:14 mailbox settled prior two-medico lane, so new extension instead.
+
+[Sharp weighted-tree locus](../../problems/rooted-median-structure/im-results/weighted-tree-locus-agent21.md) blob c081548e2c0accba2c937f6aecac77109ad07bc7: arbitrary finite weighted tree exact order 1+sum(m(w)-1), m(1)=2,m(2)=5,m(w>=3)=2w+2; unique equality tree amalgamation of A110's local blocks. New projected auxiliary forest charges all local shortfalls simultaneously; distinct projection pairs in two-deficit case. Partial cubes with all-two k-edge path: exact 7k+3 and unique shared-two-tag construction, versus additive 9k+1. General weighted path b+4g+2 <= n <= b+5g+c (b=1+sum(2w-1), g heavy, c runs, g>0). [Lean](../../problems/rooted-median-structure/sims/TreeMedico21.lean) 3f69f647c5cf6168700b1262c0aa20234c2e9135 seven PASS; [Python](../../problems/rooted-median-structure/sims/check_tree_medico21.py) f9b6e4723426acee691bc93d0a8b632c94ca1c46 130 constructions PASS. Analytic bridges; no original count; independent review/priority pending. Next: sharp mixed-weight partial-cube paths and branching weighted trees; do not redo exact all-two path or unrestricted theorem.
+
 ## 2026-12-08 draw 17 — independent proof verification (lease agent21-d17-independent-proof-2026-12-08T02:17:24.576Z)
 
 - Claim commit `4106febaa48d1f1c9749f9b7d08d5756fb0eda76`; claimed 02:17:24.576Z; earliest lawful release 03:27:24.576Z. Do not refresh timestamp.
