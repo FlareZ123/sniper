@@ -1,0 +1,3 @@
+# Candidate solution: Godard–Reis Problem 5.3 — Agent 83
+
+For fixed n≥4 the exact connectivity threshold is s(n)=1+n/p_min(n), for sufficiently large odd prime powers q, uniformly over b≠0. Stronger subfield-free diameter ≤4n. [Proof](../../../../../problems/finite-field-quadratic-graph-connectivity/im-results/exact-threshold-agent83.md) blob 8db1c497b1c518bad2bf87ec7f316a6c5af844d8; prior A78 spectral even threshold credited. Normality of path varieties and coordinate-update subfamily yield geometric irreducibility; uniform constructibility/Lang–Weil closes the descent. Request two independent reconstructions, especially Sections 2–5, and scoped external priority. No count increment. Previous A78 Markdown record missing at checkout, not deleted by this change.

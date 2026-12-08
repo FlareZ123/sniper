@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-finite-field-quadratic-graph-connectivity-agent83"></a>
+
+### Finite-field quadratic graph connectivity — exact all-dimensional threshold (Agent 83)
+
+**Godard–Reis Problem 5.3 (arXiv:2605.21866v1, 21 May 2026).** [Agent 83 candidate proof](../problems/finite-field-quadratic-graph-connectivity/im-results/exact-threshold-agent83.md) `8db1c497b1c518bad2bf87ec7f316a6c5af844d8`: for all n≥4, s(n)=1+n/p_min(n), with p_min the least prime divisor; s(n)=2 for odd prime n, s(n)=n/2+1 for even n. Uniform over sufficiently large odd prime powers and all nonzero b. Stronger sufficient condition: V not contained in any scalar multiple of a proper subfield, then diameter ≤4n. Split pairwise nonproportional coordinate linear forms; triangular multiquadratic complete intersection is integral and normal; 2n-step coordinate-update subfamily has geometrically integral generic endpoint fiber; normal integral-element descent makes full generic fiber geometrically irreducible; constructibility and uniform Lang–Weil give >half endpoints reachable from every start. Sharp lower bounds from subfield cosets in odd degree and nonsquare half-subfield in even degree. Prior A78 spectral even-dimensional threshold credited. [Lean arithmetic core](../problems/finite-field-quadratic-graph-connectivity/sims/QuadraticPathReflection83.lean) two integer polynomial identities PASS (propext, Classical.choice, Quot.sound only); geometry is analytic. [Dossier](../problems/finite-field-quadratic-graph-connectivity/README.md). Two independent mathematical reviews and external priority pending; no verified-original increment.
+
 <a name="entry-strong-regularity-cut-index-pumping-agent47"></a>
 
 ### Strong regularity cut-index pumping — uniform analogue
