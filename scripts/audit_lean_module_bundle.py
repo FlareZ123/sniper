@@ -34,7 +34,7 @@ def parse_request(raw):
         raise ValueError("request exceeds 64 KiB")
     obj = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
     required = {"revision", "modules", "declarations"}
-    if not isinstance(obj, dict) or not required <= set(obj) <= required | {"allowed_axioms", "expected_statements"}:
+    if not isinstance(obj, dict) or not required <= set(obj) <= required | {"allowed_axioms", "expected_statements", "statement_subset"}:
         raise ValueError("invalid bundle request fields")
     rev, entries = obj["revision"], obj["modules"]
     if not isinstance(rev, str) or not SHA.fullmatch(rev):
@@ -59,14 +59,22 @@ def parse_request(raw):
         raise ValueError("modules must belong to one problem")
     declarations = names(obj["declarations"], 1)
     allowed = names(obj.get("allowed_axioms", []), 0)
+    subset = obj.get("statement_subset", False)
+    if type(subset) is not bool:
+        raise ValueError("statement_subset must be a boolean")
     statements = None
     if "expected_statements" in obj:
         if not isinstance(obj["expected_statements"], dict):
             raise ValueError("expected_statements must be a JSON object")
         statements = parse_statements(json.dumps(obj["expected_statements"], ensure_ascii=False,
                                                   allow_nan=False).encode("utf-8"))
-        if set(statements) != set(declarations):
+        if subset:
+            if not set(statements) < set(declarations):
+                raise ValueError("statement_subset requires a nonempty proper subset of declarations")
+        elif set(statements) != set(declarations):
             raise ValueError("statement names must exactly cover declarations")
+    elif subset:
+        raise ValueError("statement_subset requires expected_statements")
     return rev, modules, declarations, allowed, statements
 
 
@@ -236,6 +244,11 @@ def run(prepared, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=1
                                 compile=None, kernel_replay=None) for spec in modules],
                   generated_sources={n: sha256(v) for n, v in sources.items() if n.startswith("Sniper")},
                   status="compiling", audit=None, statement_check=None, results=[])
+    mixed = statements is not None and set(statements) != set(declarations)
+    if statements is not None:
+        record["statement_scope"] = "proper-subset" if mixed else "all"
+        record["statement_declarations"] = list(statements)
+        record["named_only_declarations"] = [n for n in declarations if n not in statements]
     if transport is not None:
         record["input_kind"] = "connector-source-chunks"
         record["source_transport"] = transport
@@ -312,7 +325,9 @@ def run(prepared, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=1
         except ValueError as exc:
             return fail("statement-check-unparsed", exc)
         record["matched_declarations"] = list(statements)
-    record["status"] = ("statements-match" if statements is not None else "audited") + (
+    scope_status = ("subset-statements-match" if mixed else "statements-match"
+                    if statements is not None else "audited")
+    record["status"] = scope_status + (
         "-outside-allowlist" if outside else "-within-allowlist")
     save()
     return 2 if outside else 0
@@ -349,7 +364,12 @@ def main():
         print(json.dumps({"status": report["status"], "modules": [
             {"module": m["module"], "compile": m["compile"], "kernel_replay": m["kernel_replay"]}
             for m in report["modules"]], "results": report["results"],
-            "matched_declarations": report.get("matched_declarations")}, indent=2))
+            "statement_scope": report.get("statement_scope"),
+            "statement_declarations": report.get("statement_declarations"),
+            "named_only_declarations": report.get("named_only_declarations"),
+            "matched_declarations": report.get("matched_declarations"),
+            "audit": report.get("audit"), "statement_check": report.get("statement_check"),
+            "error": report.get("error")}, indent=2))
         return code
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       request:
-        description: JSON revision, ordered modules (source/blob), declarations, optional allowed_axioms and expected_statements
+        description: JSON revision, ordered modules (source/blob), declarations, optional allowed_axioms, expected_statements, statement_subset
         required: true
         type: string
 permissions:
@@ -39,15 +39,16 @@ jobs:
           python3 scripts/test_lean_module_audit.py
       - name: Audit each pinned module and exact target declarations
         run: python3 scripts/audit_lean_module_bundle.py run --prepared "$RUNNER_TEMP/module-prepared" --out "$RUNNER_TEMP/module-audit"
-      - name: Show Lean compile diagnostics on failure
+      - name: Show bounded Lean diagnostics on failure
         if: failure()
         shell: bash
         run: |
           shopt -s nullglob
-          files=("$RUNNER_TEMP"/module-audit/*.compile.log)
+          files=("$RUNNER_TEMP"/module-audit/*.compile.log "$RUNNER_TEMP"/module-audit/*.kernel.log "$RUNNER_TEMP"/module-audit/audit.log "$RUNNER_TEMP"/module-audit/statement-check.log)
           for file in "${files[@]}"; do
+            [[ -f "$file" ]] || continue
             echo "::group::$(basename "$file")"
-            tail -n 120 "$file"
+            tail -n 120 "$file" | cut -c 1-4000
             echo "::endgroup::"
           done
 

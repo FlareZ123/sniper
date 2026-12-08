@@ -27,7 +27,7 @@ class BundleTest(unittest.TestCase):
         git("config", "user.email", "test@example.com")
         sources = {
             "BundleBase.lean": b"import Std\nnamespace BundleFixture\ndef P (n : Nat) : Prop := n = n\ntheorem base (n : Nat) : P n := rfl\nend BundleFixture\n",
-            "BundleFinal.lean": b"import BundleBase\nnamespace BundleFixture\ntheorem final (n : Nat) : P n := base n\nend BundleFixture\n",
+            "BundleFinal.lean": b"import BundleBase\nnamespace BundleFixture\ntheorem final (n : Nat) : P n := base n\ntheorem second : True := True.intro\naxiom externalEvidence : 0 = 0\ntheorem extra : 0 = 0 := externalEvidence\nend BundleFixture\n",
         }
         modules = []
         for name, data in sources.items():
@@ -132,6 +132,74 @@ class BundleTest(unittest.TestCase):
         self.request["modules"][1]["source"] = "problems/fixture/BundleBase.lean"
         with self.assertRaises(ValueError):
             parse_request(json.dumps(self.request).encode())
+
+    def test_mixed_scope_parser(self):
+        self.request["declarations"].append("BundleFixture.second")
+        for flag in (None, False, "true", 1, []):
+            if flag is None:
+                self.request.pop("statement_subset", None)
+            else:
+                self.request["statement_subset"] = flag
+            with self.assertRaises(ValueError):
+                self.prepared("bad-scope")
+        self.request["statement_subset"] = True
+        self.prepared("proper-scope")
+        self.request["expected_statements"]["BundleFixture.second"] = "True"
+        with self.assertRaises(ValueError):
+            self.prepared("not-proper")
+        self.request["statement_subset"] = False
+        self.prepared("full-scope")
+        self.request["statement_subset"] = True
+        self.request["expected_statements"] = {"BundleFixture.foreign": "True"}
+        with self.assertRaises(ValueError):
+            self.prepared("foreign-scope")
+        self.request["expected_statements"] = {}
+        with self.assertRaises(ValueError):
+            self.prepared("empty-scope")
+        self.request.pop("expected_statements")
+        with self.assertRaises(ValueError):
+            self.prepared("missing-scope")
+
+    @unittest.skipUnless(shutil.which("lean"), "real Lean not installed")
+    def test_real_mixed_scope(self):
+        self.request["statement_subset"] = True
+        self.request["declarations"].append("BundleFixture.second")
+        out = self.root / "mixed-good"
+        self.assertEqual(run(self.prepared("mixed-good"), out), 0)
+        record = json.loads((out / "manifest.json").read_text())
+        self.assertEqual(record["status"], "subset-statements-match-within-allowlist")
+        self.assertEqual(record["statement_scope"], "proper-subset")
+        self.assertEqual(record["statement_declarations"], ["BundleFixture.final"])
+        self.assertEqual(record["matched_declarations"], ["BundleFixture.final"])
+        self.assertEqual(record["named_only_declarations"], ["BundleFixture.second"])
+        self.assertEqual(len(record["results"]), 2)
+        self.assertEqual([x["kernel_replay"]["status"] for x in record["modules"]], ["pass", "pass"])
+        self.assertEqual(set(record["statement_dependencies"]), {"BundleFixture.final"})
+
+        # A named-only dependency outside the allowlist still fails the whole audit.
+        self.request["declarations"].append("BundleFixture.extra")
+        out = self.root / "mixed-extra"
+        self.assertEqual(run(self.prepared("mixed-extra"), out), 2)
+        record = json.loads((out / "manifest.json").read_text())
+        self.assertEqual(record["status"], "subset-statements-match-outside-allowlist")
+        self.assertEqual(record["matched_declarations"], ["BundleFixture.final"])
+        self.assertIn("BundleFixture.externalEvidence", record["results"][-1]["outside_allowlist"])
+
+        # A wrong expected statement must still fail, not degrade to a named audit.
+        self.request["declarations"].pop()
+        self.request["expected_statements"]["BundleFixture.final"] = "forall n : Nat, n = n + 1"
+        out = self.root / "mixed-wrong"
+        self.assertEqual(run(self.prepared("mixed-wrong"), out), 1)
+        record = json.loads((out / "manifest.json").read_text())
+        self.assertEqual(record["status"], "statement-check-failed-or-input-changed")
+        self.assertNotIn("matched_declarations", record)
+
+        # Named-only declarations must also originate in the target module.
+        self.request["expected_statements"]["BundleFixture.final"] = "forall n : Nat, n = n"
+        self.request["declarations"].append("BundleFixture.base")
+        out = self.root / "mixed-foreign"
+        self.assertEqual(run(self.prepared("mixed-foreign"), out), 1)
+        self.assertNotIn("matched_declarations", json.loads((out / "manifest.json").read_text()))
 
     @unittest.skipUnless(shutil.which("lean"), "real Lean not installed")
     def test_real_kernel_and_statement(self):
