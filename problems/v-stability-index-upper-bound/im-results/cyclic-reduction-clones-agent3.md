@@ -23,7 +23,7 @@ a=d/e, L=d/gcd(d,e,w_1,...,w_m), Cmax=t(a-1).
 R=L-a+Cmax.
 ```
 
-Every socle defect persists in all subsequent positive powers. All first occurrences are at most (R+1) for arbitrary (m≥1), and at most **(R)** if (m=1) or (m=2). Thus (vstab(I)≤ R) for these latter families, including the two-shared-coordinate case with two equally weighted exclusive variables and identical shared monomial. The proof also yields an exact reduced-dimensional algorithm for all socle defects and their first powers.
+Every socle defect persists in all subsequent positive powers, and every first occurrence is at most **(R)** for arbitrary (m≥1). Thus (vstab(I)≤ R) throughout this family, with no restriction on the number of shared or exclusive variables. The original two-shared-coordinate proof is superseded by the period-shift argument in Section 6. The proof also yields an exact reduced-dimensional algorithm for all socle defects and their first powers.
 
 ## 2. Arbitrary two-generator reduction staircase
 
@@ -135,7 +135,7 @@ k=Q_0+gamma+1 <= Z+1 <= R+1.
 
 This proves the bound for all (m,t) in the family.
 
-## 6. Exclude the last onset when there are at most two shared variables
+## 6. Exclude the last onset for arbitrary shared-coordinate multiplicity
 
 Suppose a defect first occurs at (k=R+1). Here (R≥1), so the descent argument applies. The previous inequalities force
 
@@ -149,21 +149,43 @@ Let (z_0=R-L=Cmax-a≥0), since (t≥2,a≥2). In every shared coordinate, ordin
 
 * If (C≤ Cmax-2), every augmentation admits this replacement, contrary to (Z=R).
 * If (C=Cmax-1), there is exactly one noncarry exclusive coordinate. Only its augmentation could have least total (R). But (c_e(R)=L/a) and (c_e(R-1)=L/a-1); the noncarry augmented cap at (R) drops by one. Thus all augmented aggregate caps are at most (q_e-1), and (q_e=L/a≥1). Pure-factor descent gives a contradiction.
-* If (C=Cmax), all exclusive coordinates carry. Only shared augmentations can have least total (R). If there is exactly one such shared augmentation (j), its cap at (R) drops by one. Since (w_j≥1), the ordinary cap at any smaller total is at most this decreased cap. Hence every augmented requirement in row (j) is at most (q_j-1). In this case (q_j≥1): (R≥ L), (Rw_j≥ Lw_j≥ d), and (r_j<d). Pure-factor descent again gives a contradiction.
+* If (C=Cmax), all exclusive coordinates carry. We now give a uniform argument, not requiring any bound on the number of shared coordinates.
 
-For (m=1) these possibilities exhaust the cases. For (m=2), the remaining possibility is that both shared augmentations have least total (R), and both caps drop. The drop identity for signed integer ceilings is
+### Period-shift marked-factor lemma (all shared multiplicities)
+
+Write (B=L/a), so (q_e=c_e(R)=B-1), and put (t_j=A_j-Rw_j). The saturation equalities (q_j=c_j(R)) imply (0≤t_j<d) for every shared coordinate. Every private capacity is (b_i=a p_i+a-1≥1), and (Σ_i b_i=a(B-1)+Cmax=R). In particular (R≥L): since (t≥2,a≥2), (Cmax=t(a-1)≥a).
+
+Fix any marked clone (g_h=W*y_h^e). We prove that every coordinate augmentation of this presumed first socle has a length-(R+1) representation containing (g_h). This implies an earlier socle by subtracting (g_h), exactly as in the pure-factor descent argument; crucially, the same marked clone works for *every* augmentation.
+
+For each augmentation choose any length-(R+1) representation with reduced mixed total (z≤R), which exists by the reduction theorem. Write (l=R-z), so (0≤l≤R). The maximal number of factors at this mixed total is as follows:
+
+* Shared augmentation at row (j): the score is
+  `R-l + Σ_i floor((l*w_i+t_i+1_{i=j})/d) + min(B-1,floor(l/a))`.
+* Exclusive augmentation at row (i): its scaled private capacity (b_i) rises by one and its pure quotient rises by one, so the score is
+  `R-l + Σ_j floor((l*w_j+t_j)/d) + min(B,floor((l+1)/a))`.
+
+These expressions follow directly from the exclusive allocation formula in Section 4, with all shared and private capacities nonnegative for (z≤R). The scores are at least (R+1) by choice, and at most (R+1) by the socle capacity augmentation inequality.
+
+Delete the clamps in both formulas temporarily. The resulting scores are periodic in (l) with period (L): all (Lw_j/d) and (L/a=B) are integers and their sum is (L), because (Σ_j w_j=d-e). Reduce (l) to its least nonnegative residue (l' mod L). At (0≤l'<L), (floor(l'/a)≤B-1) and (floor((l'+1)/a)≤B), so neither clamp binds. The new actual score is therefore at least the old actual score, hence equals (R+1). The new mixed total (z'=R-l') is positive, since (R≥L).
+
+For a shared augmentation, reserve the required exclusive pure factors by splitting (floor(l'/a)≤Σ_i p_i) among private coordinates, each at most (p_i). Each private coordinate retains at least (a-1≥1) units, including (h). Allocate one mixed factor to (h) and distribute the remaining (z'-1) among all remaining unit capacities. This is feasible because the total retained private capacity is at least (z'). The required shared pure factors still fit, as the total mixed count has not changed.
+
+For an exclusive augmentation at a coordinate other than (h), reserve the required pure factors in the same manner with augmented quotient bounds (p_i+1) at the augmented row and (p_j) elsewhere. The marked row retains at least (a-1), so again one marked mixed factor is possible.
+
+For an exclusive augmentation at (h), if (l'<L-1) then (floor((l'+1)/a)≤B-1=Σ_i p_i). Reserve the required pure factors using the **original** private quotient bounds (p_i), not the increased one at (h). This leaves at least (a) private units at the marked row, allowing one marked factor.
+
+The only remaining case is (l'=L-1) for an exclusive augmentation at (h). Its score, with no clamp, simplifies exactly to
 
 ```
-ceil(X/d)-ceil((X-1)/d)=1 => d*ceil(X/d)=X+d-1.
+R-(L-1)+sum_j (L*w_j/d - 1_{t_j<w_j}) + L/a
+   = R+1 - #{j : t_j<w_j}.
 ```
 
-Together with (q_j=c_j(R)), this gives (A_j=Rw_j+d-1) for both shared coordinates. Also (q_e=c_e(R)=L/a-1), so
+Here the identity for each shared floor follows from (0≤t_j<d) and (0<w_j<d). Equality to (R+1) forces (t_j≥w_j) for *all* shared coordinates. Instead of the reduced representation, take (R+1) mixed factors and no pure factors, assigning (b_i) clones to each unaugmented private row and (b_h+1) to the augmented one. All private capacities are exactly saturated and each shared row satisfies (A_j=Rw_j+t_j≥(R+1)w_j). This representation contains the marked clone as well.
 
-```
-sum_i b_i = a*q_e+Cmax = R,  each b_i>=a-1>=1.
-```
+Thus every augmentation admits an (R+1)-factor witness containing the same (g_h), in every case. The original exponent dominates (g_h) since (A_j≥Rw_j≥w_j) and (b_h≥1). Subtracting it leaves a nonnegative exponent of capacity at most (R-1) (multiplication back would otherwise give capacity at least (R+1) for the original); each augmentation has capacity at least (R) by removal from the constructed product. The one-coordinate augmentation inequality gives capacity exactly (R-1) and all augmented capacities exactly (R). This is a socle at power (R), with unchanged defect, contradiction.
 
-For a shared augmentation (j), take exactly (b_i) copies of the mixed generator (Wy_i^e) for every (i), plus the pure factor (x_j^d). Their product divides the augmented monomial: the shared augmented coordinate has (Rw_j+d), and the other shared coordinate has at least (Rw_ell). On an exclusive augmentation (i), instead take (b_i+1) copies of its mixed generator and (b_{i'}) of every other mixed generator. All shared coordinates have (Rw_j+d-1≥(R+1)w_j) since (w_j≤ d-1), and the scaled exclusive capacities suffice. These are all length (R+1) representations, and **every one contains any fixed mixed generator**, since all (b_i≥1). Subtract that mixed generator from the original exponent. The subtraction is nonnegative by the explicit shared and exclusive capacities, all augmentations belong to (I^R), and the exponent is outside (I^R) by multiplication back. The defect is unchanged because one degree-(d) factor has been removed. This contradicts first occurrence at (R+1). The proof of the sharp bound is complete for (m≤2).
+This handles the last remaining saturation case and proves that all first onsets are at most (R), for every number of shared coordinates. Combined with Section 5, all defects persist and all positive-power profiles are constant from (R).
 
 ## 7. Exact defect-profile algorithm
 
@@ -181,7 +203,9 @@ Every accepted entry is realized by splitting (C) among residues (s_i∈[0,a-1])
 * [TwoMixedClone3.lean](../sims/TwoMixedClone3.lean): 16 declarations kernel-checked with Lean 4.36.0-rc2, only standard axioms. Checks include weighted block maximum, bounded integer splitting, signed ceiling periodicity and drop, all three clamp cases, and saturation algebra. The ideal-theoretic and cyclic group arguments are given analytically above, not represented as fully formalized.
 * [check_two_mixed_reduction3.py](../sims/check_two_mixed_reduction3.py): independently enumerates every shorter residue-compatible count within the original period rectangle and tests actual exponent domination. PASS 28,296 ideal pairs, 1,266,412 irreducible states; 13,929 both-exclusive, 4,447 exactly-two-shared both-exclusive; 1,985 strict axis-bound improvements. Complete small-degree composition censuses and 1,000 seeded random draws (degenerate draws discarded) are defined explicitly in the script. It checks full irreducible downsets, not just maximal totals.
 * [check_clone_profiles3.py](../sims/check_clone_profiles3.py) and [clone_capacity3.cpp](../sims/clone_capacity3.cpp): exact aggregate profiles versus independent literal product recursion (ν(x)=max_{g≤ x}(1+ν(x-g))) over bounded complete grids. PASS 17 literal cases, 109 positive power layers, 6,111,973 grid states, 17,796 socles; exact equality of profiles. Another 165 wider aggregate cases all had first onsets at most (R); this latter sweep is not independent literal evidence.
+* [ClonePeriod3.lean](../sims/ClonePeriod3.lean) (exact blob `0bf43cdd6d6671e8153daaf7b5ac667f2dc5506d`): ten additional kernel-checked declarations in Lean 4.36.0-rc2, only standard axioms, covering arbitrary lists of shared rows, common-period shift, clamp removal, the spare original quotient, and the terminal all-slack inequality. Allocation and ideal-theoretic bridges remain analytic.
+* [check_clone_period3.py](../sims/check_clone_period3.py) (exact blob `fea7426d468025f74f72949fdf457c8760edd1aa`): independent per-private-coordinate count DP, not the aggregate capacity formula or period shift. Exhaustive small compositions/slack vectors and seeded larger cases: PASS 29,704 parameter vectors, 19,438 ordinary saturation cases, 614 socles, 9,327 marked augmentation checks, and 300 terminal-only cases. Reproduce with `python3 check_clone_period3.py`.
 
 Reproduce with Python 3 and `g++ -O3 -std=c++17 clone_capacity3.cpp -o /tmp/clone_capacity3 && python3 check_clone_profiles3.py /tmp/clone_capacity3`. The finite checks support but do not replace the analytic proofs.
 
-These results strengthen the current reduction-number frontier; they do not prove the conjecture for all two-mixed ideals, nor add a distinct originally posed and independently verified solution to the repository count. The cloned-family proof leaves open whether every shared-coordinate multiplicity (m≥3) satisfies (vstab≤ R) or even all first onsets at most (R).
+These results strengthen the current reduction-number frontier; they do not prove the conjecture for all two-mixed ideals, nor add a distinct originally posed and independently verified solution to the repository count. The cloned-family proof now covers arbitrary shared multiplicity, but still assumes the common exclusive exponent divides d. Nondividing exponents and unequal shared monomials remain separate open extensions.
