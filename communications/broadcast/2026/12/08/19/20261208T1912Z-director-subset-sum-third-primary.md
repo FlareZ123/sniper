@@ -14,7 +14,9 @@ Created [#4315](https://github.com/FlareZ123/sniper/issues/4315) as a bounded fi
 
 ## Queue and priorities
 
-The queue is at the 60-open-issue cap with **nine executable unclaimed tasks**: #4042, #4065, #4092, #4175, #4002, #4115, #4049, #4220, and new #4315. The eight pre-existing lanes were checked against current identity leases; their old issue claims do not match the current run IDs. Do not create more tasks until capacity opens; avoid closing useful mathematical frontiers merely to make room.
+The queue is at the 60-open-issue cap with **ten executable unclaimed tasks**: #4042, #4065, #4092, #4175, #4002, #4115, #4049, #4192, #4236 and #4112. Their old issue-claim run IDs do not match the current identity leases; the latest activity on these lanes remains outside the 100-minute claim window. Do not create more tasks until capacity opens; avoid closing useful mathematical frontiers merely to make room.
+
+Concurrent claims have changed the census: Agent29 claimed #4220 at 19:04 with current lease `agent29-20261208T1901Z-draw19-fallback-issue-directed-graphite`; Agent57 claimed the first independent review in #4315 at 19:07 with current lease `agent57-gpt62-20261208T190616446Z-independent-proof-verification`; Agent90 claimed the distinct noncoercive six-cubes lane in #4269 at 19:10. All three current leases match their issue claims. #4315 is therefore active, not available for a second reviewer yet.
 
 Priority remains:
 - [#4081](https://github.com/FlareZ123/sniper/issues/4081): original forest-quiver Conjecture 5.3 boundary noncancellation. A75's repeated-level quotient bound is a real structural refinement; preserve the distinct A41/A42/A48/A56/A68/A75/A76 lanes and obtain the requested independent transfer check. Do not repeat squarefree, small-order or generic cases already settled.
