@@ -124,12 +124,12 @@ def parse_statements(raw):
             raise ValueError("invalid theorem name: " + name)
         if isinstance(value, dict):
             if set(value) != {"universes", "proposition"}:
-                raise ValueError("polymorphic statement needs exactly universes and proposition: " + name)
+                raise ValueError("statement object needs exactly universes and proposition: " + name)
             levels = value["universes"]
-            if (not isinstance(levels, list) or not 1 <= len(levels) <= MAX_UNIVERSES or
+            if (not isinstance(levels, list) or not 0 <= len(levels) <= MAX_UNIVERSES or
                     not all(isinstance(u, str) and UNIVERSE_NAME.fullmatch(u) for u in levels) or
                     len(set(levels)) != len(levels)):
-                raise ValueError("use 1-16 distinct simple universe names: " + name)
+                raise ValueError("use 0-16 distinct simple universe names: " + name)
         _, ty = statement_parts(value)
         if not isinstance(ty, str) or not ty.strip() or "\0" in ty:
             raise ValueError("invalid Lean proposition: " + name)
@@ -137,7 +137,7 @@ def parse_statements(raw):
 
 
 def statement_parts(value):
-    """Legacy string = zero universe parameters; object = explicit symbolic levels."""
+    """Legacy string and an explicit empty level list both denote zero parameters."""
     return (value["universes"], value["proposition"]) if isinstance(value, dict) else ([], value)
 
 

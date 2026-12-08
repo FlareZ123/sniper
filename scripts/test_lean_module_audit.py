@@ -118,6 +118,13 @@ class BundleTest(unittest.TestCase):
             self.prepared("bad")
         self.assertFalse((self.root / "bad-prepared").exists())
 
+    def test_explicit_empty_universe_request(self):
+        self.request["expected_statements"]["BundleFixture.final"] = {
+            "universes": [], "proposition": "forall n : Nat, n = n"}
+        self.assertEqual(parse_request(json.dumps(self.request).encode())[-1],
+                         self.request["expected_statements"])
+        self.prepared("explicit-mono")
+
     def test_parser(self):
         self.request["modules"][1]["source"] = "problems/other/BundleFinal.lean"
         with self.assertRaises(ValueError):
@@ -128,6 +135,8 @@ class BundleTest(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("lean"), "real Lean not installed")
     def test_real_kernel_and_statement(self):
+        self.request["expected_statements"]["BundleFixture.final"] = {
+            "universes": [], "proposition": "forall n : Nat, n = n"}
         prepared = self.prepared("strict")
         out = self.root / "strict-out"
         self.assertEqual(run(prepared, out), 0)

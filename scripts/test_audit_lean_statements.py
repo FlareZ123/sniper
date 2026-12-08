@@ -78,8 +78,14 @@ class StatementTests(unittest.TestCase):
             self.assertIn(marker.split()[-1].encode(), text.splitlines()[line - 1])
         check_markers(b"".join(diagnostic(line, marker) for line, marker in lines.items()), lines)
 
+    def test_explicit_empty_universes_equals_monomorphic_string(self):
+        legacy = parse_statements(b'{"N.a":"True"}')
+        explicit = parse_statements(b'{"N.a":{"universes":[],"proposition":"True"}}')
+        self.assertEqual(generate(legacy), generate(explicit))
+        self.assertIn(b"#sniper_statement N.a : (", generate(explicit)[0])
+
     def test_invalid_universe_records(self):
-        bad_levels = [None, "u", [], ["u", "u"], ["u.v"], ["_"], ["u\nend"], [1],
+        bad_levels = [None, "u", ["u", "u"], ["u.v"], ["_"], ["u\nend"], [1],
                       [f"u{i}" for i in range(17)]]
         for levels in bad_levels:
             with self.subTest(levels=levels), self.assertRaises(ValueError):
@@ -130,6 +136,10 @@ end Sample
             pin = blob_sha(source.read_bytes())
             cases = [
                 ("correct", {"Sample.exactProof": "forall n : Nat, n = n"}, 0, "statements-match-within-allowlist"),
+                ("explicit-mono", {"Sample.exactProof": {"universes": [], "proposition": "forall n : Nat, n = n"}},
+                    0, "statements-match-within-allowlist"),
+                ("wrong-empty-arity", {"Sample.polyProof": {"universes": [], "proposition": "forall (a : Type) (x : a), x = x"}},
+                    1, "statement-check-failed-or-input-changed"),
                 ("dependencies", {"Sample.wrapperProof": "forall n : Nat, n = n",
                                   "Sample.localType": "forall x : Sample.LocalChoice, x = x"},
                     0, "statements-match-within-allowlist"),
