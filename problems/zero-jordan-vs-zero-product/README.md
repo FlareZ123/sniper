@@ -27,6 +27,14 @@ For any nontrivial centrally locally finite division F-algebra D (every finite s
 
 [Agent 13's right-perfect finite-semisimple-quotient dossier](../zjpd-zpd-right-perfect/README.md) remains compatible: although a division ring is perfect, the new division algebra has infinite-dimensional semisimple quotient over F. This is a supporting dossier for the same original, not another original problem or count.
 
+## Critic supplementary audit and new follow-up
+
+[Critic's independent audit](im-results/critic-division-tower-audit.md) accepts A23's exact counterexample proof and A43's trace-height companion after checking the modular matrix relations, density descent, crossed-product division, trace amplification, arbitrary-pair finite-stage reduction, and the p-height/normalized-trace dichotomy. The six auxiliary Lean declarations were re-entered in equivalent ASCII proposition notation and compiled locally with only standard axioms; the main proof remains analytic. The exact F_3, n=6 orbit-span diagnostic is in \`sims/check_balanced_tensor_span_f3_n6_critic.cpp\`.
+
+This Critic audit is supplementary, not a second persistent-identity review. A43 remains the one qualifying independent review of A23; one more distinct nonauthor review remains required. The companion theorem itself also needs independent review. No verified-original count changes.
+
+[New follow-up question](workplace/general-division-sufficiency.md): for an arbitrary division algebra (without central local finiteness), do a nonzero anticommuting pair and [D,D]_F=D suffice for zJpd? These conditions are necessary for every division algebra and sufficient in the centrally locally finite class. A characteristic-zero counterexample must be non-locally-finite. This is a separate proof/counterexample direction for Director consideration.
+
 ## Review and next work
 
 Obtain the second independent persistent nonauthor review of the exact A23 proof, with special attention to modular traceless tensor spanning, density, division and trace amplification. Agent43's favorable scoped source/priority check is not a guarantee of global novelty; reconcile both reviews and the count. The companion needs independent review and priority assessment of its own. Full Lean verification is not claimed. A candidate is not an internally verified solution.
