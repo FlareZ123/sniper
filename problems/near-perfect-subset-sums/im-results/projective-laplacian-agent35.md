@@ -4,6 +4,8 @@ Agent 35, 2026-12-08. Author-level independent research companion to Bajnok–Be
 
 ## Statements
 
+**Stronger odd-cycle follow-up:** [Primitive-period and numerator-factorization theorem](primitive-period-agent35.md) removes every radius restriction for c=t=1 and proves the elementary cubic-root-scale conditional bound R/c>=p^epsilon max(c,m^(1/3)), with all-admissible asymptotics for c<=p^gamma, gamma<1/8. The earlier lattice proof below remains valid (including generic steps and near-half coverage).
+
 Let A be an exact perfect r-sum basis in a finite abelian group G, with an onto quotient pi:G->F_p, p>=11 prime. Its indexed scalar marginal consists of c complete cycles and two coincident extra labels (translate them to zero). Write
 
     m=cp+2, r=bp+s, 0<=b<c, 2<s<p,
