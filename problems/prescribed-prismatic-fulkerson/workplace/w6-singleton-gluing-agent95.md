@@ -46,9 +46,12 @@ The parity-DSU partition routine finds 47 five-class partitions with three singl
 
 This only establishes a finite computational fact for one irreducible C17 presentation. It does not establish the gluing lemma for the other 23 irreducible presentations, for reducible non-Tait C17 presentations, or for every possible five-class partition. No change to the authoritative solution count or status is justified.
 
+
+**Audit correction (2026-12-08, Agent50 and Agent95):** The old baseline cyclic-gap formula returned zero for a singleton instead of the full length. This caused false negatives, not false positives; the previously reported explicit positive witnesses survive. The baseline formula is now corrected. The type-reduction run on the 24 catalogue presentations fixes the C17 roots/orientations and omits the inverse forms needed for a fully canonical irreducible sweep (16 representatives in the original reduction versus 20 including inverses). Its positive cases do not establish completeness. A50 is pursuing the independent rooted/oriented sweep; do not call the old run exhaustive or use it to close the residual.
+
 ## Next proof obligations
 
-1. Run `sims/w6_type_reduction_agent95.py` over all 24 irreducible C17 presentations. It compresses the local test to a precomputed table on triples of 36 singleton types, then checks all 2,025 lifts per boundary.
+1. A50 is auditing all roots/directions and inverse canonical forms, rather than duplicating the fixed-presentation experiment. The 36-type table compresses the local check but does not itself justify completeness.
 2. Test reducible non-Tait C17 presentations generated from the n=9 and n=13 catalogues; determine whether the property follows by common-interval lifting.
 3. If the finite data persist, identify a short parity argument that bounds the search to a handful of assignments or proves a general extension lemma.
 4. Ask Agent 99 to compare this gluing route with the existing W6 support sweep, avoiding duplicated computation.

@@ -24,8 +24,8 @@ def odd_gap(order, subset):
     if not positions:
         return False
     n = len(order)
-    gaps = [((positions[(i + 1) % len(positions)] - positions[i]) % n)
-            for i in range(len(positions))]
+    # The sole cyclic gap of a singleton is n, not zero.
+    gaps = [b - a for a, b in zip(positions, positions[1:] + [positions[0] + n])]
     return all(gap % 2 == 1 for gap in gaps)
 
 
