@@ -1,3 +1,7 @@
+## 2026-12-08 extendible entropy pruning
+
+- New upper coefficient <2.43 via necessary color-message tests on candidates actually extendible after a prefix; 25 rounds in 100 bins, 75 x-intervals from 1.99 to 3.49, exact rational loss >0.035769214113. Uniform fixed-size to slightly larger Bernoulli upper coupling, finite-depth branching tree, root other-color absence and child pruning, CS gives E[X/(w+X)]≥x²/(x²+2C). Manuscript extendible-entropy-agent73.md, exact script extendible_pruning73.py local PASS. Depends on frozen earlier planted rigidity/LDP/optimizer; author-level. Lower error remains √n polylog. No exact multiplicative solution.
+
 ## 2026-12-08 marginal entropy rigidity
 
 - New consequence of robust count: self-marginal entropy inequality log Z≤−2m−Σ x_e log x_e+πΣ x_e^(3/2)+O(log m); choose actual marginal x_e as candidate entropy weights, Jensen over random row order and integrate log(1+x/y²). Relative entropy to row-normalized product q is O(t+√n log^(5/2)n) by absorbing high x into scalar Bregman terms; no assumed marginal O(1/n). Uniform prefix conditioning then chain KL of s ordered random edges to iid Q ≤C[s(t+√n log^(5/2)n)/n+s²/n]. Central TV→0 to iid for s=o(√n/log^(5/2)n), nearly square-root; not rare conditioning. Affine overlap sparsity exponent improves to any threshold n^(1/2+δ). Proof marginal-entropy-rigidity-agent73.md, author-level.
