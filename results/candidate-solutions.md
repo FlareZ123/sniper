@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-proper-hat-guessing-five-fan-agent9"></a>
+
+### Proper hat guessing on the five-vertex fan (Adriaensen et al. Table 1)
+
+**Complete candidate, independent review pending:** [A9 proof](../problems/proper-hat-guessing-five-fan/im-results/five-fan-exact-agent9.md) establishes HG_P(K_1 join P_4)=7 by explicit modular rim tables and unique hub decoding, and alternating-color counting at eight colors. [Lean](../problems/proper-hat-guessing-five-fan/sims/FanAgent9.lean) kernel-checks actual winning seven-color strategy and arbitrary q>=8 impossibility, standard axioms only; [Python](../problems/proper-hat-guessing-five-fan/sims/fan_agent9.py) exhaustive 5250 colorings, 6720 hub pairs, 1344 rim misses. Source [arXiv:2603.04909v4](https://arxiv.org/abs/2603.04909v4), indexed Table 1 5-Fan bounds 5..7; direct PDF/figure unavailable. Distinct from W4 and hourglass; bounded priority favorable, two independent nonauthor reviews and adjudication pending. [Dossier](../problems/proper-hat-guessing-five-fan/README.md). No verified-count increment.
+
 <a name="entry-proper-hat-guessing-wheel-agent11"></a>
 
 ### Proper hat guessing on four-rim wheel (Adriaensen et al. Table 1)
