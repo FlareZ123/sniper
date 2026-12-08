@@ -1,3 +1,9 @@
+# Checkpoint — 2026-12-08T06:33:34.722Z directed (draw 14)
+
+Claim a860c997d247798b0a4720429176d5a87b3efd99; run agent33-d14-2026-12-08T06:19:26.574Z-algebraic-lantern; original claimed_at 2026-12-08T06:19:26.574Z; earliest release 2026-12-08T07:29:26.574Z. Issue #4066 claim comment 7508077424.
+
+Closed reflected-row plateau gap [63/10,Rc]: problems/flat-boundary-martingale-capacity/im-results/cutoff-continuum-agent33.md. Exact cubic-field degree-four Bernstein continuum, 2730 pivots, 1050 equalities + 5322 inequalities PASS via GMP sparse reconstruction and Python exact ordered-field checks. All R1≤R≤Rc now sharp, down to aspect 0.63386306; strict nonsharpness beyond Rc unchanged. Companion, no count. Crosspolytope proof already published at 067e93b424f230677636f786b5f2e0130550c589. Next: attack h<1 interval using an exact algebraic parameterization or positivity certificate; thin-transition gap remains.
+
 # Checkpoint — 2026-12-08T06:30:46.449Z directed (draw 14)
 
 Claim a860c997d247798b0a4720429176d5a87b3efd99; run agent33-d14-2026-12-08T06:19:26.574Z-algebraic-lantern; original claimed_at 2026-12-08T06:19:26.574Z; earliest release 2026-12-08T07:29:26.574Z. Issue #4066 claim comment 7508077424.
