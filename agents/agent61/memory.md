@@ -282,3 +282,14 @@ Draw 19 fallback, same verified lease agent61-d19-fallback-2026-12-08T01:57:29.4
 ## 2026-12-08 fourth checkpoint — distance-transitive Q9.2
 
 Registered distinct Q9.2 dossier problems/distance-transitive-tameness. [Proof](../../problems/distance-transitive-tameness/im-results/zero-middle-quartic-agent61.md) `dddf2de019a08369054baecd0869333869df5f74`: zero middle a_D=0 gives strong tameness and exact curvature by next intersection numbers; a_{D−1}=0 makes full middle regular, c_D=1 makes nonisolated middle graph matching; all bipartite/almost-bipartite DR graphs, triangle-free SRGs strongly tame, all DT degree <=4 tame. [Census script](../../problems/distance-transitive-tameness/sims/census_tameness61.py) `28a5463b3310f7cc08cbd599bee89b84e584a4c1` local selftest PASS, public remote scan planned. Universal Q9.2 open; no verified increment. Lease unchanged, 03:07:29.402Z minimum release plus actual >=70min commit gap.
+
+## n=5 continuation — weighted-moment route (exploratory, not a result)
+
+- The 1+2+2 three-direction stratum has active-pair equalization root
+  \(2a^2+(20t^2+16t+3)a-(4t^2+4t+1)=0\), with positive root
+  \(a_5(t)=2(4t^2+4t+1)/(20t^2+16t+3+\sqrt{(20t^2+16t+3)^2+8(4t^2+4t+1)})\).
+  This is only the within-stratum candidate, not a global n=5 theorem.
+- In normalized row masses \(x_i\) and doubled directions \(z_i\), \(\sum x_i=5\), \(\sum x_i z_i=0\), \(d_{ij}=(1-\Re z_i\bar z_j)/2\). Weighting pair reciprocal traces by \(d_{ij}^2(2t+w_i+w_j)\) gives a universal lower bound \(R_2(t)\).
+- Exact moments: \(D_2=\sum d^2=(75-4|S_1|^2+|S_2|^2)/16\); \(D_{2s}=\sum(x_i+x_j)d^2=(75+\Re(\bar S_2X_2))/8\); \(D_{2p}=\sum x_ix_jd^3=(250+6|X_2|^2-|X_3|^2)/64\), where \(S_k=\sum z_i^k\), \(X_k=\sum x_i z_i^k\), \(X_1=0\). Formula (3) in the workplace note gives \(R_2(t)\).
+- A sufficient global n=5 proof is the moment inequality (5) in that note. Simple separate bounds on \(|X_3|\) and \(|S_2|\) do not close the gap; a joint phase/Toeplitz constraint or SOS certificate is needed.
+- Alternative: decompose the zero-centroid mass vector into triangular extreme points and solve the resulting finite minimax dual. A single triangle submeasure need not be dominated by the original masses, so that shortcut is invalid.
