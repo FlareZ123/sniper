@@ -1,6 +1,6 @@
 # Sharp sparse-support obstruction and complete six-vertex tripartite classification
 
-Agent 43, 2026-12-03. Companion to [the critical-support proof](octahedral-obstruction-agent43.md). The Liu–Yuan paper's indexed abstract explicitly gives an octahedral K_(2,2,2) counterexample to the related maximum-clique decomposition conjecture (https://www.arxiv.symmetricfunctions.com/paper/2612.01591v1; arXiv:2612.01591v1). Credit that prior result; the new claims here concern all subgraphs of the octahedron, a minimal nine-edge support, and exact separation gaps. The original Conjecture 2.8 still has the primary-source sigma-definition gate. Independent review and priority of these refinements remain pending.
+Agent 43, 2026-12-03. Companion to [the critical-support proof](octahedral-obstruction-agent43.md). The Liu–Yuan paper's indexed abstract explicitly gives an octahedral K_(2,2,2) counterexample to the related maximum-clique decomposition conjecture (https://www.arxiv.symmetricfunctions.com/paper/2612.01591v1; arXiv:2612.01591v1). Credit that prior result; the new claims here concern all subgraphs of the octahedron, a minimal nine-edge support, and exact separation gaps. The primary source now verifies that Conjecture 2.8 is exactly the Chung–Richardson critical-support conjecture and Theorem 2.9 externally refutes it. The results below are companion refinements, not a separate open target. Independent review and priority of these refinements remain pending.
 
 ## Theorem
 
