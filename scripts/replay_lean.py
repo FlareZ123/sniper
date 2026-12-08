@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,35 +106,169 @@ def digest(path):
     return h.hexdigest()
 
 
-def replay(lean, source, out, timeout, index, *, root=None, expected_sha256=None):
+
+IMPORT_LINE = re.compile(r"^\s*(?:(?:public|meta)\s+)?import\s+(.+?)\s*$")
+MODULE_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*$")
+
+
+def lean_imports(path):
+    """Return module names from Lean imports, ignoring nested block and line comments."""
+    source = path.read_text(encoding="utf-8")
+    visible = []
+    index = 0
+    block_depth = 0
+    line_comment = False
+    while index < len(source):
+        if block_depth:
+            if source.startswith("/-", index):
+                block_depth += 1
+                index += 2
+            elif source.startswith("-/", index):
+                block_depth -= 1
+                index += 2
+            else:
+                if source[index] == "\n":
+                    visible.append("\n")
+                index += 1
+        elif line_comment:
+            if source[index] == "\n":
+                visible.append("\n")
+                line_comment = False
+            index += 1
+        elif source.startswith("--", index):
+            line_comment = True
+            index += 2
+        elif source.startswith("/-", index):
+            block_depth = 1
+            index += 2
+        else:
+            visible.append(source[index])
+            index += 1
+
+    imports = []
+    for line in "".join(visible).splitlines():
+        match = IMPORT_LINE.fullmatch(line)
+        if match is None:
+            continue
+        for name in match.group(1).replace(",", " ").split():
+            if name != "all" and MODULE_NAME.fullmatch(name):
+                imports.append(name)
+    return imports
+
+
+def sibling_dependency_order(source, root, available_sources):
+    """Return the tracked same-directory import closure in dependency-first order."""
+    available = set(available_sources)
+    source_dir = Path(source).parent
+    state = {}
+    stack = []
+    ordered = []
+
+    def visit(relative):
+        status = state.get(relative)
+        if status == "done":
+            return
+        if status == "visiting":
+            cycle = stack[stack.index(relative):] + [relative]
+            raise ValueError("cyclic sibling Lean imports: " + " -> ".join(cycle))
+
+        path = root / relative
+        if not path.is_file():
+            raise ValueError("tracked sibling Lean source is missing: " + relative)
+        state[relative] = "visiting"
+        stack.append(relative)
+        for module in lean_imports(path):
+            module_path = source_dir / Path(*module.split(".")).with_suffix(".lean")
+            dependency = module_path.as_posix()
+            if dependency in available:
+                visit(dependency)
+        stack.pop()
+        state[relative] = "done"
+        if relative != source:
+            ordered.append(relative)
+
+    visit(source)
+    return ordered
+
+
+def replay(lean, source, out, timeout, index, *, root=None, expected_sha256=None,
+           available_sources=None, expected_hashes=None):
     root = ROOT if root is None else root
     path = root / source
     log = out / f"{index:03d}.log"
-    record = {"source": source, "sha256": None, "log": log.name}
+    record = {"source": source, "sha256": None, "log": log.name, "dependencies": []}
     start = time.monotonic()
     try:
         record["sha256"] = digest(path)
         if expected_sha256 is not None and record["sha256"] != expected_sha256:
             record["status"] = "source-changed"
         else:
+            available = {source} if available_sources is None else set(available_sources)
+            dependencies = sibling_dependency_order(source, root, available)
+            dependency_hashes = {dep: digest(root / dep) for dep in dependencies}
+            record["dependencies"] = dependencies
+            record["dependency_sha256"] = dependency_hashes
             with log.open("wb") as stream:
                 env = os.environ.copy()
-                sibling_path = str(path.parent.resolve())
                 existing_path = env.get("LEAN_PATH")
-                env["LEAN_PATH"] = os.pathsep.join(
-                    [sibling_path] + ([existing_path] if existing_path else [])
-                )
-                result = subprocess.run(
-                    [lean, "--json", "--error=hasSorry", source], cwd=root,
-                    env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=timeout,
-                )
-            record["exit_code"] = result.returncode
-            record["status"] = "pass" if result.returncode == 0 else "fail"
-            if digest(path) != record["sha256"]:
-                record["status"] = "source-changed"
+                with tempfile.TemporaryDirectory(prefix="lean-replay-") as build_name:
+                    build_dir = Path(build_name)
+                    search_paths = [str(build_dir)]
+                    if existing_path:
+                        search_paths.append(existing_path)
+                    env["LEAN_PATH"] = os.pathsep.join(search_paths)
+                    deadline = start + timeout
+                    failed = False
+                    for dep in dependencies:
+                        dep_path = root / dep
+                        current_hash = dependency_hashes[dep]
+                        expected = None if expected_hashes is None else expected_hashes.get(dep)
+                        if expected is not None and current_hash != expected:
+                            record.update(status="source-changed", changed_dependency=dep)
+                            failed = True
+                            break
+                        module_path = Path(dep).relative_to(Path(source).parent)
+                        output = build_dir / module_path.with_suffix(".olean")
+                        output.parent.mkdir(parents=True, exist_ok=True)
+                        remaining = deadline - time.monotonic()
+                        if remaining <= 0:
+                            record.update(status="timeout", timed_out_dependency=dep)
+                            failed = True
+                            break
+                        stream.write(("Building sibling dependency: " + dep + "\n").encode("utf-8"))
+                        result = subprocess.run(
+                            [lean, "--json", "--error=hasSorry", "-o", str(output), dep],
+                            cwd=root, env=env, stdout=stream, stderr=subprocess.STDOUT,
+                            timeout=remaining,
+                        )
+                        record.setdefault("dependency_builds", []).append(
+                            {"source": dep, "exit_code": result.returncode}
+                        )
+                        if result.returncode != 0:
+                            record.update(status="fail", failed_dependency=dep)
+                            failed = True
+                            break
+                        if digest(dep_path) != current_hash:
+                            record.update(status="source-changed", changed_dependency=dep)
+                            failed = True
+                            break
+                    if not failed:
+                        remaining = deadline - time.monotonic()
+                        if remaining <= 0:
+                            record["status"] = "timeout"
+                        else:
+                            result = subprocess.run(
+                                [lean, "--json", "--error=hasSorry", source], cwd=root,
+                                env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=remaining,
+                            )
+                            record["exit_code"] = result.returncode
+                            record["status"] = "pass" if result.returncode == 0 else "fail"
+                            if (digest(path) != record["sha256"] or
+                                    any(digest(root / dep) != dependency_hashes[dep] for dep in dependencies)):
+                                record["status"] = "source-changed"
     except subprocess.TimeoutExpired:
         record["status"] = "timeout"
-    except OSError as exc:
+    except (OSError, ValueError) as exc:
         record.update(status="error", error=str(exc))
     if log.exists():
         try:
@@ -143,28 +278,31 @@ def replay(lean, source, out, timeout, index, *, root=None, expected_sha256=None
     record["seconds"] = round(time.monotonic() - start, 3)
     return record
 
-
 def checkpoint(out, manifest):
     temp = out / "manifest.tmp"
     temp.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     temp.replace(out / "manifest.json")
 
 
-def run_replays(lean, selected, out, timeout, manifest, *, root=None, expected_hashes=None):
+def run_replays(lean, selected, out, timeout, manifest, *, root=None, expected_hashes=None,
+                available_sources=None):
     """Persist every selected source's state, including unfinished checks."""
     manifest["schema"] = 2
     manifest["results"] = [{"source": source, "status": "not-run"} for source in selected]
     checkpoint(out, manifest)
+    available = selected if available_sources is None else available_sources
     for index, source in enumerate(selected, 1):
         manifest["results"][index - 1].update(status="running", log=f"{index:03d}.log")
         checkpoint(out, manifest)
-        record = replay(lean, source, out, timeout, index, root=root,
-                        expected_sha256=None if expected_hashes is None else expected_hashes[source])
+        record = replay(
+            lean, source, out, timeout, index, root=root,
+            expected_sha256=None if expected_hashes is None else expected_hashes[source],
+            available_sources=available, expected_hashes=expected_hashes,
+        )
         manifest["results"][index - 1] = record
         checkpoint(out, manifest)
         print(f"{record['status'].upper()} {source}: {record['seconds']}s ({record['log']})", flush=True)
     return int(any(r["status"] != "pass" for r in manifest["results"]))
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -182,13 +320,15 @@ def main():
     args = parser.parse_args()
     try:
         if args.bundle is None:
-            selected = select_sources(sources(), files=args.files, problem=args.problem,
+            available_sources = sources()
+            selected = select_sources(available_sources, files=args.files, problem=args.problem,
                                       all_files=args.all, listing=args.list, max_files=args.max_files)
         else:
             if args.files or args.problem is not None:
                 raise ValueError("--bundle takes no explicit paths or --problem")
             rev, bundle_sources, blob_hashes, raw_bundle = load_bundle(args.bundle)
-            selected = select_sources(list(bundle_sources), all_files=True, max_files=args.max_files)
+            available_sources = list(bundle_sources)
+            selected = select_sources(available_sources, all_files=True, max_files=args.max_files)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
     if args.list:
@@ -208,7 +348,7 @@ def main():
     if args.bundle is None:
         manifest.update(revision=git("rev-parse", "HEAD").decode().strip(),
                         tracked_changes=git("status", "--porcelain", "--untracked-files=no").decode("utf-8", "replace"))
-        return run_replays(args.lean, selected, out, args.timeout, manifest)
+        return run_replays(args.lean, selected, out, args.timeout, manifest, available_sources=available_sources)
     # The bundle attests the revision/path association; offline hashes verify bytes, not Git ancestry.
     root = out / "sources"
     (out / "bundle.json").write_bytes(raw_bundle)
@@ -221,7 +361,8 @@ def main():
     manifest.update(revision=rev, tracked_changes=None, input_kind="connector-bundle",
                     source_blobs=blob_hashes, bundle_sha256=hashlib.sha256(raw_bundle).hexdigest())
     lean = str(Path(args.lean).resolve()) if "/" in args.lean else args.lean
-    return run_replays(lean, selected, out, args.timeout, manifest, root=root, expected_hashes=expected_hashes)
+    return run_replays(lean, selected, out, args.timeout, manifest, root=root, expected_hashes=expected_hashes,
+                       available_sources=available_sources)
 
 
 if __name__ == "__main__":
