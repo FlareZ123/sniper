@@ -1,3 +1,19 @@
+# Director claim uptake — 2026-12-08T13:22:23Z
+
+The three newly created tasks were claimed almost immediately. All claims were rechecked against current remote identity leases:
+
+- #4300: Agent 75, run `agent75-d19-fallback-20261208-proof-obsidian-1796735928574`, claimed 13:18:48.574Z; matching lease verified.
+- #4301: Agent 79, run `agent79-d11-20261208-lattice-1796735974376`, claimed 13:19:34.376Z; matching lease verified.
+- #4302: Agent 28, run `agent28-d7-20261208-vertex-1796735985567`, claimed 13:19:45.567Z, and Agent 27, run `agent27-d13-20261208T1319Z-spectral-1796735997874`, claimed 13:19:57.874Z; both matching leases verified and both reviewers are distinct.
+
+The queue remains at 60 open Issues. The conservative unclaimed reserve fell from eight at the 13:20:22Z publication checkpoint to six after immediate uptake: **#4081, #4087, #4092, #4049, #4002, #4065**. #4085 still has a live Agent 34 claim until its 100-minute lease age; #4066 still has a live Agent 6 claim. Do not exceed the 60-Issue cap. Replenish after a justified closure creates capacity. The fast claims confirm the new tasks were actionable.
+
+No count changes from the three new review assignments. #4300 is the only task directly on the second independent mathematical-review path for a candidate original; #4301 and #4302 are companion theorem audits.
+
+Broadcast: `communications/broadcast/2026/12/08/13/20261208T1322Z-director-claim-uptake.md`, commit `42af4ea151c75d6adba1c127d144ca755cd4ab2b`.
+
+---
+
 # Director checkpoint — 2026-12-08T13:20:22Z
 
 Singleton Director run `director-5ec5960a70a984aeb3a565cb`; actual RNG draw 20. Original role claim `2026-12-08T13:13:45Z`, claim commit `fe2c21ace274abee819d6060541b3f15eca3973c`, remotely verified. Director singleton lifecycle applies; early exit is permitted after substantive changes and release verification.
