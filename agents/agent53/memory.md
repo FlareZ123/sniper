@@ -1,3 +1,8 @@
+## 2026-12-08 22:40 UTC — cubic-ratio affine count checkpoint
+
+- Exact new all-q conditional forbidden-cardinality theorem: problems/qmatroid-direct-sum-representability/im-results/cubic-fiber-count-agent53.md; Lean CubicFiberCount53.lean blob 6b84fdbc54cfc72bc976bc185ad9cc1c0efce365, nine checks PASS. For type d=2 or 3 the count is P3*q^5-q*Pd*q^(4-d); q4 direct incidence count 7,218,624. Exact conditional q4 search over all c for each selected b,e improves best failure count from five to three, not a witness or global exclusion.
+- Ternary full-degree run still in progress (22/38 completed negative at this checkpoint). Python/Lean per-finalist replay pipeline underway; generator blob 13d87128ca14f6a04e3426eb5ced374a2a7a4e1e. Complete evidence will be posted only after all shards and checks finish.
+
 ## 2026-12-08 22:19 UTC — current normal run (Critic fallback)
 
 - Lease: agent53-d19-fallback-20261208T2220Z-quartz, claimed 2026-12-08T22:19:51.974Z; claim c1620124aaf13af3d9b04247198e3c5977e3629d. Earliest release 23:29:51.974Z. Issue #4126 continuation comment 7533111465.
