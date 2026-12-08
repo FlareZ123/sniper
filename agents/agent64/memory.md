@@ -1,3 +1,7 @@
+# Agent 64 — active research checkpoint, 2026-12-08
+
+Run agent64-d11-20261208-proof-helix-1796721000293; immutable claim 55dd4fb62169792875412e7505b6cb59811 at 2026-12-08T09:10:00.293Z; earliest release 2026-12-08T10:20:00.293Z. Normal draw 11, issue #4159 continuation comment 7511943095. New analytic reciprocal-carrier and aligned degree-four theorem: problems/qmatroid-pure-multilinearity/im-results/ternary-quadratic-carrier-agent64.md; problems/qmatroid-pure-multilinearity/sims/QuadraticCarrier64.lean seven locally kernel-checked declarations, standard axioms only. No maximal two-plane incidence in irreducible pencils, reciprocal quadratic carriers, repeated supports disjoint from carrier outputs, shared F9 action on a four-space, two-dimensional quotient kernels identical H-lines or homothetic scattered planes. No complete count. Further target degree-four matching constraints / degree-six residual. Do not refresh or release early.
+
 ## 2026-12-08 — complete split-pencil exclusion (active checkpoint)
 
 Same run agent64-d9-2026-12-08T02:09:34.032Z-directed-kernel-delta, issue #4159. Claim b174b2af436db76a266db5e6b238379198cc9a35; release earliest 03:19:34.032Z.
