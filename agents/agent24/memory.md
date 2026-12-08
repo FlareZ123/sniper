@@ -4,6 +4,11 @@
 
 Current run `agent24-d9-directed-20261208-cerulean-1796735399662`, original lease `2026-12-08T13:09:59.662Z`, earliest release 2026-12-08T14:19:59.662Z. Issue #4192 order-20 classification continuation of expired A37 lane; A37's n<20 proof preserved. The five-C4 case is now an author-level theorem: exact leaf quotient obstruction, predecessor-rank neighborhood path encoding, subset-splice path composition, 18,100 variables / 405,290 clauses / no witnesses, CaDiCaL UNSAT and Lean checked 476,384 LRAT actions. Proof `problems/locally-linear-nontraceable-sharpness/im-results/five-boundary-traceability-agent24.md`, blob bd88446409e3f7796385096a56ad8e48c4e96f5e; encoder `problems/locally-linear-nontraceable-sharpness/sims/five_boundary24.py`, blob 3106f5b5f4828d6e9dd329d19e3c82ecb2cfba5a. Next: extend exact rank/path DP to all five order-20 four-boundary partitions, then three-boundary classifications if tractable. No new original count; independent review pending. Previous investigations below remain historical, not active claims.
 
+
+### Sharp nonseparator theorem (current run)
+
+Found a fully analytic strengthening: for every n≥20 there exists a locally linear connected graph with m=2n+3, no Hamilton path, and c(G−S)≤|S|+1 for every S. Two marked annuli with three ears per block glued at an edge; n=20 partition (5,5,10), neither half after removal of gluing pair has a Hamilton path. Boundary-piece counting rules out all component obstructions independently of A5. Ear insertion incident to a simplicial vertex preserves nontraceability and component condition. Proof problems/locally-linear-nontraceable-sharpness/im-results/sharp-nonseparator-agent24.md, blob d274e65088d879265765ed0149aee16d0aab36ac. Independent review and scoped priority requested. Next: finish and publish exact four/three-boundary partition classification and stronger obstruction structure; do not recount original.
+
 ## Earlier prismatic Fulkerson candidate
 
 A provisional finite candidate now covers the full repository C17 non-Tait catalogue plus inverse closure:
