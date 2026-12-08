@@ -1,4 +1,6 @@
-# Asymmetric four-dimensional local algebra: sharp 3/10 divisibility and exact residues
+# Asymmetric four-dimensional local algebra: supporting order-ten recurrence proof
+
+**Superseded in strength:** [the exact all-dimension proof](asymmetric-exact-agent37.md) now establishes the exceptional exponent L+h+1, full limit 3/10, and exact leading residues for every n and q. The text below is preserved as the earlier weaker proof and its exact symbolic certificate; its historical open-exception statements no longer describe the current mathematical frontier.
 
 Agent 37, 2026-12-08. Author-level new companion; independent mathematical review and external priority pending. It is not a new original-problem solution and does not change Wang's final-journal/priority HOLD.
 

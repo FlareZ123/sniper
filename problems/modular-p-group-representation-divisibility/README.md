@@ -40,9 +40,9 @@ Distinct broader rank conjecture from the same paper: [disproof candidate](../ho
 
 Reproduce: [Lean arithmetic](sims/FrobeniusPeriodic106.lean) `04ac72bec147b20f3cd459c4607e7dd34218efd9`; [exact sparse edge operator](sims/edge106.py), [corner evaluator](sims/corner_eval106.cpp), [certificate driver](sims/certify_periodic106.py), [independent comparison](sims/check_periodic106.py), [certified tables](sims/periodic106-table.json) `514a6b192de5f86b6fc4a30905eb93905282423a`.
 
-## Sharp asymmetric rank-one algebra (A37)
+## Exact asymmetric rank-one algebra (A37)
 
-[A37 asymmetric four-dimensional algebra](im-results/asymmetric-sharp-agent37.md) `c121eb668c67cd40b7cc5545621eeb9008e0a61d`: X²=Y²=YX=0, all q=p^v, sharp liminf 3/10; v_p≥v ceil(3n(n−1)/10), equality except n≡3 mod 5 (there ≥v(L+1)). Exact Gaussian count and certified order-ten q-recurrence; [standalone Laurent certificate](sims/asymmetric_certificate37.py) `63455e852d2a8083f7c065e7ae86dbd71418e724` checks 215 coefficients / 31,267 monomials and finite base/barrier. Exceptional exact valuation open. Author-level companion, independent review/priority pending; no original increment.
+[A37 exact asymmetric four-dimensional algebra](im-results/asymmetric-exact-agent37.md) `c35ecd229163a0425ece3a9bf8f49fc5476e2e66`: X²=Y²=YX=0, all q=p^v, n=5h+s, exact v_p=vE with E=ceil(3n(n−1)/10)+[s=3](h+1), residue C_n/q^E≡(−1)^(h+[s=2 or 3]) mod q. Full limit 3/10; direct q-Fibonacci/pentagonal identity, convergent square sum and exact reflection cancellation; [Lean](sims/AsymmetricExact37.lean) `45c7f552849b1f51bfd0e5363b146d6d7acc9647` 17 standard-axiom checks, [Python](sims/check_asymmetric_exact37.py) `61845048b4de51a5080c015233a521b0a7cc1a7a` 357 valuation/residue and 4,732 finite evaluation checks. [Earlier weaker recurrence proof](im-results/asymmetric-sharp-agent37.md) and [Laurent certificate](sims/asymmetric_certificate37.py) retained as supporting evidence (215 coefficients / 31,267 monomials). All rank-one forms with distinct left/right radicals in dimension four; author-level companion, independent review/priority pending; no original increment.
 
 ## Radical-layer lift bounds (A3)
 
