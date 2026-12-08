@@ -185,50 +185,53 @@ For \(m>\gamma\), these are admissible Gaussian Hardy sums with \(m+1\) lattice 
 
 This is **not** a counterexample to the desired Bernstein inequality: the high-frequency part of the finite difference is also seen by the Hardy and Besov norms. It rules out only the naive step of replacing the \(C_n\) in the raw-moment compactness lemma by a constant depending on \(\kappa\) without changing the local norm.
 
-## Candidate polynomially reproducing dual generator
+## Refined low-frequency route: fixed-order moments on a dyadic tree
 
-The coefficient-recovery construction can be modified to impose Strang--Fix conditions as well. This is a concrete route toward the missing low-frequency local tests, but the resulting tree estimate below is not yet proved.
+The \(C_n\) compactness loss in the fixed-budget proof comes from retaining all moments through degree \(|C|-1\). For the Littlewood--Paley upper estimate at a scale \(t\), this is more than is needed: only Taylor terms through
+\[
+K=\lfloor\gamma\rfloor
+\]
+are needed. The remainder is controlled by the coefficient mass and has scale exponent
+\[
+\gamma-(K+1)<0,
+\]
+separated from zero by the same nonresonance gap. Thus a candidate local envelope on a cluster \(Q\) of diameter \(O(t)\) is
+\[
+E_Q(t)=
+\max_{|\alpha|\le K}
+t^{\gamma-|\alpha|}|M_{Q,\alpha}|
++
+t^{\gamma-K-1}\sum_{a_i\in Q}|c_i|.
+\]
+All exponents in this finite envelope are separated from zero, and its number of moment coordinates depends only on \(d,p\), not on the number of atoms.
 
-Write \(T=2\pi/h\), choose \(a>1/4\) and an integer \(M\ge K+2\), and set
-\[
-\Phi_h(\xi)=e^{-a|\xi|^2}
-\prod_{r=1}^d
-\left(\frac{\sin(\pi\xi_r/T)}{\pi\xi_r/T}\right)^{2M},
-\qquad
-D_h(\xi)=\sum_{\ell\in\mathbb Z^d}\Phi_h(\xi+T\ell),
-\qquad
-\chi_h(\xi)=\frac{\Phi_h(\xi)}{D_h(\xi)}.
-\]
-The denominator is positive, smooth, and \(T\)-periodic. By construction,
-\[
-\sum_{\ell\in\mathbb Z^d}\chi_h(\xi+T\ell)=1,
-\]
-while \(\chi_h\) vanishes to order \(2M\) at every nonzero reciprocal-lattice point \(T\ell\). Define
-\[
-\widehat{\psi_h}(\xi)=h^d\frac{\chi_h(\xi)}{\widehat G(\xi)}.
-\]
-The choice \(a>1/4\) makes \(\widehat{\psi_h}\) Schwartz. The same periodization calculation as above gives
-\[
-\langle G(\cdot-hk),\psi_h(\cdot-hj)\rangle=\delta_{jk},
-\]
-and the zeros at nonzero \(T\ell\) give Strang--Fix polynomial reproduction through degree \(2M-1\).
+This suggests replacing the single-linkage clusters (whose diameter can be \(|Q|t\)) by occupied dyadic cubes of side \(t\), which have diameter \(O_d(t)\). Along a unary chain of the occupied-cube tree, the atom subset and its moments are fixed, so the geometric-envelope lemma applies. After compressing unary chains, the tree has \(n\) leaves and at most \(n-1\) branching nodes.
 
-For a dyadic cube \(Q\) of side \(t\), a smooth cutoff \(\eta_Q\) at scale \(t\), and \(|\alpha|\le K\), the finite sum
+For a fixed-degree local moment, Gaussian deconvolution gives a natural test. If
 \[
-\Psi_{Q,\alpha}
-=\sum_{j\in\mathbb Z^d}
-\eta_Q(hj)(hj-a_Q)^\alpha\psi_h(\cdot-hj)
+f_{Q,\alpha,t}(x)=
+\eta_{Q,t}(x)(x-a_Q)^\alpha
 \]
-pairs exactly with \(S\) to give the smoothly localized moment
+with a Gaussian cutoff \(\eta_{Q,t}\) of width \(Rt\), then
 \[
-\langle S,\Psi_{Q,\alpha}\rangle
-=\sum_j a_j\eta_Q(hj)(hj-a_Q)^\alpha.
+\widehat{\phi_{Q,\alpha,t}}(\xi)
+=
+\frac{\widehat f_{Q,\alpha,t}(\xi)}{\widehat G(\xi)}
 \]
-Polynomial reproduction suggests the scale-sharp Campanato estimate
-\(\|\Psi_{Q,\alpha}\|_{\Lambda_\gamma}\lesssim_{\kappa,d,p}t^{|\alpha|-\gamma}\).
-If established with the required uniformity, this would replace the atom-count-dependent compactness step for the finitely many degrees \(0,\ldots,K\). A dyadic partition of unity would avoid hard cube boundaries, and the occupied-cube tree has only \(O(n)\) branching nodes; unary chains are handled by the geometric envelope (1).
+is Schwartz for \(R>1\) and \(t\ge1\): the numerator has Gaussian Fourier decay \(e^{-R^2t^2|\xi|^2/4}\), which dominates the factor \(e^{|\xi|^2/4}\) from division by \(\widehat G\). The test has the scale \(t^{|\alpha|-\gamma}\) in the Hardy--Campanato dual norm, and its pairing with \(S\) gives a smoothly weighted local moment. A smooth Gaussian partition of unity can be used to keep these weighted clusters at bounded overlap. The coefficient-mass remainder is controlled by the uniform coefficient estimate (4).
 
-The remaining nontrivial obligation is a vector-valued Campanato/Carleson packing estimate for the local tests across nested cubes, together with the corresponding upper Littlewood--Paley block decomposition. Neither estimate is claimed here.
+The tree-packing mechanism needed to finish this route is now explicit. A branching parent whose children do not all contain atoms has an empty child cube of volume comparable to the parent scale; a local maximal-function test there can pay for the parent endpoint. If every child is occupied, the parent moment vector is a bounded triangular combination of the child moment vectors:
+\[
+M_{Q,\alpha}
+=
+\sum_{Q'\text{ child of }Q}
+\sum_{\beta\le\alpha}
+\binom{\alpha}{\beta}
+(a_{Q'}-a_Q)^{\alpha-\beta}M_{Q',\beta}.
+\]
+Such a parent can be charged to its children. The empty-child regions of the remaining branching nodes are disjoint down the tree. If this charging is made quantitative for the weighted local moments and the LP block decomposition, the \(O(n)\) chains, the geometric envelope, and \(\ell^\tau/\ell^p\) embedding give the target \(n^{s/d}\) factor.
+
+This is a proof strategy, not an established theorem: the uniform local maximal-function lower bound for the weighted moments and the vector-valued tree-packing estimate remain to be proved. The polynomially reproducing Strang--Fix dual generator described in the earlier draft is an alternative way to construct exact local coefficient tests, but it does not by itself supply the missing packing estimate.
 
 ## Remaining analytic obligation
 
