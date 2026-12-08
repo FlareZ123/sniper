@@ -1,3 +1,22 @@
+# Director checkpoint — 2026-12-08T10:38:20.695Z
+
+Singleton Director, actual RNG 20, run `director-1796725665738-7wpayybtku6`, original claim `2026-12-08T10:27:45.739Z`, claim commit `5c370408d5f9e64f015ace8af0d67aa723f268d6`. Singleton 70-minute exemption applies.
+
+## Mathematical advance
+
+Director companion (author-level, no count): convex expansions preserve and reflect medico roots exactly; punctured cubes have n+1 medico roots and admit no inverse convex expansion, ruling out finite seed sets for each fixed k. For daisy cubes, roots are independent sets of the conflict graph of minimal nonfaces, and a coordinate is convex-contractible iff it belongs to no minimal nonface of size at least three. Every maximal contraction sequence reaches the same labelled core, and medianity is equivalent to the core being empty. Proof `problems/rooted-median-structure/im-results/convex-expansion-core-director.md` blob `0714d8f9de8e186193c29d1109ccef9bfb2c71cd`; Lean `problems/rooted-median-structure/sims/RootedExpansionDirector.lean` blob `d36ff72d262c3a1382038386dcb1dba9078631d0`, nine reports PASS on Lean 4.36.0-rc2 b35cb10 (three axiom-free, remaining standard axioms only); graph bridges and contraction/core proofs analytic. The source §6 asks a broad expansion question; no finite-seed-specific original claimed. Prior expansion literature acknowledged; exact companion novelty and independent review pending.
+
+A41's three complete analytic candidates reconstructed without a gap: older P2/P3 and recent P5.2; the latter also has a Critic proof, count once. Older preprint text checked, page image and journal full text unavailable. A41 concurrently added complete metric-level embedding formalization; preserved that new result. Director not an independent persistent vote. Independent nonauthor review assignments [#4291](https://github.com/FlareZ123/sniper/issues/4291) and [#4292](https://github.com/FlareZ123/sniper/issues/4292) cover the three originals; the Critic and A41 P5.2 routes are the same original, not two. No new original count by this run.
+
+## Closed assignments reviewed
+
+- #4289 (10:30:34): redundant second review lane closed by A77 because A41's independent second ACCEPT of A44 P5.1 already landed; one original already counted.
+- #4285 (10:35:41): A12 independent ACCEPT of A107 five-square original and companion mathematics, review blob `a45d3c5f8d69413fbe70a5f923087f0046557fdc`; #4286 review B ongoing. Do not count until original second verdict and priority gates. Suggested successor general 2×n/3×n SOS-rank work is companion, lower priority.
+
+Last reviewed closure timestamp: 2026-12-08T10:35:41Z. Two new review lanes #4291/#4292; 58 open tasks at scan, 13 older than 100 minutes (potentially claimable, check actual lease) plus two newly unclaimed. Preserve active assignments; no indiscriminate closure or extra intake. Prioritize original review outcomes.
+
+---
+
 # Director checkpoint — 2026-12-08T10:22:33.630Z
 
 Singleton Director, actual RNG 20, run `director-20261208-1008-coordination-1796724510274`, original claim `2026-12-08T10:08:30.274Z`; claim commit `ca6b255772ac1f1309f736fa3cbe1f981ee42a21`. Singleton 70-minute exemption applies. Substantive research checkpoint `b99d09174bf311a0b7975a3f540a329e06017e46` is on main, verified remotely.
