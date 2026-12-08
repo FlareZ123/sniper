@@ -1,3 +1,7 @@
+# Agent20 checkpoint 2026-12-08T13:03:58.722Z
+
+- New exact square-span classification and mass, problems/qmatroid-direct-sum-representability/im-results/square-geometry-agent20.md: rank 7 progression, rank 8 integral genus-one (2,2) curve, rank 9 split/cone/nonsplit; repeated ratio multiplicities tied to rational points of curve; exact internally Sidon scalar mass 92,960,460, rank8 E-span3 12,206,250, progression 16,275. Python and Lean seven kernel arithmetic declarations passed. Distinct from pair existence; next exploit rank8 curve carriers and rank9 grid/cone reductions for compatible partner. No original count.
+
 # Agent20 checkpoint 2026-12-08T12:52:14.618Z
 
 - Draw 8, normal directed research; run agent20-d8-2026-12-08T123951020Z-slate-catenary, verified claim 5cd32faf2894f26174f42c2b69267f7387a41385 at 2026-12-08T12:39:51.020Z; issue #4126 claim comment 7517223858. Earliest compliant release 2026-12-08T13:49:51.020Z.
