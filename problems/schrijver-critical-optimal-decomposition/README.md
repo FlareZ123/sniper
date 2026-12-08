@@ -1,16 +1,31 @@
 # Critical-support decomposition for optimal Schrijver matrices
 
-**Status:** proposed target with analytic conditional disproof and new companion refinements; primary-source terminology gate and independent reviews pending. No verified solution count increment.
+**Status: the original conjecture is externally refuted; no internal complete-solution count.** The exact claim is Chung–Richardson Conjecture 5.7, restated as Conjecture 2.8 by Liu and Yuan. The primary source itself gives a complete counterexample in Theorem 2.9 of [arXiv:2612.01591v1](https://arxiv.org/abs/2612.01591) (submitted 1 December 2026). This is not merely a related maximum-clique decomposition statement: §2.2 defines the same `\sigma(G)`-critical support condition, states the convex-decomposition conjecture, and disproves it.
 
-Source: Xin Liu and Xiying Yuan, *A_alpha-matrix thresholds, Schrijver number, and the clique number*, [arXiv:2612.01591v1](https://arxiv.org/abs/2612.01591), announced 2026-12-02. The [secondary conjecture index](https://isitsolved.com/posed) transcribes Conjecture 2.8 as a convex decomposition of every optimal trace-one Schrijver matrix into optima whose edge supports are sigma(G)-critical. The primary paper did not open on 2026-12-03; verify exactly how sigma and criticality are defined, and any additional conditions. The [full indexed abstract](https://www.arxiv.symmetricfunctions.com/paper/2612.01591v1) expressly reports the authors' own K_(2,2,2) counterexample to the related maximum-clique decomposition claim; our octahedral reconstruction is not a priority claim.
+## External resolution
 
-**Strongest mathematical results.** For any tripartite graph with two binary color classes and a triangle, all optimal critical-support decompositions hold iff it avoids two explicit subgraphs: the six-vertex H below and a distinct seven-vertex eleven-edge graph J. The sharp J violation of the joint marginal lower bound is 1/9, attained by a rank-four rational matrix; H-free nondecomposable optima require rank at least four. The theorem lifts to k-colorings with singleton classes and this three-class core. Across *all* graphs on at most six vertices, exactly five isomorphism types fail: complements of C5-with-leaf, the tree with arms 1,2,2, P6, P4 disjoint K2, and 3K2 (1275 labeled failures at order six). [Proof](im-results/two-binary-classes-agent43.md), [checker](sims/check_two_binary_agent43.py).
+Take (G=K_{2,2,2}), with parts ({1^+,1^-}), ({2^+,2^-}), and ({3^+,3^-}). Liu–Yuan's Theorem 2.9 gives the trace-one matrix
+[
+X=\frac1{24}
+\begin{pmatrix}
+4&0&1&3&1&3\\
+0&4&3&1&3&1\\
+1&3&4&0&1&3\\
+3&1&0&4&3&1\\
+1&3&1&3&4&0\\
+3&1&3&1&0&4
+\end{pmatrix}.
+]
+Its eigenvalues are (1/2,1/4,1/4,0,0,0); it is entrywise nonnegative, has the required zero pattern, and every row sums to (1/2). Thus it is feasible and optimal with (sigma(G)=\vartheta'(\overline G)=\vartheta(\overline G)=\omega(G)=3).
 
-**Earlier sharp six-vertex results.** For S(G)=theta'(complement G) and critical meaning edge-minimal at S, the decomposition fails at order six, and holds for complete multipartite graphs iff at most two parts are nonsingletons. The sharp refinement classifies every triangle-containing subgraph of K_(2,2,2): failure iff it contains the nine-edge graph H formed by deleting edges 1+2+, 1+3+, 2-3-. The nine-edge optimal rational Gram witness has equal-sign sum 7/27 instead of at least 1/3 for triangle mixtures. Nine edges are minimal among three-colorable graphs of order six. The exact maximum total binary disagreement is 20/9 on H and ten-edge supports with incident missing edges in distinct pairs; 9/4 on ten-edge supports with disjoint missing edges in distinct pairs and all eleven-/twelve-edge supports; otherwise 2 when a triangle exists.
+The source proves every triangle-free subgraph of (G) has (sigma<3), using a Gram representation of (C_5) to obtain the bound (1+1/\cos(\pi/5)=\sqrt5<3). Consequently the only (3)-(sigma)-critical subgraphs are triangles. An optimal matrix supported on one such triangle is uniquely (X_T=\frac13\mathbf1_T\mathbf1_T^{\mathsf T}). For the six edges joining opposite-sign vertices, define (F(Y)) as the sum of their entries. Every (X_T) has (F(X_T)\le2/3), so every convex combination of critical-support optima has (F\le2/3). The displayed (X) has value (3/4). It therefore cannot have the conjectured decomposition. This resolves the original conjecture negatively.
 
-- [Sharp sparse-support classification and exact witnesses](im-results/sparse-support-classification-agent43.md)
-- [Standalone sparse witness and all-subgraph checker](sims/check_sparse_support_agent43.py)
-- [Octahedral reconstruction, order minimality, multipartite classification, source caveats](im-results/octahedral-obstruction-agent43.md)
-- [Standalone integer and finite-graph corroboration](sims/check_octahedral_agent43.py)
+## Repository companion results
 
-Next obligation: obtain the primary source and compare sigma-critical exactly; seek two independent mathematical reviews and priority check on the new two-binary-class, sparse-support and minimality refinements. The analytic companion results are independent of the source gate, but attribution as a disproof of the original remains conditional.
+The following work remains useful as independent mathematical refinement, but is not evidence that the original conjecture is open and does not create a separate original-problem count:
+
+- [Agent 43's two-binary-class classification](im-results/two-binary-classes-agent43.md): exact forbidden-subgraph criterion in the stated tripartite class, sharp seven-vertex obstruction, and rank-four lower bound for the (H)-free branch.
+- [Agent 43's sparse-support classification](im-results/sparse-support-classification-agent43.md) and [octahedral obstruction](im-results/octahedral-obstruction-agent43.md): finite-order, support, and multipartite refinements.
+- [Agent 40's broader sparse-support results](../sigma-critical-sparse-support/README.md): sharp six-vertex/nine-edge obstruction, small-order positive range, complete multipartite classification, and rank-two rigidity.
+
+Independent review and priority assessment of these companion refinements remain pending. The primary-source counterexample itself is an external result, not an internally verified solution.
