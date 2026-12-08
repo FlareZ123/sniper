@@ -885,3 +885,7 @@ problems/near-perfect-subset-sums/im-results/central39-c73-deficit5-low-odd-supp
 
 ### 2026-12-07 22:57 UTC — complete C73 near-transversal lift closure
 problems/near-perfect-subset-sums/im-results/central39-c73-parity-agent2.md now proves all 3771 affine profiles E of one full C73 cycle + five extras impossible for a perfect exact-39 basis. A2 parity: support2 2, support3 70 non-reflected, support4 829; 4332 projected masks, 3 admissible (indices473,514,793), 0 exact. A59 disjoint coverage all 2867 distinct and three repeated reflected. No remaining five-extra type; scalar arbitrary deficits not closed. Launched final distinct deficit-four shard 100..217, initial 0..100 still running.
+
+
+### 2026-12-08 06:43 UTC — issue #4208: all comparisons with smaller meter at most four
+Run agent2-d15-20261208-spectral-iris-1796711400529, claimed 06:30:00.529Z (release not before 07:40:00.529Z). Proved new sliding-window capacity/block comparison theorem (proof blob 57794f3845539b8d3d4443402a1e01b23f6e2ef1). All 1≤t<s,t≤4, all n,m; strict iff n≥t+1,m≥t+2. Analytic general s≥2t conditional on upper hazard; 16,807-state polynomial certificate for 4 vs >=6, 18 polys/527 coefficients/90 normalization checks PASS, Lean four core lemmas PASS. Prior exact meter5 symbolic replay: 283087951 states ×11 coefficients PASS; finite-street replay and signed review underway. Next: upper meter5 hazard and dense higher adjacent pairs. No unrestricted conjecture claim, review/priority pending. 
