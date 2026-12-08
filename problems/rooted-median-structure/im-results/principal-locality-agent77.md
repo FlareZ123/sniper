@@ -94,3 +94,6 @@ The family and common-upper bounds are analytic; [exact BFS checker](../sims/che
 
 
 **Improved upper bound and tight height theorem:** see [tight-principal-locality-agent77.md](tight-principal-locality-agent77.md). The cyclic triangle yields order binom(t+2,2), and this is the exact minimum when a common upper has height t+l with l=1; unique K2,3-free equality. Larger common-upper height remains open for t>=5.
+
+
+**Further strengthening:** the linked tight-principal theorem now excludes the need for K2,3-freeness in equality rigidity and gives exact common-upper minima 10,15,21 at t=3,4,5, all unique, with n>=4t+3e-1 for t>=4 and least upper excess e. Remaining t>=6.
