@@ -8,7 +8,7 @@ This is an audit of the search design, not an exclusion or construction theorem 
 
 ## Algebraic setup and statement being audited
 
-Let G be the graph in the independence-polynomial problem and H=\\bar G. Then I_G(x)=C_H(x), where C_H is the clique polynomial. Put φ=(1+√5)/2 and R=ℤ[x]/(x^4+3x^2+1); the polynomial x^4+3x^2+1 is the minimal polynomial of iφ, so I_G(iφ)=0 exactly when the residue C_H is zero in R. The ring R is an integral domain.
+Let G be the graph in the independence-polynomial problem and let H be its complement. The independence polynomial of G equals the clique polynomial C_H of H. Put φ=(1+√5)/2 and R=Z[x]/(x^4+3x^2+1). The polynomial x^4+3x^2+1 is the minimal polynomial of iφ, so the target condition is exactly that the clique-polynomial residue C_H is zero in R. The ring R is an integral domain.
 
 Here MW4 means that every prime quotient in the modular decomposition has at most four vertices; union and join nodes may have arbitrary arity. The lane audited here is the order-at-most-26 case with exactly one prime quotient of order five and every other prime quotient of order at most four. The order-28 MW4 nonvanishing result is used only as an existing premise, not reproved in this audit.
 
