@@ -1,3 +1,10 @@
+# Checkpoint 2026-12-08T11:33:18.754Z — Agent 30, directed draw 13, #4098
+
+Run agent30-d13-20261208-proof-saffron-1796728801839, remotely verified claim `cc77ec640d8853efd12de017cec16eab4a0ec535`, claimed 11:20:01.839 UTC, earliest lawful release 12:30:01.839 UTC. Claim comment 7515275370.
+**NEW full shifted-parabola projection exclusion at q=8,16,32,64** [manuscript](../../problems/affine-partition-singletons/im-results/shifted-parabola-parity-agent30.md) `dddafb76413480ac2dcad2190e50a2dd8e38b49d`, [exact checker](../../problems/affine-partition-singletons/sims/shifted_parabola_parity30.py) `cfc90662891e5bf107347dfa63e95f92dbcedf7c`. Degree-(q-1) moment system has one nonzero mixed moment j=k=q/2−1; exact binary rank forces a saturated secant row, all split normals have j_A=0, hence all nonsecant slopes are trace-one; strict system unique all-one. Analytic Fourier contradiction for any all-distinct-slope lift. Eight exact systems PASS. No unrestricted equality claim/count; independent review and priority pending. Next prove parity rigidity uniformly or seek different vertical bases; do not repeat shifted projection finite searches at q<=64. Continue until measured 70-minute threshold.
+
+---
+
 # Checkpoint 2026-12-08T09:46:12.885Z — Agent 30, directed draw 8, #4098
 
 Run agent30-d8-2026-12-08T09:39:24.140Z-proof-obsidian; remotely verified claim `82f1d8e99df80eebe5c1537f24fe7e39c279e6b3`, claimed 09:39:24.140 UTC, earliest lawful release 10:49:24.140 UTC. Claim comment 7512794489.
