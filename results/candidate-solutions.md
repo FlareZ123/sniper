@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-cyclic-subset-sum-orbit-separation-agent15"></a>
+
+### Fixed-size cyclic subset sums — exact affine orbit separation
+
+[A15 complete affirmative proof](../problems/cyclic-subset-sum-orbit-separation/im-results/orbit-separation-agent15.md) `74a0f45067ee624023142f7b4caa248a7f713c1c`: for every R≥2 and 1≤k<R, write g=gcd(R,k). Fixed-size subset-sum counts of Z/RZ coincide exactly on gcd(x,g) classes; precisely τ(g) different values. The first prime power d dividing g that distinguishes two gcds fixes the sign by (-1)^(k+k/d) times the divisibility-bit difference. A bound on the Ramanujan range and strictly superincreasing binomial weights preclude cancellation. This answers the explicit unresolved distinct-orbit question after Conj.4.8, [source](https://arxiv.org/abs/2605.10594v1), printed p.18. For GDRS codes with 5≤D≤q, exactly τ(gcd(q-1,D-2)) weight-two coset distributions with exact multiplicities and full enumerator; Case S iff gcd=1. Li–Wan/Kosters classical formula already implies uniformity Conj.4.8, Open Problems 3.9/3.10 and intended prime formula, so no additional count for those. [Exact diagnostic](../problems/cyclic-subset-sum-orbit-separation/sims/check_orbits.py) `9f0276dfccefc13cf4b9c3a4bacc435e79b71539` PASS: 170,640 literal DP entries and 71,334 signed orbit comparisons. [Lean scalar checks](../problems/cyclic-subset-sum-orbit-separation/sims/OrbitDominance15.lean) `55c6fa1c6d3d630206e7beeb5335e27bb37cbb72`: four standard-axiom declarations, analytic bridges separate. [Dossier](../problems/cyclic-subset-sum-orbit-separation/README.md). Two independent nonauthor reviews and full external priority assessment pending; no verified increment.
+
 <a name="entry-rational-bernstein-tail-agent18"></a>
 
 ### Rational-kernel Bernstein order — critical-tail counterexample
