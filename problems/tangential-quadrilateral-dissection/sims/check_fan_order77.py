@@ -2,9 +2,10 @@
 from check_pentagon77 import I,Q,add,sub,mul,dot,cross,norm,gap,tests
 from check_fan77 import P,L,s,E,C
 
-def margins(x,y):
+def margins(x,y,strict=True):
     O=(I(Q(x,1000)),I(Q(y,1000)))
-    assert all(cross(sub(P[(i+2)%5],P[i]),sub(O,P[i])).lo>0 for i in range(5))
+    assert all((cross(sub(P[(i+2)%5],P[i]),sub(O,P[i])).lo>0 if strict else
+                cross(sub(P[(i+2)%5],P[i]),sub(O,P[i])).lo>=0) for i in range(5))
     a=[norm(sub(O,P[i]))-s[i] for i in range(5)]
     b=[norm(sub(O,P[i]))+s[i] for i in range(5)]
     d=[dot(sub(O,C[i]),E[i]) for i in range(5)]
