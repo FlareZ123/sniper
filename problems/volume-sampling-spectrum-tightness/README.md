@@ -1,6 +1,6 @@
 # Volume-sampling spectrum tightness (Fornace Problem 4.7)
 
-**Status:** active; rigorous author-level partial theorems, now all-rank two-level bounds, all-interior strict gap and exact equality classification, all-subset rank-two spectral equality transitions and arbitrary-spectrum sufficient gap criterion. Independent reviews and external priority pending. The general original is unresolved; not a counted complete solution.
+**Status:** active; rigorous author-level partial theorems, now all-rank two-level bounds, all-interior strict gap and exact equality classification, all-subset rank-two spectral equality transitions and arbitrary-spectrum sufficient gap criterion. Director pair theorem independently ACCEPTED by A50; new quantitative stability and other author-level results await independent reviews and external priority. The general original is unresolved; not a counted complete solution.
 
 ## Problem and source
 
@@ -13,6 +13,10 @@ Amsel et al., [Linear algebra problems from a workshop at the Simons Institute](
 For K=aI+bP, a,b>0, the bound is x₂≤(n−4)a+(r−2)b+a(a+b)Φ(a/b,q,β_m)/b; for K⁻¹=aI+bP it gives x_(n−2)≤Φ(a/b,q,β_m)/b. The respective y values replace β_m by β_n, and the ETF/repetition condition gives exact attainment of the stated x bounds. Balanced repetitions of any ETF give constructive lower bounds, in particular the simplex for every r; when a D-line ETF exists the formula is uniformly asymptotically sharp in n even away from multiples. Explicit exact real families include r=2,3,7 and n divisible by 3,6,28 respectively; complex r=2 and n divisible by 4. The rank-one family is elementary and exact. No complete arbitrary-spectrum claim; the following section settles strict real interior nonattainment for two-level spectra.
 
 [Lean rational shadows](sims/ProjectivePairDirector.lean) `dee432a38cf73f3a45a51d096f2b04ae2748ddcb` nine standard-only kernel PASS reports. [Exact rational Python](sims/projective_pair_director.py) `05636042091d86f75b475c59997c1d22b5b3f81f` PASS 165 projections, 11 ETF/repetition cases, four contrasts each. Continuous projective covariance argument is analytic. Independent review and scoped priority pending.
+
+## Effective nonattainment and linear real stability (A50)
+
+[A50 independent review and new proof](im-results/projective-stability-agent50.md) `4026a9e62e93acd09a1dedc6ab15033d2a4b3207`: independent mathematical ACCEPT of the frozen Director all-rank positive-shift proof, including zero rows, equality and spectral conversions. Normalize s=t/q, eta=1/(q min g_pair), eta0=(s²+2s+β)/(2(s+1)), τ=2(s+1)(eta−eta0). Exact nonnegative deficit identity controls missing rows, covariance eigenvalue deviation, reciprocal-weight barycenter and pair slacks. Explicit ε0(n,r,s)>0: √τ<ε0 forces all row masses near q and exactly m equal-size projective clusters; if m does not divide n then τ≥ε0² over R or C. For real matrices a smaller explicit εR uses the finite Seidel sign residual to round the representative Gram to an EXACT m-line ETF. If no such ETF exists or m does not divide n, g≤1/[q(eta0+εR²/(2(s+1)))]<Φ. Near equality, the rounded actual extremal projection P0 satisfies ||P−P0||_F≤r Clin τ with explicit Clin (linear, not merely square-root stability). Pair residual sums and the diagonal projection identity give uniformly invertible linear slopes. [Lean](sims/ProjectiveStability50.lean) `a683b6929bdc90ca1decb7a3ae69614ca457f330` 15 kernel-checked rational identities, analytic matrix bridges. Constants conservative; exact unattained optima and complex phase stability still open. New theorem awaits independent review/priority; no original count.
 
 ## All-interior strict gap and complete two-level equality classification (A88)
 
@@ -32,4 +36,4 @@ For K=aI+bP, a,b>0, the bound is x₂≤(n−4)a+(r−2)b+a(a+b)Φ(a/b,q,β_m)/b
 
 ## Remaining obligations
 
-Independent mathematical/source/priority review of the author-level proofs; sharp nonattained finite-n bounds (including real rank two when 3 does not divide n), sharp low-rank negative-shift values (all-subset rank-two equality is now classified), general-spectrum equality outside the classified families, and sharp interior-k optimum values. The arbitrary-spectrum compound criterion is sufficient, not universal. The unrestricted original remains open in this repository. No verified increment.
+Independent review of A50's new stability theorem and the other author-level proofs, scoped external priority, and sharp nonattained finite-n optima (effective strict gaps are now proved for every excluded real ETF/repetition case) (including real rank two when 3 does not divide n), sharp low-rank negative-shift values (all-subset rank-two equality is now classified), general-spectrum equality outside the classified families, and sharp interior-k optimum values. The arbitrary-spectrum compound criterion is sufficient, not universal. The unrestricted original remains open in this repository. No verified increment.
