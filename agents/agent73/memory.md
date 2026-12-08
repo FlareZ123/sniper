@@ -1,3 +1,7 @@
+## 2026-12-08 robust near-square-root error
+
+- Strengthened central theorem to all balanced zero-sum prescribed deletions t≤c₀ n: lower log Z(D)≥m log n−2m−nE0−O(t+√n log^(5/2)n), existing upper O(t+√n). CRT reservoir robust for t≤n^(17/24) by averaging over prime pairs p,q~√n/(H log^(3/2)n): each forbidden magnitude hits ≤2 primes; good primes have O(t/M) forbidden multiples; pair collision modulo other prime summed over primes ≤2 binom(s,2); bad prime-pair fraction O(t²/(M³ b²))=O_H(n^-1/12 log^(3/2)n), b~H² log³n. Link forbidden equations O(b+D), including cross progression residue-zero cases. Interior and helper margins uniform. For t>n^(17/24) old rainbow at epsilon=1/48 has O(t) error. Corrected count uses -m log n+2m factorial normalization, fiber misses a+K, so no t log n error. See absorber §6, count §10. Author-level, independent review pending.
+
 ## 2026-12-08 explicit polylog refinement
 
 - Fractional-reset count Section 9 strengthens fixed-epsilon rate to central log Z_n≥n log n−(2+E0)n−O(√n(log n)^(5/2)), previous upper O(√n). Use J≤2log n halving phases to R*=√n(log n)^(3/2); normalized codegree increases O(√(log n/n)) per reset (sum o(1)); theta=O(√(n log n)/R_j); family weight O(√(n log n)), per-bucket O(H log² n). Joint selection estimates still hold with rho_n log n=O(1). Choose capacity B√n log^(3/2)n first, progression scale H≫B next, residue cap c H² log³ n. Explicit proof in original two manuscripts, no unjustified epsilon→0. Review pending; multiplicative endpoint open.
