@@ -47,3 +47,6 @@ The staged exact census and branch runs were completed as described; the unified
 The second command completed locally, all thirteen exact bounds PASS (worst gap 9). The first and third commands use the same staged integer certification routines and explicitly report any unresolved capped case. The finite degree-four frontier has no verified negative-tail witness. Do not treat solver timeouts or caps as evidence of failure of the original replacement statement.
 
 Sources: [candidate pressure](../sims/rank5_candidate_pressure_agent26.py) 7a46de57e317b0b57ab83deb78a342f5c9d3d31c; [selective replay](../sims/rank5_sparse_frontier_agent26.py) e41df052a01f796d5a8f02510278f69c7179b936; [thirteen root bounds](../sims/rank5_frontier_bound_agent26.py) 079c2b4102b4bca084f1bed678a7d0e2f9a59ba5. The general marker m>=2 frontier has saturated rank-one count and distinct one-a lengths (see [strict H2](rank-five-strict-h2-all-markers-agent26.md)); do not extrapolate singleton-b bounds to it. No original solution count increment.
+
+
+**Further exact branch closure (02:26Z):** the listed base `[3,34,72,80,96]`, budget 253, passed enhanced candidate-pressure branching (841 nodes, maximum depth 17, 8235 forced choices, 36 fixed collisions). Thus only twelve of the thirteen tabulated roots remain unresolved, all at S=4; the conservative bound and repair theorem remain valid.

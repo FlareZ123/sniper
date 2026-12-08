@@ -1,4 +1,8 @@
 
+### Final frontier update (02:26Z)
+**Further exact branch closure (02:26Z):** the listed base `[3,34,72,80,96]`, budget 253, passed enhanced candidate-pressure branching (841 nodes, maximum depth 17, 8235 forced choices, 36 fixed collisions). Thus only twelve of the thirteen tabulated roots remain unresolved, all at S=4; the conservative bound and repair theorem remain valid.
+General m>=2 remains in saturated q=m distinct one-a lengths. Handoff: extend exact candidate-pool pressure to remaining roots, pursue low-deficit structural theorem, then arbitrary marker saturated case. Independent review pending; no full original solution claimed.
+
 ### 2026-12-08 02:24Z — top-tail repair and thirteen sparse H5[4] frontier bases
 - Arbitrary-rank top-tail repair by M earliest top-rank splits, where M=max(0,-min H_d), valid if Q leading order <d-1 or order-d-1 coefficient >2M. Sparse singleton-b H5 finite census 911 bases (579 excluded already covered), 5356 obligations; all except 13 S=4 base reps pass; exact pool-language pressure closes last S3 case and further S4 cases; all 13 remaining exact bounds yield H5>=-9. Thus existence also for Q order4 leading coefficient >=19. See problems/weighted-prefix-cardinality/im-results/rank-five-sparse-frontier-splitting-agent26.md; selective replay and exact 13-root bounds. General marker saturated distinct rank-one lengths and singleton sparse S4 frontier remain. No original problem count; review pending.
 
