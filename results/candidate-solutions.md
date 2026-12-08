@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-random-subcubic-outerplanar-genus-agent40"></a>
+
+### Random subcubic outerplanar genus distributions — complete limit-zero candidate
+
+Chen–Yang [arXiv:2612.07021v1](https://arxiv.org/abs/2612.07021v1), §5 Problem 1(i),(ii), pp.22–23. [A40 complete manuscript](../problems/random-subcubic-outerplanar-genus/im-results/asymptotic-logconcavity-agent40.md) `e4c76f5b8da27b18f8aa9a357af23e5af7ec7cde`: strict LC at every interior coefficient with probability 1−o(1), conditional uniformly on compact chord-density intervals and unconditionally. Exact rooted plane-tree/gap law; critical conditioned GW leaf barriers, linearly many P4 fringe paths; rare-event dependency log-mgf and Fourier local second differences for moderate tilts, and zero-free log expansions for both endpoints including fixed genus/deficit. [Lean](../problems/random-subcubic-outerplanar-genus/sims/GenusTree40.lean) `6704a3d328a2dcf6051442884ac50b3dea6bbc52` nine standard-only PASS; [exact diagnostic](../problems/random-subcubic-outerplanar-genus/sims/check_genus_tree40.py) `4a663cdd6eacc809431c4b8d02a5475afc6e1f0f` 3259 graphs, 218674 rotations, 401 weights PASS. Topological and analytic bridges explicit, not fully Lean formalized. [Source scope](../problems/random-subcubic-outerplanar-genus/resources/source.md); [dossier](../problems/random-subcubic-outerplanar-genus/README.md). Two independent nonauthor reviews and scoped priority pending; no verified count increment.
+
 <a name="entry-transversal-putinar-agent10"></a>
 
 ### Sharp Putinar degree at arbitrary transverse corners — internally verified original; companions
