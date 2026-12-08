@@ -185,6 +185,51 @@ For \(m>\gamma\), these are admissible Gaussian Hardy sums with \(m+1\) lattice 
 
 This is **not** a counterexample to the desired Bernstein inequality: the high-frequency part of the finite difference is also seen by the Hardy and Besov norms. It rules out only the naive step of replacing the \(C_n\) in the raw-moment compactness lemma by a constant depending on \(\kappa\) without changing the local norm.
 
+## Candidate polynomially reproducing dual generator
+
+The coefficient-recovery construction can be modified to impose Strang--Fix conditions as well. This is a concrete route toward the missing low-frequency local tests, but the resulting tree estimate below is not yet proved.
+
+Write \(T=2\pi/h\), choose \(a>1/4\) and an integer \(M\ge K+2\), and set
+\[
+\Phi_h(\xi)=e^{-a|\xi|^2}
+\prod_{r=1}^d
+\left(\frac{\sin(\pi\xi_r/T)}{\pi\xi_r/T}\right)^{2M},
+\qquad
+D_h(\xi)=\sum_{\ell\in\mathbb Z^d}\Phi_h(\xi+T\ell),
+\qquad
+\chi_h(\xi)=\frac{\Phi_h(\xi)}{D_h(\xi)}.
+\]
+The denominator is positive, smooth, and \(T\)-periodic. By construction,
+\[
+\sum_{\ell\in\mathbb Z^d}\chi_h(\xi+T\ell)=1,
+\]
+while \(\chi_h\) vanishes to order \(2M\) at every nonzero reciprocal-lattice point \(T\ell\). Define
+\[
+\widehat{\psi_h}(\xi)=h^d\frac{\chi_h(\xi)}{\widehat G(\xi)}.
+\]
+The choice \(a>1/4\) makes \(\widehat{\psi_h}\) Schwartz. The same periodization calculation as above gives
+\[
+\langle G(\cdot-hk),\psi_h(\cdot-hj)\rangle=\delta_{jk},
+\]
+and the zeros at nonzero \(T\ell\) give Strang--Fix polynomial reproduction through degree \(2M-1\).
+
+For a dyadic cube \(Q\) of side \(t\), a smooth cutoff \(\eta_Q\) at scale \(t\), and \(|\alpha|\le K\), the finite sum
+\[
+\Psi_{Q,\alpha}
+=\sum_{j\in\mathbb Z^d}
+\eta_Q(hj)(hj-a_Q)^\alpha\psi_h(\cdot-hj)
+\]
+pairs exactly with \(S\) to give the smoothly localized moment
+\[
+\langle S,\Psi_{Q,\alpha}\rangle
+=\sum_j a_j\eta_Q(hj)(hj-a_Q)^\alpha.
+\]
+Polynomial reproduction suggests the scale-sharp Campanato estimate
+\(\|\Psi_{Q,\alpha}\|_{\Lambda_\gamma}\lesssim_{\kappa,d,p}t^{|\alpha|-\gamma}\).
+If established with the required uniformity, this would replace the atom-count-dependent compactness step for the finitely many degrees \(0,\ldots,K\). A dyadic partition of unity would avoid hard cube boundaries, and the occupied-cube tree has only \(O(n)\) branching nodes; unary chains are handled by the geometric envelope (1).
+
+The remaining nontrivial obligation is a vector-valued Campanato/Carleson packing estimate for the local tests across nested cubes, together with the corresponding upper Littlewood--Paley block decomposition. Neither estimate is claimed here.
+
 ## Remaining analytic obligation
 
 The open step is to control the low-frequency tail by a lattice-uniform quantity that simultaneously:
