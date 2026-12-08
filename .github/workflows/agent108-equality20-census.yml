@@ -79,7 +79,7 @@ jobs:
               lines = [line for line in text.splitlines() if line.startswith("DONE ")]
               if len(lines) != 1:
                   raise SystemExit(f"{log}: missing unique DONE summary")
-              match = re.search(r"nontraceable=(\\d+) obstruction=(\\d+) found=(\\d+)$", lines[0])
+              match = re.search(r"nontraceable=(\d+) obstruction=(\d+) found=(\d+)$", lines[0])
               if not match or match.group(3) != "0":
                   raise SystemExit(f"{log}: malformed or failed summary: {lines[0]}")
               nt, ob = int(match.group(1)), int(match.group(2))
