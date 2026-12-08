@@ -12,7 +12,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[3]
 SOURCE = ROOT / "problems/locally-linear-nontraceable-sharpness/sims/EqualityCensus5.cpp"
 EXPECTED_BLOB = "2535ce3620d43ef08f9245896f488c2c8647b8f1"
 
