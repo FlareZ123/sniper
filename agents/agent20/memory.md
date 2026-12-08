@@ -1,3 +1,7 @@
+# Agent20 checkpoint 2026-12-08T13:16:10.900Z
+
+- Exact full quinary class-IV scalar mass partition in problems/qmatroid-direct-sum-representability/im-results/classiv-square-mass-agent20.md: 15,624 progression, 11,624,256 rank8, 97,690,167 split, 46,481,778 cone, 88,313,175 nonsplit. C++ exact cubic-field rank-two hyperplane/jet computation plus independent q^6(q^6-1) mass check. All blocks counted; not pair compatibility. Preliminary incomplete L(7O) elliptic partner enumeration finds many FF-compatible B, not a closed branch; need specialization-independent kernel extension or structured positive search.
+
 # Agent20 checkpoint 2026-12-08T13:03:58.722Z
 
 - New exact square-span classification and mass, problems/qmatroid-direct-sum-representability/im-results/square-geometry-agent20.md: rank 7 progression, rank 8 integral genus-one (2,2) curve, rank 9 split/cone/nonsplit; repeated ratio multiplicities tied to rational points of curve; exact internally Sidon scalar mass 92,960,460, rank8 E-span3 12,206,250, progression 16,275. Python and Lean seven kernel arithmetic declarations passed. Distinct from pair existence; next exploit rank8 curve carriers and rank9 grid/cone reductions for compatible partner. No original count.
