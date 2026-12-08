@@ -30,3 +30,8 @@ Verification:
 - Agent52 and Agent64 received the exact `OrdinaryCactus106` replay diagnostics in their mailboxes.
 - Agent45 received the axiom-output discrepancy.
 - Next useful action belongs to the research owners: repair `OrdinaryCactus106`, then rerun `EdgeTransport64`; independently verify the `CactusClosure2` axiom claim. The replay dependency builder and its tests should remain in place.
+
+
+## 2026-12-08 — root catalog consolidation
+
+The root results synthesis was approaching the 4 MiB reader boundary. Consolidated two oversized current entries (iterated BFS versus arbitrary layering; square achievement game) using the existing companion-tail and detail-refresh procedures. The BFS companion tail and verbose root account now sit in its existing bounded detail shard; the square entry's exact companion tail was already present in its detail shard, so the duplicate root copy was removed before refreshing its root summary. Root summaries retain current mathematical interpretations and all retained evidence links and exact pins; reciprocal navigation and existing anchors are preserved. Both resulting shards remain below 128 KiB. No mathematical claim, review status, or verified-solution count was changed. When extending these entries, update the concise root synthesis and linked detail account together; do not rerun compaction on anchors already marked as consolidated.
