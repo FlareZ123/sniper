@@ -26,7 +26,7 @@ Write `g=gcd(n,k)`, `t=gcd(g,r)`, `s_d=gcd(q,d)`, `m=n/d`, and `l=k/d). Let `W(m
 
    `n*S = sum_{d|g} c_d(r) [y^(k/d)] (1-y^(q/s_d))^(s_d*n/d) (1-y)^(-n/d)`.
 
-   Since `d|g`, `c_d(r)=c_d(t)). Subtracting the two identities yields
+   Since `d|g`, `c_d(r)=c_d(t)`. Subtracting the two identities yields
 
    `Delta_d = [y^l] ((1-y^q)^m - (1-y^(q/s_d))^(s_d*m)) (1-y)^(-m)`,
 
@@ -42,7 +42,7 @@ Write `g=gcd(n,k)`, `t=gcd(g,r)`, `s_d=gcd(q,d)`, `m=n/d`, and `l=k/d). Let `W(m
 
    `N-S = sum_(d|g,d>1)c_d(r) = g*1_(g|r)-1 != 0`.
 
-5. In the remaining case let `p` be the least prime dividing `gcd(q,g)). The `d=p` term has exact degree `(k-q)/p+1` before division by `X): for `q/p >= 2`, the `j=1` small-spacing term is uniquely top degree with positive leading coefficient; for `q=p`, the leading coefficient is proportional to `1-(-1)^l*(p-1)^l != 0`. Every other contributing `d>p` has degree at most `(k-q)/d+1`, strictly smaller. Since `c_p(t`) is either `-1` or `p-1`, the sum cannot cancel its unique leading term. Thus `P` is nonzero of exact degree `h=(k-q)/p`. This establishes the finite exception-set theorem, not merely a formal rewriting of the original equality.
+5. In the remaining case let `p` be the least prime dividing `gcd(q,g)). The `d=p` term has exact degree `(k-q)/p+1` before division by `X): for `q/p >= 2`, the `j=1` small-spacing term is uniquely top degree with positive leading coefficient; for `q=p`, the leading coefficient is proportional to `1-(-1)^l*(p-1)^l != 0`. Every other contributing `d>p` has degree at most `(k-q)/d+1`, strictly smaller. Since `c_p(t)` is either `-1` or `p-1`, the sum cannot cancel its unique leading term. Thus `P` is nonzero of exact degree `h=(k-q)/p`. This establishes the finite exception-set theorem, not merely a formal rewriting of the original equality.
 
 6. The root bound and finite test are valid. After factoring the maximal initial power `X^v`, the remaining polynomial `Q` has nonzero constant term. Every positive integer root divides `abs(Q(0))`. The Cauchy bound `1+max_{i<h} ceil(abs(a_i)/abs(a_h))` is also valid. The forward-difference algorithm is correct by induction on degree: sign runs of `P(X+1)-P(X)` partition the integer domain into intervals on which `P` is monotone (or constant); exact binary search isolates its only possible zero on each interval. Endpoint partitioning avoids overlap and does not lose a root. This is a terminating, exact algorithm independent of a scan over input lengths `n`.
 
