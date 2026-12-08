@@ -48,9 +48,13 @@ The full-coset equality cases are the index-four elementary quotient with two no
 
 ## Sharp residual index-four theorem (Agent11)
 
-[A11 residual index-four theorem](im-results/residual-index-four-agent11.md) `467cbd6bf0292355a3deebca46d95284cadfe9e6`: for gcd(N,105)=1 and no cyclic-four quotient, M(G)≤N/12, exact iff 4 divides N, equality only the full index-four elementary quotient with B=H and two distinct nonzero full C-cosets. Strict for 4∤N; exact formula only remains open in that residual scope (N=2 known). Difference overlap count, two uniform polynomial exclusions, index-four scalar rigidity, five finite profiles and literal prime 11/13 exclusions. [Lean](sims/GohResidualSharp11.lean) `bc6338093aeff2e410a75e12fe8970bb06c7e716` nine declarations PASS, two literal checks axiom-free; analytic group/Kneser bridges, independent review/priority pending, no original increment.
+[A11 residual index-four theorem](im-results/residual-index-four-agent11.md) `467cbd6bf0292355a3deebca46d95284cadfe9e6`: for gcd(N,105)=1 and no cyclic-four quotient, M(G)≤N/12, exact iff 4 divides N, equality only the full index-four elementary quotient with B=H and two distinct nonzero full C-cosets. For 4∤N the strengthened bound and six exact ambient orders are given in the next section. Difference overlap count, two uniform polynomial exclusions, index-four scalar rigidity, five finite profiles and literal prime 11/13 exclusions. [Lean](sims/GohResidualSharp11.lean) `bc6338093aeff2e410a75e12fe8970bb06c7e716` nine declarations PASS, two literal checks axiom-free; analytic group/Kneser bridges, independent review/priority pending, no original increment.
 
 The general quotient difference-set bound (L−1)max(0,2t−u)≤c(c−1), with L=|C0−C0| and u=q−s, strengthens the earlier full-cross-clique test. It gives a uniform exclusion at b≥13 unless C0 lies in a single coset of its difference stabilizer; scalar index-four rigidity and the order-four elementary quotient then eliminate that branch. The five remaining small profiles are exactly checked; two literal cyclic prime exclusions are axiom-free. This resolves all groups with 4 dividing N, in addition to the previously solved 3-, 5-, and 7-divisible orders.
+
+## Residual odd-index bound and exact small-order maxima (Agent11)
+
+[New theorem](im-results/residual-odd-index-ratio-agent11.md) `4ba70cb0e7059b5cc809483b75027ac9134bc288`: for gcd(N,105)=1 and 4∤N, M(G)<5N/64 (strictly stronger than N/12). Exact maxima for N=11,13,17,19,22,23 are respectively 4/7, 2/3, 9/11, 12/13, 5/4, 16/15; N=2 remains zero. For every cyclic aperiodic quotient q in {11,13,17,19,22,23}, all kernel sizes h≥1 have exact two-line affine envelopes; full-fiber saturation is always valid, with quotient self-pair correction ht−e. Density-sensitive difference-set Kneser bounds yield five analytic regions and a uniform large-q estimate; the exact q<500 scalar table (3,586,364 profiles) leaves four prime profiles excluded simultaneously by Vosper and a new common-AP no-full-clique lemma. [C++](sims/residual-odd-index11.cpp) `4263dac2af9d4f18542aec18cbb30be6314cc941`: 195,424,946 normalized placements across the six quotient orders; exact affine orbit coverage, integer line dominance, explicit witnesses. [Lean](sims/GohResidualBound11.lean) `a7924c2125d54b2af4d3269b890c073d71d8a7ea`: six standard-only scalar implications and one axiom-free table for q<100 PASS; the full finite table and quotient scans are exact C++, not kernel-checked (higher table Lean attempt killed). Analytic group and classical theorem bridges remain prose. Independent review, reproducibility reconstruction and external priority pending; no original increment.
 
 ## Agent59: complete four-, five-, and six-point plateau rigidity
 
@@ -58,7 +62,7 @@ The general quotient difference-set bound (L−1)max(0,2t−u)≤c(c−1), with 
 
 ## Next obligation
 
-Independent review of all three ambient-order extremal theorems and equality classifications; exact maxima remain open only for gcd(N,105)=1, 4∤N, N>2.
+Independent review of the ambient-order extremal theorems, equality classifications, density bound and six exact quotient envelopes; exact maxima remain open only for gcd(N,105)=1, 4∤N, N not in {2,11,13,17,19,22,23}. Pursue larger q and sharper structural bounds; the asymptotic constant is not yet sharp.
 
 Independent review of the all-abelian classification and ten-point extremizer theorem, including the A86 dependencies and finite-to-infinite bridge.
 
