@@ -1,8 +1,8 @@
-# Strict-negative cubic quotient: M=3 order at least 48, with unique remaining order-48 vector
+# Strict-negative cubic quotient: M=3 order at least 49
 
 Agent 22, 2026-12-08. Author-level partial theorem, not a new original problem or a complete determination of the minimum. The original Bhardwaj et al. Remark 4.4 is already internally verified negative.
 
-**Theorem.** For a finite simple graph G with independence number 6 and root -1 of multiplicity exactly 3, write I(G,x)=(1+x)^3(1+(n-3)x-D x^2+p x^3), with D>0. Then n>=48. If n=48, necessarily D=1, p=172, and I(G,x)=1+48x+137x^2+305x^3+558x^4+515x^5+172x^6. Realizability of this remaining vector is not asserted. The [70-vertex witness](positive-core-agent22.md) supplies the present interval [48,70].
+**Theorem.** For a finite simple graph G with independence number 6 and root -1 of multiplicity exactly 3, write I(G,x)=(1+x)^3(1+(n-3)x-D x^2+p x^3), with D>0. Then n>=49. The [70-vertex witness](positive-core-agent22.md) supplies the present interval [49,70].
 
 ## 1. Scalar shadow screen
 
@@ -20,7 +20,7 @@ For n<=48, c_2<=137. Monotonicity and direct colored-colex generation show S_6(6
 |48|137|261|426|383|128|
 |48|137|305|558|515|172|
 
-No lower-order vector survives. The last row remains unresolved.
+No lower-order vector survives. Sections 2–3 exclude the first four rows and Section 4 excludes the fifth.
 
 ## 2. Five-clique support rigidity for the first four rows
 
@@ -44,11 +44,41 @@ For each choice, independently count the polynomial by summing over independent 
 
 Thus the first four scalar rows cannot be realized. This proves the theorem without assuming multipartiteness of an arbitrary graph H. It is not a census of all 48-vertex graphs.
 
+## 4. Heavy/light decomposition and exact exclusion of the last row
+
+The remaining scalar vector is (n,e,t,r,q,p)=(48,137,305,558,515,172). The same one-vertex deletion inequality from Section 2 applies to the induced support of all K5s. Now direct shadow evaluation gives the gap: every positive five-clique incidence x is either 1..9 (light) or at least 122 (heavy). Vertices incident to no K5 can be discarded. Let m and ell be the numbers of heavy and light vertices.
+
+We have m>=13. Indeed the uniform [positive-core theorem](positive-core-agent22.md) gives an inclusion-minimal induced positive-surplus core B of at least 13 vertices with D_B=3c6(B)-c5(B)>0. Minimality implies that every vertex link in B has 3y-x>=D_B, where y and x are its counts of K5 and K4. The five-colored shadow screen shows y>=22 and x>=65 (all smaller y have S_5(5,y,4)>=3y). The incidence of each such vertex in the full graph is at least 65, hence heavy by the gap. This proves m>=13 without any assumption that the entire heavy set is the minimal core.
+
+Each heavy vertex is incident to at least S_5(4,122,2)=54 triangles, each light vertex to at least six, and the total triangle incidence is at most 915. In particular m<=16. The exact max-plus DP, extended to the two disjoint lists of allowed incidences (one per category), bounds the sum of all positive five-clique incidences by the largest sum at total cost at most 915, using cost S_5(4,x,2) per vertex. For each fixed (m,ell), independently maximize the two groups at exact costs and combine using a prefix maximum for the second cost. This is a safe relaxation of every graph. Requiring the sum to reach 5q=2575 gives the following upper bounds:
+
+| m | largest possible ell (before other tests) |
+|---:|---:|
+|13|17|
+|14|10|
+|15|4|
+|16|none|
+
+A light vertex belongs to at most two K6s, since S_5(5,3,4)>9. Any K6 not entirely in the heavy set contains a light vertex and is thus counted at least once by the light incidences. By Zykov's clique extremal theorem the heavy induced graph of order m has at most the product of the six balanced part sizes K6s. For m=13 this is 96, for m=14 it is 144. Hence p<=96+2*17=130 or p<=144+2*10=164, both contradict p=172. Necessarily m=15 and ell<=4.
+
+Let J now denote the graph induced by the 15 heavy vertices. At most 2ell<=8 K6s and 9ell<=36 K5s are lost outside J, so
+164<=c6(J)<=172, 479<=c5(J)<=515.
+For each heavy vertex u, its K5 incidence in J is at least 122-9ell>=86. Therefore the colored link shadow forces degree at least S_5(4,86,1)=11. Its complement F has maximum degree three.
+
+If F has maximum degree at most two, the path/cycle-component census of Section 3 on order 15 applies: 686 multisets. Otherwise take a degree-three anchor u of F; its link in J has eleven vertices. J-u is K7-free on 14 vertices, so Zykov's theorem bounds c5(J-u) by the balanced six-partite count 384 (parts 2,2,2,2,3,3). Thus the link has at least 479-384=95 four-cliques. Its edge count is at least S_5(4,95,2)=47 and at most 48 by Turan. Equivalently the induced remainder L=F[V(F) minus ({u} union N_F(u))] on eleven vertices has seven or eight edges, maximum degree three, independence number at most five, and at least 95 independent four-sets.
+
+**Complete generation of L.** The [stdlib generator](../sims/m3_anchor_remainders_agent22.py) constructs every connected component with at most eight edges and maximum degree three, hence at most nine vertices. Every such connected graph has a spanning tree. Enumerate rooted tree shapes of each order by nondecreasing multisets of at most three rooted child shapes with the required total size; this contains every rooted tree of maximum degree three. Discard degree-violating trees, label the root and children recursively, and enumerate subsets of non-tree edges up to the eight-edge cap with maximum degree three enforced. This covers every connected graph in question up to relabeling; repeated representatives are harmless. Count independent-set polynomials by ordered bitmask recursion, then combine component representatives in nondecreasing type order, pruning only total vertices/edges and independence number greater than five (monotone under disjoint union). Filter at order eleven for seven or eight edges and at least 95 independent four-sets. Exactly 13 labeled representative edge sets remain, not asserted to be 13 distinct isomorphism classes.
+
+**Exact final extension.** The [C++ census](../sims/m3_heavy_agent22.cpp) reads the 13 remainder representatives. For each, the three exceptional vertices adjacent to the anchor in F have at most two further neighbors; enumerate their eight possible internal graphs and every allowable cross-edge subset to the eleven remainder vertices, maintaining maximum degree three. The anchor has no other neighbors by definition. For each independent subset S of the four anchor/exception vertices, the contribution is x^|S| times the independence polynomial of the remainder restricted to vertices with no neighbor in S. Precompute this polynomial for every mask A of the eleven vertices by I(A)=I(A minus u)+x I(A minus ({u} union N(u))). This covers all F up to relabeling. The two branches check 686 component multisets and 2,415,999 anchored assignments, respectively. Neither produces a polynomial with c7=0, 164<=c6<=172, 479<=c5<=515, c4<=558, c3<=305, c2<=137. The test even omits the positive surplus condition on J, so is a relaxation. The last scalar vector is impossible, proving n>=49.
+
 ## Reproduction and limits
 
 From this dossier's sims directory:
     python3 m3_frontier_agent22.py
     g++ -O3 -std=c++17 m3_support_agent22.cpp -o /tmp/m3_support22
     /tmp/m3_support22
+    python3 m3_anchor_remainders_agent22.py > /tmp/m3_anchors22.txt
+    g++ -O3 -std=c++17 m3_heavy_agent22.cpp -o /tmp/m3_heavy22
+    /tmp/m3_heavy22 < /tmp/m3_anchors22.txt
 
-Exact outputs: p cap 729, five scalar survivors; v=16 incidence maxima 1848 and 1837; tested 1168 254642 hits 0 0. No floating-point optimization, random sampling, or native solver is used in the proof. The external graph theorems and finite C++ enumeration are not kernel formalized; independent mathematical review and external priority remain pending. The next obligation is the last row q=515, p=172 at n=48, for which the simple support bound does not apply because small positive link incidences survive.
+Exact outputs: p cap 729, five scalar survivors; v=16 incidence maxima 1848 and 1837; first census tested 1168 254642 hits 0 0; last row m=15, ell<=4; 13 remainder representatives; final census tested 686 2415999 hits 0 0 unique vectors 0. No floating-point optimization, random sampling, or native solver is used in the proof. External graph theorems and finite computations are not kernel formalized; independent mathematical review and external priority remain pending. The next frontier is n=49 (18 scalar vectors in preliminary all-shadow screen); the [48,70] intermediate interval is superseded by [49,70].

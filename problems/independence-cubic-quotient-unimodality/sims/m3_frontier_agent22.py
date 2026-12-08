@@ -84,8 +84,53 @@ def support_bound(q, r, t):
     print('support',q,'14<=v<=15, minimum degree >=11; degree 11 links are Turan')
 
 
+
+def last_row_bounds():
+    q,r,t,p,n = 515,558,305,172,48
+    S=shadows(6,5,q)
+    L=shadows(5,4,q)
+    P=shadows(5,5,22)
+    assert all(P[4][y]>=3*y for y in range(1,22))
+    assert P[4][22]==65
+    allowed=[x for x in range(1,q+1) if L[3][x]+S[4][q-x]<=r]
+    low=[x for x in allowed if x<65]
+    high=[x for x in allowed if x>=65]
+    assert low==list(range(1,10)) and min(high)==122
+    assert L[2][122]==54 and P[4][3]>9
+    cap=3*t
+    def extend(dp,vals):
+        nxt=[-1000000]*(cap+1)
+        for x in vals:
+            w=L[2][x]
+            for i in range(cap-w+1):
+                if dp[i]>=0:
+                    nxt[i+w]=max(nxt[i+w],dp[i]+x)
+        return nxt
+    initial=[0]+[-1000000]*cap
+    hs=[initial]
+    for _ in range(cap//54):hs.append(extend(hs[-1],high))
+    ls=[initial]
+    for _ in range(min(n-13,cap//6)):ls.append(extend(ls[-1],low))
+    from itertools import accumulate
+    from math import prod
+    possible=[]
+    for m in range(13,cap//54+1):
+        valid=[]
+        for ell in range(min(n-m,len(ls)-1)+1):
+            b=list(accumulate(ls[ell],max))
+            mx=max(hs[m][i]+b[cap-i] for i in range(cap+1))
+            if mx>=5*q:valid.append(ell)
+        possible.append((m,max(valid,default=-1)))
+    assert possible==[(13,17),(14,10),(15,4),(16,-1)],possible
+    assert prod((13+i)//6 for i in range(6))+2*17 < p
+    assert prod((14+i)//6 for i in range(6))+2*10 < p
+    assert L[1][122-4*9]==11
+    assert L[2][95]==47
+    print('last row: heavy count 15, at most four low vertices, minimum degree 11; support bounds PASS')
+
 if __name__ == '__main__':
     scalar_screen()
     support_bound(383,426,261)
     support_bound(380,423,260)
-    print('PASS: five scalar vectors; four reduce to the exact small-support census')
+    last_row_bounds()
+    print('PASS: all five scalar rows reduced to exact small-support censuses')
