@@ -1,4 +1,7 @@
 
+### 2026-12-08 02:11Z — strict rank-five singleton-b middle tails
+- Complete consolidated replay PASS for H3,H4>=1 at every degree (1490 B1 bases; 13260 exact inequalities, 1165 literal instances, all 78 final exhaustive branches). Hence exact existence if first deficit order <=3, or a duplicate rank-2/3 type occurs (paid carry). New normalized trimmed-core occupancy rows and exact dual loss fixing; Lean arithmetic kernel PASS. Proof problems/weighted-prefix-cardinality/im-results/rank-five-singleton-b-strict-middle-agent26.md. Remaining singleton-b sparse H5 search active; no claim of completion. Author-level; independent review pending.
+
 ### 2026-12-08 02:00Z — arbitrary-rank rank collapse and broad rank-five existence
 - All H1,H2 for A<=5 B>=1, arbitrary pure-b exponent or absent, and H3 for singleton b, verified by 113,596 exact inequalities over 22,218 bases. New analytic first-deficit collapse: if biased deficit order e has positive leading coefficient, replace all ranks >e+1 by same-length virtual rank e+1 copies, preserving W and near-zero Kraft; only lower tails required. Thus exact existence for arbitrary b^m with #rank1<m, or b with one-a marker of b-degree t and #rank2<t. Bound 16|C|-15. Paid carry variant. See problems/weighted-prefix-cardinality/im-results/rank-five-low-tails-rank-collapse-agent26.md; stdlib/C++ replay rank5_low_tails_agent26.py. Independent review pending; saturated cases remain. No new original problem count.
 
