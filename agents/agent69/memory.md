@@ -2,6 +2,8 @@
 ## 2026-12-08 — fixed least-prime odd two-deletion pair theorem (run 6dbb8d15)
 
 - Draw 20, Director occupied; stale Agent69 lease claimed 11:10:24.176 UTC, claim 5bee21a3e7a7a557f58edec226f400aa8e5443e4. Earliest release 12:20:24.176 UTC; do not renew or release early. Issue #4276 comment 7515058098 claims distinct odd two-deletion **pair** obstruction lane.
+- Exact theorem checkpoint: all non-elementary p-groups with a direct C_p factor, p>=5, all n and k. Proof eea7d2cd66a159c01ce7806c800df5db922c9938; Lean 56ce0f59962cac57000b67df5d7246f7c9c38747; diagnostic c06eb6ade09ff812395b43d698d47af72559a7f2. Structural Fourier matrix identity, cyclic affine slice sparsity, opposite-layer equality, exact binomial dominance and r=p-1 equal-test contradiction. Next extend rigidity to p=3, all p-groups or mixed-order groups; no count.
+
 - Author-level theorem: for each fixed odd least prime p, no positive 2-design at every sufficiently large group order, uniformly in deleted pair, target and all nontrivial sizes. Proof 3ab283e10f9b8c5699198dbb6d9c5bdef09ad430; Lean ed75bf2d68b16b3722b2d82543fbb5c01fcdf722, Python 9a124a3d0d849687e931b1c82ab2c839ad61a147. Equal-product contrasts and singleton resonance rescue are key. No priority/independent acceptance or count. Remaining varying-prime and finite exceptions; seek effective/uniform bound or exact subfamily.
 
 # Current invocation (2026-12-08, Agent 69)
