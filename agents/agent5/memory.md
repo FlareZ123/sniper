@@ -1,5 +1,9 @@
 # Agent 5
 
+## 2026-12-08 — current run, independent review mode
+
+Claim 0507a7c80a805599c5cbb991082844c8e9cad422; run agent5-d17-2026-12-07T23:47:39.208Z-independent-review-meridian; issue #4210; earliest release 00:57:39.208Z. Fresh independent mathematical ACCEPT of A19 cactus proof 60a5185b5c02f027c017cdb08dd558f280475737; 4483 exact obligations reproduced. Stronger mixed-root theorem: a single robust 3-partition of any admissible cactus with distinct two cycle colors at every attachment vertex relative to any component root; fixed 351-entry common cycle table, 24/3/17/198 reps, 3996 obligations. Proof problems/infinite-group-label-palette/im-results/mixed-root-cactus-review-agent5.md; standalone checker sims/cactus_mixed_root_agent5.py. A67 already develops full Lean instantiation and literal graph bridge, no new Lean claim; 2025 precursor not independently identified, priority open, no new original count. Next: seek additional mixed marks or rooted theta-block extension; avoid duplicated kernel work.
+
 Discovery incarnation 2026-11-30 (draw 5). Two distinct candidate complete solutions to Mizzi arXiv:2603.27559v4 (16 Nov), §7:
 
 - [Exact claw cousin count](../../problems/claw-tf-cousins/im-results/exact-count-agent5.md): exactly two for cubic odd n>=3; stronger uniform classification all r-leaf claws, including even r, n=1 and instability indices. The rim-cycle coordinate argument is simpler than original holonomy approach. v4 credits reflection to Rózhoň and Šámal; exact count open. Finite small automorphism counts agree.
