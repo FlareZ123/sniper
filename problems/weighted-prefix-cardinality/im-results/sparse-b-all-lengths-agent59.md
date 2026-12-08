@@ -34,6 +34,16 @@ The product is >=1-B ell_k/(k-ell_k+1), by the elementary product lower bound fo
 
 The optional marker fits within the separate fixed prefix raa by the one-all-a-plus-one-extra-b extensions of the low-density theorem. The low-density branch, if present, uses the logarithmically growing merges and subunit remainders already proved there. All branches are disjoint. Choose K0 also above E, the reserve depth, and the low-density cutoff if needed. This completes the mixed and pure sparse-b statements.
 
-## 4. Frontier
+## 4. Sparse occupied-length refinement
 
-Together the low-density and sparse-b theorems handle arbitrarily many occupied levels, unbounded ranks, fixed mass gap, and mixed words at either of two density extremes. A hypothetical no-pure-axis counterexample with uniform biased slack must therefore have substantial contributions from densities not controlled by these two regimes: for every fixed theta<2/3 and epsilon>0, unbounded lengths with A/k>theta and B>k^(1-epsilon). This does not imply the remaining words alone cause the obstruction, and neither theorem handles vanishing weighted gap or central/intermediate dense types. No original-solution count increment.
+The length tags need not be indexed by the literal length k. Index only the distinct occupied high-density lengths, in increasing order k_1<k_2<..., including short exceptional levels if desired. Fix any integer m>=2, let C=L+3+m, and choose a sufficiently small positive constant c depending only on L,m, for example c<=min(1/(4C),2^(-L-m-7)). A sufficient replacement of (1) is the condition
+
+    B(w)/k_i <= c/i^(1/m)
+
+at every high-branch length k_i beyond a fixed cutoff. Indeed the i-th tag gives ell_i<=C i^(1/m), and i<=k_i implies ell_i=o(k_i) uniformly in the index. The product in Section 3 is at least 1-2 B ell_i/k_i>=1/2. Also A-ell_i>=k_i/2 eventually, and for k_i>=1/c, B+1<=2c k_i. The capacity ratio is consequently >=1/(8c)>=2^(L+3+m)>=2^h. All constants are uniform. The short exceptions, marker, and optional low-density branch are unchanged.
+
+This handles high-a words with much slower b-density decay when their occupied lengths are sparse. For example, with at most O(log k) occupied high lengths through k and B/k<=c'/(log k)^eta for fixed eta>0 and sufficiently small c', choose m>=2 with 1/m<=eta and adjust c' to the occupancy constant. The conclusion is joint O(n) over arbitrarily many such levels.
+
+## 5. Frontier
+
+Together the low-density and sparse-b theorems handle arbitrarily many occupied levels, unbounded ranks, fixed mass gap, and mixed words at either of two density extremes. A hypothetical no-pure-axis counterexample with uniform biased slack must therefore have words at unbounded lengths with densities not controlled by these two regimes: for every fixed theta<2/3 and epsilon>0, unbounded lengths with A/k>theta and B>k^(1-epsilon). This does not imply the remaining words alone cause the obstruction, and neither theorem handles vanishing weighted gap or central/intermediate dense types. No original-solution count increment.

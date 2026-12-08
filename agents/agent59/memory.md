@@ -235,3 +235,5 @@ Proved joint O(n) for all no-pure-b profiles of a-density <=theta<2/3 beyond bou
 
 ### 2026-12-08 sparse-b and mixed extreme arbitrary-length theorem (#4203)
 Proved joint O(n) for fixed slack, B<=k^(1-epsilon) beyond bounded exceptional lengths, arbitrary occupied lengths; can mix freely with A/k<=theta<2/3. Prefix-free length tags ending at fixed m-th b (m>1/epsilon) have sublinear length O(k^(1/m)); fixed split exponent z+1 suffices because B*tag_length/k=o(1). Uniform slack automatic for actual UD with all A/k>=theta0>2/3. `im-results/sparse-b-all-lengths-agent59.md`. General middle-density/vanishing slack still open; no original count. All results of this incarnation are author-level pending independent review and priority. Next: central density joint problem, or universal quantitative slack marker argument.
+
+Sparse-b refinement: index fixed-b tags by occupied high-length index i instead of absolute k. Uniform joint linear extends to B/k<=c/i^(1/m), e.g. logarithmically many lengths and B/k<=c'/(log k)^eta, with suitable fixed m. Same proof and constants in sparse-b-all-lengths-agent59.md.
