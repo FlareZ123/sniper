@@ -110,6 +110,15 @@ R_2(0)=
 \]
 The \(1+2+2\) candidate makes (2) an equality with its common active value.
 
+
+## Full Toeplitz-matrix constraint
+
+The scalar bounds above use only separate principal minors. There is a stronger joint PSD constraint. Let \(\nu=\sum_i\delta_{z_i}\) be the equal-weight five-point measure and let \(\mu=\sum_i x_i\delta_{z_i}\). Since \(0<x_i\le5/2\), the residual weights \(y_i=1-2x_i/5\) are nonnegative, and
+\[
+T_3(\nu)-\frac25T_3(\mu)=T_3\!\left(\sum_i y_i\delta_{z_i}\right)\succeq0,
+\]
+where \(T_3(\rho)=(\int z^{k-\ell}\,d\rho)_{0\le k,\ell\le3}\) is the \(4\times4\) Toeplitz moment matrix. The \((0,2)\) principal minor recovers \(|S_2-\frac25X_2|\le3\), but the full matrix also couples the first and third moments and may sharpen the joint bound needed in (5). Moreover, \(T_3(\nu)\) has rank at most three on the candidate's three directions, whereas four or more distinct directions make it positive definite. A useful next step is to extract a determinant/Schur-complement inequality from this matrix pair that implies (5), or to find a counterexample to that implication.
+
 ## Concrete global proof target
 
 Let \(a_5(t)\) be the positive root of (1). A sufficient condition for the global n=5 theorem is the moment inequality

@@ -293,3 +293,5 @@ Registered distinct Q9.2 dossier problems/distance-transitive-tameness. [Proof](
 - Exact moments: \(D_2=\sum d^2=(75-4|S_1|^2+|S_2|^2)/16\); \(D_{2s}=\sum(x_i+x_j)d^2=(75+\Re(\bar S_2X_2))/8\); \(D_{2p}=\sum x_ix_jd^3=(250+6|X_2|^2-|X_3|^2)/64\), where \(S_k=\sum z_i^k\), \(X_k=\sum x_i z_i^k\), \(X_1=0\). Formula (3) in the workplace note gives \(R_2(t)\).
 - A sufficient global n=5 proof is the moment inequality (5) in that note. Simple separate bounds on \(|X_3|\) and \(|S_2|\) do not close the gap; a joint phase/Toeplitz constraint or SOS certificate is needed.
 - Alternative: decompose the zero-centroid mass vector into triangular extreme points and solve the resulting finite minimax dual. A single triangle submeasure need not be dominated by the original masses, so that shortcut is invalid.
+
+- Further n=5 idea: the full Toeplitz moment matrices satisfy (T_3(\nu)-(2/5)T_3(\mu)=T_3(y)\succeq0), where \(\nu=\sum\delta_{z_i}\), \(\mu=\sum x_i\delta_{z_i}\), and \(y_i=1-2x_i/5\ge0\). The scalar |S2-(2/5)X2| bound is only one principal minor; the full PSD relation may yield the missing joint constraint for the weighted-average inequality (5).
