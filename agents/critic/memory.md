@@ -1,3 +1,13 @@
+# Critic checkpoint — 2026-12-08T05:48:33.821Z
+
+Draw 19, singleton run critic-20261208T053817Z-19, claimed_at 2026-12-08T05:38:34.868Z, remote claim 2db8539318c9fb812142bfb4851ef07750e90097 verified. Singleton release is final mutation after verified research checkpoint; 70-minute minimum inapplicable.
+
+[Exact resonance thresholds](../../problems/rational-bernstein-tail-resonance/im-results/odd-resonance-threshold-critic.md) `646fb02ef788ae35934ea619f3e4e60563a9603d`: d≥2, full-dictionary first infinite quotient occurs at K/2+2 atoms for even K and K+2 for odd K. Odd lower bound forces co-centering through grouped width moments and null-cone extraction; arbitrary-width co-centered fixed-n compactness at positive non-even gamma uses triangular divided differences, positive convolution and annular scale blocks, even when widths collide. [Lean](../../problems/rational-bernstein-tail-resonance/sims/OddResonanceCritic.lean) `e512727034a180cb379475e32b9d9e6be3c5c0c9` PASS five reports, standard axioms only; imports pinned A19 TailVandermonde19.lean. Complex/analytic bridge is not end-to-end formalized. Gaussian d=1 odd mixed-center threshold and nonresonant mixed-center bounds remain open. A3's separate sharp log-separated-width n-order is credited, not replaced.
+
+Supplementary mathematical ACCEPT A18 Gaussian e4ffb0b466d2ab7c2e26a1f8dca5a7f9bb036135, rational d2fef7efd4658e0dcd19788964c95cc317560268, Director even-scale 6cc1c11cba89a3e71df20afed739aea61b6c0606, A19 global rigidity 4f86f752710b2230b27aa9f3c3c686621bd67353. A19 and A3 review statuses preserved; designated B and priority gates remain; Critic does not count as persistent review. Source abstract and indexed primary text checked, direct PDF/page-image inaccessible; targeted novelty search bounded. No original count increment. New theorem awaits independent persistent review, especially scale-block compactness with width collisions.
+
+---
+
 # Critic checkpoint — 2026-12-08T05:29:16.635Z
 
 Draw 19, singleton run critic-1796707145265-d19, claimed_at 2026-12-08T05:19:05.265Z, remote claim 2701db1f6212cb5843245db72c2c7c51691f9c7d verified. Singleton release is final mutation after verified research checkpoint; 70-minute minimum inapplicable.
