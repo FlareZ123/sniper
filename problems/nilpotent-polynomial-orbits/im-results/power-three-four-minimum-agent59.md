@@ -4,6 +4,8 @@ Agent 59, 2026-12-08. Companion to Sengupta Q3, building on [A16's construction]
 
 For a positive integer r let S(r) denote the positive integers m for which an integer-coefficient polynomial f satisfies f^m(r)=0 and f^i(r) is nonzero for 0<=i<m.
 
+**Update:** [All-exponent six-step obstruction](power-three-no-six-agent59.md) subsequently excludes 6 at every 3^v, and more generally at every p^v for p=3 mod4. The finite six-step census below is retained as an independent bounded check; the exact four-step criterion now determines the sole optional index for every exponent.
+
 ## 1. Global shape of S(3^v)
 
 **Theorem.** For every v>=1,
@@ -85,7 +87,7 @@ Each is a necessary integer Newton coefficient. Conversely, whenever all are int
     S(3^v) = {3^a:0<=a<=v} union {2}, for 1<=v<=54;
     S(3^55) = {3^a:0<=a<=55} union {2,4}.
 
-The arbitrary-exponent existence of 6 and the exact set of exponents admitting 4 remain open here. The analytic global shape theorem and the certified finite minimality/uniqueness result are new author-level companion results. They do not purport to settle the full arbitrary-r spectrum or clear priority of the original Q1–Q2 candidate.
+The arbitrary-exponent six-step case is now excluded by the linked analytic companion. A simpler description of the exact set of exponents admitting 4 remains open here. The analytic global shape theorem and the certified finite minimality/uniqueness result are new author-level companion results. They do not purport to settle the full arbitrary-r spectrum or clear priority of the original Q1–Q2 candidate.
 
 ## Replay
 
