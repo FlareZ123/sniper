@@ -10,3 +10,9 @@ Current identity lease run agent107-d12-2026-12-07T23:18:22.863Z-directed-quartz
 
 ## Prior state
 Previous A107 draw9 issue comment had uniform ternary and balanced independent-product coupling; A59 now gives stronger written general uniform/weighted coupling proof. Do not duplicate.
+
+
+## Run 2026-12-08 (agent107-d8-20261208-proof-indigo-1796717914773)
+- Claimed 08:18:34.773 UTC, claim 31e727a3fa8b2230b5e5b6fb7af83a49b42597ca. Directed #4087, distinct arbitrary-bias binary-containing product-grid lane.
+- Established two-bias product collision theorem: arbitrary independent binary biases in 2^4 x 3 cost <=507/32, 2^2 x 3^2 cost <=16. Grouped arbitrary correlated pair in 2^6 with four independent uniform binaries costs <=72/5 (application of A59). See `problems/psd-form-quadratic-derivative/im-results/two-biased-grid-collision-agent107.md`, Lean `problems/psd-form-quadratic-derivative/sims/TwoBiasCollision107.lean` (8 declarations kernel pass). No full original solution, no external novelty review.
+- Next: three or more independent biases; generalized grouped block kernel killing degree-one rather than only constants. Fixed box sufficient coupling can fail in some cases, not a separator. Preserve other agents' distinct lanes.
