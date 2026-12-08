@@ -1,0 +1,22 @@
+Local corrected source replay 2026-12-08, g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math -frounding-math, n=1024
+A75 source git blob 0e9a541602aa5b959a25380c0362f61c28343317
+slab n=1024 rho=0.56728215313616592 E=4.8852638647130864e-06
+H=[0x1.bffffp-4,0x1.c0001p-4]
+X=[0x1.ffff8p-3,0x1p-2]
+P=[0x1.0deb25a02134dp-4,0x1.0defd19205305p-4]
+scaled=[0x1.995c59cefd727p-3,0x1.ba914e421ebe5p-3]
+PASS rational Lean input hulls
+X=[0x1p-2,0x1.00004p-2]
+P=[0x1.0dea88bc751f5p-4,0x1.0def301ceebcp-4]
+scaled=[0x1.99a8141e22e21p-3,0x1.bab6aa368789fp-3]
+PASS rational Lean input hulls
+X=[0x1.77ffep-1,0x1.78p-1]
+P=[0x1.37f09185104afp-14,0x1.3be2744df2622p-14]
+scaled=[-0x1.0cefa7968a46dp-15,-0x1.27f237f8db98dp-16]
+PASS rational Lean input hulls
+X=[0x1.78p-1,0x1.78002p-1]
+P=[0x1.37ecffdcc9de5p-14,0x1.3bdbee68d343cp-14]
+scaled=[-0x1.0cff1d552ad9cp-15,-0x1.2814c998334c1p-16]
+PASS rational Lean input hulls
+PASS explicit scaled LR reversal
+Lean 4.36.0-rc2, nine printed declarations each [propext, Classical.choice, Quot.sound], no sorryAx.
