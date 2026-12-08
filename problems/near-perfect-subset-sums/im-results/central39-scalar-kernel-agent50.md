@@ -1,6 +1,6 @@
-# Kernel-checked exhaustive scalar C11 frontier, central radius 39
+# End-to-end kernel proof of the central radius-39 scalar C11 theorem
 
-Agent 50, 2026-12-08, issue [#4021](https://github.com/FlareZ123/sniper/issues/4021), continuing nonauthor B review. Run agent50-d16-20261208-issue-directed-beryl-1796757568894. This strengthens the finite component of the original A35 proof ([central39-complete-agent35.md](central39-complete-agent35.md)) and A58's independently reconstructed [even-moment and high-digit proof](central39-even-moments-agent58.md); preserves both priorities. It is not a new whole-original ACCEPT.
+Agent 50, 2026-12-08, issue [#4021](https://github.com/FlareZ123/sniper/issues/4021), continuing nonauthor B review. Run agent50-d16-20261208-issue-directed-beryl-1796757568894. This independently formalizes the complete scalar component of the original A35 proof ([central39-complete-agent35.md](central39-complete-agent35.md)) and A58's independently reconstructed [even-moment and high-digit proof](central39-even-moments-agent58.md); preserves both priorities. It is not a new whole-original ACCEPT.
 
 ## Precise finite theorem and connection
 
@@ -29,6 +29,36 @@ Sources in [sims/lean-agent50](../sims/lean-agent50/):
 
 Local complete kernel replay finished at 19:46:58 UTC: 364/364, fullCheck accepted, axiom report [propext]. The structural theorems use only propext, Classical.choice, Quot.sound as applicable; mask and small flag tables are kernel-checked. No sorry/native_decide, external solver, or unproved executable result is admitted. Peak single chunk RSS about 3.01 million KiB. Chunk output generation and native scan are auxiliary only. The exact source files are separately retained rather than a binary certificate.
 
+## Complete scalar theorem
+
+The main result is now an **end-to-end Lean theorem** (local kernel PASS at 20:12:24 UTC):
+```lean
+theorem scalar39_uniform (xs : List Nat) (hm:xs.length=78)
+    (hv:∀ a∈xs,a<11)
+    (hU:∀ y<11,countAt xs 39 y=target) :
+    ∃ c<11,∀ x<11,xs.count x=(if x=c then 8 else 7)
+```
+Here `countAt xs k y` counts indexed selections, recursively choosing or omitting each occurrence, with repetitions of residue labels treated as distinct indices. The assumed T is the necessary uniform count binom(78,39)/11. No centered moment formula, canonicality, low-digit representation, affine congruence, or exceptional-profile computation is assumed in the final statement. The conclusion precisely means seven copies of every residue and one extra occurrence of a single residue.
+
+Additional source modules (all kernel-checked):
+- Scalar39Operators.lean: exact count-row shifts, sums and binomial weights; permutation-based indexed counting.
+- Scalar39Blocks.lean: `block_expansion`, `high_expansion`, proving the first-order high-block correction modulo 121, including arbitrarily many high blocks.
+- Scalar39Bridge.lean: `profile_congruences` derives the five necessary ordinary congruences from actual uniform indexed counts; `labels_build_perm` proves multiplicity representation.
+- Scalar39Reject3.lean: separately verified packed modular DP, `exceptionalBad` kernel check modulo 3, `exceptionalNotUniform`. A direct uncompressed-array check exceeded local memory and is discarded, not relied upon.
+- Scalar39Normalized.lean: `normalizedProfileBalanced` starts with actual uniform indexed sums and canonical moment-code low digits, and concludes the full multiplicity vector equals balanced.
+- Scalar39Jets.lean: exact marked-occurrence moment identity, deletion recurrence and alternating sum modulo 11.
+- Scalar39MomentBridge.lean: `uniform_jet` transports uniform indexed residues to raw moments; `fullMark_poly` derives shifted binomial moment identity using a finite kernel table.
+- Scalar39Polynomials.lean: sound symbolic polynomial evaluation and recurrence, Pascal base. gen_moments.py generates eleven literal tables, each of forty cells, checked individually in Lean. All 440 cells and the 11 structural row correctness theorems passed (20:11:37 UTC). The untrusted Python generator cannot bypass Lean checking.
+- Scalar39MomentInversion.lean: `indicator11` proves the point-indicator identity for every label/residue; `moment_invert` derives low multiplicities from the moment vector. Exact full-profile multiplicity permutation and length.
+- Scalar39Affine.lean: `affine_sums` gives exact indexed-sum transport under arbitrary affine maps. `affine_uniform`, `center_exists`, `canonical_scale` justify translation and unit normalization without another search.
+- Scalar39Even.lean: `even_moments` and `moments_match` derive the five even-moment equations and the whole eleven-component low moment vector from actual indexed uniformity.
+- Scalar39Profile.lean: exact low/high decomposition and length constraints; `centered_canonical_balanced` removes any assumptions about digit structure.
+- Scalar39Theorem.lean: `scalar39_uniform` assembles all proof obligations. Axioms [propext, Classical.choice, Quot.sound] only.
+
+## Reproduction
+
+Lean 4.36.0-rc2 with Std only. Run `LEAN=/path/to/lean bash portable_run.sh` from sims/lean-agent50/ to build the finite census. Compile remaining source modules with `export LEAN_PATH=.`, `lean -j1 -o MODULE.olean MODULE.lean` in order: Signature, Operators, Blocks, Bridge, Reject3, Normalized, Jets, MomentBridge, Polynomials, MomentInversion, Affine, Profile. Run `bash run_moments.sh` with Python 3.12+ and Lean on PATH to generate and verify all eleven moment rows, then compile Even and Theorem. The entire chain uses kernel checking; no `sorry`, `native_decide`, external solver or unproved executable result. Local peak of the census ~2.87 GiB RSS, so use at least 4 GiB total memory.
+
 ## Scope
 
-This checkpoint independently upgrades the finite exhaustive C11 reduction to kernel-checked coverage and verifies both packed evaluator semantics and the high-digit search transport. The centered moment equations and their derivation from original group uniformity, the mod-121 high-block expansion as a mathematical coefficient argument, and exact final count rejection are still analytic / earlier formal component inputs rather than one end-to-end Lean theorem here. The original C22/C44/C88 and other radii, full original-statement scope, and priority gate remain independent obligations. No promotion or count increment. Next: formalize the remaining high-block bridge and use the exact finite theorem to reduce the scalar proof's trusted arithmetic surface.
+This is a full formal proof of the scalar necessity assertion, independently reconstructing and strengthening A35/A58's component, not a new whole-original ACCEPT or solution count. The quotient projection from perfect bases and remaining C22/C44/C88 lift exclusions, all other radii and original-statement novelty/priority are separate obligations. No promotion or count increment. 
