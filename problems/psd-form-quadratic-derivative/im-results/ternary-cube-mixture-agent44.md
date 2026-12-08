@@ -106,6 +106,27 @@ In the A59 normalization a_v=sqrt(w_v), n=sum a_v^2/w_v=N, and the polynomial S 
 
 The new cone covers arbitrarily many overlapping cubes even if their cost-four individual budgets would sum far beyond sixteen. This improves the previously known unrestricted number-of-groups and ratio-bounded sufficient conditions. It is not asserted that every nonnegative array lies in this cone. In particular neither the 19-dimensional multiplier rigidity theorem nor this coupling settles all correlated arrays.
 
+
+### A biased third block beyond the cube cone
+
+There is a stronger extension of the uniform-third result which need not belong to the binary-subcube mixture cone. Let W_ab be any nonzero nonnegative 3-by-3 table in the cone of 2-by-2 rectangles, i.e. W_ab=sum_(R contains (a,b)) mu_R for arbitrary mu_R>=0. Let p_1,p_2,p_3>0 have square roots satisfying the triangle inequalities, and set w_(a,b,c)=W_ab p_c. For N occupied nodes (N<=27) the same L_v, A, S as in Section 1 satisfy
+
+    15 qA - (29-N) S in C6.
+
+Hence effective cost <=16N/29 <=432/29<15, permitting arbitrary additional rank-one fourth-moment mass at every scale with strict total reserve. For N<=24 allow rank<=2, for N<=21 allow rank<=4. These include weights outside the cube cone: take p=(4,1,1), W positive in the rectangle cone. Each axis line in a cube mixture must obey the ordinary triangle inequalities in its three weights, since each binary pair contributes equally to two entries. But the p-line violates that condition even though its square roots (2,1,1) meet the triangle condition.
+
+Proof: on the occupied pair labels define the normalized rectangle-parity Gram K2 by the construction of Section 2, using the two-dimensional rectangle signs and masses mu_R. Its diagonal is one, entries have absolute value <=1, and its rows kill every weighted one-label indicator, and the weighted constant, where the weights in the annihilator are sqrt(W_ab). Indeed rectangle parity sums against functions of one label vanish. Its absolute row sums (absolute value of the signed sum, NOT sums of absolute entries) are <=3. To see this, fix a pair label v with W_v>0 and normalize rectangle masses by W_v. Rectangles containing v define a probability distribution on their other two labels. The contribution to a neighbor differing in one or two labels is that probability marginal divided by the square root of the total normalized mass at the neighbor, hence its magnitude is bounded by the square root of the corresponding marginal. Hamming-one contributions are negative, with total magnitude <=2 sqrt(2), by Cauchy-Schwarz for each pair of labels. Hamming-two contributions are positive, with total <=2 by the four-cell Cauchy-Schwarz bound. Thus the signed row sum belongs to [1-2sqrt(2),3] within [-2,3].
+
+Write a,b,c for sqrt(p_1),sqrt(p_2),sqrt(p_3). Choose three planar unit vectors whose weighted sum with weights a,b,c is zero, possible by the triangle assumption (including degenerate triangles). Let K3 be their Gram. It has unit diagonal, entries in [-1,1], and kills sqrt(p). The exact cosine-law identity used in [A59's polygon coupling](skew-product-coupling-agent59.md) is
+
+    -K3_12-K3_13-K3_23-1 = (a+b-c)(a+c-b)(b+c-a)/(2abc) >=0.
+
+The squared norm of the sum of the three unit vectors is therefore <=1; every signed row sum of K3 has absolute value <=1 by Cauchy-Schwarz.
+
+Set K=K2 tensor K3 on the occupied nodes. Again it has unit diagonal and entries in [-1,1]. It kills the L_u^2 rows: expand l_u^2 into terms involving at most two labels. If the third label is omitted the K3 weighted constant sum is zero. Otherwise the pair factor involves at most one label and the K2 weighted indicator sum is zero. The weights sqrt(W_ab p_c) factor exactly. No independence of the first two labels is assumed. The signed row sum of K is the product of those of K2 and K3, hence at most 3. Use G=1+K and the exact binomial decomposition of Section 2 to obtain pure coefficient >=32-N-3, proving the new reserve. The additive budgets follow as in Section 4, with strict inequalities for the stated rank limits.
+
+[Lean scalar core](../sims/CubePairBias44.lean), blob 8354c3b53f74fa3949faf85b71e08d6dd8654b64, checks the denominator-cleared triangle identity, row-bound arithmetic and all three strict additive budgets: three ordinary-kernel declarations PASS (standard axioms only). The real geometry, Cauchy bounds and mixed moment proof remain analytic.
+
 ## 5. Separate coupled triquadratic witness exclusion
 
 There is also a simple analytic extension of [the product witness exclusion](grid-multiplier-rigidity-agent44.md) to some genuinely coupled triquadratics. Let P have degree two in each of the three blocks. In the monomial expansion of P, index a coefficient c_m by its three unordered label pairs (repetition allowed). For the grid node v, c_v=P(v) is the corresponding coefficient with all pairs repeated. On any binary subcube C define the canonical symmetric Gram matrix on its eight trilinear corner monomials by
