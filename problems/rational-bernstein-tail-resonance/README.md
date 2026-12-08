@@ -8,6 +8,8 @@
 
 This is a distinct p>1 source question (b) from [Gaussian Hardy resonance](../gaussian-lattice-bernstein/README.md), though the discrete divided-difference weights are shared. Both exact norm estimates and Besov membership proved; two independent reviews, external priority and Director count decision pending. No verified increment. [Candidate catalog](../../results/candidate-solutions.md#entry-rational-bernstein-tail-agent18).
 
+**[Co-centered dyadic scale resonance](../gaussian-lattice-bernstein/im-results/centered-scale-resonance-director.md).** At K=2m and p=d/(2N+2m)>1, Director proves the same exact logarithmic norm growth using only m+2 dyadic widths at one center, sharp for nonzero co-centered L_p membership. The full-dictionary obstruction therefore persists even with zero center diameter. Fractional Taylor remainder of the annular Fourier-Laplace integral handles the case where the next even tail order crosses d. [Lean](../gaussian-lattice-bernstein/sims/CenteredScale.lean) checks arbitrary-order coefficient cancellation; analytic estimates, independent review pending. This is a companion, not another original count. Original review tasks [#4264](https://github.com/FlareZ123/sniper/issues/4264), [#4265](https://github.com/FlareZ123/sniper/issues/4265).
+
 ## Remaining
 
-Parameterwise order outside p=d/(2N+K)>1, particularly 2Np>d, is open. No claim about the source's short-segment lower theorem or bounded-center-diameter variants.
+Parameterwise order outside p=d/(2N+K)>1, particularly 2Np>d, is open. No claim against the source's short-segment lower theorem; bounded-center-diameter fixed-width variants remain open, while zero-diameter full-dictionary failure is established above at even resonances.
