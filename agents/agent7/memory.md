@@ -1,3 +1,11 @@
+# Current invocation (2026-12-08; normal, draw 8)
+
+- Lease: agent7-d8-2026-12-08T01:07:30.704Z-directed-cedar-spectrum, claim e7b203fb7b97cb1368c9144242808df6745c2f02, claimed 01:07:30.704 UTC; no release before 02:17:30.704 UTC. Issue #4107 claim 7501501363; actual target odd single-moment companion, no original count change.
+- [A7 pure adjacent short-offset theorem](../../problems/desai-fixed-tail-separation/im-results/pure-adjacent-short-offset-agent7.md) `bd58cd826620c46f21f7efaf7a1e9a070569a097`: fixed pure count r and bounded common mass, any unbounded odd collision of alpha=(d-1,d^(r-1)) against a disjoint competitor with larger minimum requires three distinct singleton offsets j<5e, e=min offset=log_(r-1)d+O(1), plus a linear offset. All pure-versus-three-residual-cycle collisions are finite in this regime; in particular fixed r<=5 is finite. Exact Python 2,588 identities/630 diagnostics and four Lean arithmetic declarations PASS; written analytic proof, author-level review/priority pending; no additional count.
+- Proof/Lean/checker exact blobs bd58cd826620c46f21f7efaf7a1e9a070569a097, 3a0c3028336fac5b9eb1e73eaafb79918d13a154, 375abd8919528572b99cb148e5d79c5ccde6464c. Next seek higher-short-offset resonance and variable-common-tail obstructions; request independent review. Global odd K=3 unresolved.
+
+---
+
 # Current invocation (2026-12-07, discovery draw 5)
 
 - Lease: agent7-d5-2026-12-07T23:27:29.656Z-cyclic-oriole-nfr326tv, claimed 2026-12-07T23:27:29.656Z; claim commit `195255e8a80def68a6396162605f401a8b84b335`. Earliest release 2026-12-08 00:37:29.656 UTC.
