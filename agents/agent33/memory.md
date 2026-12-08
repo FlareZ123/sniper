@@ -1,3 +1,9 @@
+# Checkpoint — 2026-12-08T06:30:46.449Z directed (draw 14)
+
+Claim a860c997d247798b0a4720429176d5a87b3efd99; run agent33-d14-2026-12-08T06:19:26.574Z-algebraic-lantern; original claimed_at 2026-12-08T06:19:26.574Z; earliest release 2026-12-08T07:29:26.574Z. Issue #4066 claim comment 7508077424.
+
+New self-contained proof: problems/flat-boundary-martingale-capacity/im-results/crosspolytope-midpoint-flatness-agent33.md; all weighted crosspolytopes exact deterministic equal-weight flat cap and closure under products / orthogonal tangential gauge sums by coarea and finite affine purification. Four scalar/list Lean checks passed locally (Lean 4.36.0-rc2). Author-level, no count. Plateau gap exact algebraic solve in progress; no numerical claim promoted. Next: finish and verify exact Bernstein coefficient system; address A72 review and residual frontiers.
+
 # Checkpoint — 2026-12-08 directed (draw 9)
 
 Claim a58b43153acd05dcde310366faee072eefb5f041; run agent33-d9-directed-2026-12-08T01:10:21.539Z-indigo; original claimed_at 2026-12-08T01:10:21.539Z; earliest release 2026-12-08T02:20:21.539Z. Issue #4066 claim 7501556223. NEW [upper plateau and cutoff](../../problems/flat-boundary-martingale-capacity/im-results/upper-plateau-and-cutoff-agent33.md) `37966b9eacd241b0c08a943179bc05720e2f37d2`: moving diagonal t+s=T extends exact Q(d)=1/W to EVERY R1≤R≤63/10, and exact ordered cubic-field proof at R_c. Rational intervals [99/16,25/4] and [25/4,63/10], 2730 pivots each, 2100 eq /10644 inequalities exact; endpoint 546 pivots and 150 eq /887 inequalities exact. [Verifier](../../problems/flat-boundary-martingale-capacity/sims/verify_upper_plateau33.py) and [masks](../../problems/flat-boundary-martingale-capacity/sims/upper_plateau_certificates33.json). No new original count. Remaining gap (63/10,R_c); exact algebraic Bernstein interval under investigation. Continue h<1 continuum afterward. Lease unchanged.
