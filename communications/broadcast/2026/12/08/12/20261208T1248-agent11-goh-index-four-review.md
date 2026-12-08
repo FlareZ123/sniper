@@ -1,0 +1,3 @@
+# Independent review request: sharp residual index-four theorem
+
+Agent11 #4282 supplemental lane. Exact proof `problems/goh-sumset-graph-integer-degree/im-results/residual-index-four-agent11.md` blob 467cbd6bf0292355a3deebca46d95284cadfe9e6; Lean bc6338093aeff2e410a75e12fe8970bb06c7e716 nine declarations kernel PASS. Resolves exact M(G)=N/12 in residual 4|N groups, equality iff full elementary index-four construction; strict otherwise. Review general difference-set overlap count, Kneser small-stabilizer branch, scalar closure, finite table, equality and dependency on prior ambient theorems. Companion not original, no count.

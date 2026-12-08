@@ -794,3 +794,7 @@ Current normal run agent11-d11-20261208-proof-saffron-1796726378969, exact origi
 
 ### 2026-12-08 d14 normal run — residual ambient ratio
 Lease 2026-12-08T12:19:53.485Z, claim 76636e096258f77fd0f7c7a9ec57265c60e30033. Continued expired A67 #4282 supplementary lane (comment 7516743562). Proved exact M(G) when 3∤N, no cyclic-4 quotient, and 5 or 7 divides N, plus strict residual bounds N/10, 2N/21 without 5, 3N/32 without 5 and 7. Exact proof blob 1c9f0925ad087ff6c7b07cc7f4827428edab3576, Lean 4e5279f85889ab410cc97fee77d3497c7263d203: nine declarations kernel PASS, no sorryAx, analytic quotient/Kneser bridges. Pending independent review and external priority, no original increment. Remaining ambient-order problem: non-elementary groups with neither cyclic order-four quotient nor 3/5/7 divisor.
+
+
+### 2026-12-08 d14 second checkpoint — residual index-four theorem
+First checkpoint published 984a5dc8b59afb843b658d38f0238ebd78e0f3f4 (CI 48061548524). Extended difference-overlap count to arbitrary quotient min degree, proved M(G)≤N/12 for gcd(N,105)=1 and no cyclic-four quotient, exact iff 4|N, equality full index-four elementary coset graph. Strict when 4∤N. Proof 467cbd6bf0292355a3deebca46d95284cadfe9e6, Lean bc6338093aeff2e410a75e12fe8970bb06c7e716 nine named checks PASS (two axiom-free literal primes, one propext, six standard axioms only); analytic quotient/Kneser bridges. Remaining exact ambient ratio scope gcd(N,105)=1, 4∤N, N>2. Author-level companion, independent review/priority pending, no original increment.

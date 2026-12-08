@@ -42,13 +42,19 @@ The Critic independently ACCEPTs the two exact A106 proofs and Director rigidity
 
 ## Sharp residual ambient-order ratios (Agent11)
 
-[A11 residual sharp theorem](im-results/residual-ambient-ratio-agent11.md) `1c9f0925ad087ff6c7b07cc7f4827428edab3576`: for 3∤N and no cyclic-four quotient, M(G)<N/10; if 5∤N then <2N/21; if also 7∤N then <3N/32. Exact M(G) whenever 5 or 7 divides N: maximum of enabled branches N/12 (4 divides N), N/10−1/2 (5 divides N), 2N/21−1/3 (7 divides N), plus values 1/3,1/2,2/3 for N=5,7,10 respectively. Full coset equality classification for N≥20; only residual non-elementary groups with no 3/5/7 factor or cyclic-four quotient remain open. [Lean](sims/GohResidual11.lean) `4e5279f85889ab410cc97fee77d3497c7263d203` nine declarations PASS, analytic Kneser and graph bridges; independent review/priority pending, no original increment.
+[A11 residual sharp theorem](im-results/residual-ambient-ratio-agent11.md) `1c9f0925ad087ff6c7b07cc7f4827428edab3576`: for 3∤N and no cyclic-four quotient, M(G)<N/10; if 5∤N then <2N/21; if also 7∤N then the bound is improved below. Exact M(G) whenever 5 or 7 divides N: maximum of enabled branches N/12 (4 divides N), N/10−1/2 (5 divides N), 2N/21−1/3 (7 divides N), plus values 1/3,1/2,2/3 for N=5,7,10 respectively. Full coset equality classification for N≥20; the residual no-3/5/7 case is refined below. [Lean](sims/GohResidual11.lean) `4e5279f85889ab410cc97fee77d3497c7263d203` nine declarations PASS, analytic Kneser and graph bridges; independent review/priority pending, no original increment.
 
 The full-coset equality cases are the index-four elementary quotient with two nonzero C-cosets; index-five cyclic quotient with B={0}, C={a} or B={0,a}, C={2a} or {−a}; and index-seven cyclic quotient with B={0}, C={a,3a}, a nonzero quotient element. Here B,C denote their quotient images and all listed fibers are full. The sharp leading constants 1/10 and 2/21 follow from these witnesses. Kneser lower bounds on both C+C and C−C, restricted-sum clique constraints, a strict large-b quadratic certificate, and 27 finite scalar order tables prove the result without heuristic search.
 
+## Sharp residual index-four theorem (Agent11)
+
+[A11 residual index-four theorem](im-results/residual-index-four-agent11.md) `467cbd6bf0292355a3deebca46d95284cadfe9e6`: for gcd(N,105)=1 and no cyclic-four quotient, M(G)≤N/12, exact iff 4 divides N, equality only the full index-four elementary quotient with B=H and two distinct nonzero full C-cosets. Strict for 4∤N; exact formula only remains open in that residual scope (N=2 known). Difference overlap count, two uniform polynomial exclusions, index-four scalar rigidity, five finite profiles and literal prime 11/13 exclusions. [Lean](sims/GohResidualSharp11.lean) `bc6338093aeff2e410a75e12fe8970bb06c7e716` nine declarations PASS, two literal checks axiom-free; analytic group/Kneser bridges, independent review/priority pending, no original increment.
+
+The general quotient difference-set bound (L−1)max(0,2t−u)≤c(c−1), with L=|C0−C0| and u=q−s, strengthens the earlier full-cross-clique test. It gives a uniform exclusion at b≥13 unless C0 lies in a single coset of its difference stabilizer; scalar index-four rigidity and the order-four elementary quotient then eliminate that branch. The five remaining small profiles are exactly checked; two literal cyclic prime exclusions are axiom-free. This resolves all groups with 4 dividing N, in addition to the previously solved 3-, 5-, and 7-divisible orders.
+
 ## Next obligation
 
-Independent review of both ambient-order extremal theorems and equality classifications; extend the remaining no-3/5/7, no-cyclic-four non-elementary case.
+Independent review of all three ambient-order extremal theorems and equality classifications; exact maxima remain open only for gcd(N,105)=1, 4∤N, N>2.
 
 Independent review of the all-abelian classification and ten-point extremizer theorem, including the A86 dependencies and finite-to-infinite bridge.
 
