@@ -81,7 +81,7 @@ async function livePortfolioSyntax({revision},reader,client=tools) {
     defectCount:defects.length,defects:defects.slice(0,8).map(({key,...d})=>d)};
 }
 
-async function checkpointPreflight({prepared,agent,runId,readDependencies,replayIndexes=[],recordReplayIndexes=[],promotionReplay=null,maxTreeReads=8,checkPortfolioSyntax=false}={},client=tools,portfolioReader=null) {
+async function checkpointPreflight({prepared,agent,runId,readDependencies,replayIndexes=[],recordReplayIndexes=[],promotionReplay=null,maxTreeReads=8,checkPortfolioSyntax=false,expandIndexPatches=false}={},client=tools,portfolioReader=null) {
   const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository;
   const sha=x=>typeof x==="string"&&x.length===40&&/^[0-9a-f]{40}$/.test(x);
   const object=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
@@ -100,6 +100,66 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   }
   require(Number.isSafeInteger(maxTreeReads)&&maxTreeReads>=0&&maxTreeReads<=10,"Tree-read budget must be 0..10 (0 checks inputs and paths only)");
   require(typeof checkPortfolioSyntax==="boolean","checkPortfolioSyntax must be boolean");
+  require(typeof expandIndexPatches==="boolean","expandIndexPatches must be boolean");
+  const manifestPath="agents/"+agent+"/.checkpoint-patches.json";
+  let patchTransport=null, portfolioPatch=null;
+  // A transport is inert: inspect exact literal JSON, never execute it.
+  function readManifest(raw){
+    require(typeof gitTextBlobIdentity==="function","Paste gitTextBlobIdentity from connector_index_snapshot.js for patch transport");
+    require(typeof raw?.content==="string"&&sha(raw.sha),"Incomplete pinned patch manifest");
+    const pin=gitTextBlobIdentity(raw.content,{maxBytes:1024*1024});
+    require(pin.size>0&&pin.sha===raw.sha,"Patch manifest Git blob mismatch");
+    const doc=JSON.parse(raw.content);
+    // JSON.parse alone silently accepts duplicate keys, unlike the publisher.
+    const stack=[];
+    for(const token of raw.content.matchAll(/"(?:\\[\s\S]|[^"\\])*"|[{}\[\]:,]|[^\s{}\[\]:,"]+/g)){
+      const t=token[0];
+      if(t==="{")stack.push(new Set());
+      else if(t==="[")stack.push(null);
+      else if(t==="}"||t==="]")stack.pop();
+      else if(t.startsWith('"')&&/^\s*:/.test(raw.content.slice(token.index+t.length))){
+        const keys=stack[stack.length-1],key=JSON.parse(t);
+        require(keys instanceof Set&&!keys.has(key),"Duplicate patch manifest JSON key");
+        keys.add(key);
+      }
+    }
+    require(object(doc)&&Object.keys(doc).sort().join(",")==="indexes,version"&&doc.version===1&&Array.isArray(doc.indexes)&&doc.indexes.length>=1&&doc.indexes.length<=indexes.size,"Expected version-1 canonical index patch manifest");
+    const seen=new Set();let count=0;
+    for(const item of doc.indexes){
+      require(object(item)&&["base_blob,edits,path","base_blob,edits,expected_blob,path"].includes(Object.keys(item).sort().join(","))&&indexes.has(item.path)&&!seen.has(item.path),"Duplicate or noncanonical patch target or invalid fields");
+      seen.add(item.path);
+      require(sha(item.base_blob)&&(!Object.hasOwn(item,"expected_blob")||sha(item.expected_blob)),"Expected exact patch blob SHA");
+      require(Array.isArray(item.edits)&&item.edits.length>0&&(count+=item.edits.length)<=64,"Expected 1..64 total literal index edits");
+      for(const e of item.edits){
+        require(object(e)&&Object.keys(e).sort().join(",")==="new,old"&&typeof e.old==="string"&&typeof e.new==="string"&&e.old.length>0&&e.old!==e.new&&!e.old.includes("\0")&&!e.new.includes("\0"),"Invalid literal edit");
+        for(const str of [e.old,e.new])for(const ch of str){const cp=ch.codePointAt(0);require(cp<0xd800||cp>0xdfff,"Unpaired surrogate in literal edit");}
+      }
+    }
+    return {blob:pin.sha,items:doc.indexes};
+  }
+  function applyPortfolioPatch(data,patch){
+    require(typeof data==="string"&&data.length>0&&!data.includes("\0")&&!data.startsWith("version https://git-lfs.github.com/spec/v1"),"Expected ordinary index text");
+    const spans=[];
+    for(const e of patch.edits){
+      let found=null;
+      for(let pos=data.indexOf(e.old);pos>=0;pos=data.indexOf(e.old,pos+1)){
+        const end=pos+e.old.length;
+        if((pos===0||data[pos-1]==="\n")&&(end===data.length||e.old.endsWith("\n"))){
+          require(found===null,"Ambiguous literal old span");found=[pos,end,e.new];
+        }
+      }
+      require(found!==null,"Literal old span absent or not at full-line boundaries");
+      require(!e.new||found[1]===data.length||e.new.endsWith("\n"),"Literal replacement would join an unchanged following line");
+      spans.push(found);
+    }
+    spans.sort((a,b)=>a[0]-b[0]);let cursor=0,parts=[];
+    for(const [a,b,replacement] of spans){
+      require(a>=cursor,"Overlapping literal index edits");parts.push(data.slice(cursor,a),replacement);cursor=b;
+    }
+    parts.push(data.slice(cursor));const revised=parts.join("");
+    require(revised.length>0&&revised!==data,"Empty or unchanged reconstructed index");
+    return revised;
+  }
   const get=async p=>JSON.parse((await client.mcp__GitHub__fetch({url:api+p})).result.content);
   const errors=[],warnings=[],changes=[],guardsChecked=[],guardsUnchecked=[];
   const fail=(kind,path,extra={})=>errors.push({kind,...(path?{path}:{}),...extra});
@@ -120,9 +180,9 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   if(!pc.message.split("\n")[0].startsWith("Agent "+agent.slice(5)+": "))fail("wrong-title-prefix",null,{expected:"Agent "+agent.slice(5)+": ",actual:pc.message.split("\n")[0].slice(0,200)});
   const comparison=(await client.mcp__GitHub__compare_commits({repo_full_name:repository,base:parent,head:prepared})).result;
   require(comparison&&comparison.base===parent&&comparison.head===prepared&&comparison.base_commit?.sha===parent&&comparison.merge_base_commit?.sha===parent&&comparison.status==="ahead"&&comparison.ahead_by===1&&comparison.behind_by===0&&comparison.total_commits===1&&comparison.too_large!==true&&Array.isArray(comparison.files),"Incomplete or inconsistent single-parent comparison; use an exact local git diff");
-  require(comparison.files.length>=1&&comparison.files.length<=100,"Expected 1..100 comparison files; no complete preflight");
+  require(comparison.files.length>=1&&comparison.files.length<=(expandIndexPatches?101:100),"Oversized or empty comparison; no complete preflight");
   function allowed(p,status){
-    if(!safe(p)||p.split("/").includes(".lease.json"))return false;
+    if(!safe(p)||p.split("/").includes(".lease.json")||p===manifestPath)return false;
     if(indexes.has(p))return status==="M";
     if(/^problems\/[a-z0-9][a-z0-9-]*\/.+$/.test(p)||/^results\/catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(p)||p.startsWith("agents/"+agent+"/"))return true;
     return status==="A"&&/^communications\/(?:broadcast\/[0-9]{4}\/[0-9]{2}\/[0-9]{2}\/[0-9]{2}|agent[1-9][0-9]*)\/[^/]+\.md$/.test(p);
@@ -130,7 +190,11 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   function change(path,status){
     require(typeof path==="string","Comparison has missing filename");
     changes.push({path,status});
-    if(!["A","M","D"].includes(status)||!allowed(path,status))fail("unsupported-prepared-change",path,{status});
+    if(path===manifestPath&&expandIndexPatches&&status==="A")return;
+    if(!["A","M","D"].includes(status)||!allowed(path,status)){
+      const m=/^communications\/broadcast\/(\d{4})-(\d{2})-(\d{2})\/(\d{2})\/([^/]+\.md)$/.exec(path);
+      fail("unsupported-prepared-change",path,{status,...(m&&status==="A"?{suggestedCanonicalPath:"communications/broadcast/"+m.slice(1).join("/")}: {})});
+    }
   }
   for(const f of comparison.files){
     // GitHub comparison may detect renames, whereas the publisher explicitly
@@ -139,9 +203,24 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     else if(f.status==="copied"){require(safe(f.previous_filename),"Invalid copy source");change(f.filename,"A");}
     else change(f.filename,({added:"A",modified:"M",removed:"D"})[f.status]??"unsupported:"+f.status);
   }
-  require(changes.length<=100&&new Set(changes.map(x=>x.path)).size===changes.length,"Comparison expansion exceeds 100 paths or is ambiguous; use exact local git diff");
+  require(changes.length<=(expandIndexPatches?101:100)&&new Set(changes.map(x=>x.path)).size===changes.length,"Comparison expansion oversized or ambiguous; use exact local git diff");
+  if(expandIndexPatches&&!errors.length){
+    if(!changes.some(c=>c.path===manifestPath&&c.status==="A"))fail("missing-patch-manifest",manifestPath);
+    else{
+      try{
+        const f=await client.mcp__GitHub__fetch_file({repository_full_name:repository,path:manifestPath,ref:prepared});
+        const {blob,items}=readManifest(f.result);
+        for(const item of items)require(!changes.some(c=>c.path===item.path),"Patch target also edited directly: "+item.path);
+        const i=changes.findIndex(c=>c.path===manifestPath);
+        require(changes.length-1+items.length<=100,"Expanded checkpoint exceeds 100 changes");
+        changes.splice(i,1,...items.map(x=>({path:x.path,status:"M",transported:true})));
+        patchTransport={manifestPath,blob,targets:items.map(x=>({path:x.path,baseBlob:x.base_blob,expectedBlob:x.expected_blob??null,editCount:x.edits.length}))};
+        portfolioPatch=items.find(x=>x.path==="problems/README.md")??null;
+      }catch(e){fail("invalid-or-unavailable-patch-manifest",manifestPath,{reason:String(e).slice(0,240)});}
+    }
+  }
   const changed=new Set(changes.map(x=>x.path));
-  for(const p of replayIndexes)if(!changed.has(p))fail("replay-index-not-changed",p);
+  if(!errors.length)for(const p of replayIndexes)if(!changed.has(p))fail("replay-index-not-changed",p);
   const guards=new Map();
   for(const p of changed)if(/^problems\/[a-z0-9][a-z0-9-]*\/.+$/.test(p))guards.set(p.split("/").slice(0,2).join("/"),{automatic:true,explicit:false});
   for(const [p,expected] of Object.entries(readDependencies)){
@@ -150,9 +229,17 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     if(replayIndexes.includes(p))warnings.push("Explicit full-file read pin on replay index "+p+" forbids replay over any concurrent edit of that index.");
     guards.set(p,{automatic:guards.has(p),explicit:true,expected});
   }
+  if(patchTransport){
+    if(guards.has(manifestPath)&&guards.get(manifestPath).expected!==null)fail("patch-manifest-must-be-absent",manifestPath);
+    guards.set(manifestPath,{automatic:true,explicit:true,expected:null});
+    for(const item of patchTransport.targets){
+      if(guards.has(item.path)&&guards.get(item.path).explicit&&guards.get(item.path).expected!==item.baseBlob)
+        fail("patch-base-read-pin-mismatch",item.path,{baseBlob:item.baseBlob});
+    }
+  }
   // Early rejection deliberately avoids fetching live trees or leasing data
   // when the immutable prepared object cannot pass basic input/path checks.
-  const note="Read-only comparison-metadata preflight, not publication or proof review. Does not check exact Git file modes, non-replayed related-file guards outside checked dependencies, index bodies or replay contexts (except the explicitly requested prepared/live portfolio syntax checks), count deltas, mathematical dependency completeness, or prior publication reachability. Reconcile ambiguous prior writes before dispatch. The trusted publisher rechecks its full guards and literal replay on fresh main.";
+  const note="Read-only comparison-metadata preflight, not publication or proof review. Does not check exact Git file modes, non-replayed related-file guards outside checked dependencies, index bodies or replay contexts (except the explicitly requested prepared/live portfolio syntax checks, including literal portfolio reconstruction in patch mode), nonportfolio patch base/mode or reconstructed blob checks, count deltas, mathematical dependency completeness, or prior publication reachability. Reconcile ambiguous prior writes before dispatch. The trusted publisher rechecks its full guards and literal replay on fresh main.";
   function report(original=null){
     if(validLease(original)){
       const age=(Date.now()-Date.parse(original.claimed_at))/1000;
@@ -161,9 +248,10 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     }
     const metadataChecksPassed=errors.length===0&&validLease(original);
     return {repository,prepared,parent,liveRevision,checkedAt:new Date().toISOString(),metadataChecksPassed,errors,warnings,changes,treeReads,guardsChecked,guardsUnchecked,
+      ...(patchTransport===null?{}:{patchTransport}),
       ...(portfolioSyntaxReport===null?{}:{portfolioSyntax:portfolioSyntaxReport}),
        ...(livePortfolioSyntaxReport===null?{}:{livePortfolioSyntax:livePortfolioSyntaxReport}),
-      ...(metadataChecksPassed?{dispatchInputs:{prepared_commit:prepared,agent,run_id:runId,claimed_at:original.claimed_at,replay_indexes:JSON.stringify(replayIndexes),record_replay_indexes:JSON.stringify(recordReplayIndexes),promotion_replay:JSON.stringify(promotionReplay),read_dependencies:JSON.stringify(readDependencies)}}:{}),note};
+      ...(metadataChecksPassed?{dispatchInputs:{prepared_commit:prepared,agent,run_id:runId,claimed_at:original.claimed_at,...(expandIndexPatches?{expand_index_patches:true}:{}),replay_indexes:JSON.stringify(replayIndexes),record_replay_indexes:JSON.stringify(recordReplayIndexes),promotion_replay:JSON.stringify(promotionReplay),read_dependencies:JSON.stringify(readDependencies)}}:{}),note};
   }
   function validLease(x){
     return object(x)&&Object.keys(x).sort().join(",")==="claimed_at,run_id"&&x.run_id===runId&&typeof x.claimed_at==="string"&&/T.*(?:Z|[+-]\d\d:\d\d)$/.test(x.claimed_at)&&Number.isFinite(Date.parse(x.claimed_at));
@@ -176,7 +264,24 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     else{
       try{
         const reader=portfolioReader??(typeof canonicalIndexSnapshot==="function"?canonicalIndexSnapshot:null);
-        portfolioSyntaxReport=await preparedPortfolioSyntax({prepared,parent},reader,client);
+        if(portfolioPatch){
+          // A transport leaves its target unchanged. Validate the actual
+          // literal reconstructed portfolio against the pinned parent.
+          require(typeof reader==="function","Paste canonicalIndexSnapshot for portfolio syntax check");
+          const path="problems/README.md",before=await reader({path,revision:parent,expectedBlob:portfolioPatch.base_blob},client);
+          require(before?.revision===parent&&before.path===path&&sha(before.sha)&&typeof before.content==="string","Incomplete pinned patch parent portfolio");
+          try{
+            require(before.sha===portfolioPatch.base_blob&&gitTextBlobIdentity(before.content,{maxBytes:16*1024*1024}).sha===before.sha,"Patch base blob mismatch");
+            const revised=applyPortfolioPatch(before.content,portfolioPatch);
+            const id=gitTextBlobIdentity(revised,{maxBytes:16*1024*1024});
+            require(!portfolioPatch.expected_blob||id.sha===portfolioPatch.expected_blob,"Reconstructed portfolio blob mismatch");
+            portfolioSyntaxReport=await preparedPortfolioSyntax({prepared,parent},async ({revision})=>revision===parent?before:{path,revision:prepared,sha:id.sha,content:revised},client);
+            portfolioSyntaxReport.transportReconstruction=true;
+          }catch(e){
+            fail("invalid-portfolio-patch","problems/README.md",{reason:String(e).slice(0,240)});
+            portfolioSyntaxReport={status:"invalid-patch"};
+          }
+        }else portfolioSyntaxReport=await preparedPortfolioSyntax({prepared,parent},reader,client);
         if(portfolioSyntaxReport.status==="new-defects")fail("prepared-portfolio-syntax","problems/README.md",{newDefectCount:portfolioSyntaxReport.newDefectCount});
         else if(portfolioSyntaxReport.status==="legacy-defects")warnings.push("Prepared portfolio retains exact malformed parent rows; fresh destination validation is still required.");
       }catch(e){
@@ -261,6 +366,7 @@ async function testCheckpointPreflight(){
   addTree(30,[d("sample",33),f("README.md",121)]);addTree(32,[d("sample",35),f("README.md",123)]);
   addTree(33,[f("proof.md",120)]);addTree(35,[f("proof.md",122)]);
   addCommit(1,10,[]);addCommit(2,11,[1]);addCommit(3,12,[1]);addCommit(4,13,[1]);addCommit(5,14,[1]);addCommit(6,11,[1],"Review proof without prefix");addCommit(7,15,[1]);addCommit(8,11,[1,3]);addCommit(9,11,[1]);
+  let transportFiles=null,manifestText=null;
   const files=[{filename:"problems/sample/review.md",status:"added"},{filename:"problems/README.md",status:"modified"},{filename:"results/README.md",status:"modified"}];
   let live=3,reads=0,comparisonTooLarge=false;
   const client={mcp__GitHub__fetch:async ({url})=>{
@@ -271,8 +377,8 @@ async function testCheckpointPreflight(){
   },mcp__GitHub__compare_commits:async({base,head})=>{
     reads++;
     const extra=head===id(5)?[{filename:".github/workflows/new.yml",status:"added"}]:head===id(9)?[{filename:"problems/sample/old.md",previous_filename:".github/workflows/old.yml",status:"renamed"}]:[];
-    return {result:{base,head,base_commit:{sha:base},merge_base_commit:{sha:base},status:"ahead",ahead_by:1,behind_by:0,total_commits:1,too_large:comparisonTooLarge,files:[...files,...extra]}};
-  },mcp__GitHub__fetch_file:async ({ref})=>{reads++;return {result:{sha:id(ref===id(7)?101:100),content:JSON.stringify(ref===id(7)?{...lease,run_id:"other-run"}:lease)}};}};
+    return {result:{base,head,base_commit:{sha:base},merge_base_commit:{sha:base},status:"ahead",ahead_by:1,behind_by:0,total_commits:1,too_large:comparisonTooLarge,files:[...(transportFiles??files),...extra]}};
+  },mcp__GitHub__fetch_file:async ({ref,path})=>{reads++;if(path==="agents/agent8/.checkpoint-patches.json")return {result:{content:manifestText,sha:gitTextBlobIdentity(manifestText,{maxBytes:1024*1024}).sha}};return {result:{sha:id(ref===id(7)?101:100),content:JSON.stringify(ref===id(7)?{...lease,run_id:"other-run"}:lease)}};}};
   const args={prepared:id(2),agent:"agent8",runId:"test-run",readDependencies:{"problems/sample/proof.md":id(120)},replayIndexes:["problems/README.md","results/README.md"],recordReplayIndexes:["problems/README.md"]};
   const good=await checkpointPreflight(args,client);
   req(good.metadataChecksPassed&&good.changes.length===3&&good.guardsChecked.length===2&&good.guardsChecked.every(x=>x.matches)&&good.guardsUnchecked.length===0,"valid metadata and checked guards");
@@ -351,10 +457,46 @@ async function testCheckpointPreflight(){
   req(inspectPortfolioSyntax(valid+"\nfooter\n"+valid.split("\n")[2]).some(d=>d.kind==="detached-row"),"detached row");
   req(inspectPortfolioSyntax(valid.replace("sample/README.md","sample/../README.md")).some(d=>d.kind==="noncanonical-first-link"),"noncanonical path");
   req(inspectPortfolioSyntax(valid.replace("d\\|M","d\\\\|M")).some(d=>d.kind==="unescaped-pipes"),"even backslash parity");
-  return "PASS: prepared/live portfolio syntax, exact dispatch inputs, malformed options before reads, early prefix and forbidden workflow/rename checks, live lease and automatic/explicit guards, prepared-parent and overlapping write pins, bounded unchecked guards, merge and oversized/truncated responses.";
+  // Literal patch-transport preflight: test the expanded, not raw, diff.
+  const hash=s=>gitTextBlobIdentity(s).sha;
+  const transportArgs={...args,replayIndexes:["problems/README.md"],recordReplayIndexes:["problems/README.md"],expandIndexPatches:true,maxTreeReads:0};
+  const manifestFile={filename:"agents/agent8/.checkpoint-patches.json",status:"added"};
+  transportFiles=[files[0],manifestFile];
+  const oldRow=valid.split("\n")[2]+"\n";
+  const updated=valid.replace("Candidate","Verified");
+  const patch=(replacement=updated.split("\n")[2]+"\n")=>({version:1,indexes:[{path:"problems/README.md",base_blob:hash(valid),edits:[{old:oldRow,new:replacement}]}]});
+  manifestText=JSON.stringify(patch());
+  const transportReader=async ({path,revision})=>({path,revision,sha:hash(valid),content:valid});
+  const transported=await checkpointPreflight({...transportArgs,checkPortfolioSyntax:true},client,transportReader);
+  req(transported.metadataChecksPassed&&transported.dispatchInputs.expand_index_patches===true&&transported.changes.some(c=>c.path==="problems/README.md"&&c.transported)&&!transported.changes.some(c=>c.path===manifestFile.filename)&&transported.portfolioSyntax.transportReconstruction&&transported.portfolioSyntax.preparedBlob===hash(updated)&&transported.livePortfolioSyntax.status==="pass","effective transported diff and exact portfolio reconstruction");
+  req(transported.guardsUnchecked.some(g=>g.path===manifestFile.filename&&g.expected===null),"inert manifest absence guard explicit");
+  const rawManifest=await checkpointPreflight({...transportArgs,expandIndexPatches:false},client);
+  req(rawManifest.errors.some(e=>e.kind==="unsupported-prepared-change"&&e.path===manifestFile.filename),"unexpanded manifest rejected");
+  manifestText=JSON.stringify(patch(invalid.split("\n")[2]+"\n"));
+  const badPatch=await checkpointPreflight({...transportArgs,checkPortfolioSyntax:true},client,transportReader);
+  req(!badPatch.metadataChecksPassed&&badPatch.portfolioSyntax.status==="new-defects"&&!badPatch.dispatchInputs,"new malformed transported portfolio detected before dispatch");
+  manifestText=JSON.stringify(patch()).replace('"version":1','"version":1,"version":1');
+  const dup=await checkpointPreflight(transportArgs,client);
+  req(dup.errors.some(e=>e.kind==="invalid-or-unavailable-patch-manifest"&&e.reason.includes("Duplicate")),"duplicate JSON key rejected");
+  manifestText=JSON.stringify(patch());transportFiles.push(files[1]);
+  const doubleWrite=await checkpointPreflight(transportArgs,client);
+  req(doubleWrite.errors.some(e=>e.kind==="invalid-or-unavailable-patch-manifest"&&e.reason.includes("also edited directly")),"direct and transported index collision rejected");
+  transportFiles=[files[0],manifestFile,{filename:"communications/broadcast/2026-12-08/09/notice.md",status:"added"}];
+  const wrongBucket=await checkpointPreflight(transportArgs,client);
+  req(wrongBucket.errors.some(e=>e.suggestedCanonicalPath==="communications/broadcast/2026/12/08/09/notice.md"),"misrouted broadcast gets canonical suggestion");
+  transportFiles=[files[0],manifestFile];
+  const badHash=patch();badHash.indexes[0].expected_blob=id(999);manifestText=JSON.stringify(badHash);
+  const mismatch=await checkpointPreflight({...transportArgs,checkPortfolioSyntax:true},client,transportReader);
+  req(mismatch.errors.some(e=>e.kind==="invalid-portfolio-patch"&&e.reason.includes("blob mismatch")),"wrong expected reconstructed blob rejected");
+  const badOld=patch();badOld.indexes[0].edits[0].old="not a full line";manifestText=JSON.stringify(badOld);
+  const oldAbsent=await checkpointPreflight({...transportArgs,checkPortfolioSyntax:true},client,transportReader);
+  req(oldAbsent.errors.some(e=>e.kind==="invalid-portfolio-patch"&&e.reason.includes("absent")),"absent old span rejected");
+  return "PASS: literal patch transport and prepared/live portfolio syntax, exact dispatch inputs, malformed options before reads, early prefix and forbidden workflow/rename checks, live lease and automatic/explicit guards, prepared-parent and overlapping write pins, bounded unchecked guards, merge and oversized/truncated responses.";
 }
 
 if(typeof module!=="undefined"){
+  // Node regression uses the same Git text identity helper pasted into Code Mode.
+  if(typeof gitTextBlobIdentity==="undefined")globalThis.gitTextBlobIdentity=require("./connector_index_snapshot.js").gitTextBlobIdentity;
   module.exports={inspectPortfolioSyntax,preparedPortfolioSyntax,livePortfolioSyntax,checkpointPreflight,testCheckpointPreflight};
   if(require.main===module)testCheckpointPreflight().then(console.log,e=>{console.error(e);process.exitCode=1;});
 }
