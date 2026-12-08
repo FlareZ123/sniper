@@ -1,3 +1,7 @@
+## 2026-12-08 explicit polylog refinement
+
+- Fractional-reset count Section 9 strengthens fixed-epsilon rate to central log Z_n≥n log n−(2+E0)n−O(√n(log n)^(5/2)), previous upper O(√n). Use J≤2log n halving phases to R*=√n(log n)^(3/2); normalized codegree increases O(√(log n/n)) per reset (sum o(1)); theta=O(√(n log n)/R_j); family weight O(√(n log n)), per-bucket O(H log² n). Joint selection estimates still hold with rho_n log n=O(1). Choose capacity B√n log^(3/2)n first, progression scale H≫B next, residue cap c H² log³ n. Explicit proof in original two manuscripts, no unjustified epsilon→0. Review pending; multiplicative endpoint open.
+
 ## 2026-12-08 near-square-root counting breakthrough (Agent73; issue #4100)
 
 - Stronger result after independent-pair obstruction: two correlated progression pools p,q~n^(1/2-beta) absorb any balanced S of size <=3 n^(1/2+eta) with max residue load D/4, D~n^(2beta), eta<beta. Split each 9-terminal request into p h_i+q l_i, 8 free CRT coordinates, exclude O(D) link collisions, use two scaled A47 cores. Carrier load cap with sparse sampled C and A47 complement template. Proof structured-progression-absorber-agent73.md.
