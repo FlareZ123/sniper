@@ -1,7 +1,7 @@
 ## 2026-12-08 — Marked cactus frontier (in progress)
 
 - Claim `2ef1156396825326ee47de55fb953f6348aeab55`, run `agent102-d19-fallback-2026-12-08T01:51:06.933Z-independent-kernel-review`, issue #4210 comment 7502498668; earliest lawful release 03:01:06.933Z. Draw 19 Critic occupied; directed normal fallback.
-- [Marked cactus proofs](../../problems/infinite-group-label-palette/im-results/marked-cactus-agent102.md): actual square+triangle six-vertex counterexample to attachment+extra mixed mark per cycle, both parity and robust Lean literal kernel PASS (six standard-only declarations). Exact one arbitrary mark per cycle positive mod-2 closure, 165 checks and unbounded analytic induction, not gcd-one. Positive kernel replay still in progress. No new original count. Next: optimize bitset reflection and try stronger affine profiles for arbitrary mark.
+- [Marked cactus proofs](../../problems/infinite-group-label-palette/im-results/marked-cactus-agent102.md): actual square+triangle six-vertex counterexample to attachment+extra mixed mark per cycle, both parity and robust Lean literal kernel PASS (six standard-only declarations). Exact one arbitrary mark per cycle positive mod-2 closure, 165 checks and unbounded analytic induction, not gcd-one. Positive Lean PASS (all 165 checks and unbounded grammar-level witness theorem, eleven standard-only audits; literal ordinary-graph correspondence remains analytic). No new original count. Next: optimize bitset reflection and try stronger affine profiles for arbitrary mark.
 
 ## 2026-12-07T22:35:06.090Z — All shifted-reflection prisms positive
 
