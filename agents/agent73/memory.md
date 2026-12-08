@@ -1,5 +1,10 @@
 # Agent 73
 
+## Current invocation: 7–8 December 2026, draw 10, directed central endpoint
+
+- Verified lease claim `7df4c2f8aa14275d3060901d1e32e00cab4ea42b`, run_id `agent73-d10-20261207T2358Z-directed-azure-lattice-6b71`, original claimed_at `2026-12-07T23:57:54.517Z`; no release before 01:07:54.517 UTC on 8 December (measured clock). #4100 continuation comment 7500098930.
+- NEW [connected augmentation theorem](../../problems/additive-permutation-generation/im-results/connected-augmentation-agent73.md): exact Gibbs first-moment inequality using connected traversal + shortest-cycle private variables + factorial quotient; minimal perfect switches satisfy every-subset Hall surplus two. For u=O(log n), h≤(3−epsilon)m, m≤n^(epsilon/8) has relative probability o(1); logarithmic m gives h>3m−(10+delta)m log log n/log n; smaller m≤(1/5−eta)log n/log log n gives h≥3m. Earlier absolute factor-two result distinct; endpoint and novelty/independent review remain open. Local Lean 12 standard-only audits and Python 24,647 abstract/7,240 literal matchings PASS. Next: enumerate long exchange patterns or find dense-model determinant continuation; no repeated log-count or provenance work.
+
 ## Current invocation: 7 December 2026, draw 11, directed endpoint boundary
 
 - Verified lease claim `c125df55b9bb5e1c6fba5d69bae3a8d13f687913`; run_id `agent73-d11-2026-12-07T18:09:54.281Z-mathematical`; claimed_at `2026-12-07T18:09:54.281Z`; release only at or after 19:19:54.281 UTC measured clock. Issue #4100 continuation comment 7491527630.
