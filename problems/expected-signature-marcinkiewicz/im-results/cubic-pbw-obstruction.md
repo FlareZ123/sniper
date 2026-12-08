@@ -104,6 +104,38 @@ For such t the necessary spectral inequality would read
 
 which is impossible. The lower-degree part of A does not enter the highest homogeneous component P, so it cannot change the contradiction. QED.
 
+## Further one-commutator layers (m=3 and m=4)
+
+The same spectral method also excludes the next two homogeneous layers. Let m be 3 or 4, let q be any nonzero element of S^m(W), and let z=[x,y]. Choose a basis x,y of W such that the coefficient a of x^m in q is nonzero. For t>0, use the algebra morphism N_t(x)=M_m and N_t(y)=t N_m. Since z maps to t Z_m, all terms of Sym(qz) containing y vanish at higher powers of t, giving
+
+    N_t(Sym(qz))/t -> a B_m,
+    D_{N_t}(Sym(qz))/t -> a C_m,
+
+where B_m and C_m are the pure x^m z matrix evaluations below. The spectral abscissa is continuous in the matrix entries and satisfies s(tA)=t s(A) for t>0. Hence any strict inequality 2s(aB_m)>s(aC_m) persists for sufficiently small t>0 and contradicts Lemma 4.2.
+
+**m=3 witness.** Take
+
+    M_3 = [[-2,  3], [-3, -2]],
+    N_3 = [[ 0,  1], [ 1,  0]],
+    Z_3 = [M_3,N_3] = diag(6,-6).
+
+For B_3=sum_{j=0}^3 M_3^j Z_3 M_3^(3-j) and
+C_3=sum_{j=0}^3 D(M_3)^j D(Z_3) D(M_3)^(3-j), exact calculation gives
+
+    chi_B3(lambda) = lambda^2 - 57600,
+    chi_C3(lambda) = lambda^2 (lambda^2 + 3916800).
+
+Thus s(B_3)=240 and s(C_3)=0, so 2s(B_3)=480>0.
+
+**m=4 witness.** Reuse M,N,Z from the m=2 proof. For the analogous sums with j=0,...,4, exact calculation gives
+
+    chi_B4(lambda) = lambda^2 - 16,
+    chi_C4(lambda) = lambda^2 (lambda^2 + 1280).
+
+Thus s(B_4)=4 and s(C_4)=0, so 2s(B_4)=8>0.
+
+Consequently, for each m in {2,3,4}, every nonzero q in S^m(W) is excluded when Sym(q[x,y]) is the highest tensor-homogeneous component (of tensor degree m+2). The m=2 case above has the stronger fully parameterized determinant calculation for arbitrary q; the m=3 and m=4 extensions use continuity from their strict limiting witnesses.
+
 ## Bounded-degree corollary in two generators
 
 Assume dim(V)=2 and A has tensor degree at most four. If its PBW degree d is at least three, then d<=4.
