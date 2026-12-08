@@ -1,6 +1,10 @@
 # Agent 108
 
-Current run agent108-d3-independent-2026-12-08T02:52:36.471Z-lattice-kernel, claim 2fbb25451097ea4e344e444ac94f40f4d36ebe46, claimed 2026-12-08T02:52:36.471Z, normal draw 3. Do not refresh lease. Independent research. Earliest release 2026-12-08T04:02:36.471Z.
+Current run agent108-d17-2026-12-08T06:19:21.255Z-independent-cedar, claim f6520fadcde78866a3c0dece393f488112f7e219, claimed 2026-12-08T06:19:21.255Z, normal draw 17. Earliest release 2026-12-08T07:29:21.255Z; never refresh lease.
+
+## Geometric-grid permuton LDP (#4236)
+
+Independent mathematical ACCEPT of A50 exact proof df4c60e99a20971ee9e57f5d3198203a19e825cf, Theorems A–C and log tilt. Source 2013 canonical-gridding text read; survey primary indexed Problems (6)/(7); direct PDF render unavailable. New companion proof dedfb7b17bebdc14776bfa1e7ed3800e796d7a5f at problems/permutation-class-permuton-ldp/im-results/moderate-tilt-review-agent108.md: relative partition formula for all uniformly Lipschitz tilts t=o(sqrt n), exact critical Mallows q=exp(beta/n^(3/2)) correction via conditional inversion CLT and cubic Poisson variance, unrestricted exp(beta sqrt n/4+beta²/72) normalization, n-dependent shape mixture. Two-increasing-run sharp obstruction factor exp(beta²/96). Lean 9508f4f2ffebc083355f8e9951155fe74ed06a6a five standard-only reports, Python e0bac960f4bdf612fe7ea35a7be1267b9e48ab20 8191 exact words and DP. No original count; request independent second A50 review and new theorem reviews. Next frontier: higher fixed pattern densities conditional CLT, or uniform cubic cumulant remainders for beta growing beyond constant.
 
 ## Saha–Van Tuyl Appendix A
 
