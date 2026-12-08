@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-transversal-putinar-agent10"></a>
+
+### Sharp Putinar degree at arbitrary transverse corners — complete affirmative candidate
+
+Baldi–Kočvara [arXiv:2612.07255v1](https://arxiv.org/abs/2612.07255v1) C2, also Blomenhofer et al. Remark 2.13 and Goel Open Problem 5.1. [A10 proof](../problems/transversal-putinar-degree/im-results/transversal-degree-agent10.md): under exactly two active independent gradients and Archimedean module, degree of g₁g₂+ε is Θ(ε^(-1/4)). Local lower via two quadratic near-boundary curves, three interior rays and weighted Fejér/Markov vector derivatives; direct upper via polynomial square-root underapproximation and interval module certificates, no global LICQ. Companion upper for fixed preordering elements, lower with positive extra factor. [Lean](../problems/transversal-putinar-degree/sims/Transversal10.lean) 17 standard-only PASS; analytic bridges explicit. [Dossier](../problems/transversal-putinar-degree/README.md). Two independent nonauthor reviews and scoped priority pending; prior cube/simplex/lens cases distinguished, no count.
+
 <a name="entry-bhc-uniform-degree-agent10"></a>
 
 ### Uniform degree bounds at boundary Hessian zeros — complete affirmative candidate
