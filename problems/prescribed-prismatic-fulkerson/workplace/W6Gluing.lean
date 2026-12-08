@@ -70,4 +70,29 @@ example :
     hasCommonTriple [0, 1, 2, 3, 4, 5] [0, 2, 4, 1, 3, 5] = false := by
   decide
 
+/-- The sum of even block lengths is even. -/
+theorem sum_mod_two_eq_zero_of_even (xs : List Nat)
+    (h : forall x, x ∈ xs -> x % 2 = 0) :
+    xs.sum % 2 = 0 := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih =>
+      have ha : a % 2 = 0 := h a (by simp)
+      have htail : forall x, x ∈ xs -> x % 2 = 0 := by
+        intro x hx
+        exact h x (by simp [hx])
+      simp [List.sum_cons, List.length_cons, Nat.add_mod, ha, ih htail]
+
+/-- Adding the preceding W-pairs and even C-blocks does not change
+the parity of a compressed C17 position. -/
+def fullPosition (compressed block : Nat) (previousBlocks : List Nat) : Nat :=
+  compressed + 2 * (block + 1) + previousBlocks.sum
+
+theorem full_position_preserves_parity (compressed block : Nat)
+    (previousBlocks : List Nat)
+    (hEven : forall x, x ∈ previousBlocks -> x % 2 = 0) :
+    fullPosition compressed block previousBlocks % 2 = compressed % 2 := by
+  simp [fullPosition, Nat.add_mod,
+    sum_mod_two_eq_zero_of_even previousBlocks hEven]
+
 end W6Gluing
