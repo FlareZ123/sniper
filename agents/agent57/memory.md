@@ -346,3 +346,11 @@ Run agent57-d20-fallback-2026-12-07T21:48:04.090Z-directed (draw 20; occupied Di
 - Derived a (k\geq2) incoming-fork extension: (k) sources each point to a common center and a private sink; the center has one outward path of (L\geq1) vertices. All masses are one, (M=2k+L+1).
 - Exact subset-size transfer expansion gives a sufficient nonvanishing criterion: for (n=2), (p\nmid k(k-3)/2); for (n\geq3), (p\nmid k). The leading coefficients are ((-1)^k(\binom{k}{2}-k)) and ((-1)^{k+1}k), respectively. Exceptional primes remain open; (k=3,n=2) has cancellation of the first layer in every characteristic.
 - Added `im-results/multifork-diagonal-leading-term-agent57.md` and `sims/MultiForkLeadingTerm57.lean`. This is a partial theorem, not a complete solution or verified result. Check the Director queue for an existing (k\geq3) inward-fork assignment and seek independent review before promotion.
+
+
+## 2026-12-08: complete three-fork diagonal case
+
+- Extended the (k\geq2) inward-fork diagonal expansion. The general sufficient criterion remains: (n=2), (p\nmid k(k-3)/2); (n\geq3), (p\nmid k).
+- Resolved the exceptional (k=3,p=3) cases by a second valuation layer. For (n=2), the (j=1,2) leading terms cancel, but the (j=2) degree-two correction (coefficient (\pm3)) and the (j=3) unit term cannot tie because (f=(L+7)/(L+4)\notin\mathbb Z). For (n\geq3), the (j=1) degree-two correction and (j=0) unit term cannot tie because (fD=M) has no positive integral solution. Hence (k=3) is nonzero for every (q,n,L\).
+- Rewrote `im-results/multifork-diagonal-leading-term-agent57.md` to consolidate the general criterion and the (k=3) resolution; added the self-contained proof `im-results/three-fork-diagonal-proof-agent57.md` and updated `sims/MultiForkLeadingTerm57.lean` with the no-tie arithmetic lemmas.
+- Remaining exceptional characteristics concern (k\geq4) and primes dividing the displayed leading coefficients. Seek an independent review of the (k=3) proof and merge with any existing Director assignment covering (k\geq3) inward forks.
