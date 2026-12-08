@@ -10,7 +10,7 @@ Put
     epsilon_n(d) = (d+1)/n + sqrt(log n/n) + n^(-1/(k-1)).
 For every compact interval [a,b] in (0,1), uniformly over t in that interval, d=o(n), arbitrary D and v outside D,
 
-    p_v^D = p + O(epsilon_n(d+1)^(1/(k+1))).                    (1)
+    p_v^D = p + O(sqrt(epsilon_n(d+1))).                    (1)
 
 The constants depend only on k,C,a,b, and the bound is uniform for all d<=d_n whenever d_n=o(n). There exists alpha=alpha(k,C)>0 such that, for every fixed a>0, uniformly for a<=t<=1-n^(-alpha), d<=sqrt(n), v outside D,
 
@@ -19,11 +19,11 @@ The constants depend only on k,C,a,b, and the bound is uniform for all d<=d_n wh
 For any distinct vertices U outside D, q=|U|, the exact multiplication of cavity ratios then gives, in the compact parameter range and d+q=o(n),
 
     log P_D(U all uncovered) = q log p
-                   + O(q epsilon_n(d+q)^(1/(k+1))).             (3)
+                   + O(q sqrt(epsilon_n(d+q))).             (3)
 
 In particular every individual edge inclusion probability is
-    P_D(e in J) = t lambda_e (1+O(epsilon_n(d+k)^(1/(k+1))))
-for e disjoint D, including zero weights, and disjoint specified edge sets have the analogous relative product estimate from (3). Also log M_D(s)-log M_empty(s)=d log p+O(d epsilon_n(d)^(1/(k+1))) with no balance assumptions on D. Fixed finite monomer patterns converge uniformly to independent Bernoulli(p), by inclusion-exclusion. These conclusions apply in particular to the positive entropy-optimal literal additive-permutation weights. They supply a uniform rough cavity bound, not the O(1/n) fluctuation control required for the determinant correction.
+    P_D(e in J) = t lambda_e (1+O(sqrt(epsilon_n(d+k))))
+for e disjoint D, including zero weights, and disjoint specified edge sets have the analogous relative product estimate from (3). Also log M_D(s)-log M_empty(s)=d log p+O(d sqrt(epsilon_n(d))) with no balance assumptions on D. Fixed finite monomer patterns converge uniformly to independent Bernoulli(p), by inclusion-exclusion. These conclusions apply in particular to the positive entropy-optimal literal additive-permutation weights. They supply a uniform rough cavity bound, not the O(1/n) fluctuation control required for the determinant correction.
 
 ## 2. A weighted perfect-matching entropy inequality with explicit slack
 
@@ -114,35 +114,48 @@ The activity s weights the size-m class by s^m. The function F(x)=f(x)+x log s h
 
 for absolute c>0 and constants depending on the compact range. In particular E|tau-t|=O(sqrt(epsilon_n(d))), and sizes outside a slightly larger compact range have exponentially small probability. Also (8),(11) give S_{D,m}=O(n epsilon_n(d)) uniformly for sizes in that larger compact. We now use that *conditional entropy slack*, not merely the pressure estimate.
 
-## 6. Extracting independence from early revelations
+## 6. Extracting independence at roots without an early-priority loss
 
-Fix a size m in the larger compact. Use the auxiliary perfect-matching distribution of Section 3, and let X_v be the indicator that real vertex v is covered by a dummy edge (a monomer in the projection). Consider any collection of pairwise disjoint groups G of q real vertices, q fixed, such that no real edge of the induced hypergraph contains two vertices in a group. Then the auxiliary matching cannot put two vertices of a group in the same block (dummy edges have only one real vertex).
+Fix a size m in the larger compact. Use the auxiliary perfect-matching distribution of Section 3, and let X_v indicate that real vertex v is covered by a dummy edge (a monomer in the projection). Consider a collection of pairwise disjoint groups G of q real vertices, q fixed, such that no real edge of the induced hypergraph contains two vertices in a group. The auxiliary matching cannot put two vertices of G in the same block, since a dummy edge has only one real vertex.
 
-For 0<delta<1, let A_G be the event that all q priorities of G are <=delta. This has probability delta^q and is independent of the matching. At the processing time of v in G put Q_v=P(X_v=1 | F_v). If v already covered, its type is known; otherwise it is the dummy probability of pi_v. Conditional on A_G and the matching J, the probability v already covered is <=(k-1)delta, because the other vertices of its block are outside G and their priorities are independent uniform.
+**Root conditioning lemma.** Let A_G be the event that every vertex of G is first in its own matching block. Conditional on every auxiliary matching J, its q blocks are distinct, and the independent relative orders within these blocks give P(A_G|J)=k^(-q). Consequently A_G is independent of J. At a processing step whose current vertex v belongs to G, the conditional distribution of the revealed edge, given the order prefix, previous revelations, and A_G, is exactly pi_v, the ordinary unconditioned conditional distribution given the same history.
 
-For an uncovered v the reference dummy probability rho_v(dummy) differs from p_m by at most 2(1-A_v). To see this, the full dummy mass is p_m, available dummy mass is p_m-r, with 0<=r<=1-A_v, and available total is A_v. If A_v>=1/2 the claimed inequality follows by subtraction and division; if A_v<1/2 it follows from the trivial bound 1. The expected unavailable mass on the uncovered event, conditional on A_G, is at most
+Here is the conditional-distribution justification. We may use the revealed order prefix through the current vertex rather than the entire order in F_v, because the order is sampled independently of J and previous edge revelations depend only on this prefix and J. The future relative order is independent of the matching conditional on this history. A prefix incompatible with A_G has conditional probability zero under A_G. On every compatible prefix, all previously processed group vertices were roots, and current and still-unprocessed group vertices have not been covered by any revealed edge. These are conditions determined by the prefix and prior revelations. For every J compatible with such a history, v is first in its own block, and every remaining group vertex belongs to a distinct as-yet-unrevealed block whose k vertices are all still unprocessed. The current edge cannot contain another group vertex. In the uniformly random future order, the probability of satisfying all remaining group-root conditions is exactly k^(-q_future), independent of the choice of the current edge or of the rest of J. Bayes' formula proves the assertion. This argument requires a prefix filtration; conditioning on the entire future order when imposing A_G would not justify the same assertion.
 
-    C d/n + K delta + K/n.                                    (13)
+On A_G each group vertex is therefore revealed at its processing step. The preceding group types are known at that step, and the conditional probability of dummy type is pi_v(dummy). Repeated conditional expectation bounds the error for any specified group type pattern from the product of the Bernoulli(p_m) probabilities by
 
-In fact the total real vertex deficiency is <=C d/n. For fixed J, at most kq vertices are in blocks meeting G. For any of these other than v, the candidate edge mass through both v and that vertex is <=K/n by the explicit auxiliary pair weights in the compact size range. Charge all such candidates, regardless of priorities. Every other candidate vertex lies in a block outside G, whose independent uniform priorities put its first vertex before v with probability <=k delta. Union bound over the other k-1 candidate vertices, with total candidate degree <=1, proves (13). This conditioning argument does not assume independence of the matching choices.
+    sum_{v in G} E[|pi_v(dummy)-p_m| | A_G].
 
-Pinsker's inequality on an uncovered step yields
-    |Q_v-p_m| <= sqrt(K_v/2)+2(1-A_v).
-Combining with the covered-event bound, taking conditional expectation under A_G, and summing over disjoint groups gives
+For a random processing order this telescoping can equivalently be obtained by maintaining the product of the revealed type indicators and the target probabilities for all as-yet-unprocessed group vertices; the latter vertex set is known at each step. The terminal conditional distribution of the pattern equals its ordinary distribution by independence of A_G and J. By Pinsker, Cauchy-Schwarz, and the disjointness of the groups, the part of the total error due to |pi_v(dummy)-rho_v(dummy)|, divided by n, is at most O_{k,q}(sqrt(S_{D,m}/n)): indeed E[K_v|A_G]<=k^q E K_v, and there are at most kn group vertices.
 
-    (1/n) sum_G sum_{v in G} E[|Q_v-p_m| | A_G]
-       <= K[delta+d/n+1/n+sqrt(S_{D,m}/(n delta^q))].           (14)
+**Weighted availability variance.** We control the remaining reference error at an ordinary root step. Fix J and v's priority 1-x. Conditional on v being a root, other blocks have independent priorities. Use the same good/bad distinction as Section 2; let M_2=max_{u!=w} w(u,w) and let Delta=C d/n bound the original real vertex's degree deficiency. Write D_v for available dummy mass, A_v for total available mass and beta=k(k-1). The available good contributions to each of A_v,D_v have expectation equal to x^beta times their full good mass. In particular their expectations differ from x^beta,p_m x^beta by at most Delta x^beta+B_v. Bad contributions have total mass at most B_v regardless of priorities. Moreover each good candidate f has availability indicator Z_f given by the intersection of fresh-block events of k-1 distinct blocks, so E Z_f=x^beta. Two such indicators are independent unless their fresh-block lists intersect. For any one good candidate, the sum of weights of candidates sharing one of its at most k-1 fresh blocks is at most k(k-1)M_2: each block contains k vertices other than v and use pair weight through v. For a dependent pair the covariance is bounded above by E Z_f=x^beta. Summing the variance expansion, including the diagonal, and using total degree <=1, proves that either good available mass has variance <=k(k-1)M_2 x^beta.
 
-Here E[K_v | A_G]<=delta^(-q)E K_v, and Cauchy-Schwarz uses at most kn group vertices. Since F_v includes all priorities, all earlier group types are measurable in F_v, even if they were covered by previous revelations. In the increasing-priority order of G, repeatedly condition on the history before the last remaining vertex. A telescoping product therefore bounds
-    |P(all X_v=1 in G)-p_m^q|
-by sum_{v in G} E[|Q_v-p_m| | A_G]. The left side is unchanged by conditioning on A_G. The same proof holds for any specified type pattern, with 1-Q_v used for the opposite type. Taking delta=epsilon_n(d)^(1/(q+2)) and using (12) proves the average error bound O(epsilon_n(d)^(1/(q+2))) for this fixed-size law. Mixing over m, replace p_m by p using q E|tau-t|, and discard the exponentially small size tail. The bound is uniform over all such group collections.
+At a root the normalized reference dummy probability is rho_v(dummy)=D_v/A_v. The denominator is positive (the actual matching edge is available). For 0<=D_v<=A_v and a=x^beta>0,
+
+    |D_v/A_v-p_m| <= min(1,2(|D_v-p_m a|+|A_v-a|)/a).
+
+For A_v>=a/2 this follows by division and triangle inequality; otherwise the second bound is at least 1. Thus conditional on J,x,root, the expected reference error is bounded by
+
+    min(1,K[Delta+B_v x^(-beta)+sqrt(M_2) x^(-beta/2)]).
+
+Integrate with the ordinary root density x^(k-1) dx (not normalized to probability 1) and sum over v. Splitting at B_v^(1/beta) and M_2^(1/beta), respectively, gives integrated bounds O(Delta+I_k(B_v)+V_k(M_2)), where, for 0<z<=1,
+
+    I_2(z)=z(1+log(1/z)), I_k(z)=z^(1/(k-1)) for k>=3;
+    V_2(z)=sqrt(z), V_3(z)=sqrt(z)(1+log(1/z)),
+    V_k(z)=z^(1/(k-1)) for k>=4.                             (13)
+
+The functions vanish continuously at zero. For example substitution y=x^k changes the two integrals to constant multiples of integrals of min(1,z y^(-(k-1))) and min(1,sqrt(z)y^(-(k-1)/2)), which give exactly the stated orders. The average of I_k(B_v) is O(I_k(1/n)), by the total bad-root bound (6) and concavity (enlarging constants for finitely small n). At a compact size M_2=O(1/n). Conditioning on A_G costs only the fixed factor k^q for the nonnegative root error. The total normalized group pattern error is consequently at most
+
+    O_{k,q}(sqrt(S_{D,m}/n)+d/n+I_k(1/n)+V_k(M_2)).            (14)
+
+For compact sizes, (8),(11) imply that this is O(sqrt(epsilon_n(d))): for k=2,3 the logarithmic terms are smaller than sqrt(epsilon_n(d)), and for k>=4 the n^(-1/(k-1)) terms are smaller. Mixing over m, replace p_m by p using q E|tau-t| from (12), and discard the exponentially small size tail. This proves a uniform average pattern error of O(sqrt(epsilon_n(d))) over all such disjoint group collections, with no small-priority cutoff.
 
 Now fix v outside D. In H[V minus (D+v)] the groups G=e minus v for surviving edges e through v are pairwise disjoint, and no remaining real edge contains two vertices of G, precisely by linearity. Use q=k-1 and lambda_e<=C/n in the group estimate. The exact partition expansion at v gives
 
     1/p_v^D=1+s sum_{e containing v, e disjoint D} lambda_e
                          P_{D+v}(all vertices of e minus v uncovered).   (15)
 
-The total valid incident weight differs from one by <=C d/n. Thus the right side is 1+s p^(k-1)+O(epsilon_n(d+1)^(1/(k+1))) in the compact activity range. Since 1+s p^(k-1)=1/p, (1) follows. Multiplying exact deletion ratios gives (3) and the other consequences of Section 1, using p bounded below on the compact range. No worst-case scalar contraction beyond its threshold is invoked.
+The total valid incident weight differs from one by <=C d/n. Thus the right side is 1+s p^(k-1)+O(sqrt(epsilon_n(d+1))) in the compact activity range. Since 1+s p^(k-1)=1/p, (1) follows. Multiplying exact deletion ratios gives (3) and the other consequences of Section 1, using p bounded below on the compact range. No worst-case scalar contraction beyond its threshold is invoked.
 
 ## 7. Slowly polynomial approach to t=1
 
@@ -155,18 +168,18 @@ This bounds the normalized errors in (8),(11) for every size with |tau-t|<=min(p
     P(|tau-t|>h) <= (n+1)exp(-c n h^2+K' n E)
 and E|tau-t|=O(sqrt(E+log n/n)); the constants are uniform. The rounding error at the maximizer is O(1/(n p)) in the exponent by Taylor's theorem on the small neighborhood (n p tends to infinity). For alpha small, eta=o(1), and E=o(p^2), so the bad-size probability at h=min(p/2,a/2) is exponentially small in n p^2.
 
-At each retained size p_m>=p/2, the auxiliary pair-weight bound in (13) is K/(n p) instead of K/n; every other estimate is unchanged. The entropy slack is O(n E), uniformly at these sizes. Consequently, with delta=E^(1/(q+2)), the average pattern error in the mixture is
-    O(E^(1/(q+2))+1/(n p))
+At each retained size p_m>=p/2, the auxiliary pair-weight bound in (14) is M_2<=K/(n p) instead of K/n. The entropy slack is O(n E), uniformly at these sizes. Consequently the average pattern error in the mixture is
+    O(sqrt(E)+I_k(1/n)+V_k(K/(n p)))
 plus the exponentially small tail, for any fixed q. For q=k-1, if this is o(p^(k-1)), the weighted sum in (15) is p^(k-1)(1+o(1)), since the missing original incident weight is O(d/n). The identity 1+s p^(k-1)=1/p now implies p_v^D/p=1+o(1), even though s grows.
 
 For explicit existence of a suitable exponent, let beta=min(1/2,1/(k-1)), choose L>=k as in (10), and choose
-    0<alpha<beta/[8(L+k^2+1)].
-Then E=O(n^(-beta/2)) uniformly for d<=sqrt(n)+1 (logs absorbed), E=o(p^2), n p^2 grows polynomially, E^(1/(k+1))=o(p^(k-1)), and 1/(n p)=o(p^(k-1)). Also d<=n rho/2 and eta=o(1). This proves (2). It reaches a polynomially shrinking gap to t=1, but not the logarithmic endpoint layer p=O(log n/n).
+    0<alpha<beta/[4(L+k^2+1)].
+Then E=O(n^(-beta/2)) uniformly for d<=sqrt(n)+1 (logs absorbed), E=o(p^2), n p^2 grows polynomially, sqrt(E)=o(p^(k-1)), and I_k(1/n)+V_k(K/(n p))=o(p^(k-1)). Also d<=n rho/2 and eta=o(1). This proves (2). It reaches a polynomially shrinking gap to t=1, but not the logarithmic endpoint layer p=O(log n/n).
 
 ## 8. Scope, evidence and next step
 
-The random-priority entropy upper-bound technique is classical (Linial-Luria; compare Dai-Divoux-Kelly, EJC 33(2) (2026) #P2.20, DOI 10.37236/14339). A bounded literature search also found Hyunwoo Lee, *Matching statistics in regular hypergraphs and applications*, arXiv:2611.17197 (12 November 2026), concerning matching partition corrections and typical deficits in regular hypergraphs at fixed unscaled activity; its abstract is not a proof of the weighted uniform cavity statement here. The present derivation retains the KL slack, uses an explicit variable-size dummy completion, and turns slack into local independence along the disjoint incident groups. Independent mathematical/priority review is needed; no claim of historical priority based on this bounded search.
+The random-priority entropy upper-bound technique is classical (Linial-Luria; compare Dai-Divoux-Kelly, EJC 33(2) (2026) #P2.20, DOI 10.37236/14339). A bounded literature search also found Hyunwoo Lee, *Matching statistics in regular hypergraphs and applications*, arXiv:2611.17197 (12 November 2026), concerning matching partition corrections and typical deficits in regular hypergraphs at fixed unscaled activity; its abstract is not a proof of the weighted uniform cavity statement here. The present derivation retains the KL slack, uses an explicit variable-size dummy completion, and turns slack into local independence along disjoint incident groups by root conditioning and weighted availability variance. The strengthened version replaces the original early-priority cutoff and its epsilon^(1/(k+1)) error by sqrt(epsilon). Independent mathematical/priority review is needed; no claim of historical priority based on this bounded search.
 
-[EntropyCavity73.lean](../sims/EntropyCavity73.lean), Lean 4.36.0-rc2 local PASS, seven elementary arithmetic declarations, only propext and Quot.sound or axiom-free. [entropy_cavity73.py](../sims/entropy_cavity73.py) exact stdlib diagnostic PASS: 333 drift identities, 1332 cavity identities, 138 auxiliary degree/pair checks and 307 bad-weight budgets on the affine order-three transversal hypergraph with up to two deletions. The entropy chain, probability, Gronwall and limiting arguments are written mathematical proofs, not fully formalized. The finite checks are not a proof of the asymptotic statements.
+[EntropyCavity73.lean](../sims/EntropyCavity73.lean), Lean 4.36.0-rc2 local PASS, seven elementary arithmetic declarations, only propext and Quot.sound or axiom-free. [entropy_cavity73.py](../sims/entropy_cavity73.py) exact stdlib diagnostic PASS: 333 drift identities, 1332 cavity identities, 138 auxiliary degree/pair checks and 307 bad-weight budgets on the affine order-three transversal hypergraph with up to two deletions. [root_cavity73.py](../sims/root_cavity73.py), exact Python diagnostic for the strengthening, PASS: 10,954 nonzero prefix conditional distributions, 323,640 matching/order all-root events, and 864 weighted-availability variance inequalities, with unequal positive matching weights. This checks conditioning on prefixes rather than future orders. The entropy chain, probability, Gronwall and limiting arguments are written mathematical proofs, not fully formalized. The finite checks are not a proof of the asymptotic statements.
 
 Next: convert uniform rough proximity to controlled O(1/n) response via weighted spectral cancellation, rather than applying the invalid absolute deletion-tree contraction at t>=1/(k-1). Uniform independence alone gives no determinant limit there and no conditional endpoint continuity at p=O(log n/n). The Q1 multiplicative equivalent and Q5 priority remain open. No new original count.
