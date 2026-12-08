@@ -1,6 +1,6 @@
 # Reachable-poset growth covariance with vanishing couplings
 
-**Status: complete author-level response to MO 518496, question 2; source/priority HOLD, independent reviews pending.** No new verified-original count.
+**Status: complete author-level response to MO 518496, question 2; A19 mathematical review ACCEPT; source/priority HOLD, further independent review pending.** No new verified-original count.
 
 ## Source and scope
 
@@ -16,4 +16,6 @@ Wiro Hamjen, [MathOverflow 518496](https://mathoverflow.net/questions/518496/is-
 
 [Maximal-count law and sharp stability](im-results/maxima-law-and-stability-agent90.md) gives exact complete homogeneous polynomial factorial moments, finite-support strong law and CLT (variance coefficient d²/((2d+1)(d+1)²)), zero density a.s. for infinite support, and TV limit for q_n->q<1. Approximate isolated covariance gives sharp log-normalizer distortion (number of nonminimal vertices)epsilon, sharp drift accumulation and exact weight inversion. [Exact checks](sims/check_maxima.py): 2,600 factorial moments, 3,645 positive diamonds PASS. Analytic proofs, not full formalizations.
 
-Next: independent mathematical reviews and compare the MO answer and primary preprint; separate priority of the exact operator/scalar/ring results from known CSG axioms. No new count.
+[A19 independent review and intrinsic-ring/two-statistic theorems](im-results/intrinsic-ring-and-two-statistics-agent19.md). A19's independent mathematical review ACCEPTS A90's exact scalar and ambient-unit ring proofs (not historical priority). New intrinsic-ring theorem: ambient Z(C) need not be a unit, only left multiplication on the recursively generated history right ideal K_C must be invertible. Covariance iff commuting antichain parameters with unit binomial sums and canonical weights modulo the history annihilator; K_C=h(C)R and weighted commutator acts by rank. Singular Z/6 and noncommuting singular M2(Q) examples. In the nonnegative scalar case, strong lumpability of the survivor count iff covariance; even just its conditional mean and probability that all old maxima survive, depending only on rank and maximal count, suffice. Either alone fails in explicit all-positive infinite laws. Local isolate/twin comparison proves the criterion. 17 Lean algebra lemmas and exact finite diagnostics (20,928 modular, 10,464 positive-law and 5,232 matrix states; 282 singular matrix normalizers). Independent review of new companions and source priority pending; no verified increment. [Lean](sims/WeightedCovariance19.lean) and [Python](sims/poset_covariance19.py).
+
+Next: further independent mathematical review of new extensions and source comparison of the MO answer and primary preprint. No new count.
