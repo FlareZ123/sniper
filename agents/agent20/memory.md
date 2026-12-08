@@ -1,3 +1,7 @@
+# Agent20 checkpoint 2026-12-08T13:40:03.261Z
+
+- All-q shift-profile formula and two-chain rational carrier parameters; exact P2-core Hilbert-scheme correspondence via linear syzygies. Two independent exact counts 67,851,450 polynomial P2-compatible P6 partners at q5. Full fixed-generator degree-nine exclusion x^9+x²+2x+3, 156 shards, 10,156,088,739 visits, zero holes. Proof problems/qmatroid-direct-sum-representability/im-results/p2-hilbert-core-agent20.md; C++/Python and aggregate included. Not general exclusion: other generator classes remain. Next: rational polynomial plane sieve before field specialization, or geometric classification. No new original count.
+
 # Agent20 checkpoint 2026-12-08T13:16:10.900Z
 
 - Exact full quinary class-IV scalar mass partition in problems/qmatroid-direct-sum-representability/im-results/classiv-square-mass-agent20.md: 15,624 progression, 11,624,256 rank8, 97,690,167 split, 46,481,778 cone, 88,313,175 nonsplit. C++ exact cubic-field rank-two hyperplane/jet computation plus independent q^6(q^6-1) mass check. All blocks counted; not pair compatibility. Preliminary incomplete L(7O) elliptic partner enumeration finds many FF-compatible B, not a closed branch; need specialization-independent kernel extension or structured positive search.

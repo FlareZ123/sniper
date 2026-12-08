@@ -1,0 +1,80 @@
+# Progression-core partners: exact Hilbert-scheme parametrization and one complete generator exclusion (A20)
+
+2026-12-08. Author-level new restricted results; independent mathematical review and priority assessment pending. The unrestricted quinary degree-nine problem is not solved.
+
+## 1. Shift splitting and carrier normalization
+
+Let F=F_q, K=F_(q^9), and let x have degree nine over F. Put P_j=span_F(1,x,...,x^j). If a compatible pair of four-spaces A,B has x in the nontrivial ratio set of A, then B∩xB=0. Multiplication by a scalar can place B in P6: the linear conditions on λ∈K that λB⊂P6 have codimension at most 4·2=8, so there is a nonzero solution. Then B+xB=P7. This scalar normalization is unique up to F*: if λ and μ give two such normalized blocks, their quotient stabilizes the eight-space P7; its generated subfield has degree dividing both 8 and 9, hence equals F. In particular every partner of P2 can be normalized this way, and compatibility of P2 with B is then a purely polynomial condition: all products have degree ≤8, so evaluation modulo any degree-nine irreducible is injective on their ambient space.
+
+For completeness an exact shift-profile formula works over arbitrary F. In the m-dimensional polynomial space F[X]_{<m}, the number of k-spaces V with dim(V∩X^{-1}V)=j (0≤j<k≤m) is
+\[
+C(m,k,j)=q^{(k-j)(k-j-1)}
+ {k-1\brack j}_q{m-k+1\brack k-j}_q.
+\]
+Use C(m,0,0)=1 and zero for impossible indices. Indeed count pairs (V,W) with dim V=k, dim W=r, W⊂V, XW⊂V. Counting by V gives Σ_j C(m,k,j)[j r]_q. Counting first W⊂F[X]_{<m-1}, and h=dim(W∩X^{-1}W), gives Σ_h C(m-1,r,h)[m-2r+h k-2r+h]_q. These equations determine C by descending triangular inversion. Substituting the displayed formula into the left and right gives the same [k-1 r]_q[m-r k-r]_q for 0<r<k: on the left put a=k-j, factor [k-1 r]_q and use the q-Vandermonde sum Σ_a q^{a(a-1)}[k-r-1 a-1]_q[m-k+1 a]_q=[m-r k-r]_q. On the right put b=r-h, factor [m-r k-r]_q and use the same sum with dimensions r-1,k-r. These are the standard subspace counts by projection onto the second summand of a direct sum. The r=0 equation is the same q-Vandermonde identity for the whole Grassmannian, and r=k is zero for k>0 (no nonzero finite-dimensional polynomial space is X-invariant). Thus the induction holds, including boundary indices. In particular exactly q^12 normalized four-spaces B in P6 satisfy B⊕xB=P7.
+
+## 2. Two-chain rational normal forms
+
+For a degree-nine ratio x with dim(A∩xA)≥2, put V=A∩x^{-1}A. If this dimension is ≥3 then A is a scalar P3 progression (by the intersection argument: V∩x^{-1}V has dimension at least 2, and its intersection with its x^{-1} translate within V has dimension at least 1). In the nonprogression case dim V=2. If V∩x^{-1}V is nonzero, a length-three chain gives A, up to scale, as P2+Fz. Otherwise V∩xV=0 and A=V⊕xV, giving P1+zP1.
+
+The minimal degree of a scalar polynomial carrier for P2+Fz, with z outside P2, is ≤5. At height h=3,4,5, such a carrier exists iff z=f(x)/g(x) with coprime f,g, deg f≤h and deg g≤h−2: if λP2 lies in P_h, multiplying its degree-≤h polynomial representative by x² without reduction shows deg λ≤h−2. The converse follows by scaling by g. Existence for h=5 follows by dimension intersection P3∩z^{-1}P5. Similarly P1+zP1 has a height≤5 carrier, iff z=f(x)/g(x) with both degrees ≤h−1 for h≤5, by P4∩z^{-1}P4.
+
+The cumulative number of projective parameters z modulo P2 in the first case is (q^(2h−4)−1)/(q−1), h=3,4,5. Choose monic denominator g. The g=1 case contributes (q^(h−2)−1)/(q−1); for d=deg g≥1 the total number of primitive remainder/monic denominator pairs is q^(2d)−q^(2d−1), by the usual gcd convolution of the q^(2d) pairs. The quotient polynomial modulo P2 contributes q^(h−d−2) choices, and projective scaling divides by q−1. Summing d=1..h−2 proves the formula. Uniqueness follows by clearing denominators of two representatives equal modulo a scalar and P2; degree ≤2h−2≤8 ensures an actual polynomial identity, and primitive denominators coincide. In the second case the same calculation with numerator and denominator ≤h−1 and modulo F instead of P2 gives (q^(2h−2)−1)/(q−1). Height 2 consists precisely of the deficient-dimension parameters; height 3, if nondeficient, gives a progression. For q=5 the first family has 6, 156, 3906 cumulative parameters, the second has 6, 156, 3906, 97656 at heights 2..5. These are normalized parameters, not counts of distinct scalar classes across x. This reduction applies to every non-Sidon E-scattered four-space by the square-geometry theorem; the nonsplit rank-nine (Sidon) family is not covered.
+
+## 3. Exact geometric parametrization of P2-compatible normalized partners
+
+Let C be the standard smooth conic in projective plane with parametrization [s:t]→[s²:st:t²]. There is a natural bijection between
+
+* four-spaces B⊂F[X]_{≤6} satisfying B⊕XB=F[X]_{≤7} and having no nontrivial ratio collision with P2;
+* F-rational length-six zero-dimensional subschemes Z of P² disjoint from C, with no F-rational support point, and contained in no conic (including reducible or nonreduced conics).
+
+Proof. Homogenize a basis of B to four degree-six binary forms. They have no common geometric zero (their degree-seven multiples span all degree-seven forms). Thus their evaluation row gives a surjection O^4→O(6) on P¹. Its rank-three kernel bundle S has degree −6. By the splitting theorem on P¹ and H^0(S(1))=0 from the splitting condition, S=O(−2)^3. A basis of quadratic syzygies defines a 4×3 matrix of linear forms on P² uniquely by restriction to C. Its maximal-minor rank-drop scheme Z is disjoint from C. It has no positive-dimensional component, because any projective plane curve intersects C. The Hilbert–Burch theorem gives the saturated maximal-minor ideal resolution
+\[
+0\longrightarrow O(-4)^3\longrightarrow O(-3)^4\longrightarrow I_Z\longrightarrow 0.
+\]
+Equivalently the polynomial ideal has height two and is perfect; it is saturated because its quotient has depth one. The Hilbert polynomial gives length six, and the ideal has no quadratic. Conversely for any such length-six scheme with no conic, evaluation of quadrics onto H^0(O_Z(2)) is bijective. Therefore H^1(I_Z(2))=0, I_Z is 3-regular, and its saturated ideal is generated by its four cubics. The Hilbert function (1,3,6,6,...) or Hilbert–Burch gives precisely the displayed resolution with three linear syzygies. Restrict its matrix to C (disjointness ensures full rank) to obtain the exact sequence 0→O(−2)^3→O^4→O(6)→0 on P¹. Its four sections give B and twisting by O(1) proves B⊕XB=P7. Matrix changes of bases preserve B and Z; the unique quadratic syzygy space of B reconstructs the same matrix net. This proves bijectivity before imposing the rational-point condition.
+
+The multiplication P2⊗B→P8 has dimension-three kernel, since P2 B spans P8 by the splitting condition and a nonzero degree-six element of B. The columns of the restricted matrix are a basis of this kernel. For each nonzero column coefficient vector v∈F³ the corresponding tensor has rank ≤2 iff its associated map F³→F⁴ has a nonzero kernel vector w∈F³, equivalently M(w)v=0. Thus a rank≤2 tensor exists iff the linear matrix M has rank<3 at some F-point of P², precisely Z(F)≠∅. A rank-one tensor cannot be in a multiplication kernel, and rank-two tensor is precisely a nontrivial ratio collision. The argument works in all characteristics.
+
+## 4. Independent geometric exact mass for q=5
+
+The number of degree-d closed points of the smooth open surface P²\C follows by Möbius inversion of #points over F_(q^n)=q^(2n). At d=2,3,4,6 the counts (a,b,c,d) are 300,5200,97500,40687400. For support degrees≥2 only the length partitions 6, 4+2, 3+3, 2+2+2 occur, allowing multiple local length. In a smooth surface over a residue field of size Q the number of punctual ideals of length 2 is Q+1 (tangent directions), and of length 3 is Q(Q+1)+1 (curvilinear ideals with one curvature parameter per tangent, plus the square of the maximal ideal). Consequently total length-six schemes off C without rational support equal
+\[
+T=d+ca+\binom b2+b(q³+1)+\binom a3+a(a-1)(q²+1)+a(q²(q²+1)+1)=91,092,600.
+\]
+
+Subtract those contained in conics by incidence. For a rational conic Q other than C, obtain its degree-2,3,4,6 closed point counts minus the distinct support points on C by restriction of its quadratic equation to the standard binary quartic on C. For smooth conics, split two lines, conjugate two lines, the point count over F_(q^n) is q^n+1, 2q^n+1, and 2q^n+1 for even n or 1 for odd n, respectively. All nonrational support points are smooth in these reduced conics. Their length-six divisor count is d+ca+binom(b+1,2)+binom(a+2,3). For a double rational line the reduced support is P¹, and punctual length 2 has all Q+1 choices; length 3 has only Q+1 choices (the maximal ideal squared, or tangent along the reduced line with arbitrary curvature), since a transverse tangent violates the square of the line equation. Use these in the same partition formula. The Python script enumerates all 3906 projective quadratic forms, factors their degree-≤4 restrictions by all monic irreducibles, and classifies conic rank by exact F5 arithmetic.
+
+| conic type | count | length-six incidences |
+|---|---:|---:|
+| smooth except C | 3099 | 15610830 |
+| split distinct lines | 465 | 7260000 |
+| nonsplit two lines | 310 | 4686000 |
+| double line | 31 | 384420 |
+| C | 1 | 0 |
+
+Total incidences I=27,941,250. A scheme on two distinct rational conics must lie in their common rational line: otherwise Bézout bounds intersection length by four; with a common line the residual lines meet at a rational point not in the support of Z, so the common line equation vanishes scheme-theoretically on Z. Such a line is unique; Z lies on exactly q²+q+1 conics containing that line. There are S=156670 schemes on rational lines off C (count each line with the same divisor formula and remove C-intersection supports). Thus the bad locus is I−(q²+q)S and the desired mass is
+\[
+T-I+(q²+q)S=67,851,450.
+\]
+This exactly agrees with a separate direct polynomial Grassmannian enumeration below.
+
+## 5. Complete fixed-generator obstruction at q=5
+
+**Theorem.** For x a root of X^9+X²+2X+3 over F5, no pair of compatible four-spaces in F_(5^9) has either block containing a scalar P2(x). This is for an arbitrary opposite four-space, not merely one in a prescribed polynomial family. The conclusion also applies to every fractional-linear and Frobenius transform of x. It is not a full exclusion of all degree-nine progression cores.
+
+Exact algorithm. All normalized B lie in P6, with a unique highest pivot 6 since B+XB=P7. Enumerate monic reduced-echelon rows of strictly increasing pivot degrees. First build an exact conflict graph on all 19531 monic polynomials of degree≤6, by sorting their ordinary products with the 31 projective P2 points: distinct B points conflict iff their products with P2 points agree. This ordinary test is equivalent to field compatibility because products have degree≤8. For a row extension V+F b, conflicts among two new projective points b+v,b+w transfer to a conflict with the old point v−w by a fractional-linear change of ratio. Thus comparing all new points with old points suffices. For the last row of pivot six, each conflicting high monic point marks exactly its quotient class modulo the old prefix, i.e. one of 125 reduced last-row coefficients. The code counts precisely the unmarked last rows. It gives the same 67,851,450 compatible B as the independent geometric count.
+
+For the final A extension, enumerate every projective quotient point z∈K/P2 (3906). For each PGL2(F5) orbit of non-ground ratios precompute the bitset of z such that some ratio in that orbit is represented in P2+Fz with one vector in P2. This bitset consists exactly of the nonzero projective cosets of d r with d a projective point of P2 and r running through the orbit modulo F*. Any plane in P2+Fz meets P2 in a line, so after the polynomial compatibility test a collision occurs iff one of these marks from a B plane hits z. The field table is built by multiplying repeatedly by x in the indicated quotient, asserting that all 1,953,124 nonzero elements occur once (this proves the modulus primitive and irreducible). The 16276 ratio orbits each contain 30 multiplicative projective classes, exhaust all nonidentity classes, and are constructed by all invertible 2×2 fractional transformations. For a prefix of dimension three there are 31 planes; for B=prefix+Fb each of the 775 other planes is uniquely represented by a projective d in the prefix and b+c with c reduced modulo Fd. Intersect the live bitset with the complements of their orbit marks until empty. No probabilistic cutoff.
+
+| smallest pivot | shards | normalized B | prefixes | exact orbit visits | holes |
+|---:|---:|---:|---:|---:|---:|
+|0|1|543260|15160|81328496|0|
+|1|5|2712440|74100|405801140|0|
+|2|25|13169720|357000|1970488613|0|
+|3|125|51426030|1452500|7698470490|0|
+|total|156|67851450|1898760|10156088739|0|
+
+Replay: compile sims/p2_field_cover20.cpp with g++ -O3 -march=native -std=c++17 (AVX-512F/DQ required; assertions enabled). Run with argument 0, or for each smallest pivot p=1,2,3 and every tail t in 0..5^p−1 run with arguments p t. The full 156-shard local calculation was completed 2026-12-08T13:37Z, zero holes. Prefix skip count is zero throughout. All partners and all possible quotient directions are included. Run python3 sims/p2_hilbert_mass20.py 5 for the independent exact geometric mass; no Sage or external packages. The geometric theorem is not a formal Lean theorem. No independent review or external priority claim yet.
+
+Remaining target: all other PGL2/Frobenius generator classes and arbitrary two-chain/sidon pairs. The rational normal forms in section 2 permit an ordinary-function collision sieve independent of the modulus, followed by exact field specialization; this has not yet been exhaustively implemented. The geometric parametrization may allow substantially stronger classification of the partners. No new original problem count.
