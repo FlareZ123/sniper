@@ -334,6 +334,27 @@ def solve(pro,m,j,s,rs,B,ids,ex=(),rounds=3,finite=True,strong=False,orientation
     if strong and not specific_cores(R,base,m,orientation=orientation):
         if repeat:repeat.close()
         return 'collision',0,None
+    # Exact pair exclusions from valid nonnegative integer capacity rows.
+    if strong:
+        for row,b in zip(R.rows,R.rhs):
+            v=[(a,k) for k,a in enumerate(row) if a>0]
+            if not v:continue
+            v.sort(reverse=True)
+            if v[0][0]*2<=b:continue
+            for i,(a,k) in enumerate(v):
+                for c,h in v[i+1:]:
+                    if a+c<=b:break
+                    E[k]&=~(1<<h);E[h]&=~(1<<k)
+        z=[];masks=[]
+        for k in sorted(range(R.n),key=lambda k:(-R.score[k],E[k].bit_count())):
+            for i,mask in enumerate(masks):
+                if not(E[k]&mask):z[i].append(k);masks[i]|=1<<k;break
+            else:z.append([k]);masks.append(1<<k)
+        if sum(max(R.score[k] for k in g) for g in z)<=B:
+            if repeat:repeat.close()
+            return 'color',B,None
+        for g in z:
+            if len(g)>1:R.bound(g,tag='strengthened-color')
     last=None
     for r in range(rounds+1):
         rr,bound,L,red=R.lp();last=(R,E,rr,L,red)

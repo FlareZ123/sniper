@@ -20,6 +20,7 @@ def solve_sub(pro,exe,m,j,s,rs,B,ids,excluded=(),maxnodes=100000,maxtime=3,orien
     original=[enc(w) for w in R.words]
     for w,c in zip(original,R.score):args.extend([w,c])
     for lam,row,rhs in act:args.extend([lam,rhs,*row])
+    for e in E:args.extend((e>>(64*k))&((1<<64)-1) for k in range((R.n+63)//64))
     exe.stdin.write(' '.join(map(str,args))+'\n');exe.stdin.flush();deferred=[]
     while True:
         line=exe.stdout.readline().split();assert line
