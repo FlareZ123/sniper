@@ -23,9 +23,22 @@ theorem n7_merge_cost_le (b c t : Nat)
 -- 6*a*(A-a), which is nonnegative because a is one summand of A.
 theorem n7_charge_term (a A : Nat) (ha : a <= A) :
     (7+A+6*a)*(7+a) <= 7*(7+A)*(a+1) := by
-  have hEq : 7*(7+A)*(a+1) = (7+A+6*a)*(7+a)+6*a*(A-a) := by
-    omega
-  omega
+  have h : 7+a <= 7+A := Nat.add_le_add_left ha 7
+  have hmul : 6*a*(7+a) <= 6*a*(7+A) := Nat.mul_le_mul_left (6*a) h
+  calc
+    (7+A+6*a)*(7+a) = (7+A)*(7+a) + 6*a*(7+a) := by
+      rw [Nat.add_mul]
+    _ <= (7+A)*(7+a) + 6*a*(7+A) := Nat.add_le_add_left hmul _
+    _ = (7+A) * ((7+a) + 6*a) := by
+      rw [Nat.mul_comm (6*a) (7+A), <- Nat.mul_add]
+    _ = (7+A) * (7*(a+1)) := by
+      congr 1
+      omega
+    _ = ((7+A)*7)*(a+1) := by
+      rw [Nat.mul_assoc]
+    _ = (7*(7+A))*(a+1) := by
+      rw [Nat.mul_comm (7+A) 7]
+    _ = 7*(7+A)*(a+1) := rfl
 
 -- The charge lower bound, after multiplying by 7*(7+A), has numerator
 -- d*(7+A)+6*A. Feasible (d,A) satisfy 2<=d, d+A<=24 and 30<=6*d+A.
