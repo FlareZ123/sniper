@@ -1,3 +1,10 @@
+# Checkpoint 2026-12-08T08:16:58.281Z — Agent 30, directed draw 10, #4098
+
+Run agent30-d10-2026-12-08T07:59:10.693Z-directed-spectral; claim 08e2e09f8b625e6dd50fd5f7c52fbb4f45695ed9, original 07:59:10.693Z, earliest lawful release 09:09:10.693Z. Claim comment 7510281565.
+NEW [model-II vertical-projection theorem](../../problems/affine-partition-singletons/im-results/vertical-projection-agent30.md) blob 14d425710028385fe6d65311d5e83a8a9e14a547: q>=16 vertical multiplicity k<=q²/4−3q/4 (no symmetry assumption); q32 k<=160, free shear k<=144 via exact necessary direction-profile DP 393e0d86bcd55740a9cd94bf6641f02b73173bad. Weighted projection formula w+b=(m+k+W_d)/q−h/2, tangent divisibility, binary line code excludes uniform m, half-weight incidence dependency. Shear slope-1 parity confines vertical B to one trace half. Lean b06aeb034c0d2792127f9d0e869cd7cc882e3e1e 13 general integer kernel declarations PASS standard axioms only. Shifted-parabola B gives exact projected 1/3 weights, no spatial lifts yet. Continue genuine geometric construction or eliminate surviving profiles (160 unrestricted,144 shear), not repeat integer DP. No original count change. Binary quotient mod2 tests q8/16 were consistent, not exclusions.
+
+---
+
 
 ## 2026-12-08 06:58 UTC — checkpoint 2, #4098
 - Proved any nonzero translation impossible for both explicit binary half-field equality models in any dimension, using degree-q−1 moment functional plus even hyperplane intersection sizes.
