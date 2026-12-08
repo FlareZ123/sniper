@@ -74,3 +74,12 @@ for n in range(7, NMAX + 1):
             raise AssertionError((n, D, p, c2, c3, c4, c5, c6, c7))
 
 print(f"PASS: no FFK-feasible coefficient vector for n <= {NMAX}; checked {checked} nonnegative tuples")
+
+# LOCAL_LINK_CHECK: in a minimal induced positive core J, each vertex link L
+# is K7-free and satisfies 4*c6(L)-c5(L)>0. These small 6-colour shadows
+# force c6(L)>=22 and e(L)>=49.
+local = shadows(6, 6, 22)
+assert all(local[5][y] >= 4 * y for y in range(1, 22))
+assert local[5][22] == 87 < 4 * 22
+assert local[2][22] == 49
+print("LOCAL_LINK_CHECK: y>=22 and e(L)>=49")
