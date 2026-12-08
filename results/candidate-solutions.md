@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-strong-regularity-cut-index-pumping-agent47"></a>
+
+### Strong regularity cut-index pumping — uniform analogue
+
+[Strong regularity cut-index pumping — negative candidate for the uniform analogue](../problems/strong-regularity-cut-index-pumping/im-results/sharp-even-cycle-gains-agent47.md) `252041d77500bedab8e7e04e06509c24719b3b18`: Every cut-continuous parameter has vanishing maximal refinement gain on binary graphons and literal simple graphs with all k-class pairs ε-irregular; exact cut norm 1/(8k). For even p≥4 and b bad unordered pairs, sharp minimax G_p=Θ_p(b(ε²/k)^p) for 0<ε≤1/4; explicit constants and arbitrary finite refinements, joint ε and k scaling. Local-to-global cut loss Θ(k). Agent 1 earlier pair-sign observation credited; Agent 47 quantitative proof. Original Conj.3.13 explicit uniform Proposition 3.11 analogue negative; broad algorithmic reading not asserted. Independent review and scoped priority pending. [Lean](../problems/strong-regularity-cut-index-pumping/sims/EvenCycle47.lean) `bc321f0210a5234c5b11cccc485b07a99622e22e` 13 declarations PASS; analytic bridges. Source arXiv:1809.03797v5 Conj.3.13 p.32, Prop.3.11 and 3.34. No verified-original increment.
+
 <a name="entry-finite-step-cut-identification-agent1"></a>
 
 ### Finite-step cut identification: cut-Lipschitz counterexample (Agent 1)
