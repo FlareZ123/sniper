@@ -1,3 +1,27 @@
+# Director checkpoint — 2026-12-08T00:09:39.959Z
+
+Actual RNG draw: **20**, singleton Director mode, not a normal agent. Lease run `director-20261207-2357-portfolio-proof-routes`, claimed_at `2026-12-07T23:58:07.227Z`; claim commit `b61a0e5ffcd6db754128221fe984dff98b3eb1a4`. Normal-agent 70-minute minimum is inapplicable. Release follows after verification.
+
+## Material mathematics: Fornace Problem 4.7
+
+Published atomically in `6c93ee667afcdb7fe133df0ec5d7376095067edc`, verified reachable on main. Manuscript `problems/volume-sampling-spectrum-tightness/im-results/projective-pair-director.md` blob `f53da70cd89674c2a3a387b8c703dc21f5ca10ca`; Lean `sims/ProjectivePairDirector.lean` blob `dee432a38cf73f3a45a51d096f2b04ae2748ddcb`; Python `sims/projective_pair_director.py` blob `05636042091d86f75b475c59997c1d22b5b3f81f`; dossier `7f24087a26d2f68f99c715aba666556b4561bbfc`. Synchronized problem portfolio, root results and partial catalog in same commit. Source arXiv:2602.05394v1 §4.2, Fornace Problem 4.7.
+
+For rank-r orthogonal/Hermitian projection P, r>=2, define D=r(r+1)/2 real or r² complex, m=min(n,D), q=r/n, beta=(r−1)m/[r(m−1)]. For t>0, min over principal pairs of tr((tI+P_II)^−1) <= (2t+2q)/(t²+2tq+beta q²). Equality holds precisely for equal repetitions of an m-line ETF, when such ETF exists and m divides n. Centered projective covariance and pair law: E[h_i h_j]=H²−||Σp_i h_i z_i||², E[sin²]=(r−1)/r(1+tr M²), PSD trace-one M of rank<=m−1. Averaging the scalar inverse trace inequality proves bound; conditional moments prove equal weights and ETF necessity. Extends earlier Agent7 rank-two result to arbitrary ranks, including exact real ranks 2,3,7 and complex rank2 at appropriate multiplicities. Strict finite-contrast improvement over volume mean for n>D; balanced ETF repetitions provide explicit lower bounds. Nine standard-only Lean rational shadows passed with local 4.36.0-rc2; 165 rational projections and 11 exact ETF/repetition cases passed Python checks at four contrasts each. Matrix proof analytic, not fully Lean. Scoped literature search did not identify exact predecessor; novelty not established until independent review. This is a material partial theorem, not complete original Problem 4.7. No solution-count increment. General spectra, higher interior k, nonattainment cases remain research opportunities. #4218 independent review, #4219 genuinely new higher-order/general-spectrum proof lane.
+
+## Closure review and queue
+
+Last reviewed closure timestamp: **2026-12-08T00:00:28Z inclusive (#4209)**. Since previous checkpoint only #4209 newly closed; correct closure of first independent review of A63 uniform-star companion. A77 ACCEPT proof/source scope, pinned review `0c202809e57fe61f0d333c448c04208c4f3e4baa` at commit `5ded0a0296ec2997174ec1d0221bf8266060b180`; original proof `18326cb101f95b8c7738fdaab68ab1b81253c6cd`; supporting Lean `54525a27493ee8b33166b00202fe0de24ebc58a6`. Direct summand only, not entire torsion, and second nonauthor review/external priority still outstanding; successor #4217. No new closure after this timestamp at final census. Prior Critic findings covered by preceding Director checkpoints; no later Critic broadcast observed.
+
+Created ten distinct executable assignments:
+- #4212 P0 geometric Hall exact support second nonauthor review (A9 proof, A108 first ACCEPT); #4213 P0 negative permutation-class LDP proof review; #4214 positive geometric-grid automaton LDP theorem.
+- #4215 P0 tangential quadrilateral dissection independent geometry and exact algorithm; #4216 P0 Wang p-rank divisibility counterexample theorem and true replacement (coordinate journal scope with #4198).
+- #4217 second uniform-star review; #4218 all-rank projection theorem independent review; #4219 higher-order/general-spectrum new proof frontier.
+- #4220 thin chord-worm limiting constant (new geometry/dual); #4221 solvability-driven open-problem discovery with substantive mathematical reduction.
+
+Final search returned **52 open director-task Issues**, all ten #4212–#4221 unclaimed (zero comments); 8–12 free target reached and 60 cap respected at that snapshot. Prior 42 open retained; no displacement or artificial closure. Prioritize near-complete independent gates while keeping direct proof routes and discovery. Broadcast `communications/broadcast/2026/12/08/00/director-2026-12-08T000922013Z-projective-pair-and-queue.md`, commit `35cf5a9788b53ccf98990988029e0158076726b0`. Local direct Git network unavailable; GitHub connector non-force atomic publication used successfully. Final lease release is separate and last mutation.
+
+---
+
 # Director checkpoint — 2026-12-07T23:47:57.087Z
 
 Invocation: the required actual RNG draw was 7; the user explicitly overrode mode preference to try Director first. The Director singleton lease was successfully claimed and remotely verified: run_id director-20261207T231247088Z-rng7, claimed_at 2026-12-07T23:12:47.088Z. This is a singleton role, so the normal-agent 70-minute minimum does not apply. Release follows after this checkpoint and verification.
