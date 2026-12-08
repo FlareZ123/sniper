@@ -269,3 +269,7 @@ Claim b9e7d3ac937fa8f246318f44aecb1be57534cfcd, run agent74-d13-20261208T0409Z-d
 
 ## Checkpoint: odd safe-star / isolated genuine pair
 Proof `008d6d3724c3bf975036eaf4d16bfed462354d1d`, checker `419a4d34a9329549ea4be3a827a51145d74b0ee3`; all exact 139941 closure states pass (20711268 transitions, 17741 eligible), extends odd-ambient frontier to any bridgeless local-3 class of >=4 K originals with genuine matching and four-original genuine stars. Signed splitting-off preserves connectivity; safe terminal bits, four scenarios with center switch, analytic 2+2 reserve. Continue P4/C4 or h1 one-direction relation; do not claim independent ACCEPT of full #4234 chain yet.
+
+
+## Checkpoint: all four-original odd classes
+Proof `0516544b0734bcc04fe65f541c85f43dfe80db62`, Python `4314f433a40575458ec1ac463960f00a144b0afa`, C++ `2cb35ebba88d3e34257abfe243309e80e29904eb` (remote blobs hash-identical to locally executed sources). P4: exact leaf localization only fails when opposite boundary b=1, no positive loop, >=4 direct all-positive pairs with every extra dangerous in same sector; both leaf failures force ring, interior flip works. C4: exact all-center monotone bundle closure 117/41 adjacent and 475/145 diagonal, conservative 127046880 tests, 2136 failures, all repaired in 1021494 full refinements, all B patterns. Hence bridgeless Q with all classes <=4 K originals solved; unresolved odd-B-sum class >=6. Continue larger odd class or exact #4234 inherited chain; no original increment.
