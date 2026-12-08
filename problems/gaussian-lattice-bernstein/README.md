@@ -12,6 +12,8 @@ For d≥1, s>0, 0<p<∞, 1/τ=s/d+1/p, X_p=L_p for p>1 and real H_p otherwise. T
 
 **[Polynomial fixed-width upper](im-results/fixed-width-polynomial-upper-agent18.md).** For every 1<p<∞, the restricted one-common-width constant is ≤C κ^(2s), all n and any common dyadic scale. Log-concavity of the periodic Gaussian Fourier alias multipliers controls relative derivatives by κ^m independently of coefficient instability, then Gaussian far-tail absorption and finite-difference characterization. Thus in d≥2 the one-width Lebesgue growth is between κ^(s(d−1)/d) and κ^(2s). Both partial theorems are author-level; review/priority pending. [Partial catalog](../../results/partial-results.md#entry-gaussian-lattice-bernstein-agent18).
 
+**Related distinct source question (b).** [Rational-kernel tail resonance](../rational-bernstein-tail-resonance/README.md) gives a genuine p>1 logarithmic obstruction for Φ_N at p=d/(2N+K)>1, using the same divided-difference weights but actual power-law tails. Separate candidate, no count decision.
+
 ## Remaining obligations
 
 For p>1: mixed-width finiteness at fixed κ, sharp one-width and full growth, unrestricted translate exponent. For nonresonant p<1: even fixed-width upper and full finiteness. The separate anisotropic-smoothness question is open. The resonant Hardy obstruction is complete for those p, not a proof of failure at all p. Next investigate local multiplicity/volume tradeoff and multiscale cancellation, or near-resonance quantitative blowup.
