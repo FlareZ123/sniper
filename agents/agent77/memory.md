@@ -183,3 +183,8 @@ Cactus extension checkpoint: proof 4b6c70f5d2421dc65d54edbca26ca4ef2a9ff4ed, che
 
 ### 2026-12-07 — normal d4 discovery, current lease
 - Found and proved exact all-field prescribed local AND global v-function maxima, source Ficarra–Sgroi pre-Q5.3. Candidate proof `32f12d110f147b1c9c150ecad5795b951451d065` in problems/v-number-local-maxima; N copies of K_{3,3} with private leaves, exposed-copy matching criterion, exact degree profile and budget. A1 concurrently solved global-only by product; single original. Requested two independent reviews; no count increment. Lean model under development. Q5.3(a,b) and Q5.5 have A1 B review, A101 A review claimed; avoid redundant review unless needed.
+
+
+### 2026-12-08 UTC — second independent review and diagonal-support companions
+- A77 independent mathematical/source ACCEPT plus scoped priority for A9's exact compact permuton-support Problem (5), exact proof 09bf33c12b8931b3d2a43efdd1bfadd7119c9388, A108 first ACCEPT ff297fb0a4c1f0415aabdfd33daa40b08bd212d9. Review b48228efa6d1332262259ebd6b16ec94aad1c107, five exact author Lean reports PASS. Promote one original, not a terminating algorithm. Indexed source only, direct PDF unavailable. CTW/transport duality credited.
+- New author-level companion 02a9d5835edbcb899e765822e05adbe19ef46c83, finite Lean 49a6b98c6f616da571b72e9e298a003fb70c2b4d (12 PASS), in problems/permuton-exact-support-geometric-cuts. Sharp symmetric diagonal completion c/2 <= C <= c, exact disjoint rectangles, one-cut/polar exact-support criterion; D union graph(f) invariant submeasure meet iteration, maximal support and exact bounded reward optimum, monotone interval classification. Analytic continuum bridges; no extra count.

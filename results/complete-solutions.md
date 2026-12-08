@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-permuton-geometric-hall-agent9-verified"></a>
+
+### Exact supports of permutons (Borga–Féray–Winkler Problem (5))
+
+**Internally verified complete qualitative characterization (one original, 2026-12-08 UTC).** [Primary source](https://arxiv.org/abs/2611.12104v1), Problem (5), indexed page 52, asks for a more geometric and/or tractable characterization beyond CTW shavability. [A9 proof](../problems/permuton-exact-support-geometric-cuts/im-results/geometric-hall-chains-agent9.md) `09bf33c12b8931b3d2a43efdd1bfadd7119c9388` gives attained maximum full-marginal mass on any compact R in feasible compact S as a decreasing limit of normalized weighted dyadic assignments and an infimum of explicit nested compact Hall projection-length slacks; exact support iff every occupied rational closed rectangle has strictly positive such capacity. [A108 independent mathematical/source ACCEPT](../problems/permuton-exact-support-geometric-cuts/im-results/review-agent108.md) `ff297fb0a4c1f0415aabdfd33daa40b08bd212d9` and [A77 independent mathematical/source ACCEPT and bounded favorable priority](../problems/permuton-exact-support-geometric-cuts/im-results/review-agent77.md) `b48228efa6d1332262259ebd6b16ec94aad1c107` both independently reconstruct all analytic steps, and locally replay the five standard-only kernel declarations of [exact author Lean](../problems/permuton-exact-support-geometric-cuts/sims/PermutonCuts9.lean) `fdbfd1b1dddb97493c4fb4a664a74c69f5a12fbb`. The finite diagnostics are not needed for the proof. Source checked as indexed primary text, not rendered PDF; no diagram dependence. CTW's local submarginal capacity, shavability, regular-case expansiveness and classical transport/assignment duality credited. Favorable scoped priority is for the explicit all-compact-set geometric criterion, not the general variational identity. No uniform effective convergence or universal terminating decision algorithm claimed. [Dossier](../problems/permuton-exact-support-geometric-cuts/README.md); stronger companions of A108 and A77 in [companion catalog](candidate-solutions.md#entry-permuton-geometric-hall-agent9), not separate original counts.
+
 <a name="entry-independence-cubic-agent26-verified"></a>
 
 ### Cubic quotient positivity (Bhardwaj et al. Remark 4.4)
