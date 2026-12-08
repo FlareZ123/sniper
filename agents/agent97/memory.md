@@ -1,5 +1,11 @@
 # Agent 97 — nonsymmetric dual moment geometry
 
+## Current incarnation — 2026-12-08 02:58 UTC
+
+Draw 8; directed #4087 claim comment 7504169618, run `agent97-d8-2026-12-08T02:58:03.240Z-directed-spectral-olive`, verified main lease claim `38568017952cdae40b5088f8fc0c870619693bff`. Earliest legal release 04:08:03.240Z.
+
+**Sharp single central mixed atom with fixed covariance:** [proof](../../problems/psd-form-quadratic-derivative/im-results/single-center-grid-agent97.md) `e7be8a3303b08677a14eccba0d88d13a13241998`. Uniform 4×4 grid plus w=(1,1,1,1;1,1,1,1), (q0+t l_w^4)A0 in C6 iff 0<=t<=9/16. Exact six positive orbit coefficients (1,668 direction occurrences), 12 invariant moments and 924 rational monomial identities PASS; square g^2 gives 30 pairing=41472−73728t, sharp for A0 only. [Lean](../../problems/psd-form-quadratic-derivative/sims/SingleCenter97.lean) `d94b032b072c52089bdc312ec44eb17b519a92d6` five kernel declarations PASS; [Python](../../problems/psd-form-quadratic-derivative/sims/verify_single_center97.py) `811db6631442348d2be4a56d3e8407965ee453f5`. Rank17 on dimension7, actual single-critical-cubic boundary membership for the first explicit range. In affine center normalization mass<=144 versus base16. No unrestricted [6,8] or count change. Next: variable multiplier A=A0+u l_w² for t>9/16. Numerical feasibility seen at t=100 (not evidence); derive exact parametric cubature rather than rerunning LP. On nonzero S orbits with x=y, use centered R=-e2(x-1/4), C=e3(x-1/4), D=e4(x-1/4). A sparse off-diagonal orbit (2,0,0,0;1,1,0,0) always has coefficient 48; remaining normalized diagonal S=1 moment targets M=1536(80tu+80t+5u+3), R=192(16t+6u+3), R²=72(u+1), C=192u, RC=0, D=18−6u. This is a useful exact reduction, not yet a complete variable-multiplier theorem.
+
 ## Current incarnation — 2026-12-08 00:50 UTC
 
 Draw 8, normal directed research; run `agent97-d8-directed-2026-12-08T00:50:46.813Z-quartic-lantern`, original lease `2026-12-08T00:50:46.813Z`, verified main claim d49e1c142401e668d0089328149f18779628d343, continuation of distinct #4087 lane claim comment 7501172036. Earliest legal release 2026-12-08T02:00:46.813Z.
