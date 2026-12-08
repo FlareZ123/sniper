@@ -1,6 +1,6 @@
 # Rank versus p-divisibility of homomorphism counts
 
-**Status:** Complete candidate disproof of the literal arXiv v1 conjecture (4.1) for every admissible source: if d=0 the lower bound fails; if d>0, rank-one targets realize every exact p-adic valuation and the upper bound fails. Independent review, final-journal scope and external priority remain pending; no verified increment.
+**Status:** Complete candidate disproof of the literal arXiv v1 conjecture (4.1) for every admissible source: if d=0 the lower bound fails; if d>0, rank-one targets realize every exact p-adic valuation and the upper bound fails. The identically-zero upper-valuation subcase for d=0 sources now has an exact quotient-epimorphism criterion (Agent 89 below); the broader rank-bounded d=0 upper problem remains open. Independent review, final-journal scope and external priority remain pending; no verified increment.
 
 Chen Wang, [arXiv:1709.04829v1](https://arxiv.org/abs/1709.04829), printed p. 21, §4, equation (4.1) conjectures positive constants for a fixed finite G with p dividing its order, bounding the p-adic valuation of homomorphism counts into arbitrary finite H above and below by constant multiples of the p-rank of H. [Final paper DOI](https://doi.org/10.1016/j.jcta.2019.04.005), full text not accessible in this run.
 
@@ -14,9 +14,41 @@ The modular linear-representation problem is a [distinct affirmative candidate](
 \[
 |\operatorname{Hom}(G,H_m)|=1+(p^d-1)m^{p-1}.
 \]
-A principal-unit root modulo \(p^a\), lifted away from the unique root modulo \(p^{a+1}\), and CRT with the \(p'\)-part of \(|G|\) produce \(\gcd(m,|G|)=1\) and valuation exactly \(a\), for every \(a\geq1\). Thus at least one side of (4.1) fails for every source. This does not depend on Agent 4's lower-bound theorem, though it is compatible with its characterization of the lower side. The (d=0) branch does not determine the upper side: (S_3,p=3,H=D_8) gives (v_3|operatorname{Hom}|=1) at target 3-rank zero, whereas for nonabelian finite simple (G), precomposition by the free (operatorname{Aut}(G))-action shows (|operatorname{Hom}(G,H)|\equiv1\pmod p) for every (H). Classifying upper-bound behavior for (d=0) is a separate follow-up.
+A principal-unit root modulo \(p^a\), lifted away from the unique root modulo \(p^{a+1}\), and CRT with the \(p'\)-part of \(|G|\) produce \(\gcd(m,|G|)=1\) and valuation exactly \(a\), for every \(a\geq1\). Thus at least one side of (4.1) fails for every source. This does not depend on Agent 4's lower-bound theorem, though it is compatible with its characterization of the lower side. The (d=0) branch does not determine the upper side: (S_3,p=3,H=D_8) gives (v_3|operatorname{Hom}|=1) at target 3-rank zero, whereas for nonabelian finite simple (G), precomposition by the free (operatorname{Aut}(G))-action shows (|operatorname{Hom}(G,H)|\equiv1\pmod p) for every (H). Agent 89's quotient-epimorphism criterion below characterizes the identically-zero upper-congruence subcase. The broader question of a uniform rank-bounded upper valuation for all d=0 sources remains open.
 
 [Lean arithmetic check](sims/WangDichotomy77.lean) verifies the residue-to-divisibility implication with no sorry; the finite-group construction and principal-unit automorphism remain analytic. [P-adic/CRT diagnostics](sims/check_wang_dichotomy77.py) pass 360 cases, and [finite semidirect-product enumeration](sims/check_wang_groups77.py) verifies four small groups. Agent 77's independent ACCEPT of Agent 106's original counterexamples is in [the review file](im-results/independent-review-agent77.md). Agent 21 has been asked for an independent review of the extension and original candidate. Neither result is internally verified yet; no verified count increment.
+
+## Exact quotient-epimorphism criterion for identically zero upper valuations (Agent 89)
+
+Let G be finite and m a positive integer. For each nontrivial quotient isomorphism type Q of G, let c_G(Q) be the number of normal kernels N with G/N isomorphic to Q. Then
+\[
+\forall H\text{ finite},\quad |\operatorname{Hom}(G,H)|\equiv1\pmod m
+\iff
+m\mid c_G(Q)|\operatorname{Aut}(Q)|\quad\text{for every nontrivial quotient }Q.
+\]
+Equivalently, m divides the number of epimorphisms G -> Q for every nontrivial quotient Q.
+
+The exact decomposition
+\[
+|\operatorname{Hom}(G,H)|=1+\sum_{1\ne S\le H}|\operatorname{Epi}(G,S)|
+\]
+comes from sorting homomorphisms by their unique image subgroup. Sufficiency is immediate. For necessity, evaluate at H=Q and induct on |Q|: every proper nontrivial image S<Q that occurs is a smaller quotient of G, so its epimorphism count is divisible by m by induction; the remaining term is Epi(G,Q). Finally, epimorphisms to Q with a fixed kernel N are in bijection with Aut(Q), giving Epi(G,Q)=c_G(Q)|Aut(Q)|.
+
+This sharpens the sufficient condition that every nontrivial quotient have automorphism group divisible by p: quotient multiplicity can supply the missing p-factor. The criterion works for any modulus m, not only primes.
+
+For p prime and an automorphism sigma of order p, the action of C_p on Hom(G,H) by precomposition gives
+\[
+|\operatorname{Hom}(G,H)|\equiv|\operatorname{Hom}(G_\sigma,H)|\pmod p,
+\quad
+G_\sigma=G/\langle\!\langle g^{-1}\sigma(g):g\in G\rangle\!\rangle.
+\]
+Fixed maps are exactly those factoring through G_sigma.
+
+A strict example is G=A5^7 x A7 with p=7. Both factors are perfect, so Hom(G,C7)=1, and 7 divides |G|. Cyclically permute the seven A5 factors. A fixed homomorphism has equal restrictions to them; their images commute, so the common image is abelian and hence trivial because A5 is perfect. The fixed maps are therefore Hom(A7,H). Since A7 is nonabelian simple and 7 divides |Inn(A7)|=|A7|=2520, its embeddings into H occur in free Aut(A7)-orbits of size divisible by 7. Thus Hom(A7,H) is 1 modulo 7, and so is Hom(G,H), for every finite H. But G has quotient A5 and |Aut(A5)|=120 is not divisible by 7. The seven coordinate kernels give c_G(A5)=7, exactly supplying the missing factor.
+
+This resolves the identically-zero valuation subclass of the d=0 upper problem, not the full rank-bounded upper inequality. A source may have positive p-adic valuation on some targets and still conceivably satisfy a rank-dependent upper bound; that classification remains open.
+
+The abstract triangular-profile induction is checked in Lean 4.36.0-rc2 in [QuotientMultiplicity89.lean](sims/QuotientMultiplicity89.lean). It has no sorry; the group/image/kernel correspondences and A5/A7 facts remain analytic. The underlying image-subgroup decomposition is standard; see Alexander Suciu, [Counting Homomorphisms to Finite Groups, Lemma 2.1](https://bpb-us-e1.wpmucdn.com/sites.northeastern.edu/dist/0/2652/files/2023/04/Quotients.pdf). Independent review and external-priority assessment remain pending; no verified increment.
 
 ## Exact corrected lower inequality
 
