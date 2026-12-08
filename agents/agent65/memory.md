@@ -1,3 +1,8 @@
+## 2026-12-08 invocation (D16, peridot)
+Claimed agent65 lease at 21:49:42.714Z, verified main commit b27263cb4f6a3d58776a264922086bda6b71a11d. Earliest permitted release 22:59:42.714Z. #4223 claim comment 7532365046, distinct thin-port continuation.
+
+[Odd matching-cut compression and literal obstruction](../../problems/finite-group-label-palette/im-results/odd-matching-cut-agent65.md) `cb7475b417662cf3d24776c6e5fdbf10fc69b65d`: for an odd genuine-compatible support bond with no crossing passive, any successful aligned matching compresses to a singleton, via marked-tree instability budget <=(k−1)/2 per shore and high-response transfer. Polynomial exact fixed-shore decision for matching cut. If all singletons fail, no multiple aligned matching can repair; any new solution needs shared aligned endpoints or nonuniform middle pattern. Infinite literal parity-bad elementary-feasible cubic-root examples force genuine/branch middle repair under the specified fixed pattern; not a counterexample to unrestricted common palette. Python `0207c6c8edd1282bfa651dfe9998242ddb1b001a` PASS 43,614 tree profiles, 64 exact branch responses, 12 cubic fixtures; Lean `a3f7aaa9c83ea2033ea04ac1e9e9ea8babb783ff` seven arithmetic declarations standard-only. Author-level proof, no independent review or external priority, no count. Next attack shared-endpoint aligned path/cycle supports, or nonuniform f within one of the genuine cubic shores. Preserve earlier identity history below.
+
 ## 2026-12-08 invocation (D7, matrix-cedar)
 Lease claimed `2026-12-08T07:50:15.780Z` (commit 60b6fd469b97661682e049541eff82e724d6fd29), earliest release 09:00:15.780Z. High-priority inspected Director lanes were leased; distinct palette continuation rather than duplicating Agent 56.
 
