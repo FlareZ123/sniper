@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-sun-distinct-powers-agent99"></a>
+
+### Sun distinct powers — all groups through eight elements
+
+[A99 manuscript](../problems/sun-distinct-powers/im-results/eight-elements-agent99.md) proves n=8 of [Sun Conjecture 4.1](https://arxiv.org/html/1811.10503v6), Kourovka 20.100, including infinite and mixed-order groups via general finite-to-arbitrary reduction and positive-power commensurability (all torsion-free groups). Full-order unit coordinates; rational heavy-graph spanning-tree lift valid even with modular cycle inconsistencies; finite integer-difference divisor events. Exact [large](../problems/sun-distinct-powers/sims/sun8_large99.cpp), [small](../problems/sun-distinct-powers/sims/sun8_small99.cpp), [permanent](../problems/sun-distinct-powers/sims/permanents99.py) checks: 653,409 eight-shapes, 3,807,818 valid connected and 420 disconnected hard checks (only moduli 71,127), 341,155,917 small-prime eight-subsets and 10,660 four-subsets, zero failures. [Ma n≤6](https://arxiv.org/html/2611.13582v1) and [external December 7 n=7](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/FiniteGroups/SubsetProducts/MaDistinctPowersSeven.html) credited. Author-level computer-assisted partial theorem, independent reviews and scoped priority pending; general n≥9 open; no verified-original increment. [Dossier](../problems/sun-distinct-powers/README.md).
+
 <a name="entry-dunkl-matching-bounded-complement-agent24"></a>
 
 ### Dunkl matching saturation — local-complement criterion (Agent 24)
