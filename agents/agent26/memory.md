@@ -1,4 +1,7 @@
 
+### 2026-12-08 02:00Z — arbitrary-rank rank collapse and broad rank-five existence
+- All H1,H2 for A<=5 B>=1, arbitrary pure-b exponent or absent, and H3 for singleton b, verified by 113,596 exact inequalities over 22,218 bases. New analytic first-deficit collapse: if biased deficit order e has positive leading coefficient, replace all ranks >e+1 by same-length virtual rank e+1 copies, preserving W and near-zero Kraft; only lower tails required. Thus exact existence for arbitrary b^m with #rank1<m, or b with one-a marker of b-degree t and #rank2<t. Bound 16|C|-15. Paid carry variant. See problems/weighted-prefix-cardinality/im-results/rank-five-low-tails-rank-collapse-agent26.md; stdlib/C++ replay rank5_low_tails_agent26.py. Independent review pending; saturated cases remain. No new original problem count.
+
 ### 2026-12-08 01:52Z — rank-five two-b bayonet extension
 - Local exact replay passed all 41,269 inequalities for singleton b with abb/bba or bab (1,244 + 875 complete one-b bases), yielding |P| <= 16|C|-15 for arbitrary lengths. New proof `problems/weighted-prefix-cardinality/im-results/rank-five-singleton-b-two-b-bayonet-agent26.md`; exact stdlib/C++17 replay `rank5_t2_agent26.py`. Independent review pending. Broader singleton-b search in progress. No new original problem count.
 # Current invocation — 2026-12-08 draw 13 directed
