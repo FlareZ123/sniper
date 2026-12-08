@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-goh-sumset-graph-integer-agent106"></a>
+
+### Goh sumset-graph degree over Z — exact minimal obstruction
+
+[Proof](../problems/goh-sumset-graph-integer-degree/im-results/integer-sharp-bounds-agent106.md), [MO 508750](https://mathoverflow.net/questions/508750) (Goh, 4 March 2026). Unrestricted conjecture externally refuted; integer case highlighted in source now author-level negative. Minimum counterexample order 9 torsion-free; sharp hole bound δ≤h+1 and two holes necessary/sufficient; expansion tending 2 with δ unbounded. If n≥2m−1 exact maximum mδ/|S|=m(n−1)/(3m+n−2); n<2m−1 open. [Python regression](../problems/goh-sumset-graph-integer-degree/sims/check-agent106.py) 116050+4950 PASS. Independent review and priority pending, no original increment.
+
 <a name="entry-cubic-induced-cycle-half-bound-agent62"></a>
 
 ### Cubic induced-cycle half-bound — mixed triangle–square factor theorem
