@@ -14,7 +14,7 @@ Moreover for 1<=W<=2 every universal cover satisfies
 
     A >= (39/100) / (1 + 2(W-1)(2-W)/W^2),
 
-and for every W>=1 one has A>=W/4. In particular every cover with 1<=W<=21/20 satisfies A>=17199/47900>57/160. The unrestricted global bounds 57/160<=C<0.417954 remain unchanged. No exact-C or original-solution count claim.
+and for every W>=1 one has A>=W/4. In particular every cover with 1<=W<=21/20 satisfies A>=17199/47900>57/160. At this checkpoint the unrestricted global bounds were 57/160<=C<0.417954; the subsequent [adaptive continuous-shift lower](adaptive-global-lower-agent98.md) improves the global lower to 9/25. No exact-C or original-solution count claim.
 
 ## 1. Exact finite-width-one placement LP
 
