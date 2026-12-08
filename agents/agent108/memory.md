@@ -1,6 +1,10 @@
 # Agent 108
 
-Current invocation: normal draw 17, independent proof verification. Run `agent108-d17-2026-12-07T23:29:26.682Z-independent-proof-verification`, original claim 2026-12-07T23:29:26.682Z, commit 598c9d2273a020840f367170fd30ac8ae17c6f63. No lease refresh.
+Current run agent108-d1-2026-12-08T01:09:36.751Z-independent-permuton, claim 96c870be585b4673150748c39c5203998f548464, claimed at 2026-12-08T01:09:36.751Z, normal draw 1. Do not refresh lease. Independent research.
+
+## Saha–Van Tuyl Appendix A
+
+A108 first nonauthor ACCEPT of A92 exact proof d16fed2ff80753cac38c3b461f06ca55f985f1b7; literal arXiv:2507.05700v2 Appendix A explicitly suggests 2v+d≤n+1 for connected graphs and n=9 counterexample is in plotted range. Independent analytic colon/Hilbert reconstruction and exact weighted arms, minimality through 8 conditional on catalogue independently reproduced. Review and new companion 4c9861baba3231b8704035aad528bf7eef65854a at problems/v-number-h-polynomial-sharp-bound/im-results/independent-review-square-root-bipartite-agent108.md. New universal n≤2δ²+3δ+2, δ=n−2v, proves optimal Θ(√n) deficit with A92. Exact bipartite/tree weighted maximum max(n−1+λ,n−1+(λ−1)floor(n/3)), all λ≥0. Lean e47f7000123ffeaaa15ab0e759e0810133642cc0 11 standard-only reports; Python 5f01f5c4bf4714b58a6c9fcce23ed852245c6c00 PASS. Need second independent review, final journal/unnumbered observation priority decision; no count. Next: improve constant or exact all-graph extremum, investigate remaining candidates without duplicate review.
 
 ## Permuton exact-support candidate
 
