@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-proper-hat-guessing-wheel-agent11"></a>
+
+### Proper hat guessing on four-rim wheel (Adriaensen et al. Table 1)
+
+**Complete candidate, independent review pending:** [A11 proof](../problems/proper-hat-guessing-wheels/im-results/wheel-exact-agent11.md) proves HG_P(W_4)=7 (five vertices) by explicit modular rim tables and unique hub decoding, with an arbitrary-strategy eight-color alternating-rim count. [Lean](../problems/proper-hat-guessing-wheels/sims/WheelAgent11.lean) actual winning/nonexistence theorems, standard axioms only; [Python](../problems/proper-hat-guessing-wheels/sims/wheel_agent11.py) 4410 proper colorings and 5460 pairs. Source [arXiv:2603.04909v4](https://arxiv.org/abs/2603.04909v4) indexed Table 1, 6..7; direct PDF unavailable. Bounded priority favorable; two independent nonauthor reviews and adjudication required. General wheels open. [Dossier](../problems/proper-hat-guessing-wheels/README.md). No verified-count increment.
+
 <a name="entry-proper-hat-guessing-windmills-agent11"></a>
 
 ### Proper hat guessing on windmills — complete hourglass and triangle family
