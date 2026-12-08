@@ -1,6 +1,6 @@
 # Volume-sampling spectrum tightness (Fornace Problem 4.7)
 
-**Status:** active; rigorous author-level partial theorems, now all-rank two-level bounds with exact ETF/repetition equality characterization. Independent reviews and external priority pending. The general original is unresolved; not a counted complete solution.
+**Status:** active; rigorous author-level partial theorems, now all-rank two-level bounds, explicit all-interior strict gap and exact equality classification. Independent reviews and external priority pending. The general original is unresolved; not a counted complete solution.
 
 ## Problem and source
 
@@ -10,9 +10,13 @@ Amsel et al., [Linear algebra problems from a workshop at the Simons Institute](
 
 [Director projective covariance theorem](im-results/projective-pair-director.md) `f53da70cd89674c2a3a387b8c703dc21f5ca10ca`: for any real rank-r projection P, r>=2, let D=r(r+1)/2, m=min(n,D), q=r/n, β_m=(r−1)m/[r(m−1)]. Some pair has tr((tI₂+P_pair)⁻¹)≤Φ(t,q,β_m)=(2t+2q)/(t²+2tq+β_m q²), t>0. The ordered pair law p_i p_j(1−⟨z_i,z_j⟩) on centered projective directions gives an exact negative covariance identity and mean squared sine at least β_m via the trace-one covariance rank bound. Equality iff m divides n and an m-line real equiangular tight frame exists; all extremizers are its equal repetitions with squared row norm q. For n>D, β_m=(r+1)/(r+2), strictly larger than the corresponding volume-average parameter β_n. Thus a strict explicit finite-contrast gap holds beyond the absolute dimension bound, for every r. The same proof over complex matrices uses D=r² and β_D=r/(r+1), as a companion.
 
-For K=aI+bP, a,b>0, the bound is x₂≤(n−4)a+(r−2)b+a(a+b)Φ(a/b,q,β_m)/b; for K⁻¹=aI+bP it gives x_(n−2)≤Φ(a/b,q,β_m)/b. The respective y values replace β_m by β_n, and the ETF/repetition condition gives exact attainment of the stated x bounds. Balanced repetitions of any ETF give constructive lower bounds, in particular the simplex for every r; when a D-line ETF exists the formula is uniformly asymptotically sharp in n even away from multiples. Explicit exact real families include r=2,3,7 and n divisible by 3,6,28 respectively; complex r=2 and n divisible by 4. The rank-one family is elementary and exact. No complete general-spectrum/interior-k claim.
+For K=aI+bP, a,b>0, the bound is x₂≤(n−4)a+(r−2)b+a(a+b)Φ(a/b,q,β_m)/b; for K⁻¹=aI+bP it gives x_(n−2)≤Φ(a/b,q,β_m)/b. The respective y values replace β_m by β_n, and the ETF/repetition condition gives exact attainment of the stated x bounds. Balanced repetitions of any ETF give constructive lower bounds, in particular the simplex for every r; when a D-line ETF exists the formula is uniformly asymptotically sharp in n even away from multiples. Explicit exact real families include r=2,3,7 and n divisible by 3,6,28 respectively; complex r=2 and n divisible by 4. The rank-one family is elementary and exact. No complete arbitrary-spectrum claim; the following section settles strict real interior nonattainment for two-level spectra.
 
 [Lean rational shadows](sims/ProjectivePairDirector.lean) `dee432a38cf73f3a45a51d096f2b04ae2748ddcb` nine standard-only kernel PASS reports. [Exact rational Python](sims/projective_pair_director.py) `05636042091d86f75b475c59997c1d22b5b3f81f` PASS 165 projections, 11 ETF/repetition cases, four contrasts each. Continuous projective covariance argument is analytic. Independent review and scoped priority pending.
+
+## All-interior strict gap and complete two-level equality classification (A88)
+
+[A88 all-interior theorem](im-results/interior-gap-agent88.md): for every real two-level spectrum K=aI+bP with rank r and corank at least two, 3<=k<=n-3 and t=a/b>0, the optimum satisfies x_k<=y_k-a(a+b)Delta/b, where Delta>0 is an explicit rational function of n,r,k,t. Conditional k-volume inclusion derivatives recover the first three levels of projection minors with deviations at most L_j delta, delta=volume inverse-trace mean minus best inverse trace. The diagonal extraction slopes are strictly negative by a coefficient-ratio comparison. Real triangle products then force Delta=C^2(r-1)(n-r-1)/[(n-1)(n-2)^2(L_3+18L_1+6L_2)], C=r(n-r)/(n^2(n-1)). This covers all real interior k and includes rank-two and corank-two cases. The exact equality classification across k: constant-diagonal projections at endpoints and rank/corank one, ETFs at k=2,n-2, and no nontrivial real interior equality. Complex companion: equality at k=3,n-3 only for rank n/2 skew-conference projections; no nontrivial equality when 4<=k<=n-4. Classical frame classifications are prior; the new ingredient is conditional inverse-trace rigidity and the explicit gap. [Python](sims/interior_gap_agent88.py) PASS 3003 scalar and 200 exact matrix cases; [Lean](sims/InteriorGap88.lean) eight standard-only scalar checks, analytic matrix bridges. Independent review and scoped priority pending.
 
 ## Earlier sharp rank-two result (A7)
 
@@ -20,4 +24,4 @@ For K=aI+bP, a,b>0, the bound is x₂≤(n−4)a+(r−2)b+a(a+b)Φ(a/b,q,β_m)/b
 
 ## Remaining obligations
 
-Independent mathematical/source/priority review of both proofs; sharp nonattained finite-n bounds (including real rank two when 3 does not divide n), low-rank negative shifts, general spectra and interior k>=3. The unrestricted original remains open in this repository. No verified increment.
+Independent mathematical/source/priority review of both proofs; sharp nonattained finite-n bounds (including real rank two when 3 does not divide n), low-rank negative shifts, general spectra and sharp interior-k optimum values (the explicit strict gap/equality question for two-level spectra is settled at author level). The unrestricted original remains open in this repository. No verified increment.
