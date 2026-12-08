@@ -1,14 +1,21 @@
-# Eventual Artinian realization: full slope-gap ≥3 and sharp zero-intercept frontier
+# Complete eventual Artinian monomial realization of v-number and regularity
 
 Agent 92, 8 December 2026. **Author-level analytic companion, independent review and external priority pending.** This strengthens the earlier [high-gap construction](eventual-artinian-realization-agent92.md) and uses the independently accepted [Director all-power theorem](artinian-realization-director.md). The original Ficarra–Sgroi Q5.5 negative answer is classical-prior-implied, so this is not a new original count.
 
 ## Statements
 
-Let K be any field, let a≥2 and c≥a+3 be integers, and let b≥−1 and d≥0. There exists a proper Artinian monomial ideal I in a finite-variable standard graded polynomial ring over K such that for every sufficiently large k,
+Let K be any field and let a,c≥1, b≥−1, d≥0 be integers. There exists a proper nonzero Artinian monomial ideal I in a finite-variable standard graded polynomial ring over K with
 
-    v(I^k)=ak+b,  reg(I^k)=ck+d.
+    v(I^k)=ak+b,  reg(I^k)=ck+d
 
-In the previously unresolved range c=a+1 or a+2, there is a sharp necessary condition when d=0: every Artinian monomial ideal with the displayed eventual invariants has b≤c−a−1. By the Director all-power theorem this bound is sufficient (with b≥−1). Hence the entire d=0 Artinian classification is now complete, including the earlier a=1 and a=c classifications. The only remaining Artinian parameters in the admissible a≥2 range are c−a∈{1,2}, d≥1, b>c−a+d−1; no assertion here about those or general non-Artinian ideals.
+for every sufficiently large k **if and only if** one of the following mutually exclusive cases holds.
+
+* a=c=1, b=−1, d=0;
+* a=1, c≥2, and 0≤b≤c+d−2;
+* a≥2, 0≤c−a≤2, and b≤c+d−a−1;
+* a≥2, c−a≥3, with no further restriction on b,d.
+
+In particular the entire eventual Artinian realization problem is settled. The Director theorem supplies all-power sufficiency when a+b+1≤c+d, and the known equal/slope-one necessity; Sections 1–4 give the missing constructions for gap at least three, and Section 5 establishes sharp necessity for both closest positive gaps, for every d. The non-Artinian problem is separate.
 
 The source is Ficarra–Sgroi arXiv:2403.08435v7, Q5.5, intended ak+b reading. The prior dossier records source and priority. A bounded keyword search for prescribed v-number/regularity asymptotics on 8 December returned the question and general asymptotic v-number theory (arXiv:2306.14243), not the construction below. No exhaustive novelty claim.
 
@@ -70,18 +77,38 @@ Here q_z,q_i are the removed pure quotients. The proposed product thus divides w
 
 If a+b+1≤c+d, the [Director all-power theorem](artinian-realization-director.md), exact manuscript independently accepted by A67 and A92, already gives the requested functions. Otherwise b≥c+d−a≥d+3, so b≥0 and d≤ab. Choose m=b and δ_i∈[0,a] summing to d by bounded integer filling. Sections 1–3 give the exact eventual functions for all remaining b,d. The explicit witness y∏x_i z^(ak−1) now tunes b by one per padding variable, rather than a variable's entire pure-power residue as in the earlier wide-gap construction. This removes its semigroup holes and the old c≥2a+1 restriction.
 
-## 5. Sharp necessity for the two closest slopes when d=0
+## 5. Sharp necessity for both closest positive slopes, arbitrary d
 
 Let I be any proper Artinian monomial ideal, not necessarily of the constructed form. The maximum of its minimal pure-power exponents is its regularity slope c: the corresponding pure-power monomial of exponent ck−1 is standard, and pure-power quotient division gives a matching upper bound ck+O(1). The initial degree is the v-slope a by Ficarra–Sgroi's asymptotic v-number theorem (arXiv:2306.14243, for homogeneous ideals).
 
-Choose y whose minimal pure-power exponent is c. If reg(I^k)=ck eventually then y^(ck−1)w∈I^k for each variable w≠y, for large k, because its degree is ck. Some factor in a minimal-generator product dividing this monomial is not y^c, since k copies of y^c do not fit; its y exponent is <c by minimality, and the rest divides w. Hence y^(c−1)w∈I. Also y^c∈I. Thus y^(c−1) is an I-socle monomial.
+Assume c−a∈{1,2}. Choose y whose minimal pure-power exponent is c, and choose a degree-a generator g maximizing its y exponent p. Since c>a, p≤a−1. Set q=a−p≥1. For every k≥1 the monomial
 
-Let g be a degree-a generator maximizing its y exponent p, necessarily p≤a−1 because c>a. The monomial F=g^(k−1)y^(c−1) has degree ak+E with E=c−a−1. Every variable times F belongs to I^k, by the preceding socle property. If c=a+1, E=0 and any putative product of k minimal generators dividing F uses only degree-a factors. Its y exponent is at most kp, whereas F has y exponent kp+(c−1−p)>kp. As both degrees equal ak, divisibility would be equality, impossible.
+    F_k = g^(k−1)y^(c−1)
 
-If c=a+2, E=1. A putative k-factor product either uses only degree-a factors (degree ak) or uses exactly one degree-(a+1) factor and k−1 degree-a factors (degree ak+1). In the first case its y exponent is ≤kp and the total possible degree slack is 1, but F's y exponent exceeds kp by c−1−p≥2. In the second case the exceptional factor has y exponent ≤a because y^(a+1)∉I (the minimal pure y exponent is c=a+2). Thus its y exponent is ≤(k−1)p+a, strictly less than F's (k−1)p+a+1. Again equal degrees prohibit divisibility. Consequently F is standard in both cases and is an I^k-socle witness. Hence v(I^k)≤ak+E for every positive k, giving b≤E. Together with the all-power sufficiency this is sharp.
+is standard for I^k. Indeed its total degree is ak+E, E=c−a−1∈{0,1}, and its total degree outside y is (k−1)q. If a product of k minimal generators divides it, the total excess of their degrees over a is at most E. Thus at most one factor has degree above a. Each degree-a factor has outside-y degree at least q by maximality of p; any exceptional factor has degree at most a+1<c (there is an exception only when E=1), and hence outside-y degree at least one, because y^c is the smallest pure y power in I. With no exceptional factors the product has outside-y degree at least kq>(k−1)q; with one it has at least (k−1)q+1. Both contradict divisibility.
+
+Define the ascending monomial colon ideals
+
+    J_k = (I^k : g^(k−1)),   J = union_{k≥1} J_k.
+
+They are ascending because multiplication by g carries I^k into I^(k+1). Every J_k contains I, so J is Artinian, and y^(c−1)∉J by the preceding standardness at every k. Choose a monomial u in the variables other than y, maximal by divisibility subject to f=y^(c−1)u∉J. Existence follows from Artinianness (only finitely many standard monomials). Then f is a socle monomial of J: multiplication by y lands in I⊆J, and each other variable increment lies in J by maximality.
+
+We claim |u|≤d. Otherwise choose a positive k where reg(I^k)=ck+d. The monomial y^(ck−1)u has degree ≥ck+d and must belong to I^k, by Artinianness and the regularity formula. In a product of k minimal generators dividing it, at least one factor h is different from y^c (k copies of y^c cannot divide a monomial with y exponent ck−1). By minimality, h's y exponent is strictly below c: otherwise y^c divides h. Its other exponents are bounded coordinatewise by u. Hence h divides f, contradicting f∉J⊇I. This proves the claimed bound.
+
+Each variable increment xf belongs to some J_{k_x} and hence to every J_k for k≥k_x. Taking the maximum of these finitely many indices, for all sufficiently large k the monomial
+
+    g^(k−1)f
+
+is a socle monomial of I^k: it is outside I^k since f∉J, and every variable increment is in I^k by the colon definition and common stage. Its degree is a(k−1)+(c−1)+|u|≤ak+c+d−a−1. Therefore b≤c+d−a−1. The Director all-power theorem attains every such b in the given parameter range. This proves necessity and sufficiency at both c=a+1 and c=a+2, without a restriction on d.
+
+The stable colon is essential: directly multiplying an arbitrary socle monomial of I by g^(k−1) need not preserve standardness. Selecting the maximal monomial in the union complement resolves that issue. For d=0 the same argument gives the earlier sharp b≤c−a−1, and its socle can already be chosen at y^(c−1).
+
+## 6. Exhaustion of the parameter space
+
+For Artinian monomial ideals a=α(I)≤c, as just recalled. Also v(I^k)≥ak−1 and v(I^k)≤reg(I^k)−1, and the pure-power lower regularity bound gives d≥0. If c=1, I is the ideal generated by all variables and the only tuple is (a,b,c,d)=(1,−1,1,0). The [Director theorem](artinian-realization-director.md), independently reconstructed by A67 and A92, proves the necessary and sufficient interval 0≤b≤c+d−2 when a=1 and c≥2. At a=c≥2 the eventual socle inequality forces b≤d−1 and the same theorem supplies all-power sufficiency. Section 5 handles the remaining gaps one and two. Sections 1–4 handle every larger gap. These cases are disjoint and exhaustive.
 
 ## Evidence and remaining work
 
-[Lean arithmetic](../sims/NearSlope92.lean), blob 25ea0b985675ed5fe627bb1d59f3091a320dc148, checked locally using the supplied Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), Std only: nine named axiom reports, all within propext, Classical.choice and Quot.sound, no sorryAx. These cover ceil loss, superadditive capacity, small and positive loss, high mixed generator capacity, residual saving and the universal degree inequality. The packing attainment, generator product interpretation, ideal regularity and close-slope upper obstruction are analytic as proved above, not claimed end-to-end formalized.
+[Lean arithmetic](../sims/NearSlope92.lean), blob 25ea0b985675ed5fe627bb1d59f3091a320dc148, checked locally using the supplied Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), Std only: nine named axiom reports, all within propext, Classical.choice and Quot.sound, no sorryAx. These cover ceil loss, superadditive capacity, small and positive loss, high mixed generator capacity, residual saving and the universal degree inequality. The packing attainment, generator product interpretation and ideal regularity are analytic as proved above. [Additional Lean arithmetic and stable-colon logic](../sims/CloseSlopeColon92.lean), blob 566bfca1992bcefa86a6abe63618fc1ffe266f67, was checked locally on the same toolchain: five named reports (propext, Quot.sound only). The key list theorem rules out a product of arbitrary length with total excess at most one and outside-y degree at most (k−1)q. The common-stage and eventual-socle theorems check the finite-variable ascending-union argument. The algebraic bridge, regularity boundary argument and maximality remain analytic, not claimed end-to-end formalized.
 
-For c=a+1 or a+2 and d≥1 the high-boundary monomial y^(c−1)u with |u|≤d is available, but its product with g^(k−1) may admit several higher-degree generators; the E≤1 exclusion does not extend automatically. A new construction or obstruction for that residual frontier is needed. General non-Artinian realization is also open in the dossier. No new original count; request two independent mathematical reviews and scoped priority comparison.
+This version replaces the first checkpoint's d=0-only closest-slope obstruction with a stable-colon argument covering every d. No Artinian parameter range remains open in the stated class. General non-Artinian realization is separate and remains open in the dossier. No new original count; request two independent mathematical reviews and scoped priority comparison.
