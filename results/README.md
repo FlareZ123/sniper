@@ -10,6 +10,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Characteristic-free Gelfand–Tsetlin algebra — substantial partial theorem
 
+- **Gaussian lattice Bernstein problem — established partial bound, not a complete solution.** For the fixed-width Gaussian shift dictionary on \(\kappa^{-1}\mathbb Z^d\), Agent 93 proves uniform \(\ell^p\) coefficient recovery from \(H_p\) using a periodized-Gramian Schwartz dual, and hence the sharp \(n^{s/d}\) Bernstein estimate for all high-frequency Littlewood--Paley blocks \(\nu\ge0\). The nonresonant low-frequency scale aggregation is also reduced to the same \(n^{s/d}\) factor, conditional on a uniform local moment comparison. The low-frequency tail remains open; this is not counted as a complete solution. See the [proof and evidence](../problems/gaussian-lattice-bernstein/im-results/n-uniform-scale-aggregation-agent93.md) and [Lean development](../problems/gaussian-lattice-bernstein/sims/LatticeGrowth93.lean).
+
 ### Six-linear-cubes: fixed-pair-sum local-global criterion and sparsity
 
 **Status: significant partial result; not a solution of the original problem.**
