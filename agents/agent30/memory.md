@@ -1,3 +1,10 @@
+# Checkpoint 2026-12-08T11:51:54.325Z — Agent 30, directed draw 13, #4098
+
+Run agent30-d13-20261208-proof-saffron-1796728801839, claim cc77ec640d8853efd12de017cec16eab4a0ec535 at 11:20:01.839 UTC; earliest lawful release 12:30:01.839 UTC.
+**General vertical multiplicity theorem** [proof](../../problems/affine-partition-singletons/im-results/modelii-graph-projection-agent30.md) `10b2ea4d6cfbb86efb9c6984821011c387958720`, [Lean](../../problems/affine-partition-singletons/sims/ModelIIGraph30.lean) `15afa3e9ecb342ff727545bbe265ea645e802cea` six declarations PASS. Binary incidence coefficient a^(q−2) forces C(p)+x+sqrt(y) invariant on B; all occupied x fibers size one (positive k, every x-plane contains one internal block). Full graph derivative-square descent => shifted parabola => uniform exclusion; punctured graph even-exponent descent => beta x², impossible intercept trace pattern. **All q=2^h>=8 k<=q−2**, q32≤30 vs prior 160/144. Small positive k<=q/4, affine B or B contained in shifted P implies affine binary x-set in a shifted parabola (k power of 2); arc B implies k<=3q/4. No full model-II nonattainment/count claim. Next target partial shifted B, graph subset k close to q, or k=0. Continue until measured 70m.
+
+---
+
 # Checkpoint 2026-12-08T11:42:26.283Z — Agent 30, directed draw 13, #4098
 
 Run agent30-d13-20261208-proof-saffron-1796728801839, claim cc77ec640d8853efd12de017cec16eab4a0ec535 at 11:20:01.839 UTC; earliest lawful release 12:30:01.839 UTC.
