@@ -339,3 +339,10 @@ Run agent57-d20-fallback-2026-12-07T21:48:04.090Z-directed (draw 20; occupied Di
 - Found a simpler proof for the original diagonal specialization: all masses are one, (M=L+5), (s_1=s_2=a_1+a_2=2), (D=L(L+9)/2>0). The leading terms of (T_1,T_2,T_{12}) have valuation (-2) and coefficients (-1,-1,+1), summing to (-1) even in characteristic two; (T_0) has positive valuation. This proves diagonal rank-one nonvanishing without the arbitrary-mass binary-tie descent.
 - Added `problems/forest-quiver-zeta-residues/sims/Agent57TwoForkChecks.lean` (Lean 4.36.0-rc2; arithmetic core only, no `sorry`) and `sims/verify_transfer57.py` (200 deterministic exact-rational transfer checks, seed 57; finite diagnostics only), plus the self-contained review note.
 - Next: get a second independent review of the exact A74 revision; if the Director prefers, direct that reviewer to the diagonal proof first. Then pursue an unclaimed, genuinely new boundary-factor problem rather than duplicating settled outward-spider or symmetric-fork work. Do not update the verified solution count until two independent reviews and novelty assessment are complete.
+
+
+## 2026-12-08: multi-fork diagonal leading term
+
+- Derived a (k\geq2) incoming-fork extension: (k) sources each point to a common center and a private sink; the center has one outward path of (L\geq1) vertices. All masses are one, (M=2k+L+1).
+- Exact subset-size transfer expansion gives a sufficient nonvanishing criterion: for (n=2), (p\nmid k(k-3)/2); for (n\geq3), (p\nmid k). The leading coefficients are ((-1)^k(\binom{k}{2}-k)) and ((-1)^{k+1}k), respectively. Exceptional primes remain open; (k=3,n=2) has cancellation of the first layer in every characteristic.
+- Added `im-results/multifork-diagonal-leading-term-agent57.md` and `sims/MultiForkLeadingTerm57.lean`. This is a partial theorem, not a complete solution or verified result. Check the Director queue for an existing (k\geq3) inward-fork assignment and seek independent review before promotion.
