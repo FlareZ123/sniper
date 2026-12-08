@@ -8,7 +8,7 @@ Let G be a finite connected graph with distinguished root o, with exactly one ro
 
     |V(G)| >= binom(t+2,2) + l - 1.
 
-No K2,3 exclusion is needed for this lower bound. If l=1, equality holds precisely for the cyclic triangular principal interval described below. In particular for graphs with greatest root-order vertex of height t+1 and first failure t, the sharp minimum order is binom(t+2,2), uniquely attained by that rooted graph. All t>=3 occur. The unrestricted common-upper problem when the least common upper height exceeds t+l remains open for t>=6; Section 7 proves exact minima for t<=5.
+No K2,3 exclusion is needed for this lower bound. If l=1, equality holds precisely for the cyclic triangular principal interval described below. In particular for graphs with greatest root-order vertex of height t+1 and first failure t, the sharp minimum order is binom(t+2,2), uniquely attained by that rooted graph. All t>=3 occur. Sections 7--9 prove exact common-upper minima for t<=6; the general excess-height minimum remains open for t>=7.
 
 ## 1. Local ingredients
 
@@ -123,6 +123,22 @@ Indeed choose p<=q and descend from the common lower of the two top predecessors
 
 For p=q>=3, exact equality in (3) is impossible whenever e>=0. In equality, the only available off-path vertices at or above the endpoint height h=l+p are a single spine vertex per height h,...,h(v)-2, and there are no other vertices outside L and the upper paths. The two upper-spine descents along the two paths coincide at each such height. Their vertex W_h is adjacent to both path successors of x,y at height h+1. Consequently W_h has one lower neighbor a also below x and another b also below y, both at height h-1>l. They are distinct, since a common lower of x,y of that height is impossible. The common upper W_h forces a,b to have a common lower of height h-2=l+p-2>l, again contradicting the maximum common-lower height l. Therefore add one to (3) in this balanced regime.
 
-These improvements restrict the next exact common-upper minimum. At t=6 the cyclic triangle has 28 vertices. Any smaller graph with a common upper of a first failing pair must have e=1 by Section 7 and the tight theorem, at most two medians by the unrestricted multiplicity bound, and min(p,q)=1. In fact if min>=2 and max>=4 then (3) gives n>=28; if p=q=3 the strict version of (3) gives n>=28 as well. If min=1, (1) implies l<=3 for a competitor with n<=27. Moreover the descending spine along the shorter endpoint's upper path must terminate at an old median (otherwise the stronger bound (3) applies and already gives n>=29). Thus only the genuinely shallow, excess-one case with exactly two medians, median height 1..3 and order 26 or 27 remains for t=6. No claim is made that these cases exist or are excluded.
+These improvements restrict the next exact common-upper minimum. At t=6 the cyclic triangle has 28 vertices. Any smaller graph with a common upper of a first failing pair must have e=1 by Section 7 and the tight theorem, at most two medians by the unrestricted multiplicity bound, and min(p,q)=1. In fact if min>=2 and max>=4 then (3) gives n>=28; if p=q=3 the strict version of (3) gives n>=28 as well. If min=1, (1) implies l<=3 for a competitor with n<=27. Moreover the descending spine along the shorter endpoint's upper path must terminate at an old median (otherwise the stronger bound (3) applies and already gives n>=29). Thus only the genuinely shallow, excess-one case with exactly two medians, median height 1..3 and order 26 or 27 remains for t=6. Section 9 below excludes every one of these remaining smaller cases.
 
 The same counting improvement replaces min by max in the multiplicity-sensitive upper-spine addition of Section 7 when p,q>=2. All statements here are analytic.
+
+
+## 9. Resolution of distance six and a stronger general bound
+
+The shallow endpoint case left in Section 8 can be resolved by the following dichotomy. This yields the exact distance-six common-upper minimum **28**, without K2,3 exclusion, and the general lower bound
+
+    n >= min{binom(t+2,2), 4t+floor(t/2)+1}             (t>=5).
+
+Proof. If a tight common upper exists for a first failing pair then Section 3 applies. Otherwise choose a first failing pair with common upper v at minimum possible height for that pair, with excess e>=1. If both endpoints have p,q>=2, (3) and its balanced strict version apply. Since l>=1, max(p,q)>=ceil(t/2), these give n>=4t+floor(t/2)+1: for odd t use (3) directly; for even t>=6 either max>=t/2+1 or p=q=t/2>=3, when the strict version adds one.
+
+Suppose p=1,q=t-1. Let x' be a successor of x on its upper path to v. By bipartite parity and triangle inequalities d(x',y) is either t-1 or t+1.
+
+- If d(x',y)=t-1, Section 2's defect propagation proof applies verbatim: its only use of tightness was to establish exactly this distance. It produces a first failing pair x',y' of distance t, median height l, endpoint excesses 2,t-2. The common upper v still works, although the least common upper of the new pair may have smaller height. If that least upper is tight, Section 3 gives n>=binom(t+2,2); otherwise the non-shallow case just proved gives n>=4t+floor(t/2)+1.
+- If d(x',y)=t+1, the maximum common-lower height of x',y is exactly l. Descend the off-upper-path spine along the x-path as in Sections 7--8. Its vertex W at height h(x)=l+1 is adjacent below x'. It cannot be below y, because then x',y would have common lower height l+1. Every earlier spine vertex (higher on this monotone spine) is also not below y. None of the spine vertices at heights h(x),...,h(v)-2 is below x or on either upper path, as before. Thus the full q+e-1 spine count applies even with p=1, proving n>=4t+3e+q+l-4>=5t-1. This is at least 4t+floor(t/2)+1 for t>=5.
+
+This covers every case. At t=6 the lower bound is min{28,28}=28. The cyclic triangle attains 28, so the sharp common-upper and principal-interval minimum is 28. The equality classification for t=6 in the non-tight case is still open; the unique tight equality case remains the cyclic triangle. At t>=7 the new bound leaves a genuine gap to the cyclic upper. No global embedding assumption or K2,3 exclusion was used.

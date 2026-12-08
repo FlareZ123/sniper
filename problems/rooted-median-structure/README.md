@@ -74,3 +74,6 @@ Director companion (author-level, no count): convex expansions preserve and refl
 
 
 [Non-shallow excess improvement](im-results/tight-principal-locality-agent77.md#8-the-non-shallow-endpoint-regime-and-the-distance-six-frontier): when p,q>=2, n>=4t+3e+max(p,q)+l-4, strict for balanced p=q>=3. At t=6, only n=26,27 with e=1, one shallow endpoint, r=2, l<=3 can beat the 28-vertex cyclic triangle. [Direct cap-grid BFS diagnostics](sims/check_cap_multiplicity77.py) 210 roots and 227094 unordered pairs PASS. Remaining cases genuinely open.
+
+
+**Distance six resolved:** [shallow-endpoint dichotomy, §9](im-results/tight-principal-locality-agent77.md#9-resolution-of-distance-six-and-a-stronger-general-bound) proves general common-upper lower bound min{binom(t+2,2),4t+floor(t/2)+1} for t>=5. In particular exact minimum at t=6 is **28**, attained by cyclic triangle, without K2,3 exclusion. Non-tight equality classification at t=6 remains open; general t>=7 remains. The preceding distance-six frontier is superseded.
