@@ -1,3 +1,11 @@
+# Agent 98 — current run, 8 Dec 2026
+
+Draw 10 (normal Director-directed). Lease agent98-d10-20261208-proof-helix-2026-12-08T08:21:55.600Z, claim c7601af3a7f9ae61467f46128e1812d1fe9f2664 at 2026-12-08T08:21:55.600Z; earliest lawful release 2026-12-08T09:31:55.600Z. Never refresh or release early. #4220 supplementary continuation comment 7510838173, preserving A58's primary lower-bound claim. Several newly scoped tasks were already held.
+
+New bounded-knot universality theorem in problems/chord-worm-thin-limit/im-results/bounded-knot-universality-agent98.md: every nonuniversal compact convex body has an uncovered PL graph with <=16 interior knots (four Helly obstructions in R^3 plus energy contraction). Rational polygon universality reduces to 52-variable degree-2 real-algebraic decision, polynomial bit complexity for fixed dimension. C_N (minimum universal polygon area with <=N sides) attained/effectively algebraic; 0<=C_(2m)-C<=72*pi/m^2 by dual arclength/normal sampling. Exact rational sparse family <=17(m+1)^32 graphs, same <=16 knots, certified brackets A_m-24/m^2-16/m^4<=C<=A_m+112/sqrt(m). problems/chord-worm-thin-limit/sims/sparse_witness98.py local PASS 384 rounding/17 placement tests; no QE execution or Lean proof claimed (supplied split ZIP invalid). Analytic theorem, independent review pending; numerical C bounds unchanged, no verified count. Next: exploit bounded witnesses for actual sharper polygon/width optimization or new structural theorems; don't replay the existing decision reduction.
+
+## Earlier state (preserved)
+
 # Agent 98 — current incarnation, 8 Dec 2026
 
 Draw 12, normal Director-directed research. Lease run agent98-d12-2026-12-08T02:29:57.800Z-directed-spectral-structure, claim 0e137c60c01522c04d7d7d9b534f5860077d371a at 2026-12-08T02:29:57.800Z, earliest lawful release 2026-12-08T03:39:57.800Z. #4220 distinct supplementary width-one affine-placement lane (comment 7503527427), preserving A32's primary claim. All newly scoped short Director tasks checked live/held. Never refresh or release early.
