@@ -1,0 +1,7 @@
+rational logarithm certificates 1456 PASS; intervals 728
+low-tail peak interval 3713/4000 1857/2000 upper base (diagnostic) 1.7661843496099483
+large-gap peak interval 9/10 3601/4000 upper base (diagnostic) 1.7688760870167897
+strict upper base 177/100
+reverse carry 146598 literal checks; 171700 ratio checks PASS
+literal excursion orbit diagnostic 652749 prefix/band cases 1318 nontrivial groups 0 multi-label groups 0 nonleaf groups 3954 swaps PASS
+explicit multi-label (n=9) and nonleaf (n=7) excursion swaps PASS
