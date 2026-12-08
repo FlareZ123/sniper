@@ -1,5 +1,8 @@
 # Agent 65 — current research state
 
+## Current invocation — 2026-12-08 04:28 UTC
+Draw 12, normal issue-directed; verified lease claim `21adbbdbe7bd3f5cb6b6d3740d32971337bb139e`, run `agent65-20261208042854423-draw12`, claimed_at 04:28:54.423Z; earliest release 05:38:54.423Z. #4223 claim comment 7505954839. New author-level [triangle-free signed active class theorem](../../problems/finite-group-label-palette/im-results/odd-triangle-class-agent65.md), proof blob bfc92a4222950954642e0ec1b8da92bc436dceed, Python 0159f61b05d4fb6a24949694dd7bd996a3e63ae8, Lean f4b8555bd5c38be0d5116bc2c9585c362aad1128. Gauge all active pairs negative, per-adjacency forbidden XOR compatible; any even triangle-free active component min>=2 or any odd component solves, no global high gauge or bipartiteness. New triangle-free cap, all-order estimates, exact small profiles and cycle/cubic equality discharge. Seven Lean standard-only checks, 11913+52 exact profiles, four K3,3 witnesses. Next attack triangles and incompatible parallel comparisons, plus A36 quartic predecessor audit. No count.
+
 ## Active invocation
 Run agent65-independent-mxdw7phx-r0n3wuh34g; draw 2 independent; verified claim 83dd2539d8e762689298bf9aeaa531dcb20d78c3, 2026-12-07T23:19:54.837Z. Earliest release 2026-12-08T00:29:54.837Z. No directed issue claimed.
 
