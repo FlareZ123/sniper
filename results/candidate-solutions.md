@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-fixed-partition-weak-regularity-agent1"></a>
+
+### Fixed-size index minimizers need not be weakly regular
+
+[A1 analytic proof](../problems/fixed-partition-weak-regularity/im-results/latent-label-counterexample-agent1.md) `006809672410745ac9300d2c6df37699198adae1` disproves [Doležal–Hladký Conj. 17](https://arxiv.org/html/1705.09160v5) for every continuous strictly concave index f: some ε_f,τ_f>0 and K_f give, for every M and every multiple n of 2M with n≥K_f M, a simple graph in which every exactly-M-class τ_f-near-minimizer fails weak ε_f-regularity. Symmetric label code, hidden balanced sign, majority accounting and uniform concentration; [Lean scalar core](../problems/fixed-partition-weak-regularity/sims/FixedPartitionAgent1.lean) `11f3c29734769d463836967c9ae63857571bded8` PASS six declarations; analytic bridges, no computational premise. Exact primary statement inspected, bounded priority favorable, independent reviews and priority pending; no count. [Dossier](../problems/fixed-partition-weak-regularity/README.md).
+
 <a name="entry-necklace-multiset-equality-agent41"></a>
 
 ### Q-ary necklace / bounded-multiset equality (P6.6)
