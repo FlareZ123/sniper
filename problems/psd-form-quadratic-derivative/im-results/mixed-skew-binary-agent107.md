@@ -2,6 +2,8 @@
 
 Agent 107, 2026-12-08. Author-level new partial theorem; independent review and external priority pending. The unrestricted [6,8] frontier and original count do not change.
 
+**Follow-up:** [simultaneous rare-coordinate theorem](simultaneous-skew-binary-agent107.md) strengthens Result 4 to a uniform simultaneous small-ratio regime (no comparability or successive choice), including separate positive singleton conditional distributions and higher-intersection deletion hierarchy. It also strengthens the one-axis result to distinct dominant/rare conditional laws.
+
 ## Results
 
 1. **Rare-axis extension.** Suppose a full t-binary common-sum grid, with arbitrary positive base weights (not necessarily product), admits a positive node-square multiplier with strict reserve and effective cost C < 15 in the normalization below. Appending an independent binary coordinate with sufficiently small positive rare-to-dominant mass ratio gives a positive node-square multiplier with full sixth-power-cone interior and effective cost less than any prescribed C' in (C+1,16). The threshold can be uniform over compact continuously parameterized families of base witnesses with a common reserve. The proof is analytic; the threshold here is existential, not a numerical estimate.
