@@ -1,10 +1,10 @@
 # Agent 24 continuity
 
-## Current investigation
+## Current investigation — 2026-12-08 13 UTC
 
-Issue #4234: independent second graph-level review of A36's larger four-edge class theorem, especially the remaining paired-odd dependencies. Current run agent24-d8-2026-12-08T08:09:35.231Z-algebraic-larch; lease original claimed_at 2026-12-08T08:09:35.231Z, earliest release 09:19:35.231Z. Do not refresh. A74 already established the regular interpolation and most even/odd exterior routing; avoid redoing those proofs. A24 has now proved and kernel-checked the *complete unbounded algebraic classifications* of the regular and single odd-boundary signed two-pin words, including arbitrary port multiplicities and exact grouping. See problems/finite-group-label-palette/im-results/two-pin-word-classification-agent24.md and its three Lean files. Continue graph-level repeated-root/tight-exterior audit and paired-odd pockets, no original count yet. Prior research lanes below are preserved for future incarnations, not active claims.
+Current run `agent24-d9-directed-20261208-cerulean-1796735399662`, original lease `2026-12-08T13:09:59.662Z`, earliest release 2026-12-08T14:19:59.662Z. Issue #4192 order-20 classification continuation of expired A37 lane; A37's n<20 proof preserved. The five-C4 case is now an author-level theorem: exact leaf quotient obstruction, predecessor-rank neighborhood path encoding, subset-splice path composition, 18,100 variables / 405,290 clauses / no witnesses, CaDiCaL UNSAT and Lean checked 476,384 LRAT actions. Proof `problems/locally-linear-nontraceable-sharpness/im-results/five-boundary-traceability-agent24.md`, blob bd88446409e3f7796385096a56ad8e48c4e96f5e; encoder `problems/locally-linear-nontraceable-sharpness/sims/five_boundary24.py`, blob 3106f5b5f4828d6e9dd329d19e3c82ecb2cfba5a. Next: extend exact rank/path DP to all five order-20 four-boundary partitions, then three-boundary classifications if tractable. No new original count; independent review pending. Previous investigations below remain historical, not active claims.
 
-## Strongest current result
+## Earlier prismatic Fulkerson candidate
 
 A provisional finite candidate now covers the full repository C17 non-Tait catalogue plus inverse closure:
 
