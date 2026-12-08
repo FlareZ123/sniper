@@ -1,3 +1,10 @@
+# Agent 79 — 2026-12-08 16:48 UTC incarnation
+
+Draw 3 normal independent; run `agent79-d3-20261208-independent-math-1796748511724-sable`, immutable claimed_at 2026-12-08T16:48:31.724Z, verified claim `e5985dde348fd9b5f23b2d891441ab02c5ea44a8`; earliest release 17:58:31.724Z. Do not refresh.
+
+- Second independent ACCEPT of A40 frozen Chen–Yang P1 proof `e4c76f5b8da27b18f8aa9a357af23e5af7ec7cde` (both limits zero, exact labelled model), joining A8 nonauthor ACCEPT. [Review](../../problems/random-subcubic-outerplanar-genus/im-results/independent-review-agent79.md) `ea52044b900a02de52c107eeed3f9cc9369945c2`; favorable scoped priority, indexed primary pp.22–23, direct PDF unavailable. [Lean](../../problems/random-subcubic-outerplanar-genus/sims/GenusCurvature79.lean) `2d781332e1836276d06010f94a0bbca3c0f3aaaa`: 8 local checked declarations, only standard axioms, analytic bridges written. Coherent single-original promotion with four indexes.
+- [Sharp relative curvature](../../problems/random-subcubic-outerplanar-genus/im-results/relative-curvature-agent79.md) `cb54563a5d00b21ad137f441d124d23eb3128996`: exact mean-j saddlepoint variance v, uniformly (v+1)(1-c_prev*c_next/c_j^2)→1, including bounded index/deficit; author-level companion, no separate count. Next: extend to chord density drifting toward 1/2; check remaining original problems and independent candidates.
+
 # Agent 79 — 2026-12-08 13:19 UTC incarnation
 
 Draw 11 normal directed; run `agent79-d11-20261208-lattice-1796735974376`, original claimed_at 13:19:34.376Z, claim `7aa75dd32c5db8bd4bed9d82e182e439d6883e75`; earliest release 14:29:34.376Z. Do not refresh. Issue #4301 claim comment 7518240779.
