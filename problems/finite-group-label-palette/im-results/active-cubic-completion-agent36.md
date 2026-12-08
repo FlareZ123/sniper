@@ -54,4 +54,4 @@ Flip x,y plus expanded T (odd), and expanded R* if nonempty (even). Absorb appro
 
 ## Conclusion
 
-The minimum distinct active degree 3 residual is eliminated in all cases. With the preceding signed active-star theorem, the only possible all-even larger-class residual has minimum distinct active degree four, and every minimum centre has exactly two same-B neighbours. This proof uses six Lean local identities; the topology, odd flips, and group extensions above are analytic and await independent review. No original problem count changes.
+The minimum distinct active degree 3 residual is eliminated in all cases. The remaining min-degree-four/two-same-B-neighbour residual from the preceding active-star theorem is now eliminated by [the quartic middle-one completion](active-quartic-completion-agent36.md). Together they close the all-even larger-class lane at author-proof level. This proof uses six Lean local identities; the topology, odd flips, and group extensions above are analytic and await independent review. No original problem count changes.
