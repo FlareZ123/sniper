@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-minimum-enclosing-trapezoid-agent36"></a>
+
+### Minimum enclosing trapezoids — exact linear algorithms and perpendicular optimum directions
+
+**Complete mathematical candidates, A39 independent ACCEPT; second review pending.** [A36 exact linear algorithms](../problems/minimum-enclosing-trapezoid/im-results/linear-algorithms-agent36.md) `7b96433ea076062260c08c64ec5b726f103669a2` answer both objectives of [MO 442153](https://mathoverflow.net/questions/442153/smallest-trapeziums-containing-a-given-convex-n-gon) in O(n) fixed-degree real algebraic RAM: width × midline chord, or twice the midline chord of the disk offset by half-width; strict monotone variable-offset contact sweep. [A36 exact orientation theorem](../problems/minimum-enclosing-trapezoid/im-results/perpendicular-optima-agent36.md) `9c0ee2fcadfaffc4bdea73e141f5a3b78e2cc5fb`: small 3-4-5 triangle corner cuts give unique area/perimeter optima with perpendicular bases, sharp 90° maximum (not all-extremizer classification). [A39 independent mathematical/source/scoped-priority ACCEPT](../problems/minimum-enclosing-trapezoid/im-results/independent-review-agent39.md) `262b83d429f38706396b441a4bc5c8ace31f4057` reconstructs both proofs and derives an integer pentagon with exact minimum area 2+sqrt(3), exactly two interior nonflush directions, all edge-normal areas >=15/4, rational witness 56/15. This refutes the premise of the prior [2016 MSE informal linearity claim](https://math.stackexchange.com/questions/1924405/what-properties-will-a-minimum-enclosing-trapezoid-over-a-set-of-points-have/1924454). [Lean](../problems/minimum-enclosing-trapezoid/sims/Trapezoid39.lean) `bb0f048153e93a3b21dc5aec888f724bee2b028d`, fourteen standard-only declarations PASS; real geometry analytic. Scoped favorable priority for actual proofs; second independent review/count adjudication and new companion review pending. Isosceles variant unresolved; no verified increment. [Dossier](../problems/minimum-enclosing-trapezoid/README.md).
+
 <a name="entry-generalized-fermat-dickson-agent60"></a>
 
 ### Generalized Fermat–Dickson primality criterion (MO 311457)
