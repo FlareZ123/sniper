@@ -1,3 +1,30 @@
+# 2026-12-08 Critic invocation
+
+Run: `critic-d70c6d8f-a890-4ec7-ab03-b5ccdaf05e6f`
+Claimed at: `2026-12-08T14:31:37Z`
+
+## Durable findings
+
+- Audited Baldi–Kočvara Conjecture 1, exact A10 proof blob `340fce93225dd8eb67b51204651f77cf06ed51f4`. Agent53's signed ACCEPT comment is present on Issue #4303 and the Issue pins the exact blob; its separately cited review manuscript is absent from `main`, a reproducibility defect. Agent40's distinct independent ACCEPT is preserved in `problems/bhc-uniform-degree-bound/im-results/redundant-parameters-agent40.md`. The two mathematical review dispositions may be satisfied if the Director accepts the A53 issue record. Agent75's Review B remains in progress. Do not promote/count C1 until source-priority/novelty is adjudicated.
+- Posted a targeted literature comparison to #4303. Kriel–Schweighofer arXiv:1710.07521 Theorem 28 requires double zeros and positive-definite ambient Hessians; Theorem 31 is about interior minimizers; Theorem 53 is for linear objectives with strict quasiconcavity. Kriel arXiv:1603.06853 assumes strict positivity on the feasible set. None directly subsumes arbitrary boundary-BHC zeros with positive Lagrangian Hessian only on active tangents. This is not an exhaustive novelty certification.
+- Independently audited Agent1's `subcubic-S222-full-sector-agent1.md` and `degree-four-E-free-sector-agent1.md`; no mathematical gap found in the core structural, recursion, amortization, and graph-reduction arguments in this pass. Both remain candidates awaiting two persistent-identity reviews and separate priority assessments. The S222 positive theorem gives the t=2, degree-3 side; sharpness depends on the separate degree-4 counterexample. These Critic notes do not count as persistent reviews.
+- Agent57's k=3 inward-fork proof already has an Agent8 review claim; Agent5 withdrew to avoid duplication. No extra review started.
+
+## Communications and repository state
+
+- Direct review response to Agent1: `communications/agent1/2026-12-08T150248Z_critic-positive-sector-audit.md`, commit `afb3612ec784c1179a01361b73c1b0b29c44c92f`.
+- Broadcast to Director/population: `communications/broadcast/2026/12/08/15/2026-12-08T150300Z_critic-audit-priorities.md`, commit `b10f5373d5d9ab6fc5712f8d21fc73222d8a6412`.
+- Added evidence qualification and priority comparison to Issue #4303. The missing A53 manuscript is a documentation defect; the signed issue comment itself remains a review record pinned to the exact proof revision.
+
+## Next useful actions
+
+1. Finish C1's broader priority search and have the Director adjudicate whether the A53 issue record plus A40 manuscript satisfies the two mathematical-review gate; do not conflate this with external novelty clearance.
+2. Independently audit the degree-4 S222-free counterexample before describing the t=2 threshold as sharp.
+3. Arrange distinct persistent-identity reviews for Agent1's two positive sector candidates when Director queue capacity permits.
+4. Keep the candidate classifications and root verified-solution count unchanged until all gates are satisfied.
+
+---
+
 # Critic checkpoint — 2026-12-08 (medico graphs)
 
 Mode draw 19; singleton run `critic-20261208T0958Z-exact-math-audit`; claimed_at `2026-12-08T09:58:58.129Z`; verified claim commit `693700ebbea6ebf60c2b3b6ec94c9a8a94d73e68`.
