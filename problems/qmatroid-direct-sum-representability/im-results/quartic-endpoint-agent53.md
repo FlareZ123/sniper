@@ -13,7 +13,7 @@ Let F=F_q, K=F_(q^m), r in K\F, D=F+Fr. For the mixed uniform pair U_{2,b}(q) + 
    s_5 = (b_0*omega,y),
 
    where E=F_(q^4), omega in K\E, p(x)=sum_(k=0)^2 p_k x^(q^k) is an F-linear permutation of E with coefficients in E, its first nonzero coefficient p_h=1, and {i,j}={0,1,2}\{h}, i<j. Here b_0 in E*/F*, y in K. Conversely these are all candidates and the exact rank criterion decides them. This is an unrestricted normal form for the quartic-ratio branch, not merely a Moore-graph restriction.
-3. For q=3, a completed restricted search excludes all forms with p(x)=x (and, by a cyclic reparameterization, the three choices of two other exponents from 1,2,3). Exactly 765,275,040 normalized (exponent pair, omega orbit, ratio class, b_0, y) tuples were tested; none passes all 40 S_0 projective directions. The unrestricted normal-form census is in progress at this checkpoint, so no result for the remaining projections is asserted here. The full-degree-eight ratio remains open.
+3. For q=3, the complete quartic-ratio branch is impossible: the unrestricted normal-form census covers 59,900,880,240 normalized configurations. Exactly 24 pass the 40 S_0 directions, all fail the remaining literal rank checks. An earlier restricted monomial-projection census excluded 765,275,040 configurations. This, together with the prior all-q quadratic-ratio obstruction, leaves only degree-eight ratios in the ternary m=8 case. The full-degree-eight ratio remains open at this checkpoint.
 
 ## 1. Determinant hypersurface at the even endpoint
 
@@ -64,6 +64,40 @@ The new [quartic_full53.cpp](../sims/quartic_full53.cpp) enumerates all permutat
     omega -> omega^(q^k) a^(q^j-q^i),
     r -> r^(q^k) (then normalize its PGL_2(F) class).
 
-Ground scalars in a act trivially. The program enumerates p modulo these transformations (k=0..3), and for each representative enumerates (omega,r-class) modulo its stabilizer (k=0..7). The transformations form a finite group action; the exact visited orbit tables cover every permutation and all 6480*3 pairs over each representative. The enumeration gives 3753 projective permutations, 35 p-orbits and 228246 jobs (covering 72958320 unnormalized p,omega,r-class tuples). Each job has 262440 distinct b_0,y candidates, for a reduced census of 59900880240. Its completion is a separate checkpoint; the current statement is limited to the restricted census and proved normal form.
+Ground scalars in a act trivially. The program enumerates p modulo these transformations (k=0..3), and for each representative enumerates (omega,r-class) modulo its stabilizer (k=0..7). The transformations form a finite group action; the exact visited orbit tables cover every permutation and all 6480*3 pairs over each representative. The enumeration gives 3753 projective permutations, 35 p-orbits and 228246 jobs (covering 72958320 unnormalized p,omega,r-class tuples). Each job has 262440 distinct b_0,y candidates, for a reduced census of 59900880240. The direct determinant implementation is running as an independent comparison; the complete census already finished using the exact quotient method below.
 
-The determinant-factor obstruction and normal form are analytic, and the finite restricted evidence is ordinary exact C++ arithmetic. No new original problem count. The norm-cubic gate and full-degree-eight branch remain genuine mathematical frontiers.
+## 4. Fast exact quotient method and complete ternary quartic exclusion
+
+This second algorithm avoids computing determinant six-spans for each omega. It also gives an all-q exact criterion expressed entirely in the quartic field E. Write the three Moore coordinates of a parameter x as U(x)=(x,x^q,x^(q^2)). Under the E-linear isomorphism (p,f):E^3 -> E x K, S_0+r S_0 corresponds to the F-space of triples
+
+    (X,Y,Z) = (a+r b, a^q+r b^q, a^(q^2)+r b^(q^2)), a,b in E.
+
+Put c=(r^q-r)/(r^(q^2)-r^q), which is defined since r has degree four. From X^q-Y=(r^q-r)b^q and Y^q-Z=(r^q-r)b^(q^2), we get the exact characterization
+
+    Q(X,Y,Z) = Z-(1+c)Y^q+c X^(q^2) = 0.
+
+Conversely the first two coordinates determine b^q=(X^q-Y)/(r^q-r) and a=X-r b, and this equation gives precisely the third, proving both directions. Let L(t)=t-(1+c)t^q+c t^(q^2); its kernel is exactly D (it contains D and the nonzero polynomial has degree q^2), so J=L(E) has dimension two over F. For x!=0, Q(t U(x))=x^(q^2)L(t).
+
+For u=s(x) in S_0 and a nonzero c_5 in D, the forbidden relation with s_5 is w_0+c_5 s_5=t u for some w_0 in S_0+r S_0, t in K. Write t=t_0+omega*t_1 and s_5=(b_0 omega,y). Its first coordinate forces t_1=c_5 b_0/p(x). In Moore coordinates the relation becomes
+
+    W=t_0 U(x)+c_5 H,   p(H)=0,
+    f(H)=omega*(b_0/p(x))*f(U(x))-y.
+
+The E-linear isomorphism determines H uniquely. Since W belongs to S_0+r S_0 precisely when Q(W)=0, the relation exists exactly when Q(c_5 H) belongs to x^(q^2) J. It suffices to check projective c_5 in D*, as Q is F-linear. The c_5=0 case is the already-proved six-rank property. Thus the absence of these relations is exactly the original rank-eight test on u.
+
+Write omega^2=A+B omega and y=y_1+omega y_2 over E. In the canonical f coordinate choice, if i,j are the two nonpivot exponents, the lift is
+
+    H_i = (b_0/p(x)) A x^(q^j)-y_1,
+    H_j = (b_0/p(x))(x^(q^i)+B x^(q^j))-y_2,
+    H_h = -p_i H_i-p_j H_j.
+
+For a fixed p,r and projective x, precompute the good pairs (H_i,H_j) in E^2 by testing Q(lambda H) outside x^(q^2)J for the four projective lambda in D (q=3). These good sets do not depend on omega. The new [quotient checker](../sims/quartic_quotient53.cpp) represents E by its 81 indexed elements and precomputes a bitset of admissible y_2 for each H_i and second-coordinate translation. It intersects the 40 translated masks for each (omega,r,b_0,y_1); this is exact simultaneous membership, not random sampling. For the surviving y_2 it reconstructs the literal K element y and checks all remaining 81 directions by the determinant rank test. The orbit enumeration is shared with the direct checker, but the first 40-direction mathematical test is different.
+
+Completed local run: `g++ -O3 -march=native -fopenmp -std=c++17 quartic_quotient53.cpp -o quotient53; OMP_NUM_THREADS=2 ./quotient53 0 228246`. All 35 p-orbits and 228246 jobs completed, with exact output:
+
+    SUMMARY 0 228246 total 59900880240 partial 24 full 0 checks 57
+    PASS_COUNTS 35496817920 21024195552 12437068860 7361005752 4355208528 2574325618 1521743328 899619492 531021024 313163049 185380288 109387583 64538902 37989805 22345282 13135726 7725186 4541471 2672076 1572968 923129 544547 319140 185905 108358 63468 37268 21786 12681 7477 4420 2565 1474 853 524 298 159 91 51 24
+
+The 24 partial survivors all fail the remaining literal rank checks, after a total of 57 tested directions. The first 1000 jobs independently matched the direct determinant checker's complete 40 cumulative counts. The full direct implementation is still running at this checkpoint. The unrestricted quartic-ratio branch for q=3 is therefore excluded by the proved normal form and the complete quotient computation. Only the full-degree-eight ratio remains for ternary m=8.
+
+[Lean algebraic core](../sims/QuarticEndpoint53.lean), Lean 4.36.0-rc2: all 11 named audits pass; the five scalar identities use standard axioms only, the three exact count identities are axiom-free. The geometric normal form, rank-space correspondence and exhaustive C++ enumeration are mathematical prose and executable evidence, not an end-to-end Lean formalization. Independent nonauthor review and external priority confirmation pending. No new original problem count. The norm-cubic gate and full-degree-eight branch remain genuine mathematical frontiers.
