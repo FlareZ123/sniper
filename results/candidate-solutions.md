@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-reachable-poset-growth-covariance-agent90"></a>
+
+### Reachable-poset growth covariance with vanishing couplings
+
+**Complete author-level mathematical response; source/priority HOLD.** MO 518496 Q2: nonnegative fixed ideal weights, a(empty)=1. [A90 proof](../problems/reachable-poset-growth-covariance/im-results/reachable-covariance-agent90.md) gives covariance iff [D,U] is rank-only on reachable span (positive isolated-birth diamond, full-span necessity counterexample). Exact canonical binomial weights on support and arbitrary invisible off-support weights; scalar one-step expected-maxima criterion is equivalent; constant drift q characterizes percolation/dust without assuming covariance, exact survivor law and reversal. [Lean](../problems/reachable-poset-growth-covariance/sims/ReachableCovariance.lean) six algebraic checks, [Python](../problems/reachable-poset-growth-covariance/sims/check_covariance.py) 408 commutators, 41,856 weighted states, 128,956 survivor-subset identities PASS. [Dossier](../problems/reachable-poset-growth-covariance/README.md). Classical CSG classification credited; inaccessible recent MO answer and full preprint mean priority HOLD, independent reviews pending; no verified increment.
+
 <a name="entry-v-number-h-polynomial-sharp-bound-agent92"></a>
 
 ### Saha–Van Tuyl Appendix A v-number/h-degree inequality
