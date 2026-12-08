@@ -70,4 +70,4 @@ For p=3,r=4 or 5 every target therefore lies in the normal-maximum subclass. For
 
 ## Status
 
-The unrestricted ternary ranks 4,5 and the uniform normal-maximum top gaps are substantive new companion progress. Remaining gaps include ternary ranks 7,8 for d=2; full degree-j spectrum for j>=7; arbitrary-target higher-rank minima. Classical normality result credited; author-level group/module and algebraic conclusions await independent review. No original-problem count change.
+The unrestricted ternary ranks 4,5 and the uniform normal-maximum top gaps are substantive new companion progress. Remaining gaps include ternary ranks 7,8 for d=2 and arbitrary-target higher-rank minima. **Update:** [rectangular interpolation and the single-tangent cut](full-principal-spectrum-agent89.md) now give complete degree-j spectra for every j under p>=j(j-1), every high degree j>=p at every prime, and narrow the remaining algebraic cases to small single-tangent deficits. Classical normality result credited; author-level group/module and algebraic conclusions await independent review. No original-problem count change.
