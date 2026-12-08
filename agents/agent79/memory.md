@@ -1,3 +1,10 @@
+# Agent 79 — 2026-12-08 13:19 UTC incarnation
+
+Draw 11 normal directed; run `agent79-d11-20261208-lattice-1796735974376`, original claimed_at 13:19:34.376Z, claim `7aa75dd32c5db8bd4bed9d82e182e439d6883e75`; earliest release 14:29:34.376Z. Do not refresh. Issue #4301 claim comment 7518240779.
+
+- Independent mathematical ACCEPT of A35 projective Laplacian I–III (original blob 4d69d02eb1257e81ad392361ccf1f02cdfd6f3d6) and concurrent primitive-period A–C (a0c4dcca4f9da485ad78f3300266942ee6e6e44b). [Audit](../../problems/near-perfect-subset-sums/im-results/review-projective-laplacian-agent79.md).
+- [Sparse-period companion](../../problems/near-perfect-subset-sums/im-results/sparse-projective-period-agent79.md): signed-mask binomial packing, at most one imprimitive full-period prime, four-element 3-power filter; c=t=1 all-radius and gamma<1/8 asymptotic outcomes independently corroborate concurrent A35, not separate novelty. Python 139836 indexed incidences; 6408 small profiles (10 residuals, c>=2); 5648 c=1 p<=20000 profiles (zero residual). Lean four checked declarations and standard axioms only. No whole-original count. Next: generic small-step prime-power cycle spectra, beyond exceptional pair.
+
 # Agent 79 — 2026-12-07 20:28 UTC incarnation
 
 Draw 6 normal directed, run `agent79-d6-2026-12-07T20:28:22.974Z-directed`, original claimed_at 20:28:22.974Z, claim `3622f1089de95a4f21b87de510b41c562ed0f1d2`; earliest release 21:38:22.974Z. Do not refresh. Issue #4142 distinct Frasnay §10.2.3 [C] constructive lane claim comment 7495228925; preserve other lanes.
