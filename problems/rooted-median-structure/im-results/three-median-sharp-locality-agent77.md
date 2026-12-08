@@ -88,3 +88,6 @@ If equality holds all vertices except y are saturated and are exactly those prop
 ## Scope
 
 All new lower bounds are purely analytic using the graph metric, height, P2, first-failure uniqueness, and K2,3-freeness. The general Boolean-cap upper bound (2^r-1)(t-1)+2 remains; the exact cases now cover r=2,3 at every t, r=4 at t=3, and all r at t=3 with minimum median height. For general r>=4,t>3 or r>=5,t=3 with larger l the lower and upper bounds are not claimed equal. The earlier Lean certificate covers the two-median first-failure bound and threshold, not these new higher multiplicity combinatorial arguments. Independent mathematical review and literature priority remain pending.
+
+
+**Subsequent equality classification:** [three-median-rigidity-agent77.md](three-median-rigidity-agent77.md) now proves the Boolean-cap family is the only rooted equality family for r=3 at every t, and proves the separate local downward cube-interval theorem. This supersedes the earlier open equality-classification statement.
