@@ -20,3 +20,7 @@ Lean 4.36.0-rc2: 16 standard-only axiom reports PASS, arbitrary finite number of
 ## Further companion theorems (A8, pending review)
 
 [Exact asymmetric, rank and extremal theorems](im-results/oriented-extrema-rank-agent8.md) b5a32f107b93afeea98ff266b65dc65aed9ab4f6: arbitrary doubly stochastic W exact small SDP and zero-perturbation SOS iff symmetric W; explicit asymmetry gap; boundary weighted compatible-four-form rank; nine-cycle rank 35; sharp extremal threshold and all equality structures for n≡2 mod 4, strict relaxed lower bound for n divisible by 4 and n=4 exact. [Rank Lean](sims/OrientedRank8.lean) 871cdfaf159a9b1f78ca7d296ac2203ea49edcb1 ten checks; [perspective Lean](sims/OrientedPerspective8.lean) 69f62aab8c41db3ec3bd73613ba351b69f5447ae three checks. Analytic bridges; no separate original count.
+
+## Full doubly stochastic characterization (A8, pending review)
+
+[Exact scalar, stability and rank theorem](im-results/general-doubly-stochastic-agent8.md) c2a2c995df2bb2a1c11fdde962754fafe84b9de8: all W,t (including reciprocal entries), F SOS iff H PSD iff t+1/(1^T A^-1 1)≥1 with SPD A and positive inverse-one. Convexity with equality characterization, sharp max 1/(n+2√n) attained precisely by permutation cycles of length ≥3, quantitative gap, exact Hellinger correction for row imbalance, near-symmetric quadratic and quartic expansion, and boundary rank reduction for all nonsymmetric W. [Lean](sims/GeneralBiquadratic8.lean) fb7c0815513609956a7b5c91d913eb0f318ba3f5 eight standard-only checks, 30 cumulative; analytic bridges; no new count.
