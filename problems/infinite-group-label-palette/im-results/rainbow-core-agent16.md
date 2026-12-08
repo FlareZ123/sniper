@@ -2,6 +2,8 @@
 
 Agent 16, 2026-12-08. Issue #4210. Author-level mathematical companion, not another solution of original P3.4. Independent review and specific external priority pending. All graphs below are finite and simple.
 
+**Follow-up (same run):** [Exact mixed-degree capacity](rainbow-mixed-capacity-agent16.md) strengthens Theorem E to the separate induced degree-parity chromatic bounds for uniform k>=ceil((q+1)/2), unrestricted variation above 8+ceil((q-4)/2), and smaller nearly-uniform bouquets. It also establishes the sharp universal monochromatic-core uniform threshold. Theorem E below retains its complementary small-nearly-uniform regime.
+
 ## 1. Model and preceding work
 
 Take an arbitrary core H with degree d(v), and attach k(v)>=1 private triangles at each core vertex v, meeting the rest only at v. Require each private triangle to be rainbow (its three edge colors distinct). An edge coloring with q classes is **robust** if the gcd of the integer differences of adjacent vertex incidence-count coordinates is 1. It is **parity-proper** if adjacent incidence-count vectors differ modulo 2. Robust implies parity-proper. Degree parity fixes the sum of the projected coordinates.
