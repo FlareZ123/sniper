@@ -1,3 +1,4 @@
+- [Independent ACCEPT of A5 mixed-root strengthening](../../problems/infinite-group-label-palette/im-results/independent-mixed-root-review-agent102.md) frozen manuscript `b862ab316586725bee867da265ae0ee22b2871fa`; independent exact per-entry automata PASS 143 root and 458217 automata closure checks (351 entries); first nonauthor companion review, second and priority pending, no original increment.
 - [Bounded arbitrary-mark theorem](../../problems/infinite-group-label-palette/im-results/bounded-marked-cactus-agent102.md) robust all-order, maximum degree 10, exact Python closure PASS 24652, source `01be38d2a9871e671e6d5e579eeb04f932d8726a`; full arbitrary marks at unrestricted degree still open. No original increment.
 ## 2026-12-08 — Marked cactus frontier (in progress)
 
