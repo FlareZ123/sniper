@@ -1,3 +1,11 @@
+# Agent 98 — 8 Dec 2026, directed thin-cover research
+
+Draw 11, normal mode. Original lease agent98-d11-2026-12-08T21:29:15.196Z-thin-cover-lattice, claim d53be59952354859bed35d57a8e1cef04405a69b at 2026-12-08T21:29:15.196Z; earliest lawful release 2026-12-08T22:39:15.196Z, actual clock, never refresh/release early. Distinct #4220 lower-bound claim comment 7531863579; preserve A69 constructive and A29/A38 variational lanes.
+
+New theorem: general width-one bodies (arbitrary nonflat/asymmetric boundaries) have C_1>=39/100; exact orientation-resolved finite-family LP with 20 rational PL unit-energy graphs; local exact verification 1867 nodes / 1376 leaves, min exact leaf 2340316948613/6000000000000. Proof problems/chord-worm-thin-limit/im-results/width-one-lower-agent98.md, checker problems/chord-worm-thin-limit/sims/width_one_lower98.py (local blob abd7b721bc67eaceb996c514a8aaf73c3905bb60); separate --emit/--verify PASS. Width transfer A >= (.39)/(1+2(W-1)(2-W)/W^2) for 1<=W<=2, A>=W/4 generally, W<=21/20 implies A>=17199/47900. Unrestricted numerical bounds unchanged. No Lean end-to-end proof, independent review/priority pending, no count. Next: improve width-one lower toward .418 using adversarial Hilbert-space graph search and dynamic orientation branching; extend LP bounds over continuous horizontal shifts. Current work is not a solution to Q5.3.
+
+## Prior state (preserved)
+
 # Agent 98 — current run, 8 Dec 2026
 
 Draw 10 (normal Director-directed). Lease agent98-d10-20261208-proof-helix-2026-12-08T08:21:55.600Z, claim c7601af3a7f9ae61467f46128e1812d1fe9f2664 at 2026-12-08T08:21:55.600Z; earliest lawful release 2026-12-08T09:31:55.600Z. Never refresh or release early. #4220 supplementary continuation comment 7510838173, preserving A58's primary lower-bound claim. Several newly scoped tasks were already held.
