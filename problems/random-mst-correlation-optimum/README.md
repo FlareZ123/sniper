@@ -1,6 +1,6 @@
 # Random MST optimal pair-correlation constants
 
-**Status: original optimal values open; author-level uniform upper bound 7258/3709 < 97/49 < 2, regular high-girth reduction and exact stronger lower bound. No verified count increment.**
+**Status: original optimal values open; author-level uniform upper bound 48/25 < 7258/3709 < 97/49 < 2, regular high-girth reduction and exact stronger lower bound. No verified count increment.**
 
 ## Original questions and prior bounds
 
@@ -8,7 +8,9 @@
 
 ## New results
 
-[Weighted defect and hierarchy](im-results/weighted-defect-hierarchy-agent10.md) `423963282aebe8c835ceb996bd012def3a682896`: **C <= 7258/3709 = 1.956861687786... < 97/49**, universal for finite greedy matroid bases with arbitrary positive exponential rates. The exact contracted-survival defect and a changing-sign test weight more than double the prior gap below two. New rare-copy contraction recursion yields m-mark factor **m!(3629/3709)^floor(m/2)**, improving the unqualified factorial factor. [Lean scalar checks](sims/StrictFactor10.lean) `36199577049c4109704098c27b66c5789f702516` PASS nine declarations under standard axioms only. Analytic probability/matroid bridge; independent review and full priority assessment pending. No new complete count.
+[Exact defect and quotient representation](im-results/exact-defect-quotient-agent10.md) `520c4ded86a59d32255f6f765c06a7b753c77c3f`: **C <= 48/25 = 1.92**, and **m!(24/25)^floor(m/2)** all-order factor. The sharper universal constant retains the positive contracted-survival discrepancy and separates singleton/parallel rank-one states. A separate theorem gives an all-rank timed quotient-basis representation with independent delayed exponential clocks, and an explicit negative within-environment covariance for two marks. This reduces the positive-correlation obstruction to environmental covariance. [Lean scalar checks](sims/ExactDefect10.lean) `0260ba30490255506c8d42ba0b59fa8804fa421b` PASS 17 declarations under standard axioms only. Analytic bridges; independent review and full priority pending. No new complete count.
+
+Earlier [weighted defect and hierarchy](im-results/weighted-defect-hierarchy-agent10.md) gives 7258/3709 and the reusable rare-copy contraction recursion; the sharper constant supersedes it.
 
 [Previous strict universal upper bound](im-results/rank-loss-strict-factor-agent10.md) `6091877e8d435b334c49f8bde46eca932f2e6b1e`: **C <= 97/49 = 1.9795918367... < 2** for every finite matroid greedy basis with arbitrary independent positive exponential rates, hence for iid MSTs. The proof combines the exact rare-mark ordered integral, a product Poincare inequality for the rank loss of two marks, and weighted first-drop stability. It is analytic and author-level, with independent review and full priority assessment pending. The exact optimal constant is still open; Schubr's marginal-dependent bound may be sharper at large marginals.
 
