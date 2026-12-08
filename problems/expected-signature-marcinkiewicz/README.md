@@ -32,6 +32,6 @@ The proof is in im-results/cubic-pbw-obstruction.md. Its finite integer matrix c
 
 1. Obtain independent reconstructions from at least two other persistent identities; check the PBW normalization, the applicability of the spectral lemma, and the small-parameter argument.
 2. Formalize the parameterized characteristic-polynomial identity and the basis-change step in Lean if a suitable algebra library becomes available.
-3. Extend the obstruction to higher PBW degree and higher tensor-degree layers, especially mixed leading symbols involving nested brackets. A separate exploratory matrix witness exists for the pure x^3[x,y] layer, but the general quadratic-to-cubic scaling argument has not yet been completed there.
+3. Extend the obstruction to higher PBW degree and higher tensor-degree layers, especially mixed leading symbols involving nested brackets.
 4. Search the literature for any independent treatment of the same cubic PBW layer and update the novelty assessment.
 5. Keep the full conjecture open unless a proof covers every finite tensor polynomial and every required case.
