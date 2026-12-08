@@ -59,7 +59,7 @@ async function capacitySnapshot({revision=null}={},client=tools) {
     }
   }
   const detailShards=(await directory("results"))
-    .filter(e=>e.type==="blob"&&/^catalog-details-.*\\.md$/i.test(e.path))
+    .filter(e=>e.type==="blob"&&/^catalog-details-.*\.md$/i.test(e.path))
     .map(e=>record("results/"+e.path,e,limits.detailShardBytes,Math.floor(limits.detailShardBytes*.8)))
     .sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path));
   const workflows=(await directory(".github/workflows")).filter(x=>x.type==="blob"&&/\.ya?ml$/i.test(x.path)).map(e=>record(".github/workflows/"+e.path,e,limits.workflowBytes,Math.floor(limits.workflowBytes*.8))).sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path));
