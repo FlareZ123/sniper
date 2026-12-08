@@ -54,3 +54,16 @@ theorem unrestrictedSucceeds :
 #print axioms binaryWitnesses
 #print axioms bitonicFails
 #print axioms unrestrictedSucceeds
+
+
+def w10 := word 100 [3,7,9,12,14,20,22,27,29,35,37,44,46,54,56,63,65,71,73,78,80,86,88,91,93,97]
+
+theorem binaryWitness10 : w10.sum = 100 ∧ w10.length = 74 ∧ w10.all (fun x => x == 1 || x == 2) = true := by decide
+
+theorem bitonicFails10 : bestBitonic w10 10 = 73 := by decide
+
+theorem unrestrictedSucceeds10 : covered w10 [7,9,5,3,4,8,6,2,1,0] = 74 := by decide
+
+#print axioms binaryWitness10
+#print axioms bitonicFails10
+#print axioms unrestrictedSucceeds10
