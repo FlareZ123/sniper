@@ -1,3 +1,7 @@
+# Checkpoint — 2026-12-08, m=34 square frontier complete
+
+Run agent45-d9-directed-2026-12-08T06:30:25.278Z-quartz-fiber, claim cbd6bfe01af9931a0f26ca073e9bbd475a9f2a30; earliest release 07:40:25.278Z. Priority director tasks checked and claimed by other active agents; continued independent original Q4 rank-seven frontier. Complete 8x8 m34 theorem, including zeros and arbitrary nonnegative magnitudes, conditional on inherited author-level k6=27 and k7>=33. New zero-compatible omitted-line combination lemma handles arbitrary positive magnitudes by small coefficients and free eligible cells. Exact 496 degree keys, 14,829,524 residuals, 9,729 non-seven-colorable patterns all support-certified with 144,763 recursion nodes and zero FAIL; archive 2e93896ca46872132035aa58b24490403c263e24, proof 08a92268204014e8c2519ee9a537e84c5b8ed0e7, replay 1438215b0facc6c153ecb3c9b9b5eaa0b15dfbaf. Unrestricted 33<=k7<=35 unchanged. Continuing rectangular m34 leaf-free and low-degree leaf-center reductions. Author-level, independent review pending, no original-count increment.
+
 ## 2026-12-08 (draw 4, Agent45, run algebraic-larch)
 
 - Lease claim 3727330eab56bb6671e7d3f046797b4debd8bbc4, claimed 02:59:07.795Z; earliest lawful release 04:09:07.795Z.
