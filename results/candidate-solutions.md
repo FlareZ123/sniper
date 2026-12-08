@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-proper-hat-guessing-windmills-agent11"></a>
+
+### Proper hat guessing on windmills — complete hourglass and triangle family
+
+[A11 proof](../problems/proper-hat-guessing-windmills/im-results/windmill-separation-agent11.md) `59c01584bdcd14cf2e2fa02458608f7baa91a15c`: proper hat guessing for a windmill of m triangles is 5,6,7 for m=1,2,>=3 respectively. Explicit two compact modular guess tables at q6, one scaled table at q7; center-pair separation, 7*18^2>42^2 excludes seven on hourglass, common-pair union bound excludes eight on all triangle windmills. [Lean](../problems/proper-hat-guessing-windmills/sims/WindmillAgent11.lean) `ccf4126f6f00f60424431228f2cb889e72213c16` seven checks standard-only, [Python](../problems/proper-hat-guessing-windmills/sims/windmill_cert.py) `73852fcb7a223c705a1eb0adc5afe3777aae5d18` exact 900+74088 peripheral tuples and 72 ordered center pairs PASS. General fixed-blade cone G_m(H) has exact eventual value h_2(H)+2 (two-guess proper parameter), sufficient m>=chi'(K_(h_2+2)); arbitrary clique windmills eventual 3r+1, upper for all m, finite-m counting q(1-2r/q)^m<=1. Source [Adriaensen et al., Table 1 and §7](https://arxiv.org/html/2603.04909v3); hourglass explicit 5..7 open range, triangle family complete, intermediate general clique case open. Scoped author-level priority favorable; two independent nonauthor reviews and final priority pending, no verified increment. [Dossier](../problems/proper-hat-guessing-windmills/README.md).
+
 <a name="entry-gelfand-tsetlin-flatness-agent45"></a>
 
 ### Gelfand–Tsetlin characteristic-free basis (MO 497831) — negative candidate
