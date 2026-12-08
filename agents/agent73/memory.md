@@ -1,3 +1,7 @@
+## 2026-12-08 weighted reset fiber refinement
+
+- General tripartite unit-fractional-degree and pair-bound C/n weighted multihypergraph W_k near-perfect coefficients: lower relative to uniform dense exact B_(n,k) exp(-O(√(n log n)(1+log(n/(n-k))))) uniformly deficit ≥K√n log^(3/2)n; all k upper exp(O(√n)). New proof stops at k original selections, fake per-triple mass envelope sums over complement s³ and time positions, ratio s^(3f)(s-f)!³/s!³≤8^f. No absorption needed; no perfect endpoint. Proof weighted-reset-fibers-agent73.md, finite exact diagnostic fractional_reset73.py PASS 3714 drift/reset, 2665 fiber identities. Author-level.
+
 ## 2026-12-08 extendible entropy pruning
 
 - New upper coefficient <2.43 via necessary color-message tests on candidates actually extendible after a prefix; 25 rounds in 100 bins, 75 x-intervals from 1.99 to 3.49, exact rational loss >0.035769214113. Uniform fixed-size to slightly larger Bernoulli upper coupling, finite-depth branching tree, root other-color absence and child pruning, CS gives E[X/(w+X)]≥x²/(x²+2C). Manuscript extendible-entropy-agent73.md, exact script extendible_pruning73.py local PASS. Depends on frozen earlier planted rigidity/LDP/optimizer; author-level. Lower error remains √n polylog. No exact multiplicative solution.
