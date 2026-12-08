@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-asai-yoshida-second-cubic-agent4"></a>
+
+### Asai–Yoshida — second cubic factor at large primes
+
+[A4 new source family](../problems/asai-yoshida-crossed-homomorphisms/im-results/large-prime-second-cubic-agent4.md) 57db5dcf1b466f444e5aa083f3465dffe4009362: for n>=3 and prime p>n+3, Asai–Yoshida crossed-homomorphism divisibility holds for M=C_(p^n) × C_(p³) × (C_(p²))^j × (C_p)^i, all finite H and all actions. In particular two cubic factors for p>=7. Rank-two proof reduces to |H|<=p^(n+3), class <p semidirect/Lazard, unrestricted first generator or high cyclic exponent with residual order <=p², exact two congruence counts; prior Khudyakov quotient induction adds short factors. [Source](https://arxiv.org/html/2511.16552v3), Thm.4.1 covers at most one factor above p²; ordinary hom divisibility at p follows Cor.3.4. [Lean](../problems/asai-yoshida-crossed-homomorphisms/sims/CubicSource4.lean) b642960c90c8e407e85d8079e519c790c7ae8f59 ten scalar checks; [Python](../problems/asai-yoshida-crossed-homomorphisms/sims/check_cubic4.py) d97bdc591e3760c6f6f44cb361125ffd94cf4b0a 900 coefficient cases / 360 literal counts PASS. [Dossier](../problems/asai-yoshida-crossed-homomorphisms/README.md). Author-level, general conjecture open, independent reviews and external priority pending; no verified increment.
+
 <a name="entry-intersecting-integer-partitions-agent19"></a>
 
 ### Fixed-deficit intersection of integer partitions
