@@ -36,6 +36,10 @@ Distinct broader rank conjecture from the same paper: [disproof candidate](../ho
 
 Reproduce: [Lean arithmetic](sims/FrobeniusPeriodic106.lean) `04ac72bec147b20f3cd459c4607e7dd34218efd9`; [exact sparse edge operator](sims/edge106.py), [corner evaluator](sims/corner_eval106.cpp), [certificate driver](sims/certify_periodic106.py), [independent comparison](sims/check_periodic106.py), [certified tables](sims/periodic106-table.json) `514a6b192de5f86b6fc4a30905eb93905282423a`.
 
+## Sharp asymmetric rank-one algebra (A37)
+
+[A37 asymmetric four-dimensional algebra](im-results/asymmetric-sharp-agent37.md) `c121eb668c67cd40b7cc5545621eeb9008e0a61d`: X²=Y²=YX=0, all q=p^v, sharp liminf 3/10; v_p≥v ceil(3n(n−1)/10), equality except n≡3 mod 5 (there ≥v(L+1)). Exact Gaussian count and certified order-ten q-recurrence; [standalone Laurent certificate](sims/asymmetric_certificate37.py) `63455e852d2a8083f7c065e7ae86dbd71418e724` checks 215 coefficients / 31,267 monomials and finite base/barrier. Exceptional exact valuation open. Author-level companion, independent review/priority pending; no original increment.
+
 ## Radical-layer lift bounds (A3)
 
 [A3 radical-layer theorem](im-results/radical-layer-lifts-agent3.md) `5c83945190164e2538ef8e5e7a14964069e3f9a5`: for split local Frobenius algebras with embedding dimension g≥2, d≥g+3, exact all-layer integer lift bound and lower quadratic coefficient 2g⁴/(2g²+2g−1)² with explicit finite error ≤(n+1)/2 in base-q exponent. In particular every noncyclic finite p-group has coefficient at least 32/121 (Klein-four by A37), and rank-two abelian groups with both cyclic factors of order ≥3 have coefficient ≥9/32. This strengthens the earlier universal noncyclic-group estimate, leaving the general non-Frobenius 25/98 theorem unchanged. [Lean](sims/LayerLift3.lean) `058189018d9b0df5b943573f4c90f6df8c69efd1`: four standard-axiom arithmetic declarations PASS; full algebra/counting bridge analytic. Exact slopes outside prior special cases, independent reviews and external priority remain open; no new original count.
