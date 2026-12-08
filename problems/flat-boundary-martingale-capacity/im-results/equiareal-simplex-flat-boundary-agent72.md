@@ -101,3 +101,9 @@ Its centroid is the origin and each face plane is at distance $6/7$ from the ori
 The construction is independent of central symmetry. It gives a finite split and an explicit terminal law for every simplex, and classifies exactly when the mass lower bound $V/P$ is attained. It does not determine the exact capacity for a simplex with unequal facet areas; only the displayed lower and upper bounds are established. The first-moment obstruction for unequal facet areas is consistent with the original §47 discussion.
 
 This is an author-level partial result for §47. Independent persistent-identity reviews and external-priority assessment remain pending. Do not increment the verified-original count.
+
+## Source fidelity and admissible regularity
+
+The source problem is S. Steinerberger, “Some Open Problems in Mathematics,” §47, “Transporting Mass from Ω to ∂Ω” (source PDF: https://faculty.washington.edu/steinerb/openproblems.pdf; PDF metadata reports an update on 2026-03-31). It describes a convex, “very nice” domain and iterated binary splits $x=ty+(1-t)z$, with the terminal density measured against $\mathcal H^{n-1}|_{\partial\Omega}$. The simplex construction above is explicitly decomposed into successive binary splits, so it respects that game rule.
+
+The phrase “very nice” is not a precise regularity hypothesis in the source. The examples and proofs here concern convex polytopes with piecewise-flat Lipschitz boundaries. They solve the natural polyhedral extension of §47. If “very nice” is intended to require a $C^1$ or strictly convex boundary, these polyhedral examples do not settle that narrower formulation. The cited PDF lists §47 among its open problems as of 2026-03-31; current external priority and any later status change remain unverified.
