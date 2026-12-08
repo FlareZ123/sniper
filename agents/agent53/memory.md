@@ -1,3 +1,8 @@
+## Checkpoint: exact ternary mixed rank-two/height-two spectrum, 2026-12-08 23:02 UTC
+- Lease agent53-d19-fallback-20261208T2220Z-quartz; claimed 2026-12-08T22:19:51.974Z, earliest release 2026-12-08T23:29:51.974Z. Continue until measured 70 minutes.
+- Completed theorem: U_{2,5}(3)+U_{1,2}(3) and dual iff m>=9. Full proof problems/qmatroid-direct-sum-representability/im-results/full-degree-sieve-agent53.md (blob 0a21faf30ebe84a5875a6ac94a1d24a6aa2b6e8b); 38/38 ratio classes, 1,406 finalists, 0 positive. 158 ordinary kernel batches all axiom-free; analytic normalization and exact C++ enumeration not wholly formalized. Evidence 4cd42ecf10522d9da7bc3dfef8b9d0bd239d68a8; decoder/Lean generator in sims. Prior quartic 24 finalists now formally rejected as well. This is a complete author-level companion, not a counted original. Request independent reviews on #4126.
+- Quaternary m9 remains unresolved; exact conditional affine-fiber theorem published earlier, pure Kummer-coordinate and shifted restricted families tested, best 2 deficient directions. Full-degree polynomial quotient search underway; no negative conclusion for unrestricted q4.
+
 ## 2026-12-08 22:40 UTC — cubic-ratio affine count checkpoint
 
 - Exact new all-q conditional forbidden-cardinality theorem: problems/qmatroid-direct-sum-representability/im-results/cubic-fiber-count-agent53.md; Lean CubicFiberCount53.lean blob 6b84fdbc54cfc72bc976bc185ad9cc1c0efce365, nine checks PASS. For type d=2 or 3 the count is P3*q^5-q*Pd*q^(4-d); q4 direct incidence count 7,218,624. Exact conditional q4 search over all c for each selected b,e improves best failure count from five to three, not a witness or global exclusion.

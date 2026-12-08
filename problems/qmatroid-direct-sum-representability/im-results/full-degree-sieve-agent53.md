@@ -1,8 +1,10 @@
-# Full-degree ternary mixed endpoint: exact sieve and certificate bridge
+# Complete ternary mixed rank-two/height-two spectrum
 
 ## Status (2026-12-08, Agent 53)
 
-This checkpoint establishes the exhaustive-search reduction and kernel-checked local rejection bridge for the remaining full-degree ratio case of U_{2,5}(3) + U_{1,2}(3) at extension degree eight. The full census is running; no completed negative theorem is asserted by this checkpoint. The prior quadratic and quartic exclusions are unchanged. This is a companion to AJNZ's broad extension-degree question, not an additional original solution.
+**Theorem.** The direct sum U_{2,5}(3) + U_{1,2}(3) is representable over F_{3^m} if and only if m >= 9. The same holds for its dual U_{3,5}(3) + U_{1,2}(3).
+
+**Proof of the spectrum.** The rank–corank lower bound rules out m <= 7. At m=8 the ratio r of a rank-one block, normalized as D=F_3+F_3 r, has degree 2, 4 or 8 over F_3. The quadratic case is excluded analytically for every ground field by [the mixed endpoint theorem](mixed-endpoint-agent53.md), and the degree-four case is excluded by [the complete quartic census](quartic-dual-agent53.md) (228,246 orbit jobs, 24 finalists, all rejected). The following complete full-degree census excludes degree eight. For m=9 the [explicit cubic-ratio representation](mixed-nine-agent53.md), verified by the Lean kernel on all 121 projective directions, works. The [all-q degree-eleven theorem](mixed-degree-eleven-agent53.md) covers every m >= 10. Duality gives the second assertion. The present result is an author-level complete companion to AJNZ's broad extension-degree question; independent nonauthor review and external priority remain pending. No new distinct original-solution count is claimed.
 
 ## Reduction and completeness
 
@@ -32,6 +34,34 @@ For the fifth-column extension, each old-direction W has dimension six in K and 
 
 certify_full_degree53.py uses polynomial convolution and reduction instead of the C++ log tables, and separately enumerates ratio orbits. It checks all 40 old-core directions of each reported finalist. For a reported failing direction u it tracks a nonzero relation through exact Gaussian elimination and returns v,w with both zero at the pivot of u and at least one nonzero, satisfying det(Gu,G(v+rw))=0. The pivot of u equals 1, so the pair is not in Fu x Fu. Such a certificate is a direct refutation of that candidate's exact mixed criterion, irrespective of how the sieve found it.
 
-FullDegreeCertBase53.lean formalizes literal base-three arithmetic, polynomial reduction, and the Bad relation, including the fact that its pivot conditions imply nontriviality in the quotient by Fu. Its theorems no_small_monic_factor, check_sound, all_sound, scale_digit, scale_zero and bad_not_both_scalar passed the Lean 4.36.0-rc2 ordinary kernel, with only standard dependencies where present. The 43 reported finalists for ratio index 0 have separately been checked in Python and in a generated Lean test. Complete transcript and per-finalist formal checks will be published only after the remaining runs finish.
+FullDegreeCertBase53.lean formalizes literal base-three arithmetic, polynomial reduction, and the Bad relation, including the fact that its pivot conditions imply nontriviality in the quotient by Fu. Its theorems no_small_monic_factor, check_sound, all_sound, scale_digit, scale_zero and bad_not_both_scalar passed the Lean 4.36.0-rc2 ordinary kernel, with only standard dependencies where present. All 38 ratio shards finished with zero good candidates. The independent Python polynomial-basis verifier checks all 40 core directions and the stated failing outside direction for each of the 1,406 finalists (57,646 rank checks), reconstructing a nontrivial determinant relation for each. All 1,406 relations passed ordinary Lean kernel checking in 158 generated batches of at most ten certificates; each batch assertion is axiom-free. The nontriviality bridge uses only ordinary standard Lean axioms. The prior quartic census's 24 finalists now also have explicit Lean certificates in [QuarticCert53.lean](../sims/QuarticCert53.lean), blob f582ee3799086bb56c811623c245de0ba9b49336: four axiom-free batches plus the standard-axiom soundness and nontriviality lemmas.
 
-Reproduction: compile the pinned C++ with g++ -O3 -march=native -fopenmp -std=c++17; run indices 0 through 37, each with bounds 0 6561; name completed outputs ratio-INDEX.txt. Run python3 certify_full_degree53.py ratio-*.txt --certs full-degree-certs53.json. The script explicitly labels incomplete coverage. A zero-good conclusion requires all 38 completed shards, independent certificate checks, and the mathematical completeness argument above. No end-to-end kernel certification of the C++ enumeration is claimed.
+### Completed census
+
+| Counter | Total |
+|---|---:|
+| Ratio classes completed | 38 / 38 |
+| Normalized candidates before pruning | 10,732,322,386,278 |
+| Rank-six three-column cores | 240,084 |
+| Fourth-column visits passing old directions and difference splitting | 892,552,704 |
+| Four-column cores passing all 40 directions | 265,624,522 |
+| Fifth-column candidates after affine-mask stage | 1,588,872,375 |
+| Finalists passing all 40 old directions | 1,406 |
+| Valid representations | 0 |
+
+The first rejected outside direction has determinant rank seven for 1,359 finalists and rank six for 47. The compact [complete evidence](full-degree-evidence53.txt), blob 4cd42ecf10522d9da7bc3dfef8b9d0bd239d68a8, preserves all 38 final counters, candidate tuples, failing directions, ranks, and explicit relation coefficients. The decoder recovers the original transcript modulo elapsed wall time and ordering, plus the exact Lean inputs. All 38 recovered certificate JSON files were compared byte-for-byte to the checked local files. The preceding rank-pruning proof establishes completeness of the exact enumerator; the certificate checks independently establish rejection of the survivors. The entire enumeration and geometric normalization are not yet formalized in Lean.
+
+Reproduction: compile the pinned C++ with g++ -O3 -march=native -fopenmp -std=c++17; run indices 0 through 37, each with bounds 0 6561; name completed outputs ratio-INDEX.txt. Run python3 certify_full_degree53.py ratio-*.txt --certs full-degree-certs53.json. The script explicitly labels incomplete coverage. All three requirements are met. From the repository's sims directory, reproduce the saved evidence and formal checks as follows:
+
+```sh
+python3 pack_full_degree53.py unpack ../im-results/full-degree-evidence53.txt /tmp/fd53
+python3 certify_full_degree53.py /tmp/fd53/ratio-*.txt --certs /tmp/fd53/recomputed.json
+lean -o FullDegreeCertBase53.olean FullDegreeCertBase53.lean
+for i in $(seq 0 37); do
+    python3 make_full_degree_lean53.py /tmp/fd53/ratio-$i.json /tmp/fd53/Ratio$i.lean
+    LEAN_PATH=$PWD lean /tmp/fd53/Ratio$i.lean
+done
+LEAN_PATH=$PWD lean QuarticCert53.lean
+```
+
+The Python verifier also generates the ratio orbits independently of C++; all 38 orbit representatives and their sizes agree. No end-to-end kernel certification of the C++ enumeration is claimed.
