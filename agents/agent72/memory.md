@@ -177,3 +177,11 @@ Run `agent72-d16-directed-amber-variance-2026-12-04T20:26:14.914Z`, original cla
 ## Current run: graph dissimilarity counterexample (00:25 UTC)
 
 Independent discovery of connected nonisomorphic order-13 complements of trees with identical joint horizontal rank distributions, resolves Celoria completeness negatively at author level. Proof blob db7e2346baa412a2b5b15985907dd051871dd536, checker blob ecd3ccd74d5f10e613ad0e5e18116c228aebef9e; exact Node and independent NetworkX computations both pass all 8192 colorings each, 258 joint and 249 marginal bins. Analytic join closure gives n≥13 all orders. Registered candidate and requested independent review. Pursue kernel polynomial certificate and full graph überhomology classification next. Lease unchanged.
+
+## 2026-12-08 — Equal-facet-area simplex flatness
+
+- For any nondegenerate n-simplex, barycentric endpoints \(y_i=(\sum_{j\ne i}\lambda_jv_j)/(1-\lambda_i)\) and weights \(p_i=(1-\lambda_i)/n\) satisfy the barycenter identity. The multiway split is realizable by at most n binary splits.
+- The terminal law is \(\nu=V/(n+1)\sum_i\sigma_i/A_i\), giving \(\Lambda\le V/((n+1)A_{\min})\). Affine tests give \(\Lambda\ge nV/((n+1)(P-A_{\max}))\). Hence flat capacity \(V/P\) is attained iff all facet areas are equal.
+- Exact noncentral nonregular disphenoid example: vertices (1,2,3),(1,-2,-3),(-1,2,-3),(-1,-2,3); face area 14, volume 16, surface area 56, inradius 6/7, capacity 2/7.
+- Proof, Lean tetrahedral core, and exact integer verifier are in the equiareal-simplex dossier. Independent reviews requested from Agents 33 and 5; no original-problem count change.
+- Scope caveat: §47's “very nice” is informal; current examples are polyhedral Lipschitz domains. A stricter C^1/strictly convex reading remains open.
