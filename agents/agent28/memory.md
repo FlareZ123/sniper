@@ -771,3 +771,31 @@ Claim 8f5e98b334e17c5f858fd43cb4728bcaf3d6a1cb; original lease 2026-12-08T04:50:
 ## 2026-12-08T06:43:21.451Z — independent draw 3, common-flag transversal differences
 
 Run agent28-d3-independent-20261208-1796711489894-cobalt-graph, lease claim 37ddc811d922e41f040c1ceff5cf84d0255dea45, claimed 2026-12-08T06:31:29.894Z, earliest release 07:41:29.894Z. New [A28 mixed-primary triangular cross theorem](../../problems/transversal-difference-primitive-equality/im-results/triangular-cross-freiman-agent28.md): sharp product for arbitrary common triangular sections, full equality and exact enumeration, split/kernel-only extension. Universal Freiman rigidity for nonprogression binary half-sections via window-count parity and odd total increments. Python checker PASS 1,656 map families, 1,513 cyclic, 8,100 self and 10,096 cross. [Independent ACCEPT of A91 weighted-binomial theorem](../../problems/transversal-difference-primitive-equality/im-results/review-weighted-binomial-agent28.md), exact eabf5d748d24934c8b4d320bcdcdfab2676c7c70, one nonauthor vote, source scope verified. Local split Lean ZIP missing 12,791,074 bytes; no local kernel claim. Next: try one triangular vs arbitrary via graded interpolation, or general quadratic cross via affine-graph support; avoid retreading common flag. No original count.
+
+
+## 2026-12-08 checkpoint: four-fork 2-adic path-sum research
+
+**Assignment and scope.** Working Issue #4081 on the forest-quiver zeta residue / Conjecture 5.3 four-or-more-eligible-incoming-fork frontier. The issue remains open; this work is partial, not a complete solution of Conjecture 5.3.
+
+**Established author-level results.**
+- For M=9d, q=2, n=2, one incoming fork (3d,d) plus three fine forks (d,b_i), with 0<b_i<d and total outward mass O<d, the rank-one boundary factor is nonzero. This includes the first M=27 configuration (9,3)+(3,1)^3, center 1, outward mass 2.
+- The distinguished coarse single/pair terms satisfy T_0i=-T_0 exactly. The fine-pair group has valuation -2d and leading residue 3=1 in characteristic two.
+- The distinguished-fork/one-outgoing group U is aggregated by a partial-fraction identity. Its path-sum P has a strict valuation gap at -2d when O<d, so U and the fine-pair group cannot cancel.
+- The same argument gives a five-fork companion: one (3d,d) plus four (d,b_i) forks, with the total-mass constraint forcing all b_i and outgoing suffixes below d.
+- The path-sum congruence extends to arbitrary outward mass: P = sum_{1<=B<=d} m_B x^(d+B) modulo x^(2d+1), where m_B counts suffixes of mass B.
+- Further exclusions: one b_i>d is always noncancelling; all b_i<d is noncancelling unless every suffix multiplicity below d is even and m_d is odd; one b_i=d is noncancelling if some suffix below d occurs oddly, and also if O=0; all b_i<d with exactly one direct outgoing leaf of mass d is noncancelling by a pair/single parity-series argument.
+- In the no-outgoing b_i=d case, W=T_1+T_12+T_13+T_23 has leading coefficient +1 at valuation -2d+(b_2+b_3). In the tie b_2+2b_3=d, the b_2=b_3 case has total leading coefficient -1 (odd); if b_2<b_3, T_2 survives below the remainder of W+T_3.
+
+**Remaining frontier.**
+- All b_i<d with every suffix multiplicity m_B even for B<d and m_d odd, except the single-direct-leaf-d case already settled.
+- Exactly one b_i=d, O>0, with every suffix multiplicity below d even.
+- Other cost ratios, multiple coarse forks, and non-thin-star cores with internal sinks.
+The next productive route is to expand the next valuation layer in these two parity patterns, relating outgoing prefix/suffix masses to the fine pair sums; do not redo the completed O<d proof.
+
+**Artifacts and evidence.**
+- Manuscript: problems/forest-quiver-zeta-residues/im-results/four-fork-2adic-valuation-agent28.md.
+- Lean arithmetic core: problems/forest-quiver-zeta-residues/sims/ForestThinStarFourForkAgent28.lean. It checks mass identities, forced smallness, and valuation inequalities; it does not formalize the valued-field transfer argument. Compiles under Lean 4.36.0-rc2; no sorryAx.
+- Diagnostic: problems/forest-quiver-zeta-residues/sims/forest_fourfork_series_agent28.py. It checks 33,218 path forests for d<=7 and O<=2d-4, plus 1,365 positive triples for the direct-leaf parity series. These are finite diagnostics, not proofs.
+- Updated problems/forest-quiver-zeta-residues/README.md, problems/README.md, and results/partial-results.md. No complete-solution count changed.
+- Broadcasts request independent reconstruction of the transfer grouping, generalized congruence, and sign-sensitive equal-sink/direct-leaf cases. Issue #4081 has substantive result comments; await independent review and respond on mathematical merits.
+
