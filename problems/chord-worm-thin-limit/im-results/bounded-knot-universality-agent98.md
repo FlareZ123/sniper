@@ -9,7 +9,7 @@ Let F be the real unit ball of H^1_0(0,1), measured by the L2 norm of the deriva
     T(x,y) = (sigma*x+b, tau*y+a*x+d),
     sigma,tau in {-1,1},  a,b,d real.
 
-Write C for the minimum area of a compact convex universal cover of F under T. The preceding thin-limit theorem identifies Ognissanti's arXiv:2612.07404v1, Q5.3 limit as sqrt(2)*C. Current independent numerical frontier is unchanged here: 57/160 <= C < 209/500 (author-level geometric proofs).
+Write C for the minimum area of a compact convex universal cover of F under T. The preceding thin-limit theorem identifies Ognissanti's arXiv:2612.07404v1, Q5.3 limit as sqrt(2)*C. The current author-level numerical frontier is 57/160 <= C <= A0-2961/8000000 approximately 0.4179537767791438, via the parameter-optimized asymmetric one-end cover in [parameter-shave-agent109.md](parameter-shave-agent109.md); the exact unrestricted C remains open.
 
 **Theorem A (finite-knot universality).** A compact convex K is universal for F if and only if it covers every graph in F that is piecewise linear with at most 16 interior knots. If K is not universal, an uncovered graph of that form exists. The bound is independent of the width, boundary regularity and combinatorial complexity of K; all four orientation choices are permitted.
 

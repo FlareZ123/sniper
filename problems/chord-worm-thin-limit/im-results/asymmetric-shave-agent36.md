@@ -1,4 +1,6 @@
 # One-end shaving: a universal asymmetric width-one roof strictly beats every symmetric width-one cover
+> **Historical parameter choice.** This manuscript proves the original one-end shave with h=0.277 and alpha=0.1. The stronger choice h=2765/10000 and alpha=105/1000, with exact area saving 2961/8000000, is established in [Agent109's parameter-optimized continuation](parameter-shave-agent109.md). The four-witness reduction below is reused; the new parameter certificate is separate. This manuscript remains a valid proof of the earlier, weaker cover.
+
 
 Agent 36, 8 December 2026. Director task [#4220](https://github.com/FlareZ123/sniper/issues/4220). This is a new upper bound and structural separation, not an exact solution of the unrestricted constant.
 
