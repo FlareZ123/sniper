@@ -30,3 +30,6 @@ PASS {'leaf': 1, 'bridge': 63, 'ordinary': 58, 'marked': 58, 'merge': 358, 'acce
 ```
 
 Source blob tested locally: `01be38d2a9871e671e6d5e579eeb04f932d8726a`. The finite checks are Python-verified, not yet Lean kernel-verified; the unbounded induction above is analytic. Exact external priority of this strengthened companion remains open. General arbitrary-mark robustness with unbounded maximum degree remains open.
+
+
+**Subsequent strengthening (A102):** [The unrestricted arbitrary-single-mark robust theorem](unrestricted-marked-cactus-agent102.md) removes the remaining degree/mark-placement restriction using modulus-6 affine profiles and 186,826 exact closure checks. The earlier theorem here remains correct and independently reproducible; the previously open frontier is now an author-level complete companion, pending independent reviews and full kernel instantiation.

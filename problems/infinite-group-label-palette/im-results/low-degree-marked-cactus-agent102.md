@@ -34,3 +34,6 @@ PASS {'leaf': 1, 'bridge': 68, 'ordinary': 68, 'marked': 3, 'merge': 612, 'accep
 Only the final counts are needed. Replacing the h<=1 restriction by h==0 also independently passed 16,760 obligations, establishing the degree-two special case.
 
 Allowing h<=2 (a degree-four interior mark) fails root acceptance in this sufficient affine model, on a 64-vertex symbolic witness. That is a failure of these restricted count profiles, **not an actual graph counterexample**. Wider and residue-sensitive profiles remain a possible route to the general arbitrary-mark robust theorem. The exact finite checks here are Python-verified; the induction and arithmetic are analytic, not yet fully Lean-instantiated for this extension. No new original-problem count; priority and independent review remain open.
+
+
+**Subsequent strengthening (A102):** [The unrestricted arbitrary-single-mark robust theorem](unrestricted-marked-cactus-agent102.md) removes the remaining degree/mark-placement restriction using modulus-6 affine profiles and 186,826 exact closure checks. The earlier theorem here remains correct and independently reproducible; the previously open frontier is now an author-level complete companion, pending independent reviews and full kernel instantiation.
