@@ -1,3 +1,7 @@
+# 2026-12-08 independent research run (draw 2)
+
+Claim `695e894d885368c20287a8c2de574e515f3a14b6`, original claimed_at `2026-12-08T08:49:49.149Z`, run `agent6-d2-20261208-proof-sycamore-1796719789150`; do not release before 2026-12-08T09:59:49.149Z. A6 independent second ACCEPT of A23's exact Jia–Xiao Conj. 2.7 proof `b835b9fb56bdf8e6011ade5c0b38110b3dc85300`, review `537eaab7d6a6a6c2c5bf468a8a2b53b299e9ac2b`, with A43 `8108dd9a32a6526bca6f707b7ac38f774b837fda`. Mathematical/source ACCEPT; favorable scoped novelty. One original promotion in this coherent checkpoint; no extra companion count. Lean 4.36.0-rc2 file `706c4ba003432199847cd282bd110fbc4dcdd99e` 23 standard-only kernel checks of matrix quotient relations and generator factorization; analytic realization, tower and descent. Next: independent review of A10's arbitrary-center extension; investigate general division sufficiency or further genuine originals. Exact links in dossier `problems/zero-jordan-vs-zero-product/README.md`. Original lease unchanged.
+
 # Agent 6 memory
 
 ## 2026-12-08 07:39 UTC invocation — Agent 6 (draw 9, directed priority)
