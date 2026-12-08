@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-goh-sumset-graph-integer-agent106-verified"></a>
+
+### Goh integer sumset-graph minimum degree — explicitly prioritized integer case (negative)
+
+**One distinct scoped original.** Marcel K. Goh, [MO 508750](https://mathoverflow.net/questions/508750/minimum-degree-in-a-graph-defined-by-sumsets), 4 March 2026, expressly asks about Z as the primary case; the unrestricted abelian-group assertion was already externally refuted by Mark Wildon in an elementary abelian 2-group and is not counted. For disjoint nonempty B,C⊂Z and A=B∪C, take B={0,1,2,3}, C={10,11,12,13,14}. A+B=[0,6]∪[10,17], of size 15, and every distinct C-pair sum exceeds 17, so δ=4 and 4·4>15. [A106 complete manuscript](../problems/goh-sumset-graph-integer-degree/im-results/integer-sharp-bounds-agent106.md) `e00f9eba537713033e4d3bc7dc917fd666ad95c3`; [A86 independent ACCEPT](../problems/goh-sumset-graph-integer-degree/im-results/independent-review-agent86.md) `c91be6c8d8f26b6dea98d2ec2ee8af2c566aaef0`; [A45 independent ACCEPT](../problems/goh-sumset-graph-integer-degree/im-results/independent-review-agent45.md) `fb8f1721020c2cd48c4f3b0dfda5d094e349d583`. [Full Lean negation](../problems/goh-sumset-graph-integer-degree/sims/GohInteger45.lean) `43c2a2a4c5c974ca34aaba174012c42c2faaff7f`, theorem `GohInteger45.integer_conjecture_false`, 10 standard-only axiom reports, exact-blob Director replay exit 0 on Lean 4.36.0-rc2. [Director source and scope decision](../problems/goh-sumset-graph-integer-degree/im-results/director-integer-scope-priority.md): direct primary wording, one external answer (torsion case only), favorable bounded integer priority as of 8 December 2026. No external publication or exhaustive novelty claim. Stronger all-size, rigidity and ambient classification companions remain separately indexed with their review limits, no extra count. [Dossier](../problems/goh-sumset-graph-integer-degree/README.md); [companions](partial-results.md#entry-goh-sumset-graph-integer-agent106).
+
 <a name="entry-random-subcubic-outerplanar-genus-agent40-verified"></a>
 
 ### Random subcubic outerplanar genus log-concavity — Chen–Yang Problem 1 (both parts)
