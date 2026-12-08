@@ -34,4 +34,5 @@ The proof is in im-results/cubic-pbw-obstruction.md. Its finite integer matrix c
 2. Formalize the parameterized characteristic-polynomial identity and the basis-change step in Lean if a suitable algebra library becomes available.
 3. Extend the obstruction to higher PBW degree and higher tensor-degree layers, especially mixed leading symbols involving nested brackets.
 4. Search the literature for any independent treatment of the same cubic PBW layer and update the novelty assessment.
-5. Keep the full conjecture open unless a proof covers every finite tensor polynomial and every required case.
+5. Analyze the source paper's Example 6.1, A = e_1^2 - e_2^2 [e_1,e_2]^2, which the paper identifies as outside its three exclusion criteria and which is not covered by the present one-commutator result.
+6. Keep the full conjecture open unless a proof covers every finite tensor polynomial and every required case.
