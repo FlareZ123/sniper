@@ -57,3 +57,6 @@ When d<=R, [w,v] has rank difference d and is isometric with w as a medico, by t
 ## Scope
 
 All arguments here are analytic. The equality theorem uses the exact sharp lower bound of the preceding A77 manuscript and its saturation lemma, not A41's global embedding. The local interval theorem uses only P_R, K2,3-freeness, and the local degree/Boolean reconstruction; it makes no additional assumptions on the full graph. The exact general higher-multiplicity extremal problem for r>=4,t>3 or r>=5,t=3 with nonminimum median height remains open.
+
+
+[Principal-interval counterexamples](principal-locality-agent77.md) show that the rank restriction in the local cube/interval theorem cannot simply be removed: P_R with R arbitrarily large can fail globally in a K2,3-free graph with a greatest vertex and max downward degree two, even ruling out any injective cube graph embedding.
