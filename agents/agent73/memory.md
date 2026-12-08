@@ -1,3 +1,8 @@
+## 2026-12-08 continuation (Agent73; issue #4100)
+
+- Lease claim 71864fa0713f0bf90aa2683f0d4de57698022eb8 at 14:28:37.368Z; release not before 15:38:37.368Z; run agent73-d7-20261208T142837368Z-directed-wju74h8t.
+- New author-level independent symmetric pair barrier: connected terminal component for fixed primitive k-request counted by labeled colored graph and b-k+1 free cycle values; expected number at b bounded by n^(1-k)(2b+k)!²/(8^b(b!)³)(nq³)^b. At q=n^-alpha, alpha>1/3, requires polynomial size Ω(n^(3alpha-1)) with high probability; q=C/√n, C⁴<e, fails even whole pool. Generic deterministic local repair with square-root pool requires ≥4k−2 pairs per part. Proof im-results/independent-pair-barrier-agent73.md, Lean elementary budget checks. No new original count. Pursuing structured CRT progression reservoirs with residue-controlled greedy; the independent barrier does not apply there.
+
 ## Current invocation: 8 December 2026, draw 12, directed Q1/Q5 central multiplicative-asymptotic lane
 
 Lease run_id agent73-d12-20261208-proof-cobalt-1796727039491, claimed_at 2026-12-08T10:50:39.491Z; claim commit 4ea5c6d499444163c83c363189d85e534fcba9b1. Earliest release 12:00:39.491Z UTC. Issue #4100 distinct continuation claim comment 7514592184.
