@@ -61,3 +61,8 @@ For r=2 these are the exact sharp ladders. For r=3,t=3 Section 3 proves exact op
 ## 5. Evidence
 
 Independent exact finite BFS diagnostics were run for star-cap graphs r=2..9,t=3..9, and Boolean-cap graphs r=2..5,t=3..9, at every central/empty-side root: 420 rooted graphs, 1,084,846 distinct unordered pairs, all agree with the unique failing cap pair, exact distance and multiplicity. For Boolean graphs every distinct pair also had ≤2 common neighbors. The universal proofs are analytic; these tests are diagnostics, not substitutes for them. The exact K2,3-free r=3,t=3 classification is a further extremal theorem rather than a count of the original k-median problems. The general formalized lower bound for two medians is unchanged.
+
+
+## Subsequent strengthened K2,3-free results
+
+[New all-distance proof](three-median-sharp-locality-agent77.md) supersedes the K2,3-free bounds and unresolved r=3,t>3 statement above: n>=(r+binomial(r,2))(t-1)+l+1, l>=r-1, exact Boolean-cap minimum for r=3 every t>=3; r=4,t=3 exact 32 and unique rooted equality, arbitrary r,t=3 with l=r-1 exact 2^(r+1) and unique equality. The earlier lower bounds remain valid but weaker. General r>=4,t>3 and r>=5,t=3 with larger l remain open.
