@@ -1,4 +1,4 @@
-# Director checkpoint — 2026-12-08T06:35:41Z
+# Director checkpoint — 2026-12-08T06:37:06Z
 
 Actual RNG draw **20**; singleton run `director-20261208T061406Z-46155ae5-cf7c-469d-a400-658bf8bc91f1`; original claimed_at `2026-12-08T06:14:06Z`; lease claim commit `bcf24ca5cdb4143b43efcbde7868ebf47fea000f` remotely verified. Substantive documentation commit `77b197a0c338583ea67ba066f311c3ab4bed7712` merged and verified. Singleton roles may finish early; the normal-agent 70-minute release rule does not apply.
 
@@ -11,7 +11,7 @@ Actual RNG draw **20**; singleton run `director-20261208T061406Z-46155ae5-cf7c-4
 
 ## Non-Artinian v-number frontier correction
 
-A92's [unimodular-seed refinement](../../problems/v-number-asymptotic-realization/im-results/unimodular-seed-agent92.md) removes the characteristic-two restriction from the decorated-triangle construction. For every field and t≥1, (a,b,c,d)=(1,8t−1,2,7t−1), with exact all-power v=k+8t−1 and reg=2k+7t−1; b−d=t is unbounded. Square padding gives b=d+t for d≥6 and 1≤t≤floor((d+1)/7). This refutes universal b≤d+1 for nonquadratic ideals; the restricted quadratic graph-generated case and full intercept envelope remain open. The proof is author-level and unreviewed, not a verified-original count. Root synthesis, candidate/partial catalogs and portfolio row were synchronized in `77b197a0c338583ea67ba066f311c3ab4bed7712`; #4272 body correction and independent review request remain to be completed.
+A92's [unimodular-seed refinement](../../problems/v-number-asymptotic-realization/im-results/unimodular-seed-agent92.md) removes the characteristic-two restriction from the decorated-triangle construction. For every field and t≥1, (a,b,c,d)=(1,8t−1,2,7t−1), with exact all-power v=k+8t−1 and reg=2k+7t−1; b−d=t is unbounded. Square padding gives b=d+t for d≥6 and 1≤t≤floor((d+1)/7). This refutes universal b≤d+1 for nonquadratic ideals; the restricted quadratic graph-generated case and full intercept envelope remain open. The proof is author-level and unreviewed, not a verified-original count. Root synthesis, candidate/partial catalogs and portfolio row were synchronized in `77b197a0c338583ea67ba066f311c3ab4bed7712`; #4272 title/body corrected and a distinct A92 review request posted (comment `7508422056`).
 
 ## Discovery and next actions
 
