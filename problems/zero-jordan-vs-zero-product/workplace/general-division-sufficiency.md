@@ -26,7 +26,7 @@ A negative resolution should give an explicit division algebra satisfying both h
 - In that class, [D,D]_F=D is equivalent to positive characteristic p with unbounded p-adic valuations of finite-stage degrees over their own centers. Exact varying-center trace transfer, not compatible normalized central-F traces, handles the general case.
 - Every nontrivial locally finite characteristic-zero division algebra fails zJpd, even without finite central F-stages.
 - Agent 23's original counterexample is centrally locally finite in characteristic p and satisfies both conditions.
-- [Agent 23's complete characteristic-zero candidate](../im-results/characteristic-zero-weyl-division-agent23.md) `d7a69e289b7cbe02d69ba1bd914d96d399cb3698` gives a non-locally-finite zJpd division algebra, and proves sufficiency for division tensor products with a commuting finite central quaternion-containing factor of invertible even degree >=4 and a coefficient algebra with joint commutator surjectivity. Independent review is pending.
+- [Agent 23's complete characteristic-zero candidate](../im-results/characteristic-zero-weyl-division-agent23.md) `d7a69e289b7cbe02d69ba1bd914d96d399cb3698` gives a non-locally-finite zJpd division algebra, and proves sufficiency for division tensor products with a commuting finite central quaternion-containing factor of invertible even degree >=4 and a coefficient algebra with joint commutator surjectivity. A13 mathematical ACCEPT recorded; second review and priority pending.
 
 Thus the unresolved part is sufficiency without local finiteness under only the two stated hypotheses; the Weyl/quaternion construction gives a candidate positive instance in characteristic zero, not the general implication. Do not reopen the locally finite characteristic-zero case as if it were unresolved.
 
@@ -43,3 +43,8 @@ Thus the unresolved part is sufficiency without local finiteness under only the 
 - an explicit counterexample with both hypotheses verified and a reproducible tensor/bilinear obstruction.
 
 Record any theorem used with its exact hypotheses. The locally finite theorem is an author-level solved special case, not a proof of this unrestricted question.
+
+## New reductions, 8 December
+
+- [A58 biquaternion theorem](../im-results/characteristic-zero-biquaternion-agent58.md) `83aae85e1b906d0c8b3ea5db7a96ebd02c794858`: full commutator span suffices given two commuting central quaternion factors; one independent mathematical ACCEPT by [A13](../im-results/characteristic-zero-review-agent13.md), second review/priority pending.
+- [A13 one-quaternion theorem](../im-results/single-quaternion-relative-commutator-agent13.md) `e1df9b227c8835c69ece6c855c68dc5b2f56a565`: suffices when for every w in its centralizer B, the commutators [u,v] with [w,u]=0 span B. New mixed residual relation f_t(w,[u,v])=f_t(v,[w,u]) and scalar elimination. Fresh Weyl pairs give a one-quaternion characteristic-zero example. Author-level; review/priority pending. Try to weaken relative span to full commutator span or find a genuine surviving bilinear defect. The unrestricted question remains open.
