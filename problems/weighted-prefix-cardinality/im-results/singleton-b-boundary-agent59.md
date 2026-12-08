@@ -15,12 +15,12 @@ Suppose b is in C, and B(w)<=d for every w, where d is fixed. Let D be the one-b
 
 ## 1. First missing layer and exact splicing
 
-The first-deficit lemma for one-b codes was proved in [A16](bayonet-linear-agent16.md). Here is the short argument to fix the conventions. L+R has unique sums, since two different representations would give different factorizations of b a^s b by the two axis words. For each s<h, the unique D-word is the unique product pair (l,r) with l+r=s, and every such product pair belongs to D. Induct on s through h: if an interior D-pair (i,j), i+j=s, occurs, represent i=l_i+r_i and j=l_j+r_j from the already saturated lower sums. If r_i+l_j>0, the lower-sum word a^{l_i} b a^{r_j} occurs, and
+The first-deficit lemma for one-b codes was proved in [A16](bayonet-linear-agent16.md). Here is the short argument to fix the conventions. Use the full axis sets L_full={i:a^i b belongs to D}, R_full={j:b a^j belongs to D} during this induction (their restrictions to i,j<h are L,R). L_full+R_full has unique sums, since two different representations would give different factorizations of b a^s b by the two axis words. For each s<h, the unique D-word is the unique product pair (l,r) with l+r=s, and every such product pair belongs to D. Induct on s through h: if an interior D-pair (i,j), i+j=s, occurs, represent i=l_i+r_i and j=l_j+r_j from the already saturated lower sums. If r_i+l_j>0, the lower-sum word a^{l_i} b a^{r_j} occurs, and
 ```
 (b a^{r_i})(a^{l_i} b a^{r_j})(a^{l_j} b)
  = b (a^i b a^j) b
 ```
-is a nontrivial UD collision. Therefore i=l_i and j=r_j. Axis words are already product pairs since b belongs to C. This gives at most one word at s, and at s=h the count differs from one, hence zero. If h is represented by L+R, neither summand is zero by the missing layer.
+is a nontrivial UD collision. Therefore i=l_i and j=r_j. Axis words are already product pairs in the full axis sets since b belongs to C. This gives at most one word at s, and at s=h the count differs from one, hence zero. If h is represented by L+R, neither summand is zero by the missing layer.
 
 For a word w outside D0 with A(w)<=h, pad it with singleton b at both ends. Write each internal a-run between successive b positions as a gap. If all gaps are <h, each is uniquely a sum of the trailing part from R and the leading part from L. This assigns to every b position a pair (leading, trailing), with the sum of all pair masses equal to A(w). If A(w)<h, each pair has sum<h and is a D0-word. Thus b w b has a factorization entirely in D0, different from the one containing w. This is impossible. The argument includes pure-a words.
 
