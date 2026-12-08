@@ -29,7 +29,7 @@ Split r into three disjoint branches rbb, rba, ra. Use rbb for dyadic remainders
 
 ## 3. Prefix-free length tags and logarithmic merges
 
-For every integer k>=1, let s=floor(log2 k)+1 be the binary digit length of k. Encode k by b^(s-1) a followed by its last s-1 binary digits, using a,b to encode 1,0. These tags are prefix-free: the first a fixes s, and tags with that s all have length 2s-1 and are distinct. Denote the tag appended to rba by v_k, and let ell_k=|v_k|, c_k=A(v_k). Thus ell_k<=L+3+2 log2 k.
+For every integer k>=1, let s=floor(log2 k)+1 be the binary digit length of k. Encode k by b^(s-1) a followed by its last s-1 binary digits, using a,b to encode 1,0. These tags are prefix-free: the first a fixes s, and tags with that s all have length 2s-1 and are distinct. Denote the full prefix consisting of rba followed by the tag by v_k, and let ell_k=|v_k|, c_k=A(v_k). Thus ell_k<=L+3+2 log2 k.
 
 Fix theta' strictly between theta and p, and positive if needed (the nonempty cases have theta>=0). Choose a positive constant C_1 such that
 
