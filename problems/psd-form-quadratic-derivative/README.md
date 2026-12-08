@@ -63,6 +63,9 @@ Source: [Solomadin, arXiv:1802.02176v4](https://arxiv.org/abs/1802.02176), §6, 
 
 **A107 explicit grouped bias tolerance:** [proof](im-results/grouped-bias-tolerance-agent107.md), [Lean](sims/GroupedBiasTolerance107.lean). For the two-/three-fair grouped base theorem with cost bound C, independent appended binary mass ratios r_i=1-delta_i need not be fair: sufficient product_i[(1+delta_i/2)(1+delta_i^2/2)]<=16/C. Reweighting b_0:b_1=(2-r):1 equalizes diagonal interpolation, leaves only quadratic row error. In d7: arbitrary correlated three-bit base plus three independent ratios >=19/20, arbitrary correlated binary+ternary base plus three ratios >=43/50, arbitrary correlated binary+quaternary base plus two ratios >=47/50. Additional unequal-ratio boxes and pointwise cost version in manuscript; four Lean kernel PASS. Independent review/priority pending, no unrestricted or original-count change.
 
+**A107 hybrid hierarchical skew theorem:** [proof](im-results/hybrid-hierarchical-skew-agent107.md), [Lean](sims/HybridSkew107.lean). In dimension-seven 2^6, four independent binary ratios <=1/1024 with two fair signs, or five ratios <=1/384 with one fair sign, are excluded. Also arbitrary correlated base masses satisfying every rare-deletion ratio <= the stated threshold, independent of the fair suffix. New twenty-node grouped basis lift (cost <=12) plus A59's binary interpolation, preserving each fair pattern through the parent hierarchy; exact finite budgets and four Lean kernel PASS. Covers mixed highly skew/fair domains not the all-strong-skew theorem. Independent review/priority pending; unrestricted [6,8] unchanged.
+
+
 
 
 
