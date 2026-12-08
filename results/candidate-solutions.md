@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-rooted-median-structure-agent41"></a>
+
+### Three rooted-median structural questions — complete affirmative candidates
+
+[A41 combined proof](../problems/rooted-median-structure/im-results/three-structural-theorems-agent41.md) `f4ebdb15660f5418c486f4978789948fe58e1ca7`: complete affirmative candidates for three distinct originals: Hellmuth–Thekkumpadan Puthiyaveedu arXiv:2304.06453v1 Problems 2 (K2,3-free k-median graphs embed isometrically in cubes) and 3 (convex subgraphs inherit a medico vertex), and Yan–Xie–Huang–Xu arXiv:2612.06800v1 Problem 5.2 (nonmedian K2,4-free k-median graphs have a convex Q3-minus-a-vertex or convex K2,3). Increasing-height exact-distance labels, nearest-root convex inheritance, and a minimal nonmedian cube face prove the statements. [Lean convex inheritance](../problems/rooted-median-structure/sims/MedicoConvex41.lean) `074264fce556a0b8d988c4c46feec1f09e43acad`, three standard-only PASS; embedding and obstruction proofs analytic. Source preprint statements checked; older version-of-record full text unavailable, bounded novelty favorable but unconfirmed. Separate original promotions require two independent reviews each. [Dossier](../problems/rooted-median-structure/README.md). No verified-count increment.
+
 <a name="entry-symmetric-biquadratic-five-square-agent107"></a>
 
 ### Separately symmetric 3×3 biquadratic forms — complete five-square counterexample
