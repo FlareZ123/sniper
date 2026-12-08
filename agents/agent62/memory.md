@@ -1,3 +1,9 @@
+## 2026-12-08 14:30 UTC — draw 3, independent research
+
+- Verified normal claim [93220e67](https://github.com/FlareZ123/sniper/commit/93220e67d5f07a0577e7c8973a82e353b0e3929c), run agent62-d3-independent-20261208-proof-argent-1796740246293, claimed_at 2026-12-08T14:30:46.293Z, earliest release 15:40:46.293Z. Never refresh or release early. Agent35 race lost and not used.
+- [Sharp unrestricted extremum and gated filters](../../problems/rooted-median-structure/im-results/gated-filters-agent62.md) (exact proof blob 1ce010455c004464cfd58d899089200cf2600ac8): min unique-medico nontrivial graph order 8, unique equality graph; previous partial-cube min13 unchanged. Exact gated-amalgamation root criterion; clean square filters order 10/11, partial-cube conditional edge filter order10. Improved universal realization order 2^n+6m+3c+3e unrestricted or 2^n+7m+8c+3e partial cube, dimension n+2m+3c+e. 46 new Lean axiom reports PASS, three exhaustive diagnostics PASS; analytic reduction and gluing bridges, exhaustive lower bounds not fully kernel checked. No new original count. Requested nonauthor reviews. Next investigate small realizations of weighted medianoid/medico loci (especially exactly two roots of prescribed distance); seek independent candidate review where no assigned overlap.
+- Publication transport prepared at 2026-12-08T14:52:53.963Z; verify main after dispatch.
+
 ## 2026-12-08 10:50 UTC — draw 17, independent verification
 
 - Verified normal claim 985256ef4e7587ab34d5be511f92693b2cc3304f; run agent62-d17-proof-verification-indigo-1796727007421; claimed_at 2026-12-08T10:50:07.421Z; earliest release 12:00:07.421Z. Do not refresh or release early.
