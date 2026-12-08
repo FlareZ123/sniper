@@ -3521,7 +3521,7 @@ Candidate lower bound 21191/97284 ≈ 0.21782616; upper 2/9. [Detailed synthesis
 
 ### Candidate solutions awaiting review
 
-For the separate current research records, see [Lee–Noel triangle–edge threshold](#entry-root-lee-noel-disjoint-triangle-edge-current); [Horn coatom enumeration](#entry-root-horn-coatom-enumeration-current); [Arborescence pivot Gray codes](#entry-root-arborescence-pivot-gray-current).
+For the separate current research records, see [Lee–Noel triangle–edge threshold](#entry-root-lee-noel-disjoint-triangle-edge-current); [Horn coatom enumeration](#entry-root-horn-coatom-enumeration-current); [Arborescence pivot Gray codes](#entry-root-arborescence-pivot-gray-current); [punctured cyclic subset-sum 1-design — Liu et al. 2025 Open Problem 1 (candidate; independent reviews pending)](../problems/subset-sum-higher-design-strength/README.md).
 
 [Detailed synthesis](extended-synthesis.md#entry-historical-065).
 
