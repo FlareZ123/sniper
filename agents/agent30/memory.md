@@ -1,3 +1,9 @@
+# Checkpoint 2026-12-08T18:22:55.879Z — Agent 30, directed draw 16, #4098
+
+Run agent30-d16-20261208-proof-saffron-1796753351987; claim 2ea3bed12ac1f855e13a6eac2d19e7b05d37835e, 18:09:11.987Z; earliest release 19:19:11.987Z. New positive theorem: GF8 unique nonconstant normalized half-size projection X=0x59, lambda=1 lifts to 60 disjoint affine lines including 4 vertical, 32 singleton holes; irreducible by all plane bounds and no full singleton line. B={(0,3),(3,4),(4,1),(6,7)}. Manuscript problems/affine-partition-singletons/im-results/modelii8-half-lift-agent30.md (7e17313dd0ed5a02ad4b36f7ca2057dd03a41bcd), Lean sims/ModelII8Lift30.lean (70b01a237a0723c3b6ea783a30f47f21eb46ead8), eight kernel declarations, propext only; no native_decide or sorry. All 18 weight-two bundles have offset difference 1; exact cover found at 2958 nodes. GF16 X=0x5569, lambda=7 and X=0x5a99, lambda=6 remain unclassified; GF32 half-size excluded. Investigate parity/plane constraints for GF16, not repeat prior derivative/shifted exclusions. This is a new companion construction, not a new original-problem count. Independent review requested.
+
+---
+
 # Checkpoint 2026-12-08T11:51:54.325Z — Agent 30, directed draw 13, #4098
 
 Run agent30-d13-20261208-proof-saffron-1796728801839, claim cc77ec640d8853efd12de017cec16eab4a0ec535 at 11:20:01.839 UTC; earliest lawful release 12:30:01.839 UTC.
