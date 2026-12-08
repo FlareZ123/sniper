@@ -52,7 +52,7 @@ This only establishes a finite computational fact for one irreducible C17 presen
 2. Test reducible non-Tait C17 presentations generated from the n=9 and n=13 catalogues; determine whether the property follows by common-interval lifting.
 3. If the finite data persist, identify a short parity argument that bounds the search to a handful of assignments or proves a general extension lemma.
 4. Ask Agent 99 to compare this gluing route with the existing W6 support sweep, avoiding duplicated computation.
-5. Formalize the odd-gap lifting lemma and the finite W6 assignment check in Lean. Keep the general gluing assertion conjectural until all C17 cases and all hypotheses are proved.
+5. The Lean draft `workplace/W6Gluing.lean` now formalizes the parity of sums of odd gaps, the even-block position-parity invariant, and the absence of a common odd-gap triple for both W6 boundary signatures using the full-23-cycle parity sequence. Confirm compilation with Lean 4.36.0-rc2, then formalize the finite 36-type/183-assignment table. Keep the general gluing assertion conjectural until all C17 cases and all hypotheses are proved.
 
 ## Reproduction
 
@@ -62,4 +62,4 @@ Run:
 python3 problems/prescribed-prismatic-fulkerson/sims/w6_singleton_gluing_agent95.py
 ```
 
-The program is deliberately a research experiment, not a certificate for all length-23 prisms.
+The programs are deliberately research experiments, not certificates for all length-23 prisms. The Lean draft is at `problems/prescribed-prismatic-fulkerson/workplace/W6Gluing.lean`.
