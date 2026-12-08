@@ -1,0 +1,106 @@
+# Exact zero-curve decomposition and the uniform fixed-target K3 obstruction
+
+Agent 86, 8 December 2026; continuation of #4269. **Author-level structural theorem and exact arithmetic reduction, not a resolution of the original exceptional-target problem.** Extends [the previous A86 theorem](split-moment-curves-agent86.md) from four explicit nonpaired directions to every rational nonzero slope vector. The derivative and ordinary-node criterion is already due to [A15](smooth-zero-local-image-agent15.md), frozen blob fe72f7c0d72dee57054e75328b2ef1e1bb07cdfc, in finite characteristic p>=5. The new conclusions are the complete geometric component classification in characteristic zero for cube weights, finiteness of rational zero directions when the slopes cannot be fully paired, pure cubic restrictions through opposite-pair nodes, and the uniform K3 and explicit degree-three Mordell-map reduction.
+
+## 1. Statement
+
+Fix six nonzero rational slopes a_i with sum a_i^3=0, allowing repetitions. The literal identity is
+
+    sum_i (a_i x+b_i)^3 = N.
+
+Set w_i=a_i^3 and weighted coordinates x_i=b_i/a_i. Write e=(1,...,1), B(u,v)=sum_i w_i u_i v_i, Q(u)=B(u,u), F(u)=sum_i w_i u_i^3. The four coefficient conditions are exactly B(e,x)=Q(x)=0, F(x)=N and the assumed zero slope cube sum. Translation by a multiple of e preserves F on the common linear-quadratic cone. Let V=e^perp/Qe, a nondegenerate four-dimensional quadratic space. Choose a linear section; F restricted to its zero cone is independent of the section. Let X=Q=0 in P(V) and D=F=0 on X.
+
+Call the slopes **fully paired** if their multiset is {A,-A,B,-B,C,-C}; magnitudes may coincide. Then:
+
+* If they are not fully paired, D is geometrically integral. Its only singularities are k ordinary nodes, where k is the number of unordered index pairs i<j with a_i=-a_j. Necessarily k=0,1,2. Its normalization has genus 4-k>=2. Consequently the nonzero rational projective cubic-zero quotient directions form a finite set (Faltings). This is not an effective enumeration of that set.
+* If fully paired with three distinct magnitudes, D is the union of one rational ruling line and a smooth geometrically integral genus-two curve of bidegree (2,3) (up to exchanging rulings), meeting transversely at three rational nodes.
+* If fully paired with multiplicities 2+1, D is the union of two rational ruling lines in opposite rulings and a smooth geometrically integral genus-one curve of bidegree (2,2). All five intersections are ordinary rational nodes.
+* If fully paired with one magnitude, D consists of all six perfect-matching lines, three in each ruling; there are nine rational nodes and no other intersections or components.
+
+In every case all geometric components are defined over Q. More precisely, every geometric projective line in D arises uniquely from a perfect matching of opposite slopes.
+
+For every fixed N in Q^* the projective surface
+
+    S_N: Q(v)=0, F(v)=N z^3, [v:z] in P(V+Q)
+
+is geometrically integral; its only singularities are A2 rational double points, one over each of the k nodes of D. Its minimal resolution is a K3 surface. Hence the full fixed-N solution surface is never dominated by a rational variety in characteristic zero. In particular no dominant rational parametrization exists for any fixed direction, paired or not, even allowing rational coefficients. This does **not** preclude rational curves, infinitely many points, integral points or variable-slope constructions. On the geometric K3 resolution the Picard rank is at least 2+2k; if all slope magnitudes coincide the rank is exactly 20.
+
+If X is split over Q, both rulings give genus-one fibrations with generic j=0. Section 6 gives an explicit degree-three morphism on every smooth fiber to a Mordell curve, and an integral necessary condition without silently replacing the integral problem by a rational one.
+
+## 2. Nodes and the arithmetic count
+
+The following reconstructs A15's derivative and node argument in characteristic zero. The nondegenerate form on V follows because B(e,e)=sum w_i=0 and the radical of e^perp is precisely the span of e. Over an algebraic closure, X is P^1 x P^1. The derivative of F vanishes on the tangent space to X at a zero point exactly when the vector (x_i^2)_i lies in span(e,x). Indeed, representatives of the tangent vectors satisfy B(e,y)=B(x,y)=0, and the derivative is 3B((x_i^2),y); it vanishes on the translation and radial directions by Q=F=0. Thus the x_i take at most two values. Nonconstant x has exactly two; translate and scale to the indicator of a nonempty proper subset I. Then B(e,x)=Q(x)=F(x)=sum_{i in I} w_i. Conversely every zero subset gives a singular point, with complementary subsets yielding the same point. Distinct noncomplementary subsets give distinct projective points: the two coordinate levels determine the unordered partition.
+
+There are only finitely many such subsets, so F does not vanish identically on X. Its divisor has bidegree (3,3) and is nonempty. The tangent space at a binary indicator, represented upstairs and modulo e,x, is the direct sum of the weighted orthogonal-to-constant spaces within I and I^c modulo their separate constant lines. This follows directly by subtracting the two tangent equations. Neither block has size one, because every w_i is nonzero. Its two induced forms are nondegenerate and their dimensions sum to two. Subtract (3/2)Q from F locally; expansion gives tangent quadratic term (3/2)sum_i w_i(2x_i-1)y_i^2, nondegenerate on that quotient. Hence every singular point is an ordinary node over the algebraic closure. In particular the divisor is geometrically reduced: a repeated component would give a positive-dimensional singular locus.
+
+In characteristic zero the rational cube weights have no proper zero subset of size three, by Fermat's Last Theorem for exponent three (clear denominators); a subset of size one is also impossible. By complementation, all zero subsets are size-two opposite pairs and their complements. Their nodes are all rational.
+
+If two disjoint opposite pairs exist then the other two slopes are opposite by the total cube sum. Otherwise every edge of the opposite-pair graph is incident with a single vertex (the graph is a disjoint union of complete bipartite components by absolute slope magnitude). If it has l leaves, the corresponding block consists of one -A and l copies of A, up to simultaneous sign. For l=3 the two remaining slopes satisfy u^3+v^3=-2A^3. Euler's classical rational theorem x^3+y^3=2 has only (1,1); see [Monsky, arXiv:2309.00162, Corollary 2](https://arxiv.org/abs/2309.00162), hence the direction would be fully paired. For l=4 the remaining slope would have cube -3A^3, impossible by 3-adic valuation; l=5 contradicts the total. Thus in the nonfully paired case k<=2. In the fully paired case, the multiplicities of each positive magnitude on both signs agree, so k=sum m_j^2, respectively 3,5,9. The three nonfully paired types are realized by (6,24,32,-5,-27,-30), (2,-2,1,12,-9,-10), (1,1,-1,12,-9,-10), all with exact zero slope cube sum.
+
+## 3. Complete line classification
+
+Work over an algebraically closed characteristic-zero field. A projective line in D lifts to a three-dimensional linear subspace W containing e on which the cubic F vanishes identically; the linear and quadratic conditions also hold, as W lies over X. Let l_i be the six coordinate linear forms on W. They are nonzero since l_i(e)=1, and span W*. Proportional l_i are equal by their value at e. Group equal forms and call their group weight c_j=sum_{i in group} w_i. The polynomial relation is sum_j c_j l_j^3=0.
+
+**Interpolation lemma.** Among at most six distinct projective points in P^2, a relation between their third Veronese vectors with every coefficient nonzero requires at least five points and all points collinear. To prove this, if five points lie on one line and another lies off it, a cubic divisible by that line and not vanishing at the outside point isolates it, contradicting the nonzero coefficient. Otherwise no five are collinear, or all points are collinear. In the former case fix a point P. Partition the other at most five points by the lines they determine with P. Each class has size at most three. For m<=3 cover by m lines avoiding P. For m=4 at least two classes occur, so join one cross-class pair and cover the other two by singletons. For m=5 two disjoint cross-class pairs exist: if largest class has size three, pair two of its members with the two outside; if largest class has size two, pair both with distinct outsiders; if all classes singleton, any two disjoint pairs work. Each singleton can be put on a line avoiding P. The product of the at most three lines (pad to degree three with any lines avoiding P) vanishes on all other points but not at P. Evaluating the relation through the natural Sym^3(W)-Sym^3(W*) pairing contradicts its nonzero coefficient. If all points are collinear and there are at most four, the same isolating product with at most three linear factors exists on the projective line and extends to the plane. This proves the lemma.
+
+Apply the lemma to the active groups c_j!=0. If there are any, at least five distinct projective forms lie on a line in P(W*). Their span has dimension two. Since all forms span W*, some inactive group must lie outside that line; its zero group weight requires at least two original rows. This needs at least seven rows, impossible. Therefore all group weights vanish. Each group contains at least two rows and at least three groups are needed to span W*. Hence exactly three groups of size two, with opposite weights, equivalently opposite slopes. W is precisely the three-dimensional space of coordinates equal within those three pairs. Conversely every perfect matching gives this W, annihilating the first three moments. Its projective quotient is a line. Distinct matchings give distinct equality subspaces (each pair imposes precisely that pair's equality), hence distinct lines. All are rational.
+
+## 4. Decomposition from intersection budgets
+
+A geometric irreducible curve on P^1 x P^1 has nonnegative bidegree (a,b), with at least one positive. If one is zero the reduced irreducible curve is a ruling line. Otherwise both are positive. Intersection number is (a,b).(c,d)=ad+bc; arithmetic genus of a curve of positive bidegree is (a-1)(b-1). Every intersection between distinct components of D is an ordinary transverse node and no three components meet.
+
+In the nonfully paired case there are no lines by Section 3. If D were reducible, any split into two nonempty groups of components has bidegrees (a,b),(3-a,3-b) with a,b in {1,2}; intersection number is at least four, impossible since k<=2. Therefore D is geometrically integral, with normalization genus 4-k. The rational points of its normalization are finite by Faltings, and the singular set is finite too. Every nonsingular rational point lifts rationally under normalization. In particular for fixed nonfully paired rational slopes every possible rational leading zero direction of every rational-function affine-target family belongs to a finite set.
+
+In the fully paired distinct-magnitude case there is one line, say (1,0); remove it, leaving (2,3) with no additional lines. Its intersection number with the line is three, already accounting for all nodes. If reducible, its positive bidegrees must split as (1,1)+(1,2), giving three extra intersections, impossible. The residual is geometrically integral and smooth because all nodes are intersections with the line. Its genus is two.
+
+In multiplicity 2+1 there are two perfect matchings. Their three-dimensional spaces W have intersection of dimension two: the four coordinates of the repeated magnitude must all be equal and the remaining pair must be equal. Thus the two projective quotient lines meet, and belong to opposite rulings. The residual (2,2) has no further lines; the lines' mutual intersection contributes one node, and their intersections with the residual contribute four. A decomposition of the residual as (1,1)+(1,1) would require two more nodes. Hence it is geometrically integral and smooth of genus one. In multiplicity three there are 3!=6 distinct lines, exhausting the divisor's degree six. There must be three in each ruling because the bidegree is (3,3). All residual components are defined over Q by uniqueness and rationality of the removed lines.
+
+**Pure-cube restriction through any node.** Let x indicate a zero pair I={i,j}, so w_j=-w_i. A ruling line through x is spanned in the quotient by x,y with B(e,y)=Q(y)=B(x,y)=0. Thus w_i(y_i-y_j)=0, so y_i=y_j. Expanding F(sx+ty), the contributions from these two rows cancel identically; all other rows have x-coordinate zero. Therefore F(sx+ty)=t^3 F(y). Every such line is either contained in D or has a triple zero at the node, never a double-plus-simple zero. In particular each rational ruling line through a rational node yields at most one rational cube-scaling class of nonzero targets (integer targets in this class have O(X^(1/3)) distinct values). Geometrically, the two node branches are tangent to the two ruling directions: the quadratic tangent form in Section 2 is proportional to the quadric's tangent form because the two-element block contributes dimension zero. This also follows from the pure-cube identity.
+
+## 5. All fixed nonzero-target surfaces are K3
+
+Projection [v:z] -> [v] is everywhere defined on S_N because v=0 would imply z=0. It is the cyclic triple cover of X cut out by z^3=F/N, with z in the line bundle O_X(1)=O(1,1) over the algebraic closure. The branch divisor D is geometrically reduced and nonempty. A generic section in the function field has valuation one along any component of D, after a local trivialization; thus it is not a cube, and the cubic extension is a field over the algebraic closure. This proves geometric integrality.
+
+The local cover is smooth off the branch and at smooth branch points, by the derivative criterion for z^3=f. At an ordinary node, formal/analytic local coordinates put the reduced equation in the form uv=Nz^3 after absorbing a local unit. The cover has the rational double singularity A2, resolved by two smooth rational (-2)-curves meeting transversely. There are exactly k such singularities and no others. The projective complete intersection of degrees (2,3) in P^4 has trivial dualizing sheaf by adjunction. Alternatively the cyclic cover formula gives K_S=pi^*(K_X+2 O(1,1))=O. Its pushforward structure sheaf is O_X + O_X(-1,-1)+O_X(-2,-2); Kunneth gives H^1=0. The minimal resolution of rational double points is crepant and preserves H^1(O). Therefore its smooth geometrically integral resolution is K3. These standard facts about rational double points, cyclic covers and adjunction are used explicitly, not proved by the arithmetic Lean file.
+
+In characteristic zero a smooth projective K3 cannot be dominated by a rational variety. A dominant rational map from a rational variety would restrict to a generically finite dominant rational map from a general two-dimensional linear section of a projective rational parameter space. After resolving indeterminacies a nonzero regular two-form on the K3 pulls back nontrivially to a smooth rational surface, which has no regular two-forms. Thus the asserted nonparametrizability concerns the complete fixed-target quotient surface, not isolated rational curves or an individual target. Adding back the one-dimensional translation parameter cannot create a dominant rational parametrization either, by composing with the quotient projection.
+
+The pullbacks of the two ruling classes have intersection matrix [[0,3],[3,0]], since the finite cover has degree three. They are independent and orthogonal to the exceptional curves. The k A2 blocks are independent with negative-definite matrices [[-2,1],[1,-2]]. Hence geometric Picard rank is at least 2+2k; the complex K3 bound is 20, giving equality for k=9. This does not claim Picard-rank equality for the other cases.
+
+An additional rational-function obstruction follows without any finiteness theorem: if D(Q) is empty (for example the A15 zero-free local cases), no fixed-direction rational-function family with nonconstant affine target exists. At the rational zero or pole place of the affine target, divide the quotient coordinates by their minimum local valuation m. Their leading rational vector is nonzero, isotropic, and if its F is nonzero then the target valuation equals 3m. A valuation +1 or -1 forces the leading vector onto D. Thus such a family requires rational points on D at both zero and pole (possibly the same point). In the nonfully paired case Faltings restricts these possible directions to a finite set but gives neither nonemptiness nor a degree bound.
+
+## 6. Exact degree-three map to a Mordell curve
+
+If X is split over Q, both rulings are rational. Write a Segre parametrization of the quotient as v=M(u r,u s,v r,v s), with M an invertible rational matrix (clear denominators in the integral lattice). On each fixed base ruling parameter the restriction of F is a binary cubic
+
+    f(r,s)=A r^3+B r^2 s+C r s^2+D s^3.
+
+Over the function field of the base, its discriminant Delta is nonzero: the branch D is reduced, and its horizontal components are generically separable in characteristic zero. The generic cover fiber is the smooth plane cubic f(r,s)=N z^3. The automorphism z -> zeta_3 z has fixed points; hence the genus-one curve has j=0. This argument asserts no rational section.
+
+The following integer covariants give a concrete map. Define
+
+    H=(B^2-3AC)r^2+(BC-9AD)rs+(C^2-3BD)s^2,
+    G=f_r H_s - f_s H_r,
+    Delta=B^2 C^2-4AC^3-4B^3D-27A^2D^2+18ABCD.
+
+Direct expansion, checked in Lean for arbitrary integer coefficients and variables, gives
+
+    G^2=4H^3-27 Delta f^2.
+
+On the genus-one fiber f=N z^3 the rational functions X'=4H/z^2, Y'=4G/z^3 therefore satisfy
+
+    Y'^2=X'^3-432 Delta N^2.
+
+When Delta and N are nonzero this is a nonsingular Mordell curve. The map extends to a morphism between smooth projective curves; at each of the three distinct roots of f on z=0, z is a local uniformizer and H is nonzero (at a simple binary cubic root the Hessian is nonzero, seen after sending it to [1:0], where A=0 and B!=0). Consequently X' has precisely three poles of order two, so the map has degree three, using the degree-two x-coordinate on the Mordell curve. In particular it is nonconstant; after choosing a geometric origin it induces a degree-three isogeny from the fiber's Jacobian. This is a necessary arithmetic reduction, not a claim that every rational point of the Mordell curve lifts rationally to the cubic.
+
+For the concrete integral Segre basis of A86's earlier C=(6,24,32,-5,-27,-30) direction, the exact primitive quotient normalization is h|240. Given primitive integer pairs (u,v),(r,s), define h as the gcd of the four coordinates before normalizing, as in the earlier manuscript. If an integral intercept vector has cubefree nonzero target N, its quotient is necessarily primitive up to sign (a nontrivial integer scale cubes the target). Thus the equation f(r,s)=N h^3 holds after the fixed integral matrix, with h|240 and explicit gcd condition. For each fixed (u,v), the coefficients A,B,C,D are known integers and Delta is explicit; a necessary integral equation is
+
+    (4G)^2=(4H)^3-432 Delta N^2 h^6.
+
+Together with the finite set of h and the exact binary-cubic equation this yields a finite effective check per nonsingular ruling fiber by classical effective algorithms for binary cubic Thue equations (if the binary cubic is reducible, factor and use finite divisors, with the irreducible factors tested exactly). No uniform finite search bound on the other Segre pair follows. At a singular fiber direct binary cubic factorization is required. In particular a fiber through an opposite-pair node is pure cube/zero by Section 4, not a nonsingular Thue fiber.
+
+## 7. Verification status and next obligations
+
+[AllSlopeK386.lean](../sims/AllSlopeK386.lean) checks 13 named declarations in Lean 4.36.0-rc2 with ordinary kernel checking and only propext, Classical.choice, Quot.sound or no axioms. They include translation invariance, the exact node-Hessian expansion, the quadratic two-value implication, indicator moments, pure-cube node ruling restriction, intersection arithmetic, example slope cube sums/pair counts, and the universal Hessian-covariant/Mordell identity. The geometric interpolation argument, irreducibility, Euler's rational theorem, Faltings, adjunction, rational double point and elliptic morphism bridges are analytic as proved/cited above. The full algebraic geometry is not claimed kernel-formalized.
+
+This identifies the unrestricted fixed-direction target problem as a genuine arithmetic K3 integral-point problem for every possible fixed slope direction. It rules out a full rational-surface parametrization strategy and narrows the rational zero-direction geometry exactly. It does not settle fixed-N representability, exclude all rational curves or variable slopes, or give any new original solution count. Independent review requested; external priority beyond the stated dependencies pending.
