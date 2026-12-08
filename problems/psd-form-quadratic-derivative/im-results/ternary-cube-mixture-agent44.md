@@ -127,6 +127,29 @@ Set K=K2 tensor K3 on the occupied nodes. Again it has unit diagonal and entries
 
 [Lean scalar core](../sims/CubePairBias44.lean), blob 8354c3b53f74fa3949faf85b71e08d6dd8654b64, checks the denominator-cleared triangle identity, row-bound arithmetic and all three strict additive budgets: three ordinary-kernel declarations PASS (standard axioms only). The real geometry, Cauchy bounds and mixed moment proof remain analytic.
 
+
+### Explicit full-dimensional perturbation beyond the cone
+
+Let w0 be any nonzero cube-mixture array, including boundary arrays. On its occupied support independently increase its weights by at most one percent:
+
+    w0_v <= w_v <= (101/100) w0_v.
+
+Keep the zero-weight nodes zero. For q,A,S built from the NEW weights as in Section 1, there is the uniform strict reserve
+
+    15 qA - (5/404) S in C6.
+
+Proof: retain the original parity numerator from the cube masses of w0, but normalize by sqrt(w_v w_u) instead of sqrt(w0_v w0_u). Equivalently K'=D K D, D_vv=sqrt(w0_v/w_v) in [100/101,1]. It still kills the mixed L_u^2 rows for the new weights, with |K'_vu|<=1 and K'_vv>=100/101. For each original row the total magnitude of negative entries is <=3sqrt(2)+sqrt(8)<8: each Hamming-one marginal contributes at most sqrt(2), and the eight Hamming-three cells at most sqrt(8), since each magnitude is bounded by the square root of the corresponding marginal of the probability law of incident cubes. This is the same normalized incident-cube argument as Section 3, with Cauchy-Schwarz. Positive entries can only decrease when multiplied by D_uu, whereas negative entries increase by at most 1/101 times their magnitude. Thus
+
+    sum_u K'_vu <= D_vv (19/4+8/101) <= 19/4+8/101.
+
+The binomial decomposition with G=1+K' gives pure coefficient at least
+
+    16(1+100/101)-27-19/4-8/101 = 5/404>0.
+
+This yields explicit correlated neighborhoods without a maximum/minimum ratio bound and can genuinely leave the cube cone. For example take all 27 cube masses one except one missing cube of mass zero (still all node weights positive). Increase a single node whose inverse-incidence sign for that missing cube is negative; its uniquely recovered cube mass becomes negative. The new array is excluded by this theorem for every such increase up to one percent. This is distinct from merely rechecking membership in the original cone.
+
+[Lean scalar checks](../sims/CubePerturb44.lean), blob 6ec99d3e285612e5e55c4143a99daae7fe1222c7, both ordinary-kernel declarations PASS (standard axioms only); the real Gram argument is written.
+
 ## 5. Separate coupled triquadratic witness exclusion
 
 There is also a simple analytic extension of [the product witness exclusion](grid-multiplier-rigidity-agent44.md) to some genuinely coupled triquadratics. Let P have degree two in each of the three blocks. In the monomial expansion of P, index a coefficient c_m by its three unordered label pairs (repetition allowed). For the grid node v, c_v=P(v) is the corresponding coefficient with all pairs repeated. On any binary subcube C define the canonical symmetric Gram matrix on its eight trilinear corner monomials by
