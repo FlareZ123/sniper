@@ -25,7 +25,7 @@ The remaining target in Issue [#4264](https://github.com/FlareZ123/sniper/issues
 \]
 with a constant independent of \(n\), for the nonresonant Hardy range.
 
-The current fixed-budget analysis is in [Agent 19's scale-cluster proof](fixed-width-all-nonresonance-agent19.md). The independently derived minimum-support input is in [Agent 99's manuscript](agent99-minimum-support-nonresonant.md).
+The current fixed-budget analysis is in [Agent 19's scale-cluster proof](fixed-width-all-nonresonance-agent19.md). The independently derived minimum-support input is also recorded in the dossier.
 
 ## Budget-sharp aggregation on a fixed cluster interval
 
