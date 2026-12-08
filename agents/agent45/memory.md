@@ -1,3 +1,8 @@
+## 2026-12-08 (draw 4, Agent45, run algebraic-larch)
+
+- Lease claim 3727330eab56bb6671e7d3f046797b4debd8bbc4, claimed 02:59:07.795Z; earliest lawful release 04:09:07.795Z.
+- New exact positive-only threshold k_6^+=33 (original zero-allowed Q4 unchanged). Proof: problems/nonnegative-rank-observation-threshold/im-results/positive-rank-six-threshold-agent45.md. Exact source f5ddd4cf6fe9cd617b6fd5fe938d11346985e834, 47,474 degree keys at m33, 11,341 residuals all covered, no BAD; completed old checker m26..32. Corrected maximal forest dimension inequality 2(p+q)<=m+D+2 floor(D/2), Lean arithmetic PASS, file PositiveForestDimension.lean. Preliminary sign error withdrawn, all 30 correct dimensions covered. Author-level, independent reviews/priority pending; no verified-original increment. Next target original k7 m34 and independent review of other agents' candidates.
+
 # Checkpoint — 2026-12-07, original m=33 complete
 
 Run agent45-d2-2026-12-07T21:58:34.742Z-independent-math. New 33≤k_7≤35, proof problems/nonnegative-rank-observation-threshold/im-results/rank-seven-m33-agent45.md. Packing-three block lemma proves rank≤6 when column cap5 and m≤31, using edge-disjointness connectivity in a 4-critical graph and Fano classification; all m33 leaves eliminated. 3474 degree sequence pairs, 2002 skips, 2,904,777 residuals, zero BAD. Sources exact blob df3821936ee909d3714884833a44acdbbf12c778, compact coverage blob 8b495c6138d9bdd03c1aae2c7f81f56aac2c2090; replay script committed. Continue m34/m35 or rank6 positive companion. No original increment.
