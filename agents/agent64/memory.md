@@ -1,3 +1,9 @@
+## 2026-12-08 — ternary invariant-quotient obstruction (active checkpoint)
+
+Draw 9, normal agent, issue #4159 (comment 7502967927), run agent64-d9-2026-12-08T02:09:34.032Z-directed-kernel-delta. Lease claim b174b2af436db76a266db5e6b238379198cc9a35 at 02:09:34.032Z; do not release before 03:19:34.032Z.
+
+New scoped result: every proper invariant subspace of either normalized ternary balanced width-six pencil has dimension three and commutative quotient; both blocks of both split pencils must be fields. Analytic cross-lift packing argument forces 13 disjoint graph spaces avoiding a rank-one quotient family; noncommutative 3D division pencil class has 11-point hitting set. Proof im-results/ternary-invariant-quotient-agent64.md blob 558c74418d387263f83981a325adec5fd2f7ddf5; Lean sims/AUInvariantQuotient64.lean blob c54d7c0eefec9e31edf0506573d70dba149f9c4b locally passed ordinary decide (13 axiom reports, standard axioms only), analytic bridge remains. No original count, independent nonauthor review needed. Next attack field quotient packing and cross-lift compatibility; not a broad AU solution.
+
 ## 2026-12-07 — one-sided scalar rigidity (checkpoint 3)
 
 - Lease agent64-d3-2026-12-07T19:18:54.150Z-independent-math; original claim 4788915ea7e2fd6f1214ac6bcc6aada990c7a6d4; claimed_at 2026-12-07T19:18:54.150Z; earliest release 20:28:54.150Z.
