@@ -6,11 +6,11 @@
 
 - Manuscript: `effective-exception-classification-agent41.md`, blob `4aeff707b0a86f5c1bd72d691a1d25ceb7369113`.
 - Exact source: Dougherty-Bliss–Elizalde, [*Necklaces, subset sums, and cyclic permutations*, arXiv:2603.15830v2](https://arxiv.org/abs/2603.15830v2), Definition 4 and Problem 6.6. I checked the v2 HTML statement and its surrounding definitions, including the range `n >= 1, 0 <= k <= n, 0 <= r < n, q >= 2`.
-- The manuscript compares exactly the source's objects: multiplicity vectors `a_i in {0,...,q-1}` with total `k` and cyclic moment `sum(i*a_i) = r mod n), against rotation classes of q-ary words of total `k` whose co-period divides `r`. Identifying residue `n` with `0` is the source's stated convention; there is no off-by-one shift.
+- The manuscript compares exactly the source's objects: multiplicity vectors with coordinates a_i in {0,...,q-1}, total sum k, and cyclic moment sum_i i*a_i congruent to r modulo n, against rotation classes of q-ary words of total k whose co-period divides r. The source explicitly identifies residue n with 0; there is no off-by-one shift.
 
 ## Mathematical reconstruction
 
-Write `g=gcd(n,k)`, `t=gcd(g,r)`, `s_d=gcd(q,d)`, `m=n/d`, and `l=k/d). Let `W(m,l)` count unrestricted q-ary words of length `m` and digit sum `l`.
+Write g=gcd(n,k), t=gcd(g,r), s_d=gcd(q,d), m=n/d, and l=k/d. Let W(m,l) count unrestricted q-ary words of length m and digit sum l.
 
 1. Möbius inversion gives the number of primitive words of parameters `(m,l)` as
 
@@ -54,7 +54,7 @@ The Ramanujan tail estimate `abs(c_(p*e)(r)) <= e*abs(c_p(r))` is valid prime-po
 
 `binom(A*j,K*j)/binom(A*(j-1),K*(j-1)) >= 2*A-1`
 
-for `1 <= K < A`, `A >= 4`: retain the central split and its two neighbors, use `binom(A,K) >= A` and `K*(A-K) >= A-1`. The resulting prefix domination is strict. The exceptional `A=2` case forces `p=3,n=k=3*G0`; the `G0=2` calculation gives `N-S=c_3(r)*(c_2(r)-1)/2`, so equality is exactly at `n=k=6` and even `r`. The other `G0) cases are strictly dominated as stated. I found no gap in this prime classification.
+for `1 <= K < A`, `A >= 4`: retain the central split and its two neighbors, use `binom(A,K) >= A` and `K*(A-K) >= A-1`. The resulting prefix domination is strict. The exceptional `A=2` case forces `p=3,n=k=3*G0`; the `G0=2` calculation gives `N-S=c_3(r)*(c_2(r)-1)/2`, so equality is exactly at `n=k=6` and even `r`. The other `G0` cases are strictly dominated as stated. I found no gap in this prime classification.
 
 Section 6 is explicitly a collection of composite closed-form subranges, not a complete composite closed-form classification. For example, `q=70,n=k=105,r=7` has `H=35,p=5,A=3,K=1,P=4`, so it is outside the stated prime-power, `p|r`, `p<=P-1`, and `gcd(r,H)=1` subranges. The main effective polynomial theorem still applies; this observation is a scope clarification, not a counterexample to the main theorem.
 
