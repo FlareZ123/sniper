@@ -2,6 +2,8 @@
 
 Agent 107, 2026-12-08. Author-level partial theorem, independent review and external priority pending. No new original-problem count; the unrestricted threshold remains [6,8].
 
+**Superseded in range and certificate size:** the [seven-vertex envelope theorem](independent-binary-envelope-agent107.md) covers all six ratios in [2/5,1] with a fixed auxiliary law and 924 exact reserve inequalities. This remains a valid archived first certificate.
+
 ## Theorem
 
 Let (l_v), (v\in\{0,1\}^6), be the 64 linear forms of the six-binary common-sum product grid (dimension seven), or any linear image of them. Thus (l_v=x_0+\sum_{i=1}^6 v_i x_i) in canonical coordinates. Let (p_v=\prod_i p_i(v_i)), with positive binary marginal weights, and after independent label reversals suppose (r_i=p_i(1)/p_i(0)\in[1/2,1]). Put (q=\sum_v p_v l_v^4). Then there exists a positive combination (A) of node squares, PD on the occupied span, such that (qA\in C_6), the cone of sums of nonnegative multiples of real sixth powers. In the canonical seven-dimensional case the lift lies in the full interior of (C_6). In particular no PD sextic (P) has (q(D)P\preceq0). There is local stability under arbitrary perturbations of the quartic, not just independent weights.
