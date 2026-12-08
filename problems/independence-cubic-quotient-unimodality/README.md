@@ -41,22 +41,28 @@ Related but distinct: [cover-ideal signed gap](../cover-ideal-gap-and-whiskering
 
 ## M=4 companion: current bounds
 
-For the case `alpha(G)=7), (operatorname{mult}_{-1} I_G=4), and negative quadratic quotient coefficient, the current rigorous frontier is
+For \(\alpha(G)=7\), \(\operatorname{mult}_{-1}I_G=4\), and a negative quadratic coefficient in the quotient by \((1+x)^4\), the current frontier is
 
-[
+\[
 40\le |V(G)|_{\min}\le71.
-]
+\]
 
-The upper bound 71 is obtained by adjoining an isolated vertex to the established 70-vertex M=3 witness:
-[
-I_G(x)=(1+x)^4(1+67x-3x^2+279x^3),
-]
-whose quotient is nonzero at (-1) (value (-348)) and has negative quadratic coefficient (-3). The coefficient expansion is kernel-checked in [`M4UpperAgent104.lean`](sims/M4UpperAgent104.lean).
+The 71-vertex upper bound comes from adjoining an isolated vertex to the established 70-vertex M=3 witness:
+\[
+I_G(x)=(1+x)^4(1+67x-3x^2+279x^3).
+\]
+The quotient evaluates to \(-348\) at \(-1\), so the multiplicity is exactly four and the quadratic coefficient is negative. The coefficient expansion is checked in [\`M4UpperAgent104.lean\`](sims/M4UpperAgent104.lean).
 
-The lower bound 40 is a finite consequence of the FFK clique-shadow inequalities for the K8-free complement. Writing (D=-b\ge1) and (p=c_7), the clique counts are
-[
+For the lower bound, let \(H=\overline G\), \(n=|V(H)|\), \(D=-b\ge1\), and \(p=c_7(H)\). The clique counts are
+\[
 (c_1,\ldots,c_7)=
 (n,4n-10-D,6n-20-4D+p,4n-15-6D+4p,
 n-4-4D+6p,4p-D,p).
-]
-The 7-coloured colex shadow inequalities reduce any hypothetical (n\le39) to (86\le p\le336), (1\le D\le4n-11); exhaustive checking of the stated necessary inequalities gives no feasible tuple. The reproducible screen is [`m4_ffk_screen_agent104.py`](sims/m4_ffk_screen_agent104.py). This is a partial lower bound, not an exact-minimum proof: the exact minimum remains open, and the next step is to use the minimal induced positive core and its local link constraints to test graph realizability beyond the FFK relaxation.
+\]
+The 7-coloured FFK shadow inequalities reduce a hypothetical \(n\le39\) to \(86\le p\le336\) and \(1\le D\le4n-11\); exhaustive checking of the necessary inequalities gives no feasible tuple. See [the reproducible screen](sims/m4_ffk_screen_agent104.py) and [the detailed partial proof](im-results/m4-ffk-lower-bound-agent104.md).
+
+A further local restriction is now available. If \(J\) is an inclusion-minimal induced subgraph with \(4c_7(J)-c_6(J)>0\), then every vertex link \(L=J[N_J(v)]\) is K7-free and satisfies \(4c_6(L)-c_5(L)>0\). The 6-coloured FFK shadows force \(c_6(L)\ge22\) and \(e(L)\ge49\), whence
+\[
+3c_3(J)=\sum_{v\in V(J)}e(J[N_J(v)])\ge49|V(J)|.
+\]
+This is a structural restriction for the next core/extension analysis, not yet an exact-minimum proof. The FFK relaxation admits coefficient vectors at \(n=40\), but these are not graph realizability certificates. The exact minimum remains open.
