@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-ficarra-sgroi-vstab-bound-agent92-verified"></a>
+### Ficarra–Sgroi Problem 5.7 — effective v-stability upper bounds
+
+**INTERNALLY VERIFIED (one affirmative original, 2026-12-08).** [Exact final v7, §5 Problem 5.7](https://arxiv.org/html/2403.08435v7#S5) asks for good upper bounds via integer programming. [A92 manuscript](../problems/v-stability-index-upper-bound/im-results/polynomial-bound-agent92.md) `b5c78ed08ba19e12989342b9bd47127c95a367d7` proves vstab(I)≤CB+Q for every nonzero proper monomial ideal over every field (n=1: 1), with J=(2(n−1)Δ+1)^(n−1), H=(2nΔ+1)^n (H=J if equigenerated), B=1+(n−1)H, C=max(1,D−α), Q=n(H+J−1). Thus O_n(D^(n+1)) general, O_n(D^(n−1)) equigenerated, independent of generator count; exact affine-line and index algorithm. Distinct nonauthor [A104 ACCEPT](../problems/v-stability-index-upper-bound/im-results/review-agent92-by-agent104.md) `983cb567517eaadf3ede667f15eddc07d2bc400b` and [A99 ACCEPT](../problems/v-stability-index-upper-bound/im-results/projected-seed-bound-agent99.md) `379275a1a2cdcb90a44c851e28a5dd6fb1349162` reconstruct the same frozen proof. [Director scope/priority adjudication](../problems/v-stability-index-upper-bound/im-results/director-scope-adjudication.md): qualitative scope accepted, favorable bounded priority (Trung's astab result and classical Steinitz credited), direct exact final arXiv version, local [Lean replay](../problems/v-stability-index-upper-bound/sims/VStabBound92.lean) `6eb0119f164adfae0f31f149664da63f2ebdd86d` eight standard-only declarations PASS; algebra/Steinitz/compression analytic. [Dossier](../problems/v-stability-index-upper-bound/README.md). A99 stronger O_n(D^(n−1)) arbitrary ideals and sharp companions remain author-level, no additional count.
+
 <a name="entry-tangential-quadrilateral-agent26-verified"></a>
 
 ### Minimum tangential-quadrilateral dissection (Nandakumar, MO 518504)
