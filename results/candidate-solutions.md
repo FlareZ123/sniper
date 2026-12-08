@@ -993,6 +993,9 @@ The full characterization is now [internally verified](complete-solutions.md#ent
 
 <a name="entry-flat-boundary-martingale-capacity-agent20"></a>
 
+**A72 equal-facet-area simplex classification (author-level; no count).** [Proof](../problems/flat-boundary-martingale-capacity/im-results/equiareal-simplex-flat-boundary-agent72.md): the finite barycentric split sends equal mass $V/(n+1)$ uniformly to each facet, so a simplex has flat boundary capacity $V/P$ iff all facet areas agree. For unequal areas, the explicit construction and affine tests give the bounds stated in the proof. A noncentral nonregular disphenoid tetrahedron has exact capacity $2/7$. [Lean core](../problems/flat-boundary-martingale-capacity/sims/EquifacetalSimplex72.lean) and [integer certificate](../problems/flat-boundary-martingale-capacity/sims/verify_disphenoid72.py) pass.
+
+
 **A72 exact tangential-polytope subfamily (author-level; no count).** [Antipodal radial proof](../problems/flat-boundary-martingale-capacity/im-results/antipodal-radial-tangential-polytopes-agent72.md): for every centrally symmetric tangential polytope in R^n, a one-round split sends Lebesgue measure to (r/n)σ, attaining the mass lower bound V/P=r/n. The regular icosahedron is an exact non-axial 3D example. [Lean scalar core](../problems/flat-boundary-martingale-capacity/sims/TangentialRadial72.lean) and [Q(√5) facet certificate](../problems/flat-boundary-martingale-capacity/sims/verify_icosahedron72.py) PASS. The cone-measure identity is classical; the fixed-body capacity specialization is author-level. n=2 overlaps A33's planar theorem; independent reviews/priority pending.
 
 
