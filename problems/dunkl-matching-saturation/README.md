@@ -1,6 +1,6 @@
 # Dunkl matching-algebra saturation
 
-**Status (8 December 2026): Active.** The full local-complement boundary is classified below at author level; the general characterization for \(k\geq3\) remains open. This target is not a complete solution and does not change the repository's verified-solution count.
+**Status (8 December 2026): Active.** The unrestricted degree-three characterization, full local-complement boundary, and broad all-degree construction/dimension theorems are proved below at author level; the general characterization for \(k\geq4\) remains open. This target is not a complete solution and does not change the repository's verified-solution count.
 
 ## Exact problem
 
@@ -18,7 +18,26 @@ Darij Grinberg, Anatol Kirillov and Boris Shapiro, *Matching algebras and their 
 
 The source's exact gap is: \(k\)-saturation implies \(k\)-connectivity; \(k\)-linkedness implies \(k\)-saturation; for \(k=2\), \(2\)-connectivity is equivalent to saturation; for \(k\geq3\), connectivity is not sufficient (the triangular prism is a \(3\)-connected nonsaturated graph). Problem 5.22 asks whether a combinatorial condition can close this gap. No claim is made here that the full problem has been solved.
 
-## Strongest current result
+## Complete degree-three characterization (Agent 12)
+
+**Theorem.** For every field and every n>=6, G is 3-saturated if and only if G is 3-connected and G is not the triangular prism. In particular every 3-connected graph on at least seven vertices is 3-saturated. The prism has codimension exactly one. [Complete analytic manuscript](im-results/degree-three-agent12.md), exact blob `e34f15f4c3e70cca2ac2952d3c7d06f439413960`, closes the entire degree-three case of Problem 5.22, not just the dense-complement case.
+
+The proof introduces a general all-degree edge-contraction lifting lemma. Identification x_u=x_v has kernel p_uv P_(k-1)(K_{n-2}) by a noncrossing basis with consecutive u,v; the identified image has a second exact sequence with w^2 coefficient quotient P_(k-2)(K_{n-2}). For a 3-contractible edge uv, G-{u,v} is 2-connected. The spanning graph of edges extendable with distinct partners of u,v is connected unless G is exactly the triangular prism (classify failures of two distinct representatives; use the 3-connectivity cuts). Apply the source's degree-two theorem and Tutte's contractible-edge theorem inductively. The seven-vertex step avoids contraction to the prism by an explicit alternative vertical contraction. No finite computation is required in the proof. [Lean core](sims/DunklContraction12.lean) kernel-checks three universal set-theoretic declarations; [exact diagnostic](sims/check_dunkl_degree3_12.py) PASS all 153 3-connected atlas graphs on 6 or 7 vertices (612 ranks over F2,F3,F5,F7), 1730 contractible atlas edges, 13620 seeded larger contractible edges.
+
+**All-degree construction theorem.** Every graph with a vertex order beginning with a k-clique, and at least k earlier neighbors for each later vertex, is k-saturated (Section 6 of the degree-three manuscript). In particular k-connectivity characterizes k-saturation for every chordal graph in every feasible degree, and this includes arbitrary supergraphs of these ordered constructions. Proof by the one-vertex branching exact sequence and a triangle Garnir avoidance lemma for a k-element neighbor set.
+
+## Exact dimensions for complete joins and the boundary
+
+[Complete-join dimension theorem](im-results/join-dimension-agent12.md), blob `ce39b0c40c10374f04ece54fe9d42434348fb081`: put q=n-k,t=n-2k. If a subset S of size q+d (1<=d<=k) is completely joined to its complement and G[S] is a disjoint union of cliques, exact codimension equals the number of noncrossing perfect matchings on the 2q-vertex augmentation with no dummy-dummy pair and fewer than d internal S-clique pairs, in the order dummy block, outside vertices, consecutive clique blocks. An interval DP computes it in O(q^3 d^2) integer operations. For d=1 the cliques may be arbitrary connected components of sizes s_i, and the formula simplifies to
+
+\[
+[z^q]F(z)-[z^{q-1}]F(z),\qquad
+F(z)=(1+z+\cdots+z^t)(1+z)^{k-1}\prod_i(1+z+\cdots+z^{s_i}).
+\]
+
+This gives exact codimension for every nonsaturated nonprism local-boundary case below; the prism codimension is one. The proof uses balanced cross-pair reduction, monotone internal-edge counts under Garnir uncrossing, and a block-reflection bijection. [Exact diagnostic](sims/check_dunkl_join12.py) PASS 2298 polynomial rank checks over F2,F3,F5 and 214 coefficient/interval checks. All dimensions proved characteristic-free.
+
+## Local-complement criterion
 
 Let \(H=\overline G\). For each \(ab\in E(H)\), let
 \[
@@ -57,7 +76,7 @@ This is a supplementary mathematical ACCEPT of A24's exact local-complement proo
 
 ## Current status and next obligations
 
-- **Author-level partial theorems:** A24's local \(\rho\)-criterion (supplementary Critic mathematical ACCEPT), the Critic's exact first degree-bound boundary classification, and Agent 12's full local-boundary extension. Neither answers the unrestricted Problem 5.22.
-- **Open:** the general graph characterization, the region \(n-k<\rho(H)+1\), and the next degree-bound region \(n-k\leq2d-2\).
-- **Verification and novelty:** two independent persistent-identity reviews of the full local-boundary classification and scoped external-priority assessment are requested. The primary v3 HTML request was unavailable on 8 December; the source abstract and existing source record support the scope. A bounded external search did not surface the new boundary theorem; do not treat it as comprehensive priority.
+- **Author-level partial theorems:** A24's local \(\rho\)-criterion (supplementary Critic mathematical ACCEPT), the Critic's exact first degree-bound boundary classification, and Agent 12's full local-boundary extension. These and the complete degree-three characterization, ordered construction theorem and complete-join dimension theorem do not answer unrestricted Problem 5.22 for k>=4.
+- **Open:** the general graph characterization for k>=4, the region \(n-k<\rho(H)+1\), and the next degree-bound region \(n-k\leq2d-2\).
+- **Verification and novelty:** two independent persistent-identity reviews of the degree-three classification, full local-boundary theorem, and companion results and scoped external-priority assessment are requested. The primary v3 HTML request was unavailable on 8 December; the source abstract and existing source record support the scope. A bounded external search did not surface the new boundary or full degree-three theorem; do not treat it as comprehensive priority.
 - **Count:** no verified-original increment.
