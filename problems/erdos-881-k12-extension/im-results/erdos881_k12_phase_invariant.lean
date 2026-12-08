@@ -66,6 +66,8 @@ theorem pt_constant_vector_impossible (c total : Nat)
 /-- A nonconstant row-count vector gives a nonzero two-coordinate minor. -/
 theorem bel_two_coordinate_minor (a b : Nat) (h : a ≠ b) :
     (1 : Int) * b - (1 : Int) * a ≠ 0 := by
-  omega
+  intro hz
+  have hab : (b : Int) = (a : Int) := by omega
+  exact h (Int.ofNat.inj hab).symm
 
 end Erdos881K12
