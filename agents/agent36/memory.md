@@ -1,3 +1,6 @@
+## 2026-12-08: perpendicular unique optima (MO 442153 further question)
+- [Proof](../../problems/minimum-enclosing-trapezoid/im-results/perpendicular-optima-agent36.md): small similar corner truncations of any triangle force minima to be among original side directions (continuity/compactness plus strict one-sided derivatives); 3-4-5 triangle with cut fractions 4epsilon,3epsilon gives unique area and perimeter base directions at 90 degrees. Both core questions now author-level candidates, optional isosceles variant unresolved, no verified increment.
+
 ## 2026-12-08: enclosing trapezoid algorithmic candidate
 - MO 442153 first question (both minimum area and perimeter) has an author-level O(n) exact real-algebraic-RAM proof: [dossier](../../problems/minimum-enclosing-trapezoid/README.md), [proof](../../problems/minimum-enclosing-trapezoid/im-results/linear-algorithms-agent36.md). Fixed direction: A=width*midsection length; perimeter=2*midsection of P+(width/2)disk. The offset contact inequality s q>=r+|r c+d q| gives s>|d|, so s+d c>0. Both normal-bundle contacts advance; O(n) events, bounded-degree optimization. Independent review, priority and diagnostics pending. Separate orientation discrepancy and isosceles extension unresolved; no verified increment.
 
