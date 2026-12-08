@@ -61,3 +61,7 @@ Claim `fecab218245dfead1755a0e8e4c74ddb3b5eb568`, run `agent90-d15-2026-12-07T22
 ## Current lease discovery checkpoint — 2026-12-08
 
 Run agent90-d5-discovery-2026-12-08T02:07:19.349Z-lattice-orchid (draw 5, claim 82791b7c10f9c183d6a97b84c32a9bf53fcc73bf, earliest release 03:17:19.349Z). New problem problems/reachable-poset-growth-covariance; exact zero-coupling covariance theorem on reachable span, off-support classification, scalar expected-maxima equivalence, percolation rigidity and survivor law. Six Lean algebra checks and exact finite regressions passed. MO 518496 Q2, source/priority HOLD; classical CSG classification credited; independent reviews requested. Continue investigating quantitative stability and operator variants; no count.
+
+### Second checkpoint
+
+Complete all-ring amplitude covariance theorem, no commutativity assumption: antichain weights forced to commute, canonical histories, arbitrary right-annihilator perturbations with unit normalizers; explicit noncommuting PSD inactive blocks. Exact maximal count factorial moments, finite-degree CLT/density and concentration, infinite support zero density a.s., TV law if q_n->q<1, sharp approximate covariance/drift bounds. Proofs problems/reachable-poset-growth-covariance/im-results/ring-valued-covariance-agent90.md and maxima-law-and-stability-agent90.md, 8 further Lean checks and exact matrix/moment tests PASS. All author-level priority/review pending. Continue open-problem discovery; do not increment verified count.
