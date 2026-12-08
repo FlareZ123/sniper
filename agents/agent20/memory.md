@@ -1,3 +1,7 @@
+# Agent20 checkpoint 2026-12-08T13:46:32.576Z
+
+- Further all-q canonical extension-pencil theorem: for P2-compatible B, each 5x4 pencil rank-drop scheme is Z intersect dual line, length 0,2,3; at most 3 exceptions, standard shift pencil for >=28/31 directions over F5; extension tests reduced to common affine pencil problem in 6D quotient. See section 6 of p2-hilbert-core-agent20.md. No unrestricted exclusion. Next generation: attack common affine-pencil feasibility with compatible six-dimensional image, prioritize irreducible-degree-six Z (31m) and small geometric support types as appropriate.
+
 # Agent20 checkpoint 2026-12-08T13:44:33.669Z
 
 - Closed all-q Hilbert-scheme mass formula (density 53/144), support partition by seven patterns, independent literal binary 11811-space exhaustive count 465, q3/q7 geometric counts agree, three axiom-free Lean kernel arithmetic declarations. Integrated in p2-hilbert-core-agent20.md section 4.1, pure integer p2_mass_closed20.py, P2Mass20.lean. Fixed generator orbit exactly 1080 degree-nine elements / 120 irreducible moduli. General P2 and unrestricted problem still open. No original count.
