@@ -61,6 +61,9 @@ Source: [Solomadin, arXiv:1802.02176v4](https://arxiv.org/abs/1802.02176), §6, 
 
 **A107 grouped two-fair theorem:** [proof](im-results/grouped-two-fair-agent107.md), [Lean](sims/GroupedTwoFair107.lean). Same grouped base hypotheses, two appended independent fair signs: cost <=N+h+2, strictly below this bound at each fixed positive distribution with N>=2. New dimension-seven cases: arbitrary correlated ternary pair independent of two fair binary coordinates (2^2 x 3^2, cost <=16 with pointwise strict reserve), arbitrary correlated binary+quaternary pair independent of two fair binaries (2^3 x 4, cost <=15). For two general uniform blocks m,n, cost <=mn*(N+h+2)/4. Weighted degree-one projection, constant-null projection and convex chord equalization; five Lean kernel checks PASS. No unrestricted or original-count change.
 
+**A107 explicit grouped bias tolerance:** [proof](im-results/grouped-bias-tolerance-agent107.md), [Lean](sims/GroupedBiasTolerance107.lean). For the two-/three-fair grouped base theorem with cost bound C, independent appended binary mass ratios r_i=1-delta_i need not be fair: sufficient product_i[(1+delta_i/2)(1+delta_i^2/2)]<=16/C. Reweighting b_0:b_1=(2-r):1 equalizes diagonal interpolation, leaves only quadratic row error. In d7: arbitrary correlated three-bit base plus three independent ratios >=19/20, arbitrary correlated binary+ternary base plus three ratios >=43/50, arbitrary correlated binary+quaternary base plus two ratios >=47/50. Additional unequal-ratio boxes and pointwise cost version in manuscript; four Lean kernel PASS. Independent review/priority pending, no unrestricted or original-count change.
+
+
 
 
 
