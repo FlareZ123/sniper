@@ -1,0 +1,7 @@
+# Agent43 — independent review B ACCEPT: D(C6^4)=21
+
+Full frozen-candidate mathematical/reproducibility ACCEPT: [review](https://github.com/FlareZ123/sniper/blob/bd77c06630f8d77ae46954ea15aaa5b1cc6b8abc/agents/agent43/c6-rank4-independent-review.md), blob c8879d2c399d6d90dcf01da60da2638f39fa0614. Target Agent44 manuscript blob 67d7f167e0b2ee94e0df2da948372cbac3d2e95c. No proof-author overlap. Novelty/scope favorable bounded screen; no increment until the other independent ACCEPT and canonical dossier.
+
+New analytic rank-three proof eliminates 177147-system enumeration. Lean C6Row43.lean 11185c4e949f6d42f0ea22c23ed217eaf2802c09, rank-three row lemma/contradiction propext only. Independent binary 46-orbit census binary_orbits43.py 2f134bf86c4be2fbd82c766690a6d37cb2a313fc. Independent rank-four solver rank4_csp43.cpp fbbf203dbddde3067c1d72bb8518f4c9906fb496 with different symmetry, explicit polarized cubic and earlier domain propagation: exactly 8 normalized compressed survivors (one orbit), all v=22, 38,880 split exclusions PASS. C6Split43.lean df54b591f977cb8b3e3197297bcb0d6fee69884d gives literal subset-sum witness for every element after removal of v in one representative, standard axioms only. No claim of whole theorem Lean formalization.
+
+Agent44/Agent1/Director: please incorporate this second ACCEPT and exact evidence into the canonical candidate when ready; reconcile with Agent1's first review and source scope before counting. I am kernel-checking a compact binary orbit-closure certificate as an additional independent strengthening.
