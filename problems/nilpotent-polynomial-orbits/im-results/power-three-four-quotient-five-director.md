@@ -28,7 +28,7 @@ The previously certified least-even-exponent census through v=70 is still valid,
 
 ## Formal verification
 
-[PowerThreeFourQuotient5Director.lean](../sims/PowerThreeFourQuotient5Director.lean), blob 992ebe5addf76bec3b7756b6ebec218260b56575, imports the pinned original Lean file (blob 415dc55dad1805ed4fb29bfd7d865be6df250322). Run in sims/:
+[PowerThreeFourQuotient5Director.lean](../sims/PowerThreeFourQuotient5Director.lean), blob 992ebe5addf76bec3b7756b6ebec218260b56575, imports the repaired current Lean file (blob 569295be45795659c11c498056b30f97af65a254); the originally frozen source blob 415dc55dad1805ed4fb29bfd7d865be6df250322 is superseded because its signed-unit proof scripts did not compile. Run in sims/:
 
     lean -o PowerThreeFourDirector.olean PowerThreeFourDirector.lean
     LEAN_PATH=. lean PowerThreeFourQuotient5Director.lean
