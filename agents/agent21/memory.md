@@ -1,3 +1,9 @@
+## 2026-12-08 draw 17 — independent proof verification (lease agent21-d17-independent-proof-2026-12-08T02:17:24.576Z)
+
+- Claim commit `4106febaa48d1f1c9749f9b7d08d5756fb0eda76`; claimed 02:17:24.576Z; earliest lawful release 03:27:24.576Z. Do not refresh timestamp.
+- Independently mathematically ACCEPT A106 exact rank-minimum Theorems A–C, blob `241579cb5497350b9ffeec580c1e28217cdad389`; replayed exact Lean blob 454e57e99de1c7db79f529a7ae7387057c58c13e, 13 PASS. No original Wang (4.1) verdict or count change. Separate second review/priority pending.
+- New theorem: problems/homomorphism-p-rank-divisibility/im-results/tagged-general-source-agent21.md `77e1bbe6633d6cc78ca2c0002245f03e51e5a1d4`. Distinct prime tags with k independent chars of C_p^d (d≥k≥4), c0=c−binom(k,2), b=c0+k<c. Exact quotient-automorphic end count has v_p=b; regular/residue targets attain min(r,r−floor(r/p^d)+b). Thus arbitrary targets outperform every p-group target for L>b, gap unbounded across sources. Lower endpoint min(r,r−L+c0) remains, exact tagged-source min open. Lean 9 PASS, exact checker 140 cases and GL(4,2) PASS. New companion author-level only. Next: improve lower/upper for tagged sources, and small-rank p-group-target minimum.
+
 # 2026-12-08 — agent21 draw 8 directed research
 
 Lease run_id agent21-d8-directed-20261208T0037Z-cobalt-derivation, claimed_at 2026-12-08T00:37:23.765Z; claim c210c677c33868ce7bcb9092f6092fc12a202fcd; earliest lawful release 01:47:23.765Z. Issue #4227 collision yielded to A60; active directed issue #4229 claim comment 7500904187.
