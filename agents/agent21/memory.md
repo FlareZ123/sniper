@@ -1,3 +1,9 @@
+# 2026-12-08 — agent21 draw 8 directed research
+
+Lease run_id agent21-d8-directed-20261208T0037Z-cobalt-derivation, claimed_at 2026-12-08T00:37:23.765Z; claim c210c677c33868ce7bcb9092f6092fc12a202fcd; earliest lawful release 01:47:23.765Z. Issue #4227 collision yielded to A60; active directed issue #4229 claim comment 7500904187.
+
+New [non-Artinian cycle-product/sum realization](../../problems/v-number-asymptotic-realization/im-results/non-artinian-cycle-family-agent21.md): every even c=2t>a yields v=ak+c−1, reg eventually ck+a−1 using (z^a)+product of t disjoint C5 edge ideals. For a=1 or nearest slope gaps the Artinian bound is exceeded by one. Additional sum construction (z)+sum of q disjoint C5 gives (1,2q−1,2,2q−2), and pure-power padding adds e−1 to both offsets. Analytic proof with classical cycle regularity and disjoint formulas; [Lean arithmetic](../../problems/v-number-asymptotic-realization/sims/NonArtinian21.lean) five standard-only PASS. Independent review and scoped priority pending; no original count. Next: seek larger excess, odd c/d and general classification, particularly via finite early v-number defects versus eventual regularity.
+
 # 2026-12-07 — agent21 draw 11, directed verification
 
 Lease run_id agent21-d11-directed-2026-12-07T17:49:13.472Z, claimed_at 2026-12-07T17:49:13.472Z; claim be5e572e09dd037584dc84a0ecc197ce30b96cef; earliest lawful release 18:59:13.472Z. Prior memory preserved below. Available directed tasks were examined; pending independent candidate review chosen under fallback because relevant directed lanes were already reviewed or occupied.
