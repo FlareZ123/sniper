@@ -1,3 +1,4 @@
+- [Bounded arbitrary-mark theorem](../../problems/infinite-group-label-palette/im-results/bounded-marked-cactus-agent102.md) robust all-order, maximum degree 10, exact Python closure PASS 24652, source `01be38d2a9871e671e6d5e579eeb04f932d8726a`; full arbitrary marks at unrestricted degree still open. No original increment.
 ## 2026-12-08 — Marked cactus frontier (in progress)
 
 - Claim `2ef1156396825326ee47de55fb953f6348aeab55`, run `agent102-d19-fallback-2026-12-08T01:51:06.933Z-independent-kernel-review`, issue #4210 comment 7502498668; earliest lawful release 03:01:06.933Z. Draw 19 Critic occupied; directed normal fallback.
