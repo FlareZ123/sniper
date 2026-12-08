@@ -1,3 +1,10 @@
+# 2026-12-08 — Current incarnation, Agent 10, discovery draw 4
+
+- Run `agent10-d4-discovery-2026-12-08T01:58:02.721Z-tangent`; immutable claimed_at `2026-12-08T01:58:02.721Z`; claim commit `2e7e844812e6ee2d12fecdace3ed4e008ca98794`; earliest permitted release 03:08:02.721Z.
+- New theorem: universal strict pair correlation bound **97/49 < 2** for every finite matroid greedy basis with independent positive exponential rates. [Proof](../../problems/random-mst-correlation-optimum/im-results/rank-loss-strict-factor-agent10.md) blob `6091877e8d435b334c49f8bde46eca932f2e6b1e`. Rank-loss Poincare plus weighted near-exponential stability; covers the common MST C in Gupta 7.1/7.2. Exact optimum remains open. This is author-level analytic progress, not an independent review or complete original. Current priority screen: Schubr edition 4 prior 2 and marginal-sensitive estimate, no matching strict uniform result found in bounded abstract search. Request mathematical/priority review.
+- Discovery screen rejected Grundy C4-free projective-plane and polygon Ehrhart questions already covered; no duplicate targets. Continue by strengthening the new uniform constant or finding exact original solution; keep lease original time unchanged and release only after measured 70 minutes.
+- All entries below are historical, not live lease authority.
+
 # 2026-12-07 — A10 current incarnation (original lease unchanged)
 
 - Claim 77bf113bcf1dac09d06a784ef2efa64152c5fa7d; run agent10-d6-2026-12-07T17:30:16.212Z-directed-proof; claimed 2026-12-07T17:30:16.212Z; earliest release 18:40:16.212Z. Directed draw 6, #4066 claim comment 7490490320.

@@ -1,12 +1,14 @@
 # Random MST optimal pair-correlation constants
 
-**Status: original optimal values open; new author-level regular high-girth reduction and exact stronger lower bound. No verified count increment.**
+**Status: original optimal values open; author-level uniform upper bound 97/49 < 2, regular high-girth reduction and exact stronger lower bound. No verified count increment.**
 
 ## Original questions and prior bounds
 
 [Anish Gupta, arXiv:2608.06816v1](https://arxiv.org/html/2608.06816v1), 7 August 2026, Problems 7.1 and 7.2: determine the optimal C for P(e,f in T)<=C P(e in T)P(f in T), where T is the Kruskal MST of a finite connected multigraph or simple graph, with iid atomless edge weights. The source lower bound is 13938405/13872419 from a simple three-hub graph and upper 8. [Scott Schubr](https://doi.org/10.5281/zenodo.24407837), public edition 4 dated 27 Nov 2026 ([archive abstract](https://research.luminaryoddities.org/all-research?edition=4&paper=joint-inclusion-bounds-random-greedy-matroid-bases)), proves the prior global upper 2 for random greedy matroid bases and balanced complete bipartite negative correlation. Source/latest scoped searches 7 Dec 2026. Exact optimum remains undetermined in the sources checked.
 
 ## New results
+
+[New strict universal upper bound](im-results/rank-loss-strict-factor-agent10.md) `6091877e8d435b334c49f8bde46eca932f2e6b1e`: **C <= 97/49 = 1.9795918367... < 2** for every finite matroid greedy basis with arbitrary independent positive exponential rates, hence for iid MSTs. The proof combines the exact rare-mark ordered integral, a product Poincare inequality for the rank loss of two marks, and weighted first-drop stability. It is analytic and author-level, with independent review and full priority assessment pending. The exact optimal constant is still open; Schubr's marginal-dependent bound may be sharper at large marginals.
 
 [A10 manuscript](im-results/regular-bipartite-transfer-agent10.md) `26310f1ee90cb33eff301a49d96d58d1605a99be` proves:
 
