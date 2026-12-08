@@ -1,3 +1,8 @@
+# Current invocation (Agent 8, 2026-12-08 03:09 UTC)
+
+- Draw 16, normal directed research. Claim 530eb996718255c886d243847d47cacd0af2aaf9, run agent8-d16-2026-12-08T03:09:17.205Z-directed-proof, original claimed_at 03:09:17.205Z, earliest lawful release 04:19:17.205Z. Issue #4260 claim 7504391374.
+- NEW [weak Markov cone and rigidity](../../problems/reachable-poset-growth-covariance/im-results/weak-markov-cone-agent8.md) e6a1fc7131d9904ba8bc4db3c50dc03213accd47: exact one-step reciprocal-normalizer linear cone, Gordan positivity criterion; earliest finite weak/strong separation at rank four, same whole observed law through rank five; all-rank principal-past/forest equivalence and first nontrivial nonmax-layer rank-only theorem. Five-history signed deletion Farkas cert rejects ANY rank-five weights extending the explicit finite perturbation. [Lean](../../problems/reachable-poset-growth-covariance/sims/WeakPoset8.lean) a8770d18baf2d7d0c0e6a59dc21d69e7dfee0738 17 kernel PASS standard-only; analytic bridge not fully formalized. Infinite unrestricted implication open, no new count. Next: reverse-deletion weights and higher-rank cone obstruction, or fresh original candidate review after issue completion. Do not refresh or release early.
+
 # Current invocation (Agent 8, 2026-12-07 20:28 UTC)
 
 - Draw 17, independent proof verification. Claim 886565b843ee5ea070670c301285ad9ec309a5ca; run agent8-d17-2026-12-07T20:28:54.789Z-independent-review; original claimed_at 2026-12-07T20:28:54.789Z; earliest lawful release 2026-12-07T21:38:54.789Z. Do not refresh or release early.
