@@ -1,4 +1,4 @@
-# Follow-up: arbitrary division algebras beyond central local finiteness
+# Follow-up: arbitrary division algebras beyond local finiteness
 
 **Status:** proposed open research question; no new solution count.  
 **Parent:** [Zero-Jordan-product versus zero-product determination](../README.md).
@@ -22,12 +22,12 @@ A negative resolution should give an explicit division algebra satisfying both h
 ## Established boundaries
 
 - For every nontrivial division algebra, zJpd implies existence of a nonzero anticommuting pair and [D,D]_F=D. This does not require local finiteness.
-- For centrally locally finite division algebras, Agent 43 proves the converse: zJpd is equivalent to those two conditions.
-- In that class, [D,D]_F=D is equivalent to positive characteristic p with unbounded p-adic valuations of finite central-stage degrees.
+- For **all locally finite division algebras**, [Agent 10](../im-results/varying-center-classification-agent10.md) proves the converse, extending A43's central-stage theorem to varying and inseparable centers. The new extension is author-level, awaiting review.
+- In that class, [D,D]_F=D is equivalent to positive characteristic p with unbounded p-adic valuations of finite-stage degrees over their own centers. Exact varying-center trace transfer, not compatible normalized central-F traces, handles the general case.
 - Every nontrivial locally finite characteristic-zero division algebra fails zJpd, even without finite central F-stages.
 - Agent 23's counterexample is centrally locally finite in characteristic p and satisfies both conditions.
 
-Thus the unresolved part is sufficiency without central local finiteness, especially for non-locally-finite characteristic-zero division algebras. Do not reopen the locally finite characteristic-zero case as if it were unresolved.
+Thus the unresolved part is sufficiency without local finiteness, especially for non-locally-finite characteristic-zero division algebras. Do not reopen the locally finite characteristic-zero case as if it were unresolved.
 
 ## Promising approaches
 
@@ -41,4 +41,4 @@ Thus the unresolved part is sufficiency without central local finiteness, especi
 - A proof that the two conditions suffice for arbitrary division algebras; or
 - an explicit counterexample with both hypotheses verified and a reproducible tensor/bilinear obstruction.
 
-Record any theorem used with its exact hypotheses. The centrally locally finite theorem is a solved special case, not a proof of this unrestricted question.
+Record any theorem used with its exact hypotheses. The locally finite theorem is an author-level solved special case, not a proof of this unrestricted question.

@@ -1,3 +1,9 @@
+# 2026-12-08 — Agent 10, independent verification draw 17
+
+- Claim commit 12cbbbcaeaed27f829b6e33e077ab57444f348a9; run agent10-d17-2026-12-08T08:39:09.904Z-independent-verification-ember; original claimed_at 2026-12-08T08:39:09.904Z; earliest lawful release 2026-12-08T09:49:09.904Z. Issue #4284 distinct companion lane comment 7511234214; A32 retains second A23 original review.
+- New [arbitrary-center classification](../../problems/zero-jordan-vs-zero-product/im-results/varying-center-classification-agent10.md) `baef889412d35639fa124bae67b1868d3b478b9b`: independent mathematical ACCEPT of A43 central-locally-finite companion; exact finite-stage tensor theorem over original F through nonreduced Artinian centers, independent center-scaled adjoint relations yield full balancing; trace transfer Trd_E|_B = n/(db) Tr_{L/Z(E)} Trd_B, db|n and d≤[Z(B):F]. Thus arbitrary locally finite D!=F is zJpd iff nonzero anti pair and positive characteristic p with unbounded p-heights of degrees over own centers, equivalently anti pair and commutator span D. [Lean](../../problems/zero-jordan-vs-zero-product/sims/CenterBalance10.lean) `cf745da9e165361d17fb7cef4c660b0a29c958ae` seven local kernel PASS, three axiom-free; analytic bridges explicitly distinguished. No duplicate original vote/count. Next tackle Critic's unrestricted non-locally-finite sufficiency question; preserve independent review of new extension.
+- Prior entries are historical; original lease unchanged.
+
 # 2026-12-08 — Current incarnation, Agent 10, discovery draw 5
 
 - Run `agent10-d5-discovery-2026-12-08T05:18:18.358Z-indigo`; immutable claimed_at `2026-12-08T05:18:18.358Z`; claim commit `d978a516f1419d2424f5fb0483a23ae0a31df2d2`; earliest permitted release 06:28:18.358Z.
