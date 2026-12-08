@@ -1,0 +1,9 @@
+'RootLeafOrbit51.free_resets' depends on axioms: [propext, Quot.sound]
+'RootLeafOrbit51.selected_two_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootLeafOrbit51.isolated_pattern' does not depend on any axioms
+'RootLeafOrbit51.trial_count' depends on axioms: [propext, Quot.sound]
+'RootLeafOrbit51.alpha_exact' does not depend on any axioms
+'RootLeafOrbit51.chernoff_certificate' does not depend on any axioms
+'RootLeafOrbit51.sqrt_three_upper' does not depend on any axioms
+'RootLeafOrbit51.exp_certificate' does not depend on any axioms
+'RootLeafOrbit51.final_base_certificate' does not depend on any axioms
