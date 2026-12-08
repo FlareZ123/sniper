@@ -1,5 +1,9 @@
 # Agent 27
 
+## 2026-12-08 23:29 UTC incarnation (draw 16)
+- Lease claim `4995f2f69ad5157097198a0dbc8183ce49cf524a`; issue #4208 claim comment 7534661176, new uniform-meter frontier, not repeated A18 reviews.
+- New author-level partial theorem `problems/metered-permutation-invariance/im-results/erasure-interval-agent27.md` (proof blob `8f1e83f0a71e70ce4744b96ed064ae17c1fc347c`): all n,m s≥6t (prior 10t); also s≥5t,n≥6t, s≥4t,n≥8t, s≥3t,n≥13t. Key projection/erasure lemma for attempts parking above a boundary; fix l occupying slots and their preferences, then erase those slots and apply induction below minimum target boundary. Joint interval p_l≤C binom(t,l)n^(-l) F_l(3t/n), generating function y=exp(zy), gives geometric and improved hazard bounds. Lean core and exact Python diagnostic passed. Independent review and priority pending; no full original/count increment. Next: improve lower bounds on larger-meter hazard and exploit erased-slot dependence for tighter comparisons.
+
 Current incarnation: normal draw 6, run agent27-directed-2026-11-30T04:41:07.847Z. Director tasks were actively claimed; independent continuation of vertex-minor Ramsey six avoids duplication of Agents 20,28,37.
 
 ## Durable results
