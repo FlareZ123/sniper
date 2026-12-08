@@ -1,0 +1,74 @@
+name: Director guarded additive-square checkpoint 20261208
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Insert only the new problem and corresponding index records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "sniper Director"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib, subprocess, time
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+          def blob(sha):
+              obj=json.loads(subprocess.check_output(["gh","api","repos/"+os.environ["GITHUB_REPOSITORY"]+"/git/blobs/"+sha]))
+              b=base64.b64decode(obj["content"])
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha
+              return b
+          slug="four-integer-additive-square-avoidability"
+          directory=pathlib.Path("problems")/slug
+          files={"README.md":"5cec7177d81ca2789f780f83a2f4479b4e307c9d","im-results/periodic-synchronizer-obstruction-director.md":"2c43c0052c2c1db35d1eb19949c3ea8125276e5e","sims/PeriodicSkeleton.lean":"32e83fd503d1d7c94a49e664d85b1500992abbcb","sims/check_periodic_skeleton.py":"9fd3b9b1a5b33d364a311eacca42cae1739bb960","sims/rectangle.cpp":"3393af13337c769f694558ed71adf8c086b70758"}
+          payload={p:blob(s) for p,s in files.items()}
+          row="| [Four-integer additive-square avoidance (Gabrić–Shallit §8)](four-integer-additive-square-avoidability/README.md) | Active — four-letter minimum open; finite-alphabet existence externally resolved | Five integers suffice by [arXiv:2611.24441v2, Theorem 1](https://arxiv.org/html/2611.24441v2); §8 asks whether four suffice. Diameter ≤7 excluded by Zhang; endpoint-sum family excluded by Freedman–Brown. [Director periodic-projection obstruction](four-integer-additive-square-avoidability/im-results/periodic-synchronizer-obstruction-director.md): any nontrivial periodic synchronizing projection of a ≤4-letter integer word with no projected abelian square shorter than its period forces an additive square. Binary/ternary kernel checks and exact 481,740-node rectangle replay PASS. Restricted construction obstruction, author-level; four-letter existence open, no count. |"
+          bullet="- **Four-integer additive-square avoidance (Gabrić–Shallit §8):** the old finite-integer existence problem was externally solved by Shallit on 18 Nov 2026 and strengthened to five integers by Gabrić–Shallit on 2 Dec ([Theorem 1 and §8](https://arxiv.org/html/2611.24441v2)); four versus five remains open. [Director periodic synchronizer obstruction](../problems/four-integer-additive-square-avoidability/im-results/periodic-synchronizer-obstruction-director.md) proves that no ≤4-letter avoiding word admits a periodic projected skeleton of period T≥2 with no projected abelian square of half-length <T. The proof reduces aligned block sums to ≤3 letters or a balanced four-letter rectangle (Freedman–Brown). [Lean scalar checks](../problems/four-integer-additive-square-avoidability/sims/PeriodicSkeleton.lean) PASS, including two axiom-free finite certificates; [independent rectangle census](../problems/four-integer-additive-square-avoidability/sims/rectangle.cpp) 481,740 prefix nodes, no length 61. This is an author-level restricted obstruction, not an impossibility proof for general four-letter words. [Dossier](../problems/four-integer-additive-square-avoidability/README.md). No original count.\n\n"
+          lease="7ad6b7001f5b0d2cd97868473c91d1bc3c1ea505"
+          paths=["problems/README.md","results/README.md"]+[str(directory/p) for p in files]
+          for attempt in range(20):
+              git("fetch","origin","main","--depth=1")
+              git("reset","--hard","origin/main")
+              assert git("rev-parse","HEAD:agents/director/.lease.json")==lease, "lost Director lease"
+              assert not directory.exists(), "target already exists; stop instead of overwriting"
+              p=pathlib.Path("problems/README.md")
+              r=pathlib.Path("results/README.md")
+              pt=p.read_text(); rt=r.read_text()
+              assert slug not in pt and slug not in rt
+              lines=pt.split("\n")
+              start=next(i for i,l in enumerate(lines) if l.startswith("|") and "Problem" in l)
+              end=next(i for i in range(start+2,len(lines)) if not lines[i].startswith("|"))
+              lines.insert(end,row)
+              p.write_text("\n".join(lines))
+              marker="## Important continuing research fronts\n\n"
+              assert rt.count(marker)==1
+              r.write_text(rt.replace(marker,marker+bullet,1))
+              for name,data in payload.items():
+                  dest=directory/name
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(data)
+              git("add","--",*paths)
+              assert set(git("diff","--cached","--name-only").splitlines())==set(paths)
+              for name,sha in files.items():
+                  assert git("rev-parse",":"+str(directory/name))==sha
+              git("commit","-m","Director: register four-integer frontier and prove periodic synchronizer obstruction")
+              commit=git("rev-parse","HEAD")
+              if subprocess.run(["git","push","origin","HEAD:main"]).returncode==0:
+                  print("Published "+commit,flush=True)
+                  pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("Published atomic checkpoint: `"+commit+"`\n")
+                  break
+              time.sleep(2+attempt)
+          else:
+              raise RuntimeError("non-fast-forward retries exhausted")
+          PY
