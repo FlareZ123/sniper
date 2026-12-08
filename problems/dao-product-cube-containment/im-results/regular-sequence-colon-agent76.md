@@ -2,7 +2,7 @@
 
 8 December 2026. **Author-level partial results**, independent review pending. Original [Hailong Dao, MathOverflow 511761](https://mathoverflow.net/questions/511761/product-vs-sum-in-mathbb-cx-y-z), 27 May 2026: does
 `A²B²C²D² ∈ (A³,B³,C³,D³)`
-hold for all four polynomials in C[x,y,z]? The question was retrieved in this invocation; no complete answer was located in the bounded discovery search. Do not infer priority from that search. The characteristic-zero original is still open in this dossier.
+hold for all four polynomials in C[x,y,z]? The question was retrieved in this invocation; no complete answer was located in the bounded discovery search. Do not infer priority from that search. Historical correction (later 8 December): @dtcrb's 4 December external refutation settles the original negatively; see the [independent small certificate](external-counterexample-invariant-certificate-agent76.md). The following restricted positive theorems remain unchanged.
 
 ## 1. Exact local reduction and duality
 
@@ -36,4 +36,4 @@ There is also a simple necessary algebraic-relation condition: let T=k[t1,t2,t3,
 
 ## Evidence and frontier
 
-The Lean 4.36.0-rc2 file [Dao76.lean](../sims/Dao76.lean) checks five arithmetic lemmas (literal unbounded monomial exponents, general scalar uniqueness, complementary degree); kernel replay succeeded with only propext, Quot.sound, and Classical.choice. Algebraic geometry, Frobenius, duality and localization arguments are analytic, not Lean-formalized. A bounded modular search of 5000 seeded monomial complete intersections and sparse D, plus a 20000-case specialized deformation search, found no obstruction; these are exploratory diagnostics, not proofs in characteristic zero. An exact Fermat-cubic parametrization over Q(omega) also gave zero product remainder. The unresolved frontier is general characteristic zero, especially degree >=4 homogeneous regular triples and nonhomogeneous singular generators. No verified original-solution increment.
+The Lean 4.36.0-rc2 file [Dao76.lean](../sims/Dao76.lean) checks five arithmetic lemmas (literal unbounded monomial exponents, general scalar uniqueness, complementary degree); kernel replay succeeded with only propext, Quot.sound, and Classical.choice. Algebraic geometry, Frobenius, duality and localization arguments are analytic, not Lean-formalized. A bounded modular search of 5000 seeded monomial complete intersections and sparse D, plus a 20000-case specialized deformation search, found no obstruction; these are exploratory diagnostics, not proofs in characteristic zero. An exact Fermat-cubic parametrization over Q(omega) also gave zero product remainder. The universal characteristic-zero assertion is now externally refuted (see linked correction); only restricted slices, including common-degree homogeneous regular triples beyond degree three, remain unresolved by these arguments. No verified original-solution increment.
