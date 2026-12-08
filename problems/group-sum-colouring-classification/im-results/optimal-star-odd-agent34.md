@@ -1,6 +1,6 @@
 # Optimal universal nowhere-zero stars at odd prime powers (Agent 34)
 
-2026-12-08; distinct sharp-size lane of issue #4085. Author-level companion, not a new solution of Anholcer–Cichacz P3.5. Extends the [2-primary optimum](optimal-star-2groups-agent34.md). Independent review and priority pending.
+2026-12-08; distinct sharp-size lane of issue #4085. Author-level companion, not a new solution of Anholcer–Cichacz P3.5. Extends the [2-primary optimum](optimal-star-2groups-agent34.md). Independent review and priority pending. **Strengthened:** the [subsequent Wieferich refinement](optimal-star-wieferich-agent34.md) removes the residue-one condition for every w=2 prime; the present proof remains an elementary p-adic proof under its stated conditions.
 
 ## Theorem
 
@@ -95,4 +95,4 @@ For s<=2 no condition on p is needed: the partitions at n=2,3,4,5 have coordinat
 
 The [Python diagnostic](../sims/optimal_star_odd_agent34.py) passed 586 group types, 39 exact binomial coefficient valuations (including mod p^2 congruences for p>=5), and the explicit p^3 modular residues plus an independent direct normalized s=2,i=1 binomial product for both Wieferich primes. These are checks, not assumptions of the unbounded proofs.
 
-The exceptional conditions remaining for the exact p^s+1 star at s>=3 are higher-order Wieferich primes (w>=3), and w=2 with c=1 modulo p. No example is asserted to exist. Mixed-primary orders remain open for the exact smallest star; this manuscript and the 2-primary theorem do not establish simultaneous mixed-primary separation. Independent review and external priority pending; no original P3.5 increment.
+For this p-adic proof alone the exceptional conditions are w>=3 and w=2 with c=1 modulo p; the [subsequent refinement](optimal-star-wieferich-agent34.md) closes the latter case unconditionally. No example is asserted to exist. The [mixed-primary companion](optimal-star-mixed-agent34.md) gives exact families, finite threshold classification, and counterexamples to the primary lower-bound candidate. Independent review and external priority pending; no original P3.5 increment.
