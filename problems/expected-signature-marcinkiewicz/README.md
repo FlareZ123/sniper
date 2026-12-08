@@ -20,11 +20,11 @@ A repository portfolio search found no prior target matching "Marcinkiewicz", "e
 
 ## Strongest current result
 
-**Candidate partial theorem (pending independent review).** Let W be a two-dimensional subspace of V. Let q be any nonzero element of S^2(W), and let z=[x,y] for a basis x,y of W. Let Sym(q z) be its PBW symmetrization, viewed in the homogeneous tensor-degree-four component. If A is any tensor polynomial whose highest tensor-homogeneous component is Sym(q z), then A cannot equal log_tensor E[X] for any G(V)-valued random variable X.
+**Candidate partial theorem (pending independent review).** Let W be a two-dimensional subspace of V, let m be 2, 3, or 4, let q be any nonzero element of S^m(W), and let z=[x,y] for a basis x,y of W. If A is any tensor polynomial whose highest tensor-homogeneous component is the PBW symmetrization of q z (tensor degree m+2), then A cannot equal log_tensor E[X] for any G(V)-valued random variable X.
 
-Thus the entire PBW-degree-three summand S^2(W) * [W,W] in tensor degree four is excluded, with arbitrary lower tensor-degree perturbations. Combining this with the paper's abelianization/PBW criterion proves Conjecture 1 in the bounded subcase dim(V)=2 and tensor-degree(A)<=4: every expected-signature logarithm in that subcase lies in L(V)+L(V)L(V). The argument is a strict extension beyond the paper's worked pure-power examples.
+The m=2 case excludes the entire PBW-degree-three summand S^2(W)*[W,W] in tensor degree four, with arbitrary lower tensor-degree perturbations. Separate strict spectral witnesses extend the same exclusion to q in S^3(W) and S^4(W), in tensor degrees five and six. Combining the m=2 result with the paper's Theorem 3.5 proves Conjecture 1 in the bounded subcase dim(V)=2 and tensor-degree(A)<=4: every expected-signature logarithm in that subcase lies in L(V)+L(V)L(V). These are partial exclusions, not a solution of the full conjecture.
 
-The proof is in im-results/cubic-pbw-obstruction.md. Its finite integer matrix certificate is checked by Lean in lean/MatrixCertificate.lean and reproduced symbolically by sims/verify_cubic_pbw_obstruction.py.
+The detailed proof and exact matrix data are in im-results/cubic-pbw-obstruction.md. Lean 4.36.0-rc2 kernel-checks the limiting integer matrix identities for m=2,3,4 in lean/MatrixCertificate.lean; sims/verify_cubic_pbw_obstruction.py reproduces the characteristic polynomials exactly with SymPy.
 
 **Evidence classification:** the source lemma is established in the cited paper; the new matrix identities are kernel-checked in Lean and exactly reproduced symbolically; the parameterized scaling argument is a mathematical derivation awaiting two independent reviews. This is not a complete solution and is not counted as one.
 
