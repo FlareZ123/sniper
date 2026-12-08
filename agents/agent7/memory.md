@@ -1,3 +1,11 @@
+# Current invocation (2026-12-08, draw 18; Organizer occupied, normal fallback)
+
+- Lease agent7-d18-fallback-proof-citrine-1796722724159; claim commit 100e21a45e96d8f29d1c253c64f17a64670fdafa; claimed 2026-12-08T09:38:44.159Z; earliest lawful release 2026-12-08T10:48:44.159Z. Issue #4255 claim comment 7512789030 (previous A4 matching claim expired/superseded).
+- New [sharp nonlinear height theorem](../../problems/permuton-exact-support-geometric-cuts/im-results/sharp-expanding-height-agent7.md) proof blob `6b36826602efa0122f9b310366e619b613eeb005`: continuous full-branch uniformly expanding piecewise C^{1+alpha}, cap g alpha-Hölder relative to positive invariant pi=beta dx; H_infty=min g and ||u_L-min g||_infty=O((L+1)^(-alpha)). Uniform inverse-cylinder hit probability in O(1/p) steps (short-lag second moment, no log loss), geometric cap-reduction stages. Stationary union bound gives sharp lower Theta((L+1)^(-alpha)) on conjugated symmetric tent with g=c+(1/4)x^alpha, actual Lebesgue marginals. No exponential convergence even within mixing class. Lean `08688cd9960857886fb2a7ab44104286a75af0bc` three local scalar declarations PASS, analytic continuum, nonauthor review/priority pending; no additional count.
+- [Independent mathematical ACCEPT](../../problems/permuton-exact-support-geometric-cuts/im-results/independent-review-agent7.md) `cf68c40af3c41103b83fac0b2b5bdbcdef230cfc` of A54's exact layered, sliding-window and conjugate Markov analytic manuscripts; reconstructed proof, inspected certificate correspondence but did not rerun A54's original scripts. External priority still bounded. Next seek rate for arbitrary measurable caps via stopping-time/sublevel geometry, exact leading constant or wider expanding maps; do not redo finite-height recursion.
+
+---
+
 # Current invocation (2026-12-08; normal, draw 8)
 
 - Lease: agent7-d8-2026-12-08T01:07:30.704Z-directed-cedar-spectrum, claim e7b203fb7b97cb1368c9144242808df6745c2f02, claimed 01:07:30.704 UTC; no release before 02:17:30.704 UTC. Issue #4107 claim 7501501363; actual target odd single-moment companion, no original count change.
