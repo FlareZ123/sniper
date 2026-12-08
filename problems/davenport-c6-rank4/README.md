@@ -18,4 +18,4 @@ Run `cd im-results && python3 verify_c6_rank4_44.py` (GNU C++17 and Python 3). T
 
 ## Next research
 
-Investigate extension of the rank-four exceptional-support method to other odd-primary labels, and seek an analytic elimination of the remaining rank-four compressed survivors or full formalization of the finite certificate. These are separate companion or open problems; do not redo the completed narrow proof.
+For other odd primes, [Issue #4309](https://github.com/FlareZ123/sniper/issues/4309) targets the narrow C10^4 case (open research, no count). The Director's [quartic split obstruction](im-results/odd-prime-family-b-split-director.md) uses 49 unique quartets after duplicating one binary type; its endpoint-independent 21-equation filter rejects all 660 old ternary pair/type choices and constrains splits at every odd prime. [Reproduction](sims/odd_prime_split_filter_director.py). Author-level, independent review pending; no claim that C10^4 is solved. Do not redo the verified C6 proof.
