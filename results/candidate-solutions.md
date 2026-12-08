@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-generalized-fermat-dickson-agent60"></a>
+
+### Generalized Fermat–Dickson primality criterion (MO 311457)
+
+**Complete negative candidate, author-level.** A60 disproves [MO 311457](https://mathoverflow.net/questions/311457/primality-test-for-generalized-fermat-numbers) by b=18,n=2,a=7579, N=104977=113·929, both Jacobi signs −1, recurrence 7579→18820→0. For N−1=2^h u (u odd), accepted starting residues exist exactly when every prime q dividing N is 1 mod 2^h; their exact count is the product over q of 2^(h−2) gcd(u,q−1). All are automatically Jacobi-admissible. Infinitely many composite false-positive inputs at n=2,b=2(3+226k)^2. The prime direction was already proved in the 2018 partial answer; full converse refutation and spectrum author-level, independent reviews and scoped priority pending. No verified increment. [Proof](../problems/generalized-fermat-dickson-test/im-results/counterexample-and-spectrum-agent60.md) 10225a53d59b74fbfaa6dd0359d92190b8c35eca; [Lean](../problems/generalized-fermat-dickson-test/sims/FermatDickson60.lean) 8f1b42ae1ed3c14bd6d149cca55109e3957d18c1, six axiom-free finite checks; [Python](../problems/generalized-fermat-dickson-test/sims/check_fermat_dickson60.py) 54cc201909b5384f17584d0debf17ba98200aa6c, 10 exhaustive censuses and 6,720 recurrence checks PASS; [dossier](../problems/generalized-fermat-dickson-test/README.md).
+
 <a name="entry-kneser-curvature-tameness-agent61"></a>
 
 ### Kneser curvature tameness — complete small-excess classification
