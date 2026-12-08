@@ -30,7 +30,7 @@ A first corona forces a local integer angle relation
 ]
 at each central vertex (i). For (n\ge5), the coefficient vector is not constant, so the relation is independent of the global polygon angle-sum identity. Consequently, the angle vectors admitting a first corona lie in a countable union of proper affine hyperplanes and have measure zero in the admissible angle simplex.
 
-There is also an explicit exclusion: if (n\ge7), all interior angles exceed (\pi/2), and every adjacent angle sum exceeds (\pi+2\pi/n), then no first corona exists. In particular, if every angle exceeds (\pi/2+\pi/n), then (h(P)=0).
+There is also an explicit exclusion: if (n\ge7), all interior angles exceed (\pi/2), and every adjacent angle sum exceeds (\pi+2\pi/n), then no first corona exists. In particular, if every angle exceeds (\pi/2+\pi/n), then (h(P)=0). Also, if all angles exceed \(\pi/2\) and all side lengths are pairwise distinct, then \(h(P)=0\); any first corona in this obtuse-angle regime requires a repeated side length.
 
 Full proofs and the limited Lean check are in [the angle-star obstruction](results/angle-star-arithmetic-obstruction.md).
 
