@@ -53,3 +53,6 @@ A useful target is to identify the local coefficient map with a map built from t
 5. Derive the full 3-/2-block relations as a chain complex and calculate its integral homology, including torsion at (2) and (5).
 
 No theorem about (B_{n,5}) follows from this observation alone.
+
+
+A reproducible check is now available at `sims/GT5LieQuotient.py`. It verifies the scaled-idempotent identity for the chosen ω₅ convention, computes the rank of the restricted map in characteristics 2, 3, 5, 7, 11, and 101 (using the appropriate A5 basis in characteristic 3), checks the even/odd kernel elements, and extracts an exact characteristic-7 pivot minor. Its output must be independently reviewed before upgrading this hypothesis.
