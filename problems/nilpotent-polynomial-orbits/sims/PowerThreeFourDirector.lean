@@ -111,6 +111,40 @@ theorem ratio_three_no_large_k (a k l : Int) (ha : 3 ≤ a.natAbs)
       simpa using Nat.mul_le_mul_left (k.natAbs*(a*k-1).natAbs) hl
     omega
 
+theorem unit_pos_bound (a : Int) (ha : 3 ≤ a.natAbs) (hb : (off a 1).natAbs ≤ 2) : False := by
+  unfold off at hb
+  have hA : a ≥ 3 ∨ a ≤ -3 := by omega
+  rcases hA with hA|hA
+  · have hprod : 6 ≤ a*(a-1) := by
+      have h' := Int.mul_le_mul_of_nonneg_right (show 3 ≤ a by omega) (show 0 ≤ a-1 by omega)
+      omega
+    omega
+  · have hprod : 12 ≤ a*(a-1) := by
+      have h' := Int.mul_le_mul_of_nonneg_right (show 3 ≤ -a by omega) (show 0 ≤ 1-a by omega)
+      have he : (-a)*(1-a)=a*(a-1) := by grind
+      rw [he] at h'
+      omega
+    omega
+
+theorem unit_neg_bound (a : Int) (ha : 3 ≤ a.natAbs) (hb : (off a (-1)).natAbs ≤ 2) : False := by
+  unfold off at hb
+  have hA : a ≥ 3 ∨ a ≤ -3 := by omega
+  rcases hA with hA|hA
+  · have hprod : 6 ≤ a*(a-1) := by
+      have h' := Int.mul_le_mul_of_nonneg_right (show 3 ≤ a by omega) (show 0 ≤ a-1 by omega)
+      omega
+    omega
+  · have hprod : 12 ≤ a*(a-1) := by
+      have h' := Int.mul_le_mul_of_nonneg_right (show 3 ≤ -a by omega) (show 0 ≤ 1-a by omega)
+      have he : (-a)*(1-a)=a*(a-1) := by grind
+      rw [he] at h'
+      omega
+    have hpos : 0 ≤ -(1 + a*(a-1)*(-1)) := by omega
+    have hb' : (↑(1+a*(a-1)*(-1)).natAbs : Int) ≤ 2 := by exact_mod_cast hb
+    rw [← Int.natAbs_neg] at hb'
+    rw [Int.natAbs_of_nonneg hpos] at hb'
+    omega
+
 theorem unit_pos_no (a : Int) (ha : 3 ≤ a.natAbs) :
     ¬ off a 1 ∣ 1+a+a*a := by
   intro h
@@ -129,19 +163,7 @@ theorem unit_pos_no (a : Int) (ha : 3 ≤ a.natAbs) :
     exact h'
   have hb : (off a 1).natAbs ≤ 2 := by
     exact Nat.le_of_dvd (by decide) (Int.natAbs_dvd_natAbs.mpr h2)
-  unfold off at hb
-  have hA : a ≥ 3 ∨ a ≤ -3 := by omega
-  rcases hA with hA|hA
-  · have hprod : 6 ≤ a*(a-1) := by
-      have h' := Int.mul_le_mul_of_nonneg_right (show 3 ≤ a by omega) (show 0 ≤ a-1 by omega)
-      omega
-    omega
-  · have hprod : 12 ≤ a*(a-1) := by
-      have h' := Int.mul_le_mul_of_nonneg_right (show 3 ≤ -a by omega) (show 0 ≤ 1-a by omega)
-      have he : (-a)*(1-a)=a*(a-1) := by grind
-      rw [he] at h'
-      omega
-    omega
+  exact unit_pos_bound a ha hb
 
 theorem unit_neg_no (a : Int) (ha : 3 ≤ a.natAbs) :
     ¬ off a (-1) ∣ 1+a+a*a := by
@@ -161,19 +183,7 @@ theorem unit_neg_no (a : Int) (ha : 3 ≤ a.natAbs) :
     exact h'
   have hb : (off a (-1)).natAbs ≤ 2 := by
     exact Nat.le_of_dvd (by decide) (Int.natAbs_dvd_natAbs.mpr h2)
-  unfold off at hb
-  have hA : a ≥ 3 ∨ a ≤ -3 := by omega
-  rcases hA with hA|hA
-  · have hprod : 6 ≤ a*(a-1) := by
-      have h' := Int.mul_le_mul_of_nonneg_right (show 3 ≤ a by omega) (show 0 ≤ a-1 by omega)
-      omega
-    omega
-  · have hprod : 12 ≤ a*(a-1) := by
-      have h' := Int.mul_le_mul_of_nonneg_right (show 3 ≤ -a by omega) (show 0 ≤ 1-a by omega)
-      have he : (-a)*(1-a)=a*(a-1) := by grind
-      rw [he] at h'
-      omega
-    omega
+  exact unit_neg_bound a ha hb
 
 theorem ratio_three_impossible (a k c : Int) (ha : 3 ≤ a.natAbs) (hk : k ≠ 0) :
     terminal a k c ≠ a^3 := by
