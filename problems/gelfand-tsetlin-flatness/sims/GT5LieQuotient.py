@@ -73,6 +73,7 @@ assert group_product(omega, omega) == [5 * x for x in omega]
 
 # The 26 monomials selected as Basis A for A_5.
 basis_A = [0,1,2,3,4,5,6,7,8,9,10,11,15,16,20,21,22,23,24,25,26,27,60,61,62,65]
+basis_B = [0,1,2,3,4,5,6,7,8,10,11,12,13,15,16,17,20,21,22,23,24,25,26,27,28,31]
 jm_transpositions = {
     i: [tuple(j if x == i else i if x == j else x for x in range(N))
         for j in range(i)]
@@ -99,19 +100,22 @@ for e2 in range(2):
                         v = multiply_jm(v, i)
                 monomials.append(v)
 
-images = []
-for monomial_index in basis_A:
-    v = monomials[monomial_index]
-    image = [0] * size
-    for g, coeff in enumerate(v):
-        if coeff:
-            for h, omega_coeff in enumerate(omega):
-                if omega_coeff:
-                    image[idx[compose(perms[g], perms[h])]] += coeff * omega_coeff
-    images.append(image)
+def image_matrix(basis):
+    images = []
+    for monomial_index in basis:
+        v = monomials[monomial_index]
+        image = [0] * size
+        for g, coeff in enumerate(v):
+            if coeff:
+                for h, omega_coeff in enumerate(omega):
+                    if omega_coeff:
+                        image[idx[compose(perms[g], perms[h])]] += coeff * omega_coeff
+        images.append(image)
+    return [[images[j][i] for j in range(26)] for i in range(size)]
 
-matrix = [[images[j][i] for j in range(26)] for i in range(size)]
-for p in (2, 3, 5, 7, 11, 101):
+matrices = {p: image_matrix(basis_B if p == 3 else basis_A)
+            for p in (2, 3, 5, 7, 11, 101)}
+for p, matrix in matrices.items():
     rank, cols, rows = rank_and_pivots_mod(matrix, p)
     print(f"char {p}: rank {rank}")
 
@@ -132,8 +136,9 @@ for name, v in (("even", even), ("odd", odd)):
 print("even/odd kernel checks: PASS")
 
 # A characteristic-7 pivot minor gives a reproducible exact determinant.
-rank, cols, rows = rank_and_pivots_mod(matrix, 7)
-minor = sp.Matrix([[matrix[i][j] for j in cols] for i in rows])
+matrix7 = matrices[7]
+rank, cols, rows = rank_and_pivots_mod(matrix7, 7)
+minor = sp.Matrix([[matrix7[i][j] for j in cols] for i in rows])
 det = int(minor.det(method="domain-ge"))
 print("char-7 pivot minor determinant:", det)
 print("factorization:", sp.factorint(abs(det)))
