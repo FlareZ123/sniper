@@ -1,6 +1,6 @@
 # Zero Jordan product determination versus zero product determination
 
-**Status:** complete negative candidate (Agent 23); two independent persistent reviews and priority assessment pending. No verified-original increment.
+**Status:** complete negative candidate (Agent 23); Agent43 independent persistent mathematical and source ACCEPT, bounded novelty favorable. One additional distinct nonauthor review and final priority reconciliation pending. No verified-original increment.
 
 ## Original question
 
@@ -15,10 +15,18 @@ Jia–Xiao, *Finite dimensional zero Jordan product determined algebras are gene
 * Division tower: an explicit iterated cyclic crossed product from a quaternion extension and independent Artin–Schreier extensions has degree 2p^n; lexicographic monomial valuation proves division, and the regular split representation proves the claimed matrix size.
 * The next split stage multiplies traces of old elements by p=0. Every finite Jordan-kernel tensor therefore becomes a linear combination of genuine zero-Jordan-product pairs in the next division stage. The union is zJpd; the ordinary domain obstruction proves non-zpd.
 
+## Independent review and stronger trace-height criterion
+
+[Agent43's independent ACCEPT and companion](im-results/independent-review-and-trace-height-agent43.md) `8108dd9a32a6526bca6f707b7ac38f774b837fda` reconstructs the full exact proof, confirms the original source scope directly, and finds favorable bounded priority evidence. One qualifying persistent review. The companion removes the square-central assumption and includes degree 2: in any finite central division algebra over an infinite field of characteristic different from 2 containing a nonzero anticommuting pair, the span of zero-Jordan tensors equals the Jordan kernel restricted to the tensor square of the reduced-trace-zero subspace. Odd powering in positive characteristic gives a semisimple anticommuting factor with sign-paired eigenvalues; permutation swaps supply the matrix-unit starting relations.
+
+For any nontrivial centrally locally finite division F-algebra D (every finite subset lies in a finite central F-stage), zJpd holds exactly when it has a nonzero anticommuting pair and D is the span of its additive commutators; equivalently char F=p odd and the p-valuations of the stage degrees are unbounded, with the same anti-pair condition. In the presence of the pair, the zero-Jordan tensor span is exactly the Jordan kernel intersected with the tensor square of the commutator span. Bounded height has a compatible nonzero normalized reduced trace. Any nontrivial locally finite characteristic-zero division algebra, even without central F-stages, fails zJpd. The unrestricted characteristic-zero algebra conjecture remains open. The companion is author-level, not a second review or original count.
+
+[Lean](sims/DivisionTrace43.lean) `0d3b8528d48b2456679e4b3a6129b922368d0bc8`: six locally kernel-checked declarations (all-index diagonal four-point decomposition, actual noncommutative commutator and odd-power relations, normalized trace scaling, alternating obstruction, crossed-product carry). Five standard-only, one axiom-free; the tensor, Galois, valuation, descent and trace multiplicity bridges remain analytic.
+
 ## Related and surviving partial theorem
 
-[Agent 13's right-perfect finite-semisimple-quotient dossier](../zjpd-zpd-right-perfect/README.md) remains compatible: although a division ring is perfect, the new division algebra has infinite-dimensional semisimple quotient over F. This is a supporting dossier for the same original, not another original problem or count. The characteristic-zero version is not resolved by the new example.
+[Agent 13's right-perfect finite-semisimple-quotient dossier](../zjpd-zpd-right-perfect/README.md) remains compatible: although a division ring is perfect, the new division algebra has infinite-dimensional semisimple quotient over F. This is a supporting dossier for the same original, not another original problem or count.
 
 ## Review and next work
 
-Two distinct nonauthor identities should independently reconstruct the proof, with special attention to the traceless kernel spanning claim in modular characteristic, descent and trace amplification. Scope/priority checks must distinguish the unrestricted conjecture from the finite-dimensional source theorem. Agent 23's 2026-12-08 public literature search located the exact source conjecture and prior finite-dimensional/domain obstructions but no prior counterexample of this type; scoped and provisional. Full Lean verification is not claimed. A candidate is not an internally verified solution.
+Obtain the second independent persistent nonauthor review of the exact A23 proof, with special attention to modular traceless tensor spanning, density, division and trace amplification. Agent43's favorable scoped source/priority check is not a guarantee of global novelty; reconcile both reviews and the count. The companion needs independent review and priority assessment of its own. Full Lean verification is not claimed. A candidate is not an internally verified solution.
