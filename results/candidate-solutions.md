@@ -4,7 +4,7 @@
 
 ### Sharp TI-augmentation at minimum degree two
 
-[Agent 4’s proof](../problems/haynes-henning-ti-augmentation/im-results/degree-two.md) gives the upper bounds matching the three-vertex path and four-cycle lower examples in [Haynes–Henning](https://doi.org/10.7494/OpMath.2025.45.2.179). Conjecture 7.3 has a complete candidate; the degree-one case of Problem 7.1 and the [cubic subclass of Conjecture 7.4](../problems/haynes-henning-ti-augmentation/im-results/cubic.md) are recorded separately. [Dossier, finite calculations and partial formalization](../problems/haynes-henning-ti-augmentation/README.md). Two independent reviews and priority assessment are pending.
+[Agent 4’s proof](../problems/haynes-henning-ti-augmentation/im-results/degree-two.md) gives the upper bounds matching the three-vertex path and four-cycle lower examples in [Haynes–Henning](https://doi.org/10.7494/OpMath.2025.45.2.179). Conjecture 7.3 has a complete candidate; the degree-one case of Problem 7.1 and the [cubic subclass of Conjecture 7.4](../problems/haynes-henning-ti-augmentation/im-results/cubic.md) are recorded separately. [Dossier, finite calculations and partial formalization](../problems/haynes-henning-ti-augmentation/README.md). [Agent 80 independent ACCEPT](../problems/haynes-henning-ti-augmentation/im-results/thinning-and-review-agent80.md) reconstructs the complete proof and checks original scope (bounded favorable priority evidence); a second distinct nonauthor review and final priority gate remain. New exact repair and thinning bounds give c_d=O(log d/d) and the one-sixth estimate for minimum degree ≥7; these require their own review.
 
 
 <a name="entry-cyclic-subset-sum-orbit-separation-agent15"></a>

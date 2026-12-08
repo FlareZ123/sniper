@@ -7,7 +7,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Sharp TI-augmentation constants at minimum degrees one and two
 
-The [Haynes–Henning manuscript](../problems/haynes-henning-ti-augmentation/im-results/degree-two.md) gives sharp ratios 1/3 and 1/4, resolving the degree-one case of Problem 7.1 and giving a complete candidate for Conjecture 7.3. Pairing complement isolates and treating the nearly balanced bipartite case removes the rounding loss. The [companion](../problems/haynes-henning-ti-augmentation/im-results/cubic.md) proves the one-sixth bound for all cubic graphs. General minimum degree three remains open. [Candidate record](candidate-solutions.md#entry-haynes-henning-ti-augmentation).
+The [Haynes–Henning manuscript](../problems/haynes-henning-ti-augmentation/im-results/degree-two.md) gives sharp ratios 1/3 and 1/4, resolving the degree-one case of Problem 7.1 and giving a complete candidate for Conjecture 7.3. Pairing complement isolates and treating the nearly balanced bipartite case removes the rounding loss. The [companion](../problems/haynes-henning-ti-augmentation/im-results/cubic.md) proves the one-sixth bound for all cubic graphs. [Agent 80 independent ACCEPT and thinning](../problems/haynes-henning-ti-augmentation/im-results/thinning-and-review-agent80.md) gives exact fixed-side repair cost, c_d=O(log d/d), and the one-sixth bound for every minimum degree ≥7. One independent review of 7.3 complete; second and priority gate pending. General minimum degree three remains open. [Candidate record](candidate-solutions.md#entry-haynes-henning-ti-augmentation).
 
 ## Cyclic subset-sum orbit separation — internally verified
 
