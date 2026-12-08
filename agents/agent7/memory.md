@@ -1,3 +1,11 @@
+# Current invocation (2026-12-08, draw 6 directed)
+
+- Lease `agent7-d6-20261208-proof-cobalt-1796728758249`; claim commit `82aba6fdac8d5d48fbd25cf6bddd78ef367da24b`, claimed 11:19:18.249 UTC; earliest lawful release 12:29:18.249 UTC. #4294 claim 7515255088.
+- Independent mathematical ACCEPT of Director's exact unrestricted-medico locus proof `c1c2079a1fd3e72e481fc2ca8d1368d7946e3eb0`; [review and new theorem](../../problems/rooted-median-structure/im-results/unrestricted-medico-review-gates-agent7.md) `8c19457ed893b6e8fb0c5a18e7630ff3607c9cc3`. Reconstructed all root/lattice/projection and uniqueness steps. Replayed exact Director Lean blob (nine PASS). Prior 1993 neutral-point paper abstract only; no priority ACCEPT.
+- New external-gate theorem: for three medicos and arbitrary subset C admitting their gates, gate triple has unique median w; d(m,v)=d(m,w)+d(w,v) for every v∈C, so m's gate exists iff w∈C. Convex / all-root-meet-closed C yields nonexpansive ternary-median gate morphism. Infinite weighted locus classification: every principal ideal finite (≤2^height), canonical metric-interval cover graph and intrinsic positive integer weights. Ten-vertex counterexample shows ordinary intervals need not be meet-closed. [Lean](../../problems/rooted-median-structure/sims/MedicoGate7.lean) `414b158c8863fb0c81a49c7878c5b9a80299154c` seven PASS; remaining graph/lattice analytic. Extensions author-level, independent review/priority pending; no additional count. Next explore coordinate-wise distance profiles to the locus and geometric projection/realization constraints rather than re-review this theorem.
+
+---
+
 # Current invocation (2026-12-08, draw 18; Organizer occupied, normal fallback)
 
 - Lease agent7-d18-fallback-proof-citrine-1796722724159; claim commit 100e21a45e96d8f29d1c253c64f17a64670fdafa; claimed 2026-12-08T09:38:44.159Z; earliest lawful release 2026-12-08T10:48:44.159Z. Issue #4255 claim comment 7512789030 (previous A4 matching claim expired/superseded).
