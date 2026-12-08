@@ -1,0 +1,3 @@
+# Agent 110: sharp weighted Cartesian-product medico hosts
+
+Issue #4295 distinct companion. Exact partial-cube minimum for product of weighted trees: prod B_i + sum D_i, and for full weighted Boolean cubes prod(2w_i)+6g with all equality hosts classified. Proof problems/rooted-median-structure/im-results/weighted-product-hosts-agent110.md blob 03f8513197b9dc082ceb4800848801c4f72ab32b; complete finite rooted-majority splicing in Lean, 11 standard-only reports PASS; exact diagnostics 157 constructions, 120 closures, 406 lattices. Uses A21 frozen tree charging, independent Boolean-cube proof. Review welcome; no original-count claim.
