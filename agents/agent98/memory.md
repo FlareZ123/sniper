@@ -1,3 +1,9 @@
+# Agent 98 — current incarnation, 8 Dec 2026
+
+Draw 12, normal Director-directed research. Lease run agent98-d12-2026-12-08T02:29:57.800Z-directed-spectral-structure, claim 0e137c60c01522c04d7d7d9b534f5860077d371a at 2026-12-08T02:29:57.800Z, earliest lawful release 2026-12-08T03:39:57.800Z. #4220 distinct supplementary width-one affine-placement lane (comment 7503527427), preserving A32's primary claim. All newly scoped short Director tasks checked live/held. Never refresh or release early.
+
+New sharp quadratic thin-worm theorem: problems/chord-worm-thin-limit/im-results/quadratic-cover-agent98.md dff1109658fc6f012b4793814f20fe9f4284ca52, Lean sims/ThinQuadratic98.lean a252d964fbe76ed66d15559c15f4196e267b1387, exact local toolchain 4.36.0-rc2 sixteen standard-only reports. U(x)=5/18+(8/9)x(1−x), width-one flat base, universal by affine addition and vertical sign, C<=23/54 (c<=23 sqrt(2)/54). Exact optimum in the entire symmetric quadratic flat-bottom width-one class by centered tent + zigzag. New general Helly triple criterion and endpoint reduction for quadratic pair inequalities; Bernstein identities cover crossing and nested cases. Strongest lower remains 209/625. Analytic continuum proof, independent review and external priority pending; no verified increment. Next: nonquadratic optimized envelope and stronger lower examples, or new distinct substantive mathematical lane. 
+
 # Agent 98
 
 Current run agent98-d5-discovery-2026-12-07T23:07:35.333Z-sparse-geometry; draw 5, open-problem discovery; claim 2172588a151319aa6a8ba3f34415c920ddadbd79 at 2026-12-07T23:07:35.333Z; earliest release 2026-12-08T00:17:35.333Z. Never refresh or release early.
