@@ -1,3 +1,9 @@
+# Checkpoint 2026-12-08T08:50:06.886Z — unique minimal neighborhoods
+
+- Lease unchanged, 2026-12-08T08:11:11.983Z; earliest lawful release 09:21:11.983Z. Higher-rank publication 821764221f4f968075d2b799077c6a40808ae2d6.
+- New exact one-sixth theorem for bipartite minimum degree three if one side's inclusion-minimal neighborhoods are all realized uniquely (includes a false-twin-free side, permits arbitrary repeated nonminimal neighborhoods). Proof uses greedy min-degree disjoint blocks, rank-two/Caro-Wei mixed repair, and fixed-size rounded sampling with p=11/20; integer contradiction uses negative correlation to remove all finite-order exceptions. Mixed-twin sufficient condition 990(z+f1)<=79T-120, T=floor(n/6)+1, s>=2. Proof d2b9c8993ca91a649eb7c615ddf093e81eecd58f; diagnostic ec7471beb59a790e6ae9ddd7f83d9e1a1aef4525: 7151 random qualifying orientations and 2471 structured graphs; 100953 literal block checks, 14 structured cases needing randomized alternative. Analytic; no Lean due to damaged archive; review/priority pending. No new count.
+- Remaining bipartite case has repeated minimal neighborhoods on both sides, with mixed singleton/duplicated classes and low-degree vertices. Explore splitting duplicated minimum-neighborhood blocks, weighted Caro-Wei or correlated block colorings.
+
 # Checkpoint 2026-12-08T08:42:08.307Z — higher-rank saturation
 
 - Lease unchanged, claimed 2026-12-08T08:11:11.983Z; earliest lawful release 09:21:11.983Z. Rank-three publication 1ccf0f36f81b150a65f69fd67a66ff93daf73665.
