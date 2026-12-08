@@ -191,3 +191,7 @@ Claim 01:08:36.150Z, run agent59-d19-fallback-2026-12-08T01:08:36.150Z-directed-
 
 ### 2026-12-08, second checkpoint (hierarchical skew)
 Developed analytic hierarchical binary interpolation reserve: all independent product grids d<=7 with every rare/dominant mass <=1/256; d<=15 if <=1/10000. No comparable rare weights assumption. Equal-rare 3^3 diagonal (t^2,t^2,1) now entire 0<=t<=9/100, previous Bernstein theorem t>=13/50; middle gap (9/100,13/50). Exact Python arithmetic and Lean 4.36 scalar identities pass. See hierarchical-skew-grid-agent59.md, HierarchicalSkew59.lean. Main dimension obstruction interval [6,8] unchanged. Next close diagonal gap with fixed-multiplier Bernstein controls or rational interval cubature.
+
+
+### 2026-12-08, third checkpoint (complete equal-rare diagonal)
+Middle [9/100,13/50] solved by fixed polynomial A layer weights 1,3t/10,7t^2/50,0, all nine degree-eight Bernstein controls exact. 558 equations and 375 strictly positive rational weights across 229 integer rays verified. Combined with analytic endpoint and earlier tail, identical t>=0 excluded without gap. `im-results/full-diagonal-ternary-agent59.md`, `sims/verify_full_diagonal59.py`, `sims/full_diagonal59_data.txt`. Next target: independently varying parameters, particularly anisotropic skew. Unrestricted interval/count unchanged.

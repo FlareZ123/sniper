@@ -107,4 +107,4 @@ grid preserve the conclusion for nonzero q.
 
 ## Remaining work
 
-The simultaneous extremely skew endpoint is now analytically resolved by [hierarchical binary lifts](hierarchical-skew-grid-agent59.md) for identical t<=9/100 and more general independently concentrated weights. The remaining diagonal gap is (9/100,13/50); variable-multiplier fixed-ray interval identities are the next target. General unequal within-block weights outside the existing Gram/strong-skew regimes remain open. General correlated weights are a separate lane (A44).
+The simultaneous extremely skew endpoint is now analytically resolved by [hierarchical binary lifts](hierarchical-skew-grid-agent59.md) for identical t<=9/100 and more general independently concentrated weights. The [complete diagonal theorem](full-diagonal-ternary-agent59.md) closes the middle interval [9/100,13/50] with a new polynomial multiplier and nine exact Bernstein controls. Thus all identical t>=0 are now excluded. General unequal within-block weights outside the existing Gram/strong-skew regimes remain open. General correlated weights are a separate lane (A44).
