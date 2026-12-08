@@ -77,10 +77,10 @@ async function canonicalIndexSnapshot({path,revision=null,expectedBlob=null,tran
   if (!isCanonicalIndexPath(path)) throw Error("Use an exact canonical portfolio/results index path");
   if ((revision !== null && !shaOK(revision)) || (expectedBlob !== null && !shaOK(expectedBlob)))
     throw Error("Use full immutable commit and blob SHAs");
-  if (!["blob","ranges"].includes(transport)) throw Error("Snapshot transport must be blob or ranges");
+  if (!["blob","ranges","auto"].includes(transport)) throw Error("Snapshot transport must be blob, ranges or auto");
   if (!Number.isSafeInteger(rangeLines) || rangeLines<2 || rangeLines>1024)
     throw Error("rangeLines must be an integer in 2..1024");
-  const maxBytes=(transport==="ranges"?16:4)*1024*1024;
+  const wholeBlobBytes=4*1024*1024, maxBytes=(transport==="blob"?4:16)*1024*1024;
   const get = async suffix => JSON.parse((await client.mcp__GitHub__fetch({url:api+suffix})).result.content);
   const rev = (revision ?? (await get("/git/ref/heads/main")).object?.sha)?.toLowerCase();
   if (!shaOK(rev)) throw Error("Invalid branch revision");
@@ -101,11 +101,27 @@ async function canonicalIndexSnapshot({path,revision=null,expectedBlob=null,tran
     throw Error("Index is not an ordinary tracked blob");
   if (expectedBlob !== null && blob.sha !== expectedBlob.toLowerCase()) throw Error("Index blob changed; rerun discovery");
   if (blob.size > maxBytes) throw Error(`Index exceeds ${maxBytes/(1024*1024)} MiB safety bound; use a checkout or compact the index`);
+  // Both transports must establish the same immutable Git object identity.
+  // Auto never uses an unverified whole-blob response or resolves a new head.
+  function verified(content,limit) {
+    if (typeof content !== "string" || content.includes("\0") || content.startsWith("version https://git-lfs.github.com/spec/v1"))
+      throw Error("Not ordinary UTF-8 index text");
+    const identity=gitTextBlobIdentity(content,{maxBytes:limit});
+    if (identity.size!==blob.size || identity.sha!==blob.sha) throw Error("Blob size or Git object hash mismatch; do not use partial/altered text");
+    return {path, revision:rev, sha:blob.sha, size:blob.size, encoding:"utf-8", content};
+  }
+  let blobFailure=null;
+  if (transport!=="ranges" && blob.size<=wholeBlobBytes) {
+    try {
+      const result=await client.mcp__GitHub__fetch_blob({repository_full_name:repository,blob_sha:blob.sha});
+      return verified(result.result?.content,wholeBlobBytes);
+    } catch (e) {
+      if(transport==="blob")throw e;
+      blobFailure=String(e);
+    }
+  }
   let content;
-  if (transport==="blob") {
-    const result = await client.mcp__GitHub__fetch_blob({repository_full_name:repository,blob_sha:blob.sha});
-    content = result.result?.content;
-  } else {
+  try {
     // The pinned Contents range endpoint returns selected physical lines
     // joined by LF, without the final separator. Preserve all returned bytes.
     // The tree size determines whether a final LF is missing; the whole Git
@@ -142,12 +158,11 @@ async function canonicalIndexSnapshot({path,revision=null,expectedBlob=null,tran
       if(lines<rangeLines)throw Error("Short range before pinned blob size; use exact blob or bounded CI lookup");
     }
     if(content===undefined)throw Error("Range page budget exhausted (128); use exact blob or bounded CI lookup");
+    return verified(content,maxBytes);
+  } catch(e) {
+    if(blobFailure!==null)throw Error("Immutable blob read failed ("+blobFailure+"); pinned range reconstruction failed ("+String(e)+")");
+    throw e;
   }
-  if (typeof content !== "string" || content.includes("\0") || content.startsWith("version https://git-lfs.github.com/spec/v1"))
-    throw Error("Not ordinary UTF-8 index text");
-  const identity=gitTextBlobIdentity(content,{maxBytes});
-  if (identity.size!==blob.size || identity.sha!==blob.sha) throw Error("Blob size or Git object hash mismatch; do not use partial/altered text");
-  return {path, revision:rev, sha:blob.sha, size:blob.size, encoding:"utf-8", content};
 }
 
 function canonicalIndexReader(client=tools,{transport="blob",rangeLines=512}={}) {
@@ -155,7 +170,8 @@ function canonicalIndexReader(client=tools,{transport="blob",rangeLines=512}={})
     throw Error("Index reader transport must be blob, auto, contents or ranges");
   // Auto uses the inexpensive pinned Contents read only after recomputing
   // its reported Git object identity; on failure it resolves the exact tree
-  // and immutable blob. Contents mode checks the bytes but does not fall back.
+  // and tries the immutable blob within its 4 MiB limit, then verified ranges.
+  // Contents mode checks the bytes but does not fall back.
   // This is a transport choice, not a change to write or lease preconditions.
   // Read-only adapter for locators, including the multi-source problem dossier.
   // Cache only successful immutable Git metadata within this adapter instance.
@@ -214,7 +230,7 @@ function canonicalIndexReader(client=tools,{transport="blob",rangeLines=512}={})
           // infer absence, reuse partial bytes, or switch to a newer revision.
         }
       }
-      const f=await canonicalIndexSnapshot({path,revision:ref,transport:transport==="ranges"?"ranges":"blob",rangeLines},cachedClient);
+      const f=await canonicalIndexSnapshot({path,revision:ref,transport,rangeLines},cachedClient);
       return {result:{content:f.content,sha:f.sha,encoding:f.encoding,git_lfs_pointer:false,
         display_url:`https://github.com/FlareZ123/sniper/blob/${f.revision}/${f.path}`,display_title:path.split("/").pop()}};
     }

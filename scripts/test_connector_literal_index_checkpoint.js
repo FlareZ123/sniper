@@ -253,6 +253,22 @@ async function runBlobIndexTests(commit, indexReader, identity) {
     return first?{status:"conflict",stage:"before-write",head:S}:{status:"published",revision:S};
   },null,indexReader);
   check(rangeResult.status==="published"&&rangeResult.rebases===1&&rangeWrites===2,"range literal retry uses unchanged writer guards");
+  // Default auto uses the same range route when both whole-file transports
+  // fail, including a rebase to a different verified immutable index blob.
+  let fallbackWrites=0;
+  const fallbackResult=await commit(defaultOpts,rangedClient,async(args,writeClient)=>{
+    const first=++fallbackWrites===1;
+    check(writeClient===rangedClient,"auto range fallback retains raw writer");
+    check(args.changes[0].expectedBlob===(first?B.sha:D.sha),"auto range fallback uses per-attempt pin");
+    check(args.changes[0].content===(first?original:remote).replace(before,after),"auto range fallback preserves unrelated bytes");
+    return first?{status:"conflict",stage:"before-write",head:S}:{status:"published",revision:S};
+  },null,indexReader);
+  check(fallbackResult.status==="published"&&fallbackResult.rebases===1&&fallbackWrites===2,"default auto fallback on initial and retry reads");
+  const badRange={...rangedClient,mcp__GitHub__fetch_file:async args=>{
+    const f=await rangedClient.mcp__GitHub__fetch_file(args);
+    return {result:{...f.result,content:f.result.content.replace("old π","bad π")}};
+  }};
+  await rejects(()=>commit(defaultOpts,badRange,noWrite,null,indexReader),"hash mismatch");
   await rejects(()=>commit({...opts,indexReadMode:"invalid"},client,noWrite,null,indexReader),"indexReadMode must");
   return n;
 }

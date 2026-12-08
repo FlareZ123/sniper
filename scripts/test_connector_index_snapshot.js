@@ -226,6 +226,42 @@ async function testRangeIndexSnapshot(api) {
   await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"ranges",rangeLines:2},fixture("x\n".repeat(260))),/page budget/);
   await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"ranges",rangeLines:1},fixture("a")),/rangeLines/);
   await rejects(()=>gitTextBlobIdentity("a",{maxBytes:16*1024*1024+1}),/Invalid/);
+  // Auto is tree-pinned blob-first, then independently verified ranges.
+  const small=fixture("a\nπ\nc\n");
+  let blobCalls=0;
+  small.mcp__GitHub__fetch_blob=async({blob_sha})=>{
+    blobCalls++;check(blob_sha===small.id.sha,"auto exact blob pin");throw Error("whole blob transport unavailable");
+  };
+  const recovered=await canonicalIndexSnapshot({path,revision,transport:"auto",rangeLines:2},small);
+  check(recovered.content==="a\nπ\nc\n"&&recovered.sha===small.id.sha&&blobCalls===1&&small.calls.length===2,"auto recovers from transport failure");
+  const fast=fixture("a\nb");
+  fast.mcp__GitHub__fetch_blob=async()=>({result:{content:"a\nb"}});
+  check((await canonicalIndexSnapshot({path,revision,transport:"auto"},fast)).content==="a\nb"&&fast.calls.length===0,"auto valid blob needs no ranges");
+  const corrupt=fixture("a\nb\n");
+  corrupt.mcp__GitHub__fetch_blob=async()=>({result:{content:"a\nc\n"}});
+  check((await canonicalIndexSnapshot({path,revision,transport:"auto",rangeLines:2},corrupt)).content==="a\nb\n","auto discards corrupted blob and independently verifies ranges");
+  const bothBad=fixture("a\nb",{badSha:true});
+  bothBad.mcp__GitHub__fetch_blob=async()=>({result:{content:"wrong"}});
+  await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"auto",rangeLines:2},bothBad),/Immutable blob read failed .*hash mismatch.*pinned range reconstruction failed .*wrong-blob/);
+  const largeAuto=fixture(large);
+  let largeBlobCalls=0;
+  largeAuto.mcp__GitHub__fetch_blob=async()=>{largeBlobCalls++;throw Error("unexpected whole blob");};
+  const autoLarge=await canonicalIndexSnapshot({path,revision,expectedBlob:largeAuto.id.sha,transport:"auto",rangeLines:128},largeAuto);
+  check(autoLarge.content===large&&autoLarge.sha===largeAuto.id.sha&&largeAuto.calls.length===6&&largeBlobCalls===0,"auto bypasses whole blob above 4 MiB");
+  const automatic=fixture("one\n\ntwo\n");
+  let fullCalls=0;
+  const fetchRange=automatic.mcp__GitHub__fetch_file;
+  automatic.mcp__GitHub__fetch_file=async args=>{
+    if(args.start_line==null){fullCalls++;throw Error("Contents transport unavailable");}
+    return fetchRange(args);
+  };
+  const autoReader=canonicalIndexReader(automatic,{transport:"auto",rangeLines:2});
+  const fromAdapter=await autoReader.mcp__GitHub__fetch_file(adapterArgs);
+  check(fromAdapter.result.content==="one\n\ntwo\n"&&fromAdapter.result.sha===automatic.id.sha&&fullCalls===1&&automatic.calls.length===2,"auto adapter falls through both whole-file failures");
+  const overAuto=fixture("x",{size:16*1024*1024+1});
+  await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"auto"},overAuto),/16 MiB/);
+  check(overAuto.calls.length===0,"auto rejects out-of-bound object before range requests");
+  await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"auto",expectedBlob:"f".repeat(40)},fixture("a")),/changed/);
   return checks;
 }
 
