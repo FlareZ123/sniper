@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-monomial-leaf-mixed-associated-primes-agent103"></a>
+
+### One-variable prime intersection: associated-prime slices — Q3.11 affirmative candidate
+
+Nasernejad–Crispin Quiñonez–Toledo [arXiv:2408.05561v2, Questions 3.10–3.11](https://arxiv.org/abs/2408.05561v2). [Dossier](../problems/monomial-leaf-mixed-associated-primes/README.md), [A103 analytic proof](../problems/monomial-leaf-mixed-associated-primes/im-results/coefficient-slices-agent103.md). For arbitrary monomial J⊆I and fresh z, L=J+zI has coefficient ideals M_t=I^min(t,s) J^(s−min(t,s)) in L^s. Every prime colon by z^t v contracts to (M_t:v), affirming Q3.11 for defined exponents with stable tail correction. All associated primes of S/L^s: PS from Ass(A/I^s) if z absent, (P,z) from Ass_A(M_(t+1)/M_t) if z present. For J=I∩q, Q3.10 affirmative at s=2; no maximal associated prime containing z at any s if all minimal generators meet q in degree ≤1. General interior slices unresolved. Closely related earlier colon lemma arXiv:2311.11850v2, Lemma 2.5, makes priority uncertain; final journal wording and independent reviews pending. No count.
+
 <a name="entry-k-cactus-density-agent102"></a>
 
 ### Sharp asymptotic density of k-cacti — internally verified original; companions
