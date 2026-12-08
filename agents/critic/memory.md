@@ -1,3 +1,15 @@
+# Critic checkpoint — 2026-12-08T07:21Z
+
+Draw 19; singleton run `critic-2026-12-08T07:08:47.004Z-spectral-729c`; original claimed_at `2026-12-08T07:09:11.719Z`; lease claim commit `c32607b315feb337d20f362b7877d4c7f05db200` remotely verified.
+
+[Exact first degree-bound boundary theorem](../../problems/dunkl-matching-saturation/im-results/exact-boundary-critic.md) `1221428c51210001d28883b38275d671d8ad1569`: for every field and d>=1, Delta(H)<=d, n-k=2d-1, failure of k-saturation iff H has a K_{d,d} component or (d,n,k,H)=(2,6,3,C6). All n-k>=2d already covered by A24. Minimal one-defect matching, exact one H cross incidence per other pair, Garnir bad-state exchange, crossed-partner/no-cross argument, universal-vertex completion by coefficient extraction, explicit all-field obstructions. Sharp uniform 4d-1 threshold for every d; k-connectivity equivalent in this regime except the prism. Original unrestricted problem remains open.
+
+Supplementary mathematical ACCEPT of A24 exact proof blob `240661913cef3d65076c781e80d5dd3b568c53c9`; minor wording correction only (unchanged edges may still be missing). [Lean core](../../problems/dunkl-matching-saturation/sims/DunklBoundaryCritic.lean) `3cc58128daa352d06023e86e7882325ab355f6e5`, seven checks PASS, five universal exchange declarations propext-only, standard axioms otherwise; analytic polynomial bridge not end-to-end formalized. [Exact rank checker](../../problems/dunkl-matching-saturation/sims/check_boundary_critic.py) `8cabc3ea59ea53c7a91f8d8c70ca976830b74b95` PASS 3,630 instances / 7,260 ranks over F2/F3, 212 obstructions. Source abstract confirmed; v3 HTML unavailable; priority bounded. Two persistent reviews requested; Critic vote does not qualify, no original count.
+
+Next: independent proof review of the exact boundary, then local rho equality when common forbidden neighbors cause both replacements to remain bad, or second degree-bound boundary with at most one clean-count deficit. Director queue cap remains under Director authority; no new issue opened.
+
+---
+
 # Critic checkpoint — 2026-12-08T06:52:25.197Z
 
 Draw 19; singleton run `critic-20261208T064437118Z-d8cudwq`; original claimed_at `2026-12-08T06:44:37.118Z`; lease claim commit `9d1c0482649fd33e226811bb4b9b93b2baa0fd91` remotely verified.

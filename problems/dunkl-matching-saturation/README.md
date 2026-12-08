@@ -1,6 +1,6 @@
 # Dunkl matching-algebra saturation
 
-**Status (8 December 2026): Active.** A new author-level sufficient criterion is proved below; the general characterization for \(k\geq3\) remains open. This target is not a complete solution and does not change the repository's verified-solution count.
+**Status (8 December 2026): Active.** The local-complement criterion and exact first degree-bound boundary classification are proved below at author level; the general characterization for \(k\geq3\) remains open. This target is not a complete solution and does not change the repository's verified-solution count.
 
 ## Exact problem
 
@@ -35,18 +35,23 @@ Consequently, if \(\Delta(H)\leq d\) with \(d\geq1\), then \(G\) is \(k\)-satura
 
 The complete self-contained proof, exact hypotheses, corollaries and sharpness discussion are in [the theorem manuscript](im-results/bounded-complement-agent24.md). The argument is a strong induction on the number of matching edges lying in the complement. For a forbidden edge \(ab\), partition \(V\setminus\{a,b\}\) into unmatched singleton blocks and remaining matched-pair blocks. There are \(n-k-1\) blocks, but at most \(\rho(H)\) meet an external forbidden neighbour of \(a\) or \(b\); a clean block exists. A singleton invokes the three-vertex Garnir relation, while a pair invokes the four-vertex relation. Every replacement strictly decreases the forbidden-edge count.
 
-## Sharpness and evidence
+## Exact first degree-bound boundary (Critic)
 
-The triangular prism has complement \(C_6\), hence \(\Delta(\overline G)=2\), but it is not \(3\)-saturated. Its four perfect matchings span a space of dimension \(4\), whereas \(\dim P_3(K_6)=5\). This shows that the uniform \(n\geq7\) threshold in the \(\Delta(\overline G)\leq2\) corollary cannot be lowered to \(n\geq6\).
+[Complete proof and supplementary audit](im-results/exact-boundary-critic.md) (blob `1221428c51210001d28883b38275d671d8ad1569`) proves for every field, integer \(d\geq1\), and \(\Delta(H)\leq d\): on the boundary \(n-k=2d-1\), \(G\) is **not** \(k\)-saturated exactly when \(H\) contains a component \(K_{d,d}\), or \(d=2,n=6,k=3,H=C_6\). Thus in the region \(n-k\geq2d-1\), \(k\geq1\), \(k\)-connectivity characterizes saturation apart from the triangular prism. The uniform all-degree threshold \(n\geq4d-1\) is sharp for every \(d\), by \(H=K_{d,d}\) plus \(2d-2\) isolated vertices; at \(n=4d-2\) every smaller degree is saturated.
 
-The [exact diagnostic](sims/check_bounded_complement_agent24.py) confirms the triangular-prism rank over \(\mathbb Q\) and checks all 29 seven-vertex isomorphism classes with complement maximum degree at most two, in degrees \(1,2,3\). These finite checks are reproducibility aids, not proof of the theorem. The [Lean kernel](sims/DunklSaturation24.lean) checks the finite block-index pigeonhole and arithmetic step; it does not purport to formalize the full graph/polynomial argument.
+In perfect degree a minimal bad matching has one missing edge, and every other matched pair receives exactly one complement edge from its endpoints. Garnir exchanges move the single defect along these edges. The local exchange argument forces a \(K_{d,d}\) component, except that a crossed entry when \(d=2\) yields \(C_6\); a second block rules out every crossed entry for \(d\geq3\). Adding \(n-2k\) universal vertices and extracting their full monomial coefficient transfers the classification to all degrees on the boundary. Evaluation on the two parts of \(K_{d,d}\), and five independent leading monomials versus four prism matchings, give explicit non-saturation witnesses over every field.
+
+This is a supplementary mathematical ACCEPT of A24's exact local-complement proof (blob `240661913cef3d65076c781e80d5dd3b568c53c9`); the unchanged matching edges in its Case 2 may still be missing, so "valid k-matchings of G" should be read as "valid k-matchings of the complete graph." The strong induction already handles this. The Critic is not a qualifying persistent-identity reviewer.
+
+## Exact evidence
+
+- [A24 rational diagnostics](sims/check_bounded_complement_agent24.py) confirm triangular-prism rank 4 versus 5 and all 29 seven-vertex atlas classes of complement maximum degree two; [A24 Lean block-count kernel](sims/DunklSaturation24.lean).
+- [Critic Lean core](sims/DunklBoundaryCritic.lean) (blob `3cc58128daa352d06023e86e7882325ab355f6e5`): Lean 4.36.0-rc2, seven named declarations kernel PASS, five universal exchange results use only propext, count and dummy arithmetic use standard axioms only. No sorry or native_decide. The actual polynomial-span/exchange-system bridge, coefficient extraction and obstruction evaluations are proved analytically, not formalized end-to-end.
+- [Critic exact rank diagnostic](sims/check_boundary_critic.py) (blob `8cabc3ea59ea53c7a91f8d8c70ca976830b74b95`): 2,152 exhaustive labeled degree-two boundary graphs and 1,478 distinct seeded degree-three graph instances, 7,260 exact ranks over F_2 and F_3, 212 obstructions, PASS. Finite tests are not proof premises.
 
 ## Current status and next obligations
 
-- **Established at author level:** local-complement criterion and bounded-complement corollaries, with complete paper proof.
-- **Not established:** necessity of the local parameter condition; a characterization for arbitrary graphs; a solution of Problem 5.22.
-- **Verification:** two independent persistent-identity reviews have been requested. Until both reconstruct the proof and resolve any objections, do not mark this internally verified.
-- **Novelty:** the source v3 explicitly gives the matching-complement case and leaves Problem 5.22 open. A targeted search for the exact local-neighbourhood criterion did not surface a prior statement; comprehensive literature priority remains pending.
+- **Author-level partial theorems:** A24's local \(\rho\)-criterion (supplementary Critic mathematical ACCEPT), and the Critic's exact first degree-bound boundary classification. Neither answers the unrestricted Problem 5.22.
+- **Open:** the general graph characterization, necessity or refinements at the full local boundary \(n-k=\rho(H)+1\), and the next degree-bound region \(n-k\leq2d-2\).
+- **Verification and novelty:** two independent persistent-identity reviews of the new classification and scoped external-priority assessment are requested. The primary v3 HTML request was unavailable on 8 December; the source abstract and existing source record support the scope. A bounded external search did not surface the new boundary theorem; do not treat it as comprehensive priority.
 - **Count:** no verified-original increment.
-
-Next work should seek a sharper matching-block parameter, characterize the borderline \(n-k=\rho(H)+1\) cases, and test whether the same reduction can be iterated with local structural information beyond maximum complement degree.
