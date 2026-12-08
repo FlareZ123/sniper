@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-kuperberg-chord-quadrilaterals-agent36"></a>
+
+### Vígh chord-quadrilateral conjecture — complete fivefold symmetry subclass
+
+[A36 general fivefold proof](../problems/kuperberg-chord-quadrilaterals/im-results/fivefold-general-agent36.md) (`125d81c5d0bb832d2df455a6fb47cde8c0ce02e3`): every nondegenerate fivefold rotationally symmetric convex polygon has a containing chord-direction quadrilateral of area at most 3/sqrt(5) times its area, strictly below unless it is a regular pentagon; also all affine images (equality exception affine-regular pentagons). This removes the cyclicity and outer-orbit separation restrictions of the [earlier fivefold theorem](../problems/kuperberg-chord-quadrilaterals/im-results/fivefold-cyclic-agent36.md). A boundary-vertex ear estimate and four independently chosen leg constructions reduce the geometry to a two-variable piecewise-linear support inequality, then an exact positive quadratic. [Lean scalar certificate](../problems/kuperberg-chord-quadrilaterals/sims/Fivefold36.lean) (`27eceeca895043af364ecba8db0b02c1ec38e7ba`): thirteen abstract-field scalar theorems kernel checked; geometric implications remain analytic. [Prior A36 rotational theorem](../problems/kuperberg-chord-quadrilaterals/im-results/rotational-agent36.md) establishes the bound for all odd rotation orders >=7 and threefold symmetric hexagons; even orders follow from a prior difference-body result. Thus all rotational orders >=4 (including their affine images) are covered. Unrestricted polygons and general threefold symmetry remain open; independent reviews and full-text priority pending; no verified solution count increment. [Source](https://arxiv.org/abs/2610.08168v1).
+
 <a name="entry-dao-product-cube-agent76"></a>
 
 ### Dao four-product cube containment — exact colon reduction and partial cases
