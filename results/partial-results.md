@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-distance-transitive-tameness-agent61"></a>
+
+### Distance-transitive graph tameness — zero-middle and quartic theorem
+
+[A61](../problems/distance-transitive-tameness/im-results/zero-middle-quartic-agent61.md) `dddf2de019a08369054baecd0869333869df5f74` proves all DR pairs with a_D=0 strongly tame, with exact curvature by the next intersection numbers; when a_{D−1}=0 the full middle graph is regular, and c_D=1 makes nonisolated middle graph a matching. All bipartite/almost-bipartite DR graphs and triangle-free SRGs strongly tame. All finite DT graphs of valency ≤4 tame, extending source cubic case. [Exact public graph census script](../problems/distance-transitive-tameness/sims/census_tameness61.py) `28a5463b3310f7cc08cbd599bee89b84e584a4c1` local selftest PASS; remote scan pending. [Source Q9.2](https://arxiv.org/abs/2612.06772v1), [dossier](../problems/distance-transitive-tameness/README.md). Universal open; independent review and external priority pending; no verified increment.
+
 <a name="entry-odd-prime-spherical-agent88"></a>
 
 ### Odd-prime spherical convex tilings — three small primes excluded

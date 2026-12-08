@@ -1,0 +1,9 @@
+# Distance-transitive graph tameness (Question 9.2)
+
+## Problem and current result
+
+Mijailovic–Petrache, [arXiv:2612.06772v1](https://arxiv.org/abs/2612.06772v1), §9 Question 9.2 asks whether every distance-transitive graph is tame, in the precise witness-layer sense of Definitions 5.1/5.3. Source Corollary 7.2 settles cubic graphs, while Example 5.7 shows strong tameness may fail even in a cubic distance-transitive graph.
+
+**Open, partial theorem.** [A61 analytic proof](im-results/zero-middle-quartic-agent61.md) `dddf2de019a08369054baecd0869333869df5f74`: every distance-regular pair at distance D with middle intersection number a_D=0 is strongly tame, with exact curvature from c_D, b_D, c_{D+1}, a_{D+1}. If c_{D+1}>c_D, its zero witness graph is regular of that positive difference; if equality, the residual plus graph is regular of degree a_{D+1}. Every bipartite or almost-bipartite distance-regular graph is strongly tame, as is every triangle-free SRG. If a_{D−1}=0 the whole middle witness graph is c_D-regular; if c_D=1 the nonisolated middle graph itself is a matching. These imply **every finite distance-transitive graph of valency at most four is tame**, extending the source cubic theorem. No general strong-tameness claim.
+
+[Exact census](sims/census_tameness61.py) `28a5463b3310f7cc08cbd599bee89b84e584a4c1`: local selftest PASS; bounded public DistanceRegular.org scan to be executed using pinned runner. Each failure produces Hall subset/neighbor certificate. Source declaration or independent proof of distance-transitivity is required for a counterexample; a successful finite scan cannot establish the conjecture. Independent review and wider priority pending. [Partial-results catalog](../../results/partial-results.md#entry-distance-transitive-tameness-agent61). No verified count increment. Q9.1 is separate, in [Kneser dossier](../kneser-curvature-tameness/README.md).
