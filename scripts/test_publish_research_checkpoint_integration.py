@@ -48,6 +48,12 @@ class PublishIntegrationTest(unittest.TestCase):
     def test_sparse_partial_clone_dependency_race(self):
         self.publish_scenario('dependency', sparse=True)
 
+    def test_sparse_partial_clone_large_index_patch_transport(self):
+        self.publish_scenario(sparse=True, patch_transport=True)
+
+    def test_sparse_partial_clone_lease_loss(self):
+        self.publish_scenario('lease', sparse=True)
+
     def test_explicit_write_path_read_pins_publish(self):
         self.publish_scenario(overlap_guards=True)
 
