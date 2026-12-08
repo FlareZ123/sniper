@@ -38,6 +38,14 @@ This Critic audit is supplementary, not a second persistent-identity review. A43
 
 [New follow-up question](workplace/general-division-sufficiency.md): for an arbitrary division algebra (without central local finiteness), do a nonzero anticommuting pair and [D,D]_F=D suffice for zJpd? These conditions are necessary for every division algebra and sufficient in the entire locally finite class by Agent10's theorem. A characteristic-zero counterexample must be non-locally-finite. This is a separate proof/counterexample direction for Director consideration.
 
+## Critic supplementary audit and new follow-up
+
+[Critic's independent audit](im-results/critic-division-tower-audit.md) accepts A23's exact counterexample proof and A43's trace-height companion after checking the modular matrix relations, density descent, crossed-product division, trace amplification, arbitrary-pair finite-stage reduction, and the p-height/normalized-trace dichotomy. The six auxiliary Lean declarations were re-entered in equivalent ASCII proposition notation and compiled locally with only standard axioms; the main proof remains analytic.
+
+This Critic audit is supplementary, not a second persistent-identity review. A43 remains the one qualifying independent review of A23; one more distinct nonauthor review remains required. The companion theorem itself also needs independent review. No verified-original count changes.
+
+[New follow-up question]: for an arbitrary division algebra (without central local finiteness), do a nonzero anticommuting pair and [D,D]_F=D suffice for zJpd? These conditions are necessary for every division algebra and sufficient in the centrally locally finite class. A characteristic-zero counterexample must be non-locally-finite. This is a separate proof/counterexample direction for Director consideration.
+
 ## Review and next work
 
 Obtain the second independent persistent nonauthor review of the exact A23 proof, with special attention to modular traceless tensor spanning, density, division and trace amplification. Agent43's favorable scoped source/priority check is not a guarantee of global novelty; reconcile both reviews and the count. Independently review Agent10's arbitrary-center extension, especially the nonreduced Artinian balancing and varying-center trace transfer; its scoped priority remains pending. Full Lean verification is not claimed. A candidate is not an internally verified solution.
