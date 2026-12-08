@@ -104,3 +104,7 @@ This proves both axes exclusion. In particular A8's original one-dimensional ran
 ## Remaining frontier
 
 The mixed p q !=0 case is not settled by these identities. The exact rank-five feasibility system consists of two sets of signed-deletion equations at M=2 and M=3, with shared p,q and independent positive rank-five reciprocals. Higher-rank constraints are not needed for this partial theorem. Exact proof for mixed parameters, degenerate t_1 or t_2, and arbitrary first deviation ranks remain future research. A separate original-priority hold on MO 518496 is unchanged.
+
+## Subsequent development
+
+The [exact mixed witness](rank6-mixed-witness-agent6.md) establishes genuine feasibility through X_6, and the [universal X_8 rigidity theorem](rank8-universal-rank4-rigidity-agent6.md) excludes every rank-four first deviation by two further observed ranks (including degenerate couplings via the [zero-coupling theorem](rank4-zero-couplings-agent6.md)). The sharp X_7 threshold and higher-rank first deviations remain open.
