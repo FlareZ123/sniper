@@ -192,6 +192,33 @@ python3 scripts/audit_lean_module_bundle.py run --prepared /tmp/lean-bundle-prep
 
 Or dispatch [the read-only module audit workflow](../.github/workflows/lean-module-audit.yml) with the request JSON as its single input. It uses a scripts-only sparse checkout; the exact historical sources are fetched and read from immutable Git objects, not from historical scripts or a working tree. The 2 MiB aggregate source cap, flat-module restriction and dependency order are intentional. The job limit is 45 minutes (120 seconds per individual compile, kernel replay or declaration/type phase), sufficient for the expanded eight-module bound. For example, `EdgeTransport64` in the infinite-group-label-palette dossier depends transitively on five local modules: `CactusClosure2`, `CactusDecomposition106`, `RootedBlock106`, `OrdinaryCactus106`, and `EdgeTransport64` in that valid dependency order. A standalone replay or four-module request cannot cover that closure. Use the actual revision and all five exact source/blob pins; any upstream compilation error still fails the audit, with no change to mathematical status. The runner compiles each module with sorry treated as an error, replays **each** compiled local module with the official leanchecker, checks each named theorem is exported from the designated final module, and reports its transitive axioms. The strict mode kernel-checks the exact target constant against each supplied closed proposition and reports local statement dependencies. Source, generated check and compiled OLean-part hashes are checked between phases. The manifest and logs preserve per-module evidence; exit 0 means matching requested checks within the caller's allowlist, 2 means outside it, and other failure is not acceptance. Tests: `python3 scripts/test_lean_module_audit.py` (real Lean cases run when Lean is on PATH). Trusted sources only; this does not sandbox Lean, establish the interpretation of a source-local definition, certify novelty, count a new solution or replace either independent reviewer.
 
+#### Automatic dependency closure from a single exact target
+
+The same read-only module audit workflow accepts an alternative request with a literal `target` object **instead of** the `modules` array. Use the same exact commit, target blob, declaration list, and optional axiom and statement settings; for example:
+
+```json
+{
+  "revision": "FULL_40_HEX_COMMIT",
+  "target": {"source": "problems/example/sims/Target.lean", "blob": "FULL_40_HEX_BLOB"},
+  "declarations": ["Target.mainTheorem"],
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
+```
+
+Replace the example paths and pins with real ones. The planner uses the pinned official Lean executable's `--deps` header parser, not a regular-expression guess. It inventories flat module basenames in the target's **same tracked problem directory** at the exact revision, reads and hashes only the transitive sources, and derives a dependency-first order with the designated target last. Temporary empty OLean files let the header parser resolve local names without compiling or elaborating their bodies; the stubs are discarded before preparation and never enter the audit. It refuses ambiguous imported basenames, cycles, unsupported/shadowing modules, missing imports, a target pin mismatch, more than 512 flat candidates, more than eight modules or over 2 MiB of source. A standalone target should use the existing standalone audit. Dotted problem-local module hierarchies, other dossiers and external package imports are outside this flat-bundle route.
+
+The workflow saves the original request, resolved `module-planned.json` and `module-graph.json` in the audit artifact. Planning is not verification: the original exact-pinned preparation, compilation, kernel replays, named theorem/axiom checks and optional strict propositions run unchanged on the derived request. An upstream proof error still fails the audit. Explicit ordered requests retain their original behavior. This is optional convenience, not a new review gate.
+
+For local planning in a checkout with the pinned Lean available:
+
+```sh
+python3 scripts/plan_lean_module_audit.py --request target.json --out ordered.json --graph graph.json
+python3 scripts/audit_lean_module_bundle.py prepare --request ordered.json --out prepared
+python3 scripts/audit_lean_module_bundle.py run --prepared prepared --out audit
+```
+
+Regression tests: `python3 scripts/test_plan_lean_module_audit.py` (real header-parser cases require Lean on PATH).
+
 #### Mixed statement scope for module bundles
 
 When several exported theorems from the final module are ready for a named audit but independently formulated expected types are available for only some, set `"statement_subset": true` in the same request JSON and provide `expected_statements` for a **nonempty proper subset** of `declarations`. Default strict requests still require exact coverage; setting the flag with missing, empty, foreign or full-coverage statements is rejected. All selected declarations must be exact theorem constants from the final module and remain subject to the same named transitive-axiom audit. Every local module is still compiled and replayed with leanchecker. Exact type matching and statement dependency inventories apply only to the explicitly selected subset. The manifest distinguishes `statement_scope: "proper-subset"`, `statement_declarations`, `named_only_declarations`, and the successfully `matched_declarations`. Success is `subset-statements-match-within-allowlist` (exit 0) or `subset-statements-match-outside-allowlist` (exit 2, based on **all** named declarations). A failed statement check remains a failure, never an implicit named-only fallback. The CI job also prints bounded compile, kernel and statement diagnostics on failure; complete logs remain in the artifact. The same optional request works for checkout and connector-page transport. Real-Lean regression tests exercise both successful and failing mixed scope, including a named-only axiom outside the allowlist, a wrong expected proposition, and a declaration from the wrong module. It creates no mathematical status decision or new research gate.

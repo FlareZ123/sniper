@@ -107,6 +107,7 @@ jobs:
           python3 scripts/test_lean_ci_statement.py
           python3 scripts/test_lean_ci_batch.py
           python3 scripts/test_lean_module_audit.py
+          python3 scripts/test_plan_lean_module_audit.py
           node scripts/test_connector_lean_bundle.js
           python3 scripts/test_materialize_source_bundle.py
           node scripts/test_connector_source_chunks.js

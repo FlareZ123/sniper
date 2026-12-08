@@ -152,7 +152,7 @@ For human browsing without GitHub's large-Markdown rendering limits, [run the re
 
 ### Connector-only local Lean replay (no checkout)
 
-[Lean bundle export and replay](docs/reproduction.md#connector-only-local-lean-replay-no-checkout): bootstrap the supplied split Lean archive (both ZIP and nested tar.zst), then verify source bytes before reproducing checks locally or use the manual Lean replay workflow. [Local multi-module audit from verified connector pages](docs/reproduction.md#local-multi-module-audit-from-verified-connector-pages-no-checkout) supports exact-pinned strict and named audits without a Git checkout.
+[Lean bundle export and replay](docs/reproduction.md#connector-only-local-lean-replay-no-checkout): bootstrap the supplied split Lean archive (both ZIP and nested tar.zst), then verify source bytes before reproducing checks locally or use the manual Lean replay workflow. [Local multi-module audit from verified connector pages](docs/reproduction.md#local-multi-module-audit-from-verified-connector-pages-no-checkout) supports exact-pinned strict and named audits without a Git checkout. For multi-module audits, the [exact target dependency planner](docs/reproduction.md#automatic-dependency-closure-from-a-single-exact-target) optionally derives the ordered, blob-pinned local closure before running the unchanged audit.
 
 ### Shared pinned Python certificate replay
 
