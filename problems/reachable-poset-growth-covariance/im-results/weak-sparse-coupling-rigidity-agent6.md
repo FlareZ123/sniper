@@ -8,18 +8,19 @@ In the singleton-start nonnegative fixed-ideal-weight poset growth model, put t_
 
     Pr(K_n=j)=binom(n,j)t_j/Lambda_n  (0<=j<=n).
 
-Assume the **sparse subset-size condition**
+**Layer theorem.** Suppose the observed maximal-count process is weakly Markov at every rank, every reachable type of deficit less than d (d=|C|-|Max(C)|) has canonical normalizer, and t_d>0. The single moment condition
 
-    for every fixed integer k>=1 and every epsilon>0,
-    E[K_n^k]=O(n^epsilon) as n->infinity.                    (S)
+    liminf_(n->infinity) E[K_n^d]/n = 0                    (S_d)
 
-Then:
+suffices to imply that every reachable type of deficit d has canonical normalizer. This strengthens the original version, which assumed all fixed moments were subpolynomial.
 
-**Layer theorem.** Suppose the observed maximal-count process is weakly Markov at every rank, every reachable type of deficit less than d (d=|C|-|Max(C)|) has canonical normalizer, and t_d>0. Every reachable type of deficit d has canonical normalizer as well.
+**Full infinite-law corollary.** If the positive-index couplings are either all zero, or positive exactly on the entire tail j>=d0 for some d0>=1, and (S_d) holds for every fixed d>=d0 (the subsequence may depend on d), then singleton-start weak Markov **if and only if covariance**, with arbitrary nonnegative isotype weights off the reachable support. In particular this solves the infinite weak-versus-strong question in every all-positive superexponentially decaying coupling class
 
-**Full infinite-law corollary.** If the positive-index couplings are either all zero, or positive exactly on the entire tail j>=d0 for some d0>=1, and (S) holds, then singleton-start weak Markov **if and only if covariance**, with arbitrary nonnegative isotype weights off the reachable support. In particular this solves the infinite weak-versus-strong question in every all-positive superexponentially decaying coupling class
     0<t_j<=C exp(-c j^alpha),  alpha>1, c,C>0, j>=1.
-The initial zeros j<d0 are also allowed in this corollary. For finite-support couplings (S) holds automatically: each positive-t_d layer can be resolved once the smaller layers are canonical. E.g. if t_1,t_2>0 and all but finitely many t_j vanish, all hidden types of deficits zero, one and two are canonical at every rank. The zero-coupling tail after the last positive index is not covered by the layer theorem.
+
+The initial zeros j<d0 are also allowed in this corollary. For finite-support couplings (S_d) holds automatically: each positive-t_d layer can be resolved once the smaller layers are canonical. E.g. if t_1,t_2>0 and all but finitely many t_j vanish, all hidden types of deficits zero, one and two are canonical at every rank. The zero-coupling tail after the last positive index is not covered by the layer theorem.
+
+For positive factorial-decay couplings t_j=(j!)^(-s), s>0, every deficit d<s+1 is canonical at every rank (see section 5). This finite-deficit result applies even when subset-size moments are not subpolynomial.
 
 This strengthens the preceding [canonical observed law theorem](weak-deficit-canonical-observation-agent6.md), which did not prove equality of hidden normalizers. The new argument uses nonnegativity of actual weights, not just feasibility in an unconstrained reciprocal cone.
 
@@ -58,11 +59,16 @@ An ideal contains the full skeleton exactly when it contains all k nonisolated m
 
     Lambda_n * E[(K_n)_k]/(n)_k,
 
-where (x)_k=x(x-1)...(x-k+1) is the falling factorial. This identity is independent of the internal order of P. By (S), for each fixed k and every epsilon>0,
+where (x)_k=x(x-1)...(x-k+1) is the falling factorial. This identity is independent of the internal order of P. Choose an unbounded subsequence n_i on which E[K_n^d]=o(n). All asymptotic estimates below, unless otherwise stated, are on this subsequence. For each fixed k>=1, integrality and 0<=K_n<=n give
 
-    r_n(P) <= 1 + O(n^(-k+epsilon))                         (3)
+    E[K_n^k] <= n^max(0,k-d) E[K_n^d]
+              = o(n^max(1,k-d+1)).
 
-as n tends to infinity (take epsilon<k, and expand the reciprocal of 1-o(1)). The constant may depend on the fixed skeleton and epsilon. This is much sharper than the coarse isolated-ideal bound Lambda_n/Lambda_(n-|P|). For finite-support couplings of largest index R, the omitted canonical weight is O(n^(R-k)); if k>R it is zero, giving r_n<=1 exactly.
+Consequently pi_(n,k)=E[(K_n)_k]/(n)_k tends to zero: for k<=d it is o(n^(1-k)), and for k>d it is o(n^(1-d)). Thus, eventually on the subsequence,
+
+    r_n(P) <= 1 + 2 pi_(n,k).                               (3)
+
+For finite-support couplings of largest index R, the omitted canonical weight is O(n^(R-k)); if k>R it is zero, giving r_n<=1 exactly.
 
 ## 3. Late histories and uniform convergence of the hidden ratios
 
@@ -82,12 +88,19 @@ The centered reciprocal mean on this history is exactly
 
 All prefinal weights were canonical as shown, so no additional endpoint-dependent denominator factor is hidden in this equation.
 
-For each summand, its positive part is O(n^j * n^(-k+epsilon))=O(n^(d-e+epsilon)), by (2),(3). There are finitely many skeletons. Since their sum is zero, the magnitude of the negative part of any one summand is bounded by the sum of all positive parts, also O(n^(d-e+epsilon)). Divide by its positive weight, which is of order n^j for large n. This gives
-    1-r_n(P) <= O(n^(-k+epsilon)).
-Together with (3), this proves
-    r_n(P)->1   for every P in S_h.                       (5)
+Use (2),(3) and k<=e. The positive part of each summand is bounded by
 
-This argument works even when a particular hidden type has conditional probability tending to zero in the history. The exact j-k relation balances the polynomial multiplicity of each endpoint against its maximum possible positive reciprocal deviation.
+    O(n^j E[K_n^k]/n^k) <= O(n^(d-e) E[K_n^e]).
+
+Summing over finitely many skeletons, the total positive part is
+
+    o(n^(d-e+max(1,e-d+1))) = o(n^max(1,d-e+1)).
+
+Here we again used E[K_n^e]<=n^max(0,e-d) E[K_n^d]. By (4) the total negative part equals the total positive part. Every skeleton has j=d+k-e>=d-e+1 and j>=1, so its mass is of order n^j with j>=max(1,d-e+1). Its negative reciprocal deviation must therefore be o(1). The positive deviation tends to zero by (3). This proves
+
+    r_n(P)->1 along n_i for every P in S_h.                (5)
+
+This argument works even when a particular hidden type has conditional probability tending to zero. The exact j-k relation balances the polynomial multiplicity of each endpoint against its maximum possible positive reciprocal deviation, and the moment of order d alone controls every induction step, even e>d.
 
 ## 4. Deletion identities transfer the limit to every finite rank
 
@@ -102,7 +115,7 @@ Consequently divide (1) by the common positive binom(N,L) and obtain
     sum_{P: j(P)<=L} binom(L,j(P)) w_P
          r_n(P) (1/r_l(P)-1)=0.                         (6)
 
-Let n tend to infinity. By (5), (6) becomes the weighted reciprocal-mean identity
+Let n tend to infinity along the chosen subsequence. By (5), (6) becomes the weighted reciprocal-mean identity
     sum_{P:j<=L} binom(L,j)w_P/r_l(P)
       = sum_{P:j<=L} binom(L,j)w_P.
 But (4) at rank l gives the corresponding weighted arithmetic mean of r_l equal to one. For each positive r, r+1/r>=2 with equality only at r=1. Summing with these strictly positive weights shows r_l(P)=1 for every P that fits. In particular it holds for every padding of the originally chosen P0 (its history word is feasible at every such rank).
@@ -113,10 +126,16 @@ The argument works for each reachable skeleton of deficit d and e nonminimal ver
 
 If every positive-index t_j is zero, only antichains are reachable and covariance is immediate. Otherwise suppose the positive couplings are exactly j>=d0. A first nonempty birth must occur from an antichain over at least d0 vertices; deficit never decreases, so deficits 1,...,d0-1 are unreachable. Deficit zero is canonical by definition. For d=d0,d0+1,... the layer theorem applies inductively since t_d>0. Thus every reachable type is canonical, hence covariance by the reachable-normalizer criterion. Conversely covariance gives strong lumpability and therefore weak.
 
-To verify (S) for the stated superexponential class, use Lambda_n>=1 and binom(n,j)<=n^j. For j>=L_n=(2 log(n)/c)^(1/(alpha-1)) we have
+To verify (S_d) for every fixed d in the stated superexponential class, use Lambda_n>=1 and binom(n,j)<=n^j. For j>=L_n=(2 log(n)/c)^(1/(alpha-1)) we have
     binom(n,j)t_j <= C exp(-c j^alpha/2).
 Thus E[K_n^k] <= (ceil(L_n))^k + C sum_(j>=1) j^k exp(-c j^alpha/2)
     = O((1+log n)^(k/(alpha-1))),
-which is subpolynomial. For finite-support couplings K_n is bounded, so (S) also holds.
+which is subpolynomial. For finite-support couplings K_n is bounded, so every (S_d) also holds.
+
+For factorial-decay couplings t_j=(j!)^(-s), s>0, consecutive unnormalized masses have ratio
+
+    binom(n,j+1)t_(j+1) / (binom(n,j)t_j) = (n-j)/(j+1)^(s+1).
+
+With L=ceil((2n)^(1/(s+1))), this ratio is at most 1/2 for j>=L. Hence Pr(K_n=L+r)<=2^(-r) for r>=0 whenever L<=n (if L>n the bound K_n<=L suffices). It follows that E[K_n^d]=O((1+L)^d)=O(n^(d/(s+1))). For every fixed positive integer d<s+1 this is o(n). Since the couplings are all positive, the layer theorem applies successively to every such d, proving canonical hidden normalizers throughout these deficit layers at every rank. This bound does not resolve deficits at or above s+1.
 
 The proof is analytic for arbitrary real nonnegative weights. It applies even with extremely small positive transition probabilities; no asymptotic replacement of an exact moment equation is made. The pure last-loss anchor t_d>0 from the preceding theorem is essential to the current proof of canonical **observed** law. Arbitrary zeros (in particular the tail of finite-support laws), faster-growing subset sizes (e.g. Bernoulli-parent couplings), and the unrestricted infinite problem are not yet settled. No new verified-original count.
