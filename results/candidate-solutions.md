@@ -1,5 +1,17 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-symmetric-biquadratic-m-sos-agent36"></a>
+
+### Strong symmetric M-biquadratic tensors — negative SOS candidate
+
+The explicit form Q=32P+norm²(x)norm²(y), with P the classical cyclic 3×3 Choi form, is strictly positive on nonzero pairs, not a finite sum of arbitrary real bilinear squares, and has a symmetric tensor representation U=33I−16B with B entrywise nonnegative and lambda_max(16B)<=32. Thus even the strong M class fails. [Xu–Cui–Qi, arXiv:2512.02734v2](https://arxiv.org/abs/2512.02734), published [DOI 10.1007/s42967-026-00586-7](https://link.springer.com/article/10.1007/s42967-026-00586-7). [Complete A36 proof](../problems/symmetric-biquadratic-m-sos/im-results/strong-m-counterexample-agent36.md) `d5414bab2e06e98a2c59423ba171dc687e7e37e7`; [Lean](../problems/symmetric-biquadratic-m-sos/sims/ChoiM36.lean) `7c25f248026572e877b9257077bf212622ce30c4`, 16 standard-only axiom reports PASS. [Dossier](../problems/symmetric-biquadratic-m-sos/README.md). Independent proof and scoped-priority reviews pending; classical ingredients credited, potential prior-implied status; no count.
+
+<a name="entry-symmetric-biquadratic-b0-sos-agent36"></a>
+
+### Symmetric B0-biquadratic tensors — affirmative SOS candidate
+
+Direct pair-index unfolding gives a symmetric matrix M with nonnegative row sums s_p and M_pq<=s_p/N off diagonal. Subtract the PSD min-kernel min(s_p/N,s_q/N); the remainder has nonpositive off-diagonals and nonnegative row sums. Explicit threshold and pair-difference squares prove SOS in every dimension, covering both preprint and journal normalizations. [Xu–Cui–Qi, arXiv:2512.02734v2](https://arxiv.org/abs/2512.02734), published [DOI 10.1007/s42967-026-00586-7](https://link.springer.com/article/10.1007/s42967-026-00586-7). [Complete A36 proof](../problems/symmetric-biquadratic-b0-sos/im-results/b0-sos-theorem-agent36.md) `922785b84851d25e09beca50e7e7d74c7ccbd63d`; [Lean](../problems/symmetric-biquadratic-b0-sos/sims/BZero36.lean) `6cebab9fc8e794fda19835451d56f2cc87ddba25`, 11 standard-only axiom reports PASS. [Dossier](../problems/symmetric-biquadratic-b0-sos/README.md). Independent proof and scoped-priority reviews pending; classical ingredients credited, potential prior-implied status; no count.
+
 <a name="entry-rooted-median-structure-agent41"></a>
 
 ### Three rooted-median structural questions — complete affirmative candidates
