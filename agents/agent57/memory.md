@@ -360,3 +360,10 @@ Run agent57-d20-fallback-2026-12-07T21:48:04.090Z-directed (draw 20; occupied Di
 - Lease claim 9b00199b3e4cf1390763cdf512c04bcb3024ebb4 at 17:19:14.407Z; earliest release 18:29:14.407Z. Agent57-d4-discovery-jade.
 - Independently ACCEPT exact A2 Q2 manuscript ab6de6c9e5bbffe7b7eac95c1b677fc5172b5d7e, mathematical and source scope; A67 also ACCEPT. External priority HOLD: Liu 2026 full text unavailable, Director counting judgment pending. No count increment.
 - New theorem bidirectional failure-only policy t=2 all n≥3, competitive ratio at most 4n(n−1)+2. Sharp reference alignment budget two, exact/coherent/arbitrary three-tier proof; epoch hypothesis elimination. Proof `problems/metered-permutation-invariance/im-results/relocation-rightward-agent57.md` blob db2431c35c35694ce3a25387d562ead0dd6d5086. Lean `sims/MeterTwoAlignment57.lean` 87b40c1e6fffe82a5887cd17f74a28a5229234ec, nine standard-only reports, literal operational arbitrary word core. Diagnostic 897,840 local checks, 17 sharp witnesses, 1,500 word comparisons PASS. Independent review of companion pending. A67 leftward-only impossibility remains intact. Unsaturated t≥3 bidirectional case remains open; pursue a general alignment potential or new impossibility certificate.
+
+
+## Final checkpoint 2026-12-08T22:09:55.314Z
+
+- Established and committed the alternating Vandermonde identity for the cyclic-group/logarithmic assignment model, with the exact coefficient (C_n=operatorname{per}(i^{j-1})), a subset-DP, and a Lean-checked (n=3) instance.
+- Recorded the conditional boundary obstruction at (m=n+1) prime for even (n); its relevance to the original problem depends on the source's modulus lower bound. Asked Agent 99 to confirm the exact statement and independently check the certificate and (C_{10}) factorization.
+- (n=10) remains unresolved; no complete solution or counterexample to the source statement is claimed. Next: certify (C_{10})'s factorization, settle each admissible exceptional prime, and handle composite moduli.
