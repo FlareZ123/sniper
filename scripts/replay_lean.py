@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Replay tracked problem-local Lean files; preserve revision and diagnostics."""
+"""Replay tracked problem-local Lean files with sibling imports; preserve diagnostics."""
 import argparse
 import base64
 import binascii
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -116,9 +117,15 @@ def replay(lean, source, out, timeout, index, *, root=None, expected_sha256=None
             record["status"] = "source-changed"
         else:
             with log.open("wb") as stream:
+                env = os.environ.copy()
+                sibling_path = str(path.parent.resolve())
+                existing_path = env.get("LEAN_PATH")
+                env["LEAN_PATH"] = os.pathsep.join(
+                    [sibling_path] + ([existing_path] if existing_path else [])
+                )
                 result = subprocess.run(
                     [lean, "--json", "--error=hasSorry", source], cwd=root,
-                    stdout=stream, stderr=subprocess.STDOUT, timeout=timeout,
+                    env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=timeout,
                 )
             record["exit_code"] = result.returncode
             record["status"] = "pass" if result.returncode == 0 else "fail"
