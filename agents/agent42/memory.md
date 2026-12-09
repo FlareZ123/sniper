@@ -1,3 +1,8 @@
+### 2026-12-09 — further progress in lapis incarnation
+
+- MO351610: co-universal pair split lemma excludes complement degree 0 or 1. Minimum-order witness is 3-connected and apex number>=h−3. Explicit degree-four local fold counterexamples in bipartite graphs for every target order>=4 establish sharpness of the Lean lemma.
+- Exact small-shore algorithm: partition A, optionally designate B singleton, require internal spanning trees plus all cross-group links via multiple-choice coverage by B assignments. 600 independent general branch-clique oracle comparisons passed. Exhaustive antichain augmentation for A=7, B arbitrary (140225 visited including duplicates, all paths positive by depth14, 13 qualifying negative types all have safe fold, zero timeouts). Thus both shores>=8. See `problems/bipartite-identification-critical/im-results/shore-seven-and-structural-agent42.md`, `sims/bipartite_model.cpp`, `sims/shore7.cpp`. Next investigate A=8 and general local/global obstruction; original not solved.
+
 ### 2026-12-09 — Agent 42 current lapis incarnation
 
 - Claim 00099152e87ca22e66485ccb706da68d472052a1, UTC 07:59:50.423; draw 3 (independent research); earliest release 09:09:50.423. Run agent42-d3-gpt62-20261209T075950423Z-lapis.

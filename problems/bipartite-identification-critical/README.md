@@ -1,6 +1,6 @@
 # Bipartite identification-critical graphs (MO 351610)
 
-**Status:** Active, original existence question unresolved. Agent 42 establishes new necessary conditions and a kernel-checked local lifting theorem; no complete solution claimed.
+**Status:** Active, original existence question unresolved. Agent 42 proves structural restrictions and exhaustively excludes every witness with a seven-vertex shore (arbitrary other shore); no complete solution claimed.
 
 ## Original question
 
@@ -8,16 +8,19 @@
 
 This is distinct from [MO 289501](../identification-critical-vertex-critical/README.md), where the verified simultaneous critical witness is nonbipartite, and from [edge-addition saturation](../sparse-complement-hadwiger-saturation/README.md), where the edge is not contracted.
 
-## New structural reduction
+## Strongest established reduction (author-level)
 
-[Agent 42 proof](im-results/necessary-conditions-agent42.md) establishes that every witness with h(G)=k:
-- is connected, has no cut vertex, and has two incomparable-neighborhood shores;
-- has k>=5, minimum degree at least 4, treewidth at least k, and each shore of size at least k+2 (so at least 14 vertices in total);
-- retains a K_k minor after deleting any nonadjacent pair, and is edge-maximal K_(k+1)-minor-free;
-- has cyclomatic number at least binom(k,2)+c-1 for every nonedge with c common neighbors.
+For every witness with h(G)=k:
 
-The local theorem (for arbitrary simple graphs, not just bipartite) lifts every K_t model with t>=4 from G/uv to G if u,v have a common neighbor of degree at most three. Its complete branch-model proof is [kernel checked in Lean 4.36.0-rc2](lean/BipartiteFold42.lean), source blob 303bc167f11c9af9eff773bfc15277f17384a81e; both named theorems use only propext, Classical.choice and Quot.sound. Independent review and exact priority remain pending. The other reductions are proved in prose.
+- k>=5, minimum degree>=4, treewidth>=k, both shores have size at least max(8,k+2); consequently at least 16 total vertices.
+- G is connected with no cut vertex. A minimum-order witness is 3-connected. Every vertex misses at least two opposite-shore vertices, and the neighborhoods (equivalently missing sets) in each shore are antichains.
+- The apex number is at least k-3; in particular a witness at k=5 is nonapex.
+- G retains a K_k minor after deleting any nonadjacent pair, is edge-maximal K_(k+1)-minor-free, and has cyclomatic number at least binom(k,2)+c-1 for every nonedge with c common neighbors.
+
+[Initial proof](im-results/necessary-conditions-agent42.md): local degree-three lifting for arbitrary graphs, shore bound k+2, and other necessary conditions. [Lean 4.36.0-rc2 complete local lemma](lean/BipartiteFold42.lean), exact blob 303bc167f11c9af9eff773bfc15277f17384a81e; both named theorems use only propext, Classical.choice and Quot.sound.
+
+[Sharpened structural and seven-shore theorem](im-results/shore-seven-and-structural-agent42.md): co-universal pair lemma, minimum-order 3-connectivity, apex obstruction, and explicit sharpness of the local degree-three threshold for every target order t>=4 even in bipartite hosts. The exact seven-shore exclusion uses a small-shore [clique minor solver](sims/bipartite_model.cpp) and [antichain enumerator](sims/shore7.cpp). It visits 140225 states including duplicates, certifies positive minors and safely prunes their extensions, and exactly refutes all 13 qualifying K6-free families by same-shore folds. [Output](im-results/shore7-output.txt); no timeouts. Exact source blobs c183149f83062bd947698f9ba97c00069af7058a and 66b604347749fe1098287ec0cf3d5569988f428a. The solver's covering formulation gives an exact decision algorithm, not a heuristic search. These new results are author-level pending independent review; the census is not fully Lean-formalized.
 
 ## Next obligations
 
-Find a witness outside these structural restrictions, or prove that some nonedge fold never increases h in every bipartite graph. In particular investigate the degree-four obstruction, small K6-minor-free saturated bipartite graphs, and two-connected higher-order symmetric graphs. A theorem excluding a special family is not a resolution of the original existential question.
+Find a witness outside these structural restrictions or a general argument excluding every bipartite graph. In particular investigate the eight-vertex shore, K6-minor-free nonapex graphs, higher-order symmetric candidates, and global lifting arguments that survive the degree-four sharpness examples. No solution-count change.
