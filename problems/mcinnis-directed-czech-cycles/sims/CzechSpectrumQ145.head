@@ -1,0 +1,39 @@
+import Std
+namespace CzechSpectrumQ145
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+def dot (a b : List Nat) : Nat := (List.zipWith (· * ·) a b).sum
+def rows (n : Nat) (masks : List Nat) : List (List Nat) :=
+  masks.map fun m => (List.range n).map fun i => (m / (2^i)) % 2
+def cols (n : Nat) (A : List (List Nat)) : List (List Nat) :=
+  (List.range n).map fun i => A.map fun r => r[i]!
+structure Cert where
+  a : Nat
+  d : Nat
+  w : List Nat
+  masks : List Nat
+  z : List Nat
+  W : List (List Nat)
+  Z : List (List Nat)
+  deriving Inhabited
+
+def check (c : Cert) : Bool :=
+  let A := rows c.w.length c.masks
+  let B := cols c.w.length A
+  0 < c.a && c.a < c.d && 0 < c.w.length && c.w.length ≤ 6 &&
+  c.masks.all (fun m => 0 < m && m < 2^c.w.length) &&
+  c.w.sum == c.d+c.a && c.z.length == A.length && c.z.sum == c.w.sum &&
+  A.all (fun r => dot r c.w ≤ c.d) && B.all (fun b => dot b c.z == c.d) &&
+  c.W.length == c.d && c.Z.length == c.d &&
+  (List.range c.d).all (fun j =>
+    let x := c.W[j]!
+    let y := c.Z[j]!
+    (x.isEmpty || (x.length == c.w.length && x.sum == j+c.a*j/c.d &&
+      A.all (fun r => dot r x ≤ j))) &&
+    y.length == A.length && y.sum == j+(c.a*j+c.d-1)/c.d &&
+    B.all (fun b => j ≤ dot b y))
+
+def coverage (data : List Cert) (a d : Nat) : Bool :=
+  (List.range d).all fun j => data.any fun c =>
+    c.a == a && c.d == d && !c.W[j]!.isEmpty
