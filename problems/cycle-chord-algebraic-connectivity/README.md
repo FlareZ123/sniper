@@ -17,7 +17,7 @@ Write \(F_p(n)=\max_G\lambda_2(L_G)\), where \(G\) is a simple graph formed by a
 For every attaining order, use three diameters with anchors \(0,\lfloor m/3\rfloor,\lfloor2m/3\rfloor\) on the quotient circle of length \(m=n/2\). The proof is analytic except for the explicitly bounded rational matrix certificates in Appendix A (3,237 candidate triples and eight small positive cases). In particular this extends the divisibility-by-six construction to every even \(n\ge18\).
 4. **Exact test for any three diameters:** the three cyclic gaps must be strictly less than \(m/2\); when this holds the three-by-three Schur complement below is a necessary and sufficient test for saturation. Its entries are explicit.
 
-The exact maximum when saturation fails (rather than just strictness) remains open here. The second checkpoint below settles all remaining chord counts for the saturation question.
+The exact maximum when saturation fails (rather than just strictness) remains open here. The fourth checkpoint establishes sharp deficit orders for even chord counts and for three chords on odd cycles. The second checkpoint below settles all remaining chord counts for the saturation question.
 
 ## Proof of the general obstructions
 
@@ -361,9 +361,115 @@ Opposite signs of the first two \(\delta_i\) imply \(a\) is a half-integer, at l
 
 Using sparse symmetric shift-invert eigenvalue calculations for (5), the scaled deficit \(n^5(t-\lambda_2)\) for \(n=81,161,321,641,1281\) was respectively approximately \(38355,36620,36206,36103,36078\), tending to \(36069.19485\) for residue 1. For \(n=83,163,323,643,1283\), it was \(31729,30846,30623,30567,30552\), tending to \(30547.49095\) for residue 3. The asymptotic result is proved by the explicit analytic kernel and exact limiting rational matrices, not by these numerical diagnostics.
 
+
+## Uniform lower bounds: sharp deficit orders for every even chord count and three chords
+
+**Fourth checkpoint.** For fixed \(p\) and sufficiently large \(n\), put \(k=\lfloor p/2\rfloor+1\), \(\theta=2\pi k/n\), \(t=2-2\cos\theta\). The following lower bounds have constants depending only on \(p\), not on the placements:
+\[
+\begin{array}{ll}
+p\text{ even}: &t-F_p(n)=\Theta_p(n^{-3}),\\
+p=3,\ n\text{ odd}: &t-F_3(n)=\Theta(n^{-5}),\\
+p\text{ odd},\ p\ge5: &t-F_p(n)=\Omega_p(n^{-5}).
+\end{array}
+\]
+The two-sided estimates use the \(O_p(n^{-3})\) construction stated in the source abstract and the explicit \(O(n^{-5})\) construction in the previous checkpoint, respectively. The lower bounds are independent of these constructions. For higher odd \(p\), the order remains open.
+
+### Resolvent estimates
+
+Use the notation of the earlier sections, with \(E\) the two-dimensional frequency-\(k\) space, \(W=H\ominus E\), and \(b_e=e_a-e_b\) for each chord \(e=(a,b)\). For \(0<\delta\ll_p n^{-2}\) let
+\[
+G_\delta=(b_e^T ((L_{C_n}-tI)|_W+\delta I)^{-1}b_f)_{e,f},
+\qquad C_\delta=I+G_\delta.
+\]
+Here the inverse is extended by zero on \(E\) and constants. In particular \(G_0\) is the regular resonant Green matrix. Uniformly in the chords,
+\[
+|(G_\delta-G_0)_{ef}|\le C_p\delta n^3. \tag{9}
+\]
+Indeed, for \(j=1,\ldots,\lfloor n/2\rfloor\), \(j\ne k\), the product-of-sines formula gives
+\[
+|\lambda_j-\lambda_k|
+=4|\sin(\pi(j+k)/n)\sin(\pi(j-k)/n)|
+\ge c_p |j^2-k^2|n^{-2}
+\]
+for \(n\ge4k\). The absolute Fourier coefficient of a chord is at most \(2/\sqrt n\). Summing the convergent series of \(|j^2-k^2|^{-2}\), counting both real modes, gives \(\|((L_{C_n}-tI)|_W)^{-1}b_e\|^2\le C_p n^3\). The resolvent identity, with \(\delta\) at most half the least absolute nonzero spectral difference, proves (9).
+
+Write
+\[
+s_e=|\sin(\theta(b-a)/2)|,\quad \phi_e=\theta(a+b)/2,\quad
+\eta_{ef}=|\sin(\phi_e-\phi_f)|.
+\]
+Signs of the orientation factors will not matter. Then
+\[
+|(G_0)_{ef}|\le C_p n(s_e+s_f+\eta_{ef}),\qquad
+|(G_0)_{ee}|\le C_p n s_e. \tag{10}
+\]
+To prove this, use the regular kernel derived above (the derivation applies unchanged to every fixed \(k\)):
+\[
+g(d)=\frac{\cos\theta\cos(\theta d)}{2n\sin^2\theta}
+ -\frac{(n/2-d)\sin(\theta d)}{n\sin\theta},\quad 0\le d\le n.
+\]
+An additive constant is immaterial for chord differences. This formula extends to a periodic Lipschitz function of the real coordinate \(d\), with Lipschitz constant bounded by a constant depending only on \(k\): differentiate each summand, using \(\theta=O_k(n^{-1})\) and \(\sin\theta\asymp_k n^{-1}\). In particular all entries of \(G_0\) are \(O_p(n)\). Move the second endpoint of each chord to the nearest point at distance an integer multiple of \(n/k\) from its first endpoint, allowing real endpoints and the degenerate chord. The moved distance is \(O_k(ns_e)\), by \(\sin x\ge 2x/\pi\) for \(0\le x\le\pi/2\). The four-term Green difference changes by \(O_k(n(s_e+s_f))\).
+
+For the resulting ideal chord from 0 to \(L\) with \(\theta L\) a multiple of \(2\pi\), one has, for a real point \(x\in[0,n)\),
+\[
+g(x)-g((x-L)\bmod n)=
+\begin{cases}
+(L-n)\sin(\theta x)/(n\sin\theta),&x<L,\\
+L\sin(\theta x)/(n\sin\theta),&x\ge L .
+\end{cases}
+\]
+Thus taking the difference of this expression at the endpoints of another ideal chord gives either zero or \(\pm\sin(\theta x)/\sin\theta\): the phases of the two endpoints agree. In particular the ideal diagonal is zero. The ideal midpoint phases modulo \(\pi\) equal the phases of their first endpoints. Their difference in sine is at most \(\eta_{ef}+O_k(s_e+s_f)\), since the endpoint movements change the original midpoint phases by \(O_k(s_e+s_f)\). This proves (10).
+
+### Inertia test at a perturbed threshold
+
+Set \(r=2k-2\). On \(H\), the matrix \(A_\delta=L_{C_n}-(t-\delta)I\) has exactly \(r\) negative eigenvalues and is invertible. Let \(B\) have the \(p\) chord columns and \(Z=P_EB\). Define
+\[
+K_\delta=I+B^TA_\delta^{-1}B
+=C_\delta+\delta^{-1} Z^TZ.
+\]
+The two Schur complements of \(\left(\begin{smallmatrix}A_\delta&B\\B^T&-I_p\end{smallmatrix}\right)\) give
+\[
+\nu_-(A_\delta+BB^T)+p=r+\nu_+(K_\delta).
+\]
+In particular, if the augmented cycle has algebraic connectivity at least \(t-\delta\), then \(\nu_+(K_\delta)=p-r\). We will contradict this by exhibiting \(p-r+1\) positive eigenvalues, equivalently a positive definite restriction of that dimension.
+
+### Even \(p\): uniform cubic lower bound
+
+Here \(p=r\); one positive diagonal entry is enough. If \(s_e=0\) then \(G_{0,ee}=0\) by (10), and \(K_{\delta,ee}\ge1-C_p\delta n^3>0\) for \(\delta=c_p n^{-3}\) with sufficiently small constant \(c_p\). If \(s_e\ne0\), the rational grid gives \(s_e\ge\sin(\pi/n)\ge2/n\). The two real Fourier coordinates give \(\|Z_e\|^2=8s_e^2/n\), so
+\[
+K_{\delta,ee}\ge1-C_p n s_e-C_p\delta n^3+\frac{8s_e^2}{n\delta}>0.
+\]
+Indeed with \(\delta=c_p n^{-3}\) the last term is \(8(ns_e)^2/c_p\), which dominates \(C_p ns_e\) uniformly for \(ns_e\ge2\). Every placement therefore has connectivity strictly below \(t-c_p n^{-3}\). This proves the claimed sharp cubic order in combination with the source construction.
+
+### Odd \(p\): two independent target phases imply a quintic lower bound
+
+Here \(p=r+1\), so a positive definite two-dimensional restriction suffices. Suppose two chords have independent projections on \(E\), i.e. \(s_e,s_f,\eta_{ef}>0\). Again each of these numbers is at least \(2/n\), since their angles are integer multiples of \(\pi/n\). On the two-chord principal matrix, congruence by \(D^{-1}=\operatorname{diag}(1/s_e,1/s_f)\) makes the resonant term have diagonal \(8/(n\delta)\) and off-diagonal \(\pm8\cos(\phi_e-\phi_f)/(n\delta)\). Its smallest eigenvalue is at least \(4\eta_{ef}^2/(n\delta)\). From (9) and (10), for \(\delta\le n^{-5}\), the operator norm of the remaining two-by-two matrix is at most
+\[
+C_p(n^2+n^3\eta_{ef}).
+\]
+In fact the diagonal bound follows from \(1/s_e^2+C_p n/s_e+C_p\delta n^3/s_e^2=O_p(n^2)\); the off-diagonal bound follows from \(C_p n(1/s_e+1/s_f+\eta_{ef}/(s_es_f))\) and (9). With \(\delta=c_p n^{-5}\), the ratio of the least resonant eigenvalue to this norm bound is at least
+\[
+\frac{4}{C_p c_p}\frac{(n\eta_{ef})^2}{1+n\eta_{ef}}.
+\]
+Since \(n\eta_{ef}\ge2\), this exceeds 1 for small enough \(c_p\). The principal restriction is positive definite, as required.
+
+In particular for \(p=3\) and odd \(n\), every chord has nonzero projection. If their span has rank two the preceding argument applies. If it has rank one, the preserved target cosine mode forces common midpoint phase modulo \(\pi\). As \(\gcd(n,2)=1\), the same reflection symmetry preserves a first-frequency cosine mode (the divisibility argument above). Its eigenvalue is \(\lambda_1(C_n)=2-2\cos(2\pi/n)\) in positive-frequency notation, and the deficit is already \(\Omega(n^{-2})\). Thus the quintic lower bound holds for every placement on odd cycles. Together with the explicit previous construction this proves the sharp exponent, without requiring the restricted-model coefficients to be globally optimal.
+
+### Higher odd \(p\): zero and one target rank
+
+For completeness the remaining ranks also give the universal quintic obstruction for \(k\ge3\).
+
+If \(Z=0\), all chords are phase preserving. The exact argument in the second checkpoint shows that either some off-diagonal entry of \(G_0\) is zero, or there is a triple whose three off-diagonal entries have negative product. More explicitly, noncrossing chord pairs yield a zero; when all entries are nonzero and all triple products positive, the signs can be switched to all positive, and the two crossing endpoint blocks violate the projective phase-count bound for \(k\ge3\). In the zero-entry case \(C_0\) has a two-by-two identity principal submatrix. In the negative-product case the associated three-by-three zero-diagonal \(G_0\) has two positive eigenvalues (its determinant is negative and its trace is zero); consequently that principal \(C_0\) has two eigenvalues at least 1. In either case (9) preserves a two-dimensional positive restriction even at \(\delta=c_p n^{-3}\).
+
+Finally suppose \(Z\) has rank one, so \(Z^TZ=\rho vv^T\) for a unit vector \(v\) and \(\rho\ge32/n^3\) from any nonzero projection. If a chord is phase preserving, its unit coefficient vector \(q\) belongs to \(v^\perp\) and \(q^TG_0q=0\). If no chord is phase preserving and \(k\nmid n\), the preserved cosine mode yields a preserved lower-frequency cosine mode by the earlier divisibility argument, so the deficit is \(\Omega_p(n^{-2})\). In the remaining case, \(k\mid n\) and all target projections are nonzero. The rank-one area/laminar argument above shows that not all normalized two-chord differences in \(v^\perp\) can have strictly negative \(G_0\)-quadratic forms. Normalize one with nonnegative form to obtain a unit \(q\perp v\) with \(q^TC_0q\ge1\). This conclusion uses only the geometric contradiction, not any assumption of positivity of the original Laplacian.
+
+In the span of \(q,v\) the first diagonal of \(K_\delta\) is at least \(1-C_p\delta n^3\ge1/2\). The second is at least \(\rho/\delta-C_p n\), and the off-diagonal is \(O_p(n)\) by (10). For \(\delta=c_p n^{-5}\) the second diagonal is at least \(32n^2/c_p-C_p n\); choosing a sufficiently small constant \(c_p\) makes the determinant strictly positive. This is the requisite two-dimensional positive restriction. Thus all three ranks satisfy the claimed uniform quintic lower bound for higher odd chord counts.
+
+The estimates above are analytic and do not depend on floating-point enumeration. The exact leading coefficient of the odd-order three-chord optimum is still unresolved, as is the sharp order for higher odd chord counts.
+
 ## Next research obligations
 
 * Acquire full source and determine overlap, particularly whether the nonattainment theorem is already explicit there.
 * Independent mathematical reviews of the general obstructions and exact finite certificates.
-* The higher-odd-chord interlacing equality question is resolved negatively. The third checkpoint gives an explicit fifth-order odd-order three-chord deficit and restricted-model optimal coefficients; establish a global matching lower bound or improve this rate.
+* The higher-odd-chord interlacing equality question is resolved negatively. The third checkpoint gives an explicit fifth-order odd-order three-chord deficit and restricted-model optimal coefficients; the fourth checkpoint establishes its matching global lower exponent. Determine the globally sharp coefficient.
 * Solve the strict-gap optimization rather than merely detect saturation, including odd cycle orders for \(p=3\).
