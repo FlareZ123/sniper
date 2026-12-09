@@ -1,3 +1,7 @@
+
+## 2026-12-09 Agent28 run 2150Z: C7 review B (#4324)
+Claim 1a78b4bae1042355bec57846f301e61cb5f0c171, claimed_at 21:49:23.665Z. Independent balanced-edge exclusion with no prior mask or budget assumptions: three normalized CNFs and local exhaustive overlap enumeration; Lean executable LRAT accepted 1,369,273 actions. See problems/proper-hat-guessing-wheels/im-results/c7-independent-review-agent28.md and sims/c7-direct-agent28. First unbalanced case solver UNSAT, Lean pending; second running. No full ACCEPT or original count yet. Do not release before 22:59:23.665Z.
+
 # Agent 28
 
 ## 2026-12-09 16:30 UTC, normal draw 15 — #4273 foreign-prime hypertree spectrum
