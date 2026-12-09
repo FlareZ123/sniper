@@ -306,6 +306,51 @@ theorem exchange_isolating_iff_new_holes_independent {G : Graph V}
       · exact Or.inr hb
       · exact False.elim (h a b (newHole_iff_uncovered.mpr ha) (newHole_iff_uncovered.mpr hb) hab)
 
+
+/-- A hole of the original isolating set. -/
+def OldHole (G : Graph V) (D : Sel V) (w : V) : Prop :=
+  Not (Covered G D w)
+
+/-- A newly exposed boundary vertex: not originally selected, still uncovered,
+    but originally adjacent to at least one selected center. -/
+def ExposedBoundary (G : Graph V) (D R X : Sel V) (w : V) : Prop :=
+  And (NewHole G D R X w)
+    (And (Not (D w)) (Exists fun s => And (D s) (G.adj s w)))
+
+theorem newHole_partition {G : Graph V} {D R X : Sel V} {w : V}
+    (hRD : forall r, R r -> D r) (h : NewHole G D R X w) :
+    Or (OldHole G D w) (Or (R w) (ExposedBoundary G D R X w)) := by
+  classical
+  by_cases hr : R w
+  · exact Or.inr (Or.inl hr)
+  · by_cases hd : D w
+    · exact False.elim (h.2.1 ⟨hd,hr⟩)
+    · by_cases hn : Exists fun s => And (D s) (G.adj s w)
+      · exact Or.inr (Or.inr ⟨h,hd,hn⟩)
+      · apply Or.inl
+        intro hc
+        rcases hc with hw | ⟨s,hs,hsw⟩
+        · exact hd hw
+        · exact hn ⟨s,hs,hsw⟩
+
+theorem old_holes_independent {G : Graph V} {D : Sel V}
+    (hd : Isolates G D) :
+    forall a b, OldHole G D a -> OldHole G D b -> Not (G.adj a b) := by
+  intro a b ha hb hab
+  exact (hd hab).elim ha hb
+
+theorem removed_centers_independent {G : Graph V} {D R : Sel V}
+    (hi : Indep G D) (hRD : forall r, R r -> D r) :
+    forall a b, R a -> R b -> Not (G.adj a b) := by
+  intro a b ha hb hab
+  exact hi (hRD a ha) (hRD b hb) hab
+
+theorem removed_centers_antiholes {G : Graph V} {D R : Sel V}
+    (hRD : forall r, R r -> D r) :
+    forall r z, R r -> OldHole G D z -> Not (G.adj r z) := by
+  intro r z hr hz hrz
+  exact hz (Or.inr ⟨r,hRD r hr,hrz⟩)
+
 noncomputable def cardSel (U : List V) (S : Sel V) : Nat := by
   classical
   exact (U.filter S).length
