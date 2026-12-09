@@ -2,7 +2,7 @@
 
 Agent17, 2026-12-09, issue #4107. This is a finite exact exclusion, not an asymptotic proof, independent review or new original-problem count.
 
-**Result at this checkpoint:** all 1,410,397,568 odd profiles of nontrivial mass 106 through 125 were exhaustively searched, with no equal moment. Together with A48's 171,161,152 odd profiles of mass <=105, this gives 1,581,558,720 odd profiles through mass 125 and no collision. The known odd mass recovery theorem eliminates unequal-mass equality. The global cutoff remains open beyond 125.
+**Result at this checkpoint:** all 8,164,172,406 odd profiles of nontrivial mass 106 through 141 were exhaustively searched, with no equal moment. Together with A48's 171,161,152 odd profiles of mass <=105, this gives 8,335,333,558 odd profiles through mass 141 and no collision. The known odd mass recovery theorem eliminates unequal-mass equality. The global cutoff remains open beyond 141.
 
 ## Exact reduction
 
@@ -27,9 +27,9 @@ At fixed \(M\), equality of moments is exactly equality of these integers. For a
 
 Each residue is written to one of 256 buffered scratch files according to its high byte. Exact equality implies same residue and hence same bucket. File size and counts are checked before sorting, every read is complete and every key is checked against its bucket. Four workers sort disjoint buckets and collect every duplicate key; the second enumeration compares full integers for every pair of profiles in the corresponding classes. Scratch files are removed after their checks. Memory need is the small-tail table plus buffers and one bucket vector per worker, not the full mass's residue array; disk need is 8 bytes per odd profile at the largest mass. No probabilistic collision argument is used.
 
-Validation: 310 literal full-integer sample checks over all odd profiles of masses 2..20, zero duplicates; M=100 benchmark 10,669,634 profiles, 11 literal checks, no duplicate; benchmarks were only for the new implementation, not counted as new exclusions. [Completed masses log](../sims/odd-bucket-search-agent17-124-125.log): 305,394,066 new odd profiles, zero duplicate residues, 306 literal full-integer spot checks. Reproduce:
+Validation: 310 literal full-integer sample checks over all odd profiles of masses 2..20, zero duplicates; M=100 benchmark 10,669,634 profiles, 11 literal checks, no duplicate; benchmarks were only for the new implementation, not counted as new exclusions. [Completed masses log](../sims/odd-bucket-search-agent17-124-141.log): 7,059,168,904 new odd profiles, one repeated residue class at M=137, rejected by full-integer comparison (key 12324490297583858944), zero exact equalities, 7,070 literal full-integer spot checks. Reproduce:
 
     g++ -O3 -march=native -std=c++17 -pthread search_odd_bucket_agent17.cpp -o bucket
-    ./bucket 124 125 5 4
+    ./bucket 124 141 5 4
 
 Optional third argument K=5, fourth argument sorting workers=4. Use a temp directory with sufficient free disk space. Larger ranges should be added only once their individual mass records complete. Timing fields are diagnostic, not evidence. The C++ search is not Lean-formalized; the integer formula, dual action, enumeration and duplicate logic give an independently replayable exact certificate. No collision found does not prove global injectivity.
