@@ -1,0 +1,31 @@
+profile	first	last	orbits	bases	active_covers	known_pass	source	source_git_blob	input_slice_sha256
+marked_332.txt	1	897	897	1794	19	19	one_outlier77.cpp	19124e1e7c77ae7485ea818c195579bdab7e3290	aef543e88f514180bf164f0a95d59274581dd7a30837ccfc8aaa6a93cc4eea93
+marked_322.txt	1	610	610	1830	0	0	one_outlier77.cpp	19124e1e7c77ae7485ea818c195579bdab7e3290	10d1f2372021c05c92a3cb180ca4ac4de6f4935d159cc7d59bc98c594b05da11
+marked_322.txt	611	700	90	270	0	0	one_outlier77.cpp	19124e1e7c77ae7485ea818c195579bdab7e3290	3ae37650e499145ba275c29d96937330e88a6da1ead563e158edd5eb416f748a
+marked_222.txt	1	30	30	120	0	0	one_outlier77.cpp	19124e1e7c77ae7485ea818c195579bdab7e3290	7bc0f1f775f7059cf2f5ff701c6969bb4a176252a61d27b35e008d5fb16df7e5
+marked_222.txt	31	54	24	96	0	0	one_outlier_fast77.cpp	44b691a3f5828baefe11b2a17e2dfc3318f2474d	4ccf4ee17a7101ae27420b0d1a89febbc04e9e0d592fbe5c86556540e4cc27c7
+marked_222.txt	90	99	10	40	0	0	one_outlier_rank77.cpp	5cf6b135fc8d8745dc5264dc8cbb42d1b1d531fc	20a71a76b40a85335644866c92b5bdc738f5d348a8654960a718ec7a02c84b11
+general_2_333.txt	1	72	72	72	21677	21677	one_outlier_general77.cpp	3dc5a87055eb7d9d5d7d738e9a03c9d5ce026007	54ba572b0db75ea57b0a86de6fb60b7f8f9c52d6eeae8220868d2f8d6e7333a7
+general_2_332.txt	1	433	433	709	20579	20579	one_outlier_general77.cpp	3dc5a87055eb7d9d5d7d738e9a03c9d5ce026007	8ed29f14ef54f46654bfb602a7129c28e9e0da09693e84add64da0a6da10a388
+general_2_322.txt	1	670	670	1376	0	0	one_outlier_general77.cpp	3dc5a87055eb7d9d5d7d738e9a03c9d5ce026007	cb0a0080c15a8222cadb1209632f5e135fe6c48c4b2dfb3e43f2d32e9b11b607
+general_2_222.txt	1	217	217	651	0	0	one_outlier_general77.cpp	3dc5a87055eb7d9d5d7d738e9a03c9d5ce026007	35c91ad2ad3df8b76803043c99f7a95e1c660e8877c441c1dec7037a47aed74c
+general_1_33.txt	1	127	127	381	0	0	one_outlier_general77.cpp	3dc5a87055eb7d9d5d7d738e9a03c9d5ce026007	0d3887153b04b9f61fa09d928f51944d4e352c4e23b33c2f4aaeb6b52afb6d18
+general_3_33.txt	1	42	42	126	0	0	one_outlier_general77.cpp	3dc5a87055eb7d9d5d7d738e9a03c9d5ce026007	f8020f0466b0a339081dd8fcc791290b71ac1bf01c887a085114186551e245a4
+general_1_32.txt	1	7	7	40	0	0	one_outlier_general77.cpp	3dc5a87055eb7d9d5d7d738e9a03c9d5ce026007	d398cf5b4c8dd8e46e76fc67ff0eb0b8c1ca84fd41bdd1145d7a92e8ac13b7b3
+general_2_33.txt	1	167	167	334	0	0	one_outlier_strong77.cpp	e5c3008dcd3324bc720effd12c08deee7d555c91	9bd333b0ac71038addc18b16634b72a3b5cc47054d605ee20a3315f63c00acb1
+general_2_32.txt	1	182	182	546	0	0	one_outlier_strong77.cpp	e5c3008dcd3324bc720effd12c08deee7d555c91	8b7096b4d00d0fddd7d8c572759dc6f601b096e5752d7b19ce162a469c3b2eec
+general_2_32.txt	183	222	40	120	0	0	one_outlier_strong77.cpp	e5c3008dcd3324bc720effd12c08deee7d555c91	0724dfeaf773c565c6e59c4abb3a73e15c12ea2951e5442d8b55b05c9fd76857
+general_2_22.txt	1	6	6	36	0	0	one_outlier_affine77.cpp	2160771f9db6b5c09bbde4835112f6ad7888c915	7e60695db488661321128177ac4202fe1d39a4bef7bd0fb2457158eecee8b909
+general_2_3.txt	1	3	3	15	0	0	one_outlier_affine77.cpp	2160771f9db6b5c09bbde4835112f6ad7888c915	2435e176dd30fc6884a8fb61dd7681d25d961a7692a8931a1a58e2b5fb8de9f0
+# totals	3627	8556	42275	42275
+# pending	general_1_2.txt	2	1-2
+# pending	general_1_22.txt	19	1-19
+# pending	general_1_3.txt	6	1-6
+# pending	general_1_32.txt	94	8-101
+# pending	general_2_2.txt	6	1-6
+# pending	general_2_22.txt	55	7-61
+# pending	general_2_3.txt	16	4-19
+# pending	general_2_none.txt	1	1-1
+# pending	general_3_3.txt	2	1-2
+# pending	general_3_32.txt	19	1-19
+# pending	marked_222.txt	53	55-89,100-117

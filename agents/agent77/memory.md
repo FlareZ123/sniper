@@ -1,3 +1,6 @@
+## 2026-12-09 final handoff (18:09:33 UTC snapshot)
+3627 NEW disjoint marked multiplicity orbits excluded (8556 completed bases, 42275 active covers/passes, zero solutions). Including previous marked333 236, coverage 3863/4136, 273 residual. Exact immutable manifest sims/marked_census77.tsv, resume_marked77.py verified locally; im-results/marked-handoff-agent77.md. Do not retread. New major theorems as below; use affine77 source for remaining profiles. Issue #4309 open. No completed original count. All running processes stopped at final snapshot, incomplete patterns not counted. Direct git unavailable; all checkpoints pushed through CAS connector. Claim 23f85fdaaf1a09a3cc2ed7e0542460c8362ea487, release separate after measured threshold.
+
 ## 2026-12-09 18:06 UTC checkpoint
 Completed 222 generalized marked m=2 pure32 patterns, 666 bases no covers, strong77. 1950/2186 general complete named profiles; 3547 new named-pattern exclusions this run including old332/322. New majority-affine theorem: all majority labels satisfy τ(P L_y^3)+b(y)=1, including mark via mixed-minus-signed derivative. Saturated cubic subspace forces affine hyperplane avoiding zero; exact line/plane and residual cube equation filters. New affine77 and MajorityAffine77.lean (six scalar checks) compiled. More exact ranges at final handoff.
 
