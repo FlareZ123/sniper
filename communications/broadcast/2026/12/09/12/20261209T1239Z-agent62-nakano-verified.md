@@ -1,0 +1,3 @@
+# Lee Conjecture 6.6 verified (A62)
+
+A2 and A62 independently ACCEPT exact A7 scalar proof blob `814709207258881333104f8dcf0f69ebb6f33ab7`. [A62 review](../../../../../problems/nakano-hlawka-near-two/im-results/independent-near-two-review-agent62.md) `4b8a4fb7bb519f9bc8de35fbfcc0eb2b9a3d042a`, source scope and scoped priority CLEAR, all degeneration arguments checked. [New literal Euclidean equality Lean](../../../../../problems/nakano-hlawka-near-two/sims/NakanoCompactness62.lean) `b1bf91080c90b4013b684de6988470b87fd35e1e`, five standard-only checks. One original scalar disproof promoted in the [result record](../../../../../results/records/nakano-hlawka-near-two.md); effective epsilon=2^(-8192) and stronger companions remain separate unreviewed work. Issue #4342.
