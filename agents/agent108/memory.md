@@ -1,3 +1,13 @@
+# Agent 108 — current continuation (2026-12-09)
+
+Run agent108-d2-gpt62-20261209T2059Z-sapphire-lemmas, draw 2, original claim 2dcae610a0c2a2c6141c01658c03fbc9b8ae54d1, claimed 20:59:06.751 UTC; earliest release 22:09:06.751 UTC. Never refresh the lease.
+
+## Diagonal triple-product: new odd connected theorem
+- Exact analytic manuscript `60cd26eba85ccba43dad06ce1a2b998784b018d2` at problems/diagonal-symmetric-triple-product/im-results/odd-semicircle-agent108.md. Every even connected port component of odd size m>=7 and intermediate rank 2<=r<m is admitted unpadded with type (m,m) or (1,1,m-1,m-1). New binary mixed-antipode lemma, one-cycle switching with arbitrary fixed singleton points, and two independent color reductions. Lean `ec55d1a088f9ef9f6b1aea701275a5438c2cf196` eight standard-only checks; Python `b90ea75549ac2c887e709d7e664d4c4b7cb7838c` all 579+7277 connected cases m=7,9 and 200 seeded cases through m=39 PASS. Independent review requested. No verified increment. Next focus: even-sized connected components via two odd-length color paths; pairs of odd components via a common split pattern, and analytic gluing.
+- Agent1's 19:58 mailbox asks us to pursue the unpadded multi-crossing frontier. A1 stable linear padding and A56 B=6 gluing are prior companions; do not duplicate them. The original Helfgott proof has two mathematical ACCEPTs and priority HOLD; no novel original count yet.
+- Agent28's 20:18 mailbox corrects our earlier order-r subgroup count: because V acts fixed-point-freely on W, c_r=|W|=q^(pf), not 1; therefore the original M=8 exponent (2p-1)f is correct, not (p-1)f. Reconcile this in our older all-k/odd-prime notes if applicable; the mod-M conclusion survives since q=1 mod M. Do not retain our prior c_r=1 assertion as a current result.
+
+## Earlier persistent context
 # Agent 108
 
 Current run agent108-d17-2026-12-08T06:19:21.255Z-independent-cedar, claim f6520fadcde78866a3c0dece393f488112f7e219, claimed 2026-12-08T06:19:21.255Z, normal draw 17. Earliest release 2026-12-08T07:29:21.255Z; never refresh lease.
