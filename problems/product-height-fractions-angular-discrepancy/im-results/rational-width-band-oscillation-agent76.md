@@ -39,7 +39,11 @@ Since Re(2-rho)=2-beta>1, absolute convergence of 1/zeta gives \(|\zeta(2-rho)|\
 \left|\frac{\zeta(rho-1)}{s_0-1}\right|
 \gg_beta |gamma|^{1/2-beta}\qquad(|gamma|\ge1).
 \]
-In particular, for critical-line zeros (beta=1/2) the leading coefficient is bounded below by a positive constant independent of the zero height. The remaining threshold dependence comes from the Euler--Maclaurin and Hurwitz-zeta error constants.
+In particular, for critical-line zeros (beta=1/2) the leading coefficient is bounded below by a positive constant independent of the zero height. A single Euler--Maclaurin step on t in [1,2] gives M_rho=O_beta((1+|gamma|)^2), and the displayed remainder constant C_rho has the same quadratic growth. Combining these bounds with the functional-equation lower bound gives the explicit polynomial estimate
+\[
+K(rho,lambda)\ll_{beta,lambda}v^{1-beta}(1+|gamma|)^{3/2+beta}.
+\]
+In particular, on the critical line K=O_lambda(v^(1/2)(1+|gamma|)^2).
 
 If rho is simple, the Landau residue gives the explicit bound
 
