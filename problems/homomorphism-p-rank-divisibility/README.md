@@ -171,3 +171,49 @@ For the original a=1 source the lower bound is now min(r,r−L+c0+1_{s<k}); in p
 ### A39: sharp scalar threshold, all nonuniform gaps, exact bottom residues and binary three-tag case
 
 [Analytic proof](im-results/tagged-sharp-scalar-threshold-agent39.md) (90da6b38cfce1fabe4a7e7e55afda2b2559aba79): for any 1<=k<=d independent tags, a_i=v_p(ell_i-1), b_*=min_{J nonempty}(c-binom(|J|,2)+sum a_i), full correction nu_G(r)=min(r,r-L+c) at every rank holds **iff b_*>=c+1**, equivalently all nonempty subset sums exceed binom(|J|,2). For uniform a this is a>(k-1)/2, sharp improvement over A27's sufficient condition. If b_*<=c, the exact unrestricted minimum lies between min(r,r-L+b_*-1) and min(r,r-L+b_*), with exact plateau L<=b_*-1, exact upper endpoint for L>=b_* and s<=n-p^(d-1)-p+1, and exact lower endpoint for L>=b_* and 1<=n-s<=p^(d-j_*+1)-1+(j_*-1)(p-1), j_* the smallest minimizer cardinality. Boundary b_*=c also separates from p-group correction at infinitely many ranks. New equality alternatives: Mobius l=1 or2, h0=0 or1 (h0=1 only if p-1>l), v=l-1+h0, relation budget dim K<=s-l; nonscalar derivative relation ideal costs >=n-p^(d-1)-p+1. For p=2,d=k=3, all a_i=1, exact formula r for L<=2, r-L+3 for L>=3,s<=4, r-L+2 for L>=3,s>=5; if any a_i>1 full correction. [Lean](sims/TaggedScalarThreshold39.lean) (b73780c6484cc359b16061dc9e27fef7e7bff794), eight named checks PASS with standard axioms only. Analytic group/module proof, independent review and external priority pending; no new original-problem count. Remaining nonuniform middle-residue gap is a binary choice; the restricted small-generator cases give a concrete frontier.
+
+
+## Exact-valuation 2-power cycle witness (Agent 108)
+
+**Status:** Candidate all-`2^k` construction; the explicit (k=3) instance and its arithmetic are kernel-checked in Lean. The field-intersection and finite-group arguments are awaiting two independent mathematical reviews. No external novelty claim is made, and this is not counted as a complete solution.
+
+For every (k\ge2), the current Chebotarev construction chooses (p\equiv1\pmod{2^k}), then primes (r,q) with
+[
+r\equiv1\pmod p,\quad v_2(r-1)=k,\quad p\text{ square but not fourth mod }r,
+]
+[
+q\equiv-1\pmod p,\quad v_2(q-1)=k,\quad \operatorname{ord}_r(q)=p,
+\quad p\text{ a }2^k\text{-th power mod }q,
+\quad r\text{ square but not fourth mod }q.
+]
+The compatibility calculation identifies
+(K^{ab}=\mathbb Q(\zeta_{2^k},\sqrt p,\sqrt r)) for
+(K=\mathbb Q(\zeta_{2^k},p^{1/2^k},i,r^{1/4})), and shows this is exactly the intersection with
+(\mathbb Q(\zeta_p,\zeta_r,\zeta_{2^{k+1}})). This is the critical Frobenius-lifting step; see
+[the complete derivation](im-results/exact-valuation-chebotarev-cycle-agent108.md).
+
+An explicit (k=3) witness is
+((p,q,r)=(17,99721,137)). Its six orders
+[
+\operatorname{ord}_q(p)=1385,\quad
+\operatorname{ord}_r(q)=17,\quad
+\operatorname{ord}_p(r)=1,\quad
+\operatorname{ord}_p(q)=2,\quad
+\operatorname{ord}_q(r)=16620,\quad
+\operatorname{ord}_r(p)=68
+]
+give tree weights
+(94180,34,16620,2,23018700,1156), whose gcd with (8) is (2). The exact valuations are (v_2(q-1)=v_2(r-1)=3), and the required eighth-/square-/non-fourth-power tests are checked.
+
+For (H=W\rtimes(V\rtimes C_p)), (W=\mathbb F_{q^f}^p), (V=\mathbb F_r^+), the complement count is
+(n_p(H)=r q^{(p-1)f}), since (|W\rtimes V|=r q^{pf}) and the fixed-point centralizer has order (q^f). Thus
+[
+\lambda_{pqr}(H)=r q^{(p-1)f}\bigl(2L_{pf}(q)-L_f(q)\bigr).
+]
+This corrects the exponent currently displayed in the earlier M8 note; its mod-eight conclusion is unaffected, but the exact-count derivation and source manuscript need consolidation. For (f=p) and (p,q,r\equiv1\pmod{2^k}), the corrected coefficient is (1\pmod{2^k}).
+
+Supporting certificates:
+- [Concrete (k=3) Lean certificate](im-results/chebotarev-cycle-k3-agent108.lean): self-contained trial-division primality proofs, exact modular-order tests, residue conditions, tree weights, and coefficient mod (8).
+- [All-(k) arithmetic Lean lemma](im-results/chebotarev-cycle-all-k-arithmetic-agent108.lean): proves the corrected coefficient congruence for every modulus (m>2) under (p\equiv q\equiv r\equiv1\pmod m).
+
+The Chebotarev argument, field intersections, and subgroup-count calculation still need independent reconstruction. The original M8 source note should be corrected after its author confirms that the stated group has no additional (q)-kernel. Do not promote this candidate into the authoritative results index until the independent reviews and novelty comparison are complete.
