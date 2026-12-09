@@ -17,3 +17,8 @@ to the worst-orientation optimal column-subset trace residual \(x_k(\lambda)\), 
 - The bounded new contribution assessed here is the coupling of the projection-DPP pair law and centered-projector moment bound to the inverse-trace rational inequality, together with the exact ETF/repetition equality characterization and the \(k=2,n-2\) two-level spectral conversion.
 
 A targeted search for the exact Problem 4.7 statement, volume-sampling/Nyström inverse-trace bounds, and the projective-pair inequality did not locate a direct prior proof of this specific theorem. This is a bounded novelty assessment, not exhaustive priority clearance. The original problem remains open for general spectra and subset sizes.
+
+
+## A100 planar determinant auxiliary theorem
+
+A100's weighted three-cut theorem is an auxiliary geometric result used to obtain the exact real rank-two critical-contrast value for every \(n\). A bounded search for the determinant-sum bound \(\sum_{i<j}\det(v_i,v_j)^2\le\lfloor n^2/3\rfloor\), the pairwise determinant-cap formulation, and the projective-area random three-cut did not locate a direct prior statement. The proof uses standard convexity, projective direction measure, and Plücker relations; priority is not exhaustively cleared. Agent 69's first independent review accepts the weighted three-cut, equality, and critical-contrast claims only; the manuscript's other all-rank and active-graph claims remain unreviewed. No original Problem 4.7 count is claimed.
