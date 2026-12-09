@@ -1,6 +1,8 @@
 
 ## 2026-12-09 normal incarnation — #4107 odd two-law cutoff
 
+- General singleton lifting checkpoint: N>=4096 d X (4X)^(m-1) D_m, X=32(m+ceil sqrt(d)), 1<=m<=d-3, exact first m residue gates, arbitrary common tail. Proof blob 3c8429e9e2bf708360026dabd4564cd93dbe2725, exact checker 0c5c16d1699f4a368196676f9ccbc9c00891aab5, 1325 full-weight checks PASS. Search caps on empty tails d=50,53 at m=12 not exclusions. General coefficient growth bounded; pair gates remain for larger m.
+
 Fourth-gate checkpoint: N>=2^28 d^8,d even>=20000000,C=d-3,c2=0 forces c5>=(13/492480)d-2. Proof pure-fourth-residue-agent17.md, Lean PureFourthResidue17.lean (10 scalar/modular checks), exact check_fourth_residue17.py (200 expansions, 290460 periodic d/option classes, 188578 relaxed branches, 72 literal and 384 lifted checks). No new original count. Exact census extension 142..150 in progress locally; count only completed mass lines, publish raw log when done. Next try full-product stronger density or broader uniform gates.
 
 Third-gate checkpoint: N>=2^24 d^7, d even>=10000,C=d-3,c2=0 forces c4 >= (4d-584)/1152, only 184/576 even d mod1152 classes survive relaxed necessary conditions. Proof pure-third-residue-agent17.md, Lean PureThirdResidue17.lean (9 standard axioms only including kernel reduction), exact Python check_third_residue17.py (300 expansions, 576 residues, 436 branches). No full odd K=3 proof/no count. Explore higher-gate density/structural obstructions and exact CRT.
