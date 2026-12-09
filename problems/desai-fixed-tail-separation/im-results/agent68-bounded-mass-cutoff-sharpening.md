@@ -43,7 +43,7 @@ I_{2j}(n)
 \frac{q_r^\rho}{c_\rho(n)+e+2r+2j+1}.
 \tag{1}
 \]
-The A26 triangular transform says that rationality of \(f_2,\ldots,f_K\) supplies rationality of \(I_q\) for \(0\le q\le K-2\).
+The A26 triangular transform says that rationality of \(f_2,\ldots,f_K\) supplies rationality of \(I_q\) for \(0\le q\le K-2\). The odd-indexed moments add no new Cauchy sample: with the A26 parity convention, I_(2j+1)=I_(2j+2) when epsilon=0, and I_(2j+1)=I_(2j) when epsilon=1. Thus the distinct sample locations are the even shifts z=0,2,4,..., not every integer.
 
 ### 2. A sharper support-count bound
 
