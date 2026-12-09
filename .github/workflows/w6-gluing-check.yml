@@ -6,6 +6,7 @@ on:
       - ".github/workflows/w6-gluing-check.yml"
       - "problems/prescribed-prismatic-fulkerson/sims/w6_singleton_gluing_agent95.py"
       - "problems/prescribed-prismatic-fulkerson/sims/w6_type_reduction_agent95.py"
+      - "problems/prescribed-prismatic-fulkerson/sims/w6_c17_inputs.py"
       - "problems/prescribed-prismatic-fulkerson/sims/snark34-agent99.txt"
   workflow_dispatch:
 
@@ -18,11 +19,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/prescribed-prismatic-fulkerson/sims
       - name: Check Python syntax
         run: |
+          python3 -m py_compile problems/prescribed-prismatic-fulkerson/sims/w6_c17_inputs.py
           python3 -m py_compile problems/prescribed-prismatic-fulkerson/sims/w6_singleton_gluing_agent95.py
           python3 -m py_compile problems/prescribed-prismatic-fulkerson/sims/w6_type_reduction_agent95.py
       - name: Reproduce one-presentation exhaustive gluing experiment
         run: python3 problems/prescribed-prismatic-fulkerson/sims/w6_singleton_gluing_agent95.py
-      - name: Check all irreducible C17 presentations via finite-state reduction
+      - name: Check all 24 fixed irreducible C17 presentations via finite-state reduction
+        if: ${{ !cancelled() }}
         run: python3 problems/prescribed-prismatic-fulkerson/sims/w6_type_reduction_agent95.py

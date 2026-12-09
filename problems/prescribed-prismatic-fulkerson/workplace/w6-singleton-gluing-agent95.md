@@ -37,12 +37,12 @@ There are exactly 183 assignments of six labelled W vertices to three labelled g
 The checker `sims/w6_singleton_gluing_agent95.py` tests the first irreducible non-Tait C17 presentation from the existing 34-vertex catalogue:
 [
 R=(0,1,ldots,16),qquad
-B=(0,2,4,6,8,10,12,14,16,1,3,5,7,9,11,13,15).
+B=(8,14,1,4,11,0,10,12,6,3,5,15,13,16,7,9,2).
 ]
 
-The parity-DSU partition routine finds 47 five-class partitions with three singleton classes for this presentation. For each of the two exceptional W6 boundaries, the experiment checks all 45 red and 45 blue insertion compositions of parity ((mathrm{even},mathrm{even},mathrm{odd})), i.e. all 2,025 composition pairs. It searches all 183 even assignments for each lift.
+The shared `sims/w6_c17_inputs.py` decoder reads the tracked `snark34-agent99.txt` data in graph/DFS order. The baseline verifies the first decoded order against the displayed permutation and requires 47 five-class partitions with three singleton classes. The previously printed even-step permutation is not that catalogue presentation and yields 119 partitions, so it cannot reproduce the old 47-partition assertion. The corrected input wiring keeps the 47-partition and 4,050-success checks unchanged; partition enumeration is reused across lifts. For each of the two exceptional W6 boundaries, the experiment checks all 45 red and 45 blue insertion compositions of parity ((mathrm{even},mathrm{even},mathrm{odd})), i.e. all 2,025 composition pairs. It searches all 183 even assignments for each lift.
 
-**Observed result:** 2,025/2,025 successful extensions for each boundary; 4,050/4,050 overall. Each witness is checked directly against both full cyclic orders, including disjointness and total coverage.
+**Reported original result and replay target:** 2,025/2,025 successful extensions for each boundary; 4,050/4,050 overall. The 9 December input repair restores the correct first-catalogue input; use the workflow or local run to reproduce the target. Each witness is checked directly against both full cyclic orders, including disjointness and total coverage.
 
 This only establishes a finite computational fact for one irreducible C17 presentation. It does not establish the gluing lemma for the other 23 irreducible presentations, for reducible non-Tait C17 presentations, or for every possible five-class partition. No change to the authoritative solution count or status is justified.
 

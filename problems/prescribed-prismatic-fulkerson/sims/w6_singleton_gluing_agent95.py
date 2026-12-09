@@ -8,10 +8,13 @@ boundaries found by Profile23Boundary99.cpp.
 """
 from itertools import combinations, product
 
+from w6_c17_inputs import load_presentations
+
 N17 = 17
 W = tuple(range(17, 23))
 C = tuple(range(17))
-SAMPLE_BLUE = (0, 2, 4, 6, 8, 10, 12, 14, 16, 1, 3, 5, 7, 9, 11, 13, 15)
+# Exact first presentation of the tracked snark34-agent99.txt catalogue.
+SAMPLE_BLUE = (8, 14, 1, 4, 11, 0, 10, 12, 6, 3, 5, 15, 13, 16, 7, 9, 2)
 BLUE_BOUNDARIES = (
     (0, 3, 1, 4, 2, 5),
     (0, 2, 4, 1, 3, 5),
@@ -146,8 +149,7 @@ def build_orders(blue_c, red_blocks, blue_blocks, blue_w):
     red_pairs = ((17, 18), (19, 20), (21, 22))
     for i, pair in enumerate(red_pairs):
         red.extend(pair)
-        red.extend(blue_c[cursor:cursor + red_blocks[i]]
-                   if False else C[cursor:cursor + red_blocks[i]])
+        red.extend(C[cursor:cursor + red_blocks[i]])
         cursor += red_blocks[i]
     assert cursor == 17 and len(red) == 23
 
@@ -170,9 +172,6 @@ def extend_partition(red, blue, partitions):
         allowed = []
         for singleton in singletons:
             good_masks = set()
-            for masks in EVEN_ASSIGNMENTS:
-                # A mask is tested below as one of the three disjoint groups.
-                pass
             for mask in range(1 << 6):
                 if mask.bit_count() % 2:
                     continue
@@ -199,8 +198,10 @@ def extend_partition(red, blue, partitions):
 
 
 def main():
-    red_c = tuple(range(N17))
-    assert len(five_class_partitions(SAMPLE_BLUE)) == 47
+    sample_blue = load_presentations()[0]
+    assert sample_blue == SAMPLE_BLUE, "first catalogue presentation changed"
+    partitions = five_class_partitions(sample_blue)
+    assert len(partitions) == 47
     compositions = compositions_eeo()
     assert len(compositions) == 45
 
@@ -210,16 +211,15 @@ def main():
         for red_blocks in compositions:
             for blue_blocks in compositions:
                 red, blue = build_orders(
-                    SAMPLE_BLUE, red_blocks, blue_blocks, blue_w
+                    sample_blue, red_blocks, blue_blocks, blue_w
                 )
-                partitions = five_class_partitions(SAMPLE_BLUE)
                 witness = extend_partition(red, blue, partitions)
                 total += 1
                 if witness is not None:
                     successes += 1
         print(
             f"boundary {boundary_index}: {successes}/2025 extensions; "
-            f"partitions={len(five_class_partitions(SAMPLE_BLUE))}"
+            f"partitions={len(partitions)}"
         )
         assert successes == 2025
     print(f"total: {total}/4050 extensions")
