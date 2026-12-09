@@ -269,3 +269,14 @@ Apply this with (L=L_w=H[N_R(w)]). For any distinct ports (y,z\in L_w), there ar
 A useful endpoint-pigeonhole step is available inside any main cluster (J). If (mathcal C_e) is a family of (P) distinct cycles in (J), all containing a fixed edge (e), assign to each cycle one other edge (f(C)\ne e) (for example, the first edge after (e) in a fixed orientation). Some edge (f\in E(J)) is assigned at least (P/|E(J)|) times. Deleting (f) from those cycles gives at least (P/|E(J)|) distinct simple paths between the endpoints of (f), all containing (e). Distinctness follows because adding (f) recovers the original cycle.
 
 Thus a cycle family of size (exp((2-o(1))d\log d)) yields a fixed port pair with an equally large (up to the factor (|E(J)|)) path family through (e). When (|V(J)|\le N) and (log N=o(d\log d)), this endpoint loss is negligible on the (d\log d) scale. The remaining connector issue is to join this selected port pair to the second region without intersecting the path family.
+
+
+### Remaining connector gap (handoff)
+
+The exceptional-case reductions now give the following chain:
+1. A counterexample (w\notin N[u]) with small (|N(u)\cap N(w)|) has all its (B)-neighbors in the exceptional set.
+2. For all but (o(N)) low-degree vertices, this forces (d_R(w)\ge(1-o(1))d).
+3. Every such (w) has a link (L_w=H[N_R(w)]) with minimum degree ((1-o(1))d), hence factorially many rooted paths and cycles; the avoid-one-port lemma gives ((r-1)!) paths from any port (y\in L_w) to (w) avoiding a second port (z).
+4. Two-cluster path-product would multiply this by a main-cluster path family through the fixed edge.
+
+The unresolved technical bottleneck is **port alignment**: obtain two disjoint connectors from a main-cluster path family through the fixed edge to two ports (y,z\in L_w), with connector interiors avoiding both path families. The local second-region factorial count is not the obstacle; it is aligning the main-cluster ports and connectors without destroying the large family. Do not claim the two-cluster contradiction complete until this is resolved.
