@@ -39,5 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-The tight six-row pair-cut aggregate forces the sum of squared balanced multiplicities to be at most 21, excluding 3+3+2 but leaving 2+2+2+2 for support-level analysis.
