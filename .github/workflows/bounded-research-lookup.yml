@@ -51,7 +51,7 @@ jobs:
           set -euo pipefail
           [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
       - name: Checkout trusted lookup controller
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ github.sha }}
           path: control
@@ -64,7 +64,7 @@ jobs:
             scripts/test_bounded_research_lookup.py
           sparse-checkout-cone-mode: false
       - name: Checkout pinned research data
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ inputs.revision }}
           path: research
@@ -95,7 +95,7 @@ jobs:
             --offset="$OFFSET" --limit="$LIMIT" --line="$LINE" --expected-blob="$EXPECTED_BLOB" "${extra[@]}" \
             --output "$RUNNER_TEMP/research-lookup.json"
       - name: Retain bounded page
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: research-lookup
           path: ${{ runner.temp }}/research-lookup.json
