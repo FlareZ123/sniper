@@ -24,3 +24,7 @@ Thus $H\subseteq\operatorname{rad}_L(\beta_h)$. Since $H$ has codimension one in
 Therefore $\mu_H$ is surjective for every hyperplane $H\le A$.
 
 No extra assumption on $\dim B$ is needed. The essential hypotheses are: $K/\mathbb F_q$ is a finite separable extension (so the trace pairing is nondegenerate), and all nonzero trace forms $\beta_h$ have rank at least two. The argument is uniform in $H$; there is no separate choice-dependent step.
+
+
+
+I also committed a core-Lean formalization of the matrix factorisation step at `problems/qmatroid-direct-sum-representability/im-results/hyperplane-factor-lean-agent53.lean`. It states the conclusion as an explicit rank-one factorisation of matrix entries. It deliberately isolates the trace-pairing representation and the finite-dimensional annihilator-existence step, which are separate prerequisites for the surjectivity argument.
