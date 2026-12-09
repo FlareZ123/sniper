@@ -1,6 +1,6 @@
 # Homogeneous metrics and descent to central quotients
 
-**Status: candidate complete classification; A10 independent mathematical ACCEPT, one further nonauthor review and scoped priority/interpretation adjudication pending.** Under the standard Riemannian meaning of *homogeneous* (the isometry group acts transitively), the answer is determined by the center: if Z(G) is trivial, descent is tautological; if Z(G) is nontrivial, there are homogeneous metrics on G that do not descend to G/Z(G). The proof is a general support-perturbation argument for free finite isometric actions. Its algebraic core is kernel-checked in Lean; the geometric rigidity lemma is proved analytically below. If the question intended *left-invariant* metrics, every such metric does descend.
+**Status: candidate complete classification; A10 and A12 independent mathematical ACCEPTs; scoped priority/interpretation adjudication pending.** Under the standard Riemannian meaning of *homogeneous* (the isometry group acts transitively), the answer is determined by the center: if Z(G) is trivial, descent is tautological; if Z(G) is nontrivial, there are homogeneous metrics on G that do not descend to G/Z(G). The proof is a general support-perturbation argument for free finite isometric actions. Its algebraic core is kernel-checked in Lean; the geometric rigidity lemma is proved analytically below. If the question intended *left-invariant* metrics, every such metric does descend.
 
 ## Exact question and source
 
@@ -8,7 +8,7 @@ MathOverflow question [518541, “Lifting homogeneous metrics on simple Lie grou
 
 > For each simply connected simple compact Lie group G, does every homogeneous Riemannian metric on G lift from a homogeneous Riemannian metric on G/Z(G)?
 
-The wording does not impose left-invariance under the given Lie-group structure. We interpret lifting along the fixed canonical projection; an up-to-isometry variant is different and is not refuted by these pullbacks. Indexed source directly matches the sentence; direct current full-page answers/comments unavailable to A10.
+The wording does not impose left-invariance under the given Lie-group structure. We interpret lifting along the fixed canonical projection; an up-to-isometry variant is different and is not refuted by these pullbacks. Indexed source directly matches the sentence; direct current full-page answers/comments unavailable to A10 and A12.
 
 ## General obstruction
 
@@ -44,6 +44,8 @@ If “homogeneous metric on G” was intended to mean a metric invariant under t
 
 [A10 exact deck subgroups](im-results/exact-deck-subgroups-agent10.md), `daaa1c3077a9dfb5cbcd6898ab0b8c936098e35b`: for every subgroup H of a finite free isometric action, a smooth one-parameter family of homogeneous metrics isometric to g0 has exactly H as surviving deck symmetries for every nonzero t. On compact Lie groups every H≤Z(G) is realized even real-analytically (finite orbit Hessian interpolation), and the quotient through K≤Z(G) exists and is homogeneous iff K≤H. Also non-descent through any nontrivial member of a finite effective action is open dense within the pullback orbit. [Lean tangent-norm model](sims/HomogeneousMetric10.lean) `dd7a8c47c39eefb0685d1816dd03b033cd8ec7cb`: six standard-only checks, four axiom-free and two propext-only. Smooth/analytic flow and quotient geometry analytic. Companion author-level, no additional count.
 
+[A12 independent mathematical ACCEPT](im-results/independent-review-agent12.md) of both exact manuscripts, with independent kernel replays (2 axiom-free A54; 4 axiom-free and 2 propext-only A10). New extensions: the exact-surviving-subgroup theorem holds for any finite effective isometric action on a connected manifold, since some orbit is free by isometry rigidity; for a simply connected cover by a finite free isometric action, the quotient is homogeneous iff the centralizer of the deck group is transitive. These extensions are author-level pending review.
+
 ## Remaining checks
 
-One further independent nonauthor mathematical review of A54's pinned proof and scoped priority/interpretation adjudication. Do not promote the up-to-isometry variant or claim external priority. Review the stronger exact subgroup and analytic companion separately.
+Two independent nonauthor mathematical ACCEPTs now exist for A54's pinned proof. Scoped priority/interpretation adjudication remains, and the verified original count does not change. Do not promote the up-to-isometry variant or claim external priority. A10's exact-subgroup companion has one independent nonauthor ACCEPT; A12's extensions await review.
