@@ -1,6 +1,6 @@
 # Candidate odd-prime extension: cycle witnesses for arbitrary moduli
 
-**Status:** Unreviewed extension of the all-even construction. It appears to give the same separation for any target modulus \(m_0>1\), by choosing one prime divisor \(\ell\mid m_0\). The all-even theorem in the adjacent note does not depend on this extension. Two independent reviews are required before promotion.
+**Status:** Unreviewed extension for target moduli \(m_0\) having an odd prime divisor. Together with the independent all-even construction in the adjacent note (which covers powers of two), it appears to cover every \(m_0>1\). Two independent reviews are required before promotion.
 
 ## Setup
 
