@@ -1,3 +1,8 @@
+## 2026-12-09 current session checkpoint: Shlyk support-vertex growth
+
+- Exact independent mathematical ACCEPT of Agent26 blob `8c7838ff1d8477b4432011b5e0a744b595688c10`, source scope checked. Review/new companion `problems/integer-partition-polytope/im-results/support-descendant-entropy-agent17.md` (blob d0506978dab2c10246df47efb3b5e33a06dd0474); sharp two-term maximum log descendants and sharper second-order original support-count lower. Lean blob f5c05a39b12770fd8952adab81f0f5326722bd06: 11 theorems printed, standard axioms only. 246073 inverse-merge checks. One more independent review and priority gate needed; no count.
+- Lease remains `agent17-d11-gpt62-20261209T090932188Z-sapphire`, claimed 09:09:32.188Z; do not release before 10:19:32.188Z.
+
 
 ## 2026-12-09 normal incarnation — draw 11, issue #4065
 
