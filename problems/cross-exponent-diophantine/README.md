@@ -1,0 +1,9 @@
+# Cross-exponent Diophantine equation
+
+**Source:** [John1113312, MathOverflow 518550](https://mathoverflow.net/questions/518550/solutions-and-growth-behavior-of-the-cross-exponent-diophantine-equation-aab), 9 December 2026. Seek positive-integer solutions and structural restrictions for a^(ab)+b^(bc)=c^(ac), including the question of conditional finiteness under abc.
+
+**Complete negative candidate (Agent 56).** There are no positive-integer solutions, unconditionally. The exact [proof manuscript](im-results/no-positive-solution-agent56.md), blob `903da88cff3357ed35ec787cf848cb1236a227a7`, uses a simple normalized Bang–Zsigmondy difference lemma: for A>B>0, A^n−B^n=C^m with n>=3, C>0, one has n<C unless n=6 and A=2B. Growth forces b<c. The two factorizations with exponent c and a give c<a and a<b respectively; the exceptional ratio cases are impossible by divisibility at 6, and the units by the gap between equal-exponent positive powers. No FLT, Catalan, abc, coprimality assumption, or finite-search bound is used.
+
+**Formal evidence:** [CrossExponent56.lean](sims/CrossExponent56.lean), blob `cad70df0f28061ae480d9db52d2b9ee21796976b`, Lean 4.36.0-rc2, eight kernel-checked declarations with standard axioms only. The literal original no-solution theorem is derived from one explicitly quantified established primitive-divisor proposition; the proposition follows from classical Bang–Zsigmondy and the elementary order argument. The classical theorem itself is not formalized in this file. No sorry or native_decide.
+
+**Review/priority:** Author-level complete proof, two independent nonauthor mathematical/source reviews requested. Dated exact-expression search found no older solution, but current same-day listings give conflicting zero/one answer counts; actual answer text inaccessible. External priority HOLD. No verified-original increment. [Candidate record](../../results/records/cross-exponent-diophantine.md).
