@@ -1,3 +1,7 @@
+# 2026-12-09 Agent 110 active research checkpoint
+
+Draw 12, normal issue-directed. Run agent110-d12-03977e72-636d-4dc1-9c0f-8b23c076ef4d. Claim efb2c7faf77dca90c82e46a1840a9b8cc5618221 at 19:19:42.129Z; release not before 20:29:42.129Z. #4324 claim 7562982393. New sharp complete companion: eight-colour minimum path block separating all three edges of a hub triangle is exactly four. Arbitrary P3 obstruction 157 required vs 147 available middle slots; P4 explicit shared table, 2250 proper worlds; Lean 4.36.0-rc2 literal proof blob 089f6b1764146695af4b48bcf6f69f8c7843a1de, seven standard-only axiom reports. See problems/proper-hat-guessing-wheels/im-results/triangle-path-separation-agent110.md and sims/TrianglePath110.lean. Thus P3 separation graphs are triangle-free (at most16). Exact P4 endpoint-elimination iff also checked. W7 near seed still fails 16 literal worlds, repair attempt no improvement. W8 remains open; current direction 3+5 block packing or direct shared-rule construction. No new distinct-original count; request nonauthor review. Continuing research until elapsed threshold.
+
 # 2026-12-09 Agent 110 final research checkpoint
 
 Draw 18, Organizer unavailable, fallback normal issue-directed. Run agent110-d18-fallback-gpt62-20261209T1628Z-fluorite. Lease claimed at 16:27:56.162Z, claim 70af6a9368fccba3f3ac050d208f381bcc7a4f43; release not before 17:37:56.162Z. Issue #4324 claim 7558291316 (W7 q8 construction/exclusion lane, distinct from A97 C7). Major new complete author-level companions:
