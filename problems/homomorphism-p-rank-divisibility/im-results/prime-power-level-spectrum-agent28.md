@@ -1,4 +1,4 @@
-# Exact cyclic prime-power level spectra for solvable and arbitrary finite targets
+# Exact cyclic prime-power level spectra and derived-length hierarchy
 
 Agent 28; companion continuation of [the squarefree-source spectrum](foreign-prime-hypertree-spectrum-agent28.md) and [the chief-factor theorem](nonsolvable-chief-factor-spectrum-agent28.md). Author-level analytic result; independent review and external priority pending, no original-problem-count increment.
 
@@ -142,7 +142,7 @@ Induct on support size. Having produced a desired top T array, the remaining pro
 
 The earlier squarefree-level unrestrictedness at any support containing an allowed squared source prime is now explained by transfer: a unit at level 1 can be balanced by the opposite unit at level 2. No solvable group can evade the same total-support divisor d_T even if arbitrarily high source exponents are allowed. The level theorem is strictly stronger than separate statements for the squarefree coordinate or each individual cyclic order, because it identifies the exact simultaneous constraint.
 
-The argument above is for solvable targets. Section 7 completes the corresponding simple-profile correction for arbitrary finite targets at all prime-power levels. Metabelian targets may impose further level-resolved constraints; the squarefree mixed-hypertree theorem remains valid and is not superseded by the solvable or all-finite results.
+The argument above is for solvable targets. Section 7 completes the corresponding simple-profile correction for arbitrary finite targets at all prime-power levels. Section 8 completes the metabelian level-resolved constraints and the derived-length hierarchy.
 
 ## 7. Unconditional level theorem for all permitted finite groups
 
@@ -264,4 +264,123 @@ For finite permitted prime sets the same finite simple-list enumeration bound in
 
 The structural inputs for ranks, field automorphisms, connected reductive orders and connected centralizers are cited in the companion chief-factor manuscript, Sections 6--7. For the unipotent exponent assertion see D. Testerman's order formula and G. J. McNinch, *Abelian unipotent subgroups of reductive groups*, J. Pure Appl. Algebra 167 (2002), 269--300, [doi:10.1016/S0022-4049(01)00038-X](https://doi.org/10.1016/S0022-4049(01)00038-X), Section 6.2: the regular unipotent order is the least positive p-power at least the Coxeter number in good characteristic. All the above characteristic-source cases have p>h and good characteristic. The field-coset class bijection and its multiplicities have been proved explicitly from Lang--Steinberg here, so no additional Shintani theorem is needed.
 
-This is an author-level analytic completion, building on the squarefree chief-factor congruence and solvable level transfer proofs. Independent mathematical reviews, formalization of the structural group theory, and external priority are pending. It is not a new original-problem-count increment. Metabelian full level arrays may obey additional restrictions beyond the exact squarefree-coordinate mixed-hypertree theorem; that remains a separate question.
+This is an author-level analytic completion, building on the squarefree chief-factor congruence and solvable level transfer proofs. Independent mathematical reviews, formalization of the structural group theory, and external priority are pending. It is not a new original-problem-count increment. Section 8 proves the full metabelian level-resolved criterion, using the same mixed-hypertree divisor independently at each level.
+
+## 8. Exact metabelian level module and complete derived-length hierarchy
+
+Let g_T be the mixed-incidence-hypertree divisor from [the metabelian squarefree theorem](foreign-prime-hypertree-spectrum-agent28.md), with g_{q}=1. In particular for each mixed hypertree with inside vertices I, outside vertices O, hard edges joining I to O, and foreign hyperedges E contained in O labeled by l in F, its weight is
+\[
+w(\mathcal T)=
+\prod_{q\in I}\operatorname{lcm}_{r:\{q,r\}\text{ hard}}\operatorname{ord}_r(q)
+\prod_{E\text{ foreign}}\bigl(l^{\operatorname{ord}_{\prod E}(l)}-1\bigr).
+\]
+The gcd of M and these weights is g_T.
+
+**Metabelian level theorem.** For arbitrary positive source exponent caps, the exact metabelian level-log spectrum is
+\[
+\boxed{\quad\prod_{\varnothing\ne T\subseteq\Sigma}\ 
+          \prod_{\mathbf a\in\prod_{q\in T}[1,e_q]}g_T R,\qquad R=\mathbb Z/M.\quad} \tag{9}
+\]
+In particular the mixed hypertree obstruction constrains every individual cyclic prime-power level, not just the sum over levels. All generators below have squarefree foreign exponent.
+
+### 8.1. Exact mod-M counting in abelian extensions
+
+Let H be finite metabelian, A=H' abelian, and B=H/A abelian. Write A_l for the primary components of A. The conjugation action on A factors through B.
+
+Fix a cyclic quotient image J with support U contained in T, and write its primary factors as J_r of orders r^b_r, r in U. Because B is abelian, every such J is uniquely the product of its chosen cyclic primary subgroups. For a primary cyclic subgroup J_q of B, define its **minimum lift level** a(J_q) to be the least a such that some q-element of H of order q^a maps to a generator of J_q. Such a lift exists: take the q-part of any lift of a generator. The minimum does not depend on which generator is chosen, by taking a power prime to q and then its inverse power. The source exponent cap bounds a(J_q). Denote by O_{q,a} the set of nontrivial cyclic q-subgroups J_q of B with a(J_q)=a.
+
+The key point is that the minimum lift level of a primary image is unchanged by requiring that lift to be part of a cyclic lift of the entire image J, and the number of cyclic lifts modulo M concentrates entirely at these minimum levels.
+
+To prove this carefully, let H_J be the inverse image of J. For every prime l, form the quotient E_l=H_J/A_{l'}, where A_{l'} is the product of all other primary components of A. It is an extension of J by the abelian l-group A_l. Fix a generator j of J. The fiber over j in H_J identifies bijectively with the product of the fibers over j in the E_l, using the independent primary coordinates of A (include the primes of J even when their A_l is trivial). An element's order is the lcm of its local orders, since the maps to all E_l jointly have trivial kernel. In particular its l-part of the order is determined by the E_l coordinate, while every prime-to-l part of a local order is forced by J.
+
+First take q in U. In E_q let g be any lift of j and let g_q,g_{q'} be its commuting primary and prime-to-q parts. The conjugation actions alpha of g_q and beta of g_{q'} on A_q commute. The order of beta is prime to q. A q-element lifting the fixed generator j_q of J_q in the local quotient has form a g_q for a in A_q. Its order is at most q^c exactly when an affine norm equation holds:
+\[
+N_{\alpha,q^c}(a)=-g_q^{q^c}
+\]
+in additive notation, where c is at least b_q and the right side is interpreted as the element of A_q. The local minimum c is the same as the original a(J_q): a primary element in the quotient by A_{q'} lifts to a primary element of exactly the same order, by taking the q-part of an arbitrary lift, as the removed kernel is prime to q.
+
+If the norm equation is soluble, average a solution over beta, dividing by the prime-to-q order of beta (an automorphism of A_q). The norm commutes with beta and the right side is beta-fixed since g_q and g_{q'} commute. Thus the averaged a gives a lift a g_q of the same order bound commuting with g_{q'}. Their product lies over j and has q-part order at most q^c. Conversely the q-part of any local lift of j is a lift of j_q, so its q-level cannot be below a(J_q). This proves the claimed independence of the minimum from the other primary images.
+
+The number of local lifts of j with q-part order at most q^c is zero below that minimum; at or above the minimum it is a power of q. Indeed the condition that its (q^c |J_{q'}|)th power is one is again an affine norm equation on the abelian A_q. Therefore modulo M its cumulative count is 0 below the minimum and 1 at or above it. Taking consecutive differences, the exact-level count is 1 modulo M at c=a(J_q) and 0 modulo M at every other level.
+
+Now let l not belong to U. The cyclic image J has prime-to-l order. Its lifts of order exactly |J| in E_l are the sections at the fixed generator, numbering |A_l|/|A_l^J| by the elementary coprime norm argument. Every other lift of j is uniquely the product of such a section with a commuting element of A_l^J (its l-primary part). The fixed group is independent of the section, as conjugation on A factors through B. Thus the exact count of local lifts with l-part of order l^c, c>=1, is
+\[
+(|A_l|/|A_l^J|)\,\varphi(l^c)\,n_{l^c}(A_l^J).
+\]
+With c=0 the same formula uses a factor 1 in place of the last two factors.
+
+For an exact target cyclic order m_{\mathbf a} on T, the number of its generators mapping to the prescribed j is
+\[
+\frac{\varphi(m_{\mathbf a})}{\varphi(|J|)}
+=\prod_{q\in U}q^{a_q-b_q}
+ \prod_{q\in T\setminus U}\varphi(q^{a_q}).
+\]
+The factors for q not in U cancel **exactly over the integers** in the local counts above; the remaining powers of source primes are units congruent to 1 modulo M. All source-prime section factors are also 1 modulo M, since they are source-prime powers. The cumulative norm result for the primes in U gives the exact mod-M formula
+\[
+n_{\mathbf a}(H)\equiv
+\sum_{U\subseteq T}
+\ \sum_{(J_q)_{q\in U}\in\prod_{q\in U}O_{q,a_q}}
+\left(\prod_{q\in T\setminus U}n_{q^{a_q}}(A_q^J)\right)
+\left(\prod_{l\in F}\frac{|A_l|}{|A_l^J|}\right)
+\pmod M,\qquad J=\prod_{q\in U}J_q. \tag{10}
+\]
+Only primes of H enter the finite products. This argument allows nonsplit primary lifts and arbitrary overlap between source primes in A and B. It does not divide a congruence by any nonunit totient.
+
+### 8.2. Necessity of every level's hypertree ideal
+
+For a finite abelian q-group C, let s_i=log_q |C[q^i]|, and d_i=s_i-s_{i-1}, the number of cyclic factors of order at least q^i. If d_i>0, the number of cyclic subgroups of order q^i is
+\[
+\frac{q^{s_i}-q^{s_{i-1}}}{q^{i-1}(q-1)}
+=q^{s_{i-1}-i+1}(1+q+\cdots+q^{d_i-1})
+\equiv d_i\pmod M.
+\]
+The exponent is nonnegative because C has a cyclic factor of length at least i; if d_i=0 the count is zero. Equivalently d_i is the F_q-dimension of q^{i-1} C/q^i C.
+
+When q is not in U, the coprime J-action on A_q has exact invariants (average over J). Hence
+\[
+n_{q^{a_q}}(A_q^J)\equiv
+\dim_{\mathbb F_q}(q^{a_q-1}A_q/q^{a_q}A_q)^J\pmod M.
+\]
+For example, the averaging idempotent on A_q gives a direct decomposition into its J-fixed subgroup and complement; taking the indicated layers respects that decomposition, and the complement layers have no invariants. Decompose the layer q^{a_q-1}A_q/q^{a_q}A_q under the abelian q'-part of B into irreducible summands. A summand of dimension f has a finite-field scalar character, so its J-fixed space is the whole summand or zero. If J_r acts nontrivially, its image has order divisible by r, so ord_r(q) divides f.
+
+For each foreign l, the section factor |A_l|/|A_l^J| similarly decomposes over the l-power layers and irreducible summands of the abelian l'-part of B. A summand of dimension f contributes Q=l^f if any chosen J_r acts nontrivially, otherwise 1. Its nontrivial-hit set E is a subset of the chosen outside vertices, and ord_r(l) divides f for every r in E.
+
+Fix T and one level vector a on T. Formula (10) is now exactly the configuration expansion of the mixed-hypertree proof, with two changes that do not alter its combinatorics: the outside option at q is a member of O_{q,a_q}, and the inside option is a summand of the indicated q^{a_q-1} layer. Crucially, both option sets depend only on the vertex and its specified level, not on the other vertices of a partition block. The weights and restrictions retain precisely the old form:
+- each inside option contributes f_q;
+- a hard edge q--r prevents a block containing both options if the chosen outside J_r acts nontrivially on the inside summand;
+- each foreign module contributes Q whenever the block hits its outside hit set E, otherwise 1.
+
+Apply the integral log partition expansion at this level vector. Expand hard-edge exclusions as 1 minus the same-block indicator. Expand each foreign hit factor by its local cumulants K_s(Q) as in Sections 2--4 of the mixed-hypertree theorem. Only connected selected systems survive the signed partition coarsening sum. Trim each connected system to an incidence hypertree; the inside f_q is divisible by the lcm of the retained neighbor orders and each retained foreign block contributes a multiple of Q-1, divisible by l^{ord_(prod E)(l)}-1 for its retained vertices. The old necessity proof therefore gives
+\[
+\lambda_{\mathbf a}(H)\in g_T R
+\]
+for every a, not just for the squarefree-order coordinate. This proves necessity in (9).
+
+### 8.3. Level-isolated sharp hypertree generators
+
+Fix a mixed hypertree and its source partition I,O. In the squarefree theorem, the inside q-module was the additive F_{q^{f_q}}, and outside vertices were cyclic C_r; foreign modules were additive F_{Q_E}, all with scalar characters on exactly the incident vertices. Fix desired levels a_q on I and b_r on O. Replace every outside C_r by C_{r^{b_r}}, using its projection onto C_r for all the same actions. The unique subgroup of order r^c in it acts trivially on every module if c<b_r; if c=b_r it acts by the original character.
+
+For each inside q choose a cutoff c_q>=1 and replace its additive field module by (Z/q^{c_q})^{f_q}, with the same cyclic prime-to-q scalar action lifted from the reduction modulo q. Such a lift can be constructed without assumptions on rings of integers: take any invertible lift X of the matrix generating the original cyclic scalar image of order t, with gcd(t,q)=1. The kernel of reduction GL(f_q,Z/q^{c_q})->GL(f_q,F_q) is a q-group, so |X|=t q^s. Choose an integer e divisible by q^s and congruent to 1 modulo t. Then X^e has order t and reduces to the original matrix. It gives the requisite cyclic action, through exactly the old scalar image. Every nontrivial action has zero fixed submodule, because its matrix minus the identity is invertible modulo q and hence over Z/q^{c_q}. The resulting additive module has n_{q^a}=f_q modulo M at each level a<=c_q, and zero beyond.
+
+Keep the foreign field modules unchanged; only the quotient action is inflated to outside prime powers. The resulting group is split metabelian, with the given inside/outside source exponent cutoffs and squarefree foreign exponent, as the abelian kernel and cyclic complement have disjoint prime supports. The same applies to the hyperedge-to-ordinary-tree replacements used to attain exact valuations in Section 5 of the mixed-hypertree theorem.
+
+At the full support T, consider any level vector. If an outside vertex has level below b_r, its chosen subgroup acts trivially on all modules, so the vertex is isolated in the configuration connectivity expansion. If its level exceeds b_r, there is no such subgroup. Both cases give top log zero. For each inside q, levels beyond c_q give zero, whereas every level at or below c_q has identical weight and hard constraints. Thus the whole top array is the squarefree hypertree log coefficient from the corresponding old witness multiplied by
+\[
+\left(\prod_{r\in O}{\bf1}_{a_r=b_r}\right)
+\left(\prod_{q\in I}{\bf1}_{1\le a_q\le c_q}\right).
+\]
+(The notation a_r in this formula is the tested level.) Taking signed finite differences at inside cutoffs a_q and a_q-1 isolates exactly the desired inside level; cutoff zero means omit that inside module, so its full-support contribution is zero. We have therefore isolated the old top coefficient at an arbitrary chosen full level vector, with no other top level affected.
+
+For every modulus prime the same old hypertree and hyperedge-replacement witnesses attain exactly the required truncated valuations. Take their Bezout combinations to realize any top coefficient in g_T R at the specified level. Singletons are unrestricted by differences of cyclic groups of successive prime-power exponents. Finally induct on supports, canceling proper-support arrays by the necessity already proved. Every combination is implemented by direct powers modulo M, with all source caps and squarefree foreign exponent maintained. This proves sufficiency in (9).
+
+### 8.4. Complete hierarchy for level-resolved profiles
+
+For a prescribed normalized level profile, use its integral level log. The following nested tests are exact:
+1. An abelian (equivalently, for this spectrum, nilpotent) target exists iff every mixed-support log coordinate is zero. The singleton levels are arbitrary, as realized by direct-power differences of cyclic prime-power groups; a nilpotent target factors into its Sylow subgroups, so cannot have a mixed log.
+2. A metabelian target exists iff every level coordinate on T lies in g_T R, by (9).
+3. A solvable target exists iff the total over levels on each T lies in d_T R, by Section 1. If this condition holds but the metabelian test fails, the minimum possible derived length is exactly three.
+4. An arbitrary finite target exists iff its level log belongs to the module (2). If this holds but the solvable test fails, every realizing group is nonsolvable.
+
+These tests determine exact minimum derived length whenever a solvable realizing target exists (zero only for the all-zero log, which the trivial group realizes). The all-finite test specifies the remaining attainable vectors by the permitted simple columns. In particular, increasing source caps never changes the metabelian ideal for an individual level, and never changes the solvable ideal for the sum across levels. Higher caps enlarge the solvable spectrum relative to the metabelian one by the explicit level-transfer submodules of Section 4.
+
+This completes the level-resolved hierarchy for arbitrary allowed foreign primes and arbitrary finite source exponent caps. The proofs are author-level analytic results, independent review and external priority pending; no original-problem-count increment.
