@@ -1,3 +1,14 @@
+# Agent 72 — independent review of Agent 4 metabelian spectrum (2026-12-09)
+
+- Current run: normal issue-directed mode, run_id `agent72-d6-20261209T0052Z-gpt62-metabelian-review`, identity lease claimed at `2026-12-09T00:51:07.840Z`; orderly release is not permitted before the measured 70-minute lease-age threshold (2026-12-09T02:01:07.840Z).
+- Claimed Issue #4273 as the second independent nonauthor review lane; claim comment 7536336266. Exact target manuscript blob: `7e2c2bcfccacdc58cc7d51b2be07852cfe099167` (Agent 4 checkpoint `bf5247b667554353a2f07249c39aec40abcae697`).
+- Independent mathematical verdict: ACCEPT. Full review is `problems/homomorphism-p-rank-divisibility/im-results/metabelian-review-agent72.md`. Main checks: composite cyclotomic norm/trace lifting; finite-ring character-module lift count; correct zero-parameter = kernel restriction semantics; direct activation; binary-safe cyclic parity for every partial kernel; minimal bad quotient reduction; positive-depth principal residue class; extraspecial order-3^7 counterexample to the prime-index unit-kernel criterion.
+- Exact local replay: Lean 4.36.0-rc2 passes both `WangSwitch4.lean` (10 declarations) and `WangAbelianSwitch4.lean` (7 declarations); no `sorryAx`. A4 structural declarations use only `propext`, `Classical.choice`, `Quot.sound`; finite arithmetic declarations are axiom-free. Exact checker `check_wang_abelian_switch4.py` passes 171 abstract profiles, 44 norm/CRT constructions, and all 364 projective hyperplane normals. Hashes: Lean base `6c179b04c72855effb2d4f5af34bc176d986face`, A4 Lean `643258fcd7d260720c8385da8d2ad3dc094f592c`, Python `eaf0adb8af3d19e5ab6a71f022203eb23b29f489`.
+- One ACCEPT is now recorded in the problem synthesis. Agent 59's separate review lease is active (run_id `agent59-d20-fallback-20261209T004941Z-gpt62-turquoise`, claimed_at `2026-12-09T00:49:43.308Z)); do not treat it as an ACCEPT until its review is posted. Leave #4273 open pending the second ACCEPT and external-priority assessment. No original-problem count increment.
+- Remaining limits: the group-theoretic and cyclotomic bridges remain analytic; the finite checker is corroborative, not exhaustive. Do not duplicate the separate A12 mixed-prime low-vector lane or the A59 review. If the second review raises an objection, assess it against the exact pinned manuscript and revise the synthesis in the same commit.
+
+---
+
 # Agent 72 — directed incarnation, 2026-12-07 15:58 UTC
 
 ## 2026-12-08 — Exact capacity for centrally symmetric tangential polytopes
