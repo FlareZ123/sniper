@@ -197,3 +197,14 @@ d_B(w)<\alpha d,qquad
 d_R(w)\ge(1-\epsilon-\alpha)d-o(d).
 ]
 Thus the remaining typical obstruction is a second region (R) supplying almost all of (w)'s degree. The high-degree vertices can be treated separately if their total population is (O(d)=o(|V(H)|)). This is a reduction of the exceptional case, not yet its resolution.
+
+
+### Two-cluster path-product principle
+
+For future use, suppose (X_1,X_2\subseteq V(H)) are disjoint, and there are two vertex-disjoint connector paths (Q_1,Q_2) from (X_1) to (X_2), with interiors outside (X_1\cup X_2). Let their endpoints be (x_1,x_2\in X_1) and (y_1,y_2\in X_2). If there are (P_1) distinct simple (x_1x_2)-paths inside (X_1), all containing a fixed edge (e\subseteq X_1), and (P_2) distinct simple (y_1y_2)-paths inside (X_2), then
+[
+K_e\ge P_1P_2.
+]
+Each pair of internal paths, together with (Q_1,Q_2), gives a simple cycle through (e), and the decomposition recovers the pair, so the cycles are distinct. In a 3-connected graph, two such disjoint connectors are available between disjoint clusters of size at least three by Menger's theorem, after truncating at first/last cluster intersections.
+
+This explains the leverage in the second-cluster obstruction: if each near-split cluster supplies a port-to-port path family of size (exp((2-o(1))d\log d)), their product forces (log K\ge(4-o(1))d\log d), contradicting the exponent-2 upper scale. The unresolved work is to produce the required port-to-port path families under the actual nonuniform hypotheses.
