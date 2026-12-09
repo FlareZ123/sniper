@@ -140,6 +140,59 @@ theorem exchange_isolating {G : Graph V} {D R X : Sel V}
         exact Or.inl (keep a haD har)
       · exact Or.inr (keep b hb hbr)
 
+
+/-- Cardinality of a predicate on a finite, duplicate-free vertex enumeration. -/
+noncomputable def cardSel (U : List V) (S : Sel V) : Nat := by
+  classical
+  exact (U.filter S).length
+
+theorem length_filter_diff (U : List V) (D R : Sel V)
+    (hRD : forall x, R x -> D x) :
+    (U.filter (fun x => D x ∧ ¬ R x)).length
+      = (U.filter D).length - (U.filter R).length := by
+  classical
+  induction U with
+  | nil => simp
+  | cons a U ih =>
+      by_cases hd : D a
+      · by_cases hr : R a
+        · simp [hd, hr, ih] <;> omega
+        · simp [hd, hr, ih] <;> omega
+      · have hr : ¬ R a := by
+          intro h
+          exact hd (hRD a h)
+        simp [hd, hr, ih] <;> omega
+
+theorem length_filter_or_disjoint (U : List V) (P Q : Sel V)
+    (hPQ : forall x, P x -> Q x -> False) :
+    (U.filter (fun x => P x ∨ Q x)).length
+      = (U.filter P).length + (U.filter Q).length := by
+  classical
+  induction U with
+  | nil => simp
+  | cons a U ih =>
+      by_cases hp : P a
+      · have hq : ¬ Q a := fun h => hPQ a hp h
+        simp [hp, hq, ih]
+      · by_cases hq : Q a
+        · simp [hp, hq, ih]
+        · simp [hp, hq, ih]
+
+/-- The exchange cardinality identity on a finite enumeration. -/
+theorem exchange_card_list (U : List V) (D R X : Sel V)
+    (hRD : forall x, R x -> D x)
+    (hXdisj : forall x, X x -> D x -> Not (R x)) :
+    cardSel U (Exchange D R X)
+      = cardSel U D - cardSel U R + cardSel U X := by
+  classical
+  have hdis : forall x, (D x ∧ ¬ R x) -> X x -> False := by
+    intro x h hx
+    exact hXdisj x hx h.1 h.2
+  unfold cardSel Exchange
+  rw [length_filter_or_disjoint U (fun x => D x ∧ ¬ R x) X hdis]
+  rw [length_filter_diff U D R hRD]
+  rfl
+
 /-- The arithmetic deficit in the higher-active switch collapse. -/
 theorem higher_active_count_deficit (k : Nat) (hk : 2 <= k) :
     2 * k < k * k + 1 := by
@@ -158,5 +211,31 @@ theorem higher_active_exchange_contradiction (m k : Nat)
 #print axioms exchange_isolating
 #print axioms higher_active_count_deficit
 #print axioms higher_active_exchange_contradiction
+
+
+/-- The graph exchange plus the finite cardinality identity contradicts
+    minimality whenever k^2+1 centers are replaced by 2k vertices. -/
+theorem exchange_minimality_contradiction {G : Graph V}
+    (U : List V) (D R X : Sel V) (m k : Nat)
+    (hi : Indep G D) (hd : Isolates G D)
+    (hRD : forall r, R r -> D r)
+    (hx : Indep G X)
+    (hcross : forall a b, X a -> D b -> Not (R b) -> Not (G.adj a b))
+    (hdisj : forall a b w, R a -> R b -> Not (a = b) ->
+      Not (And (G.adj a w) (G.adj b w)))
+    (hpriv : forall r w, R r -> Private G D r w -> Covered G X w)
+    (hXdisj : forall x, X x -> D x -> Not (R x))
+    (hDsize : cardSel U D = m)
+    (hRsize : cardSel U R = k * k + 1)
+    (hXsize : cardSel U X = 2 * k)
+    (hmin : forall S, Indep G S -> Isolates G S -> m <= cardSel U S)
+    (hk : 2 <= k) : False := by
+  have hex := exchange_isolating hi hd hRD hx hcross hdisj hpriv
+  have hcard := exchange_card_list U D R X hRD hXdisj
+  have hmin' := hmin (Exchange D R X) hex.1 hex.2
+  rw [hcard, hDsize, hRsize, hXsize] at hmin'
+  have hlt := higher_active_count_deficit k hk
+  omega
+
 
 end GirthSevenHigherActive
