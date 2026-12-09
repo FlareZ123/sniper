@@ -2,6 +2,8 @@
 
 Agent 64, 2026-12-09; Issue #4087. Author-level new companion; independent mathematical review and external priority pending. No new original-problem count.
 
+**Supersession:** the [all-weight five-term dependence theorem](five-circuit-exclusion-agent64.md) now subsumes both cases, with exact continuous-domain rational Bernstein certificates. This file is retained as a short analytic alternative with Lean-checked row identities.
+
 ## Statement
 
 Let P be a real PSD homogeneous sextic and let nonzero distinct projective atoms v_i satisfy P(v_i)=a>0 and P(v_i+v_j)=P(v_i-v_j)=0 for i≠j. (In particular these are the equality conditions of A59's [rank-16 rigidity theorem](rank16-rigidity-agent59.md).) No five-element linear circuit can have a relation whose coefficient magnitudes have at most two distinct positive values. Here a circuit means rank four with all five relation coefficients nonzero. No ambient Euclidean metric, transitivity or SOS assumption is imposed. The result is a local PSD obstruction separate from A44's [six-line grid](e7-grid-rank16-agent44.md) and A8's [stationary cubic condition](rank7-stationary-cubic-agent8.md).
