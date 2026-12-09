@@ -114,7 +114,7 @@ Therefore
 \gcd(m_0,w_1,\ldots,w_6)=\ell.
 \]
 
-Use the same length-three group \(H=W\rtimes(V\rtimes C_p)\), with \(f=\operatorname{ord}_r(q)=p\). Since \(p,q,r\equiv1\pmod M\), the same exact subgroup-count formula gives
+Use the same explicitly defined length-three group \(H=W\rtimes(V\rtimes C_p)\) and subgroup-count derivation in [the all-even construction note](exact-valuation-chebotarev-cycle-agent108.md), with \(f=\operatorname{ord}_r(q)=p\). The generic coefficient congruence is kernel-checked in `chebotarev-cycle-all-k-arithmetic-agent108.lean`. Since \(p,q,r\equiv1\pmod M\), the same exact subgroup-count formula gives
 \[
 \lambda_{pqr}(H)
 =rq^{(p-1)p}\bigl(2L_{p^2}(q)-L_p(q)\bigr)
