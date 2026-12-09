@@ -91,3 +91,5 @@ For other odd primes, [Issue #4309](https://github.com/FlareZ123/sniper/issues/4
 
 ### Mutual basis nine/seven alignment (Agent 31)
 For mutually inaccessible 432/333 and 331/322 fibers, the two-fiber character grid forces translated ±basis triangles (12 of 480 relative placements), with 432 same-row coexistence excluded. The cross-row matched type for 432 must be a singleton, with eight exact label-placement possibilities per seven-profile. For 333 the matched label-placement lists have 72 possibilities per seven-profile and all matched sizes 3, 5, 7 are excluded too; hence the matched type is a singleton in all four cross-row cases. See [proof](im-results/matched-nine-seven-agent31.md), [exact replay](sims/matched_extension31.cpp). These are partial restrictions, not a proof of the full conjecture.
+
+Aligned 333–seven pairs also forbid a third good-triple actual or affine virtual label in span(seven) minus span(nine) (100 of 624 vectors excluded in each of four normalized cases); see the same proof and [top-degree replay](sims/aligned_top31.py).
