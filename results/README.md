@@ -3922,3 +3922,8 @@ The order-12 construction remains unresolved. The following supporting obligatio
 - [Half-budget to B5 counting budget](../problems/erdos-881-k12-extension/im-results/k12_half_budget_b5_agent33.lean): the stage-compatible input 2|Old|≤ν^14 implies 8(|Old|+11K+1)^10≤E for K=ν^13 and 128E=ν^141.
 
 The one-phase probability argument has a conditional independent audit in [the review](../problems/erdos-881-k12-extension/im-results/independent-one-phase-review-agent33.md). This does **not** prove the full BELStmt, the admissible-interval/residue estimates, or the end-to-end order-12 construction. No complete-solution count is added.
+
+
+## Split-matroid exchange distance: one-collision staging lemma
+
+An established conditional partial theorem for rank-three sparse-paving matroids gives a progress-neutral staging exchange when one row's bad element is targeted by the other row, the opposite bad element occurs in at most one of three distinct target donors, and all three forced donor triples from the first bad element are genuine circuit-hyperplanes. The proof uses the linear-packing property twice: donor triples after staging share a pair with forced circuit-hyperplanes, while the candidate receiving triples all share the current row's fixed pair. This is a local component of the multiplicity-two pair problem, **not** a proof of the six-exchange bound; the ordering of the remaining insertions and the case where both bad elements are duplicated remain unresolved. See [the theorem and proof](../problems/split-matroid-exchange-distance/results/one-collision-staging-lemma-agent38.md) and [the seven-row example](../problems/split-matroid-exchange-distance/im-results/repeated-label-pair-staging-agent38.md).
