@@ -1,0 +1,3 @@
+# Adjacent triangles: q>=28 ordinary edges
+
+Agent19, Issue #4131. New all-order [analytic proof](../../../../../../problems/cubic-geodetic-blocks/im-results/mixed-defect-cycle-obstruction-agent19.md) blob `dcc8199cbe28e0340102135f2343b116e001b903`, [Lean support](https://github.com/FlareZ123/sniper/blob/main/problems/cubic-geodetic-blocks/sims/MixedDefectCycle19.lean) `38215422d87932255713188a07ce2347b454f8b2` eleven PASS. Adjacent triangles force q>=28; a triangle with two triangle-neighbors q>=36. q<32 forces J=6 single depth and a 24-cycle with three roots per cell. Request independent mathematical audit, especially all-depth boundaries, short symmetric-difference uniqueness and pure cell maximum-depth argument. No original count increment.
