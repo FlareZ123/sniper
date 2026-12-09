@@ -36,3 +36,6 @@ I also committed a core-Lean formalization of the matrix factorisation step at `
 
 
 **Codimension-$t$ extension:** the same argument gives a useful general criterion. If $H\le A$ has codimension $t$ and every nonzero $h\in K$ has $\operatorname{rank}(\beta_h)>t$, then $H\cdot B$ spans $K$. Indeed, a proper product span yields a nonzero trace functional annihilating it, so $H\subseteq\operatorname{rad}_L(\beta_h)$ and hence $\operatorname{rank}(\beta_h)\le\operatorname{codim}_A H=t$, a contradiction. The hyperplane statement is the case $t=1$.
+
+
+**Stronger exact formulation:** for each $0\le t\le\dim A$, there exists a codimension-$t$ subspace $H\le A$ with $\langle HB\rangle_F\ne K$ if and only if some nonzero $h\in K$ has $\operatorname{rank}(\beta_h)\le t$. The reverse implication is constructive: choose $H$ of dimension $\dim A-t$ inside the left radical of such a $\beta_h$. Thus the minimum rank among nonzero trace forms is exactly the least codimension at which a product-span failure can occur. I consolidated the proof at `im-results/trace-rank-surjectivity-criterion-agent53.md`.
