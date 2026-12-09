@@ -73,7 +73,7 @@ def make(filename,c1):
  return len(rows)
 if __name__=='__main__':
  assert len(sys.argv)==2
- expected=[(0,52836,284890),(2,52836,193176),(4,52836,194397),(6,52884,3383308)]
+ expected=[(0,52836,284890),(2,52836,193176),(4,52836,194397)]
  with tempfile.TemporaryDirectory()as d:
   for c,nr,nodes in expected:
    fn=os.path.join(d,'matrix.txt');assert make(fn,c)==nr

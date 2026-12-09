@@ -94,15 +94,15 @@ All are complete exhaustive runs, no timeout. The solver picks the uncovered col
 
 The unrestricted instance has 8004 candidate individual affine lines after the global z-translation normalization and unique direction table. An exact parity linearization of point/plane coverage and bundle/direction assignment gives nontrivial restrictions on assignments, but is feasible; parity alone does not establish a contradiction. Unrestricted GF16 k12 and k8 remain open. No novelty or independent review claim beyond author-level evidence. The original source-problem count is unchanged.
 
-## 4a. Stronger exclusion: every single natural GF4 shear involution
+## 4a. Partial single natural GF4 shear involution exclusion
 
-The full-group assumption is unnecessary for this restricted obstruction. In the normalized projection and coloring, consider the single involution (x,y,z)->(x+t,y+t²,z+t²x+t y+w), with t in GF4* and Tr(w)=0. The multiplier-and-translation conjugacy from Section 3 (b in GF4*, t_b=2(1+b)) takes t to 1; conjugating by z->z+A x+A²y with A in GF4 changes w by A+A², which ranges over {0,1}. All trace-zero w in the polynomial encoding are 0..7, hence it suffices to check w=0,2,4,6. The [single-involution generator](../sims/ModelII16SingleShear30.py) uses the identical necessary direction table and exact-cover construction but with orbits of size two. It has 1888 point, 1888 active-plane, 72 projected-bundle and 72 direction orbit columns. Complete exact Algorithm X runs (all finished before cutoff):
+The full-group assumption is unnecessary for this restricted obstruction. In the normalized projection and coloring, consider the single involution (x,y,z)->(x+t,y+t²,z+t²x+t y+w), with t in GF4* and Tr(w)=0. The multiplier-and-translation conjugacy from Section 3 (b in GF4*, t_b=2(1+b)) takes t to 1; conjugating by z->z+A x+A²y with A in GF4 changes w by A+A², which ranges over {0,1}. All trace-zero w in the polynomial encoding are 0..7, hence it suffices to check w=0,2,4,6. The [single-involution generator](../sims/ModelII16SingleShear30.py) uses the identical necessary direction table and exact-cover construction but with orbits of size two. It has 1888 point, 1888 active-plane, 72 projected-bundle and 72 direction orbit columns. Three complete exact Algorithm X runs and one unresolved run:
 
 | w | rows | nodes | result |
 |---:|---:|---:|---|
 | 0 | 52836 | 284890 | UNSAT |
 | 2 | 52836 | 193176 | UNSAT |
 | 4 | 52836 | 194397 | UNSAT |
-| 6 | 52884 | 3383308 | UNSAT |
+| 6 | 52884 | — | unresolved |
 
-Thus no candidate k12 partition is invariant under even one of these natural GF4 shear involutions. This does not exclude other symmetries or an asymmetric partition. The unrestricted point/plane SAT instance and proper-multiplier quotient searches remain inconclusive; a timeout is not evidence of infeasibility.
+Thus three normalized single involutions are excluded. The fourth remains unresolved; its earlier node count was misattributed from the separate C5 multiplier quotient run. Full GF4 shear exclusion remains unaffected. The unrestricted point/plane SAT instance remains inconclusive; a timeout is not evidence of infeasibility. The odd-multiplier theorem separately rules out any odd-order affine symmetry for k12.
