@@ -11,6 +11,7 @@ theorem support_pair_bound
     (A a b r s m n : Nat)
     (hA : 3 <= A)
     (ha : a <= A) (hb : b <= A)
+    (hrle : r <= a) (hsle : s <= b)
     (hm : 1 <= m) (hn : 1 <= n)
     (hrel1 : 2 * (m - 1) = a - r)
     (hrel2 : 2 * (n - 1) = b - s)
