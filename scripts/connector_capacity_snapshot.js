@@ -31,15 +31,20 @@ async function capacitySnapshot({revision=null}={},client=tools) {
   }
   // Keep this independent of the 1 MiB Contents inline-text threshold.
   // Whole immutable blob reads are bounded to 4 MiB; automatic or explicit ranges to 16 MiB and 128 pages.
-  const limits={contentsEntries:1000,contentsInlineBytes:1048576,canonicalBlobReadBytes:4*1024*1024,canonicalRangeReadBytes:16*1024*1024,detailShardBytes:128*1024,workflowBytes:500000};
+  const limits={contentsEntries:1000,contentsInlineBytes:1048576,canonicalBlobReadBytes:4*1024*1024,canonicalRangeReadBytes:16*1024*1024,detailShardBytes:128*1024,workflowBytes:500000,resultRecordBytes:64*1024,resultRecordCorpusBytes:64*1024*1024};
   const directoryPaths=[".","agents","communications","communications/broadcast","problems","results","recovery","scripts","docs",".github/workflows"];
+  const resultEntries=await directory("results");
+  const recordsEntry=resultEntries.find(e=>e.path==="records");
+  if(recordsEntry&&recordsEntry.type!=="tree")throw Error("results/records is not a direct Git tree");
+  const layout=recordsEntry?"result-records":"historical-catalog";
+  if(recordsEntry)directoryPaths.push("results/records");
   const directories=[];
   for(const path of directoryPaths){
     const count=(await directory(path)).length;
     directories.push({path,entries:count,headroom:limits.contentsEntries-count,status:count>=1000?"at-or-over":count>=700?"approaching":"ok"});
   }
   const files=[];
-  const names={"problems":["README.md"],"results":["README.md","complete-solutions.md","candidate-solutions.md","partial-results.md","extended-synthesis.md","current-findings-detail.md"]};
+  const names={"problems":["README.md"],"results":recordsEntry?["README.md"]:["README.md","complete-solutions.md","candidate-solutions.md","partial-results.md","extended-synthesis.md","current-findings-detail.md"]};
   function record(path,e,limit,threshold){
     return {path,blob:e.sha,bytes:e.size,headroom:limit-e.size,status:e.size>=limit?"at-or-over":e.size>=threshold?"approaching":"ok"};
   }
@@ -58,19 +63,40 @@ async function capacitySnapshot({revision=null}={},client=tools) {
       files.push(r);
     }
   }
-  const detailShards=(await directory("results"))
+  // Match the metadata limits of result_record_lookup.py without fetching or
+  // interpreting record bodies. Bounded examples, never a solution count.
+  let resultRecords=null;
+  if(recordsEntry){
+    const entries=await directory("results/records"),eligible=[],invalid=[];
+    for(const e of entries){
+      if(e.type==="blob"&&["100644","100755"].includes(e.mode)&&/^[a-z0-9][a-z0-9-]*\.md$/.test(e.path))
+        eligible.push(record("results/records/"+e.path,e,limits.resultRecordBytes,Math.floor(limits.resultRecordBytes*.8)));
+      else invalid.push({path:"results/records/"+e.path,type:e.type,mode:e.mode??null});
+    }
+    eligible.sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path));
+    const oversize=eligible.filter(e=>e.bytes>limits.resultRecordBytes);
+    const total=eligible.filter(e=>e.bytes<=limits.resultRecordBytes).reduce((a,e)=>a+e.bytes,0);
+    if(!Number.isSafeInteger(total))throw Error("Record corpus byte sum exceeds safe integer bound");
+    const cap=limits.resultRecordCorpusBytes;
+    resultRecords={tree:recordsEntry.sha,directEntries:entries.length,ordinaryRecordFiles:eligible.length,
+      nonRecordEntries:invalid.length,nonRecordExamples:invalid.slice(0,5),
+      oversizedRecordCount:oversize.length,oversizedRecordExamples:oversize.slice(0,5),
+      largestRecords:eligible.slice(0,5),lookupCorpus:{bytes:total,limit:cap,headroom:cap-total,
+        status:total>cap?"over":total===cap?"at-limit":total>=Math.floor(cap*.8)?"approaching":"ok"}};
+  }
+  const detailShards=resultEntries
     .filter(e=>e.type==="blob"&&/^catalog-details-.*\.md$/i.test(e.path))
     .map(e=>record("results/"+e.path,e,limits.detailShardBytes,Math.floor(limits.detailShardBytes*.8)))
     .sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path));
   const workflows=(await directory(".github/workflows")).filter(x=>x.type==="blob"&&/\.ya?ml$/i.test(x.path)).map(e=>record(".github/workflows/"+e.path,e,limits.workflowBytes,Math.floor(limits.workflowBytes*.8))).sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path));
-  return {repository,revision:rev,limits,directories,indexes:files.sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path)),connectorBlobReadWarnings:files.filter(x=>x.connectorBlobRead.status!=="ok"),connectorRangeReadWarnings:files.filter(x=>x.connectorRangeRead.status!=="ok"),detailShards,detailShardWarnings:detailShards.filter(x=>x.status!=="ok"),workflowCount:workflows.length,largestWorkflows:workflows.slice(0,5),workflowWarnings:workflows.filter(x=>x.status!=="ok"),scope:"Selected direct directories, canonical index/detail-shard/workflow blob metadata; no recursive inventory, YAML parsing or mathematical review."};
+  return {repository,revision:rev,layout,limits,directories,resultRecords,indexes:files.sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path)),connectorBlobReadWarnings:files.filter(x=>x.connectorBlobRead.status!=="ok"),connectorRangeReadWarnings:files.filter(x=>x.connectorRangeRead.status!=="ok"),detailShards,detailShardWarnings:detailShards.filter(x=>x.status!=="ok"),workflowCount:workflows.length,largestWorkflows:workflows.slice(0,5),workflowWarnings:workflows.filter(x=>x.status!=="ok"),scope:"Selected direct directories, canonical index, result-record, detail-shard and workflow blob metadata; no recursive inventory, record-body parsing, YAML parsing or mathematical review."};
 }
 
 async function testCapacitySnapshot(){
   const sha=n=>n.toString(16).padStart(40,"0"),rev=sha(1),treeId=sha(2);let next=3;
   const objects=new Map();
   function dir(path,children){const id=sha(next++);objects.set(id,{sha:id,truncated:false,tree:children});return {path,type:"tree",sha:id};}
-  const blob=(path,size)=>({path,type:"blob",sha:sha(next++),size});
+  const blob=(path,size)=>({path,type:"blob",mode:"100644",sha:sha(next++),size});
   const hard=4*1024*1024, threshold=Math.floor(hard*.8);
   const sizes=[hard+1,hard,threshold,1048577,threshold-1,900000];
   const detailNames=["catalog-details-over.md","catalog-details-limit.md","catalog-details-near.md","catalog-details-ok.md"],detailSizes=[131073,131072,104857,104856];
@@ -100,9 +126,37 @@ async function testCapacitySnapshot(){
      rangeState("complete-solutions.md").status!=="at-limit"||rangeState("complete-solutions.md").headroom!==0||
      rangeState("candidate-solutions.md").status!=="approaching"||rangeState("partial-results.md").status!=="ok"||
      r2.connectorRangeReadWarnings.length!==3)throw Error("canonical range reader boundary classification failure");
+  // Current layout: retired catalogs need not exist, direct record tree is
+  // complete beyond the Contents cap, and oversized/non-record entries are explicit.
+  const recdir=dir("records",[
+    ...Array.from({length:1001},(_,i)=>blob("p"+i+".md",1024)),
+    blob("at-limit.md",65536),blob("too-large.md",65537),blob("README.md",1),
+    {...blob("symlink.md",15),mode:"120000"},dir("nested",[])
+  ]);
+  objects.get(results.sha).tree=[blob("README.md",300),recdir];
+  const modern=await capacitySnapshot({revision:rev},client), rr=modern.resultRecords;
+  if(modern.layout!=="result-records"||modern.indexes.length!==2||modern.detailShards.length!==0||
+     modern.directories.find(x=>x.path==="results/records").headroom!==-6||
+     rr.directEntries!==1006||rr.ordinaryRecordFiles!==1003||rr.nonRecordEntries!==3||
+     rr.oversizedRecordCount!==1||rr.oversizedRecordExamples[0].path!=="results/records/too-large.md"||
+     rr.lookupCorpus.bytes!==1001*1024+65536||rr.largestRecords.length!==5)
+    throw Error("modern record layout/Contents boundary failure");
+  const many=objects.get(recdir.sha).tree;
+  for(const item of many)if(/^p[0-9]+\.md$/.test(item.path))item.size=65536;
+  many.push(...Array.from({length:23},(_,i)=>blob("extra"+i+".md",65536)));
+  const over=await capacitySnapshot({revision:rev},client);
+  if(over.resultRecords.lookupCorpus.status!=="over"||over.resultRecords.lookupCorpus.headroom!==-65536)
+    throw Error("modern record lookup corpus limit failure");
+  objects.get(recdir.sha).truncated=true;
+  let incompleteRecords=false;try{await capacitySnapshot({revision:rev},client)}catch(e){incompleteRecords=String(e).includes("Incomplete tree");}
+  if(!incompleteRecords)throw Error("truncated direct record tree accepted");
+  objects.get(recdir.sha).truncated=false;
+  objects.get(results.sha).tree=[blob("README.md",300),blob("records",1)];
+  let wrongType=false;try{await capacitySnapshot({revision:rev},client)}catch(e){wrongType=String(e).includes("not a direct Git tree");}
+  if(!wrongType)throw Error("non-tree record directory accepted");
   objects.get(results.sha).truncated=true;
   let rejected=false;try{await capacitySnapshot({revision:rev},client)}catch(e){rejected=String(e).includes("Incomplete tree");}if(!rejected)throw Error("truncated tree accepted");
-  return "PASS: pinned snapshot, directory, inline-size, 4 MiB blob, 16 MiB range-reader and 128 KiB detail-shard boundaries, workflow filtering, truncated-tree rejection";
+  return "PASS: pinned modern and historical snapshots, direct >1000-record tree, record/64 MiB lookup bounds, inline-size, 4 MiB blob, 16 MiB range-reader and 128 KiB historical detail-shard boundaries, workflow filtering, truncated-tree rejection";
 }
 
 if(typeof module!=="undefined") { module.exports={capacitySnapshot,testCapacitySnapshot}; if(require.main===module) testCapacitySnapshot().then(console.log).catch(e=>{console.error(e);process.exitCode=1;}); }
