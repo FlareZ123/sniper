@@ -141,6 +141,57 @@ theorem exchange_isolating {G : Graph V} {D R X : Sel V}
       · exact Or.inr (keep b hb hbr)
 
 
+
+/-- External-coverage exchange: every neighbor of a removed center must either
+    be covered by the inserted set or remain adjacent to a retained center.
+    This permits shared neighborhoods between removed centers, unlike the
+    pairwise-disjoint-neighborhood specialization above. -/
+theorem exchange_isolating_external {G : Graph V} {D R X : Sel V}
+    (hi : Indep G D) (hd : Isolates G D)
+    (hRD : forall r, R r -> D r)
+    (hx : Indep G X)
+    (hcross : forall a b, X a -> D b -> Not (R b) -> Not (G.adj a b))
+    (hcover : forall r w, R r -> G.adj r w ->
+      Or (Covered G X w) (Exists fun s => And (D s) (And (Not (R s)) (G.adj s w)))) :
+    And (Indep G (Exchange D R X)) (Isolates G (Exchange D R X)) := by
+  classical
+  have subX : forall w, Covered G X w -> Covered G (Exchange D R X) w := by
+    intro w h
+    rcases h with h | ⟨x,hx',ha⟩
+    · exact Or.inl (Or.inr h)
+    · exact Or.inr ⟨x,Or.inr hx',ha⟩
+  constructor
+  · intro a b ha hb hab
+    rcases ha with ⟨ha,har⟩ | ha <;> rcases hb with ⟨hb,hbr⟩ | hb
+    · exact hi ha hb hab
+    · exact hcross b a hb ha har (G.symm hab)
+    · exact hcross a b ha hb hbr hab
+    · exact hx ha hb hab
+  · intro a b hab
+    rcases hd hab with ha | hb
+    · rcases ha with haD | ⟨r,hr,hra⟩
+      · by_cases har : R a
+        · rcases hcover a b har hab with hxw | ⟨s,hs,hsr,hsw⟩
+          · exact Or.inr (subX b hxw)
+          · exact Or.inr (Or.inr ⟨s,Or.inl ⟨hs,hsr⟩,hsw⟩)
+        · exact Or.inl (Or.inl ⟨haD,har⟩)
+      · by_cases hrr : R r
+        · rcases hcover r a hrr hra with hxw | ⟨s,hs,hsr,hsa⟩
+          · exact Or.inl (subX a hxw)
+          · exact Or.inl (Or.inr ⟨s,Or.inl ⟨hs,hsr⟩,hsa⟩)
+        · exact Or.inl (Or.inr ⟨r,Or.inl ⟨hr,hrr⟩,hra⟩)
+    · rcases hb with hbD | ⟨r,hr,hrb⟩
+      · by_cases hbr : R b
+        · rcases hcover b a hbr (G.symm hab) with hxw | ⟨s,hs,hsr,hsa⟩
+          · exact Or.inl (subX a hxw)
+          · exact Or.inl (Or.inr ⟨s,Or.inl ⟨hs,hsr⟩,hsa⟩)
+        · exact Or.inr (Or.inl ⟨hbD,hbr⟩)
+      · by_cases hrr : R r
+        · rcases hcover r b hrr hrb with hxw | ⟨s,hs,hsr,hsb⟩
+          · exact Or.inr (subX b hxw)
+          · exact Or.inr (Or.inr ⟨s,Or.inl ⟨hs,hsr⟩,hsb⟩)
+        · exact Or.inr (Or.inr ⟨r,Or.inl ⟨hr,hrr⟩,hrb⟩)
+
 /-- Cardinality of a predicate on a finite, duplicate-free vertex enumeration. -/
 noncomputable def cardSel (U : List V) (S : Sel V) : Nat := by
   classical
