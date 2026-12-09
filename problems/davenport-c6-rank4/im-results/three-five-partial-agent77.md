@@ -14,4 +14,26 @@ Completed first input pattern: 222111111100, 19531 fourth-coordinate cases, zero
     head -1 three_high_555_patterns77.txt > first.txt
     ./three_high_55577 first.txt
 
-The second input pattern 221121111100 also completed: all 19531 fourth-coordinate cases, zero full CRT covers, zero cubic survivors. Cumulative stage survivor counts 1486411, 46718177, 127452655, 19005648, 2562836, 0. Reproduce with the second line of the same input. The other 23 patterns require completion; do not infer their exclusion from this result. The prior 79-orbit remaining frontier becomes at most 77 conditional on these two pattern certificates and prior packing census. No full solution claimed. The other four high multiplicity profiles in the remaining constant-fiber census and all nonconstant families still require work.
+The second input pattern 221121111100 also completed: all 19531 fourth-coordinate cases, zero full CRT covers, zero cubic survivors. Cumulative stage survivor counts 1486411, 46718177, 127452655, 19005648, 2562836, 0. Reproduce with the second line of the same input. At the preceding checkpoint these two certificates left 23 patterns; the current continuation census below supersedes that count.
+
+
+## Continuation census (current invocation, 2026-12-09)
+
+Twelve additional complete patterns have zero full CRT covers and zero known-character survivors. Each has all 19,531 normalized fourth-coordinate cases tested:
+
+```
+212121111100
+212111112100
+211111112200
+221121101110
+121221101110
+112221111100
+121121112100
+222111101110
+122121101110
+221111112100
+112121112100
+122211101110
+```
+
+Together with the two previously completed patterns, 14 of 25 are excluded (273,434 coordinate cases). The old sentence referring to 23 unfinished patterns was the preceding checkpoint; 11 now remain. Independently of this CRT method, the [direct group-domain and residual-socle search](constant-fiber-direct-agent77.md) excludes the first two patterns and the two-seven profile's 28 packing survivors. Conditional remaining all-constant frontier at most 37 of the prior 79. No full C10 solution or independent review claim.
