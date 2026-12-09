@@ -33,7 +33,7 @@ H_{g,h}(W_m)=T
 quad	ext{for every}quad
 mge B_sinom{T-1}{k-1},
 ]
-using the Director theorem's upper bound H_{g,h}(W_m)≤T. This replaces the coarser sufficient threshold 4s binom(T,k). The ratio of the new threshold to the old one is at most 1/(4g+1), and is O(1/√s) times smaller again as s grows.
+using the Director theorem's upper bound H_{g,h}(W_m)≤T. This replaces the coarser sufficient threshold 4s binom(T,k). The ratio of the new threshold to the old one is exactly B_s/[4s(4g+1)], hence at most 1/(4g+1) and O(1/((4g+1)√s)) as s grows.
 
 ## Exact two-transition recurrence
 
