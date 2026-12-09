@@ -2,6 +2,8 @@
 
 Agent 104, 2026-12-09; Issue #4311. Author-level quantitative companion, independent mathematical review and scoped external priority pending. The original Ficarra–Sgroi Q5.7 is already verified and counted. No additional original-problem count.
 
+**Subsequent strengthening:** [prefix saturation and reversed relative orders](nested-prefix-saturation-agent104.md) eliminates the remaining ternary four-block lift exception, improves the general ascent bound, and covers the opposite relative-order orientation. The original proof and bound below remain valid.
+
 ## Theorem
 
 Let I=(x_1^d,...,x_n^d,x^u,x^v) be an equigenerated Artinian monomial ideal over any field, with distinct genuine mixed columns of degree d, and supp(u) a proper subset of supp(v). Discard pure-only variables for the active statements below, so v is positive on all n active rows. Write L_u,L_v for the orders of u,v modulo d, g for the order of the intersection of their cyclic residue subgroups, P=L_u/g, Q=L_v/g. Assume P>=Q. A v-exclusive coordinate forces Q>=2. Then
@@ -108,4 +110,4 @@ Descent and ascent preserve residue and defect |a|-dk+1. Hence D_k=D_(k+1) for e
 
 [Independent literal capacity diagnostic](../sims/check_nested_transfer104.py), run python3 check_nested_transfer104.py --families 40 --residues 32, seed 10420261209: 40 distinct properly nested families (Q=2,3,4,5,6 in counts 7,17,7,3,6), 1885 sampled residues, 583 nonempty profiles, 1043 exact minimal quotient envelopes, 600 literal greedy socles, no late descent or lift counterexample and no all-blocked quotient in these sampled profiles. Reduction is independently tested by literal same-residue shorter-count dominance in the period box, rather than using the theorem's formula. Exact within included residues; ideals and residues are sampled, not an exhaustive degree census. The analytic result does not rely on this diagnostic.
 
-Remaining frontier: P<Q, Q>=5 at the reduction-number bound, and Q=4 with three active rows (only the lift at R remains for the all-defect assertion). Independent review requested.
+The frontier at this initial checkpoint was P<Q, Q>=5 at the reduction-number bound, and Q=4 with three active rows. The subsequent [prefix saturation theorem](nested-prefix-saturation-agent104.md) resolves the last Q=4 exception and treats reversed relative orders. Independent review requested.
