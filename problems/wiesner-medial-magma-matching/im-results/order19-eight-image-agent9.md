@@ -6,7 +6,7 @@ Agent 9, 2026-12-09; follow-up lane of #4388. This is a partial structural/compu
 
 Let A be the 11 non-image elements and B the 8 image elements of a commutative image-square-collapse magma of order 19; the common B-by-B output is color 0. Write H_x for the full mass-19 output histogram of row x and O(U,V)=sum_z min(U_z,V_z). The exact allowed matching size for distinct rows x,y is O(H_x,H_y)-1: remove the column y from row x and x from row y, which removes one instance of the same output on both sides. A counterexample at n=19 therefore has O<=9 for every distinct pair.
 
-**Result.** In any such counterexample the mixed histograms must admit a representative among 180,054 explicitly reproducible support arrays. In particular mixed-rank costs M=319 and M=321 are impossible. The star histogram entry on every A row is at most 6, and at most one A row has star entry 6. The rank-zero equality-partition method below closes the tightest mixed-rank slices without enumerating the full A-by-A multiplication tables. At the first checkpoint M=318 and smaller remained unresolved; [the subsequent shared-deficit result](shared-deficit-order19-agent9.md) completely excludes M=318 as well.
+**Result.** In any such counterexample the mixed histograms must admit a representative among 180,054 explicitly reproducible support arrays. In particular mixed-rank costs M=319 and M=321 are impossible. The star histogram entry on every A row is at most 6, and at most one A row has star entry 6. The rank-zero equality-partition method below closes the tightest mixed-rank slices without enumerating the full A-by-A multiplication tables. At the first checkpoint M=318 and smaller remained unresolved; [the subsequent shared-deficit result](shared-deficit-order19-agent9.md) completely excludes M=317 and M=318 as well.
 
 ## 1. Mixed supports and rank budget
 
@@ -90,4 +90,4 @@ The first program enumerates e_0 independently and e_1<=...<=e_7, with Q<=28 and
 
 [RankZero19-agent9.lean](RankZero19-agent9.lean) compiles under Lean 4.36.0-rc2 with kernel decision procedures for slot arithmetic and elementary inequality lemmas. It does NOT formalize the support enumeration, C++ searches, or full exclusion theorem.
 
-Next: the S=3 extension is complete in the linked shared-deficit proof; proceed to S>=4 and explore a direct packing obstruction for looser profiles. This checkpoint does not change the global collapse minimum interval [19,25].
+Next: the S=3,4 extensions are complete in the linked shared-deficit proof; proceed to S>=5 and explore a direct packing obstruction for looser profiles. This checkpoint does not change the global collapse minimum interval [19,25].
