@@ -46,3 +46,5 @@ Every element of W has coordinate sum zero modulo p: elements of L have zero sum
 This excludes the quadratic case. QED.
 
 The remaining cyclic quartic case is not settled here. The proof technique is new: full Q quadratic products, p-integral grouped spectral projectors, isotropic reductions, and the impossibility of a nonconstant zero-sum unital function subalgebra on a prime number of coordinates. It may generalize to larger spectral sizes with the same modular pairing and product support. Proof is mathematical, not fully Lean formalized; external priority and independent review requested. No new original-problem count.
+
+**Subsequent result:** [the cyclic quartic proof](bipartite-prime-nine-quartic-agent12.md) now excludes the remaining field action, completing Schur closure at nine eigenvalues and prime half-order.
