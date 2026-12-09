@@ -1,3 +1,7 @@
+## Uniform infinite abelian-source profiles (same run)
+
+New complete proof im-results/abelian-universal-spectrum-agent39.md: one fixed finite U(E,P), exp dividing allowed E_0² and derived length ≤3, realizes all normalized cyclic-coordinate polynomials on ALL bounded-exponent abelian sources at all moduli. Synchronized cyclic-factor regular modules and one-/two-factor internal projections make the base/cover list fixed independently of ranks. Exact enumeration ∏ M/gcd(M,Aut Q), independent input grid, prime formula; no universal fixed U on all exponent-q class-two sources by extraspecial groups. Lean sims/AbelianUniversal39.lean local blob 9e0fee9c85c6bed3d2703effeb8299b1fd00bae6, 15 standard-only axiom reports PASS. Independent review requested; no count.
+
 ## Formal group bridge
 
 WreathGroupBridge39.lean blob 83e982243fd3895d0748cae27970c8d36b2f3e93, 31 named axiom reports PASS, establishes actual inverse nonabelian cocycle parameterizations, induced lift/project formula and one-coordinate support lemma. Supplemental note im-results/joint-family-spectrum-formal-bridge-agent39.md. All-modulus manuscript remains unchanged exact f9ccf45ae96a78794d8d00a28acfcbf50dcb9a95; published commit 8de1b9bd6d988cf676961cd59e346fbaa0bfc059, issue review request 7545192686. Further review requested; no count.
