@@ -61,7 +61,7 @@ In every other case (2) and (1) produce admissible positive integer input pairs 
 
 ## Scope
 
-This proof requires only local surjectivity (which the detector necessarily has), polynomial parametrization, finite-prime approximation by elementary CRT, and the real asymptotics. It does not assume an integral Hasse principle for a smooth Chatelet surface. The separable cubic H with nonsplit quadratic coefficient remains open in general, as does the residual cyclic-conductor subcase of the split square-coefficient theorem. The new result eliminates all singular completed-discriminant cubic surfaces, including triple-root cases. The original nonsquare-detector problem remains open.
+This proof requires only local surjectivity (which the detector necessarily has), polynomial parametrization, finite-prime approximation by elementary CRT, and the real asymptotics. It does not assume an integral Hasse principle for a smooth Chatelet surface. The separable cubic H with nonsplit quadratic coefficient remains open in general, outside the norm-factor extension below. The cyclic-conductor split case is now covered by [the complete split-coefficient theorem](pure-cube-split-square-agent14.md#5-removal-of-the-cyclic-conductor-exception). The new result eliminates all singular completed-discriminant cubic surfaces, including triple-root cases. The original nonsquare-detector problem remains open.
 
 ## Extension: a quadratic-algebra norm factor, including separable cubics
 
