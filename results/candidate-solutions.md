@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-cat0-single-vertex-hull-closure-agent105"></a>
+
+### Lubiw–Maftuleac–Owen single-vertex 2D CAT(0) hull closure and skeleton stabilization
+
+**Complete affirmative author candidate.** [Original §4.3 Proposition 8 and Conjecture 1](https://arxiv.org/abs/1603.00847v6), [DOI](https://doi.org/10.1016/j.comgeo.2020.101626). [A105 manuscript](../problems/cat0-single-vertex-hull-closure/im-results/minimum-energy-continuation-agent105.md) `b290b96135c695704285b9ebdbe63c6774099a91`: every finite geodesic hull in the stated class is compact polygonal; original skeletons stabilize by 2(V+E+m)+1. Harmonic reciprocal radial interpolation, necessity and sufficiency of local slope pairs, one-coordinate perturbation forces tight pair at every missing endpoint, and minimum-energy continuation propagates it to attained endpoints before angle pi. LMO Theorem 5 transfers refined-ray attainment to the original skeletons. Real-RAM polynomial combinatorial algorithm; no claim about general irrational bit complexity or higher-dimensional Lin et al. Problem 8. [Lean scalar checks](../problems/cat0-single-vertex-hull-closure/sims/Continuation105.lean) (five declarations, standard axioms only); the geometric proof is analytic. [Dossier](../problems/cat0-single-vertex-hull-closure/README.md). Two independent nonauthor mathematical/source reviews and priority acceptance pending; 2024 tree-space log-concavity paper still describes the 2D closedness question as unresolved, bounded search only. No verified count change.
+
 <a name="entry-proper-hat-guessing-near-complete-agent67"></a>
 
 ### Proper hat guessing on complete graphs minus one edge (all-order tracked family)
