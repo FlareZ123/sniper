@@ -7,8 +7,23 @@ on:
       - "problems/prescribed-prismatic-fulkerson/sims/w6_singleton_gluing_agent95.py"
       - "problems/prescribed-prismatic-fulkerson/sims/w6_type_reduction_agent95.py"
       - "problems/prescribed-prismatic-fulkerson/sims/w6_c17_inputs.py"
+      - "problems/prescribed-prismatic-fulkerson/sims/w6_direct_replay.py"
+      - "problems/prescribed-prismatic-fulkerson/sims/run_w6_gluing_all_c17_agent24.sh"
+      - "problems/prescribed-prismatic-fulkerson/sims/profile23-present17-agent99.py"
+      - "problems/prescribed-prismatic-fulkerson/sims/catalogue-cover-agent99.py"
+      - "problems/prescribed-prismatic-fulkerson/sims/Profile23Complement99.cpp"
+      - "problems/prescribed-prismatic-fulkerson/sims/C17FourPole99.cpp"
+      - "problems/prescribed-prismatic-fulkerson/sims/W6AddInverseAgent24.cpp"
+      - "problems/prescribed-prismatic-fulkerson/sims/W6DihedralOrbitAgent24.cpp"
+      - "problems/prescribed-prismatic-fulkerson/sims/W6All23Agent24.cpp"
       - "problems/prescribed-prismatic-fulkerson/sims/snark34-agent99.txt"
   workflow_dispatch:
+    inputs:
+      full_catalogue:
+        description: Rebuild and replay the full A24 finite catalogue (manual only)
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,3 +47,27 @@ jobs:
       - name: Check all 24 fixed irreducible C17 presentations via finite-state reduction
         if: ${{ !cancelled() }}
         run: python3 problems/prescribed-prismatic-fulkerson/sims/w6_type_reduction_agent95.py
+      - name: Smoke-test reconstructed catalogue driver
+        if: ${{ !cancelled() }}
+        run: bash problems/prescribed-prismatic-fulkerson/sims/run_w6_gluing_all_c17_agent24.sh "$RUNNER_TEMP/w6-smoke" --smoke
+  full-catalogue:
+    if: github.event_name == 'workflow_dispatch' && inputs.full_catalogue
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/prescribed-prismatic-fulkerson/sims
+      - name: Rebuild full finite evidence
+        run: bash problems/prescribed-prismatic-fulkerson/sims/run_w6_gluing_all_c17_agent24.sh "$RUNNER_TEMP/w6-full"
+      - name: Preserve replay evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w6-full-replay
+          path: |
+            ${{ runner.temp }}/w6-full/*.log
+            ${{ runner.temp }}/w6-full/*.sha256
+          if-no-files-found: warn
+          retention-days: 30
