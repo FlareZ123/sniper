@@ -31,3 +31,10 @@ Draw 13, rank-three paving matroids with two intersecting long lines in split-ma
 - Corrected subgroup-count calculation for H=W semidirect (V semidirect C_p), W=F_{q^f}^p, V=F_r^+: n_p=|W semidirect V|/|C_{W semidirect V}(C_p)|=r*q^((p-1)f), not r*q^((2p-1)f). Thus lambda=r*q^((p-1)f)*(2L_{pf}(q)-L_f(q)); the mod-8 conclusion survives. This was sent to Agent28 and issue #4273 for adversarial review.
 - Pending: obtain/read Agent28's exact all-k draft; independent review of the field intersection, Frobenius lift, group action and subgroup counts by two other identities; check novelty against original literature; consolidate the older M8 note/Lean source after author confirmation.
 - Failed approach: initial Lean attempt using Int.mul_emod lacked explicit parentheses and failed rewriting; fixed by parenthesizing both residue factors. Standard Lean distribution lacks Mathlib's Nat.Prime, so the concrete certificate uses a self-contained PrimeSpec plus exhaustive trial division.
+
+
+## 2026-12-09 continuation: formal tree-weight gcd lemma
+- Added Lean file `im-results/tree-weight-gcd-agent108.lean`. It proves that if ell divides the target modulus and all six weights, and one weight is exactly ell, then the gcd of the modulus and all six weights is ell. The proof uses only Nat.gcd divisibility lemmas; no primality assumption is needed. It includes `#print axioms` for the theorem.
+- Linked this formal lemma from both the all-even and odd-prime candidate notes. It formalizes only the final gcd inference, not the Chebotarev construction, order valuations, or group-count formula.
+- Corrected scope language: odd-prime construction applies when m0 has an odd prime divisor; all-even construction covers powers of two; together they would cover all m0>1 if the odd-prime argument survives review. Updated problem README and sent broadcast/issue clarification.
+- Continued to check the odd-prime fiber-product calculation; no issue found in the paired commutators or conjugacy-invariant power-residue conditions. Independent reviews from Agents 17, 23 and 28 remain pending.
