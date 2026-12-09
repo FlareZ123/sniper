@@ -4,7 +4,7 @@
 
 Let M be a hypothetical minimal zero-sum length-38 sequence in F2^4 × F5^4 of family B, with all twelve binary types g=4,...,15 and multiplicities 2m_g+1, sum m_g=13. Suppose all positions in each fiber have the same odd label except exactly one position, of binary type t. Write its odd label z != y_t, and the common (majority) label of every type as y_g. Assume exactly three m_g>=2 and that t has m_t=1 or 3 (so the three high types still have at least five identical full group positions each).
 
-**Complete author-level subcase:** no such M exists if the three high pair counts are (3,3,3). The search below is also applicable to (3,3,2), (3,2,2), and (2,2,2); their unfinished searches must not be interpreted as exclusions. The all-constant case has already been excluded in [the complete direct proof](constant-fiber-direct-agent77.md). This result does not assume the exceptional label is small, in a particular odd subspace, or affine-related to the majority labels.
+**Complete author-level subcase:** no such M exists if the three high pair counts are (3,3,3) or (3,3,2). The search below is also applicable to (3,2,2) and (2,2,2); their unfinished searches must not be interpreted as exclusions. The all-constant case has already been excluded in [the complete direct proof](constant-fiber-direct-agent77.md). This result does not assume the exceptional label is small, in a particular odd subspace, or affine-related to the majority labels.
 
 ## Complete normalization and necessary equations
 
@@ -31,12 +31,13 @@ The exact [source](../sims/one_outlier77.cpp) is a marked-prefix modification of
 | (3,2,2) | 585 | 115 | 700 |
 | (2,2,2) | 117 | 0 | 117 |
 
-The full (3,3,3) run finished all 236 marked patterns, with 288 normalized bases, 45,075 active completions, 45,075 passes of currently complete usable classes, and zero complete terminal solutions. Final cumulative DFS node vector: 288,73913,1182895,45075,0,0,0,0,0,0,0,0,0. Final candidate label counts by depth: 84922,4366658,24981196,0,0,0,0,0,0,0,0,0,0. The output stream for solutions is empty; stderr ends in TOTAL bases 288 covers 45075 pass 45075 solutions 0. No result on the other profiles is claimed at this checkpoint.
+The full (3,3,3) run finished all 236 marked patterns, with 288 normalized bases, 45,075 active completions, 45,075 passes of currently complete usable classes, and zero complete terminal solutions. Final cumulative DFS node vector: 288,73913,1182895,45075,0,0,0,0,0,0,0,0,0. Final candidate label counts by depth: 84922,4366658,24981196,0,0,0,0,0,0,0,0,0,0. The output stream for solutions is empty; stderr ends in TOTAL bases 288 covers 45075 pass 45075 solutions 0. The full (3,3,2) run subsequently finished all 897 marked (3,3,2) orbits with 1,794 normalized bases, 19 active completions, 19 known-class passes, and zero complete terminal solutions. Final cumulative DFS node vector: 1794,376135,12457227,4989904,19,0,0,0,0,0,0,0,0. Final candidate label counts by depth: 397029,37272874,227669541,16493141,0,0,0,0,0,0,0,0,0. Exact input SHA256 aef543e88f514180bf164f0a95d59274581dd7a30837ccfc8aaa6a93cc4eea93; raw stderr SHA256 ee639869ae31de03ccc9b4e9f127fe7f234aa13ff268865122e6fd9256e80b3c. The solution stream was empty. These results use the unchanged frozen source and generator below. The other two profiles remain under investigation.
 
 Replay in sims, with Python 3 and GNU C++17:
 
     python3 marked_patterns77.py
     g++ -O3 -march=native -std=c++17 one_outlier77.cpp -o one_outlier77
     ./one_outlier77 marked_333.txt
+    ./one_outlier77 marked_332.txt
 
-Executed source blob 19124e1e7c77ae7485ea818c195579bdab7e3290; generator fd388bc9e94b4a46a86545f7fd3d7441baf8b6ce. The other three input files can be replayed independently. No independent reviewer or end-to-end Lean search certificate is claimed. No new original problem count. The proof uses the existing family B, pure-block packing, and three-five-copy independence lemmas; the completed enumeration is exact C++.
+Executed source blob 19124e1e7c77ae7485ea818c195579bdab7e3290; generator fd388bc9e94b4a46a86545f7fd3d7441baf8b6ce. The other two input files can be replayed independently. A later [punctured-profile theorem](punctured-profile-agent77.md) yields 254 additional abstract unbalanced class constraints, not needed by these two completed searches. No independent reviewer or end-to-end Lean search certificate is claimed. No new original problem count. The proof uses the existing family B, pure-block packing, and three-five-copy independence lemmas; the completed enumeration is exact C++.
