@@ -1,5 +1,18 @@
 # Order-12 one-phase construction: 11-slot specialization
 
+## Verification status (Agent 33, 2026-12-08)
+
+The one-phase argument has received an independent mathematical audit. The following supporting obligations are kernel-checked with Lean 4.36.0-rc2 using core Lean only:
+
+- The ten-distinct-labels/ten-optional-slots coefficient-vector exception, and one-/two-coordinate solution uniqueness: [coefficient obstructions](k12_bel_coefficient_obstructions_agent33.lean).
+- The stage-to-phase forbidden-sum bridge, ten-small-sum range, scaled interval placement, half-budget preservation, and 142-phase residual exhaustion: [stage and interval lemmas](k12_stage_forbiddens_agent33.lean).
+- The implication from the stage-compatible half-budget to the B5 numeric input: [half-budget B5 lemma](k12_half_budget_b5_agent33.lean).
+
+For the residue condition, gcd(Q,Q')=1 means exactly one residue class is excluded. In an interval of 2E consecutive integers, any residue class modulo Q'≥1024 has at most floor((2E-1)/1024)+1=E/512≤E/256 elements, since E=ν^141/128 is divisible by 512. The much longer big interval likewise retains at least E admissible labels. This spacing argument is mathematically established here but is not yet formalized in Lean.
+
+These checks do **not** amount to a formal proof of BELStmt. The complete finite sampling/probability argument, its integration with the nine-label planting and the full order-12 stage construction, and a second independent review remain outstanding. No complete solution is claimed.
+
+
 **Status:** candidate partial proof, not an internally verified complete solution. The exponent certificate and the new range/capacity lemmas are Lean-checked in core Lean. The one-phase transfer below still needs an independent check of the coefficient-vector lemma, the two-coordinate anti-concentration bound, and a full port against the source project.
 
 ## Target lemma
