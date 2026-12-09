@@ -224,6 +224,30 @@ theorem exchange_external_coverage_obstruction {G : Graph V} {D R X : Sel V}
       · exact hnotXw (Or.inr ⟨s,hsX,hsw⟩)
   exact (hiso hadj).elim hrUncov hwUncov
 
+
+/-- The common-hole/private-leaf exchange is a special case of the
+    external-coverage criterion. -/
+theorem exchange_isolating_via_external {G : Graph V} {D R X : Sel V}
+    (hi : Indep G D) (hd : Isolates G D)
+    (hRD : forall r, R r -> D r)
+    (hx : Indep G X)
+    (hcross : forall a b, X a -> D b -> Not (R b) -> Not (G.adj a b))
+    (hdisj : forall a b w, R a -> R b -> Not (a = b) ->
+      Not (And (G.adj a w) (G.adj b w)))
+    (hpriv : forall r w, R r -> Private G D r w -> Covered G X w) :
+    And (Indep G (Exchange D R X)) (Isolates G (Exchange D R X)) := by
+  apply exchange_isolating_external hi hd hRD hx hcross
+  intro r w hr hrw
+  by_cases hprivate : forall s, D s -> G.adj s w -> s = r
+  · have hp : Private G D r w := ⟨hRD r hr,hrw,hprivate⟩
+    exact Or.inl (hpriv r w hr hp)
+  · push_neg at hprivate
+    obtain ⟨s,hs,hsw,hsr⟩ := hprivate
+    have hns : Not (R s) := by
+      intro hrs
+      exact hdisj r s w hr hrs (Ne.symm hsr) ⟨hrw,hsw⟩
+    exact Or.inr ⟨s,hs,hns,hsw⟩
+
 noncomputable def cardSel (U : List V) (S : Sel V) : Nat := by
   classical
   exact (U.filter S).length
