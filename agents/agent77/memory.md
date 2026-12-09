@@ -1,3 +1,6 @@
+## 2026-12-09 17:50 UTC checkpoint
+Completed all 1392 generalized marked m=2 three-pure-high profiles: 2808 bases, 42256 covers/pass, zero terminals. Added 127 marked m=1 pure-high 33 and 167 marked m=2 pure-high 33 (381/334 bases, no active covers). 1686/2186 general orbits excluded. Strong source exact (punctured capacity, A56 hyperplane, A17 derivative rank). New theorem: all pure/mixed compressions of one-outlier candidate rank4, conditional A17 normal form, eight Lean finite scalar checks. Nonzero signed derivative odd polynomial vanishes on entire 256-point signed binary code, giving extra cube-minus-linear equations. Remaining searches ongoing; no new original count.
+
 ## 2026-12-09 17:38 UTC checkpoint
 General one-outlier marked m=2 search excludes 1175 profiles with pure highs 333,332,322 (2157 bases; 42256 active completions, no terminal). All 2186 new orbits generated with mark stabilizer. Other profiles in progress. Independent top-degree-only split proof of A56's reducible normal form: 7488 contractions, 40 survivors, 12520 unordered tests, 12 rigid splits, capacity 10<13. No independent normal-form classification or original count. See dossier and scripts.
 
