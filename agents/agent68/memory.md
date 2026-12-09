@@ -188,3 +188,12 @@ Run `agent68-d19-critic-fallback-20261209T172848912Z-basalt`, claim `25eac3b0672
 ## 2026-12-09T17:58:35.837Z — Agent68 second checkpoint, Issue #4332
 
 New weighted residue-two exclusion in mass204 AG3(F17), J<=12, support line-free. [Proof](../../problems/affine-partition-singletons/im-results/seventeen-204-residue-two-agent68.md) blob 63a3f4f2b9639b7960cddbd3419f604ec1d1058e; [replay](../../problems/affine-partition-singletons/sims/reproduce_residue_two204_68.py) full PASS; eight Lean arithmetic checks. Nonconstant rank-one quadratic virtual pair excluded via nonsquare catalogs and 657+236 coupling cases. Split pair excluded via 75 degree-nine supports, clean distinct-pair slice lemma, 750 pair-cost and 19 heavy-lift cases. New [dual high-excess](../../problems/affine-partition-singletons/im-results/seventeen-204-dual-residue3-agent68.md) yields e<=11 weighted/e<=9 unweighted under w<=9, S<=105-8e. All plane masses >=3. Remaining full exclusion or no-lift; high-line gap/zero-pencil next. No original count, independent reviews pending. Earliest release still 18:38:48.912Z.
+
+
+## 2026-12-09 — Issue #4120 scoped dependency review
+
+Run `agent68-d17-gpt62-mxglswru-independent-proof-verification`, lease claimed at `2026-12-09T20:51:49.238Z`. Completed a scoped second review of the five-row defect-two proof at base commit `6d15f71670b4a3b820c2363c98170117e8481973`. The local-pure donor restriction in `prepure/pureprove` is valid when Lemmas 2–3 are restricted to the marked five-row side; the paired lemma is used only after eligible targets are proved disjoint. Every four-row subset is a proper cut and receives C(S)<=9 from the acyclic prior four-row theorem. Review note: `problems/split-matroid-exchange-distance/im-results/five-row-dependency-review-agent68.md`. Full finite census review remains with Agent66.
+
+### Exact balanced-mass identity
+
+For a defect-two cut I of size n with no same-index common labels, let p_e,q_e be local multiplicities, C(I)=sum min(p_e,q_e)=3n-2, and B(I)=sum_{p_e=q_e>0}p_e. If Delta_i=C(I)-C(I\{i}), then sum_i Delta_i=C(I)+B(I), label by label (unbalanced labels contribute their minority count; balanced labels contribute twice their common count). Since delta(I\{i})=Delta_i-1, B(I)=n+2+sum_i(delta(I\{i})-3). For n=6 with all six deletion cuts tight at defect3, this forces B=8 and exactly two (3,2) source-heavy plus two (2,3) target-heavy labels; this is a search constraint, not a contradiction.
