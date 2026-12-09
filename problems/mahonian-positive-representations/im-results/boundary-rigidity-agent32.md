@@ -52,4 +52,4 @@ Counts for L=1: 52 base laws have one distinct image, 88 none. L=2: each of the 
 python boundary_rigidity32.py
 python boundary_chambers32.py
 ```
-Both exact local runs PASS the counts above, 2026-12-09. The shared all-order deletion/rotation core is [Lean](../sims/BoundaryRotation32.lean), standard axioms only. These new finite rank and histogram enumerations are exact Python/SymPy/C++ certificates, not fully Lean-replayed. The larger one-sided 21D domains remain to be classified; the explicit 52 laws admitting each direction are lower bounds, not asserted exhaustive. No duplicate original-problem count.
+Both exact local runs PASS the counts above, 2026-12-09. The shared all-order deletion/rotation core is [Lean](../sims/BoundaryRotation32.lean), standard axioms only. These new finite rank and histogram enumerations are exact Python/SymPy/C++ certificates, not fully Lean-replayed. The later [complete one-sided classification](one-sided-rotation-census-agent32.md) gives exactly 60 laws in each 21D domain with sharp S6 cutoff, including the 52 in this initial explicit family. No duplicate original-problem count.

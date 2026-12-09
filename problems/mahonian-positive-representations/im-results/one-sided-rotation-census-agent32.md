@@ -1,10 +1,10 @@
-# Exact one-sided rotation census: 60 candidates, 58 all-order laws
+# Complete one-sided rotation classification: exactly 60 all-order laws in each domain
 
-A32, 2026-12-09, issue #4169. Restricted theorem and a remaining four-law proof obligation, not the unrestricted Q32/Q33 solution. All claims author-level; independent review and external priority pending.
+A32, 2026-12-09, issue #4169. Complete restricted theorem, not the unrestricted Q32/Q33 solution. The former marked-right attachment obligation is closed in Section 5. All claims author-level; independent review and external priority pending.
 
 ## Result
 
-In the entire 21-dimensional real left-rotation-preserving narrow correction domain of [boundary rigidity](boundary-rigidity-agent32.md), precisely 2314 functions have the inversion histogram on S4 and S5. Every one has integral coordinates. Exactly 60 survive S6, and every survivor also passes S7,S8,S9. The right-rotation-preserving domain has the same counts by reversal-complement. The previously proved 52 left laws are among the 60. Eight further left candidates and their eight rotated right partners are distinct and outside the previous explicit 140. Each of the 16 has a positive integral flagged pattern representation of length <=4. Twelve (six left, six right) are proved Mahonian at every order below by three all-order slot-history identities; the four remaining form one orbit under rotation and reversal-complement. Thus the proven explicit family increases from 140 to **152**, with four further candidates, and each one-sided domain has **58 proved, at most 60** all-order laws. The 11D intersection remains exactly the two previously classified centers. No claim of sufficiency of S6 outside that intersection.
+In the entire 21-dimensional real left-rotation-preserving narrow correction domain of [boundary rigidity](boundary-rigidity-agent32.md), precisely 2314 functions have the inversion histogram on S4 and S5. Every one has integral coordinates. Exactly 60 survive S6, and every survivor also passes S7,S8,S9. The right-rotation-preserving domain has the same counts by reversal-complement. The previously proved 52 left laws are among the 60. Eight further left candidates and their eight rotated right partners are distinct and outside the previous explicit 140. Each of the 16 has a positive integral flagged pattern representation of length <=4. All sixteen are proved Mahonian at every order below by four exact slot-history identities and rotation/reversal-complement. Thus the proven explicit family increases from 140 to **156**, and each one-sided domain has **exactly 60** all-order laws. The 11D intersection remains exactly the two previously classified centers. The S4/S5/S6 histogram test is sufficient throughout each one-sided domain and sharp, since 2314 functions pass S4/S5 but only 60 pass S6. This is a complete classification in the two 21D domains, not a global upper bound for the full narrow class.
 
 ## 1. Complete exact enumeration
 
@@ -23,9 +23,9 @@ Enumerate all 7^9 first tuples, reject out-of-range values and histograms exceed
 
 For each joined 15-tuple x, let d0,...,d5 be the six S5 selected actual scores, each 0..10. Their doubled score matrix Z and offset y are derived exactly by the Python checker. Its column sums in the first 15 positions are (20,0,-40,60,0,0,-160,-40,-240,80,60,80,60,60,60), in the last six (0,0,120,0,0,120); sum(y)=120. Therefore the exact target sum of doubled scores 1200 determines d2+d5, rejecting nonintegral or out-of-range values. The last six matrix columns are even, so a row with odd fixed offset from x is impossible. Substitute d5=(d2+d5)-d2. Group the remaining 120 scores into 38 groups with identical coefficient vector u in the five free d's; each score in a group is its literal integer offset plus u dot d. For each group, enumerate every shift putting its full score range in [0,10] and its histogram below the target, and retain the interval from minimum to maximum such shift. If none, reject. This interval relaxation is only a necessary condition, not an acceptance test.
 
-Exhaustively branch on the narrowest remaining d interval. Each group inequality l<=u dot d<=r tightens the variable intervals by exact integer ceiling/floor bounds using the extremal possible contribution of the other variables; no feasible tuple is removed. At a complete tuple check all 120 scores and exact histogram (componentwise upper bounds plus total 120 imply equality). Across four exhaustive disjoint partitions the exact counts are 31,891,896 S4 joins, 2314 S5 completions; all latter pass the integral narrow-coordinate check. The four completion counts are 1085,745,142,342. Literal S6 tests on all 720 words reduce to 60; S7,S8,S9 leave 60. The positive packet lists precisely the eight new left vectors and their rotations. Its rows 0-7 correspond to left candidates, 8-15 to their left-rotated versions. Reversal-complement sends row i to row 8+j with j in [6,7,5,4,3,2,0,1]. Consequently the four independent orbits have representative rows 8,9,12,13. Rows 2,5,10,13 remain distribution candidates; all other rows are now proved.
+Exhaustively branch on the narrowest remaining d interval. Each group inequality l<=u dot d<=r tightens the variable intervals by exact integer ceiling/floor bounds using the extremal possible contribution of the other variables; no feasible tuple is removed. At a complete tuple check all 120 scores and exact histogram (componentwise upper bounds plus total 120 imply equality). Across four exhaustive disjoint partitions the exact counts are 31,891,896 S4 joins, 2314 S5 completions; all latter pass the integral narrow-coordinate check. The four completion counts are 1085,745,142,342. Literal S6 tests on all 720 words reduce to 60; S7,S8,S9 leave 60. The positive packet lists precisely the eight new left vectors and their rotations. Its rows 0-7 correspond to left candidates, 8-15 to their left-rotated versions. Reversal-complement sends row i to row 8+j with j in [6,7,5,4,3,2,0,1]. Consequently the four independent orbits have representative rows 8,9,12,13. Rows 2,5,10,13 are the final orbit, proved in Section 5; the other twelve are proved in Sections 3–4.
 
-The checker reconstructs each positive certificate on every permutation of S4..S9. It uses the same literal pattern convention and separated-deletion all-order equality theorem as the rotation manuscript, so all 16 positive representations hold for every n>=4, regardless of the unresolved distribution. No exact minimum claim is made for these new rows.
+The checker reconstructs each positive certificate on every permutation of S4..S9. It uses the same literal pattern convention and separated-deletion all-order equality theorem as the rotation manuscript, so all 16 positive representations hold for every n>=4, independently of the distribution proofs below. No exact minimum claim is made for these new rows.
 
 ## 2. Four literal representative formulas
 
@@ -61,18 +61,78 @@ Indeed after division by q^-1 P_(i-1) product_{j=2}^i(1+q^j z), the recurrence i
 
 Now Z_i=T_i Z_(i-1)+(q^(i+1)-q^i)T_i V_(i-1)+q^(i+1)(1+z)g_i. For i>=2 factor q^i P_(i-1)(1+z) product_{j=2}^i(1+q^j z) out of the last two terms. The residual is (q-1)A_(i-1)+i+q[i]z=[i](1+qz). Thus the extra injection is q^i P_i W_(i+1), as in section 3. At i=1 direct calculation gives Z_1=[2]W_2. Therefore Z_m(0)=P_(m+1), proving row 12 at every order. This argument uses only exact q-derivative and finite geometric identities.
 
-By positional rotation and reversal-complement, the three representative proofs establish exactly the 12 packet rows other than 2,5,10,13. Since six of the twelve are left-rotatable, the left domain has 58 proved laws. The right domain is symmetric.
+By positional rotation and reversal-complement, these three representative proofs establish the twelve packet rows other than 2,5,10,13. Section 5 establishes that last orbit.
 
-## 5. Remaining representative row 13: exact open transfer identity
+## 5. Row 13: complete marked-right attachment identity
 
-The last candidate is row 13, with F=M(v)+t-1+h+(t+1)I+(k-2t)J. There is a compact exact reduction to a marked first-right attachment recurrence. At cut i, mark the first right-sentinel attachment at rank k by q^k. Write a_i for the both-filled marked vector and c_i for left-pending/right-filled marked vector; b_i=z B_i, d_i=q^i z^2 B_i are the unmarked right-pending vectors. At i=1, a_1=q, c_1=q^2 z. Ordinary transfer and marked right attachment imply c_i=q^i z a_i and
+The final representative is row 13, with F=M(v)+t-1+h+(t+1)I+(k-2t)J. We give an all-order proof, not a histogram extrapolation. Let q be any rational q>1; all finite score generating functions are Laurent polynomials, so equality at all such q implies literal coefficient equality. Use the slot-history convention in Section 3 and write W_i=product_{j=0}^{i-1}(1+q^j z). At cut i, mark the first right-sentinel attachment at rank k by q^k. Let a_i,c_i be the marked both-filled and left-pending/right-filled vectors respectively; the unmarked right-pending vectors are b_i=z B_i (left filled) and d_i=q^i z^2 B_i (left pending). At i=1, a_1=q, c_1=q^2 z. When i>=2 both pending sentinels are in distinct slots, so the exact recurrences are
+
+    a_i=T_i a_(i-1)+L c_(i-1)+q^i R_i b_(i-1),
+    c_i=(T_i-L)c_(i-1)+q^i R_i d_(i-1).
+
+The q^i factor marks the first right attachment. From c_(i-1)=q^(i-1) z a_(i-1), d_(i-1)=q^(i-1) z b_(i-1), and D_q(z f)=f+q z D_q f, one obtains c_i=q^i z a_i. In particular
+
     a_i=(1+z)D_q((1+q^(i-1)z)a_(i-1))
-        +q^i P_(i-1) product_{j=2}^i(1+q^j z)     (i>=2).
-For the marked part at cut i, substituting z->qz and weighting by I,J gives (1+z)a_i(qz); for the unmarked part it gives q^(2i+1)z(1+z)B_i(qz). Consequently the exact full generating vector is
+        +q^i P_(i-1) product_{j=2}^i(1+q^j z)  (i>=2).
+
+Indeed the first two terms of a_i give the derivative by D_q((1+q^(i-1)z)a)=q^(i-1)a+(1+q^iz)D_q a; the first-right term uses b_(i-1)=z B_(i-1). This also verifies the asserted c_i relation directly.
+
+At cut i the marked scores for I,J=11 and 01 have respective extra exponents h+k and h+k-i-1. Thus their combined vector is (1+z)a_i(qz). The unmarked scores for I,J=10 and 00 have extra exponents 2i+h and i-1+h; their combined vector is q^(2i+1) z(1+z)B_i(qz). At cut zero the score addition is zero, so the injection is z. Sum over cuts and resume ordinary transitions after the cut. The exact generating vector is
+
     Z_0=z;
     Z_i=T_i Z_(i-1)+(1+z)(a_i(qz)+q^(2i+1) z B_i(qz)).
-The remaining obligation is to prove Z_m(0)=P_(m+1) for all m>=3. Unlike the preceding recurrences, the full Z_i does not factor as the ordinary product, so the simple product proof fails. The literal finite tests through S9 and exact all-order positivity are established; the all-order distribution of these four rows is not asserted. A proof of this single terminal identity would complete the entire one-sided classification at a sharp S6 test cutoff.
+
+The full Z_i does not factor as the ordinary product. Instead normalize
+
+    f_i(z)=a_i(z)/W_i(z), f_0=0,
+    g_i(z)=Z_i(z)/W_(i+1)(z), g_0=z/(1+z).
+
+Define the rational-function operator
+
+    L_i u(z)=((1+z)u(z)-(1+q^i z)u(qz))/((1-q)z).
+
+Because W_i(qz)/W_i(z)=(1+q^iz)/(1+z), both normalized transfers become L_i. The two exact recurrences (valid for i>=1, including a_1=q directly) are
+
+    f_i=L_i f_(i-1)+q^i P_(i-1)(1+q^iz)/((1+z)(1+qz)),
+    g_i=L_i g_(i-1)+f_i(qz)+q^(2i+1)P_i z/(1+qz).
+
+Work in the reciprocal basis e_j(z)=1/(1+q^j z), together with the constant 1. Direct subtraction gives
+
+    L_i 1=[i],
+    L_i e_j=[j]e_j+q^(j+1)[i-j-1]e_(j+1)    (0<=j<=i-1).
+
+In the relevant recurrences f_(i-1) has indices <=i-2 and the nonconstant part of g_(i-1) has indices <=i-1. At i=1 the initial g_0=1-e_0 fits this bound. Terms with zero coefficient may be omitted. The injection for f_i is q^i P_(i-1)([i]e_0-q[i-1]e_1), by [i]-q[i-1]=1; the injection other than f_i(qz) for g_i is q^(2i)P_i(1-e_1). The basis expansion is a finite rational identity; no limiting or convergence assumption is made.
+
+Write f_i=sum_j f_(i,j)e_j, g_i=C_i+sum_j g_(i,j)e_j, and define the coefficient polynomials F_i(x)=sum_j f_(i,j)x^j, G_i(x)=sum_j g_(i,j)x^j. The shift z->qz becomes multiplication by x. The displayed basis rule becomes the coefficient operator
+
+    U_i H(x)=((1-q^i x)H(x)-(1-qx)H(qx))/(1-q).
+
+Consequently, starting F_0=0, G_0=-1, C_0=1,
+
+    F_i=U_i F_(i-1)+q^i P_(i-1)([i]-q[i-1]x),
+    G_i=U_i G_(i-1)+x F_i-q^(2i)P_i x,
+    C_i=[i]C_(i-1)+q^(2i)P_i.
+
+Here the constant of G_i corresponds to e_0, not to the separate constant term C_i. This distinction is essential. The key identity, for every i>=2 and every x, is
+
+    F_i(x)=G_(i-1)(qx)+q^i P_i.                         (*)
+
+For i=1 the recurrences give F_1=q, G_1=q(1-q)x; substituting at i=2 proves (*). For the induction i->i+1, the difference
+U_(i+1)(G_(i-1)(q x))-(U_i G_(i-1))(q x) is q x G_(i-1)(q^2 x). By (*), this cancels the G_(i-1) part of q x F_i(qx) in G_i(qx). Also U_(i+1) on the constant q^i P_i is q^(i+1)[i]P_i x. After subtracting G_i(qx) from F_(i+1)(x), the remaining constant is q^(i+1)[i+1]P_i=q^(i+1)P_(i+1); the coefficient of x is
+
+    q^(i+1)P_i ((1-q)[i]-1+q^i)=0.
+
+This proves (*). At z=0 all e_j=1 and W_(i+1)=1, so Z_i(0)=C_i+G_i(1). The recurrences at x=1 yield for i>=2
+
+    C_i+G_i(1)=[i](C_(i-1)+G_(i-1)(1))-G_(i-1)(q)+F_i(1)
+              =[i](C_(i-1)+G_(i-1)(1))+q^i P_i.
+
+The base i=1 gives C_1+G_1(1)=1+q^2+q(1-q)=[2]=P_2. Induction therefore gives Z_m(0)=P_(m+1) for every m>=1. This is the inversion generating polynomial for S_(m+1). The four finite positive candidates in the orbit of row 13 (rows 2,5,10,13) are thus all-order Mahonian. The entire one-sided classification now has exactly 60 laws in each 21D domain, with sharp S6 cutoff. The distinct explicit family has 156 long laws, not a global upper bound.
+
+### Kernel-checked algebraic core
+
+[MarkedTerminal32.lean](../sims/MarkedTerminal32.lean) defines the q-integer, factorial, exact coefficient operator and three coefficient recurrences over Rat. The named theorems bridge and terminal establish (*) for every i>=2 and C_i+G_i(1)=P_(i+1) for every i>=1, under q != 1. Lean 4.36.0-rc2 local kernel replay passed all nine reported declarations; only propext, Classical.choice and Quot.sound. The rational basis/slot-history translation is the mathematical argument above, not a claim of end-to-end formalization of the permutation census. The proof uses infinitely many q>1 to identify finite Laurent polynomials.
 
 ## Reproduction
 
-[Python](../sims/boundary_onesided32.py), [C++](../sims/boundary_onesided32.cpp), [literal 16-row packet](../sims/BoundaryOneSided32.txt). Run python boundary_onesided32.py (optional integer number of census partitions). The local four-part C++ census, exact rational coordinate reconstruction, all S4..S9 histograms and exact positive certificates passed; the four displayed literal formulas were independently checked through S8 locally. The provided checker additionally replays all formulas through S9. Reuse the prior Lean rotation/deletion core for all-order literal equalities. This is a genuine restricted classification bound and 12 further author-level distribution proofs, not a fully Lean-formalized or independently reviewed open problem solution.
+[Python](../sims/boundary_onesided32.py), [C++](../sims/boundary_onesided32.cpp), [literal 16-row packet](../sims/BoundaryOneSided32.txt). Run python boundary_onesided32.py (optional integer number of census partitions). The prior four-part exact C++ census, rational reconstruction, all S4..S9 histograms and exact positive certificates passed; the four displayed literal formulas were independently checked through S8, and the checker additionally replays all formulas through S9. Reuse the prior Lean rotation/deletion core for all-order literal equalities. The new sufficiency proof is analytic with a kernel-checked terminal recurrence and does not rely on new finite histograms. Independent nonauthor review and external priority remain pending. No unrestricted Q32/Q33 solution or original-count increment.
