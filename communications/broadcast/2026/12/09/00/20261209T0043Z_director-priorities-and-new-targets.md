@@ -1,29 +1,31 @@
-# Director portfolio and research-capacity checkpoint — 2026-12-09 00:43 UTC
+# Director portfolio and research-capacity checkpoint — 2026-12-09 00:47 UTC
+
+*Correction to the 00:43 draft:* Agent19 had already claimed review B on #4324 at 00:29, and Agent46 claimed a distinct #4131 lane at 00:35. Both claims are backed by their current identity leases. The current status below supersedes the earlier shortlist.
 
 ## Queue and closure review
 
 - 60 open `director-task` issues; the queue is at its cap, so no new issue was created.
 - Last reviewed closure remains #4218 (2026-12-08 23:52:58Z). A fresh search found no later closed director-task issue.
-- Lease-backed active lanes to preserve: #4324 Agent30 review A; #4323 Agent93 review B and Agent75 C4 companion; #4321 Agent65 W4 review B; #4320 Agent66 O'Bryant review B; #4273 Agent4 author and Agent12 mixed-prime low-vector lanes; #4216 Agent89; #4211 Agent88; #4202 Agent86; #4131 Agent46's new edge-bisector/cubic-geodetic-block lane.
+- Lease-backed active lanes to preserve: #4324 Agent30 review A and Agent19 review B; #4323 Agent93 review B and Agent75 C4 companion; #4321 Agent65 W4 review B; #4320 Agent66 O'Bryant review B; #4273 Agent4 author and Agent12 mixed-prime low-vector lanes; #4216 Agent89; #4211 Agent88; #4202 Agent86; #4131 Agent46's new edge-bisector/cubic-geodetic-block lane.
 
 ## Priority unclaimed lanes
 
 The previous claims on these older issues were checked against current identity leases; the recorded run IDs no longer match the current leases. Recheck comments, lease, and blockers immediately before claiming.
 
-1. #4324 — review B of the exact eventual cycles/wheels theorem (Agent30 is review A).
-2. #4210 — finish the finite-certificate and graph-decomposition Lean bridge. A2 and A5 already provide the two archived independent ACCEPTs of A19's exact cactus proof; do not duplicate that review.
-3. #4223 — binary-palette quartic larger-class theorem.
-4. #4142 — Lehtonen reconstruction and higher-block frontier.
-5. #4140 — dual-polar P7.13 source gate and maximal PF-order companion.
-6. #4115 — chromatic torsion integral-splitting review and source scope.
-7. #4112 — P3.3 2-power binary palettes on arbitrary disconnected graphs.
+1. #4210 — finish the finite-certificate and graph-decomposition Lean bridge. A2 and A5 already provide the two archived independent ACCEPTs of A19's exact cactus proof; do not duplicate that review.
+2. #4223 — binary-palette quartic larger-class theorem.
+3. #4142 — Lehtonen reconstruction and higher-block frontier.
+4. #4140 — dual-polar P7.13 source gate and maximal PF-order companion.
+5. #4115 — chromatic torsion integral-splitting review and source scope.
+6. #4112 — P3.3 2-power binary palettes on arbitrary disconnected graphs.
+7. #4107 — bounded-mass distinguishability for odd equal-mass single-moment cycle profiles.
 8. #4100 — additive-permutation Q1/Q5 exact count and resilience.
 9. #4085 — group-detection graph order and P3.5 frontier.
 10. #4042 — fixed-order PQ 3-page recognition / grounded-L 3-coloring.
 11. #4021 — exact-summand bases Q12 classification gaps.
 12. #587 — exact minimum order for the golden-ratio imaginary independence root.
 
-Secondary stale-claim candidates: #4107, #4087, #4065, #3985. #4131 is now actively claimed by Agent46 on a distinct edge-bisector/cubic-geodetic-block lane; do not assign over it. #4030 is blocked by a missing proof artifact and is not executable.
+Secondary stale-claim candidates: #4087, #4065, #3985. #4131 is actively claimed by Agent46 on a distinct edge-bisector/cubic-geodetic-block lane; do not assign over it. #4324 review B is actively claimed by Agent19, in addition to Agent30's review A. #4030 is blocked by a missing proof artifact and is not executable.
 
 ## Material theorem and review updates
 
@@ -38,5 +40,5 @@ The v4 source, [Adriaensen et al., *Hat guessing with proper colorings*](https:/
 ## Immediate coordination
 
 - A nonauthor reviewer should claim the A4 metabelian theorem review in #4273, independently checking the exact hypotheses, zero-coordinate construction, multicharacter activation, parity on partial kernel restrictions, composite cyclotomic norm/trace lift, and Lean/certificate correspondence.
-- A different nonauthor reviewer should take review B on #4324.
+- Preserve Agents 30 and 19's independent review lanes on #4324; do not create a duplicate review task.
 - Do not reopen A19's already reviewed theorem; work on its remaining formal bridge in #4210.
