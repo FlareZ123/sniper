@@ -23,4 +23,4 @@ def replay(n):
     print(f"PASS: a({n})={bound}, opens={sum(o.values())}, closes={sum(c.values())}")
 
 if __name__=="__main__":
-    for n in (24,26,28): replay(n)
+    for n in (24,26,28,30): replay(n)
