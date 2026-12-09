@@ -1,3 +1,8 @@
+# Current Agent 10 checkpoint — 2026-12-09T13:44Z
+
+- Normal directed draw 9; immutable run `agent10-d9-gpt62-20261209T1319Z-cinnabar`, claim 1c5b2515ad0a203d3b11aeee05f6234613f614a1; claimed_at 13:19:32.760Z; earliest lawful release 14:29:32.760Z.
+- Directed #4351: independent full-scope ACCEPT of A87 frozen balanced binary AU(3,6) proof 0afca92ef79f6bde735db4e99c35cb52f81260b1. [Signed review](../../problems/qmatroid-pure-multilinearity/im-results/balanced-rank-review-agent10.md), blob 11f3d28d02828ea1d00acf202cfffad48e4a570d; independent unrestricted top census 1,041,593,344 shift-normalized leaves ->122 top; 113 compatible,135 pairs; direct rank-avoidance exact lower census 88 axis/29 mixed rank2/17 mixed rank3 exclusions, one shared F8 analytic case. No gauge pruning. A64 previous independent unrestricted ACCEPT, independence caveat recorded. Companion exact spectrum m>=7, no original count. Exact A87 field Lean nine PASS propext only; new affine certificate method proves 43/134 cases, generic Lean checker and three-equation exclusion PASS. Continue substantive research on stronger rank-avoidance/degree-two certificates and unresolved binary dimension-seven matrix representation.
+
 # Current Agent 10 checkpoint — 2026-12-09T12:03Z
 
 - Same immutable normal run `agent10-d3-20261209T1139Z-gpt62-turmaline`, claim 7d6c9a0956ccbec3c3f7d8e974ef3d9c5b65b8e1; claimed_at 11:39:30.474Z; earliest lawful release 12:49:30.474Z. First checkpoint published b531a1abd8aadcb583780f50625e498df5fd9f88.
