@@ -54,3 +54,24 @@ For n=kq, the circular alternating Farey-block construction of Goldberg–Li/A28
 This is a finite-order strengthening of the Goldberg–Li line upper bound, not an assertion that the exceptional circle residue has been resolved. It rules out a hoped-for amplification gadget: no q-measure line interval at ratio 1/q (q>=3) can universally require 2(q-1) internal cuts independently of its endpoint states. Any amplification must exploit interactions, not simply concatenate a hypothetical seam-neutral hard block.
 
 Source: Goldberg–Li, *Consensus Division in an Arbitrary Ratio*, ITCS 2023, DOI 10.4230/LIPIcs.ITCS.2023.57, Theorems 5,10; standard Alon necklace theorem and characteristic-class argument. Compare Jojić–Panina–Živaljević, *Splitting Necklaces, with Constraints*, SIAM J. Discrete Math. 35 (2021), 1268–1286, DOI 10.1137/20M1331949. A scoped search did not identify this precise first-last parity refinement. Full priority is pending, as is independent mathematical review. No count increment.
+
+## 6. Matching line lower bound for all nonzero reciprocal residues
+
+**Theorem (reciprocal finite classification).** Let q>=3 and n>=2, write n=qk+s with 0<=s<q, and c=floor((q-1)n/q). Then
+
+* s=0: L(n,1/q)=2c-1;
+* 2<=s<q: L(n,1/q)=2c;
+* s=1: 2c<=L(n,1/q)<=2c+1.
+
+In the last case k>=1, and if a circular instance requiring c+1 arcs is known, it immediately implies L(n,1/q)=2c+1. In particular the external q=3,n=4 obstruction yields the corresponding exact line value 5. This theorem leaves the general exceptional residue unresolved.
+
+The s=0 proof is Sections 1–4. For s>=1 put t=k+1 and m=n-t=k(q-1)+s-1=c. Since n>=2, m>=1. Construct t barrier agents (T) each having q-1 equally weighted blocks, m-1 ordinary agents (F) each having a single block, and one exceptional F agent having q-s equally weighted blocks. The total T and F block counts are
+
+    T_blocks=(k+1)(q-1),
+    F_blocks=m-1+(q-s)=(k+1)(q-1)-1.
+
+Arrange them on the LINE strictly alternating T,F,T,F,...,T, with positive gaps between positive-length blocks. Both terminal blocks are T. All blocks of every measure have mass STRICTLY bigger than 1/q (T: 1/(q-1), ordinary F: 1, exceptional F: 1/(q-s), since s>=1). Give each block constant positive density and each measure total mass 1. Any consensus 1/q piece therefore contains no whole block. In particular each connected component of the piece can touch at most one F block: two distinct F blocks have a whole T block between them. To supply all m F agents, the piece must have at least m=c components. If a component touches a line endpoint, then it cannot touch any F block, because reaching one would require containing the entire terminal T block. Hence, denoting by b in {0,1,2} the number of selected endpoints (one-sided labels, ignoring isolated endpoints), a piece with A connected components has A>=m+b: the b terminal components are different (a single component touching both endpoints would be the whole line, impossible), and none supplies F. The binary cut count is l=2A-b >=2m+b>=2c. This proves the claimed lower bound, including s=1. Unlike the circular construction, deliberately leave one more barrier block than F blocks so that both ends enforce the count.
+
+For the upper bound apply ordinary q-way equal splitting and average its binary cut counts. This gives L<=floor(2(q-1)n/q). If s>q/2, that floor is 2c. If 2<=s<=q/2, the floor is 2c+1 and Section 2's odd-parity averaging saves a cut, giving 2c. If s=1 it gives 2c+1. All cases follow. In fact the s>=2 parity improvement needs only ordinary necklace splitting, not the endpoint-constrained topology.
+
+**Generalized line lower for some nonreciprocal ratios.** For reduced p/q with p dividing q-1, write a=q-(q-1)/p, b=(q-1)/p, so pa=qu+1, pb=q-1. Let n=qk+s (1<=s<=q-p), c=floor((q-1)n/q), t=ceil(bn/q), m=n-t, D=qt-bn. Then D>=1. Take t T agents on a equal blocks, m-1 ordinary F agents on b blocks, and one exceptional F on b+D+1 blocks. Total F blocks exceed T blocks by one. Arrange line F,T,F,...,T,F, with both terminal F blocks drawn from ordinary F agents, provided (m-1)b>=2. Each ordinary F block has mass >p/q, so an endpoint-selected component cannot touch a T block. For any piece, every component touching x>=1 T blocks must contain x-1 complete F blocks. The total touched T minus total complete F lower bound equals c: with rho the remainder of p(b+D+1) mod q, we have rho=s+p-1 (no wrap by the residue condition), and q*(T_touch-F_full)=(q-1)(n-1)-p+rho=qc. Hence at least c components touch T, none can touch a line endpoint, and the same cut count gives L>=2c. This is a lower bound only; it does not assert an optimized upper for these nonreciprocal ratios.
