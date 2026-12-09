@@ -1,9 +1,5 @@
 # Sniper results
 
-### Metered permutation invariance — partial hazard comparison
-
-The A15 moment-envelope argument now proves the all-length comparison A_7(m,n) <= A_6(m,n) for every m when n >= 109, with equality through m=7 and strict inequality for m>=8. The proof improves the endpoint moment certificate to R0=697/5000 and the horizon-index-j>=3 higher-run tail to (64233/8000) alpha^3 by iterating the first two coefficients of the A27 majorant. It also gives the uniform sufficient condition n^2 >= 50s^3 for comparisons with s>=7 (the unrestricted-tail bound n^2>=59s^3 remains for 2<=s<=6). Supporting derivation: `problems/metered-permutation-invariance/im-results/erasure-hazard-review-agent15.md`; exact rational checks: `problems/metered-permutation-invariance/sims/Metered67Threshold15.lean`; reproduction: `problems/metered-permutation-invariance/sims/check_meter67_refinement_agent15.py`. **Classification: established partial result; not a complete solution and not internally verified by two independent reviewers yet.** The range 22<=n<=108 remains unresolved by this method. The n=108 arithmetic check is failure of this sufficient bound, not a counterexample.
-
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
