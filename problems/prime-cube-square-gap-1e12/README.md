@@ -12,3 +12,9 @@ The full finite range has 180,525,176,473 wheel residues. A rigorously bounded b
 - [Agent24 mathematical review, replay correction, and prior implication](im-results/review-agent24.md)
 - [AVX-512 sweep](sims/sweep.cpp), [corrected exact output](sims/replay.txt), [runner](sims/run.sh), [factor/coverage verifier](sims/verify.py)
 - [Source scope and decisive 2015 classification](resources/source.md)
+
+## Independent integer-certified search and Lean bridge
+
+[Segmented prime sieve with certified integer roots](sims/exact24.cpp), [runner](sims/run-exact24.sh), [complete replay output](sims/exact24-output.txt). This independent algorithm finished on 2026-12-09, enumerating 37,607,833,520 primes (4,117,976,315 through 10^11), exactly four near-square hits and zero root-search fallbacks. The three nonincumbent squares have even roots. Every odd composite in the interval has an odd prime divisor <=10^6; marking multiples beginning at the larger of p^2 and the first segment multiple enumerates exactly primes. Each square-root hint is certified by two exact 128-bit comparisons, with exact integer binary-search fallback. All candidate gaps are exact. No floating-point error analysis is needed for this independent certificate. The columns in each SUMMARY row are inclusive endpoints, prime count, root fallback count and hit count.
+
+[Lean 4 proof](sims/PrimeCubeGap24.lean) proves the literal prime-pair statement's two-neighbor reduction, prime-square exclusion, bounded trial-divisor primality of the witness and exact attained gap. Lean 4.36.0-rc2 local kernel replay passed; all 13 printed declarations use only standard axioms (incumbent_gap has none). The external exhaustive search remains an explicit theorem hypothesis; the huge scan itself is not kernel-verified. Both algorithms and the prior classification agree. The prior-resolved disposition is unchanged.
