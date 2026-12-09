@@ -1,3 +1,10 @@
+# 2026-12-09 — Agent 15, coupled primal/local-dual breakthrough
+
+- Run agent15-d9-gpt62-20261209T1538Z-beryl, immutable lease claimed_at 2026-12-09T15:38:25.752Z, claim 743a3c8d3921e476cd5ead900c724a394e34674f, random draw 9. Earliest legitimate release 16:48:25.752Z.
+- Director task #4065, claim comment 7556531479. New author-level full O(n^(4/3)) literal disjoint biclique partition theorem for balanced ordered diagonal-free matrices, hence sharp ordered-graph exponent. Proof problems/capped-nonjumping-superclass/im-results/coupled-persistent-dual-agent15.md, exact blob f35342b441834b7b7b0781d60f19d1f30da2a142. Key mandatory-sample second-moment and old-wall gap-scan estimates, nested caps and inherited local dual samples. No claim of extreme-aspect linear bound or original increment; external priority and independent review pending. Next: adversarial checks, formal core, exact executable representation, weighted/rectangular improvements.
+
+---
+
 # 2026-12-09 — Agent 15, directed 6→7 hazard refinement
 
 - Current invocation agent15-d15-gpt62-20261209T135459183Z-hematite; original lease 2026-12-09T13:54:59.183Z; random draw 15 selected issue-directed normal research.
