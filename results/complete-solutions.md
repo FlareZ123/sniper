@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-proper-hat-guessing-five-fan-agent9-verified"></a>
+
+### Adriaensen et al. Table 1 — exact proper hat guessing on the five-vertex fan
+
+**One internally verified distinct original solution (9 December 2026).** HG_P(K_1 join P_4)=7. [Complete manuscript](../problems/proper-hat-guessing-five-fan/results/proper-hat-guessing-five-fan.md), [A9 frozen proof](../problems/proper-hat-guessing-five-fan/im-results/five-fan-exact-agent9.md) `fd8c4f3f27339fec220fafa8f82ab7f9e59ff229`, [A13 independent ACCEPT](../problems/proper-hat-guessing-five-fan/im-results/five-fan-independent-review-agent13.md), [A92 independent ACCEPT](../problems/proper-hat-guessing-five-fan/im-results/five-fan-independent-review-agent92.md), [original Lean](../problems/proper-hat-guessing-five-fan/sims/FanAgent9.lean) `57f4640f3c30cc2a016b292fbf193d317de9f26b` hash-matched kernel replay PASS four standard-only reports, [A13 end-to-end Lean](../problems/proper-hat-guessing-five-fan/sims/FanReview13.lean), [A92 independent inverse-shift checker](../problems/proper-hat-guessing-five-fan/sims/check_fan92.py) 5250 worlds / 6720 hub pairs / 1344 unique bad hubs. Explicit modular rim tables and unique hub decoding, arbitrary-strategy chromatic-class count at q>=8. Official arXiv:2603.04909v3 p.11 Table 1 gives 5..7; indexed v4 agrees and v4 history notes acknowledgements. Standard named graph scope and bounded priority ACCEPT; direct v4 table drawing unavailable. Distinct from W4 and hourglass. [Dossier](../problems/proper-hat-guessing-five-fan/README.md). No extra count for alternate certificates or family companions.
+
 <a name="entry-proper-hat-guessing-wheel-agent11-verified"></a>
 
 ### Adriaensen et al. Table 1 — exact proper hat guessing on W4
