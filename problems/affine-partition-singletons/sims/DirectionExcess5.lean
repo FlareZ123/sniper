@@ -28,40 +28,25 @@ theorem multi_heavy_bound (h E : Nat) (hh : 0 < h)
 theorem low_residue_excluded (E r : Nat)
     (hE : E <= 11) (hr : r + 6 = E) : r <= 5 := by omega
 
-theorem single_heavy_profiles (E r n0 n1 : Nat)
-    (hE : E <= 14) (hr : 1 <= r) (hr' : r <= 11)
+-- A zero pencil has total multiplicity eleven; with weights at most
+-- two it must contain a unit. The geometric dependency then forces all units.
+theorem odd_pencil_unit (n1 n2 : Nat) (hs : n1 + 2 * n2 = 11) :
+    0 < n1 := by omega
+
+theorem single_heavy_profile (E r n0 n1 : Nat)
+    (hr : 1 <= r) (hr' : r <= 11)
     (hN : n0 + n1 + E = 17) (hW : 2 * n0 + n1 + r = 11)
-    (hNoMix : n0 = 0 \/ n1 = 0)
-    (hUnit : n1 = 0 \/ 6 <= r)
-    (hSingleton : r = 1 -> E <= 11) :
-    (E = 12 /\ r = 6 /\ n0 = 0 /\ n1 = 5) \/
-    (E = 13 /\ r = 7 /\ n0 = 0 /\ n1 = 4) \/
-    (E = 13 /\ r = 3 /\ n0 = 4 /\ n1 = 0) \/
-    (E = 14 /\ r = 8 /\ n0 = 0 /\ n1 = 3) \/
-    (E = 14 /\ r = 5 /\ n0 = 3 /\ n1 = 0) := by
-  have hcase : E = 12 \/ E = 13 \/ E = 14 := by
-    rcases hNoMix with h0 | h1
-    · rcases hUnit with h1 | h6 <;> omega
-    · have hnot : r ≠ 1 := by
-        intro hr1
-        have := hSingleton hr1
-        omega
-      omega
-  rcases hcase with h12 | h13 | h14
-  · left
-    rcases hNoMix with h0 | h1
-    · omega
-    · have : r = 1 := by omega
-      have := hSingleton this
-      omega
-  · right
-    rcases hNoMix with h0 | h1
-    · left; omega
-    · right; left; omega
-  · right; right; right
-    rcases hNoMix with h0 | h1
-    · left; omega
-    · right; omega
+    (hNoEmpty : n0 = 0) (hUnit : n1 = 0 \/ 6 <= r) :
+    12 <= E /\ E <= 17 /\ r = E - 6 /\ n1 = 17 - E := by omega
+
+-- The profile cap in any white chart of a maximal partial spread.
+theorem white_chart_cap (P w : Nat) (hp : P + w = 17) (hw : w <= 5) :
+    18 - P <= 6 := by omega
+
+theorem exclusive_split_cap (c nA nB : Nat)
+    (hc : c <= 5) (ha : 6 <= nA) (hb : 6 <= nB)
+    (hca : nA <= 6) (hcb : nB <= 6) (hcover : 17 - c <= nA + nB) :
+    c = 5 /\ nA = 6 /\ nB = 6 := by omega
 
 theorem equality_excess_contradiction (h z e : Nat)
     (hh : h = 15) (hz : z <= 2) (he : e <= 12)
@@ -71,6 +56,9 @@ theorem equality_excess_contradiction (h z e : Nat)
 #print axioms heavy_plane_counts
 #print axioms multi_heavy_bound
 #print axioms low_residue_excluded
-#print axioms single_heavy_profiles
+#print axioms odd_pencil_unit
+#print axioms single_heavy_profile
+#print axioms white_chart_cap
+#print axioms exclusive_split_cap
 #print axioms equality_excess_contradiction
 end DirectionExcess5
