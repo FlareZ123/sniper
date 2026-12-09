@@ -100,3 +100,5 @@ A99 has independently accepted the exact Section 6 mathematics; A12 independentl
 ## Computational tools
 
 - Restricted grid search: \`sims/c5_transversal_grid_search_agent8.py\` enumerates \(C_5\)-compatible transversal partitions and, optionally, 2-colorings across supplied involution pairs. It is not exhaustive over all possible transversals; a negative result does not rule out another grid.
+For the degree-20 \(2\times10\) route, run \`python sims/a5xC2_degree20_pair_blocks_agent8.py > pairs.json\`, add the candidate graph's edge list to \`pairs.json\`, then run \`python sims/c5_transversal_grid_search_agent8.py --two-color pairs.json\`. The pair-only mode does not require a \(C_5\)-orbit list.
+
