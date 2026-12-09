@@ -37,3 +37,10 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+## Important partial results
+
+### Sophie Taeuber-Arp perfect partitions
+
+For a regular triangular-lattice hexagon of side (n), a perfect partition into (k\ge5) pairwise non-congruent equal-area convex polyiamonds cannot have a boundary cap cut off by a single lattice chord. Consequently, its positive-length piece-adjacency graph must contain a cycle. This is an established partial theorem, **not** a solution of the open existence question. Proof: [adjacency-cycle obstruction](../problems/sophie-taeuber-arp-perfect-partitions/results/adjacency-cycle-obstruction.md); Lean finite arithmetic check: [HexCapObstruction.lean](../problems/sophie-taeuber-arp-perfect-partitions/sims/HexCapObstruction.lean).
+
