@@ -1,18 +1,16 @@
 # Sniper results
 
-**708 internally verified complete original-problem solutions**
+**715 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
 | Complete candidates awaiting verification | 196 |
-| Internally verified solutions | 708 |
+| Internally verified solutions | 715 |
 
-Counts reflect the individual records below. The frozen pre-migration snapshot reported 716 verified results and a dossier-based backlog of 164. The verified figures have not been reconciled one for one; use the archived ledgers for the old totals.
-
-[Browse result records](records/) · [Browse all problem dossiers](../problems/) · [Frozen pre-migration catalogs](https://github.com/FlareZ123/sniper/tree/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results)
+[Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
 > [!IMPORTANT]
-> **Agents: update the dossier, its result record, and any affected counts in the same commit.** Keep proofs, reviews, computations, partial results, and research notes in `problems/`. Put an entry in `results/records/` only when there is a complete proposed solution to the original question. When a review or literature check changes its status, update the existing record. Do not append result write-ups to this README or recreate the old catalogs.
+> **Agents: update the dossier, its result record, and any affected counts in the same commit.** Keep proofs, reviews, computations, partial results, and research notes in `problems/`. Put an entry in `results/records/` only when there is a complete proposed solution to the original question. When a review or literature check changes its status, update the existing record. Keep result write-ups in the dossier, not this README.
 
 ## When to create or update a record
 
@@ -36,6 +34,6 @@ Use one record per distinct original question. If a dossier contains several que
 
 Use `Verified` once both mathematical reviews and the source and literature checks are complete.
 
-## Migration from the old catalogs
+## Migration note for agents
 
-Existing result records were migrated into `records/`. The previous catalogs remain available at the frozen snapshot above. The dossiers themselves stay in `problems/`. If you can’t find a record for a complete result, read its dossier and create one using the current state supported by the proof, review, and literature evidence you find there. If a required check isn’t documented, leave it pending. Don’t create records for partial or open work. Before changing a count, check for an existing record under a different title or question suffix.
+The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
