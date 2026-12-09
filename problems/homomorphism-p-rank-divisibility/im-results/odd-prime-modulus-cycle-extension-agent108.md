@@ -28,7 +28,7 @@ Let \(C_0=\mathbb Q(\zeta_p,\zeta_D)\). It is abelian and contains \(\mathbb Q(\
 \[
 E_p\cap C_0=\mathbb Q(\zeta_{\ell^2}).
 \]
-The element \(t^\ell\) fixes \(\zeta_{\ell^2}\) and \(\alpha^\ell\), but fixes no root of \(X^{\ell^2}-p\). Prescribe \(t^\ell\) on \(E_p\), identity on \(\mathbb Q(\zeta_p)\), and \(\rho_a\) on \(\mathbb Q(\zeta_D)\). These agree on the intersection because \(\rho_a\) is identity modulo \(\ell^2\). Chebotarev gives infinitely many primes \(r\) with
+The element \(t^\ell\) fixes \(\zeta_{\ell^2}\) and \(\alpha^\ell\), but fixes no root of \(X^{\ell^2}-p\). Its conjugates are \(t^{c\ell}\) for units \(c\), which have the same fixed-root property. Prescribe \(t^\ell\) on \(E_p\), identity on \(\mathbb Q(\zeta_p)\), and \(\rho_a\) on \(\mathbb Q(\zeta_D)\). These agree on the intersection because \(\rho_a\) is identity modulo \(\ell^2\) (as \(k\ge2\)). Chebotarev gives infinitely many primes \(r\) with
 \[
 r\equiv1\pmod p,\qquad r\equiv a\pmod D,
 \]
@@ -62,7 +62,7 @@ The Galois group of \(K=A_pB_r\) is the fiber product over \(\operatorname{Gal}(
 \[
 K'=\langle(t_A^2,1),(1,t_B)\rangle.
 \]
-Indeed, paired complex conjugation gives \((t_A^{-2},1)\) as a commutator with \((t_A,1)\). Also choose \(b\in(\mathbb Z/M\mathbb Z)^\times\) with \(b\equiv2\pmod{\ell^2}\) and \(b\equiv1\pmod s\); CRT gives such a unit. The paired automorphism \((u_b,u_2)\) has commutator \((1,t_B)\) with \((1,t_B)\). Conversely, quotienting by the displayed subgroup embeds into the product of the two abelian component quotients, so the quotient is abelian. Consequently
+Indeed, paired complex conjugation gives \((t_A^{-2},1)\) as a commutator with \((t_A,1)\). Also choose \(b\in(\mathbb Z/M\mathbb Z)^\times\) with \(b\equiv2\pmod{\ell^2}\) and \(b\equiv1\pmod s\); CRT gives such a unit. Since \(u_2t_Bu_2^{-1}=t_B^2\), the commutator of the paired automorphism \((u_b,u_2)\) with the kernel element \((1,t_B)\) is \((1,t_B)\). Conversely, quotienting by the displayed subgroup embeds into the product of the two abelian component quotients, so the quotient is abelian. Consequently
 \[
 K^{ab}=\mathbb Q(\zeta_M,\sqrt p).
 \]
@@ -83,7 +83,7 @@ Prescribe the following compatible restrictions:
 - an element of exact order \(p\) on \(\mathbb Q(\zeta_r)\);
 - \(\rho_a\) on \(\mathbb Q(\zeta_D)\).
 
-The restrictions agree on \(K^{ab}=\mathbb Q(\zeta_M,\sqrt p)\): \(\rho_a\) fixes \(\zeta_M\), and the order-\(\ell\) automorphism fixes \(\sqrt p\) because \(\ell\) is odd. The tuple therefore lifts to \(\operatorname{Gal}(KC/\mathbb Q)\). Chebotarev gives primes \(q\) in its conjugacy class. Conjugates of \(t_B^\ell\) are \(t_B^{c\ell}\) for units \(c\), so they still fix \(\beta^\ell\) and no \(\ell^2\)-th root. Thus \(r\) is an \(\ell\)-th but not \(\ell^2\)-th power modulo \(q\), and
+The restrictions agree on \(K^{ab}=\mathbb Q(\zeta_M,\sqrt p)\): \(\rho_a\) fixes \(\zeta_M\), and the order-\(\ell\) automorphism fixes \(\sqrt p\) because \(\ell\) is odd. The tuple therefore lifts to \(\operatorname{Gal}(KC/\mathbb Q)\). Chebotarev gives primes \(q\) in its conjugacy class. Conjugates of \(t_B^\ell\) are \(t_B^{c\ell}\) for units \(c\), so they still fix \(\beta^\ell\) and no root of \(X^{\ell^2}-r\). The restriction of \(\rho_a\) to \(\zeta_{\ell^2}\) is identity, so the tuple is compatible with the full intersection. Thus \(r\) is an \(\ell\)-th but not \(\ell^2\)-th power modulo \(q\), and
 \[
 q\equiv a\pmod D,\quad \operatorname{ord}_p(q)=\ell,\quad
 \operatorname{ord}_r(q)=p.
