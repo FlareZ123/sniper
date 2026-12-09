@@ -1,0 +1,162 @@
+import Std
+
+namespace GirthSevenHigherActive
+
+universe u
+variable {V : Type u}
+
+structure Graph (V : Type u) where
+  adj : V -> V -> Prop
+  symm : forall {a b}, adj a b -> adj b a
+  loopless : forall a, Not (adj a a)
+
+abbrev Sel (V : Type u) := V -> Prop
+
+def Covered (G : Graph V) (D : Sel V) (x : V) : Prop :=
+  Or (D x) (Exists fun d => And (D d) (G.adj d x))
+
+def Indep (G : Graph V) (D : Sel V) : Prop :=
+  forall {a b}, D a -> D b -> Not (G.adj a b)
+
+def Isolates (G : Graph V) (D : Sel V) : Prop :=
+  forall {a b}, G.adj a b -> Or (Covered G D a) (Covered G D b)
+
+def Private (G : Graph V) (D : Sel V) (r x : V) : Prop :=
+  And (D r) (And (G.adj r x) (forall s, D s -> G.adj s x -> s = r))
+
+def Exchange (D R X : Sel V) : Sel V := fun x => Or (And (D x) (Not (R x))) (X x)
+
+def NoSix (G : Graph V) : Prop :=
+  forall a b c d e f, [a,b,c,d,e,f].Nodup ->
+    G.adj a b -> G.adj b c -> G.adj c d ->
+    G.adj d e -> G.adj e f -> G.adj f a -> False
+
+theorem no_edge_to_hole {G : Graph V} {D : Sel V} {a z : V}
+    (ha : D a) (hz : Not (Covered G D z)) : Not (G.adj a z) := by
+  intro h
+  exact hz (Or.inr (Exists.intro a (And.intro ha h)))
+
+theorem private_not_selected {G : Graph V} {D : Sel V} {r p : V}
+    (hi : Indep G D) (hp : Private G D r p) : Not (D p) := by
+  intro h
+  exact hi hp.1 h hp.2.1
+
+/-- Centers with private neighbors at one hole have disjoint open neighborhoods. -/
+theorem hole_centers_no_common {G : Graph V} {D : Sel V} {z r s p q : V}
+    (hg : NoSix G) (hi : Indep G D) (hz : Not (Covered G D z))
+    (hrs : Not (r = s)) (hp : Private G D r p) (hq : Private G D s q)
+    (hpz : G.adj p z) (hqz : G.adj q z) :
+    forall w, Not (And (G.adj r w) (G.adj s w)) := by
+  intro w hw
+  have hr := hp.1
+  have hs := hq.1
+  have hnp := private_not_selected hi hp
+  have hnq := private_not_selected hi hq
+  have hnz : Not (D z) := fun h => hz (Or.inl h)
+  have hnw : Not (D w) := fun h => hi hr h hw.1
+  have hpq : Not (p = q) := by
+    intro h
+    subst q
+    exact hrs (hq.2.2 r hr hp.2.1)
+  have hpz' : Not (p = z) := by intro h; subst p; exact G.loopless z hpz
+  have hqz' : Not (q = z) := by intro h; subst q; exact G.loopless z hqz
+  have hpw : Not (p = w) := by
+    intro h
+    subst w
+    exact hrs (hp.2.2 s hs hw.2).symm
+  have hqw : Not (q = w) := by
+    intro h
+    subst w
+    exact hrs (hq.2.2 r hr hw.1)
+  have hzw : Not (z = w) := by
+    intro h
+    subst w
+    exact no_edge_to_hole hr hz hw.1
+  have hrd : Not (r = p) := fun h => hnp (h ▸ hr)
+  have hrz : Not (r = z) := fun h => hnz (h ▸ hr)
+  have hrq : Not (r = q) := fun h => hnq (h ▸ hr)
+  have hrw : Not (r = w) := fun h => hnw (h ▸ hr)
+  have hsp : Not (s = p) := fun h => hnp (h ▸ hs)
+  have hsz : Not (s = z) := fun h => hnz (h ▸ hs)
+  have hsq : Not (s = q) := fun h => hnq (h ▸ hs)
+  have hsw : Not (s = w) := fun h => hnw (h ▸ hs)
+  have hnd : [r,p,z,q,s,w].Nodup := by
+    simp [List.nodup_cons, hrd, hrz, hrq, hrs, hrw, hpz', hpq, Ne.symm hsp,
+      hpw, Ne.symm hqz', Ne.symm hsz, hzw, Ne.symm hsq, hqw, hsw]
+  exact hg r p z q s w hnd hp.2.1 hpz (G.symm hqz) (G.symm hq.2.1) hw.2 (G.symm hw.1)
+
+/-- Deletion/insertion exchange: preserve private leaves and avoid uncovered shared neighbors. -/
+theorem exchange_isolating {G : Graph V} {D R X : Sel V}
+    (hi : Indep G D) (hd : Isolates G D)
+    (hRD : forall r, R r -> D r)
+    (hx : Indep G X)
+    (hcross : forall a b, X a -> D b -> Not (R b) -> Not (G.adj a b))
+    (hdisj : forall a b w, R a -> R b -> Not (a = b) ->
+      Not (And (G.adj a w) (G.adj b w)))
+    (hpriv : forall r w, R r -> Private G D r w -> Covered G X w) :
+    And (Indep G (Exchange D R X)) (Isolates G (Exchange D R X)) := by
+  classical
+  have subX : forall w, Covered G X w -> Covered G (Exchange D R X) w := by
+    intro w h
+    rcases h with h | ⟨x,hx',ha⟩
+    · exact Or.inl (Or.inr h)
+    · exact Or.inr ⟨x,Or.inr hx',ha⟩
+  have keep : forall w, Covered G D w -> Not (R w) -> Covered G (Exchange D R X) w := by
+    intro w hw hnr
+    rcases hw with hw | ⟨r,hr,ha⟩
+    · exact Or.inl (Or.inl ⟨hw,hnr⟩)
+    · by_cases hrr : R r
+      · by_cases hother : Exists fun s => And (D s) (And (G.adj s w) (Not (s = r)))
+        · obtain ⟨s,hs,hsw,hsr⟩ := hother
+          have hns : Not (R s) := by
+            intro h
+            exact hdisj r s w hrr h (Ne.symm hsr) (And.intro ha hsw)
+          exact Or.inr ⟨s,Or.inl ⟨hs,hns⟩,hsw⟩
+        · have hp : Private G D r w := by
+            refine ⟨hr,ha,?_⟩
+            intro s hs hsw
+            by_cases hn : s = r
+            · exact hn
+            · exact False.elim (hother ⟨s,hs,hsw,hn⟩)
+          exact subX w (hpriv r w hrr hp)
+      · exact Or.inr ⟨r,Or.inl ⟨hr,hrr⟩,ha⟩
+  constructor
+  · intro a b ha hb hab
+    rcases ha with ⟨ha,har⟩ | ha <;> rcases hb with ⟨hb,hbr⟩ | hb
+    · exact hi ha hb hab
+    · exact hcross b a hb ha har (G.symm hab)
+    · exact hcross a b ha hb hbr hab
+    · exact hx ha hb hab
+  · intro a b hab
+    rcases hd hab with ha | hb
+    · by_cases har : R a
+      · have hbD : Covered G D b := Or.inr ⟨a,hRD a har,hab⟩
+        have hbr : Not (R b) := fun h => hi (hRD a har) (hRD b h) hab
+        exact Or.inr (keep b hbD hbr)
+      · exact Or.inl (keep a ha har)
+    · by_cases hbr : R b
+      · have haD : Covered G D a := Or.inr ⟨b,hRD b hbr,G.symm hab⟩
+        have har : Not (R a) := fun h => hi (hRD a h) (hRD b hbr) hab
+        exact Or.inl (keep a haD har)
+      · exact Or.inr (keep b hb hbr)
+
+/-- The arithmetic deficit in the higher-active switch collapse. -/
+theorem higher_active_count_deficit (k : Nat) (hk : 2 <= k) :
+    2 * k < k * k + 1 := by
+  have hmul : k * 2 <= k * k := Nat.mul_le_mul_left k hk
+  omega
+
+/-- A minimum isolating cardinality cannot survive deletion of k^2+1
+    centers and insertion of 2k vertices when k >= 2. -/
+theorem higher_active_exchange_contradiction (m k : Nat)
+    (hk : 2 <= k) (hRle : k * k + 1 <= m)
+    (hmin : m <= m - (k * k + 1) + 2 * k) : False := by
+  have hlt := higher_active_count_deficit k hk
+  omega
+
+#print axioms hole_centers_no_common
+#print axioms exchange_isolating
+#print axioms higher_active_count_deficit
+#print axioms higher_active_exchange_contradiction
+
+end GirthSevenHigherActive
