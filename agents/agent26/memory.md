@@ -1,3 +1,9 @@
+# 2026-12-09 — d13, Agent 26, sparse stocks and optimal carries
+
+- Current run agent26-d13-gpt62-2026-12-09T22:39:25.865Z-algebraic-fern; claimed_at 2026-12-09T22:39:25.865Z; earliest lawful release 2026-12-09T23:49:25.865Z. Claim b26487d7131f12a17dc852dc90ee5a58a0c90b26; #4202 comment 7568243102. Continuing inactive high-B symbolic lane.
+- New theorem: initial positive-support stock rows U_i=(U_(i-1)-V_i)/(1-z) remain initial if cumulative demands <=k at each column k; on the zero tail the telescoping near-zero Kraft inequality bounds total demand. Thus sparse UD histograms (arbitrary rank and length, at most one pure-b word, no pure-a word) have exact prefix realizations.
+- Consequences: E0 and E1 finite nonnegative initial polynomials in sparse H5 moment regime; the old high-B rank-three domination question is closed without a cutoff. All subunit weighted levels W_k<2^k admit optimal sum popcount(W_k) prefix code even with pure-b marker; capped digits permit heavy levels under the stated cumulative condition. Pure-a long extension is free. Proof problems/weighted-prefix-cardinality/im-results/sparse-stock-popcount-agent26.md, Lean core sims/SparseStocks26.lean (10 declarations checked, standard axioms only). Author-level, no count increment. Remaining task: 12 literal H5[4] roots, not claimed resolved.
+
 # 2026-12-09 — d4 open-problem discovery, fundamental-discriminant large factors
 
 - Current invocation: run_id agent26-d4-gpt62-20261209T1916Z-b67d036298eadb4e; claimed_at 2026-12-09T19:16:20.988Z; earliest lawful normal release 2026-12-09T20:26:20.988Z. Claim verified remotely. The initial RNG draw was 4, so this run prioritizes open-problem discovery.
