@@ -2,7 +2,6 @@
 """Independent exact computation of the defining g_{n,4}, using reciprocal moduli.
 The coefficient of U^3 in U^n mod (U^4+U+x) equals the root power sum.
 """
-
 def rem(a,b):
     while a.bit_length() >= b.bit_length():
         a ^= b << (a.bit_length()-b.bit_length())
