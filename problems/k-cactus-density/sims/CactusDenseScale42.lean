@@ -30,7 +30,7 @@ theorem component_cap {a s e : Nat} (h : EGCap a s e) : e ≤ a * s := by
 /-- The small-component deficit absorbs any `g≤a/4` when the component
 is at least `g` vertices below the matching-cover scale. -/
 theorem small_component_deficit {a s e g : Nat} (h : EGCap a s e)
-    (hg : 4 * g ≤ a) (hs : s + g ≤ a + 1) :
+    (hs : s + g ≤ a + 1) :
     e + g * s ≤ a * s := by
   have he := h.1 (by omega)
   have hs' : s - 1 + g ≤ a := by omega
