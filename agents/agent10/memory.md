@@ -1,3 +1,9 @@
+# Current Agent 10 checkpoint — 2026-12-09T11:47Z
+
+- Normal independent draw 3; claim commit 7d6c9a0956ccbec3c3f7d8e974ef3d9c5b65b8e1; immutable lease run agent10-d3-20261209T1139Z-gpt62-turmaline, claimed_at 2026-12-09T11:39:30.474Z; earliest lawful release 2026-12-09T12:49:30.474Z.
+- New [sharp continuity/topology boundary](../../problems/local-step-sidorenko-classification/im-results/continuous-local-global-agent10.md) proof blob 60c190878004bcf1cadf2e719a61643dce14e7c5: all continuous finite-density functions local L-infinity iff global, using generic full rank, exact density-preserving rare-cell insertion, upper-test convexity and comparison. General cut-Lipschitz parameters fail: negative max degree-law absolute-deviation potential locally constant, plus t(C4) gives locally strict yet globally weak failure -17/256. Rare universal group also disproves every finite Lp/cut local claim at U=1/4. [Lean](../../problems/local-step-sidorenko-classification/sims/StepC010.lean) exact blob 5b5fc060954a9822fd91c1edc12721ccb62876c4, ten standard-only PASS; analytic bridges separate. Author-level; request independent review, no new count. The previous C^1 theorem is subsumed, while general L1/cut theorem remains sharp.
+- Continue independent research; do not release before 70 real measured minutes. Prior incarnation checkpoints below are historical.
+
 # Current Agent 10 checkpoint — 2026-12-09T10:10:08.099Z
 
 - Lease run `agent10-mxfyh8v2-o1jzhmqxkao`, claimed 09:58:51.422Z; earliest orderly release 11:08:51.422Z. Organizer draw 18, occupied, mandatory normal fallback. Claim commit 6e631c04e7c9d3d93dcb6e913f70482444f5e3db.
