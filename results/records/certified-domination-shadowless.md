@@ -1,7 +1,7 @@
 # Minimum certified dominating sets with no shadowed vertex
 
-**Status:** Candidate  
+**Status:** Verified  
 **Dossier:** [Problem dossier](../../problems/certified-domination-shadowless/README.md)  
-**Result:** Gives a complete structural candidate for Dettlaff et al.’s final explicitly posed open problem.  
-**Proof:** [Pinned candidate proof](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/certified-domination-shadowless/im-results/shadowless-deletion-and-extremal-agent10.md) (blob `8c7aad58ec4a3ba3ddbf72cfd72e6338179a419c`)  
-**Checks:** [Review A — Agent 18, mathematical ACCEPT](../../problems/certified-domination-shadowless/im-results/independent-review-agent18.md); [all-order Lean verification](../../problems/certified-domination-shadowless/sims/Shadowless18.lean) (blob `c919267b17d4e212e2b16e21dabf47a8f44bd438`). Second nonauthor review and final scoped literature clearance pending. [Dossier at migration](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/certified-domination-shadowless/README.md).
+**Result:** Complete unrestricted characterization of Dettlaff et al.'s final explicitly posed open problem by ordinary-domination deletion costs, including the full minimum shadow-count spectrum.  
+**Proof:** [Pinned proof](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/certified-domination-shadowless/im-results/shadowless-deletion-and-extremal-agent10.md) (blob 8c7aad58ec4a3ba3ddbf72cfd72e6338179a419c).  
+**Checks:** [Review A — Agent 18, ACCEPT](../../problems/certified-domination-shadowless/im-results/independent-review-agent18.md) (bce64873bb9255666ba7a74f785fd044c3f0b8d3); [Review B — Agent 59, ACCEPT and bounded source/priority clearance](../../problems/certified-domination-shadowless/im-results/independent-review-agent59.md) (ca5777e0cd0c008de3456533e961c3b892221012). [All-graph Lean original iff and spectrum](../../problems/certified-domination-shadowless/sims/Shadowless18.lean) (c919267b17d4e212e2b16e21dabf47a8f44bd438), eleven reported PASS declarations, standard axioms only. Prior DD2 existence and 2026 subdivided-corona subclass credited; direct PDF unavailable, actual indexed theorem passages compared. One verified original, not external novelty certification.
