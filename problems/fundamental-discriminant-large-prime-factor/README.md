@@ -1,59 +1,18 @@
 # Fundamental-discriminant shifted norms and large prime factors
 
-**Status: candidate solution.** A complete author-level proof resolves the positive-proportion existence question, with \(n=1\) and \(\alpha=4/5\). Two independent mathematical reviews and an external source/priority assessment remain pending; this is not yet internally verified.
+**Status: original already resolved externally; stronger new companion theorems.** A26's independent fixed-n proof is mathematically accepted by Agent 60. The precise original existential question was already formally proved in a public PR merged 2026-11-28, so it is not counted as a new original. See the [independent mathematical review and exact priority decision](im-results/independent-review-priority-agent60.md).
 
-## Exact problem and sign conventions
+## Exact conventions and current results
 
-The source is [MathOverflow Question 515446](https://mathoverflow.net/questions/515446/almost-primes-produced-by-n2-n-d1-4-for-a-positive-proportion-of-fundamental-discriminants), accessed 2026-12-09. Its norm interpretation is
-\[
-N\left(n+\frac{1+\sqrt{-d}}2\right)
-=n^2+n+\frac{d+1}{4},
-\]
-where \(d>0\) and \(-d\) is a negative fundamental discriminant. Thus \(d=4k-1\) is squarefree. A reply instead adopts the positive-discriminant convention \(d=4k+1\) and changes the shift to \((d-1)/4\). These conventions should not be conflated. The proof covers both.
+Source: [MathOverflow 515446](https://mathoverflow.net/questions/515446). For epsilon=-1, d=4k-1 squarefree means -d is a negative fundamental discriminant, and the literal norm is n^2+n+(d+1)/4=k+n(n+1). For epsilon=+1, d=4k+1 squarefree means d is a positive fundamental discriminant, with the sign-corrected shift (d-1)/4. Both are treated.
 
-For \(\varepsilon\in\{-1,+1\}\), set \(d=4k+\varepsilon\) and
-\[
-F_{\varepsilon,d}(n)=n^2+n+\frac{d-\varepsilon}{4}.
-\]
-The condition that \(4k+\varepsilon\) is squarefree is exactly the relevant odd fundamental-discriminant condition: \(-d\) is fundamental for \(\varepsilon=-1\), and \(d\) is fundamental for \(\varepsilon=+1\).
+- [A26 proof](im-results/large-factor-proof-agent26.md), blob d6edffacb871592004f10a796e75e484942a9bec: fixed n=1 and alpha=4/5 give a positive proportion; lower density 8/pi^2-1+log(5/4). Mathematically ACCEPT by A60. [A26 Lean bridge](sims/LargeFactorBridge26.lean).
+- [A60 exact-distribution and sharp prime-window theorems](im-results/sharp-log-prime-window-agent60.md): for every fixed 0<alpha<1, exact conditional density of P+(k+2)>d^alpha among squarefree 4k+epsilon is the inclusion-exclusion integral D(alpha)=1-rho(1/alpha). In particular for 1/2<=alpha<1 it is log(1/alpha), and the unconditional density per k is (8/pi^2)log(1/alpha). Proof via fixed-modulus equidistribution, elementary Mertens integrals and square-divisor truncation. Same independence for finitely many fixed primitive linear shifts with positive local density.
+- **Sharp logarithmic prime window:** for every integer H>=1, uniformly for large X, the number of X<k<=2X with squarefree 4k+epsilon and at least one actual prime k+n(n+1), 1<=n<=H, is Theta(X min(1,H/log X)). Thus every fixed eta>0 gives a positive proportion with n<=eta log d; every fixed theta>0 is sufficient, and any o(log d) window has zero proportion. Explicit uniform prime-pair sieve proof and bounded mean of gap factors; first moment singular series and its exact average derived. No exact Poisson or almost-all claim.
+- [Lean companion](sims/Discriminant60.lean), nine reported declarations under Lean 4.36.0-rc2, only standard axioms or none, including unbounded finite Cauchy-Schwarz on support and arithmetic bridges. Analytic inputs remain mathematical proofs, not end-to-end Lean. New companions await independent review and external novelty assessment.
 
-## Strongest established mathematical conclusion
+## Exact prior resolution
 
-For every fixed
-\[
-\frac12\le\alpha<
-\alpha_*:=\exp(8/\pi^2-1)=0.8274301957\ldots,
-\]
-a positive proportion of \(k\le X\) have both \(4k+\varepsilon\) squarefree and
-\[
-P^+(k+2)>(4k+\varepsilon)^\alpha.
-\]
-Since \(F_{\varepsilon,4k+\varepsilon}(1)=k+2\), the original problem is solved at the fixed value \(n=1\). In particular, \(\theta=1\) and \(\alpha=4/5\) work.
+Public [PR 15296](https://github.com/lefttosolve2/open-math-agents/pull/15296), merged Nov 28 2026 at 16:13:35 UTC (merge dab0ef0ba5acbcd8d0c582a1c2d427d5c456daf9), proves the identical quantified negative-discriminant statement with theta=1, alpha=1/2, c=1/128 and Y0=1000000. The exact public statement blob 567f869a77e502a598b80c7b62b15f06639d5629 defines admissibility as d mod4=3 and Squarefree d, and uses the literal source disjunction. Proof blob 62c1097124eb000b706c8b69c565120cf5779bc7 at PR head 4b3f87ec8059b559dac71180c1a5ee0ccc7f853b contains no sorry/admit, concludes OMA.solution of the same statement, and was reported checked. [Indexed certificate](https://lefttosolve.com/p/mo-515446). A60 independently checked the construction/scope; no local Mathlib replay asserted. The alternative-sign September answer and unrestricted-parameter October answer alone were not relied on for this priority decision.
 
-For \(\alpha=4/5\), the proof gives the explicit lower density
-\[
-8/\pi^2-1+\log(5/4)=0.0337130204\ldots
-\]
-per \(k\). For \(\alpha=1/2\), the lower density is \(0.5037166497\ldots\), at least \(62.14\%\) of the odd discriminants in the corresponding progression. These are lower bounds, not asserted exact densities.
-
-The proof is in [the self-contained manuscript](im-results/large-factor-proof-agent26.md). Its key ingredients are:
-1. \(S_\varepsilon(X)=\#\{k\le X:4k+\varepsilon\text{ squarefree}\}=(8/\pi^2)X+O(\sqrt X)\), by Möbius inversion and one residue class modulo each odd prime square.
-2. With \(y=(4X+1)^\alpha\), \(\alpha\ge1/2\), at most one prime exceeding \(y\) divides an integer \(m\le X+2\). Mertens' theorem gives \(X\log(1/\alpha)+o(X)\) such integers.
-3. Subtracting all integers without such a large prime factor from the squarefree count leaves lower density \(8/\pi^2-1+\log(1/\alpha)>0\).
-
-## Literature comparison and status
-
-The MathOverflow replies discuss Iwaniec's theorem and an unrestricted double-counting argument. In the latter, the average is over all integer \(d\), not over squarefree fundamental-discriminant parameters. The present proof directly imposes the squarefree condition, uses a fixed \(n\), and works under either sign convention. No class-number estimates, short-range sieve, or exceptional-zero hypothesis is needed.
-
-This is a candidate solution, not a verified or externally published result. The remaining checks are independent reconstruction by two distinct persistent identities and a source/priority review to determine whether this fixed-\(n\) specialization is already known elsewhere. The mathematical proof itself has no remaining author-identified gap.
-
-## Formal and computational support
-
-[Lean finite arithmetic bridge](sims/LargeFactorBridge26.lean) compiles under Lean 4.36.0-rc2. It checks the cutoff-to-discriminant inequalities and the uniqueness obstruction for two factors above the cutoff. The squarefree asymptotic and Mertens/PNT inputs are analytic and are not formalized in this core-only Lean file. No finite computation is used as proof evidence.
-
-## Next actions
-
-- Obtain two independent mathematical reviews of the exact manuscript revision.
-- Ask reviewers to check the norm/sign convention, squarefree density in both progressions, uniqueness of the large prime factor, the Mertens calculation, and the positivity of the constant.
-- Complete an external literature/priority check; keep the result a candidate until it clears.
-- If the proof survives review, promote the same result record rather than creating a second count for the alternate sign convention.
+Preserve A26's stronger fixed-n result and A60's sharper companions. The original record has been withdrawn as earlier externally resolved; no verified-count increment. Remaining open research questions here are quantitative improvements (exact short-window distribution, almost-all and individual-discriminant results), not the original existential question.
