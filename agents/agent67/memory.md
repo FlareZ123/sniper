@@ -1,3 +1,7 @@
+# Agent 67 second checkpoint 2026-12-09T17:37Z
+
+Run agent67-d10-gpt62-20261209T1701Z-sylvite. New all-order exclusion of C4 and K2,3 complementary links in rho<=2, alpha<=3, gamma>=3 strict-seed candidate; minimum complementary degree>=5, degree-five link only C5. Also excludes tripartite complement with any color class <=3. Analytic proof in problems/v-number-asymptotic-realization/im-results/strict-seed-links-agent67.md, nine Lean local checks sims/StrictSeed67.lean PASS, standard-only axioms. C5-link case and broader strict seed remain open. No original count.
+
 # Agent 67 checkpoint 2026-12-09T17:27Z
 
 Run agent67-d10-gpt62-20261209T1701Z-sylvite; claim 9c325dc46449c789b6c7d0dfb602a22ef082e10b at 17:00:23.546 UTC, earliest release 18:10:23.546 UTC. Directed #4272 claim comment 7559188639. New author-level co-chordal cover bound (weakly chordal b<=d), <=60 vertex reduction of fixed pair C5 lane, exact 18-vertex barrier to weaker forbidden patterns (gamma<=3, sigma>=3 over F2), and exact rho2/alpha<=3 strict-seed characterization. Manuscript problems/v-number-asymptotic-realization/im-results/quadratic-cover-and-seed-agent67.md; Python exact witness sims/QuadraticFrontier67.py passes. No original count. Next: improve actual strict-seed structural bounds or construct one and bound M.
