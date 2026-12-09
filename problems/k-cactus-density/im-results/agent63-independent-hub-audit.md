@@ -323,3 +323,10 @@ Since (h=s-O(1)=(1-o(1))d) and (n/d\to\infty), this gives (log P_{x,y}(f)\ge(2-o
 
 
 A standard two-sided trimming makes the port lemma's uniform hypotheses automatic from an average missing-edge estimate. If the total number (M) of missing (S)-(B) incidences is (o(dn)), put (eta=M/(dn)\to0) and (ho=\sqrt\beta). At most (M/(\rho d)=\rho n) vertices of (B) miss more than (ho d) vertices of (S), and at most (M/(\rho n)=\rho d) vertices of (S) miss more than (ho n) vertices of (B). Delete these two exceptional sets. The remaining (S_0,B_0) have sizes ((1-o(d))) and ((1-o(n))), and satisfy the two-sided uniformity assumptions above. Deleting vertices can only improve the missing-degree bounds. Thus it suffices for the structural near-split analysis to establish (M=o(dn)), rather than pointwise typicality from the outset.
+
+
+In particular, the average missing-edge hypothesis (M=o(dn)) follows immediately if the deficit partition supplies the following typical low-vertex facts: (deg(b)\le d+o(d)), (d_B(b)\ge k-o(d)), and (d_R(b)=o(d)), for all but (o(n)) vertices (b\in B), where (|S|=d-k) and (k=o(d)). Then
+[
+d_S(b)=\deg(b)-d_B(b)-d_R(b)\ge d-k-o(d)=|S|-o(d),
+]
+so all but (o(n)) low vertices miss only (o(d)) core vertices; summing the missing incidences gives (M=o(dn)). This identifies exactly which degree upper bound is needed from the structural decomposition.
