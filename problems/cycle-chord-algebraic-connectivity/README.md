@@ -17,7 +17,7 @@ Write \(F_p(n)=\max_G\lambda_2(L_G)\), where \(G\) is a simple graph formed by a
 For every attaining order, use three diameters with anchors \(0,\lfloor m/3\rfloor,\lfloor2m/3\rfloor\) on the quotient circle of length \(m=n/2\). The proof is analytic except for the explicitly bounded rational matrix certificates in Appendix A (3,237 candidate triples and eight small positive cases). In particular this extends the divisibility-by-six construction to every even \(n\ge18\).
 4. **Exact test for any three diameters:** the three cyclic gaps must be strictly less than \(m/2\); when this holds the three-by-three Schur complement below is a necessary and sufficient test for saturation. Its entries are explicit.
 
-The exact maximum when saturation fails (rather than just strictness) and the higher-odd-\(p\) divisibility-sufficient question remain open here.
+The exact maximum when saturation fails (rather than just strictness) remains open here. The second checkpoint below settles all remaining chord counts for the saturation question.
 
 ## Proof of the general obstructions
 
@@ -37,6 +37,108 @@ For even \(p=r\), the dimension argument forces \(B^\top E=0\). The rank-exact l
 For odd \(p=r+1\), there is a nonzero \(u_i=\cos(k\,2\pi i/n-\alpha)\) preserved by every chord. Let \(d=\gcd(n,k)\). For endpoints \(i,j\), equality of cosine values means either \(k(i-j)\equiv0\pmod n\), or \(2\pi k(i+j)/n\equiv2\alpha\pmod{2\pi}\). The first implies \(i-j\equiv0\pmod{n/d}\). All chords using only the second alternative have \(i+j\) in one common residue class \(s\pmod{n/d}\), since \(k/d\) is invertible modulo \(n/d\). Consequently the vector \(w_i=\cos(2\pi d i/n-\pi d s/n)\) is preserved by **all** chords (if none need the second alternative choose any \(s\)). It is a nonzero lower-frequency eigenvector if \(d<k\), contradicting saturation. Thus \(k\mid n\).
 
 If \(B^\top E\) has rank one, take a unit vector \(v\in E\) with \(z=B^\top v\ne0\), and let \(Q\) have orthonormal columns spanning \(z^\perp\subset\mathbb R^p\). Minimizing the quadratic form on \(x+cv\), \(x\in W\), over the scalar \(c\), shows saturation requires \(A_W+B_WQQ^\top B_W^\top\succeq0\), where \(B_W\) denotes the projection to \(W\). The inertia lemma now requires \(Q^\top B_W^\top A_W^{-1}B_WQ\preceq-I_r\). Any individual chord annihilating \(E\) has coordinate vector \(e_j\in z^\perp\) with zero quadratic form by the zero diagonal lemma, a contradiction.
+
+## Complete saturation theorem for every admissible chord count
+
+**Second checkpoint, 2026-12-09.** In fact the full rank-interlacing equality question is now settled, not just the divisibility obstruction. For \(1\le p\le n-2\) for which \(p\) distinct non-cycle edges exist, the only saturation cases are:
+
+* \(p=1\): every choice of one chord attains the bound \(\lambda_2(C_n)\), since one of the two first-frequency modes is unchanged and the perturbation is PSD.
+* \(p=2,\ n=4\): both diagonals give \(K_4\), attaining 4.
+* \(p=3\): precisely the orders classified below, and **every** attaining placement consists of three diameters.
+* All remaining \(p\ge2\) are strict. In particular every \(p=2k-1\ge5\) is strict even when \(k\mid n\).
+
+This strengthens result 2 above. The proof uses a geometric obstruction in each of the only two possible target-restriction ranks. It is analytic for all higher \(p\); the only finite checks are the already supplied small three-chord cases. The full finite optimum below the interlacing bound is not yet determined.
+
+### Rank zero: all chords preserve both target modes
+
+Let \(p=2k-1\) and retain \(A_W,B\) from the earlier proof. Assume saturation and \(B^\top E=0\). Set \(K=B^\top A_W^{-1}B\), a real symmetric \(p\)-by-\(p\) matrix with zero diagonal by the resonant zero diagonal lemma. The same block-inertia computation as before, now with \(p=r+1\), implies
+\[
+ n_-(-I_p-K)=p-r=1.
+\]
+Thus at least \(p-1\) eigenvalues of \(K\) are at most \(-1\); since its trace is zero, the remaining eigenvalue is positive. By principal-submatrix interlacing, every two-by-two principal submatrix has a negative eigenvalue, so every off-diagonal entry is nonzero. Every three-by-three principal submatrix has two negative eigenvalues and, by its zero trace, one positive eigenvalue; its determinant is strictly positive. For its off-diagonals \(K_{ij},K_{j\ell},K_{i\ell}\), that determinant is \(2K_{ij}K_{j\ell}K_{i\ell}>0\). Consequently signs may be switched at coordinates to make **all** off-diagonal entries strictly positive: take \(\epsilon_1=1,\epsilon_i=\operatorname{sgn}K_{1i}\).
+
+Every chord joins points with identical frequency-\(k\) phase. The explicit supported sine inverse from the zero diagonal lemma shows that \(K_{ij}=0\) whenever the two chords do not strictly interleave on the cycle. Indeed if both endpoints of chord \(j\) are inside the arc of \(i\), their sine values are identical; if neither is inside they both see zero; sharing an endpoint also forces zero. Therefore all chords have distinct endpoints and are pairwise crossing. After cyclic relabeling and orienting them, their endpoints occur in the order
+\[
+ a_1<a_2<\cdots<a_p<b_1<b_2<\cdots<b_p<a_1+n.
+\]
+To see this, cut at a first chord endpoint; each other chord has one endpoint on each side of the first chord, and the crossing relation forces the same endpoint order in the two blocks. For \(i<j\) the supported inverse gives
+\[
+ K_{ij}=-\sin(\theta(a_j-a_i))/\sin\theta,\qquad \theta=2\pi k/n.
+\]
+Choose signed phases \(\phi_i=\theta a_i\) if \(\epsilon_i=1\), and \(\phi_i=\theta a_i+\pi\) otherwise. Then positivity after switching implies \(\sin(\phi_j-\phi_i)<0\) for all \(i<j\). Choose representatives \(\psi_i\) modulo \(2\pi\) with \(\psi_1=\phi_1\) and \(\psi_i\in(\psi_1-\pi,\psi_1)\) for \(i>1\). The pair inequalities imply \(\psi_1>\psi_2>\cdots>\psi_p\), all in this interval. In particular \(\theta a_i\equiv\psi_i\pmod\pi\). For each consecutive pair, physical phase strictly increases while these representatives strictly decrease, so
+\[
+ \theta(a_{i+1}-a_i)\ge\pi+\psi_{i+1}-\psi_i.
+\]
+Summation gives \(\theta(a_p-a_1)>(p-2)\pi\). Since \(\theta b_i\equiv\theta a_i\pmod{2\pi}\), exactly the same bound holds for the second block. The two block spans sum to strictly less than \(n\), but for \(k\ge3\),
+\[
+ \theta\big[(a_p-a_1)+(b_p-b_1)\big]>2(p-2)\pi\ge2k\pi=\theta n.
+\]
+Contradiction. Thus a rank-zero saturation can only have \(k=2\), i.e. three chords. In that case phase preservation means each chord is a diameter.
+
+### Rank one: every chord reverses the surviving mode's phase
+
+Suppose \(B^\top E\) has rank one. The earlier rank-exact argument excludes every individual phase-preserving chord. Write the unchanged mode as \(u_t=\cos(\theta t-\alpha)\) and its companion as \(v_t=\sin(\theta t-\alpha)\). The angle equality and nonphase-preservation force every chord's endpoint phases to be negatives modulo \(2\pi\), with nonzero sine. Define \(z_e=b_e^\top v\ne0\) and the oriented-normalized source \(f_e=b_e/z_e\); it does not depend on the orientation of the chord. For any two different chords \(e,f\), the vector of their coefficients \(c=e_e/z_e-e_f/z_f\) is nonzero and belongs to \(z^\perp\). Hence the compressed rank-exact condition derived above requires
+\[
+ (f_e-f_f)^\top A_W^{-1}(f_e-f_f)<0. \tag{1}
+\]
+All these differences annihilate both target modes and have mean zero.
+
+**Area formula.** For any real \(b\in W\), cut the cycle between vertices and label the vertices in order \(0,\ldots,n-1\), adjusting \(\alpha\) accordingly. The solution with zero initial data is
+\[
+ x_t=-\frac1{\sin\theta}\sum_{i<t} b_i\sin((t-i)\theta).
+\]
+The two target orthogonality conditions give \(x_n=x_{n+1}=0\), hence \(x_{n-1}=0\) by the homogeneous recurrence at \(n\). With \(x_{-1}=x_0=0\), this solves the periodic recurrence \((L_{C_n}-t_* I)x=b\), where \(t_*=2-2\cos\theta\). Projection onto \(W\) gives the inverse image. Thus
+\[
+ b^\top A_W^{-1}b=-\frac1{\sin\theta}\sum_{i<j}\det(w_i,w_j),
+ \qquad w_i=b_i(u_i,v_i). \tag{2}
+\]
+This follows from \(\det((u_i,v_i),(u_j,v_j))=\sin(\theta(j-i))\). The formula also shows explicitly why the cut is immaterial.
+
+For a chord with first endpoint phase \(\varphi\), its normalized endpoint vectors \(f_e(i)(u_i,v_i)\) are \((h_e,1/2),(-h_e,1/2)\), where \(h_e=\frac12\cot\varphi\). For \(b=f_e-f_f\), the second chord contributes \((-h_f,-1/2),(h_f,-1/2)\). The determinant sums in (2), obtained by expanding the six pairs, are:
+  
+| Endpoint order | Determinant sum |
+|---|---:|
+| \(e_1,e_2,f_1,f_2\) (disjoint) | \(h_e+h_f\) |
+| \(e_1,f_1,e_2,f_2\) (crossing) | \(0\) |
+| \(e_1,f_1,f_2,e_2\) (nested) | \(h_f-h_e\) |
+
+If two chords share an endpoint, their normalized sources cancel there, and the difference is a scalar multiple of a phase-preserving chord vector on the other two endpoints, also giving zero quadratic form. By (1), neither crossing nor shared endpoints is possible. Thus the chord intervals for any cut form a laminar forest with distinct endpoints.
+
+Put \(d=n/k\), the full phase period, and write each interval length \(l_e=q_e d+r_e\), with \(q_e\ge0\) an integer and \(0<r_e<d\) since the chord is not phase preserving. The reflected phase equality gives \(h_e=-\frac12\cot(\pi r_e/d)\). Strict negativity in (1), together with (2) and the table, implies:
+  
+* disjoint intervals: \(r_e+r_f>d\), since the sum of cotangents equals \(\sin(x+y)/(\sin x\sin y)\) for \(x,y\in(0,\pi)\);
+* nested \(f\subset e\): \(r_f>r_e\), since cotangent is strictly decreasing on \((0,\pi)\).
+
+These conditions alone contradict the available period budget. Choose a cut for which the laminar forest has \(R\ge2\) roots. Such a cut exists for any noncrossing matching with at least two chords: if an initial cut has just one maximal interval, cut immediately after its first endpoint. That chord becomes a disjoint final interval and all the others lie before it, so there are at least two roots.
+
+Let an internal chord \(e\) have \(c\) children, the maximal proper subintervals contained in it. The children are disjoint, and the parent length strictly exceeds the sum of their lengths. If \(c=1\), the child's residual length exceeds the parent's. If \(c\ge2\), summing pairwise residual inequalities yields \(\sum_f r_f> cd/2\), while \(r_e<\min_f r_f\). In both cases
+\[
+ \sum_f r_f-r_e>(c-1)d/2.
+\]
+Therefore the integer full-period counts satisfy
+\[
+ q_e-\sum_f q_f>(c-1)/2,\qquad
+ 2\big(q_e-\sum_f q_f\big)\ge c.
+\]
+Summing over internal nodes and including nonnegative leaf counts telescopes to
+\[
+ 2Q\ge p-R,\qquad Q=\sum_{\text{roots }e}q_e.
+\tag{3}
+\]
+
+On the other hand, the midpoint of every chord arc has phase \(0\) or \(\pi\) relative to \(\alpha\), since the two endpoint phases are negatives modulo \(2\pi\). All root midpoints consequently lie on the equally spaced circular grid with step \(d/2\) and \(2k\) positions. Consecutive root intervals around the circle have disjoint arcs with positive separation. Their midpoint distance along the circle is strictly greater than half their two lengths. In units \(d/2\) this distance is an integer strictly greater than
+\[
+ q_e+q_f+(r_e+r_f)/d>q_e+q_f+1.
+\]
+Thus each successive midpoint gap consumes at least \(q_e+q_f+2\) grid units. Summing all \(R\) gaps yields
+\[
+ 2k\ge2Q+2R\ge p+R\ge(2k-1)+2,
+\]
+contradiction. This rules out rank one for every \(k\ge2\) and finishes the complete interlacing equality classification.
+
+### Formal arithmetic checkpoint
+
+The six arithmetic/summation lemmas in [Saturation40.lean](Saturation40.lean) replayed locally in Lean 4.36.0-rc2 with only the standard axioms \(\{\mathrm{propext},\mathrm{Quot.sound}\}\). They check the integer budget contradiction, summation and telescoping, grid-budget substitution, crossing phase count, and rank case split. The analytic spectral, trigonometric and geometric steps are proved above in ordinary mathematics, not claimed to be fully formalized.
 
 ## Three diameters: explicit spectral reduction
 
@@ -139,5 +241,5 @@ for m,t in [(3,F(3)),(6,F(1))]:
 
 * Acquire full source and determine overlap, particularly whether the nonattainment theorem is already explicit there.
 * Independent mathematical reviews of the general obstructions and exact finite certificates.
-* For odd \(p=2k-1,\ k\mid n,\ k\ge3\), find sharp phase-preserving chord arrangements via the inertia of the explicit resonant Green matrix, or prove further obstructions.
+* The higher-odd-chord interlacing equality question is resolved negatively in the second checkpoint; extend to quantitative strict-gap asymptotics.
 * Solve the strict-gap optimization rather than merely detect saturation, including odd cycle orders for \(p=3\).
