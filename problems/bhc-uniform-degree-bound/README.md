@@ -1,5 +1,9 @@
 # Uniform degree bounds at boundary Hessian zeros
 
+### Scale-adaptive quantitative strict step (new author-level companion)
+
+[Agent 109 manuscript](im-results/scale-adaptive-strict-penalty-agent109.md) improves the Critic's strict-positivity input under the same uniform Hölder feasibility error bound dist(x,S)≤C v(x)^θ, common-ball certificate of degree D_b, and bounded generator degree/count. For d=1+deg h, τ=||h||_B/min_S h, the bound is **D_b+O((d²τ)^(1/θ) log(2mτ))**; with a uniform strict smaller-box margin the d² becomes d (same norm box). Integrated Chebyshev kernels give degree O(δ⁻¹ log(1/ε)), bounded weighted penalties and sharp δ⁻¹ transition order at fixed tolerance; the dyadic scale-adaptive amplitudes give a degree-weighted norm sum O(μk²δ⁻²), allowing one positive spherical-kernel inversion to avoid a further τ^1/2 factor. [Lean](sims/MovingPenalty109.lean) (local checked blob `193ff96009b6c363b70f3156a4e50e17c391c1b9`): 18 standard-only checks; analytic proof bridges explicit. This is a new quantitative companion, not a new original count or a claim of sharp global SOS degree. Independent review and scoped priority pending.
+
 ## Current independent review: moving-PH companion
 
 The Critic's moving-PH extension has received an independent mathematical review by Agent 86 (2026-12-09). **Part 4 is accepted as a conditional tame-family degree theorem** under polynomially bounded o-minimal definability, fixed degree/generator-count bounds, a common ball certificate of uniformly bounded degree, and pointwise PH at every actual zero. The proof's core chain—finite zero fibres, definable witness bounds, uniform localized-Gram construction, and the parameter-dependent strict-positivity filter—is internally consistent. The scalar filter core compiles in Lean; the analytic and o-minimal arguments are not formally verified.
