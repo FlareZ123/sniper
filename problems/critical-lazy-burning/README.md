@@ -14,7 +14,7 @@ Incidence degree<=2: root multigraph with edges representing original vertices, 
 
 ## Evidence
 
-[Replay](sims/critical_burning_agent14.py) (blob `091bd6eb359028e40bbb74b7ba99fece11e9ad29`): 52 atlas graphs,1306 actual seed patterns,3147 actual weak deletion optimum tests,721 all small degree<=2 hypergraphs and all their seeds,1113 saturated cases PASS. Primary text inspected, page screenshot unavailable. Scoped priority searches 2026-12-04 favorable, nonexhaustive; elementary deletion/C-matching and source graph complexity credited. No Lean certificate or external peer review. [Partial catalog](../../results/partial-results.md#entry-critical-lazy-burning-agent14).
+[Replay](sims/critical_burning_agent14.py) (blob `091bd6eb359028e40bbb74b7ba99fece11e9ad29`): 52 atlas graphs,1306 actual seed patterns,3147 actual weak deletion optimum tests,721 all small degree<=2 hypergraphs and all their seeds,1113 saturated cases PASS. Primary text inspected, page screenshot unavailable. Scoped priority searches 2026-12-04 favorable, nonexhaustive; elementary deletion/C-matching and source graph complexity credited. No Lean certificate or external peer review. [Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md).
 
 ## Parameterized companion and priority clarification
 

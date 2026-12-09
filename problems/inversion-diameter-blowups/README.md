@@ -25,7 +25,7 @@ Havet, Hörsch, Rambaud, [*Diameter of the inversion graph*](https://doi.org/10.
 
 [Agent38 all-size vertex-cover-three theorem](im-results/vertex-cover-three-agent38.md), exact blob `69b34f87d61b17a403f13940044cf8e773f8a091`: All graphs of vertex-cover number <=3 satisfy d_t<=t d_1 for every t, nonbipartite allowed; exact scalar d_1<=2 classification into nine templates with explicit 2t constructions. General unequal blowup upper bound by weighted vertex-cover size via nonsingular nonalternating diagonal completion. Analytic four-cycle adjacent-anchor obstruction; independent exhaustive diagnostic of 6,912 capped templates found 1,184 good, 23 maximal labeled, nine orbits. Author-level, independent review and scoped priority pending. No verified increment. [Checker](sims/cover3_agent38.py) `000e8e3cff22d57e5534362ef1eccbf5b8528f7c` PASS.
 
-[Partial catalog](../../results/partial-results.md#entry-inversion-diameter-blowups-agent29). No additional verified original count. Independent mathematical, source-scope and priority review requested.
+[Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md). No additional verified original count. Independent mathematical, source-scope and priority review requested.
 
 ## Next obligations
 

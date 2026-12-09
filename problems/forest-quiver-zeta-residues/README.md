@@ -27,7 +27,7 @@ Both proofs are analytic from the source's established finite chain formulas; no
 
 - [Pole-free strip](im-results/pole-free-strip-agent75.md) `efd190d4d18841892f9e22c1cff147f6e856e7b8`: Every tree poset of size m, arbitrary n, and positive vertex weights w of sum W: local zeta has no poles with 0<Re(s)<1/W, and order at most one on Re(s)=1/W. For primitive lattice tuples (common sum ambient), the entire half-closed strip is pole-free even with arbitrary mod-uniformizer first-flag weights. Small-slope vector classification, induction on proper-support tails, and common-sum lattice factorization. Nonvanishing of the primitive factor at 1/m is addressed by the rank-one reduction below.
 
-[Partial catalog](../../results/partial-results.md#entry-forest-quiver-pole-free-strip-agent75).
+[Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md).
 
 - [Rank-one boundary residue](im-results/boundary-residue-rank-one-agent75.md) `93d23c96f9b8cef8a2b523f3cdd970dddf82b419`: Exact fine residue factors into Gaussian choice, sign-definite lower-rank flag sum, and a rank-one partition generating function at z_x=q^(−1/m−(n−1)(1−outdeg x)). An edge-variable identity at primitive mn-th roots of unity proves the latter is nonzero as a rational specialization: generic simple boundary pole, all but finitely many real q (explicit bound), genuine fine polar divisor at every q. Cyclotomic norm and Bang–Zsigmondy exclusions give nonvanishing at every prime-power q for n≥m (n≥2), and more generally outside explicit arithmetic cases. Remaining literal all-q obligation is rank-one nonvanishing in the finite exceptional set per P,n, sharpened below.
 

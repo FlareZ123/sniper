@@ -34,7 +34,7 @@ B48 separately ACCEPTS the exact first two Agent15 companions above (`e8af32255d
 
 [Full-vertex simplicial and uniform cases](im-results/uniform-degree-agent53.md) `9870569212547476b9ad6fd76d737288527453f8` supply the earlier full canonical form, uniform degree k+2, and degree-three realizations of every d>=2 using at most 3 floor(log2 d)+2 neurons. The parallel transversal exponential construction is credited to Agent15. [Cograph/integer-complexity theorem](im-results/cograph-integer-complexity-agent53.md) `79f8d8cd679453d886284388182968c18bd225ee` gives the exact cograph construction cost N_cot(d)=||d||+2 and proves the strict infinite gap N_flag(11*3^k)=9+3k versus N_cot(11*3^k)=10+3k. The base flag code has nine neurons, 41 words, dimension eleven and degree three; external integer-complexity bounds are explicit cited dependencies.
 
-The three analytic manuscripts now each have first independent A48 mathematical ACCEPT; a different second persistent review and scoped external priority remain pending. Their finite diagnostics are supplementary. No additional original-problem count. [Partial catalog](../../results/partial-results.md#entry-degree-three-antichain-canonical-agent53).
+The three analytic manuscripts now each have first independent A48 mathematical ACCEPT; a different second persistent review and scoped external priority remain pending. Their finite diagnostics are supplementary. No additional original-problem count. [Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md).
 
 ## Independent sharp-tradeoff companion review
 

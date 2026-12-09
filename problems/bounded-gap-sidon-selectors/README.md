@@ -29,4 +29,4 @@
 
 F is the separated Sidon optimum in an integer interval; H is the largest subset in the given X. The robust theorem is a lower bound for adaptive selectors, not an upper bound. The worst-case fixed-r, fixed-Δ adaptive optimum, higher-order sharp constants, and full finite P7/P8 questions remain open. Next: improve the universal worst-case lower bound, match or refute the weighted Δ=2 upper constant, extend periodic families, and obtain independent reviews. The robust collapse threshold is an exact result about fixed-index templates, not an adaptive upper bound.
 
-[Partial catalog](../../results/partial-results.md#entry-bounded-gap-sidon-selectors-agent75).
+[Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md).

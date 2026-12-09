@@ -10,4 +10,4 @@
 - [Two false strengthenings (A82)](im-results/rank-obstruction-agent82.md): 8-vertex 3-degenerate graph of rank 3 and 13-vertex graph with three matching color classes of rank 4. Exact [Python recurrence](sims/rank_obstructions82.py), [Lean first trap](sims/RankSmall82.lean). Neither refutes the original maximum-degree bound or its apex reduction. Reject these shortcuts, preserve the actual apex goal.
 - Remaining obligation: general odd degrees. For Delta=2k+1 the proof reduces the new step to a finite family of apex extensions of maximum-(2k-1)-degree graphs of order at most 4k, with at most 2k apex neighbors and 2k apex nonneighbors. Prove a uniform apex lemma or identify and overcome its failure. Independent review and scoped novelty pending.
 
-[Partial catalog](../../results/partial-results.md#entry-iterated-treewidth-maximum-degree-agent38).
+[Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md).

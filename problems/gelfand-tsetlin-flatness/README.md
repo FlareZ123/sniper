@@ -39,4 +39,4 @@
 - [Exact rank code](sims/gt_rank.cpp) and [run summary](im-results/rank-census-agent10.txt): full Gelfand–Tsetlin rank through n=9 in p=2,3,5,7; all p>n follow from localized branching idempotents, giving every characteristic through n=9 (source reported through n=6).
 - Remaining: determine the smallest failing orders, sharper linear terms and relative defect proportions; resolve separate low-prefix sector questions. Prior positive partial results retain their stated ranges. One internally verified original; no additional count for companions.
 
-See [partial-results catalog](../../results/partial-results.md#entry-gelfand-tsetlin-flatness-agent10).
+See [partial-results catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md#entry-gelfand-tsetlin-flatness-agent10).

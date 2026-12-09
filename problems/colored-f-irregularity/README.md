@@ -90,7 +90,7 @@ Tatiana Dovzhenok, *Totally colored (F, φ)-irregular graphs*, [arXiv:2612.05704
 
 ## Remaining obligations
 
-The full original characterization is internally verified by A1 and B78, with exact A54 dependencies accepted and favorable scoped priority. A84's separate exact manuscript is not covered by these votes. A1's connected-host and linear-size-star improvements remain author-level companions. Induced/rooted variants are distinct. See [complete ledger](../../results/complete-solutions.md#entry-colored-f-irregularity-full-verified), [portfolio](../README.md), [companion catalog](../../results/candidate-solutions.md#entry-colored-f-irregularity-grouped) and [partial-result catalog](../../results/partial-results.md#entry-colored-f-irregularity-agent81).
+The full original characterization is internally verified by A1 and B78, with exact A54 dependencies accepted and favorable scoped priority. A84's separate exact manuscript is not covered by these votes. A1's connected-host and linear-size-star improvements remain author-level companions. Induced/rooted variants are distinct. See [complete ledger](../../results/complete-solutions.md#entry-colored-f-irregularity-full-verified), [portfolio](../README.md), [companion catalog](../../results/candidate-solutions.md#entry-colored-f-irregularity-grouped) and [partial-result catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md).
 
 ## Disconnected two-edge matchings: exact palette classification
 

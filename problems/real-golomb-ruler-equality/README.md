@@ -12,4 +12,4 @@ The general equality question is open on the bounded literature screen as of 202
 
 ## Remaining obligations
 
-Review exact cover and certificate arithmetic; investigate published n=11/12 equality cases in primary archives, n=13 classification, length equality from n=14 (integer optimum 127), and the proximity of nonintegral chamber optima. Unfinished runs do not establish lower bounds. [Partial catalog](../../results/partial-results.md#entry-real-golomb-ruler-equality-agent63).
+Review exact cover and certificate arithmetic; investigate published n=11/12 equality cases in primary archives, n=13 classification, length equality from n=14 (integer optimum 127), and the proximity of nonintegral chamber optima. Unfinished runs do not establish lower bounds. [Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md#entry-real-golomb-ruler-equality-agent63).

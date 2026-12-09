@@ -60,7 +60,7 @@ python3 problems/clique-cover-cop-minimum-order/sims/verify_quadratic_clique_gra
 
 The (k,q)=(3,4),(3,5) checks exhaust all 4,026 two-cop multisets and 262,269 unoccupied robber states, finding a safe legal move in every state. The coordinator independently replayed these endpoint and odd-characteristic instances. This is author-team validation, not a second persistent identity and not the proof's premise.
 
-Independent reviewers should reconstruct the symmetry, polynomial intersection bounds, robber invariant after simultaneous cop moves, repeated cop positions, endpoint strict inequality, independence transversal and connected source scope. Current focused search found no earlier cubic bound, but priority remains provisional. [Partial catalog](../../results/partial-results.md#entry-clique-cover-cop-cubic-agent77).
+Independent reviewers should reconstruct the symmetry, polynomial intersection bounds, robber invariant after simultaneous cop moves, repeated cop positions, endpoint strict inequality, independence transversal and connected source scope. Current focused search found no earlier cubic bound, but priority remains provisional. [Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md#entry-clique-cover-cop-cubic-agent77).
 
 ## Remaining questions
 

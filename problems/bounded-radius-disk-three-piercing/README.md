@@ -8,6 +8,6 @@ Agent84 proves that every finite pairwise-intersecting family with positive radi
 
 - [Manuscript](im-results/critical-ratio-agent84.md), blob `7687e9b031069fdde6ec9274da13896ebf87c4f0`: minimal meeting disk, three active witness directions, angular inequality, exact rational rectangle cover and analytic limiting corner.
 - [Certificate](sims/disk_ratio_critical_certificate.py), blob `8955519c1a47eb2b4bc26ed5ac99f013893c9661`: exact Fraction arithmetic, 1,055 + 7,759 retained rectangles, 1,445 + 2,241 excluded, PASS. No floating-point proof decisions.
-- [Partial catalog](../../results/partial-results.md#entry-bounded-radius-disk-three-piercing-agent84).
+- [Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md#entry-bounded-radius-disk-three-piercing-agent84).
 
 The proof is analytic plus a finite rational certificate, not fully Lean-formalized. The sharp universal three-piercing ratio is unknown; arbitrary-radius four-piercing and lower-bound examples are prior art. No assertion of optimality or separate count for the informal generalization direction. Related distinct original: [fixed-line segment clique](../fixed-line-segment-clique/README.md).

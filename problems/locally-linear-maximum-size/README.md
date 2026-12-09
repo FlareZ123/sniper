@@ -20,4 +20,4 @@ The upper o(n²) is not new: [Clark, Entringer, McCanna and Székely (1991), The
 - [A75 Lean](sims/Dense75.lean) d9d5777ebfe781bf8b3d13f52f27f09d55aab2d2, 16 local axiom reports PASS, standard axioms only: midpoint uniqueness and exact induced-link path index isomorphisms. Graph construction and asymptotics analytic.
 - [A75 Python diagnostics](sims/check_dense75.py) 4a94b47e780ebf45138e0a3fbee6d5f3b4f2fe35, 533416 ordered pairs and all graph vertices for k=2,3,4, plus glue and pad, PASS.
 
-See [partial-results catalog](../../results/partial-results.md#entry-locally-linear-maximum-agent75). Next: independently review the stronger construction and literature priority, compare the three maxima at finer scale, and determine exact values. No verified-original increment.
+See [partial-results catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md#entry-locally-linear-maximum-agent75). Next: independently review the stronger construction and literature priority, compare the three maxima at finer scale, and determine exact values. No verified-original increment.

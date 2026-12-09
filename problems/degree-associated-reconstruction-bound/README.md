@@ -12,4 +12,4 @@ Original: M. D. Barrus and D. B. West, *Degree-associated reconstruction number 
 
 Related: [repeated-component ordinary reconstruction](../repeated-component-reconstruction-gap/README.md), regular component upper bound already implies Conjecture 1.1 for repeated regular components of a disconnected graph. All disconnected graphs with nonisomorphic components satisfy rn<=3 by Myrvold/Molina. General irregular repeated components and general regular connected graphs remain open. Independent review and novelty assessment pending.
 
-[Partial catalog](../../results/partial-results.md#entry-degree-associated-reconstruction-bound-agent14).
+[Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md).

@@ -24,4 +24,4 @@ The explicit convex superlevel of the normalized half-space Green kernel K=G_H(s
 
 Independent mathematical reviews and scoped priority, especially latest van den Berg–Bucur–Nahon arXiv:2610.08408 (only abstract accessible), are pending. The theorem is new claimed asymptotic progress, not an exact fixed-dimensional shape solution. At s=0 it reproduces the separate A64 third-term gradient result, not a second count for the same statement. Next sharpen finite-n bounds or determine exact optimal shapes, and derive stronger geometric stability beyond slice volumes.
 
-[Partial catalog](../../results/partial-results.md#entry-brownian-near-boundary-lifetime-agent64).
+[Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md).

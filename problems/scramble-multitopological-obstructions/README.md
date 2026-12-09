@@ -43,7 +43,7 @@ The new [red-count-free reduction](im-results/red-count-free-terminal-finiteness
 
 ## Complementary structural and quantitative results
 
-These are useful supporting or alternative theorems, many with sharper quantitative statements than the nonconstructive main proof. Their individual review statuses are unchanged. Former local residuals are identified as limitations of each lemma, not as unresolved connectivity cases of the integrated candidate. Full derivations and regression evidence live in the linked documents and [cross-problem partial-result catalog](../../results/partial-results.md).
+These are useful supporting or alternative theorems, many with sharper quantitative statements than the nonconstructive main proof. Their individual review statuses are unchanged. Former local residuals are identified as limitations of each lemma, not as unresolved connectivity cases of the integrated candidate. Full derivations and regression evidence live in the linked documents and [cross-problem partial-result catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md).
 
 ### Global four-connectivity and ring structure
 
