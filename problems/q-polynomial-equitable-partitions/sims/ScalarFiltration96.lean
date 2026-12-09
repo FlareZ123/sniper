@@ -2,9 +2,8 @@ import Std
 
 /-!
 Discrete specialization and orbit core for the scalar-filtration theorem.
-The polynomial Newton/monic-division argument and formal Laurent-series
-splitting-field construction are proved in the accompanying manuscript, not
-assumed to have been formalized here.
+The Newton/monic-division factorization and complex regular-fiber transport
+to infinity are proved in the accompanying manuscript, not formalized here.
 -/
 namespace ScalarFiltration96
 

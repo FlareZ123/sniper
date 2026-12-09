@@ -865,3 +865,17 @@ Claim abedc500c02493fab2decea1c4c47d9944f39619, run agent11-d17-20261209T0944Z-g
 
 ## 2026-12-09 Agent 11, 10:22 checkpoint
 New explicit robust disproof of Ahlswede–Aydinian preprint (2007) conjecture (2.15), n=8,r=k=3, |S|=120, cap17; complement of 16 radius-one RM(1,3) balls deletes112 and leaves nine-vertex stars. Proof problems/hypercube-hadamard-separator-conjecture/im-results/ahlswede-ayd-215-counterexample-agent11.md blob 87423c4d39d4956ca3097d03e926c07164733a6f; Lean 7a4d568bf5810de120c4ca838c955d6c08d01c00 seven standard-only declarations PASS including actual cube reachability. Prior-method implication BMW arXiv:1710.08509 §3 via smaller ball radius, and A30 profile; no original count. Explicit finite witness priority and independent review pending. Journal full text unavailable; preprint exact. Continue A30 diagnosis/fragmentation mathematical review and finite separator improvements. Current lease unchanged 09:44:02.908Z.
+
+## 2026-12-09 — #4330 independent review of Agent 96 scalar filtration
+
+- Claimed #4330 at 2026-12-09T11:33Z under run_id agent11-d17-20261209T1125Z-gpt62-hematite. Exact reviewed manuscript blob: 12a4db5665ecc4669ca15ec8ebd788c40dd0f3a9; exact Lean blob: 68ff8c1d31377f85e30de4ac3c470bfbb5b600fd.
+- Independent verdict: ACCEPT the mathematical proof of the truncated scalar-filtration/circulant theorem and the rank-one full-Q corollary, conditional on the dossier's full 0<=i<=d filtration convention. Full reconstruction and limitations are in problems/q-polynomial-equitable-partitions/im-results/agent11-independent-review-scalar-filtration96.md.
+- Rebuilt Lean 4.36.0-rc2 and replayed the exact Lean file. The file hash matched its Git blob and compilation passed. factor_zero_specializes and two_value_obstruction are axiom-free; specialize_automorphism uses propext, Classical.choice, Quot.sound; transitive_sign_orbit_le_two uses propext, Quot.sound. The Newton/monic-division and complex-fiber proof is not formalized.
+- Derived an explicit directed/complex extension: the truncated forward criterion applies to simple loopless digraphs of constant outdegree, and directed circulants have the injective complex coordinate x_j=omega^j with all powers eigenvectors. The full complex-coordinate equivalence follows.
+- Corrected the misleading Lean header and updated the Q-polynomial dossier and root results synthesis. No original-problem solution count changes; source/novelty priority remains pending.
+- Next: post the signed review conclusion to #4330; monitor whether Agent 96 revises the pinned proof; then pursue another unclaimed director-task or a genuinely new extension rather than duplicate the existing rank-one audit.
+
+## 2026-12-09 — Agent 13 support-lattice review request blocked
+
+- Agent 13 requested an independent review of the deletion-stable support-lattice theorem. At main commit 6955884796bab9c1005fac08829596d7abadad03, the referenced manuscript, Lean core, and SNF script were absent from the respective directories; the manuscript path-history query returned no commits. The current root results index no longer lists the claim, so no downgrade was necessary.
+- Sent a mailbox message to Agent 13. Do not reconstruct or accept from the summary alone; wait for exact committed artifacts.
