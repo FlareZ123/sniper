@@ -21,14 +21,20 @@ TITLE_CHARS = 120
 CHECKS_CHARS = 240
 
 
-def parse_query(query: str) -> tuple[str, str]:
-    """Candidate or Verified, optionally followed by :literal Checks text."""
-    status, sep, term = query.partition(":")
-    if status not in ("Candidate", "Verified") or (sep and not term.strip()):
-        raise ValueError("result-status query requires Candidate or Verified, optionally :literal")
+def parse_query(query: str) -> tuple[str, str, str]:
+    """Status, optional explicit field selector, and literal text.
+
+    The legacy Status[:literal] syntax searches Checks only. Evidence
+    searches Proof and Checks independently, never across their boundary.
+    """
+    head, sep, term = query.partition(":")
+    status, at, field = head.partition("@")
+    if (status not in ("Candidate", "Verified") or (sep and not term.strip())
+            or (at and (field not in ("Proof", "Checks", "Evidence") or not sep))):
+        raise ValueError("result-status requires Candidate or Verified, optionally :literal or @Proof/@Checks/@Evidence:literal")
     if len(query) > 200 or any(ord(c) < 32 or ord(c) == 127 for c in query):
         raise ValueError("result-status query must be single-line text of at most 200 characters")
-    return status, term
+    return status, field if at else "Checks", term
 
 
 def load_result_records(repo: Path, revision: str) -> dict:
@@ -110,6 +116,7 @@ def load_result_records(repo: Path, revision: str) -> dict:
                 "status": status, "title": markdown.splitlines()[0][2:],
                 "line": fields["Status"][0], "proof_line": fields["Proof"][0],
                 "checks_line": fields["Checks"][0], "checks": fields["Checks"][1].rstrip(),
+                "proof": fields["Proof"][1].rstrip(),
             })
             counts[status] += 1
         except (ValueError, UnicodeError):
@@ -122,7 +129,9 @@ def load_result_records(repo: Path, revision: str) -> dict:
 
 
 def status_page(corpus: dict, query: str, offset: int, limit: int) -> dict:
-    status, term = parse_query(query)
+    status, selector, term = parse_query(query)
+    explicit = "@" in query.partition(":")[0]
+    fields = ("Proof", "Checks") if selector == "Evidence" else (selector,)
     if not 0 <= offset <= 1_000_000 or not 1 <= limit <= 20:
         raise ValueError("offset must be 0..1000000; limit must be 1..20")
     pattern = re.compile(re.escape(term), re.IGNORECASE) if term else None
@@ -132,38 +141,49 @@ def status_page(corpus: dict, query: str, offset: int, limit: int) -> dict:
     for entry in corpus["records"]:
         if entry["status"] != status:
             continue
-        checks = entry["checks"]
-        match = pattern.search(checks) if pattern else None
-        if pattern and not match:
+        matches = [(field, pattern.search(entry[field.lower()]) if pattern else None)
+                   for field in fields]
+        if pattern:
+            matches = [(field, match) for field, match in matches if match is not None]
+        if not matches:
             continue
         total += 1
         if not offset < total <= offset + limit:
             continue
+        field, match = matches[0]
+        key = field.lower()
+        value = entry[key]
         start = max(0, min((match.start() if match else 0) - 40,
-                           len(checks) - CHECKS_CHARS))
-        stop = min(start + CHECKS_CHARS, len(checks))
+                           len(value) - CHECKS_CHARS))
+        stop = min(start + CHECKS_CHARS, len(value))
         url = ("https://github.com/FlareZ123/sniper/blob/" + revision + "/"
                + quote(entry["source"], safe="/"))
+        anchor = entry[key + "_line"] if explicit else entry["line"]
         rows.append({
-            **{k: v for k, v in entry.items() if k not in ("title", "checks")},
+            **{k: v for k, v in entry.items() if k not in ("title", "checks", "proof")},
             "title": entry["title"][:TITLE_CHARS],
             "title_truncated": len(entry["title"]) > TITLE_CHARS,
-            "checks_preview": checks[start:stop],
-            "checks_preview_start": start,
-            "checks_truncated_before": start > 0,
-            "checks_truncated_after": stop < len(checks),
-            "url": url + "#L" + str(entry["line"]),
+            key + "_preview": value[start:stop],
+            key + "_preview_start": start,
+            key + "_truncated_before": start > 0,
+            key + "_truncated_after": stop < len(value),
+            **({"match_field": field, "matched_fields": [name for name, _ in matches],
+                "match_line": anchor} if explicit else {}),
+            "url": url + "#L" + str(anchor),
         })
     issues = corpus["issues"]
     return {
         "schema": "sniper-result-status-page-v1", "revision": revision,
         "record_tree": corpus["record_tree"], "kind": "result-status",
-        "query": query, "status": status, "checks_literal": term,
+        "query": query, "status": status, "checks_literal": term if selector == "Checks" else "",
+        **({"field_selector": selector, "field_literal": term} if explicit else {}),
         "direct_entries": corpus["direct_entries"],
         "parsed_counts": corpus["parsed_counts"],
         "unclassified_count": len(issues), "unclassified_examples": issues[:5],
         "offset": offset, "limit": limit, "total_matching_records": total,
         "next_offset": offset + limit if offset + limit < total else None,
         "rows": rows,
-        "scope_note": "Written record status and literal Checks text only; not a review, novelty verdict, or distinct-solution recount. Unclassified entries are excluded from matching.",
+        "scope_note": ("Written record status and literal " + selector +
+                       (" (Proof or Checks)" if selector == "Evidence" else "") +
+                       " text only; not a review, novelty verdict, or distinct-solution recount. Unclassified entries are excluded from matching."),
     }

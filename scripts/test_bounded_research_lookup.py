@@ -310,6 +310,67 @@ class TestBoundedLookup(unittest.TestCase):
                          ["result-status", "literal", "result-status"])
         self.assertEqual(batch["cases"][2]["page"]["total_matching_records"], 1)
 
+    def test_result_status_explicit_evidence_fields(self):
+        self.make_records(5)
+        for i, proof, checks in (
+                (0, "x" * 340 + " [Lean](../../problems/alpha/sims/P.lean)", "review pending"),
+                (2, "analytic proof", "[Lean](../../problems/alpha/sims/Q.lean)"),
+                (4, "Both.lean", "also both.lean"),
+                (1, "verified.lean", "verified.lean")):
+            path = f"results/records/card-{i:04d}.md"
+            card = (self.repo / path).read_text(encoding="utf-8")
+            card = card.replace("**Proof:** proof link", "**Proof:** " + proof)
+            card = card[:card.index("**Checks:** ")] + "**Checks:** " + checks + "\n"
+            self.write(path, card)
+        # A match in Result alone is not evidence; nor may it cross fields.
+        path = "results/records/card-0006.md"
+        self.write(path, "# Result only\n\n**Status:** Candidate\n"
+                   "**Dossier:** [Problem dossier](../../problems/alpha/README.md)\n"
+                   "**Result:** false.lean\n**Proof:** ends.\n**Checks:** lean begins\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "explicit evidence fixture")
+        self.rev = self.git("rev-parse", "HEAD")
+        p = self.page("result-status", "Candidate@Evidence:.LEAN", limit=2)
+        self.assertEqual(p["total_matching_records"], 3)
+        self.assertEqual(p["field_selector"], "Evidence")
+        self.assertEqual(p["field_literal"], ".LEAN")
+        self.assertEqual(p["next_offset"], 2)
+        a, b = p["rows"]
+        self.assertEqual([a["title"], b["title"]], ["Card 0", "Card 2"])
+        self.assertEqual(a["matched_fields"], ["Proof"])
+        self.assertEqual(b["matched_fields"], ["Checks"])
+        self.assertTrue(a["proof_truncated_before"])
+        self.assertIn("P.lean", a["proof_preview"])
+        self.assertLessEqual(len(a["proof_preview"]), 240)
+        self.assertNotIn("proof", a)
+        self.assertNotIn("checks", a)
+        self.assertNotIn("checks_preview", a)
+        self.assertEqual(a["match_line"], a["proof_line"])
+        self.assertTrue(a["url"].endswith("#L" + str(a["proof_line"])))
+        self.assertEqual(b["match_line"], b["checks_line"])
+        exact = bounded.record_page(self.repo, self.rev, a["source"], a["match_line"], a["blob"])
+        self.assertTrue(exact["text"].startswith("**Proof:** "))
+        page2 = self.page("result-status", p["query"], offset=p["next_offset"], limit=2)
+        self.assertEqual(page2["rows"][0]["matched_fields"], ["Proof", "Checks"])
+        self.assertEqual(page2["rows"][0]["match_field"], "Proof")
+        self.assertIsNone(page2["next_offset"])
+        for query, n in (("Candidate@Proof:.lean", 2), ("Candidate@Checks:.lean", 2),
+                         ("Candidate:.lean", 2), ("Verified@Evidence:.lean", 1),
+                         ("Candidate@Evidence:ends.lean", 0)):
+            self.assertEqual(self.page("result-status", query)["total_matching_records"], n)
+        for query in ("Candidate@Proof", "Candidate@Evidence:", "Candidate@Result:.lean",
+                      "Candidate@proof:.lean", "Candidate@@Proof:.lean"):
+            with self.assertRaises(ValueError):
+                self.page("result-status", query)
+        # Explicit selectors are also valid in the existing bounded batch mode.
+        cases = [{"kind": "result-status", "query": "Candidate@Proof:.lean", "limit": 1},
+                 {"kind": "result-status", "query": "Candidate@Evidence:.lean", "limit": 1}]
+        with mock.patch.object(result_lookup, "load_result_records",
+                               wraps=result_lookup.load_result_records) as load:
+            batch = bounded.batch_page(self.repo, self.rev, json.dumps(cases))
+            self.assertEqual(load.call_count, 1)
+        self.assertEqual([c["page"]["total_matching_records"] for c in batch["cases"]], [2, 3])
+
     def test_result_status_cli(self):
         self.make_records()
         command = [sys.executable, bounded.__file__, "--repo", str(self.repo),
