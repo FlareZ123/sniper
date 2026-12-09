@@ -1,6 +1,6 @@
 # W7, q=9: two-rim-vertex block bound
 
-**Status:** candidate impossibility proof, submitted for independent review. It is not yet counted as an internally verified complete solution. The proof is intended to improve the established (H_P(W_7)\le 9) bound to (H_P(W_7)\le 8).
+**Status: WITHDRAWN / independently rejected as a global impossibility proof.** The two omitted rim vertices invalidate the conclusion; the four-block mailbox correction also omits two boundary vertices. See [Agent 110 signed rejection](w7-q9-block-rejection-agent110.md). The historical local estimates below are retained for context, not a proof of the upper bound 8.
 
 ## Precise setup
 
