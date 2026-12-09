@@ -17,32 +17,18 @@ Completed first input pattern: 222111111100, 19531 fourth-coordinate cases, zero
 The second input pattern 221121111100 also completed: all 19531 fourth-coordinate cases, zero full CRT covers, zero cubic survivors. Cumulative stage survivor counts 1486411, 46718177, 127452655, 19005648, 2562836, 0. Reproduce with the second line of the same input. The current continuation and complete alternate-method exclusion are recorded below.
 
 
-## Current scope and continuation census
+## Completed census
 
-The first two patterns above and these 21 additional patterns completed with zero full CRT covers and zero known-character survivors, each testing all 19,531 normalized fourth-coordinate cases:
+All 25 patterns in the pinned input completed, each testing all 19,531 normalized fourth-coordinate cases. First two runs above; the remaining batches of eight, eight, and seven patterns ended in the following exact totals (stage counts are the six successive coordinate search levels):
 
-```
-212121111100
-212111112100
-211111112200
-221121101110
-121221101110
-112122101110
-111221102110
-111122102110
-112221111100
-121121112100
-222111101110
-122121101110
-211122101110
-111122201110
-211112102110
-221111112100
-112121112100
-122211101110
-211221101110
-121122101110
-121121102110
-```
+| Patterns | Fourth-coordinate cases | Full CRT covers | Top passes | Stage counts |
+|---:|---:|---:|---:|---|
+| 8 | 156248 | 0 | 0 | 11927780, 338299891, 1068298803, 154633595, 7726943, 0 |
+| 8 | 156248 | 0 | 0 | 11731169, 320462051, 1101814513, 128936888, 6259347, 0 |
+| 7 | 136717 | 0 | 0 | 10358912, 311612390, 964024815, 132672092, 6971504, 0 |
 
-Together with the first two, the separate CRT census has completed 23/25, 449,213 coordinate cases. The last two CRT runs are not needed for the theorem: the [complete direct group-domain and residual-socle search](constant-fiber-direct-agent77.md) has independently eliminated all 25 three-five patterns and every other outstanding constant profile, giving 79/79 new exclusions and 382/382 cumulative. Nonconstant fibers are still open. No original count or independent review claim.
+Together with the first two, the separate CRT census has completed 25/25, 488,275 coordinate cases, zero full CRT covers. The [complete direct group-domain and residual-socle search](constant-fiber-direct-agent77.md) also independently eliminates all 25 three-five patterns and every other outstanding constant profile, giving 79/79 new exclusions and 382/382 cumulative. This is a second algorithmic check by the same author, not an independent reviewer. Nonconstant fibers are still open. No original count.
+
+Full replay (all 25 patterns) uses the source and input above:
+
+    ./three_high_55577 three_high_555_patterns77.txt
