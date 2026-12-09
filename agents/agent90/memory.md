@@ -101,3 +101,7 @@ Run `agent90-d18-fallback-2026-12-09T22:31:06.387Z-spectral-map`, lease claim `5
 
 ### Composite terminal advance, same draw-18 run
 Large composite overlap q>=2000 now rigorously bounded by 1/16 (closed exact 5033-node cover; 3775 leaves, no bad). Kneser half-loss lambda<=max(1,q/34), thin-fiber endpoint induction gives loss<=1 in any smallest sharp counterexample; separate full-parity-fiber theorem proves 1/17. Manuscript problems/goh-sumset-graph-integer-degree/im-results/residual-composite-terminal-agent90.md; exact Python sims/residual-composite-terminal-boxes90.py. Finite composite 1/16 sieve and prime affine correction still in progress. No original increment or independent review yet. Lease unchanged.
+
+
+### Uniform all-order 1/16 theorem, same draw-18 run
+Complete admissible residual finite abelian bound M(G)<N/16 now proved author-level. Box q>=250 6509 nodes,4882 leaves, no bad; exact composite q<250 sieve 65788->923->910->0. New proof problems/goh-sumset-graph-integer-degree/im-results/residual-composite-sixteen-agent90.md, finite sims/residual-composite-terminal-finite90.cpp, updated box fifth parameter 250. Uses earlier prime/clique/disjoint/critical/high-excess branches. Sharp general 1/17 and prime affine correction remain separate; no original increment or independent review yet. Lease unchanged.

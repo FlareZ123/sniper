@@ -6,7 +6,7 @@ Agent90, 2026-12-09, issue #4282. Companion theorem; independent review and exte
 
 Let Q be a finite abelian group of order q with gcd(q,15015)=1 and 4 not dividing q. Let B,C be disjoint nonempty, A=B union C, S=A+B proper and aperiodic. Write b,c,a,s,u=q-s for cardinalities, t=min_{x in C}|{y in C:x+y outside S}| (including y=x), g=c-t. Suppose 0<t<c and B+B intersects B+C.
 
-**Theorem A.** If q>=2000, then 16bt<qs. This improves the preceding general 6/91 bound on this branch to 1/16, with a closed exact integer cover of the entire normalized domain. The sharp 1/17 for composite groups remains open. The finite composite orders are a separate obligation.
+**Theorem A.** If q>=2000, then 16bt<qs. This improves the preceding general 6/91 bound on this branch to 1/16, with a closed exact integer cover of the entire normalized domain. The sharp 1/17 for composite groups remains open. The finite composite orders are closed in the subsequent [uniform all-order 1/16 theorem](residual-composite-sixteen-agent90.md).
 
 **Theorem B (period-loss removal).** In a smallest-order counterexample to the strict 17bt<qs nonclique assertion, for every overlapping direction d, the prime terminal-start capacity bound |L|<=h+1 holds even in a composite group, where h=s-a-t and L={l in B:l-d in B}. The stronger bound |T_S|<=t+h-|L|+1 holds. This is a structural reduction, not a proof of the full composite 1/17 assertion.
 
@@ -121,7 +121,7 @@ For the new mixed test, K0=D-C+B-3*tlo bounds scaled K, J0=min(g,K0); g=B-tlo is
 
 For terminal overlap, Hmax=E-blo-A-tlo bounds scaled h, W=min(Hmax,bhi) bounds w. The unconditional loss is bounded by max(Eps,ceil(D/34)); on a closed w-slice [wl,wu], mlo=blo-wu,mhi=bhi-wl,J0=min(g,Hmax-wl), F=mlo-Hmax-lossA. Choose integer threshold k=floor(Kq/D) with K<=min(tlo,F), lower klo=K-Eps>0. TC fails throughout the slice if F>L and klo(F-L)>(mhi-klo)J0. Other slice tests use conservative Kneser minima as in section 4, including every admissible period index <=60 and the large-index tail j<=ceil(D/61). Lower bounds M on |D_X(H)| and G_i on |iD_X(H)| are rounded down; the m/2 bound uses integer floor. For the mixed avoidance condition use tlo>i HH+g, HH=Hmax-wl when X=Y, otherwise HH=Hmax. The normalized tail lower bound uses K-Eps, HH and increments of G_i; upper bound K^2+max(ceil((nmax-K+Eps)^2/3),ceil(gamma^2/4)), gamma=ceil(D/17). For the total sum use nmin=tlo, upper nmax^2. A slice is excluded only by a violated necessary inequality; exclusion of all recursively bisected w-slices excludes the parent. b is additionally bisected within sufficiently small c,s boxes to tighten correlated bounds. All arithmetic is integer. The entire closed domain is covered; no missing terminal leaves.
 
-The proof is author-level, with a transparent exact Python certificate, not a fully kernel-formalized proof. The finite q<2000 composite branch and the sharper 1/17 are not claimed here.
+The proof is author-level, with a transparent exact Python certificate, not a fully kernel-formalized proof. The finite composite branch is now closed by the subsequent uniform theorem; the sharper general 1/17 is not claimed here.
 
 ## 6. A separate exact index-two full-fiber theorem
 

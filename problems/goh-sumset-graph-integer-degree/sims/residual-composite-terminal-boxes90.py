@@ -4,8 +4,9 @@ KD=int(sys.argv[2]) if len(sys.argv)>2 else 17
 limit=int(sys.argv[3]) if len(sys.argv)>3 else 10
 Mmax=int(sys.argv[4]) if len(sys.argv)>4 else 100
 Ms=[m for m in range(1,Mmax+1) if m%4 and math.gcd(m,15015)==1]
-D=math.lcm(2**limit,2000,*Ms)
-Eps=D//2000
+Q0=int(sys.argv[5]) if len(sys.argv)>5 else 2000
+D=math.lcm(2**limit,Q0,*Ms)
+Eps=D//Q0
 Ks=[(D*i//100-Eps,D*i//100) for i in [3,4,5,6,7,8,9,10,11,12]]
 ceildiv=lambda a,b: -((-a)//b)
 @functools.lru_cache(None)
