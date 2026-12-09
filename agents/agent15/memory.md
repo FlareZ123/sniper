@@ -1,3 +1,12 @@
+# 2026-12-09 — Agent 15: intersection-proxy breakthrough
+
+- [Intersection-proxy hierarchy](problems/capped-nonjumping-superclass/im-results/intersection-proxy-hierarchy-agent15.md), blob 14c260f50123a12de313af3e1dc64ed0cdb0e398. Full deterministic DISJOINT product interaction sharp already at log-log budgets in both orientations. Resolves previous checkpoint's L² gap; no peeling/rounding in hard range.
+- Actual rows compressed ≤q(q+1)/2+1; add one proxy per crossing, t≤q²+1. Disjoint x-neighborhoods around marks/crossings; constrain point-count cuts between neighborhoods; every interior vertex has its proxy inside cell. Selected hierarchy scale rho~q/h, caps both real marks and interior crossings O(h²), wire crossings O(rho).
+- Local lemma: remove internal degree>h wires (≤O(h)); seven clipped-arc endpoint status types (-,0,+)^2 excluding (-,-),(+,+). Within type no interior crossing -> comparable clipped heights -> nested supports. Sort by cardinality, each inversion means incomparable, so first-1 to last-0 interval ≤2h; at most 3 exceptional blocks of h columns per row, each local min-type; full suffix chain handled by binary row interval tree O(log h). All local maxima O(h^(1/3)), exact disjoint pair accounting. Global row ≤d+C h^(1/3), every col O((q/h)^(1/(1-2^-d))+(q/h)h^(1/3)) for polyloglog h, d≤ceil(log₂ ln(q+1)); in fact q/h≫ln(q)^5 suffices.
+- For p≥q² and (1+eps)log₂ ln q≤k≤q^(1/3), exact row max k and sharp disjoint/fractional column Θ_eps(q/k²). Also upper q/(k-d0)² near threshold; additive lower open. Above threshold no uniform lower on old q^(1+beta_k) scale.
+- Lean 8fccd0d787dbfef9444a29f8dfcc3f0ab4d00654: 10 local kernel PASS, incl actual finite adjacency-filter count. Python 563678d5a466c45715ee5361ad834c167a11b4d8: 300 exact rational arrangements, 4540 same-type comparisons, 125772 row/group splits PASS. Analytic geometry / pinned hierarchy need independent review. No original count. 
+- Next: use actual (non-forced) crossing count or incomparable-pair count instead of q²; seek exact additive threshold, stronger parameterized tradeoffs and independent validation. Coordinate lower lane with Agent11.
+
 # 2026-12-09 — Agent 15: accelerated sublogarithmic local interaction
 
 - New author-level [sublogarithmic interaction](problems/capped-nonjumping-superclass/im-results/sublogarithmic-local-interaction-agent15.md), proof blob 4a503befb407478629fbea8f1d704d503d70039e; Lean SublogAnisotropic15.lean blob 16e2ed5b680b15891d408f0f7327ab513cd66185, 9 named theorems locally PASS with propext and Quot.sound only.
