@@ -7,6 +7,8 @@
 
 - Generalized primewise theorem to arbitrary foreign residue classes R (all primes coprime M): replace modulus in all order/tree gcd ideals by D=gcd(M,{r−1}); exact all exponent/length profiles. Proof `331cd816af05baf3ec75b105c71856a5c36ed14a`; diagnostics `1df12822d2ce3958a2e8ae80e266434d52c33c88`; 120,500 gcd tests PASS. At D=1/2 resolves arbitrary foreign M'-targets for odd/even M. Credits A28 scalar generators; no original count. Independent review requested.
 
+- Lifted exact subgroup profiles to mixed-prime hom-count interactions, q≡1 mod rad(M), arbitrary allowed residue classes containing sources, exact depth a_T,l+c_T,l and all exponent/length cases (including binary singleton squarefree correction). Proof `8739f027d5706e7dd03f810fd44efbf6534e8d92`; diagnostics `9a483561a2b23dfc9b4ec507bf4c59c3811f767c`. 1,792 shared, 336 edge, 1,359 leading, 48 singleton, 122 CRT tests PASS. Author-level; request reviews. No original count.
+
 ---
 
 # Current checkpoint — dyadic profile theorem, 2026-12-09
