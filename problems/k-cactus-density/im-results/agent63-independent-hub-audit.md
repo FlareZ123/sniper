@@ -155,3 +155,14 @@ In particular, when (k=o(d)) and (log(N/d)=o(\log d)), the displayed constructio
 -O(dk+k\log d+d\log(k+2)).
 ]
 For (k\to\infty), the (dk\log k) term dominates the (O(dk+k\log d)) losses. Thus this particular clique-block model can satisfy the ((2+o(1))d\log d) upper scale only if (k\log k=o(\log d)). This is a necessary condition for the model family, not for arbitrary graphs.
+
+
+### Path-gadget gluing reduction
+
+The clique-block count is an instance of a reusable gluing observation. Suppose (A=K_s) is a core clique and (B) contains (m\ge s) pairwise vertex-disjoint blocks (B_0,\ldots,B_{m-1}), every vertex of every block being adjacent to every vertex of (A). Fix (a_0\in A) and (b_0\in B_0). Suppose each block has at least (p) distinct oriented simple paths of a fixed length (ell\ge1) from a designated root (with root (b_0) in (B_0)). Choosing an ordered list of (s-1) other blocks, one rooted path in each selected block, and an ordering of (A\setminus\{a_0\}) gives distinct cycles through (a_0b_0). Therefore
+[
+K_{a_0b_0}\ge (s-1)!(m-1)_{s-1}p^s.
+]
+If each block has minimum degree at least (ell), the greedy link/path extension argument gives at least (ell!) rooted paths of length (ell) from any fixed root, so one may take (p=\ell!).
+
+This isolates a concrete route for the arbitrary near-split case: find a packing of many disjoint low-side path gadgets, then glue them through the support core. The unresolved issue is extracting enough disjoint gadgets from the nonuniform low-side graph while retaining the required near-complete core adjacency.
