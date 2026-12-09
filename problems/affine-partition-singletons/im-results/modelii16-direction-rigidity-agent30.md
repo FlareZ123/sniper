@@ -47,3 +47,6 @@ Reproduce with Python 3:
     python3 sims/ModelII16Directions30.py --cover /tmp/cover16
 
 The latter writes both plain integer exact-cover matrices and row metadata. It is not necessary to solve the second because of the affine equivalence and shear orbit. A limited local dancing-links search did not return a cover, and is not evidence of infeasibility. The exact-cover feasibility remains the sole residual half-size spatial question for GF16. This reduction does not decide smaller/larger vertical multiplicities, GF16 model-II attainment in general, or the unrestricted singleton minimum. No complete source problem is newly solved. The field/parity and geometry bridges are analytic; the finite ranks and exhaustive five-bit enumeration are exact executable checks, not a kernel-formalized Lean proof.
+
+
+**Subsequent complete half-size exclusion:** [unrestricted GF16 k8 theorem](modelii16-half-unrestricted-agent30.md) uses 426 binary assignment constraints, 1408 odd patterns in 134 orbits, and 953-row partial exact covers of the special point/plane incidences; all 134 UNSAT, 21150400 nodes. Thus GF16 k8 is impossible, not just direction-rigid.

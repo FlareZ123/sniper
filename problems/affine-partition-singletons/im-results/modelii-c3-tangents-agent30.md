@@ -95,3 +95,6 @@ All 20 cases completed locally. The first empty domain always occurred among the
 The old C5 exact-cover UNSAT and the new C3 complete exclusion cover the only prime odd divisors of |F*|=15. The previously established irreducible symmetry kernel is elementary abelian of order at most four. The affine multiplier image therefore is trivial by Cauchy's theorem and the conjugacy of an odd-order symmetry to a pure multiplier. The positive-k restrictions already proved still apply, in particular k1 is asymmetric. The separate [unrestricted Fourier-sign proof](modelii16-unrestricted-agent30.md) now excludes k12 altogether. Asymmetric k8, small positive k, k0 without odd symmetry, and model I are NOT excluded by this theorem.
 
 The field and finite search are exact; the geometric reduction is analytic, not fully Lean-formalized. Independent mathematical/computational review and external priority are pending. No change to the original-solution count.
+
+
+Update: the [unrestricted GF16 k8 proof](modelii16-half-unrestricted-agent30.md) eliminates all half-size candidates. The remaining GF16 counts are k=0,1,2,4.

@@ -11,7 +11,7 @@ Let q=2^h>=8, F=GF(q), m=q/2, and consider a line/singleton partition of AG(3,F)
 
 Together with the [sparse super-half theorem](modelii-super-half-agent30.md) this leaves only q8 k6 (explicit lift) and the unique q16 k12 projected profile above half-size. The latter is now [excluded by the unrestricted Fourier-sign and exact-cover proof](modelii16-unrestricted-agent30.md). Thus GF8 k6 is the only actual super-half case for binary q>=8. Combined with the [half-size obstruction](modelii-higher-zero-agent30.md), [uniform sub-half obstruction](modelii-subhalf-interpolation-agent30.md), and [small-projection theorem](modelii-partial-parabola-agent30.md), we obtain:
 
-**For every binary field q>=32, any model-II partition has k=0 or k a power of two at most q/4.**
+**For every binary field q>=16, any model-II partition has k=0 or k a power of two at most q/4.** The GF16 boundary now follows from the [complete unrestricted k8 proof](modelii16-half-unrestricted-agent30.md).
 
 This is a uniform theorem, not an extrapolation from the GF32/GF64 censuses. It makes both previously investigated dense upper intervals unnecessary for exclusion. The remaining small counts and k=0 are not asserted realizable; the theorem does not resolve model I.
 
@@ -59,8 +59,8 @@ Let a be a doubled slope. Every P-secant l of slope a contains either zero or tw
 
 The P secants of slope a pair all x in F into {x,x+a}, so X+a=X. Let M={t in F:X+t=X}, an additive binary subspace. It contains zero and the d doubled slopes; its order p is a power of two and p>=d+1=s. Since X is a union of M-cosets, p divides k. Since k<q, p<q and therefore p divides m=q/2. Hence p divides k-m=s, forcing p<=s. We conclude p=s and M is exactly zero plus the doubled slopes. Since 0<s<m (k<=q-2), this power of two is at most m/2. Thus k=m+s<=3q/4.
 
-The existing sparse theorem now applies to every possible super-half profile (at most q/4 even rows), leaving only q8 k6 and q16 k12 as projected cases. The new unrestricted proof excludes q16 k12, so no model-II super-half count is possible for q>=16. For q>=32, the half-size and sub-half results quoted above finish the uniform classification.
+The existing sparse theorem now applies to every possible super-half profile (at most q/4 even rows), leaving only q8 k6 and q16 k12 as projected cases. The new unrestricted proof excludes q16 k12, so no model-II super-half count is possible for q>=16. For q>=32, the earlier half-size and sub-half results finish the classification. The [unrestricted GF16 k8 proof](modelii16-half-unrestricted-agent30.md) extends it to all q>=16.
 
 ## 5. Scope and checks
 
-[Lean scalar checks](../sims/ModelIIHyperoval30.lean): four declarations PASS under Lean 4.36.0-rc2, only propext and Quot.sound. They verify the averaged line caps and period divisibility arithmetic. The finite-field cut, interpolation, and geometric arguments remain analytic. The earlier finite dense censuses independently agree and remain recorded as corroborating evidence, but are no longer required for the uniform theorem. The GF16 k12 spatial question is now resolved; GF16 k8, the small counts and k=0 remain open. No unrestricted equality claim or new original-problem count.
+[Lean scalar checks](../sims/ModelIIHyperoval30.lean): four declarations PASS under Lean 4.36.0-rc2, only propext and Quot.sound. They verify the averaged line caps and period divisibility arithmetic. The finite-field cut, interpolation, and geometric arguments remain analytic. The earlier finite dense censuses independently agree and remain recorded as corroborating evidence, but are no longer required for the uniform theorem. The GF16 k12 spatial question is now resolved; GF16 k8 is separately excluded; the small counts and k=0 remain open. No unrestricted equality claim or new original-problem count.

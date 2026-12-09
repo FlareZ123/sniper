@@ -8,7 +8,7 @@ Let q=2^h>=8, F=GF(q), m=q/2 and T the absolute trace. Suppose a line/point part
 
 1. For q>=64, every even k=q-e with 0<e and 36(e-1)<=q is impossible. The case q=32,e=2 is also analytically impossible. This excludes a uniform dense band beyond the super-half sparse obstruction.
 2. An exact linearized graph census independently excludes GF16 k14, GF32 k26/28/30, GF64 k60/62 and GF128 k126.
-3. Combining with the preceding [super-half theorem](modelii-super-half-agent30.md) and [half-size theorem](modelii-higher-zero-agent30.md), **every k>=q/2 is impossible for GF32**; its only possible vertical multiplicities are now 0,1,2,4,8 (the prior small-multiplicity classification). GF16 had only the k12 projection above k=8; the subsequent [unrestricted spatial proof](modelii16-unrestricted-agent30.md) excludes it. GF16 k8 remains open. GF8 k6 is realized by the preceding explicit witness.
+3. Combining with the preceding [super-half theorem](modelii-super-half-agent30.md) and [half-size theorem](modelii-higher-zero-agent30.md), **every k>=q/2 is impossible for GF32**; its only possible vertical multiplicities are now 0,1,2,4,8 (the prior small-multiplicity classification). GF16 had only the k12 projection above k=8; the subsequent [unrestricted spatial proof](modelii16-unrestricted-agent30.md) excludes it. GF16 k8 is separately [excluded](modelii16-half-unrestricted-agent30.md). GF8 k6 is realized by the preceding explicit witness.
 
 The uniform analytic exclusion is a necessary restriction on model-II equality realizations, not unrestricted nonattainment.
 
@@ -114,7 +114,7 @@ Replay: python3 ModelIIDense30.py 16 2; python3 ModelIIDense30.py 32 2 4 6; pyth
     64    4    60        166            2:60,3:15,4:4,5:64,6:10,8:6,9:6,10:1  236259          0
     128   2   126          1            12:1                                   197097          0
 
-GF16 k14 and all three remaining dense even GF32 multiplicities are therefore excluded. For GF32, the earlier half-size and sparse-super-half theorem plus these checks eliminate every k>=16. The small projection classification permits only k=0,1,2,4,8 below that. The GF16 k12 projection is now [spatially excluded](modelii16-unrestricted-agent30.md); GF16 k8 and smaller multiplicities remain open.
+GF16 k14 and all three remaining dense even GF32 multiplicities are therefore excluded. For GF32, the earlier half-size and sparse-super-half theorem plus these checks eliminate every k>=16. The small projection classification permits only k=0,1,2,4,8 below that. The GF16 k12 projection is now [spatially excluded](modelii16-unrestricted-agent30.md); GF16 k8 is separately excluded; smaller multiplicities remain open.
 
 ## 7. Verification and limitations
 

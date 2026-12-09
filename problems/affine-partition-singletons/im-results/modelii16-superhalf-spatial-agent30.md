@@ -92,7 +92,7 @@ All are complete exhaustive runs, no timeout. The solver picks the uncovered col
 
 ## 4. Frontier
 
-The unrestricted instance has 8004 candidate individual affine lines after the global z-translation normalization and unique direction table. An exact parity linearization of point/plane coverage and bundle/direction assignment gives nontrivial restrictions on assignments, but is feasible; parity alone does not establish a contradiction. The subsequent [unrestricted assignment and paired Fourier-sign sieve](modelii16-unrestricted-agent30.md) resolves k12 completely (1820 orbit cases; 2518 residual covers, all UNSAT). GF16 k8 remains open. No novelty or independent review claim beyond author-level evidence. The original source-problem count is unchanged.
+The unrestricted instance has 8004 candidate individual affine lines after the global z-translation normalization and unique direction table. An exact parity linearization of point/plane coverage and bundle/direction assignment gives nontrivial restrictions on assignments, but is feasible; parity alone does not establish a contradiction. The subsequent [unrestricted assignment and paired Fourier-sign sieve](modelii16-unrestricted-agent30.md) resolves k12 completely (1820 orbit cases; 2518 residual covers, all UNSAT). GF16 k8 is separately [excluded](modelii16-half-unrestricted-agent30.md). No novelty or independent review claim beyond author-level evidence. The original source-problem count is unchanged.
 
 ## 4a. Complete single natural GF4 shear involution exclusion
 
