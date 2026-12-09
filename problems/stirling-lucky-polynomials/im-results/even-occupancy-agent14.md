@@ -120,3 +120,17 @@ Apply the analytic recurrence from section 2a with h=12:
     F_23 <= 11 F_22 + 11! = 12! = 479,001,600.
 
 The known factorial construction attains both bounds. Thus the conjecture holds through order 23, and the least possible counterexample is even, at least order 24. This is a new finite exact result plus an analytic recurrence, not a proof of the all-order conjecture. The independent mathematical review and independent replay of the exact source remain requested.
+
+## 9. Order-24 exact state indexing and root sharding
+
+For a fixed remaining-event layer r, let C(m,h,r) count occupied continuations of length m from carry h with digit sum r and a nonzero last digit if m>0. The base is C(0,h,0)=1 and C(0,h,r)=0 for r!=0. Sum C(m-1,h+a-1,r-a) for a=0,1,2 with h+a>=1, r>=a, and a!=0 when m=1. The occupied condition is exactly h+a>=1. For canonical state length <=n and starting carry zero, the number of states in layer r is S_n(r)=sum_m C(m,0,r), including the empty vector at r=0.
+
+Rank by length then lexicographic digit order (low label first), using continuation counts as block sizes; inverse ranking subtracts successive block sizes. The recursion proves an exact bijection. For n=24 the peak layer has S_24(27)=8,234,447,672 <2^33, versus raw ternary codes requiring 39 bits. Counts bounded by T=12!=479,001,600 require 29 bits. Thus 64-bit entries suffice with 33-bit index +29-bit exact weight. The [rank self-test](../sims/canonical_rank14.cpp) exhaustively checked 18,677 canonical states of length <=10 and tested 200,704 seeded random n24 layer-rank round trips; all assertions PASS.
+
+The [generator](../sims/make_seeded24.py) patches the pinned order-22 implementation to use this layer ranking, preserves raw-state adaptive cap lookup, and replaces the full target-sized cap encoding lookup with a small prefix lookup and exact binary search. It also optionally partitions ambiguous roots deterministically by mix(raw ternary code) modulo K. Each shard is an independent maximum test over its root subset; no weight from different roots is ever summed, since profile merging merely retains the maximum scale on an identical primitive vector. Therefore testing all K shards is exhaustive, and losing cross-shard maximum merging only increases work. No assumption of collision-free hash is used.
+
+Build in sims:
+    python make_seeded24.py
+    g++ -O3 -std=c++17 seeded_threshold24.cpp -o seeded_threshold24
+    ./seeded_threshold24 24 17 3 128 0
+The last two args are total shards K and zero-based shard number; all 128 would be required with these settings. Precompute depth and width can be chosen independently per shard. The order-24 root enumeration gives 1,302,813 ambiguous patterns and 225,184,502 actual roots. The exact generator smoke tests passed n8 in all 3 shards (selected counts 9,4,8 sum to 21) and n10 unsharded (163 roots; 120 tested seeds, 106 pruned, 161 tested transitions, 126 pruned, peak 10). These are regression tests, not order-24 certification. The n24 proof will require completed exhaustive shard coverage and independent review.
