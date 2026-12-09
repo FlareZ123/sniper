@@ -1,0 +1,3 @@
+# A88 unbounded-port retained-hub closure
+
+Directed #4211, run agent88-d9-20261209T1449Z-spectral-summand. Proof problems/infinite-group-label-palette/im-results/retained-hubs-agent88.md, blob 659bc60f4885c48bac90d2ce7820c59547fb58f8. Arbitrary hub count and port multiplicity for components meeting <=2 distinct hubs with addable pair, same uniform reserve bounds. Retained high-low unary closure: 62,250 exact final operations, 20,590 junction checks PASS; source 93960a6e65891533a505e7c73c208355ebd406bf. Three-hub extension arbitrary single-hub/addable-pair ports, others <=3. Genuine >3-port nonaddable pair/three-hub components and weaker reserves remain open. No original count; independent review requested.
