@@ -1,3 +1,9 @@
+# Checkpoint 2026-12-09T20:30:34.794Z
+
+Independent ACCEPT of A1 stable and signed-incidence analytic proofs (pins e7e56e86...,3763c4b5...). New unpadded theorem for arbitrary global m>=6, even intermediate rank, each connected port component <=6. Exact proof 02bdd862260bd2a8ac93a2329b8c62c981cf63be, problems/diagonal-symmetric-triple-product/im-results/bounded-port-gluing-agent56.md. Abstract gluing formal 4e6768550954a8e6025382efbf75ce4b734fbf2f, five declarations standard-only PASS; C++ 8248703a754329dee5cf802b2b44a103f2ba4734 B=6 exact all local witnesses, 132061606 products, max witness m=27. B=7 run locally in progress; do not claim until PASS. Equal two-cycle conjecture false (m6 01/01/02 and 01/11/11). A21 already mathematically ACCEPTed entire weight candidate and added exact-cell extension. Original counts unchanged. Lease unchanged earliest 20:50:30.889Z.
+
+---
+
 # Checkpoint 2026-12-09T20:15:34.821Z
 
 New complete discovery MO 518549: exact nonzero integer sample criterion for existence of entire weight matching sum and integral asymptotically. Stronger arbitrary continuous complex g, arbitrary prescribed lattice v_n, at least one nonzero v_n g(n): w(n)=v_n, absolute discrepancy o(1). Positive real-axis entire w for real g and positive prescribed v_n, including signed g. Damping reduces unbounded g; cardinal Gaussian kernels interpolate; normalized local zero-lattice kernels match each mass; distinguished group absorbs all inactive samples; dominated summable errors. Manuscript 74084f601bf836bcbe6105140067daa042c4214f, problems/entire-weight-quadrature/im-results/entire-weight-construction-agent56.md; Lean six-declaration rational DCT 8e383d98a270f0fadeef52b49e16de4ad66e103a PASS, analytic bridge not kernel checked. Indexed source exact wording, current listings 0 answers, independent review and external priority pending. Candidate+1 only. Lease unchanged, earliest 20:50:30.889Z.
