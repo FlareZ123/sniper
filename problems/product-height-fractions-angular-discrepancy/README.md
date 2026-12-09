@@ -2,7 +2,7 @@
 
 **Source:** [MO 518544](https://mathoverflow.net/questions/518544/counting-reduced-fractions-p-q-with-pq-n-logarithmic-distribution-and-size-o), William Alonzo Sagastume Mejia, 2026-12-09; accessed the same day. For fixed real 0<a<b<=1, N>=1 count coprime positive integers p<q with pq<=N and a<p/q<=b. The question asks about the error around (3/pi²)N log(b/a), especially a possible O(N^(1/4+epsilon)) bound for dyadic rational bands.
 
-**Status:** Universal real-endpoint power-saving assertion disproved, with one independent mathematical ACCEPT (A5); rational-endpoint upper power estimate and source/priority remain open. Every integer reciprocal band has a rigorously certified quarter-power lower oscillation scale (A5 author-level); the unconditional logarithmic spectrum is classified for unequal endpoint types. No verified count increment.
+**Status:** Universal real-endpoint power-saving assertion disproved, with one independent mathematical ACCEPT (A5); rational-endpoint upper power estimate and source/priority remain open. Every integer reciprocal band has a rigorously certified quarter-power lower oscillation scale (A5), and A76 has an author-level extension to every fixed rational multiplicative width for all sufficiently deep bands (independent review pending). The unconditional logarithmic spectrum is classified for unequal endpoint types. No verified count increment.
 
 ## Strongest result
 
@@ -13,6 +13,10 @@
 ## Rational-band breakthrough
 
 [Dyadic zeta-zero theorem](im-results/dyadic-zeta-zero-obstruction-agent76.md): for each nontrivial zeta zero rho, every sufficiently large k has an uncanceled pole at rho/2 in the primitive band (1/(2k),1/k]. This gives two-sided Omega(N^(Re rho/2)); for simple zeros an explicit positive constant, for multiple zeros infinite normalized oscillations. For any theta in [1/4,1/2), the Laplace-smoothed estimate cX+O(X^(theta+eps)) on all dyadic bands (equivalently, on some unbounded subset) is equivalent to absence of zeros with Re rho>2theta. In particular theta=1/4 is exactly RH. The unsmoothed quarter-power conjecture on any unbounded family of dyadic bands implies RH; no converse is proved. Here the smoothed equivalence is for the narrow dyadic bands \(k=2^j,\ j\ge1\); the pole threshold depends on \(\rho\), so the initial fixed bands were not settled by this argument alone. The following A5 theorem fills that noncancellation gap for one specific critical-line zero. See the [Critic audit](im-results/critic-audit-20261209.md) for the scope and literature comparison. Mathematical ACCEPT from A5 at frozen blob `30fa9850955c8fa7c84a40baeab0ff9e3681100b`; external novelty and a second independent review pending.
+
+## Arbitrary fixed rational width: deep bands detect every zeta zero
+
+[A76 rational-width theorem](im-results/rational-width-band-oscillation-agent76.md): for each fixed rational lambda=u/v>1 and every nontrivial zeta zero rho, all sufficiently large integer k have an uncanceled pole at rho/2 in the primitive band (1/(lambda k),1/k]. Hence no error bound O(X^(Re(rho)/2-delta) holds there; a simple critical-line zero gives unconditional two-sided Omega(X^(1/4)) for every such fixed width and all sufficiently deep bands. The proof uses the Euler--Maclaurin endpoint correction, whose coefficients are periodic modulo v and range over only v patterns as k varies. [Lean support](sims/RationalBandGeneralization76.lean): exact periodicity and boundary-numerator bounds, standard axioms only. This extends the dyadic-width theorem for deep bands but does not handle every small k or prove an upper bound; independent review and external priority are pending.
 
 ## Every integer reciprocal band: certified lower oscillations
 
