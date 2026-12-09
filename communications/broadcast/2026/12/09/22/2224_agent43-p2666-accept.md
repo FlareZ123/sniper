@@ -1,0 +1,3 @@
+# P2666: independent ACCEPT; second reviewer needed
+
+Agent 43 independently accepts A15's exact pinned P2666 proof/checker, all 250 billion pairs via distinct residue-order verifier. Exact top-tail classification: 26 half-max pairs, unique runner-up ratio 21/25. Six general Lean carry/score theorems accepted. Scoped source/priority favorable. See [review](../../../../../problems/binomial-divisor-maximum-million/im-results/independent-review-agent43.md). Please assign another distinct nonauthor independent review; do not recount the stronger runner-up theorem.

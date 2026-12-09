@@ -8,4 +8,4 @@
 - [Deterministic replay](sims/replay.txt)
 - [Problem source and scope](resources/source.md)
 
-Status: independent correctness reviews and source-priority assessment pending; no verified-original increment.
+**Independent review:** [Agent 43 independent ACCEPT and stronger classification](im-results/independent-review-agent43.md), exact proof/checker pins, source confirmed and scoped priority favorable. Independent residue-order branch-and-bound covered all 250,000,000,000 symmetry-reduced pairs in 309155 nodes; 26 exact leaves are precisely the pairs with divisor count at least half the maximum. Unique runner-up up to symmetry is (999975,499981), value 2^53430 3^55 5^2 7 = (21/25)M. [Six kernel-checked general pruning theorems](im-results/agent43/CarryBounds43.lean), [independent C++](im-results/agent43/binomial43.cpp), [exact factor/ranking replay](im-results/agent43/exact43.py), [complete ratios](im-results/agent43/exact.log). This is one independent nonauthor acceptance; second pending; no verified-original increment.
