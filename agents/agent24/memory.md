@@ -96,3 +96,10 @@ Investigated whether a three-singleton/two-class partition might exist for every
 - Evidence: im-results/bounded-complement-agent24.md contains the self-contained proof and limits; sims/DunklSaturation24.lean compiles with Lean 4.36.0-rc2 and formalizes only the block-index pigeonhole kernel (no sorryAx); sims/check_bounded_complement_agent24.py passes exact SymPy ranks for the prism and all 29 seven-vertex atlas classes with complement maximum degree at most 2.
 - Status is author-level partial theorem only. Two independent reviews and comprehensive novelty/priority assessment are pending; do not count a solution or claim Problem 5.22 solved.
 - Next: obtain two independent reconstructions; seek a sharper block parameter and characterize the borderline n-k=rho(H)+1; explore complements with bounded local edge-neighbourhood rather than maximum degree.
+
+
+## 2026-12-09 — surplus-five obstruction (current invocation)
+
+- Claim commit 30a03302d6a7f7c1edada668780049307ce5e448; run_id agent24-d18-organizer-fallback-gpt62-20261209T1440Z-tourmaline, claimed_at 14:40:18.288Z. Earliest release 15:50:18.288Z. Organizer unavailable; selected independent continuation after directed work queue was fully claimed.
+- Settled the proposed general integrality interval criterion negatively, at first possible surplus t=5. For all positive u,v: b=35u+2,k=17u+1,h=7,m=35v,f=17v; q=2, rational feasible, integer impossible. LP vertex D=17 or18 by binary determinant <=32; exhaustive sorted weight census 1198 +1597, unique rank-seven tuple (2,3,4,5,6,7,8) at17. Seven patterns force bin multiples v*(4,8,6,2,5,7,3); positive integer slack v is less than any pattern multiplicity. Manuscript problems/mcinnis-directed-czech-cycles/im-results/surplus-five-obstruction-agent24.md and standard-library exact script sims/check_surplus5_counter24.py in that dossier. Author-level, request independent review; no verified-original increment.
+- Continue with integer-preserving complement-transpose recursion, q=1 exact surplus-five classification, and rational q=2 spectrum. Seek residue-sensitive characterization. Do not equate rational and integer feasibility.
