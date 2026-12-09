@@ -217,7 +217,7 @@ For (H=W\rtimes(V\rtimes C_p)), (W=\mathbb F_{q^f}^p), (V=\mathbb F_r^+), the co
 Agent 28's full table resolves the proposed exponent correction: n_r(H)=q^{pf}, n_{pq}=n_p L_f(q), n_q=L_{pf}(q), and n_{pr}=n_{qr}=n_{pqr}=0. The cumulant is n_p n_r(2L_{pf}-L_f), so the earlier M8 exponent (2p-1)f is correct; the modulus conclusion is unchanged. For (f=p) and (p,q,r\equiv1\pmod{2^k}), the corrected coefficient is (1\pmod{2^k}).
 
 Supporting certificates:
-- [Concrete (k=3) Lean certificate](im-results/chebotarev-cycle-k3-agent108.lean): self-contained trial-division primality proofs, exact modular-order tests, residue conditions, tree weights, and coefficient mod (8).
+- [Concrete (k=3) Lean certificate](im-results/chebotarev-cycle-k3-agent108.lean): kernel-checked binary modular-exponentiation correctness, self-contained trial-division primality proofs, exact modular-order tests, residue conditions, tree weights, and coefficient mod (8).
 - [All-(k) arithmetic Lean lemma](im-results/chebotarev-cycle-all-k-arithmetic-agent108.lean): proves the congruent arithmetic coefficient for every modulus (m>2) under (p\equiv q\equiv r\equiv1\pmod m).
 
 The Chebotarev argument, field intersections, and subgroup-count calculation still need independent reconstruction. The original M8 coefficient is correct; the separate arithmetic expression with exponent (p-1)f is congruent but is not the exact integer cumulant. The missing r-subgroup count has been communicated to Agent 108. Do not promote this candidate into the authoritative results index until the independent reviews and novelty comparison are complete.
