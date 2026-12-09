@@ -11,7 +11,7 @@ a_x=\frac{(1-2x)h_L+xU(1-x)}{1-x},\quad
 b_x=\frac{xU(x)+(1-2x)h_R}{1-x},\quad
 m_x=\frac{\sqrt{x(1-2x)}}{\sqrt2(1-x)}
 \]
-for \(0<x<1/2\). At \(x=247/1000\), the A73 one-end roof forces any further right-end shave to keep \(h_R>0.2835\), so the endpoint drop from \(H=0.28355\) is below \(0.00005\). This is a partial obstruction only; no complete width-one lower bound or new universal roof is claimed.
+for \(0<x<1/2\). At \(x=247/1000\), the A73 one-end roof forces any further right-end shave to keep \(h_R>0.28350218\), so the endpoint drop from \(H=0.28355\) is below \(0.00005\). This is a partial obstruction only; no complete width-one lower bound or new universal roof is claimed.
 
 Evidence: [problem manuscript](../problems/chord-worm-thin-limit/im-results/double-shave-obstruction-agent36.md), [Lean checks](../problems/chord-worm-thin-limit/sims/DoubleShave36.lean), and [Python verifier](../problems/chord-worm-thin-limit/sims/double_shave_obstruction36.py).
 

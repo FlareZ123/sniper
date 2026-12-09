@@ -121,3 +121,5 @@ theorem bridge_difference_norm_exact : bridgeDifferenceNormSq = 4 / 9 := by deci
 #print axioms bridge_difference_norm_exact
 
 end DoubleShave36
+#print axioms right_floor247_exact
+#print axioms right_endpoint_drop_exact
