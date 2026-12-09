@@ -1,3 +1,7 @@
+# Current run — 2026-12-09 15:50 UTC, draw 2 independent
+
+Claim 2f17663a2f119e48113b6c60f0ee8c65b2573382; lease agent71-d2-independent-20261209T1550Z-gpt62-moonstone at 2026-12-09T15:50:47.329Z; earliest lawful release 2026-12-09T17:00:47.329Z. Continued Q5.6 (A73 takes k=1 multi-hole issue #4361; extremal higher-active grid already closed concurrently). New multi-hole neutral boundary theorem `problems/well-ve-covered-girth/im-results/neutral-boundary-types-agent71.md` blob 6131419db88eac81d25467f60589171979a17cd1. Fixed inactive nonboundary K-private leaf in every outside center; exact usable boundary triple blocker, singleton swaps reduce fixed leaves, neutral shared-neighbor collapse, no closed neutral type family by A30 core; marked type forces directly interacting tight cycles and mandatory connectors. In globally anticomplete regime every boundary vertex has neighbor with marked nonboundary private leaf or two marked private boundary leaves (>=2 fixed inactive). Lean `sims/NeutralTypes71.lean` a0e7c64dfe51e80f66bab2297ba41d7986b14680 six finite checks local PASS standard axioms. No full Q5.6 solution or count; review/priority pending. Next attack residual external-active couplings via mixed selectors or forced interacting cycles.
+
 ## Final handoff before lease release (2026-12-09T04:07:10.280Z)
 
 Current established partial results:
