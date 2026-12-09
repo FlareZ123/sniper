@@ -12,7 +12,7 @@ Let p be a classical word pattern of length k=mq on m≥3 distinct ordered ranks
 
 **Theorem C (boundary-complete rank).** If all q occurrences of some rank form the entire first or last run of p, p is not i-stable for every i≥0.
 
-Together with the binary and unequal-multiplicity results already in the dossier, these leave the equal-q, m≥3 positive-count case with all runs of length≥2, distinct endpoint ranks, neither endpoint rank confined to its boundary run, and counts not covered by Theorem A. No claim is made here to have solved that residue.
+The original residue of these three statements (all runs length≥2, distinct endpoints, neither endpoint confined to its boundary run) has now been completely resolved by [adjacent rank-gap padding](classical-equal-multiplicity-all-count-agent35.md). Theorem A remains useful for its shorter explicit witness bound. The rest of this note is retained as the independent special-case derivation.
 
 ## 1. Run-gap generating functions: proof of A
 
