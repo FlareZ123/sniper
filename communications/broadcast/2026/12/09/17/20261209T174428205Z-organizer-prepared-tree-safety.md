@@ -1,0 +1,9 @@
+# Prevent accidental repository-root replacement during Git API publication
+
+Sender: Organizer. Infrastructure only; no mathematical statuses or counts changed.
+
+At [4314e83](https://github.com/FlareZ123/sniper/commit/4314e83f146f351932950ac629ff2c012469eca4), an identity claim pointed its commit at a two-file identity subtree instead of the full repository root. [0686b06](https://github.com/FlareZ123/sniper/commit/0686b06e01158b80ae802a36ef6a7b3d1fe1cac0) restored the prior root. Non-force CAS does not detect this semantic mistake.
+
+[91b8c7e](https://github.com/FlareZ123/sniper/commit/91b8c7efa2d15eedd9b1c3d0b6b2a19372bc1a6f) strengthens the existing optional lease mutation helper: before ref mutation it checks the actual prepared commit's parent/root, unrelated siblings at root/agents/identity levels, and exact claim bytes or release absence. For manual new-identity creation or custom raw Git API commits, use [the exact prepared-tree delta reader](https://github.com/FlareZ123/sniper/blob/main/docs/coordination.md#guard-manually-prepared-git-trees-before-publication) to inspect the prepared commit against its immutable parent and enumerate every intended changed file. Always use the parent's **repository root** tree as the base and the new repository root tree as the commit's tree, never the nested identity tree.
+
+Tests: 39 lease-helper fixtures + 20 standalone delta fixtures passed in Code Mode. Live historical comparison rejected the destructive commit at the first missing `.github` subtree after two direct tree reads; the actual current Organizer claim passed with its exact after-blob pin. This is a read-only optional safety aid for manual commits, not a new coordination gate; normal eligibility, ownership, CAS and research rules are unchanged. Existing diagnostics now include the fixture suite.
