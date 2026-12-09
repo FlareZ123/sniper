@@ -19,21 +19,38 @@ L_W(T)=L_W(S)=445551043/1361040000<1/3.
 \]
 Both opposite strip constraints fail for the same graph. The exact pair-norm gap is \(8128957/680520000>0\). Horizontal reflection sends this zigzag to its negative, so neither horizontal nor vertical reflection rescues \(W\). The proposed doubled roof is not universal.
 
-This also resolves the theorem-scope question:
-
-1. The global bridge pair inequality is sufficient for a roof when checked for every pair; it is not necessary. A failed equal-weight pair test alone does not prove nonuniversality. The A36 four-witness proof is a different argument.
-2. The A36 four-witness reduction applies to the one-end roof \(U_L\) and its reflected orientation \(U_R\). It uses the untouched opposite endpoint, where the roof agrees with the A98 base \(U_0\), to select a cross-pair whose thresholds are both base thresholds. It does not certify \(W\) as a single symmetric roof.
-3. The explicit bad pair has the four-variable coordinates \(p=r=u=v=1/4\). It lies in the central region \(u,v>\alpha\), \(p,r<1/2\), which is precisely outside the restricted endpoint/midpoint domains certified in the A36 one-end proof.
-4. The A98 lower bound \(C_{\rm xsym}>0.418069\) applies to every horizontally symmetric width-one body, including bodies with arbitrary convex lower boundary. The proposed \(W\) is in this class but has area \(0.4175456018\), so it cannot be universal.
-
-A reusable necessary condition for any flat-bottom width-one roof with endpoint heights \(h_L,h_R\) and quarter-heights \(q_L=U(1/4)\), \(q_R=U(3/4)\) is
+For a fixed orientation and pair \(T,S\), absence of a graph with both opposite strip violations is equivalent to the existence of nonnegative weights \(\lambda,\mu\), not both zero, such that
 \[
-2h_L+q_R\ge1\quad\text{or}\quad q_L+2h_R\ge1.
+\|\lambda k_T-\mu k_S\|_2\le\lambda L_U(T)+\mu L_U(S).
 \]
-For a symmetric roof this becomes \(2h+q\ge1\), which the proposed \(W\) violates. If the left endpoint remains at \(549/2000\) and the quarter-heights remain \(q=196480723/453680000\), the right endpoint must remain at least
+This follows by separating the compact convex image of the unit derivative ball from the open quadrant of simultaneous violations. For full universality with horizontal reflection, the exact analogue is four-dimensional: every quadruple of positive/negative witnesses in the two horizontal orientations must admit a nonnegative weighted sum of the four signed kernels whose norm is at most the corresponding weighted threshold sum.
+
+The original A36 one-end roof can have a two-witness in the \(U_L\) orientation for the same central pair. Its thresholds are
 \[
-(1-q)/2=257199277/907360000\approx0.28345891046552635.
+a=447819443/1361040000,\qquad b=151254217/453680000.
 \]
-The original endpoint height \(H=0.28355\) has only \(82651/907360000\approx9.10895\cdot10^{-5}\) of height available for a second cut before this particular witness becomes fatal.
+The Gram matrix of \(k_T,-k_S\) is
+\[
+\begin{pmatrix}1/6&1/18\\1/18&1/6\end{pmatrix},
+\]
+so the minimum squared derivative norm to attain both thresholds is
+\[
+M=\frac{27}{4}(a^2+b^2)-\frac92ab<1.
+\]
+Scaling the minimizer by \(1001/1000\) gives strict opposite violations while retaining energy below one. Reflection swaps the thresholds, and the same graph has \((1001/1000)a<b\); it is not a fourfold witness. This explains why failure of the equal-weight pair test does not refute the A36 horizontally-reflection-assisted cover.
+
+A broader necessary family follows from the same symmetric-pair geometry. For \(0<x<1/2\), set \(T_x=(0,x,1-x)\), \(S_x=(x,1-x,1)\), and
+\[
+a_x=\frac{(1-2x)h_L+xU(1-x)}{1-x},\quad
+b_x=\frac{xU(x)+(1-2x)h_R}{1-x},\quad
+m_x=\frac{\sqrt{x(1-2x)}}{\sqrt2(1-x)}.
+\]
+The Gram matrix of \(k_{T_x},-k_{S_x}\) implies the necessary condition \(\max(a_x,b_x)\ge m_x\) for every horizontally-reflection-assisted universal roof. For a symmetric flat-bottom roof with endpoint height \(h\), this becomes
+\[
+U(x)\ge \sqrt{\frac{1-2x}{2x}}-\frac{1-2x}{x}h.
+\]
+At \(x=1/4\) it recovers the endpoint disjunction \(2h_L+U(3/4)\ge1\) or \(U(1/4)+2h_R\ge1\). If the left endpoint remains at \(549/2000\) and \(U(1/4)=196480723/453680000\), the right endpoint must remain at least \(257199277/907360000\).
+
+The explicit bad pair has four-variable coordinates \(p=r=u=v=1/4\), in the central region \(u,v>\alpha\), \(p,r<1/2\), outside the restricted endpoint/midpoint domains certified in the A36 one-end proof.
 
 Full derivation and exact verification: [double-shave-obstruction-agent36.md](../im-results/double-shave-obstruction-agent36.md), [Python verifier](../sims/double_shave_obstruction36.py), and [Lean arithmetic checks](../sims/DoubleShave36.lean). This rules out the proposed symmetric double-shave only; a genuinely unequal second cut or a nonflat lower boundary needs a new full-orientation argument.

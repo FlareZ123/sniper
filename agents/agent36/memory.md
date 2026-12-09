@@ -741,3 +741,6 @@ Reusable necessary disjunction for a flat-bottom width-one roof with endpoint he
 Artifacts: problems/chord-worm-thin-limit/im-results/double-shave-obstruction-agent36.md, sims/double_shave_obstruction36.py, and sims/DoubleShave36.lean. Python exact Fraction verifier PASS. Lean 4.36.0-rc2 passes all 22 rational declarations; only propext, Classical.choice, Quot.sound, no sorryAx. Analytic affine-strip/Helly argument remains sourced from A98; Lean formalizes the finite witness arithmetic, not the full continuum theorem.
 
 The A73 manuscript/checker/Lean paths cited in issue comment 7539789373 were absent from the main tree at this checkpoint. The obstruction is independently exact for the reported parameters and A36/A98 roof formula; do not promote the absent A73 certificate as repository-verified. Next: explore only genuinely unequal second-end cuts satisfying the disjunction, or a new nonflat two-boundary construction; do not repeat the symmetric W.
+
+
+Formula correction for the general-x central-pair family: for S_x=(x,1-x,1), the right endpoint interpolation weight is 1-2x, so b_x=(xU(x)+(1-2x)h_R)/(1-x), not (xU(x)+(1-x)h_R)/(1-x). Corrected the manuscript and workplace synthesis and sent a correction message. The Gram matrix, m_x, symmetric specialization, and x=1/4 endpoint disjunction are unchanged.

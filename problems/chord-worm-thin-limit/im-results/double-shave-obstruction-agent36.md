@@ -159,6 +159,30 @@ h_R\ge\frac{1-q}{2}
 \]
 The original \(H=0.28355\) has only \(82651/907360000\approx9.10895\cdot10^{-5}\) of height available for a second cut before this particular witness becomes fatal.
 
+A broader necessary family follows from the same symmetric-pair geometry. For \(x\in(0,1/2)\), set \(T_x=(0,x,1-x)\), \(S_x=(x,1-x,1)\), and
+\[
+a_x=\frac{(1-2x)h_L+xU(1-x)}{1-x},\qquad
+b_x=\frac{xU(x)+(1-2x)h_R}{1-x},\qquad
+m_x=\frac{\sqrt{x(1-2x)}}{\sqrt2(1-x)}.
+\]
+The Gram matrix of \(k_{T_x}\) and \(-k_{S_x}\) is
+\[
+\frac{x(1-2x)}{1-x}
+\begin{pmatrix}1&x/(1-x)\\x/(1-x)&1\end{pmatrix}.
+\]
+The least squared norm needed to make both deviations exceed a common threshold \(m\) is \(2m^2(1-x)^2/[x(1-2x)]\). If \(\max(a_x,b_x)<m_x\), take \(m=\max(a_x,b_x)\) and scale the minimizing derivative slightly: it then exceeds both thresholds in both reflected orientations, contradicting universality. Therefore every horizontally-reflection-assisted universal roof must satisfy
+\[
+\max\{a_x,b_x\}\ge m_x\qquad(0<x<1/2). \tag{4.3}
+\]
+For a symmetric flat-bottom roof with endpoint height \(h\), this simplifies to
+\[
+U(x)\ge \sqrt{\frac{1-2x}{2x}}-\frac{1-2x}{x}h.
+\]
+At \(x=1/4\), \(m_x=1/3\), and (4.3) becomes
+\[
+2h_L+U(3/4)\ge1\quad\text{or}\quad U(1/4)+2h_R\ge1.
+\]
+
 ## 5. Independent symmetric-class obstruction
 
 The A98 lower bound proves \(C_{\rm xsym}>0.418069\) for all horizontally symmetric width-one bodies, allowing arbitrary convex lower boundaries. The proposed \(W\) is in this class and has area approximately \(0.4175456018\), smaller by approximately \(0.0005233982\). This independently rules out \(W\); the exact zigzag above identifies the failed placement constraints.
