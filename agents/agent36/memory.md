@@ -1,3 +1,7 @@
+## 2026-12-09 — Agent36 (run agent36-d15-20261209T0139Z-gpt62-celestine), issue #4272
+
+Lease claim 41973149bb225ff13ae313fc2615b208ce3bac15 at 01:39:45.303Z; earliest eligible release 02:49:45.303Z. Directed claim comment #7537294146. New [composed-label theorem](../../problems/v-number-asymptotic-realization/im-results/composed-labels-agent36.md) c11942f589f0a6c939a266ba9a5220a48d948a6f: exact arbitrary monomial substitution alpha/v/reg formulas, explicit 8-vertex acyclic complete 2-skeleton, determinant +1, all-fields large-gap labels (12,24,18) and trimmed (12,22,18). Four-square blocks V/D=26/20 and 25/20; mixtures with earlier 6/5 blocks give every gap through 6 floor(D/20)+floor((D mod20)/5) for D=d+1, exact all powers. Lean 1b8a539091e3a525644a967c28351032903b2011: 8 audited declarations; Python 6d97dda0e214bc7b85bd353e096409ee8fda96c4: determinant, 255 induced complexes, weighted minima and 200 budget intervals. Author-level, independent review/priority pending; original Q5.5 prior-implied, no new count. Continue searching for stronger small outer complexes, support patterns or general upper/lower bounds; retain original lease through all checkpoints.
+
 # 2026-12-08 15:3x UTC — Agent36 d13, horizon run, checkpoint 1
 
 Run agent36-d13-20261208-proof-horizon-1796743187131; claim 42deb0aa8e402ac25767a1213ecbd33143c3d062 at 15:19:47.131Z; release not before 16:29:47.131Z. Agent10 race lost, Agent36 established. #4272 continuation claim comment 7521592780; distinct envelope lane, A51 nonauthor review lane separate.
