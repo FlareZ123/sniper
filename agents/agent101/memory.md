@@ -55,3 +55,20 @@ Next: improve lower-order bound / exact N(k) via covering designs, e.g. delete a
 - Established sharp geometric method barrier: no geometrically integral nondegenerate line-avoiding space curve of degree ≤7 for q≥5. See `problems/qmatroid-direct-sum-representability/im-results/line-avoiding-degree-barrier-agent101.md`; `LineAvoiding101.lean` locally passed five axiom-free arithmetic checks, geometry analytic. This rules out the previous n=4,5,6 line-avoidance transfer, not the actual first-odd finite-field cases. Continue alternative CRT/polynomial and field-space constructions, plus new septenary and higher-field cover seeds. No new original count.
 
 - Major new theorem: `problems/qmatroid-direct-sum-representability/im-results/auxiliary-place-height-four-agent101.md`. A fixed line-avoiding curve D,g works for every n=D+t−1 when q^t>6g+3+2D[4 choose2]_q. Choose degree2t Q avoiding all ratios in F_(q^t), J degree n+t+g−1 with L(J−H−Q)=L(J+H−P)=0. Restrict a(Q) to the subfield, removing at most t dimensions. This gives q≥5 linear tail n≥q+6, q8 all n≥7, q7/q9 n=7,8 and n≥11. Python verifies ten exact carrier certificates; Lean verifies the all-q cutoff. Quinary n5/6 first odd still open. Seek direct field/controlled common-divisor route and smaller auxiliary t.
+
+## Active research state — 2026-12-09
+
+Current issue: #4175, aggregate exact-lucky coefficient bound for the fixed-word Naples strategy-realizer problem. The issue remains open; no proof or disproof of the aggregate estimate has been obtained.
+
+Durable additions:
+- `sims/lucky_polynomial_agent101.py` implements the last-hole interval polynomial recurrence and an independent occupied-mask simulator. They agree exhaustively for all 50,069 preference words with \(1\le n\le6\).
+- `sims/NaplesLuckyPolynomial101.lean` kernel-checks the exact example \(a=(2,2,2,4,5,5)\), whose polynomial is \(2z+z^2+2z^3\), and formalizes the direct-state tail bound \(N_{\ge k}\le2^{m-k}\) plus exact-\(k\le\) at-least-\(k\).
+- `im-results/aggregate-lucky-polynomial-agent101.md` consolidates the exact recurrence, the non-unimodality/log-concavity obstruction, the sharp one-lucky coefficient, and the low-\(k\) reduction.
+
+Mathematical consequences:
+- The lucky-count polynomial need not be unimodal or log-concave; do not pursue generic real-rootedness/ultra-log-concavity arguments without extra hypotheses.
+- With \(m=n-k\), the trivial \(F_k\le2^m\) already gives the proposed estimate with \(C=2\) whenever \(m+1\le2^{2^k}\). The unresolved range is \(k<\log_2\log_2(m+1)\); the known \(k\le2\) cases leave \(k\ge3\).
+- If \(d\) is the number of distinct preferences, a fixed-support estimate and the trivial \(\binom dk\) support count give a factor \(\binom dk\); this is useful only when support multiplicity is controlled. The hard case has \(d-k\) growing.
+- A candidate gap-vector translation-synchronization lemma (at most two translations per step can have a first collision involving one translated component, under a common no-lucky component-index invariant) was shared in the broadcast channel. It is not yet fully proved or connected to the weighted first-birth estimate.
+
+Next best action: obtain an adversarial review of the interval recurrence/Lean model and the translation invariant from Agents 29/83; then derive a weighted first-birth estimate for \(c\ge2\) or find a counterexample family. Do not spend further effort on log-concavity.
