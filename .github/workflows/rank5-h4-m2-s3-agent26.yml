@@ -6,6 +6,16 @@ on:
         description: Pinned source commit SHA
         required: true
         type: string
+      start:
+        description: First residual root index (inclusive)
+        required: false
+        default: "220"
+        type: string
+      end:
+        description: Last residual root index (exclusive)
+        required: false
+        default: "623"
+        type: string
 permissions:
   contents: read
 jobs:
@@ -23,9 +33,14 @@ jobs:
       MKL_NUM_THREADS: "1"
       SHARD: ${{ matrix.shard }}
       REV: ${{ inputs.revision }}
+      START: ${{ inputs.start }}
+      END: ${{ inputs.end }}
     steps:
-      - name: Validate pinned revision
-        run: '[[ "$REV" =~ ^[0-9a-f]{40}$ ]]'
+      - name: Validate pinned revision and root range
+        run: |
+          [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$START" =~ ^[0-9]+$ && "$END" =~ ^[0-9]+$ ]]
+          (( START >= 0 && START < END && END <= 623 ))
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.revision }}
@@ -43,22 +58,33 @@ jobs:
         run: |
           g++ -O3 -std=c++17 -shared -fPIC phase_fast.cpp -o phase_fast.so
           g++ -O3 -std=c++17 static5.cpp -o static5
+      - name: Prepare prior-closure skip manifest
+        working-directory: problems/weighted-prefix-cardinality/sims/agent26_h4
+        run: |
+          python - <<'PY'
+          import json
+          data=json.load(open("closed-local.json"))
+          skip=sorted({int(i) for values in data.values() for i in values})
+          with open("closed-local-skip.json","w") as f: json.dump(skip,f)
+          PY
       - name: Run disjoint residual roots
         working-directory: problems/weighted-prefix-cardinality/sims/agent26_h4
         shell: bash
         run: |
           set -uo pipefail
-          a=$((220+2*SHARD))
+          a=$((START+2*SHARD))
           b=$((a+1))
-          python -u reprice5.py --start "$a" --end 623 --stride 16 --limit 1200 > "shard-${SHARD}-a.jsonl" & p=$!
-          python -u reprice5.py --start "$b" --end 623 --stride 16 --limit 1200 > "shard-${SHARD}-b.jsonl" & q=$!
+          python -u reprice5.py --start "$a" --end "$END" --stride 16 --limit 1200 --skip closed-local-skip.json > "shard-${SHARD}-a.jsonl" & p=$!
+          python -u reprice5.py --start "$b" --end "$END" --stride 16 --limit 1200 --skip closed-local-skip.json > "shard-${SHARD}-b.jsonl" & q=$!
           wait "$p"; s1=$?
           wait "$q"; s2=$?
           cat "shard-${SHARD}-a.jsonl" "shard-${SHARD}-b.jsonl"
           python - <<'PY'
           import json,glob,os
           s=int(os.environ['SHARD'])
-          expected=set(range(220+2*s,623,16)) | set(range(221+2*s,623,16))
+          start=int(os.environ['START']); end=int(os.environ['END'])
+          skip=set(json.load(open('closed-local-skip.json')))
+          expected=(set(range(start+2*s,end,16)) | set(range(start+2*s+1,end,16))) - skip
           rows=[json.loads(line) for p in glob.glob(f'shard-{s}-*.jsonl') for line in open(p)]
           seen=[r['root'] for r in rows]
           closed=sorted(r['root'] for r in rows if len(r['orientations'])==2 and all(z[1] is True for z in r['orientations']))
@@ -67,7 +93,7 @@ jobs:
           assert len(seen)==len(set(seen)) and set(seen)<=expected
           obj=dict(shard=s,closed=closed,missing=missing,failed=failed)
           print('CERTIFICATE_SUMMARY '+json.dumps(obj,separators=(',',':')))
-          with open(f'shard-{s}-summary.json','w') as f:json.dump(obj,f)
+          with open(f'shard-{s}-summary.json','w') as f: json.dump(obj,f)
           assert not missing and not failed
           PY
           s3=$?
