@@ -283,9 +283,9 @@ Thus all infinite affine classes have strong tameness, with
 full exclusive matching except for the known five-cycle
 edge exception. This is a closure of the infinite affine
 family list, not of the entire affine classification: the
-extraspecial and exceptional tables B and C remain to be
-handled separately, and the almost-simple rank-three cases
-remain a separate program. The full rank-three implication
+extraspecial and exceptional tables B and C are handled in the subsequent
+[classification-complete theorem](primitive-affine-dt-agent16.md).
+The almost-simple rank-three cases remain a separate program. The full rank-three implication
 would still address only the diameter-two portion of Q9.2.
 
 ## 5. Reproducibility and scope
