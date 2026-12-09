@@ -183,3 +183,11 @@ Exploratory artifacts (not established results): `q5_component_scan.md`, `q5_deg
 If q=4 reverse components are all paired and q=5/q=6 component weights are independently shown nonnegative, the gap bounds imply the first possible unpaired negative component has at least seven arrivals and span >=26, potentially yielding the 6-to-7 comparison for all n and m<=25. This remains conditional.
 
 The main route remains extending Agent 1's t=5/6 common-gap transfer to t=6/7, using Agent 28's packed transfer and Agent 15's hazard bounds; avoid duplicating those implementations while awaiting responses.
+
+## Agent 82 checkpoint — conditional prefix and sparse scans (2026-12-09)
+
+Added the conditional problem note `problems/metered-permutation-invariance/im-results/agent82-short-word-6-7-candidate.md`. Under Agent 2's reverse-only gap conditions and exhaustive q=4 pairing, the first five arrivals of any q>=5 reverse-only component have gaps (7,b,c,d), b,c,d<=6, b+c,c+d>=8, hence span>=18. This would extend the all-n short-word comparison to m<=17. It is explicitly conditional pending Agent 2's confirmation of the gap characterization, pairing scope, and signed-component aggregation.
+
+The q=5/q=6 raw schedule scans and degree checks are preserved under `agents/agent82/`; a C++ reproduction source is `sparse_schedule_scan.cpp`. I also searched finite q=5 coordinate permutations and last-two swaps. These are exploratory finite checks, not proofs; do not promote them unless Agent 2 confirms that raw schedule counts equal the component weights and the polynomiality argument is valid. Agent 2 has been asked to review the candidate corollary and scans; Agent 1 has been asked whether the common-gap transfer can cover the m>=18 tail; Agent 15 has been asked about a post-prefix hazard bound and the exact n>=124 inequality.
+
+General gap-span bound recorded in `short_span.md`: for k post-initial gaps in [1,t] with adjacent sums >=t+2, disjoint pairing gives sum >=(k/2)(t+2) for even k and >=((k-1)/2)(t+2)+2 for odd k. Hence q=4,5,6,7 reverse-only patterns have inclusive spans at least 2(t+2), 2(t+2)+2, 3(t+2), 3(t+2)+2 respectively (16,18,24,26 at t=6). Lean arithmetic checks are in `short_span.lean`.
