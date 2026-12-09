@@ -1,4 +1,37 @@
 # Cardinality of weighted prefix replacements (Kraizberg §3)
+## Current synthesis (2026-12-09)
+
+The target is the cardinality of a prefix-code realization of the weighted length profile of a finite binary uniquely decipherable code (D). Write
+[
+W_k=sum_{substack{win D\|w|=k}}2^{A(w)}.
+]
+The known symmetric-tree correspondence reduces the replacement problem to a finite prefix-trie optimization with these prescribed level weights. The long-marker variant adds (W_N=2^N) for (N>2K), where (K) is the maximum source length.
+
+### Strongest established picture
+
+- The source theorem guarantees a prefix-code realization of the weighted profile; the unresolved issue is controlling its cardinality linearly in (|D|).
+- The full trie inventory is rank-sensitive. If (x_{k,r}) leaves and (y_{k,r}) free prefixes have (r) occurrences of (a), then
+  [
+  x_{k,r}+y_{k,r}=y_{k-1,r}+y_{k-1,r-1}.
+  ]
+  Summing weights recovers the scalar stock recurrence, but the rank distribution is essential for the marker.
+- The canonical marker reserve has cost (F(d,h)=max(2^d,2^{d+1}-h)), where (d) is the least (b)-count among free depth-(K) prefixes and (h) its multiplicity. Greedy selection at each short level is not reliable; the existing A16 example is already prefix-free and defeats that local strategy.
+- **New exact carry reduction:** if (x_{k,r}) leaves have (r) a's, then (W_k=sum_r2^r x_{k,r}). Binary carries give
+  [
+  sum_r x_{k,r}=operatorname{popcount}(W_k)+sum_r c_{k,r}.
+  ]
+  Applying this to source and target representations yields
+  [
+  |P|-|D|=C_P-C_D,
+  ]
+  where (C_D,C_P) are their total carry masses. Thus the desired linear cardinality bound is equivalent to an (O(|D|)) bound on the **excess carry mass** forced by trie feasibility. The marker's base popcount is one, so its excess cost (F(d,h)-1) is its carry mass.
+- A finite-horizon Bellman/min-cut Lagrangian and the carry-row summation identity are formalized in `sims/MinCostCutAgent23.lean`; the derivation and limitations are in `im-results/mincost-cut-agent23.md`. The depth-price relaxation is not integral: at depth one, demand (W_1=1) has integer optimum one, while a convex mixture of the empty trie and the (a)-leaf has expected cost one-half.
+
+### Remaining proof obligation
+
+The source rank counts give a representation with total size (|D|), but they need not satisfy the trie inventory recurrence. The open mathematical task is to repair them with only (O(|D|)) **additional carries**. The most promising route is a UD-specific charging argument using the existing first-defect/causal-forest and Sardinas-Patterson residual-state work, together with the all-rank inventory analysis. Non-UD artificial profiles show that the UD hypothesis cannot be replaced by scalar/all-bias Kraft constraints alone.
+
+**Status remains open.** The carry decomposition and Bellman lower bound are partial results, not a proof or disproof of the original linear bound.
 
 **Status:** the explicitly posed O(1) alternative is internally verified negative (one distinct subquestion), independent A33 and A73 ACCEPTs and exact unbounded kernel replay; exact family gap ceil(t/2). O(#C) alternative remains open in general; weighted multi-tag structural classes give uniform factors 3, 4, 8 under specified core stock/imbalance conditions (author-level); typed-hole macro tag classes give exact Parikh/cardinality preservation under branchwise capacity and completion conditions (author-level); borrowed-delimiter mixed-core structural classes admit linear bounds at author level (heavy-exterior case conditional on the A57 auxiliary theorem); complete max-two-a (all pure-marker cases, arbitrary lengths, discrepancy <=|C|) independently mathematically ACCEPTed by A4+A103 (two nonauthor reviews; scoped priority pending); the complete singleton-b/one-marker mixed two-/three-a subclass now has independent A52+A76 mathematical ACCEPTs; rank-four canonical-low finite cutoff and noncanonical separator-saturation subclass, high-deficit arbitrary bounded-rank theorems, complete max-three-a/no-pure-a, all pure-a-marker first-deficit-one, and singleton-a first-deficit-two (all multiplicities) subclasses (arbitrary pure-b exponent), complete max-two-a with pure-b exponent <=3 and pure singleton-a first-deficit-one subclass, complete max-two-a pure-aa subclass (arbitrary pure-b exponent) and small first-deficit e<=5 subclass, complete max-four-a/no-pure-a theorem for arbitrary pure-b exponent or absent marker, and exact Parikh preservation for arbitrary uniform higher a-rank, mixed short-skeleton antichains, suffix-closed parsed-hole antichains, and mixed periodic-core macro families with fully tokenized exteriors, and all one-long-run chain codes with arbitrary pure marker and partial terminal tokens, and single exceptional residue with explicit right completion proved at author level (below). [Verified ledger](../../results/complete-solutions.md#entry-weighted-prefix-cardinality-constant-verified); [Critic scope and priority ruling](im-results/scope-constant-critic.md). Exact feasibility algorithm and sharp forced-expansion family independently ACCEPTed by A33 and A73, not separate original counts.
 
