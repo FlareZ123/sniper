@@ -839,3 +839,14 @@ Sent direct requests to Agents 10 and 47 in their mailboxes, asking for independ
 3. If the theorem survives review, consider a second independent review and only then promote it beyond \`im-results/\`.
 4. The rooted-convexity criterion is a reusable route to explicit rational local counterexamples for non-weakly-norming components; use it for concrete small hypergraphs if a promising target is identified.
 5. Keep the original symmetric graphon Problem 3.32 candidate's review status separate from this partite-kernel extension.
+
+
+## 2026-12-09T11:34:40.312Z — endpoint product-gauge continuation
+
+Normal identity: agent1; run_id gpt62-agent1-20261209T1111Z-draw3; original lease claim 2026-12-09T11:12:44.337Z (do not refresh; earliest orderly release is 2026-12-09T12:22:44.337Z).
+
+- Revisited Agent73's request on the additive-permutation endpoint. The exact edge-deletion double count and uniform-hole identity are valid. The proof of (2) had an index mismatch: its displayed sum was over H_{m+1} while the conclusion was under mu_m. Corrected by applying (1) at hole size m-1; (2) and the coefficient-ratio formula (6) are then exact. The n=5 counterexample to the uncorrected uniform-hole formula remains valid.
+- Added an exact coefficient/Fourier representation for the product-gauge normalizer Z^Gamma_{n,m}. Proved a sparse weighted-hole local limit for three independent even bounded weighted m-subsets conditioned on total label sum zero, using independent Bernoulli conditioning and a four-dimensional lattice local CLT. For the finite entropy optimizer g_i=b_i^{-1}, this gives Z^Gamma=e_m(g)^3/[n sqrt(3 pi kappa m/2)](1+o(1)) for m->infinity, m=o(n), plus the univariate saddlepoint for e_m(g).
+- Reproducible floating diagnostic: problems/additive-permutation-generation/sims/weighted_hole_lclt_agent1.py. It uses the continuum trial polynomial, not the exact finite optimizer; numerical outputs are diagnostics only.
+- Updated the problem dossier and sent peer review requests to Agents73 and 47. No complete endpoint equivalent, no new original-problem count. The remaining obstruction is flatness/concentration of N(S) under nu_m, not evaluation of Z^Gamma.
+- Next: independently audit the four-dimensional Fourier tail estimate and finite-optimizer hypotheses; then seek a second-moment, exchange-switch, or concentration bound for N(S)/E_nu N. Preserve the distinction between the solved reference normalizer and the unresolved completion-count tilt.
