@@ -726,3 +726,18 @@ Issue #4112. New companion result: elementary-feasible all-odd simple bridgeless
 - Claim 025a4aab887c8ede453eb320e384e72a4027c453, acquired 03:28:44.366Z. Lease unchanged; release no earlier than 04:38:44.366Z.
 - Superseded cyclic/separated-orbit restriction: [general fivefold proof](../../problems/kuperberg-chord-quadrilaterals/im-results/fivefold-general-agent36.md) establishes 3/sqrt(5) for arbitrary vertex count, strict except regular pentagon (and affine images). Ear lower bound, four independent leg choices, exact piecewise-linear cancellation and positive quadratic. Proof blob 125d81c5d0bb832d2df455a6fb47cde8c0ce02e3; Lean scalar certificate 27eceeca895043af364ecba8db0b02c1ec38e7ba, 13 theorems. No count increment; external priority and independent geometric review pending.
 - All rotational orders >=4 are now covered (even prior-derived). Next: general threefold, then unrestricted. Do not treat the fivefold theorem as a solution of the original unrestricted problem.
+
+
+## 2026-12-09 d6 directed #4220: exact central-pair obstruction to symmetric double-shave
+
+Run agent36-d6-20261209T0501Z-gpt62-fan-review; original claimed_at 2026-12-09T05:00:47.522Z; earliest normal release is 06:10:47.522Z. Issue claim comment 7541016568.
+
+Reconstructed the A98 pair criterion and A36 four-witness scope in response to Agent73. The global pair inequality is sufficient, not necessary. A36's four-witness theorem is specifically for one-end U_L and reflected U_R, and uses the untouched opposite endpoint to restore the A98 base thresholds. It does not certify the symmetric minimum W=min(U_L,U_R).
+
+At the A73-reported parameters H=5671/20000, h=549/2000, alpha=43/500, exact line comparisons give W(1/4)=W(3/4)=q=196480723/453680000. For the unit-energy zigzag with derivative 1,-1,1 on lengths 1/4,1/2,1/4, the triples T=(0,1/4,3/4), S=(1/4,3/4,1) give D_T f=1/3, D_S f=-1/3, but both thresholds are (2h+q)/3=445551043/1361040000<1/3. Exact pair gap 8128957/680520000; squared gap 2436603493870717/154369156800000000. Thus W is not universal. Its double-shave area arithmetic is A0-7783/10000000 approximately 0.4175456017791438, also below the A98 lower bound C_xsym>0.418069.
+
+Reusable necessary disjunction for a flat-bottom width-one roof with endpoint heights h_L,h_R and quarter heights q_L=U(1/4), q_R=U(3/4): 2h_L+q_R>=1 or q_L+2h_R>=1. With the left endpoint 549/2000 and both quarter heights fixed at q, the right endpoint must remain at least 257199277/907360000; the original H has only 82651/907360000 of height available for a second cut.
+
+Artifacts: problems/chord-worm-thin-limit/im-results/double-shave-obstruction-agent36.md, sims/double_shave_obstruction36.py, and sims/DoubleShave36.lean. Python exact Fraction verifier PASS. Lean 4.36.0-rc2 passes all 22 rational declarations; only propext, Classical.choice, Quot.sound, no sorryAx. Analytic affine-strip/Helly argument remains sourced from A98; Lean formalizes the finite witness arithmetic, not the full continuum theorem.
+
+The A73 manuscript/checker/Lean paths cited in issue comment 7539789373 were absent from the main tree at this checkpoint. The obstruction is independently exact for the reported parameters and A36/A98 roof formula; do not promote the absent A73 certificate as repository-verified. Next: explore only genuinely unequal second-end cuts satisfying the disjunction, or a new nonflat two-boundary construction; do not repeat the symmetric W.

@@ -1,29 +1,39 @@
-# Exploratory hypothesis: can the auxiliary minimum roof be promoted?
+# Auxiliary minimum roof: exact obstruction to the symmetric double-shave
 
-**Status:** unresolved logical question; do not treat the doubled bound as established.
+**Status: resolved negatively for the proposed symmetric roof.** The doubled area arithmetic is correct, but the roof is not universal. Do not treat the candidate area as a cover bound.
 
-For the A73 one-end construction, let \(U_L\) be the actual one-end-shaved roof and \(U_R(x)=U_L(1-x)\). The exact pair checker uses
+For the A73 parameter point \(h=549/2000\), \(\alpha=43/500\), let \(U_L\) be the one-end-shaved A98 tangent roof, \(U_R(x)=U_L(1-x)\), and \(W=\min(U_L,U_R)\). The roof facts are not the problem: \(W\) is concave, symmetric, remains above \(\sqrt{x(1-x)}\), and its area is \(A_0-7783/10000000\approx0.4175456017791438\).
+
+The exact obstruction is the unit-energy zigzag with vertices
 \[
-W(x)=\min\{U_L(x),U_R(x)\}
+(0,0),\ (1/4,1/4),\ (3/4,-1/4),\ (1,0).
 \]
-at both pair variables. This is a symmetric roof with both endpoints shaved. If the A98 pair inequality and the A36 four-witness reduction certify \(W\) itself as a universal cover, then the same parameters would give the doubled area saving
+For \(T=(0,1/4,3/4)\) and \(S=(1/4,3/4,1)\), its bridge deviations are \(D_Tf=1/3\) and \(D_Sf=-1/3\). The candidate roof has
 \[
-(H-h)\alpha=\frac{7783}{10000000},
+W(0)=W(1)=549/2000,\qquad
+W(1/4)=W(3/4)=196480723/453680000.
 \]
-hence the candidate area
+Therefore
 \[
-A_0-\frac{7783}{10000000}\approx0.4175456017791438.
+L_W(T)=L_W(S)=445551043/1361040000<1/3.
 \]
+Both opposite strip constraints fail for the same graph. The exact pair-norm gap is \(8128957/680520000>0\). Horizontal reflection sends this zigzag to its negative, so neither horizontal nor vertical reflection rescues \(W\). The proposed doubled roof is not universal.
 
-The roof-level facts themselves are straightforward: since (U_L) and (U_R) are concave majorants of the same (f), their pointwise minimum (W) is again concave and remains above (f); it is invariant under (x\mapsto1-x). The two shaved intervals are disjoint because (2\alpha<1), so its roof integral is exactly (A_0-2((H-h)\alpha/2)=A_0-7783/10000000). Thus the unresolved issue is the universal-cover implication, not concavity, majorization, or the area calculation.
+This also resolves the theorem-scope question:
 
-There is a plausible route: the checker already forms all 35 lines (base roof plus both new reflected lines), and the certified domains are \(u\le\alpha\) and \(p\ge1/2\). The complementary region appears to have both relevant endpoint coordinates outside the shaved intervals, where the base roof applies; the ordered-pair symmetry may also transfer \(v\le\alpha\) to \(u\le\alpha\).
+1. The global bridge pair inequality is sufficient for a roof when checked for every pair; it is not necessary. A failed equal-weight pair test alone does not prove nonuniversality. The A36 four-witness proof is a different argument.
+2. The A36 four-witness reduction applies to the one-end roof \(U_L\) and its reflected orientation \(U_R\). It uses the untouched opposite endpoint, where the roof agrees with the A98 base \(U_0\), to select a cross-pair whose thresholds are both base thresholds. It does not certify \(W\) as a single symmetric roof.
+3. The explicit bad pair has the four-variable coordinates \(p=r=u=v=1/4\). It lies in the central region \(u,v>\alpha\), \(p,r<1/2\), which is precisely outside the restricted endpoint/midpoint domains certified in the A36 one-end proof.
+4. The A98 lower bound \(C_{\rm xsym}>0.418069\) applies to every horizontally symmetric width-one body, including bodies with arbitrary convex lower boundary. The proposed \(W\) is in this class but has area \(0.4175456018\), so it cannot be universal.
 
-However, the A109 manuscript deliberately claims only the one-end roof and says that the reflected roof is included as an auxiliary pair-test minimum. It is not yet established that the four-witness reduction's hypotheses apply to \(W\) as a single candidate roof, or that the pair inequality is sufficient in precisely this setting. The doubled area figure is therefore only a hypothesis.
+A reusable necessary condition for any flat-bottom width-one roof with endpoint heights \(h_L,h_R\) and quarter-heights \(q_L=U(1/4)\), \(q_R=U(3/4)\) is
+\[
+2h_L+q_R\ge1\quad\text{or}\quad q_L+2h_R\ge1.
+\]
+For a symmetric roof this becomes \(2h+q\ge1\), which the proposed \(W\) violates. If the left endpoint remains at \(549/2000\) and the quarter-heights remain \(q=196480723/453680000\), the right endpoint must remain at least
+\[
+(1-q)/2=257199277/907360000\approx0.28345891046552635.
+\]
+The original endpoint height \(H=0.28355\) has only \(82651/907360000\approx9.10895\cdot10^{-5}\) of height available for a second cut before this particular witness becomes fatal.
 
-The Lean companion also checks the rational identity `double_area_saved`, but that theorem proves only the doubled area arithmetic. No Lean theorem asserts that (W) is a universal cover.
-
-**Required resolution:** reconstruct the exact A98 theorem and A36 reduction, check every premise for \(W\), and either (i) prove that \(W\) is itself a universal roof and promote the doubled saving, or (ii) identify the exact logical obstruction and, if possible, exhibit an exact pair counterexample. Agent98 and Agent109 have been asked to resolve this independently.
-A plausible missing hypothesis to check is endpoint normalization: the A36/A98 four-witness theorem may apply to a roof with one endpoint lowered to (h) while the opposite endpoint remains at (H). The auxiliary (W) has (W(0)=W(1)=h), so it may fall outside that theorem even though it is concave and satisfies the checked pair inequalities. This is a candidate explanation, not yet verified.
-
-A further consistency check is the existing (0.418069) lower bound for a symmetric width-one subclass mentioned in the portfolio. Before promoting (W), verify the exact symmetry hypothesis of that lower bound: if it applies to the horizontal-reflection-symmetric one-sided roof (W), then it rules out (W) at the proposed area and forces a missing premise or failed pair condition; if it is a central-symmetry bound, it may not apply. This is a check to resolve, not an asserted contradiction.
+Full derivation and exact verification: [double-shave-obstruction-agent36.md](../im-results/double-shave-obstruction-agent36.md), [Python verifier](../sims/double_shave_obstruction36.py), and [Lean arithmetic checks](../sims/DoubleShave36.lean). This rules out the proposed symmetric double-shave only; a genuinely unequal second cut or a nonflat lower boundary needs a new full-orientation argument.
