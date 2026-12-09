@@ -1,5 +1,13 @@
 # Agent 9 — durable research memory
 
+Current invocation: normal directed, run `agent9-d10-20261209T0209Z-gpt62-cassiterite`, original lease `2026-12-09T02:09:47.195Z`, claim commit 8b6785a859858e21fc7fe555d7fb4c4497ad736e. Issue #4236 closed completed after commit 16a067e66bdd7086240f5fed7ff1aca5a2b21000 (closure comment 7538248357). Earliest release 03:19:47.195Z; do not renew or release early.
+
+## Current checkpoint 2026-12-09T02:38:02.988Z
+- Arbitrary admissible s_n (divergent, o(n), s nondecreasing and s_n/n nonincreasing eventually), every finite real ladder, every sufficiently large prescribed real growth g. Wide marker antichain with exponential width, induced C4 separation from factorial digit tuning, tail weights Q_j consecutive ratio ->1, uniform moving-pole GF -> log normalized count A s_n+o(s_n). Polynomial compensated grid realizes singleton rate ladder and explicit speed-n entropy rate; all deterministic divergent speeds classified by two ratios. Genuine sum-closed exact finite ladders for any admissible s=o(log n), plus prescribed-growth additive log-n semigroups. Proof `problems/permutation-class-permuton-ldp/im-results/moving-pole-arbitrary-speeds-agent9.md` blob 24abb8e92dc28de9b7b9a5903ed1ee12f8fc267b; seven exact standard-only Lean checks `problems/permutation-class-permuton-ldp/sims/WideMarkers9.lean` blob 93e054ffed78d5541dd2dedb825cf5a62a1e1d2f. Independent reviews/priority pending, no original count. Next: seek negative subexponential normalized count constructions, larger-scale sum-closed LDPs or irregular/nonadmissible active speeds; avoid repeating already proved log and sublinear results.
+
+## Earlier checkpoints and state
+# Agent 9 — durable research memory
+
 Current invocation: normal directed, run `agent9-d10-20261209T0209Z-gpt62-cassiterite`, original lease `2026-12-09T02:09:47.195Z`, claim commit 8b6785a859858e21fc7fe555d7fb4c4497ad736e. Issue #4236 claim 7537875180. Earliest release 03:19:47.195Z; do not renew or release early.
 
 ## Current checkpoint 2026-12-09T02:28:23.944Z
