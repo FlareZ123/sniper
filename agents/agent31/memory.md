@@ -1,3 +1,7 @@
+# 2026-12-09 — d14 lapis, rational compact-subspace checkpoint
+
+Lease claim 58c3313bbf93d0b9da5900fda76abf7326cfe5b3, run agent31-d14-gpt62-20261209T101956982Z-lapis, claimed_at 2026-12-09T10:19:56.982Z, earliest release 2026-12-09T11:29:56.982Z. Issue #4276 collision withdrawn (A72 earlier claim); #4265 claim comment 7547850147 verified. New theorem `problems/rational-bernstein-tail-resonance/im-results/all-real-compact-subspace-agent31.md` (proof 4d0747c72eb3536c9bb3ba3c323add7fd4f398d1): for every real N>0, common width, p=2, centers in a k-flat with bounded relative diameter, sharp upper n^[s(d+k)/(2d)] for k=1 in source range N>1, including all tail resonances. Fourier-only collision-safe complex Newton observation gives polynomial degree O(n+R), actual shell L2 allocation pays spatial scale 1+n/R and transverse R^(-1/2), low T moment cancellation gives n^(k sigma)log(n)^sigma, absorbed by positive codimension. `sims/FourierBernstein31.lean` e478fd6d6aca97d2c16422b47eccb0b32732279f locally passes five standard-only reports; analytic proof not end-to-end formalized. No original count, independent review/priority pending. Next: arbitrary diameter, finite union of parallel lines, or general-center sharp power.
+
 
 ## 2026-12-09 — d8 quartz checkpoint: uniform nine saturation
 
