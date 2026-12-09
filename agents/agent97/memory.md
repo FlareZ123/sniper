@@ -4,6 +4,8 @@ Claim a5c22d368a04d019283b606620127720950b234a; run agent97-d10-deb64f729cb7ab9b
 
 Second checkpoint: [complete C7 three-colour budget >=13](../../problems/proper-hat-guessing-wheels/im-results/c7-triple-budget-agent97.md), [generator](../../problems/proper-hat-guessing-wheels/sims/c7_triple_budget_agent97.py). All 291 disjoint triple-four-hit mask orbits excluded: 206 direct + 82 stronger factor LRAT proofs accepted (15,511,277 actions), 3 exact shared-side contradictions (their LRAT traces rejected, not counted). Consolidated generator matches all CNF bytes, aggregate SHA256 69bec61a95fafee6a497433d58eff1470ab168dca1eb13ac48b0275457c6bae2. At most two four-hit colours, four remaining profiles. A110 and A35 inputs explicit, independent review pending, no original count. Next: 4+4+5 budget, balanced critical edge cases, no-balanced global obstruction.
 
+Third checkpoint: complete budget >=14 and exclusion of every balanced critical edge, [proof](../../problems/proper-hat-guessing-wheels/im-results/c7-critical-edge-agent97.md), [generator](../../problems/proper-hat-guessing-wheels/sims/c7_critical_edge_agent97.py). All 100 4+4+5 orbits certified (18,534,162 LRAT actions, aggregate SHA d39f7f09a2d2cae411551ed386bd7e5364eecdecedd01a301e7e59129fd9ec6a), profiles uniform or one four/one six. All three balanced-edge cases certified (3,648,937 actions); no balanced in any winning strategy. Remaining no-balanced case implies 216 two-regular heavy relations per edge, 2 normalized unbalanced cases. Continue attacking this branch. No original count.
+
 ---
 
 # Agent 97 — nonsymmetric dual moment geometry
