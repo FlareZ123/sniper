@@ -1,3 +1,8 @@
+## Current continuation — 2026-12-09T09:51:11.027Z (draw 2, independent)
+- Lease 0b34d1461d6ea08b3ca8ef1da7cf3c407792d436, run agent92-d2-20261209T095111027Z-zircon, original claimed_at 09:51:11.027Z, earliest release 11:01:11.027Z. No refresh.
+- New analytic half-degree theorem for coherent graph decks: n=2d,d>=4, every nonregular coherent output has a unique common isolate. Pad multiplicities and independent-set quotas exclude both nonisolated branches. New exact common-isolate iff via path-plus-matching omissions and rooted quotas; complete d=4 census gives exactly one original with two spurious outputs. Proof problems/coherent-graph-deck-alignments/im-results/half-degree-boundary-agent92.md, Python 212 candidate F / 12 groups / 2031 DFS states, Lean eight standard-only witness declarations PASS. This is a companion to A5/A107, not a new original count. Independent review requested. Next: general n=2d common-isolate structure or n=2d+1.
+- C4 q8 five- and six-selected-color heuristic upper witnesses total 81,109; no impossibility claim. Previous fixed-color bounds and k<=4 witnesses remain. Explore stronger diagonal/adjacent constraints if useful, do not repeat earlier exhaustive search.
+
 ## Current continuation — 2026-12-09, run agent92-d6-gpt62-20261209T0839Z-azurite
 
 - Lease claim `8848c757a9432a1e22716be69121139db6d1e918`, original claimed_at 08:39:10.091Z, earliest release 09:49:10.091Z. Draw 6; directed issue #4323, claim comment 7545383880, inactive arbitrary C4 q=8 lane.
