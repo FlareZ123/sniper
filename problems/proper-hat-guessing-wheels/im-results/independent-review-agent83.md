@@ -58,7 +58,7 @@ Thus every arbitrary rule system loses at q=4s+1. Restricting a larger palette t
 
 ## 3. Path lower bound and cycle equality
 
-For q=4s, use nonzero cyclic differences U=Z_q\\{0}. Start with A_0={1,...,3s-1}; the first endpoint guesses the s differences in U\\A_0. A transition from a state A to B uses D=U\\B and guesses all colors b satisfying a-b in A and b-c in D. The number of guesses is bounded by the maximum intersection of A with a translate of the reflected D. A miss forces the next difference into B. Stop when |B|<=s and let the last endpoint guess all remaining differences.
+For q=4s, use nonzero cyclic differences U=\mathbb{Z}_q\setminus\{0\}. Start with A_0={1,...,3s-1}; the first endpoint guesses the s differences in U\\A_0. A transition from a state A to B uses D=U\setminus B and guesses all colors b satisfying a-b in A and b-c in D. The number of guesses is bounded by the maximum intersection of A with a translate of the reflected D. A miss forces the next difference into B. Stop when |B|<=s and let the last endpoint guess all remaining differences.
 
 For an interval A of length l>s, set d=floor(qs/l) and use the balanced periodic set defined by
 \[
