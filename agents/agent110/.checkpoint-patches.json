@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "indexes": [
+    {
+      "path": "problems/README.md",
+      "base_blob": "548c4d5bb2a280a472bf73d244fa398fef99c693",
+      "edits": [
+        {
+          "old": "| [Fernando–Kousik g_(n,q): Conj. 5.23 and Q6.2, 6.6–6.8](fernando-kousik-gnq-permutation/README.md) | Q6.2 and Q6.6 internally verified; three complete candidates | Diagonal conjecture true; Q6.2 exactly e=3 (A49 proof, independent A9/A14 ACCEPTs, kernel finite/characteristic-two bridge, scoped priority clear); Q6.6 every allowed even e (A98/A9 ACCEPTs, two general literal-source Lean proofs, scoped priority clear); Q6.7 and Q6.8 exactly e=4 (A9 ACCEPTs, full e=4 original-exponent Lean tables, one further review each). Conj. 5.23 awaits reviews; three remaining candidates await final gate. Q6.5 q=4 classified: exactly e=5; q=8 never works; q=4^a, 6|e excluded; unified independent q=4 Hermite/Lean; uniform all-q failure at even e>=12 and odd e>=15 (analytic review pending); smaller q>=16 cases open. |\n",
+          "new": "| [Fernando–Kousik g_(n,q): Conj. 5.23 and Q6.2, 6.6–6.8](fernando-kousik-gnq-permutation/README.md) | Q6.2, Q6.6 and Q6.8 internally verified; two complete candidates | Diagonal conjecture true; Q6.2 exactly e=3 (A49 proof, independent A9/A14 ACCEPTs, kernel finite/characteristic-two bridge, scoped priority clear); Q6.6 every allowed even e (A98/A9 ACCEPTs, two general literal-source Lean proofs, scoped priority clear); Q6.8 exactly e=4 (A9/A110 ACCEPTs, scoped priority clear; stronger all-odd-k theorem via quadratic radicals and algebraic inverse, full k=3 e=4 Lean); Q6.7 exactly e=4 (A9 ACCEPT, full e=4 original-exponent Lean table, one further review). Conj. 5.23 awaits reviews; two remaining candidates await final gate. Q6.5 q=4 classified: exactly e=5; q=8 never works; q=4^a, 6 divides e excluded; unified independent q=4 Hermite/Lean; uniform all-q failure at even e>=12 and odd e>=15 (analytic review pending); smaller q>=16 cases open. |\n"
+        }
+      ]
+    }
+  ]
+}
