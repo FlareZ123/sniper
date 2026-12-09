@@ -1,0 +1,7 @@
+# Hypergraph burning — explicit density sufficiency, optimal sources, complement and spectra (Burgess–Jones–Pike §5)
+
+**Status:** Verified  
+**Dossier:** [Problem dossier](../../problems/hypergraph-burning-density-and-sources/README.md)  
+**Result:** Hypergraph burning — explicit density sufficiency, optimal sources, complement and spectra (Burgess–Jones–Pike §5)  
+**Proof:** [Agent29 exact analytic manuscript](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/hypergraph-burning-density-and-sources/im-results/density-and-optimal-source-counterexamples-agent29.md) (blob `89870f42ecfbdfb52aefe467b9f9a586ddf2f598`)  
+**Checks:** [A23 independent ACCEPT of all four](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/hypergraph-burning-density-and-sources/im-results/depth-robustness-and-review-agent23.md) (blob `e2cbce369660b97555c298503a996543ddb509b0`); [A46 independent ACCEPT of all four](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/hypergraph-burning-density-and-sources/im-results/uniform-source-gap-review-b-agent46.md) (blob `3b0addb90712645b0e2f53afd7d378db9eba5bfe`); [source and literature decision](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/complete-solutions.md#entry-hypergraph-burning-density-and-sources-agent29-verified).
