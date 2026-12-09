@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Search C5-compatible equitable grids from supplied C5-orbits.
+"""Search equitable grids transversal to supplied C5-orbits.
 
-This deliberately searches only partitions invariant under the chosen C5
-action. It does NOT enumerate all transversal partitions. Orbit entries must
-be listed in cyclic order, and all orbits must be disjoint 5-sets.
+Orbit entries must be listed in cyclic order and must partition the vertices
+into disjoint 5-sets. The default search enumerates only C5-compatible
+transversals (5**(r-1) candidates for r orbits). The optional --all-transversals
+search removes that symmetry restriction; it is practical for r=4 (1,728,000
+candidates) but not for r=6 (24,883,200,000 candidates).
 
 Input JSON:
   {
@@ -13,13 +15,15 @@ Input JSON:
     "pairs": [[u,v], ...]   # optional involution pairs for a 2 x n search
   }
 
-The script uses only the Python standard library.
+This script uses only the Python standard library. A negative restricted
+search does not rule out other grids.
 """
 from __future__ import annotations
 
 import argparse
 import itertools
 import json
+import math
 from typing import Hashable, Iterable
 
 
@@ -77,11 +81,7 @@ def is_equitable(adjacency: dict[Hashable, set[Hashable]],
 
 
 def phase_transversals(orbits: list[list[Hashable]]):
-    """Yield C5-compatible transversals, modulo a common phase shift.
-
-    Fixing the first orbit's phase at zero removes the global relabeling of
-    the five cells. With r orbits this enumerates 5**(r-1) partitions.
-    """
+    """Yield C5-compatible transversals modulo common phase translation."""
     r = len(orbits)
     for tail in itertools.product(range(5), repeat=r - 1):
         phases = (0,) + tail
@@ -92,14 +92,27 @@ def phase_transversals(orbits: list[list[Hashable]]):
         yield phases, cells
 
 
-def search_phase_grids(adjacency: dict[Hashable, set[Hashable]],
-                       orbits: list[list[Hashable]]) -> list[dict]:
+def all_transversals(orbits: list[list[Hashable]]):
+    """Yield all transversals, fixing the first orbit's cell labeling."""
+    r = len(orbits)
+    perms = list(itertools.permutations(range(5)))
+    for chosen in itertools.product(perms, repeat=r - 1):
+        cells = [
+            [orbits[0][t]] + [orbits[j][chosen[j - 1][t]] for j in range(1, r)]
+            for t in range(5)
+        ]
+        yield chosen, cells
+
+
+def search(adjacency: dict[Hashable, set[Hashable]],
+           partitions) -> list[dict]:
     results = []
-    for phases, cells in phase_transversals(orbits):
+    for parameters, cells in partitions:
         equitable, quotient = is_equitable(adjacency, cells)
         if equitable:
             results.append({
-                "phases": list(phases),
+                "parameters": [list(p) if isinstance(p, tuple) else p for p in parameters]
+                    if isinstance(parameters, tuple) else parameters,
                 "cells": cells,
                 "quotient": quotient,
             })
@@ -110,11 +123,7 @@ def search_involution_two_colorings(
     adjacency: dict[Hashable, set[Hashable]],
     pairs: list[list[Hashable]],
 ) -> list[dict]:
-    """Search 2 x n grids whose n two-sets are involution orbits.
-
-    Each pair must have two vertices. Fixing the first pair's orientation
-    removes global color reversal, leaving 2**(n-1) candidate colorings.
-    """
+    """Search 2 x n grids whose n two-sets are involution orbits."""
     flattened = [v for pair in pairs for v in pair]
     if any(len(pair) != 2 for pair in pairs):
         raise ValueError("each involution orbit must have size two")
@@ -143,6 +152,10 @@ def search_involution_two_colorings(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input_json", help="JSON file describing the graph and orbit partitions")
+    parser.add_argument("--all-transversals", action="store_true",
+                        help="remove the C5-invariance restriction (can be expensive)")
+    parser.add_argument("--max-candidates", type=int, default=2_000_000,
+                        help="refuse searches larger than this (default: 2,000,000)")
     parser.add_argument("--two-color", action="store_true",
                         help="also search 2-cell partitions transversal to supplied involution pairs")
     args = parser.parse_args()
@@ -154,12 +167,27 @@ def main() -> None:
     validate_orbits(vertices, orbits)
     adjacency = build_adjacency(vertices, data["edges"])
 
+    r = len(orbits)
+    if args.all_transversals:
+        candidate_count = math.factorial(5) ** (r - 1)
+        if candidate_count > args.max_candidates:
+            raise SystemExit(
+                f"refusing {candidate_count} candidates; raise --max-candidates explicitly"
+            )
+        partitions = all_transversals(orbits)
+        search_kind = "all_transversals_to_supplied_C5_orbits"
+    else:
+        candidate_count = 5 ** (r - 1)
+        partitions = phase_transversals(orbits)
+        search_kind = "C5_compatible_transversals_only"
+
     output = {
         "vertex_count": len(vertices),
-        "c5_orbit_count": len(orbits),
-        "c5_compatible_candidates": 5 ** (len(orbits) - 1),
-        "c5_compatible_grids": search_phase_grids(adjacency, orbits),
-        "warning": "Only C5-compatible transversals are searched; a negative result does not rule out other grids.",
+        "c5_orbit_count": r,
+        "search_kind": search_kind,
+        "candidate_count": candidate_count,
+        "equitable_grids": search(adjacency, partitions),
+        "warning": "Only grids transversal to the supplied C5-orbits are searched; other grid shapes or other second partitions are not ruled out.",
     }
     if args.two_color:
         pairs = data.get("pairs")
