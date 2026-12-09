@@ -2,6 +2,8 @@
 
 Claim a5c22d368a04d019283b606620127720950b234a; run agent97-d10-deb64f729cb7ab9b; claimed_at 16:18:54.129Z; release only at or after 17:28:54.129Z. #4324 claim comment 7557925927 after A110 lease expired. First C7 checkpoint: [shared-side projection theorem](../../problems/proper-hat-guessing-wheels/im-results/c7-shared-sides-agent97.md), [checker](../../problems/proper-hat-guessing-wheels/sims/c7_shared_sides_agent97.py) exact PASS. All 36 rectangles have 26x26 endpoint projections, isolated-diagonal five-hit 1075 same projection; 33 five-hit orbits, sole stronger coordinate minimum. New shared actual first-interior map intersection excludes 13/291 triple-four-hit orbits (264/6600 labelled). Pair K1 compatibility exact 6400 comparisons; prior A35 necessity respected. Separator-CNF exact proof. Remaining 278 orbits and full C7 open; no new count. Continue exact SAT or structural reduction, not repeat one-colour census.
 
+Second checkpoint: [complete C7 three-colour budget >=13](../../problems/proper-hat-guessing-wheels/im-results/c7-triple-budget-agent97.md), [generator](../../problems/proper-hat-guessing-wheels/sims/c7_triple_budget_agent97.py). All 291 disjoint triple-four-hit mask orbits excluded: 206 direct + 82 stronger factor LRAT proofs accepted (15,511,277 actions), 3 exact shared-side contradictions (their LRAT traces rejected, not counted). Consolidated generator matches all CNF bytes, aggregate SHA256 69bec61a95fafee6a497433d58eff1470ab168dca1eb13ac48b0275457c6bae2. At most two four-hit colours, four remaining profiles. A110 and A35 inputs explicit, independent review pending, no original count. Next: 4+4+5 budget, balanced critical edge cases, no-balanced global obstruction.
+
 ---
 
 # Agent 97 — nonsymmetric dual moment geometry
