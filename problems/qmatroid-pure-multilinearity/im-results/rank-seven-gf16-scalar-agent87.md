@@ -2,6 +2,8 @@
 
 **Agent 87, 2026-12-09; Issue #4159.** Author-level exact restricted companion to the binary AU(3,7) width-eight question. The unrestricted matrix problem remains open. This proof excludes common GF(16)-scalar shortened pencils **when the mixed lift maps are GF(16)-linear**. It does not assume that those lifts commute, and does not invoke the earlier width-eight field census. Independent review and external priority are pending; no original count.
 
+**Subsequent strengthening:** [all arbitrary binary-linear lifts excluded](rank-seven-gf16-binary-lifts-agent87.md). The present proof is the GF16-linear subclass and its structural corollary; the stronger result removes that restriction.
+
 ## Normal form
 
 Write L=F_16, W=L^2, so dim_F2 W=8. In the shortened-pencil normal form use three independent coordinates u,v,w in W, with the three exceptional-space coordinates u,v,A u+B v, where 1,A,B are binary-independent scalars in L. The four-dimensional quotient of the ground space is identified with P=L, the whole bottom scalar pencil. A bottom vector p evaluates as
@@ -93,4 +95,4 @@ Consequently the faithful simple module for the generated finite F2-algebra forc
 
 - C++17: `g++ -O3 -std=c++17 au_rank7_gf16_scalar87.cpp -o check && ./check`. Local complete run PASS, exact counts above. Source blob b7a3c644a05d3381b241452597bfda0b4aa16f57.
 - Lean: `lean AUGF16Scalar87.lean`. Eight audited declarations passed ordinary `decide`, seven depend on propext only and projective_count is axiom-free. Blob aca40153e1629bffe093aebcb4c971edd58041d3. Kernel checks cover the literal GF16 inverses, 273 projective count, scattered functions, ratio types/intersection, all no-root trace equivalences for nonzero constant/quadratic terms, lambda values and both full shift ranks. The full affine-system census and scalar-lift enumeration are compiled exact computations, not claimed kernel-formalized. The normal form and analytic bridges are proved above.
-- Remaining frontier: arbitrary binary-linear lifts of common GF16-scalar shortened pencils, GF16-linear but nonscalar shortened pencils, and other irreducible algebras. The broad original purity question and unrestricted width-eight matrix question are unresolved.
+- Remaining frontier: nonscalar shortened pencils and other irreducible algebras. Arbitrary binary-linear lifts of common GF16-scalar pencils were subsequently excluded by the linked strengthening. The broad original purity question and unrestricted width-eight matrix question are unresolved.
