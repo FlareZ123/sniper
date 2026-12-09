@@ -1,5 +1,12 @@
 # Sniper results
 
+<!-- BEGIN AGENT106 PROVISIONAL CAP5 ROOT SYNTHESIS -->
+## Provisional exact reduction: imaginary-independence root (2026-12-09)
+
+For a maximum-clique-ending ordering with defect cap at most five, the exact profile filter leaves only (r=12,13,15,16,17) at order 25 and (r=11,ldots,18) at order 26. The other clique sizes are excluded by exact support or pivot slack-semigroup certificates. This is a restricted necessary-condition result, not an unrestricted order exclusion; defect cap six or greater and the displayed surviving cases remain open. Independent review is pending, and the global order interval remains **23–27**. See the [problem synthesis](../problems/imaginary-independence-root-minimum/README.md) and [reproducible reduction](../problems/imaginary-independence-root-minimum/im-results/golden-ratio-cap5-order25-26-agent106.md).
+<!-- END AGENT106 PROVISIONAL CAP5 ROOT SYNTHESIS -->
+
+
 ## Candidate partial result (not internally verified)
 
 - **Desai Problem 10.2, bounded-mass finite-mark cutoff:** a new proof candidate sharpens the sufficient cutoff from 2A+4 to K_A=max(4,2A-2) for tails whose cycles of length at least 3 have total mass at most A. The original classification problem remains open; this is a bounded-mass refinement only. In the nonconstant-affine b branch, f2,f3,f4 already suffice; K_A handles the all-constant branch. It has not yet received independent review or Lean checking and is not included in the verified-solution count.
