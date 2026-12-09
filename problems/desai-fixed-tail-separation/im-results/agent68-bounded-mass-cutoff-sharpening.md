@@ -30,7 +30,7 @@ T_\rho(y)=\sum_{r=0}^{d_\rho}q_r^\rho y^{e+2r},
 \qquad
 d_\rho=\frac{a-\ell-e}{2},
 \]
-where every \(q_r^\rho\) is strictly positive and
+ Each factor has positive coefficients on the step-2 interval from (0) to (lambda-1) for odd (lambda), or from (1) to (lambda-1) for even (lambda); convolution therefore fills the entire step-2 interval from (e) to (a-ell). where every \(q_r^\rho\) is strictly positive and
 \[
 \sum_{r=0}^{d_\rho}q_r^\rho=T_\rho(1)=1.
 \]
