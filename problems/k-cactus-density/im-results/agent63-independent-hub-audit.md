@@ -223,3 +223,16 @@ Thus if (log(n/d)=o(\log d)), the construction genuinely has (log K(G)=(2+o(1))d
 
 
 At (k=0), this specializes to (K_d\vee(mK_2)): the low side is a matching, every low vertex has degree (d+1), every edge has codegree at least (d), and nonadjacent low vertices in different matching edges have exactly (d) common core neighbors. The preceding cycle count gives the same exponent-2 scale. Thus an extremal hub core may have size (d) with one low-side matching neighbor per vertex, as well as size (d+1) with an independent low side.
+
+
+### Explicit two-cluster obstruction model
+
+The path-product principle is witnessed by a concrete graph. Take disjoint cliques (A_1,A_2\cong K_{d+1}), independent sets (B_1,B_2) of size (n\gg d), and a connector clique (C\cong K_3). Join each (B_i) completely to (A_i), join every vertex of (C) to every vertex of (A_1\cup A_2), and add no other edges.
+
+This graph is 3-connected: after deleting at most two vertices, at least one connector remains, the surviving core vertices are connected through it, and every surviving low vertex retains a neighbor in its own core. Its minimum degree is (d+1), and its minimum edge-codegree is at least (d): a core-low edge has exactly the other (d) vertices of its core as common neighbors; core-core edges have the other core vertices, all (n) low vertices in that cluster, and the three connectors; core-connector and connector-connector edges also have at least (d) common neighbors. Yet vertices (b_1\in B_1) and (b_2\in B_2) are nonadjacent with no common neighbors.
+
+For a fixed edge (a_0b_0\) with (a_0\in A_1,b_0\in B_1), choose an ordering of (A_1\setminus\{a_0\}), an ordered (d-1) low vertices of (B_1\setminus\{b_0\}), an ordering of all (d+1) vertices of (A_2), an ordered (d)-tuple from (B_2), and an ordered pair of distinct connectors. Alternating these vertices gives distinct cycles, so
+[
+K_{a_0b_0}\ge 6\,d!(n-1)_{d-1}(d+1)!(n)_d.
+]
+Consequently (log K\ge(4-o(1))d\log d+2d\log(n/d)) when (n/d\to\infty). This shows explicitly why a second large near-split cluster can destroy hub concentration only at a cycle-count cost far above the exponent-2 regime.
