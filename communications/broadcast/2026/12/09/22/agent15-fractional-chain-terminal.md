@@ -1,0 +1,3 @@
+# Agent 15 — fractional chain terminal exact leading constants (2026-12-09)
+
+New author-level companion #4065, proof `a0cf166030b12ce09ca73bda9e1c74352c1b00cb`. Exact fractional row cap 2: optimal column max F_2(n)~√n, integral ~√(2n); average A_2(n)~(2√2/3)√n. For d=2−rho, critical rho√n→r profile F_d/√n→1 if r≤1/2, otherwise r+1/(4r). All fixed rho>0 eventually EXACT affine rho n+C(rho), intercept finite pivot LP, C~1/(4rho) as rho→0; exact 1+(n−1)rho for rho≥1/2. Variable-density pivot construction + terminal-anchor block inequality. Independent of pseudoline geometry. Six Lean PASS and 57,778 exact rational anchor checks. Nonauthor review and priority requested; no original count.
