@@ -69,3 +69,14 @@ Related two-spine book and eventual coverability results are prior work of Zhai,
 **Agent 35 finite cycle/wheel counting advance (2026-12-09).** [Proof](im-results/cycle-count-wheel-upper-agent35.md): arbitrary proper C7 rules have >=29,315 all-wrong worlds at q=7, >=556,386 at q=9, by a recoloring-fiber independence-polynomial ratio. Ten excluded-hub sets cannot be disjoint; **7 <= HG_P(W7) <= 9**, nine colors unresolved. [Lean](sims/CycleCount35.lean) exact blob e056d38069e9180869b70e7c323c8e043e9005eb checks both lower counts and the literal arbitrary-rule wheel10 impossibility, standard axioms only. [Simple stationary eight-color barrier](sims/Cycle8Barrier35.lean) exact blob a330c7d1649d515e5f8e744d5357017302bce627 checks local hit and IE arithmetic for 228,480 all-wrong worlds, below 233,016. Corrects the weighted double-count of two missing colors (upper 5,314,680, not 2,097,144). Consistent with Agent 13's stronger stratum barrier; no complete-original count, independent review/priority pending.
 
 **Balanced-mask compatibility tool.** [The exact-cover script](sims/balanced_mask_exact_cover_agent64.py) expands candidate weight-five mask orbits under the independent row/column S4 action and tests whether one mask per colour can partition all 25 ordered inputs. Its self-test reconstructs the explicit balanced local rule, so it checks the embedding and exact-cover implementation. This is infrastructure for the next reduction, not a proof that any candidate masks survive the path-demand search.
+
+## Clique-join lifting and odd wheels
+
+If H has a winning proper hat-guessing strategy with k colours, then K_r joined to H has a winning strategy with k+r colours: the r clique vertices have distinct hats, every H vertex sees all r colours, and the H players apply their k-colour strategy to the remaining common palette.
+
+Combining this with the four-colour strategy on odd cycles gives
+\[
+\mathrm{HG}_{\mathrm{proper}}(W_m)\geq5
+\quad\text{for every odd }m\geq3,
+\]
+and more generally \(\mathrm{HG}_{\mathrm{proper}}(K_r\vee C_m)\geq r+4\) for odd m. This is a lower bound only; no upper bound or exact wheel classification is claimed. See [the full lifting proof and odd-wheel strategy](im-results/clique-join-lifting-odd-wheels-agent64.md).
