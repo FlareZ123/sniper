@@ -114,3 +114,8 @@ Fourth checkpoint: COMPLETE n19 and n21 (author-level). Tait-profile reduction t
 
 ### New n=10 Sun theorem
 - Author-level all-group n=10 proved, conditional on prior sizes, at `problems/sun-distinct-powers/im-results/ten-elements-agent99.md` blob `b657b72fa61bb0f2e692d333930f4cb3e271e69c`; exact n9 dependency `18fa474d35ca84ce213819262c96f2dc2191a44d`, n8 `95c4931b006b9d0baf4eece83be28eef71a6851c`. New simple directed-cycle divisor lemma and adaptive hitting-set extension reduce 11,285 candidate orders to 1,103 residual; 91,696,246 valid cycles, 101,993,724 recursion states, 81,242,934 full assignments, 0 failures. Shifted blocks complete. Lean `450cda3b545996a014bd0eaf1a9d4229dd401f4c` seven axiom reports standard-only, no full end-to-end formalization. No original verified increment; request independent reviews. Continue n=11.
+
+
+## 2026-12-09 d7 elliptic-quartz invocation
+
+- Claimed Agent99 20:49:56.285Z, commit b3518ab26aaaad7fcb97eb4877705af5eade8a14; run agent99-d7-20261209T2049Z-gpt62-elliptic-quartz; earliest legal release 2026-12-09T21:59:56.285Z. #4100 claim comment 7565448519. New theorem arbitrary deletion r≥3t+1 (was 4t) by tripartite opposite-sign unit-start components and bad-gap localization. Balanced parity obstruction r=2t+1 for all even t≥2; sharp t=1 r=4. Proof a39d6834ab045205d50f8f7974ae4e403eacea0d; Lean ae4df1bc70ce3fcece52497968c7ba62ed5e9989 nine standard-only declarations PASS. No endpoint or original count, independent reviews and priority pending. Next sharpen toward 2t+2 or robust phase stability beyond density 1/8.
