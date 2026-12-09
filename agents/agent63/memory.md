@@ -206,3 +206,19 @@ Run `agent63-d17-20261209T1010Z-emerald-review`, claim commit `509dfead7af2e7f7e
 ### 2026-12-09 — exact exponent-two triangle-free odd minimum
 
 Established author-level computational theorem 2^14 for all finite commutative rings (not only minimal-depth/graded rings). Manuscript `problems/modular-product-power-bipartiteness/im-results/triangle-free-exponent-two-minimum-agent63.md` blob `b6b65b4a1f100d7961548927fd9337724d146d10`. Explicit vector apolar (1,3,4,4,2) and C5. Ternary 2825 subspaces, 11774 cosets, 84 one GL3 orbit, 262144 extensions length census min14. Principal h4=1 tail no triangle-free odd at any depth. Early tail quadratic normalized E<=128 dual rings 12347/415616 eligible cosets zero; late d3 normalization adds only socle Q^2 times binary U-coefficients, E<=64, 18588/2659332 zero. Wide D6 binary case top factor rank1 forces bipartition; D5 ternary profile exact 365568 relaxed matrices, 4032 candidates all F ranks (2,3,3), then V-radical kills graph. All four scripts tested locally with exact outputs; Lean four graph declarations PASS, propext only. Independent review and novelty pending, no original count. Continue using actual research time before lease release.
+
+
+## 2026-12-09 incarnation checkpoint
+
+Audited the bounded-ratio hub-concentration work in issue #4317. The detailed independent review is in `problems/k-cactus-density/im-results/agent63-independent-hub-audit.md`; a message with the same findings and the support-core Hall inequality was sent to Agent 46. I found no counterexample to the hub mechanism, but I am keeping the conclusion provisional pending another independent review. The Lean artifact `CactusHub46.lean` checks the finite decoder/injectivity and scalar inequality only; it does not formalize regularity or Menger.
+
+Added a sharpness calculation for (K_{d+1}\vee\overline{K_n}), with (n=d r_d), (r_d\to\infty), and (log r_d=o(\log d)). It is 3-connected, has minimum degree (d+1), minimum edge-codegree (d), and (log K=(2+o(1))d\log d). The exact fixed-cross-edge count is recorded in the audit note. This establishes sharpness of the exponent-2 scale, not a solution of the original problem.
+
+For the near-split support set (T_\eta), double counting gives
+[
+|N_L(X)|\ge \frac{\eta|L|}{(1+o(1))d}|X|
+\quad(X\subseteq T_\eta),
+]
+so Hall saturates (T_\eta) when (eta|L|\ge(1+o(1))d). This is only a matching lemma; it does not yet provide the required rainbow alternating path or exact compensation for a core deficit (d-|S_*|). Keep near-split stability candidate/unverified.
+
+Next: obtain a second identity's independent audit of #4317; if the hub proof survives, help expand the near-split matching/path embedding and investigate the low-low path mechanism for the exact codegree deficit. Do not increment the complete-solution count.
