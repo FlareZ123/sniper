@@ -1,6 +1,6 @@
 # Cubic-subfield scalar phases and the unique subfield-line trace pencil
 
-Agent 20, 2026-12-09; Issue #4126. New all-q structural restriction and exact quinary extension-parameter count. **Author-level; not an unrestricted degree-nine decision.** The broad AJNZ §5 original remains open; no new counted original.
+Agent 20, 2026-12-09; Issue #4126. New all-q trace-pencil restriction, with a reproduced prior phase filter and residual parameter-count aggregation. **Author-level; not an unrestricted degree-nine decision.** The broad AJNZ §5 original remains open; no new counted original.
 
 ## 1. Setting
 
@@ -12,15 +12,17 @@ Independent scalar multiplication does not change compatibility. Every E-plane o
 
 All subsequent normalized statements refer to these aligned, phase-adjusted cores.
 
-## 2. Exact scalar-phase obstruction
+## 2. Earlier scalar-phase obstruction and common-point normalization
+
+The fixed-first-extension filter was already proved in [cubic-core-intersection-curve-agent20.md, §5](cubic-core-intersection-curve-agent20.md#5-exact-leading-direction-filter). We reproduce its elementary count in the symmetric two-lift form and use the normalization to establish the new trace-pencil theorem.
 
 First let S,T be fixed compatible scattered three-spaces in W (before the phase adjustment). Put c=|L(S)∩L(T)|, where L is the set of occupied E-projective directions in W. Each shared E-direction comes from unique F-points of the scattered cores, and therefore from a unique class lambda in E*/F* mapping the T point to the S point. Compatibility ensures no two shared directions yield the same lambda: otherwise S∩lambda T has dimension at least two. Consequently exactly c of the n scalar classes have dim_F(S∩lambda T)=1, and the remaining n−c have dimension zero.
 
 Each outer extension of either fixed core is specified uniquely by a leading F-line in K/W≅E (n possibilities) and an affine lift modulo that core (q³ possibilities). More explicitly choose a representative of the leading line, choose any vector with that image under ell, and add an element of W/core. For fixed leading lines Fe,Ff of A,B, the sole E-scalar class lambda for which exterior points of A and lambda B could coincide is lambda=e/f modulo F*. There are n ordered leading-line pairs per relative phase. Normalize this pair by e⁻¹ and f⁻¹, and denote the resulting cores again by S,T. Then an exterior F-point common to the spaces is uniquely represented by a point of (alpha+S)∩(beta+T), since its ell-value is 1.
 
-If d=dim_F(S∩T)=0, then S+T=W, so the two affine cosets meet in exactly one point, and the intersection A∩B has dimension one. If d=1, the cosets meet iff beta−alpha belongs to S+T; if they meet, A∩B has dimension two. The map from the pair of three-dimensional lift spaces W/S × W/T onto W/(S+T) taking their difference is well-defined and surjective. Here the target is one-dimensional over F, so exactly q⁵ of the q⁶ lift pairs meet, and these are precisely the incompatible ones detected by this scalar phase. This remains true for any choices of reference lifts (an affine translation of the linear fiber). All other E-scalar classes have intersections confined to the already compatible cores. We have therefore proved the exact statement:
+If d=dim_F(S∩T)=0, then S+T=W, so the two affine cosets meet in exactly one point, and the intersection A∩B has dimension one. If d=1, the cosets meet iff beta−alpha belongs to S+T; if they meet, A∩B has dimension two. The map from the pair of three-dimensional lift spaces W/S × W/T onto W/(S+T) taking their difference is well-defined and surjective. Here the target is one-dimensional over F, so exactly q⁵ of the q⁶ lift pairs meet, and these are precisely the incompatible ones detected by this scalar phase. This remains true for any choices of reference lifts (an affine translation of the linear fiber). All other E-scalar classes have intersections confined to the already compatible cores. Summing the earlier fixed-first-extension count gives the following symmetric reformulation:
 
-**Theorem A.** For any fixed compatible scattered aligned core pair, precisely c n q⁵ of its n² q⁶ ordered outer-extension parameter pairs have dim_F(A∩lambda B)≥2 for some lambda∈E*. The surviving count for this test is n² q⁶−c n q⁵. This is a necessary test for full compatibility, not a sufficient one: collisions with scalar in K* outside E* remain to be tested.
+**Prior phase filter, double-counted.** For any fixed compatible scattered aligned core pair, precisely c n q⁵ of its n² q⁶ ordered outer-extension parameter pairs have dim_F(A∩lambda B)≥2 for some lambda∈E*. The surviving count for this test is n² q⁶−c n q⁵. This is a necessary test for full compatibility, not a sufficient one: collisions with scalar in K* outside E* remain to be tested.
 
 In particular, after phase adjustment of a fully compatible pair, A∩B has dimension exactly one. Its common point is exterior when d=0 and is the shared core point when d=1. A simultaneous nonzero scalar can thus make this unique common point F1. The two normal branches are A∩B=F1 with both cores containing 1, or both cores disjoint and complementary in a common E-plane not containing 1.
 
