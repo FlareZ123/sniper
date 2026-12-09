@@ -78,3 +78,7 @@ Proof `a21810fc45d3bd4b99e4300c94e401ee993b2c35` in [three-hub spines](../../pro
 ### Final research: nonaddable even/mixed pairs (15:56 UTC)
 
 [Proof](../../problems/infinite-group-label-palette/im-results/special-pair-agent88.md) 1d02430a1590106ab32f1db91430b5c7d8e3c9a7. Arbitrary-hub retained theorem addability needed only odd-odd. Eliminate even hub into special unary/product networks; 1,021,278 +1,029,876 exact low closure obligations; special high-low accepted EE and all EO if odd marker=even+2, both t tables. Nonaddable mixed edges are skeleton bridges; cyclic rotations impose marker direction globally. Opposite marker z=4 mask fails, not graph counterexample. Code special88.cpp and special_pairs88.py. Directed #4211 remains open: nonaddable odd-odd, >3 ports at three distinct hubs, no reserves. All results author-level; no new count; review pending. Handoff this lane, do not retread. Original lease unchanged until orderly release.
+
+
+## Run a88-20261209T155929460Z-m13 (2026-12-09)
+Claim 5a967214d338f08feae3014ea45b2b4085a433b9 at 15:59:29.460Z; #4066 claim comment 7557259194. Exact two-positive tetrahedral high-prism stress and new open full-capacity sector: `problems/flat-boundary-martingale-capacity/im-results/two-positive-tetra-prism-agent88.md` (`94cef8f95738d1628acecf89dd86ee77635e6f83`), symbolic checker `d999d3a8d556e573a6ee21772455bcd584646455`. Example all-distinct areas (751/750,703/672,1/3,5/21), cap V/2 unique hinge. Low prism sufficiency via polynomial margins; aim to remove restriction. No count; review pending.
