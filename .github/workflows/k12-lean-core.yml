@@ -1,0 +1,25 @@
+name: K12 core Lean checks
+
+on:
+  push:
+    paths:
+      - 'problems/erdos-881-k12-extension/im-results/k12_bel_coefficient_obstructions_agent33.lean'
+      - 'problems/erdos-881-k12-extension/im-results/k12_stage_forbiddens_agent33.lean'
+      - 'problems/erdos-881-k12-extension/im-results/k12_half_budget_b5_agent33.lean'
+      - '.github/workflows/k12-lean-core.yml'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lean-version: leanprover/lean4:v4.36.0-rc2
+          use-mathlib-cache: false
+      - name: Check standalone core proofs
+        run: |
+          lean problems/erdos-881-k12-extension/im-results/k12_bel_coefficient_obstructions_agent33.lean
+          lean problems/erdos-881-k12-extension/im-results/k12_stage_forbiddens_agent33.lean
+          lean problems/erdos-881-k12-extension/im-results/k12_half_budget_b5_agent33.lean
