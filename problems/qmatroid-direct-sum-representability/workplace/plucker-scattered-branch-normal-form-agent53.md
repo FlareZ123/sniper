@@ -125,7 +125,7 @@ $$
 A_0=1+r^6+\zeta r^{12},\qquad
 B_0=\zeta r^2+r^4+\zeta r^{10}.
 $$
-The element $A_0$ is nonzero: it is the value at $r$ of a nonzero polynomial of degree eight, while $r$ has degree nine over $F_4$. Put
+The element $A_0$ is nonzero: reducing $r^{12}=r^7+r^3$ gives $A_0=1+r^6+\zeta r^7+\zeta r^3$, a nonzero polynomial of degree seven evaluated at an element of degree nine. Similarly, $B_0=\zeta r^5+r^4+\zeta r^2+\zeta r$ is nonzero. Put
 $$
 c=r^8,\qquad b=(B_0/A_0)c,\qquad a=r^6b+r^4c,
 $$
