@@ -11,7 +11,7 @@ M bit(int x){return M(1)<<x;}int ctz(M x){uint64_t lo=x;return lo?__builtin_ctzl
 int mul(int a,int b,int mod){int r=0;for(;b;b>>=1){if(b&1)r^=a;a<<=1;if(a&128)a^=mod;}return r;}
 struct Plane{int x,y;int aut=0;vector<pair<int,M>> cand;M zs=0;};
 vector<Plane> planes;int a[128],ai[128],iai[128],pid[128][128],prod[128][128],inv[128];M L[128],valid[128],swapmask[7];
-vector<int> extras[128][128];int bz[128],n[2667],badpos[2667];vector<int> bad;uint64_t nodes[8]{},attempts[8]{},solutions=0,scalar=0,leaves=0;bool stop=false,field=false;int b0,mod;
+vector<int> extras[128][128];int bz[128],n[2667],badpos[2667];vector<int> bad;uint64_t nodes[8]{},attempts[8]{},solutions=0,scalar=0,leaves=0;bool stop=false,field=false;int b0,mod,shard=-1;
 chrono::steady_clock::time_point start;int seconds;
 bool allowed(int k){return k==0||k==1||k==3||k==7;}
 bool possible(int n,int u){return n<=7&&(allowed(n)||(n==2&&u>=1)||(n==4&&u>=3)||(n==5&&u>=2)||(n==6&&u>=1));}
@@ -37,6 +37,7 @@ void setup(int c0){
  assert(a[1]==2);M aa=0,iaa=0;for(int x=0;x<128;x++){assert(!(aa&bit(a[x]))&&!(iaa&bit(a[x]^x)));aa|=bit(a[x]);iaa|=bit(a[x]^x);ai[a[x]]=x;iai[a[x]^x]=x;L[x]=bit(0)|bit(x)|bit(a[x])|bit(x^a[x]);}
  field=mod!=0;for(int x=1;x<128;x++)if(!inv[x])field=false;
  for(int z=1;z<128;z++){if(mod){valid[z]=~M(0);if(inv[z])for(int b=0;b<128;b++)if((prod[b][inv[z]]&124)<c0)valid[z]&=~bit(b);}valid[z]&=~L[z];}
+ if(shard>=0){assert(mod==0&&c0==4&&shard<128);valid[2]&=bit(shard);}
  memset(pid,-1,sizeof(pid));for(int x=1;x<128;x++)for(int y=x+1;y<128;y++){if(pid[x][y]>=0)continue;int z=x^y,id=planes.size();pid[x][y]=pid[y][x]=pid[x][z]=pid[z][x]=pid[y][z]=pid[z][y]=id;planes.push_back({x,y});}assert(planes.size()==2667);
  memset(badpos,-1,sizeof(badpos));
  for(int k=0;k<2667;k++){auto&p=planes[k];int x=p.x,y=p.y;M P=bit(0)|bit(x)|bit(y)|bit(x^y);M zs=0;for(int v:{x,y,x^y})zs|=bit(v)|bit(ai[v])|bit(iai[v]);for(M q=zs;q;q&=q-1){int z=ctz(q);if(L[z]==P){p.aut++;continue;}assert(pop(L[z]&P)==2);int r=ctz(P&~L[z]);M cos=0;for(M u=L[z];u;u&=u-1)cos|=bit(r^ctz(u));assert(pop(cos)==4);p.cand.push_back({z,cos});p.zs|=bit(z);for(M v=cos;v;v&=v-1)extras[z][ctz(v)].push_back(k);}
@@ -68,4 +69,4 @@ void dfs(M H,int d){
  // No bad planes, or final coset: choose one basis extension, all values exact.
  int v=ctz(~H);M C=choices(H,v,~M(0));if(C)branch(H,d,v,C);
 }
-int main(int argc,char**argv){mod=argc>1?atoi(argv[1]):131;b0=argc>2?atoi(argv[2]):4;seconds=argc>3?atoi(argv[3]):60;setup(b0);bz[0]=0;start=chrono::steady_clock::now();if(valid[1]&bit(b0)){addz(1,b0);dfs(bit(0)|bit(1),1);}cout<<"mod="<<mod<<" b0="<<b0<<" stop="<<stop<<" solutions="<<solutions<<" scalar="<<scalar<<" leaves="<<leaves<<" nodes=";for(int j=1;j<=7;j++)cout<<nodes[j]<<",";cout<<" attempts=";for(int j=1;j<=7;j++)cout<<attempts[j]<<",";cout<<" elapsed="<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<"\n";}
+int main(int argc,char**argv){mod=argc>1?atoi(argv[1]):131;b0=argc>2?atoi(argv[2]):4;seconds=argc>3?atoi(argv[3]):60;shard=argc>4?atoi(argv[4]):-1;setup(b0);bz[0]=0;start=chrono::steady_clock::now();if(valid[1]&bit(b0)){addz(1,b0);dfs(bit(0)|bit(1),1);}cout<<"mod="<<mod<<" b0="<<b0<<" shard="<<shard<<" stop="<<stop<<" solutions="<<solutions<<" scalar="<<scalar<<" leaves="<<leaves<<" nodes=";for(int j=1;j<=7;j++)cout<<nodes[j]<<",";cout<<" attempts=";for(int j=1;j<=7;j++)cout<<attempts[j]<<",";cout<<" elapsed="<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<"\n";}

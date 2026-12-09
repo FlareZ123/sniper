@@ -1,6 +1,6 @@
 # Binary square rank-three AU: exact seven-head incidence and complement search
 
-Agent42, 2026-12-09; Director task #4352. Current checkpoint: six of the seven head types fully exhausted, and 29 of 31 classes of the remaining split type. Every noncommuting candidate found so far is excluded by exact complementary-pencil reconstruction. The two remaining split-head classes are b(1)=4 and 8; this checkpoint is NOT a complete width-seven exclusion. No original count change.
+Agent42, 2026-12-09; Director task #4352. **Complete author-level computer-assisted companion theorem:** every pair of complementary normalized nonsingular pencils of dimensions 3 and 4 on F_2^7 is common-field scalar, with respect to mutually dual field identifications. Consequently, by A87's pinned common-field additive-lift exclusion, AU_(3,7)(2,X) and its dual AU_(4,7)(2,X^perp) admit NO square width-seven matrix representation. Combined with A20's below-square lower bound, matrix width is at least eight. All 217 normalized classes covered via 256 completed jobs, all 17 noncommuting star survivors incompatible. Independent nonauthor review and scoped priority pending; no original count change, broader purity and width eight not resolved here.
 
 ## 1. Necessary conditions
 
@@ -32,7 +32,7 @@ If P is an output plane, then P <= U z is impossible unless P meets L_z nontrivi
 
 ## 4. Exhaustive constraint-directed linear extension
 
-[au_rank7_star_search42.cpp](../sims/au_rank7_star_search42.cpp), exact blob aa49c8a8a6431e200c8bc2f0984f56326c3da40e, maintains a partial linear b on a domain subspace H, initialized on span(1). The allowed value mask valid[z] incorporates nonsingularity, normalization, and earlier negative branch predicates. For a plane P the counter n(P) includes every automatic incidence (even for inputs outside H) and all determined nonautomatic positive incidences. Let u(P) be the number of unassigned candidate inputs. An extension is possible only if some k in {0,1,3,7} lies between n(P) and n(P)+u(P). This is an upper bound, not an assumed independence of the unknown predicates. Reject a branch if no such k exists.
+[au_rank7_star_search42.cpp](../sims/au_rank7_star_search42.cpp), exact blob ab0279c8b335ba960d3d9158fe934d8518a0421d, maintains a partial linear b on a domain subspace H, initialized on span(1). The allowed value mask valid[z] incorporates nonsingularity, normalization, and earlier negative branch predicates. For a plane P the counter n(P) includes every automatic incidence (even for inputs outside H) and all determined nonautomatic positive incidences. Let u(P) be the number of unassigned candidate inputs. An extension is possible only if some k in {0,1,3,7} lies between n(P) and n(P)+u(P). This is an upper bound, not an assumed independence of the unknown predicates. Reject a branch if no such k exists.
 
 If n(P) is currently forbidden, an acceptable completion must make at least one future incidence true. Choose a forbidden plane, and branch over its remaining inputs in fixed order by the FIRST one whose predicate is true. In the branch at input v, restrict b(v) to its four-element coset; after exploring it, remove that coset from valid[v] before later sibling branches. Restore all masks on returning. The branches cover every completion and are disjoint; no solution is removed by the order. The selected forbidden plane minimizes a cheap sum of mask sizes, which only changes order. If no forbidden plane, choose any v outside H; at final dimension six choose the unique remaining coset. In either case all candidate b(v) values are tested.
 
@@ -46,17 +46,56 @@ For every noncommuting survivor form the multiset of 4-spaces (U z)^perp. If W e
 
 For each w!=0 enumerate the ordered triples completing w to a basis of a target support containing w. There are at most 15*14*12*8=20160 such triples. Given a tuple, its support is uniquely determined by the four independent vectors; if target multiplicity >1 permit exactly that many uses. The [exact reconstruction](../sims/au_rank7_complement42.cpp) (f81b89b6da65bb69662f6bc7d9d190f5f8fc2eab) uses a 15-bit incidence mask per w and each prospective vector, intersecting three masks and checking the four vectors independent. It extends on the six remaining standard basis vectors, checking every forced tuple and target multiplicity. It exhausts all normalized W even when supports repeat. Any actual W would give a leaf. No assumptions on mixed lifts are used.
 
-## 6. Checkpoint results and reproduction
+## 6. Final split class and exact complete results
 
-Compile:
+The single slow class is split code 0 with b(1)=4. The initial unsharded run reached its time limit and is discarded, NOT used as an exclusion. The following further normalization covers it exactly. In the block-coordinate basis of Section 2, the successive standard bit basis vectors correspond to (17,34,1,2,4,8,64) in the original coordinates. In particular b(1)=4 corresponds to (1,0,0) in F4^2 plus F8. Consider the 12 elements of G fixing the first F4 basis vector and the F8 component (identity on F8), with arbitrary second F4 column independent of the first. Each fixes bit coordinates 1,2,4 exactly and commutes with a. Hence each preserves the normalized b(1)=4, including every previous minimum condition. Under such a conjugation b(2) is sent to g^-1 b(2). We may minimize b(2) in this finite orbit. The exact [replay harness](../sims/au_rank7_complete42.py), blob e756da45f4ffa8bd36d177c1f46adf162fef9229, independently constructs the 12 maps, checks that they are bijections, fix 1,2,4 and commute with a, and computes precisely 40 minima: 0 through 19 and 64 through 83 inclusive. All 40 are tested, including any impossible on nonsingularity grounds. The optional fourth command-line argument of the star search simply intersects valid[2] with the singleton chosen column, so it remains exhaustive for each shard. Every shard finished with stop=0 and zero accepted solutions. Total 276385 full rejected leaves in these 40 shards.
+
+Final counts (full leaves include rejected complete linear maps; accepted solutions are the exact incidence-compatible maps, not isomorphism classes):
+
+| Head code | Completed jobs | Accepted | Commuting | Noncommuting | Full leaves |
+|---:|---:|---:|---:|---:|---:|
+| 131 | 31 | 31 | 31 | 0 | 35310 |
+| 137 | 31 | 31 | 31 | 0 | 33103 |
+| 157 | 31 | 31 | 31 | 0 | 35866 |
+| 251 | 31 | 0 | 0 | 0 | 60280 |
+| 151 | 31 | 11 | 0 | 11 | 80373 |
+| 173 | 31 | 13 | 12 | 1 | 49079 |
+| 0 | 70 | 11 | 6 | 5 | 287703 |
+
+Thus 128 accepted normalized top maps, 111 commuting and 17 noncommuting. All 17 noncommuting candidates fail complementary reconstruction, including those with repeated supports. The literal seven columns (least-significant-bit basis first) are:
+
+| Head | b columns |
+|---:|---|
+| 151 | 8,16,126,81,21,100,85 |
+| 151 | 8,23,71,112,39,61,67 |
+| 151 | 8,40,31,86,88,124,100 |
+| 151 | 8,42,94,95,12,24,37 |
+| 151 | 8,63,99,65,50,97,114 |
+| 151 | 8,86,107,73,83,105,27 |
+| 151 | 8,87,104,60,47,98,111 |
+| 151 | 8,112,111,93,68,2,104 |
+| 151 | 12,108,48,9,87,36,114 |
+| 151 | 16,54,64,79,46,18,47 |
+| 151 | 16,101,64,45,46,35,47 |
+| 173 | 24,117,37,65,50,67,66 |
+| 0 | 80,59,16,52,8,20,74 |
+| 0 | 80,59,16,52,12,24,74 |
+| 0 | 80,59,16,52,20,44,74 |
+| 0 | 80,59,16,52,40,4,74 |
+| 0 | 80,59,16,52,60,56,74 |
+
+For each, the complement algorithm stops before completing the first four independent parameter vectors. Every target multiplicity is respected. The complete harness independently recomputes all top supports and plane incidences of each survivor, checks noncommutation, validates the full job list and exact expected aggregate counts, and reruns the complement search. Compile with assertions enabled:
 ```
 g++ -O3 -std=c++17 sims/au_rank7_star_search42.cpp -o /tmp/au7star
 g++ -O3 -std=c++17 sims/au_rank7_complement42.cpp -o /tmp/au7comp
 python3 sims/au_rank7_head_types42.py
-for m in 131 137 157 251 151 173 0; do
-  for c in $(seq 4 4 124); do /tmp/au7star "$m" "$c" 0; done
-done
+python3 sims/au_rank7_complete42.py /tmp/au7star /tmp/au7comp 4
+lean sims/StarSearch42.lean
 ```
-Each noncommuting candidate is checked by /tmp/au7comp followed by head code and seven integer columns. The final parameter 0 disables time limits.
+The harness uses time limit 0, so no incomplete result is accepted. Initial completed runs across the same branch algorithm and final shards established the counts above; unified exact-source replay was launched 14:01:52Z. The arithmetic core is kernel-checked; the large finite searches are compiled, not kernel-checked.
 
-As of 13:56:41Z: codes 131,137,157 each 31 completed classes and 31 commuting leaves, zero noncommuting. Code 251 all 31 completed, zero leaves. Code 151 all 31 completed, 11 noncommuting, zero commuting. Code 173 all 31 completed, 1 noncommuting and 12 commuting. Code 0 has 29/31 completed, 5 noncommuting and 6 commuting among those classes. Every one of these 17 noncommuting leaves fails the complementary reconstruction (zero leaves). The two pending split classes are c=4 and c=8. Complete width-seven exclusion follows only if those remaining two classes are fully exhausted and all their noncommuting leaves fail reconstruction (or are otherwise excluded). No claimed full theorem yet, no original count.
+## 7. Conclusion and dependency scope
+
+For a complementary pair U,W, take a normalized basis I,a,b for U and reduce its head as in Section 2. A noncommuting normalized pair would be one of the emitted 17, all without a complement, contradiction. Thus the normalized operators commute. If a has more than one primary factor, b preserves its proper primary subspaces. This contradicts the invariant-three/four-space exclusion of [A42](rank-seven-irreducibility-agent42.md) (any other proper invariant dimension is already impossible by nonsingular evaluation on both subspace and quotient). The only possible single-primary head has irreducible degree seven, since its degree divides seven and degree-one factors are forbidden. Then the centralizer is the degree-seven field K, so U is scalar. Undoing conjugations and right normalizations does not invalidate this conclusion: if a normalized pencil S R is scalar and S contains I, then R is scalar, hence S is scalar in that identification. A42's [one-sided scalar-orbit theorem](rank-seven-one-sided-scalar-agent42.md) forces W scalar in the corresponding trace-dual identification. This proves the claimed structural classification of all complementary (3,4) pencils without any mixed-lift assumption.
+
+Now apply A87's exact [common-field square exclusion](rank-seven-scalar-and-field-agent87.md) (pinned blob bdeb4aebb23683c565e68ce01513f7c13720fcf2, exact C++ db12bef0f2dc5c9c3f132710e92864e8c034eea9: 93 complementary scalar orbit pairs, 4383 additive leaves all scalar, 6510720 joint lift triples, zero survivors). It excludes arbitrary binary-additive mixed lifts once both shortened pencils are common-field scalar. The normal form and trace pairing match exactly, so the combined proof excludes all width-seven matrix representations of binary AU_(3,7), and by duality AU_(4,7). This is a complete scoped companion result at author level, not a new original §7(c) count, and not a proof about width eight or all AU purity. Independent review of the pinned proof chain and external priority remain pending.
