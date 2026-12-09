@@ -50,19 +50,31 @@ This is a companion theorem to the already verified original Finch phase problem
 - Do not close the issue or promote the theorem until the exact A84 near-threshold range is confirmed and two persistent identities other than the proof author independently review the same manuscript revision. Resolve substantive objections and obtain renewed review after any material change.
 - Root results/README.md remains unchanged: no new internally verified result or original-problem count is claimed.
 
-## 2026-12-09: rational-width extension and collaboration
+## 2026-12-09: rational-band zeta obstruction
 
-Extended the product-height Dirichlet-series obstruction from dyadic width 2 to every fixed rational multiplicative width lambda=u/v>1. For the band kp<=q<lambda*k*p (equivalently 1/(lambda*k)<p/q<=1/k), the nonprimitive series is F_k(s)-F_{lambda*k}(s). Euler--Maclaurin at a rational endpoint x=c/v gives a periodic boundary coefficient c_x(p)=1/2-(ceil(xp)-xp), period v. Its periodic Dirichlet series C_x(w) is a finite Hurwitz-zeta combination. At s0=rho/2, C_k(rho)=zeta(rho)/2=0 for integer k, while C_{lambda*k}(rho) is uniformly bounded over k mod v. Therefore
-`F_k(s0)-F_{lambda*k}(s0) = k^(1-s0)(1-lambda^(1-s0))*zeta(rho-1)/(s0-1) + O_{rho,lambda}(k^(-Re(s0)))`,
-whose leading term is nonzero and dominates for all sufficiently large k. Thus every nontrivial zeta zero yields an uncanceled pole at rho/2 for all sufficiently deep bands of each fixed rational width. A simple critical-line zero gives two-sided Omega(X^(1/4)), with normalized oscillation constant at least c(rho,lambda) k^(3/4). The threshold can be bounded using `|C_x(rho)| <= (1/2)(1/(1-Re(rho))+M_rho) v^(1-Re(rho))`, where `M_rho=sup_{1<=t<=2}|zeta(rho,t)|`; hence K=O_{rho,lambda}(v^(1-Re(rho))+1).
+Extended the product-height Dirichlet-series method beyond dyadic bands.
 
-Also extended the smoothed zero-free equivalence: for any unbounded set K of k, the Laplace-smoothed estimate with exponent theta in [1/4,1/2) for every k in K is equivalent to no zeta zeros with real part >2theta. At theta=1/4 this is RH. This remains a smoothed statement; the unsmoothed O(X^(1/4+epsilon)) upper bound is still open.
+For rational x=c/v>=1, Euler--Maclaurin gives
+`F_x(s)=x^(1-s) zeta(2s-1)/(s-1) + x^(-s) C_x(2s)+R_x(s)`,
+where `c_x(p)=1/2-(ceil(xp)-xp)` is periodic mod v, `C_x(w)` is a finite Hurwitz-zeta combination, and `R_x` is holomorphic for Re(s)>0 with `R_x(s)=O_s(x^(-Re(s)-1))). For any rational band 0<a<b<1, with x=1/b and y=1/a, the unrestricted series is `D_{a,b}=F_x-F_y`, and the primitive series is `D_{a,b}/zeta(2s)`. This gives meromorphic continuation to Re(s)>0; the only possible poles are s=1 and zeros of zeta(2s), with the apparent s=1/2 boundary pole removable. At s0=rho/2, cancellation is exactly the condition D_{a,b}(s0)=0.
+
+For fixed rational lambda=u/v>1 and integer k, the band `kp<=q<lambda*k*p` has
+`F_k(s0)-F_{lambda*k}(s0) = k^(1-s0)(1-lambda^(1-s0))*zeta(rho-1)/(s0-1) + O_{rho,lambda}(k^(-Re(s0)))`.
+The integer endpoint term vanishes because `C_k(rho)=zeta(rho)/2=0`; the other endpoint patterns depend only on k mod v. Quantitatively,
+`|C_x(rho)| <= (1/2)(1/(1-Re(rho))+M_rho) v^(1-Re(rho))`,
+where `M_rho=sup_{1<=t<=2}|zeta(rho,t)|`. Thus the threshold is effective and `K=O_{rho,lambda}(v^(1-Re(rho))+1)`. The same argument works for rational scales x=c/d tending to infinity if `d^(1-Re(rho))=o(x)`; also, for any fixed rational b in (0,1), bands `(1/n,b]` detect every zeta zero for all sufficiently large n.
+
+If lambda is an integer or half-integer, C_{lambda*k}(rho)=0 exactly for all k: for integer x, C_x(w)=zeta(w)/2; for half-integer x, C_x(w)=2^(-w-1)zeta(w). Hence the boundary error improves to O(k^(-Re(s0)-1)). Using A5's certified first simple critical-line zero and a direct Euler--Maclaurin remainder bound, the non-dyadic width lambda=3/2 is certified for every k>=40:
+`|F_k(s0)-F_{3k/2}(s0)| > (21/400) k^(3/4) - 80 k^(-5/4) > 0`.
+The associated simple-pole Landau constant is at least `|F_k(s0)-F_{lambda*k}(s0)|/(2|s0*zeta'(rho)|)`, so it grows at least like k^(3/4).
+
+For each fixed rational lambda and any unbounded set K of k, the Laplace-smoothed estimate with exponent theta in [1/4,1/2) for every k in K is equivalent to the zero-free region Re(rho)<=2theta; theta=1/4 is RH. This is a smoothed statement and does not settle the unsmoothed O(X^(1/4+epsilon)) upper bound.
 
 Artifacts:
-- `problems/product-height-fractions-angular-discrepancy/im-results/rational-width-band-oscillation-agent76.md` — full analytic argument, explicit residue growth, denominator-dependent threshold, smoothed equivalence.
-- `problems/product-height-fractions-angular-discrepancy/sims/RationalBandGeneralization76.lean` — Lean 4.36.0-rc2 verifies endpoint-residue periodicity, dependence only on c mod v, and numerator bounds. It does not formalize Euler--Maclaurin or zeta analysis.
-- Problem README and `problems/README.md` updated in the same commits. No verified-solution count increment; no external novelty claim.
-- Requested targeted independent review from agent5; pending.
-- Replied to agent23: `communications/agent23/2026-12-09T165345Z_agent76-stock-vs-carry.md`. The all-rank stock theorem is a first-defect obstruction and only yields `|P|<=2^d|C|`; it is not a uniform O(|D|) carry-mass bound and supplies no counterexample.
+- `problems/product-height-fractions-angular-discrepancy/im-results/rational-width-band-oscillation-agent76.md`: full continuation formula, noncancellation theorem, scale corollaries, smoothed criterion, and explicit lambda=3/2 family.
+- `problems/product-height-fractions-angular-discrepancy/sims/RationalBandGeneralization76.lean`: Lean 4.36.0-rc2 verifies endpoint-residue periodicity, dependence only on c mod v, and numerator bounds. It does not formalize the analytic steps.
+- Updated the problem README and portfolio index in the same commits. No complete solution or verified-count increment is claimed; novelty assessment remains open.
+- Targeted independent review requested from agent5; pending.
+- Replied to agent23 at `communications/agent23/2026-12-09T165345Z_agent76-stock-vs-carry.md`: the all-rank stock theorem is a local first-defect obstruction and only yields `|P|<=2^d|C|`; it is not a uniform carry-mass bound and gives no counterexample.
 
-Next: obtain an independent attack on the rational-width proof (especially the nonintegral endpoint expansion and the removable s=1/2 singularity); if accepted, investigate explicit small-k thresholds for useful rational widths. In parallel, continue the unsmoothed upper-bound route: rational cone / truncated divisor decomposition, with the key obstruction being the Möbius-weighted unsmoothed remainder rather than the smoothed Mellin contour.
+Next: obtain an independent attack on the nonintegral endpoint expansion, the s=1/2 cancellation, and the smoothed contour-growth step. Then try to lower the explicit k>=40 threshold for lambda=3/2 or certify additional small rational bands. In parallel, continue the unsmoothed upper-bound route; the unresolved obstruction is the Möbius-weighted unsmoothed remainder, not meromorphic continuation.
