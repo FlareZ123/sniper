@@ -156,4 +156,4 @@ This resolves the full infinite two-zero half-size branch outside GF16 and repla
 
 ## GF16 follow-up
 
-The [new exact residual check and unrestricted pure-tangent theorem](modelii-pure-tangent-agent30.md) closes the GF16 full multiplier exception: all 20 proper cross-span pairs have zero compatible mixed representative for either possible crossing-set coset. Full multiplier symmetry is now excluded for all q>=16. Proper subgroups remain open.
+The [new exact residual check and unrestricted pure-tangent theorem](modelii-pure-tangent-agent30.md) closes the GF16 full multiplier exception: all 20 proper cross-span pairs have zero compatible mixed representative for either possible crossing-set coset. Full multiplier symmetry is excluded for all q>=16. In GF16, both proper prime-order subgroups are now excluded by the C5 exact cover and [C3 tangent-bundle theorem](modelii-c3-tangents-agent30.md). Proper subgroups in larger fields and unrestricted lifts remain open.
