@@ -47,6 +47,6 @@ the full rim. Six printed axiom reports passed on Lean 4.36.0-rc2,
 all standard-only; no sorryAx, no native_decide.
 
 Independent mathematical review and source-priority checks remain
-pending. W7 and W8 eight-colour cases unresolved; W7 range 7..9.
+pending. The [W8 insertion theorem](wheel8-eight-agent110.md) improves the sufficient threshold to eight; W7 at eight colours remains unresolved (range 7..9).
 The separate ten-colour equality for m>=30 and the sharp
 two-guess P5 gadget are unaffected. No new distinct original count.

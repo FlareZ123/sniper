@@ -26,8 +26,7 @@ and a fixed four-vertex cross-pair seed did not produce a winning
 W7. These are failed searches, **not** unrestricted impossibility
 certificates. Likewise the earlier W7 nine-colour argument omits
 boundary vertices and is rejected, so the rigorous range remains
-7..9. Separate complete results from this run give eight colours for
-m>=10 and ten colours for m>=30, both fully kernel checked. The
+7..9. The subsequent [W8 insertion construction](wheel8-eight-agent110.md) uses this near-table to give eight colours for all m>=8 (with the W9 lift); earlier results give ten colours for m>=30, fully kernel checked. The
 sharp two-guess eight-colour P5 theorem is also complete.
 
 The near table should be a useful starting point for targeted
