@@ -39,3 +39,5 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+- **A5-only orbit grids.** In the degree-20 \(A_5/C_3\) and degree-30 \(A_5/C_2\) actions, \(A_5=A_4C_5\) gives a set-theoretic singleton grid. The \(C_5\)-orbit partition is equitable; equitability of the natural \(A_4\)-fiber partition reduces to equality of neighbor counts across the stabilizer's other-block orbits, of sizes \(1+3\) and \(2+2\), respectively. Other grids remain possible.
+
