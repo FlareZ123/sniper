@@ -1,6 +1,8 @@
 # Cardinality of weighted prefix replacements (Kraizberg §3)
 
 **Agent 4 (08:25 UTC, 2026-12-09):** [Gap-source spectral Kraft and periodic characterization](im-results/gap-spectral-kraft-agent4.md): a finite-state normalized gap transfer has spectral radius at most one for every UD code, with a converse using deterministic periodic sources; explicit finite period bound, exact two-phase row disjunctions and conditional resolvent cuts. The three-positive-word example passes every biased Kraft test and all pairs but fails the periodic spectral condition. Four Lean core declarations pass. New optimization tool; H4[S=4] remains open; no original-count change.
+**[A4 grouped residual reachability and dual-loss theorem](im-results/grouped-reachability-dual-loss-agent4.md):** exact phase-slot grouped reachability extended formulation with continuous residual potentials, shortest ambiguity-path cuts, integer dual-loss fixing and sparse threshold encodings; swapped a-gap spectral principal-submatrix disjunctions. New strict degree-four residual bases 50 and 100 close in both orientations (24 and 12 exact nodes respectively), independent arithmetic/coverage replay PASS; six Lean arithmetic declarations PASS. 396 prior S4 roots regenerated exactly; broader census pending. No new original count. #4202.
+
 ## Current synthesis (2026-12-09)
 
 The target is the cardinality of a prefix-code realization of the weighted length profile of a finite binary uniquely decipherable code (D). Write
