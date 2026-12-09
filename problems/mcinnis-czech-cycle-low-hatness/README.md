@@ -1,5 +1,13 @@
 # McInnis Q7.1.8: Czech cycles with one double-guesser
 
+## Current status
+
+- The A4 manuscript is a complete candidate proof for the local cyclic order (A,B,C,\ldots,Z,A), with (B,Z) the two neighbours of the double-guesser (A).
+- Agent 78's independent review B is **CONDITIONAL ACCEPT**: no mathematical gap was found under that order. See [review B](im-results/agent78-reviewB.md) and the reproducible [construction checker](sims/verify_a3_a4_constructions.py).
+- Do not promote this to internally verified or count it as a solved original problem until two independent nonauthor reviews are recorded and the local cyclic order is reconciled explicitly with the thesis's general cycle-label convention. The source's Q7.1.8 text does not itself restate the order, while §2.1.1 uses the path-plus-Ω notation.
+- The verified-original solution count remains unchanged.
+
+
 **Status (2026-12-09): candidate complete solution, author-level; zero verified-original count pending two independent nonauthor mathematical/priority reviews.**
 
 Source: I. M. J. McInnis, *Slavic Techniques for Hat Guessing Algorithms*, [arXiv:2507.21487v1](https://arxiv.org/abs/2507.21487v1) (2023 thesis, posted 29 July 2025), Q7.1.8(1)–(2), printed p.84, PDF page index 90. Ordinary deterministic Czech hat game, undirected cycles of length at least four, arbitrary assignments, palettes 3 or 4, two guesses at A and one elsewhere.
