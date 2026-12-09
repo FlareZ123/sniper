@@ -175,7 +175,51 @@ For \(p=5\), the four multiplicative-character eigenvalues are
 \]
 so \(S_5\) is invertible. For \(p=3\), the displayed \(2\times2\) matrix has eigenvalues \(8,-8\). Thus \(S_p\) is invertible for every odd prime.
 
-## 4. Consequence and scope
+## 4. Extension to all odd finite fields and spectral complexity
+
+The inclusion-exclusion argument is not specific to prime fields. For any finite field \(\mathbb F_q\) of odd characteristic, each consistent affine subsystem has exactly \(q^{6-\operatorname{rank}(A_I)}\) solutions. The coefficient-minor and residual-consistency checks above therefore give the same four polynomial contributions, with \(q\) in place of \(p\). If the characteristic is at least \(5\), the four nonzero exceptional ratios \(1,-1,2,1/2\) are distinct and (2)-(3) hold verbatim.
+
+In characteristic \(3\), the ratios \(-1,2,1/2\) coincide. Their three corrections add, so
+\[
+f_q(r)=
+\begin{cases}
+D_q,&r=1,\\
+G_q+4q-16,&r=-1,\\
+G_q,&r\notin\{1,-1\}.
+\end{cases}
+\tag{5}
+\]
+This also gives the \(q=3\) slice \(S_3=\begin{pmatrix}0&8\\8&0\end{pmatrix}\).
+
+The multiplicative group \(\mathbb F_q^\times\) is cyclic for every finite field. Thus the same character diagonalization applies. For characteristic at least \(5\) and \(q\ge7\), the nontrivial eigenvalue bound in Section 3 makes every nontrivial eigenvalue negative. For characteristic \(3\) and \(q\ge9\), the nontrivial eigenvalues simplify to
+\[
+\lambda_\chi=-4Q(q)+4(q-4)\chi(-1),
+\]
+where \(\chi(-1)\in\{\pm1\}\). Since \(Q(q)>q-4\) for \(q\ge9\), these are all negative. The trivial-character eigenvalue is positive: it is a sum of nonnegative counts and \(D_q>0\) for \(q\ge7\); the cases \(q=3,5\) were computed explicitly. Consequently, for every odd prime power \(q\), the slice has inertia
+\[
+(n_+(S_q),n_-(S_q),n_0(S_q))=(1,q-2,0).
+\]
+In particular \(\det S_q<0\).
+
+The full two-port transfer \(T_q\) is real symmetric: the port-swapping involution \(A\leftrightarrow X,\ B\leftrightarrow Y,\ C\leftrightarrow Z\) preserves the eight internal edges and swaps the two boundary states. By inertia interlacing, \(T_q\) has at least one positive and \(q-2\) negative eigenvalues. Its rank is therefore at least \(q-1\) for every odd prime power \(q\), covering all additive elementary abelian groups \(C_p^m\) with odd \(p\).
+
+There is also a lower bound on the minimal-polynomial degree of the slice. Let \(d=\operatorname{ord}_{\mathbb F_q^\times}(2)\), and write \(\mathbb F_q^\times=\langle g\rangle\) with \(2=g^m\). The even multiplicative characters (those with \(\chi(-1)=1\)) map under \(\chi\mapsto\chi(2)\) onto a subgroup of roots of unity of order
+\[
+d_0=\frac{d}{\gcd(d,2)}.
+\]
+For each nonidentity \(z\) in this subgroup, the corresponding nontrivial-character eigenvalue is an affine function of \(z+z^{-1}\), with nonzero coefficient \(2(q-3)\) when \(q\ge5\). The values \(z+z^{-1}\) are distinct up to the pairs \(z,z^{-1}\), so there are at least \(\lfloor d_0/2\rfloor\) distinct eigenvalues. Hence
+\[
+\deg m_{S_q}\ge
+\left\lfloor\frac{d}{2\gcd(d,2)}\right\rfloor
+\ge \left\lfloor\frac d4\right\rfloor
+\qquad(q\ge5).
+\tag{6}
+\]
+For every \(k\ge2\), if \(p\) is any prime divisor of \(2^{2^k}+1\), then \(2^{2^k}\equiv-1\pmod p\), so \(\operatorname{ord}_p(2)=2^{k+1}\). Thus \(\deg m_{S_p}\ge2^{k-1}\) along an infinite sequence of distinct primes. Any polynomial \(R\) with \(R(S_p)=S_p^{-1}\) must have degree at least \(2^{k-1}-1\), because \(xR(x)-1\) must vanish at every distinct eigenvalue. Therefore no uniformly bounded-degree polynomial in this restricted slice can implement its inverse across all odd prime fields.
+
+This minimal-polynomial statement concerns \(S_q\) only. The \(b=0\) subspace has not been shown invariant under the full transfer \(T_q\), so it is not a lower bound for polynomial inversion of \(T_q\) itself.
+
+## 5. Consequence and scope
 
 Since \(S_p\) is a principal submatrix of \(T_p\), its invertibility gives
 \[

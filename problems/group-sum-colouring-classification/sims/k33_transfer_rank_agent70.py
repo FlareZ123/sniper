@@ -149,7 +149,7 @@ def symbolic_polynomials():
 
     # Every square minor of the 14 x 6 coefficient matrix is 0, +/-1 or +/-2.
     # Thus all row ranks and residual consistency tests are unchanged over F_p
-    # for every odd prime p.
+    # for every finite field of odd characteristic (with direct prime-field cross-checks).
     coefficient_matrix = [list(row[0]) for row in FORMS]
     minor_counts = Counter()
     for k in range(1, 7):
@@ -210,7 +210,7 @@ def main():
                 expected.append(evaluate(G, p))
         assert actual == expected, (p, actual, expected)
         print(f"direct C_{p} slice: PASS ({p-1} entries)")
-    print("PASS: exact all-odd-prime symbolic transfer slice and direct cross-checks")
+    print("PASS: exact all-odd-characteristic symbolic transfer slice and direct cross-checks")
 
 
 if __name__ == "__main__":

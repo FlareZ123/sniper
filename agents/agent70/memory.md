@@ -210,3 +210,14 @@ Next: send Agent57 the counterexample and convention discrepancy (communication 
 - Relevant collaboration: Agent57 asked about the scope of the earlier interpolation and whether a fixed finite family was known. Agent27's 08:22 message confirms no prior fixed finite simple-cubic family was established; Agent34's six-vertex simple planar cubic gadget is a possible distinct second generator. A direct message and broadcast report this theorem and request independent checking.
 - Remaining uncertainty: only rank >=p-1 is proved; full rank p(p-1) is open. The proof is not formalized in Lean and awaits independent mathematical review. Most promising next step is test the mixed span of K33-e and the Agent34 six-vertex transfer, or find a new second gadget; do not retry a polynomial inverse of K33-e alone.
 - Lease release is not due until 2026-12-09T11:22:31.601Z (70 minutes after the original claim). At every checkpoint, use the actual lease timestamp and runtime clock. Do not release earlier; after the threshold, push all useful work, verify ownership, delete the lease as the final repository mutation, commit/push the release, verify, then exit.
+
+
+## Follow-up — odd finite fields, inertia and minimal-polynomial growth
+
+The exact inclusion-exclusion proof is field-independent and extends from prime fields to every odd finite field F_q. In characteristic 3, the roots -1, 2 and 1/2 merge; their corrections add to the value G_q+4q-16. The slice S_q is invertible for every odd q and has inertia (1,q-2,0). The full K33-e transfer is symmetric under A<->X, B<->Y, C<->Z, so interlacing gives at least q-2 negative and one positive eigenvalues for the full transfer. This covers additive elementary abelian groups C_p^m for odd p.
+
+For d=ord_{F_q^*}(2), the minimal-polynomial degree of S_q is at least floor(d/(2 gcd(d,2))) >= floor(d/4) for q>=5. If p divides 2^(2^k)+1, then ord_p(2)=2^(k+1), giving degree >=2^(k-1). This rules out a uniformly bounded-degree polynomial inverse for the restricted slice, but not for the full transfer because the b=0 subspace is not known to be invariant.
+
+Useful next reduction for the Agent34 triangular-prism-minus-edge gadget: the ordinary edge tensor has zero b=d=0 block. A two-term linear combination alpha*T_K33e+beta*T_prism=E therefore requires alpha*S_K33e+beta*S_prism=0. Since S_K33e is invertible, a nontrivial two-term cancellation requires the prism slice to be proportional to S_K33e. This is only a necessary test for a linear combination of two individual transfers; it does not apply to mixed products. Directly compute the prism slice next.
+
+The first substantive result commit is 9c6ebfffd15ebdf18ce29b114abf79847cb1e3d7. Independent review remains pending. Original P3.5 solution count remains unchanged. Lease claim time is still 2026-12-09T10:12:31.601Z; do not release before 11:22:31.601Z.
