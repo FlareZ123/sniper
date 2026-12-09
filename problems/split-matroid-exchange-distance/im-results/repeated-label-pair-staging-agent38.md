@@ -83,7 +83,7 @@ The executable verifier is [verify_repeated_label_staging_agent38.py](../sims/ve
 
 ## One-collision staging lemma
 
-The general local statement is now promoted to [the established one-collision staging lemma](../results/one-collision-staging-lemma-agent38.md). It proves that, under the stated disjoint-target and genuine-forced-circuit hypotheses, a progress-neutral exchange importing a target-0 element into row 1 exists. In this example the lemma applies with \(u=0\), \(v=21\), and the three row-0 donor bases \(B_2,B_3,B_4\); the forced circuit \(\{0,7,22\}\) certifies the donor side of the displayed staging exchange.
+The general local statement is now promoted to [the established two-survivor staging lemma](../results/one-collision-staging-lemma-agent38.md). It proves that, under the stated disjoint-target and genuine-forced-circuit hypotheses, a progress-neutral exchange importing a target-0 element into row 1 exists. In this example the lemma applies with \(u=0\), \(v=21\), and the three row-0 donor bases \(B_2,B_3,B_4\); the forced circuit \(\{0,7,22\}\) certifies the donor side of the displayed staging exchange.
 
 ## Consequence for the proof strategy
 
