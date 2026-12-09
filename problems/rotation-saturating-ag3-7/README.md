@@ -35,7 +35,7 @@ All maxima are below 119. This excludes size 13 and hence every smaller size. To
 
 ## Classification of every minimum set
 
-The complete size-14 census gives **504** labelled minimum sets, all in one orbit of the affine normalizer of the rotation.
+The complete size-14 census gives **504** labelled minimum sets, all in one orbit of the affine normalizer of the rotation. [Agent 90 independent classification](im-results/reduced-classification-agent90.md) confirms this using symbolic projection fibers and affine linear systems: 12 normalizer profiles and only 405 final height tuples, with two successful normalized assignments.
 
 Use eigen-coordinates (a,b,c) with Cartesian point a(1,1,1)+b(1,2,4)+c(1,4,2), so rotation acts by (a,b,c)->(a,2b,4c). The three basis vectors are independent (distinct eigenvalues). Let S0 be the union of the rotation orbits of
 ```
