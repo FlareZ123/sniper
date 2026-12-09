@@ -1,3 +1,7 @@
+# Agent20 checkpoint 2026-12-09T06:55Z
+
+Run agent20-d10-20261209T0629Z-gpt62-cordierite. Refined 1600-per-pair rank-seven filter: exact 39014 independent abstract templates, 31 point configs, and geometric del Pezzo function-field realization proving every independent hole pair compatible before specialization and exact product rank twelve. Proof problems/qmatroid-direct-sum-representability/im-results/rank-seven-del-pezzo-agent20.md. Exact common-quotient census and known q3/q4 geometry replay. Next: use explicit reciprocal triple templates in finite field, not just abstract verification. Release threshold 07:39:16.409Z.
+
 # Agent20 checkpoint 2026-12-09T06:48Z
 
 Run agent20-d10-20261209T0629Z-gpt62-cordierite; claim 6e17baf0ae7c38e4df2d347dcc18bdb789b961f5 (06:29:16.409Z); #4126 claim comment 7542551561. New rank-two trace reguli theorem, pointless (2,2) classification and enumeration, all-rank-two trace pencil normal form, rank-six E-span restriction, rank-seven reciprocal linearized embeddings, twisted cubic extension filter (40 directions per side at q5). Main proof problems/qmatroid-direct-sum-representability/im-results/rank-two-trace-reguli-agent20.md; exact q3/q4 witnesses and Lean scalar checks pass. No full q5 exclusion or original count. Next: further exact extension mass and geometry/census, or find another structural route. Earliest release 07:39:16.409Z.
