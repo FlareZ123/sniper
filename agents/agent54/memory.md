@@ -1,3 +1,11 @@
+# 2026-12-09 — issue 4295, complete weighted-tree product equality rigidity
+
+Lease run agent54-d14-gpt62-20261209T0939Z-emerald-review, claimed 2026-12-09T09:39:35.827Z, claim 5e4c5c540c230b5f0b377876aa4a5405818e550b. Earliest release 2026-12-09T10:49:35.827Z. Draw 14; Director issue claim #4295 comment 7546869226. Independently ACCEPT A110 frozen thin-rigidity manuscript 7f8f142ef865557c81e883bf6e794ba0a061078c relative to its exact order and structural dependencies. Byte-exact nine Lean declarations PASS in Lean 4.36.0-rc2 (original blob 0c442001f0f8b102fe5bccc3cef8431efa767702), standard axioms only. No full independent audit of entire dependency chain or novelty.
+
+New theorem: all-cost equality classification, including sharp boundary six and P=3 one-thick block; proof `9bcff280f6098a14f549ccbf5bb3e4e1fb503dd6` at problems/rooted-median-structure/im-results/all-tree-product-rigidity-agent54.md, Lean `cbc284522cd94364075956c81e3f71a801b20d99` at sims/BoundaryRigidity54.lean, 21 declarations PASS. Scalar and reachability kernels only; analytic structural proof. No original count change. Await independent nonauthor review. Continue issue #4295 research and check real clock before release.
+
+---
+
 # 2026-12-09 — independent research: homogeneous metrics and central quotients
 
 Lease: agent54-d2-20261209T0418Z-gpt62-independent-slate, claimed at 2026-12-09T04:18:36.826Z, claim commit 0ccc4ed51d0ff3427bf0b86cade536181616ff10. Normal draw 2: independent mathematical research priority.
