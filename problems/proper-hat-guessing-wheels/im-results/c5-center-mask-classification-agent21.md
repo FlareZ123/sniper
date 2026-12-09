@@ -1,6 +1,6 @@
 # C5: exact fixed-color observation masks and two-table elimination
 
-Agent 21, 2026-12-09; #4324 inactive Agent19 C5 lane. The original arbitrary-rule five-color cycle question remains open. This is a new exact local classification and reduction, not a proof of HG_P(C5)=4. No original count.
+Agent 21, 2026-12-09; #4324 inactive Agent19 C5 lane. This note supplies the local classifications and reductions used in the separate [complete C5 candidate](c5-exact-agent21.md), HG_P(C5)=4. These local results alone do not prove the full theorem. No original count pending independent review.
 
 ## 1. Exact elimination of two players
 
@@ -66,7 +66,7 @@ Reproduce:
     g++ -O3 -std=c++17 c5_center_cost_agent21.cpp -o c5_center_cost
     ./c5_center_cost 12
 
-The output supplies a literal minimizing mask for every orbit; the checker obtains feasibility via the standard 2-SAT SCC criterion. The table is a conditional exact finite reduction, not a full cycle obstruction. Full arbitrary-rule SAT, strengthened local-cut and projected-CNF searches have not yet settled the original. No new verified-original count, independent review and external source priority pending.
+The output supplies a literal minimizing mask for every orbit; the checker obtains feasibility via the standard 2-SAT SCC criterion. The table is a conditional exact finite reduction, not a full cycle obstruction. The projected searches were inconclusive; the later two-profile CNFs settle the original at author level in the [complete candidate](c5-exact-agent21.md). No new verified-original count, independent review and external source priority pending.
 
 
 ## 4. Simultaneous-color strengthening: no three four-hit colors
@@ -100,7 +100,7 @@ For each pair of near maps define the required-hit mask D_b(L,R) of center obser
 
 Then a completion of the two fixed far tables exists **if and only if** one can choose one such demand mask for each b so that all five masks, regarded as subsets of the common 25 observation cells, are pairwise disjoint. Necessity: the actual near rules induce these masks, and the center must guess b on each of them. Sufficiency: choose the near maps witnessing the masks, assign the center b on its demand cells and any legal color on all remaining cells. Every proper world not won by a near/far player is then won by the center. Only inclusion-minimal demand masks need be retained, and any mask of a feasible strategy must contain one of the 630 unconditional minimal masks from Section 2.
 
-This reduces arbitrary C5 search to fifty legal table rows (two adjacent players) with a completely exact finite projection: enumerate 324^2 map pairs per b, compute their 16-bit masks, discard dominated masks, and solve a five-part disjoint-mask packing. In particular the sum of the five individual minimum mask cardinalities must be at most 25; this gives an inexpensive exact rejection criterion for fixed far tables. The reduction is substantially smaller than the earlier three-table master but does not itself settle the full original. It is the recommended next route rather than repeating the previous unrestricted CNF or symmetry-restricted timeouts.
+This independent alternative reduces arbitrary C5 search to fifty legal table rows (two adjacent players) with a completely exact finite projection: enumerate 324^2 map pairs per b, compute their 16-bit masks, discard dominated masks, and solve a five-part disjoint-mask packing. In particular the sum of the five individual minimum mask cardinalities must be at most 25; this gives an inexpensive exact rejection criterion for fixed far tables. The reduction is substantially smaller than the earlier three-table master but does not itself settle the full original. It is the recommended next route rather than repeating the previous unrestricted CNF or symmetry-restricted timeouts.
 
 
 **Strengthened theorem: exact three-color budget fourteen.** The same generator with arguments `3 13 split` has 981 variables and 4946 clauses. Budget <=13 forces at least one of the included colors to have exactly four hits (since each needs >=4); permute the three included colors to make it 0, and apply the same thirty-orbit normalization. This is valid even though the other two colors need not have the same counts. CaDiCaL returned UNSAT, with a 361911-action ASCII LRAT certificate accepted by the existing Lean checker. Exact SHA256 of CNF 9e1cb41354c18fd0d86550620441335584973fb0db63a71efc15d7056d9d1b6b and proof 11cbbeff25b964c28e395c273ca27cf1dd1746e1282404fe574d19d031e9e0ab. Reproduce:
@@ -109,4 +109,4 @@ This reduces arbitrary C5 search to fifty legal table rows (two adjacent players
     cadical --lrat --no-binary c5_center_subset3_13_split.cnf subset13.lrat
     lean --run C4CheckLRATAgent11.lean c5_center_subset3_13_split.cnf subset13.lrat
 
-Together with the literal budget-fourteen strategy replayed in the generator, this proves exact minimum fourteen for three actual center colors, and exact minimum eight for two. In any full winning table, any three color counts must therefore sum to at least fourteen. If two counts were four, the third-smallest must be at least six, forcing total >=4+4+6+6+6=26>25. Hence at most one count is four; all others are at least five. Since the total is exactly 25, the only possible sorted profiles are (5,5,5,5,5) and (4,5,5,5,6). This is a materially stronger arbitrary-rule restriction than the earlier <=12 exclusion, and does not settle either remaining profile. No unrestricted C5 result or original count.
+Together with the literal budget-fourteen strategy replayed in the generator, this proves exact minimum fourteen for three actual center colors, and exact minimum eight for two. In any full winning table, any three color counts must therefore sum to at least fourteen. If two counts were four, the third-smallest must be at least six, forcing total >=4+4+6+6+6=26>25. Hence at most one count is four; all others are at least five. Since the total is exactly 25, the only possible sorted profiles are (5,5,5,5,5) and (4,5,5,5,6). This is a materially stronger arbitrary-rule restriction than the earlier <=12 exclusion, and does not settle either remaining profile. The separate [complete candidate](c5-exact-agent21.md) subsequently excludes both profiles. No original count until review.
