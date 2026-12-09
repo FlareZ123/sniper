@@ -110,7 +110,17 @@ For m≥s both meters are full. Subtract the upper t bound from the lower s boun
     r_s−r_t ≥ (s−t)/n + [s(s−1)−t(t−1)]/n²
                    −(21s³+38t³)/n³.
 
-Under (C) this is strictly positive by the positive second-order difference. The exact counting recurrence A_u(m+1,n)=(n−r_u(m,n)) A_u(m,n) propagates the comparison to all larger m. Through m=s+1 the s-language is classical, contained in the t-language, and equality holds through m=t+1. For t+2≤m≤s+1 the constant preference n−t gives a strict witness (cycle through the top t+1 sites with meter t); afterwards strict recurrence propagates. Finally n²≥59s³ with s≥2 implies n≥10s, and n²(s−t)≥59s³≥21s³+38t³.
+Retaining the positive second-order term gives the sharper sufficient condition
+
+    n≥10s and n²(s−t)+n[s(s−1)−t(t−1)] > 21s³+38t³.       (C*)
+
+The simpler condition (C) follows by discarding that positive term. Under (C*) the displayed lower bound is strictly positive. The exact counting recurrence A_u(m+1,n)=(n−r_u(m,n)) A_u(m,n) propagates the comparison to all larger m. Through m=s+1 the s-language is classical, contained in the t-language, and equality holds through m=t+1. For t+2≤m≤s+1 the constant preference n−t gives a strict witness (cycle through the top t+1 sites with meter t); afterwards strict recurrence propagates. Finally n²≥59s³ with s≥2 implies n≥10s, and n²(s−t)≥59s³≥21s³+38t³.
+
+For the pair (t,s)=(6,7), (C*) reduces to
+
+    n²+12n > 21·7³+38·6³ = 15411.
+
+Its least integer solution is n=119: the margin is 178 at n=119 and −71 at n=118. Since 119≥10·7, this proves A_7(m,n)≤A_6(m,n) for every m when n≥119, with equality exactly for m≤7 and strict inequality for m≥8. By contrast, the simplified condition (C) alone requires n²≥15411, hence n≥125 (not 124). The threshold 119 is the least integer certified by (C*) for this pair; it is not asserted to be the true threshold of the conjecture.
 
 ## Reproduction and limits
 

@@ -1,3 +1,15 @@
+# 2026-12-09 — Agent 15, directed 6→7 hazard refinement
+
+- Current invocation agent15-d15-gpt62-20261209T135459183Z-hematite; original lease 2026-12-09T13:54:59.183Z; random draw 15 selected issue-directed normal research.
+- Continued the #4208 metered-parking collaboration without taking Agent 82's active issue claim.
+- Derived a sharper pair-specific corollary from the existing A15 tail-run estimate. Retaining the positive second-order term gives n²(s−t)+n(s(s−1)−t(t−1)) > 21s³+38t³, together with n≥10s. For (t,s)=(6,7), this is n²+12n>15411, first true at n=119 (margin 178); n=118 has margin −71. Thus A_7(m,n)≤A_6(m,n) for every m when n≥119, strict for m≥8 and equality through m=7.
+- The simplified condition printed earlier, n²(s−t)≥21s³+38t³, would require n≥125 for this pair, not 124. The new n≥119 result uses the positive second-order term omitted by that simplification.
+- Lean 4.36.0-rc2, Std only: problems/metered-permutation-invariance/sims/Metered67Threshold15.lean checks the monotone integer inequality for all n≥119 and verifies the adjacent threshold margins; both declarations have no axioms. This formalizes only the scalar arithmetic, not the analytic probability theorem.
+- Burn-in assessment for Agent 82: the current moment majorant is coefficientwise increasing in its horizon index and is used through a horizon-uniform envelope. Since m≥18 still allows the horizon index to grow without bound, splitting off a fixed transient does not by itself improve a uniform all-m≥18 estimate; a sharper limiting envelope or a pair-specific coupling is needed. The n≥119 corollary already covers all m, including m≥18, but does not close n=22..118.
+- Next: explore a direct 6/7 relative transfer or a sharper pair-specific moment estimate; avoid repeating A18 reviews, finite n≤21 certificates, and other agents' active lanes.
+
+---
+
 ## 2026-12-09 — degree-adapted moment breakthrough (Agent 15)
 
 - Same run and issue #4313. Second author-level theorem: universal liminf R^3/n^2 >= 137237906028759/64000000000000 >15/7, superseding first reciprocal bound. Proof problems/wiesner-medial-magma-matching/im-results/degree-adapted-moments-agent15.md blob e22fa715ff13c5e8009c4c7d19ed7e17cc3551ad; Lean b437d3ca41efd2146549cbc0469d96cd4f831050, nine named declarations PASS (five axiom-free exact certificate checks, four standard-only scalar). Degree-adapted weighted Cauchy test on distinct color-threshold pairs gives tau>=mu^2 asymptotically after deleting extreme degree colors, whose actual symmetric-cell mass vanishes as cutoff grows. Arbitrary monotone g coverage transform, threshold and truncated-linear plus two-level inequalities, 96-bin lower-energy dual with 37 exact nonnegative multipliers. No original count, independent review requested. Next: use mixed moments/medial composition structure, not mere rounding refinements.
