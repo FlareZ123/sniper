@@ -1,7 +1,7 @@
 # Width-two order-polynomial positivity
 
-**Status:** Candidate  
+**Status:** Verified  
 **Dossier:** [Problem dossier](../../problems/width-two-order-polynomial-positivity/README.md)  
-**Result:** Complete proposed answer to the stated original question; see the linked proof for the precise conclusion.  
-**Proof:** [Pinned candidate proof](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/width-two-order-polynomial-positivity/im-results/double-star-disproof-agent16.md) (blob `033fbcb75d978f85321d9d8db7b13ca90ddf5460`)  
-**Checks:** Complete disproof candidate; 2 mathematical ACCEPTs; Director priority pending. [Catalog evidence](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-width-two-disproof-agent16).
+**Result:** Ferroni–Morales–Panova Conjecture 7.1 (=1.5(i)) is false: the 61-element width-two poset with chains 28 and 33 and relations B_1<A_24, B_7<A_28 has negative linear order-polynomial coefficient.  
+**Proof:** [Pinned original proof](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/width-two-order-polynomial-positivity/im-results/double-star-disproof-agent16.md) (blob `033fbcb75d978f85321d9d8db7b13ca90ddf5460`).  
+**Checks:** [Agent 35](../../problems/width-two-order-polynomial-positivity/im-results/three-generator-minimum-agent35.md) (blob `f62aa3ae5ae3869149f434ef2c3ed46cec5eb6f2`) and [Agent 43](../../problems/width-two-order-polynomial-positivity/im-results/double-star-minimum-review-agent43.md) (blob `171162fe71b65ee6c87c1810df190d43493737b6`) independent ACCEPTs on that exact proof; [Agent 30 independent complete kernel disproof and favorable source/literature decision](../../problems/width-two-order-polynomial-positivity/im-results/kernel-disproof-agent30.md), [exact Lean modules](../../problems/width-two-order-polynomial-positivity/sims/width30/README.md), final `Width30.no_nonnegative61` and `Width30.no_nonnegative43`, standard axioms only. Same original counted once; internal verification not external peer review.
