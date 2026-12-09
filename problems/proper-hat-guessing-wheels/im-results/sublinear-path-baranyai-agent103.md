@@ -162,7 +162,7 @@ Suppose a proper rim coloring had k bad hub colors, and choose a k-subset X of t
 
 ## Verification and limitations
 
-- [Lean local recurrence checks](../sims/SublinearPath103.lean) prove the exact upper-phase decrement identity and the weaker unit-plus-floor-quadratic phase bounds. The sharper 13/27 and 1 coefficients used above are derived analytically. The emitted axiom reports contain no sorryAx; dependencies are propext, Quot.sound, and, for the capped lower-phase theorem, Classical.choice.
+- [Lean local recurrence checks](../sims/SublinearPath103.lean) prove the exact upper-phase decrement identity, weaker unit-plus-floor-quadratic phase bounds, and the exact lower-phase unit step whenever v²≤s. The sharper 13/27 and 1 coefficients used in the dyadic upper bound are derived analytically. The emitted axiom reports contain no sorryAx; dependencies are propext, Quot.sound, and, for the capped lower-phase theorem, Classical.choice.
 - [Exact-integer recurrence checker](../sims/sublinear_path_baranyai_agent103.py) checks the original capped recurrence, both sharper phase bounds, and the stated path-length bound for every 1≤s≤20,000. This is finite corroboration, not the all-s proof.
 - The dyadic-band count and Baranyai packing remain analytic; they are proved above, not claimed as Lean-verified.
 - This is a threshold improvement to an already reviewed eventual-family theorem, not a new distinct original solution. The external source/priority status remains exactly as recorded in the problem README.
