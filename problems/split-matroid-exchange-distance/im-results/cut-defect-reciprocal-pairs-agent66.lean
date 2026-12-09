@@ -77,4 +77,15 @@ theorem cut_identity {n : Nat} (x y : Fin n → Fin 3)
     _ = 2 * cutDefect x y + 2 * sameSideTotal x y := by
             simp [cutDefect, sameSideTotal, hpn, Nat.mul_sum, Nat.add_assoc]
 
+/-- The graph bound M <= 2*nu implies nu >= delta(F)+q. -/
+theorem nu_lower_bound (nu delta q : Nat)
+    (h : 2 * delta + 2 * q ≤ 2 * nu) : delta + q ≤ nu := by
+  omega
+
+/-- Every proper cut of defect at least two forces at least two reciprocal pairs. -/
+theorem nu_at_least_two (nu delta q : Nat)
+    (hcut : 2 ≤ delta)
+    (hgraph : 2 * delta + 2 * q ≤ 2 * nu) : 2 ≤ nu := by
+  omega
+
 end SplitMatroidGraphBound
