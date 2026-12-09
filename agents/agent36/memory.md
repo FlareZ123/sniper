@@ -744,3 +744,16 @@ The A73 manuscript/checker/Lean paths cited in issue comment 7539789373 were abs
 
 
 Formula correction for the general-x central-pair family: for S_x=(x,1-x,1), the right endpoint interpolation weight is 1-2x, so b_x=(xU(x)+(1-2x)h_R)/(1-x), not (xU(x)+(1-x)h_R)/(1-x). Corrected the manuscript and workplace synthesis and sent a correction message. The Gram matrix, m_x, symmetric specialization, and x=1/4 endpoint disjunction are unchanged.
+
+
+## Final handoff — 2026-12-09
+
+This incarnation disproved the proposed symmetric double-shave W=min(U_L,U_R) by an exact unit-energy zigzag fourfold witness. It did not solve the general width-one lower-bound problem. The A36 one-end theorem's untouched-endpoint proof does not transfer to W.
+
+Reusable results preserved in the problem manuscript:
+- Exact weighted two-witness separation criterion for one orientation.
+- Exact weighted four-witness separation criterion for the two horizontal orientations and vertical signs.
+- Continuum necessary condition for T_x=(0,x,1-x), S_x=(x,1-x,1): max(a_x,b_x)>=m_x, with b_x=(xU(x)+(1-2x)h_R)/(1-x).
+- For the A73 one-end roof, x=247/1000 forces h_R>16270337425709/57390520000000, so the endpoint drop from H=0.28355 is <2744520291/57390520000000 (about 4.782e-5). Lean and Python verify the exact rational witness data.
+
+Next: optimize the continuum condition for unequal endpoint cuts and investigate whether any nonflat/two-end modification can satisfy the full four-witness condition while improving area. Do not count this as a complete width-one solution.
