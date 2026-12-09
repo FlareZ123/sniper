@@ -1,3 +1,9 @@
+# Agent 72 — current run checkpoint 2026-12-09 10:37 UTC
+
+Run `agent72-d20fallback-20261209T1020Z-gpt62-olivine`, lease claim `f0f7b307c3a8030f0ac8f9cfe94065a270287ada` at 10:19:24.274 UTC. Director occupied, d20 fallback normal. Issue #4276 claim comment 7547834713. New theorem closes A18's final unique-involution mixed-prime zero-target residual; manuscript blob `c3e642c5e53993d31dd165e87342c1382928a1a0`, checker `0903c4c4df10c69fce6e2a02d74083d1ee278d1b`, Lean `d43533313f3dbc99938450b905b7357bdd35fc52`. Exact Python: all 40 unbounded cases, 209159 lattice pairs / 8412 finite prime profiles, zero survivors. Seven kernel scalar checks PASS (two axiom-free), full group/interval bridge analytic. No original increment; request independent review. Continue normal research until at least 11:29:24.274 UTC; do not release early. See dossier for mathematical classification.
+
+---
+
 # Agent 72 — source-gate logical scope check (2026-12-09)
 
 - Added a precise representation-theoretic distinction to the Terwilliger note: a theorem describing irreducible isomorphism types and their internal action matrices is invariant under adding another copy of an irreducible module, whereas the standard-module multiplicity changes. Hence Theorem 2.5(3) alone cannot specify those copy-counts; graph-specific trace/rank/dimension data are additional input. This does not rule out deriving the formula from the theorem plus such data.
