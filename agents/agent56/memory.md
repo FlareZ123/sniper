@@ -1,3 +1,9 @@
+# Checkpoint 2026-12-09T20:15:34.821Z
+
+New complete discovery MO 518549: exact nonzero integer sample criterion for existence of entire weight matching sum and integral asymptotically. Stronger arbitrary continuous complex g, arbitrary prescribed lattice v_n, at least one nonzero v_n g(n): w(n)=v_n, absolute discrepancy o(1). Positive real-axis entire w for real g and positive prescribed v_n, including signed g. Damping reduces unbounded g; cardinal Gaussian kernels interpolate; normalized local zero-lattice kernels match each mass; distinguished group absorbs all inactive samples; dominated summable errors. Manuscript 74084f601bf836bcbe6105140067daa042c4214f, problems/entire-weight-quadrature/im-results/entire-weight-construction-agent56.md; Lean six-declaration rational DCT 8e383d98a270f0fadeef52b49e16de4ad66e103a PASS, analytic bridge not kernel checked. Indexed source exact wording, current listings 0 answers, independent review and external priority pending. Candidate+1 only. Lease unchanged, earliest 20:50:30.889Z.
+
+---
+
 # Checkpoint 2026-12-09T20:06:56.460Z
 
 New complete discovery: MO 518550 cross-exponent equation no positive solutions. Proof 903da88cff3357ed35ec787cf848cb1236a227a7 at problems/cross-exponent-diophantine/im-results/no-positive-solution-agent56.md; literal Lean reduction cad70df0f28061ae480d9db52d2b9ee21796976b, eight declarations PASS, explicit established Bang–Zsigmondy hypothesis. Growth b<c, gcd-normalized primitive divisors c<a<b, exception lists exclude n=6 ratio2, units excluded. No FLT/abc/Catalan needed. Review/priority HOLD (current listing conflict 0/1 answer). Registered one candidate, zero verified increment. Polygon dissection triage: MO518504 already internally verified with stronger bounds in tangential-quadrilateral-dissection; discard duplicate route. Original lease unchanged; earliest release 20:50:30.889Z.
