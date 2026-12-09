@@ -167,3 +167,17 @@ Local replay: python ellipse_threshold_resolvent23.py 128, exit zero. Exact outp
     Z >= 557382021252815743571/185183564754893930496 > 3.
 
 The coefficient sign is thus uniform over the certified bracket. All analytic arguments, including the weighted kernel norm and matching of the fixed-target and moving-target limits, remain written mathematics; the finite rational interval bound is exact executable evidence. The supplied local Lean archive was truncated in this invocation (ZIP stored member requires 608393640 bytes, the second part available here was only 209715200 bytes; partial zstd/tar extraction lacked bin/lean). No new Lean kernel pass is asserted. An independent review should check the raw-versus-normalized corner expansion (3), the DCT/Neumann argument at the discontinuous corner, and the energy completion of the square (4). This is a new sharp local companion and a direct sensitivity repair for the LR proof, not an independent end-to-end ACCEPT of the global LR candidate or a new counted original.
+
+
+## 7. Independent one-dimensional arithmetic reduction for Lean replay
+
+There is a closed expression for the full row integral, eliminating the 128 source boxes for each target. Write b=(t+y)/2, b_l=t/2, b_h=(t+T)/2. Put
+
+    A(b)=[a^2 sin(t)sin(b)+cos(t)cos(b)]/S_a(b),
+    B(b)=[cos(t)sin(b)-a^2 sin(t)cos(b)]/S_a(T-b).
+
+By differentiating sin(b)/S_a(b) and cos(b)/S_a(b), A'(b)=w_a(b) sin(t-b). Likewise B'(b)=w_a(T-b) cos(t-b). Because dy=2 db, and |t-b| changes sign at b=t, the two Nker integrals are 2[2S_a(t)-A(b_l)-A(b_h)] and 2[B(b_h)-B(b_l)]. Thus the exact normalized row sum is
+
+    r_a(t)=-1+[A(b_l)+A(b_h)-B(b_h)+B(b_l)]/S_a(t).
+
+For q=tan(t/2), use sin(t)=2q/(1+q^2), cos(t)=(1-q^2)/(1+q^2); the (sin(b),cos(b)) pairs in A,B can be taken proportionally as (q,1) and (1+q,1-q), since the common positive normalization cancels. This gives a 256-cell one-dimensional rational-radical interval calculation. The separate Python prototype gave row <=591179043223/2^40 and weighted norm <=1118839501820/2^40 on the entire critical bracket. The Lean source ../sims/EllipseThreshold23.lean implements this independently with exact integer endpoints, explicit squared-root validity flags, the rational Z>3 comparison, and the positive-part, corner and moment scalar identities. It is submitted for the pinned Lean replay workflow; no successful Lean execution is asserted until that run completes. The analytic integration, all real-function hypotheses and asymptotic proof remain written mathematics.
