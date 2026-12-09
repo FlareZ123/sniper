@@ -146,7 +146,7 @@ Combining with the original 4s bound proves the stated B_s.
 
 ## Order-optimality of this recurrence
 
-The square-root order cannot be improved merely by counting the same two-phase recurrence more carefully. For s≥16 and 0≤v<√s, the first lower-phase quotient floor(v²/(2s-v)) is at most 1, so a≤√s+1. Also 2s-a≥s and (√s+1)²/s<2, so the second quotient floor(a²/(2s-a)) is at most 1. The cap is inactive in this range, and each lower-phase increment is at most 3. Reaching v≥√s therefore takes at least √s/3 lower-phase rounds. Thus this particular balanced-interval path construction has length Ω(√s), matching the O(√s) upper bound in order. This is not a lower bound for optimal path strategies; improving the asymptotic order requires a different path gadget, not just a sharper count of these recurrence steps.
+The square-root order cannot be improved merely by counting the same two-phase recurrence more carefully. For s≥2 and 0≤v≤floor(√s), we have v²≤s and 2s-v>s, so floor(v²/(2s-v))=0. Hence a=v, and the second quotient floor(a²/(2s-a)) is also zero. The cap is inactive and v'=v+1 throughout this range. The lower phase therefore takes at least floor(√s)+1 rounds before leaving it. Thus this particular balanced-interval path construction has length Ω(√s), matching the O(√s) upper bound in order. This is not a lower bound for optimal path strategies; improving the asymptotic order requires a different path gadget, not just a sharper count of these recurrence steps.
 
 ## Baranyai packing
 
