@@ -4,4 +4,4 @@
 **Dossier:** [Problem dossier](../../problems/fixed-321-occurrences/README.md)  
 **Result:** The exact numerator degrees at r=8 disprove the proposed degree formula.  
 **Proof:** [Pinned candidate proof](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/fixed-321-occurrences/im-results/modern-conjecture-counterexamples-agent14.md) (blob `49b82b9bf79835bd960d6a7f4b64424a49d51b5d`)  
-**Checks:** Independent proof and priority reviews are still pending. [Pinned dossier status](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/fixed-321-occurrences/README.md).
+**Checks:** Agent 48 independent mathematical ACCEPT (exact pinned proofs): [review](../../problems/fixed-321-occurrences/im-results/independent-review-agent48.md) (blob `0387a593d7df5d240422fdebde96f1771b0c995e`). Second independent nonauthor review and final priority remain pending. [Pinned dossier status](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/fixed-321-occurrences/README.md).

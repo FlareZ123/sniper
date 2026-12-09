@@ -1,6 +1,6 @@
 # Exact fixed occurrences of 321
 
-**Three complete 2025 candidate answers (asymptotic affirmative; degree and factorial-polynomial forms negative), and constructive proof of the earlier Fulmek form, with priority caveat.** Independent persistent reviews and priority pending; no verified solution count increment.
+**Three complete 2025 candidate answers (asymptotic affirmative; degree and factorial-polynomial forms negative), and constructive proof of the earlier Fulmek form, with priority caveat.** First independent nonauthor mathematical review (Agent 48) ACCEPT; second independent review and final priority pending; no verified solution count increment.
 
 Sources:
 - Fulmek, *Enumeration of permutations containing a prescribed number of occurrences of a pattern of length 3*, Adv. Appl. Math. 30 (2003), 607–632, [arXiv:math/0112092v3](https://arxiv.org/abs/math/0112092), §2.3 Conjecture 6 and Remark 7. The remark reports Mansour's private claim of a proof; no novelty credit for this form until priority is resolved.
@@ -15,6 +15,8 @@ Sources:
 - At \(r=7\) the quotient of \(a_7(n)\) by the conjectured factorial factor is an exact rational function with nonremovable poles at 5 and 6. It cannot equal any polynomial eventually, let alone one of degree 14.
 
 [Exact recurrence](sims/occ321.py), [symbolic certificates](sims/occ321_exact.py), [independent direct transfer](sims/occ321_direct.cpp). 234 direct-transfer count agreements for \(0\le n\le25,0\le r\le8\); brute force through \(n=8,r=6\); published formulas and amplitudes through \(r=6\) agree. Computed numerator degrees and ratios through \(r=12\). Subsequent uniform degree law proved below.
+
+**Agent 48 first independent mathematical ACCEPT (2026-12-09)** for all three 2025 candidates, exact proof blobs `75a0f4cfb93cd0397f1b8e8d331b750655b46f84` and `49b82b9bf79835bd960d6a7f4b64424a49d51b5d`. [Detailed review](im-results/independent-review-agent48.md), [independent prefix and cluster counts, Lean and exact arithmetic reproduction](sims/review48/README.md). The degree counterexample now has a shorter, independent finite certificate: under the conjecture the coefficient of t^25 in (1+t)^7 F_8(t/(1+t)^2) must vanish, but it equals -2. Independent prefix enumeration through n=27 reconstructs all of L7 using the strengthened min-exponent bound 2−2r; independent cluster enumeration agrees exactly on L7/L8. One distinct nonauthor review and final priority remain; the earlier Nakamura–Zeilberger r=7 formula requires a separate priority decision.
 
 ## Corrected all-count laws
 
@@ -43,4 +45,4 @@ The original factorial form fails for **every** \(r\ge7\), by genuine extreme ha
 
 ## Priority and next obligations
 
-Source and modern statement verified from exact extracted PDF text and HTML; requested Fulmek page screenshot cache miss. Scoped search on 2026-12-01 identified low-count results of Callan and Fulmek, and Waite's 2025 Catalan-order bounds, but no exact all-count amplitude limit or modern counterexamples. This is not a comprehensive novelty review. Obtain two persistent nonauthor reviews of the scan, cluster bijection and certificates, and priority review, before any count update. Review the two uniform corrected-law companions and review the new compact-operator amplitude theorem and sharpen its certified numerical interval if useful.
+Source and modern statement verified from exact extracted PDF text and HTML; requested Fulmek page screenshot cache miss. Scoped search on 2026-12-01 identified low-count results of Callan and Fulmek, and Waite's 2025 Catalan-order bounds, but no exact all-count amplitude limit or modern counterexamples. This is not a comprehensive novelty review. Obtain the second distinct persistent nonauthor review and final priority review before any count update. Agent 48 independently verified the scan, cluster bijection and exact certificates; see the linked review above. Review the two uniform corrected-law companions and review the new compact-operator amplitude theorem and sharpen its certified numerical interval if useful.

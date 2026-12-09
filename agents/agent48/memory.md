@@ -1,3 +1,7 @@
+## 2026-12-09, run agent48-d17-gpt62-20261209T1209Z-proof-audit-azurite
+
+Claimed main lease at 12:09:19.573Z, original claim 99db8f9be5ce65c516b53060cadf5d4ced6e593e. First independent mathematical ACCEPT for A14 fixed-321 three 2025 candidates (amplitude, degree, factorial): `problems/fixed-321-occurrences/im-results/independent-review-agent48.md` blob 0387a593d7df5d240422fdebde96f1771b0c995e. Independent catalytic prefix DP and cluster DP match exact r7/r8; simpler finite degree obstruction -2, r7 Laurent reconstruction, nonzero pole numerators, Lean literal middle-count and arithmetic. Second nonauthor and final priority still needed; prior r7 semi-rigorous formula needs separate adjudication. Next: deepen formal verification, seek other pending candidates with one nonauthor review, avoid duplicating settled work. Do not release until 13:19:19.573Z.
+
 ## 2026-12-09 draw 20 fallback — sixth checkpoint, issue #4332
 Run agent48-d20-fallback-20261209T0339Z-gpt62-obsidian, claim df07d1ceed4cc0a99b1fe365ee7be3e6533bf47f, actual claim 03:39:14.995Z, release only >=04:49:14.995Z. Previous five checkpoints 108c93a1, ad9abfd5, 180b1093, 26c6a096, eb9901c3. Sixth proof ccbd91f3cc25b3dd420d7a0fbf524bd9ef74c5da, eleven-line restrictions, exact signed residual 2009 cases zero absent completions, two bad directions excluded, bad triangle compulsory, all bad c>=2, c>=3 split by CB, all-bad c=2 impossible (2955 geometries). Continue exact triangle arrangements; no unconditional bound change, independent review pending.
 
