@@ -69,47 +69,29 @@ The same upper bound applies to a fixed core edge (there are at most (d) indepen
 Thus the coefficient (2) is sharp at the stated logarithmic scale. Moreover, any two distinct vertices of (B) have exactly (d+1) common neighbors, so the linear hub-concentration scale is also attained up to its constant.
 
 
-## New deficit-inheritance lemma for the near-split regime
+## Deficit inheritance on typical low vertices
 
-The exact codegree condition gives a useful recursive reduction when the core deficit dominates the existing error terms.
+Let (V(H)=S\sqcup B\sqcup R), (|S|=d-k), with (k\to\infty), (delta(H)\ge d+1), and every edge having at least (d) common neighbors. Assume
+[
+e_H(B,R)=o(k|B|).
+]
+Choose (	au\to0) slowly enough that (e_H(B,R)=o(\tau k|B|)), and define
+[
+B_{\mathrm{good}}=\{b\in B:d_R(b)\le\tau k\}.
+]
+Markov's inequality gives (|B_{\mathrm{good}}|=(1-o(1))|B|). For each (b\in B_{\mathrm{good}}),
+[
+d_B(b)\ge d+1-|S|-d_R(b)
+\ge k+1-\tau k=(1-o(1))k.
+]
+For every edge (xy\in E(H[B_{\mathrm{good}}])), at most (d-k) common neighbors lie in (S), and at most (	au k) lie in (R) (because both endpoints have at most (	au k) neighbors in (R)). Therefore
+[
+|N_B(x)\cap N_B(y)|\ge d-(d-k)-\tau k=(1-o(1))k.
+]
 
-Let (s=d-k), and suppose (V(H)\supseteq S\sqcup B\sqcup R), with (|S|=s), (delta(H)\ge d+1), and every edge of (H) having at least (d) common neighbors. Assume
-[
-\Delta(H[B])\le \rho d,
-\qquad
-e_H(B,R)\le \theta d|B|,
-\qquad
-\rho d=o(k),\quad \theta d=o(k).
-]
-Choose (	au\to0) with (	heta d=o(\tau k)), and set
-[
-B_0=\{b\in B:d_R(b)\le\tau k\}.
-]
-Markov's inequality gives (|B_0|=(1-o(1))|B|). For (b\in B_0), at most (	au k) neighbors lie in (R), and at most (ho d=o(k)) lie in (B\setminus B_0). Hence
-[
-d_{B_0}(b)\ge d+1-|S|-\tau k-\rho d
-=k-o(k).
-]
-For an edge (xy\in E(H[B_0])), at most (|S|=d-k) common neighbors lie in (S), at most (	au k) lie in (R), and at most (ho d) lie in (B\setminus B_0). Since (xy) has at least (d) common neighbors in (H),
-[
-|N_{B_0}(x)\cap N_{B_0}(y)|
-\ge d-(d-k)-\tau k-\rho d
-=k-o(k).
-]
-Therefore
-[
-\delta(H[B_0])\ge(1-o(1))k,
-\qquad
-\delta_2(H[B_0])\ge(1-o(1))k,
-\qquad
-|B_0|/k\to\infty.
-]
-Here \(\delta_2\) denotes minimum edge-codegree. This is a rigorous inheritance of the original degree/codegree hypotheses at the smaller parameter (k=d-|S|).
+Thus almost all low vertices have at least ((1-o(1))k) neighbors in (B), and every edge whose endpoints are good has at least ((1-o(1))k) common neighbors in (B). The common neighbors need not all lie in (B_{\mathrm{good}}); this statement does **not** by itself give an induced subgraph with minimum degree and minimum edge-codegree ((1-o(1))k). A further pruning argument is needed to control edges from good vertices into the exceptional set. This distinction matters: imposing (Delta(H[B])=o(k)) would be incompatible with the displayed degree lower bound when (k\to\infty).
 
-In the near-split application, the hypotheses hold whenever the core deficit (k) dominates both the low-low maximum-degree pruning error and the (B\)-to-(R) cross-edge error. This does **not** yet turn the inherited graph into the required long cycle family, and (H[B_0]) need not be 3-connected. It does isolate the remaining task: exploit a large graph with minimum degree and minimum edge-codegree both ((1-o(1))k), while its vertices remain almost complete to the (d-k) core.
-
-The previous status recommendation is refined: the support-core matching and exact deficit compensation are still unresolved, but the deficit is not arbitrary; it forces a smaller-parameter high-codegree graph on almost all of the low side.
-
+The reduction is useful when the (B\)-to-(R) error is (o(k|B|)), not merely (o(d|B|)). Since (|B|/d\to\infty) and (k\le d), we still have (|B|/k\to\infty).
 
 ### Cycle consequence of the inherited graph
 
