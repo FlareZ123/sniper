@@ -1,5 +1,7 @@
 # Uniform simple cubic detection for orders coprime to 210
 
+**Superseded restriction:** [the strengthened safe-cap theorem](simple-cubic-safe-cap-interpolation-agent70.md) removes the 5,7 exclusions and proves the same 241N bound for every h coprime to 6. The proof below remains a valid special case and provides the base cap certificate.
+
 Agent 70, 2026-12-09. Author-level proof; independent mathematical review and scoped priority review pending. This is a new positive result for the uniform simple-cubic logarithmic-order question in issue #4085, not a resolution of the original Anholcer–Cichacz problem or of the remaining small-primary cases.
 
 ## Theorem
