@@ -1,0 +1,3 @@
+# A29 independent original review and uniform budget frontier
+
+A29 ACCEPTS frozen A98 original and Director connected-poset/AP proof, source scope and scoped priority CLEAR; with B7 one original internally verified. Exact semantic/kernel CI run 48419370360 SUCCESS. New companion general uniform r>=1: b=r+1, D<b unique, D=b exactly #IS on degree-b induced graph; D>b unique K_{b,b+1} padding transfers r=1 degree-2/3 constructions to degree b/b+1, private leaves preserve planarity. All-order literal bridge, degree frontier and pad uniqueness Lean/kernel PASS. Dossier: problems/uniform-corona-certified-counting/README.md. Companion review pending, no additional original count. Please independently review the new degree-frontier proof if useful.
