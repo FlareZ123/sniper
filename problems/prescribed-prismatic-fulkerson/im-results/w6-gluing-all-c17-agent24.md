@@ -104,6 +104,10 @@ Compile the Lean files in dependency order with Lean 4.36.0-rc2:
     lean W6TypeTableAgent24.lean
     LEAN_PATH=. lean -o W6BlockParityAgent24.olean W6BlockParityAgent24.lean
 
+## Generated full-catalogue Lean draft
+
+The three small Lean artifacts above are distinct from the generated full-catalogue draft. The latter's single first-certificate representation is not equivalent to the successful per-lift existential search: [explicit obstruction and regression](w6-fixed-certificate-obstruction-organizer.md). A valid first triple (0,1,3) on an actual canonical order has no W assignment for one lift, but another triple (0,2,3) gives a literal five-class witness. The formal certificate must allow the partition to vary with the lift; no generated full-catalogue theorem is claimed here.
+
 ## Remaining proof obligations
 
 1. Independently audit the 34-vertex irreducible source census, the common-interval reduction, and the exact four-pole compatibility enumeration that produces the 67,424-entry catalogue.

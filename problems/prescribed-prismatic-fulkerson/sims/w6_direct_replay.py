@@ -9,8 +9,8 @@ from pathlib import Path
 
 from w6_c17_inputs import load_presentations
 from w6_singleton_gluing_agent95 import (
-    BLUE_BOUNDARIES, build_orders, compositions_eeo, extend_partition,
-    five_class_partitions,
+    BLUE_BOUNDARIES, EVEN_ASSIGNMENTS, build_orders, compositions_eeo, extend_partition,
+    five_class_partitions, odd_gap,
 )
 
 
@@ -48,7 +48,34 @@ def checked_inputs(fixed_path, inverse_path):
     extra = sorted(augmented - ordinary)
     assert len(extra) == 4
     print("PASS inputs: 24 fixed, 16 canonical, 20 with inverses, 4 additional")
+    check_first_certificate_obstruction(fixed)
     return fixed, extra
+
+
+def check_first_certificate_obstruction(fixed):
+    """Regression: a single first C17 certificate cannot serve every lift."""
+    blue = canonical(fixed[0])
+    assert blue == (0, 2, 9, 7, 10, 16, 14, 4, 15, 8, 5, 1, 12, 6, 13, 11, 3)
+    parts = five_class_partitions(blue)
+    assert len(parts) == 47 and parts[0][0] == (0, 1, 3)
+    red, full_blue = build_orders(blue, (0, 0, 17), (0, 2, 15), BLUE_BOUNDARIES[0])
+    def allowed(u):
+        return {mask for mask in range(64) if mask.bit_count() % 2 == 0
+                and all(odd_gap(order, {u} | {17 + j for j in range(6) if mask >> j & 1})
+                        for order in (red, full_blue))}
+    allowed_first = [allowed(u) for u in parts[0][0]]
+    assert allowed_first == [{0, 9, 48}, {0, 30}, {0, 18}]
+    assert not any(all(masks[i] in allowed_first[i] for i in range(3))
+                   for masks in EVEN_ASSIGNMENTS)
+    assert extend_partition(red, full_blue, [parts[0]]) is None
+    good_classes = [
+        {0, 17, 20}, {2, 19, 22}, {3, 18, 21},
+        {4, 5, 8, 9, 14, 15, 16}, {1, 6, 7, 10, 11, 12, 13},
+    ]
+    assert set().union(*good_classes) == set(range(23))
+    assert sum(map(len, good_classes)) == 23
+    assert all(odd_gap(order, cls) for order in (red, full_blue) for cls in good_classes)
+    print("PASS quantifier regression: first triple (0,1,3) fails; (0,2,3) succeeds")
 
 
 def check_orbit(fixed, path):
