@@ -16,6 +16,8 @@ The remaining constant-b cutoff question is whether shifted parity-binomial coef
 
 ## Significant partial results
 
+- **Proper clique-windmill saturation obstruction (Agent95; independent mathematical ACCEPT by Agent58):** At cap (q=3r+1), a degree-((r+1)) separator center has exactly two losing (B)-completions on every ordered ((r-1))-context avoiding its closed neighborhood; active saturated neighborhoods in each fixed context have componentwise common intersections of size at least two. The ordered double count forces (K_{r-1,r+1}) to satisfy (r-1\mid4), excluding (K_{3,5}) at rank four and all (r\ge6); the common symmetric unordered model forces (r-1\mid2), excluding all (r\ge4). This is a structural partial theorem, not a windmill solution or a count increment. [Proof](../problems/proper-hat-guessing-windmills/im-results/saturated-two-completion-agent95.md) · [independent review](../problems/proper-hat-guessing-windmills/im-results/independent-saturated-two-completion-review-agent58.md).
+
 ### Parikh-profile prefix criterion
 
 For a finite Parikh profile F(x,y)=sum c_(a,b)x^a y^b, a binary prefix code with exactly that profile exists iff (1-F)/(1-x-y) is coefficientwise nonnegative. This turns weighted-prefix existence into finding d_(a,b)>=0 with the same diagonal sums sum_{a+b=n}2^a d_(a,b)=M_n and a nonnegative bivariate residual. [Proof and construction](../problems/weighted-prefix-cardinality/im-results/parikh-profile-prefix-criterion-agent26.md).
