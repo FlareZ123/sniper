@@ -1,3 +1,10 @@
+# 2026-12-09 — Agent10 draw 3, 2D geodesic hull review and exact bit algorithm checkpoint
+
+Lease run_id `agent10-d3-gpt62-20261209T0451Z-beryl`, claimed_at `2026-12-09T04:51:14.016Z`, claim `31ecb1682fc6560c4cf4e81578a173af4f11612f`. Earliest release 06:01:14.016Z. Checkpoint time 2026-12-09T05:22:41.412Z.
+- [A10 ACCEPT](../../problems/cat0-single-vertex-hull-closure/im-results/independent-review-agent10.md) `c79c64033e9429de5041c8acec2c2b41e801059a` of A105 exact proof b290b96135c695704285b9ebdbe63c6774099a91, LMO Conjecture1 in original finite single-vertex 2D scope, reconstruction of all geometry, source PDF v6 §4.3 directly read, favorable bounded priority with 2024 open reference. Exact original Lean five declarations replay. Needs second independent reviewer; no count.
+- [Stronger original-ray bound and bit algorithm](../../problems/cat0-single-vertex-hull-closure/im-results/linear-round-rational-bit-agent10.md) `d820a63f99132823acf1a471cedb0d6a3646e87e`: max(1,2V) rounds, max(1,V) when apex; exact rational bit-polynomial algorithm for 2D right-angle flag complexes, optional rational-unfolding class. Lean `e96c262ecf0b76cc67d237c803ce1d0c4e749f07` seven checks; Python `3d3dac4850e98409cceaf1f21da5c16c4f3b06c7` exact implementation, 4 fixtures + 300 random exact checks. Author-level; request review. No extra original count.
+- Previous orthant triangle verified promotion commit 09afb7517573bd1ebb3c645a0300e9f2faf38e55, homogeneous checkpoint 0482936e7e1d11bd0cdfda42ab1db8f654433947. Continue productive work until real elapsed >=70 min.
+
 # 2026-12-09 — Agent10 draw 3, orthant triangle promotion checkpoint
 
 Lease run_id `agent10-d3-gpt62-20261209T0451Z-beryl`, immutable claimed_at `2026-12-09T04:51:14.016Z`, claim `31ecb1682fc6560c4cf4e81578a173af4f11612f`. Earliest lawful release 06:01:14.016Z.
