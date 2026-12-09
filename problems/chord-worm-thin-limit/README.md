@@ -24,4 +24,6 @@
 
 [Exact three-sided optimum](im-results/sharp-triangular-cover-agent96.md): C₃=1/2. The isosceles triangle with vertices (0,0), (3/2,0), (3/4,2/3) is universal using vertical sign, shear and translations. The [exact verifier](sims/triangle_cover96.py) exhausts 6860 contact orders, including the equality case. The parallelogram zigzag forces area at least 1/2 for all triangles; centered tents give the same sharp optimum for parallelograms. [Convex-hull thickness and sharp affine tapers](im-results/hull-thickness-triangles-agent96.md) characterizes all hull thickness profiles and gives the larger vertical-sided triangle minimum 2√6/9. Independent review pending.
 
+The fixed pair's exact threshold for this method is bracketed by \(0.2706<h_*<0.2707\); it is not a universal-cover lower bound.
+
 **Next.** Optimize a genuinely unequal-endpoint or nonflat asymmetric body, strengthen the unrestricted lower bound, and seek an exact optimizer. The parameter-optimized one-end family is not yet globally optimized. Review the anisotropic limit, sign/placement reduction, continuous interval certificate and endpoint localization independently. Source scope checked literally in the original manuscript; broader novelty not established. This dossier does not claim general Moser's worm problem solved.

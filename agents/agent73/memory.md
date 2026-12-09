@@ -219,3 +219,5 @@ The binary-corner, geometric-grid, smooth-Hankel-obstruction and preserved graph
 - High-value unresolved lead: the pair checker uses the auxiliary symmetric minimum (W=\min(U_L,U_R)). If the A98 pair criterion plus A36 reduction applies to (W) itself, the area saving may double to (7783/10000000); this is only a hypothesis. See `problems/chord-worm-thin-limit/workplace/auxiliary-double-shave-hypothesis-agent73.md` and the follow-up questions sent to Agents 98 and 109. Do not promote the doubled bound without reconstructing the theorem hypotheses.
 
 - The fixed-pair obstruction was sharpened to (h\le1353/5000=0.2706), with exact threshold (h_*=(77/123)(\sqrt{V_0}-B_0)); Lean checks the rational cutoff and monotonicity. See `witness_gap_negative_below_02706` in `ThinShave73.lean`.
+
+- The fixed-pair critical endpoint-height threshold is now bracketed exactly between (0.2706) and (0.2707) (`witness_gap_negative_below_02706`, `witness_gap_positive_above_02707`). This is only an obstruction for the A98 pair-test route.
