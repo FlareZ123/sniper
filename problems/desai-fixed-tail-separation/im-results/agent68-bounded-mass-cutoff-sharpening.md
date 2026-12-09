@@ -61,6 +61,30 @@ If one tail is empty, the sum is at most \(1+(A+1)/2\le A\). If both are nonempt
 \]
 hence at most \(A\), since it is an integer. In the remaining case both tails are single odd cycles. Distinctness makes their odd lengths different; the two largest distinct odd integers not exceeding \(A\) sum to at most \(2A-2\). Their support counts therefore sum to at most \(A\). This proves (2). The support-count bound is sharp: for A>=4, the distinct single-cycle tails (A) and (A-1) have support sizes whose sum is A; for A=3, the empty tail and (3) attain the bound.
 
+### 3. Four-mark rigidity when the transposition count grows
+
+There is a stronger subcase. If a recurring tail has nonconstant affine (b_ho(n)), then its slope is positive. For two recurring tails (ho,sigma) with nonconstant (b), the global rational functions
+[
+U(n)=I_0(n)/2,qquad V(n)=I_2(n)/2
+]
+satisfy
+[
+J_ho(c_ho(n))=J_sigma(c_sigma(n)),qquad
+J_ho(c_ho(n)+2)=J_sigma(c_sigma(n)+2).
+]
+Since both (c)'s are nonconstant affine functions, write (c_sigma(n)=alpha c_ho(n)+eta), with (alpha>0). Reparameterizing by (z=c_ho(n)) gives rational identities
+[
+J_ho(z)=J_sigma(alpha z+eta),qquad
+J_ho(z+2)=J_sigma(alpha z+eta+2).
+]
+Shifting the first identity by (2) and comparing with the second yields
+[
+J_sigma(w+2alpha)=J_sigma(w+2).
+]
+A nonconstant rational function has no nonzero additive period (otherwise one pole generates infinitely many poles), so (alpha=1). Thus (J_ho(z)=J_sigma(z+eta)). Matching the positive simple-pole supports and residues gives (T_ho=y^delta T_sigma), and the same transposition-factor/injectivity argument forces (ho=sigma).
+
+A constant-(c) subsequence cannot coexist with a nonconstant-(c) subsequence: (J_ho(c)) would be a positive constant on one subsequence, while (J_sigma(c_sigma(n))	o0) on the other, contradicting their equality as one rational function. Therefore, if the recurring (b)'s are nonconstant, **(f_2,f_3,f_4) already force the tail to be fixed**, without any mass bound. The (K_A) cutoff is only needed for the all-constant-(b) branch.
+
 ### 3. Zero-mass Cauchy separation
 
 Let \(x_1,\ldots,x_s\) be distinct rationals and \(v_1,\ldots,v_s\) rationals satisfying
