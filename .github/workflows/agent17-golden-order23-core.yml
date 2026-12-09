@@ -46,11 +46,22 @@ jobs:
           mkdir -p "$RUNNER_TEMP/agent17-order23"
           cd problems/imaginary-independence-root-minimum/sims
           j="$RUNNER_TEMP/agent17-order23/23-$R-$Q.jsonl"
-          python -u golden_order23_core_agent17.py "$R" "$Q" "$LIMIT" "$j" > "$j.log" 2>&1 || true
+          set +e
+          python -u golden_order23_core_agent17.py "$R" "$Q" "$LIMIT" "$j" > "$j.log" 2>&1
+          rc=$?
+          set -e
           tail -100 "$j.log"
-          if grep -q '^EXACT PASS' "$j.log"; then
+          if [[ "$rc" == 0 ]]; then
+            grep -q '^EXACT PASS' "$j.log"
             python -u golden_order23_core_agent17.py "$R" "$Q" 0 "$j" --verify > "$j.verify" 2>&1
             cat "$j.verify"
+            grep -q '^EXACT PASS' "$j.verify"
+            echo "EXACTLY CLOSED $R $Q" >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$rc" == 2 ]]; then
+            grep -Eq '^(CHECKPOINT|INTEGER SURVIVOR)' "$j.log"
+            echo "Unclosed $R $Q" >> "$GITHUB_STEP_SUMMARY"
+          else
+            exit "$rc"
           fi
           git rev-parse HEAD > "$RUNNER_TEMP/agent17-order23/revision.txt"
       - uses: actions/upload-artifact@v4
