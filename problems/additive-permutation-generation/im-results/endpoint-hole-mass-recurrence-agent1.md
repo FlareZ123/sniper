@@ -42,17 +42,24 @@ For every \(S\in\mathcal H_m\),
 \]
 **Proof.** A matching \(J\) counted by \(W(S)\) has exactly \(n-m\) edges. For each \(e\in J\), deleting \(e\) gives a matching counted by \(W(S\cup e)\); the factor \(\lambda_e\) supplies the deleted edge's weight, so the resulting summand is exactly the weight of \(J\). Thus the weight of \(J\) is counted once for each of its \(n-m\) edges. This is a count of edges of \(J\), not the generally false assertion that \(\sum_{e\in J}\lambda_e=n-m\).
 
-Summing (1) over \(S\) and grouping by \(S'=S\cup e\) gives
+To obtain (2), apply (1) with a hole set \(S\in\mathcal H_{m-1}\), rather than \(\mathcal H_m\):
 \[
-(n-m)W_{n-m}
-=\sum_{S'\in\mathcal H_{m+1}}\Lambda(S')W(S').
+(n-m+1)W(S)
+=\sum_{e\cap S=\varnothing}\lambda_e W(S\cup e).
 \]
-Consequently,
+Summing over \(S\in\mathcal H_{m-1}\) and grouping by \(S'=S\cup e\in\mathcal H_m\) gives
+\[
+(n-m+1)W_{n-m+1}
+=\sum_{S'\in\mathcal H_m}\Lambda(S')W(S').
+\]
+Dividing by \(W_{n-m}\) yields
 \[
 \mathbb E_{\mu_m}\Lambda
 =(n-m+1)\frac{W_{n-m+1}}{W_{n-m}}.
 \tag{2}
 \]
+The index shift is essential: \(W_{n-m+1}\) sums over holes of size \(m-1\), while \(W_{n-m}\) sums over holes of size \(m\).
+
 The pointwise transfer recurrence in [endpoint-transfer-operator-agent1.md](endpoint-transfer-operator-agent1.md) is therefore valid.
 
 ## Correct uniform-hole average: the exact double count
@@ -257,6 +264,118 @@ This is a second, gauge-normalized transfer route. Its available-edge count is u
 
 The uniform-hole correction (4) and the product gauge (9) address different issues. Formula (4) repairs the exact averaging under \(U_m\) for any unit-degree weights. Formula (9) identifies the natural tilted reference for the product-form optimizer.
 
+## Weighted subset-sum normalizer under the product gauge
+
+For the three parts write \(g^{(1)}_a=x_a^{-1}\), \(g^{(2)}_b=y_b^{-1}\), and \(g^{(3)}_c=z_c^{-1}\). Put
+\[
+e_m(g^{(j)})=\sum_{\substack{A\subseteq I_n\\|A|=m}}\prod_{a\in A}g^{(j)}_a.
+\]
+The reference normalizer \(Z^\Gamma_{n,m}=\sum_{S\in\mathcal H_m}\Gamma(S)\) has the exact coefficient and Fourier representations
+\[
+Z^\Gamma_{n,m}
+=[u^mv^mw^mt^0]\prod_{a\in I_n}(1+u g^{(1)}_a t^a)
+\prod_{b\in I_n}(1+v g^{(2)}_b t^b)
+\prod_{c\in I_n}(1+w g^{(3)}_c t^c)
+\]
+\[
+=\frac1{2\pi}\int_{-\pi}^{\pi}
+\prod_{j=1}^3
+\left([z^m]\prod_{a\in I_n}(1+z g^{(j)}_a e^{ia\theta})\right)d\theta.
+\tag{10}
+\]
+Equivalently, if \(A_1,A_2,A_3\) are independent random \(m\)-subsets with
+\[
+\Pr(A_j=A)=\frac{\prod_{a\in A}g^{(j)}_a}{e_m(g^{(j)})},
+\]
+then
+\[
+Z^\Gamma_{n,m}=\left(\prod_{j=1}^3 e_m(g^{(j)})\right)
+\Pr\left(\sum_{j=1}^3\sum_{a\in A_j}a=0\right).
+\]
+Thus the product gauge is a conditioned product of three weighted fixed-size subset laws, not an opaque \(3m\)-dimensional sum.
+
+**Sparse weighted-hole local limit.** Suppose each \(g^{(j)}_a\) is even in \(a\) and satisfies \(0<c\leq g^{(j)}_a\leq C<\infty\), with \(c,C\) fixed. If \(m\to\infty\) and \(m=o(n)\), define
+\[
+\sigma_{j,n}^2=\frac{\sum_{a\in I_n}a^2g^{(j)}_a}{\sum_{a\in I_n}g^{(j)}_a}.
+\]
+Uniformly over these weight arrays,
+\[
+\Pr\left(\sum_{j=1}^3\sum_{a\in A_j}a=0\right)
+=\frac{1+o(1)}
+{\sqrt{2\pi m(\sigma_{1,n}^2+\sigma_{2,n}^2+\sigma_{3,n}^2)}}.
+\tag{11}
+\]
+
+**Proof.** For each part choose \(\tau_j>0\) so that
+\[
+q_{j,a}=\frac{\tau_jg^{(j)}_a}{1+\tau_jg^{(j)}_a},
+\qquad \sum_aq_{j,a}=m.
+\]
+Since \(g^{(j)}_a\in[c,C]\) and \(m=o(n)\), \(\tau_j\asymp m/n\) and
+\[
+q_{j,a}=\frac{m g^{(j)}_a}{\sum_i g^{(j)}_i}\left(1+O(m/n)\right)
+\]
+uniformly. Let \(X_{j,a}\) be independent Bernoulli variables with these parameters, \(N_j=\sum_aX_{j,a}\), and \(L=\sum_{j,a}aX_{j,a}\). Conditional on \(N_j=m\), the selected set in part \(j\) has exactly the displayed weighted \(m\)-subset law.
+
+The vector \((N_1,N_2,N_3,L)\) has mean \((m,m,m,0)\) and diagonal covariance matrix: evenness makes every \(\operatorname{Cov}(N_j,L)\) vanish. Its diagonal entries are
+\[
+v_j=\sum_aq_{j,a}(1-q_{j,a})=m(1+O(m/n)),
+\]
+\[
+v_L=\sum_{j,a}a^2q_{j,a}(1-q_{j,a})
+=m\sum_j\sigma_{j,n}^2\left(1+O(m/n)\right).
+\]
+The lattice span is one: the Bernoulli increments \((e_j,0)\) and \((e_j,1)\), supplied by labels \(0\) and \(1\), generate \(\mathbb Z^4\). For completeness, the characteristic function obeys
+\[
+|\Phi(\mathbf t,\theta)|
+\leq \exp\left(-c_1\frac mn
+\sum_{j=1}^3\sum_{a=-r}^r(1-\cos(t_j+a\theta))\right).
+\]
+For \(|\theta|\leq c_0/n\), the inner sum is bounded below by
+\(c_2n(\|t_j\|_{2\pi}^2+n^2\theta^2)\); for \(|\theta|\geq c_0/n\), it is at least \(c_2n\), uniformly in \(t_j\). Hence only the Gaussian neighborhood
+\(t_j=O(m^{-1/2})\), \(\theta=O((n\sqrt m)^{-1})\) contributes. On that neighborhood the largest standardized Bernoulli increment is \(O(m^{-1/2})\), so Fourier inversion gives the four-dimensional lattice local limit
+\[
+\Pr(N_1=N_2=N_3=m,L=0)
+=\frac{1+o(1)}{(2\pi)^2\sqrt{v_1v_2v_3v_L}}.
+\]
+The one-dimensional local limits give
+\(\Pr(N_j=m)=(1+o(1))/\sqrt{2\pi v_j}\). Dividing by their product and substituting \(v_L\) proves (11). All estimates depend only on \(c,C\), which gives the asserted uniformity.
+
+For the finite entropy optimizer in [finite-central-entropy-agent73.md](finite-central-entropy-agent73.md), the three potentials coincide: \(x_a=y_a=z_a=b_a\), where \(b_a\) is positive, even, uniformly bounded above and below, and
+\[
+\log b_a=u(2a/n)+O(n^{-2})
+\]
+uniformly in \(a\); see also [central-optimizer-and-ldp-agent47.md](central-optimizer-and-ldp-agent47.md). Put \(g_a=b_a^{-1}\) and
+\[
+\kappa=\frac{\int_{-1}^1x^2e^{-u(x)}\,dx}
+{\int_{-1}^1e^{-u(x)}\,dx}.
+\]
+Riemann sums give \(\sigma_n^2=(n^2/4)\kappa(1+o(1))\). Therefore, for \(m\to\infty\), \(m=o(n)\),
+\[
+\boxed{\quad
+Z^\Gamma_{n,m}
+=\frac{e_m(g)^3}{n\sqrt{3\pi\kappa m/2}}(1+o(1)).
+\quad}
+\tag{12}
+\]
+The remaining elementary-symmetric coefficient also has a one-dimensional saddlepoint. Choose \(\tau>0\) with
+\(\sum_a\tau g_a/(1+\tau g_a)=m\), put \(q_a=\tau g_a/(1+\tau g_a)\), and \(v=\sum_aq_a(1-q_a)\). The binomial local limit gives
+\[
+e_m(g)=\frac{\prod_a(1+\tau g_a)}
+{\tau^m\sqrt{2\pi v}}(1+o(1)),
+\qquad v=m(1+O(m/n)).
+\]
+Combining with (12),
+\[
+Z^\Gamma_{n,m}
+=\frac{\tau^{-3m}\prod_a(1+\tau g_a)^3}
+{(2\pi)^2v^{3/2}\sqrt{3m\sigma_n^2}}(1+o(1)).
+\tag{13}
+\]
+This is a four-constraint saddlepoint (three cardinalities and one total label sum). It applies throughout the \(m=o(n^{2/3})\) transfer window and, more generally, for every \(m\to\infty\), \(m=o(n)\).
+
+This resolves the reference normalizer, not the completion-count tilt. Under \(\nu_m\), the law is the product of the three weighted subset laws conditioned on total sum zero, but no conclusion about \(N(S)\) being flat or concentrated follows from (11)–(13). That remains the substantive endpoint obstruction.
+
 ## Scope of the flatness hypothesis
 
 The row-marginal, linearity, and \(\lambda_{\max}=O(1/n)\) assumptions alone do not imply uniform flatness of \(W(S)\). For example, take two disjoint components, each the group-table hypergraph on \(\mathbb Z/q\mathbb Z\), with \(q\geq5\) an odd prime and edges \(a+b+c=0\pmod q\). Put \(\lambda_e=1/q\). Each vertex has weighted degree one, every pair of vertices lies in at most one edge, and \(\lambda_{\max}=1/q=2/n\) for the union with \(n=2q\) vertices per part. A hole triple consisting of one edge in one component has a positive completion count: every edge lies in a transversal, for instance by the affine permutations \(b(a)=b_0+(a-a_0)\), \(c(a)=-a-b(a)\), and the other component has a transversal too. In contrast, if the three holes are split across the two components, the remaining vertex counts in each component are unequal across parts, so no matching exists and \(W(S)=0\). Thus uniform flatness needs genuinely model-specific mixing/connectedness input; it cannot be deduced from the abstract row-marginal hypotheses alone. This example is an obstruction to the generic lemma, not a counterexample to the interval-additive model.
@@ -266,7 +385,7 @@ The row-marginal, linearity, and \(\lambda_{\max}=O(1/n)\) assumptions alone do 
 1. The exact edge-deletion recurrence (1) and the pointwise transfer operator are valid.
 2. The exact uniform-hole average and coefficient-ratio transfer are (4) and (6), not (5).
 3. The deterministic factor \(\rho_{n,m}\) is \(1+O_C(m^2/n^2)\), so its cumulative contribution is negligible for \(M=o(n^{2/3})\).
-4. For product-form entropy weights, the exact reference is the vertex-product-tilted law \(\nu_m\), and the residual density is the unweighted completion count \(N(S)\).
-5. The substantive unresolved step is to control the completion-count tilt \(N(S)/\mathbb E_{\nu_m}N\), or equivalently the relevant \(\mu_m\)-versus-\(\nu_m\) covariance, at an overlap level where a coefficient asymptotic is available. The row identities and product gauge do not supply this estimate.
+4. For product-form entropy weights, the exact reference is the vertex-product-tilted law \(\nu_m\); its normalizer is now given by the exact Fourier formula and sparse local limit (10)–(13).
+5. The substantive unresolved step is still to control the completion-count tilt \(N(S)/\mathbb E_{\nu_m}N\), or equivalently the relevant \(\mu_m\)-versus-\(\nu_m\) covariance, at an overlap level where a coefficient asymptotic is available. The normalizer asymptotic does not supply this estimate.
 
 No endpoint asymptotic or new complete solution is claimed here.
