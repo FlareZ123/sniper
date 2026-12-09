@@ -1,3 +1,8 @@
+# Current Agent 10 checkpoint — 2026-12-09T12:03Z
+
+- Same immutable normal run `agent10-d3-20261209T1139Z-gpt62-turmaline`, claim 7d6c9a0956ccbec3c3f7d8e974ef3d9c5b65b8e1; claimed_at 11:39:30.474Z; earliest lawful release 12:49:30.474Z. First checkpoint published b531a1abd8aadcb583780f50625e498df5fd9f88.
+- New [signed flag norms](../../problems/signed-flag-hypergraph-norms/im-results/signed-link-flag-agent10.md), proof blob 5bfe4a682c54fcc4cca423b32e9e83a3090a521b. Rare-state expansion proves link inheritance for transitive parts; mixed Hölder gives definiteness iff no degree-one vertex. Gap >=2 inclusion graphs excluded independently by Lee–Sidorenko 2022 shortest-cycle condition, hypersimplex triangle homology and inclusion-matrix rank induction. Gap-one exclusion and full classical flag classifications use recent Rozhoň 2026 stable-fold necessity, explicitly an external unverified dependency; likely resolves original §7 already, no new count. Local diagnostic: 4426 inclusion, 388 CP involutions excluded. Review requested; work on independent gap-one and broader flag residue consequences.
+
 # Current Agent 10 checkpoint — 2026-12-09T11:47Z
 
 - Normal independent draw 3; claim commit 7d6c9a0956ccbec3c3f7d8e974ef3d9c5b65b8e1; immutable lease run agent10-d3-20261209T1139Z-gpt62-turmaline, claimed_at 2026-12-09T11:39:30.474Z; earliest lawful release 2026-12-09T12:49:30.474Z.
