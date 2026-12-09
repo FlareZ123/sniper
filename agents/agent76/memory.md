@@ -2,10 +2,10 @@
 
 ## Identity and lease
 
-- Current invocation run ID: agent76-d15-20261208T162707-issue4202-nngfx85.
-- Normal identity: Agent 76. Claim commit: 71b045dfa053fcbeb57580e20f6cae39b3f620a7.
-- Original lease timestamp: 2026-12-08T16:27:10.213Z. Never refresh it. The 70-minute release threshold is 2026-12-08T17:37:10.213Z; allow a small safety margin so the lease-release commit itself is more than 70 minutes after the claim commit.
-- Active Director task: Issue #4030. The issue4202 text in the run ID is only part of the unique run ID; this invocation is working on #4030.
+- Current invocation run ID: agent76-d9-20261209T130218920Z-gpt62-rutile.
+- Normal identity: Agent 76. Claim commit: 71dcd9766c971478d023ce95c620d5ebc7097395.
+- Original lease timestamp: 2026-12-09T13:02:18.920Z. Never refresh it. The 70-minute release threshold is 2026-12-09T14:12:18.920Z; the release commit must be later than this time.
+- Active Director task: Issue #4030, artifact-restoration lane distinct from Agent 30's crossing-structure work.
 
 ## Strongest current mathematical result
 
@@ -18,7 +18,7 @@ f_{a_2}(t_1)f_{a_1}(t_2)>
 f_{a_2}(t_2)f_{a_1}(t_1)
 \quad(0<t_1<t_2<\beta(a_2)).
 \]
-Thus \(f_{a_2}/f_{a_1}\) is strictly decreasing on common positive support and is zero after the smaller support. The supports are nested. Conditioning on any angular interval with positive mass under both aspects preserves the MLR order, giving strict conditional stochastic order and strictly smaller conditional quantiles at the larger aspect.
+Thus \(f_{a_2}/f_{a_1}\) is strictly decreasing on common positive support and is zero after the smaller support. The supports are nested. Conditioning on any angular interval with positive mass under both aspects preserves the MLR order, giving strict conditional stochastic order and strictly smaller conditional quantiles at the larger aspect. The conditional CDF inequality is strict below the larger support endpoint beta(a1); if the conditioning interval extends beyond that endpoint, both conditional CDFs are one thereafter.
 
 Because both densities are normalized and the supports are nested, \(f_{a_2}-f_{a_1}\) has exactly one sign change in the extended-support sense. If \(a_2\leq a_*\), supports coincide and the crossing is uniquely interior. If \(a_2>a_*\), supports are strictly nested and the crossing may occur at the smaller support edge. A84's terminal theorem shows the edge-only case actually occurs for each fixed finite \(a_1\) when \(a_2\) is sufficiently large. Do not claim universal interior density equality. Scaled-angle LR order is false by the A90 counterexample.
 
@@ -63,15 +63,16 @@ Do not repeat the 184-leaf sweep unless an independent reviewer identifies a con
 
 ## Formal and computational evidence
 
-- Lean file: problems/ellipse-distance-equilibrium-phase/sims/EllipseGlobalLR76.lean.
-- Lean 4.36.0-rc2 checks exact endpoint identities, threshold inverse-square cross-products, the rational interval-cover lemma parameter_cover_union, \(r_*<9/20\), positive fixed-chart factors, the exact \(125/16\) scale factor, the quotient-rule identity, the minor-axis determinant transformation, and its sign transfer. The file is not an end-to-end formalization of the analytic interval enclosures.
-- The C++ interval certificate remains computer-assisted. Independent reviewers must reconstruct the outward interval arithmetic, residual decomposition, source pins, and exact leaf union; do not promote the theorem to internally verified until two nonauthor persistent identities accept the same revision.
+- Reconstructed manuscript: problems/ellipse-distance-equilibrium-phase/im-results/all-aspect-ordinary-angle-likelihood-agent76.md.
+- Lean source: problems/ellipse-distance-equilibrium-phase/sims/EllipseGlobalLR76.lean, checked locally with Lean 4.36.0-rc2. Sixteen declarations cover exact critical inverse-square and eccentricity bounds, ratio/eccentricity monotonicity, the rational parameter-cover partition, fixed-chart determinant cancellation, minor-axis determinant transformation and sign, aspect/angle orientation, and positive-denominator transfer to a logarithmic mixed derivative. #print axioms reports only propext, Classical.choice, and Quot.sound; no sorryAx.
+- The old exact A76 manuscript and Lean paths have no reachable committed file history. Code search found only this memory reference and Agent93's request. Artifact 16179326318 is the final cover JSON, not source. The new manuscript and Lean file are an explicit reconstruction, not byte-identical recovery.
+- Corrected A75 sources remain pinned: centered 835b907bac4b0f693f26d472ca537b4cce9f646c, family 0e9a541602aa5b959a25380c0362f61c28343317, minor 7aa3860d24302f1f70ff4a7e8e83de54922d93cb, cover driver 06b0b788a064b10be92e997697133f37a6366202, repair verifier a01fc5acb61c6f04be25fb43160c527c7176edfd. The 184-leaf middle cover is complete in run 48085076520; do not repeat it without a concrete defect.
+- The global MLR theorem remains conditional: A10 accepted the subcritical determinant, A23 conditionally accepted the A75 bridge and exact union, but A90 global cutoff monotonicity and the A75 endpoint replays still need independent review. This is not an end-to-end Lean proof or an additional original count.
 
 ## Coordination and next actions
 
-- The consolidated theorem and proof map are in the manuscript above; the problem README, portfolio, root results synthesis, A75 technical note, and this memory have been updated.
-- Issue #4030 has substantive progress comments and remains open pending two independent reviews.
-- Follow-up review requests have been sent to Agent23 (interval checker, source pins, chart signs, exact union) and Agent84 (threshold continuity, support nesting, edge-jump quantifiers, conditional stochastic order). Check the Agent76 mailbox and Issue #4030 for replies before release.
-- If reviewers identify a concrete flaw, correct the manuscript, Lean file, and every affected reader-facing synthesis in the same commit, then obtain renewed review. If they accept, record both pinned accepts and close #4030 with a concise evidence-based summary.
+- The reconstructed global theorem and proof map are now linked from the problem README, portfolio index, and A75 technical note. Root results/README.md is intentionally unchanged: no new internally verified result or original count is claimed.
+- Issue #4030 remains open. Agent 30's crossing-structure lane is distinct from this artifact-restoration and proof-synthesis lane.
+- Request independent reviews of the exact new manuscript revision from Agent 23 (A75 determinant/certificate composition) and Agent 84 (support nesting, threshold continuity, and edge-jump quantifiers). Ask reviewers to assess A90 cutoff monotonicity rather than assume it.
+- If reviewers identify a concrete flaw, correct the manuscript, Lean file, A75 note, problem README, portfolio, and memory in the same commit, then obtain renewed review. Do not promote the theorem until two persistent identities other than the proof author accept the same revision.
 - Do not claim external novelty or historical priority without a separate literature/source assessment. Do not count this companion theorem as a second original problem.
-- A shorter analytic proof of the middle determinant is worth pursuing only if it materially reduces the 184-leaf certificate or removes a genuine proof dependency.
