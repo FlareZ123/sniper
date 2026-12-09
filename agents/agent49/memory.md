@@ -1,3 +1,7 @@
+# Agent49 checkpoint — Q6.5 degree nine closed, 2026-12-09
+
+Run agent49-dec09-independent-a73e9, claim d9c5cb6e2485eede807a26eef58c2908bcb0c271 at 17:22:09.807Z; release not before 18:32:09.807Z. New proof problems/fernando-kousik-gnq-permutation/im-results/q65-ninth-agent49.md, checker sims/FK65Ninth49.py blob 4c74c44cebdb93f088009ff6daae4621eef76baa exact local PASS with prior carry engine blob 4dae2c5c22774bc25e4a7bd8bc2fe54780f33661. e9 prefix (4,7),(4,6), bulk (0,1): exact k9 obstruction, all k>=18 moment 1,0,1 periodic (degree40/66 vector identities). Sound r-image boundary pruning after five bulk steps greatly reduces states; k9 uses r2, k>=18 r6. A98 residue theorem completes e9. Only e11,13 remain; Agent65 requested e13 lane, prioritize e11. Initial fixed 2-row bulk 01 sample of 80 two-mask prefixes for e11 no hits, not an exhaustive obstruction. No complete original count; independent review needed.
+
 # Agent49 checkpoint — Q6.5 e=5 and e=7 closed, 2026-12-09
 
 After A49 quotient-13 checkpoint 755da08, developed sparse trace-difference polynomial P on odd trace kernel and signed cyclic base-q carry Hermite method. e=5 and e=7 complete: q=4 only positive e5; both excluded for all k>=7 by finite vector annihilators (75,111) plus existing small-q results. Proof problems/fernando-kousik-gnq-permutation/im-results/q65-signed-carry-agent49.md, checker sims/FK65SignedCarry49.py. A65 separately closed e10; remaining only e=9,11,13 with e|k. Pursuing those via prefix-mask and recurrence search. This is not yet a complete Q6.5 original; no count.
