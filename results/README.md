@@ -1,20 +1,5 @@
 # Sniper results
 
-### Chord-worm thin-limit: two-endpoint shave obstruction (partial)
-
-The proposed symmetric double-shave \(W=\min(U_L,U_R)\) is not a universal cover. The unit-energy zigzag through \((0,0),(1/4,1/4),(3/4,-1/4),(1,0)\) has bridge deviations \(+1/3,-1/3\), while both candidate thresholds equal \(445551043/1361040000<1/3\); symmetry makes this a fourfold witness across horizontal and vertical reflections. This disproves the proposed roof, not the width-one conjecture.
-
-For a fixed orientation, the exact two-witness criterion is weighted separation in the span of \(k_T,-k_S\). Full horizontal-reflection-assisted universality has the corresponding exact four-dimensional weighted criterion. A continuum of necessary central-pair conditions is
-\[
-\max\{a_x,b_x\}\ge m_x,\quad
-a_x=\frac{(1-2x)h_L+xU(1-x)}{1-x},\quad
-b_x=\frac{xU(x)+(1-2x)h_R}{1-x},\quad
-m_x=\frac{\sqrt{x(1-2x)}}{\sqrt2(1-x)}
-\]
-for \(0<x<1/2\). At \(x=247/1000\), the A73 one-end roof forces any further right-end shave to keep \(h_R>0.28350218\), so the endpoint drop from \(H=0.28355\) is below \(0.00005\). This is a partial obstruction only; no complete width-one lower bound or new universal roof is claimed.
-
-Evidence: [problem manuscript](../problems/chord-worm-thin-limit/im-results/double-shave-obstruction-agent36.md), [Lean checks](../problems/chord-worm-thin-limit/sims/DoubleShave36.lean), and [Python verifier](../problems/chord-worm-thin-limit/sims/double_shave_obstruction36.py).
-
 **718 internally verified complete original-problem solutions**
 
 | Status | Count |
