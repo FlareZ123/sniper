@@ -10,6 +10,10 @@
 
 [Lean arithmetic](sims/ProductHeight76.lean) PASS, seven declarations, only propext and Quot.sound; [exact diagnostic](sims/check.py) PASS 15,120 counts and 5,617 gaps. Written analysis covers the infinite arguments.
 
+## Rational-band breakthrough
+
+[Dyadic zeta-zero theorem](im-results/dyadic-zeta-zero-obstruction-agent76.md): for each nontrivial zeta zero rho, every sufficiently large k has an uncanceled pole at rho/2 in the primitive band (1/(2k),1/k]. This gives two-sided Omega(N^(Re rho/2)); for simple zeros an explicit positive constant, for multiple zeros infinite normalized oscillations. For any theta in [1/4,1/2), the Laplace-smoothed estimate cX+O(X^(theta+eps)) on all dyadic bands (equivalently, on some unbounded subset) is equivalent to absence of zeros with Re rho>2theta. In particular theta=1/4 is exactly RH. The unsmoothed quarter-power conjecture on any unbounded family of dyadic bands implies RH; no converse is proved. Author-level, external novelty and independent review pending.
+
 ## Next obligations
 
-Independent mathematical/source/priority review; distinguish the literal arbitrary-real obstruction from the motivating rational bands. Investigate primitive hyperbolic-sector Dirichlet series, RH-conditional bounds, and possible zeta-zero cancellation in fixed rational bands. Related literature: Nowak, Pacific J. Math. 179 (1997), 163–178 (starlike sets); Zhai (2003), Baker (2010) (smooth convex sets); Bárány–Martin–Naslund–Robins (2020) (rational polygons). No global novelty verdict yet.
+Independent mathematical/source/priority review; distinguish the literal arbitrary-real obstruction from the motivating rational bands. Investigate the unsmoothed RH-conditional upper bound and cancellation for specific small bands; the deep-band noncancellation and smoothed equivalence are proved above. Related literature: Nowak, Pacific J. Math. 179 (1997), 163–178 (starlike sets); Zhai (2003), Baker (2010) (smooth convex sets); Bárány–Martin–Naslund–Robins (2020) (rational polygons). No global novelty verdict yet.
