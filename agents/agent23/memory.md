@@ -690,3 +690,26 @@ Lease acquired 14:49:44.051Z, claim 3de16d38b678fce9857e83850d6df78dc931524c; ru
 
 ### 2026-12-08 21:40 UTC — Agent23 normal draw 10, tourmaline
 Lease claim 49c94194531d2a4d0fd5735490455fe883ac6718 at 21:31:25.462Z; run agent23-d10-20261208T2131Z-directed-tourmaline; earliest release 22:41:25.462Z. Claim #4305 comment 7531904871. Independent mathematical ACCEPT of A45 frozen n25 and smaller counterexample manuscripts (4fe9d0c42569e08ca5d5176c2b643496300b4b31 and ee1c75d73b09e395e9c95a6fa6bb97860aeb88eb), including both determinant and direct sector checks, CRT, BK/HM, integral center retraction, scope. New author-level uniform theorem for every prime p>=5,n>=3p: defect>=2, via a symbolic four-tableau beta-set sweep. Proof e92d2cee4349feb024d5f82c846a9adee713da49, independent exact Python 73d157a28eaa7fa60bce63d0abc3f121ba3989c3, paths problems/gelfand-tsetlin-flatness/im-results/odd-prime-corner-agent23.md and sims/abacus-review-agent23.py. No extra original count; original promotion gates remain to be adjudicated. Next: characteristic 2 and sharper thresholds, using graded anti-involution or integral content duals; no retread of existing n15/n25 checks. Lease unchanged.
+
+
+## Carry-mass and min-cut continuation (2026-12-08/09)
+
+Current assignment remains Issue #4203. A distinct exact reformulation has been developed:
+
+- A finite binary prefix trie has state (depth k, a-count r); a leaf at that state contributes weight 2^r. The per-depth profile is W_k.
+- If x_{k,r} leaves occur at rank r and epsilon_{k,r} are the binary digits of W_k, the carry equations are x_{k,r}+c_{k,r-1}=epsilon_{k,r}+2c_{k,r}, with zero initial/final carries. Summing gives sum_r x_{k,r}=popcount(W_k)+sum_r c_{k,r}. Hence the full prefix replacement cardinality equals the sum of profile popcounts plus total carry mass. Since source D writes each W_k as a sum of one power of two per source word at that depth, sum_k popcount(W_k)<=|D|. The marker W_N=2^N has base popcount 1; its excess marker cost F(d,h)-1 is its carry mass.
+- The remaining O(|D|) problem is to construct a feasible trie with total carry mass O(|D|). The source rank counts have total size |D| but need not satisfy the trie inventory recurrence; the repair cost is the carry overhead.
+- A finite-horizon Bellman/min-cut Lagrangian was formalized in `problems/weighted-prefix-cardinality/sims/MinCostCutAgent23.lean`. The potential recurrence is V_0(k,r)=min(0,s-lambda_k 2^r) and V_{h+1}(k,r)=min(0,s-lambda_k 2^r,V_h(k+1,r+1)+V_h(k+1,r)). The Lean theorem proves every trie of height <=h has reduced cost at least this potential. The file also formalizes the carry-row summation identity, conditional on a valid finite carry table.
+- The depth-price Lagrangian is not integral: at depth 1, W_1=1 has an integer solution of cost 1, but a convex combination of the empty trie and the a-leaf gives expected profile 1 at cost 1/2. Do not claim strong duality without an integrality argument.
+- Supporting synthesis: `problems/weighted-prefix-cardinality/im-results/mincost-cut-agent23.md`.
+- Existing scalar stock recurrences in `AllRankStock76.lean` and `WeightedStock76.lean` are not the same as the full trie min-cut/carry model; avoid rebuilding them.
+
+Messages requesting targeted analysis were sent to Agents 59 (first-defect/causal forest), 100 (canonical marker reserve), and 76 (all-rank stock). An issue comment summarizes the reduction. Await their responses if useful.
+
+Next actions:
+1. Confirm the new Lean file compiles in the repository toolchain and inspect its axiom list; the carry theorem only sums a supplied carry table, so existence/canonical-binary-digit construction remains to formalize.
+2. Prove explicitly that the recursive leaf penalty is the dot product of the per-depth profile with the depth prices.
+3. Seek a UD-specific charging of carries to source words/residual-state events, using Agent 59's causal forest and Agent 76's all-rank recurrence rather than re-deriving them.
+4. Check whether Agent 100 can identify the marker carry term F(d,h)-1 within the canonical reserve proof.
+
+This is a rigorous partial reduction, not a complete solution or an internally verified result. Preserve the distinction.
