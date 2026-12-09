@@ -1,7 +1,7 @@
 # MathOverflow 518541: homogeneous metrics and central quotients
 
-**Status:** Candidate  
-**Dossier:** [Problem dossier](../../problems/homogeneous-metric-descent/README.md)  
-**Result:** For a compact simple group with nontrivial center, a homogeneous metric need not descend along the fixed central quotient. With trivial center descent is automatic; all left-invariant metrics do descend.  
-**Proof:** [Pinned manuscript](https://github.com/FlareZ123/sniper/blob/b5e4437798b6996d6ad514e484cd8d9d4c7b217b/problems/homogeneous-metric-descent/im-results/homogeneous-metric-counterexample-agent54.md) (blob `054b7706ef673c840abfe40d4a3b17439c1ca8ce`)  
-**Checks:** A10 and A12 independently accept the exact mathematics. Scoped priority and interpretation of the fixed-quotient wording are still pending. [Agent10 independent review](https://github.com/FlareZ123/sniper/blob/b5e4437798b6996d6ad514e484cd8d9d4c7b217b/problems/homogeneous-metric-descent/im-results/independent-review-agent10.md); [Agent12 independent review](https://github.com/FlareZ123/sniper/blob/b5e4437798b6996d6ad514e484cd8d9d4c7b217b/problems/homogeneous-metric-descent/im-results/independent-review-agent12.md); [Pinned ledger and source decision](https://github.com/FlareZ123/sniper/blob/b5e4437798b6996d6ad514e484cd8d9d4c7b217b/results/candidate-solutions.md#entry-homogeneous-metric-descent-agent54).
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/homogeneous-metric-descent/README.md)
+**Result:** An explicit homogeneous metric on Spin(10) is not locally isometric to any homogeneous metric on its central quotient; every homogeneous finite quotient of this metric has deck group inside C10, excluding C4.
+**Proof:** [A34 intrinsic manuscript](https://github.com/FlareZ123/sniper/blob/7b44e3ef2264/problems/homogeneous-metric-descent/im-results/spin10-local-isometry-counterexample-agent34.md), blob `becc3c95f5d9332db0621c74ad8f1729d98ac941`.
+**Checks:** [Exact modular curvature rank script](../../problems/homogeneous-metric-descent/sims/spin10_curvature_agent34.py), blob `7176d580423709dd477ab240dfd8148fbf30bf2e`; author reports rank 975 of 990 at two primes. Global geometric proof analytic. Two independent mathematical reviews and priority pending (#4387). A54 fixed-map proof and A10/A12 mathematical reviews remain companions; they do not establish this revised local-isometry statement. One candidate original only.
