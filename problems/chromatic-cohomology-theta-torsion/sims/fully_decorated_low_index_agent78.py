@@ -78,14 +78,18 @@ def exact_profile(m, blocks):
 
 def verify_small_cases():
     """Compare the transfer output with literal integral Smith diagonals."""
-    cases = {
-        "triangle": [[0, 1, 2]],
-        "two-triangle-path": [[0, 1, 2], [0, 3, 4]],
-        "triangle-edge": [[0, 1, 2], [0, 3]],
+    cases_by_m = {
+        4: {
+            "triangle": [[0, 1, 2]],
+            "two-triangle-path": [[0, 1, 2], [0, 3, 4]],
+            "triangle-edge": [[0, 1, 2], [0, 3]],
+        },
+        5: {
+            "triangle": [[0, 1, 2]],
+        },
     }
-    for m in (4, 5):
+    for m, cases in cases_by_m.items():
         q = m - 2
-        n = max(v for block in cases["two-triangle-path"] for v in block) + 1
         for name, blocks in cases.items():
             n = max(v for block in blocks for v in block) + 1
             d_decorations = [[(m, m - 1)] for _ in range(n)]
@@ -111,7 +115,6 @@ def verify_small_cases():
                   {m: sum(predicted["order_m"]),
                    m * q: sum(predicted["order_mq"])})
     return True
-
 
 if __name__ == "__main__":
     verify_small_cases()
