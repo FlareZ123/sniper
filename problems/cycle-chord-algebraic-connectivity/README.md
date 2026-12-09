@@ -17,7 +17,7 @@ Write \(F_p(n)=\max_G\lambda_2(L_G)\), where \(G\) is a simple graph formed by a
 For every attaining order, use three diameters with anchors \(0,\lfloor m/3\rfloor,\lfloor2m/3\rfloor\) on the quotient circle of length \(m=n/2\). The proof is analytic except for the explicitly bounded rational matrix certificates in Appendix A (3,237 candidate triples and eight small positive cases). In particular this extends the divisibility-by-six construction to every even \(n\ge18\).
 4. **Exact test for any three diameters:** the three cyclic gaps must be strictly less than \(m/2\); when this holds the three-by-three Schur complement below is a necessary and sufficient test for saturation. Its entries are explicit.
 
-The exact maximum when saturation fails (rather than just strictness) remains open here. The fourth checkpoint establishes sharp deficit orders for even chord counts and for three chords on odd cycles. The second checkpoint below settles all remaining chord counts for the saturation question.
+The exact maximum when saturation fails (rather than just strictness) remains open here. The fourth and fifth checkpoints establish the sharp deficit order for every fixed chord count. The second checkpoint below settles all remaining chord counts for the saturation question.
 
 ## Proof of the general obstructions
 
@@ -372,7 +372,7 @@ p=3,\ n\text{ odd}: &t-F_3(n)=\Theta(n^{-5}),\\
 p\text{ odd},\ p\ge5: &t-F_p(n)=\Omega_p(n^{-5}).
 \end{array}
 \]
-The two-sided estimates use the \(O_p(n^{-3})\) construction stated in the source abstract and the explicit \(O(n^{-5})\) construction in the previous checkpoint, respectively. The lower bounds are independent of these constructions. For higher odd \(p\), the order remains open.
+The two-sided estimates use the \(O_p(n^{-3})\) construction stated in the source abstract and the explicit \(O(n^{-5})\) construction in the previous checkpoint, respectively. The lower bounds are independent of these constructions. The fifth checkpoint below supplies the matching quintic upper bound for higher odd \(p\).
 
 ### Resolvent estimates
 
@@ -465,7 +465,102 @@ Finally suppose \(Z\) has rank one, so \(Z^TZ=\rho vv^T\) for a unit vector \(v\
 
 In the span of \(q,v\) the first diagonal of \(K_\delta\) is at least \(1-C_p\delta n^3\ge1/2\). The second is at least \(\rho/\delta-C_p n\), and the off-diagonal is \(O_p(n)\) by (10). For \(\delta=c_p n^{-5}\) the second diagonal is at least \(32n^2/c_p-C_p n\); choosing a sufficiently small constant \(c_p\) makes the determinant strictly positive. This is the requisite two-dimensional positive restriction. Thus all three ranks satisfy the claimed uniform quintic lower bound for higher odd chord counts.
 
-The estimates above are analytic and do not depend on floating-point enumeration. The exact leading coefficient of the odd-order three-chord optimum is still unresolved, as is the sharp order for higher odd chord counts.
+The estimates above are analytic and do not depend on floating-point enumeration. The exact leading coefficient of the odd-order three-chord optimum is still unresolved, as are the sharp coefficients for higher chord counts; their orders are settled in the fifth checkpoint.
+
+
+## General construction attaining the quintic order for every odd chord count
+
+**Fifth checkpoint.** For every fixed \(p=2k-1\ge3\), all sufficiently large \(n\) admit \(p\) distinct chords with
+\[
+\lambda_2(L_{C_n}+BB^T)\ge 2-2\cos(2\pi k/n)-O_p(n^{-5}).
+\]
+In conjunction with the fourth checkpoint, this gives the **complete classification of sharp deficit orders for every fixed \(p\)**: zero for \(p=1\), cubic for positive even \(p\), zero for \(p=3\) and large even \(n\), quintic for \(p=3\) and odd \(n\), and quintic for every odd \(p\ge5\) (every sufficiently large order). The proof below is constructive and independent of the source's continuum approximation.
+
+### Explicit endpoints
+
+Set \(N=2k\), \(D=100N^2\), \(T=2D(N-1)\). For \(j=0,\ldots,N-1\) take anchor
+\[
+a_j=\lfloor jn/N\rfloor-Dj.
+\]
+Add the \(N-2\) chords \((a_j,a_{j+2})\) for \(0\le j\le N-3\), and the additional chord \((a_{N-3},a_{N-1}+T)\). For sufficiently large \(n\), the anchors and displaced last anchor are distinct integer vertices in \([0,n-1]\) and the chord lengths exceed one and are less than \(n-1\). There are exactly \(p=N-1\) distinct chords. Their anchor graph comprises two parity paths, with an additional edge parallel to the last edge of the odd path but using the displaced endpoint.
+
+We analyze a fixed residue class \(n\bmod N\); there are only finitely many. Relative to the ideal positions \(jn/N\), the common anchor offsets are \(\xi_j=-Dj+\epsilon_j\) with \(-1<\epsilon_j\le0\), independent of \(n\) in the class. The last extra endpoint has offset \(\xi_{N-1}+T\).
+
+### Limiting Green form
+
+Let \(q\in\mathbb R^p\) be a vector of chord coefficients. Orient each chord from its lower anchor index to its higher index, and associate a charge \(+q_e\) at its start and \(-q_e\) at its end. At an endpoint of anchor index \(j\) multiply the charge by \((-1)^j\), obtaining a signed charge. Let \(u_j\) denote the sum of signed charges at anchor \(j\), counting the displaced endpoint as belonging to index \(N-1\), and let \(z\) be the signed charge at that displaced endpoint. Since every chord connects equal parities,
+\[
+\sum_{j\ {\rm even}}u_j=\sum_{j\ {\rm odd}}u_j=0.
+\]
+Define \(S_i=\sum_{j=0}^i u_j\) for \(0\le i\le N-2\), \(A=\sum_{i=0}^{N-2}S_i^2\), and \(M_1=\sum_j j u_j=-\sum_i S_i\). Also set \(E_\epsilon=\sum_j\epsilon_j u_j\).
+
+The regular Green matrix \(G_0(n)\) defined in the preceding checkpoint converges entrywise to a fixed matrix \(G\). To see this, for two endpoints at distinct anchor indices \(i,j\) and offsets \(x,y\), use \(d=(j-i)\bmod N\) in \(\{1,\ldots,N-1\}\). The Green kernel of the preceding checkpoint has expansion
+\[
+g(dn/N+y-x)
+=(-1)^d\left[\frac{n}{2\pi^2N^2}+
+  \left(\frac dN-\frac12\right)(y-x)\right]+O_p(n^{-1}).
+\]
+For equal indices, the expansion is \(n/(2\pi^2N^2)-|y-x|/2+O_p(n^{-1})\), using periodicity. The constants in the errors may depend on the fixed offsets. The terms of order \(n\) cancel for chord differences because both endpoints of each chord have the same ideal parity. After multiplying endpoint charges by their parity signs, the finite kernel is \((d/N-1/2)(y-x)\) for different indices and \(-|y-x|/2\) for equal indices.
+
+First place all signed charges at their common anchors, with unrounded offsets \(-Dj\). For \(i<j\) the resulting finite kernel is
+\[
+D|j-i|/2-D(j-i)^2/N.
+\]
+The two identities
+\[
+\sum_{i,j}u_i u_j |j-i|=-2A,\qquad
+\sum_{i,j}u_i u_j (j-i)^2=-2M_1^2
+\]
+follow, respectively, by summing across each cut and expanding the square, using \(\sum u_j=0\). Thus the base quadratic form is \(-DA+2DM_1^2/N\).
+
+Now displace the charge \(z\) at the last anchor by \(T>0\). The derivative of the finite off-anchor kernel with respect to the last endpoint's offset, summed against all other charges, is \(u_{N-1}/2-M_1/N\). This follows by summing \(-1/2-(j-(N-1))/N\) against \(u_j\) for \(j<N-1\). Hence the change of off-anchor contribution is \(Tz u_{N-1}-2TzM_1/N\). The same-anchor contribution is \(-Tz(u_{N-1}-z)\). Their sum is \(-2TzM_1/N+Tz^2\). Finally rounding perturbs the common-anchor part by a quadratic form \(R_\epsilon\) with
+\[
+|R_\epsilon|\le \frac12\left(\sum_j |u_j|\right)^2\le 2NA,
+\]
+because the pair kernel changes by at most \(1/2\), \(\sum u_j^2\le4A\), and Cauchy–Schwarz. Rounding does not alter the additional displacement contribution, whose kernel is linear in the displaced offset and whose same-anchor difference remains \(T\).
+
+Consequently the exact limiting form is
+\[
+q^TGq=-DA+\frac{2D}{N}M_1^2-\frac{2Tz}{N}M_1+Tz^2+R_\epsilon. \tag{11}
+\]
+
+### Negative definiteness on the leading target-phase hyperplane
+
+Let \(v\in\mathbb R^p\) be the leading sine-mode chord vector, so
+\[
+v^Tq=\sum_j \xi_j u_j+Tz=-DM_1+E_\epsilon+Tz.
+\]
+On the hyperplane \(v^\perp\), \(Tz=DM_1-E_\epsilon\), and (11) reduces to
+\[
+q^TGq=-DA+\frac{2E_\epsilon M_1}{N}
+ +\frac{(DM_1-E_\epsilon)^2}{2D(N-1)}+R_\epsilon.
+\]
+Now \(|M_1|\le\sqrt{N-1}\sqrt A\), \(|E_\epsilon|\le2\sqrt N\sqrt A\), and \(N\ge4\). Expanding the square and bounding the mixed term gives
+\[
+q^TGq\le (-D/2+2N+7+3/D)A.
+\]
+Indeed the \(2E_\epsilon M_1/N\) term is at most \(4A\), the square has leading term at most \(DA/2\), mixed term at most \(2\sqrt{N/(N-1)}A<3A\), and last term at most \(2N A/(D(N-1))<3A/D\).
+
+To control the identity matrix, regard the anchor coefficients as flows along the two parity paths, with the extra chord combined into its parallel edge. Each net path flow is a partial sum of the \(u_j\) of its own parity, so its absolute value is at most \(\sum |u_j|\le2\sqrt N\sqrt A\). There are \(N-2\) net flows, giving their squared sum at most \(4N^2 A\). The original last-edge coefficient differs from its net flow by \(\pm z\) and the extra coefficient equals \(\pm z\). Thus
+\[
+\|q\|^2\le8N^2 A+3z^2\le(8N^2+3)A
+\]
+on \(v^\perp\), since \(|z|\le [D\sqrt{N-1}+2\sqrt N]\sqrt A/[2D(N-1)]\le\sqrt A\) for \(D\ge1,N\ge4\). If \(A=0\), then all \(u_j=0\), \(z=0\) on this hyperplane and all flows vanish, giving \(q=0\). Therefore \(A>0\) for every nonzero \(q\in v^\perp\). Our choice \(D=100N^2\) makes the limiting matrix \(C=I+G\) strictly negative definite on this hyperplane.
+
+On the other hand, there is a vector with \(u_j=0\) for all anchors and \(z=1\) (the flow difference of the parallel edges). It has \(q^TGq=T>0\) by (11), and \(v^Tq=T\ne0\). In particular \(v\ne0\), and \(C\) has exactly \(p-1\) negative eigenvalues and one positive eigenvalue; it is nonsingular. The negative-definite restriction to \(v^\perp\) then implies \(v^TC^{-1}v>0\) by the one-dimensional Schur complement in an orthonormal basis with first direction \(v/\|v\|\).
+
+### Transferring the finite form to algebraic connectivity
+
+As above let \(A_W=(L_{C_n}-tI)|_W\) and \(B_W=P_WB\). Then \(C_n=I+B_W^TA_W^{-1}B_W\to C\). For large \(n\), \(C_n\) is nonsingular with the same inertia and \(v^TC_n^{-1}v\) bounded below by a positive constant. The Schur inertia identity (and the determinant lemma) shows \(A_W+B_W B_W^T\) is positive definite: \(A_W\) has \(p-1\) negative eigenvalues, while \(C_n\) has one positive eigenvalue.
+
+Let \(B_E\) have rows the projections of the chord vectors onto the normalized sine and cosine of frequency \(k\). Since each endpoint's phase is \(j\pi+\theta x\) for bounded offset \(x\), these rows have expansions
+\[
+(B_E)_{\sin}=\sqrt{2/n}\,(\theta v^T+O_p(\theta^3)),\qquad
+(B_E)_{\cos}=O_p(n^{-5/2}).
+\]
+The constant terms in cosine cancel on each chord because the two ideal parities are equal. By completing squares in the positive \(W\)-block, the Schur complement on \(E\) of the shifted augmented Laplacian is \(H_n=B_E C_n^{-1} B_E^T\). Its sine diagonal is at least \(c_p n^{-3}>0\), its off-diagonal is \(O_p(n^{-4})\), and its cosine diagonal is \(O_p(n^{-5})\). Completing squares again gives \(H_n\succeq -C_p n^{-5} I_2\). For any \(x\in H\), the full quadratic form is at least \(-C_p n^{-5}\|P_E x\|^2\ge-C_p n^{-5}\|x\|^2\). This proves the claimed construction. All constants can be chosen uniformly over the finitely many residue classes of \(n\bmod N\).
+
+The construction is intentionally not optimized for the leading constant; the explicit offsets may be large. Its purpose is the sharp exponent for every fixed odd \(p\). It also explains why the continuum \(O_p(n^{-3})\) approximation can be improved by two powers only in odd rank: the redundant chord supplies a positive direction of the regular Green form while forcing its entire leading target-phase hyperplane to be negative definite. For even \(p\), the inertia obstruction in the fourth checkpoint rules out such an improvement.
 
 ## Next research obligations
 
