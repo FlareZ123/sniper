@@ -241,3 +241,6 @@ Proof of M_k: mark one selected edge; the three positive cyclic gaps sum to k-3,
 Updated manuscript, portfolio, and Python diagnostic. Do not claim exactness for k>=7; other assignments may contribute through fully decorated cycles.
 
 **Invariant-factor caution:** for k>=7 the matching construction proves explicit cyclic direct summands Z/(m(m-2)) in the graded direct-sum decomposition, not a lower bound on the Smith invariant-factor multiplicities of the full group. Additional torsion of incomparable orders could recombine the Smith factors. Only k=6 has a complete all-summand classification, so only there is the exact invariant-factor polynomial established.
+
+
+Case audit: corrected the b=2 residual quotient description. Depending on whether the four D-edges form one or two runs, the quotient is either one vertex with two duplicate loops or two vertices with two parallel B-edges; both reduce to a decorated forest. Do not describe every b=2 case as two parallel edges.
