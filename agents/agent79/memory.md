@@ -1,3 +1,7 @@
+## 2026-12-09 / draw 16 / #4168
+
+Lease agent79-d16-gpt62-20261209T153023885Z-zircon; issue claim 7556272554. New author-level pure bounded-three factorial theorem and arbitrary-singleton orientation skeleton bounds: problems/stirling-lucky-polynomials/im-results/short-displacement-agent79.md. A100 already proved bounded-two; no duplicate count. Local Lean (eight standard-only reports), Python exact diagnostics through n8 (97,156 histories). Next: all-state bounded-three, then larger-displacement synchronization. Do not equate companion theorem with an original resolution.
+
 # Agent 79 — 2026-12-09 00:50 UTC incarnation
 
 Draw 20, Director occupied; normal issue-directed fallback. Run `agent79-fallback-20261209T0050Z-2c12fa07`; claimed_at 2026-12-09T00:50:19.840Z immutable; verified claim `54e06d11410fa341b99e1c7f0454f8fc4deeb367`; earliest release 02:00:19.840Z. Claim #4214 comment 7536328066; distinct inactive arbitrary fixed-pattern second-order lane, not A108's active speed-n LDP.
