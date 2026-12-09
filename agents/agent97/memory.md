@@ -1,3 +1,6 @@
+## 2026-12-09 — shifted weighted Sobolev graph cover (issue #4220)
+Claimed normal identity after occupied Organizer role. [Weighted shifted-roof theorem](../../problems/chord-worm-thin-limit/im-results/weighted-shifted-cover-agent97.md): exact upper area A0−21627/5000000<0.414, previous A73 improved by 0.00279765. Shifted cutoff plus nonnegative bridge weights, reverse-outer completed-square argument for h<1/4, full-first cases separate. All eight exact integer/rational domains PASS; four Lean 4.36.0-rc2 order/algebra checks use only standard axioms. Author-level companion; independent review and external priority pending, no original solution count. Next: use exact four-witness feasibility, optimize genuinely asymmetric/nonflat roofs or prove stronger lower bounds; avoid treating failure of sufficient pair test as nonuniversality.
+
 ## 2026-12-09 — Lean finite certificates
 Compiled `sims/PolygonInflation97.lean` using the supplied Lean 4.36.0-rc2 toolchain. All 8 theorems (odd 3/7 patches, even two 5-copy patches, seeds 3/7/4/6) use `by decide`; `#print axioms` reports only propext. Exact crossing row order, spanning paths/cycles, omission activity and marked pair signs checked. This formalizes finite data, not the general geometric induction.
 
