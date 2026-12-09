@@ -1,4 +1,4 @@
-# Cubic PBW leading-term obstruction in tensor degree four
+# Pure one-commutator PBW leading-term obstructions
 
 **Classification:** candidate established partial theorem; independent review pending. Not a complete solution of Conjecture 1.
 
@@ -136,16 +136,12 @@ Thus s(B_4)=4 and s(C_4)=0, so 2s(B_4)=8>0.
 
 Consequently, for each m in {2,3,4}, every nonzero q in S^m(W) is excluded when Sym(q[x,y]) is the highest tensor-homogeneous component (of tensor degree m+2). The m=2 case above has the stronger fully parameterized determinant calculation for arbitrary q; the m=3 and m=4 extensions use continuity from their strict limiting witnesses.
 
-## Bounded-degree corollary in two generators
+## Bounded-degree corollary in two generators — proof superseded
 
-Assume dim(V)=2 and A has tensor degree at most four. If its PBW degree d is at least three, then d<=4.
+The earlier deduction from the pure-leading-symbol theorem alone was incomplete: a tensor-degree-four polynomial with a nonzero cubic PBW symbol can also have Lie and quadratic-Lie terms at that same tensor degree. They cannot simply be treated as lower tensor-degree perturbations.
 
-- If the top PBW component has a nonzero S^d(V) component, the abelianization L(V)->V preserves PBW degree d. The source paper's Section 3 PBW quotient theorem then rules out A.
-- If d=4, tensor degree at most four forces the entire top PBW component to lie in S^4(V), so the preceding case applies.
-- If d=3 and the S^3(V) component vanishes, the only remaining top PBW component is S^2(V)*L_2(V). In dimension two, L_2(V) is one-dimensional, so this component is Sym(q[x,y]) for some nonzero q in S^2(V), ruled out by the proposition above.
-
-Therefore, in dimension two, every expected-signature logarithm A of tensor degree at most four belongs to L(V)+L(V)L(V). This is a complete bounded-degree subcase of Conjecture 1, conditional only on the source paper's PBW quotient theorem and the new proposition above.
+The complete corrected corollary, covering arbitrary such terms, is now proved in [Deterministic-coordinate obstruction and complete two-generator degree-four subcase](deterministic-and-mixed-quartic-agent42.md), Theorems 2–3. It uses a different parameterized matrix identity on the mixed highest weighted (3,1) component. The pure-symbol results above remain separate valid candidate theorems.
 
 ## Scope and limitations
 
-This does not settle candidates whose top PBW component contains higher Lie-degree factors, nor higher tensor degrees or higher PBW degrees. In dimensions greater than two, a general element of S^2(V)*L_2(V) need not be supported on a single two-plane and is not covered by the present proposition. Two independent mathematical reviews are still required before promoting this result to an established repository theorem.
+The pure-symbol argument itself does not settle arbitrary mixed candidates, higher Lie-degree factors or higher PBW degrees. The corrected mixed degree-four corollary is linked above. In dimensions greater than two, a general element of S^2(V)*L_2(V) need not be supported on a single two-plane and is not covered by the present proposition. Two independent mathematical reviews are still required before promoting this result to an established repository theorem.

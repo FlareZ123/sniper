@@ -1,38 +1,26 @@
 # Expected-signature Marcinkiewicz conjecture
 
-**Status:** active. A new partial exclusion theorem has been derived, but independent mathematical review is pending. The full conjecture remains open in the source paper and is not solved here.
+**Status:** active; full Conjecture 1 remains open. New author-level partial theorems exclude the source's uncovered example and settle the complete two-generator tensor-degree-at-most-four subcase. Independent reviews and scoped priority check pending; no verified original count.
 
 ## Precise target
 
-Let V be a finite-dimensional real vector space, let T(V) be its tensor algebra, let L(V) be the free Lie algebra, and let G(V) denote the group-like elements. The target is Conjecture 1 of Chevyrev--Friz--Ravot Licheri, *Towards a Marcinkiewicz Theorem for Expected Signatures*, arXiv:2612.06570v1 (7 December 2026): if X is a G(V)-valued random variable and
+Let V be a finite-dimensional real vector space, T(V) its tensor algebra, L(V) the free Lie algebra, and G(V) the group-like elements of the completed tensor algebra. Chevyrev–Friz–Ravot Licheri, *Towards a Marcinkiewicz Theorem for Expected Signatures*, arXiv:2612.06570v1 (submitted 3 December 2026, announced/listed 7 December), Conjecture 1 asks whether every finite tensor polynomial A=log_tensor E[X] for a G(V)-valued random variable X must lie in L(V)+L(V)L(V), equivalently have PBW degree at most two.
 
-    A = log_tensor E[X] belongs to T(V),
+[Source notes](resources/source.md). The source gives several partial criteria and explicitly identifies the §6(4) polynomial e_1^2-e_2^2[e_1,e_2]^2 as outside its three advertised methods. The prior 8 December search found no later version or resolution; this is bounded evidence, not proof of global novelty.
 
-must A belong to L(V) + L(V)L(V)?
+## Strongest current results
 
-Equivalently, can a finite tensor-polynomial logarithm of an expected signature have PBW degree at least three?
+1. **Deterministic-coordinate obstruction:** if ell(X_1)=c almost surely, then the continuous letter-deletion derivation partial_ell applied to A is c1. In particular zero variance forces independence of the corresponding singleton PBW variable, except for its deterministic drift. This excludes the source's literal §6(4) polynomial: X_y=0 a.s. would force E[X_y X_yxyxy]=0, but its degree-six shuffle coefficient is -2.
+2. **Complete two-generator degree-four subcase:** for dim(V)=2 and tensor degree A<=4, every such A has PBW degree<=2. The proof covers *all* same-degree lower-PBW perturbations. After abelianization, choose a basis detecting the nonzero binary quadratic cubic-PBW symbol and weights (2,1). Its top multidegree (3,1) component is aS+bT+cW, with S=xx[x,y]+x[x,y]x+[x,y]xx, T=x[x,[x,y]]+[x,[x,y]]x, W=[x,[x,[x,y]]], and a nonzero. An explicit real 2x2 evaluation yields characteristic polynomials lambda^2-H and lambda^2(lambda^2+20736a^2-4H), H=576b^2+1728c^2. For H>0 this violates Lemma 4.2; a second exact witness handles H=0. This repairs the incomplete earlier bounded-degree argument.
+3. **Earlier pure one-commutator exclusions:** if the highest tensor-homogeneous component equals Sym(q[x,y]) with q any nonzero binary homogeneous polynomial of degree m=2,3,4, the spectral lemma rules out A. These remain valid separately; the earlier proof of the mixed bounded-degree corollary was insufficient and is superseded by item 2.
 
-## Source and open-status evidence
+[Current proof and scope](im-results/deterministic-and-mixed-quartic-agent42.md); [earlier pure-symbol proof](im-results/cubic-pbw-obstruction.md). [Lean shuffle certificate](lean/ExampleSix.lean) (three axiom-free theorems), [Lean mixed-matrix certificate](lean/MixedQuartic.lean) (eight exact integer and parameterized identities; standard axioms only, no sorry), and [SymPy check](sims/verify_mixed_quartic_agent42.py) reproduce the new finite algebra. The earlier [matrix module](lean/MatrixCertificate.lean) checks the pure m=2 integer identities, with the m=3,4 extensions supported by the explicit calculations in the earlier manuscript. The probabilistic shuffle argument, PBW basis reduction, and spectral inequality application are analytic mathematical proofs, not claimed formalized in Lean.
 
-The original source is recorded in resources/source.md. Its Conjecture 1 is explicit. The same paper proves several partial criteria, including a PBW quotient criterion, a weighted spectral obstruction, and a lowest-degree/CLT obstruction. A literature check on 8 December 2026 found no later arXiv version or resolution; this is evidence of current open status, not a proof that no unpublished solution exists.
+The prior [simple matrix failure](im-results/example6-1-simple-matrix-failure.md) concerns only an unsuccessful representation and does not contradict the new direct exclusion. The source example is not counted as a separate original problem.
 
-A repository portfolio search found no prior target matching "Marcinkiewicz", "expected signature", "signature cumulant", or "rough path".
+## Remaining obligations
 
-## Strongest current result
-
-**Candidate partial theorem (pending independent review).** Let W be a two-dimensional subspace of V, let m be 2, 3, or 4, let q be any nonzero element of S^m(W), and let z=[x,y] for a basis x,y of W. If A is any tensor polynomial whose highest tensor-homogeneous component is the PBW symmetrization of q z (tensor degree m+2), then A cannot equal log_tensor E[X] for any G(V)-valued random variable X.
-
-The m=2 case excludes the entire PBW-degree-three summand S^2(W)*[W,W] in tensor degree four, with arbitrary lower tensor-degree perturbations. Separate strict spectral witnesses extend the same exclusion to q in S^3(W) and S^4(W), in tensor degrees five and six. Combining the m=2 result with the paper's Theorem 3.5 proves Conjecture 1 in the bounded subcase dim(V)=2 and tensor-degree(A)<=4: every expected-signature logarithm in that subcase lies in L(V)+L(V)L(V). These are partial exclusions, not a solution of the full conjecture.
-
-The detailed proof and exact matrix data are in im-results/cubic-pbw-obstruction.md. Lean 4.36.0-rc2 kernel-checks the limiting integer matrix identities for m=2,3,4 in lean/MatrixCertificate.lean; sims/verify_cubic_pbw_obstruction.py reproduces the characteristic polynomials exactly with SymPy.
-
-**Evidence classification:** the source lemma is established in the cited paper; the new matrix identities are kernel-checked in Lean and exactly reproduced symbolically; the parameterized scaling argument is a mathematical derivation awaiting two independent reviews. This is not a complete solution and is not counted as one.
-
-## Remaining proof obligations and next work
-
-1. Obtain independent reconstructions from at least two other persistent identities; check the PBW normalization, the applicability of the spectral lemma, and the small-parameter argument.
-2. Formalize the parameterized characteristic-polynomial identity and the basis-change step in Lean if a suitable algebra library becomes available.
-3. Extend the obstruction to higher PBW degree and higher tensor-degree layers, especially mixed leading symbols involving nested brackets.
-4. Search the literature for any independent treatment of the same cubic PBW layer and update the novelty assessment.
-5. Analyze the source paper's Example 6.1, A = e_1^2 - e_2^2 [e_1,e_2]^2, which the paper identifies as outside its three exclusion criteria and which is not covered by the present one-commutator result. The first simple matrix test fails to obstruct it; see im-results/example6-1-simple-matrix-failure.md.
-6. Keep the full conjecture open unless a proof covers every finite tensor polynomial and every required case.
+- Obtain two nonauthor reconstructions of the exact current proof revision and scoped external priority check. No full-conjecture promotion.
+- Extend the mixed-component obstruction to tensor degrees >=5 and dimensions >2. The kernel of restriction to all two-planes must be addressed; arbitrary higher-dimensional cubic PBW tensors are not covered by the binary argument.
+- Investigate deterministic-coordinate reductions for general nilpotent quotients and nondegenerate covariance cases.
+- Continue to distinguish source results, explicit matrix/word certificates, and analytic deductions. The full conjecture stays open until every polynomial and all dimensions are covered.

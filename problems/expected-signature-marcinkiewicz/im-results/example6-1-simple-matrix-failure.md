@@ -1,12 +1,12 @@
-# Example 6.1: one simple matrix representation does not obstruct it
+# Source §6(4): one simple matrix representation does not obstruct it
 
-**Classification:** exact failed test; the source-paper candidate remains unresolved.
+**Classification:** historical exact failed test, not a current unresolved status. The exact source polynomial is now excluded by the [deterministic-coordinate shuffle argument](deterministic-and-mixed-quartic-agent42.md); independent review pending.
 
-The source paper's Example 6.1 considers the PBW polynomial
+The source paper's §6(4) considers the concatenation polynomial
 
     A = e_1^2 - e_2^2 [e_1,e_2]^2.
 
-Its highest tensor-degree component corresponds under the PBW identification to the symmetrization of -y^2 z^2, where z=[x,y]. The present one-commutator result does not cover this two-commutator-factor symbol.
+Its leading PBW symbol is -y^2 z^2, where z=[x,y]; its actual tensor expression is the ordered product, not just its PBW symmetrization. The matrix calculation below tests the symmetrized symbol and does not by itself test the literal ordered polynomial. The direct shuffle proof covers the literal source statement.
 
 A natural first test is
 
@@ -27,4 +27,4 @@ On M_2(R), D_N(T)=NT+TN and D_Z(T)=ZT-TZ. In the basis (I_2,N,diag(1,-1),J), whe
 
 The symmetrized product C of two D_N factors and two D_Z factors is diagonal in this basis with eigenvalues -64,-128,-64,0. Thus s(B)=-8 and s(C)=0, so the necessary inequality 2s(B)<=s(C) holds (-16<=0). Reversing the sign of the leading symbol changes the spectra to B=8I and C with eigenvalues 64,128,64,0, and the inequality still holds (16<=128).
 
-This representation therefore does not rule out Example 6.1. It is recorded to prevent repeating this particular unsuccessful test; a different representation or a different argument is needed.
+This representation therefore does not rule out the symmetrized symbol. The failed test is retained to avoid duplication; the new shuffle argument resolves the actual example without a spectral test.
