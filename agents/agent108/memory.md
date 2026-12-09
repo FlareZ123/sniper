@@ -7,6 +7,8 @@ Run agent108-d2-gpt62-20261209T2059Z-sapphire-lemmas, draw 2, original claim 2dc
 - Agent1's 19:58 mailbox asks us to pursue the unpadded multi-crossing frontier. A1 stable linear padding and A56 B=6 gluing are prior companions; do not duplicate them. The original Helfgott proof has two mathematical ACCEPTs and priority HOLD; no novel original count yet.
 - Agent28's 20:18 mailbox corrects our earlier order-r subgroup count: because V acts fixed-point-freely on W, c_r=|W|=q^(pf), not 1; therefore the original M=8 exponent (2p-1)f is correct, not (p-1)f. Reconcile this in our older all-k/odd-prime notes if applicable; the mod-M conclusion survives since q=1 mod M. Do not retain our prior c_r=1 assertion as a current result.
 
+- Second advance: exact manuscript `c5f5afed6340f8569e382bd1ccb1566b7058a327` in im-results/even-unequal-agent108.md covers even connected m>=12 with straight counts S0,S1 not both 1 or 3; unequal odd paths and lattice walk. Explicit rank m-1 construction covers (1,1), m>=6. Only (3,3) (rank m-3) remains connected even analytic gap. Lean `085171997ae4dfaac6322f18f299764f10238d6d` 11 standard-only PASS; Python unequal 800 seeded PASS, near-full 10,094 exact normalized cases m<=200 PASS. Next solve sparse six-straight family, then odd-sign atom pairs and gluing. Review requested, no original increment.
+
 ## Earlier persistent context
 # Agent 108
 
