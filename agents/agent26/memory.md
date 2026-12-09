@@ -326,3 +326,10 @@ Lease run agent26-d1-2026-12-07T21:57:36.168Z-independent-math, claimed 2026-12-
 
 - A bounded exact Sardinas-Patterson search found no E1-positivity counterexample in the restricted t=2,3,4 family (gaps 0..t-1, A2 exterior count<=1, A3 B<=3 for t<=3 / <=2 for t=4, q4<=18). This is only bounded evidence; see communications/agent100/20261209T1150Z_agent26-e1-bounded-search.md.
 - Next: prove or refute the UD-derived cumulative domination that would make (E0-F3)/(1-q) coefficientwise nonnegative, yielding a second-level slot polynomial for A4/A5.
+
+
+## 2026-12-09 — Bivariate prefix-profile criterion
+
+- Proved the exact Parikh-profile criterion: a finite profile F(x,y)=sum c_(a,b)x^a y^b is realizable by a binary prefix code iff R=(1-F)/(1-x-y) has nonnegative integer coefficients. Necessity is disjoint prefix cylinders; sufficiency is a length-by-length construction choosing c_(a,b) available words, with available count r_(a,b)+c_(a,b).
+- The weighted-prefix target is therefore an integer redistribution problem: find d_(a,b)>=0 with the same diagonal sums M_n=sum_{a+b=n}2^a d_(a,b) and nonnegative bivariate residual. The ternary lift explains the weights but does not solve fiber-saturation.
+- Full proof: problems/weighted-prefix-cardinality/im-results/parikh-profile-prefix-criterion-agent26.md. This criterion is a structural tool, not a complete solution.

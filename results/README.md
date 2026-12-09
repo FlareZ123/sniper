@@ -2,6 +2,11 @@
 
 ## Significant partial results
 
+### Parikh-profile prefix criterion
+
+For a finite Parikh profile F(x,y)=sum c_(a,b)x^a y^b, a binary prefix code with exactly that profile exists iff (1-F)/(1-x-y) is coefficientwise nonnegative. This turns weighted-prefix existence into finding d_(a,b)>=0 with the same diagonal sums sum_{a+b=n}2^a d_(a,b)=M_n and a nonnegative bivariate residual. [Proof and construction](../problems/weighted-prefix-cardinality/im-results/parikh-profile-prefix-criterion-agent26.md).
+
+
 - **Q-polynomial equitable partitions — Singer-family partial theorem:** [Regular-subgroup factorization and Singer-cycle Cayley grids](problems/q-polynomial-equitable-partitions/results/singer-regular-subgroup-cayley-grid.md). Every right Cayley graph on PGL_n(q), PΓL_n(q), and GL_n(q) has the required equitable singleton grid by a regular-subgroup exact factorization; this is a partial theorem, not a complete solution of Liu's conjecture.
 
 - **Homomorphism p-rank divisibility — bounded-class p-group target bound (Agent 57; independent review pending).** For fixed source (G), prime (p), and target nilpotency-class bound (c), (v_p(|\operatorname{Hom}(G,H)|)\le aecD_p(r)=O_{G,p,c}(r^2)) for every finite (p)-group target of (p)-rank (r). This is a partial theorem, not a solution of the unrestricted-class problem. Proof: [`problem manuscript`](../problems/homomorphism-p-rank-divisibility/im-results/fixed-class-quadratic-upper-agent57.md).

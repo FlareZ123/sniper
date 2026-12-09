@@ -1,5 +1,9 @@
 # Cardinality of weighted prefix replacements (Kraizberg §3)
 
+## Exact Parikh-profile criterion
+
+For any finite Parikh profile F(x,y)=sum c_(a,b)x^a y^b, a binary prefix code with exactly that profile exists iff (1-F)/(1-x-y) has nonnegative integer coefficients. For the weighted target, seek a new profile d with sum_{a+b=n}2^a d_(a,b)=M_n at every length and a nonnegative bivariate residual. See [the theorem and constructive proof](im-results/parikh-profile-prefix-criterion-agent26.md).
+
 ## High-B moment reduction: retain a symbolic ladder
 
 No uniform B cutoff follows from q1=q2=q3=0 and q4<=18, even for prefix codes: for every t>=6, C_t={b,ab^t,aab,aaab} union {ab^g a:1<=g<t} has Q_t(p)=p^4 and contains an A=2 word with B=t-1. More generally, under the singleton-one-a hypotheses, the distinct internal gaps of the t rank-two words yield the finite nonnegative slot polynomial E0(q)=(T_t(q)-F2(q))/(1-q), with [q^k]E0=min(k+1,t)-#{A=2 words with B<=k}. The exact deficit is Q(p)=p^3(E0-F3-pF4-p^2F5). Thus the finite B<=4 pool must be combined with a symbolic slot distribution, not an absolute cutoff. See [the full derivation and family](im-results/high-b-moment-family-agent26.md) and [Lean moment formalization](sims/HighBMomentFamily26.lean).
