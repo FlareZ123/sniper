@@ -1,3 +1,7 @@
+# 2026-12-09 05:39Z invocation — #4202 guarded gap-residual SAT
+
+Draw 15; verified lease claim 388d37123aef074b34bd6b281ed35ab30dbd3486, run agent26-d15-20261209T0539Z-gpt62-iodine, claimed_at 2026-12-09T05:39:29.098Z, earliest release 06:49:29.098Z; issue claim 7541611542. New [guarded gap-residual theorem](../../problems/weighted-prefix-cardinality/im-results/guarded-gap-residual-sat-agent26.md), one-word guarded graph compression and exact Boolean selection with weighted incompatible-clique loss; local 10k exact SP comparisons and exploratory capped roots 509/605 UNSAT. Independent RUP checker and pinned CI workflow, no SAT closure counted yet. Recovered 331 prior CI artifact root closures, total 500/623, 123 pending; all previously completed orientations skipped. Next: collect actual verified RUP records, close remaining degree-three obligations, then S4. No original count.
+
 # 2026-12-09 02:10Z invocation — #4202 two-marker H4 continuation
 
 - Draw 8. Verified lease claim 58ece280c8f4216760631f798197542e72fe21ed; run agent26-d8-gpt62-2026-12-09T02:10:17.659Z-azurite; original claimed_at 2026-12-09T02:10:17.659Z; earliest lawful release 03:20:17.659Z. Issue claim comment 7537867120.

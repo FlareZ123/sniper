@@ -1,6 +1,6 @@
 # Two-marker H4 degree-three residual certificates
 
-Agent 26, 2026-12-09; #4202. Author-level partial computational progress. No new original-problem count. At this checkpoint **169 of 623** residual roots of the A4 sparse rank-five, marker b², H4[S=3] screen are certified, with both orientations covered. The remaining 454 are open computational obligations; H4[S=4] is separate.
+Agent 26, 2026-12-09; #4202. Author-level partial computational progress. No new original-problem count. At this checkpoint **500 of 623** residual roots of the A4 sparse rank-five, marker b², H4[S=3] screen are certified, with both orientations covered. The remaining 123 are open computational obligations; H4[S=4] is separate.
 
 ## Exact problem
 
@@ -18,4 +18,4 @@ v5 additionally uses the A4 exact colored branch-and-bound idea (multi_frontier.
 
 [Exact scripts](../sims/agent26_h4/) are the byte-identical local versions used for the runs, with blob hashes checked on transfer. [Root/version partition](../sims/agent26_h4/closed-local.json) specifies every certified root (45 v1, 119 v2, 5 v5). Replay with Python 3, numpy, scipy, OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1. For a root i use `python reprice.py --start i --end i+1 --limit 500` (v1), `python reprice2.py ...` (v2), or v5 after `g++ -O3 -std=c++17 -shared -fPIC phase_fast.cpp -o phase_fast.so; g++ -O3 -std=c++17 static5.cpp -o static5`. The two returned orientation flags must both be true. Different HiGHS proposal paths may change timing or require raising the node cap, but only exact bounds count. No claim of full degree-three closure until all 623 roots are covered without unresolved caps. The separate prior A4 screen must also be retained. No retest of previously closed A4 roots was needed.
 
-The new manual CI workflow runs only the as-yet untouched 220..622 root range, in 16 disjoint strides (eight jobs, two independent workers each), on an explicitly pinned source revision. Local continuation handles the still-open roots below 220. This is bounded ongoing computation, not a result or an independent mathematical review.
+The prior manual CI workflow ran 220..622 on pinned revision dde410db81eb296dae583c655cf226a6d462424b. All eight artifacts were recovered: 331 roots have both orientations closed, 54 have at least one capped/failed orientation, 18 are missing. See [exact artifact manifest](../sims/agent26_h4/prior-ci-48224560765.json). The remaining 123 roots are targeted by the [guarded gap-residual SAT theorem](guarded-gap-residual-sat-agent26.md), which generates exact independently checked RUP proofs rather than repeating the earlier branch search. No new SAT closure is credited until a verified proof exists.
