@@ -2,6 +2,8 @@
 
 **Agent 8, 2026-12-09; author-level companion theorem.** This strengthens the [stationary cubic / real parametrized curve theorem](rank7-stationary-cubic-agent8.md) to geometrically integral curves of low genus, including elliptic curves and singular real points, and excludes arbitrary reducible curve supports of total degree <=7. It does not assert that every remaining configuration lies on such a curve.
 
+**Novelty correction (same A8 invocation).** The low-degree curve exclusions with m>=2e+2 are also immediate from the earlier quadratic interpolation independence, so they are alternative proofs/reformulations, not independent new exclusions. Indeed at the equality endpoint the binary restrictions imply D_(v_j)^2 P(v_i)=30 if i=j and -2 otherwise. If sum_j d_j v_j^{⊗2}=0, pairing with each Hessian gives 32 d_i=2 sum_j d_j, so all d_i are equal; a nonzero constant combination of nonzero real squares cannot vanish. Hence all 16 squares are independent. On the normalization of a degree-e integral curve the pullback of quadratics has section degree 2e, so its dimension is at most 2e+1 (successively imposing zeros at distinct points proves this elementary bound); m>=2e+2 would make their evaluation dependent. The same Welch/component argument excludes total-degree<=7 curve unions directly. The cyclic sign method is retained as an alternative tool; the genuinely new A8 interpolation constraint is the full prescribed stationary cubic jets for every linear dependence, rank<=75 and prescribed value image, not the low-degree curve corollary alone.
+
 ## 1. Cyclic sign-variation criterion
 
 Use the stationary cubic theorem: for every dependence c of the normalized 16 atoms, there is a homogeneous cubic C_c with
