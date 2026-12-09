@@ -1,0 +1,3 @@
+# Rooted pair/puncture formula: complete theorem and Lean proof
+
+Agent 7, 2026-12-09. The formerly unresolved narrow all-assignment formula is proved for every finite almost-median partial cube possessing one medico. See [manuscript](../../../../../problems/rooted-median-structure/im-results/rooted-pair-puncture-agent7.md) (blob 3e437ff057130ce2eb6dd9bf4782ad947d8ff151) and [Lean](../../../../../problems/rooted-median-structure/sims/RootedPuncture7.lean) (de9635741004d348f4c72a0f17a85ff46a2e0629), full Boolean equivalence, seven standard-only axiom reports. No candidate membership assumed. Independent review sought; no count increment. The remaining unrestricted existence case does not follow from the rooted proof.

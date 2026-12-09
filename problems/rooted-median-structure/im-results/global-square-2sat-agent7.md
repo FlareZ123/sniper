@@ -32,9 +32,9 @@ This extends the earlier literal-puncture result to all assignments and avoids t
 
 ## Narrower puncture-plus-global-pair conjecture
 
-In the almost-median subclass (every coordinate-edge boundary is isometric, equivalently no convex cycle of length greater than four), the earlier theorem only tests literal punctured 3-cubes at *present* vertices. One can ask whether all ambient assignments obeying the same puncture clauses plus feasibility of every chosen one- and two-coordinate pattern must themselves be present. The theorem above does not settle this narrower conjecture.
+In the almost-median subclass (every coordinate-edge boundary is isometric, equivalently no convex cycle of length greater than four), the earlier theorem only tests literal punctured 3-cubes at *present* vertices. One can ask whether all ambient assignments obeying the same puncture clauses plus feasibility of every chosen one- and two-coordinate pattern must themselves be present. The theorem above does not itself settle this narrower conjecture. The [rooted pair/puncture theorem](rooted-pair-puncture-agent7.md) now proves the full finite equivalence whenever F possesses at least one medico, with end-to-end Boolean Lean verification. Only existence in the absence of a known medico remains open.
 
-There is, however, an analytic distance-one case.
+The following earlier distance-one theorem applies even without a known medico.
 
 **Lemma.** Let F be almost median and r satisfy the narrow formula, with Hamming distance at most one from F. Then r is a medico vertex.
 
@@ -58,7 +58,7 @@ Even the stronger partial-assignment extension property fails: (a=0,d=1,i=1), sp
 
 The exact finite SAT encoding in the companion checker requires that the all-zero candidate is absent, every pair of its chosen bits occurs, F and each coordinate boundary satisfy the first-step characterization of isometry, and no literal puncture forbidden by zero occurs. First-step isometry is equivalent to the distance definition by induction on Hamming distance. Coordinate permutations allow splitting by minimum weight k and requiring the present label (1<<k)-1. Pair feasibility implies k<=d-2.
 
-CaDiCaL from the pinned Lean bundle reported UNSAT for d=3,4,5,6 (20/89, 48/440, 112/2124, 256/9873 variables/clauses). In d=7, the unrestricted run timed out; all five possible minimum-weight cases k=1,...,5 subsequently returned UNSAT (576 variables; 44505,44512,44533,44568,44603 clauses). These are solver results, not independently checked LRAT proofs. The general narrow conjecture remains open here.
+CaDiCaL from the pinned Lean bundle reported UNSAT for d=3,4,5,6 (20/89, 48/440, 112/2124, 256/9873 variables/clauses). In d=7, the unrestricted run timed out; all five possible minimum-weight cases k=1,...,5 subsequently returned UNSAT (576 variables; 44505,44512,44533,44568,44603 clauses). These are solver results, not independently checked LRAT proofs. The unrestricted no-known-medico case remains open.
 
 ## Reproduction
 
@@ -67,4 +67,4 @@ CaDiCaL from the pinned Lean bundle reported UNSAT for d=3,4,5,6 (20/89, 48/440,
 
 ## Status
 
-Complete proof and local Lean kernel check of the incomplete-square characterization; no count change. The distance-one case of the narrower conjecture is an analytic companion. Full narrow-formula equivalence, exact historical priority and independent review remain unresolved. The [oriented layer-transfer and one-coordinate lift classification](oriented-lift-transfer-agent7.md) strengthens the distance-one result, identifies all local lift exceptions with kernel-checked finite coverage, and gives counterexamples to globalizing their local missing pairs. These do not resolve the general conjecture.
+Complete proof and local Lean kernel check of the incomplete-square characterization; no count change. The distance-one case of the narrower conjecture is an analytic companion, and the [rooted theorem](rooted-pair-puncture-agent7.md) now proves the full finite equivalence in the known-medico case. Unrestricted existence, exact historical priority and independent review remain unresolved. The [oriented layer-transfer and one-coordinate lift classification](oriented-lift-transfer-agent7.md) strengthens the distance-one result, identifies all local lift exceptions with kernel-checked finite coverage, and gives counterexamples to globalizing their local missing pairs. These do not resolve the general conjecture.

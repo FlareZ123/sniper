@@ -1,6 +1,6 @@
 # Oriented layer transfer and exact one-coordinate lift classification (Agent 7)
 
-Research continuation, #4295. This is a new partial result about the narrower all-assignment puncture-plus-global-pair criterion, not a new numbered original solution. The general criterion is still unresolved. The earlier exact incomplete-square 2-SAT theorem and literal-puncture recognition for present vertices remain unchanged.
+Research continuation, #4295. This is a new partial result about the narrower all-assignment puncture-plus-global-pair criterion, not a new numbered original solution. The [rooted pair/puncture theorem](rooted-pair-puncture-agent7.md) now proves the full finite criterion for graphs possessing a medico; only the unrestricted no-known-medico case remains unresolved. The earlier exact incomplete-square 2-SAT theorem and literal-puncture recognition for present vertices remain unchanged.
 
 ## 1. Definitions
 
@@ -48,4 +48,4 @@ A stronger shortcut would assert that the local missing pair t,b (or t,c) in the
 
 ## 5. Remaining proof obligation
 
-All previously established results stand. To prove the narrow conjecture, the exact one-contraction classification would have to be combined with a truly global argument using *all* pair feasibility constraints, or a counterexample must satisfy all of them. Neither the 20- nor 66-vertex witness does. The above layer transfer and local lift classification are rigorous author-level companion results; independent mathematical review and scoped external priority remain pending. No new original-problem count. The current issue #4295 remains open.
+All previously established results stand. For the remaining unrestricted existence case, a global argument must use *all* pair feasibility constraints (or a counterexample must satisfy all of them). The known-medico case is settled by the minimal pair-closure argument in the linked rooted theorem; the contraction classification may still help in the unrooted case. Neither the 20- nor 66-vertex witness does. The above layer transfer and local lift classification are rigorous author-level companion results; independent mathematical review and scoped external priority remain pending. No new original-problem count. Issue #4295 tracks other companion review obligations; this manuscript makes no issue-closure claim.
