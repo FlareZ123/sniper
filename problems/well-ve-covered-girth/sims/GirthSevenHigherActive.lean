@@ -315,10 +315,10 @@ def OldHole (G : Graph V) (D : Sel V) (w : V) : Prop :=
     but originally adjacent to at least one selected center. -/
 def ExposedBoundary (G : Graph V) (D R X : Sel V) (w : V) : Prop :=
   And (NewHole G D R X w)
-    (And (Not (D w)) (Exists fun s => And (D s) (G.adj s w)))
+    (And (Not (D w)) (And (Not (R w)) (Exists fun s => And (D s) (G.adj s w))))
 
 theorem newHole_partition {G : Graph V} {D R X : Sel V} {w : V}
-    (hRD : forall r, R r -> D r) (h : NewHole G D R X w) :
+    (h : NewHole G D R X w) :
     Or (OldHole G D w) (Or (R w) (ExposedBoundary G D R X w)) := by
   classical
   by_cases hr : R w
@@ -326,7 +326,7 @@ theorem newHole_partition {G : Graph V} {D R X : Sel V} {w : V}
   · by_cases hd : D w
     · exact False.elim (h.2.1 ⟨hd,hr⟩)
     · by_cases hn : Exists fun s => And (D s) (G.adj s w)
-      · exact Or.inr (Or.inr ⟨h,hd,hn⟩)
+      · exact Or.inr (Or.inr ⟨h,hd,hr,hn⟩)
       · apply Or.inl
         intro hc
         rcases hc with hw | ⟨s,hs,hsw⟩
