@@ -41,6 +41,25 @@ If rho is simple, the Landau residue gives the explicit bound
 
 By (3), this lower-bound constant is \(\gg_{rho,lambda} k^{1-sigma0}\). In particular, fixing the certified simple critical-line zero used in the existing all-integer-band theorem, every rational lambda>1 has all sufficiently deep bands (1/(lambda k),1/k] with unconditional two-sided Omega(X^(1/4)); the normalized oscillation constant is \(\gg_{rho,lambda}k^{3/4}\).
 
+## Smoothed zero-free equivalence
+
+For a fixed rational lambda>1 define
+
+\[
+S_{k,lambda}(X)=\sum_{\substack{(p,q)=1\\kp\le q<lambda kp}}e^{-pq/X}.
+\]
+
+Fix theta in [1/4,1/2), and let K be any unbounded set of integers k>=2. The same Mellin-contour argument as for the dyadic bands gives the equivalence
+
+\[
+\left(\forall k\in K,\quad S_{k,lambda}(X)=\frac{3\log lambda}{\pi^2}X+
+O_{k,lambda,\epsilon}(X^{theta+\epsilon})\ \text{for every }\epsilon>0\right)
+\quad\Longleftrightarrow\quad
+\zeta(\rho)\ne0\text{ whenever }\Re(\rho)>2theta.
+\]
+
+For the forward implication, any zero with Re(rho)>2theta is detected by every sufficiently large k, and an unbounded K contains such a k. For the reverse implication, (4) has no pole in Re(s)>theta other than the main pole at 1; the apparent pole at s=1/2 is removable. The finite Hurwitz-zeta representation and Euler--Maclaurin remainder give polynomial vertical growth for fixed k, while Gamma(s) in the Mellin inversion decays exponentially, so the contour shifts to theta+epsilon. At theta=1/4 this smoothed estimate on any unbounded set of rational-width bands is equivalent to RH. This is a smoothed statement only; it does not establish the corresponding unsmoothed quarter-power upper bound.
+
 ## Proof
 
 For real x>=1 define, initially for Re(s)>1,
