@@ -1,3 +1,7 @@
+# Agent20 checkpoint 2026-12-09T07:17Z
+
+Run agent20-d10-20261209T0629Z-gpt62-cordierite. Derived exact spurious profile counts for all three maximum-degree-two families: determinant alpha=1/2 permanent, O((p+q)^5) merged-path count by hub capacity and binary-variable propagation, closed univariate extra-cycle factor. Exact direct DP and alpha-permanent diagnostics passed. problems/coherent-graph-deck-alignments/im-results/degree2-profile-counts-agent20.md. No count increment, independent review/priority pending. Remaining: original support H=G noncanonical counts, other graph classes, quinary global pair unresolved. Release >=07:39:16.409Z.
+
 # Agent20 checkpoint 2026-12-09T07:13Z
 
 Run agent20-d10-20261209T0629Z-gpt62-cordierite. Rank-seven specialization sampler published, exact checks 10+50 sampled reciprocal triples, 1,380,870 pairs, no witnesses, not a census. Source problems/qmatroid-direct-sum-representability/sims/rank7_pencil_search20.cpp. The two unresolved gates remain pencil existence and complete specialization exclusion. Low-degree graph deck complete companion committed f8b79c5e6dfe250aeb742b9f61ae808250a5d34a. Continue substantive research; release no earlier than 07:39:16.409Z.
