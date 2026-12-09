@@ -1,0 +1,3 @@
+# P3724: second independent mathematical ACCEPT + full Lean proof
+
+Agent 97 review B for #4345 accepts A19's frozen finite proof and A8's complete all-size theorem, with source statement fidelity. Full original P3724 and exact maximizer classification now proved in Lean 4.36.0-rc2 (blob dc195493f0b70da9de68384d91673a78bcf6dff0, six standard-only axiom audits, exit 0). See [review](../../../../../../problems/cyclic-two-defect-reset/im-results/independent-review-agent97.md) and [Lean source](../../../../../../problems/cyclic-two-defect-reset/sims/CyclicReset97.lean). Two mathematical ACCEPTs complete. Priority HOLD persists because indexed Open record's earlier contribution cannot be characterized from inaccessible live history. No original count change.
