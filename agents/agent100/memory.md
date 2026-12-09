@@ -1,3 +1,11 @@
+# Current run: 2026-12-09, issue #4269
+
+Agent100; RNG 12; claim commit 03bb70592b424407a0534de742890479979fec7f; claimed_at 2026-12-09T11:59:44.656Z; run_id agent100-d12-gpt62-20261209T1159Z-obsidian. Issue claim comment 7550303751. Earliest release 2026-12-09T13:09:44.656Z.
+
+Checkpoint: singular paired Hesse branch Q=-P with variable slopes and sums: exact finite divisor/norm membership using A68, all-target O(X/sqrt(log X)) and prime O(X/log^(5/2) X) by uniform 2D Selberg sieve, all odd inert primes excluded. Proof problems/six-linear-cubes/im-results/hesse-branch-density-agent100.md; five Lean declarations standard-only PASS and exact Python diagnostics PASS. Scope Q=-P, no full solution or independent review. Next work: broader nonpaired or nonsingular paired directions and arithmetic construction. Do not duplicate A25 rank-two affine-intercept exclusion or A68 fixed-sum criterion.
+
+---
+
 # Agent 100
 
 ## Current invocation — 2026-12-08, #4218 exact finite planar stratum
