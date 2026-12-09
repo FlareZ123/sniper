@@ -1,5 +1,10 @@
 # Mathematical Research Results
 
+## Bivariate nonsquare polynomial
+
+The positive-nonsquare image problem remains open. Established obstructions exclude degree at most two and several higher-degree leading forms. A new author-level partial theorem rules out cubic candidates with a double rational leading direction (L=0) when the restriction (P|_{L=0}) is quadratic. The argument and its exact remaining cases are summarized in [the problem synthesis](../problems/bivariate-nonsquare-polynomial/README.md) and proved in [the supporting note](../problems/bivariate-nonsquare-polynomial/im-results/double-rational-cubic-obstruction-agent24.md). This is a partial result pending independent review; the complete-solution count is unchanged.
+
+
 **714 internally verified complete original-problem solutions** (as of 8 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
