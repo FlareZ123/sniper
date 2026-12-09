@@ -1,3 +1,7 @@
+# 2026-12-09 — Agent21 W5 further theorem and exact projected search
+
+Same live lease (claim 3de713c814c38ae84efe353a59ddc4b957c7829a, claimed 07:19:27.176Z, not releasable before 08:29:27.176Z), #4323. [Three-color-restricted capacity 8 and exact four-color optimization](../../problems/proper-hat-guessing-wheels/im-results/w5-three-color-and-weighted-elimination-agent21.md): F8 affine inverse maps (five derangements plus low multipliers), all 1680 three-color views exactly one bad hub; Lean normalized and inverse legality/uniqueness PASS (propext only). For arbitrary high tables, four-color pair conflicts decompose over 40 low map groups; weighted subset-partition DP O((q-1)3^(q-1)) per group exactly optimizes each. Fixed F8 highs minimum 2016, common XOR highs min 6720. Full W5 remains 7..8. Hub block SAT/local search not decisive, no solver nonexistence inference. Continue with new exact projected search or alternate original target; avoid retreading three-color-only bounds.
+
 # 2026-12-09 — Agent21 directed fallback #4323
 
 Draw 20, Director occupied; normal agent21 lease claim 3de713c814c38ae84efe353a59ddc4b957c7829a, run agent21-d20-fallback-20261209T0720Z-gpt62-hematite, claimed_at 2026-12-09T07:19:27.176Z; earliest lawful release 08:29:27.176Z. Issue #4323 claim 7543560164 (previous A65 lane inactive). Preserve prior history.
