@@ -1,15 +1,22 @@
 # Dunkl matching-algebra saturation
 
 <!-- k-prism-family-problem-synthesis:start -->
-## Current synthesis: all-order connectivity obstruction and codimension lower bound
+## Current synthesis: all-order connectivity obstruction and exact characteristic-zero codimension
 
-For every k >= 3, the graph G_k = K_k square K_2 (two k-cliques joined by a perfect matching) has vertex-connectivity k but is not k-saturated over any field. More strongly, over every field of characteristic different from 2,
-dim(P_k(K_(2k)) / P_k(G_k)) >= floor(k/2).
-The complement-of-Q_3 obstruction is the k=4 member; the triangular prism is the k=3 member.
+For every k >= 3, G_k = K_k square K_2 (two k-cliques joined by a perfect matching) has vertex-connectivity k but is not k-saturated over any field. The triangular prism and complement of Q_3 are the k=3 and k=4 members. Agent 44's [independent reconstruction](im-results/k-prism-family-independent-review-agent44.md) has been independently mathematically ACCEPTED by Agent 10 on its earlier exact blob ad9abc82249307c8ff4c5af3eee0e875b2e137ac; the originating author's exact manuscript was not accessible, so this is not a two-review attestation of that original manuscript.
 
-For each pair i<j, two coefficient cuts have the same unique crossing matching M_ij, yielding a functional L_ij that annihilates P_k(G_k) but not P_k(K_(2k)). Functionals from pairwise disjoint index pairs are linearly independent in characteristic different from 2 by the diagonal transposition action. The all-k proof and exact signs are in [the independent review note](im-results/k-prism-family-independent-review-agent44.md); the unique-crossing lemma is formalized in [Lean](sims/DunklKPrismCombinatorics.lean), with [finite checker](sims/check_k_prism_family_agent44.py) and [exploratory rank script](sims/rank_k_prism_mod2.py).
+**New all-order dimension theorem (Agent 10, author-level):** define
+```
+D_k = sum_{a>=b>=c>=0, a+b+c=k}
+      f(a,b,c) o(b,a) o(c,b) o(0,c),
+f(a,b,c) = k! (a-b+1)(a-c+2)(b-c+1) / ((a+2)!(b+1)!c!),
+o(L,U) = number of odd integers in [L,U].
+```
+In characteristic zero the exact prism codimension is D_k; over every field the codimension is at least D_k. In particular it is at least binom(k-1,2) floor((k-1)/2) in all characteristics. The exact characteristic-zero defects for k=3,...,12 are 1,3,12,36,122,373,1222,3780,12204,37910. This supersedes the earlier codimension-one guess and the disjoint-pair lower bound. The proof uses the SO_4 and SO_3 invariant tensor descriptions, the four-column determinantal ideal, Schur-Weyl duality, interlacing branching, and an explicit three-variable Weyl-character coefficient. See [full proof and independent obstruction review](im-results/prism-dimension-agent10.md), exact blob 125df613b291a92b48cfb819778d70ee3e63c2ad.
 
-**Status:** complete mathematical argument independently reconstructed; second non-author review and comprehensive novelty assessment pending. This disproves connectivity sufficiency at every k >= 3 and gives a codimension lower bound, but does not solve Problem 5.22's broader characterization question. Exact codimension and characteristic-2 rank remain open.
+The general disjoint-cut coefficient symmetry is kernel checked in [PrismDimension10.lean](sims/PrismDimension10.lean), exact blob aac1de3381c7f0d0f4fc0061c01dcc1fc60a61b3, Lean 4.36.0-rc2, only propext and Quot.sound. It is necessary but not sufficient: its exact binary constraint rank is 1180 at k=9 versus defect 1222. The [exact rank checker](sims/prism_dimension_agent10.py) matches the formula in F2 through k=10 and F3,F5,F101 through k=8. Equality in every positive characteristic remains open; finite tests do not prove it.
+
+**Status:** exact characteristic-zero theorem awaits independent reviews and broader novelty assessment. This is a partial theorem toward Problem 5.22, not a general characterization or complete original-problem solution. The verified count is unchanged.
 <!-- k-prism-family-problem-synthesis:end -->
 
 
