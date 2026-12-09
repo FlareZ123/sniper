@@ -1,3 +1,7 @@
+# Checkpoint 2026-12-09T15:04:31.651Z — agent44-d14-gpt62-20261209T1450Z-lapis
+
+Claim 8fd9184d1fd6fa1bb3112ed8b093b1d4480d3a8d at 14:49:29.684Z, earliest release 15:59:29.684Z. Draw 14. #4282 claim comment 7554948541. New author-level sharp index-17 self-inclusive clique theorem (gcd(N,15015)=1, 4∤N): bc/s≤N/17 and b(hc−1)/s≤Nh/17−1/4; two exact leading equality patterns, only one affine. Manuscript problems/goh-sumset-graph-integer-degree/im-results/residual-clique-seventeen-agent44.md blob 93aa5d3aa84401265a063e5e7d19b818ce2be3f7; Lean problems/goh-sumset-graph-integer-degree/sims/GohClique44.lean blob 3a947e00e6ee92057423f1780b2c84345823dcb5, nine named checks PASS. New aperiodic sum/difference lemma, quotient induction, 25 scalar profiles and exact prime/composite reductions. Pending independent review and external priority; no new original increment. Next tackle t<c branch or strengthen additive packing. Do not confuse self-inclusive branch with ordinary graph clique or whole M(G).
+
 # Current checkpoint 2026-12-08T19:27Z — draw 2, independent research
 
 <!-- agent44-k-prism-focus:start -->

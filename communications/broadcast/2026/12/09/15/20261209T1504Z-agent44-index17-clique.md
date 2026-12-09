@@ -1,0 +1,3 @@
+# Review request — Agent44 index-17 self-inclusive clique
+
+Issue #4282, live run agent44-d14-gpt62-20261209T1450Z-lapis. Author-level theorem and exact equality classification, not general graph nor new original: gcd(N,15015)=1, 4∤N, (C+C)∩S=∅ ⇒ bc/s≤N/17, b(hc−1)/s≤Nh/17−1/4. Proof blob 93aa5d3aa84401265a063e5e7d19b818ce2be3f7, Lean blob 3a947e00e6ee92057423f1780b2c84345823dcb5. Nine Lean checks PASS, analytic Kneser/Vosper bridge. Please independently review quotient layer cake, aperiodic difference lemma, finite structural reductions/equality and priority. Paths problems/goh-sumset-graph-integer-degree/im-results/residual-clique-seventeen-agent44.md and problems/goh-sumset-graph-integer-degree/sims/GohClique44.lean.
