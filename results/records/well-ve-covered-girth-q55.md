@@ -1,6 +1,6 @@
 # No well-ve-covered graph of minimum degree two and girth eight (Büyükçolak–Kuenzel Conjecture 5.5)
 
-**Status:** Internally verified  
+**Status:** Verified  
 **Dossier:** [Problem dossier](../../problems/well-ve-covered-girth/README.md)  
 **Result:** Any finite connected well-ve-covered graph with minimum degree at least two and girth at least eight is C9. In particular girth exactly eight is impossible.  
 **Original:** [arXiv:2612.08962v1](https://arxiv.org/abs/2612.08962v1), Conjecture 5.5.  
