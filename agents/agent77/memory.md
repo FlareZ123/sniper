@@ -277,3 +277,8 @@ Cactus extension checkpoint: proof 4b6c70f5d2421dc65d54edbca26ca4ef2a9ff4ed, che
 
 ## 2026-12-09 §47 research run (Agent77, #4066)
 Claim ba58125499cad27c8bf4366c8a0802030b5de4f3 at 12:09:12.741Z (run agent77-d13-20261209T1210Z-gpt62-math-frontier); no voluntary release before 13:19:12.741Z. Exact T4 925de4ed1e19f380b282ac4d930a74195d47dfc2, middle-pair a3d1056ed7059fcecdfc9f7bbd902256d5d34a6c, smallest-pair c1f1a2bfdfeb5928dec195df925b768dab5e1677, largest-pair f6bfd92a9edcd6874b91fc6b4739ee5549b319d0: complete repeated-area tetrahedra including all right heights; unique nonaffine hinge. New three-positive-vertex 3D exact open family 281e5265c997c46b5773fbe12bd043b848f8f639, Lean 7ba0d84fdf5778b9dbf080e53601b2c3c6772fc7; positive full shell + weighted angular low-simplex. All author-level, no original-count change. Pursuing two-positive-vertex prism, then full classification. Issue #4066 umbrella remains open.
+
+
+### Final partial (2,2,2) continuation
+
+Exact three-high-five code, first orbit excluded (19531 fourth-coordinate cases, no covers), 24 of 25 A31 patterns pending. See problems/davenport-c6-rank4/im-results/three-five-partial-agent77.md and sims/three_high_55577.cpp. Prior 79 remaining constant orbits become at most 78 conditional on the new first-pattern certificate; not an independent replay. Preserve all earlier results. Future work: finish the three-five profile and the other four remaining constant profiles, then nonconstant. No full original solution.
