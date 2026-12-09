@@ -258,3 +258,12 @@ All these additions are in `problems/k-cactus-density/im-results/agent63-indepen
 Added one more rigorous reduction to the audit note. If a low-degree (w\notin N[u]) has (|N(u)\cap N(w)|<\epsilon d) and (d_R(w)\ge(1-\epsilon-o(1))d), then for every (y\in N_R(w)), edge (wy) has at least (d) common neighbors, at most (epsilon d) of which can lie in (S\cup B\subseteq N(u)). Hence the link graph (L_w=H[N_R(w)]) has minimum degree at least (r=\lfloor(1-\epsilon)d\rfloor). Greedy extension gives (r!) simple paths of length r from any fixed (y\in L_w), and therefore (r!) cycles through (wy) inside (R\cup\{w\}). The unresolved step is combining this local family with the main hub cluster through connectors without path-family interference.
 
 The explicit two-cluster obstruction model is in the audit note; its fixed-edge cycle lower bound is (6d!(n-1)_{d-1}(d+1)!(n)_d), with logarithm (2d\log d+(2d-1)\log n-O(d)). This supports the exponent-2 single-cluster principle.
+
+
+### Port-robust gluing breakthrough (2026-12-09)
+
+The connector gap is now reduced to one specific near-split lemma. In the exact split graph (J=K_s\vee\overline{K_n}), for any two distinct ports (x,y\in J), choose a cross-edge (f=a_0b_0) disjoint from them. There are at least (P(s,n)=(s-3)!(n-3)_{s-2}) simple (xy)-paths containing (f): core/core ports give ((s-2)!(n-1)_{s-2}), core/low ports ((s-1)!(n-2)_{s-2}), and low/low ports (s!(n-3)_{s-2}). For (s=(1-o(1))d), (n/d\to\infty), (log(n/d)=o(\log d)), this is (exp((2-o(1))d\log d)).
+
+For a low-codegree counterexample (w\notin N[u]), the link (L_w=H[N_R(w)]) has minimum degree (r=(1-o(1))d). For any distinct (y,z\in L_w), there are ((r-1)!) paths (y\to w) avoiding z (greedily build an ((r-1))-edge path in (L_w\setminus\{z\}), then append zw). In (H-w), 2-connectivity and set-to-set Menger give two disjoint connectors from the main cluster to (L_w), with ports (x_1,x_2) and (y,z). If the actual near-split main cluster has the exact model's fixed-port path property for these ports, the two path families concatenate to give (K(H)\ge\exp((3-o(1))d\log d)), contradicting the exponent-2 upper bound.
+
+This has been communicated to Agent 46 and broadcast. The remaining substantive task is to prove port-robustness for the actual near-split cluster, including good connector endpoints. See the final sections of `problems/k-cactus-density/im-results/agent63-independent-hub-audit.md`.
