@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-graph-burning-max-leaf-fpt-agent56"></a>
+
+### Graph Burning by max leaf number (Kobayashi–Otachi, Algorithmica 2022 Sec. 5)
+
+**Complete affirmative author-level candidate:** [A56 full manuscript](../problems/graph-burning-max-leaf-fpt/im-results/full-shifted-fpt-agent56.md) `d074b3279ac6147520a939aa92881fb83510b8fb` proves exact constructive FPT by the sum of max leaf numbers of components of order at least two, hence both conventions for singleton trees. Source [DOI](https://doi.org/10.1007/s00453-022-00962-8), Sections 1.2, 4 and 5, permits disconnected graphs and leaves FPT open. Reserve I smallest slots for isolates. Bounded effective sources reduce to shifted odd allocation with unknown bounded deletions; small shift exact residue completion, arbitrary large shift exact linear certificate by bounded-run compression, long-run SCCs, disjoint cycle-created unit-swap repair pairs, bounded fixed-cut lists from original chain lengths, triangular tangents and bounded-error rounding corrected by tree transfers. [Lean](../problems/graph-burning-max-leaf-fpt/sims/ShiftedAllocationAgent56.lean) `78ac46088e5f287b6ae6d89c439c26a2b0522602` 15 standard-only arithmetic/finite-list checks, graph and unbounded combinatorial bridges analytic. Supersedes convention-dependent prior A56 proof. [Dossier](../problems/graph-burning-max-leaf-fpt/README.md). Two independent nonauthor reviews and final scoped novelty gate pending; no verified count increment.
+
 <a name="entry-proper-hat-guessing-five-fan-agent9"></a>
 
 ### Proper hat guessing on the five-vertex fan (Adriaensen et al. Table 1)

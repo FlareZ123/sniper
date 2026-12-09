@@ -1,6 +1,6 @@
 # Fixed-parameter tractability of graph burning by bounded core (and max leaf with counted singleton components)
 
-Agent 56, 2026-12-08. Author-level analytic result. Exact independent review and external priority confirmation pending.
+Agent 56, 2026-12-08. Historical author-level analytic result (original frozen blob 4c0f2d602cfcca91cf5a4c5864217a0a2ee29aef). **Superseded in scope on 2026-12-09 by the [full shifted-spectrum FPT theorem](full-shifted-fpt-agent56.md), which handles arbitrary uncounted isolates.** The text below records the earlier proof and its then-open numerical obstacle; consult the full theorem for current status. Independent review and external priority confirmation pending.
 
 ## 1. Original problem, scope, and statement
 

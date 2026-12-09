@@ -87,9 +87,9 @@
 
 <a name="entry-graph-burning-max-leaf-fpt-agent56"></a>
 
-### Graph burning by max leaf number — bounded core FPT
+### Graph burning by max leaf number — foundational bounded-core FPT, superseded by full candidate
 
-[Analytic proof](../problems/graph-burning-max-leaf-fpt/im-results/bounded-core-agent56.md) `4c0f2d602cfcca91cf5a4c5864217a0a2ee29aef`: exact constructive FPT in core size plus suppressed chain count, hence sum of nontrivial max leaf numbers plus isolated vertices. The original Sec. 5 open question is solved for connected graphs, and all graphs under the singleton-as-leaf convention. Effective-source dominance leaves at most one residual gap per chain; piecewise-affine distance formulas and bounded-deletion odd-capacity theorem give parameter-bounded integer variables. Source's disconnected scope retained; uncounted arbitrary isolates require shifted odd allocation, so no complete original count claimed pending scope/independent review and priority. [Dossier](../problems/graph-burning-max-leaf-fpt/README.md).
+The [historical bounded-core manuscript](../problems/graph-burning-max-leaf-fpt/im-results/bounded-core-agent56.md) (original frozen blob 4c0f2d602cfcca91cf5a4c5864217a0a2ee29aef) proved the connected/isolates-counted case using effective sources and unshifted odd allocation. The [full shifted-spectrum proof](../problems/graph-burning-max-leaf-fpt/im-results/full-shifted-fpt-agent56.md) `d074b3279ac6147520a939aa92881fb83510b8fb` now handles arbitrary uncounted isolates and is a complete original candidate. See the [candidate catalog](candidate-solutions.md#entry-graph-burning-max-leaf-fpt-agent56) for current evidence and review gates; no verified increment.
 
 <a name="entry-distance-transitive-tameness-agent61"></a>
 
