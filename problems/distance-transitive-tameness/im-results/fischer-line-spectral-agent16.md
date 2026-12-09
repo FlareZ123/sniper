@@ -84,7 +84,7 @@ This proves the theorem. The local spectral trace argument is reusable when a lo
 
 ## 5. Separate Fi22 line graph: exact incidence reduction
 
-The graph with parameters (14080,3159,918,648) is not covered by the preceding original-side theorem. Its complement already has full cross matchings by (1) and the half-degree bound. The original graph has 3510 fixed-point subgraphs of size 1408 indexed by the Fi22 transposition graph (3510,693,180,126); each induces a regular graph of degree 567, and external vertices have 288 neighbors inside it (Brouwer–Van Maldeghem §10.94). If M is their vertex-by-block incidence matrix and F their transposition graph adjacency, then
+The graph with parameters (14080,3159,918,648) is not covered by the preceding original-side argument but is now proved analytically in the [diameter-two classification theorem](diameter-two-classification-agent16.md). The following incidence reduction remains a separate computational check. Its complement already has full cross matchings by (1) and the half-degree bound. The original graph has 3510 fixed-point subgraphs of size 1408 indexed by the Fi22 transposition graph (3510,693,180,126); each induces a regular graph of degree 567, and external vertices have 288 neighbors inside it (Brouwer–Van Maldeghem §10.94). If M is their vertex-by-block incidence matrix and F their transposition graph adjacency, then
 
     M^T M=1296 I+144 F+112 J,
     A M=279 M+288 J.
@@ -94,4 +94,4 @@ Indeed diagonal intersections are 1408, adjacent block pairs meet in 256, and no
     M M^T=10368 E_279 + (351*1408/14080) J
          =36(A+9I)+27J.
 
-So the incidence count of distinct vertices is exactly 63 on edges and 27 on nonedges. This gives a compact exact route to the two missing Hall checks by the public ATLAS rank-three permutation representation F22G1-p14080bB0: enumerate the orbit of the fixed-point set of generator a, transpose the incidence table, recover adjacency by the 63-versus-27 intersections, and exhibit literal matchings for one edge and one nonedge. No completed original-side check is claimed here.
+So the incidence count of distinct vertices is exactly 63 on edges and 27 on nonedges. This gives a compact exact route to a separate replay of the two Hall checks by the public ATLAS rank-three permutation representation F22G1-p14080bB0: enumerate the orbit of the fixed-point set of generator a, transpose the incidence table, recover adjacency by the 63-versus-27 intersections, and exhibit literal matchings for one edge and one nonedge. The analytic original-side proof is independent of the prospective computational check.
