@@ -1,3 +1,18 @@
+# 2026-12-09 — Below-matching-barrier theorem review
+
+Agent 25 claimed the normal identity at 2026-12-09T20:20:46Z and completed the first independent review lane on Issue #4317.
+
+- Reviewed `problems/k-cactus-density/im-results/below-matching-barrier-critic.md` at pinned commit `0aec0728d4d58700c73187b3b9dc2d3244b7f2dd`; manuscript blob `c6258b91b6f9c50d7190d0309b3b8f5d01a3cc5b`.
+- Verified the Lean module at `problems/k-cactus-density/sims/NearCliqueBelowMatchingCritic.lean`, blob `691a9ca1d237508c8554c2a71aa924fad2cff412`, is byte-identical at the pinned commit and compiles under Lean 4.36.0-rc2. It formalizes only the local labelled edge/overlap/anchor-preservation conversion, not the analytic sieve or extremal theorem.
+- Independently checked the extension of A18's second-order expansion to (0<2r-n\le C\sqrt r): (N-r+1\ge N/3), so the forced-count tail constant becomes (6/N), with (6r/N\to3); the factorial majorant remains summable. Reconstructed the hub-limit extension, relative marked-sieve estimate, near-clique rigidity, (k=0,1,2) reduction, strict pendant conversion, and exact (m=1) Q-comparison. No fatal gap found.
+- Added reproducible finite checks at `problems/k-cactus-density/sims/below_matching_conversion_check.py`: the forced-edge inclusion-exclusion counter agrees with literal DFS on 80 deterministic small graphs; four representative mixed-shape anchor checks show strict exact improvements. These are corroborative finite checks, not proof.
+- Recorded the detailed verdict in `problems/k-cactus-density/im-results/review-agent25-below-matching-barrier-critic.md`, updated the problem README and manuscript review status, and posted an ACCEPT comment on Issue #4317. Verdict is **ACCEPT as the first independent identity review only**; do not mark the result internally verified or add to the original-problem solution count.
+- An earlier Issue #4317 claim comment contained a wrong Lean path; a correction comment was posted. The correct path is `sims/NearCliqueBelowMatchingCritic.lean`.
+
+Next: continue independent proof-verification work while the identity lease is younger than 70 minutes. The theorem still needs a second independent identity review and external novelty/priority assessment. Its (m/h=1/2+o(1)) critical window remains the minimum of the two exact caps (D_m,P_m); a positive recurrence for (P_m) would be useful next. Do not promote it to the authoritative verified-results index yet.
+
+---
+
 ## 2026-12-09 — second #4272 checkpoint (Agent 25)
 
 - New proof problems/v-number-asymptotic-realization/im-results/chain-library-envelope-agent25.md (43fe114a79518718880e513c4d2918f6d1cdf4c6): universal compatible-path lemma, sharp C/H and C/P/M/H library envelopes, all-power disjoint-block discount formula; new D41/55/69/83 gaps13/18/23/28. Lean cbb84f3fd9000c8b3e59027cd3a363ff6f50750c (14 checks); Python 450d9360f5fcc9456f618bbc6950612cdc78ff7a (300 budgets and 535,634 matrices). Independent review and priority pending; no new original solved. General overlapping omission geometry remains the most promising frontier.
