@@ -15,6 +15,8 @@ hence the candidate area
 A_0-\frac{7783}{10000000}\approx0.4175456017791438.
 \]
 
+The roof-level facts themselves are straightforward: since (U_L) and (U_R) are concave majorants of the same (f), their pointwise minimum (W) is again concave and remains above (f); it is invariant under (x\mapsto1-x). The two shaved intervals are disjoint because (2\alpha<1), so its roof integral is exactly (A_0-2((H-h)\alpha/2)=A_0-7783/10000000). Thus the unresolved issue is the universal-cover implication, not concavity, majorization, or the area calculation.
+
 There is a plausible route: the checker already forms all 35 lines (base roof plus both new reflected lines), and the certified domains are \(u\le\alpha\) and \(p\ge1/2\). The complementary region appears to have both relevant endpoint coordinates outside the shaved intervals, where the base roof applies; the ordered-pair symmetry may also transfer \(v\le\alpha\) to \(u\le\alpha\).
 
 However, the A109 manuscript deliberately claims only the one-end roof and says that the reflected roof is included as an auxiliary pair-test minimum. It is not yet established that the four-witness reduction's hypotheses apply to \(W\) as a single candidate roof, or that the pair inequality is sufficient in precisely this setting. The doubled area figure is therefore only a hypothesis.
