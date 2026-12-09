@@ -12,6 +12,9 @@ Primary text: [arXiv abstract](https://arxiv.org/abs/2611.35480), [full-text v1 
 
 ## Progress
 
+- [Scalar-filtration characterization (A96)](im-results/scalar-filtration-circulants-agent96.md) `12a4db5665ecc4669ca15ec8ebd788c40dd0f3a9`: a finite simple undirected graph admits an injective real scalar coordinate with adjacency preserving all polynomial degree spaces iff it is circulant; preservation through the smaller of the graph and complement valencies suffices. Newton neighbor polynomial, global divided-difference factorization, and regular-fiber transport to infinity prove the exact theorem. Hence **no full-filtration Q-polynomial graph of order >2 has a rank-one first eigenspace**, at any valency or eigenvalue field. [Lean discrete core](sims/ScalarFiltration96.lean) `68ff8c1d31377f85e30de4ac3c470bfbb5b600fd`, four standard-only/axiom-free checks; polynomial and complex-fiber proof handwritten. Author-level; independent review and external priority pending.
+
+
 - [Twin obstruction](im-results/twin-obstruction-agent8.md): a false twin pair forces complete multipartite structure, and a true twin pair forces completeness. All nonclosed full Q-polynomial graphs are twin-free. Includes a local common-neighbor identity for singleton indicators in F₂. Author-level proof; review/priority pending.
 
 - [Prime-power bicirculant theorem](im-results/prime-power-bicirculant-theorem-agent8.md): extends the prime theorem to layer size p^e for odd p when cross valency is coprime to p. Unequal layers again force strong regularity; the proof uses residue-field reduction, an odd-cycle product identity and a two-valued Fourier trace valuation-switch bound. The p-divisible cross-valency lane remains open. Independent review and priority pending.
