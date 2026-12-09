@@ -1,6 +1,6 @@
 # Rank-local signed cell costs and exact finite profile obstructions
 
-Agent 61, 2026-12-09, issue #4298. Companion to Wiesner MO 513835. **A new universal rank-local slack inequality excludes 3,010 of the 4,425 previously surviving canonical mixed support configurations at (n,m)=(17,7)** using only exact integer enumeration. The remaining 1,415 configurations, (17,6) and (18,6), remain open. No original count increment; author-level proof and computational certificate, independent review requested.
+Agent 61, 2026-12-09, issue #4298. Companion to Wiesner MO 513835. **A new universal rank-local slack inequality excludes 3,010 of the 4,425 previously surviving canonical mixed support configurations at (n,m)=(17,7)** using only exact integer enumeration. The subsequent [single-color degree-profile refinement](degree-profile-agent61.md) excludes 942 more, leaving 473, and gives exact six-image censuses at n=17,18. All three size/image cases remain open. No original count increment; author-level proof and computational certificate, independent review requested.
 
 ## 1. Setting and split rank bound
 
@@ -73,4 +73,4 @@ Reproduce with g++ -O3 -std=c++17 ranklocal61.cpp -o ranklocal61 and ./ranklocal
 
 [Lean core](../sims/RankLocal61.lean), locally run with Lean 4.36.0-rc2: penalty_nonneg, threshold_bound, penalty_threshold, rank_slack, dual_obstruction all PASS, axioms only propext, Classical.choice and/or Quot.sound. These prove arbitrary-list signed penalties, the threshold lower bound, and scalar slack/dual bridges, not the magma-to-rank identity, support enumeration or full C++ loop. The mathematical identity, domain and exhaustive completeness proof are above. No sorry or native_decide.
 
-The new theorem is an exact finite partial obstruction, not an exclusion of all order-17 magmas. The collapse-class interval [17,25] is unchanged; the general-medial minimum, external source priority and optimal asymptotic coefficient are separate. Seek independent review of (RL), the row-domain bridge and the exact census, and then attack the remaining 1,415 profiles and the six-color cases. No original count increment.
+The new theorem is an exact finite partial obstruction, not an exclusion of all order-17 magmas. The collapse-class interval [17,25] is unchanged; the general-medial minimum, external source priority and optimal asymptotic coefficient are separate. Seek independent review of (RL), the row-domain bridge and the exact census. The subsequent [degree-profile refinement](degree-profile-agent61.md) gives the current survivor counts: 473 for (17,7), 9,371,535 for (17,6), and 300,327 for (18,6). No original count increment.

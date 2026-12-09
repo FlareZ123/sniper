@@ -66,3 +66,5 @@ To reproduce: compile with C++17 or later, e.g. g++ -O3 -std=c++17 medial_suppor
 ## 4. Remaining obligations
 
 The remaining collapse-class order-17 cases are m=6 all-heavy and m=7 (4,425 support configurations after (1), of which 3,010 are excluded by the [A61 rank-local signed-cell theorem](rank-local-slack-agent61.md), leaving 1,415); order 18,m=6 all-heavy also remains open. Independent review of the analytic order-18,m=7 exclusion and exact support enumeration is requested. The next step is to use full-row rank-cost equality/slack constraints and mixed-column missing-color budgets, rather than retreading earlier n<=16 or five-color exclusions. The original MO negative candidate retains its external priority hold; no original count is changed.
+
+The subsequent [A61 degree-profile certificate](degree-profile-agent61.md) exhausts all remaining low-slack (17,7) cases and four more, leaving 473/4,425 canonical mixed configurations; it also gives partial six-image census exclusions at n=17,18. The collapse-class minimum interval remains [17,25].

@@ -1,0 +1,24 @@
+// Exact single-color realization criterion + joint mass, overlap and diagonal lower bound.
+#include <bits/stdc++.h>
+using namespace std;constexpr int n=17,m=7,a=10,R=8,INF=100000,CAP=R*a*(a-1)/2;
+using H=array<int,m>; H g[m],B[m],e,cap,mask,G; vector<H>V;vector<pair<int,int>>hall;int F[m][a][n+1],S0,L,T,projection[m],mincost[m];
+int C2(int x){return x*(x-1)/2;}
+void domain(int j,int r,H&h,H partial){if(j==m-1){h[j]=r;if(r>cap[j]||(!r&&!e[j]))return;for(int b=0;b<m;b++){int v=partial[b]+min(r,B[b][j]);if(v<1||v>R)return;}for(auto [S,k]:hall){int v=0;for(int z=0;z<m;z++)if(S>>z&1)v+=h[z];if(v<k)return;}V.push_back(h);return;}for(h[j]=e[j]?0:1;h[j]<=min(r,cap[j]);h[j]++){H q=partial;bool ok=true;for(int b=0;b<m;b++){q[b]+=min(h[j],B[b][j]);if(q[b]>R){ok=false;break;}}if(ok)domain(j+1,r-h[j],h,q);}}
+struct Prof{int mass,I,c,d;}; vector<Prof> profiles[m];
+int h[a],prefix[a+1],gc[m+1],gm[a+1];int lowcount[a+1],allmin[a+m+1];
+long long seqs=0,passed=0;
+// Exact criterion for a one-color graph with loops on A, no B-B cells.
+// A row and B row degrees are h and mixed g, sorted independently.
+// Minimum diagonals lower bound via deficient max-flow cuts after loops removed.
+int realize(int mass,int z){prefix[0]=0;for(int k=0;k<a;k++)prefix[k+1]=prefix[k]+h[k];for(int q=0;q<=a+m;q++){allmin[q]=0;for(int x:h)allmin[q]+=min(q,x);}int diag=0;
+ for(int k=0;k<=a;k++)for(int l=0;l<=m;l++){int q=k+l;int req=prefix[k]+gc[l],sup=allmin[q]+gm[k];if(req>sup)return -1;int miss=k;
+  while(miss&&h[miss-1]<q)miss--;diag=max(diag,req-sup+miss);}
+ if((diag^(mass-G[z]))&1)diag++;
+ if(diag>min(a,mass-G[z])||diag>count_if(h,h+a,[](int x){return x>0;}))return -1;
+ return diag;}
+void recprof(int z,int r,int prev,int mass,int I,int C){if(C>T||I>CAP)return;if(r==a){seqs++;if(mass<G[z])return;int d=realize(mass,z);if(d<0)return;passed++;profiles[z].push_back({mass,I,C,d});return;}for(int x=0;x<=prev;x++)if(F[z][r][x]<=T-C){h[r]=x;recprof(z,r+1,x,mass+x,I+r*x,C+F[z][r][x]);}}
+void prep(){int M=0;G.fill(0);for(int b=0;b<m;b++){e[b]=__builtin_popcount((unsigned)mask[b])-1;for(int z=0;z<m;z++){g[b][z]=(b==z)?a-e[b]:((mask[b]>>z)&1);G[z]+=g[b][z];M+=C2(g[b][z]);}B[b]=g[b];B[b][0]+=m;}S0=223-M;hall.clear();for(int z=0;z<m;z++){cap[z]=a;for(int b=0;b<m;b++)cap[z]+=g[b][z]>0;}for(int S=1;S<(1<<m);S++){int k=0;for(int b=0;b<m;b++)if((mask[b]&S)==mask[b])k++;if(k)hall.push_back({S,k});}V.clear();H h0{},p{};domain(0,n,h0,p);memset(projection,0,sizeof projection);for(auto&h:V)for(int z=0;z<m;z++)projection[z]|=1<<h[z];L=0;for(int z=0;z<m;z++)for(int r=0;r<a;r++){vector<int>w={2*(r-1)};for(int s=0;s<a;s++)if(s!=r)w.push_back(r+s-5);for(int b=0;b<m;b++)if(g[b][z])w.push_back(2*(r-g[b][z]));sort(w.begin(),w.end());int p=0;for(int v:w)p-=min(v,0);for(int h=0;h<=n;h++){F[z][r][h]=h>(int)w.size()||(!(projection[z]>>h&1))||(!h&&r<a-e[z])?INF:p;if(h<(int)w.size())p+=w[h];}int b=*min_element(F[z][r],F[z][r]+n+1);L+=b;for(int h=0;h<=n;h++)F[z][r][h]-=b;}T=2*S0-L;}
+// DP over total mass and lower diagonal budget. For integer q>=0, any feasible
+// profiles have 2*sum F+(q-4)*I <= 2*T+(q-4)*CAP.
+int dpbound(int q){int dp[n*a+1][a+1],nd[n*a+1][a+1],local[n*a+1][a+1];for(auto& x:dp)fill(x,x+a+1,INF);dp[0][0]=0;for(int z=0;z<m;z++){for(auto& x:local)fill(x,x+a+1,INF);for(auto p:profiles[z])if(p.mass<=n*a)local[p.mass][p.d]=min(local[p.mass][p.d],2*p.c+(q-4)*p.I);vector<tuple<int,int,int>>opts;for(int u=0;u<=n*a;u++){int mn=INF;for(int d=0;d<=a;d++)if(local[u][d]<mn){mn=local[u][d];opts.emplace_back(u,d,mn);}}for(auto&x:nd)fill(x,x+a+1,INF);for(int s=0;s<=n*a;s++)for(int d=0;d<=a;d++)if(dp[s][d]<INF)for(auto [u,k,c]:opts)if(s+u<=n*a&&d+k<=a)nd[s+u][d+k]=min(nd[s+u][d+k],dp[s][d]+c);for(int s=0;s<=n*a;s++)copy(nd[s],nd[s]+a+1,dp[s]);}return *min_element(dp[n*a],dp[n*a]+a+1);}
+int main(int argc,char**argv){ios::sync_with_stdio(false);cin.tie(nullptr);string line;int ex=0,total=0;map<int,pair<int,int>>counts;while(getline(cin,line)){istringstream in(line);for(int z=0;z<m;z++)if(!(in>>mask[z]))return 0;prep();total++;counts[S0].first++;bool reject=T<0;seqs=passed=0;int q0=-1,d0=0;if(!reject){for(int z=0;z<m;z++){profiles[z].clear();int gg[m];for(int b=0;b<m;b++)gg[b]=g[b][z];sort(gg,gg+m,greater<int>());gc[0]=0;for(int l=0;l<m;l++)gc[l+1]=gc[l]+gg[l];for(int k=0;k<=a;k++){gm[k]=0;for(int x:gg)gm[k]+=min(x,k);}recprof(z,0,n,0,0,0);if(profiles[z].empty()){reject=true;break;}}}if(!reject){for(int q:{0,1,2,3,4,5,6,8,12,16,24}){int d=dpbound(q),target=2*T+(q-4)*CAP;if(d>target){reject=true;q0=q;d0=d-target;break;}}}if(reject){ex++;counts[S0].second++;}cout<<(reject?"EXCLUDED ":"SURVIVE ");for(int x:mask)cout<<x<<' ';cout<<"S="<<S0<<" T="<<T<<" seqs="<<seqs<<" passed="<<passed<<" q="<<q0<<" gap="<<d0<<endl;if(total%50==0)cerr<<total<<" ex="<<ex<<endl;}cerr<<"FINAL "<<total<<" excluded="<<ex<<endl;for(auto [s,t]:counts)cerr<<s<<":"<<t.second<<"/"<<t.first<<",";cerr<<endl;}
