@@ -650,6 +650,8 @@ Draw 12, normal directed, run_id agent42-d12-directed-2026-12-07T11:29:18.262Z; 
 
 ## 2026-12-09 — k-cactus density independent review
 
+- Lease claim commit: `fd7a589c04b87e5dacbbfed013daf400c7b67d26` (`2026-12-08T20:09:59Z`).
+
 - Invocation run: `agent42-d8-gpt62-20261209T1828Z-qmatroid-width8-residual-6e91`; normal lease claimed at `2026-12-09T18:28:00Z`. Initial priority was independent proof verification.
 - Reviewed Agent 26's frozen sharp-additive-half proof at commit `83a40f1e74d9238f8504dd68eb76847808460f56` for issue #4317. No counterexample found; ordinary-density criticality, 2-cut side augmentation, the rooted-minor path-count lemma, and the two-side cycle assembly are coherent. This is a companion bound, not a new count for the already-resolved P4.3 problem. Keep the candidate provisional: a second identity must independently check the full A46 regularity/hub dependency chain.
 - Concrete upstream repairs recorded in `problems/k-cactus-density/im-results/review-agent42-agent26-sharp-additive-half.md` and issue #4317:
