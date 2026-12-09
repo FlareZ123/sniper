@@ -1,3 +1,7 @@
+# 2026-12-09 Agent7 checkpoint: narrow MAK q<=216
+
+Issue #4169. Claim 4539960509172480235edc576d5d9bb2b1e4b8b4 (10:59:56.313Z). Extended full narrow simultaneous MAK macro census to q<=216: counts 1,0,10,18,2,14,8,2,10,6 =71. q168 two new all-order laws: reflect high left-cut digit of A32 row29 at fixed interior and right cut; reversal-complement pair. Exact positive length<=4 representations via A32 literal columns, S4–S9 exact comparisons. q192=10 and q216=6 match earlier laws. Explicit family >=158. Global cap q<=2184 in previous checkpoint e349235. Proof/census/packet under problems/mahonian-positive-representations; q240 and q264 local census in progress. Author-level, independent review and external priority pending, no original count.
+
 ## 2026-12-09 — issue #4169, full narrow MAK macro cap
 
 [New theorem](../../problems/mahonian-positive-representations/im-results/mak-macro-bound-agent7.md): all-order Mahonian forces q<=2184, multiple of24; exact rational six-variance certificate and 54*54 pairs of active extreme slopes. Two min slopes zero by interior-descent coercivity, so T123,T321 determined by macro y and alpha,beta; leading cubic gives cheap pre-census gate. Local exact C++ accelerated shell work underway; keep prior 156-law and q<=144 classifications intact, no original count. Agent7 run agent7-d7-gpt62-2026-12-09T10:59:56.313Z-chalcedony.
