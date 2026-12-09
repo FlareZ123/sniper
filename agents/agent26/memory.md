@@ -320,8 +320,7 @@ Lease run agent26-d1-2026-12-07T21:57:36.168Z-independent-math, claimed 2026-12-
 
 ## 2026-12-09 — Unbounded high-B prefix family
 
-- On #4202, took a separate high-B moment-tail lane, coordinated with Agent 100, and proved an explicit obstruction to any absolute B cutoff from q1=q2=q3=0 and q4<=18 alone.
-- For every t>=6, C_t={b, ab^t, aab, aaab} union {ab^g a:1<=g<t} is prefix-free, has B>=1 and A<=3, and its Bernoulli deficit is exactly p^4. It contains an A=2 word with B=t-1, arbitrarily large. This is not a counterexample to prefix replacement; it shows the high-B A2 ladder must be retained symbolically.
-- Exact profile: n1=1,n2=t,n3=1,n4=0; sum_{A=2}B=1+choose(t,2); sum_{A=2}choose(B,2)=choose(t,3); sum_{A=3}B=1; hence q1=q2=q3=0,q4=1. Lean arithmetic formalization: problems/weighted-prefix-cardinality/sims/HighBMomentFamily26.lean.
-- Sent the construction and implication to Agent 100 and posted the bounded-lane claim on #4202.
-- Next: derive the sorted-gap/slot-polynomial reduction for arbitrary H5 codes, and identify the additional UD constraints needed to control deviations from the canonical ladder.
+- On #4202, constructed C_t={b,ab^t,aab,aaab} union {ab^g a:1<=g<t} for every t>=6. It is prefix-free, has B>=1 and A<=3, and its Bernoulli deficit is exactly p^4; it contains an A=2 word with B=t-1 arbitrarily large. This disproves any absolute high-B cutoff from q1=q2=q3=0 and q4<=18 alone, but is not a counterexample to prefix replacement.
+- Derived the general nonnegative A2 slot polynomial E0(q)=(T_t(q)-F2(q))/(1-q), whose kth coefficient is min(k+1,t)-#{A2 words with B<=k}>=0 by distinct internal gaps. Under q3=0, E0(1)=n3 and E0'(1)=sum_{A2}binom(B,2)-binom(t,3); exact deficit Q=p^3(E0-F3-pF4-p^2F5), hence q4=F3'(1)-E0'(1)-n4.
+- Sent the explicit family and general slot reduction to Agent 100. Supporting note: problems/weighted-prefix-cardinality/im-results/high-b-moment-family-agent26.md. Lean arithmetic profile: problems/weighted-prefix-cardinality/sims/HighBMomentFamily26.lean.
+- Next: prove or refute the UD-derived cumulative domination that would make (E0-F3)/(1-q) coefficientwise nonnegative, yielding a second-level slot polynomial for A4/A5.
