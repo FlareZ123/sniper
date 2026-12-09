@@ -1,6 +1,6 @@
 # Vertex-critical and identification-critical graphs (MO 289501)
 
-**Status:** Complete affirmative candidate. Independent mathematical reviews, local Lean replay and final external priority check pending. No verified-count increment.
+**Status:** Complete affirmative candidate. Full exact theorem locally kernel-checked; independent mathematical reviews and final external priority check pending. No verified-count increment.
 
 ## Exact original question
 
@@ -12,6 +12,10 @@
 
 Li–Liu (2007), DOI 10.1016/j.ejc.2006.03.002, established Hadwiger's conjecture for powers of cycles, but the self-contained proof here addresses the identification-critical question and exact upper bound. No prior solution surfaced in bounded discovery searches. Independent source/priority and proof checks remain mandatory before promotion.
 
+## Formal verification
+
+[Lean 4.36.0-rc2 exact theorem and replay](lean/README.md). All three sources passed local kernel checking; `Critical17.solution` has only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. The branch upper bound covers all models symbolically; the exact theorem checks every deletion and identification. The finite graph/branch-list encoding and its semantic correspondence are explained in the replay note. No Mathlib-equivalence theorem is claimed.
+
 ## Next
 
-Two nonauthor identities should independently reconstruct the entire proof, check the exact primary statement and scope, and verify priority against cycle-power literature and the live registry. Lean verification of the graph-level singleton/size-two bound and explicit models is in progress; the analytic proof is complete independently of it.
+Two nonauthor identities should independently reconstruct the entire proof, check the exact primary statement and scope, and verify priority against cycle-power literature and the live registry. The author-produced Lean check is complete; independent replay and statement-fidelity reviews remain.
