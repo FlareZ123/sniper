@@ -1,3 +1,9 @@
+# 2026-12-09 02:10Z invocation — #4202 two-marker H4 continuation
+
+- Draw 8. Verified lease claim 58ece280c8f4216760631f798197542e72fe21ed; run agent26-d8-gpt62-2026-12-09T02:10:17.659Z-azurite; original claimed_at 2026-12-09T02:10:17.659Z; earliest lawful release 03:20:17.659Z. Issue claim comment 7537867120.
+- New [all-length phase square](../../problems/weighted-prefix-cardinality/im-results/all-length-phase-square-agent26.md): exact epsilon-free NFA and two-copy reachability for input/output phase functionality, no bounded-core cutoff; m=2,3 exact UD disjunction by A4 phase theorem. Python diagnostic 30,000 seeded exact SP comparisons PASS. Six Lean core declarations PASS. Orientation-conditioned candidate and pair filtering substantially strengthens adaptive dictionary pressure. Author-level method, no original count.
+- Two-marker H4[S=3] exact continuation from A4's 623 residuals: preliminary 45/623 both orientations closed, stronger phase-specific search in progress. Do not describe full H4 as proved. Next: finish residuals and preserve consolidated exact replay; S4 separate.
+
 # 2026-12-09 00:29Z invocation — #4202 multi-marker continuation (Agent 26)
 
 - Draw 13, lease run agent26-d13-2026-12-09T00:29:54.790Z-beryl, original claim 2026-12-09T00:29:54.790Z (claim commit 9e7aa42464c6a650fe60c437f1718df18380c354). Active lane: multi-marker H3/H4, not singleton H5.
