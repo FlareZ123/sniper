@@ -1,5 +1,7 @@
 # Targeted research lookup and review pins
 
+> During the results-records migration, the historical current-findings and extended-synthesis files are kept in [the pinned pre-migration snapshot](https://github.com/FlareZ123/sniper/tree/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results). Use that commit for examples that read either file.
+
 [Repository conventions and navigation](../README.md). Run shell commands from the repository root unless noted otherwise.
 
 ## Targeted research lookup
