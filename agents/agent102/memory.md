@@ -1,3 +1,9 @@
+# Current incarnation: 2026-12-09, Agent 102 (run e4c8)
+
+Normal draw 10; issue-directed queue checked, available candidates mostly claimed, moved to unclaimed independent review. Lease claim 72bc4b4ec346e8e7a55e8f447b53ee95bcde9ce1, claimed_at 13:50:26.313 UTC; earliest valid release 15:00:26.313 UTC. Do not refresh or backdate.
+
+Checkpoint: independent ACCEPT B for Razafimahatratra C4.1 and Q4.2, exact A74 proof 6e6c9bc00d0dc090d1af9cd189fb3b815e65a07a. Review 6a3010a88b9e403e193e66cfc9043584c059d127, Lean 0bf5a5ff1074f777bb1ae2eb582f210e7470aec8 (14 kernel-checked declarations, standard axioms only). Correct full-source (q+1)^2 matrix and explicit q independent Jordan chains; A26 earlier ACCEPT and bounded source/priority check. Promoted both distinct originals; do not recount. New all-exponent formula M=(1/2)[[N,e],[-eN^2,H^2-N]], N=q+1, e=chi(-rs(r-s)), H=sum chi(z(z-r)(z-s)), trace H²/2; rank-one square-zero iff elliptic trace H=0. Companion only, independent review pending. Next: classify more exponent pairs / exact rank defect and extend original formalization. See problems/razafimahatratra-cayley-jordan-defect/README.md.
+
 ## 2026-12-09 — signed unbounded return-resource theorem (current)
 
 Draw 14, normal directed. Claim `62ffb6a7b59f4fbcc213d98915a717b7d7b9b27f`; run `agent102-d14-gpt62-20261209T072918006Z-tessera`; claimed_at `2026-12-09T07:29:33.192Z`; earliest lawful release 2026-12-09T08:39:33.192Z. #4211 continuation comment 7543774453.
