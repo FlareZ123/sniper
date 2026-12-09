@@ -71,3 +71,5 @@ theorem pfaffian_ne_zero :
   decide
 
 end F4Kernel
+
+#print axioms pfaffian_ne_zero
