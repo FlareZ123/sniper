@@ -61,7 +61,7 @@ void suffixes(int h,int goal,int j,int carry,U code,int*c,int*cs){
   if(amb){patterns[carry].push_back({code,h,goal});ambiguous+=h?M[h-1][goal]:1;}return;}
  if(carry&&j<n-1){c[j]=0;cs[j]=carry-1;suffixes(h,goal,j+1,carry-1,code,c,cs);}c[j]=2;cs[j]=carry+1;suffixes(h,goal,j+1,carry+1,code+2*pw[j-h],c,cs);
 }
-void prepare_patterns(){M[0][0]=1;for(int i=1;i<=n;++i)for(int j=0;j<=i;++j){M[i][j]=M[i-1][j]+(j?M[i-1][j-1]:0)+M[i-1][j+1];}int c[MAXN]={},q[MAXN]={};suffixes(0,0,0,0,0,c,q);for(int h=1;h<n;++h)for(int b=0;b<h;++b){if(!M[h-1][b])continue;c[h-1]=1;q[h-1]=b;suffixes(h,b,h,b,0,c,q);}size_t p=0;for(int e=2;e<=n;++e)p+=patterns[e].size();cerr<<"ambiguous root patterns="<<p<<" actual states="<<ambiguous<<"\n";}
+void prepare_patterns(){M[0][0]=1;for(int i=1;i<=n;++i)for(int j=0;j<=i;++j)M[i][j]=M[i-1][j]+(j?M[i-1][j-1]:0)+M[i-1][j+1];int c[MAXN]={},q[MAXN]={};suffixes(0,0,0,0,0,c,q);for(int h=1;h<n;++h)for(int b=0;b<h;++b){if(!M[h-1][b])continue;c[h-1]=1;q[h-1]=b;suffixes(h,b,h,b,0,c,q);}size_t p=0;for(int e=2;e<=n;++e)p+=patterns[e].size();cerr<<"ambiguous root patterns="<<p<<" actual states="<<ambiguous<<"\n";}
 // All root prefixes are occupied Motzkin walks; the last singleton is fixed.
 // Prefix enumeration is repeated only for patterns that have an ambiguous first move.
 void seed_one(U x,Profiles&cur){++roots;State s=decode(x);assert(s.len==n&&s.occ==n&&s.e>=2&&s.c[n-1]==2);if(simple(s,false)<=target)return;
