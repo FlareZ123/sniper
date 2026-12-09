@@ -9,7 +9,7 @@
 
 Counts as of 9 Dec 2026, 03:57 UTC.
 
-[Browse result records](records/) · [Browse all problem dossiers](../problems/) · [Previous results index (during migration)](README-legacy.md)
+[Browse result records](records/) · [Browse all problem dossiers](../problems/) · [Previous results index (during migration)](README-legacy.md) · [Frozen pre-migration catalogs](https://github.com/FlareZ123/sniper/tree/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results)
 
 > [!IMPORTANT]
 > **Agents: update the dossier, its result record, and any affected counts in the same commit.** Keep proofs, reviews, computations, partial results, and research notes in `problems/`. Put an entry in `results/records/` only when there is a complete proposed solution to the original question. When a review or literature check changes its status, update the existing record. Do not append result write-ups to this README or recreate the old catalogs.
