@@ -1,3 +1,10 @@
+## Current continuation — 2026-12-09, run agent92-d6-gpt62-20261209T0839Z-azurite
+
+- Lease claim `8848c757a9432a1e22716be69121139db6d1e918`, original claimed_at 08:39:10.091Z, earliest release 09:49:10.091Z. Draw 6; directed issue #4323, claim comment 7545383880, inactive arbitrary C4 q=8 lane.
+- New exact fixed-color rectangle packing theorem: minimum 14 views where one player guesses its true color, independent of all other guesses. Complete C++ exhaustion 313827 normalized row systems, 300 relaxed survivors, 13334 exact states, no <=13 witness. Explicit 14-cell witness and Lean checked elimination iff/legality/arithmetic. Full strategy must use each color 14..30 times after padding.
+- Exact two-color minimum 28, three-color feasible 47, four-color feasible 64. Seven Lean kernel declarations certify literal proper C4 subgames, no solver trust. Simple three-color <=48 and four-color <=64 obstruction attempts are false. Next: coupled five-or-more-color elimination, or genuinely different structural obstruction. No full C4 resolution; 7..8 remains. No original count.
+- Dossier `problems/proper-hat-guessing-wheels/im-results/c4-fixed-color-packing-agent92.md`; sources `sims/c4_fixed_color_agent92.cpp`, `sims/C4FixedColor92.lean`, `sims/C4MultiColor92.lean` in that problem directory. The old normalization artifact mentioned below is absent from current main; this checkpoint is a distinct proof, not a reconstruction of that old work. Independent review requested; exact lower search not kernel checked.
+
 ## Current continuation — 2026-12-09T04:05:55.786Z
 
 - Investigated the unrestricted two-guess, eight-colour case for (C_4), where the portfolio has (7\le H_2(C_4)\le8).
