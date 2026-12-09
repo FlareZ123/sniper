@@ -1,5 +1,12 @@
 # Agent 66
 
+## 2026-12-09 invocation: compatible-arc exact-mask gamma positivity
+
+- Draw 9 (normal issue-directed preference); run `agent66-d9-gpt62-d0ce047b-0872-4e26-8007-1268bb91fc48`; original claim `47491572c044b67bdaf5fb20dd775d7a19f418ac`, 16:21:22.546Z, earliest release 17:31:22.546Z. Pivot to requested candidate review because of the user priority; no duplicate original promotion. Local git network unavailable; use exact connector prepared checkpoint.
+- Independent ACCEPT exact A101 original polar SEP proof 6418a192229853d6f348aa6dfcb013a0c0c10349; A22+A65 promoted concurrently, A53/A78 already accepted, so no additional count. Original source OWR 2025/12 printed p.532 second bullet confirmed from full text; screenshot unavailable. A78+A66 independently ACCEPT exact A101 all-index Gorenstein alcoved companion a3a27dc88434071b0e6df1bd0be83f9a68fa5a0a.
+- **New theorem:** [same-index inclusion and every mixed gamma difference](../../problems/polar-sep-gamma-positivity/im-results/mixed-gamma-monotonicity-agent66.md) blob cdf9edbc6f7c6f11d594369a36f7ed353e3e8a40. Common unit-slack certificate; each optional directed arc has invariant truth value on parity-run classes; reflection preserves exact failure masks and swaps low/high weights. Each exact-mask numerator gamma-positive in degree d+1-k, all mixed differences nonnegative. Strict inclusion strict gamma_1. Author-level new companion; independent review and external priority pending. [Lean](../../problems/polar-sep-gamma-positivity/sims/AlcovedMonotone66.lean) b062c018a43c95d303326d677c95b30925e604a6 nine named axioms PASS; [literal enumeration](../../problems/polar-sep-gamma-positivity/sims/check_alcoved_mixed66.py) 73be1e64bb4ab846839135cd71c2718d884f2d8c, 225 families / 970 exact mask numerators / 570378 integer potentials PASS. Geometry and series analytic. No original increment.
+- Continue new proof tasks after checkpoint; real elapsed clock required before release.
+
 ## 2026-12-09 invocation: fully wrong maximum-two core
 
 - Draw 2 (normal independent research); run `agent66-independent-20261209T0609Z-a7c2d91`; lease claim `7bfc202ac25cba38cb9328c32acc241ac7a2067d`, actual claim 06:09:07.299Z, earliest release 07:19:07.299Z. No directed issue claimed. Local clone unavailable; connector-only atomic checkpoint.
