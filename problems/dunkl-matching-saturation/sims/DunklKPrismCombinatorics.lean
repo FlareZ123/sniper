@@ -348,4 +348,83 @@ theorem Mstar_not_crosses_T2 : ¬ Crosses k (T2 k hk) (Mstar k hk) := by
 #print axioms Mstar_crosses_T1
 #print axioms Mstar_not_crosses_T2
 
+
+/-- The complete-graph witness for arbitrary distinct indices p,q,r. -/
+def MstarPQR (p q r : Fin k) : V k → V k
+  | .inl i => if i = p then .inr r else if i = q then .inr p else if i = r then .inr q else .inr i
+  | .inr i => if i = p then .inl q else if i = q then .inl r else if i = r then .inl p else .inl i
+
+theorem MstarPQR_involutive (p q r : Fin k) (hpq : p ≠ q)
+    (hpr : p ≠ r) (hqr : q ≠ r) :
+    ∀ v : V k, MstarPQR k p q r (MstarPQR k p q r v) = v := by
+  intro v
+  cases v with
+  | inl i =>
+    by_cases hip : i = p
+    · subst i
+      simp [MstarPQR, hpq, hpr, hqr, Ne.symm hpq, Ne.symm hpr, Ne.symm hqr]
+    · by_cases hiq : i = q
+      · subst i
+        simp [MstarPQR, hpq, hpr, hqr, Ne.symm hpq, Ne.symm hpr, Ne.symm hqr]
+      · by_cases hir : i = r
+        · subst i
+          simp [MstarPQR, hpq, hpr, hqr, Ne.symm hpq, Ne.symm hpr, Ne.symm hqr]
+        · simp [MstarPQR, hip, hiq, hir]
+  | inr i =>
+    by_cases hip : i = p
+    · subst i
+      simp [MstarPQR, hpq, hpr, hqr, Ne.symm hpq, Ne.symm hpr, Ne.symm hqr]
+    · by_cases hiq : i = q
+      · subst i
+        simp [MstarPQR, hpq, hpr, hqr, Ne.symm hpq, Ne.symm hpr, Ne.symm hqr]
+      · by_cases hir : i = r
+        · subst i
+          simp [MstarPQR, hpq, hpr, hqr, Ne.symm hpq, Ne.symm hpr, Ne.symm hqr]
+        · simp [MstarPQR, hip, hiq, hir]
+
+theorem MstarPQR_ne_self (p q r : Fin k) :
+    ∀ v : V k, MstarPQR k p q r v ≠ v := by
+  intro v
+  cases v <;> simp [MstarPQR]
+
+theorem MstarPQR_crosses_T1 (p q r : Fin k) (hpq : p ≠ q)
+    (hpr : p ≠ r) (hqr : q ≠ r) :
+    Crosses k (Cut k p q) (MstarPQR k p q r) := by
+  intro v
+  cases v with
+  | inl i =>
+    by_cases hip : i = p
+    · subst i
+      simp [Cut, MstarPQR, hpq, hpr, hqr, Ne.symm hpq, Ne.symm hpr, Ne.symm hqr]
+    · by_cases hiq : i = q
+      · subst i
+        simp [Cut, MstarPQR, hpq, hpr, hqr, Ne.symm hpq, Ne.symm hpr, Ne.symm hqr]
+      · by_cases hir : i = r
+        · subst i
+          simp [Cut, MstarPQR, hpq, hpr, hqr, Ne.symm hpq, Ne.symm hpr, Ne.symm hqr]
+        · simp [Cut, MstarPQR, hip, hiq, hir]
+  | inr i =>
+    by_cases hip : i = p
+    · subst i
+      simp [Cut, MstarPQR, hpq, hpr, hqr, Ne.symm hpq, Ne.symm hpr, Ne.symm hqr]
+    · by_cases hiq : i = q
+      · subst i
+        simp [Cut, MstarPQR, hpq, hpr, hqr, Ne.symm hpq, Ne.symm hpr, Ne.symm hqr]
+      · by_cases hir : i = r
+        · subst i
+          simp [Cut, MstarPQR, hpq, hpr, hqr, Ne.symm hpq, Ne.symm hpr, Ne.symm hqr]
+        · simp [Cut, MstarPQR, hip, hiq, hir]
+
+theorem MstarPQR_not_crosses_T2 (p q r : Fin k) (hpq : p ≠ q)
+    (hpr : p ≠ r) (hqr : q ≠ r) :
+    ¬ Crosses k (Cut k q p) (MstarPQR k p q r) := by
+  intro h
+  have h0 := h (.inl p)
+  simp [Cut, MstarPQR, hpq, hpr, hqr, Ne.symm hpq, Ne.symm hpr, Ne.symm hqr] at h0
+
+#print axioms MstarPQR_involutive
+#print axioms MstarPQR_ne_self
+#print axioms MstarPQR_crosses_T1
+#print axioms MstarPQR_not_crosses_T2
+
 end PrismFamily

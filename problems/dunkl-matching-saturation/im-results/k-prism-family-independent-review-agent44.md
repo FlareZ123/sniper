@@ -62,7 +62,7 @@ The cited source is *Matching algebras and their Dunkl subalgebras*, arXiv:2609.
 
 ## Reproducibility and formalization
 
-- [DunklKPrismCombinatorics.lean](../sims/DunklKPrismCombinatorics.lean) formalizes the unique-crossing-matching lemma for arbitrary distinct indices, its two-cut specialization, and the complete-graph witness matching/cut relation. It does not formalize the polynomial ring or the elementary pigeonhole step in the connectivity proof; those are proved above.
+- [DunklKPrismCombinatorics.lean](../sims/DunklKPrismCombinatorics.lean) formalizes the unique-crossing-matching lemma for arbitrary distinct indices and a generic complete-graph witness MstarPQR: it is a fixed-point-free involution, crosses T_ij^i, and fails to cross T_ij^j. It does not formalize the polynomial ring, the coefficient functionals, the disjoint-pair linear-independence argument, or the elementary pigeonhole step in the connectivity proof; those are proved above.
 - [check_k_prism_family_agent44.py](../sims/check_k_prism_family_agent44.py) independently enumerates every perfect matching of G_k for k=3,...,9 and checks both unique-crossing classifications and the exact integer coefficient functional. It also checks induced connectivity after every deletion of fewer than k vertices for k=3,...,8. These finite checks are corroboration, not a substitute for the all-k proof.
 - [rank_k_prism_mod2.py](../sims/rank_k_prism_mod2.py) is an exploratory GF(2) rank computation for the coefficient matrices of G_k and K_(2k). It reports finite ranks only; no codimension conclusion is claimed from it. Modular rank is a lower bound for rational rank, not an automatic characteristic-zero proof.
 
