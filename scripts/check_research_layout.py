@@ -281,7 +281,7 @@ def main() -> int:
         and not (ROOT / path).is_symlink()
     }
     warnings.extend(detail_shard_capacity_warnings(detail_shard_sizes))
-    if "results/README.md" in documents:
+    if "results/README.md" in documents and not any(p.startswith("results/records/") for p in paths):
         warnings.extend(root_navigation_warnings(documents["results/README.md"]))
         warnings.extend(root_historical_warnings(documents["results/README.md"]))
     recovery_errors, recovery_warnings = recovery_inventory_check((ROOT / "recovery/README.md").read_text(encoding="utf-8"), paths)

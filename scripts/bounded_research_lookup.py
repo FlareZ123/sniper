@@ -84,6 +84,8 @@ def _lookup_loaded_page(revision: str, kind: str, query: str, offset: int, limit
         "include_details": include_details,
         "canonical_sources": [p for p in documents if p in lookup.INDEXES],
         "detail_source_count": sum(bool(lookup.DETAIL_SHARD.fullmatch(p)) for p in documents),
+        **({"result_record_source_count": count} if
+           (count := sum(bool(lookup.RECORD_PATH.fullmatch(p)) for p in documents)) else {}),
         "offset": offset, "limit": limit, "total_matching_lines": total,
         "next_offset": offset + limit if offset + limit < total else None,
         "rows": rows,
@@ -139,8 +141,9 @@ def record_page(repo: Path, revision: str, source: str, line: int,
     """
     if not SHA.fullmatch(revision) or not SHA.fullmatch(expected_blob):
         raise ValueError("record mode requires exact lowercase commit and source blob SHAs")
-    if source not in lookup.INDEXES and not lookup.DETAIL_SHARD.fullmatch(source):
-        raise ValueError("record mode requires an exact canonical index or direct detail-shard path")
+    if (source not in lookup.INDEXES and not lookup.DETAIL_SHARD.fullmatch(source)
+            and not lookup.RECORD_PATH.fullmatch(source)):
+        raise ValueError("record mode requires an exact canonical index, result record or direct detail-shard path")
     if not 1 <= line <= 1_000_000 or offset < 0 or not 1 <= limit <= 2000:
         raise ValueError("record mode requires line 1..1000000, offset >= 0 and limit 1..2000")
     # Only a batch-local, one-source cache: repeated adjacent pages share
@@ -240,7 +243,8 @@ def batch_page(repo: Path, revision: str, query: str, *,
             line, pin = case.get("line"), case.get("expected_blob")
             if (type(line) is not int or not 1 <= line <= 1_000_000 or
                     not isinstance(pin, str) or not SHA.fullmatch(pin) or
-                    (target not in lookup.INDEXES and not lookup.DETAIL_SHARD.fullmatch(target)) or
+                    (target not in lookup.INDEXES and not lookup.DETAIL_SHARD.fullmatch(target)
+                     and not lookup.RECORD_PATH.fullmatch(target)) or
                     offset < 0 or not 1 <= limit <= 2000):
                 raise ValueError(f"batch case {index}: invalid exact record request")
             normalized.append((kind, target, offset, limit, line, pin))

@@ -87,7 +87,7 @@ Follow the [result publishing rules](docs/portfolio-and-results.md#publishing-a-
 
 ### Offline research reading edition
 
-For current results use [the scoreboard](results/README.md), [individual records](results/records/), and the [portfolio](problems/README.md). The [offline reading edition instructions](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/README.md#offline-research-reading-edition) describe the archival catalog view; its old catalog coverage is not the current review queue.
+For a pinned offline snapshot, run the [read-only reading edition workflow](https://github.com/FlareZ123/sniper/actions/workflows/research-reading-edition.yml) or `python3 scripts/research_reading_edition.py --rev HEAD --output reading-edition`, then open `reading-edition/index.html`. Current snapshots include the portfolio and original Markdown for each result record. Older revisions retain their catalog view.
 
 ## Targeted research lookup
 
