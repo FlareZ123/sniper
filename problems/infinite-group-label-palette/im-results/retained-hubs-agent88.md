@@ -69,3 +69,6 @@ Run [retained_hubs88.py](../sims/retained_hubs88.py) from a scratch directory wi
 ## Remaining frontier
 
 Nonaddable pairs with more than three ports, triple-hub components with more than three ports, components meeting >=3 hubs for arbitrary hub count, and weaker/no private reserves remain unresolved. The nonaddable pair problem is concentrated on a component which is a sole connector between its hubs: if an outside path exists, addability follows. Eliminating one hub instead of retaining it would give special low-root or low-network interfaces (the latter Cartesian products of high-low masks); preliminary tests show these do not simply contain ordinary unmarked representatives, so a new marked/special-network closure would be required. Do not assert unrestricted two-hub or three-hub colorability. Independent review and external priority pending.
+
+
+**Follow-up (15:56 UTC):** [Eliminated-hub closure](special-pair-agent88.md) resolves nonaddable even-even and mixed pairs in Theorem A, via special networks and bridge marker orientation. Only nonaddable odd-odd pairs retain the addability restriction.
