@@ -1,0 +1,19 @@
+#include <bits/stdc++.h>
+using namespace std; using U=uint64_t; using B=__uint128_t;
+const int N=81; int addm[N][N],negm[N],dirs[40],pid[N],basis[4]={1,3,9,27}; U lin[40][40],blocks[40]; B nb[N]; int oid[N][N][N]; vector<array<int,3>> R;
+int add(int a,int b){int x=0,p=1;for(int i=0;i<4;i++){x+=((a%3+b%3)%3)*p;a/=3;b/=3;p*=3;}return x;}
+int dot(int a,int b){int x=0;for(int i=0;i<4;i++){x+=a%3*(b%3);a/=3;b/=3;}return x%3;}
+int sub(int a,int b){return addm[a][negm[b]];}
+B bit(int v){return B(1)<<v;}
+void init(){for(int i=0;i<N;i++){negm[i]=add(i,i);for(int j=0;j<N;j++)addm[i][j]=add(i,j);}int k=0;for(int i=1;i<N;i++)if(i<negm[i]){dirs[k]=i;pid[i]=pid[negm[i]]=k++;}assert(k==40);for(int i=0;i<40;i++){for(int j=i+1;j<40;j++){int x=pid[addm[dirs[i]][dirs[j]]],y=pid[sub(dirs[i],dirs[j])];lin[i][j]=lin[j][i]=(1ULL<<x)|(1ULL<<y);}for(int j=0;j<40;j++)if(dot(dirs[i],dirs[j])==0)blocks[i]|=1ULL<<j;}
+memset(oid,-1,sizeof(oid));for(int a=0;a<N;a++)for(int b=a+1;b<N;b++)for(int c=b+1;c<N;c++){if(oid[a][b][c]>=0)continue;int id=R.size();R.push_back({a,b,c});for(int t=0;t<N;t++){array<int,3>s={addm[a][t],addm[b][t],addm[c][t]};sort(s.begin(),s.end());oid[s[0]][s[1]][s[2]]=id;}}cerr<<"orbits "<<R.size()<<"\n";}
+int getid(int a,int b,int c){if(a>b)swap(a,b);if(b>c)swap(b,c);if(a>b)swap(a,b);return oid[a][b][c];}
+bool win(U D){B shift=0;for(int i=0;i<40;i++)if(D>>i&1)shift|=bit(dirs[i])|bit(negm[dirs[i]]);for(int a=0;a<N;a++){nb[a]=0;for(int v=1;v<N;v++)if(shift&bit(v))nb[a]|=bit(addm[a][v]);}int m=R.size();vector<char>w(m);int cnt=0;for(int i=0;i<m;i++){auto [a,b,c]=R[i];if(!(nb[a]&nb[b]&nb[c]))w[i]=1,cnt++;}while(cnt){int old=cnt;for(int i=0;i<m;i++)if(w[i]){auto [a,b,c]=R[i];for(int x=0;x<N;x++){if(x==a||x==b||x==c)continue;bool ok=(!(nb[x]&bit(a))&&w[getid(x,b,c)])||(!(nb[x]&bit(b))&&w[getid(a,x,c)])||(!(nb[x]&bit(c))&&w[getid(a,b,x)]);if(!ok){w[i]=0;cnt--;break;}}}if(cnt==old){cout<<"WIN "<<D<<" states "<<cnt<<"\n";for(int i=0;i<40;i++)if(D>>i&1)cout<<dirs[i]<<",";cout<<"\n";return true;}}return false;}
+vector<U> forb[40];long long tested=0,allsets=0;long long sizecount[41],qualcount[41];bool found=false;int maxsize=0;U total=(1ULL<<40)-1;
+bool qualifies(U D,U sec){if((sec|D)!=total)return false;for(int i=0;i<40;i++)if(!(blocks[i]&D))return false;return true;}
+void dfs2(U D,U rest,U sec,int k){if(found)return;allsets++;sizecount[k]++;maxsize=max(maxsize,k);if(qualifies(D,sec)){qualcount[k]++;tested++;if(win(D)){found=true;return;}if(tested%10000==0)cerr<<"test "<<tested<<" all "<<allsets<<" size "<<k<<"\n";}
+while(rest){int i=__builtin_ctzll(rest);U q=1ULL<<i;rest^=q;U more=0;U newD=D|q;for(U ds=D;ds;ds&=ds-1)more|=lin[i][__builtin_ctzll(ds)];bool ok=true;U ban=0;for(U f:forb[i]){U miss=f&~newD;if(!miss){ok=false;break;}if((miss&(miss-1))==0)ban|=miss;}if(ok)dfs2(newD,rest&~ban,sec|more,k+1);}}
+int main(){init();U D=0,sec=0;for(int a:basis){int i=pid[a];for(U ds=D;ds;ds&=ds-1)sec|=lin[i][__builtin_ctzll(ds)];D|=1ULL<<i;}
+set<U> fset;for(int a=1;a<N;a++)for(int b=a+1;b<N;b++)for(int c=b+1;c<N;c++){U f=(1ULL<<pid[a])|(1ULL<<pid[b])|(1ULL<<pid[c])|(1ULL<<pid[sub(a,b)])|(1ULL<<pid[sub(a,c)])|(1ULL<<pid[sub(b,c)]);fset.insert(f&~D);}vector<U> fs(fset.begin(),fset.end());sort(fs.begin(),fs.end(),[](U a,U b){return __builtin_popcountll(a)<__builtin_popcountll(b);});set<U> minimal;U ban=0;for(U f:fs){assert(f);bool sub=false;for(U x=f;x;x=(x-1)&f){if(minimal.count(x)){sub=true;break;}}if(!sub){minimal.insert(f);if(!(f&(f-1)))ban|=f;for(U x=f;x;x&=x-1)forb[__builtin_ctzll(x)].push_back(f);}}cerr<<"forbidden "<<fset.size()<<" minimal "<<minimal.size()<<" forced absent "<<__builtin_popcountll(ban)<<"\n";
+dfs2(D,total&~(D|ban),sec,4);for(int k=4;k<=maxsize;k++)cerr<<k<<" K4-free "<<sizecount[k]<<" qual "<<qualcount[k]<<"\n";cerr<<"all "<<allsets<<" tested "<<tested<<" found "<<found<<"\n";
+assert(!found && allsets==71875311 && tested==5096436);}
