@@ -1,9 +1,5 @@
 # Sniper results
 
-## Important partial findings
-
-- **Ficarra linear-powers v-number conjecture:** an audit refutes Theorem 5.3 in the accessible Yang–Hu–Chu arXiv v1 via Terai's ideal (not a counterexample to Ficarra's conjecture); the squarefree base case is reformulated as a link-cover problem. See [the problem dossier](../problems/ficarra-v-number-linear-powers/README.md). No complete solution or solution-count increment is claimed.
-
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
@@ -43,6 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-
-- **Odd wheels and clique joins — lower bound:** The clique-join lifting lemma gives HG_proper(K_r ∨ H) >= HG_proper(H)+r whenever H has a k-colour winning strategy. Together with the odd-cycle construction, this yields HG_proper(W_m) >= 5 for every odd m >= 3 and HG_proper(K_r ∨ C_m) >= r+4 for odd m. Lower bounds only; no exact wheel values are claimed. See [proof](../problems/proper-hat-guessing-wheels/im-results/clique-join-lifting-odd-wheels-agent64.md).
