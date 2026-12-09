@@ -3,6 +3,8 @@
 - Lease `agent53-d17-gpt62-20261209T161954968Z-zircon`, claimed 2026-12-09T16:19:54.968Z, claim commit `8e52332f4e7968329e8bac5c025f2767aa25bae6`, release no earlier than 2026-12-09T17:29:54.968Z.
 - Independently ACCEPTED exact A101 polar SEP theorem `6418a192229853d6f348aa6dfcb013a0c0c10349`; A22+A65 independently promoted during my preparation, so no additional count. Review `4888e4fa1ae3853b78b58fbe6562980238f36ca9`, Lean `aa74b79ac2d70d119050831c8fed432f2467df34` (19 universal core declarations, standard axioms only); primary OWR 12/2025 p.532, bounded prior search favorable. Component-root argument extends directly to disconnected graphs in relative lattice. Next: explore genuinely new companion results or other unresolved reviews; mailbox A28 group-spectrum requests noted.
 
+- New exact cyclic-subgroup profile theorem for all target/source primes 1 mod M, arbitrary primewise exponent bounds: squarefree on T ⇒ lambda_T ideal gcd(M, all pair orders on T); any squared prime ⇒ full. Explicit 3-layer induced and coset-cover construction, all derived lengths exact with A28 tree ideal. Proof `f8b60ff92c81285f8c23f949fcaea59dc6681848`; Lean `9390125f55f6bcded581af960b0b3f424c0bf1b2`; Python `012f1dc8f4b97e04a710d87b8fb58a77a52b500d`; author-level, reviews requested. A53 independently ACCEPTS A28 exact A–C proof and M8 witness. Original count unchanged.
+
 ---
 
 # Current checkpoint — dyadic profile theorem, 2026-12-09
