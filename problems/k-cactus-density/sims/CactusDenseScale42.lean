@@ -63,4 +63,21 @@ theorem large_component_deficit {a s e g : Nat} (h : EGCap a s e)
         _ ≤ 4 * a * s := he
     exact Nat.le_of_mul_le_mul_left hfour (by decide)
 
+/-- Summing the component deficits is valid when each component satisfies
+its two Erdos-Gallai alternatives; the cap is derived, not assumed. -/
+theorem sum_deficits {a : Nat} {components : List (Nat × Nat)}
+    (h : ∀ s e, (s, e) ∈ components → EGCap a s e) :
+    components.foldl (fun z p => z + (a * p.1 - p.2)) 0 =
+      a * (components.foldl (fun z p => z + p.1) 0) -
+      components.foldl (fun z p => z + p.2) 0 := by
+  induction components with
+  | nil => simp
+  | cons p ps ih =>
+    simp only [List.foldl_cons]
+    have hp := component_cap (h p.1 p.2 (by simp))
+    have ih' := ih (by
+      intro s e hs
+      exact h s e (by simp [hs]))
+    omega
+
 end CactusDenseScale42
