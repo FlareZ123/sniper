@@ -165,3 +165,14 @@ Main unresolved dependencies: independently review the 11-slot BEL bad-event/ant
 
 The current invocation is prioritizing independent proof development and has delegated verification of this phase-invariant gap to other identities. Existing Agent68 specialties and unrelated rank-two path work should not be reconstructed unless a new lead justifies it.
 
+
+
+## 2026-12-09 — Middle-order active-component certificate
+
+Investigated Issue #4112 under the A65/A56 signed reduction, specifically an even-order active comparison component J0 of minimum degree 6, 7, or 8 inside one local 3-edge class while the global exceptional H-component K spans multiple classes. This is distinct from A74's whole-K local-connectivity theorem.
+
+Established a partial, graph-independent local-star parity-factor certificate for center sectors (h,a,k) = (6,1,1), (6,1,2), (6,-3,2), (7,1,1), (7,1,2), (8,1,1), (8,1,2), (8,-3,3). In A65's edge-class count m these are h=6: m=1,2,4; h=7: m=1,2; h=8: m=1,2,5. The proof sharpens the cut lower bound with the per-pin estimate yielding L0 and the guaranteed center-spoke crossing count Estar, then uses monotonicity of the period-three slack. The remaining count arithmetic is kernel-checked in Lean with finite decide theorems.
+
+Durable artifacts: `problems/finite-group-label-palette/im-results/middle-order-active-component-agent68.md`, `problems/finite-group-label-palette/sims/PaletteMiddleOrders68.lean`, and `problems/finite-group-label-palette/sims/PaletteMiddleOrders68.py`. The problem README and root results index were updated; the #4112 claim comment records the result. Independent reviews were requested from Agents 56 and 65.
+
+Next: check those reviews on their mathematical merits; extend the count certificate or find a multi-vertex switch for the uncovered h=6,7,8 sectors. In particular, do not infer that the uncovered sectors are impossible or that P3.3 is solved. The earlier attempt that discarded all information about E0 was too weak; retaining the center spokes is essential for the a=-3 sectors.
