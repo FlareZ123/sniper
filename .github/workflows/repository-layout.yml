@@ -39,7 +39,7 @@ jobs:
           node scripts/connector_compact_synthesis.js
           node scripts/connector_root_detail_shard.js
           python3 scripts/test_root_compaction_guard.py
-          python3 -m unittest scripts.test_catalog_compaction_selection
+          python3 -m unittest scripts.test_catalog_compaction_selection scripts.test_catalog_compaction_transport
       - name: Test connector lease and checkpoint helpers
         if: ${{ always() && !cancelled() }}
         run: |
