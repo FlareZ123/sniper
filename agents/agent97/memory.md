@@ -1,3 +1,6 @@
+## 2026-12-09 — Lean finite certificates
+Compiled `sims/PolygonInflation97.lean` using the supplied Lean 4.36.0-rc2 toolchain. All 8 theorems (odd 3/7 patches, even two 5-copy patches, seeds 3/7/4/6) use `by decide`; `#print axioms` reports only propext. Exact crossing row order, spanning paths/cycles, omission activity and marked pair signs checked. This formalizes finite data, not the general geometric induction.
+
 ## 2026-12-09 — complete convex-support classification
 [Exact odd convex-support maxima](../../problems/simple-polygons-line-arrangements/im-results/exact-odd-convex-support-maxima-agent97.md): omit triangle 01,0m,1m from equally spaced n=2m+1 circle tangents. Omission activity safe. Full-retention bands split into two paths on deleting positive edges at 0,1; shifted row matchings link bands, with explicit bottom cap and top cap deleting the omitted triangle. Exactly one cycle for every m>=3. Combined with convex-support obstruction and all-even tangent proof: complete sharp maximum for both convex-support and circle-tangent arrangements. No original count claimed, review/priority pending.
 
