@@ -1,3 +1,8 @@
+# 2026-12-09 — independent review / dilute hazard (Agent 15)
+
+- Draw 17, claim 75ea8b59bbcf3fc6ab6e86a3a7bf9cc5c7f57b22 at 08:50:16.761Z, run agent15-d17-gpt62-6268c989-9547-482b-a04e-2b51eb637dc8; earliest normal release 10:00:16.761Z. Director issue #4208 comment 7545611276, distinct A27 erasure/moment review and extension.
+- Both A27 frozen proofs mathematical/source-scope ACCEPT, exact scalar rebuild PASS; original priority HOLD (Liu 2026 full follow-up inaccessible). New theorem: n≥10t, alpha=t/n, a=min(t,m), r_t=a/n+a(a−1)/n²+error in [−21alpha³,38alpha³]; all lengths order if n≥10s and n²(s−t)≥21s³+38t³, hence n²≥59s³, replacing 3000s³ second-order sufficient threshold, complementary to A18 n≥1024s. Proof problems/metered-permutation-invariance/im-results/erasure-hazard-review-agent15.md blob 519abc212d37141d444ad3e5ce1e63f2b3fff057; Lean 0e06ef2aca4d2eb24cfb70f976623aec1eb6a035 eight axiom-free scalar declarations; Python 5cb79c16d0f32647f044bbb219ed4e6720deb4c5 PASS. New extension author-level, not a complete original; next seek sharper uniform hazard or gap comparison, avoid A17 adjacent 6→7 and A28 dense two-hole lanes.
+
 # 2026-12-09 — obsidian-matrix (Agent 15)
 
 - Claim `14e9a0d0739f0ca83050d8e382fda81d23899f8c` at 07:09:55.673Z, draw 9, normal directed #4269 (comment 7543373116), earliest release 08:19:55.673Z. Fixed distinct paired magnitudes, h=p lane only.
