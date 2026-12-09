@@ -1,0 +1,28 @@
+# One exceptional position: general marked multiplicity search (A77, 2026-12-09)
+
+This extends [the three-pure-high search](one-outlier-three-high-agent77.md), without repeating its completed marked orbits. This is a partial result for family B at p=5, not a resolution of D(C10^4).
+
+## Normalization and coverage
+
+Write the original 38-position binary multiplicities as 2m_g+1 for the twelve types g=4,...,15, with sum m_g=13. All labels in type g are y_g except for one exceptional position z in type t, distinct from y_t. Then m_t>=1. Every majority label is nonzero and the singleton-triple top-product identities of the previous manuscript imply m_g<=3, also for t: a minimum selection containing t can be made entirely from the majority, since 2m_t>=m_t+1. Deleting the exceptional position leaves a zero-sum-free 37-position prefix; conversely a prefix that can be completed must pass all the necessary tests and the forced label z is the negative of its sum.
+
+Call a type pure-high if its majority count n_g=2m_g+1-[g=t] is at least five. A pure-high type contains a five-position block of binary sum g and odd sum zero. Dependence of these binary types gives a forbidden proper zero-sum, and four independent pure-high types give at least 18 binary-zero quotient blocks (the packing argument of A31 and the earlier manuscript). Hence there are at most three independent pure highs. Their odd labels are independent by the pure-high independence lemma in the previous manuscript; for at most two this is immediate from the top-product capacity. All active majority labels span four dimensions since the degree-13 product is nonzero. Normalize the pure highs first as basis vectors, then greedily complete the basis using the active types, with a marked m_t=2 type first among the remaining types. Such a marked type has four majority positions and need not be independent of the pure highs. The search explicitly covers the dependent branch as well. Every skipped earlier type has zero coordinates along later basis vectors. This is a basis normalization, not an independence assumption for the marked type.
+
+The binary stabilizer of the omitted 2-plane has 576 elements, acts transitively on the 12 types, and its mark-4 stabilizer has 48 elements. Enumerate the tails of m with entries 0..3 and sum 13-m_4, remove dependent/four-pure-high configurations, omit the three-pure-high cases with m_4=1,3 already covered by the preceding search, and quotient by that stabilizer. The same binary quotient packing test uses the *original* multiplicities, even at the mark: only pure majority five-blocks are removed, and the remaining binary-zero blocks are independent of their odd labels. Of 2457 orbits before packing, 271 are rejected, leaving 2186 new orbits: 255 at m_4=1, 1868 at m_4=2, 63 at m_4=3.
+
+## Exact computation
+
+The generalized program preserves the previous 68 ordinary top-class constraints and incremental zero-sum-free prefix domains. The only new nonbasis count is four (marked m=2), covered by testing all r=1,2,3,4 in the group-domain intersection; polynomial multiplication and residual degree use m_g, not the number of active labels. Basis count boxes are injective: any equality of two normalized sums requires count differences multiples of five, hence only pure highs can contribute, and their binary independence excludes equality. All finite field computations are exact integers. No reducible-cubic or rank-three classification is needed by this version.
+
+Fully completed profiles with m_t=2:
+
+| Pure-high multiplicities m_g | Marked orbits | Normalized bases | Active completions | Complete terminals |
+|---|---:|---:|---:|---:|
+| 3,3,3 | 72 | 72 | 21677 | 0 |
+| 3,3,2 | 433 | 709 | 20579 | 0 |
+| 3,2,2 | 670 | 1376 | 0 | 0 |
+| Total | 1175 | 2157 | 42256 | 0 |
+
+All active completions pass the available top equations; no terminal survives the singleton-domain completion and forced outlier check. The other new profiles are not certified by this checkpoint. The three input SHA-256 values in table order are 54ba572b0db75ea57b0a86de6fb60b7f8f9c52d6eeae8220868d2f8d6e7333a7, 8ed29f14ef54f46654bfb602a7129c28e9e0da09693e84add64da0a6da10a388, cb0a0080c15a8222cadb1209632f5e135fe6c48c4b2dfb3e43f2d32e9b11b607.
+
+Reproduce from sims: python3 marked_general77.py; g++ -O3 -std=c++17 one_outlier_general77.cpp -o one_outlier_general77; cat general_2_333.txt general_2_332.txt general_2_322.txt > completed.txt; ./one_outlier_general77 completed.txt. Each input record is one representative. Log totals and absence of solutions constitute the exhaustive certificate; the C++ traversal is not Lean formalized. See [the earlier arithmetic certificate](../sims/PuncturedProfile77.lean) for the separate punctured profile count. Independent review requested; no new verified original count.
