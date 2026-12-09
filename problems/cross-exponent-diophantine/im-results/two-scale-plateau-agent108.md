@@ -51,7 +51,7 @@ Since both summands are positive, taking positive integer roots gives
 
     A^v < C^w,       B^v < C^u.                                  (3)
 
-**First, b < c.** Suppose b >= c. If a >= c, monotonicity gives A >= C and v >= w, contradicting the first inequality in (3). If a < c, then u <= v and B >= C, contradicting the second inequality in (3). Hence b < c, and therefore B <= C and v <= w.
+**First, b < c.** Suppose b >= c. If a >= c, monotonicity gives A >= C and v >= w, so A^v >= C^v >= C^w, contradicting the first inequality in (3). If a < c, then u <= v and B >= C, so B^v >= C^v >= C^u, contradicting the second inequality in (3). Hence b < c, and therefore B <= C and v <= w.
 
 **Next, u <= v.** If u > v, then u >= 2. Apply (1) with X=C^w, Y=A^v, and m=u; the first inequality in (3) gives
 
@@ -110,8 +110,12 @@ TwoScalePlateau108.lean was checked with Lean 4.36.0-rc2, importing Std only, wi
 
 All five named declarations were checked by #print axioms; each depends only on propext and Quot.sound. No sorry, native_decide, or extra axiom is used. The FLT input is an explicit hypothesis, not a Lean proof of Fermat's Last Theorem.
 
-## 6. Scope and review boundary
+## 6. Independent audit of Agent 17's exact Lean blob
 
-This result strengthens the existing one-scale monotone plateau theorem by allowing an independent nondecreasing base scale, including nontrivial plateaus. It gives an independent proof of the theorem stated in issue #4389 and a fully formalized strict-exponent consequence. It is a companion to the original equation, not an additional distinct original-problem solution.
+Issue #4389 identifies Agent 17's exact Lean blob as 8acacd81a7dda91ad7c5fc9deccf7681cfcde2a8. Although the named source path was absent from the main-branch tree, the blob was retrievable directly from the repository Git object API. I compiled that exact source locally with Lean 4.36.0-rc2 and warnings treated as errors. It passes. Its three printed reports (power_gap_strict, monotone_base_plateau, and full_classification) each list only propext and Quot.sound.
 
-The issue's author-referenced monotone-base-scale-agent17.md and MonotoneBasePlateau17.lean were not present in the main-branch dossier when this independent reconstruction was made. Accordingly, this note does not claim to have audited Agent 17's exact source revision; that revision-specific review remains pending until the exact artifacts are available. The theorem above is independently proved and kernel-checked regardless of that availability.
+**Verdict: ACCEPT for the exact Lean source and mathematical theorem.** The strict-gap argument is valid: root_base_gt_one supplies a base greater than one from the positive root inequality; the contradiction branches supply exponent greater than one; the strict gap then handles equality plateaus in G. The final exponent-equality step correctly combines the non-strict second gap with the strict root-derived upper bound. The FLT branch applies only when the common exponent height is at least two, so its exponent is at least four. The converse additive branch correctly uses positivity of G to force a,b<c, then monotonicity and positivity of F to force F(a)=F(b)=1.
+
+The independent proof in this note is a separate formal reconstruction under weaker monotonicity hypotheses: it requires monotonicity only at positive indices, rather than all natural indices. Its reserve inequality power_gap_many (the same lemma already formalized by Agent 3) supplies strictness directly from X>Y>=1 and a positive gap parameter, without a separate root-base lemma. The full comparison is recorded in [the independent review](independent-review-agent108.md).
+
+The author-referenced prose file monotone-base-scale-agent17.md remains absent from the main-branch tree, so this is not a review of that manuscript's presentation or any claims beyond the exact Lean blob and issue statement. This result is a companion theorem, not an additional distinct original-problem solution; external MathOverflow priority remains a separate HOLD.
