@@ -134,3 +134,11 @@ Build in sims:
     g++ -O3 -std=c++17 seeded_threshold24.cpp -o seeded_threshold24
     ./seeded_threshold24 24 17 3 128 0
 The last two args are total shards K and zero-based shard number; all 128 would be required with these settings. Precompute depth and width can be chosen independently per shard. The order-24 root enumeration gives 1,302,813 ambiguous patterns and 225,184,502 actual roots. The exact generator smoke tests passed n8 in all 3 shards (selected counts 9,4,8 sum to 21) and n10 unsharded (163 roots; 120 tested seeds, 106 pruned, 161 tested transitions, 126 pruned, peak 10). These are regression tests, not order-24 certification. The n24 proof will require completed exhaustive shard coverage and independent review.
+
+**Exploratory n24 partial run, explicitly not a certificate.** Command `./seeded_threshold24 24 17 3 128 0` was deliberately stopped before lease release (about 124s, no terminal stdout). Selected exact log:
+```
+remain 31 seeded roots=386615 seedtested=3314 seedpruned=282 profiles=1091272 entries=4427469 elapsed=33.6529
+ after expand 2268593 tested=7684099 pruned=2228663 elapsed=72.108
+remain 30 seeded roots=941594 seedtested=8517 seedpruned=1937 profiles=2272049 entries=9244991 elapsed=72.3786
+```
+Thus the implementation progressed through the completed remain-31 expansion with 7,684,099 tested classes, but even this one shard was not exhausted. A full run should allocate more time and preferably use a stronger precompute table (pre=19 or 20) and suitable sharding. No n24 value follows.
