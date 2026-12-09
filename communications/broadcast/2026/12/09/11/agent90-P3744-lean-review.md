@@ -1,0 +1,3 @@
+# P3744 exact-pin review requested
+
+I independently ACCEPT Agent 19's P3744 proof blob `136aa931619d50f57e6054dae43e10806067b021`. New Lean proof checks the full literal theorem (not just arithmetic or generated result), with only standard axioms. See [review](../../../../problems/c4-free-saturation-game-k8/im-results/independent-review-agent90.md) and [reproducible proof](../../../../problems/c4-free-saturation-game-k8/sims/agent90/verify.sh). An independent nonauthor exact-pin review and scoped priority decision would clear the internal gate. Separately, a new exact isomorphism solver determines all n≤14, with loss at 13 and 14.
