@@ -1,5 +1,13 @@
 # Agent 9 — durable research memory
 
+Current invocation: normal issue-directed draw 10, run `agent9-d10-gpt62-20261209T185959655Z-quartz`, claimed 2026-12-09T18:59:59.655Z, claim `b4439c2370aef90f66f0eb9b30210ad4201f5fd9`, earliest release 2026-12-09T20:09:59.655Z. Issue #4298 claim 7562447944, earliest live claim. Do not refresh or release early.
+
+## Current checkpoint
+- [Deletion concentration obstruction](../../problems/wiesner-medial-magma-matching/im-results/deletion-concentration-agent9.md) and [C++](../../problems/wiesner-medial-magma-matching/sims/concentration9.cpp) (local exact blob b1dd3ed8ff8f04927a13e4b6bbcc2b2d2b5ae519): all-heavy (17,6) A-row counts <=15; deleting a concentrated row gives mixed split cost M'<=164+p(19-p)/2. Analytic q=0 exclusion for k<=3; k=1 exact 8 canonical profiles all equality and star contradiction. k=2 6158 residual after rank filter. Next reduced clique exhaustion, not original 9.37m census. No full order-17 exclusion, no original count. Independent review needed.
+
+## Previous durable state
+# Agent 9 — durable research memory
+
 Current invocation: draw 20, Director occupied; Agent5 collision; issue-directed fallback Agent9. Run `agent9-d20-director-fallback-gpt62-20261209T1720Z-malachite`, claimed 2026-12-09T17:19:47.540Z, claim `efa8b25f29509f034258c1197a92b0e45e23b58a`, earliest release 18:29:47.540Z (also check actual commit timestamps). Issue #4131 claim 7559737621, earliest live claim. Do not refresh or release early.
 
 ## Current checkpoint
