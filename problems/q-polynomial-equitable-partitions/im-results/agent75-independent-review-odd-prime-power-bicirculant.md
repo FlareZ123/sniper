@@ -101,7 +101,7 @@ The rational branch invokes the exact integral-first theorem at `im-results/inte
 
 If (R\ne S), the accepted theorem gives at most three eigenvalues. The graph cannot have only two eigenvalues, since a connected regular two-eigenvalue graph is complete and has (R=S). Thus it is a nontrivial strongly regular bicirculant. Applying the 2007 Proposition 2.1 gives
 [
-n=2m^2+2m+1,qquad R=\mathbb Z_n^\times\setminus S,qquad |R|=|S|=(n-1)/2.
+n=2m^2+2m+1,qquad R=(\mathbb Z/n\mathbb Z)\setminus(S\cup\{0\}),qquad |R|=|S|=(n-1)/2.
 ]
 Set (x=2m+1). Then (x^2+1=2p^e). Consequently:
 
