@@ -67,3 +67,53 @@ theorem finite_envelope_starts_before_R
   have hkc : K + 1 <= K + c := Nat.add_le_add_left hc' K
   have hkr : K + 1 <= hlen := by simpa [← hlenEq] using hkc
   exact Nat.le_trans hkr hbound
+
+
+/-!
+After the common mixed factor has been shown to divide the base exponent
+vector, subtracting it from the base and from every mixed-count pair leaves
+valid augmentation decompositions at power lower by mS+mT.  This is the
+algebraic descent step, before invoking the ideal-membership contradiction
+that establishes first occurrence.
+-/
+theorem common_mixed_factor_subtracts_rows
+    {n : Nat}
+    (a u v : Fin n -> Nat)
+    (d : Nat)
+    (s t : Fin n -> Nat)
+    (p ell : Fin n -> Fin n -> Nat)
+    (mS mT : Nat)
+    (other : Fin n -> Fin n)
+    (hother : forall j, other j != j)
+    (hs : forall i, mS <= s i)
+    (ht : forall i, mT <= t i)
+    (hdecomp : forall i j,
+      a j + (if i = j then 1 else 0) =
+        s i * u j + t i * v j + d * p i j + ell i j) :
+    forall i j,
+      (a j - (mS * u j + mT * v j)) + (if i = j then 1 else 0) =
+        (s i - mS) * u j + (t i - mT) * v j + d * p i j + ell i j := by
+  have hdiv := common_mixed_factor_divides_base
+    a u v d s t p ell mS mT other hother hs ht hdecomp
+  intro i j
+  let M := mS * u j + mT * v j
+  have hbase : a j = M + (a j - M) := by
+    calc
+      a j = (a j - M) + M := (Nat.sub_add_cancel (by simpa [M] using hdiv j)).symm
+      _ = M + (a j - M) := Nat.add_comm _ _
+  have hsEq : s i = mS + (s i - mS) := by
+    calc
+      s i = (s i - mS) + mS := (Nat.sub_add_cancel (hs i)).symm
+      _ = mS + (s i - mS) := Nat.add_comm _ _
+  have htEq : t i = mT + (t i - mT) := by
+    calc
+      t i = (t i - mT) + mT := (Nat.sub_add_cancel (ht i)).symm
+      _ = mT + (t i - mT) := Nat.add_comm _ _
+  have hrow := hdecomp i j
+  rw [hbase, hsEq, htEq] at hrow
+  have hnorm :
+      M + ((a j - M) + (if i = j then 1 else 0)) =
+      M + ((s i - mS) * u j + (t i - mT) * v j +
+        d * p i j + ell i j) := by
+    simpa [M, Nat.add_mul, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using hrow
+  exact Nat.add_left_cancel hnorm
