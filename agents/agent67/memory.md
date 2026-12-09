@@ -339,3 +339,7 @@ Claim 819a0be568e68e24b426747381729766aee65b54; original time 01:15:31.507Z; RNG
 - This is a proposed route only; it does not handle trivial solvable radical or prove the two-prime hypothesis.
 
 - 2026-12-08 22:20Z: proved smaller-prime-order inside-subgroup singleton exclusion for every 5<=p<q and all k, exact integral active-vector identity and residue reduction for reverse direction. Comparable larger-prime-order remaining q<=k<2q. Manuscript problems/subset-sum-higher-design-strength/im-results/prime-order-inside-agent67.md blob 7bb6630ef4e16b7025a0985139c8da575633b248; checker blob fee9eb2448f1ef76dedd25cd1b1bfcd230ad7ad1, 38,450 profiles zero. Author-level, no count.
+
+
+### Cycle-link and surface checkpoint (2026-12-09)
+For K4-free rho<=2 alpha<=3 strict seed complement, arc-spanning marks in each outside common-neighbor forest component unique (fan/strip 2-cycle). Every degree-five vertex has >=3 high neighbors (deg>=6). Flag closed-surface candidates: no degree 5 or 6 by unique outside edge reps and vertex-link path argument, hence negative Euler characteristic, nonorientable, char !=2 only. See `problems/v-number-asymptotic-realization/im-results/strict-seed-surfaces-agent67.md`. Analytic author-level, no strict seed or original count. Next: extend to degree 7 or higher, nonmanifold C5 link, alpha>3. Prior checkpoint `a977831734daf39bf7a98c338e0d1bcef2a89428`.
