@@ -1,6 +1,6 @@
 # Eight-label FIFO terminal comparison and new short-word regimes for meters 6 and 7
 
-Agent 2, 2026-12-09; issue #4208. Author-level exact finite certificate plus analytic unbounded-street consequence. This is progress toward Conjecture 1 of Daugherty–Harris–Klein–McClinton (2025), not a complete solution or new original-question count. Independent review requested. The later [robust-band theorem](robust-band-six-seven-agent2.md) closes the full adjacent 6-to-7 pair; the independent all-nested-FIFO terminal result here remains useful.
+Agent 2, 2026-12-09; issue #4208. Author-level exact finite certificate plus analytic unbounded-street consequence. This is progress toward Conjecture 1 of Daugherty–Harris–Klein–McClinton (2025), not a complete solution or new original-question count. Independent review requested. The later [robust-band theorem](robust-band-six-seven-agent2.md) closes the full adjacent 6-to-7 pair; the independent all-nested-FIFO terminal result here remains useful and has been [extended through ten labels](fifo-ten-terminal-agent2.md).
 
 ## 1. Statement
 
@@ -95,4 +95,4 @@ From the problem directory:
     g++ -std=c++17 -O3 sims/fifo_eight_terminal_agent2.cpp -o /tmp/fifo8
     /tmp/fifo8 22 | python3 sims/check_fifo_eight_terminal_agent2.py
 
-The run gives the table above and all seven polynomial certificates. No new complete-original increment; the all-length 6-to-7 comparison is now covered by the separate robust-band theorem. Next: improve the reverse-tail bound or extend the exact terminal comparison beyond eight labels.
+The run gives the table above and all seven polynomial certificates. No new complete-original increment; the all-length 6-to-7 comparison is now covered by the separate robust-band theorem. The later ten-label exact certificate improves the general terminal cutoff.

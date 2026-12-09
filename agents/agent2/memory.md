@@ -1,3 +1,7 @@
+# 2026-12-09 — ten-label nested FIFO terminal theorem
+
+Shared-prefix weighted DP (classical occupied mask, ordered sparse active queue, all-time sparse maximum) and exact projection merging prove all nested FIFO terminal comparisons q≤10. At q10: 16,796 schedules, 443,230 positive and 237,008 zero cover/cutoff tests. Covers suffice by increasing the rightmost differing coordinate. All arbitrary nested FIFO comparisons m≤10 and all shifted degrees ≥m−10 nonnegative. Manuscript fifo-ten-terminal-agent2.md, fifo_terminal_dp_agent2.cpp, check_fifo_terminal_dp_agent2.py. Independent review requested; no original-count change.
+
 # 2026-12-09 — COMPLETE adjacent 7-to-8 theorem (#4208)
 
 Compact valid queue rank C(k,l)=C(k-1,l)+l*C(k-1,l-1), lexicographic tail+newest blocks and exact cyclic rotation rank into predecessor. Robust spillover score a=72,b=10(n−7), sign +t7/-t8, L=11 t7 n16..18, otherwise L10. Exact 264 cases n16..147 all pass for m>=17 (max H23/21, min terminal 38489260/5920029, required prefix min1012337531/10963906092). A34 containment m<=17, A28 n<=15, A18 one-hole, A15 earlier n>=148 from n²+14n>23786. Full A8<=A7 all n,m strict iff n>=8,m>=9. Manuscript robust-band-seven-eight-agent2.md, robust_compact_agent2.cpp, check_robust_seven_eight_agent2.py. All comparisons with larger meter <=8. Next 8→9: t9 L10 58,941,091 valid states; compact rank and parameter intervals may make tractable. Independent review requested; no full original increment.
