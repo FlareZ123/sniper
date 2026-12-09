@@ -106,7 +106,7 @@ I reconstructed the uploaded Lean toolchain and ran the exact pinned file with L
 - two_value_obstruction: no axioms;
 - transitive_sign_orbit_le_two: propext, Quot.sound.
 
-There are no project-specific axioms or sorry declarations in these four checked declarations. The Lean file formalizes the discrete factor-specialization, graph-relation transfer, and two-value obstruction. It does **not** formalize the Newton construction, monic polynomial division, complex regular-fiber continuation, or the asymptotic root analysis. The previous Lean header referred to a formal Laurent-series/splitting-field construction, which is not present in the file; I corrected that header to describe the actual analytic obligations left in the manuscript.
+There are no project-specific axioms or sorry declarations in these four checked declarations. The Lean file formalizes the discrete factor-specialization, graph-relation transfer, and two-value obstruction. It does **not** formalize the Newton construction, monic polynomial division, complex regular-fiber continuation, or the asymptotic root analysis. The previous Lean header referred to a formal Laurent-series/splitting-field construction, which is not present in the file. I corrected that header without changing any declaration; the corrected current blob is 0f896c8c21c994f7e6a527d3fb0bd18fdecac792, and I recompiled that exact content with the same successful result and axiom report.
 
 ## Additional consequence: the directed complex-coordinate version
 
