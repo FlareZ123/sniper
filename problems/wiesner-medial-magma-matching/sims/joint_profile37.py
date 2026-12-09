@@ -123,6 +123,14 @@ class Model:
                 th=np.array(c[1:]);require(len(th)==self.m and th.sum()==self.R+1 and (th>=0).all());vs.append((self.v>=th).all(axis=1));bs.append(1)
             elif c[0]=='interval':
                 lo=np.array([int(x) for x in c[1]],dtype=np.int16);require(len(lo)==len(self.isubs) and (lo>=0).all() and (lo<=self.R+1).all());w=self.n-self.R-1;vs.append(((self.iS>=lo)&(self.iS<=lo+w)).all(axis=1));bs.append(1)
+            elif c[0]=='clique':
+                ids=[int(x) for x in c[1:]]
+                require(len(ids)>=1 and len(set(ids))==len(ids) and all(0<=i<len(self.v) for i in ids))
+                for q,i in enumerate(ids):
+                    for j in ids[q+1:]:
+                        ov=int(np.minimum(self.v[i],self.v[j]).sum())
+                        require(ov==0 or ov>self.R,'invalid row-conflict clique')
+                row=np.zeros(len(self.v),dtype=np.int16);row[ids]=1;vs.append(row);bs.append(1)
             else:raise ValueError(c)
         if vs:self.cutvec=np.hstack([self.cutvec,np.array(vs,dtype=np.int16).T]);self.b=np.r_[self.b,np.array(bs,dtype=np.int64)]
         return len(vs)
@@ -178,6 +186,21 @@ class Model:
             for lo in (lower,upper,(lower+upper)//2):
                 c=('interval',''.join(str(int(x)) for x in lo));cand[c]=max(cand.get(c,0),total)
         cuts += [c for c,w0 in sorted(cand.items(),key=lambda x:-x[1])[:40]]
+        # Exact row-conflict graph: two A histograms cannot coexist when their
+        # overlap is zero or exceeds R. Separate violated weighted clique cuts.
+        rows=self.v[sel];ov=np.minimum(rows[:,None,:],rows[None,:,:]).sum(axis=2)
+        conflict=(ov==0)|(ov>self.R);np.fill_diagonal(conflict,False)
+        order=np.argsort(-weights);candclique={}
+        for seed in order:
+            chosen=[int(seed)];allowed=conflict[seed].copy();allowed[seed]=False
+            for j in order:
+                if allowed[j]:
+                    chosen.append(int(j));allowed &= conflict[j];allowed[j]=False
+            total=weights[chosen].sum()
+            if total>1+1e-7:
+                ids0=tuple(sorted(int(x) for x in sel[chosen]))
+                c=('clique',*ids0);candclique[c]=max(candclique.get(c,0),float(total))
+        cuts += [c for c,w0 in sorted(candclique.items(),key=lambda x:-x[1])[:40]]
         return self.addcuts(cuts)
     def solve(self,iters=150,verbose=False):
         from scipy.optimize import linprog
