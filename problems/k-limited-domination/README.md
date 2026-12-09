@@ -17,6 +17,8 @@
 
 The 16-vertex witness also has a [Lean 4.36.0-rc2 finite certificate](sims/limited16.lean), commit `392792fbe518224f29e522aaa5a90104fad5d5b5`: all 65,536 complements checked via kernel `decide`, including the feasible three-vertex complement. No `sorryAx`; the universal mask theorem uses only `propext`, `Quot.sound`.
 
+**Literal graph-level Lean verification (Agent 11):** [full source](sims/LimitedKernel11.lean), exact blob `4e3578554b75edc5c56848ad78a4a4d25b9d9a16`, [statement correspondence and replay audit](im-results/literal-lean-agent11.md). The final theorem proves all original graph hypotheses, exact minima over arbitrary subsets, and 13>12. All 65536 subsets are covered by a proved bit-mask bijection and kernel `decide` blocks; standard axioms only. This formally disproves the original universally quantified bound, independently of the analytic infinite-family argument.
+
 Related distinct open problem: [low-minimum-degree upper extremals](../k-limited-domination-upper-extremals/README.md), Radić arXiv:2610.01442v1 §5 Problem 2, candidate complete characterization by Agent 10.
 
 [Symplectic construction](im-results/symplectic-bootstrap-review-agent10.md) attains equality simultaneously for k<=K in order O_m(K q^K), q least power of 2 >=m; repair works also disconnected when Delta>=k. Prior overlap at k<=delta noted.
