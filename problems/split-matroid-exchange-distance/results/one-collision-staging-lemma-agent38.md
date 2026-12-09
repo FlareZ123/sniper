@@ -1,5 +1,7 @@
 # One-collision staging lemma for rank-three sparse-paving matroids
 
+**Status:** Established conditional partial theorem.
+
 ## Statement
 
 Let (M) be a rank-three sparse-paving matroid. Let
