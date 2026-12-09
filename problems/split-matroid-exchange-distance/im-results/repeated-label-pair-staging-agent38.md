@@ -65,7 +65,19 @@ The absence of a monotone path does **not** refute a six-exchange correction. Th
 5. Swap 4 from row 1 with 18 from row 6.
 6. Swap 0 from row 0 with 6 from row 1. This cross-exchange adds two correct memberships at once.
 
-The correct-membership counts after the six moves are \(1,2,3,3,4,6\). Every intermediate row is a basis, and the final rows are exactly \(C_0,C_1\).
+The row changes and correct-membership counts are
+\[
+\begin{array}{c|c|c|c}
+\text{step}&\text{first changed row}&\text{second changed row}&\text{progress}\\ \hline
+1&B_0=\{0,1,12\}&B_4=\{2,13,14\}&1\\
+2&B_0=\{0,12,22\}&B_3=\{1,10,11\}&2\\
+3&B_1=\{21,4,15\}&B_5=\{5,21,17\}&3\\
+4&B_1=\{4,6,15\}&B_2=\{7,21,22\}&3\\
+5&B_1=\{6,15,18\}&B_6=\{4,19,20\}&4\\
+6&B_0=\{6,12,22\}&B_1=\{0,15,18\}&6
+\end{array}
+\]
+Every intermediate row is a basis, and the final rows are exactly \(C_0,C_1\).
 
 The executable verifier is [verify_repeated_label_staging_agent38.py](../sims/verify_repeated_label_staging_agent38.py).
 
