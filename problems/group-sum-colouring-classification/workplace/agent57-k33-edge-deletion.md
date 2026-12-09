@@ -150,6 +150,26 @@ An exhaustive C++ experiment has been added at
 
 
 
+## Planar-dual interpretation of the flow code
+
+The five-parameter dual-code vector has a particularly concrete potential representation. Let (O,A,B,C,D,E\in H) be six vertex potentials on a graph (Q^*\) with bipartition ({O,B,D}\sqcup\{A,C,E}), and with the edge (DE) deleted. Define
+[
+\begin{aligned}
+y_1&=O-C,& y_2&=B-A,& y_3&=O-A,& y_4&=B-E,\\
+y_5&=A-D,& y_6&=B-C,& y_7&=C-D,& y_8&=O-E.
+\end{aligned}
+]
+Then the four conservation equations in the preceding section hold identically. Conversely, every dual-code vector is obtained this way, uniquely up to adding one common constant to all six potentials. Thus the dual code is the cut/tension space of (Q^*=K_{3,3}-e), and (y_i\ne0) for all (i) is exactly a proper (H)-coloring of (Q^*).
+
+In terms of these potentials, the two observables in the Fourier pairing become
+[
+u=y_1+y_2=O+B-A-C,qquad
+v=y_2-y_4-y_7=D+E-A-C.
+]
+So the remaining code enumerator, if the Fourier reduction is repaired, is a count of proper colorings of a second (K_{3,3}-e) with two prescribed pair-sum differences. This is a more concrete combinatorial target than an abstract code weight enumerator: the graph has four degree-three vertices forming a (K_{2,2}), plus one degree-two vertex on each side, with the two degree-two vertices nonadjacent. The prescribed sums compare the pair sums on these three pairs of vertices.
+
+The potential parametrization is an exact algebraic identity for the dual code. It does **not** resolve the earlier Fourier contradiction by itself; the boundary transform and its normalization still require independent reconstruction.
+
 **Explicit off-diagonal witness (must be preserved as a regression test).** For (H=C_3), take boundary states ((a,b)=(1,0)) and ((c,d)=(1,2)), and internal edge labels in the order ((AY,AZ,BX,BY,BZ,CX,CY,CZ)) equal to ((1,2,1,1,2,1,1,2)). The port sums are (b=1+2=0) and (d=1+1=2). The vertex weights are (A=1), (X=0), (B=C=1), and (Y=Z=0) modulo 3. Every internal edge has nonzero label and every one of the eight adjacent vertex-weight pairs is unequal. Hence (D_{C_3}((1,0),(1,2))\ge1). This is in the class (a=c, U\ne V), so the transfer is not diagonal. Any Fourier reduction that forces diagonal support is demonstrably incomplete or incorrect.
 
 ## Critical remaining obligations
