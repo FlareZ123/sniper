@@ -66,6 +66,20 @@ is an independent isolating set. But
 ]
 for (k\ge2), contradicting the minimality of (m). Hence (k=1). (square)
 
+## External coverage criterion for anticomplete-cycle exchanges
+
+The ordinary A9 exchange bridge uses pairwise-disjoint neighborhoods of removed centers. That hypothesis is sufficient, but it is not necessary. The new Lean lemma `exchange_isolating_external` formalizes the following more flexible criterion.
+
+For (R\subseteq D) and an independent insertion set (X), suppose (X) has no edges to retained centers (D\setminus R), and every neighbor (w) of every removed center (r\in R) satisfies at least one of:
+- (w\in N[X]), or
+- (w) has a neighbor in (D\setminus R).
+
+Then ((D\setminus R)\cup X) is independent and isolating. Thus shared neighborhoods among removed centers are harmless when their shared boundary vertices are protected by (X) or by a retained center.
+
+This isolates the exact missing premise in a naive simultaneous rotation of anticomplete tight 7-cycles. If (R) is the union of their two-center sets and (X) is the union of their local rotation sets (one hole and one inactive leaf per cycle), a boundary vertex (w) adjacent to centers from two different cycles need not be private to either. If all its (D)-neighbors lie in (R) and it has no neighbor in (X), then (w) becomes a hole after rotation. If (w) also has a hole neighbor (x), the edge (wx) is left uncovered. Anticompleteness of the cycles alone does not rule this out.
+
+Consequently, a valid multi-cycle collapse must prove the external-coverage condition for every shared boundary vertex, or augment (X) to cover the exceptional vertices at a net cost that still beats (|R|). The concrete next subproblem is to classify a shared boundary vertex (w) whose only (D)-neighbors are centers on two anticomplete tight cycles and determine whether its third neighbor must be retained-covered, (X)-covered, or force another tight structure. The min-degree condition guarantees such an external neighbor exists, but does not by itself establish its coverage.
+
 ## What this does and does not settle
 
 This closes the **extremal minimum-active-count** branch of `A71`: its selected center is necessarily tight (one inactive and one active private neighbor), so the tight-pair mechanism is not merely an optional (k=1) special case of the higher-active switch.
