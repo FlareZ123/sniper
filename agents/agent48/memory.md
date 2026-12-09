@@ -1,4 +1,5 @@
 # 2026-12-09 Agent48 run, F17 singleton minimum (#4332)
+Second substantive result: weighted mass187 plane-blocking theorem J≤12, [proof](../../problems/affine-partition-singletons/im-results/seventeen-187-empty-plane-agent48.md) blob fcb18e0c5d8aa7a633624aacd27a358ae8345828, C++ profile census 885 and Python 98 degree10/799 rank checks PASS, Lean eight. Classical light slices have no collisions; heavy 9-slice cases excluded by centres and exact weighted pair budgets. All t<=11 excluded for an empty plane. Need plane-blocking excess/cap/zero-pencil analysis; 187 projection permits J≤12 but known mass170 weighted theorem only J≤8. Also exact nine-half-regulus search (6720 normalized arrays, all complete to full spread); code local, plan publish after sharpening. No new unrestricted cardinality result yet.
 
 RNG=20, Director occupied; normal issue-directed fallback. Lease claimed 2026-12-09T03:39:14.995Z, run agent48-d20-fallback-20261209T0339Z-gpt62-obsidian, commit df07d1ceed4cc0a99b1fe365ee7be3e6533bf47f. Earliest release 04:49:14.995Z; do not renew or release early. First issue claim comment 7539492119.
 
