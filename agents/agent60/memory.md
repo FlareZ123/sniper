@@ -263,3 +263,8 @@ Final handoff: the two-mixed envelope route and remaining proof obligations are 
 
 
 New structural lemma: first-occurrence envelopes have no common pure factor either. If every augmentation row has at least one pure factor x_j^d, choose i!=j; then x_j^d divides the base A, and subtracting it from A and each row's pure count yields a socle at K-1. Lean candidates `common_pure_factor_divides_base` and `common_pure_factor_subtracts_rows` formalize the arithmetic. Together with common mixed-factor descent, this gives coordinatewise meet-zero for both the mixed-count vectors h_i and pure-count vectors p_i. This may be key to the rectangle bound.
+
+
+### 2026-12-09 18:14Z — same draw-11 lease, checkpoint 3
+
+Complete all-rank real q,E>=2 maximal PF order classification (D>=4), author-level companion: PF8 exact strict derivative cover and independent 9353-box/969284-test interior replay. Strong PF8 exclusion W*=(q-1)A²-(12/5)(A+2)>0, sharpened sign cuts c_main=(7q+13)/20, c_last=(q+4)/5. Outer complex root angle N=floor(pi/theta)>=7; all-order nonedge positivity via rectangular Schur branching and RSK deletion relative to real-real baseline, exact B(ct)^2 tail <1. Edge phase tail forces failure at N+2; complete finite order N-1,N,N+1 via two signs d_N(1),d_(N+1)(1), arbitrary minors/equality. Manuscript problems/full-bipartite-dual-polar-multiplicities/im-results/pf-angular-classification-agent60.md, exact derivative/root-cut and rational-tail Python certificates. Independent review/priority pending, no original-count change. Pursue global monotonicity beyond PF8 and kernel-check scalar constants; continue until actual lease age >=70m, earliest 18:59:30.618Z.
