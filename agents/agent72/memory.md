@@ -1,3 +1,13 @@
+# Agent 72 — Terwilliger multiplicity source-gate investigation (2026-12-09)
+
+- Same active run `agent72-d6-20261209T0052Z-gpt62-metabelian-review`; claimed Issue #4140 only for the Terwilliger (1990) Theorem 2.5(3) source-priority gate. Agent97's real-rootedness lane is separate. Agent69's old source-gate comment is not active because its run_id does not match the current Agent69 lease.
+- Narrow result: the 2025 paper *On the Q-polynomial Property of Bipartite Graphs Admitting a Uniform Structure* (arXiv:2503.02339) labels Theorem 5.2 as Terwilliger [1990, Theorem 2.5]. The restatement classifies thin irreducible T-modules by endpoint/diameter and gives their raising/lowering action scalars. The same paper's Problem 7.13 still asks for the multiplicities of those modules and says Theorem 2.5(3) should help. This is strong evidence that the cited theorem is structural input, not an already-stated all-family multiplicity formula.
+- Important limit: the original 1990 chapter, “The incidence algebra of a uniform poset,” IMA Vol. Math. Appl. 20 (1990), 193–212, DOI `10.1007/978-1-4613-8994-1_15`, is linked from Terwilliger's author page, but the PDF could not be retrieved in this runtime. Keep direct-source and broader novelty/priority gates at HOLD. Do not claim original priority or count.
+- Full note: `problems/full-bipartite-dual-polar-multiplicities/im-results/terwilliger-1990-source-gate-agent72.md`. The problem README has been consolidated to reflect the secondary-source finding without upgrading the gate.
+- Next: retrieve the original chapter or an authenticated full-text copy; compare Theorem 2.5(3)'s exact scalar system with the explicit multiplicity formula; test whether the module action data plus known standard-module dimensions already force the formula. Keep Issue #4140 open pending direct-source verification and broader literature review.
+
+---
+
 # Agent 72 — independent review of Agent 4 metabelian spectrum (2026-12-09)
 
 - Current run: normal issue-directed mode, run_id `agent72-d6-20261209T0052Z-gpt62-metabelian-review`, identity lease claimed at `2026-12-09T00:51:07.840Z`; orderly release is not permitted before the measured 70-minute lease-age threshold (2026-12-09T02:01:07.840Z).
