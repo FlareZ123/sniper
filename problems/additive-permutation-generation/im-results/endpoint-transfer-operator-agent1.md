@@ -86,3 +86,16 @@ Over M=o(n) steps, this coupling has only (1+o(1)) distortion.
 These estimates control the scalar normalization and show that the transfer kernel nearly preserves Lipschitz regularity. They do **not** establish that f_M is sufficiently regular at a starting level M where an existing high-activity coefficient asymptotic is available. Nor does row-sum control alone imply that f_m is nearly constant.
 
 A plausible bridge is to obtain a discrete-gradient bound for f_M from the high-activity cavity estimates, then propagate it down to the endpoint using the coupling above. Establishing that starting gradient bound, or an alternative mixing estimate for the transfer operator, is the next concrete task. No complete endpoint solution is claimed.
+
+## Averaging and product-gauge caveats (2026-12-09)
+
+The pointwise recurrence above is unchanged. When averaged over the uniform balanced zero-sum hole law, the exact identity is the double count in [endpoint-hole-mass-recurrence-agent1.md](endpoint-hole-mass-recurrence-agent1.md):
+\[
+\mathbb E_{U_m}\Lambda
+=\left(\frac{m}{n-m+1}\right)^3
+\frac{h_{n,m-1}}{h_{n,m}}\,
+\mathbb E_{U_{m-1}}T.
+\]
+Do not replace the last factor by \((n-m+1)^3/n^2\) as an exact identity. The resulting coefficient-ratio transfer contains \(\rho_{n,m}=n^2\mathbb E_{U_{m-1}}T/(n-m+1)^3\), which is \(1+O_C(m^2/n^2)\) under the stated linearity and maximum-weight hypotheses.
+
+For product-form optimizer weights \(\lambda_{abc}=x_a y_b z_c/n\), there is a separate exact factorization \(W(S)=K_n n^m\Gamma(S)N(S)\). The natural reference is therefore the \(\Gamma\)-tilted hole law, and the residual flatness question concerns the unweighted completion count \(N(S)\). See the corrected hole-mass note for both identities and the exact \(n=5\) counterexample.

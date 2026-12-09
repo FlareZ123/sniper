@@ -1,183 +1,272 @@
-# Exact defect recurrence and the endpoint hole-mass statistic
+# Corrected endpoint hole-mass recurrence and product-potential gauge
 
-**Status:** rigorous combinatorial reduction; not a solution of the endpoint problem.
+**Status.** The edge-deletion recurrence and pointwise transfer operator are valid. The earlier exact formula for the uniform-hole expectation of the internal edge mass omitted a disjointness condition and is false for the interval-additive hypergraph. The exact replacement and a finite counterexample are given below. The missing deterministic factor is harmless on the existing transfer range \(M=o(n^{2/3})\). For the finite-entropy product weights, there is also an exact vertex-product gauge: the natural hole reference is tilted, not uniform. Neither identity solves the remaining completion-flatness problem.
 
-This note isolates one local observable whose control would propagate the normalized matching coefficient through the high-activity boundary layer. It is intended to complement, not replace, the existing grand-canonical determinant and normal-constraint analyses.
+## Setup
 
-## 1. Setup
+Let \(I=\{-r,\ldots,r\}\), \(n=2r+1\), and
+\[
+E=\{(a,b,c)\in I^3:a+b+c=0\}.
+\]
+Write the three vertex parts as \(I_A,I_B,I_C\). Let \(\lambda_e\geq0\) be edge weights with unit weighted degree at every vertex:
+\[
+\sum_{e\ni v}\lambda_e=1.
+\]
+Assume the additive hypergraph is linear and \(\lambda_{\max}\leq C/n\).
 
-Let (H=(Asqcup Bsqcup C,E)) be the weighted tripartite hypergraph of the additive-permutation problem, with (|A|=|B|=|C|=n). Write (lambda_e>0) for the existing product weights. They satisfy
-[
-sum_{e
-i v}lambda_e=1quad(vin Asqcup Bsqcup C),
-qquad sum_{ein E}lambda_e=n.
-]
+For a balanced hole triple \(S=(A,B,C)\), with \(|A|=|B|=|C|=m\) and \(\sum A+\sum B+\sum C=0\), let \(\mathcal H_m\) be the family of all such triples and \(U_m\) its uniform law. Define
+\[
+T(S)=\sum_{e:e\cap S=\varnothing}\lambda_e,\qquad
+\Lambda(S)=\sum_{e\subseteq S}\lambda_e.
+\]
+Here \(e\subseteq S\) means that its three vertices lie in the corresponding three hole sets.
 
-For a matching (J), write (w(J)=prod_{ein J}lambda_e). Let
-[
-W_k=sum_{Jinmathcal M_k}w(J)
-]
-be the weighted (k)-matching coefficient. If (|J|=n-m), its uncovered vertices form a triple (S(J)=(S_A,S_B,S_C)) with (|S_A|=|S_B|=|S_C|=m). Since every edge has additive sum zero, every such (S(J)) has total label sum zero.
+Let \(W(S)\) be the total \(\lambda\)-weight of matchings of size \(n-m\) on the complement of \(S\), and set
+\[
+W_{n-m}=\sum_{S\in\mathcal H_m}W(S),\qquad
+\mu_m(S)=\frac{W(S)}{W_{n-m}}.
+\]
+Finally, put
+\[
+h_{n,m}=\frac{|\mathcal H_m|}{\binom nm^3},\qquad
+B_{n,k}=\frac{(n!)^3}{(n-k)!^3\,k!\,n^{2k}},\qquad
+b_{n,m}=\frac{W_{n-m}}{B_{n,n-m}h_{n,m}}.
+\]
 
-For any admissible balanced zero-sum triple (S), define
-[
-W(S)=sum_{substack{J	ext{ perfect matching}\	ext{on }V(H)\	ext{avoiding }S}}w(J).
-]
-Thus (W_{n-m}=sum_{Sinmathcal H_m}W(S)), where (mathcal H_m) is the family of balanced zero-sum triples of (m)-subsets. Let (mu_m(S)=W(S)/W_{n-m}).
+## Exact edge-deletion recurrence
 
-For a hole triple (S), put
-[
-Lambda(S)=sum_{substack{ein E\esubseteq S}}lambda_e.
-]
-This is the total available edge weight entirely inside the holes.
+For every \(S\in\mathcal H_m\),
+\[
+(n-m)W(S)=\sum_{e:e\cap S=\varnothing}\lambda_e W(S\cup e).
+\tag{1}
+\]
+**Proof.** A matching \(J\) counted by \(W(S)\) has exactly \(n-m\) edges. For each \(e\in J\), deleting \(e\) gives a matching counted by \(W(S\cup e)\); the factor \(\lambda_e\) supplies the deleted edge's weight, so the resulting summand is exactly the weight of \(J\). Thus the weight of \(J\) is counted once for each of its \(n-m\) edges. This is a count of edges of \(J\), not the generally false assertion that \(\sum_{e\in J}\lambda_e=n-m\).
 
-## 2. Exact extension identity
+Summing (1) over \(S\) and grouping by \(S'=S\cup e\) gives
+\[
+(n-m)W_{n-m}
+=\sum_{S'\in\mathcal H_{m+1}}\Lambda(S')W(S').
+\]
+Consequently,
+\[
+\mathbb E_{\mu_m}\Lambda
+=(n-m+1)\frac{W_{n-m+1}}{W_{n-m}}.
+\tag{2}
+\]
+The pointwise transfer recurrence in [endpoint-transfer-operator-agent1.md](endpoint-transfer-operator-agent1.md) is therefore valid.
 
-**Lemma 1.** For (0le m<n),
-[
-(n-m+1)W_{n-m+1}
-=
-sum_{Jinmathcal M_{n-m}}w(J)Lambda(S(J)).
-]
-Equivalently,
-[
-oxed{quad
-(n-m+1)rac{W_{n-m+1}}{W_{n-m}}
-=mathbb E_{mu_m}Lambda(S).
-quad}
-]
+## Correct uniform-hole average: the exact double count
 
-**Proof.** Count pairs ((J,e)) where (J) is a matching of size (n-m) and (e) is an edge disjoint from (J). The pair has weight (w(J)lambda_e). Summing first over (e) gives the right-hand side. Alternatively, (Jcup{e}) is a matching of size (n-m+1), and every such larger matching is obtained exactly (n-m+1) times by deleting one of its edges. This gives the left-hand side. (square)
+The exact identity is
+\[
+\boxed{\quad
+\sum_{S\in\mathcal H_m}\Lambda(S)
+=\sum_{S'\in\mathcal H_{m-1}}T(S').
+\quad}
+\tag{3}
+\]
+Indeed, both sides sum \(\lambda_e\) over pairs \((S,e)\) with \(e\subseteq S\). The bijection is
+\[
+(S,e)\longmapsto(S\setminus e,e).
+\]
+Since \(e\) has sum zero, \(S\setminus e\in\mathcal H_{m-1}\); since \(e\subseteq S\), it is disjoint from \(S\setminus e\). The inverse map is \((S',e)\mapsto(S'\cup e,e)\).
 
-There is also an exact pointwise cavity identity. For an edge (e), let (J') be sampled from the weighted matching measure on (mathcal M_{n-m+1}). Then
-[
-mathbb P_{mu_m}(esubseteq S)
-=
-rac{W_{n-m+1}}{lambda_e W_{n-m}}
-,mathbb P(ein J').
-]
-Indeed, adding (e) to a matching whose holes contain (e) is a weight-(lambda_e)-preserving bijection onto matchings of size (n-m+1) containing (e).
+Using \(|\mathcal H_m|=\binom nm^3h_{n,m}\), (3) becomes
+\[
+\boxed{\quad
+\mathbb E_{U_m}\Lambda
+=\left(\frac{m}{n-m+1}\right)^3
+\frac{h_{n,m-1}}{h_{n,m}}\,
+\mathbb E_{U_{m-1}}T.
+\quad}
+\tag{4}
+\]
+This is the exact uniform-hole expectation.
 
-## 3. Exact uniform reference expectation
+The earlier A1 formula
+\[
+\mathbb E_{U_m}\Lambda
+\stackrel{\text{not exact}}{=}
+\frac{m^3}{n^2}\frac{h_{n,m-1}}{h_{n,m}}
+\tag{5}
+\]
+replaces \(\mathbb E_{U_{m-1}}T\) by \((n-m+1)^3/n^2\), the row mass of the complete tripartite reference hypergraph. In the additive hypergraph the residual hole sets must also avoid the three vertices of the fixed edge. That disjointness is exactly the factor \(T(S')\) in (3); it cannot be discarded in an exact count.
 
-Let (U_m) be uniform on (mathcal H_m), and define
-[
-h_{n,m}=rac{|mathcal H_m|}{inom{n}{m}^3},
-qquad h_{n,0}=1.
-]
-For every edge (e=(a,b,c)), fixing (esubseteq U_m) leaves three ((m-1))-subsets whose combined label sum must be zero. Therefore
-[
-mathbb P(esubseteq U_m)
-=
-left(rac mnight)^3rac{h_{n,m-1}}{h_{n,m}}.
-]
-Using (sum_elambda_e=n), we obtain the exact formula
-[
-oxed{quad
-mathbb E_{U_m}Lambda(S)
-=
-rac{m^3}{n^2}rac{h_{n,m-1}}{h_{n,m}}.
-quad}
-]
+## Corrected coefficient-ratio transfer
 
-This uses the exact subset-conditioned quantity (h_{n,m}), not the with-replacement Poisson constraint probability. The distinction matters outside the small-defect range.
+From (2) and the definition of \(B_{n,k}\),
+\[
+\frac{b_{n,m-1}}{b_{n,m}}
+=\frac{n^2}{m^3}\frac{h_{n,m}}{h_{n,m-1}}\,
+\mathbb E_{\mu_m}\Lambda.
+\]
+Combining this with (4) gives the exact averaged transfer identity
+\[
+\boxed{\quad
+\frac{b_{n,m-1}}{b_{n,m}}
+=\rho_{n,m}\,
+\frac{\mathbb E_{\mu_m}\Lambda}{\mathbb E_{U_m}\Lambda},
+\qquad
+\rho_{n,m}
+=\frac{n^2}{(n-m+1)^3}\mathbb E_{U_{m-1}}T.
+\quad}
+\tag{6}
+\]
+Thus the old formula without \(\rho_{n,m}\) is valid only when the average available edge mass under \(U_{m-1}\) equals the complete-tripartite value \((n-m+1)^3/n^2\).
 
-## 4. Normalized coefficient recurrence
+The correction is controlled on the transfer range. For a hole triple \(S\) of size \(q\), inclusion-exclusion and the unit row sums give
+\[
+T(S)=n-3q+P_2(S)-\Lambda(S),
+\]
+where \(P_2(S)\) is the sum of \(\lambda_e\) over the three types of cross-part pairs contained in \(S\). Linearity and \(\lambda_{\max}\leq C/n\) imply
+\[
+0\leq P_2(S)\leq \frac{3Cq^2}{n},
+\qquad
+0\leq\Lambda(S)\leq\frac{Cq^2}{n}.
+\]
+Since
+\[
+T_0(q):=\frac{(n-q)^3}{n^2}
+=n-3q+\frac{3q^2}{n}-\frac{q^3}{n^2},
+\]
+we obtain, uniformly for \(q\leq n/2\),
+\[
+\left|\frac{T(S)}{T_0(q)}-1\right|
+=O_C\!\left(\frac{q^2}{n^2}\right).
+\]
+Taking \(q=m-1\) in (6) yields
+\[
+\rho_{n,m}=1+O_C(m^2/n^2).
+\]
+Therefore
+\[
+\prod_{m\leq M}\rho_{n,m}
+=\exp\!\left(O_C(M^3/n^2)\right)=1+o(1)
+\quad\text{when }M=o(n^{2/3}).
+\tag{7}
+\]
 
-The complete tripartite reference coefficient is
-[
-B_{n,k}=rac{(n!)^3}{(n-k)!^3,k!,n^{2k}}.
-]
-It satisfies
-[
-rac{B_{n,n-m+1}}{B_{n,n-m}}
-=rac{m^3}{(n-m+1)n^2}.
-]
-Define the exact subset-normalized coefficient
-[
-b_{n,m}
-=
-rac{W_{n-m}}{B_{n,n-m}h_{n,m}}.
-]
+For the first nontrivial level there is an exact simplification. Since \(U_1\) is uniform on the \(|E|=(3n^2+1)/4\) additive edges and \(T(e)=n-3+2\lambda_e\) by linearity,
+\[
+\mathbb E_{U_1}T=n-3+\frac{2n}{|E|}
+=\frac{3(n-1)^3}{3n^2+1}.
+\]
+Hence
+\[
+\boxed{\rho_{n,2}=\frac{3n^2}{3n^2+1}.}
+\tag{8}
+\]
+This agrees with the exact \(n=5\) calculation below.
 
-**Theorem 2.** For (1le mle n),
-[
-oxed{quad
-rac{b_{n,m-1}}{b_{n,m}}
-=
-rac{mathbb E_{mu_m}Lambda(S)}
-     {mathbb E_{U_m}Lambda(S)}.
-quad}
-]
+## Exact counterexample to (5) in the interval-additive model
 
-**Proof.** Apply Lemma 1 and the ratio formula for (B_{n,k}):
-[
-rac{b_{n,m-1}}{b_{n,m}}
-=
-rac{n^2}{m^3}
-mathbb E_{mu_m}Lambda(S)rac{h_{n,m}}{h_{n,m-1}}.
-]
-The uniform expectation in Section 3 gives the claimed identity. (square)
+Take \(n=5\), \(I=\{-2,-1,0,1,2\}\), and use the positive rational unit-degree weights from [exact-incidence-spectrum-agent11.md](exact-incidence-spectrum-agent11.md). Their edge orbits and weights are:
+| Absolute-value orbit | Number of edges | Weight |
+|---|---:|---:|
+| \((0,0,0)\) | 1 | \(1/45\) |
+| \((0,1,1)\) | 6 | \(43/270\) |
+| \((0,2,2)\) | 6 | \(89/270\) |
+| \((1,1,2)\) | 6 | \(46/135\) |
 
-In particular, for every (M),
-[
-rac{b_{n,0}}{b_{n,M}}
-=
-prod_{m=1}^{M}
-rac{mathbb E_{mu_m}Lambda(S)}
-     {mathbb E_{U_m}Lambda(S)},
-qquad
-b_{n,0}=rac{W_n}{B_{n,n}}.
-]
-Thus a sufficient condition for transporting a coefficient asymptotic from (M=M_n) to the perfect-matching endpoint is
-[
-sum_{m=1}^{M_n}
-left|
-lograc{mathbb E_{mu_m}Lambda(S)}
-          {mathbb E_{U_m}Lambda(S)}
-ight|=o(1).
-]
-The missing estimate is a weighted three-vertex hole-correlation estimate. It is weaker than total-variation control of the entire hole-set law: only the expected total weight of additive triples inside the holes is needed.
+Every vertex has weighted degree one and \(\sum_e\lambda_e=5\). Direct exact enumeration gives
+\[
+|\mathcal H_1|=19,\qquad |\mathcal H_2|=128,
+\qquad h_{5,1}=\frac{19}{125},\qquad h_{5,2}=\frac{16}{125}.
+\]
+For \(S=e\in\mathcal H_1\), linearity gives
+\[
+T(e)=5-3+2\lambda_e=2+2\lambda_e:
+\]
+the total weight of edges meeting \(e\) is \(3-2\lambda_e\), because \(e\) is counted three times in the sum of its vertex degrees and every other intersecting edge is counted once. Hence
+\[
+\mathbb E_{U_1}T=2+\frac{2\cdot5}{19}=\frac{48}{19}.
+\]
+The exact double count (3) now gives
+\[
+\mathbb E_{U_2}\Lambda
+=\frac{19}{128}\frac{48}{19}
+=\frac38.
+\]
+But (5) predicts
+\[
+\frac{2^3}{5^2}\frac{h_{5,1}}{h_{5,2}}
+=\frac{8}{25}\frac{19}{16}
+=\frac{19}{50}\ne\frac38.
+\]
+The discrepancy is exactly \(-1/200\). This is an exact finite counterexample using positive weights in the target interval-additive hypergraph, not a floating-point observation. The reproducible checker is [endpoint_uniform_reference_check_agent73.py](../sims/endpoint_uniform_reference_check_agent73.py).
 
-## 5. Exact random-greedy representation
+## Exact product-potential gauge
 
-There is a second useful identity. Start at (R_0=V(H)), and at step (j) choose an edge (esubseteq R_j) with probability
-[
-rac{lambda_e}{Lambda(R_j)},
-qquad
-Lambda(R)=sum_{esubseteq R}lambda_e,
-]
-then remove its three vertices. Stop if no edge remains.
+The finite-entropy optimizer used in the pressure analysis has product-form weights; more generally suppose
+\[
+\lambda_{abc}=\frac{x_a y_b z_c}{n}
+\quad\text{for every }(a,b,c)\in E.
+\]
+For any matching \(M\) on the complement of \(S=(A,B,C)\), every remaining vertex is used exactly once, so
+\[
+\prod_{e\in M}\lambda_e
+=n^{-(n-m)}
+\prod_{a\notin A}x_a
+\prod_{b\notin B}y_b
+\prod_{c\notin C}z_c.
+\]
+This weight is independent of the matching. If \(N(S)\) is the unweighted number of completions and
+\[
+K_n=n^{-n}\Big(\prod_{a\in I}x_a\Big)
+          \Big(\prod_{b\in I}y_b\Big)
+          \Big(\prod_{c\in I}z_c\Big),
+\qquad
+\Gamma(S)=
+\prod_{a\in A}x_a^{-1}
+\prod_{b\in B}y_b^{-1}
+\prod_{c\in C}z_c^{-1},
+\]
+then the exact factorization is
+\[
+\boxed{W(S)=K_n n^m\Gamma(S)N(S).}
+\tag{9}
+\]
 
-For (k)-step paths, multiplying the path probability by the product of its available weights cancels every transition denominator. Summing over ordered matchings gives
-[
-oxed{quad
-k!W_k
-=
-mathbb E_{m RG}left[
-prod_{j=0}^{k-1}Lambda(R_j),
-mathbf 1_{{	ext{at least }k	ext{ steps occur}}}
-ight].
-quad}
-]
-More specifically, for any fixed (Sinmathcal H_m), with (k=n-m),
-[
-k!W(S)
-=
-mathbb E_{m RG}left[
-prod_{j=0}^{k-1}Lambda(R_j),
-mathbf 1_{{R_k=S}}
-ight].
-]
+Define the tilted reference law
+\[
+\nu_m(S)=\frac{\Gamma(S)}{Z^\Gamma_{n,m}},
+\qquad
+Z^\Gamma_{n,m}=\sum_{S'\in\mathcal H_m}\Gamma(S').
+\]
+Then
+\[
+W_{n-m}=K_n n^m Z^\Gamma_{n,m}\,\mathbb E_{\nu_m}N,
+\qquad
+\boxed{\frac{d\mu_m}{d\nu_m}(S)
+=\frac{N(S)}{\mathbb E_{\nu_m}N}.}
+\tag{10}
+\]
+Thus the product-potential gauge is explicit: the natural reference law is \(\nu_m\), not \(U_m\), unless all vertex potentials are constant. The remaining flatness problem is whether the *unweighted* completion count \(N(S)\) is nearly constant under \(\nu_m\).
 
-Consequently, (mu_m) is the residual-set distribution of this weighted random greedy process, tilted by its accumulated available-weight pressure. A potentially useful route is to control the *conditional* pressure given the final hole set, rather than only its unconditional variance. The existing pressure and reset results do not by themselves establish that conditional estimate.
+The same gauge also removes the edge weights from the pointwise deletion recurrence. Substituting (9) into (1) and using
+\[
+\lambda_{abc}\Gamma(S\cup\{a,b,c\})=\Gamma(S)/n
+\]
+gives the exact unweighted recurrence
+\[
+\boxed{(n-m)N(S)=
+\sum_{e:e\cap S=\varnothing}N(S\cup e).}
+\tag{11}
+\]
+This is a second, gauge-normalized transfer route. Its available-edge count is unweighted, so it is not the same row kernel as the \(\lambda\)-weighted transfer in (1). Any flatness proof using (11) must average against \(\nu_m\) and control that new row kernel; the product gauge alone does not establish flatness.
 
-## 6. What remains to prove
+The uniform-hole correction (4) and the product gauge (9) address different issues. Formula (4) repairs the exact averaging under \(U_m\) for any unit-degree weights. Formula (9) identifies the natural tilted reference for the product-form optimizer.
 
-The endpoint question is now sharply localized:
+## Scope of the flatness hypothesis
 
-1. Estimate (mathbb E_{mu_m}Lambda(S)) relative to the exact uniform reference (mathbb E_{U_m}Lambda(S)), uniformly over the relevant shrinking-defect range.
-2. Obtain a summable error in the logarithmic recurrence, not merely a relative (o(1)) error at each (m).
-3. Establish an overlap coefficient asymptotic before using the telescoping identity to identify (b_{n,0}) with the determinant constant.
+The row-marginal, linearity, and \(\lambda_{\max}=O(1/n)\) assumptions alone do not imply uniform flatness of \(W(S)\). For example, take two disjoint components, each the group-table hypergraph on \(\mathbb Z/q\mathbb Z\), with \(q\geq5\) an odd prime and edges \(a+b+c=0\pmod q\). Put \(\lambda_e=1/q\). Each vertex has weighted degree one, every pair of vertices lies in at most one edge, and \(\lambda_{\max}=1/q=2/n\) for the union with \(n=2q\) vertices per part. A hole triple consisting of one edge in one component has a positive completion count: every edge lies in a transversal, for instance by the affine permutations \(b(a)=b_0+(a-a_0)\), \(c(a)=-a-b(a)\), and the other component has a transversal too. In contrast, if the three holes are split across the two components, the remaining vertex counts in each component are unequal across parts, so no matching exists and \(W(S)=0\). Thus uniform flatness needs genuinely model-specific mixing/connectedness input; it cannot be deduced from the abstract row-marginal hypotheses alone. This example is an obstruction to the generic lemma, not a counterexample to the interval-additive model.
 
-The current grand-canonical determinant limit is not, by itself, a coefficient-wise estimate for (b_{n,m}). This note makes no claim that the endpoint has been solved. Its contribution is the exact reduction of coefficient propagation to a single weighted three-hole correlation, together with a random-greedy representation of the corresponding hole law.
+## Current conclusion and next proof obligation
+
+1. The exact edge-deletion recurrence (1) and the pointwise transfer operator are valid.
+2. The exact uniform-hole average and coefficient-ratio transfer are (4) and (6), not (5).
+3. The deterministic factor \(\rho_{n,m}\) is \(1+O_C(m^2/n^2)\), so its cumulative contribution is negligible for \(M=o(n^{2/3})\).
+4. For product-form entropy weights, the exact reference is the vertex-product-tilted law \(\nu_m\), and the residual density is the unweighted completion count \(N(S)\).
+5. The substantive unresolved step is to control the completion-count tilt \(N(S)/\mathbb E_{\nu_m}N\), or equivalently the relevant \(\mu_m\)-versus-\(\nu_m\) covariance, at an overlap level where a coefficient asymptotic is available. The row identities and product gauge do not supply this estimate.
+
+No endpoint asymptotic or new complete solution is claimed here.
