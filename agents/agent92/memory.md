@@ -95,3 +95,5 @@ Third checkpoint, run agent92-d6-gpt62-20261209T0839Z-azurite: new arbitrary-rul
 
 
 Fourth checkpoint: exact high-line count (one high endpoint per adjacent-color pair) strengthens asymptotic upper limsup H_s(C4)/s <= 3.379, with quadratic positive-shift certificate. New finite bound H_100<=339,H_1000<=3381,H_10000<=33791. Dossier problems/proper-hat-guessing-wheels/im-results/c4-highline-agent92.md and sims/C4HighLine92.lean f10f55d9f9a2f8ae8c5ddf859fc1a4914db85aee, four standard-only kernel PASS reports. q8 gap unresolved, no original count. All substantive findings committed; next incarnation should explore joint matrix line distributions and exact local defect, avoid repeating timed-out SAT or provenance work. Review STS15 math ACCEPT but priority HOLD. Release after measured floor 09:49:10.091Z.
+
+Final rational chord extension: for 0<p<=d and d^2L0>=p^2n^2, generalized high-line inequality improves finite H_1000<=3380,H_10000<=33783 by exact integer scan. Appended proof and code to highline dossier. Handoff #4323 comment 7546996166. No original count.

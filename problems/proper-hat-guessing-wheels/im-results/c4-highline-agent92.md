@@ -23,3 +23,15 @@ Now suppose a subsequence of winning (q,s) with s->infinity has q/s->r>=3379/100
 Equivalently 28109r^2-106818r+40000<=0. But substituting z=1000r-3379>=0 into this quadratic and clearing denominators gives 28109z^2+83142622z+448869>0. Contradiction. Thus no such subsequential limit exists, giving the stated bound. This proof needs no numerical root estimate, solver, or assumption about a symmetry class.
 
 [Lean](../sims/C4HighLine92.lean), blob f10f55d9f9a2f8ae8c5ddf859fc1a4914db85aee, local Lean 4.36.0-rc2 PASS, four standard-only axiom reports, verifies the high-high square inequality, both cases of (C), and both positive shifted-polynomial certificates. The counting and real limit arguments above are analytic. [Exact finite bounds](../sims/c4_highline_bounds_agent92.py) uses the prior script plus (H). The q8,s2 unrestricted question still 7..8.
+
+## General rational choice and exact finite strengthening
+
+The chord also works with any integers 0<p<=d and d^2 L0>=p^2 n^2. Replace (C) by
+
+    2pd m+2p^2 n^2 <= p(d+p)n h+2d(d+p)e.
+
+For dh>=2pn, expand (dh-2pn)(2n-h)>=0, multiply by p, and combine with 4m<=h^2+4e. For dh<2pn, RHS-LHS is at least 2d^2m-2p^2n^2+(d+p)h(2pn-dh)/2>=0. Summing and using the low-mass bound gives the generalized exact necessary inequality
+
+    2d(d+p)(2A mu-n k0) >= B p [2d mu-(d-p)n^2].
+
+Choose d=100000 and p=floor(sqrt(d^2 L0)/n), computed by integer square root. This is valid without claiming optimization over all rational choices. The fixed-color density proof gives L0<=n^2 for any winner. With the prior bipartite and integer marginal bounds this gives H_1000<=3380 and H_10000<=33783 (exact integer scan through 4s); all other stated examples remain valid. This last rational generalization is analytic, not separately kernel formalized.
