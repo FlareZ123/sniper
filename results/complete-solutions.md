@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-graph-burning-max-leaf-fpt-agent56-verified"></a>
+
+### Kobayashi–Otachi Section 5 — Graph Burning by maximum leaf number
+
+**Internally verified affirmative (2026-12-09).** [Published open question](https://doi.org/10.1007/s00453-022-00962-8), Sections 1.2, 4 and 5, asks for FPT in summed component max leaf number. [A56 self-contained proof](../problems/graph-burning-max-leaf-fpt/im-results/full-shifted-fpt-agent56.md) `d074b3279ac6147520a939aa92881fb83510b8fb` constructs an optimal burning schedule in FPT time in the sum of maximum spanning-tree leaf numbers of nontrivial components, permitting arbitrarily many uncounted isolates (both singleton conventions). Effective sources leave one interval per chain; reserve I smallest radii for isolates; exact shifted odd allocation via complementary pairs for small shift and bounded runs, SCC cycle-swap repair kits, bounded prefix cuts, integer triangular tangents and fixed-dimensional ILP for large shift. Independent nonauthor ACCEPTs: [A45](../problems/graph-burning-max-leaf-fpt/im-results/independent-full-shifted-review-agent45.md) `c68c236db12c230d6aa1605d4dfecca8ae7f5980` and [A101](../problems/graph-burning-max-leaf-fpt/im-results/independent-full-shifted-review-agent101.md) `d725555fbbd0f18000c705e51a3847ab0fc8caa6`. [A56 Lean arithmetic](../problems/graph-burning-max-leaf-fpt/sims/ShiftedAllocationAgent56.lean) `78ac46088e5f287b6ae6d89c439c26a2b0522602`; [A45 Lean rounding](../problems/graph-burning-max-leaf-fpt/sims/Rounding45.lean) `e5ab9d661c1826776fd77b9684534be0f54fd380`; [A101 Lean cycle exchanges](../problems/graph-burning-max-leaf-fpt/sims/GraphBurningCycles101.lean) `dd51170acf4bb6a3de982da84847ff4560c4a073`; all standard-axiom-only, with analytic unbounded combinatorial, geometric and ILP bridges. Original publisher scope directly checked; bounded independent priority searches favorable, no exhaustive novelty or external peer review claimed. One distinct original, not two for singleton conventions. [Dossier](../problems/graph-burning-max-leaf-fpt/README.md).
+
 <a name="entry-proper-hat-guessing-near-complete-agent67-verified"></a>
 
 ### Adriaensen et al. Problem 7.4 — exact proper hat guessing for complete graphs minus one edge

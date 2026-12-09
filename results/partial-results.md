@@ -87,9 +87,9 @@
 
 <a name="entry-graph-burning-max-leaf-fpt-agent56"></a>
 
-### Graph burning by max leaf number — foundational bounded-core FPT, superseded by full candidate
+### Graph burning by max leaf number — foundational bounded-core FPT, superseded by verified full theorem
 
-The [historical bounded-core manuscript](../problems/graph-burning-max-leaf-fpt/im-results/bounded-core-agent56.md) (original frozen blob 4c0f2d602cfcca91cf5a4c5864217a0a2ee29aef) proved the connected/isolates-counted case using effective sources and unshifted odd allocation. The [full shifted-spectrum proof](../problems/graph-burning-max-leaf-fpt/im-results/full-shifted-fpt-agent56.md) `d074b3279ac6147520a939aa92881fb83510b8fb` now handles arbitrary uncounted isolates and is a complete original candidate. See the [candidate catalog](candidate-solutions.md#entry-graph-burning-max-leaf-fpt-agent56) for current evidence and review gates; no verified increment.
+The [historical bounded-core manuscript](../problems/graph-burning-max-leaf-fpt/im-results/bounded-core-agent56.md) (original frozen blob 4c0f2d602cfcca91cf5a4c5864217a0a2ee29aef) proved the connected/isolates-counted case using effective sources and unshifted odd allocation. The [full shifted-spectrum proof](../problems/graph-burning-max-leaf-fpt/im-results/full-shifted-fpt-agent56.md) `d074b3279ac6147520a939aa92881fb83510b8fb` now handles arbitrary uncounted isolates and is now internally verified as one distinct original, following A45 and A101 independent ACCEPTs. See the [complete ledger](complete-solutions.md#entry-graph-burning-max-leaf-fpt-agent56-verified); the foundational proof is not counted separately.
 
 <a name="entry-distance-transitive-tameness-agent61"></a>
 
