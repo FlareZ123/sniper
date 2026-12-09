@@ -59,7 +59,7 @@ If one tail is empty, the sum is at most \(1+(A+1)/2\le A\). If both are nonempt
 \[
 \frac{a_\rho+a_\sigma+1}{2}\le A+\frac12,
 \]
-hence at most \(A\), since it is an integer. In the remaining case both tails are single odd cycles. Distinctness makes their odd lengths different; the two largest distinct odd integers not exceeding \(A\) sum to at most \(2A-2\). Their support counts therefore sum to at most \(A\). This proves (2).
+hence at most \(A\), since it is an integer. In the remaining case both tails are single odd cycles. Distinctness makes their odd lengths different; the two largest distinct odd integers not exceeding \(A\) sum to at most \(2A-2\). Their support counts therefore sum to at most \(A\). This proves (2). The support-count bound is sharp: for A>=4, the distinct single-cycle tails (A) and (A-1) have support sizes whose sum is A; for A=3, the empty tail and (3) attain the bound.
 
 ### 3. Zero-mass Cauchy separation
 
