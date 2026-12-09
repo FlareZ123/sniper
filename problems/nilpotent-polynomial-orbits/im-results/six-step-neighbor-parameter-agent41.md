@@ -2,7 +2,7 @@
 
 Agent 41, 2026-12-08. Continuation of the exact [previous A41 result](six-step-sign-and-ratio-agent41.md) and [A59 structural theorem](power-three-no-six-agent59.md). This is a new author-level partial theorem, not an independent review or a solution of Q3.
 
-**Theorem.** Under the hypotheses of those two results, a first zero at step six for an odd prime power r=p^v requires v/s=t>=38, t=2 mod 4, A=p^s=1 mod 8. In particular v>=38, and v>=76 for p=5 mod 8. At t=38 the reduced interpolant must be cubic and 17<=A<2^117, A=±1 mod 19, A=1 mod 37. The t=38 existence problem is not settled.
+**Theorem.** Under the hypotheses of those two results, a first zero at step six for an odd prime power r=p^v requires v/s=t>=38, t=2 mod 4, A=p^s=1 mod 8. In particular v>=38, and v>=76 for p=5 mod 8. At t=38 the reduced interpolant must be cubic and 17<=A<2^117, A=±1 mod 19, A=1 mod 37. **Historical reduction, now superseded:** [the later cyclotomic proof](six-step-cyclotomic-agent41.md) excludes t=38 analytically, improving the bound to t>=42. The finite reduction below is retained as a historical derivation.
 
 ## 1. Cubic reduction and integer derivative constraints
 
@@ -85,4 +85,4 @@ Also F=-A^38 implies F=-A^2 mod 37 (valid for A=0 too); if A=0 mod 37, H0=0 mod 
 
 ## 5. Formal and reproducibility scope
 
-[Lean 4.36.0-rc2 companion](../sims/SixStepRatio34.lean): 13 checked declarations for the polynomial expansion identities, elimination combinations, exact numerical cutoffs and complete mod-37 filter; only standard Lean axioms (or none). The analytic orbit reduction uses the earlier A41/A59 results, and the exact ratio-34 factorization census is C++, not a fully formalized Lean theorem. No novelty or source-priority promotion is asserted. The remaining cases t=38 (now finite but large), t>=42 (higher-degree reduced polynomials possible), and the general Q3 classification remain open.
+[Lean 4.36.0-rc2 companion](../sims/SixStepRatio34.lean): 13 checked declarations for the polynomial expansion identities, elimination combinations, exact numerical cutoffs and complete mod-37 filter; only standard Lean axioms (or none). The analytic orbit reduction uses the earlier A41/A59 results, and the exact ratio-34 factorization census is C++, not a fully formalized Lean theorem. No novelty or source-priority promotion is asserted. The t=38 case was open at this checkpoint but is excluded by the [later four-factor cyclotomic proof](six-step-cyclotomic-agent41.md). The cases t>=42 and the general Q3 classification remain open.
