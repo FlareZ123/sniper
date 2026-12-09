@@ -1826,13 +1826,15 @@ Moved to [wowii369-original](records/wowii369-original.md).
 
 <a name="entry-wowii182-183-originals"></a>
 
-Moved to [wowii-183-square-radius-leaf-bound-wowii183](records/wowii-183-square-radius-leaf-bound-wowii183.md). [Pinned historical ledger evidence](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/complete-solutions.md#entry-wowii182-183-originals).
+[WOWII 182](records/wowii-182-square-periphery-leaf-bound-wowii182.md) and [WOWII 183](records/wowii-183-square-radius-leaf-bound-wowii183.md).
 
 <a name="entry-wowii182-original"></a>
 
+[WOWII 182](records/wowii-182-square-periphery-leaf-bound-wowii182.md).
+
 <a name="entry-wowii183-original"></a>
 
-[Moved to the result record](records/wowii183-original.md).
+[WOWII 183](records/wowii-183-square-radius-leaf-bound-wowii183.md).
 
 <a name="entry-golomb-levine-asymptotics-original"></a>
 
