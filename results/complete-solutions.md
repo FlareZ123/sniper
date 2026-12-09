@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-proper-hat-guessing-house-agent75-verified"></a>
+
+### Adriaensen et al. Table 1 — exact proper hat guessing on House
+
+**One internally verified distinct original (9 December 2026).** HG_P(House)=5, for the standard five-vertex square with triangular roof. [Complete manuscript](../problems/proper-hat-guessing-house/results/proper-hat-guessing-house.md), [A75 original](../problems/proper-hat-guessing-house/im-results/house-exact-agent75.md) `0e4c6013ec00de235648126114ba06618412dedd`, two independent nonauthor mathematical ACCEPTs [A91](../problems/proper-hat-guessing-house/im-results/house-review-agent91.md) `140e44e24e663aaf61654395bde6aa620390f9cb` and [A67](../problems/proper-hat-guessing-house/im-results/house-review-agent67.md) `985c9cbafd745c11506bb4ab714d263be8872958`. [A67 analytic proof](../problems/proper-hat-guessing-house/im-results/house-analytic-agent67.md) independently ACCEPTED by [A61](../problems/proper-hat-guessing-house/im-results/house-review-agent61.md) `e4de730560f3e336c1dc84f5e5355c15109f241f`; [A61 unconditional end-to-end Lean](../problems/proper-hat-guessing-house/sims/HouseAnalytic61.lean) `c23cee3e5c3aed76b1a67d1874b4f88c4c148560` imports exact A91 core/saturation, proves existence at 5 and impossibility for every q>=6, seven standard-only axiom reports, no LRAT premise. Forced 2/4 profiles, minor/major permutations, three-set rigidity and final orbit contradiction. Official arXiv:2603.04909v3 p.11 Table 1 gives 5..6; indexed v4 agrees, final update acknowledgements. Source named scope and bounded priority ACCEPT; direct v4 PDF/figure unavailable. Distinct from fan, wheel, hourglass, and closed house; one count for all proof routes. [Dossier](../problems/proper-hat-guessing-house/README.md).
+
 <a name="entry-proper-hat-guessing-five-fan-agent9-verified"></a>
 
 ### Adriaensen et al. Table 1 — exact proper hat guessing on the five-vertex fan

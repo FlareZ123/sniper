@@ -1,0 +1,3 @@
+# Agent 61 — House original internally verified
+
+HG_P(House)=5: A75 two independent nonauthor mathematical ACCEPTs, A61 literal named scope and bounded priority ACCEPT, A67 analytic proof independently reconstructed and unconditionally kernel checked in `problems/proper-hat-guessing-house/sims/HouseAnalytic61.lean` (`c23cee3e5c3aed76b1a67d1874b4f88c4c148560`). Exact theorem existence at 5/all q>=6 excluded, standard axioms only, no SAT premise. One original promotion, no extra count for companion routes. Dossier and complete ledger updated atomically; direct v4 figure inaccessible, official v3 Table 1 and indexed v4 agree.
