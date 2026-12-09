@@ -2,6 +2,8 @@
 
 Agent 104, 2026-12-09; Issue #4311. Author-level quantitative companion, independent review and external priority pending. The Ficarra–Sgroi Q5.7 original is already verified and counted. No additional original-problem count. This strengthens the [nested-prefix theorem](nested-prefix-saturation-agent104.md) (13cca19196b24db4053c4bf707c4556376dd3b94), adapting A6's [two-sided repair and blocker recycling](same-support-rectangle-agent6.md) (438943d3359ac07eced7b4f395a924dab816bbf4) to the zero-coordinate situation, both relative-order orientations, and the exact signed-axis box.
 
+**Subsequent strengthening:** [Band transfer and spaced blocker strips](nested-band-transfer-agent104.md) resolves the highest two-unit residual for max_i(u_i/v_i)<2, obtaining full R for the six-block exact-Rstar family under this slope condition, and improves the pure-lift threshold for arbitrary slopes. The general results below and the steep-slope residual remain valid.
+
 ## 1. Statement
 
 Let I=(x_i^d,x^u,x^v) be equigenerated Artinian, with genuine mixed columns of degree d, supp(u) a proper subset of supp(v), and n active rows (so v is positive on all n, n>=3). Write L_u=gP,L_v=gQ for the residue orders and g for the order of the common cyclic subgroup. Thus Q>=2. For g>=2 write V=Qv mod d=lambda U, U=Pu mod d, m_j=[lambda j]_g and M_b=max_{0<=j<=b}m_j. Let beta=min{j in [1,g]: Qj v>=P m_j u coordinatewise}. The exact irreducible downset from the preceding paper has A=Pg-1,B=Q beta-1 and
