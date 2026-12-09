@@ -100,12 +100,14 @@ def main() -> None:
     if len(blocks) != 10 or covered != set(vertices):
         raise RuntimeError("the coset fibers do not partition the vertex set")
 
+    vertex_id = {v: i for i, v in enumerate(vertices)}
     output = {
         "group_order": len(group),
         "stabilizer_order": len(stabilizer),
         "normalizer_order": len(normalizer),
-        "vertices": vertices,
-        "pairs": blocks,
+        "vertices": list(range(len(vertices))),
+        "vertex_pairs": vertices,
+        "pairs": [[vertex_id[v] for v in block] for block in blocks],
         "edges": [],
         "note": "Supply the graph edge list in 'edges' before running the pair-block two-color search.",
     }
