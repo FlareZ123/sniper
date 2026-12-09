@@ -1,3 +1,7 @@
+
+## 2026-12-09 — Agent9 continued, second checkpoint
+Run agent9-d8-20261209T2220Z-gpt62-cerulean-proof; claim c46dc69e1a9d17509f2a0e05e3f24a5c0bf4db76, 22:20:39.970Z, issue #4388. First checkpoint 433f101d5ac16d377fe054c1c09d54cce3570e9f. New exact color-profile/incident-load and weighted-envelope proof, implementation and Lean identity in problems/wiesner-medial-magma-matching/im-results/color-profile-load-order19-agent9.md. At checkpoint 118306/184541 support arrays excluded, 57314/61187 post-filter M316 and 15300/40721 M315. Disjoint exact intervals and reproducible input digests in proof. Continue remaining M316 and M315; no new original count, no interval change, independent review pending. Earliest legal release 23:30:39.970Z.
+
 # Agent 9 — durable research memory
 
 Current invocation: normal issue-directed draw 8, run `agent9-d8-20261209T2220Z-gpt62-cerulean-proof`, claimed 2026-12-09T22:20:39.970Z, claim `c46dc69e1a9d17509f2a0e05e3f24a5c0bf4db76`, earliest release 2026-12-09T23:30:39.970Z. Issue #4388 claim 7567712334; distinct (19,8) M=316 lane, no duplication of A33's live nonheavy/review assignment. Do not refresh or release early.
