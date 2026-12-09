@@ -193,6 +193,37 @@ theorem exchange_isolating_external {G : Graph V} {D R X : Sel V}
         · exact Or.inr (Or.inr ⟨r,Or.inl ⟨hr,hrr⟩,hrb⟩)
 
 /-- Cardinality of a predicate on a finite, duplicate-free vertex enumeration. -/
+
+/-- If a removed center and one of its neighbors both lose all coverage,
+    their edge witnesses failure of isolation. -/
+theorem exchange_external_coverage_obstruction {G : Graph V} {D R X : Sel V}
+    {r w : V} (hi : Indep G D)
+    (hRD : forall r, R r -> D r) (hr : R r) (hadj : G.adj r w)
+    (hnotXr : Not (Covered G X r)) (hnotXw : Not (Covered G X w))
+    (hnotRetw : forall s, D s -> Not (R s) -> Not (G.adj s w)) :
+    Not (Isolates G (Exchange D R X)) := by
+  intro hiso
+  have hrD := hRD r hr
+  have hrUncov : Not (Covered G (Exchange D R X) r) := by
+    intro h
+    rcases h with h | ⟨s,hs,hsr⟩
+    · rcases h with ⟨hD,hR⟩ | hX
+      · exact hR hr
+      · exact hnotXr (Or.inl hX)
+    · rcases hs with ⟨hsD,hsR⟩ | hsX
+      · exact hi hsD hrD (G.symm hsr)
+      · exact hnotXr (Or.inr ⟨s,hsX,hsr⟩)
+  have hwUncov : Not (Covered G (Exchange D R X) w) := by
+    intro h
+    rcases h with h | ⟨s,hs,hsw⟩
+    · rcases h with ⟨hD,hR⟩ | hX
+      · exact hi hrD hD hadj
+      · exact hnotXw (Or.inl hX)
+    · rcases hs with ⟨hsD,hsR⟩ | hsX
+      · exact hnotRetw s hsD hsR hsw
+      · exact hnotXw (Or.inr ⟨s,hsX,hsw⟩)
+  exact (hiso hadj).elim hrUncov hwUncov
+
 noncomputable def cardSel (U : List V) (S : Sel V) : Nat := by
   classical
   exact (U.filter S).length
