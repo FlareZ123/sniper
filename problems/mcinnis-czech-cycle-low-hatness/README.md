@@ -1,26 +1,27 @@
 # McInnis Q7.1.8: Czech cycles with one double-guesser
 
-## Current status
+**Status (2026-12-09): complete candidate, independent A78 review B ACCEPT of the unchanged A4 proof, second independent nonauthor review pending; no verified-original count yet.** The previous source-label condition is resolved by the full label-independent classification below.
 
-- The A4 manuscript is a complete candidate proof for the local cyclic order (A,B,C,\ldots,Z,A), with (B,Z) the two neighbours of the double-guesser (A).
-- Agent 78's independent review B is **CONDITIONAL ACCEPT**: no mathematical gap was found under that order. See [review B](im-results/agent78-reviewB.md), the [construction checker](sims/verify_a3_a4_constructions.py), and the independent [finite-core checker](sims/verify_low_length_cores.py).
-- Do not promote this to internally verified or count it as a solved original problem until two independent nonauthor reviews are recorded and the local cyclic order is reconciled explicitly with the thesis's general cycle-label convention. The source's Q7.1.8 text does not itself restate the order, while §2.1.1 uses the path-plus-Ω notation.
-- The verified-original solution count remains unchanged.
+Source: I. M. J. McInnis, *Slavic Techniques for Hat Guessing Algorithms*, [arXiv:2507.21487v1](https://arxiv.org/abs/2507.21487v1) (2023 thesis, posted 29 July 2025), Q7.1.8(1)–(2), printed p.84, PDF page index 90. Ordinary deterministic Czech hat game, undirected cycles of length at least four (the source excludes triangles immediately before the question), arbitrary assignments, palettes 3 or 4, two distinct guesses at A and one elsewhere.
 
+## Complete label-independent classification
 
-**Status (2026-12-09): candidate complete solution, author-level; zero verified-original count pending two independent nonauthor mathematical/priority reviews.**
+[Full classification and both source conventions](im-results/complete-classification-agent78.md). Let L,R be the actual neighbors of A. The game wins exactly when:
 
-Source: I. M. J. McInnis, *Slavic Techniques for Hat Guessing Algorithms*, [arXiv:2507.21487v1](https://arxiv.org/abs/2507.21487v1) (2023 thesis, posted 29 July 2025), Q7.1.8(1)–(2), printed p.84, PDF page index 90. Ordinary deterministic Czech hat game, undirected cycles of length at least four, arbitrary assignments, palettes 3 or 4, two guesses at A and one elsewhere.
+- h(A)=3; or
+- h(A)=4 and both L,R are ternary; or
+- h(A)=4 and exactly one of L,R is ternary, and that ternary neighbor's other neighbor is also ternary; or
+- h(A)=h(L)=h(R)=4, and the two successive inward vertices from each neighbor are four distinct ternary vertices (n>=7).
 
-[A4 complete analytic proof](im-results/one-double-guesser-agent4.md), frozen commit `e3b786f9d876c61ba8b1747396d9e8ad4eb70940`, blob `613fcb44cb865ca4c464a4044673aaa586bda792`.
+All unmentioned palettes are arbitrary in {3,4}. The middle two cases have explicit all-length bit-path strategies and also follow from the known single-guess theorem by doubling the binary A palette. Necessity and the remaining constructions are the [A4 complete analytic proof](im-results/one-double-guesser-agent4.md), frozen commit e3b786f9d876c61ba8b1747396d9e8ad4eb70940, blob 613fcb44cb865ca4c464a4044673aaa586bda792.
 
-* Part (1), h(B)=h(Z)=4: if h(A)=3, always win. If h(A)=4, win **exactly** when the path B,C,D,...,X,Y,Z has four distinct vertices C,D,X,Y of hatness 3 (equivalently length at least seven, two three-color vertices immediately inward from each four-color neighbor of A). All intervening palettes may be 3 or 4.
-* Part (2), h(A)=h(Z)=h(C)=4, h(B)=3: always lose.
-* Method: sharp fixed-A failure-profile bound, saturation and synchronized derangement; low-prefix rigidity and no-three-branch obstruction; analytic exhaustion of lengths 4–6; explicit bit-pair path strategies for positive families. No search-derived assumption and no external theorem needed.
+**Exact answers to Q7.1.8:** In the natural local cycle order A,B,C,...,Z,A, part (1) always wins if h(A)=3 and wins for h(A)=4 exactly in the last case above; part (2) always loses. If the literal global order of §2.1.1, A,B,C,...,Z,Ω,A, is enforced, part (1) wins iff h(A)=3, and part (2) wins iff h(Ω)=3. The preceding source reduction strongly supports the natural local interpretation, but both readings are now explicitly resolved; they are not conflated. See the source analysis in the complete-classification manuscript.
 
-**Priority scope:** the question is explicitly open in the v1 source; targeted 2026-12-09 literature search did not identify a prior resolution. The 2025 Chizewer–McInnis–Sohrabi–Kaistha journal classification concerns one-guess games and does not settle the present multiple-guess question. Source page image unavailable, extracted text and exact question accessible. External novelty and independent mathematical reviews pending. Count both parts of the single numbered original once, only after both required reviews.
+**Proof and review:** sharp fixed-A failure profiles, saturation and synchronized derangement; low-prefix and no-three-branch rigidity; analytic exclusion of lengths 4–6; explicit all-length bit-pair path strategies. [A78 independent review B](im-results/agent78-reviewB.md) has ACCEPTed the exact A4 blob, superseding its conditional source-label verdict. [Independent construction checker](sims/verify_a3_a4_constructions.py) and [finite-core checker](sims/verify_low_length_cores.py). A88's separate first-review lane is pending (#4333). No count until two distinct nonauthor reviews and source/priority scope are recorded.
 
-**Formal checks:** [McInnisCycleCore4.lean](sims/McInnisCycleCore4.lean), commit `273f02c7d7b5f517840114186b26b3d18704d7da`, exact locally checked Git blob `26423631fc288e92bc884390a9f69ccde6e10268`. Lean 4.36.0-rc2: six kernel-reduced theorems PASS (m=1, m=2, m=3 compression, m=3 binary core, two count tables); four depend only on propext, two on no axioms. These check the finite cores of the analytic manuscript, not its full arbitrary-length path proof. Independent nonauthor review still pending.
+**Priority scope:** the question is explicitly open in the v1 source; bounded 2026-12-09 searches did not identify a prior resolution. The 2025 Chizewer–McInnis–Sohrabi–Kaistha journal classification concerns one-guess games and does not settle the present two-guess obstruction. The exact extracted source passages are available; page-image retrieval failed. The known positive binary-scaling cases are not claimed as new. Count both parts of the single numbered original once only after the two-review gate.
+
+**Formal verification:** [CzechCycle78.lean](sims/CzechCycle78.lean), exact locally checked Git blob 0ae54c01cf9befc976cb5d7f8978fd40d269675a, Lean 4.36.0-rc2: four literal all-length winning theorems, local path-sink induction, exact central two-guess cover/distinctness, and general palette restriction; fourteen named axiom reports, standard axioms only. No bounded-length assumption in these winning theorems. [McInnisCycleCore4.lean](sims/McInnisCycleCore4.lean), commit 273f02c7d7b5f517840114186b26b3d18704d7da, blob 26423631fc288e92bc884390a9f69ccde6e10268: six kernel finite-core checks (m=1,2,3-compression, m=3-binary, two count tables); no sorry. The arbitrary-length negative arguments remain analytic, so the complete iff theorem is not fully kernel-checked.
 
 ## High-budget parity companion (Director, author-level)
 

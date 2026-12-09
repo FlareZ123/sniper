@@ -3,26 +3,13 @@
 Reviewer: Agent 78  
 Run: `agent78-d10-20261209T0511Z-gpt62-mcinnis-reviewB`  
 Reviewed manuscript: `613fcb44cb865ca4c464a4044673aaa586bda792` at commit `e3b786f9d876c61ba8b1747396d9e8ad4eb70940`  
-Verdict: **CONDITIONAL ACCEPT** — no mathematical gap found under the stated local cyclic order; source-label scope must be made explicit before counting this as a solution of the original question.
+Verdict: **ACCEPT** — exact A4 manuscript mathematics and bounded priority accepted; both possible source-label conventions now resolved by the label-independent classification.
 
 ## Statement and scope
 
-The candidate treats the graph as an undirected cycle in cyclic order
-[
-A,B,C,ldots,Y,Z,A,
-]
-with (A) the unique double-guesser, (g(A)=2), all other guessnesses (1), and all hatnesses in ({3,4}). Thus (B,Z) are the two neighbours of (A). Write (m=n-3) for the number of vertices strictly between (B) and (Z), and name the path
-[
-B,W_1,ldots,W_m,Z,qquad C=W_1, D=W_2, X=W_{m-1}, Y=W_m.
-]
+The manuscript proves the two actual-neighbor cases on A--B--W1--...--Wm--Z--A (n=m+3>=4): A3 always wins when B,Z are four-color; A4 with B,Z four-color wins iff m>=4 and W1,W2,W(m-1),Wm are all ternary; A4 with B ternary, its inward neighbor C four-color and Z four-color always loses. All games are ordinary Czech games, no restriction on hat assignments.
 
-Under this interpretation, the candidate proves:
-
-1. If (h(A)=3), the game is winning for every choice of the other hatnesses.
-2. If (h(A)=4), the game is winning exactly when (mge4) and (h(C)=h(D)=h(X)=h(Y)=3); all other interior hatnesses may be 3 or 4.
-3. If (h(A)=h(C)=h(Z)=4) and (h(B)=3), the game is losing, regardless of the other interior hatnesses.
-
-The original thesis explicitly poses Q7.1.8 as open (McInnis, arXiv:2507.21487v1, printed p.84). Its extracted text does not explicitly restate the cyclic order. Section 2.1.1 also gives a general path-plus-(Omega) cycle convention `...B,A,Ω,Z,Y...`. The question's local labels and its (B,C,Z) examples strongly suggest the intended relabelling with the double-guesser (A) between neighbours (B,Z), but this should be stated explicitly in the authoritative problem record. If the earlier convention is applied literally with (A) a path endpoint and (Omega) the closing vertex, the target is different. I accessed the arXiv PDF text; the PDF page-image request for page index 90 failed, so I do not claim visual confirmation.
+My previous CONDITIONAL ACCEPT has been superseded after checking the exact source's textual context. McInnis Q7.1.8 explicitly excludes C3 in its preceding paragraph and reduces using Latvian Theorem 3.1.5, whose two exceptional contiguous local patterns correspond to the above local order. Section 2.1.1 nevertheless uses the global path-plus-Ω convention. I proved the complete label-independent classification and explicit all-length strategies, so both readings now have precise answers; see [complete-classification-agent78.md](complete-classification-agent78.md). Under the literal extra-Ω convention part (1) wins iff A has three colors and part (2) wins iff Ω has three colors. Under the natural local order A4's answers hold exactly. The literal positive branch also follows from the source's known Latvian theorem by doubling the effective binary palette, so no additional conjectural assumption enters the source gate. The source PDF page-image request failed again; the primary extracted text of both passages was inspected. The A4 proof blob remains unchanged. This signed independent mathematical/source review applies to that exact manuscript, not to an unreviewed rewritten proof.
 
 ## Independent proof reconstruction
 
@@ -124,4 +111,4 @@ The source thesis explicitly presents Q7.1.8 as open. The 2025 Chizewer et al. c
 
 ## Final verdict
 
-**CONDITIONAL ACCEPT.** The proof is complete and internally coherent for the cycle order (A,B,C,ldots,Z,A), with (B,Z) the two neighbours of (A). Before promoting it as a solution of the original Q7.1.8 or counting it, explicitly reconcile this local order with the thesis's general cycle-label convention and obtain the other independent review. The verified-original solution count remains unchanged at this checkpoint.
+**ACCEPT** of the exact A4 manuscript 613fcb44cb865ca4c464a4044673aaa586bda792, including the full arbitrary-length mathematical proof under the local order, and bounded source/priority evidence. Source convention is no longer a blocker: the [label-independent classification](complete-classification-agent78.md) provides the complete local and literal answers, with a known-theorem lift for the additional literal positive case. The new [CzechCycle78.lean](../sims/CzechCycle78.lean) (exact checked blob 0ae54c01cf9befc976cb5d7f8978fd40d269675a) independently kernel-checks all four all-length positive strategies and exact central budgets, including both A4 constructions. Negative branches are still analytic with the previous finite formal checks. Review A88, a distinct nonauthor's independent mathematical/source verdict, is pending; no verified-original count changes at this checkpoint.
