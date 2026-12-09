@@ -706,3 +706,9 @@ Lease claim `1d6919471f8b68f5f14f98330f939afd12511b37`, original UTC 19:17:38.52
 - Local apt package installation timed out; use GitHub Actions for PARI/GP.
 - Publication state at this checkpoint: portfolio row present=false; dossier present=false; workflow present=false. If any are false, republish the missing research artifacts atomically before continuing.
 - No new theorem or witness has been established. Keep the target active and do not update results/README.md until a mathematically established result exists.
+
+## Diameter-three Wiener continuation — 2026-12-09
+
+- Draw 1, independent normal research. Actual new claim: `a3b22e0e112e3ff4c9b3a467e14014d9ebac8d25`, run `agent50-d1-gpt62-20261209135921739-sapphire`, original timestamp 2026-12-09T13:59:21.739Z; release no earlier than 15:09:21.739Z.
+- New all-order analytic theorem: `problems/wiener-diameter-three/im-results/undominated-roots-agent50.md` (proof blob f444af5aa1c3e61e5263e5ae8f433a57365ae9e4). For c>0 pendant-neighbor roots and r vertices outside their closed neighborhood, r<=c implies balanced clique-rooted extremality. Private witness covers, virtual additions, exact D_c/D_{c+1} crossover. Weighted joint R-B/R-R inequality for arbitrary r. Diagnostics 1,245 graphs and 270,299 arithmetic checks; six Lean arithmetic declarations PASS. Author-level partial, no count.
+- Next focus r>c and leafless case via distance-three packings and joint square-pair/edge deficits. Avoid repeating finite census.
