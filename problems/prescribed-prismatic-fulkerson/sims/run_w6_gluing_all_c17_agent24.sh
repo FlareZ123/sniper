@@ -60,7 +60,8 @@ grep -Fx "TOTAL canonical 67424" "$out/fourpole.log" > /dev/null
 "$out/W6AddInverseAgent24" "$out/canonical17.txt" "$out/canonical-inverse17.txt" 2>&1 | tee "$out/inverse-full.log"
 run_check "$out/canonical-inverse17.txt" 67428 273083400 "$out/full-type.log"
 "$out/W6DihedralOrbitAgent24" "$out/irreducible-inverse17.txt" "$out/orbit17.txt" 2>&1 | tee "$out/orbit.log"
-run_check "$out/orbit17.txt" 20680 83754000 "$out/orbit-type.log"
+python3 w6_direct_replay.py "$out/fixed17.txt" "$out/irreducible-inverse17.txt" --inputs-only --orbit "$out/orbit17.txt" | tee "$out/orbit-independent.log"
+run_check "$out/orbit17.txt" 18496 74908800 "$out/orbit-type.log"
 
 # Literal full-order verification, not just a successful type-table lookup.
 python3 -u w6_direct_replay.py "$out/fixed17.txt" "$out/irreducible-inverse17.txt" | tee "$out/direct-witnesses.log"

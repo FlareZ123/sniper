@@ -51,6 +51,31 @@ def checked_inputs(fixed_path, inverse_path):
     return fixed, extra
 
 
+def check_orbit(fixed, path):
+    """Independently reconstruct the entire independent D17 x D17 orbit."""
+    from collections import Counter
+
+    bases = {canonical(b) for b in fixed} | {canonical(inverse(b)) for b in fixed}
+    assert len(bases) == 20
+    union = set()
+    sizes = Counter()
+    for b in sorted(bases):
+        orbit = set()
+        for sign in (1, -1):
+            for shift in range(17):
+                q = tuple((sign * x + shift) % 17 for x in b)
+                for start in range(17):
+                    orbit.add(q[start:] + q[:start])
+                    orbit.add(tuple(q[(start - i) % 17] for i in range(17)))
+        assert not union.intersection(orbit), "canonical orbits overlap"
+        sizes[len(orbit)] += 1
+        union.update(orbit)
+    actual = read_orders(path, len(union))
+    assert len(set(actual)) == len(actual) and set(actual) == union
+    assert sizes == {578: 8, 1156: 12} and len(union) == 18496
+    print("PASS exact orbit: 8 x 578 + 12 x 1156 = 18496 distinct orders")
+
+
 def verify_lifts(rows, label):
     comps = compositions_eeo()
     assert len(comps) == 45 and len(BLUE_BOUNDARIES) == 2
@@ -77,8 +102,11 @@ def main():
     parser.add_argument("fixed")
     parser.add_argument("inverse")
     parser.add_argument("--inputs-only", action="store_true")
+    parser.add_argument("--orbit", help="Compare the C++ orbit output against an independent exact expansion")
     args = parser.parse_args()
     fixed, extra = checked_inputs(args.fixed, args.inverse)
+    if args.orbit:
+        check_orbit(fixed, args.orbit)
     if not args.inputs_only:
         original = verify_lifts(fixed, "fixed")
         additional = verify_lifts(extra, "additional-inverse")
