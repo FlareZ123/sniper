@@ -53,6 +53,7 @@ def countExactly (n : Nat) : List Nat → List Nat → Nat → Nat
             (match firstFreeRight n p occ with
               | none => 0
               | some q => countExactly n ps (q :: occ) k)
+          else if k = 0 then 0
           else
             countExactly n ps (p :: occ) (k - 1)
 
