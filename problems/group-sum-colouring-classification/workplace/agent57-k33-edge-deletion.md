@@ -18,31 +18,41 @@ AY, AZ, BX, BY, BZ, CX, CY, CZ.
 ]
 The graph (Q) has six vertices, eight internal edges, and two degree-two port vertices. Attaching its ports to the endpoints of a host edge completes all gadget vertices to degree three. Since the ports are in opposite classes, orienting each copy appropriately preserves bipartiteness. Replacing parallel host edges by separate copies of (Q) removes all parallel edges; the resulting graph is simple.
 
-For a finite abelian group (H), put (S=H\setminus\{0\}). A port state is ((a,b)\in S\times H), where (a) is the external edge label and (b) is the sum of the two internal labels incident with that port. Define
+## Boundary states and transfer
+
+For a finite abelian group (H), put (S=H\setminus\{0\}). Use the boundary state
 [
-D_H((a,b),(c,d))
+(a,U)\in S\times H,
 ]
-to be the number of assignments of nonzero labels to the eight internal edges such that the two port sums are (b,d), respectively, and the endpoint weights at the ends of every internal edge are distinct. In the notation above, the vertex weights are
+where (a) is the external port-edge label and (U) is the *total vertex weight* at the port. Thus the sum of the two internal labels at port (A) is (U-a), and at port (X) it is (V-c).
+
+Define
+[
+D_H((a,U),(c,V))
+]
+to be the number of assignments of nonzero labels to the eight internal edges such that the internal sums at the two ports are (U-a) and (V-c), respectively, and the endpoint weights at the ends of every internal edge are distinct. In the notation above, the vertex weights are
 [
 egin{aligned}
-A&=a+b,& X&=c+d,\\
+A&=U,& X&=V,\\
 B&=BX+BY+BZ,& C&=CX+CY+CZ,\\
 Y&=AY+BY+CY,& Z&=AZ+BZ+CZ.
 end{aligned}
 ]
 The eight required inequalities are (A\ne Y,Z), (X\ne B,C), and (B,C\ne Y,Z).
 
+The ordinary edge tensor on this state space is
+[
+E((a,U),(c,V))=[a=c]\,[U\ne V].
+]
+This is the correct tensor because an ordinary edge forces the two edge labels to agree and requires the endpoint vertex weights to differ.
+
 ## Four-class hypothesis and the algebraic reduction
 
-The ordinary edge tensor on the state space (S\times H) is
-[
-E((a,b),(c,d))=[a=c]\,[b\ne d].
-]
-The four Hamming relations are determined by the two truth values (a=c) and (b=d). If the gadget transfer is constant on these four relations, it has the form
+The four Hamming relations are determined by the two truth values (a=c) and (U=V). If the gadget transfer is constant on these four relations, it has the form
 [
 D=d_I I+d_E E+d_F F+d_G G,
 ]
-where (F=[a\ne c][b=d]) and (G=[a\ne c][b\ne d]). This is the four-dimensional tensor-product Bose--Mesner algebra of (K_{h-1}\square K_h).
+where (F=[a\ne c][U=V]) and (G=[a\ne c][U\ne V]). This is the four-dimensional tensor-product Bose--Mesner algebra of (K_{h-1}\square K_h).
 
 The corresponding four eigenvalues of (D) are
 [
@@ -91,7 +101,7 @@ vertices. Thus this would give a uniform (O(\log P_{\min})) simple bipartite cub
 ## Evidence and verification status
 
 An exhaustive C++ experiment has been added at
-`sims/k33_edge_deleted_transfer_experiment.cpp`. It enumerates all internal nonzero edge assignments for (C_3,C_5,C_7,C_2\times C_2,C_2\times C_3,C_2\times C_4), constructs the full transfer matrix, and checks constancy on the four Hamming relations. The tested instances support the four-class hypothesis, including several groups with 2-torsion. This is finite computational evidence only; it is not a proof for arbitrary finite abelian groups.
+`sims/k33_edge_deleted_transfer_experiment.cpp`. It enumerates all internal nonzero edge assignments for (C_3,C_5,C_7,C_2\times C_2,C_2\times C_3,C_2\times C_4), constructs the full transfer matrix, and checks constancy on the four Hamming relations using (U=a+b) and (V=c+d) (not equality of the internal sums alone). The tested instances support the four-class hypothesis, including several groups with 2-torsion; the script also computes the four radial eigenvalues and exits unsuccessfully if any is zero. All six tested groups pass both checks. This is finite computational evidence only; it is not a proof for arbitrary finite abelian groups.
 
 ## Critical remaining obligations
 
