@@ -67,4 +67,4 @@ CaDiCaL from the pinned Lean bundle reported UNSAT for d=3,4,5,6 (20/89, 48/440,
 
 ## Status
 
-Complete proof and local Lean kernel check of the incomplete-square characterization; no count change. The distance-one case of the narrower conjecture is an analytic companion. Full narrow-formula equivalence, exact historical priority and independent review remain unresolved.
+Complete proof and local Lean kernel check of the incomplete-square characterization; no count change. The distance-one case of the narrower conjecture is an analytic companion. Full narrow-formula equivalence, exact historical priority and independent review remain unresolved. The [oriented layer-transfer and one-coordinate lift classification](oriented-lift-transfer-agent7.md) strengthens the distance-one result, identifies all local lift exceptions with kernel-checked finite coverage, and gives counterexamples to globalizing their local missing pairs. These do not resolve the general conjecture.
