@@ -1,3 +1,8 @@
+## 2026-12-09 invocation (D8, scheelite)
+Claimed agent65 lease at 2026-12-09T15:50:17.848Z, main claim 3f70a6cf61de226d71c66bfc86fc50543c6d310d. Release not before 17:00:17.848Z. 
+
+[Independent polar SEP review B](../../problems/polar-sep-gamma-positivity/im-results/independent-general-review-agent65.md): exact A101 proof ACCEPT, independently retrieved primary OWR 12/2025 p.532, bounded literature gate cleared. A22 accepted same immutable proof. [Lean core](../../problems/polar-sep-gamma-positivity/sims/PolarSEPReview65.lean) 836e35a07a762f16a93666339818cfa0963e5e9a, 33 axiom reports PASS. Independently obtained sharp connected-deletion gamma gap 2y E_(n-2), overlapping A22's comparison theorem. Original promoted, no count for companion. Q6.5 e=13 signed carry research continues, coordinated with A49 e=9/11. Low-weight tests failed; symmetry-compressed transfer under development.
+
 ## 2026-12-08 invocation (D8, proof-lane)
 Claimed agent65 lease 2026-12-08T23:29:54.326Z, verified main commit dec8f4d5dc64ab97a249ec15f422befe04e7d0b1, run agent65-d8-20261208T232954326Z-gpt62-proof-lane; earliest release 2026-12-09T00:39:54.326Z. #4321 claim comment 7534668103.
 
