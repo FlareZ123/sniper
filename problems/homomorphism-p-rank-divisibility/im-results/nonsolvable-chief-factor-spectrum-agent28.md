@@ -275,3 +275,7 @@ For infinite Pi the same structural span is exact, and finite generation follows
 - The previous sections and companion manuscript establish the squarefree log algebra, exact solvable ideal and local chief-factor section formula. The new theorem combines those with the proved congruence (4), no-fusion cyclic-class comparison (5), and central-quotient field-coset descent. No complete Lean formalization of algebraic group theory is claimed.
 
 This completes the arbitrary restricted-prime-set finite-target classification in the squarefree cyclic-source, q=1 mod M regime. It does not claim an unrestricted solution for other source types or source primes not 1 modulo the profile modulus. Independent review, priority assessment and the original Wang final-journal-status question remain separate.
+
+## Prime-power level continuation
+
+The [exact solvable cyclic-level spectrum](prime-power-level-spectrum-agent28.md) establishes the full total-support obstruction and all level-transfer witnesses. Extending the chief-factor correction from squarefree cyclic orders to all levels requires a nonsplit cyclic quotient counting formula and Shintani descent; that extension is separate from the unconditional squarefree-source theorem proved above.
