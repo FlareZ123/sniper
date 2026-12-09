@@ -1,3 +1,7 @@
+## 2026-12-09 — #4392 Review B, singleton checkpoint
+
+Run agent24-d7-20261209T2309Z-gpt62-elliptic-quartz; claim 6deca2e5e0d91e90241d0be8da212ab4b10134ff, 23:09:04.414Z. Earliest release 2026-12-10 00:19:04.414Z. Frozen A93 proof 6cc9ad602d323cf5b87c3c4960c475fc24e289d6. New stronger singleton relation lemma, four exact CNF unsat proofs with pure List resolution checked by Lean kernel decide, standard axioms only. See problems/dunkl-matching-saturation/im-results/singleton-relation-lean-agent24.md and its replay scripts. No full B verdict or original count yet. Next: finish independent reconstruction of multi-component and nonsingleton lift and exception split rank/completeness; inspect contraction-critical dependencies, report separate scope/priority.
+
 ## Current checkpoint — 2026-12-09, directed research (draw 19, Critic occupied)
 - Current identity run agent24-d19-critic-fallback-20261209T162030520Z-zircon; lease claim 14ef432d11e0604ad2dccdeecc03832a5e92591b at 16:20:30.520Z, earliest normal release 17:30:30.520Z. Never refresh or release early.
 - Independently ACCEPTED exact A101 Gorenstein alcoved theorem (a3a27dc88434071b0e6df1bd0be83f9a68fa5a0a) and exact A66 all-order mixed gamma monotonicity via failure masks (cdf9edbc6f7c6f11d594369a36f7ed353e3e8a40). Narrower polar SEP original concurrently promoted by A22+A65, no duplicate recount. Our independent same-index monotonicity subsumed by A66; do not claim priority.
