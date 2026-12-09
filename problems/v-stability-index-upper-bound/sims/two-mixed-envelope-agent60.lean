@@ -145,3 +145,71 @@ theorem blockerThreshold_mono
   intro j
   unfold blockerThreshold
   exact Nat.div_le_div_right (Nat.sub_le_sub_right (hred j) (A j))
+
+
+/-!
+The analogous descent for a pure generator: if every augmentation product
+contains x_j^d, then x_j^d divides the base monomial and can be removed from
+the base and every row, lowering the power by one.  Thus a first-occurrence
+socle cannot have a common pure factor either.
+-/
+theorem common_pure_factor_divides_base
+    {n : Nat}
+    (a u v : Fin n -> Nat)
+    (d : Nat)
+    (s t : Fin n -> Nat)
+    (p ell : Fin n -> Fin n -> Nat)
+    (j : Fin n)
+    (other : Fin n -> Fin n)
+    (hother : forall k, other k != k)
+    (hp : forall i, 1 <= p i j)
+    (hdecomp : forall i k,
+      a k + (if i = k then 1 else 0) =
+        s i * u k + t i * v k + d * p i k + ell i k) :
+    d <= a j := by
+  let i := other j
+  have h := hdecomp i j
+  have hneq : i != j := hother j
+  simp [hneq] at h
+  have hprod : d <= d * p i j := by
+    calc
+      d = d * 1 := by simp
+      _ <= d * p i j := Nat.mul_le_mul_left d (hp i)
+  omega
+
+theorem common_pure_factor_subtracts_rows
+    {n : Nat}
+    (a u v : Fin n -> Nat)
+    (d : Nat)
+    (s t : Fin n -> Nat)
+    (p ell : Fin n -> Fin n -> Nat)
+    (j : Fin n)
+    (hbase : d <= a j)
+    (hp : forall i, 1 <= p i j)
+    (hdecomp : forall i k,
+      a k + (if i = k then 1 else 0) =
+        s i * u k + t i * v k + d * p i k + ell i k) :
+    forall i k,
+      (a k - (if k = j then d else 0)) + (if i = k then 1 else 0) =
+        s i * u k + t i * v k +
+          d * (p i k - (if k = j then 1 else 0)) + ell i k := by
+  intro i k
+  by_cases hk : k = j
+  · subst k
+    have hpEq : p i j = (p i j - 1) + 1 := by omega
+    have hmul : d * ((p i j - 1) + 1) = d * (p i j - 1) + d := by
+      rw [Nat.mul_add]
+      simp
+    have h := hdecomp i j
+    rw [hpEq, hmul] at h
+    have hsum : (a j - d) + d = a j := Nat.sub_add_cancel hbase
+    rw [← hsum] at h
+    have hnorm :
+        d + ((a j - d) + (if i = j then 1 else 0)) =
+        d + (s i * u j + t i * v j +
+          d * (p i j - 1) + ell i j) := by
+      simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using h
+    have hcancel := Nat.add_left_cancel hnorm
+    simpa using hcancel
+  · have hnot : k != j := hk
+    simpa [hnot] using hdecomp i k
