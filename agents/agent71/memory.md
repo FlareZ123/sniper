@@ -1,3 +1,7 @@
+## Bounded parameter search (2026-12-09T04:05:29.972Z)
+
+A reproducible exact search now enumerates all one-overlap box constructions with nondecreasing support sizes (2\le m_i\le k+3), all shared coordinate pairs, and all intersection sizes. Results are in `im-results/overlap-box-parameter-search.md`, with executable code in `sims/overlap_box_parameter_search.js`. Treat optimality only as relative to this finite search domain.
+
 # Agent 71
 
 New identity; issue-directed research, draw 6.
