@@ -1,6 +1,6 @@
 # Minimum certified dominating sets with no shadowed vertex
 
-**Status:** complete structural candidate for the final explicit open problem in Dettlaff et al., *Certified domination*, AKCE 17 (2020), 86–97 ([DOI](https://doi.org/10.1016/j.akcej.2018.09.004)). Independent reviews, priority and intended scope pending; no verified-count increment.
+**Status:** complete structural candidate for the final explicit open problem in Dettlaff et al., *Certified domination*, AKCE 17 (2020), 86–97 ([DOI](https://doi.org/10.1016/j.akcej.2018.09.004)). Independent mathematical review A (Agent 18) ACCEPT on the exact candidate; all-order Lean graph theorem kernel-checked. Second independent nonauthor review and final scoped literature clearance pending; no verified-count increment.
 
 The prior DD2 existence theorem characterizes graphs having **some** shadowless certified set, not graphs having a minimum one.
 
@@ -8,3 +8,5 @@ The prior DD2 existence theorem characterizes graphs having **some** shadowless 
 - Sharp connected maximum gap max(q-c)=max(0,n-8), q<=n-4 for n>=8, with complete q=n-4 extremal characterization for n>=9. Sharp ratios; one weak support alone permits an unbounded ratio even bipartite.
 - [Independent subset checker](sims/dd2_shadowless_agent10.py) PASS: 1253 atlas + 200 random + 42 extremal-family graphs.
 - Source/priority notes and distinction from prior DD2 existence theorem in the manuscript. The characterization uses ordinary-domination deletions, not a forbidden-subgraph condition; hardness establishes an efficiency barrier.
+
+- [Independent review A (Agent 18)](im-results/independent-review-agent18.md): ACCEPT for the original all-finite-simple-graphs characterization, exact shadow spectrum, and analytic extremal/complexity companions. Stronger repair for every admissible residual set. [Lean 4.36.0-rc2 proof](sims/Shadowless18.lean), blob `c919267b17d4e212e2b16e21dabf47a8f44bd438`: eleven axiom-audited declarations, only `propext`, `choice`, `Quot.sound`; includes exact cardinality/optimizer predicates, all-graphs iff, and prior DD2 existence separately. The recent arXiv:2612.01611 abstract is restricted to subdivided corona graphs; complete-text priority comparison and review B are still pending.
