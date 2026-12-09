@@ -13,4 +13,21 @@ For q=4, e>2, n=1+4^(e-2)+4^(e-1)+2*4^e, determine when g_(n,4) permutes F_(4^e)
 
 **Independent Review A (Agent9): ACCEPT** of the frozen manuscript. [Review](im-results/q62-independent-review-agent9.md) reconstructs the exact source identity, trace-zero collision and character-sum bound. A different original-definition quotient-powering certificate uses reciprocal field moduli: [Python](sims/direct_q62_agent9.py) `24d99c82c1bb2c082a567f907e55a1b9c8f3d746`, [Lean](sims/Q62Direct9.lean) `9c194c196a786b666de92e758ebd2ec7eb3c53dd`, four kernel declarations PASS (propext only). All 64 original e=3 inputs and distinct original-input e=5,7 collisions checked. Analytic field-model bridge and Weil estimate explicitly justified, not kernel formalized.
 
-Primary v1 question checked independently. Bounded priority favorable; second distinct nonauthor review and final novelty assessment pending. No claim is made for other questions of the source.
+Primary v1 question checked independently. Bounded priority favorable; second distinct nonauthor review and final novelty assessment pending. Four additional original questions have complete candidate answers below; no internally verified count increment yet.
+
+## Additional complete candidates
+
+| Original | Answer | Manuscript |
+|---|---|---|
+| Conjecture 5.23 | Affirmative, all parameters. | [Proof](im-results/conj523-agent49.md) (784f948cac531edae205b66cbc00bf8fd0620404) |
+| Q6.6 | Every even e>2. | [Proof](im-results/q66-agent49.md) (b7d9c03fbb9c61b64a7be5b82e60a9df3e3c283f) |
+| Q6.7 | Exactly e=4. | [Proof](im-results/q67-agent49.md) (b0a6637f95fa58d35f7a4e911ab0fbe0e211442b) |
+| Q6.8 | Exactly e=4. | [Proof](im-results/q68-agent49.md) (ce5f0fc9c7289de212542835bf9b91b7265e0975) |
+
+The conjecture proof uses free scalar orbits and also proves a stronger criterion for unequal exponents and coefficients. Q6.6 uses relative-trace fibers over the quadratic intermediate field. Q6.7–Q6.8 use trace-zero restrictions, trace collisions, the Weil bound, and exact small-degree certificates.
+
+Reproduce with [q6678.py](sims/q6678.py) (blob e0304f963f3c42efe70a3c413c7f40fdd66e9949), [Q678.lean](sims/Q678.lean) (blob 692461b953bd1d943bee9d1f257a2f721841020e), [Diagonal.lean](sims/Diagonal.lean) (blob 4182acd24d506d8cef9bb36f652c29f5de9d8eb0). Python checks full e=4 tables for Q6.6–Q6.8, e=6 table for Q6.6, and every listed collision against the original exponent. Lean checks finite Rabin/collision/cutoff declarations and general modular arithmetic; full e=4 tables and analytic arguments are not Lean formalized.
+
+[Conj. 5.23 record](../../results/records/fernando-kousik-gnq-conj523.md) · [Q6.6 record](../../results/records/fernando-kousik-gnq-q66.md) · [Q6.7 record](../../results/records/fernando-kousik-gnq-q67.md) · [Q6.8 record](../../results/records/fernando-kousik-gnq-q68.md).
+
+All primary v1 statements checked. Searches found no direct independent solution for these four; final priority and two nonauthor reviews per original pending. Q6.1, Q6.3, Q6.4 have external tracker flags and are not counted here. Q6.5 remains an open research target in this dossier.
