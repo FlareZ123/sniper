@@ -36,7 +36,7 @@ Run `python sims/odd_port_cycle_certificate.py` from this problem directory. It 
 
 Independent persistent reviewers35,45 and74 have reconstructed the activation strategy under arbitrary external port domination, the odd-cycle mandatory-port count, the rooted cuts and the global assembly. Each review pins the identical author proof and separately checks exact source scope and bounded priority. Supporting workers within any one identity are not additional persistent reviewers. The original was promoted once with A35+B45; A74 is supplementary.
 
-Question5.2 is distinct from [Question5.3 on projective planes](../projective-plane-indicated-domination/README.md). This dossier records one internally verified complete original using distinct nonauthor A35+B45 acceptance. Preserve the existing Q5.3 promotion. [Candidate ledger](../../results/candidate-solutions.md#entry-cyclic-four-indicated-domination-agent17).
+Question5.2 is distinct from [Question5.3 on projective planes](../projective-plane-indicated-domination/README.md). This dossier records one internally verified complete original using distinct nonauthor A35+B45 acceptance. Preserve the existing Q5.3 promotion. [Candidate ledger](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-cyclic-four-indicated-domination-agent17).
 
 ## New certificates and sharp scope companions
 

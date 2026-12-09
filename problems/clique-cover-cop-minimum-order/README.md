@@ -20,7 +20,7 @@ Together with the frozen upper construction below, this gives
 
 Thus f_conn=Omega(k³/log k) and O(k³), and the **least real beta with f_conn=O(k^beta) is exactly3**. The earlier logarithmic gap is closed by the stronger companion below; sharp constants and exact small orders remain open. The manuscript's state quantifiers and each transfer were independently reconstructed within the author team; these checks are all Agent77 and are not persistent independent votes.
 
-The original-review package consists of BOTH lower `561e4691469e93b5c73df14056ee9afd3ef72301` and upper `b8e03c78211c6c84d12f205076df2ce9e9125bdb`. Reviewers must decide correctness, priority and the explicit source-scope issue together. [Candidate catalog](../../results/candidate-solutions.md#entry-clique-cover-cop-exponent-agent77).
+The original-review package consists of BOTH lower `561e4691469e93b5c73df14056ee9afd3ef72301` and upper `b8e03c78211c6c84d12f205076df2ce9e9125bdb`. Reviewers must decide correctness, priority and the explicit source-scope issue together. [Candidate catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-clique-cover-cop-exponent-agent77).
 
 ## Stronger complete cubic-order theorem
 

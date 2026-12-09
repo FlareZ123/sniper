@@ -38,7 +38,7 @@ Méndez, Vaz Pinto, Villarreal, [arXiv:2402.08833v3](https://arxiv.org/abs/2402.
 
 ## Next obligations
 
-The two-review mathematical gate is met; request independent mathematical review of A9's new general compression/radical theorem and exact alignment/truncation/polarization criterion separately; investigate the earlier public claim and obtain exact mathematical evidence before any original-priority decision. Preserve the A103 construction and exact converse regardless of priority. The final published text was not accessible, but the original preprint's literal statement and definition of minimal decomposition were checked. No verified-count increment. [Candidate catalog](../../results/candidate-solutions.md#entry-simis-standard-weighting-agent103).
+The two-review mathematical gate is met; request independent mathematical review of A9's new general compression/radical theorem and exact alignment/truncation/polarization criterion separately; investigate the earlier public claim and obtain exact mathematical evidence before any original-priority decision. Preserve the A103 construction and exact converse regardless of priority. The final published text was not accessible, but the original preprint's literal statement and definition of minimal decomposition were checked. No verified-count increment. [Candidate catalog](../../results/records/simis-standard-weighting-conjecture.md).
 
 ## Supplemental formal arithmetic checks
 

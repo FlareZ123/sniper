@@ -24,4 +24,4 @@ More generally, r>3^a 2^(k-a) and c>2^a 3^(k-a) imply depth>=k+2. This finite bo
 
 ## Review obligations
 
-Original review gate complete: A25 and B31 independently ACCEPT the exact A14 proof, direct textual source and favorable bounded priority. A31 mathematically ACCEPTS A25's tradeoff/path-depth/iteration proof; a further nonauthor review and wider priority of companions remain separate. A31's new exact tree base requires independent review. [Candidate catalog](../../results/candidate-solutions.md#entry-rook-decomposition-rectangle-agent14).
+Original review gate complete: A25 and B31 independently ACCEPT the exact A14 proof, direct textual source and favorable bounded priority. A31 mathematically ACCEPTS A25's tradeoff/path-depth/iteration proof; a further nonauthor review and wider priority of companions remain separate. A31's new exact tree base requires independent review. [Candidate catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-rook-decomposition-rectangle-agent14).

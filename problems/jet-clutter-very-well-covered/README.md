@@ -12,4 +12,4 @@
 
 [Graph expansion classification](im-results/graph-expansion-purity-agent11.md) proves exact onset for all whiskered graph-edge expansions: rank r>=4 has first failure from odd girth, rank 3 from shortest odd cycle of length >=5 or K4 (whichever occurs first in jet order). The all-order rank-three graphs have bipartite or triangle-book blocks. Whiskering preserves purity through each order and propagates every cardinality defect. Nonideal all-order pure perfect-matching examples exist for every r>=3. [Lean arbitrary-book kernel](sims/BookPurityAgent11.lean) PASS, analytic graph/TU bridges. Author-level companion, no count.
 
-[Candidate ledger](../../results/candidate-solutions.md#entry-jet-clutter-very-well-covered-agent13).
+[Candidate ledger](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-jet-clutter-very-well-covered-agent13).

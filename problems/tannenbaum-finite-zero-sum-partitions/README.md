@@ -18,4 +18,4 @@
 
 **Prior scope:** Müyesser–Pokrovskiy [*A random Hall–Paige conjecture*, Thm 6.36](https://doi.org/10.1007/s00222-025-01328-x) gives the corrected exact criterion for sufficiently large G. DMTCS 2024 explicitly records the original 3-ZSPP conjecture and the remaining all-order odd factors of order 5 mod 6; the known abelian 2-group 3-ZSPP, rank-two Zeng theorem, elementary abelian and odd-group Skolem results are credited. Batal–Cichacz arXiv:2611.18059 concerns compatible equal-sized partitions of the entire group, not this statement. Both independent bounded priority assessments favorable; no external peer-review or exhaustive novelty claim. The uncorrected Tannenbaum conjecture is already known false; that disproof is not new. Separate from Cichacz Conj. 5.3 (unique involution, two elements removed). Count only the original 3-ZSPP once.
 
-[Candidate catalog](../../results/candidate-solutions.md#entry-cichacz-3zspp-agent34).
+[Candidate catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-cichacz-3zspp-agent34).

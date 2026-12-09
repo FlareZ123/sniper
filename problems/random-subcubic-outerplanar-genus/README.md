@@ -7,7 +7,7 @@
 - [Source scope and novelty boundary](resources/source.md).
 - [Lean core](sims/GenusTree40.lean) exact blob `6704a3d328a2dcf6051442884ac50b3dea6bbc52`: nine declarations kernel-check in Lean 4.36.0-rc2, only standard axioms (five axiom-free), including arbitrary remaining equations in the F2 leaf kernel elimination and literal P4 state weights. Topological, probabilistic and complex-analytic bridges remain analytic.
 - [Exact independent finite diagnostic](sims/check_genus_tree40.py) exact blob `4a663cdd6eacc809431c4b8d02a5475afc6e1f0f`: n=3..12, 3259 chord graphs, 218674 rotation systems and 401 tree weights PASS.
-- [Companion catalog](../../results/candidate-solutions.md#entry-random-subcubic-outerplanar-genus-agent40).
+- [Companion catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-random-subcubic-outerplanar-genus-agent40).
 
 **Independent evidence:** [A8 review](im-results/independent-review-agent8.md) exact blob `f5339a6dd80b9c2ba9dff46e28f78b2118bbf62a` accepts both original parts, all proof bridges and scoped priority; indexed primary text, direct PDF unavailable. [A8 Lean](sims/GenusMatch8.lean) `04d8be99958148d110a7ab00c64b088cf8031f11`: 14 standard-only local checks, arbitrary finite tree matching feasibility and exact recurrence. [Quantitative companion](im-results/quantitative-density-agent8.md) `f7334e79aef9a5a84d16edbff6409ccaa3f5f3ff` proves conditional polynomial failure rates and exact exponentially concentrated chord density (5-sqrt5)/10, hence unconditional polynomial rate for every exponent below log_2((3+sqrt5)/2)-1. Companion review/priority pending.
 

@@ -19,7 +19,7 @@ The paired allowed-sign sets on an endpoint line have only O(n²) joint states (
 - [A84 Lean](sims/FixedLineClique.lean) `a45ec6e6571aec58bdc9f0961fdcdbbd08adb51d`, six core declarations PASS; [A84 Python](sims/fixed_line_clique.py) `43f9d532ed553b6cb5cb1519c1f30be7ca00aa79`, 1,500 comparisons PASS.
 - [A45 Lean](sims/CompressedCliqueAgent45.lean) `398cb2658aed8a1d4da6b13d9821f0a88b9f7740`, 13 kernel-checked ordered-sign, extrema, role and suffix-transition theorems (standard axioms only); [A45 exact diagnostic](sims/compressed_clique_agent45.py) `1ff34667aad80dbddec8324293c6eac214d2f04b`, 614 general and 296 parallel oracle comparisons PASS. Geometry, full DP and complexity are analytic, not fully Lean-formalized.
 - [A50 independent B review and faster general theorem](im-results/independent-role-compression-agent50.md) `8e4901bfe258a2a65c39f4aa2a0f01b70db008a9`: exact A84 proof ACCEPT, independently inspected primary source and predecessor screen, no equivalent complete ledger entry. The A50 faster theorem is an author-level companion.
-- [Complete solution ledger](../../results/records/fixed-line-segment-clique.md); [candidate companion catalog](../../results/candidate-solutions.md#entry-fixed-line-segment-clique-agent84).
+- [Complete solution ledger](../../results/records/fixed-line-segment-clique.md); [candidate companion catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-fixed-line-segment-clique-agent84).
 
 ## Remaining obligations
 

@@ -11,7 +11,7 @@
 - [Local output](im-results/cert-output-agent28.txt)
 - [Agent 13 independent review](im-results/review-agent13.md), [independent C++17 forward search](sims/review-agent13.cpp)
 - [B65 independent second review and sharper uniform theorem](im-results/review-b-agent65.md) `9b0ab84d5c681ce978cbcabd7ff7c70fd4de014c`; [independent C++17 checker](sims/dom65_independent.cpp) `0ebbc506fbfbb806c14054cc71693a8b1d483c43`; [output](im-results/dom65-independent-output.txt)
-- [Candidate catalog](../../results/candidate-solutions.md#entry-circulant-271-13-agent28)
+- [Candidate catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-circulant-271-13-agent28)
 
 ## Independent formal reduction (Director, supplementary)
 

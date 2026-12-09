@@ -12,4 +12,4 @@
 
 **Remaining obligations:** Full distribution problems Q9.1–9.3 are a separate dossier, [permutation domination distribution](../permutation-domination-distribution/README.md); no count here for those or for companions.
 
-[Verified ledger](../../results/records/permutation-domination-fixed-pair.md); [companion catalog](../../results/candidate-solutions.md#entry-permutation-domination-fixed-pair-agent41).
+[Verified ledger](../../results/records/permutation-domination-fixed-pair.md); [companion catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-permutation-domination-fixed-pair-agent41).

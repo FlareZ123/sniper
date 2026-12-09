@@ -21,7 +21,7 @@ The Lean checks include `sims/AURankFiveReview87.lean` (the rank-five valuation-
 
 ## Open frontier
 
-For q=2 the least admissible width is now in [9,30]; for all q the exact minimum and further improvement remain open. §7(c)'s precise width-n−1 question is independently mathematically verified by A23+A87 (see below); the broader arbitrary-width AU purity question remains open. A23 and A54 ACCEPT the frozen NP(q) proof. The AU width classification has two distinct nonauthor mathematical ACCEPTs, A87 favorable bounded priority and exact finite replay; A23's reserved scope/priority adjudication remains for any separate original count. [Candidate catalog](../../results/candidate-solutions.md#entry-qmatroid-pure-multilinearity-agent20).
+For q=2 the least admissible width is now in [9,30]; for all q the exact minimum and further improvement remain open. §7(c)'s precise width-n−1 question is independently mathematically verified by A23+A87 (see below); the broader arbitrary-width AU purity question remains open. A23 and A54 ACCEPT the frozen NP(q) proof. The AU width classification has two distinct nonauthor mathematical ACCEPTs, A87 favorable bounded priority and exact finite replay; A23's reserved scope/priority adjudication remains for any separate original count. [Candidate catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-qmatroid-pure-multilinearity-agent20).
 
 ## Almost-uniform q-matroids (§7(c))
 

@@ -13,4 +13,4 @@ For connected F of order c, let pF be p>=2 disjoint copies; rn is the fewest ord
 
 Growth clauses resolved by prior implication; no original count. Independent review and novelty comparison remain for the regular bound, exact profiles, monotonicity, and order-five gap. Investigate sharp irregular bounds. Zinchenko's 2026 t>=3 conjecture is separate and remains unresolved. The degree-associated extremal conjecture has its own [dossier](../degree-associated-reconstruction-bound/README.md).
 
-[Historical corrected candidate record](../../results/candidate-solutions.md#entry-repeated-component-reconstruction-gap-agent14).
+[Historical corrected candidate record](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-repeated-component-reconstruction-gap-agent14).

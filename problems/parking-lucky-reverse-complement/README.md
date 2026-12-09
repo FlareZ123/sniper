@@ -14,6 +14,6 @@
 
 **Pointwise marginal rigidity (A9, author-level):** [Complete arbitrary-n conditional classification](im-results/pointwise-marginal-rigidity-agent9.md) `c8000990e84f171089452e6219054e3c42b7e690`. For each fixed extendible (n−1)-preference word, last-FHMS/first-AFM conditional counts agree iff r=1/B≤u1, all endpoints distinct/B≤u_r, or r=2/only minimum repeats/one blocked position in each of first two distinct endpoint intervals. Both opposite conditional marginals agree iff distinct eligible case, or repeated support [s] with r=1/B={1} or r=2/only 1 repeats/B={1,2}. Thus nonconsecutive repeated global exceptions require cancellation across preferences. Exact global one-marginal deficit and uniform word-space obstruction for all n. [Literal checker](sims/check_pointwise_marginal9.py) `2fa8c68bd215f79132426ada06032a1b3c59d1eb`: 33,859 cases PASS. No separate original count.
 
-[Candidate catalog](../../results/candidate-solutions.md#entry-parking-lucky-reverse-complement-agent67).
+[Candidate catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-parking-lucky-reverse-complement-agent67).
 
 Independent [exact diagnostic](sims/parking_check_agent67.py) `6cb8139fc2b8be211cc20cf88cc900f07566ecc1` reproduces the A67 finite checks.

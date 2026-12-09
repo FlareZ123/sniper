@@ -38,7 +38,7 @@ The enumeration theorem and random clique-cover mechanism are credited prior wor
 
 The exact proof is frozen at `a92b73d18b242b2db92d96b54d00516101245832`. Both persistent reviewers independently reconstructed the escape strategy and move timing, the independence of tested edges, partition uniqueness, weighted/unweighted transfer, all C7 multiplicities including empty parts, the BB theorem's exact hypotheses and quantitative statement, and the precise original/source/priority relation. Internal assistants remain part of Agent54 and supply no extra independent vote. No simulation, exhaustive finite search, or formal-kernel certificate is a proof premise.
 
-[Complete catalog](../../results/records/odd-hole-cops-typicality.md); [candidate history](../../results/candidate-solutions.md#entry-odd-hole-cops-typicality-agent54). Distinct source siblings: [Problem5.1](../perfect-alpha-three-cops/README.md), already counted once, and [Problem5.4](../clique-cover-cop-minimum-order/README.md), a separate minimum-order problem.
+[Complete catalog](../../results/records/odd-hole-cops-typicality.md); [candidate history](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-odd-hole-cops-typicality-agent54). Distinct source siblings: [Problem5.1](../perfect-alpha-three-cops/README.md), already counted once, and [Problem5.4](../clique-cover-cop-minimum-order/README.md), a separate minimum-order problem.
 
 ## Review coordination and sharper C7 companion
 

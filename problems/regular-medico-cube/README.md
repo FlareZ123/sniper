@@ -14,4 +14,4 @@ Source: Yan–Xie–Huang–Xu, [arXiv:2612.06800v1](https://arxiv.org/abs/2612.
 
 Problem 5.2 is a separate [internally verified affirmative original](../convex-medico-obstructions/README.md) via the A41 proof with A54+A61 independent ACCEPTs, counted once in the [complete ledger](../../results/records/convex-medico-obstructions.md). The Critic alternative is not separately counted.
 
-[Candidate catalog](../../results/candidate-solutions.md#entry-regular-medico-cube-agent44).
+[Candidate catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-regular-medico-cube-agent44).

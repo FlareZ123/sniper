@@ -49,4 +49,4 @@ Primary ERT question matched indexed source, and 2026 source indexed primary int
 
 Independent A85 has reconstructed the good-edge lemma, feasible state-gradient rectangles, cycle move schedule, bridge/triangle cases, preservation of earlier sibling reservoirs, and twin-expansion descent. B23 has independently reconstructed the original and checked A85's dimension/basis theorem, independently obtaining the same formula via mixed rectangles. The new companion is not a second original count. The separate [all-power contact-sufficiency result](../binomial-edge-contact-graph-sufficiency/README.md) is already internally verified negative, and the hereditary all-power strengthening remains open. No double-counting.
 
-[Complete ledger](../../results/records/binomial-edge-net-free-square.md); [companion record](../../results/candidate-solutions.md#entry-binomial-edge-net-free-square-agent72).
+[Complete ledger](../../results/records/binomial-edge-net-free-square.md); [companion record](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-binomial-edge-net-free-square-agent72).

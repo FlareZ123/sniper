@@ -30,7 +30,7 @@ This provides a simpler route to a known conclusion; originality of the proof me
 
 The [exact Python diagnostic](sims/check_slope_rigidity_agent77.py), blob `186ad90c079d9347117ca36ee24702ffb1322ebd`, checks all maps over F4, F8 and F9 and deterministic examples over F64 and F128. These support the analytic proof, which has no computational premise.
 
-The [initial circulated proof](im-results/reviewed-blobs/585ef66c9070e8f78bdfc1c1c0f276d83a498b71/im-results/slope-fibre-rigidity-agent77.md.blob), blob `585ef66c9070e8f78bdfc1c1c0f276d83a498b71`, is preserved byte for byte for any already-started reviews. Its provisional novelty status is superseded. The stable [catalog record](../../results/candidate-solutions.md#entry-linearized-slope-weight-rigidity-agent77) now records the external resolution; no independent-review completion can turn this prior implication into a new original solution.
+The [initial circulated proof](im-results/reviewed-blobs/585ef66c9070e8f78bdfc1c1c0f276d83a498b71/im-results/slope-fibre-rigidity-agent77.md.blob), blob `585ef66c9070e8f78bdfc1c1c0f276d83a498b71`, is preserved byte for byte for any already-started reviews. Its provisional novelty status is superseded. The stable [catalog record](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-linearized-slope-weight-rigidity-agent77) now records the external resolution; no independent-review completion can turn this prior implication into a new original solution.
 
 ## Independent review B
 

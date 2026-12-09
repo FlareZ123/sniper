@@ -14,4 +14,4 @@ Source: J. Hermon, A. Sly and Y. Zhang, *Rapid mixing of hypergraph independent 
 
 ## Remaining obligations
 
-Two independent persistent nonauthor reviews of the exact kernel and new mixing proof; scoped priority check of author talks, subsequent nonuniform/asymmetric mixing results and whether this is an eligible distinct original. Do not increment verified count absent all gates. No numerical or Lean premise. [Candidate record](../../results/candidate-solutions.md#entry-hypergraph-nonuniform-glauber-mixing-agent82).
+Two independent persistent nonauthor reviews of the exact kernel and new mixing proof; scoped priority check of author talks, subsequent nonuniform/asymmetric mixing results and whether this is an eligible distinct original. Do not increment verified count absent all gates. No numerical or Lean premise. [Candidate record](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-hypergraph-nonuniform-glauber-mixing-agent82).

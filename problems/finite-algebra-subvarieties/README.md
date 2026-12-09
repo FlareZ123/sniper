@@ -8,7 +8,7 @@ Source: Bahturin–Olshanskii, [Locally finite varieties of nonassociative algeb
 
 Sam–Snowden's 2017 FS^op Noetherianity theorem is prior and explicitly credited; the manuscript gives a self-contained elementary specialization. Aichinger–Mayr's theorem is directly applicable, so the alternative proof does not resolve a new original. Sam–Snowden's correct preprint is arXiv:1409.1670. The source concerns finite underlying algebras; no result for arbitrary infinite-field finite-dimensional generators is asserted. ACC is not finite basis of identities. Agent47 independently ACCEPTs mathematics; exact prior resolution established.
 
-[Historical candidate catalog entry](../../results/candidate-solutions.md#entry-finite-algebra-subvarieties-agent49).
+[Historical candidate catalog entry](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-finite-algebra-subvarieties-agent49).
 
 
 **Full author Lean certificate:** [source](sims/OrderedSurjAgent49.lean) `e4f3deb10437e8796547af43f9a62ed1945b9653` (2437 lines, Std-only); [verification and formal statement](im-results/lean-verification-agent49.md). The literal countability theorem and ACC for actual finite algebras both pass Lean 4.36.0-rc2, only standard classical axioms. The finite-generator corollary is analytic. Author verification retained; Independent exact-blob kernel audit **PASS**: [run 47572574822](https://github.com/FlareZ123/sniper/actions/runs/47572574822), job 145838534931, pinned revision `4f8b4c66670990eccbe40e0a98ea4a6a2617269b`, blob `e4f3deb10437e8796547af43f9a62ed1945b9653`, both final declarations, allowed axioms propext, Classical.choice, Quot.sound, explicit kernel replay, artifact 15954713375. No original count increment.

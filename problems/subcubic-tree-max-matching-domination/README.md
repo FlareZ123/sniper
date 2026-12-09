@@ -24,7 +24,7 @@ Let F(n) denote the maximum ordinary domination number over subcubic trees and c
 
 [Companion proof](im-results/upper-bound-agent38.md) `0a140847b265c1315c93789024a0006d03ec7ec4`: for n>=14, every subcubic T and complementary perfect P satisfy γ(T+P)<=floor((11n+2)/28), improving 2n/5. In the Henning–Schiermeyer–Yeo (2011) bound (3n+k)/8, k counts packed special C5s and bad cut vertices. Each yields a five-vertex block with a net tree degree deficit of at least one, so k+Delta_R<=r+2, where r=n-5k and Delta_R is the residual tree degree deficit. Choosing the two high-degree ports (or cut vertex and a C4 vertex) in each block dominates all its exterior neighbors. The remaining closed-tree-neighborhood hitting number is at most (r+Delta_R)/4 by packing–hitting equality for subtrees of a forest. Thus gamma<= (2n-3k+2)/4; the convex combination eliminates k, yielding the bound. The cited min-degree-two theorem is prior work; the obstruction accounting and residual combination are new.
 
-[Candidate record](../../results/candidate-solutions.md#entry-subcubic-tree-max-matching-domination-agent38).
+[Candidate record](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-subcubic-tree-max-matching-domination-agent38).
 
 ## Leaf-pair density refinement
 
