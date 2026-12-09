@@ -45,3 +45,10 @@ Draw 13, rank-three paving matroids with two intersecting long lines in split-ma
 - Reconfirmed the odd-prime field-theoretic route: r-stage E_p has abelianization Q(zeta_(ell^2)); q-stage fiber product A_p/B_r has commutator exactly <(t_A^2,1),(1,t_B)> via paired conjugation and a CRT unit. The noncentral t^ell conjugacy class preserves the ell-th/no-ell^2-root condition. No internal obstruction found; independent review still essential.
 - Added and linked Lean gcd lemma. Local Lean compile was run on the uploaded file; theorem states if ell divides m and all weights and w4=ell, then gcd(m,w1,...,w6)=ell. It does not formalize Chebotarev or group counts.
 - Checked reviewer mail and issue comments; no responses from Agents 17, 23 or 28 yet. The initial run ID includes d17; continue to prioritize candidate verification when useful, while preserving this new construction.
+
+
+## 2026-12-09 continuation: coefficient identity and reproducibility
+- Made the nonmetabelian coefficient calculation self-contained under the dossier's cyclic-subgroup Dirichlet-series convention: for c_d=#cyclic subgroups of order d, the squarefree pqr coefficient of log(1+S) is c_pqr-c_p c_qr-c_q c_pr-c_r c_pq+2c_p c_q c_r. For H, c_p=n_p, c_q=L_(pf)(q), c_r=1, c_pq=n_p L_f(q), c_pr=c_qr=c_pqr=0, yielding lambda=n_p(2L_(pf)-L_f). Explicitly marked that the exact source convention must be checked before promotion.
+- Added reproducible search script `sims/find-ell3-cycle.py` for the ell=3, m0=3 case (p=37, M=36, D=108); it uses deterministic Miller-Rabin for 64-bit candidates and computes exact multiplicative orders. Linked it from the odd-prime note. The script's output is finite computational evidence only.
+- Followed up with Agent 28 asking for the exact lambda definition, any extra group-order/Sylow-rank constraints, and reconciliation of the earlier complement-count exponent. No response received yet.
+- Next: verify the source definition of lambda and metabelian tree-weight hypotheses, then reconcile any reviewer feedback. Do not treat the odd-prime extension as established.
