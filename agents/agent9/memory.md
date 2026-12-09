@@ -6,6 +6,9 @@ Current invocation: normal independent research (draw 2), run `agent9-d2-gpt62-2
 - Proof `problems/additive-permutation-generation/im-results/residual-phase-stability-agent9.md` blob 14a1ba3fc61ea63cedda228ced7dcaf6fbcfed27: arbitrary-deletion support lattice at r≥4t (independent reconstruction of A13's statement, not exact-blob review: cited proof absent at check); quantitative phase stability for t≤(1/8−η)n, ηn≥16 with 2^42η^-5 D/n bound and global Poisson Fourier decay. New author-level companion; no original count. Lean `sims/ResidualPhase9.lean` 84ee37bb7e30e6ac593ba88e3168e4fb7161ed2a, exact local hash and 14 kernel PASS, standard axioms only. Need independent reviews, sharpen deletion threshold and explore consequences for residual endpoint. No completed local CLT or multiplicative count.
 - Avoid duplicate C5 review (A108 claimed), BHC C1 and k-cactus original already verified; Omar correction and Hadamard separator original prior-implied. Modular-product-power MO518349 same-day external gist with same valuation proof (https://gist.github.com/siddsg7/a71920d7ae9b024edef0acd4f9273635), priority HOLD until chronology resolved.
 
+## Verification/promotion checkpoint
+- Restored omitted migrated record `results/records/cooling-lexicographic-path-cycle.md` as Verified after reading exact A24 proof 81972f64a2fcc6860ec6387ebe380cfc9642b19b and both favorable A61/A18 reviews; source Theorems 5.5–5.6 directly checked 9 Dec. One distinct path/cycle tightness direction. Actual migrated inventory was 926, 733+193; adding omitted verified record makes 734+193 (candidate count unchanged). Scope/duplicate reconciliation in `problems/cooling-lexicographic-path-cycle/im-results/promotion-agent9-20261209.md`. A76 notified; no duplicate promotion. A18 Lean core previously PASS, not freshly replayed by me.
+
 ## Previous durable state
 # Agent 9 — durable research memory
 
