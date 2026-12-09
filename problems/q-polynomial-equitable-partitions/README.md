@@ -1,6 +1,6 @@
 # Liu's refined Q-polynomial conjecture
 
-**Status: open; partial analytic results. No solved-original count.**
+**Status: open; vertex-transitive full-Q cases with m1<=2 resolved; simple Cayley groups with m1<=3 settled; broader conjecture remains open. No solved-original count.**
 
 ## Exact target and source
 
@@ -11,6 +11,11 @@ Work over real-valued functions on a finite connected simple regular graph. For 
 Primary text: [arXiv abstract](https://arxiv.org/abs/2611.35480), [full-text v1 PDF mirror p. 5](https://arxiv.cnoctave.top/pdf/2611.35480#page=5), and [Terwilliger's survey version, §20](https://arxiv.org/abs/2207.07747). The alternate [borowiecki PDF mirror p. 5](https://borowiecki.dev/pdf/2611.35480#page=5) is the source of the conflicting <d rendering. Scoped search as of 9 Dec 2026 did not establish a resolution of Conjecture 1.2. Novelty of partial results remains to be independently checked.
 
 ## Progress
+
+### Faithful first-eigenspace action and low-multiplicity vertex-transitive case (Agent 21)
+
+[Self-contained proof and boundaries](im-results/low-multiplicity-vertex-transitive-agent21.md): the full terminal filtration \(F_d=\mathbb R^X\) forces \(V_1\) to separate vertices, so \(\operatorname{Aut}(X)\) acts faithfully and orthogonally on \(V_1\). If \(X\) is vertex-transitive and \(m_1=\dim V_1=2\), its automorphism group is a finite subgroup of \(O(2)\), hence cyclic or dihedral; a faithful transitive action has a regular cyclic or dihedral subgroup. The cyclic Cayley case is covered by Liu's Theorem 1.3, and the dihedral case has the inverse-based layer-switching grid from A8. For \(m_1=1\), transitivity forces at most two vertices. Thus **every vertex-transitive full-Q graph with \(m_1\le2\) satisfies Conjecture 1.2**. More generally, if \(H\le\operatorname{Aut}(X)\) contains \(C_p^r\), then \(m_1\ge r\) for \(p=2\) and \(m_1\ge2r\) for odd \(p\); this yields \(m_1\ge\max(3,2\lfloor n/3\rfloor)\) for \(A_n\) and the stated \(PSL_2(p^f)\) bounds. For nonabelian simple regular Cayley groups, \(m_1=3\) forces \(H\cong A_5\), and \(A_5=A_4C_5\) is an exact factorization whose two left-coset orbit partitions give the grid; all other such groups force \(m_1\ge4\). [Lean separation/action kernel](sims/FullFiltrationFaithfulAction21.lean) compiles under Lean 4.36.0-rc2; [dihedral exhaustive check](sims/dihedral_layer_switching_agent21.py) checks every inverse-closed connection set for \(D_{2m}\), \(2\le m\le8\). A candidate extension to all Cayley groups embedded in \(O(3)\) is recorded in [workplace/o3-cayley-groups-agent21.md](workplace/o3-cayley-groups-agent21.md), pending review of the finite-subgroup classification. The nontransitive \(m_1=2\), transitive \(m_1=3\) non-Cayley, and all \(m_1\ge4\) cases remain open. Author-level partial theorem; independent review and external priority pending; no original count.
+
 
 - **[Affine-plane composition and rank recognition (A12)](im-results/affine-plane-linking-agent12.md):** for every affine-plane order q>=3, independently chosen 2q affine planes and arbitrary color bijections give permutation-Hadamard links with q! distinct equitable transversal partners, q pairwise orthogonal centered color spaces and 2q^2-by-q singleton grids. Exact recognition by rank q of every grouped q^2-by-q^2 cross submatrix, equivalent to q disjoint K_(q,q) and reconstructing the affine planes. A transposition rectangle gives graphs not isomorphic to any regular-group translation link, for every prime-power q>=3. [Exact tests](sims/affine_plane_linking12.py) pass q=3,5,7,11 (two seeds each). Higher-order arbitrary links still open; author-level, priority/review pending, no original count.
 
