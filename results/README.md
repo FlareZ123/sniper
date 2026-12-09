@@ -1,5 +1,9 @@
 # Sniper results
 
+## Important partial findings
+
+- **Ficarra linear-powers v-number conjecture:** an audit refutes Theorem 5.3 in the accessible Yang–Hu–Chu arXiv v1 via Terai's ideal (not a counterexample to Ficarra's conjecture); the squarefree base case is reformulated as a link-cover problem. See [the problem dossier](../problems/ficarra-v-number-linear-powers/README.md). No complete solution or solution-count increment is claimed.
+
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
