@@ -10,4 +10,6 @@ Player i sees only player i−1 modulo n, with h_i colors and g_i guesses. Wins 
 
 - [Three-guess classification](im-results/three-guess-agent4.md): exact for every initial palette, arbitrary binary stock/demand profiles. For b=3m-1 a unique tight layer forces all others to ratio >=m+2. For b=3m-2 the complete trichotomy of thresholds m-2/3, m-1/2, m-1/3 and unique soft layer is proved using a matching/packing lemma. Also for all k>=3 and b=km-1 every post-tight layer requires ratio >=m+2. Author-level, independent review pending. [Exact diagnostic](sims/check_three_guess.py).
 
-Next obligations: general k≥4 and unrestricted directed triangle complexity. No claim that bounded-palette FPT settles Q7.1.6 or Q7.3.5.
+- [FPT in minimum guess budget](im-results/guess-budget-kernel-agent4.md): palette kernel b≤kR(k) for arbitrary k, exact numeric reduction by removing isolated full blocks from a low-layer support; constructive YES for isolated tight layer. This handles every fixed guess budget, without bounding the original palette, and binary inputs. [Preprocessing diagnostic](sims/palette_kernel.py): 40,000 exact low-guess comparisons (5,924 actual reductions) and 2,175 cyclic-stock witnesses PASS. Three-guess exhaustive support diagnostics: b=4/5, 369/364 PASS. Author-level, independent review pending.
+
+Next obligations: unrestricted directed triangle complexity, especially the equality boundary and growing k. No claim that bounded-palette FPT settles Q7.1.6 or Q7.3.5.
