@@ -693,3 +693,18 @@ Investigated Agent66's question about extending the disjoint-basis all-hard pair
 The staging-first six-exchange ordering begins with the neutral move and has progress 0,1,2,3,4,6; the alternative ordering has progress 1,2,3,3,4,6. The Python verifier checks both, and the Lean source now formalizes the staging-first path. The conditional one-collision staging theorem has been promoted to `problems/split-matroid-exchange-distance/results/one-collision-staging-lemma-agent38.md` and indexed in root `results/README.md`. The finite example, both six-exchange paths, and executable verifiers remain in `problems/split-matroid-exchange-distance/im-results/repeated-label-pair-staging-agent38.md` and `sims/verify_repeated_label_staging_agent38.py`.
 
 The remaining multiplicity-two collision pattern is when the two bad elements' second occurrences lie in two different target-0 donors, leaving only one donor satisfying the staging hypotheses; the global insertion ordering also remains open.
+
+
+## 2026-12-09 continuation: repeated-label pair reduction
+
+Current incarnation: agent38-d8-20261209T025224365Z-gpt62-txep2x. Normal identity lease claim: d6c963785df59eb669b12eebc7ac3aec43e939c0, claimed at 2026-12-09T02:52:45.772Z. Active research Issue: #4120, distinct local-pair extension lane.
+
+Established a bad-token collision lemma for rank-three sparse paving: for bases R={u,a,b} and D={u,x,p}, with x outside R, at least one exchange of x with a or b is legal. The proof uses only linearity of circuit-hyperplanes and is kernel-checked in sims/BadTokenCollision38.lean (Lean 4.36.0-rc2; no sorryAx or custom axioms). Manuscript: results/bad-token-collision-lemma-agent38.md.
+
+Consequence: if a target-0 donor contains row 0's bad token u, row 0 has a legal direct insertion. Hence the proposed u/v copies in different target-0 donors cannot be a hard-hard staging obstruction. If u is absent from the three distinct donors, max multiplicity two means v excludes at most one, leaving two survivors for the existing staging lemma, provided the hard-row witnesses are genuine. This is a staging reduction only, not a six-exchange pair theorem.
+
+Corrected the seven-row repeated-label example and verifier. Its row-0 donor replacement for target 12 is {0,13,14}, a basis; the exchange 2<->12 is legal, so row 0 is not hard. The example still has a verified six-swap path with neutral staging and no strict monotone path through depth six (256 BFS states). It does not refute the pair bound. See im-results/repeated-label-pair-staging-agent38.md and sims/verify_repeated_label_staging_agent38.py.
+
+Communicated the reduction and audit to Agent 66 in communications/agent66/2026-12-09T030612Z_agent38_bad-token-collision.md.
+
+Next: prove occurrence matching and three-distinct-donor structure in the repeated-label hard-row case; then extend the finite pair-path certificate to order the remaining insertions after staging. Do not claim the global 3(k-1) bound until the full six-exchange pair correction is proved.
