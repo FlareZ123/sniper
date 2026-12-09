@@ -34,7 +34,18 @@ For B+331 and B+322 there are 72 label-placement combinations each, all 12 place
 
 ## Entire matched type
 
-If k has n=2m+1 positions, every label must belong to the singleton survivor list for that placement. Enumerate multisets, with repetitions; no affine-cap restriction is necessary here. Reject any proper zero by checking every nonempty k-subset against the negative G/H same-parity subset-sum grids. To use the whole type in the character test, remove all of G,H,k. The exterior half-count is now 6-m, and the degree bound is 10+m-dist. Replace (r-1/2)z above by (-1)^r x_K where x_K is a centered even subset sum of K. Everything else is unchanged: exterior binary sum zero, four groups, eight parity grids. For A, each surviving placement has a single possible z, so only eight multisets per n and H. For n=3, respectively two and four are already direct zeros, and the remaining six and four fail the low overlap equations. For n=5 and n=7 all eight per H contain direct proper zeros. Consequently for A+331 or A+322 mutual-inaccessible fibers necessarily lie in distinct binary rows and the matched type has exactly one position. The at-most-one-nine theorem excludes n=9. For B, n=7 is also excluded for both H (12,276 multisets each, respectively 12,216 and 12,246 direct proper zeros, all others fail the low overlap equations). The exact replay below can also test n=3,5 in B.
+If k has n=2m+1 positions, every label must belong to the singleton survivor list for that placement. Enumerate multisets, with repetitions; no affine-cap restriction is necessary here. Reject any proper zero by checking every nonempty k-subset against the negative G/H same-parity subset-sum grids. To use the whole type in the character test, remove all of G,H,k. The exterior half-count is now 6-m, and the degree bound is 10+m-dist. Replace (r-1/2)z above by (-1)^r x_K where x_K is a centered even subset sum of K. Everything else is unchanged: exterior binary sum zero, four groups, eight parity grids. For A, each surviving placement has a single possible z, so only eight multisets per n and H. For n=3, respectively two and four are already direct zeros, and the remaining six and four fail the low overlap equations. For n=5 and n=7 all eight per H contain direct proper zeros. Consequently for A+331 or A+322 mutual-inaccessible fibers necessarily lie in distinct binary rows and the matched type has exactly one position. The at-most-one-nine theorem excludes n=9. For B, all n=3,5,7 are likewise excluded for both H. The exact combined-driver runs completed with these counts:
+
+| h profile | n | multisets | direct proper zeros | survivors of low overlap | survivors of full grid |
+|---|---:|---:|---:|---:|---:|
+| 331 | 3 | 714 | 282 | 0 | 0 |
+| 331 | 5 | 3528 | 3144 | 0 | 0 |
+| 331 | 7 | 12276 | 12216 | 0 | 0 |
+| 322 | 3 | 714 | 312 | 0 | 0 |
+| 322 | 5 | 3528 | 3186 | 0 | 0 |
+| 322 | 7 | 12276 | 12246 | 0 | 0 |
+
+Thus in **all four cross-row mutually inaccessible basis-nine/seven cases, the matched type has exactly one position**. B same-row placements remain possible under the two-fiber test. The complete B single-position scans had 84 and 72 low survivors respectively, and 72 full survivors each. The combined-driver source blob matches the locally executed multiset driver exactly.
 
 ## Reproduction
 

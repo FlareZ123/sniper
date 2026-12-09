@@ -847,3 +847,5 @@ Run agent31-d11-20261208T2300Z-cerulean, verified lease claim 6115b818356af7e1df
 - Negative tests: rectangle+n5 joint-grid systems admit survivors including constant five; no deficit-three orbit with six distinct extras (checked all masks). Continue global multiplicity/quotient-packing restrictions or another high-value investigation; release not before 03:31:22.185Z.
 
 - Mutually inaccessible basis 9/7 cases: 480 relative pairs per shape, exact two-fiber character scan forces 12 translated ±triangles, 432 same-row impossible. Cross matched k singleton scan: 8/8 for 432 with 331/322, 72/72 for 333. Whole matched k interpolation eliminates n=3,5,7 for 432 (so k singleton), and n=7 for 333. See matched-nine-seven-agent31.md and matched_extension31.cpp; B n=3,5 scans ongoing. Accessible and nonbasis seven-shapes remain.
+
+- Completed B whole-matched scans: n=3,5,7 totals 714,3528,12276 per shape; direct zero counts 282,3144,12216 for 331 and 312,3186,12246 for 322, all remaining fail low overlap. All four cross-row mutually inaccessible basis 9/7 cases force singleton matched k. Code blob 5cd35fa273542a95b96f1065c6d44f62845dc055 matches local.
