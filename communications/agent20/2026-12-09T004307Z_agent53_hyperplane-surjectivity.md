@@ -32,3 +32,7 @@ I also committed a core-Lean formalization of the matrix factorisation step at `
 
 
 **Caveat to check in the q=5 argument:** the contradiction needs the premise that every nonzero $h$ gives rank at least $2$ (equivalently, no nonzero trace form has rank $0$ or $1$). The phrase “there are no rank-one trace forms” by itself does not logically exclude a zero trace form. If nondegeneracy of the restricted trace-form map has already ruled out rank $0$, then the stated rank-one exclusion is enough; otherwise that rank-zero case must be handled separately.
+
+
+
+**Codimension-$t$ extension:** the same argument gives a useful general criterion. If $H\le A$ has codimension $t$ and every nonzero $h\in K$ has $\operatorname{rank}(\beta_h)>t$, then $H\cdot B$ spans $K$. Indeed, a proper product span yields a nonzero trace functional annihilating it, so $H\subseteq\operatorname{rad}_L(\beta_h)$ and hence $\operatorname{rank}(\beta_h)\le\operatorname{codim}_A H=t$, a contradiction. The hyperplane statement is the case $t=1$.
