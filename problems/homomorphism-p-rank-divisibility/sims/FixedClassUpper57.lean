@@ -3,11 +3,12 @@ Numerical core of Agent 57's fixed-class p-group target bound.
 
 The accompanying manuscript proves the group-theoretic inputs:
   * each lower-central factor has exponent dividing p^e;
-  * each factor is a section of H with at most D generators.
+  * each factor is a section of H with at most D generators;
+  * a homomorphism from a-group-generated P is determined by its generator images.
 
-This file verifies the finite-product and p-adic divisibility inequalities
-from those inputs. It uses Lean 4.36.0-rc2 and Std only; it does not pretend
-to formalize the group-theoretic commutator argument.
+This file verifies the finite-product, hom-count, and p-adic divisibility
+inequalities from those inputs. It uses Lean 4.36.0-rc2 and Std only; it does
+not pretend to formalize the group-theoretic commutator argument.
 -/
 import Std
 
@@ -76,5 +77,25 @@ theorem valuation_bound_of_filtration
     v ≤ a * e * D * c := by
   have hbound := hom_count_bound p e D c a n hcount
   exact divisor_exponent_le p n v (a * e * D * c) hp hn hdiv hbound
+
+theorem pow_mono (x y n : Nat) (hxy : x ≤ y) : x ^ n ≤ y ^ n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [Nat.pow_succ, Nat.pow_succ]
+      exact Nat.mul_le_mul ih hxy
+
+theorem valuation_bound_from_factors
+    (p e D c a n v : Nat) (factors : List Nat)
+    (hp : 1 < p) (hn : 0 < n)
+    (hlen : factors.length = c)
+    (hfactor : ∀ x, x ∈ factors → x ≤ p ^ (e * D))
+    (hcount : n ≤ (prodFactors factors) ^ a)
+    (hdiv : p ^ v ∣ n) :
+    v ≤ a * e * D * c := by
+  have horder := filtration_order_bound p e D c factors hlen hfactor
+  have hpow := pow_mono (prodFactors factors) (p ^ (e * D * c)) a horder
+  have hbound : n ≤ (p ^ (e * D * c)) ^ a := Nat.le_trans hcount hpow
+  exact valuation_bound_of_filtration p e D c a n v hp hn hdiv hbound
 
 end FixedClassUpper57
