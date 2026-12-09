@@ -81,7 +81,7 @@ async function livePortfolioSyntax({revision},reader,client=tools) {
     defectCount:defects.length,defects:defects.slice(0,8).map(({key,...d})=>d)};
 }
 
-async function checkpointPreflight({prepared,agent,runId,readDependencies,replayIndexes=[],recordReplayIndexes=[],promotionReplay=null,maxTreeReads=8,checkPortfolioSyntax=false,expandIndexPatches=false,resultRecordsLayout=false}={},client=tools,portfolioReader=null) {
+async function checkpointPreflight({prepared,agent,runId,readDependencies,replayIndexes=[],recordReplayIndexes=[],promotionReplay=null,maxTreeReads=8,checkPortfolioSyntax=false,expandIndexPatches=false,resultRecordsLayout=true}={},client=tools,portfolioReader=null) {
   const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository;
   const sha=x=>typeof x==="string"&&x.length===40&&/^[0-9a-f]{40}$/.test(x);
   const object=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
@@ -100,7 +100,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     const v=promotionReplay;
     require(object(v)&&Object.keys(v).sort().join(",")==="count_delta,ledger_anchors"&&Number.isSafeInteger(v.count_delta)&&v.count_delta>0&&Array.isArray(v.ledger_anchors)&&v.ledger_anchors.length>0&&v.ledger_anchors.every(a=>typeof a==="string"&&/^entry-[A-Za-z0-9._-]+$/.test(a)&&!/\s/.test(a))&&new Set(v.ledger_anchors).size===v.ledger_anchors.length&&["results/README.md","results/complete-solutions.md"].every(p=>replayIndexes.includes(p)),"Invalid explicit promotion options; both root and complete ledger must opt in");
   }
-  require(Number.isSafeInteger(maxTreeReads)&&maxTreeReads>=0&&maxTreeReads<=10,"Tree-read budget must be 0..10 (0 checks inputs and paths only)");
+  require(Number.isSafeInteger(maxTreeReads)&&maxTreeReads>=0&&maxTreeReads<=10,"Guard tree-read budget must be 0..10 (0 disables dependency probing; layout reads are separate)");
   require(typeof checkPortfolioSyntax==="boolean","checkPortfolioSyntax must be boolean");
   require(typeof expandIndexPatches==="boolean","expandIndexPatches must be boolean");
   const manifestPath="agents/"+agent+"/.checkpoint-patches.json";
@@ -167,8 +167,8 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   const get=async p=>JSON.parse((await client.mcp__GitHub__fetch({url:api+p})).result.content);
   const errors=[],warnings=[],changes=[],guardsChecked=[],guardsUnchecked=[];
   const fail=(kind,path,extra={})=>errors.push({kind,...(path?{path}:{}),...extra});
-  const commits=new Map(),trees=new Map();
-  let treeReads=0,liveRevision=null,portfolioSyntaxReport=null,livePortfolioSyntaxReport=null;
+  const commits=new Map(),trees=new Map(),layoutTrees=new Map();
+  let treeReads=0,layoutTreeReads=0,liveRevision=null,portfolioSyntaxReport=null,livePortfolioSyntaxReport=null;
   async function commit(s){
     if(!commits.has(s)){
       require(sha(s),"Invalid commit reference");
@@ -255,7 +255,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
       else if(age>=4200)warnings.push("Lease is at least 70 minutes old; follow orderly release rather than starting new work.");
     }
     const metadataChecksPassed=errors.length===0&&validLease(original);
-    return {repository,prepared,parent,liveRevision,checkedAt:new Date().toISOString(),metadataChecksPassed,errors,warnings,changes,treeReads,guardsChecked,guardsUnchecked,
+    return {repository,prepared,parent,liveRevision,checkedAt:new Date().toISOString(),metadataChecksPassed,errors,warnings,changes,treeReads,layoutTreeReads,resultRecordsLayout,guardsChecked,guardsUnchecked,
       ...(patchTransport===null?{}:{patchTransport}),
       ...(portfolioSyntaxReport===null?{}:{portfolioSyntax:portfolioSyntaxReport}),
        ...(livePortfolioSyntaxReport===null?{}:{livePortfolioSyntax:livePortfolioSyntaxReport}),
@@ -265,6 +265,53 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     return object(x)&&Object.keys(x).sort().join(",")==="claimed_at,run_id"&&x.run_id===runId&&typeof x.claimed_at==="string"&&/T.*(?:Z|[+-]\d\d:\d\d)$/.test(x.claimed_at)&&Number.isFinite(Date.parse(x.claimed_at));
   }
   if(errors.length){for(const [path,g] of guards)guardsUnchecked.push({path,...g,reason:"immutable metadata rejected"});return report();}
+  const budget=Symbol("tree budget");
+  async function readDirectTree(s){
+    const t=await get("/git/trees/"+s);
+    require(t.sha===s&&t.truncated===false&&Array.isArray(t.tree),"Incomplete direct Git tree: "+s);
+    const m=new Map();
+    for(const e of t.tree){
+      require(e&&typeof e.path==="string"&&e.path.length>0&&!e.path.includes("/")&&!e.path.includes("\0")&&!m.has(e.path)&&sha(e.sha)&&((e.type==="tree"&&e.mode==="040000")||(e.type==="blob"&&["100644","100755","120000"].includes(e.mode))||(e.type==="commit"&&e.mode==="160000")),"Malformed/duplicate direct tree entry: "+s);
+      m.set(e.path,e);
+    }
+    return m;
+  }
+  async function tree(s){
+    if(!trees.has(s)){
+      if(treeReads>=maxTreeReads)throw budget;
+      treeReads++;
+      trees.set(s,await readDirectTree(s));
+    }
+    return trees.get(s);
+  }
+  async function layoutTree(s){
+    if(!layoutTrees.has(s)){
+      require(layoutTreeReads<4,"Result-layout probe exceeded four direct tree reads");
+      layoutTreeReads++;
+      layoutTrees.set(s,await readDirectTree(s));
+    }
+    return layoutTrees.get(s);
+  }
+  async function hasResultRecords(revision){
+    const root=await layoutTree((await commit(revision)).tree.sha);
+    const results=root.get("results");
+    if(results?.type!=="tree")return false;
+    return (await layoutTree(results.sha)).get("records")?.type==="tree";
+  }
+  async function locate(c,p){
+    let e={sha:c.tree.sha,type:"tree"};
+    for(const n of p.split("/"))e=e?.type==="tree"?(await tree(e.sha)).get(n)??null:null;
+    return e?.sha??null;
+  }
+  // A prepared commit from the retired catalog cannot be replayed by the
+  // current publisher. Check immutable parent metadata even when guard
+  // probing is disabled. The explicit legacy option is only for old layouts.
+  const parentHasRecords=await hasResultRecords(parent);
+  if(resultRecordsLayout!==parentHasRecords){
+    fail(resultRecordsLayout?"pre-migration-parent":"legacy-layout-on-record-parent","results/records",{parent});
+    for(const [path,g] of guards)guardsUnchecked.push({path,...g,reason:"result layout rejected"});
+    return report();
+  }
   if(checkPortfolioSyntax){
     if(!changed.has("problems/README.md")){
        portfolioSyntaxReport={status:"not-applicable"};livePortfolioSyntaxReport={status:"not-applicable"};
@@ -311,6 +358,11 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   if(!validLease(original))fail("prepared-parent-lease-invalid",leasePath);
   if(!validLease(current)||!validLease(original)||current.claimed_at!==original.claimed_at)fail("live-lease-lost-or-changed",leasePath);
   if(errors.length){for(const [path,g] of guards)guardsUnchecked.push({path,...g,reason:"lease rejected"});return report(original);}
+  if(!resultRecordsLayout&&await hasResultRecords(liveRevision)){
+    fail("legacy-layout-on-record-main","results/records",{liveRevision});
+    for(const [path,g] of guards)guardsUnchecked.push({path,...g,reason:"result layout rejected"});
+    return report(original);
+  }
   // Probe live syntax only for the opt-in portfolio-changing case, after a valid lease.
   // Prepared-only syntax cannot detect an unrelated malformed row introduced on main.
   if(checkPortfolioSyntax&&changed.has("problems/README.md")){
@@ -323,27 +375,6 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
       livePortfolioSyntaxReport={status:"unavailable",revision:liveRevision,reason:String(e).slice(0,300)};
       warnings.push("Live portfolio syntax was not checked; a prepared syntax pass does not establish a valid destination.");
     }
-  }
-  const budget=Symbol("tree budget");
-  async function tree(s){
-    if(!trees.has(s)){
-      if(treeReads>=maxTreeReads)throw budget;
-      treeReads++;
-      const t=await get("/git/trees/"+s);
-      require(t.sha===s&&t.truncated===false&&Array.isArray(t.tree),"Incomplete direct Git tree: "+s);
-      const m=new Map();
-      for(const e of t.tree){
-        require(e&&typeof e.path==="string"&&e.path.length>0&&!e.path.includes("/")&&!e.path.includes("\0")&&!m.has(e.path)&&sha(e.sha)&&((e.type==="tree"&&e.mode==="040000")||(e.type==="blob"&&["100644","100755","120000"].includes(e.mode))||(e.type==="commit"&&e.mode==="160000")),"Malformed/duplicate direct tree entry: "+s);
-        m.set(e.path,e);
-      }
-      trees.set(s,m);
-    }
-    return trees.get(s);
-  }
-  async function locate(c,p){
-    let e={sha:c.tree.sha,type:"tree"};
-    for(const n of p.split("/"))e=e?.type==="tree"?(await tree(e.sha)).get(n)??null:null;
-    return e?.sha??null;
   }
   if(guards.size&&maxTreeReads>0){
     const [ac,bc]=await Promise.all([commit(parent),commit(liveRevision)]);
@@ -387,7 +418,7 @@ async function testCheckpointPreflight(){
     const extra=head===id(5)?[{filename:".github/workflows/new.yml",status:"added"}]:head===id(9)?[{filename:"problems/sample/old.md",previous_filename:".github/workflows/old.yml",status:"renamed"}]:[];
     return {result:{base,head,base_commit:{sha:base},merge_base_commit:{sha:base},status:"ahead",ahead_by:1,behind_by:0,total_commits:1,too_large:comparisonTooLarge,files:[...(transportFiles??files),...extra]}};
   },mcp__GitHub__fetch_file:async ({ref,path})=>{reads++;if(path==="agents/agent8/.checkpoint-patches.json")return {result:{content:manifestText,sha:gitTextBlobIdentity(manifestText,{maxBytes:1024*1024}).sha}};return {result:{sha:id(ref===id(7)?101:100),content:JSON.stringify(ref===id(7)?{...lease,run_id:"other-run"}:lease)}};}};
-  const args={prepared:id(2),agent:"agent8",runId:"test-run",readDependencies:{"problems/sample/proof.md":id(120)},replayIndexes:["problems/README.md","results/README.md"],recordReplayIndexes:["problems/README.md"]};
+  const args={resultRecordsLayout:false,prepared:id(2),agent:"agent8",runId:"test-run",readDependencies:{"problems/sample/proof.md":id(120)},replayIndexes:["problems/README.md","results/README.md"],recordReplayIndexes:["problems/README.md"]};
   const good=await checkpointPreflight(args,client);
   req(good.metadataChecksPassed&&good.changes.length===3&&good.guardsChecked.length===2&&good.guardsChecked.every(x=>x.matches)&&good.guardsUnchecked.length===0,"valid metadata and checked guards");
   req(good.dispatchInputs.prepared_commit===id(2)&&good.dispatchInputs.claimed_at===lease.claimed_at&&JSON.parse(good.dispatchInputs.read_dependencies)["problems/sample/proof.md"]===id(120),"exact input assembly");
@@ -505,7 +536,32 @@ async function testCheckpointPreflight(){
   const badOld=patch();badOld.indexes[0].edits[0].old="not a full line";manifestText=JSON.stringify(badOld);
   const oldAbsent=await checkpointPreflight({...transportArgs,checkPortfolioSyntax:true},client,transportReader);
   req(oldAbsent.errors.some(e=>e.kind==="invalid-portfolio-patch"&&e.reason.includes("absent")),"absent old span rejected");
-  return "PASS: literal patch transport and prepared/live portfolio syntax, exact dispatch inputs, malformed options before reads, early prefix and forbidden workflow/rename checks, live lease and automatic/explicit guards, prepared-parent and overlapping write pins, bounded unchecked guards, merge and oversized/truncated responses.";
+  // The actual migration failure: old parent, live record layout, and
+  // outdated callers omitting the current-layout option.
+  transportFiles=[files[0],files[1],files[2],{filename:"results/records/sample.md",status:"added"}];
+  const {resultRecordsLayout: legacyOption,...currentArgs}=args;
+  currentArgs.replayIndexes=["problems/README.md"];
+  currentArgs.maxTreeReads=0;
+  addTree(50,[f("README.md",501),d("records",51)]);
+  addTree(12,[d("problems",30),d("results",50)]);
+  const preMigration=await checkpointPreflight(currentArgs,client);
+  req(preMigration.errors.some(e=>e.kind==="pre-migration-parent")&&!preMigration.dispatchInputs&&preMigration.treeReads===0&&preMigration.layoutTreeReads===1,"current default rejects exact pre-migration parent even with no guard probing");
+  transportFiles=[files[0],files[1],files[2]];
+  const legacyOnMain=await checkpointPreflight({...args,maxTreeReads:0},client);
+  req(legacyOnMain.errors.some(e=>e.kind==="legacy-layout-on-record-main")&&!legacyOnMain.dispatchInputs,"explicit obsolete mode cannot emit a live dispatch after migration");
+  addTree(10,[d("problems",30),d("results",50)]);
+  transportFiles=[files[0],files[1],files[2],{filename:"results/records/sample.md",status:"added"}];
+  const current=await checkpointPreflight(currentArgs,client);
+  req(current.metadataChecksPassed&&current.resultRecordsLayout&&current.layoutTreeReads===2&&current.treeReads===0&&current.dispatchInputs,"default current layout accepts a modern parent and new result record");
+  transportFiles=[files[0],files[1],files[2]];
+  const oldOption=await checkpointPreflight({...args,maxTreeReads:0},client);
+  req(oldOption.errors.some(e=>e.kind==="legacy-layout-on-record-parent")&&!oldOption.dispatchInputs,"legacy mode cannot reinterpret a modern parent");
+  let badReplay=false;try{await checkpointPreflight({...currentArgs,replayIndexes:["results/README.md"]},client);}catch(e){badReplay=/Invalid replay/.test(String(e));}
+  req(badReplay,"current default rejects legacy scoreboard replay");
+  objects.get("/git/trees/"+id(50)).truncated=true;
+  let incompleteLayout=false;try{await checkpointPreflight(currentArgs,client);}catch(e){incompleteLayout=/Incomplete direct Git tree/.test(String(e));}
+  req(incompleteLayout,"truncated layout probe is inconclusive, never dispatch");
+  return "PASS: current result-record default and exact migration guards; literal patch transport and prepared/live portfolio syntax; dispatch inputs, metadata, lease and dependency guards, bounded tree probes, merge and oversized/truncated responses.";
 }
 
 if(typeof module!=="undefined"){
