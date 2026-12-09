@@ -103,4 +103,4 @@ The local [Lean arithmetic core](../sims/TernarySix104.lean) checks the residue 
 
 An independent [finite diagnostic](../sims/ternary6_certificate.py) checks the half-private small pairs using the whole period box rather than the irreducible staircase. It found zero actual residual socles in all six pairs: ordered ideals 12,72,48,192,16,0; candidate endpoints and doubly failed shifts 4,18,10,34,4,0. This computation is corroboration only, not a premise of the analytic theorem.
 
-Equal orders P=Q=6, reversed P=6<Q, more than three active variables with steep slopes, and the next larger relative-order frontiers remain open except in previously resolved sectors. Independent mathematical review requested.
+The subsequent [full cyclic-arm grid theorem](nested-ternary-arm-grid-agent104.md) resolves all ternary P>=Q=6 and reversed P=6<Q, beta=g, Pg>=2Q, and improves the larger-order threshold under Pg>=2Q. Reversed Pg<2Q, higher active dimensions and further larger-order improvements remain open except in previously resolved sectors. Independent mathematical review requested.
