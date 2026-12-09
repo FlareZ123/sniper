@@ -72,7 +72,7 @@ int main(){
      <<" p13+zeta*p24+p34="<<add(add(p13,mul(zeta,p24)),p34).a+512*add(add(p13,mul(zeta,p24)),p34).b<<"\n";
  vector<u32> minors;for(K q:{p12,p13,p14,p15,p23,p24,p25,p34,p35,p45})minors.push_back(packK(q));
  int rankPhi=rankK(minors);
- vector<u64> sr;for(auto v:S){sr.push_back(packV(v));sr.push_back(packV(vmulr(r,v)));sr.push_back(packV(vmulr(r2,v));}
+ vector<u64> sr;for(auto v:S){sr.push_back(packV(v));sr.push_back(packV(vmulr(r,v)));sr.push_back(packV(vmulr(r2,v)));}
  int rankTriple=rankV(sr);
  cout<<"rank(phi)="<<rankPhi<<" rank(S+rS+r2S)="<<rankTriple<<"\n";
  vector<u64> srows;for(auto v:S)srows.push_back(packV(v));cout<<"dim(S)="<<rankV(srows)<<"\n";
@@ -81,7 +81,7 @@ int main(){
  if(rankTriple==15){
   vector<array<int,18>>mat;
   for(auto v:sr){array<int,18>row{};for(int j=0;j<18;j++){V e0{{0,0},{0,0}};if(j<9)e0.x=K{1<<j,0};else e0.y=K{1<<(j-9),0};row[j]=traceK(add(mul(v.x,e0.y),mul(v.y,e0.x))).a+2*traceK(add(mul(v.x,e0.y),mul(v.y,e0.x))).b;}mat.push_back(row);}
-  vector<V>A=nullspace(mat);vector<u64>ar;for(auto v:A){ar.push_back(packV(v));ar.push_back(packV(vmulr(r,v)));ar.push_back(packV(vmulr(r2,v));}
+  vector<V>A=nullspace(mat);vector<u64>ar;for(auto v:A){ar.push_back(packV(v));ar.push_back(packV(vmulr(r,v)));ar.push_back(packV(vmulr(r2,v)));}
   cout<<"dim(A)="<<A.size()<<" rank(A+rA+r2A)="<<rankV(ar)<<" A_scattered="<<(A.size()==3&&scattered3(A))<<"\n";
  } else cout<<"dual A not dimension 3; skip dual test\n";
  int badT=0,badSplit=0;auto dirs=directions5();
