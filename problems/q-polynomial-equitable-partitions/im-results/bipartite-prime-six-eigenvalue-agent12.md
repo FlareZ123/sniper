@@ -119,3 +119,5 @@ These contradict existence of the corresponding real T1 entry. Hence no graph in
 ## Status
 
 This resolves the full bipartite prime-half-order <=7-eigenvalue case of Liu's conjecture, not the unrestricted conjecture. The next spectral size is eight eigenvalues (d=7). There the full folded-unit cubic field case already satisfies the partition conclusion by the earlier Galois/loopless theorem, and the integral case is excluded at prime half-order. Its only remaining nonclosed candidate field type is the exceptional quadratic action conjugating the first and third eigenvalue pairs by sign. For larger spectral sizes more cases remain. Mathematical proof above, not fully Lean formalized; external priority and independent review requested. No new original-problem count.
+
+**Subsequent results:** [eight eigenvalues](bipartite-prime-eight-eigenvalue-agent12.md) resolves the partition conclusion, and [nine eigenvalues](bipartite-prime-nine-quartic-agent12.md) completes Schur closure at prime half-order. The residual starts at ten distinct eigenvalues.
