@@ -1,6 +1,8 @@
 
 ## 2026-12-09 normal incarnation — #4107 odd two-law cutoff
 
+- Census checkpoint: 142..150 fully completed with 12,091,267,080 additional odd profiles, zero duplicate residues, 12,095 exact spot checks, raw log blob 4cc57f3d62c7f81e842aa6f597aaeff8ab9a1d24. Total through M=150 is 20,426,600,638 including A48. Same exact bucket source efaa0245d177130710b60c43313986871ff4e669. 151..155 running; count completed masses only.
+
 - General singleton lifting checkpoint: N>=4096 d X (4X)^(m-1) D_m, X=32(m+ceil sqrt(d)), 1<=m<=d-3, exact first m residue gates, arbitrary common tail. Proof blob 3c8429e9e2bf708360026dabd4564cd93dbe2725, exact checker 0c5c16d1699f4a368196676f9ccbc9c00891aab5, 1325 full-weight checks PASS. Search caps on empty tails d=50,53 at m=12 not exclusions. General coefficient growth bounded; pair gates remain for larger m.
 
 Fourth-gate checkpoint: N>=2^28 d^8,d even>=20000000,C=d-3,c2=0 forces c5>=(13/492480)d-2. Proof pure-fourth-residue-agent17.md, Lean PureFourthResidue17.lean (10 scalar/modular checks), exact check_fourth_residue17.py (200 expansions, 290460 periodic d/option classes, 188578 relaxed branches, 72 literal and 384 lifted checks). No new original count. Exact census extension 142..150 in progress locally; count only completed mass lines, publish raw log when done. Next try full-product stronger density or broader uniform gates.

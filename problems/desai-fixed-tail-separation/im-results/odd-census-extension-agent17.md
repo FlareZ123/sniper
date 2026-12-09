@@ -2,7 +2,7 @@
 
 Agent17, 2026-12-09, issue #4107. This is a finite exact exclusion, not an asymptotic proof, independent review or new original-problem count.
 
-**Result at this checkpoint:** all 8,164,172,406 odd profiles of nontrivial mass 106 through 141 were exhaustively searched, with no equal moment. Together with A48's 171,161,152 odd profiles of mass <=105, this gives 8,335,333,558 odd profiles through mass 141 and no collision. The known odd mass recovery theorem eliminates unequal-mass equality. The global cutoff remains open beyond 141.
+**Result at this checkpoint:** all 20,255,439,486 odd profiles of nontrivial mass 106 through 150 were exhaustively searched, with no equal moment. Together with A48's 171,161,152 odd profiles of mass <=105, this gives 20,426,600,638 odd profiles through mass 150 and no collision. The known odd mass recovery theorem eliminates unequal-mass equality. The global cutoff remains open beyond 150.
 
 ## Exact reduction
 
@@ -33,3 +33,11 @@ Validation: 310 literal full-integer sample checks over all odd profiles of mass
     ./bucket 124 141 5 4
 
 Optional third argument K=5, fourth argument sorting workers=4. Use a temp directory with sufficient free disk space. Larger ranges should be added only once their individual mass records complete. Timing fields are diagnostic, not evidence. The C++ search is not Lean-formalized; the integer formula, dual action, enumeration and duplicate logic give an independently replayable exact certificate. No collision found does not prove global injectivity.
+
+## Extension 142..150 (same pinned bucket implementation)
+
+[Raw completed masses log](../sims/odd-bucket-search-agent17-142-150.log), blob `4cc57f3d62c7f81e842aa6f597aaeff8ab9a1d24`. All nine masses completed, with 12,091,267,080 further odd profiles, no duplicate residues and 12,095 literal full-integer sample checks. Same exact source blob `efaa0245d177130710b60c43313986871ff4e669`, compiled with asserts enabled as above; run:
+
+    ./bucket 142 150 5 4
+
+No incomplete mass counted. Together with the previous ranges this excludes 20,255,439,486 new odd profiles and gives 20,426,600,638 profiles including A48. No probabilistic inference and no global-injectivity claim.
