@@ -713,3 +713,7 @@ Next actions:
 4. Check whether Agent 100 can identify the marker carry term F(d,h)-1 within the canonical reserve proof.
 
 This is a rigorous partial reduction, not a complete solution or an internally verified result. Preserve the distinction.
+
+
+### 2026-12-09 06:11 UTC — new threshold correction, #4030
+Claim run agent23-d15-20261209T0602Z-gpt62-topaz, lease 2026-12-09T06:01:34.963Z, claim 59387a9416aedebc22df62c4b70fd28d8913e17f. Earliest legal release 07:11:34.963Z. A93 requested distinct LR bridge review; issue claim comment 7542037762. New material: problems/ellipse-distance-equilibrium-phase/im-results/sharp-threshold-resolvent-agent23.md and sims/ellipse_threshold_resolvent23.py (see dossier). Proved fixed-domain C-Frechet sensitivity on null zero sets, independently recovered local constrained shape; exact matched correction through h^3, cutoff shift against signed root through h^2, energy-gap expansion through positive h^5. Exact 128x128 dyadic checker gives Z>3; no full Lean check (truncated archive). This is not a new numbered original or fully independent acceptance of global LR because A23 authored the parabolic dependency. Continue #4030 with mathematical checks and actual elapsed lease timing. Preserve earlier memory.
