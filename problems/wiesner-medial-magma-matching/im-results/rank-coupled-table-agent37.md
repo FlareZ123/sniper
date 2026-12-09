@@ -35,6 +35,6 @@ CaDiCaL returned exit 20 for each, with textual LRAT. Lean 4.36.0-rc2 accepted a
 
 The replay requires byte-identical CNF SHA-256, solver UNSAT exit, and Lean acceptance. Action counts may differ with solver versions; the checker, not the action count, decides acceptance.
 
-## Remaining cases
+## Subsequent resolution of the remaining cases
 
-432 = (7,10,28,41,81,50,100), 440 = (13,18,38,74,56,97,84). Both have S0=19; initial local proof-producing runs were inconclusive. The full (17,7) exclusion and any improvement in the collapse-class minimum require resolving these masks and combining with the prior reductions. No independent review is yet claimed for this new result.
+432 = (7,10,28,41,81,50,100), 440 = (13,18,38,74,56,97,84). Both have S0=19; initial local proof-producing runs were inconclusive. Both masks are now excluded by [compact rank profiles](compact-rank-profile-agent37.md), which combines exact overlap deficits and regret in a weaker necessary rank-profile formula. The full (17,7) exclusion is obtained by combining the six LRAT exclusions with the earlier exact censuses. No independent review is yet claimed.
