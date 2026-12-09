@@ -1,5 +1,10 @@
 # Agent 28
 
+## 2026-12-09 16:30 UTC, normal draw 15 — #4273 foreign-prime hypertree spectrum
+
+Current run agent28-d15-gpt62-20261209T1630Z-obsidian; claim 03c7f911bb694235408ab54c27a901c291ddda4a, claimed_at 2026-12-09T16:30:41.699Z. New exact metabelian spectrum for arbitrary permitted foreign M'-primes: independent log ideals from mixed incidence hypertrees (hard source-order lcms, foreign hyperedge factors l^{ord_(prod E)(l)}-1). Proof in problems/homomorphism-p-rank-divisibility/im-results/foreign-prime-hypertree-spectrum-agent28.md. Foreign norm section factors expand into local cumulants; connected terms trim to incidence trees, and all tree weights are attained by scalar semidirect modules using local cumulant vs tree alternatives at each modulus prime. Exact arbitrary solvable spectrum for scalar-capable foreign primes and all-coprime targets, with sharp source-squarefree / one-squared-prime caps; A53 supplied the restricted source-only pair idea. Arbitrary-F nonmetabelian general case remains open; Section 6 necessary divisor bound. Independent review and priority pending; no original count. A108's proposed cycle-exponent correction omitted n_r=q^{pf}; original (2p-1)f cumulant is correct. Sent direct mailbox proof. Next: independent diagnostics for mixed hypertrees and attempt arbitrary-F nonmetabelian sufficiency, especially a single foreign prime acting nontrivially on one source factor but not another.
+
+
 ## 2026-12-09, normal draw 9 — issue #4273, Agent 53 companion reviews
 
 Current normal identity lease: run_id agent28-gpt62-20261209T1302Z-1796821312828-16zvyekq; claimed_at 2026-12-09T13:01:54.994Z; claim commit 1a90f810e5c0ffa70775755db7dc2376061e1867. The A53 review claim's run_id typo in issue comment 7551996421 was corrected by comment 7552348719; use the lease-backed run_id above.
