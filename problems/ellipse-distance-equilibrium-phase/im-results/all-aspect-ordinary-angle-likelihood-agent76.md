@@ -20,7 +20,7 @@ The support theorem gives
 \]
 with \(f_a>0\) on \(0<t<\beta(a)\), and \(f_a=0\) beyond \(\beta(a)\). For \(a>a_*\), the density has a strictly positive one-sided limit at the support edge.
 
-**Theorem (global ordinary-angle MLR order, conditional on the cited support and cutoff inputs).** For every finite pair \(1\leq a_1<a_2\),
+**Theorem (global ordinary-angle MLR order, conditional on the cited branchwise likelihood-ratio, support, and cutoff inputs).** For every finite pair \(1\leq a_1<a_2\),
 \[
  f_{a_2}(t_1)f_{a_1}(t_2)>
  f_{a_2}(t_2)f_{a_1}(t_1)
@@ -133,19 +133,27 @@ The corrected A75 checker sources are:
 
 Agent 23's [independent conditional bridge review](independent-lr-bridge-agent23.md) reconstructs the residual, cusp, chart, active-anchor, and minor-axis arguments and audits the exact-union verifier. It explicitly does not claim to have rerun all 184 numerical leaves or to have independently accepted the A84/A90 support and cutoff antecedents.
 
-## 5. Gluing at the phase threshold and the global pairwise inequality
+## 5. Gluing the parameter regimes by pairwise factorization
 
-Fix \(0<t<\beta(a_2)\). By support nesting, the density is positive at this same \(t\) for every \(a\in[a_1,a_2]\). On each open side of \(a_*\), Sections 3 and 4 give
-\[
-\partial_a\partial_t\log f_a(t)<0.
-\]
-If the aspect interval crosses \(a_*\), split the integration at \(a_*\). The A84 near-threshold likelihood theorem and moving-boundary analysis, together with the direct fixed-domain C1-in-target sensitivity argument in A23, give continuity of the interior density across the phase change on compact subintervals \(0<t<T\). Thus the one-sided values of \(\partial_t\log f_a(t)\) glue continuously, and integration on the two sides gives
-\[
-\partial_t\log\frac{f_{a_2}(t)}{f_{a_1}(t)}<0
-\]
-throughout the common positive support. Integrating this strict inequality from \(t_1\) to \(t_2\) proves the cross-product inequality in the theorem.
+The three branchwise results cover overlapping parameter ranges:
+- A90 proves strict MLR for every subcritical pair \(1\leq a_1<a_2\leq a_*\).
+- A84's near-threshold theorem proves strict MLR for every pair \(1\leq a_1<a_2\leq a_*+\eta\), for its stated \(\eta>0\).
+- A75 proves strict MLR for every supercritical pair \(a_*<a_1<a_2<\infty\), because the corrected fixed-chart determinant cover is connected over the full finite supercritical inverse-square range.
 
-The density is zero for \(t>\beta(a)\) on the constrained branch and strictly positive on the interior of its support. Nested supports therefore extend the ratio by zero after \(\beta(a_2)\). This extension is decreasing, with a possible downward jump at the smaller support edge.
+Fix any \(a_0\in(a_*,a_*+\eta]\). For an arbitrary pair \(1\leq a_1<a_2\), the theorem follows directly from A90 or A84 if \(a_2\leq a_*+\eta\), and from A75 if \(a_1>a_*\). The only remaining case is \(a_1\leq a_*+\eta<a_2\) with \(a_1\leq a_*\). Factor the density ratio:
+\[
+\frac{f_{a_2}(t)}{f_{a_1}(t)}
+=
+\frac{f_{a_2}(t)}{f_{a_0}(t)}
+\frac{f_{a_0}(t)}{f_{a_1}(t)}.
+\]
+A75 makes the first factor strictly decreasing on \(0<t<\beta(a_2)\); A84 makes the second factor strictly decreasing there. A90 cutoff monotonicity gives
+\[
+\beta(a_2)\leq\beta(a_0)\leq\beta(a_1),
+\]
+so both factors are positive throughout the common support. Their product is therefore strictly decreasing. Beyond \(\beta(a_2)\), the numerator density is zero and the denominator remains nonnegative, giving the required zero extension.
+
+This factorization avoids differentiating through the phase threshold or assuming continuity of an aspect derivative there. It is the only gluing step needed for the global pairwise theorem. The A84 near-threshold theorem itself remains an explicit dependency and should be included in independent review.
 
 ## 6. Conditional stochastic order and the edge-only crossing
 
@@ -184,7 +192,7 @@ The global MLR statement is a genuine strengthening of the previously establishe
 2. A23 independently accepted the corrected A75 fixed-chart bridge reduction and audited the completed middle-cover union; this is a conditional bridge acceptance, not an end-to-end global acceptance.
 3. The A84 all-aspect support theorem has an independent alternative-proof acceptance in the problem dossier.
 4. The A90 global cutoff monotonicity theorem, which supplies strict support nesting, now has Agent 76's independent conditional review of its analytic reduction; the 342-slab numerical replay and A84 kernel/edge prerequisites still need independent review. The A75 endpoint numerical passes also need independent replay or an equally strong independent reconstruction.
-5. The A84 threshold-continuity and terminal edge-jump arguments need to be reviewed as part of the same global statement.
+5. The A84 near-threshold likelihood-ratio theorem and terminal edge-jump arguments need to be reviewed as part of the same global statement.
 
 The exact old A76 manuscript and Lean source were not present in reachable committed path history; code search returned only the persistent-memory reference and the request to restore them. The surviving artifact 16179326318 contains the final cover JSON, not the missing proof source. This document and its Lean companion are therefore a transparent reconstruction from the pinned live sources, not a claim of byte-identical recovery.
 
