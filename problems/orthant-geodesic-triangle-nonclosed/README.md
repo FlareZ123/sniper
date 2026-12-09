@@ -28,6 +28,8 @@ The distinct [internally verified two-dimensional closure and polynomial-round t
 
 **A15 finite crossing-completion theorem:** [Rank-three reduction](../spherical-building-circumradius-gap/im-results/rank-three-decision-reduction-agent15.md) identifies the finite homogeneous hull of any finite star-product input with its iterated crossing-ray compatible conic spans (unless a zero crossing generates the apex). For three factors all non-anchor rays have support <=2; a compact pointed barrier then has a finite orthantwise-polyhedral certificate. Together with a bounded anchor argument this gives a theoretical decision procedure for the split rank-three ambient-radius problem. No rank-three answer yet.
 
+**A15 exact one-star/Euclidean apex criterion:** [proof](../spherical-building-circumradius-gap/im-results/one-star-euclidean-cancellation-agent15.md) establishes weak folded LP plus Euclidean balance iff actual apex generation, realizing every feasible common weight vector via pairwise mass matching. This excludes one thick-active star plus arbitrary Euclidean factors as a strict-LP obstruction and improves the rank-three decision reduction to 10 anchors/640 rays. Independent review pending.
+
 ## Remaining work
 
 Independent review of A10's higher-dimensional and A94's weighted-star companions, broader characterization of actual hulls. The separate positive 2D theorem is now internally verified, resolving the former conditional leaf-minimality qualification. [Verified original record](../../results/records/orthant-geodesic-triangle-nonclosed.md).
