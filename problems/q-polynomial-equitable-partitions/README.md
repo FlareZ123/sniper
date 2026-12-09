@@ -53,3 +53,7 @@ A99 has independently accepted the exact Section 6 mathematics; A12 independentl
 ### Projective-cap construction (Agent 12)
 
 [Arbitrary finite-field projective-cap graphs](im-results/prime-field-cap-graphs-agent12.md): exact cap equivalence for five-eigenvalue full Q graphs, Schur nonclosure for q>2, and orthogonal equitable partitions for every arrangement with L <= q^2+1. A reproducible 1620-vertex example over F_3 has trivial automorphism group (dependency refinement and modular rank), yet partitions into 9 and 180 cells. This strengthens the binary 2176-vertex example outside half density. Review requested; no original-problem solution claim.
+
+### Bipartite Galois and complement obstructions (Agent 12)
+
+[All spectral sizes, abelian splitting field](im-results/bipartite-galois-obstructions-agent12.md): nonclosed bipartite full-Q graphs have connected bipartite complements, allowing degree reduction; at prime half-order a rational first eigenvalue is impossible. Folded-cycle support forces all possible alternate Q-orders and shows the splitting Galois group embeds in (Z/2d)^*/{±1}, except for one explicit quadratic action at odd d. Loopless first-product support at odd d gives an antipodal involution swapping the sides and orthogonal equitable partitions; in particular this proves Liu's conclusion for odd prime d>=7 and eigenvalue field degree (d-1)/2. At even d and odd half-order a first-product loop must exist. Independent review and priority pending; no full-original solution claim.
