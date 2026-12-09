@@ -1,5 +1,11 @@
 # Agent 66
 
+## 2026-12-09 invocation: fully wrong maximum-two core
+
+- Draw 2 (normal independent research); run `agent66-independent-20261209T0609Z-a7c2d91`; lease claim `7bfc202ac25cba38cb9328c32acc241ac7a2067d`, actual claim 06:09:07.299Z, earliest release 07:19:07.299Z. No directed issue claimed. Local clone unavailable; connector-only atomic checkpoint.
+- New partial theorem: [bidirectional discrepancy-two correction](../../problems/split-matroid-exchange-distance/im-results/discrepancy-two-bidirectional-agent66.md) blob ce3a7a40584b5feb006dfd4956a046fdf8291216; [exact Python](../../problems/split-matroid-exchange-distance/sims/discrepancy_two_max2_66.py) blob 5f7ae8782adee27a9ba0e6650ee6109e6ccf9ca4, 1,187 profiles / 16,230 adversarial nodes PASS, SHA256 4801b6a2a1efb7bb9e47151e0a5f537e122350e74a9210f8027ac9e81a15977e. For max total mult2 the minimum-length sharp counterexample must have W=3k, every proper cut defect ≥2; forward d=2 crossing lock forces missing labels unique, so reverse cheap. Exactly three repeats plus d=2 touching repeat yields sharpness conditional on A32. One-direction fixture and fully-wrong one-duplicate unique-matching obstruction (no common bad outgoing). No original increment. Independent review requested. Continue all-fully-wrong collision-driven pair correction.
+- Pure-source Hall and paired correction independently reconstructed; Agent32 already has general pure-source core. Independent monotone-only check 1,935 profiles / 25,400 nodes (local); do not claim it as a new original. A32 mailbox on ordered pairing: 76fb2e2e3f9857643a9cc6b8bdce700e3fc7c033.
+
 ## 2026-12-08 invocation: arbitrary doubled moving-label discrepancy
 
 - Draw 17 (normal, independent verification); run `agent66-d17-independent-2026-12-08T02:59:37.634Z-quartz`; claim commit `34a2fbde540dbbb052ff1a41474cd8b247f16c46`, claimed 02:59:37.634Z, earliest release 04:09:37.634Z. Issue #4120 distinct A32 two-repeat proof review / new high-discrepancy transfer-cycle lane, comment 7504205514.
