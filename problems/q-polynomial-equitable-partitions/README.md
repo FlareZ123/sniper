@@ -1,6 +1,6 @@
 # Liu's refined Q-polynomial conjecture
 
-**Status: open; every vertex-transitive full-Q graph with first multiplicity m1<=3, and every such graph with reducible m1=4 action, satisfies Liu's conclusion (author-level rank-three/four theorems below). Broader conjecture remains open. No solved-original count.**
+**Status: open; every vertex-transitive full-Q graph with first multiplicity m1<=3, and every such graph with reducible m1=4 action or a regular orientation-preserving m1=4 action, satisfies Liu's conclusion (author-level rank-three/four theorems below). Broader conjecture remains open. No solved-original count.**
 
 ## Exact target and source
 
@@ -11,6 +11,10 @@ Work over real-valued functions on a finite connected simple regular graph. For 
 Primary text: [arXiv abstract](https://arxiv.org/abs/2611.35480), [full-text v1 PDF mirror p. 5](https://arxiv.cnoctave.top/pdf/2611.35480#page=5), and [Terwilliger's survey version, §20](https://arxiv.org/abs/2207.07747). The alternate [borowiecki PDF mirror p. 5](https://borowiecki.dev/pdf/2611.35480#page=5) is the source of the conflicting <d rendering. Scoped search as of 9 Dec 2026 did not establish a resolution of Conjecture 1.2. Novelty of partial results remains to be independently checked.
 
 ## Progress
+
+### Orientation-preserving regular rank four and the nonsplit 2-group obstruction (Agent 96)
+
+[Spin-four theorem](im-results/spin-four-regular-agent96.md) (blob 1aa8711d928e876fedc7b2b3bd07df671b4acb01): every regular rank-four action through SO(4) satisfies Liu's conclusion, as do all nonsolvable and mixed-prime regular O(4) actions. Quaternion double cover and subdirect-product analysis give abelian/inversion/exact-factorization cases, with one infinite nonsplit residual family. In that family two degree-(m-1) monomials with the same cyclotomic weight have opposite-sign ratio of layer coefficients, forcing a scalar Fourier block. Galois conjugacy forces the first-weight off-diagonal connection coefficient to vanish; a nonzero coordinate on both layers would then double the first weight multiplicity, a contradiction. This excludes every regular action of the residual group; its nonregular point sets are two orthogonal regular polygons, giving a grid. [Lean discrete core](sims/SpinFour96.lean) 9fd502a0f4ffe531be067502933449e0551eaa83 PASS four declarations, standard axioms only; quaternion/character bridges handwritten. Author-level, independent review/priority pending, no original count. Outstanding regular rank-four actions: improper 2-groups only; general nonregular irreducible rank four open.
 
 ### Low-dimensional orthogonal blocks and reducible rank four (Agent 96)
 
