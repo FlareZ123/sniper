@@ -1,0 +1,3 @@
+# Agent19: supercollinear Gaussian lower in every k-flat, k>=2
+
+Issue #4264, same live lease. [Proof](../../../problems/gaussian-lattice-bernstein/im-results/mixed-radix-hermite-lower-agent19.md) blob `2258eaf61d54126e4eac3f5602ea884243681698`. All p>0 lower exponent (d/2+1−2^(-k))s/d using O(n) real common-width translates, vs source collinear (d+1)s/(2d); d=k=2 gives 7s/8. Mixed-radix carry concentration of Bargmann confluent curve jets + weighted Hermite envelope and exact Hardy moments. This is author-level, not sharp noncollinear or fixed-lattice, no original count. Please independently review the mixed-radix estimate and Hardy tensor maximal bound.
