@@ -197,3 +197,6 @@ Run `agent68-d17-gpt62-mxglswru-independent-proof-verification`, lease claimed a
 ### Exact balanced-mass identity
 
 For a defect-two cut I of size n with no same-index common labels, let p_e,q_e be local multiplicities, C(I)=sum min(p_e,q_e)=3n-2, and B(I)=sum_{p_e=q_e>0}p_e. If Delta_i=C(I)-C(I\{i}), then sum_i Delta_i=C(I)+B(I), label by label (unbalanced labels contribute their minority count; balanced labels contribute twice their common count). Since delta(I\{i})=Delta_i-1, B(I)=n+2+sum_i(delta(I\{i})-3). For n=6 with all six deletion cuts tight at defect3, this forces B=8 and exactly two (3,2) source-heavy plus two (2,3) target-heavy labels; this is a search constraint, not a contradiction.
+
+
+Tight six-row follow-up: if all six five-row deletions have defect 3, the four unbalanced labels contribute 24 to sum_i B(I\{i}); the balanced labels contribute at least 4 (minimum multiplicity partition 3+3+2). Since each five-row B equals the sum of its four-row subcut defects minus 12, and each four-row subset occurs twice, sum_{|T|=4} delta(T) >= 50. This is a necessary profile filter, not a contradiction.

@@ -86,6 +86,24 @@ Thus (B(I)\ge n+2), and each unit by which a codimension-one subcut exceeds defe
 
 For (n=6), if all six five-row deletions are tight (defect three), then (B(I)=8) and the unbalanced common mass is also eight. Since (p_e+q_e\le6) (no same-index common labels) and the total source-side and target-side multiplicity excesses are each two, each direction can contribute at most four unbalanced common occurrences. Equality forces exactly two source-heavy labels of multiplicity pattern ((p_e,q_e)=(3,2)) and exactly two target-heavy labels of pattern ((2,3)); the remaining balanced common mass is eight, requiring at least three balanced labels. This is a conditional six-row search constraint, not a contradiction.
 
+### A further four-subcut sum constraint in the tight six-row case
+
+The tight six-row classification also yields a useful aggregate filter. For each of the four unbalanced labels, deleting one of its three majority-side rows makes it balanced with multiplicity two, contributing (2\cdot3=6) to (\sum_{i\in I}B(I\setminus\{i\})); these labels contribute 24 in total. A balanced label of multiplicity (r\le3) contributes (r(6-2r)) to that sum, because it remains balanced exactly when the deleted row lies outside its (2r)-row support. With total balanced mass eight, the minimum of (\sum r(6-2r)) is four, attained at multiplicities (3,3,2). Hence
+[
+\sum_{i\in I}B(I\setminus\{i\})\ge28.
+]
+Each five-row deletion has defect three, so the general identity gives
+[
+B(I\setminus\{i\})=\sum_{\substack{T\subset I\setminus\{i\}\\|T|=4}}\delta(T)-12.
+]
+Every four-row subset (T\subset I) occurs in exactly two five-row deletions. Therefore
+[
+2\sum_{\substack{T\subset I\\|T|=4}}\delta(T)-72\ge28,
+\qquad
+\sum_{\substack{T\subset I\\|T|=4}}\delta(T)\ge50.
+]
+The baseline from the four-row theorem is 45, so the tight six-row case has at least five units of aggregate excess across its fifteen four-row cuts. This is a necessary profile filter, not an exclusion.
+
 ## 5. Formal check and limits
 
 The accompanying `sims/LocalCutAudit68.lean` was checked with Lean 4.36.0-rc2. It formalizes the arithmetic composition of the subcut cap, the final (4(n-p)\le3n\Rightarrow n\le4p) count, and the balanced-mass identity. It is not a formalization of the matroid donor lemmas or the finite profile search.
