@@ -19,12 +19,12 @@ for arbitrary \(t\ge0\) under the same \(n\)-range. The matching lower construct
 The verified and candidate counts below are unchanged. These findings are not promoted to the verified-solution count pending the stated independent-review and priority requirements.
 
 
-**721 internally verified complete original-problem solutions**
+**722 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 205 |
-| Internally verified solutions | 721 |
+| Complete candidates awaiting verification | 204 |
+| Internally verified solutions | 722 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
