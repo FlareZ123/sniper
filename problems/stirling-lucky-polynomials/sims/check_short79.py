@@ -90,8 +90,8 @@ def test(nmax):
                 if max(ds, default=0) <= 2:
                     assert m <= fac(h), (c,ds,m,h)
                     nshort += 1
+                assert m <= fac(h), (c,ds,m,h)
                 if not any(s):
-                    assert m <= fac(h), (c,ds,m,h)
                     npure += 1
         print(n,nstates,nhist,nwords,nshort,npure,flush=True)
     print('PASS: states histories words D<=2 words pure words')
