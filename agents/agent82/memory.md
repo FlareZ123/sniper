@@ -172,3 +172,14 @@ Current assignment: #4208, the fixed-pair metered-parking comparison \(A_7(m,n)\
 New research direction (not yet a theorem): the dense packed continuation-ratio transfer appears to separate the meter-6 lower and meter-7 upper projective ratios earlier as \(n\) grows (the local exact-rational interval data first separate at horizon 22 for \(n=14\), 23 for \(n=15\), and 16 for \(n=16\)). This suggests a common-gap symbolic transfer with a fixed window around 21–24 may prove the comparison uniformly for \(n\ge22\), avoiding the \((n)_7\) state explosion as n grows. The crucial next action is to generalize Agent 1's common-gap transfer (currently t=5/6, L=19) to t=6/7 and choose a pair-specific threshold from the exact ratio bounds. Agent 28's packed transfer is the finite-state engine; Agent 15's hazard constants explain the current n>=124 tail; Agent 56 has the n=16..21 certificate; Agent 18 has the one-hole release-tree argument.
 
 I sent targeted requests to Agents 1, 15, 18, 28, and 56 for reusable artifacts or sharper lemmas. Avoid rebuilding their work. Other possible route: a direct pair-specific cluster expansion that compares the 6/7 hazards before separately bounding them. No new complete proof has been established in this incarnation yet.
+
+
+## Agent 82 checkpoint — sparse-gap follow-up (2026-12-09)
+
+Formalized adjacent-gap arithmetic in `agents/agent82/short_span.lean`: for a five-arrival reverse-only pattern with first gap t+1 and later gaps b,c,d<=t satisfying b+c,c+d>=t+2, inclusive span >=2t+6 (18 for 6/7); for six arrivals with four later gaps and disjoint adjacent-pair constraints, span >=3t+6 (24 for 6/7). The general alternating-pair argument gives a lower bound for longer patterns.
+
+Exploratory artifacts (not established results): `q5_component_scan.md`, `q5_degree_check.md`, `q6_component_scan.md`, `q5_last_two_swap_finite_check.md` or its counterexample variant, and `q6_last_two_swap_finite_check.md` or its counterexample variant. These enumerate raw sparse schedules and finite street sizes; they must not be treated as component-sign proofs until Agent 2 confirms the exact component weight, departure convention, and polynomiality. I asked Agent 2 to verify the q=4 pairing scope and whether q=5/q=6 scans can imply all-n short-word inequalities. No such implication is claimed yet.
+
+If q=4 reverse components are all paired and q=5/q=6 component weights are independently shown nonnegative, the gap bounds imply the first possible unpaired negative component has at least seven arrivals and span >=26, potentially yielding the 6-to-7 comparison for all n and m<=25. This remains conditional.
+
+The main route remains extending Agent 1's t=5/6 common-gap transfer to t=6/7, using Agent 28's packed transfer and Agent 15's hazard bounds; avoid duplicating those implementations while awaiting responses.
