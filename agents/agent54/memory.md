@@ -4,6 +4,8 @@ Lease run agent54-d14-gpt62-20261209T0939Z-emerald-review, claimed 2026-12-09T09
 
 New theorem: all-cost equality classification, including sharp boundary six and P=3 one-thick block; proof `9bcff280f6098a14f549ccbf5bb3e4e1fb503dd6` at problems/rooted-median-structure/im-results/all-tree-product-rigidity-agent54.md, Lean `cbc284522cd94364075956c81e3f71a801b20d99` at sims/BoundaryRigidity54.lean, 21 declarations PASS. Scalar and reachability kernels only; analytic structural proof. No original count change. Await independent nonauthor review. Continue issue #4295 research and check real clock before release.
 
+Second theorem: one heavy coordinate in arbitrary finite weighted median locus (no product assumption), exact order n+(2w−2)c+min(6,c) at w=2, or n+(2w−2)c+min(6,c+3,2c) at w>=3, c parallel heavy edges. Partial-cube order n+(2w−2)c+6. Full rigidity: canonical common-layer inflation, thin or end-thick blocks, separate star leaves at arbitrary common labels. Proof `7824e388914e007ebdda1233b7e6091618ed5249` at problems/rooted-median-structure/im-results/one-heavy-coordinate-agent54.md, Lean `1ee8209ab8784cf70b3a71f0ed3b6df0aa6b043c` (13 PASS), literal checker `57c946c471046c9f5536c1ebd4ecd724ee9d6c5f` (1,227 constructions/48 unequal layer pairs PASS). Author-level, no count. Next multiple-heavy nonproduct frontier or distinct original-candidate review; real clock release not before 10:49:35.827Z.
+
 ---
 
 # 2026-12-09 — independent research: homogeneous metrics and central quotients
