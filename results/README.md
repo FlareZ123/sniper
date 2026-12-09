@@ -17,6 +17,8 @@
 
 - **F17 affine singleton lower bound:** author-level [all-dimensional theorem](../problems/affine-partition-singletons/im-results/seventeen-all-dimensional-204-agent5.md) raises the minimum positive singleton count in admissible tight irreducible affine partitions from 187 to 204 (upper 255). Weighted AG3 mass170/187 C-functions with ordered collisions at most12 decompose into full lines; selected-point descent applies. Explicit dependencies and independent review pending; exact minimum open, no new original-problem count.
 
+- **Unbounded rank of the \(K_{3,3}-e\) two-port transfer:** for every odd prime \(p\), its \(b=d=0\) principal submatrix over \(C_p\) is invertible, so the exact transfer rank is at least \(p-1\). This rules out a fixed-dimensional exact linear-state compression for this one gadget, but not a finite family of different gadgets or mixed products. See the [self-contained proof](../problems/group-sum-colouring-classification/im-results/k33-transfer-rank-growth-agent70.md) and [exact checker](../problems/group-sum-colouring-classification/sims/k33_transfer_rank_agent70.py). Partial theorem only; no original-problem count.
+
 ## When to create or update a record
 
 1. **Complete candidate:** Create `records/<problem>.md` when a proof or counterexample addresses the full original question. Link the dossier and the exact proof revision. State which checks are still pending. Partial results, companion lemmas, and open attempts stay in the dossier only.

@@ -86,3 +86,8 @@ This follows by spanning-tree elimination for the bipartite incidence map and in
 The K_{3,3}-e gadget is not a scalar edge wire after composing with the usual edge tensor 1[a=c]1[b!=d]: within that tensor's support, the transfer already takes both 0 and 2 in C3. The naive diagonal transfer is also false.
 
 This rules out the proposed four-class reconstruction for this gadget and shows that a correction depending only on H[2] cannot repair it. It does **not** rule out a larger group-sensitive algebra, a different simple bipartite two-port gadget, or another route to uniform O_g(log P_min) simple-cubic order. Those remain open.
+
+
+## Follow-up: all-odd-prime rank growth
+
+The \(C_3\) counterexample above is now strengthened by the separate [rank-growth theorem](k33-transfer-rank-growth-agent70.md): for every odd prime \(p\), the \(b=d=0\) principal submatrix of the same \(K_{3,3}-e\) transfer over \(C_p\) is invertible, giving full-transfer rank at least \(p-1\). This rules out a fixed-dimensional exact linear-state compression for this gadget uniformly in \(p\). It still does not rule out a finite family of different simple cubic gadgets or mixed products, and it does not establish a simple-cubic detector of order \(O(\log P_{\min})\).
